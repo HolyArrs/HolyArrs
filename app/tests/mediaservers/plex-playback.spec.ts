@@ -169,6 +169,46 @@ test('Jellyfin playback shows while it streams and is kept in history', async ({
 	}
 });
 
+test('Silo playback shows the profile that watches and is kept in history', async ({ page }) => {
+	test.setTimeout(60_000);
+	await signIn(page, owner());
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const silo = `http://127.0.0.1:${jellyfinPort}/silo`;
+	const added = await page.request.post('/api/v1/media-servers', {
+		headers: { 'X-CSRF-Token': csrf },
+		data: { name: 'Playback Lab Silo', kind: 'silo', url: silo, token: jellyKey, allow_local_network: true }
+	});
+	expect(added.status()).toBe(201);
+	const { id } = await added.json();
+	const stream = async (playing: boolean) => {
+		const data = !playing ? [] : [{
+			session_id: 'si-session', user_id: 'si-1', username: 'Mum', profile_id: 'p-2', profile_name: 'Demo Viewer', media_file_id: '7',
+			media_item_id: 'movie-tmdb-900415', media_title: 'Moonlit Station', media_type: 'movie', play_method: 'direct', effective_play_method: 'direct',
+			file_duration: 60, position_seconds: 5, is_paused: false, client_label: 'Demo TV', stream_location: 'local', source_video_codec: 'hevc'
+		}];
+		expect((await page.request.put(`${silo}/lab/sessions`, { data })).status()).toBe(204);
+	};
+
+	try {
+		await stream(true);
+		await page.goto('/settings/media-servers');
+		await page.getByTestId('playback-monitoring').getByRole('checkbox', { name: 'Playback Lab Silo' }).check();
+		await page.getByRole('link', { name: 'Playback', exact: true }).first().click();
+		const panel = page.getByRole('region', { name: 'Playback', exact: true });
+		await expect(panel.getByText('Moonlit Station')).toBeVisible({ timeout: 15_000 });
+		await expect(panel.getByText('Demo Viewer · Demo TV')).toBeVisible();
+		await expect(panel.getByText('Direct play')).toBeVisible();
+		await stream(false);
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible({ timeout: 15_000 });
+		await panel.getByText('Details', { exact: true }).click();
+		await expect(panel.getByText('LAN', { exact: true })).toBeVisible();
+		await expect(panel.getByTestId('buffering-observed')).toHaveCount(0);
+	} finally {
+		await stream(false);
+		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
+	}
+});
+
 test('Plex plays are counted per library, and the Library filter narrows the history', async ({ page }) => {
 	test.setTimeout(60_000);
 	await signIn(page, owner());

@@ -25,7 +25,7 @@ func (h *Handlers) playbackPoster(w http.ResponseWriter, r *http.Request) {
 	if m.Kind != "plex" {
 		thumb = jellyThumbPath
 	}
-	if err != nil || !thumb.MatchString(path) {
+	if err != nil || m.Kind != "silo" && !thumb.MatchString(path) {
 		http.NotFound(w, r)
 		return
 	}
@@ -36,6 +36,11 @@ func (h *Handlers) playbackPoster(w http.ResponseWriter, r *http.Request) {
 	address := path + "?maxWidth=360&maxHeight=540" // External API path
 	if m.Kind == "plex" {
 		address = "/photo/:/transcode?" + url.Values{"url": {path}, "width": {"360"}, "height": {"540"}}.Encode()
+	} else if m.Kind == "silo" {
+		if address, ok = h.Linker.siloPoster(ctx, m, path); !ok { // already card-sized
+			http.NotFound(w, r)
+			return
+		}
 	}
 	var art []byte
 	err = h.Linker.doStream(ctx, m, http.MethodGet, address, nil, 2<<20, func(body io.Reader) error {
