@@ -639,7 +639,7 @@
 	.tabrow::-webkit-scrollbar { display: none; }
 	.tabrow { container: tr / inline-size; }
 	.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-	.tabs { display: flex; flex: none; align-items: center; gap: 2px; width: max-content; height: 36px; box-sizing: border-box; padding: 2px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
+	.tabs { display: flex; flex: none; align-items: center; gap: 2px; width: max-content; height: 36px; box-sizing: border-box; padding: 2px; border-radius: var(--r-btn); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
 	.pw { display: flex; align-items: center; flex: none; border-radius: calc(var(--r-btn) - 2px); background: transparent; transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 	.pw.on { background: var(--hl-bg); box-shadow: var(--hl-shadow, none); }
 	.tab { display: inline-flex; align-items: center; flex: none; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: calc(var(--r-btn) - 2px); background: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-footnote); white-space: nowrap; cursor: pointer; transition: color 200ms var(--ease-out); }
@@ -648,7 +648,7 @@
 	.pw.on .tab { color: var(--hl-fg); }
 	.tab:focus-visible, .stab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.subin { display: flex; align-items: center; gap: 2px; flex: none; white-space: nowrap; }
-	.tabs .subin { padding: 0 2px 0 6px; margin-left: 4px; border-left: 1px solid var(--hl-line); }
+	.tabs .subin { padding-inline: 6px 2px; margin-inline-start: 4px; border-inline-start: 1px solid var(--hl-line); }
 	.subrow { --hl-fg: var(--text); --hl-sub: var(--text-muted); }
 	.stab { display: inline-flex; align-items: center; flex: none; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 4px); background: none; color: var(--hl-sub); font: var(--t-footnote); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 	.stab b { color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }

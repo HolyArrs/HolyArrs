@@ -686,7 +686,7 @@
 		.wide-only { display: none; }
 		.phone-only { display: flex; }
 		.note { order: 3; flex-basis: 100%; }
-		.note:empty:not(.pending, .hold) { display: none; }
+		.note:empty:not(.pending) { display: none; }
 	}
 	/* Phones: Search and Explore become two round buttons beside the switch; the note goes under them and keeps its line when there is a switch, so Home and System start at the same height. */
 	@media (max-width: 767px) {
@@ -695,7 +695,7 @@
 		.top-row :global(.ui-seg) { flex: 1; }
 		.top-row :global(.ui-seg button) { min-height: 44px; }
 		.note { order: 3; flex-basis: 100%; font: var(--t-subhead); min-height: 1.35em; }
-		.note:empty:not(.pending, .hold) { display: none; }
+		.note:empty:not(.pending) { display: none; }
 }
 
 	.up-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: calc(12px * var(--radius-scale, 1)); color: inherit; }
