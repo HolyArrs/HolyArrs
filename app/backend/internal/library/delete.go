@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -568,6 +569,10 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 	if _, err := s.heldFiles(ctx, 0, 0); err != nil {
 		return 0, err
 	}
+	strays, err := s.bringStraysHome(ctx)
+	if err != nil {
+		return 0, err
+	}
 	db := s.Store.Read()
 	rules, err := importer.ReadFileRules(ctx, db)
 	if err != nil || rules.HoldingDays == 0 {
@@ -616,7 +621,9 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 				AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)`, len(prefix), prefix, lf.ID).Scan(&protected); err != nil {
 				return n, err
 			}
-			if protected > 0 {
+			if protected > 0 || slices.ContainsFunc(strays, func(c strayCopy) bool {
+				return (c.root == lf.Path || c.home.ID == lf.ID) && strings.HasPrefix(c.rel, prefix)
+			}) {
 				continue
 			}
 			if day.Before(dayCutoff) {

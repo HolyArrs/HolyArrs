@@ -81,6 +81,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 	var out []heldRow
 	var emptied []int64                               // rows whose file is gone from a Library folder that is there
 	emptiedIn := map[int64]mediafiles.LibraryFolder{} // their Library folders, checked once the rows are read
+	emptiedAt := map[int64]string{}
 	for rows.Next() {
 		var h heldRow
 		var at, slots, fstate string
@@ -99,6 +100,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			if err != nil && errors.Is(err, os.ErrNotExist) {
 				emptied = append(emptied, h.ID)
 				emptiedIn[h.ID] = mediafiles.LibraryFolder{ID: h.lfID, Path: h.root}
+				emptiedAt[h.ID] = filepath.Join(h.root, filepath.FromSlash(h.HeldPath))
 			}
 			continue // emptied already, or a folder
 		}
@@ -138,13 +140,23 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		return !ok
 	})
 	if len(emptied) > 0 {
+		// Nor when a move that failed left the copy in another folder. It can
+		// come back while this looks, so its own place is looked at once more.
+		strays, err := s.strayCopies(ctx)
+		if err != nil {
+			return nil, err
+		}
+		emptied = slices.DeleteFunc(emptied, func(id int64) bool {
+			_, err := os.Lstat(emptiedAt[id])
+			return !errors.Is(err, os.ErrNotExist) || slices.ContainsFunc(strays, func(c strayCopy) bool { return c.fileID == id })
+		})
 		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 			for _, id := range emptied {
 				if _, err := tx.Exec(`UPDATE files SET state = 'gone', relative_path = ? || substr(relative_path, ?) || '~' || id
 					WHERE id = ? AND state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?
 					AND version_id IN (SELECT id FROM versions v WHERE library_folder_id = ? AND NOT EXISTS (SELECT 1 FROM jobs
 						WHERE json_extract(subject, '$.id') = v.title_id AND `+unfinishedMove+`))`,
-					goneDir+"/", len(prefix)+1, id, len(prefix), prefix, emptiedIn[id].ID, KindMoveTitle, weekAgo()); err != nil {
+					goneDir+"/", len(prefix)+1, id, len(prefix), prefix, emptiedIn[id].ID, KindMoveTitle); err != nil {
 					return err
 				}
 			}
@@ -495,21 +507,52 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 	return "", nil, nil
 }
 
-// unfinishedMove finds in jobs the moves that may have put held copies into
-// their new folder while the Library still has the title in the old one: those
-// to run, and for a week those that ended without putting everything back. It
-// takes KindMoveTitle and weekAgo.
-const unfinishedMove = `kind = ? AND (state IN ('queued', 'running')
-	OR state IN ('failed', 'cancelled') AND updated_at > ? AND json_extract(result, '$.notes.to') IS NOT NULL)`
-
-func weekAgo() string { return database.FormatTime(time.Now().AddDate(0, 0, -7)) }
+// unfinishedMove finds in jobs the moves still to run. They may have put held
+// copies into their new folder while the Library has the title in the old one.
+// It takes KindMoveTitle.
+const unfinishedMove = `kind = ? AND state IN ('queued', 'running')`
 
 // movesInto says an unfinished move puts files into the Library folder at root.
 func (s *Service) movesInto(ctx context.Context, root string) (bool, error) {
 	var n int
 	err := s.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM jobs WHERE "+unfinishedMove+" AND json_extract(result, '$.notes.to') = ?",
-		KindMoveTitle, weekAgo(), root).Scan(&n)
+		KindMoveTitle, root).Scan(&n)
 	return n > 0, err
+}
+
+// endedMoves reads what the moves that failed or were cancelled with Recently
+// deleted copies on the way wrote down, the newest first.
+func (s *Service) endedMoves(ctx context.Context) ([]*moveNotes, error) {
+	rows, err := s.Store.Read().QueryContext(ctx, `SELECT result FROM jobs WHERE kind = ? AND state IN ('failed', 'cancelled')
+		AND json_extract(result, '$.notes.held') IS NOT NULL ORDER BY id DESC`, KindMoveTitle)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []*moveNotes
+	for rows.Next() {
+		var raw []byte
+		if err := rows.Scan(&raw); err != nil {
+			return nil, err
+		}
+		var saved map[string]any
+		if json.Unmarshal(raw, &saved) == nil {
+			if n := readNotes(saved); n != nil {
+				out = append(out, n)
+			}
+		}
+	}
+	return out, rows.Err()
+}
+
+// heldHome fills in the Library folder c's title is in and whether a move of
+// that title is still to run, and returns the path of c's File in it.
+func (s *Service) heldHome(ctx context.Context, c *strayCopy) (rel string, err error) {
+	err = s.Store.Read().QueryRowContext(ctx, `SELECT f.relative_path, lf.id, lf.path, lf.look_only,
+			EXISTS (SELECT 1 FROM jobs WHERE json_extract(subject, '$.id') = v.title_id AND `+unfinishedMove+`)
+		FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id
+		WHERE f.id = ? AND f.state IN ('gone', 'replaced')`, KindMoveTitle, c.fileID).Scan(&rel, &c.home.ID, &c.home.Path, &c.home.LookOnly, &c.moving)
+	return rel, err
 }
 
 // heldSteps lists the steps that take a Version's Recently deleted files, and
