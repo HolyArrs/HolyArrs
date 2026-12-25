@@ -531,7 +531,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 		all = dedupe(got.found)
 		s.realSeeders(ctx, all, judged)
-		if err := weigh(); err != nil {
+		if err = s.weighWithPackWindow(ctx, r, ti, ep, q, pass, handSearch, isShow && shows.window > 0 && words == "", c.ver.ID, c.ver.AudioLanguages, c.pr.Body.Tags, show, &got, &all, judged, &winner, &vs, weigh); err != nil {
 			return err
 		}
 		// Nothing to take: now the kept-back Sources are asked too.
