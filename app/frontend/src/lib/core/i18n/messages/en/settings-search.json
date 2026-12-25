@@ -47,6 +47,7 @@
 	"settings.search.packUpgrade": "A season pack is taken when",
 	"settings.search.packAll": "Every episode in it would be new or better",
 	"settings.search.packAny": "At least one episode in it would be new or better",
+	"settings.search.packNone": "Every episode in it is missing",
 	"settings.search.packPrefer": "Season pack or single episodes",
 	"settings.search.packPreferHint": "Which wins when a season pack and single episodes are both on offer.",
 	"settings.search.preferRank": "Best copy first; a season pack wins when they are equal",

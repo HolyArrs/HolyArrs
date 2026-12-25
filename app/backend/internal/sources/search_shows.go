@@ -23,15 +23,19 @@ const (
 
 // showRules are the season pack settings read once per search.
 type showRules struct {
-	packAny     bool
+	packUpgrade string
 	packsFirst  bool
 	multiSeason bool
 }
 
 func (s *Searcher) showRules(ctx context.Context) showRules {
 	db := s.Store.Read()
+	upgrade := Setting(ctx, db, SettingPackUpgrade)
+	if upgrade != "any" && upgrade != "none" {
+		upgrade = "all"
+	}
 	return showRules{
-		packAny:     Setting(ctx, db, SettingPackUpgrade) == "any",
+		packUpgrade: upgrade,
 		packsFirst:  Setting(ctx, db, SettingPackPrefer) == "always",
 		multiSeason: Setting(ctx, db, SettingMultiSeason) == "true",
 	}
@@ -277,8 +281,8 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		turned[slotID] = l
 		return l
 	}
-	if set.window > 0 {
-		rules.packAny = false // every episode of the window must gain
+	if set.window > 0 && rules.packUpgrade == "any" {
+		rules.packUpgrade = "all" // every episode of the window must gain
 	}
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
@@ -427,6 +431,14 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("not_asked", "holds "+coverLabel(covered)+", not what was searched for"))
 		return
 	}
+	if pack && rules.packUpgrade == "none" {
+		for _, e := range covered {
+			if e != nil && e.hasFile {
+				ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_share", e.ref.Label()+" already has a file; only a wholly missing season is taken (Settings > Search)"))
+				return
+			}
+		}
+	}
 	runtime, whole := 0, past == ""
 	for _, e := range covered {
 		runtime += e.runtime
@@ -519,7 +531,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 	}
 	if len(noGain) > 0 {
 		r := mediafiles.Reason{Step: "match", Rule: "pack_share", Effect: "warn", Detail: "not every episode would gain: " + strings.Join(noGain, "; ")}
-		if !rules.packAny {
+		if rules.packUpgrade != "any" {
 			r.Effect = "fail"
 			r.Detail += " (Settings > Search: every episode must gain)"
 		}

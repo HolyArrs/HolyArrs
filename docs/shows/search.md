@@ -63,7 +63,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 ### Season packs
 
 - A pack is taken only once every episode of the season has aired, or airs within a day. Until then it is turned away with a reason such as "not every episode of season 4 has aired".
-- By default a pack is taken only when every episode in it would be new or better. Otherwise the missing episodes are searched one by one. Those episode searches wait behind other work, so a new request or a release ready to download is not held up by a long show.
+- By default a pack is taken only when every episode in it would be new or better. You can instead let it fill any gaps, or take a pack only for a wholly missing season. Otherwise the missing episodes are searched one by one. Those episode searches wait behind other work, so a new request or a release ready to download is not held up by a long show.
 - When a pack and single episodes are equally good, the pack wins.
 - A release with more than one season is turned away unless you allow it.
 
@@ -118,7 +118,7 @@ For downloads that fail or stall, see [Show downloads](downloads.md).
 | --- | --- | --- | --- |
 | Search for missing episodes too | The nightly search and **Search all missing** cover aired episodes, a season at a time when several are missing. | On | Your Indexers limit searches. |
 | Episode length when not known (minutes) | Used for season pack size checks, 1 to 240. | 20 | Your shows run much longer and packs pass as too small. |
-| A season pack is taken when | **Every episode in it would be new or better**, or **At least one episode in it would be new or better**. With the second, the pack fills only the episodes it improves. | Every episode | Packs keep getting turned away. |
+| A season pack is taken when | **Every episode in it would be new or better**, **At least one episode in it would be new or better**, or **Every episode in it is missing**. The second fills only the episodes it improves. The third never replaces a file through a pack. | Every episode would be new or better | Packs keep getting turned away, or existing episode files must not be replaced by a pack. |
 | Season pack or single episodes | **Best copy first** (a pack wins a tie), or a season pack whenever one passes the Quality Rules. | Best copy first | You prefer whole seasons. |
 | Take Releases with several seasons | Lets a release like seasons 1 to 3 fill every missing episode it holds. | Off | You add old, finished shows. |
 

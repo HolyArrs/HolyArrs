@@ -4,7 +4,7 @@ export interface SearchSettings {
 	missing_search_better: boolean;
 	try_next_downloader: boolean;
 	missing_search_shows: boolean;
-	season_pack_upgrade: 'all' | 'any';
+	season_pack_upgrade: 'all' | 'any' | 'none';
 	season_pack_prefer: 'rank' | 'always';
 	multi_season_packs: boolean;
 	missing_search_music: boolean;

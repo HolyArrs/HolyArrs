@@ -293,10 +293,29 @@ func TestSearchSettings(t *testing.T) {
 	// Show choices (3.2.2); fields left out keep their value.
 	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"season_pack_upgrade":"some"}`, 400)
 	do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"season_pack_prefer":"never"}`, 400)
+	_ = json.Unmarshal(do(t, "PUT", srv.URL+"/api/v1/settings/search", `{"season_pack_upgrade":"none"}`, 200), &st)
+	if st.SeasonPackUpgrade != "none" {
+		t.Fatalf("missing-only pack choice read back as %q", st.SeasonPackUpgrade)
+	}
+	var stored string
+	_ = s.Read().QueryRow("SELECT value FROM settings WHERE key = 'season_pack_upgrade'").Scan(&stored)
+	if stored != "none" {
+		t.Fatalf("missing-only pack choice stored as %q", stored)
+	}
 	_ = json.Unmarshal(do(t, "PUT", srv.URL+"/api/v1/settings/search",
 		`{"missing_search_shows":false,"season_pack_upgrade":"any","season_pack_prefer":"always","multi_season_packs":true}`, 200), &st)
 	if st.MissingSearchShows || st.SeasonPackUpgrade != "any" || st.SeasonPackPrefer != "always" || !st.MultiSeasonPacks || st.FeedCheckMinutes != 10 || st.MissingSearchCount != 20 {
 		t.Fatalf("show choices %+v", st)
+	}
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE settings SET value = 'unsupported' WHERE key = 'season_pack_upgrade'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/settings/search", "", 200), &st)
+	if st.SeasonPackUpgrade != "all" {
+		t.Fatalf("unsupported stored pack choice normalized to %q", st.SeasonPackUpgrade)
 	}
 }
 

@@ -19,7 +19,7 @@ type SearchSettings struct {
 	TryNextDownloader   bool `json:"try_next_downloader"`
 	// Shows.
 	MissingSearchShows bool   `json:"missing_search_shows"` // the daily and bulk searches cover episodes
-	SeasonPackUpgrade  string `json:"season_pack_upgrade"`  // all: every episode a pack holds must gain; any: one is enough
+	SeasonPackUpgrade  string `json:"season_pack_upgrade"`  // all: every episode must gain; any: one must gain; none: all must be missing
 	SeasonPackPrefer   string `json:"season_pack_prefer"`   // rank: a pack wins ties; always: a passing pack wins
 	MultiSeasonPacks   bool   `json:"multi_season_packs"`   // Releases with several seasons may be taken
 	// Music.
@@ -64,9 +64,9 @@ func (h *Handlers) readSearchSettings(ctx context.Context) (SearchSettings, erro
 	st.MissingSearchBetter = Setting(ctx, db, SettingMissingBetter) == "true"
 	st.TryNextDownloader = Setting(ctx, db, "try_next_downloader") != "false"
 	st.MissingSearchShows = Setting(ctx, db, SettingMissingShows) != "false"
-	st.SeasonPackUpgrade = "all"
-	if Setting(ctx, db, SettingPackUpgrade) == "any" {
-		st.SeasonPackUpgrade = "any"
+	st.SeasonPackUpgrade = Setting(ctx, db, SettingPackUpgrade)
+	if st.SeasonPackUpgrade != "any" && st.SeasonPackUpgrade != "none" {
+		st.SeasonPackUpgrade = "all"
 	}
 	st.SeasonPackPrefer = "rank"
 	if Setting(ctx, db, SettingPackPrefer) == "always" {
@@ -112,8 +112,8 @@ func (h *Handlers) putSearchSettings(w http.ResponseWriter, r *http.Request) {
 	if !webserver.Decode(w, r, &in, "body is the search settings") {
 		return
 	}
-	if in.SeasonPackUpgrade != "all" && in.SeasonPackUpgrade != "any" {
-		webserver.Fail(w, http.StatusBadRequest, "season_pack_upgrade is all or any")
+	if in.SeasonPackUpgrade != "all" && in.SeasonPackUpgrade != "any" && in.SeasonPackUpgrade != "none" {
+		webserver.Fail(w, http.StatusBadRequest, "season_pack_upgrade is all, any or none")
 		return
 	}
 	if in.SeasonPackPrefer != "rank" && in.SeasonPackPrefer != "always" {
