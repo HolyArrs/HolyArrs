@@ -48,8 +48,9 @@
 	let genreAnswer = $state<TopAnswer | null>(null);
 	let loading = $state(true);
 	// Some regions have no list. After one empty answer the row stops holding a place it would only give up again.
-	const EMPTY = 'holyarrs.top-services-empty';
-	const hold = (() => { try { return localStorage.getItem(EMPTY) !== '1'; } catch { return true; } })();
+	// Kept per list: another region or media type may well have one.
+	const emptyKey = $derived(`holyarrs.top-services-empty:${serviceTopPath(type, region)}`);
+	const hold = $derived.by(() => { try { return localStorage.getItem(emptyKey) !== '1'; } catch { return true; } });
 	const chips = $derived(serviceChips(answer?.services ?? [], used));
 	const row = $derived<ServiceTopRow | undefined>(chips.find((c) => c.service === picked) ?? chips[0]);
 	const ranked = $derived(!genre && !!row?.ranked);
@@ -66,10 +67,11 @@
 	async function load() {
 		gone?.abort();
 		const mine = (gone = new AbortController());
+		const key = emptyKey;
 		loading = true;
 		try {
 			answer = await api.get<ServiceTopAnswer>(serviceTopPath(type, region), mine.signal);
-			try { localStorage.setItem(EMPTY, answer.services?.length ? '0' : '1'); } catch { /* Only the placeholder depends on it. */ }
+			try { localStorage.setItem(key, answer.services?.length ? '0' : '1'); } catch { /* Only the placeholder depends on it. */ }
 		} catch {
 			if (!mine.signal.aborted) answer = null;
 		} finally {
