@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { subsPort } from '../fakes/index.mjs';
 import { moviesDir, noSidewaysScroll, owner, signIn, libraryTool, openSeasonNamed, episodeAction, openAdvanced, openLibraryTab, openOwnTab, openSubtitles } from '../helpers/helpers.ts';
@@ -540,6 +540,46 @@ test('Cleanup: English gets its own steps, the other languages keep theirs; Clea
 	await expect(page.getByRole('status').filter({ hasText: /Subtitle cleaned|Nothing to clean/ })).toBeVisible();
 	await subs.getByTestId('subtitle-clean-all').click();
 	await expect(page.getByRole('status').filter({ hasText: /Subtitles cleaned|Nothing to clean/ }).first()).toBeVisible();
+});
+
+test("Another app's subtitle: Sync fix shows once the owner allows it, asks first, and Undo sync puts the file back", async () => {
+	const theirs = '1\n00:00:01,000 --> 00:00:02,000\nHallo\n\n';
+	const file = files.movie.replace(/\.mkv$/, '.de.srt');
+	writeFileSync(file, theirs);
+	await page.goto('/library');
+	await page.getByRole('link', { name: /Quill Atlas/ }).first().click();
+	let card = await openSubtitles(page);
+	await card.getByTestId('subtitle-choose').click(); // it looks at the folder first
+	const de = () => card.getByTestId('subtitle-row').filter({ hasText: 'German' });
+	await expect(card.getByTestId('subtitle-choices').getByRole('heading').first()).toBeVisible({ timeout: 30_000 });
+	const title = page.url();
+	await page.reload(); // the list of choices is still open
+	card = await openSubtitles(page);
+	await expect(de().getByTestId('subtitle-clean-found')).toBeVisible();
+	await expect(de().getByTestId('subtitle-sync-found')).toHaveCount(0);
+
+	await page.goto('/settings/subtitles');
+	await openAll(page);
+	await page.getByLabel('Also sync subtitles from other apps').check();
+	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
+	await page.goto(title);
+	card = await openSubtitles(page);
+
+	// Cancel changes nothing; yes opens the form.
+	const ask = page.getByRole('dialog').filter({ hasText: 'Another app saved this subtitle' });
+	await de().getByTestId('subtitle-sync-found').click();
+	await ask.getByRole('button', { name: 'Cancel' }).click();
+	await expect(de().getByRole('button', { name: 'Fix the timing' })).toHaveCount(0);
+	await de().getByTestId('subtitle-sync-found').click();
+	await ask.getByRole('button', { name: 'Sync fix' }).click();
+	await de().getByRole('button', { name: '500 ms later' }).click();
+	await de().getByRole('button', { name: 'Fix the timing' }).click();
+	await expect(page.getByText('Timing fixed')).toBeVisible();
+	expect(readFileSync(file, 'utf8')).toContain('00:00:01,500 --> 00:00:02,500');
+	await de().getByTestId('subtitle-undo-sync').click();
+	await expect.poll(() => readFileSync(file, 'utf8')).toBe(theirs);
+	rmSync(file); // the tests after this one count this movie's subtitles
 });
 
 test('Show page: the show follows the default languages', async () => {

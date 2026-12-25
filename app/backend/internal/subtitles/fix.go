@@ -49,6 +49,8 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	if err != nil {
 		return Subtitle{}, err
 	}
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return row, err
@@ -113,6 +115,7 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	}); err != nil {
 		return row, err
 	}
+	ctx = context.WithoutCancel(ctx) // it's done, so History says so even if the caller has gone
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
 	data := map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "language": row.Language, "path": rel}
 	maps.Copy(data, done)
@@ -135,6 +138,8 @@ var ErrNoUndo = errors.New("there is no Sync fix to undo for this subtitle")
 // undo loses nothing, and the row before the fix comes back with its own
 // sync, so an earlier fix can be undone in turn.
 func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subtitle, error) {
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return row, err
@@ -193,6 +198,7 @@ func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subt
 	}); err != nil {
 		return row, err
 	}
+	ctx = context.WithoutCancel(ctx) // as in Sync
 	// It is back in place; the copy in the holding folder is no longer needed.
 	_ = os.Remove(held)
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
@@ -223,6 +229,8 @@ func plural(n int, noun string) string {
 // TurnDown moves a fetched subtitle to the holding folder and blocks that
 // site's subtitle for this File from now on. A fresh search runs next.
 func (s *Service) TurnDown(ctx context.Context, id int64, reason string, by domain.Actor) error {
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return err
