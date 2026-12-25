@@ -13,6 +13,7 @@ func init() {
 	}
 	ReadRoutes["GET /api/v1/my/theme"] = true
 	ReadRoutes["GET /api/v1/my/themes"] = true
+	RoutePerms["GET /api/v1/plugin-hooks/theme"] = webserver.NeedUsers // a plugin token only; the handler refuses people
 	RoutePerms["GET /api/v1/settings/theme"] = webserver.NeedUsers
 	RouteScopes["GET /api/v1/settings/theme"] = webserver.ScopeAdmin
 	RoutePerms["PUT /api/v1/settings/theme"] = webserver.NeedUsers

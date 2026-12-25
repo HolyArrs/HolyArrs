@@ -354,7 +354,7 @@
 	"plugins.group.pages.change": "Can add pages and tools",
 	"plugins.group.sources.read": "Can see the sources it adds",
 	"plugins.group.sources.change": "Can work as a source for ratings, releases, subtitles and downloads",
-	"plugins.group.system.read": "Can see health, jobs, logs and languages",
+	"plugins.group.system.read": "Can see health, jobs, logs, languages and the theme",
 	"plugins.group.system.change": "Can see and change health checks, schedules and languages",
 	"plugins.group.gpu.change": "Can use your graphics card",
 	"plugins.group.network.read": "Can see HolyArrs pages it adds",

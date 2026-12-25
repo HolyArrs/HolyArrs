@@ -240,6 +240,7 @@
   "GET /api/v1/plugin-hooks/releases": "sources.releases",
   "GET /api/v1/plugin-hooks/sections": "pages.title-section",
   "GET /api/v1/plugin-hooks/subtitles": "sources.subtitles",
+  "GET /api/v1/plugin-hooks/theme": "system.theme.read",
   "GET /api/v1/plugin-hooks/tools": "assistant.tools",
   "GET /api/v1/plugin-hooks/users": "requests.users.read",
   "GET /api/v1/releases/check/{id}": "downloads.releases.read",

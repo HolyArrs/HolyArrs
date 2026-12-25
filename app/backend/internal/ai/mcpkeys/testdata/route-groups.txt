@@ -270,6 +270,7 @@ GET /api/v1/plugin-hooks/release-policy see
 GET /api/v1/plugin-hooks/releases see
 GET /api/v1/plugin-hooks/sections see
 GET /api/v1/plugin-hooks/subtitles see
+GET /api/v1/plugin-hooks/theme see
 GET /api/v1/plugin-hooks/tools see
 GET /api/v1/plugin-hooks/users see
 GET /api/v1/plugin-images/{path...} admin

@@ -30121,6 +30121,19 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/theme": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "The theme the owner sees: name, light, dark or system, the palettes, corner radius, font names and the colour-blind choice"
+          }
+        },
+        "summary": "The owner's theme colours for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/tools": {
       "get": {
         "responses": {
