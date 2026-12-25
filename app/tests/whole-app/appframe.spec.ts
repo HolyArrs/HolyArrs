@@ -210,6 +210,54 @@ test('the top bar fills the workspace while Settings stays centred on wide scree
 	await noSidewaysScroll(page);
 });
 
+test('menu section headings fold their rows, and the choice is kept', async () => {
+	await page.setViewportSize({ width: 1280, height: 900 });
+	const side = page.locator('#sidebar');
+	// A folded section's rows take no room and cannot be reached with Tab.
+	const folded = (name: string) => side.getByRole('link', { name, exact: true }).evaluate((el) => !!el.closest('[inert]'));
+
+	await page.goto('/');
+	const library = side.getByRole('button', { name: 'Library', exact: true });
+	await expect(library).toHaveAttribute('aria-expanded', 'true');
+	expect(await folded('Stats')).toBe(false);
+	await library.click();
+	await expect(library).toHaveAttribute('aria-expanded', 'false');
+	expect(await folded('Stats')).toBe(true);
+	await expect(page.locator('#' + (await library.getAttribute('aria-controls')))).toHaveJSProperty('offsetHeight', 0);
+	await page.reload();
+	await expect(library).toHaveAttribute('aria-expanded', 'false');
+	// Arriving on a page in a folded section opens it.
+	await page.goto('/library/stats');
+	await expect(library).toHaveAttribute('aria-expanded', 'true');
+	expect(await folded('Stats')).toBe(false);
+
+	// A Settings heading's name opens the section's own page and lights up; the chevron beside it folds.
+	await page.goto('/settings/downloaders');
+	const heading = side.getByTestId('settings-menu-section').getByRole('link', { name: 'Downloads', exact: true });
+	await heading.click();
+	await expect(page).toHaveURL(/\/settings\/downloads$/);
+	await expect(heading).toHaveAttribute('aria-current', 'page');
+	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
+	await page.goto('/settings/downloaders');
+	await expect(heading).not.toHaveAttribute('aria-current', 'page');
+	const downloads = side.getByRole('button', { name: 'Pages in Downloads', exact: true });
+	await expect(downloads).toHaveAttribute('aria-expanded', 'true');
+	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
+	// Folding the open page's section hides the selected fill with it.
+	await downloads.click();
+	await expect(downloads).toHaveAttribute('aria-expanded', 'false');
+	expect(await folded('Downloaders')).toBe(true);
+	await expect(side.locator('.pill')).not.toHaveClass(/\bon\b/);
+	// The icons-only menu has no headings to unfold with, so it shows every row.
+	await page.getByRole('button', { name: 'Hide sidebar' }).click();
+	expect(await folded('Downloaders')).toBe(false);
+	await page.getByRole('button', { name: 'Show sidebar' }).click();
+	expect(await folded('Downloaders')).toBe(true);
+	await downloads.click();
+	await expect(downloads).toHaveAttribute('aria-expanded', 'true');
+	await page.evaluate(() => localStorage.removeItem('holyarrs.sidebar.shut'));
+});
+
 test('the calendar date bar reaches the same edges as the top bar on wide screens', async () => {
 	await page.setViewportSize({ width: 2558, height: 900 });
 	await page.goto('/calendar');

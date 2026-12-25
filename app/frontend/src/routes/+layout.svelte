@@ -153,11 +153,12 @@
 		const inProfile = settingsSectionFor(open, path)?.group === 'profile' || path === settingsGroupPath('profile');
 		return settingsGrouped(open)
 			.filter((g) => (g.group.id === 'profile') === inProfile)
-			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: true } : {}) })) }));
+			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, href: settingsGroupPath(g.group.id), items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: true } : {}) })) }));
 	});
 	const menu = $derived(inSettings ? settingsMenu : sections);
 	const allItems = $derived(sections.flatMap((s) => s.items));
-	const here = $derived(inSettings ? (settingsMenu.flatMap((s) => s.items).find((i) => path === i.href || path.startsWith(i.href + '/'))?.href ?? null) : currentHref(allItems, path, (page.shallow?.url ?? page.url).searchParams));
+	// A section's own page lights up its heading in the Settings menu.
+	const here = $derived(inSettings ? (settingsMenu.flatMap((s) => s.items).find((i) => path === i.href || path.startsWith(i.href + '/'))?.href ?? settingsMenu.find((s) => s.href === path)?.href ?? null) : currentHref(allItems, path, (page.shallow?.url ?? page.url).searchParams));
 	const brandHref = $derived(to(homeHref()));
 
 	// The Library remembers the last view per kind for this tab.
