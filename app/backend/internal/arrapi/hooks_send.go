@@ -72,6 +72,7 @@ type hookEvent struct {
 	Episodes     []hookEpisode `json:"episodes,omitempty"`
 	EpisodeFile  *hookFile     `json:"episodeFile,omitempty"`
 	Movie        *hookMovie    `json:"movie,omitempty"`
+	MovieFile    *hookFile     `json:"movieFile,omitempty"`
 	IsUpgrade    bool          `json:"isUpgrade"`
 }
 
@@ -310,12 +311,14 @@ func (s *hookSender) notesFor(ctx context.Context, e domain.Event, t mediafiles.
 		quality := mf.Quality["quality"].(wireQuality).Name
 		ev := hookEvent{EventType: "Download", InstanceName: eventName, IsUpgrade: st.upgrade}
 		folder := path.Join(lf.Path, main.FolderName)
+		file := &hookFile{ID: f.ID, RelativePath: mf.RelativePath, Quality: quality, QualityVersion: 1, Size: f.Size}
 		if t.Kind == "movie" {
+			ev.MovieFile = file
 			ev.Movie = &hookMovie{ID: t.ID, Title: t.Name, Year: derefInt(t.Year), FolderPath: folder, TmdbID: sourceID(t.SourceIDs, "tmdb"), ImdbID: t.SourceIDs["imdb"], Tags: labels}
 		} else {
 			ev.Series = &hookSeries{ID: t.ID, Title: t.Name, Path: folder, TvdbID: sourceID(t.SourceIDs, "tvdb"), TmdbID: sourceID(t.SourceIDs, "tmdb"),
 				ImdbID: t.SourceIDs["imdb"], Year: derefInt(t.Year), Tags: labels}
-			ev.EpisodeFile = &hookFile{ID: f.ID, RelativePath: mf.RelativePath, Quality: quality, QualityVersion: 1, Size: f.Size}
+			ev.EpisodeFile = file
 			items := make([]int64, 0, len(slots))
 			for _, sl := range slots {
 				items = append(items, sl.ItemID)
