@@ -111,6 +111,11 @@ func nameForms(libName string) []string {
 	if strings.ContainsAny(libName, "äöüÄÖÜ") {
 		forms = append(forms, CleanName(reUmlaut.Replace(libName)))
 	}
+	// Norwegian and Danish releases write æ, ø, å as ae, oe, aa ("Trollet paa
+	// Blaabaeroeya"). CleanName already reads æ as ae.
+	if strings.ContainsAny(libName, "øåØÅ") {
+		forms = append(forms, CleanName(reNordic.Replace(libName)))
+	}
 	// A last number written the other way: "Rambo III" as "Rambo 3", "Rocky 2" as "Rocky II".
 	if c := forms[0]; strings.Contains(c, " ") {
 		i := strings.LastIndexByte(c, ' ')
@@ -126,6 +131,8 @@ func nameForms(libName string) []string {
 var reSubtitleArticle = regexp.MustCompile(`(:\s*)(?i:the|an|a)\s+`)
 
 var reUmlaut = strings.NewReplacer("ä", "ae", "ö", "oe", "ü", "ue", "Ä", "Ae", "Ö", "Oe", "Ü", "Ue")
+
+var reNordic = strings.NewReplacer("ø", "oe", "å", "aa", "Ø", "Oe", "Å", "Aa")
 
 // swapNumeral maps a last word II to X to its digits and back. "I" and "1"
 // are left out: "I" is a word as often as a number.
