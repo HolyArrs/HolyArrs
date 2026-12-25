@@ -414,11 +414,33 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		}
 	})
 	t.Run("someone who gets both copies", func(t *testing.T) {
-		// The show has no 4K copy yet, and their request brings it for all
-		// they ask, season 1 included.
+		// Their request brings the other copy too, so files leave nothing
+		// out: with no 4K copy yet, and with one that lacks season 1.
 		r, _ := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		giveBoth(t, r, r.ana.UserID)
 		asks(t, r, r.ana, 1, 2)
+		fourKOfSeason2 := func(t *testing.T) *rig {
+			t.Helper()
+			r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+			uhd, err := r.svc.AskShowFourK(ctx, r.bo, "tmdb:100", []int{2}, nil, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := r.svc.Approve(ctx, uhd.Ask.ID, r.luis, ApproveOptions{}); err != nil {
+				t.Fatal(err)
+			}
+			exec(t, r, "UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ?", tid)
+			giveBoth(t, r, r.ana.UserID)
+			return r
+		}
+		r = fourKOfSeason2(t)
+		if res, err := r.svc.AskShow(ctx, r.ana, "tmdb:100", []int{1}); err != nil || !slices.Equal(res.Ask.Seasons, []int{1}) {
+			t.Fatalf("season 1 with a 4K copy that lacks it: %+v %v", res.Ask.Seasons, err)
+		}
+		r = fourKOfSeason2(t)
+		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", nil, s1e2); err != nil || len(res.Ask.Episodes) != 1 {
+			t.Fatalf("S01E02 with a 4K copy that lacks it: %+v %v", res.Ask.Episodes, err)
+		}
 	})
 	t.Run("the show's own switch off", func(t *testing.T) {
 		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})

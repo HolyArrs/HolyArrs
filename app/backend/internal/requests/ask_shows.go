@@ -146,11 +146,11 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	narrowed := vid != 0 && !futureOnly
 	missing, missingEps := want, eps
 	if narrowed {
-		// Someone who gets both copies brings the 4K copy the Library
-		// lacks for all they ask, so files of this one leave nothing out
-		// (no copy has none); Keep up to date still does.
+		// Someone who gets both copies brings the other copy too for all
+		// they ask, so files leave nothing out for them; Keep up to date
+		// still does, as before.
 		filesIn := vid
-		if s.fourKToo(ctx, p, tid, "show", q) {
+		if s.getsBoth(ctx, p.UserID, "show") {
 			filesIn = 0
 		}
 		missing = []int{}
@@ -442,8 +442,8 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // season but specials) a show in the Library does not keep up to date or
 // hold on disk yet. A season held already has a file in the ask's copy
 // (versionID; 0 counts no file) for every aired episode, whatever Keep up
-// to date says (see onDiskCount.held): a
-// show added from disk follows only new episodes at first. In a look-only
+// to date says (see onDiskCount.held): a show added from disk follows
+// only new episodes at first. In a look-only
 // folder, where nothing is ever fetched, a whole-show ask also leaves out
 // seasons with nothing aired once a season is on disk; elsewhere they are
 // asked for, so approving brings them when they air.

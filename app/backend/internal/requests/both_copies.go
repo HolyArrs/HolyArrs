@@ -60,7 +60,10 @@ func otherCopy(want string) AlsoCopy {
 // title tid without its 4K one, so their plain request fetches that instead
 // of being told the title is there. p comes back allowed to have it.
 func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, kind string, q QualityLine) (Person, QualityLine, bool) {
-	if !s.fourKToo(ctx, p, tid, kind, q) {
+	if q.ID == QualityFourK || !s.getsBoth(ctx, p.UserID, kind) {
+		return p, q, false
+	}
+	if has, err := HasFourK(ctx, s.Store.Read(), tid); err != nil || has {
 		return p, q, false
 	}
 	l, err := builtInLine(ctx, s.Store.Read(), kind, true)
@@ -71,16 +74,6 @@ func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, kind st
 	// Approved straight away whenever their plain request would be.
 	p.NoFourK, p.AutoApproveFourK = false, true
 	return p, l, true
-}
-
-// fourKToo says whether p's plain request for title tid also brings its 4K
-// copy, which the Library does not have yet: p gets both copies.
-func (s *Service) fourKToo(ctx context.Context, p Person, tid int64, kind string, q QualityLine) bool {
-	if q.ID == QualityFourK || !s.getsBoth(ctx, p.UserID, kind) {
-		return false
-	}
-	has, err := HasFourK(ctx, s.Store.Read(), tid)
-	return err == nil && !has
 }
 
 // addBoth adds the second copy of an approved request.
