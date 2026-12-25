@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"slices"
-	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -48,16 +47,15 @@ func Stranded(ctx context.Context, st *database.Store) (n int, text string, err 
 	if len(searched) == 0 {
 		return 0, "", nil
 	}
-	titles, err := database.Select[mediafiles.Title](ctx, db, "titles",
-		"state = 'active' AND keep_up_to_date = 1 AND kind IN (?"+strings.Repeat(", ?", len(searched)-1)+")", searched...)
+	titles, err := mediafiles.ListStrandedTitles(ctx, db, searched)
 	if err != nil || len(titles) == 0 {
 		return 0, "", err
 	}
-	versions, err := database.Select[mediafiles.Version](ctx, db, "versions", "keep_up_to_date = 1")
+	copies, err := mediafiles.ListStrandedCopies(ctx, db)
 	if err != nil {
 		return 0, "", err
 	}
-	rules, err := database.Select[mediafiles.PickRules](ctx, db, "pick_rules", "1=1")
+	ruleTags, err := mediafiles.ListStrandedRuleTags(ctx, db)
 	if err != nil {
 		return 0, "", err
 	}
@@ -65,20 +63,12 @@ func Stranded(ctx context.Context, st *database.Store) (n int, text string, err 
 	if err != nil {
 		return 0, "", err
 	}
-	ruleTags := make(map[int64][]string, len(rules))
-	for _, pr := range rules {
-		ruleTags[pr.ID] = pr.Body.Tags
-	}
-	copies := map[int64][]mediafiles.Version{}
-	for _, v := range versions {
-		copies[v.TitleID] = append(copies[v.TitleID], v)
-	}
 	for _, ti := range titles {
 		asks := usable[ti.Kind]
 		if len(asks) == 0 {
 			continue
 		}
-		stuck := slices.ContainsFunc(copies[ti.ID], func(v mediafiles.Version) bool {
+		stuck := slices.ContainsFunc(copies[ti.ID], func(v mediafiles.StrandedCopy) bool {
 			cp := copyOf(ti.Tags, folder[ti.ID][v.ID], kinds[ti.Kind])
 			rt := ruleTags[v.PickRulesID]
 			return !slices.ContainsFunc(asks, func(src domain.Source) bool {
