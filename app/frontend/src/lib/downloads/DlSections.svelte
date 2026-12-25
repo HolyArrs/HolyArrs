@@ -363,8 +363,7 @@
 	const maxPane = () => Math.max(160, (colEl?.clientHeight ?? 600) - 140);
 	let psOpen = $state(false);
 	// From 768px the status tabs and the speed sit in the bar row; DlBar sends them back below it only when the row cannot hold them.
-	let deskBar = $state(false);
-	let tabsDown = $state(false);
+	let deskBar = $state(typeof window !== 'undefined' && matchMedia('(min-width: 768px)').matches);
 	$effect(() => {
 		const mq = matchMedia('(min-width: 768px)');
 		const set = () => (deskBar = mq.matches);
@@ -372,7 +371,6 @@
 		mq.addEventListener('change', set);
 		return () => mq.removeEventListener('change', set);
 	});
-	const tabsInBar = $derived(deskBar && !tabsDown);
 	let psEl = $state<HTMLInputElement>();
 	// Several qBittorrent torrents use one bulk call; a single one and every other row (which the bulk call cannot address) use their own call, so none is dropped.
 	const runOn = (t: { rows: DownloadRow[] }, one: 'resume' | 'pause', many: BulkAction) => {
@@ -580,14 +578,14 @@
 			{#if dlScope.term}<button type="button" class="psx" aria-label={t('downloads.list.clearSearch')} onclick={() => { dlScope.term = ''; psEl?.focus(); }}><Icon name="x" size={14} /></button>{/if}
 		{/if}
 	</div>
-	<DlBar bind:kindOn bind:srcOn bind:trackOn bind:labelOn {labelOpts} filteredCount={rows.length} trackAll={bySource.length} trackHosts={trackHosts} {trackProblems} {trackBad} {kindCount} {srcCount} actions={barActs} {watch} bind:term={dlScope.term} shown={searched.length} total={typed.length} side={dlTop.collapsed} onside={() => dlTop.toggle()} searchKey={dlTop.searchKey} {allItems} tabsOn={deskBar} bind:tabsDown tabsSig="{on}|{subOn}|{tally.map((c) => c.count).join(',')}" {tabsSnip} {statusSnip} />
+	<DlBar bind:kindOn bind:srcOn bind:trackOn bind:labelOn {labelOpts} filteredCount={rows.length} trackAll={bySource.length} trackHosts={trackHosts} {trackProblems} {trackBad} {kindCount} {srcCount} actions={barActs} {watch} bind:term={dlScope.term} shown={searched.length} total={typed.length} side={dlTop.collapsed} onside={() => dlTop.toggle()} searchKey={dlTop.searchKey} {allItems} tabsOn={deskBar} {statusSnip} />
 </div>
 <div class="body">
 <div class="col" bind:this={colEl}>
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-{#if !tabsInBar}<div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div>{#if !deskBar}{@render statusEl(false, false)}{/if}</div>{/if}
+<div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div>{#if !deskBar}{@render statusEl(false, false)}{/if}</div>
 {#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k + c.key)}<Chip label={c.label} selected onclick={() => dropLabel(c.k, c.key)} onremove={() => dropLabel(c.k, c.key)} />{/each}</div>{/if}
-<p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
+<p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr-only">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr-only">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr-only">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="listbox" bind:this={cols.listEl} onscroll={() => { nearEnd(); scrolled = (cols.listEl?.scrollTop ?? 0) > 0; }} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
 {#if (pickedRows.length || selecting) && !watch}
@@ -611,7 +609,6 @@
 </div></div>
 {#snippet morePop()}<DlMorePop {notes} {dls} {watch} held={deskBar && !watch ? to('/library/held') : ''} onlimit={deskBar && !watch ? onlimit : undefined} free={deskBar && dls.freeAll.length ? freeSize(Math.min(...dls.freeAll)) : ''} eta={deskBar ? etaWords : ''} />{/snippet}
 {#snippet statusEl(bar: boolean, hs: boolean)}<DlStatus {bar} {hs} idle={sum.speed === 0 && upSum === 0} down="{bytes(sum.speed)}/s" up={noUp ? '' : `${bytes(upSum)}/s`} eta={etaWords} free={dls.freeAll.length ? freeSize(Math.min(...dls.freeAll)) : ''} today={dls.sumOf('day_down') ? bytes(dls.sumOf('day_down')) : ''} session={dls.sumOf('session_down') ? bytes(dls.sumOf('session_down')) : ''} review={reviewShown(watch, toReview)} onreview={openReview} more={morePop} limit={Number.isFinite(capNow) ? `${bytes(capNow)}/s` : ''} onlimit={watch ? undefined : onlimit} held={watch || bar ? '' : to('/library/held')} />{/snippet}
-{#snippet tabsSnip()}<!-- svelte-ignore a11y_no_static_element_interactions --><div class="capt" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div></div>{/snippet}
 {#snippet statusSnip(hs: boolean)}{@render statusEl(true, hs)}{/snippet}
 <div class="vh"><span data-testid="sb-health">{dls.health}</span></div>
 </div>
@@ -647,9 +644,6 @@
 	.tabrow::-webkit-scrollbar { display: none; }
 	.tabrow { container: tr / inline-size; }
 	.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-	.capt .tabs { height: 44px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-	.capt .tab { height: 40px; }
-	.capt .pw, .capt .tab, .capt .stab { border-radius: var(--r-btn); }
 	.tabs { display: flex; flex: none; align-items: center; gap: 2px; width: max-content; height: 36px; box-sizing: border-box; padding: 2px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.pw { display: flex; align-items: center; flex: none; border-radius: calc(var(--r-btn) - 2px); background: transparent; transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 	.pw.on { background: var(--hl-bg); box-shadow: var(--hl-shadow, none); }
@@ -667,7 +661,7 @@
 	.stab:hover { color: var(--hl-fg); }
 	.stab.on { background: color-mix(in srgb, var(--text) 12%, transparent); color: var(--text); }
 	.pw.leaf .tab { background: none; color: var(--hl-fg); }
-	.tabs { --hl-bg: var(--surface-3, var(--surface-2)); --hl-fg: var(--text); --hl-shadow: none; --hl-line: var(--line-strong); --hl-sub: color-mix(in srgb, var(--text) 86%, var(--hl-bg)); --hl-sub-on-bg: var(--accent-soft); --hl-sub-on-fg: color-mix(in srgb, var(--accent-text) 85%, var(--text)); }
+	.tabs { --hl-bg: var(--seg-thumb); --hl-fg: var(--text); --hl-shadow: none; --hl-line: var(--line-strong); --hl-sub: color-mix(in srgb, var(--text) 86%, var(--hl-bg)); --hl-sub-on-bg: var(--accent-soft); --hl-sub-on-fg: color-mix(in srgb, var(--accent-text) 85%, var(--text)); }
 	/* Dark theme lightens the red words so they read on the grey pill. */
 	:global(:root[data-theme='dark']) .tabs { --hl-sub-on-fg: color-mix(in srgb, var(--accent-text) 15%, var(--text)); }
 	@media (prefers-color-scheme: dark) {

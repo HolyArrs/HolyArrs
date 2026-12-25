@@ -219,7 +219,7 @@
 	.pills :global(.ui-btn:not(.primary)) { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 10%, transparent); }
 	.pills :global(.ui-btn:not(.primary):hover:not(:disabled)) { background: var(--surface-2); }
 	/* Why a plugin is off: a small chip, not loose text. */
-	.schip { align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px 0 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--wait) 14%, var(--surface-1)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 32%, var(--line)); color: var(--text); font-size: 12px; font-weight: 600; }
+	.schip { align-self: center; display: inline-flex; align-items: center; gap: 6px; background: color-mix(in srgb, var(--wait) 14%, var(--surface-1)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 32%, var(--line)); color: var(--text); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.meta .schip { min-height: 22px; padding: 0 8px 0 7px; font-size: 11px; }
 	.schip > span { display: inline-block; }
 	.schip > span::first-letter { text-transform: uppercase; }
@@ -295,13 +295,13 @@
 	.clean.tabbed { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'bd' 'ex'; }
 	.tabbed .dhead { padding-inline-end: 48px; }
 	.a-body { grid-area: bd; display: grid; gap: var(--s-4); min-width: 0; align-content: start; }
-	.cnt { margin-inline-start: 4px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font-size: 12px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+	.cnt { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: 4px; background: var(--surface-2); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	.evi details > summary { list-style: none; display: flex; gap: var(--s-2); align-items: center; cursor: pointer; min-height: 24px; }
 	.evi details > summary::-webkit-details-marker { display: none; }
 	.evi details > summary > :global(svg:last-child) { color: var(--text-muted); transition: rotate 150ms ease-out; flex: none; }
 	.evi details[open] > summary > :global(svg:last-child) { rotate: 180deg; }
 	.evs { list-style: none; margin: 8px 0 0; padding: 0 0 0 23px; display: flex; flex-wrap: wrap; gap: 4px 6px; }
-	.evs li { padding: 1px 8px; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); font-size: 12px; white-space: nowrap; }
+	.evs li { display: inline-flex; align-items: center; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.can li.chg > :global(svg), .priv > :global(svg) { color: var(--wait) !important; }
 	.ptag { flex: none; margin-inline-start: auto; padding-inline-start: 8px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 	.also { display: flex; gap: 8px; align-items: flex-start; margin: 0; }

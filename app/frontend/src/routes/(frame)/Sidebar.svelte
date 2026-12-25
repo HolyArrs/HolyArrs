@@ -149,7 +149,7 @@
 		position: fixed; z-index: 40; inset-block: 0; inset-inline: 0 auto; width: var(--w); display: flex; flex-direction: column;
 		padding: 10px 10px 10px; background: var(--sidebar-bg); border-inline-end: 1px solid var(--line);
 		-webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-		/* Folding and opening is one move: the width, the content beside it (AppShell), the frosted frame and the section headings all
+		/* Folding and opening is one move: the width, the content beside it (AppShell) and the section headings all
 		   start on the same frame with the same duration and curve. Icons and the logo stay put at the left; only words fade.
 		   Opening: the words fade in a beat later, once there is room for them. Folding: they fade out quickly, at once. */
 		transition: width var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), box-shadow var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out));
@@ -199,7 +199,7 @@
 	.acc + .acc { margin-top: 16px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 4px; padding: 0 10px 0 12px; color: var(--text-muted); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
-	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
+	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); }
 	/* Folded: the group name row takes no room, so each line sits halfway between its two groups. */
 	.collapsed .acc-row { justify-content: center; padding: 0; height: 0; overflow: hidden; }
 	/* Folded: the heading word leaves the row (so the flag centres) but stays where it was while it fades. */

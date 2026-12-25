@@ -644,7 +644,7 @@
 	.showing .sw b { font: var(--t-headline); font-size: 15px; }
 	.showing .sw { flex: 1; }
 	.showing .sw span { color: var(--text-muted); font: var(--t-footnote); }
-	.showing .n { flex: none; min-width: 24px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: center; }
+	.showing .n { display: inline-flex; align-items: center; justify-content: center; flex: none; background: var(--surface-2); color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: center; min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	.showing button.on .n { background: var(--surface-3); color: var(--text); }
 	/* Today, once it shows: a soft ring pulses twice so the eye finds it. */
 	.today-btn { display: inline-flex; border-radius: var(--r-btn); animation: today-ping 1.2s var(--ease-out) 2; }

@@ -43,7 +43,7 @@
 	});
 	const answer = $derived(settingsNow.answer);
 
-	const tone = (s: GroupState) => (s === 'attention' ? 'fail' : s === 'unset' ? 'wait' : s === 'ok' ? 'ok' : '');
+	const tone = (s: GroupState) => (s === 'attention' || s === 'unset' ? 'wait' : s === 'ok' ? 'ok' : '');
 	// Cards that moved to their own Profile page, and Logs on Status.
 	const moved: Record<string, string> = { 'twofactor-me': '/settings/account', 'sessions-me': '/settings/account', 'alerts-me': '/settings/my-alerts' };
 	const link = (r: SettingEntry) => (r.href === '/settings/logs' ? to('/health') + '?tab=logs' : to(moved[r.anchor] ?? r.href) + (r.anchor ? `#${r.anchor}` : ''));

@@ -115,6 +115,7 @@
 			return { key: d.key, main, ins, quiet, events: d.rows.reduce((n, r) => n + r.events.length, 0), failed: d.rows.filter((r) => rowStep(r).failed).length };
 		});
 	});
+	let stripReady = $state(false);
 	let older = $state(false);
 	const dayShown = $derived(older ? days : days.slice(0, OPEN_DAYS));
 	const hidden = $derived(days.length - dayShown.length);
@@ -293,8 +294,8 @@
 <Frame {feed} {empty} {onall} count={false} onretry={reload} onmore={() => { feed.manual = true; void feed.load(filter, kinds, feed.next, true); }}>
 	<div class="split" class:side={panelOn} data-testid="look-days">
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div class="left" bind:this={list} onkeydown={key}>
-			<FailedStrip />
+		<div class="left" class:wait={!stripReady} bind:this={list} onkeydown={key}>
+			<FailedStrip bind:ready={stripReady} />
 			{#each dayShown as d (d.key)}
 				<section class="dg" aria-labelledby="day-{d.key}">
 					<div class="dh">
@@ -366,10 +367,12 @@
 	.split.side ~ :global(.more) { padding-right: 424px; }
 	.left { min-width: 0; display: grid; align-content: start; }
 	.dh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 28px 0 12px; }
+	/* The strip on top is read on its own: the days wait for it, so they never drop 70px under the reader. */
+	.left.wait { visibility: hidden; }
 	.left > .dg:first-child > .dh, :global(.fs) + .dg > .dh { margin-top: 0; }
 	.dh h2 { margin: 0; font: 700 20px/1.2 var(--font-ui); letter-spacing: -.01em; color: var(--text); }
 	.dh small { color: var(--text-muted); font: 500 13px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
-	.dh b { color: var(--wait-text); font-weight: 600; }
+	.dh b { color: var(--fail-text); font-weight: 600; }
 	.card { min-width: 0; padding: 0; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
 	.sr { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 8px 20px; border: 0; background: none; color: var(--text); text-align: start; font: inherit; cursor: pointer; box-sizing: border-box; }
 	.xp { background: color-mix(in srgb, var(--text) 3%, transparent); box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--text) 10%, transparent); }
@@ -387,8 +390,8 @@
 	.tx small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.rt { display: inline-flex; align-items: center; gap: 12px; flex: none; margin-inline-start: auto; }
 	time { flex: none; color: var(--text-muted); font: 500 14px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
-	.fl { display: inline-flex; align-items: center; gap: 6px; color: var(--wait-text); font: 600 13px/1 var(--font-ui); white-space: nowrap; }
-	.fl::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--wait); }
+	.fl { display: inline-flex; align-items: center; gap: 6px; color: var(--fail-text); font: 600 13px/1 var(--font-ui); white-space: nowrap; }
+	.fl::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--fail); }
 	.chv { display: inline-flex; flex: none; margin-inline-start: auto; color: var(--text-muted); }
 	.fold { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 20px; border: 0; background: none; color: var(--text-muted); font: 600 14px/1 var(--font-ui); box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--text) 10%, transparent); cursor: pointer; }
 	.fold:hover { color: var(--text); }

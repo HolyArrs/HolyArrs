@@ -162,7 +162,7 @@
 	.pnm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: var(--t-footnote); }
 	.types { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: 12px; border-radius: var(--r-btn); background: var(--surface-2); }
 	.pm { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 6px; vertical-align: 1px; border-radius: calc(3px * var(--radius-scale, 1)); background: var(--surface-3); color: var(--text-muted); font-size: 9px; font-weight: 700; line-height: 1; }
-	.kt { display: inline-block; box-sizing: border-box; height: 16px; margin-right: 6px; padding: 0 5px; vertical-align: 1px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-3); color: var(--text); font: var(--t-caption); font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap; }
+	.kt { display: inline-flex; align-items: center; box-sizing: border-box; margin-right: 6px; vertical-align: 1px; border: 1px solid var(--line); background: var(--surface-3); color: var(--text); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.drow { display: block; border-bottom: 1px solid var(--line); }
 	.tg { position: relative; align-self: stretch; }
 	.pk { position: absolute; left: 4px; top: 50%; width: 16px; height: 16px; margin: -8px 0 0; accent-color: var(--accent); opacity: 0; cursor: pointer; z-index: 2; transition: opacity 120ms var(--ease-out); }
@@ -185,7 +185,7 @@
 	.tt .ver { flex: none; }
 	.rel { color: var(--text-muted); font: var(--t-caption); }
 	.pkc { margin-inline-end: 6px; padding: 0 5px; border-radius: calc(4px * var(--radius-scale, 1)); background: var(--surface-3); color: var(--text); }
-	.ver { margin-left: 6px; padding: 0 5px; border-radius: calc(4px * var(--radius-scale, 1)); background: var(--surface-3); color: var(--text-muted); font: var(--t-caption); }
+	.ver { display: inline-flex; align-items: center; margin-left: 6px; background: var(--surface-3); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.prg { position: relative; display: flex; align-items: center; height: 14px; white-space: nowrap; padding: 0 6px; border-radius: calc(4px * var(--radius-scale, 1)); overflow: hidden; background: var(--surface-3); color: var(--text); font-size: 10px; line-height: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 	.prg i { position: absolute; inset: 0; background: var(--ok); opacity: 0.5; transition: transform var(--dur-slow) var(--ease-out); }
 	.prg.go i { background: var(--info); }
@@ -229,7 +229,7 @@
 	.kcell, .pcell { display: flex; align-items: center; min-width: 0; }
 	.kcell .kt.none { color: var(--text-muted); }
 	.kcell .kt.wide { justify-content: flex-start; }
-	.kp { padding: 1px 7px; border-radius: var(--r-pill); font: var(--t-caption); font-weight: 600; color: color-mix(in srgb, var(--kc) 70%, var(--text)); background: color-mix(in srgb, var(--kc) 16%, transparent); overflow: hidden; text-overflow: ellipsis; }
+	.kp { display: inline-block; box-sizing: border-box; color: color-mix(in srgb, var(--kc) 70%, var(--text)); background: color-mix(in srgb, var(--kc) 16%, transparent); overflow: hidden; text-overflow: ellipsis; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); line-height: var(--tag-h); }
 	.kp[data-k='film'] { --kc: var(--wait); }
 	.kp[data-k='tv'] { --kc: var(--info); }
 	.kp[data-k='music'] { --kc: var(--ok); }
@@ -273,7 +273,7 @@
 	.sw1 .n { display: inline-flex; align-items: center; gap: 4px; }
 	.sw1 .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 	.sw1 .dot.p { background: var(--info); }
-	.sw1 .rp { justify-self: start; padding: 1px 6px; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text-muted); font: var(--t-caption); font-weight: 500; font-variant-numeric: tabular-nums; }
+	.sw1 .rp { display: inline-flex; align-items: center; justify-self: start; background: var(--surface-3); color: var(--text-muted); font-variant-numeric: tabular-nums; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.sw1 .rp.good { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok-text); }
 	.pt { gap: 3px; padding: 8px 0; }
 	@media (min-width: 641px) {

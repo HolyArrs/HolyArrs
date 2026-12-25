@@ -234,7 +234,6 @@
    fixed left column (--l-w), right-aligned against the control; controls share one wide width (--c-w) with help under them; a switch
    has its help on the same line beside it. Long path and pattern boxes (mono) get more room. */
 .settings-shell.settings-shell .settings-content.settings-content.settings-content { --l-w: 304px; --c-w: 360px; --c-wide: 560px; --c-gap: 20px; }
-.settings-shell.settings-shell .settings-content { row-gap: 32px; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings.danger > header h2 { color: var(--fail-text); }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
@@ -330,7 +329,7 @@
 .settings-shell.settings-shell .settings-content.settings-content.settings-content .cmd { background: none; padding-inline: 0; border-radius: 0; }
 /* Group titles and Advanced read as section titles too: 18px semibold, text colour, full-width line under them (Advanced keeps its chevron). */
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings :is(.ui-group > .ui-group-label, fieldset > legend) { display: block; width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line) !important; font: 600 18px/1.3 var(--font-ui); color: var(--text); }
-.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { display: flex; align-items: center; gap: 6px; min-height: var(--c-h); padding: 0; }
 /* One fold for extra settings everywhere: "Advanced" in the quiet 15px muted style, not a second card title. */
 /* Particle themes put a band of the page colour behind a section's heading (settings +layout.svelte). Give the words their room above them again (none at the sides, so the heading lines up with the rows), and keep its bottom corners square so the line under the heading runs straight. */
 :root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 6px 0 8px; border-radius: var(--r-sm) var(--r-sm) 0 0; }

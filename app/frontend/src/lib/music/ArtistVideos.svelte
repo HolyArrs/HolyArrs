@@ -90,7 +90,7 @@
 	.vcard:hover img { transform: scale(1.04); }
 	.glyph { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgb(0 0 0 / 45%); border: 1px solid rgb(255 255 255 / 35%); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform var(--dur) var(--ease-spring), background var(--dur-fast) var(--ease-out); }
 	.vcard:hover .glyph { transform: scale(1.1); background: rgb(0 0 0 / 60%); }
-	.len { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: var(--r-sm); background: rgb(0 0 0 / 60%); color: #fff; font: 600 11.5px/1.3 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.len { display: inline-flex; align-items: center; position: absolute; right: 8px; bottom: 8px; background: rgb(0 0 0 / 60%); color: #fff; font-variant-numeric: tabular-nums; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.vcard:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-btn); }
 	.vname { font: 600 14px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@media (prefers-reduced-motion: reduce) { .pic img, .glyph { transition: none; } }

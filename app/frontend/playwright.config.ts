@@ -41,6 +41,8 @@ export default defineConfig({
 		{ name: 'desktop', testMatch: '**/whole-app/app.spec.ts', grepInvert: firstRun, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A Library title opens from its stored record while the metadata server is down.
 		{ name: 'metadatadown', testMatch: '**/discover/title-metadata-down.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Controls stay where they are when one is pressed, and phone pages do not jump as they load.
+		{ name: 'steadylayout', testMatch: '**/whole-app/steady-layout.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'musicplaceholder', testMatch: '**/music/music-placeholder.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'phone', testMatch: '**/whole-app/phone.spec.ts', use: { ...devices['Pixel 7'] }, dependencies: ['desktop'] },
 		{ name: 'accounts', testMatch: '**/accounts/accounts.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

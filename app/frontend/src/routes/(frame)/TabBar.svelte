@@ -41,6 +41,6 @@
 	.tab:not(.active) :global(.icon) { color: var(--text-muted); }
 	.tab:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.ic { position: relative; display: grid; place-items: center; }
-	.count { position: absolute; top: -4px; left: 14px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--accent-fill); color: var(--text-on-red); font: 600 10px/1 var(--font-ui); }
-	.dot { position: absolute; top: -1px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+	.count { position: absolute; top: -4px; left: 14px; display: grid; place-items: center; background: var(--accent-fill); color: var(--text-on-red); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
+	.dot { position: absolute; top: -1px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); box-shadow: 0 0 0 2px var(--bg); }
 </style>

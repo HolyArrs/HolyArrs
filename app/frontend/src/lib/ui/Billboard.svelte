@@ -264,7 +264,6 @@
 	.quiet .fold { grid-template-rows: minmax(0, 0fr); opacity: 0; pointer-events: none; }
 	.quiet.reveal:hover .fold, .quiet.reveal:focus-within .fold { grid-template-rows: minmax(0, 1fr); opacity: 1; pointer-events: auto; }
 	.content { --title-h: clamp(80px, 10vw, 140px); min-height: 0; }
-	.ui-billboard:has(> .top) .content { --title-h: clamp(64px, 8vw, 130px); }
 	.heading { transform-origin: left bottom; transition: transform var(--dur-hero) var(--ease-in-out); }
 	.quiet .heading { transform: scale(.8); }
 	.meta { transform-origin: left center; transition: transform var(--dur-hero) var(--ease-in-out); }

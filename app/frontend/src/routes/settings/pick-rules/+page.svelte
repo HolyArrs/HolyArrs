@@ -9,6 +9,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
+	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { OwnTraits } from '#lib/downloads/index.ts';
 	import { NameCheck } from '#lib/mediafiles/index.ts';
@@ -101,12 +102,7 @@
 		{#if rules.length === 0}
 			<EmptyState icon="star" title={t('settings.pickRules.none')} text={t('settings.pickRules.noneText')} action={mayEdit ? { label: t('settings.pickRules.add'), href: to('/settings/pick-rules/new'), icon: 'plus' } : undefined} />
 		{:else}
-			<div class="tabs" role="tablist" aria-label={t('settings.pickRules.types')}>
-				<button type="button" role="tab" aria-selected={tab === 'all'} class:on={tab === 'all'} onclick={() => (tab = 'all')}>{t('settings.pickRules.allTypes')}</button>
-				{#each kindChoices as [k, word] (k)}
-					<button type="button" role="tab" aria-selected={tab === k} class:on={tab === k} onclick={() => (tab = k)}>{word}</button>
-				{/each}
-			</div>
+			<div class="tabs"><SegmentedControl fit options={[{ value: 'all' as typeof tab, label: t('settings.pickRules.allTypes') }, ...kindChoices.map(([k, word]) => ({ value: k as typeof tab, label: word }))]} bind:value={tab} label={t('settings.pickRules.types')} /></div>
 			<ul class="rows" data-testid="pick-rules">
 				{#each shownRules as r (r.id)}
 					<li data-testid="pick-rule">
@@ -169,15 +165,9 @@
 </Sheet>
 
 <style>
-	.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
-	.tabs button { min-height: 36px; padding: 0 14px; border-radius: calc(10px * var(--radius-scale, 1)); color: var(--text-muted); font: var(--t-callout); font-weight: 500; }
-	.tabs button.on { color: var(--text); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
+	.tabs { margin: 4px 0 10px; }
 	.where { display: flex; flex-direction: column; gap: 8px; font: var(--t-callout); }
 	.where :global(a) { color: var(--accent-text); font-weight: 600; }
 	.meta { display: block; }
 	.acts { display: flex; align-items: center; gap: 4px; flex: none; }
-	@media (max-width: 520px) {
-		.rows > li { flex-wrap: wrap; }
-		.acts { width: 100%; justify-content: flex-end; }
-	}
 </style>

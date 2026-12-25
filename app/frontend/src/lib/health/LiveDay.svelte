@@ -156,7 +156,7 @@
 	.day { display: flex; flex-direction: column; min-width: 0; height: 100%; container-type: inline-size; }
 	h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 13px/1.2 var(--font-ui); color: var(--text-muted); white-space: nowrap; overflow: hidden; min-width: 0; }
 	.rg { min-width: 0; overflow: hidden; font-size: 11.5px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-	.st { flex: none; }
+	.st { display: inline-flex; align-items: center; flex: none; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.st { margin-inline-start: auto; padding: 2px 9px; border-radius: var(--r-pill); background: var(--surface-2, var(--surface-1)); font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
 	.st.on { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
 	/* A narrow chart (phones): the header takes two lines instead of cutting the time range and the hidden count. */

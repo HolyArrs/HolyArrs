@@ -47,6 +47,9 @@
 	let picked = $state<number | null>(null);
 	let genreAnswer = $state<TopAnswer | null>(null);
 	let loading = $state(true);
+	// Some regions have no list. After one empty answer the row stops holding a place it would only give up again.
+	const EMPTY = 'holyarrs.top-services-empty';
+	const hold = (() => { try { return localStorage.getItem(EMPTY) !== '1'; } catch { return true; } })();
 	const chips = $derived(serviceChips(answer?.services ?? [], used));
 	const row = $derived<ServiceTopRow | undefined>(chips.find((c) => c.service === picked) ?? chips[0]);
 	const ranked = $derived(!genre && !!row?.ranked);
@@ -66,6 +69,7 @@
 		loading = true;
 		try {
 			answer = await api.get<ServiceTopAnswer>(serviceTopPath(type, region), mine.signal);
+			try { localStorage.setItem(EMPTY, answer.services?.length ? '0' : '1'); } catch { /* Only the placeholder depends on it. */ }
 		} catch {
 			if (!mine.signal.aborted) answer = null;
 		} finally {
@@ -127,7 +131,7 @@
 {/snippet}
 
 <!-- With no list at all (a cold metadata server) the row is left out, never shown empty. -->
-{#if loading || chips.length > 0}
+{#if (loading && hold) || chips.length > 0}
 	<section class="top" data-testid="top-services-row" data-row="top_services">
 		<!-- A new list starts at rank 1, not where the last one was scrolled to. -->
 		{#key `${row?.service ?? ''}|${type}|${genre?.id ?? ''}`}

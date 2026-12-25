@@ -252,7 +252,7 @@
 
 <style>
 	.es { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-	.es-chip { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); background: rgb(0 0 0 / 45%); color: #fff; font: 600 12.5px/1 var(--font-ui); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+	.es-chip { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 7px; background: rgb(0 0 0 / 45%); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.es-chip .es-dot { background: var(--ok); }
 	.es-subs :global(.card) { padding: 0; background: none; box-shadow: none; border: 0; }
 	.es-subs { position: relative; display: grid; gap: 16px; padding-top: 34px; }
@@ -296,7 +296,7 @@
 	.es-file p { margin: 0; }
 	.es-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 	.es-badges b { margin-right: 4px; font: 700 15px/1.2 var(--font-ui); }
-	.es-badge, .es-lang { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: calc(5px * var(--radius-scale, 1)); border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); color: var(--text-muted); font: 700 11px/1 var(--font-ui); letter-spacing: .03em; }
+	.es-badge, .es-lang { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.es-lang { border-radius: calc(99px * var(--radius-scale, 1)); }
 	.es-q { font: 600 14px/1 var(--font-ui); }
 	.es-meta { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }

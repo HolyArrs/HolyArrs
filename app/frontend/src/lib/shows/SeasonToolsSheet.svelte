@@ -154,6 +154,6 @@
 	.st-main b { font: 600 13px/1.3 var(--font-mono, ui-monospace, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.st-main small { color: var(--text-muted); font: 500 12.5px/1.2 var(--font-ui); }
 	.st-langs { display: flex; gap: 4px; }
-	.st-langs span { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: calc(99px * var(--radius-scale, 1)); border: 1px solid color-mix(in srgb, var(--text) 28%, transparent); color: var(--text-muted); font: 700 10.5px/1 var(--font-ui); }
+	.st-langs span { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 28%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.st-tl li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font: 500 14px/1.35 var(--font-ui); }
 </style>

@@ -10,10 +10,15 @@
 	import { fineCheck, tabKinds } from './history-tabs.ts';
 	import { dirQuery, readSearch, whenFrom, rowStep } from './history-search.ts';
 
+	/** True once the strip knows whether it shows, so the list under it can appear at its final place. */
+	let { ready = $bindable(false) }: { ready?: boolean } = $props();
 	const week: HistoryFilter = { from: whenFrom(7), hideFeed: true, groups: [], limit: 200, offset: 0 };
 	const kinds = tabKinds('problems');
 	const feed = new EventFeed(200);
 	const reload = () => feed.load({ ...week, from: whenFrom(7) }, kinds);
+	$effect(() => {
+		if (feed.loaded) ready = true;
+	});
 	onMount(() => {
 		untrack(reload);
 		return feed.watch(reload);
@@ -63,7 +68,7 @@
 
 <style>
 	.fs { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 18px; padding: 0 14px; border-radius: 14px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
-	.d { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wait); }
+	.d { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fail); }
 	b { flex: none; font: 600 15px/1.2 var(--font-ui); color: var(--text); white-space: nowrap; }
 	.why { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.sp { flex: 1; }

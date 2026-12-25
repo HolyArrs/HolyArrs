@@ -686,7 +686,7 @@
 		.wide-only { display: none; }
 		.phone-only { display: flex; }
 		.note { order: 3; flex-basis: 100%; }
-		.note:empty:not(.pending) { display: none; }
+		.note:empty:not(.pending, .hold) { display: none; }
 	}
 	/* Phones: Search and Explore become two round buttons beside the switch; the note goes under them and keeps its line when there is a switch, so Home and System start at the same height. */
 	@media (max-width: 767px) {
@@ -695,7 +695,7 @@
 		.top-row :global(.ui-seg) { flex: 1; }
 		.top-row :global(.ui-seg button) { min-height: 44px; }
 		.note { order: 3; flex-basis: 100%; font: var(--t-subhead); min-height: 1.35em; }
-		.note:empty:not(.pending) { display: none; }
+		.note:empty:not(.pending, .hold) { display: none; }
 }
 
 	.up-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; border-radius: calc(12px * var(--radius-scale, 1)); color: inherit; }
@@ -706,7 +706,7 @@
 	.up-in { font: 600 12px / 1.3 var(--font-ui); color: var(--accent-text); font-variant-numeric: tabular-nums; }
 	.up-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
 	.up-name b { min-width: 0; font: 600 14px / 1.35 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.up-tag { flex: none; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: calc(6px * var(--radius-scale, 1)); font: 500 12px / 1.45 var(--font-ui); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+	.up-tag { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--line-strong); color: var(--text-muted); font-variant-numeric: tabular-nums; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.up-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font: var(--t-footnote); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.boxed { display: block; --gutter: 18px; padding: 18px var(--gutter) 4px; border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	/* The same card width and gap as Coming up: the row inside the box, less its padding. */
