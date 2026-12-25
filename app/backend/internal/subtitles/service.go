@@ -65,6 +65,10 @@ type Service struct {
 	// makeMu keeps the make cap's count and the enqueue together, so two
 	// searches at once can't both take the last place.
 	makeMu sync.Mutex
+	// changeMu lets one Sync, UndoSync, CleanOne or TurnDown at a time read a subtitle and
+	// write it back, so two at once can't both start from the same text. A look
+	// takes it too, so it never sees a change halfway.
+	changeMu sync.Mutex
 }
 
 func (s *Service) event(ctx context.Context, e *domain.Event) {
@@ -364,9 +368,10 @@ func (s *Service) look(ctx context.Context, fc *fileCtx, by domain.Actor) (Statu
 	// Recover an interrupted save before scanning beside files. Recovery may put
 	// a held subtitle back, and scanning first would see a stale empty folder and
 	// mark the restored row gone.
-	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		return s.finishSaves(ctx, tx, fc)
-	}); err != nil {
+	s.changeMu.Lock()
+	err := s.Store.Write(ctx, func(tx *sql.Tx) error { return s.finishSaves(ctx, tx, fc) })
+	s.changeMu.Unlock()
+	if err != nil {
 		return st, err
 	}
 	wish, err := WishFor(ctx, s.Store.Read(), fc.title.ID, fc.version.ID, fc.item.ID)
@@ -392,12 +397,20 @@ func (s *Service) look(ctx context.Context, fc *fileCtx, by domain.Actor) (Statu
 			stampOK = false
 		}
 	}
+	wanted := judged(fc.video(), fc.file.MediaInfo, wish.Wants).wanted(wish.Wants) // may read the video
+	// From here to the rows no change to a subtitle may come in between.
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	beside, err := besideFiles(fc)
 	if err != nil {
 		return st, err
 	}
+	replaced, err := s.replacedByOthers(ctx, fc)
+	if err != nil {
+		return st, err
+	}
 	st.Haves = append(append(st.Haves, inside...), beside...)
-	st.Missing = Missing(judged(fc.video(), fc.file.MediaInfo, wish.Wants).wanted(wish.Wants), st.Haves)
+	st.Missing = Missing(wanted, st.Haves)
 	key := lookKey(wish.Wants, audioOf(fc.file.MediaInfo))
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if !same { // otherwise the recorded built-in rows stay
@@ -428,6 +441,12 @@ func (s *Service) look(ctx context.Context, fc *fileCtx, by domain.Actor) (Statu
 					return err
 				}
 				continue
+			}
+			if replaced[r.ID] {
+				if _, err := tx.ExecContext(ctx, "UPDATE subtitles SET state = 'replaced', updated_at = ? WHERE id = ?", database.FormatTime(now()), r.ID); err != nil {
+					return err
+				}
+				continue // the file there now is recorded below, as found and without a Sync fix
 			}
 			known[*r.RelativePath] = true
 		}

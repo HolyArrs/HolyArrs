@@ -41,7 +41,7 @@ A movie page has a **Subtitles** card. A show page has one for the whole show. E
 | **Languages** | Shows what this title wants and where it comes from: the default languages, the show, or its own. **Change** switches to its own list. An empty own list means no subtitles. |
 | **Look for subtitles** | Searches for what is missing now. |
 | **Choose a subtitle** | Lists every result from every site with its score out of 100 and what matched. **Choose** saves it, whatever its score. |
-| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. **Undo sync** shows next to it after a fix and puts the old file back, while it's still in the holding folder. The synced file then goes to the holding folder, so nothing is lost, and an earlier fix can be undone in turn. History shows the undo. To fix subtitles another app saved too, such as Bazarr's, turn on **Also sync subtitles from other apps** in **Settings > Subtitles**. HolyArrs asks before it changes one, and leaves it alone otherwise. |
+| **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. **Undo sync** shows next to it after a fix and puts the old file back, while it's still in the holding folder. The synced file then goes to the holding folder, so nothing is lost, and an earlier fix can be undone in turn. History shows the undo. To fix subtitles another app saved too, such as Bazarr's, turn on **Also sync subtitles from other apps** in **Settings > Subtitles**. HolyArrs asks before it changes one, and leaves it alone otherwise. The changed file is written anew, so on disk it then belongs to the user HolyArrs runs as. |
 | **Clean** | For SRT subtitles HolyArrs saved. Runs the cleanup steps again with today's settings. **Clean all** does every subtitle of the title. The text before goes to the holding folder. |
 | **Translate** | Next to a missing language, when a translator is set up. Pick a text subtitle beside the video or inside it, and your translator makes the missing one. |
 | **Turn down** | For subtitles HolyArrs saved. The file goes to the holding folder, that subtitle is never picked again for this file, and HolyArrs looks for another. |
@@ -75,7 +75,7 @@ Movie (2020).es.hi.srt
 Movie (2020).fr.forced.ass
 ```
 
-- HolyArrs never overwrites a subtitle file it did not save. That file counts as there.
+- A search never replaces a subtitle file HolyArrs did not save. That file counts as there. Only **Clean** and **Sync fix** change one, and only when you allow it.
 - A subtitle HolyArrs replaces goes to the holding folder first.
 - **Rename files** moves subtitles with their video. If the new name is taken, that subtitle stays and says why.
 - Deleting a title with its files sends its subtitles to the holding folder too.

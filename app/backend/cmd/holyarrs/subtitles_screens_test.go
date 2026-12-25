@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -179,5 +181,59 @@ func TestSubtitleSyncFoundWithoutSettings(t *testing.T) {
 		if v, ok := got["sync_found"].(bool); !ok || v != (on == "true") {
 			t.Fatalf("setting %s, answer %v", on, got)
 		}
+	}
+}
+
+// Another app's subtitle over the API: refused until the owner allows it, then
+// synced and undone, and still that app's own.
+func TestSyncOtherAppsSubtitle(t *testing.T) {
+	t.Parallel()
+	srv, s, _ := setup(t)
+	u := srv.URL + "/api/v1"
+	titleID, fileID, lib := subtitleMovie(t, s)
+	var rel string
+	if err := s.Read().QueryRow("SELECT relative_path FROM files WHERE id = ?", fileID).Scan(&rel); err != nil {
+		t.Fatal(err)
+	}
+	full := filepath.Join(lib, filepath.FromSlash(strings.TrimSuffix(rel, filepath.Ext(rel))+".en.srt"))
+	const theirs = "1\n00:00:01,000 --> 00:00:02,000\nHello there\n\n"
+	if err := os.WriteFile(full, []byte(theirs), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	do(t, "POST", u+"/files/"+itoa(fileID)+"/subtitles/choices", "", 200) // looks at the folder first
+	type row struct {
+		ID                   int64
+		Place, Origin, State string
+		Sync                 map[string]any
+	}
+	present := func() row {
+		t.Helper()
+		var tv struct {
+			Files []struct{ Subtitles []row }
+		}
+		decodeJSON(t, do(t, "GET", u+"/titles/"+itoa(titleID)+"/subtitles", "", 200), &tv)
+		for _, r := range tv.Files[0].Subtitles {
+			if r.Place == "beside" && r.State == "present" {
+				return r
+			}
+		}
+		t.Fatalf("no subtitle beside the video: %+v", tv)
+		return row{}
+	}
+	sync := func(code int) {
+		t.Helper()
+		do(t, "POST", u+"/subtitles/"+itoa(present().ID)+"/sync", `{"offset_ms": 1000}`, code)
+	}
+	sync(409)
+	do(t, "PUT", u+"/settings/subtitles", `{"sync_found": true}`, 200)
+	sync(200)
+	r := present()
+	b, err := os.ReadFile(full)
+	if err != nil || r.Origin != "found" || r.Sync["offset_ms"] != 1000.0 || !strings.Contains(string(b), "00:00:02,000 --> 00:00:03,000") {
+		t.Fatalf("%v %+v %q", err, r, b)
+	}
+	do(t, "POST", u+"/subtitles/"+itoa(r.ID)+"/sync/undo", `{}`, 200)
+	if b, err := os.ReadFile(full); err != nil || string(b) != theirs || present().Origin != "found" {
+		t.Fatalf("undo: %v %q", err, b)
 	}
 }
