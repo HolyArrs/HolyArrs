@@ -29,6 +29,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/plugin-hooks/pages":                 webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/releases":              webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/sections":              webserver.ScopeAdmin,
+	"GET /api/v1/plugin-hooks/theme":                 webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/tools":                 webserver.ScopeAdmin,
 	"GET /api/v1/plugin-hooks/users":                 webserver.ScopeAdmin,
 	"GET /api/v1/plugin-pages":                       webserver.ScopeAdmin,
