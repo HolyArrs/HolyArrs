@@ -60,6 +60,19 @@ func TestShowSearchSendsAnnouncedIDs(t *testing.T) {
 	}
 }
 
+func TestShowSetSameID_TMDBFallback(t *testing.T) {
+	set := showSet{ti: mediafiles.Title{SourceIDs: map[string]string{"tmdb": "44"}}}
+	if !set.sameID(Item{TMDb: 44}) {
+		t.Fatal("expected match on TMDB id")
+	}
+	if set.sameID(Item{TMDb: 99}) {
+		t.Fatal("unexpected match on different TMDB id")
+	}
+	if set.sameID(Item{}) {
+		t.Fatal("unexpected match when release has no ids")
+	}
+}
+
 // An id search that finds nothing at all asks once more by title: a Source
 // may need every id it is sent to match, and one outdated id finds nothing.
 func TestSearch_EmptyIDAnswerSearchesByTitle(t *testing.T) {

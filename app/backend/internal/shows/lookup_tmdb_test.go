@@ -82,3 +82,36 @@ func TestFillTMDBIDsPictureOnlyForSameShow(t *testing.T) {
 		t.Errorf("other: %v %q", list[1].IDs, list[1].Backdrop)
 	}
 }
+
+type fakeShowSearcher struct {
+	hits []metadata.Show
+	full map[string]metadata.Show
+}
+
+func (f fakeShowSearcher) Name() string { return "fake" }
+func (f fakeShowSearcher) SearchShows(context.Context, string) ([]metadata.Show, error) {
+	return f.hits, nil
+}
+func (f fakeShowSearcher) Show(_ context.Context, id string) (metadata.Show, error) {
+	if s, ok := f.full[id]; ok {
+		return s, nil
+	}
+	return metadata.Show{}, metadata.ErrShowNotFound
+}
+
+func TestFindByName_TMDBFallback(t *testing.T) {
+	other := metadata.Show{Name: "Example Show", IDs: map[string]string{"tmdb": "777"}}
+	p := fakeShowSearcher{
+		hits: []metadata.Show{{Name: "Example Show", IDs: map[string]string{"tvmaze": "55", "tmdb": "777"}}},
+		full: map[string]metadata.Show{"tvmaze:55": {Source: "tvmaze", Name: "Example Show", IDs: map[string]string{"tvmaze": "55", "tmdb": "777"}}},
+	}
+	got, ok := findByName(context.Background(), p, "tvmaze", other)
+	if !ok || got.IDs["tvmaze"] != "55" {
+		t.Fatalf("expected match via tmdb id, got %+v ok=%v", got, ok)
+	}
+	// A mismatched TMDB id must not match by name alone.
+	other.IDs["tmdb"] = "888"
+	if _, ok := findByName(context.Background(), p, "tvmaze", other); ok {
+		t.Fatal("unexpected match when tmdb ids differ")
+	}
+}

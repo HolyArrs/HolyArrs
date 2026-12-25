@@ -755,9 +755,9 @@ func narrowEpisodesTx(ctx context.Context, tx *sql.Tx, titleID int64, keepEpisod
 
 // findByName looks a show up on p by the name of the same show found on
 // another source, and reads it by p's own id. It takes a hit only when the
-// TVDB or IMDb id agrees, never on the name alone.
+// TVDB, IMDb or TMDB id agrees, never on the name alone.
 func findByName(ctx context.Context, p metadata.ShowProvider, source string, other metadata.Show) (metadata.Show, bool) {
-	if other.Name == "" || (other.IDs["tvdb"] == "" && other.IDs["imdb"] == "") {
+	if other.Name == "" || (other.IDs["tvdb"] == "" && other.IDs["imdb"] == "" && other.IDs["tmdb"] == "") {
 		return metadata.Show{}, false
 	}
 	hits, err := p.SearchShows(ctx, other.Name)

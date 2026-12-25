@@ -120,3 +120,23 @@ func TestDayStartIsTheStartOfTheDay(t *testing.T) {
 		t.Fatalf("%v %s", d, day)
 	}
 }
+
+func TestSameShowTMDBFallback(t *testing.T) {
+	a := Show{IDs: map[string]string{"tmdb": "999"}}
+	b := Show{IDs: map[string]string{"tmdb": "999"}}
+	if !SameShow(a, b) {
+		t.Fatal("expected match on shared TMDB id")
+	}
+	if SameShow(a, Show{IDs: map[string]string{"tmdb": "1000"}}) {
+		t.Fatal("unexpected match on different TMDB id")
+	}
+	// A copied TVDB or TVMaze id placed in tmdb must not false-match.
+	copied := Show{IDs: map[string]string{"tmdb": "999", "tvdb": "999"}}
+	if SameShow(a, copied) {
+		t.Fatal("unexpected match when tmdb is copied from tvdb")
+	}
+	copiedMaze := Show{IDs: map[string]string{"tmdb": "999", "tvmaze": "999"}}
+	if SameShow(a, copiedMaze) {
+		t.Fatal("unexpected match when tmdb is copied from tvmaze")
+	}
+}
