@@ -367,7 +367,7 @@
 				items.push({ label: t('shows.page.keepNamed', { name: `${code} (${sl.version})` }), checked: on, disabled: busy === `e${ep.id}`, onselect: () => setEpisodeIn(ep, sl.version_id, !on) });
 			}
 		items.push({ kind: 'separator' }, { label: t('shows.tools.delete', { season: code }), icon: 'trash', destructive: true, onselect: () => deleter?.open({ episodeIds: [ep.id], label: code }) });
-		return items;
+		return withPluginActions(items, actionPages, 'episode', title.id, { id: ep.id, files: ep.slots.flatMap((x) => (x.file_id ? [x.file_id] : [])) });
 	}
 
 	function toLibrary() {
