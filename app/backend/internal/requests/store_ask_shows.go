@@ -20,7 +20,10 @@ const (
 		ORDER BY id`
 )
 
-// seasonAiringSQL counts the episodes of a season still to air, an episode
-// with no air date yet among them, as keeping a show up to date does.
+// seasonAiringSQL counts the episodes of a season still to air, and those
+// with no air date yet that have no file in the Version: either way the
+// season is not finished.
 const seasonAiringSQL = `SELECT count(*) FROM items i JOIN parts p ON p.id = i.part_id
-	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ? AND (i.air_date IS NULL OR i.air_date > ?)`
+	LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
+	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ?
+	AND (i.air_date > ? OR (i.air_date IS NULL AND coalesce(s.state, '') NOT IN ('in_library', 'better_wanted')))`

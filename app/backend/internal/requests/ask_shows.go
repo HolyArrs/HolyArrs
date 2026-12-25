@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -28,7 +29,7 @@ var errAskedMeanwhile = errors.New("asked for at the same moment")
 // id: the whole show when seasons is empty, else the chosen seasons. An
 // open ask for the same show joins it (a waiting one takes the new seasons
 // too); a show already in the Library is asked only for the seasons it
-// does not keep up to date yet.
+// does not keep up to date or hold on disk yet.
 func (s *Service) AskShow(ctx context.Context, p Person, id string, seasons []int) (Result, error) {
 	return s.askShowLine(ctx, p, id, seasons, nil, false, false)
 }
@@ -421,11 +422,13 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // notKept lists which of the wanted seasons (empty: every season but
 // specials) a show in the Library does not keep up to date. A show whose
 // own switch is off keeps none, so an ask for it turns it on when approved.
-// In a show that follows new episodes, a season that has finished airing,
-// with a file in the ask's copy (versionID) for every episode, is held
-// already whatever its own switch says: a show added from disk follows
-// only new episodes at first. A season with episodes still to air, or
-// with no air date yet, is asked for, so they come.
+// In a show that follows new episodes, a finished season with a file in
+// the ask's copy (versionID) for every episode is held already whatever
+// its own switch says: a show added from disk follows only new episodes at
+// first. A season with an episode still to air, or with no air date and no
+// file yet, is asked for, so more can come. A copy in a look-only folder
+// can never be turned on or download, so there a season is held once every
+// aired episode has a file.
 func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
 	if len(want) == 0 {
 		var err error
@@ -437,6 +440,7 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 	if err := db.QueryRowContext(ctx, notKeptSQL, titleID).Scan(&showKeep); err != nil {
 		return nil, err
 	}
+	lookOnly := mediafiles.VersionLookOnly(ctx, db, versionID)
 	out := []int{}
 	for _, n := range want {
 		var keep bool
@@ -450,11 +454,11 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 		if err != nil {
 			return nil, err
 		}
-		if showKeep {
-			if keep {
-				continue
-			}
-			held, err := seasonHeld(ctx, db, titleID, versionID, n, now)
+		if showKeep && keep {
+			continue
+		}
+		if showKeep || lookOnly {
+			held, err := seasonHeld(ctx, db, titleID, versionID, n, lookOnly, now)
 			if err != nil {
 				return nil, err
 			}
@@ -467,20 +471,23 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 	return out, nil
 }
 
-// seasonHeld says whether season n has finished airing (no episode still
-// to come or with no air date yet) and every episode has a file in the
-// Version versionID.
-func seasonHeld(ctx context.Context, db querier, titleID, versionID int64, n int, now time.Time) (bool, error) {
-	var airing int
-	if err := db.QueryRowContext(ctx, seasonAiringSQL, titleID, n, database.FormatTime(now)).Scan(&airing); err != nil || airing > 0 {
-		return false, err
+// seasonHeld says whether every aired episode of season n has a file in
+// the Version versionID and, unless that copy is look-only, no episode is
+// still to air and every one with no air date has a file too.
+func seasonHeld(ctx context.Context, db querier, titleID, versionID int64, n int, lookOnly bool, now time.Time) (bool, error) {
+	if !lookOnly {
+		var airing int
+		if err := db.QueryRowContext(ctx, seasonAiringSQL, versionID, titleID, n, database.FormatTime(now)).Scan(&airing); err != nil || airing > 0 {
+			return false, err
+		}
 	}
 	return showReady(ctx, db, titleID, versionID, []int{n}, nil, now)
 }
 
 // showReady says whether every aired episode of the seasons (empty: every
 // season but specials) has a file in the Version versionID (the ask's own
-// copy), with at least one aired. No such copy is not ready.
+// copy), with at least one aired. An episode with a file counts as aired
+// whatever its air date says. No such copy is not ready.
 func showReady(ctx context.Context, db querier, titleID, versionID int64, seasons []int, eps []domain.AskEpisodes, now time.Time) (bool, error) {
 	if versionID == 0 {
 		return false, nil
@@ -511,7 +518,7 @@ func showReady(ctx context.Context, db querier, titleID, versionID int64, season
 	}
 	args = append(args, database.FormatTime(now))
 	var aired, ready int
-	err := db.QueryRowContext(ctx, showReadySQL+strings.Join(or, " OR ")+`) AND i.air_date IS NOT NULL AND i.air_date <= ?`,
+	err := db.QueryRowContext(ctx, showReadySQL+strings.Join(or, " OR ")+`) AND ((i.air_date IS NOT NULL AND i.air_date <= ?) OR s.state IN ('in_library', 'better_wanted'))`,
 		args...).Scan(&aired, &ready)
 	return aired > 0 && aired == ready, err
 }
