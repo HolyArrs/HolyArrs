@@ -663,7 +663,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			s.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason})
 		}
-		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
+		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedTraceData(all, ids, vs, blocked), note))
 		r.SetResult(result)
 	}
 	return nil

@@ -280,6 +280,7 @@
   "GET /api/v1/titles/{id}/search-outcome": "library.read",
   "GET /api/v1/titles/{id}/seasons": "library.read",
   "GET /api/v1/titles/{id}/subtitles": "library.read",
+  "GET /api/v1/titles/{id}/trace": "library.read",
   "GET /api/v1/trailer/batch": "library.extras.read",
   "GET /api/v1/trailer/stream/{id}/manifest.m3u8": "library.extras.read",
   "GET /api/v1/trailer/stream/{id}/seg/{n}": "library.extras.read",

@@ -18,6 +18,7 @@ import (
 
 func (h *Handlers) CopyRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/titles/{id}/copies", h.titleCopies)
+	m.HandleFunc("GET /api/v1/titles/{id}/trace", h.titleTrace)
 	m.HandleFunc("POST /api/v1/titles/{id}/versions/{vid}/adopt", h.adoptMovieCopy)
 	m.HandleFunc("PUT /api/v1/titles/{id}/files/{fid}/choices", h.setCopyChoice)
 	m.HandleFunc("POST /api/v1/titles/{id}/files/{fid}/keep-and-add", h.keepAndAddCopy)

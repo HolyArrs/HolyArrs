@@ -370,6 +370,7 @@ GET /api/v1/titles/{id}/rename see
 GET /api/v1/titles/{id}/search-outcome see
 GET /api/v1/titles/{id}/seasons see
 GET /api/v1/titles/{id}/subtitles see
+GET /api/v1/titles/{id}/trace see
 GET /api/v1/titles/{id}/trailer see
 GET /api/v1/titles/{id}/versions/{vid}/relink see
 GET /api/v1/trailer/batch see

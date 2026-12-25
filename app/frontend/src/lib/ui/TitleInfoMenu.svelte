@@ -10,6 +10,7 @@
 	import ActionMenu from './ActionMenu.svelte';
 	import Icon from './Icon.svelte';
 	import PersonText from './PersonText.svelte';
+	import TitleTraceSheet from './TitleTraceSheet.svelte';
 	import { askedByLine, initial, shortDate, type Asker } from './asked-by.ts';
 	import type { MenuItem } from './Menu.svelte';
 
@@ -19,6 +20,7 @@
 	let info = $state<Keep | null>(null);
 	let o = $state<SearchOutcome | null>(null);
 	let busy = $state(false);
+	let traceOpen = $state(false);
 	const canKeep = $derived(session.can('users'));
 
 	$effect(() => {
@@ -68,6 +70,7 @@
 			.filter((i, n, a) => !('kind' in i && i.kind === 'separator' && n === a.length - 1))
 	);
 	const all = $derived<MenuItem[]>([
+		...(titleId ? [{ label: t('ui.trace.menuLabel'), icon: 'clock' as const, testid: 'title-trace-open', onselect: () => (traceOpen = true) }] : []),
 		...(canKeep && info ? [{ label: t('mediafiles.cleanup.keepLabel'), sub: t('mediafiles.cleanup.keepHint'), icon: 'shield' as const, switch: info.keep, disabled: busy, testid: 'title-keep', onselect: () => void flip() }, ...(items.length ? [{ kind: 'separator' as const }] : [])] : []),
 		...rest
 	]);
@@ -101,6 +104,9 @@
 
 {#if all.length || hasHead}
 	<ActionMenu {label} {caption} icon="more" items={all} width={340} panelClass="meta" head={hasHead ? head : undefined} />
+{/if}
+{#if traceOpen}
+	<TitleTraceSheet bind:open={traceOpen} {titleId} />
 {/if}
 
 <style>
