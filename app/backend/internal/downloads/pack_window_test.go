@@ -623,3 +623,39 @@ func TestPackWindowLeavesOtherSeasonsFiles(t *testing.T) {
 		t.Fatalf("%+v %v", pack, err)
 	}
 }
+
+func TestPackWindowMultiEpisodeRange(t *testing.T) {
+	w, _, _ := packWindowWorld(t, true)
+	ctx := context.Background()
+	var itemID int64
+	if err := w.s.Read().QueryRowContext(ctx, "SELECT item_id FROM slots WHERE id = ?", w.slotID).Scan(&itemID); err != nil {
+		t.Fatal(err)
+	}
+	rel3 := domain.Release{Protocol: "torrent", Name: "Lab.Show.S01E01-E03.1080p.WEB.H264-GRP"}
+	if got := packWindow(ctx, w.s.Read(), rel3, itemID); got != 2 {
+		t.Fatalf("3-episode range packWindow = %d, want 2", got)
+	}
+	rel2 := domain.Release{Protocol: "torrent", Name: "Lab.Show.S01E01-E02.1080p.WEB.H264-GRP"}
+	if got := packWindow(ctx, w.s.Read(), rel2, itemID); got != 0 {
+		t.Fatalf("2-episode range without library copy packWindow = %d, want 0", got)
+	}
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		var verID int64
+		if err := tx.QueryRow("SELECT version_id FROM slots WHERE id = ?", w.slotID).Scan(&verID); err != nil {
+			return err
+		}
+		res, err := tx.Exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, added_at, release_name, origin, placed_by)
+			VALUES ('2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}', '[]', ?, 'Lab Show/e1.mkv', '2026-01-01T00:00:00Z', 'Lab.Show.S01E01', 'imported', 'copy')`, verID)
+		if err != nil {
+			return err
+		}
+		fid, _ := res.LastInsertId()
+		_, err = tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", fid, w.slotID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if got := packWindow(ctx, w.s.Read(), rel2, itemID); got != 2 {
+		t.Fatalf("2-episode range with library copy packWindow = %d, want 2", got)
+	}
+}

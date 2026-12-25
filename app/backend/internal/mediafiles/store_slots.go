@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // EventNeedsDecision is the event kind written when a Slot moves to
@@ -203,4 +204,28 @@ func ChosenForRelease(ctx context.Context, q database.Querier, slotID, releaseID
 	var n int
 	return q.QueryRowContext(ctx, `SELECT count(*) FROM slots WHERE id = ? AND state = 'chosen' AND chosen_release_id = ? AND created_at = ?`,
 		slotID, releaseID, createdAt).Scan(&n) == nil && n > 0
+}
+
+// MultiRangeInLibrary reports whether p is a single-season multi-episode range
+// where at least one episode already has a file in the library for the same version.
+func MultiRangeInLibrary(ctx context.Context, q database.Querier, p releasename.Result, itemID int64) bool {
+	if p.Kind.Value != releasename.KindMultiEpisode || p.Show == nil || len(p.Show.Seasons) != 1 || len(p.Show.Episodes) < 2 {
+		return false
+	}
+	season := p.Show.Seasons[0]
+	for _, ep := range p.Show.Episodes {
+		var n int
+		err := q.QueryRowContext(ctx, `SELECT 1 FROM slots s
+			JOIN items i ON i.id = s.item_id
+			WHERE i.title_id = (SELECT title_id FROM items WHERE id = ?)
+			  AND json_extract(i.numbers, '$.season') = ?
+			  AND json_extract(i.numbers, '$.episode') = ?
+			  AND s.file_id IS NOT NULL
+			  AND s.version_id IN (SELECT version_id FROM slots WHERE item_id = ?)
+			LIMIT 1`, itemID, season, ep, itemID).Scan(&n)
+		if err == nil && n == 1 {
+			return true
+		}
+	}
+	return false
 }

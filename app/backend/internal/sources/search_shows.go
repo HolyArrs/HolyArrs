@@ -289,8 +289,10 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	}
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
+	isWindow := make([]bool, len(all))
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
+	// Pass 1: judge each release.
 	var asks []policyAsk
 	if body.ReleasePolicy != "" && s.ReleasePolicy != nil {
 		set.protected = map[int64]bool{}
@@ -343,6 +345,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		}
 		if ss.Match.Title != nil {
 			set.lines(&ss, rels[i], refs, byItem, rules, turnedFor)
+			isWindow[i] = strings.HasPrefix(ss.GateDetail, "season pack, ")
 		}
 		if len(ss.SlotIDs) == 1 && ss.Current != nil {
 			// Judge compares one Slot's copy: the advice for that Slot.
@@ -354,7 +357,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	}
 	s.refuseLive(ctx, all, vs)
 	if set.window > 0 {
-		packWindow(rels, vs)
+		packWindowWith(rels, vs, isWindow)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
@@ -411,6 +414,10 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		return
 	}
 	partial := pack && set.window > 0 && rel.Protocol == "torrent"
+	if !partial && set.window > 0 && rel.Protocol == "torrent" && p.Kind.Value == releasename.KindMultiEpisode && p.Show != nil && len(p.Show.Seasons) == 1 {
+		hasInLib := slices.ContainsFunc(covered, func(e *epSlot) bool { return e != nil && e.cur != nil })
+		partial = mediafiles.IsMultiEpisodePack(p) || hasInLib
+	}
 	if partial && (p.Kind.Value == releasename.KindMultiSeason || p.Kind.Value == releasename.KindComplete) {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("several_seasons", "holds more than one season; a season pack a few episodes at a time must hold one"))
 		return
@@ -660,12 +667,6 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 // pack, from the earliest, as many as the window. The searched episode must be
 // among them.
 func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, covered []*epSlot, turnedFor func(int64) []string) {
-	for _, e := range covered {
-		if set.packed[e.it.ID] {
-			ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", "this season pack is already being fetched a few episodes at a time"))
-			return
-		}
-	}
 	eps := slices.Clone(covered)
 	slices.SortStableFunc(eps, func(a, b *epSlot) int {
 		if a.ref.Season != b.ref.Season {
@@ -674,11 +675,56 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 		return a.ref.Episode - b.ref.Episode
 	})
 	var win []*epSlot
+	blockedByPack := false
+	// Pass 1: prioritize missing episodes (SlotWanted or the actively searched
+	// target when not SlotBetterWanted) so SlotBetterWanted on already-present
+	// episodes cannot consume the window ahead of them. If any wanted episode
+	// is already held by an active pack, block so the existing pack handles it
+	// (while still allowing updated 1-9 ranges to grab a new E09 when E01-E08
+	// are already imported/seeding in 1-8).
 	for _, e := range eps {
-		if len(win) < set.window && e.sl != nil && e.soon && (set.target[e.sl.ID] || e.kept && e.sl.State == mediafiles.SlotWanted) {
+		if e.sl == nil || !e.soon {
+			continue
+		}
+		isMissing := e.sl.State == mediafiles.SlotWanted && (set.target[e.sl.ID] || e.kept)
+		isNonUpgradeTarget := set.target[e.sl.ID] && e.sl.State != mediafiles.SlotBetterWanted
+		if !isMissing && !isNonUpgradeTarget {
+			continue
+		}
+		if set.packed[e.it.ID] {
+			ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", "this season pack is already being fetched a few episodes at a time"))
+			return
+		}
+		if len(win) < set.window {
 			win = append(win, e)
 		}
 	}
+	// Pass 2: fill any remaining window slots with targeted upgrade episodes
+	// (SlotBetterWanted).
+	if len(win) < set.window {
+		for _, e := range eps {
+			if e.sl == nil || !e.soon || e.sl.State != mediafiles.SlotBetterWanted || !set.target[e.sl.ID] {
+				continue
+			}
+			if set.packed[e.it.ID] {
+				blockedByPack = true
+				continue
+			}
+			if len(win) < set.window {
+				win = append(win, e)
+			}
+		}
+	}
+	if len(win) == 0 && blockedByPack {
+		ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", "this season pack is already being fetched a few episodes at a time"))
+		return
+	}
+	slices.SortStableFunc(win, func(a, b *epSlot) int {
+		if a.ref.Season != b.ref.Season {
+			return a.ref.Season - b.ref.Season
+		}
+		return a.ref.Episode - b.ref.Episode
+	})
 	var target *epSlot
 	for _, e := range win {
 		if set.target[e.sl.ID] {
@@ -721,9 +767,19 @@ func allKept(covered []*epSlot) bool {
 // DUAL) does not push out a pack whose name shows it: ranking prefers that pack
 // (#2541).
 func packWindow(rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict) {
+	packWindowWith(rels, vs, nil)
+}
+
+func packWindowWith(rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict, windowed []bool) {
+	isWin := func(i int) bool {
+		if i < len(windowed) && windowed[i] {
+			return true
+		}
+		return mediafiles.IsWindowPack(rels[i].Parse)
+	}
 	sure, seen := map[int64]bool{}, map[int64]bool{}
 	for i := range vs {
-		if vs[i].Passed && !mediafiles.IsPack(rels[i].Parse) {
+		if vs[i].Passed && !isWin(i) {
 			for _, id := range vs[i].SlotIDs {
 				seen[id] = true
 				sure[id] = sure[id] || !vs[i].AudioUnsure
@@ -735,7 +791,7 @@ func packWindow(rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict) {
 		if vs[i].AudioUnsure {
 			single = seen
 		}
-		if vs[i].Passed && mediafiles.IsPack(rels[i].Parse) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return single[id] }) {
+		if vs[i].Passed && isWin(i) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return single[id] }) {
 			vs[i].Passed, vs[i].Outcome = false, "refused"
 			vs[i].Reasons = append(vs[i].Reasons, matchFail("pack_window", "a season pack; a single episode passed, so it is taken instead"))
 		}

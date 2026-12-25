@@ -90,6 +90,22 @@ func isPack(p releasename.Result) bool {
 // IsPack says a show Release holds one or more whole seasons.
 func IsPack(p releasename.Result) bool { return isPack(p) }
 
+// IsMultiEpisodePack says a show Release is a single-season multi-episode range
+// of at least 3 episodes. Two-episode ranges (S01E01-E02) are left out so
+// dual-episode premieres/finales stored as a single video file are not split.
+func IsMultiEpisodePack(p releasename.Result) bool {
+	return p.Kind.Value == releasename.KindMultiEpisode &&
+		p.Show != nil &&
+		len(p.Show.Seasons) == 1 &&
+		len(p.Show.Episodes) >= 3
+}
+
+// IsWindowPack says a show Release can enter the selective pack_window flow:
+// a whole-season pack or a single-season range of 3+ episodes.
+func IsWindowPack(p releasename.Result) bool {
+	return isPack(p) || IsMultiEpisodePack(p)
+}
+
 // MatchEpisodes finds the episodes of a show that a Release holds, using
 // the show's episode order (aired, daily or absolute). It returns the
 // episodes found and, when some numbers name no episode, why.
