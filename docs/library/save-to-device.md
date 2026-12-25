@@ -41,14 +41,20 @@ The save can carry on where it stopped, if your browser offers to resume it. If 
 **Fix:** ask the owner for the permission, or wait until the file is in the Library.
 
 **Symptom:** the save fails with "not found".
-**Cause:** the file is missing on disk, sits outside its Library folder, or is not the main video file.
-**Fix:** run a rescan of the title, then try again.
+**Cause:** the file is missing on disk, points outside the allowed folders, or is not the main video file.
+**Fix:** check that the file is available, then rescan the title. For a file linked to a streaming mount, see below.
+
+## Save files linked to a streaming mount
+
+If your Library uses symbolic links to files on another mount, enable link following with `HOLYARRS_FOLLOW_LINKS=1` or a Downloader link path pair. Set [`HOLYARRS_LINK_TARGETS`](../reference/env-vars.md) to the media folder as HolyArrs sees it, for example `/mnt/infinidysk`. Restart HolyArrs after changing these settings.
+
+Only list folders you trust for downloads. The link must point to an existing regular file. The saved copy uses the Library filename even when the mount names the file by ID.
 
 ## For experts
 
 <details class="ha-more"><summary>The route and what it checks</summary>
 
-`GET /api/v1/titles/{id}/files/{fid}/save` sends the file as an attachment. HEAD works, and `Range` and `If-Range` let a save resume. The file is found from the Library's own records only, opened inside its Library folder, and must be a regular file; a link out of the folder answers 404.
+`GET /api/v1/titles/{id}/files/{fid}/save` sends the file as an attachment. HEAD works, and `Range` and `If-Range` let a save resume. HolyArrs looks up the file in its Library records. Only a file link can lead outside the Library folder to a trusted mount. A folder link that leads outside answers 404.
 
 - It needs `save_files`. An API key needs the `read` scope and acts within its person's permissions. Plugins can't use it.
 - A title above a Kid's limit, a title whose part is off, a removed title or a file of another title answers 404.

@@ -17,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -78,7 +79,7 @@ var errNotSaveable = errors.New("not saveable")
 
 // save sends one present main file of a title the person may see. A Kid, a
 // side file, a file of another title, one not on disk, a folder or a link
-// out of the Library folder all answer 404.
+// outside the allowed folders all answer 404.
 func (h *FileSaveHandlers) save(w http.ResponseWriter, r *http.Request) {
 	if c, ok := webserver.From(r.Context()); ok && (c.MaxRating != "" || c.Via == "plugin") {
 		webserver.Fail(w, http.StatusNotFound, "not found")
@@ -122,8 +123,7 @@ func fromStart(rng string) bool {
 }
 
 // open finds the file through the Library's own rows only (the request
-// names ids, never a path) and opens it inside its Library folder, so a
-// ".." or a link that leads out of the folder can't be followed. It must be
+// names ids, never a path) and opens it inside an allowed folder. It must be
 // a present main file of a Version of that title, and a regular file.
 func (h *FileSaveHandlers) open(ctx context.Context, titleID, fileID int64) (*os.File, os.FileInfo, string, error) {
 	db := h.Store.Read()
@@ -156,10 +156,8 @@ func (h *FileSaveHandlers) open(ctx context.Context, titleID, fileID int64) (*os
 	return file, st, f.RelativePath, nil
 }
 
-// openInside opens rel under root through os.Root, which refuses absolute
-// paths, ".." and links that lead out of root. It is checked to be a
-// regular file before it is opened (a pipe would block the open) and again
-// after, in case it was swapped in between.
+// openInside confines the save to the Library or an explicitly trusted
+// mount. Only the final file may link out of the Library.
 func openInside(root, rel string) (*os.File, os.FileInfo, error) {
 	if root == "" {
 		return nil, nil, errNotSaveable
@@ -171,6 +169,34 @@ func openInside(root, rel string) (*os.File, os.FileInfo, error) {
 	defer dir.Close()
 	name := filepath.FromSlash(rel)
 	before, err := dir.Stat(name)
+	if err != nil && importer.LinksFollowed() && filepath.IsLocal(name) && filepath.Clean(name) == name {
+		// Readlink checks the parent through the Library root. Open the
+		// resolved target under its own root so a changed link cannot
+		// redirect the download outside the configured mount.
+		if _, err := dir.Readlink(name); err != nil {
+			return nil, nil, errNotSaveable
+		}
+		real, resolveErr := filepath.EvalSymlinks(filepath.Join(root, name))
+		if resolveErr != nil {
+			return nil, nil, errNotSaveable
+		}
+		mount := importer.LinkTargetRoot(real)
+		if mount == "" {
+			return nil, nil, errNotSaveable
+		}
+		name, err = filepath.Rel(mount, real)
+		if err != nil {
+			return nil, nil, errNotSaveable
+		}
+		dir, err = os.OpenRoot(mount)
+		if err != nil {
+			return nil, nil, err
+		}
+		defer dir.Close()
+		before, err = dir.Stat(name)
+	}
+	// Check before opening to avoid blocking on a pipe, and again
+	// afterwards in case the file was swapped.
 	if err != nil || !before.Mode().IsRegular() {
 		return nil, nil, errNotSaveable
 	}
