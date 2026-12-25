@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -138,9 +139,10 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 			return Result{}, err
 		}
 	}
-	// What the Library lacks of what was asked: only that widens an open ask
-	// or makes a new one, so a second person's ask cannot widen one back to
-	// seasons on disk.
+	// What the Library lacks of what was asked: only that joins or widens an
+	// open ask or makes a new one, so a second person's ask does not widen
+	// one back to seasons on disk (a waiting future-only ask still becomes
+	// the whole show).
 	narrowed := vid != 0 && !futureOnly
 	missing, missingEps := want, eps
 	if narrowed {
@@ -435,8 +437,8 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // (versionID) for every aired episode, whatever Keep up to date says: a
 // show added from disk follows only new episodes at first. In a look-only
 // folder, where nothing is ever fetched, a whole-show ask also leaves out
-// seasons with nothing aired once the others are on disk; elsewhere they
-// are asked for, so approving brings them when they air.
+// seasons with nothing aired once a season is on disk; elsewhere they are
+// asked for, so approving brings them when they air.
 func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
 	whole := len(want) == 0
 	if whole {
@@ -482,14 +484,8 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 	if len(notOut) == 0 {
 		return out, nil
 	}
-	if len(out) == 0 && onDiskSeasons > 0 {
-		var lookOnly bool
-		if err := db.QueryRowContext(ctx, lookOnlyCopySQL, versionID).Scan(&lookOnly); err != nil {
-			return nil, err
-		}
-		if lookOnly {
-			return out, nil
-		}
+	if onDiskSeasons > 0 && mediafiles.VersionLookOnly(ctx, db, versionID) {
+		return out, nil
 	}
 	return widen(out, notOut), nil
 }
@@ -497,9 +493,6 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 // onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID:
 // how many episodes have a file there, and how many aired ones have none.
 func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (in, missing int, err error) {
-	if versionID == 0 {
-		return 0, 0, nil
-	}
 	err = db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&in, &missing)
 	return in, missing, err
 }
@@ -511,14 +504,26 @@ func holds(ctx context.Context, db querier, q string, versionID int64, now time.
 	return in > 0 && missing == 0, err
 }
 
-// holdsAll says whether the Version versionID holds every season (empty:
-// every season but specials) and episode asked for, by holds.
+// holdsAll says whether the Version versionID holds every season and
+// episode asked for (both empty: the whole show, where a season with
+// nothing aired and no file is passed over, so long as one is held).
 func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons []int, eps []domain.AskEpisodes, now time.Time) (bool, error) {
 	if len(seasons) == 0 && len(eps) == 0 {
-		var err error
-		if seasons, err = regularSeasons(ctx, db, titleID); err != nil || len(seasons) == 0 {
+		all, err := regularSeasons(ctx, db, titleID)
+		if err != nil {
 			return false, err
 		}
+		held := 0
+		for _, n := range all {
+			in, missing, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
+			if err != nil || missing > 0 {
+				return false, err
+			}
+			if in > 0 {
+				held++
+			}
+		}
+		return held > 0, nil
 	}
 	for _, n := range seasons {
 		if ok, err := holds(ctx, db, ownedSeasonSQL, versionID, now, titleID, n); err != nil || !ok {

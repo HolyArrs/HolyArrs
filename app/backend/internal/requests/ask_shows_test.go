@@ -312,6 +312,15 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 	t.Run("a second person asks too", func(t *testing.T) {
 		r, _ := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		first := asks(t, r, r.ana, 2)
+		// Season 1 picked while that ask waits is refused, and the ask
+		// stays as it is.
+		var in *InLibraryError
+		if _, err := r.svc.AskShowParts(ctx, r.bo, "tmdb:100", []int{1}, nil); !errors.As(err, &in) || !in.Ready {
+			t.Fatalf("bo picks season 1: %v", err)
+		}
+		if a, _ := get(ctx, r.st.Read(), first.Ask.ID); !slices.Equal(a.Seasons, []int{2}) {
+			t.Fatalf("after bo picks season 1 the ask asks for %v, want [2]", a.Seasons)
+		}
 		asks(t, r, r.bo, 2)
 		if a, _ := get(ctx, r.st.Read(), first.Ask.ID); !slices.Equal(a.Seasons, []int{2}) {
 			t.Fatalf("the joined ask asks for %v, want [2]", a.Seasons)
@@ -381,16 +390,23 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		notStarted(t, r, tid, 2)
 		asks(t, r, r.ana, 2)
 		// In a look-only folder nothing is fetched: the whole show is held,
-		// while season 2 picked by hand is still asked for.
+		// while seasons picked by hand still ask for season 2.
 		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		notStarted(t, r, tid, 2)
 		lookOnly(t, r, tid)
 		inLibrary(t, r, nil, nil)
-		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", []int{2}, nil); err != nil || !slices.Equal(res.Ask.Seasons, []int{2}) {
-			t.Fatalf("season 2 picked: %+v %v", res.Ask.Seasons, err)
+		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", []int{1, 2}, nil); err != nil || !slices.Equal(res.Ask.Seasons, []int{2}) {
+			t.Fatalf("seasons 1 and 2 picked: %+v %v", res.Ask.Seasons, err)
 		}
-		// With an aired episode of season 1 missing, season 2 is asked for
-		// beside it.
+		// The same with season 1's episodes undated: it is ready to watch.
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		undated(t, r, tid, 1, 1)
+		undated(t, r, tid, 1, 2)
+		notStarted(t, r, tid, 2)
+		lookOnly(t, r, tid)
+		inLibrary(t, r, nil, nil)
+		// With no season wholly on disk, season 2 is asked for beside
+		// season 1.
 		r, tid = onDisk(t, [2]int{1, 1})
 		notStarted(t, r, tid, 2)
 		lookOnly(t, r, tid)
