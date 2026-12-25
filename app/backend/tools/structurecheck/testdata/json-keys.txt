@@ -868,6 +868,7 @@ followedBy
 followed_at
 followers
 following
+fonts
 for
 for_work
 force

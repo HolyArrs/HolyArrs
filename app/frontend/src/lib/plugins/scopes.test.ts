@@ -13,7 +13,7 @@ describe('plugin permissions on the install screen', () => {
 		[{ id: 'network', change: true, scopes: ['network.forward'] }, 'Can make HolyArrs reachable from outside your home network'],
 		[{ id: 'pages', change: true, scopes: ['pages.add', 'pages.home-widget'] }, 'Can add pages and tools'],
 		[{ id: 'sources', change: true, scopes: ['sources.metadata'] }, 'Can work as a source for ratings, releases, subtitles and downloads'],
-		[{ id: 'system', change: false, scopes: ['system.logs.read'] }, 'Can see health, jobs, logs and languages'],
+		[{ id: 'system', change: false, scopes: ['system.logs.read'] }, 'Can see health, jobs, logs, languages and the theme'],
 	])('says group %o in plain words', (g, want) => {
 		expect(groupLine(g)).toBe(want);
 	});

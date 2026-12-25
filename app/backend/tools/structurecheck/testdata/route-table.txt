@@ -270,6 +270,7 @@ GET /api/v1/plugin-hooks/release-policy auth=owner scope=admin assurance=false p
 GET /api/v1/plugin-hooks/releases auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/sections auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/subtitles auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-hooks/theme auth=users scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/users auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-images/{path...} auth=owner scope=admin assurance=false part=core

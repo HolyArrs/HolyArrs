@@ -475,6 +475,31 @@ A card is plain data. `title` and each row's `text` are needed. Text is up to 20
 
 `requests.users.read`. `GET /api/v1/plugin-hooks/users` answers at once with `{"users": [{"id": 1, "name": "Ana"}]}`.
 
+### Theme
+
+`system.theme.read`. A plugin page follows the theme [on its own](#theme-colours-and-fonts). For what your program makes outside its page, such as an email or a picture, `GET /api/v1/plugin-hooks/theme` answers at once with the theme the owner sees:
+
+```json
+{
+  "name": "HolyArrs Default",
+  "mode": "system",
+  "light": {"bg": "#ffffff", "text": "#1d1d1f", "accent": "#e5352b", "accent-text": "#cf2c23", "line": "rgb(0 0 0 / 8%)"},
+  "dark": {"bg": "#0b0b0c", "text": "#f5f5f7", "accent": "#ff453a", "accent-text": "#ff453a", "line": "rgb(255 255 255 / 9%)"},
+  "radius": 12,
+  "fonts": {"title": "geist", "text": "geist"},
+  "colour_blind": false
+}
+```
+
+- It is the owner's own pick, or the server default when they picked none or theirs is gone. Ask again each time you need it: there is no event for a change. A theme kept on one device only isn't known to the server, and neither are changes the owner made to a theme that isn't their own: those live in their browser.
+- `name` is `Custom` for a theme the owner made.
+- `mode` is `light`, `dark` or `system`. A theme may have one palette only; `mode` is then that one.
+- The palettes above are shortened. Each has: `bg`, `surface-1` to `surface-3`, `line`, `line-strong`, `text`, `text-muted`, `text-faint`, `accent`, `accent-text`, `accent-fill`, `on-accent`, `inverse`, `ok`, `wait`, `fail`, `info`, `scrim` and the `logo-*` colours. A colour is `#rrggbb`, or `rgb(r g b / a%)` when it is see-through: lay it over `bg` yourself where that isn't supported.
+- `accent` is the owner's own accent colour if they set one, and `accent-text` is made readable to match. `accent-fill` is the accent darkened until white words can be read on it, as on the app's buttons. `on-accent` stays the theme's and may be black, so put white on `accent-fill`.
+- `radius` is the corner radius of cards in pixels.
+- `fonts` are names, not files. `title` is `geist`, `anton`, `chakra`, `vt323`, `serif` or `system`, and `text` is `geist` or `system`.
+- `colour_blind` says the owner chose status colours that are easier to tell apart. `ok`, `wait`, `fail` and `info` are then those, in both palettes.
+
 ### Stream
 
 `media.stream`. `POST /api/v1/plugin-hooks/stream` with `{"file_id": 123}` answers `{"url": "/api/v1/plugin-stream/...", "expires": "<time>"}`. The file must be in a folder the owner gave your plugin. The link lasts 10 minutes and supports ranges, but plays only in a browser signed in to HolyArrs, reached without a proxy; your plugin can't fetch it itself.
