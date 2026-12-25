@@ -1,7 +1,7 @@
 <!-- The Languages tab of Add-ons: every language with its own Install or Remove. Any number
      of packs can be installed or removed at any time, and installed ones show in the language picker. -->
 <script lang="ts">
-	import { lang, t, type Locale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, lang, t, type Locale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { listLanguages, installLanguage, removeLanguage, packs, type LanguageRow } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -45,7 +45,7 @@
 	const stateOf = (r: LanguageRow) => t(r.state === 'built_in' ? 'plugins.languageBuiltIn' : r.state === 'installed' ? 'plugins.languageInstalled' : r.state === 'failed' ? 'plugins.languageFailed' : 'plugins.stateNotInstalled');
 	const items = $derived.by(() => {
 		const by = new Intl.Collator(lang.value);
-		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, lang.value), country: countryOf(r.code), region: regionOf(r.code) }));
+		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, appLocale() ?? 'en'), country: countryOf(r.code), region: regionOf(r.code) }));
 		const val = (i: (typeof list)[number]) => (sort.key === 'downloads' ? (i.row.downloads ?? -1) : sort.key === 'size' ? (i.row.size ?? 0) : sort.key === 'country' ? i.country : i.local);
 		return list.sort((a, b) => {
 			const x = val(a), y = val(b);
@@ -83,7 +83,7 @@
 	function countryOf(code: string) {
 		const at = flagRegion(code);
 		try {
-			return at ? (new Intl.DisplayNames([lang.value, 'en'], { type: 'region' }).of(at) ?? '') : '';
+			return at ? (new Intl.DisplayNames([appLocale() ?? 'en', 'en'], { type: 'region' }).of(at) ?? '') : '';
 		} catch {
 			return '';
 		}
