@@ -41,17 +41,21 @@ func (s *Service) besideRow(ctx context.Context, id int64) (Subtitle, *fileCtx, 
 // Sync shifts the timing of a subtitle beside the video, by an offset or a
 // list of breaks and a frame-rate fix, and writes it back under the same name
 // with the safe write. The previous text moves to the holding folder so it
-// can be restored.
+// can be restored. A subtitle another app left beside the video is changed only
+// when the owner allows it in the settings, and it stays that app's: its origin
+// is still found, so searches and Turn down never touch it.
 func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain.Actor) (Subtitle, error) {
 	plan, err := fix.Plan()
 	if err != nil {
 		return Subtitle{}, err
 	}
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return row, err
 	}
-	if row.Origin == "found" {
+	if row.Origin == "found" && !ReadSettings(ctx, s.Store.Read()).SyncFound {
 		return row, ErrNotOurs
 	}
 	rel := *row.RelativePath
@@ -72,7 +76,7 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	}
 	format := path.Ext(rel)
 	if format != "" {
-		format = format[1:]
+		format = strings.ToLower(format[1:]) // another app's file may end in .SRT
 	}
 	text, err := subtext.CleanFor(b, format, row.Language)
 	if err != nil {
@@ -98,6 +102,9 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	nr.ID = 0
 	nr.Sync = map[string]any{"from_subtitle_id": row.ID}
 	maps.Copy(nr.Sync, done)
+	if row.Origin == "found" {
+		nr.Sync["written"] = bytesProof([]byte(out)) // the other app may replace the file later; UndoSync checks
+	}
 	// original is where the text from before waits, so UndoSync can put it back.
 	if _, err := s.writeHeld(ctx, fc, &nr, out, rel, &row, by, func(held []heldSubtitle) {
 		for _, h := range held {
@@ -108,6 +115,7 @@ func (s *Service) Sync(ctx context.Context, id int64, fix subtext.Fix, by domain
 	}); err != nil {
 		return row, err
 	}
+	ctx = context.WithoutCancel(ctx) // it's done, so History says so even if the caller has gone
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
 	data := map[string]any{"file_id": row.FileID, "subtitle_id": nr.ID, "language": row.Language, "path": rel}
 	maps.Copy(data, done)
@@ -130,6 +138,8 @@ var ErrNoUndo = errors.New("there is no Sync fix to undo for this subtitle")
 // undo loses nothing, and the row before the fix comes back with its own
 // sync, so an earlier fix can be undone in turn.
 func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subtitle, error) {
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return row, err
@@ -176,6 +186,9 @@ func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subt
 	rel := *row.RelativePath
 	var movedTo string
 	full := filepath.Join(fc.lib, filepath.FromSlash(rel))
+	if p, ok := row.Sync["written"].(string); ok && !fileMatchesProof(full, p) {
+		return row, fmt.Errorf("%w: the subtitle was changed after it", ErrNoUndo)
+	}
 	if _, err := s.writeHeld(ctx, fc, &nr, string(b), rel, &row, by, func(hs []heldSubtitle) {
 		for _, h := range hs {
 			if filepath.Clean(h.From) == filepath.Clean(full) {
@@ -185,6 +198,7 @@ func (s *Service) UndoSync(ctx context.Context, id int64, by domain.Actor) (Subt
 	}); err != nil {
 		return row, err
 	}
+	ctx = context.WithoutCancel(ctx) // as in Sync
 	// It is back in place; the copy in the holding folder is no longer needed.
 	_ = os.Remove(held)
 	titleID, slotID := fc.title.ID, fc.file.SlotIDs[0]
@@ -215,6 +229,8 @@ func plural(n int, noun string) string {
 // TurnDown moves a fetched subtitle to the holding folder and blocks that
 // site's subtitle for this File from now on. A fresh search runs next.
 func (s *Service) TurnDown(ctx context.Context, id int64, reason string, by domain.Actor) error {
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return err

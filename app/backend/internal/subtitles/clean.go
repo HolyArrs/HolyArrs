@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -101,6 +102,8 @@ func (s *Service) CleanAgain(ctx context.Context, id int64, by domain.Actor) (bo
 // left beside the video. The owner asks for that by hand; the original waits
 // in the holding folder like any cleaned subtitle.
 func (s *Service) CleanOne(ctx context.Context, id int64, found bool, by domain.Actor) (bool, error) {
+	s.changeMu.Lock()
+	defer s.changeMu.Unlock()
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return false, err
@@ -138,9 +141,16 @@ func (s *Service) CleanOne(ctx context.Context, id int64, found bool, by domain.
 	}
 	nr := row
 	nr.ID = 0
+	// Only a clean of the synced text keeps its Undo: a file the other app put
+	// there since still counts as changed.
+	if p, ok := nr.Sync["written"].(string); ok && p == bytesProof(b) {
+		nr.Sync = maps.Clone(nr.Sync)
+		nr.Sync["written"] = bytesProof([]byte(out))
+	}
 	if _, err := s.writeAt(ctx, fc, &nr, out, rel, &row, by); err != nil {
 		return false, err
 	}
+	ctx = context.WithoutCancel(ctx) // as in Sync
 	s.cleaned(ctx, fc, &nr, rel, "", stepsFor(set, &row), *rep, by)
 	return true, nil
 }

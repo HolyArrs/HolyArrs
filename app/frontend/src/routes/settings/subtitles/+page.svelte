@@ -617,6 +617,10 @@
 				<p class="small muted">
 					{t('settings.subtitles.syncNote')}
 				</p>
+				<label class="checkline">
+					<input id="sync-found" form="subtitle-form" type="checkbox" bind:checked={settings.sync_found} />
+					<span><b>{t('settings.subtitles.syncFound')}</b><br /><span class="hint">{t('settings.subtitles.syncFoundHint')}</span></span>
+				</label>
 				{#snippet advanced()}
 					<div class="three">
 						<Field id="sy-step" label={t('settings.subtitles.shift')} unit={t('health.unit.ms')}>

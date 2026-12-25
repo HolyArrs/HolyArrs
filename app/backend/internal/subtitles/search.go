@@ -619,6 +619,8 @@ func (s *Service) writeHeld(ctx context.Context, fc *fileCtx, row *Subtitle, tex
 			return "", err
 		}
 	}
+	// The file is in place, so its row is written even if the caller has gone.
+	ctx = context.WithoutCancel(ctx)
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		return s.recordSave(ctx, tx, row, replaceIDs, saveID, by)
 	})
@@ -654,10 +656,13 @@ func (s *Service) recordSave(ctx context.Context, tx *sql.Tx, row *Subtitle, rep
 		return err
 	}
 	// The saved file meets the wish for its own language and for its base
-	// language, as a pt-BR file meets a pt wish.
-	if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE file_id = ? AND place = 'wish' AND language IN (?, ?) AND forced = ?",
-		row.FileID, row.Language, baseOf(row.Language), row.Forced); err != nil {
-		return err
+	// language, as a pt-BR file meets a pt wish. Another app's file was there
+	// before, so a wish it left open stays open.
+	if row.Origin != "found" {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE file_id = ? AND place = 'wish' AND language IN (?, ?) AND forced = ?",
+			row.FileID, row.Language, baseOf(row.Language), row.Forced); err != nil {
+			return err
+		}
 	}
 	_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_saves WHERE id = ?", saveID)
 	return err
