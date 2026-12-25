@@ -10,6 +10,7 @@
 		href,
 		label,
 		icon,
+		image,
 		current = false,
 		collapsed = false,
 		badge = 0,
@@ -25,6 +26,8 @@
 		href?: string;
 		label: string;
 		icon: IconName;
+		/** A picture shown in place of the icon; the icon comes back if it fails to load. */
+		image?: string;
 		current?: boolean;
 		collapsed?: boolean;
 		badge?: number;
@@ -44,6 +47,7 @@
 	const dotButton = $derived(dot && !(badge > 0) && !collapsed && !!dotPanel);
 	let dotOpen = $state(false);
 	let rowEl = $state<HTMLElement>();
+	let broken = $state('');
 
 	let tip = $state<{ x: number; y: number } | null>(null);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -66,7 +70,7 @@
 {#snippet body()}
 	<span class="ic">
 		{#if ring !== undefined}<svg class="ring" viewBox="0 0 28 28" aria-hidden="true" data-testid="nav-ring"><circle class="track" cx="14" cy="14" r="12" /><circle class="arc" cx="14" cy="14" r="12" pathLength="100" stroke-dasharray="{Math.min(Math.max(ring, 0), 100)} 100" /></svg>{/if}
-		<Icon name={icon} size={19} />
+		{#if image && image !== broken}<img class="pic" src={image} alt="" width="19" height="19" onerror={() => (broken = image ?? '')} />{:else}<Icon name={icon} size={19} />{/if}
 	</span>
 	<span class="label">{label}</span>
 	{#if kbd}<kbd class="label" aria-hidden="true">{kbd}</kbd>{/if}
@@ -97,12 +101,14 @@
 	.ui-sbi:hover:not(.current) { background: color-mix(in srgb, var(--surface-3) 70%, transparent); }
 	.ui-sbi:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.ic { position: relative; flex: none; width: 24px; display: grid; place-items: center; color: var(--text-muted); transition: color var(--dur-fast) var(--ease-out); }
+	.pic { width: 19px; height: 19px; object-fit: contain; border-radius: calc(4px * var(--radius-scale, 1)); filter: grayscale(1); opacity: 0.75; transition: opacity var(--dur-fast) var(--ease-out); }
 	.ring { position: absolute; inset: -2px; width: 28px; height: 28px; transform: rotate(-90deg); fill: none; stroke-width: 2; pointer-events: none; }
 	.ring .track { stroke: var(--line); }
 	.ring .arc { stroke: var(--accent); stroke-linecap: round; transition: stroke-dasharray var(--dur) var(--ease-out); }
 	@media (prefers-reduced-motion: reduce) { .ring .arc { transition: none; } }
 	.current { font-weight: 600; }
 	.current .ic { color: var(--text); }
+	.current .pic { opacity: 1; }
 	.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur, var(--dur-fast)) var(--ease-out) var(--label-delay, 0ms); }
 	kbd.label { flex: none; color: var(--text-muted); font: var(--t-footnote); }
 	.count { min-width: 22px; box-shadow: inset 0 0 0 1px var(--line); height: 20px; padding: 0 7px; display: grid; place-items: center; flex: none; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; transition: opacity var(--dur-fast) var(--ease-out); }

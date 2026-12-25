@@ -30,6 +30,8 @@ export interface PluginPageEntry {
 	kids?: boolean;
 	/** The owner put it in the sidebar. */
 	pinned?: boolean;
+	/** The plugin's own picture for that row, a data URL. */
+	plugin_icon?: string;
 	/** Where the owner put it, over the plugin's suggestion: after that row, or at the top of the section. */
 	place?: PagePlace;
 	/** Where the plugin suggests it sits there; lower weights come first. */

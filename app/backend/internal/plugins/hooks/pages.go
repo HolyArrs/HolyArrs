@@ -42,6 +42,9 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 			if at.Section != "" {
 				p.Place = &at
 			}
+			if h.Icon != nil {
+				p.Icon = h.Icon(p.Plugin)
+			}
 		}
 		if who.Role == webserver.RoleOwner && h.Access != nil {
 			p.For, p.Kids = h.Access(p.Plugin, p.ID)
