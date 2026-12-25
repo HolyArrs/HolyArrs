@@ -74,6 +74,7 @@ func (s *Sender) readerList(ctx context.Context) ([]Reader, error) {
 // reader is one person a plugin may write to. The plugin only sees the id.
 type reader struct {
 	id, addr string
+	row      int64
 	alert    domain.Alert
 }
 
@@ -107,7 +108,7 @@ func (s *Sender) readers(ctx context.Context, plugin string) (out []reader, read
 		seen[low] = true
 		h := hmac.New(sha256.New, key)
 		h.Write([]byte(plugin + "\x00" + strconv.FormatInt(x.ID, 10)))
-		out = append(out, reader{id: hex.EncodeToString(h.Sum(nil))[:16], addr: x.Address, alert: as[i]})
+		out = append(out, reader{id: hex.EncodeToString(h.Sum(nil))[:16], addr: x.Address, row: x.ID, alert: as[i]})
 	}
 	return out, true, nil
 }
@@ -145,7 +146,7 @@ func (s *Sender) changeReader(ctx context.Context, c readerChange) error {
 			return errReaderTaken
 		}
 	}
-	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		switch {
 		case c.UserID != 0:
 			return setPersonReader(tx, c.UserID, c.On)
@@ -158,4 +159,10 @@ func (s *Sender) changeReader(ctx context.Context, c readerChange) error {
 		}
 		return err
 	})
+	if err == nil && c.UserID != 0 && c.On {
+		s.toldMu.Lock()
+		delete(s.toldLeft, c.UserID) // the owner should hear when this person leaves again
+		s.toldMu.Unlock()
+	}
+	return err
 }

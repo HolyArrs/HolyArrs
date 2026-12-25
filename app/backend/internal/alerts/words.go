@@ -1,6 +1,9 @@
 package alerts
 
-import "strings"
+import (
+	"cmp"
+	"strings"
+)
 
 // words are the fixed parts of outbound alert messages in each app language,
 // picked by the owner's saved language. A missing language or line falls back
@@ -603,10 +606,7 @@ func say(lang, key string, pairs ...string) string {
 	if lang == "es-419" {
 		lang = "es" // the same few words read right in Latin America
 	}
-	line, ok := words[lang][key]
-	if !ok {
-		line = words["en"][key]
-	}
+	line := cmp.Or(words[lang][key], leaveWords[lang][key], words["en"][key], leaveWords["en"][key])
 	for i := 0; i+1 < len(pairs); i += 2 {
 		line = strings.ReplaceAll(line, "{"+pairs[i]+"}", pairs[i+1])
 	}

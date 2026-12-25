@@ -34,6 +34,8 @@ type AskHandlers struct {
 	// Progress adds up the downloads of these ids: approvers see it on every ask,
 	// the person who asked on their own.
 	Progress func(ctx context.Context, downloadIDs []int64) (*domain.DownloadProgress, error)
+	// LeftEmails tells the owner that this person left the emails plugins send.
+	LeftEmails func(r *http.Request, p Person)
 	// MusicError and ShowError answer the music and show refusals.
 	MusicError, ShowError func(w http.ResponseWriter, err error)
 
@@ -740,33 +742,6 @@ func (h *AskHandlers) listMessages(w http.ResponseWriter, r *http.Request) {
 		out["reports_open"], _ = OpenReports(r.Context(), h.Store.Read())
 	}
 	webserver.WriteJSON(w, http.StatusOK, out)
-}
-
-func (h *AskHandlers) getMyAlerts(w http.ResponseWriter, r *http.Request) {
-	t, err := ReadTargets(r.Context(), h.Store.Read(), h.Person(r).UserID)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	webserver.WriteJSON(w, http.StatusOK, t)
-}
-
-func (h *AskHandlers) putMyAlerts(w http.ResponseWriter, r *http.Request) {
-	var t Targets
-	if !webserver.Decode(w, r, &t, `send {"email": "...", "discord_id": "...", "pushover_key": "...", "new_episodes": true}`) {
-		return
-	}
-	t.DiscordID = strings.TrimSpace(t.DiscordID)
-	if err := SaveTargets(r.Context(), h.Store, h.Person(r).UserID, t); err != nil {
-		h.askError(w, err)
-		return
-	}
-	t, err := ReadTargets(r.Context(), h.Store.Read(), h.Person(r).UserID)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	webserver.WriteJSON(w, http.StatusOK, t)
 }
 
 // tooManyEpisodes caps single episodes per season in an ask.
