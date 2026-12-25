@@ -156,3 +156,17 @@ func TestGroupMarks(t *testing.T) {
 	}
 
 }
+
+func TestH266VVCCodec(t *testing.T) {
+	for _, name := range []string{
+		"Movie.2025.2160p.WEB-DL.H.266-GRP",
+		"Movie.2025.2160p.WEB-DL.H266-GRP",
+		"Movie.2025.2160p.BluRay.x266-GRP",
+		"Movie.2025.1080p.WEB-DL.VVC-GRP",
+	} {
+		r := Parse(name, Hints{})
+		if r.Title.Value != "Movie" || r.Codec.Value != "h266" || r.Codec.Conf != Sure {
+			t.Errorf("%s: title=%q codec=%+v, want Movie / h266 (sure)", name, r.Title.Value, r.Codec)
+		}
+	}
+}
