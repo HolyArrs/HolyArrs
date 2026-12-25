@@ -2,6 +2,7 @@ package migrate
 
 import (
 	"fmt"
+	"math"
 	"net/url"
 	"regexp"
 	"slices"
@@ -85,6 +86,12 @@ func webURL(raw string) string {
 
 func (b *builder) indexers(s *Snapshot) {
 	b.cover("indexers", "indexer_proxies")
+	profiles := map[int64]map[string]any{}
+	for _, p := range s.AppProfiles {
+		if id := num(anyKey(p, "id")); id > 0 {
+			profiles[id] = p
+		}
+	}
 	for i, px := range s.IndexerProxies {
 		b.not(GroupSources, b.from("indexer_proxies", i), px.Name, "HolyArrs sets one proxy address per Source; set it on the Sources that used it")
 	}
@@ -133,7 +140,9 @@ func (b *builder) indexers(s *Snapshot) {
 		if format == "newznab" || ix.Protocol == "usenet" {
 			protocol = "usenet"
 		}
-		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind), UseFor: sourceUseFor(format, ix.Settings), On: ix.Enabled}
+		profile := profiles[num(anyKey(ix.Settings, "link.appprofileid"))]
+		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind),
+			UseFor: sourceUseFor(format, ix.Settings, profile), Limits: sourceLimitsFor(ix.Settings), On: ix.Enabled}
 		if ix.Priority >= 1 && ix.Priority <= 50 {
 			sp.Priority = ix.Priority
 		} else {
@@ -191,6 +200,10 @@ func (b *builder) indexers(s *Snapshot) {
 			switch strings.ToLower(k) {
 			case "baseurl", "feedurl", "url", "apipath", "minimumseeders", "categories":
 				continue
+			case "basesettings.querylimit", "basesettings.grablimit", "basesettings.limitsunit":
+				if sp.Limits != nil {
+					continue
+				}
 			}
 			if strings.HasPrefix(k, "link.") {
 				continue
@@ -201,31 +214,70 @@ func (b *builder) indexers(s *Snapshot) {
 }
 
 // sourceUseFor maps the old app's per-indexer RSS and search toggles onto
-// HolyArrs's SourceUse flags when at least one toggle is present.
-func sourceUseFor(format string, settings map[string]any) *domain.SourceUse {
-	has := false
-	for _, k := range []string{"link.enablerss", "link.enableautomaticsearch", "link.enableinteractivesearch"} {
-		if _, ok := settings[k]; ok {
-			has = true
-			break
+// HolyArrs's SourceUse flags when at least one toggle is present, falling back
+// to Prowlarr's app sync profile when the indexer itself has none.
+func sourceUseFor(format string, settings, profile map[string]any) *domain.SourceUse {
+	get := func(k string) (any, bool) {
+		v, ok := settings["link."+k]
+		return v, ok
+	}
+	if _, ok := get("enablerss"); !ok {
+		if _, ok := get("enableautomaticsearch"); !ok {
+			if _, ok := get("enableinteractivesearch"); !ok {
+				if len(profile) == 0 {
+					return nil
+				}
+				get = func(k string) (any, bool) {
+					v := anyKey(profile, k)
+					return v, v != nil
+				}
+			}
 		}
 	}
-	if !has {
+	feedVal, hasFeed := get("enablerss")
+	autoVal, hasAuto := get("enableautomaticsearch")
+	handVal, hasHand := get("enableinteractivesearch")
+	if !hasFeed && !hasAuto && !hasHand {
 		return nil
 	}
-	feed := true
-	if v, ok := settings["link.enablerss"]; ok {
-		feed = boolean(v)
-	}
-	auto := format != "rss"
-	if v, ok := settings["link.enableautomaticsearch"]; ok {
-		auto = auto && boolean(v)
-	}
-	hand := format != "rss"
-	if v, ok := settings["link.enableinteractivesearch"]; ok {
-		hand = hand && boolean(v)
-	}
+	feed := !hasFeed || boolean(feedVal)
+	auto := format != "rss" && (!hasAuto || boolean(autoVal))
+	hand := format != "rss" && (!hasHand || boolean(handVal))
 	return &domain.SourceUse{Feed: feed, AutoSearch: auto, HandSearch: hand}
+}
+
+// sourceLimitsFor maps Prowlarr's baseSettings.queryLimit, grabLimit and
+// limitsUnit onto HolyArrs's SourceLimits when at least one positive limit is
+// within HolyArrs's accepted range.
+func sourceLimitsFor(settings map[string]any) *domain.SourceLimits {
+	var q, g int
+	if v := anyKey(settings, "baseSettings.queryLimit"); v != nil {
+		if n := num(v); n > 0 && n <= 10000 {
+			q = int(n)
+		}
+	}
+	if v := anyKey(settings, "baseSettings.grabLimit"); v != nil {
+		if n := num(v); n > 0 && n <= 10000 {
+			g = int(n)
+		}
+	}
+	if q == 0 && g == 0 {
+		return nil
+	}
+	window := 86400 // Prowlarr default unit: Day
+	if v := anyKey(settings, "baseSettings.limitsUnit"); v != nil {
+		switch s := v.(type) {
+		case string:
+			if strings.EqualFold(strings.TrimSpace(s), "hour") || strings.TrimSpace(s) == "1" {
+				window = 3600
+			}
+		default:
+			if num(v) == 1 {
+				window = 3600
+			}
+		}
+	}
+	return &domain.SourceLimits{SearchesPerWindow: q, GrabsPerWindow: g, WindowSeconds: window}
 }
 
 func anyKey(m map[string]any, key string) any {
@@ -277,16 +329,16 @@ func (b *builder) downloaders(s *Snapshot) {
 			b.not(GroupDownloaders, from, d.Name, "HolyArrs talks to qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd and NZBGet only")
 			continue
 		}
-		port, _ := setNum(d.Settings, "port")
-		if port < 0 || port > 65535 {
-			port = 0
+		port := 0
+		if p, _ := setNum(d.Settings, "port"); p >= 0 && p <= 65535 {
+			port = int(p)
 		}
 		tls := strings.EqualFold(setStr(d.Settings, "useSsl"), "true")
 		path := setStr(d.Settings, "urlBase", "rpcPath")
 		if adapter == "aria2" {
 			path = downloads.Aria2Path(path)
 		}
-		u := hostURL(setStr(d.Settings, "host"), int(port), tls, path)
+		u := hostURL(setStr(d.Settings, "host"), port, tls, path)
 		if u == "" || metadataHost(u) {
 			b.not(GroupDownloaders, from, d.Name, "no usable address")
 			continue
@@ -672,11 +724,19 @@ func defaultWeekly(settings map[string]any, kind string) *int {
 	if !ok {
 		return nil
 	}
-	n := int(num(limit))
+	raw := num(limit)
+	if raw < 0 || raw > math.MaxInt32 {
+		return nil
+	}
+	n := int(raw)
 	if n == 0 {
 		return &n
 	}
-	return weekly(n, int(num(settings["default_"+kind+"_days"])))
+	rawDays := num(settings["default_"+kind+"_days"])
+	if rawDays < 0 || rawDays > math.MaxInt32 {
+		return nil
+	}
+	return weekly(n, int(rawDays))
 }
 
 func sourceTime(v string) (time.Time, bool) {
