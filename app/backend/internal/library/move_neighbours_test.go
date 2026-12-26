@@ -212,6 +212,7 @@ func TestMoveLeavesTheOtherCopyInTheFolder(t *testing.T) {
 	w := newShared(t, true)
 	// Aliens becomes a second Version of Alien.
 	w.write("UPDATE versions SET title_id = ?, is_main = 0, label = '4K' WHERE title_id = ?", w.ids["Alien"], w.ids["Aliens"])
+	w.write("UPDATE titles SET state = 'removed' WHERE id = ?", w.ids["Alien.3"])
 	w.move("Alien")
 	w.only(w.to, of("Alien")...)
 	w.only(w.from, of("Aliens")...)
@@ -274,6 +275,20 @@ func TestMoveCutOffWhileClearingLeavesTheOthers(t *testing.T) {
 	if _, left := s.clearOld(context.Background(), p, nil, true); len(left) > 0 {
 		t.Errorf("left %v", left)
 	}
+	w.only(w.to, of("Alien")...)
+	w.only(w.from, append(of("Aliens"), "poster.jpg")...)
+}
+
+// The same when the mark of a shared folder was already taken off: the notes
+// still say it, so videos the Library does not know stay.
+func TestMoveCutOffAfterTheMarkIsGoneLeavesUnknownVideos(t *testing.T) {
+	w := newShared(t, false)
+	w.write("UPDATE titles SET state = 'removed' WHERE id IN (?, ?)", w.ids["Aliens"], w.ids["Alien.3"])
+	p := MovePlan{VersionID: w.version("Alien"), FromDir: w.at(w.from, coll), ToDir: w.at(w.to, coll), ToFolderName: coll,
+		Steps: []MoveStep{{From: w.at(w.from, coll+"/Alien.mkv"), To: w.at(w.to, coll+"/Alien.mkv")}}}
+	n := readNotes(moveNotes{Plan: p, FromRoot: w.from.Path, ToRoot: w.to.Path, Shared: true}.result())
+	w.write("UPDATE versions SET library_folder_id = ? WHERE id = ?", w.to.ID, p.VersionID)
+	(&Service{Store: w.s}).clearOld(context.Background(), n.Plan, nil, true, func() error { return nil })
 	w.only(w.to, of("Alien")...)
 	w.only(w.from, append(of("Aliens"), "poster.jpg")...)
 }

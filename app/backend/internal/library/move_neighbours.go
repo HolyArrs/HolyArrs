@@ -69,8 +69,9 @@ func (n neighbours) inside(rel string) bool {
 
 // movieJoins says whether a movie may go into the folder of the same name that
 // Versions used have in the new Library folder. It may when that one is marked
-// as shared, as by the movies that moved before it. It may also when all its files are there and gone from here: until 1.4.15 the
-// move of another movie took them along.
+// as shared, as by the movies that moved before it. It may also when all its
+// files are there and gone from here: until 1.4.15 the move of another movie
+// took them along.
 func movieJoins(ctx context.Context, db database.Lister, p MovePlan, used []mediafiles.Version) (bool, error) {
 	if !slices.ContainsFunc(used, func(v mediafiles.Version) bool { return !v.SharedFolder }) {
 		return true, nil
@@ -252,7 +253,8 @@ func foreignVideo(dir string, own func(string) bool) bool {
 }
 
 // clearNeighbours reads the neighbours for clearing the old folder. A plan from
-// a try that was cut off, perhaps by an older version, does not know them.
+// a try that was cut off, perhaps by an older version, does not know them. The
+// mark on the Version can be gone by now, so the plan's counts too.
 func (s *Service) clearNeighbours(ctx context.Context, p MovePlan) (neighbours, error) {
 	rel, err := filepath.Rel(p.fromRoot, p.FromDir)
 	if err != nil {
@@ -263,7 +265,9 @@ func (s *Service) clearNeighbours(ctx context.Context, p MovePlan) (neighbours, 
 	if err != nil {
 		return neighbours{}, err
 	}
-	return readNeighbours(ctx, db, p.VersionID, lf, p.fromRoot, filepath.ToSlash(rel))
+	n, err := readNeighbours(ctx, db, p.VersionID, lf, p.fromRoot, filepath.ToSlash(rel))
+	n.flagged = n.flagged || p.near.flagged
+	return n, err
 }
 
 // moveRest moves what is still in a Version folder after its Files moved,

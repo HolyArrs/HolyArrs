@@ -250,8 +250,9 @@ type moveNotes struct {
 	// Held are the Recently deleted copies that go along, HeldThere is as in placed.
 	Held      []MoveStep `json:"held,omitempty"`
 	HeldThere []string   `json:"held_already,omitempty"`
-	Made      string     `json:"made,omitempty"` // the folder made first, when only held copies go
-	Over      bool       `json:"over,omitempty"` // every file is over, the held ones too
+	Made      string     `json:"made,omitempty"`   // the folder made first, when only held copies go
+	Over      bool       `json:"over,omitempty"`   // every file is over, the held ones too
+	Shared    bool       `json:"shared,omitempty"` // the old folder was marked as shared
 }
 
 func (n moveNotes) result() map[string]any { return map[string]any{"notes": n} }
@@ -265,6 +266,7 @@ func readNotes(saved map[string]any) *moveNotes {
 		return nil
 	}
 	r.Notes.Plan.fromRoot, r.Notes.Plan.toRoot = r.Notes.FromRoot, r.Notes.ToRoot
+	r.Notes.Plan.near.flagged = r.Notes.Shared
 	for i := range r.Notes.Held {
 		r.Notes.Held[i].held = true
 	}

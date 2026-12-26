@@ -263,7 +263,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 		}
 		// The queue writes the Job's row again for each file, so the Steps
 		// follow once they are over.
-		notes := moveNotes{Plan: p, FromRoot: p.fromRoot, ToRoot: p.toRoot, There: d.there, Held: d.held, HeldThere: d.heldThere}
+		notes := moveNotes{Plan: p, FromRoot: p.fromRoot, ToRoot: p.toRoot, There: d.there, Held: d.held, HeldThere: d.heldThere, Shared: p.near.flagged}
 		notes.Plan.Steps = nil
 		if len(p.Steps) == 0 && len(d.held) > 0 {
 			notes.Made = folder
