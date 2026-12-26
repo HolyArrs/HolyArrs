@@ -242,43 +242,33 @@ func TestStartSweepWaitsForTheShareAndLeavesReadOnlyFolders(t *testing.T) {
 // A run cut off while it unpacked leaves half an unpack beside the download,
 // and one cut off after it a whole one: neither may cost the retry its room.
 func TestRetryAfterACutUnpackHasItsRoom(t *testing.T) {
-	rars := map[string][]byte{"Rel/" + relName + ".rar": rar4(relName+".mkv", video, len(video), false, false, true, false)}
+	rars := map[string][]byte{"Rel/" + relName + ".rar": rar4(relName+".mkv", video, len(video), false, false, false, false)}
 	for name, finished := range map[string]bool{"half": false, "whole": true} {
 		t.Run(name, func(t *testing.T) {
 			m := packedWorld(t, rars)
 			tmp := filepath.Join(m.dl, fmt.Sprintf(".holyarrs-unpack-%d", m.dlID))
+			file := filepath.Join(tmp, "set0", relName+".mkv")
 			if finished {
-				if err := os.MkdirAll(filepath.Join(tmp, "set0"), 0o755); err != nil {
-					t.Fatal(err)
-				}
-				for p, b := range map[string][]byte{filepath.Join(tmp, "set0", relName+".mkv"): video, filepath.Join(tmp, unpackDone): nil} {
-					if err := os.WriteFile(p, b, 0o644); err != nil {
-						t.Fatal(err)
-					}
-				}
+				write(t, file, len(video))
+				write(t, filepath.Join(tmp, unpackDone), 0)
 			} else {
-				write(t, filepath.Join(tmp, "set0", relName+".mkv"), 2000)
+				write(t, file, 2000)
 			}
-			// Room for one unpack of 3000 bytes, whether it is there already or not.
-			freeSpaceOf = func(string) int64 {
+			// Beside the download is room for one unpack, whether it is there already or not.
+			freeSpaceOf = func(dir string) int64 {
+				if dir == m.lib || under(m.lib, dir) {
+					return 1 << 40
+				}
 				var used int64
 				if _, err := os.Stat(tmp); err == nil {
 					used = dirSize(tmp)
 				}
-				return MinFreeSpace + 3000 - used
+				return MinFreeSpace + int64(len(video)) - used
 			}
 			t.Cleanup(func() { freeSpaceOf = FreeSpace })
-			imp, err := (&Importer{Store: m.s, Ops: Ops{Link: func(from, to string) error {
-				freeSpaceOf = func(string) int64 { return 1 << 40 }
-				return os.Link(from, to)
-			}}}).Import(context.Background(), m.dlID, false, domain.System)
-			if err != nil {
-				t.Fatal(err)
-			}
-			for _, st := range imp.Plan {
-				if strings.Contains(strings.Join(st.Why, " "), whyNoSpace) {
-					t.Fatalf("refused for its own leftover: %+v", imp.Plan)
-				}
+			imp, err := (&Importer{Store: m.s}).Import(context.Background(), m.dlID, false, domain.System)
+			if err != nil || imp.State != "done" {
+				t.Fatalf("import %+v %v", imp, err)
 			}
 			noLeftovers(t, m.dl)
 		})
@@ -302,15 +292,17 @@ func TestRoomAgainCountsWhatTheNextTryFreesAndNeeds(t *testing.T) {
 	if RoomAgain(ctx, m.s, m.dlID) {
 		t.Fatal("room on a disk that is still full")
 	}
-	half := filepath.Join(m.lib, "Dune - Part Two (2024)", ".holyarrs-8.part")
-	write(t, half, 1100)
 	// The refusal named the nearest folder that was there: the Library folder.
+	elsewhere, inIt := filepath.Join(m.lib, "Dune - Part Two (2024)", ".holyarrs-8.part"), filepath.Join(m.lib, ".holyarrs-9.part")
+	write(t, elsewhere, 1100)
 	if RoomAgain(ctx, m.s, m.dlID) {
 		t.Fatal("a half copy elsewhere counted")
 	}
-	if imp, err := im.Import(ctx, m.dlID, false, domain.System); err == nil && imp.State == "done" {
-		t.Fatal("placed without room")
+	write(t, inIt, 1100)
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("a half copy the next try removes did not count")
 	}
+	_ = os.Remove(inIt)
 	freeSpaceOf = func(string) int64 { return MinFreeSpace + 2048 }
 	if !RoomAgain(ctx, m.s, m.dlID) {
 		t.Fatal("room came back and is not seen")
@@ -380,15 +372,23 @@ func TestRoomAgainCountsTheUnpackOfAPackedDownload(t *testing.T) {
 	// Unpacked on another disk, only the copy takes room in the Library.
 	diskIDOf = func(p string) string { return strconv.FormatBool(under(m.lib, p) || p == m.lib) }
 	t.Cleanup(func() { diskIDOf = diskID })
-	se := &SpaceError{Dir: m.lib}
-	se.unpackToo([]Candidate{{Path: filepath.Join(tmp, "a.mkv"), Size: 3000}})
-	if se.Rest != 0 {
-		t.Fatalf("an unpack on another disk counts %d bytes", se.Rest)
+	for name, c := range map[string]struct{ lib, want int64 }{"another disk": {900 << 20, 0}, "another share of the same pool": {500<<20 + 4096, 3000}} {
+		freeSpaceOf = func(p string) int64 {
+			if p == m.lib {
+				return c.lib
+			}
+			return 500 << 20
+		}
+		se := &SpaceError{Dir: m.lib}
+		se.unpackToo([]Candidate{{Path: filepath.Join(tmp, "a.mkv"), Size: 3000}})
+		if se.Rest != c.want {
+			t.Fatalf("%s: the unpack counts %d bytes, want %d", name, se.Rest, c.want)
+		}
 	}
 }
 
-// With the free space check off, only the copy itself refuses. Nothing tells
-// when that would pass, so a person tries it, and it is not tried for ever.
+// With the free space check off, only the copy itself refuses. It notes what
+// it needed, so nothing is tried while the disk stays full.
 func TestNoRoomWithTheCheckOffIsNotTriedForEver(t *testing.T) {
 	ctx := context.Background()
 	m := setup(t)
@@ -401,6 +401,26 @@ func TestNoRoomWithTheCheckOffIsNotTriedForEver(t *testing.T) {
 	}
 	if why := ptrText(slotOf(t, m).LastReason); !NoRoom(why) || RoomAgain(ctx, m.s, m.dlID) {
 		t.Fatalf("tried again on a disk that is still full: %q", why)
+	}
+	freeSpaceOf = func(string) int64 { return MinFreeSpace + 2048 }
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("room came back and is not seen")
+	}
+}
+
+func TestSameNoRoomKeepsALineOnlyWhileItIsTrue(t *testing.T) {
+	line := func(dir string, free int64) string {
+		return "the file for S01E01 could not be placed: " + (&SpaceError{Dir: dir, Need: 9 << 30, Keep: 100 * mb, Free: free}).Error()
+	}
+	was := line("/disk1/Show", 5<<30)
+	if got := sameNoRoom(&was, line("/disk1/Show", 6<<30)); got != was {
+		t.Errorf("a new line for a little more room: %q", got)
+	}
+	if now := line("/disk2/Show", 5<<30); sameNoRoom(&was, now) != now {
+		t.Error("the line still names the old disk")
+	}
+	if sameNoRoom(&was, "other") != "other" || sameNoRoom(nil, was) != was {
+		t.Error("another reason was not kept")
 	}
 }
 

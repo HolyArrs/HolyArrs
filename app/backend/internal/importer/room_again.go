@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -19,13 +20,39 @@ func NoRoom(reason string) bool {
 	return strings.Contains(reason, ": not enough free space ") && !strings.HasPrefix(reason, ReviewHeldPrefix)
 }
 
-// sameNoRoom keeps the line a Slot already waits on when it still has no room:
-// only the free space in it would differ, and that is no news.
+// sameNoRoom keeps the line a Slot already waits on when only the free space
+// in it differs: that is no news, so no new alert goes out.
 func sameNoRoom(was *string, now string) string {
-	if was != nil && NoRoom(*was) && NoRoom(now) {
-		return *was
+	if was != nil && NoRoom(now) {
+		before, _, _ := strings.Cut(*was, ", only ")
+		if again, _, _ := strings.Cut(now, ", only "); again == before {
+			return *was
+		}
 	}
 	return now
+}
+
+// copyRefused notes a file the copy itself found no room for, as the check
+// before it does: with that check off, only the copy says no.
+func (im *Importer) copyRefused(ctx context.Context, imp *mediafiles.Import, unpacked []Candidate, slotID, titleID, dlID int64, by domain.Actor) {
+	var low *SpaceError
+	for i, r := range imp.Result {
+		if i >= len(imp.Plan) || imp.Plan[i].Method != "hardlink" || !strings.HasPrefix(r.Error, "not enough free space") {
+			continue
+		}
+		fi, err := os.Stat(r.SourceFile)
+		if err != nil {
+			continue
+		}
+		var se *SpaceError
+		if errors.As(CheckSpace(filepath.Dir(imp.Plan[i].TargetPath), fi.Size()), &se) && (low == nil || se.Need < low.Need) {
+			low = se
+		}
+	}
+	if low != nil {
+		low.unpackToo(unpacked)
+		im.lowSpace(ctx, low, slotID, titleID, dlID, by)
+	}
 }
 
 var diskIDOf = diskID
@@ -37,10 +64,20 @@ func (e *SpaceError) unpackToo(unpacked []Candidate) {
 		return
 	}
 	for _, c := range unpacked {
-		if a, b := diskIDOf(c.Path), diskIDOf(e.Dir); a == "" || b == "" || a == b {
+		if sameRoom(filepath.Dir(c.Path), e.Dir) {
 			e.Rest += c.Size
 		}
 	}
+}
+
+// sameRoom says whether two folders share their free space. Two shares of one
+// btrfs or ZFS pool look like two disks, but have the same room.
+func sameRoom(a, b string) bool {
+	if da, db := diskIDOf(a), diskIDOf(b); da == "" || db == "" || da == db {
+		return true
+	}
+	fa, fb := freeSpaceOf(a), freeSpaceOf(b)
+	return max(fa, fb)-min(fa, fb) <= max(fa, fb)/100
 }
 
 // RoomAgain says whether the disk that was too full for a download now has the
@@ -54,8 +91,7 @@ func RoomAgain(ctx context.Context, s *database.Store, downloadID int64) bool {
 	}
 	raw, err := s.LastDownloadEvent(ctx, downloadID, domain.EventFreeSpaceLow)
 	if err != nil || raw == "" {
-		// With the check off only the copy itself says no, and notes nothing.
-		return !rules.SkipFreeSpaceCheck
+		return true
 	}
 	if rules.SkipFreeSpaceCheck {
 		rules.MinFreeMB = MinFreeSpace / mib // what a copy still asks for

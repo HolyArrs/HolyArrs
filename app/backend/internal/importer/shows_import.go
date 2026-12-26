@@ -410,6 +410,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	proof := imp.Result
 	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
 	keepProof(imp.Result, proof)
+	im.copyRefused(ctx, imp, unpacked, firstSlot, ti.ID, d.ID, by)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
 	im.lateSideFiles(ctx, d, imp.ID)
 	for i, to := range heldFirst {

@@ -354,6 +354,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	proof := imp.Result
 	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
 	keepProof(imp.Result, proof)
+	im.copyRefused(ctx, imp, unpacked, sl.ID, ti.ID, d.ID, by)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly

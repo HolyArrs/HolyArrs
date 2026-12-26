@@ -46,18 +46,23 @@ func TestImportGoesOnOnceThereIsRoom(t *testing.T) {
 		}
 		return n
 	}
-	before := events()
-	for range 20 {
+	pass := func() {
+		for end := time.Now().Add(10 * time.Second); m.Rereading(id) && time.Now().Before(end); {
+			time.Sleep(time.Millisecond)
+		}
 		clock = clock.Add(retryWaits[0])
 		m.retryWaitingImports(ctx)
+	}
+	before := events()
+	for range 20 {
+		pass()
 	}
 	if n := events(); n != before || m.retried[id].tries != 0 {
 		t.Fatalf("a full disk: %d new events, %d tries", n-before, m.retried[id].tries)
 	}
 
 	keep(100)
-	clock = clock.Add(retryWaits[0])
-	m.retryWaitingImports(ctx)
+	pass()
 	if sl := w.slot(t); sl.State != mediafiles.SlotInLibrary {
 		t.Fatalf("slot %s reason %v", sl.State, sl.LastReason)
 	}
