@@ -6,12 +6,14 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // cutWorld is a finished download on a disk that has room for its files once,
@@ -332,5 +334,127 @@ func TestRoomAgainForAnAlbumWaitsForAllItsTracks(t *testing.T) {
 	freeSpaceOf = func(string) int64 { return MinFreeSpace + 3*2048 }
 	if !RoomAgain(ctx, al.s, al.dlID) {
 		t.Fatal("room for the album is not seen")
+	}
+}
+
+// A finished mark with no files beside it is no unpack to reuse: the space is
+// checked like for any other.
+func TestUnpackMarkWithoutFilesStillChecksSpace(t *testing.T) {
+	m := packedWorld(t, map[string][]byte{"Rel/" + relName + ".rar": rar4(relName+".mkv", video, len(video), false, false, false, false)})
+	write(t, filepath.Join(m.dl, fmt.Sprintf(".holyarrs-unpack-%d", m.dlID), unpackDone), 0)
+	fakeDisk(t, MinFreeSpace+10)
+	imp, err := (&Importer{Store: m.s}).Import(context.Background(), m.dlID, false, domain.System)
+	if err != nil || !strings.Contains(lastWhy(imp), whyNoSpace) {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+}
+
+// A try needs the room for the unpack and for the copy: with room for one of
+// them it would unpack, be refused and unpack again, for ever.
+func TestRoomAgainCountsTheUnpackOfAPackedDownload(t *testing.T) {
+	ctx := context.Background()
+	m := packedWorld(t, map[string][]byte{"Rel/" + relName + ".rar": rar4(relName+".mkv", video, len(video), false, false, false, false)})
+	total := int64(MinFreeSpace + 4500)
+	tmp := filepath.Join(m.dl, fmt.Sprintf(".holyarrs-unpack-%d", m.dlID))
+	freeSpaceOf = func(string) int64 {
+		if _, err := os.Stat(tmp); err != nil {
+			return total
+		}
+		return total - dirSize(tmp)
+	}
+	t.Cleanup(func() { freeSpaceOf = FreeSpace })
+	im := &Importer{Store: m.s}
+	if imp, err := im.Import(ctx, m.dlID, false, domain.System); err != nil || imp.State != "failed" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if why := ptrText(slotOf(t, m).LastReason); !NoRoom(why) {
+		t.Fatalf("reason %q", why)
+	}
+	if RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("tried again with room for the unpack only")
+	}
+	total = MinFreeSpace + 6000
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("room for both is not seen")
+	}
+	// Unpacked on another disk, only the copy takes room in the Library.
+	diskIDOf = func(p string) string { return strconv.FormatBool(under(m.lib, p) || p == m.lib) }
+	t.Cleanup(func() { diskIDOf = diskID })
+	se := &SpaceError{Dir: m.lib}
+	se.unpackToo([]Candidate{{Path: filepath.Join(tmp, "a.mkv"), Size: 3000}})
+	if se.Rest != 0 {
+		t.Fatalf("an unpack on another disk counts %d bytes", se.Rest)
+	}
+}
+
+// With the free space check off, only the copy itself refuses. Nothing tells
+// when that would pass, so a person tries it, and it is not tried for ever.
+func TestNoRoomWithTheCheckOffIsNotTriedForEver(t *testing.T) {
+	ctx := context.Background()
+	m := setup(t)
+	if err := SaveFileRules(ctx, m.s, FileRules{HoldingDays: 7, MinFreeMB: 100, SkipFreeSpaceCheck: true}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	fakeDisk(t, 10)
+	if imp, err := (&Importer{Store: m.s, Ops: Ops{Link: noLink}}).Import(ctx, m.dlID, false, domain.System); err != nil || imp.State != "failed" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if why := ptrText(slotOf(t, m).LastReason); !NoRoom(why) || RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatalf("tried again on a disk that is still full: %q", why)
+	}
+}
+
+// Episodes are placed one by one: the smallest that waits decides. One that
+// still has no room keeps its line, so no new alert goes out for it.
+func TestRoomAgainForAPackLooksAtItsSmallestEpisode(t *testing.T) {
+	ctx := context.Background()
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	for n, size := range map[int]int{1: 3000, 2: 9000} {
+		write(t, filepath.Join(w.dl, packName, ep(n)), size)
+	}
+	if err := execSQL(w.s, fmt.Sprintf(`UPDATE downloads SET files_seen = json_array(json_object('name', '%[1]s/%[2]s', 'size', 3000), json_object('name', '%[1]s/%[3]s', 'size', 9000))`, packName, ep(1), ep(2))); err != nil {
+		t.Fatal(err)
+	}
+	fakeDisk(t, MinFreeSpace+1000)
+	im := &Importer{Store: w.s}
+	if imp, err := im.Import(ctx, w.dlID, false, domain.System); err != nil || imp.State != "failed" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if RoomAgain(ctx, w.s, w.dlID) {
+		t.Fatal("room on a full disk")
+	}
+	freeSpaceOf = func(string) int64 { return MinFreeSpace + 3000 }
+	if !RoomAgain(ctx, w.s, w.dlID) {
+		t.Fatal("the small episode fits and waits")
+	}
+	was := ptrText(w.slot(t, 2).LastReason)
+	if err := execSQL(w.s, "UPDATE slots SET state = 'importing' WHERE state = 'needs_a_decision'"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if one, two := w.slot(t, 1), w.slot(t, 2); !isPlaced(one) || two.State != mediafiles.SlotNeedsADecision || ptrText(two.LastReason) != was {
+		t.Fatalf("E1 %s, E2 %s %q, was %q", one.State, two.State, ptrText(two.LastReason), was)
+	}
+}
+
+// The person points the title to a Library folder on another disk: the full
+// one no longer matters.
+func TestRoomAgainAfterTheTitleMovedToAnotherDisk(t *testing.T) {
+	ctx := context.Background()
+	m := setup(t)
+	fakeDisk(t, 10)
+	if _, err := (&Importer{Store: m.s}).Import(ctx, m.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("room on a full disk")
+	}
+	if err := execSQL(m.s, "UPDATE library_folders SET path = ?", t.TempDir()); err != nil {
+		t.Fatal(err)
+	}
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("still looks at the old disk")
 	}
 }

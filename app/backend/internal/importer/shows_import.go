@@ -166,8 +166,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if music {
 		wholeAlbumSpace(plan, lowSpace)
 	} else if lowSpace != nil {
-		lowSpace.Booked = 0 // the episodes before it are placed without it
+		lowSpace.Rest = 0 // an episode is placed without the others
 	}
+	lowSpace.unpackToo(unpacked)
 
 	filled := hardlinkedSlots(plan)
 	olds := map[int][]mediafiles.File{}
@@ -518,6 +519,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		ss.reason = sameNoRoom(ss.sl.LastReason, ss.reason)
 	}
 	if gone {
 		markGone(imp.Result)

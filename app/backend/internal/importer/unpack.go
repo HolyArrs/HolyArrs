@@ -141,18 +141,6 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 		parent = filepath.Dir(parent)
 	}
 	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
-	if !rules.SkipFreeSpaceCheck && !unpackedBefore(tmp) {
-		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
-			return nil, noop, whyNoSpace
-		}
-	}
-	limit := total + unpackMargin
-	whyLimit := whyTooBig
-	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
-		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
-			limit, whyLimit = room, whyNoSpace
-		}
-	}
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, total})
 	}
@@ -168,11 +156,23 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 			return extra, cleanup, ""
 		}
 	}
+	_ = os.RemoveAll(tmp) // what a run cut short left there is no used space
+	if !rules.SkipFreeSpaceCheck {
+		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
+			return nil, noop, whyNoSpace
+		}
+	}
+	limit := total + unpackMargin
+	whyLimit := whyTooBig
+	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
+		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
+			limit, whyLimit = room, whyNoSpace
+		}
+	}
 	fail := func(why string) ([]Candidate, func(), string) {
 		cleanup()
 		return nil, noop, why
 	}
-	_ = os.RemoveAll(tmp)
 	for i, s := range sets {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {
@@ -220,16 +220,6 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 
 // unpackDone marks an unpack that finished, so a later import reuses it.
 const unpackDone = ".done"
-
-// unpackedBefore says whether an earlier run finished the unpack in tmp. What
-// a run cut short left there goes now, so it does not count as used space.
-func unpackedBefore(tmp string) bool {
-	if _, err := os.Stat(filepath.Join(tmp, unpackDone)); err == nil {
-		return true
-	}
-	_ = os.RemoveAll(tmp)
-	return false
-}
 
 func scanUnpacked(tmp string) ([]Candidate, error) {
 	all, err := Scan(tmp)
@@ -303,18 +293,6 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 		parent = filepath.Dir(parent)
 	}
 	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
-	if !rules.SkipFreeSpaceCheck && !unpackedBefore(tmp) {
-		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
-			return nil, noop, whyNoSpace
-		}
-	}
-	limit := maxUnpack
-	whyLimit := whyTooBig
-	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
-		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
-			limit, whyLimit = room, whyNoSpace
-		}
-	}
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, 0})
 	}
@@ -329,11 +307,23 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 			return extra, cleanup, ""
 		}
 	}
+	_ = os.RemoveAll(tmp) // what a run cut short left there is no used space
+	if !rules.SkipFreeSpaceCheck {
+		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
+			return nil, noop, whyNoSpace
+		}
+	}
+	limit := maxUnpack
+	whyLimit := whyTooBig
+	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
+		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
+			limit, whyLimit = room, whyNoSpace
+		}
+	}
 	fail := func(why string) ([]Candidate, func(), string) {
 		_ = os.RemoveAll(tmp)
 		return nil, noop, why
 	}
-	_ = os.RemoveAll(tmp)
 	for i, first := range firsts {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {

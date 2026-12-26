@@ -123,8 +123,8 @@ func (m *Manager) retryWaitingImports(ctx context.Context) {
 	// One line per download, on its first try: the tries after it are the same.
 	for _, id := range due {
 		err := m.importAgainWith(ctx, id, domain.System, importer.RetriesOnItsOwn)
-		if errors.Is(err, errStillFull) {
-			// Nothing was tried: look at the disk again after the same wait.
+		if errors.Is(err, errStillFull) || errors.Is(err, ErrNotWaiting) {
+			// Nothing was tried: look again after the same wait.
 			m.mu.Lock()
 			m.retried[id] = retryMark{tries: m.retried[id].tries - 1, last: now}
 			m.mu.Unlock()

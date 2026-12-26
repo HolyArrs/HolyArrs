@@ -203,6 +203,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
 	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
+	lowSpace.unpackToo(unpacked)
 	defer release()
 	minutes := 0
 	if it.Runtime != nil {
