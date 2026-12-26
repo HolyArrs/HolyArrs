@@ -153,13 +153,16 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 	return out
 }
 
-// withoutTitleWords drops "be" and "mt" from a whole side file name when the
-// video's name has them too: there they are English ("How to Be Single",
-// "Mt."), not Belarusian or Maltese.
+// titleWords are language codes and names that are also ordinary words or
+// names: "How to Be Single", "Mt.", "Lo imposible", "Kir Royal", "TG".
+var titleWords = []string{"be", "mt", "eo", "ku", "ky", "kir", "lo", "lao", "tg"}
+
+// withoutTitleWords drops them from a whole side file name when the video's
+// name has them too: there they don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
 	title := sideWords(video)
 	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return (w == "be" || w == "mt") && slices.Contains(title, w)
+		return slices.Contains(titleWords, w) && slices.Contains(title, w)
 	}), ".")
 }
 

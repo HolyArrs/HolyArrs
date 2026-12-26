@@ -63,6 +63,7 @@ func TestLang_FileTag(t *testing.T) {
 func TestLang_FileBesideInEachNewAppLanguage(t *testing.T) {
 	for _, c := range []struct{ code, three, name string }{
 		{"be", "bel", "Belarusian"}, {"ga", "gle", "Irish"}, {"lb", "ltz", "Luxembourgish"}, {"mt", "mlt", "Maltese"}, {"nn", "nno", "Norwegian Nynorsk"},
+		{"eo", "epo", "Esperanto"}, {"ku", "kur", "Kurdish"}, {"ky", "kir", "Kyrgyz"}, {"lo", "lao", "Lao"}, {"tg", "tgk", "Tajik"},
 	} {
 		for _, in := range []string{c.code, c.three, c.name} {
 			if got := NormLanguage(in); got != c.code {

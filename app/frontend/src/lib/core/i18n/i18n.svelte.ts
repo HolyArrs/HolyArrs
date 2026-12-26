@@ -7,7 +7,7 @@ export type Locale =
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar'
 	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca'
-	| 'be' | 'ga' | 'lb' | 'mt' | 'nn';
+	| 'be' | 'ga' | 'lb' | 'mt' | 'nn' | 'eo' | 'ku' | 'ky' | 'lo' | 'tg';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -91,7 +91,12 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'ga', name: 'Gaeilge' },
 	{ code: 'lb', name: 'Lëtzebuergesch' },
 	{ code: 'mt', name: 'Malti' },
-	{ code: 'nn', name: 'Norsk nynorsk' }
+	{ code: 'nn', name: 'Norsk nynorsk' },
+	{ code: 'eo', name: 'Esperanto' },
+	{ code: 'ku', name: 'Kurdî (Kurmancî)' },
+	{ code: 'ky', name: 'Кыргызча' },
+	{ code: 'lo', name: 'ລາວ' },
+	{ code: 'tg', name: 'Тоҷикӣ' }
 ];
 
 const KEY = 'holyarrs-lang';
@@ -238,6 +243,9 @@ function closest(a: string): Locale | null {
 	if (b === 'pt') return ['br', ''].includes(region) ? 'pt-br' : 'pt-pt';
 	if (b === 'zh') return /^(tw|hk|mo|hant)/.test(l.slice(3)) ? 'zh-tw' : 'zh-cn';
 	if (b === 'no') return 'nb';
+	// Firefox calls Kurmanji kmr. Kurdish in Arabic letters (ku-Arab-IQ) is Sorani, another language.
+	if (b === 'kmr') return 'ku';
+	if (b === 'ku' && /-(arab|iq|ir)\b/.test(l)) return null;
 	if (b === 'iw') return 'he';
 	if (b === 'in') return 'id';
 	if (b === 'tl') return 'fil';
