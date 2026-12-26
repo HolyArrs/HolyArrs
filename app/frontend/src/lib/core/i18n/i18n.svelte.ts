@@ -101,7 +101,8 @@ type Words = Record<string, string>;
 const en: Words = merge(import.meta.glob<{ default: Words }>('./messages/en/*.json', { eager: true }));
 // Each other language is one pack (scripts/pack-lang.mjs): only the lines, in sorted English key order. fit names the key list this build's packs must match.
 const fit = (Object.values(import.meta.glob<{ fit: string }>('./packs/fit.json', { eager: true, import: 'default' }))[0] ?? { fit: '' }).fit;
-const ORDER = Object.keys(en).sort();
+let cachedOrder: string[] | null = null;
+const order = () => (cachedOrder ??= Object.keys(en).sort());
 
 export const lang = $state<{ value: Locale; choice: LocaleChoice; words: Record<string, string> }>({
 	value: 'en',
@@ -114,6 +115,9 @@ export const langPack = $state<{ missing: Locale | null; stale: Locale | null }>
 
 /** The English line for `key`; undefined when there is none. */
 export const englishLine = (key: string): string | undefined => en[key];
+
+/** English entries whose key starts with `prefix`. */
+export const englishEntries = (prefix: string): [string, string][] => Object.entries(en).filter(([k]) => k.startsWith(prefix));
 
 /** The line for `key` in the current language, with {name} filled from `vars`. */
 export function t(key: string, vars?: Record<string, string | number>): string {
@@ -306,12 +310,12 @@ export async function readPack(url: string | undefined, onStale?: () => void): P
 		// A pack that names its keys fits any build: it fills the lines both know and the rest stay English. One without
 		// keys is positional and only fits the key list it was built from.
 		const named = Array.isArray(p.keys) && Array.isArray(p.values) && p.keys.length === p.values.length;
-		if (!named && (p.fit !== fit || !Array.isArray(p.values) || p.values.length !== ORDER.length)) {
+		const keys = named ? p.keys! : order();
+		if (!named && (p.fit !== fit || !Array.isArray(p.values) || p.values.length !== keys.length)) {
 			onStale?.();
 			return null;
 		}
 		const got: Words = {};
-		const keys = named ? p.keys! : ORDER;
 		keys.forEach((k, i) => {
 			const v = p.values[i];
 			if (typeof v === 'string' && k in en) got[k] = v;
