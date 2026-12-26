@@ -750,7 +750,7 @@
 	.dk-bar { display: flex; gap: 2px; width: 100%; height: 22px; flex: none; margin-top: 2px; }
 	.tile.stat > .num.dk-num { margin-top: auto; padding-top: 8px; }
 	/* Taller lines (Odia, Hindi) take their room from the gap above, so the bar stays inside the tile. */
-	.stat > .num + .sm.dk-sm { min-height: 0; flex: none; margin-top: calc(5px - 2 * (1lh - 1.3em)); margin-bottom: 4px; }
+	.stat > .num + .sm.dk-sm { min-height: 0; flex: none; padding-top: 1px; margin-top: calc(4px - 2 * (1lh - 1.3em)); margin-bottom: 4px; }
 	.dk-bar i { flex: 1 1 0; min-width: 24px; display: flex; align-items: center; justify-content: center; border-radius: calc(4px * var(--radius-scale, 1)); color: #0b1416; }
 	.dk-bar i:first-child { border-start-start-radius: calc(8px * var(--radius-scale, 1)); border-end-start-radius: calc(8px * var(--radius-scale, 1)); }
 	.dk-bar i:last-child { border-start-end-radius: calc(8px * var(--radius-scale, 1)); border-end-end-radius: calc(8px * var(--radius-scale, 1)); }
