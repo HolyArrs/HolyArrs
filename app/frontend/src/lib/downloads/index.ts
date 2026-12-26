@@ -1,6 +1,6 @@
 export type * from './types.ts';
 export { activeDownloads } from './active.svelte.ts';
-export { applyPatch, applyPatches, createDlPatchBatcher } from './dl-store.ts';
+export { applyPatch } from './dl-store.ts';
 export { addBlockedGroup } from './pick-rules.ts';
 export { moveTrait } from './pick-rules.ts';
 export { applySize } from './pick-rules.ts';

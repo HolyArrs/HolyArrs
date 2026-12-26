@@ -68,54 +68,6 @@ export function applyPatch(rows: DownloadRow[], sync: Sync, p: DlPatch, withId: 
 	return { kind: 'applied', rows: out, sync: nextSync, upTotal: p.totals?.up_speed };
 }
 
-/** Applies a burst of patches sequentially, returning a single combined outcome. */
-export function applyPatches(rows: DownloadRow[], sync: Sync, patches: DlPatch[], withId: (r: DownloadRow) => DownloadRow = (r) => r): Outcome {
-	let curRows = rows;
-	let curSync = sync;
-	let upTotal: number | undefined;
-	let applied = false;
-	for (const p of patches) {
-		const out = applyPatch(curRows, curSync, p, withId);
-		if (out.kind === 'reread') return out;
-		if (out.kind === 'applied') {
-			curRows = out.rows;
-			curSync = out.sync;
-			if (out.upTotal !== undefined) upTotal = out.upTotal;
-			applied = true;
-		}
-	}
-	return applied ? { kind: 'applied', rows: curRows, sync: curSync, upTotal } : { kind: 'dropped' };
-}
-
-/** Leading-edge batcher for live dl SSE patches: first patch flushes immediately, burst patches within windowMs coalesce into one flush. */
-export function createDlPatchBatcher(flush: (patches: DlPatch[]) => void, windowMs = 150) {
-	let queue: DlPatch[] = [];
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	return {
-		push(p: DlPatch) {
-			if (!timer) {
-				flush([p]);
-				timer = setTimeout(() => {
-					timer = undefined;
-					if (!queue.length) return;
-					const batch = queue;
-					queue = [];
-					flush(batch);
-				}, windowMs);
-				return;
-			}
-			queue.push(p);
-		},
-		cancel() {
-			if (timer) {
-				clearTimeout(timer);
-				timer = undefined;
-			}
-			queue = [];
-		}
-	};
-}
-
 /** Whether a live message is a dl patch or health event. */
 export function isDl(x: unknown): x is DlMessage {
 	const m = x as DlMessage | null;
