@@ -308,6 +308,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 
 // ImportByHand imports the chosen items and returns one result each.
 func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by domain.Actor) ([]ByHandResult, error) {
+	defer byHandStarts()()
 	unlock := im.Store.LockFiles()
 	defer unlock()
 	db := im.Store.Read()
@@ -545,7 +546,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		// there already, the same file or the same bytes, stays.
 		_, terr := os.Lstat(target)
 		started = time.Now()
-		res := place(mediafiles.PlanStep{SourceFile: src, TargetPath: target, Method: "hardlink"}, ops, time.Time{})
+		res := im.placeByHand(ctx, lf, held, mediafiles.PlanStep{SourceFile: src, TargetPath: target, Method: "hardlink"}, ops)
 		if res.Outcome != "placed" {
 			putBack()
 			r.Outcome, r.Error = res.Outcome, res.Error

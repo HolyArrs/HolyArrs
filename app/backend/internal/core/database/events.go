@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"log"
 	"strings"
 	"sync/atomic"
@@ -94,38 +95,21 @@ func (s *Store) OnEvent(fn func(Event)) {
 
 // AddEvent writes one Event to the events database and sets its ID.
 func (s *Store) AddEvent(ctx context.Context, e *Event) error {
-	return s.AddEvents(ctx, []*Event{e})
-}
-
-// AddEvents writes a batch of Events in a single WriteEvents transaction,
-// setting each ID and notifying hooks once committed.
-func (s *Store) AddEvents(ctx context.Context, evs []*Event) error {
-	if len(evs) == 0 {
-		return nil
+	if e.At.IsZero() {
+		e.At = time.Now().UTC()
 	}
-	now := time.Now().UTC()
-	via := ViaPlugin(ctx)
-	for _, e := range evs {
-		if e.At.IsZero() {
-			e.At = now
-		}
-		if e.Data == nil {
-			e.Data = map[string]any{}
-		}
-		if e.Actor.Kind == "" {
-			e.Actor = System
-		}
-		if e.ViaPlugin == nil {
-			e.ViaPlugin = via
-		}
+	if e.Data == nil {
+		e.Data = map[string]any{}
+	}
+	if e.Actor.Kind == "" {
+		e.Actor = System
+	}
+	if e.ViaPlugin == nil {
+		e.ViaPlugin = ViaPlugin(ctx)
 	}
 	err := s.WriteEvents(ctx, func(tx *sql.Tx) error {
-		for _, e := range evs {
-			if _, err := Insert(tx, "events", e, e.Actor); err != nil {
-				return err
-			}
-		}
-		return nil
+		_, err := Insert(tx, "events", e, e.Actor)
+		return err
 	})
 	if err != nil {
 		return err
@@ -134,11 +118,9 @@ func (s *Store) AddEvents(ctx context.Context, evs []*Event) error {
 	hooks := s.hooks
 	s.hookMu.RUnlock()
 	// A hook that crashes is caught here, so it never takes down the
-	// caller that stored the Events.
-	for _, e := range evs {
-		for _, fn := range hooks {
-			guardHook("events", func() { fn(*e) })
-		}
+	// caller that stored the Event.
+	for _, fn := range hooks {
+		guardHook("events", func() { fn(*e) })
 	}
 	return nil
 }
@@ -147,6 +129,16 @@ func (s *Store) AddEvents(ctx context.Context, evs []*Event) error {
 func (s *Store) RecentEvents(ctx context.Context, limit int) ([]Event, error) {
 	es, _, err := s.Events(ctx, EventFilter{Limit: limit})
 	return es, err
+}
+
+// LastDownloadEvent returns the data of the newest Event of kind that names a
+// download, as it is stored, or "" when there is none.
+func (s *Store) LastDownloadEvent(ctx context.Context, downloadID int64, kind string) (data string, err error) {
+	err = s.readEv.QueryRowContext(ctx, "SELECT data FROM events WHERE download_id = ? AND kind = ? ORDER BY id DESC LIMIT 1", downloadID, kind).Scan(&data)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	return data, err
 }
 
 // TitleEventsOfKinds lists the Events of these kinds that name a Title,

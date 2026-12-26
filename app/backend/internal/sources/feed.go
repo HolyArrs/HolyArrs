@@ -86,12 +86,12 @@ var askCatchUpPerRun = 3
 
 // Register adds the search Job handlers to a queue.
 func (s *Searcher) Register(q *jobs.Queue) {
-	q.Handle(jobs.KindSearchSlot, s.Handle)
+	q.Handle(jobs.KindSearchSlot, s.givesTurn(s.Handle))
 	q.Handle(jobs.KindFeedCheck, s.HandleFeed)
 	q.Handle(jobs.KindGrabHeld, s.HandleGrabHeld)
 	q.Handle(jobs.KindSearchMissing, s.HandleSearchMissing)
-	q.Handle(jobs.KindSearchSeason, s.HandleSeason)
-	q.Handle(jobs.KindSearchAlbum, s.HandleAlbum)
+	q.Handle(jobs.KindSearchSeason, s.givesTurn(s.HandleSeason))
+	q.Handle(jobs.KindSearchAlbum, s.givesTurn(s.HandleAlbum))
 	q.Handle(jobs.KindReleaseCheck, s.HandleCheck)
 }
 
@@ -480,6 +480,16 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	shows := titleID > 0 || Setting(ctx, db, SettingMissingShows) != "false"
 	music := titleID > 0 || Setting(ctx, db, SettingMissingMusic) != "false"
 
+	// An empty episode that a leftover file in its folder may be is skipped by
+	// its own search, so it gets no place under the cap: the next ones do.
+	var held []int64
+	if limit > 0 {
+		var err error
+		if held, err = leftoverHeldSlots(ctx, db, filter); err != nil {
+			return err
+		}
+	}
+
 	// Approved requests go first. A Title with an approved ask and something never searched gets the one-title search that approval starts, oldest approval first, whatever the cap. The same Job is used so the two never run twice.
 	// It is skipped while approval's own scan and search are still to run, and after a one-title search was queued since the approval. Then the Title rejoins the oldest-searched-first turn below. Without this, an ask approved behind a large never-searched Library would wait for months.
 	// Like approval, it covers shows and music whatever the nightly switches, unless "Search when approved" is off.
@@ -490,7 +500,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		approveOn := database.SettingOr(ctx, db, "this_app", "ask_search_on_approve", "") != "false"
 
 		// The approved asks are few. The jobs table only grows, so it is read once for the last one-title search of each Title, and through its state index for what is still to run.
-		tids, err := approvedAskTitles(ctx, db, filter, approveOn || Setting(ctx, db, SettingMissingShows) != "false",
+		tids, err := approvedAskTitles(ctx, db, filter, held, approveOn || Setting(ctx, db, SettingMissingShows) != "false",
 			approveOn || Setting(ctx, db, SettingMissingMusic) != "false", min(limit, askCatchUpPerRun))
 		if err != nil {
 			return err
@@ -509,7 +519,13 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		}
 		startAfter = at
 	}
-	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, limit)
+	// The later episodes of a show that takes a few at a time wait for their turn.
+	few, later, err := s.nextFewSlots(ctx, db, filter, shows, held)
+	if err != nil {
+		return err
+	}
+	held = append(held, later...)
+	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, held, limit)
 	if err != nil {
 		return err
 	}
@@ -518,11 +534,11 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		ids = append(ids, f.id)
 	}
 
-	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search.
+	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search, and so do the next few of a show that takes a few at a time.
 	type seasonKey struct{ part, ver int64 }
 	perSeason := map[seasonKey]int{}
 	for _, f := range list {
-		if f.kind == "show" && f.part > 0 {
+		if f.kind == "show" && f.part > 0 && !few[f.ver] {
 			perSeason[seasonKey{f.part, f.ver}]++
 		}
 	}

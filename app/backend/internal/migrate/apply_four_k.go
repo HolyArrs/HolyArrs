@@ -228,6 +228,9 @@ func (r *run) recordQualities(id int64, t *TitlePlan) int {
 	}
 	n := 0
 	main, fourK := r.copyVersions(id, t)
+	if r.idChanged(t) && r.versionIn(id, t.FourK.Library, t.FourK.Folder) == 0 {
+		fourK = 0 // the 4K copy here is the other entry's
+	}
 	if main != 0 {
 		m, _ := r.m.Library.SetVersionRecordedFiles(r.ctx, id, main, t.Qualities, t.Releases, r.by)
 		n += m

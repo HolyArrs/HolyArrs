@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"io"
 	"net"
@@ -39,6 +40,16 @@ addEventListener('message', function (e) {
 });
 parent.postMessage({ id: 1, player: 'play', file_id: 7 }, '*');
 </script>`
+
+// Pages with colours of their own: light text, light text that says it is dark
+// in CSS or a meta tag, dark text, and dark text that fades to light in dark mode.
+var colourPages = map[string]string{
+	"night.html": `<!doctype html><style>body{background:#15161c;color:#eceef4}input{background:#fff}</style><p>Night <input value="x">`,
+	"own.html":   `<!doctype html><style>:root{color-scheme:dark}body{color:#eceef4}</style><p>Own <input value="x">`,
+	"meta.html":  `<!doctype html><meta name="color-scheme" content="dark"><style>body{color:#eceef4}</style><p>Meta <input value="x">`,
+	"paper.html": `<!doctype html><style>body{background:#f6f7fb;color:#161a24}</style><p>Paper`,
+	"fade.html":  `<!doctype html><style>body{color:#161a24;transition:color .3s}[data-ha-mode=dark] body{color:#eceef4}</style><p>Fade`,
+}
 
 // pageApp is a real HolyArrs router with a stub "player" plugin that has one
 // page and may stream file 7, a 4 KB file.
@@ -101,10 +112,18 @@ func startPageApp(t *testing.T, ln net.Listener) *pageApp {
 	tok := accounts.IssuePluginToken("player", []string{"pages.add", "media.stream"})
 	t.Cleanup(func() { accounts.RevokePluginToken("player"); reg.Drop("player") })
 	p := stubPlugin{t: t, base: srv.URL, tok: tok}
-	if code, b := p.do("PUT", "/api/v1/plugin-hooks/pages", []hooks.Page{{ID: "player", Title: "Player", File: "index.html", OnTitles: []string{"movie", "show"}}}); code != http.StatusNoContent {
+	if code, b := p.do("PUT", "/api/v1/plugin-hooks/pages", []hooks.Page{{ID: "player", Title: "Player", File: "index.html", OnTitles: []string{"movie", "show"}},
+		{ID: "night", Title: "Night", File: "night.html"}, {ID: "own", Title: "Own", File: "own.html"}, {ID: "meta", Title: "Meta", File: "meta.html"}, {ID: "paper", Title: "Paper", File: "paper.html"}, {ID: "fade", Title: "Fade", File: "fade.html"}}); code != http.StatusNoContent {
 		t.Fatalf("pages: %d %s", code, b)
 	}
-	p.serve(ctx, "pages", func(hooks.Job) any { return hooks.FeedAnswer{Status: 200, Body: []byte(playerPage)} })
+	p.serve(ctx, "pages", func(j hooks.Job) any {
+		var in struct{ Path string }
+		_ = json.Unmarshal(j.Payload, &in)
+		if b, ok := colourPages[in.Path]; ok {
+			return hooks.FeedAnswer{Status: 200, Body: []byte(b)}
+		}
+		return hooks.FeedAnswer{Status: 200, Body: []byte(playerPage)}
+	})
 	waitProvider(t, reg, hooks.Pages, "player")
 	return &pageApp{srv: srv, reg: reg, file: movie}
 }

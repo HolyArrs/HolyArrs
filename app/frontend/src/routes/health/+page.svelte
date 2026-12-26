@@ -235,9 +235,11 @@
 		:global(main:has(> .status)) { padding-bottom: 12px; }
 	}
 	.status {
-		max-width: 1600px; margin: 0 auto; padding: 0 var(--gutter) 0; box-sizing: border-box;
+		max-width: 1120px; margin: 0 auto; box-sizing: border-box;
 		display: flex; flex-direction: column; gap: 16px;
 	}
 	.status :global(.ui-head) { margin-bottom: 0; }
+	.status :global(.ui-head h1) { font: var(--t-large-title); letter-spacing: var(--t-large-title-track); }
+	@media (max-width: 767px) { .status :global(.ui-head h1) { font-size: 30px; } }
 	.body { display: flex; flex-direction: column; gap: 22px; }
 </style>

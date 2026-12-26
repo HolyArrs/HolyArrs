@@ -81,7 +81,7 @@
 	let pageWidth = $state(1200);
 	const phone = $derived(pageWidth < 640);
 	// The viewport width: the top bar (and its search box) shows from 768px.
-	let vw = $state(1200);
+	let vw = $state(typeof window === 'undefined' ? 1200 : window.innerWidth);
 	function setSort(v: PluginSort) {
 		sortBy = v;
 		savedViews.set('plugins.sort', v);
@@ -644,7 +644,7 @@
 	:global(.card.tagdown) .tdown { display: flex; height: 18px; align-items: center; }
 	:global(.card.tagdown) .tdown .tag:first-child { margin-left: 0; }
 	:global(.card.tagdown) .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
-	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
+	.cat { justify-self: start; display: inline-flex; align-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ver { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }

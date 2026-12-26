@@ -18,7 +18,7 @@ export interface NavItem {
 	/** Overall progress, 0 to 100, drawn as a ring around the icon. */
 	ring?: number;
 	/** A small "needs attention" flag (Settings, for people who change settings). */
-	dot?: boolean;
+	dot?: boolean | 'bad';
 }
 
 export interface NavSection {
@@ -44,7 +44,7 @@ export interface NavInput {
 	/** A Kid (age-rating limit) never sees music: it carries no rating. */
 	kid?: boolean;
 	/** Something in Settings needs a fix (only known to people who change settings). */
-	settingsAttention?: boolean;
+	settingsAttention?: boolean | 'bad';
 	playbackEnabled?: boolean;
 	/** Pages of running plugins; the ones the owner pinned get a row. */
 	pages?: PluginPageEntry[];
@@ -120,7 +120,7 @@ export function buildNav(input: NavInput): NavSection[] {
 				? [
 						{ href: '/health', label: t('frame.nav.status'), icon: 'shield', need: 'manage_library' },
 						{ href: '/add-ons', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
-						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: true } : {}) }
+						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: input.settingsAttention } : {}) }
 					]
 				: []
 		}

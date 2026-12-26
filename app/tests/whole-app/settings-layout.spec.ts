@@ -156,3 +156,17 @@ test('the posters behind Settings come from the newest titles, not the whole Lib
 	await expect(posters.nth(1)).toHaveAttribute('src', '/api/v1/artwork/aaaa.jpg?size=500');
 	expect(whole).toEqual([]);
 });
+
+test('the Settings cards only blur when something is drawn behind them (#3126)', async ({ page }) => {
+	await signIn(page, owner());
+	await page.route(/\/api\/v1\/titles\?newest=16$/, (r) => r.fulfill({ json: { titles: [{ id: 2, kind: 'movie', artwork: ['/api/v1/artwork/aaaa.jpg'] }] } }));
+	await page.goto('/settings');
+	const card = page.locator('.sx-face').first();
+	await expect(card).toHaveCSS('backdrop-filter', 'none');
+	await page.evaluate(() => (document.documentElement.dataset.pattern = 'grid'));
+	await expect(card).toHaveCSS('backdrop-filter', /blur/);
+	await page.evaluate(() => localStorage.setItem('holyarrs-backdrop', 'posters'));
+	await page.reload();
+	await expect(page.locator('[data-poster-wall] img').first()).toBeAttached();
+	await expect(card).toHaveCSS('backdrop-filter', /blur/);
+});

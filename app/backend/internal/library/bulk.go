@@ -46,7 +46,8 @@ type BulkFail struct {
 }
 
 // RemoveMany works out (apply false) or carries out a delete of several
-// titles with one choice, title by title under one hold on the files. A
+// titles with one choice, title by title. The delete holds the files all the
+// way and plans again; a look does not wait for other work on files. A
 // title with a protected copy stays whole; the others go on without it.
 func (s *Service) RemoveMany(ctx context.Context, ids []int64, c RemoveChoice, apply bool, by domain.Actor) (BulkRemove, error) {
 	if apply {

@@ -169,16 +169,6 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 	done, failed := 0, 0
 	var firstErr error
 	emptied := map[[2]string]string{} // root and old path of each moved file -> its new path
-	pending := make([]pendingRenameCommit, 0, min(len(rows), renameCommitBatch))
-	flushPending := func() {
-		if len(pending) == 0 {
-			return
-		}
-		if err := s.commitRenameBatch(ctx, pending, by); err != nil && firstErr == nil {
-			firstErr = err
-		}
-		pending = pending[:0]
-	}
 	for i, r := range rows {
 		if progress != nil && i > 0 {
 			progress(i, len(rows))
@@ -191,8 +181,8 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 			}
 			continue
 		}
-		item, err := s.moveRenameFile(ctx, r.id, r.st.FileID, filepath.Join(r.st.root, filepath.FromSlash(r.st.From)),
-			filepath.Join(r.st.root, filepath.FromSlash(r.st.To)), r.st.To)
+		err := s.finishRename(ctx, r.id, r.st.FileID, filepath.Join(r.st.root, filepath.FromSlash(r.st.From)),
+			filepath.Join(r.st.root, filepath.FromSlash(r.st.To)), r.st.To, by)
 		if err != nil {
 			plan[idx[r.st.FileID]].Result = "failed: " + err.Error()
 			failed++
@@ -202,10 +192,6 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 			// Its subtitles stay with it under the old name.
 			s.dropSubtitleSteps(ctx, r.id, r.subs)
 			continue
-		}
-		pending = append(pending, item)
-		if len(pending) >= renameCommitBatch {
-			flushPending()
 		}
 		plan[idx[r.st.FileID]].Result = "renamed"
 		done++
@@ -245,7 +231,6 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 			step.Subtitles[i].Result = "renamed"
 		}
 	}
-	flushPending()
 	for _, fr := range folders {
 		if err := s.finishFolderStep(ctx, fr.id, by); err != nil {
 			failed++

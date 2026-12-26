@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -126,6 +127,7 @@ type CleanupMatch struct {
 	Why       []string            `json:"why"`
 	Skip      string              `json:"skip,omitempty"`
 	Plan      *library.RemovePlan `json:"plan,omitempty"`
+	added     time.Time           // the title's AddedAt
 }
 
 // CleanupPreview is what a rule would pick today.
@@ -180,7 +182,11 @@ type Cleanup struct {
 // cleanupSnap is everything a rule is judged on, read once per run.
 type cleanupSnap struct {
 	watchOn bool
-	titles  []mediafiles.CleanupCandidate
+	// watchUnread: the watch history is too old, so watch conditions pick
+	// nothing new and hold existing marks; watchWhy says which server it is.
+	watchUnread bool
+	watchWhy    string
+	titles      []mediafiles.CleanupCandidate
 	// episodes are each show's episodes with a file, read only for an
 	// episode rule.
 	episodes    map[int64][]mediafiles.CleanupEpisode
@@ -271,6 +277,8 @@ func usesWatch(k CleanupConditions) bool {
 	return k.FinishedBy != nil || k.LastWatchedDays != nil || k.AddedUnwatchedDays != nil
 }
 
+func readsWatch(r CleanupRule) bool { return usesWatch(r.Conditions) }
+
 // Preview works out what a rule picks now. The first matches carry the
 // delete plan a hand delete would show. Nothing changes.
 func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, error) {
@@ -280,7 +288,7 @@ func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, e
 	}
 	all := evaluate(r, snap, c.now())
 	episodes := r.AppliesTo == "episodes"
-	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)]}
+	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)}
 	for _, m := range all {
 		if m.Skip != "" {
 			out.Skipped = append(out.Skipped, m)
@@ -309,6 +317,7 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	c.running.Lock()
 	defer c.running.Unlock()
 	res := CleanupRunResult{Stopped: []string{}}
+	c.readWatchFirst(ctx) // may take minutes: rules and marks are read after it
 	rules, err := listCleanupRules(ctx, c.Store.Read())
 	if err != nil {
 		return res, err
@@ -336,6 +345,9 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	snap, err := c.snapshot(ctx, on...)
 	if err != nil {
 		return res, err
+	}
+	if snap.watchUnread && slices.ContainsFunc(on, readsWatch) {
+		c.event(ctx, by, domain.EventCleanupStopped, fmt.Sprintf("Clean-up rules that use the watch history were held back: %s", snap.watchWhy), nil)
 	}
 	now := c.now()
 	byID := map[int64]CleanupRule{}
@@ -365,11 +377,13 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			}
 		}
 	}
-	// A mark whose collection could not be read is held: it keeps its wait,
-	// and nothing is deleted for it until the server answers again.
+	// A mark whose collection or watch history could not be read is held: it
+	// keeps its wait, and nothing is deleted for it until the server answers.
 	held := map[int64]bool{}
 	for id, m := range marks {
-		if _, ok := want[id]; !ok && byID[m.RuleID].State == "on" && snap.unread[collectionKey(byID[m.RuleID].Conditions.InCollection)] && !slices.Contains(res.Stopped, byID[m.RuleID].Name) {
+		r := byID[m.RuleID]
+		if _, ok := want[id]; !ok && r.State == "on" && !slices.Contains(res.Stopped, r.Name) &&
+			(snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)) {
 			held[id] = true
 		}
 	}
@@ -389,7 +403,9 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			old, had := marks[id]
 			mk := cleanupMark{TitleID: id, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if had {
-				if m.Skip != "" { // a new file: the wait starts again, for a day at least
+				// A new file, maybe days ago while the mark was held: the wait starts again, for a day at least.
+				// A show's date is its oldest file's, which also gets newer when old episodes are deleted.
+				if m.Skip != "" || m.Kind == "movie" && m.added.After(old.MarkedAt) {
 					old.MarkedAt, r.GraceDays = now, max(r.GraceDays, 1)
 				}
 				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
@@ -411,7 +427,7 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 		sort.Strings(newNames)
 		c.event(ctx, by, domain.EventCleanupMarked, fmt.Sprintf("%d titles are leaving soon", res.Marked), map[string]any{"titles": newNames})
 	}
-	c.removeDue(ctx, by, marks, held, byID, now, &res)
+	c.removeDue(ctx, by, marks, held, byID, snap, now, &res)
 	c.label(ctx, marks, byID)
 	if err := c.runEpisodes(ctx, by, rules, epMarks, snap, now, &res); err != nil {
 		return res, err
@@ -431,12 +447,40 @@ func stillLeaves(marked, leaves time.Time, graceDays int) time.Time {
 	return leaves
 }
 
+// foldersThere caches importer.FolderThere per Library folder, so a share
+// that is not mounted is looked at and logged once instead of per title, and
+// before a delete takes the file lock. The delete itself looks at each file
+// (library.RemoveChoice.InSight).
+func (c *Cleanup) foldersThere(ctx context.Context) func(folders []int64) bool {
+	away := map[int64]bool{}
+	return func(folders []int64) bool {
+		return !slices.ContainsFunc(folders, func(id int64) bool {
+			if _, done := away[id]; !done {
+				var lf mediafiles.LibraryFolder
+				err := database.Get(ctx, c.Store.Read(), "library_folders", id, &lf)
+				if err == nil {
+					err = importer.FolderThere(ctx, c.Store.Read(), lf)
+				}
+				if away[id] = err != nil; err != nil {
+					log.Printf("clean-up rules: library folder %q waits: %v", lf.Label, err)
+				}
+			}
+			return away[id]
+		})
+	}
+}
+
 // removeDue deletes the marked titles whose wait is over, oldest first,
 // within the run's limits.
-func (c *Cleanup) removeDue(ctx context.Context, by domain.Actor, marks map[int64]cleanupMark, held map[int64]bool, rules map[int64]CleanupRule, now time.Time, res *CleanupRunResult) {
+func (c *Cleanup) removeDue(ctx context.Context, by domain.Actor, marks map[int64]cleanupMark, held map[int64]bool, rules map[int64]CleanupRule, snap *cleanupSnap, now time.Time, res *CleanupRunResult) {
 	if c.Remove == nil {
 		return
 	}
+	foldersOf := map[int64][]int64{}
+	for _, t := range snap.titles {
+		foldersOf[t.ID] = t.Folders
+	}
+	okFolder := c.foldersThere(ctx)
 	var due []cleanupMark
 	for _, m := range marks {
 		if !m.LeavesAt.After(now) && !held[m.TitleID] {
@@ -457,7 +501,10 @@ func (c *Cleanup) removeDue(ctx context.Context, by domain.Actor, marks map[int6
 		if ctx.Err() != nil {
 			return
 		}
-		_, err := c.Remove(ctx, m.TitleID, library.RemoveChoice{DeleteFiles: true, NeverAdd: rules[m.RuleID].NeverAdd}, true, by)
+		if !okFolder(foldersOf[m.TitleID]) {
+			continue // leave for the next run while its folder can't be trusted (#3009)
+		}
+		_, err := c.Remove(ctx, m.TitleID, library.RemoveChoice{DeleteFiles: true, NeverAdd: rules[m.RuleID].NeverAdd, OnlyFolder: rules[m.RuleID].LibraryFolderID, InSight: true}, true, by)
 		if err != nil {
 			log.Printf("clean-up rules: title %d: %v", m.TitleID, err)
 			continue
@@ -512,6 +559,10 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 		s.handsOff = parts.HandsOff(ctx, q)
 	}
 	if s.watchOn {
+		if s.watchWhy, err = watchHistoryOld(ctx, q, c.now(), watchStale); err != nil {
+			return nil, err
+		}
+		s.watchUnread = s.watchWhy != ""
 		people, err := cleanupPeople(ctx, q)
 		if err != nil {
 			return nil, err
@@ -619,30 +670,37 @@ func evaluate(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
 		if !ok {
 			continue
 		}
-		out = append(out, CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, Bytes: t.Bytes, Why: why, Skip: skipWhy(t, s, now)})
+		skip := skipWhy(t, s, now)
+		if (skip == "" || skip == "added_today") && r.LibraryFolderID != nil && slices.ContainsFunc(t.Folders, func(f int64) bool { return f != *r.LibraryFolderID }) {
+			skip = "other_folder" // deleting the title would take its copy in another folder too
+		}
+		out = append(out, CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, Bytes: t.Bytes, Why: why, Skip: skip, added: t.AddedAt})
 	}
 	return out
 }
 
-// meets checks every set condition; unknown watch data never matches.
+// meets checks every set condition; unknown or stale watch data never matches.
 func meets(k CleanupConditions, t mediafiles.CleanupCandidate, s *cleanupSnap, now time.Time) ([]string, bool) {
 	var why []string
+	if usesWatch(k) && (!s.watchOn || s.watchUnread) {
+		return nil, false
+	}
 	if k.FinishedBy != nil {
-		if !s.watchOn || !finishedByAll(k.FinishedBy, t, s, now) {
+		if !finishedByAll(k.FinishedBy, t, s, now) {
 			return nil, false
 		}
 		why = append(why, "finished_by")
 	}
 	if k.LastWatchedDays != nil {
 		last, ok := s.lastSeen[t.ID]
-		if !s.watchOn || !ok || last.After(now.AddDate(0, 0, -*k.LastWatchedDays)) {
+		if !ok || last.After(now.AddDate(0, 0, -*k.LastWatchedDays)) {
 			return nil, false
 		}
 		why = append(why, "last_watched")
 	}
 	if k.AddedUnwatchedDays != nil {
 		_, watched := s.lastSeen[t.ID]
-		if !s.watchOn || watched || t.AddedAt.IsZero() || t.AddedAt.After(now.AddDate(0, 0, -*k.AddedUnwatchedDays)) {
+		if watched || t.AddedAt.IsZero() || t.AddedAt.After(now.AddDate(0, 0, -*k.AddedUnwatchedDays)) {
 			return nil, false
 		}
 		why = append(why, "added_unwatched")

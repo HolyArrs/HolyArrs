@@ -217,8 +217,7 @@
 	.kinds { display: flex; justify-content: center; gap: 8px; }
 	.kinds .off { opacity: 0.2; }
 	.langs { display: flex; justify-content: center; gap: 6px; min-width: 0; overflow: hidden; }
-	.lg { flex: none; }
-	.lg { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 11px; font-weight: 600; }
+	.lg { display: inline-flex; align-items: center; gap: 4px; flex: none; border: 1px solid var(--line-strong); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.lg svg { width: 18px; height: 12px; border-radius: 2px; }
 	.mid { display: flex; justify-content: center; color: var(--text-muted); }
 	.pi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

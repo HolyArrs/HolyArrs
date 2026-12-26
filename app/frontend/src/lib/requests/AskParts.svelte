@@ -499,7 +499,7 @@
 	.eps .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.eps li.off .t { opacity: 0.55; text-decoration: none; }
 	.sub { color: var(--text-muted); font-weight: 400; }
-	.tag { flex: none; padding: 1px 6px; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text-muted); font: var(--t-caption); white-space: nowrap; }
+	.tag { display: inline-flex; align-items: center; flex: none; background: var(--surface-3); color: var(--text-muted); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	@media (max-width: 420px) { .eps .y { font-size: 11px; } .eps .n { width: 28px; } }
 	@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 	.rowtap { cursor: pointer; }

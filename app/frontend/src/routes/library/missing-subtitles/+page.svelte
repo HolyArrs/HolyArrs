@@ -166,7 +166,7 @@
 <LibraryToolPage title={tr('library.missingSubs.title')} count={loaded && !error ? tr('library.missingSubs.count', { n: total.toLocaleString(appLocale()) }) : ''}>
 	{#snippet bar()}
 		<span class="tp-cap">
-			<select aria-label={tr('library.missingSubs.language')} bind:value={language} onchange={filter}>
+			<select class="lang" aria-label={tr('library.missingSubs.language')} bind:value={language} onchange={filter}>
 				<option value="">{tr('library.missingSubs.every')}</option>
 				{#each langChoices(langs) as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
 			</select>
@@ -241,6 +241,8 @@
 </LibraryToolPage>
 
 <style>
+	/* A set width: the language names arrive after the page and would otherwise widen the box and wrap the row. */
+	.lang { width: 20ch; }
 	.progress { display: grid; gap: 8px; }
 	.table-wrap { overflow-x: auto; }
 	.status { color: var(--text-muted); font: var(--t-footnote); }

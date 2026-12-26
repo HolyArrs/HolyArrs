@@ -72,7 +72,7 @@
 	let removing = $state<Item | null>(null);
 	let removeOpen = $state(false);
 	let pageWidth = $state(1200);
-	let vw = $state(1200);
+	let vw = $state(typeof window === 'undefined' ? 1200 : window.innerWidth);
 	const phone = $derived(pageWidth < 640);
 
 	async function loadPacks() {
@@ -639,8 +639,8 @@
 	.one { margin: 2px 0 0; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.by { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); min-width: 0; overflow: hidden; white-space: nowrap; }
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
-	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; vertical-align: 2px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); }
+	.cat { justify-self: start; display: inline-flex; align-items: center; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
+	.tag { display: inline-flex; align-items: center; margin-left: 6px; vertical-align: 2px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 
 	.card { display: grid; align-items: center; align-content: start; gap: 4px var(--s-2); padding: var(--s-3); overflow: hidden; }
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
@@ -654,7 +654,7 @@
 	.st { display: inline-flex; align-items: center; gap: 8px; }
 	@media (max-width: 767px), (pointer: coarse) { .st .abox { height: 44px; } }
 	.bi.cz { box-shadow: none; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
-	.bi { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
+	.bi { display: inline-flex; align-items: center; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.c9 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'th' 'ct' 'nm' 'ds' 'by' 'ft'; }
 	/* The live mini-render on top of each card, 16:9. */
 	.thumb { grid-area: th; display: block; min-width: 0; border-radius: calc(14px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 8px 20px -12px rgb(0 0 0 / 0.5); }
@@ -682,7 +682,9 @@
 	.card.big .full { margin: 0; color: var(--text-muted); line-height: 20px; }
 	.bfoot { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s-2); min-width: 0; }
 	.chips { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 4px; height: 22px; overflow: hidden; }
-	.chips .chip { flex: none; display: inline-block; height: 22px; line-height: 22px; padding: 0 6px; font-size: 11px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); white-space: nowrap; }
+	.chips .chip { display: inline-flex; align-items: center; flex: none; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
+	/* A plain fact, not a status: no dot (app.css .chip draws one). */
+	.chips .chip::before { content: none; }
 	.chips .dshort, .chips:global(.sdate) .dlong { display: none; }
 	.chips:global(.sdate) .dshort { display: inline; }
 	.chips :global(.chip[hidden]) { display: none; }
@@ -732,12 +734,12 @@
 	:global(.ui-sheet:has(.wextra .thumb.big) .dhead > .pic) { display: none; }
 	:global(.ui-sheet.lg:has(.info.pv11)) { --w: 760px; }
 
-	/* Symmetry pass. Scale: 4 8 12 16 24 32. Radii: cards --r-modal, rows --r-card, thumbs = card radius − 16px padding, tags/pills --r-pill.
+	/* Symmetry pass. Scale: 4 8 12 16 24 32. Radii: cards --r-modal, rows --r-card, thumbs = card radius − 16px padding, tags --tag-r.
 	   Controls: 32 (Use, close), 36 (editor footer), 44 (touch). Tags 20. Icons in 32px buttons 16. */
 	.card.s3 { border-radius: var(--r-modal); }
 	.card.c9 .thumb { border-radius: max(4px, calc(var(--r-modal) - 16px)); }
 	.card.c9 .ft { margin-top: 4px; }
-	.cat, .bi, .bi.cz { height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font-size: 11px; font-weight: 600; line-height: 20px; }
+	.cat, .bi, .bi.cz { display: inline-flex; align-items: center; background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.chips .chip { height: 20px; line-height: 20px; }
 	.get :global(svg) { width: 16px; height: 16px; }
 	.lrows { gap: var(--s-2); }
