@@ -37,10 +37,13 @@ type rigOldApps struct{}
 
 func (rigOldApps) CanMakeKeys() bool                                 { return false }
 func (rigOldApps) KeySides(context.Context) (map[string]bool, error) { return map[string]bool{}, nil }
-func (rigOldApps) MakeKey(*http.Request, string) (string, error)     { return "", nil }
-func (rigOldApps) DeleteKey(*http.Request, string) error             { return nil }
-func (rigOldApps) On(context.Context) bool                           { return false }
-func (rigOldApps) SetOn(context.Context, domain.Actor, bool) error   { return nil }
+func (rigOldApps) FileKeySides(context.Context) (map[string]bool, error) {
+	return map[string]bool{}, nil
+}
+func (rigOldApps) MakeKey(*http.Request, string) (string, error)   { return "", nil }
+func (rigOldApps) DeleteKey(*http.Request, string) error           { return nil }
+func (rigOldApps) On(context.Context) bool                         { return false }
+func (rigOldApps) SetOn(context.Context, domain.Actor, bool) error { return nil }
 
 // routesServer serves this module's routes over a store and an optional vault.
 func routesServer(t *testing.T, st *database.Store, v *secrets.Vault) *httptest.Server {

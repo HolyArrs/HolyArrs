@@ -91,11 +91,37 @@ A missing variable or file stops the start. HolyArrs never writes these values t
 | `pick_rules` | `/api/v1/pick-rules` | `name` matches |
 | `outside_lists` | `/api/v1/outside-lists` | `name` matches |
 
+`old_app_keys` has no API address: see [Old-app API keys](#old-app-api-keys).
+
 Under `settings`, the block's name is the end of the address `/api/v1/settings/<name>`: `metadata`, `naming`, `files`, `release-gate`, `side-files`, `import-folders`, `shows`, `music`, `search`, `downloaders`, `subtitles`, `subtitles/translator`, `asks`, `title-defaults`, `default-tracks`, `plex-labels`, `watch-history`, `alerts`, `health`, `ui`, `theme`, `ai`, `old-app-api`, `hands-off`, `proxy`, `trakt-key`, `trakt-token`, `simkl-key` and `mdblist-key`. Two more have their own addresses: `backups` (`/api/v1/backups/settings`) and `sign-in` (`/api/v1/auth/settings`).
 
 To point at a folder or at Quality Rules, whose numbers differ between installs, write `{id_of_folder: /data/media/movies}` or `{id_of_pick_rules: House rules}`.
 
 A new Quality Rules entry needs a complete `body`. Make the rules in the app, then copy `name`, `kinds` and `body` from `GET /api/v1/pick-rules`.
+
+## Old-app API keys
+
+The keys that Seerr, Overseerr, Prowlarr and Homepage send to `/sonarr`, `/radarr` and `/lidarr` can come from the file too, so those apps and HolyArrs read the same secret:
+
+```yaml
+settings:
+  old-app-api:
+    enabled: true
+old_app_keys:
+  sonarr: {from_file: /run/secrets/holyarrs_sonarr_key}
+  radarr: {from_file: /run/secrets/holyarrs_radarr_key}
+```
+
+Make each key with `openssl rand -hex 16`: 32 characters from 0-9 and a-f, the kind **Make key** makes. Each side needs its own key. A placeholder stops the start, and the page says which side. Written in the file itself rather than with `from_file`, a key of digits only needs quotes.
+
+- The key belongs to the owner, and **Settings > API** says it is set by the config file.
+- The same key at the next start changes nothing. A new key in the file replaces the side's key, also one made with **Make key**, and the old one stops working. Two sides may swap keys.
+- A side you leave out keeps whatever key it has, so its key cannot move to another side.
+- A key from the file that someone removes or replaces in the app (**Remove key**, **New key**) stops the next start: they may know it leaked. Put a new key in the file, then start again. The removed key is not taken again. Connecting Prowlarr never replaces a key from the file; it asks you to type it.
+- A key that **Make key** made and a side still holds cannot be copied into the file. Make a new one with `openssl rand -hex 16`.
+- `reset-owner` removes every old-app key. The next start sets the file's keys again, unless one was removed earlier; then put a new key in the file.
+- Restoring a backup also restores the list of removed keys as it was then, so a key removed after that backup works again. If a key leaked, put a new key in the file after a restore.
+- The keys are set before HolyArrs serves anything, unlike the rest of the file. Safe mode does not set them.
 
 ## How each start treats it
 

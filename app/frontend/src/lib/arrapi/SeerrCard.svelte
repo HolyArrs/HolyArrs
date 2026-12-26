@@ -16,7 +16,7 @@
 
 	// Seerr and Overseerr send approved requests to Sonarr and Radarr; this card switches on HolyArrs's small API that answers them in their place. Each side gets its own key, shown once.
 	type Side = 'sonarr' | 'radarr' | 'lidarr';
-	interface Key { side: Side; hint: string; owner: string; owner_active: boolean; created_at: string; last_used_at?: string }
+	interface Key { side: Side; hint: string; owner: string; owner_active: boolean; created_at: string; last_used_at?: string; from_file?: boolean }
 	interface SideView { side: Side; path: string; url: string; key?: Key }
 	interface Answer { enabled: boolean; delete_files: boolean; sides: SideView[]; pushed?: Pushed }
 
@@ -59,8 +59,13 @@
 		}
 	}
 
+	// A key from the config file stops the next start once it is gone, so
+	// the question says that instead of the usual one.
+	const fromFile = (side: Side) => !!a?.sides.find((s) => s.side === side)?.key?.from_file;
+
 	async function makeKey(side: Side) {
-		if (a?.sides.find((s) => s.side === side)?.key && !(await ask(t('arrapi.seerr.replaceConfirm', { app: sideWord[side].app }), { yes: t('ui.ask.replace'), danger: true }))) return;
+		const q = fromFile(side) ? t('arrapi.seerr.fileConfirm') : t('arrapi.seerr.replaceConfirm', { app: sideWord[side].app });
+		if (a?.sides.find((s) => s.side === side)?.key && !(await ask(q, { yes: t('ui.ask.replace'), danger: true }))) return;
 		busy = 'key-' + side;
 		try {
 			const r = await api.post<{ key: string }>(`/settings/old-app-api/keys/${side}`);
@@ -75,7 +80,8 @@
 	}
 
 	async function removeKey(side: Side) {
-		if (!(await ask(t('arrapi.seerr.removeConfirm', { app: sideWord[side].app, what: sideWhatLower(side) }), { yes: t('ui.ask.remove'), danger: true }))) return;
+		const q = fromFile(side) ? t('arrapi.seerr.fileConfirm') : t('arrapi.seerr.removeConfirm', { app: sideWord[side].app, what: sideWhatLower(side) });
+		if (!(await ask(q, { yes: t('ui.ask.remove'), danger: true }))) return;
 		busy = 'del-' + side;
 		try {
 			await api.del(`/settings/old-app-api/keys/${side}`);
@@ -126,6 +132,7 @@
 								<span class="hint" data-testid="seerr-key-{s.side}">{s.key.last_used_at
 									? t('arrapi.seerr.keyUsed', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner, ago: ago(s.key.last_used_at) })
 									: t('arrapi.seerr.keyNew', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner })}</span>
+								{#if s.key.from_file}<span class="hint" data-testid="seerr-from-file-{s.side}">{t('arrapi.seerr.fromFile')}</span>{/if}
 								{#if !s.key.owner_active}<span class="hint warn">{t('arrapi.seerr.ownerOff', { owner: s.key.owner })}</span>{/if}
 							{:else}
 								<span class="hint">{t('arrapi.seerr.noKey')}</span>

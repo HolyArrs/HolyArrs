@@ -327,16 +327,29 @@ func (h *Handlers) addBridge(w http.ResponseWriter, r *http.Request) {
 	// Keys are stored hashed and a new one replaces the old: make one only
 	// for a side with none, unless the person said a new one is fine, or
 	// they typed the one they have.
-	var replace []string
+	fromFile, err := h.OldApps.FileKeySides(ctx)
+	if err != nil {
+		webserver.Internal(w, "sources", err)
+		return
+	}
+	var replace, file []string
 	for i, s := range sides {
 		side := sideOf(s.Kind)
 		if k := strings.TrimSpace(in.Keys[side]); k != "" {
 			sides[i].Key = k
 			continue
 		}
-		if have[side] && !in.NewKeys {
+		// A key from the config file is never replaced here: the next start
+		// would refuse the file's removed key. The file holds it to type in.
+		if fromFile[side] {
+			file = append(file, side)
+		} else if have[side] && !in.NewKeys {
 			replace = append(replace, side)
 		}
+	}
+	if len(file) > 0 {
+		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": "HolyArrs's config file sets the arr key for this, and a new one would stop HolyArrs at its next start. Type the key from the file.", "need": "keys", "sides": file, "from_file": true})
+		return
 	}
 	if len(replace) > 0 {
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": "HolyArrs already has an arr key for this. Make a new one (an app using the old one, such as Seerr, must get the new one too), or type the key you have.", "need": "keys", "sides": replace})
