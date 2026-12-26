@@ -290,7 +290,7 @@ function language(v: string): string | undefined {
 	if (!languages) {
 		languages = new Map();
 		const en = new Intl.DisplayNames('en', { type: 'language' });
-		const codes = ['fil'];
+		const codes = ['fil', 'ckb'];
 		for (let a = 97; a <= 122; a++) for (let b = 97; b <= 122; b++) codes.push(String.fromCharCode(a, b));
 		for (const code of codes) {
 			try {
@@ -300,6 +300,7 @@ function language(v: string): string | undefined {
 				// Not a language code.
 			}
 		}
+		languages.set('Kurdish (Sorani)', 'ckb'); // the browser says Central Kurdish
 	}
 	const code = languages.get(v);
 	return code ? new Intl.DisplayNames(appLocale() ?? 'en', { type: 'language' }).of(code) : undefined;

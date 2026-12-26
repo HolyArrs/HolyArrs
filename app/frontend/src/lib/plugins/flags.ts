@@ -14,6 +14,12 @@ const star = (cx: number, cy: number, s: number, c: string) =>
 	}).join(' '), c);
 const nordic = (bg: string, cr: string, inner?: string) =>
 	r(0, 0, 30, 20, bg) + r(8, 0, 6, 20, cr) + r(0, 7, 30, 6, cr) + (inner ? r(9.5, 0, 3, 20, inner) + r(0, 8.5, 30, 3, inner) : '');
+/** A disc with n pointed rays. */
+const sun = (cx: number, cy: number, s: number, n: number, c: string, core = 0.62) =>
+	p(Array.from({ length: n * 2 }, (_, i) => {
+		const a = (Math.PI / n) * i - Math.PI / 2, d = i % 2 ? s * core : s;
+		return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`;
+	}).join(' '), c);
 const crescent = (x: number, y: number, s: number, c: string, bg: string) => o(x, y, s, c) + o(x + s * 0.3, y, s * 0.8, bg);
 
 const US = H(...Array.from({ length: 13 }, (_, i) => (i % 2 ? '#fff' : '#b22234'))) + r(0, 0, 12, 10.77, '#3c3b6e');
@@ -21,6 +27,7 @@ const IN = H('#f93', '#fff', '#138808') + o(15, 10, 2.4, '#008') + o(15, 10, 1.9
 const NO = nordic('#ba0c2f', '#fff', '#00205b');
 const ZA = r(0, 0, 30, 20, '#fff') + H('#e03c31', '#001489') + p('0,0 15,10 0,20', '#fff') + p('0,0 3,0 30,7 30,13 3,20 0,20 12,10', '#fff')
 	+ p('0,2 13,10 0,18', '#007749') + p('0,3.5 11,10 0,16.5', '#ffb81c') + p('0,5 9,10 0,15', '#000') + r(13, 7.5, 17, 5, '#007749');
+const PK = r(0, 0, 30, 20, '#01411c') + r(0, 0, 7.5, 20, '#fff') + crescent(18.5, 10, 5.5, '#fff', '#01411c') + star(21.5, 7, 1.8, '#fff');
 
 const F: Record<string, string> = {
 	en: US,
@@ -62,6 +69,11 @@ const F: Record<string, string> = {
 	ga: V('#169b62', '#fff', '#ff883e'),
 	lb: H('#ed2939', '#fff', '#00a1de'),
 	mt: V('#fff', '#cf142b') + r(4.1, 2, 1.8, 6, '#96918f') + r(2, 4.1, 6, 1.8, '#96918f') + o(5, 5, 0.9, '#cf142b'),
+	ht: H('#00209f', '#d21034') + r(10.5, 6, 9, 8, '#fff') + p('15,7 16.8,9 15.6,9 17,10.6 13,10.6 14.4,9 13.2,9', '#016a16') + r(14.7, 10, 0.6, 2.2, '#7a4a1e') + r(12.4, 12.2, 5.2, 0.8, '#016a16'),
+	// Sorani has the Kurdish flag, as Kurmanji: it stands for no state.
+	ckb: H('#ed2024', '#fff', '#278e43') + sun(15, 10, 5, 21, '#febd11'),
+	mg: r(0, 0, 10, 20, '#fff') + r(10, 0, 20, 10, '#fc3d32') + r(10, 10, 20, 10, '#007e3a'),
+	gd: r(0, 0, 30, 20, '#005eb8') + '<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>',
 	'zh-cn': r(0, 0, 30, 20, '#de2910') + star(5, 5, 3, '#ffde00') + star(10, 2, 1, '#ffde00') + star(12, 4, 1, '#ffde00') + star(12, 7, 1, '#ffde00') + star(10, 9, 1, '#ffde00'),
 	'zh-tw': r(0, 0, 30, 20, '#fe0000') + r(0, 0, 15, 10, '#000095') + o(7.5, 5, 3.2, '#fff') + o(7.5, 5, 2.2, '#000095') + o(7.5, 5, 1.8, '#fff'),
 	ja: r(0, 0, 30, 20, '#fff') + o(15, 10, 6, '#bc002d'),
@@ -78,7 +90,7 @@ const F: Record<string, string> = {
 		+ '<path d="M15 6.5l3.5 6h-7zM15 13.5l3.5-6h-7z" fill="none" stroke="#0038b8" stroke-width="0.8"/>',
 	fa: H('#239f40', '#fff', '#da0000') + o(15, 10, 2, '#da0000') + o(15, 10, 1.3, '#fff'),
 	ar: r(0, 0, 30, 20, '#006c35') + r(7, 6, 16, 2, '#fff') + r(8, 12, 14, 1.2, '#fff'),
-	ur: r(0, 0, 30, 20, '#01411c') + r(0, 0, 7.5, 20, '#fff') + crescent(18.5, 10, 5.5, '#fff', '#01411c') + star(21.5, 7, 1.8, '#fff'),
+	ur: PK, sd: PK,
 	ps: V('#000', '#d32011', '#007a36'),
 	ne: r(0, 0, 30, 20, '#fff') + p('9,0.5 21,9.5 12,9.5 21,19.5 9,19.5', '#003893') + p('10,2.5 18,8.5 10,8.5 10,10.5 18,18.5 10,18.5', '#dc143c') + o(12.5, 7, 1.2, '#fff') + o(12.5, 15, 1.4, '#fff'),
 	si: r(0, 0, 30, 20, '#ffbe29') + r(1, 1, 3.5, 18, '#00534e') + r(4.5, 1, 3.5, 18, '#eb7400') + r(9, 1, 20, 18, '#8d153a') + o(19, 10, 3.5, '#ffbe29'),

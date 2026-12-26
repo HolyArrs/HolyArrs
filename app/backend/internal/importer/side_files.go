@@ -153,14 +153,47 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 	return out
 }
 
-// withoutTitleWords drops "be" and "mt" from a whole side file name when the
-// video's name has them too: there they are English ("How to Be Single",
-// "Mt."), not Belarusian or Maltese.
+// titleWords are language codes and names that are also ordinary words or
+// names: "How to Be Single", "Mt.", "MG".
+var titleWords = []string{"be", "mt", "ht", "haitian", "mg", "gd"}
+
+// withoutTitleWords drops them from a whole side file name when the video's
+// name has them too: there they don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
-	title := sideWords(video)
-	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return (w == "be" || w == "mt") && slices.Contains(title, w)
-	}), ".")
+	title, words := sideWords(video), sideWords(side)
+	var out []string
+	for i, w := range words {
+		if w == "sd" && len(words) > 2 {
+			continue // a picture quality ("Movie.2016.SD"), Sindhi only in a name such as "2_sd"
+		}
+		if slices.Contains(everydayWords, w) {
+			if !namesLanguage(words, i, title) {
+				continue
+			}
+		} else if slices.Contains(titleWords, w) && slices.Contains(title, w) {
+			continue
+		}
+		out = append(out, w)
+	}
+	return strings.Join(out, ".")
+}
+
+// everydayWords are language codes that names of films and shows are full of:
+// "The Cat in the Hat".
+var everydayWords = []string{"hat"}
+
+// namesLanguage says whether the everyday word at i stands for a language: at
+// the end of the name, and not after another word ("Movie.2016.hat", "2_hat").
+func namesLanguage(words []string, i int, title []string) bool {
+	for _, w := range words[i+1:] {
+		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) {
+			return false
+		}
+	}
+	if i == 0 {
+		return !slices.Contains(title, words[0])
+	}
+	return strings.ContainsFunc(words[i-1], func(r rune) bool { return r < 'a' || r > 'z' })
 }
 
 // sideWords is a file name in lower case, split into words.
