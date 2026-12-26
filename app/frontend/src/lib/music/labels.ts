@@ -182,9 +182,14 @@ export function discography<T extends Pick<AlbumSummary, 'type' | 'secondary_typ
 }
 
 // betterCopies counts the tracks the artist search would look for a better copy of:
-// below Good enough in an album that is included and kept up to date (the search skips the rest).
-export function betterCopies(albums: Pick<AlbumSummary, 'included' | 'keep_up_to_date' | 'better_wanted'>[]): number {
-	return albums.reduce((n, a) => n + (a.included && a.keep_up_to_date ? a.better_wanted : 0), 0);
+// below Good enough in an album that is counted and kept up to date (the search skips the rest).
+export function betterCopies(albums: Pick<AlbumSummary, 'included' | 'dropped' | 'keep_up_to_date' | 'better_wanted'>[]): number {
+	return countedAlbums(albums).reduce((n, a) => n + (a.keep_up_to_date ? a.better_wanted : 0), 0);
+}
+
+/** The releases an artist's counts cover: included and still listed. */
+export function countedAlbums<T extends Pick<AlbumSummary, 'included' | 'dropped'>>(albums: T[]): T[] {
+	return albums.filter((a) => a.included && !a.dropped);
 }
 
 /** The address of a Library album's cover, served from the artwork cache. */

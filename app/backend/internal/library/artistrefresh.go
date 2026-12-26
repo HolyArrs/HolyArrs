@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"slices"
 	"strings"
 	"time"
 
@@ -428,28 +427,6 @@ func (s *Service) choosePressingTx(ctx context.Context, tx *sql.Tx, p mediafiles
 	return err
 }
 
-// pressingLabel names a Pressing for people: "First Light (2020, XW, Digital Media, 2 tracks)".
-func pressingLabel(p domain.AlbumPressing) string {
-	parts := []string{}
-	if p.Date != "" {
-		parts = append(parts, p.Date[:min(4, len(p.Date))])
-	}
-	if p.Country != "" {
-		parts = append(parts, p.Country)
-	}
-	formats := []string{}
-	for _, f := range p.Formats {
-		if f != "" && !slices.Contains(formats, f) {
-			formats = append(formats, f)
-		}
-	}
-	if len(formats) > 0 {
-		parts = append(parts, strings.Join(formats, ", "))
-	}
-	parts = append(parts, fmt.Sprintf("%d tracks", p.TrackCount))
-	return p.Name + " (" + strings.Join(parts, ", ") + ")"
-}
-
 // ArtistChoices are an artist's choices a person can change after adding.
 type ArtistChoices struct {
 	NewAlbums       *string  `json:"new_albums"`
@@ -504,7 +481,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 		byPart[pr.PartID] = append(byPart[pr.PartID], pr)
 	}
 	tracks := map[int64][]trackState{}
-	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.keep_up_to_date, COALESCE(s.state, '') FROM items i
+	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.keep_up_to_date, i.dropped_at IS NOT NULL, COALESCE(s.state, '') FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IS NOT NULL`, titleID, titleID)
 	if err != nil {
@@ -514,7 +491,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 	for rows.Next() {
 		var part int64
 		var ts trackState
-		if err := rows.Scan(&part, &ts.keep, &ts.state); err != nil {
+		if err := rows.Scan(&part, &ts.keep, &ts.dropped, &ts.state); err != nil {
 			return nil, err
 		}
 		tracks[part] = append(tracks[part], ts)
@@ -530,8 +507,8 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 }
 
 type trackState struct {
-	keep  bool
-	state string
+	keep, dropped bool
+	state         string
 }
 
 // AlbumOf summarises one album.
@@ -544,7 +521,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	if err != nil {
 		return AlbumSummary{}, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT i.keep_up_to_date, COALESCE(s.state, '') FROM items i
+	rows, err := db.QueryContext(ctx, `SELECT i.keep_up_to_date, i.dropped_at IS NOT NULL, COALESCE(s.state, '') FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.part_id = ? AND i.kind = 'track'`, p.ID)
 	if err != nil {
@@ -554,7 +531,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	var ts []trackState
 	for rows.Next() {
 		var t trackState
-		if err := rows.Scan(&t.keep, &t.state); err != nil {
+		if err := rows.Scan(&t.keep, &t.dropped, &t.state); err != nil {
 			return AlbumSummary{}, err
 		}
 		ts = append(ts, t)
@@ -586,6 +563,11 @@ func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) Al
 	}
 	downloading, failed := 0, 0
 	for _, t := range ts {
+		// An included release no longer counts a track its edition dropped.
+		// A release left out still shows what it holds (all of it dropped).
+		if t.dropped && p.Included {
+			continue
+		}
 		a.Tracks++
 		switch mediafiles.SlotState(t.state) {
 		case mediafiles.SlotInLibrary:
@@ -632,7 +614,8 @@ func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) Al
 	return a
 }
 
-// ArtistTotals are an artist's album and track counts, as Albums would sum them.
+// ArtistTotals are an artist's album and track counts. The track counts, as
+// on Home, cover only what Albums sums for included releases still listed.
 type ArtistTotals struct {
 	Albums, Included, Tracks, InLibrary, Missing, NotOutYet, BetterWanted int
 	// Downloading counts tracks on the way; Failed, failed or waiting on a decision.
@@ -667,7 +650,8 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 		COALESCE(sum(s.state = ?), 0), COALESCE(sum(s.state IN (?, ?, ?, ?) AND i.keep_up_to_date), 0),
 		COALESCE(sum(s.state IN (?, ?, ?, ?)), 0), COALESCE(sum(s.state IN (?, ?)), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
-		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album')`,
+		WHERE i.title_id = ? AND i.kind = 'track' AND i.dropped_at IS NULL
+		AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album' AND included = 1 AND dropped_at IS NULL)`,
 		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet,
 		mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected,
 		mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed, mediafiles.SlotNeedsADecision, titleID, titleID, titleID).

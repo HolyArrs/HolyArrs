@@ -56,6 +56,9 @@ func TestAlbumsBatchMatchesOne(t *testing.T) {
 				want.LastRelease = &d
 			}
 		}
+		if !a.Included || a.Dropped {
+			continue
+		}
 		want.Tracks += a.Tracks
 		want.InLibrary += a.InLibrary
 		want.Missing += a.Missing

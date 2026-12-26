@@ -4,7 +4,9 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -517,4 +519,26 @@ func musicRulesTx(tx *sql.Tx, id int64) bool {
 		return false
 	}
 	return mediafiles.IsMusicRules(pr.Body)
+}
+
+// pressingLabel names a Pressing for people: "First Light (2020, XW, Digital Media, 2 tracks)".
+func pressingLabel(p domain.AlbumPressing) string {
+	parts := []string{}
+	if p.Date != "" {
+		parts = append(parts, p.Date[:min(4, len(p.Date))])
+	}
+	if p.Country != "" {
+		parts = append(parts, p.Country)
+	}
+	formats := []string{}
+	for _, f := range p.Formats {
+		if f != "" && !slices.Contains(formats, f) {
+			formats = append(formats, f)
+		}
+	}
+	if len(formats) > 0 {
+		parts = append(parts, strings.Join(formats, ", "))
+	}
+	parts = append(parts, fmt.Sprintf("%d tracks", p.TrackCount))
+	return p.Name + " (" + strings.Join(parts, ", ") + ")"
 }
