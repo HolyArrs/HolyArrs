@@ -414,7 +414,6 @@ func TestByHandReplaceKeepsTheOriginalWithoutItsDrive(t *testing.T) {
 // The app was killed after it moved the only copy under the drive: the file goes
 // back also while the drive is still away.
 func TestMovedFileGoesBackAfterAKill(t *testing.T) {
-	ctx := context.Background()
 	w := usenetWorld(t)
 	mark(t, w.s, folderAt(t, w.s, w.lib))
 	src, target := filepath.Join(w.dl, relName+".mkv"), ""
