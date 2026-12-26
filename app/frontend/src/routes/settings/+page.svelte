@@ -242,6 +242,8 @@
 		transition: transform var(--dur-slow) var(--ease-out);
 		will-change: transform;
 	}
+	/* Nothing drawn behind the cards: the blur would show nothing, and without a graphics card it slows the page down. */
+	:global(html:not([data-pattern]):not(:has([data-poster-wall], [data-testid='theme-backdrop'], [data-testid='theme-particles'], [data-testid='own-particles']))) .sx-face { -webkit-backdrop-filter: none; backdrop-filter: none; }
 	/* The deeper shadow is its own layer that fades in: no shadow repaint on hover. */
 	.lift { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 2px 4px color-mix(in srgb, var(--shade, #000) 10%, transparent), 0 14px 32px color-mix(in srgb, var(--shade, #000) 20%, transparent); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); pointer-events: none; }
 	.words { position: relative; z-index: 2; display: block; }
