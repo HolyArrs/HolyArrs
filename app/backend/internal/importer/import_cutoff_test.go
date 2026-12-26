@@ -23,11 +23,11 @@ func busyNow(t *testing.T, s *database.Store, downloadID int64) (updateWaits int
 	if err != nil {
 		t.Fatal(err)
 	}
-	running, err := mediafiles.ImportRunning(context.Background(), s.Read(), downloadID)
+	running, onCard, err := mediafiles.ImportRunning(context.Background(), s.Read(), downloadID)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return n, running
+	return n, running || onCard
 }
 
 // importJob gives the download an import Job in state.
@@ -107,28 +107,26 @@ func TestCutOffImportWaitingForItsNextTry(t *testing.T) {
 	}
 }
 
-// A cut-off import whose card waits for a person. Without an old copy set
-// aside the card can be removed like any other, and "Stop looking" always
-// frees it, so nobody is left with a download that can't be removed.
-func TestCutOffImportOnItsCardCanBeRemoved(t *testing.T) {
+// A cut-off import whose card waits for a person holds Remove with its own
+// message, since only another try brings back the old copy it set aside.
+// "Stop looking" always frees it, so nobody is left with a download that
+// can't be removed.
+func TestCutOffImportOnItsCard(t *testing.T) {
 	review := func(context.Context, CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReview, Reason: "look"} }
 	for _, c := range []struct {
-		name, then           string
-		plugin, aside, waits bool
+		name, then      string
+		plugin, refused bool
+		onCard          bool
 	}{
-		{name: "gave up", then: "needs_a_decision"},
-		{name: "gave up, old copy set aside", aside: true, then: "needs_a_decision", waits: true},
-		{name: "a plugin holds it", plugin: true},
-		{name: "a plugin holds it, old copy set aside", aside: true, plugin: true, waits: true},
-		{name: "stopped looking", aside: true, then: "better_wanted"},
+		{name: "gave up", then: "needs_a_decision", onCard: true},
+		{name: "a plugin holds it", plugin: true, onCard: true},
+		{name: "gave up after an earlier refusal", refused: true, then: "needs_a_decision", onCard: true},
+		{name: "stopped looking", then: "better_wanted"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			w, _, _ := upgradeWorld(t, properName, properName, oldSameName)
 			heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
 			cutShort(t, w, "held")
-			if !c.aside {
-				heldSQL(t, w, "UPDATE imports SET result = json_remove(result, '$[0].held_aside')")
-			}
 			if c.plugin {
 				if _, err := (&Importer{Store: w.s, Check: review}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
 					t.Fatal(err)
@@ -136,9 +134,18 @@ func TestCutOffImportOnItsCardCanBeRemoved(t *testing.T) {
 			} else {
 				heldSQL(t, w, "UPDATE slots SET state = ?", c.then)
 			}
-			importJob(t, w.s, w.dlID, "done")
-			if n, running := busyNow(t, w.s, w.dlID); n != 0 || running != c.waits {
-				t.Fatalf("update waits for %d, Remove refused %v, want %v", n, running, c.waits)
+			if c.refused { // a newer row does not hide the one the next try goes on with
+				if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+					_, err := database.Insert(tx, "imports", &mediafiles.Import{DownloadID: &w.dlID, Kind: "movie", Mode: "auto", State: "rejected",
+						Plan: []mediafiles.PlanStep{}, Result: []mediafiles.PlaceResult{}}, domain.System)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			running, onCard, err := mediafiles.ImportRunning(context.Background(), w.s.Read(), w.dlID)
+			if err != nil || running || onCard != c.onCard {
+				t.Fatalf("running %v, on its card %v, want %v (%v)", running, onCard, c.onCard, err)
 			}
 		})
 	}
@@ -217,21 +224,45 @@ func TestImportByHandIsCountedWhilePlacing(t *testing.T) {
 	if during != 1 || ByHandRunning() != 0 {
 		t.Fatalf("counted %d while placing, %d after", during, ByHandRunning())
 	}
-	// One that waits for a move or a scan to let go of the files counts too.
-	unlock := w.s.LockFiles()
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
-		_, _ = im.ImportByHand(context.Background(), nil, domain.System)
-	}()
-	for end := time.Now().Add(10 * time.Second); ByHandRunning() == 0 && time.Now().Before(end); {
-		time.Sleep(time.Millisecond)
+}
+
+// An import by hand that waits for a move or a scan to let go of the files is
+// counted too, whichever way it was started.
+func TestImportByHandIsCountedWhileWaiting(t *testing.T) {
+	ctx := context.Background()
+	for name, start := range map[string]func(*Importer, world){
+		"by hand":         func(im *Importer, w world) { _, _ = im.ImportByHand(ctx, nil, domain.System) },
+		"from its card":   func(im *Importer, w world) { _, _ = im.ImportReviewFile(ctx, w.slotID, w.dlID, false, domain.System) },
+		"file in the way": func(im *Importer, w world) { _, _ = im.ReplaceTaken(ctx, w.slotID, w.dlID, domain.System) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := setup(t)
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := database.Insert(tx, "imports", &mediafiles.Import{DownloadID: &w.dlID, Kind: "movie", Mode: "auto", State: "failed",
+					Plan: []mediafiles.PlanStep{{TargetSlotIDs: []int64{w.slotID}}}, Result: []mediafiles.PlaceResult{{Error: targetTakenWhy}}}, domain.System)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			unlock := w.s.LockFiles()
+			done := make(chan struct{})
+			go func() {
+				defer close(done)
+				start(&Importer{Store: w.s, SavePath: w.dl}, w)
+			}()
+			for end := time.Now().Add(10 * time.Second); ByHandRunning() == 0 && time.Now().Before(end); {
+				time.Sleep(time.Millisecond)
+			}
+			if n := ByHandRunning(); n != 1 {
+				t.Errorf("counted %d while waiting", n)
+			}
+			unlock()
+			<-done
+			if n := ByHandRunning(); n != 0 {
+				t.Errorf("counted %d after", n)
+			}
+		})
 	}
-	if n := ByHandRunning(); n != 1 {
-		t.Errorf("counted %d while waiting for the files", n)
-	}
-	unlock()
-	<-done
 }
 
 // The same for a season pack: the plugin's answer ends it for each episode.

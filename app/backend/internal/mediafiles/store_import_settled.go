@@ -29,8 +29,8 @@ const unfilledSlotsSQL = `SELECT s.id FROM slots s WHERE s.id IN (SELECT value F
 // ImportSettled reports whether the newest import of the download is done
 // and nothing about it is still at work or waiting for a person: no import
 // planned, approved or placing, and no Slot of it importing or needing a
-// decision. An import cut short that no Slot waits for any more is not at
-// work (see ImportRunning). A partly done import counts as settled once none of its
+// decision. An import cut short is not at work once no Slot points at the
+// download any more. A partly done import counts as settled once none of its
 // episodes still waits: a later import filled them, or the person
 // stopped wanting them. A failed import is settled once every Slot of it
 // was filled from elsewhere, removed or rejected, so its download is not
@@ -73,21 +73,21 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 }
 
 // ImportRunning reports whether HolyArrs is placing the download's files: its
-// import Job runs, a Slot of it is importing, or its newest import was cut
-// short and a Slot still waits for this download. A Slot whose card waits for
-// a person counts only while that import has the old copy set aside: only
-// another try puts it back. An import cut short that no Slot waits for any
-// more (its retry was refused, the person stopped looking, or the Slot got
-// its file elsewhere) never goes on, although its row stays placing.
-func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
-	if running, err := jobs.RunningFor(ctx, db, "import_download", []int64{downloadID}); running || err != nil {
-		return running, err
+// import Job runs, a Slot of it is importing, or an import of it was cut
+// short and a Slot still waits for this download. An import cut short that no
+// Slot waits for any more (its retry was refused, the person stopped looking,
+// or the Slot got its file elsewhere) never goes on, although its row stays
+// placing. onCard says it was cut short and waits on a card instead: only a
+// try from there, or one on its own, brings back an old copy it set aside.
+func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (running, onCard bool, err error) {
+	if running, err = jobs.RunningFor(ctx, db, "import_download", []int64{downloadID}); running || err != nil {
+		return running, false, err
 	}
-	var ok bool
-	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND (s.state = 'importing'
-		OR EXISTS (SELECT 1 FROM imports i WHERE i.id = (SELECT max(id) FROM imports WHERE download_id = ?1) AND i.state IN ('approved', 'placing')
-			AND (s.state IN ('downloading', 'stalled') OR s.state = 'needs_a_decision' AND i.result LIKE '%"held_aside%'))))`, downloadID).Scan(&ok)
-	return ok, err
+	err = db.QueryRowContext(ctx, `WITH cut AS (SELECT EXISTS (SELECT 1 FROM imports WHERE download_id = ?1 AND state IN ('approved', 'placing')) AS short)
+		SELECT COALESCE(max(s.state = 'importing' OR cut.short AND s.state IN ('downloading', 'stalled')), 0),
+			COALESCE(max(cut.short AND s.state = 'needs_a_decision'), 0)
+		FROM slots s, cut WHERE s.active_download_id = ?1`, downloadID).Scan(&running, &onCard)
+	return running, onCard, err
 }
 
 // CleanupWaiting lists, per download whose newest import is partly done or failed,
