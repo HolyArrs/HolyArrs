@@ -1,4 +1,4 @@
-import { canImportAgain, importAgainBeside, retryMinutes, mayImportAgain, decisionFix, noMatchKind, packImportAgain, reasonKind, reasonWords, refusedLine } from './decision-fix.ts';
+import { canImportAgain, importAgainBeside, retryMinutes, mayImportAgain, decisionFix, noMatchKind, packImportAgain, reasonKind, reasonWords, refusedLine, unreadFolder } from './decision-fix.ts';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import en from '../core/i18n/messages/en/server-lines.json';
 import { plainReason } from '../core/plain.ts';
@@ -268,5 +268,17 @@ describe('minutes until the import is tried again', () => {
 	];
 	it.each(cases)('%s', (_name, at, want) => {
 		expect(retryMinutes(at, now)).toBe(want);
+	});
+});
+
+describe('a folder HolyArrs does not read', () => {
+	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/completed/Music; add a path pair for it in Settings › Downloaders, or press Test there, then import again.";
+	const d = dec({ kind: 'artist', reason });
+	it('leads with Import again and keeps the folder in the line', () => {
+		expect(unreadFolder(reason)).toBe(true);
+		expect(decisionFix(d)).toBe('again');
+		expect(canImportAgain(d)).toBe(true);
+		expect(reasonKind(d)).toBe('plain');
+		expect(reasonWords(reason)).toBe(reason);
 	});
 });

@@ -132,6 +132,8 @@ Fill **Downloader's path** and **HolyArrs' path** under **Different folder names
 
 The better fix is one shared parent folder mounted at the same path in both containers. See [Folders](../../start/folders/).
 
+HolyArrs reads a finished download only inside its save folder (`HOLYARRS_SAVE_PATH`) or a path pair. When a download is saved anywhere else, its card in Needs a decision names that folder: add a path pair for it, then choose **Import again**.
+
 ### Reach the local network
 
 On by default, since Downloaders usually run at home. Turn it off for a Downloader on the internet.

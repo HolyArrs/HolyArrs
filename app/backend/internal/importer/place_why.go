@@ -49,7 +49,7 @@ const SlowReadWhy = "reading the download folder took too long; try again"
 // be imported again. So can one that matched no file: by hand finds nothing
 // in a download that holds only archives.
 func CanImportAgain(reason string) bool {
-	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH") || strings.HasPrefix(reason, ReviewHeldPrefix)
+	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH") || strings.HasPrefix(reason, unreadFolderLead) || strings.HasPrefix(reason, ReviewHeldPrefix)
 }
 
 // goneWhy is the reason for a file that is not there: the path pair and the
@@ -104,8 +104,10 @@ func couldNotPlace(why string) string {
 // unseenWhy is the reason nothing was matched because the download's folder
 // root was never seen: the path pair and the mount to check when it is not
 // there, the read access to give when it gave no file (noFiles) and may not be
-// listed. It is "" when a file of the plan is there, so a match was tried.
-func (im *Importer) unseenWhy(dr domain.Downloader, files []domain.SeenFile, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
+// listed, the path pair to add when no file was listed because HolyArrs does
+// not read the folder (theirs is its path as the Downloader has it). It is ""
+// when a file of the plan is there, so a match was tried.
+func (im *Importer) unseenWhy(dr domain.Downloader, theirs string, files []domain.SeenFile, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
 	if !rootOK || root == "" || im.unreadReason(dr, files) != "" {
 		return ""
 	}
@@ -120,13 +122,16 @@ func (im *Importer) unseenWhy(dr domain.Downloader, files []domain.SeenFile, roo
 	if _, err := os.ReadDir(root); noFiles && errors.Is(err, fs.ErrPermission) {
 		return noReadWhy
 	}
+	if len(files) == 0 {
+		return im.unreadFolderWhy(dr, theirs, root)
+	}
 	return ""
 }
 
 // nothingMatchedIn is an episode or album import's reason when no file
 // matched: that the download's folder was never seen, when that is why.
-func (im *Importer) nothingMatchedIn(dr domain.Downloader, files []domain.SeenFile, music bool, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
-	if why := im.unseenWhy(dr, files, root, rootOK, plan, noFiles); why != "" {
+func (im *Importer) nothingMatchedIn(dr domain.Downloader, theirs string, files []domain.SeenFile, music bool, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
+	if why := im.unseenWhy(dr, theirs, files, root, rootOK, plan, noFiles); why != "" {
 		return why
 	}
 	return im.nothingMatched(dr, files, music, plan)

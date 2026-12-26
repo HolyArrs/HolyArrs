@@ -8,7 +8,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { decisionName, groupDecisions, manyWords, whyWords, type DecisionGroup } from './downloaders.ts';
-	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, type Fix } from './decision-fix.ts';
+	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, unreadFolder, type Fix } from './decision-fix.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
 	import { editionDecisionBody, readTags } from '../mediafiles/index.ts';
 		import { to } from '../core/paths.ts';
@@ -148,6 +148,8 @@
 		}
 		// The server line, in the picked language (server-lines.json), names the refused file.
 		if (k === 'refused') return refusedLine(d.reason);
+		// plainReason would cut the line at the folder's path.
+		if (d.reason && unreadFolder(d.reason)) return reasonWords(d.reason);
 		const r = d.reason ? reasonWords(plainReason(d.reason).text) : '';
 		return r || whyWords(d);
 	}

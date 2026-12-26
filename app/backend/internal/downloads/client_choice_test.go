@@ -207,7 +207,9 @@ func TestSabnzbdThroughTheManager(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	w.addDownloader(t, &domain.Downloader{Name: "Lab SABnzbd", Adapter: "sabnzbd", Protocol: "usenet", URL: u, Category: "movies", Priority: 1, AllowLocal: true, SecretRef: &ref})
+	w.addDownloader(t, &domain.Downloader{Name: "Lab SABnzbd", Adapter: "sabnzbd", Protocol: "usenet", URL: u, Category: "movies", Priority: 1, AllowLocal: true, SecretRef: &ref,
+		// A path pair over the SABnzbd folders: outside them nothing is listed.
+		PathMap: []domain.PathMap{{Theirs: "/data/downloads/usenet", Ours: t.TempDir()}}})
 	var relID int64
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 		r := &domain.Release{SourceID: 1, Name: "Lab.Usenet.Movie.2024.1080p.WEB.H264-HOLYARRS", LinkRef: "http://fake-indexer/good.nzb", Protocol: "usenet",

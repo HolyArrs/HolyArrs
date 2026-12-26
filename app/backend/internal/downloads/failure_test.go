@@ -254,7 +254,7 @@ func TestReadFinishedFolderAndFile(t *testing.T) {
 		t.Fatalf("file: %s %+v", save, files)
 	}
 	save, files = readFinished(Job{ContentPath: "/far/Away/x.mkv", Size: 7}, nil, "")
-	if save != "/far/Away" || len(files) != 1 || files[0].Size != 7 {
+	if save != "/far/Away" || len(files) != 0 {
 		t.Fatalf("unreadable: %s %+v", save, files)
 	}
 }

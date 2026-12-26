@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"time"
@@ -30,6 +31,55 @@ func (im *Importer) unreadReason(dr domain.Downloader, files []domain.SeenFile) 
 	}
 	return "HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and " + name + " has no path pair. " +
 		"Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings › Downloaders, then import again"
+}
+
+// unreadFolderLead starts the reason of a download saved in a folder outside
+// the save folder and every path pair, which HolyArrs never reads.
+const unreadFolderLead = "HolyArrs doesn't read the folder this download is saved in: "
+
+// unreadFolderWhy says that the download's folder is not one HolyArrs reads,
+// when the folder is there (root, as HolyArrs sees it) but outside the save
+// folder and every path pair. It names the folder as the Downloader does
+// (theirs) and is "" when that is not the reason. Test is offered only where
+// it can keep a path pair (downloads LearnSaveRoot).
+func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, root string) string {
+	if !filepath.IsAbs(root) {
+		return ""
+	}
+	save, _ := domain.MapPath(im.SavePath, dr.PathMap)
+	roots := []string{save}
+	for _, pm := range dr.PathMap {
+		roots = append(roots, pm.Ours)
+	}
+	if UnderAny(filepath.Clean(root), roots) {
+		return ""
+	}
+	if fi, err := os.Stat(root); err != nil || !fi.IsDir() {
+		return ""
+	}
+	if len(dr.PathMap) == 0 && (dr.Adapter == "sabnzbd" || dr.Adapter == "nzbget" || dr.Adapter == "holyarrs-usenet") {
+		return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, or press Test there, then import again"
+	}
+	return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, then import again"
+}
+
+// UnderAny reports whether p is inside any of the roots. Comparing relative
+// paths avoids the prefix trap where /data2 would match /data.
+func UnderAny(p string, roots []string) bool {
+	for _, r := range roots {
+		r = strings.TrimSpace(r)
+		if r == "" {
+			continue
+		}
+		r = filepath.Clean(r)
+		if p == r {
+			return true
+		}
+		if rel, err := filepath.Rel(r, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && !filepath.IsAbs(rel) {
+			return true
+		}
+	}
+	return false
 }
 
 // The reasons of an import that matched no file. The download may be imported

@@ -656,13 +656,15 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 	for _, m := range pm {
 		roots = append(roots, m.Ours)
 	}
+	// Only inside the save root or a path pair the owner set up: a Downloader
+	// never decides which folders HolyArrs reads. Outside them no file is
+	// listed, not even one named like a single file, and the folder it is in is
+	// kept, so the import can name it.
+	if !underAny(local, roots) {
+		return save, nil
+	}
 	// Lstat so a symlink is not followed out of the roots.
 	fi, err := os.Lstat(local)
-	// Only inside the save root or a path pair the owner set up: a Downloader
-	// never decides which folders HolyArrs reads.
-	if !underAny(local, roots) {
-		err = fs.ErrPermission
-	}
 	switch {
 	case err == nil && fi.Mode().IsRegular():
 		return save, []File{{Name: base, Size: fi.Size(), Progress: 1}}
@@ -711,6 +713,11 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 			out = append(out, File{Name: base + "/" + filepath.ToSlash(rel), Size: info.Size(), Progress: 1})
 			return nil
 		})
+		// An empty folder that is a root itself was read: its parent, which may
+		// not be one, would say it was not.
+		if len(out) == 0 && !underAny(filepath.Clean(mapLocal(save, pm)), roots) {
+			return content, nil
+		}
 		return save, out
 	}
 	// A short extension suggests a single file, not a folder.
@@ -736,23 +743,8 @@ func linkSize(p string) (int64, bool) {
 	return 0, false
 }
 
-// underAny reports whether p is inside any of the roots. Comparing relative paths avoids the prefix trap where /data2 would match /data.
-func underAny(p string, roots []string) bool {
-	for _, r := range roots {
-		r = strings.TrimSpace(r)
-		if r == "" {
-			continue
-		}
-		r = filepath.Clean(r)
-		if p == r {
-			return true
-		}
-		if rel, err := filepath.Rel(r, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && !filepath.IsAbs(rel) {
-			return true
-		}
-	}
-	return false
-}
+// underAny reports whether p is inside any of the roots.
+var underAny = importer.UnderAny
 
 // mapLocal turns the client's path into ours.
 func mapLocal(p string, maps []domain.PathMap) string {

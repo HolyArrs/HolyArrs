@@ -27,9 +27,12 @@ const gaveUp = (r: string) => /^\s*the file could not be placed: something went 
 // Reading the download folder took longer than its time limit; trying again may read it.
 const slowRead = (r: string) => /^\s*reading the download folder took too long; try again\.?\s*$/i.test(r);
 
+// The download is saved in a folder HolyArrs does not read (importer unreadFolderLead). The line names the folder, so it is shown whole.
+export const unreadFolder = (r: string) => /^\s*HolyArrs doesn't read the folder this download is saved in: /i.test(r);
+
 export function canImportAgain(d: D): boolean {
 	const r = d.reason ?? '';
-	return !!d.download_id && (noSaveFolder(r) || noAccess(r) || gaveUp(r) || slowRead(r));
+	return !!d.download_id && (noSaveFolder(r) || unreadFolder(r) || noAccess(r) || gaveUp(r) || slowRead(r));
 }
 
 // No file matched: the same download can also be imported again from the menu (its archives are unpacked again); Import files by hand still leads.
