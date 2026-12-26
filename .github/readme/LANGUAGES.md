@@ -1,6 +1,6 @@
 # HolyArrs in your language
 
-This README is available in 80 languages.
+This README is available in 85 languages.
 
 | Language | Code |
 | --- | --- |
@@ -84,3 +84,8 @@ This README is available in 80 languages.
 | [Lëtzebuergesch](README.lb.md) | lb |
 | [Malti](README.mt.md) | mt |
 | [Norsk nynorsk](README.nn.md) | nn |
+| [অসমীয়া](README.as.md) | as |
+| [Cebuano](README.ceb.md) | ceb |
+| [Basa Jawa](README.jv.md) | jv |
+| [ଓଡ଼ିଆ](README.or.md) | or |
+| [Basa Sunda](README.su.md) | su |

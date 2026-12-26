@@ -15,7 +15,7 @@ import (
 
 func init() {
 	UseLanguages(func(s string) string {
-		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt"}[s]
+		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "as": "as", "asm": "as", "ceb": "ceb", "jav": "jv", "or": "or", "ori": "or", "su": "su", "sun": "su"}[s]
 	})
 }
 
@@ -82,6 +82,26 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 		{"Movie.2016.1080p.mkv", "Movie.2016.be.srt", "M.be.srt"},
 		{"How.to.Be.Single.2016.mkv", "How.to.Be.Single.2016.be.srt", "M.be.srt"},
 		{"Movie.2016.mkv", "2_mt.srt", "M.mt.srt"},
+		{"As.Good.as.It.Gets.1997.1080p.mkv", "As.Good.as.It.Gets.1997.en.srt", "M.en.srt"},
+		{"As.Good.as.It.Gets.1997.1080p.mkv", "As.Good.as.It.Gets.1997.srt", "M.srt"},
+		{"As.Good.as.It.Gets.1997.1080p.mkv", "As.Good.as.It.Gets.1997.as.srt", "M.as.srt"},
+		{"3f9a1c.mkv", "As.Good.as.It.Gets.1997.en.srt", "M.en.srt"},
+		{"3f9a1c.mkv", "Do.or.Die.srt", "M.srt"},
+		{"3f9a1c.mkv", "Empire.of.the.Sun.srt", "M.srt"},
+		{"3f9a1c.mkv", "Rising.Sun.1993.french.srt", "M.fr.srt"},
+		{"Or.2004.1080p.mkv", "or.srt", "M.srt"},
+		{"3f9a1c.mkv", "As-Is.2019.en.srt", "M.en.srt"},
+		{"Show.S01E05.mkv", "Show.S01E05.As.You.Were.en.srt", "M.en.srt"},
+		{"Show.S01E05.mkv", "Show.S01E05.Do.or.Die.srt", "M.srt"},
+		{"Show.S01E05.mkv", "Show.S01E05.or.forced.srt", "M.or.forced.srt"},
+		{"Movie.mkv", "Movie.as.srt", "M.as.srt"},
+		{"3f9a1c.mkv", "K\u0131rm\u0131z\u0131.Su.srt", "M.srt"},
+		{"3f9a1c.mkv", "As-Is.srt", "M.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.or.forced.srt", "M.or.forced.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.as.srt", "M.as.srt"},
+		{"Movie.2016.1080p.mkv", "2_sun.srt", "M.su.srt"},
+		{"Movie.2016.1080p.mkv", "asm.srt", "M.as.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.ceb.srt", "M.ceb.srt"},
 	} {
 		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
