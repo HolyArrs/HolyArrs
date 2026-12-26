@@ -5,6 +5,7 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { particlesPref } from './particles-pref.svelte.ts';
+	import { liteEffects, reportSlowGpu } from './effects-pref.svelte.ts';
 	import { KIND_PARAMS, amountFactor, budget, capsFor, COLOURS, draw, FRONT, isKind, makeSprite, newEnv, setupCode, spawn, step, stepEnv, type Caps, type Kind, type Particle } from './particles.ts';
 	import { SNOW_LEVEL_AMOUNT, snowLevel, snowTile } from './snow.ts';
 	import { flockAquarium, loadFishArt } from './particles-aquarium.ts';
@@ -167,7 +168,7 @@
 		const mo = new MutationObserver(css);
 		mo.observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-theme-motion', 'style'] });
 		let alpha = 0.7 + 0.3 * Math.min(amt, 1);
-		let raf = 0, last = performance.now();
+		let raf = 0, last = performance.now(), slowRuns = 0;
 		const frame = (now: number) => {
 			const gap = now - last;
 			const dt = Math.min(0.05, gap / 1000) * pace;
@@ -189,6 +190,9 @@
 			if (++frames === 60) {
 				const avg = sum / 60;
 				frames = sum = 0;
+				if (level >= 3 && avg > 28) {
+					if (++slowRuns >= 2) reportSlowGpu();
+				} else slowRuns = 0;
 				if (avg > 20 && level < 3) {
 					level++;
 					easy = 0;
@@ -220,21 +224,21 @@
 
 <svelte:document onvisibilitychange={() => (hidden = document.hidden)} />
 
-{#if ownParts && particlesPref.on}<OwnParticles spec={ownParts} amount={themeAmount} play={!still && !hidden} fixed={true} />{/if}
-{#if backdropFile}<ThemeBackdrop file={backdropFile} dark={darkMode} still={still || !particlesPref.on} {hidden} />{/if}
+{#if ownParts && particlesPref.on && !liteEffects()}<OwnParticles spec={ownParts} amount={themeAmount} play={!still && !hidden} fixed={true} />{/if}
+{#if backdropFile}<ThemeBackdrop file={backdropFile} dark={darkMode} still={still || !particlesPref.on || liteEffects()} {hidden} />{/if}
 
-{#if kind === 'snow' && on && !still && tiles}
+{#if kind === 'snow' && on && !still && !liteEffects() && tiles}
 	<!-- holyarrs.com's snow: the site's "light" preset (speed 141, edge 100) worked out ahead of time; density from the amount. -->
 	<div class="xs-sky" aria-hidden="true" data-testid="theme-particles" data-kind="snow" style:--sz={pSize} style:--sp={pSpeed} data-amount={snowAmount} data-level={snowLvl}>
 		<div class="xs-snow f" style:background-image={tiles.f}></div>{#if snowLvl !== 'barely'}<div class="xs-snow m" style:background-image={tiles.m}></div><div class="xs-snow n" style:background-image={tiles.n}></div><div class="xs-storm" style:background-image={tiles.storm}></div>{/if}
 	</div>
-{:else if kind === 'orbs' && on && !still}
+{:else if kind === 'orbs' && on && !still && !liteEffects()}
 	<!-- Glass's backdrop: four big soft blobs in the accent, info and ok colours, drifting over a minute. -->
 	<div class="orbs" aria-hidden="true" data-testid="theme-particles" data-kind="orbs" style:--orb-s={0.95 * pSize} style:--sp={pSpeed}>
 		<!-- Amount: how many glows (1-4); Size: how big; Speed: how fast they drift. -->
 		<i class="o1"></i>{#if a >= 0.4}<i class="o2"></i>{/if}{#if a >= 0.8}<i class="o3"></i>{/if}{#if a >= 1.3}<i class="o4"></i>{/if}
 	</div>
-{:else if on && !still && !css}
+{:else if on && !still && !liteEffects() && !css}
 	<canvas bind:this={canvas} class="particles" aria-hidden="true" data-testid="theme-particles" data-kind={kind}></canvas>
 	{#if hasFront}<canvas bind:this={front} class="particles near" aria-hidden="true"></canvas>{/if}
 {/if}

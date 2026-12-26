@@ -44,6 +44,7 @@
 	.filled:hover { background: var(--accent-fill-hover); }
 	/* Blur keeps the button readable over artwork. */
 	.glass { background: var(--on-art-fill); color: var(--on-art); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 0 0 1px var(--on-art-ring); }
+	:global(html[data-effects='lite']) .glass { background: rgb(20 22 28 / 0.86); }
 	.glass:hover { background: var(--on-art-fill-hover); }
 	.ui-ibtn:disabled { opacity: var(--disabled-opacity); cursor: not-allowed; }
 	.ui-ibtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }

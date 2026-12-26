@@ -257,6 +257,7 @@
 	.art { position: relative; display: block; container: art / inline-size; aspect-ratio: var(--wide-ratio); margin-bottom: 8px; border-radius: var(--r-card); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-card); transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out); }
 	.art img.tall:not(.logo) { object-fit: contain; }
 	.art img.fill:not(.logo) { filter: blur(20px) brightness(0.5); transform: scale(1.2); }
+	:global(html[data-effects='lite']) .art img.fill:not(.logo) { filter: brightness(0.45); transform: none; }
 	img:not(.logo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 	img.in:not(.logo) { opacity: 1; }
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

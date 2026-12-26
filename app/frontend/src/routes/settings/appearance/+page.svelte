@@ -5,7 +5,7 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { DEFAULT_RATINGS, MAX_RATINGS, RATING_SOURCES, ratingPicks, resetRatingPicks, setRatingPick } from '#lib/ui/rating-picks.svelte.ts';
-	import { ThemePicker, ThemeAdmin, motionPref, setMotionPref, particlesPref, setParticlesPref, setParticlesAmount, type MotionChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
+	import { ThemePicker, ThemeAdmin, motionPref, setMotionPref, particlesPref, setParticlesPref, setParticlesAmount, type MotionChoice, effectsPref, setEffects, type EffectsChoice, backdrop, setBackdrop, type Backdrop, ABOUT_ITEMS, aboutIsDefault, aboutPicks, resetAboutPicks, setAboutPick, Table, LanguagePicker, LanguageRetry } from '#lib/accounts/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -27,6 +27,12 @@
 	const motions = $derived<{ value: MotionChoice; label: string }[]>([
 		{ value: 'system', label: t('settings.appearance.automatic') },
 		{ value: 'reduce', label: t('settings.appearance.motionReduce') }
+	]);
+	let effectsChoice = $state<EffectsChoice>(effectsPref.choice);
+	const effectsOptions = $derived<{ value: EffectsChoice; label: string }[]>([
+		{ value: 'auto', label: t('settings.appearance.automatic') },
+		{ value: 'full', label: t('settings.appearance.lookFull') },
+		{ value: 'lite', label: t('settings.appearance.effectsLite') }
 	]);
 	let lookChoice = $state<Look>(look.value);
 	const looks = $derived<{ value: Look; label: string }[]>([
@@ -223,6 +229,13 @@
 		/>
 	</SettingsCard>
 {/if}
+
+<SettingsCard id="effects-card" title={t('settings.appearance.effectsTitle')} description={t('settings.appearance.effectsHint')}>
+	<div id="effects" tabindex="-1">
+		<SegmentedControl label={t('settings.appearance.effectsTitle')} options={effectsOptions} bind:value={effectsChoice} onchange={(v) => setEffects(v)} />
+		{#if effectsChoice === 'auto' && effectsPref.autoLite}<p class="motion-line" data-testid="effects-auto-lite">{t('settings.appearance.effectsAutoLite')}</p>{/if}
+	</div>
+</SettingsCard>
 
 <SettingsCard id="motion-card" title={t('settings.appearance.motion')}>
 	<div id="motion" tabindex="-1">

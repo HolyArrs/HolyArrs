@@ -62,6 +62,7 @@
 		-webkit-backdrop-filter: blur(14px) saturate(160%);
 		backdrop-filter: blur(14px) saturate(160%);
 	}
+	:global(html[data-effects='lite']) .ui-art-pill { background: rgb(16 18 24 / 0.84); }
 	.glyph { padding-left: 7px; }
 	.g { display: grid; place-items: center; width: 16px; height: 16px; flex: none; color: var(--tint); }
 	.w { overflow: hidden; text-overflow: ellipsis; }

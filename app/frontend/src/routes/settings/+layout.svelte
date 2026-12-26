@@ -12,7 +12,7 @@
 	import { wall } from './(home)/pick.ts';
 	import { arrive, coverPage, push, settingsNav, swap } from './(home)/zoom.ts';
 	import { askInView, inView, reducedMotion } from '#lib/core/motion.ts';
-	import { backdrop } from '#lib/accounts/index.ts';
+	import { backdrop, liteEffects } from '#lib/accounts/index.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import { partsNow, offPartName, partOff } from '#lib/mediafiles/index.ts';
 	import { settingsNow, refreshSettingsStatus, pageState, stateWords } from '#lib/alerts/index.ts';
@@ -179,7 +179,7 @@
 {/snippet}
 
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
-{#if tiles.length && home && backdrop.value === 'posters' && !minimalLook()}
+{#if tiles.length && home && backdrop.value === 'posters' && !minimalLook() && !liteEffects()}
 	<div class="sx-wall" aria-hidden="true" data-poster-wall>
 		<div class="tiles">{#each tiles as src, i (i)}<img {src} alt="" decoding="async" />{/each}</div>
 		<div class="veil"></div>

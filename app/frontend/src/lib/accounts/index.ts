@@ -78,6 +78,8 @@ export type { RecentWay } from './recent-people.ts';
 export type { ThemeChoice } from './theme.svelte.ts';
 export { motionPref, setMotionPref } from './motion-pref.svelte.ts';
 export type { MotionChoice } from './motion-pref.svelte.ts';
+export { effectsPref, setEffects, liteEffects, initEffects, reportSlowGpu } from './effects-pref.svelte.ts';
+export type { EffectsChoice, ResolvedEffects } from './effects-pref.svelte.ts';
 export { particlesPref, setParticlesPref, setParticlesAmount } from './particles-pref.svelte.ts';
 export { default as ThemeParticles } from './ThemeParticles.svelte';
 export type { Way } from './signin-art.ts';

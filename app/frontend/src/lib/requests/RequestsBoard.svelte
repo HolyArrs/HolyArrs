@@ -547,6 +547,8 @@
 	img.ban-img { animation: ban-in 600ms var(--ease-out) both; }
 	@keyframes ban-in { from { opacity: 0; } }
 	.ban-img.soft { filter: blur(18px) saturate(1.3); transform: scale(1.3); opacity: 0.8; }
+	:global(html[data-effects='lite']) .ban-img.soft { filter: none; transform: none; }
+	:global(html[data-effects='lite']) :is(.sheet-b, .tabs, .approve-all, .rp-btn, .cl-go, .close, .steps-nav) { background: var(--surface-1); }
 	.ban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent calc(var(--top) * 0.22), rgb(0 0 0 / 0.6) calc(var(--top) * 0.6), rgb(0 0 0 / 0.8) var(--top), rgb(0 0 0 / 0.4)); }
 	.ban-cap { min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #fff; }
 	.ban-t { margin: 0; font: 800 22px/1.05 var(--font-display, var(--font-ui)); letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

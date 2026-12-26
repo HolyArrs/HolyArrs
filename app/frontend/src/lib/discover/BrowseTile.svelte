@@ -34,6 +34,8 @@
 	img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25) brightness(1.1); opacity: 0; transition: opacity var(--dur) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 	img.in { opacity: 1; }
 	.wash { position: absolute; inset: 0; background: linear-gradient(160deg, var(--hue) 0%, color-mix(in srgb, var(--hue) 18%, #050505) 100%); mix-blend-mode: multiply; opacity: 0.95; }
+	:global(html[data-effects='lite']) .ui-btile img { filter: none; }
+	:global(html[data-effects='lite']) .ui-btile .wash { mix-blend-mode: normal; opacity: 0.45; }
 	.shade { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--hue) 35%, #000) 0%, color-mix(in srgb, var(--hue) 30%, transparent) 45%, transparent 75%); opacity: 0.9; }
 	.name {
 		position: absolute; left: 14px; right: 14px; bottom: 14px; font: 700 clamp(16px, 0.7vw + 8px, 22px) / 1.12 var(--font-display); letter-spacing: -0.015em;

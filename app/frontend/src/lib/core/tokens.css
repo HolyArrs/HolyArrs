@@ -674,3 +674,11 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root:root:root:root:root:root:root:root:root:root :is(.ui-topbar, .content .toolbar.topbar, .content .strip.hdr.topbar), :root:root:root:root:root:root:root:root:root:root .ui-sidebar:not(.overlay), :root:root:root:root:root:root:root:root:root:root .ui-tabbar { background: var(--sidebar-solid) !important; background-color: var(--sidebar-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root:root:root:root:root:root:root:root:root:root :is(.ui-topbar, .content .toolbar.topbar, .content .strip.hdr.topbar)::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root:root:root:root:root:root:root:root:root:root :is(.ui-topbar, .content .toolbar.topbar, .content .strip.hdr.topbar) { border-bottom-color: var(--line) !important; }
+
+/* Visual effects Lite mode (lib/accounts/effects-pref.svelte.ts): disables heavy backdrop blurs on software renderers
+   or when the user picks Lite, replacing glass surfaces with solid high-contrast surfaces. Full mode leaves this unset. */
+:root[data-effects='lite'] { --frame-filter: none; }
+:root[data-effects='lite'] :is(*, *::before, *::after, ::backdrop) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-effects='lite'][data-glass]:not([data-look='minimal']) { --sidebar-bg: var(--sidebar-solid) !important; }
+:root[data-effects='lite'][data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-pop > .panel, .ui-sheet, .ui-sidebar) { background: var(--surface-1); }
+:root[data-effects='lite'][data-frosted]:not([data-look='minimal']) :is(.ui-settings::before, .tcard::before, .bento > .tile) { background: var(--surface-1-solid, var(--surface-1)); }
