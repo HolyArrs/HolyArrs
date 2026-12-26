@@ -288,7 +288,7 @@ func TestMoveCutOffAfterTheMarkIsGoneLeavesUnknownVideos(t *testing.T) {
 		Steps: []MoveStep{{From: w.at(w.from, coll+"/Alien.mkv"), To: w.at(w.to, coll+"/Alien.mkv")}}}
 	n := readNotes(moveNotes{Plan: p, FromRoot: w.from.Path, ToRoot: w.to.Path, Shared: true}.result())
 	w.write("UPDATE versions SET library_folder_id = ? WHERE id = ?", w.to.ID, p.VersionID)
-	(&Service{Store: w.s}).clearOld(context.Background(), n.Plan, nil, true, func() error { return nil })
+	(&Service{Store: w.s}).clearOld(context.Background(), n.Plan, nil, true)
 	w.only(w.to, of("Alien")...)
 	w.only(w.from, append(of("Aliens"), "poster.jpg")...)
 }

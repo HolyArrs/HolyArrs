@@ -978,6 +978,7 @@
 	"server.migrate.the-album-id-is-invalid-so": "the album id is invalid, so its monitoring choice is left unchanged",
 	"server.migrate.the-answer-or-file-is-bigger": "the answer or file is bigger than the import tool reads",
 	"server.migrate.the-app-did-not-hand-out": "the app did not hand out its settings; subtitle sites were not read",
+	"server.migrate.the-app-did-not-hand-out-2": "the app did not hand out the seasons of its shows; check which show requests came over as done",
 	"server.migrate.the-app-does-not-answer": "the app does not answer",
 	"server.migrate.the-app-has-no-list-skipped": "the app has no {name} list; skipped",
 	"server.migrate.the-app-refused-the-key-or": "the app refused the key or password",
@@ -3062,5 +3063,8 @@
 	"server.health.turned-down-the-sign-in": "turned down the sign-in",
 	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}",
 	"server.library.moved-files-to-library-folder-still": "Moved {moved} files to Library folder {label}; still in the old folder: {left}",
-	"server.library.kept-another-title-or-copy-has": "kept: another title or copy in the Library has the same file"
+	"server.library.kept-another-title-or-copy-has": "kept: another title or copy in the Library has the same file",
+	"server.downloads.is-in-or-around-holyarrs-s": "{path} is in or around HolyArrs's own data",
+	"server.library.its-file-was-restored": "its file was restored",
+	"server.library.its-file-was-restored-after-a": "its file was restored after a clean-up rule deleted it"
 }

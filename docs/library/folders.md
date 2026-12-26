@@ -32,6 +32,10 @@ A rule can also pick titles that are **In a media server collection named** what
 
 **Never watched and added at least** counts from when the file arrived, not from when you added the title, so a movie that waited months for a download still gets its full time. A better copy of a movie starts the count again, so the movie comes off **Leaving soon** until a rule picks it again. A show counts from the oldest episode file it has, so new episodes do not start it again: a show nobody has watched can go while it is still airing. Select **Keep** on **Leaving soon** to stop that.
 
+A rule for one Library folder leaves a title alone when it also has files in another Library folder, such as HD in Movies and 4K in Movies 4K. The preview lists it with the reason, and it comes off **Leaving soon** on the next run. A rule that picks episodes leaves alone only the episodes that have a copy in another folder. To clean up titles that are in more than one folder, use a rule for **Every Library folder**.
+
+When you restore a movie or show that a rule deleted, HolyArrs marks it **Never clean up this title**, so no rule picks it again. An owner or admin can turn that off on the title page. When a rule deleted only some episodes, the rule leaves the episodes you restore alone, until a better copy is looked for, and goes on for the rest of the show. A rule for whole shows can still pick the show. The date the title was added does not change.
+
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
