@@ -52,8 +52,9 @@ type twoPlaces struct {
 	made bool   // the Job made the new file, so undo removes it
 }
 
-// put puts one file at its new place.
-func (d *placed) put(st MoveStep) error {
+// put puts one file at its new place. there says whether the new drive is still
+// there: a file that landed under it is noticed while it can be taken back.
+func (d *placed) put(st MoveStep, there func() error) error {
 	f := twoPlaces{made: d.mine(st)}
 	if src, err := os.Stat(st.From); err == nil {
 		st.size, f.was = src.Size(), statProof(src)
@@ -69,13 +70,17 @@ func (d *placed) put(st MoveStep) error {
 	}
 	if !kept {
 		d.gone = append(d.gone, st)
-		return nil
+		return there()
 	}
 	if dst, err := os.Lstat(st.To); err != nil || !dst.Mode().IsRegular() || dst.Size() != st.size {
 		if f.made {
 			_ = os.Remove(st.To)
 		}
 		return fmt.Errorf("the copy %s is not complete", st.To)
+	}
+	if err := there(); err != nil {
+		d.both = append(d.both, f)
+		return err
 	}
 	if d.tight && f.ready() == nil {
 		_ = files.SyncDir(filepath.Dir(st.To))
@@ -198,14 +203,14 @@ func (st MoveStep) twice() bool {
 // (artwork, notes, files no rescan knows) follows, so nothing is left behind.
 // stay are old files that would not go. again is a try after one that was cut
 // off in the middle of this: then old Files can still be there too.
-func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again bool) (others int, left []string) {
+func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again bool, there func() error) (others int, left []string) {
 	left = stay
 	if again {
 		for _, st := range p.Steps {
 			if st.twice() {
 				_ = os.Remove(st.From)
 			} else {
-				_ = moveFile(st.From, st.To)
+				_ = moveOver(st.From, st.To, there)
 			}
 			if _, err := os.Lstat(st.From); !errors.Is(err, fs.ErrNotExist) {
 				left = append(left, st.From)
@@ -224,7 +229,7 @@ func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again
 		return 0, left
 	}
 	if p.ToFolderName != "" {
-		others, left = moveRest(p, left, near)
+		others, left = moveRest(p, left, near, there)
 	}
 	// A show's season folders and an artist's album folders are left empty
 	// too; the old folder goes only when nothing is in it.
@@ -237,6 +242,20 @@ func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again
 		return errors.Is(err, fs.ErrNotExist)
 	})
 	return others, left
+}
+
+// moveOver is moveFile while there says the new drive is still there: the old
+// file never goes for one that landed under it.
+func moveOver(from, to string, there func() error) error {
+	if err := there(); err != nil {
+		return err
+	}
+	return moveFileWithProof(from, to, "", func(old string) error {
+		if err := there(); err != nil {
+			return err
+		}
+		return os.Remove(old)
+	})
 }
 
 // moveNotes is what a move writes down in its Job before it places a file, and

@@ -274,7 +274,7 @@ func (s *Service) clearNeighbours(ctx context.Context, p MovePlan) (neighbours, 
 // as a whole-folder move would, but nothing of its neighbours. It never
 // replaces a file; one it cannot move stays where it is and is listed, after
 // those in stay.
-func moveRest(p MovePlan, stay []string, n neighbours) (int, []string) {
+func moveRest(p MovePlan, stay []string, n neighbours, there func() error) (int, []string) {
 	moved, left := 0, stay
 	own := n.ownRest(p)
 	_ = filepath.WalkDir(p.FromDir, func(from string, d fs.DirEntry, err error) error {
@@ -305,7 +305,7 @@ func moveRest(p MovePlan, stay []string, n neighbours) (int, []string) {
 			left = append(left, from)
 			return nil
 		}
-		if err := moveFile(from, to); err != nil {
+		if err := moveOver(from, to, there); err != nil {
 			left = append(left, from)
 			return nil
 		}
