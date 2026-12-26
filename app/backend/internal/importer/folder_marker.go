@@ -19,7 +19,7 @@ import (
 // name of its own, so one left on the disk under the drive never counts.
 const (
 	markerPrefix = ".holyarrs-folder-"
-	// markerOnShare ends the name of a marker put on a network share.
+	// markerOnShare is in the name of a marker put on a network share.
 	markerOnShare = "-net"
 	// markerChosen ends the name of a marker a person asked for on a new drive:
 	// known files that are not there then prove nothing.
@@ -28,7 +28,7 @@ const (
 )
 
 // OtherDriveReason is why a folder that lost its marker is not used.
-const OtherDriveReason = "it is empty or holds other files, so it does not look like the drive HolyArrs used before"
+const OtherDriveReason = "the folder is empty or holds other files, so it does not look like the drive HolyArrs used before"
 
 // shareKind names the filesystem of a folder; tests replace it.
 var shareKind = files.IsNetworkShare
@@ -66,7 +66,7 @@ func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryF
 		return false, err // nothing is ever put in a look-only folder
 	}
 	// Marked on a local disk and on a share now: the share came back.
-	if !strings.HasSuffix(name, markerOnShare) && onNetworkShare(lf.Path) {
+	if !strings.Contains(name, markerOnShare) && onNetworkShare(lf.Path) {
 		return false, nil
 	}
 	known, err := knownFilesSeen(ctx, db, lf)
@@ -124,14 +124,13 @@ func MarkFirst(ctx context.Context, st *database.Store, lf mediafiles.LibraryFol
 // or its files are there. When the file cannot be written the folder has no
 // marker and is judged by its files alone.
 func MarkFolder(ctx context.Context, st *database.Store, lf mediafiles.LibraryFolder) error {
-	end := ""
-	if onNetworkShare(lf.Path) {
-		end = markerOnShare
-	}
-	return markAs(ctx, st, lf, end)
+	return markAs(ctx, st, lf, "")
 }
 
 func markAs(ctx context.Context, st *database.Store, lf mediafiles.LibraryFolder, end string) error {
+	if onNetworkShare(lf.Path) {
+		end = markerOnShare + end
+	}
 	old, err := mediafiles.FolderMarker(ctx, st.Read(), lf.ID)
 	if err != nil {
 		return err

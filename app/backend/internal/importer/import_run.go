@@ -179,6 +179,10 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		return nil, err
 	}
 	if len(prior) == 1 && !dryRun {
+		// Still away: what the first try wrote down stays as it is.
+		if err := im.folderThere(ctx, lf, false, d.ID, by); err != nil {
+			return nil, err
+		}
 		restoreMoves(&prior[0])
 	}
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
@@ -363,7 +367,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly
 	}
-	if err := im.stillThere(ctx, lf, d.ID, by); err != nil {
+	if err := im.stillThere(ctx, lf, imp, by); err != nil {
 		return imp, err
 	}
 	replacedTo := heldEarly

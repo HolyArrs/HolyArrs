@@ -460,7 +460,7 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 		case lf.LookOnly:
 			// look-only: nothing is written there, so writes, hardlinks and room do not matter
 		case e.otherDrive(ctx, lf):
-			r.State, r.Message = Error, "Library folder "+name+" does not look like the drive used before, so nothing is put there. Check that the disk or share is mounted, or say in Settings › Libraries that this drive is right"
+			r.State, r.Message = Error, "Library folder "+name+" does not look like the drive used before, so nothing is put there. Check that the disk or share is mounted (in Docker, restart the container after that), or say in Settings › Libraries that this drive is right"
 		case lf.Health == "read_only":
 			r.State, r.Message = Error, "HolyArrs cannot write to the Library folder "+name
 		case lf.Health == "no_hardlink" && !lf.CopiesExpected:

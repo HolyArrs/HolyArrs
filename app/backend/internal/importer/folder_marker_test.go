@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -162,6 +163,20 @@ func TestFolderMarkerCases(t *testing.T) {
 		unmount(t, w.lib) // the server's own disk is away: still a share, but empty
 		there(t, w.s, lf, false)
 	})
+	t.Run("a drive a person took on a share is still a share", func(t *testing.T) {
+		w := setup(t)
+		lf := folderAt(t, w.s, w.lib)
+		onKind(t, "nfs")
+		if err := ChooseDrive(ctx, w.s, lf); err != nil {
+			t.Fatal(err)
+		}
+		there(t, w.s, lf, true)
+		unmount(t, w.lib) // the server's own new disk is away
+		there(t, w.s, lf, false)
+		if err := KeepMarked(ctx, w.s, lf); err != nil || markerSeen(w.lib, markerOf(t, w.s, lf)) {
+			t.Fatalf("the empty folder was marked: %v", err)
+		}
+	})
 	t.Run("a deleted marker is made again while the files are there", func(t *testing.T) {
 		w, _, _ := upgradeWorld(t, "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS",
 			"Dune.Part.Two.2024.720p.WEB.H264-OTHER")
@@ -295,5 +310,121 @@ func TestImportWhileDriveGoesAway(t *testing.T) {
 		if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
 			t.Fatalf("E%d is not in the Library", e)
 		}
+	}
+}
+
+// importsAway runs the import again while its drive is away: it waits and writes
+// nothing down.
+func importsAway(t *testing.T, im *Importer, dlID int64, times int) {
+	t.Helper()
+	for range times {
+		if _, err := im.Import(context.Background(), dlID, false, domain.System); !errors.Is(err, ErrFolderNotThere) {
+			t.Fatalf("want ErrFolderNotThere, got %v", err)
+		}
+	}
+}
+
+// A Usenet download is moved, so its file is the only one. One that was moved
+// under the drive while it went away goes back at once, and the one that got to
+// the drive before is found again, however often the import tried meanwhile.
+func TestMovedFilesSurviveADriveThatGoesAway(t *testing.T) {
+	for _, tries := range []int{0, 2} {
+		ctx := context.Background()
+		w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE downloaders SET adapter = 'sabnzbd', protocol = 'usenet'")
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		mark(t, w.s, folderAt(t, w.s, w.lib))
+		var mount func()
+		n := 0
+		im := &Importer{Store: w.s, MayMove: mayMove, Ops: Ops{Move: func(from, to string) error {
+			if n++; n == 2 {
+				mount = unmount(t, w.lib)
+				if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+					return err
+				}
+			}
+			return renameNoReplace(from, to)
+		}}}
+		importsAway(t, im, w.dlID, 1)
+		if !exists(filepath.Join(w.dl, ep(2))) {
+			t.Fatal("the file moved under the drive was not put back")
+		}
+		im = &Importer{Store: w.s, MayMove: mayMove}
+		importsAway(t, im, w.dlID, tries)
+		mount()
+		imp, err := im.Import(ctx, w.dlID, false, domain.System)
+		if err != nil || imp.State != "done" {
+			t.Fatalf("%d tries: %+v %v", tries, imp, err)
+		}
+		for _, e := range []int{1, 2} {
+			sl := w.slot(t, e)
+			if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
+				t.Fatalf("%d tries: E%d is not in the Library", tries, e)
+			}
+		}
+	}
+}
+
+// An upgrade that lost its drive after it set the old episode aside: the old one
+// stays in Recently deleted, however often the import tried meanwhile.
+func TestOldEpisodeSurvivesADriveThatGoesAway(t *testing.T) {
+	ctx := context.Background()
+	w := showSetup(t, []int{1}, ep(1))
+	rel := w.folder + "/Season 1/Copper Valley - S01E01 - The Mill 1080p WEB.mkv"
+	write(t, filepath.Join(w.lib, filepath.FromSlash(rel)), 100)
+	old := "Copper.Valley.S01E01.720p.WEB.H264-OTHER"
+	var oldID int64
+	if err := w.s.Write(ctx, func(tx *sql.Tx) (err error) {
+		if oldID, err = database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{w.slots[1]}, VersionID: w.vID, RelativePath: rel, Size: 100, AddedAt: time.Now().Add(-time.Hour),
+			Languages: []string{}, MediaInfo: map[string]any{}, ReleaseName: &old, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}, domain.System); err != nil {
+			return err
+		}
+		_, err = tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", oldID, w.slots[1])
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	var mount func()
+	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, to string) error {
+		mount = unmount(t, w.lib)
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return err
+		}
+		return os.Link(from, to)
+	}}}
+	importsAway(t, im, w.dlID, 1)
+	im = &Importer{Store: w.s}
+	importsAway(t, im, w.dlID, 2)
+	mount()
+	imp, err := im.Import(ctx, w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("%+v %v", imp, err)
+	}
+	was := w.file(t, oldID)
+	if !strings.HasPrefix(was.RelativePath, HoldingDir+"/") || !exists(filepath.Join(w.lib, filepath.FromSlash(was.RelativePath))) {
+		t.Fatalf("the old episode is lost: %s %s", was.State, was.RelativePath)
+	}
+}
+
+// With the only film set aside a folder looks empty. The film shows the drive.
+func TestDriveIsSeenByTheCopySetAside(t *testing.T) {
+	ctx := context.Background()
+	w, _, _ := upgradeWorld(t, "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS",
+		"Dune.Part.Two.2024.720p.WEB.H264-OTHER")
+	lf := folderAt(t, w.s, w.lib)
+	unmount(t, w.lib)
+	held := filepath.Join(w.lib, HoldingDir, "2026-01-01", "old.mkv")
+	im, imp := &Importer{Store: w.s}, &mediafiles.Import{DownloadID: &w.dlID, Result: []mediafiles.PlaceResult{{HeldAside: held}}}
+	if err := im.stillThere(ctx, lf, imp, domain.System); !errors.Is(err, ErrFolderNotThere) {
+		t.Fatalf("want ErrFolderNotThere, got %v", err)
+	}
+	write(t, held, 10)
+	if err := im.stillThere(ctx, lf, imp, domain.System); err != nil {
+		t.Fatal(err)
 	}
 }

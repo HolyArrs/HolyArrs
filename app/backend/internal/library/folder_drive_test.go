@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -186,5 +187,28 @@ func TestFolderWithOnlyAMarkerIsEmpty(t *testing.T) {
 	writeFile(t, filepath.Join(lf.Path, "a.mkv"), "x")
 	if got := unreachable(lf.Path, 1); got != "" {
 		t.Fatalf("got %q", got)
+	}
+}
+
+// Files put under a drive before this was there: the drive is back and empty,
+// and the Library knows files in it. Settings says so, and a person can go on.
+func TestEmptyFolderWithKnownFilesCanBeTaken(t *testing.T) {
+	_, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, lf, id, duneDir+"/a.mkv", "x", "imported")
+	if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE library_folders SET marker = ''"); return err }); err != nil {
+		t.Fatal(err)
+	}
+	dropDrive(t, lf.Path)
+	n, _, err := RecheckFolder(ctx, s, lf.ID, nil, domain.System, false)
+	if err != nil || !folderView(n).OtherDrive || importer.FolderThere(ctx, s.Read(), lf) == nil {
+		t.Fatalf("%+v %v", n, err)
+	}
+	if _, err := UpdateFolder(ctx, s, lf.ID, FolderChange{ThisDrive: true}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	n, _, err = RecheckFolder(ctx, s, lf.ID, nil, domain.System, false)
+	if err != nil || n.Health != "ok" || importer.FolderThere(ctx, s.Read(), lf) != nil {
+		t.Fatalf("%+v %v", n, err)
 	}
 }
