@@ -404,7 +404,8 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			mk := cleanupMark{TitleID: id, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if had {
 				// A new file, maybe days ago while the mark was held: the wait starts again, for a day at least.
-				if m.Skip != "" || m.added.After(old.MarkedAt) {
+				// A show's date is its oldest file's, which also gets newer when old episodes are deleted.
+				if m.Skip != "" || m.Kind == "movie" && m.added.After(old.MarkedAt) {
 					old.MarkedAt, r.GraceDays = now, max(r.GraceDays, 1)
 				}
 				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)

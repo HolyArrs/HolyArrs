@@ -287,3 +287,32 @@ func TestCleanupNewFileWhileHeld(t *testing.T) {
 		})
 	}
 }
+
+// A rule that keeps the newest episodes deletes the old ones, so soon every
+// file of a show is newer than its mark: its date stays, and the show goes.
+func TestCleanupShowThatKeepsItsNewestGoes(t *testing.T) {
+	w, show, ids, cl, _ := episodeWorld(t)
+	for range 3 { // so one pick is not more than a quarter
+		addMovie(t, w, "Other")
+	}
+	backdate(t, w)
+	execSQL(t, w, "UPDATE titles SET kind = 'show'")
+	execSQL(t, w, "UPDATE files SET state = 'gone' WHERE id IN (SELECT file_id FROM slots WHERE item_id > ?)", ids[0])
+	cl.AskedBy = func(context.Context) (map[int64][]int64, error) { return map[int64][]int64{show: {9}}, nil }
+	saveRule(t, w, CleanupRule{Kind: "show", GraceDays: 7, Conditions: CleanupConditions{AskedBy: []int64{9}}})
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", Conditions: CleanupConditions{KeepNewest: intp(1)}})
+	start := time.Now().UTC()
+	for day := range 8 {
+		now, episodes := start.AddDate(0, 0, day), 0
+		cl.Now = func() time.Time { return now }
+		if day > 0 && day%2 == 0 { // the next episode came, the one before it goes
+			episodes = 1
+			execSQL(t, w, "UPDATE files SET state = 'present', added_at = ? WHERE id = (SELECT file_id FROM slots WHERE item_id = ?)",
+				database.FormatTime(now.Add(-time.Hour)), ids[day/2])
+		}
+		res, err := cl.Run(context.Background(), domain.System)
+		if err != nil || res.RemovedEpisodes != episodes || (res.Removed == 1) != (day == 7) {
+			t.Fatalf("day %d: %+v %v", day, res, err)
+		}
+	}
+}
