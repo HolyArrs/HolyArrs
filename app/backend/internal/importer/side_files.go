@@ -7,7 +7,6 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -130,10 +129,10 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		switch {
 		case strings.EqualFold(cstem, stem):
 		case len(cstem) > len(stem) && strings.EqualFold(cstem[:len(stem)+1], stem+"."):
-			tags = cstem[len(stem)+1:]
+			tags = withoutTitleWords(cstem[len(stem)+1:], "") // an episode's title can follow: "Show.S01E05.As.You.Were.en"
 		case short != stem && len(cstem) > len(short) && strings.EqualFold(cstem[:len(short)+1], short+"."):
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
-			tags = cstem[len(short)+1:]
+			tags = withoutTitleWords(cstem[len(short)+1:], "")
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
 			tags = withoutTitleWords(cstem, stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
@@ -154,17 +153,55 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 	return out
 }
 
-// titleWords are language codes and names that are also ordinary words or
-// names: "How to Be Single", "Mt.", "The Hat".
-var titleWords = []string{"be", "mt", "ht", "hat", "haitian", "mg", "gd"}
+// titleWords are the language codes and names that film titles and release
+// names are full of ("How to Be Single", "Lo-Fi", "So Long", "[TG]"), each
+// with what may follow it when it does name a language ("ha-NG", "ht_HT").
+var titleWords = map[string]string{
+	"as": "in", "be": "by", "eo": "", "gd": "gb", "ha": "ng ne gh", "hat": "", "hau": "", "hausa": "", "haitian": "creole", "ht": "ht",
+	"ibo": "", "ig": "ng", "igbo": "", "jav": "", "kir": "", "ky": "kg", "lao": "", "lo": "la", "mg": "mg", "mt": "mt", "or": "in", "ori": "",
+	"sd": "pk in", "so": "so et ke dj", "som": "", "somali": "", "su": "id", "sun": "", "tg": "tj", "xhosa": "", "yo": "ng bj", "yor": "", "yoruba": "",
+}
 
-// withoutTitleWords drops them from a whole side file name when the video's
-// name has them too: there they don't name the subtitle's language.
+// releaseWords of them are also a quality or a group, which stand after a number too.
+var releaseWords = []string{"gd", "ht", "mg", "sd"}
+
+// withoutTitleWords drops the titleWords that don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
-	title := sideWords(video)
-	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return slices.Contains(titleWords, w) && slices.Contains(title, w)
-	}), ".")
+	words, title := sideWords(side), sideWords(video)
+	var out []string
+	for i, w := range words {
+		code, _, _ := strings.Cut(w, "-")
+		if _, ok := titleWords[code]; !ok || namesLanguage(words, i, title) {
+			out = append(out, w)
+		}
+	}
+	return strings.Join(out, ".")
+}
+
+// namesLanguage says whether the title word at i names a language: at the end
+// of the name, alone or after a number, and not one the video's name has too.
+func namesLanguage(words []string, i int, title []string) bool {
+	code, region, _ := strings.Cut(words[i], "-")
+	regions := strings.Fields(titleWords[code])
+	if region != "" && !slices.Contains(regions, region) {
+		return false // "lo-fi", "yo-yo"
+	}
+	for j, w := range words[i+1:] {
+		_, err := strconv.Atoi(w) // a second copy: "so.1"
+		if !slices.Contains([]string{"forced", "foreign", "default", "hi", "cc", "sdh"}, w) && (err != nil || len(w) > 2) && (j > 0 || !slices.Contains(regions, w)) {
+			return false
+		}
+	}
+	if i == 1 && strings.Trim(words[0], "0123456789") == "" {
+		return true // a track: "2_eo"
+	}
+	if i > 0 && (slices.Contains(releaseWords, code) || !strings.ContainsAny(words[i-1], "0123456789")) {
+		return false
+	}
+	times := func(in []string) int {
+		return len(slices.DeleteFunc(slices.Clone(in), func(w string) bool { return w != words[i] }))
+	}
+	return times(words) > times(title)
 }
 
 // sideWords is a file name in lower case, split into words.
@@ -193,9 +230,8 @@ func episodeKey(name string) string {
 // sideSuffix reads a language and the forced or hearing impaired tags from
 // the words of a side file name: ".en", ".en.forced", ".en.hi" or "".
 func sideSuffix(tags string) string {
-	lang, doubt, forced, hi := "", "", false, false
-	words := sideWords(tags)
-	for i, w := range words {
+	lang, forced, hi := "", false, false
+	for _, w := range sideWords(tags) {
 		switch w {
 		case "forced", "foreign":
 			forced = true
@@ -204,19 +240,9 @@ func sideSuffix(tags string) string {
 			hi = true
 			continue
 		}
-		if lang != "" || doubt != "" {
-			continue
+		if lang == "" {
+			lang = languageOf(w)
 		}
-		if code, _, _ := strings.Cut(w, "-"); slices.Contains(doubtful, code) {
-			if standsAlone(words, i) {
-				doubt = languageOf(w)
-			}
-			continue
-		}
-		lang = languageOf(w)
-	}
-	if lang == "" {
-		lang = doubt // no other language in the name
 	}
 	if lang == "" {
 		return ""
@@ -229,31 +255,6 @@ func sideSuffix(tags string) string {
 		s += ".forced"
 	}
 	return s
-}
-
-// doubtful are codes and names that release names are full of: "SD" is a
-// quality, "MG", "GD" and "HT" are groups, "Hat" and "Haitian" are words.
-var doubtful = []string{"ht", "hat", "haitian", "mg", "gd", "sd"}
-
-// sideRegions are the regions written after such a code with an underscore ("ht_HT").
-var sideRegions = map[string][]string{"ht": {"ht"}, "mg": {"mg"}, "gd": {"gb"}, "sd": {"pk", "in"}}
-
-var (
-	trackNumber = regexp.MustCompile(`^\d+$`)
-	copyNumber  = regexp.MustCompile(`^\d$`)
-	withRegion  = regexp.MustCompile(`^[a-z]+(-(arab|deva|latn))?(-[a-z]{2})?$`)
-)
-
-// standsAlone says whether the doubtful word at i names the language after
-// all: nothing but a track number comes before it, nothing but tags after it
-// ("hat", "2_hat", "gd.forced", "ht-HT", "ht.1", "mg_MG").
-func standsAlone(words []string, i int) bool {
-	for j, w := range words[i+1:] {
-		if !slices.Contains([]string{"creole", "forced", "foreign", "hi", "cc", "sdh", "default"}, w) && !copyNumber.MatchString(w) && (j > 0 || !slices.Contains(sideRegions[words[i]], w)) {
-			return false
-		}
-	}
-	return withRegion.MatchString(words[i]) && (i == 0 || i == 1 && trackNumber.MatchString(words[0]))
 }
 
 // sideCandidates lists the files beside a video and in Subs folders under its

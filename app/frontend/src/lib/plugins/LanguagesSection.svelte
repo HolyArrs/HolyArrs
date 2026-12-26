@@ -55,7 +55,7 @@
 	// The region a flag's country is in, for the Region filter.
 	const REGIONS: Record<string, string[]> = {
 		americas: ['US', 'CA', 'BR', 'MX', 'AR', '419', 'HT'],
-		asia: ['CN', 'TW', 'HK', 'JP', 'KR', 'IN', 'BD', 'ID', 'MY', 'PH', 'VN', 'TH', 'PK', 'AF', 'NP', 'LK', 'MM', 'KH', 'UZ', 'KZ', 'AZ', 'GE', 'AM', 'MN'],
+		asia: ['CN', 'TW', 'HK', 'JP', 'KR', 'IN', 'BD', 'ID', 'MY', 'PH', 'VN', 'TH', 'PK', 'AF', 'NP', 'LK', 'MM', 'KH', 'UZ', 'KZ', 'AZ', 'GE', 'AM', 'MN', 'KG', 'LA', 'TJ'],
 		middleEast: ['IL', 'IR', 'EG', 'SA', 'TR', 'IQ', 'AE'],
 		africa: ['ET', 'TZ', 'ZA', 'KE', 'NG', 'MG']
 	};
@@ -81,6 +81,7 @@
 	}
 	// The country the flag stands for, named in the language on screen.
 	function countryOf(code: string) {
+		if (code === 'ku' || code === 'eo') return ''; // Their flags stand for no country.
 		if (code === 'ckb') return ''; // Kurdish is spoken in several countries and its flag is none of theirs.
 		const at = flagRegion(code);
 		try {

@@ -23,7 +23,7 @@ describe('language list', () => {
 		expect(matchLanguages('zh-tw', 'en').map((l) => l.code)).toEqual(['zh-tw']);
 		expect(matchLanguages('sorani', 'en').map((l) => l.code)).toEqual(['ckb']);
 		expect(matchLanguages('haitian', 'en').map((l) => l.code)).toEqual(['ht']);
-		expect(matchLanguages('  ', 'en')).toHaveLength(85);
+		expect(matchLanguages('  ', 'en')).toHaveLength(90);
 		expect(matchLanguages('qqqq', 'en')).toHaveLength(0);
 	});
 	it('shows only English, the installed packs and the current choice once the installed set is known', () => {
