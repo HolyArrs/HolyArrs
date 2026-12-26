@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -74,6 +75,37 @@ func FileOfOthers(ctx context.Context, db database.Querier, libraryFolderID int6
 	var n int
 	err := db.QueryRowContext(ctx, fileOfOthers, f.RelativePath, fold, libraryFolderID, f.VersionID, whole).Scan(&n)
 	return n > 0, err
+}
+
+// filesOfOthers is fileOfOthers for a list of Files in one read.
+const filesOfOthers = `SELECT a.id, max(f.relative_path = a.relative_path) FROM json_each(?1) j CROSS JOIN files a ON a.id = j.value
+	CROSS JOIN versions av ON av.id = a.version_id CROSS JOIN files f CROSS JOIN versions v ON v.id = f.version_id
+	WHERE f.state IN ('present','missing') AND lower(f.relative_path) = lower(a.relative_path)
+	AND NOT (` + scanNote + `) AND v.library_folder_id = av.library_folder_id AND v.id != av.id AND ` + inLibrary + ` GROUP BY a.id`
+
+// FilesOfOthers lists which of the Files another Version in the same Library
+// folder also has: true when the path is the same to the letter, false when
+// only upper and lower case differ.
+func FilesOfOthers(ctx context.Context, db database.Lister, fileIDs []int64) (map[int64]bool, error) {
+	ids, err := json.Marshal(fileIDs)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := db.QueryContext(ctx, filesOfOthers, string(ids))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		var exact bool
+		if err := rows.Scan(&id, &exact); err != nil {
+			return nil, err
+		}
+		out[id] = exact
+	}
+	return out, rows.Err()
 }
 
 // LibraryFolderAt is the id of the Library folder at path.

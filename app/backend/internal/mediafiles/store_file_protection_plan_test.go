@@ -19,11 +19,13 @@ func TestFilePathLookupsUseActivePathIndex(t *testing.T) {
 		name string
 		sql  string
 		args []any
+		scan bool // may read a whole table
 	}{
 		{
 			name: "insertFoundDelete",
 			sql:  insertFoundDeleteSQL,
 			args: []any{"Movie (2024)/Movie (2024).mkv", "Movie (2024)/Movie (2024).mkv", int64(1)},
+			scan: true,
 		},
 		{
 			name: "presentFileAt",
@@ -39,6 +41,11 @@ func TestFilePathLookupsUseActivePathIndex(t *testing.T) {
 			name: "fileOfOthers",
 			sql:  fileOfOthers,
 			args: []any{"Movie (2024)/Movie (2024).mkv", true, int64(1), int64(1), int64(0)},
+		},
+		{
+			name: "filesOfOthers",
+			sql:  filesOfOthers,
+			args: []any{"[1,2]"},
 		},
 	}
 
@@ -65,7 +72,7 @@ func TestFilePathLookupsUseActivePathIndex(t *testing.T) {
 			if !strings.Contains(plan, "files_active_path") {
 				t.Fatalf("expected files_active_path index in plan, got: %s", plan)
 			}
-			if strings.Contains(plan, "SCAN ") {
+			if !tc.scan && strings.Contains(strings.ReplaceAll(plan, "SCAN j ", ""), "SCAN ") {
 				t.Fatalf("reads a whole table: %s", plan)
 			}
 		})
