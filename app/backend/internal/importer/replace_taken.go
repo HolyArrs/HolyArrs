@@ -60,9 +60,9 @@ func (im *Importer) ReplaceTaken(ctx context.Context, slotID, downloadID int64, 
 	if !ok {
 		return refuse(takenGoneWhy)
 	}
+	defer byHandStarts()()
 	unlock := im.Store.LockFiles()
 	defer unlock()
-	defer byHandStarts()()
 	db := im.Store.Read()
 	var sl mediafiles.Slot
 	var ver mediafiles.Version

@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -106,6 +107,43 @@ func TestCutOffImportWaitingForItsNextTry(t *testing.T) {
 	}
 }
 
+// A cut-off import whose card waits for a person. Without an old copy set
+// aside the card can be removed like any other, and "Stop looking" always
+// frees it, so nobody is left with a download that can't be removed.
+func TestCutOffImportOnItsCardCanBeRemoved(t *testing.T) {
+	review := func(context.Context, CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReview, Reason: "look"} }
+	for _, c := range []struct {
+		name, then           string
+		plugin, aside, waits bool
+	}{
+		{name: "gave up", then: "needs_a_decision"},
+		{name: "gave up, old copy set aside", aside: true, then: "needs_a_decision", waits: true},
+		{name: "a plugin holds it", plugin: true},
+		{name: "a plugin holds it, old copy set aside", aside: true, plugin: true, waits: true},
+		{name: "stopped looking", aside: true, then: "better_wanted"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			w, _, _ := upgradeWorld(t, properName, properName, oldSameName)
+			heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
+			cutShort(t, w, "held")
+			if !c.aside {
+				heldSQL(t, w, "UPDATE imports SET result = json_remove(result, '$[0].held_aside')")
+			}
+			if c.plugin {
+				if _, err := (&Importer{Store: w.s, Check: review}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				heldSQL(t, w, "UPDATE slots SET state = ?", c.then)
+			}
+			importJob(t, w.s, w.dlID, "done")
+			if n, running := busyNow(t, w.s, w.dlID); n != 0 || running != c.waits {
+				t.Fatalf("update waits for %d, Remove refused %v, want %v", n, running, c.waits)
+			}
+		})
+	}
+}
+
 // The tries ran out and a person imports the file from its card. The download
 // is then settled like any imported one, so Remove does not turn down the
 // Release whose file is in the Library.
@@ -179,6 +217,21 @@ func TestImportByHandIsCountedWhilePlacing(t *testing.T) {
 	if during != 1 || ByHandRunning() != 0 {
 		t.Fatalf("counted %d while placing, %d after", during, ByHandRunning())
 	}
+	// One that waits for a move or a scan to let go of the files counts too.
+	unlock := w.s.LockFiles()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		_, _ = im.ImportByHand(context.Background(), nil, domain.System)
+	}()
+	for end := time.Now().Add(10 * time.Second); ByHandRunning() == 0 && time.Now().Before(end); {
+		time.Sleep(time.Millisecond)
+	}
+	if n := ByHandRunning(); n != 1 {
+		t.Errorf("counted %d while waiting for the files", n)
+	}
+	unlock()
+	<-done
 }
 
 // The same for a season pack: the plugin's answer ends it for each episode.

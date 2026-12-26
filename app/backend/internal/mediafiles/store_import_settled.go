@@ -73,17 +73,20 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 }
 
 // ImportRunning reports whether HolyArrs is placing the download's files: its
-// import Job runs, a Slot of it is importing, or an import cut short waits to
-// go on for a Slot that still waits for this download. An import cut short
-// that no Slot waits for any more (its retry was refused, or the Slot got its
-// file elsewhere) never goes on, although its row stays placing.
+// import Job runs, a Slot of it is importing, or its newest import was cut
+// short and a Slot still waits for this download. A Slot whose card waits for
+// a person counts only while that import has the old copy set aside: only
+// another try puts it back. An import cut short that no Slot waits for any
+// more (its retry was refused, the person stopped looking, or the Slot got
+// its file elsewhere) never goes on, although its row stays placing.
 func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
 	if running, err := jobs.RunningFor(ctx, db, "import_download", []int64{downloadID}); running || err != nil {
 		return running, err
 	}
 	var ok bool
 	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND (s.state = 'importing'
-		OR EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('approved', 'placing'))))`, downloadID).Scan(&ok)
+		OR EXISTS (SELECT 1 FROM imports i WHERE i.id = (SELECT max(id) FROM imports WHERE download_id = ?1) AND i.state IN ('approved', 'placing')
+			AND (s.state IN ('downloading', 'stalled') OR s.state = 'needs_a_decision' AND i.result LIKE '%"held_aside%'))))`, downloadID).Scan(&ok)
 	return ok, err
 }
 
