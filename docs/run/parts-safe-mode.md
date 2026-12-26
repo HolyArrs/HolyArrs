@@ -91,9 +91,9 @@ A crashed task shows failed, then retrying, then starts again. Sign-in, the libr
 
 <details class="ha-more"><summary id="low-memory-mode">Memory and low-memory mode</summary>
 
-HolyArrs aims to stay under 384 MiB, which fits a 500 MB container limit. To set your own target, set `GOMEMLIMIT` to about 80 percent of the container's memory.
+HolyArrs aims to stay under an eighth of the memory it may use, at least 384 MiB and at most 1 GiB. A container's own limit counts, and a small library uses far less. On Windows and macOS the target is 384 MiB. To set your own target, set `GOMEMLIMIT` to about 80 percent of the container's memory.
 
-Low-memory mode keeps less in memory and reads more from the database. Some pages take a moment longer, and background work such as the music catalog copy runs less often.
+Low-memory mode aims at a quarter of the memory, between 192 and 384 MiB. It keeps less in memory and reads more from the database. Some pages take a moment longer, and background work such as the music catalog copy runs less often.
 
 | Setting | Effect |
 |---|---|

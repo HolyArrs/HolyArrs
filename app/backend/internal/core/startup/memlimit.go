@@ -13,6 +13,12 @@ import (
 // and SQLite's page cache sits outside it. GOMEMLIMIT overrides it.
 const defaultMemoryTarget = 384 << 20
 
+// largeMemoryTarget is the most HolyArrs aims for by itself. With 43,000
+// titles about 400 to 800 MiB is in use while a page is open, so at 384 MiB
+// Go cleaned up without a break and used twice the CPU (#2975). A small
+// Library never gets near either target, so it uses no more than before.
+const largeMemoryTarget = 1 << 30
+
 // UseMemoryMode decides the low-memory mode and applies the memory
 // target for the server, and logs one line saying which and why.
 func UseMemoryMode() {
@@ -34,11 +40,12 @@ func UseMemoryMode() {
 	log.Printf("holyarrs: low-memory mode off (%s; %s=1 turns it on), %s", why, LowMemoryEnv, aim)
 }
 
-// memoryTarget is the target for the mode: in low-memory mode a quarter of
-// the machine, between 192 and 384 MiB (256 MiB when its size is unknown).
+// memoryTarget is the target for the mode: an eighth of the memory HolyArrs
+// may use, between 384 MiB and 1 GiB (384 MiB when its size is unknown). In
+// low-memory mode a quarter, between 192 and 384 MiB (256 MiB when unknown).
 func memoryTarget(low bool, total uint64) int64 {
 	if !low {
-		return defaultMemoryTarget
+		return int64(min(max(total/8, defaultMemoryTarget), largeMemoryTarget))
 	}
 	if total == 0 {
 		return 256 << 20
