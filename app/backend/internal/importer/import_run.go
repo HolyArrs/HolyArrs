@@ -360,9 +360,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			}
 		}
 	}
-	proof := imp.Result
-	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
-	keepProof(imp.Result, proof)
+	if err := im.placeFiles(ctx, lf, imp, plan, resumable); err != nil {
+		return imp, err
+	}
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly

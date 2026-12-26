@@ -42,7 +42,7 @@ func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.Library
 	if !onlyOwnEntries(lf.Path) {
 		return nil
 	}
-	if chosen, err := chosenDrive(ctx, db, lf); err != nil || chosen {
+	if chosen, err := ChosenDrive(ctx, db, lf); err != nil || chosen {
 		return err
 	}
 	n, err := mediafiles.KnownFilesIn(ctx, db, lf.ID, HoldingDir+"/")
@@ -130,37 +130,50 @@ func (im *Importer) folderThere(ctx context.Context, lf mediafiles.LibraryFolder
 	return err
 }
 
-// stillThere looks again right after the files were placed. A drive that went
-// away in between has them on the disk under it: nothing is written down then,
-// and the import does it again once the drive is back. A file that was moved
-// goes back at once, while it can still be reached.
+// placeFiles puts the files of an import in place and looks after each one
+// whether the drive is still there. When it went away, that file is on the disk
+// under it: nothing is written down then, and the import does it again once the
+// drive is back. A file that was moved goes back at once, while it can still be
+// reached.
+func (im *Importer) placeFiles(ctx context.Context, lf mediafiles.LibraryFolder, imp *mediafiles.Import, plan []mediafiles.PlanStep, resumable map[string]time.Time) error {
+	proof := imp.Result
+	res, err := execute(plan, trackCopy(*imp.DownloadID, im.Ops), resumable, func(target string) error { return im.landed(ctx, lf, imp, target) })
+	imp.Result = res
+	keepProof(imp.Result, proof)
+	if err != nil {
+		log.Printf("importer: download %d waits: %v", *imp.DownloadID, err)
+		restoreMoves(imp)
+	}
+	return err
+}
+
+// landed says a file that was just placed is in the Library folder, not on the
+// disk under it. made is as in FolderThere.
+func (im *Importer) landed(ctx context.Context, lf mediafiles.LibraryFolder, imp *mediafiles.Import, target string, made ...string) error {
+	seen, err := driveSeen(ctx, im.Store.Read(), lf, imp)
+	if err == nil && !seen {
+		err = FolderThere(ctx, im.Store.Read(), lf, made...)
+	}
+	if err != nil {
+		return err
+	}
+	if _, err := os.Lstat(target); err != nil { // the drive is back already
+		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
+	}
+	return nil
+}
+
+// stillThere looks a last time before the import is written down: the drive can
+// go away after the last file too, while subtitles and other files follow.
 func (im *Importer) stillThere(ctx context.Context, lf mediafiles.LibraryFolder, imp *mediafiles.Import, by domain.Actor) error {
 	seen, err := driveSeen(ctx, im.Store.Read(), lf, imp)
 	if err == nil && !seen {
 		err = im.folderThere(ctx, lf, false, *imp.DownloadID, by)
 	}
-	for i, r := range imp.Result {
-		if err == nil && r.Outcome == "placed" && i < len(imp.Plan) {
-			err = stayed(lf, imp.Plan[i].TargetPath)
-		}
+	if err == nil && crashAt != nil {
+		err = crashAt("placed")
 	}
-	if err != nil {
-		restoreMoves(imp)
-		return err
-	}
-	if crashAt != nil {
-		return crashAt("placed")
-	}
-	return nil
-}
-
-// stayed says a file that was just placed is still there. It is not when the
-// drive went away and came back meanwhile: the file is on the disk under it.
-func stayed(lf mediafiles.LibraryFolder, target string) error {
-	if _, err := os.Lstat(target); err != nil {
-		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
-	}
-	return nil
+	return err
 }
 
 // driveSeen says the drive an import started on is still there: its marker is,
@@ -194,14 +207,8 @@ func (im *Importer) placeByHand(ctx context.Context, lf mediafiles.LibraryFolder
 	if res.Outcome != "placed" {
 		return res
 	}
-	seen, err := driveSeen(ctx, im.Store.Read(), lf, &mediafiles.Import{Result: []mediafiles.PlaceResult{{HeldAside: held}}})
-	if err == nil && !seen {
-		err = FolderThere(ctx, im.Store.Read(), lf, made...)
-	}
-	if err == nil {
-		err = stayed(lf, st.TargetPath)
-	}
-	if err != nil {
+	aside := &mediafiles.Import{Result: []mediafiles.PlaceResult{{HeldAside: held}}}
+	if err := im.landed(ctx, lf, aside, st.TargetPath, made...); err != nil {
 		for _, p := range made {
 			_ = os.Remove(p)
 		}

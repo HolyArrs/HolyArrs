@@ -116,8 +116,8 @@ func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.Libr
 	return false, nil
 }
 
-// chosenDrive says a person took the drive that is at lf now as the right one.
-func chosenDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
+// ChosenDrive says a person took the drive that is at lf now as the right one.
+func ChosenDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
 	name, err := mediafiles.FolderMarker(ctx, db, lf.ID)
 	return err == nil && strings.HasSuffix(name, markerChosen) && markerSeen(lf.Path, name), err
 }

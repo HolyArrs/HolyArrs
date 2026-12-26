@@ -50,8 +50,9 @@ type twoPlaces struct {
 	made bool   // the Job made the new file, so undo removes it
 }
 
-// put puts one file at its new place.
-func (d *placed) put(st MoveStep) error {
+// put puts one file at its new place. there says whether the new drive is still
+// there: a file that landed under it is noticed while it can be taken back.
+func (d *placed) put(st MoveStep, there func() error) error {
 	f := twoPlaces{made: d.mine(st)}
 	if src, err := os.Stat(st.From); err == nil {
 		st.size, f.was = src.Size(), statProof(src)
@@ -67,13 +68,17 @@ func (d *placed) put(st MoveStep) error {
 	}
 	if !kept {
 		d.gone = append(d.gone, st)
-		return nil
+		return there()
 	}
 	if dst, err := os.Lstat(st.To); err != nil || !dst.Mode().IsRegular() || dst.Size() != st.size {
 		if f.made {
 			_ = os.Remove(st.To)
 		}
 		return fmt.Errorf("the copy %s is not complete", st.To)
+	}
+	if err := there(); err != nil {
+		d.both = append(d.both, f)
+		return err
 	}
 	if d.tight && f.ready() == nil {
 		_ = files.SyncDir(filepath.Dir(st.To))

@@ -436,35 +436,92 @@ func TestMovedFileGoesBackAfterAKill(t *testing.T) {
 }
 
 // A drive that goes away and is back before the last episode: the one that went
-// under it is not written down as there, and is placed again.
+// under it is noticed at once. It is not written down as there, a moved one is
+// back with its download, and it is placed again.
 func TestEpisodeUnderADriveThatCameBack(t *testing.T) {
-	ctx := context.Background()
-	w := showSetup(t, []int{1, 2, 3}, ep(1), ep(2), ep(3))
-	mark(t, w.s, folderAt(t, w.s, w.lib))
-	var mount func()
-	n := 0
-	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, to string) error {
-		switch n++; n {
-		case 2:
-			mount = unmount(t, w.lib)
-			if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
-				return err
+	for _, c := range []struct {
+		name         string
+		moves, early bool // early: the drive is back before the next episode
+	}{{"linked", false, false}, {"moved", true, false}, {"back at once", false, true}} {
+		t.Run(c.name, func(t *testing.T) {
+			ctx := context.Background()
+			w := showSetup(t, []int{1, 2, 3}, ep(1), ep(2), ep(3))
+			ops := Ops{}
+			var mount func()
+			n := 0
+			on := func(put func(from, to string) error) func(from, to string) error {
+				return func(from, to string) error {
+					if n++; n == 3 && !c.early {
+						mount()
+					}
+					if n != 2 {
+						return put(from, to)
+					}
+					mount = unmount(t, w.lib)
+					if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+						return err
+					}
+					err := put(from, to)
+					if c.early {
+						mount()
+					}
+					return err
+				}
 			}
-		case 3:
-			mount()
+			if ops.Link = on(os.Link); c.moves {
+				ops = Ops{Move: on(renameNoReplace)}
+				usenet(t, w.s)
+			}
+			mark(t, w.s, folderAt(t, w.s, w.lib))
+			importsAway(t, &Importer{Store: w.s, MayMove: mayMove, Ops: ops}, w.dlID, 1)
+			if n != 2 || !exists(filepath.Join(w.dl, packName, ep(2))) {
+				t.Fatalf("%d files placed, E2 with its download %v", n, exists(filepath.Join(w.dl, packName, ep(2))))
+			}
+			if !c.early {
+				mount()
+			}
+			imp, err := (&Importer{Store: w.s, MayMove: mayMove}).Import(ctx, w.dlID, false, domain.System)
+			if err != nil || imp.State != "done" {
+				t.Fatalf("%+v %v", imp, err)
+			}
+			for _, e := range []int{1, 2, 3} {
+				sl := w.slot(t, e)
+				if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
+					t.Fatalf("E%d is not in the Library", e)
+				}
+			}
+		})
+	}
+}
+
+// Another program may convert a file while the next ones are still copied: the
+// drive is there, so the import does not wait.
+func TestImportEndsWhenAnotherProgramRenamesAFile(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	first := ""
+	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, to string) error {
+		if first == "" {
+			first = to
+		} else if err := os.Rename(first, strings.TrimSuffix(first, filepath.Ext(first))+".mp4"); err != nil {
+			return err
 		}
 		return os.Link(from, to)
 	}}}
-	importsAway(t, im, w.dlID, 1)
-	imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+	imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
 	if err != nil || imp.State != "done" {
 		t.Fatalf("%+v %v", imp, err)
 	}
-	for _, e := range []int{1, 2, 3} {
-		sl := w.slot(t, e)
-		if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
-			t.Fatalf("E%d is not in the Library", e)
-		}
+}
+
+// usenet makes the download one from Usenet, whose files are moved.
+func usenet(t *testing.T, s *database.Store) {
+	t.Helper()
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloaders SET adapter = 'sabnzbd', protocol = 'usenet'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -486,12 +543,7 @@ func TestMovedFilesSurviveADriveThatGoesAway(t *testing.T) {
 	for _, tries := range []int{0, 2} {
 		ctx := context.Background()
 		w := showSetup(t, []int{1, 2}, ep(1), ep(2))
-		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE downloaders SET adapter = 'sabnzbd', protocol = 'usenet'")
-			return err
-		}); err != nil {
-			t.Fatal(err)
-		}
+		usenet(t, w.s)
 		mark(t, w.s, folderAt(t, w.s, w.lib))
 		var mount func()
 		n := 0

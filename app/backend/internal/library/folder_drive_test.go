@@ -269,6 +269,40 @@ func TestLooseFilesStayWithoutTheNewDrive(t *testing.T) {
 	}
 }
 
+// A disk without room for the title twice loses each old file as soon as its
+// copy is complete. A copy under a drive that went away takes none, also when
+// the drive is back before the next file.
+func TestFullDiskMoveKeepsTheOldFileWithoutTheNewDrive(t *testing.T) {
+	w := newShow(t)
+	var back func()
+	w.twoDisks(func(_, to string) error {
+		if len(w.copied) == 1 {
+			back = dropDrive(t, w.to.Path)
+			return os.MkdirAll(filepath.Dir(to), 0o755)
+		}
+		if len(w.copied) == 2 {
+			if err := os.Rename(w.to.Path, filepath.Join(t.TempDir(), "under")); err != nil {
+				return err
+			}
+			if err := os.Mkdir(w.to.Path, 0o755); err != nil {
+				return err
+			}
+			back()
+		}
+		return nil
+	})
+	w.room(little, little)
+	w.move(1)
+	for _, rel := range w.rels {
+		if !onDisk(w.from, rel) {
+			t.Errorf("%s left the old folder", rel)
+		}
+	}
+	if len(w.copied) != 1 {
+		t.Errorf("copied %v, want only the first", w.copied)
+	}
+}
+
 // The folder under a drive can be one HolyArrs cannot write to. Both checks say
 // the same about it, so it does not go back and forth.
 func TestReadOnlyFolderUnderADriveIsAnotherDrive(t *testing.T) {

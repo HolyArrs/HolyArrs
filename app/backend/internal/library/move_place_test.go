@@ -853,6 +853,12 @@ func TestMoveGoesIntoAnEmptyFolderAgain(t *testing.T) {
 	back()
 	w.write("UPDATE jobs SET state = 'failed', result = ?, updated_at = ?", string(gaveUp), database.FormatTime(time.Now().AddDate(0, 0, -8)))
 	w.worked(w.move(7))
+	back()
+	w.write("UPDATE jobs SET state = 'failed', result = ?, updated_at = ?", string(gaveUp), database.FormatTime(time.Now()))
+	if err := importer.ChooseDrive(context.Background(), w.s, w.to); err != nil {
+		t.Fatal(err)
+	}
+	w.worked(w.move(8)) // a person said this drive is right
 }
 
 // A title without files has no folder yet, and a move makes none.

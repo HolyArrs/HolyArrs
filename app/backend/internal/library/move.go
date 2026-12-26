@@ -198,7 +198,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 	// are back: then it waits minutes for them, not seconds.
 	before := readNotes(r.Job.Result)
 	if before == nil {
-		if err := s.afterCutOff(ctx, r, lf.Path); err != nil {
+		if err := s.afterCutOff(ctx, r, lf); err != nil {
 			return err
 		}
 	}
@@ -260,7 +260,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 			if !st.inside(p) {
 				return undo(jobError{code: "blocked", msg: "a link leads a File outside its Library folder"})
 			}
-			if err := d.put(st); err != nil {
+			if err := d.put(st, there); err != nil {
 				return undo(fmt.Errorf("moving %s: %w", st.From, err))
 			}
 			if st.held {

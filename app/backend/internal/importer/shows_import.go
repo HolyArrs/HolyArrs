@@ -387,7 +387,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				continue
 			}
 			if r := heldFrom(recorded, f.RelativePath); r != "" {
-				heldFirst[i] = r
+				heldFirst[i], imp.Result[i].HeldAside = r, r
 				continue
 			}
 			if _, err := os.Lstat(abs(f)); err != nil {
@@ -412,9 +412,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			return imp, err
 		}
 	}
-	proof := imp.Result
-	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
-	keepProof(imp.Result, proof)
+	if err := im.placeFiles(ctx, lf, imp, plan, resumable); err != nil {
+		return imp, err
+	}
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
 	im.lateSideFiles(ctx, d, imp.ID)
 	for i, to := range heldFirst {
