@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -129,10 +130,10 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		switch {
 		case strings.EqualFold(cstem, stem):
 		case len(cstem) > len(stem) && strings.EqualFold(cstem[:len(stem)+1], stem+"."):
-			tags = cstem[len(stem)+1:]
+			tags = withoutTitleWords(cstem[len(stem)+1:], "") // an episode's title can follow: "Show.S01E05.As.You.Were.en"
 		case short != stem && len(cstem) > len(short) && strings.EqualFold(cstem[:len(short)+1], short+"."):
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
-			tags = cstem[len(short)+1:]
+			tags = withoutTitleWords(cstem[len(short)+1:], "")
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
 			tags = withoutTitleWords(cstem, stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
@@ -187,7 +188,7 @@ func namesLanguage(words []string, i int, title []string) bool {
 	if i == 0 {
 		return !strings.Contains(words[0], "-") && !slices.Contains(title, words[0])
 	}
-	return strings.ContainsFunc(words[i-1], func(r rune) bool { return r < 'a' || r > 'z' })
+	return strings.ContainsFunc(words[i-1], func(r rune) bool { return !unicode.IsLetter(r) })
 }
 
 // sideWords is a file name in lower case, split into words.

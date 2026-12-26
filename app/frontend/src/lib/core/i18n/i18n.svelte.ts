@@ -163,7 +163,10 @@ export function appLocale(en?: string): string | undefined {
 	if (lang.value === 'th') return 'th-TH-u-ca-gregory';
 	const tag = bcp47(lang.value);
 	const known = (l: string) => Intl.DateTimeFormat.supportedLocalesOf(l).length > 0;
-	if (known(tag)) return tag;
+	// Firefox and Safari know these two only in part: countries and languages would show as codes ("KR").
+	if (lang.value === 'ceb' || lang.value === 'su') return DATES_NEAR[lang.value];
+	// Assamese dates come with digits of their own, the rest of the app writes 0 to 9.
+	if (known(tag)) return lang.value === 'as' ? 'as-u-nu-latn' : tag;
 	// Otherwise the browser uses the device's language. When it lacks that one too (a phone set to Irish), dates read "2026 M09 9": English then.
 	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
 }
