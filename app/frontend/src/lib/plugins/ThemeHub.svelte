@@ -646,7 +646,7 @@
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
 	.card .st { pointer-events: auto; z-index: 1; justify-self: end; display: inline-flex; }
 	.card .pname { grid-area: nm; white-space: normal; overflow-wrap: anywhere; line-height: 20px; height: 40px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-	.card .one { grid-area: ds; margin: 0; line-height: 18px; height: 36px; }
+	.card .one { grid-area: ds; margin: -2px 0 0; line-height: 18px; height: 38px; }
 	.card .cats { grid-area: ct; display: flex; align-items: center; gap: 6px; min-width: 0; } .card .by { grid-area: by; }
 	/* The large tile: the name on its own line, then the author and the badges in one row that wraps, so nothing overlaps. */
 	.card.big .bhead .pname, .card.big .bhead .by, .card.big .bhead .cat { grid-area: auto; }
