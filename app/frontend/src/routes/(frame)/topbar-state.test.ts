@@ -49,7 +49,8 @@ describe('topbar CSS selectors', () => {
 
 		expect(appShell).not.toMatch(/\.ui-shell[^}]*:has\(/);
 		expect(appShell).toMatch(/\[data-topbar='bar'\]/);
-		expect(appShell).toMatch(/\[data-topbar='away'\]/);
+		// The frame draws no blurred layer of its own: the bars are solid, and a hidden window-wide blur made every scroll slow.
+		expect(appShell).not.toMatch(/backdrop-filter/);
 		expect(appShell).toMatch(/\[data-topbar='page'\]/);
 	});
 });

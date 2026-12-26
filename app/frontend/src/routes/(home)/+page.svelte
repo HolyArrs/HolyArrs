@@ -413,7 +413,7 @@
 			{#if overview.showSystem && overview.showOverview && loaded && !(failed && !home)}
 				<SegmentedControl options={[{ value: 'home', label: t('home.home'), icon: 'home' }, { value: 'system', label: t('home.system'), icon: 'gauge' }]} bind:value={overview.board} label={t('home.showOnHome')} testid="home-switch" announce={(l) => t('home.showing', { name: l })} />
 			{/if}
-			<p class="note" class:pending={!settled} class:hold={overview.showSystem && overview.showOverview}>
+			<p class="note" class:pending={!settled && overview.shown === 'system'} class:hold={overview.showSystem && overview.showOverview}>
 				{#if failed && !home}{:else if overview.shown === 'system'}{#if disk.sysNote}<span class="dot {attentionView.worst}" aria-hidden="true"></span>{disk.sysNote}{/if}{/if}
 			</p>
 			<div class="acts">
@@ -706,7 +706,7 @@
 	.up-in { font: 600 12px / 1.3 var(--font-ui); color: var(--accent-text); font-variant-numeric: tabular-nums; }
 	.up-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
 	.up-name b { min-width: 0; font: 600 14px / 1.35 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.up-tag { flex: none; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: calc(6px * var(--radius-scale, 1)); font: 500 12px / 1.45 var(--font-ui); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+	.up-tag { display: inline-flex; align-items: center; flex: none; border: 1px solid var(--line-strong); color: var(--text-muted); font-variant-numeric: tabular-nums; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.up-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; font: var(--t-footnote); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.boxed { display: block; --gutter: 18px; padding: 18px var(--gutter) 4px; border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
 	/* The same card width and gap as Coming up: the row inside the box, less its padding. */

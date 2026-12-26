@@ -246,7 +246,7 @@
 	.top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 	.name { color: var(--text); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 	a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
-	.tag { padding: 3px 7px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 600 11px/1 var(--font-ui); }
+	.tag { display: inline-flex; align-items: center; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.tag.rep { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
 	.grow { flex: 1; min-width: 0; font: var(--t-callout); font-variant-numeric: tabular-nums; }
 	.path { overflow-wrap: anywhere; }

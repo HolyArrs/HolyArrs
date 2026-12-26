@@ -360,9 +360,6 @@
 		</div>
 		</div>
 		<div class="right">
-			{#if ctx.reports >= 0}
-				<a class="rp-btn" href={to('/requests/reports')} data-testid="reports-link" aria-label={ctx.reports ? t('requests.board.reportsOpen', { n: ctx.reports }) : t('requests.reports.title')}><Icon name="alert" size={16} /><span class="rp-v">{t('requests.reports.title')}</span>{#if ctx.reports}<span class="rp-n" aria-hidden="true">{ctx.reports > 99 ? '99+' : ctx.reports}</span>{/if}</a>
-			{/if}
 			{#if ctx.approverTab === 'pending' && toApprove.length > 1}
 				<button type="button" class="approve-all" in:fade={{ duration: ms(200) }} data-testid="approve-all" onclick={() => ctx.approveAll(toApprove, (a) => !status || statusOf(a) === status)}><Icon name="check" size={16} />{t('requests.board.approveAll')}<span class="aa-n">{aaN}</span></button>
 			{/if}
@@ -370,6 +367,9 @@
 				<button type="button" class="approve-all clear" in:fade={{ duration: ms(200) }} data-testid="clear-failed" onclick={() => ctx.clearAll('failed', () => failedClear.asks, failedClear.n, failedClear.narrowed)}><Icon name="trash" size={16} />{t('requests.board.clearFailed')}<span class="aa-n">{failedClear.n}</span></button>
 			{:else if ctx.approverTab === 'done' && doneClear.n > 0}
 				<button type="button" class="approve-all clear" in:fade={{ duration: ms(200) }} data-testid="clear-finished" onclick={() => ctx.clearAll('finished', () => doneClear.asks, doneClear.n, doneClear.narrowed)}><Icon name="trash" size={16} />{t('requests.board.clearFinished')}<span class="aa-n">{doneClear.n}</span></button>
+			{/if}
+			{#if ctx.reports >= 0}
+				<a class="rp-btn" href={to('/requests/reports')} data-testid="reports-link" aria-label={ctx.reports ? t('requests.board.reportsOpen', { n: ctx.reports }) : t('requests.reports.title')}><Icon name="alert" size={16} /><span class="rp-v">{t('requests.reports.title')}</span>{#if ctx.reports}<span class="rp-n" aria-hidden="true">{ctx.reports > 99 ? '99+' : ctx.reports}</span>{/if}</a>
 			{/if}
 			<RequestsFilter {ctx} {types} {subs} {hasSubs} {subsTotal} {filterCount} {status} {toneOf} {setStatus} {ms} bind:open={sfMenu} bind:btn={sfBtn} />
 		</div>
@@ -411,7 +411,7 @@
 					<button type="button" class="open" aria-label={t('requests.board.open', { name: a.name, who: personText(w.name) })} aria-haspopup="dialog" onclick={(e) => void show(a, e.currentTarget)}></button>
 					{#if askHref(a)}<a class="cl-go" href={to(askHref(a))} aria-label={t(a.kind === 'artist' ? 'requests.board.pageForArtist' : a.kind === 'show' ? 'requests.board.pageForShow' : 'requests.board.pageForMovie', { name: a.name })} title={t(a.kind === 'artist' ? 'requests.window.pageArtist' : a.kind === 'show' ? 'requests.window.pageShow' : 'requests.window.pageMovie')}><Icon name="arrowUpRight" size={16} /></a>{/if}
 					<div class="ban" class:noart={!wide && !photo && !a.poster}>
-						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" />{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
+						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
 					</div>
 					<div class="top">
 						<div class="ban-cap">{#if ctx.isNew(a.id)}<span class="new-mark" data-testid="ask-new">{t('requests.board.new')}</span>{/if}<h2 class="ban-t">{a.name}</h2><span class="ban-f">{#if qualityTag(a)}<span class="ap4k-tag" title={t('requests.board.qualityTitle', { quality: qualityTag(a) })}>{qualityTag(a)}</span>{/if}{[kindOf(a), a.year, wants(a)].filter(Boolean).join(' · ')}{#if folderWord(a)}<span class="ban-folder" data-testid="ask-folder">{` · ${folderWord(a)}`}</span>{/if}</span></div>
@@ -514,10 +514,10 @@
 	.rp-btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); color: var(--text); font: 500 13px/1 var(--font-ui); white-space: nowrap; text-decoration: none; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); transition: background 160ms var(--ease-out); }
 	.rp-btn:hover { background: var(--surface-2); }
 	.rp-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.rp-n { flex: none; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: calc(9px * var(--radius-scale, 1)); background: var(--accent-fill); color: var(--text-on-red); font: 600 11px/18px var(--font-ui); text-align: center; font-variant-numeric: tabular-nums; }
+	.rp-n { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; background: var(--accent-fill); color: var(--text-on-red); text-align: center; font-variant-numeric: tabular-nums; min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	/* Narrow phones: the three toolbar buttons drop their icons together so each word fits. */
 	@media (max-width: 379px) { .right .approve-all :global(svg), .right .rp-btn :global(svg), .right :global(.sf-btn .sf-funnel) { display: none; } }
-	.new-mark { align-self: flex-start; margin-bottom: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent-fill); color: var(--text-on-red); font: 600 11px/16px var(--font-ui); }
+	.new-mark { display: inline-flex; align-items: center; align-self: flex-start; margin-bottom: 4px; background: var(--accent-fill); color: var(--text-on-red); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.capped { margin: 0; color: var(--text-muted); font: var(--t-footnote); }
 	.more { height: 1px; }
 	.approve-all:active { transform: scale(0.96); }
@@ -551,7 +551,7 @@
 	.ban-cap { min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #fff; }
 	.ban-t { margin: 0; font: 800 22px/1.05 var(--font-display, var(--font-ui)); letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.ban-f { font: 600 12px/1.3 var(--font-ui); color: rgb(255 255 255 / 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.ap4k-tag { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid rgb(255 255 255 / 0.7); border-radius: calc(4px * var(--radius-scale, 1)); background: rgb(0 0 0 / 0.35); color: #fff; font: 800 10.5px/1.5 var(--font-ui); letter-spacing: 0.04em; vertical-align: 1px; }
+	.ap4k-tag { display: inline-flex; align-items: center; margin-right: 6px; border: 1px solid rgb(255 255 255 / 0.7); background: rgb(0 0 0 / 0.35); color: #fff; vertical-align: 1px; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	/* Clicks pass through the sheet to the card's open layer; only its buttons take their own. */
 	.sheet-b, .top { pointer-events: none; }
 	.sheet-b button { pointer-events: auto; }
@@ -569,7 +569,8 @@
 	.b:active { transform: scale(0.96); }
 	.b.no { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); }
 	.b.no:hover { background: color-mix(in srgb, var(--text) 13%, transparent); }
-	.b.yes { background: var(--text); color: var(--bg); }
+	.b.yes { background: var(--ok-fill); color: #fff; }
+	.b.yes:hover { background: var(--ok-fill-hover); }
 	.said { grid-column: 1 / -1; display: flex; }
 	.state { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; color: var(--text-muted); font: var(--t-footnote); }
 	.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }

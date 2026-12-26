@@ -51,6 +51,27 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+// A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
+test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
+	await page.goto('/downloads');
+	await expect(iron()).toBeVisible();
+	const tab = page.locator('[data-testid="rail-item"][data-key="progress"]');
+	const row = page.getByTestId('dl-tabrow');
+	const places = () => page.locator('[data-testid="dl-strip"] input, [data-testid="dl-strip"] button, [data-testid="rail-item"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+	const before = await places();
+	await tab.click();
+	await expect(tab).toHaveAttribute('aria-selected', 'true');
+	await expect.poll(places).toEqual(before);
+	await tab.focus();
+	await row.evaluate((el) => ((el as HTMLElement).dataset.same = 'yes'));
+	await fetch(`${qbit}/set?progress=0.72&eta=110`);
+	await expect(col(iron(), 'progress')).toContainText('72%', { timeout: 15_000 });
+	await expect(tab).toBeFocused();
+	await expect(row).toHaveAttribute('data-same', 'yes');
+	await fetch(`${qbit}/set?progress=0.7&eta=120`);
+	await expect(col(iron(), 'progress')).toContainText('70%', { timeout: 15_000 });
+});
+
 // Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
 test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
 	await page.goto('/downloads');

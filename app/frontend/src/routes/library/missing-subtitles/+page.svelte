@@ -241,6 +241,8 @@
 </LibraryToolPage>
 
 <style>
+	/* A set width: the language names arrive after the page and would otherwise widen the box and wrap the row. */
+	select { width: 16ch; }
 	.progress { display: grid; gap: 8px; }
 	.table-wrap { overflow-x: auto; }
 	.status { color: var(--text-muted); font: var(--t-footnote); }

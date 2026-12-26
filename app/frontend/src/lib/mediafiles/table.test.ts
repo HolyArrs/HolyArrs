@@ -420,6 +420,12 @@ describe('fitColumns (#483)', () => {
 	it('always shows the first column, even with no room', () => {
 		expect(fitColumns(cols.slice(0, 3), 0, w).shown).toHaveLength(1);
 		expect(fitColumns([], 500, w)).toEqual({ shown: [], cut: [] });
+		// The column the list is sorted by is never the one cut.
+		const five = cols.slice(0, 5);
+		const kept = fitColumns(five, 340, w, 12, five[4].id);
+		expect(kept.shown.at(-1)?.id).toBe(five[4].id);
+		expect(kept.shown.length + kept.cut.length).toBe(5);
+		expect(fitColumns(five, 120, w, 12, five[4].id).shown.map((c) => c.id)).toEqual([five[4].id]);
 	});
 	it('status is an ordinary column: it can be hidden or placed anywhere', () => {
 		const noStatus = columnsFor('show').filter((c) => c.id !== 'status');

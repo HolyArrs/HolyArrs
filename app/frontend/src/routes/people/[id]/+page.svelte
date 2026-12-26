@@ -586,7 +586,7 @@
 	h1 { margin: 0; font: var(--t-large-title); font-family: var(--font-display); font-size: clamp(32px, 5vw, 60px); letter-spacing: var(--t-large-title-track); text-wrap: balance; }
 	.facts { margin: 0; color: var(--on-art-muted); font: var(--t-subhead); }
 	.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
-	.chips li { padding: 5px 12px; border-radius: var(--r-pill); background: rgb(255 255 255 / .14); backdrop-filter: blur(12px); font: var(--t-footnote); font-weight: 600; font-variant-numeric: tabular-nums; }
+	.chips li { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); backdrop-filter: blur(12px); font-variant-numeric: tabular-nums; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.bio { margin: 0; max-width: 72ch; font: var(--t-callout); line-height: 1.55; color: var(--on-art); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 	.bio.open { display: block; }
 	.chips li.award { color: #f5c518; }
@@ -741,7 +741,7 @@
 	.ab-aw { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 	.ab-aw b { color: var(--text); font: 600 15px/1.3 var(--font-ui); }
 	.ab-aw small { color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.ab-tag { padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: 700 12px/1 var(--font-ui); }
+	.ab-tag { display: inline-flex; align-items: center; background: var(--surface-2); color: var(--text-muted); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.won .ab-tag { background: #f5c518; color: #111; }
 	.ab-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0; border-block: 1px solid var(--line, var(--border)); }
 	.ab-figs p { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 22px 8px; text-align: center; }

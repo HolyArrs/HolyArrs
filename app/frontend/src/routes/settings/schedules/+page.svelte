@@ -316,7 +316,7 @@
 	.groups { display: grid; gap: 22px; }
 	.groups + .sched-group { margin-top: 22px; }
 	/* The same section label as every Settings sheet header. */
-	.group-head { padding: 0 6px 6px; font: 600 13px/1.2 var(--font-ui); letter-spacing: 0.02em; color: var(--text-muted); }
+	.group-head { padding: 0 0 6px; font: 600 18px/1.3 var(--font-ui); color: var(--text); }
 	.group-about { margin: -2px 6px 8px; color: var(--text-muted); font: var(--t-footnote); font-weight: 400; }
 	.group-about :global(a) { color: var(--accent-text); font-weight: 600; }
 	.s-card { margin: 0; padding: 0; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }

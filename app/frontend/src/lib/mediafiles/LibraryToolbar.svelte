@@ -88,7 +88,7 @@
 		{#if sidebarCollapsed}<span class="cap">{@render sidebarButton()}</span>{/if}
 		{@render find()}
 	{/if}
-	<span class="t-view cap">{#if phone}<Menu label={t('mediafiles.view.label')} variant="icon" icon={viewOptions.find((o) => o.value === view)?.icon ?? 'menu'} items={viewItems} width={190} align="start" />{:else}<LibraryViewSwitch value={view} options={viewOptions} onchange={(v) => setView(v)} sizeItems={(view === 'table' || view === 'posters') ? sizeItems : null} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} compact={listWidth < 1100} />{/if}</span>
+	<span class="t-view cap">{#if phone}<Menu label={t('mediafiles.view.label')} variant="icon" icon={viewOptions.find((o) => o.value === view)?.icon ?? 'menu'} items={viewItems} width={190} align="start" />{:else}<LibraryViewSwitch value={view} options={viewOptions} onchange={(v) => setView(v)} sizeItems={(view === 'table' || view === 'posters') ? sizeItems : null} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} />{/if}</span>
 	<span class="filter-btn cap" class:on={filtersOn > 0}>
 		{#if phone}
 			<IconButton icon="sliders" variant="tinted" label={filtersOn ? t('mediafiles.toolbar.sortFilterN', { n: filtersOn }) : t('mediafiles.toolbar.sortFilter')} aria-haspopup="dialog" onclick={() => (sortOpen = true)} data-testid="library-sort-filter" />{#if filtersOn}<b class="fn" aria-hidden="true">{filtersOn}</b>{/if}
@@ -103,7 +103,7 @@
 	{/if}
 	<span class="tool-gap"></span>
 	<span class="t-tools cap">
-	{#if view !== 'posters' && kind !== 'all'}<span class="t-cols"><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
+	{#if kind !== 'all'}<span class="t-cols" class:off={view === 'posters'} inert={view === 'posters'}><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
 	{#if canManage && shownCount}<span class="t-sel">{#if phone}<IconButton icon="check" variant={selecting ? 'filled' : 'tinted'} label={selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')} onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select" />{:else}<Button variant={selecting ? 'primary' : 'secondary'} size="md" icon="check" onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select">{selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')}</Button>{/if}</span>{/if}
 	{#if phone}
 		{#if phoneMore.length}<span class="t-add"><Menu label={t('discover.titlePage.moreActions')} variant="icon" icon="more" items={phoneMore} width={220} align="end" /></span>{/if}
@@ -155,6 +155,8 @@
 	.toolbar.topbar .t-view :global(.vs .seg) { border-radius: var(--r-btn); }
 	.toolbar.topbar .filter-btn.on :global(.trigger.button) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); color: var(--text); }
 	.t-tools, .t-sel, .t-add, .t-cols, .t-del, .t-fix { display: contents; }
+	/* Posters have no columns: the button dims in place, so the row keeps its layout in every view. */
+	.t-cols.off > :global(*) { opacity: .35; }
 	.toolbar.topbar .t-tools { display: flex; margin-left: auto; }
 	/* A narrower page keeps the one row: first Columns and Select fold to their icons, then Tools and Add too. A folded name is only hidden from the eye, so the button keeps its name for screen readers. */
 	.toolbar.topbar { container-type: inline-size; }
@@ -206,7 +208,7 @@
 		.t-add { order: 7; }
 		.t-fix { order: 8; }
 		.tool-gap { display: none; }
-		.toolbar :global(.ui-ibtn), .toolbar :global(.trigger.icon), .toolbar :global(.trigger.button) { flex: none; width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; border-radius: var(--r-btn); background: var(--surface-2); }
+		.toolbar :global(.ui-ibtn), .toolbar :global(.trigger.icon), .toolbar :global(.trigger.button) { flex: none; width: var(--tap); height: var(--tap); min-height: var(--tap); padding: 0; justify-content: center; border-radius: var(--r-btn); background: var(--surface-2); }
 		.fn { margin: 0 6px 0 5px; }
 		.toolbar :global(.ui-ibtn.filled) { background: var(--accent-fill); }
 		.toolbar :global(.trigger.button > span), .toolbar :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

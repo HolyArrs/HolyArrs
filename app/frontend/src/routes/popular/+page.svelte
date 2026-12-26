@@ -327,7 +327,7 @@
 				{#snippet action()}{@render hoverAction(h, cardAction(h, { manage, ask: mayAsk }), null)}{/snippet}
 				{#snippet badge()}
 					{@const why = heroWhy(h)}
-					{#if why.length}<ul class="why" aria-label={t('discover.popular.whyItIsFeatured')}>{#each why as w (w.text)}<li class="why-{w.kind}">{w.text}</li>{/each}</ul>{/if}
+					<div class="why-line">{#if why.length}<ul class="why" aria-label={t('discover.popular.whyItIsFeatured')}>{#each why as w (w.text)}<li class="why-{w.kind}">{w.text}</li>{/each}</ul>{/if}</div>
 				{/snippet}
 			</ExploreHero>
 		{:else if heroWait}
@@ -398,25 +398,21 @@
 	.types-mark { height: 0; margin-top: -12px; }
 	/* The tab set is not final until the parts answer is in: the pills wait, hidden, so they never change size on load. */
 	.types.wait { visibility: hidden; }
-	@media (max-width: 767px) { .types.stuck :global(.ui-seg), .types.stuck.stuck .genre-pick :global(.trigger) { transform: none; } }
 	@media (prefers-reduced-motion: reduce) { .types :global(.ui-seg), .types :global(.ui-seg .thumb), .genre-pick :global(.trigger) { transition: none; } }
 	@media (max-width: 767px) { .types { max-width: 100%; } .types :global(.ui-seg) { flex: 1 1 auto; width: auto; min-width: 0; } .genre-pick { flex: none; min-width: 0; } .genre-pick :global(.trigger) { max-width: 36vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 	@media (max-width: 479px) { .types :global(.ui-seg button) { padding: 0 6px; font-size: 13px; min-width: max-content; white-space: nowrap; } .genre-pick { flex: 0 1 auto; margin-left: 6px; } .genre-pick :global(.trigger) { padding: 0 12px; font-size: 13px; } }
 	.genre-pick { pointer-events: auto; margin-left: 8px; display: flex; align-items: center; }
 	.genre-pick :global(.trigger) { min-height: 36px; border-radius: var(--r-btn); padding: 0 14px; font: 600 14px/1 var(--font-ui); background: var(--surface-2); color: var(--text); }
-	.genre-pick :global(.trigger) { transition: transform var(--bar-glide); transform-origin: top center; }
 	@media (pointer: coarse) { .genre-pick :global(.trigger) { min-height: 44px; } }
-	.types.stuck .genre-pick :global(.trigger) { transform: scale(0.9); }
 	.types.stuck .genre-pick :global(.trigger) { background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	:global(html[data-look='minimal']) .types.stuck :global(.ui-seg), :global(html[data-look='minimal']) .types.stuck .genre-pick :global(.trigger) { background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	.genre-pick :global(.panel) { max-height: min(calc(100dvh - var(--topbar, 64px) - 96px), 560px); padding: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 28%, transparent) transparent; }
 	.genre-pick :global(.panel::-webkit-scrollbar) { width: 8px; }
 	.genre-pick :global(.panel::-webkit-scrollbar-thumb) { border-radius: calc(8px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 28%, transparent); }
 	.types { position: sticky; top: calc(var(--topbar) + 10px); z-index: 20; display: flex; justify-content: center; margin-top: -12px; pointer-events: none; }
-	.types :global(.ui-seg) { pointer-events: auto; transition: transform var(--bar-glide), box-shadow var(--bar-glide), background-color var(--bar-glide); transform-origin: top center; }
-	.types.stuck :global(.ui-seg) { transform: scale(0.9); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	.types :global(.ui-seg) { pointer-events: auto; transition: box-shadow var(--bar-glide), background-color var(--bar-glide); }
+	.types.stuck :global(.ui-seg) { background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	/* Phones keep the part tabs full size when stuck, so they stay a comfortable tap (scaled they were 29px). */
-	@media (max-width: 767px) { .types.stuck :global(.ui-seg) { transform: none; } }
 	/* Scaled to 0.9 while stuck: the segments' hit area grows to stay 44px on touch phones. */
 	.types.stuck { --seg-hit: 49px; }
 	@media (prefers-reduced-motion: reduce) { .types :global(.ui-seg), .types :global(.ui-seg .thumb) { transition: none; } }
@@ -447,17 +443,20 @@
 	/* The rail's cards are as wide as a Top 10 card. */
 	.np { --rail-item: calc(var(--explore-item) / 0.68); }
 	/* Hero badges (as on Explore): small glass pills, the chart one in the brand red. */
+	/* The reasons arrive after the hero: their line is there from the start, so the title and buttons never move. */
+	.why-line { min-height: calc(var(--pill-h) + 8px); }
+	@media (max-width: 767px) { .why-line { flex-basis: 100%; } }
 	.why { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
-	.why li { font: 600 12px/1 var(--font-ui); letter-spacing: .02em; padding: 6px 10px; border-radius: var(--r-pill); color: #fff; background: rgb(255 255 255 / 14%); border: 1px solid rgb(255 255 255 / 22%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+	.why li { display: inline-flex; align-items: center; color: #fff; background: rgb(255 255 255 / 14%); border: 1px solid rgb(255 255 255 / 22%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.why li.why-top10 { background: color-mix(in srgb, var(--accent) 80%, transparent); border-color: transparent; }
 	@media (max-width: 767px) { .np { --explore-item: 54vw; --title-item: calc((100cqi - var(--shelf-gap)) / 1.6 / .78); gap: 26px; } }
 	/* J1: Filters is the last segment of the same pill, after a thin divider. */
-	.pillbox { pointer-events: auto; display: flex; align-items: stretch; flex: 0 1 auto; min-width: 0; max-width: 100%; background: var(--surface-2); border-radius: var(--r-btn); transition: transform var(--bar-glide), box-shadow var(--bar-glide), background-color var(--bar-glide); transform-origin: top center; }
+	.pillbox { pointer-events: auto; display: flex; align-items: stretch; flex: 0 1 auto; min-width: 0; max-width: 100%; background: var(--surface-2); border-radius: var(--r-btn); transition: box-shadow var(--bar-glide), background-color var(--bar-glide); }
 	.pillbox :global(.ui-seg) { flex: 1 1 auto; min-width: 0; overflow: auto hidden; scrollbar-width: none; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transform: none !important; }
 	.pillbox :global(.ui-seg::-webkit-scrollbar) { display: none; }
-	.types.stuck .pillbox { transform: scale(0.9); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	.types.stuck .pillbox { background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	:global(html[data-look='minimal']) .types.stuck .pillbox { background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
-	@media (max-width: 767px) { .pillbox { flex: 1 1 auto; } .types.stuck .pillbox { transform: none; } }
+	@media (max-width: 767px) { .pillbox { flex: 1 1 auto; } }
 	@media (prefers-reduced-motion: reduce) { .pillbox { transition: none; } }
 	.filter-seg { position: relative; display: flex; align-items: center; flex: none; padding-block: 3px; padding-inline: 6px 3px; margin-inline-start: 2px; }
 	.filter-seg::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 18px; transform: translateY(-50%); background: color-mix(in srgb, var(--text) 18%, transparent); }

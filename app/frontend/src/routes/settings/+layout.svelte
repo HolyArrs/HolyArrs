@@ -15,7 +15,7 @@
 	import { backdrop } from '#lib/accounts/index.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import { partsNow, offPartName, partOff } from '#lib/mediafiles/index.ts';
-	import { settingsNow, refreshSettingsStatus, pageState, stateWords } from '#lib/alerts/index.ts';
+	import { settingsNow, refreshSettingsStatus, isBroken, pageState, stateWords } from '#lib/alerts/index.ts';
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -175,7 +175,7 @@
 {#snippet pill()}
 	<!-- Sources switched off in Parts: the page says Off, not Not set up. -->
 	{#if currentSection?.href === '/settings/sources' && partOff('sources')}<span class="page-status" data-testid="page-status"><StatusPill kind="missing" label={t('settings.sources.offState')} /></span>
-	{:else if status && stateWords(status)}<span class="page-status" data-testid="page-status"><StatusPill kind={status.state === 'ok' ? 'in_library' : status.state === 'attention' ? 'failed' : 'missing'} label={stateWords(status)} /></span>{/if}
+	{:else if status && stateWords(status)}<span class="page-status" data-testid="page-status"><StatusPill kind={status.state === 'ok' ? 'in_library' : currentSection && isBroken(settingsNow.answer, [currentSection.href]) ? 'failed' : 'missing'} label={stateWords(status)} /></span>{/if}
 {/snippet}
 
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
@@ -202,7 +202,7 @@
 					{#each currentGroup.items as section (section.href)}
 						<a class="cap" href={to(section.href)} aria-current={currentSection?.href === section.href ? 'page' : undefined}>
 							{section.label}
-							{#if flagged(section.href)}<span class="flag" title={t('settings.layout.needsAttention')}><span class="sr-only">, {t('settings.layout.needsAttentionLower')}</span></span>{/if}
+							{#if flagged(section.href)}<span class="flag" class:bad={isBroken(settingsNow.answer, [section.href])} title={t('settings.layout.needsAttention')}><span class="sr-only">, {t('settings.layout.needsAttentionLower')}</span></span>{/if}
 						</a>
 					{/each}
 				</nav>
@@ -256,7 +256,8 @@
 	.settings-workspace { min-width: 0; max-width: 980px; }
 	.settings-shell.home .settings-workspace { max-width: none; }
 	.settings-content { width: 100%; min-width: 0; container: settings / inline-size; }
-	.flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
+	.flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); }
+	.flag.bad { background: var(--fail); }
 	.group-top { display: flex; align-items: center; gap: 12px; min-height: 36px; }
 	.page-status { margin-left: auto; }
 	.name-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
@@ -267,23 +268,12 @@
 	.back-home:focus-visible, .cap:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.group-name { margin: 2px 0 12px; font: 700 30px/1.12 var(--font-display, var(--font-ui)); letter-spacing: -0.022em; }
 
-	/* The group's pages, one capsule each; the current one is filled. */
-	.caps { display: flex; gap: 8px; overflow-x: auto; margin: 0 -4px 22px; padding: 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+	/* The group's pages as one row of tabs (phones; wider screens list them in the sidebar). */
 	.caps::-webkit-scrollbar { display: none; }
-	.cap {
-		position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: calc(10px * var(--radius-scale, 1));
-		background: color-mix(in srgb, var(--surface-2) 72%, transparent); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted);
-		font: 500 14px/1 var(--font-ui); white-space: nowrap; text-decoration: none;
-		transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-	}
-	.cap:hover { color: var(--text); background: color-mix(in srgb, var(--surface-3) 80%, transparent); }
-	.cap[aria-current='page'] { background: var(--text); color: var(--bg); box-shadow: none; }
-	@media (pointer: coarse) { .cap { min-height: 44px; } }
+	.cap { position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 
 	@media (max-width: 767px) {
 		.group-name { margin-bottom: 10px; }
-		/* Phones: the sections wrap onto a second line; nothing sits past the screen edge. */
-		.caps { margin-bottom: 16px; flex-wrap: wrap; overflow-x: visible; }
 		.back-home { margin-left: -10px; }
 	}
 
@@ -299,7 +289,6 @@
 	/* An empty state inside a section keeps the standard empty-state size. */
 	.settings-content :global(:is(.card, .ui-settings) .ui-empty:not(.compact)) { padding: 48px 24px !important; }
 	.settings-content :global(:is(.card, .ui-settings) .ui-empty h2) { font: var(--t-title3); letter-spacing: var(--t-title3-track); }
-	.settings-content > :global(:is(.ui-settings, .sc-form, .card, div[data-testid], ul.card) + :is(.ui-settings, .sc-form, .card, div[data-testid], ul, p, section)) { margin-top: 0; }
 	/* One gap between every card on every page: the 22px grid gap, also inside grouped forms. */
 	.settings-content :global(.sc-form > .ui-settings + .ui-settings) { margin-top: 0; }
 	.settings-content :global(.sc-form) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
@@ -330,23 +319,18 @@
 	.settings-shell:not(.home) { max-width: 1120px; margin-inline: auto; }
 	.settings-shell:not(.home) .settings-workspace { max-width: none; }
 	.group-name { margin: 2px 0 14px; font: var(--t-large-title); letter-spacing: var(--t-large-title-track, -0.022em); }
-	/* Section tabs: the Status tab track (one pill, the open tab lifted in white). A row too long for the screen (a phone, or long words in de, hu, fi, ar) wraps onto more lines instead of hiding its last tabs past the edge; the corners stay round on one line and soften on two. */
-	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 2px; border-radius: calc(18px * var(--radius-scale, 1)); background: var(--surface-2); overflow-x: visible; }
+	/* Section tabs: one track, the open tab lifted; a row too long for the phone scrolls sideways. */
+	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 3px; border-radius: var(--r-btn); background: var(--surface-2); overflow-x: visible; }
 	/* A single label wider than the screen (long words in bg, ca, nl) breaks onto a second line inside its tab. */
-	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
+	.cap { min-height: 30px; height: auto; max-width: 100%; border-radius: max(0px, calc(var(--r-btn) - 3px)); padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
 	.cap:hover { background: none; color: var(--text); }
 	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
-	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
-	/* Desktop: one row. Tabs give up side padding and a little type size so every tab fits on the line; narrower screens wrap as before. */
+	@media (pointer: coarse) { .cap { min-height: 38px; } .cap::after { content: ''; position: absolute; inset: -3px 0; } }
 	/* From 768px the sidebar lists the same pages, so the pill tabs only show on phones. */
 	@media (min-width: 768px) { .caps, .group-top { display: none; } }
-	@media (min-width: 1000px) {
-		.caps { flex-wrap: nowrap; }
-		.cap { flex: 0 1 auto; padding-inline: clamp(7px, 0.9vw, 16px); font-size: clamp(12.5px, 1.2vw, 14px); white-space: nowrap; }
-	}
 	@media (max-width: 767px) {
 		.group-name { font-size: 30px; }
-		.caps { margin-bottom: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+		.caps { margin-bottom: 16px; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
 		.cap { padding: 6px 14px; }
 	}
 	/* The open section's own title: a quiet bar with its buttons on the right (the tab already names it). */
@@ -356,13 +340,14 @@
 	.settings-content.solo :global(.ui-head h1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	.settings-content.solo :global(.ui-head .row) { min-height: 0; }
 	.settings-content :global(.ui-head .row) { align-items: center; min-height: 40px; }
-	/* Every section is the Library folders pattern: a small grey heading, then one glass sheet of rows. */
+	/* Every section is the Library folders pattern: a heading, then one sheet of rows. */
 	.settings-content { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
+	/* The gap is the only space between cards: a card's own outer margin would add to it and make the rhythm uneven. */
+	.settings-content > :global(*:not(.ui-head, .sr-only, .sx-home, .sites-link-row, .every, dialog)) { margin-block: 0 !important; }
 	.settings-content :global(section.ui-settings) { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 	.settings-content :global(section.ui-settings > header) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding: 0 6px 8px; border: 0; }
 	.settings-content :global(section.ui-settings > header > div) { display: contents; }
-	.settings-content :global(section.ui-settings > header h2) { color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); letter-spacing: 0.02em; }
-	.settings-content :global(section.ui-settings > header p) { flex-basis: 100%; margin: 0; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
+	.settings-content :global(section.ui-settings > header p) { flex-basis: 100%; margin: 0; color: var(--text-muted); font: 400 13px/1.4 var(--font-ui); }
 	/* Particle themes: a section's name and note sit on a soft band of the page colour, so the drawing never runs through the words. */
 	:global(:root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce'])) .settings-content :global(section.ui-settings > header) { padding-top: 6px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--bg) 88%, transparent); }
 	/* The sheet. */
@@ -417,14 +402,14 @@
 	.settings-content :global(section.ui-settings > .body details:not(.advanced) > summary::-webkit-details-marker) { display: none; }
 	.settings-content :global(section.ui-settings > .body details:not(.advanced) > summary::before) { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin: 0 4px 0 2px; transition: transform var(--dur-fast) var(--ease-out); }
 	.settings-content :global(section.ui-settings > .body details[open]:not(.advanced) > summary::before) { transform: rotate(45deg); }
-	/* Hand-built boxes: their own title reads like every section heading (small, grey), with the rows under a hairline. */
+	/* Hand-built boxes: their own title reads like every section heading, with the rows under a hairline. */
 	.settings-content :global(:is(section.card, div.card) > :is(h2, .h2):first-child),
-	.settings-content :global(:is(section.card, div.card) > .card-head:first-child :is(h2, .h2)) { color: var(--text-muted); font: 600 13px/1.2 var(--font-ui) !important; letter-spacing: 0.02em; }
+	.settings-content :global(:is(section.card, div.card) > .card-head:first-child :is(h2, .h2)) { color: var(--text); font: 600 18px/1.3 var(--font-ui) !important; }
 	.settings-content :global(:is(section.card, div.card) > :is(h2, .h2, .card-head):first-child) { padding: 14px 0 12px; margin: 0; box-shadow: inset 0 -1px 0 var(--line); }
 	/* Status words in Settings: a dot and a word, no pill (as on Library folders). */
 	.settings-content :global(.chip) { background: none !important; box-shadow: none !important; padding-inline: 0 !important; font: 500 12px/1 var(--font-ui); color: var(--text-muted); }
-	/* One field style everywhere in Settings: soft fill, thin edge, 12px corners, 40px tall. */
-	.settings-content :global(:is(input.input:not([type='checkbox'], [type='radio']), select.input, textarea.input)) { min-height: 40px; border-radius: var(--r-card); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 5%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); font: 400 14.5px/1.3 var(--font-ui); color: var(--text); }
+	/* One field style everywhere in Settings: soft fill, thin edge, the row fields' height and corners (settings-content.css). */
+	.settings-content :global(:is(input.input:not([type='checkbox'], [type='radio']), select.input, textarea.input)) { min-height: var(--c-h, 36px); border-radius: calc(8px * var(--radius-scale, 1)); border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); background: color-mix(in srgb, var(--text) 5%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); font: 400 14.5px/1.3 var(--font-ui); color: var(--text); }
 	.settings-content :global(:is(input.input, select.input, textarea.input):focus-visible) { outline: none; border-color: color-mix(in srgb, color-mix(in srgb, var(--text, #fff) 35%, transparent) 55%, transparent); box-shadow: var(--focus-ring); }
 	.settings-content :global(textarea.input) { padding-top: 10px; }
 	/* One width for every short number box in Settings. */
@@ -436,8 +421,8 @@
 	.settings-content :global(:is(.field, .srow):has(textarea) > :is(label, .txt)) { padding-top: 10px; }
 	/* Row words, the same sizes as the Library folders rows. */
 	.settings-content :global(section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint)) { font: 400 13px/1.4 var(--font-ui) !important; color: var(--text-muted); }
-	/* Helper lines written as small muted text are hints too: one 12px size. */
-	.settings-content :global(section.ui-settings .small.muted:not(.lead)) { font-size: 12px; line-height: 1.35; }
+	/* Helper lines written as small muted text are hints too: the same 13px. */
+	.settings-content :global(section.ui-settings .small.muted:not(.lead)) { font-size: 13px; line-height: 1.4; }
 	/* Every field with a control gets the same half-row control column, so controls in one card start on one edge and long values (patterns, addresses, paths) are never cut off. */
 	@container settings (min-width: 600px) {
 		.settings-content :global(.field:not(.ask > *, .row-fields > *)) { grid-template-columns: minmax(0, 1fr) minmax(0, 50%) !important; }

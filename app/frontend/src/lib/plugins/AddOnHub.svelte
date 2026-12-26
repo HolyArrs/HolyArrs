@@ -93,7 +93,7 @@
 	let showOnly = $state<'all' | 'installed'>('all');
 	let chip = $state('all');
 	let picked = $state<Record<string, string>>({});
-	let vw = $state(1200);
+	let vw = $state(typeof window === 'undefined' ? 1200 : window.innerWidth);
 	let width = $state(1200);
 	const phone = $derived(width < 640);
 	let refreshing = $state(false);

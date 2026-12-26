@@ -74,10 +74,11 @@
 	const rowW = (c: Column) => colPx(c);
 	// All mixes kinds, so its rows show the status, and the score only while sorted by it.
 	const rowPool = $derived(kind === 'all' ? [columnsFor('movie')[0], ...factCols.filter((c) => c.id === 'score' && sort.key === 'score')] : chosenCols);
+	const sortedCol = $derived(rowPool.find((c) => columnSort[c.id] === sort.key)?.id);
 	const rowFit = $derived.by(() => {
-		const room = listWidth - 10 - 52 - 120 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
-		const fit = fitColumns(rowPool, room, rowW);
-		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW) : fit;
+		const room = listWidth - 10 - 52 - 190 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
+		const fit = fitColumns(rowPool, room, rowW, 12, sortedCol);
+		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW, 12, sortedCol) : fit;
 	});
 	const rowCols = $derived(rowFit.shown);
 	const rowCut = $derived(rowFit.cut.length);
@@ -111,7 +112,7 @@
 	};
 
 	// Posters are laid out in whole rows, so they are drawn a row at a time near the screen, like the other views' rows.
-	let vw = $state(1280);
+	let vw = $state(typeof window === 'undefined' ? 1280 : window.innerWidth);
 	const narrow = $derived(vw < 640);
 	const gapX = $derived(narrow ? 12 : 18);
 	const gapY = $derived(narrow ? 18 : 26);
@@ -607,8 +608,8 @@
 	.with-rail { min-width: 0; }
 	.with-rail.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 12px; align-items: start; }
 	/* Rows: a ledger. 54 px a title, a small poster, the name and year, the kept bell, the status with its colour dot, three facts, the actions. */
-	.lh, .lr { display: grid; grid-template-columns: 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
-	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
+	.lh, .lr { display: grid; grid-template-columns: 52px minmax(190px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
+	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(190px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
 	.lk { display: flex; }
 	.lsel { display: grid; place-items: center; padding-inline-start: 10px; }
 	.lr { position: relative; }

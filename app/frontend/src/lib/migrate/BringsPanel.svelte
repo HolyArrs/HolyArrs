@@ -31,7 +31,7 @@
 	b { font-weight: 700; font-variant-numeric: tabular-nums; }
 	.zero { color: var(--ink-ph, rgb(var(--ink-rgb, 255 255 255) / 0.45)); }
 	.dot { opacity: 0.4; }
-	.chip { display: inline-flex; align-items: center; max-width: 100%; padding: 1px 8px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; color: var(--ok-text); background: color-mix(in srgb, var(--ok-text) 16%, transparent); }
+	.chip { display: inline-flex; align-items: center; max-width: 100%; overflow-wrap: anywhere; color: var(--ok-text); background: color-mix(in srgb, var(--ok-text) 16%, transparent); min-height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.chip.warn { color: var(--wait-text); background: color-mix(in srgb, var(--wait-text) 16%, transparent); }
 	.spin { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--ink-rgb, 255 255 255) / 0.2); border-top-color: var(--ok-text); animation: bp-spin 0.8s linear infinite; }
 	@keyframes bp-spin { to { transform: rotate(360deg); } }

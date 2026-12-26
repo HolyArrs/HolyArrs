@@ -11,7 +11,7 @@
 	import { homeArt } from './(home)/art.svelte.ts';
 	import { cancelOpen, push, settingsNav, zoomBack, zoomOpen, clearFlight } from './(home)/zoom.ts';
 	import { partsNow, offPartName } from '#lib/mediafiles/index.ts';
-	import { settingsNow, groupState, stateWords, type GroupState } from '#lib/alerts/index.ts';
+	import { settingsNow, groupState, isBroken, stateWords, type GroupState } from '#lib/alerts/index.ts';
 	import { page } from '$app/state';
 	import { goto, preloadData } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
@@ -43,7 +43,7 @@
 	});
 	const answer = $derived(settingsNow.answer);
 
-	const tone = (s: GroupState) => (s === 'attention' ? 'fail' : s === 'unset' ? 'wait' : s === 'ok' ? 'ok' : '');
+	const tone = (s: GroupState, hrefs: string[]) => (isBroken(answer, hrefs) ? 'fail' : s === 'attention' || s === 'unset' ? 'wait' : s === 'ok' ? 'ok' : '');
 	// Cards that moved to their own Profile page, and Logs on Status.
 	const moved: Record<string, string> = { 'twofactor-me': '/settings/account', 'sessions-me': '/settings/account', 'alerts-me': '/settings/my-alerts' };
 	const link = (r: SettingEntry) => (r.href === '/settings/logs' ? to('/health') + '?tab=logs' : to(moved[r.anchor] ?? r.href) + (r.anchor ? `#${r.anchor}` : ''));
@@ -174,7 +174,7 @@
 							<h2 class="nm">{group.label}</h2>
 							<span class="pp" id="line-{group.id}">{group.line}</span>
 						</span>
-						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}" data-testid="group-status">{stateWords(gs)}</span>{/if}
+						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state, items.map((i) => i.href))}" data-testid="group-status">{stateWords(gs)}</span>{/if}
 						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
 					</span>
 				</a>
@@ -187,7 +187,7 @@
 					<a href={to(groupPath(group.id))} data-testid="settings-list-item">
 						<Icon name={group.icon} size={20} />
 						<span class="li-txt"><strong>{group.label}</strong><span>{group.line}</span></span>
-						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}">{stateWords(gs)}</span>{/if}
+						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state, items.map((i) => i.href))}">{stateWords(gs)}</span>{/if}
 						<Icon name="chevronRight" size={16} />
 					</a>
 				</li>

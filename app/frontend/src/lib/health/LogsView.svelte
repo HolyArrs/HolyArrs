@@ -612,7 +612,7 @@
 	.it.l-error::before, .it.l-warning::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); z-index: 1; }
 	.rw time { grid-area: t; font: 12px var(--font-mono, ui-monospace, Consolas, monospace); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.lt3 { grid-area: l; font: 600 12px var(--font-mono, ui-monospace, Consolas, monospace); color: var(--c); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.ar { grid-area: a; font-size: 11px; line-height: 16px; height: 16px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 5px; padding: 0 6px; white-space: nowrap; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+	.ar { display: inline-block; box-sizing: border-box; grid-area: a; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); white-space: nowrap; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); line-height: var(--tag-h); }
 	.ms { grid-area: m; font: 12px/16px var(--font-mono, ui-monospace, Consolas, monospace); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 	.mn:not(.wrap) { overflow-x: auto; overflow-y: hidden; display: grid; grid-template-columns: minmax(max-content, 1fr); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 	.mn:not(.wrap) .hd { position: static; }
@@ -621,7 +621,7 @@
 	.mn:not(.wrap) .hc-t { background: var(--surface-1); }
 	.mn:not(.wrap) .rw:hover time, .mn:not(.wrap) .it.open > .rw time { background: color-mix(in srgb, var(--surface-2) 55%, color-mix(in srgb, var(--surface-1) 55%, var(--bg))); }
 	.wrap .ms { overflow-wrap: anywhere; white-space: pre-wrap; overflow: visible; }
-	.n { grid-area: n; font-size: 12px; line-height: 16px; background: var(--surface-3); border-radius: 5px; padding: 0 6px; color: var(--text); white-space: nowrap; justify-self: end; }
+	.n { display: inline-flex; align-items: center; justify-content: center; grid-area: n; background: var(--surface-3); color: var(--text); white-space: nowrap; justify-self: end; min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	.xd { background: var(--surface-2); padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 8px; }
 	.xl { display: flex; gap: 8px; align-items: flex-start; }
 	.xl code { flex: 1; min-width: 0; font: 12px/16px var(--font-mono, ui-monospace, Consolas, monospace); border: 1px solid var(--line); border-radius: var(--r-btn); padding: 8px; overflow-wrap: anywhere; white-space: pre-wrap; background: none; color: var(--text); }

@@ -181,8 +181,18 @@ export function chosenColumns(cols: Column[], key: SortKey): Column[] {
 	return on;
 }
 
-/** One fit rule for every view: chosen columns keep the person's order and show while they fit; the rest are cut at this width, from the end. The first column always shows. */
-export function fitColumns(cols: Column[], room: number, widthOf: (c: Column) => number, gap = 12): { shown: Column[]; cut: Column[] } {
+/** One fit rule for every view: chosen columns keep the person's order and show while they fit; the rest are cut at this width, from the end. The first column always shows, and so does `keep` (the one the list is sorted by). */
+export function fitColumns(cols: Column[], room: number, widthOf: (c: Column) => number, gap = 12, keep?: string): { shown: Column[]; cut: Column[] } {
+	const kept = cols.find((c) => c.id === keep);
+	if (kept) {
+		const all = fitColumns(cols, room, widthOf, gap);
+		if (all.shown.includes(kept)) return all;
+		const left = room - widthOf(kept) - gap;
+		const others = cols.filter((c) => c !== kept);
+		// With no room for both, the sorted column shows alone.
+		const rest = others.length && left >= widthOf(others[0]) + gap ? fitColumns(others, left, widthOf, gap).shown : [];
+		return { shown: cols.filter((c) => c === kept || rest.includes(c)), cut: cols.filter((c) => c !== kept && !rest.includes(c)) };
+	}
 	let i = 0;
 	for (; i < cols.length; i++) {
 		const w = widthOf(cols[i]) + gap;

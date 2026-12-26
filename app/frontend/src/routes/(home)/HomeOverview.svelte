@@ -450,7 +450,8 @@
 	.tile.art .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 	.tile.art .posters { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 	.tile.art .posters img { width: 100%; height: 100%; min-width: 0; object-fit: cover; }
-	.tile.art::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(0 0 0 / 85%), rgb(0 0 0 / 45%) 50%, rgb(0 0 0 / 30%)); }
+	.tile.art::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / 82%), rgb(0 0 0 / 60%) 22%, rgb(0 0 0 / 28%) 45%, rgb(0 0 0 / 45%) 60%, rgb(0 0 0 / 85%)); }
+	.tile.art .head :global(span.tile) { color: #fff; }
 	/* Calendar: the strip you point at opens. */
 	.tile.art .strips { display: flex; gap: 1px; }
 	.tile.art .strips img { flex: 1 1 0; width: 0; transition: flex-grow .4s var(--ease-out); }
@@ -495,7 +496,7 @@
 	.ap-short { display: none; }
 	.ap-r { display: flex; gap: 6px; margin-top: 8px; container-type: inline-size; }
 	.ap-r > span { flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--well); font-size: 12px; font-weight: 700; }
-	.ap-r > span.ap-ok { background: var(--orange, #f7931e); color: #1b1205; }
+	.ap-r > span.ap-ok { background: var(--ok-fill); color: #fff; }
 	.ap-r :global(svg) { display: none; width: 14px; height: 14px; }
 	@container (max-width: 135px) { .ap-r em { display: none; } .ap-r :global(svg) { display: block; } }
 	/* Tile icons: two tones of the tile's colour, with no square behind. */

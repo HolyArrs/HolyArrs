@@ -136,8 +136,9 @@ test('phone: a blocked import shows its reason in a readable part of the details
 		await page.screenshot({ path: test.info().outputPath(`blocked-sheet-${width}x${height}-reason.png`) });
 		// Scrolled down, the grab bar is still there to close the sheet.
 		const grab = sheet.getByTestId('dl-pane-grab');
-		await expect(grab).toBeInViewport();
+		await sheet.evaluate((el) => (el.scrollTop = el.scrollHeight));
 		expect(await sheet.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+		await expect(grab).toBeInViewport();
 		const byHand = sheet.getByTestId('dl-import-by-hand');
 		await byHand.scrollIntoViewIfNeeded();
 		await expect(byHand).toBeInViewport();

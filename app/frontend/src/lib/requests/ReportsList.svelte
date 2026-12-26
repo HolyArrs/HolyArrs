@@ -265,7 +265,7 @@
 					<button type="button" class="open" aria-label={t('requests.reports.openReport', { title: titleLine(r) })} aria-haspopup="dialog" onclick={() => show(r)}></button>
 					<a class="cl-go" href={to(reportHref(r))} aria-label={t('requests.reports.pageFor', { name: r.title_name })} title={t('requests.reports.openTitle')}><Icon name="arrowUpRight" size={16} /></a>
 					<div class="ban" class:noart={!wide && !r.poster}>
-						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" />{:else if r.poster}<span class="ban-img" class:soft={r.title_kind !== 'artist'} aria-hidden="true" style:background-image={`url("${poster(r)}")`}></span>{/if}
+						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if r.poster}<span class="ban-img" class:soft={r.title_kind !== 'artist'} aria-hidden="true" style:background-image={`url("${poster(r)}")`}></span>{/if}
 					</div>
 					<div class="top">
 						<div class="ban-cap">
@@ -426,7 +426,7 @@
 	.answered .ban-img:not(.soft) { filter: saturate(0.6); }
 	.top { flex: none; height: var(--top); display: flex; align-items: flex-end; box-sizing: border-box; padding: 0 14px 10px; }
 	.ban-cap { min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #fff; }
-	.tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; height: 24px; margin-bottom: 5px; padding: 0 10px 0 8px; border-radius: var(--r-pill); background: rgb(20 20 24 / 0.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.16); color: #fff; font: 600 12px/1 var(--font-ui); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+	.tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 5px; background: rgb(20 20 24 / 0.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.16); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.ban-t { margin: 0; font: 800 22px/1.05 var(--font-display, var(--font-ui)); letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.ban-f { font: 600 12px/1.3 var(--font-ui); color: rgb(255 255 255 / 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	/* Clicks pass through the panel to the card's open layer; only its buttons take their own. */
@@ -457,7 +457,8 @@
 	.b:disabled { opacity: 0.55; cursor: default; }
 	.b.no { background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); }
 	.b.no:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 13%, transparent); }
-	.b.yes { background: var(--text); color: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 14px -8px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
+	.b.yes { background: var(--ok-fill); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 14px -8px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
+	.b.yes:hover { background: var(--ok-fill-hover); }
 	.b:focus-visible { box-shadow: var(--focus-ring); }
 	.re-b { width: 40px; padding: 0; }
 	.st-wait { --st-c: var(--st-wait); --st-ink: var(--st-wait-ink); }
@@ -491,7 +492,7 @@
 	.rw-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; background-size: cover; background-position: center 28%; }
 	.rw-img.soft { filter: blur(18px) saturate(1.3); transform: scale(1.3); opacity: 0.8; }
 	.rw-art::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.2) 35%, rgb(0 0 0 / 0.78)); }
-	.rw-state { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px 0 9px; border-radius: var(--r-pill); background: rgb(20 20 24 / 0.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.16); color: #fff; font: 600 12px/1 var(--font-ui); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+	.rw-state { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgb(20 20 24 / 0.5); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 1px rgb(255 255 255 / 0.16); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.rw-state .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wait, #ffb340); }
 	.rw-state.ok .dot { background: var(--ok, #30d158); }
 	.rw-kind { display: flex; align-items: center; gap: 11px; min-width: 0; color: #fff; }
@@ -541,7 +542,6 @@
 		.bc { --top: 124px; --gap: 8px; }
 		.bc.ghost { height: 268px; }
 		.top { padding: 0 10px 8px; }
-		.tag { height: 22px; padding: 0 8px 0 7px; font-size: 11.5px; }
 		.ban-t { font-size: 17px; }
 		.ban-f { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 		.sheet-b { border-radius: var(--r-card); }
