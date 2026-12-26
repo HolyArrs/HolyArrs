@@ -61,7 +61,7 @@ type Approval struct {
 
 // FolderGrant is one approved folder: its real path and the device and
 // inode it had, checked again at every start, and what was mounted there
-// for a folder whose inode may change (see mountOf).
+// for a folder whose inode or device may change (see mountOf).
 type FolderGrant struct {
 	Path       string    `json:"path"`
 	Mode       string    `json:"mode"`
@@ -459,6 +459,10 @@ func (e *Engine) writableFolders() ([]string, error) {
 	return out, nil
 }
 
+// onNFS reports whether a recorded mount is an NFS share. The folder's inode
+// is still checked there, so no plugin can swap it unseen.
+func onNFS(mount string) bool { return strings.HasPrefix(mount, "nfs") }
+
 // forgetMounts drops, before any plugin starts, the recorded mount of every
 // folder a plugin could swap. It stays dropped when that plugin is removed:
 // the swap may already have happened.
@@ -468,7 +472,7 @@ func (e *Engine) forgetMounts() error {
 		return err
 	}
 	return e.store.EditMounts(func(_, _ string, g FolderGrant) string {
-		if g.Mount != "" && othersWrite(g.Path, writers) {
+		if g.Mount != "" && !onNFS(g.Mount) && othersWrite(g.Path, writers) {
 			return ""
 		}
 		return g.Mount
@@ -484,11 +488,15 @@ func (e *Engine) recordMounts(id string, fs []GrantedFolder) error {
 	}
 	return e.store.EditMounts(func(plugin, name string, g FolderGrant) string {
 		for _, f := range fs {
-			if plugin != id || name != f.Name || g.Mount != "" || othersWrite(g.Path, writers) {
+			if plugin != id || name != f.Name || g.Mount != "" {
+				continue
+			}
+			mount := mountOf(f.File, g.Path)
+			if !onNFS(mount) && othersWrite(g.Path, writers) {
 				continue
 			}
 			if dev, ino, err := folderID(g.Path); err == nil && dev == g.Dev && ino == g.Ino {
-				return mountOf(f.File, g.Path)
+				return mount
 			}
 		}
 		return g.Mount
