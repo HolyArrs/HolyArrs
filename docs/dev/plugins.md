@@ -577,10 +577,11 @@ body { color: var(--ha-text, #1d1d1f); font-family: var(--ha-font, system-ui); }
 button { background: var(--ha-accent-fill, #d42d24); color: var(--ha-on-accent, #fff); border-radius: var(--ha-radius, 12px); }
 ```
 
-- Leave `body` without a background to show the theme's own background behind your page. A background you set yourself is kept.
+- `html` and `body` are always see-through, so the theme's own background shows behind your page. Put a background of your own on an element inside `body`.
+- Set `color-scheme` to the mode in your CSS or script, as in the script above. Without it, browsers put solid white behind your page in the default theme's dark mode. From HolyArrs 1.4.16 a page whose `body` text is light is marked dark for you.
 - With a theme other than the default, HolyArrs also sets the names it uses itself (`--bg`, `--surface-1` to `--surface-3`, `--line`, `--line-strong`, `--text`, `--text-muted`, `--accent`, `--accent-fill`, `--accent-text`, `--on-accent`, `--ok`, `--wait`, `--fail`, `--info`, `--r-card`, `--font-ui`), so a page already written with those names follows the theme. A page with no styles of its own gets the theme's text colour and font and a see-through background.
 - Your own CSS always wins over what HolyArrs adds, variables of the same name included. With a theme other than the default, text in the theme's colour that lands on a background you painted and can't be read there is turned black or white.
-- With the default theme only the `--ha-*` variables are set.
+- With the default theme only the `--ha-*` variables are set, apart from the see-through background and that mark.
 - The font files of the built-in fonts are handed to your page; if one doesn't arrive, the next name in the font list is used.
 
 ## The sandbox
