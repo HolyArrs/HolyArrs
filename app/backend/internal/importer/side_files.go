@@ -153,13 +153,21 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 	return out
 }
 
-// withoutTitleWords drops "be" and "mt" from a whole side file name when the
-// video's name has them too: there they are English ("How to Be Single",
-// "Mt."), not Belarusian or Maltese.
+// titleWords are language codes and names that are also ordinary words, names
+// or release groups: "How to Be Single", "Mt.", "Lo-Fi", "Kir Royal", "[TG]".
+var titleWords = []string{"be", "mt", "eo", "ky", "kir", "lo", "lao", "tg"}
+
+func isTitleWord(w string) bool {
+	w, _, _ = strings.Cut(w, "-") // "lo-fi" reads as Lao too
+	return slices.Contains(titleWords, w)
+}
+
+// withoutTitleWords drops them from a whole side file name when the video's
+// name has them too: there they don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
 	title := sideWords(video)
 	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return (w == "be" || w == "mt") && slices.Contains(title, w)
+		return isTitleWord(w) && slices.Contains(title, w)
 	}), ".")
 }
 
@@ -187,9 +195,10 @@ func episodeKey(name string) string {
 }
 
 // sideSuffix reads a language and the forced or hearing impaired tags from
-// the words of a side file name: ".en", ".en.forced", ".en.hi" or "".
+// the words of a side file name: ".en", ".en.forced", ".en.hi" or "". One of
+// titleWords counts only when no other language follows: "Lo.imposible.es".
 func sideSuffix(tags string) string {
-	lang, forced, hi := "", false, false
+	lang, maybe, forced, hi := "", false, false, false
 	for _, w := range sideWords(tags) {
 		switch w {
 		case "forced", "foreign":
@@ -199,8 +208,8 @@ func sideSuffix(tags string) string {
 			hi = true
 			continue
 		}
-		if lang == "" {
-			lang = languageOf(w)
+		if l := languageOf(w); l != "" && (lang == "" || maybe && !isTitleWord(w)) {
+			lang, maybe = l, isTitleWord(w)
 		}
 	}
 	if lang == "" {
