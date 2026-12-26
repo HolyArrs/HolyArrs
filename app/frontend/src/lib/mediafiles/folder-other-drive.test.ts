@@ -10,7 +10,7 @@ describe('Not the usual drive', () => {
 	it('says what to do and offers Use this drive', () => {
 		expect(body(true)).toContain('data-testid="other-drive-7"');
 		expect(body(true)).toContain('does not look like the drive used before');
-		expect(body(true)).toContain('Use this drive</');
+		expect(body(true)).toMatch(/<button.*Use this drive.*<\/button>/);
 	});
 	it('has no button for a person who cannot change settings', () => {
 		expect(body(false)).toContain('does not look like the drive used before');
