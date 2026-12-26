@@ -187,9 +187,10 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		}
 		future = keep && policy == "all" && (choice.String == library.SeasonsFuture || choice.String == library.SeasonsAll)
 	}
-	// When something missing is switched off, an approved ask for it brings
-	// nothing any more, so only a waiting one is joined. In a look-only folder
-	// nothing is ever switched on, so any one is joined.
+	// When something missing is switched off, or the ask's copy is not in the
+	// Library, an approved ask for it brings nothing any more, so only a waiting
+	// one is joined. In a look-only folder nothing is ever switched on, so any
+	// one is joined.
 	off := vid != 0 && futureOnly && !future
 	if narrowed && !held && len(first) > 0 {
 		if off, err = switchedOff(ctx, db, tid, missing, missingEps); err != nil {
@@ -200,7 +201,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	for _, o := range first {
 		// One approved just now has no title yet: its seasons go on in a moment.
 		approving := o.TitleID == nil && o.DecidedAt != nil && s.now().Sub(*o.DecidedAt) < 10*time.Minute
-		live := o.State == domain.AskAsked || approving || !off
+		live := o.State == domain.AskAsked || approving || vid != 0 && !off
 		if live && (fits(o, want, eps, futureOnly) || fits(o, missing, missingEps, futureOnly)) {
 			return s.join(ctx, p, o.ID)
 		}

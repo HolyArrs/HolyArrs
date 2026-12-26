@@ -1117,6 +1117,53 @@ func TestWholeShowAskBesideAnApprovedPartialAsk(t *testing.T) {
 	}
 }
 
+// An approved ask whose copy is not in the Library brings nothing: it came over
+// from another app without its show, or the show was deleted since. The same
+// season is a new ask then, only once, and approving that one brings it.
+func TestShowAskBesideAnApprovedAskWithoutItsCopy(t *testing.T) {
+	ctx := context.Background()
+	for name, ask := range map[string]func(*rig, Person) (Result, error){
+		"plain": func(r *rig, p Person) (Result, error) { return r.svc.AskShow(ctx, p, "tmdb:100", []int{1}) },
+		"4K": func(r *rig, p Person) (Result, error) {
+			return r.svc.AskShowFourK(ctx, p, "tmdb:100", []int{1}, nil, false)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := showRig(t)
+			// asks says which ask p ends up on, want 0 for a new one.
+			asks := func(p Person, want int64) int64 {
+				t.Helper()
+				res, err := ask(r, p)
+				if isNew := !res.Joined && !res.Already; err != nil || isNew != (want == 0) || want != 0 && res.Ask.ID != want {
+					t.Fatalf("%s is on ask %d (new: %v) %v, want %d", p.Name, res.Ask.ID, isNew, err, want)
+				}
+				return res.Ask.ID
+			}
+			moved := asks(r.ana, 0)
+			setState(t, r, moved, domain.AskApproved)
+			decidedAgo(t, r, moved, time.Minute)
+			asks(r.luis, moved) // still being added
+			decidedAgo(t, r, moved, time.Hour)
+			fresh := asks(r.bo, 0)
+			asks(r.ana, fresh)
+			asks(r.bo, fresh)
+			got, err := r.svc.Approve(ctx, fresh, r.luis, ApproveOptions{})
+			if err != nil || got.TitleID == nil || !seasonKeeps(t, r.st, *got.TitleID)[1] {
+				t.Fatalf("approved %+v %v", got, err)
+			}
+			r.clock = r.clock.Add(time.Hour)
+			asks(r.bo, moved) // on its way now, so either of the two
+			if n := askCount(t, r, "1=1"); n != 2 {
+				t.Fatalf("%d asks, want 2", n)
+			}
+			if _, err := r.svc.Library.Remove(ctx, *got.TitleID, library.RemoveChoice{}, true, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			asks(r.ana, asks(r.bo, 0))
+		})
+	}
+}
+
 // Joining a waiting show ask with more seasons is a new ask for the
 // joiner: it is counted against their show limit, and at the limit the ask
 // is not widened.
