@@ -114,10 +114,11 @@ func LibraryFolderAt(ctx context.Context, db database.Querier, path string) (id 
 }
 
 // ShareIfOthers marks a movie's Version as shared when another movie has the
-// same folder, and takes the mark off when none has.
+// same folder, and takes the mark off when none has. Movies that lie loose in
+// a Library folder have no folder to share.
 func ShareIfOthers(tx *sql.Tx, versionID int64) error {
 	_, err := tx.Exec(`UPDATE versions AS o SET shared_folder = EXISTS (SELECT 1 FROM versions v WHERE v.library_folder_id = o.library_folder_id
-		AND lower(v.folder_name) = lower(o.folder_name) AND v.title_id != o.title_id AND `+inLibrary+`)
+		AND lower(v.folder_name) = lower(o.folder_name) AND v.title_id != o.title_id AND o.folder_name != '' AND `+inLibrary+`)
 		WHERE id = ? AND title_id IN (SELECT id FROM titles WHERE kind = 'movie')`, versionID)
 	return err
 }

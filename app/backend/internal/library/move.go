@@ -155,7 +155,7 @@ func PlanMove(ctx context.Context, db database.Querier, lister database.Lister, 
 				p.Blocked = "a File sits in a subfolder of the movie folder (" + f.RelativePath + "); a flat Library folder keeps only files at its top"
 				continue
 			}
-			taken := near.files[FolderKey(f.RelativePath, near.fold)]
+			taken := near.files[FolderKey(f.RelativePath, near.fold)] || v.FolderName == "" && ownedElsewhere(ctx, db, fromLib, f, 0)
 			if !taken && t.Kind == "movie" {
 				at := mediafiles.File{VersionID: v.ID, RelativePath: path.Join(folder, filepath.ToSlash(rel))}
 				taken = ownedElsewhere(ctx, db, to, at, 0)

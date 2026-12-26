@@ -139,3 +139,26 @@ func TestRenameLeavesAFileOfAnotherTitle(t *testing.T) {
 		t.Errorf("nobody else has it: %q", got)
 	}
 }
+
+// Movies that lie loose in a Library folder share no folder: one that moves is
+// not marked as shared, so scans look in its new folder. A file that two of them
+// have stays.
+func TestMoveOutOfAFlatFolder(t *testing.T) {
+	w := newShared(t, false)
+	w.write("DELETE FROM files")
+	w.write("UPDATE versions SET folder_name = ''")
+	for name, id := range w.ids {
+		w.file(id, name+".mkv", "adopted")
+	}
+	w.move("Alien")
+	if w.shared("Alien") {
+		t.Error("a movie alone in its new folder is marked as shared")
+	}
+	w.file(w.ids["Alien.3"], "Aliens.mkv", "adopted")
+	if _, err := w.service().Move(context.Background(), w.ids["Aliens"], w.to.ID, true, domain.System); err == nil || !strings.Contains(err.Error(), "another title") {
+		t.Errorf("err %v", err)
+	}
+	if _, err := os.Stat(w.at(w.from, "Aliens.mkv")); err != nil {
+		t.Error("a file of another movie went along")
+	}
+}
