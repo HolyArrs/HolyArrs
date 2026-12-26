@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 )
 
 // waitingSlotsSQL picks the Slots in the JSON list ?2 (the download's
@@ -76,22 +78,13 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 // that no Slot waits for any more (its retry was refused, or the Slot got its
 // file elsewhere) never goes on, although its row stays placing.
 func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
+	if running, err := jobs.RunningFor(ctx, db, "import_download", []int64{downloadID}); running || err != nil {
+		return running, err
+	}
 	var ok bool
-	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = 'import_download' AND state = 'running'
-			AND json_extract(subject, '$.id') = ?1)
-		OR EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND (s.state = 'importing'
-			OR EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('approved', 'placing'))))`, downloadID).Scan(&ok)
+	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND (s.state = 'importing'
+		OR EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('approved', 'placing'))))`, downloadID).Scan(&ok)
 	return ok, err
-}
-
-// ImportsAtWork counts the import Jobs running right now; an in-app update
-// waits until there are none. An import cut short that waits for its next try
-// does not count: it goes on after the update as after any restart, and its
-// row can stay placing for good.
-func ImportsAtWork(ctx context.Context, db *sql.DB) (int, error) {
-	var n int
-	err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM jobs WHERE kind = 'import_download' AND state = 'running'`).Scan(&n)
-	return n, err
 }
 
 // CleanupWaiting lists, per download whose newest import is partly done or failed,

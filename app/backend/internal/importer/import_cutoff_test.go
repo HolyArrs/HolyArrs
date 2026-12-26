@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -17,7 +18,7 @@ import (
 // refused for the download.
 func busyNow(t *testing.T, s *database.Store, downloadID int64) (updateWaits int, removeWaits bool) {
 	t.Helper()
-	n, err := mediafiles.ImportsAtWork(context.Background(), s.Read())
+	n, err := jobs.CountRunning(context.Background(), s.Read(), KindImport)
 	if err != nil {
 		t.Fatal(err)
 	}
