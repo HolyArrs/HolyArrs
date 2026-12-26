@@ -396,11 +396,17 @@ func (h *TitleHandlers) refreshTitles(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "at most 500 title_ids at once")
 		return
 	}
-	for _, tid := range body.TitleIDs {
-		var t mediafiles.Title
-		if err := database.Get(r.Context(), h.Store.Read(), "titles", tid, &t); err != nil {
-			webserver.Fail(w, http.StatusNotFound, "no Title "+strconv.FormatInt(tid, 10))
+	if len(body.TitleIDs) > 0 {
+		found, err := mediafiles.ExistingTitleIDs(r.Context(), h.Store.Read(), body.TitleIDs)
+		if err != nil {
+			webserver.Internal(w, "api", err)
 			return
+		}
+		for _, tid := range body.TitleIDs {
+			if !found[tid] {
+				webserver.Fail(w, http.StatusNotFound, "no Title "+strconv.FormatInt(tid, 10))
+				return
+			}
 		}
 	}
 	for _, tid := range body.TitleIDs {

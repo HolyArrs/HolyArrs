@@ -57,28 +57,33 @@ func ShouldRefreshShow(t mediafiles.Title, f ShowFacts, now time.Time) (yes bool
 	return false, "ended"
 }
 
-// showFacts reads the facts the refresh rules need for one show.
-func showFacts(ctx context.Context, db database.Lister, titleID int64, now time.Time) (ShowFacts, error) {
-	var f ShowFacts
-	rows, err := db.QueryContext(ctx, `SELECT COALESCE(name, ''), air_date FROM items WHERE title_id = ? AND kind = 'episode'
-		AND json_extract(numbers, '$.season') > 0 AND air_date IS NOT NULL AND air_date <= ?`, titleID, database.FormatTime(now))
+// allShowFacts loads refresh facts for every active show in a single query.
+func allShowFacts(ctx context.Context, db database.Lister, now time.Time) (map[int64]ShowFacts, error) {
+	rows, err := db.QueryContext(ctx, `SELECT i.title_id, COALESCE(i.name, ''), i.air_date FROM items i
+		JOIN titles t ON t.id = i.title_id
+		WHERE t.kind = 'show' AND t.state != 'removed' AND i.kind = 'episode'
+		AND json_extract(i.numbers, '$.season') > 0 AND i.air_date IS NOT NULL AND i.air_date <= ?`, database.FormatTime(now))
 	if err != nil {
-		return f, err
+		return nil, err
 	}
 	defer rows.Close()
+	out := map[int64]ShowFacts{}
 	for rows.Next() {
+		var tid int64
 		var name, air string
-		if err := rows.Scan(&name, &air); err != nil {
-			return f, err
+		if err := rows.Scan(&tid, &name, &air); err != nil {
+			return nil, err
 		}
+		f := out[tid]
 		if placeholderNames[name] {
 			f.AiredWithoutName = true
 		}
 		if t, err := time.Parse(database.TimeLayout, air); err == nil && (f.LastAired == nil || t.After(*f.LastAired)) {
 			f.LastAired = &t
 		}
+		out[tid] = f
 	}
-	return f, rows.Err()
+	return out, rows.Err()
 }
 
 // KindRefreshShows is the 12-hour show refresh, or every show by hand.
@@ -94,6 +99,12 @@ func (s *Service) ShowRefreshPlan(ctx context.Context, byHand bool) (ids []int64
 	}
 	why = map[int64]string{}
 	now := s.Clock()
+	var facts map[int64]ShowFacts
+	if !byHand {
+		if facts, err = allShowFacts(ctx, db, now); err != nil {
+			return nil, nil, err
+		}
+	}
 	filled := 0
 	for _, t := range ts {
 		if byHand {
@@ -104,11 +115,7 @@ func (s *Service) ShowRefreshPlan(ctx context.Context, byHand bool) (ids []int64
 			ids, why[t.ID], filled = append(ids, t.ID), "no score yet", filled+1
 			continue
 		}
-		f, err := showFacts(ctx, db, t.ID, now)
-		if err != nil {
-			return nil, nil, err
-		}
-		if yes, w := ShouldRefreshShow(t, f, now); yes {
+		if yes, w := ShouldRefreshShow(t, facts[t.ID], now); yes {
 			ids, why[t.ID] = append(ids, t.ID), w
 		}
 	}

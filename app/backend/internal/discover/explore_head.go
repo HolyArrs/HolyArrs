@@ -204,27 +204,57 @@ func (h *Handlers) seedNames(r *http.Request, rows []engine.Row) map[string]stri
 			refs = append(refs, [2]string{kind, id})
 		}
 	}
+	kept := metadata.KeptNames(r.Context(), h.Metadata, refs, lang)
+	if len(kept) == 0 {
+		return map[string]string{}
+	}
+	// Batch custom_name check across all kept seed refs in one query without
+	// wrapping json_extract in CAST(... AS TEXT) so titles_tmdb index is used.
+	idsByKind := map[string][]string{}
+	for ref := range kept {
+		idsByKind[ref[0]] = append(idsByKind[ref[0]], ref[1])
+	}
+	hasOwn := map[[2]string]bool{}
+	for kind, ids := range idsByKind {
+		raw, _ := json.Marshal(ids)
+		rows, err := h.Store.Read().QueryContext(r.Context(), `SELECT json_extract(source_ids, '$.tmdb') FROM titles
+			WHERE custom_name IS NOT NULL AND kind = ? AND json_extract(source_ids, '$.tmdb') IN (SELECT value FROM json_each(?))`, kind, string(raw))
+		if err != nil {
+			continue
+		}
+		for rows.Next() {
+			var tid string
+			if rows.Scan(&tid) == nil {
+				hasOwn[[2]string{kind, tid}] = true
+			}
+		}
+		_ = rows.Close()
+	}
 	out := map[string]string{}
-	for ref, n := range metadata.KeptNames(r.Context(), h.Metadata, refs, lang) {
-		var own bool
-		err := h.Store.Read().QueryRowContext(r.Context(), `SELECT EXISTS (SELECT 1 FROM titles WHERE custom_name IS NOT NULL AND kind = ?
-			AND CAST(json_extract(source_ids, '$.tmdb') AS TEXT) = ?)`, ref[0], ref[1]).Scan(&own)
-		if err == nil && !own {
+	for ref, n := range kept {
+		if !hasOwn[ref] {
 			out[ref[0]+":"+ref[1]] = n
 		}
 	}
 	return out
 }
 
-// exploreCount adds to the member's measuring counts for row types.
+// exploreCount adds to the member's measuring counts for row types
+// asynchronously so Explore GET never blocks behind the single SQLite writer.
 func (h *Handlers) exploreCount(ctx context.Context, member int64, field string, types []string) {
 	if len(types) == 0 {
 		return
 	}
 	day := engine.Day(h.Explore.Now())
-	_ = h.Store.Write(ctx, func(tx *sql.Tx) error {
-		return accounts.AddRowCounts(ctx, tx, member, day, field, types)
-	})
+	copied := append([]string(nil), types...)
+	store := h.Store
+	go func() {
+		bg, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		_ = store.WriteBookkeeping(bg, func(tx *sql.Tx) error {
+			return accounts.AddRowCounts(bg, tx, member, day, field, copied)
+		})
+	}()
 }
 
 func rowTypes(rows []ExploreRowView) []string {
