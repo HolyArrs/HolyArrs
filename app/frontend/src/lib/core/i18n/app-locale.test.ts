@@ -43,6 +43,15 @@ describe('appLocale', () => {
 		expect(near).toEqual(['fr', 'en-GB', 'fr', 'en-GB', 'ur']);
 	});
 
+	it('uses the close language where the browser has no month names: Chrome knows Sindhi but writes "2026 M12"', () => {
+		const real = Date.prototype.toLocaleDateString;
+		vi.spyOn(Date.prototype, 'toLocaleDateString').mockImplementation(function (this: Date, l?: Intl.LocalesArgument, o?: Intl.DateTimeFormatOptions) { return l === 'sd' ? 'M12' : real.call(this, l, o); });
+		lang.value = 'sd';
+		const got = appLocale();
+		vi.restoreAllMocks();
+		expect(got).toBe('ur');
+	});
+
 	it('counts by English rules where the browser lacks the language, not by those of the device', () => {
 		const real = Intl.PluralRules;
 		vi.spyOn(Intl, 'PluralRules').mockImplementation(function (l?: Intl.LocalesArgument) { return new real(real.supportedLocalesOf(l as string).length ? l : 'ru'); } as never);

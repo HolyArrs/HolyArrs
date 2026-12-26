@@ -164,8 +164,10 @@ export function appLocale(en?: string): string | undefined {
 	if (lang.value === 'th') return 'th-TH-u-ca-gregory';
 	const tag = bcp47(lang.value);
 	const known = (l: string) => Intl.DateTimeFormat.supportedLocalesOf(l).length > 0;
+	// Chrome says it knows Sindhi but has no month names for it ("2026 M12").
+	const monthless = lang.value in DATES_NEAR && /M\d/.test(new Date().toLocaleDateString(tag, { month: 'long' }));
 	// Dates in these come with digits of their own, the rest of the app writes 0 to 9.
-	if (known(tag)) return ['ckb', 'sd'].includes(lang.value) ? `${tag}-u-nu-latn` : tag;
+	if (known(tag) && !monthless) return ['ckb', 'sd'].includes(lang.value) ? `${tag}-u-nu-latn` : tag;
 	// Otherwise the browser uses the device's language. When it lacks that one too (a phone set to Irish), dates read "2026 M09 9": English then.
 	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
 }
