@@ -162,7 +162,8 @@ func withoutTitleWords(side, video string) string {
 	var out []string
 	for i, w := range words {
 		if base, _, _ := strings.Cut(w, "-"); slices.Contains(everydayWords, base) {
-			if !namesLanguage(words, i, title) {
+			// The title has the word too: only one more of it can be the language.
+			if !namesLanguage(words, i) || timesIn(words, w) <= timesIn(title, w) {
 				continue
 			}
 		} else if (w == "be" || w == "mt") && slices.Contains(title, w) {
@@ -173,23 +174,33 @@ func withoutTitleWords(side, video string) string {
 	return strings.Join(out, ".")
 }
 
-// everydayWords are language codes that names of films and shows are full of:
-// "So Long", "Ha Ha", "Yo-Yo", the Swedish "Man som ...".
-var everydayWords = []string{"so", "som", "ha", "hau", "yo", "yor", "ig"}
+// everydayWords are languages that names of films and shows are full of: "So
+// Long", "Ha Ha", "Yo-Yo", the Swedish "Man som ...", "The Somali Captain".
+var everydayWords = []string{"so", "som", "somali", "ha", "hau", "hausa", "yo", "yor", "yoruba", "ig", "ibo", "igbo", "xhosa"}
+
+func timesIn(words []string, w string) (n int) {
+	for _, x := range words {
+		if x == w {
+			n++
+		}
+	}
+	return n
+}
 
 // namesLanguage says whether the everyday word at i stands for a language: at
 // the end of the name, and not after another word ("Movie.2016.so", "2_som").
-func namesLanguage(words []string, i int, title []string) bool {
+func namesLanguage(words []string, i int) bool {
+	// "so-SO" and "ha-NG" name a country, "Yo-Yo" and "So-Called" don't.
+	if _, country, ok := strings.Cut(words[i], "-"); ok && (len(country) != 2 || strings.HasPrefix(words[i], country)) {
+		return false
+	}
 	for _, w := range words[i+1:] {
 		_, err := strconv.Atoi(w) // the number of a second copy: "Movie.so.1.srt"
-		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) && (err != nil || len(w) > 2) {
+		if !slices.Contains([]string{"forced", "foreign", "default", "hi", "cc", "sdh"}, w) && (err != nil || len(w) > 2) {
 			return false
 		}
 	}
-	if i == 0 {
-		return !strings.Contains(words[0], "-") && !slices.Contains(title, words[0])
-	}
-	return strings.ContainsFunc(words[i-1], func(r rune) bool { return !unicode.IsLetter(r) })
+	return i == 0 || strings.ContainsFunc(words[i-1], func(r rune) bool { return !unicode.IsLetter(r) })
 }
 
 // sideWords is a file name in lower case, split into words.

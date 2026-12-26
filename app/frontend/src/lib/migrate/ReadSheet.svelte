@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, joined } from '#lib/core/i18n/i18n.svelte.ts';
 import BringsPanel from './BringsPanel.svelte';
 import ReadWay from './ReadWay.svelte';
 	export interface SavedKey {
@@ -45,7 +45,7 @@ import ReadWay from './ReadWay.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import StepCapsule from './StepCapsule.svelte';
 	import KeyLogin from './KeyLogin.svelte';
-	import { apps, appName, browsable, listNames, placeholderFor, splitHits, usableHits, type AppKind } from './move.ts';
+	import { apps, appName, browsable, placeholderFor, splitHits, usableHits, type AppKind } from './move.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
@@ -270,7 +270,7 @@ import ReadWay from './ReadWay.svelte';
 		}
 	}
 	const addable = $derived(linked.filter((a) => a.has_key && a.reachable));
-	const linkedNames = $derived(listNames([...new Set(addable.map((a) => appName(a.kind)))], appLocale()));
+	const linkedNames = $derived(joined([...new Set(addable.map((a) => appName(a.kind)))]));
 	async function addLinked() {
 		if (addable.length === 0) return;
 		addingLinked = true;

@@ -250,11 +250,11 @@
 	.sx-card[data-group='libraries'] .nm { font-size: 30px; letter-spacing: -0.022em; }
 	.chip { position: absolute; z-index: 2; top: 20px; right: 20px; }
 	/* Every width: words first, the drawing fills what is left under them, so text never sits on the animation.
-	   The title shrinks with the card to stay on one line. */
+	   The title shrinks with the card to stay on one line; a longer one (Somali, Xhosa) takes a second. */
 	.sx-face { display: flex; flex-direction: column; }
 	.art-hold { position: relative; flex: 1 1 0; min-height: 0; margin: 10px -24px -24px; }
 	.art-hold :global(.sx-art) { top: 0; }
-	.nm { white-space: nowrap; font-size: clamp(13px, 8.8cqi, 22px); }
+	.nm { overflow-wrap: anywhere; font-size: clamp(13px, 8.8cqi, 22px); }
 	.sx-card[data-group='libraries'] .nm { font-size: clamp(18px, 9cqi, 30px); }
 	.chip { position: static; align-self: flex-start; margin-top: 8px; }
 	.art-hold :global(.sx-art) { transition: transform 700ms var(--ease-out); }

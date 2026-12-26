@@ -172,6 +172,13 @@ export function relativeLocale(tag = appLocale()): string | undefined {
 	return ['ig', 'xh', 'yo'].includes(tag ?? '') ? 'en-GB' : tag;
 }
 
+/** Names joined the way the language does ("A, B, and C"). Chrome has no "and" and "or" for the languages in DATES_NEAR: the app's own words. */
+export function joined(names: readonly string[], type: 'conjunction' | 'disjunction' = 'conjunction'): string {
+	if (!(lang.value in DATES_NEAR)) return new Intl.ListFormat(appLocale(), { type }).format(names);
+	const word = t(type === 'conjunction' ? 'settings.move.and' : 'accounts.login.or').trim();
+	return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${word} ${names.at(-1)}`;
+}
+
 function bcp47(l: Locale): string {
 	const [a, b] = l.split('-');
 	return b ? `${a}-${b.toUpperCase()}` : l;
