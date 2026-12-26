@@ -61,3 +61,17 @@ func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
 	_, err := tx.Exec("UPDATE slots SET file_id = NULL, updated_at = ?, updated_by = ? WHERE file_id = ?", now, who, fileID)
 	return err
 }
+
+// PresentPathsIn lists the first paths the Library knows as present in a
+// Library folder, up to limit. A removed title's files do not count.
+func PresentPathsIn(ctx context.Context, db database.Querier, libraryFolderID int64, limit int) ([]string, error) {
+	var raw string
+	if err := db.QueryRowContext(ctx, `SELECT json_group_array(relative_path) FROM (SELECT f.relative_path FROM files f
+		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
+		WHERE v.library_folder_id = ? AND t.state != 'removed' AND f.state = 'present' ORDER BY f.id LIMIT ?)`, libraryFolderID, limit).Scan(&raw); err != nil {
+		return nil, err
+	}
+	var out []string
+	err := json.Unmarshal([]byte(raw), &out)
+	return out, err
+}

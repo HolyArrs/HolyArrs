@@ -417,10 +417,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	for i, to := range heldFirst {
 		imp.Result[i].HeldAside = to
 	}
-	if crashAt != nil {
-		if err := crashAt("placed"); err != nil {
-			return imp, err
-		}
+	if err := im.stillThere(ctx, lf, d.ID, by); err != nil {
+		return imp, err
 	}
 	placedSlot := placedSlots(plan, imp.Result)
 	wholePlaced := func(f mediafiles.File) bool { return allIn(f.SlotIDs, placedSlot) }

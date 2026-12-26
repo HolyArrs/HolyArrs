@@ -25,14 +25,23 @@ var ErrFolderNotThere = errors.New("the Library folder is not there")
 // fails. So does one with nothing in it but HolyArrs's own holding folder
 // while the Library knows files in it (present ones or held ones): that is
 // how a share looks when the folder is its mount point and it is not mounted.
-// A new, empty Library folder the Library knows nothing in passes.
+// So does a folder that lost its marker (see otherDrive), which also tells a
+// new Library folder without files from the empty one under its drive.
 func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) error {
 	st, err := os.Stat(lf.Path)
 	if err != nil || !st.IsDir() {
 		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
 	}
+	if other, err := otherDrive(ctx, db, lf); err != nil {
+		return err
+	} else if other {
+		return &NotThereError{Reason: OtherDriveReason, Path: lf.Path, OtherDrive: true}
+	}
 	if !onlyOwnEntries(lf.Path) {
 		return nil
+	}
+	if chosen, err := chosenDrive(ctx, db, lf); err != nil || chosen {
+		return err
 	}
 	n, err := mediafiles.KnownFilesIn(ctx, db, lf.ID, HoldingDir+"/")
 	if err != nil {
@@ -61,6 +70,8 @@ func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.Library
 type NotThereError struct {
 	Reason, Path string
 	Known        int // files the Library knows in it
+	// OtherDrive: the folder lost its marker. A person can say it is right.
+	OtherDrive bool
 }
 
 func (e *NotThereError) Error() string {
@@ -85,7 +96,7 @@ func onlyOwnEntries(dir string) bool {
 	for {
 		names, err := f.Readdirnames(16)
 		for _, name := range names {
-			if name != HoldingDir && name != GoneDir && name != ProcessingDir && !strings.HasPrefix(name, ".holyarrs-check-") && !strings.HasPrefix(name, ".holyarrs-link-") {
+			if name != HoldingDir && name != GoneDir && name != ProcessingDir && !strings.HasPrefix(name, ".holyarrs-check-") && !strings.HasPrefix(name, ".holyarrs-link-") && !IsMarker(name) {
 				return false
 			}
 		}
@@ -114,4 +125,14 @@ func (im *Importer) folderThere(ctx context.Context, lf mediafiles.LibraryFolder
 		}
 	}
 	return err
+}
+
+// stillThere looks again right after the files were placed. A drive that went
+// away in between has them on the disk under it: nothing is written down then,
+// and the import does it again once the drive is back.
+func (im *Importer) stillThere(ctx context.Context, lf mediafiles.LibraryFolder, downloadID int64, by domain.Actor) error {
+	if err := im.folderThere(ctx, lf, false, downloadID, by); err != nil || crashAt == nil {
+		return err
+	}
+	return crashAt("placed")
 }

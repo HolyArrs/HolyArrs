@@ -50,6 +50,16 @@ A hardlink is a second name for the same file on the same disk. It is instant an
 
 Under 100 MB free adds a low space note. Imports work until the disk fills.
 
+## When a drive is not mounted
+
+The folder of a drive or share that is not mounted is often still there, but empty. Files put in it would land on the disk under it and disappear once the drive is back.
+
+So HolyArrs puts a small hidden file, named `.holyarrs-folder-` and some letters, in each Library folder you add. Leave it there. When it is gone and the files HolyArrs knows are not there either, HolyArrs puts nothing in the folder: imports wait and go on by themselves once the drive is back, and a move stops with every file still in its old place.
+
+A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. Look-only folders never get one.
+
+**You put in a new, empty drive?** Open **Settings > Libraries > Folders** and select **Use this drive** on the folder. Then use **Check files against disk** on it to mark the files of the old drive as missing.
+
 ## Give a folder its own quality
 
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.

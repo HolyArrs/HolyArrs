@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -506,7 +507,7 @@ func TestMoveNeverTakesAnotherFileForItsOwn(t *testing.T) {
 // removing the old files would remove the only ones.
 func TestMoveBetweenTwoNamesOfOnePlaceIsRefused(t *testing.T) {
 	w := newShow(t)
-	if err := os.Remove(w.to.Path); err != nil {
+	if err := os.RemoveAll(w.to.Path); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Symlink(w.from.Path, w.to.Path); err != nil {
@@ -727,7 +728,7 @@ func TestMoveGoesOnAfterACutOff(t *testing.T) {
 					}
 				}))
 				w.says(fmt.Sprintf("Moved %d files to Library folder %s", len(c.rels), w.to.Label))
-				if left, _ := filepath.Glob(filepath.Join(filepath.Dir(w.at(w.to, c.rels[len(c.rels)-1])), ".holyarrs-*")); len(left) > 0 {
+				if left, _ := filepath.Glob(filepath.Join(filepath.Dir(w.at(w.to, c.rels[len(c.rels)-1])), ".holyarrs-*")); len(slices.DeleteFunc(left, func(p string) bool { return importer.IsMarker(filepath.Base(p)) })) > 0 {
 					t.Errorf("%v stayed in the new folder", left)
 				}
 			})
@@ -822,7 +823,8 @@ func TestMoveGoesIntoAnEmptyFolderAgain(t *testing.T) {
 	back := func() { // the title is in the old folder again, and the new one is empty
 		t.Helper()
 		w.write("UPDATE versions SET library_folder_id = ? WHERE title_id = ?", w.from.ID, w.id)
-		if err := errors.Join(os.RemoveAll(w.from.Path), os.Rename(w.to.Path, w.from.Path), os.Mkdir(w.to.Path, 0o755)); err != nil {
+		if err := errors.Join(os.RemoveAll(w.from.Path), os.Rename(w.to.Path, w.from.Path), os.Mkdir(w.to.Path, 0o755),
+			importer.MarkFolder(context.Background(), w.s, w.to)); err != nil { // the drive itself is there
 			t.Fatal(err)
 		}
 	}
@@ -860,7 +862,7 @@ func TestMoveOfATitleWithoutFilesMakesNoFolder(t *testing.T) {
 	if j := w.move(1); j.State != "done" {
 		t.Fatalf("move %s: %+v", j.State, j.Error)
 	}
-	if ents, _ := os.ReadDir(w.to.Path); len(ents) != 0 {
+	if ents, _ := os.ReadDir(w.to.Path); len(ents) != markerFiles(t, w.to.Path) {
 		t.Errorf("%v was made in the new folder", ents)
 	}
 	w.says("Moved 0 files to Library folder " + w.to.Label)

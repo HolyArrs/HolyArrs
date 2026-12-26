@@ -1,6 +1,7 @@
 package library
 
 import (
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"database/sql"
@@ -267,7 +268,8 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 			moved++
 			_ = r.Progress(done, float64(moved)/float64(max(files, 1)), "moved "+filepath.Base(st.To))
 		}
-		if err := d.ready(); err != nil {
+		// The old files go next, so the new drive must still be there too.
+		if err := cmp.Or(d.ready(), importer.FolderThere(done, db, lf)); err != nil {
 			return undo(err)
 		}
 		notes.Over = true

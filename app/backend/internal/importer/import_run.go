@@ -363,10 +363,8 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly
 	}
-	if crashAt != nil {
-		if err := crashAt("placed"); err != nil {
-			return imp, err
-		}
+	if err := im.stillThere(ctx, lf, d.ID, by); err != nil {
+		return imp, err
 	}
 	replacedTo := heldEarly
 	var stuckErr error // the old copy could not be put back (#1849)
