@@ -42,9 +42,10 @@ func SettleNewestImport(ctx context.Context, st *database.Store, downloadID int6
 }
 
 // SlotsWaiting says whether a Slot still waits for the download: its file is
-// to come, is being placed, or needs a person.
+// to come, is being placed, or needs a person. A search again from its card
+// counts too: when it finds nothing, the card is back with the file it had.
 func SlotsWaiting(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
 	var ok bool
-	err := db.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots WHERE active_download_id = ? AND state IN ('downloading', 'importing', 'needs_a_decision'))", downloadID).Scan(&ok)
+	err := db.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots WHERE active_download_id = ? AND state IN ('downloading', 'importing', 'needs_a_decision', 'searching'))", downloadID).Scan(&ok)
 	return ok, err
 }

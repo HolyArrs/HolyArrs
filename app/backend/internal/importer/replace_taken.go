@@ -33,14 +33,15 @@ func TargetTaken(reason string) bool {
 // slotID because a file HolyArrs did not place sits at its target. ok is
 // false when there is none.
 func (im *Importer) TakenStep(ctx context.Context, slotID, downloadID int64) (mediafiles.PlanStep, bool) {
-	imps, err := database.Select[mediafiles.Import](ctx, im.Store.Read(), "imports", "download_id = ? ORDER BY id DESC LIMIT 1", downloadID)
-	if err != nil || len(imps) == 0 {
+	imps, err := database.Select[mediafiles.Import](ctx, im.Store.Read(), "imports", "download_id = ? AND instr(result, ?) > 0 ORDER BY id DESC", downloadID, targetTakenWhy)
+	if err != nil {
 		return mediafiles.PlanStep{}, false
 	}
-	imp := imps[0]
-	for i, st := range imp.Plan {
-		if i < len(imp.Result) && imp.Result[i].Error == targetTakenWhy && slices.Contains(st.TargetSlotIDs, slotID) {
-			return st, true
+	for _, imp := range imps {
+		for i, st := range imp.Plan {
+			if i < len(imp.Result) && imp.Result[i].Error == targetTakenWhy && slices.Contains(st.TargetSlotIDs, slotID) {
+				return st, true
+			}
 		}
 	}
 	return mediafiles.PlanStep{}, false

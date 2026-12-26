@@ -115,6 +115,7 @@ func TestClearFinishedWaitsForItsOwnSlots(t *testing.T) {
 		cleared bool
 	}{
 		{state: "needs_a_decision"}, {state: "importing"}, {state: "downloading"},
+		{state: "searching"}, // from its card, which it may come back to
 		{state: "wanted", cleared: true}, {state: "better_wanted", cleared: true}, {state: "in_library", cleared: true}, {state: "removed", cleared: true},
 		{state: "needs_a_decision", other: true, cleared: true}, {state: "downloading", other: true, cleared: true},
 	} {
@@ -132,6 +133,73 @@ func TestClearFinishedWaitsForItsOwnSlots(t *testing.T) {
 			m.ClearFinished(context.Background(), id)
 			if got := len(spy.removed) == 1; got != c.cleared {
 				t.Fatalf("cleared %v, want %v", got, c.cleared)
+			}
+		})
+	}
+}
+
+// Search again on a card may find nothing, and then the card is back with the
+// file it had. No clean-up takes the download while the search runs.
+func TestSearchAgainKeepsItsDownload(t *testing.T) {
+	for name, c := range map[string]struct{ protocol, imported string }{
+		"refused Usenet job": {"usenet", "rejected"}, "refused torrent": {"torrent", "rejected"}, "seeded torrent": {"torrent", "done"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, m, id, eng := refusedSeeding(t, Job{Detail: "uploading", Ratio: 2})
+			w.exec(t, "UPDATE downloaders SET protocol = ?", c.protocol)
+			w.exec(t, "UPDATE imports SET state = ?", c.imported)
+			clean := func() {
+				if err := m.Discard(context.Background(), id); err != nil {
+					t.Fatal(err)
+				}
+				m.cleanSeeded(context.Background())
+			}
+			w.exec(t, "UPDATE slots SET state = 'searching', active_download_id = ?", id)
+			if clean(); len(eng.removed) != 0 {
+				t.Fatalf("removed %v while its episode is searched again", eng.removed)
+			}
+			w.exec(t, "UPDATE slots SET active_download_id = NULL") // another download has it now
+			if clean(); len(eng.removed) != 1 {
+				t.Fatalf("removed %v with nothing waiting", eng.removed)
+			}
+		})
+	}
+}
+
+// The card of an episode keeps its choice when a later import placed another
+// episode or stopped for it. Taking the last choice clears the job.
+func TestReplaceAfterALaterImportClearsTheJob(t *testing.T) {
+	for name, both := range map[string]bool{"the other one went in by itself": false, "a file in the way of both": true} {
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			w, m, im, spy, id, ids, job := waitingPack(t)
+			cards := ids[:1]
+			if both {
+				e03 := filepath.Join(job, "Copper.Valley.S01E03.1080p.WEB.H264-HOLYARRS.mkv")
+				putFile(t, e03, 2048)
+				plan, err := im.Import(ctx, id, true, domain.System)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, st := range plan.Plan {
+					if st.SourceFile == e03 {
+						putFile(t, st.TargetPath, 7)
+					}
+				}
+				if err := m.importAgainWith(ctx, id, domain.System, importer.RetriesOnItsOwn); err != nil {
+					t.Fatal(err)
+				}
+				cards = []int64{ids[2], ids[0]}
+			} else {
+				lastEpisodeArrives(t, w, m, id, ids, job)
+			}
+			for _, slot := range cards {
+				if r, err := im.ReplaceTaken(ctx, slot, id, luis); err != nil || r.Outcome != "placed" {
+					t.Fatalf("replace %+v %v", r, err)
+				}
+			}
+			if _, err := os.Stat(job); err == nil || len(spy.removed) != 1 {
+				t.Fatalf("everything is in and the job stayed: removed %v", spy.removed)
 			}
 		})
 	}
