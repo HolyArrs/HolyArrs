@@ -142,6 +142,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			return nil, err
 		}
 	}
+	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
 	defer cleanup()
 	cands = append(cands, unpacked...)
@@ -162,11 +163,15 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	plan = append(plan, bad...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
 	if music {
 		wholeAlbumSpace(plan, lowSpace)
+	} else if lowSpace != nil {
+		lowSpace.Rest = 0 // an episode is placed without the others
 	}
+	lowSpace.unpackToo(unpacked)
 
 	filled := hardlinkedSlots(plan)
 	olds := map[int][]mediafiles.File{}
@@ -368,13 +373,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
 		return imp, err
 	}
-	swept := map[string]bool{}
-	for _, st := range plan {
-		if st.Method == "hardlink" && !swept[filepath.Dir(st.TargetPath)] {
-			swept[filepath.Dir(st.TargetPath)] = true
-			sweepStaleParts(filepath.Dir(st.TargetPath))
-		}
-	}
 	whole := func(f mediafiles.File) bool { return allIn(f.SlotIDs, filled) }
 	abs := func(f mediafiles.File) string { return filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)) }
 	save := func() error {
@@ -415,6 +413,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err := im.placeFiles(ctx, lf, imp, plan, resumable); err != nil {
 		return imp, err
 	}
+	im.copyRefused(ctx, imp, unpacked, firstSlot, ti.ID, d.ID, by)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
 	im.lateSideFiles(ctx, d, imp.ID)
 	for i, to := range heldFirst {
@@ -522,6 +521,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		ss.reason = sameNoRoom(ss.sl.LastReason, ss.reason)
 	}
 	if gone {
 		markGone(imp.Result)
