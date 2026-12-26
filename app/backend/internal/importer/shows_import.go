@@ -112,8 +112,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
 	showNaming := ns.ForShow(ti)
-	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"},
-		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
+	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show", SeasonNames: mediafiles.SeasonNamesOfTitle(ctx, db, ti.ID)},
+		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
 	}
@@ -139,6 +139,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if len(prior) == 1 && !dryRun {
 		restoreMoves(&prior[0])
 	}
+	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
 	defer cleanup()
 	cands = append(cands, unpacked...)
@@ -153,17 +154,21 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		t.videosComing = videosComing(d, cands, early)
+		t.videosComing, t.seen = videosComing(d, cands, early), seenCands(d)
 		t.oneVideo = videoFiles(cands)+t.videosComing == 1
 		plan = PlanEpisodes(cands, t)
 	}
 	plan = append(plan, bad...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
 	if music {
 		wholeAlbumSpace(plan, lowSpace)
+	} else if lowSpace != nil {
+		lowSpace.Rest = 0 // an episode is placed without the others
 	}
+	lowSpace.unpackToo(unpacked)
 
 	filled := hardlinkedSlots(plan)
 	olds := map[int][]mediafiles.File{}
@@ -211,7 +216,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if !music && copyWhy == "" {
-			facts := InspectFacts(plan[i].SourceFile)
+			facts := InspectFacts(plan[i].SourceFile, ti.Original())
 			inspected[plan[i].SourceFile] = facts
 			copyWhy = unreadOr(copyRefusal(ver, filepath.Base(plan[i].SourceFile), relName, "", facts), facts, plan[i].SourceFile)
 		}
@@ -365,13 +370,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
 		return imp, err
 	}
-	swept := map[string]bool{}
-	for _, st := range plan {
-		if st.Method == "hardlink" && !swept[filepath.Dir(st.TargetPath)] {
-			swept[filepath.Dir(st.TargetPath)] = true
-			sweepStaleParts(filepath.Dir(st.TargetPath))
-		}
-	}
 	whole := func(f mediafiles.File) bool { return allIn(f.SlotIDs, filled) }
 	abs := func(f mediafiles.File) string { return filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)) }
 	save := func() error {
@@ -412,6 +410,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	proof := imp.Result
 	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
 	keepProof(imp.Result, proof)
+	im.copyRefused(ctx, imp, unpacked, firstSlot, ti.ID, d.ID, by)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
 	im.lateSideFiles(ctx, d, imp.ID)
 	for i, to := range heldFirst {
@@ -521,6 +520,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		ss.reason = sameNoRoom(ss.sl.LastReason, ss.reason)
 	}
 	if gone {
 		markGone(imp.Result)
@@ -570,6 +570,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		short, shortWhy := []int64(nil), ""
 		for i, r := range imp.Result {
 			if r.Outcome != "placed" {
 				continue
@@ -603,6 +604,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 			if !music {
 				f.Languages = InspectedLanguages(inspected[step.SourceFile])
+				mediafiles.RecordReleaseQuality(f.MediaInfo, name, p)
 			}
 			if music {
 				f.Quality = mediafiles.Quality{Source: strings.TrimPrefix(strings.ToLower(filepath.Ext(step.SourceFile)), ".")}
@@ -627,7 +629,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if r.FellBack {
 				how += " (hardlink not possible)"
 			}
-			ge := mediafiles.ReachesGoodEnoughFor(mediafiles.JudgeName(name, f.MediaInfo), ti, pr.Body)
+			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), p.Group.Value, f.MediaInfo, ver, ti, pr.Body)
+			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
+				short, shortWhy = append(short, step.TargetSlotIDs...), why
+			}
 			for _, sid := range step.TargetSlotIDs {
 				ss := slots[sid]
 				if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", id, ge, sid); err != nil {
@@ -646,12 +651,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 						return err
 					}
 				}
-			}
-		}
-		var short []int64
-		for i, r := range imp.Result {
-			if lower[i] > 0 && r.Outcome == "placed" {
-				short = append(short, plan[i].TargetSlotIDs...)
 			}
 		}
 		var downFor []int64
@@ -716,7 +715,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if len(short) > 0 && d.ReleaseID != nil {
-			if err := notAgainForTx(tx, *d.ReleaseID, short); err != nil {
+			if err := notAgainForTx(tx, *d.ReleaseID, short, shortWhy); err != nil {
 				return err
 			}
 		}

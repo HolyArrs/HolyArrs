@@ -187,6 +187,33 @@ func OnNeverAdd(ctx context.Context, db database.Querier, tmdbID string) (bool, 
 	return n > 0, err
 }
 
+func removedTitleByIDSQL(idKind string) string {
+	// The JSON path is written out so SQLite uses the titles_<id> index.
+	return "SELECT id FROM titles WHERE kind = ? AND state = 'removed' AND json_extract(source_ids, '$." + idKind + "') = ? LIMIT 1"
+}
+
+// RemovedTitleByID reports whether a removed title of kind already has the
+// given external ID.
+func RemovedTitleByID(ctx context.Context, db database.Querier, kind, idKind, idValue string) (bool, error) {
+	if idValue == "" {
+		return false, nil
+	}
+	switch idKind {
+	case "tmdb", "tvdb", "tvmaze", "imdb":
+	default:
+		return false, nil
+	}
+	var id int64
+	err := db.QueryRowContext(ctx, removedTitleByIDSQL(idKind), kind, idValue).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
 // listForAdd is ListFolders, replaced in tests.
 var listForAdd = ListFolders
 
@@ -243,7 +270,7 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		return 0, err
 	}
 	if opt.Adopt != nil && opt.Adopt.File != "" {
-		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)))
+		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)), m.OriginalLanguage)
 		if edition := importer.ParsedEdition(path.Base(opt.Adopt.File)); edition != "" {
 			opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = edition, "name"
 		}

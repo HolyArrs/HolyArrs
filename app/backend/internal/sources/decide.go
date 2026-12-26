@@ -182,6 +182,10 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		outSince = movieOut(c.ti)
 	}
 	body := withVersionAudio(c.pr.Body, c.ver.AudioLanguages)
+	others, err := mediafiles.OtherCopies(ctx, s.Store.Read(), c.ver)
+	if err != nil {
+		return nil, nil, err
+	}
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
 	ms := make([]mediafiles.Match, len(all))
@@ -221,7 +225,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			rels[i].PolicyUpgrade = up
 		}
 		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, TurnedDown: turned,
-			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, Checks: checks}
+			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, OtherCopy: others[c.it.ID], Checks: checks}
 		if byID {
 			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
 		}
@@ -230,9 +234,10 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			rels[i].WholeMinutes = ref.Runtime
 		}
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], set)
-		vs[i] = copyChoiceVerdict(c.ti, c.ver, c.copyEdition, rels[i], mediafiles.Judge(rels[i], set, body), checks.NameShowsAudio)
+		vs[i] = copyChoiceVerdict(c.ti, c.ver, body.Language, c.copyEdition, rels[i], mediafiles.Judge(rels[i], set, body), checks.NameShowsAudio)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
+	s.refuseLive(ctx, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])
@@ -263,8 +268,8 @@ func otherMovieID(ti mediafiles.Title, it Item) bool {
 	return !sameMovieID(ti, it) && (it.TMDb > 0 && tmdb > 0 || it.IMDb != "" && imdb != "")
 }
 
-// overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, so a burst cannot pass the limit.
-func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now time.Time) (bool, string) {
+// overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, and so do the picked ones this pass chose and has not saved yet.
+func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now time.Time, picked int) (bool, string) {
 	l := src.Limits
 	if l.GrabsPerWindow <= 0 {
 		return false, ""
@@ -277,6 +282,7 @@ func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now tim
 
 	since := database.FormatTime(now.Add(-window))
 	n, err := picksSince(ctx, s.Store.Read(), src.ID, since)
+	n += picked
 	if err != nil || n < l.GrabsPerWindow {
 		return false, ""
 	}
@@ -344,7 +350,7 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		over, why := s.overGrabLimit(ctx, all[i].src, now)
+		over, why := s.overGrabLimit(ctx, all[i].src, now, 0)
 		if over {
 			vs[i].Outcome = "passed_over"
 			vs[i].HoldUntil = nil
@@ -396,6 +402,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.relID > 0 {
 				ids[i] = f.relID
+				if f.lost && state == "refused" {
+					continue // what refuses it now may pass, so it stays a loser (feedLosers)
+				}
 				// A judgement made again drops an earlier release-policy refusal for these Slots; a refusal still advised comes back as a failed reason.
 				fresh := map[string]any{}
 				for k, m := range bySlot {
@@ -405,7 +414,7 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 					}
 					fresh[k] = upd
 				}
-				if err := updateJudgedTx(tx, f.relID, state, hold, v, fresh, by); err != nil {
+				if err := updateJudgedTx(tx, f.relID, slotID, state, hold, v, fresh, by); err != nil {
 					return err
 				}
 				// A Release judged again keeps the counts it was judged with.
@@ -527,7 +536,7 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 		}
 		return pickReleaseTx(tx, releaseID, "chosen", nil, []int64{slotID}, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, []int64{slotID}, by)
 	return err
 }
 
@@ -555,18 +564,12 @@ func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name
 		}
 		return pickReleaseTx(tx, releaseID, "held", &until, []int64{slotID}, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, []int64{slotID}, by)
 	return err
 }
 
-// lostRace marks a Release that lost its Slot to another pick as passed over, unless it is already settled.
-func (s *Searcher) lostRace(ctx context.Context, releaseID int64, by domain.Actor) {
-	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		return passOverOpenTx(tx, releaseID, by)
-	})
-}
-
-// passOverHeldTx passes over the Slot's held Release unless it is the one to keep, and clears the hold.
+// passOverHeldTx ends the Slot's wait. The Release it waited on is passed over
+// too, unless it is the one to keep or another album or copy still waits on it.
 func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 	held, err := mediafiles.HeldReleaseOf(context.Background(), tx, slotID)
 	if err != nil {
@@ -577,19 +580,16 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 			return err
 		}
 	}
-	if held.Valid && held.Int64 != keep {
-		if err := passOverHeldReleaseTx(tx, held.Int64, by); err != nil {
-			return err
-		}
+	if err := mediafiles.ClearSlotHeldTx(tx, slotID); err != nil || !held.Valid || held.Int64 == keep {
+		return err
 	}
-	return mediafiles.ClearSlotHeldTx(tx, slotID)
+	if _, elsewhere, err := mediafiles.WaitersTx(tx, held.Int64, slotID); err != nil || elsewhere {
+		return err
+	}
+	return passOverHeldReleaseTx(tx, held.Int64, by)
 }
 
-// restState returns the state a Slot goes back to when it stays unsettled.
-func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
-	return restSlotState(from, c.hasFile)
-}
-
+// restSlotState returns the state a Slot goes back to when it stays unsettled.
 func restSlotState(from mediafiles.SlotState, hasFile bool) mediafiles.SlotState {
 	switch {
 	case from == mediafiles.SlotNotOutYet:

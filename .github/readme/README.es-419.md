@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: páginas del celular más ordenadas, descompresión más segura.** Los botones de plugins, los botones de orden, la lista de música y el tráiler de Explorar se ajustan mejor al celular, y las descargas esperan espacio libre antes de descomprimir. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: tus archivos están a salvo, y cinco idiomas nuevos.** Si se interrumpe a la mitad el traslado de un archivo o su reemplazo por una copia mejor, ya no lo pierdes. Las reglas "Nunca visto" cuentan desde el día en que llegó el archivo, y la app ahora también habla bielorruso, irlandés, luxemburgués, maltés y noruego nynorsk. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >
