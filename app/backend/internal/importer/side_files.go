@@ -129,10 +129,10 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		switch {
 		case strings.EqualFold(cstem, stem):
 		case len(cstem) > len(stem) && strings.EqualFold(cstem[:len(stem)+1], stem+"."):
-			tags = cstem[len(stem)+1:]
+			tags = withoutTitleWords(cstem[len(stem)+1:], "") // an episode's title can follow: "Show.S01E05.As.You.Were.en"
 		case short != stem && len(cstem) > len(short) && strings.EqualFold(cstem[:len(short)+1], short+"."):
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
-			tags = cstem[len(short)+1:]
+			tags = withoutTitleWords(cstem[len(short)+1:], "")
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
 			tags = withoutTitleWords(cstem, stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
@@ -153,36 +153,56 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 	return out
 }
 
-// titleWords are language codes and names that are also ordinary words, names
-// or release groups: "How to Be Single", "Mt.", "Lo-Fi", "Kir Royal", "[TG]".
-var titleWords = []string{"be", "mt", "eo", "ky", "kir", "lo", "lao", "tg"}
-
-func isTitleWord(w string) bool {
-	w, _, _ = strings.Cut(w, "-") // "lo-fi" reads as Lao too
-	return slices.Contains(titleWords, w)
+// titleWords are the language codes and names that film titles and release
+// names are full of ("How to Be Single", "Lo-Fi", "So Long", "[TG]"), each
+// with what may follow it when it does name a language ("ha-NG", "ht_HT").
+var titleWords = map[string]string{
+	"as": "in", "be": "by", "eo": "", "gd": "gb", "ha": "ng ne gh", "hat": "", "hau": "", "hausa": "", "haitian": "creole", "ht": "ht",
+	"ibo": "", "ig": "ng", "igbo": "", "jav": "", "kir": "", "ky": "kg", "lao": "", "lo": "la", "mg": "mg", "mt": "mt", "or": "in", "ori": "",
+	"sd": "pk in", "so": "so et ke dj", "som": "", "somali": "", "su": "id", "sun": "", "tg": "tj", "xhosa": "", "yo": "ng bj", "yor": "", "yoruba": "",
 }
 
-// withoutTitleWords drops them from a whole side file name unless they name the
-// subtitle's language there: as the last word, forced and the like aside, and
-// not one the video's name has too. "2_eo" has only the language.
+// releaseWords of them are also a quality or a group, which stand after a number too.
+var releaseWords = []string{"gd", "ht", "mg", "sd"}
+
+// withoutTitleWords drops the titleWords that don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
 	words, title := sideWords(side), sideWords(video)
-	last := len(words) - 1
-	for last > 0 && slices.Contains(sideTags, words[last]) {
-		last--
-	}
-	numbered := last == 1 && strings.Trim(words[0], "0123456789") == ""
 	var out []string
 	for i, w := range words {
-		if !isTitleWord(w) || i == last && (numbered || !slices.Contains(title, w)) {
+		code, _, _ := strings.Cut(w, "-")
+		if _, ok := titleWords[code]; !ok || namesLanguage(words, i, title) {
 			out = append(out, w)
 		}
 	}
 	return strings.Join(out, ".")
 }
 
-// sideTags are the words after a language that say what kind of subtitle it is.
-var sideTags = []string{"forced", "foreign", "hi", "cc", "sdh"}
+// namesLanguage says whether the title word at i names a language: at the end
+// of the name, alone or after a number, and not one the video's name has too.
+func namesLanguage(words []string, i int, title []string) bool {
+	code, region, _ := strings.Cut(words[i], "-")
+	regions := strings.Fields(titleWords[code])
+	if region != "" && !slices.Contains(regions, region) {
+		return false // "lo-fi", "yo-yo"
+	}
+	for j, w := range words[i+1:] {
+		_, err := strconv.Atoi(w) // a second copy: "so.1"
+		if !slices.Contains([]string{"forced", "foreign", "default", "hi", "cc", "sdh"}, w) && (err != nil || len(w) > 2) && (j > 0 || !slices.Contains(regions, w)) {
+			return false
+		}
+	}
+	if i == 1 && strings.Trim(words[0], "0123456789") == "" {
+		return true // a track: "2_eo"
+	}
+	if i > 0 && (slices.Contains(releaseWords, code) || !strings.ContainsAny(words[i-1], "0123456789")) {
+		return false
+	}
+	times := func(in []string) int {
+		return len(slices.DeleteFunc(slices.Clone(in), func(w string) bool { return w != words[i] }))
+	}
+	return times(words) > times(title)
+}
 
 // sideWords is a file name in lower case, split into words.
 func sideWords(name string) []string {
