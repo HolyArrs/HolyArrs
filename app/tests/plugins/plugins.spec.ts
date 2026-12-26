@@ -1219,7 +1219,7 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 }
 
 // The Languages tab: every language with its button, and the search narrows them.
-const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca'];
+const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca', 'be', 'ga', 'lb', 'mt', 'nn'];
 for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 	test(`add-ons: the Languages tab at ${width}x${height}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
@@ -1243,6 +1243,19 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 		// Always the list, as on Plugins and Themes; the filter menu has no View part.
 		await expect(page.getByTestId('languages-list')).toBeVisible();
 		await noSidewaysScroll(page);
+		// Add a language: the guide, the language files and the word list, and a prompt that names the hosted guide.
+		await page.getByRole('button', { name: 'Add a language' }).click();
+		const addSheet = page.getByTestId('plugins-add-sheet');
+		const repo = 'https://github.com/HolyArrs/HolyArrs-Languages';
+		await addSheet.getByTestId('plugins-add-dev').click();
+		await expect(addSheet.getByTestId('plugins-add-guide')).toHaveAttribute('href', `${repo}/blob/main/docs/making-languages.md`);
+		await expect(addSheet.getByTestId('plugins-add-template')).toHaveAttribute('href', `${repo}/tree/main/languages`);
+		await expect(addSheet.getByTestId('plugins-add-glossary')).toHaveAttribute('href', `${repo}/blob/main/docs/glossary.md`);
+		await addSheet.getByTestId('plugins-add-ai').click();
+		await expect(addSheet.getByTestId('plugins-add-prompt')).toContainText('Read https://holyarrs.com/ai/language.md, then help me');
+		await noSidewaysScroll(page);
+		await page.keyboard.press('Escape');
+		await expect(addSheet).toBeHidden();
 		await page.locator('input[placeholder="Search languages"]:visible').fill('german');
 		await expect(rows).toHaveCount(1);
 		await expect(rows).toContainText('Deutsch');

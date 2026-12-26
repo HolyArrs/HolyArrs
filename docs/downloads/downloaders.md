@@ -108,7 +108,8 @@ HolyArrs files its downloads under this category and only follows that category.
 |---|---|
 | qBittorrent | Made for you if missing |
 | SABnzbd | Must exist first, under Config > Categories |
-| Transmission, Deluge | Stored as a label |
+| Transmission | Stored as a label |
+| Deluge | Stored as a label, in lower case. In HolyArrs, use only lower-case letters a to z, digits, `-`, `_` and `.` |
 | rTorrent | Stored as the label in `d.custom1`, shown in ruTorrent's Label column |
 | aria2 | A folder, not a label: aria2's download folder plus the category. Two apps that use the same folder name share those downloads |
 | NZBGet | Sent as the download category |
@@ -157,7 +158,7 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 ### Give up on dead torrents sooner
 
-Under **When downloads go wrong**, open **Advanced: stalled, dead and removed downloads**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count.
+Under **When downloads go wrong**, open **Advanced: stalled, dead and removed downloads**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count, and neither does time when the computer was asleep or HolyArrs or the Downloader was off. The speed check also starts over when two or more downloads that had already started all stood still for the **Stalled after** time, as with a VPN that dropped. A shorter outage counts as slow.
 
 With **Remove failed downloads from the Downloader** off, a torrent that timed out can start downloading again later and give you a second copy. When sending a replacement for a single movie or episode, HolyArrs checks that qBittorrent shows the new torrent in the same category. Only then does it pause the old torrent if it is still waiting for its file list or still stalled at the same progress with no data moving. You can start it again in qBittorrent. Nothing is deleted.
 
@@ -167,7 +168,7 @@ This needs **HolyArrs can change this Downloader** and a Torznab Indexer or a pu
 
 A Torznab Indexer can pass along private torrents before qBittorrent knows they are private. To keep those magnets running, set a seeding goal on the Indexer or tag the torrent `holyarrs-keep` in qBittorrent.
 
-Decypharr works as a qBittorrent or SABnzbd Downloader.
+Decypharr works as a qBittorrent or SABnzbd Downloader. By default it makes links into a mounted drive instead of files. For those, add a path pair under [Paths](#paths), even if both sides are the same, and tick **Place a link instead of copying**. The drive must be at the same path in Decypharr, HolyArrs and your media server. Your media server also needs the download folder, at the same path as in HolyArrs.
 
 ## Follow a download
 
@@ -338,12 +339,12 @@ Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_sp
 
 1. Turn it on and enter each **Download folder** as HolyArrs sees it. A single mapped folder is filled in for you. Use a folder on the actual download drive.
 2. Enter an **Unpack folder** if the Downloader writes the output on another drive. Leave it empty for the same drive.
-3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. For a copy on the unpack drive, allow room for an extra copy. Leave that off for a move or hardlink.
+3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. When the import copies files to a Library folder on another drive, HolyArrs keeps that room on the Library drive by itself. Turn on the extra copy option as a fallback: it keeps the room on the unpack drive when HolyArrs knows of no such copy, or cannot measure the Library drive.
 4. Save. Check **Downloads** for **Waiting for space** and how much more room the Release needs.
 
 HolyArrs keeps the minimum free space from your file settings. It counts only the bytes still to download, estimates the output for Usenet and suspected archives, and uses the sizes in RAR headers when it unpacks. The estimate can be wrong. The final space check still applies.
 
-HolyArrs checks local folders on each drive together. Missing folders, network shares and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
+HolyArrs checks folders on each drive together. On a NAS share, a pool such as mergerfs or Unraid user shares, or a Windows drive in WSL2, it uses the free space the folder reports. A pool can report the space of all its disks together, so one disk can still fill up first. Missing folders and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
 
 ## Related
 

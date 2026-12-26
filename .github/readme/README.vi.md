@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: trang trên điện thoại gọn hơn, giải nén an toàn hơn.** Nút plugin, nút sắp xếp, danh sách nhạc và trailer của Khám phá vừa vặn hơn trên điện thoại, và các bản tải xuống chờ có chỗ trống trước khi giải nén. [Xem có gì mới](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: tệp của bạn luôn an toàn, thêm năm ngôn ngữ mới.** Dù việc di chuyển tệp hay thay bằng bản tốt hơn bị ngắt giữa chừng, bạn cũng không còn mất tệp nữa. Quy tắc "Chưa từng xem" tính từ ngày tệp về thư viện, và ứng dụng nay có thêm tiếng Belarus, tiếng Ireland, tiếng Luxembourg, tiếng Malta và tiếng Na Uy Nynorsk. [Xem có gì mới](https://holyarrs.com/whats-new/)
 
 > Mọi poster, trailer và điểm đánh giá trong HolyArrs của bạn đều đến từ một máy chủ do chính tôi vận hành và trả tiền, để nó luôn miễn phí cho mọi người. Nếu HolyArrs làm buổi xem phim của bạn vui hơn một chút, một lượt tài trợ sẽ giúp giữ đèn sáng cho tất cả chúng ta 💛
 >

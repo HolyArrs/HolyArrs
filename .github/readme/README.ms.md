@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: halaman telefon lebih kemas, pembongkaran lebih selamat.** Butang plugin, butang isih, senarai muzik dan treler Teroka muat lebih baik pada telefon, dan muat turun menunggu ruang kosong sebelum dibongkar. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: fail anda kekal selamat, dan ada lima bahasa baharu.** Jika pemindahan fail atau penggantian dengan salinan yang lebih baik terhenti separuh jalan, anda tidak lagi kehilangan fail. Peraturan "Tidak pernah ditonton" mengira hari dari tarikh fail tiba, dan aplikasi kini juga tersedia dalam bahasa Belarus, Ireland, Luxembourg, Malta dan Norway Nynorsk. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
 
 > Setiap poster, treler dan skor dalam HolyArrs anda datang daripada pelayan yang saya jalankan dan bayar sendiri, supaya ia kekal percuma untuk semua orang. Jika HolyArrs menjadikan malam menonton filem anda sedikit lebih baik, seorang penaja membantu menghidupkan lampu untuk kita semua 💛
 >

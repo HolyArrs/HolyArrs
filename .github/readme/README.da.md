@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: ryddigere telefonsider, sikrere udpakning.** Plugin-knapper, sorteringsknapper, musiklisten og Udforsk-traileren passer bedre på telefoner, og downloads venter på ledig plads, før de pakkes ud. [Se hvad der er nyt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: dine filer er i sikkerhed, og fem nye sprog.** En flytning eller en opgradering til en bedre kopi, der bliver afbrudt, koster dig ikke længere en fil, regler med "Aldrig set" tæller fra den dag, en fil kom ind, og appen taler nu også belarusisk, irsk, luxembourgsk, maltesisk og nynorsk. [Se hvad der er nyt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og score i dit HolyArrs kommer fra en server, som jeg selv kører og betaler for, så det forbliver gratis for alle. Hvis HolyArrs har gjort din filmaften lidt bedre, holder en sponsor lyset tændt for os alle sammen 💛
 >
