@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 )
 
@@ -206,5 +207,50 @@ func TestPluginEngineServedListsEverything(t *testing.T) {
 	own := &PluginEngine{Broker: b, Plugin: "transmission", Wait: time.Second}
 	if _, err := own.ListAll(ctx); !errors.Is(err, downloads.ErrNotSupported) || len(ops) != 0 {
 		t.Fatalf("a Downloader of the plugin's own kind: %v, jobs sent %v", err, ops)
+	}
+}
+
+// The Source's seed goal reaches the plugin as the parts the Source set.
+func TestPluginEngineServedSeedGoal(t *testing.T) {
+	b := newTestBroker(map[string][]string{"transmission": {"sources.downloader"}})
+	var got []string
+	stub(t, b, "transmission", Downloader, func(j Job) Answer {
+		var p map[string]json.RawMessage
+		_ = json.Unmarshal(j.Payload, &p)
+		if p["downloader"] == nil {
+			return Answer{Error: "no Downloader"}
+		}
+		delete(p, "downloader")
+		rest, _ := json.Marshal(p)
+		got = append(got, j.Op+" "+string(rest))
+		return Answer{Data: json.RawMessage(`{}`)}
+	})
+	served := &PluginEngine{Broker: b, Plugin: "transmission", Conn: &downloads.PluginConn{ID: 1, URL: "http://t:9091"}, Wait: time.Second}
+	ratio, minutes := 1.5, 90
+	for _, g := range []domain.SeedGoal{{Ratio: &ratio, Minutes: &minutes}, {Minutes: &minutes}, {}} {
+		if err := served.SetSeedGoal(context.Background(), "abcd", g); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := []string{`seed_goal {"id":"abcd","minutes":90,"ratio":1.5}`, `seed_goal {"id":"abcd","minutes":90}`}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %q", got)
+	}
+	own := &PluginEngine{Broker: b, Plugin: "transmission", Wait: time.Second}
+	if err := own.SetSeedGoal(context.Background(), "abcd", domain.SeedGoal{Ratio: &ratio}); !errors.Is(err, downloads.ErrNotSupported) || len(got) != 2 {
+		t.Fatalf("a plugin's own kind: %v %q", err, got)
+	}
+}
+
+// The other labels reach HolyArrs as Tags, where holyarrs-keep is read.
+func TestPluginEngineServedKeepsTags(t *testing.T) {
+	b := newTestBroker(map[string][]string{"transmission": {"sources.downloader"}})
+	stub(t, b, "transmission", Downloader, func(Job) Answer {
+		return Answer{Data: json.RawMessage(`{"ID":"abcd","Category":"holyarrs","Tags":["holyarrs-keep"]}`)}
+	})
+	served := &PluginEngine{Broker: b, Plugin: "transmission", Conn: &downloads.PluginConn{ID: 1, URL: "http://t:9091"}, Wait: time.Second}
+	j, err := served.Get(context.Background(), "abcd")
+	if err != nil || !reflect.DeepEqual(j.Tags, []string{downloads.KeepTag}) {
+		t.Fatalf("job %+v %v", j, err)
 	}
 }

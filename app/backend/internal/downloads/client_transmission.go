@@ -273,11 +273,11 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 	return got, nil
 }
 
-// setSeedGoal sets one torrent's own ratio and idle limits in Transmission
+// SetSeedGoal sets one torrent's own ratio and idle limits in Transmission
 // (mode 1 overrides the global ones). Transmission has no seed-time limit, so
 // the seed time becomes its idle limit, as the arr apps do: it never stops
 // seeding before that many minutes have passed.
-func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
+func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
 	id = strings.ToLower(id)
 	if !releasename.ValidInfoHash(id) {
 		return errBadHash

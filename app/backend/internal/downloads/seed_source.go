@@ -60,9 +60,10 @@ func releaseIsPack(rel domain.Release) bool {
 	return false
 }
 
-// seedGoalSetter sets a torrent's own seeding goal (Transmission).
+// seedGoalSetter sets a torrent's own seeding goal (Transmission, built in or
+// served by a plugin).
 type seedGoalSetter interface {
-	setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error
+	SetSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error
 }
 
 // pushSeedGoal hands a new torrent its Source's goal, so the client stops
@@ -83,7 +84,7 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 			if !ok {
 				return nil
 			}
-			return sg.setSeedGoal(ctx, d.ExternalID, *g)
+			return sg.SetSeedGoal(ctx, d.ExternalID, *g)
 		})
 	} else {
 		l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}

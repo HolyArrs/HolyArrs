@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 )
 
@@ -202,6 +203,23 @@ func (e *PluginEngine) PauseItem(ctx context.Context, id string) error {
 // ResumeItem resumes one download.
 func (e *PluginEngine) ResumeItem(ctx context.Context, id string) error {
 	return e.call(ctx, "resume", map[string]string{"id": id}, nil)
+}
+
+// SetSeedGoal hands a served Downloader's torrent the seed goal of its Source,
+// as the built-in code does. A goal left out is not sent.
+func (e *PluginEngine) SetSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
+	if e.Conn == nil {
+		return downloads.ErrNotSupported // the plugin's own kind has no such job
+	}
+	if g.Ratio == nil && g.Minutes == nil {
+		return nil
+	}
+	in := struct {
+		ID      string   `json:"id"`
+		Ratio   *float64 `json:"ratio,omitempty"`
+		Minutes *int     `json:"minutes,omitempty"`
+	}{id, g.Ratio, g.Minutes}
+	return e.call(ctx, "seed_goal", in, nil)
 }
 
 // withDownloader adds the Downloader to a job's fields. Jobs stay one flat

@@ -708,6 +708,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	hosted.Service.SetLocalMusic(pkgs)
 	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
+	pe.Removed = pluginRemoved(ctx, dm)
 	pluginEvents.Store(pe)
 	uc.MetadataOn, uc.AddonUpdatesOn = hosted.Modes.Server, pe.AutoUpdatesOn
 	defer pe.StopAll()

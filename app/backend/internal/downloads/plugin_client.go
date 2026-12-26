@@ -1,10 +1,13 @@
 package downloads
 
 import (
+	"context"
+	"database/sql"
 	"regexp"
 	"strings"
 	"unicode"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
@@ -55,6 +58,40 @@ func (m *Manager) pluginServed(d domain.Downloader) bool {
 // newPlugin says plugin would be handed a sign-in it does not have yet. Going
 // back to the built-in code hands it to nobody new.
 func newPlugin(plugin, saved string) bool { return plugin != "" && plugin != saved }
+
+// PluginRemoved gives every Downloader the removed plugin served back to the
+// built-in code. A name left behind would hand the saved password to whatever
+// is installed under that id next.
+func (m *Manager) PluginRemoved(ctx context.Context, plugin string) error {
+	var ids []int64
+	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
+		ids = nil
+		ds, err := database.Select[domain.Downloader](ctx, tx, "downloaders", "plugin = ?", plugin)
+		if err != nil {
+			return err
+		}
+		for _, d := range ds {
+			d.Plugin = ""
+			// Any rest or error was about reaching the plugin.
+			d.BackoffUntil, d.FailCount, d.LastError = nil, 0, ""
+			if d.State != "disabled" {
+				d.State = "ok"
+			}
+			if err := database.Update(tx, "downloaders", &d, domain.System); err != nil {
+				return err
+			}
+			ids = append(ids, d.ID)
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	for _, id := range ids {
+		m.Forget(id)
+	}
+	return nil
+}
 
 // pluginKey says s can be a plugin client's key for one item: any short text
 // without control characters (slskd uses UUIDs).

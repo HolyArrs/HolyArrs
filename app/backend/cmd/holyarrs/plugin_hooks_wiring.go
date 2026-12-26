@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -204,6 +205,16 @@ func pluginServed(reg *hooks.Registry) func(plugin string, c downloads.PluginCon
 	}
 	return func(plugin string, c downloads.PluginConn) downloads.Engine {
 		return &hooks.PluginEngine{Broker: reg.Broker, Plugin: plugin, Conn: &c}
+	}
+}
+
+// pluginRemoved takes a removed plugin's name off its Downloaders, also while
+// the downloader_plugins switch is off.
+func pluginRemoved(ctx context.Context, dm *downloads.Manager) func(id string) {
+	return func(id string) {
+		if err := dm.PluginRemoved(ctx, id); err != nil {
+			log.Printf("plugins: warning: %s was removed, but a Downloader may still name it: %v", id, err)
+		}
 	}
 }
 

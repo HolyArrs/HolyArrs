@@ -178,7 +178,10 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		}
 		var magnet string
 		if file, magnet, err = fetchGrabLinkHeader(ctx, link, limit, rt, sourceLocalHost(src.URL, allowLocal), hdr); err == nil && magnet != "" {
-			link, _, err = safeMagnet(magnet, allowLocal)
+			if link, _, err = safeMagnet(magnet, allowLocal); err == nil && hash == "" {
+				// The Release named no hash, and a Downloader takes a magnet only with it.
+				hash = linkHash(link)
+			}
 		}
 		if err != nil {
 			return "", false, err

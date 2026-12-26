@@ -3,6 +3,8 @@ package downloads
 import (
 	"bytes"
 	"context"
+	"encoding/base32"
+	"encoding/hex"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -244,5 +246,91 @@ func TestPluginServeWithoutAPasswordAsksNothing(t *testing.T) {
 	m := &Manager{PluginServe: func(string, PluginConn) Engine { return &pluginClient{} }}
 	if _, _, err := m.CheckTyped(context.Background(), saved, Input{Name: "T", Plugin: &plugin}); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// A link that redirects to a magnet gives the hash the Release did not name.
+func TestGrabToPluginServedTransmissionReadsTheMagnetsHash(t *testing.T) {
+	for name, xt := range map[string]string{"hex": strings.ToUpper(hash), "base32": hashB32(t, hash)} {
+		t.Run(name, func(t *testing.T) {
+			w, m := setup(t)
+			w.exec(t, "UPDATE downloaders SET adapter = 'transmission', plugin = 'transmission'")
+			w.exec(t, "UPDATE sources SET url = 'plugin://idx', allow_local_network = 0")
+			w.exec(t, "UPDATE releases SET link_ref = 'plugin://idx/get?id=1', info_hash = NULL WHERE id = ?", w.relID)
+			client := &pluginClient{}
+			m.Engine = nil
+			m.PluginServe = func(string, PluginConn) Engine { return client }
+			m.SourceTransport = func(context.Context, domain.Source) (http.RoundTripper, error) {
+				return rtFunc(func(r *http.Request) (*http.Response, error) {
+					return &http.Response{StatusCode: 302, Header: http.Header{"Location": {"magnet:?xt=urn:btih:" + xt + "&dn=x"}},
+						Body: io.NopCloser(strings.NewReader("")), Request: r}, nil
+				}), nil
+			}
+			if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if len(client.adds) != 1 || !strings.HasPrefix(client.adds[0].URL, "magnet:") || client.adds[0].InfoHash != hash {
+				t.Fatalf("plugin got %+v", client.adds)
+			}
+		})
+	}
+}
+
+func hashB32(t *testing.T, h string) string {
+	t.Helper()
+	b, err := hex.DecodeString(h)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return base32.StdEncoding.EncodeToString(b)
+}
+
+// Removing a plugin takes its name off its Downloaders and leaves the others.
+func TestPluginRemovedFreesItsDownloaders(t *testing.T) {
+	w, m := setup(t)
+	w.exec(t, "UPDATE downloaders SET adapter = 'transmission', plugin = 'transmission', state = 'unreachable', fail_count = 3, last_error = 'the plugin is not running'")
+	read := func() (d domain.Downloader) {
+		t.Helper()
+		ds, err := database.Select[domain.Downloader](context.Background(), w.s.Read(), "downloaders", "1 = 1")
+		if err != nil || len(ds) == 0 {
+			t.Fatal(err)
+		}
+		return ds[0]
+	}
+	if err := m.PluginRemoved(context.Background(), "other"); err != nil {
+		t.Fatal(err)
+	}
+	if d := read(); d.Plugin != "transmission" || d.FailCount != 3 {
+		t.Fatalf("another plugin's removal changed it: %+v", d)
+	}
+	if err := m.PluginRemoved(context.Background(), "transmission"); err != nil {
+		t.Fatal(err)
+	}
+	if d := read(); d.Plugin != "" || d.State != "ok" || d.FailCount != 0 || d.LastError != "" {
+		t.Fatalf("still tied to the plugin: %+v", d)
+	}
+}
+
+// route: PUT /api/v1/downloaders/{id}
+// With the switch off again a plugin's name can be cleared, never set.
+func TestPluginServeClearsWhileHeld(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	plugin := "transmission"
+	saved, err := Add(context.Background(), s, nil, Input{Name: "T", Adapter: "transmission", URL: "http://transmission:9091", Plugin: &plugin}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	off := webRig(t, &Web{Store: s, Metadata: metadata.Lab(), Downloads: &Manager{Store: s}})
+	for _, c := range []struct{ send, want string }{{"other", "transmission"}, {"", ""}, {"transmission", ""}} {
+		var got DownloaderView
+		_ = json.Unmarshal(do(t, "PUT", off.URL+"/api/v1/downloaders/"+itoa(saved.ID), body(map[string]any{"name": "T", "plugin": c.send}), 200), &got)
+		if got.Plugin != c.want {
+			t.Fatalf("sent %q: plugin %q, want %q", c.send, got.Plugin, c.want)
+		}
 	}
 }

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -184,9 +185,10 @@ func readDownloader(w http.ResponseWriter, r *http.Request) (Input, bool) {
 }
 
 // keepPluginHeld drops the plugin field while the downloader_plugins switch
-// is off, so a hidden feature cannot be set through the API.
+// is off, so a hidden feature cannot be set through the API. Clearing it still
+// works, so a name saved while the switch was on can go.
 func (a *Web) keepPluginHeld(in *Input) {
-	if a.Manager().PluginServe == nil {
+	if a.Manager().PluginServe == nil && in.Plugin != nil && strings.TrimSpace(*in.Plugin) != "" {
 		in.Plugin = nil
 	}
 }
