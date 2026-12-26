@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -75,19 +76,30 @@ func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryF
 
 // knownFilesSeen says the files the Library knows in lf are on disk: at least
 // half of the first ones. One alone proves nothing, it may have landed on the
-// disk under the drive. Nor does a file of another size: an upgrade under the
-// same name may have landed there. Without present files, a held one is enough.
+// disk under the drive. Nor does another file at a place where an import is
+// putting one now: that one may have landed there. Without present files, a held
+// one is enough.
 func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
 	known, err := mediafiles.PresentFilesIn(ctx, db, lf.ID, 50)
 	if err != nil {
 		return false, err
 	}
+	placing, err := mediafiles.PlacingTargets(ctx, db)
+	if err != nil {
+		return false, err
+	}
 	seen := 0
 	for _, f := range known {
-		fi, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)))
-		if err == nil && (fi.Mode().IsRegular() && fi.Size() == f.Size || fi.Mode()&os.ModeSymlink != 0) { // a link has a size of its own
-			seen++
+		p := filepath.Join(lf.Path, filepath.FromSlash(f.Path))
+		if _, err := os.Lstat(p); err != nil {
+			continue
 		}
+		if slices.Contains(placing, p) {
+			if fi, err := os.Stat(p); err != nil || fi.Size() != f.Size {
+				continue
+			}
+		}
+		seen++
 	}
 	if len(known) > 0 {
 		return seen >= (len(known)+1)/2, nil

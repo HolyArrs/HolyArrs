@@ -212,3 +212,43 @@ func TestEmptyFolderWithKnownFilesCanBeTaken(t *testing.T) {
 		t.Fatalf("%+v %v", n, err)
 	}
 }
+
+// The files no rescan knows go last. When the drive goes away by then they stay
+// in the old folder.
+func TestLooseFilesStayWithoutTheNewDrive(t *testing.T) {
+	w := newMoveWorld(t, "movie", duneDir+"/a.mkv")
+	for _, n := range []string{"b-extra.txt", "c-extra.txt"} {
+		writeFile(t, w.at(w.from, duneDir+"/"+n), n)
+	}
+	w.twoDisks(func(_, to string) error {
+		if filepath.Base(to) != "b-extra.txt" {
+			return nil
+		}
+		dropDrive(t, w.to.Path)
+		return os.MkdirAll(filepath.Dir(to), 0o755)
+	})
+	if j := w.move(1); j.State != "done" {
+		t.Fatalf("job %s: %+v", j.State, j.Error)
+	}
+	for _, n := range []string{"b-extra.txt", "c-extra.txt", "poster.jpg"} {
+		if _, err := os.Lstat(w.at(w.from, duneDir+"/"+n)); err != nil {
+			t.Errorf("%s left the old folder: %v", n, err)
+		}
+	}
+}
+
+// The folder under a drive can be one HolyArrs cannot write to. Both checks say
+// the same about it, so it does not go back and forth.
+func TestReadOnlyFolderUnderADriveIsAnotherDrive(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	readOnly := Health{State: "read_only", Reason: "cannot write here"}
+	if h := checkDrive(ctx, s, lf, readOnly); h.State != "read_only" {
+		t.Fatalf("%+v with its marker", h)
+	}
+	dropDrive(t, lf.Path)
+	if h := checkDrive(ctx, s, lf, readOnly); h.State != "missing" || h.Reason != otherDriveNote {
+		t.Fatalf("%+v without its drive", h)
+	}
+}

@@ -24,11 +24,10 @@ func lostDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFold
 // checkDrive adds to a folder check whether the right drive is there. A folder
 // that shows it is gets its marker when it has none.
 func checkDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFolder, h Health) Health {
-	if !h.Usable() {
-		return h
-	}
-	if lostDrive(ctx, s, lf) {
+	if h.State != "missing" && lostDrive(ctx, s, lf) { // the folder under a drive is often read-only
 		h.State, h.Reason = "missing", otherDriveNote
+	}
+	if !h.Usable() {
 		return h
 	}
 	mark := importer.KeepMarked

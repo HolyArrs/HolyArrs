@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -133,15 +134,14 @@ func (im *Importer) folderThere(ctx context.Context, lf mediafiles.LibraryFolder
 // and the import does it again once the drive is back. A file that was moved
 // goes back at once, while it can still be reached.
 func (im *Importer) stillThere(ctx context.Context, lf mediafiles.LibraryFolder, imp *mediafiles.Import, by domain.Actor) error {
+	ctx = context.WithoutCancel(ctx) // a drive often goes away while the app stops
 	seen, err := driveSeen(ctx, im.Store.Read(), lf, imp)
-	if err != nil {
-		return err
+	if err == nil && !seen {
+		err = im.folderThere(ctx, lf, false, *imp.DownloadID, by)
 	}
-	if !seen {
-		if err := im.folderThere(ctx, lf, false, *imp.DownloadID, by); err != nil {
-			restoreMoves(imp)
-			return err
-		}
+	if err != nil {
+		restoreMoves(imp)
+		return err
 	}
 	if crashAt != nil {
 		return crashAt("placed")
@@ -165,4 +165,26 @@ func driveSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFo
 		}
 	}
 	return false, nil
+}
+
+// placeByHand is place for a file a person imports. When the drive went away
+// meanwhile, the file it made goes again and the original stays. held is where
+// the old copy was set aside, if there was one.
+func (im *Importer) placeByHand(ctx context.Context, lf mediafiles.LibraryFolder, held string, st mediafiles.PlanStep, ops Ops) mediafiles.PlaceResult {
+	_, before := os.Lstat(st.TargetPath)
+	res := place(st, ops, time.Time{})
+	if res.Outcome != "placed" {
+		return res
+	}
+	seen, err := driveSeen(ctx, im.Store.Read(), lf, &mediafiles.Import{Result: []mediafiles.PlaceResult{{HeldAside: held}}})
+	if err == nil && !seen {
+		err = FolderThere(ctx, im.Store.Read(), lf)
+	}
+	if err != nil {
+		if errors.Is(before, os.ErrNotExist) {
+			_ = os.Remove(st.TargetPath)
+		}
+		return mediafiles.PlaceResult{SourceFile: st.SourceFile, PlacedBy: "none", Outcome: "refused", Error: err.Error()}
+	}
+	return res
 }

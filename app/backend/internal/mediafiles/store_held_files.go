@@ -81,3 +81,15 @@ func PresentFilesIn(ctx context.Context, db database.Querier, libraryFolderID in
 	err := json.Unmarshal([]byte(raw), &out)
 	return out, err
 }
+
+// PlacingTargets lists where imports that are not over yet put their files.
+func PlacingTargets(ctx context.Context, db database.Querier) ([]string, error) {
+	var raw string
+	if err := db.QueryRowContext(ctx, `SELECT json_group_array(json_extract(p.value, '$.target_path')) FROM imports i, json_each(i.plan) p
+		WHERE i.state = 'placing' AND json_extract(p.value, '$.target_path') != ''`).Scan(&raw); err != nil {
+		return nil, err
+	}
+	var out []string
+	err := json.Unmarshal([]byte(raw), &out)
+	return out, err
+}

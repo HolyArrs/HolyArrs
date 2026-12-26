@@ -242,6 +242,19 @@ func TestFolderMarkerCases(t *testing.T) {
 		write(t, filepath.Join(w.lib, "stray.mkv"), 10)
 		there(t, w.s, lf, false)
 	})
+	t.Run("files a person tagged again still show the drive", func(t *testing.T) {
+		w, _, _ := upgradeWorld(t, "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS", "Dune.Part.Two.2024.2160p.WEB.H264-HOLYARRS",
+			"Dune.Part.Two.2024.720p.WEB.H264-OTHER")
+		lf := folderAt(t, w.s, w.lib)
+		DropMarker(w.lib, mark(t, w.s, lf))
+		if err := w.s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE files SET size = size + 1"); return err }); err != nil {
+			t.Fatal(err)
+		}
+		there(t, w.s, lf, true)
+		if err := KeepMarked(ctx, w.s, lf); err != nil || !markerSeen(w.lib, markerOf(t, w.s, lf)) {
+			t.Fatalf("no new marker: %v", err)
+		}
+	})
 	t.Run("a folder from before is judged as before", func(t *testing.T) {
 		w := setup(t)
 		lf := folderAt(t, w.s, w.lib)
@@ -310,6 +323,53 @@ func TestImportWhileDriveGoesAway(t *testing.T) {
 		if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
 			t.Fatalf("E%d is not in the Library", e)
 		}
+	}
+}
+
+// The drive often goes away because the PC shuts down, which stops the import
+// too: the only copy of a moved file still goes back.
+func TestMovedFileGoesBackWhenTheAppStops(t *testing.T) {
+	w := usenetWorld(t)
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	ctx, stop := context.WithCancel(context.Background())
+	im := &Importer{Store: w.s, MayMove: mayMove, Ops: Ops{Move: func(from, to string) error {
+		unmount(t, w.lib)
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return err
+		}
+		defer stop()
+		return renameNoReplace(from, to)
+	}}}
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err == nil {
+		t.Fatal("no error")
+	}
+	if !exists(filepath.Join(w.dl, relName+".mkv")) {
+		t.Fatal("the only copy stayed under the drive")
+	}
+}
+
+// An import by hand that moves a file keeps the original when the drive goes away.
+func TestByHandKeepsTheOriginalWithoutItsDrive(t *testing.T) {
+	w := setup(t)
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE slots SET state = 'wanted'"); return err }); err != nil {
+		t.Fatal(err)
+	}
+	src, to := filepath.Join(w.dl, relName+".mkv"), ""
+	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, target string) error {
+		to = target
+		unmount(t, w.lib)
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		return os.Link(from, target)
+	}}}
+	res, err := im.ImportByHand(context.Background(), []ByHandItem{{Path: src, SlotID: w.slotID, Mode: "move"}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Outcome != "refused" || to == "" {
+		t.Fatalf("%+v %v", res, err)
+	}
+	if !exists(src) || exists(to) {
+		t.Fatalf("original there %v, file under the drive %v", exists(src), exists(to))
 	}
 }
 
