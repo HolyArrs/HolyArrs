@@ -142,7 +142,7 @@ func (im *Importer) placeFiles(ctx context.Context, lf mediafiles.LibraryFolder,
 	keepProof(imp.Result, proof)
 	if err != nil {
 		log.Printf("importer: download %d waits: %v", *imp.DownloadID, err)
-		restoreMoves(imp)
+		im.restoreMoves(ctx, lf, imp)
 	}
 	return err
 }

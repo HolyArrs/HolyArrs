@@ -179,7 +179,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		return nil, err
 	}
 	if len(prior) == 1 && !dryRun {
-		restoreMoves(&prior[0]) // first: one under a drive that is still away can be reached only now
+		im.restoreMoves(ctx, lf, &prior[0]) // first: one under a drive that is still away can be reached only now
 		// Still away: what the first try wrote down stays as it is.
 		if err := im.folderThere(ctx, lf, false, d.ID, by); err != nil {
 			return nil, err

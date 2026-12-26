@@ -137,7 +137,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		return nil, err
 	}
 	if len(prior) == 1 && !dryRun {
-		restoreMoves(&prior[0])
+		im.restoreMoves(ctx, lf, &prior[0])
 		if err := im.folderThere(ctx, lf, false, d.ID, by); err != nil {
 			return nil, err
 		}

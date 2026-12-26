@@ -33,6 +33,12 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearDone(ctx, downloadID)
 		return
 	}
+	// So is the file of an episode that still waits, on its card or for its
+	// import. Placing the last one asks for the clear again.
+	if wait, err := mediafiles.SlotsWaiting(ctx, m.Store.Read(), d.ID); err != nil || wait {
+		m.clearDone(ctx, downloadID)
+		return
+	}
 	var dr domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
