@@ -96,7 +96,7 @@ func TestLang_MeetsUsesRegion(t *testing.T) {
 	}
 }
 
-// Up to 1.4.15 every Kurdish file was "ku" (#2957).
+// Up to 1.4.15 every Kurdish file was "ku".
 func TestLang_KurdishTakesSorani(t *testing.T) {
 	for in, want := range map[string]string{"ckb": "ckb", "ku-IQ": "ckb", "ku-Arab": "ckb", "ku-Arab-IQ": "ckb", "Sorani": "ckb", "Kurdish (Sorani)": "ckb", "ku": "ku", "kur": "ku", "ku-TR": "ku", "Kurdish": "ku"} {
 		if got := NormLanguage(in); got != want {
