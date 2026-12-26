@@ -63,6 +63,7 @@ func TestMusicSourceLimiterInterval(t *testing.T) {
 		wantEvery time.Duration
 	}{
 		{"custom URL unset ignores interval", "", "100ms", 0},
+		{"musicbrainz.org itself keeps default", "https://musicbrainz.org", "100ms", 0},
 		{"custom URL applies interval", "http://mirror.lan:5000", "100ms", 100 * time.Millisecond},
 		{"empty interval keeps default", "http://mirror.lan:5000", "", 0},
 		{"invalid interval keeps default", "http://mirror.lan:5000", "slow", 0},
@@ -90,5 +91,43 @@ func TestMusicSourceLimiterInterval(t *testing.T) {
 				t.Fatalf("MemberEvery = %s, want default", m.Limiter.MemberEvery)
 			}
 		})
+	}
+}
+
+// The public MusicBrainz keeps its one request a second whatever is set,
+// and a pause that is not used always says why.
+func TestMusicBrainzPause(t *testing.T) {
+	own := "http://mirror.lan:5000"
+	for _, c := range []struct {
+		address, interval string
+		want              time.Duration
+		says              bool
+	}{
+		{own, "100ms", 100 * time.Millisecond, false},
+		{" " + own + "/ ", " 2s ", 2 * time.Second, false},
+		{"http://10.0.0.5:5000", "1ms", time.Millisecond, false},
+		{"https://notmusicbrainz.org", "10ms", 10 * time.Millisecond, false},
+		{"https://musicbrainz.org.example.com", "10ms", 10 * time.Millisecond, false},
+		{own, "", 0, false},
+		{"", "", 0, false},
+		{"https://musicbrainz.org", "", 0, false},
+		{"", "10ms", 0, true},
+		{" ", "10ms", 0, true},
+		{"https://musicbrainz.org", "10ms", 0, true},
+		{" https://musicbrainz.org/", "10ms", 0, true},
+		{"https://musicbrainz.org:443/", "10ms", 0, true},
+		{"https://a:b@MusicBrainz.org./", "10ms", 0, true},
+		{"https://beta.musicbrainz.org", "10ms", 0, true},
+		{"musicbrainz.org", "10ms", 0, true},
+		{own, "100", 0, true},
+		{own, "0.1", 0, true},
+		{own, "0", 0, true},
+		{own, "-1s", 0, true},
+		{own, "slow", 0, true},
+	} {
+		got, ignored := musicBrainzPause(c.address, c.interval)
+		if got != c.want || (ignored != "") != c.says {
+			t.Errorf("address %q, interval %q: pause %s, says %q; want %s, says something %v", c.address, c.interval, got, ignored, c.want, c.says)
+		}
 	}
 }
