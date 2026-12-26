@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -97,6 +99,17 @@ func checkLeftOut(t *testing.T, s *database.Store, titleID int64, out trackRow, 
 	}
 }
 
+// saveKinds saves the artist's album kinds and runs the refresh that follows.
+func saveKinds(t *testing.T, svc *Service, titleID int64, types ...string) {
+	t.Helper()
+	if _, _, err := svc.SetArtistChoices(context.Background(), titleID, ArtistChoices{AlbumTypes: types}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.RefreshArtist(context.Background(), titleID, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestArtistTotalsSkipAReleaseLeftOut(t *testing.T) {
 	svc, s, fm, _ := musicService(t)
 	ctx := context.Background()
@@ -108,19 +121,11 @@ func TestArtistTotalsSkipAReleaseLeftOut(t *testing.T) {
 	if want != (ArtistTotals{Tracks: 6, Missing: 6}) || sumCounted(t, s, id) != want {
 		t.Fatalf("totals before %+v, albums %+v", want, sumCounted(t, s, id))
 	}
-	kinds := func(types string) {
+	kinds := func(types ...string) {
 		t.Helper()
-		if err := s.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE titles SET music_types = ? WHERE id = ?", types, id)
-			return err
-		}); err != nil {
-			t.Fatal(err)
-		}
-		if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
-			t.Fatal(err)
-		}
+		saveKinds(t, svc, id, types...)
 	}
-	kinds(`["album","ep","single"]`)
+	kinds("album", "ep", "single")
 	single := albumsOf(t, s, id)[rgSingle]
 	held := tracksOf(t, s, single.ID)
 	if len(held) != 1 || trackCounts(t, s, id).Tracks != 7 {
@@ -131,7 +136,7 @@ func TestArtistTotalsSkipAReleaseLeftOut(t *testing.T) {
 	if _, err := svc.SetAlbum(ctx, single.ID, &off, 0, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	kinds(`["album","ep"]`)
+	kinds("album", "ep")
 	held = tracksOf(t, s, single.ID)
 	if albumsOf(t, s, id)[rgSingle].Included || len(held) != 1 || !held[0].Dropped {
 		t.Fatalf("single left out %+v", held)
@@ -261,15 +266,9 @@ func TestArtistTotalsCountAReleaseIncludedAgain(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			kinds := func(types string) {
+			kinds := func(types ...string) {
 				t.Helper()
-				if err := s.Write(ctx, func(tx *sql.Tx) error {
-					_, err := tx.Exec("UPDATE titles SET music_types = ? WHERE id = ?", types, id)
-					return err
-				}); err != nil {
-					t.Fatal(err)
-				}
-				refresh()
+				saveKinds(t, svc, id, types...)
 			}
 			off := false
 			for _, a := range albumsOf(t, s, id) {
@@ -282,7 +281,7 @@ func TestArtistTotalsCountAReleaseIncludedAgain(t *testing.T) {
 			kept := fm.pressings
 			fm.pressings = map[string][]metadata.Pressing{}
 			fm.mu.Unlock()
-			kinds(`["ep"]`)
+			kinds("ep")
 			for _, tr := range tracksOf(t, s, mid.ID) {
 				if !tr.Dropped {
 					t.Fatalf("not left out %+v", tr)
@@ -307,7 +306,7 @@ func TestArtistTotalsCountAReleaseIncludedAgain(t *testing.T) {
 				refresh()
 			} else {
 				// The kinds only take effect through a refresh; this one reads no Pressings.
-				kinds(`["album","ep"]`)
+				kinds("album", "ep")
 			}
 			check("after a refresh without Pressings")
 			fm.mu.Lock()
@@ -346,13 +345,7 @@ func TestIncludingAgainKeepsAnEditionsDrop(t *testing.T) {
 	if _, err := svc.SetAlbum(ctx, old.ID, &off, 0, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE titles SET music_types = ? WHERE id = ?", `["ep"]`, id)
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-	refresh()
+	saveKinds(t, svc, id, "ep")
 	if err := svc.IncludeAlbums(ctx, id, []int64{old.ID}, domain.System); err != nil {
 		t.Fatal(err)
 	}
@@ -362,5 +355,154 @@ func TestIncludingAgainKeepsAnEditionsDrop(t *testing.T) {
 	}
 	if tracks, have, state := albumCounts(t, s, id, old.ID); tracks != 3 || have != 3 || state != "complete" {
 		t.Errorf("Old Days %d/%d %s, want 3/3 complete", have, tracks, state)
+	}
+}
+
+// leftOutMiddle is the lab artist with a file on both tracks of Middle, which
+// is then left out by the album kinds.
+func leftOutMiddle(t *testing.T) (*Service, *database.Store, *fakeMusic, int64, int64) {
+	t.Helper()
+	svc, s, fm, _ := musicService(t)
+	id := addLabArtist(t, svc, AlbumsAll)
+	mid := albumsOf(t, s, id)[rgMid]
+	for i, tr := range tracksOf(t, s, mid.ID) {
+		holdTrackAs(t, s, id, tr, fmt.Sprintf("Lab Band/held %d.flac", i))
+	}
+	off := false
+	if _, err := svc.SetAlbum(context.Background(), mid.ID, &off, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	saveKinds(t, svc, id, "ep")
+	held := tracksOf(t, s, mid.ID)
+	if len(held) != 2 || !held[0].Dropped || !held[1].Dropped {
+		t.Fatalf("not left out %+v", held)
+	}
+	return svc, s, fm, id, mid.ID
+}
+
+// wantMiddle: Middle's row and the artist's counts show its two files.
+func wantMiddle(t *testing.T, s *database.Store, titleID, partID int64, step string) {
+	t.Helper()
+	tracks, have, state := albumCounts(t, s, titleID, partID)
+	got, sum := trackCounts(t, s, titleID), sumCounted(t, s, titleID)
+	if tracks != 2 || have != 2 || state != "complete" || got.InLibrary != 2 || got.Tracks != sum.Tracks || got.Missing != sum.Missing {
+		t.Errorf("%s: Middle %d/%d %s, totals %+v, albums %+v", step, have, tracks, state, got, sum)
+	}
+}
+
+// Applying the Music defaults without monitoring includes a release again
+// with its files, unmonitored, and the refresh that follows keeps it so.
+func TestArtistTotalsCountAReleaseTheDefaultsInclude(t *testing.T) {
+	svc, s, _, id, mid := leftOutMiddle(t)
+	ctx := context.Background()
+	if _, err := svc.ApplyMusicDefaults(ctx, []int64{id}, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	check := func(step string) {
+		t.Helper()
+		wantMiddle(t, s, id, mid, step)
+		for _, tr := range tracksOf(t, s, mid) {
+			if tr.Keep || tr.Dropped {
+				t.Errorf("%s: track %+v", step, tr)
+			}
+		}
+	}
+	check("before a refresh")
+	if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	check("after a refresh")
+}
+
+// With no chosen Pressing to tell an edition's drop apart, every held track
+// comes back.
+func TestIncludingAgainWithNoChosenEdition(t *testing.T) {
+	svc, s, _, id, mid := leftOutMiddle(t)
+	ctx := context.Background()
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE pressings SET chosen = 0 WHERE part_id = ?", mid)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := svc.IncludeAlbums(ctx, id, []int64{mid}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	wantMiddle(t, s, id, mid, "included again")
+}
+
+// An edition switched while the release is left out is the one that counts
+// when it is included again.
+func TestIncludingAgainAfterAnEditionSwitchWhileLeftOut(t *testing.T) {
+	svc, s, _, _ := musicService(t)
+	ctx := context.Background()
+	id := addLabArtist(t, svc, AlbumsAll)
+	old := albumsOf(t, s, id)[rgOld]
+	for i, tr := range tracksOf(t, s, old.ID) {
+		holdTrackAs(t, s, id, tr, fmt.Sprintf("Lab Band/held %d.flac", i))
+	}
+	off := false
+	if _, err := svc.SetAlbum(ctx, old.ID, &off, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	saveKinds(t, svc, id, "ep")
+	if ok, err := svc.ChooseEdition(ctx, old.ID, relOldDx, domain.System); err != nil || !ok {
+		t.Fatal(ok, err)
+	}
+	if got := trackCounts(t, s, id); got.Tracks != 3 || got.InLibrary != 0 {
+		t.Errorf("still left out: %+v", got)
+	}
+	if err := svc.IncludeAlbums(ctx, id, []int64{old.ID}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	tracks, have, _ := albumCounts(t, s, id, old.ID)
+	got, sum := trackCounts(t, s, id), sumCounted(t, s, id)
+	if tracks != 4 || have != 3 || got.InLibrary != 3 || got.Tracks != sum.Tracks || got.Missing != sum.Missing {
+		t.Errorf("included again: Old Days %d/%d, totals %+v, albums %+v", have, tracks, got, sum)
+	}
+}
+
+// A file deleted from disk while its release is left out reads, once the
+// release is included again, as it does on a release never left out.
+func TestIncludingAgainAfterAFileWasDeleted(t *testing.T) {
+	counts := func(leftOut bool) string {
+		t.Helper()
+		svc, lf, id := adoptedLabBand(t)
+		ctx := context.Background()
+		mid := partOf(t, svc, id, rgMid)
+		s := svc.Store
+		// Keep up to date off for both: the disk check then leaves the Slot of
+		// a deleted file as it is, left out or not.
+		off := false
+		if _, err := svc.SetAlbum(ctx, mid, &off, 0, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if leftOut {
+			saveKinds(t, svc, id, "ep")
+		}
+		if err := os.Remove(filepath.Join(lf.Path, "Lab Band", "Lab Band - Middle (2018)", "02 - Song m2.mp3")); err != nil {
+			t.Fatal(err)
+		}
+		if res, err := svc.Rescan(ctx, domain.System); err != nil || res.Missing != 1 {
+			t.Fatalf("%+v %v", res, err)
+		}
+		if err := svc.IncludeAlbums(ctx, id, []int64{mid}, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		tracks, have, state := albumCounts(t, s, id, mid)
+		got, sum := trackCounts(t, s, id), sumCounted(t, s, id)
+		if got.Tracks != sum.Tracks || got.InLibrary != sum.InLibrary || got.Missing != sum.Missing {
+			t.Errorf("left out %v: totals %+v, albums %+v", leftOut, got, sum)
+		}
+		var slots string
+		for _, tr := range tracksOf(t, s, mid) {
+			slots += fmt.Sprintf(" %s dropped=%v", tr.State, tr.Dropped)
+		}
+		return fmt.Sprintf("%d/%d %s:%s", have, tracks, state, slots)
+	}
+	never, again := counts(false), counts(true)
+	t.Logf("never left out %s", never)
+	if never != again {
+		t.Errorf("included again %s, never left out %s", again, never)
 	}
 }
