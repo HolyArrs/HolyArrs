@@ -49,6 +49,7 @@ func twoFolders(t *testing.T, kind string) (w *world, c *Cleanup, folder4K int64
 		execAll(t, w, "UPDATE titles SET kind = '"+kind+"' WHERE id = "+id, "UPDATE versions SET library_folder_id = "+strconv.FormatInt(folder4K, 10)+" WHERE title_id = "+id)
 	}
 	backdate(t, w)
+	markWatchRead(t, w, time.Now().AddDate(0, 0, 8)) // read on every day of runDays
 	add(dirs[1], folder4K, time.Now().AddDate(0, 0, -10))
 	execAll(t, w, "UPDATE versions SET label = '4K' WHERE title_id = "+strconv.FormatInt(title, 10))
 	left = func() int {

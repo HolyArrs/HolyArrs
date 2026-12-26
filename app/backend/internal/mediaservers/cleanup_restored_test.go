@@ -98,6 +98,7 @@ func TestCleanupLeavesARestoredMovie(t *testing.T) {
 			}
 			run := func() string {
 				t.Helper()
+				markWatchRead(t, w, at) // the media servers answer all along
 				if _, err := cl.Run(ctx, ruleJob); err != nil {
 					t.Fatal(err)
 				}

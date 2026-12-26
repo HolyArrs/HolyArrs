@@ -219,7 +219,7 @@ func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []Clea
 			}
 		}
 	}
-	// Hold episode marks whose watch history is stale until the server answers (#3011).
+	// Episode marks wait too while the watch history is too old.
 	held := map[int64]bool{}
 	for id, m := range marks {
 		r := byID[m.RuleID]

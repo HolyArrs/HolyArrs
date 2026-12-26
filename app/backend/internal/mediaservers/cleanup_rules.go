@@ -9,7 +9,6 @@ import (
 	"log"
 	"slices"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -42,10 +41,6 @@ const (
 	cleanupMaxBytes    = int64(500) << 30
 	cleanupPreviewMax  = 200
 	cleanupPreviewKeep = 24 * time.Hour
-	// watchStale is how old a media server's last watch-history read may be
-	// before clean-up rules stop trusting it. Watch history is read daily,
-	// so 48 hours tolerates one missed read.
-	watchStale = 48 * time.Hour
 )
 
 // ErrNeedsPreview says a rule can only be turned on after a fresh preview.
@@ -186,10 +181,10 @@ type Cleanup struct {
 // cleanupSnap is everything a rule is judged on, read once per run.
 type cleanupSnap struct {
 	watchOn bool
-	// watchUnread: a media server's last good watch-history read is missing
-	// or older than watchStale, so watch conditions pick nothing new and hold
-	// existing marks until it answers again (#3011).
+	// watchUnread: the watch history is too old, so watch conditions pick
+	// nothing new and hold existing marks; watchWhy says which server it is.
 	watchUnread bool
+	watchWhy    string
 	titles      []mediafiles.CleanupCandidate
 	// episodes are each show's episodes with a file, read only for an
 	// episode rule.
@@ -281,6 +276,8 @@ func usesWatch(k CleanupConditions) bool {
 	return k.FinishedBy != nil || k.LastWatchedDays != nil || k.AddedUnwatchedDays != nil
 }
 
+func readsWatch(r CleanupRule) bool { return usesWatch(r.Conditions) }
+
 // Preview works out what a rule picks now. The first matches carry the
 // delete plan a hand delete would show. Nothing changes.
 func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, error) {
@@ -319,6 +316,7 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	c.running.Lock()
 	defer c.running.Unlock()
 	res := CleanupRunResult{Stopped: []string{}}
+	c.readWatchFirst(ctx) // may take minutes: rules and marks are read after it
 	rules, err := listCleanupRules(ctx, c.Store.Read())
 	if err != nil {
 		return res, err
@@ -346,6 +344,9 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 	snap, err := c.snapshot(ctx, on...)
 	if err != nil {
 		return res, err
+	}
+	if snap.watchUnread && slices.ContainsFunc(on, readsWatch) {
+		c.event(ctx, by, domain.EventCleanupStopped, fmt.Sprintf("Clean-up rules that use the watch history were held back: %s", snap.watchWhy), nil)
 	}
 	now := c.now()
 	byID := map[int64]CleanupRule{}
@@ -555,10 +556,10 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 		s.handsOff = parts.HandsOff(ctx, q)
 	}
 	if s.watchOn {
-		s.watchUnread, err = watchHistoryStale(ctx, q, c.now())
-		if err != nil {
+		if s.watchWhy, err = watchHistoryOld(ctx, q, c.now(), watchStale); err != nil {
 			return nil, err
 		}
+		s.watchUnread = s.watchWhy != ""
 		people, err := cleanupPeople(ctx, q)
 		if err != nil {
 			return nil, err
@@ -620,23 +621,6 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 }
 
 func collectionKey(name string) string { return strings.ToLower(strings.TrimSpace(name)) }
-
-// watchHistoryStale reports whether any configured media server lacks a
-// watch-history read newer than watchStale.
-func watchHistoryStale(ctx context.Context, q watchReader, now time.Time) (bool, error) {
-	ms, err := listServers(ctx, q)
-	if err != nil {
-		return false, err
-	}
-	for _, m := range ms {
-		raw := database.SettingOr(ctx, q, watchGroup, watchReadKey+strconv.FormatInt(m.ID, 10), "")
-		at, err := time.Parse(database.TimeLayout, raw)
-		if err != nil || now.Sub(at) > watchStale {
-			return true, nil
-		}
-	}
-	return false, nil
-}
 
 // scopeCount is how many titles a rule looks at.
 func (s *cleanupSnap) scopeCount(r CleanupRule) int {

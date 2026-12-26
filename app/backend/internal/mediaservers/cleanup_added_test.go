@@ -177,6 +177,7 @@ func TestCleanupWholeShowFromStoredRows(t *testing.T) {
 		execSQL(t, w, "UPDATE files SET added_at = ? WHERE id = (SELECT file_id FROM slots WHERE item_id = ?)", day(age), ids[i])
 	}
 	c := &Cleanup{Store: w.s}
+	markWatchRead(t, w, time.Now())
 	picks := func(k CleanupConditions, want int) {
 		t.Helper()
 		p, err := c.Preview(context.Background(), CleanupRule{Kind: "show", Conditions: k})
@@ -219,6 +220,7 @@ func TestCleanupNewFileOfAListedTitle(t *testing.T) {
 			execSQL(t, w, "UPDATE titles SET created_at = ? WHERE id = ?", database.FormatTime(at(-200)), id)
 			rule := saveRule(t, w, CleanupRule{GraceDays: 7, Conditions: c.lists})
 			saveRule(t, w, CleanupRule{GraceDays: 3, Conditions: asked}) // picks it too
+			markWatchRead(t, w, at(30))                                  // the media servers answer all along
 			if res, err := cl.Run(ctx, domain.System); err != nil || res.Marked != 1 {
 				t.Fatalf("first run: %+v %v", res, err)
 			}
