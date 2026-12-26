@@ -21,6 +21,16 @@ func lostDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFold
 	return errors.As(importer.FolderThere(ctx, s.Read(), lf), &nt) && nt.OtherDrive
 }
 
+// keptDrive says the folder is still on its drive, and makes its marker when that
+// is gone or was never there.
+func keptDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFolder) bool {
+	if lostDrive(ctx, s, lf) {
+		return false
+	}
+	markDrive(ctx, s, lf, importer.KeepMarked)
+	return true
+}
+
 // checkDrive adds to a folder check whether the right drive is there. A folder
 // that shows it is gets its marker when it has none.
 func checkDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFolder, h Health) Health {

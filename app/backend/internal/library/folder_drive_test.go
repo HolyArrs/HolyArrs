@@ -213,6 +213,38 @@ func TestEmptyFolderWithKnownFilesCanBeTaken(t *testing.T) {
 	}
 }
 
+// The timed check makes the marker of a folder that has its files: one from
+// before this was there, and one whose marker a clean-up tool deleted.
+func TestTimedCheckMakesTheMarkerAgain(t *testing.T) {
+	_, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	check := func(quick bool, want int) {
+		t.Helper()
+		if n, _, err := RecheckFolder(ctx, s, lf.ID, nil, domain.System, quick); err != nil || !(Health{State: n.Health}).Usable() || markerFiles(t, lf.Path) != want {
+			t.Fatalf("%d markers, %+v %v", markerFiles(t, lf.Path), n, err)
+		}
+	}
+	noMarker := func() {
+		t.Helper()
+		files, _ := filepath.Glob(filepath.Join(lf.Path, ".holyarrs-folder-*"))
+		for _, p := range files {
+			if err := os.Remove(p); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	check(false, markerFiles(t, lf.Path))
+	noMarker()
+	if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE library_folders SET marker = ''"); return err }); err != nil {
+		t.Fatal(err)
+	}
+	check(true, 0) // from before, still empty: judged as before
+	putFile(t, s, lf, id, duneDir+"/a.mkv", "x", "imported")
+	check(true, 1)
+	noMarker()
+	check(true, 1)
+}
+
 // The files no rescan knows go last. When the drive goes away by then they stay
 // in the old folder.
 func TestLooseFilesStayWithoutTheNewDrive(t *testing.T) {

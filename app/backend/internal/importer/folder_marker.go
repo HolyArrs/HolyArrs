@@ -61,7 +61,7 @@ func markerSeen(dir, name string) bool {
 // otherDrive says a Library folder had a marker and is now another folder: the
 // marker is gone and nothing else shows that the drive is there. A folder that
 // never got a marker is not judged.
-func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
+func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder, made ...string) (bool, error) {
 	name, err := mediafiles.FolderMarker(ctx, db, lf.ID)
 	if err != nil || name == "" || lf.LookOnly || markerSeen(lf.Path, name) {
 		return false, err // nothing is ever put in a look-only folder
@@ -70,16 +70,16 @@ func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryF
 	if !strings.Contains(name, markerOnShare) && onNetworkShare(lf.Path) {
 		return false, nil
 	}
-	known, err := knownFilesSeen(ctx, db, lf)
+	known, err := knownFilesSeen(ctx, db, lf, made...)
 	return !known, err
 }
 
 // knownFilesSeen says the files the Library knows in lf are on disk: at least
 // half of the first ones. One alone proves nothing, it may have landed on the
 // disk under the drive. Nor does another file at a place where an import is
-// putting one now: that one may have landed there. Without present files, a held
-// one is enough.
-func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
+// putting one now, or put it just now (made): that one may have landed there.
+// Without present files, a held one is enough.
+func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder, made ...string) (bool, error) {
 	known, err := mediafiles.PresentFilesIn(ctx, db, lf.ID, 50)
 	if err != nil {
 		return false, err
@@ -91,7 +91,7 @@ func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.Libr
 	seen := 0
 	for _, f := range known {
 		p := filepath.Join(lf.Path, filepath.FromSlash(f.Path))
-		if _, err := os.Lstat(p); err != nil {
+		if _, err := os.Lstat(p); err != nil || slices.Contains(made, p) {
 			continue
 		}
 		if slices.Contains(placing, p) {

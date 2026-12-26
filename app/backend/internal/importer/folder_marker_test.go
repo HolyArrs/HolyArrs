@@ -373,6 +373,102 @@ func TestByHandKeepsTheOriginalWithoutItsDrive(t *testing.T) {
 	}
 }
 
+// The same with a file of the same name in the Library: the new file under the
+// drive does not count as that one.
+func TestByHandReplaceKeepsTheOriginalWithoutItsDrive(t *testing.T) {
+	w := setup(t)
+	ctx := context.Background()
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE slots SET state = 'wanted'"); return err }); err != nil {
+		t.Fatal(err)
+	}
+	first, src := filepath.Join(w.dl, relName+".mkv"), filepath.Join(w.dl, "again", relName+".mkv")
+	write(t, src, 4096)
+	res, err := (&Importer{Store: w.s, SavePath: w.dl}).ImportByHand(ctx, []ByHandItem{{Path: first, SlotID: w.slotID}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Outcome != "placed" {
+		t.Fatalf("%+v %v", res, err)
+	}
+	to := ""
+	var mount func()
+	im := &Importer{Store: w.s, SavePath: w.dl, Ops: Ops{Link: func(from, target string) error {
+		to, mount = target, unmount(t, w.lib)
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		return os.Link(from, target)
+	}}}
+	res, err = im.ImportByHand(ctx, []ByHandItem{{Path: src, SlotID: w.slotID, Mode: "move", Replace: true}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Outcome != "refused" || filepath.Clean(to) != filepath.Clean(res[0].Target) {
+		t.Fatalf("%+v %v, placed at %q", res, err, to)
+	}
+	if !exists(src) || exists(to) {
+		t.Fatalf("original there %v, file under the drive %v", exists(src), exists(to))
+	}
+	mount()
+	olds, err := database.Select[mediafiles.File](ctx, w.s.Read(), "files", "hold_unresolved = 1")
+	if err != nil || len(olds) != 1 || !exists(filepath.Join(w.lib, filepath.FromSlash(olds[0].RelativePath))) {
+		t.Fatalf("the old file is not listed: %+v %v", olds, err)
+	}
+}
+
+// The app was killed after it moved the only copy under the drive: the file goes
+// back also while the drive is still away.
+func TestMovedFileGoesBackAfterAKill(t *testing.T) {
+	ctx := context.Background()
+	w := usenetWorld(t)
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	src, target := filepath.Join(w.dl, relName+".mkv"), ""
+	im := &Importer{Store: w.s, MayMove: mayMove, Ops: Ops{Move: func(from, to string) error {
+		target = to
+		unmount(t, w.lib)
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return err
+		}
+		return renameNoReplace(from, to)
+	}}}
+	importsAway(t, im, w.dlID, 1)
+	if err := os.Rename(src, target); err != nil { // as if it was never put back
+		t.Fatal(err)
+	}
+	importsAway(t, &Importer{Store: w.s, MayMove: mayMove}, w.dlID, 1)
+	if !exists(src) {
+		t.Fatal("the only copy stayed under the drive")
+	}
+}
+
+// A drive that goes away and is back before the last episode: the one that went
+// under it is not written down as there, and is placed again.
+func TestEpisodeUnderADriveThatCameBack(t *testing.T) {
+	ctx := context.Background()
+	w := showSetup(t, []int{1, 2, 3}, ep(1), ep(2), ep(3))
+	mark(t, w.s, folderAt(t, w.s, w.lib))
+	var mount func()
+	n := 0
+	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, to string) error {
+		switch n++; n {
+		case 2:
+			mount = unmount(t, w.lib)
+			if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+				return err
+			}
+		case 3:
+			mount()
+		}
+		return os.Link(from, to)
+	}}}
+	importsAway(t, im, w.dlID, 1)
+	imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("%+v %v", imp, err)
+	}
+	for _, e := range []int{1, 2, 3} {
+		sl := w.slot(t, e)
+		if sl.FileID == nil || !exists(filepath.Join(w.lib, filepath.FromSlash(w.file(t, *sl.FileID).RelativePath))) {
+			t.Fatalf("E%d is not in the Library", e)
+		}
+	}
+}
+
 // importsAway runs the import again while its drive is away: it waits and writes
 // nothing down.
 func importsAway(t *testing.T, im *Importer, dlID int64, times int) {

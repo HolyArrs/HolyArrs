@@ -57,7 +57,7 @@ The folder of a drive or share that is not mounted is often still there, but emp
 
 So HolyArrs puts a small hidden file, named `.holyarrs-folder-` and some letters, in each Library folder you add. Leave it there. When it is gone and the files HolyArrs knows are not there either, HolyArrs puts nothing in the folder: imports wait and go on by themselves once the drive is back, and a move stops with every file still in its old place. In Docker, restart the container after you mount the drive on the host: until then it still sees the empty folder.
 
-A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. An empty one on another drive is not protected until then: remove it and add it again while the drive is mounted. Look-only folders never get one.
+A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. HolyArrs looks every 6 hours and when it starts. An empty one on another drive is not protected until then. If no title uses it yet, you can remove it and add it again while the drive is mounted. Look-only folders never get one.
 
 **It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders** and select **Use this drive** on the folder. Then use **Check files against disk** on it to mark the files of the old drive as missing.
 

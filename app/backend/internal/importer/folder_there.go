@@ -27,13 +27,14 @@ var ErrFolderNotThere = errors.New("the Library folder is not there")
 // while the Library knows files in it (present ones or held ones): that is
 // how a share looks when the folder is its mount point and it is not mounted.
 // So does a folder that lost its marker (see otherDrive), which also tells a
-// new Library folder without files from the empty one under its drive.
-func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) error {
+// new Library folder without files from the empty one under its drive. made are
+// files put there just now, which prove nothing.
+func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder, made ...string) error {
 	st, err := os.Stat(lf.Path)
 	if err != nil || !st.IsDir() {
 		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
 	}
-	if other, err := otherDrive(ctx, db, lf); err != nil {
+	if other, err := otherDrive(ctx, db, lf, made...); err != nil {
 		return err
 	} else if other {
 		return &NotThereError{Reason: OtherDriveReason, Path: lf.Path, OtherDrive: true}
@@ -138,12 +139,26 @@ func (im *Importer) stillThere(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err == nil && !seen {
 		err = im.folderThere(ctx, lf, false, *imp.DownloadID, by)
 	}
+	for i, r := range imp.Result {
+		if err == nil && r.Outcome == "placed" && i < len(imp.Plan) {
+			err = stayed(lf, imp.Plan[i].TargetPath)
+		}
+	}
 	if err != nil {
 		restoreMoves(imp)
 		return err
 	}
 	if crashAt != nil {
 		return crashAt("placed")
+	}
+	return nil
+}
+
+// stayed says a file that was just placed is still there. It is not when the
+// drive went away and came back meanwhile: the file is on the disk under it.
+func stayed(lf mediafiles.LibraryFolder, target string) error {
+	if _, err := os.Lstat(target); err != nil {
+		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
 	}
 	return nil
 }
@@ -171,17 +186,24 @@ func driveSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFo
 // the old copy was set aside, if there was one.
 func (im *Importer) placeByHand(ctx context.Context, lf mediafiles.LibraryFolder, held string, st mediafiles.PlanStep, ops Ops) mediafiles.PlaceResult {
 	_, before := os.Lstat(st.TargetPath)
+	var made []string
+	if errors.Is(before, os.ErrNotExist) {
+		made = []string{filepath.Clean(st.TargetPath)}
+	}
 	res := place(st, ops, time.Time{})
 	if res.Outcome != "placed" {
 		return res
 	}
 	seen, err := driveSeen(ctx, im.Store.Read(), lf, &mediafiles.Import{Result: []mediafiles.PlaceResult{{HeldAside: held}}})
 	if err == nil && !seen {
-		err = FolderThere(ctx, im.Store.Read(), lf)
+		err = FolderThere(ctx, im.Store.Read(), lf, made...)
+	}
+	if err == nil {
+		err = stayed(lf, st.TargetPath)
 	}
 	if err != nil {
-		if errors.Is(before, os.ErrNotExist) {
-			_ = os.Remove(st.TargetPath)
+		for _, p := range made {
+			_ = os.Remove(p)
 		}
 		return mediafiles.PlaceResult{SourceFile: st.SourceFile, PlacedBy: "none", Outcome: "refused", Error: err.Error()}
 	}

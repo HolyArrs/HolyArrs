@@ -724,13 +724,13 @@ func DeleteFolder(ctx context.Context, s *database.Store, id int64) error {
 // true when its health or reason moved. quick only reads: a folder last
 // found ok or without hardlinks keeps that health and its "last checked"
 // time, and only its free space is read again (no probe files, so a
-// sleeping disk is not written to). A folder never checked, or last found
+// sleeping disk is not written to; only a marker that is gone is made again). A folder never checked, or last found
 // missing or not writable, gets the full test anyway.
 func RecheckFolder(ctx context.Context, s *database.Store, id int64, downloadPaths []string, by domain.Actor, quick bool) (lf mediafiles.LibraryFolder, changed bool, err error) {
 	if err := database.Get(ctx, s.Read(), "library_folders", id, &lf); err != nil {
 		return lf, false, err
 	}
-	if quick && !lf.LookOnly && !lostDrive(ctx, s, lf) && lf.HealthCheckedAt != nil && (lf.Health == "ok" || lf.Health == "no_hardlink") {
+	if quick && !lf.LookOnly && lf.HealthCheckedAt != nil && (lf.Health == "ok" || lf.Health == "no_hardlink") && keptDrive(ctx, s, lf) {
 		if st, serr := os.Stat(lf.Path); serr == nil && st.IsDir() {
 			free := importer.FreeSpace(lf.Path)
 			reason := freeSpaceReason(lf.HealthReason, free)
