@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatches, createDlPatchBatcher, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -193,6 +193,19 @@
 		if (sync && document.visibilityState === 'visible') live.interest('downloads');
 	}
 
+	const dlBatcher = createDlPatchBatcher((patches) => {
+		if (!sync) return;
+		const out = applyPatches(rows, sync, patches, withId);
+		if (out.kind === 'reread') {
+			if (out.client === undefined) soon();
+			else rereadClient(out.client);
+		} else if (out.kind === 'applied') {
+			rows = out.rows;
+			sync = out.sync;
+			if (out.upTotal !== undefined) upTotal = out.upTotal;
+		}
+	}, 150);
+
 	function onDl(data: unknown) {
 		if (!sync || !isDl(data)) return;
 		if (data.kind === 'health') {
@@ -201,16 +214,7 @@
 			clientHealth = clientHealth.some((c) => c.id === h.id) ? clientHealth.map((c) => (c.id === h.id ? { ...h, name: h.name || c.name } : c)) : [...clientHealth, h];
 			return;
 		}
-		const out = applyPatch(rows, sync, data, withId);
-		if (out.kind === 'reread') {
-			if (out.client === undefined) soon();
-			else rereadClient(out.client);
-		}
-		else if (out.kind === 'applied') {
-			rows = out.rows;
-			sync = out.sync;
-			if (out.upTotal !== undefined) upTotal = out.upTotal;
-		}
+		dlBatcher.push(data);
 	}
 
 	let moreBusy = false;
@@ -337,6 +341,7 @@
 			offs.forEach((off) => off());
 			decOffs.forEach((off) => off());
 			offDl();
+			dlBatcher.cancel();
 			dlPush.on = false;
 			clearTimeout(timer);
 			clearInterval(watchPoll);

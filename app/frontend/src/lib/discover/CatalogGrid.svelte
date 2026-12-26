@@ -158,6 +158,7 @@
 	.catalog { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 	.picks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--explore-item, 168px), 1fr)); gap: 22px 14px; margin: 0; padding: 0; list-style: none; }
+	.grid > li { content-visibility: auto; contain-intrinsic-size: auto 260px auto 360px; overflow-clip-margin: 24px; }
 	li { min-width: 0; }
 	.sentinel { height: 1px; }
 	@media (max-width: 767px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; } }

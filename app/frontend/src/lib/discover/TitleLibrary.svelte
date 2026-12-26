@@ -605,7 +605,7 @@
 	.val { flex: none; color: var(--text-muted); font: 500 14px/1.3 var(--font-ui); text-align: end; font-variant-numeric: tabular-nums; }
 	/* Episodes of an open season. */
 	.epr-list { display: grid; gap: 2px; margin: 0; padding: 0 6px 8px; list-style: none; }
-	.epr { position: relative; display: grid; grid-template-columns: 24px 96px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 6px; border-radius: var(--r-card); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	.epr { position: relative; display: grid; grid-template-columns: 24px 96px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 6px; border-radius: var(--r-card); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); content-visibility: auto; contain-intrinsic-size: auto 72px; }
 	.epr:has(.epr-pts) { grid-template-columns: 24px 96px minmax(0, 1fr) auto auto auto; }
 	.epr:hover, .epr:has(.epr-text:focus-visible) { background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.epr.future .epr-still img { filter: grayscale(.8) brightness(.55); }
@@ -639,7 +639,7 @@
 	}
 	/* The file of a movie, one card per Version. */
 	.vfiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-	.vfile { display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); min-width: 0; }
+	.vfile { display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 64px; }
 	.vfile p { margin: 0; }
 	.vfile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 700 16px/1.2 var(--font-ui); }
 	.vfile-top b { margin-inline-end: 4px; font-weight: 700; }

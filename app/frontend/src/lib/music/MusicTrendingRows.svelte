@@ -238,7 +238,7 @@
 		[...heroes, ...(answer?.rows[0]?.items ?? [])]
 			.filter((c) => c.kind === 'album' && c.image)
 			.slice(0, 5)
-			.map((c) => coverFor(musicImage(c), 250).src as string)
+			.map((c) => coverFor(musicImage(c), 125).src as string)
 	);
 	const bandHue = $derived(((((answer?.tile?.hue ?? 0) % 24) + 24) % 24) * 15);
 	const bandKind = $derived(({ genre: t('music.genre'), mood: t('music.mood'), season: t('music.season'), decade: t('music.decade'), activity: t('music.madeFor') } as Record<string, string>)[(answer?.tile?.key ?? 'genre').split(':')[0]] ?? t('music.genre'));
@@ -270,7 +270,7 @@
 			<!-- The page hero: the tile's hue as a gradient behind a tilted collage of the page's top covers (preloaded), its words and leading artists, one stat line. -->
 			<div class="band" style:--hue={`hsl(${bandHue} 52% 36%)`} style:--hue2={`hsl(${(bandHue + 40) % 360} 60% 18%)`} data-testid="music-genre-band">
 				<div class="collage" aria-hidden="true">
-					{#each heroCovers as src (src)}<img {src} alt="" decoding="async" class:in={coverState[src] === 1} class:bad={coverState[src] === 2} onload={() => (coverState[src] = 1)} onerror={() => (coverState[src] = 2)} />{/each}
+					{#each heroCovers as src (src)}<img {src} alt="" loading="lazy" decoding="async" class:in={coverState[src] === 1} class:bad={coverState[src] === 2} onload={() => (coverState[src] = 1)} onerror={() => (coverState[src] = 2)} />{/each}
 				</div>
 				<div class="btext">
 					<span class="bkind">{bandKind}</span>
@@ -312,9 +312,9 @@
 								{/if}
 								{#if art}
 									<!-- The artist's photo, when there is one, goes over all of it and the cover sits small in the corner. -->
-									<img class="photo" class:in={photoOk[c.key]} src={art} alt="" loading={hi < 2 ? 'eager' : 'lazy'} decoding="async" onload={(e) => ((e.currentTarget as HTMLImageElement).naturalWidth >= 400 && (photoOk[c.key] = true))} />
+									<img class="photo" class:in={photoOk[c.key]} src={coverFor(art, 250).src ?? art} alt="" loading={hi < 2 ? 'eager' : 'lazy'} decoding="async" onload={(e) => ((e.currentTarget as HTMLImageElement).naturalWidth >= 400 && (photoOk[c.key] = true))} />
 								{/if}
-								{#if photoOk[c.key] && cv.src && !noCover[c.key]}<img class="mini" src={coverFor(musicImage(c), 60).src} alt="" decoding="async" />{/if}
+								{#if photoOk[c.key] && cv.src && !noCover[c.key]}<img class="mini" src={coverFor(musicImage(c), 60).src} alt="" width="56" height="56" loading="lazy" decoding="async" />{/if}
 							</span>
 							{#if caption(c)}<span class="cap-below">{caption(c)}</span>{/if}
 						</a>
@@ -357,8 +357,8 @@
 						title={c.name}
 						href={musicCardHref(c)}
 						image={cv.src}
-						fallback={c.kind === 'album' && c.artist_image ? musicImage({ image: c.artist_image }) : null}
-						eager
+						fallback={c.kind === 'album' && c.artist_image ? coverFor(musicImage({ image: c.artist_image }), 200).src : null}
+						eager={ri < 2}
 						high={ri < 2}
 						kind="artist"
 						subtitle={musicCardNote(row, c) || undefined}

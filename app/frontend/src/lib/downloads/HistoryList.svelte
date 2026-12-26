@@ -371,7 +371,7 @@
 	.dh small { color: var(--text-muted); font: 500 13px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.dh b { color: var(--wait-text); font-weight: 600; }
 	.card { min-width: 0; padding: 0; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
-	.sr { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 8px 20px; border: 0; background: none; color: var(--text); text-align: start; font: inherit; cursor: pointer; box-sizing: border-box; }
+	.sr { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 66px; padding: 8px 20px; border: 0; background: none; color: var(--text); text-align: start; font: inherit; cursor: pointer; box-sizing: border-box; content-visibility: auto; contain-intrinsic-size: auto 66px; }
 	.xp { background: color-mix(in srgb, var(--text) 3%, transparent); box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--text) 10%, transparent); }
 	.xp:focus-visible { outline: none; }
 	.xp + .sr, .sr + .sr, .xp + .xp { box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--text) 10%, transparent); }
@@ -426,7 +426,7 @@
 	.qm { justify-content: center; color: var(--text-muted); }
 	.qh:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.ql { display: grid; margin: 0 0 6px; padding: 0 0 0 12px; list-style: none; }
-	.qi { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; }
+	.qi { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; content-visibility: auto; contain-intrinsic-size: auto 48px; }
 	.qs { padding-left: 12px; }
 	.qs .qi { min-height: 40px; padding: 2px 0; }
 	.qs .qi :global(b), .qs .qi :global(small) { font: 500 13px/1.3 var(--font-ui); }

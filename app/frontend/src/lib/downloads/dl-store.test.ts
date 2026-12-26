@@ -1,5 +1,5 @@
-import { applyPatch, fromAnswer, isDl, mergeClient, wentStale, type DlHealth, type DlPatch } from './dl-store.ts';
-import { describe, expect, it } from 'vitest';
+import { applyPatch, applyPatches, createDlPatchBatcher, fromAnswer, isDl, mergeClient, wentStale, type DlHealth, type DlPatch } from './dl-store.ts';
+import { describe, expect, it, vi } from 'vitest';
 import type { DownloadRow } from '../core/types.ts';
 
 const row = (over: Partial<DownloadRow>): DownloadRow =>
@@ -89,5 +89,44 @@ describe('wentStale', () => {
 		expect(wentStale({ stale: false }, h(true))).toBe(true);
 		expect(wentStale({ stale: true }, h(true))).toBe(false);
 		expect(wentStale({ stale: true }, h(false))).toBe(false);
+	});
+});
+
+describe('applyPatches and createDlPatchBatcher', () => {
+	it('reuses the rows array on no-op patches and applies bursts sequentially', () => {
+		const rows = [own, outside, other];
+		const noop = applyPatch(rows, sync, patch({ upsert: [], remove: [] }));
+		expect(noop.kind).toBe('applied');
+		if (noop.kind === 'applied') expect(noop.rows).toBe(rows);
+		const burst = applyPatches(rows, sync, [
+			patch({ fromRev: 10, toRev: 11, upsert: [{ key: '3:aa', progress: 0.4 }] }),
+			patch({ fromRev: 11, toRev: 12, upsert: [{ key: '3:aa', progress: 0.8 }], totals: { speed: 10, up_speed: 25 } })
+		]);
+		expect(burst.kind).toBe('applied');
+		if (burst.kind === 'applied') {
+			expect(burst.rows[0].progress).toBe(0.8);
+			expect(burst.sync.revs['3']).toBe(12);
+			expect(burst.upTotal).toBe(25);
+		}
+	});
+
+	it('flushes first patch immediately, coalesces burst patches, and cancels cleanly', () => {
+		vi.useFakeTimers();
+		const flushed: DlPatch[][] = [];
+		const batcher = createDlPatchBatcher((b) => flushed.push(b), 150);
+		batcher.push(patch({ fromRev: 10, toRev: 11 }));
+		batcher.push(patch({ fromRev: 11, toRev: 12 }));
+		batcher.push(patch({ fromRev: 12, toRev: 13 }));
+		expect(flushed).toHaveLength(1);
+		expect(flushed[0].map((p) => p.toRev)).toEqual([11]);
+		vi.advanceTimersByTime(150);
+		expect(flushed).toHaveLength(2);
+		expect(flushed[1].map((p) => p.toRev)).toEqual([12, 13]);
+		batcher.push(patch({ fromRev: 13, toRev: 14 }));
+		batcher.push(patch({ fromRev: 14, toRev: 15 }));
+		batcher.cancel();
+		vi.advanceTimersByTime(300);
+		expect(flushed).toHaveLength(3);
+		vi.useRealTimers();
 	});
 });

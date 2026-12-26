@@ -604,6 +604,7 @@
 	.gh::after { content: ''; position: absolute; top: 8px; bottom: 8px; left: 4px; width: 2px; border-radius: 1px; background: var(--text-muted); opacity: 0; transition: opacity 0.12s; }
 	.gh:hover::after, .gh:focus-visible::after { opacity: 0.8; }
 	.it { border-bottom: 1px solid var(--line); position: relative; }
+	.mn.wrap .it { content-visibility: auto; contain-intrinsic-size: auto 37px; }
 	.it:last-child { border-bottom: 0; }
 	.rw { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: var(--w-t, 212px) var(--w-l, 56px) var(--w-a, 110px) minmax(0, 1fr) auto; grid-template-areas: 't l a m n'; align-items: baseline; column-gap: 12px; padding: 10px 20px; font-size: 12px; line-height: 16px; cursor: pointer; }
 	.rw:hover { background: var(--surface-2); }

@@ -68,7 +68,7 @@
 
 <style>
 	.eps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-	.ep { display: grid; grid-template-columns: 2.2em minmax(120px, 200px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; min-width: 0; }
+	.ep { display: grid; grid-template-columns: 2.2em minmax(120px, 200px) minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 100px; }
 	.pts-on .ep { grid-template-columns: 2.2em minmax(120px, 200px) minmax(0, 1fr) 5.5em; }
 	.pts { align-self: start; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font: 600 15px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.pts-k { color: var(--text-muted); font: var(--t-footnote); font-weight: 400; }
