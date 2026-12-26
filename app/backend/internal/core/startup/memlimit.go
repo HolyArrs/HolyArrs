@@ -14,9 +14,9 @@ import (
 const defaultMemoryTarget = 384 << 20
 
 // largeMemoryTarget is the most HolyArrs aims for by itself. With 43,000
-// titles about 400 to 800 MiB is in use while a page is open, so at 384 MiB
-// Go cleaned up without a break and used twice the CPU (#2975). A small
-// Library never gets near either target, so it uses no more than before.
+// titles, busy moments such as an app reading the full title list need 400
+// to 900 MiB, so at 384 MiB Go cleaned up almost without a break (#2975).
+// Peaks can be higher than before, also with a smaller Library.
 const largeMemoryTarget = 1 << 30
 
 // UseMemoryMode decides the low-memory mode and applies the memory
