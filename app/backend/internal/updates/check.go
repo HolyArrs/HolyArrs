@@ -78,7 +78,6 @@ type Checker struct {
 	checkMu sync.Mutex // serializes outbound update checks without blocking Update()
 	updMu   sync.Mutex
 	upd     *UpdateInfo
-	updGen  uint64 // bumped by ResetUpdate so an in-flight check never overwrites a reset
 	// lastData and lastSig are the last list read that passed its checks.
 	lastData, lastSig []byte
 }
@@ -200,7 +199,6 @@ func (e *Checker) CheckUpdate(ctx context.Context) UpdateInfo {
 func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 	e.updMu.Lock()
 	cur := e.updateLocked(ctx)
-	gen := e.updGen
 	listMode := e.listMode()
 	if !cur.On || (cur.Feed == "" && !listMode) {
 		e.updMu.Unlock()
@@ -255,10 +253,6 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 	}
 	e.updMu.Lock()
 	defer e.updMu.Unlock()
-	if e.updGen != gen {
-		// ResetUpdate ran while the HTTP request was in flight; keep reset state.
-		return e.updateLocked(ctx)
-	}
 	e.upd = &next
 	if b, err := json.Marshal(next); err == nil {
 		_ = e.saveSetting(ctx, settingUpdateState, string(b))
@@ -269,9 +263,11 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 // ResetUpdate forgets the last answer (the feed or its switches changed),
 // so the next check asks the feed again.
 func (e *Checker) ResetUpdate(ctx context.Context) {
+	// A check still running may get a version ready, so it ends first.
+	e.checkMu.Lock()
+	defer e.checkMu.Unlock()
 	e.updMu.Lock()
 	defer e.updMu.Unlock()
-	e.updGen++
 	e.upd = &UpdateInfo{}
 	_ = e.saveSetting(ctx, settingUpdateState, "")
 	if e.ownFeed(ctx) != "" && e.Installer != nil {

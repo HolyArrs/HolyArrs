@@ -40,10 +40,12 @@ type outsideLink struct {
 	hash       string
 }
 
+// The items come first (CROSS JOIN): SQLite would else read every Slot without
+// a file again for each torrent.
 var adoptOutsideSQL = `SELECT l.downloader_id, l.hash FROM client_links l
 		WHERE l.state = 'linked' AND l.title_id IS NOT NULL
-		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.downloader_id = l.downloader_id AND lower(d.external_id) = lower(l.hash))
-		AND EXISTS (SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id WHERE i.title_id = l.title_id AND ` + emptySlot + `)
+		AND lower(l.hash) NOT IN (SELECT lower(external_id) FROM downloads)
+		AND EXISTS (SELECT 1 FROM items i CROSS JOIN slots s ON s.item_id = i.id WHERE i.title_id = l.title_id AND ` + emptySlot + `)
 		ORDER BY l.downloader_id, l.hash`
 
 func (m *Manager) adoptOutside(ctx context.Context) {

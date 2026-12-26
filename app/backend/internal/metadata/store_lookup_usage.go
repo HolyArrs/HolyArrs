@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -77,10 +78,6 @@ func (c LookupCache) Clear(ctx context.Context, since time.Time) (int64, error) 
 	}
 }
 
-// lookupCacheOldestSQL selects the oldest cache entries for CapTo using the
-// lookup_cache_fetched index (shared with EXPLAIN QUERY PLAN tests).
-const lookupCacheOldestSQL = `SELECT key, length(body)+length(key) FROM lookup_cache ORDER BY fetched_at LIMIT ?`
-
 // CapTo drops the oldest answers until the table holds at most max stored
 // bytes (down to 90% of it, so the next writes need no trim) and returns
 // how many went. max <= 0 means no limit.
@@ -93,53 +90,41 @@ func (c LookupCache) CapTo(ctx context.Context, max int64) (int64, error) {
 		return 0, err
 	}
 	excess := total - max + max/10
-	var removed int64
-	for excess > 0 {
-		// Read oldest candidate keys outside the single SQLite writer so a
-		// large cache never stalls unrelated writes.
-		rows, err := c.Store.Read().QueryContext(ctx, lookupCacheOldestSQL, clearBatch)
-		if err != nil {
-			return removed, err
-		}
-		var keys []string
-		var freed int64
-		for rows.Next() && freed < excess {
-			var k string
-			var sz int64
-			if err := rows.Scan(&k, &sz); err != nil {
-				_ = rows.Close()
-				return removed, err
-			}
-			keys = append(keys, k)
-			freed += sz
-		}
-		if err := rows.Err(); err != nil {
+	// The oldest keys are read once and outside the single writer, so a large
+	// cache never holds up other writes.
+	rows, err := c.Store.Read().QueryContext(ctx, "SELECT key, length(body)+length(key) FROM lookup_cache ORDER BY fetched_at")
+	if err != nil {
+		return 0, err
+	}
+	var keys []string
+	for rows.Next() && excess > 0 {
+		var k string
+		var sz int64
+		if err := rows.Scan(&k, &sz); err != nil {
 			_ = rows.Close()
-			return removed, err
+			return 0, err
 		}
-		_ = rows.Close()
-		if len(keys) == 0 {
-			return removed, nil
-		}
-		raw, err := json.Marshal(keys)
+		keys = append(keys, k)
+		excess -= sz
+	}
+	_ = rows.Close()
+	if err := rows.Err(); err != nil {
+		return 0, err
+	}
+	var removed int64
+	for batch := range slices.Chunk(keys, clearBatch) {
+		raw, err := json.Marshal(batch)
 		if err != nil {
 			return removed, err
 		}
-		var n int64
-		err = c.Store.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
+		if err := c.Store.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 			res, err := tx.Exec("DELETE FROM lookup_cache WHERE key IN (SELECT value FROM json_each(?))", string(raw))
-			if err != nil {
-				return err
+			if err == nil {
+				n, _ := res.RowsAffected()
+				removed += n
 			}
-			n, _ = res.RowsAffected()
-			return nil
-		})
-		removed += n
-		excess -= freed
-		if err != nil || n == 0 {
-			return removed, err
-		}
-		if err := ctx.Err(); err != nil {
+			return err
+		}); err != nil {
 			return removed, err
 		}
 	}
