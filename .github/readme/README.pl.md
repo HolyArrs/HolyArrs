@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: szybsze duże biblioteki, działające aktualizacje w aplikacji.** Przy dużej bibliotece Start i Statystyki biblioteki otwierają się znacznie szybciej, a aktualizacje trwają znacznie krócej. Aktualizacja zainstalowana w samej aplikacji pozostaje zainstalowana, a wyszukiwania wybierają lepsze release'y. [Co nowego](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: twoje pliki są bezpieczne, do tego pięć nowych języków.** Gdy przenoszenie albo podmiana na lepszą kopię urwie się w połowie, nie tracisz już pliku. Reguły „Nigdy nieoglądane” liczą dni od pojawienia się pliku, a aplikacja mówi teraz także po białorusku, irlandzku, luksembursku, maltańsku i norwesku (nynorsk). [Co nowego](https://holyarrs.com/whats-new/)
 
 > Każdy plakat, zwiastun i ocena w twoim HolyArrs pochodzą z serwera, który sam utrzymuję i opłacam, żeby był darmowy dla wszystkich. Jeśli HolyArrs choć trochę umilił ci wieczór z filmem, sponsoring pozwala utrzymać to światło dla nas wszystkich 💛
 >

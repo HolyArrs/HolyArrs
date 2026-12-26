@@ -8,7 +8,7 @@
 	import { popIn, popOut } from '#lib/core/transitions.ts';
 	import { placePanel } from '#lib/ui/popover-place.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { clampOption, matchTitles, oncePer, optionTitle, titleIndex, TITLE_MATCHES, type MissingTitle } from './api.ts';
+	import { followOption, hasSearch, matchTitles, oncePer, optionTitle, titleIndex, TITLE_MATCHES, type MissingTitle } from './api.ts';
 
 	let {
 		value,
@@ -63,9 +63,9 @@
 	function firstUse() {
 		if (!loaded) read();
 	}
-	/** Reads the list again a while after a subtitle changed, if it was read before; at most once per 30 seconds. */
+	/** Reads the list again a while after the rows changed, if the box asked for it before; at most once per 30 seconds. */
 	export function refreshSoon() {
-		if (!loaded && !reading) return;
+		if (!loaded && !reading && !failed) return;
 		later.soon();
 	}
 	// The last name the rows gave the chosen title, kept when a filter change leaves its rows out.
@@ -97,14 +97,16 @@
 
 	const found = $derived(matchTitles(index, editing ? text : ''));
 	const count = $derived(found.shown.length + 1);
-	// Typing with no option on: Enter picks the first match, shown with a soft fill.
-	const typed = $derived(open && editing && active < 0 && !!text.trim() && found.shown.length > 0 ? 1 : -1);
+	// Typing something to search for with no option on: Enter picks the first match, shown with a soft fill.
+	const typed = $derived(open && editing && active < 0 && hasSearch(text) && found.shown.length > 0 ? 1 : -1);
 	// The option Enter picks: the arrow keys' one, else the typed one.
 	const current = $derived(active >= 0 ? active : typed);
-	// A refresh can shorten the list under the arrow keys.
+	// A refresh can change the list under the arrow keys; the place follows its title.
+	let shownBefore: { id: number }[] = [];
 	$effect(() => {
-		const n = found.shown.length;
-		untrack(() => (active = clampOption(active, n)));
+		const shown = found.shown;
+		untrack(() => (active = followOption(active, shownBefore, shown)));
+		shownBefore = shown;
 	});
 	const said = $derived(
 		failed

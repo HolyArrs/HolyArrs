@@ -10,8 +10,8 @@ import (
 // Title-only forms do, and also read the release group stored on the File
 // when its name names none. name is the name the File is judged by: its
 // release name, or its file name when it has none. A file the old app
-// renamed ("... English - HONE).mkv") names no group the parser reads, but
-// the group the old app recorded for it is kept on the File at import.
+// renamed can name no group the parser reads, but the group the old app
+// recorded for it is kept on the File at import.
 // v is the Version the File is in, which may ask for audio languages of its own.
 
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
@@ -38,10 +38,11 @@ func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules P
 
 // ImportedFile judges a file just placed: whether it is good enough, and
 // whether it holds the audio it is wanted for. As on every later look, its own
-// tracks (facts) say the latter, not the languages its name claims.
-func ImportedFile(name string, facts map[string]any, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
+// tracks (facts) say the latter, not the languages its name claims, and group
+// is the one stored on the File, read when name names none.
+func ImportedFile(name, group string, facts map[string]any, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
 	holdsAudio = fileMeetsLanguage(name, facts, v, t, rules)
-	return holdsAudio && ReachesGoodEnoughFor(name, t, rules), holdsAudio
+	return holdsAudio && reachesGoodEnough(name, group, t, rules), holdsAudio
 }
 
 // fileMeetsLanguage is meetsLanguage for a file with this name and inspected

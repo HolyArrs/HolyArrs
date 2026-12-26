@@ -95,9 +95,11 @@
 		void load();
 		api.get<{ languages: Language[] }>('/subtitles/languages').then((r) => (langs = r.languages), () => {});
 		let timer: ReturnType<typeof setTimeout> | undefined;
+		// The title list, once read, can change with the rows.
 		const soon = () => {
 			clearTimeout(timer);
 			timer = setTimeout(load, 500);
+			titleFilter?.refreshSoon();
 		};
 		const tick = setInterval(poll, 3000);
 		const offs = [
@@ -109,10 +111,7 @@
 				}
 			}),
 			live.on('event', (d) => {
-				if (String((d as { Kind?: string })?.Kind).startsWith('subtitle_')) {
-					soon();
-					titleFilter?.refreshSoon();
-				}
+				if (String((d as { Kind?: string })?.Kind).startsWith('subtitle_')) soon();
 			}),
 			live.on('resync', soon)
 		];

@@ -472,6 +472,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	lib.SlotsDownloading, lib.ForgetMatch = downloads.SlotsDownloadingTx, forgetMatch
 	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)

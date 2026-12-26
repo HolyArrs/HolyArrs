@@ -28,6 +28,7 @@ export function titleArt(): Promise<Map<number, string>> {
 const byId = new Map<number, { at: number; art: string }>();
 // Reads still on the way, by title, so a second caller waits for them instead of asking again.
 const pending = new Map<number, Promise<void>>();
+// Ids per read: the server refuses more (maxBriefIDs in cmd/holyarrs/titles_brief.go).
 const BATCH = 500;
 
 // Reads one batch into byId; a failed read leaves byId as it was.

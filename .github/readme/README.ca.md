@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: biblioteques grans més ràpides, actualitzacions a l'app que funcionen.** Inici, Estadístiques de la Biblioteca i les actualitzacions triguen molt menys amb una biblioteca gran, una actualització instal·lada des de l'app es queda instal·lada, i les cerques trien millors llançaments. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: els teus fitxers estan segurs, i cinc idiomes nous.** Si un trasllat o el canvi per una còpia millor es talla a mitges, ja no perds cap fitxer. Les regles «Mai vist» compten des del dia que va arribar el fitxer, i l'app ara també parla bielorús, irlandès, luxemburguès, maltès i noruec nynorsk. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
 
 > Cada pòster, tràiler i puntuació del teu HolyArrs ve d'un servidor que porto i pago jo mateix, perquè segueixi sent gratuït per a tothom. Si HolyArrs t'ha fet la nit de pel·lícula una mica millor, un patrocini ens manté els llums encesos a tots 💛
 >

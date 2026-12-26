@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: rýchlejšie veľké knižnice, funkčné aktualizácie v aplikácii.** Pri veľkej knižnici sa Domov a Štatistiky knižnice otvoria oveľa rýchlejšie a aktualizácie trvajú oveľa kratšie. Aktualizácia nainštalovaná priamo z aplikácie zostane nainštalovaná a hľadania vyberajú lepšie vydania. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: vaše súbory zostanú v bezpečí a pribudlo päť jazykov.** Keď sa presun alebo výmena za lepšiu kópiu preruší v polovici, o súbor už neprídete. Pravidlá „Nikdy nepozerané“ počítajú odo dňa, keď súbor pribudol, a aplikácia teraz hovorí aj po bielorusky, írsky, luxembursky, maltsky a nórsky (nynorsk). [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >

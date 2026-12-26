@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: biblioteci mari mai rapide, actualizări în aplicație care funcționează.** Acasă, Statistici Bibliotecă și actualizările durează mult mai puțin la o bibliotecă mare, o actualizare instalată din aplicație rămâne instalată, iar căutările aleg lansări mai bune. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: fișierele tale rămân în siguranță, plus cinci limbi noi.** Dacă o mutare sau înlocuirea cu o copie mai bună se întrerupe la jumătate, nu mai pierzi niciun fișier. Regulile „Niciodată văzut” numără din ziua în care a sosit fișierul, iar aplicația vorbește acum și belarusă, irlandeză, luxemburgheză, malteză și norvegiană nynorsk. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

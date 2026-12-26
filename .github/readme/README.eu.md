@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: liburutegi handi azkarragoak, ondo dabiltzan aplikazio barruko eguneraketak.** Hasiera eta Liburutegiaren estatistikak orriek, eta eguneraketek, askoz denbora gutxiago behar dute liburutegi handi batean, aplikaziotik instalatutako eguneraketa instalatuta geratzen da, eta bilaketek argitalpen hobeak aukeratzen dituzte. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: zure fitxategiak seguru, eta bost hizkuntza berri.** Fitxategi bat lekuz aldatzea edo kopia hobe batekin ordeztea erdizka geratzen bada, ez duzu gehiago fitxategirik galduko. “Inoiz ikusi gabea” arauek fitxategia iritsi zen egunetik zenbatzen dute, eta aplikazioa orain bielorrusieraz, irlanderaz, luxenburgeraz, malteraz eta nynorsk norvegieraz ere badago. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >

@@ -226,7 +226,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			}
 		}
 		opt.Adopt.SeasonsDiffer = opt.SeasonsDiffer
-		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
+		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles, sh.OriginalLanguage)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
 		}

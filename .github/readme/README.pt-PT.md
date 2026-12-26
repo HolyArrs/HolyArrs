@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: bibliotecas grandes mais rápidas, atualizações na app que funcionam.** Início, Estatísticas da Biblioteca e as atualizações demoram muito menos numa biblioteca grande, uma atualização instalada pela app continua instalada, e as pesquisas escolhem lançamentos melhores. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: os seus ficheiros ficam seguros, e cinco novos idiomas.** Se uma mudança de pasta ou a troca por uma cópia melhor for interrompida a meio, já não perde nenhum ficheiro. As regras "Nunca visto" contam a partir do dia em que o ficheiro chegou, e a app agora também fala bielorrusso, irlandês, luxemburguês, maltês e norueguês nynorsk. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

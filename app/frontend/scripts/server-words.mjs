@@ -56,6 +56,61 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
 // and takes its verb from a map; a removal's reason may name who removed it.
 const handLines = { 'Because you have {name}': 'suggest', 
+	// sources health.go HealthOf and health.go: why a Source rests ({d} is a line of its own), with its name in front in Alerts.
+	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
+	// health.go: the update line as History shows it, without the version in use.
+	'HolyArrs {version} is out': 'health',
+	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
+	...Object.fromEntries([
+		'Downloader {name} does not answer',
+		'Downloader {name} does not answer: {d}',
+		'Downloader {name} turned down the sign-in',
+		'Downloader {name} turned down the sign-in: {d}',
+		'Downloader {name} answers, but every download on it stopped at the same time. Check its internet connection (a VPN, for example). Their stall clocks wait until one moves',
+		'Library folder {name} cannot be reached (is the disk or share mounted?)',
+		'Library folder {name} is not a folder',
+		// A Downloader's line without its name, as History shows it under the name.
+		'does not answer: {d}',
+		'does not answer',
+		'turned down the sign-in: {d}',
+		'turned down the sign-in',
+		'answers, but every download on it stopped at the same time. Check its internet connection (a VPN, for example). Their stall clocks wait until one moves',
+		'HolyArrs cannot write to the Library folder {name}',
+		'Library folder {name} is on another disk or mount than the downloads, so imports are copied, not hardlinked (each file takes its space twice while it seeds); to hardlink, put the downloads and this folder on one disk and one mount',
+		"1 download waits because its Downloader can't use the files: is the share mounted? Once it is, recheck it in the Downloader (or use Check again on the Downloads page).",
+		"{n} downloads wait because their Downloader can't use the files: is the share mounted? Once it is, recheck them in the Downloader (or use Check again on the Downloads page).",
+		'/config is not mapped to a folder or named volume, so it lives in an anonymous volume and everything is lost when the container is removed or recreated. Stop the container, copy it out with docker cp, then map /config and copy it back in',
+		'/config is not mapped to a folder or named volume, so it lives in the container itself and everything is lost when the container is removed or recreated. Stop the container, copy it out with docker cp, then map /config and copy it back in',
+		'The backups folder cannot be read',
+		'The last scheduled backup failed: {d}',
+		'There is no backup yet',
+		'The newest backup is from {date}',
+		'1 imported download is still waiting to be cleared from its Downloader. HolyArrs tries again on its own',
+		'{n} imported downloads are still waiting to be cleared from their Downloader. HolyArrs tries again on its own',
+		'{d}; the last try said: {why}',
+		'Sources find Usenet downloads, but no Usenet Downloader is set up, so none can be sent',
+		'Sources find torrent downloads, but no torrent Downloader is set up, so none can be sent',
+		'Sources find {kind} downloads, but no {kind} Downloader is set up, so none can be sent',
+		"{name} has no save folder set, so HolyArrs can't import its finished downloads. Add a path pair in Settings > Downloaders, or set HOLYARRS_SAVE_PATH",
+		'{name} downloads from the same public address as HolyArrs, so no separate VPN is in front of it',
+		'could not check the last download ({d}); it went in unchecked, or waits in Review when you chose to hold',
+		'It does not answer; HolyArrs tries again on its own. The log has the details.',
+		'The last refresh failed. The log has the details.',
+	].map((l) => [l, 'health'])),
+	// music explore_trending_music.go, explore_lists.go and explore_today.go: New & Popular's row lines and the words on its cards.
+	...Object.fromEntries(['Albums and EPs out in the last 7 days: charting, or by artists many people listen to', 'The most played new songs right now; each one asks for its album',
+		'New songs on the chart from the last two months; each one asks for its album', 'Albums, EPs and singles from artists in your Library, out in the last 90 days',
+		'Albums and EPs out in the last 7 days', 'Albums and EPs out in the last 30 days', 'Albums moving up the chart over the last 7 days', 'New singles and EPs from the last 45 days',
+		'Albums out in the next 60 days; your artists first, then the ones charting', 'New releases tagged {genre}', 'Chart this week, worldwide', 'Chart this week in {country}',
+		'New EP', 'New single', 'Climbing', 'Still huge', 'Popular now', 'Biggest right now', '#{n} album this week', '#{n} {place}', 'New entry · #{n}', 'Up {k} · #{k2}',
+		'Known for {title}', '+{amount} listeners today'].map((l) => [l, 'music'])),
+	// library delete.go and deleteshows.go: why a file stays on disk.
+	...Object.fromEntries(['kept: files stay on disk unless you choose to delete them', 'kept: the Library folder is look-only; HolyArrs never deletes files there',
+		'kept: found on disk, not imported or adopted; HolyArrs never deletes it', 'kept: the file is not on disk', 'kept: it also holds {names}, which stays', 'not in the Library'].map((l) => [l, 'library'])),
+	// library adoptmusic.go: why an album folder or a track was left alone.
+	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
+		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
+		'not in an album folder; left alone'].map((l) => [l, 'library'])),
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
@@ -70,7 +125,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 		'In the next 90 days', 'Shows you have that are airing, then new shows', 'Back in the next two months'].map((l) => [l, 'suggest'])),
 	// discover ttl.go Titles and explore_genre_routes.go: Explore row titles; explore_new.go NewFresh and home.go: card badges ({date} is "Jan 2").
 	...Object.fromEntries(['Trending this week', 'Popular', 'Because you have it', 'More in this genre', 'On your services',
-		'Trending {genre}', 'Best new {genre}', 'Top-rated {genre} classics',
+		'Trending {genre}', 'Just out in {genre}', 'Best new {genre}', 'Top-rated {genre} classics',
 		'Out {date}', 'Added {n}d ago', 'Season {season}', 'S{season}E{episode} · {date}'].map((l) => [l, 'discover'])),
 	// TMDB departments, a person's line on the people page.
 	...Object.fromEntries(['Acting', 'Directing', 'Writing', 'Production', 'Art', 'Camera', 'Editing', 'Costume & Make-Up', 'Crew', 'Visual Effects',
@@ -220,6 +275,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// sources choose.go: a forced pick's reasons, each ending in the verdict text.
 	// doctor.CategoryLine, the Category line with the missing category's name.
 	'Category missing: {name}. Add it in the download app, or pick another one here.': 'core',
+	// doctor.FolderLine, a folder a media server refused, by its path there.
+	'Not found on the server: {path}. If the path is different there, add a path pair in Settings > Media servers.': 'core',
 	// doctor.NameLine, a failed test line that shows what the address's name turned into.
 	"{name} → not found. HolyArrs can't find this name. Use the IP instead.": 'core',
 	'{name} → {ip} → refused on port {port}. The name works, but nothing answers on that port. Check the port.': 'core',
@@ -257,6 +314,7 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	"the server's answer was too big to read", 'the server turned down the token', 'the server answered {code}', 'the token could not be read',
 	"paste the server's token (Plex) or API key (Jellyfin, Emby)", 'the address must be an http or https link with a host, like http://192.168.1.10:32400'])
 	handLines[line] = 'mediaservers';
+for (const line of ['keep the first path pair or clear the extra path mappings too', 'use each HolyArrs path only once', 'give both sides of the path map, or neither']) handLines[line] = 'mediaservers';
 // History can show these fixed scan errors without repeating a server's response.
 for (const line of [
 	'type the user name and password the music server signs in with',
@@ -578,7 +636,14 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 		const kind = k.slice(1, k.indexOf('"', 1));
 		if (!new RegExp(`"${kind}":\\s+\\{Label`).test(schedules)) say(kind.replace(/_/g, ' '), 'health');
 	}
+	// The Indexers tab: each built-in site's line.
+	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
+	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
+	for (const m of read('sources/bot_check.go').matchAll(/^\tBlock\w+:\s+"([^"]+)",/gm)) say(m[1], 'sources');
+	// Why a Source or a subtitle site rests (reasonText and siteReason).
+	for (const m of read('sources/health.go').matchAll(/^\tKind\w+:\s+"([^"]+\.)",/gm)) say(m[1], 'sources');
+	for (const m of read('health/states.go').matchAll(/^\t"\w+":\s+"([^"]+\.)",/gm)) say(m[1], 'health');
 	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go'])
 		for (const m of read(f).matchAll(/return (?=(?:fmt\.Sprintf\()?"(?:file |the ))/g)) {
 			const t = template(expr(read(f), m.index + m[0].length));

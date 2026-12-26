@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: pustaka besar lebih cepat, pembaruan di aplikasi berfungsi.** Beranda, Statistik Pustaka, dan pembaruan jauh lebih cepat pada pustaka besar, pembaruan yang dipasang dari dalam aplikasi tetap terpasang, dan pencarian memilih rilis yang lebih baik. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: file Anda tetap aman, plus lima bahasa baru.** Jika pemindahan file atau penggantian dengan versi yang lebih baik terputus di tengah jalan, Anda tidak lagi kehilangan file. Aturan "Belum pernah ditonton" menghitung hari sejak file masuk, dan aplikasi kini juga tersedia dalam bahasa Belarusia, Irlandia, Luksemburg, Malta, dan Norwegia Nynorsk. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >
