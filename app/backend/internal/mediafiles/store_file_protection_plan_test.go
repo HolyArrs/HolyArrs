@@ -30,6 +30,16 @@ func TestFilePathLookupsUseActivePathIndex(t *testing.T) {
 			sql:  presentFileAtSQL,
 			args: []any{"Movie (2024)/Movie (2024).mkv", "Movie (2024)/Movie (2024).mkv"},
 		},
+		{
+			name: "neighbourFiles",
+			sql:  neighbourFiles,
+			args: []any{int64(1), int64(1), "Movie (2024)"},
+		},
+		{
+			name: "fileOfOthers",
+			sql:  fileOfOthers,
+			args: []any{"Movie (2024)/Movie (2024).mkv", true, int64(1), int64(1), int64(0)},
+		},
 	}
 
 	for _, tc := range cases {
@@ -54,6 +64,9 @@ func TestFilePathLookupsUseActivePathIndex(t *testing.T) {
 			plan := strings.Join(details, "; ")
 			if !strings.Contains(plan, "files_active_path") {
 				t.Fatalf("expected files_active_path index in plan, got: %s", plan)
+			}
+			if strings.Contains(plan, "SCAN ") {
+				t.Fatalf("reads a whole table: %s", plan)
 			}
 		})
 	}

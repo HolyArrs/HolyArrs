@@ -105,6 +105,14 @@ type RemovePlan struct {
 	itemIDs         []int64
 }
 
+// wholeTitle is the title when all of it goes, 0 when only a part does.
+func (p RemovePlan) wholeTitle() int64 {
+	if p.Scope == "title" {
+		return p.TitleID
+	}
+	return 0
+}
+
 // ItemIDs are the episode or track Items a partial removal ends.
 func (p RemovePlan) ItemIDs() []int64 { return p.itemIDs }
 
@@ -183,6 +191,8 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
 	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
+	case ownedElsewhere(ctx, db, lf, f, p.wholeTitle()):
+		rf.Why, rf.Reason = whyOwned, "error"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
 		if err != nil {

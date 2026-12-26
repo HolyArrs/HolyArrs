@@ -135,6 +135,8 @@ A folder you pick when you add a title always wins. Titles already in the Librar
 
 Its files move with their subtitles and artwork, and so do its copies in **Recently deleted**. When one of the two folders keeps movies as single files, only the movie file moves. Another Version, such as 4K, stays in its own folder.
 
+When movies share one folder, such as a collection, only the movie you move goes, with the files named after it. The other movies and everything else in the folder stay. You can move the others later: they come together again in a folder of the same name, and the last one takes the rest along.
+
 HolyArrs first puts every video or track in the new folder. Only when all of them are there does the Library follow, and only then do the old files go. Subtitles and artwork come last. So another drive needs room for the whole title. On some drives that is not possible, for example between two folders on one drive without hard links. There the files go one by one.
 
 When something goes wrong, the title is still complete in its old folder and the message says why. When HolyArrs or the PC stops in the middle, the move goes on by itself once HolyArrs runs again. If a drive is not there yet, HolyArrs looks for it for about 15 minutes. After that, select **Move files** again. If the title already shows the new folder, look in the old one for subtitles and artwork that did not follow.

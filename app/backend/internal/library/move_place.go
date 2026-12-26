@@ -1,10 +1,12 @@
 package library
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"slices"
@@ -196,7 +198,7 @@ func (st MoveStep) twice() bool {
 // (artwork, notes, files no rescan knows) follows, so nothing is left behind.
 // stay are old files that would not go. again is a try after one that was cut
 // off in the middle of this: then old Files can still be there too.
-func clearOld(p MovePlan, stay []string, again bool) (others int, left []string) {
+func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again bool) (others int, left []string) {
 	left = stay
 	if again {
 		for _, st := range p.Steps {
@@ -213,12 +215,22 @@ func clearOld(p MovePlan, stay []string, again bool) (others int, left []string)
 	if p.FromDir == p.fromRoot {
 		return 0, left
 	}
+	near, err := s.clearNeighbours(ctx, p)
+	if err != nil {
+		log.Printf("move: what is left in %s stays: %v", p.FromDir, err)
+		if _, err := os.Lstat(p.FromDir); err == nil {
+			left = append(left, p.FromDir) // whose it is cannot be told
+		}
+		return 0, left
+	}
 	if p.ToFolderName != "" {
-		others, left = moveRest(p, left)
+		others, left = moveRest(p, left, near)
 	}
 	// A show's season folders and an artist's album folders are left empty
 	// too; the old folder goes only when nothing is in it.
-	removeIDFiles(p.FromDir) // written again in the new folder
+	if !near.beside {
+		removeIDFiles(p.FromDir) // written again in the new folder
+	}
 	removeEmptyTree(p.FromDir)
 	left = slices.DeleteFunc(left, func(f string) bool { // an ID file went after all
 		_, err := os.Lstat(f)
