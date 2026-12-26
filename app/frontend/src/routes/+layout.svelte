@@ -495,7 +495,6 @@
 
 	// Which parts are on: asked on page changes and every minute.
 	$effect(() => {
-		void path;
 		if (session.s.state !== 'signed_in') return;
 		void refreshParts();
 		return pollVisible(refreshParts, 60_000);
@@ -504,7 +503,6 @@
 	// Requests counts: asks waiting for people who approve, else unread messages. A derived flag, so the Parts answer arriving does not ask a second time.
 	const inboxOn = $derived(session.s.state === 'signed_in' && allowed('wishlist') && !offPartName(partsNow.answer, '/requests'));
 	$effect(() => {
-		void path;
 		if (!inboxOn) return;
 		void refreshInbox();
 		return pollVisible(refreshInbox, 60_000);
@@ -513,7 +511,6 @@
 	// Movies that need a decision (staff only), shown on Downloads.
 	const decisionsOn = $derived(session.s.state === 'signed_in' && allowed('manage_library'));
 	$effect(() => {
-		void path;
 		if (!decisionsOn) return;
 		void refreshDecisions();
 		const off = live.on('slot', () => void refreshDecisions());

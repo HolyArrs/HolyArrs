@@ -40,6 +40,20 @@ const LOCK = 'holyarrs-live';
 const PROGRESS = new Set(['dl', 'download']);
 // Pages fetched ahead of a click. Download progress changes nothing in them, so it leaves them alone.
 const AHEAD = ['/metadata/', '/titles/lookup', '/shows/lookup', '/explore/']; // API path
+// Narrow SSE topics only invalidate the cached GET prefixes they can change,
+// avoiding a global shared-cache wipe on every health/ask/job/slot tick.
+const TOPIC_DROP: Record<string, readonly string[]> = {
+	health: ['/health', '/settings/status', '/home'],
+	source: ['/sources', '/settings/status'],
+	ask: ['/asks', '/messages', '/home', '/metadata/'],
+	ask_removed: ['/asks', '/messages', '/home', '/metadata/'],
+	job: ['/jobs', '/schedules', '/home', '/titles'],
+	releases: ['/releases', '/held', '/turned-down', '/needs-decision'],
+	downloader: ['/downloaders', '/downloads'],
+	slot: ['/titles', '/library', '/needs-decision', '/calendar', '/home', '/asks', '/held', '/turned-down', '/metadata/'],
+	title: ['/titles', '/library', '/needs-decision', '/calendar', '/home', '/asks', '/metadata/'],
+	import: ['/titles', '/library', '/downloads', '/imports', '/home', '/asks']
+};
 
 // Builds a stream; the factory and shared parts can be swapped so tests can fake them.
 export function createLive(factory: SourceFactory = (u) => new EventSource(u) as unknown as SourceLike, shared?: Shared) {
@@ -80,7 +94,13 @@ export function createLive(factory: SourceFactory = (u) => new EventSource(u) as
 		}
 		if (typeof msg.topic !== 'string') return;
 		status.last = Date.now();
-		api.forget(PROGRESS.has(msg.topic) ? AHEAD : undefined);
+		if (PROGRESS.has(msg.topic)) {
+			api.forget(AHEAD);
+		} else {
+			const drop = TOPIC_DROP[msg.topic];
+			if (drop) api.forgetMatching(drop);
+			else api.forget();
+		}
 		emit(msg.topic, msg.data);
 	}
 

@@ -202,7 +202,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 
 	const unfinished = (v: unknown) => isIncomplete(v) || isFilling(v) || (!!v && typeof v === 'object' && (v as { building?: unknown }).building === true);
 
-	const shared = new Map<string, { p: Promise<unknown>; done: number; keep: number }>();
+	const shared = new Map<string, { p: Promise<unknown>; done: number; keep: number; uses: number }>();
 
 	function start(path: string, entry: { keep: number }): Promise<unknown> {
 		return Promise.resolve().then(() => request<unknown>(path, {}, (res) => (entry.keep = keepFor(res.headers.get('Cache-Control')))));
@@ -212,7 +212,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 		const now = Date.now();
 		let hit = shared.get(path);
 		if (!hit || (hit.done && (!hit.keep || now - hit.done > hit.keep))) {
-			const entry = { p: Promise.resolve<unknown>(undefined), done: 0, keep: KEEP_MOMENT };
+			const entry = { p: Promise.resolve<unknown>(undefined), done: 0, keep: KEEP_MOMENT, uses: 0 };
 			entry.p = start(path, entry);
 			entry.p.then(
 				(v) => {
@@ -225,7 +225,8 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			hit = entry;
 		}
 		if (signal?.aborted) return Promise.reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
-		return follow<T>(hit.p, signal);
+		hit.uses++;
+		return follow<T>(hit.p, signal, () => hit.keep === 0 && hit.uses === 1);
 	}
 
 	function change<T>(path: string, opts: RequestOptions): Promise<T> {
@@ -272,6 +273,11 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
 			dropEarly();
 		},
+		/** Clears only shared answers starting with one of `drop` (for narrow SSE topics). */
+		forgetMatching: (drop: readonly string[]) => {
+			for (const k of shared.keys()) if (drop.some((p) => k.startsWith(p))) shared.delete(k);
+			if (drop.some((p) => p.startsWith('/metadata/') || p.startsWith('/explore/') || p.startsWith('/titles/'))) dropEarly();
+		},
 		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */
 		warm<T>(path: string, keep: number, lend = false): Promise<T> {
 			const answer = get<T>(path);
@@ -308,14 +314,15 @@ export function message(e: unknown): string {
 }
 
 // Each caller gets its own copy so one cannot change what another reads, and its own abort.
-function follow<T>(shared: Promise<unknown>, signal?: AbortSignal): Promise<T> {
+// Uncached single-caller responses skip structuredClone to avoid doubling CPU/RAM on large payloads.
+function follow<T>(shared: Promise<unknown>, signal?: AbortSignal, unshared?: () => boolean): Promise<T> {
 	const f: Follower<T> = {};
 	const out = new Promise<T>((res, rej) => {
 		f.res = res;
 		f.rej = rej;
 	});
 	shared.then(
-		(v) => settle(f, true, v === undefined ? v : structuredClone(v)),
+		(v) => settle(f, true, v === undefined || unshared?.() ? v : structuredClone(v)),
 		(e) => settle(f, false, e)
 	);
 	if (signal) {
