@@ -577,7 +577,7 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	for i, err := range errs {
 		if err != nil {
 			s.adoptFailed(ctx, lf, &out[i], err)
-			out[i].Waitable = out[i].TitleID == 0 && adoptWaitable(err)
+			out[i].Waitable = out[i].TitleID == 0 && AdoptWaitable(err)
 		}
 	}
 	return out, nil

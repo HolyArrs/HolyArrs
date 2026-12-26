@@ -7,7 +7,8 @@ export type Locale =
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar'
 	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca'
-	| 'be' | 'ga' | 'lb' | 'mt' | 'nn' | 'eo' | 'ku' | 'ky' | 'lo' | 'tg' | 'ha' | 'ig' | 'so' | 'xh' | 'yo';
+	| 'be' | 'ga' | 'lb' | 'mt' | 'nn' | 'eo' | 'ku' | 'ky' | 'lo' | 'tg'
+	| 'as' | 'ceb' | 'jv' | 'or' | 'su' | 'ht' | 'ckb' | 'mg' | 'gd' | 'sd' | 'ha' | 'ig' | 'so' | 'xh' | 'yo';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -97,6 +98,16 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'ky', name: 'Кыргызча' },
 	{ code: 'lo', name: 'ລາວ' },
 	{ code: 'tg', name: 'Тоҷикӣ' },
+	{ code: 'as', name: 'অসমীয়া' },
+	{ code: 'ceb', name: 'Cebuano' },
+	{ code: 'jv', name: 'Basa Jawa' },
+	{ code: 'or', name: 'ଓଡ଼ିଆ' },
+	{ code: 'su', name: 'Basa Sunda' },
+	{ code: 'ht', name: 'Kreyòl ayisyen' },
+	{ code: 'ckb', name: 'کوردی (سۆرانی)' },
+	{ code: 'mg', name: 'Malagasy' },
+	{ code: 'gd', name: 'Gàidhlig' },
+	{ code: 'sd', name: 'سنڌي' },
 	{ code: 'ha', name: 'Hausa' },
 	{ code: 'ig', name: 'Igbo' },
 	{ code: 'so', name: 'Soomaali' },
@@ -105,7 +116,7 @@ export const LOCALES: { code: Locale; name: string }[] = [
 ];
 
 const KEY = 'holyarrs-lang';
-const RTL = new Set<Locale>(['ar', 'he', 'fa', 'ur', 'ps']);
+const RTL = new Set<Locale>(['ar', 'he', 'fa', 'ur', 'ps', 'ckb', 'sd']);
 type Words = Record<string, string>;
 // One file per module per language (messages/<lang>/<module>.json), so the words sit beside each other but never collide.
 const en: Words = merge(import.meta.glob<{ default: Words }>('./messages/en/*.json', { eager: true }));
@@ -133,7 +144,9 @@ export function t(key: string, vars?: Record<string, string | number>): string {
 
 /** The key for a number's plural form in a language: `base.one`, `base.few`, `base.other`... Every form exists in every language. */
 export function pluralKey(base: string, n: number, l: string = lang.value): string {
-	return `${base}.${new Intl.PluralRules(l === 'en' ? 'en' : bcp47(l as Locale)).select(n)}`;
+	const tag = l === 'en' ? 'en' : bcp47(l as Locale);
+	// A browser without the language's rules (Haitian Creole) would take those of the device.
+	return `${base}.${new Intl.PluralRules(Intl.PluralRules.supportedLocalesOf(tag).length ? tag : 'en').select(n)}`;
 }
 
 /** A counted line whose single key was split into plural forms: a pack that has only the old line keeps showing it until it gains the forms. */
@@ -155,7 +168,7 @@ export function ltr(s: string): string {
 }
 
 // Chrome has no dates or numbers for these and would use its own language (English months on a Nynorsk page): the closest one it knows.
-const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de', ky: 'ru', tg: 'ru', ha: 'en-GB', ig: 'en-GB', so: 'en-GB', xh: 'en-GB', yo: 'en-GB' };
+const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de', ky: 'ru', tg: 'ru', ceb: 'fil', jv: 'id', su: 'id', as: 'en-IN', or: 'en-IN', ht: 'fr', mg: 'fr', gd: 'en-GB', ckb: 'en-GB', sd: 'ur', ha: 'en-GB', ig: 'en-GB', so: 'en-GB', xh: 'en-GB', yo: 'en-GB' };
 
 /** The BCP-47 tag for dates and numbers in the app's language. English keeps the browser's own English (en-GB stays en-GB), or `en` when given. */
 export function appLocale(en?: string): string | undefined {
@@ -167,14 +180,19 @@ export function appLocale(en?: string): string | undefined {
 	if (lang.value === 'th') return 'th-TH-u-ca-gregory';
 	const tag = bcp47(lang.value);
 	const known = (l: string) => Intl.DateTimeFormat.supportedLocalesOf(l).length > 0;
-	if (known(tag)) return tag;
+	// Firefox and Safari know these two only in part: countries and languages would show as codes ("KR").
+	if (lang.value === 'ceb' || lang.value === 'su') return DATES_NEAR[lang.value];
+	// Chrome says it knows Sindhi but has no month names for it ("2026 M12").
+	const monthless = lang.value in DATES_NEAR && /M\d/.test(new Date().toLocaleDateString(tag, { month: 'long' }));
+	// Dates in these come with digits of their own, the rest of the app writes 0 to 9.
+	if (known(tag) && !monthless) return ['as', 'ckb', 'sd'].includes(lang.value) ? `${tag}-u-nu-latn` : tag;
 	// Otherwise the browser uses the device's language. When it lacks that one too (a phone set to Irish), dates read "2026 M09 9": English then.
 	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
 }
 
-/** The tag for "in 3 days" and "3 months ago". Firefox and Safari know Igbo, Xhosa and Yoruba but have no words for these ("-3 m"). */
+/** The tag for "in 3 days" and "3 months ago". Firefox and Safari know Malagasy, Sorani, Igbo, Xhosa and Yoruba but have no words for these ("+3 d"). */
 export function relativeLocale(tag = appLocale()): string | undefined {
-	return ['ig', 'xh', 'yo'].includes(tag ?? '') ? 'en-GB' : tag;
+	return tag === 'mg' ? 'fr' : /^(ckb|ig|xh|yo)\b/.test(tag ?? '') ? 'en-GB' : tag;
 }
 
 /** Names joined the way the language does ("A, B, and C"). Chrome has no "and" and "or" for the languages in DATES_NEAR: the app's own words. */
@@ -262,9 +280,10 @@ function closest(a: string): Locale | null {
 	if (b === 'no') return 'nb';
 	// Firefox calls Kurmanji kmr. Kurdish in Arabic letters (ku-Arab-IQ) is Sorani, another language.
 	if (b === 'kmr') return 'ku';
-	if (b === 'ku' && /-(arab|iq|ir)\b/.test(l)) return null;
+	if (b === 'ku' && /-(arab|iq|ir)\b/.test(l)) return 'ckb';
 	if (b === 'iw') return 'he';
 	if (b === 'in') return 'id';
+	if (b === 'jw') return 'jv';
 	if (b === 'tl') return 'fil';
 	if (b === 'sh') return 'sr';
 	const base = LOCALES.find((x) => x.code === l.split('-')[0]);

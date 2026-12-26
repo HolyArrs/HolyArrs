@@ -37,6 +37,7 @@ func TestCleanupWaitChanged(t *testing.T) {
 			start := time.Now().UTC().Add(time.Hour)
 			at := func(days int) { cl.Now = func() time.Time { return start.AddDate(0, 0, days).Add(time.Minute) } }
 			cl.Now = func() time.Time { return start }
+			markWatchRead(t, w, start.AddDate(0, 0, 40)) // the media servers answer all along
 			rule := saveRule(t, w, CleanupRule{GraceDays: c.from, Conditions: CleanupConditions{LastWatchedDays: intp(0)}})
 			if res, err := cl.Run(ctx, domain.System); err != nil || res.Marked != 1 {
 				t.Fatalf("first run: %+v %v", res, err)
@@ -79,6 +80,7 @@ func TestCleanupWaitOfTheRuleThatTakesOver(t *testing.T) {
 		t.Fatal(err)
 	}
 	c.Now = func() time.Time { return time.Now().AddDate(0, 0, 4) }
+	markWatchRead(t, w, c.now())
 	if res, err := c.Run(ctx, domain.System); err != nil || res.Removed != 0 || res.Unmarked != 0 {
 		t.Fatalf("taken over: %+v %v", res, err)
 	}

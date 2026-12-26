@@ -46,8 +46,9 @@ func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64) error {
 	return nil
 }
 
-// matchGenKey counts changed matches. A watch-history read knows titles by
-// the ids they had when it began; one that began before a change saves nothing.
+// matchGenKey counts changed matches, and servers moved or removed. A
+// watch-history read knows titles by the ids they had when it began; one that
+// began before a change saves nothing.
 const matchGenKey = "match_changes"
 
 type matchGenCtx struct{}

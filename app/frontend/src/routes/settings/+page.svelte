@@ -250,7 +250,7 @@
 	.sx-card[data-group='libraries'] .nm { font-size: 30px; letter-spacing: -0.022em; }
 	.chip { position: absolute; z-index: 2; top: 20px; right: 20px; }
 	/* Every width: words first, the drawing fills what is left under them, so text never sits on the animation.
-	   The title shrinks with the card to stay on one line; a longer one (Somali, Xhosa) takes a second. */
+	   The title shrinks with the card; one that is still too long takes a second line. */
 	.sx-face { display: flex; flex-direction: column; }
 	.art-hold { position: relative; flex: 1 1 0; min-height: 0; margin: 10px -24px -24px; }
 	.art-hold :global(.sx-art) { top: 0; }

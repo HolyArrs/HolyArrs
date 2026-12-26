@@ -328,6 +328,7 @@ describe('serverWords and a Release language reason (#2053)', () => {
 		speak({ 'server.mediafiles.is-wanted': 'Idioma {language}: deseado' });
 		lang.value = 'es';
 		expect(serverWords('Spanish is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('es')}: deseado`);
+		expect(serverWords('Kurdish (Sorani) is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('ckb')}: deseado`);
 		expect(serverWords('Better quality is wanted')).toBe('Better quality is wanted');
 	});
 
