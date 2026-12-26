@@ -201,12 +201,12 @@ func TestEventsNotedIndexFreshAndUpgrade(t *testing.T) {
 	check := func(t *testing.T, s *Store) {
 		t.Helper()
 		v, err := SchemaVersion(s.ReadEvents())
-		if err != nil || v != 4 {
-			t.Fatalf("events version %d, %v; want 4", v, err)
+		if err != nil || v != 5 {
+			t.Fatalf("events version %d, %v; want 5", v, err)
 		}
 		var n int
-		if err := s.ReadEvents().QueryRow("SELECT count(*) FROM sqlite_master WHERE type='index' AND name='events_noted'").Scan(&n); err != nil || n != 1 {
-			t.Fatalf("events_noted index: %d, %v", n, err)
+		if err := s.ReadEvents().QueryRow("SELECT count(*) FROM sqlite_master WHERE type='index' AND name IN ('events_noted', 'events_slot', 'events_release_id')").Scan(&n); err != nil || n != 3 {
+			t.Fatalf("events indexes: %d, %v; want 3", n, err)
 		}
 	}
 	t.Run("fresh", func(t *testing.T) {

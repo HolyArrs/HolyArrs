@@ -114,7 +114,7 @@ func releaseCandidates(ctx context.Context, db *sql.DB, cutoff string, after int
 // releasesInHistory lists the Releases History Events name.
 func releasesInHistory(ctx context.Context, db *sql.DB) (map[int64]bool, error) {
 	rows, err := db.QueryContext(ctx, `SELECT DISTINCT CAST(json_extract(data, '$.release_id') AS INTEGER) FROM events
-		WHERE json_valid(data) AND json_extract(data, '$.release_id') IS NOT NULL`)
+		WHERE json_extract(data, '$.release_id') IS NOT NULL`)
 	if err != nil {
 		return nil, err
 	}

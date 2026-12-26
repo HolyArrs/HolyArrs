@@ -68,9 +68,17 @@ func ArtistMBID(id string) (string, bool) {
 // had before MusicBrainz merged it; 0 when none.
 func ArtistByMBID(ctx context.Context, db database.Querier, mbid string) (int64, error) {
 	var id int64
+	// Check the indexed primary musicbrainz id first before scanning musicbrainz_was.
 	err := db.QueryRowContext(ctx, `SELECT id FROM titles WHERE kind = 'artist' AND state != 'removed'
-		AND (json_extract(source_ids, '$.musicbrainz') = ?1 OR `+wasHas("?1")+`)
-		ORDER BY json_extract(source_ids, '$.musicbrainz') = ?1 DESC, id LIMIT 1`, mbid).Scan(&id)
+		AND json_extract(source_ids, '$.musicbrainz') = ?1 ORDER BY id LIMIT 1`, mbid).Scan(&id)
+	if err == nil {
+		return id, nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return 0, err
+	}
+	err = db.QueryRowContext(ctx, `SELECT id FROM titles WHERE kind = 'artist' AND state != 'removed'
+		AND `+wasHas("?1")+` ORDER BY id LIMIT 1`, mbid).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil
 	}
