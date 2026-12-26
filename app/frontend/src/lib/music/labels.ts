@@ -187,6 +187,11 @@ export function betterCopies(albums: Pick<AlbumSummary, 'included' | 'dropped' |
 	return countedAlbums(albums).reduce((n, a) => n + (a.keep_up_to_date ? a.better_wanted : 0), 0);
 }
 
+/** The tracks a release's row opens to. One that counts its tracks leaves out those its edition dropped, as its count does. */
+export function listedTracks<T extends { dropped?: boolean }>(album: Pick<AlbumSummary, 'included' | 'tracks'>, tracks: T[]): T[] {
+	return album.included && album.tracks ? tracks.filter((x) => !x.dropped) : tracks;
+}
+
 /** The releases an artist's counts cover: included and still listed. */
 export function countedAlbums<T extends Pick<AlbumSummary, 'included' | 'dropped'>>(albums: T[]): T[] {
 	return albums.filter((a) => a.included && !a.dropped);

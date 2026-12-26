@@ -22,7 +22,7 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import type { TrackView } from './types.ts';
-	import { albumCover, albumStateOf, betterCopies, countedAlbums, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
+	import { albumCover, albumStateOf, betterCopies, countedAlbums, listedTracks, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
 	import { ReleaseSheet, DeleteSheet, ShowDeleteDialog, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import { NoDownloaderNote, editedName, downloadTone } from '#lib/downloads/index.ts';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -388,7 +388,7 @@
 							{/snippet}
 							{#snippet note()}{[year(a.release_date), a.tracks ? t('music.tracks', { n: a.tracks }) : '', a.not_out_yet && albumStateOf(a).label !== t('music.notOutYet') ? t('music.notOutYet') : '', a.dropped ? t('music.noLongerListed') : ''].filter(Boolean).join(' · ')} · <span data-testid="album-state">{albumStateOf(a).label}</span>{/snippet}
 							<ol class="tracks">
-								{#each tracks[a.id] ?? [] as tr (tr.id)}
+								{#each listedTracks(a, tracks[a.id] ?? []) as tr (tr.id)}
 									{@const st = tr.slots[0]}
 									{@const tn = tone(st?.state)}
 									<li class="trk {tn}">

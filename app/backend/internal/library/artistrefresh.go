@@ -743,6 +743,11 @@ func (s *Service) IncludeAlbumsThen(ctx context.Context, titleID int64, partIDs 
 			if p.TitleID != t.ID || p.Kind != "album" {
 				return ErrNotAlbum
 			}
+			if !p.Included {
+				if err := restoreTracksTx(ctx, tx, p.ID, s.now(), by); err != nil {
+					return err
+				}
+			}
 			if !p.Included || !p.KeepUpToDate || !p.UserIncluded {
 				// Kept up to date in the same write, so a refresh queued
 				// below can't drop the asked album before it is kept.

@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -19,12 +20,17 @@ import (
 // holdTrack puts a file on a track, so that leaving it out keeps its row.
 func holdTrack(t *testing.T, s *database.Store, titleID int64, tr trackRow) {
 	t.Helper()
+	holdTrackAs(t, s, titleID, tr, "Lab Band/held.flac")
+}
+
+func holdTrackAs(t *testing.T, s *database.Store, titleID int64, tr trackRow, path string) {
+	t.Helper()
 	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
 		var vid int64
 		if err := tx.QueryRow("SELECT id FROM versions WHERE title_id = ?", titleID).Scan(&vid); err != nil {
 			return err
 		}
-		f := mediafiles.File{SlotIDs: []int64{tr.SlotID}, VersionID: vid, RelativePath: "Lab Band/held.flac", Languages: []string{},
+		f := mediafiles.File{SlotIDs: []int64{tr.SlotID}, VersionID: vid, RelativePath: path, Languages: []string{},
 			Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}
 		if _, err := database.Insert(tx, "files", &f, domain.System); err != nil {
 			return err
@@ -212,5 +218,149 @@ func TestArtistTotalsSkipTracksAnEditionSwitchDropped(t *testing.T) {
 	one, err := AlbumOf(ctx, s.Read(), p)
 	if err != nil || one.Tracks != 3 {
 		t.Errorf("Old Days counts %d (%v), want 3", one.Tracks, err)
+	}
+}
+
+// albumCounts is one release's row: its tracks and those with a file.
+func albumCounts(t *testing.T, s *database.Store, titleID, partID int64) (int, int, string) {
+	t.Helper()
+	sums, err := Albums(context.Background(), s.Read(), titleID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range sums {
+		if a.ID == partID {
+			return a.Tracks, a.InLibrary, a.State
+		}
+	}
+	t.Fatalf("no album %d", partID)
+	return 0, 0, ""
+}
+
+// TestArtistTotalsCountAReleaseIncludedAgain: a release with two files is
+// left out and included again, by itself or through the album kinds. Its
+// files count at once, and stay counted through a refresh that reads no
+// Pressings and a normal one.
+func TestArtistTotalsCountAReleaseIncludedAgain(t *testing.T) {
+	for _, way := range []string{"single release", "album kinds"} {
+		t.Run(way, func(t *testing.T) {
+			svc, s, fm, _ := musicService(t)
+			ctx := context.Background()
+			id := addLabArtist(t, svc, AlbumsAll)
+			mid := albumsOf(t, s, id)[rgMid]
+			for i, tr := range tracksOf(t, s, mid.ID) {
+				holdTrackAs(t, s, id, tr, fmt.Sprintf("Lab Band/held %d.flac", i))
+			}
+			before := trackCounts(t, s, id)
+			if before != (ArtistTotals{Tracks: 6, InLibrary: 2, Missing: 4}) {
+				t.Fatalf("before %+v", before)
+			}
+			refresh := func() {
+				t.Helper()
+				if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+					t.Fatal(err)
+				}
+			}
+			kinds := func(types string) {
+				t.Helper()
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE titles SET music_types = ? WHERE id = ?", types, id)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+				refresh()
+			}
+			off := false
+			for _, a := range albumsOf(t, s, id) {
+				if _, err := svc.SetAlbum(ctx, a.ID, &off, 0, domain.System); err != nil {
+					t.Fatal(err)
+				}
+			}
+			// Leaving the albums out of the kinds drops their held tracks.
+			fm.mu.Lock()
+			kept := fm.pressings
+			fm.pressings = map[string][]metadata.Pressing{}
+			fm.mu.Unlock()
+			kinds(`["ep"]`)
+			for _, tr := range tracksOf(t, s, mid.ID) {
+				if !tr.Dropped {
+					t.Fatalf("not left out %+v", tr)
+				}
+			}
+			check := func(step string) {
+				t.Helper()
+				tracks, have, state := albumCounts(t, s, id, mid.ID)
+				if tracks != 2 || have != 2 || state != "complete" {
+					t.Errorf("%s: Middle %d/%d %s, want 2/2 complete", step, have, tracks, state)
+				}
+				got, sum := trackCounts(t, s, id), sumCounted(t, s, id)
+				if got.InLibrary != 2 || got.Tracks != sum.Tracks || got.InLibrary != sum.InLibrary || got.Missing != sum.Missing {
+					t.Errorf("%s: totals %+v, albums %+v", step, got, sum)
+				}
+			}
+			if way == "single release" {
+				if err := svc.IncludeAlbums(ctx, id, []int64{mid.ID}, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				check("before a refresh")
+				refresh()
+			} else {
+				// The kinds only take effect through a refresh; this one reads no Pressings.
+				kinds(`["album","ep"]`)
+			}
+			check("after a refresh without Pressings")
+			fm.mu.Lock()
+			fm.pressings = kept
+			fm.mu.Unlock()
+			refresh()
+			check("after a normal refresh")
+		})
+	}
+}
+
+// TestIncludingAgainKeepsAnEditionsDrop: a track an edition switch dropped
+// stays dropped when its release is left out and included again.
+func TestIncludingAgainKeepsAnEditionsDrop(t *testing.T) {
+	svc, s, fm, _ := musicService(t)
+	ctx := context.Background()
+	id := addLabArtist(t, svc, AlbumsAll)
+	old := albumsOf(t, s, id)[rgOld]
+	if ok, err := svc.ChooseEdition(ctx, old.ID, relOldDx, domain.System); err != nil || !ok {
+		t.Fatal(ok, err)
+	}
+	for i, tr := range tracksOf(t, s, old.ID) {
+		holdTrackAs(t, s, id, tr, fmt.Sprintf("Lab Band/held %d.flac", i))
+	}
+	fm.mu.Lock()
+	fm.pressings[rgOld] = fm.pressings[rgOld][:2]
+	fm.mu.Unlock()
+	refresh := func() {
+		t.Helper()
+		if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	refresh()
+	off := false
+	if _, err := svc.SetAlbum(ctx, old.ID, &off, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE titles SET music_types = ? WHERE id = ?", `["ep"]`, id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	refresh()
+	if err := svc.IncludeAlbums(ctx, id, []int64{old.ID}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	after := tracksOf(t, s, old.ID)
+	if len(after) != 4 || after[0].Dropped || after[1].Dropped || after[2].Dropped || !after[3].Dropped {
+		t.Fatalf("included again %+v", after)
+	}
+	if tracks, have, state := albumCounts(t, s, id, old.ID); tracks != 3 || have != 3 || state != "complete" {
+		t.Errorf("Old Days %d/%d %s, want 3/3 complete", have, tracks, state)
 	}
 }
