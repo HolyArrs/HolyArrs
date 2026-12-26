@@ -12,8 +12,9 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
-	import { alertForm, alertMissing, missingWords, switchKind } from '#lib/alerts/index.ts';
-	import { askMoments, libraryMoments, momentWords } from '#lib/requests/index.ts';
+	import { session } from '#lib/core/session.svelte.ts';
+	import { PluginReaders, alertForm, alertMissing, missingWords, switchKind } from '#lib/alerts/index.ts';
+	import { askMoments, emailMoments, libraryMoments, momentWords } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -304,6 +305,12 @@
 				<Field id="al-staff" label={t('settings.alerts.staff')} hint={t('settings.alerts.staffHint')}>
 					<input id="al-staff" class="input" bind:value={form.staff_to} placeholder="you@example.com, other@example.com" autocomplete="off" />
 				</Field>
+				{#each emailMoments as m (m)}
+					<label class="checkline">
+						<input type="checkbox" checked={form.moments.includes(m)} onchange={(e) => toggle(m, e.currentTarget.checked)} data-testid="moment-{m}" />
+						<span><b>{momentWords[m][0]}</b><br /><span class="hint">{momentWords[m][1]}</span></span>
+					</label>
+				{/each}
 			{/if}
 			{#each momentGroups as g (g.id)}
 				{@const all = g.moments.every((m) => form.moments.includes(m))}
@@ -369,6 +376,10 @@
 			</li>
 		{/each}
 	</ul>
+{/if}
+
+{#if emailOnly && session.s.role === 'owner' && all.some((a) => a.kind === 'email' && a.enabled && a.moments.includes('plugin_email'))}
+<div class="packs"><PluginReaders /></div>
 {/if}
 
 <!-- when both loads fail, the one error above retries both -->

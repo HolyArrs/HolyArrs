@@ -1,4 +1,4 @@
-import { statesToFill, totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
+import { statesToFill, totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, emailMoments, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
 import type { AskKindLimit, AskLimit } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import type { AskState } from '../core/types.ts';
@@ -114,7 +114,7 @@ describe('alsoDeclined (#136)', () => {
 
 describe('Alert moments', () => {
 	it('offers every moment that has words, so a new Alert speaks for it', () => {
-		const offered: string[] = [...askMoments, ...libraryMoments];
+		const offered: string[] = [...askMoments, ...libraryMoments, ...emailMoments];
 		expect(Object.keys(momentWords).filter((m) => !offered.includes(m))).toEqual([]);
 	});
 	it('puts the download moments between Sent to download and In the Library, as the server lists them', () => {

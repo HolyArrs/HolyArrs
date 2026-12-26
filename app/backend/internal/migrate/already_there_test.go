@@ -86,6 +86,20 @@ func TestImportKeepsAlertAlreadyThere(t *testing.T) {
 	}
 }
 
+// Without the old app's switches an Alert starts like a new one: emails from
+// plugins stay off until the owner ticks them.
+func TestImportedAlertStartsLikeANewOne(t *testing.T) {
+	l := newMoveLab(t)
+	r := alreadyRun(t, l)
+	mail := Item{Key: "alert:a", Name: "mail", Needs: "x", Alert: &AlertPlan{Kind: "email", SMTPHost: "smtp.example.com", SMTPFrom: "tv@example.com", StaffTo: "me@example.com"}}
+	if got, why := r.one(GroupAlerts, mail); got != ResCreated {
+		t.Fatalf("%s: %s", got, why)
+	}
+	if n := l.count(t, `SELECT count(*) FROM alerts WHERE moments LIKE '%"import"%' AND moments NOT LIKE '%"plugin_email"%'`); n != 1 {
+		t.Errorf("%d Alerts with imports ticked and emails from plugins not", n)
+	}
+}
+
 // Alerts that share only a server still go to different places (the ntfy
 // topic or Gotify app is not imported; mail to other people): each is added.
 func TestImportAddsAlertsSharingOnlyAServer(t *testing.T) {

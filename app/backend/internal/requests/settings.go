@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -419,42 +420,99 @@ func SetPersonLimit(ctx context.Context, st *database.Store, userID int64, l Per
 
 // Targets is where Alerts reach a person.
 type Targets struct {
-	Email     string `json:"email"`
-	DiscordID string `json:"discord_id"`
+	// Email is where emails reach them; left out of a save, the stored one
+	// stays, because the owner can type it too.
+	Email     *string `json:"email"`
+	DiscordID string  `json:"discord_id"`
 	// PushoverKey is the person's own Pushover user key; left out of a
 	// save, the stored one stays.
 	PushoverKey *string `json:"pushover_key"`
 	// NewEpisodes: tell this person when new episodes of a show they asked
 	// for arrive (on unless turned off).
 	NewEpisodes *bool `json:"new_episodes"`
+	// PluginEmail: this person gets emails from plugins, such as a
+	// newsletter. Nil while the owner has it off for them.
+	PluginEmail *bool `json:"plugin_email,omitempty"`
 }
 
 // Errors from saving Targets.
 var (
-	ErrEmail       = errors.New("that email address does not look right")
+	ErrEmail       = accounts.ErrEmail
 	ErrDiscordID   = errors.New("a Discord user id is a long number (turn on Developer Mode in Discord, then Copy User ID)")
 	ErrPushoverKey = errors.New("a Pushover user key is 30 letters and numbers (on pushover.net, at the top of your dashboard)")
 )
+
+// ReaderPeople lists who may be turned on for the emails plugins send.
+func ReaderPeople(ctx context.Context, db database.Lister) ([]alerts.ReaderPerson, error) {
+	rows, err := db.QueryContext(ctx, readerPeopleSQL)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []alerts.ReaderPerson
+	for rows.Next() {
+		var p alerts.ReaderPerson
+		if err := rows.Scan(&p.ID, &p.Name, &p.Email, &p.AgeLimit); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
 
 // ReadTargets reads where Alerts reach a person.
 func ReadTargets(ctx context.Context, db database.Querier, userID int64) (Targets, error) {
 	var t Targets
 	on := true
 	t.NewEpisodes = &on
-	key := ""
-	t.PushoverKey = &key
-	err := db.QueryRowContext(ctx, readTargetsSQL, userID).Scan(&t.Email, &t.DiscordID, &on, &key)
-	if errors.Is(err, sql.ErrNoRows) {
-		err = nil
+	key, email := "", ""
+	t.PushoverKey, t.Email = &key, &email
+	err := db.QueryRowContext(ctx, readTargetsSQL, userID).Scan(&email, &t.DiscordID, &on, &key)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return t, err
 	}
+	t.PluginEmail, err = alerts.MyPluginEmail(ctx, db, userID)
 	return t, err
+}
+
+// Emails reads the email of everybody who has one, by user.
+func Emails(ctx context.Context, db *sql.DB) (map[int64]string, error) {
+	rows, err := db.QueryContext(ctx, emailsSQL)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]string{}
+	for rows.Next() {
+		var id int64
+		var email string
+		if err := rows.Scan(&id, &email); err != nil {
+			return nil, err
+		}
+		out[id] = email
+	}
+	return out, rows.Err()
+}
+
+// SaveEmail checks and stores a person's email, "" for none, whoever typed
+// it. It says whether that changed anything.
+func SaveEmail(tx *sql.Tx, userID int64, email string) (bool, error) {
+	if email != "" && !alerts.CheckAddress(email) {
+		return false, ErrEmail
+	}
+	var old string
+	if err := tx.QueryRow(readEmailSQL, userID).Scan(&old); err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return false, err
+	}
+	if email == old {
+		return false, nil
+	}
+	_, err := tx.Exec(saveEmailSQL, userID, email)
+	return err == nil, err
 }
 
 // SaveTargets stores where Alerts reach a person.
 func SaveTargets(ctx context.Context, st *database.Store, userID int64, t Targets) error {
-	if t.Email != "" && !alerts.CheckAddress(t.Email) {
-		return ErrEmail
-	}
 	if !alerts.CheckDiscordID(t.DiscordID) {
 		return ErrDiscordID
 	}
@@ -462,12 +520,20 @@ func SaveTargets(ctx context.Context, st *database.Store, userID int64, t Target
 		return ErrPushoverKey
 	}
 	return st.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(saveTargetsSQL, userID, t.Email, t.DiscordID)
+		if t.Email != nil {
+			if _, err := SaveEmail(tx, userID, strings.TrimSpace(*t.Email)); err != nil {
+				return err
+			}
+		}
+		_, err := tx.Exec(saveTargetsSQL, userID, t.DiscordID)
 		if err == nil && t.NewEpisodes != nil {
 			_, err = tx.Exec(saveTargetsSQL2, *t.NewEpisodes, userID)
 		}
 		if err == nil && t.PushoverKey != nil {
 			_, err = tx.Exec(saveTargetsPushoverSQL, strings.TrimSpace(*t.PushoverKey), userID)
+		}
+		if err == nil && t.PluginEmail != nil {
+			err = alerts.SaveMyPluginEmail(tx, userID, *t.PluginEmail, time.Now())
 		}
 		return err
 	})

@@ -106,5 +106,16 @@
 	"settings.alerts.turnedOn": "{name} is on",
 	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send Alerts by email.",
 	"settings.alerts.everyPlace": "For every place",
+	"settings.alerts.readers": "Who gets emails from plugins",
+	"settings.alerts.readersNote": "Such as a newsletter. Everybody starts off. People you turn on can turn it off in My account.",
+	"settings.alerts.readersLeft": "Left by themselves on {date}",
+	"settings.alerts.readersAge": "Has an age limit; a newsletter may show every title",
+	"settings.alerts.readersNoEmail": "No email yet",
+	"settings.alerts.readersSr": "Emails from plugins for {name}",
+	"settings.alerts.readersRemove": "Remove",
+	"settings.alerts.readersOther": "Another address",
+	"settings.alerts.readersOtherHint": "For somebody without an account",
+	"settings.alerts.readersAdd": "Add",
+	"settings.alerts.readersOver": "Only the first {n} get an email.",
 	"settings.alerts.secPort": "{name} (port {port})"
 }

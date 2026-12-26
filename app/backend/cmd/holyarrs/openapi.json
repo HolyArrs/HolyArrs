@@ -614,7 +614,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to). plugin_email lets plugins with alerts.email send to the readers in /api/v1/plugin-readers, one email each, never to staff_to.",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -635,7 +635,8 @@
                 "health",
                 "needs_decision",
                 "subtitle",
-                "daily_summary"
+                "daily_summary",
+                "plugin_email"
               ],
               "type": "string"
             },
@@ -747,7 +748,7 @@
             "type": "string"
           },
           "moments": {
-            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to).",
+            "description": "Ask moments go to the staff or the people who asked; grab, downloaded, download_failed, import, rename, add, delete, health, needs_decision, subtitle and daily_summary go to the staff (email: staff_to). plugin_email lets plugins with alerts.email send to the readers in /api/v1/plugin-readers, one email each, never to staff_to.",
             "items": {
               "enum": [
                 "ask_waiting",
@@ -768,7 +769,8 @@
                 "health",
                 "needs_decision",
                 "subtitle",
-                "daily_summary"
+                "daily_summary",
+                "plugin_email"
               ],
               "type": "string"
             },
@@ -869,6 +871,10 @@
           },
           "email": {
             "type": "string"
+          },
+          "plugin_email": {
+            "description": "This person gets emails from plugins. Missing while the owner has it off for them; false leaves, true comes back.",
+            "type": "boolean"
           },
           "pushover_key": {
             "description": "The person's own Pushover user key; a Pushover Alert sends their moments to it.",
@@ -25962,7 +25968,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Empty values turn that way off.",
+        "description": "Empty values turn that way off. Leave out email to keep it as it is.",
         "operationId": "putMyAlerts",
         "requestBody": {
           "content": {
@@ -29766,6 +29772,30 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/email": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "ready, why not, an id for each recipient, the owner's own id among them, how many were left out, left_today and max_bytes"
+          }
+        },
+        "summary": "Whether a plugin can send an email, and to how many",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "result is sent, refused with why, again or unclear"
+          }
+        },
+        "summary": "Send one email a plugin wrote to one recipient",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/events": {
       "get": {
         "responses": {
@@ -30305,6 +30335,107 @@
         "summary": "Open a plugin page",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugin-readers": {
+      "get": {
+        "description": "People with an account first, then other addresses. left_at is set for readers who switched it off themselves, age_limit when a person may not see every title. most is how many get an email.",
+        "operationId": "listPluginReaders",
+        "responses": {
+          "200": {
+            "description": "The list."
+          }
+        },
+        "summary": "Who gets emails from plugins",
+        "tags": [
+          "Alerts"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Send user_id and on for a person, who needs an email in their account; id and on for an address in the list; or address alone to add one, which starts off.",
+        "operationId": "changePluginReader",
+        "responses": {
+          "200": {
+            "description": "The list as it is now."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A bad address, or a person without one."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such reader."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The address is in the list already."
+          }
+        },
+        "summary": "Turn emails from plugins on or off for a reader",
+        "tags": [
+          "Alerts"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugin-readers/{id}": {
+      "delete": {
+        "operationId": "deletePluginReader",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The list as it is now."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such reader."
+          }
+        },
+        "summary": "Take an address out of the readers of plugin emails",
+        "tags": [
+          "Alerts"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
       }
     },
@@ -42933,7 +43064,7 @@
     },
     "/api/v1/users": {
       "get": {
-        "description": "Every account with role, state, permissions and age-rating limit (max_rating, rating_country).",
+        "description": "Every account with role, state, permissions and age-rating limit (max_rating, rating_country). email is where messages reach a person, and is only there for people you may change.",
         "operationId": "listUsers",
         "responses": {
           "200": {
@@ -43332,7 +43463,7 @@
         "x-holyarrs-scope": "admin"
       },
       "put": {
-        "description": "Role, permissions, state and age-rating limit; the owner cannot be changed here. max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). An empty max_rating clears the limit and a left-out one keeps it. Only members can have a limit; making someone an admin clears it. An unknown rating, a country other than US, or a limit on an admin answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\"",
+        "description": "Role, permissions, state, age-rating limit and email; the owner cannot be changed here. email is one plain address, or empty for none; a left-out one stays as it is. max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). An empty max_rating clears the limit and a left-out one keeps it. Only members can have a limit; making someone an admin clears it. An unknown rating, a country other than US, or a limit on an admin answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\"",
         "operationId": "editUser",
         "parameters": [
           {
@@ -43351,6 +43482,9 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "email": {
+                    "type": "string"
+                  },
                   "max_rating": {
                     "type": "string"
                   },

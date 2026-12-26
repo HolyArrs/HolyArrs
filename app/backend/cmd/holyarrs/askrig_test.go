@@ -53,7 +53,7 @@ func newAskRig(t *testing.T) *askRig {
 	if err != nil {
 		t.Fatal(err)
 	}
-	au := accounts.New(st, accounts.Options{Vault: v})
+	au := accounts.New(st, accounts.Options{Vault: v, Emails: emailsOf(st)})
 	md := &metadata.Static{Movies: []metadata.Movie{metadata.Lab().Movies[0],
 		{Name: "Paper Harbour", Year: 2023, IDs: map[string]string{"tmdb": "900002"}},
 		{Name: "Quiet Orchard", Year: 2022, IDs: map[string]string{"tmdb": "900003"}}}}
@@ -61,7 +61,7 @@ func newAskRig(t *testing.T) *askRig {
 	live := webserver.NewLiveHub(webserver.LiveOptions{})
 	// The services New would make, built here so the tests can reach them.
 	lib := &library.Service{Store: st, Queue: q, Metadata: md, Live: live}
-	al := &alerts.Sender{Store: st, Vault: v}
+	al := &alerts.Sender{Store: st, Vault: v, People: func(ctx context.Context) ([]alerts.ReaderPerson, error) { return requests.ReaderPeople(ctx, st.Read()) }}
 	asks := &requests.Service{Store: st, Library: lib, Metadata: md, Live: live, Alerts: al}
 	wl := &requests.Watchlists{}
 	a := buildHandlers(services{Store: st, Queue: q, Metadata: md, Version: "test", Auth: au, Secrets: v, Live: live,

@@ -88,7 +88,7 @@
 	let emailReady = $state(true);
 	// The Discord name only matters once a Discord place exists; staff can see the places, and a name already set stays shown. Members cannot read the places, so they always see the box.
 	let discordPlace = $state(false);
-	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
+	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean; plugin_email?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
 	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
 	let follows = $state<Followed[]>([]);
@@ -179,7 +179,7 @@
 	onMount(() => {
 		void loadProfile();
 		api
-			.get<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>('/my/alerts')
+			.get<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean; plugin_email?: boolean }>('/my/alerts')
 			.then((r) => {
 				targets = r;
 				savedTargets = JSON.stringify(r);
@@ -205,7 +205,10 @@
 		tgBusy = true;
 		tgError = '';
 		try {
-			targets = await api.put('/my/alerts', targets);
+			// The email and the switch only when they were changed here: since this page was opened, the owner may have typed an email, or they may have left.
+			const { email, plugin_email, ...rest } = targets;
+			const was = savedTargets ? JSON.parse(savedTargets) : { email: '' };
+			targets = await api.put('/my/alerts', { ...rest, ...(email !== was.email && { email }), ...(plugin_email !== was.plugin_email && { plugin_email }) });
 			savedTargets = JSON.stringify(targets);
 			toasts.push(t('accounts.account.alertsSaved'), 'ok');
 		} catch (err) {
@@ -482,6 +485,17 @@
 				</label>
 			</div>
 		</div>
+		{#if targets.plugin_email !== undefined}
+		<div class="srow">
+			<div class="txt"><span class="label">{t('accounts.account.pluginEmail')}</span><span class="hint">{t('accounts.account.pluginEmailHint')}</span></div>
+			<div class="ctl">
+				<label class="switch">
+					<input type="checkbox" bind:checked={targets.plugin_email} data-testid="plugin-email" />
+					<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.pluginEmail')}</span>
+				</label>
+			</div>
+		</div>
+		{/if}
 		{#if tgError}<p class="form-error" role="alert">{tgError}</p>{/if}
 	</form>
 	<div class="srow" id="follows-me">

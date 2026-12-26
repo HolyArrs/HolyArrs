@@ -12,7 +12,7 @@ An Alert sends a message when something happens: a request waits, a download fin
 1. Open **Settings > Where to Send** and select **Add an Alert**.
 2. Give it a **Name** and pick a **Kind**: Discord, email, Telegram, ntfy, Gotify, Pushover or **Webhook (JSON)**.
 3. Fill in the kind's fields (see [Kinds](#kinds)).
-4. Under **When to send**, untick the moments you do not want. All start ticked except **Daily summary** and **Cover art changed**; **All of these** and **None of these** work on a whole group.
+4. Under **When to send**, untick the moments you do not want. All start ticked except **Daily summary**, **Cover art changed** and, for email, **Emails from plugins**; **All of these** and **None of these** work on a whole group.
 5. Leave **Send messages** on and select **Save**.
 6. Select **Send a test** on the card. You should see the message arrive and the card show **Last sent**.
 
@@ -33,6 +33,16 @@ In Discord, open the channel settings, then **Integrations > Webhooks**, and cop
 | **Staff addresses** | One or more, split by commas |
 
 Messages about a request go to the people who asked, at their account address. Everything else goes to the staff addresses.
+
+**Emails from plugins** lets a plugin you allowed, such as one that sends a newsletter, send its own emails through this Alert's mail server. It is off until you tick it. The staff addresses don't get them. If you tick it on more than one Alert, the first one sends.
+
+Who gets those emails is up to you, the owner. Open **Settings > Notifications > Email** and look for **Who gets emails from plugins**. It is there while an email Alert that is on has the tick:
+
+- Everybody with an account is listed with their email from **My account**. Everybody starts off. Turn on the people who should get them.
+- Somebody without an email shows **No email yet**. You can turn them on once they have added one in **My account**, or you have in **Settings > People**.
+- Add other addresses for people without an account, then turn them on.
+
+Each person gets their own email and doesn't see the others. Every plugin with that permission writes to the same people, at most 50. Somebody you turned on can turn it off, and on again, in **My account**; the list then says that they left. Once you turn somebody off, they can't come back by themselves. If you restore a backup, look at the list: it doesn't know who left after the backup was made. A newsletter may show titles that an age limit hides, and the list marks those people.
 
 ### Telegram, ntfy, Gotify and Pushover
 
@@ -79,6 +89,7 @@ Paste your receiver's address into **Webhook link**. Each message is one JSON `P
 | **Daily summary** | Staff | Each morning, what came in and what failed |
 | **Cover art changed** | Staff | A title got new cover art |
 | **Plugin messages** | Staff | A plugin sends a message |
+| **Emails from plugins** | The people you turned on, one email each | Email only. A plugin sends an email it wrote itself |
 
 ### Season packs
 

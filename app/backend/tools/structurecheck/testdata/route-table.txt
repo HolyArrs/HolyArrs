@@ -39,6 +39,7 @@ DELETE /api/v1/outside-lists/{id} auth=settings scope=write assurance=false part
 DELETE /api/v1/own-traits/{id} auth=settings scope=write assurance=false part=media
 DELETE /api/v1/pick-rules/{id} auth=settings scope=write assurance=false part=media
 DELETE /api/v1/plugin-hooks/links/{user} auth=owner scope=admin assurance=false part=core
+DELETE /api/v1/plugin-readers/{id} auth=owner scope=admin assurance=false part=core
 DELETE /api/v1/plugins/{id} auth=owner scope=admin assurance=false part=core
 DELETE /api/v1/settings/old-app-api/keys/{side} auth=settings scope=admin assurance=true part=core
 DELETE /api/v1/settings/trakt-signin auth=owner scope=admin assurance=false part=core
@@ -258,6 +259,7 @@ GET /api/v1/pick-rules auth=manage_library scope=read assurance=false part=media
 GET /api/v1/pick-rules/{id} auth=manage_library scope=read assurance=false part=media
 GET /api/v1/plugin-hooks/botcheck auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-hooks/email auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/events auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/links auth=owner scope=admin assurance=false part=core
@@ -275,6 +277,7 @@ GET /api/v1/plugin-hooks/users auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-images/{path...} auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-page-files/{token}/{path...} auth=public scope=read assurance=false part=core
 GET /api/v1/plugin-pages auth=signed_in scope=admin assurance=false part=core
+GET /api/v1/plugin-readers auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-stream/{token} auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugin-widgets auth=signed_in scope=read assurance=false part=core
 GET /api/v1/plugins auth=owner scope=admin assurance=false part=core
@@ -652,6 +655,7 @@ POST /api/v1/pick-rules/{id}/trash auth=settings scope=write assurance=false par
 POST /api/v1/plugin-hooks/artwork auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/botcheck auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-hooks/email auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/link auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/lists auth=owner scope=admin assurance=false part=core
@@ -827,6 +831,7 @@ PUT /api/v1/pick-rules/{id} auth=settings scope=write assurance=false part=media
 PUT /api/v1/plugin-hooks/home-widget auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugin-hooks/tools auth=owner scope=admin assurance=false part=core
+PUT /api/v1/plugin-readers auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/dev-mode auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/file-lock auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugins/net-lock auth=owner scope=admin assurance=false part=core
