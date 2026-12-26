@@ -122,7 +122,7 @@ func PlanMove(ctx context.Context, db database.Querier, lister database.Lister, 
 				return nil, err
 			}
 			if len(used) > 0 && t.Kind == "movie" {
-				if p.joined, err = near.joins(ctx, lister, p, used); err != nil {
+				if p.joined, err = movieJoins(ctx, lister, p, used); err != nil {
 					return nil, err
 				}
 			}
@@ -300,7 +300,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 			_ = r.SaveResult(done, notes.result())
 		}
 		err = s.Store.Write(done, func(tx *sql.Tx) error {
-			if err := p.near.leave(tx, p); err != nil {
+			if err := p.leave(tx); err != nil {
 				return err
 			}
 			_, err := tx.Exec("UPDATE versions SET library_folder_id = ?, folder_name = ?, updated_at = ?, updated_by = ? WHERE id = ?",

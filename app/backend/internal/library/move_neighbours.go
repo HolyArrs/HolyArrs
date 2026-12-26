@@ -18,14 +18,13 @@ import (
 
 // neighbours is what other Versions in the Library have in a Version's folder:
 // the movies of a collection, a second copy, a show with its folder inside this
-// one. A move leaves all of it where it is (#3003). Paths are relative to the
+// one. A move leaves all of it where it is. Paths are relative to the
 // Library folder, as FolderKey spells them.
 type neighbours struct {
 	fold    bool            // the disk ignores case
 	dirs    []string        // their folders inside this one
 	files   map[string]bool // their files, without what a scan only noted
 	beside  bool            // they have something here outside dirs
-	same    bool            // one of them has a file here and this folder as its own
 	flagged bool            // the Library says the folder is shared
 }
 
@@ -58,7 +57,6 @@ func readNeighbours(ctx context.Context, db database.Lister, id, lf int64, root,
 		if !o.Note {
 			n.files[rel] = true
 		}
-		n.same = n.same || same
 		n.beside = n.beside || !n.inside(rel)
 	}
 	return n, nil
@@ -69,13 +67,12 @@ func (n neighbours) inside(rel string) bool {
 	return slices.ContainsFunc(n.dirs, func(d string) bool { return rel == d || strings.HasPrefix(rel, d+"/") })
 }
 
-// joins says whether a movie may go into the folder of the same name that
-// Versions used have in the new Library folder. It may when it leaves a shared
-// folder for one that is marked as shared, as by those that moved before it. It
-// may also when all its files are there and gone from here: until 1.4.15 the
+// movieJoins says whether a movie may go into the folder of the same name that
+// Versions used have in the new Library folder. It may when that one is marked
+// as shared, as by the movies that moved before it. It may also when all its files are there and gone from here: until 1.4.15 the
 // move of another movie took them along.
-func (n neighbours) joins(ctx context.Context, db database.Lister, p MovePlan, used []mediafiles.Version) (bool, error) {
-	if (n.flagged || n.same) && !slices.ContainsFunc(used, func(v mediafiles.Version) bool { return !v.SharedFolder }) {
+func movieJoins(ctx context.Context, db database.Lister, p MovePlan, used []mediafiles.Version) (bool, error) {
+	if !slices.ContainsFunc(used, func(v mediafiles.Version) bool { return !v.SharedFolder }) {
 		return true, nil
 	}
 	files, err := database.Select[mediafiles.File](ctx, db, "files", "version_id = ? AND state IN ('present','missing') AND NOT (origin = 'found' AND slot_ids = '[]')", p.VersionID)
@@ -86,17 +83,17 @@ func (n neighbours) joins(ctx context.Context, db database.Lister, p MovePlan, u
 }
 
 // leave writes down what a move means for the neighbours, before the Version
-// gets its new folder: the folder they share is marked as shared, here and in
-// the new Library folder, so the next of them can follow. A scan's notes that
+// gets its new folder. A movie that leaves other movies takes the mark of a
+// shared folder along, so the next of them can follow; one that is alone from
+// now on loses it, so scans look in its folder again. A scan's notes that
 // say something untrue now go: notes on this Version of files that stay, and
 // notes on those in the new folder of a File that arrives.
-func (n neighbours) leave(tx *sql.Tx, p MovePlan) error {
-	if n.same {
-		if err := mediafiles.ShareOwnFolder(tx, p.VersionID); err != nil {
+func (p MovePlan) leave(tx *sql.Tx) error {
+	if !p.joined {
+		if err := mediafiles.ShareIfOthers(tx, p.VersionID); err != nil {
 			return err
 		}
-	}
-	if p.joined {
+	} else {
 		if err := mediafiles.ShareWithMovies(tx, p.VersionID, p.toID, p.ToFolderName); err != nil {
 			return err
 		}

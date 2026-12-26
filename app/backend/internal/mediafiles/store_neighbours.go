@@ -24,13 +24,12 @@ const inLibrary = `EXISTS (SELECT 1 FROM titles t WHERE t.id = v.title_id AND t.
 
 // neighbourFolders and neighbourFiles ask for what is inside folder ?3 of
 // Library folder ?2, and for Version ?1 itself. '0' comes right after '/', so
-// they read one stretch. CROSS JOIN keeps the order: from the few files in the
-// folder to their Versions.
+// they read one stretch.
 const (
 	neighbourFolders = `SELECT v.id, v.folder_name, v.shared_folder, '', 0 FROM versions v
 		WHERE v.id = ?1 OR v.library_folder_id = ?2 AND lower(v.folder_name) > lower(?3) || '/' AND lower(v.folder_name) < lower(?3) || '0' AND ` + inLibrary
 	neighbourFiles = `SELECT v.id, v.folder_name, v.shared_folder, f.relative_path, ` + scanNote + `
-		FROM files f CROSS JOIN versions v ON v.id = f.version_id
+		FROM files f JOIN versions v ON v.id = f.version_id
 		WHERE f.state IN ('present','missing') AND lower(f.relative_path) > lower(?3) || '/' AND lower(f.relative_path) < lower(?3) || '0'
 		AND v.library_folder_id = ?2 AND v.id != ?1 AND ` + inLibrary
 )
@@ -64,7 +63,7 @@ func addNeighbours(ctx context.Context, db database.Lister, out *[]Neighbour, qu
 	return rows.Err()
 }
 
-const fileOfOthers = `SELECT count(*) FROM files f CROSS JOIN versions v ON v.id = f.version_id
+const fileOfOthers = `SELECT count(*) FROM files f JOIN versions v ON v.id = f.version_id
 	WHERE f.state IN ('present','missing') AND lower(f.relative_path) = lower(?1) AND (?2 OR f.relative_path = ?1)
 	AND NOT (` + scanNote + `) AND v.library_folder_id = ?3 AND v.id != ?4 AND v.title_id != ?5 AND ` + inLibrary
 
@@ -114,18 +113,18 @@ func LibraryFolderAt(ctx context.Context, db database.Querier, path string) (id 
 	return id, err
 }
 
-const shareMovies = `UPDATE versions SET shared_folder = 1 WHERE title_id IN (SELECT id FROM titles WHERE kind = 'movie') AND `
-
-// ShareOwnFolder marks the folder of a movie's Version as shared, for every
-// movie that has it.
-func ShareOwnFolder(tx *sql.Tx, versionID int64) error {
-	_, err := tx.Exec(shareMovies+`(library_folder_id, lower(folder_name)) = (SELECT library_folder_id, lower(folder_name) FROM versions WHERE id = ?)`, versionID)
+// ShareIfOthers marks a movie's Version as shared when another movie has the
+// same folder, and takes the mark off when none has.
+func ShareIfOthers(tx *sql.Tx, versionID int64) error {
+	_, err := tx.Exec(`UPDATE versions AS o SET shared_folder = EXISTS (SELECT 1 FROM versions v WHERE v.library_folder_id = o.library_folder_id
+		AND lower(v.folder_name) = lower(o.folder_name) AND v.title_id != o.title_id AND `+inLibrary+`)
+		WHERE id = ? AND title_id IN (SELECT id FROM titles WHERE kind = 'movie')`, versionID)
 	return err
 }
 
 // ShareWithMovies marks a Version as sharing folder with the movies there.
 func ShareWithMovies(tx *sql.Tx, versionID, libraryFolderID int64, folder string) error {
-	_, err := tx.Exec(shareMovies+`(id = ? OR library_folder_id = ? AND lower(folder_name) = lower(?))`, versionID, libraryFolderID, folder)
+	_, err := tx.Exec(`UPDATE versions SET shared_folder = 1 WHERE title_id IN (SELECT id FROM titles WHERE kind = 'movie') AND (id = ? OR library_folder_id = ? AND lower(folder_name) = lower(?))`, versionID, libraryFolderID, folder)
 	return err
 }
 

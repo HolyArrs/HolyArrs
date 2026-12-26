@@ -128,6 +128,12 @@ func TestRenameLeavesAFileOfAnotherTitle(t *testing.T) {
 	if got := skip(); got != whyOwned {
 		t.Errorf("skip %q", got)
 	}
+	// Another spelling is the same file only on a disk that ignores case.
+	writeFile(t, w.at(w.from, coll+"/ALIENS.mkv"), "x")
+	w.write("UPDATE files SET relative_path = ? WHERE version_id = ?", coll+"/ALIENS.mkv", w.version("Alien"))
+	if got := skip(); (got == whyOwned) != FoldsCase(w.from.Path) {
+		t.Errorf("in capitals: skip %q", got)
+	}
 	w.write("UPDATE titles SET state = 'removed' WHERE id = ?", w.ids["Aliens"])
 	if got := skip(); got != "" {
 		t.Errorf("nobody else has it: %q", got)

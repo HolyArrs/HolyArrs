@@ -119,7 +119,7 @@ func of(name string) []string {
 	return []string{name + ".mkv", name + ".en.srt", name + ".nfo", name + "-poster.jpg", name + "-trailer.mkv", name + ".trickplay/320/0.jpg"}
 }
 
-// #3003: of movies that share a folder only the one that is moved goes, with
+// Of movies that share a folder only the one that is moved goes, with
 // what is named after it. The next ones can follow it into the same folder, and
 // the last takes the rest along. Also when the Library was never told that the
 // folder is shared.
@@ -133,6 +133,10 @@ func TestMoveLeavesTheOtherMoviesInASharedFolder(t *testing.T) {
 			w.only(w.to, of("Alien")...)
 			w.only(w.from, append(append(of("Aliens"), of("Alien.3")...), rest...)...)
 
+			if !w.shared("Alien") || w.shared("Aliens") != flagged || w.shared("Alien.3") != flagged {
+				t.Error("only the movie that left gets the mark")
+			}
+
 			w.move("Aliens")
 			w.only(w.to, append(of("Alien"), of("Aliens")...)...)
 			w.only(w.from, append(of("Alien.3"), rest...)...)
@@ -141,6 +145,9 @@ func TestMoveLeavesTheOtherMoviesInASharedFolder(t *testing.T) {
 			w.only(w.to, append(append(append(of("Alien"), of("Aliens")...), of("Alien.3")...), rest...)...)
 			if _, err := os.Stat(w.at(w.from, coll)); !os.IsNotExist(err) {
 				t.Error("the emptied folder is still there")
+			}
+			if !w.shared("Alien") || !w.shared("Aliens") || !w.shared("Alien.3") {
+				t.Error("they share the new folder")
 			}
 		})
 	}
@@ -208,6 +215,9 @@ func TestMoveLeavesTheOtherCopyInTheFolder(t *testing.T) {
 	w.move("Alien")
 	w.only(w.to, of("Alien")...)
 	w.only(w.from, of("Aliens")...)
+	if w.shared("Alien") {
+		t.Error("it is alone in its folder, but a scan would leave that out")
+	}
 }
 
 // A folder of its own that holds another title's folder: all of it goes but
@@ -233,6 +243,15 @@ func TestMoveLeavesAnotherTitlesFolderInside(t *testing.T) {
 			}
 		}
 	}
+}
+
+// shared reads the mark on the main Version of a movie.
+func (w *sharedWorld) shared(name string) (is bool) {
+	w.t.Helper()
+	if err := w.s.Read().QueryRow("SELECT shared_folder FROM versions WHERE title_id = ? AND is_main = 1", w.ids[name]).Scan(&is); err != nil {
+		w.t.Fatal(err)
+	}
+	return is
 }
 
 func movieFolderFor(t *testing.T, w *moveWorld) int64 {

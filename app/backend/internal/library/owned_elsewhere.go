@@ -10,7 +10,7 @@ import (
 )
 
 // Two titles can both list one file, such as two movies in one folder that was
-// never marked as shared, or a show whose folder lies inside another's (#3003).
+// never marked as shared, or a show whose folder lies inside another's.
 
 const whyOwned = "kept: another title or copy in the Library has the same file"
 
