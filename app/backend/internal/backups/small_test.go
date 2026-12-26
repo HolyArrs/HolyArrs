@@ -122,6 +122,28 @@ func TestBackupLeavesTheAnswersOut(t *testing.T) {
 	}
 }
 
+// On an Unraid user share the copy is made page by page, not written anew.
+func TestBackupOnAnUnraidShareLeavesTheAnswersOut(t *testing.T) {
+	dir := t.TempDir()
+	s, err := database.Open(dir, database.Options{
+		NetworkShare: func(string) (bool, string, error) { return true, "fuse", nil },
+		MountType:    func(string) string { return "fuse.shfs" }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if !s.RollbackJournal() {
+		t.Fatal("not in the mode of an Unraid share")
+	}
+	keepAnswers(t, s)
+	want := tables(t, filepath.Join(dir, database.MainFile))
+	b, err := (&Manager{Store: s, Dir: dir, Version: "1.2.3"}).Create(t.Context(), KindManual)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameButAnswers(t, want, b.Path)
+}
+
 func TestCopyBeforeAnUpdateLeavesTheAnswersOut(t *testing.T) {
 	for name, c := range map[string]struct {
 		open  bool  // HolyArrs runs
