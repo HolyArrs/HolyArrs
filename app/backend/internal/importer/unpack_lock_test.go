@@ -14,6 +14,20 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+// packedMovie is the movie in an archive of four parts.
+func packedMovie(t *testing.T) map[string][]byte {
+	t.Helper()
+	files := map[string][]byte{}
+	for i := 1; i <= 4; i++ {
+		b, err := os.ReadFile(filepath.Join("unrar", "testdata", "rar5-compressed", fmt.Sprintf("Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS.part%02d.rar", i)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		files[fmt.Sprintf("Rel/%s.part%02d.rar", relName, i)] = b
+	}
+	return files
+}
+
 // Other work on files goes on while an archive is unpacked. When it changes
 // where the movie goes, the import stops and the next one uses the new place.
 func TestUnpackLeavesTheFilesFree(t *testing.T) {
@@ -30,15 +44,7 @@ func TestUnpackLeavesTheFilesFree(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			fakeDisk(t, 10<<30)
-			files := map[string][]byte{}
-			for i := 1; i <= 4; i++ {
-				b, err := os.ReadFile(filepath.Join("unrar", "testdata", "rar5-compressed", fmt.Sprintf("Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS.part%02d.rar", i)))
-				if err != nil {
-					t.Fatal(err)
-				}
-				files[fmt.Sprintf("Rel/%s.part%02d.rar", relName, i)] = b
-			}
-			w := packedWorld(t, files)
+			w := packedWorld(t, packedMovie(t))
 			newLib, ctx := mediaTemp(t), context.Background()
 			value := newLib
 			if c.name == "folder of the movie" {
@@ -94,5 +100,69 @@ func TestUnpackLeavesTheFilesFree(t *testing.T) {
 				t.Fatal(err)
 			}
 		})
+	}
+}
+
+// A run was cut off with the old copy set aside, and the title is removed with
+// its files kept while the next try unpacks: the movie keeps a file. The
+// removal gets its turn before that try or after it, never in between.
+func TestAnotherTryKeepsTheFilesToItself(t *testing.T) {
+	fakeDisk(t, 10<<30)
+	w, _, _ := upgradeWorld(t, relName, relName, oldSameName)
+	packDownload(t, w, packedMovie(t))
+	cutShort(t, w, "held")
+	if held := heldCopies(t, w); len(held) != 1 {
+		t.Fatalf("set aside: %v", held)
+	}
+	remove := func(wait time.Duration) bool {
+		ctx, cancel := context.WithTimeout(context.Background(), wait)
+		defer cancel()
+		unlock, err := w.s.LockFilesCtx(ctx)
+		if err != nil {
+			return false
+		}
+		defer unlock()
+		heldSQL(t, w, "UPDATE titles SET state = 'removed', keep_up_to_date = 0")
+		heldSQL(t, w, "UPDATE slots SET state = 'removed', active_download_id = NULL")
+		return true
+	}
+	real, tries, removed := extractCompressed, 0, false
+	t.Cleanup(func() { extractCompressed = real })
+	extractCompressed = func(ctx context.Context, first, dest string, limit int64) error {
+		tries++
+		removed = removed || remove(200*time.Millisecond)
+		return real(ctx, first, dest, limit)
+	}
+	im := &Importer{Store: w.s}
+	_, err := im.Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil { // the Job goes on trying
+		_, err = im.Import(context.Background(), w.dlID, false, domain.System)
+	}
+	if tries == 0 || !removed && !remove(5*time.Second) {
+		t.Fatalf("unpacked %d times, title removed: %v", tries, removed)
+	}
+	if _, gone := os.Stat(filepath.Join(w.lib, "Dune - Part Two (2024)", oldSameName+".mkv")); gone != nil {
+		t.Fatalf("the movie has no file any more, only %v; import: %v", heldCopies(t, w), err)
+	}
+}
+
+// A Version stopped while its archive is unpacked does not go on looking for
+// a better copy.
+func TestVersionStoppedDuringUnpackStaysStopped(t *testing.T) {
+	fakeDisk(t, 10<<30)
+	w, _, _ := upgradeWorld(t, relName, relName, "")
+	packDownload(t, w, packedMovie(t))
+	heldSQL(t, w, "UPDATE pick_rules SET body = json_set(body, '$.good_enough_at', '1080p_bluray')")
+	real := extractCompressed
+	t.Cleanup(func() { extractCompressed = real })
+	extractCompressed = func(ctx context.Context, first, dest string, limit int64) error {
+		heldSQL(t, w, "UPDATE versions SET keep_up_to_date = 0")
+		return real(ctx, first, dest, limit)
+	}
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if sl := slotOf(t, w); sl.State != mediafiles.SlotInLibrary || sl.GoodEnough {
+		t.Fatalf("slot %s, good enough %v", sl.State, sl.GoodEnough)
 	}
 }
