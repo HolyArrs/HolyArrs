@@ -232,28 +232,25 @@ func sideSuffix(tags string) string {
 	return s
 }
 
-// doubtful are codes that release names are full of: "SD" is a quality, "MG",
-// "GD" and "HT" are groups, "Hat" is a word.
-var doubtful = []string{"ht", "hat", "mg", "gd", "sd"}
+// doubtful are codes and names that release names are full of: "SD" is a
+// quality, "MG", "GD" and "HT" are groups, "Hat" and "Haitian" are words.
+var doubtful = []string{"ht", "hat", "haitian", "mg", "gd", "sd"}
 
-var afterNumber = regexp.MustCompile(`^\d+p?$`)
+var (
+	trackNumber = regexp.MustCompile(`^\d+$`)
+	withRegion  = regexp.MustCompile(`^[a-z]+(-(arab|deva|latn))?(-[a-z]{2})?$`)
+)
 
 // standsAlone says whether the doubtful word at i names the language after
-// all: it is the last one and comes first or after a number ("2_hat",
-// "Movie.2016.gd.forced"). "Movie.2016.SD" is still the quality.
+// all: nothing but a track number comes before it, nothing but tags after it
+// ("hat", "2_hat", "gd.forced", "ht-HT").
 func standsAlone(words []string, i int) bool {
 	for _, w := range words[i+1:] {
-		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) {
+		if !slices.Contains([]string{"creole", "forced", "foreign", "hi", "cc", "sdh"}, w) {
 			return false
 		}
 	}
-	if i == 0 {
-		return true
-	}
-	if words[i] == "sd" && i > 1 && !strings.HasSuffix(words[i-1], "p") {
-		return false
-	}
-	return afterNumber.MatchString(words[i-1])
+	return withRegion.MatchString(words[i]) && (i == 0 || i == 1 && trackNumber.MatchString(words[0]))
 }
 
 // sideCandidates lists the files beside a video and in Subs folders under its

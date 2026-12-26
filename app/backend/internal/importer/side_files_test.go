@@ -15,7 +15,7 @@ import (
 
 func init() {
 	UseLanguages(func(s string) string {
-		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "ht": "ht", "hat": "ht", "mg": "mg", "gd": "gd", "gla": "gd", "sd": "sd", "snd": "sd", "ckb": "ckb"}[s]
+		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "ht": "ht", "hat": "ht", "haitian": "ht", "mg": "mg", "gd": "gd", "gla": "gd", "sd": "sd", "snd": "sd", "ckb": "ckb"}[s]
 	})
 }
 
@@ -84,27 +84,29 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 		{"Movie.2016.mkv", "2_mt.srt", "M.mt.srt"},
 		{"The.Hat.2016.1080p.mkv", "The.Hat.2016.eng.srt", "M.en.srt"},
 		{"The.Hat.2016.1080p.mkv", "The.Hat.2016.srt", "M.srt"},
-		{"Movie.2016.480p.mkv", "Movie.2016.SD.srt", "M.srt"},
-		{"Movie.2016.480p.mkv", "Movie.2016.SD.fr.srt", "M.fr.srt"},
-		{"Movie.2016.480p.mkv", "Movie.2016.snd.srt", "M.sd.srt"},
-		{"Movie.2016.480p.mkv", "Movie.2016.480p.sd.srt", "M.sd.srt"},
+		{"The.Hat.2016.1080p.mkv", "The.Hat.2016.1080p.hat.srt", "M.ht.srt"},
 		{"3f9a1c.mkv", "The.Hat.srt", "M.srt"},
 		{"3f9a1c.mkv", "The.Hat.2016.en.srt", "M.en.srt"},
-		{"3f9a1c.mkv", "Movie.2016.hat.forced.srt", "M.ht.forced.srt"},
+		{"3f9a1c.mkv", "The.Haitian.2016.en.srt", "M.en.srt"},
+		{"3f9a1c.mkv", "Show.S01E05.Hat-Trick.en.srt", "M.en.srt"},
+		{"3f9a1c.mkv", "Show.S01E05.Dad's.Hat.srt", "M.srt"},
+		{"3f9a1c.mkv", "Hat-Trick.srt", "M.srt"},
+		{"3f9a1c.mkv", "gd-movie-1080p.srt", "M.srt"},
+		{"3f9a1c.mkv", "2_hat.srt", "M.ht.srt"},
+		{"3f9a1c.mkv", "Haitian Creole [SDH].srt", "M.ht.hi.srt"},
 		{"3f9a1c.mkv", "2_sd_forced.srt", "M.sd.forced.srt"},
+		{"3f9a1c.mkv", "3_ckb.srt", "M.ckb.srt"},
+		{"Movie.2016.480p.mkv", "Movie.2016.SD.srt", "M.srt"},
+		{"Movie.2016.480p.mkv", "Movie.2016.480p.SD.x264.srt", "M.srt"},
+		{"Movie.2016.480p.mkv", "Movie.2016.SD.fr.srt", "M.fr.srt"},
+		{"Movie.2016.480p.mkv", "Movie.2016.SD-GRP.en.srt", "M.en.srt"},
+		{"Movie.2016.480p.mkv", "Movie.2016.snd.srt", "M.sd.srt"},
 		{"Movie.2016.mkv", "Movie.2016.SD.en.srt", "M.en.srt"},
 		{"Movie.2016.mkv", "Movie.2016.MG.en.srt", "M.en.srt"},
-		{"Movie.2016.mkv", "Movie.2016.sd.srt", "M.sd.srt"},
-		{"Movie.2016.480p.mkv", "Movie.SD.srt", "M.srt"},
-		{"Movie.2016.480p.mkv", "Movie.2016.SD-GRP.en.srt", "M.en.srt"},
-		{"3f9a1c.mkv", "Show.S01E05.Hat-Trick.en.srt", "M.en.srt"},
-		{"3f9a1c.mkv", "Show.S01E05.Hat.srt", "M.srt"},
-		{"3f9a1c.mkv", "Show.S01E05.Dad's.Hat.srt", "M.srt"},
-		{"Movie.2016.480p.mkv", "2_sd.srt", "M.sd.srt"},
+		{"Movie.2016.mkv", "Movie.2016.gd.srt", "M.gd.srt"},
 		{"Movie.2016.1080p-MG.mkv", "Movie.2016.1080p-MG.srt", "M.srt"},
-		{"Movie.2016.1080p.WEB-GD.mkv", "Movie.2016.WEB-GD.srt", "M.srt"},
-		{"Movie.2016.1080p.mkv", "Movie.2016.gd.srt", "M.gd.srt"},
-		{"Movie.2016.1080p.mkv", "3_ckb.srt", "M.ckb.srt"},
+		{"Movie.2016.1080p-MG.mkv", "Movie 2016 1080p MG.srt", "M.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.WEB-DL.H.264.MG.srt", "M.srt"},
 	} {
 		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])

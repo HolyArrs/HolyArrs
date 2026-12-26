@@ -44,7 +44,7 @@ var languages = []language{
 // regional and script kinds of a language. A plain base code (zh, pt, es, fr)
 // still means any kind of that language.
 var variantSpellings = map[string][]string{
-	"ckb":     {"sorani", "central kurdish", "kurdish sorani", "ku-arab", "ku-iq", "ku-ir"},
+	"ckb":     {"sorani", "central kurdish", "kurdish sorani", "ku-arab", "ku-iq", "ku-ir", "ku-arab-iq", "ku-arab-ir", "ku_iq", "ku_ir"},
 	"ht":      {"haitian", "kreyol"},
 	"gd":      {"gaelic (scottish)", "scots gaelic"},
 	"pt-br":   {"pb", "ptbr", "pt_br", "br_pt", "br-pt", "brazilian", "brazilian portuguese", "portuguese (brazilian)", "pt-latn-br"},
@@ -109,12 +109,20 @@ func baseOf(code string) string {
 	return base
 }
 
+// wideOf is the wider wish a language also meets: pt for pt-br, ku for Sorani.
+func wideOf(code string) string {
+	if code == "ckb" {
+		return "ku"
+	}
+	return baseOf(code)
+}
+
 // LangMatches reports whether a subtitle in language got meets a wish for
 // want. A wish for a base language accepts its regional files, so a pt wish
 // takes pt-br, while a pt-br wish needs pt-br. A Kurdish wish takes Sorani, as
 // before Sorani had a code of its own here; a Sorani wish never takes Kurmanji.
 func LangMatches(want, got string) bool {
-	return want != "" && (want == got || want == "ku" && got == "ckb" || (!strings.Contains(want, "-") && baseOf(got) == want))
+	return want != "" && (want == got || (!strings.Contains(want, "-") && wideOf(got) == want))
 }
 
 // LanguageTag is the form a language takes in file names, as players read
