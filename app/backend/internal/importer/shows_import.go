@@ -137,6 +137,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		return nil, err
 	}
 	if len(prior) == 1 && !dryRun {
+		if err := im.folderThere(ctx, lf, false, d.ID, by); err != nil {
+			return nil, err
+		}
 		restoreMoves(&prior[0])
 	}
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
@@ -417,10 +420,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	for i, to := range heldFirst {
 		imp.Result[i].HeldAside = to
 	}
-	if crashAt != nil {
-		if err := crashAt("placed"); err != nil {
-			return imp, err
-		}
+	if err := im.stillThere(ctx, lf, imp, by); err != nil {
+		return imp, err
 	}
 	placedSlot := placedSlots(plan, imp.Result)
 	wholePlaced := func(f mediafiles.File) bool { return allIn(f.SlotIDs, placedSlot) }
