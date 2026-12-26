@@ -130,16 +130,16 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		switch {
 		case strings.EqualFold(cstem, stem):
 		case len(cstem) > len(stem) && strings.EqualFold(cstem[:len(stem)+1], stem+"."):
-			tags = withoutTitleWords(cstem[len(stem)+1:], "") // an episode's title can follow: "Show.S01E05.As.You.Were.en"
+			tags = withoutTitleWords(cstem[len(stem)+1:], stem, "") // an episode's title can follow: "Show.S01E05.As.You.Were.en"
 		case short != stem && len(cstem) > len(short) && strings.EqualFold(cstem[:len(short)+1], short+"."):
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
-			tags = withoutTitleWords(cstem[len(short)+1:], "")
+			tags = withoutTitleWords(cstem[len(short)+1:], short, "")
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
-			tags = withoutTitleWords(cstem, stem)
+			tags = withoutTitleWords(cstem, "", stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
-			tags = withoutTitleWords(cstem, stem)
+			tags = withoutTitleWords(cstem, "", stem)
 		case onlyVideo:
-			tags = withoutTitleWords(cstem, stem)
+			tags = withoutTitleWords(cstem, "", stem)
 		default:
 			continue
 		}
@@ -166,13 +166,14 @@ var titleWords = map[string]string{
 // releaseWords of them are also a quality or a group, which stand after a number too.
 var releaseWords = []string{"gd", "ht", "mg", "sd"}
 
-// withoutTitleWords drops the titleWords that don't name the subtitle's language.
-func withoutTitleWords(side, video string) string {
-	words, title := sideWords(side), sideWords(video)
+// withoutTitleWords drops the titleWords that don't name the subtitle's
+// language. before is the part of the name that was cut off already.
+func withoutTitleWords(side, before, video string) string {
+	words, cut, title := sideWords(side), sideWords(before), sideWords(video)
 	var out []string
 	for i, w := range words {
 		code, _, _ := strings.Cut(w, "-")
-		if _, ok := titleWords[code]; !ok || namesLanguage(words, i, title) {
+		if _, ok := titleWords[code]; !ok || namesLanguage(words, i, cut, title) {
 			out = append(out, w)
 		}
 	}
@@ -181,7 +182,7 @@ func withoutTitleWords(side, video string) string {
 
 // namesLanguage says whether the title word at i names a language: at the end
 // of the name, alone or after the title, and not one the video's name has too.
-func namesLanguage(words []string, i int, title []string) bool {
+func namesLanguage(words []string, i int, cut, title []string) bool {
 	code, region, _ := strings.Cut(words[i], "-")
 	regions := strings.Fields(titleWords[code])
 	if region != "" && !slices.Contains(regions, region) {
@@ -196,7 +197,7 @@ func namesLanguage(words []string, i int, title []string) bool {
 	if i == 1 && strings.Trim(words[0], "0123456789") == "" {
 		return true // a track: "2_eo"
 	}
-	if i > 0 && (slices.Contains(releaseWords, code) || !titleIsOver(words[:i], title)) {
+	if i > 0 && (slices.Contains(releaseWords, code) || !titleIsOver(slices.Concat(cut, words[:i]), title)) {
 		return false
 	}
 	times := func(in []string) int {
@@ -213,7 +214,7 @@ var (
 // titleIsOver says whether the title has ended before the next word: after a
 // number or "sub", when all words are the video's own ("Movie.Name.be"), or
 // behind the year, quality or source ("Movie.2016.YTS.be"). An episode's own title
-// can follow its number ("S01E05.Let.It.Be").
+// can follow its number ("S01E05.Born.to.Be").
 func titleIsOver(before, title []string) bool {
 	last := before[len(before)-1]
 	if strings.ContainsAny(last, "0123456789") || slices.Contains([]string{"sub", "subs", "subtitle", "subtitles"}, last) {
