@@ -57,7 +57,7 @@
 		americas: ['US', 'CA', 'BR', 'MX', 'AR', '419'],
 		asia: ['CN', 'TW', 'HK', 'JP', 'KR', 'IN', 'BD', 'ID', 'MY', 'PH', 'VN', 'TH', 'PK', 'AF', 'NP', 'LK', 'MM', 'KH', 'UZ', 'KZ', 'AZ', 'GE', 'AM', 'MN'],
 		middleEast: ['IL', 'IR', 'EG', 'SA', 'TR', 'IQ', 'AE'],
-		africa: ['ET', 'TZ', 'ZA', 'KE', 'NG']
+		africa: ['ET', 'TZ', 'ZA', 'KE', 'NG', 'SO']
 	};
 	function regionOf(code: string) {
 		const at = flagRegion(code);

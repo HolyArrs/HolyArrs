@@ -655,15 +655,6 @@ export function splitHits<T extends { kind: string }>(hits: readonly T[], kind: 
 	return { mine: hits.filter((h) => h.kind === kind), others: hits.filter((h) => h.kind !== kind) };
 }
 
-/** Names joined the way the language does ("A, B, and C"). */
-export function listNames(names: readonly string[], locale?: string): string {
-	try {
-		return new Intl.ListFormat(locale, { type: 'conjunction' }).format(names);
-	} catch {
-		return names.join(', ');
-	}
-}
-
 // Whether a browser can open this host: an IP, localhost or a dotted name. A Docker name (radarr) only resolves inside Docker.
 export function browsable(host: string): boolean {
 	const h = host.trim().toLowerCase();

@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -129,10 +130,10 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 		switch {
 		case strings.EqualFold(cstem, stem):
 		case len(cstem) > len(stem) && strings.EqualFold(cstem[:len(stem)+1], stem+"."):
-			tags = cstem[len(stem)+1:]
+			tags = withoutTitleWords(cstem[len(stem)+1:], "") // an episode's title can follow: "Show.S01E05.So.Long.en"
 		case short != stem && len(cstem) > len(short) && strings.EqualFold(cstem[:len(short)+1], short+"."):
 			// "x.en.srt" beside "x.mkv.ts" (#1615).
-			tags = cstem[len(short)+1:]
+			tags = withoutTitleWords(cstem[len(short)+1:], "")
 		case filepath.Dir(c) != filepath.Dir(video) && strings.EqualFold(filepath.Base(filepath.Dir(c)), stem):
 			tags = withoutTitleWords(cstem, stem)
 		case eps != "" && episodeKey(filepath.Base(c)) == eps:
@@ -157,10 +158,49 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 // video's name has them too: there they are English ("How to Be Single",
 // "Mt."), not Belarusian or Maltese.
 func withoutTitleWords(side, video string) string {
-	title := sideWords(video)
-	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return (w == "be" || w == "mt") && slices.Contains(title, w)
-	}), ".")
+	title, words := sideWords(video), sideWords(side)
+	var out []string
+	for i, w := range words {
+		if base, _, _ := strings.Cut(w, "-"); slices.Contains(everydayWords, base) {
+			// The title has the word too: only one more of it can be the language.
+			if !namesLanguage(words, i) || timesIn(words, w) <= timesIn(title, w) {
+				continue
+			}
+		} else if (w == "be" || w == "mt") && slices.Contains(title, w) {
+			continue
+		}
+		out = append(out, w)
+	}
+	return strings.Join(out, ".")
+}
+
+// everydayWords are languages that names of films and shows are full of: "So
+// Long", "Ha Ha", "Yo-Yo", the Swedish "Man som ...", "The Somali Captain".
+var everydayWords = []string{"so", "som", "somali", "ha", "hau", "hausa", "yo", "yor", "yoruba", "ig", "ibo", "igbo", "xhosa"}
+
+func timesIn(words []string, w string) (n int) {
+	for _, x := range words {
+		if x == w {
+			n++
+		}
+	}
+	return n
+}
+
+// namesLanguage says whether the everyday word at i stands for a language: at
+// the end of the name, alone or right after a number ("Movie.2016.so", "2_som").
+func namesLanguage(words []string, i int) bool {
+	// "so-SO" and "ha-NG" name a country, "Yo-Yo" and "So-Called" don't.
+	if _, country, ok := strings.Cut(words[i], "-"); ok && (len(country) != 2 || strings.HasPrefix(words[i], country)) {
+		return false
+	}
+	for _, w := range words[i+1:] {
+		_, err := strconv.Atoi(w) // the number of a second copy: "Movie.so.1.srt"
+		if !slices.Contains([]string{"forced", "foreign", "default", "hi", "cc", "sdh"}, w) && (err != nil || len(w) > 2) {
+			return false
+		}
+	}
+	return i == 0 || strings.ContainsFunc(words[i-1], unicode.IsDigit)
 }
 
 // sideWords is a file name in lower case, split into words.

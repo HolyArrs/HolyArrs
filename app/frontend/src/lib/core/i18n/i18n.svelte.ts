@@ -7,7 +7,7 @@ export type Locale =
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar'
 	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca'
-	| 'be' | 'ga' | 'lb' | 'mt' | 'nn';
+	| 'be' | 'ga' | 'lb' | 'mt' | 'nn' | 'ha' | 'ig' | 'so' | 'xh' | 'yo';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -91,7 +91,12 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'ga', name: 'Gaeilge' },
 	{ code: 'lb', name: 'Lëtzebuergesch' },
 	{ code: 'mt', name: 'Malti' },
-	{ code: 'nn', name: 'Norsk nynorsk' }
+	{ code: 'nn', name: 'Norsk nynorsk' },
+	{ code: 'ha', name: 'Hausa' },
+	{ code: 'ig', name: 'Igbo' },
+	{ code: 'so', name: 'Soomaali' },
+	{ code: 'xh', name: 'isiXhosa' },
+	{ code: 'yo', name: 'Yorùbá' }
 ];
 
 const KEY = 'holyarrs-lang';
@@ -145,7 +150,7 @@ export function ltr(s: string): string {
 }
 
 // Chrome has no dates or numbers for these and would use its own language (English months on a Nynorsk page): the closest one it knows.
-const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de' };
+const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de', ha: 'en-GB', ig: 'en-GB', so: 'en-GB', xh: 'en-GB', yo: 'en-GB' };
 
 /** The BCP-47 tag for dates and numbers in the app's language. English keeps the browser's own English (en-GB stays en-GB), or `en` when given. */
 export function appLocale(en?: string): string | undefined {
@@ -160,6 +165,18 @@ export function appLocale(en?: string): string | undefined {
 	if (known(tag)) return tag;
 	// Otherwise the browser uses the device's language. When it lacks that one too (a phone set to Irish), dates read "2026 M09 9": English then.
 	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
+}
+
+/** The tag for "in 3 days" and "3 months ago". Firefox and Safari know Igbo, Xhosa and Yoruba but have no words for these ("-3 m"). */
+export function relativeLocale(tag = appLocale()): string | undefined {
+	return ['ig', 'xh', 'yo'].includes(tag ?? '') ? 'en-GB' : tag;
+}
+
+/** Names joined the way the language does ("A, B, and C"). Chrome has no "and" and "or" for the languages in DATES_NEAR: the app's own words. */
+export function joined(names: readonly string[], type: 'conjunction' | 'disjunction' = 'conjunction'): string {
+	if (!(lang.value in DATES_NEAR)) return new Intl.ListFormat(appLocale(), { type }).format(names);
+	const word = t(type === 'conjunction' ? 'settings.move.and' : 'accounts.login.or').trim();
+	return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${word} ${names.at(-1)}`;
 }
 
 function bcp47(l: Locale): string {
