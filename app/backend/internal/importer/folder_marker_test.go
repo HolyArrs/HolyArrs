@@ -350,7 +350,7 @@ func TestMovedFilesSurviveADriveThatGoesAway(t *testing.T) {
 			return renameNoReplace(from, to)
 		}}}
 		importsAway(t, im, w.dlID, 1)
-		if !exists(filepath.Join(w.dl, ep(2))) {
+		if !exists(filepath.Join(w.dl, packName, ep(2))) {
 			t.Fatal("the file moved under the drive was not put back")
 		}
 		im = &Importer{Store: w.s, MayMove: mayMove}

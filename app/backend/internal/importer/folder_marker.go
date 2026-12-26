@@ -75,25 +75,30 @@ func otherDrive(ctx context.Context, db database.Querier, lf mediafiles.LibraryF
 
 // knownFilesSeen says the files the Library knows in lf are on disk: at least
 // half of the first ones. One alone proves nothing, it may have landed on the
-// disk under the drive. Without present files, a held one is enough.
+// disk under the drive. Nor does a file of another size: an upgrade under the
+// same name may have landed there. Without present files, a held one is enough.
 func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.LibraryFolder) (bool, error) {
-	paths, err := mediafiles.PresentPathsIn(ctx, db, lf.ID, 50)
+	known, err := mediafiles.PresentFilesIn(ctx, db, lf.ID, 50)
 	if err != nil {
 		return false, err
 	}
-	need := (len(paths) + 1) / 2
-	if len(paths) == 0 {
-		if paths, err = mediafiles.HeldPathsIn(ctx, db, lf.ID, HoldingDir+"/"); err != nil {
-			return false, err
-		}
-		need = 1
-	}
 	seen := 0
-	for _, rel := range paths {
+	for _, f := range known {
+		fi, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		if err == nil && (fi.Size() == f.Size || !fi.Mode().IsRegular()) { // a link has a size of its own
+			seen++
+		}
+	}
+	if len(known) > 0 {
+		return seen >= (len(known)+1)/2, nil
+	}
+	held, err := mediafiles.HeldPathsIn(ctx, db, lf.ID, HoldingDir+"/")
+	if err != nil {
+		return false, err
+	}
+	for _, rel := range held {
 		if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(rel))); err == nil {
-			if seen++; seen >= need {
-				return true, nil
-			}
+			return true, nil
 		}
 	}
 	return false, nil
