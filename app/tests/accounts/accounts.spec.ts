@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { createHmac } from 'node:crypto';
-import { owner, plainForm, signIn, signOut } from '../helpers/helpers.ts';
+import { openAdvanced, owner, plainForm, signIn, signOut } from '../helpers/helpers.ts';
 import { embyUser, jellyfinPort, mediaUser } from '../fakes/index.mjs';
 
 test.describe.configure({ mode: 'serial' });
@@ -108,6 +108,43 @@ test('a member links their Plex account from My account for the watchlist, and u
 	await mine.getByRole('button', { name: 'Unlink', exact: true }).click();
 	await expect(ana.getByText('Plex unlinked', { exact: false })).toBeVisible();
 	await expect(mine).toHaveCount(0);
+});
+
+test('the owner types a member\'s email in People, and the member sees it in My account', async () => {
+	// Her page is open since before: saving something else there leaves the email alone.
+	await ana.goto('/settings/my-alerts');
+	await openAdvanced(ana);
+	await expect(ana.locator('#tg-email')).toHaveValue('');
+	await own.goto('/settings/users');
+	await own.getByRole('button', { name: 'Change ana' }).click();
+	const sheet = own.getByRole('dialog');
+	await expect(sheet.getByLabel('Email')).toHaveValue('');
+	await sheet.getByLabel('Email').fill('ana@example.org');
+	await sheet.screenshot({ path: test.info().outputPath('person-email.png') });
+	await sheet.getByRole('button', { name: 'Save' }).click();
+	await expect(sheet).toHaveCount(0);
+	await ana.locator('#tg-pushover').fill('a'.repeat(30));
+	await ana.locator('#tg-pushover').press('Enter');
+	await expect(ana.locator('#tg-email')).toHaveValue('ana@example.org');
+
+	// What My account takes, the owner can save beside: the browser has no say in it.
+	await ana.locator('#tg-email').fill('jörg@example.org');
+	await ana.locator('#tg-email').press('Enter');
+	await expect(ana.getByTestId('savebar')).toHaveCount(0);
+	await own.reload();
+	await own.getByRole('button', { name: 'Change ana' }).click();
+	await expect(sheet.getByLabel('Email')).toHaveValue('jörg@example.org');
+	await sheet.getByRole('button', { name: 'Save' }).click();
+	await expect(sheet).toHaveCount(0);
+
+	// Emptied, it's gone.
+	await own.getByRole('button', { name: 'Change ana' }).click();
+	await sheet.getByLabel('Email').fill('');
+	await sheet.getByRole('button', { name: 'Save' }).click();
+	await expect(sheet).toHaveCount(0);
+	await ana.reload();
+	await expect(ana.locator('#tg-pushover')).toHaveValue('a'.repeat(30)); // loaded
+	await expect(ana.locator('#tg-email')).toHaveValue('');
 });
 
 test('a member sees Home, the Library, Search, Requests and My account only', async () => {
@@ -337,6 +374,8 @@ test('the owner sets up single sign-on in Settings, and the sign-in page offers 
 	await form.getByLabel('Client ID').fill('holyarrs');
 	await form.getByLabel('Client secret').fill(`${owner().password}-client`);
 	await expect(form.getByLabel('Callback address')).toHaveValue(/\/api\/v1\/auth\/oidc\/callback$/);
+	await expect(form.getByTestId('sso-ask-email')).not.toBeChecked();
+	await form.getByText('Ask for the email too').click();
 	// Saving needs the password with it.
 	await form.getByLabel('Your HolyArrs password').fill('not it');
 	await form.getByRole('button', { name: 'Save' }).click();
@@ -347,6 +386,7 @@ test('the owner sets up single sign-on in Settings, and the sign-in page offers 
 	await expect(form.getByLabel('Client secret')).toHaveValue('');
 	// The secret typed before the wrong password was saved with the right one.
 	await expect(form.getByText('A secret is saved; it is never shown.')).toBeVisible();
+	await expect(form.getByTestId('sso-ask-email')).toBeChecked(); // as the server answered
 
 	const visitor = await fresh(browser);
 	await visitor.goto('/login');
