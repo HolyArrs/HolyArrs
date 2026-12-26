@@ -57,9 +57,9 @@ func otherCopy(want string) AlsoCopy {
 }
 
 // fourKInstead is the 4K line when p gets both copies and the Library has
-// title tid (the one a names) without its 4K one, so their plain request
-// fetches that instead of being told the title is there. p comes back
-// allowed to have it.
+// a's title without its 4K copy (tid is its Library id, 0 when only a
+// server holds it), so their plain request fetches that instead of being
+// told the title is there. p comes back allowed to have it.
 func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, a domain.Ask, q QualityLine) (Person, QualityLine, bool) {
 	if q.ID == QualityFourK || !s.getsBoth(ctx, p.UserID, a.Kind) {
 		return p, q, false
