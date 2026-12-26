@@ -156,7 +156,7 @@ Naay mo-request ug title. Pangitaon kini sa HolyArrs sa imong mga indexer, pilio
 
 ## 🚚 Dad-a ang imong daang setup
 
-Ablihi ang **Mga setting > Pag-import gikan sa mga daang app**, idugang ang address ug API key sa matag daang app (sa qBittorrent: o username ug password), o usa ka backup nga zip, pilia kon unsay dad-on, unya pilia ang **I-import**. Pwede nimong i-undo ang pag-import unya.
+Ablihi ang **Mga setting > Import gikan sa daang app**, idugang ang address ug API key sa matag daang app (sa qBittorrent: o username ug password), o usa ka backup nga zip, pilia kon unsay dad-on, unya pilia ang **I-import**. Pwede nimong i-undo ang pag-import unya.
 
 | Gikan sa | Unsay madala |
 |---|---|
