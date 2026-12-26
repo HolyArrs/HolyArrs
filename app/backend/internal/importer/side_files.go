@@ -204,7 +204,7 @@ func sideSuffix(tags string) string {
 			hi = true
 			continue
 		}
-		if lang != "" {
+		if lang != "" || doubt != "" {
 			continue
 		}
 		if code, _, _ := strings.Cut(w, "-"); slices.Contains(doubtful, code) {
