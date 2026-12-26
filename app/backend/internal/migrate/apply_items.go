@@ -510,7 +510,7 @@ func (r *run) ask(it Item) (string, string) {
 	tmdb := a.IDs["tmdb"]
 	var titleID int64
 	if a.Kind == "movie" {
-		titleID, _ = library.TitleByTMDB(r.ctx, r.m.Store.Read(), tmdb)
+		titleID, tmdb = r.askedMovie(tmdb)
 	} else {
 		titleID, _ = library.ShowByIDs(r.ctx, r.m.Store.Read(), a.IDs)
 	}
@@ -525,7 +525,7 @@ func (r *run) ask(it Item) (string, string) {
 			note = strings.TrimSpace(note + "; asked by " + a.ByName + " in " + a.App)
 		}
 	}
-	existing := r.askHere(it.Key, a, by)
+	existing := r.askHere(it.Key, a, by, tmdb)
 	if existing != 0 {
 		expectedAskFP, askIdentityErr := askIdentity(r.ctx, r.m.Store.Read(), existing)
 		expectedUserFP, userIdentityErr := r.expectedUserIdentity(a.By, by)

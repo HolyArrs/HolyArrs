@@ -10,8 +10,9 @@ const coversSeasons = ` AND a.future_only = 0 AND (json_array_length(a.seasons) 
 // askHere finds the request an imported one is already here as, 0 when none.
 // It is the one an earlier import brought it in as, finished since or not,
 // else it joins an open one. For a show either must ask for at least the same
-// seasons, and a finished one joins none, so no season is lost.
-func (r *run) askHere(key string, a *AskPlan, by int64) int64 {
+// seasons, and a finished one joins none, so no season is lost. tmdb
+// is the id TMDB has now.
+func (r *run) askHere(key string, a *AskPlan, by int64, tmdb string) int64 {
 	const open = `SELECT a.id FROM asks a WHERE a.kind = ? AND a.four_k = ? AND a.state IN ('asked', 'approved') AND (a.ref = ? OR (a.tmdb_id != '' AND a.tmdb_id = ?))`
 	list, _ := json.Marshal(append([]int{}, a.Seasons...))
 	seasons := string(list)
@@ -26,10 +27,10 @@ func (r *run) askHere(key string, a *AskPlan, by int64) int64 {
 		}
 	}
 	if a.Kind != "show" {
-		return r.id(open, a.Kind, a.FourK, a.Ref, a.IDs["tmdb"])
+		return r.id(open, a.Kind, a.FourK, a.Ref, tmdb)
 	}
 	if a.Approved && a.Done {
 		return 0
 	}
-	return r.id(open+coversSeasons+` ORDER BY a.id LIMIT 1`, a.Kind, a.FourK, a.Ref, a.IDs["tmdb"], seasons, seasons)
+	return r.id(open+coversSeasons+` ORDER BY a.id LIMIT 1`, a.Kind, a.FourK, a.Ref, tmdb, seasons, seasons)
 }

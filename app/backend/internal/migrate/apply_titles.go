@@ -18,7 +18,6 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
@@ -28,7 +27,10 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 	var id int64
 	switch t.Kind {
 	case "movie":
-		id, _ = library.TitleByTMDB(r.ctx, db, strings.TrimPrefix(t.ID, "tmdb:"))
+		old := strings.TrimPrefix(t.ID, "tmdb:")
+		if id, _ = library.TitleByTMDB(r.ctx, db, old); id == 0 {
+			id = r.movieHere(old)
+		}
 	case "show":
 		ids := map[string]string{}
 		for _, k := range []string{"tvdb", "tmdb", "imdb"} {
@@ -94,7 +96,7 @@ func (r *run) title(it Item) (string, string) {
 			// Moving again after reading the old app brings the quality it
 			// recorded for each file to titles moved before.
 			d := "already in the Library"
-			if !r.dry {
+			if !r.dry && !r.idChanged(t) {
 				if n := r.recordQualities(id, t); n > 0 {
 					d = "already in the Library; the quality or release of " + strconv.Itoa(n) + " files was updated"
 				}
@@ -235,9 +237,14 @@ func (r *run) title(it Item) (string, string) {
 	}
 	var res []library.AdoptResult
 	var err error
-	// The TMDB id a movie is added under: the old app's, or the one the
-	// movie has now when TMDB merged it into another.
+	// The id a movie is added under: the one TMDB has for it now.
 	tmdbHere := strings.TrimPrefix(t.ID, "tmdb:")
+	if t.Kind == "movie" {
+		if res, d, done := r.checkMovie(it, noFiles); done {
+			return res, d
+		}
+		tmdbHere = r.tmdbNow(tmdbHere)
+	}
 	if noFiles {
 		var id int64
 		err = r.withShowIDs(t, func(sid, o string) error {
@@ -258,10 +265,6 @@ func (r *run) title(it Item) (string, string) {
 			if t.FourK != nil {
 				c.File = mainCopyFile(lib, t)
 			}
-			if tmdbHere = r.movieIDNow(t, tmdbHere); tmdbHere == "" {
-				return r.goneMovie(it, t)
-			}
-			c.TMDB = tmdbHere
 		}
 		c.NoSecondCopy = t.FourK != nil
 		err = r.withShowIDs(t, func(sid, o string) error {
@@ -303,9 +306,6 @@ func (r *run) title(it Item) (string, string) {
 			})
 			res = []library.AdoptResult{{TitleID: id}}
 		}
-	}
-	if err != nil && t.Kind == "movie" && errors.Is(err, metadata.ErrNotFound) {
-		return r.goneMovie(it, t)
 	}
 	if err != nil {
 		return ResFailed, err.Error()
@@ -444,10 +444,10 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		if r.m.Library.Metadata == nil {
 			return 0, errors.New("no metadata source")
 		}
-		tmdb := strings.TrimPrefix(t.ID, "tmdb:")
-		m, err := r.movieRecord(t, tmdb)
+		tmdb := r.tmdbNow(strings.TrimPrefix(t.ID, "tmdb:"))
+		m, err := r.m.Library.Metadata.Movie(r.ctx, "tmdb:"+tmdb)
 		if err != nil {
-			return 0, err
+			return 0, fmt.Errorf("TMDB %s: %w", tmdb, err)
 		}
 		id, _, err := r.m.Library.Add(r.ctx, m, library.AddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import",
 			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}}, r.by)

@@ -11,7 +11,8 @@ import (
 
 // An old app numbers a show the way release names do, so an imported
 // blocklist entry lands on the episodes in that numbering: the alt numbers of
-// a chosen episode order, not the TMDB ones stored beside them.
+// a chosen episode order first, and the TMDB ones stored beside them for a
+// number no episode is named by, as a search reads them.
 func TestImportTurnedDownUsesNamedNumbers(t *testing.T) {
 	for _, c := range []struct {
 		name  string
@@ -21,7 +22,13 @@ func TestImportTurnedDownUsesNamedNumbers(t *testing.T) {
 		{"Copper.Valley.S01E03.1080p.WEB-GRP", []EpisodeNumber{{Season: 1, Episode: 3}}, []string{"S01E02"}},
 		{"Copper.Valley.S01E03.1080p.WEB-GRP", nil, []string{"S01E02"}},
 		{"Copper.Valley.S07.1080p.WEB-GRP", []EpisodeNumber{{Season: 7, Episode: 1}, {Season: 7, Episode: 2}}, []string{"S02E01", "S02E02"}},
-		{"Copper.Valley.S02E01.1080p.WEB-GRP", []EpisodeNumber{{Season: 2, Episode: 1}}, nil},
+		{"Copper.Valley.S02E01.1080p.WEB-GRP", []EpisodeNumber{{Season: 2, Episode: 1}}, []string{"S02E01"}},
+		{"Copper.Valley.S02E01.1080p.WEB-GRP", nil, []string{"S02E01"}},
+		{"Copper.Valley.S09E01.1080p.WEB-GRP", []EpisodeNumber{{Season: 9, Episode: 1}}, nil},
+		// Episode 0 is one episode, never the whole season.
+		{"Copper.Valley.S01E00.1080p.WEB-GRP", []EpisodeNumber{{Season: 1, Episode: 0}}, nil},
+		{"Copper.Valley.S01E00.1080p.WEB-GRP", nil, nil},
+		{"Copper.Valley.S07.1080p.WEB-GRP", nil, []string{"S02E01", "S02E02"}},
 	} {
 		t.Run(c.name+" "+strings.Join(c.want, ","), func(t *testing.T) {
 			f := seedShow(t, "http://127.0.0.1:1/api", nil)
@@ -32,7 +39,7 @@ func TestImportTurnedDownUsesNamedNumbers(t *testing.T) {
 			id, made, err := ImportTurnedDown(context.Background(), f.s, TurnDownIn{TitleID: f.titleID, Name: c.name, Protocol: "torrent", Reason: "old", Episodes: c.exact}, domain.System)
 			if len(c.want) == 0 {
 				if err != ErrNoSlotMatches {
-					t.Fatalf("an episode only TMDB numbers this way matched: %v", err)
+					t.Fatalf("an episode nothing numbers this way matched: %v", err)
 				}
 				return
 			}
