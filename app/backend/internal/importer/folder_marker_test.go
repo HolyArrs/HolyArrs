@@ -356,7 +356,7 @@ func TestByHandKeepsTheOriginalWithoutItsDrive(t *testing.T) {
 		t.Fatal(err)
 	}
 	src, to := filepath.Join(w.dl, relName+".mkv"), ""
-	im := &Importer{Store: w.s, Ops: Ops{Link: func(from, target string) error {
+	im := &Importer{Store: w.s, SavePath: w.dl, Ops: Ops{Link: func(from, target string) error {
 		to = target
 		unmount(t, w.lib)
 		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
