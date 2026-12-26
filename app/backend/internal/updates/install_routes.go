@@ -3,7 +3,6 @@ package updates
 import (
 	"context"
 	"errors"
-	"log"
 	"net/http"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
@@ -32,9 +31,11 @@ type InstallView struct {
 	Launch   LaunchStatus `json:"launch"`
 	Progress Progress     `json:"progress"`
 	// Ready is the downloaded, checked version waiting for "Update now".
-	Ready   string `json:"ready,omitempty"`
-	OneWay  bool   `json:"one_way,omitempty"`
-	Running string `json:"running"`
+	Ready  string `json:"ready,omitempty"`
+	OneWay bool   `json:"one_way,omitempty"`
+	// Installing says an update or going back runs now, not only a download.
+	Installing bool   `json:"installing,omitempty"`
+	Running    string `json:"running"`
 }
 
 // installRoutes adds the in-app update routes.
@@ -52,7 +53,7 @@ func (h *Handlers) View(ctx context.Context) InstallView {
 	v := InstallView{Available: c.CanInstall(), Mode: mode, ModeLocked: locked, CheckOn: c.updateOn(ctx), Offline: outbound.Offline(), Source: "image", Running: c.Version, Progress: Progress{Phase: PhaseIdle}}
 	if in := c.Installer; in != nil {
 		v.Launch = in.Launch()
-		v.Progress = in.Progress()
+		v.Progress, v.Installing = in.Progress(), in.Installing()
 		v.Previous = in.Previous(h.ImageVersion)
 		if v.Previous != "" {
 			v.Source = "update"
@@ -68,23 +69,14 @@ func (h *Handlers) installGet(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, h.View(r.Context()))
 }
 
-// installNow installs the ready version; waiting for idle can take minutes,
-// so it runs on and the page follows the progress.
+// installNow updates now, downloading the new version first when needed; that
+// and waiting for idle can take minutes, so it runs on and the page follows
+// the progress.
 func (h *Handlers) installNow(w http.ResponseWriter, r *http.Request) {
-	in := h.Checker.Installer
-	if !h.Checker.CanInstall() {
-		webserver.Fail(w, http.StatusConflict, "In-app updates are not available in this build.")
+	if err := h.Checker.UpdateNow(r.Context()); err != nil {
+		webserver.Fail(w, http.StatusConflict, err.Error())
 		return
 	}
-	if _, ok := in.Staged(); !ok {
-		webserver.Fail(w, http.StatusConflict, ErrNotReady.Error())
-		return
-	}
-	go func() {
-		if err := in.Install(context.WithoutCancel(r.Context())); err != nil {
-			log.Printf("updates: update now: %v", err)
-		}
-	}()
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))
 }
 

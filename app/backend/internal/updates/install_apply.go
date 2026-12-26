@@ -29,6 +29,7 @@ const (
 	PhaseDownloading = "downloading"
 	PhaseChecking    = "checking"
 	PhaseReady       = "ready"
+	PhaseStarting    = "starting" // about to switch
 	PhaseWaiting     = "waiting"
 	PhaseCopying     = "copying"
 	PhaseRestarting  = "restarting"
@@ -60,6 +61,9 @@ type Installer struct {
 	Busy func() string
 	// Restart stops the app cleanly and starts the launcher again.
 	Restart func()
+	// Announce tells every open page that this server is about to restart on
+	// another version (nil: nobody is told).
+	Announce func(Progress)
 	// IdleWait replaces IdleWait (tests).
 	IdleWait time.Duration
 
@@ -67,6 +71,7 @@ type Installer struct {
 	installing bool // a switch to another version is under way
 	goingBack  bool // and it is one back
 	preparing  string
+	wanted     bool // a person asked for the release that is being got ready
 	unwanted   bool // the download under way is no longer offered
 	prog       Progress
 	staged     *Installed
@@ -79,9 +84,15 @@ type Progress struct {
 	Version string `json:"version,omitempty"`
 	Message string `json:"message,omitempty"`
 	// Back says this is about going back, not about an update.
-	Back bool      `json:"back,omitempty"`
+	Back bool `json:"back,omitempty"`
+	// Got and Size are the bytes of a download, once it runs.
+	Got  int64     `json:"got,omitempty"`
+	Size int64     `json:"size,omitempty"`
 	At   time.Time `json:"at"`
 }
+
+// errNotFed says the person's own release feed names another version.
+var errNotFed = errors.New("the release feed does not name it")
 
 // ErrNotReady says there is no checked download to install.
 var ErrNotReady = errors.New("no update is downloaded and checked yet")
@@ -108,7 +119,7 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 			in.unwanted = false // offered again
 		}
 		in.mu.Unlock()
-		return errors.New("a download is already running")
+		return errPreparing
 	}
 	in.preparing, in.unwanted = c.Version, false
 	in.mu.Unlock()
@@ -116,12 +127,20 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 	in.mu.Lock()
 	in.preparing = ""
 	if in.unwanted {
+		asked := in.wanted
+		in.wanted = false
 		in.mu.Unlock()
-		in.progress(PhaseIdle, "", "")
-		return errors.New("the release feed does not name it")
+		if asked {
+			in.progress(PhaseFailed, c.Version, errNotFed.Error())
+		} else {
+			in.progress(PhaseIdle, "", "")
+		}
+		return errNotFed
 	}
 	if err == nil {
 		in.staged, in.offer = &got, c
+	} else {
+		in.wanted = false
 	}
 	in.mu.Unlock()
 	if err != nil {
@@ -165,7 +184,7 @@ func (in *Installer) keepReady(version string) {
 
 // Install waits until nothing important runs, copies the database when the
 // release changes it, points the launcher at the new version and restarts.
-func (in *Installer) Install(ctx context.Context) (err error) {
+func (in *Installer) Install(ctx context.Context) error {
 	in.mu.Lock()
 	st := in.staged
 	if st == nil || in.installing || in.preparing != "" {
@@ -175,18 +194,31 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 		}
 		return nil // already installing: a second click changes nothing
 	}
-	// Stays set after a restart is asked for; cleared only on failure.
-	in.installing = true
+	in.claim()
 	in.mu.Unlock()
+	return in.finish(ctx, *st)
+}
+
+// claim marks the switch to the staged release as running, with its first
+// step; in.mu is held. It stays set after a restart is asked for and is
+// cleared only on failure.
+func (in *Installer) claim() *Installed {
+	in.installing = true
+	in.prog = Progress{Phase: PhaseStarting, Version: in.staged.Version, At: time.Now().UTC()}
+	return in.staged
+}
+
+// finish is the switch itself, once claimed.
+func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	defer func() {
 		if err != nil {
+			in.progress(PhaseFailed, st.Version, err.Error())
 			in.mu.Lock()
 			in.installing = false
 			in.mu.Unlock()
 		}
 	}()
 	if err := in.waitIdle(ctx, st.Version); err != nil {
-		in.progress(PhaseFailed, st.Version, err.Error())
 		return err
 	}
 	f := in.folder()
@@ -195,7 +227,6 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 	if st.Migrates {
 		in.progress(PhaseCopying, st.Version, "")
 		if err := in.copyDB(f, st.Version); err != nil {
-			in.progress(PhaseFailed, st.Version, err.Error())
 			return err
 		}
 	}
@@ -208,8 +239,7 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 		f.remove(previousFile)
 		cur = Installed{}
 	}
-	if err := f.write(currentFile, *st); err != nil {
-		in.progress(PhaseFailed, st.Version, err.Error())
+	if err := f.write(currentFile, st); err != nil {
 		return err
 	}
 	f.keepOnly(st.Version, cur.Version)
@@ -217,6 +247,7 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 	f.setStatus(func(s *LaunchStatus) { s.Rollback, s.RollbackAt, s.Chosen, s.Left, s.To = "", nil, false, "", "" })
 	in.progress(PhaseRestarting, st.Version, "")
 	log.Printf("updates: switching from %s to %s", in.Version, st.Version)
+	in.announce()
 	if in.Restart != nil {
 		in.Restart()
 	}
@@ -316,6 +347,21 @@ func (in *Installer) progress(phase, version, msg string) {
 		return // a download that still runs has no say any more
 	}
 	in.prog = Progress{Phase: phase, Version: version, Message: msg, At: time.Now().UTC()}
+}
+
+// downloaded notes n more bytes of the download under way.
+func (in *Installer) downloaded(n, size int64) {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	if in.prog.Phase == PhaseDownloading {
+		in.prog.Got, in.prog.Size = in.prog.Got+n, size
+	}
+}
+
+func (in *Installer) announce() {
+	if in.Announce != nil {
+		in.Announce(in.Progress())
+	}
 }
 
 func (in *Installer) folder() folder { return folder(filepath.Join(in.ConfigDir, AppFolder)) }

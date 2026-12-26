@@ -135,7 +135,7 @@ func (in *Installer) download(ctx context.Context, link, tmp string, size int64)
 		return "", err
 	}
 	h := sha256.New()
-	n, err := io.Copy(io.MultiWriter(out, h), io.LimitReader(resp.Body, size+1))
+	n, err := io.Copy(io.MultiWriter(out, h, countWriter(func(n int) { in.downloaded(int64(n), size) })), io.LimitReader(resp.Body, size+1))
 	if err == nil {
 		err = out.Sync()
 	}
@@ -149,6 +149,14 @@ func (in *Installer) download(ctx context.Context, link, tmp string, size int64)
 		return "", errors.New("the download has the wrong size, so it was deleted")
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+// countWriter tells how many bytes went by.
+type countWriter func(n int)
+
+func (w countWriter) Write(b []byte) (int, error) {
+	w(len(b))
+	return len(b), nil
 }
 
 func (in *Installer) fetchSmall(ctx context.Context, link string) ([]byte, error) {

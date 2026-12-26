@@ -499,6 +499,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Backups: backupsHealth(bm), SourcesOn: sourcesOn, SavePath: c.SavePath}
 	uc := newUpdateChecker(s)
 	switching := wireInstaller(c, s, uc, bm, stop)
+	uc.Installer.Announce = announceRestart(hub)
 	WireUpdateChecks(he, uc)
 	he.Register(q)
 	// A Source or Downloader that answers again clears its Health row at once.
