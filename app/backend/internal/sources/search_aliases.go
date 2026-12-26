@@ -30,6 +30,7 @@ var romanised = map[string]bool{
 	"fa": true, "he": true, "ru": true, "uk": true, "be": true, "bg": true, "sr": true, "mk": true,
 	"el": true, "ka": true, "hy": true, "km": true, "lo": true, "my": true, "ne": true, "si": true,
 	"am": true, "mn": true, "kk": true,
+	"ku": true, "ps": true, "sd": true,
 }
 
 // nameSearches is how many other names a search of the title asks a

@@ -86,10 +86,15 @@ var keyNotInConfig = map[string]string{
 	"ga":     "D'fhéach HolyArrs san fhillteán /config agus níor aimsigh sé máistireochair ann. Seiceáil go bhfuil comhaid HolyArrs fós san fhillteán atá mapáilte chuig /config agus nár bogadh an fillteán.",
 	"mt":     "HolyArrs fittex f'/config u ma sab l-ebda ċavetta ewlenija hemmhekk. Iċċekkja li l-fowlder immappjat ma' /config għad fih il-fajls ta' HolyArrs u li ma tmexxiex.",
 	"be":     "HolyArrs праверыў папку /config і не знайшоў там галоўнага ключа. Праверце, ці ў папцы, прывязанай да /config, па-ранейшаму ляжаць файлы HolyArrs і ці не перамясцілі іх.",
+	"ht":     "HolyArrs te gade nan /config, li pa t jwenn okenn kle prensipal ladan. Verifye dosye ki lye ak /config la toujou gen fichye HolyArrs yo ladan epi pèsonn pa t deplase li.",
+	"ckb":    "HolyArrs لە /config گەڕا و هیچ کلیلێکی سەرەکیی لەوێ نەدۆزییەوە. دڵنیا ببەرەوە کە ئەو بوخچەیەی بە /config بەستراوەتەوە هێشتا پەڕگەکانی HolyArrs تێدایە و نەگوازراوەتەوە.",
+	"mg":     "Nijery tao amin'ny /config ny HolyArrs, nefa tsy nahita fanalahidy fototra tao. Hamarino fa mbola ao amin'ny lahatahiry mifandray amin'ny /config ny rakitry ny HolyArrs, ary tsy nafindra toerana io lahatahiry io.",
+	"gd":     "Thug HolyArrs sùil ann an /config is cha do lorg e prìomh iuchair an sin. Dèan cinnteach gu bheil faidhlichean HolyArrs fhathast sa phasgan a tha air a mhapadh gu /config, is nach deach am pasgan a ghluasad.",
+	"sd":     "HolyArrs /config ۾ ڏٺو ۽ اتي ڪابه ماسٽر چاٻي نه ملي. جانچيو ته جيڪو فولڊر /config سان ڳنڍيل آهي، تنهن ۾ HolyArrs جون فائيلون اڃا موجود آهن ۽ اهو فولڊر ڪنهن ٻئي هنڌ منتقل نه ڪيو ويو آهي.",
 }
 
 // rightToLeft are the app languages written right to left.
-var rightToLeft = map[string]bool{"ar": true, "fa": true, "he": true, "ur": true, "ps": true}
+var rightToLeft = map[string]bool{"ar": true, "fa": true, "he": true, "ur": true, "ps": true, "ckb": true, "sd": true}
 
 // keyLine is the /config line for an app language, English when there is
 // none. The page is plain text, which browsers lay out left to right, so a

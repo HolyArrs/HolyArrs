@@ -11,26 +11,26 @@ type language struct {
 var languages = []language{
 	{"af", "afr", "afr", "Afrikaans"}, {"ar", "ara", "ara", "Arabic"}, {"be", "bel", "bel", "Belarusian"}, {"bg", "bul", "bul", "Bulgarian"},
 	{"bn", "ben", "ben", "Bengali"}, {"bs", "bos", "bos", "Bosnian"}, {"ca", "cat", "cat", "Catalan"},
-	{"cs", "cze", "ces", "Czech"}, {"cy", "wel", "cym", "Welsh"}, {"da", "dan", "dan", "Danish"},
+	{"ckb", "ckb", "ckb", "Kurdish (Sorani)"}, {"cs", "cze", "ces", "Czech"}, {"cy", "wel", "cym", "Welsh"}, {"da", "dan", "dan", "Danish"},
 	{"de", "ger", "deu", "German"}, {"el", "gre", "ell", "Greek"}, {"en", "eng", "eng", "English"},
 	{"eo", "epo", "epo", "Esperanto"}, {"es", "spa", "spa", "Spanish"},
 	{"es-419", "es-419", "es-419", "Spanish (Latin America)"}, {"et", "est", "est", "Estonian"},
 	{"eu", "baq", "eus", "Basque"}, {"fa", "per", "fas", "Persian"}, {"fi", "fin", "fin", "Finnish"},
 	{"fr", "fre", "fra", "French"},
-	{"fr-ca", "fr-ca", "fr-ca", "French (Canada)"}, {"ga", "gle", "gle", "Irish"}, {"gl", "glg", "glg", "Galician"},
+	{"fr-ca", "fr-ca", "fr-ca", "French (Canada)"}, {"ga", "gle", "gle", "Irish"}, {"gd", "gla", "gla", "Scottish Gaelic"}, {"gl", "glg", "glg", "Galician"},
 	{"he", "heb", "heb", "Hebrew"}, {"hi", "hin", "hin", "Hindi"}, {"hr", "hrv", "hrv", "Croatian"},
-	{"hu", "hun", "hun", "Hungarian"}, {"hy", "arm", "hye", "Armenian"}, {"id", "ind", "ind", "Indonesian"},
+	{"ht", "hat", "hat", "Haitian Creole"}, {"hu", "hun", "hun", "Hungarian"}, {"hy", "arm", "hye", "Armenian"}, {"id", "ind", "ind", "Indonesian"},
 	{"is", "ice", "isl", "Icelandic"}, {"it", "ita", "ita", "Italian"}, {"ja", "jpn", "jpn", "Japanese"},
 	{"ka", "geo", "kat", "Georgian"}, {"kk", "kaz", "kaz", "Kazakh"}, {"km", "khm", "khm", "Khmer"},
 	{"ko", "kor", "kor", "Korean"}, {"ku", "kur", "kur", "Kurdish"}, {"lb", "ltz", "ltz", "Luxembourgish"}, {"lt", "lit", "lit", "Lithuanian"},
-	{"lv", "lav", "lav", "Latvian"}, {"mk", "mac", "mkd", "Macedonian"}, {"ml", "mal", "mal", "Malayalam"},
+	{"lv", "lav", "lav", "Latvian"}, {"mg", "mlg", "mlg", "Malagasy"}, {"mk", "mac", "mkd", "Macedonian"}, {"ml", "mal", "mal", "Malayalam"},
 	{"mn", "mon", "mon", "Mongolian"}, {"mr", "mar", "mar", "Marathi"}, {"kn", "kan", "kan", "Kannada"}, {"rm", "roh", "roh", "Romansh"}, {"ms", "may", "msa", "Malay"}, {"mt", "mlt", "mlt", "Maltese"}, {"my", "bur", "mya", "Burmese"},
 	{"nb", "nob", "nob", "Norwegian Bokmål"}, {"ne", "nep", "nep", "Nepali"}, {"nl", "dut", "nld", "Dutch"},
 	{"nn", "nno", "nno", "Norwegian Nynorsk"}, {"no", "nor", "nor", "Norwegian"}, {"pa", "pan", "pan", "Punjabi"},
 	{"pl", "pol", "pol", "Polish"}, {"pt", "por", "por", "Portuguese"}, {"pt-br", "pob", "pob", "Portuguese (Brazil)"},
 	{"pt-pt", "pt-pt", "pt-pt", "Portuguese (Portugal)"},
 	{"ro", "rum", "ron", "Romanian"},
-	{"ru", "rus", "rus", "Russian"}, {"si", "sin", "sin", "Sinhala"}, {"sk", "slo", "slk", "Slovak"},
+	{"ru", "rus", "rus", "Russian"}, {"sd", "snd", "snd", "Sindhi"}, {"si", "sin", "sin", "Sinhala"}, {"sk", "slo", "slk", "Slovak"},
 	{"sl", "slv", "slv", "Slovenian"}, {"sq", "alb", "sqi", "Albanian"}, {"sr", "srp", "srp", "Serbian"},
 	{"sv", "swe", "swe", "Swedish"}, {"sw", "swa", "swa", "Swahili"}, {"ta", "tam", "tam", "Tamil"},
 	{"te", "tel", "tel", "Telugu"}, {"th", "tha", "tha", "Thai"}, {"tl", "tgl", "tgl", "Tagalog"},
@@ -44,6 +44,9 @@ var languages = []language{
 // regional and script kinds of a language. A plain base code (zh, pt, es, fr)
 // still means any kind of that language.
 var variantSpellings = map[string][]string{
+	"ckb":     {"sorani", "central kurdish", "kurdish sorani", "ku-arab", "ku-iq", "ku-ir", "ku-arab-iq", "ku-arab-ir", "ku_iq", "ku_ir"},
+	"ht":      {"haitian", "kreyol"},
+	"gd":      {"gaelic (scottish)", "scots gaelic"},
 	"pt-br":   {"pb", "ptbr", "pt_br", "br_pt", "br-pt", "brazilian", "brazilian portuguese", "portuguese (brazilian)", "pt-latn-br"},
 	"pt-pt":   {"ptpt", "pt_pt", "european portuguese", "portuguese (european)"},
 	"zh-hans": {"zh-cn", "zh-sg", "zh-my", "zhcn", "zh_cn", "simplified chinese", "chinese simplified", "chinese (simplified)", "zh-hans-cn", "zh-hans-sg"},
@@ -106,11 +109,20 @@ func baseOf(code string) string {
 	return base
 }
 
+// wideOf is the wider wish a language also meets: pt for pt-br, ku for Sorani.
+func wideOf(code string) string {
+	if code == "ckb" {
+		return "ku"
+	}
+	return baseOf(code)
+}
+
 // LangMatches reports whether a subtitle in language got meets a wish for
 // want. A wish for a base language accepts its regional files, so a pt wish
-// takes pt-br, while a pt-br wish needs pt-br.
+// takes pt-br, while a pt-br wish needs pt-br. A Kurdish wish takes Sorani, as
+// before Sorani had a code of its own here; a Sorani wish never takes Kurmanji.
 func LangMatches(want, got string) bool {
-	return want != "" && (want == got || (!strings.Contains(want, "-") && baseOf(got) == want))
+	return want != "" && (want == got || (!strings.Contains(want, "-") && wideOf(got) == want))
 }
 
 // LanguageTag is the form a language takes in file names, as players read
@@ -155,6 +167,9 @@ func Languages() []Language {
 // ThreeLetter is a language's ISO 639-2 bibliographic code (eng, fre, ger),
 // the form Jellyfin and Emby keep in their language settings; "" if unknown.
 func ThreeLetter(code string) string {
+	if code == "ckb" {
+		return "kur" // ISO 639-2 has one code for all Kurdish
+	}
 	if l, ok := byCode[code]; ok {
 		return l.threeB
 	}

@@ -44,7 +44,7 @@ func (x TitleText) Apply(it *DiscoverItem) {
 var textLanguages = []string{"ar", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en", "es", "es-419", "et", "eu", "fa", "fi", "fil", "fr", "he", "hi", "hr", "hu",
 	"id", "is", "it", "ja", "ko", "lt", "lv", "ml", "ms", "nb", "nl", "pl", "pt-br", "pt-pt", "ro", "ru", "sk", "sl", "sr", "sv", "ta", "te", "th", "tr", "uk", "vi",
 	"zh-cn", "zh-tw", "ur", "ps", "mr", "gu", "kn", "pa", "ne", "si", "my", "km", "am", "sw", "zu", "af", "uz", "kk", "az", "ka", "hy", "mn", "sq", "mk", "gl", "cy", "fr-ca",
-	"be", "ga", "lb", "mt", "nn"}
+	"be", "ga", "lb", "mt", "nn", "ht", "ckb", "mg", "gd", "sd"}
 
 // IsTextLanguage says whether lang is one of the app languages titles have
 // texts in (de, pt-br, zh-tw).
@@ -56,7 +56,7 @@ var tmdbRegion = map[string]string{"en": "US", "es": "ES", "es-419": "MX", "eu":
 	"ar": "SA", "ja": "JP", "uk": "UA", "he": "IL", "el": "GR", "cs": "CZ", "da": "DK", "sv": "SE", "vi": "VN", "hi": "IN", "ko": "KR",
 	"fil": "PH", "ca": "ES", "fa": "IR", "bn": "BD", "ta": "IN", "te": "IN", "ml": "IN", "ms": "MY", "sr": "RS", "et": "EE",
 	"bs": "BA", "sl": "SI", "ur": "PK", "ps": "AF", "mr": "IN", "gu": "IN", "kn": "IN", "pa": "IN", "ne": "NP", "si": "LK", "my": "MM", "km": "KH", "am": "ET", "sw": "KE", "zu": "ZA", "af": "ZA", "uz": "UZ", "kk": "KZ", "az": "AZ", "ka": "GE", "hy": "AM", "mn": "MN", "sq": "AL", "mk": "MK", "gl": "ES", "cy": "GB", "fr-ca": "CA",
-	"be": "BY", "ga": "IE", "lb": "LU", "nn": "NO"}
+	"be": "BY", "ga": "IE", "lb": "LU", "nn": "NO", "ckb": "IQ", "gd": "GB", "sd": "PK"}
 
 // tmdbNext is the country read second, before the language's others.
 var tmdbNext = map[string]string{"zh-cn": "SG", "zh-tw": "HK"}
@@ -91,6 +91,13 @@ func appLanguage(tag string) string {
 		return "zh-cn"
 	case "no":
 		return "nb"
+	case "ku":
+		// Kurdish in Arabic letters is Sorani, another language.
+		for _, p := range parts[1:] {
+			if p == "arab" || p == "iq" || p == "ir" {
+				return "ckb"
+			}
+		}
 	case "iw":
 		return "he"
 	case "in":
@@ -140,6 +147,9 @@ func tmdbParts(lang string) (code, country string) {
 // TMDBLanguage is TMDB's language parameter for an app language (es-ES).
 func TMDBLanguage(lang string) string {
 	code, country := tmdbParts(lang)
+	if len(code) > 2 {
+		return "en-US" // TMDB takes no code of three letters (Sorani)
+	}
 	return code + "-" + country
 }
 

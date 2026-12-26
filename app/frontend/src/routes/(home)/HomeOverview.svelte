@@ -597,7 +597,7 @@
 		.pn:has(> span:hover) > span:not(:hover) :is(b, i) { visibility: hidden; }
 	}
 	.pn b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-	.pn i { font-style: normal; font-size: 11px; opacity: .85; }
+	.pn i { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-size: 11px; opacity: .85; }
 	/* New for you: the count, and up to three covers stacked like sleeves beside it. */
 	.nw { container-type: inline-size; margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-width: 0; }
 	.nw .num { margin-top: 0; flex: none; display: flex; flex-direction: column; gap: 4px; }
