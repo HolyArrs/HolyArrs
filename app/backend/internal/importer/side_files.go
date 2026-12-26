@@ -162,14 +162,27 @@ func isTitleWord(w string) bool {
 	return slices.Contains(titleWords, w)
 }
 
-// withoutTitleWords drops them from a whole side file name when the video's
-// name has them too: there they don't name the subtitle's language.
+// withoutTitleWords drops them from a whole side file name unless they name the
+// subtitle's language there: as the last word, forced and the like aside, and
+// not one the video's name has too. "2_eo" has only the language.
 func withoutTitleWords(side, video string) string {
-	title := sideWords(video)
-	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return isTitleWord(w) && slices.Contains(title, w)
-	}), ".")
+	words, title := sideWords(side), sideWords(video)
+	last := len(words) - 1
+	for last > 0 && slices.Contains(sideTags, words[last]) {
+		last--
+	}
+	numbered := last == 1 && strings.Trim(words[0], "0123456789") == ""
+	var out []string
+	for i, w := range words {
+		if !isTitleWord(w) || i == last && (numbered || !slices.Contains(title, w)) {
+			out = append(out, w)
+		}
+	}
+	return strings.Join(out, ".")
 }
+
+// sideTags are the words after a language that say what kind of subtitle it is.
+var sideTags = []string{"forced", "foreign", "hi", "cc", "sdh"}
 
 // sideWords is a file name in lower case, split into words.
 func sideWords(name string) []string {
@@ -195,10 +208,9 @@ func episodeKey(name string) string {
 }
 
 // sideSuffix reads a language and the forced or hearing impaired tags from
-// the words of a side file name: ".en", ".en.forced", ".en.hi" or "". One of
-// titleWords counts only when no other language follows: "Lo.imposible.es".
+// the words of a side file name: ".en", ".en.forced", ".en.hi" or "".
 func sideSuffix(tags string) string {
-	lang, maybe, forced, hi := "", false, false, false
+	lang, forced, hi := "", false, false
 	for _, w := range sideWords(tags) {
 		switch w {
 		case "forced", "foreign":
@@ -208,8 +220,8 @@ func sideSuffix(tags string) string {
 			hi = true
 			continue
 		}
-		if l := languageOf(w); l != "" && (lang == "" || maybe && !isTitleWord(w)) {
-			lang, maybe = l, isTitleWord(w)
+		if lang == "" {
+			lang = languageOf(w)
 		}
 	}
 	if lang == "" {

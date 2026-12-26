@@ -93,6 +93,10 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 		{"Lo-Fi.2023.1080p.mkv", "Lo-Fi.2023.srt", "M.srt"},
 		{"EO.2022.1080p.mkv", "EO.2022.eng.srt", "M.en.srt"},
 		{"Movie.2020.KU.1080p.mkv", "2_ku.srt", "M.ku.srt"},
+		{"Movie.2016.1080p.mkv", "[TG] Movie.2016.srt", "M.srt"},
+		{"The.Impossible.2012.mkv", "Lo.imposible.2012.srt", "M.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.WEB.lo.forced.srt", "M.lo.forced.srt"},
+		{"Movie.2020.EO.mkv", "2_eo.srt", "M.eo.srt"},
 	} {
 		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
