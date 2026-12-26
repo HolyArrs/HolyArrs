@@ -63,6 +63,16 @@ func TestImportByHandAPI(t *testing.T) {
 	if len(sc.Files) != 1 || sc.Files[0].Guess.TitleID == 0 || sc.Files[0].Guess.SlotID == 0 {
 		t.Fatalf("scan %+v", sc)
 	}
+	// Started from one title, only that title is matched, and a title,
+	// season or episode the Library does not have is refused.
+	id := sc.Files[0].Guess.TitleID
+	_ = json.Unmarshal(lbDo(t, "POST", url+"/api/v1/manual-import/scan", fmt.Sprintf(`{"path":%q,"title_id":%d}`, loose, id), 200), &sc)
+	if len(sc.Files) != 1 || sc.Files[0].Guess.TitleID != id || sc.Files[0].Guess.SlotID == 0 {
+		t.Fatalf("scan for the title %+v", sc)
+	}
+	lbDo(t, "POST", url+"/api/v1/manual-import/scan", fmt.Sprintf(`{"path":%q,"title_id":%d}`, loose, id+50), 400)
+	lbDo(t, "POST", url+"/api/v1/manual-import/scan", fmt.Sprintf(`{"path":%q,"title_id":%d,"season":1}`, loose, id), 400)
+	lbDo(t, "POST", url+"/api/v1/manual-import/scan", fmt.Sprintf(`{"path":%q,"season":1}`, loose), 400)
 	lbDo(t, "POST", url+"/api/v1/manual-import", `{"items":[]}`, 400)
 	b = lbDo(t, "POST", url+"/api/v1/manual-import", fmt.Sprintf(`{"items":[{"path":%q,"title_id":%d,"mode":"move"}]}`, src, sc.Files[0].Guess.TitleID), 200)
 	if !strings.Contains(string(b), `"placed":1`) || !strings.Contains(string(b), `"placed_by":"move"`) {

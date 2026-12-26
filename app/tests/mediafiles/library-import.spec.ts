@@ -210,3 +210,75 @@ test('Import files by hand: two loose episodes of a Library show, one season and
 	await expect(await episodeState(page, 'S02E01')).toHaveText(/^1080p/);
 	await expect(await episodeState(page, 'S01E02')).not.toHaveText(/^1080p/);
 });
+
+test("Import files by hand from a movie's own page: every video is that movie, whatever its name, and one file starts ticked", async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	await freshMovie(call, 900040, 'Tamarind Quay');
+	const movie = await freshMovie(call, 900041, 'Ochre Bandstand');
+	const [, big] = looseFiles('ochre-any-name', ['disc-rip.mkv', 'Tamarind.Quay.2013.1080p.WEB-DL.H264-LAB.mkv', 'ochre-trailer.mkv']);
+	writeFileSync(big, 'stand-in video '.repeat(128));
+
+	await page.goto(`/library/${movie}`);
+	await page.getByRole('button', { name: /^More/ }).first().click();
+	await page.getByRole('menuitem', { name: 'Import files by hand' }).click();
+	await expect(page).toHaveURL(new RegExp(`/library/import-files\\?title=${movie}$`));
+	await expect(page.getByTestId('import-only')).toHaveText('Files here are matched only to Ochre Bandstand (2012)');
+	await page.getByLabel('Folder or file on the server').fill(dirname(big));
+	await page.getByRole('button', { name: 'Scan', exact: true }).click();
+
+	const rows = page.getByTestId('import-file');
+	await expect(rows).toHaveCount(3);
+	for (const row of await rows.all()) await expect(row.locator('.match')).toContainText('Ochre Bandstand (2012)');
+	await expect(rows.filter({ hasText: basename(big) }).getByRole('checkbox')).toBeChecked();
+	await expect(rows.filter({ hasText: 'disc-rip.mkv' }).getByRole('checkbox')).not.toBeChecked();
+	await expect(rows.filter({ hasText: 'disc-rip.mkv' })).toContainText('Another file goes to the same place.');
+	await expect(rows.filter({ hasText: 'ochre-trailer.mkv' }).getByRole('checkbox')).not.toBeChecked();
+	await expect(rows.filter({ hasText: 'ochre-trailer.mkv' })).toContainText('an extra, not the full video');
+
+	const [res] = await importTicked(page, 'Import 1 file');
+	expect(res.outcome, res.error).toBe('placed');
+	expect(res.title_id).toBe(movie);
+});
+
+test("Import files by hand from a season and an episode: only that season is matched, and Change picks from the show's own episodes", async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	const show = await freshShow(call, 800041, 'Gristmill Hollow');
+	const [first, second] = looseFiles('gristmill-seasons', ['S01E02.mkv', 'Moulin.S02E01.1080p.WEB-DL.H264-LAB.mkv']);
+
+	await page.goto(`/library/${show}?tab=library`);
+	await page.getByRole('button', { name: 'Import files by hand for season 2' }).click();
+	await expect(page.getByTestId('import-only')).toContainText('Gristmill Hollow (2018) · Season 2');
+	const scan = async () => {
+		await page.getByLabel('Folder or file on the server').fill(dirname(first));
+		await page.getByRole('button', { name: 'Scan', exact: true }).click();
+	};
+	await scan();
+	const other = page.getByTestId('import-file').filter({ hasText: basename(first) });
+	const asked = page.getByTestId('import-file').filter({ hasText: basename(second) });
+	await expect(asked.locator('.match')).toContainText('Gristmill Hollow (2018) · S02E01');
+	await expect(asked.getByRole('checkbox')).toBeChecked();
+	await expect(other.locator('.match')).toContainText('Gristmill Hollow (2018) · pick the episode');
+	await expect(other.getByRole('checkbox')).toBeDisabled();
+
+	// Change goes straight to this show's episodes: there is no title to look up.
+	await other.getByRole('button', { name: 'Change', exact: true }).click();
+	await expect(other.getByLabel('Season', { exact: true })).toHaveValue('2');
+	await expect(other.getByPlaceholder('Movie, show or artist in the Library')).toHaveCount(0);
+	await other.getByLabel('Season', { exact: true }).selectOption({ label: 'Season 1' });
+	await other.getByLabel('Episode', { exact: true }).selectOption({ label: 'S01E02 · Grain' });
+	await other.getByRole('button', { name: 'Use this', exact: true }).click();
+	await expect(other.locator('.match')).toContainText('S01E02');
+	const results = await importTicked(page, 'Import 2 files');
+	expect(results.map((r) => [r.outcome, r.title_id])).toEqual([['placed', show], ['placed', show]]);
+
+	// The episode row leads to the same page for that one episode.
+	await page.goto(`/library/${show}?tab=library`);
+	const season = page.getByTestId('season').filter({ hasText: 'Season 1' });
+	await season.getByRole('button', { name: /^Season 1/ }).first().click();
+	await season.getByRole('button', { name: 'Import files by hand for episode 1' }).click();
+	await expect(page.getByTestId('import-only')).toContainText('Gristmill Hollow (2018) · S01E01');
+	await scan();
+	await expect(page.getByTestId('import-file').filter({ hasText: basename(second) }).locator('.match')).toContainText('pick the episode');
+});

@@ -148,12 +148,8 @@ func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
 	return r
 }
 
-// ScanByHand lists the importable files under root.
-func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, error) {
-	return im.scanByHand(ctx, root, nil)
-}
-
-func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool) (ByHandScan, error) {
+// scanByHand matches every file to the whole Library, or with only to one title.
+func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool, only *titleGuesser) (ByHandScan, error) {
 	out := ByHandScan{Path: root, Files: []ByHandFile{}}
 	db := im.Store.Read()
 	out.DeleteAtOnce = DeletesAtOnce(ctx, db)
@@ -237,6 +233,13 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 			f.Name = filepath.ToSlash(rel)
 		}
 		f.InLibrary = libraryFile(ctx, db, folders, p)
+		if only != nil {
+			if kind == "video" {
+				only.guess(&f)
+				out.Files = append(out.Files, f)
+			}
+			return nil
+		}
 		if kind == "audio" {
 			if err := music.guessMusicByHand(ctx, &f); err != nil {
 				return err
@@ -254,17 +257,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 }
 
 func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, f *ByHandFile) error {
-	p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
-	if p.Title.Value == "" {
-		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
-	}
-	f.Quality = mediafiles.StepFor(p)
-	if isSample(f.Path, p) {
-		f.Note = "a sample, not the full video"
-	}
-	if f.InLibrary {
-		f.Note = "already a file in the Library"
-	}
+	p := readByHand(f)
 	m, named := matchByHand(f, p, refs)
 	f.Guess.Detail = m.Detail
 	if m.Title == nil {

@@ -208,6 +208,13 @@ A Library folder must exist, be a folder, be a full path, be writable, and not s
 - the folders your Downloaders save into, as HolyArrs sees them: `HOLYARRS_SAVE_PATH` and the HolyArrs side of each Downloader path pair,
 - the **Extra import folders** on **Settings > Libraries > Folders**.
 
+To import for one title, start from its page. **Import files by hand** is in the **⋯** menu of a movie or show, next to **Choose a release**, and on each season and episode. It needs the permission to change settings. From there:
+
+- A movie takes every video in the folder, whatever the files are called.
+- For a show, only the season and episode are read from the file names. From a season or an episode, only files of that season or episode are matched.
+- A file with no match stays in the list. Press **Change** and pick its episode.
+- Samples, trailers and other extras start unticked. When several files go to the same place, only the surest one is ticked, then the biggest.
+
 A video without a file extension can be imported when its Matroska, WebM or MP4 header identifies a video track. For an episode with a scrambled file name, automatic import can use the release or folder name when there is a single video and the name identifies one episode.
 
 Files are placed like automatic imports: a link when the file and the Library folder are on the same drive (no extra space used), otherwise a real copy. The original stays where it was.

@@ -1,7 +1,7 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import type { HeldBetter } from '#lib/mediafiles/index.ts';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { keepWords, leftInDownloader, qualityBadges, titleImportItems } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { tick } from 'svelte';
 import { pickTab, readTab, visibleTabs, type TitleTab, type TitleTabItem } from '#lib/ui/title-tabs.ts';
@@ -138,14 +138,15 @@ export function createOwnedTitle() {
 			}
 		}
 		// Every manager tool, grouped; all of them open on this page (sheets, or the Library tab).
-		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash' | 'pencil'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
+		type OwnTool = { label: string; icon: 'search' | 'list' | 'copy' | 'plus' | 'tools' | 'check' | 'refresh' | 'clock' | 'trash' | 'pencil' | 'folderMove'; href?: string; run?: () => void; busy?: boolean; danger?: boolean; sub?: string };
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
 			return [
 				{ group: t('discover.titleOwned.groupFind'), items: [
 					{ label: t('discover.titleOwned.searchNow'), icon: 'search', run: () => ownRun('search'), busy: busyAction === 'search' },
-					{ label: t('discover.titleOwned.chooseRelease'), icon: 'list', run: () => openPick(null) }
+					{ label: t('discover.titleOwned.chooseRelease'), icon: 'list', run: () => openPick(null) },
+					...titleImportItems(o.id)
 				] },
 				{ group: t('discover.titleOwned.groupFiles'), items: [
 					{ label: t('discover.titleOwned.renameFiles'), icon: 'copy', run: () => (renameOpen = true) },

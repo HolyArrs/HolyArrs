@@ -32,7 +32,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { artistSheets, askShowSheet, quickAskSheet } from '#lib/requests/index.ts';
-	import { allChosen, slotNotes, facts, keyReasons, pager, verdict, verdictTone, RenamePreview, CopyControls, deleteSummary, artName, crumbFor, qualityBadges } from '#lib/mediafiles/index.ts';
+	import { allChosen, slotNotes, facts, keyReasons, pager, verdict, verdictTone, RenamePreview, CopyControls, deleteSummary, artName, crumbFor, qualityBadges, titleImportItems } from '#lib/mediafiles/index.ts';
 	import { ReportSheet } from '#lib/requests/index.ts';
 	import { percent, timeLeft, groupLabel, kindTone, FilePoints } from '#lib/downloads/index.ts';
 	import { SubtitlePanel } from '#lib/subtitles/index.ts';
@@ -259,6 +259,7 @@
 	const heroItems = $derived<MenuItem[]>([
 		{ label: tr('mediafiles.select.searchNow'), icon: 'search', onselect: () => searchFlow.searchNow(), disabled: searching },
 		{ label: tr('mediafiles.releaseSheet.choose'), icon: 'grid', onselect: searchFlow.chooseRelease, disabled: searching },
+		...titleImportItems(id),
 		{ label: tr('mediafiles.select.keep'), checked: !!title?.keep_up_to_date, disabled: saving, onselect: () => title && setKeep(!title.keep_up_to_date) },
 		{ kind: 'separator' },
 		{ label: tr('shows.page.edit'), icon: 'tools', onselect: editFlow.openEdit },

@@ -26,7 +26,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
-	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
+	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, titleImportItems, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
 	import ShowVersions from './ShowVersions.svelte';
@@ -147,6 +147,7 @@
 	void pluginPages().then((p) => (actionPages = p));
 	const heroItems = $derived<MenuItem[]>([
 		{ label: t('shows.search.now'), icon: 'search', onselect: searchShow, disabled: searching === 'show' },
+		...titleImportItems(title.id),
 		{ label: t('shows.sheet.keep'), checked: title.keep_up_to_date, disabled: busy === 'show', onselect: () => setKeep(!title.keep_up_to_date) },
 		{ kind: 'separator' },
 		{ label: t('shows.page.edit'), icon: 'tools', onselect: openEdit },
@@ -357,6 +358,7 @@
 		const items: MenuItem[] = [];
 		if (word) items.push({ label: word, icon: 'search', onselect: () => searchEpisode(ep), disabled: searching === `e${ep.id}` });
 		if (mainSlot(ep)) items.push({ label: t('shows.page.chooseRelease'), icon: 'list', onselect: () => searchEpisode(ep, true), disabled: searching === `e${ep.id}l` });
+		if (mainSlot(ep)) items.push(...titleImportItems(title.id, ep.season, ep.episode));
 		if (ep.slots.some((x) => x.file_id)) items.push({ label: t('shows.sheet.subtitles'), icon: 'subtitle', onselect: () => openSubtitles(ep) });
 		items.push({ label: t('shows.tools.history'), icon: 'clock', href: to(`/downloads/history?title=${title.id}&episode=${ep.id}`) });
 		items.push({ label: t('shows.page.keepNamed', { name: code }), checked: ep.keep_up_to_date, disabled: busy === `e${ep.id}`, onselect: () => setEpisode(ep, !ep.keep_up_to_date) });
@@ -510,6 +512,7 @@
 	const seasonMenu = (n: number, keep: boolean): MenuItem[] => [
 		{ label: t('shows.page.searchSeason'), icon: 'search', onselect: () => searchSeason(n), disabled: searching === `s${n}` },
 		{ label: t('shows.page.chooseRelease'), icon: 'list', onselect: () => searchSeason(n, true), disabled: searching === `s${n}l` },
+		...titleImportItems(title.id, n),
 		{ label: t('shows.page.keepNamed', { name: seasonName(n) }), checked: keep, disabled: busy === `s${n}`, onselect: () => setSeason(n, !keep) },
 		{ kind: 'separator' },
 		{ label: t('shows.tools.delete', { season: seasonName(n) }), icon: 'trash', destructive: true, onselect: () => deleter?.open({ season: n, label: seasonName(n) }) }

@@ -22327,15 +22327,25 @@
     },
     "/api/v1/manual-import/scan": {
       "post": {
-        "description": "Lists the videos and tracks in a folder (or one file), up to 2000, each with a best guess of the movie or episode it is, the Slot of the main Version it would fill and whether that Slot already has a file. It only reads, and only inside a Library folder, a Downloader's folder or an extra import folder (GET /api/v1/settings/import-folders).",
+        "description": "Lists the videos and tracks in a folder (or one file), up to 2000, each with a best guess of the movie or episode it is, the Slot of the main Version it would fill and whether that Slot already has a file. With title_id only the videos are listed and each is matched to that movie or show alone: a movie takes them whatever their names, and for a show only the season and episode are read from the name. season, or season and episode, limit a show further; a file outside them is listed with no episode. It only reads, and only inside a Library folder, a Downloader's folder or an extra import folder (GET /api/v1/settings/import-folders).",
         "operationId": "scanByHand",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "properties": {
+                  "episode": {
+                    "type": "integer"
+                  },
                   "path": {
                     "type": "string"
+                  },
+                  "season": {
+                    "type": "integer"
+                  },
+                  "title_id": {
+                    "format": "int64",
+                    "type": "integer"
                   }
                 },
                 "type": "object"
@@ -22397,7 +22407,7 @@
             "description": "The files found."
           },
           "400": {
-            "description": "The path is not a full path the server can read, or holds .. parts, or lies outside the places import by hand may read (the answer names them)."
+            "description": "The path is not a full path the server can read, or holds .. parts, or lies outside the places import by hand may read (the answer names them), or title_id, season or episode names something the Library does not have."
           }
         },
         "summary": "Scan a folder for files to import by hand",

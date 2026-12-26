@@ -6,7 +6,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
-	import { FolderPicker, LibraryToolPage, adoptParts, blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
+	import { FolderPicker, LibraryToolPage, adoptParts, blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, oneTickPerPlace, importScope, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -31,6 +31,12 @@
 	let error = $state('');
 	let picking = $state(false);
 	let mode = $state<ImportMode>('copy');
+	// Opened from a movie or show: every scan is matched only to it, or to the season or episode asked for.
+	const only = $derived(importScope(page.url.searchParams));
+	let onlyTitle = $state<TitleView | null>(null);
+	const onlyName = $derived(
+		onlyTitle ? [`${onlyTitle.name}${onlyTitle.year ? ` (${onlyTitle.year})` : ''}`, only?.episode !== undefined ? episodeCode(only.season, only.episode) : only?.season === undefined ? '' : only.season === 0 ? tr('shows.season.specials') : tr('shows.season.named', { n: only.season })].filter(Boolean).join(' · ') : ''
+	);
 
 	// The match editor: one file at a time.
 	let editFor = $state<string | null>(null);
@@ -67,6 +73,7 @@
 			path = asked;
 			void doScan();
 		}
+		if (only && session.can('settings')) void api.get<TitleView>(`/titles/${only.title_id}`).then((t) => (onlyTitle = t), (err) => (error = message(err)));
 	});
 
 	async function doScan(e?: SubmitEvent) {
@@ -77,14 +84,14 @@
 		results = {};
 		editFor = null;
 		try {
-			const s = await api.post<ByHandScan>('/manual-import/scan', { path: path.trim() });
+			const s = await api.post<ByHandScan>('/manual-import/scan', { path: path.trim(), ...only });
 			const p: Record<string, Pick | null> = {};
 			const t: Record<string, boolean> = {};
 			for (const f of s.files) {
 				p[f.path] = startPick(f);
 				t[f.path] = startTicked(f, p[f.path]);
 			}
-			held = oneTickPerTrack(s.files, p, t);
+			held = only ? oneTickPerPlace(s.files, p, t) : oneTickPerTrack(s.files, p, t);
 			picks = p;
 			ticked = t;
 			scan = s;
@@ -137,8 +144,8 @@
 			if (albumId) await pickAlbum(albumId, from?.slot_id);
 			chosen = t;
 			versionId = from?.version_id ?? t.versions.find((v) => v.main)?.id ?? t.versions[0]?.id ?? 0;
-			season = from?.season ?? seasons[0];
-			episode = from?.episode;
+			season = from?.season ?? only?.season ?? seasons[0];
+			episode = from?.episode ?? (from?.season === undefined ? only?.episode : undefined);
 		} catch (err) {
 			lookError = message(err);
 		}
@@ -176,7 +183,7 @@
 			toasts.push(tr('library.album.pressingChanged'), 'ok', { body: pressings.find((p) => p.id === id)?.name ?? '' });
 			await pickAlbum(album);
 			if (where) {
-				const s = await api.post<ByHandScan>('/manual-import/scan', { path: where });
+				const s = await api.post<ByHandScan>('/manual-import/scan', { path: where, ...only });
 				if (scan?.path !== where) return;
 				const r = rematchAlbum(s.files, picks, ticked, album);
 				picks = r.picks;
@@ -306,6 +313,7 @@
 			<Button type="submit" variant="primary" icon="search" busy={scanning} disabled={importing || switching || !path.trim()}>{tr('library.byHand.scan')}</Button>
 		</form>
 		<p class="xs muted where" id="mi-where">{tr('library.byHand.where')} <a href={to('/settings/library-folders#import-folders')}>{tr('library.byHand.whereLink')}</a> {tr('library.byHand.whereEnd')}</p>
+		{#if only && onlyName}<p class="small only" data-testid="import-only">{tr('library.byHand.onlyFor')} <a href={to(`/library/${only.title_id}`)}>{onlyName}</a></p>{/if}
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</section>
 
@@ -313,7 +321,7 @@
 		<section class="tp-sheet tp-pad" aria-labelledby="h-files" data-testid="import-files">
 			<h2 id="h-files" class="h2">{tr('library.byHand.step2')}</h2>
 			{#if !files.length}
-				<EmptyState compact icon="folder" title={tr('library.byHand.noFiles')} text={tr('library.byHand.noFilesHint')} />
+				<EmptyState compact icon="folder" title={tr(only ? 'library.byHand.noVideos' : 'library.byHand.noFiles')} text={tr('library.byHand.noFilesHint')} />
 			{:else}
 				<p class="small muted">
 					<Isolated text={tr(files.length === 1 ? 'library.byHand.filesInOne' : 'library.byHand.filesInMany', { n: files.length.toLocaleString(appLocale()), path: ltr(scan.path) })} />
@@ -345,7 +353,7 @@
 									<span class="small">{tr('mediafiles.byHand.replace')}</span>
 								</label>
 							{/if}
-							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr('mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
+							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr(only ? 'library.byHand.placeTaken' : 'mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
 							{#if done}
 								<p class="xs" class:ok-text={done.outcome === 'placed'} class:bad-text={done.outcome !== 'placed'} role="status">
 									{resultLine(done)}{#if done.title_id && done.outcome === 'placed'}{' · '}<a href={to(`/library/${done.title_id}`)}>{tr('mediafiles.poster.open')}</a>{/if}
@@ -353,12 +361,16 @@
 							{/if}
 							{#if editFor === f.path}
 								<div class="editor">
+									{#if only}
+										<div class="row end tight"><Button variant="plain" size="sm" onclick={() => (editFor = null)}>{tr('shows.page.close')}</Button></div>
+									{:else}
 									<form class="look" onsubmit={lookup}>
 										<label class="sr-only" for="look-{f.path}"><Isolated text={tr('library.byHand.lookFor', { name: ltr(f.name) })} /></label>
 										<input id="look-{f.path}" class="input" bind:value={term} placeholder={tr('library.byHand.placeholderAll')} autocomplete="off" />
 										<Button type="submit" busy={looking}>{tr('library.byHand.lookUp')}</Button>
 										<Button variant="plain" onclick={() => (editFor = null)}>{tr('shows.page.close')}</Button>
 									</form>
+									{/if}
 									{#if lookError}<p class="form-error" role="alert">{lookError}</p>{/if}
 									{#if found.length}
 										<ul class="found">
@@ -455,6 +467,7 @@
 	.notice { display: flex; gap: 10px; align-items: flex-start; margin: var(--s-2) 0 0; padding: 12px 14px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: var(--t-callout); }
 	.pick { align-items: flex-end; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-3); border-radius: var(--r-btn); background: var(--surface-2); }
 	.grow { flex: 1 1 260px; margin-bottom: 0; min-width: 0; }
+	.only { margin: var(--s-2) 0 0; overflow-wrap: anywhere; }
 	.where { margin: var(--s-2) 0 0; overflow-wrap: anywhere; }
 	/* On touch phones the link in the sentence gets a 44px tall box (inline padding moves nothing). */
 	@media (max-width: 767px) and (pointer: coarse) { .where a { padding-block: 14px; } }

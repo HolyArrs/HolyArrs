@@ -155,12 +155,17 @@ export function startTicked(f: ByHandFile, p: Pick | null): boolean {
 // When several ticked files go to the same track, keeps only the surest one ticked
 // (then the bigger file) and returns the paths it unticked.
 export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>): Record<string, boolean> {
+	return oneTickPer(files, picks, ticked, (p) => (p.title_kind === 'artist' && p.slot_id ? `${p.title_id}:${p.slot_id}` : ''));
+}
+
+// The same for any place a file can go: place names it, or is empty for a file that is left as it is.
+export function oneTickPer(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, place: (p: Pick) => string): Record<string, boolean> {
 	const best = new Map<string, ByHandFile>();
 	const held: Record<string, boolean> = {};
 	for (const f of files) {
 		const p = picks[f.path];
-		if (!ticked[f.path] || p?.title_kind !== 'artist' || !p.slot_id) continue;
-		const key = `${p.title_id}:${p.slot_id}`;
+		const key = ticked[f.path] && p ? place(p) : '';
+		if (!key) continue;
 		const was = best.get(key);
 		if (!was) {
 			best.set(key, f);
