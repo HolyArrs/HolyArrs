@@ -57,18 +57,26 @@ func otherCopy(want string) AlsoCopy {
 }
 
 // fourKInstead is the 4K line when p gets both copies and the Library has
-// title tid without its 4K one, so their plain request fetches that instead
-// of being told the title is there. p comes back allowed to have it.
-func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, kind string, q QualityLine) (Person, QualityLine, bool) {
-	if q.ID == QualityFourK || !s.getsBoth(ctx, p.UserID, kind) {
+// title tid (the one a names) without its 4K one, so their plain request
+// fetches that instead of being told the title is there. p comes back
+// allowed to have it.
+func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, a domain.Ask, q QualityLine) (Person, QualityLine, bool) {
+	if q.ID == QualityFourK || !s.getsBoth(ctx, p.UserID, a.Kind) {
 		return p, q, false
 	}
 	if has, err := HasFourK(ctx, s.Store.Read(), tid); err != nil || has {
 		return p, q, false
 	}
-	l, err := builtInLine(ctx, s.Store.Read(), kind, true)
-	if err != nil {
-		log.Printf("asks: both copies of title %d: %v", tid, err)
+	l, err := builtInLine(ctx, s.Store.Read(), a.Kind, true)
+	if err == nil {
+		// Anime whose anime 4K rule is Never gets no 4K copy: the 4K
+		// request would turn back into this plain one and ask again.
+		l, err = s.animeLine(ctx, a, l)
+	}
+	if err != nil || l.ID != QualityFourK {
+		if err != nil {
+			log.Printf("asks: both copies of title %d: %v", tid, err)
+		}
 		return p, q, false
 	}
 	// Approved straight away whenever their plain request would be.
