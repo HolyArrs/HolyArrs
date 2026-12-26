@@ -29,6 +29,7 @@ type Info struct {
 	Gaps          int             `json:"gaps"` // as a season's, specials only when kept
 	NotOutYet     int             `json:"not_out_yet"`
 	InLibrary     int             `json:"in_library"`
+	FileMissing   int             `json:"file_missing,omitempty"` // episodes whose file is recorded as missing
 	BetterWanted  int             `json:"better_wanted"`
 	Downloading   int             `json:"downloading"`
 	Failed        int             `json:"failed"`
@@ -125,10 +126,11 @@ type SeasonSummary struct {
 	KeepUpToDate bool          `json:"keep_up_to_date"`
 	Episodes     int           `json:"episodes"`
 	Aired        int           `json:"aired"`
-	InLibrary    int           `json:"in_library"`    // episodes with a file in the main Version
-	Missing      int           `json:"missing"`       // aired, kept up to date, no file yet
-	Gaps         int           `json:"-"`             // aired, no file, kept up to date or not
-	BetterWanted int           `json:"better_wanted"` // in the Library, a better copy is sought
+	InLibrary    int           `json:"in_library"`             // episodes with a file in the main Version
+	FileMissing  int           `json:"file_missing,omitempty"` // episodes whose file is recorded as missing
+	Missing      int           `json:"missing"`                // aired, kept up to date, no file yet
+	Gaps         int           `json:"-"`                      // aired, no file, kept up to date or not
+	BetterWanted int           `json:"better_wanted"`          // in the Library, a better copy is sought
 	NotOutYet    int           `json:"not_out_yet"`
 	Kept         int           `json:"kept"`          // episodes whose own Keep up to date switch is on
 	Off          int           `json:"off,omitempty"` // no file, and its own switch is off
@@ -144,6 +146,7 @@ type SeasonSummary struct {
 // VersionCounts are one Version's counts for a season, as the main Version's are above.
 type VersionCounts struct {
 	InLibrary    int `json:"in_library"`
+	FileMissing  int `json:"file_missing"`
 	Missing      int `json:"missing"`
 	BetterWanted int `json:"better_wanted"`
 	Downloading  int `json:"downloading"`
@@ -175,7 +178,8 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 	if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" {
 		season = "CASE WHEN json_extract(i.numbers, '$.alt_season') > 0 THEN json_extract(i.numbers, '$.alt_season') WHEN p.number = 0 THEN 0 END"
 	}
-	rows, err := db.QueryContext(ctx, `SELECT `+season+`, v.id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), s.file_id IS NOT NULL
+	rows, err := db.QueryContext(ctx, `SELECT `+season+`, v.id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0),
+		COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0)
 		FROM items i JOIN parts p ON p.id = i.part_id AND p.kind = 'season'
 		JOIN versions v ON v.title_id = i.title_id
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = v.id
@@ -194,8 +198,8 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 		var ver int64
 		var air sql.NullString
 		var day, state string
-		var keep, hasFile bool
-		if err := rows.Scan(&n, &ver, &air, &day, &keep, &state, &hasFile); err != nil {
+		var keep, hasFile, gone bool
+		if err := rows.Scan(&n, &ver, &air, &day, &keep, &state, &hasFile, &gone); err != nil {
 			return err
 		}
 		idx, ok := index[int(n.Int64)]
@@ -207,13 +211,14 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 			tallies[k] = &SeasonSummary{}
 		}
 		tallies[k].tally(air, day, keep, state, hasFile, now)
+		tallies[k].countGone(gone)
 	}
 	for k, t := range tallies {
 		ss := &out[k[0]]
 		if ss.ByVersion == nil {
 			ss.ByVersion = map[int64]VersionCounts{}
 		}
-		ss.ByVersion[k[1]] = VersionCounts{InLibrary: t.InLibrary, Missing: t.Missing, BetterWanted: t.BetterWanted, Downloading: t.Downloading, Failed: t.Failed}
+		ss.ByVersion[k[1]] = VersionCounts{InLibrary: t.InLibrary, FileMissing: t.FileMissing, Missing: t.Missing, BetterWanted: t.BetterWanted, Downloading: t.Downloading, Failed: t.Failed}
 	}
 	return rows.Err()
 }
@@ -242,7 +247,8 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 	}
 	// One query for every season of the show instead of one per season. The
 	// main Version is looked up once (by the show's id), not once per episode.
-	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), s.file_id IS NOT NULL, COALESCE(s.last_reason, '') FROM items i
+	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0), COALESCE(s.last_reason, ''),
+		COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season')`, titleID, titleID)
 	if err != nil {
@@ -255,8 +261,8 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 		var day string
 		var keep bool
 		var state, reason string
-		var hasFile bool
-		if err := rows.Scan(&part, &air, &day, &keep, &state, &hasFile, &reason); err != nil {
+		var hasFile, gone bool
+		if err := rows.Scan(&part, &air, &day, &keep, &state, &hasFile, &reason, &gone); err != nil {
 			return nil, false, err
 		}
 		idx, ok := index[part]
@@ -264,12 +270,21 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 			continue
 		}
 		out[idx].tally(air, day, keep, state, hasFile, now)
+		out[idx].countGone(gone)
 		out[idx].Issues = addStatusIssue(out[idx].Issues, state, reason)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, false, err
 	}
 	return out, false, nil
+}
+
+// countGone counts an episode whose file is recorded as missing. The other
+// counts stay as they are: only the pages read this one.
+func (ss *SeasonSummary) countGone(gone bool) {
+	if gone {
+		ss.FileMissing++
+	}
 }
 
 // tally counts one episode of a season: its air date, its Keep up to date

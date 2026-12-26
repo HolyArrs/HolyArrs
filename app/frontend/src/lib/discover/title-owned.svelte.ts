@@ -1,7 +1,7 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import type { HeldBetter } from '#lib/mediafiles/index.ts';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { fileGone, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { tick } from 'svelte';
 import { pickTab, readTab, visibleTabs, type TitleTab, type TitleTabItem } from '#lib/ui/title-tabs.ts';
@@ -104,7 +104,8 @@ export function createOwnedTitle() {
 				return showOwnedWords(sh);
 			}
 			if (ownDownload) return { kind: 'downloading', label: ownDownload.download ? t('discover.titleOwned.downloadingPercent', { percent: Math.floor(Math.min(Math.max(ownDownload.download.progress, 0), 1) * 100) }) : t('discover.titleOwned.downloading') };
-			if (ownFiles.length) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+			if (ownFiles.some((x) => !fileGone(x))) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+			if (ownFiles.length) return { kind: 'missing', label: t('mediafiles.state.missingFile') };
 			// Finished in hands-off mode: the file stays in the Downloader.
 			if ((o.slots ?? []).some(leftInDownloader)) return { kind: 'have', label: t('discover.titleOwned.downloaded') };
 			// A copy that is stuck or waits on a person says so, with the server's reason: never "Not downloaded yet".

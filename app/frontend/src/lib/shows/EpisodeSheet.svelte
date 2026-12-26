@@ -5,7 +5,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
-	import { fileDetails, qualityBadges, saveHref } from '#lib/mediafiles/index.ts';
+	import { fileDetails, fileGone, qualityBadges, saveHref } from '#lib/mediafiles/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips } from '#lib/subtitles/index.ts';
 	import type { TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, FilePoints } from '#lib/downloads/index.ts';
@@ -30,7 +30,7 @@
 		keep_up_to_date?: boolean;
 		outside_order?: boolean;
 		dropped?: boolean;
-		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; good_enough?: boolean; points?: number; good_enough_points?: number }[];
+		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; file_missing?: boolean; good_enough?: boolean; points?: number; good_enough_points?: number }[];
 	};
 
 	let {
@@ -80,9 +80,12 @@
 	// Shown only to someone who may save files; the server checks again.
 	const save = $derived(saveHref(titleId, file?.ID as number | undefined));
 	// Collapses the many slot states into the four the sheet styles.
+	const gone = $derived(fileGone(slot));
+	const held = $derived(['have', 'imported', 'in_library', 'kept'].includes(slot?.state ?? ''));
 	const tone = $derived.by(() => {
+		if (gone) return 'missing';
 		const st = slot?.state ?? '';
-		return ['have', 'imported', 'in_library', 'kept'].includes(st) ? 'have' : ['downloading', 'importing', 'searching'].includes(st) ? 'downloading' : st === 'failed' ? 'failed' : 'missing';
+		return held ? 'have' : ['downloading', 'importing', 'searching'].includes(st) ? 'downloading' : st === 'failed' ? 'failed' : 'missing';
 	});
 	const fileFacts = $derived.by(() => {
 		if (!file) return null;
@@ -199,8 +202,8 @@
 
 			{#if tone !== 'have'}
 				<section class="es-status {tone}">
-					<span class="es-st-wrap"><span class="es-st"><span class="es-dot" aria-hidden="true"></span>{serverWords(slot?.state_label) ?? t('shows.sheet.missing')}</span>{#if manage && chosenWhy(slot)}<small class="es-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(slot))}</small>{/if}</span>
-					{#if manage && slot && tone !== 'downloading'}<button type="button" class="es-btn primary" disabled={busy === 'look'} onclick={look}><Icon name="search" size={15} />{t('shows.sheet.lookForIt')}</button>{/if}
+					<span class="es-st-wrap"><span class="es-st"><span class="es-dot" aria-hidden="true"></span>{gone ? t('mediafiles.state.missingFile') : (serverWords(slot?.state_label) ?? t('shows.sheet.missing'))}</span>{#if manage && chosenWhy(slot)}<small class="es-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(slot))}</small>{/if}</span>
+					{#if manage && slot && !(gone && held) && tone !== 'downloading'}<button type="button" class="es-btn primary" disabled={busy === 'look'} onclick={look}><Icon name="search" size={15} />{t('shows.sheet.lookForIt')}</button>{/if}
 				</section>
 			{/if}
 

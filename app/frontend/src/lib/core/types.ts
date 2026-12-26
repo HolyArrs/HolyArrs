@@ -146,6 +146,7 @@ export interface SeasonSummary {
 	episodes: number;
 	aired: number;
 	in_library: number;
+	file_missing?: number; // episodes whose file is recorded as missing
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
@@ -186,6 +187,7 @@ export interface ShowInfo {
 	gaps?: number;
 	not_out_yet: number;
 	in_library: number;
+	file_missing?: number; // episodes whose file is recorded as missing
 	better_wanted: number;
 	downloading?: number;
 	failed?: number;
@@ -202,6 +204,7 @@ export interface EpisodeSlot {
 	state_label: string;
 	reason?: string;
 	file_id?: number;
+	file_missing?: boolean; // the disk check recorded that file as missing
 	good_enough?: boolean;
 	keep_up_to_date?: boolean; // This Version's own choice; absent when it follows the episode and the Version.
 	points?: number; // set when the list is asked for with points=1

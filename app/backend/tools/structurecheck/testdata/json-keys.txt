@@ -814,6 +814,7 @@ file
 file_id
 file_ids
 file_lock_reason
+file_missing
 file_name
 file_path
 file_pattern
