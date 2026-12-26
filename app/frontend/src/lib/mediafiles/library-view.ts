@@ -529,7 +529,8 @@ export function heightAction(heights: Map<string, number>) {
 		for (const e of list) {
 			const node = e.target as HTMLElement;
 			const k = keys.get(node);
-			const h = node.offsetHeight;
+			const raw = e.borderBoxSize?.[0]?.blockSize || e.contentRect?.height || node.offsetHeight;
+			const h = Math.round(raw);
 			if (k !== undefined && h && heights.get(k) !== h) heights.set(k, h);
 		}
 	};

@@ -54,6 +54,13 @@
 		return { href: groupPath(id), name: groupOf(id)?.label ?? t('settings.layout.settings') };
 	});
 	const tiles = $derived(wall(homeArt.posters));
+	let wallHidden = $state(false);
+	$effect(() => {
+		wallHidden = document.hidden;
+		const onVis = () => (wallHidden = document.hidden);
+		document.addEventListener('visibilitychange', onVis);
+		return () => document.removeEventListener('visibilitychange', onVis);
+	});
 	let workspace = $state<HTMLElement>();
 	let capsRow = $state<HTMLElement>();
 	const status = $derived(settingsNow.answer && currentSection ? pageState(settingsNow.answer, currentSection.href) : null);
@@ -180,7 +187,7 @@
 
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
 {#if tiles.length && home && backdrop.value === 'posters' && !minimalLook()}
-	<div class="sx-wall" aria-hidden="true" data-poster-wall>
+	<div class="sx-wall" aria-hidden="true" data-poster-wall class:paused={wallHidden}>
 		<div class="tiles">{#each tiles as src, i (i)}<img {src} alt="" decoding="async" />{/each}</div>
 		<div class="veil"></div>
 	</div>
@@ -250,6 +257,7 @@
 	@media (max-width: 767px) { .sx-wall { left: 0; } .sx-wall .tiles { grid-template-columns: repeat(4, 1fr); } }
 	/* The wall drifts very slowly, so the home feels alive without pulling the eye. */
 	.sx-wall .tiles { animation: wall-drift 60s ease-in-out infinite alternate; }
+	.sx-wall.paused .tiles { animation-play-state: paused; }
 	@keyframes wall-drift { to { transform: rotate(-8deg) scale(1.15) translate(-40px, -60px); } }
 
 	.settings-shell { position: relative; isolation: isolate; }
@@ -313,6 +321,7 @@
 		.sx-wall, .cap, .back-home { transition: none; }
 		.sx-wall .tiles { animation: none; }
 	}
+	:global(html[data-motion='reduce']) .sx-wall .tiles { animation: none; }
 
 	/* Plain cards and buttons on the page. */
 	.look-fold {

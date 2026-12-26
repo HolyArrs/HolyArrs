@@ -96,13 +96,24 @@
 		per = Math.max(1, Math.round((scroller.clientWidth + gap) / (want + gap)));
 		few = scroller.children.length < per;
 	}
-	function measure() {
+	function measureScroll() {
 		if (!scroller) return;
-		fit();
 		atStart = Math.abs(scroller.scrollLeft) <= 2;
 		atEnd = !more && Math.abs(scroller.scrollLeft) + scroller.clientWidth >= scroller.scrollWidth - 2;
 		if (items) limit = nextLimit(limit, items.length, scroller);
 	}
+	function measure() {
+		if (!scroller) return;
+		fit();
+		measureScroll();
+	}
+	let scrollRaf = 0;
+	function onScroll() {
+		if (!scrollRaf) scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; measureScroll(); });
+	}
+	$effect(() => () => {
+		if (scrollRaf) cancelAnimationFrame(scrollRaf);
+	});
 	// Mounts the row after the first paint, once it is within 1.5 screens of the view or the browser is idle, one row per frame.
 	function soon(node: Element) {
 		if (mounted) return {};
@@ -144,7 +155,7 @@
 	{:else}
 	<div class="wrap" class:whole class:few={whole && centerFew && few} style={whole && per ? `--per: ${per}` : undefined}>
 		{#if whole}<span class="probe" bind:this={probe} aria-hidden="true"></span>{/if}
-		<div class="row" use:dragScroll use:rove bind:this={scroller} onscroll={measure} role="group" aria-labelledby="{id}-t">
+		<div class="row" use:dragScroll use:rove bind:this={scroller} onscroll={onScroll} role="group" aria-labelledby="{id}-t">
 			{#if items && card}{#each shown as it, i (keyOf(it, i))}{@render card(it, i)}{/each}{:else}{@render children?.()}{/if}
 		</div>
 		<span class="arrow left" class:hide={atStart}><IconButton icon="chevronLeft" label={t('ui.shelf.scrollBack', { title })} variant="tinted" size="lg" tabindex={-1} tooltip={false} onclick={() => page(-1)} /></span>

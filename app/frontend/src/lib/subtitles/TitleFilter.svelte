@@ -202,14 +202,19 @@
 		if (!open || !panel) return;
 		void found.shown.length;
 		place();
-		window.addEventListener('scroll', place, true);
-		window.addEventListener('resize', place);
+		let raf = 0;
+		const schedule = () => {
+			if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); });
+		};
+		window.addEventListener('scroll', schedule, { passive: true, capture: true });
+		window.addEventListener('resize', schedule);
 		// The box can move without a scroll or a resize, when the bar or the page around it reflows.
-		const moved = new ResizeObserver(place);
+		const moved = new ResizeObserver(schedule);
 		for (const el of [input, input?.closest('.tp-cap')?.parentElement, document.body]) if (el) moved.observe(el);
 		return () => {
-			window.removeEventListener('scroll', place, true);
-			window.removeEventListener('resize', place);
+			if (raf) cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', schedule, { capture: true });
+			window.removeEventListener('resize', schedule);
 			moved.disconnect();
 		};
 	});

@@ -99,12 +99,19 @@
 	let scroller = $state<HTMLElement>();
 	let more = $state(false);
 	const edge = () => { if (scroller) more = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 1; };
+	let edgeRaf = 0;
+	const onEdgeScroll = () => {
+		if (!edgeRaf) edgeRaf = requestAnimationFrame(() => { edgeRaf = 0; edge(); });
+	};
 	$effect(() => {
 		if (!scroller || !list) return;
 		const ro = new ResizeObserver(edge);
 		ro.observe(scroller);
 		ro.observe(list);
-		return () => ro.disconnect();
+		return () => {
+			if (edgeRaf) cancelAnimationFrame(edgeRaf);
+			ro.disconnect();
+		};
 	});
 	const key = (s: NavSection, i: NavItem) => `${s.id}:${i.href}:${i.label}`;
 </script>
@@ -118,7 +125,7 @@
 			<IconButton bind:node={toggle} icon="sidebar" label={collapsed ? t('frame.sidebar.show') : t('frame.sidebar.hide')} aria-expanded={!collapsed} aria-controls={id} tipSide={collapsed ? 'right' : 'below'} onclick={ontoggle} />
 		</span>
 	</div>
-	<nav aria-label={t('frame.tabs.main')} class="scroll" class:more bind:this={scroller} onscroll={edge}>
+	<nav aria-label={t('frame.tabs.main')} class="scroll" class:more bind:this={scroller} onscroll={onEdgeScroll}>
 		<div class="list" bind:this={list}>
 			<span class="pill" class:on={pill.on} class:still={pill.still} style="transform: translateY({pill.top}px); height: {pill.height}px" aria-hidden="true"></span>
 			{#each sections as s (s.id)}

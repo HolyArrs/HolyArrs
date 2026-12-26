@@ -29,6 +29,7 @@
 	let more = $state(false);
 	let ready = $state<boolean[]>([]);
 	let visible = $state(true);
+	let hidden = $state(false);
 	let still = $state(false);
 	let wide = $state(0);
 	let sharp = $state<Record<string, string>>({});
@@ -54,9 +55,8 @@
 
 	// Skip frames that have not loaded yet so the slideshow never shows a blank.
 	$effect(() => {
-		if (still || paused || !visible || shown.length < 2) return;
+		if (still || paused || !visible || hidden || shown.length < 2) return;
 		const t = setInterval(() => {
-			if (document.hidden) return;
 			for (let step = 1; step < shown.length; step++) {
 				const n = (active + step) % shown.length;
 				if (n === 0 || ready[n]) {
@@ -70,6 +70,9 @@
 
 	onMount(() => {
 		still = reducedMotion();
+		hidden = document.hidden;
+		const onVis = () => (hidden = document.hidden);
+		document.addEventListener('visibilitychange', onVis);
 		// Width only ever grows, so a resize never swaps back to a blurrier size.
 		const ro = new ResizeObserver(([e]) => {
 			const w = Math.round(e.contentRect.width);
@@ -80,6 +83,7 @@
 		if (box) io.observe(box);
 		const t = setTimeout(() => (more = true), Math.min(every, 4000));
 		return () => {
+			document.removeEventListener('visibilitychange', onVis);
 			io.disconnect();
 			ro.disconnect();
 			clearTimeout(t);
@@ -96,7 +100,7 @@
 	}
 </script>
 
-<div class="ui-kb" bind:this={box} class:still>
+<div class="ui-kb" bind:this={box} class:still data-paused={paused || !visible || hidden || undefined}>
 	{#each shown as p, i (p)}
 		<div class="frame" class:on={i === active} style:--kb-delay="{-(i * 7)}s" style:--kb-dir={i % 2 ? 'alternate-reverse' : 'alternate'}>
 			<img
@@ -119,18 +123,18 @@
 <style>
 	.ui-kb { position: absolute; inset: 0; overflow: hidden; contain: strict; }
 	/* Long fade so slides blend instead of cut. */
-	.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1600ms var(--ease-in-out); will-change: opacity; }
+	.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1600ms var(--ease-in-out); }
 	.frame.on { opacity: 1; }
 	.frame:first-child { animation: kb-in var(--dur-page, 420ms) var(--ease-out) backwards; }
 	img {
 		position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 		transform-origin: 60% 40%;
-		animation: kb 26s var(--ease-in-out) var(--kb-delay, 0s) infinite var(--kb-dir, alternate) both;
-		will-change: transform;
 		backface-visibility: hidden;
 		opacity: 0;
 		transition: opacity var(--dur-slow, 400ms) var(--ease-out);
 	}
+	.frame.on img { animation: kb 26s var(--ease-in-out) var(--kb-delay, 0s) infinite var(--kb-dir, alternate) both; }
+	.ui-kb[data-paused] img { animation-play-state: paused; }
 	img.in { opacity: 1; }
 	@keyframes kb {
 		from { transform: scale(1.02) translate3d(0, 0, 0); }

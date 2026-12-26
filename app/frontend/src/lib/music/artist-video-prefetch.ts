@@ -14,14 +14,15 @@ export function artistOfHref(href: string | null | undefined): string | null {
 export function installArtistVideoPrefetch(): () => void {
 	if (typeof window === 'undefined' || typeof MutationObserver === 'undefined') return () => {};
 	const stops = new Map<Element, () => void>();
+	const scanLink = (a: Element) => {
+		if (stops.has(a)) return;
+		const mbid = artistOfHref(a.getAttribute('href'));
+		if (mbid) stops.set(a, watchArtistVideo(a, mbid));
+	};
 	const scan = (root: ParentNode) => {
 		// The minimal look plays no videos, so it asks for none.
 		if (minimalLook()) return;
-		for (const a of root.querySelectorAll?.('a[href*="/music/artist/"]') ?? []) {
-			if (stops.has(a)) continue;
-			const mbid = artistOfHref(a.getAttribute('href'));
-			if (mbid) stops.set(a, watchArtistVideo(a, mbid));
-		}
+		for (const a of root.querySelectorAll?.('a[href*="/music/artist/"]') ?? []) scanLink(a);
 	};
 	const sweep = () => {
 		for (const [a, stop] of stops) {
@@ -31,15 +32,40 @@ export function installArtistVideoPrefetch(): () => void {
 			}
 		}
 	};
-	let queued = false;
-	const mo = new MutationObserver(() => {
-		if (queued) return;
-		queued = true;
-		requestAnimationFrame(() => {
-			queued = false;
+	const pending = new Set<Element>();
+	let needSweep = false;
+	let raf = 0;
+	const flush = () => {
+		raf = 0;
+		if (needSweep) {
+			needSweep = false;
 			sweep();
-			scan(document);
-		});
+		}
+		if (!minimalLook()) {
+			for (const el of pending) {
+				if (!el.isConnected) continue;
+				if (el.tagName === 'A' && el.getAttribute('href')?.includes('/music/artist/')) scanLink(el);
+				if (el.childElementCount > 0) scan(el);
+			}
+		}
+		pending.clear();
+	};
+	const mo = new MutationObserver((records) => {
+		if (minimalLook()) return;
+		for (const r of records) {
+			for (const n of r.addedNodes) {
+				if (n.nodeType !== 1) continue;
+				const el = n as Element;
+				if (el.tagName === 'A' || el.childElementCount > 0) pending.add(el);
+			}
+			for (const n of r.removedNodes) {
+				if (n.nodeType === 1) {
+					needSweep = true;
+					break;
+				}
+			}
+		}
+		if ((pending.size || needSweep) && !raf) raf = requestAnimationFrame(flush);
 	});
 	mo.observe(document.body, { childList: true, subtree: true });
 	scan(document);
@@ -50,6 +76,8 @@ export function installArtistVideoPrefetch(): () => void {
 	};
 	window.addEventListener('pointerover', over, { capture: true, passive: true });
 	return () => {
+		if (raf) cancelAnimationFrame(raf);
+		pending.clear();
 		mo.disconnect();
 		window.removeEventListener('pointerover', over, { capture: true });
 		for (const stop of stops.values()) stop();

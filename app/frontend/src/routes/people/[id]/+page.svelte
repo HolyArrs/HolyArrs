@@ -247,20 +247,29 @@
 		c.add('pbar');
 		return () => c.remove('pbar');
 	});
+	let barEl: Element | null = null;
+	const cardRects = new WeakMap<HTMLElement, DOMRect>();
 	function measure() {
 		if (heroBox) {
 			const r = heroBox.getBoundingClientRect();
 			gone = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
 		}
-		const bar = document.querySelector('.ui-topbar');
-		const barBottom = bar && !document.documentElement.classList.contains('bar-hidden') ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+		if (!barEl || !barEl.isConnected) barEl = document.querySelector('.ui-topbar');
+		const barBottom = barEl && !document.documentElement.classList.contains('bar-hidden') ? Math.max(0, barEl.getBoundingClientRect().bottom) : 0;
 		slimOn = !!nameEl && nameEl.getBoundingClientRect().bottom < barBottom + 4;
 	}
 	$effect(() => {
 		if (!view) return;
 		measure();
-		addEventListener('scroll', measure, { passive: true, capture: true });
-		return () => removeEventListener('scroll', measure, { capture: true });
+		let raf = 0;
+		const onScroll = () => {
+			if (!raf) raf = requestAnimationFrame(() => { raf = 0; measure(); });
+		};
+		addEventListener('scroll', onScroll, { passive: true, capture: true });
+		return () => {
+			if (raf) cancelAnimationFrame(raf);
+			removeEventListener('scroll', onScroll, { capture: true });
+		};
 	});
 
 	// The page takes its colour from the person's photo (the banner when there is none), as artist pages do.
@@ -430,7 +439,7 @@
 	{#if bio || facts.length}
 		<section class="block">
 			<h2>{t('discover.people.about2')}</h2>
-			<button type="button" class="acard" class:minimal aria-haspopup="dialog" aria-label={t('discover.people.aboutReadMore', { name: data.person.name })} onclick={() => (aboutOpen = true)} onpointermove={(e) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${((e.clientX - b.left) / b.width) * 100}%`); e.currentTarget.style.setProperty('--my', `${((e.clientY - b.top) / b.height) * 100}%`); }} data-testid="person-about">
+			<button type="button" class="acard" class:minimal aria-haspopup="dialog" aria-label={t('discover.people.aboutReadMore', { name: data.person.name })} onclick={() => (aboutOpen = true)} onpointerenter={(e) => { if (!minimal) cardRects.set(e.currentTarget, e.currentTarget.getBoundingClientRect()); }} onpointermove={(e) => { if (minimal) return; const b = cardRects.get(e.currentTarget) ?? e.currentTarget.getBoundingClientRect(); cardRects.set(e.currentTarget, b); e.currentTarget.style.setProperty('--mx', `${((e.clientX - b.left) / b.width) * 100}%`); e.currentTarget.style.setProperty('--my', `${((e.clientY - b.top) / b.height) * 100}%`); }} data-testid="person-about">
 				{#if !minimal}{#each about?.stills ?? [] as src, i (src)}<img class="ab-frame" class:on={i === still % (about?.stills.length || 1)} {src} alt="" loading="lazy" decoding="async" />{/each}<span class="a-glow" aria-hidden="true"></span>{/if}
 				{#if wiki.badges[0]}<span class="disc" aria-hidden="true"><b>{wiki.badges[0].split(' ')[0]}</b><small>{wiki.badges[0].split(' ').slice(1).join(' ')}</small></span>{/if}
 				<span class="a-foot">

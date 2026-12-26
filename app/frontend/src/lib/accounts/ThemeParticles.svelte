@@ -225,12 +225,12 @@
 
 {#if kind === 'snow' && on && !still && tiles}
 	<!-- holyarrs.com's snow: the site's "light" preset (speed 141, edge 100) worked out ahead of time; density from the amount. -->
-	<div class="xs-sky" aria-hidden="true" data-testid="theme-particles" data-kind="snow" style:--sz={pSize} style:--sp={pSpeed} data-amount={snowAmount} data-level={snowLvl}>
+	<div class="xs-sky" aria-hidden="true" data-testid="theme-particles" data-kind="snow" data-paused={hidden || undefined} style:--sz={pSize} style:--sp={pSpeed} data-amount={snowAmount} data-level={snowLvl}>
 		<div class="xs-snow f" style:background-image={tiles.f}></div>{#if snowLvl !== 'barely'}<div class="xs-snow m" style:background-image={tiles.m}></div><div class="xs-snow n" style:background-image={tiles.n}></div><div class="xs-storm" style:background-image={tiles.storm}></div>{/if}
 	</div>
 {:else if kind === 'orbs' && on && !still}
 	<!-- Glass's backdrop: four big soft blobs in the accent, info and ok colours, drifting over a minute. -->
-	<div class="orbs" aria-hidden="true" data-testid="theme-particles" data-kind="orbs" style:--orb-s={0.95 * pSize} style:--sp={pSpeed}>
+	<div class="orbs" aria-hidden="true" data-testid="theme-particles" data-kind="orbs" data-paused={hidden || undefined} style:--orb-s={0.95 * pSize} style:--sp={pSpeed}>
 		<!-- Amount: how many glows (1-4); Size: how big; Speed: how fast they drift. -->
 		<i class="o1"></i>{#if a >= 0.4}<i class="o2"></i>{/if}{#if a >= 0.8}<i class="o3"></i>{/if}{#if a >= 1.3}<i class="o4"></i>{/if}
 	</div>
@@ -267,6 +267,7 @@
 	@keyframes xs-wind { to { transform: translate(160px, 160px); } }
 	@media (prefers-reduced-motion: reduce) { .xs-sky { display: none; } }
 	:global(html[data-motion='reduce']) .xs-sky { display: none; }
+	.xs-sky[data-paused] *, .orbs[data-paused] * { animation-play-state: paused !important; will-change: auto; }
 	/* Glass orbs: composited transforms only (no repaint per frame), blurred once by the browser as a layer. */
 	.orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: var(--orb-a, 1); }
 	.orbs i { position: absolute; width: 56vmax; height: 56vmax; border-radius: 50%; scale: var(--orb-s, 1); transition: scale .4s ease; will-change: transform; animation: orb calc(55s / var(--sp, 1)) ease-in-out infinite alternate, orbBreathe calc(11s / var(--sp, 1)) ease-in-out infinite alternate; }
@@ -277,4 +278,5 @@
 	@keyframes orbBreathe { from { opacity: .7; } to { opacity: 1; } }
 	@keyframes orb { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8vmax, 6vmax) scale(1.08); } 100% { transform: translate(-6vmax, 10vmax) scale(.94); } }
 	@media (prefers-reduced-motion: reduce) { .orbs { display: none; } }
+	:global(html[data-motion='reduce']) .orbs { display: none; }
 </style>

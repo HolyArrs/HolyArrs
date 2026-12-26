@@ -84,11 +84,12 @@
 		if (!input || !panel) return;
 		const b = input.getBoundingClientRect();
 		const vh = window.innerHeight;
-		panel.style.maxHeight = '';
+		const vw = document.documentElement.clientWidth;
 		const rtl = getComputedStyle(input).direction === 'rtl';
-		const p = placePanel(b, b.width, panel.offsetHeight, { width: document.documentElement.clientWidth, height: vh }, { rtl });
 		const op = panel.offsetParent;
 		const o = op && op !== document.body && op !== document.documentElement ? op.getBoundingClientRect() : { left: 0, top: 0, bottom: vh };
+		if (panel.style.maxHeight) panel.style.maxHeight = '';
+		const p = placePanel(b, b.width, panel.offsetHeight, { width: vw, height: vh }, { rtl });
 		const cap = p.maxHeight === undefined ? '' : ` max-height: ${p.maxHeight}px;`;
 		pos = `width: ${b.width}px; left: ${p.left - o.left}px; ` + (p.up ? `bottom: ${o.bottom - b.top + 6}px;` : `top: ${b.bottom - o.top + 6}px;`) + cap;
 	}
@@ -96,11 +97,16 @@
 		if (!shown || !panel) return;
 		void offered.length;
 		place();
-		window.addEventListener('scroll', place, true);
-		window.addEventListener('resize', place);
+		let raf = 0;
+		const schedule = () => {
+			if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); });
+		};
+		window.addEventListener('scroll', schedule, { passive: true, capture: true });
+		window.addEventListener('resize', schedule);
 		return () => {
-			window.removeEventListener('scroll', place, true);
-			window.removeEventListener('resize', place);
+			if (raf) cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', schedule, { capture: true });
+			window.removeEventListener('resize', schedule);
 		};
 	});
 	// Keep the option the Arrow keys are on in view.

@@ -90,11 +90,15 @@
 	$effect(() => {
 		if (!open || !panel) return;
 		place();
-		const again = () => place();
-		window.addEventListener('scroll', again, true);
+		let raf = 0;
+		const again = () => {
+			if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); });
+		};
+		window.addEventListener('scroll', again, { passive: true, capture: true });
 		window.addEventListener('resize', again);
 		return () => {
-			window.removeEventListener('scroll', again, true);
+			if (raf) cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', again, { capture: true });
 			window.removeEventListener('resize', again);
 		};
 	});
@@ -127,22 +131,26 @@
 		if (!button || !panel) return;
 		const b = button.getBoundingClientRect();
 		const vh = window.innerHeight;
-		panel.style.maxHeight = '';
+		const vw = document.documentElement.clientWidth;
 		const rtl = getComputedStyle(button).direction === 'rtl';
 		const row = beside?.();
-		if (row) {
-			const sp = placeSide(row.getBoundingClientRect(), width, panel.offsetHeight, { width: document.documentElement.clientWidth, height: vh }, rtl);
-			const so = panel.offsetParent && panel.offsetParent !== document.body && panel.offsetParent !== document.documentElement ? panel.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+		const rowRect = row ? row.getBoundingClientRect() : null;
+		const op = panel.offsetParent;
+		const opRect = op && op !== document.body && op !== document.documentElement ? op.getBoundingClientRect() : null;
+		if (panel.style.maxHeight) panel.style.maxHeight = '';
+		const panelHeight = panel.offsetHeight;
+		if (rowRect) {
+			const sp = placeSide(rowRect, width, panelHeight, { width: vw, height: vh }, rtl);
+			const so = opRect ?? { left: 0, top: 0 };
 			flip = false;
 			originX = sp.originX;
 			pos = `left: ${sp.left - so.left}px; top: ${sp.top - so.top}px;` + (sp.maxHeight === undefined ? '' : ` max-height: ${sp.maxHeight}px;`);
 			return;
 		}
-		const p = placePanel(b, width, panel.offsetHeight, { width: document.documentElement.clientWidth, height: vh }, { align, placement, rtl });
+		const p = placePanel(b, width, panelHeight, { width: vw, height: vh }, { align, placement, rtl });
 		flip = p.up !== (placement === 'above');
 		originX = p.originX;
-		const op = panel.offsetParent;
-		const o = op && op !== document.body && op !== document.documentElement ? op.getBoundingClientRect() : { left: 0, top: 0, bottom: vh };
+		const o = opRect ?? { left: 0, top: 0, bottom: vh };
 		const cap = p.maxHeight === undefined ? '' : ` max-height: ${p.maxHeight}px;`;
 		pos = (p.up ? `left: ${p.left - o.left}px; bottom: ${o.bottom - b.top + 6}px;` : `left: ${p.left - o.left}px; top: ${b.bottom - o.top + 6}px;`) + cap;
 	}

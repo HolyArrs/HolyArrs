@@ -168,6 +168,7 @@
 	onMount(() => {
 		void refresh();
 		const poll = window.setInterval(() => {
+			if (document.hidden) return;
 			// A slow answer is waited for, not asked for again.
 			if (view && !view.enabled || askedAt && performance.now() - askedAt < pollInterval * 6) return;
 			// "7 days" moves on at midnight on a page left open.
@@ -182,9 +183,17 @@
 		// A single clock for all cards. Sampling performance.now also keeps
 		// the clock from lagging if the browser throttles the timer.
 		const tick = window.setInterval(() => {
+			if (document.hidden) return;
 			if (view?.active?.some((play) => play.state === 'playing')) clockNow = performance.now();
 		}, 250);
+		const onVis = () => {
+			if (document.hidden) return;
+			clockNow = performance.now();
+			void refresh();
+		};
+		document.addEventListener('visibilitychange', onVis);
 		return () => {
+			document.removeEventListener('visibilitychange', onVis);
 			window.clearInterval(poll);
 			window.clearInterval(tick);
 		};

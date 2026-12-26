@@ -11,16 +11,26 @@
 	let seq = 0;
 	const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce';
 	let queued = false;
+	let visBound = false;
 	function settle() {
 		if (queued) return;
 		queued = true;
 		queueMicrotask(() => {
 			queued = false;
+			if (typeof document !== 'undefined' && document.hidden) {
+				for (const e of all.values()) e.set(false);
+				return;
+			}
 			const live = [...all.values()].filter((e) => e.visible || e.hover || e.big);
 			const order = live.sort((a, b) => Number(b.big) - Number(a.big) || Number(b.hover) - Number(a.hover) || a.seen - b.seen);
 			const on = new Set(reduced() ? [] : order.slice(0, MAX_PLAYING).map((e) => e.id));
 			for (const e of all.values()) e.set(on.has(e.id));
 		});
+	}
+	function bindVisibility() {
+		if (visBound || typeof document === 'undefined') return;
+		visBound = true;
+		document.addEventListener('visibilitychange', settle);
 	}
 	// Drawing is spread out so the page never freezes: the first cards draw at once, every other one in the browser's idle time,
 	// one or more per slot (at most 50 ms apart).
@@ -87,6 +97,7 @@
 	});
 
 	onMount(() => {
+		bindVisibility();
 		const e: Entry = { id, set: (on) => (playing = on), visible: false, hover: false, big, seen: 0 };
 		all.set(id, e);
 		let asked = false, drop = () => {};

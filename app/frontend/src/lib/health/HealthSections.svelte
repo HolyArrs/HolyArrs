@@ -191,8 +191,17 @@
 	onMount(() => {
 		loadUpdate();
 		loadAbout();
-		const t = setInterval(() => (now = Date.now()), 1000);
-		return () => clearInterval(t);
+		const t = setInterval(() => {
+			if (!document.hidden) now = Date.now();
+		}, 1000);
+		const onVis = () => {
+			if (!document.hidden) now = Date.now();
+		};
+		document.addEventListener('visibilitychange', onVis);
+		return () => {
+			document.removeEventListener('visibilitychange', onVis);
+			clearInterval(t);
+		};
 	});
 
 	// Running clock like "0d 00:27:14".

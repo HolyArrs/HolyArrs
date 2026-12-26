@@ -120,6 +120,7 @@ export class LiveJobs {
 			// Keep the last good data.
 		}
 	}
+	#onVisible?: () => void;
 	start() {
 		void this.load();
 		// At most one read waits at a time; a reset timer could be starved by steady pushes.
@@ -131,11 +132,24 @@ export class LiveJobs {
 			}, 400);
 		};
 		this.#offs = [live.on('job', poke), live.on('resync', poke)];
-		this.#interval = setInterval(() => (this.tick = Date.now()), 1000);
+		this.#interval = setInterval(() => {
+			if (typeof document !== 'undefined' && document.hidden) return;
+			this.tick = Date.now();
+		}, 1000);
+		if (typeof document !== 'undefined') {
+			this.#onVisible = () => {
+				if (!document.hidden) this.tick = Date.now();
+			};
+			document.addEventListener('visibilitychange', this.#onVisible);
+		}
 	}
 	stop() {
 		this.#offs.forEach((off) => off());
 		this.#offs = [];
+		if (this.#onVisible && typeof document !== 'undefined') {
+			document.removeEventListener('visibilitychange', this.#onVisible);
+			this.#onVisible = undefined;
+		}
 		clearTimeout(this.#timer);
 		clearInterval(this.#interval);
 	}
