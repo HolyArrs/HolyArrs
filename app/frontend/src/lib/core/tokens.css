@@ -337,6 +337,11 @@
   :root[data-glass]:not([data-look='minimal']) :is(.ui-sidebar, .ui-topbar, .ui-tabbar) { background-color: var(--sidebar-solid) !important; }
   /* Disable all component backdrop blurs for software-rendered / low-GPU browsers when reduced transparency is requested. */
   *, *::before, *::after, ::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* Without the blur, see-through fills over pictures turn solid, so the words on them stay readable. The sign-in colours are the cards' own values for browsers without blur. */
+  :not([data-discreet-signin]) > [data-signin-panel] { background: rgb(18 18 22 / 0.92) !important; }
+  :not([data-discreet-signin]) > [data-signin-panel].light { background: rgb(248 246 242 / 0.94) !important; }
+  :is(.pillbox, .types.stuck .genre-pick .trigger) { background-color: var(--surface-2) !important; }
+  :root[data-frosted]:not([data-look='minimal']) { --surface-1: var(--surface-1-solid) !important; --surface-2: color-mix(in srgb, var(--text) 8%, var(--surface-1-solid)) !important; }
 }
 /* Over a page hero the top bar is clear, as without glass: the shared frame blur steps off there (AppShell.svelte), so its tint does too. Floating bars keep their own glass. */
 :root:root:root.over-hero[data-glass]:not([data-look='minimal']):not([data-frosted][data-floating-bars]) .ui-topbar { background-color: transparent !important; }
