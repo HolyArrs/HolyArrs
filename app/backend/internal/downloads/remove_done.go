@@ -21,7 +21,7 @@ var (
 	// ErrImporting means HolyArrs is placing the download's files right now.
 	ErrImporting = errors.New("HolyArrs is putting this download's files in the library; remove it once that is done")
 	// ErrCutOff means an import of the download was cut short and its card waits.
-	ErrCutOff = errors.New("the import of this download was cut short; finish it or choose Stop looking on its card, then remove it")
+	ErrCutOff = errors.New("the import of this download was cut short; import it from its card first, or choose Stop looking there if that fails, then remove it")
 	// ErrDownloaderReadOnly means the Downloader is set so HolyArrs only reads it.
 	ErrDownloaderReadOnly = errors.New(`this Downloader is read-only: turn on "HolyArrs can change this Downloader" in its settings to remove it from here`)
 )

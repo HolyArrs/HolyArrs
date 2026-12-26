@@ -108,7 +108,8 @@ func TestCutOffImportWaitingForItsNextTry(t *testing.T) {
 }
 
 // A cut-off import whose card waits for a person holds Remove with its own
-// message, since only another try brings back the old copy it set aside.
+// message: until the holding clean-up does, only another try brings back the
+// old copy it set aside.
 // "Stop looking" always frees it, so nobody is left with a download that
 // can't be removed.
 func TestCutOffImportOnItsCard(t *testing.T) {

@@ -77,8 +77,9 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 // short and a Slot still waits for this download. An import cut short that no
 // Slot waits for any more (its retry was refused, the person stopped looking,
 // or the Slot got its file elsewhere) never goes on, although its row stays
-// placing. onCard says it was cut short and waits on a card instead: only a
-// try from there, or one on its own, brings back an old copy it set aside.
+// placing. onCard says it was cut short and waits on a card instead: until
+// the holding clean-up does, only another try brings back an old copy it set
+// aside.
 func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (running, onCard bool, err error) {
 	if running, err = jobs.RunningFor(ctx, db, "import_download", []int64{downloadID}); running || err != nil {
 		return running, false, err

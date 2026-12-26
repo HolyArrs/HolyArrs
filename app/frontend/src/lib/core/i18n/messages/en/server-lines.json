@@ -3062,5 +3062,5 @@
 	"server.health.turned-down-the-sign-in": "turned down the sign-in",
 	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}",
 	"server.library.moved-files-to-library-folder-still": "Moved {moved} files to Library folder {label}; still in the old folder: {left}",
-	"server.downloads.the-import-of-this-download-was": "the import of this download was cut short; finish it or choose Stop looking on its card, then remove it"
+	"server.downloads.the-import-of-this-download-was": "the import of this download was cut short; import it from its card first, or choose Stop looking there if that fails, then remove it"
 }
