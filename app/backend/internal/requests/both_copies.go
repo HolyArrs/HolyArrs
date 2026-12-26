@@ -73,10 +73,11 @@ func (s *Service) fourKInstead(ctx context.Context, p Person, tid int64, a domai
 		// request would turn back into this plain one and ask again.
 		l, err = s.animeLine(ctx, a, l)
 	}
-	if err != nil || l.ID != QualityFourK {
-		if err != nil {
-			log.Printf("asks: both copies of title %d: %v", tid, err)
-		}
+	if err != nil {
+		log.Printf("asks: both copies of title %d: %v", tid, err)
+		return p, q, false
+	}
+	if l.ID != QualityFourK {
 		return p, q, false
 	}
 	// Approved straight away whenever their plain request would be.
