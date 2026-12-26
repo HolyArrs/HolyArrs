@@ -157,10 +157,37 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 // video's name has them too: there they are English ("How to Be Single",
 // "Mt."), not Belarusian or Maltese.
 func withoutTitleWords(side, video string) string {
-	title := sideWords(video)
-	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
-		return (w == "be" || w == "mt") && slices.Contains(title, w)
-	}), ".")
+	title, words := sideWords(video), sideWords(side)
+	var out []string
+	for i, w := range words {
+		if base, _, _ := strings.Cut(w, "-"); slices.Contains(everydayWords, base) {
+			if !namesLanguage(words, i, title) {
+				continue
+			}
+		} else if (w == "be" || w == "mt") && slices.Contains(title, w) {
+			continue
+		}
+		out = append(out, w)
+	}
+	return strings.Join(out, ".")
+}
+
+// everydayWords are language codes that names of films and shows are full of:
+// "As Good as It Gets", "Do or Die", "Empire of the Sun".
+var everydayWords = []string{"as", "or", "ori", "su", "sun", "jav"}
+
+// namesLanguage says whether the everyday word at i stands for a language: at
+// the end of the name, and not after another word ("Movie.2016.as", "2_sun").
+func namesLanguage(words []string, i int, title []string) bool {
+	for _, w := range words[i+1:] {
+		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) {
+			return false
+		}
+	}
+	if i == 0 {
+		return !strings.Contains(words[0], "-") && !slices.Contains(title, words[0])
+	}
+	return strings.ContainsFunc(words[i-1], func(r rune) bool { return r < 'a' || r > 'z' })
 }
 
 // sideWords is a file name in lower case, split into words.

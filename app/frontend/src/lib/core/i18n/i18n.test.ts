@@ -134,6 +134,12 @@ describe('browserLocale', () => {
 		expect(browserLocale(['ga-IE'])).toBe('ga');
 		expect(browserLocale(['lb-LU'])).toBe('lb');
 		expect(browserLocale(['mt-MT'])).toBe('mt');
+		expect(browserLocale(['as-IN'])).toBe('as');
+		expect(browserLocale(['ceb-PH', 'fil'])).toBe('ceb');
+		expect(browserLocale(['jv-ID'])).toBe('jv');
+		expect(browserLocale(['jw', 'id'])).toBe('jv');
+		expect(browserLocale(['or-IN'])).toBe('or');
+		expect(browserLocale(['su-Latn-ID', 'id'])).toBe('su');
 		expect(browserLocale(['xx'])).toBe('en');
 		expect(browserLocale(['xx', 'de-AT'])).toBe('de');
 	});
