@@ -2,6 +2,8 @@ package downloads
 
 import (
 	"context"
+	"encoding/base32"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
@@ -154,6 +156,44 @@ func (f *fakeTransmission) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 func TestTransmissionConformance(t *testing.T) {
 	for _, modern := range []bool{false, true} {
 		t.Run(strconv.FormatBool(modern), func(t *testing.T) { c, _ := newTransmissionHarness(t, modern); runConformance(t, c) })
+	}
+}
+
+func TestTransmissionMagnetHashForms(t *testing.T) {
+	raw, err := hex.DecodeString(hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b32 := base32.StdEncoding.EncodeToString(raw)
+	other := base32.StdEncoding.EncodeToString(make([]byte, 20))
+	for _, tc := range []struct {
+		name, xt string
+		sent     bool
+	}{
+		{"hex", hash, true},
+		{"base32", b32, true},
+		{"lowercase base32", strings.ToLower(b32), true},
+		{"another hex hash", strings.Repeat("0", 40), false},
+		{"another base32 hash", other, false},
+		{"unreadable hash", strings.Repeat("1", 32), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c, f := newTransmissionHarness(t, true)
+			r := c.release
+			r.URL = "magnet:?xt=urn:btih:" + tc.xt + "&dn=lab"
+			id, err := c.engine.Add(context.Background(), r)
+			f.mu.Lock()
+			defer f.mu.Unlock()
+			if !tc.sent {
+				if err == nil || f.adds != 0 {
+					t.Fatalf("Add = %q, %v after %d adds, want a refusal and none", id, err, f.adds)
+				}
+				return
+			}
+			if err != nil || id != hash || f.adds != 1 || f.lastAdd["filename"] != r.URL {
+				t.Fatalf("Add = %q, %v after %d adds, sent %v", id, err, f.adds, f.lastAdd["filename"])
+			}
+		})
 	}
 }
 

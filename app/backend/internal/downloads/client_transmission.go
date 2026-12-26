@@ -189,7 +189,9 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", errors.New("invalid torrent address")
 	}
 	if u.Scheme == "magnet" {
-		if id == "" || !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
+		// A magnet may spell the same hash in base32, so the decoded hash counts too.
+		h, _ := magnetHash(r.URL)
+		if id == "" || h != id && !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
 			return "", errors.New("the magnet needs its matching info hash")
 		}
 		a["filename"] = r.URL
