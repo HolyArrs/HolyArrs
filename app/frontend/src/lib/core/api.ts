@@ -273,11 +273,6 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
 			dropEarly();
 		},
-		/** Clears only shared answers starting with one of `drop` (for narrow SSE topics). */
-		forgetMatching: (drop: readonly string[]) => {
-			for (const k of shared.keys()) if (drop.some((p) => k.startsWith(p))) shared.delete(k);
-			if (drop.some((p) => p.startsWith('/metadata/') || p.startsWith('/explore/') || p.startsWith('/titles/'))) dropEarly();
-		},
 		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */
 		warm<T>(path: string, keep: number, lend = false): Promise<T> {
 			const answer = get<T>(path);

@@ -316,8 +316,7 @@
 		if (!watch) void refreshDecisions();
 		// Library and download news on /live is for managers; a watcher receives only dl patches (push mode).
 		const offs = watch ? [] : ['download', 'slot', 'import', 'resync'].map((t) => live.on(t, soon));
-		// 'slot' already triggers refreshDecisions() in +layout.svelte; avoid duplicate fetches here.
-		const decOffs = watch ? [] : ['releases', 'resync'].map((t) => live.on(t, () => void refreshDecisions()));
+		const decOffs = watch ? [] : ['slot', 'releases', 'resync'].map((t) => live.on(t, () => void refreshDecisions()));
 		const offDl = live.on('dl', onDl);
 		// Without a healthy stream (no reader, or the stream failed) the page reads again every 10 s while visible.
 		const watchPoll = setInterval(() => {

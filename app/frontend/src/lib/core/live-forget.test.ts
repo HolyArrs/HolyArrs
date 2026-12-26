@@ -17,7 +17,7 @@ describe('live stream and shared reads', () => {
 	afterEach(() => vi.unstubAllGlobals());
 
 	it('forgets shared reads before listeners reload', () => {
-		const forget = vi.spyOn(api, 'forgetMatching');
+		const forget = vi.spyOn(api, 'forget');
 		const l = stream();
 		let seen = 0;
 		l.on('title', () => {
@@ -26,16 +26,6 @@ describe('live stream and shared reads', () => {
 		});
 		l.dispatch(JSON.stringify({ topic: 'title', data: {} }));
 		expect(seen).toBe(1);
-	});
-
-	it('preserves unrelated cached reads on narrow topics', async () => {
-		await api.warm('/health', 30_000);
-		await api.warm('/titles/5', 30_000);
-		asked = [];
-		stream().dispatch(JSON.stringify({ topic: 'health', data: {} }));
-		await api.get('/health');
-		await api.get('/titles/5');
-		expect(asked).toEqual(['/health']);
 	});
 
 	it.each(['dl', 'download'])('keeps pages fetched ahead while %s messages come in, and reads the rest again', async (topic) => {
