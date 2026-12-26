@@ -26,7 +26,7 @@ A request, by hand or from a Plex watchlist, leaves out seasons that already hav
 
 - In a **Look only** folder, where HolyArrs never downloads, a request for the whole show leaves out seasons that haven't started yet once a season is on disk.
 - A season still airing counts as there once its aired episodes are. If **Keep up to date** is off, an admin has to turn it on to get its later episodes.
-- If you get both copies, a season is left out only when both copies have it.
+- If you get both copies, a season is left out only when both copies have it. Anime gets only the standard copy when **4K copy** under **Anime** is **Never**, so there the standard copy alone counts.
 
 ## Ask for music
 
