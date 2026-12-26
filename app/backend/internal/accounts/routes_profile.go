@@ -31,6 +31,7 @@ var languages = map[string]bool{"": true, "en": true, "es": true, "pt-br": true,
 	"ur": true, "ps": true, "mr": true, "gu": true, "kn": true, "pa": true, "ne": true, "si": true, "my": true, "km": true, "am": true, "sw": true, "zu": true, "af": true, "uz": true, "kk": true, "az": true, "ka": true, "hy": true, "mn": true, "sq": true, "mk": true, "gl": true, "cy": true, "fr-ca": true,
 	"be": true, "ga": true, "lb": true, "mt": true, "nn": true,
 	"eo": true, "ku": true, "ky": true, "lo": true, "tg": true,
+	"as": true, "ceb": true, "jv": true, "or": true, "su": true,
 	"ht": true, "ckb": true, "mg": true, "gd": true, "sd": true}
 
 // My profile: the display name each person sets for themselves. The sign-in

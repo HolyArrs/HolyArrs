@@ -137,8 +137,8 @@ func TestMissingKeyLineOnlyForConfig(t *testing.T) {
 			t.Fatalf("%s: page names /config: %q", dir, b)
 		}
 	}
-	if len(keyNotInConfig) != 90 {
-		t.Fatalf("the /config line is in %d languages, want 90", len(keyNotInConfig))
+	if len(keyNotInConfig) != 95 {
+		t.Fatalf("the /config line is in %d languages, want 95", len(keyNotInConfig))
 	}
 }
 
