@@ -105,6 +105,42 @@ func TestCutOffImportWaitingForItsNextTry(t *testing.T) {
 	}
 }
 
+// The tries ran out and a person imports the file from its card. The download
+// is then settled like any imported one, so Remove does not turn down the
+// Release whose file is in the Library.
+func TestCutOffImportFinishedFromItsCard(t *testing.T) {
+	w := setup(t)
+	ctx := context.Background()
+	sentByHolyArrs(t, w)
+	heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
+	func() {
+		defer func() { _ = recover() }()
+		_, _ = (&Importer{Store: w.s, Ops: Ops{Link: func(string, string) error { panic("killed") }}}).Import(ctx, w.dlID, false, domain.System)
+		t.Error("no crash")
+	}()
+	heldSQL(t, w, "UPDATE slots SET state = 'needs_a_decision', last_reason = ?", gaveUpWhy)
+	settled := func() bool {
+		ok, err := mediafiles.ImportSettled(ctx, w.s.Read(), w.dlID, []int64{w.slotID})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return ok
+	}
+	if settled() {
+		t.Fatal("settled while the card waits")
+	}
+	if r, err := (&Importer{Store: w.s}).ImportReviewFile(ctx, w.slotID, w.dlID, false, domain.System); err != nil || r.Outcome != "placed" {
+		t.Fatalf("from the card %+v %v", r, err)
+	}
+	var left int
+	if err := w.s.Read().QueryRow("SELECT count(*) FROM imports WHERE state = 'placing'").Scan(&left); err != nil || left != 1 {
+		t.Fatalf("%d cut-off imports left, %v", left, err)
+	}
+	if n, running := busyNow(t, w.s, w.dlID); n != 0 || running || !settled() {
+		t.Fatalf("afterwards: update waits for %d, Remove refused %v, settled %v", n, running, settled())
+	}
+}
+
 // The Slot's own state is not enough to go by: with only the Job left, Remove
 // still waits, and an import that finished holds nothing.
 func TestRunningJobAloneHoldsBoth(t *testing.T) {

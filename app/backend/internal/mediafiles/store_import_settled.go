@@ -27,7 +27,8 @@ const unfilledSlotsSQL = `SELECT s.id FROM slots s WHERE s.id IN (SELECT value F
 // ImportSettled reports whether the newest import of the download is done
 // and nothing about it is still at work or waiting for a person: no import
 // planned, approved or placing, and no Slot of it importing or needing a
-// decision. A partly done import counts as settled once none of its
+// decision. An import cut short that no Slot waits for any more is not at
+// work (see ImportRunning). A partly done import counts as settled once none of its
 // episodes still waits: a later import filled them, or the person
 // stopped wanting them. A failed import is settled once every Slot of it
 // was filled from elsewhere, removed or rejected, so its download is not
@@ -42,7 +43,8 @@ func ImportSettled(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 			WHEN 'partly_done' THEN NOT EXISTS (`+waitingSlotsSQL+`)
 			WHEN 'failed' THEN json_array_length(?2) > 0 AND NOT EXISTS (`+unfilledSlotsSQL+`)
 			ELSE 0 END
-		AND NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('planned', 'waiting_for_you', 'approved', 'placing'))
+		AND NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND (i.state IN ('planned', 'waiting_for_you')
+			OR i.state IN ('approved', 'placing') AND EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1)))
 		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state IN ('importing', 'needs_a_decision'))
 		AND NOT (json_array_length(?2) > 1 AND EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state = 'downloading' AND s.id IN (SELECT value FROM json_each(?2)))), 0)`,
 		downloadID, slotList(slotIDs)).Scan(&ok)
