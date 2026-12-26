@@ -24469,7 +24469,7 @@
                 }
               }
             },
-            "description": "Not the owner or not a password sign-in."
+            "description": "Not the owner or not a password sign-in; with use_plex, code reauth asks for the password again."
           }
         },
         "summary": "Find an old app's API key",
@@ -25115,7 +25115,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {
@@ -25215,7 +25215,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {
@@ -25351,7 +25351,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {

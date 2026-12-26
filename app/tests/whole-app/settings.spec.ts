@@ -385,3 +385,37 @@ test('Requests from Seerr and Overseerr: switch on, make a key shown once, remov
 	await card.getByTestId('seerr-on').uncheck();
 	await expect(card.getByTestId('seerr-side-sonarr')).toHaveCount(0);
 });
+
+test('Import in the first-run steps: a saved sign-in after a while asks for the password', async () => {
+	// The page thinks the password was just typed; the server says it is too long ago.
+	let fresh = false;
+	const lookupRoute = '**/api/v1/migrate/key-lookup';
+	const reauthRoute = '**/api/v1/auth/reauth';
+	await page.route(lookupRoute, (route) => {
+		const { use_plex } = route.request().postDataJSON() as { use_plex?: boolean };
+		if (!use_plex) return route.fulfill({ json: { key: '', need_login: true, plex_available: true } });
+		return fresh
+			? route.fulfill({ json: { key: '', problem: 'not_admin' } })
+			: route.fulfill({ status: 403, json: { error: 'confirm your local password again', code: 'reauth' } });
+	});
+	await page.route(reauthRoute, async (route) => {
+		const response = await route.fetch();
+		fresh = response.ok();
+		await route.fulfill({ response });
+	});
+	await page.goto('/welcome?first=1&step=parts&sub=apps-a');
+	await page.getByTestId('welcome-import-seerr').click();
+	await page.locator('#rs-host').fill('seerr.invalid');
+	await page.locator('.key-fetch').click();
+	await page.getByTestId('read-key-plex').click();
+	const prompt = page.getByTestId('confirm-sign-in');
+	await expect(prompt).toBeVisible();
+	await expect(page.getByTestId('read-key-problem')).toHaveCount(0);
+	await prompt.locator('input[type=password]').fill(owner().password);
+	await prompt.getByRole('button', { name: 'Confirm', exact: true }).click();
+	await expect(prompt).toHaveCount(0);
+	await page.getByTestId('read-key-plex').click();
+	await expect(page.getByTestId('read-key-problem')).toBeVisible();
+	await page.unroute(lookupRoute);
+	await page.unroute(reauthRoute);
+});
