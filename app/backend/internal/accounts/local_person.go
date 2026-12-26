@@ -6,10 +6,22 @@ import (
 	"errors"
 	"log"
 	"strconv"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
+
+// localVisitorCache memoizes localCaller results until the main DB advances
+// (MainTag), localPerson changes, or an invite-expiry bound elapses.
+type localVisitorCache struct {
+	tag     string
+	person  int64
+	expires time.Time // zero means no time bound
+	who     webserver.Caller
+	reason  string
+	ok      bool
+}
 
 // keyLocalPerson is the sign-in setting with the id of the person local
 // visitors become; missing or 0 means the owner.
@@ -48,28 +60,44 @@ func (a *Auth) localPersonID(ctx context.Context) int64 {
 // person is gone or turned off (never the owner instead), or the Kid guard
 // holds.
 func (a *Auth) localCaller(ctx context.Context) (who webserver.Caller, reason string, ok bool) {
+	tag := a.s.MainTag()
+	person := a.localPerson.Load()
+	now := a.now()
+	if c := a.localCache.Load(); c != nil && c.tag == tag && c.person == person && (c.expires.IsZero() || now.Before(c.expires)) {
+		return c.who, c.reason, c.ok
+	}
 	id := a.localPersonID(ctx)
 	if id == 0 {
+		a.localCache.Store(&localVisitorCache{tag: tag, person: person, reason: skipOffPerson, ok: false})
 		return who, skipOffPerson, false
 	}
 	perms, err := activeCaller(ctx, a.s.Read(), id, &who)
 	if err != nil {
 		if !errors.Is(err, sql.ErrNoRows) {
 			log.Printf("auth: local visitor: %v", err)
+			return webserver.Caller{}, skipOffPerson, false
 		}
+		a.localCache.Store(&localVisitorCache{tag: tag, person: person, reason: skipOffPerson, ok: false})
 		return webserver.Caller{}, skipOffPerson, false
 	}
-	kids, invites, err := localSkipFacts(ctx, a.s.Read(), database.FormatTime(a.now()))
+	kids, invites, err := localSkipFacts(ctx, a.s.Read(), database.FormatTime(now))
 	if err != nil {
 		log.Printf("auth: local visitor: %v", err)
 		return webserver.Caller{}, skipOffPerson, false
 	}
+	var expires time.Time
+	if invites > 0 {
+		// Re-check invite expiry promptly even if no DB write occurs.
+		expires = now.Add(30 * time.Second)
+	}
 	// Anyone at home becomes this person, so with a Kid around only a Kid will do.
 	if who.MaxRating == "" && (kids > 0 || invites > 0) {
+		a.localCache.Store(&localVisitorCache{tag: tag, person: person, expires: expires, reason: skipOffKid, ok: false})
 		return webserver.Caller{}, skipOffKid, false
 	}
 	a.fill(&who, perms)
 	who.Via = "local_network"
+	a.localCache.Store(&localVisitorCache{tag: tag, person: person, expires: expires, who: who, ok: true})
 	return who, "", true
 }
 

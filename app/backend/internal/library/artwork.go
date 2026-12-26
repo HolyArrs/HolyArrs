@@ -59,6 +59,8 @@ type ArtworkCache struct {
 	// (two writers renaming onto one file fail on Windows, and the page got
 	// a broken picture).
 	fetching map[string]chan struct{}
+	// resizing deduplicates concurrent Smaller calls for the same output name.
+	resizing map[string]*smallerCall
 	// size is the cache's bytes, counted by the first trim and kept up by
 	// each download (listing a large cache takes seconds, so it is listed
 	// only when the count goes over the cap); trims counts the listings.
@@ -598,11 +600,19 @@ func (c *ArtworkCache) Path(name string) (string, bool) {
 		return "", false
 	}
 	p := filepath.Join(c.Dir, name)
-	if _, err := os.Stat(p); err != nil {
+	st, err := os.Stat(p)
+	if err != nil {
 		return "", false
 	}
-	now := time.Now()
-	_ = os.Chtimes(p, now, now)
+	// Stable files use ModTime as their ETag basis in ServeArtwork; bumping it
+	// on read busts browser revalidation on every hit. Non-stable files only
+	// need coarse LRU granularity (1h), avoiding an inode write per request.
+	if !StableFile(p) {
+		now := time.Now()
+		if now.Sub(st.ModTime()) > time.Hour {
+			_ = os.Chtimes(p, now, now)
+		}
+	}
 	return p, true
 }
 

@@ -305,7 +305,6 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 		b, _ = json.Marshal(map[string]string{"error": err.Error()})
 	}
 	h.mu.Lock()
-	defer h.mu.Unlock()
 	h.next++
 	e := LiveEvent{ID: h.next, Topic: topic, Data: b, Key: key, aud: aud, only: only}
 	if h.tap != nil {
@@ -323,12 +322,13 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 			h.evicted = out.ID
 		}
 	}
+	var dlTargets []*liveClient
 	for c := range h.clients {
 		if !e.visible(c.who) {
 			continue
 		}
 		if topic == LiveTopicDL {
-			c.offer(e, h.opt.Merge)
+			dlTargets = append(dlTargets, c)
 			continue
 		}
 		select {
@@ -337,6 +337,13 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 			delete(h.clients, c)
 			c.drop()
 		}
+	}
+	merge := h.opt.Merge
+	h.mu.Unlock()
+	// MergePatch runs JSON unmarshal/marshal for full queues; keep it outside
+	// h.mu so a slow Downloads tab never stalls unrelated Hub operations.
+	for _, c := range dlTargets {
+		c.offer(e, merge)
 	}
 	return e.ID
 }
