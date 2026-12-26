@@ -150,7 +150,7 @@ export function ltr(s: string): string {
 }
 
 // Chrome has no dates or numbers for these and would use its own language (English months on a Nynorsk page): the closest one it knows.
-const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de' };
+const DATES_NEAR: Partial<Record<Locale, string>> = { nn: 'nb', lb: 'de', ky: 'ru', tg: 'ru' };
 
 /** The BCP-47 tag for dates and numbers in the app's language. English keeps the browser's own English (en-GB stays en-GB), or `en` when given. */
 export function appLocale(en?: string): string | undefined {

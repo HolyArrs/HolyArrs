@@ -81,7 +81,7 @@
 	}
 	// The country the flag stands for, named in the language on screen.
 	function countryOf(code: string) {
-		if (code === 'ku') return ''; // Kurdish is spoken in several countries and its flag is none of theirs.
+		if (code === 'ku' || code === 'eo') return ''; // Their flags stand for no country.
 		const at = flagRegion(code);
 		try {
 			return at ? (new Intl.DisplayNames([appLocale() ?? 'en', 'en'], { type: 'region' }).of(at) ?? '') : '';

@@ -28,6 +28,7 @@ func TestTextLanguage(t *testing.T) {
 		{"ku-TR", "", "ku"},
 		{"", "ku-Arab-IQ,ar;q=0.8", "ar"},
 		{"ku-IQ", "", "en"},
+		{"", "ku-IR,fa;q=0.8", "fa"},
 		{"", "tg-Cyrl-TJ,ru;q=0.8", "tg"},
 		{"", "ky-KG", "ky"},
 		{"nn-NO", "", "nn"},

@@ -66,6 +66,7 @@ var byCode = func() map[string]language {
 		}
 	}
 	m["iw"] = m["he"]
+	m["kmr"] = m["ku"] // Kurmanji, the Kurdish the app speaks
 	m["in"] = m["id"]
 	m["english"] = m["en"]
 	return m

@@ -96,6 +96,9 @@
 							if (alias[b]) { sl = alias[b]; break; }
 							if (shown.indexOf(' ' + b + ' ') >= 0) { sl = b; break; }
 						}
+						// The first one has no pack here and the app shows the next one: titles in that one too (i18n setStandIn).
+						var next = saved('holyarrs-lang-stand-in');
+						if (next && shown.indexOf(' ' + next + ' ') >= 0) sl = next;
 					}
 					var hd = { Accept: 'application/json', 'X-HolyArrs-Language': sl };
 					for (var i = 0; i < asks.length; i++) {

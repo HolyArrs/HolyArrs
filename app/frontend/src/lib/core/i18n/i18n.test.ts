@@ -91,6 +91,8 @@ describe('appLocale', () => {
 		expect(appLocale()).toBe('en-GB');
 		lang.value = 'lb';
 		expect(appLocale()).toBe('de');
+		lang.value = 'tg';
+		expect(appLocale()).toBe('ru');
 	});
 });
 
@@ -139,6 +141,8 @@ describe('browserLocale', () => {
 		expect(browserLocale(['ku-Latn-TR'])).toBe('ku');
 		expect(browserLocale(['kmr'])).toBe('ku');
 		expect(browserLocale(['ku-Arab-IQ', 'ar'])).toBe('ar');
+		expect(browserLocale(['ku-IQ', 'ar'])).toBe('ar');
+		expect(browserLocale(['ku-IR', 'fa'])).toBe('fa');
 		expect(browserLocale(['ckb-IQ'])).toBe('en');
 		expect(browserLocale(['ky-KG'])).toBe('ky');
 		expect(browserLocale(['lo-LA'])).toBe('lo');

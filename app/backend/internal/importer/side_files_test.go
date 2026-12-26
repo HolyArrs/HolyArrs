@@ -15,7 +15,8 @@ import (
 
 func init() {
 	UseLanguages(func(s string) string {
-		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "es": "es", "lo": "lo", "ky": "ky", "kir": "ky", "tg": "tg"}[s]
+		s, _, _ = strings.Cut(s, "-") // as the real one does: "lo-fi" gives lo
+		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "es": "es", "lo": "lo", "ky": "ky", "kir": "ky", "tg": "tg", "eo": "eo", "lao": "lo", "ku": "ku"}[s]
 	})
 }
 
@@ -86,6 +87,12 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 		{"Kir.Royal.S01.1080p.mkv", "Kir.Royal.S01.de.srt", "M.de.srt"},
 		{"Movie.2016.1080p.mkv", "Movie.2016.lo.srt", "M.lo.srt"},
 		{"Movie.2016.1080p.mkv", "3_kir.srt", "M.ky.srt"},
+		{"The.Impossible.2012.1080p.mkv", "Lo.imposible.2012.es.srt", "M.es.srt"},
+		{"Movie.2016.1080p.mkv", "[TG] Movie.2016.eng.srt", "M.en.srt"},
+		{"Lo-Fi.2023.1080p.mkv", "Lo-Fi.2023.en.srt", "M.en.srt"},
+		{"Lo-Fi.2023.1080p.mkv", "Lo-Fi.2023.srt", "M.srt"},
+		{"EO.2022.1080p.mkv", "EO.2022.eng.srt", "M.en.srt"},
+		{"Movie.2020.KU.1080p.mkv", "2_ku.srt", "M.ku.srt"},
 	} {
 		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])

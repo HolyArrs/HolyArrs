@@ -1235,6 +1235,8 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 		const rows = page.getByTestId('language-row');
 		await expect(rows).toHaveCount(langCodes.length);
 		await expect(page.getByTestId('language-install').first()).toBeVisible();
+		// Kurdish and Esperanto belong to no country.
+		for (const [id, country] of [['ku', ''], ['eo', ''], ['lo', 'Laos'], ['tg', 'Tajikistan']]) await expect(page.locator(`[data-testid=language-row][data-id=${id}] .local`)).toHaveText(country);
 		await page.waitForTimeout(400);
 		await page.screenshot({ path: test.info().outputPath(`languages-tab-${width}.png`) });
 		// No language name or sub-line is ever cut short.

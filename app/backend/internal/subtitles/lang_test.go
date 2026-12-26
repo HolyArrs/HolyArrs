@@ -75,6 +75,9 @@ func TestLang_FileBesideInEachNewAppLanguage(t *testing.T) {
 				t.Errorf("Movie (2010).%s.srt: %+v %v", tag, h, ok)
 			}
 		}
+		if got := NormLanguage("kmr"); got != "ku" {
+			t.Errorf("kmr: %q, want ku", got)
+		}
 		if ThreeLetter(c.code) != c.three || LanguageName(c.code) != c.name {
 			t.Errorf("%s: %q %q", c.code, ThreeLetter(c.code), LanguageName(c.code))
 		}
