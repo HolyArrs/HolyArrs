@@ -314,6 +314,9 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			}
 		}
 	}
+	if knownPaths, err = knownBesides(ctx, db, lf, titleID, knownPaths); err != nil {
+		return err
+	}
 	n, err := s.recordFound(ctx, lf, titleID, knownPaths, by)
 	if err != nil {
 		return err

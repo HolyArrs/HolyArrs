@@ -224,6 +224,8 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 			rf.Why = "kept: it also holds " + strings.Join(out, ", ") + ", which stays"
 		case f.State == "missing":
 			rf.Why = "kept: the file is not on disk"
+		case ownedElsewhere(ctx, db, lf, f, 0):
+			rf.Why = whyOwned
 		default:
 			to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
 			if err != nil {

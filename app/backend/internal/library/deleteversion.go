@@ -47,6 +47,7 @@ func planStopVersion(ctx context.Context, db Reader, titleID, versionID int64, c
 			return p, t, v, err
 		}
 	}
+	keepUsedSubtitles(&p)
 	if p.Skipped {
 		for _, h := range p.Held {
 			h.To = ""
