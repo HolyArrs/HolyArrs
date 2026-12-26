@@ -196,6 +196,46 @@ func TestCleanupLeavesARestoredEpisode(t *testing.T) {
 	}
 }
 
+// Two restored episodes in one file, and one loses its mark because a better
+// copy of it is wanted: it stays off Leaving soon while their file stays, and
+// waits in full once it has a file of its own.
+func TestCleanupRestoredEpisodeKeepsItsFileMate(t *testing.T) {
+	w, ids, cl, dir := realEpisodes(t)
+	first, second := strconv.FormatInt(ids[0], 10), strconv.FormatInt(ids[1], 10)
+	slotIDs := "UPDATE files SET slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id)"
+	execAll(t, w, "UPDATE slots SET file_id = (SELECT file_id FROM slots WHERE item_id = "+first+") WHERE item_id = "+second, slotIDs)
+	_ = os.Remove(filepath.Join(dir, "s", "S1E2.mkv"))
+	at := time.Now()
+	clock := func() time.Time { return at }
+	svc := &library.Service{Store: w.s, Now: clock}
+	cl.RemoveEpisodes, cl.Now = svc.RemoveEpisodes, clock
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	run := func(days, marked, removed, left int) {
+		t.Helper()
+		at = at.AddDate(0, 0, days)
+		res, err := cl.Run(context.Background(), ruleJob)
+		if n := onDisk(t, dir); err != nil || res.Marked != marked || res.RemovedEpisodes != removed || n != left {
+			t.Fatalf("%d marked, %d deleted, %d files left, want %d, %d and %d: %v", res.Marked, res.RemovedEpisodes, n, marked, removed, left, err)
+		}
+	}
+	run(0, 2, 0, 3)
+	run(4, 0, 2, 2)
+	restoreHeld(t, svc, showOf(t, w, ids[0]), 0)
+	run(1, 0, 0, 3)
+	// As switching Keep up to date on for the first one leaves it.
+	execAll(t, w, "UPDATE slots SET state = 'better_wanted', last_reason = 'Keep up to date changed' WHERE item_id = "+first)
+	run(1, 0, 0, 3)
+	run(4, 0, 0, 3)
+	if err := os.WriteFile(filepath.Join(dir, "s", "better.mkv"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	execAll(t, w, `INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by)
+		SELECT created_at, created_by, updated_at, updated_by, slot_ids, version_id, 's/better.mkv', size, added_at, origin, placed_by FROM files WHERE relative_path = 's/S1E1.mkv'`,
+		"UPDATE slots SET state = 'in_library', last_reason = 'imported', file_id = (SELECT id FROM files WHERE relative_path = 's/better.mkv') WHERE item_id = "+first, slotIDs)
+	run(1, 1, 0, 4)
+	run(4, 0, 1, 3)
+}
+
 // A newer copy holds the episode's Slot when the deleted one is restored: the
 // mark is about the restored file, so the newer copy gets neither it nor its words.
 func TestRestoreBesideANewerCopyMarksNothing(t *testing.T) {

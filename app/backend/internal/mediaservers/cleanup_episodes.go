@@ -110,7 +110,7 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 		// episode in it would lose its keep-up-to-date and keep its file.
 		going := map[int64]bool{}
 		for _, e := range picked {
-			going[e.ItemID] = !elsewhere(e)
+			going[e.ItemID] = !elsewhere(e) && !e.TakenBack
 		}
 		stays := map[int64]bool{}
 		for _, e := range all {
