@@ -86,4 +86,22 @@ func TestArtworkPathPreservesStableModTimeAndSkipsFreshChtimes(t *testing.T) {
 	if !stStale.ModTime().After(oldTime.Add(time.Hour)) {
 		t.Fatalf("stale non-stable ModTime was not refreshed: got %v", stStale.ModTime())
 	}
+
+	// Reject traversal, absolute paths, and symlinks escaping c.Dir.
+	if _, ok := c.Path("../outside.jpg"); ok {
+		t.Fatal("Path accepted parent traversal")
+	}
+	if _, ok := c.Path("/etc/passwd"); ok {
+		t.Fatal("Path accepted absolute path")
+	}
+	outside := filepath.Join(t.TempDir(), "outside.jpg")
+	if err := os.WriteFile(outside, []byte("secret"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	escName := ArtworkName("https://image.tmdb.org/t/p/w500/escape.jpg")
+	if err := os.Symlink(outside, filepath.Join(dir, escName)); err == nil {
+		if _, ok := c.Path(escName); ok {
+			t.Fatal("Path accepted symlink escaping cache dir")
+		}
+	}
 }

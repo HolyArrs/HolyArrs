@@ -50,7 +50,12 @@ func (c *ArtworkCache) Smaller(name string, px int) (string, string, error) {
 	if !ok {
 		return "", "", ErrArtworkNotStored
 	}
-	st, err := os.Stat(src)
+	dir, err := os.OpenRoot(c.Dir)
+	if err != nil {
+		return "", "", err
+	}
+	defer dir.Close()
+	st, err := dir.Stat(name)
 	if err != nil {
 		return "", "", err
 	}
@@ -84,7 +89,12 @@ func (c *ArtworkCache) makeSmaller(name, src, small string, px int) (string, str
 	if p, ok := c.Path(small); ok {
 		return small, p, nil
 	}
-	f, err := os.Open(src)
+	dir, err := os.OpenRoot(c.Dir)
+	if err != nil {
+		return "", "", err
+	}
+	defer dir.Close()
+	f, err := dir.Open(name)
 	if err != nil {
 		return "", "", err
 	}

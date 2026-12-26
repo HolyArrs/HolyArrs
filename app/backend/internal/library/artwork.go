@@ -596,24 +596,28 @@ func (c *ArtworkCache) trimCount() int {
 // Path returns the file for a cache name and marks it used; ok is false
 // when the name is not a cache file.
 func (c *ArtworkCache) Path(name string) (string, bool) {
-	if name != filepath.Base(name) || strings.HasPrefix(name, ".") || len(name) < 36 {
+	if name != filepath.Base(name) || strings.HasPrefix(name, ".") || len(name) < 36 || !filepath.IsLocal(name) {
 		return "", false
 	}
-	p := filepath.Join(c.Dir, name)
-	st, err := os.Stat(p)
+	dir, err := os.OpenRoot(c.Dir)
 	if err != nil {
+		return "", false
+	}
+	defer dir.Close()
+	st, err := dir.Stat(name)
+	if err != nil || !st.Mode().IsRegular() {
 		return "", false
 	}
 	// Stable files use ModTime as their ETag basis in ServeArtwork; bumping it
 	// on read busts browser revalidation on every hit. Non-stable files only
 	// need coarse LRU granularity (1h), avoiding an inode write per request.
-	if !StableFile(p) {
+	if _, chkErr := dir.Stat(checkName(name)); chkErr != nil {
 		now := time.Now()
 		if now.Sub(st.ModTime()) > time.Hour {
-			_ = os.Chtimes(p, now, now)
+			_ = dir.Chtimes(name, now, now)
 		}
 	}
-	return p, true
+	return filepath.Join(c.Dir, name), true
 }
 
 // trim counts the cache and, over its cap, drops the least recently used
