@@ -1,0 +1,336 @@
+package importer
+
+import (
+	"context"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+)
+
+// cutWorld is a finished download on a disk that has room for its files once,
+// so half a copy beside them is already too much.
+type cutWorld struct {
+	name    string
+	s       *database.Store
+	dlID    int64
+	dl, lib string
+}
+
+func cutWorlds(t *testing.T) []cutWorld {
+	t.Helper()
+	m := setup(t)
+	sh := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	al := albumSetup(t, 1, "01 - Dawn.flac", "02 - Glass River.flac", "03 - Night Train.flac")
+	return []cutWorld{{"movie", m.s, m.dlID, m.dl, m.lib}, {"show", sh.s, sh.dlID, sh.dl, sh.lib}, {"album", al.s, al.dlID, al.dl, al.lib}}
+}
+
+// parts lists the half copies under the Library folder.
+func (w cutWorld) parts(t *testing.T) []string {
+	t.Helper()
+	var out []string
+	if err := filepath.WalkDir(w.lib, func(p string, e fs.DirEntry, err error) error {
+		if err == nil && strings.HasSuffix(p, ".part") {
+			out = append(out, p)
+		}
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
+func noLink(string, string) error { return &os.LinkError{Op: "link", Err: syscall.EXDEV} }
+
+// cut runs the import and stops it in the middle of its first copy, the way a
+// killed app does: nothing after the copy runs, and the half copy stays.
+func (w cutWorld) cut(t *testing.T) {
+	t.Helper()
+	defer func() {
+		if r := recover(); r != "killed" {
+			t.Fatalf("the import was not cut off: %v", r)
+		}
+	}()
+	im := &Importer{Store: w.s, Ops: Ops{Link: noLink, Copy: func(_, dst string) error {
+		write(t, filepath.Join(filepath.Dir(dst), ".holyarrs-123.part"), 1024)
+		panic("killed")
+	}}}
+	imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+	t.Fatalf("import ended: %+v %v", imp, err)
+}
+
+// tightDisk has room for every file of the download once and nothing else.
+func (w cutWorld) tightDisk(t *testing.T) {
+	size := func(root string) (n int64) {
+		_ = filepath.WalkDir(root, func(p string, e fs.DirEntry, err error) error {
+			if err == nil && e.Type().IsRegular() {
+				if fi, err := e.Info(); err == nil {
+					n += fi.Size()
+				}
+			}
+			return nil
+		})
+		return n
+	}
+	room := size(w.dl)
+	freeSpaceOf = func(string) int64 { return MinFreeSpace + room - size(w.lib) }
+	sameDiskOf = func(string, string) bool { return false }
+	t.Cleanup(func() { freeSpaceOf, sameDiskOf = FreeSpace, sameDisk })
+}
+
+func TestRetryDropsItsHalfCopyBeforeCountingSpace(t *testing.T) {
+	for _, w := range cutWorlds(t) {
+		t.Run(w.name, func(t *testing.T) {
+			w.cut(t)
+			if len(w.parts(t)) != 1 {
+				t.Fatalf("half copies after the cut: %v", w.parts(t))
+			}
+			w.tightDisk(t)
+			ctx := context.Background()
+			im := &Importer{Store: w.s, Ops: Ops{Link: noLink}}
+			// A plugin check looks at the plan first: it must see the same room.
+			dry, err := im.Import(ctx, w.dlID, true, domain.System)
+			if err != nil || !hasMain(dry.Plan) {
+				t.Fatalf("plan %+v %v", dry, err)
+			}
+			imp, err := im.Import(ctx, w.dlID, false, domain.System)
+			if err != nil || imp.State != "done" {
+				t.Fatalf("retry %+v %v", imp, err)
+			}
+			if left := w.parts(t); len(left) != 0 {
+				t.Fatalf("half copies left: %v", left)
+			}
+		})
+	}
+}
+
+// The person renamed the title's folder in HolyArrs' settings between the cut
+// and the retry: the half copy lies where the first try went.
+func TestRetryIntoAnotherFolderDropsTheOldHalfCopy(t *testing.T) {
+	m := setup(t)
+	w := cutWorld{"movie", m.s, m.dlID, m.dl, m.lib}
+	w.cut(t)
+	if err := execSQL(w.s, "UPDATE versions SET folder_name = 'Another folder'"); err != nil {
+		t.Fatal(err)
+	}
+	w.tightDisk(t)
+	imp, err := (&Importer{Store: w.s, Ops: Ops{Link: noLink}}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" || !strings.Contains(imp.Plan[0].TargetPath, "Another folder") {
+		t.Fatalf("retry %+v %v", imp, err)
+	}
+	if left := w.parts(t); len(left) != 0 {
+		t.Fatalf("half copies left: %v", left)
+	}
+}
+
+func TestByHandImportDropsAHalfCopyBeforeCountingSpace(t *testing.T) {
+	m := setup(t)
+	if err := execSQL(m.s, "UPDATE slots SET state = 'wanted'"); err != nil {
+		t.Fatal(err)
+	}
+	w := cutWorld{"movie", m.s, m.dlID, t.TempDir(), m.lib}
+	src := filepath.Join(w.dl, "Dune.Part.Two.2024.2160p.WEB-DL.mkv")
+	write(t, src, 4096)
+	write(t, filepath.Join(w.lib, "Dune - Part Two (2024)", ".holyarrs-5.part"), 1024)
+	w.tightDisk(t)
+	im := &Importer{Store: w.s, SavePath: w.dl, Ops: Ops{Link: noLink}}
+	res, err := im.ImportByHand(context.Background(), []ByHandItem{{Path: src, SlotID: m.slotID}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Outcome != "placed" {
+		t.Fatalf("import %+v %v", res, err)
+	}
+	if left := w.parts(t); len(left) != 0 {
+		t.Fatalf("half copies left: %v", left)
+	}
+}
+
+// The download was removed after the cut, so no retry ever comes.
+func TestStartSweepsHalfCopiesNoRetryComesFor(t *testing.T) {
+	for _, w := range cutWorlds(t) {
+		t.Run(w.name, func(t *testing.T) {
+			ctx := context.Background()
+			w.cut(t)
+			half := w.parts(t)[0]
+			if err := execSQL(w.s, "UPDATE downloads SET state = 'cleaned'"); err != nil {
+				t.Fatal(err)
+			}
+			dir := filepath.Dir(half)
+			others := []string{filepath.Join(dir, "poster.jpg"), filepath.Join(dir, "notes.part"), filepath.Join(w.lib, "Else", ".holyarrs-9.part")}
+			for _, p := range others {
+				write(t, p, 5)
+			}
+			live := filepath.Join(dir, ".holyarrs-77.part")
+			write(t, live, 5)
+			activeParts.Store(live, true)
+			t.Cleanup(func() { activeParts.Delete(live) })
+			im := &Importer{Store: w.s}
+
+			// While another import copies, nothing is touched and nothing waits.
+			unlock := w.s.LockFiles()
+			if err := im.SweepCutOff(ctx); err != nil {
+				t.Fatal(err)
+			}
+			unlock()
+			if _, err := os.Stat(half); err != nil {
+				t.Fatalf("swept while another import held the files: %v", err)
+			}
+
+			if err := im.SweepCutOff(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := os.Stat(half); err == nil {
+				t.Fatal("the half copy stayed")
+			}
+			for _, p := range append(others, live) {
+				if _, err := os.Stat(p); err != nil {
+					t.Errorf("%s was removed", p)
+				}
+			}
+			// Once per start: later passes read nothing any more.
+			write(t, half, 5)
+			if err := im.SweepCutOff(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := os.Stat(half); err != nil {
+				t.Error("a later pass swept again")
+			}
+		})
+	}
+}
+
+// A share that is away at the start is swept once it is back. One HolyArrs
+// may only read is never touched.
+func TestStartSweepWaitsForTheShareAndLeavesReadOnlyFolders(t *testing.T) {
+	ctx := context.Background()
+	m := setup(t)
+	w := cutWorld{"movie", m.s, m.dlID, m.dl, m.lib}
+	w.cut(t)
+	im := &Importer{Store: w.s}
+	if err := execSQL(w.s, "UPDATE library_folders SET look_only = 1"); err != nil {
+		t.Fatal(err)
+	}
+	if err := (&Importer{Store: w.s}).SweepCutOff(ctx); err != nil || len(w.parts(t)) != 1 {
+		t.Fatalf("a folder that is only read: %v %v", w.parts(t), err)
+	}
+	if err := execSQL(w.s, "UPDATE library_folders SET look_only = 0"); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(w.lib, w.lib+"-away"); err != nil {
+		t.Fatal(err)
+	}
+	if err := im.SweepCutOff(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(w.lib); err == nil {
+		t.Fatal("the missing Library folder was made")
+	}
+	if err := os.Rename(w.lib+"-away", w.lib); err != nil {
+		t.Fatal(err)
+	}
+	if err := im.SweepCutOff(ctx); err != nil || len(w.parts(t)) != 0 {
+		t.Fatalf("after the share came back: %v %v", w.parts(t), err)
+	}
+}
+
+// A run cut off while it unpacked leaves half an unpack beside the download,
+// and one cut off after it a whole one: neither may cost the retry its room.
+func TestRetryAfterACutUnpackHasItsRoom(t *testing.T) {
+	rars := map[string][]byte{"Rel/" + relName + ".rar": rar4(relName+".mkv", video, len(video), false, false, true, false)}
+	for name, finished := range map[string]bool{"half": false, "whole": true} {
+		t.Run(name, func(t *testing.T) {
+			m := packedWorld(t, rars)
+			tmp := filepath.Join(m.dl, fmt.Sprintf(".holyarrs-unpack-%d", m.dlID))
+			if finished {
+				if err := os.MkdirAll(filepath.Join(tmp, "set0"), 0o755); err != nil {
+					t.Fatal(err)
+				}
+				for p, b := range map[string][]byte{filepath.Join(tmp, "set0", relName+".mkv"): video, filepath.Join(tmp, unpackDone): nil} {
+					if err := os.WriteFile(p, b, 0o644); err != nil {
+						t.Fatal(err)
+					}
+				}
+			} else {
+				write(t, filepath.Join(tmp, "set0", relName+".mkv"), 2000)
+			}
+			// Room for one unpack of 3000 bytes, whether it is there already or not.
+			freeSpaceOf = func(string) int64 {
+				var used int64
+				if _, err := os.Stat(tmp); err == nil {
+					used = dirSize(tmp)
+				}
+				return MinFreeSpace + 3000 - used
+			}
+			t.Cleanup(func() { freeSpaceOf = FreeSpace })
+			imp, err := (&Importer{Store: m.s, Ops: Ops{Link: func(from, to string) error {
+				freeSpaceOf = func(string) int64 { return 1 << 40 }
+				return os.Link(from, to)
+			}}}).Import(context.Background(), m.dlID, false, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, st := range imp.Plan {
+				if strings.Contains(strings.Join(st.Why, " "), whyNoSpace) {
+					t.Fatalf("refused for its own leftover: %+v", imp.Plan)
+				}
+			}
+			noLeftovers(t, m.dl)
+		})
+	}
+}
+
+func TestRoomAgainCountsWhatTheNextTryFreesAndNeeds(t *testing.T) {
+	ctx := context.Background()
+	m := setup(t)
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("a download never refused has no room")
+	}
+	fakeDisk(t, MinFreeSpace+1000) // the file is 2048 bytes
+	im := &Importer{Store: m.s}
+	if imp, err := im.Import(ctx, m.dlID, false, domain.System); err != nil || imp.State != "failed" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if why := ptrText(slotOf(t, m).LastReason); !RetriesOnItsOwn(why) {
+		t.Fatalf("not tried again: %q", why)
+	}
+	if RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("room on a disk that is still full")
+	}
+	half := filepath.Join(m.lib, "Dune - Part Two (2024)", ".holyarrs-8.part")
+	write(t, half, 1100)
+	// The refusal named the nearest folder that was there: the Library folder.
+	if RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("a half copy elsewhere counted")
+	}
+	if imp, err := im.Import(ctx, m.dlID, false, domain.System); err == nil && imp.State == "done" {
+		t.Fatal("placed without room")
+	}
+	freeSpaceOf = func(string) int64 { return MinFreeSpace + 2048 }
+	if !RoomAgain(ctx, m.s, m.dlID) {
+		t.Fatal("room came back and is not seen")
+	}
+}
+
+// One track that does not fit refuses the whole album, so the album waits for
+// room for the tracks before it as well.
+func TestRoomAgainForAnAlbumWaitsForAllItsTracks(t *testing.T) {
+	ctx := context.Background()
+	al := albumSetup(t, 1, "01 - Dawn.flac", "02 - Glass River.flac", "03 - Night Train.flac")
+	sameDiskOf = func(string, string) bool { return false }
+	t.Cleanup(func() { sameDiskOf = sameDisk })
+	fakeDisk(t, MinFreeSpace+2*2048+100)
+	if imp, err := (&Importer{Store: al.s}).Import(ctx, al.dlID, false, domain.System); err != nil || imp.State != "failed" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if RoomAgain(ctx, al.s, al.dlID) {
+		t.Fatal("room for one more track counted as room for the album")
+	}
+	freeSpaceOf = func(string) int64 { return MinFreeSpace + 3*2048 }
+	if !RoomAgain(ctx, al.s, al.dlID) {
+		t.Fatal("room for the album is not seen")
+	}
+}

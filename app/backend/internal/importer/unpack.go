@@ -140,7 +140,8 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
-	if !rules.SkipFreeSpaceCheck {
+	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !rules.SkipFreeSpaceCheck && !unpackedBefore(tmp) {
 		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
 			return nil, noop, whyNoSpace
 		}
@@ -152,7 +153,6 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 			limit, whyLimit = room, whyNoSpace
 		}
 	}
-	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, total})
 	}
@@ -220,6 +220,16 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 
 // unpackDone marks an unpack that finished, so a later import reuses it.
 const unpackDone = ".done"
+
+// unpackedBefore says whether an earlier run finished the unpack in tmp. What
+// a run cut short left there goes now, so it does not count as used space.
+func unpackedBefore(tmp string) bool {
+	if _, err := os.Stat(filepath.Join(tmp, unpackDone)); err == nil {
+		return true
+	}
+	_ = os.RemoveAll(tmp)
+	return false
+}
 
 func scanUnpacked(tmp string) ([]Candidate, error) {
 	all, err := Scan(tmp)
@@ -292,7 +302,8 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
-	if !rules.SkipFreeSpaceCheck {
+	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !rules.SkipFreeSpaceCheck && !unpackedBefore(tmp) {
 		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
 			return nil, noop, whyNoSpace
 		}
@@ -304,7 +315,6 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 			limit, whyLimit = room, whyNoSpace
 		}
 	}
-	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, 0})
 	}

@@ -181,6 +181,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if len(prior) == 1 && !dryRun {
 		restoreMoves(&prior[0])
 	}
+	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
 	defer cleanup()
 	cands = append(cands, unpacked...)
@@ -200,6 +201,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		plan = append(plan, unpackStep(root, unpackWhy))
 	}
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
 	minutes := 0
@@ -313,14 +315,6 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
 		return imp, err
-	}
-
-	swept := map[string]bool{}
-	for _, st := range plan {
-		if st.Method == "hardlink" && !swept[filepath.Dir(st.TargetPath)] {
-			swept[filepath.Dir(st.TargetPath)] = true
-			sweepStaleParts(filepath.Dir(st.TargetPath))
-		}
 	}
 	heldEarly, sameIdx, oldAbs := "", -1, ""
 	if up.old != nil {
