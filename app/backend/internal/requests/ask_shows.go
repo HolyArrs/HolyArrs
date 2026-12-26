@@ -123,8 +123,11 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	if futureOnly {
 		want, eps = []int{}, []domain.AskEpisodes{}
 	}
-	if q, err = s.animeLine(ctx, domain.Ask{Kind: "show", Ref: id, SourceIDs: sh.IDs}, q); err != nil {
-		return Result{}, err
+	title := domain.Ask{Kind: "show", Ref: id, SourceIDs: sh.IDs}
+	if !p.switched {
+		if q, err = s.animeLine(ctx, title, q); err != nil {
+			return Result{}, err
+		}
 	}
 	fourK = q.ID == QualityFourK
 	tid, err := library.ShowByIDs(ctx, db, sh.IDs)
@@ -190,7 +193,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	}
 	if held {
 		// A 4K request only where a 4K copy can come (copies lists it).
-		if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok && len(copies) > 1 {
+		if p4, l, ok := s.fourKInstead(ctx, p, tid, title, q); ok && len(copies) > 1 {
 			return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
 		}
 		ready, err := showReady(ctx, db, tid, vid, want, eps, s.now())
@@ -213,7 +216,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 			return Result{}, err
 		}
 		if keep && policy == "all" && (choice.String == library.SeasonsFuture || choice.String == library.SeasonsAll) {
-			if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, title, q); ok {
 				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
 			}
 			return Result{}, &InLibraryError{TitleID: tid, Show: true}
@@ -224,7 +227,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		if on, err := mediaservers.OwnedOn(ctx, db, "show", sh.IDs); err != nil {
 			return Result{}, err
 		} else if len(on) > 0 {
-			if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, title, q); ok {
 				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
 			}
 			return Result{}, &InLibraryError{TitleID: tid, Ready: true, Show: true, Server: on[0]}
