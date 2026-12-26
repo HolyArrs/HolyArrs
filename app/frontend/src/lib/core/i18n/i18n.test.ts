@@ -85,6 +85,14 @@ describe('appLocale', () => {
 		expect(appLocale()).toBe('ga');
 	});
 
+	it('shows English dates, not the device language, where the browser has none in Hausa, Igbo, Somali, Xhosa or Yoruba', () => {
+		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockImplementation((l) => (['ha', 'ig', 'so', 'xh', 'yo'].includes(String(l)) ? [] : [String(l)]));
+		for (const l of ['ha', 'ig', 'so', 'xh', 'yo'] as const) {
+			lang.value = l;
+			expect(appLocale(), l).toBe('en-GB');
+		}
+	});
+
 	it('shows English dates when the browser knows neither the language nor the device language', () => {
 		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
 		lang.value = 'ga';
@@ -134,6 +142,11 @@ describe('browserLocale', () => {
 		expect(browserLocale(['ga-IE'])).toBe('ga');
 		expect(browserLocale(['lb-LU'])).toBe('lb');
 		expect(browserLocale(['mt-MT'])).toBe('mt');
+		expect(browserLocale(['ha-NG'])).toBe('ha');
+		expect(browserLocale(['ig-NG'])).toBe('ig');
+		expect(browserLocale(['so-SO'])).toBe('so');
+		expect(browserLocale(['xh-ZA'])).toBe('xh');
+		expect(browserLocale(['yo-NG'])).toBe('yo');
 		expect(browserLocale(['xx'])).toBe('en');
 		expect(browserLocale(['xx', 'de-AT'])).toBe('de');
 	});

@@ -15,7 +15,7 @@ import (
 
 func init() {
 	UseLanguages(func(s string) string {
-		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt"}[s]
+		return map[string]string{"en": "en", "eng": "en", "english": "en", "fr": "fr", "french": "fr", "de": "de", "be": "be", "mt": "mt", "so": "so", "som": "so", "ha": "ha", "yo": "yo", "yor": "yo", "sv": "sv"}[s]
 	})
 }
 
@@ -85,6 +85,37 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 	} {
 		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
+		}
+	}
+}
+
+// "So", "Ha", "Yo" and the Swedish "som" are everyday words: only at the end of
+// a name do they say Somali, Hausa or Yoruba (#2958).
+func TestSideFilesEverydayWordIsNoLanguage(t *testing.T) {
+	for _, c := range [][3]string{
+		{"So.I.Married.an.Example.1993.1080p.mkv", "So.I.Married.an.Example.1993.srt", "M.srt"},
+		{"So.I.Married.an.Example.1993.1080p.mkv", "So.I.Married.an.Example.1993.en.srt", "M.en.srt"},
+		{"So.I.Married.an.Example.1993.1080p.mkv", "So.I.Married.an.Example.1993.som.srt", "M.so.srt"},
+		{"a1b2c3.mkv", "So.I.Married.an.Example.1993.en.srt", "M.en.srt"},
+		{"a1b2c3.mkv", "Ha.Ha.Example.1993.srt", "M.srt"},
+		{"a1b2c3.mkv", "Yo-Yo.Example.fr.srt", "M.fr.srt"},
+		{"Yo-Yo.1993.mkv", "yo-yo.srt", "M.srt"},
+		{"Yor.Example.1983.mkv", "Yor.Example.1983.fr.srt", "M.fr.srt"},
+		{"Man.som.exempel.2009.mkv", "Man.som.exempel.2009.sv.srt", "M.sv.srt"},
+		{"Movie.2016.mkv", "Movie.2016.so.srt", "M.so.srt"},
+		{"Movie.2016.mkv", "Movie.2016.so.forced.srt", "M.so.forced.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.yo.1.srt", "M.yo.srt"},
+		{"Movie.mkv", "Movie.so.1.srt", "M.so.srt"},
+		{"Movie.2016.1080p.mkv", "2_som.srt", "M.so.srt"},
+		{"Movie.2016.1080p.mkv", "4_ha.sdh.srt", "M.ha.hi.srt"},
+	} {
+		if got := targetsOf(sideFilesFor("/d/"+c[0], "/lib/M/M.mkv", []string{"/d/" + c[1]}, true, false, []string{"srt"})); got != c[2] {
+			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
+		}
+	}
+	for _, c := range [][2]string{{"Show.S01E02.So.Long.en.srt", "M.en.srt"}, {"Show.S01E02.So.Long.srt", "M.srt"}, {"Show.S01E02.Den.som.vet.sv.srt", "M.sv.srt"}, {"Show.S01E02.som.srt", "M.so.srt"}} {
+		if got := targetsOf(sideFilesFor("/d/Show.S01E02.1080p.mkv", "/lib/M/M.mkv", []string{"/d/" + c[0]}, false, true, []string{"srt"})); got != c[1] {
+			t.Errorf("%s: got %s, want %s", c[0], got, c[1])
 		}
 	}
 }
