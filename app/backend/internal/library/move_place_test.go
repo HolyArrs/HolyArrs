@@ -518,6 +518,9 @@ func TestMoveBetweenTwoNamesOfOnePlaceIsRefused(t *testing.T) {
 			t.Skip("no junction:", string(out))
 		}
 	}
+	if err := importer.MarkFolder(context.Background(), w.s, w.to); err != nil { // as when it is added under both names
+		t.Fatal(err)
+	}
 	w.failed(w.move(1), 1, "are one and the same place")
 	for _, rel := range w.rels {
 		if b, _ := os.ReadFile(w.at(w.from, rel)); string(b) != "video:"+rel {
