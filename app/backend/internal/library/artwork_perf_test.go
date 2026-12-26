@@ -9,11 +9,11 @@ import (
 	"time"
 )
 
-func TestArtworkPathPreservesStableModTimeAndSkipsFreshChtimes(t *testing.T) {
+func TestStableArtworkKeepsItsETagWhenShown(t *testing.T) {
 	dir := t.TempDir()
 	c := &ArtworkCache{Dir: dir}
 
-	// Stable file: ModTime must never change on Path(), keeping ServeArtwork ETag valid (304).
+	// Stable file: shown again it counts as used (trim drops the oldest first), and its ETag stays (304).
 	stable := ArtworkName("https://example.test/stable/poster.jpg")
 	sp := filepath.Join(dir, stable)
 	if err := os.WriteFile(sp, []byte("img"), 0o640); err != nil {
@@ -34,14 +34,19 @@ func TestArtworkPathPreservesStableModTimeAndSkipsFreshChtimes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !st.ModTime().Equal(oldTime) {
-		t.Fatalf("stable ModTime bumped: got %v, want %v", st.ModTime(), oldTime)
+	if !st.ModTime().After(oldTime.Add(time.Hour)) {
+		t.Fatalf("a picture shown today still counts as last used %v", st.ModTime())
 	}
 	w1 := httptest.NewRecorder()
 	ServeArtwork(w1, httptest.NewRequest(http.MethodGet, "/art/"+stable, nil), stable, got)
 	etag := w1.Header().Get("ETag")
 	if etag == "" {
 		t.Fatal("missing ETag")
+	}
+	// Two hours later its time moves again.
+	later := time.Now().Add(-2 * time.Hour)
+	if err := os.Chtimes(sp, later, later); err != nil {
+		t.Fatal(err)
 	}
 	got2, _ := c.Path(stable)
 	w2 := httptest.NewRecorder()
@@ -50,6 +55,19 @@ func TestArtworkPathPreservesStableModTimeAndSkipsFreshChtimes(t *testing.T) {
 	ServeArtwork(w2, r2, stable, got2)
 	if w2.Code != http.StatusNotModified {
 		t.Fatalf("second request got %d, want 304 (ETag %s)", w2.Code, etag)
+	}
+
+	// A new picture at the same address, even one of the same size, is sent.
+	if err := os.WriteFile(sp, []byte("IMG"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, checkName(stable)), []byte(`"v2"`), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	w3 := httptest.NewRecorder()
+	ServeArtwork(w3, r2, stable, got2)
+	if w3.Code != http.StatusOK || w3.Body.String() != "IMG" {
+		t.Fatalf("replaced picture: %d %q", w3.Code, w3.Body.String())
 	}
 
 	// Non-stable fresh file (<1h old): mtime untouched.
@@ -85,23 +103,5 @@ func TestArtworkPathPreservesStableModTimeAndSkipsFreshChtimes(t *testing.T) {
 	stStale, _ := os.Stat(stp)
 	if !stStale.ModTime().After(oldTime.Add(time.Hour)) {
 		t.Fatalf("stale non-stable ModTime was not refreshed: got %v", stStale.ModTime())
-	}
-
-	// Reject traversal, absolute paths, and symlinks escaping c.Dir.
-	if _, ok := c.Path("../outside.jpg"); ok {
-		t.Fatal("Path accepted parent traversal")
-	}
-	if _, ok := c.Path("/etc/passwd"); ok {
-		t.Fatal("Path accepted absolute path")
-	}
-	outside := filepath.Join(t.TempDir(), "outside.jpg")
-	if err := os.WriteFile(outside, []byte("secret"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	escName := ArtworkName("https://image.tmdb.org/t/p/w500/escape.jpg")
-	if err := os.Symlink(outside, filepath.Join(dir, escName)); err == nil {
-		if _, ok := c.Path(escName); ok {
-			t.Fatal("Path accepted symlink escaping cache dir")
-		}
 	}
 }

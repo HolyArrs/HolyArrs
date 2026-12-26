@@ -1,27 +1,11 @@
 package accounts
 
 import (
-	"context"
 	"net/http"
 	"strings"
-	"sync"
-	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
-
-type liveAuthMemoKey struct{}
-
-// liveAuthMemo avoids re-querying SQLite on every 15s SSE heartbeat when the
-// main DB has not changed (MainTag). Still enforces local_network checks.
-type liveAuthMemo struct {
-	mu      sync.Mutex
-	tag     string
-	viewer  webserver.LiveViewer
-	ok      bool
-	checked bool
-	until   time.Time
-}
 
 // LiveViewer is who holds a /live stream: managers receive every event,
 // anyone else only events for their own items. Without sign-in (a nil)
@@ -40,35 +24,13 @@ func (a *Auth) LiveViewerNow(r *http.Request) (webserver.LiveViewer, bool) {
 	if a == nil {
 		return a.LiveViewer(r), true
 	}
-	memo, _ := r.Context().Value(liveAuthMemoKey{}).(*liveAuthMemo)
-	tag := a.s.MainTag()
-	now := a.now()
-	if memo != nil {
-		memo.mu.Lock()
-		// Skip DB re-queries when no main DB write occurred since the last check
-		// and no session/idle/invite expiry boundary has been reached.
-		if memo.checked && memo.tag == tag && tag != "" && (memo.until.IsZero() || now.Before(memo.until)) {
-			v, ok := memo.viewer, memo.ok
-			memo.mu.Unlock()
-			return v, ok
-		}
-		memo.mu.Unlock()
-	}
 	// An administrator who must turn on two-factor first is refused every
 	// route but My account, so an open stream ends too.
-	who, until, ok := a.stillUntil(r)
-	var v webserver.LiveViewer
+	who, ok := a.Still(r)
 	if !ok || who.MustTwoFactor {
-		ok = false
-	} else {
-		v = webserver.LiveViewer{UserID: who.UserID, All: who.Has(webserver.PermManageLibrary), Approve: who.Has(webserver.PermApprove)}
+		return webserver.LiveViewer{}, false
 	}
-	if memo != nil {
-		memo.mu.Lock()
-		memo.tag, memo.viewer, memo.ok, memo.checked, memo.until = tag, v, ok, true, until
-		memo.mu.Unlock()
-	}
-	return v, ok
+	return webserver.LiveViewer{UserID: who.UserID, All: who.Has(webserver.PermManageLibrary), Approve: who.Has(webserver.PermApprove)}, true
 }
 
 // LiveRecheck has every open /live stream check its viewer again after a
@@ -95,7 +57,6 @@ func (a *Auth) LiveRoutes(m *http.ServeMux, live *webserver.LiveHub, interest *w
 		m.Handle("GET /live", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if a != nil {
 				r = a.WithSessionFamily(r)
-				r = r.WithContext(context.WithValue(r.Context(), liveAuthMemoKey{}, &liveAuthMemo{}))
 			}
 			h.ServeHTTP(w, r)
 		}))

@@ -158,6 +158,9 @@ func TestCacheHeadersPreservesAcceptEncodingVary(t *testing.T) {
 	w := httptest.NewRecorder()
 	w.Header().Add("Vary", "Accept-Encoding")
 	CacheHeaders(w, "private, no-cache", false)
+	if n := len(w.Header().Values("Vary")); n != 2 {
+		t.Fatalf("Vary on %d lines, want what was there and one more", n)
+	}
 	joined := strings.ToLower(strings.Join(w.Header().Values("Vary"), ", "))
 	for _, want := range []string{"accept-encoding", "cookie", "authorization", "x-holyarrs-language", "accept-language"} {
 		if !strings.Contains(joined, want) {

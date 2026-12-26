@@ -90,7 +90,6 @@ type Auth struct {
 	setupCardHidden atomic.Bool // the owner hid the Finish setup card; never saved, so a restart shows it again
 	localNets       atomic.Pointer[localNets]
 	localPerson     atomic.Int64 // who local visitors become; 0 is the owner (local_person.go)
-	localCache      atomic.Pointer[localVisitorCache]
 	dummy           string
 	hosts           map[string]bool          // localhost and names from Options and the environment; fixed
 	savedHosts      atomic.Pointer[[]string] // names saved in Settings (hosts.go)

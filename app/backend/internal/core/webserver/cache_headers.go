@@ -18,6 +18,7 @@ func AddVary(h http.Header, values ...string) {
 			}
 		}
 	}
+	var add []string
 	for _, v := range values {
 		for _, tok := range strings.Split(v, ",") {
 			tok = strings.TrimSpace(tok)
@@ -27,9 +28,12 @@ func AddVary(h http.Header, values ...string) {
 			low := strings.ToLower(tok)
 			if !seen[low] {
 				seen[low] = true
-				h.Add("Vary", tok)
+				add = append(add, tok)
 			}
 		}
+	}
+	if len(add) > 0 {
+		h.Add("Vary", strings.Join(add, ", "))
 	}
 }
 

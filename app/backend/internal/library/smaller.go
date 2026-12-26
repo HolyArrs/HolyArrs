@@ -32,15 +32,6 @@ func SmallerName(name string, size int64, px int) string {
 	return strings.TrimSuffix(name, filepath.Ext(name)) + "-" + strconv.Itoa(px) + "-" + strconv.FormatInt(size, 36) + ".jpg"
 }
 
-// smallerCall tracks one in-flight resize so concurrent callers for the same
-// thumbnail share the decoded/encoded output and count its bytes once.
-type smallerCall struct {
-	done chan struct{}
-	name string
-	out  string
-	err  error
-}
-
 // Smaller answers a copy of the stored picture name at most px pixels a
 // side, made here once (a JPEG) and kept in the cache under the same cap,
 // so the metadata server is never asked for small sizes. A picture already
@@ -50,12 +41,7 @@ func (c *ArtworkCache) Smaller(name string, px int) (string, string, error) {
 	if !ok {
 		return "", "", ErrArtworkNotStored
 	}
-	dir, err := os.OpenRoot(c.Dir)
-	if err != nil {
-		return "", "", err
-	}
-	defer dir.Close()
-	st, err := dir.Stat(name)
+	st, err := os.Stat(src)
 	if err != nil {
 		return "", "", err
 	}
@@ -63,38 +49,7 @@ func (c *ArtworkCache) Smaller(name string, px int) (string, string, error) {
 	if p, ok := c.Path(small); ok {
 		return small, p, nil
 	}
-	c.mu.Lock()
-	if call, ok := c.resizing[small]; ok {
-		c.mu.Unlock()
-		<-call.done
-		return call.name, call.out, call.err
-	}
-	if c.resizing == nil {
-		c.resizing = map[string]*smallerCall{}
-	}
-	call := &smallerCall{done: make(chan struct{})}
-	c.resizing[small] = call
-	c.mu.Unlock()
-
-	call.name, call.out, call.err = c.makeSmaller(name, src, small, px)
-
-	c.mu.Lock()
-	delete(c.resizing, small)
-	c.mu.Unlock()
-	close(call.done)
-	return call.name, call.out, call.err
-}
-
-func (c *ArtworkCache) makeSmaller(name, src, small string, px int) (string, string, error) {
-	if p, ok := c.Path(small); ok {
-		return small, p, nil
-	}
-	dir, err := os.OpenRoot(c.Dir)
-	if err != nil {
-		return "", "", err
-	}
-	defer dir.Close()
-	f, err := dir.Open(name)
+	f, err := os.Open(src)
 	if err != nil {
 		return "", "", err
 	}
@@ -114,6 +69,10 @@ func (c *ArtworkCache) makeSmaller(name, src, small string, px int) (string, str
 	}
 	smallerSlots <- struct{}{}
 	defer func() { <-smallerSlots }()
+	// Another request may have made it while this one waited.
+	if p, ok := c.Path(small); ok {
+		return small, p, nil
+	}
 	img, _, err := image.Decode(f)
 	if err != nil {
 		return "", "", err

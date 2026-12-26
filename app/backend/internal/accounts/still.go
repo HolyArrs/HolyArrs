@@ -3,7 +3,6 @@ package accounts
 import (
 	"context"
 	"net/http"
-	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -46,23 +45,15 @@ func (a *Auth) PageViewer(r *http.Request) func() (webserver.Caller, bool) {
 // an ended session, a disabled account or changed rights reach a stream
 // that is already open. ok is false when that sign-in no longer works.
 func (a *Auth) Still(r *http.Request) (webserver.Caller, bool) {
-	who, _, ok := a.stillUntil(r)
-	return who, ok
-}
-
-// stillUntil is Still plus the earliest instant when the caller's validity
-// could lapse without a main DB write (session/idle expiry or invite expiry).
-// A zero time means no time-based expiry applies before the next DB write.
-func (a *Auth) stillUntil(r *http.Request) (webserver.Caller, time.Time, bool) {
 	who, ok := webserver.From(r.Context())
 	if !ok {
-		return webserver.Caller{}, time.Time{}, false
+		return webserver.Caller{}, false
 	}
 	switch who.Via {
 	case "session":
 		ck, err := sessionCookie(r)
 		if err != nil || ck.Value == "" {
-			return webserver.Caller{}, time.Time{}, false
+			return webserver.Caller{}, false
 		}
 		var fresh webserver.Caller
 		// The newest session of the family the stream opened with, else the
@@ -71,38 +62,28 @@ func (a *Auth) stillUntil(r *http.Request) (webserver.Caller, time.Time, bool) {
 		family, _ := r.Context().Value(familyKey{}).(string)
 		perms, seen, expires, err := sessionStill(r.Context(), a.s.Read(), sum(ck.Value), family, &fresh)
 		if err != nil {
-			return webserver.Caller{}, time.Time{}, false
+			return webserver.Caller{}, false
 		}
 		now := a.now()
-		expAt := parseTime(expires)
-		idleAt := parseTime(seen).Add(IdleTimeout)
-		if !now.Before(expAt) || !now.Before(idleAt) {
-			return webserver.Caller{}, time.Time{}, false
-		}
-		until := expAt
-		if idleAt.Before(until) {
-			until = idleAt
+		if !now.Before(parseTime(expires)) || now.Sub(parseTime(seen)) > IdleTimeout {
+			return webserver.Caller{}, false
 		}
 		a.fill(&fresh, perms)
 		fresh.Via = "session"
-		return fresh, until, true
+		return fresh, true
 	case "api_key":
 		who, ok := a.checkKey(r.Context(), requestKey(r))
-		return who, time.Time{}, ok && (!bearerOffAI(r) || isApp(who))
+		return who, ok && (!bearerOffAI(r) || isApp(who))
 	case "local_network":
 		if !a.strictLocal(r) {
-			return webserver.Caller{}, time.Time{}, false
+			return webserver.Caller{}, false
 		}
 		fresh, _, ok := a.localCaller(r.Context())
 		if !ok || fresh.UserID != who.UserID {
-			return webserver.Caller{}, time.Time{}, false
-		}
-		var until time.Time
-		if c := a.localCache.Load(); c != nil {
-			until = c.expires
+			return webserver.Caller{}, false
 		}
 		fresh.CSRF = who.CSRF
-		return fresh, until, true
+		return fresh, true
 	}
-	return who, time.Time{}, true
+	return who, true
 }

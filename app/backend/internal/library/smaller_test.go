@@ -54,7 +54,7 @@ func TestSmallerMakesASmallCopy(t *testing.T) {
 	}
 }
 
-func TestSmallerSingleflightConcurrent(t *testing.T) {
+func TestSmallerAskedManyTimesAtOnce(t *testing.T) {
 	dir := t.TempDir()
 	c := &ArtworkCache{Dir: dir}
 	big := ArtworkName("https://api.example.test/metadata/v1/img/album/sf/500.webp?v=1")
@@ -92,9 +92,8 @@ func TestSmallerSingleflightConcurrent(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// c.added triggers a first-time directory count on trim(), so c.size is
-	// either just the new copy (if not counted) or big + new copy (counted once).
-	if c.size != st.Size() && c.size != bigSt.Size()+st.Size() {
-		t.Fatalf("c.size = %d, want %d or %d (single resize should count bytes once)", c.size, st.Size(), bigSt.Size()+st.Size())
+	// Two may be made at the same moment (smallerSlots), the rest use what is there.
+	if c.size > bigSt.Size()+2*st.Size() {
+		t.Fatalf("counted %d bytes for a copy of %d: it was made again and again", c.size, st.Size())
 	}
 }
