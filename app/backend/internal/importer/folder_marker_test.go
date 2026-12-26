@@ -604,11 +604,12 @@ func TestOldEpisodeSurvivesADriveThatGoesAway(t *testing.T) {
 		}
 		return os.Link(from, to)
 	}}}
-	importsAway(t, im, w.dlID, 1)
-	im = &Importer{Store: w.s}
-	importsAway(t, im, w.dlID, 2)
-	mount()
-	imp, err := im.Import(ctx, w.dlID, false, domain.System)
+	for range 2 { // it goes away again during the next try
+		importsAway(t, im, w.dlID, 1)
+		importsAway(t, &Importer{Store: w.s}, w.dlID, 2)
+		mount()
+	}
+	imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
 	if err != nil || imp.State != "done" {
 		t.Fatalf("%+v %v", imp, err)
 	}

@@ -322,17 +322,13 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 
 	resumable := map[string]time.Time{}
-	recorded := []string{}
+	recorded := heldCopies(prior)
 	if len(prior) == 1 {
 		imp.Meta = prior[0].Meta
 		for _, r := range prior[0].Result {
 			if r.Outcome == "placing" || r.Outcome == "placed" {
 				resumable[r.SourceFile] = prior[0].CreatedAt
 			}
-			if r.HeldAside != "" {
-				recorded = append(recorded, r.HeldAside)
-			}
-			recorded = append(recorded, r.HeldAsideMore...)
 		}
 	}
 	for _, st := range plan {
@@ -348,6 +344,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		before = prior[0].Result
 	}
 	moveProof(plan, imp.Result, before)
+	if len(imp.Result) > 0 {
+		imp.Result[0].HeldAsideMore = recorded // this try can be cut short too
+	}
 	imp.State = "placing"
 	var moved []int64
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {

@@ -243,6 +243,10 @@ func TestTimedCheckMakesTheMarkerAgain(t *testing.T) {
 	check(true, 1)
 	noMarker()
 	check(true, 1)
+	noMarker()
+	if err := (&Service{Store: s}).MarkFolders(ctx); err != nil || markerFiles(t, lf.Path) != 1 {
+		t.Fatalf("at the start: %d markers, %v", markerFiles(t, lf.Path), err)
+	}
 }
 
 // The files no rescan knows go last. When the drive goes away by then they stay

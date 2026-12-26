@@ -12,7 +12,7 @@ import (
 
 // otherDriveNote is the health reason of a Library folder whose drive is not
 // the one HolyArrs used before.
-const otherDriveNote = "this does not look like the drive used before, so nothing is put there; is a drive or share not mounted?"
+const otherDriveNote = "this folder is empty or does not look like the drive used before, so nothing is put there; is a drive or share not mounted?"
 
 // lostDrive says the folder no longer has its marker: another drive, or none, is
 // at its path now.
@@ -29,6 +29,16 @@ func keptDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFold
 	}
 	markDrive(ctx, s, lf, importer.KeepMarked)
 	return true
+}
+
+// MarkFolders gives the Library folders from before there were markers theirs, as
+// soon as the app starts. It checks nothing else.
+func (s *Service) MarkFolders(ctx context.Context) error {
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "look_only = 0 AND stand_in = 0")
+	for _, lf := range lfs {
+		keptDrive(ctx, s.Store, lf)
+	}
+	return err
 }
 
 // checkDrive adds to a folder check whether the right drive is there. A folder
