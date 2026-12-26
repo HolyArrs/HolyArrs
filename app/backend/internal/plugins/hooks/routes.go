@@ -67,6 +67,10 @@ type Handlers struct {
 	notified notifyLimit
 }
 
+// PathPrefix starts every route a plugin calls. The app-wide body limit skips
+// them, so each one checks the plugin first and then sets its own limit.
+const PathPrefix = "/api/v1/plugin-hooks/"
+
 const (
 	pollWait  = 25 * time.Second
 	answerMax = 20 << 20
@@ -185,7 +189,12 @@ func (h *Handlers) answer(hook string) http.HandlerFunc {
 			Job string `json:"job"`
 			Answer
 		}
-		if err := json.NewDecoder(io.LimitReader(r.Body, answerMax)).Decode(&in); err != nil || in.Job == "" {
+		err := json.NewDecoder(http.MaxBytesReader(w, r.Body, answerMax)).Decode(&in)
+		if big := (*http.MaxBytesError)(nil); errors.As(err, &big) {
+			webserver.Fail(w, http.StatusRequestEntityTooLarge, "the answer is too large")
+			return
+		}
+		if err != nil || in.Job == "" {
 			webserver.Fail(w, http.StatusBadRequest, `send {"job": "...", "data": ...} or {"job": "...", "error": "..."}`)
 			return
 		}
