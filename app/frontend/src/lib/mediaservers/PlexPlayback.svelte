@@ -167,7 +167,7 @@
 
 	onMount(() => {
 		void refresh();
-		const poll = window.setInterval(() => {
+		const ask = () => {
 			if (document.hidden) return;
 			// A slow answer is waited for, not asked for again.
 			if (view && !view.enabled || askedAt && performance.now() - askedAt < pollInterval * 6) return;
@@ -179,7 +179,8 @@
 				filters = { ...filters, ...dates };
 			}
 			void refresh();
-		}, pollInterval);
+		};
+		const poll = window.setInterval(ask, pollInterval);
 		// A single clock for all cards. Sampling performance.now also keeps
 		// the clock from lagging if the browser throttles the timer.
 		const tick = window.setInterval(() => {
@@ -189,7 +190,7 @@
 		const onVis = () => {
 			if (document.hidden) return;
 			clockNow = performance.now();
-			void refresh();
+			ask();
 		};
 		document.addEventListener('visibilitychange', onVis);
 		return () => {

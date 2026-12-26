@@ -240,6 +240,7 @@
 		-webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
 		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 50px -30px color-mix(in srgb, var(--shade, #000) 50%, transparent);
 		transition: transform var(--dur-slow) var(--ease-out);
+		will-change: transform;
 	}
 	/* The deeper shadow is its own layer that fades in: no shadow repaint on hover. */
 	.lift { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 2px 4px color-mix(in srgb, var(--shade, #000) 10%, transparent), 0 14px 32px color-mix(in srgb, var(--shade, #000) 20%, transparent); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); pointer-events: none; }

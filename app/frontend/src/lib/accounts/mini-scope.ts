@@ -126,32 +126,13 @@ function walk(list: CSSRuleList, out: string[]) {
 	}
 }
 
-let headQueued = false;
-
 /** Scopes every stylesheet not seen yet; cheap to call again (only new sheets are read). */
 export function ensureScope() {
 	if (!copies) {
 		copies = new CSSStyleSheet();
 		document.adoptedStyleSheets = [...document.adoptedStyleSheets, copies];
-		// Sheets that arrive later (a component's styles, a hot reload) are scoped too; ignore title/meta churn.
-		new MutationObserver((records) => {
-			let relevant = false;
-			for (const r of records) {
-				for (const n of r.addedNodes) {
-					if (n.nodeType === 1 && ((n as Element).tagName === 'STYLE' || (n as Element).tagName === 'LINK')) {
-						relevant = true;
-						break;
-					}
-				}
-				if (relevant) break;
-			}
-			if (!relevant || headQueued) return;
-			headQueued = true;
-			queueMicrotask(() => {
-				headQueued = false;
-				ensureScope();
-			});
-		}).observe(document.head, { childList: true });
+		// Sheets that arrive later (a component's styles, a hot reload) are scoped too.
+		new MutationObserver(() => ensureScope()).observe(document.head, { childList: true, subtree: true, characterData: true });
 	}
 	const out: string[] = [];
 	for (const sh of Array.from(document.styleSheets)) {

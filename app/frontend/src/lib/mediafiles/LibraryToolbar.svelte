@@ -66,9 +66,18 @@
 	]);
 	const viewOptions = $derived([{ value: 'rows', label: t('mediafiles.toolbar.rows'), icon: 'menu' }, { value: 'table', label: t('mediafiles.toolbar.banners'), icon: 'image' }, { value: 'posters', label: t('mediafiles.toolbar.posters'), icon: 'grid' }, { value: 'overview', label: t('mediafiles.toolbar.overview'), icon: 'info' }] as { value: View; label: string; icon: 'menu' | 'image' | 'grid' | 'info' }[]);
 	const viewItems = $derived<MenuItem[]>(viewOptions.map((o) => ({ label: o.label, icon: o.icon, checked: o.value === view, onselect: () => setView(o.value) })));
+	let toolbarEl = $state<HTMLElement>();
+	let stuck = $state(false);
+	function checkStuck() {
+		if (!toolbarEl) return;
+		const bar = parseFloat(getComputedStyle(toolbarEl).top) || 0;
+		stuck = window.scrollY > 0 && getComputedStyle(toolbarEl).position === 'sticky' && toolbarEl.getBoundingClientRect().top <= bar + 0.5;
+	}
 </script>
 
-<div class="toolbar" class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} use:registerPageTopbar={!phone}>
+<svelte:window onscroll={checkStuck} onresize={checkStuck} />
+
+<div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
 	{#if phone}
 		{#if shelfItems.length > 1}
 			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={loaded && !error ? countText : kindTitle} items={shelfItems} width={200} align="start" /></span>

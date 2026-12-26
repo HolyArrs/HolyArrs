@@ -414,22 +414,18 @@
 /* A pixel font is never set tight: the tracking is forced here, not by a theme. */
 [data-font-pixel], [data-font-pixel] * { letter-spacing: var(--pixel-tracking) !important; word-spacing: .2em; }
 
-/* Silhouette (lib/ui/sk): every placeholder shares one composited sweep. It is in
+/* Silhouette (lib/ui/sk): every placeholder shares one sweep. The gradient is
+   fixed to the viewport, so all tiles light up together as one band. It is in
    the layout from the first frame (so nothing moves) and fades in at 150 ms. */
 .sk {
-  position: relative; overflow: hidden;
   display: block; border-radius: var(--r-card);
   background-color: var(--sk-base);
-  animation: sk-in var(--dur-fast, 160ms) ease-out 150ms both;
-}
-.sk::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 30%, var(--sk-hi) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: sk-sweep 1.6s ease-in-out infinite;
+  background-image: linear-gradient(100deg, transparent 30%, var(--sk-hi) 50%, transparent 70%);
+  background-size: 200vw 100%; background-repeat: no-repeat; background-attachment: fixed;
+  animation: sk-sweep 1.6s ease-in-out infinite, sk-in var(--dur-fast, 160ms) ease-out 150ms both;
 }
 .sk-line { height: 12px; border-radius: calc(6px * var(--radius-scale, 1)); }
-@keyframes sk-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes sk-sweep { from { background-position: -200vw 0; } to { background-position: 200vw 0; } }
 @keyframes sk-in { from { opacity: 0; } }
 
 @media (max-width: 767px) {
@@ -474,7 +470,6 @@ html[data-vt-root]::view-transition-old(root), html[data-vt-root]::view-transiti
   [data-reveal] { transform: none !important; }
   /* Silhouette under reduced motion: no sweep, a still tinted tile. */
   .sk { background-image: none !important; animation: none !important; }
-  .sk::after { animation: none !important; display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   /* The loader (#hl) is exempt: its ring always spins. */
   /* 0s, not 1ms: every element's transition-property defaults to all, so a
@@ -493,7 +488,6 @@ html[data-motion='reduce'] [data-press][data-pressed] { transform: none; }
 html[data-motion='reduce'] [data-reveal] { transform: none !important; }
 /* Silhouette under reduced motion: no sweep, a still tinted tile. */
 html[data-motion='reduce'] .sk { background-image: none !important; animation: none !important; }
-html[data-motion='reduce'] .sk::after { animation: none !important; display: none; }
 html[data-motion='reduce']::view-transition-group(*), html[data-motion='reduce']::view-transition-old(*), html[data-motion='reduce']::view-transition-new(*) { animation: none !important; }
 /* The loader (#hl) is exempt: its ring always spins. */
 /* 0s, not 1ms: every element's transition-property defaults to all, so a

@@ -48,10 +48,8 @@
 	.loading::after {
 		content: ''; position: absolute; inset: 0;
 		background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .08) 50%, transparent 70%);
-		transform: translateX(-100%);
-		animation: aph-sweep 1.6s ease-in-out infinite;
+		background-size: 200% 100%; animation: aph-sweep 1.6s ease-in-out infinite;
 	}
-	@keyframes aph-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+	@keyframes aph-sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 	@media (prefers-reduced-motion: reduce) { .loading::after { animation: none; } }
-	:global(html[data-motion='reduce']) .loading::after { animation: none; }
 </style>

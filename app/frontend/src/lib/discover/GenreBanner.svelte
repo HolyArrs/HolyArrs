@@ -34,24 +34,9 @@
 	// The minimal look shows no backdrop, so it is never fetched.
 	const minimal = $derived(minimalLook());
 	const bg = $derived(minimal ? '' : proxied(art[0]));
-	function pauseWhenHidden(node: HTMLElement) {
-		if (typeof IntersectionObserver === 'undefined') return {};
-		let seen = true;
-		const set = () => node.toggleAttribute('data-paused', !seen || document.hidden);
-		const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; set(); });
-		io.observe(node);
-		document.addEventListener('visibilitychange', set);
-		set();
-		return {
-			destroy() {
-				io.disconnect();
-				document.removeEventListener('visibilitychange', set);
-			}
-		};
-	}
 </script>
 
-<section class="gb l{layout}" class:square class:minimal aria-label={eyebrow} data-testid="genre-banner" data-layout={layout} use:pauseWhenHidden>
+<section class="gb l{layout}" class:square class:minimal aria-label={eyebrow} data-testid="genre-banner" data-layout={layout}>
 	{#if !minimal}
 		<div class="art" aria-hidden="true">
 			{#if bg}<img src={bg} alt="" loading="lazy" decoding="async" />{/if}
@@ -102,8 +87,6 @@
 		.name { font-size: clamp(36px, 12cqw, 56px); }
 	}
 	@media (prefers-reduced-motion: reduce) { .art img { animation: none; } }
-	.gb:global([data-paused]) .art img { animation-play-state: paused; }
-	:global(html[data-motion='reduce']) .art img { animation: none; }
 	/* Minimal: a plain theme panel with no art, so the words take theme colours. */
 	.gb.minimal { color: var(--text); background: var(--surface-2); }
 	.minimal.l1 { min-height: 0; }

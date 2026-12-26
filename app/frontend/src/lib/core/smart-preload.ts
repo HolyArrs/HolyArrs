@@ -94,55 +94,24 @@ export function rowPictures(row: Element, n = NEXT_ROW_PICTURES): string[] {
 export function installRowAhead(root: ParentNode = document): () => void {
 	if (typeof IntersectionObserver === 'undefined') return () => {};
 	const seen = new WeakSet<Element>();
-	const observed = new WeakSet<Element>();
-	const observe = (el: Element) => {
-		if (observed.has(el)) return;
-		observed.add(el);
-		io.observe(el);
-	};
 	const io = new IntersectionObserver(
 		(entries) => {
 			if (!fastEnough()) return;
-			let rows: Element[] | null = null;
 			for (const e of entries) {
 				if (!e.isIntersecting || seen.has(e.target)) continue;
 				seen.add(e.target);
-				io.unobserve(e.target);
-				rows ??= [...root.querySelectorAll('[data-row]')];
+				const rows = [...root.querySelectorAll('[data-row]')];
 				const next = rows[rows.indexOf(e.target) + 1];
 				if (next) for (const src of rowPictures(next)) void preloadPicture(src);
 			}
 		},
 		{ rootMargin: '0px 0px 200px 0px' }
 	);
-	for (const el of root.querySelectorAll('[data-row]')) observe(el);
-	const pending = new Set<Element>();
-	let raf = 0;
-	const flush = () => {
-		raf = 0;
-		for (const el of pending) observe(el);
-		pending.clear();
-	};
-	const mo =
-		typeof MutationObserver === 'undefined'
-			? null
-			: new MutationObserver((records) => {
-					for (const r of records) {
-						for (const n of r.addedNodes) {
-							if (n.nodeType !== 1) continue;
-							const el = n as Element;
-							if (el.matches?.('[data-row]')) pending.add(el);
-							if (el.childElementCount > 0) {
-								for (const row of el.querySelectorAll('[data-row]')) pending.add(row);
-							}
-						}
-					}
-					if (pending.size && !raf) raf = requestAnimationFrame(flush);
-				});
+	const watch = () => root.querySelectorAll('[data-row]').forEach((el) => io.observe(el));
+	watch();
+	const mo = typeof MutationObserver === 'undefined' ? null : new MutationObserver(watch);
 	if (mo && root instanceof Node) mo.observe(root, { childList: true, subtree: true });
 	return () => {
-		if (raf) cancelAnimationFrame(raf);
-		pending.clear();
 		io.disconnect();
 		mo?.disconnect();
 	};
