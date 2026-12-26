@@ -12,13 +12,13 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// covers says whether one step holds every episode of an old copy. Only
-// then may that copy leave its spot before the step runs: a copy that also
-// holds an episode of another step would be gone if that other step then
-// fails.
-func covers(st mediafiles.PlanStep, f mediafiles.File) bool {
+// covers says whether one step, which fills these Slots, holds every episode
+// of an old copy. Only then may that copy leave its spot before the step runs:
+// a copy that also holds an episode of another step would be gone if that
+// other step then fails.
+func covers(filled []int64, f mediafiles.File) bool {
 	for _, id := range f.SlotIDs {
-		if !slices.Contains(st.TargetSlotIDs, id) {
+		if !slices.Contains(filled, id) {
 			return false
 		}
 	}
@@ -29,11 +29,11 @@ func covers(st mediafiles.PlanStep, f mediafiles.File) bool {
 // which steps should fill an episode, but a step can still fail when it
 // runs, and an old copy that holds two episodes is then the only copy of
 // the one whose step failed.
-func placedSlots(plan []mediafiles.PlanStep, res []mediafiles.PlaceResult) map[int64]bool {
+func placedSlots(plan []mediafiles.PlanStep, moving map[int][]int64, res []mediafiles.PlaceResult) map[int64]bool {
 	out := map[int64]bool{}
 	for k, st := range plan {
 		if k < len(res) && res[k].Outcome == "placed" {
-			for _, id := range st.TargetSlotIDs {
+			for _, id := range slices.Concat(st.TargetSlotIDs, moving[k]) {
 				out[id] = true
 			}
 		}
