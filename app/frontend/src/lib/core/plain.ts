@@ -2,7 +2,6 @@
 
 import type { Ask, HealthCheck } from './types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
-import { serverWords } from '#lib/core/i18n/server-words.ts';
 
 // A deleted person's row keeps their real name with an invisible separator and
 // their id after it. Shown names carry the person between two invisible marks,

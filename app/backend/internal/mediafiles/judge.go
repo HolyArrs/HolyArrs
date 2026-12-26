@@ -101,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names, info hashes or FailedOn names turned down for these Slots
+	TurnedDown    []string // what was turned down for these Slots, from TurnedDownKeys
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own

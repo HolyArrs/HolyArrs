@@ -5,12 +5,15 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
+	"slices"
 	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -84,10 +87,10 @@ func Deref(p *int) int {
 }
 
 // mountWarning says a Library folder looks like a dropped mount: it is
-// empty while the Library knows files in it. Scanning it would find
-// nothing to adopt.
-func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, entries int) string {
-	if entries > 0 {
+// empty, but for the hidden file HolyArrs keeps there, while the Library knows
+// files in it. Scanning it would find nothing to adopt.
+func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, ents []os.DirEntry) string {
+	if slices.ContainsFunc(ents, func(e os.DirEntry) bool { return !importer.IsMarker(e.Name()) }) {
 		return ""
 	}
 	var n int

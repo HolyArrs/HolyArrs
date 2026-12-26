@@ -53,7 +53,7 @@
 	.zi-ct { margin-inline-start: 4px; padding: 2px 10px; border: 0; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: 600 12px/1.4 var(--font-ui); text-decoration: none; cursor: pointer; }
 	/* Tags wrap to a second line instead of cutting a name short. */
 	.zi-tags { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-	.zi-tag { flex: none; height: 20px; padding: 0 8px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font: 600 11px/20px var(--font-ui); white-space: nowrap; }
+	.zi-tag { display: inline-flex; align-items: center; flex: none; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.zi-mode { display: inline-flex; align-items: center; gap: 2px; }
 	.zi-meta { display: flex; gap: 12px; color: var(--text-muted); }
 	.zi-desc { margin: 0; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

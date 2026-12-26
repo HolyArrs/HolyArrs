@@ -177,6 +177,7 @@ func TestCleanupWholeShowFromStoredRows(t *testing.T) {
 		execSQL(t, w, "UPDATE files SET added_at = ? WHERE id = (SELECT file_id FROM slots WHERE item_id = ?)", day(age), ids[i])
 	}
 	c := &Cleanup{Store: w.s}
+	markWatchRead(t, w, time.Now())
 	picks := func(k CleanupConditions, want int) {
 		t.Helper()
 		p, err := c.Preview(context.Background(), CleanupRule{Kind: "show", Conditions: k})
@@ -219,6 +220,7 @@ func TestCleanupNewFileOfAListedTitle(t *testing.T) {
 			execSQL(t, w, "UPDATE titles SET created_at = ? WHERE id = ?", database.FormatTime(at(-200)), id)
 			rule := saveRule(t, w, CleanupRule{GraceDays: 7, Conditions: c.lists})
 			saveRule(t, w, CleanupRule{GraceDays: 3, Conditions: asked}) // picks it too
+			markWatchRead(t, w, at(30))                                  // the media servers answer all along
 			if res, err := cl.Run(ctx, domain.System); err != nil || res.Marked != 1 {
 				t.Fatalf("first run: %+v %v", res, err)
 			}
@@ -237,5 +239,80 @@ func TestCleanupNewFileOfAListedTitle(t *testing.T) {
 				t.Fatalf("day %d: %+v %v", today, res, err)
 			}
 		})
+	}
+}
+
+// A better copy can come while its rule waits for a media server, and be older
+// than a day once that server is read again. The title still waits again, and
+// only once, instead of going on that first run.
+func TestCleanupNewFileWhileHeld(t *testing.T) {
+	for name, cond := range map[string]CleanupConditions{
+		"watch history": {LastWatchedDays: intp(0)},
+		"collection":    {InCollection: "Ask for deletion"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, movie, cl, _ := cleanupWorld(t, 8)
+			ctx := context.Background()
+			items := `{"Id":"a","Type":"Movie","ProviderIds":{"Tmdb":"603"}}`
+			p := newAskServer(t, jellyAsk(&items))
+			if cond.InCollection != "" {
+				execSQL(t, w, `UPDATE titles SET source_ids = '{"tmdb":"603"}' WHERE id = ?`, movie)
+				addAskServer(t, w, "jellyfin", p.URL)
+				cl.SetLinker(&Linker{Store: w.s, Vault: w.v})
+			}
+			saveRule(t, w, CleanupRule{GraceDays: 7, Conditions: cond})
+			start := time.Now().UTC().Add(time.Hour) // after the play above
+			at := func(days int) time.Time { return start.AddDate(0, 0, days) }
+			for _, s := range []struct {
+				day                       int
+				away                      bool // the server is not read that day
+				marked, removed, leavesOn int  // leavesOn: days after the start
+			}{{0, false, 1, 0, 7}, {5, true, 0, 0, 7}, {7, true, 0, 0, 7}, {10, false, 0, 0, 17}, {11, false, 0, 0, 17}, {18, false, 0, 1, 0}} {
+				cl.Now = func() time.Time { return at(s.day) }
+				if p.down.Store(s.away); !s.away {
+					markWatchRead(t, w, at(s.day))
+				}
+				if s.day == 7 { // the better copy came the day before
+					execSQL(t, w, "UPDATE files SET added_at = ? WHERE version_id = (SELECT id FROM versions WHERE title_id = ?)", database.FormatTime(at(6)), movie)
+				}
+				res, err := cl.Run(ctx, domain.System)
+				if err != nil || res.Marked != s.marked || res.Removed != s.removed || res.Unmarked != 0 {
+					t.Fatalf("day %d: %+v %v", s.day, res, err)
+				}
+				marks, err := listCleanupMarks(ctx, w.s.Read())
+				if m, on := marks[movie]; err != nil || on == (s.removed > 0) || on && !m.LeavesAt.Equal(at(s.leavesOn)) {
+					t.Fatalf("day %d: on the list %v, leaves at %v, want %v: %v", s.day, on, m.LeavesAt, at(s.leavesOn), err)
+				}
+			}
+		})
+	}
+}
+
+// A rule that keeps the newest episodes deletes the old ones, so soon every
+// file of a show is newer than its mark: its date stays, and the show goes.
+func TestCleanupShowThatKeepsItsNewestGoes(t *testing.T) {
+	w, show, ids, cl, _ := episodeWorld(t)
+	for range 3 { // so one pick is not more than a quarter
+		addMovie(t, w, "Other")
+	}
+	backdate(t, w)
+	execSQL(t, w, "UPDATE titles SET kind = 'show'")
+	execSQL(t, w, "UPDATE files SET state = 'gone' WHERE id IN (SELECT file_id FROM slots WHERE item_id > ?)", ids[0])
+	cl.AskedBy = func(context.Context) (map[int64][]int64, error) { return map[int64][]int64{show: {9}}, nil }
+	saveRule(t, w, CleanupRule{Kind: "show", GraceDays: 7, Conditions: CleanupConditions{AskedBy: []int64{9}}})
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", Conditions: CleanupConditions{KeepNewest: intp(1)}})
+	start := time.Now().UTC()
+	for day := range 8 {
+		now, episodes := start.AddDate(0, 0, day), 0
+		cl.Now = func() time.Time { return now }
+		if day > 0 && day%2 == 0 { // the next episode came, the one before it goes
+			episodes = 1
+			execSQL(t, w, "UPDATE files SET state = 'present', added_at = ? WHERE id = (SELECT file_id FROM slots WHERE item_id = ?)",
+				database.FormatTime(now.Add(-time.Hour)), ids[day/2])
+		}
+		res, err := cl.Run(context.Background(), domain.System)
+		if err != nil || res.RemovedEpisodes != episodes || (res.Removed == 1) != (day == 7) {
+			t.Fatalf("day %d: %+v %v", day, res, err)
+		}
 	}
 }

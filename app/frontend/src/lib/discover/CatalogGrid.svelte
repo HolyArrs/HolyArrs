@@ -40,6 +40,8 @@
 	let failed = $state(false);
 	let ask = 0;
 	let sentinel = $state<HTMLElement>();
+	/** Rows off screen are left undrawn, but only once every card has been drawn: an undrawn one counts with a guessed height, and Back would land on the wrong row. */
+	let skip = $state(false);
 	const path = $derived(catalogPath(type, filter, 1, services));
 
 	async function more() {
@@ -69,9 +71,11 @@
 	/** Back from a title: the scroll returns once the pages are in. */
 	function loaded() {
 		const y = restore;
-		if (y === undefined) return;
-		onrestored?.();
-		void tick().then(() => scrollTo({ top: y, behavior: 'instant' }));
+		if (y !== undefined) {
+			onrestored?.();
+			void tick().then(() => scrollTo({ top: y, behavior: 'instant' }));
+		}
+		if (!skip) void tick().then(() => requestAnimationFrame(() => requestAnimationFrame(() => (skip = true))));
 	}
 
 	// A new tab or filter starts over.
@@ -81,6 +85,7 @@
 			ask++;
 			busy = false;
 			failed = false;
+			skip = false;
 			if (kept?.path === p && Date.now() - kept.at < 600_000) {
 				({ cards, next } = kept);
 				loaded();
@@ -131,7 +136,7 @@
 		{/each}
 		<Button variant="plain" size="sm" onclick={() => onchange(emptyFilter())}>{t('discover.catalog.clearAll')}</Button>
 	</div>
-	<ul class="grid" aria-busy={busy}>
+	<ul class="grid" class:skip aria-busy={busy}>
 		{#each cards as raw (raw.key)}
 			{@const c = page.live(raw)}
 			{@const act = cardAction(c, page.may)}
@@ -158,6 +163,9 @@
 	.catalog { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 	.picks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--explore-item, 168px), 1fr)); gap: 22px 14px; margin: 0; padding: 0; list-style: none; }
+	/* The 4 px are for the keyboard ring: Safari cuts at the edge of the box and has no overflow-clip-margin. */
+	.grid > li { margin: -4px; padding: 4px; contain-intrinsic-size: auto 260px auto 360px; overflow-clip-margin: 24px; }
+	.grid.skip > li { content-visibility: auto; }
 	li { min-width: 0; }
 	.sentinel { height: 1px; }
 	@media (max-width: 767px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; } }

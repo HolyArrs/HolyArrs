@@ -353,7 +353,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 	for _, v := range vs {
 		known[FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = MountWarning(ctx, db, lf, len(ents))
+	p.Warning = MountWarning(ctx, db, lf, ents)
 	p.Offset, p.Total = ScanPlace(ents, after)
 	p.Offset -= min(p.Offset, len(p.Folders)) // a restarted scan's finished folders are in this part
 	// The page shows how many artist folders of this part are read, as a movie scan's.

@@ -556,7 +556,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
 			}
-			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show)
+			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show, c.it.ID)
 		}
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {
@@ -686,7 +686,8 @@ func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r
 
 // turnedDown lists names and info hashes turned down for the Slot.
 func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, error) {
-	return turnedDownNames(ctx, s.Store.Read(), slotID)
+	names, err := turnedDownNames(ctx, s.Store.Read(), slotID)
+	return mediafiles.TurnedDownKeys(names), err
 }
 
 // pauseQuietly puts the Source on its back-off pause without a History line.
