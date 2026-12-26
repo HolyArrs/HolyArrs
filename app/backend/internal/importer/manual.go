@@ -310,6 +310,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by domain.Actor) ([]ByHandResult, error) {
 	unlock := im.Store.LockFiles()
 	defer unlock()
+	defer byHandStarts()()
 	db := im.Store.Read()
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {
