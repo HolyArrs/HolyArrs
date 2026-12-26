@@ -1,0 +1,175 @@
+package importer
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// busyNow says how many imports hold an in-app update, and whether Remove is
+// refused for the download.
+func busyNow(t *testing.T, s *database.Store, downloadID int64) (updateWaits int, removeWaits bool) {
+	t.Helper()
+	n, err := mediafiles.ImportsAtWork(context.Background(), s.Read())
+	if err != nil {
+		t.Fatal(err)
+	}
+	running, err := mediafiles.ImportRunning(context.Background(), s.Read(), downloadID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n, running
+}
+
+// importJob gives the download an import Job in state.
+func importJob(t *testing.T, s *database.Store, downloadID int64, state string) {
+	t.Helper()
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec("DELETE FROM jobs"); err != nil {
+			return err
+		}
+		_, err := database.Insert(tx, "jobs", &domain.Job{Kind: KindImport, Subject: &domain.Subject{Type: "download", ID: downloadID},
+			Params: map[string]any{}, Priority: "normal", State: state, MaxAttempts: 5}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A movie import is cut short and its retry does not finish it. Nothing goes
+// on with it, so neither an update nor Remove may wait for it.
+func TestCutOffImportThatEndsHoldsNothing(t *testing.T) {
+	retry := func(im *Importer) func(*testing.T, world) {
+		return func(t *testing.T, w world) {
+			im.Store = w.s
+			if _, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	reject := func(context.Context, CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReject, Reason: "no"} }
+	for name, after := range map[string]func(*testing.T, world){
+		"refused": func(t *testing.T, w world) {
+			heldSQL(t, w, "UPDATE releases SET name = replace(name, '1080p', '2160p')")
+			retry(&Importer{})(t, w)
+		},
+		"turned down by a plugin": retry(&Importer{Check: reject}),
+		"title removed": func(t *testing.T, w world) {
+			heldSQL(t, w, "UPDATE slots SET state = 'removed', active_download_id = NULL")
+		},
+		"imported by hand": func(t *testing.T, w world) {
+			heldSQL(t, w, "UPDATE slots SET state = 'in_library', active_download_id = NULL")
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, _, _ := upgradeWorld(t, properName, properName, oldSameName)
+			heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
+			importJob(t, w.s, w.dlID, "running")
+			cutShort(t, w, "placed")
+			if n, running := busyNow(t, w.s, w.dlID); n != 1 || !running {
+				t.Fatalf("while it runs: update waits for %d, Remove refused %v", n, running)
+			}
+			after(t, w)
+			importJob(t, w.s, w.dlID, "done")
+			if n, running := busyNow(t, w.s, w.dlID); n != 0 || running {
+				t.Fatalf("afterwards: update waits for %d, Remove refused %v", n, running)
+			}
+		})
+	}
+}
+
+// Between two tries nothing is placed: an update may start, since the import
+// goes on after it. Remove still waits, as that would end the retry.
+func TestCutOffImportWaitingForItsNextTry(t *testing.T) {
+	w, _, _ := upgradeWorld(t, properName, properName, oldSameName)
+	heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
+	cutShort(t, w, "held")
+	importJob(t, w.s, w.dlID, "queued")
+	if n, running := busyNow(t, w.s, w.dlID); n != 0 || !running {
+		t.Fatalf("importing: update waits for %d, Remove refused %v", n, running)
+	}
+	heldSQL(t, w, "UPDATE slots SET state = 'needs_a_decision'") // the tries ran out
+	importJob(t, w.s, w.dlID, "failed")
+	if n, running := busyNow(t, w.s, w.dlID); n != 0 || !running {
+		t.Fatalf("gave up: update waits for %d, Remove refused %v", n, running)
+	}
+	if imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err == nil {
+		t.Fatalf("imported without being woken: %+v", imp)
+	}
+}
+
+// The Slot's own state is not enough to go by: with only the Job left, Remove
+// still waits, and an import that finished holds nothing.
+func TestRunningJobAloneHoldsBoth(t *testing.T) {
+	w := setup(t)
+	heldSQL(t, w, "UPDATE slots SET active_download_id = ?", w.dlID)
+	if imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil || imp.State != "done" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	importJob(t, w.s, w.dlID, "running")
+	if n, running := busyNow(t, w.s, w.dlID); n != 1 || !running {
+		t.Fatalf("job runs: update waits for %d, Remove refused %v", n, running)
+	}
+	if _, other := busyNow(t, w.s, w.dlID+1); other {
+		t.Fatal("another download is held too")
+	}
+	importJob(t, w.s, w.dlID, "done")
+	if n, running := busyNow(t, w.s, w.dlID); n != 0 || running {
+		t.Fatalf("job done: update waits for %d, Remove refused %v", n, running)
+	}
+}
+
+// An import by hand has no Job, so it is counted while it places the file.
+func TestImportByHandIsCountedWhilePlacing(t *testing.T) {
+	w := setup(t)
+	heldSQL(t, w, "UPDATE slots SET state = 'wanted'")
+	during := -1
+	im := &Importer{Store: w.s, SavePath: w.dl, Ops: Ops{Link: func(a, b string) error {
+		during = ByHandRunning()
+		return os.Link(a, b)
+	}}}
+	res, err := im.ImportByHand(context.Background(), []ByHandItem{{Path: filepath.Join(w.dl, relName+".mkv"), SlotID: w.slotID}}, domain.System)
+	if err != nil || len(res) != 1 || res[0].Outcome != "placed" {
+		t.Fatalf("by hand %+v %v", res, err)
+	}
+	if during != 1 || ByHandRunning() != 0 {
+		t.Fatalf("counted %d while placing, %d after", during, ByHandRunning())
+	}
+}
+
+// The same for a season pack: the plugin's answer ends it for each episode.
+func TestCutOffPackTurnedDownHoldsNothing(t *testing.T) {
+	w := showSetup(t, []int{1, 2, 3}, ep(1), ep(2), ep(3))
+	ctx := context.Background()
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE slots SET active_download_id = ? WHERE state = 'downloading'", w.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	crashAt = func(string) error { return errors.New("killed") }
+	_, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+	crashAt = nil
+	if err == nil {
+		t.Fatal("no crash")
+	}
+	importJob(t, w.s, w.dlID, "running")
+	if n, running := busyNow(t, w.s, w.dlID); n != 1 || !running {
+		t.Fatalf("while it runs: update waits for %d, Remove refused %v", n, running)
+	}
+	im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer { return CheckAnswer{Answer: CheckReject, Reason: "no"} }}
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	importJob(t, w.s, w.dlID, "done")
+	if n, running := busyNow(t, w.s, w.dlID); n != 0 || running {
+		t.Fatalf("afterwards: update waits for %d, Remove refused %v", n, running)
+	}
+}

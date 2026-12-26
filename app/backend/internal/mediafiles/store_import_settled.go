@@ -68,22 +68,27 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 	return ok, err
 }
 
-// ImportRunning reports whether HolyArrs is placing the download's files
-// right now: an import approved or placing, or a Slot of it importing.
+// ImportRunning reports whether HolyArrs is placing the download's files: its
+// import Job runs, a Slot of it is importing, or an import cut short waits to
+// go on for a Slot that still waits for this download. An import cut short
+// that no Slot waits for any more (its retry was refused, or the Slot got its
+// file elsewhere) never goes on, although its row stays placing.
 func ImportRunning(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
 	var ok bool
-	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM imports WHERE download_id = ?1 AND state IN ('approved', 'placing'))
-		OR EXISTS (SELECT 1 FROM slots WHERE active_download_id = ?1 AND state = 'importing')`, downloadID).Scan(&ok)
+	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = 'import_download' AND state = 'running'
+			AND json_extract(subject, '$.id') = ?1)
+		OR EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND (s.state = 'importing'
+			OR EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('approved', 'placing'))))`, downloadID).Scan(&ok)
 	return ok, err
 }
 
-// ImportsAtWork counts imports placing files right now and Slots importing;
-// an in-app update waits until both are zero.
+// ImportsAtWork counts the import Jobs running right now; an in-app update
+// waits until there are none. An import cut short that waits for its next try
+// does not count: it goes on after the update as after any restart, and its
+// row can stay placing for good.
 func ImportsAtWork(ctx context.Context, db *sql.DB) (int, error) {
 	var n int
-	err := db.QueryRowContext(ctx, `SELECT
-		(SELECT COUNT(*) FROM imports WHERE state = 'placing') +
-		(SELECT COUNT(*) FROM slots WHERE state = 'importing')`).Scan(&n)
+	err := db.QueryRowContext(ctx, `SELECT COUNT(*) FROM jobs WHERE kind = 'import_download' AND state = 'running'`).Scan(&n)
 	return n, err
 }
 

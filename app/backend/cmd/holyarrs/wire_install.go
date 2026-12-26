@@ -17,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/backups"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 )
@@ -79,7 +80,10 @@ func wireInstaller(c config, s *database.Store, uc *updates.Checker, bm *backups
 		PutBack: bm.StageFor,
 		Busy: func() string {
 			n, err := mediafiles.ImportsAtWork(context.Background(), s.Read())
-			if err != nil || n == 0 {
+			if err != nil {
+				n = 0
+			}
+			if n += importer.ByHandRunning(); n == 0 {
 				return ""
 			}
 			return fmt.Sprintf("%d imports", n)

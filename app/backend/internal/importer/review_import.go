@@ -124,6 +124,7 @@ func (im *Importer) ImportReviewFile(ctx context.Context, slotID, downloadID int
 	}
 	unlock := im.Store.LockFiles()
 	defer unlock()
+	defer byHandStarts()()
 	db := im.Store.Read()
 	ns, err := mediafiles.ReadNaming(ctx, db)
 	if err != nil {
