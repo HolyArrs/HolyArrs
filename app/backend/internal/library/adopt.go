@@ -361,7 +361,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	if err != nil {
 		return p, err
 	}
-	p.Warning = MountWarning(ctx, db, lf, len(ents))
+	p.Warning = MountWarning(ctx, db, lf, ents)
 	p.Flat = lf.Flat
 	// Movie folders may sit in letter, genre or collection folders.
 	all, loose := movieCandidatesLoose(lf.Path, ents, shared)

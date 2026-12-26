@@ -217,7 +217,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 	for _, v := range vs {
 		known[library.FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = library.MountWarning(ctx, db, lf, len(ents))
+	p.Warning = library.MountWarning(ctx, db, lf, ents)
 	// Show folders may sit in letter, genre or language folders.
 	all := library.ShowFolders(lf.Path, ents)
 	todo := library.AfterIn(all, after)
