@@ -91,7 +91,7 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 }
 
 // "So", "Ha", "Yo" and the Swedish "som" are everyday words: only at the end of
-// a name do they say Somali, Hausa or Yoruba (#2958).
+// a name do they say Somali, Hausa or Yoruba.
 func TestSideFilesEverydayWordIsNoLanguage(t *testing.T) {
 	for _, c := range [][3]string{
 		{"So.I.Married.an.Example.1993.1080p.mkv", "So.I.Married.an.Example.1993.srt", "M.srt"},
@@ -114,6 +114,7 @@ func TestSideFilesEverydayWordIsNoLanguage(t *testing.T) {
 		{"Movie.2016.1080p.mkv", "2_Somali.srt", "M.so.srt"},
 		{"So.Example.1993.1080p.mkv", "So.Example.1993.so.srt", "M.so.srt"},
 		{"Artist - So (1986) 1080p.mkv", "Artist - So.srt", "M.srt"},
+		{"a1b2c3.mkv", "Artist - So.srt", "M.srt"},
 		{"Movie.2016.mkv", "Movie.2016.ha-NG.srt", "M.ha.srt"},
 		{"Movie.2016.mkv", "Movie.2016.so.default.srt", "M.so.srt"},
 	} {
@@ -121,7 +122,7 @@ func TestSideFilesEverydayWordIsNoLanguage(t *testing.T) {
 			t.Errorf("%s beside %s: got %s, want %s", c[1], c[0], got, c[2])
 		}
 	}
-	for _, c := range [][2]string{{"Show.S01E02.So.Long.en.srt", "M.en.srt"}, {"Show.S01E02.So.Long.srt", "M.srt"}, {"Show.S01E02.Den.som.vet.sv.srt", "M.sv.srt"}, {"Show.S01E02.som.srt", "M.so.srt"}, {"Show.S01E02.Yo-Yo.srt", "M.srt"}} {
+	for _, c := range [][2]string{{"Show.S01E02.So.Long.en.srt", "M.en.srt"}, {"Show.S01E02.So.Long.srt", "M.srt"}, {"Show.S01E02.Den.som.vet.sv.srt", "M.sv.srt"}, {"Show.S01E02.som.srt", "M.so.srt"}, {"Show.S01E02.Yo-Yo.srt", "M.srt"}, {"Show - S01E02 - So.srt", "M.srt"}, {"Show - S01E02.so.srt", "M.so.srt"}} {
 		if got := targetsOf(sideFilesFor("/d/Show.S01E02.1080p.mkv", "/lib/M/M.mkv", []string{"/d/" + c[0]}, false, true, []string{"srt"})); got != c[1] {
 			t.Errorf("%s: got %s, want %s", c[0], got, c[1])
 		}

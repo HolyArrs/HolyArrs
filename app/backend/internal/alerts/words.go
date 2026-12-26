@@ -374,7 +374,7 @@ var words = map[string]map[string]string{
 		"summary_in": "Àwọn tó dé inú Àkójọ:", "summary_failed": "Àwọn ìgbàsílẹ̀ tó kùnà:", MomentSummary: "Àkótán ojoojúmọ́: {in} ló wọlé, {failed} ló kùnà",
 		"plugin_from": "Láti ọ̀dọ̀ {plugin}",
 		MomentArtwork: "Àwòrán èèpo yí padà", MomentGrab: "A ti fi ránṣẹ́ fún ìgbàsílẹ̀", MomentImport: "Ó wà nínú Àkójọ", MomentRename: "A ti yí orúkọ fáìlì padà", MomentAdd: "A ti fi kún un",
-		MomentDelete: "A ti pa fáìlì rẹ́", MomentDecision: "Ó nílò ìpinnu", MomentSubtitle: "Àkọlé ìsàlẹ̀",
+		MomentDelete: "A ti pa á rẹ́", MomentDecision: "Ó nílò ìpinnu", MomentSubtitle: "Àkọlé ìsàlẹ̀",
 		MomentDownloaded: "A ti gbà á sílẹ̀", MomentDownloadFailed: "Ìgbàsílẹ̀ kùnà",
 		"health_fixed": "Ìlera: a ti yanjú rẹ̀", "health_look": "Ìlera: ohun kan nílò àyẹ̀wò",
 		"in_library":    "{name} ti wà nínú Àkójọ",

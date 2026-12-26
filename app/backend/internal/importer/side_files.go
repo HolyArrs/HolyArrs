@@ -188,7 +188,7 @@ func timesIn(words []string, w string) (n int) {
 }
 
 // namesLanguage says whether the everyday word at i stands for a language: at
-// the end of the name, and not after another word ("Movie.2016.so", "2_som").
+// the end of the name, alone or right after a number ("Movie.2016.so", "2_som").
 func namesLanguage(words []string, i int) bool {
 	// "so-SO" and "ha-NG" name a country, "Yo-Yo" and "So-Called" don't.
 	if _, country, ok := strings.Cut(words[i], "-"); ok && (len(country) != 2 || strings.HasPrefix(words[i], country)) {
@@ -200,7 +200,7 @@ func namesLanguage(words []string, i int) bool {
 			return false
 		}
 	}
-	return i == 0 || strings.ContainsFunc(words[i-1], func(r rune) bool { return !unicode.IsLetter(r) })
+	return i == 0 || strings.ContainsFunc(words[i-1], unicode.IsDigit)
 }
 
 // sideWords is a file name in lower case, split into words.
