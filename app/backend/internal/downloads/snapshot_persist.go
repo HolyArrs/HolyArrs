@@ -260,7 +260,11 @@ func (p *persister) flush(ctx context.Context) error {
 	if sweep {
 		p.swept = now
 	}
-	for k := range dirty {
+	for k, w := range dirty {
+		if w.gone {
+			delete(p.written, k)
+			continue
+		}
 		p.written[k] = now
 	}
 	return nil
