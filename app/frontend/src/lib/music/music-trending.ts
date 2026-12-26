@@ -3,6 +3,7 @@ import { versioned } from '../core/pictures.ts';
 import { api, type Client } from '../core/api.ts';
 import { to } from '../core/paths.ts';
 import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+import { serverWords } from '#lib/core/i18n/server-words.ts';
 
 // Music trending: the metadata server's weekly lists (ListenBrainz worldwide, Deezer's charts per country) as artist and album rows.
 
@@ -172,7 +173,7 @@ export function releaseWords(date: string, now = new Date()): string {
 /** A card's one-line reason, by the row it is in. */
 export function musicCardNote(row: Pick<MusicRowData, 'type'>, c: MusicCardData): string {
 	const by = c.kind === 'album' && c.artist ? c.artist : '';
-	if (c.note) return c.note;
+	if (c.note) return serverWords(c.note);
 	switch (row.type) {
 		case 'fresh':
 			return [by, c.date ? releaseWords(c.date) : ''].filter(Boolean).join(' · ');
@@ -238,4 +239,10 @@ export function musicCardHref(c: MusicCardData): string {
 /** Puts the server's picture path under the app's base path. */
 export function musicImage(c: Pick<MusicCardData, 'image'>): string | null {
 	return c.image ? to(c.image.startsWith('/') ? versioned(c.image) : c.image) : null;
+}
+
+/** The genre tiles of an Explore answer (the Genres list in the Filters window). */
+export function genreTilesOf(answer: MusicExploreAnswer | null): { key: string; name: string; href: string; art: string; images?: string[]; hue: number }[] {
+	const items = (answer?.rows ?? []).filter((r) => r.shape === 'tile' || r.shape === 'grid').flatMap((r) => r.items);
+	return items.map((c) => ({ key: c.key, name: c.name, href: c.href ? to(c.href) : genreHref(c), art: c.cover || (c.image ? (musicImage(c) ?? '') : ''), hue: c.hue ?? 0, images: c.images ?? [] }));
 }

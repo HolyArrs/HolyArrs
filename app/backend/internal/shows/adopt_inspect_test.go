@@ -16,11 +16,11 @@ func TestAdoptFileInfoReadsOnlyWhenAsked(t *testing.T) {
 	root := t.TempDir()
 	af := library.AdoptEpisodeFile{Path: "Show/Season 1/Show.S01E01.1080p.WEB.mkv", Keys: [][2]int{{1, 1}}}
 	writeFile(t, filepath.Join(root, filepath.FromSlash(af.Path)), "x")
-	got := inspectAdoptFiles(root, []library.AdoptEpisodeFile{af, {Path: "Show/extra.mkv"}})
+	got := inspectAdoptFiles(root, []library.AdoptEpisodeFile{af, {Path: "Show/extra.mkv"}}, "")
 	if len(got) != 1 || got[af.Path]["inspection_size"] == nil {
 		t.Fatalf("inspected %v", got)
 	}
-	if info := adoptFileInfo(root, af, false); len(info) != 1 || info["step"] == nil {
+	if info := adoptFileInfo(root, af, false, ""); len(info) != 1 || info["step"] == nil {
 		t.Fatalf("no-read info %v", info)
 	}
 }
@@ -34,7 +34,7 @@ func TestInspectAdoptFilesReadsEveryFile(t *testing.T) {
 		writeFile(t, filepath.Join(root, filepath.FromSlash(af.Path)), strings.Repeat("x", i))
 		files = append(files, af, library.AdoptEpisodeFile{Path: fmt.Sprintf("Show/extra%d.mkv", i)})
 	}
-	got := inspectAdoptFiles(root, files)
+	got := inspectAdoptFiles(root, files, "")
 	if len(got) != 3*inspectAtOnce {
 		t.Fatalf("inspected %d files, want %d", len(got), 3*inspectAtOnce)
 	}

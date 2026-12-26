@@ -108,7 +108,7 @@ type services struct {
 	// ExtraArt and ExtraRatings read the server's stored title art and outside ratings
 	// from the metadata server; nil (or a source off there) shows neither.
 	ExtraArt func(ctx context.Context, kind, id string) (metadata.ServerArt, error)
-	// ImageBase is the metadata server's picture origin ("<server>/v1/img");
+	// ImageBase is the metadata server's picture origin ("<server>/metadata/v1/img");
 	// its sharp artist photo is the first choice for every artist picture.
 	// Empty skips it.
 	ImageBase    string
@@ -265,7 +265,9 @@ func (s *services) fill() {
 			}}
 		if s.Downloads != nil {
 			s.Search.PackReady = s.Downloads.PackReady
+			s.Search.OnTurnedDown = s.Downloads.OnTurnedDown
 			s.Search.HasDownloader = s.Downloads.HasDownloader
+			s.Search.LiveTorrents, s.Search.DownloadLive = s.Downloads.LiveTorrents, s.Downloads.IsLive
 			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
 		if s.Metadata != nil {

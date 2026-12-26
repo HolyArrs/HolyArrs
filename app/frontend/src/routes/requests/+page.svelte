@@ -280,7 +280,7 @@
 		void askLive.loadLive();
 		const readAgain = coalesce(() => void load(), 400);
 		const offs = [
-			live.on('ask', () => void load()),
+			live.on('ask', readAgain),
 			// A slot moving (a search found nothing, an import waits on a person) changes an ask's step.
 			live.on('slot', () => {
 				if (askLive.slotSoon) return;
@@ -298,6 +298,8 @@
 		return () => {
 			offs.forEach((off) => off());
 			readAgain.cancel();
+			clearTimeout(askLive.slotSoon);
+			askLive.slotSoon = undefined;
 		};
 	});
 
@@ -686,14 +688,14 @@
 	.decide { display: flex; flex-direction: column; gap: 14px; }
 	textarea.input { height: auto; padding-top: 10px; resize: vertical; }
 	.why-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-	.why-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: var(--t-footnote); font-weight: 600; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+	.why-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: var(--t-footnote); font-weight: 600; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 	.why-chip:hover { background: var(--surface-3); }
 	.why-chip[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
 	.why-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.decide-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 	.variant { min-width: 0; }
 	/* Reported problems: a small link for the owner and admins. */
-	.rp-link { display: inline-flex; margin-bottom: 10px; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.rp-link { display: inline-flex; margin-bottom: 10px; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.rp-link:hover { background: color-mix(in srgb, var(--text) 10%, var(--surface-2)); }
 	.rp-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (max-width: 767px) and (pointer: coarse) { .rp-link { min-height: 44px; } }
@@ -710,7 +712,7 @@
 	.tb.ask-one { display: none; }
 	.limit { margin: 0; }
 	.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 	.tabs::-webkit-scrollbar { display: none; }
 	.pw { position: relative; display: flex; align-items: center; flex: none; height: 32px; }
 	.pw.on .tab { background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }

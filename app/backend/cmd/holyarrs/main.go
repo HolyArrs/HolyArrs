@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/arrapi"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 
 	"io"
 	"log"
@@ -28,6 +29,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -142,8 +144,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if _, err := backups.ApplyStaged(c.ConfigDir); err != nil {
 		return fmt.Errorf("restore: %w", err)
 	}
-	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true) }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
+	release := func() {}
+	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
 		WriteCap: startup.WriteCap()})
+	release()
 	if err != nil {
 		if !needsPerson(err) {
 			return err
@@ -253,13 +257,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	loop(jobs.Loop{Name: "log_secrets", Label: "Log masking", Every: time.Minute, Run: refreshLogSecrets})
 	bm := &backups.Manager{Store: s, Dir: c.ConfigDir, Version: version, CheckKey: func(p string) error { return secrets.CheckFile(p, key) },
 		Key: key, KeyFromEnv: os.Getenv(secrets.EnvKeyFile) != "", Stop: ctx}
-	if _, err := bm.AdoptMigrationCopies(); err != nil {
-		log.Printf("backup: %v", err)
-	}
-	if err := bm.AfterStart(ctx); err != nil {
+	if err := bm.Began(ctx); err != nil {
 		return err
 	}
-	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: bm.Pass})
+	// Run also makes the backups an update leaves to do, so the app serves
+	// while they are made: hours, on a large library and a hard disk.
+	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 6 * time.Hour, Run: bm.Run})
 	if err := ensure(ctx, s, c); err != nil {
 		return fmt.Errorf("setup: %w", err)
 	}
@@ -315,9 +318,11 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, NoDownloadWaited: downloads.NoDownloadWaitedSQL, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, OnTurnedDown: dm.OnTurnedDown, NoDownloadWaited: downloads.NoDownloadWaitedSQL, LiveTorrents: dm.LiveTorrents, DownloadLive: dm.IsLive, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
+	// Check releases reads a checked torrent's files the way the stored ones are read.
+	sr.ReleaseFiles = func(ctx context.Context, rel domain.Release) (any, error) { return dm.ReleaseFilesOf(ctx, rel) }
 	// A rejected Import turned its Release down: remove the Download from
 	// its Downloader (when failed downloads are removed) and search that
 	// Slot again. The Download comes from the importer, since the Slot no
@@ -381,6 +386,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return err
 	})
+	// HolyArrs addresses set by the Docker settings are blocked in offline mode too;
+	// one pointing at any other host (the owner's own) is left alone.
+	for _, u := range []string{metadata.ServiceURL(), c.PluginListURL, c.CardListURL, c.ThemeListURL, updates.DefaultURL} {
+		outbound.AddHolyArrsURL(u)
+	}
+	if outbound.Offline() {
+		log.Printf("network: %s is on: no calls to HolyArrs servers (metadata, add-on and app updates)", outbound.EnvOffline)
+	}
 	hosted, err := metadata.NewHosted(vault)
 	if err != nil {
 		return fmt.Errorf("metadata server: %w", err)
@@ -430,7 +443,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	sr.SearchMovies = md.Search
 	lib := &library.Service{Store: s, Queue: q, Metadata: md, Live: hub, SavePath: c.SavePath, ArtistImages: pictures,
 		OwnArt:      library.OwnMusicArt{Enabled: hosted.Modes.Direct, Artists: directMusic, Deezer: musicSources.OwnPictures},
-		ImageServer: hosted.Service.Base() + "/v1/img",
+		ImageServer: hosted.Service.Base() + "/metadata/v1/img",
 		Artwork: &library.ArtworkCache{Dir: filepath.Join(c.ConfigDir, "artwork"), Allowed: library.PictureSources(hosted.Service.Base()),
 			HTTP: artworkHTTP, OwnMusic: hosted.Modes.Direct, Fallback: library.TMDBPassThrough(hosted.Service.Base()), Server: hosted.Service.Base()}}
 	lib.OwnedOn = func(ctx context.Context, kind string, ids map[string]string) ([]string, error) {
@@ -459,6 +472,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return m.AltNames(name)
 	}
 	lib.Artists, lib.DownloadRunning, lib.UnlinkDownloads = artistMD, downloads.RunningTx, downloads.UnlinkTitleTx
+	lib.SlotsDownloading, lib.ForgetMatch = downloads.SlotsDownloadingTx, forgetMatch
 	library.SetPendingDownloads(downloads.PendingDownloads(s.Read())) // storage groups count what running downloads will take
 	lib.Register(q)
 	startLibraryChores(ctx, lib, q)
@@ -483,7 +497,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	he := &health.Engine{Store: s, Version: version, StartedAt: time.Now(), UnreadUserLists: func(ctx context.Context) map[string]string { return accounts.UnreadUserLists(ctx, s.Read()) }, ConfigUnmapped: unmapped, ConfigDir: c.ConfigDir, Publish: func(topic string, data any) { hub.Publish(topic, data) },
 		Backups: backupsHealth(bm), SourcesOn: sourcesOn, SavePath: c.SavePath}
 	uc := newUpdateChecker(s)
-	switching := wireInstaller(c, s, uc, stop)
+	switching := wireInstaller(c, s, uc, bm, stop)
 	WireUpdateChecks(he, uc)
 	he.Register(q)
 	// A Source or Downloader that answers again clears its Health row at once.
@@ -529,6 +543,11 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Subtitles: searches after imports and better copies, two schedules.
 	subs := &subtitles.Service{Store: s, Live: hub, Vault: vault}
 	subs.Register(q)
+	lib.VideoReplaced = func(ctx context.Context) {
+		if pc.On(parts.Subtitles) {
+			_ = subs.QueueLook(ctx) // a timed look finds it too
+		}
+	}
 	proc := newProcessor(s, q, hub, c.SafeMode, pc, subs) // a plugin changes new files after import (held back)
 	im.OnLowSpace = he.LowSpace
 	// Slots a crash left searching go back to looking before any Job runs
@@ -618,7 +637,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return nil
 	}
 	sender := &alerts.Sender{Store: s, Vault: vault, Lang: func(ctx context.Context) string { return accounts.OwnerLanguage(ctx, s.Read()) },
-		Pictures: hosted.Service.Base() + "/v1/img"}
+		Pictures: hosted.Service.Base() + "/metadata/v1/img"}
 	sender.Tap = func(m alerts.Message) { tellPlugins(pluginEvents.Load(), m) }
 	sender.Watch(ctx)
 	go sender.RunSummary(ctx)
@@ -631,7 +650,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Langs: mediaservers.TrackLanguages{Norm: subtitles.NormLanguage, Match: subtitles.LangMatches, Three: subtitles.ThreeLetter}, Trakt: ol.TraktAuth, Simkl: ol.SimklAuth}
 	reg.AlsoWait(func() { media.Stop(); media.Wait() })
 	au.SetMediaLinks(accounts.MediaLinks{Servers: media.LinkServers, Accounts: media.ServerAccounts, Linked: media.ReadWatchHistorySoon,
-		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount, Template: media.TemplateAccount, TurnOff: media.TurnOffAccount, Plex: media.PlexServers, PlexMachine: media.PlexMachine})
+		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount, Template: media.TemplateAccount, TurnOff: media.TurnOffAccount, Plex: media.PlexServers, PlexMachine: media.PlexMachine, Owners: media.OwnerServers})
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
@@ -699,8 +718,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
+	uc.MetadataOn, uc.AddonUpdatesOn = hosted.Modes.Server, pe.AutoUpdatesOn
 	defer pe.StopAll()
-	go cardUpdates(c).Run(ctx)
+	go cardUpdates(c, pe).Run(ctx)
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
@@ -708,7 +728,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, OwnAddresses: hosted.OwnAddresses, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)
 			return t.Key, err
-		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Wetrakr: wetrakr, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
+		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/metadata/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Wetrakr: wetrakr, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
 		Log: applogs, ConfigDir: c.ConfigDir, SavePath: c.SavePath, URLBase: c.URLBase, Deps: musicSources})
 	// "Count this install" rides on every request to the metadata server.
 	a.ApplyCountryCount(ctx)
@@ -747,49 +767,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if o.ready != nil {
 		o.ready(reg, ln.Addr().String())
 	}
-	markReady(ctx, ln.Addr().String()+c.URLBase)
+	markReady(ctx, ln.Addr().String())
 	if err := <-served; err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
 	return stopReason(&restarting, switching, &exitCode)
-}
-
-func main() {
-	plugins.RunSandboxHelper()
-	if len(os.Args) > 1 && os.Args[1] == "-healthcheck" {
-		os.Exit(healthcheckCmd())
-	}
-	if len(os.Args) > 1 && (os.Args[1] == "help" || os.Args[1] == "--help" || os.Args[1] == "-h") {
-		printHelp(os.Stdout)
-		return
-	}
-	// FILE__, UMASK and PUID/PGID come first, for the server and for every
-	// command that opens the database, so a root docker exec never leaves
-	// root-owned files. Started as root on Linux this restarts as PUID:PGID.
-	if err := startup.StartRunAs(configDirArg(os.Args[1:])); err != nil {
-		log.Printf("holyarrs: %v", err)
-		os.Exit(1)
-	}
-	// After FILE__ so FILE__HOLYARRS__AUTH__APIKEY works too.
-	applyArrNames()
-	if code, ok := subcommand(os.Args[1:]); ok {
-		os.Exit(code)
-	}
-	c, err := parseFlags(os.Args[1:], os.Stderr)
-	if err != nil {
-		os.Exit(2)
-	}
-	launchUpdate(c)
-	var ex errAppExit
-	if err := run(c); errors.Is(err, errRestart) {
-		log.Printf("holyarrs: stopping so the restore is put in place on the next start")
-		os.Exit(exitRestart)
-	} else if errors.Is(err, errSwitch) {
-		switchVersion()
-	} else if errors.As(err, &ex) {
-		log.Printf("holyarrs: stopped as asked for from the controls (exit %d)", ex.code)
-		os.Exit(ex.code)
-	} else if err != nil {
-		log.Fatalf("holyarrs: %v", err)
-	}
 }

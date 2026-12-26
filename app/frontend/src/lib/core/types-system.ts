@@ -19,8 +19,14 @@ export interface UpdateInfo {
 	link?: string;
 	no_release?: boolean;
 	problem?: string;
+	/** HOLYARRS_OFFLINE is on: no update check, whatever the setting. */
+	offline?: boolean;
+	/** What calls HolyArrs's own servers now: on, off, or offline (off because of offline mode). */
+	outside?: { offline: boolean; metadata: OutsideState; addon_updates: OutsideState; update_check: OutsideState };
 	version: string;
 }
+
+export type OutsideState = 'on' | 'off' | 'offline';
 
 /** One hide from GET /api/v1/hidden: a title (tmdb_id, name) or a genre, for everyone (user_id 0) or one person. */
 export interface Hide {
@@ -82,6 +88,8 @@ export interface CalendarEntry {
 	collection?: string;
 	studio?: string;
 	cinema_date?: string;
+	digital_date?: string;
+	physical_date?: string;
 	home_date?: string;
 	length_min?: number;
 	nth?: number;

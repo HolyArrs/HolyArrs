@@ -55,7 +55,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { lang, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { miniShell } from '#lib/ui/mini-shell.svelte.ts';
 	import ThemeBackdrop from './ThemeBackdrop.svelte';
 	import MiniParticles from './MiniParticles.svelte';
@@ -154,7 +154,7 @@
 						<div class="mtoast" data-part="toast"><b>{t('accounts.theme.mini.toast')}</b><span>{t('accounts.theme.mini.toastTitle')}</span></div>
 					{/if}
 				{/snippet}
-				{#if miniShell.part}<miniShell.part {id} {k} small={!big} {topbar} />{/if}
+				{#if miniShell.part}<!-- The demo Home makes its words once: drawn again when a language's words arrive. -->{#key lang.words}<miniShell.part {id} {k} small={!big} {topbar} />{/key}{/if}
 			</div>
 		</div>
 	{/if}
@@ -176,7 +176,7 @@
 	:global(:root[dir='rtl']) .stage :global(.ui-frame) { clip-path: inset(0 0 0 calc(100% - var(--space))) !important; }
 	.shell { position: relative; z-index: 1; }
 	.shell :global(.ui-shell), .shell :global(.content) { min-height: 720px; }
-	.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: center; height: var(--topbar, 60px); padding: 0 24px; background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
+	.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: center; height: var(--topbar, 65px); padding: 0 24px; background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
 	.find { display: inline-flex; align-items: center; gap: 8px; width: min(520px, 60%); height: 40px; padding: 0 14px; border-radius: var(--r-pill); background: var(--surface-1); box-shadow: 0 0 0 var(--border-w, 1px) var(--line); color: var(--text-muted); font-size: 14px; }
 	/* The open alerts menu in the editor's preview: raised panel, a pressed row, status dots and pills, faint times, a strong divider, a link, and the shade under it. */
 	.bell { position: absolute; inset-inline-end: 24px; top: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-3); color: var(--text); }

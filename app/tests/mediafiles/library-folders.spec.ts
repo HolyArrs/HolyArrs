@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { openLibraryTab, owner, signIn } from '../helpers/helpers.ts';
+import { openLibraryTab, owner, signIn, openOwnTab } from '../helpers/helpers.ts';
 import { api, type Call } from '../helpers/api.ts';
 import { tmp } from '../helpers/data-folder.ts';
 
@@ -91,7 +91,7 @@ test('Move a show with its episode files to a second show folder from the Folder
 	const toId = await addFolderInSettings(page, call, two, 'show', 'Show shelf two');
 
 	await page.goto(`/library/${id}`);
-	await openLibraryTab(page);
+	await openOwnTab(page, 'Settings');
 	// The Folder row shows the folder's name (only when there is another folder to move to).
 	const folderRow = page.getByTestId('folder-row');
 	await expect(folderRow).toContainText('Show shelf one');
@@ -128,9 +128,9 @@ test('Move an artist with its album files to a second music folder from the Fold
 	const id = await adopt(call, fromId, name, 'mbid:a5555555-0000-4000-8000-000000000005');
 	const toId = await addFolderInSettings(page, call, two, 'music', 'Music shelf two');
 
-	const libraryTab = page.getByTestId('artist-tabs').getByRole('tab', { name: 'Library' });
+	const settingsTab = page.getByTestId('artist-tabs').getByRole('tab', { name: 'Settings' });
 	await page.goto(`/library/${id}`);
-	await libraryTab.click();
+	await settingsTab.click();
 	const folderRow = page.getByTestId('folder-row');
 	await expect(folderRow).toContainText('Music shelf one');
 	await folderRow.getByRole('button').click();
@@ -149,6 +149,72 @@ test('Move an artist with its album files to a second music folder from the Fold
 
 	// The artist's Folder row and the Library both show the new folder.
 	await page.reload();
-	await libraryTab.click();
+	await settingsTab.click();
 	await expect(page.getByTestId('folder-row')).toContainText('Music shelf two');
+});
+
+// #2709: a file marked missing while deleted episodes were left as they are is not touched by later rescans; the disk check lists it and looks for it again when asked.
+test('Look again for an episode file marked missing before the setting was changed', async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	const shelf = join(tmp, 'lf-shows-missing');
+	const name = 'Pewter Lagoon (2019)';
+	const file = (n: number) => `Season 1/Pewter.Lagoon.S01E0${n}.1080p.WEB-DL.H264-HOLYARRS.mkv`;
+	const folderId = await firstFolder(call, shelf, 'show', 'Missing shelf');
+	writeFiles(join(shelf, name), [file(1), file(2), file(3)]);
+	const id = await adopt(call, folderId, name, 'tmdb:800709');
+	const slot = async (n: number) =>
+		((await (await call('GET', `/titles/${id}/episodes`)).json()) as { episodes: { episode: number; slots: { state: string }[] }[] }).episodes.find((e) => e.episode === n)?.slots[0]?.state;
+	const rescan = async () => {
+		const r = await call('POST', `/titles/${id}/rescan`);
+		expect(r.status(), await r.text()).toBe(202);
+		const job = ((await r.json()) as { job_id: number }).job_id;
+		await expect.poll(async () => ((await (await call('GET', `/jobs/${job}`)).json()) as { State: string }).State, { timeout: 20_000 }).toBe('done');
+	};
+	const start = await slot(2);
+	expect(['in_library', 'better_wanted']).toContain(start);
+
+	rmSync(join(shelf, name, file(2)));
+	await rescan();
+	await page.goto('/settings/naming');
+	await expect(page.getByTestId('deleted-earlier-episodes')).toHaveCount(0);
+	await page.locator('#deleted-episodes').selectOption('look_again');
+	await expect(page.getByTestId('deleted-earlier-episodes')).toContainText('Files already marked missing stay as they are');
+	await page.getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Naming settings saved')).toBeVisible();
+	await rescan();
+	expect(await slot(2), 'a rescan leaves a file marked missing earlier').toBe(start);
+
+	await page.getByTestId('deleted-earlier-episodes').getByRole('link').click();
+	await page.getByRole('button', { name: `Check files against disk in ${shelf}` }).click();
+	const still = page.getByTestId('disk-still');
+	await expect(still).toContainText('Marked missing earlier: 1');
+	await expect(still).toContainText('Pewter.Lagoon.S01E02');
+	await expect(page.getByTestId('disk-ok')).toHaveCount(0);
+	await page.getByTestId('disk-fix-still').click();
+	const sure = page.getByRole('dialog').filter({ hasText: 'Look for the listed files again (1)?' }).last();
+	await sure.getByRole('button', { name: 'Look for them again' }).last().click();
+	await expect(page.getByText('Looking again for: 1')).toBeVisible();
+	await expect(still).toHaveCount(0);
+	expect(['in_library', 'better_wanted']).not.toContain(await slot(2));
+	expect(await slot(1)).toBe(start);
+	const rules = await call('PUT', '/settings/files', { look_again_deleted_episodes: false });
+	expect(rules.status(), await rules.text()).toBe(200);
+
+	// The other files go too, as when the drive is away, and are marked missing: removing the show still asks about the drive first.
+	for (const n of [1, 3]) rmSync(join(shelf, name, file(n)));
+	const again = page.getByRole('button', { name: 'Check again' });
+	await expect(async () => {
+		await again.click();
+		await expect(page.getByTestId('disk-fix-gone')).toBeVisible({ timeout: 2_000 });
+	}).toPass();
+	await page.getByTestId('disk-fix-gone').click();
+	await page.getByRole('dialog').filter({ hasText: 'Most files HolyArrs knows in this folder are gone at once.' }).last().getByRole('button', { name: 'Mark as missing' }).last().click();
+	await expect(page.getByTestId('disk-gone')).toHaveCount(0);
+	await page.getByTestId('disk-titles').getByRole('checkbox').check();
+	await page.getByTestId('disk-remove').click();
+	const remove = page.getByRole('dialog').filter({ hasText: 'Remove the ticked titles from the Library (1)?' }).last();
+	await expect(remove).toContainText('If a drive or share is not mounted, mount it first.');
+	await remove.getByRole('button', { name: 'Remove from Library' }).last().click();
+	await expect(page.getByTestId('disk-titles')).toHaveCount(0);
 });

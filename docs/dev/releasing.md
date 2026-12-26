@@ -60,7 +60,7 @@ Plugins ship apart from the app, from the `HolyArrs/HolyArrs-Plugins` repo, whic
 
    You should see the run pass `pluginkey check`. Nothing is committed.
 
-2. Run it again with `dry_run=false`. You should see the new version in `https://plugins.holyarrs.com/plugins.json`, and the run's last step verifies it.
+2. Run it again with `dry_run=false`. You should see the new version in `https://api.holyarrs.com/addons/plugins/plugins.json`, and the run's last step verifies it.
 3. To block a version, run `block.yml` the same way with `id` and `version`.
 
 See [Plugins](plugins.md) for what the job does.

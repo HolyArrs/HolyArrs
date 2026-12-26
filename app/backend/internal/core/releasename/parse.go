@@ -202,8 +202,15 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
+	// AudioUnlabelled says an audio track of a library file names no language,
+	// and VersionLanguages are those the Version it is in asks for.
+	AudioUnlabelled  bool     `json:"-"`
+	VersionLanguages []string `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
+	// SourceAudio is the main audio track the Source's own report named;
+	// it fills Audio when the release name says none.
+	SourceAudio *Audio `json:"source_audio,omitempty"`
 	// TitleYear is the matched title's year when the judge knows it (0:
 	// not known); a year trait test reads it when the name has no year.
 	TitleYear int `json:"-"`
@@ -367,6 +374,12 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
+		// "-FLUX.heb", "-FLUX heb": a Hebrew-subtitle upload of the group's
+		// release. The suffix says nothing about the audio and is not part
+		// of the group; the old apps do not read "heb" either.
+		if len(after) == 2 && strings.EqualFold(after[1], "heb") {
+			after = after[:1]
+		}
 		before := s[:i]
 		if j := strings.LastIndexAny(before, " ._()[]"); j >= 0 {
 			before = before[j+1:]
@@ -393,6 +406,14 @@ func Parse(name string, h Hints) Result {
 			r.Group = sure(after[0])
 			trailing = after[1:]
 			s = s[:i]
+		}
+	}
+	// "(2160p WEB-DL English - GROUP)": the group ends a bracket of tags. The
+	// " - GROUP" part is cut so the tags before it still read.
+	if r.Group.Value == "" {
+		if g, start, end := creditGroup(s); g != "" {
+			r.Group = sure(g)
+			s = s[:start] + s[end:]
 		}
 	}
 	bracketGroup := false

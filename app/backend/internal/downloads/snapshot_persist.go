@@ -236,6 +236,10 @@ func (p *persister) flush(ctx context.Context) error {
 			if _, err := tx.Exec("DELETE FROM dl_items WHERE gone_at IS NOT NULL AND gone_at < ?", cut); err != nil {
 				return err
 			}
+			// A hide mark the Downloader never filled in: it had no such job.
+			if _, err := tx.Exec("DELETE FROM dl_items WHERE data = '{}' AND last_change_at < ?", cut); err != nil {
+				return err
+			}
 		}
 		return nil
 	})
@@ -280,7 +284,8 @@ func (p *persister) load(ctx context.Context) (map[int64][]Job, error) {
 			return out, err
 		}
 		var j Job
-		if json.Unmarshal([]byte(data), &j) != nil {
+		// A bare row only carries a hide mark (#2547): no job to load.
+		if data == "{}" || json.Unmarshal([]byte(data), &j) != nil {
 			continue
 		}
 		j.ID = key
@@ -309,12 +314,14 @@ func matchPriority(j Job) int {
 	return 3
 }
 
+const removedByUsSQL = `SELECT count(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ? AND state = 'failed' AND updated_at >= ?`
+
 // removedByUs reports that HolyArrs itself ended this torrent's Download as
 // failed in the last few minutes (and so took it off the Downloader), so its
 // log does not say someone else removed it.
 func removedByUs(tx *sql.Tx, downloaderID int64, key string, now time.Time) bool {
 	var n int
-	_ = tx.QueryRow(`SELECT count(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ? AND state = 'failed' AND updated_at >= ?`,
+	_ = tx.QueryRow(removedByUsSQL,
 		downloaderID, strings.ToLower(key), database.FormatTime(now.Add(-10*time.Minute))).Scan(&n)
 	return n > 0
 }

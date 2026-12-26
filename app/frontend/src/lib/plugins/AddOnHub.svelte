@@ -29,6 +29,7 @@
 		rowid,
 		testid,
 		onrefresh,
+		offline = false,
 		add,
 		action,
 		art,
@@ -74,6 +75,8 @@
 		rowid: string;
 		testid: string;
 		onrefresh: () => Promise<void>;
+		/** Offline mode is on: Refresh is turned off with the note. */
+		offline?: boolean;
 		/** The + button, when there is something to add by hand. */
 		add?: { label: string; href?: string; onclick?: () => void };
 		/** The main button of one item; big in its window. */
@@ -167,7 +170,7 @@
 {/snippet}
 
 {#snippet tools()}
-	<span class="cap" data-testid="{testid}-refresh"><IconButton icon="refresh" label={t('plugins.refreshList')} class="hrefresh" disabled={refreshing} aria-busy={refreshing || undefined} onclick={refresh} /></span>
+	<span class="cap" data-testid="{testid}-refresh"><IconButton icon="refresh" label={offline ? `${t('plugins.refreshList')}: ${t('plugins.offline')}` : t('plugins.refreshList')} class="hrefresh" disabled={refreshing || offline} aria-busy={refreshing || undefined} onclick={refresh} /></span>
 	{#if filterItems.length}<span class="cap" data-testid="{testid}-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>{/if}
 	<span class="cap" data-testid="{testid}-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
 {/snippet}
@@ -196,7 +199,7 @@
 				{@const now = picked[d.id] ?? 'all'}
 				{#if d.seg}
 					{@const opts = [{ id: 'all', label: t('plugins.tabAll') } as (typeof d.options)[number], ...d.options]}
-					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg ui-seg" role="group" aria-label={d.label}>{#each opts as o (o.id)}<button type="button" class:on={now === o.id} class:ic={o.icon || o.flag || o.path || o.sq} title={o.label} aria-label={o.label} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{#if o.icon}<Icon name={o.icon} size={15} />{:else if o.flag}<svg class="sflag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.path}<svg class="spath" viewBox="0 0 24 24" aria-hidden="true">{@html o.path}</svg>{:else if o.sq}<span class="ssq {o.sq}" aria-hidden="true"></span>{/if}<span class="slabel">{o.label}</span></button>{/each}</span><span class="pick seg-pick"><select aria-label={d.label} value={now} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></span>
+					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg addon-seg" role="group" aria-label={d.label}>{#each opts as o (o.id)}<button type="button" class:on={now === o.id} class:ic={o.icon || o.flag || o.path || o.sq} title={o.label} aria-label={o.label} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{#if o.icon}<Icon name={o.icon} size={15} />{:else if o.flag}<svg class="sflag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.path}<svg class="spath" viewBox="0 0 24 24" aria-hidden="true">{@html o.path}</svg>{:else if o.sq}<span class="ssq {o.sq}" aria-hidden="true"></span>{/if}<span class="slabel">{o.label}</span></button>{/each}</span><span class="pick seg-pick"><select aria-label={d.label} value={now} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></span>
 				{:else}
 				<span class="drop"><span class="dlabel" aria-hidden="true">{d.label}</span><Menu label={d.label} variant="button" align="start" width={200} text={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].find((o) => o.id === now)?.label} items={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].map((o) => ({ label: o.label, checked: now === o.id, onselect: () => (picked = { ...picked, [d.id]: o.id }) }))} /></span>
 				{/if}
@@ -283,7 +286,7 @@
 	.pick::after { content: ''; position: absolute; top: 50%; right: 15px; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 	.field select option { background: var(--surface-1); color: var(--text); }
 	.field select:hover { border-color: var(--text-muted); }
-	.field select:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+	.field select:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 1px; }
 	.fcount { grid-column: 1 / -1; margin: calc(var(--s-1) * -1) 0 0; color: var(--text-muted); font-size: 14px; }
 	@container (max-width: 760px) { .fields { grid-template-columns: 1fr 1fr; } }
 	.plist { grid-column: 1 / -1; container-type: inline-size; }
@@ -294,7 +297,7 @@
 	.hub :global(.get), .win :global(.get) { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-1); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
 	.win :global(.get) { height: 44px; padding: 0 var(--s-5, 20px); }
 	.hub :global(.get:hover), .win :global(.get:hover) { filter: brightness(1.08); }
-	.hub :global(.get:focus-visible), .win :global(.get:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.hub :global(.get:focus-visible), .win :global(.get:focus-visible) { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; }
 	.hub :global(.get[aria-disabled='true']), .win :global(.get[aria-disabled='true']) { opacity: 0.6; cursor: default; }
 	.hub :global(.get.step), .win :global(.get.step) { background: transparent; color: var(--ok-text, var(--text)); box-shadow: inset 0 0 0 1px var(--line); }
 	@media (max-width: 767px), (pointer: coarse) { .hub :global(.get), .hub :global(.abox) { height: 44px; } }

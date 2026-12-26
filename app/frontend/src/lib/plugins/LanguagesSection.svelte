@@ -1,7 +1,7 @@
 <!-- The Languages tab of Add-ons: every language with its own Install or Remove. Any number
      of packs can be installed or removed at any time, and installed ones show in the language picker. -->
 <script lang="ts">
-	import { lang, t, type Locale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, lang, t, type Locale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { listLanguages, installLanguage, removeLanguage, packs, type LanguageRow } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -23,6 +23,7 @@
 	let rows = $state<LanguageRow[]>([]);
 	let loaded = $state(false);
 	let error = $state('');
+	let offline = $state(false);
 	let removing = $state<Locale | null>(null);
 	const owner = $derived(session.s.role === 'owner');
 	type Key = 'name' | 'country' | 'downloads' | 'size';
@@ -43,8 +44,8 @@
 	const sizeOf = (r: LanguageRow) => (r.size ? t('plugins.languageSize', { n: Math.max(1, Math.round(r.size / 1024)) }) : '');
 	const stateOf = (r: LanguageRow) => t(r.state === 'built_in' ? 'plugins.languageBuiltIn' : r.state === 'installed' ? 'plugins.languageInstalled' : r.state === 'failed' ? 'plugins.languageFailed' : 'plugins.stateNotInstalled');
 	const items = $derived.by(() => {
-		const by = new Intl.Collator(lang.value);
-		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, lang.value), country: countryOf(r.code), region: regionOf(r.code) }));
+		const by = new Intl.Collator(appLocale());
+		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, appLocale() ?? 'en'), country: countryOf(r.code), region: regionOf(r.code) }));
 		const val = (i: (typeof list)[number]) => (sort.key === 'downloads' ? (i.row.downloads ?? -1) : sort.key === 'size' ? (i.row.size ?? 0) : sort.key === 'country' ? i.country : i.local);
 		return list.sort((a, b) => {
 			const x = val(a), y = val(b);
@@ -82,7 +83,7 @@
 	function countryOf(code: string) {
 		const at = flagRegion(code);
 		try {
-			return at ? (new Intl.DisplayNames([lang.value, 'en'], { type: 'region' }).of(at) ?? '') : '';
+			return at ? (new Intl.DisplayNames([appLocale() ?? 'en', 'en'], { type: 'region' }).of(at) ?? '') : '';
 		} catch {
 			return '';
 		}
@@ -118,7 +119,9 @@
 
 	async function load() {
 		try {
-			rows = (await listLanguages()).languages;
+			const l = await listLanguages();
+			rows = l.languages;
+			offline = !!l.offline;
 			error = '';
 		} catch (err) {
 			error = message(err);
@@ -174,7 +177,7 @@
 		{#if r.code === lang.value}<span class="get step main" tabindex="-1"><Icon name="check" size={14} />{t('plugins.languageInUse')}</span>
 		{:else}<button type="button" class="get main" aria-label={t('plugins.languageUseName', { name: i.name })} aria-disabled={using === r.code} onclick={() => use(r.code)} data-testid="language-use">{#if using === r.code}<span class="spin" aria-hidden="true"></span>{/if}{t('plugins.languageUse')}</button>{/if}
 		{#if canRemove}<button type="button" class="get x" aria-label={t('plugins.removeName', { name: i.name })} title={t('plugins.removeName', { name: i.name })} aria-disabled={removing === r.code} onclick={() => drop(r.code)} data-testid="language-remove">{#if removing === r.code}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="x" size={14} />{/if}</button>{/if}
-	{:else if owner}<button type="button" class="get main" aria-label={r.state === 'failed' ? t('accounts.language.retry') : t('plugins.languageDownloadName', { name: i.name })} aria-disabled={wait} onclick={() => add(r.code)} data-testid="language-install">{#if wait}<span class="spin" aria-hidden="true"></span>{:else}<Icon name={r.state === 'failed' ? 'refresh' : 'plus'} size={14} />{/if}{t(r.state === 'failed' ? 'accounts.language.retry' : 'plugins.languageDownload')}</button>{/if}
+	{:else if owner}<button type="button" class="get main" aria-label={r.state === 'failed' ? t('accounts.language.retry') : t('plugins.languageDownloadName', { name: i.name })} aria-disabled={wait || offline} title={offline ? t('plugins.offline') : undefined} onclick={() => !offline && add(r.code)} data-testid="language-install">{#if wait}<span class="spin" aria-hidden="true"></span>{:else}<Icon name={r.state === 'failed' ? 'refresh' : 'plus'} size={14} />{/if}{t(r.state === 'failed' ? 'accounts.language.retry' : 'plugins.languageDownload')}</button>{/if}
 	</span>
 {/snippet}
 
@@ -196,7 +199,7 @@
 				<li class="cols" data-testid="language-row" data-id={i.key}>					<span class="lead"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html flagSvg(i.key)}</svg></span>
 					<span class="names" title={i.local}><span class="own">{i.local}</span>{#if i.name !== i.local}{' '}<bdi class="native" lang={i.lang}>({i.name})</bdi>{/if}</span>
 					<span class="c local">{i.country}</span>
-					<span class="n dl size">{i.row.downloads != null ? i.row.downloads.toLocaleString(lang.value) : '—'}</span>
+					<span class="n dl size">{i.row.downloads != null ? i.row.downloads.toLocaleString(appLocale()) : '—'}</span>
 					<span class="c n size">{i.fact}</span>
 					<span class="st">{@render action(i)}</span>
 				</li>
@@ -233,6 +236,7 @@
 		rowid="language-row"
 		testid="languages"
 		onrefresh={refresh}
+		{offline}
 	/>
 {/if}
 
@@ -248,7 +252,13 @@
 	/* The arrow hangs outside the label so a centred heading stays over its values. */
 	.sorter { position: relative; }
 	.arrow { position: absolute; left: 100%; padding-left: 3px; }
-	.sorter:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: 4px; }
+	.sorter:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; border-radius: 4px; }
+	/* A finger needs 44px each way: a narrow label (Size) gets a centred 44px hit area; the arrow stays on top. */
+	@media (pointer: coarse) {
+		.sorter { min-height: 44px; }
+		.sorter::after { content: ''; position: absolute; inset-block: 0; left: 50%; width: max(100%, 44px); transform: translateX(-50%); }
+		.sorter .arrow { z-index: 1; }
+	}
 	/* Every column but Name is centred: heading and values on one axis. */
 	.c, .n { text-align: center; }
 	.head > :last-child, li > .st { justify-self: center; }
@@ -267,7 +277,7 @@
 	.seg { display: inline-flex; align-items: center; height: 36px; padding: 2px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 	.seg > button, .seg :global(.trigger) { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 2px); background: none; box-shadow: none; color: var(--text-muted); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; flex: none; }
 	.seg > button.on { background: var(--surface-3, var(--surface-2)); color: var(--text); }
-	.seg > button:focus-visible, .seg :global(.trigger:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+	.seg > button:focus-visible, .seg :global(.trigger:focus-visible) { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 1px; }
 	.sflag { width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line-strong); }
 	/* Compact steps, matched to the hub's filter row (fit-row.ts): smaller text, then no names, then one flag picker. */
 	.one { display: none; position: relative; align-items: center; gap: 6px; height: 36px; padding: 0 28px 0 10px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }

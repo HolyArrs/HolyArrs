@@ -78,12 +78,14 @@ type Current struct {
 	Group      string
 	Fix        int
 	ImportedAt time.Time
-	// Download is the name of the download the file came from ("": not
-	// known); a Release of the same name is never better (sameRelease).
-	Download string
+	// Download names the download the file came from, Release the file itself
+	// ("": not known); a Release of either name is never better (sameRelease).
+	Download, Release string
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
+	// Edition is the existing file's recorded edition ("": not known).
+	Edition string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
 	parse *releasename.Result
@@ -99,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names or info hashes turned down for these Slots
+	TurnedDown    []string // names, info hashes or FailedOn names turned down for these Slots
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
@@ -120,6 +122,7 @@ type SlotSet struct {
 	// their lengths is known (RuntimeMinutes 0): the fake-size floor then
 	// counts Checks.EpisodeMinutes for each.
 	FloorEpisodes int
+	OtherCopy     int // what another copy of the Item takes (see OtherCopies)
 	// Checks are the early and fake-size checks (4.3.5); the zero value
 	// checks nothing.
 	Checks Checks
@@ -137,6 +140,10 @@ type Checks struct {
 	// EpisodeMinutes is the length taken for an episode of unknown length
 	// by the fake-size floor (default 20).
 	EpisodeMinutes int
+	// NameShowsAudio refuses a Release whose name does not clearly show the
+	// audio language the Version needs (DUAL or MULTI with no language read),
+	// instead of leaving it to the inspected file at import.
+	NameShowsAudio bool
 }
 
 // Reason is one line of a Verdict.
@@ -175,6 +182,10 @@ type Verdict struct {
 	PolicyHold     bool   `json:"-"`
 	// PolicyBatch is the provider whose answer to the same batch could have shaped this verdict's rank or rivals, even with no advice on it. Never stored; settlement checks it.
 	PolicyBatch string `json:"-"`
+
+	// AudioUnsure: the name does not prove an audio language the Version
+	// needs (MULTI, DUAL or no language word); ranking puts names that prove it first.
+	AudioUnsure bool `json:"-"`
 
 	sizeOff int64 // distance from the middle of the size band, for ranking
 	// originalOnly: the language step passed only on the original language
@@ -662,7 +673,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("hard", "gate", "fail", "the Title is not out yet", 0)
 	}
-	if slices.Contains(set.TurnedDown, rel.Name) || (rel.InfoHash != "" && slices.Contains(set.TurnedDown, rel.InfoHash)) {
+	if rel.TurnedDownIn(set.TurnedDown) {
 		v.add("hard", "turned_down", "fail", "this Release was turned down for this Slot before", 0)
 	} else {
 		v.add("hard", "turned_down", "pass", "not turned down before", 0)
@@ -687,6 +698,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.Step = &StepRef{Index: idx, Name: step}
 		v.add("step", "allowed", "pass", StepWord(step)+" is allowed", 0)
 	}
+	v.leaveToOtherCopy(rel, rules, set.OtherCopy)
 
 	// 4. Better than what we have.
 	if set.Current != nil && v.Step != nil {

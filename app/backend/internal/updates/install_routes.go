@@ -6,6 +6,8 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -20,6 +22,9 @@ type InstallView struct {
 	// CheckOn says HolyArrs asks about new versions at all ("Tell me about
 	// new versions"); off means no update request and no installs.
 	CheckOn bool `json:"check_on"`
+	// Offline is HOLYARRS_OFFLINE=on: no update request, whatever CheckOn
+	// was set to.
+	Offline bool `json:"offline,omitempty"`
 	// Source is "image" or "update": where the running program came from.
 	Source string `json:"source"`
 	// Previous is the version "Go back" returns to ("" when none).
@@ -44,7 +49,7 @@ func (h *Handlers) installRoutes(m *http.ServeMux) {
 func (h *Handlers) View(ctx context.Context) InstallView {
 	c := h.Checker
 	mode, locked := c.Mode(ctx)
-	v := InstallView{Available: c.CanInstall(), Mode: mode, ModeLocked: locked, CheckOn: c.updateOn(ctx), Source: "image", Running: c.Version, Progress: Progress{Phase: PhaseIdle}}
+	v := InstallView{Available: c.CanInstall(), Mode: mode, ModeLocked: locked, CheckOn: c.updateOn(ctx), Offline: outbound.Offline(), Source: "image", Running: c.Version, Progress: Progress{Phase: PhaseIdle}}
 	if in := c.Installer; in != nil {
 		v.Launch = in.Launch()
 		v.Progress = in.Progress()
@@ -83,17 +88,56 @@ func (h *Handlers) installNow(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))
 }
 
+// goBack returns to the previous version. When that version cannot read the
+// data any more, the data from before the update goes back too: the answer is
+// then 409 with that data's time until the owner agrees to it.
 func (h *Handlers) goBack(w http.ResponseWriter, r *http.Request) {
 	in := h.Checker.Installer
 	if in == nil {
 		webserver.Fail(w, http.StatusConflict, "In-app updates are not available in this build.")
 		return
 	}
-	if err := in.GoBack(); err != nil {
+	var body struct {
+		Data bool `json:"data"`
+	}
+	if !webserver.DecodeOptional(w, r, &body, `send nothing, or {"data": true} to put back the data from before the update too`) {
+		return
+	}
+	old, err := in.BackNeeds(r.Context())
+	if err != nil {
+		webserver.Fail(w, http.StatusConflict, err.Error())
+		return
+	}
+	if old != nil {
+		if !mayPutBack(w, r) {
+			return
+		}
+		if !body.Data {
+			webserver.WriteJSON(w, http.StatusConflict, map[string]any{"data_from": old.At,
+				"error": `the update changed how the data is stored, so the data from before it has to go back too; send {"data": true} to agree`})
+			return
+		}
+		if who, ok := webserver.From(r.Context()); ok && who.Via == "session" && !accounts.RecentLocal(r) {
+			webserver.WriteJSON(w, http.StatusForbidden, map[string]string{"error": "confirm your local password again before using this route", "code": "reauth"})
+			return
+		}
+	}
+	if err := in.GoBack(r.Context(), old); err != nil {
 		webserver.Fail(w, http.StatusConflict, err.Error())
 		return
 	}
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))
+}
+
+// mayPutBack says the caller may put older data in place, as for restoring a
+// backup: the owner, signed in. Otherwise it has answered. As there, a browser
+// session confirms its password too, once the owner has said yes.
+func mayPutBack(w http.ResponseWriter, r *http.Request) bool {
+	if who, ok := webserver.From(r.Context()); ok && who.Role != webserver.RoleOwner {
+		webserver.Fail(w, http.StatusForbidden, "only the owner can put back the data from before the update")
+		return false
+	}
+	return webserver.RequireStrong(w, r)
 }
 
 func (h *Handlers) setMode(w http.ResponseWriter, r *http.Request) {

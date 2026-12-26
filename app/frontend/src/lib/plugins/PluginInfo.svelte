@@ -208,7 +208,7 @@
 	/* The buttons are pills, like the card's Install; every action button has the same size, padding, type and radius. */
 	.pills :global(.ui-btn) { box-sizing: border-box; height: 32px; min-height: 32px; min-width: 0; padding: 0 14px; gap: 5px; font-size: 13px; font-weight: 600; line-height: 1; }
 	.pills :global(.ui-btn svg) { width: 14px; height: 14px; }
-	.pills :global(.ui-btn) { border-radius: var(--r-pill); }
+	.pills :global(.ui-btn) { border-radius: var(--r-btn); }
 	/* Detail chips: always one row. Narrower dialogs get smaller chips; the repo name, then downloads, shorten with an ellipsis; Contact turns to its icon on a phone. */
 
 	.stars { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -227,7 +227,7 @@
 	/* Source chip: the one link to the plugin's repo, so it reads as a button. */
 	.src { font: inherit; border: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 24px; max-width: 100%; padding: 0 var(--cpx, 10px); border-radius: var(--r-pill); background: var(--surface-1); font-size: var(--cfs, inherit); white-space: nowrap; box-shadow: 0 0 0 1px var(--line-strong); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; }
 	.src:hover { background: var(--surface-2); box-shadow: 0 0 0 1px var(--text-muted, var(--line-strong)); }
-	.src:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+	.src:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; }
 	.src .rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.gh, .out { flex: none; }
 	.out { opacity: 0.6; }
@@ -279,7 +279,7 @@
 	.factline .stars { margin-inline-start: 6px; }
 	.clean :global(.scopes .warn) { padding: 8px 10px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--wait) 10%, var(--surface-1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wait) 28%, var(--line)); color: var(--text); }
 	.clean :global(.scopes .warn svg) { color: var(--wait); }
-	.clean .acts :global(.ui-btn) { height: 32px; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
+	.clean .acts :global(.ui-btn) { height: 32px; min-height: 32px; padding: 0 14px; border-radius: var(--r-btn); font-size: 13px; font-weight: 600; }
 	.clean .acts :global(.ui-btn.primary) { background: var(--accent-fill, var(--accent)); }
 	.clean .acts :global(.dtools) { display: inline-flex; gap: 8px; }
 	.clean .acts :global(.dtools .ui-ibtn), .clean .acts :global(.dtools .trigger) { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
@@ -308,8 +308,8 @@
 	.also :global(svg) { flex: none; margin-top: 2px; }
 	.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
 	.tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; min-height: 40px; border: 0; background: none; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color 150ms ease; }
-	.tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
-	.tabs button:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: -2px; border-radius: 6px; }
+	.tabs button.on { color: var(--text); border-bottom-color: var(--text); }
+	.tabs button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; border-radius: 6px; }
 	/* Every pane sits in one grid cell, so the window keeps the height of its tallest pane and never jumps between tabs. */
 	.panes { display: grid; min-width: 0; }
 	.pane { grid-area: 1 / 1; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
@@ -326,10 +326,13 @@
 	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }
-	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: none; }
+	.dhead { flex-wrap: wrap; }
+	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: 0 1 auto; min-width: 0; justify-content: flex-end; }
+	/* The name keeps room for a few words; actions that would squeeze it below that move to their own row. */
+	@media (min-width: 768px) { .who { flex: 1 1 14rem; } }
 	@media (max-width: 767px) {
-		.dhead { flex-wrap: wrap; }
 		.dhead > .acts { margin-inline: 0 -48px; flex: 1 1 100%; }
-		.dhead > .acts :global(.ui-btn) { flex: 1; height: 40px; min-height: 40px; }
+		/* Each button keeps its whole label: rows fill edge to edge and wrap, never squeeze a label to "S…". */
+		.dhead > .acts :global(.ui-btn) { flex: 1 1 auto; height: 40px; min-height: 40px; }
 	}
 </style>

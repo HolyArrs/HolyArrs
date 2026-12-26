@@ -16,7 +16,7 @@
 	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
-	import { hideReconnecting, loaderReady, navEnded, navWatch, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
+	import { hideReconnecting, loaderReady, navEnded, navWatch, pollVisible, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
 	import ReconnectPill from './(frame)/ReconnectPill.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Words from '#lib/ui/Words.svelte';
@@ -37,13 +37,15 @@
 	import { playbackSources, forgetPlaybackSources, refreshPlaybackSources } from '#lib/mediaservers/index.ts';
 	import { navigateWithTransition } from '#lib/core/motion.ts';
 	import { loadUISettings } from '#lib/core/trailer/autoplay.svelte.ts';
-	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
+	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, topBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
 	import { installHeroPrefetch } from '#lib/metadata/index.ts';
 	import { idlePages, installRowAhead } from '#lib/core/smart-preload.ts';
 	import { preloadHero } from '#lib/core/tmdb-image.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import AppShell from './(frame)/AppShell.svelte';
+	import { pageTopbar } from '#lib/core/top-crumbs.svelte.ts';
+	import { resolveTopbarState } from './(frame)/topbar-state.ts';
 	import PosterWall from './(frame)/PosterWall.svelte';
 	import Sidebar from './(frame)/Sidebar.svelte';
 	import Avatar from '#lib/ui/Avatar.svelte';
@@ -89,6 +91,7 @@
 		if (need === 'manage') return session.can('manage_library') || session.can('approve') || session.can('settings');
 		if (need === 'settings') return session.can('settings');
 		if (need === 'owner') return session.s.role === 'owner';
+		if (need === 'owner_or_admin') return session.s.role === 'owner' || session.s.role === 'admin';
 		return session.can(need);
 	}
 
@@ -99,10 +102,10 @@
 		if (!settingsOn) return;
 		void refreshSettingsStatus();
 		const off = live.on('source', () => void refreshSettingsStatus());
-		const t = setInterval(() => void refreshSettingsStatus(), 120_000);
+		const stop = pollVisible(refreshSettingsStatus, 120_000);
 		return () => {
 			off();
-			clearInterval(t);
+			stop();
 		};
 	});
 
@@ -118,7 +121,7 @@
 			.map(([k]) => k)
 	);
 	$effect(() => {
-		if (session.s.state !== 'signed_in' || !allowed('owner')) {
+		if (session.s.state !== 'signed_in' || !allowed('owner_or_admin')) {
 			forgetPlaybackSources();
 			return;
 		}
@@ -377,7 +380,9 @@
 		if (!pagesFor) return;
 		const read = () => void refreshPluginPages();
 		read();
-		const t = setInterval(read, 60_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') read();
+		}, 60_000);
 		window.addEventListener('focus', read);
 		return () => {
 			clearInterval(t);
@@ -479,13 +484,21 @@
 		else void goto(to(openingHere()), { replace: true }).finally(() => (openingAtRoot = false));
 	});
 
+	const shellVisible = $derived(!bare && ready && !firstRunWelcome && !(session.s.setupOpen && path !== '/login') && !toOpening);
+	const topbarState = $derived(resolveTopbarState({ shellVisible, topHidden, pageTopbarActive: pageTopbar.active, barHidden: topBar.hidden }));
+	$effect(() => {
+		document.documentElement.dataset.topbar = topbarState;
+		return () => {
+			delete document.documentElement.dataset.topbar;
+		};
+	});
+
 	// Which parts are on: asked on page changes and every minute.
 	$effect(() => {
 		void path;
 		if (session.s.state !== 'signed_in') return;
 		void refreshParts();
-		const t = setInterval(() => void refreshParts(), 60_000);
-		return () => clearInterval(t);
+		return pollVisible(refreshParts, 60_000);
 	});
 
 	// Requests counts: asks waiting for people who approve, else unread messages. A derived flag, so the Parts answer arriving does not ask a second time.
@@ -494,8 +507,7 @@
 		void path;
 		if (!inboxOn) return;
 		void refreshInbox();
-		const t = setInterval(() => void refreshInbox(), 60_000);
-		return () => clearInterval(t);
+		return pollVisible(refreshInbox, 60_000);
 	});
 
 	// Movies that need a decision (staff only), shown on Downloads.
@@ -505,10 +517,10 @@
 		if (!decisionsOn) return;
 		void refreshDecisions();
 		const off = live.on('slot', () => void refreshDecisions());
-		const t = setInterval(() => void refreshDecisions(), 60_000);
+		const stop = pollVisible(refreshDecisions, 60_000);
 		return () => {
 			off();
-			clearInterval(t);
+			stop();
 		};
 	});
 
@@ -617,7 +629,7 @@
 	<a class="skip" href="#main">{t('frame.layout.skip')}</a>
 	<!-- Background behind every page: plain by default, or this Library's posters (Settings > Appearance). Settings home draws its own. -->
 	{#if backdrop.value === 'posters' && path !== '/settings' && !minimalLook()}<PosterWall />{/if}
-	<AppShell {collapsed} {overlay} onscrim={() => closeOverlay()}>
+	<AppShell {collapsed} {overlay} {topbarState} onscrim={() => closeOverlay()}>
 		{#snippet sidebar()}
 			<Sidebar
 				id="sidebar"
@@ -720,7 +732,7 @@
 	   restyle the whole page twice (about 28ms each on Settings) as the bell and the picture changed class. */
 	:global(.ui-sidebar.collapsed .foot) { flex-direction: column; align-items: stretch; }
 	.alerts-bell.only { align-self: flex-start; margin-inline-start: calc((var(--sidebar-collapsed) - 20px - 34px) / 2); }
-	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); }
+	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r-btn); color: var(--text-muted); }
 	.alerts-bell:hover, .alerts-bell[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
 	.alerts-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.alerts-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: calc(8px * var(--radius-scale, 1)); display: grid; place-items: center; font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--bg); background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); }

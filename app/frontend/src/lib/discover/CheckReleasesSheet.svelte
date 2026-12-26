@@ -35,10 +35,14 @@
 	}
 
 	const empty: ReleasePage = { releases: [], total: 0, limit: 0, offset: 0, running_job_ids: [] };
+	// Each row keeps the id of the check that listed it: after Search again the old rows stay until the new check's list is shown, and their numbers are still the old check's.
+	type Listed = ReleaseView & { checkId: number };
+	const checkOf = (r: ReleaseView) => (r as Listed).checkId;
+	const listedBy = (id: number, p: ReleasePage): ReleasePage => ({ ...p, releases: p.releases.map((r): Listed => ({ ...r, checkId: id })) });
 	async function listNow(): Promise<ReleasePage> {
 		const id = checkId;
 		if (!id) return empty;
-		const p = await api.get<ReleasePage>(`/releases/check/${id}`);
+		const p = listedBy(id, await api.get<ReleasePage>(`/releases/check/${id}`));
 		return id === checkId ? p : listNow();
 	}
 	const check: ReleaseCheck = {
@@ -61,8 +65,9 @@
 			return r.job_ids;
 		},
 		async pick(r) {
-			onpick(r, rulesId, checkId);
-		}
+			onpick(r, rulesId, checkOf(r));
+		},
+		filesPath: (r) => `/releases/check/${checkOf(r)}/files/${r.id}`
 	};
 </script>
 
@@ -79,6 +84,6 @@
 
 <style>
 	.cr-rules { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }
-	.cr-rules select { height: 34px; max-width: 100%; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
+	.cr-rules select { height: 34px; max-width: 100%; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
 	@media (pointer: coarse) { .cr-rules select { height: 44px; } }
 </style>

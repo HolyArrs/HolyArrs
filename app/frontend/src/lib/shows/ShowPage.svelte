@@ -5,13 +5,12 @@
 	// Show detail page: episodes by season, staff tools, requests and history.
 	import Button from '#lib/ui/Button.svelte';
 	import { OwnTitleField, ownName } from '#lib/mediafiles/index.ts';
-	import AskedByLine from '#lib/ui/AskedByLine.svelte';
+	import TitleInfoMenu from '#lib/ui/TitleInfoMenu.svelte';
 	import { loadAskedBy, type AskedByAnswer } from '#lib/ui/asked-by.ts';
 	import TitleHero, { richMetadata, shortFolder, type RichMeta } from '#lib/ui/TitleHero.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import FollowButton from '#lib/ui/FollowButton.svelte';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
-	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import { pluginPages, withPluginActions, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -27,7 +26,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
-	import { LeavingBadge, RenamePreview, ShowDeleteDialog, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
+	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
 	import ShowVersions from './ShowVersions.svelte';
@@ -143,6 +142,7 @@
 	const heroKind = $derived(show?.missing ? 'missing' : show?.in_library ? 'in_library' : show?.not_out_yet ? 'coming_soon' : 'missing');
 	// Staff also see how many episodes are missing.
 	const heroWords = $derived(audienceStatus(!staff && show?.in_library ? 'in_library' : heroKind, staff ? 'staff' : 'member', { tracked: true, titleKind: 'show' }));
+	let matchOpen = $state(false);
 	let actionPages = $state<PluginPageEntry[]>([]);
 	void pluginPages().then((p) => (actionPages = p));
 	const heroItems = $derived<MenuItem[]>([
@@ -152,6 +152,7 @@
 		{ label: t('shows.page.edit'), icon: 'tools', onselect: openEdit },
 		{ label: t('shows.page.renameFiles'), icon: 'copy', onselect: openRename },
 		{ label: t('shows.page.refreshMenu'), icon: 'refresh', onselect: refresh, disabled: refreshing },
+		{ label: t('mediafiles.match.title'), icon: 'pencil', onselect: () => (matchOpen = true) },
 		{ label: t('shows.page.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${title.id}`) },
 		{ kind: 'separator' },
 		{ label: t('shows.page.deleteShow'), icon: 'trash', destructive: true, onselect: () => deleter?.open() }
@@ -537,19 +538,17 @@
 	vtName={artName(title.id)}
 >
 	{#snippet byline()}
-		<AskedByLine {askers} />
-		<LeavingBadge titleId={title.id} />
 		{#if show?.next_air_date}<span data-testid="next-episode"><b>{t('shows.page.nextEpisode')}</b> {nextWords}</span>{/if}
 		{#if staff}<span class="tp-progress" data-testid="show-progress">{showProgress(show)}</span>{/if}
 	{/snippet}
 	{#snippet actions()}
 		{#if staff}
 			<ActionButton icon="library" label={t('shows.page.goLibrary')} caption={t('shows.page.inLibraryCaption')} primary onclick={toLibrary} data-testid="hero-library" />
-			<ActionMenu label={t('shows.page.moreActions')} caption={t('shows.page.more')} icon="more" items={moreItems} />
+			<TitleInfoMenu titleId={title.id} {askers} items={moreItems} label={t('shows.page.moreActions')} caption={t('shows.page.more')} />
 		{:else if session.can('ask')}
 			<ActionButton icon="wish" label={t('shows.page.askSeasons')} primary onclick={askMore} data-testid="ask-seasons-more" />
 		{/if}
-		{#if !staff && moreItems.length}<ActionMenu label={t('shows.page.moreActions')} caption={t('shows.page.more')} icon="more" items={moreItems} />{/if}
+		{#if !staff}<TitleInfoMenu titleId={title.id} {askers} items={moreItems} label={t('shows.page.moreActions')} caption={t('shows.page.more')} />{/if}
 		<FollowButton titleId={title.id} kind="show" />
 	{/snippet}
 </TitleHero>
@@ -694,6 +693,7 @@
 </div>
 
 {#if staff}
+	<ChangeMatchSheet bind:open={matchOpen} titleId={title.id} name={title.provider_name || title.name} year={title.year} kind="show" source={title.show?.details_source} ondone={onchange} />
 	<ShowDeleteDialog bind:this={deleter} titleId={title.id} name={title.name} ondone={deleted} />
 {/if}
 

@@ -88,7 +88,7 @@ export function isIncomplete(v: unknown): boolean {
 }
 
 // Browsing answers that leave out hidden titles.
-const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup)/;
+const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup|music\/artists)/;
 
 // One shared client per page; same-path GETs in flight or fresh are answered from one request.
 export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: () => EarlyAsks | undefined = bootAsks) {
@@ -200,6 +200,8 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 		return data as T;
 	}
 
+	const unfinished = (v: unknown) => isIncomplete(v) || isFilling(v) || (!!v && typeof v === 'object' && (v as { building?: unknown }).building === true);
+
 	const shared = new Map<string, { p: Promise<unknown>; done: number; keep: number }>();
 
 	function start(path: string, entry: { keep: number }): Promise<unknown> {
@@ -215,7 +217,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			entry.p.then(
 				(v) => {
 					entry.done = Date.now();
-					if (isIncomplete(v) || isFilling(v) || (!!v && typeof v === 'object' && (v as { building?: unknown }).building === true)) entry.keep = 0;
+					if (unfinished(v)) entry.keep = 0;
 				},
 				() => shared.get(path) === entry && shared.delete(path)
 			);
@@ -265,16 +267,18 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			shared.clear();
 		},
 		changes: () => changes,
-		forget: () => {
-			shared.clear();
+		/** Clears the shared answers; addresses starting with one of `keep` stay. */
+		forget: (keep: readonly string[] = []) => {
+			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
 			dropEarly();
 		},
-		warm<T>(path: string, keep: number): Promise<T> {
+		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */
+		warm<T>(path: string, keep: number, lend = false): Promise<T> {
 			const answer = get<T>(path);
 			const hit = shared.get(path);
 			hit?.p.then(
-				() => {
-					if (hit.keep > 0 && hit.keep < keep) hit.keep = Math.min(keep, KEEP_MAX);
+				(v) => {
+					if ((hit.keep > 0 || (lend && !unfinished(v))) && hit.keep < keep) hit.keep = Math.min(keep, KEEP_MAX);
 				},
 				() => {}
 			);

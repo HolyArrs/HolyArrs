@@ -3,11 +3,27 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
+	import type { IconName } from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Popover from '#lib/ui/Popover.svelte';
 	import { onMount } from 'svelte';
+	// Below ~520px the mode switch uses short labels; the full label stays as the name.
+	let short = $state(false);
+	let modeEl: HTMLElement | undefined = $state();
+	onMount(() => {
+		const mq = window.matchMedia('(max-width: 519px)');
+		short = mq.matches;
+		const on = (e: MediaQueryListEvent) => (short = e.matches);
+		mq.addEventListener('change', on);
+		return () => mq.removeEventListener('change', on);
+	});
+	$effect(() => {
+		void short;
+		const full = [t('library.stats.files'), t('library.stats.watched')];
+		modeEl?.querySelectorAll('button').forEach((b, i) => { b.setAttribute('aria-label', full[i]); b.title = full[i]; });
+	});
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { bytes, ago } from '#lib/core/format.ts';
@@ -158,7 +174,10 @@
 <LibraryToolPage title={t('library.stats.title')}>
 	{#snippet bar()}
 		<span class="tp-gap"></span>
-		<SegmentedControl size="sm" label={t('library.stats.title')} options={[{ value: 'files', label: t('library.stats.files') }, { value: 'watched', label: t('library.stats.watched') }] as { value: Tab; label: string }[]} value={tab} onchange={pickTab} testid="stats-tab" />
+		{#if tab === 'files' && !error && loaded && kinds.length > 1 && !(shown.files === 0 && kinds.every((k) => k.files === 0))}
+			<div class="sm-kind"><SegmentedControl size="sm" fit label={t('library.stats.kind')} options={kinds.map((k) => ({ value: k.kind, label: t('library.stats.kind.' + k.kind), icon: ({ movies: 'film', shows: 'tv', music: 'music' } as Record<string, IconName>)[k.kind] }))} bind:value={kind} testid="stats-kind" /></div>
+		{/if}
+		<div class="sm-mode" bind:this={modeEl}><SegmentedControl size="sm" label={t('library.stats.title')} options={[{ value: 'files', label: short ? t('library.stats.filesShort') : t('library.stats.files') }, { value: 'watched', label: short ? t('library.stats.watchedShort') : t('library.stats.watched') }] as { value: Tab; label: string }[]} value={tab} onchange={pickTab} testid="stats-tab" /></div>
 	{/snippet}
 
 {#if tab === 'files'}
@@ -169,9 +188,6 @@
 	{#if !shown || shown.files === 0 && kinds.every((k) => k.files === 0)}
 		<EmptyState icon="gauge" title={t('library.stats.empty')} text={t('library.stats.emptyText')} />
 	{:else}
-		{#if kinds.length > 1}
-			<SegmentedControl size="sm" label={t('library.stats.kind')} options={kinds.map((k) => ({ value: k.kind, label: t('library.stats.kind.' + k.kind) }))} bind:value={kind} testid="stats-kind" />
-		{/if}
 		<div class="tiles" data-testid="stats-totals">
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.titles')}</span><b>{shown.titles.toLocaleString()}</b></div>
 			<div class="tp-sheet tile"><span class="lab">{t('library.stats.fileCount')}</span><b>{shown.files.toLocaleString()}</b></div>
@@ -225,7 +241,7 @@
 						<span class="av" aria-hidden="true">{(p.user_name || p.name).slice(0, 1).toUpperCase()}</span>
 						<div class="who">
 							<span class="name">{p.linked && p.user_name ? p.user_name : p.name}</span>
-							<span class="tp-sub">{p.server}{p.linked && p.user_name && p.user_name !== p.name ? ` · ${p.name}` : ''}{#if !p.linked} <span class="chip">{t('library.stats.notLinked')}</span>{/if}</span>
+							<span class="tp-sub">{p.server}{p.linked && p.user_name && p.user_name !== p.name ? ` · ${p.name}` : ''}{#if !p.linked}{' '}<span class="chip">{t('library.stats.notLinked')}</span>{/if}</span>
 						</div>
 						<span class="counts">
 							<span>{unitWord('movie', p.movies, t)}</span>
@@ -249,7 +265,7 @@
 	{#if fileRows.length}
 		<div class="check">
 			<Button variant="secondary" icon="refresh" onclick={checkFiles} disabled={checking} busy={checking} data-testid="stats-check">{t('updates.band.checkNow')}</Button>
-			<span role="status">{#if checking}{t('home.checking')} · {/if}{#if checking || results.length}{tn('mediafiles.unit.file', results.length)}{/if}</span>
+			<span role="status">{#if checking}{t('home.checking')}{' · '}{/if}{#if checking || results.length}{tn('mediafiles.unit.file', results.length)}{/if}</span>
 		</div>
 	{/if}
 	{#if results.length}
@@ -283,6 +299,14 @@
 </Sheet>
 
 <style>
+	.sm-kind, .sm-mode { display: flex; flex: none; min-width: 0; max-width: 100%; }
+	@media (max-width: 639px) {
+		:global(.tp-bar:has(.sm-mode) .tp-name) { flex: none; margin: 0; font-size: 24px; white-space: nowrap; }
+		.sm-mode { order: 2; flex: 1 1 0; justify-content: flex-end; }
+		.sm-mode :global(.ui-seg:not(.wrap) button span) { white-space: nowrap; }
+		.sm-kind { order: 3; }
+		:global(.tp-bar:has(.sm-mode) .tp-gap) { display: none; }
+	}
 	.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 	.tile { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; }
 	.lab { color: var(--text-muted); font: var(--t-footnote); }

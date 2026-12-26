@@ -9,7 +9,7 @@ export const AI_PROMPT = `Read ${AI_GUIDE_URL} and help me make a HolyArrs plugi
 
 /** The developer links on the Add sheet. */
 export const DEV_STEPS = {
-	guide: `${PLUGINS_REPO}/blob/main/docs/making-a-plugin.md`,
+	guide: `${PLUGINS_REPO}/blob/main/docs/making-plugins.md`,
 	template: `${PLUGINS_REPO}/tree/main/docs/template`
 };
 
@@ -18,17 +18,18 @@ export const INDEXERS_REPO = 'https://github.com/HolyArrs/HolyArrs-Indexers';
 export const INDEXER_AI_GUIDE_URL = 'https://raw.githubusercontent.com/HolyArrs/HolyArrs-Indexers/main/docs/for-ai-assistants.md';
 export const INDEXER_AI_PROMPT = `Read ${INDEXER_AI_GUIDE_URL} and help me write a HolyArrs site card, then send it in as a pull request to ${INDEXERS_REPO}. The site: <its address here>`;
 export const INDEXER_STEPS = {
-	guide: `${INDEXERS_REPO}/blob/main/docs/making-a-card.md`,
+	guide: `${INDEXERS_REPO}/blob/main/docs/making-indexers.md`,
 	template: `${INDEXERS_REPO}/tree/main/docs/template`,
 	ask: `${INDEXERS_REPO}/issues/new?template=request-a-site.yml`
 };
 
-/** Languages: translations live in the HolyArrs-Languages repo; its how-to, word list, language folders and issues. */
+/** Languages: translations live in the HolyArrs-Languages repo; its AI guide, how-to, word list, language folders and issues. */
 export const LANGUAGES_REPO = 'https://github.com/HolyArrs/HolyArrs-Languages';
-export const LANGUAGE_AI_PROMPT = `Read https://raw.githubusercontent.com/HolyArrs/HolyArrs-Languages/main/CONTRIBUTING.md and https://raw.githubusercontent.com/HolyArrs/HolyArrs-Languages/main/glossary.md, then help me add or improve the HolyArrs translation for <language here> in ${LANGUAGES_REPO} and send it in as a pull request. What to change: <a new language, or the lines to fix>`;
+export const LANGUAGE_AI_GUIDE_URL = 'https://holyarrs.com/ai/language.md';
+export const LANGUAGE_AI_PROMPT = `Read ${LANGUAGE_AI_GUIDE_URL}, then help me add or improve the HolyArrs translation for <language here> in ${LANGUAGES_REPO} and send it in as a pull request. What to change: <a new language, or the lines to fix>`;
 export const LANGUAGE_STEPS = {
-	guide: `${LANGUAGES_REPO}/blob/main/CONTRIBUTING.md`,
+	guide: `${LANGUAGES_REPO}/blob/main/docs/making-languages.md`,
 	template: `${LANGUAGES_REPO}/tree/main/languages`,
-	glossary: `${LANGUAGES_REPO}/blob/main/glossary.md`,
+	glossary: `${LANGUAGES_REPO}/blob/main/docs/glossary.md`,
 	ask: `${LANGUAGES_REPO}/issues/new?template=language.yml`
 };

@@ -8,7 +8,7 @@
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { feedMinutesOk } from '#lib/mediafiles/index.ts';
-	import type { SearchSettings } from '#lib/sources/index.ts';
+	import { FollowedGroups, type SearchSettings } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -30,6 +30,7 @@
 		early_release_grace_hours: 24,
 		refuse_tiny_releases: true,
 		turn_down_wrong_audio: false,
+		name_shows_audio: false,
 		import_min_video_mb: 0,
 		import_min_track_kb: 0,
 		import_size_floors: true,
@@ -159,6 +160,14 @@
 					>
 				</label>
 				<label class="checkline">
+					<input id="name-shows-audio" type="checkbox" bind:checked={settings.name_shows_audio} data-testid="name-shows-audio" />
+					<span
+						><b>{t('settings.search.nameShowsAudio')}</b><br /><span class="hint"
+							>{t('settings.search.nameShowsAudioHint')}</span
+						></span
+					>
+				</label>
+				<label class="checkline">
 					<input id="wrong-audio" type="checkbox" bind:checked={settings.turn_down_wrong_audio} data-testid="wrong-audio" />
 					<span
 						><b>{t('settings.search.wrongAudio')}</b><br /><span class="hint"
@@ -250,6 +259,9 @@
 		</SettingsCard>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</form>
+	<SettingsCard id="followed-groups" title={t('settings.search.groups')} description={t('settings.search.groupsHint', { tab: t('downloads.hpage.groups') })}>
+		<FollowedGroups part="manage" />
+	</SettingsCard>
 	<SaveBar {dirty} form="search-form" saving={busy} ondiscard={() => (settings = JSON.parse(saved))} />
 
 {/if}

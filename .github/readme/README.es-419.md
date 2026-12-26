@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: correcciones de seguridad, actualiza por favor.** La 1.4.3 agregó la importación del historial de Plex desde Tautulli, un filtro por país en Explore y TorrentLeech integrado. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.15: tus archivos están a salvo, y cinco idiomas nuevos.** Si se interrumpe a la mitad el traslado de un archivo o su reemplazo por una copia mejor, ya no lo pierdes. Las reglas "Nunca visto" cuentan desde el día en que llegó el archivo, y la app ahora también habla bielorruso, irlandés, luxemburgués, maltés y noruego nynorsk. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >

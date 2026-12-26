@@ -21,7 +21,7 @@ describe('buildNav', () => {
 			[null, ['Home', 'Explore', 'New & Popular']],
 			['Library', ['Movies', 'TV shows', 'Music', 'Stats']],
 			['Your stuff', ['Calendar', 'Requests']],
-			['Activity', ['Downloads', 'History', 'Followed groups']],
+			['Activity', ['Downloads', 'History']],
 			['System', ['Status', 'Add-ons', 'Settings']]
 		]);
 	});
@@ -57,6 +57,14 @@ describe('buildNav', () => {
 		const nav = buildNav({ ...owner, kinds: ['show'], off: (h) => h === '/requests' });
 		expect(nav.find((s) => s.id === 'library')?.items.map((i) => i.label)).toEqual(['TV shows', 'Stats']);
 		expect(nav.find((s) => s.id === 'yours')?.items.map((i) => i.label)).not.toContain('Requests');
+	});
+	it('shows Playback to the owner and admins, never to members', () => {
+		const playback = (i: NavInput) => buildNav({ ...i, playbackEnabled: true }).flatMap((s) => s.items).some((x) => x.href === '/activity/playback');
+		const adminOnly = new Set(['owner_or_admin']);
+		expect(playback(owner)).toBe(true);
+		expect(playback({ ...owner, allowed: (n) => adminOnly.has(n) })).toBe(true);
+		expect(playback(member)).toBe(false);
+		expect(buildNav({ ...owner, playbackEnabled: false }).flatMap((s) => s.items).some((x) => x.href === '/activity/playback')).toBe(false);
 	});
 	it('carries the badge counts', () => {
 		const nav = buildNav(owner);
@@ -132,7 +140,7 @@ describe('pinned plugin pages (#2147)', () => {
 
 	it('weighs a page against the built-in rows, built-in first at the same weight', () => {
 		expect(at({ ...owner, pages: [page('a', { section: 'activity', weight: 0 })] }, 'activity')?.slice(0, 3)).toEqual(['/downloads', '+a', '/downloads/history']);
-		expect(at({ ...owner, pages: [page('a', { section: 'activity', weight: 2 })] }, 'activity')?.slice(1, 4)).toEqual(['/downloads/history', '/downloads/groups', '+a']);
+		expect(at({ ...owner, pages: [page('a', { section: 'activity', weight: 2 })] }, 'activity')?.slice(1, 4)).toEqual(['/downloads/history', '+a']);
 		expect(at({ ...owner, pages: [page('a', { section: 'activity' })] }, 'activity')?.at(-1)).toBe('+a');
 	});
 	it('makes the plugin its own section, placed by weight', () => {

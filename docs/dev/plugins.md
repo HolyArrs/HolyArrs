@@ -21,8 +21,8 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `name` | Shown on the Plugins page |
 | `version` | Plain `X.Y.Z`. A published version never changes |
 | `author` | Who made it |
-| `access.hosts` | Websites the plugin may reach, up to 10. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
-| `access.folders` | Folders the owner picks for it at install, up to 10. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
+| `access.hosts` | Websites the plugin may reach, up to 100. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
+| `access.folders` | Folders the owner picks for it at install, up to 100. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
 | `access.actions` | HolyArrs actions it may call |
 | `access.events` | Optional. What happens in HolyArrs that the plugin wants to be told, such as `["library.add"]`. See [Events](#events) |
 | `min_app_version` | Oldest HolyArrs that may install it |
@@ -521,7 +521,7 @@ The owner can put a page in the sidebar with its **In the sidebar** switch, in t
 - Without a `weight` the page goes last in its section; without a `section_weight` a new section goes last. Without `sidebar` the page goes under **Plugin pages**.
 - Plugins that name the same new section share it. The lowest `section_weight` counts, and the heading comes from the plugin whose id sorts first.
 - A pinned link shows only to people who may open the page, and only while the plugin runs with `pages.add`.
-- HolyArrs before 1.4.0 refuses a list with `sidebar` (400). If you support it, send the list again without it.
+- HolyArrs before 1.4.1 refuses a list with `sidebar` (400). If you support it, send the list again without it.
 
 A page can send you to one of HolyArrs' own pages, for example the album it is talking about:
 
@@ -532,6 +532,9 @@ window.parent.postMessage({id: 7, open: "/library/412/albums/61208"}, "*");
 HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` and does nothing. It opens `/library`, `/downloads`, `/requests`, `/calendar`, `/explore`, `/popular`, `/search` and the pages under them, plus pages under `/title/`, `/music/`, `/people/` and `/plugins/`. Settings, account and sign-in pages are refused, and so are query strings, `#`, dots and outside addresses. Send it from a click or key press: a page can't move you on its own.
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
+
+- The page's address lasts 10 minutes. Its files load only while the person who opened the page is signed in and may still open it.
+- All your pages share their files, except that the `file` of a page loads only for people who may open that page. If your page links to another of your pages, expect that some people can't open it.
 
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
 
@@ -603,10 +606,10 @@ A plugin that asks for the `system.gpu` action can use the graphics card once th
 - open `/dev/nvidia*`, `/dev/dri` and `/dev/dxg` (Docker Desktop on Windows);
 - read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
 - read `/proc` and the hardware folders under `/sys` that drivers look at;
-- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
+- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. In rootless Docker or Podman with `PUID=0` the plugin is that root, so it can also change small settings of HolyArrs, such as having it stopped first when memory runs out, never its memory or files. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
 - call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so HolyArrs makes such a plugin's TCP sockets itself, bound to the loopback address: a listening one can be reached only from the same machine (inside the container, unless HolyArrs uses the host's network), never from the network. Without the network lock (the owner turned it off) it can also accept network connections.
 
-HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings.
+HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings. In rootless Docker or Podman, `PUID=0` is an ordinary account of the host, which cannot change those settings, so the card works there.
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 
@@ -642,7 +645,7 @@ Translating your plugin is not required, but it is encouraged. Write it in Engli
 
 ## How publishing works
 
-Plugins are served from `https://plugins.holyarrs.com`, the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
+Plugins are served from `https://api.holyarrs.com/addons/plugins/`, backed by the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
 
 - `plugins.json`: the signed list of every installable version for linux/amd64.
 - `plugins-linux-arm64.json` and `plugins-linux-arm-v7.json`: the same list for the other CPU types.
@@ -657,7 +660,7 @@ Each list has a counter that goes up with every change; all the plugin lists of 
 
 The `publish.yml` workflow in `HolyArrs/HolyArrs-Plugins`:
 
-1. Checks out the app repo at a tag.
+1. Checks out the app repo at `app_ref`: a release tag, or a full commit on `main`.
 2. Builds the plugin folder named in its catalog entry for linux/amd64, linux/arm64 and linux/arm/v7 (`publish.py build --src <dir> --out <dir>` does only this step, with nothing signed).
 3. Runs `deploy/release/plugins/publish.py`, which writes the manifest, adds the version to the list and raises the counter. It starts from the live lists, and refuses when the version already exists.
 4. Signs the lists with the signing key from the `plugin-signing` environment (it has no passphrase, so the run needs nobody), then runs `pluginkey check`, the same install check the app runs.

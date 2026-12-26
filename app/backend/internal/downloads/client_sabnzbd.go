@@ -48,6 +48,7 @@ const sabStatsRetry = 10 * time.Minute
 
 type sabQueue struct {
 	Queue struct {
+		Paused   bool   `json:"paused"`
 		Status   string `json:"status"`
 		KBPerSec string `json:"kbpersec"`
 		Slots    []struct {
@@ -58,6 +59,7 @@ type sabQueue struct {
 			MBLeft     string `json:"mbleft"`
 			Percentage string `json:"percentage"`
 			Status     string `json:"status"`
+			Priority   string `json:"priority"`
 			TimeLeft   string `json:"timeleft"`
 			AvgAge     string `json:"avg_age"`
 		} `json:"slots"`
@@ -249,12 +251,17 @@ func (s *Sabnzbd) Add(ctx context.Context, r AddRequest) (string, error) {
 			if why := s.refusal(ctx, name); why != "" {
 				err = fmt.Errorf("%w: %s", errSabNo, why)
 			}
+			// SABnzbd says the same no for a full disk, a script or a duplicate it
+			// discards, so it is final only for an NZB that is broken here too.
+			if broken, _ := checkNZB(r.File); broken != "" {
+				return "", releaseRefused{err.Error()}
+			}
 		}
 	} else {
 		q.Set("name", r.URL)
 		b, err = s.call(ctx, "addurl", q, true)
 		if errors.Is(err, errNoMode) {
-			// A SAB-like app that takes no address, only the file (RundfunkArr).
+			// Some SAB-like apps take only the file, not its address.
 			if r.File, err = readNZBFor(ctx, r); err == nil {
 				return s.Add(ctx, r)
 			}
@@ -350,16 +357,30 @@ func (s *Sabnzbd) Remove(ctx context.Context, id string, deleteFiles bool) error
 	}
 	_, qerr := s.call(ctx, "queue", url.Values{"name": {"delete"}, "value": {id}, "del_files": {del}}, true)
 	if qerr != nil && !errors.Is(qerr, errSabNo) {
+		if s.jobGone(ctx, id, qerr) {
+			return ErrNotFound
+		}
 		return qerr
 	}
 	_, herr := s.call(ctx, "history", url.Values{"name": {"delete"}, "value": {id}, "del_files": {del}, "archive": {"0"}}, true)
-	if herr != nil && !errors.Is(herr, errSabNo) {
+	if herr != nil && !errors.Is(herr, errSabNo) && !s.jobGone(ctx, id, herr) {
 		return herr
 	}
 	if qerr != nil && herr != nil {
 		return ErrNotFound
 	}
 	return nil
+}
+
+// jobGone reports whether a delete failed with err only because the job is
+// not there. Decypharr has one list for queue and history, so the first delete
+// takes the job and the next one is answered with a 500.
+func (s *Sabnzbd) jobGone(ctx context.Context, id string, err error) bool {
+	if unreachable(err) {
+		return false
+	}
+	_, err = s.Get(ctx, id)
+	return errors.Is(err, ErrNotFound)
 }
 
 func (s *Sabnzbd) call(ctx context.Context, mode string, q url.Values, keyed bool) ([]byte, error) {
@@ -428,7 +449,10 @@ func (s *Sabnzbd) do(req *http.Request, mode string) ([]byte, error) {
 		return nil, fmt.Errorf("sabnzbd refused the call (%s)", resp.Status)
 	}
 	// RundfunkArr says it with a 400 and {"error":"Invalid mode"}.
-	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusBadRequest && bytes.Contains(bytes.ToLower(b), []byte("invalid mode")) {
+	// Decypharr replies with 405 for addurl but still accepts addfile.
+	if resp.StatusCode == http.StatusNotFound ||
+		mode == "addurl" && resp.StatusCode == http.StatusMethodNotAllowed ||
+		resp.StatusCode == http.StatusBadRequest && bytes.Contains(bytes.ToLower(b), []byte("invalid mode")) {
 		return nil, fmt.Errorf("sabnzbd %s: %w", mode, errNoMode)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
@@ -562,7 +586,16 @@ func parentDir(p string) string {
 }
 
 func (s *Sabnzbd) jobs(ctx context.Context, q url.Values) ([]Job, error) {
-	b, err := s.call(ctx, "queue", q, true)
+	// The queue is always read whole: which job is at the head, and so which
+	// one is really downloading, is only known from the whole queue. The
+	// category and id filters are applied here afterwards.
+	wq := url.Values{}
+	for k, v := range q {
+		if k != "category" && k != "nzo_ids" {
+			wq[k] = v
+		}
+	}
+	b, err := s.call(ctx, "queue", wq, true)
 	if err != nil {
 		return nil, err
 	}
@@ -571,6 +604,7 @@ func (s *Sabnzbd) jobs(ctx context.Context, q url.Values) ([]Job, error) {
 		return nil, fmt.Errorf("sabnzbd queue: %w", err)
 	}
 	var out []Job
+	paused := sabQueuePaused(qu.Queue.Paused, qu.Queue.Status)
 	for _, x := range qu.Queue.Slots {
 		mb, left := num(x.MB), num(x.MBLeft)
 		p := num(x.Percentage) / 100
@@ -578,11 +612,11 @@ func (s *Sabnzbd) jobs(ctx context.Context, q url.Values) ([]Job, error) {
 			p = (mb - left) / mb
 		}
 		j := Job{ID: x.ID, Name: x.Filename, Category: x.Cat, Size: int64(mb * 1024 * 1024), Progress: min(max(p, 0), 1),
-			ETA: clock(x.TimeLeft), State: sabQueueState(x.Status), Detail: x.Status, PostedAt: sabPostedAt(x.AvgAge, time.Now())}
+			ETA: clock(x.TimeLeft), State: sabSlotState(x.Status, x.Priority, paused), Detail: x.Status, PostedAt: sabPostedAt(x.AvgAge, time.Now())}
 		out = append(out, j)
 	}
-	whole := q.Get("category") == "" && q.Get("nzo_ids") == ""
-	sabShare(out, s.meter.rates(out, s.clock()), int64(num(qu.Queue.KBPerSec)*1024), whole)
+	sabFinalizeQueue(out, &s.meter, s.clock(), int64(num(qu.Queue.KBPerSec)*1024))
+	out = sabKeep(out, q.Get("category"), q.Get("nzo_ids"))
 	hq := url.Values{"start": {"0"}, "limit": {"200"}}
 	for _, k := range []string{"category", "nzo_ids"} {
 		if v := q.Get(k); v != "" {

@@ -40,6 +40,7 @@
 		advancedId,
 		advancedName,
 		footer,
+		actions,
 		folds = false
 	}: {
 		title: string;
@@ -53,6 +54,8 @@
 		// Says what is inside, as in "Advanced: search timing".
 		advancedName?: string;
 		footer?: Snippet;
+		/** Buttons on the right of the title row. */
+		actions?: Snippet;
 		/** Starts folded to its title and status; people open the ones they need (remembered per person). */
 		folds?: boolean;
 	} = $props();
@@ -84,6 +87,7 @@
 			<h2 id="{uid}-t">{#if folds}<button type="button" class="fold-btn" aria-expanded={shown} aria-controls="{uid}-b" onclick={flip} data-testid="card-fold">{title}</button>{:else}{title}{/if}</h2>
 			{#if description}<p>{description}</p>{/if}
 		</div>
+		{#if actions}<div class="act">{@render actions()}</div>{/if}
 		{#if folds}<span class="chev" class:up={shown} aria-hidden="true"><Icon name="chevronDown" size={16} /></span>{/if}
 	</header>
 	{#if children && !shut}<div class="body" id="{uid}-b">{@render children()}</div>{/if}
@@ -136,6 +140,7 @@
 	.fold-btn::after { content: ''; position: absolute; inset: 0; }
 	.fold-btn:focus-visible { outline: none; }
 	header.fold:has(.fold-btn:focus-visible) { box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+	.act { margin-inline-start: auto; flex: none; align-self: flex-start; margin-top: -5px; display: flex; gap: 8px; }
 	.chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--text-muted); transition: transform var(--dur) var(--ease-out); }
 	.chev.up { transform: rotate(180deg); }
 	@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }

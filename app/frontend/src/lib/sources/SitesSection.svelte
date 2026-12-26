@@ -9,7 +9,8 @@
 	import LoadError from '../ui/LoadError.svelte';
 	import { SkSettings } from '../ui/sk/index.ts';
 	import { api } from '../core/api.ts';
-	import { t } from '../core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '../core/i18n/i18n.svelte.ts';
+	import { serverWords } from '../core/i18n/server-words.ts';
 	import { to } from '../core/paths.ts';
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
@@ -40,7 +41,7 @@
 	const nowWord = (n: Now) => t(`sources.sites.now.${n}`);
 	const accessOf = (s: (typeof sites)[number]) => (s.key ? 'private' : 'open');
 	const langsOf = (id: string) => facts[id]?.languages ?? ['en'];
-	const langName = (c: string) => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }).of(c) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } };
+	const langName = (c: string) => { try { return new Intl.DisplayNames([appLocale() ?? 'en'], { type: 'language' }).of(c) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } };
 	const has = (s: (typeof sites)[number], k: string) => (s.kinds as readonly string[]).includes(k);
 	// Click a heading to sort by it, again to turn the order round; the Sort menu's Name and first order still work.
 	let sortBy = $state('name');
@@ -48,7 +49,7 @@
 	const items = $derived.by(() => {
 		const out = sites.map((s) => {
 			const mine = have ? siteTaken(s, have) : undefined;
-			return { key: s.id, name: s.name, about: facts[s.id]?.about || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, now: nowOf(checks[s.id]), check: checks[s.id] };
+			return { key: s.id, name: s.name, about: serverWords(facts[s.id]?.about) || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, now: nowOf(checks[s.id]), check: checks[s.id] };
 		});
 		const order: Record<string, number> = { up: 0, limited: 1, unknown: 2, down: 3, open: 0, signup: 1, private: 2 };
 		const val = (i: (typeof out)[number]): string | number =>
@@ -193,12 +194,19 @@
 	.head button.c { justify-self: center; position: relative; }
 	.head button.c .arrow { position: absolute; left: 100%; padding-left: 3px; }
 	.head button:hover, .head button.on { color: var(--text); }
-	.head button:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; border-radius: 2px; }
+	.head button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 3px; border-radius: 2px; }
+	/* A finger needs 44px each way: the buttons take the row's padding, and a narrow label gets a centred 44px hit area (the arrow stays on top). */
+	@media (pointer: coarse) {
+		.head { padding-block: 0; }
+		.head button { position: relative; min-height: 44px; }
+		.head button::after { content: ''; position: absolute; inset-block: 0; left: 50%; width: max(100%, 44px); transform: translateX(-50%); }
+		.head .arrow { z-index: 1; }
+	}
 	.arrow { opacity: 0.4; }
 	.on .arrow { opacity: 1; }
 	li { position: relative; min-height: 56px; border-top: 1px solid var(--line); }
 	li:hover { background: var(--surface-2); }
-	li:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: -2px; }
+	li:has(.open:focus-visible) { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; }
 	.open { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; outline: none; }
 	li > :not(.open) { position: relative; pointer-events: none; }
 	li > .st, li > .mid, li > .langs { pointer-events: auto; }
@@ -222,6 +230,8 @@
 	/* A phone, as on the website: the name across, then category, languages and the marks below. */
 	@container (max-width: 760px) {
 		.head { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+		/* On touch the wrapped lines touch: each is a 44px button row already. */
+		@media (pointer: coarse) { .head { row-gap: 0; } }
 		.head > span { display: none; }
 		/* Website order: name (Add beside it here), then categories | protocol | access, then languages | status on the right. */
 		li.cols { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 12px; padding: 14px 16px; }

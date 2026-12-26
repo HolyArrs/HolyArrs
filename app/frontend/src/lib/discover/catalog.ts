@@ -13,6 +13,9 @@ export interface CatalogFilter {
 	/** TMDB score, 0 to 10; 0 and 10 filter nothing. */
 	min: number;
 	max: number;
+	/** The fewest TMDB votes a title may have (0 for any), and whether to drop titles nobody has scored. */
+	votes: number;
+	rated: boolean;
 	/** Original languages to show and to leave out (two letters). */
 	lang: string[];
 	nolang: string[];
@@ -22,7 +25,7 @@ export interface CatalogFilter {
 	mine: boolean;
 }
 
-export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, lang: [], nolang: [], origin: '', mine: false });
+export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, votes: 0, rated: false, lang: [], nolang: [], origin: '', mine: false });
 
 /** The languages the panel offers. */
 export const CATALOG_LANGS = ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'ta', 'te', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
@@ -46,12 +49,12 @@ export const CATALOG_COUNTRIES = [
 export const MAX_LANG = 5;
 export const MAX_PICK = 10;
 
-const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'lang', 'nolang', 'origin', 'mine'] as const;
+const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'votes', 'rated', 'lang', 'nolang', 'origin', 'mine'] as const;
 
 export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 	const list = (k: string, ok: RegExp, cap: number) => [...new Set((q.get(k) ?? '').split(',').filter((v) => ok.test(v)))].slice(0, cap);
 	const date = (k: string) => (/^\d{4}-\d{2}-\d{2}$/.test(q.get(k) ?? '') ? q.get(k)! : '');
-	const score = (k: string, none: number) => (/^(10|\d)$/.test(q.get(k) ?? '') ? Number(q.get(k)) : none);
+	const score = (k: string, none: number) => (/^(10|\d(\.5)?)$/.test(q.get(k) ?? '') ? Number(q.get(k)) : none);
 	const sort = q.get('sort');
 	return {
 		sort: sort === 'score' || sort === 'newest' ? sort : 'popular',
@@ -61,6 +64,8 @@ export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 		to: date('to'),
 		min: score('min', 0),
 		max: score('max', 10),
+		votes: /^\d{1,6}$/.test(q.get('votes') ?? '') ? Number(q.get('votes')) : 0,
+		rated: q.get('rated') === '1',
 		lang: list('lang', /^[a-z]{2}$/, MAX_LANG),
 		nolang: list('nolang', /^[a-z]{2}$/, MAX_PICK),
 		origin: /^[a-z]{2}$/i.test(q.get('origin') ?? '') ? (q.get('origin') ?? '').toUpperCase() : '',
@@ -72,8 +77,8 @@ export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 export function writeFilter(q: URLSearchParams, f: CatalogFilter) {
 	const none = emptyFilter();
 	for (const k of KEYS) {
-		const v = String(f[k]);
-		if (v === String(none[k])) q.delete(k);
+		const v = k === 'rated' ? (f.rated ? '1' : '') : String(f[k]);
+		if (v === '' || v === String(none[k])) q.delete(k);
 		else q.set(k, v);
 	}
 }

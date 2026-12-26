@@ -54,10 +54,11 @@ type Publisher interface {
 
 // Manager sends Releases to Downloaders and keeps Download records in step.
 type Manager struct {
-	Store    *database.Store
-	Live     Publisher                                 // may be nil
-	Engine   func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
-	SavePath string                                    // where the Downloader saves, as it sees it
+	diskSpace spaceManager
+	Store     *database.Store
+	Live      Publisher                                 // may be nil
+	Engine    func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
+	SavePath  string                                    // where the Downloader saves, as it sees it
 	// ConfigDir is HolyArrs's own config folder. A Downloader's save root is
 	// never kept inside it or around it.
 	ConfigDir string
@@ -107,7 +108,8 @@ type Manager struct {
 	Sync SyncSource
 	// ClockGuard pauses a download's stall clock while its Downloader is down, for
 	// a grace after it comes back or HolyArrs starts, and across a gap between
-	// reads (sleep, a clock jump). Tests that jump the clock leave it off.
+	// reads (sleep, a clock jump). The speed window of the crawling torrent rule
+	// skips such a gap too. Tests that jump the clock leave it off.
 	ClockGuard bool
 
 	mu               sync.Mutex
@@ -123,6 +125,7 @@ type Manager struct {
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
 	takenFromDisk    map[int64]bool          // finished downloads imported from disk after the Downloader dropped them
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id
+	checked          map[int64]time.Time     // when each Downloader last answered a check, by id
 	sessions         map[int64]string        // a Downloader's client run id, by Downloader id
 	restarts         map[int64]time.Time     // when that client last started again, by Downloader id
 	caps             map[int64]speedCap      // speed caps set by a person, by Downloader id
@@ -284,6 +287,26 @@ func (m *Manager) EngineFor(ctx context.Context, d domain.Downloader) (Engine, e
 func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error) {
 	h := Client(d.URL, d.AllowLocal)
 	caps := m.speedCapOf(d.ID)
+	if protocol, ok := builtInProtocol(d.Adapter); ok {
+		switch protocol {
+		case "torrent":
+			q := NewBuiltInTorrent(d.URL, secret, h)
+			q.cats = d.Categories()
+			return q, nil
+		case "usenet":
+			return NewBuiltInUsenet(d.URL, secret, h), nil
+		case "soulseek":
+			e := NewBuiltInSoulseek(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			return e, nil
+		case "direct":
+			e := NewBuiltInDirect(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
+			e.Keep = m.libraryFolders
+			return e, nil
+		}
+	}
 	switch d.Adapter {
 	case "qbittorrent":
 		q := NewQbittorrentKey(d.URL, secret, h)

@@ -88,6 +88,8 @@ export interface Attention {
 	cause: string;
 	/** What the Downloader said, in plain words. Shown to everyone who sees the row. */
 	note?: string;
+	/** When the problem began. */
+	since?: string;
 	/** Raw text for admins, shown inside a Details disclosure. */
 	detail?: string;
 	/** The part a health row is about (a Source's or Downloader's name), so a grouped row can name them. */
@@ -165,6 +167,9 @@ const NAMED = new Set<string>(['source', 'downloader']);
 const PLACED = new Set<string>(['library_folder', 'disk_space']);
 
 function healthItem(c: HealthCheck, tone: 'fail' | 'wait', word: string, action: string, admin: boolean): Attention {
+	return { ...healthItemBase(c, tone, word, action, admin), since: c.since };
+}
+function healthItemBase(c: HealthCheck, tone: 'fail' | 'wait', word: string, action: string, admin: boolean): Attention {
 	const kind = c.key === 'backups:key' ? 'key_kit' : c.kind;
 	const w = healthWords()[kind];
 	const level = tone === 'fail' ? 'error' : 'warning';
@@ -369,6 +374,20 @@ export function upLine(c: { line?: string; at?: string }, today: string, locale 
 	return { sub, when: outNow ? t('home.outNow') : now ? t('home.today') : day || (tail ?? ''), now };
 }
 
+/** upCard is what a Coming up card says about its line: how soon, the episode, and the date with its weekday. */
+export function upCard(at: string | undefined, line: { sub: string; when: string; now: boolean }, today: string, locale = appLocale()): { soon: string; tag: string; more: string; date: string } {
+	const day = /^\d{4}-\d{2}-\d{2}/.test(at ?? '') ? Date.parse(`${at!.slice(0, 10)}T00:00:00Z`) : NaN;
+	const left = Math.round((day - Date.parse(`${today}T00:00:00Z`)) / 86400000);
+	const words = !line.now && left > 0 ? new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(left, 'day') : '';
+	const tag = /^S\d+\s*E\d+$/i.test(line.sub) ? line.sub : '';
+	return {
+		soon: words ? words.charAt(0).toLocaleUpperCase(locale) + words.slice(1) : line.when,
+		tag,
+		more: tag ? '' : line.sub,
+		date: Number.isNaN(day) ? '' : new Date(day).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+	};
+}
+
 /** soonTitle is Coming soon's subtitle: what is next and when. */
 export function soonLine(first: { name: string; subtitle?: string } | undefined): string {
 	if (!first) return t('home.theNext30Days');
@@ -501,6 +520,9 @@ export function libraryCards(lib: HomeAnswer['library'], downloadsHref?: string)
 	}
 	return out;
 }
+
+/** libraryEmpty: no item of any kind has a file on disk yet, so the disk tile's 0 B says nothing on its own (#2499). */
+export const libraryEmpty = (cards: Pick<LibraryCardView, 'segments'>[]) => !cards.some((c) => c.segments.some((s) => s.key === 'on_disk' && s.count > 0));
 
 /** fallbackRows is the order used while GET /home is unreachable: only the rows the page can fill itself. */
 export function fallbackRows(owner: boolean): HomeRow[] {

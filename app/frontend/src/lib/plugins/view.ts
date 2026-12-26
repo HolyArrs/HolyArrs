@@ -72,6 +72,7 @@ export function noLockNotice(reason: PluginOverview['file_lock_reason']): string
 export function netLockNotice(reason: PluginOverview['net_lock_reason']): string {
 	if (reason === 'blocked') return t('plugins.netLockBlocked');
 	if (reason === 'turned_off') return t('plugins.netLockTurnedOff');
+	if (reason === 'check_failed') return t('plugins.netLockCheckFailed');
 	return t('plugins.netLockOldKernel');
 }
 
@@ -424,7 +425,7 @@ export function numDate(day: string, locale?: string): string {
 }
 
 // Logos and developer pictures come through this server from the plugins robot's copies on
-// plugins.holyarrs.com, so the browser never asks github.com or an author's site for them.
+// the plugin list address (api.holyarrs.com/addons/plugins/), so the browser never asks github.com or an author's site for them.
 /** Picture addresses that failed to load; they show a letter instead. */
 export const brokenPics = new SvelteSet<string>();
 const iconUrlRe = /^images\/([a-z0-9][a-z0-9-]{0,63})\/icon-256\.webp$/;

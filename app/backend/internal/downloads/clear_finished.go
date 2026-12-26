@@ -13,6 +13,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 var jobSuffix = regexp.MustCompile(`\.\d{1,3}$`)
@@ -23,6 +24,11 @@ var jobSuffix = regexp.MustCompile(`\.\d{1,3}$`)
 func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 	var d domain.Download
 	if err := database.Get(ctx, m.Store.Read(), "downloads", downloadID, &d); err != nil || d.ReleaseID == nil || d.ExternalID == "" {
+		m.clearDone(ctx, downloadID)
+		return
+	}
+	// A video no episode fits is the only copy: the job stays (#2571).
+	if left, err := mediafiles.UnmatchedWaiting(ctx, m.Store.Read(), []int64{d.ID}); err != nil || len(left[d.ID]) > 0 {
 		m.clearDone(ctx, downloadID)
 		return
 	}
@@ -41,9 +47,15 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 	}
 	e, err := m.engine(ctx, dr)
 	var folder string
+	var seen bool // the files were on disk here before the clear
+	look := func() error {
+		_, err := os.Lstat(filepath.Clean(mapLocal(folder, dr.PathMap)))
+		return err
+	}
 	if err == nil {
 		if j, gerr := e.Get(ctx, d.ExternalID); gerr == nil {
 			folder = j.ContentPath
+			seen = folder != "" && look() == nil
 		}
 		err = e.Remove(ctx, d.ExternalID, true)
 	}
@@ -79,6 +91,9 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 			m.event(ctx, &d, "download_not_removed", fmt.Sprintf("Cleared the imported download from %s, but its files could not be deleted: %v", dr.Name, firstLine(rerr.Error())))
 			return
 		}
+		said = "Cleared the imported download and its files from " + dr.Name
+	} else if seen && errors.Is(look(), os.ErrNotExist) {
+		// Some Downloaders, such as Decypharr, delete the files themselves.
 		said = "Cleared the imported download and its files from " + dr.Name
 	} else if folder != "" {
 		// The Downloader keeps a finished job's files when its history row
