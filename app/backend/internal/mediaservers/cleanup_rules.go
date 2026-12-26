@@ -127,6 +127,7 @@ type CleanupMatch struct {
 	Why       []string            `json:"why"`
 	Skip      string              `json:"skip,omitempty"`
 	Plan      *library.RemovePlan `json:"plan,omitempty"`
+	added     time.Time           // the title's AddedAt
 }
 
 // CleanupPreview is what a rule would pick today.
@@ -402,7 +403,8 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			old, had := marks[id]
 			mk := cleanupMark{TitleID: id, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if had {
-				if m.Skip != "" { // a new file: the wait starts again, for a day at least
+				// A new file, maybe days ago while the mark was held: the wait starts again, for a day at least.
+				if m.Skip != "" || m.added.After(old.MarkedAt) {
 					old.MarkedAt, r.GraceDays = now, max(r.GraceDays, 1)
 				}
 				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
@@ -671,7 +673,7 @@ func evaluate(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
 		if (skip == "" || skip == "added_today") && r.LibraryFolderID != nil && slices.ContainsFunc(t.Folders, func(f int64) bool { return f != *r.LibraryFolderID }) {
 			skip = "other_folder" // deleting the title would take its copy in another folder too
 		}
-		out = append(out, CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, Bytes: t.Bytes, Why: why, Skip: skip})
+		out = append(out, CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, Bytes: t.Bytes, Why: why, Skip: skip, added: t.AddedAt})
 	}
 	return out
 }

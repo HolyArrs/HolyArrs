@@ -241,3 +241,49 @@ func TestCleanupNewFileOfAListedTitle(t *testing.T) {
 		})
 	}
 }
+
+// A better copy can come while its rule waits for a media server, and be older
+// than a day once that server is read again. The title still waits again, and
+// only once, instead of going on that first run.
+func TestCleanupNewFileWhileHeld(t *testing.T) {
+	for name, cond := range map[string]CleanupConditions{
+		"watch history": {LastWatchedDays: intp(0)},
+		"collection":    {InCollection: "Ask for deletion"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, movie, cl, _ := cleanupWorld(t, 8)
+			ctx := context.Background()
+			items := `{"Id":"a","Type":"Movie","ProviderIds":{"Tmdb":"603"}}`
+			p := newAskServer(t, jellyAsk(&items))
+			if cond.InCollection != "" {
+				execSQL(t, w, `UPDATE titles SET source_ids = '{"tmdb":"603"}' WHERE id = ?`, movie)
+				addAskServer(t, w, "jellyfin", p.URL)
+				cl.SetLinker(&Linker{Store: w.s, Vault: w.v})
+			}
+			saveRule(t, w, CleanupRule{GraceDays: 7, Conditions: cond})
+			start := time.Now().UTC().Add(time.Hour) // after the play above
+			at := func(days int) time.Time { return start.AddDate(0, 0, days) }
+			for _, s := range []struct {
+				day                       int
+				away                      bool // the server is not read that day
+				marked, removed, leavesOn int  // leavesOn: days after the start
+			}{{0, false, 1, 0, 7}, {5, true, 0, 0, 7}, {7, true, 0, 0, 7}, {10, false, 0, 0, 17}, {11, false, 0, 0, 17}, {18, false, 0, 1, 0}} {
+				cl.Now = func() time.Time { return at(s.day) }
+				if p.down.Store(s.away); !s.away {
+					markWatchRead(t, w, at(s.day))
+				}
+				if s.day == 7 { // the better copy came the day before
+					execSQL(t, w, "UPDATE files SET added_at = ? WHERE version_id = (SELECT id FROM versions WHERE title_id = ?)", database.FormatTime(at(6)), movie)
+				}
+				res, err := cl.Run(ctx, domain.System)
+				if err != nil || res.Marked != s.marked || res.Removed != s.removed || res.Unmarked != 0 {
+					t.Fatalf("day %d: %+v %v", s.day, res, err)
+				}
+				marks, err := listCleanupMarks(ctx, w.s.Read())
+				if m, on := marks[movie]; err != nil || on == (s.removed > 0) || on && !m.LeavesAt.Equal(at(s.leavesOn)) {
+					t.Fatalf("day %d: on the list %v, leaves at %v, want %v: %v", s.day, on, m.LeavesAt, at(s.leavesOn), err)
+				}
+			}
+		})
+	}
+}
