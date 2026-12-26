@@ -2950,8 +2950,8 @@
 	"server.updates.only-the-owner-can-put-back": "only the owner can put back the data from before the update",
 	"server.updates.the-backup-from-before-the-update": "the backup from before the update is not ready yet; try again in a few minutes, or see the log",
 	"server.updates.the-older-version-cannot-read-the": "the older version cannot read the data from before the update, so nothing was changed; see the log",
-	"server.migrate.a-source-at-this-address-is-2": "a Source at this address is already there, kept; its seeding goal is not changed",
-	"server.migrate.a-source-with-this-name-is-2": "a Source with this name is here; its seeding goal is not changed",
-	"server.migrate.imported-before-its-seeding-goal-is": "imported before; its seeding goal is not changed",
-	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; its seeding goal is not changed"
+	"server.migrate.a-source-at-this-address-is-2": "a Source at this address is already there, kept; the old app's seeding goal is not brought over",
+	"server.migrate.a-source-with-this-name-is-2": "a Source with this name is here; the old app's seeding goal is not brought over",
+	"server.migrate.imported-before-the-old-app-s": "imported before; the old app's seeding goal is not brought over",
+	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; the old app's seeding goal is not brought over"
 }
