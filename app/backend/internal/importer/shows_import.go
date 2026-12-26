@@ -322,7 +322,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 
 	resumable := map[string]time.Time{}
-	recorded := heldCopies(prior)
+	recorded := setAsideBefore(prior)
 	if len(prior) == 1 {
 		imp.Meta = prior[0].Meta
 		for _, r := range prior[0].Result {

@@ -59,9 +59,9 @@ func carryHeld(results []mediafiles.PlaceResult, recorded string) []mediafiles.P
 	return results
 }
 
-// heldCopies are the old copies the earlier try of a show or album import set
+// setAsideBefore are the old copies the earlier try of a show or album import set
 // aside.
-func heldCopies(prior []mediafiles.Import) []string {
+func setAsideBefore(prior []mediafiles.Import) []string {
 	held := []string{}
 	for _, imp := range prior {
 		for _, r := range imp.Result {
