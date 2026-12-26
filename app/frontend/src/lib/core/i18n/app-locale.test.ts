@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { appLocale, lang } from './i18n.svelte.ts';
+import { appLocale, lang, relativeLocale } from './i18n.svelte.ts';
 
 describe('appLocale', () => {
 	afterEach(() => {
@@ -18,5 +18,12 @@ describe('appLocale', () => {
 	it('leaves other languages as plain tags', () => {
 		lang.value = 'de' as typeof lang.value;
 		expect(appLocale()).toBe('de');
+	});
+
+	it('never shows "-3 m" where a browser has no words for it', () => {
+		for (const code of ['ha', 'ig', 'so', 'xh', 'yo'] as const) {
+			lang.value = code;
+			for (const [n, unit] of [[3, 'day'], [-3, 'month'], [-1, 'year']] as const) expect(new Intl.RelativeTimeFormat(relativeLocale(), { numeric: 'always' }).format(n, unit), code).not.toMatch(/ [dmy]$/);
+		}
 	});
 });

@@ -167,6 +167,11 @@ export function appLocale(en?: string): string | undefined {
 	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
 }
 
+/** The tag for "in 3 days" and "3 months ago". Firefox and Safari know Igbo, Xhosa and Yoruba but have no words for these ("-3 m"). */
+export function relativeLocale(tag = appLocale()): string | undefined {
+	return ['ig', 'xh', 'yo'].includes(tag ?? '') ? 'en-GB' : tag;
+}
+
 function bcp47(l: Locale): string {
 	const [a, b] = l.split('-');
 	return b ? `${a}-${b.toUpperCase()}` : l;
