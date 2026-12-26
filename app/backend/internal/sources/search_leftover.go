@@ -43,7 +43,8 @@ func leftoverItems(ctx context.Context, db database.Lister, verID, titleID int64
 
 // leftoverHeldSlots lists the empty episode Slots that a leftover file in
 // their Version's folder may be, among the ones a missing search with f looks
-// at. Only Versions with such a Slot and a leftover file are read.
+// at. Only Versions with such a Slot and a leftover file are read. One that
+// cannot be read holds nothing: its own search says what is wrong (see givesTurn).
 func leftoverHeldSlots(ctx context.Context, db *sql.DB, f missingFilter) ([]int64, error) {
 	if f.Only != "" && f.Only != "show" {
 		return nil, nil
@@ -55,15 +56,12 @@ func leftoverHeldSlots(ctx context.Context, db *sql.DB, f missingFilter) ([]int6
 	var out []int64
 	for _, v := range shows {
 		may, err := leftoverItems(ctx, db, v.VersionID, v.TitleID, v.Order)
-		if err != nil {
-			return nil, err
+		var slots []mediafiles.Slot
+		if err == nil && len(may) > 0 {
+			slots, err = mediafiles.VersionSlotsOfTitle(ctx, db, v.VersionID, v.TitleID)
 		}
-		if len(may) == 0 {
+		if err != nil {
 			continue
-		}
-		slots, err := mediafiles.VersionSlotsOfTitle(ctx, db, v.VersionID, v.TitleID)
-		if err != nil {
-			return nil, err
 		}
 		for _, sl := range slots {
 			if sl.FileID == nil && may[sl.ItemID] {

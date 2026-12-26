@@ -86,12 +86,12 @@ var askCatchUpPerRun = 3
 
 // Register adds the search Job handlers to a queue.
 func (s *Searcher) Register(q *jobs.Queue) {
-	q.Handle(jobs.KindSearchSlot, s.Handle)
+	q.Handle(jobs.KindSearchSlot, s.givesTurn(s.Handle))
 	q.Handle(jobs.KindFeedCheck, s.HandleFeed)
 	q.Handle(jobs.KindGrabHeld, s.HandleGrabHeld)
 	q.Handle(jobs.KindSearchMissing, s.HandleSearchMissing)
-	q.Handle(jobs.KindSearchSeason, s.HandleSeason)
-	q.Handle(jobs.KindSearchAlbum, s.HandleAlbum)
+	q.Handle(jobs.KindSearchSeason, s.givesTurn(s.HandleSeason))
+	q.Handle(jobs.KindSearchAlbum, s.givesTurn(s.HandleAlbum))
 	q.Handle(jobs.KindReleaseCheck, s.HandleCheck)
 }
 
@@ -519,6 +519,12 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		}
 		startAfter = at
 	}
+	// The later episodes of a show that takes a few at a time wait for their turn.
+	few, later, err := s.nextFewSlots(ctx, db, filter, shows, held)
+	if err != nil {
+		return err
+	}
+	held = append(held, later...)
 	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, held, limit)
 	if err != nil {
 		return err
@@ -528,11 +534,11 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		ids = append(ids, f.id)
 	}
 
-	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search.
+	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search, and so do the next few of a show that takes a few at a time.
 	type seasonKey struct{ part, ver int64 }
 	perSeason := map[seasonKey]int{}
 	for _, f := range list {
-		if f.kind == "show" && f.part > 0 {
+		if f.kind == "show" && f.part > 0 && !few[f.ver] {
 			perSeason[seasonKey{f.part, f.ver}]++
 		}
 	}

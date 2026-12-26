@@ -73,6 +73,38 @@ func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail
 	return n, until, k == 1, nil
 }
 
+// sourceWorks says whether any Source automatic searches ask is on and not paused.
+func sourceWorks(ctx context.Context, q database.Querier) bool {
+	var ok bool
+	_ = q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM sources WHERE state = 'enabled' AND format != 'rss' AND json_extract(use_for, '$.auto_search') = 1)`).Scan(&ok)
+	return ok
+}
+
+// searchedItems lists the Items a search job looks for: the one of its Slot, or
+// the ones of its season or album still looking for a copy in its Version.
+func searchedItems(ctx context.Context, db *sql.DB, on domain.Subject, version int64) ([]int64, error) {
+	q, args := "SELECT item_id FROM slots WHERE id = ?", []any{on.ID}
+	if on.Type == "part" {
+		q = `SELECT s.item_id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.part_id = ? AND s.version_id = ?
+			AND s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'not_out_yet')`
+		args = append(args, version)
+	}
+	rows, err := db.QueryContext(ctx, q, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
 // sourceNeedsRecovery says whether a Source is paused or still carries a
 // failure count or block note.
 func sourceNeedsRecovery(ctx context.Context, q database.Querier, sourceID int64) (bool, error) {
@@ -203,6 +235,58 @@ func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, held []
 			return nil, err
 		}
 		out = append(out, a)
+	}
+	return out, rows.Err()
+}
+
+// packWindowSlot is an episode Slot of a show that takes season packs a few
+// episodes at a time.
+type packWindowSlot struct {
+	id, part, ver, title int64
+	state                mediafiles.SlotState
+}
+
+// packWindowSlots lists the Slots of such shows that a missing search with f
+// can list, in episode order.
+func packWindowSlots(ctx context.Context, db *sql.DB, f missingFilter, shows bool, held []int64) ([]packWindowSlot, error) {
+	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id, s.state`+f.from()+notHeld(held)+`
+		AND t.kind = 'show' AND t.pack_window > 0 ORDER BY t.id, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id`, f.args(shows, false)...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []packWindowSlot
+	for rows.Next() {
+		var sl packWindowSlot
+		if err := rows.Scan(&sl.id, &sl.part, &sl.ver, &sl.title, &sl.state); err != nil {
+			return nil, err
+		}
+		out = append(out, sl)
+	}
+	return out, rows.Err()
+}
+
+// packComingSlots lists the Slots that season packs fetched a few episodes at
+// a time still bring: those of the files after the last one switched on, as
+// long as every episode in the file is still there, wanted and kept up to date,
+// the rule downloads.Manager.Widen switches files on by.
+func packComingSlots(ctx context.Context, db *sql.DB) (map[int64]bool, error) {
+	rows, err := db.QueryContext(ctx, `SELECT DISTINCT sl.value FROM downloads d, json_each(d.pack_files) f, json_each(json_extract(f.value, '$.slots')) sl
+		WHERE json_array_length(d.pack_files) > 0 AND d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused', 'finished', 'seeding')
+		AND f.key > COALESCE((SELECT MAX(o.key) FROM json_each(d.pack_files) o WHERE json_extract(o.value, '$.on') = 1), -1)
+		AND NOT EXISTS (SELECT 1 FROM json_each(json_extract(f.value, '$.slots')) x LEFT JOIN slots s ON s.id = x.value LEFT JOIN items i ON i.id = s.item_id LEFT JOIN parts p ON p.id = i.part_id
+			WHERE s.state IS NOT 'wanted' OR COALESCE(s.keep_up_to_date, i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)) != 1)`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
 	}
 	return out, rows.Err()
 }

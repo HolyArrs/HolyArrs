@@ -556,7 +556,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
 			}
-			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show)
+			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show, c.it.ID)
 		}
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {

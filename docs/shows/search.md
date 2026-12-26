@@ -73,6 +73,7 @@ Change these on **Settings > Searching**, see the settings reference below.
 
 When a show's **Season packs** is set to **Get a few episodes at a time**, HolyArrs searches only the next few missing episodes of a season, one by one. A season pack is taken only when no single-episode release for that episode passes the Quality Rules. HolyArrs then takes just those episodes from the pack. See [Get a season pack a few episodes at a time](downloads.md#get-a-season-pack-a-few-episodes-at-a-time).
 
+- The nightly search moves on to the next episodes once these are found. To get a later one sooner, search that episode yourself.
 - Only qBittorrent can take part of a pack. Usenet and the other Downloaders get the whole season.
 - A release with more than one season is always turned away for these shows.
 - The **A season pack is taken when** and **Season pack or single episodes** settings do not apply.
