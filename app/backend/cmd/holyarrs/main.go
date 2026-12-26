@@ -503,13 +503,15 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// A Source or Downloader that answers again clears its Health row at once.
 	sr.OnRecovered = func(ctx context.Context) { he.Recovered(ctx, "source") }
 	dm.OnAnswering = func(ctx context.Context) { he.Recovered(ctx, "downloader") }
-	// History clean-up: once a day, old Events past their keep time.
+	// History clean-up: once a day, old Events past their keep time and old
+	// finished Jobs nothing reads any more.
 	q.Handle(database.KindCleanHistory, func(ctx context.Context, r *jobs.Run) error {
 		n, err := s.PruneEvents(ctx, database.ReadHistoryKeep(ctx, s.Read()), time.Now().UTC())
+		old, jerr := sources.PruneJobs(ctx, s, time.Now().UTC())
 		// The same daily pass keeps the stored answers packed and within their limit.
 		packed, dropped, serr := newStorage(s, lib).Enforce(ctx)
-		r.SetResult(map[string]any{"removed": n, "packed": packed, "dropped": dropped})
-		return errors.Join(err, serr)
+		r.SetResult(map[string]any{"removed": n, "jobs": old, "packed": packed, "dropped": dropped})
+		return errors.Join(err, jerr, serr)
 	})
 	cleanup, saved := newCleanup(s, q, lib), newSavedTrailers(s, q, pc) // clean-up rules and saved trailers
 	// Old search results: once a day, Releases nothing needs.
