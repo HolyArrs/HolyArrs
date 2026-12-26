@@ -22,7 +22,7 @@
 	import { to } from '../core/paths.ts';
 	import { percent } from '../core/format.ts';
 	import { sheetIn, sheetOut } from '../core/transitions.ts';
-	import type { Decision, DownloadRow, TitleView } from '../core/types.ts';
+	import type { Decision, DownloadRow } from '../core/types.ts';
 
 	const isPaused = (r: DownloadRow | undefined) => r?.state === 'paused';
 	type ClientAction = 'pause' | 'resume' | 'top' | 'recheck' | 'reannounce' | 'retry';
@@ -34,7 +34,7 @@
 		ontab: (id: number, tab: PaneTab) => void;
 		pane: PaneDetail;
 		importOf: Map<number, ImportRecord>;
-		titles: Map<number, TitleView>;
+		titles: Map<number, string>;
 		titlesReady: boolean;
 		watch: boolean;
 		busy: number;

@@ -45,7 +45,7 @@
 	import { api, message } from '../core/api.ts';
 	import { duration } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
-	import { type Decision, type DownloadRow, type TitleView } from '../core/types.ts';
+	import { type Decision, type DownloadRow } from '../core/types.ts';
 	type ClientAction = 'pause' | 'resume' | 'top' | 'recheck' | 'reannounce' | 'retry';
 	let {
 		rows: everyRow,
@@ -78,8 +78,8 @@
 		/** Notes from the page, such as a Downloader not answering, shown in the status popover. */
 		notes?: string[];
 		importOf: Map<number, ImportRecord>;
-		titles: Map<number, TitleView>;
-		/** False while Library titles are still loading, so posters show a plain tile. */
+		titles: Map<number, string>;
+		/** False while the posters are still loading, so posters show a plain tile. */
 		titlesReady?: boolean;
 		busy: number;
 		/** A torrent Downloader adds the Seeding sub-tab under Done. */

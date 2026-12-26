@@ -25,7 +25,7 @@
 	import { to } from '../core/paths.ts';
 	import { ago, duration, percent } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
-	import type { DownloadRow, TitleView } from '../core/types.ts';
+	import type { DownloadRow } from '../core/types.ts';
 
 	type Props = {
 		r: DownloadRow;
@@ -37,7 +37,7 @@
 		openId: number;
 		tabRow: number;
 		importOf: Map<number, ImportRecord>;
-		titles: Map<number, TitleView>;
+		titles: Map<number, string>;
 		titlesReady: boolean;
 		rowMenu: (r: DownloadRow) => MenuItem[];
 		onpickone: (id: number, on?: boolean) => void;
