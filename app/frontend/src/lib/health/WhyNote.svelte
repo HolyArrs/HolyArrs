@@ -343,9 +343,9 @@
 	.big :global(em) { font-style: normal; color: var(--red-soft); }
 	.say { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--cream) 78%, transparent); }
 	.wapps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-	.wchip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 2px solid rgb(243 239 229 / 35%); background: var(--coal-2); font: 400 10.5px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transform: rotate(var(--r1, 0deg)); }
+	.wchip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 2px solid rgb(243 239 229 / 35%); background: var(--coal-2); font: 400 10.5px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 	.wchip i { width: 7px; height: 7px; background: var(--c, #888); }
-	.wchip:nth-child(odd) { --r1: -2deg; } .wchip:nth-child(3n) { --r1: 3deg; translate: 0 3px; } .wchip:nth-child(even) { --r0: 12deg; }
+	.wchip:nth-child(even) { --r0: 12deg; }
 	.onerow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; }
 	.said { font: 400 10.5px/1.6 var(--pixel); letter-spacing: .16em; word-spacing: .2em; color: var(--muted); }
 	.said .ipa { font: 400 13px/1 var(--font-ui); letter-spacing: .02em; }
@@ -357,10 +357,9 @@
 	.thanks .big { font-size: 18px; }
 	.give { display: grid; gap: 12px; justify-items: start; margin-top: 16px; padding-top: 16px; border-top: 2px dashed rgb(243 239 229 / 20%); }
 	.give .say { margin: 0; }
-	.sponsor { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 16px; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); text-decoration: none; font: 400 12px/1.3 var(--pixel); letter-spacing: .16em; word-spacing: .2em; text-transform: uppercase; --r1: -2deg; transform: rotate(-2deg); }
+	.sponsor { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 16px; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); text-decoration: none; font: 400 12px/1.3 var(--pixel); letter-spacing: .16em; word-spacing: .2em; text-transform: uppercase; }
 	.give-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
 	.sponsor.alt { background: transparent; }
-	.sponsor:nth-child(even) { --r1: 1.5deg; transform: rotate(1.5deg); }
 	.sponsor:hover { box-shadow: 6px 6px 0 var(--shade); }
 	.sponsor:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 	.cur { display: inline-block; width: 8px; height: 15px; margin-left: 6px; vertical-align: -2px; background: var(--cream); animation: blink 1s steps(1) infinite; }

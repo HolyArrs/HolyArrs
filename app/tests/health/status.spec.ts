@@ -125,16 +125,17 @@ test('status: tabs move with the arrow keys and keep focus', async ({ browser })
 	await page.context().close();
 });
 
-// Support: four links in one row (wrapping on a phone), all the same height, and the
-// Why HolyArrs note ends with the same four. Shots go to SUPPORT_SHOTS when it is set.
+// Support: five links, all the same height, and the Why HolyArrs note ends with the
+// same five, its labels and buttons straight. Shots go to SUPPORT_SHOTS when it is set.
 const supportHrefs = [
 	['Sponsor on GitHub', 'https://github.com/sponsors/CoderLuii'],
 	['Buy me a coffee', 'https://buymeacoffee.com/coderluii'],
+	['Send crypto', 'https://holyarrs.com/donate/#crypto'],
 	['Star on GitHub', 'https://github.com/HolyArrs/HolyArrs'],
 	['Send a note', 'mailto:support@holyarrs.com?subject=A%20note%20about%20HolyArrs']
 ];
 for (const width of [1280, 390]) {
-	test(`status: Support shows the four ways to help at ${width}`, async ({ browser }) => {
+	test(`status: Support shows the five ways to help at ${width}`, async ({ browser }) => {
 		for (const colorScheme of ['light', 'dark'] as const) {
 			const page = await (await browser.newContext({ viewport: { width, height: 844 }, colorScheme })).newPage();
 			await signIn(page, owner());
@@ -161,13 +162,14 @@ for (const width of [1280, 390]) {
 	});
 }
 
-test('status: the Why HolyArrs note ends with the same four ways to help', async ({ browser }) => {
+test('status: the Why HolyArrs note ends with the same five ways to help', async ({ browser }) => {
 	const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })).newPage();
 	await signIn(page, owner());
 	await open(page, '/health?tab=about');
 	await page.getByTestId('why-open').click();
 	const dialog = page.getByRole('dialog');
 	for (const [name, href] of supportHrefs) await expect(dialog.getByRole('link', { name })).toHaveAttribute('href', href);
+	for (const label of await dialog.locator('.wchip, .sponsor').all()) await expect(label).toHaveCSS('transform', 'none');
 	const shots = process.env.SUPPORT_SHOTS;
 	if (shots) { const box = dialog.locator('.thanks'); await box.scrollIntoViewIfNeeded(); await box.screenshot({ path: join(shots, 'why-thanks-1280.png') }); }
 	await page.context().close();
