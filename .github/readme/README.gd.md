@@ -156,7 +156,7 @@ Iarraidh cuideigin tiotal. Lorgaidh HolyArrs sna h-inneacsairean agad, taghaidh 
 
 ## 🚚 Thoir leat an seann suidheachadh agad
 
-Fosgail **Roghainnean > Ion-phortaich o sheann aplacaidean**, cuir ris seòladh is iuchair API gach seann aplacaid (qBittorrent: no ainm-cleachdaiche is facal-faire), no zip de lethbhreac-glèidhidh, tagh na thig a-nall, an uair sin tagh **Ion-phortaich**. Faodaidh tu ion-phortadh a neo-dhèanamh an dèidh làimh.
+Fosgail **Roghainnean > Ion-phortaich seann dàta**, cuir ris seòladh is iuchair API gach seann aplacaid (qBittorrent: no ainm-cleachdaiche is facal-faire), no zip de lethbhreac-glèidhidh, tagh na thig a-nall, an uair sin tagh **Ion-phortaich**. Faodaidh tu ion-phortadh a neo-dhèanamh an dèidh làimh.
 
 | O | Na thig a-nall |
 |---|---|

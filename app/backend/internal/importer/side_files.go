@@ -208,7 +208,6 @@ func sideSuffix(tags string) string {
 			continue
 		}
 		if code, _, _ := strings.Cut(w, "-"); slices.Contains(doubtful, code) {
-			doubt = ""
 			if standsAlone(words, i) {
 				doubt = languageOf(w)
 			}
@@ -236,17 +235,21 @@ func sideSuffix(tags string) string {
 // quality, "MG", "GD" and "HT" are groups, "Hat" and "Haitian" are words.
 var doubtful = []string{"ht", "hat", "haitian", "mg", "gd", "sd"}
 
+// sideRegions are the regions written after such a code with an underscore ("ht_HT").
+var sideRegions = map[string][]string{"ht": {"ht"}, "mg": {"mg"}, "gd": {"gb"}, "sd": {"pk", "in"}}
+
 var (
 	trackNumber = regexp.MustCompile(`^\d+$`)
+	copyNumber  = regexp.MustCompile(`^\d$`)
 	withRegion  = regexp.MustCompile(`^[a-z]+(-(arab|deva|latn))?(-[a-z]{2})?$`)
 )
 
 // standsAlone says whether the doubtful word at i names the language after
 // all: nothing but a track number comes before it, nothing but tags after it
-// ("hat", "2_hat", "gd.forced", "ht-HT").
+// ("hat", "2_hat", "gd.forced", "ht-HT", "ht.1", "mg_MG").
 func standsAlone(words []string, i int) bool {
-	for _, w := range words[i+1:] {
-		if !slices.Contains([]string{"creole", "forced", "foreign", "hi", "cc", "sdh"}, w) {
+	for j, w := range words[i+1:] {
+		if !slices.Contains([]string{"creole", "forced", "foreign", "hi", "cc", "sdh", "default"}, w) && !copyNumber.MatchString(w) && (j > 0 || !slices.Contains(sideRegions[words[i]], w)) {
 			return false
 		}
 	}

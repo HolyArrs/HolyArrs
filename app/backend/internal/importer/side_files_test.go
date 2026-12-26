@@ -104,6 +104,12 @@ func TestSideFilesTitleWordIsNoLanguage(t *testing.T) {
 		{"Movie.2016.mkv", "Movie.2016.SD.en.srt", "M.en.srt"},
 		{"Movie.2016.mkv", "Movie.2016.MG.en.srt", "M.en.srt"},
 		{"Movie.2016.mkv", "Movie.2016.gd.srt", "M.gd.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.ht.1.srt", "M.ht.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.ht_HT.srt", "M.ht.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.sd_PK.forced.srt", "M.sd.forced.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.mg.default.srt", "M.mg.srt"},
+		{"Movie.2016.1080p.mkv", "Movie.2016.ht.srt", "M.srt"}, // not the video's whole name: could be a group
+		{"3f9a1c.mkv", "Hat.2016.srt", "M.srt"},
 		{"Movie.2016.1080p-MG.mkv", "Movie.2016.1080p-MG.srt", "M.srt"},
 		{"Movie.2016.1080p-MG.mkv", "Movie 2016 1080p MG.srt", "M.srt"},
 		{"Movie.2016.1080p.mkv", "Movie.2016.1080p.WEB-DL.H.264.MG.srt", "M.srt"},

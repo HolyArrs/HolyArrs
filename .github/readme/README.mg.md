@@ -156,7 +156,7 @@ Misy olona mangataka lohateny iray. Mitady ao amin'ny mpanondronao ny HolyArrs, 
 
 ## 🚚 Ento miaraka aminao izay efa voalaminao
 
-Sokafy ny **Fikirana > Fampidirana avy amin'ny rindranasa taloha**, ampidiro ny adiresy sy ny fanalahidy API an'ny rindranasa taloha tsirairay (qBittorrent: na anaran'ny mpampiasa sy tenimiafina), na kopia vonjy zip, fidio izay hampidirina, dia tsindrio ny **Ampidiro**. Azonao foanana any aoriana ny fampidirana.
+Sokafy ny **Fikirana > Fampidirana angona taloha**, ampidiro ny adiresy sy ny fanalahidy API an'ny rindranasa taloha tsirairay (qBittorrent: na anaran'ny mpampiasa sy tenimiafina), na kopia vonjy zip, fidio izay hampidirina, dia tsindrio ny **Ampidiro**. Azonao foanana any aoriana ny fampidirana.
 
 | Avy amin'ny | Izay ampidirina |
 |---|---|

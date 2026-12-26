@@ -83,6 +83,8 @@ Movie (2020).fr.forced.ass
 
 Portuguese (Brazil) has its own files, `Movie (2020).pt-BR.srt`. Older `.pt` files stay where they are, so both can sit next to the video.
 
+Kurdish (Sorani) is a language of its own. OpenSubtitles.com keeps one Kurdish for all kinds, so to get Sorani subtitles from there, want **Kurdish**. A Sorani file counts for that too.
+
 ### Cleanup
 
 In **Settings > Subtitles > Cleanup**, pick what HolyArrs takes out of each SRT subtitle it saves. **Steps for** picks the language: **All languages** covers each language without its own steps, and picking a language gives it its own. A Brazilian Portuguese subtitle uses Portuguese's steps when it has none of its own.

@@ -7,7 +7,7 @@ import { fetchMusicExplore } from '../music/music-trending.ts';
 import { musicPrefetchURLs } from '../music/music-prefetch.ts';
 import { firstPageURL } from '../discover/person-prefetch.ts';
 import { loadDetails } from '../metadata/title-details.ts';
-import { browserLocale, LOCALES } from './i18n/i18n.svelte.ts';
+import { browserLocale, lang, LOCALES, ltr } from './i18n/i18n.svelte.ts';
 
 const html = readFileSync(new URL('../../app.html', import.meta.url), 'utf8');
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('holyarrs-early'));
@@ -154,6 +154,17 @@ function withEarly(asks: Record<string, unknown>, at = Date.now()) {
 	const f = vi.fn(async (_u: string, _o?: RequestInit) => reply(200, { from: 'network' }));
 	return { early, f, c: createClient(f, () => early) };
 }
+
+describe('app.html text direction', () => {
+	it('knows the same right-to-left languages on the first frame as the app does', () => {
+		const list = html.match(/\.dir = \/\^\(([a-z|]+)\)\$\//)?.[1].split('|') ?? [];
+		for (const { code } of LOCALES) {
+			lang.value = code;
+			expect(list.includes(code), code).toBe(ltr('a') !== 'a');
+		}
+		lang.value = 'en';
+	});
+});
 
 describe('api client takes boot requests', () => {
 	it('uses a boot answer once, for the same address', async () => {

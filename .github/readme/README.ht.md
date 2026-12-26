@@ -156,7 +156,7 @@ Yon moun mande yon tit. HolyArrs chèche nan endeksè ou yo, li chwazi pi bon pi
 
 ## 🚚 Pote ansyen konfigirasyon ou avèk ou
 
-Ouvri **Paramèt > Enpòte done ansyen aplikasyon yo**, ajoute adrès ak kle API chak ansyen aplikasyon (qBittorrent: oswa non itilizatè ak modpas), oswa yon zip sovgad, chwazi sa ou vle pote, epi chwazi **Enpòte**. Ou ka defè yon enpòtasyon pita.
+Ouvri **Paramèt > Enpòte ansyen done yo**, ajoute adrès ak kle API chak ansyen aplikasyon (qBittorrent: oswa non itilizatè ak modpas), oswa yon zip sovgad, chwazi sa ou vle pote, epi chwazi **Enpòte**. Ou ka defè yon enpòtasyon pita.
 
 | Soti nan | Sa ki vini |
 |---|---|
