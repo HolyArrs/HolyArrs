@@ -636,7 +636,7 @@
 	.open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; outline: none; }
 	.pic { flex: none; width: var(--pic); height: var(--pic); border-radius: calc(var(--pic) * 0.23); object-fit: contain; pointer-events: none; }
 	.pname { margin: 0; font: var(--t-headline); font-size: 15px; font-weight: 600; letter-spacing: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.one { margin: 0; padding-top: 2px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+	.one { margin: 2px 0 0; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.by { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); min-width: 0; overflow: hidden; white-space: nowrap; }
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
@@ -646,7 +646,7 @@
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
 	.card .st { pointer-events: auto; z-index: 1; justify-self: end; display: inline-flex; }
 	.card .pname { grid-area: nm; white-space: normal; overflow-wrap: anywhere; line-height: 20px; height: 40px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-	.card .one { grid-area: ds; margin: -2px 0 0; line-height: 18px; height: 38px; }
+	.card .one { grid-area: ds; margin: 0; line-height: 18px; height: 36px; }
 	.card .cats { grid-area: ct; display: flex; align-items: center; gap: 6px; min-width: 0; } .card .by { grid-area: by; }
 	/* The large tile: the name on its own line, then the author and the badges in one row that wraps, so nothing overlaps. */
 	.card.big .bhead .pname, .card.big .bhead .by, .card.big .bhead .cat { grid-area: auto; }
