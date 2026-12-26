@@ -62,17 +62,22 @@ func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
 	return err
 }
 
+// KnownFile is where a File is in its Library folder and how big it is.
+type KnownFile struct {
+	Path string
+	Size int64
+}
+
 // PresentFilesIn lists the first Files the Library knows as present in a
-// Library folder, up to limit, with only their path and size filled in. A
-// removed title's files do not count.
-func PresentFilesIn(ctx context.Context, db database.Querier, libraryFolderID int64, limit int) ([]File, error) {
+// Library folder, up to limit. A removed title's files do not count.
+func PresentFilesIn(ctx context.Context, db database.Querier, libraryFolderID int64, limit int) ([]KnownFile, error) {
 	var raw string
-	if err := db.QueryRowContext(ctx, `SELECT json_group_array(json_object('relative_path', relative_path, 'size', size)) FROM (SELECT f.relative_path, f.size FROM files f
+	if err := db.QueryRowContext(ctx, `SELECT json_group_array(json_object('Path', relative_path, 'Size', size)) FROM (SELECT f.relative_path, f.size FROM files f
 		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
 		WHERE v.library_folder_id = ? AND t.state != 'removed' AND f.state = 'present' ORDER BY f.id LIMIT ?)`, libraryFolderID, limit).Scan(&raw); err != nil {
 		return nil, err
 	}
-	var out []File
+	var out []KnownFile
 	err := json.Unmarshal([]byte(raw), &out)
 	return out, err
 }

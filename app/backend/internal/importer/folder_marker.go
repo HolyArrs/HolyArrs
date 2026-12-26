@@ -84,8 +84,8 @@ func knownFilesSeen(ctx context.Context, db database.Querier, lf mediafiles.Libr
 	}
 	seen := 0
 	for _, f := range known {
-		fi, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
-		if err == nil && (fi.Size() == f.Size || !fi.Mode().IsRegular()) { // a link has a size of its own
+		fi, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.Path)))
+		if err == nil && (fi.Mode().IsRegular() && fi.Size() == f.Size || fi.Mode()&os.ModeSymlink != 0) { // a link has a size of its own
 			seen++
 		}
 	}
