@@ -760,7 +760,7 @@ func (r *run) one(group string, it Item) (string, string) {
 				return ResAlready, "imported before; " + added
 			}
 		}
-		return ResAlready, "imported before"
+		return r.importedBefore(it, id)
 	}
 	switch {
 	case it.Folder != nil:

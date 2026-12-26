@@ -58,12 +58,21 @@ func (r *run) neverAdd(it Item) (string, string) {
 func (r *run) source(it Item) (string, string) {
 	s := it.Source
 	if r.id("SELECT id FROM sources WHERE name = ? COLLATE NOCASE", it.Name) != 0 {
+		if r.otherSeedGoal(s, "name = ? COLLATE NOCASE", it.Name) {
+			return ResAlready, "a Source with this name is here; its seeding goal is not changed"
+		}
 		return ResAlready, "a Source with this name is here"
 	}
-	if r.sameSource(s) != "" {
+	if name := r.sameSource(s); name != "" {
+		if r.otherSeedGoal(s, "name = ?", name) {
+			return ResAlready, "a Source at this address is already there, kept; its seeding goal is not changed"
+		}
 		return ResAlready, "a Source at this address is already there, kept"
 	}
 	if name := r.sameIndexerHere(it); name != "" {
+		if r.otherSeedGoal(s, "name = ?", name) {
+			return ResAlready, "the same as " + name + ", a Source that is here; its seeding goal is not changed"
+		}
 		return ResAlready, "the same as " + name + ", a Source that is here"
 	}
 	what := s.Format + " at " + s.URL + ", paused until you check and resume it"

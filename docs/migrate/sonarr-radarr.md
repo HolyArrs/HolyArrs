@@ -63,7 +63,7 @@ Each site comes over once, however many apps had it:
 
 - The same Torznab, Newznab or RSS address in Sonarr and Radarr is one Indexer for shows and movies, with each app's categories. When both apps set a seeding goal, the Indexer gets one that ends no sooner than either; when one sets it, both use that. Letter case, the default port and a trailing `/` do not matter.
 - An indexer that Prowlarr put in Sonarr or Radarr (its address is Prowlarr's, like `http://prowlarr:9696/5/api`, and its name ends in "(Prowlarr)") is the same Indexer as that indexer in Prowlarr, when you import Prowlarr too and the indexer there is a Torznab, Newznab or RSS one. The Indexer is the one from Prowlarr, at the feed's own address. It is still the same when Sonarr or Radarr reach Prowlarr under another host name, as long as the number and name match.
-- Prowlarr can be imported in the same import, before or after. An Indexer already here at the same address, or named like the indexer with or without "(Prowlarr)", is listed as already here. Nothing is added twice.
+- Prowlarr can be imported in the same import, before or after. An Indexer already here at the same address, or named like the indexer with or without "(Prowlarr)", is listed as already here. Nothing is added twice. An Indexer already here keeps its own seeding goal; when the old app had another one, its line says it is not changed.
 
 The **Import** step shows it on the Indexer: "the same as Nyaa.si (Prowlarr) in Sonarr and Radarr: one Indexer".
 
