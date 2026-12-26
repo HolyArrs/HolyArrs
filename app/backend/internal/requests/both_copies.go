@@ -130,5 +130,8 @@ func (s *Service) showCopies(ctx context.Context, db querier, p Person, tid, vid
 		other = QualityFourK
 	}
 	ov, err := askCopy(ctx, db, tid, "show", other, false)
+	if ov == 0 && s.serverHasPlain(ctx, a, AlsoCopy{Quality: other}) {
+		return []int64{vid}, err // as approving does not fetch it
+	}
 	return []int64{vid, ov}, err
 }

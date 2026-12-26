@@ -156,7 +156,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		for i, c := range copies {
 			m := []int{}
 			if len(want) > 0 || len(eps) == 0 {
-				if m, err = notKept(ctx, db, tid, c, want, s.now()); err != nil {
+				if m, err = notKept(ctx, db, tid, c, want, sh, s.now()); err != nil {
 					return Result{}, err
 				}
 			}
@@ -172,16 +172,40 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		}
 	}
 	held := narrowed && len(missing) == 0 && len(missingEps) == 0
-	open, err := openShowAsks(ctx, db, sh.IDs, q)
+	first, err := openShowAsks(ctx, db, sh.IDs, q)
 	if err != nil {
 		return Result{}, err
 	}
-	for _, o := range open {
-		if fits(o, want, eps, futureOnly) || fits(o, missing, missingEps, futureOnly) {
+	// future: the show already takes its future seasons.
+	future := false
+	if vid != 0 && futureOnly {
+		var keep bool
+		var policy string
+		var choice sql.NullString
+		if err := db.QueryRowContext(ctx, askShowSQL, tid).Scan(&keep, &policy, &choice); err != nil {
+			return Result{}, err
+		}
+		future = keep && policy == "all" && (choice.String == library.SeasonsFuture || choice.String == library.SeasonsAll)
+	}
+	// When something missing is switched off, an approved ask for it brings
+	// nothing any more, so only a waiting one is joined. In a look-only folder
+	// nothing is ever switched on, so any one is joined.
+	off := vid != 0 && futureOnly && !future
+	if narrowed && !held && len(first) > 0 {
+		if off, err = switchedOff(ctx, db, tid, missing, missingEps); err != nil {
+			return Result{}, err
+		}
+	}
+	off = off && !mediafiles.VersionLookOnly(ctx, db, vid)
+	for _, o := range first {
+		// One approved just now has no title yet: its seasons go on in a moment.
+		approving := o.TitleID == nil && o.DecidedAt != nil && s.now().Sub(*o.DecidedAt) < 10*time.Minute
+		live := o.State == domain.AskAsked || approving || !off
+		if live && (fits(o, want, eps, futureOnly) || fits(o, missing, missingEps, futureOnly)) {
 			return s.join(ctx, p, o.ID)
 		}
 	}
-	for _, o := range open {
+	for _, o := range first {
 		if o.State == domain.AskAsked && !futureOnly && !held {
 			res, err := s.joinWider(ctx, p, o, missing, missingEps)
 			if errors.Is(err, ErrNotOpen) && !retried {
@@ -208,19 +232,11 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		return Result{}, &InLibraryError{TitleID: tid, Ready: ready, Show: true}
 	}
 	want, eps = missing, missingEps
-	if vid != 0 && futureOnly {
-		var keep bool
-		var policy string
-		var choice sql.NullString
-		if err := db.QueryRowContext(ctx, askShowSQL, tid).Scan(&keep, &policy, &choice); err != nil {
-			return Result{}, err
+	if future {
+		if p4, l, ok := s.fourKInstead(ctx, p, tid, title, q); ok {
+			return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
 		}
-		if keep && policy == "all" && (choice.String == library.SeasonsFuture || choice.String == library.SeasonsAll) {
-			if p4, l, ok := s.fourKInstead(ctx, p, tid, title, q); ok {
-				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
-			}
-			return Result{}, &InLibraryError{TitleID: tid, Show: true}
-		}
+		return Result{}, &InLibraryError{TitleID: tid, Show: true}
 	} else if vid == 0 && !q.Extra && !futureOnly && len(want) == 0 && len(eps) == 0 {
 		// The whole show, held in a library counted as owned. Picked
 		// seasons still go through: the server may lack them.
@@ -259,13 +275,15 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		// Look again inside the write, so two people asking at once end
 		// up on one ask, and asks sent at once cannot all pass the limit.
 		// Only an open ask this one would join or widen counts; an
-		// approved ask for other seasons does not stop a new ask.
+		// approved ask for other seasons, or one already passed over
+		// above, does not stop a new ask.
 		open, err := openShowAsks(ctx, tx, ids, q)
 		if err != nil {
 			return err
 		}
 		for _, o := range open {
-			if fits(o, want, eps, futureOnly) || (o.State == domain.AskAsked && !futureOnly) {
+			seen := slices.ContainsFunc(first, func(f domain.Ask) bool { return f.ID == o.ID && f.State == o.State })
+			if !seen && fits(o, want, eps, futureOnly) || (o.State == domain.AskAsked && !futureOnly) {
 				return errAskedMeanwhile
 			}
 		}
@@ -445,133 +463,6 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 		out = append(out, n)
 	}
 	return out, rows.Err()
-}
-
-// notKept lists which of the wanted seasons (empty: the whole show, every
-// season but specials) a show in the Library does not keep up to date or
-// hold on disk yet. A season held already has a file in the ask's copy
-// (versionID; 0 counts no file) for every aired episode, whatever Keep up
-// to date says (see onDiskCount.held): a show added from disk follows
-// only new episodes at first. In a look-only folder, where nothing is ever
-// fetched, a whole-show ask also leaves out seasons with nothing aired
-// once a season is on disk; elsewhere they are asked for, so approving
-// brings them when they air.
-func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
-	whole := len(want) == 0
-	if whole {
-		var err error
-		if want, err = regularSeasons(ctx, db, titleID); err != nil {
-			return nil, err
-		}
-	}
-	var showKeep bool
-	if err := db.QueryRowContext(ctx, notKeptSQL, titleID).Scan(&showKeep); err != nil {
-		return nil, err
-	}
-	out, notOut, onDiskSeasons := []int{}, []int{}, 0
-	for _, n := range want {
-		var keep bool
-		err := db.QueryRowContext(ctx, notKeptSQL2, titleID, n).Scan(&keep)
-		if errors.Is(err, sql.ErrNoRows) {
-			// A season the Library does not know yet (the next refresh adds
-			// it) is asked for.
-			out = append(out, n)
-			continue
-		}
-		if err != nil {
-			return nil, err
-		}
-		if showKeep && keep {
-			continue
-		}
-		c, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
-		switch {
-		case err != nil:
-			return nil, err
-		case c.held():
-			onDiskSeasons++
-		case whole && c.notOut():
-			notOut = append(notOut, n)
-		default:
-			out = append(out, n)
-		}
-	}
-	if len(notOut) == 0 {
-		return out, nil
-	}
-	if onDiskSeasons > 0 && mediafiles.VersionLookOnly(ctx, db, versionID) {
-		return out, nil
-	}
-	return widen(out, notOut), nil
-}
-
-// onDiskCount is what ownedSeasonSQL or ownedEpisodeSQL counts: episodes
-// with a file, aired ones with and without one, and ones with no air date
-// without and with one.
-type onDiskCount struct{ in, airedIn, missing, undatedMissing, undatedIn int }
-
-// held: no aired episode lacks a file, and an aired one has one. With none
-// aired, the episodes with no air date have them all.
-func (c onDiskCount) held() bool {
-	return c.missing == 0 && (c.airedIn > 0 || c.undatedIn > 0 && c.undatedMissing == 0)
-}
-
-// notOut: nothing has aired, and no episode with no air date has a file. A
-// file of an episode that airs later does not count.
-func (c onDiskCount) notOut() bool {
-	return c.missing == 0 && c.airedIn == 0 && c.undatedIn == 0
-}
-
-// onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID
-// (0: no copy, so no files).
-func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (onDiskCount, error) {
-	var c onDiskCount
-	at := database.FormatTime(now)
-	err := db.QueryRowContext(ctx, q, append([]any{at, at, versionID}, where...)...).Scan(&c.in, &c.airedIn, &c.missing, &c.undatedMissing, &c.undatedIn)
-	return c, err
-}
-
-// holdsEpisode says whether the Version versionID has a file for an
-// episode of a show, whenever it airs.
-func holdsEpisode(ctx context.Context, db querier, versionID int64, now time.Time, titleID int64, season, episode int) (bool, error) {
-	c, err := onDisk(ctx, db, ownedEpisodeSQL, versionID, now, titleID, season, episode)
-	return c.in > 0, err
-}
-
-// holdsAll says whether the Version versionID holds every season and
-// episode asked for. For the whole show (both empty) a season with nothing
-// out or on disk yet is passed over, so long as one season is held.
-func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons []int, eps []domain.AskEpisodes, now time.Time) (bool, error) {
-	whole := len(seasons) == 0 && len(eps) == 0
-	if whole {
-		var err error
-		if seasons, err = regularSeasons(ctx, db, titleID); err != nil {
-			return false, err
-		}
-	}
-	held := 0
-	for _, n := range seasons {
-		c, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
-		switch {
-		case err != nil:
-			return false, err
-		case c.held():
-			held++
-		case whole && c.notOut():
-			// Nothing of it is out or on disk yet.
-		default:
-			return false, nil
-		}
-	}
-	for _, e := range eps {
-		for _, n := range e.Episodes {
-			if ok, err := holdsEpisode(ctx, db, versionID, now, titleID, e.Season, n); err != nil || !ok {
-				return false, err
-			}
-			held++
-		}
-	}
-	return held > 0, nil
 }
 
 // showReady says whether every aired episode of the seasons (empty: every

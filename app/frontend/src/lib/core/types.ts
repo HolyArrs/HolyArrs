@@ -151,6 +151,8 @@ export interface SeasonSummary {
 	better_wanted: number;
 	// Episodes whose own Keep up to date switch is on.
 	kept?: number;
+	// Episodes without a file whose own switch is off.
+	off?: number;
 	downloading?: number;
 	failed?: number;
 	next_air_date?: string;
