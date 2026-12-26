@@ -94,21 +94,38 @@ func (s *Store) OnEvent(fn func(Event)) {
 
 // AddEvent writes one Event to the events database and sets its ID.
 func (s *Store) AddEvent(ctx context.Context, e *Event) error {
-	if e.At.IsZero() {
-		e.At = time.Now().UTC()
+	return s.AddEvents(ctx, []*Event{e})
+}
+
+// AddEvents writes a batch of Events in a single WriteEvents transaction,
+// setting each ID and notifying hooks once committed.
+func (s *Store) AddEvents(ctx context.Context, evs []*Event) error {
+	if len(evs) == 0 {
+		return nil
 	}
-	if e.Data == nil {
-		e.Data = map[string]any{}
-	}
-	if e.Actor.Kind == "" {
-		e.Actor = System
-	}
-	if e.ViaPlugin == nil {
-		e.ViaPlugin = ViaPlugin(ctx)
+	now := time.Now().UTC()
+	via := ViaPlugin(ctx)
+	for _, e := range evs {
+		if e.At.IsZero() {
+			e.At = now
+		}
+		if e.Data == nil {
+			e.Data = map[string]any{}
+		}
+		if e.Actor.Kind == "" {
+			e.Actor = System
+		}
+		if e.ViaPlugin == nil {
+			e.ViaPlugin = via
+		}
 	}
 	err := s.WriteEvents(ctx, func(tx *sql.Tx) error {
-		_, err := Insert(tx, "events", e, e.Actor)
-		return err
+		for _, e := range evs {
+			if _, err := Insert(tx, "events", e, e.Actor); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	if err != nil {
 		return err
@@ -117,9 +134,11 @@ func (s *Store) AddEvent(ctx context.Context, e *Event) error {
 	hooks := s.hooks
 	s.hookMu.RUnlock()
 	// A hook that crashes is caught here, so it never takes down the
-	// caller that stored the Event.
-	for _, fn := range hooks {
-		guardHook("events", func() { fn(*e) })
+	// caller that stored the Events.
+	for _, e := range evs {
+		for _, fn := range hooks {
+			guardHook("events", func() { fn(*e) })
+		}
 	}
 	return nil
 }

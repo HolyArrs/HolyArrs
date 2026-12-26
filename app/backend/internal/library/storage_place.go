@@ -242,10 +242,6 @@ type placeCandidate struct {
 //
 // dry looks without moving the round robin on.
 func PlaceNewTitle(ctx context.Context, s *database.Store, req PlaceRequest, dry bool) (Placement, error) {
-	// The lock is taken before the groups are read, so two adds never see
-	// the same round robin turn.
-	placeMu.Lock()
-	defer placeMu.Unlock()
 	db := s.Read()
 	if !storageGroupsOn(ctx, db) {
 		return Placement{}, nil
@@ -266,6 +262,8 @@ func PlaceNewTitle(ctx context.Context, s *database.Store, req PlaceRequest, dry
 	}
 	pending := pendingByDisk(ctx, db, folders)
 	p := Placement{Used: true}
+	// Perform disk health/free-space probes OUTSIDE placeMu so a slow or hung
+	// mount never stalls concurrent title adds or round-robin selection.
 	for _, g := range gs {
 		var ok []placeCandidate
 		for _, id := range g.FolderIDs {
@@ -297,10 +295,13 @@ func PlaceNewTitle(ctx context.Context, s *database.Store, req PlaceRequest, dry
 			return p, e
 		case StrategyRoundRobin:
 			key := turnKey{g.ID, req.Kind}
+			// Hold placeMu strictly around reading/updating the in-memory turn counter.
+			placeMu.Lock()
 			p.Folder = roundRobin(ok, g.FolderIDs, turns[key].next(g.LastPicked[req.Kind]))
 			if !dry {
 				p.Turn = takeTurn(key, p.Folder.ID)
 			}
+			placeMu.Unlock()
 		case StrategyMostFreePercent:
 			p.Folder = best(ok, func(c placeCandidate) float64 {
 				if c.free < 0 || c.size <= 0 {

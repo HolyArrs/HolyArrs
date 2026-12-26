@@ -181,8 +181,25 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if len(prior) == 1 && !dryRun {
 		restoreMoves(&prior[0])
 	}
+	// Release the global file lock while unpacking RAR archives (slow disk I/O),
+	// then re-acquire and re-verify the download and slot state before placing.
+	unlock()
+	unlock = func() {}
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unlock = im.Store.LockFiles()
 	defer cleanup()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if !dryRun {
+		var d2 domain.Download
+		var s2 mediafiles.Slot
+		if database.Get(ctx, db, "downloads", d.ID, &d2) != nil || mediafiles.LoadSlot(ctx, db, sl.ID, &s2) != nil ||
+			(d2.State != "finished" && d2.State != "seeding" && !early) || s2.State != sl.State ||
+			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) {
+			return nil, errChangedDuringCheck
+		}
+	}
 	cands = append(cands, unpacked...)
 	relName := ""
 	if d.ReleaseID != nil {
