@@ -23,7 +23,7 @@ func leaveOutAnswers(ctx context.Context, copied string) {
 		return
 	}
 	if err := metadata.DropAnswers(ctx, copied); err != nil && ctx.Err() == nil {
-		log.Printf("backup: made with the metadata cache in it: %v", err)
+		log.Printf("backup: this one may be larger than needed: %v", err)
 	}
 }
 
@@ -39,7 +39,8 @@ func (m *Manager) withoutAnswers(ctx context.Context, files map[string]string) f
 		return func() {}
 	}
 	// The second copy, the smaller one made from it and the backup.
-	if m.room(m.Dir, "config", 3*sizeOf(raw)+unpackHeadroom) != nil {
+	if err := m.room(m.Dir, "config", 3*sizeOf(raw)+unpackHeadroom); err != nil {
+		log.Printf("backup: this one keeps the metadata cache in it: %v", err)
 		return func() {}
 	}
 	tmp, err := os.MkdirTemp(m.Dir, ".backup-")
@@ -53,7 +54,7 @@ func (m *Manager) withoutAnswers(ctx context.Context, files map[string]string) f
 	if err == nil {
 		files[database.MainFile] = second
 	} else if ctx.Err() == nil {
-		log.Printf("backup: made with the metadata cache in it: %v", err)
+		log.Printf("backup: this one may be larger than needed: %v", err)
 	}
 	return func() { _ = os.RemoveAll(tmp) }
 }
