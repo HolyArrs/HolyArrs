@@ -282,3 +282,13 @@ describe('a folder HolyArrs does not read', () => {
 		expect(reasonWords(reason)).toBe(reason);
 	});
 });
+
+describe('a folder an old version listed as a file', () => {
+	it('offers Import again for a movie, an episode and a track', () => {
+		for (const lead of ['the file could not be placed', 'the file for S01E01 could not be placed']) {
+			const d = dec({ reason: lead + ': the source is not a plain file (a symlink or something else).' });
+			expect(canImportAgain(d)).toBe(true);
+			expect(decisionFix(d)).toBe('again');
+		}
+	});
+});

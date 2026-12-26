@@ -639,7 +639,12 @@ func (m *Manager) failDead(ctx context.Context, dr domain.Downloader, d domain.D
 	m.failed(ctx, dr, d, next, st, domain.System)
 }
 
-// readFinished finds the final files of a finished job. It reads the disk through the path maps and never leaves the save root or the mapped roots, so a client cannot point HolyArrs at other files. If the path is not visible here, it falls back to the name and size the client gave.
+// readFinished finds the final files of a finished job. It reads the disk
+// through the path maps and only walks folders inside the save root or the
+// mapped roots, so a client cannot point HolyArrs at a folder of other files.
+// Outside them it lists at most the one plain file the job is, which a
+// same-path mount holds there. If the path is not visible here, it falls back
+// to the name and size the client gave.
 func readFinished(j Job, pm []domain.PathMap, saveRoot string) (string, []File) {
 	return readFinishedIn(context.Background(), j, pm, saveRoot)
 }
@@ -656,15 +661,15 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 	for _, m := range pm {
 		roots = append(roots, m.Ours)
 	}
-	// Only inside the save root or a path pair the owner set up: a Downloader
-	// never decides which folders HolyArrs reads. Outside them no file is
-	// listed, not even one named like a single file, and the folder it is in is
-	// kept, so the import can name it.
-	if !underAny(local, roots) {
-		return save, nil
-	}
 	// Lstat so a symlink is not followed out of the roots.
 	fi, err := os.Lstat(local)
+	// Only inside the save root or a path pair the owner set up: a Downloader
+	// never decides which folders HolyArrs reads. Outside them a folder or a
+	// link lists nothing, not even one named like a file, and the folder it is
+	// in is kept, so the import can name it.
+	if err == nil && !fi.Mode().IsRegular() && !underAny(local, roots) {
+		return save, nil
+	}
 	switch {
 	case err == nil && fi.Mode().IsRegular():
 		return save, []File{{Name: base, Size: fi.Size(), Progress: 1}}

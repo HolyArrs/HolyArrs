@@ -27,7 +27,7 @@ func TestUnseenWhyForAFolderNotRead(t *testing.T) {
 	paired.PathMap = []domain.PathMap{{Theirs: "/data", Ours: filepath.Join(base, "pair") + string(filepath.Separator)}}
 	torrent := domain.Downloader{Name: "q", Adapter: "qbittorrent", Protocol: "torrent"}
 	why := func(dr domain.Downloader, dir string) string {
-		return im.unseenWhy(dr, "/theirs", nil, dir, true, nil, true)
+		return im.unseenWhy(dr, "/theirs", "", nil, dir, true, nil, true)
 	}
 
 	const lead = "HolyArrs doesn't read the folder this download is saved in: /theirs; add a path pair for it in Settings › Downloaders, "
@@ -53,11 +53,11 @@ func TestUnseenWhyForAFolderNotRead(t *testing.T) {
 	}
 	// With files listed the folder was read.
 	seen := []domain.SeenFile{{Name: "a.mkv"}}
-	if got := im.unseenWhy(sab, "/theirs", seen, done, true, nil, true); got != "" {
+	if got := im.unseenWhy(sab, "/theirs", "", seen, done, true, nil, true); got != "" {
 		t.Errorf("files listed: %q", got)
 	}
 	// Nothing set up at all keeps the line that says so.
-	if got := (&Importer{}).unseenWhy(sab, "/theirs", nil, done, true, nil, true); got != "" {
+	if got := (&Importer{}).unseenWhy(sab, "/theirs", "", nil, done, true, nil, true); got != "" {
 		t.Errorf("nothing set up: %q", got)
 	}
 	if err := os.Chmod(locked, 0); err != nil {
@@ -70,5 +70,26 @@ func TestUnseenWhyForAFolderNotRead(t *testing.T) {
 	}
 	if got := why(sab, locked); got != noReadWhy {
 		t.Errorf("folder that may not be listed: %q", got)
+	}
+}
+
+// The folder named is the one the jobs share, not the job's own.
+func TestJobsFolder(t *testing.T) {
+	const rel = "Lab Band - First Light (2020) [FLAC]"
+	for theirs, want := range map[string]string{
+		"/data/completed/Music": "/data/completed/Music",
+		"/data/completed/Music/Lab Band - First Light (2020) [FLAC]":   "/data/completed/Music",
+		"/data/completed/Music/Lab.Band-First.Light.2020.FLAC.1/":      "/data/completed/Music",
+		"/data/completed/Music/Lab Band - First Light (2020) [FLAC]_2": "/data/completed/Music",
+		`D:\done\Music\Lab Band - First Light (2020) [FLAC].#12`:       `D:\done\Music`,
+		"/data/completed/Music/Lab Band - Second Light (2021) [FLAC]":  "/data/completed/Music/Lab Band - Second Light (2021) [FLAC]",
+		"/Lab Band - First Light (2020) [FLAC]":                        "/Lab Band - First Light (2020) [FLAC]",
+	} {
+		if got := jobsFolder(theirs, rel); got != want {
+			t.Errorf("%s: %s, want %s", theirs, got, want)
+		}
+	}
+	if got := jobsFolder("/data/x", ""); got != "/data/x" {
+		t.Errorf("no release: %s", got)
 	}
 }

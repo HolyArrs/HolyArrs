@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -392,8 +393,8 @@ func (m *Manager) backToCards(ctx context.Context, again map[int64]string, by do
 // readFilesAgain reads the files of a finished download that has no file
 // list, the way the first read did, and stores them: the folder may be there
 // now that a path pair, a mount or a permission was fixed. With nothing to
-// read it changes nothing, except that a list that names a folder as one file
-// is dropped.
+// read it keeps only the folder the read found, and drops a list that names a
+// folder as one file.
 func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp *atomic.Bool) {
 	var dr domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed {
@@ -416,7 +417,8 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 		j.SavePath, j.Files = rereadFolder(ctx, j, dr.PathMap, mapLocal(m.SavePath, dr.PathMap))
 	}
 	// A read its time limit cut short may hold half the files: none are stored.
-	if len(j.Files) == 0 && !stale || ctx.Err() != nil {
+	moved := j.SavePath != "" && j.SavePath != d.SavePath
+	if len(j.Files) == 0 && !stale && !moved || ctx.Err() != nil {
 		return
 	}
 	seen := make([]domain.SeenFile, len(j.Files))
@@ -431,7 +433,8 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 			return nil
 		}
 		var now domain.Download
-		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) > 0 && !folderAsFile(now, dr) {
+		// No disk is read here: a hung mount would hold the write lock.
+		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) > 0 && !(stale && slices.Equal(now.FilesSeen, d.FilesSeen)) {
 			return err
 		}
 		if j.SavePath != "" {

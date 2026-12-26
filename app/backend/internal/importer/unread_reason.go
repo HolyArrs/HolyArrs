@@ -3,8 +3,10 @@ package importer
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
+	"unicode"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -40,9 +42,10 @@ const unreadFolderLead = "HolyArrs doesn't read the folder this download is save
 // unreadFolderWhy says that the download's folder is not one HolyArrs reads,
 // when the folder is there (root, as HolyArrs sees it) but outside the save
 // folder and every path pair. It names the folder as the Downloader does
-// (theirs) and is "" when that is not the reason. Test is offered only where
-// it can keep a path pair (downloads LearnSaveRoot).
-func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, root string) string {
+// (theirs, or the one the jobs share when theirs is the job's own) and is ""
+// when that is not the reason. Test is offered only where it can keep a path
+// pair (downloads LearnSaveRoot).
+func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, release, root string) string {
 	if !filepath.IsAbs(root) {
 		return ""
 	}
@@ -57,10 +60,39 @@ func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, root string) s
 	if fi, err := os.Stat(root); err != nil || !fi.IsDir() {
 		return ""
 	}
+	theirs = jobsFolder(theirs, release)
 	if len(dr.PathMap) == 0 && (dr.Adapter == "sabnzbd" || dr.Adapter == "nzbget" || dr.Adapter == "holyarrs-usenet") {
 		return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, or press Test there, then import again"
 	}
 	return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, then import again"
+}
+
+// copyMark is what a Downloader puts after a folder name that is taken.
+var copyMark = regexp.MustCompile(`[._]#?[0-9]+$`)
+
+// jobsFolder is the folder a path pair should cover: theirs, or the one above
+// while theirs is the job's own folder, named like its Release. NZBGet gives
+// that as the download's folder, and SABnzbd's one-file job sits in one.
+func jobsFolder(theirs, release string) string {
+	// Letters and digits only: Downloaders change the other characters.
+	plain := func(s string) string {
+		return strings.Map(func(r rune) rune {
+			if unicode.IsLetter(r) || unicode.IsDigit(r) {
+				return unicode.ToLower(r)
+			}
+			return -1
+		}, s)
+	}
+	want := plain(release)
+	for want != "" {
+		p := strings.TrimRight(theirs, `/\`)
+		i := strings.LastIndexAny(p, `/\`)
+		if i <= 0 || plain(p[i+1:]) != want && plain(copyMark.ReplaceAllString(p[i+1:], "")) != want {
+			break
+		}
+		theirs = p[:i]
+	}
+	return theirs
 }
 
 // UnderAny reports whether p is inside any of the roots. Comparing relative

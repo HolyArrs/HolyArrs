@@ -36,6 +36,10 @@ const (
 // link points. Mounting it and importing again is the fix.
 const deadLinkWhy = "the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again"
 
+// notPlainWhy refuses a source that is no file. A download stored before
+// 1.4.20 may list a folder as one file, and Import again reads it again.
+const notPlainWhy = "the source is not a plain file (a symlink or something else)"
+
 // fileTakenWhy is the reason for a file that is gone while its download folder is still there.
 const fileTakenWhy = "the file could not be placed: " + notInFolderWhy
 
@@ -49,7 +53,7 @@ const SlowReadWhy = "reading the download folder took too long; try again"
 // be imported again. So can one that matched no file: by hand finds nothing
 // in a download that holds only archives.
 func CanImportAgain(reason string) bool {
-	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH") || strings.HasPrefix(reason, unreadFolderLead) || strings.HasPrefix(reason, ReviewHeldPrefix)
+	return reason == noMovieWhy || reason == deadLinkWhy || reason == noTrackWhy || reason == noEpisodeWhy || FilesPending(reason) || reason == noReadWhy || reason == noWriteWhy || reason == gaveUpWhy || reason == SlowReadWhy || strings.Contains(reason, "HOLYARRS_SAVE_PATH") || strings.HasPrefix(reason, unreadFolderLead) || strings.HasSuffix(reason, "could not be placed: "+notPlainWhy) || strings.HasPrefix(reason, ReviewHeldPrefix)
 }
 
 // goneWhy is the reason for a file that is not there: the path pair and the
@@ -105,9 +109,10 @@ func couldNotPlace(why string) string {
 // root was never seen: the path pair and the mount to check when it is not
 // there, the read access to give when it gave no file (noFiles) and may not be
 // listed, the path pair to add when no file was listed because HolyArrs does
-// not read the folder (theirs is its path as the Downloader has it). It is ""
+// not read the folder (theirs is its path as the Downloader has it, release
+// the name of what was sent to it). It is ""
 // when a file of the plan is there, so a match was tried.
-func (im *Importer) unseenWhy(dr domain.Downloader, theirs string, files []domain.SeenFile, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
+func (im *Importer) unseenWhy(dr domain.Downloader, theirs, release string, files []domain.SeenFile, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
 	if !rootOK || root == "" || im.unreadReason(dr, files) != "" {
 		return ""
 	}
@@ -123,15 +128,15 @@ func (im *Importer) unseenWhy(dr domain.Downloader, theirs string, files []domai
 		return noReadWhy
 	}
 	if len(files) == 0 {
-		return im.unreadFolderWhy(dr, theirs, root)
+		return im.unreadFolderWhy(dr, theirs, release, root)
 	}
 	return ""
 }
 
 // nothingMatchedIn is an episode or album import's reason when no file
 // matched: that the download's folder was never seen, when that is why.
-func (im *Importer) nothingMatchedIn(dr domain.Downloader, theirs string, files []domain.SeenFile, music bool, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
-	if why := im.unseenWhy(dr, theirs, files, root, rootOK, plan, noFiles); why != "" {
+func (im *Importer) nothingMatchedIn(dr domain.Downloader, theirs, release string, files []domain.SeenFile, music bool, root string, rootOK bool, plan []mediafiles.PlanStep, noFiles bool) string {
+	if why := im.unseenWhy(dr, theirs, release, files, root, rootOK, plan, noFiles); why != "" {
 		return why
 	}
 	return im.nothingMatched(dr, files, music, plan)

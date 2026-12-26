@@ -449,7 +449,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return res
 	}
 	if !sfi.Mode().IsRegular() && !isLink {
-		r.Outcome, r.Error = "refused", "the source is not a plain file (a symlink or something else)"
+		r.Outcome, r.Error = "refused", notPlainWhy
 		return r
 	}
 	if tfi, err := os.Lstat(s.TargetPath); err == nil {
