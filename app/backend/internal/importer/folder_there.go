@@ -134,7 +134,6 @@ func (im *Importer) folderThere(ctx context.Context, lf mediafiles.LibraryFolder
 // and the import does it again once the drive is back. A file that was moved
 // goes back at once, while it can still be reached.
 func (im *Importer) stillThere(ctx context.Context, lf mediafiles.LibraryFolder, imp *mediafiles.Import, by domain.Actor) error {
-	ctx = context.WithoutCancel(ctx) // a drive often goes away while the app stops
 	seen, err := driveSeen(ctx, im.Store.Read(), lf, imp)
 	if err == nil && !seen {
 		err = im.folderThere(ctx, lf, false, *imp.DownloadID, by)
