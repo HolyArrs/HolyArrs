@@ -89,9 +89,13 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 			log.Printf("updates: %s is not installed: %v", c.Version, err)
 			return
 		}
-		if in.takeWanted(c) || mode == ModeAuto && c.AutoUpdateSafe && !c.OneWay {
+		if st := in.takeWanted(c); st != nil {
+			logged("update now", func() error { return in.finish(ctx, *st) })
+			return
+		}
+		if mode == ModeAuto && c.AutoUpdateSafe && !c.OneWay {
 			if err := in.Install(ctx); err != nil {
-				log.Printf("updates: the update to %s waits: %v", c.Version, err)
+				log.Printf("updates: automatic update to %s waits: %v", c.Version, err)
 			}
 		}
 	}()

@@ -64,10 +64,11 @@ func (e *Checker) getNow(ctx context.Context) error {
 		in.unwant()
 		in.progress(PhaseFailed, c.Version, err.Error())
 		return err
-	case !in.takeWanted(c):
-		return nil
 	}
-	return in.Install(ctx)
+	if st := in.takeWanted(c); st != nil {
+		return in.finish(ctx, *st)
+	}
+	return nil
 }
 
 // lookUp reads the release to install from the signed list. With the person's
@@ -120,14 +121,17 @@ func (in *Installer) unwant() {
 	in.wanted = false
 }
 
-// takeWanted says a person asked for the release just got ready. One nobody
-// can go back from waits for their answer about that.
-func (in *Installer) takeWanted(c Channel) bool {
+// takeWanted claims the release just got ready when a person asked for it. One
+// nobody can go back from waits for their answer about that.
+func (in *Installer) takeWanted(c Channel) *Installed {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	was := in.wanted
 	in.wanted = false
-	return was && !c.OneWay
+	if !was || c.OneWay || in.staged == nil || in.installing {
+		return nil
+	}
+	return in.claim()
 }
 
 // Installing says a switch to another version runs, or starts as soon as its
