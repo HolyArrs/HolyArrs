@@ -119,10 +119,10 @@ func (n neighbours) leave(tx *sql.Tx, p MovePlan) error {
 }
 
 // splitPart follows the name a movie split over several files has in all of
-// them (cd1, disc 2). "Part 2" can be another movie.
+// them (cd1, disc 2, pt3). "Part 2" can be another movie.
 var (
-	splitEnd  = regexp.MustCompile(`(?i)[ ._-]+(cd|disc|disk)[ ._-]?\d+$`)
-	splitPart = regexp.MustCompile(`(?i)^[ ._-]+(cd|disc|disk)[ ._-]?\d+[.-]`)
+	splitEnd  = regexp.MustCompile(`(?i)[ ._-]+(cd|disc|disk|pt)[ ._-]?\d+$`)
+	splitPart = regexp.MustCompile(`(?i)^[ ._-]+(cd|disc|disk|pt)[ ._-]?\d+[.-]`)
 )
 
 // ownRest says which files in the old folder go with the Version besides its
@@ -171,7 +171,10 @@ func (n neighbours) ownRest(p MovePlan) func(string) bool {
 					own[full] = true
 				case whole != base:
 					end, ok = endOf(e.Name(), whole)
-					own[full] = own[full] || ok && !e.IsDir() && (fileExtra.MatchString(end) || splitPart.MatchString(end))
+					part := splitPart.FindString(end)
+					if ok && !e.IsDir() && (part != "" || fileExtra.MatchString(end)) && !n.named(p, filepath.Join(dir, whole+strings.TrimRight(part, ".-"))) {
+						own[full] = true
+					}
 				}
 			}
 		}
@@ -221,6 +224,20 @@ func (n neighbours) has(p MovePlan, full string) bool {
 	rel = FolderKey(filepath.ToSlash(rel), n.fold)
 	for f := range n.files {
 		if f == rel || strings.HasPrefix(f, rel+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+// named says a neighbour has a file called full, whatever its extension.
+func (n neighbours) named(p MovePlan, full string) bool {
+	rel, err := filepath.Rel(p.fromRoot, full)
+	if err != nil {
+		return true
+	}
+	for f := range n.files {
+		if strings.EqualFold(strings.TrimSuffix(f, path.Ext(f)), filepath.ToSlash(rel)) {
 			return true
 		}
 	}

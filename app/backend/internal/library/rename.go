@@ -621,6 +621,8 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 					st.Skip = "the Library folder cannot be reached"
 				} else if skip := rows.checkRenamePaths(lf.Path, f.RelativePath, to); skip != "" {
 					st.Skip = skip
+				} else if ownedElsewhere(ctx, db, lf, f, 0) {
+					st.Skip = whyOwned
 				}
 			}
 			if st.Skip == "" {

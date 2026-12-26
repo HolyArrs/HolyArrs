@@ -113,3 +113,23 @@ func TestMoveIntoAFlatFolderLeavesAnotherCopysFile(t *testing.T) {
 		t.Errorf("plan %+v %v", ps, err)
 	}
 }
+
+// A file that another title has too keeps its name: the other one would lose it.
+func TestRenameLeavesAFileOfAnotherTitle(t *testing.T) {
+	w := newShared(t, true)
+	w.write("UPDATE files SET relative_path = ? WHERE version_id = ?", coll+"/Aliens.mkv", w.version("Alien"))
+	skip := func() string {
+		plan, err := PlanRename(context.Background(), w.s.Read(), []int64{w.ids["Alien"]})
+		if err != nil || len(plan) != 1 {
+			t.Fatalf("plan %+v %v", plan, err)
+		}
+		return plan[0].Skip
+	}
+	if got := skip(); got != whyOwned {
+		t.Errorf("skip %q", got)
+	}
+	w.write("UPDATE titles SET state = 'removed' WHERE id = ?", w.ids["Aliens"])
+	if got := skip(); got != "" {
+		t.Errorf("nobody else has it: %q", got)
+	}
+}

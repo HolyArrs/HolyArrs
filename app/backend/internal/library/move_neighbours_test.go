@@ -331,15 +331,32 @@ func TestMoveTakesAllWhenAnOuterTitleOnlyNotedAFile(t *testing.T) {
 // Both parts of a movie split over two files go, although a folder marked as
 // shared is never scanned and the Library knows only the first.
 func TestMoveTakesBothPartsOfASplitMovie(t *testing.T) {
+	for _, cd := range []string{"cd", "pt"} {
+		w := newShared(t, true)
+		one, two := "Alien "+cd+"1.mkv", "Alien "+cd+"2"
+		if err := os.Rename(w.at(w.from, coll+"/Alien.mkv"), w.at(w.from, coll+"/"+one)); err != nil {
+			t.Fatal(err)
+		}
+		w.write("UPDATE files SET relative_path = ? WHERE version_id = ?", coll+"/"+one, w.version("Alien"))
+		for _, rel := range []string{two + ".mkv", two + ".en.srt", "Alien 4 " + one[6:]} {
+			writeFile(t, w.at(w.from, coll+"/"+rel), rel)
+		}
+		w.move("Alien")
+		w.only(w.to, one, two+".mkv", two+".en.srt", "Alien.nfo", "Alien-poster.jpg")
+		w.only(w.from, append(of("Aliens"), "Alien 4 "+one[6:], "poster.jpg")...)
+	}
+}
+
+// Two movies can be called pt1 and pt2: what is named after the other stays.
+func TestMoveLeavesAnotherMovieNamedLikeAPart(t *testing.T) {
 	w := newShared(t, true)
-	if err := os.Rename(w.at(w.from, coll+"/Alien.mkv"), w.at(w.from, coll+"/Alien cd1.mkv")); err != nil {
-		t.Fatal(err)
+	for name, file := range map[string]string{"Alien": "Alien pt1.mkv", "Aliens": "Alien pt2.mkv"} {
+		if err := os.Rename(w.at(w.from, coll+"/"+name+".mkv"), w.at(w.from, coll+"/"+file)); err != nil {
+			t.Fatal(err)
+		}
+		w.write("UPDATE files SET relative_path = ? WHERE version_id = ?", coll+"/"+file, w.version(name))
 	}
-	w.write("UPDATE files SET relative_path = ? WHERE version_id = ?", coll+"/Alien cd1.mkv", w.version("Alien"))
-	for _, rel := range []string{"Alien cd2.mkv", "Alien cd2.en.srt", "Alien 4 cd1.mkv"} {
-		writeFile(t, w.at(w.from, coll+"/"+rel), rel)
-	}
+	writeFile(t, w.at(w.from, coll+"/Alien pt2.en.srt"), "subtitle")
 	w.move("Alien")
-	w.only(w.to, "Alien cd1.mkv", "Alien cd2.mkv", "Alien cd2.en.srt", "Alien.nfo", "Alien-poster.jpg")
-	w.only(w.from, append(of("Aliens"), "Alien 4 cd1.mkv", "poster.jpg")...)
+	w.only(w.from, "Alien pt2.mkv", "Alien pt2.en.srt")
 }
