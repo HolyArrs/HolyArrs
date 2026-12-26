@@ -183,7 +183,7 @@
 			} catch (e) {}
 			// The saved language (lib/core/i18n setLang), or the browser's, so text direction is right on the first frame.
 			try {
-				var lg = localStorage.getItem('holyarrs-lang') || (navigator.language || '').toLowerCase().split('-')[0];
+				var tag = (navigator.language || '').toLowerCase(), lg = localStorage.getItem('holyarrs-lang') || (/^ku\b.*-(arab|iq|ir)\b/.test(tag) ? 'ckb' : tag.split('-')[0]);
 				if (/^[a-z]{2,3}(-([a-z]{2}|419))?$/.test(lg)) {
 					document.documentElement.lang = lg.replace(/-([a-z]{2})$/, function (m, r) { return '-' + r.toUpperCase(); });
 					document.documentElement.dir = /^(ar|he|iw|fa|ur|ps|ckb|sd)$/.test(lg) ? 'rtl' : 'ltr';

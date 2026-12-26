@@ -128,7 +128,9 @@ export function t(key: string, vars?: Record<string, string | number>): string {
 
 /** The key for a number's plural form in a language: `base.one`, `base.few`, `base.other`... Every form exists in every language. */
 export function pluralKey(base: string, n: number, l: string = lang.value): string {
-	return `${base}.${new Intl.PluralRules(l === 'en' ? 'en' : bcp47(l as Locale)).select(n)}`;
+	const tag = l === 'en' ? 'en' : bcp47(l as Locale);
+	// A browser without the language's rules (Haitian Creole) would take those of the device.
+	return `${base}.${new Intl.PluralRules(Intl.PluralRules.supportedLocalesOf(tag).length ? tag : 'en').select(n)}`;
 }
 
 /** A counted line whose single key was split into plural forms: a pack that has only the old line keeps showing it until it gains the forms. */

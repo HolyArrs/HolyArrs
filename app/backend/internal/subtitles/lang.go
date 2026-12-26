@@ -111,9 +111,10 @@ func baseOf(code string) string {
 
 // LangMatches reports whether a subtitle in language got meets a wish for
 // want. A wish for a base language accepts its regional files, so a pt wish
-// takes pt-br, while a pt-br wish needs pt-br.
+// takes pt-br, while a pt-br wish needs pt-br. A Kurdish wish takes Sorani, as
+// before Sorani had a code of its own here; a Sorani wish never takes Kurmanji.
 func LangMatches(want, got string) bool {
-	return want != "" && (want == got || (!strings.Contains(want, "-") && baseOf(got) == want))
+	return want != "" && (want == got || want == "ku" && got == "ckb" || (!strings.Contains(want, "-") && baseOf(got) == want))
 }
 
 // LanguageTag is the form a language takes in file names, as players read
@@ -158,6 +159,9 @@ func Languages() []Language {
 // ThreeLetter is a language's ISO 639-2 bibliographic code (eng, fre, ger),
 // the form Jellyfin and Emby keep in their language settings; "" if unknown.
 func ThreeLetter(code string) string {
+	if code == "ckb" {
+		return "kur" // ISO 639-2 has one code for all Kurdish
+	}
 	if l, ok := byCode[code]; ok {
 		return l.threeB
 	}

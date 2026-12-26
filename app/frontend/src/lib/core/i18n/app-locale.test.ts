@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { appLocale, lang, relativeLocale } from './i18n.svelte.ts';
+import { appLocale, lang, pluralKey, relativeLocale } from './i18n.svelte.ts';
 
 describe('appLocale', () => {
 	afterEach(() => {
@@ -41,5 +41,14 @@ describe('appLocale', () => {
 		const near = (['ht', 'ckb', 'mg', 'gd', 'sd'] as const).map((code) => ((lang.value = code), appLocale()));
 		vi.restoreAllMocks();
 		expect(near).toEqual(['fr', 'en-GB', 'fr', 'en-GB', 'ur']);
+	});
+
+	it('counts by English rules where the browser lacks the language, not by those of the device', () => {
+		const real = Intl.PluralRules;
+		vi.spyOn(Intl, 'PluralRules').mockImplementation(function (l?: Intl.LocalesArgument) { return new real(real.supportedLocalesOf(l as string).length ? l : 'ru'); } as never);
+		(Intl.PluralRules as unknown as { supportedLocalesOf: unknown }).supportedLocalesOf = real.supportedLocalesOf.bind(real);
+		const got = [0, 1, 2, 21].map((n) => pluralKey('x', n, 'ht'));
+		vi.restoreAllMocks();
+		expect(got).toEqual(['x.other', 'x.one', 'x.other', 'x.other']);
 	});
 });

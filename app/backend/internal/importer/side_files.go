@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -154,46 +155,16 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 }
 
 // titleWords are language codes and names that are also ordinary words or
-// names: "How to Be Single", "Mt.", "MG".
-var titleWords = []string{"be", "mt", "ht", "haitian", "mg", "gd"}
+// names: "How to Be Single", "Mt.", "The Hat".
+var titleWords = []string{"be", "mt", "ht", "hat", "haitian", "mg", "gd"}
 
 // withoutTitleWords drops them from a whole side file name when the video's
 // name has them too: there they don't name the subtitle's language.
 func withoutTitleWords(side, video string) string {
-	title, words := sideWords(video), sideWords(side)
-	var out []string
-	for i, w := range words {
-		if w == "sd" && len(words) > 2 {
-			continue // a picture quality ("Movie.2016.SD"), Sindhi only in a name such as "2_sd"
-		}
-		if slices.Contains(everydayWords, w) {
-			if !namesLanguage(words, i, title) {
-				continue
-			}
-		} else if slices.Contains(titleWords, w) && slices.Contains(title, w) {
-			continue
-		}
-		out = append(out, w)
-	}
-	return strings.Join(out, ".")
-}
-
-// everydayWords are language codes that names of films and shows are full of:
-// "The Cat in the Hat".
-var everydayWords = []string{"hat"}
-
-// namesLanguage says whether the everyday word at i stands for a language: at
-// the end of the name, and not after another word ("Movie.2016.hat", "2_hat").
-func namesLanguage(words []string, i int, title []string) bool {
-	for _, w := range words[i+1:] {
-		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) {
-			return false
-		}
-	}
-	if i == 0 {
-		return !slices.Contains(title, words[0])
-	}
-	return strings.ContainsFunc(words[i-1], func(r rune) bool { return r < 'a' || r > 'z' })
+	title := sideWords(video)
+	return strings.Join(slices.DeleteFunc(sideWords(side), func(w string) bool {
+		return slices.Contains(titleWords, w) && slices.Contains(title, w)
+	}), ".")
 }
 
 // sideWords is a file name in lower case, split into words.
@@ -222,8 +193,9 @@ func episodeKey(name string) string {
 // sideSuffix reads a language and the forced or hearing impaired tags from
 // the words of a side file name: ".en", ".en.forced", ".en.hi" or "".
 func sideSuffix(tags string) string {
-	lang, forced, hi := "", false, false
-	for _, w := range sideWords(tags) {
+	lang, doubt, forced, hi := "", "", false, false
+	words := sideWords(tags)
+	for i, w := range words {
 		switch w {
 		case "forced", "foreign":
 			forced = true
@@ -232,9 +204,20 @@ func sideSuffix(tags string) string {
 			hi = true
 			continue
 		}
-		if lang == "" {
-			lang = languageOf(w)
+		if lang != "" {
+			continue
 		}
+		if code, _, _ := strings.Cut(w, "-"); slices.Contains(doubtful, code) {
+			doubt = ""
+			if standsAlone(words, i) {
+				doubt = languageOf(w)
+			}
+			continue
+		}
+		lang = languageOf(w)
+	}
+	if lang == "" {
+		lang = doubt // no other language in the name
 	}
 	if lang == "" {
 		return ""
@@ -247,6 +230,30 @@ func sideSuffix(tags string) string {
 		s += ".forced"
 	}
 	return s
+}
+
+// doubtful are codes that release names are full of: "SD" is a quality, "MG",
+// "GD" and "HT" are groups, "Hat" is a word.
+var doubtful = []string{"ht", "hat", "mg", "gd", "sd"}
+
+var afterNumber = regexp.MustCompile(`^\d+p?$`)
+
+// standsAlone says whether the doubtful word at i names the language after
+// all: it is the last one and comes first or after a number ("2_hat",
+// "Movie.2016.gd.forced"). "Movie.2016.SD" is still the quality.
+func standsAlone(words []string, i int) bool {
+	for _, w := range words[i+1:] {
+		if !slices.Contains([]string{"forced", "foreign", "hi", "cc", "sdh"}, w) {
+			return false
+		}
+	}
+	if i == 0 {
+		return true
+	}
+	if words[i] == "sd" && i > 1 && !strings.HasSuffix(words[i-1], "p") {
+		return false
+	}
+	return afterNumber.MatchString(words[i-1])
 }
 
 // sideCandidates lists the files beside a video and in Subs folders under its
