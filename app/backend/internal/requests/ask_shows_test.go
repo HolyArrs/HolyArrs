@@ -470,6 +470,18 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 			putFile(t, r, tid, uhd, e)
 		}
 		inLibrary(t, r, nil, nil)
+		// A 4K request brings the plain copy too: season 1 only in the 4K
+		// copy is still asked for (bo's open 4K ask is for season 2, so
+		// there is nothing to join).
+		r, tid = fourKOf(t, []int{2})
+		if uhd, err = askCopy(ctx, r.st.Read(), tid, "show", QualityFourK, false); err != nil || uhd == 0 {
+			t.Fatalf("4K copy %d %v", uhd, err)
+		}
+		putFile(t, r, tid, uhd, [2]int{1, 1})
+		putFile(t, r, tid, uhd, [2]int{1, 2})
+		if res, err := r.svc.AskShowFourK(ctx, r.ana, "tmdb:100", []int{1}, nil, false); err != nil || !slices.Equal(res.Ask.Seasons, []int{1}) {
+			t.Fatalf("4K season 1 with only the 4K copy holding it: %+v %v", res.Ask.Seasons, err)
+		}
 		// An anime show gets no 4K copy when the anime 4K rule is off, so
 		// the plain copy alone counts.
 		animeNoFourK := func(t *testing.T, r *rig) {
@@ -507,7 +519,8 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		soon, cancel := context.WithTimeout(ctx, 30*time.Second)
 		defer cancel()
 		var in *InLibraryError
-		if _, err := r.svc.AskShow(soon, r.ana, "tmdb:100", nil); !errors.As(err, &in) {
+		_, err = r.svc.AskShow(soon, r.ana, "tmdb:100", nil)
+		if soon.Err() != nil || !errors.As(err, &in) {
 			t.Fatalf("kept anime show: %v", err)
 		}
 	})
