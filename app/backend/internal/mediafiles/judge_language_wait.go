@@ -93,6 +93,10 @@ func languageUpgrade(rel releasename.Result, rules PickRulesBody, cur *Current) 
 	}
 	rel.OriginalLanguage = p.OriginalLanguage
 	if !meetsLanguage(p, rules) {
+		// A file without sound proves nothing about names like its own.
+		if p.NoAudio {
+			cur = &Current{}
+		}
 		return showsLanguage(rel, cur.Download, p.VersionLanguages, rules.Language)
 	}
 	want := rules.Language.Wanted

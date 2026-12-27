@@ -151,6 +151,9 @@ func TestReleaseForTheAudioWanted(t *testing.T) {
 		want bool
 	}{
 		{"wanted language", german, "en", germanOnly, nil, audioFacts("en"), "", true},
+		{"a silent file, over a name like its own", plain, "en", english, nil,
+			map[string]any{"inspection_status": "complete", "container": "matroska", "audio_tracks": float64(0), "audio_unknown": true},
+			"Troll.2022.720p-AAA", true},
 		{"wanted language beside the original", "Troll.2022.German.DL" + tail, "en", germanOnly, nil, audioFacts("en"), "", true},
 		{"wanted language, over a plain name", german, "en", germanOnly, nil, audioFacts("en"), "Troll.2022.720p-AAA", true},
 		{"no language word means the original", plain, "de", germanOnly, nil, audioFacts("en"), "", true},
