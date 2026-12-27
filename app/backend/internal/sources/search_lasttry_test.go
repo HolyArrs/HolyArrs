@@ -272,6 +272,36 @@ func TestLastTry_EachQuestionItsWeek(t *testing.T) {
 	}
 }
 
+// A question whose other name was not answered is asked again next time.
+func TestLastTry_OtherNameNotAnswered(t *testing.T) {
+	down, asked := true, 0
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		switch {
+		case q.Get("t") == "caps":
+			_, _ = w.Write([]byte(tvCaps))
+		case q.Get("q") == "dou no tani S01E02":
+			if asked++; down {
+				w.WriteHeader(http.StatusBadGateway)
+				return
+			}
+			_, _ = w.Write([]byte(tvRSS()))
+		default:
+			_, _ = w.Write([]byte(tvRSS()))
+		}
+	})
+	f := seedShow(t, srv.URL+"/api", nil)
+	exec(t, f.fixture, `UPDATE titles SET original_language = 'ja', aliases = '["Dou no Tani"]' WHERE id = ?`, f.titleID)
+	s := &Searcher{Store: f.s}
+	for i, want := range []int{1, 2, 2} {
+		runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
+		if asked != want {
+			t.Fatalf("after search %d: asked %d times, want %d", i+1, asked, want)
+		}
+		down = false
+	}
+}
+
 // Of two Sources, the one that was out of reach in the last try is asked again
 // the next time, and the one that answered is left alone for the week.
 func TestLastTry_EachSourceItsWeek(t *testing.T) {

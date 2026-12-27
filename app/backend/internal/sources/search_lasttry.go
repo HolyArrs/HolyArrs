@@ -67,16 +67,18 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 	return append(out, rq)
 }
 
-// lastTryEvery is how long an automatic search waits before it makes the last
-// try of the same Slot with a Source again: a week, less the few hours a nightly run drifts.
+// lastTryEvery is how long an automatic search waits before it puts the same
+// question to the same Source again: a week, less the few hours a nightly run
+// drifts.
 const lastTryEvery = 7*24*time.Hour - 12*time.Hour
 
-// lastTries is when each Source was last asked in a Slot's last try, so an
-// episode no Source has does not cost its extra requests every night. It goes
-// by Slot, since each Version of an episode is searched for itself, by Source,
-// so one that was down or near its limit, or is new, does not wait a week
-// because another one answered, and by what was asked, for the same reason. It is only kept in memory: after a
-// restart each has one try more.
+// lastTries is when each question of a last try was last asked, so an episode
+// no Source has does not cost its extra requests every night. It is kept
+//   - by Slot: each Version of an episode is searched for itself;
+//   - by Source and question: one that was down or near its limit, or is new,
+//     does not wait a week because something else was answered.
+//
+// It is only kept in memory: after a restart each has one try more.
 type lastTries struct {
 	mu sync.Mutex
 	at map[slotAsk]time.Time
@@ -106,6 +108,7 @@ type lastTryRun struct {
 	slotID int64
 	now    time.Time
 	all    bool // ask every Source: a person asks, or a copy failed and another is needed now
+	cut    bool // the question now asked was cut short: another name of the show was left out or not answered
 	list   bool // for a person's list, which takes nothing: the next automatic search still has to look
 }
 
@@ -113,7 +116,10 @@ type lastTryRun struct {
 // time, then once a week.
 func (q Query) due(sourceID int64) bool {
 	t := q.try
-	if t == nil || t.all {
+	if t == nil {
+		return true
+	}
+	if t.cut = false; t.all {
 		return true
 	}
 	t.mu.Lock()
@@ -122,10 +128,18 @@ func (q Query) due(sourceID int64) bool {
 	return !made || t.now.Sub(at).Abs() >= lastTryEvery
 }
 
+// cutShort says another name of the show was left out, or not answered: the
+// question is asked again next time.
+func (q Query) cutShort() {
+	if q.try != nil {
+		q.try.cut = true
+	}
+}
+
 // made notes that the Source was asked the query, and forgets what is long past.
 func (q Query) made(sourceID int64) {
 	t := q.try
-	if t == nil || t.list {
+	if t == nil || t.list || t.cut {
 		return
 	}
 	t.mu.Lock()

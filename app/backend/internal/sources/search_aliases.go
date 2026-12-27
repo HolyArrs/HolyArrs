@@ -414,6 +414,7 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 	}
 	for _, text := range otherNameTextsScript(q.Title, names, max, q.other.script) {
 		if ctx.Err() != nil || !c.hasRoom() {
+			q.cutShort()
 			break
 		}
 		by := q
@@ -421,6 +422,9 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 		by.IMDb, by.TMDb, by.TVDB, by.TVMaze = "", 0, 0, 0
 		more, err := c.Search(ctx, by)
 		if err != nil {
+			if slowsDown(err) || failWhy(err) == KindDown {
+				q.cutShort()
+			}
 			if slowsDown(err) {
 				return items, err
 			}
