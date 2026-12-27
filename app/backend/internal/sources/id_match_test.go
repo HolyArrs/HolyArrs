@@ -84,3 +84,29 @@ func TestDubbedDoesNotMeetVersionOriginal(t *testing.T) {
 		t.Fatalf("%+v", v)
 	}
 }
+
+// An automatic search takes a local name by the Source's id, unless another
+// movie of the library has that name.
+func TestSearchSlot_LocalNameByID(t *testing.T) {
+	const local = "Dune.Le.Second.Volet.2024.MULTi.1080p.WEB-DL.x264-GRP"
+	for _, taken := range []bool{false, true} {
+		site := &idSite{byID: []string{local}, attrs: `<torznab:attr name="imdbid" value="tt15239678"/>`}
+		srv := serve(t, site.handler)
+		f := seed(t, srv.URL+"/api")
+		if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+			if _, err := tx.Exec(`UPDATE titles SET digital_date = ?`, database.FormatTime(time.Now().AddDate(-1, 0, 0))); err != nil || !taken {
+				return err
+			}
+			year := 2024
+			_, err := database.Insert(tx, "titles", &mediafiles.Title{Kind: "movie", MetadataSource: "tmdb", Name: "Dune Le Second Volet", Year: &year, SourceIDs: map[string]string{"tmdb": "9"},
+				Aliases: []string{}, Genres: []string{}, MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active"}, domain.System)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+		if rel := relByName(t, f, local); (rel.State == "refused") != taken {
+			t.Errorf("taken %v: %s %v", taken, rel.State, rel.Verdict)
+		}
+	}
+}

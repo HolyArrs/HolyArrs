@@ -8,7 +8,7 @@ import (
 
 // DubbedAway reports a name that says "dubbed" and names no language, for a
 // title whose original language is known and not English: its audio is then not
-// the original (#2843). DUAL and MULTi keep their own reading; Multi-Subs is
+// the original. DUAL and MULTi keep their own reading; Multi-Subs is
 // about subtitles.
 func DubbedAway(p releasename.Result, original string) bool {
 	return p.Has("dubbed") && !p.MoreAudio() && original != "" && !SameLanguage(original, "en")

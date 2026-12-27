@@ -16,10 +16,10 @@ import (
 
 // NameImports reports whether the import would take a movie file named like
 // release, which a Source's id put on ti. A search asks it before it fetches
-// such a release on its own (#2843). It asks Plan itself, so the search and the
+// such a release on its own. It asks Plan itself, so the search and the
 // import can not disagree. others gives the library's other movies.
 func NameImports(release string, size int64, ti mediafiles.Title, others []mediafiles.TitleRef) bool {
-	t := Target{TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), ReleaseName: release, byID: true, Others: others, Naming: &mediafiles.NamingSettings{}}
+	t := Target{TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), ReleaseName: release, OriginalLanguage: ti.Original(), byID: true, Others: others, Naming: &mediafiles.NamingSettings{}}
 	if ti.Year != nil {
 		t.Year = *ti.Year
 	}
@@ -38,8 +38,7 @@ func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool 
 		return false
 	}
 	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
-	local := t.Year != 0 && rp.Year.Value == t.Year && !longerName(rp.Title.Value, names) &&
-		(rp.MoreAudio() || slices.ContainsFunc(rp.Languages, func(l string) bool { return l != "en" }))
+	local := t.Year != 0 && rp.Year.Value == t.Year && !longerName(rp.Title.Value, names) && t.localName(rp, names)
 	if rp.Title.Value == "" || !t.byHand && !local {
 		return false
 	}
@@ -52,6 +51,16 @@ func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool 
 		return false
 	}
 	return !namesOther(c.Path, p, t.Others) && mediafiles.MatchTitle(rp, t.Others).Title == nil
+}
+
+// localName reports a release named in another language than the movie's own:
+// it shows one, or is written in an alphabet none of the movie's names use. A
+// French name for a French movie is no local name: the movie has it already, so
+// one that does not match is another movie ("... Milady" for "... D'Artagnan").
+func (t Target) localName(rp releasename.Result, names []string) bool {
+	own := t.OriginalLanguage
+	return otherScript(rp.Title.Value, names) || rp.MoreAudio() && (own == "" || own == "en") ||
+		slices.ContainsFunc(rp.Languages, func(l string) bool { return l != "en" && !mediafiles.SameLanguage(l, own) })
 }
 
 // namesNothing reports a scrambled or short scene file name: one word that is

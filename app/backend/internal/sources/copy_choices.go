@@ -127,7 +127,7 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 	if len(need) == 0 {
 		return v
 	}
-	// A "Dubbed" name is not in the original language, though the rest of this assumes it (#2843).
+	// A "Dubbed" name is not in the original language, though the rest of this assumes it.
 	if len(p.Languages) == 0 && mediafiles.DubbedAway(p, original) && slices.Contains(need, original) {
 		return refuseCopyChoice(v, "audio_language_missing", "the name has no "+mediafiles.LanguageName(original)+" audio, which this Version needs")
 	}
