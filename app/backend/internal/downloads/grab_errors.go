@@ -2,10 +2,14 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 )
@@ -57,6 +61,67 @@ func (g grabFailed) Final() bool {
 		}
 	}
 	return len(g) > 0
+}
+
+// torrentTaken refuses a torrent another Download of HolyArrs still holds, by
+// its info hash: listings made per episode can all be one season pack.
+type torrentTaken struct{ hash string }
+
+func (torrentTaken) Error() string { return "the torrent belongs to another download" }
+
+// takenHash finds a torrentTaken in err, also inside the failures of several
+// Downloaders, and gives its hash. A send that may have gone through is none.
+func takenHash(err error) (string, bool) {
+	if errors.Is(err, ErrUncertain) {
+		return "", false
+	}
+	var g grabFailed
+	if errors.As(err, &g) {
+		for _, e := range g {
+			if hash, ok := takenHash(e); ok {
+				return hash, true
+			}
+		}
+		return "", false
+	}
+	var tt torrentTaken
+	return tt.hash, errors.As(err, &tt)
+}
+
+// endTaken ends an episode's grab whose torrent another Download still holds.
+// Trying again would only fail until that one is over, so the episode goes back
+// to wanted and is searched again at once: the search passes by a torrent that
+// is still in use. The Release is not turned down, since it can be sent later,
+// and one a person picked is not swapped for another.
+func (m *Manager) endTaken(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
+	hash, ok := takenHash(err)
+	if !ok {
+		return false
+	}
+	slotID := r.Job.Subject.ID
+	db := m.Store.Read()
+	if kind, kindErr := mediafiles.SlotKind(ctx, db, slotID); kindErr != nil || kind != "show" {
+		return false
+	}
+	// The listing may have come without a hash; the search needs it to know the torrent.
+	if m.Store.Write(ctx, func(tx *sql.Tx) error { return sources.LearnInfoHashTx(tx, relID, hash) }) != nil {
+		return false
+	}
+	var rel domain.Release
+	live, liveErr := m.LiveTorrents(ctx)
+	if liveErr != nil || database.Get(ctx, db, "releases", relID, &rel) != nil || rel.InfoHash == nil {
+		return false
+	}
+	if _, held := live[strings.ToLower(*rel.InfoHash)]; !held {
+		return false // the search would pick it again: let the Job try again instead
+	}
+	byHand, handErr := m.Store.HasEventFor(ctx, sources.EventChosenByHand, relID)
+	m.giveUp(ctx, slotID, relID, err.Error(), false, domain.Actor{Kind: "job", ID: r.Job.ID})
+	r.SetResult(map[string]any{"not_sent": err.Error()})
+	if handErr == nil && !byHand && m.OnFailed != nil {
+		m.OnFailed(ctx, slotID)
+	}
+	return true
 }
 
 // notAnNZB is a Source's answer to a Release link that is not a usable NZB: a

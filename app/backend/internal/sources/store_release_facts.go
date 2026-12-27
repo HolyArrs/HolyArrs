@@ -2,7 +2,9 @@ package sources
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -75,6 +77,32 @@ func listingKeys(ctx context.Context, q database.Lister, ids []int64) map[listin
 		var k listingKey
 		if rows.Scan(&k.sourceID, &k.name, &k.size) == nil {
 			out[k] = true
+		}
+	}
+	return out
+}
+
+// LearnInfoHashTx keeps the info hash a send read from the torrent of a Release
+// whose listing came without one.
+func LearnInfoHashTx(tx *sql.Tx, releaseID int64, hash string) error {
+	_, err := tx.Exec("UPDATE releases SET info_hash = ? WHERE id = ? AND COALESCE(info_hash, '') = ''", strings.ToLower(hash), releaseID)
+	return err
+}
+
+// learnedHashes lists the info hashes, in lower case, stored for a listing that
+// carries none itself (see LearnInfoHashTx).
+func learnedHashes(ctx context.Context, q database.Lister, k listingKey) []string {
+	rows, err := q.QueryContext(ctx, `SELECT DISTINCT lower(info_hash) FROM releases WHERE source_id = ? AND name = ? AND size = ? AND info_hash <> ''`,
+		k.sourceID, k.name, k.size)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var h string
+		if rows.Scan(&h) == nil {
+			out = append(out, h)
 		}
 	}
 	return out

@@ -102,7 +102,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
-	if m.endNotNZB(ctx, r, int64(relID), err) {
+	if m.endNotNZB(ctx, r, int64(relID), err) || m.endTaken(ctx, r, int64(relID), err) {
 		return nil
 	}
 	var fe interface{ Final() bool }
@@ -359,6 +359,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	// Commit the Download and the Slot move together so a crash cannot leave the Slot chosen.
 	moved := []int64{slotID}
 	adopted := false
+	var intentID int64
 	var current mediafiles.Slot
 	// The send's Log line is stamped before the row is written, so a state line the poller
 	// writes in between still falls inside this life (the Log starts at the latest send).
@@ -388,7 +389,6 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		}
 		// Resolve the intent in this same transaction as the Download and Slot. If an
 		// owner abandoned it while the request was in flight, roll back.
-		var intentID int64
 		if journalAdapter(d.Adapter) {
 			a, err := unfinishedAttempt(ctx, tx, rel.ID, slotID)
 			if err != nil {
@@ -468,6 +468,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if err != nil {
 				return err
 			}
+			if inUse && d.Protocol == "torrent" {
+				return torrentTaken{dl.ExternalID} // another grab of the same torrent was first
+			}
 			if inUse {
 				return fmt.Errorf("%s gave the id of Download %d, which is still in use", d.Name, old)
 			}
@@ -491,6 +494,13 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		return nil
 	})
 	if err != nil {
+		if _, ok := takenHash(err); ok && intentID > 0 {
+			// Left open, this send would keep the Slot chosen for as long as the other
+			// Download runs.
+			if rerr := m.resolveAttempt(ctx, intentID); rerr != nil {
+				return 0, errors.Join(ErrUncertain, err, rerr)
+			}
+		}
 		return 0, err
 	}
 	if adopted {

@@ -12,7 +12,7 @@ import (
 // refuseLive refuses a passing torrent that is already in a Downloader and not
 // over yet, a stalled one included. Sending it again cannot help, so the search
 // goes on to the next best Release. A listing without an info hash is known by
-// its Source, name and size.
+// its Source, name and size, or by the hash an earlier send of it learned.
 func (s *Searcher) refuseLive(ctx context.Context, all []found, vs []mediafiles.Verdict) {
 	if s.LiveTorrents == nil || !slices.ContainsFunc(vs, func(v mediafiles.Verdict) bool { return v.Passed }) {
 		return
@@ -34,7 +34,8 @@ func (s *Searcher) refuseLive(ctx context.Context, all []found, vs []mediafiles.
 			if sent == nil {
 				sent = listingKeys(ctx, s.Store.Read(), slices.Collect(maps.Values(live)))
 			}
-			has = sent[listingKey{all[i].src.ID, it.Title, it.Size}]
+			key := listingKey{all[i].src.ID, it.Title, it.Size}
+			has = sent[key] || slices.ContainsFunc(learnedHashes(ctx, s.Store.Read(), key), func(h string) bool { _, ok := live[h]; return ok })
 		}
 		if has {
 			vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil
