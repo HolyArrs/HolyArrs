@@ -518,9 +518,10 @@
 	.group-label { margin: 14px 0 8px; color: var(--text-muted); font: 700 12px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
 	.group-label span { margin-inline-start: 4px; opacity: .7; }
 	.list { display: grid; gap: 8px; }
+	.list :global(.lrow) { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 	.open-page { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-height: var(--tap); padding: 0 16px; border-top: .5px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--accent-text); font: 600 14px/1 var(--font-ui); text-decoration: none; }
 	.tracks { display: grid; margin: 0; padding: 0 8px 8px; list-style: none; }
-	.trk { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto 32px; align-items: center; gap: 12px; min-height: 42px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); font: 500 14px/1.2 var(--font-ui); }
+	.trk { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto 32px; align-items: center; gap: 12px; min-height: 42px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); font: 500 14px/1.2 var(--font-ui); content-visibility: auto; contain-intrinsic-size: auto 42px; }
 	.trk:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.trk.skel { height: 42px; background: color-mix(in srgb, var(--text) 5%, transparent); margin-top: 4px; }
 	.trk-n { color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: end; }

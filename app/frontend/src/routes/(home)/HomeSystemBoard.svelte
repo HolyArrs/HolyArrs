@@ -203,7 +203,7 @@
 	.tile.att { padding-inline: 10px; position: relative; overflow: hidden; }
 	@media (max-width: 767px) { .tile.att { padding-inline: 6px; } }
 	.head { display: flex; align-items: center; gap: 10px; min-width: 0; }
-	.lab { flex: 1; min-width: 0; margin: 0; font: 600 14px / 1.3 var(--font-ui); letter-spacing: -0.005em; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.lab { flex: 1; min-width: 0; margin: 0; font: 600 14px / 1.3 var(--font-ui); letter-spacing: -0.005em; color: var(--text); overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
 	.num, .word { margin-top: auto; }
 	.num { font: 800 40px / 1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.num small { margin-inline-start: 5px; font: 500 13px / 1 var(--font-ui); letter-spacing: 0; color: var(--text-muted); }
@@ -239,7 +239,7 @@
 	.pb { grid-column: 1 / -1; display: block; height: 4px; border-radius: calc(4px * var(--radius-scale, 1)); background: var(--track); overflow: hidden; }
 	.pb i { display: block; height: 100%; border-radius: inherit; background: var(--info); }
 	.quiet { margin-top: 14px; font: var(--t-callout); color: var(--text-muted); }
-	.count { flex: none; min-width: 24px; height: 24px; padding: 0 7px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--fail); color: light-dark(#fff, #17171b); font: 700 12px / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+	.count { flex: none; display: grid; place-items: center; background: var(--fail); color: light-dark(#fff, #17171b);  min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); font-variant-numeric: tabular-nums; }
 	.count.wait { background: var(--wait); }
 	.fixes { list-style: none; margin: 10px -8px 0; padding: 0; display: flex; flex-direction: column; min-height: 0; }
 	.fixes li + li { box-shadow: inset 0 1px 0 var(--line); }
@@ -253,7 +253,7 @@
 	.ft > span:last-child { font: var(--t-footnote); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.fa { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--text-muted); font: 500 13px / 1 var(--font-ui); white-space: nowrap; }
 	.passed { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; overflow: hidden; }
-	.passed li { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px 0 8px; border-radius: var(--r-pill); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); font: var(--t-footnote); color: var(--text-muted); white-space: nowrap; }
+	.passed li { display: inline-flex; align-items: center; gap: 5px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--text-muted); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.passed li :global(.icon) { color: var(--ok); }
 	.again { margin-top: 12px; }
 	.meta { display: flex; align-items: center; gap: 6px; margin-top: 0; }
@@ -265,7 +265,7 @@
 		.tile { padding-inline: 14px; }
 		.head { gap: 8px; }
 		.lab { font-size: 13px; }
-		.word { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.word { font-size: 16px; white-space: nowrap; overflow: clip visible; text-overflow: ellipsis; }
 		.num { font-size: 32px; }
 	}
 	@container home (max-width: 760px) {
@@ -275,7 +275,7 @@
 		.num { font-size: 30px; }
 		.num small { font-size: 12px; margin-inline-start: 4px; }
 		.word { font-size: 17px; }
-		.sm { line-height: 1.3; display: block; white-space: nowrap; text-overflow: ellipsis; }
+		.sm { line-height: 1.3; display: block; white-space: nowrap; overflow: clip visible; text-overflow: ellipsis; }
 		.dl .num, .dl > .word { margin-top: 10px; }
 		.flow { margin-top: 10px; }
 		.flow li { padding: 7px 10px; }

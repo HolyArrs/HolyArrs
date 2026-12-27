@@ -4,6 +4,8 @@ import (
 	"context"
 	"strings"
 	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // A title no Source would be asked for is counted for Settings: every Source
@@ -65,5 +67,34 @@ func TestStrandedSkipsTitlesWithoutAutoSearch(t *testing.T) {
 	defer exec(t, f, `ALTER TABLE titles_hidden RENAME TO titles`)
 	if n, text, err := Stranded(ctx, f.s); err != nil || n != 0 || text != "" {
 		t.Fatalf("stranded %d (%q, %v); want 0 without reading titles", n, text, err)
+	}
+}
+
+// Verify the projected titles query uses the titles_kind index on the exact
+// SQL Stranded executes.
+func TestStrandedTitlesQueryUsesKindIndex(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(duneFeed)
+	f := seed(t, lf.url(t))
+	rows, err := f.s.Read().QueryContext(context.Background(), "EXPLAIN QUERY PLAN "+mediafiles.StrandedTitlesSQL(2), "movie", "show")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	var details []string
+	for rows.Next() {
+		var id, parent, notused int
+		var detail string
+		if err := rows.Scan(&id, &parent, &notused, &detail); err != nil {
+			t.Fatal(err)
+		}
+		details = append(details, detail)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	plan := strings.Join(details, "\n")
+	if !strings.Contains(plan, "titles_kind") {
+		t.Fatalf("expected titles_kind index in plan:\n%s", plan)
 	}
 }
