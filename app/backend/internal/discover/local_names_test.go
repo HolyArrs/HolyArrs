@@ -72,3 +72,21 @@ func TestBecauseRowSeedInPersonsLanguage(t *testing.T) {
 		}
 	}
 }
+
+// When the read of the names the user set fails, no seed name is given: the
+// row keeps its stored name instead of the translated one.
+func TestSeedNamesLeftOutWhenOwnNamesCannotBeRead(t *testing.T) {
+	s := homeStore(t)
+	h := testHandlers(s, &batchSpanishText{spanishText: spanishText{metadata.Lab()}})
+	r := httptest.NewRequest("GET", "/api/v1/explore/head", nil)
+	r.Header.Set("X-HolyArrs-Language", "es")
+	rows := []engine.Row{{Seed: "movie:7", SeedName: "Seven"}, {Seed: "show:8", SeedName: "Up"}}
+	if got := h.seedNames(r, rows); len(got) != 2 {
+		t.Fatalf("names %v", got)
+	}
+	ctx, cancel := context.WithCancel(r.Context())
+	cancel()
+	if got := h.seedNames(r.WithContext(ctx), rows); len(got) != 0 {
+		t.Fatalf("names after a failed read: %v", got)
+	}
+}

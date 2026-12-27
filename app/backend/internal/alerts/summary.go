@@ -13,7 +13,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // summaryHour is the server's local hour from which the daily summary goes.
@@ -70,12 +69,11 @@ func (s *Sender) Summary(ctx context.Context, now time.Time) error {
 		if err != nil {
 			return err
 		}
-		names := s.titleNames(ctx, events)
 		// Newest first from the store; the summary lists oldest first.
 		for _, e := range slices.Backward(events) {
 			name := e.Summary
 			if e.TitleID != nil {
-				if n := names[*e.TitleID]; n != "" {
+				if n := s.titleName(ctx, *e.TitleID); n != "" {
 					name = n
 				}
 			}
@@ -139,21 +137,4 @@ func (t *tally) lines() string {
 		out = append(out, n)
 	}
 	return strings.Join(out, "\n")
-}
-
-// titleNames resolves all unique TitleIDs referenced by events in one query.
-func (s *Sender) titleNames(ctx context.Context, events []database.Event) map[int64]string {
-	seen := map[int64]bool{}
-	var ids []int64
-	for _, e := range events {
-		if e.TitleID != nil && !seen[*e.TitleID] {
-			seen[*e.TitleID] = true
-			ids = append(ids, *e.TitleID)
-		}
-	}
-	out, err := mediafiles.TitleNamesByID(ctx, s.Store.Read(), ids)
-	if err != nil {
-		return map[int64]string{}
-	}
-	return out
 }

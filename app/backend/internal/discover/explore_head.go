@@ -208,52 +208,70 @@ func (h *Handlers) seedNames(r *http.Request, rows []engine.Row) map[string]stri
 	if len(kept) == 0 {
 		return map[string]string{}
 	}
-	// Batch custom_name check across all kept seed refs in one query without
-	// wrapping json_extract in CAST(... AS TEXT) so titles_tmdb index is used.
+	// One read per kind; without a CAST the titles_tmdb index is used. When
+	// it fails, the kind's names are left out: the user may have set one.
 	idsByKind := map[string][]string{}
 	for ref := range kept {
 		idsByKind[ref[0]] = append(idsByKind[ref[0]], ref[1])
 	}
-	hasOwn := map[[2]string]bool{}
 	for kind, ids := range idsByKind {
-		raw, _ := json.Marshal(ids)
-		rows, err := h.Store.Read().QueryContext(r.Context(), `SELECT json_extract(source_ids, '$.tmdb') FROM titles
-			WHERE custom_name IS NOT NULL AND kind = ? AND json_extract(source_ids, '$.tmdb') IN (SELECT value FROM json_each(?))`, kind, string(raw))
+		own, err := h.ownNamed(r.Context(), kind, ids)
 		if err != nil {
-			continue
+			own = ids
 		}
-		for rows.Next() {
-			var tid string
-			if rows.Scan(&tid) == nil {
-				hasOwn[[2]string{kind, tid}] = true
-			}
+		for _, id := range own {
+			delete(kept, [2]string{kind, id})
 		}
-		_ = rows.Close()
 	}
 	out := map[string]string{}
 	for ref, n := range kept {
-		if !hasOwn[ref] {
-			out[ref[0]+":"+ref[1]] = n
-		}
+		out[ref[0]+":"+ref[1]] = n
 	}
 	return out
 }
 
-// exploreCount adds to the member's measuring counts for row types
-// asynchronously so Explore GET never blocks behind the single SQLite writer.
+// ownNamed are the TMDB ids among ids whose title has a name the user set.
+func (h *Handlers) ownNamed(ctx context.Context, kind string, ids []string) ([]string, error) {
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := h.Store.Read().QueryContext(ctx, `SELECT json_extract(source_ids, '$.tmdb') FROM titles
+		WHERE custom_name IS NOT NULL AND kind = ? AND json_extract(source_ids, '$.tmdb') IN (SELECT value FROM json_each(?))`, kind, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
+// exploreCount adds to the member's measuring counts for row types.
 func (h *Handlers) exploreCount(ctx context.Context, member int64, field string, types []string) {
 	if len(types) == 0 {
 		return
 	}
 	day := engine.Day(h.Explore.Now())
-	copied := append([]string(nil), types...)
-	store := h.Store
+	_ = h.Store.Write(ctx, func(tx *sql.Tx) error {
+		return accounts.AddRowCounts(ctx, tx, member, day, field, types)
+	})
+}
+
+// exploreShown counts the rows an answer shows in the background, so the
+// page never waits for another write. A count still waiting after 5 seconds
+// is dropped.
+func (h *Handlers) exploreShown(ctx context.Context, member int64, types []string) {
 	go func() {
 		bg, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 		defer cancel()
-		_ = store.WriteBookkeeping(bg, func(tx *sql.Tx) error {
-			return accounts.AddRowCounts(bg, tx, member, day, field, copied)
-		})
+		h.exploreCount(bg, member, "shown", types)
 	}()
 }
 
@@ -331,7 +349,7 @@ func (h *Handlers) exploreHead(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	st.Mark("views")
-	h.exploreCount(r.Context(), me, "shown", rowTypes(head))
+	h.exploreShown(r.Context(), me, rowTypes(head))
 	ExploreTitleCount(r.Context(), h.Store, h.Explore.Now(), me, "shown", RowLayers(head))
 	st.Mark("counts")
 	for i := range head {
@@ -374,7 +392,7 @@ func (h *Handlers) exploreTail(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	h.exploreCount(r.Context(), me, "shown", rowTypes(rows))
+	h.exploreShown(r.Context(), me, rowTypes(rows))
 	ExploreTitleCount(r.Context(), h.Store, h.Explore.Now(), me, "shown", RowLayers(rows))
 	for i := range rows {
 		h.FillTrailerKeys(r, rows[i].Items)
