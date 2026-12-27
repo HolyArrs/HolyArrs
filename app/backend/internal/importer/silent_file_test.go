@@ -230,7 +230,7 @@ func TestEpisodeWithoutSoundInAMixedPack(t *testing.T) {
 			t.Fatalf("step %s: %s", st.Method, why)
 		}
 	}
-	if sl := w.slot(t, 1); sl.FileID != nil {
+	if sl := w.slot(t, 1); sl.FileID != nil || sl.State != mediafiles.SlotRejected {
 		t.Fatalf("slot %+v", sl)
 	}
 	if sl := w.slot(t, 2); sl.FileID == nil {
