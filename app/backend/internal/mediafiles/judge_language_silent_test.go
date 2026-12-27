@@ -37,7 +37,8 @@ func TestSilentFileHoldsNoLanguage(t *testing.T) {
 	} {
 		t.Run(c.why, func(t *testing.T) {
 			bothKinds(t, c.rule, func(t *testing.T, rules PickRulesBody) {
-				ver, title := Version{AudioLanguages: c.version}, Title{OriginalLanguage: "en"}
+				en := "en"
+				ver, title := Version{AudioLanguages: c.version}, Title{OriginalLanguage: &en}
 				if got := fileMeetsLanguage(name, c.facts, ver, title, rules); got != c.want {
 					t.Errorf("fileMeetsLanguage = %v, want %v", got, c.want)
 				}
