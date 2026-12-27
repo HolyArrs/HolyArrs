@@ -16,8 +16,8 @@ import (
 const (
 	lookupFresh  = 24 * time.Hour   // how long a kept answer spares the source
 	lookupWait   = 15 * time.Second // an app waiting on a lookup gets what has come
-	lookupAtOnce = 4
-	lookupMost   = 20 // one page of search results
+	lookupAtOnce = 8
+	lookupMost   = 25 // what a Discord menu can list; TheTVDB answers 50
 )
 
 // showSummarizer is a source that can give a show's ids and seasons in one

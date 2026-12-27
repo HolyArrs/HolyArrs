@@ -15,7 +15,8 @@ import (
 )
 
 // A lookup by title answers each show with its TVDB id and seasons, in one
-// request per result, and the same search asks no details again (#3043).
+// request per result, and the same search asks no details again. Shows
+// without a TVDB id come last.
 func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 	var mu sync.Mutex
 	asked := map[string]int{}
@@ -25,8 +26,8 @@ func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 		mu.Unlock()
 		switch r.URL.Path {
 		case "/3/search/tv":
-			_, _ = w.Write([]byte(`{"results":[{"id":1396,"name":"Breaking Bad","first_air_date":"2008-01-20"},
-				{"id":2,"name":"Broken Details"},{"id":3,"name":"No TVDB"}]}`))
+			_, _ = w.Write([]byte(`{"results":[{"id":2,"name":"Broken Details"},{"id":3,"name":"No TVDB"},
+				{"id":1396,"name":"Breaking Bad","first_air_date":"2008-01-20"}]}`))
 		case "/3/tv/1396":
 			_, _ = w.Write([]byte(`{"id":1396,"name":"Breaking Bad","status":"Ended","external_ids":{"tvdb_id":81189,"imdb_id":"tt0903747"},
 				"seasons":[{"season_number":0},{"season_number":1},{"season_number":2}]}`))
