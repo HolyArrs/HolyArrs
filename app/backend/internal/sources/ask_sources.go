@@ -83,6 +83,9 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: why})
 			continue
 		}
+		if !q.try.due(src.ID) {
+			continue
+		}
 		_ = r.Progress(ctx, float64(i)/float64(len(srcs)+1), "searching "+src.Name)
 		if s.onAsk != nil {
 			s.onAsk(src.Name)
@@ -121,7 +124,7 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 				// An extra search it can't do is no fault. One that was only out
 				// of reach is asked again next time.
 				if failWhy(err) != KindDown {
-					answered++
+					q.try.made(src.ID)
 				}
 				continue
 			}
@@ -131,6 +134,7 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			continue
 		}
 		answered++
+		q.try.made(src.ID)
 		// The title search worked, so earlier failures are over; a slow-down
 		// on an other name then pauses the Source from a fresh count.
 		s.recovered(ctx, src)

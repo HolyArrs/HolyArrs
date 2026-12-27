@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"net/http"
 	"net/url"
@@ -98,10 +99,6 @@ func TestLastTry_WeekThroughSearches(t *testing.T) {
 			t.Fatalf("search %d: want %d asks, got %d", i+1, c.asks, n)
 		}
 	}
-	s.lastTries.made(99, 0, false, time.Now())
-	if !s.lastTries.due(99, mediafiles.SlotWanted, time.Now()) {
-		t.Fatal("a last try nobody was asked in counts")
-	}
 }
 
 // A failed Download of several episodes is searched as a season first, which
@@ -115,11 +112,11 @@ func TestLastTry_AfterAFailedPack(t *testing.T) {
 	})
 	s := &Searcher{Store: f.s}
 	for _, l := range []string{"S01E01", "S01E02", "S01E03"} {
-		s.lastTries.made(f.slots[l], 1, false, time.Now())
+		tryOf(s, f.slots[l], time.Now()).made(f.srcID)
 	}
 	runKind(t, f.fixture, s, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, map[string]any{"version_id": f.verID})
 	now := time.Now()
-	if !s.lastTries.due(f.slots["S01E02"], mediafiles.SlotWanted, now) || s.lastTries.due(f.slots["S01E03"], mediafiles.SlotWanted, now) {
+	if !tryOf(s, f.slots["S01E02"], now).due(f.srcID) || tryOf(s, f.slots["S01E03"], now).due(f.srcID) {
 		t.Fatal("want the last try due for the failed episodes only")
 	}
 }
@@ -211,26 +208,91 @@ func TestLastTry_NameWithAYearIsShared(t *testing.T) {
 	}
 }
 
-// The last try is made on the first automatic search and then once a week, for
+// tryOf is an automatic last try of a Slot at a time.
+func tryOf(s *Searcher, slot int64, now time.Time) *lastTryRun {
+	return &lastTryRun{lastTries: &s.lastTries, slotID: slot, now: now}
+}
+
+// A Source is asked in the first automatic last try and then once a week, for
 // each Slot on its own: two Versions of an episode do not use up each other's.
 func TestLastTry_OnceAWeek(t *testing.T) {
-	var l lastTries
+	s := &Searcher{}
 	start := time.Date(2026, 12, 1, 3, 0, 0, 0, time.UTC)
 	n := map[int64]int{}
 	for d := range 28 {
 		now := start.AddDate(0, 0, d).Add(-time.Duration(d) * time.Minute) // a nightly run drifts
 		for _, slot := range []int64{1, 2} {
-			if l.due(slot, mediafiles.SlotWanted, now) {
-				l.made(slot, 1, false, now)
+			if r := tryOf(s, slot, now); r.due(7) {
+				r.made(7)
 				n[slot]++
+				if !r.due(7) {
+					t.Fatal("the second query of the same try is not asked")
+				}
 			}
 		}
 	}
 	if n[1] != 4 || n[2] != 4 {
 		t.Fatalf("tries in four weeks: %v", n)
 	}
-	if l.made(3, 1, false, start.AddDate(0, 1, 0)); len(l.at) != 1 {
-		t.Fatalf("old tries are kept: %v", l.at)
+	if tryOf(s, 3, start.AddDate(0, 1, 0)).made(7); len(s.lastTries.at) != 1 {
+		t.Fatalf("old tries are kept: %v", s.lastTries.at)
+	}
+}
+
+// Of two Sources, the one that was out of reach in the last try is asked again
+// the next time, and the one that answered is left alone for the week.
+func TestLastTry_EachSourceItsWeek(t *testing.T) {
+	const name = "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"
+	good := &tvServer{answer: func(url.Values) []string { return nil }}
+	down, asked := true, 0
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Query().Get("t") {
+		case "caps":
+			_, _ = w.Write([]byte(tvCaps))
+		case "search":
+			asked++
+			if down {
+				w.WriteHeader(http.StatusBadGateway)
+				return
+			}
+			_, _ = w.Write([]byte(tvRSS(name)))
+		default:
+			_, _ = w.Write([]byte(tvRSS()))
+		}
+	})
+	f := seedShow(t, good.start(t), nil)
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		var src domain.Source
+		if err := database.Get(context.Background(), tx, "sources", f.srcID, &src); err != nil {
+			return err
+		}
+		src.ID, src.Name, src.URL = 0, "Second", srv.URL+"/api"
+		_, err := database.Insert(tx, "sources", &src, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	s := &Searcher{Store: f.s}
+	plain := func() (n int) {
+		for _, q := range good.queries {
+			if q.Get("t") == "search" {
+				n++
+			}
+		}
+		return n
+	}
+	search := func() {
+		runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
+	}
+	search()
+	first := plain()
+	if first == 0 || asked == 0 || f.state(t, "S01E02") != mediafiles.SlotWanted {
+		t.Fatalf("first search: %d and %d asks, Slot %s", first, asked, f.state(t, "S01E02"))
+	}
+	down = false
+	search()
+	if plain() != first || f.state(t, "S01E02") != mediafiles.SlotChosen {
+		t.Fatalf("second search: the first Source %d asks (had %d), Slot %s", plain(), first, f.state(t, "S01E02"))
 	}
 }
 
@@ -262,7 +324,7 @@ func TestLastTry_WhoAsks(t *testing.T) {
 				addFile(t, f, f.slots["S01E02"], "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW")
 			}
 			s := &Searcher{Store: f.s}
-			s.lastTries.made(f.slots["S01E02"], 1, false, time.Now())
+			tryOf(s, f.slots["S01E02"], time.Now()).made(f.srcID)
 			runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, c.params)
 			if len(ts.queries) != c.asks {
 				t.Fatalf("want %d asks, got %d: %v", c.asks, len(ts.queries), ts.queries)
@@ -439,7 +501,7 @@ func TestLastTry_FailingSource(t *testing.T) {
 		if err := database.Get(context.Background(), f.s.Read(), "sources", f.srcID, &src); err != nil {
 			t.Fatal(err)
 		}
-		if !s.lastTries.due(f.slots["S01E02"], mediafiles.SlotWanted, time.Now()) {
+		if !tryOf(s, f.slots["S01E02"], time.Now()).due(f.srcID) {
 			t.Errorf("%d: a failed last try counts for the week", c.status)
 		}
 		if j.State != "done" || (src.State == "paused") != c.paused || f.state(t, "S01E02") != mediafiles.SlotWanted {

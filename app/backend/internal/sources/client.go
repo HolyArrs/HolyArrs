@@ -500,6 +500,7 @@ type Query struct {
 	running int
 	// byName is the last try for an episode: words only, no season or ep.
 	byName bool
+	try    *lastTryRun // of the last try; nil for any other search
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
 	hand  bool
