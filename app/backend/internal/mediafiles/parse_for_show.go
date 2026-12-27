@@ -132,6 +132,11 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		return r
 	}
 	read.Original = file
+	// A file that release names count another way is left open below, so its
+	// numbers are looked up both ways here.
+	both := *read.Show
+	both.SeasonByName = false
+	read.Show = &both
 	r.read = read
 	season := read.Show.Seasons[0]
 	if found, _ := MatchEpisodes(read, order, eps); len(found) == len(read.Show.Episodes) && !slices.ContainsFunc(found, func(e EpisodeRef) bool {
