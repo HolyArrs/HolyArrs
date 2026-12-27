@@ -251,7 +251,8 @@ func fileFacts(t mediafiles.Title, f mediafiles.File) mediafiles.NameFacts {
 	ext := path.Ext(f.RelativePath)
 	fa := mediafiles.FactsFrom(t.Name, year, t.SourceIDs, releasename.Parse(release, releasename.Hints{}), release, ext)
 	addMediaLabels(f, &fa)
-	if edition, ok := f.MediaInfo["edition"].(string); ok {
+	edition := mediafiles.EditionOf(f.RelativePath, f.MediaInfo)
+	if _, ok := f.MediaInfo["edition"].(string); ok || edition != "" {
 		fa.Edition = edition
 	}
 	if step, ok := f.MediaInfo["step"].(string); ok && step != "" {

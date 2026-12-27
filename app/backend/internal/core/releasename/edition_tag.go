@@ -14,6 +14,9 @@ var reEditionTag = regexp.MustCompile(`(?i) *\{edition-([^{}]*)\}`)
 // CutEditionTags takes the "{edition-…}" tags out of a name and returns the
 // text inside them, exactly as written.
 func CutEditionTags(name string) (string, []string) {
+	if !strings.Contains(name, "{") {
+		return name, nil
+	}
 	var editions []string
 	for _, m := range reEditionTag.FindAllStringSubmatch(name, -1) {
 		if e := strings.TrimSpace(m[1]); e != "" && !slices.Contains(editions, e) {
@@ -23,24 +26,36 @@ func CutEditionTags(name string) (string, []string) {
 	return reEditionTag.ReplaceAllString(name, ""), editions
 }
 
-// longEditions are a tag's longer wordings of the cuts a release name gives
-// as one word ("Extended Edition" is "Extended").
-var longEditions = map[string]string{
-	"extendedcut": "extended", "extendededition": "extended", "theatricalcut": "theatrical", "theatricaledition": "theatrical",
-	"remasterededition": "remastered", "unratedcut": "unrated", "unratededition": "unrated", "uncutedition": "uncut",
-	"imaxedition": "imax", "anniversaryedition": "anniversary", "criterioncollection": "criterion", "criterionedition": "criterion",
-}
+// editionFiller are the words that only say "this is an edition".
+var editionFiller = setOf("the", "edition", "version", "cut", "collection", "enhanced")
 
-// EditionKey returns a comparable key for an edition's name.
+// EditionKey returns a comparable key for an edition's name: the editions a
+// release name can give and the other words in it, in one order, without
+// filler. "The Extended Cut" is "Extended", but "Ultimate Extended Edition"
+// is a cut of its own.
 func EditionKey(name string) string {
-	key := strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			return unicode.ToLower(r)
+	line := " " + strings.Join(strings.FieldsFunc(strings.Map(func(r rune) rune {
+		if r == '\'' || r == '’' {
+			return -1 // "Director's" is "Directors"
 		}
-		return -1
-	}, name)
-	if short, ok := longEditions[key]; ok {
-		return short
+		return unicode.ToLower(r)
+	}, name), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) }), " ") + " "
+	raw := strings.ReplaceAll(line, " ", "")
+	var words []string
+	for _, e := range editions {
+		if strings.Contains(line, " "+e.words+" ") {
+			words = append(words, strings.ReplaceAll(e.words, " ", ""))
+			line = strings.ReplaceAll(line, " "+e.words+" ", " ")
+		}
 	}
-	return key
+	for _, w := range strings.Fields(line) {
+		if !editionFiller[w] {
+			words = append(words, w)
+		}
+	}
+	if len(words) == 0 {
+		return raw
+	}
+	slices.Sort(words)
+	return strings.Join(slices.Compact(words), " ")
 }

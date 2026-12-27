@@ -9,6 +9,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -99,7 +100,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			if edition, _ := u.old.MediaInfo["edition"].(string); CutKey(edition) != "" && CutKey(edition) != CutKey(fmt.Sprint(facts["edition"])) {
+			newer := fmt.Sprint(facts["edition"])
+			if newer == "" { // a name with several ("Extended Remastered") gives no one edition
+				newer = strings.Join(releasename.Parse(u.relName, releasename.Hints{}).Edition, " ")
+			}
+			if old := CutKey(mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo)); old != "" && old != CutKey(newer) {
 				why = "the new edition differs from the copy in place; choose another Version"
 			}
 		}
@@ -153,15 +158,12 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 	return u, nil
 }
 
-// CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there.
+// CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there. Nor does a tag's quality ("4K") or which anniversary it was.
 func CutKey(edition string) string {
-	switch k := EditionKey(edition); k {
-	case "remastered", "theatrical", "criterion":
-		return ""
-	default:
-		return k
-	}
+	return strings.Join(slices.DeleteFunc(strings.Fields(EditionKey(edition)), notACut.MatchString), " ")
 }
+
+var notACut = regexp.MustCompile(`^(?:remastered|restored|restoration|theatrical|criterion|[48]k|uhd|hdr|hdr10|dv|sdr|\d{3,4}p|remux|bluray|\d+(?:st|nd|rd|th))$`)
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {
 	name = mediafiles.RemuxName(name, relName)

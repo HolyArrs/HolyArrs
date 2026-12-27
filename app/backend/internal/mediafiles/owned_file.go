@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"path"
 	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -22,8 +23,31 @@ func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRules
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-	cur.Edition, _ = f.MediaInfo["edition"].(string)
+	cur.Edition = EditionOf(f.RelativePath, f.MediaInfo)
 	return cur
+}
+
+// EditionOf is the edition of a Library file: the one a person confirmed,
+// else the text of the "{edition-…}" tag in its name, else the stored one,
+// else its movie folder's tag, as Plex reads them. Files added before 1.4.18
+// were stored without their tag (#3007).
+func EditionOf(relative string, info map[string]any) string {
+	stored, _ := info["edition"].(string)
+	name := path.Base(relative)
+	_, tags := releasename.CutEditionTags(name)
+	if info["edition_source"] == "confirmed" || len(tags) > 1 || len(tags) == 0 && stored != "" {
+		return stored
+	}
+	if len(tags) == 1 {
+		return tags[0]
+	}
+	if _, tags = releasename.CutEditionTags(path.Base(path.Dir(relative))); len(tags) != 1 {
+		return ""
+	}
+	if p := releasename.Parse(name, releasename.Hints{}); p.Show != nil || len(p.Edition) > 0 {
+		return ""
+	}
+	return tags[0]
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.

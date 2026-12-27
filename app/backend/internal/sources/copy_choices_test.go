@@ -250,6 +250,9 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 		{name: "copy is Theatrical, another cut", copy: "Theatrical", rel: "Dune.2021.Extended.1080p.WEB-G", ok: true},
 		{name: "copy is Criterion, version still asks", ver: "Criterion", copy: "Criterion", rel: "Dune.2021.1080p.WEB-G", word: "unknown"},
 		{name: "copy is a cut, release is Criterion", copy: "Directors Cut", rel: "Dune.2021.Criterion.1080p.WEB-G", word: "does not match the copy in place"},
+		{name: "copy has two, release too", copy: "Extended Remastered", rel: "Dune.2021.Extended.Remastered.1080p.WEB-G", ok: true, word: "matches the copy in place"},
+		{name: "copy tag is a quality", copy: "4K", rel: "Dune.2021.2160p.WEB-G", ok: true},
+		{name: "copy tag in long form", copy: "The Final Cut", rel: "Dune.2021.Final.Cut.1080p.WEB-G", ok: true},
 		{name: "show ignores editions", kind: "show", copy: "IMAX", rel: "Show.S01E01.1080p.WEB-G", ok: true},
 		{name: "music ignores editions", kind: "music", copy: "IMAX", rel: "Artist-Album-2020-FLAC", ok: true},
 	} {

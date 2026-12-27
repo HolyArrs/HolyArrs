@@ -73,7 +73,7 @@ func (s *Service) adoptMovieCopy(ctx context.Context, titleID, versionID int64, 
 		return f, fmt.Errorf("%w: choose an existing video file", ErrCopyChoice)
 	}
 	facts := importer.InspectFacts(abs, t.Original())
-	edition := importer.ParsedEdition(filepath.Base(abs))
+	edition := importer.FileEdition(rel)
 	source := "name"
 	if edition == "" {
 		source = "unknown"

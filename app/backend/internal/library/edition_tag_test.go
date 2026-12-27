@@ -16,6 +16,9 @@ func TestEditionTagFolderAndCutNames(t *testing.T) {
 			t.Errorf("FolderName(%q) = %q %d", n, title, year)
 		}
 	}
+	if title, year := FolderName("Movie Uncut (2010) {edition-4K Restoration}"); title != "Movie Uncut" || year != 2010 {
+		t.Errorf("quality words in the tag cut the title: %q %d", title, year)
+	}
 	for in, want := range map[string]string{
 		"Movie (1994) - {edition-Final Cut}":            "Final Cut",
 		"Movie (1994) - Black and White {edition-Noir}": "Black and White",
@@ -57,5 +60,50 @@ func TestEditionTagAdoptedCopyKeepsItsName(t *testing.T) {
 				t.Errorf("rename would change %q to %q", st.From, st.To)
 			}
 		}
+	}
+}
+
+// #3007: a file added before the tag was read gets its edition on the next
+// rescan, once; a confirmed edition stays, and a rename keeps the tag before.
+func TestEditionTagHealsAnAddedCopy(t *testing.T) {
+	for name, c := range map[string]struct{ stored, source, tag, want string }{
+		"unknown":        {"", "unknown", "Final Cut", "Final Cut"},
+		"part of it":     {"Extended", "name", "Ultimate Extended Edition", "Ultimate Extended Edition"},
+		"same cut":       {"Extended", "name", "Extended Edition", "Extended Edition"},
+		"confirmed":      {"Workprint", "confirmed", "Final Cut", "Workprint"},
+		"two tags":       {"", "unknown", "Final Cut} {edition-Workprint", ""},
+		"nothing to say": {"", "unknown", "", ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			svc, s, lf, id := renameWorld(t)
+			ctx := context.Background()
+			v := versionsOf(t, s, id)[0]
+			rel := v.FolderName + "/Dune - Part Two (2024) {edition-" + c.tag + "}.mkv"
+			writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "video")
+			f, err := svc.AdoptMovieCopy(ctx, id, v.ID, CopyAdoption{RelativePath: rel}, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			f.MediaInfo["edition"], f.MediaInfo["edition_source"] = c.stored, c.source // as 1.4.17 stored it
+			if err := svc.updateFileInspection(ctx, f.ID, f.MediaInfo, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if got := fileFacts(mediafiles.Title{}, fileRow(t, s, f.ID)).Edition; got != c.want {
+				t.Errorf("a rename before the rescan uses %q, want %q", got, c.want)
+			}
+			if _, err := svc.Rescan(ctx, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			row := fileRow(t, s, f.ID)
+			if got := row.MediaInfo["edition"]; got != c.want {
+				t.Errorf("after a rescan %v, want %q", got, c.want)
+			}
+			if row.MediaInfo["inspection_size"] == nil {
+				t.Error("the other facts were lost")
+			}
+			if _, again := withTagEdition(row.RelativePath, row.MediaInfo); again {
+				t.Error("the next rescan would write it again")
+			}
+		})
 	}
 }

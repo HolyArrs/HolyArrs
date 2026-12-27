@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -375,19 +376,21 @@ func videoFactsUnchanged(old map[string]any, fi os.FileInfo) bool {
 // remains inside the Library folder. Existing non-inspection facts, including a
 // confirmed edition, are retained. An unchanged file is read again only when
 // backfill is set, and a failed read of it (a network share timing out)
-// keeps the old facts so a later rescan tries again.
+// keeps the old facts so a later rescan tries again. An edition tag in the
+// name that the facts miss is filled in without reading the file.
 func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool, original string) (map[string]any, bool) {
 	full, fi := libraryFile(root, relative)
 	if fi == nil {
 		return nil, false
 	}
 	unchanged := videoFactsUnchanged(old, fi)
+	old, tagged := withTagEdition(relative, old)
 	if unchanged && !backfill {
-		return old, false
+		return old, tagged
 	}
 	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
-		return old, false
+		return old, tagged
 	}
 	merged := make(map[string]any, len(old)+10)
 	for k, v := range old {
@@ -406,6 +409,20 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		}
 	}
 	return merged, true
+}
+
+// withTagEdition returns a file's facts with the edition its tag gives (see
+// mediafiles.EditionOf), and whether that changed them.
+func withTagEdition(relative string, info map[string]any) (map[string]any, bool) {
+	stored, _ := info["edition"].(string)
+	edition := mediafiles.EditionOf(relative, info)
+	if edition == stored {
+		return info, false
+	}
+	out := make(map[string]any, len(info)+2)
+	maps.Copy(out, info)
+	out["edition"], out["edition_source"] = edition, "name"
+	return out, true
 }
 
 func InspectedLanguages(info map[string]any) []string {

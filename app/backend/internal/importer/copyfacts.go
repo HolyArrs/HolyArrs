@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"math"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -35,20 +36,11 @@ func EditionFileName(name, edition string) string {
 	}
 	ext := filepath.Ext(name)
 	base := strings.TrimSuffix(name, ext)
-	tag := " {edition-" + edition + "}"
-	if strings.Contains(base, tag[1:]) {
+	bare, tags := releasename.CutEditionTags(base)
+	if slices.Equal(tags, []string{edition}) {
 		return base + strings.ToLower(ext)
 	}
-	if start := strings.Index(base, "{edition-"); start >= 0 {
-		if end := strings.Index(base[start:], "}"); end >= 0 {
-			left, right := strings.TrimRight(base[:start], " "), strings.TrimLeft(base[start+end+1:], " ")
-			if left != "" && right != "" {
-				left += " "
-			}
-			base = left + right
-		}
-	}
-	return base + tag + strings.ToLower(ext)
+	return strings.TrimSpace(bare) + " {edition-" + edition + "}" + strings.ToLower(ext)
 }
 
 // InspectFacts reads the media facts of a file.
@@ -236,6 +228,16 @@ func NeedsFacts(facts map[string]any) bool {
 
 // EditionKey returns a comparable key for the edition in a name.
 func EditionKey(name string) string { return releasename.EditionKey(name) }
+
+// FileEdition returns the edition a Library file's path gives: its edition
+// tag, or its folder's, else the edition words in its name.
+func FileEdition(relative string) string {
+	relative = filepath.ToSlash(relative)
+	if e := mediafiles.EditionOf(relative, nil); e != "" {
+		return e
+	}
+	return ParsedEdition(path.Base(relative))
+}
 
 // ParsedEdition returns the edition found in a release name.
 func ParsedEdition(name string) string {

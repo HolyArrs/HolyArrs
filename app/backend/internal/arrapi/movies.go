@@ -180,7 +180,7 @@ func mediaFileOf(side string, f mediafiles.File, root, folder string) *mediaFile
 	mf.Quality = fullQuality(side, name, f.Quality.Resolution)
 	if side == "radarr" {
 		mf.Edition, mf.OriginalFilePath = ptr(""), ptr("")
-		if e, _ := f.MediaInfo["edition"].(string); e != "" {
+		if e := mediafiles.EditionOf(f.RelativePath, f.MediaInfo); e != "" {
 			mf.Edition = &e
 		}
 		if f.ReleaseName != nil {

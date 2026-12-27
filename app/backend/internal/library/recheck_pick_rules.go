@@ -92,10 +92,11 @@ func (s *Service) recheckWantedLanguage(ctx context.Context, by domain.Actor) (i
 }
 
 // recheckAudioTx judges the Slots of a file again when a new read of it (info)
-// finds other audio than was stored, and its Version or Pick rules ask for
-// certain languages.
+// finds another edition or other audio than was stored, and its Version or
+// Pick rules ask for one.
 func recheckAudioTx(ctx context.Context, tx *sql.Tx, was mediafiles.File, info map[string]any, by domain.Actor) error {
-	if was.MediaInfo["audio_unknown"] == info["audio_unknown"] && was.MediaInfo["first_audio_language"] == info["first_audio_language"] && slices.Equal(mediafiles.FileLanguages(was.MediaInfo, nil), mediafiles.FileLanguages(info, nil)) {
+	newEdition := was.MediaInfo["edition"] != info["edition"]
+	if !newEdition && was.MediaInfo["audio_unknown"] == info["audio_unknown"] && was.MediaInfo["first_audio_language"] == info["first_audio_language"] && slices.Equal(mediafiles.FileLanguages(was.MediaInfo, nil), mediafiles.FileLanguages(info, nil)) {
 		return nil
 	}
 	var v mediafiles.Version
@@ -106,7 +107,7 @@ func recheckAudioTx(ctx context.Context, tx *sql.Tx, was mediafiles.File, info m
 	if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
 		return err
 	}
-	if len(v.AudioLanguages) == 0 && !pr.Body.Language.AsksLanguage() {
+	if len(v.AudioLanguages) == 0 && !pr.Body.Language.AsksLanguage() && (!newEdition || v.Edition == "") {
 		return nil
 	}
 	var t mediafiles.Title
