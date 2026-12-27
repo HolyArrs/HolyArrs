@@ -147,6 +147,7 @@
 	function firstSite() {
 		if (!isNew || !editing || form.format !== 'site' || form.site || !siteList.sites?.length) return;
 		pickSite(form, siteByID(wanted)?.id ?? siteList.sites[0].id);
+		wanted = '';
 	}
 
 	function startAdd() {
