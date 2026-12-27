@@ -30,9 +30,9 @@ describe('Files a tidy or its undo left', () => {
 	it('shows no notice with nothing to say', () => {
 		expect(render(TidyFolders, { props: { folderId: 7 } }).body).not.toContain('data-testid="tidy-notice"');
 	});
-	it('are kept by the page through the scan that follows, and cleared by any other scan or when another folder is on screen', () => {
-		expect(page).toMatch(/<TidyFolders [^\n]*bind:failed=\{tidyFailed\} onDone=\{rescanTidied\} \/>/);
-		expect(page).toMatch(/if \(plan\?\.library_folder_id !== id\) \{\s+tidyFailed = \[\];\s+return;/);
+	it('are kept by the page through the scan that follows, and cleared by any other scan', () => {
+		expect(page).toMatch(/<TidyFolders [^\n]*bind:failed=\{tidyFailed\} bind:busy=\{tidying\} onDone=\{rescanTidied\} \/>/);
+		expect(page).toContain('if (!folderId || tidying) return;');
 		expect(page).toContain("void scan('', true);");
 		expect(page).toContain('if (!tidied) tidyFailed = [];');
 	});

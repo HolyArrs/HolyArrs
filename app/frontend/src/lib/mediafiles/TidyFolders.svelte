@@ -13,13 +13,12 @@
 	// loose: movies in genre folders a scan leaves out; looseTop: movies that are files right in the Library folder,
 	// which is fine, so tidying them is only an option; suggestFlat: the folder looks flat but is not set so.
 	// failed: the files the last tidy or undo left; the page keeps them, as the scan after onDone builds this anew.
-	// onDone gets the folder that was tidied: another one may be on screen by then.
-	let { folderId, loose = 0, looseTop = 0, suggestFlat = false, failed = $bindable([]), onDone }: { folderId: number; loose?: number; looseTop?: number; suggestFlat?: boolean; failed?: TidyResult['failed']; onDone?: (id: number) => void } = $props();
+	// busy: files are moving, so the page starts no scan until onDone.
+	let { folderId, loose = 0, looseTop = 0, suggestFlat = false, failed = $bindable([]), busy = $bindable(false), onDone }: { folderId: number; loose?: number; looseTop?: number; suggestFlat?: boolean; failed?: TidyResult['failed']; busy?: boolean; onDone?: () => void } = $props();
 
 	let open = $state(false);
 	let plan = $state<TidyPlan | null>(null);
 	let error = $state('');
-	let busy = $state(false);
 	// What the last tidy of this folder left to undo, read on the way in.
 	let undoFiles = $state(0);
 
@@ -40,13 +39,12 @@
 
 	// Keep the movies as files: only the setting changes, no file moves.
 	async function keepFlat() {
-		const id = folderId;
 		busy = true;
 		failed = [];
 		try {
-			await api.put(`/library-folders/${id}`, { flat: true });
+			await api.put(`/library-folders/${folderId}`, { flat: true });
 			toasts.push(t('library.tidy.keptFlat'), 'ok');
-			onDone?.(id);
+			onDone?.();
 		} catch (e) {
 			toasts.push(message(e), 'fail');
 		} finally {
@@ -71,16 +69,15 @@
 
 	async function move() {
 		if (!plan) return;
-		const id = folderId;
 		busy = true;
 		error = '';
 		try {
-			const r = await api.post<TidyResult>(`/library-folders/${id}/tidy`, { hash: plan.hash });
+			const r = await api.post<TidyResult>(`/library-folders/${folderId}/tidy`, { hash: plan.hash });
 			failed = r.failed;
 			toasts.push(t('library.tidy.moved', { n: n(r.moved) }), r.failed.length ? 'warn' : 'ok');
 			if (!r.failed.length) open = false;
 			await load();
-			onDone?.(id);
+			onDone?.();
 		} catch (e) {
 			if (e instanceof ApiError && e.status === 409) {
 				error = t('library.tidy.changed');
@@ -92,18 +89,17 @@
 	}
 
 	async function undo() {
-		const id = folderId;
 		busy = true;
 		error = '';
 		failed = [];
 		try {
-			const r = await api.post<TidyResult>(`/library-folders/${id}/tidy/undo`, {});
+			const r = await api.post<TidyResult>(`/library-folders/${folderId}/tidy/undo`, {});
 			failed = r.failed;
 			toasts.push(t('library.tidy.undone', { n: n(r.moved) }), r.failed.length ? 'warn' : 'ok');
-			const p = await api.get<TidyPlan>(`/library-folders/${id}/tidy`);
+			const p = await api.get<TidyPlan>(`/library-folders/${folderId}/tidy`);
 			undoFiles = p.undo_files;
 			if (open) plan = p;
-			onDone?.(id);
+			onDone?.();
 		} catch (e) {
 			error = message(e);
 			toasts.push(message(e), 'fail');

@@ -38,6 +38,8 @@
 	let job = $state<JobView | null>(null);
 	let plan = $state<AdoptPlan | null>(null);
 	let tidyFailed = $state<TidyResult['failed']>([]);
+	/** A tidy or its undo is moving files: no scan starts, it would show places from before. */
+	let tidying = $state(false);
 	/** The movie (TMDB id) or show ("<source>:<id>") chosen for each folder. */
 	let sel = $state<Record<string, string>>({});
 	/** Movies, shows or artists picked by a lookup, by id, to show what was chosen. */
@@ -355,19 +357,16 @@
 		);
 	}
 
-	// Scans the tidied folder again, also when another one was picked by then. Once another one was scanned, that one stays.
-	function rescanTidied(id: number) {
-		if (plan?.library_folder_id !== id) {
-			tidyFailed = [];
-			return;
-		}
-		folderId = id;
+	// Scans the tidied folder again, also when another one was picked by then.
+	function rescanTidied() {
+		folderId = plan?.library_folder_id ?? folderId;
+		tidying = false;
 		void scan('', true);
 	}
 
 	// tidied: the scan right after a tidy or its undo keeps the list of the files that stayed.
 	async function scan(after = '', tidied = false) {
-		if (!folderId) return;
+		if (!folderId || tidying) return;
 		if (!tidied) tidyFailed = [];
 		scanFrom = after;
 		retryFrom = null;
@@ -563,7 +562,7 @@
 						>{/each}
 				</select>
 			</div>
-			<Button variant="primary" icon="search" onclick={() => scan()} disabled={adopting || !folderId} busy={scanning}>{t('library.byHand.scan')}</Button>
+			<Button variant="primary" icon="search" onclick={() => scan()} disabled={adopting || tidying || !folderId} busy={scanning}>{t('library.byHand.scan')}</Button>
 		</div>
 		{#if cut && !plan && !results && !scanning}
 			{@const cutFlat = !!folders.find((f) => f.id === cut?.lf)?.flat}
@@ -635,7 +634,7 @@
 			</p>
 			{#if fail}<p class="notice bad" role="alert" data-testid="scan-warning">{t(fail.all ? 'library.import.lookFailAll' : 'library.import.lookFailSome', { n: fail.n.toLocaleString(appLocale()), total: fail.of.toLocaleString(appLocale()) })}</p>
 			{:else if plan.warning}<p class="notice bad" role="alert" data-testid="scan-warning">{serverWords(plan.warning)}</p>{/if}
-			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} onDone={rescanTidied} />{/if}
+			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} bind:busy={tidying} onDone={rescanTidied} />{/if}
 			{#if !plan.folders.length}<p class="notice">{t(importKey('noFolders', flat), { word: w })}</p>{/if}
 			{#if plan.more && (plan.partial || !fail?.every)}
 				<div class="notice" data-testid="scan-more">
