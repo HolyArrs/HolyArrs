@@ -152,7 +152,7 @@ func TestGuessIsNoCopy(t *testing.T) {
 		}
 	}
 	got, _ := scan(uhd)
-	if c := got["Heat (1995)"]; c.Status != "version" || c.Version != "4K" || c.TitleID != id {
+	if c := got["Heat (1995)"]; c.Status != "version" || c.Version != "4K" || c.TitleID != id || c.Match.TitleID != 0 {
 		t.Errorf("a sure match is still a copy: %+v", c)
 	}
 	if c := got["Heat (2024).mkv"]; c.Status != "unsure" || c.Match != nil || c.TitleID != 0 || len(c.Others) != 1 || c.Others[0].TitleID != id {

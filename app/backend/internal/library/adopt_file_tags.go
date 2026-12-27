@@ -114,6 +114,9 @@ func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file strin
 // likelier find than another title of the same name. owner gives a match's
 // Library title, 0 for none.
 func LibraryFirst(ms []AdoptMatch, owner func(AdoptMatch) (int64, error)) {
+	if len(ms) < 2 || ms[1].Score != ms[0].Score {
+		return
+	}
 	at := -1
 	for i := 0; i < len(ms) && ms[i].Score == ms[0].Score && ms[i].Score >= MatchUnsure; i++ {
 		id, err := owner(ms[i])
