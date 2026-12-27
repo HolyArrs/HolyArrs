@@ -38,8 +38,8 @@ func startLibraryChores(ctx context.Context, lib *library.Service, q *jobs.Queue
 			log.Printf("library: rechecked adopted file points, %d slots changed, error %v", n, err)
 		}
 	}()
-	// Once per install: a double file adopted before its name was read as two
-	// episodes gets its second one, so it is not searched for again.
+	// Once per install: a double file an older version adopted or imported for
+	// one episode alone gets its other one, so it is not searched for again.
 	go func() {
 		if _, err := shows.New(lib).RelinkMultiEpisode(ctx); err != nil {
 			log.Printf("library: linking multi-episode files: %v", err)

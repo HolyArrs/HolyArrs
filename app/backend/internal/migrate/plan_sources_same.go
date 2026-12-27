@@ -237,6 +237,9 @@ func foldSource(to, from *SourcePlan) {
 		v := *from.MinSeeders
 		to.MinSeeders = &v
 	}
+	if to.Limits == nil {
+		to.Limits = from.Limits
+	}
 	if to.Protocol == "torrent" {
 		to.seeds = append(to.seeds, from.seeds...)
 	}

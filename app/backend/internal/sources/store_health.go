@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -266,4 +267,52 @@ func loadFilesByID(ctx context.Context, db database.Lister, ids []int64) (map[in
 		out[f.ID] = f
 	}
 	return out, nil
+}
+
+// newClient makes a Source's Client, which records its calls and starts with
+// the ones already made in its window: the site counts those too. old is the
+// Client from before the Source was changed, nil after a start; at another
+// address or with another key nothing is used up yet.
+func (s *Searcher) newClient(sourceID int64, cfg Config, old *Client) *Client {
+	cfg.Observe = func(op string, took time.Duration, err error) {
+		Record(context.Background(), s.Store, sourceID, op, took, err)
+	}
+	c := New(cfg)
+	switch {
+	case old != nil && (old.cfg.URL != cfg.URL || old.cfg.APIKey != cfg.APIKey):
+	case old != nil && old.cfg.PerWindow > 0 && old.cfg.Window >= c.cfg.Window:
+		old.mu.Lock()
+		c.hits = slices.Clone(old.hits)
+		old.mu.Unlock()
+	default:
+		c.hits = pastCalls(s.Store, sourceID, c.cfg.PerWindow, c.cfg.Window, time.Now())
+	}
+	return c
+}
+
+// pastCalls are the times of a Source's newest recorded calls within window
+// of now, oldest first and at most limit. No limit needs none, and a record
+// that cannot be read never stops a search.
+func pastCalls(s *database.Store, sourceID int64, limit int, window time.Duration, now time.Time) []time.Time {
+	if limit <= 0 {
+		return nil
+	}
+	rows, err := s.Read().Query("SELECT at FROM source_calls WHERE source_id = ? AND at > ? AND at <= ? ORDER BY at DESC LIMIT ?",
+		sourceID, database.FormatTime(now.Add(-window)), database.FormatTime(now), limit)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []time.Time
+	for rows.Next() {
+		var at string
+		if rows.Scan(&at) != nil {
+			break
+		}
+		if t, err := time.Parse(database.TimeLayout, at); err == nil {
+			out = append(out, t)
+		}
+	}
+	slices.Reverse(out)
+	return out
 }

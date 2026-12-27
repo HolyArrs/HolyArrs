@@ -297,6 +297,15 @@
               "auto_search": true,
               "hand_search": true
             },
+            "limits": {
+              "searches_per_window": 7,
+              "grabs_per_window": 7,
+              "window_seconds": 7,
+              "gap_ms": 7,
+              "timeout_ms": 7,
+              "freeleech_only": true,
+              "seed_goal": {}
+            },
             "needs_key": true,
             "on": true,
             "same_as": [

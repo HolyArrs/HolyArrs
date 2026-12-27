@@ -27,3 +27,39 @@ func EmptySlotsOfFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason st
 		WHERE file_id = ? AND state IN ('in_library', 'better_wanted')`, reason, database.FormatTime(now), actorJSON(by), fileID)
 	return err
 }
+
+// EndFileTx ends what a File deleted with its episodes or tracks filled: they
+// stop being kept up to date and their Slots are empty. A Slot's own "keep"
+// wins over its episode's switch, so it goes too; the Slots of other Files,
+// such as another Version's copy, are not touched. The File's own row is left
+// to the caller.
+func EndFileTx(ctx context.Context, tx *sql.Tx, fileID int64, now time.Time, by database.Actor) error {
+	at, who := database.FormatTime(now), actorJSON(by)
+	if _, err := tx.ExecContext(ctx, `UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ?
+		WHERE id IN (SELECT item_id FROM slots WHERE file_id = ?)`, at, who, fileID); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, "UPDATE slots SET keep_up_to_date = NULL, updated_at = ?, updated_by = ? WHERE file_id = ? AND keep_up_to_date = 1",
+		at, who, fileID); err != nil {
+		return err
+	}
+	return EmptySlotsOfFileTx(ctx, tx, fileID, "its file was deleted", now, by)
+}
+
+// EndAbsentFileTx is EndFileTx for a File that was already gone from disk. No
+// copy is held, so its row becomes a missing found note, as UnlinkMissingTx
+// leaves it, and the file can come back. A Slot busy with a download keeps
+// naming the File, whose row is then only marked missing.
+func EndAbsentFileTx(ctx context.Context, tx *sql.Tx, fileID int64, now time.Time, by database.Actor) error {
+	if err := EndFileTx(ctx, tx, fileID, now, by); err != nil {
+		return err
+	}
+	at, who := database.FormatTime(now), actorJSON(by)
+	if _, err := tx.ExecContext(ctx, "UPDATE files SET state = 'missing', protected = 0, checked_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
+		at, at, who, fileID); err != nil {
+		return err
+	}
+	_, err := tx.ExecContext(ctx, `UPDATE files SET slot_ids = '[]', origin = 'found', leftover_reason = 'missing_from_disk'
+		WHERE id = ? AND NOT EXISTS (SELECT 1 FROM slots WHERE file_id = files.id)`, fileID)
+	return err
+}

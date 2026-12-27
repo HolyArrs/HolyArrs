@@ -85,6 +85,12 @@ func webURL(raw string) string {
 
 func (b *builder) indexers(s *Snapshot) {
 	b.cover("indexers", "indexer_proxies")
+	profiles := map[int64]map[string]any{}
+	for _, p := range s.AppProfiles {
+		if id := num(anyKey(p, "id")); id > 0 {
+			profiles[id] = p
+		}
+	}
 	for i, px := range s.IndexerProxies {
 		b.not(GroupSources, b.from("indexer_proxies", i), px.Name, "HolyArrs sets one proxy address per Source; set it on the Sources that used it")
 	}
@@ -133,13 +139,15 @@ func (b *builder) indexers(s *Snapshot) {
 		if format == "newznab" || ix.Protocol == "usenet" {
 			protocol = "usenet"
 		}
-		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind), UseFor: sourceUseFor(format, ix.Settings), On: ix.Enabled}
+		profile := profiles[num(anyKey(ix.Settings, "link.appprofileid"))]
+		sp := &SourcePlan{Format: format, Protocol: protocol, URL: u, Kinds: sourceKinds(s.Kind),
+			UseFor: sourceUseFor(format, ix.Settings, profile), Limits: sourceLimitsFor(ix.Settings), On: ix.Enabled}
 		if ix.Priority >= 1 && ix.Priority <= 50 {
 			sp.Priority = ix.Priority
 		} else {
 			sp.Priority = 25
 		}
-		if n, ok := setNum(ix.Settings, "minimumSeeders"); ok && n >= 0 && n < 10000 && protocol == "torrent" {
+		if n, ok := minSeedersFor(ix.Settings, profile); ok && n >= 0 && n < 10000 && protocol == "torrent" {
 			v := int(n)
 			sp.MinSeeders = &v
 		}
@@ -196,7 +204,8 @@ func (b *builder) indexers(s *Snapshot) {
 		sort.Strings(keys)
 		for _, k := range keys {
 			switch strings.ToLower(k) {
-			case "baseurl", "feedurl", "url", "apipath", "minimumseeders", "categories":
+			case "baseurl", "feedurl", "url", "apipath", "minimumseeders", "categories",
+				"basesettings.querylimit", "basesettings.grablimit", "basesettings.limitsunit", "torrentbasesettings.appminimumseeders":
 				continue
 			}
 			if strings.HasPrefix(k, "link.") || seedDone[strings.ToLower(k)] {
@@ -212,30 +221,35 @@ func (b *builder) indexers(s *Snapshot) {
 }
 
 // sourceUseFor maps the old app's per-indexer RSS and search toggles onto
-// HolyArrs's SourceUse flags when at least one toggle is present.
-func sourceUseFor(format string, settings map[string]any) *domain.SourceUse {
-	has := false
-	for _, k := range []string{"link.enablerss", "link.enableautomaticsearch", "link.enableinteractivesearch"} {
-		if _, ok := settings[k]; ok {
-			has = true
-			break
+// HolyArrs's SourceUse flags when at least one toggle is present, falling back
+// to Prowlarr's app sync profile when the indexer itself has none.
+func sourceUseFor(format string, settings, profile map[string]any) *domain.SourceUse {
+	get := func(k string) (any, bool) {
+		v, ok := settings["link."+k]
+		return v, ok
+	}
+	if _, ok := get("enablerss"); !ok {
+		if _, ok := get("enableautomaticsearch"); !ok {
+			if _, ok := get("enableinteractivesearch"); !ok {
+				if len(profile) == 0 {
+					return nil
+				}
+				get = func(k string) (any, bool) {
+					v := anyKey(profile, k)
+					return v, v != nil
+				}
+			}
 		}
 	}
-	if !has {
+	feedVal, hasFeed := get("enablerss")
+	autoVal, hasAuto := get("enableautomaticsearch")
+	handVal, hasHand := get("enableinteractivesearch")
+	if !hasFeed && !hasAuto && !hasHand {
 		return nil
 	}
-	feed := true
-	if v, ok := settings["link.enablerss"]; ok {
-		feed = boolean(v)
-	}
-	auto := format != "rss"
-	if v, ok := settings["link.enableautomaticsearch"]; ok {
-		auto = auto && boolean(v)
-	}
-	hand := format != "rss"
-	if v, ok := settings["link.enableinteractivesearch"]; ok {
-		hand = hand && boolean(v)
-	}
+	feed := !hasFeed || boolean(feedVal)
+	auto := format != "rss" && (!hasAuto || boolean(autoVal))
+	hand := format != "rss" && (!hasHand || boolean(handVal))
 	return &domain.SourceUse{Feed: feed, AutoSearch: auto, HandSearch: hand}
 }
 

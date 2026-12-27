@@ -504,7 +504,7 @@
 	"library.tidy.failed": "Files that didn't move: {n}",
 	"library.tidy.undo": "Undo last tidy",
 	"library.tidy.undone": "Files put back: {n}",
-	"library.tidy.undoNote": "Files the last tidy moved: {n}. Undo puts them back where they were.",
+	"library.tidy.undoNote": "Files Undo can put back where they were: {n}.",
 	"library.tidy.changed": "The folder changed since this list was made. Here is the new list.",
 	"library.report.audio.one": "Audio languages set on {n} title",
 	"library.report.audio.many": "Audio languages set on {n} titles",

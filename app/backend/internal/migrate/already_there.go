@@ -159,3 +159,40 @@ func hasPacks(it Item) bool {
 	return appOf(it.From) != string(Radarr) ||
 		slices.ContainsFunc(it.Source.SameAs, func(x SameIndexer) bool { return x.App != string(Radarr) })
 }
+
+// keptOwnLimits is said of a Prowlarr indexer whose Source was here before
+// and has other limits or is used for other things: an import changes no
+// Source that is here, and one brought over by an older version has neither.
+func (r *run) keptOwnLimits(it Item, res string) string {
+	s := it.Source
+	if res != ResAlready || s == nil || appOf(it.From) != string(Prowlarr) || s.Limits == nil && s.UseFor == nil {
+		return ""
+	}
+	find := func(where string, arg any) []domain.Source {
+		have, _ := database.Select[domain.Source](r.ctx, r.m.Store.Read(), "sources", where, arg)
+		return have
+	}
+	var have []domain.Source
+	if id, ok := r.madeItem(it); ok {
+		have = find("id = ?", id)
+	} else if have = find("name = ? COLLATE NOCASE", it.Name); len(have) == 0 {
+		name := r.sameSource(s)
+		if name == "" {
+			name = r.sameIndexerHere(it)
+		}
+		have = find("name = ?", name)
+	}
+	if len(have) == 0 {
+		return ""
+	}
+	l, want := have[0].Limits, domain.SourceLimits{}
+	if s.Limits != nil {
+		want = *s.Limits
+	}
+	sameLimits := l.SearchesPerWindow == want.SearchesPerWindow && l.GrabsPerWindow == want.GrabsPerWindow &&
+		(s.Limits == nil || l.WindowSeconds == want.WindowSeconds)
+	if sameLimits && (s.UseFor == nil || have[0].UseFor == *s.UseFor) {
+		return ""
+	}
+	return "; its limits or what it is used for differ from Prowlarr and stay as they are here"
+}

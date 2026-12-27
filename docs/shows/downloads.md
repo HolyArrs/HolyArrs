@@ -102,7 +102,7 @@ HolyArrs settles each episode on its own:
 
 - Episodes the pack holds go into the Library.
 - Episodes it should have held but does not go back to looking. The release is turned down for those episodes only.
-- Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed.
+- Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed. A file that holds more than one episode also fills the others that have no copy and that nothing else is about to fill.
 - A file worse than its release name said, or worse than your copy, is refused for that episode.
 
 The row sums it up, for example "2 of 3 episodes in the library; S01E03 looks for another copy."

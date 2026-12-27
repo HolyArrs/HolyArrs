@@ -29,6 +29,9 @@ type Episode struct {
 
 // ShowTarget describes the show a download is placed into.
 type ShowTarget struct {
+	// spares lists, by file, the episodes its name lists that the download was
+	// not grabbed for. They can take the file too once it is placed.
+	spares      map[string][]int64
 	LibraryPath string
 	FolderName  string
 	Show        mediafiles.TitleRef
@@ -306,13 +309,14 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
-		p := t.parse(filepath.Base(c.Path), c.Size, refs)
+		named := filepath.Base(c.Path)
+		p := t.parse(named, c.Size, refs)
 		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {
 			// Usenet posts often hide the file name; the job folder or the
 			// grabbed release still names the episode, so read it from there.
 			for _, alt := range []string{t.ReleaseName, filepath.Base(filepath.Dir(c.Path))} {
 				if ap := t.parse(alt, c.Size, refs); alt != "" && ap.IsShow() && !mediafiles.IsPack(ap) {
-					p = ap
+					p, named = ap, alt
 					break
 				}
 			}
@@ -392,6 +396,13 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method = "hardlink"
 			for _, e := range want {
 				s.TargetSlotIDs = append(s.TargetSlotIDs, e.SlotID)
+			}
+			if t.spares != nil && ListsEpisodes(named, p) {
+				for _, e := range eps {
+					if !e.Wanted && e.SlotID > 0 {
+						t.spares[c.Path] = append(t.spares[c.Path], e.SlotID)
+					}
+				}
 			}
 			s.TargetPath = filepath.Join(t.LibraryPath, filepath.FromSlash(t.episodePath(p, c.Path, eps)))
 			s.Confidence = confidence(m.Conf)

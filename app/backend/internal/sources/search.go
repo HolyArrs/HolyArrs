@@ -117,11 +117,7 @@ func (s *Searcher) client(ctx context.Context, src domain.Source) (*Client, erro
 	if c := s.clients[src.ID]; c != nil && sameConfig(c.cfg, cfg) {
 		return c, nil
 	}
-	id := src.ID
-	cfg.Observe = func(op string, took time.Duration, err error) {
-		Record(context.Background(), s.Store, id, op, took, err)
-	}
-	c := New(cfg)
+	c := s.newClient(src.ID, cfg, s.clients[src.ID])
 	if s.clients == nil {
 		s.clients = map[int64]*Client{}
 	}
