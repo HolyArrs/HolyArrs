@@ -178,6 +178,7 @@ func TestLastTry_WhoAsks(t *testing.T) {
 					sl.State = c.state
 				}
 			})
+			setOrder(t, f, "aired") // gives the episodes running numbers
 			s := &Searcher{Store: f.s}
 			s.touchSearched(context.Background(), f.items["S01E02"])
 			runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, c.params)
