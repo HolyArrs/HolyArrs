@@ -266,10 +266,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 				continue
 			}
 			to := s.restSlot(ctx, e.sl, e.sl.State, e.hasFile)
-			if st := s.slotState(ctx, e.sl.ID); st == mediafiles.SlotSearching {
-				_ = mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, to, reason, by)
-				s.publish("slot", map[string]any{"id": e.sl.ID, "state": to, "reason": reason})
-			}
+			_ = s.endSearch(ctx, e.sl.ID, to, reason, false, by)
 		}
 	}
 	defer rest("the season search stopped before it finished")

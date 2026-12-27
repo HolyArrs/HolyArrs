@@ -169,12 +169,3 @@ func anyLive(slots map[int64]*showSlot) bool {
 	}
 	return false
 }
-
-// isOpen says a Slot misses its episode with no download of its own: it looks
-// for it, or waits in Review after a search that found nothing. One held for a
-// release stays with it. A search going on finds the Slot busy afterwards and
-// picks nothing for it.
-func isOpen(sl mediafiles.Slot) bool {
-	looking := sl.State == mediafiles.SlotWanted || sl.State == mediafiles.SlotSearching || sl.State == mediafiles.SlotNeedsADecision
-	return looking && sl.FileID == nil && sl.ActiveDownloadID == nil
-}

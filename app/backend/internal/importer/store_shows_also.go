@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -41,7 +42,7 @@ func openSlots(ctx context.Context, db *sql.DB, j showJoin) (map[int64]bool, err
 	out := map[int64]bool{}
 	for _, sl := range slots {
 		down := slices.ContainsFunc(turned, func(x any) bool { n, _ := x.(float64); return int64(n) == sl.ID })
-		if j.slotOf[sl.ItemID] == sl.ID && j.slots[sl.ID] == nil && isOpen(sl) && !down && mediafiles.SlotKept(sl, kept[sl.ItemID], j.ver.KeepUpToDate) {
+		if j.slotOf[sl.ItemID] == sl.ID && j.slots[sl.ID] == nil && !down && mediafiles.SlotKept(sl, kept[sl.ItemID], j.ver.KeepUpToDate) && isOpen(ctx, db, sl) {
 			out[sl.ID] = true
 		}
 	}
@@ -65,7 +66,7 @@ func (im *Importer) joinSlots(ctx context.Context, d domain.Download, ids []int6
 			if err := database.Get(ctx, tx, "slots", id, &sl); err != nil {
 				return err
 			}
-			if !isOpen(sl) {
+			if !isOpen(ctx, tx, sl) {
 				continue
 			}
 			for _, to := range []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotChosen, mediafiles.SlotDownloading} {
@@ -92,4 +93,22 @@ func (im *Importer) joinSlots(ctx context.Context, d domain.Download, ids []int6
 		return database.Update(tx, "downloads", &cur, by)
 	})
 	return joined, err
+}
+
+// isOpen says a Slot misses its episode with no download bringing it: it looks
+// for it, or waits in Review after a search that found nothing. One held for a
+// release stays with it. A search going on leaves a Slot that joined alone
+// when it ends (sources: endSearch).
+func isOpen(ctx context.Context, q database.Querier, sl mediafiles.Slot) bool {
+	looking := sl.State == mediafiles.SlotWanted || sl.State == mediafiles.SlotSearching || sl.State == mediafiles.SlotNeedsADecision
+	if !looking || sl.FileID != nil {
+		return false
+	}
+	if sl.ActiveDownloadID == nil {
+		return true
+	}
+	// A Slot can still name a download that failed or is gone.
+	var d domain.Download
+	err := database.Get(ctx, q, "downloads", *sl.ActiveDownloadID, &d)
+	return errors.Is(err, database.ErrNotFound) || err == nil && slices.Contains([]string{"failed", "vanished", "cleaned"}, d.State)
 }

@@ -332,3 +332,22 @@ func TestAlsoWantedCheckLeavesItsOwnSettledSlot(t *testing.T) {
 		t.Fatalf("files %v", files)
 	}
 }
+
+// An earlier pack for the episode failed, and the Slot still names it: that is
+// no download any more. One that is still running, or finished, is.
+func TestAlsoWantedAfterAFailedPack(t *testing.T) {
+	for state, joins := range map[string]bool{"failed": true, "vanished": true, "cleaned": true, "downloading": false, "finished": false} {
+		t.Run(state, func(t *testing.T) {
+			w := pickedByHand(t, ep(1), ep(2))
+			alsoExec(t, w, `INSERT INTO downloads (downloader_id, external_id, slot_ids, state, progress, files_seen, save_path, started_by, created_at, created_by, updated_at, updated_by)
+				SELECT downloader_id, 'other', json_array(?), ?, 0, '[]', save_path, started_by, created_at, created_by, updated_at, updated_by FROM downloads`, w.slots[2], state)
+			alsoExec(t, w, "UPDATE slots SET active_download_id = (SELECT max(id) FROM downloads) WHERE id = ?", w.slots[2])
+			if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if got := isPlaced(w.slot(t, 2)); got != joins {
+				t.Fatalf("placed %v, want %v: %+v", got, joins, w.slot(t, 2))
+			}
+		})
+	}
+}

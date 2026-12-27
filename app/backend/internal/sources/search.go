@@ -376,16 +376,11 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if !show {
 		defer func() {
 			ctx := context.WithoutCancel(ctx)
-			if s.slotState(ctx, slotID) != mediafiles.SlotSearching {
-				return
-			}
 			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 			if from == mediafiles.SlotNeedsADecision {
 				to = from
 			}
-			if mediafiles.MoveSlot(ctx, s.Store, slotID, to, "the search stopped before it finished", by) == nil {
-				s.publish("slot", map[string]any{"id": slotID, "state": to})
-			}
+			_ = s.endSearch(ctx, slotID, to, "the search stopped before it finished", false, by)
 		}()
 	}
 
@@ -512,8 +507,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		if keptApart(got.note) {
 			note = got.note
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": note})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, false, by)
 			}
 			s.touchSearched(ctx, c.it.ID)
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
@@ -553,8 +547,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 
 		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && winner < 0 {
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, false, by)
 			}
 			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show, c.it.ID)
 		}
@@ -653,15 +646,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			// it go, so the clean-up of Review rows whose download ended (#1070)
 			// does not take this decision away again on the next sync.
 			untie := from == mediafiles.SlotFailed && to == mediafiles.SlotNeedsADecision
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-				if err := mediafiles.MoveSlotTx(tx, slotID, to, reason, by); err != nil || !untie {
-					return err
-				}
-				return mediafiles.ClearSlotDownloadTx(tx, slotID)
-			}); err != nil {
+			if err := s.endSearch(ctx, slotID, to, reason, untie, by); err != nil {
 				return err
 			}
-			s.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason})
 		}
 		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
 		r.SetResult(result)
