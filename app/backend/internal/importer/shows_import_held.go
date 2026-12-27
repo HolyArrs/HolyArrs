@@ -84,12 +84,12 @@ func slotFiles(ctx context.Context, db *sql.DB, slots map[int64]*showSlot) []med
 // when an earlier run that was cut short had set it aside: whether or not this
 // run's plan holds all of its episodes, whether or not its step was refused,
 // and whether or not any step placed. Copies set aside in this run are already
-// back by now. One that cannot come back, its place taken or the move failed,
-// is recorded where it waits, as for movies (putBackHeld), and so are stuck,
-// the ones this run could not put back. Their Slots hold no file after that.
-func (im *Importer) keepOldCopies(ctx context.Context, libPath string, titleID, slotID int64, stuck []stuckHold, slots map[int64]*showSlot,
-	recorded []string, replaced func(mediafiles.File) bool, abs func(mediafiles.File) string, by domain.Actor) {
-	for _, f := range slotFiles(ctx, im.Store.Read(), slots) {
+// back by now. It returns stuck, the ones this run could not put back, with
+// those that cannot come back now, their place taken or the move failed
+// (putBackHeld, as for movies). Their Slots hold no file from here on.
+func keepOldCopies(fs []mediafiles.File, stuck []stuckHold, slots map[int64]*showSlot, recorded []string, replaced func(mediafiles.File) bool,
+	abs func(mediafiles.File) string) []stuckHold {
+	for _, f := range fs {
 		if replaced(f) || slices.ContainsFunc(stuck, func(h stuckHold) bool { return h.fileID == f.ID }) {
 			continue
 		}
@@ -105,5 +105,27 @@ func (im *Importer) keepOldCopies(ctx context.Context, libPath string, titleID, 
 			}
 		}
 	}
-	im.recordStuckHolds(ctx, libPath, titleID, slotID, stuck, by)
+	return stuck
+}
+
+// writeWithStuck is an import's own write with its stuck old copies recorded in
+// it, as for movies: both are saved or neither is, so a try that is cut off or
+// cannot save finds everything as it was.
+func (im *Importer) writeWithStuck(ctx context.Context, libPath string, titleID, slotID int64, stuck []stuckHold, by domain.Actor, write func(*sql.Tx) error) error {
+	rels := make([]string, len(stuck))
+	err := im.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		for i, h := range stuck {
+			if rels[i], err = recordStuckHoldTx(tx, libPath, h.to, h.fileID, by); err != nil {
+				return err
+			}
+		}
+		return write(tx)
+	})
+	if err != nil {
+		return err
+	}
+	for i, h := range stuck {
+		im.stuckHoldEvents(ctx, titleID, slotID, h.fileID, h.from, rels[i], h.why, by)
+	}
+	return nil
 }

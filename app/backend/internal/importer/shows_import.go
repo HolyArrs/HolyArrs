@@ -475,7 +475,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 	}
-	im.keepOldCopies(ctx, lf.Path, ti.ID, firstSlot, stuck, slots, recorded, wholePlaced, abs, by)
+	stuck = keepOldCopies(slotFiles(ctx, db, slots), stuck, slots, recorded, wholePlaced, abs)
 	if crashAt != nil && len(replacedTo) > 0 {
 		if err := crashAt("held_late"); err != nil {
 			return imp, err
@@ -538,7 +538,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	var lookAgain []int64
 	newFiles := map[int64]int64{}
 	now := time.Now().UTC()
-	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
+	err = im.writeWithStuck(ctx, lf.Path, ti.ID, firstSlot, stuck, by, func(tx *sql.Tx) error {
 		for i, fs := range olds {
 			if imp.Result[i].Outcome != "placed" {
 				continue

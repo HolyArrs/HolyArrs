@@ -20,9 +20,9 @@ import (
 // where the copy waits and why, for the caller to record as a stuck hold.
 //
 // A spot that is taken needs care, because the old copy's record names that
-// path either way. A file there of the old copy's size, as the Library knows
-// it or as it waits, may be the old copy itself, and both stay as they are.
-// Any other file is not, so the held one is stuck.
+// path either way. A file there with the size the Library knows, or with the
+// size and content of the held copy, may be the old copy itself, and both stay
+// as they are. Any other file is not, so the held one is stuck.
 func putBackHeld(recorded, spot string, old mediafiles.File) (string, error) {
 	if recorded == "" {
 		return "", nil
@@ -43,7 +43,11 @@ func putBackHeld(recorded, spot string, old mediafiles.File) (string, error) {
 	}
 	// Stat, not Lstat: a link counts with the size of its film, as in the Library.
 	if at, err := os.Stat(spot); err == nil {
-		if fi, err := os.Stat(held); at.Size() == old.Size || err == nil && at.Size() == fi.Size() {
+		same := at.Size() == old.Size
+		if fi, err := os.Stat(held); err == nil && at.Size() == fi.Size() {
+			same = sameContent(held, spot, at.Size())
+		}
+		if same {
 			return "", nil
 		}
 	}
