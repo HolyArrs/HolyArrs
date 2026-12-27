@@ -3,8 +3,10 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"path/filepath"
 	"slices"
 	"strings"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -29,26 +31,38 @@ func NameImports(release string, size int64, ti mediafiles.Title, others []media
 // not say so: a person chose the release, or the Source's id put it here and
 // its name is a local one with the movie's own year ("Dune Deuxieme Partie 2024
 // FRENCH"). A name in no other language may be another work ("RiffTrax ...").
-// The file must not name another year than the release or another movie of the
-// library, and on the id alone it must be named like the release, or be a
-// single word that names nothing.
+// The file has to be named like the release or name nothing, and neither it,
+// its folder nor the release may name another movie of the library.
 func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool {
-	if !t.byHand && !t.byID {
+	if !t.byHand && !t.byID || p.IsShow() {
 		return false
 	}
 	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
-	own, rel := releasename.CleanName(p.Title.Value), releasename.CleanName(rp.Title.Value)
-	if rel == "" || p.Year.Value != 0 && p.Year.Value != rp.Year.Value {
+	local := t.Year != 0 && rp.Year.Value == t.Year && !longerName(rp.Title.Value, names) &&
+		(rp.MoreAudio() || slices.ContainsFunc(rp.Languages, func(l string) bool { return l != "en" }))
+	if rp.Title.Value == "" || !t.byHand && !local {
 		return false
 	}
-	if !t.byHand {
-		local := t.Year != 0 && rp.Year.Value == t.Year && !longerName(rp.Title.Value, names) &&
-			(rp.MoreAudio() || slices.ContainsFunc(rp.Languages, func(l string) bool { return l != "en" }))
-		if !local || own != rel && (p.Year.Value != 0 || strings.Contains(own, " ")) {
-			return false
-		}
+	if y := p.Year.Value; y != 0 && y != rp.Year.Value && y != t.Year {
+		return false
 	}
-	return !namesOther(c.Path, p, t.Others) && (own == rel || mediafiles.MatchTitle(rp, t.Others).Title == nil)
+	folder := filepath.Base(filepath.Dir(c.Path))
+	if releasename.CleanName(p.Title.Value) != releasename.CleanName(rp.Title.Value) &&
+		(!namesNothing(p.Title.Value, t.ReleaseName) || namesOther(folder, releasename.Parse(folder, releasename.Hints{}), t.Others)) {
+		return false
+	}
+	return !namesOther(c.Path, p, t.Others) && mediafiles.MatchTitle(rp, t.Others).Title == nil
+}
+
+// namesNothing reports a scrambled or short scene file name: one word that is
+// the release's group ("grp-rtd2"), or mixes letters and digits ("8f3a9c2b").
+func namesNothing(title, release string) bool {
+	w := mediafiles.FoldWords(title)
+	if len(w) != 1 {
+		return false
+	}
+	return slices.Equal(w, mediafiles.FoldWords(releasename.Parse(release, releasename.Hints{}).Group.Value)) ||
+		strings.ContainsAny(w[0], "0123456789") && strings.IndexFunc(w[0], unicode.IsLetter) >= 0
 }
 
 // readGrab fills in the grabbed release: its name, whether the Source's id

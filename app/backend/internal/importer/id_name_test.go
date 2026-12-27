@@ -3,7 +3,6 @@ package importer
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"path/filepath"
 	"testing"
 
@@ -14,96 +13,110 @@ import (
 
 const idReason = `{"reasons":[{"step":"match","rule":"source_id","effect":"pass"}]}`
 
-// importNamed runs the whole import of a download grabbed for "Dune: Part Two"
-// (2024) as rel, with the verdict its search stored. Kung Fu Panda 4 is in the
-// library too.
-func importNamed(t *testing.T, rel, verdict string, byHand bool, files ...string) string {
-	t.Helper()
-	w := setup(t)
-	ctx := context.Background()
-	seen := []map[string]any{}
-	for i, f := range files {
-		write(t, filepath.Join(w.dl, f), 2048+i)
-		seen = append(seen, map[string]any{"name": f, "size": 2048 + i})
-	}
-	list, _ := json.Marshal(seen)
-	sentByHolyArrs(t, w)
-	var relID int64
-	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		year := 2024
-		other := &mediafiles.Title{Kind: "movie", MetadataSource: "tmdb", Name: "Kung Fu Panda 4", Year: &year, SourceIDs: map[string]string{"tmdb": "1011985"}, Aliases: []string{}, Genres: []string{},
-			MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active"}
-		if _, err := database.Insert(tx, "titles", other, domain.System); err != nil {
-			return err
+const (
+	frenchRel = "Dune.Deuxieme.Partie.2024.FRENCH.1080p.WEB.H264-GRP"
+	riffRel   = "RiffTrax.Dune.2.1080p.WEB-DL.x264-GRP"
+)
+
+// A grab for "Dune: Part Two" (2024) by the Source's id takes a local name with
+// the movie's year, and a person who chose the release vouches for any name. A
+// file that says it is something else waits for a person (#2843).
+func TestPlanVouched(t *testing.T) {
+	const live, pack = "RiffTrax.Dune.Live.2016.1080p.WEB-DL.x264-GRP", "Dune.Integrale.2024.MULTi.1080p.WEB.H264-GRP"
+	others := []mediafiles.TitleRef{{ID: 2, Name: "Kung Fu Panda 4", Year: 2024}, {ID: 3, Name: "Dune", Year: 2021}, {ID: 4, Name: "Dune", Year: 1984}}
+	id, hand := Target{byID: true}, Target{byHand: true}
+	for _, c := range []struct {
+		why   string
+		by    Target
+		rel   string
+		takes bool
+		files []string
+	}{
+		{"a local name", id, frenchRel, true, []string{frenchRel + ".mkv"}},
+		{"in its folder", id, frenchRel, true, []string{frenchRel + "/" + frenchRel + ".mkv"}},
+		{"a scrambled file", id, frenchRel, true, []string{frenchRel + "/8f3a9c2b7d1e4f6a.mkv"}},
+		{"neither id nor hand", Target{}, frenchRel, false, []string{frenchRel + ".mkv"}},
+		{"another year", id, "Dune.Deuxieme.Partie.2021.FRENCH.1080p-GRP", false, []string{"Dune.Deuxieme.Partie.2021.FRENCH.1080p-GRP.mkv"}},
+		{"two films", id, pack, false, []string{pack + "/Dune.Premiere.Partie.2021.MULTi.mkv", pack + "/Dune.Deuxieme.Partie.MULTi.mkv"}},
+		{"a file of another year", id, frenchRel, false, []string{frenchRel + "/Dune.Deuxieme.Partie.2021.FRENCH.mkv"}},
+		{"a file with another name", id, frenchRel, false, []string{frenchRel + "/Le.Grand.Voyage.FRENCH.mkv"}},
+		{"a file with another name of one word", id, frenchRel, false, []string{frenchRel + "/Interstellar.1080p.mkv"}},
+		{"an episode", id, frenchRel, false, []string{frenchRel + "/Chernobyl.S01E01.1080p.mkv"}},
+		{"a file of another movie in the library", id, frenchRel, false, []string{frenchRel + "/Kung.Fu.Panda.4.2024.FRENCH.mkv"}},
+		{"a scrambled file in the folder of another movie", id, frenchRel, false, []string{"Kung.Fu.Panda.4.2024.FRENCH/8f3a9c2b7d1e4f6a.mkv"}},
+		{"another work", id, riffRel, false, []string{riffRel + ".mkv"}},
+		{"by hand, another work", hand, riffRel, true, []string{riffRel + ".mkv"}},
+		{"by hand, another year", hand, live, true, []string{live + ".mkv"}},
+		{"by hand, the movie's year in the file", hand, riffRel, true, []string{"RiffTrax.Dune.2.2024.1080p.mkv"}},
+		{"by hand, a short file name", hand, riffRel, true, []string{riffRel + "/grp-rtd2.1080p.mkv"}},
+		{"by hand, a file with another name", hand, "Dune.Part.Two.2024.1080p.WEB.H264-GRP", false, []string{"x/Dune.Part.One.1080p.mkv"}},
+		{"by hand, an episode", hand, riffRel, false, []string{riffRel + "/Some.Show.S01E02.mkv"}},
+		{"by hand, a file of another movie in the library", hand, riffRel, false, []string{riffRel + "/Kung.Fu.Panda.4.mkv"}},
+		{"by hand, one of two movies of that name", hand, "Dune.2021.1080p.BluRay-GRP", false, []string{"Dune.1080p.mkv"}},
+	} {
+		tg := c.by
+		tg.TitleID, tg.TitleName, tg.Year, tg.ReleaseName, tg.Others = 1, "Dune: Part Two", 2024, c.rel, others
+		var cands []Candidate
+		for i, f := range c.files {
+			cands = append(cands, Candidate{Path: "/dl/" + f, Size: 1000 + int64(i)})
 		}
-		for _, q := range []string{
-			"UPDATE releases SET name = '" + rel + "', verdict = '" + verdict + "'",
-			"UPDATE titles SET name = 'Dune: Part Two', year = 2024 WHERE name != 'Kung Fu Panda 4'",
-			"UPDATE versions SET folder_name = 'Dune Part Two (2024)'",
-			"UPDATE downloads SET files_seen = '" + string(list) + "'",
-		} {
-			if _, err := tx.Exec(q); err != nil {
-				return err
-			}
+		takes := false
+		for _, s := range Plan(cands, tg) {
+			takes = takes || s.Method == "hardlink"
 		}
-		return tx.QueryRow("SELECT release_id FROM downloads WHERE id = ?", w.dlID).Scan(&relID)
-	}); err != nil {
-		t.Fatal(err)
-	}
-	if byHand {
-		if err := w.s.AddEvent(ctx, &database.Event{Kind: "release_chosen_by_hand", Data: map[string]any{"release_id": relID}}); err != nil {
-			t.Fatal(err)
+		if takes != c.takes {
+			t.Errorf("%s: takes %v", c.why, takes)
 		}
 	}
-	imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var sl mediafiles.Slot
-	if err := mediafiles.LoadSlot(ctx, w.s.Read(), w.slotID, &sl); err != nil {
-		t.Fatal(err)
-	}
-	if (imp.State == "done") != (sl.State == mediafiles.SlotInLibrary) {
-		t.Fatalf("import %s, slot %s", imp.State, sl.State)
-	}
-	return imp.State
 }
 
-// The Source's id vouches for a local name with the movie's year, and a person
-// who chose the release vouches for any name; a file that says it is something
-// else still waits for a person (#2843).
-func TestImportNameVouched(t *testing.T) {
-	const (
-		french = "Dune.Deuxieme.Partie.2024.FRENCH.1080p.WEB.H264-GRP"
-		riff   = "RiffTrax.Dune.2.1080p.WEB-DL.x264-GRP"
-		live   = "RiffTrax.Dune.Live.2016.1080p.WEB-DL.x264-GRP"
-		pack   = "Dune.Integrale.2024.MULTi.1080p.WEB.H264-GRP"
-	)
+// The whole import reads the id and the hand pick from what the search stored.
+func TestImportVouched(t *testing.T) {
 	for _, c := range []struct {
 		why, rel, verdict string
 		byHand, done      bool
-		files             []string
 	}{
-		{"a local name, by id", french, idReason, false, true, []string{french + ".mkv"}},
-		{"in its folder", french, idReason, false, true, []string{french + "/" + french + ".mkv"}},
-		{"a scrambled file in its folder", french, idReason, false, true, []string{french + "/8f3a9c2b7d1e4f6a.mkv"}},
-		{"no id", french, "{}", false, false, []string{french + ".mkv"}},
-		{"another year", "Dune.Deuxieme.Partie.2021.FRENCH.1080p.WEB.H264-GRP", idReason, false, false, []string{"Dune.Deuxieme.Partie.2021.FRENCH.1080p.WEB.H264-GRP.mkv"}},
-		{"two films in one folder", pack, idReason, false, false, []string{pack + "/Dune.Premiere.Partie.2021.MULTi.mkv", pack + "/Dune.Deuxieme.Partie.MULTi.mkv"}},
-		{"a file of another year", french, idReason, false, false, []string{french + "/Dune.Deuxieme.Partie.2021.FRENCH.mkv"}},
-		{"a file with another name", french, idReason, false, false, []string{french + "/Le.Grand.Voyage.FRENCH.mkv"}},
-		{"a file of another movie in the library", french, idReason, false, false, []string{french + "/Kung.Fu.Panda.4.2024.FRENCH.mkv"}},
-		{"another work, by id", riff, idReason, false, false, []string{riff + ".mkv"}},
-		{"another work, chosen by hand", riff, idReason, true, true, []string{riff + ".mkv"}},
-		{"chosen by hand, no id", riff, "{}", true, true, []string{riff + ".mkv"}},
-		{"chosen by hand, another year", live, idReason, true, true, []string{live + ".mkv"}},
-		{"chosen by hand, a short file name", riff, idReason, true, true, []string{riff + "/grp-rtd2.1080p.mkv"}},
-		{"chosen by hand, a file of another movie in the library", riff, idReason, true, false, []string{riff + "/Kung.Fu.Panda.4.mkv"}},
+		{"by id", frenchRel, idReason, false, true},
+		{"no id", frenchRel, "{}", false, false},
+		{"by hand", riffRel, "{}", true, true},
 	} {
 		t.Run(c.why, func(t *testing.T) {
 			t.Parallel()
-			if got := importNamed(t, c.rel, c.verdict, c.byHand, c.files...); (got == "done") != c.done {
-				t.Errorf("import %s", got)
+			w := setup(t)
+			ctx := context.Background()
+			write(t, filepath.Join(w.dl, c.rel+".mkv"), 2048)
+			sentByHolyArrs(t, w)
+			var relID int64
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				for _, q := range []string{
+					"UPDATE releases SET name = '" + c.rel + "', verdict = '" + c.verdict + "'",
+					"UPDATE titles SET name = 'Dune: Part Two', year = 2024",
+					"UPDATE versions SET folder_name = 'Dune Part Two (2024)'",
+					`UPDATE downloads SET files_seen = '[{"name":"` + c.rel + `.mkv","size":2048}]'`,
+				} {
+					if _, err := tx.Exec(q); err != nil {
+						return err
+					}
+				}
+				return tx.QueryRow("SELECT release_id FROM downloads WHERE id = ?", w.dlID).Scan(&relID)
+			}); err != nil {
+				t.Fatal(err)
+			}
+			if c.byHand {
+				if err := w.s.AddEvent(ctx, &database.Event{Kind: "release_chosen_by_hand", Data: map[string]any{"release_id": relID}}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var sl mediafiles.Slot
+			if err := mediafiles.LoadSlot(ctx, w.s.Read(), w.slotID, &sl); err != nil {
+				t.Fatal(err)
+			}
+			if (imp.State == "done") != c.done || (sl.State == mediafiles.SlotInLibrary) != c.done {
+				t.Fatalf("import %s, slot %s, plan %+v", imp.State, sl.State, imp.Plan)
 			}
 		})
 	}
