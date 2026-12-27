@@ -5,6 +5,7 @@
 	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
+	import { snapshot } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
 	import { dlScope } from '#lib/core/search-field.svelte.ts';
 	import { api, message } from '#lib/core/api.ts';
@@ -22,7 +23,6 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import type { TitleView } from '#lib/core/types.ts';
 	import type { ImportRecord, Rest, SteerMode } from '#lib/downloads/index.ts';
-	
 	// Someone who may not manage the Library only watches the downloads for what they asked for.
 	const watch = $derived(!session.can('manage_library'));
 	// Raw: rows are only ever replaced (patches and reads build new arrays), so 2,000 rows are not wrapped in proxies on every patch.
@@ -49,6 +49,14 @@
 	// HolyArrs' own finished history comes 100 rows at first, more as the list scrolls (ViewMax in routes_downloads.go); every download still in a Downloader comes whatever its age.
 	const ownMax = 5000;
 	let ownLimit = $state(100);
+	// A position in older downloads needs the same number of rows on return.
+	snapshot({ id: 'downloads-pages', capture: () => ({ ownLimit, outsideLimit }),
+		restore: (limits) => {
+			if (ownLimit === limits.ownLimit && outsideLimit === limits.outsideLimit) return;
+			({ ownLimit, outsideLimit } = limits);
+			void load();
+		}
+	});
 	// HolyArrs' own older downloads this page has not loaded, per Downloader and stage: the tabs count them too.
 	let ownRest = $state<Rest>({});
 	const ownLeft = $derived(Object.values(ownRest).some((e) => Object.values(e.stages ?? {}).some((n) => (n ?? 0) > 0)));
@@ -73,7 +81,6 @@
 	const titleById = $derived(new Map(titles.map((title) => [title.id, title])));
 	// Imports belong to their download's row.
 	const importOf = $derived(byDownload(imports));
-
 	// Needs a decision lives on the rows: a download whose Slots wait for a person sits in the Queue and its details hold the choices. A decision with no download in the list (HolyArrs ran out of Releases before any download) gets a row of its own.
 	const rowIds = $derived(new Set(rows.map((r) => r.id)));
 	const decisionsByDownload = $derived.by(() => {
@@ -174,7 +181,6 @@
 		const id = dl || (d?.download_id && rowIds.has(d.download_id) ? d.download_id : -slot);
 		if (allRows.some((r) => r.id === id)) openId = id;
 	});
-
 	// A client item (a torrent HolyArrs did not send, or one older than the list) has no download id: it gets a stable stand-in id for this visit, below every decision row's.
 	const clientIds = new Map<string, number>();
 	let nextClientId = -1_000_000_000;
@@ -225,7 +231,6 @@
 		await load();
 		moreBusy = false;
 	}
-
 	// Reads can overlap (a timed read, then a Remove's own read): only the newest one is applied, so an older answer never brings a removed row back.
 	let loadSeq = 0;
 	async function load() {
@@ -253,10 +258,9 @@
 		} catch (e) {
 			if (seq === loadSeq) error = message(e);
 		} finally {
-			loaded = true;
+			if (seq === loadSeq) loaded = true;
 		}
 	}
-
 	// A gap on one client rereads that client's page only (its rows and rev); the other clients keep their rows and keep applying patches.
 	const rereading = new Set<number>();
 	function rereadClient(id: number) {

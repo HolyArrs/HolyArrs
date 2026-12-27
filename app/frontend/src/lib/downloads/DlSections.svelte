@@ -134,7 +134,8 @@
 	});
 	const trackKey = $derived(trackOn === 'p:any' ? (trackProblems ? trackOn : '') : trackOpts.some((o) => o.key === trackOn) ? trackOn : '');
 	const byTrack = $derived(trackKey ? bySource.filter((r) => byTracker(r, trackKey)) : bySource);
-	let labelOn = $state<LabelPick>(labelsFrom(page.url.searchParams));
+	const address = () => (page.shallow?.url ?? page.url);
+	let labelOn = $state<LabelPick>(labelsFrom(address().searchParams));
 	const labelOpts = $derived({ who: labelOptions(bySource, 'who'), category: labelOptions(bySource, 'category'), tag: labelOptions(bySource, 'tag') });
 	// A pick whose rows have all gone stops narrowing the list.
 	const labelKey = $derived.by(() => {
@@ -167,7 +168,7 @@
 	const tabNow = (r: DownloadRow): PaneTab => (tabsOf(r).includes(tabOf(r.id)) ? tabOf(r.id) : 'Info');
 	let xtabOn = $state<Record<number, PaneTab>>({});
 	const tabOf = (id: number) => xtabOn[id] ?? 'Info';
-	const start = showOf(page.url.searchParams.get('show'));
+	const start = showOf(address().searchParams.get('show'));
 	let show = $state(start.show);
 	let sub = $state(start.sub);
 	// A link followed while the page is open (a pin in the alerts list) picks its tab too; the address this page writes itself (replaceState) leaves page.url as it was, so it is not read back.
@@ -589,7 +590,7 @@
 {#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k + c.key)}<Chip label={c.label} selected onclick={() => dropLabel(c.k, c.key)} onremove={() => dropLabel(c.k, c.key)} />{/each}</div>{/if}
 <p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="listbox" bind:this={cols.listEl} onscroll={() => { nearEnd(); scrolled = (cols.listEl?.scrollTop ?? 0) > 0; }} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
+<div class="listbox" bind:this={cols.listEl} onscroll={() => { nearEnd(); scrolled = (cols.listEl?.scrollTop ?? 0) > 0; }} data-page-scroll data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
 {#if (pickedRows.length || selecting) && !watch}
 	<DlSelBars {pickedRows} {bulkRows} steer={STEER} {startT} {pauseT} {batchBusy} {steerable} {mayEdit} {runOn} {onbulk} {onsteer} {onretry} {onremovemany} onall={() => (picked = new Set(list.map((r) => r.id)))} onclear={clearPicked} />
 {/if}

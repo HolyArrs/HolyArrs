@@ -6,7 +6,7 @@ level: Start
 
 People on your server ask for movies, shows and music. The owner or an admin approves, and HolyArrs gets the title.
 
-Open **Requests** in the menu (`http://your-server:6262/requests`).
+Open **Requests** in the menu (`http://your-server:6262/requests`). After opening a title from the list, use your browser’s Back button to return to where you were.
 
 ## How a request moves
 

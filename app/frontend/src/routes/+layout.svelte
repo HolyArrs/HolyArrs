@@ -15,7 +15,8 @@
 	import '#lib/ui/anton.css';
 	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
-	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode, snapshot } from '$app/navigation';
+	import { restoreScroll } from '#lib/ui/scroll.ts';
 	import { hideReconnecting, loaderReady, navEnded, navWatch, pollVisible, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
 	import ReconnectPill from './(frame)/ReconnectPill.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -319,8 +320,51 @@
 	// Back after a restart: ask at once whether it was an update, so the next page change loads the new app
 	// in full (SvelteKit does that once it knows) instead of waiting for the minute check.
 	onMount(() => live.on('resync', () => void updated.check().catch(() => {})));
+	// Library and Explore restore their own window positions because they also restore list anchors.
+	let stopWindowRestore: (() => void) | undefined;
+	onNavigate(({ type, from, to, shallow }) => {
+		if (type !== 'popstate' && !shallow && from?.url.pathname !== to?.url.pathname) {
+			return () => {
+				for (const selector of scrollContainers) {
+					const el = document.querySelector<HTMLElement>(selector);
+					if (el?.scrollLeft || el?.scrollTop) el.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+				}
+			};
+		}
+		const position = to?.scroll;
+		const route = to?.route.id;
+		if (type !== 'popstate' || !position?.y || (route !== '/requests' && route !== '/downloads' && route !== '/downloads/history')) return;
+		return () => {
+			const root = document.scrollingElement;
+			if (root instanceof HTMLElement) stopWindowRestore = restoreScroll(root, position);
+		};
+	});
+	// The router snapshots the window. The app's own scroll containers need their offsets too.
+	const scrollContainers = ['#main', '#main [data-page-scroll]'];
+	const stopContainerRestores: (() => void)[] = [];
+	function stopScrollRestores() {
+		stopWindowRestore?.();
+		stopContainerRestores.splice(0).forEach((stop) => stop());
+	}
+	snapshot({
+		id: 'page-scroll',
+		capture: () => scrollContainers.map((selector) => {
+			const el = document.querySelector<HTMLElement>(selector);
+			return el ? { x: el.scrollLeft, y: Math.max(0, el.scrollTop) } : null;
+		}),
+		restore: (positions) => {
+			scrollContainers.forEach((selector, i) => {
+				const el = document.querySelector<HTMLElement>(selector);
+				const position = positions[i];
+				if (el && position && (position.x || position.y || el.scrollLeft || el.scrollTop)) {
+					stopContainerRestores.push(restoreScroll(el, position));
+				}
+			});
+		}
+	});
 	beforeNavigate((nav) => {
 		if (!nav.willUnload) navWatch(nav.complete, () => navigating.to !== null);
+		stopScrollRestores();
 		leaving();
 	});
 	afterNavigate((nav) => {

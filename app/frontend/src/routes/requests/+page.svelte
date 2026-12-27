@@ -20,7 +20,7 @@
 	import { loadProfile, kidLabel, watchlistLine } from '#lib/accounts/index.ts';
 	import { partsNow } from '#lib/mediafiles/index.ts';
 	import type { AskLimit } from '#lib/requests/index.ts';
-	import { goto } from '$app/navigation';
+	import { goto, snapshot } from '$app/navigation';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { proxied } from '#lib/core/tmdb-image.ts';
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
@@ -33,7 +33,6 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import type { Ask, LibraryFolder, PickRulesView } from '#lib/core/types.ts';
-
 	const approver = $derived(session.can('approve'));
 	let asks = $state<Ask[]>([]);
 	// Requests of the open tab that the list (cut to its newest) does not carry, read by their own state.
@@ -52,9 +51,17 @@
 	let limit = $state<AskLimit | null>(null);
 	// One line per kind whose part is on.
 	const onKinds = $derived(limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
-
 	// Asked by: one person's asks (0 is everyone's), for the Inbox filter.
 	let person = $state(0);
+	let restored = false;
+	snapshot({ id: 'requests-list', capture: () => ({ tab, apTab, kind, person, count: asks.length }),
+		restore: (place) => {
+			restored = true;
+			({ tab, apTab, kind, person } = place);
+			if (place.count > asks.length) void load(false, place.count);
+			else if (loaded) void fillTab();
+		}
+	});
 	const ofKind = $derived((kind === 'all' ? allAsks : allAsks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
 	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
@@ -192,11 +199,9 @@
 	let selectedId = $state(0);
 	let takingBack = $state<Set<number>>(new Set());
 	let myReports = $state(0);
-
 	// The folders and Pick rules the request window offers.
 	let folders = $state<LibraryFolder[]>([]);
 	let rules = $state<PickRulesView[]>([]);
-
 	let fillGen = 0;
 	/** A tab the server counts requests in but the cut list has none of: read that tab's own requests, so its cards can be opened and removed. */
 	async function fillTab() {
@@ -213,14 +218,13 @@
 			if (gen === fillGen) more = [];
 		}
 	}
-
 	let loadGen = 0;
 	/** Reads the list; quiet (a poll) keeps a failed read to itself. */
-	async function load(quiet = false) {
+	async function load(quiet = false, count = asks.length) {
 		const gen = ++loadGen;
 		try {
 			// As far as the list had scrolled, so a re-read keeps the cards already loaded.
-			const r = await readList((p) => api.get<ListPage>(p), asks.length);
+			const r = await readList((p) => api.get<ListPage>(p), count);
 			if (gen !== loadGen) return;
 			asks = r.asks;
 			// An older server sends no totals: the tabs then count what is listed.
@@ -229,11 +233,11 @@
 			error = '';
 		} catch (e) {
 			// A background refresh that fails keeps the list on screen and says so once; a poll says nothing and tries again on its next turn.
-			if (quiet && asks.length) return;
+			if (gen !== loadGen || (quiet && asks.length)) return;
 			if (asks.length) toasts.push(t('requests.page.refreshFailed'), 'fail', { body: message(e) });
 			error = message(e);
 		} finally {
-			loaded = true;
+			if (gen === loadGen) loaded = true;
 		}
 		if (session.can('ask') && !approver) {
 			api
@@ -242,10 +246,10 @@
 				.catch(() => {});
 		}
 	}
-
 	onMount(() => {
 		if (approver) void loadProfile();
 		void load().then(() => {
+			if (restored) return;
 			// The layouts open on Waiting for approvers, so an empty queue shows its calm state.
 			tab = approver ? 'waiting' : firstTab(asks);
 			// ?ask=<id> (History's "Go to Requests"): a member's cards open on that ask, ringed and scrolled to. Approvers get its window from the Cards (lib/requests/RequestsBoard.svelte).

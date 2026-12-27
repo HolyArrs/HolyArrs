@@ -16,6 +16,8 @@ HolyArrs finds Releases through Indexers and hands them to a Downloader. Set up 
 | VPN | Keep torrent traffic inside a VPN by running qBittorrent in a gluetun container | [Send downloads through a VPN](vpn/) |
 | Bot checks | Get an Indexer past a Cloudflare or DDoS-Guard check with the FlareSolverr you run | [Get past bot checks with FlareSolverr](flaresolverr/) |
 
+If you open a title from **Downloads**, use your browser’s Back button to return to your place in the table.
+
 New here? [Connect](../start/connect/) gets one of each working in a few minutes.
 
 ## Related
