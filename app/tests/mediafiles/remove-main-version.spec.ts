@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { addFromSearch, inLibrary, noSidewaysScroll, openLibraryTab, owner, signIn } from '../helpers/helpers.ts';
+import { api } from '../helpers/api.ts';
+import { axe } from '../helpers/axe.ts';
+import { tmp } from '../helpers/data-folder.ts';
+
+// Main's files are deleted through HolyArrs, then Main itself is removed: a
+// movie whose 4K Version holds a file, on a desktop, and a show whose 4K
+// Version still waits for one, on a phone.
+test.describe.configure({ timeout: 120_000 });
+
+for (const c of [
+	{ kind: 'movie', words: 'dune', name: 'Dune: Part Two', file: 'Movie', filled: true, phone: false },
+	{ kind: 'show', words: 'tidal atlas', name: 'Tidal Atlas', file: 'Season 01/Tidal Atlas - S01E01', filled: false, phone: true }
+] as const) {
+	test(`a ${c.kind}: 4K takes over once Main's files are deleted`, async ({ page }, info) => {
+		await signIn(page, owner());
+		const call = await api(page);
+		const dir = join(tmp, `remove-main-${c.kind}`);
+		mkdirSync(dir, { recursive: true });
+		expect((await call('POST', '/library-folders', { path: dir, kind: c.kind, label: `Remove main ${c.kind}` })).ok()).toBe(true);
+		const dialog = await addFromSearch(page, c.words, c.name, c.kind);
+		await dialog.getByLabel('Also keep a second Version').check();
+		await dialog.getByRole('button', { name: 'Add to Library' }).click();
+		await expect(dialog).toBeHidden();
+		await page.goto(`/library?kind=${c.kind}`);
+		await (await inLibrary(page, c.name)).click();
+		await openLibraryTab(page);
+		const id = Number(page.url().match(/library\/(\d+)/)?.[1]);
+		type V = { id: number; label: string; main: boolean; folder_path: string; hands_main_to?: number };
+		const versions = async () => ((await (await call('GET', `/titles/${id}`)).json()) as { versions: V[] }).versions;
+		const [main, other] = await versions();
+		for (const v of c.filled ? [main, other] : [main]) {
+			const path = join(v.folder_path, `${c.file} ${v.label}.mkv`);
+			mkdirSync(join(path, '..'), { recursive: true });
+			writeFileSync(path, 'video');
+		}
+		await call('POST', `/titles/${id}/rescan`, {});
+		await expect.poll(async () => (await versions())[0].hands_main_to ?? 0, { timeout: 60_000 }).toBe(0);
+
+		if (c.phone) await page.setViewportSize({ width: 390, height: 844 });
+		const card = page.getByTestId(`${c.kind}-versions`);
+		const openMain = async () => {
+			await page.reload();
+			await openLibraryTab(page);
+			await card.getByTestId('version').first().locator('summary').click();
+			await card.getByRole('button', { name: /actions for Main/ }).click();
+			await expect(page.getByRole('menuitem').first()).toBeVisible();
+		};
+		await openMain();
+		await expect(page.getByRole('menuitem', { name: 'Remove Main' })).toHaveCount(0);
+		await page.getByRole('menuitem', { name: 'Stop Main and delete its files' }).click();
+		await page.getByRole('button', { name: 'Stop and delete' }).click();
+		await expect.poll(async () => (await versions())[0].hands_main_to).toBe(other.id);
+
+		await openMain();
+		if (c.phone) await noSidewaysScroll(page);
+		await info.attach('menu', { body: await page.screenshot(), contentType: 'image/png' });
+		await page.getByRole('menuitem', { name: 'Remove Main' }).click();
+		await expect(page.getByText('4K becomes the main Version.')).toBeVisible();
+		await axe(page, `remove the main Version of a ${c.kind}`);
+		await info.attach('question', { body: await page.screenshot(), contentType: 'image/png' });
+		await page.getByTestId('ask-yes').click();
+		await expect(page.getByText(/Recently deleted still has 1 file of Main/)).toBeVisible();
+		await page.getByTestId('ask-yes').click();
+		await expect(card.getByTestId('version')).toHaveCount(1);
+		await expect(card.getByTestId('version')).toContainText('4K');
+		expect((await versions()).map((v) => [v.id, v.main])).toEqual([[other.id, true]]);
+		await info.attach('after', { body: await page.screenshot(), contentType: 'image/png' });
+	});
+}

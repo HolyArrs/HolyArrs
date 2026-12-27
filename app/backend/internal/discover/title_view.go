@@ -246,6 +246,11 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 	for _, ver := range vs {
 		v.Versions = append(v.Versions, VersionViewOf(ctx, db, ver))
 	}
+	if facts == nil && len(vs) > 1 && vs[0].IsMain {
+		if v.Versions[0].HandsMainTo, err = library.MainHandover(ctx, db, t.ID); err != nil {
+			return v, err
+		}
+	}
 	if len(v.Versions) > 0 {
 		m := v.Versions[0]
 		v.LibraryFolderID, v.PickRulesID, v.FolderPath, v.PickRulesName = m.LibraryFolderID, m.PickRulesID, m.FolderPath, m.PickRulesName
@@ -269,9 +274,6 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		// One title's page counts each season per Version, for the Version picked there (#1973).
 		if showBatchOf(ctx) == nil && len(v.Versions) > 1 && v.Show != nil {
 			if err = shows.AddVersionCounts(ctx, h.Store.Read(), t, v.Show.Seasons, now); err != nil {
-				return v, err
-			}
-			if err = markVersionFiles(ctx, db, v.Versions); err != nil {
 				return v, err
 			}
 		}

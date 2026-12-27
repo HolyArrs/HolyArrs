@@ -29,28 +29,9 @@ type VersionView struct {
 	// NewEpisodes is what the Version does with episodes listed later:
 	// follow, want or skip.
 	NewEpisodes string `json:"new_episodes"`
-	// HasFiles and MissingFiles: the Version holds a file that is present or
-	// missing. Filled only on one show's own page, which has no Slots.
-	HasFiles     bool `json:"has_files,omitempty"`
-	MissingFiles bool `json:"missing_files,omitempty"`
-}
-
-// markVersionFiles fills HasFiles and MissingFiles.
-func markVersionFiles(ctx context.Context, db database.Lister, vs []VersionView) error {
-	for i := range vs {
-		files, err := mediafiles.VersionRescanFiles(ctx, db, vs[i].ID)
-		if err != nil {
-			return err
-		}
-		for _, f := range files {
-			if f.State == "present" {
-				vs[i].HasFiles = true
-			} else {
-				vs[i].MissingFiles = true
-			}
-		}
-	}
-	return nil
+	// HandsMainTo is the Version that becomes main when this one, the main
+	// one, is removed. Left out while main can't go, and in lists.
+	HandsMainTo int64 `json:"hands_main_to,omitempty"`
 }
 
 func VersionViewOf(ctx context.Context, db database.Querier, v mediafiles.Version) VersionView {

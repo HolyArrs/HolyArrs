@@ -535,10 +535,7 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
 // are really gone from a readable Library folder no longer hold the Version.
-// A main Version with such a file may go when the title has another; the
-// oldest one holding a file, else the oldest, becomes main. A main Version
-// with no file left (none ever, or HolyArrs deleted them) may go when
-// another one holds a file present.
+// A main Version goes too when MainHandover names the one that takes over.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)
 }
@@ -576,21 +573,12 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				return err
 			}
 		}
+		var next int64
 		if v.IsMain {
-			var others, filled, own int
-			if err := tx.QueryRow(`SELECT count(*), coalesce(sum(EXISTS (SELECT 1 FROM files f WHERE f.version_id = v.id AND f.state = 'present')), 0)
-				FROM versions v WHERE v.title_id = ? AND v.id != ?`, titleID, v.ID).Scan(&others, &filled); err != nil {
+			if next, err = MainHandover(ctx, tx, titleID); err != nil {
 				return err
 			}
-			// Records of deleted files (gone, replaced) are no file, but an old
-			// copy that could not be put back may be the only one (#1849).
-			held := importer.HoldingDir + "/"
-			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state IN ('present', 'missing') OR hold_unresolved = 1 AND substr(relative_path, 1, ?) = ?)", v.ID, len(held), held).Scan(&own); err != nil {
-				return err
-			}
-			// A main with no file left gives way to one that holds a file.
-			empty := byHand && own == 0 && filled > 0
-			if !empty && (len(gone) == 0 || others == 0) {
+			if !byHand || next == 0 {
 				return ErrMainVersion
 			}
 		}
@@ -624,8 +612,7 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		if _, err = tx.Exec("DELETE FROM versions WHERE id = ?", v.ID); err != nil || !v.IsMain {
 			return err
 		}
-		_, err = tx.Exec(`UPDATE versions SET is_main = 1 WHERE id = (SELECT id FROM versions v WHERE title_id = ?
-			ORDER BY EXISTS (SELECT 1 FROM files f WHERE f.version_id = v.id AND f.state = 'present') DESC, id LIMIT 1)`, titleID)
+		_, err = tx.Exec("UPDATE versions SET is_main = 1 WHERE id = ?", next)
 		return err
 	})
 }

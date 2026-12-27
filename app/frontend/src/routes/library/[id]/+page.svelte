@@ -4,7 +4,7 @@
 	import type { StatusKind } from '#lib/ui/StatusPill.svelte';
 	import { downloadTone } from '#lib/downloads/index.ts';
 	import { createTitleEdit, OwnTitleField } from '#lib/mediafiles/index.ts';
-	import { canRemoveCopy, createTitleVersions, stopItems } from '#lib/mediafiles/index.ts';
+	import { canRemove, createTitleVersions, stopItems } from '#lib/mediafiles/index.ts';
 	import { createTitleChoose } from '#lib/mediafiles/index.ts';
 	import { createTitleRemove } from '#lib/mediafiles/index.ts';
 	import { createTitleSearch } from '#lib/mediafiles/index.ts';
@@ -428,7 +428,6 @@
 						{#each title.versions as v (v.id)}
 							{@const s = versionsFlow.slotOf(v)}
 							{@const f = s?.file}
-							{@const filledElsewhere = title.versions.some((o) => { const of = o.id !== v.id && versionsFlow.slotOf(o)?.file; return !!of && of.State !== 'missing'; })}
 							<li class="tp-row" id={`version-${v.id}`} data-testid="version" hidden={!allVersions && v.id !== leadVersion(title.versions) && v.id !== playbackVersion}>
 								<div class="tp-row-main">
 									<b>{v.label}{v.main ? ` (${tr('shows.versions.mainShort')})` : ''}</b>
@@ -453,7 +452,7 @@
 								</div>
 								<div class="tp-row-end">
 									{#if s}<span class="chip {tone(s.state)}">{serverWords(s.state_label)}</span>{/if}
-									<Menu label={tr('movies.versions.actionsFor', { label: v.label })} items={[...stopItems(title.id, v, { hasFiles: !!f && f.State !== 'missing' }, () => load('title')), ...(canRemoveCopy(v.main, f?.State === 'missing', !!f && f.State !== 'missing', title.versions.length > 1, filledElsewhere) ? [{ label: tr('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => versionsFlow.removeVersion(v) }] : [])] as MenuItem[]} width={360} />
+									<Menu label={tr('movies.versions.actionsFor', { label: v.label })} items={[...stopItems(title.id, v, { hasFiles: !!f && f.State !== 'missing' }, () => load('title')), ...(canRemove(v) ? [{ label: tr('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => versionsFlow.removeVersion(v) }] : [])] as MenuItem[]} width={360} />
 								</div>
 							</li>
 						{/each}

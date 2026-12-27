@@ -8,7 +8,7 @@
 	import VersionRows, { type VersionRow } from '#lib/ui/VersionRows.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import { api, ApiError, message } from '../core/api.ts';
-	import { nextMain, RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
+	import { RelinkFolder, removeCopy, removeQuestion, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { copyActions, editionDevice, editionProblem, editionRefused, saveThenReload, showSaved } from './copy-menu.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -149,8 +149,7 @@
 	}
 
 	export async function remove(v: VersionView) {
-		const next = v.main ? nextMain(title.versions, v.id, (o) => { const f = slotOf(o)?.file; return !!f && f.State !== 'missing'; }) : undefined;
-		const question = t('movies.versions.stopConfirm', { label: v.label }) + (next ? ` ${t('movies.versions.becomesMain', { next: next.label })}` : '');
+		const question = removeQuestion(t('movies.versions.stopConfirm', { label: v.label }), v, title.versions);
 		if (!(await ask(question, { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
 			if (await removeCopy(title.id, v)) await onchange();
@@ -230,9 +229,8 @@
 			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) },
 			routing: { label: t('movies.versions.downloads'), icon: 'download', onselect: () => void openRouting(v) }
 		};
-		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
 		const stops = stopItems(title.id, v, { hasFiles: !!file && file.State !== 'missing' }, onchange);
-		const actions = [...copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]), ...stops];
+		const actions = [...copyActions(v, file).map((a) => items[a]), ...stops];
 		// Before the destructive actions, which stay last.
 		const end = actions.findIndex((a) => 'destructive' in a && a.destructive);
 		actions.splice(end < 0 ? actions.length : end, 0, items.routing);

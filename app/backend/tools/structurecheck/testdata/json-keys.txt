@@ -967,6 +967,7 @@ guess
 guid
 h
 hand_search
+hands_main_to
 hands_off
 hardware
 hasFile
@@ -974,7 +975,6 @@ has_4k
 has_account
 has_copy
 has_file
-has_files
 has_key
 has_more
 has_other_announce_error
@@ -1400,7 +1400,6 @@ minutes
 misc
 miss
 missing
-missing_files
 missing_search_better
 missing_search_count
 missing_search_music
