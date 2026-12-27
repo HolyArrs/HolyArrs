@@ -16,9 +16,10 @@ const julianUnixEpochMS = 210866760000000
 
 // SQLite reads the time through a C library whose 32-bit build asks for the
 // 64-bit clock first and only tries the older one when the kernel says it does
-// not have it. Some old NAS kernels (Synology 3.2) answer "invalid argument"
-// instead, so SQLite gets no time at all and strftime('now') is NULL: nothing
-// that is stamped with a time can be saved (#3086). Give SQLite Go's clock.
+// not have it (ENOSYS). Older Synology kernels use that number for a call of
+// their own, which answers "invalid argument" instead, so SQLite gets no time
+// at all and strftime('now') is NULL: nothing that is stamped with a time can
+// be saved (#3086). Give SQLite Go's clock, which picks the right call.
 func init() {
 	tls := libc.NewTLS()
 	defer tls.Close()

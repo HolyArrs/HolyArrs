@@ -4,13 +4,18 @@ package database
 
 import (
 	"database/sql"
+	"os"
+	"os/exec"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
+	"unsafe"
+
+	"golang.org/x/sys/unix"
 )
 
-// TestSQLiteHasTheTime covers #3086: SQLite must know the time on 32-bit Linux,
-// also where the kernel refuses the 64-bit clock with "invalid argument".
+// TestSQLiteHasTheTime covers #3086: SQLite must know the time on 32-bit Linux.
 func TestSQLiteHasTheTime(t *testing.T) {
 	db, err := sql.Open("sqlite", FileURI(filepath.Join(t.TempDir(), "clock.db")))
 	if err != nil {
@@ -39,4 +44,51 @@ func TestFirstStartOn32Bit(t *testing.T) {
 		t.Fatal(err)
 	}
 	s.Close()
+}
+
+// TestOldSynologyClock runs the two tests above again in a process whose
+// kernel answers the 64-bit clock call the way Synology's 3.2 does: that
+// number is a call of its own there, so it says EINVAL and not ENOSYS.
+func TestOldSynologyClock(t *testing.T) {
+	const child = "HOLYARRS_TEST_OLD_CLOCK"
+	if os.Getenv(child) == "" {
+		cmd := exec.Command(os.Args[0], "-test.run=^TestOldSynologyClock$", "-test.v")
+		cmd.Env = append(os.Environ(), child+"=1")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("%v\n%s", err, out)
+		}
+		return
+	}
+	if err := refuseClock64(); err != nil {
+		t.Skipf("no seccomp here: %v", err)
+	}
+	var ts [2]int64
+	if _, _, e := unix.Syscall(unix.SYS_CLOCK_GETTIME64, unix.CLOCK_REALTIME, uintptr(unsafe.Pointer(&ts)), 0); e != unix.EINVAL {
+		t.Fatalf("clock_gettime64 = %v, want EINVAL", e)
+	}
+	t.Run("time", TestSQLiteHasTheTime)
+	t.Run("first start", TestFirstStartOn32Bit)
+}
+
+// refuseClock64 makes clock_gettime64 answer EINVAL in every thread of this process.
+func refuseClock64() error {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	if err := unix.Prctl(unix.PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); err != nil {
+		return err
+	}
+	filter := []unix.SockFilter{
+		{Code: unix.BPF_LD | unix.BPF_W | unix.BPF_ABS}, // the call's number
+		{Code: unix.BPF_JMP | unix.BPF_JEQ | unix.BPF_K, Jf: 1, K: unix.SYS_CLOCK_GETTIME64},
+		{Code: unix.BPF_RET | unix.BPF_K, K: unix.SECCOMP_RET_ERRNO | uint32(unix.EINVAL)},
+		{Code: unix.BPF_RET | unix.BPF_K, K: unix.SECCOMP_RET_ALLOW},
+	}
+	prog := unix.SockFprog{Len: uint16(len(filter)), Filter: &filter[0]}
+	_, _, e := unix.Syscall(unix.SYS_SECCOMP, unix.SECCOMP_SET_MODE_FILTER, unix.SECCOMP_FILTER_FLAG_TSYNC, uintptr(unsafe.Pointer(&prog)))
+	runtime.KeepAlive(filter)
+	if e != 0 {
+		return e
+	}
+	return nil
 }
