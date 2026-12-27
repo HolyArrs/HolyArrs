@@ -53,6 +53,13 @@ func openSlots(ctx context.Context, db *sql.DB, j showJoin) (map[int64]bool, err
 func (im *Importer) joinSlots(ctx context.Context, d domain.Download, ids []int64, by domain.Actor) (joined []int64, err error) {
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
 		joined = nil
+		var cur domain.Download
+		if err := database.Get(ctx, tx, "downloads", d.ID, &cur); err != nil {
+			return err
+		}
+		if cur.State != "finished" && cur.State != "seeding" {
+			return nil // it was cleaned up meanwhile: nothing would settle a Slot that joins
+		}
 		for _, id := range ids {
 			var sl mediafiles.Slot
 			if err := database.Get(ctx, tx, "slots", id, &sl); err != nil {
@@ -81,23 +88,8 @@ func (im *Importer) joinSlots(ctx context.Context, d domain.Download, ids []int6
 		if len(joined) == 0 {
 			return nil
 		}
-		var cur domain.Download
-		if err := database.Get(ctx, tx, "downloads", d.ID, &cur); err != nil {
-			return err
-		}
 		cur.SlotIDs = append(cur.SlotIDs, joined...)
 		return database.Update(tx, "downloads", &cur, by)
 	})
 	return joined, err
-}
-
-// allOpen says every one of these Slots is still looking for its episode.
-func (im *Importer) allOpen(ctx context.Context, ids []int64) bool {
-	for _, id := range ids {
-		var sl mediafiles.Slot
-		if database.Get(ctx, im.Store.Read(), "slots", id, &sl) != nil || !isOpen(sl) {
-			return false
-		}
-	}
-	return true
 }

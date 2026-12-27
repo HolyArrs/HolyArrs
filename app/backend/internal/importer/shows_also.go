@@ -3,6 +3,8 @@ package importer
 import (
 	"context"
 	"maps"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -102,17 +104,17 @@ func joining(j showJoin, open map[int64]bool) []int64 {
 	probe := *j.t
 	probe.seen, probe.oneVideo = seenCands(*j.d), videoFiles(j.cands) == 1
 	probe.Episodes = wantedToo(j, slices.Collect(maps.Keys(open)))
-	sure := false
+	sure, picked := false, map[string]bool{}
 	var more []int64
 	for _, st := range PlanEpisodes(j.cands, probe) {
 		if st.Method != "hardlink" || slices.ContainsFunc(st.Why, func(w string) bool { return strings.Contains(w, "(grabbed as ") }) {
 			continue
 		}
-		// A file switched off in the Downloader, or still being copied, does not
-		// bring its episode along: that would hold it back from searching.
-		there := !sourceNotPresent(j.root, j.cands, st.SourceFile) && !copyInProgress(j.cands, st.SourceFile)
+		there := j.whole(st.SourceFile)
 		for _, id := range st.TargetSlotIDs {
-			sure = sure || j.slots[id] != nil
+			if j.slots[id] != nil {
+				sure, picked[st.SourceFile] = true, true
+			}
 			if open[id] && there {
 				more = append(more, id)
 			}
@@ -122,7 +124,32 @@ func joining(j showJoin, open map[int64]bool) []int64 {
 		return nil
 	}
 	slices.Sort(more)
+	// The files of the picked episodes go first, so a full disk holds back a
+	// joining one and never those.
+	slices.SortStableFunc(j.cands, func(a, b Candidate) int {
+		switch {
+		case picked[a.Path] == picked[b.Path]:
+			return 0
+		case picked[a.Path]:
+			return -1
+		}
+		return 1
+	})
 	return more
+}
+
+// whole says a file is here and complete. One switched off in the Downloader
+// can lie there at its full size with holes in it, so a Downloader that tells
+// each file's progress must call it done. A file that is not whole does not
+// bring its episode along: that would hold it back from searching.
+func (j showJoin) whole(file string) bool {
+	if _, err := os.Stat(file); err != nil || copyInProgress(j.cands, file) {
+		return false
+	}
+	tells := slices.ContainsFunc(j.d.FilesSeen, func(f domain.SeenFile) bool { return f.Progress > 0 })
+	return !tells || !slices.ContainsFunc(j.d.FilesSeen, func(f domain.SeenFile) bool {
+		return f.Progress < 1 && inSameNamedFolder(filepath.Join(j.root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/")))) == file
+	})
 }
 
 // wantedToo is the show's episodes with the download's own and these Slots wanted.
@@ -143,9 +170,11 @@ func anyLive(slots map[int64]*showSlot) bool {
 	return false
 }
 
-// isOpen says a Slot is looking for its episode: no file, no download, and
-// not waiting for a release or a person. A search going on finds it busy
-// afterwards and picks nothing for it.
+// isOpen says a Slot misses its episode with no download of its own: it looks
+// for it, or waits in Review after a search that found nothing. One held for a
+// release stays with it. A search going on finds the Slot busy afterwards and
+// picks nothing for it.
 func isOpen(sl mediafiles.Slot) bool {
-	return (sl.State == mediafiles.SlotWanted || sl.State == mediafiles.SlotSearching) && sl.FileID == nil && sl.ActiveDownloadID == nil
+	looking := sl.State == mediafiles.SlotWanted || sl.State == mediafiles.SlotSearching || sl.State == mediafiles.SlotNeedsADecision
+	return looking && sl.FileID == nil && sl.ActiveDownloadID == nil
 }

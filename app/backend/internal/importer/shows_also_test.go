@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"slices"
@@ -240,5 +241,94 @@ func TestAlsoWantedKeepsLookingForBetter(t *testing.T) {
 	a, b := w.slot(t, 1), w.slot(t, 2)
 	if b.FileID == nil || a.State != b.State || a.GoodEnough != b.GoodEnough {
 		t.Fatalf("E01 %s %v, E02 %s %v", a.State, a.GoodEnough, b.State, b.GoodEnough)
+	}
+}
+
+// alsoSeen sets each listed file's progress in the Downloader.
+func alsoSeen(t *testing.T, w showWorld, progress map[int]float64) {
+	t.Helper()
+	var seen []domain.SeenFile
+	for n := range 4 {
+		if p, ok := progress[n+1]; ok {
+			seen = append(seen, domain.SeenFile{Name: packName + "/" + ep(n+1), Size: 2048, Progress: p})
+		}
+	}
+	raw, _ := json.Marshal(seen)
+	alsoExec(t, w, "UPDATE downloads SET files_seen = ?", string(raw))
+}
+
+// Switched off half way, or set aside at full size before it began: the file
+// looks whole on disk, and only the Downloader knows it is not.
+func TestAlsoWantedLeavesAnUnfinishedFile(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2), ep(3), ep(4))
+	alsoSeen(t, w, map[int]float64{1: 1, 2: 0.6, 3: 0, 4: 1})
+	ids := alsoImport(t, w)
+	if len(ids) != 2 || !isPlaced(w.slot(t, 1)) || !isPlaced(w.slot(t, 4)) || w.slot(t, 2).State != mediafiles.SlotWanted || w.slot(t, 3).State != mediafiles.SlotWanted {
+		t.Fatalf("slot_ids %v", ids)
+	}
+}
+
+// A share that is away, or a wrong folder: only the picked episode waits for
+// it, the others keep being searched.
+func TestAlsoWantedNeedsTheFolder(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2), ep(3))
+	if err := os.RemoveAll(filepath.Join(w.dl, packName)); err != nil {
+		t.Fatal(err)
+	}
+	alsoExec(t, w, "UPDATE downloads SET save_path = ?", filepath.Join(w.dl, "gone"))
+	ids := alsoImport(t, w)
+	if len(ids) != 1 || w.slot(t, 2).State != mediafiles.SlotWanted || w.slot(t, 3).State != mediafiles.SlotWanted {
+		t.Fatalf("slot_ids %v, E02 %+v", ids, w.slot(t, 2))
+	}
+}
+
+// With room for two, the picked episode is one of them wherever it stands.
+func TestAlsoWantedPickedEpisodeGetsTheRoom(t *testing.T) {
+	w := showSetup(t, []int{4}, ep(1), ep(2), ep(3), ep(4))
+	chosenByHand(t, w)
+	fakeDisk(t, 2*2048+100*mb)
+	sameDiskOf = func(string, string) bool { return false }
+	t.Cleanup(func() { sameDiskOf = sameDisk })
+	alsoImport(t, w)
+	if !isPlaced(w.slot(t, 4)) || !isPlaced(w.slot(t, 1)) || w.slot(t, 2).FileID != nil {
+		t.Fatalf("E04 %+v", w.slot(t, 4))
+	}
+}
+
+// An episode in Review after a search that found nothing gets its file too;
+// one whose card is about a download of its own is left to it.
+func TestAlsoWantedJoinsFromReview(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2), ep(3))
+	alsoExec(t, w, "UPDATE slots SET state = 'needs_a_decision' WHERE id IN (?, ?)", w.slots[2], w.slots[3])
+	alsoExec(t, w, `INSERT INTO downloads (downloader_id, external_id, slot_ids, state, progress, files_seen, save_path, started_by, created_at, created_by, updated_at, updated_by)
+		SELECT downloader_id, 'other', json_array(?), 'finished', 1, '[]', save_path, started_by, created_at, created_by, updated_at, updated_by FROM downloads`, w.slots[3])
+	alsoExec(t, w, "UPDATE slots SET active_download_id = (SELECT max(id) FROM downloads) WHERE id = ?", w.slots[3])
+	var d domain.Download
+	alsoImport(t, w)
+	if err := database.Get(context.Background(), w.s.Read(), "downloads", w.dlID, &d); err != nil {
+		t.Fatal(err)
+	}
+	if !isPlaced(w.slot(t, 2)) || w.slot(t, 3).State != mediafiles.SlotNeedsADecision || len(d.SlotIDs) != 2 {
+		t.Fatalf("E02 %+v, E03 %+v, slots %v", w.slot(t, 2), w.slot(t, 3), d.SlotIDs)
+	}
+}
+
+// Cleaned up while its import began: no Slot is tied to it any more.
+func TestAlsoWantedNotAfterTheDownloadIsCleaned(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2))
+	alsoExec(t, w, "UPDATE downloads SET state = 'cleaned'")
+	joined, err := (&Importer{Store: w.s}).joinSlots(context.Background(), domain.Download{Meta: domain.Meta{ID: w.dlID}, ReleaseID: &w.relID}, []int64{w.slots[2]}, domain.System)
+	if err != nil || len(joined) != 0 || w.slot(t, 2).State != mediafiles.SlotWanted {
+		t.Fatalf("joined %v %v", joined, err)
+	}
+}
+
+// A check plugin is not handed a Slot of the download that another one fills.
+func TestAlsoWantedCheckLeavesItsOwnSettledSlot(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	alsoExec(t, w, "UPDATE slots SET state = 'wanted', active_download_id = NULL WHERE id = ?", w.slots[2])
+	files, all := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
+	if !all || len(files) != 1 {
+		t.Fatalf("files %v", files)
 	}
 }

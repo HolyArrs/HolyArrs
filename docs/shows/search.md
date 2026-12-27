@@ -34,7 +34,7 @@ You should see the episodes on **Downloads** within a minute, and in the **Searc
    | Turned away by the rules | Failed the Quality Rules, or matched no episode. |
    | Turned down | Someone said never to pick it. |
 
-3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills.
+3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills. If its files turn out to hold more episodes you miss, [those are imported too](downloads.md#when-a-season-pack-does-not-hold-everything).
 
 **Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
