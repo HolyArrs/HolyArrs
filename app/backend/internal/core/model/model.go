@@ -77,11 +77,13 @@ type SourceLimits struct {
 }
 
 // SourceSeedGoal is a Source's seeding goal: a ratio and/or minutes, and the
-// minutes for a whole-season or discography pack (nil uses Minutes).
+// minutes and ratio for a whole-season or discography pack (nil uses Minutes
+// and Ratio).
 type SourceSeedGoal struct {
 	Ratio       *float64 `json:"ratio,omitempty"`
 	Minutes     *int     `json:"minutes,omitempty"`
 	PackMinutes *int     `json:"pack_minutes,omitempty"`
+	PackRatio   *float64 `json:"pack_ratio,omitempty"`
 }
 
 // Source is a place HolyArrs searches for Releases.

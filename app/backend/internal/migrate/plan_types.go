@@ -279,10 +279,10 @@ type TitlePlan struct {
 	app, oldRoot string
 	// seasonsOn are the seasons the app lists as monitored (shows).
 	seasonsOn []int
-	Kind      string            `json:"kind"` // movie, show, artist
-	ID        string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs       map[string]string `json:"ids"`
-	Year      int               `json:"year,omitempty"`
+	Kind         string            `json:"kind"` // movie, show, artist
+	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs          map[string]string `json:"ids"`
+	Year         int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
@@ -428,6 +428,9 @@ type SourcePlan struct {
 	Kinds      []string         `json:"kinds"`
 	Categories map[string][]int `json:"categories,omitempty"`
 	MinSeeders *int             `json:"min_seeders,omitempty"`
+	// SeedGoal is the indexer's seeding goal; nil when it had none.
+	SeedGoal *domain.SourceSeedGoal `json:"seed_goal,omitempty"`
+	seeds    []appSeedGoal          // each app's own goal, for mergeSeedGoals
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
 	MultiLanguages []string             `json:"multi_languages,omitempty"`
 	Priority       int                  `json:"priority"`

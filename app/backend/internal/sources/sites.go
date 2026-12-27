@@ -16,7 +16,6 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // Built-in sites: a Source with format "site" reads one of these sites
@@ -40,63 +39,14 @@ const extraSiteAgent = "site_agent"
 // iptCookieGone is what the person sees when the site no longer takes the cookie.
 const iptCookieGone = "IPTorrents no longer takes the cookie; copy a fresh one or switch to user ID + passkey"
 
-// Site describes one built-in site for the add form.
-type Site struct {
-	ID      string `json:"id"`
-	Name    string `json:"name"`
-	URL     string `json:"url"`
-	Private bool   `json:"private"`
-	// Kinds are the media types the site serves.
-	Kinds []string `json:"kinds"`
-	// Limits are polite defaults: one call at a time with a gap, a cap per hour.
-	GapMS     int `json:"gap_ms"`
-	PerHour   int `json:"per_hour"`
-	TimeoutMS int `json:"timeout_ms"`
-}
-
-// Sites lists the built-in sites, in the order the add form shows them.
-var Sites = []Site{
-	cardSite("knaben"),
-	cardSite("torrentscsv"),
-	cardSite("subsplease"),
-	cardSite("nyaa"),
-	cardSite("yts"),
-	cardSite("acgrip"),
-	cardSite("eztv"),
-	cardSite("internetarchive"),
-	cardSite("mikan"),
-	cardSite("torrentday"),
-	cardSite("torrentleech"),
-	{ID: "unit3d", Name: "UNIT3D", Private: true, Kinds: []string{"movie", "tv"}, GapMS: 2500, PerHour: 100, TimeoutMS: 30000},
-	{ID: "iptorrents", Name: "IPTorrents", URL: "https://iptorrents.com", Private: true, Kinds: []string{"movie", "tv", "music"}, GapMS: 3000, PerHour: 60, TimeoutMS: 30000},
-	{ID: "thepiratebay", Name: "The Pirate Bay", URL: "https://apibay.org", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "limetorrents", Name: "LimeTorrents", URL: "https://www.limetorrents.lol", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "tokyotoshokan", Name: "Tokyo Toshokan", URL: "https://www.tokyotosho.info", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "bangumimoe", Name: "Bangumi Moe", URL: "https://bangumi.moe", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "torrentdownload", Name: "TorrentDownload", URL: "https://www.torrentdownload.info", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "1337x", Name: "1337x", URL: "https://1337x.to", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "torrent9", Name: "Torrent9", URL: "https://www7.torrent9.to", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "bigfangroup", Name: "BigFANGroup", URL: "https://bigfangroup.org", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-}
-
-// SiteByID finds a built-in site.
-func SiteByID(id string) (Site, bool) {
-	for _, s := range Sites {
-		if s.ID == id {
-			return s, true
-		}
-	}
-	return Site{}, false
-}
-
 func (c *Client) siteCaps() (Caps, error) {
 	s, ok := SiteByID(c.cfg.Site)
 	if !ok {
-		return Caps{}, &Error{Kind: KindBroken, Msg: "unknown built-in site"}
+		return Caps{}, errSiteGone()
 	}
 	caps := Caps{Search: true, TVSearch: slices.Contains(s.Kinds, "tv"), MovieSearch: slices.Contains(s.Kinds, "movie"),
 		MusicSearch: slices.Contains(s.Kinds, "music"), Params: map[string][]string{"search": {"q"}}}
-	if card := cards.Current()[s.ID]; s.ID == "thepiratebay" || card != nil && card.SearchText == "imdb" {
+	if card := siteCard(s.ID); s.ID == "thepiratebay" || card != nil && card.SearchText == "imdb" {
 		if caps.MovieSearch {
 			caps.Params["movie"] = []string{"q", "imdbid"}
 		}
@@ -150,7 +100,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	}
 	base := strings.TrimRight(c.cfg.URL, "/")
 	// A repeated search by episode number is answered before it waits or counts.
-	if card := cards.Current()[c.cfg.Site]; card != nil && card.SearchText == "episode_number" && !q.feed {
+	if card := siteCard(c.cfg.Site); card != nil && card.SearchText == "episode_number" && !q.feed {
 		if b, ok, _ := cardRequest(card, base, q, c.cfg.APIKey); ok {
 			if items, ok := c.answerAgain(b.URL); ok {
 				return items, nil
@@ -170,7 +120,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 }
 
 func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]Item, error) {
-	if card := cards.Current()[c.cfg.Site]; card != nil {
+	if card := siteCard(c.cfg.Site); card != nil {
 		return c.cardSearch(ctx, card, base, q)
 	}
 	switch c.cfg.Site {
@@ -243,7 +193,7 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 		}
 		return parseIPTorrents(raw, base, k.passkey)
 	}
-	return nil, &Error{Kind: KindBroken, Msg: "unknown built-in site"}
+	return nil, errSiteGone()
 }
 
 func intPtr(n int) *int { return &n }
@@ -606,7 +556,7 @@ func iptTitleLink(row string) (href, title string) {
 // siteTest reads the site's newest list; a site with none runs one small search.
 func (c *Client) siteTest(ctx context.Context) (int, error) {
 	q := Query{feed: true}
-	if card := cards.Current()[c.cfg.Site]; card != nil && card.Latest == nil {
+	if card := siteCard(c.cfg.Site); card != nil && card.Latest == nil {
 		q = Query{Title: "linux"}
 	}
 	items, err := c.siteSearch(ctx, q, c.cfg.Observe)
@@ -619,7 +569,7 @@ func (c *Client) siteTest(ctx context.Context) (int, error) {
 // fetches the file with this cookie and sends the file instead. Nil for
 // every other Source, and the cookie is never put in a link.
 func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
-	if card := cards.Current()[src.Extra[extraSiteKind]]; card != nil && card.SignIn.Type == "cookie" {
+	if card := siteCard(src.Extra[extraSiteKind]); card != nil && card.SignIn.Type == "cookie" {
 		return cookieFileHeader(ctx, src, sec)
 	}
 	if src.Extra[extraSiteKind] != "iptorrents" {

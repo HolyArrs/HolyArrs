@@ -124,7 +124,7 @@ func TestProwlarrAPIAndBackup(t *testing.T) {
 }
 
 // Prowlarr indexers carry query/grab limits in baseSettings and RSS/search
-// toggles in their AppSyncProfile (#3018).
+// toggles in their AppSyncProfile.
 func TestProwlarrPlanLimitsAndAppProfile(t *testing.T) {
 	s := &Snapshot{
 		Kind: Prowlarr,

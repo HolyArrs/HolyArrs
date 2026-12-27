@@ -2,7 +2,6 @@ package migrate
 
 import (
 	"fmt"
-	"math"
 	"net/url"
 	"regexp"
 	"slices"
@@ -148,9 +147,16 @@ func (b *builder) indexers(s *Snapshot) {
 		} else {
 			sp.Priority = 25
 		}
-		if n, ok := setNum(ix.Settings, "minimumSeeders"); ok && n >= 0 && n < 10000 && protocol == "torrent" {
+		if n, ok := minSeedersFor(ix.Settings, profile); ok && n >= 0 && n < 10000 && protocol == "torrent" {
 			v := int(n)
 			sp.MinSeeders = &v
+		}
+		var seedDone map[string]bool
+		if protocol == "torrent" {
+			sp.SeedGoal, seedDone = seedGoalOf(s.Kind, s.Schema, ix.Settings)
+			if sp.SeedGoal != nil {
+				sp.seeds = []appSeedGoal{{kind: s.Kind, from: from, name: ix.Name, goal: sp.SeedGoal}}
+			}
 		}
 		for _, l := range list(anyKey(ix.Settings, "multiLanguages")) {
 			if c := subtitles.OldAppLanguageCodeByID(string(s.Kind), int64(num(l))); c != "" && !slices.Contains(sp.MultiLanguages, c) && len(sp.MultiLanguages) < 60 {
@@ -198,14 +204,15 @@ func (b *builder) indexers(s *Snapshot) {
 		sort.Strings(keys)
 		for _, k := range keys {
 			switch strings.ToLower(k) {
-			case "baseurl", "feedurl", "url", "apipath", "minimumseeders", "categories":
+			case "baseurl", "feedurl", "url", "apipath", "minimumseeders", "categories",
+				"basesettings.querylimit", "basesettings.grablimit", "basesettings.limitsunit", "torrentbasesettings.appminimumseeders":
 				continue
-			case "basesettings.querylimit", "basesettings.grablimit", "basesettings.limitsunit":
-				if sp.Limits != nil {
-					continue
-				}
 			}
-			if strings.HasPrefix(k, "link.") {
+			if strings.HasPrefix(k, "link.") || seedDone[strings.ToLower(k)] {
+				continue
+			}
+			if _, cut := seedDone[strings.ToLower(k)]; cut {
+				b.not(GroupSources, from+"."+k, ix.Name+": "+k, "brought over, cut to the most HolyArrs takes")
 				continue
 			}
 			b.not(GroupSources, from+"."+k, ix.Name+": "+k, "no Source setting matches it")
@@ -244,40 +251,6 @@ func sourceUseFor(format string, settings, profile map[string]any) *domain.Sourc
 	auto := format != "rss" && (!hasAuto || boolean(autoVal))
 	hand := format != "rss" && (!hasHand || boolean(handVal))
 	return &domain.SourceUse{Feed: feed, AutoSearch: auto, HandSearch: hand}
-}
-
-// sourceLimitsFor maps Prowlarr's baseSettings.queryLimit, grabLimit and
-// limitsUnit onto HolyArrs's SourceLimits when at least one positive limit is
-// within HolyArrs's accepted range.
-func sourceLimitsFor(settings map[string]any) *domain.SourceLimits {
-	var q, g int
-	if v := anyKey(settings, "baseSettings.queryLimit"); v != nil {
-		if n := num(v); n > 0 && n <= 10000 {
-			q = int(n)
-		}
-	}
-	if v := anyKey(settings, "baseSettings.grabLimit"); v != nil {
-		if n := num(v); n > 0 && n <= 10000 {
-			g = int(n)
-		}
-	}
-	if q == 0 && g == 0 {
-		return nil
-	}
-	window := 86400 // Prowlarr default unit: Day
-	if v := anyKey(settings, "baseSettings.limitsUnit"); v != nil {
-		switch s := v.(type) {
-		case string:
-			if strings.EqualFold(strings.TrimSpace(s), "hour") || strings.TrimSpace(s) == "1" {
-				window = 3600
-			}
-		default:
-			if num(v) == 1 {
-				window = 3600
-			}
-		}
-	}
-	return &domain.SourceLimits{SearchesPerWindow: q, GrabsPerWindow: g, WindowSeconds: window}
 }
 
 func anyKey(m map[string]any, key string) any {
@@ -329,16 +302,16 @@ func (b *builder) downloaders(s *Snapshot) {
 			b.not(GroupDownloaders, from, d.Name, "HolyArrs talks to qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd and NZBGet only")
 			continue
 		}
-		port := 0
-		if p, _ := setNum(d.Settings, "port"); p >= 0 && p <= 65535 {
-			port = int(p)
+		port, _ := setNum(d.Settings, "port")
+		if port < 0 || port > 65535 {
+			port = 0
 		}
 		tls := strings.EqualFold(setStr(d.Settings, "useSsl"), "true")
 		path := setStr(d.Settings, "urlBase", "rpcPath")
 		if adapter == "aria2" {
 			path = downloads.Aria2Path(path)
 		}
-		u := hostURL(setStr(d.Settings, "host"), port, tls, path)
+		u := hostURL(setStr(d.Settings, "host"), int(port), tls, path)
 		if u == "" || metadataHost(u) {
 			b.not(GroupDownloaders, from, d.Name, "no usable address")
 			continue
@@ -724,19 +697,11 @@ func defaultWeekly(settings map[string]any, kind string) *int {
 	if !ok {
 		return nil
 	}
-	raw := num(limit)
-	if raw < 0 || raw > math.MaxInt32 {
-		return nil
-	}
-	n := int(raw)
+	n := int(num(limit))
 	if n == 0 {
 		return &n
 	}
-	rawDays := num(settings["default_"+kind+"_days"])
-	if rawDays < 0 || rawDays > math.MaxInt32 {
-		return nil
-	}
-	return weekly(n, int(rawDays))
+	return weekly(n, int(num(settings["default_"+kind+"_days"])))
 }
 
 func sourceTime(v string) (time.Time, bool) {

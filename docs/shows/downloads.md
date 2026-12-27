@@ -102,7 +102,7 @@ HolyArrs settles each episode on its own:
 
 - Episodes the pack holds go into the Library.
 - Episodes it should have held but does not go back to looking. The release is turned down for those episodes only.
-- Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed.
+- Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed. A file that holds more than one episode also fills the others that have no copy and that nothing else is about to fill.
 - A file worse than its release name said, or worse than your copy, is refused for that episode.
 
 The row sums it up, for example "2 of 3 episodes in the library; S01E03 looks for another copy."
@@ -125,7 +125,7 @@ Fix: none needed. The release is turned down for every episode it was filling an
 Fix: none needed. After a restart or power cut it finishes the import on its next run. Placed files are recognised and nothing is placed twice.
 
 **Episodes wait in Review because of disk space.**
-Fix: free space on the Library disk, then press **Search again**.
+Fix: free space on the Library disk. HolyArrs looks at the disk every few minutes and imports the episodes on its own once they fit. To get another release instead, press **Search again**.
 
 **A whole season came in although the show takes a few episodes at a time.**
 Cause: the release went to Usenet or a Downloader other than qBittorrent.

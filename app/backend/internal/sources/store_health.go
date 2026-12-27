@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -45,22 +46,34 @@ func storeCall(ctx context.Context, s *database.Store, sourceID int64, op string
 	})
 }
 
-// callSummaries reads the calls since day for every Source, by id; the last
-// success and failure are looked for since kept, the picks since month.
-func callSummaries(ctx context.Context, db *sql.DB, kept, day, month string) (map[int64]Summary, error) {
-	rows, err := db.QueryContext(ctx, `SELECT s.id,
+// callSummariesSQL never reads the stored Releases one by one: a large
+// Library keeps hundreds of thousands of them, and on a slow disk that took
+// minutes. The newest Release is the one with the highest id. Which Source a
+// picked Release came from is read from the releases_source index alone. The
+// calls are read once for the last failure: by index, a Source that never
+// fails has each of its calls looked up on its own.
+const callSummariesSQL = `WITH picks(release_id, at, recent) AS MATERIALIZED (
+		SELECT release_id, created_at, created_at > ? FROM downloads WHERE release_id IS NOT NULL
+		UNION ALL SELECT r.id, r.updated_at, r.updated_at > ? AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id)
+			FROM releases r WHERE r.state = 'chosen'),
+	picked(source_id, last, recent) AS MATERIALIZED (
+		SELECT r.source_id, max(p.at), sum(p.recent) FROM releases r INDEXED BY releases_source CROSS JOIN picks p ON p.release_id = r.id GROUP BY r.source_id),
+	failed(source_id, last) AS MATERIALIZED (
+		SELECT source_id, max(at) FROM source_calls NOT INDEXED WHERE ok = 0 AND at >= ? GROUP BY source_id)
+	SELECT s.id,
 		(SELECT max(at) FROM source_calls c WHERE c.source_id = s.id AND c.at >= ? AND c.ok = 1),
-		(SELECT max(at) FROM source_calls c WHERE c.source_id = s.id AND c.at >= ? AND c.ok = 0),
+		f.last,
 		(SELECT count(*) FROM source_calls c WHERE c.source_id = s.id AND c.at >= ?),
 		(SELECT count(*) FROM source_calls c WHERE c.source_id = s.id AND c.at >= ? AND c.ok = 0),
 		(SELECT COALESCE(CAST(avg(ms) AS INTEGER), 0) FROM source_calls c WHERE c.source_id = s.id AND c.at >= ? AND c.ok = 1),
-		(SELECT max(created_at) FROM releases r WHERE r.source_id = s.id),
-		(SELECT max(x) FROM (SELECT max(d.created_at) x FROM downloads d JOIN releases r ON r.id = d.release_id WHERE r.source_id = s.id
-			UNION ALL SELECT max(r.updated_at) FROM releases r WHERE r.source_id = s.id AND r.state = 'chosen')),
-		(SELECT count(*) FROM downloads d JOIN releases r ON r.id = d.release_id WHERE r.source_id = s.id AND d.created_at > ?) +
-		(SELECT count(*) FROM releases r WHERE r.source_id = s.id AND r.state = 'chosen' AND r.updated_at > ?
-			AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id))
-		FROM sources s`, kept, kept, day, day, day, month, month)
+		(SELECT r.created_at FROM releases r WHERE r.source_id = s.id ORDER BY r.id DESC LIMIT 1),
+		p.last, COALESCE(p.recent, 0)
+		FROM sources s LEFT JOIN picked p ON p.source_id = s.id LEFT JOIN failed f ON f.source_id = s.id`
+
+// callSummaries reads the calls since day for every Source, by id; the last
+// success and failure are looked for since kept, the picks since month.
+func callSummaries(ctx context.Context, db *sql.DB, kept, day, month string) (map[int64]Summary, error) {
+	rows, err := db.QueryContext(ctx, callSummariesSQL, month, month, kept, kept, day, day, day)
 	if err != nil {
 		return nil, err
 	}
@@ -220,4 +233,52 @@ func loadFilesByID(ctx context.Context, db database.Lister, ids []int64) (map[in
 		out[f.ID] = f
 	}
 	return out, nil
+}
+
+// newClient makes a Source's Client, which records its calls and starts with
+// the ones already made in its window: the site counts those too. old is the
+// Client from before the Source was changed, nil after a start; at another
+// address or with another key nothing is used up yet.
+func (s *Searcher) newClient(sourceID int64, cfg Config, old *Client) *Client {
+	cfg.Observe = func(op string, took time.Duration, err error) {
+		Record(context.Background(), s.Store, sourceID, op, took, err)
+	}
+	c := New(cfg)
+	switch {
+	case old != nil && (old.cfg.URL != cfg.URL || old.cfg.APIKey != cfg.APIKey):
+	case old != nil && old.cfg.PerWindow > 0 && old.cfg.Window >= c.cfg.Window:
+		old.mu.Lock()
+		c.hits = slices.Clone(old.hits)
+		old.mu.Unlock()
+	default:
+		c.hits = pastCalls(s.Store, sourceID, c.cfg.PerWindow, c.cfg.Window, time.Now())
+	}
+	return c
+}
+
+// pastCalls are the times of a Source's newest recorded calls within window
+// of now, oldest first and at most limit. No limit needs none, and a record
+// that cannot be read never stops a search.
+func pastCalls(s *database.Store, sourceID int64, limit int, window time.Duration, now time.Time) []time.Time {
+	if limit <= 0 {
+		return nil
+	}
+	rows, err := s.Read().Query("SELECT at FROM source_calls WHERE source_id = ? AND at > ? AND at <= ? ORDER BY at DESC LIMIT ?",
+		sourceID, database.FormatTime(now.Add(-window)), database.FormatTime(now), limit)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []time.Time
+	for rows.Next() {
+		var at string
+		if rows.Scan(&at) != nil {
+			break
+		}
+		if t, err := time.Parse(database.TimeLayout, at); err == nil {
+			out = append(out, t)
+		}
+	}
+	slices.Reverse(out)
+	return out
 }

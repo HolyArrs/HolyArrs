@@ -27,7 +27,10 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 	var id int64
 	switch t.Kind {
 	case "movie":
-		id, _ = library.TitleByTMDB(r.ctx, db, strings.TrimPrefix(t.ID, "tmdb:"))
+		old := strings.TrimPrefix(t.ID, "tmdb:")
+		if id, _ = library.TitleByTMDB(r.ctx, db, old); id == 0 {
+			id = r.movieHere(old)
+		}
 	case "show":
 		ids := map[string]string{}
 		for _, k := range []string{"tvdb", "tmdb", "imdb"} {
@@ -93,7 +96,7 @@ func (r *run) title(it Item) (string, string) {
 			// Moving again after reading the old app brings the quality it
 			// recorded for each file to titles moved before.
 			d := "already in the Library"
-			if !r.dry {
+			if !r.dry && !r.idChanged(t) {
 				if n := r.recordQualities(id, t); n > 0 {
 					d = "already in the Library; the quality or release of " + strconv.Itoa(n) + " files was updated"
 				}
@@ -234,6 +237,14 @@ func (r *run) title(it Item) (string, string) {
 	}
 	var res []library.AdoptResult
 	var err error
+	// The id a movie is added under: the one TMDB has for it now.
+	tmdbHere := strings.TrimPrefix(t.ID, "tmdb:")
+	if t.Kind == "movie" {
+		if res, d, done := r.checkMovie(it, noFiles); done {
+			return res, d
+		}
+		tmdbHere = r.tmdbNow(tmdbHere)
+	}
 	if noFiles {
 		var id int64
 		err = r.withShowIDs(t, func(sid, o string) error {
@@ -248,7 +259,7 @@ func (r *run) title(it Item) (string, string) {
 	} else {
 		c := library.AdoptChoice{Folder: t.Folder, ID: t.ID, FromMove: true}
 		if t.Kind == "movie" {
-			c = library.AdoptChoice{Folder: t.Folder, FromMove: true, TMDB: strings.TrimPrefix(t.ID, "tmdb:"), ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
+			c = library.AdoptChoice{Folder: t.Folder, FromMove: true, TMDB: tmdbHere, ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
 			// A merged movie's main copy keeps the file its own app
 			// recorded: the folder may hold the 4K app's bigger file too.
 			if t.FourK != nil {
@@ -303,7 +314,7 @@ func (r *run) title(it Item) (string, string) {
 	// Adopting a folder another movie already owns answers that movie. It
 	// is not this one, so it gets no undo mark and no 4K copy.
 	if t.Kind == "movie" && !noFiles {
-		if mine, _ := library.TitleByTMDB(r.ctx, r.m.Store.Read(), strings.TrimPrefix(t.ID, "tmdb:")); mine != id {
+		if mine, _ := library.TitleByTMDB(r.ctx, r.m.Store.Read(), tmdbHere); mine != id {
 			return ResFailed, "its folder " + filepath.ToSlash(dir) + " belongs to another movie in the Library"
 		}
 	}
@@ -433,7 +444,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		if r.m.Library.Metadata == nil {
 			return 0, errors.New("no metadata source")
 		}
-		tmdb := strings.TrimPrefix(t.ID, "tmdb:")
+		tmdb := r.tmdbNow(strings.TrimPrefix(t.ID, "tmdb:"))
 		m, err := r.m.Library.Metadata.Movie(r.ctx, "tmdb:"+tmdb)
 		if err != nil {
 			return 0, fmt.Errorf("TMDB %s: %w", tmdb, err)

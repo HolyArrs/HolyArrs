@@ -312,9 +312,9 @@
 								{/if}
 								{#if art}
 									<!-- The artist's photo, when there is one, goes over all of it and the cover sits small in the corner. -->
-									<img class="photo" class:in={photoOk[c.key]} src={art} alt="" loading={hi < 2 ? 'eager' : 'lazy'} decoding="async" onload={(e) => ((e.currentTarget as HTMLImageElement).naturalWidth >= 400 && (photoOk[c.key] = true))} />
+									<img class="photo" class:in={photoOk[c.key]} src={coverFor(art, 250).src ?? art} alt="" loading={hi < 2 ? 'eager' : 'lazy'} decoding="async" onload={(e) => ((e.currentTarget as HTMLImageElement).naturalWidth >= 400 && (photoOk[c.key] = true))} />
 								{/if}
-								{#if photoOk[c.key] && cv.src && !noCover[c.key]}<img class="mini" src={coverFor(musicImage(c), 60).src} alt="" decoding="async" />{/if}
+								{#if photoOk[c.key] && cv.src && !noCover[c.key]}<img class="mini" src={coverFor(musicImage(c), 60).src} alt="" width="56" height="56" loading="lazy" decoding="async" />{/if}
 							</span>
 							{#if caption(c)}<span class="cap-below">{caption(c)}</span>{/if}
 						</a>
@@ -357,7 +357,7 @@
 						title={c.name}
 						href={musicCardHref(c)}
 						image={cv.src}
-						fallback={c.kind === 'album' && c.artist_image ? musicImage({ image: c.artist_image }) : null}
+						fallback={c.kind === 'album' && c.artist_image ? coverFor(musicImage({ image: c.artist_image }), 200).src : null}
 						eager
 						high={ri < 2}
 						kind="artist"

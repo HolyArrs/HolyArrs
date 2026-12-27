@@ -93,7 +93,7 @@
 	let showOnly = $state<'all' | 'installed'>('all');
 	let chip = $state('all');
 	let picked = $state<Record<string, string>>({});
-	let vw = $state(1200);
+	let vw = $state(typeof window === 'undefined' ? 1200 : window.innerWidth);
 	let width = $state(1200);
 	const phone = $derived(width < 640);
 	let refreshing = $state(false);
@@ -223,7 +223,7 @@
 	{#if sel}
 		<div class="win" data-testid="{testid}-detail" data-id={sel.key}>
 			{@render mark(sel, 64)}
-			<div class="who"><h2 dir="auto">{@render own(sel)}</h2><p class="small muted">{sel.about}</p></div>
+			<div class="who"><h2 dir="auto">{@render own(sel)}</h2><p class="small muted">{sel.about}</p>{#if sel.note}<p class="small">{sel.note}</p>{/if}</div>
 			<dl>
 				{#if sel.group}<div><dt>{groupLabel}</dt><dd>{sel.group}</dd></div>{/if}
 				{#if sel.fact}<div><dt>{factLabel}</dt><dd>{sel.fact}</dd></div>{/if}

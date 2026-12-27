@@ -111,18 +111,43 @@ func (s *Service) handleMissing(ctx context.Context, r *jobs.Run) error {
 const ofOffKinds = `SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
 		WHERE s.file_id IS NOT NULL AND ((i.kind = 'movie' AND NOT ?) OR (i.kind = 'episode' AND NOT ?))`
 
-// onRemoved matches the subtitles rows of Files whose title was removed.
-const onRemoved = `file_id IN (SELECT f.id FROM files f JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
-		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE t.state = 'removed')`
-
 // dropRemoved clears the pending wishes and looks of Files whose title was
 // removed, so no search stays due for them. A restored title is looked at again.
 func (s *Service) dropRemoved(ctx context.Context) error {
-	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE place = 'wish' AND "+onRemoved); err != nil {
+	// Resolve affected file_ids on the read pool (via slots_file) so we skip
+	// the single SQLite writer completely when nothing needs clearing.
+	rows, err := s.Store.Read().QueryContext(ctx, `SELECT DISTINCT s.file_id FROM slots s
+		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+		WHERE t.state = 'removed' AND s.file_id IS NOT NULL`)
+	if err != nil {
+		return err
+	}
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			_ = rows.Close()
 			return err
 		}
-		_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE "+onRemoved)
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return err
+	}
+	_ = rows.Close()
+	if len(ids) == 0 {
+		return nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return err
+	}
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE place = 'wish' AND file_id IN (SELECT value FROM json_each(?))", string(raw)); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE file_id IN (SELECT value FROM json_each(?))", string(raw))
 		return err
 	})
 }

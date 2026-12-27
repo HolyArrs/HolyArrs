@@ -245,6 +245,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 		p.Apps = append(p.Apps, string(x.Snap.Kind))
 		b.snapshot(x.Snap)
 	}
+	b.mergeSeedGoals()
 	b.fourKClashes()
 	b.dropUnmergedFiles()
 	b.waitItems()

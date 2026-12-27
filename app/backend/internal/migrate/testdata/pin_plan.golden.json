@@ -282,6 +282,12 @@
               ]
             },
             "min_seeders": 7,
+            "seed_goal": {
+              "ratio": 0,
+              "minutes": 0,
+              "pack_minutes": 0,
+              "pack_ratio": 0
+            },
             "multi_languages": [
               "s"
             ],
@@ -290,6 +296,15 @@
               "feed": true,
               "auto_search": true,
               "hand_search": true
+            },
+            "limits": {
+              "searches_per_window": 7,
+              "grabs_per_window": 7,
+              "window_seconds": 7,
+              "gap_ms": 7,
+              "timeout_ms": 7,
+              "freeleech_only": true,
+              "seed_goal": {}
             },
             "needs_key": true,
             "on": true,
