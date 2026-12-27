@@ -187,8 +187,10 @@ func TestPickLimit_ChosenReleaseStaysChosen(t *testing.T) {
 	lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
 	f := seed(t, lf.url(t))
 	exec(t, f, `UPDATE sources SET limits = '{"grabs_per_window":1,"window_seconds":3600}'`)
-	addRelease(t, f, web1080, "chosen")
-	runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+	for range 2 {
+		exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL")
+		runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+	}
 	if got := relByName(t, f, web1080); got.State != "chosen" || slotState(t, f).State != mediafiles.SlotChosen {
 		t.Fatalf("release %s, slot %s", got.State, slotState(t, f).State)
 	}
