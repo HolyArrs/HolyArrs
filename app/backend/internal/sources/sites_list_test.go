@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -51,7 +52,9 @@ func (r *listRig) put(drop string, more ...string) {
 	all := x.Cards
 	x.Cards = nil
 	for _, c := range all {
-		if drop == "" || !strings.Contains(string(c), `"id":"`+drop+`"`) {
+		var card Site
+		_ = json.Unmarshal(c, &card)
+		if !slices.Contains(strings.Fields(drop), card.ID) {
 			x.Cards = append(x.Cards, c)
 		}
 	}
@@ -124,11 +127,11 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 	r, u := newListRig(t)
 	var before []string
 	for _, s := range Sites() {
-		if s.ID != "immortalseed" { // left out below, so only the test's own sites are new
+		if s.ID != "immortalseed" && s.ID != "hd-space" { // left out below, so only the test's own sites are new
 			before = append(before, s.ID)
 		}
 	}
-	r.put("immortalseed",
+	r.put("immortalseed hd-space",
 		reCard("zeta", "zeta"), strings.Replace(reCard("cookiesite", "CookieSite"), `"languages":["en"]`, `"languages":["pl","en","pl"]`, 1),
 		reCard("iptorrents", "Not IPTorrents"), reCard("unit3d", "Not UNIT3D"),
 		strings.Replace(reCard("readsonly", "Books"), `"kinds":["movie","tv","music"]`, `"kinds":["book"]`, 1),
@@ -223,7 +226,7 @@ func TestRefreshSitesFails(t *testing.T) {
 	r, _ := newListRig(t)
 	r.list = []byte("not a list")
 	do(t, "GET", r.srv.URL+"/api/v1/sources/sites?refresh=1", "", 502)
-	if ids, _ := r.sites("/api/v1/sources/sites"); len(ids) != 22 {
+	if ids, _ := r.sites("/api/v1/sources/sites"); len(ids) != 23 {
 		t.Fatalf("%d sites", len(ids))
 	}
 }

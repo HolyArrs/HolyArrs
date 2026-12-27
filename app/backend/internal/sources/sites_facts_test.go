@@ -32,7 +32,7 @@ func TestCardAbout(t *testing.T) {
 		}
 	}
 	facts := siteFacts()
-	if !facts["immortalseed"].Experimental || facts["torrentday"].Experimental || facts["torrentday"].About != facts["immortalseed"].About {
+	if !facts["immortalseed"].Experimental || !facts["hd-space"].Experimental || facts["torrentday"].Experimental || facts["torrentday"].About != facts["immortalseed"].About {
 		t.Fatalf("immortalseed %+v, torrentday %+v", facts["immortalseed"], facts["torrentday"])
 	}
 }
