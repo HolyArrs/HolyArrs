@@ -20,8 +20,8 @@ const (
 	lookupMost   = 20 // one page of search results
 )
 
-// showSummarizer is a source that can give a show's ids and seasons
-// without reading every season's episodes.
+// showSummarizer is a source that can give a show's ids and seasons in one
+// request, without all of its details.
 type showSummarizer interface {
 	ShowSummary(ctx context.Context, id string) (metadata.Show, error)
 }
@@ -98,9 +98,12 @@ func mergeShow(sh *metadata.Show, full metadata.Show) {
 			ids[k] = v
 		}
 	}
-	source, poster, backdrop, overview := sh.Source, sh.Poster, sh.Backdrop, sh.Overview
+	source, status, poster, backdrop, overview := sh.Source, sh.Status, sh.Poster, sh.Backdrop, sh.Overview
 	*sh = full
 	sh.Name, sh.Year, sh.IDs, sh.Source = name, year, ids, source
+	if sh.Status == "" {
+		sh.Status = status
+	}
 	if poster != "" {
 		sh.Poster = poster
 	}
