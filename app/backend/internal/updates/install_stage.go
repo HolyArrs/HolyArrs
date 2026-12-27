@@ -15,6 +15,7 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/files"
 )
@@ -24,6 +25,10 @@ const DataCompat = 1
 
 // downloadHosts are the only hosts a program is downloaded from.
 var downloadHosts = []string{"github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com", "api.holyarrs.com"}
+
+// dryRunTimeout is how long a new version may take to look at the data; it only
+// reads its version, so this leaves plenty for a slow disk.
+var dryRunTimeout = 5 * time.Minute
 
 // maxProgram caps a download, whatever the list says.
 const maxProgram = 200 << 20
@@ -116,7 +121,10 @@ func (in *Installer) stage(ctx context.Context, c Channel) (Installed, error) {
 	}
 	syncDir(dir)
 	in.progress(PhaseChecking, c.Version, "")
-	if err := in.dryRun(ctx, final, in.ConfigDir); err != nil {
+	// A config folder on a share that stalls must not hold the update for ever.
+	dctx, cancel := context.WithTimeout(ctx, dryRunTimeout)
+	defer cancel()
+	if err := in.dryRun(dctx, final, in.ConfigDir); err != nil {
 		return fail(fmt.Errorf("the new version could not open your data, so it was not installed: %v", err))
 	}
 	return Installed{Version: c.Version, Path: final, SHA256: sum, Migrates: c.Migrates}, nil
@@ -135,7 +143,7 @@ func (in *Installer) download(ctx context.Context, link, tmp string, size int64)
 		return "", err
 	}
 	h := sha256.New()
-	n, err := io.Copy(io.MultiWriter(out, h), io.LimitReader(resp.Body, size+1))
+	n, err := io.Copy(io.MultiWriter(out, h, countWriter(func(n int) { in.downloaded(int64(n), size) })), io.LimitReader(resp.Body, size+1))
 	if err == nil {
 		err = out.Sync()
 	}
@@ -149,6 +157,14 @@ func (in *Installer) download(ctx context.Context, link, tmp string, size int64)
 		return "", errors.New("the download has the wrong size, so it was deleted")
 	}
 	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+// countWriter tells how many bytes went by.
+type countWriter func(n int)
+
+func (w countWriter) Write(b []byte) (int, error) {
+	w(len(b))
+	return len(b), nil
 }
 
 func (in *Installer) fetchSmall(ctx context.Context, link string) ([]byte, error) {

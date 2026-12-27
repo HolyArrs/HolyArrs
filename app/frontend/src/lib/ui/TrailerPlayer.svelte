@@ -471,7 +471,7 @@
 
 <svelte:window onmessage={onMessage} />
 
-<div class="ui-trailer" class:shown class:quick={repeat} bind:this={box}>
+<div class="ui-trailer" class:shown class:quick={repeat} data-heard={(shown && heard) || undefined} bind:this={box}>
 	{#key `${at}:${run}`}
 		{#if src?.kind === 'direct'}
 			<video

@@ -297,7 +297,7 @@ func (h *OrganiseHandlers) getJob(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, j)
+	webserver.WriteJSON(w, http.StatusOK, j.Shown())
 }
 
 func (h *OrganiseHandlers) getNaming(w http.ResponseWriter, r *http.Request) {

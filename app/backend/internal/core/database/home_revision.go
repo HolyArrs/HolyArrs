@@ -26,8 +26,8 @@ func (s *Store) HomeTag() string {
 }
 
 // LibraryTag is a revision that moves only on commits that change files,
-// versions, slots or titles (or that run before anyone asked for it, or that
-// rebuild a table). An empty tag means such a commit may be in progress.
+// versions, slots, titles, items or parts (or that run before anyone asked for
+// it, or that rebuild a table). An empty tag means such a commit may be in progress.
 func (s *Store) LibraryTag() string {
 	if s == nil || s.main == nil {
 		return ""
@@ -63,7 +63,7 @@ func (w *homeWrite) record(change sqlite.SQLitePreUpdateData) {
 	}
 	if change.DatabaseName == "main" {
 		switch change.TableName {
-		case "files", "versions", "slots", "titles":
+		case "files", "versions", "slots", "titles", "items", "parts":
 			w.library, w.other = true, true
 			return
 		case "jobs", "schedules", "sessions", "known_places", "lookup_cache":

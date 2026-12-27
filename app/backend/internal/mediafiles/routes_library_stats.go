@@ -14,8 +14,8 @@ import (
 
 // statsCache keeps the last Library Stats reply for one Store.LibraryTag
 // revision and one set of shown kinds. The tag moves on any change to a file,
-// version, Slot or title, the only tables the count reads, so writes elsewhere
-// (a Downloader check, a queued job) keep the reply.
+// version, Slot, title, item or part, which covers the tables the count reads,
+// so writes elsewhere (a Downloader check, a queued job) keep the reply.
 type statsCache struct {
 	mu    sync.Mutex
 	key   string

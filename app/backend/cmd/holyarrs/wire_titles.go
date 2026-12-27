@@ -94,6 +94,10 @@ func (a *handlers) titleReadKey(r *http.Request) string {
 }
 
 func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Query().Has("newest") {
+		a.listNewestTitles(w, r)
+		return
+	}
 	query := r.URL.Query().Get("q")
 	kind := strings.TrimSpace(r.URL.Query().Get("kind"))
 	if kind != "" && kind != "movie" && kind != "show" && kind != "artist" {

@@ -11,6 +11,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -153,12 +154,13 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 // disagree, or naming an episode a bigger file holds too, is listed with
 // the reason and left alone.
 func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) []library.AdoptEpisodeFile {
-	x := newEpisodeIndex(sh)
+	x, ref := newEpisodeIndex(sh), nameRef(sh)
+	by := folderNumbering(vids, ref, order, x.refs)
 	out := make([]library.AdoptEpisodeFile, 0, len(vids))
 	ms := make([]fileMatch, 0, len(vids))
 	for _, v := range vids { // biggest first
 		var m fileMatch
-		p := releasename.Parse(path.Base(v.Path), releasename.Hints{Size: v.Size, Show: true})
+		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs, by)
 		switch {
 		case !p.IsShow():
 			m.why = "the file name gives no episode numbers"
@@ -215,7 +217,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 	for _, v := range vs {
 		known[library.FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = library.MountWarning(ctx, db, lf, len(ents))
+	p.Warning = library.MountWarning(ctx, db, lf, ents)
 	// Show folders may sit in letter, genre or language folders.
 	all := library.ShowFolders(lf.Path, ents)
 	todo := library.AfterIn(all, after)
@@ -353,33 +355,6 @@ type ShowAdoption struct {
 	Adopted  int
 	Episodes int
 	Unknown  []string
-}
-
-// adoptFileInfo is the media info of one mapped file: the quality step its
-// name gives, and with read its header facts. It reads the disk, so it runs
-// before the write.
-func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool, original string) map[string]any {
-	release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
-	p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
-	info := map[string]any{"step": mediafiles.StepFor(p)}
-	if read {
-		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false, original); ok {
-			info = inspected
-		}
-	}
-	return info
-}
-
-// inspectAdoptFiles reads the header facts of every mapped file with
-// episodes, outside the write.
-func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile, original string) map[string]map[string]any {
-	out := make(map[string]map[string]any, len(files))
-	for _, af := range files {
-		if len(af.Keys) > 0 {
-			out[af.Path] = adoptFileInfo(root, af, true, original)
-		}
-	}
-	return out
 }
 
 // adoptEpisodesTx records the mapped files of a show folder as adopted
@@ -558,7 +533,7 @@ func storedShow(ctx context.Context, db library.Reader, t mediafiles.Title) (met
 	}
 	// The source says whether the stored running numbers are its own or
 	// counted by place, which the matcher does not trust.
-	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: t.Aliases}
+	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: append(slices.Clone(t.Aliases), t.SearchName()), Seasons: storedSeasons(ctx, db, t.ID)}
 	if t.Year != nil {
 		sh.Year = *t.Year
 	}
