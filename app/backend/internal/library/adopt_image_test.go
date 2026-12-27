@@ -25,6 +25,8 @@ func TestLookOnlyDiscImage(t *testing.T) {
 		{"one image", map[string]string{"Film.ISO": "disc"}, true, "Film.ISO"},
 		{"with a trailer and junk", map[string]string{"Film.iso": "disc", "Film-trailer.mkv": "t", "._Film.iso": "x", "Film-sample.iso": "s", "Extras/Bonus.iso": "b", "poster.jpg": "p"}, true, "Film.iso"},
 		{"a video wins", map[string]string{"Film.iso": "disc", "Film.mkv": "video"}, true, "Film.mkv"},
+		{"an extra only", map[string]string{"Bonus.iso": "b"}, true, ""},
+		{"an extra beside it", map[string]string{"Film.iso": "disc", "Deleted.Scenes.iso": "d"}, true, "Film.iso"},
 		{"two images", map[string]string{"Film cd1.iso": "a", "Film cd2.iso": "b"}, true, ""},
 		{"empty image", map[string]string{"Film.iso": ""}, true, ""},
 		{"image in a subfolder", map[string]string{"Disc1/Film.iso": "disc"}, true, ""},
@@ -136,6 +138,13 @@ func TestLookOnlyDiscImageLater(t *testing.T) {
 	writeFile(t, on("Film.mkv"), "video")
 	if got := linked(); got != "Film.mkv" {
 		t.Fatalf("video after the image: %q", got)
+	}
+}
+
+// A movie whose own title ends like an extra is not taken for one.
+func TestImageNamedLikeItsMovie(t *testing.T) {
+	if movieExtraIn("Heat Interview (2001)", "Heat-Interview.iso") {
+		t.Fatal("the movie's own image read as an extra")
 	}
 }
 

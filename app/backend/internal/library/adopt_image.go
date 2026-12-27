@@ -12,7 +12,7 @@ import (
 
 // Disc images. A movie kept as one .iso in its own folder of a look-only
 // Library folder is that movie's copy (#2441). HolyArrs never mounts or
-// opens it. Downloads, imports and writable folders keep to videos.
+// unpacks it. Downloads, imports and writable folders keep to videos.
 
 func discImage(rel string) bool { return strings.EqualFold(path.Ext(rel), ".iso") }
 
