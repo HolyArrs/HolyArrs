@@ -36,11 +36,18 @@ type VersionView struct {
 }
 
 // markVersionFiles fills HasFiles and MissingFiles.
-func markVersionFiles(ctx context.Context, db database.Querier, vs []VersionView) error {
+func markVersionFiles(ctx context.Context, db database.Lister, vs []VersionView) error {
 	for i := range vs {
-		if err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM files WHERE version_id = ?1 AND state = 'present'),
-			EXISTS (SELECT 1 FROM files WHERE version_id = ?1 AND state = 'missing')`, vs[i].ID).Scan(&vs[i].HasFiles, &vs[i].MissingFiles); err != nil {
+		files, err := mediafiles.VersionRescanFiles(ctx, db, vs[i].ID)
+		if err != nil {
 			return err
+		}
+		for _, f := range files {
+			if f.State == "present" {
+				vs[i].HasFiles = true
+			} else {
+				vs[i].MissingFiles = true
+			}
 		}
 	}
 	return nil
