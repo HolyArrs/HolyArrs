@@ -284,7 +284,8 @@ func matchFolder(ctx context.Context, md metadata.Provider, folder string) (stri
 			return mv.Name, mv.Year, []AdoptMatch{{TMDB: mv.IDs["tmdb"], Name: mv.Name, Year: mv.Year, Score: 1, Poster: mv.Poster}}, nil
 		}
 		if err != nil && !errors.Is(err, metadata.ErrNotFound) {
-			return "", 0, nil, err
+			name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
+			return name, year, nil, err
 		}
 	}
 	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
@@ -399,7 +400,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	p.Offset, p.Total = len(all)-len(todo), len(all)
 	total := min(len(todo), p.Limit)
 	defer func() { ReportScan(ctx, len(p.Folders), total) }()
-	ahead := startAhead(ctx, md, scanLookups(todo, p.Limit, known, fold))
+	ahead := startAhead(ctx, md, scanLookups(todo, p.Limit, known, fold), func(n string) string { return taggedLookup(lf.Path, n) })
 	defer ahead.close()
 	evidenceBudget := scanEvidenceRequests
 	for _, name := range todo {
@@ -446,7 +447,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			continue
 		}
 		ahead.wait(ctx, name)
-		name, year, ms, err := matchCandidateWithBudget(ctx, md, name, &evidenceBudget)
+		name, year, ms, err := matchCandidateWithBudget(ctx, md, taggedLookup(lf.Path, name), &evidenceBudget)
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()
@@ -463,6 +464,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			continue
 		}
 		c.ParsedName, c.ParsedYear = name, year
+		libraryFirst(ctx, db, lf.ID, ms)
 		if len(ms) > 0 && ms[0].Score >= MatchUnsure {
 			c.Match = &ms[0]
 			c.Others = append(c.Others, ms[1:]...)

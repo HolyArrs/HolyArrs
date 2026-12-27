@@ -47,7 +47,7 @@ func (a *scanAhead) close() {
 }
 
 // startAhead starts fetching folders' lookups; nil when md cannot batch.
-func startAhead(ctx context.Context, md metadata.Provider, folders []string) *scanAhead {
+func startAhead(ctx context.Context, md metadata.Provider, folders []string, lookup ...func(string) string) *scanAhead {
 	p, ok := md.(prefetcher)
 	if !ok || len(folders) == 0 {
 		return nil
@@ -75,6 +75,9 @@ func startAhead(ctx context.Context, md metadata.Provider, folders []string) *sc
 				end := min(len(folders), (w+1)*scanWindow)
 				reads := make([]metadata.TMDBRead, 0, end-w*scanWindow)
 				for _, f := range folders[w*scanWindow : end] {
+					for _, as := range lookup {
+						f = as(f)
+					}
 					reads = append(reads, folderRead(f))
 				}
 				p.Prefetch(ctx, reads)
