@@ -25,26 +25,34 @@ func NameImports(release string, size int64, ti mediafiles.Title, others []media
 	return Plan([]Candidate{{Path: strings.ReplaceAll(release, "/", " ") + ".mkv", Size: size}}, t)[0].Method == "hardlink"
 }
 
-// withIDName gives the movie's other names, with the grabbed release's name
-// added when the Source's id vouches for it: a person chose the release, or it
-// is a local name with the movie's own year ("Dune Deuxieme Partie 2024 FRENCH").
-// A name in no other language may be another work ("RiffTrax ..."), and one that
-// another movie in the library goes by is never added.
-func withIDName(t Target) []string {
-	if !t.byID || t.ReleaseName == "" {
-		return t.Aliases
+// vouched reports a grabbed file that is this movie's although its name does
+// not say so: a person chose the release, or the Source's id put it here and
+// its name is a local one with the movie's own year ("Dune Deuxieme Partie 2024
+// FRENCH"). A name in no other language may be another work ("RiffTrax ...").
+// The file must not name another year than the release or another movie of the
+// library, and on the id alone it must be named like the release, or be a
+// single word that names nothing.
+func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool {
+	if !t.byHand && !t.byID {
+		return false
 	}
-	p := releasename.Parse(t.ReleaseName, releasename.Hints{})
-	local := t.Year != 0 && p.Year.Value == t.Year && !longerName(p.Title.Value, append([]string{t.TitleName}, t.Aliases...)) &&
-		(p.MoreAudio() || slices.ContainsFunc(p.Languages, func(l string) bool { return l != "en" }))
-	if p.Title.Value == "" || !local && !t.byHand || mediafiles.MatchTitle(p, t.Others).Title != nil {
-		return t.Aliases
+	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
+	own, rel := releasename.CleanName(p.Title.Value), releasename.CleanName(rp.Title.Value)
+	if rel == "" || p.Year.Value != 0 && p.Year.Value != rp.Year.Value {
+		return false
 	}
-	return append(slices.Clone(t.Aliases), p.Title.Value)
+	if !t.byHand {
+		local := t.Year != 0 && rp.Year.Value == t.Year && !longerName(rp.Title.Value, names) &&
+			(rp.MoreAudio() || slices.ContainsFunc(rp.Languages, func(l string) bool { return l != "en" }))
+		if !local || own != rel && (p.Year.Value != 0 || strings.Contains(own, " ")) {
+			return false
+		}
+	}
+	return !namesOther(c.Path, p, t.Others) && mediafiles.MatchTitle(rp, t.Others).Title == nil
 }
 
-// readGrab fills in what the grabbed release says: its name, whether the
-// Source's id matched it, and whether a person chose it.
+// readGrab fills in the grabbed release: its name, whether the Source's id
+// matched it, and whether a person chose it.
 func (t *Target) readGrab(ctx context.Context, s *database.Store, id *int64) {
 	if id == nil {
 		return
@@ -54,9 +62,7 @@ func (t *Target) readGrab(ctx context.Context, s *database.Store, id *int64) {
 		return
 	}
 	t.ReleaseName, t.byID = rel.Name, mediafiles.MatchedByID(rel)
-	if t.byID {
-		t.byHand, _ = s.HasEventFor(ctx, "release_chosen_by_hand", *id)
-	}
+	t.byHand, _ = s.HasEventFor(ctx, "release_chosen_by_hand", *id)
 }
 
 // OtherMovies are the library's movies besides id, as the import reads them.

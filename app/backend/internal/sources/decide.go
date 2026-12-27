@@ -234,7 +234,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, TurnedDown: turned,
 			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, OtherCopy: others[c.it.ID], Checks: checks}
 		if byID {
-			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
+			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: mediafiles.SourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
 		}
 		if m.Title != nil {
 			set.SlotIDs = []int64{c.sl.ID}

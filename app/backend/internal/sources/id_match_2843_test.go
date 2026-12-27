@@ -61,7 +61,7 @@ func TestSearchSlot_IDOnlyNameNotGrabbed(t *testing.T) {
 	sr := &Searcher{Store: f.s}
 	runKind(t, f, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
 	rel := relByName(t, f, riff)
-	if rel.State != "refused" || !slices.Contains(rel.MatchedSlotIDs, f.slotID) || !matchedByID(rel) {
+	if rel.State != "refused" || !slices.Contains(rel.MatchedSlotIDs, f.slotID) || !mediafiles.MatchedByID(rel) {
 		t.Fatalf("state %s slots %v verdict %v", rel.State, rel.MatchedSlotIDs, rel.Verdict)
 	}
 	var taken int

@@ -97,6 +97,9 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 	if rm, ok := grabbedSameName(p, t, ref, names); ok {
 		return rm
 	}
+	if t.vouched(c, p, names) {
+		return mediafiles.Match{Title: &ref, Conf: releasename.Likely, Detail: "the movie the download was grabbed for (" + ref.Name + ")"}
+	}
 	// "Local title (The Thing) (1982)": the Title's own name in brackets, with
 	// its year, names the movie as surely as the grab does.
 	own := strings.TrimSpace(p.Title.Value)

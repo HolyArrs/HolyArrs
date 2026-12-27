@@ -705,7 +705,7 @@ func (s *Searcher) storedFound(ctx context.Context, id int64, took bool) (found,
 		it.InfoHash = *rel.InfoHash
 	}
 	it.readStored(rel.Parsed, src)
-	return found{src: src, item: it, relID: rel.ID, byID: matchedByID(rel)}, true
+	return found{src: src, item: it, relID: rel.ID, byID: mediafiles.MatchedByID(rel)}, true
 }
 
 // movieOut returns a movie's first known release day: cinema, digital or disc.
