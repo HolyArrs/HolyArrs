@@ -21,12 +21,8 @@ type VersionHold struct {
 	Notes []VersionNote
 }
 
-// VersionNote is a file a scan noted on a Version, why it fills nothing, and
-// whether a person said to leave it be.
-type VersionNote struct {
-	Path, Reason string
-	Dismissed    bool
-}
+// VersionNote is a file a scan noted on a Version, and why it fills nothing.
+type VersionNote struct{ Path, Reason string }
 
 // VersionHolds lists what a title's Versions hold, the oldest first.
 // holdingPrefix is where the holding folder's paths start.
@@ -48,13 +44,13 @@ func VersionHolds(ctx context.Context, q database.Lister, titleID int64, holding
 	err := eachRow(ctx, q, func(scan func(...any) error) error {
 		var id int64
 		var n VersionNote
-		if err := scan(&id, &n.Path, &n.Reason, &n.Dismissed); err != nil {
+		if err := scan(&id, &n.Path, &n.Reason); err != nil {
 			return err
 		}
 		h := &out[at[id]]
 		h.Notes = append(h.Notes, n)
 		return nil
-	}, `SELECT f.version_id, f.relative_path, coalesce(f.leftover_reason, ''), f.leftover_dismissed FROM files f
+	}, `SELECT f.version_id, f.relative_path, coalesce(f.leftover_reason, '') FROM files f
 		WHERE f.version_id IN (SELECT id FROM versions WHERE title_id = ?) AND f.state = 'present' AND `+scanNote, titleID)
 	return out, err
 }

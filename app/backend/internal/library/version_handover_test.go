@@ -114,6 +114,15 @@ func TestRemoveMainWhoseFileWasDeleted(t *testing.T) {
 	if err := RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System); !errors.Is(err, ErrVersionHasFiles) || next() != 0 {
 		t.Fatalf("an unmatched video keeps main: %v", err)
 	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET leftover_dismissed = 1 WHERE version_id = ? AND origin = 'found'", main.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if next() != 0 {
+		t.Fatal("a video a person set aside keeps main: a scan would take it for the other Version's file")
+	}
 	note("extra")
 	if next() != other.ID {
 		t.Fatalf("handover %d, want %d", next(), other.ID)
@@ -209,7 +218,7 @@ func TestRemoveVersionKeepsTheSharedMark(t *testing.T) {
 	}
 }
 
-func TestSettledNote(t *testing.T) {
+func TestExtraNote(t *testing.T) {
 	for _, c := range []struct {
 		n    mediafiles.VersionNote
 		want bool
@@ -218,14 +227,70 @@ func TestSettledNote(t *testing.T) {
 		{mediafiles.VersionNote{Path: "Heat (1995)/Heat-trailer.mkv"}, true},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv"}, false},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv", Reason: "movie_more_than_one"}, false},
-		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv", Reason: "movie_more_than_one", Dismissed: true}, true},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Featurettes/Making of.mkv", Reason: "no_episode_numbers"}, true},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Season 01/Pilot.mkv", Reason: "no_episode_numbers"}, false},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Specials/Christmas.mkv", Reason: "no_episode_numbers"}, false},
 		{mediafiles.VersionNote{Path: "Heat (1995)/Featurettes/S01E09.mkv", Reason: "episode_not_listed"}, false},
 	} {
-		if got := settledNote("Heat (1995)", c.n); got != c.want {
+		if got := extraNote("Heat (1995)", c.n); got != c.want {
 			t.Errorf("%+v: %v", c.n, got)
 		}
+	}
+}
+
+// Main and an empty second Version share a movie folder, scanned before and
+// after Main goes. A trailer there is never taken for the Version left; a cut
+// a person set aside keeps Main, so it can't become the other one's file.
+func TestRemoveMainThenRescan(t *testing.T) {
+	for _, cut := range []bool{false, true} {
+		t.Run(map[bool]string{false: "a trailer", true: "a cut set aside"}[cut], func(t *testing.T) {
+			svc, s, lf, id := renameWorld(t)
+			ctx := context.Background()
+			main := versionsOf(t, s, id)[0]
+			putFile(t, s, lf, id, path.Join(main.FolderName, "Dune 1080p.mkv"), "Dune.1080p-X", "imported")
+			other, err := AddVersion(ctx, s, id, VersionInput{Label: "4K", LibraryFolderID: lf.ID, SharedWith: main.ID}, nil, now, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			beside := path.Join(main.FolderName, "Dune 1080p-trailer.mkv")
+			if cut {
+				beside = path.Join(main.FolderName, "Dune fan edit.mkv")
+			}
+			writeFile(t, lf.Path+"/"+beside, "video")
+			if _, err := svc.RescanTitle(ctx, id, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if err := s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE files SET leftover_dismissed = ? WHERE version_id = ? AND origin = 'found'", cut, main.ID)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.StopVersion(ctx, id, main.ID, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			err = RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System)
+			if cut {
+				if !errors.Is(err, ErrVersionHasFiles) || len(versionsOf(t, s, id)) != 2 {
+					t.Fatalf("a cut set aside: %v", err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.RescanTitle(ctx, id, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			fs, err := database.Select[mediafiles.File](ctx, s.Read(), "files", "version_id = ? AND state = 'present'", other.ID)
+			if err != nil || len(fs) != 1 || fs[0].RelativePath != beside || fs[0].Origin != "found" || !onDisk(lf, beside) {
+				t.Fatalf("the scan sees the trailer again, and only notes it: %+v %v", fs, err)
+			}
+			for _, sl := range slotsOf(t, s, id) {
+				if sl.FileID != nil {
+					t.Fatalf("taken for the 4K copy: %+v", sl)
+				}
+			}
+		})
 	}
 }

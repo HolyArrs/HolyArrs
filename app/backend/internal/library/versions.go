@@ -535,7 +535,7 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
 // are really gone from a readable Library folder no longer hold the Version,
-// nor do noted videos nothing waits for (see settledNote); those stay on disk.
+// nor do extras a scan noted; those stay on disk.
 // A main Version goes too when MainHandover names the one that takes over.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)

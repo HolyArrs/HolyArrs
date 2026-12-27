@@ -44,17 +44,21 @@ func handover(holds []mediafiles.VersionHold) int64 {
 }
 
 // holdsFiles says a Version has a file on disk that its removal would lose
-// sight of: one that fills it, or a noted video nobody dealt with yet.
-func holdsFiles(h mediafiles.VersionHold) bool {
-	return h.Filled || slices.ContainsFunc(h.Notes, func(n mediafiles.VersionNote) bool { return !settledNote(h.Folder, n) })
+// sight of: one that fills it, or a noted video that is not an extra.
+func holdsFiles(h mediafiles.VersionHold) bool { return h.Filled || unmatched(h) }
+
+// unmatched says a scan noted a video on the Version that is not an extra. One
+// a person dismissed counts too: a scan would take it for a new one once its
+// note is gone.
+func unmatched(h mediafiles.VersionHold) bool {
+	return slices.ContainsFunc(h.Notes, func(n mediafiles.VersionNote) bool { return !extraNote(h.Folder, n) })
 }
 
-// settledNote is true for a noted video nothing waits for: a person dismissed
-// it, or it is an extra, such as a trailer. A show scan gives an extra the
+// extraNote is true for a noted extra, such as a trailer. A show scan gives an extra the
 // reason of any video without episode numbers, and a show's Specials folder
 // holds episodes.
-func settledNote(folder string, n mediafiles.VersionNote) bool {
-	if n.Dismissed || n.Reason == "extra" {
+func extraNote(folder string, n mediafiles.VersionNote) bool {
+	if n.Reason == "extra" {
 		return true
 	}
 	if n.Reason != "" && n.Reason != "no_episode_numbers" {
@@ -79,7 +83,7 @@ func unshareLast(ctx context.Context, tx *sql.Tx, gone mediafiles.Version) error
 	left = slices.DeleteFunc(left, func(h mediafiles.VersionHold) bool {
 		return h.LibraryFolderID != gone.LibraryFolderID || !strings.EqualFold(h.Folder, gone.FolderName)
 	})
-	if len(left) != 1 || slices.ContainsFunc(left[0].Notes, func(n mediafiles.VersionNote) bool { return !settledNote(left[0].Folder, n) }) {
+	if len(left) != 1 || unmatched(left[0]) {
 		return nil
 	}
 	if n, err := mediafiles.OthersFilesIn(ctx, tx, gone); err != nil || n > 0 {
