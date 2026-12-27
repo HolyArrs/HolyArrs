@@ -33,7 +33,7 @@ export function matchLanguages(query: string, page: string, installed: ReadonlyS
 	const all = [...top, ...more];
 	const q = fold(query.trim());
 	if (!q) return all;
-	return all.filter((l) => [l.name, l.code, nameIn(page, l.code), nameIn('en', l.code)].some((s) => fold(s).includes(q)));
+	return all.filter((l) => [l.name, l.code, nameIn(page, l.code), nameIn('en', l.code), l.code === 'ckb' ? 'Sorani' : ''].some((s) => fold(s).includes(q)));
 }
 
 // The browser's own language name, shown beside Automatic.

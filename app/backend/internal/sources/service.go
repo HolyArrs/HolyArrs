@@ -32,7 +32,7 @@ var (
 	ErrName     = errors.New("give the Source a name of 1 to 80 characters")
 	ErrNameUsed = errors.New("another Source has that name")
 	ErrFormat   = errors.New("format must be torznab, newznab, rss or site")
-	ErrSite     = errors.New("site must be one of the built-in sites: knaben, torrentscsv, subsplease, nyaa, yts, unit3d, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup")
+	ErrSite     = errors.New(blockText[BlockSiteGone])
 	ErrProtocol = errors.New("protocol must be torrent, usenet or a download type the Source's plugin brings")
 	ErrURL      = errors.New("the address must start with http:// or https:// and name a host")
 	// ErrQuery matches ErrURL under errors.Is, so callers that check ErrURL treat it the same.
@@ -506,7 +506,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		var ok bool
 		if site, ok = SiteByID(id); !ok {
-			return "", "", ErrSite
+			// A Source whose site left the list can still be renamed or changed.
+			if isNew || id == "" || id != src.Extra[extraSiteKind] {
+				return "", "", ErrSite
+			}
+			site.ID = id
 		}
 		if in.Protocol != "" && in.Protocol != "torrent" {
 			return "", "", ErrProtocol

@@ -33,7 +33,7 @@ func (a *handlers) ModuleRoutes(rt *webserver.Router) {
 func (a *handlers) sourceHandlers() *sources.Handlers {
 	a.sourceOnce.Do(func() {
 		h := &sources.Handlers{Store: a.s.Store, Vault: a.s.Secrets, Search: a.searcher, Bridges: a.s.Bridges, Queue: a.s.Queue,
-			Catalog: libraryCatalog{a}, OldApps: oldApps{a}, Metadata: a.s.Metadata, PartOn: a.partIsOn}
+			Catalog: libraryCatalog{a}, OldApps: oldApps{a}, Metadata: a.s.Metadata, PartOn: a.partIsOn, Cards: a.s.SiteCards}
 		if a.s.Live != nil {
 			h.Live = a.s.Live
 		}
@@ -163,7 +163,7 @@ func (a *handlers) oldAppPicture(w http.ResponseWriter, r *http.Request, src str
 // never kept a year as the web app's own picture addresses are.
 func serveCover(w http.ResponseWriter, r *http.Request, name, p string) {
 	if library.StableFile(p) {
-		library.ServeArtwork(w, r, name, p) // already a day, named by the file's time
+		library.ServeArtwork(w, r, name, p) // already a day, named by its mark
 		return
 	}
 	library.ServeArtworkCached(w, r, name, p, "private, max-age=86400")

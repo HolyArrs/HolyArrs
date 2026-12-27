@@ -1,10 +1,16 @@
 package importer
 
 import (
+	"context"
+	"database/sql"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
+	"path"
+	"path/filepath"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -57,4 +63,53 @@ func carryHeld(results []mediafiles.PlaceResult, recorded string) []mediafiles.P
 	}
 	results[0].HeldAside = recorded
 	return results
+}
+
+// setAsideBefore are the old copies the earlier try of a show or album import set
+// aside.
+func setAsideBefore(prior []mediafiles.Import) []string {
+	held := []string{}
+	for _, imp := range prior {
+		for _, r := range imp.Result {
+			if r.HeldAside != "" {
+				held = append(held, r.HeldAside)
+			}
+			held = append(held, r.HeldAsideMore...)
+		}
+	}
+	return held
+}
+
+// copyAside says a copy of the title may wait in the holding folder while the
+// Library still names its old place: an import, one by hand too, was cut off
+// after it set that copy aside. Every Version counts, and a file its Slot let go
+// of since. It asks the disk, not the imports: an import by hand leaves no row
+// when it is cut off, and finding the other rows reads all imports ever made.
+func copyAside(ctx context.Context, db *sql.DB, titleID int64) bool {
+	vers, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", titleID)
+	for _, v := range vers {
+		root, rerr := mediafiles.LibraryPathOfVersion(ctx, db, v.ID)
+		files, ferr := mediafiles.VersionRescanFiles(ctx, db, v.ID)
+		if rerr != nil || ferr != nil {
+			return true
+		}
+		for _, f := range files {
+			if _, err := os.Lstat(filepath.Join(root, filepath.FromSlash(f.RelativePath))); err == nil || f.Role != "main" {
+				continue
+			}
+			aside := onlyOwnEntries(root) // the drive may be away: nobody can tell
+			_ = filepath.WalkDir(filepath.Join(root, HoldingDir), func(p string, e fs.DirEntry, err error) error {
+				unread := err != nil && !errors.Is(err, fs.ErrNotExist) // nobody can tell either
+				if unread || err == nil && !e.IsDir() && heldFrom([]string{p}, path.Base(f.RelativePath)) != "" {
+					aside = true
+					return fs.SkipAll
+				}
+				return nil
+			})
+			if aside {
+				return true
+			}
+		}
+	}
+	return err != nil
 }

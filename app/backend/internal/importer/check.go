@@ -26,6 +26,9 @@ const (
 
 var errChangedDuringCheck = errors.New("the download changed while a plugin checked it; importing it again")
 
+// errChangedDuringUnpack is the same for the time an archive is unpacked.
+var errChangedDuringUnpack = errors.New("the movie or its Library folder changed while the archive was unpacked; importing it again")
+
 // ReviewHeldPrefix starts the reason of a Slot a check held in Review. Import
 // again on its card is the person deciding: that import skips the check.
 const ReviewHeldPrefix = "held for review by a plugin"

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: filene dine er trygge, og fem nye språk.** Ei flytting eller ei oppgradering til ein betre kopi som blir avbroten, kostar deg ikkje lenger ei fil, reglar med «Aldri sett» tel frå dagen ei fil kom inn, og appen snakkar no også belarusisk, irsk, luxembourgsk, maltesisk og nynorsk. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 språk, tryggare ryddereglar og betre fart i store bibliotek.** Ryddereglane ventar så lenge ein disk eller ein medietenar ikkje er tilgjengeleg. Store bibliotek er raskare å opne og scrolle i, og nye indekserarsider dukkar no opp av seg sjølve. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
 
 > Alle plakatane, trailerane og vurderingane du ser i HolyArrs, kjem frå ein tenar eg driv og betaler for sjølv, så det blir verande gratis for alle. Har HolyArrs gjort filmkvelden litt betre, bli gjerne sponsor og hjelp til med å halde hjula i gang for oss alle 💛
 >

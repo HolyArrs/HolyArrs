@@ -1,4 +1,4 @@
-import { albumCounts, albumGroups, askAlbums, askSeasons, askedWords, songsHead, picksChanged, picksHead, seasonPick, baseName, keptByDefault, keptSeasons, completeSeasons, keptWords, seasonsToAsk, kindOf, type ArtistAlbum } from './ask-parts.ts';
+import { albumCounts, albumGroups, askAlbums, askEach, askSeasons, askedWords, songsHead, picksChanged, picksHead, seasonPick, baseName, keptByDefault, keptSeasons, completeSeasons, keptWords, seasonsToAsk, kindOf, type ArtistAlbum } from './ask-parts.ts';
 import { describe, expect, it } from 'vitest';
 
 const al = (mbid: string, name: string, date: string, extra: Partial<ArtistAlbum> = {}): ArtistAlbum => ({ mbid, name, type: 'album', secondary_types: [], release_date: date, shelf: 'albums', image: `/art/${mbid}`, ...extra });
@@ -98,6 +98,8 @@ describe('seasons a Library show keeps', () => {
 		expect(keptSeasons(owned(true, [[0, false], [1, false], [2, true], [3, false]]))).toEqual([2]);
 		expect(keptSeasons(owned(false, [[1, true], [2, true]]))).toEqual([]);
 		expect(keptSeasons({ keep_up_to_date: true })).toEqual([]);
+		// Season 2 has an episode without a file that is switched off.
+		expect(keptSeasons({ keep_up_to_date: true, show: { seasons: [{ number: 1, keep_up_to_date: true }, { number: 2, keep_up_to_date: true, off: 1 }] } })).toEqual([1]);
 	});
 	it('finds the regular seasons left to ask for', () => {
 		const all = [{ number: 0 }, { number: 1 }, { number: 2 }, { number: 3 }];
@@ -108,14 +110,47 @@ describe('seasons a Library show keeps', () => {
 });
 
 describe('complete seasons', () => {
-	const se = (number: number, aired: number, in_library: number) => ({ number, aired, in_library });
-	it('lists the seasons with every aired episode in the Library', () => {
+	const se = (number: number, episodes: number, in_library: number, aired = episodes) => ({ number, episodes, aired, in_library });
+	it('lists the seasons with every listed episode in the Library, not one still airing', () => {
 		expect(completeSeasons({ show: { seasons: [se(0, 2, 2), se(1, 8, 8), se(2, 8, 5), se(3, 0, 0), se(4, 10, 10)] } })).toEqual([1, 4]);
+		expect(completeSeasons({ show: { seasons: [se(1, 8, 4, 4)] } })).toEqual([]);
 		expect(completeSeasons({})).toEqual([]);
+	});
+	it('keeps the latest season open for 30 days after its last episode, unless the show ended', () => {
+		const now = Date.parse('2026-12-26T00:00:00Z');
+		const show = (status: string, last_air_date: string) => ({ show: { status, last_air_date, seasons: [se(1, 8, 8), se(2, 3, 3), se(3, 0, 0)] } });
+		expect(completeSeasons(show('running', '2026-12-20T00:00:00Z'), now)).toEqual([1]);
+		expect(completeSeasons(show('running', '2026-10-20T00:00:00Z'), now)).toEqual([1, 2]);
+		expect(completeSeasons(show('ended', '2026-12-20T00:00:00Z'), now)).toEqual([1, 2]);
+	});
+	it('counts only aired episodes in a Look only folder', () => {
+		expect(completeSeasons({ versions: [{ main: true, look_only: true }], show: { seasons: [se(1, 8, 4, 4), se(2, 8, 3, 4)] } })).toEqual([1]);
 	});
 	it('leaves nothing to ask when every season is kept or complete', () => {
 		const all = [{ number: 1 }, { number: 2 }, { number: 3 }];
 		expect(seasonsToAsk(all, [2, ...completeSeasons({ show: { seasons: [se(1, 4, 4), se(3, 6, 6)] } })])).toEqual([]);
 		expect(seasonsToAsk(all, [2, ...completeSeasons({ show: { seasons: [se(1, 4, 4), se(3, 6, 5)] } })])).toEqual([3]);
+	});
+});
+
+describe('asking for more than one quality', () => {
+	it('goes on after one already in the Library and says so at the end', async () => {
+		const held = { status: 409 };
+		const tried: string[] = [];
+		const run = askEach(['hd', '4k'], async (q) => {
+			tried.push(q);
+			if (q === 'hd') throw held;
+		});
+		await expect(run).rejects.toBe(held);
+		expect(tried).toEqual(['hd', '4k']);
+	});
+	it('stops at any other error', async () => {
+		const tried: string[] = [];
+		const run = askEach(['hd', '4k'], async (q) => {
+			tried.push(q);
+			throw { status: 500 };
+		});
+		await expect(run).rejects.toEqual({ status: 500 });
+		expect(tried).toEqual(['hd']);
 	});
 });

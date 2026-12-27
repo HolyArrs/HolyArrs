@@ -361,7 +361,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	if err != nil {
 		return p, err
 	}
-	p.Warning = MountWarning(ctx, db, lf, len(ents))
+	p.Warning = MountWarning(ctx, db, lf, ents)
 	p.Flat = lf.Flat
 	// Movie folders may sit in letter, genre or collection folders.
 	all, loose := movieCandidatesLoose(lf.Path, ents, shared)
@@ -577,7 +577,7 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	for i, err := range errs {
 		if err != nil {
 			s.adoptFailed(ctx, lf, &out[i], err)
-			out[i].Waitable = out[i].TitleID == 0 && adoptWaitable(err)
+			out[i].Waitable = out[i].TitleID == 0 && AdoptWaitable(err)
 		}
 	}
 	return out, nil

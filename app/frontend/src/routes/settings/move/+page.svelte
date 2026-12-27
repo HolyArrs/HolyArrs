@@ -632,6 +632,7 @@
 {:else if loadError}
 	<LoadError hasData={false} message={loadError} onretry={load} />
 {:else}
+	{#if step === 'choose'}<span hidden data-unsaved></span>{/if}
 	{#if !embedded}<MoveSteps {step} busy={railBusy} fill={railFill} locked={moveRunning && step === 'move'} onpick={back} />{/if}
 	{#if passwordFlow.mustSetPw && !passwordFlow.pwSheet}
 		<SettingsCard id="move-password" title={passwordFlow.pwStale ? t('ui.confirm.confirmItSYou') : t('settings.move.setPasswordFirst')} icon="shield">

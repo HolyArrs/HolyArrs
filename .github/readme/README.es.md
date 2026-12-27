@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: tus archivos están a salvo, y cinco idiomas nuevos.** Si un traslado o el cambio por una copia mejor se corta a medias, ya no pierdes ningún archivo. Las reglas «Nunca visto» cuentan desde el día en que llegó el archivo, y la app ahora también habla bielorruso, irlandés, luxemburgués, maltés y noruego nynorsk. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 idiomas, reglas de limpieza más seguras y bibliotecas grandes más rápidas.** Mientras un disco o un servidor multimedia no esté disponible, las reglas de limpieza no eliminan nada. Las bibliotecas grandes se abren antes y se recorren con más fluidez, y los indexadores nuevos ahora aparecen solos en la app. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >

@@ -85,12 +85,27 @@ describe('appLocale', () => {
 		expect(appLocale()).toBe('ga');
 	});
 
+	it('shows country names and digits people can read in Cebuano, Sundanese and Assamese', () => {
+		lang.value = 'su';
+		expect(appLocale()).toBe('id');
+		lang.value = 'ceb';
+		expect(new Intl.DisplayNames(appLocale()!, { type: 'language' }).of('nb')).not.toBe('nb');
+		lang.value = 'as';
+		expect(new Date(Date.UTC(2026, 11, 25)).toLocaleDateString(appLocale(), { day: 'numeric', month: 'long', timeZone: 'UTC' })).toMatch(/25/);
+		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
+		expect(appLocale()).toBe('en-IN');
+		lang.value = 'jv';
+		expect(appLocale()).toBe('id');
+	});
+
 	it('shows English dates when the browser knows neither the language nor the device language', () => {
 		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
 		lang.value = 'ga';
 		expect(appLocale()).toBe('en-GB');
 		lang.value = 'lb';
 		expect(appLocale()).toBe('de');
+		lang.value = 'tg';
+		expect(appLocale()).toBe('ru');
 	});
 });
 
@@ -134,6 +149,34 @@ describe('browserLocale', () => {
 		expect(browserLocale(['ga-IE'])).toBe('ga');
 		expect(browserLocale(['lb-LU'])).toBe('lb');
 		expect(browserLocale(['mt-MT'])).toBe('mt');
+		expect(browserLocale(['eo'])).toBe('eo');
+		expect(browserLocale(['ku-TR'])).toBe('ku');
+		expect(browserLocale(['ku-Latn-TR'])).toBe('ku');
+		expect(browserLocale(['kmr'])).toBe('ku');
+		expect(browserLocale(['ku-Arab-IQ', 'ar'])).toBe('ckb');
+		expect(browserLocale(['ku-IQ', 'ar'])).toBe('ckb');
+		expect(browserLocale(['ckb-IQ'])).toBe('ckb');
+		expect(browserLocale(['ky-KG'])).toBe('ky');
+		expect(browserLocale(['lo-LA'])).toBe('lo');
+		expect(browserLocale(['tg-Cyrl-TJ', 'ru'])).toBe('tg');
+		expect(browserLocale(['as-IN'])).toBe('as');
+		expect(browserLocale(['ceb-PH', 'fil'])).toBe('ceb');
+		expect(browserLocale(['jv-ID'])).toBe('jv');
+		expect(browserLocale(['jw', 'id'])).toBe('jv');
+		expect(browserLocale(['or-IN'])).toBe('or');
+		expect(browserLocale(['su-Latn-ID', 'id'])).toBe('su');
+		expect(browserLocale(['ku-IR', 'fa'])).toBe('ckb');
+		expect(browserLocale(['ku-Arab'])).toBe('ckb');
+		expect(browserLocale(['ckb-Arab-IQ'])).toBe('ckb');
+		expect(browserLocale(['ht-HT', 'fr'])).toBe('ht');
+		expect(browserLocale(['mg-MG'])).toBe('mg');
+		expect(browserLocale(['gd-GB', 'en-GB'])).toBe('gd');
+		expect(browserLocale(['sd-Arab-PK', 'ur'])).toBe('sd');
+		expect(browserLocale(['ha-NG'])).toBe('ha');
+		expect(browserLocale(['ig-NG'])).toBe('ig');
+		expect(browserLocale(['so-SO'])).toBe('so');
+		expect(browserLocale(['xh-ZA'])).toBe('xh');
+		expect(browserLocale(['yo-NG'])).toBe('yo');
 		expect(browserLocale(['xx'])).toBe('en');
 		expect(browserLocale(['xx', 'de-AT'])).toBe('de');
 	});

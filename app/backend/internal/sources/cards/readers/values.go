@@ -84,7 +84,7 @@ func Count(s string) *int {
 var dateLayouts = []string{
 	time.RFC3339Nano, time.RFC1123Z, time.RFC1123, "Mon, 2 Jan 2006 15:04:05 -0700",
 	"2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006-01-02 15:04", "2006-01-02",
-	"2006/01/02 15:04:05", "2006/01/02 15:04", "2006/01/02", "Jan 2, 2006", "2 Jan 2006",
+	"2006-01-02 03:04 PM", "2006/01/02 15:04:05", "2006/01/02 15:04", "2006/01/02", "Jan 2, 2006", "2 Jan 2006",
 }
 
 // Date reads unix seconds or a common written date, always as UTC. order

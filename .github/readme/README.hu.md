@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: biztonságban a fájljai, és öt új nyelv.** Ha egy áthelyezés vagy egy jobb példányra való csere félbeszakad, többé nem vész el fájl. A „Soha nem nézve” szabályok a fájl érkezésének napjától számolnak, és az alkalmazás mostantól belaruszul, írül, luxemburgiul, máltaiul és norvégül (nynorsk) is tud. [Újdonságok](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 nyelv, biztonságosabb takarítási szabályok és gyorsabb működés nagy Médiatárakkal.** A takarítási szabályok semmit sem törölnek, amíg egy meghajtó vagy egy médiaszerver nem érhető el. A nagy Médiatárak gyorsabban nyílnak meg és gyorsabban görgethetők, az új indexelők pedig mostantól maguktól megjelennek. [Újdonságok](https://holyarrs.com/whats-new/)
 
 > A HolyArrsodban minden poszter, trailer és értékelés egy általam üzemeltetett és fizetett szerverről jön, hogy mindenkinek ingyenes maradhasson. Ha a HolyArrs egy kicsit jobbá tette a filmes estédet, egy szponzoráció mindannyiunk számára életben tartja a projektet 💛
 >

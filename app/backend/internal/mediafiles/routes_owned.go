@@ -84,7 +84,7 @@ func (a *OwnedHandlers) titlesOwned(w http.ResponseWriter, r *http.Request) {
 	// asks mark a title requested (the body, so the ETag, is per person).
 	who, signed := webserver.From(r.Context())
 	all := !signed || who.Has(webserver.PermApprove)
-	w.Header().Set("Vary", "Cookie, Authorization, X-Api-Key, X-Holyarrs-For-User")
+	webserver.AddVary(w.Header(), "Cookie", "Authorization", "X-Api-Key", "X-Holyarrs-For-User")
 	rev := a.Store.HomeTag()
 	key := ownedKey(rev, all, who.UserID, max, kinds)
 	if key != "" && webserver.Unchanged(w, r, key) {
