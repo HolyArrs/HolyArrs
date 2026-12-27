@@ -99,7 +99,8 @@ func copyAside(ctx context.Context, db *sql.DB, titleID int64) bool {
 			}
 			aside := onlyOwnEntries(root) // the drive may be away: nobody can tell
 			_ = filepath.WalkDir(filepath.Join(root, HoldingDir), func(p string, e fs.DirEntry, err error) error {
-				if err == nil && !e.IsDir() && heldFrom([]string{p}, path.Base(f.RelativePath)) != "" {
+				unread := err != nil && !errors.Is(err, fs.ErrNotExist) // nobody can tell either
+				if unread || err == nil && !e.IsDir() && heldFrom([]string{p}, path.Base(f.RelativePath)) != "" {
 					aside = true
 					return fs.SkipAll
 				}
