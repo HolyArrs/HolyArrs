@@ -85,6 +85,8 @@ describe('pickedOf and matchOptions', () => {
 	it('says which of two titles that fit is in the Library already (#2968)', () => {
 		const tie = f('Tony (2010)', { status: 'unsure', match: { tmdb_id: '2', name: 'Tony', year: 2010, score: 1, title_id: 5 }, others: [{ tmdb_id: '1', name: 'Tony', year: 2010, score: 1 }] });
 		expect(matchOptions(tie, '2').map((o) => o.label)).toEqual(['Tony (2010) · 100% · Already in the Library', 'Tony (2010) · 100%']);
+		// A single file can't be a copy of it.
+		expect(matchOptions({ ...tie, loose: true }, undefined).map((o) => !!o.off)).toEqual([true, false]);
 	});
 	it('knows a looked-up title that is in the Library already (#2968)', () => {
 		const named = { '422': { name: '8½', year: 1963, owned: true }, '7': { name: 'Amelia' } };

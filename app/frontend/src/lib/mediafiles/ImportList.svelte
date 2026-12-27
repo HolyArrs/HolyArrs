@@ -121,7 +121,7 @@
 		{#if near[f.folder]}
 			<select class="pk" class:un={needsLook(f) && !ticked[f.folder]} value={sel[f.folder] ?? ''} title={now} aria-label={t('library.import.matchFor', { folder: f.folder })} onchange={(e) => choose(f, e.currentTarget)} data-testid="import-pick">
 				{#if !sel[f.folder]}<option value="" disabled>{t('library.import.nonePicked', { word: w })}</option>{/if}
-				{#each opts as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
+				{#each opts as o (o.value)}<option value={o.value} disabled={o.off}>{o.label}</option>{/each}
 				<option value={LOOK}>{t('library.import.notThis')}</option>
 			</select>
 		{:else}

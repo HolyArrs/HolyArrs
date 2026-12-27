@@ -115,7 +115,7 @@ func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file strin
 // Library title, 0 for none.
 func LibraryFirst(ms []AdoptMatch, owner func(AdoptMatch) (int64, error)) {
 	at := -1
-	for i := 0; i < len(ms) && ms[i].Score == ms[0].Score && ms[i].Score >= MatchSure; i++ {
+	for i := 0; i < len(ms) && ms[i].Score == ms[0].Score && ms[i].Score >= MatchUnsure; i++ {
 		id, err := owner(ms[i])
 		ms[i].TitleID = id
 		if err != nil || id != 0 && at >= 0 {

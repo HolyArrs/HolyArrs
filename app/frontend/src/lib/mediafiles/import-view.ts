@@ -86,14 +86,20 @@ export function statusCounts(folders: AdoptCandidate[]): { status: AdoptStatus; 
 	return filterOrder.map((status) => ({ status, n: folders.filter((f) => f.status === status).length })).filter((c) => c.n > 0);
 }
 
+/** One video without a folder of its own: it can't come in as a copy of a title in the Library. */
+export function singleFile(f: AdoptCandidate): boolean {
+	return !!f.loose || f.folder === f.main;
+}
+
 // The choices of the match picker: the scan's match and its others once each, plus a looked-up pick.
-export function matchOptions(f: AdoptCandidate, id: string | undefined, named: Record<string, Named> = {}): { value: string; label: string }[] {
-	const out: { value: string; label: string }[] = [];
+export function matchOptions(f: AdoptCandidate, id: string | undefined, named: Record<string, Named> = {}): { value: string; label: string; off?: boolean }[] {
+	const out: { value: string; label: string; off?: boolean }[] = [];
 	for (const m of [f.match, ...f.others]) {
 		if (!m) continue;
 		const value = matchKey(m);
 		if (!value || out.some((o) => o.value === value)) continue;
-		out.push({ value, label: `${m.name}${m.year ? ` (${m.year})` : ''}${m.disambiguation ? ` (${m.disambiguation})` : ''} · ${score(m.score)}${m.title_id ? ` · ${t('mediafiles.adopt.inLibrary')}` : ''}` });
+		const have = !!m.title_id || !!named[value]?.owned;
+		out.push({ value, label: `${m.name}${m.year ? ` (${m.year})` : ''}${m.disambiguation ? ` (${m.disambiguation})` : ''} · ${score(m.score)}${have ? ` · ${t('mediafiles.adopt.inLibrary')}` : ''}`, ...(have && singleFile(f) && { off: true }) });
 	}
 	if (id && !out.some((o) => o.value === id)) {
 		const n = named[id];

@@ -155,8 +155,8 @@ func TestGuessIsNoCopy(t *testing.T) {
 	if c := got["Heat (1995)"]; c.Status != "version" || c.Version != "4K" || c.TitleID != id {
 		t.Errorf("a sure match is still a copy: %+v", c)
 	}
-	if c := got["Heat (2024).mkv"]; c.Status != "unmatched" || c.Match != nil || c.TitleID != 0 {
-		t.Errorf("a single file can't be a copy: %+v", c)
+	if c := got["Heat (2024).mkv"]; c.Status != "unsure" || c.Match != nil || c.TitleID != 0 || len(c.Others) != 1 || c.Others[0].TitleID != id {
+		t.Errorf("a single file: listed, not picked: %+v", c)
 	}
 	if c := got["Heat (2023)"]; c.Status != "no_video" || c.TitleID != 0 {
 		t.Errorf("a guess without a video: %+v", c)
@@ -197,6 +197,42 @@ func TestChosenCopyIsRemembered(t *testing.T) {
 	svc.recordPlanCopies(ctx, lf, &p, domain.System)
 	var n int
 	if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE relative_path LIKE 'Alien (1979)/%'").Scan(&n); err != nil || n != 2 {
+		t.Errorf("%d recorded, %v", n, err)
+	}
+}
+
+// A sure second cut in a collection folder is still an extra copy of the movie
+// in this Library folder; from another one it can't come in by itself.
+func TestCollectionFileCopies(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	other, err := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie", Label: "Drive 2"}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("348", "Alien", 1979, ""), tagMovie("679", "Aliens", 1986, "")}}
+	writeFile(t, filepath.Join(lf.Path, "Alien (1979)", "Alien.mkv"), "a")
+	for _, root := range []string{lf.Path, other.Path} {
+		writeFile(t, filepath.Join(root, "Alien Collection", "Alien (1979).mkv"), "b")
+		writeFile(t, filepath.Join(root, "Alien Collection", "Aliens (1986).mkv"), "c")
+	}
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Alien (1979)", TMDB: "348"}}, domain.System); res[0].Error != "" {
+		t.Fatal(res[0].Error)
+	}
+	for _, f := range []mediafiles.LibraryFolder{lf, other} {
+		p, err := PlanAdopt(ctx, s.Read(), md, f.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		svc.recordPlanCopies(ctx, f, &p, domain.System)
+		if c := byFolder(p)["Alien Collection/Alien (1979).mkv"]; c.Status != "in_library" {
+			t.Errorf("%s: %+v", f.Label, c)
+		}
+	}
+	var n int
+	if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE relative_path = 'Alien Collection/Alien (1979).mkv'").Scan(&n); err != nil || n != 1 {
 		t.Errorf("%d recorded, %v", n, err)
 	}
 }
@@ -272,13 +308,16 @@ func TestScanTieLibraryFirst(t *testing.T) {
 func TestLibraryFirst(t *testing.T) {
 	for _, tc := range []struct{ in, owned, want string }{
 		{"abc", "", "abc"}, {"abc", "a", "abc"}, {"abc", "b", "bac"}, {"abc", "c", "cab"},
-		{"abc", "bc", "abc"}, {"abc", "ab", "abc"}, {"abX", "X", "abX"}, {"", "", ""},
+		{"abc", "bc", "abc"}, {"abc", "ab", "abc"}, {"abX", "X", "abX"}, {"yz", "z", "zy"}, {"", "", ""},
 	} {
 		var ms []AdoptMatch
 		for _, r := range tc.in {
 			m := AdoptMatch{TMDB: string(r), Score: 1}
-			if r == 'X' {
+			switch r {
+			case 'X':
 				m.Score = 0.95
+			case 'y', 'z': // folders without a year
+				m.Score = 0.85
 			}
 			ms = append(ms, m)
 		}

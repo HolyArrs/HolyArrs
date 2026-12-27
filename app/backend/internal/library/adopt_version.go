@@ -30,16 +30,12 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	if doubt != "" {
 		c.Match.TitleID = id
 	}
+	// A single file can't come in as a copy of its own: of a guess nothing is
+	// picked, a sure one is at most an extra copy.
+	single := c.Loose || c.Main != "" && c.Main == c.Folder
 	switch {
-	case c.Loose || c.Main != "" && c.Main == c.Folder:
-		// A single file can't come in as a copy: a guess is no match at all,
-		// and of two that fit a person picks.
-		switch {
-		case doubt != "" && c.Match.Score >= MatchSure:
-			c.Status, c.Why, c.TitleID, c.Others, c.Match = "unsure", doubt, 0, append([]AdoptMatch{*c.Match}, c.Others...), nil
-		case doubt != "":
-			c.Status, c.Why, c.TitleID, c.Match = "unmatched", "no "+kind+" at TMDB fits this folder name; pick one by hand", 0, nil
-		}
+	case single && doubt != "":
+		c.Status, c.Why, c.TitleID, c.Others, c.Match = "unsure", doubt, 0, append([]AdoptMatch{*c.Match}, c.Others...), nil
 		return
 	case doubt != "" && kind == "movie" && c.Main == "":
 		c.Status, c.Why, c.TitleID = "no_video", "no video file in the folder; adopting adds the movie as missing", 0
@@ -47,7 +43,7 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	case doubt != "" && kind == "show" && len(c.Videos) == 0:
 		c.Status, c.Why, c.TitleID = "no_video", "no video file in the folder; adopting adds the show with every episode missing", 0
 		return
-	case err != nil:
+	case err != nil || c.Loose:
 		return
 	}
 	label := cmp.Or(lf.Label, filepath.Base(lf.Path))
@@ -79,6 +75,9 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	}
 	if doubt != "" {
 		c.Status, c.Why, c.TitleID, c.replaces = "unsure", doubt, 0, 0
+		return
+	}
+	if single {
 		return
 	}
 	c.Status, c.Version = "version", label
