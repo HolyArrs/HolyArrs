@@ -82,7 +82,7 @@
 	}
 
 	function pillText(f: AdoptCandidate): string {
-		if (pickOwned(sel[f.folder], named)) return statusLabel('version', kind);
+		if (pickOwned(f, sel[f.folder], named)) return statusLabel('in_library', kind);
 		const label = statusLabel(f.status, kind);
 		return f.match && (f.status === 'matched' || (f.status === 'unsure' && !sureName(f))) ? `${label} · ${score(f.match.score)}` : label;
 	}
@@ -97,7 +97,7 @@
 {/snippet}
 
 {#snippet pill(f: AdoptCandidate)}
-	<span class="pill {f.status === 'matched' || f.status === 'version' || pickOwned(sel[f.folder], named) ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
+	<span class="pill {f.status === 'matched' || f.status === 'version' || pickOwned(f, sel[f.folder], named) ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
 {/snippet}
 
 {#snippet titleLine(f: AdoptCandidate, big = false)}

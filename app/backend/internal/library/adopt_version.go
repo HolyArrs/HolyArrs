@@ -27,10 +27,20 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	c.Status, c.Why, c.TitleID = "in_library", "this "+kind+" is already in the Library in another folder", id
 	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? ORDER BY id", id)
 	doubt := matchDoubt(c)
-	if err != nil || c.Loose {
+	switch {
+	case c.Loose || c.Main != "" && c.Main == c.Folder:
+		// A single file can't come in as a copy: a guess is no match at all.
 		if doubt != "" {
-			c.Status, c.Why, c.TitleID = "unsure", doubt, 0
+			c.Status, c.Why, c.TitleID, c.Match = "unmatched", "no "+kind+" at TMDB fits this folder name; pick one by hand", 0, nil
 		}
+		return
+	case doubt != "" && kind == "movie" && c.Main == "":
+		c.Status, c.Why, c.TitleID = "no_video", "no video file in the folder; adopting adds the movie as missing", 0
+		return
+	case doubt != "" && kind == "show" && len(c.Videos) == 0:
+		c.Status, c.Why, c.TitleID = "no_video", "no video file in the folder; adopting adds the show with every episode missing", 0
+		return
+	case err != nil:
 		return
 	}
 	label := cmp.Or(lf.Label, filepath.Base(lf.Path))
@@ -48,7 +58,7 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 			continue
 		}
 		if v.LibraryFolderID == lf.ID {
-			if doubt != "" && !copyRecorded(ctx, db, c, v.ID) {
+			if doubt != "" {
 				c.Status, c.Why, c.TitleID, c.replaces = "unsure", doubt, 0, 0
 				return
 			}

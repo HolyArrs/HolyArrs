@@ -5,13 +5,33 @@ import (
 	"errors"
 	"fmt"
 	"path"
+	"regexp"
 	"slices"
 	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
+
+// reTMDBTag reads the id tags Radarr reads in folder names: {tmdb-123},
+// [tmdbid-123], {imdb-tt0113277}, [imdbid-tt0113277] and a bare tt0113277.
+var reTMDBTag = regexp.MustCompile(`(?i)[\[{(]?(?:(tmdb|imdb)(?:id)?[-_=: ]?(tt\d+|\d+)|\b(tt\d{7,8})\b)[\]})]?`)
+
+// TagID reads the first id tag of a movie or show folder name as
+// "<source>:<id>"; an IMDb number without "tt" gets it.
+func TagID(m []string) string {
+	if len(m) > 3 && m[3] != "" {
+		return "imdb:" + strings.ToLower(m[3])
+	}
+	kind, v := strings.ToLower(m[1]), strings.ToLower(m[2])
+	if kind == "imdb" {
+		return "imdb:tt" + strings.TrimPrefix(v, "tt")
+	}
+	if strings.HasPrefix(v, "tt") {
+		return ""
+	}
+	return kind + ":" + v
+}
 
 // movieByTag is the movie an id tag (as reTMDBTag reads it) names;
 // metadata.ErrNotFound when nobody knows the id.
@@ -35,15 +55,19 @@ func fileTag(rel, file string) []string {
 	if file == "" || file == rel || reTMDBTag.MatchString(path.Base(rel)) {
 		return nil
 	}
-	tags := reIDTagParts.FindAllString(path.Base(file), -1)
-	for _, source := range []string{"tmdb", "imdb"} {
-		for _, t := range tags {
-			if m := reTMDBTag.FindStringSubmatch(t); m != nil && strings.EqualFold(m[1], source) && TagID(m) != "" {
-				return m
-			}
+	var imdb []string
+	for _, m := range reTMDBTag.FindAllStringSubmatch(path.Base(file), -1) {
+		if !strings.ContainsAny(m[0][:1], "[{(") || !strings.ContainsAny(m[0][len(m[0])-1:], "]})") {
+			continue
+		}
+		switch id := TagID(m); {
+		case strings.HasPrefix(id, "tmdb:"):
+			return m
+		case id != "" && imdb == nil:
+			imdb = m
 		}
 	}
-	return nil
+	return imdb
 }
 
 // matchMovieFolder matches the movie folder rel by the id tag on its File,
@@ -62,7 +86,7 @@ func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file strin
 	if err != nil {
 		return name, year, nil, err
 	}
-	fits := year == 0 || m.Year == 0 || max(year-m.Year, m.Year-year) <= 1 ||
+	fits := year != 0 && m.Year != 0 && max(year-m.Year, m.Year-year) <= 1 ||
 		slices.ContainsFunc(append(others, m.Name), func(n string) bool { return NameScore(name, 0, n, 0) >= MatchUnsure })
 	if fits {
 		return name, year, []AdoptMatch{m}, nil
@@ -118,9 +142,13 @@ func matchDoubt(c *AdoptCandidate) string {
 	return ""
 }
 
-// copyRecorded says the main video of c is on record as a file of the
-// Version, so a person already said the folder is a copy of that title.
-func copyRecorded(ctx context.Context, db Reader, c *AdoptCandidate, versionID int64) bool {
-	files, err := database.Select[mediafiles.File](ctx, db, "files", "version_id = ? AND relative_path = ? LIMIT 1", versionID, c.Main)
-	return err == nil && len(files) > 0
+// RecordedOwner is the title a folder's videos are on record for as extra
+// copies, 0 for none: it came in before, whatever title its name fits best.
+func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, videos ...AdoptVideo) int64 {
+	for _, v := range videos {
+		if o, ok := owners[FolderKey(v.Path, fold)]; ok {
+			return o.TitleID
+		}
+	}
+	return 0
 }

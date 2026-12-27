@@ -736,23 +736,6 @@ func (s *Service) handleRescan(ctx context.Context, r *jobs.Run) error {
 	return err
 }
 
-// adoptTally counts the folders that went in cleanly and the ones that did
-// not, with the first reason a folder failed.
-func adoptTally(res []AdoptResult) (adopted, failed int, firstWhy string) {
-	for _, x := range res {
-		switch {
-		case x.Error != "":
-			failed++
-			if firstWhy == "" {
-				firstWhy = x.Error
-			}
-		case x.TitleID != 0:
-			adopted++
-		}
-	}
-	return adopted, failed, firstWhy
-}
-
 // ScanWants says whether a scan reads the Library folder entry e: a
 // folder, not hidden or kept by a NAS, sorting after after.
 func ScanWants(e os.DirEntry, after string) bool {

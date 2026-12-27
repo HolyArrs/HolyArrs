@@ -111,9 +111,9 @@ export function statusLabel(s: AdoptStatus, kind: 'movie' | 'show' | 'music' = '
 	return t(`mediafiles.adopt.${s}`);
 }
 
-/** The folder's pick was looked up and is in the Library already. */
-export function pickOwned(id: string | undefined, named: Record<string, Named>): boolean {
-	return !!id && !!named[id]?.owned;
+/** The folder's pick was looked up for it, not found by the scan, and is in the Library already. */
+export function pickOwned(f: AdoptCandidate, id: string | undefined, named: Record<string, Named>): boolean {
+	return !!id && !!named[id]?.owned && ![f.match, ...f.others].some((m) => m && matchKey(m) === id);
 }
 
 /** A folder can be ticked once it can be adopted and has a pick. */

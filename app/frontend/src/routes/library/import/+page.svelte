@@ -688,8 +688,8 @@
 					<li>
 						<span class="small">{m.name}{m.year ? ` (${m.year})` : ''}</span>
 						{#if m.title_id}<span class="xs muted have">{t('mediafiles.adopt.inLibrary')}</span>{/if}
-						<!-- A movie or show already there gets this folder as another copy; an artist has one folder. -->
-						{#if !m.title_id || kind !== 'music'}
+						<!-- A movie or show already there gets this folder as another copy; an artist has one folder, and a single file can't be a copy. -->
+						{#if !m.title_id || (kind !== 'music' && !lookFolder.loose && lookFolder.folder !== lookFolder.main)}
 							<Button variant="plain" onclick={() => lookFolder && use(lookFolder.folder, m)}>{t('library.byHand.useThis')}</Button>
 						{/if}
 					</li>

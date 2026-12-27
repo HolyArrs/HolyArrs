@@ -84,7 +84,9 @@ describe('pickedOf and matchOptions', () => {
 	});
 	it('knows a looked-up title that is in the Library already (#2968)', () => {
 		const named = { '422': { name: '8½', year: 1963, owned: true }, '7': { name: 'Amelia' } };
-		expect(['422', '7', '949', undefined].map((id) => pickOwned(id, named))).toEqual([true, false, false, false]);
+		expect(['422', '7', '949', undefined].map((id) => pickOwned(notes, id, named))).toEqual([true, false, false, false]);
+		// Another folder whose own match it is keeps what the scan said.
+		expect(pickOwned(heat, '949', { '949': { name: 'Heat', owned: true } })).toBe(false);
 	});
 	it('tells same-name artists apart by their disambiguation (#741)', () => {
 		const twin = f('Twin', { match: { id: 'mbid:a1', tmdb_id: '', name: 'Twin', year: 0, score: 1, disambiguation: 'UK punk band' }, others: [{ id: 'mbid:a2', tmdb_id: '', name: 'Twin', year: 0, score: 1, disambiguation: 'US rapper' }, { id: 'mbid:a3', tmdb_id: '', name: 'Twin', year: 0, score: 1 }] });

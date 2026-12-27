@@ -214,6 +214,10 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		return p, err
 	}
 	fold := library.FoldsCase(lf.Path)
+	notes, err := mediafiles.RecordedFileOwners(ctx, db, lf.ID, fold)
+	if err != nil {
+		return p, err
+	}
 	for _, v := range vs {
 		known[library.FolderKey(v.FolderName, fold)] = v.TitleID
 	}
@@ -234,6 +238,12 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		c := library.AdoptCandidate{Folder: name, Videos: vids, Others: []library.AdoptMatch{}}
 		if id, ok := known[library.FolderKey(name, fold)]; ok {
 			c.Status, c.Why, c.TitleID = "in_library", "this folder already belongs to a show in the Library", id
+			p.Folders = append(p.Folders, c)
+			p.Counts[c.Status]++
+			continue
+		}
+		if id := library.RecordedOwner(notes, fold, vids...); id != 0 {
+			library.AnotherVersion(ctx, db, &c, lf, id, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue

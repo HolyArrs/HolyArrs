@@ -30,6 +30,16 @@ func AdoptedFileOwners(ctx context.Context, db database.Lister, libraryFolderID 
 	} else {
 		query += " AND json_array_length(f.slot_ids) > 0"
 	}
+	return fileOwners(ctx, db, fold, query, args...)
+}
+
+// RecordedFileOwners is AdoptedFileOwners for every file on record there,
+// extra copies that fill nothing included.
+func RecordedFileOwners(ctx context.Context, db database.Lister, libraryFolderID int64, fold bool) (map[string]AdoptedFileOwner, error) {
+	return fileOwners(ctx, db, fold, adoptedOwnersQuery, libraryFolderID)
+}
+
+func fileOwners(ctx context.Context, db database.Lister, fold bool, query string, args ...any) (map[string]AdoptedFileOwner, error) {
 	rows, err := db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err

@@ -134,23 +134,6 @@ type AdoptPlan struct {
 	SuggestFlat bool `json:"suggest_flat,omitempty"`
 }
 
-// reTMDBTag reads the id tags Radarr reads in folder names: {tmdb-123},
-// [tmdbid-123], {imdb-tt0113277} and [imdbid-tt0113277].
-var reTMDBTag = regexp.MustCompile(`(?i)[\[{(]?(tmdb|imdb)(?:id)?[-_=: ]?(tt\d+|\d+)[\]})]?`)
-
-// TagID reads the first id tag of a movie or show folder name as
-// "<source>:<id>"; an IMDb number without "tt" gets it.
-func TagID(m []string) string {
-	kind, v := strings.ToLower(m[1]), strings.ToLower(m[2])
-	if kind == "imdb" {
-		return "imdb:tt" + strings.TrimPrefix(v, "tt")
-	}
-	if strings.HasPrefix(v, "tt") {
-		return ""
-	}
-	return kind + ":" + v
-}
-
 // Limits on what a scan reads.
 const (
 	maxScanDepth  = 4
@@ -346,12 +329,15 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			known[FolderKey(v.FolderName, fold)] = v.TitleID
 		}
 	}
-	ownedFiles, err := mediafiles.AdoptedFileOwners(ctx, db, lf.ID, fold, "")
+	notes, err := mediafiles.RecordedFileOwners(ctx, db, lf.ID, fold)
 	if err != nil {
 		return p, err
 	}
-	for rel, owner := range ownedFiles {
-		known[rel] = owner.TitleID
+	for rel, owner := range notes {
+		if owner.Assigned {
+			known[rel] = owner.TitleID
+			delete(notes, rel)
+		}
 	}
 	// Loose videos already in the Library, by their path.
 	rootKnown, err := looseKnown(ctx, db, lf.ID, fold)
@@ -423,6 +409,12 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 		}
 		if id, ok := known[FolderKey(name, fold)]; ok && !isLoose {
 			c.Status, c.Why, c.TitleID = "in_library", "this folder already belongs to a movie in the Library", id
+			p.Folders = append(p.Folders, c)
+			p.Counts[c.Status]++
+			continue
+		}
+		if id := RecordedOwner(notes, fold, AdoptVideo{Path: c.Main}); id != 0 && !isLoose {
+			AnotherVersion(ctx, db, &c, lf, id, "movie")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue

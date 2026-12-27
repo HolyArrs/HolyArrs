@@ -58,4 +58,24 @@ func TestShowGuessIsNoCopy(t *testing.T) {
 	if c := got["Lab Show (2018)"]; c.Status != "unsure" || c.TitleID != 0 || c.Version != "" {
 		t.Errorf("another year: %+v %+v", c.Status, c.Match)
 	}
+	// In the same Library folder a person says the guess is right: it is
+	// remembered on the next scan.
+	writeFile(t, filepath.Join(main.Path, "Lab Show (2018)", "Season 1", "Lab.Show.S01E01.mkv"), "a")
+	again := func() library.AdoptCandidate {
+		t.Helper()
+		p, err := PlanShowAdoptFrom(ctx, s.Read(), svc.Shows, main.ID, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return byFolder(p)["Lab Show (2018)"]
+	}
+	if c := again(); c.Status != "unsure" {
+		t.Errorf("before: %+v", c.Status)
+	}
+	if res, _ := svc.Adopt(ctx, main.ID, []library.AdoptChoice{{Folder: "Lab Show (2018)", ID: "tmdb:100"}}, domain.System); !res[0].ExtraCopies {
+		t.Fatalf("%+v", res)
+	}
+	if c := again(); c.Status != "in_library" || c.TitleID == 0 {
+		t.Errorf("after: %+v", c.Status)
+	}
 }
