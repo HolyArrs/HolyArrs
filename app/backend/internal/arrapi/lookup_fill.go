@@ -18,7 +18,7 @@ const (
 	lookupFresh  = 24 * time.Hour   // how long a kept answer spares the source
 	lookupWait   = 15 * time.Second // an app waiting on a lookup gets what has come
 	lookupAtOnce = 8
-	lookupMost   = 20 // one page of search results
+	lookupMost   = 20 // results that may ask the source: one page
 	// TheTVDB answers 50 results, and all installs share the metadata
 	// server's small hourly allowance for it.
 	lookupMostTVDB = 10
@@ -36,14 +36,10 @@ type showSummarizer interface {
 func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []int) {
 	ctx, cancel := context.WithTimeout(ctx, lookupWait)
 	defer cancel()
-	places = places[:min(len(places), lookupMost)]
 	details := make([]*metadata.Show, len(places))
 	var ask []int
 	for n, i := range places {
 		sh := &list[i]
-		if sh.Source == "tvdb" && n >= lookupMostTVDB {
-			break
-		}
 		if sh.IDs[sh.Source] == "" || len(sh.Seasons) > 0 || len(sh.Episodes) > 0 {
 			continue
 		}
@@ -51,7 +47,11 @@ func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []
 		if have {
 			details[n] = &kept.V // an old one stands until the source answers
 		}
-		if !have || time.Since(kept.At) >= lookupFresh {
+		most := lookupMost
+		if sh.Source == "tvdb" {
+			most = lookupMostTVDB
+		}
+		if n < most && (!have || time.Since(kept.At) >= lookupFresh) {
 			ask = append(ask, n)
 		}
 	}
@@ -102,23 +102,14 @@ func (h *handler) showDetails(ctx context.Context, sh *metadata.Show) (metadata.
 		return metadata.Show{}, false
 	}
 	// Only what a lookup answers is kept: the seasons, not every episode.
-	seen := map[int]bool{}
-	for _, se := range full.Seasons {
-		seen[se.Number] = true
-	}
-	for _, e := range full.Episodes {
-		if !seen[e.Season] {
-			seen[e.Season] = true
-			full.Seasons = append(full.Seasons, metadata.Season{Number: e.Season})
-		}
-	}
 	full.Episodes, full.People, full.OtherNames = nil, nil, nil
 	metadata.KeepOnDisk(ctx, h.Store, lookupKey(sh), full)
 	return full, true
 }
 
 // mergeShow adds what the search left out. TheTVDB's search names a show in
-// its original language and its details in English, the name the add uses.
+// its original language; where the details bring the English name, the one
+// the add uses, that wins.
 func mergeShow(sh *metadata.Show, full metadata.Show) {
 	if sh.Source == "tvdb" {
 		sh.Name, sh.Overview = cmp.Or(full.Name, sh.Name), cmp.Or(full.Overview, sh.Overview)

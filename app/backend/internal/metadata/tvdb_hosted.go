@@ -93,7 +93,7 @@ func (h HostedTVDB) episodes(ctx context.Context, v string) (eps hostedTVDBEpiso
 }
 
 // ShowSummary takes "tvdb:<id>" and returns the show's status and season
-// numbers, in one request: a search already gave the rest.
+// numbers in one request, for a show a search already named.
 func (h HostedTVDB) ShowSummary(ctx context.Context, id string) (Show, error) {
 	kind, v, ok := splitID(id)
 	if !ok || kind != "tvdb" {

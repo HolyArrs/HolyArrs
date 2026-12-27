@@ -81,30 +81,6 @@ func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 	}
 }
 
-// A source with no one-request summary gives its seasons through the show's
-// episodes (TheTVDB and TVmaze).
-func TestLookupByTitleTakesSeasonsFromEpisodes(t *testing.T) {
-	rig := newHookRig(t)
-	rig.exec(`INSERT OR REPLACE INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
-		VALUES ('what_to_pick', 'show_details_source', 'tvdb', ?, '{}', ?, '{}')`, pinStamp, pinStamp)
-	app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tvdb": episodesOnly{}}}})
-	rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=dark")
-	if !strings.Contains(rec.Body.String(), `"seasons":[{"seasonNumber":1,"monitored":true},{"seasonNumber":2,"monitored":true}]`) {
-		t.Fatalf("%d %s", rec.Code, rec.Body)
-	}
-}
-
-type episodesOnly struct{}
-
-func (episodesOnly) SearchShows(context.Context, string) ([]metadata.Show, error) {
-	return []metadata.Show{{Source: "tvdb", Name: "Dark", IDs: map[string]string{"tvdb": "334824"}}}, nil
-}
-
-func (episodesOnly) Show(context.Context, string) (metadata.Show, error) {
-	return metadata.Show{Source: "tvdb", Name: "Dark", IDs: map[string]string{"tvdb": "334824"},
-		Episodes: []metadata.Episode{{Season: 1, Number: 1}, {Season: 1, Number: 2}, {Season: 2, Number: 1}}}, nil
-}
-
 // numbered is a TheTVDB stand-in whose details for the shows past quick wait
 // until the lookup gives up.
 type numbered struct {
@@ -144,12 +120,12 @@ func (s *numbered) lookup(t *testing.T, h *handler, wait time.Duration) []metada
 }
 
 // The best matches are asked first, so a slow source costs only the last
-// ones, which stay as the search gave them. An answer kept earlier still
-// fills its show then.
+// ones, which stay as the search gave them. An answer kept earlier
+// fills its show at any place.
 func TestLookupByTitleAsksTheBestMatchesFirst(t *testing.T) {
 	rig := newHookRig(t)
 	h := &handler{Deps: Deps{Store: rig.st}}
-	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tvdb:10", metadata.Show{Name: "Kept", Seasons: []metadata.Season{{Number: 4}}})
+	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tvdb:12", metadata.Show{Name: "Kept", Seasons: []metadata.Season{{Number: 4}}})
 	slow := &numbered{quick: 1}
 	list := slow.lookup(t, h, 3*time.Second)
 	if !slices.Equal(slow.asked, []int{1, 2, 3, 4, 5, 6, 7, 8, 9}) {
@@ -161,8 +137,8 @@ func TestLookupByTitleAsksTheBestMatchesFirst(t *testing.T) {
 	if list[1].Name != "Original" || len(list[1].Seasons) != 0 {
 		t.Fatalf("not read in time: %+v", list[1])
 	}
-	if list[9].Name != "Kept" || list[9].Seasons[0].Number != 4 {
-		t.Fatalf("kept: %+v", list[9])
+	if list[11].Name != "Kept" || list[11].Seasons[0].Number != 4 {
+		t.Fatalf("kept: %+v", list[11])
 	}
 }
 
