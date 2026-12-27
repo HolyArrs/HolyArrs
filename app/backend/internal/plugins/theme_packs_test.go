@@ -524,6 +524,32 @@ func TestThemeListStats(t *testing.T) {
 	}
 }
 
+// stats.json also says who made a listed theme and what it is. Both are
+// written by the theme's maker, so they are cleaned; an odd value is left out
+// and costs nothing else, and a file added by hand never gets the listed name.
+func TestThemeListCredit(t *testing.T) {
+	ts := newThemeServer(t)
+	ts.publish(t, 1, map[string][]byte{"mocha@1.0.0": oceanPack(t), "odd@1.0.0": oceanPack(t), "bare@1.0.0": oceanPack(t), "ocean@1.0.0": oceanPack(t)})
+	ts.set("stats.json", []byte(`{"mocha":{"downloads":7,"author":" <b>Stan\u202eley</b>\n","description":"`+strings.Repeat("x", 900)+`"},
+		"odd":{"downloads":8,"author":["a"],"description":5},"bare":{"downloads":9},"ocean":{"downloads":10,"author":"Somebody","description":"Theirs"}}`))
+	p := ts.packs(t)
+	if _, err := p.Import(context.Background(), zipOf(t, zfile{name: "theme.json", body: themeJSON("ocean")}), true); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]plugins.ThemePackRow{}
+	for _, r := range p.List(context.Background()).Packs {
+		got[r.ID] = r
+	}
+	if m := got["mocha"]; m.Author != "bStanley/b" || len(m.Description) != 300 {
+		t.Errorf("mocha: author %q, description of %d", m.Author, len(m.Description))
+	}
+	for id, n := range map[string]int64{"odd": 8, "bare": 9, "ocean": 10} {
+		if r := got[id]; r.Author != "" || r.Description != "" || r.Downloads == nil || *r.Downloads != n {
+			t.Errorf("%s: %+v", id, r)
+		}
+	}
+}
+
 func TestThemePackPreview(t *testing.T) {
 	ts := newThemeServer(t)
 	ts.publish(t, 1, map[string][]byte{"ocean@1.0.0": oceanPack(t)})

@@ -27,7 +27,7 @@
 	{#if canName}<input class="zi-name zi-in" type="text" autocomplete="off" aria-label={t('accounts.theme.name')} placeholder={t('accounts.theme.ed.namePlaceholder')} maxlength={SCHEMA.nameMax} bind:value={name} data-testid="theme-editor-name" />{:else}<h3 class="zi-name" dir="auto">{info?.name ?? name}</h3>{/if}
 	{#if info}
 		<div class="zi-row">
-			<div class="zi-by small"><Avatar name={info.author} src={info.avatar} bare={info.bare} size={20} /><span dir="auto">{info.author}</span>
+			<div class="zi-by small">{#if info.author}<Avatar name={info.author} src={info.avatar} bare={info.bare} size={20} /><span dir="auto">{info.author}</span>{/if}
 				{#if info.contact}{#if info.contact.startsWith('https://')}<a class="zi-ct" href={info.contact} target="_blank" rel="noopener noreferrer">{t('accounts.theme.ed.contact')}</a>{:else}<button type="button" class="zi-ct" title={info.contact} onclick={() => copyContact(info.contact ?? '')}>{copied ? t('accounts.theme.ed.copied') : t('accounts.theme.ed.contact')}</button>{/if}{/if}
 			</div>
 			<div class="zi-tags" data-testid="editor-tags">

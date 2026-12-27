@@ -110,6 +110,10 @@ type themeInstalled struct {
 type ThemePackRow struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
+	// Author and Description say who made a listed pack and what it is, before
+	// it is installed; empty when not known. They come from stats.json.
+	Author      string `json:"author,omitempty"`
+	Description string `json:"description,omitempty"`
 	// State is installed, available or needs_app.
 	State     string `json:"state"`
 	Version   string `json:"version,omitempty"`
@@ -173,6 +177,10 @@ func (t *ThemePacks) List(ctx context.Context) ThemePackList {
 			}
 			if s, ok := stats[en.ID]; ok {
 				row.Downloads = s.Downloads
+				// A file added by hand may be another theme with a listed id.
+				if row.Source != themeSourceHand {
+					row.Author, row.Description = accounts.ThemeCredit(s.Author, s.Description)
+				}
 				if s.Listed != "" || s.Week != nil {
 					row.Stats = &ThemePackStats{Listed: s.Listed, Week: s.Week}
 				}

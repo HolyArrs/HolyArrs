@@ -1,12 +1,12 @@
 <script lang="ts" module>
 	import type { ThemeFile as TF } from '#lib/accounts/index.ts';
 	/** One pack as GET /theme-packs lists it. */
-	interface PackRow { id: string; name: string; author?: string; updated?: string; state: 'installed' | 'available' | 'needs_app'; version?: string; installed?: string; update?: boolean; size?: number; needs_app?: string; source?: string; asset_base?: string; downloads?: number; stats?: { listed?: string; week?: number } }
+	interface PackRow { id: string; name: string; author?: string; description?: string; updated?: string; state: 'installed' | 'available' | 'needs_app'; version?: string; installed?: string; update?: boolean; size?: number; needs_app?: string; source?: string; asset_base?: string; downloads?: number; stats?: { listed?: string; week?: number } }
 	/** An installed pack as GET /my/themes lists it. */
 	interface PackTheme { id: string; version: string; source: string; asset_base: string; assets: string[] | null; theme: TF }
 	type Kind = 'builtin' | 'pack' | 'mine' | 'plugin';
 	/** One theme as the page shows it, whatever it came from. */
-	interface Item { key: string; kind: Kind; id: string; name: string; author: string; version: string; size?: number; updated?: string; installed: boolean; update: boolean; needsApp?: string; file?: TF; row?: PackRow; pic: string; mine?: number; plugin?: string }
+	interface Item { key: string; kind: Kind; id: string; name: string; author: string; version: string; size?: number; updated?: string; installed: boolean; update: boolean; needsApp?: string; file?: TF; row?: PackRow; pic: string; mine?: number; plugin?: string; pluginName?: string }
 	// List errors already sent to the bell this visit.
 	const toldErrors = new Set<string>();
 </script>
@@ -36,7 +36,7 @@
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import { fitChips, arrowKeys } from './actions.ts';
-	import { devLink, devPicture, isProject, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, type PluginsLook } from './view.ts';
+	import { devLink, devPicture, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, type PluginsLook } from './view.ts';
 	import type { Plugin } from './types.ts';
 	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, overrideFor, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
 
@@ -162,9 +162,16 @@
 		christmas: 'accounts.theme.about.christmas',
 		ocean: 'accounts.theme.about.ocean'
 	};
+	// Ours by where it comes from: built in, or one of our ids from the signed list. Never by the author's name, which anyone can write.
+	const isOurs = (it: Pick<Item, 'kind' | 'id' | 'row'>) => it.kind === 'builtin' || (it.kind === 'pack' && Object.hasOwn(ABOUT, it.id) && it.row?.source !== 'unsigned');
+	// Somebody else's theme that names us as its author gets no name.
+	const maker = (name = '') => (name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes('holyarrs') ? '' : name);
 	// Our own themes' words in the picked language; English, and a copy someone made, keeps the theme file's own.
-	const ours = (it: Item) => (lang.value !== 'en' && ABOUT[it.id] && it.author.toLowerCase() === 'holyarrs' && (it.kind === 'builtin' || it.kind === 'pack') ? t(ABOUT[it.id]) : '');
-	const contactOf = (it: Item) => it.file?.contact || (it.author.toLowerCase() === 'holyarrs' ? 'support@holyarrs.com' : '');
+	const ours = (it: Item) => (lang.value !== 'en' && ABOUT[it.id] && isOurs(it) ? t(ABOUT[it.id]) : '');
+	const contactOf = (it: Item) => it.file?.contact || (isOurs(it) ? 'support@holyarrs.com' : '');
+
+	// A pack not installed yet: its signed file is fetched for a look (GET /theme-packs/{id}/preview), never installed or put in use.
+	let peeks = $state<Record<string, TF>>({});
 
 	// Every theme as one list: built in, packs (installed or on the list), your own, and plugins' themes.
 	const items = $derived.by<Item[]>(() => {
@@ -181,10 +188,12 @@
 				twin.row = r;
 				continue;
 			}
-			out.push({ key: `pack-${r.id}`, kind: 'pack', id: r.id, name: r.name, author: r.author || pt?.theme.author || 'HolyArrs', version: full(r.installed ?? r.version), size: r.size, updated: r.updated, installed: r.state === 'installed', update: !!r.update, needsApp: r.state === 'needs_app' ? r.needs_app : undefined, file: pt?.theme, row: r, pic: '' });
+			// The signed file's own author first (installed, or fetched for the preview), then the list's; not known stays empty.
+			const author = isOurs({ kind: 'pack', id: r.id, row: r }) ? 'HolyArrs' : maker(pt?.theme.author || peeks[r.id]?.author || r.author);
+			out.push({ key: `pack-${r.id}`, kind: 'pack', id: r.id, name: r.name, author, version: full(r.installed ?? r.version), size: r.size, updated: r.updated, installed: r.state === 'installed', update: !!r.update, needsApp: r.state === 'needs_app' ? r.needs_app : undefined, file: pt?.theme, row: r, pic: '' });
 		}
-		for (const o of ownThemes.list) out.push({ key: `mine-${o.id}`, kind: 'mine', id: o.theme.id, name: o.theme.name, author: o.theme.author || session.s.name, version: full(o.theme.version), installed: true, update: false, file: o.theme, pic: '', mine: o.id });
-		for (const p of ownThemes.plugins) out.push({ key: `plugin-${p.plugin}-${p.theme.id}`, kind: 'plugin', id: p.theme.id, name: p.theme.name, author: p.theme.author || p.plugin_name, version: full(p.theme.version), installed: true, update: false, file: p.theme, pic: '', plugin: p.plugin });
+		for (const o of ownThemes.list) out.push({ key: `mine-${o.id}`, kind: 'mine', id: o.theme.id, name: o.theme.name, author: o.theme.author ? maker(o.theme.author) : session.s.name, version: full(o.theme.version), installed: true, update: false, file: o.theme, pic: '', mine: o.id });
+		for (const p of ownThemes.plugins) out.push({ key: `plugin-${p.plugin}-${p.theme.id}`, kind: 'plugin', id: p.theme.id, name: p.theme.name, author: maker(p.theme.author) || p.plugin_name, version: full(p.theme.version), installed: true, update: false, file: p.theme, pic: '', plugin: p.plugin, pluginName: p.plugin_name });
 		return out;
 	});
 	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.plugin ? `plugin-${theme.plugin}-${theme.id}` : packs.some((p) => p.id === theme.id) && !BUILT_IN.some((b) => b.id === theme.id) ? `pack-${theme.id}` : theme.id);
@@ -233,11 +242,11 @@
 
 	// The words under a theme's name.
 	function about(it: Item): string {
-		const said = ours(it) || it.file?.description;
+		const said = ours(it) || it.file?.description || peeks[it.id]?.description || it.row?.description;
 		if (said) return said;
-		if (ABOUT[it.id]) return t(ABOUT[it.id]);
+		if (ABOUT[it.id] && (isOurs(it) || it.kind === 'mine')) return t(ABOUT[it.id]);
 		const modes = it.file ? (it.file.light && it.file.dark ? t('accounts.theme.lightDark') : it.file.light ? t('accounts.theme.lightOnly') : t('accounts.theme.darkOnly')) : '';
-		const from = it.kind === 'builtin' ? t('accounts.theme.hub.fromApp') : it.kind === 'mine' ? t('accounts.theme.hub.fromYou') : it.kind === 'plugin' ? t('accounts.theme.hub.fromPlugin', { name: it.author }) : it.row?.source === 'unsigned' ? t('accounts.theme.hub.fromHand') : t('accounts.theme.hub.fromList');
+		const from = it.kind === 'builtin' ? t('accounts.theme.hub.fromApp') : it.kind === 'mine' ? t('accounts.theme.hub.fromYou') : it.kind === 'plugin' ? t('accounts.theme.hub.fromPlugin', { name: it.pluginName ?? it.author }) : it.row?.source === 'unsigned' ? t('accounts.theme.hub.fromHand') : t('accounts.theme.hub.fromList');
 		return modes ? t('accounts.theme.hub.aboutLine', { modes, from }) : from;
 	}
 
@@ -261,15 +270,13 @@
 		editCopy = false;
 		editBlurb = about(it);
 		editFile = shownFile(it);
-		editInfo = { name: it.name, author: it.author, avatar: devPicture(it.author), bare: isProject(it.author) || it.author.toLowerCase() === 'holyarrs', contact: contactOf(it), cats: catsOf(it).map((c) => catLabel(c)), builtin: it.kind === 'builtin', customized: customized(it), version: it.version, downloads: it.row?.downloads, owned: it.kind === 'mine', modes: modeOf(it) };
+		editInfo = { name: it.name, author: it.author, avatar: isOurs(it) ? devPicture('HolyArrs') : '', bare: isOurs(it), contact: contactOf(it), cats: catsOf(it).map((c) => catLabel(c)), builtin: it.kind === 'builtin', customized: customized(it), version: it.version, downloads: it.row?.downloads, owned: it.kind === 'mine', modes: modeOf(it) };
 		editing = true;
 	}
 	// The person's changes to a theme (theme-overrides), and the file shown for it with them.
 	const ovKey = (it: Item) => (it.kind === 'mine' ? `mine:${it.mine}` : it.kind === 'plugin' ? `plugin:${it.plugin}:${it.id}` : it.id);
 	const customized = (it: Item) => !!overrideFor(ovKey(it), it.id);
 	const shownFile = (it: Item) => overrideFor(ovKey(it), it.id) ?? it.file ?? peeks[it.id] ?? BUILT_IN.find((b) => b.id === it.id);
-	// A pack not installed yet: its signed file is fetched for a look (GET /theme-packs/{id}/preview), never installed or put in use.
-	let peeks = $state<Record<string, TF>>({});
 	const peeking = new Set<string>();
 	async function peek(it: Item, again = false) {
 		if (it.kind !== 'pack' || it.installed || it.file || !canManage || (!again && (peeks[it.id] || peeking.has(it.id)))) return;
@@ -284,10 +291,12 @@
 	// The cards of packs not installed get their look too, one at a time.
 	// Runs again when the list changes (Refresh, install, remove); peek skips the ones already fetched.
 	$effect(() => {
-		if (!loaded || !list || !canManage) return;
-		const todo = items.filter((i) => i.kind === 'pack' && !i.installed && !i.file);
-		// Untracked: a fetch that failed must not start the loop again by itself.
-		untrack(() => void (async () => { for (const i of todo) await peek(i); })());
+		if (!loaded || !list || !packs || !canManage) return;
+		// Untracked, the items too (they take the author from each look): a fetch that failed must not start the loop again by itself.
+		untrack(() => {
+			const todo = items.filter((i) => i.kind === 'pack' && !i.installed && !i.file);
+			void (async () => { for (const i of todo) await peek(i); })();
+		});
 	});
 	function resetTheme(it: Item) {
 		clearOverride(ovKey(it));
@@ -398,8 +407,13 @@
 	<span class="thumb" class:big><ThemeMini k={it.key} file={shownFile(it)} {big} label={t('accounts.theme.hub.preview', { name: it.name })} /></span>
 {/snippet}
 
+<!-- Who made it: our logo only on our own themes, a neutral mark for everyone else (an author's name is no GitHub login), nothing when not known. -->
+{#snippet who(it: Item)}
+	{#if it.author}<Avatar name={it.author} src={isOurs(it) ? devPicture('HolyArrs') : ''} bare={isOurs(it)} size={16} /><span class="bn" dir="auto">{it.author}</span>{/if}
+{/snippet}
+
 {#snippet by(it: Item)}
-	<span class="by xs"><Avatar name={it.author} src={devPicture(it.author)} bare={isProject(it.author)} size={16} /><span class="bn" dir="auto">{it.author}</span></span>
+	<span class="by xs">{@render who(it)}</span>
 {/snippet}
 
 {#snippet stTags(it: Item, down = false)}
@@ -457,13 +471,12 @@
 {/snippet}
 
 {#snippet largeTile(it: Item)}
-	{@const who = it.kind === 'builtin' ? 'HolyArrs' : it.author}
 	{@const desc = about(it)}
 	<LargeCard label={t('plugins.openDetails', { name: it.name })} onopen={() => show(it)} picked={modalOpen && openKey === it.key} testid="theme-row" id={it.key}>
 		{#snippet media()}<span class="lmedia"><ThemeMini k={it.key} file={shownFile(it)} big label={t('accounts.theme.hub.preview', { name: it.name })} /></span>{/snippet}
 		{#snippet name()}{it.name}{@render stTags(it)}{/snippet}
 		{#snippet about()}{desc}{/snippet}
-		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
+		{#snippet by()}{@render who(it)}{/snippet}
 		{#snippet chips()}{@render footChips(it)}{/snippet}
 		{#snippet actions()}{@render cardAct(it)}{/snippet}
 		{#snippet extra()}{#if it.update}<span class="udot" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
@@ -471,13 +484,12 @@
 {/snippet}
 
 {#snippet miniTile(it: Item)}
-	{@const who = it.kind === 'builtin' ? 'HolyArrs' : it.author}
 	{@const desc = about(it)}
 	<TileCard label={t('plugins.openDetails', { name: it.name })} onopen={() => show(it)} picked={modalOpen && openKey === it.key} testid="theme-row" id={it.key}>
 		{#snippet icon()}<span class="pic tpic" style:--pic="64px"><ThemeMini k={it.key} file={shownFile(it)} label={t('accounts.theme.hub.preview', { name: it.name })} /></span>{/snippet}
 		{#snippet name()}{it.name}<span class="tin">{@render stTags(it)}</span>{/snippet}
 		{#snippet about()}<span class="tdown" aria-hidden="true">{@render stTags(it, true)}</span><span class="otext">{desc}</span>{/snippet}
-		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
+		{#snippet by()}{@render who(it)}{/snippet}
 		{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{it.version}</span>{@render dlChip(it)}</span>{/snippet}
 		{#snippet actions()}{@render cardAct(it)}{/snippet}
 		{#snippet extra()}{#if it.update}<span class="udot" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
@@ -495,13 +507,12 @@
 {/snippet}
 
 {#snippet row(it: Item)}
-	{@const who = it.kind === 'builtin' ? 'HolyArrs' : it.author}
 	{@const desc = about(it)}
 	<ListRow label={t('plugins.openDetails', { name: it.name })} onopen={() => show(it)} picked={modalOpen && openKey === it.key} testid="theme-row" id={it.key}>
 		{#snippet icon()}<span class="pic tpic" style:--pic="32px"><ThemeMini k={it.key} file={shownFile(it)} label={t('accounts.theme.hub.preview', { name: it.name })} /></span>{/snippet}
 		{#snippet name()}{it.name}{@render stTags(it)}{/snippet}
 		{#snippet about()}{desc}{/snippet}
-		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
+		{#snippet by()}{@render who(it)}{/snippet}
 		{#snippet ver()}<span class="mono" title={it.version}>{it.version}</span>{#if it.update}<span class="udot inl" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
 		{#snippet dl()}{#if it.row?.downloads != null}<span data-testid="theme-downloads" title={t(dlOf(it) === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(dlOf(it), appLocale()) })}>{shortCount(dlOf(it), appLocale())}</span>{/if}{/snippet}
 		{#snippet actions()}{@render cardAct(it)}{/snippet}
@@ -563,7 +574,7 @@
 				<div class="who">
 					<h2 class="tname" dir="auto">{sel.name}</h2>
 					<div class="tdevs small">
-						{#if sel.author.toLowerCase() === 'holyarrs'}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else}<span class="dev"><Avatar name={sel.author} src={devPicture(sel.author)} bare={isProject(sel.author)} size={20} />{sel.author}</span>{/if}
+						{#if isOurs(sel)}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else if sel.author}<span class="dev"><Avatar name={sel.author} size={20} /><span class="dn" dir="auto">{sel.author}</span></span>{/if}
 						{#if contact}{#if contact.startsWith('https://')}<a class="ct" href={contact} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={14} />{t('accounts.theme.hub.contact')}</a>{:else}<button type="button" class="ct" title={contact} onclick={() => copyContact(contact)}><Icon name={copied ? 'check' : 'mail'} size={14} />{copied ? t('plugins.copied') : t('accounts.theme.hub.contact')}</button>{/if}{/if}
 					</div>
 					<div class="xs muted tmeta">{#if mainCat(sel)}<span class="cat">{mainCat(sel)}</span>{/if}{#if sel.kind === 'builtin'}<span class="bi">{t('accounts.theme.hub.builtIn')}</span>{:else if sel.kind === 'pack' && sel.row?.source !== 'unsigned'}<span class="bi" data-testid="theme-signed">{t('plugins.signed')}</span>{/if}{#if customized(sel)}<span class="bi cz">{t('accounts.theme.hub.customized')}</span>{/if}{@render modeTag(modeOf(sel))}<span class="mono">{t('accounts.theme.hub.version', { v: sel.version })}</span></div>
@@ -719,6 +730,7 @@
 	.tname { margin: 0; font: var(--t-headline); font-size: 22px; font-weight: 650; overflow-wrap: anywhere; }
 	.tdevs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s-3); }
 	.dev { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
+	.dev .dn { min-width: 0; overflow-wrap: anywhere; }
 	a.dev:hover { text-decoration: underline; }
 	.ct { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 12px; text-decoration: none; cursor: pointer; }
 	.tmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s-2); }

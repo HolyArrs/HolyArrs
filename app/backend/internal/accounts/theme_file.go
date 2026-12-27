@@ -497,6 +497,12 @@ func themeText(v any, max int) string {
 	return strings.TrimSpace(string(r))
 }
 
+// ThemeCredit cleans an author and description that came from outside a
+// theme file, by the same rules as the ones inside it.
+func ThemeCredit(author, description any) (string, string) {
+	return themeText(author, themeRules.AuthorMax), themeText(description, themeDescriptionMax)
+}
+
 func themePick(v any, list []string) string {
 	s, _ := v.(string)
 	for _, x := range list {
