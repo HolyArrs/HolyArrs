@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"slices"
@@ -276,7 +277,8 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 // setSeedGoal sets one torrent's own ratio and idle limits in Transmission
 // (mode 1 overrides the global ones). Transmission has no seed-time limit, so
 // the seed time becomes its idle limit, as the arr apps do: it never stops
-// seeding before that many minutes have passed.
+// seeding before that many minutes have passed. It keeps the limit in 16
+// bits, so a longer time turns the idle limit off (mode 2).
 func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
 	id = strings.ToLower(id)
 	if !releasename.ValidInfoHash(id) {
@@ -286,7 +288,9 @@ func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.See
 	if g.Ratio != nil {
 		args["seedRatioLimit"], args["seedRatioMode"] = *g.Ratio, 1
 	}
-	if g.Minutes != nil {
+	if g.Minutes != nil && *g.Minutes > math.MaxUint16 {
+		args["seedIdleMode"] = 2
+	} else if g.Minutes != nil {
 		args["seedIdleLimit"], args["seedIdleMode"] = *g.Minutes, 1
 	}
 	if len(args) == 1 {

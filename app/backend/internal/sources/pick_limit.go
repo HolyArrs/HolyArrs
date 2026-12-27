@@ -84,14 +84,6 @@ func limitReached(ctx context.Context, q database.Querier, src domain.Source, no
 		why: fmt.Sprintf("Indexer %s"+mediafiles.LimitWords+"%d of %d in the last %s", src.Name, n, limit, windowWords(window))}
 }
 
-// overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, and so do the picked ones this pass chose and has not saved yet.
-func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now time.Time, picked int) (bool, string) {
-	if full := limitReached(ctx, s.Store.Read(), src, now, picked); full != nil {
-		return true, full.why
-	}
-	return false, ""
-}
-
 // counted reports whether the Release is one of its Source's picks in the window
 // already, so another Slot taking the same Release adds none.
 func counted(ctx context.Context, q database.Querier, src domain.Source, releaseID int64, now time.Time) bool {
@@ -141,6 +133,37 @@ func limitWhy(v mediafiles.Verdict) string {
 		}
 	}
 	return ""
+}
+
+// sentLater reports whether a Release can't be sent before the given time: a
+// release policy holds it, its own wait lasts longer, or it stalls. It does not
+// take the place of a better one that only waits for room until then.
+func sentLater(v mediafiles.Verdict, until, now time.Time) bool {
+	return v.PolicyHold || givesWay(v, now) || v.HoldUntil != nil && until.Before(*v.HoldUntil)
+}
+
+// holdingWhy is what a Slot held for the verdict's Release says.
+func holdingWhy(name string, v mediafiles.Verdict) string {
+	if why := limitWhy(v); why != "" {
+		return why
+	}
+	return "holding " + name
+}
+
+// heldData is the data of a release_held Event, with the limit when that holds it.
+func heldData(releaseID int64, v mediafiles.Verdict) map[string]any {
+	data := map[string]any{"release_id": releaseID}
+	if why := limitWhy(v); why != "" {
+		data["reason"] = why
+	}
+	return data
+}
+
+// lostToLimit reports whether the Release was passed over because its Source is
+// full and another one took a Slot of it.
+func lostToLimit(v mediafiles.Verdict) bool {
+	n := len(v.Reasons)
+	return v.Outcome == "passed_over" && n > 0 && v.Reasons[n-1].Rule == limitRule
 }
 
 // sayLimit puts the limit as the reason of the Slots held for it and into the

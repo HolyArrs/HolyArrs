@@ -17,16 +17,21 @@ import (
 // Releases a Slot waits on: grabbing them, and freeing Slots whose wait failed.
 
 // freeFailedHeld sends Slots back to looking when the Release they wait
-// on was judged again and no longer passes. held maps each waiting Slot to
+// on was judged again and no longer passes, or lost to its Source's picks limit. held maps each waiting Slot to
 // its Release; cands and vs are what was just judged. Another Version or
 // album waiting on the same Release keeps its wait.
 func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map[int64]int64, cands []found, vs []mediafiles.Verdict) error {
 	for slotID, relID := range held {
 		for k := range cands {
-			if cands[k].relID != relID || vs[k].Passed {
+			lost := lostToLimit(vs[k])
+			if cands[k].relID != relID || vs[k].Passed && !lost {
 				continue
 			}
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdJudgedTx(tx, relID, slotID, "Held Release no longer passes", by) }); err != nil {
+			why := "Held Release no longer passes"
+			if lost {
+				why = "Held Release is no longer waiting"
+			}
+			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdJudgedTx(tx, relID, slotID, why, by) }); err != nil {
 				return err
 			}
 			break

@@ -93,6 +93,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		if len(many) == 0 && len(skipped) > 0 {
 			why := []string{"nothing would gain: " + strings.Join(skipped, "; ")}
 			if !force {
+				if limit := s.handLimit(ctx, rel); limit != "" {
+					why = append(why, limit)
+				}
 				return Choice{}, &NeedsForceError{Reasons: why}
 			}
 			if open := s.unprotectedSlots(ctx, rel); len(open) > 0 {

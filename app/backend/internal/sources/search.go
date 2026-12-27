@@ -621,8 +621,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		result["held_release_id"] = ids[winner]
-		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventReleaseHeld, "Holding "+name, noted(map[string]any{"release_id": ids[winner]}, note))
-		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventReleaseHeld, "Holding "+name, noted(heldData(ids[winner], vs[winner]), note))
+		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[winner])})
 		r.SetResult(result)
 	default:
 		reason := fmt.Sprintf("no Release passed the Pick rules (%d found, %d refused)", len(all), refused)

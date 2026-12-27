@@ -6031,6 +6031,12 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  },
                   "ratio": {
                     "exclusiveMinimum": 0,
                     "maximum": 1000,
@@ -6299,6 +6305,12 @@
                     "maximum": 525600,
                     "minimum": 1,
                     "type": "integer"
+                  },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
                   },
                   "ratio": {
                     "exclusiveMinimum": 0,
@@ -19244,6 +19256,9 @@
                 "properties": {
                   "downloader_id": {
                     "type": "integer"
+                  },
+                  "force": {
+                    "type": "boolean"
                   }
                 },
                 "type": "object"
@@ -19258,6 +19273,9 @@
           },
           "404": {
             "description": "No such release."
+          },
+          "409": {
+            "description": "Its indexer is at its pick limit: needs_force is true and reasons says so. Send force to download it anyway."
           },
           "502": {
             "description": "The Downloader or Source refused it."

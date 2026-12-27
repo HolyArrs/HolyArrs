@@ -327,9 +327,8 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 	})
 	waits, room := -1, (*sourceFullError)(nil)
 	for _, i := range order {
-		// A stalled Release is not sent ahead of one that only waits for room.
-		if waits >= 0 && givesWay(vs[i], now) {
-			break
+		if waits >= 0 && sentLater(vs[i], room.until, now) {
+			continue
 		}
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue

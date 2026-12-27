@@ -591,3 +591,60 @@ func TestPickLimit_RoomLeavesTheOtherCopysDelay(t *testing.T) {
 		t.Fatalf("%v %v", got, err)
 	}
 }
+
+// A better Release that waits for room is not given up for a worse one that can't be sent sooner; one that is sooner still wins.
+func TestPickLimit_WaitBeatsALongerWait(t *testing.T) {
+	f := seed(t, (&liveFeed{}).url(t))
+	fullSource(t, f, 10*time.Minute) // room in 50 minutes
+	full := found{src: domain.Source{Meta: domain.Meta{ID: f.srcID}, Name: "s", Limits: domain.SourceLimits{GrabsPerWindow: 1, WindowSeconds: 3600}}}
+	free := found{src: domain.Source{Meta: domain.Meta{ID: 99}}}
+	now := time.Now()
+	long, short := now.Add(48*time.Hour), now.Add(5*time.Minute)
+	for _, c := range []struct {
+		name  string
+		worse mediafiles.Verdict
+		want  int
+	}{
+		{"a longer delay", mediafiles.Verdict{HoldUntil: &long}, 0},
+		{"a release policy", mediafiles.Verdict{PolicyHold: true}, 0},
+		{"a shorter delay", mediafiles.Verdict{HoldUntil: &short}, 1},
+		{"no wait", mediafiles.Verdict{}, 1},
+	} {
+		verdicts := func() []mediafiles.Verdict {
+			w := c.worse
+			w.Passed, w.Rank, w.SlotIDs = true, 2, []int64{1}
+			return []mediafiles.Verdict{{Passed: true, Rank: 1, SlotIDs: []int64{1}}, w}
+		}
+		sr := &Searcher{Store: f.s}
+		if got := sr.pickWinner(context.Background(), []found{full, free}, verdicts(), now); got != c.want {
+			t.Errorf("%s, movie: picked %d, want %d", c.name, got, c.want)
+		}
+		if got := sr.pickShow(context.Background(), []found{full, free}, verdicts(), now); len(got) != 1 || got[0].idx != c.want {
+			t.Errorf("%s, show: picked %+v, want %d", c.name, got, c.want)
+		}
+	}
+}
+
+// A waiting pack that loses an episode to another indexer lets the others go at once; they do not wait on it for nothing.
+func TestPickLimit_PackThatLostAnEpisode(t *testing.T) {
+	f := seedShow(t, "http://unused/api", nil)
+	id := addRelease(t, f.fixture, "pack", "held")
+	e1, e2 := f.slots["S01E01"], f.slots["S01E02"]
+	exec(t, f.fixture, "UPDATE slots SET state = 'held', held_release_id = ?, next_try_at = '2999-01-01T00:00:00Z' WHERE id IN (?, ?)", id, e1, e2)
+	lost := mediafiles.Verdict{Passed: true, Outcome: "passed_over", Reasons: []mediafiles.Reason{{Rule: limitRule, Effect: "rank"}}}
+	if err := (&Searcher{Store: f.s}).freeFailedHeld(context.Background(), domain.System, map[int64]int64{e1: id, e2: id}, []found{{relID: id}}, []mediafiles.Verdict{lost}); err != nil {
+		t.Fatal(err)
+	}
+	if a, b := f.state(t, "S01E01"), f.state(t, "S01E02"); a != mediafiles.SlotWanted || b != mediafiles.SlotWanted {
+		t.Fatalf("episodes %s and %s, want both looking", a, b)
+	}
+}
+
+// History names the limit for an ordinary search too.
+func TestPickLimit_HistoryNamesIt(t *testing.T) {
+	f := holdForLimitNow(t)
+	evs, _, err := f.s.Events(context.Background(), database.EventFilter{Limit: 5, Kinds: []string{EventReleaseHeld}})
+	if err != nil || len(evs) != 1 || !strings.Contains(fmt.Sprint(evs[0].Data["reason"]), "is at its pick limit") {
+		t.Fatalf("%v %v", evs, err)
+	}
+}

@@ -376,8 +376,8 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 					return err
 				}
 				held++
-				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(map[string]any{"release_id": ids[w]}, c.note))
-				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(heldData(ids[w], vs[w]), c.note))
+				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[w])})
 			}
 		}
 		if !judgedMovie {

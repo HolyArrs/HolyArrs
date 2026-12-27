@@ -4,7 +4,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
-	import { ago, bytes } from '#lib/core/format.ts';
+	import { ago, bytes, dateTime } from '#lib/core/format.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -141,6 +141,7 @@
 							<span>{ago(r.published_at ?? r.seen_at)}</span>
 						</span>
 						{#if r.title_name}<span class="lib">{t('sources.groups.inLibrary', { name: r.title_name })}</span>{/if}
+						{#if r.waits_until && confirm?.id !== r.id}<span class="over" data-testid="group-waits">{t('sources.groups.waits', { date: dateTime(r.waits_until) })}</span>{/if}
 						{#if confirm?.id === r.id}<span class="over" role="alert" data-testid="group-over-limit">{confirm.why}</span>{/if}
 					</div>
 					<div class="acts">

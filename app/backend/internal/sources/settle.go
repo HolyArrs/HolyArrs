@@ -76,11 +76,12 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 				eps = append(eps, l)
 			}
 		}
-		data := noted(map[string]any{"release_id": ids[pk.idx], "slot_ids": pk.slots, "episodes": eps}, note)
+		data := noted(heldData(ids[pk.idx], vs[pk.idx]), note)
+		data["slot_ids"], data["episodes"] = pk.slots, eps
 		for _, id := range pk.slots {
 			if pk.held {
 				s.addEvent(ctx, by, jobID, titleID, id, EventReleaseHeld, fmt.Sprintf("%s holding %s for %s", how, name, strings.Join(eps, ", ")), data)
-				s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+				s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[pk.idx])})
 			} else {
 				s.addEvent(ctx, by, jobID, titleID, id, EventReleaseChosen, fmt.Sprintf("%s chose %s for %s", how, name, strings.Join(eps, ", ")), data)
 				s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "chose " + name})

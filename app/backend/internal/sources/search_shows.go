@@ -630,26 +630,18 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 	clashes := func(i int) bool { return slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return taken[id] }) }
 	var full []int // over their Source's limit: they wait for what no other Release fills
 	var room []*sourceFullError
-	hold := func() {
-		for k, i := range full {
-			if clashes(i) {
-				vs[i].Outcome = "passed_over"
-				vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room[k].why})
-				continue
-			}
-			holdForLimit(&vs[i], room[k], now)
-			for _, id := range vs[i].SlotIDs {
-				taken[id] = true
-			}
-			out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: true})
+	take := func(i int, held bool) {
+		vs[i].Outcome = "chosen"
+		if held {
+			vs[i].Outcome = "held"
 		}
-		full, room = nil, nil
+		for _, id := range vs[i].SlotIDs {
+			taken[id] = true
+		}
+		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
 	}
+	var later []int // held longer than a better Release of the same Slots waits for room
 	for _, i := range order {
-		// A stalled Release does not take the place of one that only waits for room.
-		if len(full) > 0 && givesWay(vs[i], now) {
-			hold()
-		}
 		if clashes(i) {
 			continue
 		}
@@ -660,19 +652,36 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 			full, room = append(full, i), append(room, f)
 			continue
 		}
+		waits := false
+		for k, j := range full {
+			waits = waits || sentLater(vs[i], room[k].until, now) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return slices.Contains(vs[j].SlotIDs, id) })
+		}
+		if waits {
+			later = append(later, i)
+			continue
+		}
 		held := vs[i].PolicyHold || vs[i].HoldUntil != nil && now.Before(*vs[i].HoldUntil)
-		vs[i].Outcome = "chosen"
-		if held {
-			vs[i].Outcome = "held"
-		} else if !all[i].taken { // a taken one is counted in the store already
+		if !held && !all[i].taken { // a taken one is counted in the store already
 			picked[all[i].src.ID]++
 		}
-		for _, id := range vs[i].SlotIDs {
-			taken[id] = true
-		}
-		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
+		take(i, held)
 	}
-	hold()
+	for k, i := range full {
+		if clashes(i) {
+			vs[i].Outcome = "passed_over"
+			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room[k].why})
+			continue
+		}
+		holdForLimit(&vs[i], room[k], now)
+		take(i, true)
+	}
+	for _, i := range later {
+		if clashes(i) {
+			vs[i].Outcome = "passed_over"
+			continue
+		}
+		take(i, true)
+	}
 	return out
 }
 

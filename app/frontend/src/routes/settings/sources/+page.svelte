@@ -407,17 +407,20 @@
 					</Field>
 			</details>
 			{#if form.protocol === 'torrent' || form.format === 'site'}
-				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours)} data-testid="so-seed-goal">
+				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours || form.pack_ratio)} data-testid="so-seed-goal">
 					<summary>{t('settings.sources.seedGoal')}</summary>
-					<p class="hint">{t('settings.sources.seedGoalHint')}</p>
+					<p class="hint">{t('settings.sources.seedGoalHint')}{#if Math.max(Number(form.seed_ratio), Number(form.pack_ratio)) >= 1000 || Math.max(Number(form.seed_hours), Number(form.pack_hours)) >= 8760}{' '}{t('settings.sources.seedNoLimit')}{/if}</p>
 						<Field id="so-seed-ratio" label={t('settings.sources.seedRatio')}>
-							<input id="so-seed-ratio" class="input" type="number" min="0" max="1000" step="0.1" bind:value={form.seed_ratio} data-testid="so-seed-ratio" />
+							<input id="so-seed-ratio" class="input" type="number" min="0" max="1000" step="any" bind:value={form.seed_ratio} data-testid="so-seed-ratio" />
 						</Field>
 						<Field id="so-seed-hours" label={t('settings.sources.seedHours')} unit={t('health.unit.hours')}>
-							<input id="so-seed-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.seed_hours} data-testid="so-seed-hours" />
+							<input id="so-seed-hours" class="input" type="number" min="0" max="8760" step="any" bind:value={form.seed_hours} data-testid="so-seed-hours" />
+						</Field>
+						<Field id="so-pack-ratio" label={t('settings.sources.packRatio')}>
+							<input id="so-pack-ratio" class="input" type="number" min="0" max="1000" step="any" bind:value={form.pack_ratio} data-testid="so-pack-ratio" />
 						</Field>
 						<Field id="so-pack-hours" label={t('settings.sources.packHours')} unit={t('health.unit.hours')}>
-							<input id="so-pack-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.pack_hours} data-testid="so-pack-hours" />
+							<input id="so-pack-hours" class="input" type="number" min="0" max="8760" step="any" bind:value={form.pack_hours} data-testid="so-pack-hours" />
 						</Field>
 				</details>
 			{/if}
