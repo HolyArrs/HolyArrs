@@ -139,6 +139,7 @@ type Manager struct {
 	early            map[int64]earlyMark     // the last look at each multi-episode torrent, by download id
 	recovery         map[int64]*recoveryMark // re-send passes after a Downloader answers again, by Downloader id
 	recoverySeen     map[int64]bool          // Downloaders the first look after a start has counted
+	unconfirmed      map[warnKey]time.Time   // when each unconfirmed send was last logged
 }
 
 // missCount is how many syncs in a row a download was missing, the snapshot
