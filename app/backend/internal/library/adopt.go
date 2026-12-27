@@ -275,20 +275,16 @@ var ReFolderYear = regexp.MustCompile(`^(.+?)[\s._-]*[(\[]?((?:18|19|20)\d{2})[)
 
 // matchFolder looks a folder up at the metadata source.
 func matchFolder(ctx context.Context, md metadata.Provider, folder string) (string, int, []AdoptMatch, error) {
-	if m := reTMDBTag.FindStringSubmatch(folder); m != nil {
-		mv, err := metadata.Movie{}, metadata.ErrNotFound
-		if id := TagID(m); id != "" {
-			mv, err = md.Movie(ctx, id)
+	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
+	if tag := reTMDBTag.FindStringSubmatch(folder); tag != nil {
+		m, _, err := movieByTag(ctx, md, tag)
+		if err == nil {
+			return m.Name, m.Year, []AdoptMatch{m}, nil
 		}
-		if err == nil && mv.IDs["tmdb"] != "" {
-			return mv.Name, mv.Year, []AdoptMatch{{TMDB: mv.IDs["tmdb"], Name: mv.Name, Year: mv.Year, Score: 1, Poster: mv.Poster}}, nil
-		}
-		if err != nil && !errors.Is(err, metadata.ErrNotFound) {
-			name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
+		if !errors.Is(err, metadata.ErrNotFound) {
 			return name, year, nil, err
 		}
 	}
-	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
 	ms, err := md.Search(ctx, name, year)
 	if err == nil && len(ms) == 0 && year != 0 {
 		ms, err = md.Search(ctx, name, 0)
@@ -400,7 +396,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	p.Offset, p.Total = len(all)-len(todo), len(all)
 	total := min(len(todo), p.Limit)
 	defer func() { ReportScan(ctx, len(p.Folders), total) }()
-	ahead := startAhead(ctx, md, scanLookups(todo, p.Limit, known, fold), func(n string) string { return taggedLookup(lf.Path, n) })
+	ahead := startAhead(ctx, md, scanLookups(todo, p.Limit, known, fold), lf.Path)
 	defer ahead.close()
 	evidenceBudget := scanEvidenceRequests
 	for _, name := range todo {
@@ -447,7 +443,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			continue
 		}
 		ahead.wait(ctx, name)
-		name, year, ms, err := matchCandidateWithBudget(ctx, md, taggedLookup(lf.Path, name), &evidenceBudget)
+		name, year, ms, err := matchMovieFolder(ctx, md, name, c.Main, &evidenceBudget)
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()
@@ -464,7 +460,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			continue
 		}
 		c.ParsedName, c.ParsedYear = name, year
-		libraryFirst(ctx, db, lf.ID, ms)
+		LibraryFirst(ms, func(m AdoptMatch) (int64, error) { return TitleByTMDB(ctx, db, m.TMDB) })
 		if len(ms) > 0 && ms[0].Score >= MatchUnsure {
 			c.Match = &ms[0]
 			c.Others = append(c.Others, ms[1:]...)

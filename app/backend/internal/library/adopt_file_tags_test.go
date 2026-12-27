@@ -2,157 +2,211 @@ package library
 
 import (
 	"context"
-	"database/sql"
-	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-func taggedFiles(t *testing.T, files map[string]int) string {
-	t.Helper()
-	root := t.TempDir()
-	for name, size := range files {
-		p := filepath.Join(root, filepath.FromSlash(name))
-		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(p, make([]byte, size), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	return root
+func tagMovie(id, name string, year int, imdb string, other ...string) metadata.Movie {
+	return metadata.Movie{Name: name, Year: year, OtherNames: other, IDs: map[string]string{"tmdb": id, "imdb": imdb}}
 }
 
-// A folder without an id tag is looked up by the tag on its movie file.
-func TestFileNameIDTag(t *testing.T) {
-	for _, tc := range []struct {
-		folder, want string
-		files        map[string]int
-	}{
-		{"8½ (1963)", " {tmdb-422}", map[string]int{"8½ (1963) {tmdb-422} [Bluray-1080p].mp4": 10}},
-		{"Tony (2010)", " {tmdb-32904}", map[string]int{"Tony (2010) {tmdb-32904} {edition-Uncut}[Bluray-1080p].mp4": 10}},
-		{"Heat (1995)", " {tmdb-949}", map[string]int{"Heat [imdbid-tt0113277] [tmdbid-949].mkv": 10}},
-		{"Heat (1995)", " {imdb-tt0113277}", map[string]int{"Heat [imdb-tt0113277].mkv": 10}},
-		// The File decides: the biggest video that is no extra.
-		{"Heat (1995)", " {tmdb-949}", map[string]int{"Heat {tmdb-949}.mkv": 20, "Other {tmdb-1}.mkv": 10, "Featurettes/Making {tmdb-2}.mkv": 30}},
-		{"Heat (1995)", "", map[string]int{"Heat.mkv": 20, "Other {tmdb-1}.mkv": 10}},
-		// No brackets, no tag; a folder's own tag wins; extras only.
-		{"Heat (1995)", "", map[string]int{"Heat tmdb 949.mkv": 10}},
-		{"Heat (1995) {tmdb-5}", "", map[string]int{"Heat {tmdb-949}.mkv": 10}},
-		{"Heat (1995)", "", map[string]int{"Trailers/Heat {tmdb-949}.mkv": 10}},
-		{"Genre/Heat (1995)", " {tmdb-949}", map[string]int{"Heat {tmdb-949}.mkv": 10}},
+// Which tag counts: the File's, in brackets, when the folder has none.
+func TestFileIDTag(t *testing.T) {
+	for _, tc := range []struct{ folder, file, want string }{
+		{"8½ (1963)", "8½ (1963) {tmdb-422} [Bluray-1080p].mp4", "tmdb:422"},
+		{"Tony (2010)", "Tony (2010) {tmdb-32904} {edition-Uncut}[Bluray-1080p].mp4", "tmdb:32904"},
+		{"Heat (1995)", "Heat [imdbid-tt0113277] [tmdbid-949].mkv", "tmdb:949"},
+		{"Heat (1995)", "Heat [imdb-tt0113277].mkv", "imdb:tt0113277"},
+		{"Genre/Heat (1995)", "Heat {tmdb-949}.mkv", "tmdb:949"},
+		{"Heat (1995)", "Heat tmdb 949.mkv", ""},
+		{"Heat (1995)", "Heat {tvdb-949}.mkv", ""},
+		{"Heat (1995)", "Heat {tmdb-tt0113277}.mkv", ""},
+		{"Heat (1995) {tmdb-5}", "Heat {tmdb-949}.mkv", ""},
 	} {
-		files := map[string]int{}
-		for name, size := range tc.files {
-			files[tc.folder+"/"+name] = size
+		got := ""
+		if tag := fileTag(tc.folder, tc.folder+"/"+tc.file); tag != nil {
+			got = TagID(tag)
 		}
-		if got := taggedLookup(taggedFiles(t, files), tc.folder); got != tc.folder+tc.want {
-			t.Errorf("%s %v: looked up as %q", tc.folder, tc.files, got)
+		if got != tc.want {
+			t.Errorf("%s/%s: %q, want %q", tc.folder, tc.file, got, tc.want)
 		}
+	}
+	if fileTag("Heat {tmdb-949}.mkv", "Heat {tmdb-949}.mkv") != nil || fileTag("Heat (1995)", "") != nil {
+		t.Error("a loose video and a folder without a video have no file tag")
 	}
 }
 
-// The reporter's folders: the file's tag decides, a tag nobody knows falls
-// back to the name, and [REC]² keeps [REC].
-func TestScanByFileNameIDTag(t *testing.T) {
-	md := &metadata.Static{Movies: []metadata.Movie{
-		{Name: "The Rats: A Witcher Tale", Year: 2025, IDs: map[string]string{"tmdb": "1"}},
-		{Name: "RATS!", Year: 2025, IDs: map[string]string{"tmdb": "1208022"}},
-	}}
-	root := taggedFiles(t, map[string]int{
-		"RATS! (2025)/RATS! (2025) {tmdb-1208022} [Bluray-1080p].mp4": 10,
-		"Gone (2025)/RATS! {tmdb-999999999}.mp4":                      10,
-	})
-	_, _, ms, err := matchCandidate(context.Background(), md, taggedLookup(root, "RATS! (2025)"))
-	if err != nil || len(ms) != 1 || ms[0].TMDB != "1208022" {
-		t.Fatalf("%+v %v", ms, err)
-	}
-	name, year, _, err := matchCandidate(context.Background(), md, taggedLookup(root, "Gone (2025)"))
-	if err != nil || name != "Gone" || year != 2025 {
-		t.Fatalf("%q %d %v", name, year, err)
-	}
-	if name, year := FolderName("[REC]² (2009)"); name != "[REC] ²" || year != 2009 {
-		t.Fatalf("%q %d", name, year)
-	}
-}
-
-// Two movies of one name and year: the one already in the Library is offered,
-// as a copy. With none or both there, the order stays.
-func TestLibraryBreaksTie(t *testing.T) {
+// The scan reads the tag, and what each folder comes out as.
+func TestScanFileIDTag(t *testing.T) {
 	s := open(t)
-	ctx := context.Background()
+	lf := addFolder(t, s)
 	md := &metadata.Static{Movies: []metadata.Movie{
-		{Name: "Tony", Year: 2010, IDs: map[string]string{"tmdb": "502304"}},
-		{Name: "Tony", Year: 2010, IDs: map[string]string{"tmdb": "32904"}},
+		tagMovie("1", "Tony", 2010, ""), tagMovie("2", "Tony", 2010, "tt0000002"), tagMovie("949", "Heat", 1995, "tt0113277"),
+		tagMovie("348", "Alien", 1979, ""), tagMovie("406", "Hate", 1980, "", "La Haine"), tagMovie("9", "V/H/S/94", 2021, ""),
 	}}
-	main := addFolder(t, s)
-	second, err := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie", Label: "Drive 2"}, nil, domain.System)
+	for path, body := range map[string]string{
+		"Tony (2010)/Tony (2010) {tmdb-2}.mkv":          "a",
+		"Tony Two (2010)/Tony {imdb-tt0000002}.mkv":     "a",
+		"V+H+S+94 (2023)/V H S 94 (2021) {tmdb-9}.mkv":  "a",
+		"La Haine (1995)/La Haine {tmdb-406}.mkv":       "a",
+		"Heat (1995)/Alien (1979) {tmdb-348}.mkv":       "a",
+		"Heat [1995]/Heat {tmdb-99999999}.mkv":          "a",
+		"Heat.1995/Heat.mkv":                            "bigger",
+		"Heat.1995/Other {tmdb-348}.mkv":                "a",
+		"Heat - 1995/Heat {tmdb-949}.mkv":               "a",
+		"Heat - 1995/Featurettes/Making {tmdb-348}.mkv": "bigger",
+	} {
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(path)), body)
+	}
+	p, err := PlanAdopt(context.Background(), s.Read(), md, lf.ID)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, f := range []string{main.Path, second.Path} {
-		writeFile(t, filepath.Join(f, "Tony (2010)", "Tony.2010.1080p.BluRay.mkv"), "t")
+	got := byFolder(p)
+	for folder, want := range map[string]struct{ status, tmdb string }{
+		"Tony (2010)":     {"matched", "2"},
+		"Tony Two (2010)": {"matched", "2"},
+		"V+H+S+94 (2023)": {"matched", "9"},
+		"La Haine (1995)": {"matched", "406"}, // by its other name
+		"Heat (1995)":     {"unsure", "348"},  // another movie's file: a person looks
+		"Heat [1995]":     {"matched", "949"}, // nobody knows the id: the name
+		"Heat.1995":       {"matched", "949"}, // the File has no tag
+		"Heat - 1995":     {"matched", "949"}, // extras don't count
+	} {
+		if c := got[folder]; c.Status != want.status || c.Match == nil || c.Match.TMDB != want.tmdb {
+			t.Errorf("%s: %s %+v", folder, c.Status, c.Match)
+		}
 	}
-	scan := func(folder int64) AdoptCandidate {
-		p, err := PlanAdopt(ctx, s.Read(), md, folder)
+	if o := got["Heat (1995)"].Others; len(o) == 0 || o[0].TMDB != "949" {
+		t.Errorf("the folder's own movie is offered next: %+v", o)
+	}
+	if name, year := FolderName("[REC]² (2009)"); name != "[REC] ²" || year != 2009 {
+		t.Errorf("%q %d", name, year)
+	}
+}
+
+// A guess is never taken for one more copy of a movie in the Library: not
+// ticked for a 4K folder, not recorded on it in the same folder, not for a
+// loose file. Once a person says it is, it is.
+func TestGuessIsNoCopy(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	main, pr4k := addFolder(t, s), fourKRules(t, s)
+	uhd, err := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie", Label: "Movies 4K", DefaultPickRules: &pr4k}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("949", "Heat", 1995, "")}}
+	writeFile(t, filepath.Join(main.Path, "Heat (1995)", "Heat.1995.mkv"), "h")
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}}, domain.System)
+	id := res[0].TitleID
+	for _, root := range []string{main.Path, uhd.Path} {
+		writeFile(t, filepath.Join(root, "Heat (2025)", "Heat.2025.2160p.mkv"), "n")
+	}
+	writeFile(t, filepath.Join(uhd.Path, "Heat (2024).mkv"), "l")
+	writeFile(t, filepath.Join(uhd.Path, "Heat (1995)", "Heat.1995.2160p.mkv"), "s")
+	scan := func(lf mediafiles.LibraryFolder) (map[string]AdoptCandidate, int) {
+		t.Helper()
+		p, err := PlanAdopt(ctx, s.Read(), md, lf.ID)
 		if err != nil {
 			t.Fatal(err)
 		}
-		return byFolder(p)["Tony (2010)"]
+		svc.recordPlanCopies(ctx, lf, &p, domain.System)
+		var n int
+		if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE relative_path LIKE 'Heat (2025)%'").Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return byFolder(p), n
 	}
-	if c := scan(second.ID); c.Status != "unsure" || c.Match.TMDB != "502304" {
-		t.Fatalf("none in the Library: %+v", c)
+	for _, lf := range []mediafiles.LibraryFolder{main, uhd} {
+		got, recorded := scan(lf)
+		c := got["Heat (2025)"]
+		if c.Status != "unsure" || c.TitleID != 0 || c.Version != "" || !strings.HasPrefix(c.Why, "best match Heat (1995) at ") || recorded != 0 {
+			t.Errorf("%s: %d recorded, %+v", lf.Path, recorded, c)
+		}
 	}
-	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
-	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Tony (2010)", TMDB: "32904"}}, domain.System); res[0].Error != "" {
-		t.Fatalf("adopt %+v", res)
+	got, _ := scan(uhd)
+	if c := got["Heat (1995)"]; c.Status != "version" || c.Version != "4K" || c.TitleID != id {
+		t.Errorf("a sure match is still a copy: %+v", c)
 	}
-	c := scan(second.ID)
-	if c.Status != "version" || c.Match.TMDB != "32904" || len(c.Others) != 1 || c.Others[0].TMDB != "502304" {
-		t.Fatalf("one in the Library: %+v", c)
+	if c := got["Heat (2024).mkv"]; c.Status != "unsure" || c.TitleID != 0 {
+		t.Errorf("loose: %+v", c)
 	}
-	// A copy still waiting for its file in the scanned folder is what the
-	// folder brings; a copy with a file there makes it an extra copy.
-	copyOf := func(title int64, label string) *mediafiles.Version {
-		v := versionsOf(t, s, title)[0]
-		v.ID, v.IsMain, v.FourK, v.LibraryFolderID, v.FolderName, v.Label = 0, false, false, second.ID, "", label
-		return &v
+	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Heat (2025)", TMDB: "949"}}, domain.System); !res[0].ExtraCopies {
+		t.Fatalf("a person's choice: %+v", res[0])
 	}
-	wait := copyOf(c.TitleID, PlainCopyLabel)
-	if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "versions", wait, domain.System); return err }); err != nil {
-		t.Fatal(err)
+	if got, recorded := scan(main); got["Heat (2025)"].Status != "in_library" || recorded != 1 {
+		t.Errorf("chosen before: %d recorded, %+v", recorded, got["Heat (2025)"])
 	}
-	if c := scan(second.ID); c.Match.TMDB != "32904" {
-		t.Fatalf("waiting copy: %+v", c)
-	}
-	// Both in the Library: the order stays.
-	writeFile(t, filepath.Join(main.Path, "Tony Two (2010)", "Tony.2010.720p.mkv"), "o")
-	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Tony Two (2010)", TMDB: "502304"}}, domain.System); res[0].Error != "" {
-		t.Fatalf("adopt the other %+v", res)
-	}
-	// The first result has a copy in the scanned folder, the second none
-	// there: the order still stays.
-	other, err := TitleByTMDB(ctx, s.Read(), "502304")
+}
+
+// Two movies of one name and year: the one in the Library comes first, and
+// a person still checks which one it is.
+func TestScanTieLibraryFirst(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	main, pr4k := addFolder(t, s), fourKRules(t, s)
+	uhd, err := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie", Label: "Movies 4K", DefaultPickRules: &pr4k}, nil, domain.System)
 	if err != nil {
 		t.Fatal(err)
 	}
-	full := copyOf(other, "Drive 2")
-	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		if _, err := tx.Exec("DELETE FROM versions WHERE id = ?", wait.ID); err != nil {
-			return err
-		}
-		_, err := database.Insert(tx, "versions", full, domain.System)
-		return err
-	}); err != nil {
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("1", "Tony", 2010, ""), tagMovie("2", "Tony", 2010, "")}}
+	for _, root := range []string{main.Path, uhd.Path} {
+		writeFile(t, filepath.Join(root, "Tony (2010)", "Tony.2010.mkv"), "t")
+	}
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Tony (2010)", TMDB: "2"}}, domain.System); res[0].Error != "" {
+		t.Fatal(res[0].Error)
+	}
+	p, err := PlanAdopt(ctx, s.Read(), md, uhd.ID)
+	if err != nil {
 		t.Fatal(err)
 	}
-	if c := scan(second.ID); c.Match.TMDB != "502304" {
-		t.Fatalf("both in the Library: %+v", c)
+	if c := byFolder(p)["Tony (2010)"]; c.Status != "unsure" || c.Match.TMDB != "2" || len(c.Others) != 1 || c.Others[0].TMDB != "1" {
+		t.Fatalf("%+v %+v", c, c.Match)
+	}
+}
+
+func TestLibraryFirst(t *testing.T) {
+	for _, tc := range []struct{ in, owned, want string }{
+		{"abc", "", "abc"}, {"abc", "a", "abc"}, {"abc", "b", "bac"}, {"abc", "c", "cab"},
+		{"abc", "bc", "abc"}, {"abc", "ab", "abc"}, {"abX", "X", "abX"}, {"", "", ""},
+	} {
+		var ms []AdoptMatch
+		for _, r := range tc.in {
+			m := AdoptMatch{TMDB: string(r), Score: 1}
+			if r == 'X' {
+				m.Score = 0.95
+			}
+			ms = append(ms, m)
+		}
+		LibraryFirst(ms, func(m AdoptMatch) (int64, error) { return int64(strings.Count(tc.owned, m.TMDB)), nil })
+		got := ""
+		for _, m := range ms {
+			got += m.TMDB
+		}
+		if got != tc.want {
+			t.Errorf("%q owning %q: %q", tc.in, tc.owned, got)
+		}
+	}
+}
+
+// The read ahead asks for what the scan will ask for.
+func TestPrefetchFileIDTag(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, filepath.Join(root, "A (2001)", "A {tmdb-7}.mkv"), "a")
+	writeFile(t, filepath.Join(root, "B (2002)", "B {imdb-tt0000008}.mkv"), "a")
+	writeFile(t, filepath.Join(root, "C (2003)", "C.mkv"), "a")
+	for rel, want := range map[string]string{"A (2001)": "/movie/7", "B (2002)": "/find/tt0000008", "C (2003)": "/search/movie", "D (2004) {imdb-tt0000009}": "/find/tt0000009", "Gone (2005)": "/search/movie"} {
+		if got := movieRead(root, rel).Path; got != want {
+			t.Errorf("%s: %s", rel, got)
+		}
 	}
 }

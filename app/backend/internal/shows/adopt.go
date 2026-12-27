@@ -240,6 +240,10 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		}
 		parsed, year, ms, err := matchShowFolder(ctx, src, path.Base(name))
 		c.ParsedName, c.ParsedYear = parsed, year
+		library.LibraryFirst(ms, func(m library.AdoptMatch) (int64, error) {
+			source, id, _ := strings.Cut(m.ID, ":")
+			return library.ShowByIDs(ctx, db, map[string]string{"tmdb": m.TMDB, source: id})
+		})
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()

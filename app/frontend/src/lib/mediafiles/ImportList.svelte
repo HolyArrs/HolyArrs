@@ -6,7 +6,7 @@
 	import ImportFolderFiles from './ImportFolderFiles.svelte';
 	import { importKey } from './adopt-parts.ts';
 	import { canAdopt, fileName, score, sureName, type AdoptCandidate } from './organise.ts';
-	import { bannerTitle, folderParts, matchOptions, placeText, needsLook, pickedOf, statusLabel, type ImportView, type Named } from './import-view.ts';
+	import { bannerTitle, folderParts, matchOptions, placeText, needsLook, pickOwned, pickedOf, statusLabel, type ImportView, type Named } from './import-view.ts';
 	import { bytes } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -82,6 +82,7 @@
 	}
 
 	function pillText(f: AdoptCandidate): string {
+		if (pickOwned(sel[f.folder], named)) return statusLabel('version', kind);
 		const label = statusLabel(f.status, kind);
 		return f.match && (f.status === 'matched' || (f.status === 'unsure' && !sureName(f))) ? `${label} · ${score(f.match.score)}` : label;
 	}
@@ -96,7 +97,7 @@
 {/snippet}
 
 {#snippet pill(f: AdoptCandidate)}
-	<span class="pill {f.status === 'matched' || f.status === 'version' ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
+	<span class="pill {f.status === 'matched' || f.status === 'version' || pickOwned(sel[f.folder], named) ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
 {/snippet}
 
 {#snippet titleLine(f: AdoptCandidate, big = false)}

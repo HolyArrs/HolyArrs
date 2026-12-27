@@ -442,11 +442,11 @@
 		}
 	}
 
-	function use(folder: string, m: { key: string; name: string; year?: number; poster?: string }) {
+	function use(folder: string, m: { key: string; name: string; year?: number; poster?: string; title_id?: number }) {
 		const id = m.key;
 		if (!id) return;
 		sel[folder] = id;
-		named[id] = { name: m.name, year: m.year, poster: m.poster };
+		named[id] = { name: m.name, year: m.year, poster: m.poster, owned: !!m.title_id };
 		ticked[folder] = true;
 		lookFor = null;
 	}
@@ -687,9 +687,9 @@
 				{#each found as m (m.key)}
 					<li>
 						<span class="small">{m.name}{m.year ? ` (${m.year})` : ''}</span>
-						{#if m.title_id}
-							<span class="xs muted">{t('mediafiles.adopt.inLibrary')}</span>
-						{:else}
+						{#if m.title_id}<span class="xs muted have">{t('mediafiles.adopt.inLibrary')}</span>{/if}
+						<!-- A movie or show already there gets this folder as another copy; an artist has one folder. -->
+						{#if !m.title_id || kind !== 'music'}
 							<Button variant="plain" onclick={() => lookFolder && use(lookFolder.folder, m)}>{t('library.byHand.useThis')}</Button>
 						{/if}
 					</li>
@@ -767,6 +767,7 @@
 		min-height: 44px;
 		padding: var(--s-1) 0;
 	}
+	.found .have { margin-inline-start: auto; text-align: end; }
 	.found li + li { border-top: 1px solid var(--line); }
 	.end {
 		justify-content: flex-end;

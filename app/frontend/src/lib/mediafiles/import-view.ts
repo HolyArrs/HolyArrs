@@ -7,7 +7,7 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 export type ImportView = 'rows' | 'banners' | 'posters' | 'overview';
 export type ImportFilter = 'all' | AdoptStatus;
 /** A title picked by a lookup, kept by its id so the folder shows what was chosen. */
-export type Named = { name: string; year?: number; poster?: string };
+export type Named = { name: string; year?: number; poster?: string; /** Already in the Library: the folder comes in as another copy. */ owned?: boolean };
 /** What a folder shows for its pick: the scan's match, one of its others, or a looked-up title. */
 export type Picked = { name: string; year?: number; score?: number; poster: string };
 type BannerTitle = Pick<TitleView, 'kind' | 'name' | 'ids' | 'artist' | 'artwork' | 'backdrop' | 'logo'>;
@@ -109,6 +109,11 @@ export function statusLabel(s: AdoptStatus, kind: 'movie' | 'show' | 'music' = '
 	if (s === 'never_add') return t('mediafiles.adopt.neverAdd');
 	if (s === 'no_video') return t(kind === 'music' ? 'mediafiles.adopt.noAudio' : 'mediafiles.adopt.noVideo');
 	return t(`mediafiles.adopt.${s}`);
+}
+
+/** The folder's pick was looked up and is in the Library already. */
+export function pickOwned(id: string | undefined, named: Record<string, Named>): boolean {
+	return !!id && !!named[id]?.owned;
 }
 
 /** A folder can be ticked once it can be adopted and has a pick. */

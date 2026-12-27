@@ -490,7 +490,8 @@ func (t *TMDB) Movie(ctx context.Context, id string) (Movie, error) {
 		if !strings.HasPrefix(v, "tt") || strings.ContainsAny(v, "/?#") {
 			return Movie{}, ErrNotFound
 		}
-		b, err := t.get(ctx, "/find/"+url.PathEscape(v), url.Values{"external_source": {"imdb_id"}})
+		rd := IMDbFindRead(v)
+		b, err := t.get(ctx, rd.Path, rd.Query)
 		if err != nil {
 			return Movie{}, err
 		}

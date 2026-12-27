@@ -21,11 +21,16 @@ import (
 // AnotherVersion marks the scanned folder c, whose match is the title id
 // already in the Library from another Library folder, to come in as another
 // Version of it. A loose file, or a title with a Version in lf already,
-// stays in_library.
+// stays in_library. A match that is only a guess is unsure instead: a person
+// says first whether the folder is that title.
 func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediafiles.LibraryFolder, id int64, kind string) {
 	c.Status, c.Why, c.TitleID = "in_library", "this "+kind+" is already in the Library in another folder", id
 	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? ORDER BY id", id)
+	doubt := matchDoubt(c)
 	if err != nil || c.Loose {
+		if doubt != "" {
+			c.Status, c.Why, c.TitleID = "unsure", doubt, 0
+		}
 		return
 	}
 	label := cmp.Or(lf.Label, filepath.Base(lf.Path))
@@ -43,6 +48,10 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 			continue
 		}
 		if v.LibraryFolderID == lf.ID {
+			if doubt != "" && !copyRecorded(ctx, db, c, v.ID) {
+				c.Status, c.Why, c.TitleID, c.replaces = "unsure", doubt, 0, 0
+				return
+			}
 			c.Why = "this " + kind + " already has a Version in this Library folder; its videos are recorded as extra copies"
 			c.extraOf = v
 			return
@@ -50,6 +59,10 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 		if strings.EqualFold(v.Label, label) {
 			label = cmp.Or(lf.Label, filepath.Base(lf.Path)) // a third folder on 4K Pick rules
 		}
+	}
+	if doubt != "" {
+		c.Status, c.Why, c.TitleID, c.replaces = "unsure", doubt, 0, 0
+		return
 	}
 	c.Status, c.Version = "version", label
 	c.Why = fmt.Sprintf("this %s is already in the Library in another folder; adopting brings this folder in as its %s Version", kind, label)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bannerTitle, canTick, folderParts, placeText, findFolders, lookFail, matchOptions, pickedOf, readImportView, sortFolders, statusCounts, statusLabel, tickCounts, tickState } from './import-view.ts';
+import { bannerTitle, canTick, folderParts, placeText, findFolders, lookFail, matchOptions, pickedOf, pickOwned, readImportView, sortFolders, statusCounts, statusLabel, tickCounts, tickState } from './import-view.ts';
 import type { AdoptCandidate } from './organise.ts';
 
 const f = (folder: string, over: Partial<AdoptCandidate> = {}): AdoptCandidate => ({
@@ -81,6 +81,10 @@ describe('pickedOf and matchOptions', () => {
 		expect(matchOptions(dup, '1')).toEqual([{ value: '1', label: 'X (2000) · 100%' }]);
 		expect(matchOptions(amelie, '99', { '99': { name: 'Amélie Two', year: 2020 } }).map((o) => o.label)).toEqual(['Amélie (2001) · 85%', 'Amelia (2009) · 50%', 'Amélie Two (2020)']);
 		expect(matchOptions(notes, undefined)).toEqual([]);
+	});
+	it('knows a looked-up title that is in the Library already (#2968)', () => {
+		const named = { '422': { name: '8½', year: 1963, owned: true }, '7': { name: 'Amelia' } };
+		expect(['422', '7', '949', undefined].map((id) => pickOwned(id, named))).toEqual([true, false, false, false]);
 	});
 	it('tells same-name artists apart by their disambiguation (#741)', () => {
 		const twin = f('Twin', { match: { id: 'mbid:a1', tmdb_id: '', name: 'Twin', year: 0, score: 1, disambiguation: 'UK punk band' }, others: [{ id: 'mbid:a2', tmdb_id: '', name: 'Twin', year: 0, score: 1, disambiguation: 'US rapper' }, { id: 'mbid:a3', tmdb_id: '', name: 'Twin', year: 0, score: 1 }] });
