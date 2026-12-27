@@ -288,16 +288,20 @@ func TestStoppedCheckPlacesNothing(t *testing.T) {
 // A video no episode fits keeps its download, also when a plugin hands back
 // only the files HolyArrs would import (#2571).
 func TestReplacementKeepsTheExtraVideo(t *testing.T) {
-	for name, give := range map[string]func(CheckAsk) []string{
-		"what would be imported": func(a CheckAsk) []string { return a.Import },
-		"every video":            func(a CheckAsk) []string { return a.Files },
+	for name, c := range map[string]struct {
+		give func(CheckAsk) []string
+		ext  string
+	}{
+		"what would be imported": {func(a CheckAsk) []string { return a.Import }, ".mkv"},
+		"every video":            {func(a CheckAsk) []string { return a.Files }, ".mkv"},
+		"every video, converted": {func(a CheckAsk) []string { return a.Files }, ".mp4"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w := showSetup(t, []int{1, 2}, "Copper.Valley.S01E01.mkv", "Copper.Valley.S01E02.mkv", "Copper.Valley.S01E05.mkv")
 			out := mediaTemp(t)
 			im := &Importer{Store: w.s, Check: func(_ context.Context, ask CheckAsk) CheckAnswer {
-				for _, f := range give(ask) {
-					write(t, filepath.Join(out, filepath.Base(f)), 512)
+				for _, f := range c.give(ask) {
+					write(t, filepath.Join(out, strings.TrimSuffix(filepath.Base(f), ".mkv")+c.ext), 512)
 				}
 				return CheckAnswer{Answer: CheckReplace, Dir: out}
 			}}
@@ -318,6 +322,14 @@ func TestReplacementKeepsTheExtraVideo(t *testing.T) {
 				if st.Unmatched && !strings.HasPrefix(st.SourceFile, w.dl) {
 					t.Fatalf("waits for %s, not for the download's file", st.SourceFile)
 				}
+			}
+			extra := filepath.Join(w.dl, packName, "Copper.Valley.S01E05.mkv")
+			rs, err := im.ImportByHand(context.Background(), []ByHandItem{{Path: extra, SlotID: w.slots[3]}}, domain.System)
+			if err != nil || rs[0].Outcome != "placed" {
+				t.Fatalf("by hand %+v %v", rs, err)
+			}
+			if left, err := mediafiles.UnmatchedWaiting(context.Background(), w.s.Read(), []int64{w.dlID}); err != nil || len(left) != 0 {
+				t.Fatalf("placed by hand and still waiting: %v %v", left, err)
 			}
 		})
 	}
