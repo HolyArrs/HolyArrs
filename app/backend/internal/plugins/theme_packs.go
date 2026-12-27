@@ -217,7 +217,7 @@ func (t *ThemePacks) Install(ctx context.Context, id string) error {
 		return fmt.Errorf("%s is already being installed", id)
 	}
 	defer t.release(id)
-	en, packed, err := t.fetchListed(ctx, id, func(en Entry) bool {
+	en, packed, err := t.fetchListed(ctx, t.fetcher(), id, func(en Entry) bool {
 		t.mu.Lock()
 		defer t.mu.Unlock()
 		cur, had := t.load().Packs[id]
@@ -229,10 +229,10 @@ func (t *ThemePacks) Install(ctx context.Context, id string) error {
 	return t.keep(packed, id, en.Version, themeSourceRepo)
 }
 
-// fetchListed downloads the newest listed pack for id and checks it against
+// fetchListed downloads the newest listed pack for id with from and checks it against
 // the signed list's hash. When have says the listed entry is already held,
 // nothing is downloaded and the pack is nil.
-func (t *ThemePacks) fetchListed(ctx context.Context, id string, have func(Entry) bool) (Entry, []byte, error) {
+func (t *ThemePacks) fetchListed(ctx context.Context, from *Engine, id string, have func(Entry) bool) (Entry, []byte, error) {
 	list, err := t.fetchList(ctx)
 	if err != nil {
 		return Entry{}, nil, err
@@ -261,7 +261,7 @@ func (t *ThemePacks) fetchListed(ctx context.Context, id string, have func(Entry
 		}
 		rel = "themes/" + id + "-" + en.Version + ext
 	}
-	body, err := t.fetcher().fetchBody(ctx, rel, maxThemePack)
+	body, err := from.fetchBody(ctx, rel, maxThemePack)
 	if err != nil {
 		return en, nil, err
 	}
