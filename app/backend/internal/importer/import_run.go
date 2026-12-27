@@ -188,19 +188,11 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	// Release the global file lock while unpacking RAR archives (slow disk I/O),
 	// then re-acquire and re-verify the download and slot state before placing.
-	// The lock is kept when a cut-off run, of this download or of another one, may
-	// have set the old copy aside while the Library still names its old place. A
-	// title removed meanwhile, files kept, would leave the only copy to the clean-up
-	// of the holding folder.
-	nothingAside := len(prior) == 0
-	if nothingAside && sl.FileID != nil {
-		var f mediafiles.File
-		err := database.Get(ctx, db, "files", *sl.FileID, &f)
-		if err == nil {
-			_, err = os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
-		}
-		nothingAside = err == nil
-	}
+	// The lock is kept when a cut-off run, of this download or of another one of the
+	// title, may have set an old copy aside while the Library still names its old
+	// place. A title removed meanwhile, files kept, would leave the only copy to the
+	// clean-up of the holding folder.
+	nothingAside := len(prior) == 0 && !copyAside(ctx, db, it.TitleID)
 	if nothingAside {
 		unlock()
 		unlock = func() {}
