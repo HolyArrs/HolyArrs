@@ -300,6 +300,11 @@ test('opening a set shows no unsaved change, and putting a switch back clears it
 	await page.locator('#pr-replace-small').uncheck();
 	await expect(bar).toHaveCount(0);
 
+	// Leaving the empty blocked group box adds nothing.
+	await page.locator('#pr-group-add').focus();
+	await page.locator('#pr-group-add').blur();
+	await expect(bar).toHaveCount(0);
+
 	// A saved set that prefers torrents, with first off, opens unchanged too.
 	await page.getByRole('radio', { name: 'Torrent' }).click();
 	await bar.getByRole('button', { name: 'Save' }).click();
