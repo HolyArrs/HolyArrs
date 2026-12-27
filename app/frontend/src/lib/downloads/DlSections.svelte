@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { snapshotView } from '#lib/ui/history-view.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { registerPageTopbar } from '#lib/core/top-crumbs.svelte.ts';
 	// Downloads page body: a header strip with speed and time left, status tabs with sub-options, the list, the detail pane and the selection bars.
@@ -117,6 +118,14 @@
 	let srcOn = $state<'' | 'usenet' | 'torrent'>('');
 	const bySource = $derived(srcOn ? searched.filter((r) => protocolOf(r) === srcOn) : searched);
 	let trackOn = $state('');
+	snapshotView({
+		id: 'downloads-filters',
+		capture: () => null,
+		data: () => ({ kindOn, srcOn, trackOn, term: dlScope.term }),
+		restore: (_, filters) => {
+			if (filters) ({ kindOn, srcOn, trackOn, term: dlScope.term } = filters);
+		}
+	});
 	const trackOpts = $derived(trackerOptions(bySource));
 	const trackHosts = $derived(trackOpts.filter((o) => o.key.startsWith('host:')));
 	const trackProblems = $derived(bySource.filter((r) => r.tracker_problem).length);

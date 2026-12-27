@@ -308,7 +308,11 @@
 	$effect(() => {
 		if (session.s.state === 'signed_in') void loadUISettings();
 	});
-	onNavigate((navigation) => (theater.landing || intoSearch(navigation) || fromLogin(navigation) ? undefined : navigateWithTransition(navigation)));
+	onNavigate((navigation) => {
+		const route = navigation.to?.route.id;
+		const returningToList = navigation.type === 'popstate' && (route === '/requests' || route === '/downloads');
+		if (!returningToList && !theater.landing && !intoSearch(navigation) && !fromLogin(navigation)) return navigateWithTransition(navigation);
+	});
 	// The loading screen from app.html leaves once the session is known; slow page changes get a small one.
 	$effect(() => {
 		if (session.s.state !== 'unknown') void tick().then(loaderReady);

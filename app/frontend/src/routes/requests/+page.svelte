@@ -20,7 +20,8 @@
 	import { loadProfile, kidLabel, watchlistLine } from '#lib/accounts/index.ts';
 	import { partsNow } from '#lib/mediafiles/index.ts';
 	import type { AskLimit } from '#lib/requests/index.ts';
-	import { goto, snapshot } from '$app/navigation';
+	import { goto } from '$app/navigation';
+	import { snapshotView } from '#lib/ui/history-view.ts';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { proxied } from '#lib/core/tmdb-image.ts';
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
@@ -53,12 +54,14 @@
 	const onKinds = $derived(limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
 	// Asked by: one person's asks (0 is everyone's), for the Inbox filter.
 	let person = $state(0);
-	let restored = false;
-	snapshot({ id: 'requests-list', capture: () => ({ tab, apTab, kind, person, count: asks.length }),
-		restore: (place) => {
+	let restored = $state(false);
+	snapshotView({ id: 'requests-list', capture: () => ({ tab, apTab, kind, person, count: asks.length }),
+		data: () => loaded && !error ? $state.snapshot({ asks, more, served, loaded }) : undefined,
+		restore: (place, data) => {
 			restored = true;
 			({ tab, apTab, kind, person } = place);
-			if (place.count > asks.length) void load(false, place.count);
+			if (data) ({ asks, more, served, loaded } = data);
+			if (data || place.count > asks.length) void load(!!data, place.count);
 			else if (loaded) void fillTab();
 		}
 	});
@@ -306,14 +309,12 @@
 			askLive.slotSoon = undefined;
 		};
 	});
-
 	// A dl patch with rows in it means a download moved; one read for a burst of them.
 	const askLiveCtx = {
 		get approver() { return approver; },
 		load,
 	};
 	const askLive = createAskLive(askLiveCtx);
-
 	// Take back asks first in a confirm sheet.
 	const takeBackFlowCtx = {
 		get takingBack() { return takingBack; },
@@ -354,7 +355,6 @@
 			.catch(() => {})
 			.finally(() => (reading = false));
 	});
-
 	// The member cards (people who cannot approve) speak the approvers' card language: the title's wide art (its backdrop, an artist's photo, else the poster blurred), then a glass panel with the status and its lines.
 	$effect(() => {
 		if (!approver) for (const a of shown.slice(0, 16)) wantDetails(a);
@@ -557,7 +557,7 @@
 			{#each shown as a, i (a.id)}
 				{@const wide = proxied(askCards.wideOf(a)) || null}
 				{@const photo = a.kind === 'artist' ? proxied(artistPhoto(a)) || null : null}
-				<li class="mc rise" animate:glide class:hl={selectedId === a.id} class:waiting={!!pending[a.id]} class:answered={a.state === 'turned_down'} style="--i: {i}" data-testid="ask" data-ask-id={a.id}>
+				<li class="mc" class:rise={!restored} animate:glide class:hl={selectedId === a.id} class:waiting={!!pending[a.id]} class:answered={a.state === 'turned_down'} style="--i: {i}" data-testid="ask" data-ask-id={a.id}>
 					<div class="ban" class:noart={!wide && !photo && !a.poster}>
 						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" />{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
 					</div>
@@ -624,7 +624,7 @@
 					/>
 				{:else}
 					<!-- Approvers: Cards (every width). -->
-					<RequestsBoard {ctx} />
+					<RequestsBoard {ctx} {restored} />
 				{/if}
 			</PageLoader>
 		{/if}

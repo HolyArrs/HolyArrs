@@ -5,7 +5,7 @@
 	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { snapshot } from '$app/navigation';
+	import { snapshotView } from '#lib/ui/history-view.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { dlScope } from '#lib/core/search-field.svelte.ts';
 	import { api, message } from '#lib/core/api.ts';
@@ -50,9 +50,12 @@
 	const ownMax = 5000;
 	let ownLimit = $state(100);
 	// A position in older downloads needs the same number of rows on return.
-	snapshot({ id: 'downloads-pages', capture: () => ({ ownLimit, outsideLimit }),
-		restore: (limits) => {
-			if (ownLimit === limits.ownLimit && outsideLimit === limits.outsideLimit) return;
+	snapshotView({ id: 'downloads-pages', capture: () => ({ ownLimit, outsideLimit }),
+		data: () => loaded && !error ? $state.snapshot({ rows, imports, titles, titlesReady, clientHealth, upTotal, moreOutside, outsideRest, ownRest, spaceWaits, torrent, loaded }) : undefined,
+		restore: (limits, data) => {
+			const changed = ownLimit !== limits.ownLimit || outsideLimit !== limits.outsideLimit;
+			if (data && (!loaded || changed)) ({ rows, imports, titles, titlesReady, clientHealth, upTotal, moreOutside, outsideRest, ownRest, spaceWaits, torrent, loaded } = data);
+			if (!changed) return;
 			({ ownLimit, outsideLimit } = limits);
 			void load();
 		}
@@ -156,7 +159,6 @@
 		if (r.client_item) return [];
 		return r.id < 0 ? decisions.items.filter((d) => d.slot_id === -r.id) : (decisionsByDownload.get(r.id) ?? []);
 	}
-
 	// When the open row goes away (its decision was settled), its details close.
 	$effect(() => {
 		if (loaded && openId && !allRows.some((r) => r.id === openId)) openId = 0;
@@ -283,7 +285,6 @@
 			.catch(() => soon())
 			.finally(() => rereading.delete(id));
 	}
-
 	// Live news comes often while something downloads: read again at most once every 400 ms.
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	function soon() {
@@ -654,7 +655,6 @@
 			limitBusy = false;
 		}
 	}
-
 	// The Downloads search field (DlFind) filters this page while it is open.
 	$effect(() => {
 		dlScope.on = true;

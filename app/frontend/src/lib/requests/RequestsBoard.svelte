@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { snapshot } from '$app/navigation';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { bareNames, personText, shownPerson } from '#lib/core/plain.ts';
 	import PersonText from '#lib/ui/PersonText.svelte';
@@ -19,7 +20,7 @@
 	import { clearScope } from './remove-flow.svelte.ts';
 	import { qualityTag } from './quality-row.ts';
 	import { watchlistLine } from '../accounts/index.ts';
-	import { onDestroy, tick } from 'svelte';
+	import { onDestroy, onMount, tick } from 'svelte';
 	import { fade, fly, slide } from 'svelte/transition';
 	import { cubicIn, cubicOut } from 'svelte/easing';
 	import { agoLong, dateTime } from '../core/format.ts';
@@ -28,11 +29,16 @@
 	import { proxied } from '../core/tmdb-image.ts';
 	import type { Ask } from '../core/types.ts';
 
-	let { ctx }: { ctx: BoardCtx } = $props();
+	let { ctx, restored = false }: { ctx: BoardCtx; restored?: boolean } = $props();
+	let firstFrame = true;
+	onMount(() => {
+		const frame = requestAnimationFrame(() => (firstFrame = false));
+		return () => cancelAnimationFrame(frame);
+	});
 
 	// Reduced motion: Svelte transitions and the cards' reflow run in no time.
 	const reduced = () => reducedMotion();
-	const ms = (d: number) => (reduced() ? 0 : d);
+	const ms = (d: number) => (reduced() || (restored && firstFrame) ? 0 : d);
 	const waiting = (a: Ask) => ctx.approver && a.state === 'asked' && !ctx.isPending(a.id);
 	// A failed ask can still be declined, so the person who asked hears back.
 	const failed = (a: Ask) => ctx.approver && askTab(a) === 'failed' && !ctx.isPending(a.id);
@@ -109,6 +115,7 @@
 	const statusOf = (a: Ask) => lifeOf(a).label.split(' · ')[0];
 	// The picked status belongs to one tab: it clears when the tab changes by any path, and when it no longer exists in that tab.
 	let statusPick = $state<{ tab: ApproverTab | ''; word: string }>({ tab: '', word: '' });
+	snapshot({ id: 'requests-status-filter', capture: () => $state.snapshot(statusPick), restore: (value) => (statusPick = value) });
 	/** The statuses in one tab, in the page's order (Processing: failed first). */
 	const flow = () => ['waiting', 'upcoming', 'searching', 'downloading', 'importing', 'processing', 'ready'].map((k) => t(`requests.life.${k}`));
 	const statusesIn = (t: ApproverTab) => {

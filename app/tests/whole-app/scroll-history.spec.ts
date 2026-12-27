@@ -15,8 +15,6 @@ const downloads: DownloadRow[] = Array.from({ length: 80 }, (_, i) => ({
 	size: 100, updated_at: stamp, can_act: false
 }));
 
-test.use({ reducedMotion: 'reduce' });
-
 async function navLink(page: Page, path: string) {
 	const link = page.locator(`a[href="${path}"]`).filter({ visible: true }).first();
 	if (!(await link.isVisible())) await page.getByRole('button', { name: /^Manage\b/ }).click();
@@ -27,14 +25,24 @@ function lateRead() {
 	let resolve!: () => void;
 	const promise = new Promise<void>((done) => { resolve = done; });
 	let held = false;
-	return { hold: () => (held = true), release: resolve, wait: () => held ? promise : undefined };
+	let pending = false;
+	return {
+		hold: () => (held = true),
+		release: resolve,
+		pending: () => pending,
+		wait: () => {
+			if (!held) return;
+			pending = true;
+			return promise;
+		}
+	};
 }
 
 async function positionOf(el: Locator) {
 	return el.evaluate((node) => node.scrollTop);
 }
 
-test('Back to Requests waits for cards and a new visit starts at the top', async ({ page, isMobile }) => {
+test('Back restores Requests before its refresh and a new visit starts at the top', async ({ page, isMobile }) => {
 	const read = lateRead();
 	await page.route('**/api/v1/asks?limit=200', async (route) => {
 		await read.wait();
@@ -58,8 +66,9 @@ test('Back to Requests waits for cards and a new visit starts at the top', async
 	try {
 		await page.goBack();
 		await expect(page).toHaveURL(/\/requests$/);
-		await expect(request).toHaveCount(0);
-		expect(await positionOf(doc)).toBeLessThan(saved);
+		await expect.poll(read.pending).toBe(true);
+		await expect(request).toBeInViewport();
+		await expect.poll(async () => Math.abs(await positionOf(doc) - saved)).toBeLessThanOrEqual(2);
 	} finally {
 		read.release();
 	}
@@ -74,7 +83,7 @@ test('Back to Requests waits for cards and a new visit starts at the top', async
 	expect(await positionOf(doc)).toBe(0);
 });
 
-test('Back to Downloads restores the table offset and a new visit starts at the top', async ({ page }) => {
+test('Back restores the Downloads table before its refresh and a new visit starts at the top', async ({ page }) => {
 	const read = lateRead();
 	await page.route('**/api/v1/downloads/view?limit=100&outside_limit=2000', async (route) => {
 		await read.wait();
@@ -112,8 +121,8 @@ test('Back to Downloads restores the table offset and a new visit starts at the 
 	try {
 		await page.goBack();
 		await expect(page).toHaveURL(/\/downloads\?show=progress$/);
-		await expect(page.getByTestId('dl-line')).toHaveCount(0);
-		expect(await positionOf(table)).toBe(0);
+		await expect.poll(read.pending).toBe(true);
+		await expect.poll(async () => Math.abs(await positionOf(table) - saved)).toBeLessThanOrEqual(2);
 	} finally {
 		read.release();
 	}
