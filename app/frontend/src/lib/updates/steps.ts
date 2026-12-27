@@ -1,0 +1,73 @@
+// What the server says about an update, and what the update screen makes of it. No page parts here, so it is tested by itself.
+import { plainVersion } from './update-notice.ts';
+
+export type Mode = 'off' | 'ask' | 'auto';
+export type Progress = { phase: string; version?: string; message?: string; /** About going back, not an update. */ back?: boolean; got?: number; size?: number };
+export type InstallView = {
+	available: boolean;
+	mode: Mode;
+	mode_locked: boolean;
+	check_on: boolean;
+	/** HOLYARRS_OFFLINE is on: the check cannot be turned on. */
+	offline?: boolean;
+	source: 'image' | 'update';
+	previous?: string;
+	launch: { rollback?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
+	progress: Progress;
+	ready?: string;
+	one_way?: boolean;
+	/** An update or going back runs now, not only a download. */
+	installing?: boolean;
+	running: string;
+};
+
+export const same = (a: string | undefined, b: string | undefined) => !!a && !!b && plainVersion(a) === plainVersion(b);
+
+/** Whether Update can install `version` here. Not in a build without the updater, not with HOLYARRS_UPDATES=off, and not a version this install went back from. */
+export function canInstall(v: InstallView, version: string | undefined): boolean {
+	return v.available && v.check_on && !(v.mode_locked && v.mode === 'off') && !same(v.launch.left, version);
+}
+
+export type Verdict = { is: 'on' | 'done' | 'one-way' | 'cut' } | { is: 'failed'; why: string } | { is: 'rolled-back'; why: string };
+
+/** What an answer means for an update from `from` to `to` that the page follows. */
+export function verdict(run: { from: string; to: string }, v: InstallView): Verdict {
+	if (!same(v.running, run.from)) return { is: 'done' };
+	if (v.progress.phase === 'failed') return { is: 'failed', why: v.progress.message ?? '' };
+	if (v.installing) return { is: 'on' };
+	if (v.launch.rollback && same(v.launch.left, run.to)) return { is: 'rolled-back', why: v.launch.rollback };
+	if (v.ready && v.one_way) return { is: 'one-way' };
+	return { is: 'cut' };
+}
+
+/** What /healthz says while the server is away: '' when it answers as usual. */
+export type Away = '' | 'gone' | 'starting' | 'updating' | 'failed';
+export function awayFrom(status: number, body: string): Away {
+	if (status === 0 || [502, 504, 521, 522, 523, 524].includes(status)) return 'gone';
+	try {
+		const state = (JSON.parse(body) as { state?: string }).state;
+		if (state === 'starting' || state === 'updating' || state === 'failed') return state;
+	} catch {
+		// The app's own answer is plain text.
+	}
+	return '';
+}
+
+export type StepId = 'downloading' | 'checking' | 'waiting' | 'copying' | 'restarting' | 'data';
+export type Step = { id: StepId; is: 'done' | 'now' | 'todo' };
+
+/** The step an answer is about ('' when it says nothing new). */
+export function stepOf(phase: string, away: Away): StepId | '' {
+	if (away) return away === 'updating' ? 'data' : 'restarting';
+	if (phase === 'starting') return 'restarting';
+	return phase === 'downloading' || phase === 'checking' || phase === 'waiting' || phase === 'copying' || phase === 'restarting' ? phase : '';
+}
+
+const ORDER: StepId[] = ['downloading', 'checking', 'waiting', 'copying', 'restarting', 'data'];
+
+/** The list on the screen: the steps every update has, plus waiting, copying and getting the data ready once they came up. */
+export function stepList(now: StepId, seen: readonly StepId[], back: boolean): Step[] {
+	const always: StepId[] = back ? ['restarting'] : ['downloading', 'checking', 'restarting'];
+	const at = ORDER.indexOf(now);
+	return ORDER.filter((id) => always.includes(id) || seen.includes(id)).map((id) => ({ id, is: ORDER.indexOf(id) < at ? 'done' : id === now ? 'now' : 'todo' }));
+}

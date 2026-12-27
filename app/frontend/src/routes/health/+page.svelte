@@ -7,7 +7,7 @@
 	import { checkMetadata, metadataHealth } from '#lib/metadata/index.ts';
 	import type { HealthChecks, HealthStates, ScheduleRow } from '#lib/health/index.ts';
 	import type { OutsideList } from '#lib/requests/index.ts';
-	import { Updates } from '#lib/updates/index.ts';
+	import { startUpdate, Updates } from '#lib/updates/index.ts';
 	import { HealthSections as Sections, buildRows, groupRows, type StatusInput, type StatusRow } from '#lib/health/index.ts';
 	import { onMount } from 'svelte';
 	import { markCopiesExpected } from '#lib/alerts/index.ts';
@@ -220,7 +220,7 @@
 				<div class="body">
 					{#if error}<LoadError hasData message={error} onretry={retry} />
 					{:else if failedText}<LoadError hasData message={failedText} onretry={retry} />{/if}
-					<Sections {groups} {tab} ontab={setTab} {canAct} {busy} oncheck={check} oncopies={copies} oncheckall={checkAll} {reader} {failed} {hidden} {checkRuns}>
+					<Sections {groups} {tab} ontab={setTab} {canAct} {busy} oncheck={check} oncopies={copies} oncheckall={checkAll} onupdate={startUpdate} {reader} {failed} {hidden} {checkRuns}>
 						{#snippet updates(p)}<Updates {...p} />{/snippet}
 					</Sections>
 				</div>

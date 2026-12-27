@@ -13,10 +13,10 @@
 	import '../app.css';
 	// Retro and own themes may ask for Anton titles; the browser fetches the file only when a page uses it.
 	import '#lib/ui/anton.css';
-	import { onMount, setContext, tick, type Snippet } from 'svelte';
+	import { onMount, setContext, tick, untrack, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
-	import { hideReconnecting, loaderReady, navEnded, navWatch, pollVisible, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
+	import { hideReconnecting, HOLD_MS, loaderReady, navEnded, navWatch, pollVisible, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
 	import ReconnectPill from './(frame)/ReconnectPill.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Words from '#lib/ui/Words.svelte';
@@ -61,6 +61,7 @@
 	import { forgetPluginPages, pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
+	import { flow, reloadWhenFree, takeWord, UpdateScreen, updateTold } from '#lib/updates/index.ts';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
 	import {
 		buildNav,
@@ -319,6 +320,18 @@
 	// Back after a restart: ask at once whether it was an update, so the next page change loads the new app
 	// in full (SvelteKit does that once it knows) instead of waiting for the minute check.
 	onMount(() => live.on('resync', () => void updated.check().catch(() => {})));
+	// The server says when it restarts on another version: every open page shows that and comes back by itself.
+	onMount(() => live.on('update', updateTold));
+	// A page that slept through the update, or whose person gets no live events, loads the new version in a free moment.
+	$effect(() => {
+		if (updated.current && shellVisible) return reloadWhenFree(() => !!flow.run);
+	});
+	// This page reloaded for an update: say so once the loading screen has left.
+	$effect(() => {
+		if (!shellVisible) return;
+		const w = untrack(takeWord);
+		if (w) setTimeout(() => toasts.push(t(w.back ? 'updates.flow.back' : 'updates.flow.done', { version: w.version }), 'ok', w.back ? {} : { action: { label: t('updates.releases.title'), run: () => void goto(to('/health?tab=updates')) } }), HOLD_MS);
+	});
 	beforeNavigate((nav) => {
 		if (!nav.willUnload) navWatch(nav.complete, () => navigating.to !== null);
 		leaving();
@@ -702,6 +715,7 @@
 <ThemeParticles />
 <ToastList />
 {#if session.s.state === 'signed_in'}<LanguagePackNotice />{/if}
+{#if session.s.state === 'signed_in'}<UpdateScreen />{/if}
 <AskHost />
 <Theater />
 

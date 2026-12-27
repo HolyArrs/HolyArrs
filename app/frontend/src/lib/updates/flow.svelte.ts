@@ -1,0 +1,241 @@
+// One update from the press to the new version. The page asks once, opens the Updates tab, starts the update and follows it over the restart; the update screen (UpdateScreen.svelte) draws what `flow.run` says.
+import { goto } from '$app/navigation';
+import { page, updated } from '$app/state';
+import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { serverWords } from '#lib/core/i18n/server-words.ts';
+import { ask } from '#lib/ui/ask.svelte.ts';
+import { api, ApiError, message } from '../core/api.ts';
+import { appPath, to as path } from '../core/paths.ts';
+import { session } from '../core/session.svelte.ts';
+import { leaveWord } from './new-build.ts';
+import { awayFrom, canInstall, same, stepOf, verdict, type Away, type InstallView, type StepId } from './steps.ts';
+import { plainVersion } from './update-notice.ts';
+
+export type Run = {
+	from: string;
+	/** '' when this page only knows that HolyArrs is updating. */
+	to: string;
+	back: boolean;
+	step: StepId;
+	seen: StepId[];
+	/** What it waits for. */
+	what: string;
+	got: number;
+	size: number;
+	away: Away;
+	/** When the server went away, 0 while it answers. */
+	awayAt: number;
+	hidden: boolean;
+	/** What the server says when it can't start. */
+	why: string;
+	/** Why it ended without the new version. */
+	end: string;
+	/** Another person's update, on a page that may not read its steps. */
+	guest: boolean;
+	at: number;
+};
+
+export const flow = $state<{ run: Run | null; view: InstallView | null }>({ run: null, view: null });
+
+const EVERY = 1000;
+const TAB = '/health?tab=updates';
+let timer: ReturnType<typeof setTimeout> | undefined;
+let asking = false;
+
+/** Closing hides the screen; the update goes on. Not once the server restarts, and not while going back. */
+export const canHide = (r: Run) => !!r.end || (!r.back && !r.guest && !r.away && r.step !== 'restarting' && r.step !== 'copying');
+
+export function hide(): void {
+	const r = flow.run;
+	if (!r || !canHide(r)) return;
+	if (r.end) flow.run = null;
+	else r.hidden = true;
+}
+
+/** Every Update button: asks once, opens the Updates tab and starts there. */
+export async function startUpdate(latest?: string): Promise<void> {
+	const r = flow.run;
+	if (r && !r.end) return void (r.hidden = false);
+	if (asking) return;
+	asking = true;
+	try {
+		const v = session.can('users') ? await read().catch(() => null) : null;
+		if (!v) return void (await openTab());
+		// This page is older than the server: that update is done already.
+		if (same(v.running, latest)) return arrive(v.running, false);
+		if (v.installing) return follow(v);
+		const version = v.ready || latest;
+		if (!version || !canInstall(v, version)) return void (await openTab());
+		const once = v.ready && v.one_way ? `\n\n${t('updates.inApp.oneWay')}` : '';
+		if (!(await ask(t('updates.flow.ask', { version: plainVersion(version) }) + once, { yes: t('health.sx.update') }))) return;
+		await openTab();
+		await press(v.running, version);
+	} finally {
+		asking = false;
+	}
+}
+
+/** Try again on the screen: the person said yes already. */
+export async function retry(): Promise<void> {
+	const r = flow.run;
+	if (r?.end && !r.back) await press(r.from, r.to);
+}
+
+async function press(from: string, version: string): Promise<void> {
+	begin(from, version, false);
+	try {
+		take(await api.post<InstallView>('/app/update/install'));
+	} catch (e) {
+		// No answer at all may still mean it started: the next look tells.
+		if (e instanceof ApiError && e.status && flow.run) flow.run.end = message(e);
+	}
+}
+
+/** Follows an update or going back that runs already (started on another page, by itself, or from Go back). */
+export function follow(v: InstallView): void {
+	if (flow.run && !flow.run.end) return;
+	const back = !!v.progress.back;
+	begin(v.running, (back ? v.previous : v.progress.version) ?? '', back);
+	take(v);
+}
+
+/** The server tells every open page right before it restarts. */
+export function told(x: unknown): void {
+	const e = (x && typeof x === 'object' ? x : {}) as { from?: string; version?: string; back?: boolean };
+	if (typeof e.from !== 'string') return;
+	const r = flow.run;
+	if (r && !r.end) {
+		r.hidden = false;
+		return;
+	}
+	// On the way back `version` is the one being left.
+	begin(e.from, e.back ? '' : (e.version ?? ''), !!e.back, !session.can('settings'));
+}
+
+function begin(from: string, to: string, back: boolean, guest = false): void {
+	const step: StepId = back || guest ? 'restarting' : 'downloading';
+	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, at: Date.now() };
+	document.addEventListener('visibilitychange', look);
+	next(EVERY);
+}
+
+function next(ms: number): void {
+	clearTimeout(timer);
+	timer = setTimeout(tick, ms);
+}
+
+// Timers barely run in a hidden tab or on a locked phone, so coming back looks at once.
+function look(): void {
+	if (document.visibilityState === 'visible' && flow.run && !flow.run.end) next(0);
+}
+
+const read = () => api.alone<InstallView>('/app/update/install', AbortSignal.timeout(6000));
+
+async function tick(): Promise<void> {
+	const r = flow.run;
+	if (!r || r.end) return document.removeEventListener('visibilitychange', look);
+	if (r.guest) await guestLook(r);
+	else
+		try {
+			take(await read());
+		} catch (e) {
+			// Signed out meanwhile: the sign-in page takes over.
+			if (e instanceof ApiError && e.status === 401) flow.run = null;
+			else goneOr(r, await health());
+		}
+	if (flow.run === r) next(EVERY);
+}
+
+async function plain(p: string): Promise<[number, string]> {
+	const res = await fetch(path(p), { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+	return [res.status, await res.text()];
+}
+
+async function health(): Promise<Away> {
+	try {
+		const [status, body] = await plain('/healthz');
+		return awayFrom(status, body);
+	} catch {
+		return 'gone';
+	}
+}
+
+function goneOr(r: Run, away: Away): void {
+	r.away = away;
+	if (!away) return void (r.awayAt = 0);
+	r.awayAt ||= Date.now();
+	r.hidden = false;
+	go(r, stepOf('', away));
+	// It can't open the data: every address then says why, in a line of plain text.
+	if (away === 'failed') void plain('/api/v1/version').then(([status, why]) => { if (status === 503) r.why = serverWords(why.trim()); }, () => {});
+	else r.why = '';
+}
+
+function go(r: Run, step: StepId | ''): void {
+	if (!step) return;
+	r.step = step;
+	if (!r.seen.includes(step)) r.seen.push(step);
+	if (step === 'restarting') r.hidden = false;
+}
+
+function take(v: InstallView): void {
+	flow.view = v;
+	const r = flow.run;
+	if (!r || r.end) return;
+	const said = verdict(r, v);
+	switch (said.is) {
+		case 'done':
+			return arrive(v.running, r.back);
+		case 'failed':
+			r.end = serverWords(said.why) || t('updates.flow.cut');
+			break;
+		case 'rolled-back':
+			r.end = t('updates.inApp.rolledBack', { text: said.why });
+			break;
+		case 'cut':
+			r.end = t('updates.flow.cut');
+			break;
+		case 'one-way':
+			void oneWay(r);
+			return;
+		case 'on':
+			r.away = r.why = '';
+			r.awayAt = 0;
+			r.what = v.progress.message ?? '';
+			r.got = v.progress.got ?? 0;
+			r.size = v.progress.size ?? 0;
+			r.to = (r.back ? v.previous : v.progress.version) ?? r.to;
+			go(r, stepOf(v.progress.phase, ''));
+			return;
+	}
+	r.away = '';
+	r.hidden = false;
+}
+
+// Only known once the version is there, so it is asked then.
+async function oneWay(r: Run): Promise<void> {
+	flow.run = null;
+	if (await ask(t('updates.inApp.oneWay'), { yes: t('health.sx.update'), danger: true })) await press(r.from, r.to);
+}
+
+// Somebody without the Settings right sees that HolyArrs is away, and gets the new pages once it is back.
+async function guestLook(r: Run): Promise<void> {
+	const away = await health();
+	const was = r.awayAt;
+	goneOr(r, away);
+	if (away) return;
+	r.awayAt = was;
+	if (await updated.check().catch(() => false)) return location.reload();
+	// Back on the same version, or it never left.
+	if (was || Date.now() - r.at > 30_000) flow.run = null;
+}
+
+function arrive(version: string, back: boolean): void {
+	leaveWord({ version: plainVersion(version), back });
+	flow.run = null;
+	location.reload();
+}
+
+async function openTab(): Promise<void> {
+	if (appPath(page.url.pathname) !== '/health' || page.url.searchParams.get('tab') !== 'updates') await goto(path(TAB));
+}
