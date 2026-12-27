@@ -6,7 +6,7 @@ level: Setup
 
 Make new movies, shows and music appear in Plex, Jellyfin, Emby or Silo right after import.
 
-HolyArrs tells the server to look at a folder again after it imports, renames or deletes files there.
+HolyArrs tells the server to look at a folder again after it imports, renames, moves or deletes files there.
 
 ## Before you start
 
@@ -203,6 +203,8 @@ The card shows the last check or the last error. Each update also lands in [Hist
 <details class="ha-more"><summary>How updates are sent</summary>
 
 HolyArrs waits 10 s and gathers every changed folder before it sends, so renaming a whole show is one update.
+
+When a title moves to another Library folder, or its own folder gets a new name, the server hears about both places: the new one counts as a rename, the old one as a delete.
 
 A movie in a flat Library folder (no folder per title) has no folder of its own, so HolyArrs tells the server about the Library folder root. Plex scans that whole Library folder, Jellyfin refreshes the library with that folder, and Silo scans the root (also after a delete). Every change in a large flat library costs such a scan, gathered into one per 10 s batch.
 
