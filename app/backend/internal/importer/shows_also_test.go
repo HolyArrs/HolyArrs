@@ -18,7 +18,12 @@ import (
 func pickedByHand(t *testing.T, files ...string) showWorld {
 	t.Helper()
 	w := showSetup(t, []int{1}, files...)
-	alsoExec(t, w, `UPDATE downloads SET started_by = '{"kind":"user","id":1}'`)
+	// What the app records when a person picks a release; the send itself is a
+	// system job.
+	if err := w.s.AddEvent(context.Background(), &domain.Event{Actor: domain.System, Kind: "release_chosen_by_hand",
+		Summary: "Chosen by hand", Data: map[string]any{"release_id": w.relID}}); err != nil {
+		t.Fatal(err)
+	}
 	return w
 }
 

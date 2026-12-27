@@ -18,9 +18,15 @@ func (im *Importer) planShow(ctx context.Context, d *domain.Download, t *ShowTar
 	slotOf map[int64]int64, slots map[int64]*showSlot, early, dryRun bool, by domain.Actor) ([]mediafiles.PlanStep, error) {
 	t.videosComing, t.seen = videosComing(*d, cands, early), seenCands(*d)
 	t.oneVideo = videoFiles(cands)+t.videosComing == 1
-	if !early && !dryRun && d.StartedBy.Kind == "user" && d.PackFiles == nil && d.ReleaseID != nil && t.ReleaseName != "" {
-		if err := im.alsoWanted(ctx, d, t, cands, items, slotOf, slots, by); err != nil {
+	if !early && !dryRun && d.PackFiles == nil && d.ReleaseID != nil && t.ReleaseName != "" {
+		byHand, err := im.Store.HasEventFor(ctx, "release_chosen_by_hand", *d.ReleaseID)
+		if err != nil {
 			return nil, err
+		}
+		if byHand {
+			if err := im.alsoWanted(ctx, d, t, cands, items, slotOf, slots, by); err != nil {
+				return nil, err
+			}
 		}
 	}
 	return PlanEpisodes(cands, *t), nil
