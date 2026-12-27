@@ -315,6 +315,25 @@ type missingSlot struct {
 	held          bool // it waits only for a Source's picks limit
 }
 
+// limitWaitsOf lists the Slots of a season or album in one Version that wait
+// only for a Source's picks limit.
+func limitWaitsOf(ctx context.Context, q database.Lister, partID, versionID int64) ([]missingSlot, error) {
+	rows, err := q.QueryContext(ctx, "SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.part_id = ? AND s.version_id = ? AND "+mediafiles.LimitWaitSQL, partID, versionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []missingSlot
+	for rows.Next() {
+		sl := missingSlot{part: partID, ver: versionID, held: true}
+		if err := rows.Scan(&sl.id); err != nil {
+			return nil, err
+		}
+		out = append(out, sl)
+	}
+	return out, rows.Err()
+}
+
 // slotPartTx is the season or album a Slot belongs to, 0 for a movie.
 func slotPartTx(tx *sql.Tx, slotID int64) (part int64, err error) {
 	err = tx.QueryRow("SELECT COALESCE(i.part_id, 0) FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?", slotID).Scan(&part)

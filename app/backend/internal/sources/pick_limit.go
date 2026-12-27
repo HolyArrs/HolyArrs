@@ -407,6 +407,16 @@ func (s *Searcher) lookPastLimit(ctx context.Context, list []missingSlot, by dom
 	return out, err
 }
 
+// lookPastPart does the same for a season or album about to be searched: by a
+// person, or by a queued search after the feed held its Slots again.
+func (s *Searcher) lookPastPart(ctx context.Context, partID, versionID int64, by domain.Actor) error {
+	list, err := limitWaitsOf(ctx, s.Store.Read(), partID, versionID)
+	if err == nil && len(list) > 0 {
+		_, err = s.lookPastLimit(ctx, list, by)
+	}
+	return err
+}
+
 // letGoTx ends one Slot's wait for a limit and puts it back to looking.
 func letGoTx(tx *sql.Tx, slotID, releaseID int64, by domain.Actor) error {
 	if err := passOverHeldTx(tx, slotID, 0, by); err != nil {

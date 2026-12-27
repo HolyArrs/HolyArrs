@@ -735,3 +735,52 @@ func TestPickLimit_QueuedSearchRunsThoughHeldAgain(t *testing.T) {
 		t.Fatalf("slot %s, the other indexer's release %s", slotState(t, f).State, got.State)
 	}
 }
+
+// Search on a season or album that waits for one indexer's limit asks the others, by hand and for a queued search; with no room anywhere it waits again. Room at the same indexer stands for another one that has it.
+func TestPickLimit_SeasonAndAlbumSearchWhileWaiting(t *testing.T) {
+	for _, hand := range []bool{true, false} {
+		for _, otherHas := range []bool{true, false} {
+			want := mediafiles.SlotHeld
+			if otherHas {
+				want = mediafiles.SlotChosen
+			}
+			params := map[string]any{"by_hand": hand, "bulk": !hand}
+
+			eps := []string{"Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"}
+			f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return eps }}).start(t), nil)
+			fullSource(t, f.fixture, time.Minute)
+			params["version_id"] = f.verID
+			season := func() {
+				runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, params)
+			}
+			season()
+			if st := f.state(t, "S01E01"); st != mediafiles.SlotHeld {
+				t.Fatalf("episode %s, want it waiting", st)
+			}
+			if otherHas {
+				exec(t, f.fixture, "UPDATE sources SET limits = '{}'") // stands for another indexer with room
+			}
+			season()
+			if a, b := f.state(t, "S01E01"), f.state(t, "S01E02"); a != want || b != want {
+				t.Errorf("by hand %v, other has it %v: episodes %s and %s, want %s", hand, otherHas, a, b, want)
+			}
+
+			g := seedArtist(t, (&musicServer{answer: func(url.Values) []string { return []string{flac} }}).start(t))
+			fullSource(t, g.fixture, time.Minute)
+			delete(params, "version_id")
+			g.albumJob(t, &Searcher{Store: g.s}, lta, params)
+			if st := g.state(t, ltaTracks[0]); st != mediafiles.SlotHeld {
+				t.Fatalf("track %s, want it waiting", st)
+			}
+			if otherHas {
+				exec(t, g.fixture, "UPDATE sources SET limits = '{}'")
+			}
+			g.albumJob(t, &Searcher{Store: g.s}, lta, params)
+			for _, l := range ltaTracks {
+				if st := g.state(t, l); st != want {
+					t.Errorf("by hand %v, other has it %v: %s is %s, want %s", hand, otherHas, l, st, want)
+				}
+			}
+		}
+	}
+}

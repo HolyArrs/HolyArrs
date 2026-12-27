@@ -102,6 +102,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"skipped": mediafiles.ErrLookOnly.Error(), "version_id": ver.ID})
 		return nil
 	}
+	if !show {
+		if err := s.lookPastPart(ctx, part.ID, ver.ID, by); err != nil {
+			return err
+		}
+	}
 	set, err := s.loadAlbum(ctx, ti, ver, part)
 	if err != nil {
 		return err
