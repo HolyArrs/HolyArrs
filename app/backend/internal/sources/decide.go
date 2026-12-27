@@ -338,15 +338,11 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 				waits, room = i, full
 				continue
 			}
-			vs[i].Outcome = "passed_over"
-			vs[i].HoldUntil = nil
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: full.why})
+			passOverForLimit(&vs[i], full.why)
 			continue
 		}
 		if waits >= 0 {
-			vs[waits].Outcome = "passed_over"
-			vs[waits].HoldUntil = nil
-			vs[waits].Reasons = append(vs[waits].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room.why})
+			passOverForLimit(&vs[waits], room.why)
 		}
 		if i != top {
 			vs[i].Outcome = "chosen"

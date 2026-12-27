@@ -53,7 +53,7 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 			for _, id := range pk.slots {
 				closed[id], took[id] = true, true
 			}
-			if err == nil {
+			if err == nil && s.slotState(ctx, pk.slots[0]) == mediafiles.SlotHeld {
 				held++
 			}
 			continue

@@ -166,12 +166,44 @@ func lostToLimit(v mediafiles.Verdict) bool {
 	return v.Outcome == "passed_over" && n > 0 && v.Reasons[n-1].Rule == limitRule
 }
 
+// unlessFollowed takes back a winner that would only make the Slot wait for a
+// Source's limit while the Slot still has a Download of its own (a card to
+// decide on, a stalled torrent). Waiting would hide that Download: its files
+// could be cleaned up or never imported, with nothing sent in its place.
+func (s *Searcher) unlessFollowed(ctx context.Context, slotID int64, vs []mediafiles.Verdict, winner int) int {
+	if winner < 0 || limitWhy(vs[winner]) == "" || !s.followsDownload(ctx, append([]int64{slotID}, vs[winner].SlotIDs...)) {
+		return winner
+	}
+	passOverForLimit(&vs[winner], limitWhy(vs[winner]))
+	return -1
+}
+
+// followsDownload reports whether one of the Slots still waits on a Download of its own.
+func (s *Searcher) followsDownload(ctx context.Context, slotIDs []int64) bool {
+	ended := "s.active_download_id IS NULL"
+	if s.NoDownloadWaited != nil {
+		ended = s.NoDownloadWaited("s.active_download_id")
+	}
+	yes, err := anySlotFollows(ctx, s.Store.Read(), slotIDs, ended)
+	return err != nil || yes // when in doubt the Download's files come first
+}
+
+// passOverForLimit marks a verdict as passed over because its Source is full.
+func passOverForLimit(v *mediafiles.Verdict, why string) {
+	v.Outcome, v.HoldUntil = "passed_over", nil
+	v.Reasons = slices.DeleteFunc(slices.Clone(v.Reasons), func(r mediafiles.Reason) bool { return r.Rule == limitRule })
+	v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: why})
+}
+
 // sayLimit puts the limit as the reason of the Slots held for it and into the
 // Release's verdict. It reports whether the Release did not say it yet.
 func (s *Searcher) sayLimit(ctx context.Context, slotIDs []int64, releaseID int64, why string, by domain.Actor) (first bool, err error) {
 	reason, _ := json.Marshal(mediafiles.Reason{Step: "wait", Rule: limitRule, Effect: "hold", Detail: why})
 	err = s.Store.Write(ctx, func(tx *sql.Tx) (err error) {
 		for _, id := range slotIDs {
+			if st, err := slotStateTx(tx, id); err != nil || st != mediafiles.SlotHeld {
+				continue // a person chose for it meanwhile
+			}
 			if err := mediafiles.SetSlotReasonTx(tx, id, why, by); err != nil {
 				return err
 			}
@@ -184,11 +216,15 @@ func (s *Searcher) sayLimit(ctx context.Context, slotIDs []int64, releaseID int6
 
 // holdFull holds a Release that could not be chosen because its Source filled up
 // meanwhile, and says so. Any other error comes back unchanged, and a Slot taken
-// meanwhile is left alone.
+// meanwhile is left alone, and so is one that still has a Download of its own:
+// the search then puts it back where it was.
 func (s *Searcher) holdFull(ctx context.Context, err error, slotIDs []int64, releaseID int64, name string, by domain.Actor) error {
 	full := sourceFull(err)
 	if full == nil {
 		return err
+	}
+	if s.followsDownload(ctx, slotIDs) {
+		return nil
 	}
 	if err := s.settleHeldMany(ctx, slotIDs, releaseID, name, full.until, by); err != nil {
 		if errors.Is(err, ErrBusy) {

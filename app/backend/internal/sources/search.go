@@ -525,7 +525,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				return err
 			}
 			if !show {
-				winner = s.pickWinner(ctx, all, vs, now)
+				winner = s.unlessFollowed(ctx, slotID, vs, s.pickWinner(ctx, all, vs, now))
 			}
 			return nil
 		}

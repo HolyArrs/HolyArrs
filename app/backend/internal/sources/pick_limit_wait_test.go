@@ -648,3 +648,77 @@ func TestPickLimit_HistoryNamesIt(t *testing.T) {
 		t.Fatalf("%v %v", evs, err)
 	}
 }
+
+// ownDownload points the Slot at a Download of its own.
+func ownDownload(t *testing.T, f fixture, slotID int64, state string) (id int64) {
+	t.Helper()
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		d := &domain.Downloader{Name: "q", Adapter: "qbittorrent", Protocol: "torrent", URL: "http://q", Category: "c", PathMap: []domain.PathMap{}, AfterImport: "leave", State: "ok"}
+		if _, err := database.Insert(tx, "downloaders", d, domain.System); err != nil {
+			return err
+		}
+		dl := &domain.Download{DownloaderID: d.ID, SlotIDs: []int64{slotID}, ExternalID: "e", State: state, FilesSeen: []domain.SeenFile{}, StartedBy: domain.System}
+		var err error
+		id, err = database.Insert(tx, "downloads", dl, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	exec(t, f, "UPDATE slots SET active_download_id = ? WHERE id = ?", id, slotID)
+	return id
+}
+
+// A search from a decision card, or for a stalled download, that finds only a Release over the limit puts the Slot back:
+// waiting would hide its own Download, whose files the clean-up could then remove. One whose Download is over does wait.
+func TestPickLimit_NeverHidesTheSlotsOwnDownload(t *testing.T) {
+	for _, c := range []struct {
+		from     mediafiles.SlotState
+		download string
+		want     mediafiles.SlotState
+	}{
+		{mediafiles.SlotNeedsADecision, "finished", mediafiles.SlotNeedsADecision},
+		{mediafiles.SlotStalled, "stalled", mediafiles.SlotStalled},
+		{mediafiles.SlotFailed, "failed", mediafiles.SlotHeld},
+	} {
+		lf := &liveFeed{}
+		lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
+		f := seed(t, lf.url(t))
+		fullSource(t, f, time.Minute)
+		ownDownload(t, f, f.slotID, c.download)
+		exec(t, f, "UPDATE slots SET state = ?", string(c.from))
+		sr := &Searcher{Store: f.s, NoDownloadWaited: noDownloadWaited, DownloadLive: func(context.Context, int64) bool { return c.download == "stalled" }}
+		runKind(t, f, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, map[string]any{"by_hand": true})
+		sl := slotState(t, f)
+		if sl.State != c.want || sl.ActiveDownloadID == nil || sl.LastReason == nil || !strings.Contains(*sl.LastReason, mediafiles.LimitWords) {
+			t.Errorf("from %s: now %s because %v, want %s and the limit named", c.from, sl.State, sl.LastReason, c.want)
+		}
+	}
+}
+
+// The same for a season: its stalled episode goes back to stalled, the other one waits.
+func TestPickLimit_SeasonKeepsAStalledEpisode(t *testing.T) {
+	ts := &tvServer{answer: func(url.Values) []string {
+		return []string{"Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"}
+	}}
+	f := seedShow(t, ts.start(t), nil)
+	fullSource(t, f.fixture, time.Minute)
+	ownDownload(t, f.fixture, f.slots["S01E01"], "stalled")
+	exec(t, f.fixture, "UPDATE slots SET state = 'stalled' WHERE id = ?", f.slots["S01E01"])
+	sr := &Searcher{Store: f.s, NoDownloadWaited: noDownloadWaited, DownloadLive: func(context.Context, int64) bool { return true }}
+	runKind(t, f.fixture, sr, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, map[string]any{"version_id": f.verID, "by_hand": true})
+	if a, b := f.state(t, "S01E01"), f.state(t, "S01E02"); a != mediafiles.SlotStalled || b != mediafiles.SlotHeld {
+		t.Fatalf("stalled episode %s, the other %s", a, b)
+	}
+}
+
+// With Sources off a followed group's wait goes on.
+func TestPickLimit_GroupWaitOutlastsSourcesOff(t *testing.T) {
+	f, id, sr, sent, _ := groupSender(t)
+	sr.SourcesOn = func() bool { return false }
+	runKind(t, f, sr, jobs.KindSendGroup, &domain.Subject{Type: "group_release", ID: id}, nil)
+	var n int
+	_ = f.s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'send_group' AND state = 'queued'").Scan(&n)
+	if *sent != 0 || n != 1 {
+		t.Fatalf("sent %d, %d still waiting", *sent, n)
+	}
+}

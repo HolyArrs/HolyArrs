@@ -315,6 +315,13 @@ type missingSlot struct {
 	held          bool // it waits only for a Source's picks limit
 }
 
+// anySlotFollows reports whether one of the Slots points at a Download for which
+// the given SQL (Searcher.NoDownloadWaited) is not true.
+func anySlotFollows(ctx context.Context, q database.Querier, slotIDs []int64, ended string) (yes bool, err error) {
+	err = q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots s WHERE s.id IN (SELECT value FROM json_each(?)) AND NOT "+ended+")", jsonText(slotIDs)).Scan(&yes)
+	return yes, err
+}
+
 // slotPartTx is the season or album a Slot belongs to, 0 for a movie.
 func slotPartTx(tx *sql.Tx, slotID int64) (part int64, err error) {
 	err = tx.QueryRow("SELECT COALESCE(i.part_id, 0) FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?", slotID).Scan(&part)

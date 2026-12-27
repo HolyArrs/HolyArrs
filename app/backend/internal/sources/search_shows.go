@@ -667,9 +667,8 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		take(i, held)
 	}
 	for k, i := range full {
-		if clashes(i) {
-			vs[i].Outcome = "passed_over"
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room[k].why})
+		if clashes(i) || s.followsDownload(ctx, vs[i].SlotIDs) {
+			passOverForLimit(&vs[i], room[k].why)
 			continue
 		}
 		holdForLimit(&vs[i], room[k], now)
