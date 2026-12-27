@@ -281,3 +281,23 @@ func pauseWords(why string) string {
 	}
 	return "paused"
 }
+
+// droppedLine says how many id answers were left out as not the title, and
+// from which Sources.
+func droppedLine(n int, sources []string) string {
+	what := "releases"
+	if n == 1 {
+		what = "release"
+	}
+	return fmt.Sprintf("Left out %d %s from %s: the Source ignored the id and sent other titles", n, what, strings.Join(sources, ", "))
+}
+
+// refusedData records how many Releases the Pick rules turned down, so the
+// requester can be told why nothing came. A missing download client is
+// staff business and is left out.
+func refusedData(found int, blocked string) map[string]any {
+	if blocked != "" {
+		return nil
+	}
+	return map[string]any{"found": found}
+}

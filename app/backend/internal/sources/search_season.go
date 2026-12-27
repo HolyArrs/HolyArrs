@@ -46,7 +46,15 @@ func showQuery(ti mediafiles.Title, season int, ep *epSlot) Query {
 // title and running number, as anime Releases are named ("Mashle 17"). It
 // takes the shortest plain-letter name of the show.
 func absoluteQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
-	if ti.EpisodeOrder == nil || *ti.EpisodeOrder != "absolute" || ep == nil || ep.ref.Absolute <= 0 {
+	if ti.EpisodeOrder == nil || *ti.EpisodeOrder != "absolute" {
+		return Query{}, false
+	}
+	return runningQuery(ti, ep)
+}
+
+// runningQuery is the search for an episode by the title and running number.
+func runningQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
+	if ep == nil || ep.ref.Absolute <= 0 {
 		return Query{}, false
 	}
 	name := ""
