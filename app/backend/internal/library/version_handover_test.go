@@ -247,7 +247,13 @@ func TestRemoveMainThenRescan(t *testing.T) {
 			svc, s, lf, id := renameWorld(t)
 			ctx := context.Background()
 			main := versionsOf(t, s, id)[0]
-			putFile(t, s, lf, id, path.Join(main.FolderName, "Dune 1080p.mkv"), "Dune.1080p-X", "imported")
+			own := putFile(t, s, lf, id, path.Join(main.FolderName, "Dune 1080p.mkv"), "Dune.1080p-X", "imported")
+			if err := s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE version_id = ?", own.ID, main.ID)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
 			other, err := AddVersion(ctx, s, id, VersionInput{Label: "4K", LibraryFolderID: lf.ID, SharedWith: main.ID}, nil, now, domain.System)
 			if err != nil {
 				t.Fatal(err)
@@ -266,8 +272,8 @@ func TestRemoveMainThenRescan(t *testing.T) {
 			}); err != nil {
 				t.Fatal(err)
 			}
-			if _, err := svc.StopVersion(ctx, id, main.ID, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
-				t.Fatal(err)
+			if p, err := svc.StopVersion(ctx, id, main.ID, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil || len(p.Held) != 1 || !onDisk(lf, beside) {
+				t.Fatalf("only Main's own file goes: %+v %v", p, err)
 			}
 			err = RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System)
 			if cut {
