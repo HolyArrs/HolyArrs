@@ -293,9 +293,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if !fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) && len(olds[i]) > 0 {
-			id := olds[i][0].ID
-			plan[i].ReplacesFileID = &id
+		if !fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) {
+			noteReplaces(&plan[i], olds[i])
 		}
 	}
 	filled = hardlinkedSlots(plan)
