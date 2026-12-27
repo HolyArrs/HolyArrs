@@ -32,7 +32,7 @@ A newer version also shows as a health warning. A failed check shows only under 
 2. The update screen shows each step: downloading, checking, waiting for an import that still runs, copying the database when the new version changes it, and restarting. You can close it until the restart; the update goes on.
 3. The page reloads by itself on the new version. Other open pages do too, once nobody has something open, filled in or playing there.
 
-If something goes wrong, the screen says what, and HolyArrs stays on the version you have. A new version that does not start is left again by itself, which can take a few minutes.
+If something goes wrong, the screen says what, and HolyArrs stays on the version you have. A new version that does not start is left again by itself, which can take a few minutes. If it had already changed your data but never ran, the older version puts back the data from before the update too. The newer data stays in the backups folder. If the new version did run, HolyArrs asks first, as in [Go back](#go-back-to-the-older-version).
 
 A version you went back from never installs by itself again, not on **Automatic** either. **Update** stays there for when you want it after all.
 

@@ -85,6 +85,7 @@ func (r *Run) Ready(after time.Duration, answering func() bool) {
 func (r *Run) MarkHealthy() {
 	r.once.Do(func() {
 		r.healthy.Store(true)
+		_ = r.f.write(ranWellFile, ranWell{Version: r.version, At: time.Now().UTC()})
 		if r.timer != nil {
 			r.timer.Stop()
 		}

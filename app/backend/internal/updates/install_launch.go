@@ -154,16 +154,22 @@ func (l *Launcher) revert(f folder, bad, why string) {
 		f.remove(currentFile)
 	}
 	f.remove(previousFile)
+	var g Installed
+	chosen := f.read(goBackFile, &g) && g.Version == bad
 	// The copy is only put back when it was made for the version being
-	// left; an older one stays for going back further.
-	if copyFor(f) == bad {
+	// left; an older one stays for going back further. A version that had
+	// run well may hold newer data, so then the owner is asked.
+	var w ranWell
+	switch {
+	case copyFor(f) != bad:
+	case !chosen && f.read(ranWellFile, &w) && w.Version == bad && hasCopyToAsk(l.ConfigDir, f):
+		log.Printf("updates: %s had run well, so the data is not put back without asking", bad)
+	default:
 		if err := RestoreCopy(l.ConfigDir); err != nil {
 			log.Printf("updates: could not put the database copy back: %v", err)
 		}
 	}
 	f.remove(pendingFile)
-	var g Installed
-	chosen := f.read(goBackFile, &g) && g.Version == bad
 	f.remove(goBackFile)
 	if chosen {
 		why = "the owner chose to go back"

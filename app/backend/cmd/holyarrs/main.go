@@ -144,10 +144,16 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if _, err := backups.ApplyStaged(c.ConfigDir); err != nil {
 		return fmt.Errorf("restore: %w", err)
 	}
-	release := func() {}
-	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
-		WriteCap: startup.WriteCap()})
-	release()
+	open := func() (*database.Store, error) {
+		release := func() {}
+		defer func() { release() }()
+		return database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
+			WriteCap: startup.WriteCap()})
+	}
+	s, err := open()
+	if err != nil && putBackUnrun(c.ConfigDir, err, func() func() { updating.Store(true); return updateRun.Hold() }) {
+		s, err = open()
+	}
 	if err != nil {
 		if !needsPerson(err) {
 			return err
