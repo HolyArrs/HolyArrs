@@ -92,7 +92,11 @@
 		previewOpen = true;
 		try {
 			preview = r ? await api.get<CleanupPreview>(`/library/cleanup-rules/${r.id}/preview`) : await api.post<CleanupPreview>('/library/cleanup-rules/preview', ruleBody(draft));
-			if (r) await load();
+			if (r) {
+				// A preview is a read that changes the rule, so the list read just before it is out of date.
+				api.forget();
+				await load();
+			}
 		} catch (e) {
 			previewOpen = false;
 			toasts.push(t('mediafiles.cleanup.previewFailed'), 'fail', { body: message(e) });
