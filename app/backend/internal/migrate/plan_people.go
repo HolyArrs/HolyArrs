@@ -480,7 +480,7 @@ func alertLeft(kind string, set map[string]any) []string {
 
 // leftBehind lists the parts of a Snapshot the move never brings.
 func (b *builder) leftBehind(s *Snapshot) {
-	b.cover("tags", "import_lists", "collections", "metadata", "app_links", "app_profiles")
+	b.cover("tags", "import_lists", "metadata", "app_links", "app_profiles")
 	for i, t := range s.Tags {
 		b.not(GroupOther, b.from("tags", i), t.Label, "the import does not bring tags over")
 	}
@@ -516,9 +516,6 @@ func (b *builder) leftBehind(s *Snapshot) {
 			why += "; its sign-in does not come over"
 		}
 		b.not(GroupOther, b.from("import_lists", i), l.Name, why)
-	}
-	for i, name := range s.Collections {
-		b.not(GroupOther, b.from("collections", i), name, "turn on Keep complete for this collection in the Library, grouped by collection, to add its new movies")
 	}
 	for i, m := range s.Metadata {
 		b.not(GroupOther, b.from("metadata", i), m.Name, "HolyArrs writes no metadata files for media players")
@@ -774,6 +771,10 @@ func PlanHash(p *Plan) string {
 		Groups    []group `json:"groups"`
 	}{Snapshots: p.Snapshots}
 	for _, g := range p.Groups {
+		// Left out when empty, so a plan approved before this group came keeps its hash.
+		if g.Name == GroupCollections && len(g.Items) == 0 && !g.Skipped {
+			continue
+		}
 		items := make([]Item, 0, len(g.Items))
 		for _, it := range g.Items {
 			it.Name, it.From, it.Detail, it.Why = "", "", "", ""

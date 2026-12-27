@@ -50,10 +50,10 @@ type Snapshot struct {
 	Indexers        []Provider `json:"indexers,omitempty"`
 	DownloadClients []Provider `json:"download_clients,omitempty"`
 	ImportLists     []Provider `json:"import_lists,omitempty"`
-	// Collections names the movie collections Radarr monitors.
-	Collections   []string   `json:"collections,omitempty"`
-	Notifications []Provider `json:"notifications,omitempty"`
-	Metadata      []Provider `json:"metadata,omitempty"`
+	// Collections are the movie collections Radarr monitors.
+	Collections   []Collection `json:"collections,omitempty"`
+	Notifications []Provider   `json:"notifications,omitempty"`
+	Metadata      []Provider   `json:"metadata,omitempty"`
 	// AppLinks are Prowlarr's links to the apps it fills.
 	AppLinks []Provider `json:"app_links,omitempty"`
 	// IndexerProxies are Prowlarr's proxies, each used by the indexers
@@ -109,8 +109,10 @@ type Title struct {
 	Name     string            `json:"name"`
 	Year     int               `json:"year,omitempty"`
 	IDs      map[string]string `json:"ids,omitempty"` // tmdb, tvdb, imdb, musicbrainz
-	Path     string            `json:"path,omitempty"`
-	Folder   string            `json:"folder,omitempty"`
+	// Collection is the TMDB id of the collection a movie is in.
+	Collection int64  `json:"collection,omitempty"`
+	Path       string `json:"path,omitempty"`
+	Folder     string `json:"folder,omitempty"`
 	// Monitored is the app's "watch for this" flag.
 	Monitored bool `json:"monitored"`
 	// Profile is the quality profile's name (ProfileID its id there).
@@ -281,6 +283,13 @@ type Category struct {
 	Name     string `json:"name"`
 	Path     string `json:"path,omitempty"`
 	Priority string `json:"priority,omitempty"`
+}
+
+// Collection is one movie collection Radarr monitors: it adds the
+// collection's movies as they come out.
+type Collection struct {
+	TMDB int64  `json:"tmdb,omitempty"`
+	Name string `json:"name"`
 }
 
 // User is one Seerr or Overseerr person: name, email, role and limits

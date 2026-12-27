@@ -53,8 +53,11 @@ A collection is a movie series, such as every Dune film. HolyArrs groups movies 
 
 1. Open **Library** and pick **Movies**.
 2. Open the sort and filter panel and turn on **Group by collection**.
+3. To see the movies you lack too, turn on **Show missing movies** in the same panel and use any view but **Posters**.
 
-You should see each collection with its movies under it. A collection lists the movies you lack; **Add all** adds that collection's, and **Add all missing** at the top of the Library adds every collection's. To see one collection, pick it under **Collection** in the same panel.
+You should see each collection with its movies under it, and with step 3 the movies you lack; **Add all** adds that collection's, and **Add all missing** at the top of the Library adds every collection's. To see one collection, pick it under **Collection** in the same panel.
+
+Turn on **Keep complete** next to a collection's missing movies to have HolyArrs add its released movies you don't have, once a day. They go to the folder and Quality Rules of the collection's movie you added last and are searched for at once. A movie you removed or put on the Never-add list is not added.
 
 ## Remove a collection
 

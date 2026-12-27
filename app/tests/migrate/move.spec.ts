@@ -166,6 +166,8 @@ test("full flow: read, choose, move (with Before you move), done and undo", asyn
   await openAll(page);
   const groups = page.getByTestId("group-row");
   await expect(groups.filter({ hasText: "Titles" })).toBeVisible();
+  // Only the collection the old Radarr monitors.
+  await expect(groups.filter({ hasText: "Movie collections" })).toContainText("1");
   // The old folder is not here: the Library folder of the same name is suggested.
   const folder = page.getByTestId("folder-row").first();
   await expect(folder).toContainText("/old/movies");
@@ -290,6 +292,10 @@ test("full flow: read, choose, move (with Before you move), done and undo", asyn
   // The movie is in the Library, in its folder.
   const titles = (await (await page.request.get("/api/v1/titles")).json()) as { titles: { name: string }[] };
   expect(titles.titles.some((t) => t.name === "Lodestone Ferry")).toBe(true);
+
+  // Its collection, monitored in the old Radarr, is kept complete.
+  const sets = (await (await page.request.get("/api/v1/collections")).json()) as { collections: { source_id: string; keep_complete: boolean }[] };
+  expect(sets.collections.find((c) => c.source_id === "tmdb:900100")).toMatchObject({ keep_complete: true });
 
   // Undo, after a confirm.
   await page.getByRole("button", { name: "Undo this import" }).click();

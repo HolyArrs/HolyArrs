@@ -249,6 +249,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 	b.dropUnmergedFiles()
 	b.waitItems()
 	b.pathMaps()
+	b.collections(sorted)
 	p.NeedsInput = noteList(p.NeedsInput)
 	p.Notes = noteList(p.Notes)
 	p.Paths = noteList(p.Paths)

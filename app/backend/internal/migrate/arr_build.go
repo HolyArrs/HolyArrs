@@ -139,7 +139,7 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 	}
 	for _, m := range in.sets["collections"] {
 		if boolean(m["monitored"]) {
-			s.Collections = append(s.Collections, clip(str(m["title"]), 200))
+			s.Collections = append(s.Collections, Collection{TMDB: num(m["tmdbid"]), Name: clip(str(m["title"]), 200)})
 		}
 	}
 	s.Notifications = linkSafe(prov(in.sets["notifications"]), true)
@@ -295,6 +295,7 @@ func (r arrReader) title(m map[string]any, profileName map[int64]string, labels 
 	case Radarr:
 		t.Kind, t.Name, t.Year = "movie", str(m["title"]), int(num(m["year"]))
 		t.Extra["minimum_availability"] = str(m["minimumavailability"])
+		t.Collection = num(m["collectiontmdbid"])
 	case Sonarr:
 		t.Kind, t.Name, t.Year = "show", str(m["title"]), int(num(m["year"]))
 		t.Extra["show_type"] = str(m["seriestype"])

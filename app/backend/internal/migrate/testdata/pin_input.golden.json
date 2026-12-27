@@ -16,6 +16,7 @@
         "ids": {
           "s": "s"
         },
+        "collection": 7,
         "path": "s",
         "folder": "s",
         "monitored": true,
@@ -324,7 +325,10 @@
       }
     ],
     "collections": [
-      "s"
+      {
+        "tmdb": 7,
+        "name": "s"
+      }
     ],
     "notifications": [
       {
