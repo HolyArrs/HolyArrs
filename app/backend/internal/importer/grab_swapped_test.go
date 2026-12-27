@@ -23,7 +23,7 @@ func TestPlanGrabbedMovieNameSwapped(t *testing.T) {
 		{"Living the Light - Robby Müller", swappedRel + ".mp4"},
 		{"The Light: Robby Müller", "Robby.Muller.The.Light.2018.1080p.mp4"},
 		{"Living the Light: Robby Müller", "Robby.Muller.Living.The.Light.1080p.mp4"}, // no year: the release's
-		{"Living the Light: Robby Müller", "8f3a9c2b7d1e4f6a.mkv"},
+		{"Living the Light: Robby Müller", "1080p.mkv"}, // the file names nothing
 	} {
 		tg := swappedTarget(c.name)
 		if s := planOne(c.file, tg); s.Method != "hardlink" {
