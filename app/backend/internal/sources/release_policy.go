@@ -279,7 +279,8 @@ func (s *Searcher) settleHeldFor(ctx context.Context, slotIDs []int64, releaseID
 		return err
 	}
 	if why := limitWhy(v); why != "" {
-		return s.sayLimit(ctx, slotIDs, why, by)
+		_, err := s.sayLimit(ctx, slotIDs, releaseID, why, by)
+		return err
 	}
 	return nil
 }

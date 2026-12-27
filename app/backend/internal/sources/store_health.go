@@ -180,7 +180,7 @@ func releaseSeen(ctx context.Context, q database.Querier, sourceID int64, name s
 }
 
 // lookAgainSQL picks the stored feed Releases a feed check judges again.
-const lookAgainSQL = `(state = 'refused' OR state = 'passed_over' AND verdict LIKE '%"source_limit"%')`
+const lookAgainSQL = `(state = 'refused' OR state = 'passed_over' AND verdict LIKE '%"source_limit"%' AND verdict NOT LIKE '%"removed_by_hand"%')`
 
 const releasesSeenBatchSQL = `SELECT r.name,
 	MAX(CASE WHEN (r.found_by = 'feed' AND NOT ` + lookAgainSQL + `) OR r.state = 'judged' THEN 1 ELSE 0 END),

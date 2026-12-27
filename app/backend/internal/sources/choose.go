@@ -167,9 +167,6 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		refused = true
 		overridden = append(overridden, why)
 	}
-	if why := s.handLimit(ctx, rel); why != "" {
-		refused, overridden = true, append(overridden, why)
-	}
 
 	// A music Slot that already has a copy as good is treated as refused, not silently replaced.
 	if c.cur != nil && mediafiles.IsMusicRules(c.pr.Body) {
@@ -191,6 +188,11 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		if !slices.Contains(rel.MatchedSlotIDs, slotID) && len(rel.MatchedSlotIDs) > 0 {
 			overridden = append(overridden, "it was judged for another Slot")
 		}
+	}
+	if why := s.handLimit(ctx, rel); why != "" {
+		refused, overridden = true, append(overridden, why)
+	}
+	if refused {
 		if !force {
 			return Choice{}, &NeedsForceError{Reasons: overridden}
 		}

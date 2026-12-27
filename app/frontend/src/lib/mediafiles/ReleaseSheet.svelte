@@ -3,7 +3,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { bitrateWords } from './title-page.ts';
-	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort, withForced } from './releases.ts';
+	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort, withForced, overLimit } from './releases.ts';
 	import ReleaseTags from './ReleaseTags.svelte';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
@@ -159,8 +159,8 @@
 		}
 	}
 	async function choose(r: ReleaseView) {
-		// A forced pick needs a second click to confirm.
-		if (r.needs_force && confirmId !== r.id) return void (confirmId = r.id);
+		// A forced pick needs a second click to confirm. For a title not added yet the server can't ask later, so its limit is asked here.
+		if ((r.needs_force || (check && overLimit(r))) && confirmId !== r.id) return void (confirmId = r.id);
 		busyId = r.id;
 		try {
 			if (check) {

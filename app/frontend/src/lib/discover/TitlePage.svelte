@@ -56,7 +56,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast } from '#lib/mediafiles/index.ts';
+	import { chosenToast, overLimit } from '#lib/mediafiles/index.ts';
 	import TitleInfoMenu from '#lib/ui/TitleInfoMenu.svelte';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
@@ -320,7 +320,7 @@
 		if (pick) {
 			// Send the checked release; if that fails, the release list on the Library page offers the rest.
 			try {
-				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force }));
+				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force || overLimit(pick.release) }));
 				return void goto(to(`/library/${title.id}`));
 			} catch (e) {
 				toasts.push(t('mediafiles.releaseSheet.sendFailed'), 'fail', { body: message(e) });

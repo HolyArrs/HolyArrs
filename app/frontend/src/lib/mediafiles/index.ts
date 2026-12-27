@@ -158,6 +158,7 @@ export { noFilter } from './table.ts';
 export { offPartName } from './parts.ts';
 export { ofKind } from './library.ts';
 export { ownedLibrary } from './owned.ts';
+export { overLimit } from './releases.ts';
 export { pager } from './releases.ts';
 export { readTags } from './releases.ts';
 export { partNeeds } from './parts.ts';

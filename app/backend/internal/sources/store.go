@@ -198,7 +198,7 @@ func (f missingFilter) limitHeld() string {
 	case !missing:
 		return ""
 	}
-	return " OR s.state = 'held' AND s.held_release_id IN (" + limitHeldSQL + ")" + file
+	return " OR " + mediafiles.LimitWaitSQL + file
 }
 
 func (f missingFilter) args(shows, music bool) []any {
@@ -313,6 +313,12 @@ type missingSlot struct {
 	id, part, ver int64
 	kind          string
 	held          bool // it waits only for a Source's picks limit
+}
+
+// slotPartTx is the season or album a Slot belongs to, 0 for a movie.
+func slotPartTx(tx *sql.Tx, slotID int64) (part int64, err error) {
+	err = tx.QueryRow("SELECT COALESCE(i.part_id, 0) FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?", slotID).Scan(&part)
+	return part, err
 }
 
 // missingSlots lists the Slots to search, least recently searched first, up

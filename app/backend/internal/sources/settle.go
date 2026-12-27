@@ -122,7 +122,11 @@ func (s *Searcher) pickAgain(ctx context.Context, all []found, vs []mediafiles.V
 			left[i].Passed = false
 		}
 	}
-	return s.pickShow(ctx, all, left, time.Now().UTC())
+	picks := s.pickShow(ctx, all, left, time.Now().UTC())
+	for _, pk := range picks {
+		vs[pk.idx] = left[pk.idx] // a wait it was given, too
+	}
+	return picks
 }
 
 // settleChosenMany makes a release the pick of several Slots in one write, as

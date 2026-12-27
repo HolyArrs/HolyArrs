@@ -539,7 +539,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		return err
 	}
-	if err := s.lookPastLimit(ctx, list, jobActor(r)); err != nil {
+	if list, err = s.lookPastLimit(ctx, list, jobActor(r)); err != nil {
 		return err
 	}
 	ids := make([]int64, 0, len(list))

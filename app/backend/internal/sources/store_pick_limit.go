@@ -24,13 +24,9 @@ func releaseSource(ctx context.Context, q database.Querier, releaseID int64) (so
 	return sourceID, err
 }
 
-// limitHeldSQL lists the Releases held only for their Source's picks limit.
-const limitHeldSQL = `SELECT r.id FROM releases r WHERE r.state = 'held' AND EXISTS (SELECT 1 FROM json_each(r.verdict, '$.reasons') j
-	WHERE json_extract(j.value, '$.rule') = '` + limitRule + `' AND json_extract(j.value, '$.effect') = 'hold')`
-
-// limitHeldSources is the Source of every Release held for its picks limit, by Release.
-func limitHeldSources(ctx context.Context, q database.Lister) (map[int64]int64, error) {
-	rows, err := q.QueryContext(ctx, "SELECT id, source_id FROM releases WHERE id IN ("+limitHeldSQL+")")
+// sourcesOfReleases is the Source of each of the Releases.
+func sourcesOfReleases(ctx context.Context, q database.Lister, ids []int64) (map[int64]int64, error) {
+	rows, err := q.QueryContext(ctx, "SELECT id, source_id FROM releases WHERE id IN (SELECT value FROM json_each(?))", jsonText(ids))
 	if err != nil {
 		return nil, err
 	}
@@ -46,11 +42,18 @@ func limitHeldSources(ctx context.Context, q database.Lister) (map[int64]int64, 
 	return out, rows.Err()
 }
 
+// loseForSlotTx says in the Release's verdict that it lost this Slot's pick, so
+// the Slot's next search takes a feed Release back as a candidate (feedLosers).
+func loseForSlotTx(tx *sql.Tx, releaseID, slotID int64) error {
+	_, err := tx.Exec(`UPDATE releases SET verdict = json_set(verdict, '$.by_slot."' || ? || '".outcome', 'passed_over') WHERE id = ?`, slotID, releaseID)
+	return err
+}
+
 // noteLimitWaitTx adds the limit to a Release's verdict reasons, and reports
 // whether it was not there yet.
 func noteLimitWaitTx(ctx context.Context, tx *sql.Tx, releaseID int64, reason string) (bool, error) {
 	res, err := tx.ExecContext(ctx, `UPDATE releases SET verdict = json_insert(json_set(verdict, '$.reasons', coalesce(json_extract(verdict, '$.reasons'), json('[]'))), '$.reasons[#]', json(?))
-		WHERE id = ? AND NOT EXISTS (SELECT 1 FROM json_each(verdict, '$.reasons') WHERE json_extract(value, '$.rule') = ?)`, reason, releaseID, limitRule)
+		WHERE id = ? AND NOT EXISTS (SELECT 1 FROM json_each(verdict, '$.reasons') WHERE json_extract(value, '$.rule') = ? AND json_extract(value, '$.effect') = 'hold')`, reason, releaseID, limitRule)
 	if err != nil {
 		return false, err
 	}

@@ -147,7 +147,8 @@ func TestPickLimit_HandPickNeedsForce(t *testing.T) {
 	rel := relByName(t, f, web1080)
 	sr := &Searcher{Store: f.s}
 	_, err := sr.Choose(context.Background(), rel.ID, f.slotID, false, domain.System)
-	if err == nil || !strings.Contains(err.Error(), "is at its pick limit") || slotState(t, f).State == mediafiles.SlotChosen {
+	var ask *NeedsForceError
+	if !errors.As(err, &ask) || len(ask.Reasons) != 1 || !strings.Contains(ask.Reasons[0], "is at its pick limit") || slotState(t, f).State == mediafiles.SlotChosen {
 		t.Fatalf("over the limit without asking: %v", err)
 	}
 	if _, err := sr.Choose(context.Background(), rel.ID, f.slotID, true, domain.System); err != nil {
@@ -179,7 +180,7 @@ func TestPickLimit_ResendWaitsForRoom(t *testing.T) {
 	exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL, last_reason = 'not sent: the Downloader did not answer'")
 	exec(t, f, "UPDATE releases SET state = 'passed_over' WHERE id = ?", rel.ID)
 	fullSource(t, f, time.Minute)
-	if err := sr.Resend(context.Background(), f.slotID, rel.ID, domain.System); err != nil || sent != 0 {
+	if err := sr.Resend(context.Background(), f.slotID, rel.ID, domain.System); !errors.Is(err, ErrHeldForRoom) || sent != 0 {
 		t.Fatalf("sent %d over the limit: %v", sent, err)
 	}
 	wantHeldForLimit(t, f, br1080, time.Minute)
@@ -284,7 +285,14 @@ func TestPickLimit_AlbumIsSearchedAgain(t *testing.T) {
 			t.Fatalf("%s is %s", l, st)
 		}
 	}
+	// The night's share ends in the middle of the album: it is let go and searched as a whole all the same.
+	setSetting(t, f.fixture, SettingMissingCount, "1")
 	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
+	for _, l := range ltaTracks {
+		if st := f.state(t, l); st == mediafiles.SlotHeld {
+			t.Fatalf("%s still waits for a Release already let go", l)
+		}
+	}
 	var n int
 	_ = f.s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'search_album' AND subject LIKE ? AND state IN ('queued', 'running', 'done') AND params LIKE '%bulk%'", fmt.Sprintf("%%%d%%", f.albums[lta])).Scan(&n)
 	if n == 0 {
@@ -331,10 +339,10 @@ func TestPickLimit_ListsNameTheLimit(t *testing.T) {
 	given := []ReleaseView{{SourceID: f.srcID, State: "judged", Reasons: []Reason{{Code: "wait.source_limit", Effect: "hold", Text: "old"}, {Code: "step.not_allowed", Effect: "fail", Text: "cam"}}},
 		{SourceID: f.srcID, State: "chosen"}, {SourceID: 999, State: "judged"}}
 	got := limitViews(context.Background(), f.s.Read(), given, time.Now())
-	if !got[0].NeedsForce || len(got[0].Reasons) != 2 || got[0].Reasons[1].Effect != "fail" || !strings.Contains(got[0].Reasons[1].Text, "is at its pick limit: 1 of 1 in the last 1h") {
+	if got[0].NeedsForce || len(got[0].Reasons) != 2 || got[0].Reasons[1].Effect != "fail" || !strings.Contains(got[0].Reasons[1].Text, "is at its pick limit: 1 of 1 in the last 1h") {
 		t.Fatalf("%+v", got[0])
 	}
-	if got[1].NeedsForce || got[2].NeedsForce || given[0].NeedsForce || len(given[0].Reasons) != 2 || given[0].Reasons[0].Text != "old" {
+	if len(got[1].Reasons) != 0 || len(got[2].Reasons) != 0 || len(given[0].Reasons) != 2 || given[0].Reasons[0].Text != "old" {
 		t.Fatalf("changed more than it should: %+v given %+v", got, given)
 	}
 }
@@ -463,5 +471,116 @@ func TestPickLimit_OnlyWaitingAsksKeptBack(t *testing.T) {
 	waits := mediafiles.Verdict{Reasons: []mediafiles.Reason{{Rule: limitRule, Effect: "hold", Detail: "full"}}}
 	if !onlyWaiting(nil, nil) || !onlyWaiting([]showPick{{idx: 0}}, []mediafiles.Verdict{waits}) || onlyWaiting([]showPick{{idx: 0}, {idx: 1}}, []mediafiles.Verdict{waits, {}}) {
 		t.Fatal("onlyWaiting")
+	}
+}
+
+// The limit is one reason among others: the first click brings them all back, so nothing is replaced unasked.
+func TestPickLimit_AsksEverythingAtOnce(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	id := addRelease(t, f, web1080, "turned_down")
+	fullSource(t, f, time.Minute)
+	_, err := (&Searcher{Store: f.s}).Choose(context.Background(), id, f.slotID, false, domain.System)
+	var ask *NeedsForceError
+	if !errors.As(err, &ask) || len(ask.Reasons) != 2 || !strings.Contains(ask.Reasons[0], "turned down") || !strings.Contains(ask.Reasons[1], "is at its pick limit") {
+		t.Fatalf("asked %v", err)
+	}
+}
+
+// showReleases stores two judged Releases of the show's Source.
+func showReleases(t *testing.T, f showFix) (ids []int64) {
+	t.Helper()
+	for _, name := range []string{"R1", "R2"} {
+		ids = append(ids, addRelease(t, f.fixture, name, "judged"))
+	}
+	return ids
+}
+
+// A pack that lost an episode to another search is replaced by the next Release; when that one waits for room, its wait has an end.
+func TestPickLimit_SecondRoundWaitEnds(t *testing.T) {
+	f := seedShow(t, "http://unused/api", nil)
+	fullSource(t, f.fixture, 10*time.Minute)
+	ids := showReleases(t, f)
+	e1, e2 := f.slots["S01E01"], f.slots["S01E02"]
+	exec(t, f.fixture, "UPDATE slots SET state = 'chosen' WHERE id = ?", e1)
+	full := domain.Source{Meta: domain.Meta{ID: f.srcID}, Name: "s", Limits: domain.SourceLimits{GrabsPerWindow: 1, WindowSeconds: 3600}}
+	all := []found{{src: domain.Source{Meta: domain.Meta{ID: 99}}, item: Item{Title: "R1"}}, {src: full, item: Item{Title: "R2"}}}
+	vs := []mediafiles.Verdict{{Passed: true, Rank: 1, SlotIDs: []int64{e1, e2}}, {Passed: true, Rank: 2, SlotIDs: []int64{e2}}}
+	sr := &Searcher{Store: f.s}
+	_, held, _, _ := sr.settlePicks(context.Background(), domain.System, nil, f.titleID, nil, all, vs, ids, []showPick{{idx: 0, slots: []int64{e1, e2}}}, "Search", "", nil)
+	var sl mediafiles.Slot
+	if err := database.Get(context.Background(), f.s.Read(), "slots", e2, &sl); err != nil {
+		t.Fatal(err)
+	}
+	if held != 1 || !mediafiles.WaitsForLimit(sl) || time.Until(*sl.NextTryAt) > time.Hour {
+		t.Fatalf("held %d, slot %s until %v because %v", held, sl.State, sl.NextTryAt, sl.LastReason)
+	}
+}
+
+// A pack whose send failed waits for room as a whole.
+func TestPickLimit_ResentPackWaitsTogether(t *testing.T) {
+	f := seedShow(t, "http://unused/api", nil)
+	fullSource(t, f.fixture, 10*time.Minute)
+	id := showReleases(t, f)[0]
+	e1, e2 := f.slots["S01E01"], f.slots["S01E02"]
+	exec(t, f.fixture, "UPDATE releases SET state = 'passed_over', verdict = json_object('pick_slot_ids', json_array(?, ?)) WHERE id = ?", e1, e2, id)
+	exec(t, f.fixture, "UPDATE slots SET state = 'wanted', last_reason = 'not sent: down' WHERE id IN (?, ?)", e1, e2)
+	if err := (&Searcher{Store: f.s}).Resend(context.Background(), e1, id, domain.System); !errors.Is(err, ErrHeldForRoom) {
+		t.Fatal(err)
+	}
+	if a, b := f.state(t, "S01E01"), f.state(t, "S01E02"); a != mediafiles.SlotHeld || b != mediafiles.SlotHeld {
+		t.Fatalf("episodes %s and %s, want both held", a, b)
+	}
+}
+
+// A Release only the feed can find is not lost when the missing search lets it go: the Slot's search takes it back.
+func TestPickLimit_FeedOnlyReleaseComesBack(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, time.Now(), 50, "")))
+	f := seed(t, lf.url(t))
+	feedOn(t, f)
+	fullSource(t, f, 10*time.Minute)
+	runKind(t, f, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+	wantHeldForLimit(t, f, web1080, 10*time.Minute)
+	exec(t, f, "UPDATE sources SET format = 'rss'")
+	sr := &Searcher{Store: f.s}
+	if list, err := sr.lookPastLimit(context.Background(), []missingSlot{{id: f.slotID, kind: "movie", held: true}}, domain.System); err != nil || len(list) != 1 {
+		t.Fatalf("%v %v", list, err)
+	}
+	c, err := sr.loadSlot(context.Background(), f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	back, err := sr.feedLosers(context.Background(), c.ti, c.ver.ID, []int64{f.slotID}, askFirst, nil)
+	if err != nil || len(back) != 1 || back[0].item.Title != web1080 {
+		t.Fatalf("back %v %v", back, err)
+	}
+}
+
+// Taken off the Held list by a person, it stays off.
+func TestPickLimit_RemovedByHandStaysRemoved(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, time.Now(), 50, "")))
+	f := seed(t, lf.url(t))
+	feedOn(t, f)
+	fullSource(t, f, 10*time.Minute)
+	sr := &Searcher{Store: f.s}
+	runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
+	exec(t, f, "UPDATE releases SET state = 'passed_over', verdict = json_set(verdict, '$.removed_by_hand', json('true')) WHERE name = ?", web1080)
+	exec(t, f, "UPDATE slots SET state = 'wanted', held_release_id = NULL, next_try_at = NULL")
+	runKind(t, f, sr, jobs.KindFeedCheck, nil, nil)
+	if st := slotState(t, f).State; st != mediafiles.SlotWanted {
+		t.Fatalf("it came back: %s", st)
+	}
+}
+
+// Room at the Source ends the waits for its limit, never the delay another copy gives the same Release.
+func TestPickLimit_RoomLeavesTheOtherCopysDelay(t *testing.T) {
+	f := holdForLimitNow(t)
+	exec(t, f, `INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state, held_release_id, next_try_at, last_reason)
+		SELECT created_at, created_by, updated_at, updated_by, item_id, version_id + 1000, 'held', held_release_id, ?, 'holding it' FROM slots`, database.FormatTime(time.Now().Add(48*time.Hour)))
+	exec(t, f, "UPDATE sources SET limits = '{}'")
+	got, err := (&Searcher{Store: f.s}).limitHoldsWithRoom(context.Background(), time.Now())
+	if err != nil || len(got) != 1 || got[0].ID != f.slotID {
+		t.Fatalf("%v %v", got, err)
 	}
 }
