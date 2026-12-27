@@ -6,15 +6,16 @@ import { api } from '../helpers/api.ts';
 import { axe } from '../helpers/axe.ts';
 
 // Main's files are deleted through HolyArrs, then Main itself is removed: a
-// movie whose 4K Version holds a file, on a desktop, and a show whose 4K
-// Version still waits for one, on a phone.
+// movie whose 4K Version holds a file or still waits for one, on a desktop,
+// and a show whose 4K Version still waits, on a phone.
 test.describe.configure({ timeout: 120_000 });
 
 for (const c of [
 	{ kind: 'movie', words: 'marble comet', name: 'Marble Comet', file: 'Movie', filled: true, phone: false },
+	{ kind: 'movie', words: 'willow signal', name: 'Willow Signal', file: 'Movie', filled: false, phone: false },
 	{ kind: 'show', words: 'kestrel shoals', name: 'Kestrel Shoals', file: 'Season 01/Kestrel Shoals - S01E01', filled: false, phone: true }
 ] as const) {
-	test(`a ${c.kind}: 4K takes over once Main's files are deleted`, async ({ page }, info) => {
+	test(`a ${c.kind}: 4K, ${c.filled ? 'with its file' : 'still waiting'}, takes over once Main's files are deleted`, async ({ page }, info) => {
 		await signIn(page, owner());
 		const call = await api(page);
 		const dialog = await addFromSearch(page, c.words, c.name, c.kind);
