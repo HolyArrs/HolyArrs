@@ -8,7 +8,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -68,17 +67,10 @@ func TestImportGrabbedMovieNameSwapped(t *testing.T) {
 	w := setup(t)
 	ctx := context.Background()
 	write(t, filepath.Join(w.dl, swappedRel+".mp4"), 2048)
+	sentByHolyArrs(t, w)
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		src := &domain.Source{Name: "lab", Kind: "torznab", URL: "http://lab", Protocol: "torrent", Categories: []int{}, Capabilities: map[string]any{}, UseFor: domain.UseFor{}, State: "ok", ManagedBy: "you"}
-		if _, err := database.Insert(tx, "sources", src, domain.System); err != nil {
-			return err
-		}
-		rel := &domain.Release{SourceID: src.ID, Name: swappedRel, LinkRef: "http://lab/r", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
-			MatchedSlotIDs: []int64{w.slotID}, Verdict: map[string]any{}, FoundBy: "auto_search", State: "chosen"}
-		if _, err := database.Insert(tx, "releases", rel, domain.System); err != nil {
-			return err
-		}
 		for _, q := range []string{
+			"UPDATE releases SET name = '" + swappedRel + "'",
 			"UPDATE titles SET name = 'Living the Light: Robby Müller', year = 2018",
 			"UPDATE versions SET folder_name = 'Living the Light - Robby Müller (2018)'",
 			`UPDATE downloads SET files_seen = '[{"name":"` + swappedRel + `.mp4","size":2048}]'`,
@@ -87,8 +79,7 @@ func TestImportGrabbedMovieNameSwapped(t *testing.T) {
 				return err
 			}
 		}
-		_, err := tx.Exec("UPDATE downloads SET release_id = ?", rel.ID)
-		return err
+		return nil
 	}); err != nil {
 		t.Fatal(err)
 	}
