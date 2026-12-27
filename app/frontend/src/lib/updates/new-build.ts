@@ -13,11 +13,11 @@ function store(): Storage | undefined {
 	}
 }
 
-/** Typing, a dialog, unsaved changes, a page of a plugin or something playing. */
+/** Typing, a dialog (the theme editor is one of its own), unsaved changes, a page of a plugin or something playing (a trailer in a frame says so itself). */
 export function inTheMiddle(doc: Document = document): boolean {
 	const at = doc.activeElement as (HTMLElement & { value?: string }) | null;
 	if (at?.isContentEditable || at?.tagName === 'IFRAME' || (/^(INPUT|TEXTAREA)$/.test(at?.tagName ?? '') && !!at?.value)) return true;
-	if (doc.fullscreenElement || doc.querySelector('dialog[open], [data-testid="savebar"]')) return true;
+	if (doc.fullscreenElement || doc.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [data-testid="savebar"], [data-heard]')) return true;
 	return [...doc.querySelectorAll<HTMLMediaElement>('video, audio')].some((m) => !m.paused && !m.muted);
 }
 

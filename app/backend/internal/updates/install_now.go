@@ -14,18 +14,24 @@ var errPreparing = errors.New("a download is already running")
 // install (yet): held back, or still going out in steps.
 var errNotOffered = errors.New("this version can't be installed from the app yet; try again later")
 
+// errOneWay asks for a yes to a release nobody can go back from.
+var errOneWay = errors.New(`you can't go back to an older version after this update; send {"one_way": true} to agree`)
+
 // UpdateNow is a person's "Update": it installs the release got ready before,
 // or gets it first (looked up, downloaded and checked) and then installs it.
 // The first step is set before it returns, so whoever asks next sees an update
-// that runs; the rest goes on in the background and Progress follows it.
-func (e *Checker) UpdateNow(ctx context.Context) error {
+// that runs; the rest goes on in the background and Progress follows it. A
+// release nobody can go back from needs their yes to that (agreed).
+func (e *Checker) UpdateNow(ctx context.Context, agreed bool) error {
 	in := e.Installer
 	if !e.CanInstall() {
 		return errors.New("In-app updates are not available in this build.")
 	}
 	ctx = context.WithoutCancel(ctx)
-	st, get := in.want()
+	st, get, err := in.want(agreed)
 	switch {
+	case err != nil:
+		return err
 	case st != nil:
 		go logged("update now", func() error { return in.finish(ctx, *st) })
 	case get:
@@ -101,20 +107,22 @@ func (e *Checker) lookUp(ctx context.Context) (c Channel, get bool, err error) {
 // want claims the switch when a release is ready (st), or notes that the one
 // being got ready installs at once. get says nothing is on its way yet. Both
 // are empty when an update runs already: a second press changes nothing.
-func (in *Installer) want() (st *Installed, get bool) {
+func (in *Installer) want(agreed bool) (st *Installed, get bool, err error) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	switch {
 	case in.installing || in.wanted:
-		return nil, false
+		return nil, false, nil
 	case in.preparing != "" && !in.unwanted:
 		in.wanted = true
-		return nil, false
+		return nil, false, nil
+	case in.staged != nil && in.offer.OneWay && !agreed:
+		return nil, false, errOneWay
 	case in.staged != nil:
-		return in.claim(), false
+		return in.claim(), false, nil
 	}
 	in.wanted = true
-	return nil, true
+	return nil, true, nil
 }
 
 func (in *Installer) unwant() {

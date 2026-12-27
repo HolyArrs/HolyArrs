@@ -35,6 +35,8 @@ export type Run = {
 	guest: boolean;
 	/** The press is still on its way: what the server says until then is about before it. */
 	sending: boolean;
+	/** The press got no answer, so nobody knows yet whether it started. */
+	lost: boolean;
 	/** When the last going back was, as this began. */
 	note?: string;
 	at: number;
@@ -51,7 +53,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let asking = false;
 
 /** Closing hides the screen; the update goes on. Not once the server restarts, and not while going back. */
-export const canHide = (r: Run) => !!r.end || (!r.back && !r.guest && !r.away && r.step !== 'restarting' && r.step !== 'copying');
+export const canHide = (r: Run) => !!r.end || r.lost || (!r.back && !r.guest && !r.away && r.step !== 'restarting' && r.step !== 'copying');
 
 export function hide(): void {
 	const r = flow.run;
@@ -73,7 +75,7 @@ export async function startUpdate(latest?: string): Promise<void> {
 			v = await read();
 		} catch (e) {
 			// Signed out: the sign-in page says enough.
-			if (!(e instanceof ApiError && e.status === 401)) toasts.push(t('updates.inApp.updateFailed'), 'fail', { body: e instanceof ApiError ? message(e) : t('core.api.notAnswering') });
+			if (!(e instanceof ApiError && e.status === 401)) toasts.push(t('updates.inApp.updateFailed'), 'fail', { body: plainly(e) });
 			return;
 		}
 		// This page is older than the server: that update is done already.
@@ -89,6 +91,8 @@ export async function startUpdate(latest?: string): Promise<void> {
 		];
 		if (!(await ask(said.filter(Boolean).join('\n\n'), { yes: t('health.sx.update'), danger: v.skipped === 'failed' }))) return;
 		await openTab();
+		// Unsaved changes kept the page here: they come first.
+		if (!onTab()) return;
 		await press(v.running, version, !!v.ready && !!v.one_way);
 	} finally {
 		asking = false;
@@ -101,19 +105,27 @@ export async function retry(): Promise<void> {
 	if (r?.end && !r.back) await press(r.from, r.to);
 }
 
-async function press(from: string, version: string, knowsOneWay = false): Promise<void> {
+// What went wrong in one line; the page of a proxy says nothing about HolyArrs.
+function plainly(e: unknown): string {
+	const said = e instanceof ApiError ? message(e) : '';
+	return !said || said.startsWith('<') ? t('core.api.notAnswering') : said;
+}
+
+async function press(from: string, version: string, agreed = false): Promise<void> {
 	begin(from, version, false);
 	const r = flow.run;
 	if (!r) return;
 	r.sending = true;
 	try {
-		// It may have become ready, and known to be one way, while the question was open.
-		const v = knowsOneWay ? null : await read().catch(() => null);
-		if (v?.ready && v.one_way && !v.installing) return void (await oneWay(r));
-		take(await api.post<InstallView>('/app/update/install'));
+		const v = await api.post<InstallView>('/app/update/install', agreed ? { one_way: true } : undefined);
+		if (isView(v)) take(v);
+		else r.end = t('core.api.notAnswering');
 	} catch (e) {
+		// It became ready, and known to be one way, while the question was open.
+		if (e instanceof ApiError && e.body.one_way === true) void oneWay(r);
+		else if (e instanceof ApiError && e.status) r.end = plainly(e);
 		// No answer at all may still mean it started: the next look tells.
-		if (e instanceof ApiError && e.status && flow.run) flow.run.end = t('updates.inApp.failed', { message: message(e) });
+		else r.lost = true;
 	} finally {
 		r.sending = false;
 	}
@@ -145,7 +157,7 @@ export function told(x: unknown): void {
 
 function begin(from: string, to: string, back: boolean, guest = false): void {
 	const step: StepId = back || guest ? 'restarting' : 'downloading';
-	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, sending: false, note: flow.view?.launch.rollback_at, at: Date.now() };
+	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, sending: false, lost: false, note: flow.view?.launch.rollback_at, at: Date.now() };
 	document.addEventListener('visibilitychange', look);
 	next(EVERY);
 }
@@ -207,10 +219,11 @@ function goneOr(r: Run, away: Away): void {
 	r.awayAt ||= Date.now();
 	// One missed answer (a phone that wakes up, a network change) is no restart yet.
 	if (r.hidden && r.step !== 'restarting' && Date.now() - r.awayAt < BLIP_MS) return;
+	if (r.lost) return;
 	show(r);
 	go(r, stepOf('', away));
 	// It can't open the data: every address then says why, in a line of plain text. A page instead has the way out on it, so that is opened.
-	if (away === 'failed') void plain('/api/v1/version').then(([status, why]) => { if (status !== 503) return; if (why.trimStart().startsWith('<')) location.reload(); else r.why = serverWords(why.trim()); }, () => {});
+	if (away === 'failed') void plain('/api/v1/version').then(([status, why]) => { if (status !== 503 || r.hidden) return; if (why.trimStart().startsWith('<')) location.reload(); else r.why = serverWords(why.trim()); }, () => {});
 	else r.why = '';
 }
 
@@ -236,7 +249,7 @@ function take(v: InstallView): void {
 			r.end = /did not start/.test(said.why) ? t('updates.flow.askFailed', { version: plainVersion(r.to) }) : t('updates.inApp.rolledBack', { text: said.why });
 			break;
 		case 'cut':
-			r.end = t('updates.flow.cut');
+			r.end = r.lost ? t('core.api.notAnswering') : t('updates.flow.cut');
 			break;
 		case 'one-way':
 			void oneWay(r);
@@ -244,6 +257,7 @@ function take(v: InstallView): void {
 		case 'on':
 			r.away = r.why = '';
 			r.awayAt = 0;
+			r.lost = false;
 			// Kept once the wait is over: the step stays on the list with its name.
 			if (v.progress.phase === 'waiting') r.what = v.progress.message ?? '';
 			r.got = v.progress.got ?? 0;
@@ -253,23 +267,26 @@ function take(v: InstallView): void {
 			return;
 	}
 	r.away = '';
-	r.hidden = false;
+	show(r);
+	// Closed, and busy with something else: a notice says it, and opens the screen on a press.
+	if (r.hidden) toasts.push(t(r.back ? 'updates.inApp.goBackFailed' : 'updates.inApp.updateFailed'), 'fail', { body: r.end, action: { label: t('frame.feeds.open'), run: () => (r.hidden = false) } });
 }
 
 // Only known once the version is there, so it is asked then.
 async function oneWay(r: Run): Promise<void> {
 	flow.run = null;
+	// Never a question under somebody's hands: the notice leads to it.
+	if (r.hidden && inTheMiddle()) return void toasts.push(t('health.sx.updateReady'), 'info', { action: { label: t('health.sx.update'), run: () => void startUpdate(r.to) } });
 	if (await ask(t('updates.inApp.oneWay'), { yes: t('health.sx.update'), danger: true })) await press(r.from, r.to, true);
 }
 
 // Somebody without the Settings right sees that HolyArrs is away, and gets the new pages once it is back.
 async function guestLook(r: Run): Promise<void> {
+	if (await updated.check().catch(() => false)) return location.reload();
 	const away = await health();
 	const was = r.awayAt;
 	goneOr(r, away);
 	if (away) return;
-	r.awayAt = was;
-	if (await updated.check().catch(() => false)) return location.reload();
 	// Back on the same version, or it never left.
 	if (was || Date.now() - r.at > 30_000) flow.run = null;
 }
@@ -283,6 +300,8 @@ function arrive(version: string, back: boolean): void {
 	else location.reload();
 }
 
+const onTab = () => appPath(page.url.pathname) === '/health' && page.url.searchParams.get('tab') === 'updates';
+
 async function openTab(): Promise<void> {
-	if (appPath(page.url.pathname) !== '/health' || page.url.searchParams.get('tab') !== 'updates') await goto(path(TAB));
+	if (!onTab()) await goto(path(TAB));
 }

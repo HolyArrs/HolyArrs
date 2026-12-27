@@ -91,8 +91,14 @@ func (h *Handlers) installGet(w http.ResponseWriter, r *http.Request) {
 // and waiting for idle can take minutes, so it runs on and the page follows
 // the progress.
 func (h *Handlers) installNow(w http.ResponseWriter, r *http.Request) {
-	if err := h.Checker.UpdateNow(r.Context()); err != nil {
-		webserver.Fail(w, http.StatusConflict, err.Error())
+	var body struct {
+		OneWay bool `json:"one_way"`
+	}
+	if !webserver.DecodeOptional(w, r, &body, `send nothing, or {"one_way": true} to agree to a version nobody can go back from`) {
+		return
+	}
+	if err := h.Checker.UpdateNow(r.Context(), body.OneWay); err != nil {
+		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "one_way": errors.Is(err, errOneWay)})
 		return
 	}
 	webserver.WriteJSON(w, http.StatusAccepted, h.View(r.Context()))

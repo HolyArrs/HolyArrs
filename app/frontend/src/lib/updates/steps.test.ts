@@ -46,7 +46,10 @@ describe('while the server is away', () => {
 	it.each([
 		[200, 'ok\n', ''],
 		[503, 'database not answering\n', ''],
-		[200, '<html>sign in</html>', ''],
+		[200, '<html>sign in</html>', 'gone'],
+		[403, '<html>Checking your browser</html>', 'gone'],
+		[404, '', 'gone'],
+		[503, '<html>No server is available</html>', 'gone'],
 		[200, '{"state":"starting"}\n', 'starting'],
 		[200, '{"state":"updating"}\n', 'updating'],
 		[503, '{"state":"failed"}\n', 'failed'],

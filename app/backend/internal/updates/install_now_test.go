@@ -54,12 +54,14 @@ func newNow(t *testing.T, extra string) nowWorld {
 	return nowWorld{w, in, rel, v, k, srv, n, told}
 }
 
-func (w nowWorld) press(t *testing.T) (int, updates.InstallView) {
+func (w nowWorld) press(t *testing.T) (int, updates.InstallView) { t.Helper(); return w.send(t, "") }
+
+func (w nowWorld) send(t *testing.T, body string) (int, updates.InstallView) {
 	t.Helper()
 	m := http.NewServeMux()
 	(&updates.Handlers{Checker: w.e}).Routes(m)
 	rec := httptest.NewRecorder()
-	m.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/v1/app/update/install", nil))
+	m.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/v1/app/update/install", strings.NewReader(body)))
 	var v updates.InstallView
 	_ = json.Unmarshal(rec.Body.Bytes(), &v)
 	return rec.Code, v
@@ -219,7 +221,13 @@ func TestUpdateNowAsksBeforeOneWay(t *testing.T) {
 	if w.restarts.Load() != 0 || w.in.Progress().Phase != updates.PhaseReady {
 		t.Fatalf("restarts %d: %+v", w.restarts.Load(), w.in.Progress())
 	}
-	w.press(t)
+	// The server itself wants the yes, whatever a page knew or forgot to ask.
+	if code, v := w.press(t); code != http.StatusConflict || !v.OneWay || w.in.Installing() {
+		t.Fatalf("without a yes: %d %+v", code, v)
+	}
+	if code, _ := w.send(t, `{"one_way":true}`); code != http.StatusAccepted {
+		t.Fatalf("with a yes: %d", code)
+	}
 	waitFor(t, "restarting", w.settled)
 	if w.restarts.Load() != 1 {
 		t.Fatalf("restarts %d", w.restarts.Load())
@@ -460,22 +468,91 @@ func TestOwnFeedMovesOnDuringADownload(t *testing.T) {
 // Automatic switched to Ask me while a version downloads: it is got ready, not
 // installed.
 func TestAutomaticSwitchedOffDuringTheDownload(t *testing.T) {
-	w := newNow(t, `,"auto_update_safe":true`)
-	ctx := context.Background()
-	if err := w.e.SetMode(ctx, updates.ModeAuto); err != nil {
-		t.Fatal(err)
+	for name, off := range map[string]func(w nowWorld, ctx context.Context) error{
+		"to Ask me":         func(w nowWorld, ctx context.Context) error { return w.e.SetMode(ctx, updates.ModeAsk) },
+		"no notices at all": func(w nowWorld, ctx context.Context) error { return w.e.SetCheckOn(ctx, false) },
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := newNow(t, `,"auto_update_safe":true`)
+			ctx := context.Background()
+			if err := w.e.SetMode(ctx, updates.ModeAuto); err != nil {
+				t.Fatal(err)
+			}
+			began, goOn := make(chan struct{}, 8), make(chan struct{})
+			w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+			w.e.CheckUpdate(ctx)
+			<-began
+			if err := off(w, ctx); err != nil {
+				t.Fatal(err)
+			}
+			close(goOn)
+			waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
+			time.Sleep(200 * time.Millisecond)
+			if w.restarts.Load() != 0 || w.in.Installing() {
+				t.Fatal("installed after Automatic was switched off")
+			}
+		})
 	}
+}
+
+// The list names a newer version this install can't get: the one it replaces is
+// no longer ready either, on Ask me and while it still downloads.
+func TestReplacedVersionIsNoLongerReady(t *testing.T) {
+	for _, during := range []bool{false, true} {
+		t.Run(fmt.Sprintf("while downloading %v", during), func(t *testing.T) {
+			w := newNow(t, "")
+			ctx := context.Background()
+			if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+				t.Fatal(err)
+			}
+			began, goOn := make(chan struct{}, 8), make(chan struct{})
+			w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+			w.e.CheckUpdate(ctx)
+			<-began
+			if !during {
+				close(goOn)
+				waitFor(t, "1.3.0 ready", func() bool { _, ok := w.in.Staged(); return ok })
+			}
+			w.srv.set(w.k, 4, "v1.4.0", `,"image_required":true`)
+			w.e.CheckUpdate(ctx)
+			if during {
+				close(goOn)
+				waitFor(t, "the download dropped", func() bool { return w.in.Progress().Phase == updates.PhaseIdle })
+			}
+			if c, ok := w.in.Staged(); ok {
+				t.Fatalf("still ready: %+v", c)
+			}
+		})
+	}
+}
+
+// On Off with the person's own feed: withdrawn while their press downloads it.
+func TestWithdrawnDuringAPressWithTheOwnFeed(t *testing.T) {
+	w := newNow(t, "")
+	f := newFeed(t)
+	f.body = "1.3.0\n"
+	w.ownFeed(t, f)
 	began, goOn := make(chan struct{}, 8), make(chan struct{})
 	w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
-	w.e.CheckUpdate(ctx)
+	w.press(t)
 	<-began
-	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
-		t.Fatal(err)
-	}
+	w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
+	w.e.CheckUpdate(context.Background())
 	close(goOn)
-	waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
-	time.Sleep(200 * time.Millisecond)
-	if w.restarts.Load() != 0 || w.in.Installing() {
-		t.Fatal("installed after Automatic was switched off")
+	waitFor(t, "an end", func() bool { return !w.in.Installing() })
+	if p := w.in.Progress(); w.restarts.Load() != 0 || p.Phase != updates.PhaseFailed {
+		t.Fatalf("restarts %d: %+v", w.restarts.Load(), p)
+	}
+}
+
+// A new version that never answers the look at the data ends the update.
+func TestHangingCheckOfTheNewVersionEnds(t *testing.T) {
+	defer updates.SetDryRunTimeout(50 * time.Millisecond)()
+	w := newNow(t, "")
+	w.in.Check = func(ctx context.Context, _, _ string) error { <-ctx.Done(); return ctx.Err() }
+	w.press(t)
+	waitFor(t, "an end", func() bool { return !w.in.Installing() })
+	if p := w.in.Progress(); p.Phase != updates.PhaseFailed || w.restarts.Load() != 0 {
+		t.Fatalf("ended on %+v", p)
 	}
 }

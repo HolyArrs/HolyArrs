@@ -54,14 +54,15 @@ export function verdict(run: { from: string; to: string; note?: string }, v: Ins
 /** What /healthz says while the server is away: '' when it answers as usual. */
 export type Away = '' | 'gone' | 'starting' | 'updating' | 'failed';
 export function awayFrom(status: number, body: string): Away {
-	if (status === 0 || [502, 504, 521, 522, 523, 524].includes(status)) return 'gone';
+	// The app's own two answers; anything else that is no state of ours comes from something in front of it.
+	if ((status === 200 && body.trim() === 'ok') || (status === 503 && body.startsWith('database not answering'))) return '';
 	try {
 		const state = (JSON.parse(body) as { state?: string }).state;
 		if (state === 'starting' || state === 'updating' || state === 'failed') return state;
 	} catch {
-		// The app's own answer is plain text.
+		// A page of a proxy.
 	}
-	return '';
+	return 'gone';
 }
 
 export type StepId = 'downloading' | 'checking' | 'waiting' | 'copying' | 'restarting' | 'data';

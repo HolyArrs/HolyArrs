@@ -221,15 +221,15 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 		// The person's own address says what is out. The signed list is only
 		// read for installing in the app, and only for that same version.
 		latest, link, none, err = e.readLatest(ctx, own)
-		if e.installsOn(ctx) {
+		// Also while a person's Update still gets a version on Off.
+		if in := e.Installer; in != nil && (e.installsOn(ctx) || in.Installing()) {
 			if err == nil {
-				e.Installer.keepReady(latest)
+				in.keepReady(latest)
 			}
-			if v, _, _, _, lerr := e.readList(ctx, func(v string) bool { return err == nil && sameVersion(v, latest) }); lerr != nil {
+			if _, _, _, gone, lerr := e.readList(ctx, func(v string) bool { return err == nil && sameVersion(v, latest) }); lerr != nil {
 				log.Printf("updates: the signed list cannot be read, so no update is got ready to install: %v", lerr)
-			} else {
-				// Withdrawn, held or replaced there: gone, whatever the own feed says.
-				e.Installer.keepReady(v)
+			} else if gone {
+				in.keepReady("") // withdrawn or held, whatever the own feed says
 			}
 		}
 	case listMode:

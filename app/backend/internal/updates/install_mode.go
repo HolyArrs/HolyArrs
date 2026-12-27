@@ -98,7 +98,7 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 			return
 		}
 		// Read again: it may have been switched off during the download.
-		if mode, _ := e.Mode(ctx); mode == ModeAuto && c.AutoUpdateSafe && !c.OneWay {
+		if mode, _ := e.Mode(ctx); mode == ModeAuto && e.updateOn(ctx) && c.AutoUpdateSafe && !c.OneWay {
 			if err := in.Install(ctx); err != nil {
 				log.Printf("updates: automatic update to %s waits: %v", c.Version, err)
 			}

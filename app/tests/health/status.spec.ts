@@ -334,3 +334,60 @@ for (const width of [1280, 390]) {
 		await page.context().close();
 	});
 }
+
+// Closed, and typing somewhere else when it stops: the screen stays away and a
+// notice says it. The server's own no to a one-way version leads to the
+// question, and a proxy's page is no answer.
+test('status: a closed update never comes over typing, and odd answers end clearly', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })).newPage();
+	await signIn(page, owner());
+	let progress: Record<string, unknown> = { phase: 'idle' };
+	let installing = false;
+	let answer: 'start' | 'one-way' | 'proxy' = 'start';
+	const sent: unknown[] = [];
+	const view = () => ({ available: true, mode: 'off', mode_locked: false, check_on: true, source: 'image', launch: {}, running: '1.3.0', installing, progress });
+	await page.route('**/api/v1/app/update', (route) => route.fulfill({ json: { on: true, feed: '', newer: true, latest: '1.3.1', version: '1.3.0', checked_at: '2026-12-26T09:00:00Z' } }));
+	await page.route('**/api/v1/app/update/install*', (route) => {
+		if (route.request().method() !== 'POST') return route.fulfill({ json: view() });
+		const body = route.request().postDataJSON() as { one_way?: boolean } | null;
+		sent.push(body);
+		if (answer === 'proxy') return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><p>Sign in</p>' });
+		if (answer === 'one-way' && !body?.one_way) return route.fulfill({ status: 409, json: { error: 'no going back', one_way: true } });
+		installing = true;
+		progress = { phase: 'downloading', version: '1.3.1' };
+		return route.fulfill({ status: 202, json: view() });
+	});
+	await open(page, '/health?tab=updates');
+	const screen = page.getByTestId('update-screen');
+	const update = async () => {
+		await page.getByTestId('in-app-update-now').click();
+		await page.getByTestId('ask-yes').click();
+	};
+	await update();
+	await page.getByTestId('update-close').click();
+	await expect(screen).toBeHidden();
+	const field = page.getByRole('searchbox').or(page.getByRole('combobox')).or(page.locator('header input, [data-topbar] input')).first();
+	await field.click();
+	await page.keyboard.type('half a sen');
+	installing = false;
+	progress = { phase: 'failed', version: '1.3.1', message: 'the download stopped part way' };
+	await expect(page.locator('.toasts')).toContainText('The update stopped: the download stopped part way');
+	await expect(screen).toBeHidden();
+	await expect(field).toHaveValue('half a sen');
+	await page.getByTestId('toast-action').click();
+	await expect(page.getByTestId('update-end')).toBeVisible();
+	await page.getByTestId('update-close').click();
+
+	await open(page, '/health?tab=updates');
+	progress = { phase: 'idle' };
+	answer = 'proxy';
+	await update();
+	await expect(page.getByTestId('update-end')).toHaveText('HolyArrs is not answering. Check that it is running.');
+	answer = 'one-way';
+	await page.getByTestId('update-retry').click();
+	await expect(page.getByTestId('ask-text')).toHaveText("After this update you can't go back to an older version.");
+	await page.getByTestId('ask-yes').click();
+	await expect(screen.locator('[aria-current="step"]')).toContainText('Downloading 1.3.1');
+	expect(sent).toEqual([null, null, null, { one_way: true }]);
+	await page.context().close();
+});
