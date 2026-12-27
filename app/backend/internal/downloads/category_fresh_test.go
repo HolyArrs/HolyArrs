@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -60,8 +61,40 @@ func TestNewVersionCategoryCountsWithoutRestart(t *testing.T) {
 		t.Fatal("removed another app's torrent")
 	}
 	f.mu.Lock()
-	defer f.mu.Unlock()
 	if f.torrents[theirHash] == nil || len(f.removed) != 2 {
 		t.Fatalf("removed %v", f.removed)
+	}
+	// The same torrent back in the client, its Download failed or waiting for
+	// its removal: after a restart the old name is in no Version and the
+	// database has dropped it, but the torrent is still ours.
+	f.torrents[oldHash] = fakeDelugeTorrent("Downloading", 25)
+	f.torrents[oldHash]["label"] = "movies-4k"
+	f.mu.Unlock()
+	for _, state := range []string{"state = 'failed'", "state = 'vanished'", "state = 'cleaned', removal_pending = 1"} {
+		exec("UPDATE downloads SET " + state)
+		m.Forget(id)
+		if err := remove(oldHash); err != nil {
+			t.Fatalf("after a restart, %s: %v", state, err)
+		}
+		f.mu.Lock()
+		f.torrents[oldHash] = fakeDelugeTorrent("Downloading", 25)
+		f.torrents[oldHash]["label"] = "movies-4k"
+		f.mu.Unlock()
+	}
+	// Gone for good: nothing of ours is left there.
+	exec("UPDATE downloads SET state = 'cleaned', removal_pending = NULL")
+	m.Forget(id)
+	if err := remove(oldHash); err == nil {
+		t.Fatal("removed a torrent in a category nothing of ours uses any more")
+	}
+	// Another app's name typed by mistake and put right at once: never sent to,
+	// so the next new name leaves it out.
+	exec("UPDATE versions SET category = 'another-app'")
+	if err := remove(newHash); err != nil && !errors.Is(err, ErrNotFound) {
+		t.Fatal(err)
+	}
+	exec("UPDATE versions SET category = 'movies-final'")
+	if err := remove(theirHash); err == nil {
+		t.Fatal("removed another app's torrent after its name was typed by mistake")
 	}
 }

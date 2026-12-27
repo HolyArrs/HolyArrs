@@ -114,6 +114,7 @@ type Manager struct {
 
 	mu               sync.Mutex
 	engines          map[int64]Engine
+	builtWith        map[int64][]string // the Version categories each cached engine was made with
 	engineGeneration map[int64]uint64
 	settled          map[int64]bool // imported Downloaders settleImported has fitted this run
 	wake             chan struct{}
@@ -197,6 +198,7 @@ type TagsError struct {
 func (m *Manager) Forget(id int64) {
 	m.mu.Lock()
 	delete(m.engines, id)
+	delete(m.builtWith, id)
 	delete(m.sessions, id) // a new address may be another client, so its run id says nothing
 	delete(m.restarts, id)
 	if m.engineGeneration == nil {
@@ -498,12 +500,13 @@ func (m *Manager) publish(topic string, data any) {
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {
 	m.mu.Lock()
-	if e := m.engines[d.ID]; e != nil {
+	if e := m.engines[d.ID]; e != nil && m.covers(d) {
 		m.mu.Unlock()
 		return e, nil
 	}
 	generation := m.engineGeneration[d.ID]
 	m.mu.Unlock()
+	d = m.withHeldCategories(ctx, d)
 	var e Engine
 	var err error
 	if m.Engine != nil {
@@ -537,11 +540,14 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 	if m.engines == nil {
 		m.engines = map[int64]Engine{}
 	}
-	if existing := m.engines[d.ID]; existing != nil {
+	if existing := m.engines[d.ID]; existing != nil && m.covers(d) {
 		m.mu.Unlock()
 		return existing, nil
 	}
-	m.engines[d.ID] = e
+	if m.builtWith == nil {
+		m.builtWith = map[int64][]string{}
+	}
+	m.engines[d.ID], m.builtWith[d.ID] = e, d.VersionCategories
 	m.mu.Unlock()
 	return e, nil
 }
