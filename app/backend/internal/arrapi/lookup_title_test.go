@@ -77,3 +77,26 @@ func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 		}
 	}
 }
+
+// A source with no one-request summary gives its seasons through the show's
+// episodes (TheTVDB and TVmaze).
+func TestLookupByTitleTakesSeasonsFromEpisodes(t *testing.T) {
+	rig := newHookRig(t)
+	rig.exec(`INSERT OR REPLACE INTO settings (grp, key, value) VALUES ('what_to_pick', 'show_details_source', 'tvdb')`)
+	app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tvdb": episodesOnly{}}}})
+	rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=dark")
+	if !strings.Contains(rec.Body.String(), `"seasons":[{"seasonNumber":1,"monitored":true},{"seasonNumber":2,"monitored":true}]`) {
+		t.Fatalf("%d %s", rec.Code, rec.Body)
+	}
+}
+
+type episodesOnly struct{}
+
+func (episodesOnly) SearchShows(context.Context, string) ([]metadata.Show, error) {
+	return []metadata.Show{{Source: "tvdb", Name: "Dark", IDs: map[string]string{"tvdb": "334824"}}}, nil
+}
+
+func (episodesOnly) Show(context.Context, string) (metadata.Show, error) {
+	return metadata.Show{Source: "tvdb", Name: "Dark", IDs: map[string]string{"tvdb": "334824"},
+		Episodes: []metadata.Episode{{Season: 1, Number: 1}, {Season: 1, Number: 2}, {Season: 2, Number: 1}}}, nil
+}
