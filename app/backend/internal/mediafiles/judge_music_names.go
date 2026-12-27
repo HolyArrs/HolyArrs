@@ -154,3 +154,12 @@ func ofNamedType(same []*AlbumRef, name string) []*AlbumRef {
 	}
 	return out
 }
+
+// firstTwin keeps the first when all are the same album listed more than once:
+// the same year and nothing to tell them apart.
+func firstTwin(same []*AlbumRef) []*AlbumRef {
+	if len(same) < 2 || slices.ContainsFunc(same, func(a *AlbumRef) bool { return a.Type != "album" || a.Variant != "" || a.Year != same[0].Year }) {
+		return same
+	}
+	return same[:1]
+}

@@ -177,7 +177,7 @@ func albumNames(p releasename.Result, artist string) []string {
 
 // MatchAlbum finds the album of the matched artist a music name holds. A
 // year tells same-named albums apart, then whether the name says single or EP;
-// of the same album listed twice in that year, the first in albums is taken. A different
+// of the same album listed twice, the first in albums is taken. A different
 // year alone (a later remaster) only warns. It returns the album, a warning and, when none
 // matches, why.
 func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumRef, string, string) {
@@ -215,7 +215,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 	}
 	y := p.Year.Value
 	if y == 0 || !slices.ContainsFunc(cands, func(a *AlbumRef) bool { return a.Year-y <= 1 && y-a.Year <= 1 }) {
-		cands = ofNamedType(cands, p.Original) // no year to go by
+		cands = firstTwin(ofNamedType(cands, p.Original)) // no year to go by
 	}
 	switch {
 	case len(cands) == 0 && p.Music.Album == "":
@@ -242,11 +242,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 				out = append(out, a)
 			}
 		}
-		out = ofNamedType(out, p.Original)
-		// The same album twice, with nothing to tell the two apart.
-		if len(out) > 1 && !slices.ContainsFunc(out, func(a *AlbumRef) bool { return a.Type != "album" || a.Variant != "" || a.Year != out[0].Year }) {
-			out = out[:1]
-		}
+		out = firstTwin(ofNamedType(out, p.Original))
 		return out, len(out) > 0
 	}
 	if same, ok := pick(func(a *AlbumRef) bool { return a.Year == y }); ok {

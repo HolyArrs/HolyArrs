@@ -263,6 +263,7 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 		{"AC/DC - Rock or Bust (1979) [FLAC]", []AlbumRef{album, oldEP}, 5},
 		// The album listed twice with nothing to tell the two apart: the first.
 		{"AC/DC - Rock or Bust (2014) [FLAC]", []AlbumRef{twin, album, single}, 3},
+		{"ACDC.Rock.or.Bust.FLAC-GRP", []AlbumRef{twin, album, single}, 3},
 		{"AC/DC - Rock or Bust (2014) [FLAC]", []AlbumRef{album, live}, 0},
 		{"AC/DC - Rock or Bust [FLAC]", []AlbumRef{album, later}, 0},
 	} {
