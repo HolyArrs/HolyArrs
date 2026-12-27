@@ -221,7 +221,7 @@ func TestRefreshSitesFails(t *testing.T) {
 	r, _ := newListRig(t)
 	r.list = []byte("not a list")
 	do(t, "GET", r.srv.URL+"/api/v1/sources/sites?refresh=1", "", 502)
-	if ids, _ := r.sites("/api/v1/sources/sites"); len(ids) != 21 {
+	if ids, _ := r.sites("/api/v1/sources/sites"); len(ids) != 22 {
 		t.Fatalf("%d sites", len(ids))
 	}
 }

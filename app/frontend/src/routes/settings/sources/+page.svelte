@@ -296,11 +296,12 @@
 				</Field>
 				{#if form.format === 'site'}
 					<Field id="so-site" label={t('settings.sources.siteLabel')}>
-						<select id="so-site" class="input" value={form.site} disabled={!isNew} onchange={(e) => pickSite(form, e.currentTarget.value)}>
-							{#each siteList.sites ?? [] as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
+						<select id="so-site" class="input" aria-describedby={siteList.facts[form.site]?.experimental ? 'so-site-hint' : undefined} value={form.site} disabled={!isNew} onchange={(e) => pickSite(form, e.currentTarget.value)}>
+							{#each siteList.sites ?? [] as s (s.id)}<option value={s.id}>{s.name}{#if siteList.facts[s.id]?.experimental}{` (${t('sources.sites.experimental')})`}{/if}</option>{/each}
 							<!-- A site that left the list keeps its place in a form that uses it. -->
 							{#if form.site && !siteByID(form.site)}<option value={form.site}>{form.site}</option>{/if}
 						</select>
+						{#if siteList.facts[form.site]?.experimental}<span class="hint" id="so-site-hint" data-testid="so-experimental">{t('sources.sites.experimental')}. {t('sources.sites.experimentalTip')}</span>{/if}
 						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
 					</Field>
 				{:else}

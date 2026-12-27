@@ -7,6 +7,7 @@ import (
 	"maps"
 	"net/http"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 )
@@ -20,19 +21,21 @@ import (
 type SiteFacts struct {
 	About     string   `json:"about"`
 	Languages []string `json:"languages"`
+	// Experimental marks a site nobody has tried with an account yet.
+	Experimental bool `json:"experimental,omitempty"`
 }
 
 var builtinFacts = map[string]SiteFacts{
-	"unit3d":          {"Any tracker that runs UNIT3D, read with your own API token there.", []string{}},
-	"iptorrents":      {"A large private tracker. You sign in with your own account.", []string{"en"}},
-	"thepiratebay":    {"The oldest big public torrent index, searched through its own API.", []string{"en"}},
-	"limetorrents":    {"A public torrent index with verified uploads and health scores.", []string{"en"}},
-	"tokyotoshokan":   {"A long-running public index of Japanese releases and fansubs.", []string{"ja", "en"}},
-	"bangumimoe":      {"Anime releases from Chinese and Japanese groups, tagged by show.", []string{"zh", "ja"}},
-	"torrentdownload": {"A public torrent search that gathers results from many sites.", []string{"en"}},
-	"1337x":           {"A large public torrent index for films, shows and music.", []string{"en"}},
-	"torrent9":        {"A French public torrent site for films and shows.", []string{"fr"}},
-	"bigfangroup":     {"A Russian public tracker for films, shows and music.", []string{"ru"}},
+	"unit3d":          {About: "Any tracker that runs UNIT3D, read with your own API token there.", Languages: []string{}},
+	"iptorrents":      {About: "A large private tracker. You sign in with your own account.", Languages: []string{"en"}},
+	"thepiratebay":    {About: "The oldest big public torrent index, searched through its own API.", Languages: []string{"en"}},
+	"limetorrents":    {About: "A public torrent index with verified uploads and health scores.", Languages: []string{"en"}},
+	"tokyotoshokan":   {About: "A long-running public index of Japanese releases and fansubs.", Languages: []string{"ja", "en"}},
+	"bangumimoe":      {About: "Anime releases from Chinese and Japanese groups, tagged by show.", Languages: []string{"zh", "ja"}},
+	"torrentdownload": {About: "A public torrent search that gathers results from many sites.", Languages: []string{"en"}},
+	"1337x":           {About: "A large public torrent index for films, shows and music.", Languages: []string{"en"}},
+	"torrent9":        {About: "A French public torrent site for films and shows.", Languages: []string{"fr"}},
+	"bigfangroup":     {About: "A Russian public tracker for films, shows and music.", Languages: []string{"ru"}},
 }
 
 // siteFacts gives every built-in site's facts, a carded site's from its card.
@@ -41,12 +44,22 @@ func siteFacts() map[string]SiteFacts {
 	out := make(map[string]SiteFacts, len(sites))
 	for _, s := range sites {
 		if c := siteCard(s.ID); c != nil {
-			out[s.ID] = SiteFacts{About: c.About, Languages: once(c.Languages)}
+			about, experimental := cardAbout(c.About)
+			out[s.ID] = SiteFacts{about, once(c.Languages), experimental}
 		} else if f, ok := builtinFacts[s.ID]; ok {
 			out[s.ID] = f
 		}
 	}
 	return out
+}
+
+// cardAbout is a card's line as the page shows it. Released versions refuse a
+// card with a key they don't know, so a card says it is experimental with its
+// first word, which the page shows as a badge instead. That a private site
+// takes the browser cookie shows in the form.
+func cardAbout(line string) (about string, experimental bool) {
+	about, experimental = strings.CutPrefix(line, "Experimental. ")
+	return strings.TrimSuffix(about, " Needs your browser cookie."), experimental
 }
 
 // once is list with each entry kept once, in its order.

@@ -18,6 +18,25 @@ func TestSiteFactsCoverEverySite(t *testing.T) {
 	}
 }
 
+// A card says it is experimental with its first word, since released versions
+// refuse a card with a key they don't know.
+func TestCardAbout(t *testing.T) {
+	for line, want := range map[string]SiteFacts{
+		"Experimental. Private tracker for movies, shows and music.":              {About: "Private tracker for movies, shows and music.", Experimental: true},
+		"Private tracker for movies, shows and music. Needs your browser cookie.": {About: "Private tracker for movies, shows and music."},
+		"Private tracker for movies, shows and music.":                            {About: "Private tracker for movies, shows and music."},
+		"Experimental films from everywhere.":                                     {About: "Experimental films from everywhere."},
+	} {
+		if about, experimental := cardAbout(line); about != want.About || experimental != want.Experimental {
+			t.Errorf("%q: %q, %v", line, about, experimental)
+		}
+	}
+	facts := siteFacts()
+	if !facts["immortalseed"].Experimental || facts["torrentday"].Experimental || facts["torrentday"].About != facts["immortalseed"].About {
+		t.Fatalf("immortalseed %+v, torrentday %+v", facts["immortalseed"], facts["torrentday"])
+	}
+}
+
 func TestSiteStatusesReadOnceAndKeepLastGood(t *testing.T) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

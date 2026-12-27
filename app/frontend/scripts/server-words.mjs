@@ -640,9 +640,9 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 		const kind = k.slice(1, k.indexOf('"', 1));
 		if (!new RegExp(`"${kind}":\\s+\\{Label`).test(schedules)) say(kind.replace(/_/g, ' '), 'health');
 	}
-	// The Indexers tab: each built-in site's line.
-	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
-	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
+	// The Indexers tab: each built-in site's line, as sites_facts.go cardAbout sends it.
+	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{About: "([^"]+)", Languages/gm)) say(m[1], 'sources');
+	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about.replace(/^Experimental\. | Needs your browser cookie\.$/g, ''), 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
 	for (const m of read('sources/bot_check.go').matchAll(/^\tBlock\w+:\s+"([^"]+)",/gm)) say(m[1], 'sources');
 	// Why a Source or a subtitle site rests (reasonText and siteReason).

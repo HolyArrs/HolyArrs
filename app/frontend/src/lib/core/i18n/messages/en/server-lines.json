@@ -2975,7 +2975,7 @@
 	"server.sources.anime-music-and-games-from-chinese": "Anime, music and games from Chinese and Japanese groups.",
 	"server.sources.any-tracker-that-runs-unit3d-read": "Any tracker that runs UNIT3D, read with your own API token there.",
 	"server.sources.new-anime-episodes-with-english-subtitles": "New anime episodes with English subtitles, usually within hours of airing.",
-	"server.sources.private-tracker-for-movies-shows-and": "Private tracker for movies, shows and music. Needs your browser cookie.",
+	"server.sources.private-tracker-for-movies-shows-and": "Private tracker for movies, shows and music.",
 	"server.sources.public-domain-and-freely-shared-films": "Public domain and freely shared films, shows and music from archive.org.",
 	"server.sources.searches-many-public-torrent-sites-at": "Searches many public torrent sites at once and answers with one list.",
 	"server.sources.small-good-quality-movie-encodes-searchable": "Small, good-quality movie encodes, searchable by name or IMDb id.",

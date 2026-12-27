@@ -14,7 +14,8 @@ export interface BuiltInSite {
 	per_hour: number;
 	timeout_ms: number;
 }
-export type SiteFacts = { about: string; languages: string[] };
+// experimental: nobody has tried the site with an account yet.
+export type SiteFacts = { about: string; languages: string[]; experimental?: boolean };
 export type SiteCheck = { ok: boolean; code: number; at: string };
 export type SiteAnswer = { sites: BuiltInSite[]; facts?: Record<string, SiteFacts>; status?: Record<string, SiteCheck> | null };
 
