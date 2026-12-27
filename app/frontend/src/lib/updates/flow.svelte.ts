@@ -37,8 +37,9 @@ export type Run = {
 	sending: boolean;
 	/** The press got no answer, so nobody knows yet whether it started. */
 	lost: boolean;
-	/** When the last going back was, as this began. */
+	/** When the last going back and the last failure were, as this began. */
 	note?: string;
+	failed?: string;
 	at: number;
 };
 
@@ -48,7 +49,7 @@ const EVERY = 1000;
 const BLIP_MS = 10_000;
 const TAB = '/health?tab=updates';
 /** Where the steps are read; page=1 is for pages that follow an update over the restart (see installGet). */
-export const INSTALL = '/app/update/install?page=1';
+const INSTALL = '/app/update/install?page=1';
 let timer: ReturnType<typeof setTimeout> | undefined;
 let asking = false;
 
@@ -80,7 +81,7 @@ export async function startUpdate(latest?: string): Promise<void> {
 		}
 		// This page is older than the server: that update is done already.
 		if (same(v.running, latest)) return arrive(v.running, false);
-		if (v.installing) return follow(v);
+		if (v.installing) return follow(v, true);
 		const version = v.ready || latest;
 		if (!version || !canInstall(v)) return void (await openTab());
 		flow.view = v;
@@ -106,7 +107,7 @@ export async function retry(): Promise<void> {
 }
 
 // What went wrong in one line; the page of a proxy says nothing about HolyArrs.
-function plainly(e: unknown): string {
+export function plainly(e: unknown): string {
 	const said = e instanceof ApiError ? message(e) : '';
 	return !said || said.startsWith('<') ? t('core.api.notAnswering') : said;
 }
@@ -119,11 +120,11 @@ async function press(from: string, version: string, agreed = false): Promise<voi
 	try {
 		const v = await api.post<InstallView>('/app/update/install', agreed ? { one_way: true } : undefined);
 		if (isView(v)) take(v);
-		else r.end = t('core.api.notAnswering');
+		else finish(r, t('core.api.notAnswering'));
 	} catch (e) {
 		// It became ready, and known to be one way, while the question was open.
 		if (e instanceof ApiError && e.body.one_way === true) void oneWay(r);
-		else if (e instanceof ApiError && e.status) r.end = plainly(e);
+		else if (e instanceof ApiError && e.status) finish(r, plainly(e));
 		// No answer at all may still mean it started: the next look tells.
 		else r.lost = true;
 	} finally {
@@ -131,12 +132,13 @@ async function press(from: string, version: string, agreed = false): Promise<voi
 	}
 }
 
-/** Follows an update or going back that runs already (started on another page, by itself, or from Go back). */
-export function follow(v: InstallView): void {
+/** Follows an update or going back that runs already. `mine`: this person pressed something for it; another one never comes over what they are doing. */
+export function follow(v: InstallView, mine = false): void {
 	if (flow.run && !flow.run.end) return;
 	const back = !!v.progress.back;
 	flow.view = v;
 	begin(v.running, (back ? v.previous : v.progress.version) ?? '', back);
+	if (flow.run) flow.run.hidden = !mine && inTheMiddle();
 	take(v);
 }
 
@@ -157,7 +159,7 @@ export function told(x: unknown): void {
 
 function begin(from: string, to: string, back: boolean, guest = false): void {
 	const step: StepId = back || guest ? 'restarting' : 'downloading';
-	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, sending: false, lost: false, note: flow.view?.launch.rollback_at, at: Date.now() };
+	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, sending: false, lost: false, note: flow.view?.launch.rollback_at, failed: flow.view?.progress.at, at: Date.now() };
 	document.addEventListener('visibilitychange', look);
 	next(EVERY);
 }
@@ -177,7 +179,7 @@ function show(r: Run): void {
 	if (r.hidden && !inTheMiddle()) r.hidden = false;
 }
 
-async function read(): Promise<InstallView> {
+export async function read(): Promise<InstallView> {
 	const v = await api.alone<InstallView>(INSTALL, AbortSignal.timeout(6000));
 	if (!isView(v)) throw new TypeError('not an answer of HolyArrs');
 	return v;
@@ -194,7 +196,7 @@ async function tick(): Promise<void> {
 		} catch (e) {
 			// Signed out meanwhile: the sign-in page takes over.
 			if (e instanceof ApiError && e.status === 401) flow.run = null;
-			else goneOr(r, (await health()) || (e instanceof TypeError ? 'gone' : ''));
+			else goneOr(r, await health(), true);
 		}
 	if (flow.run === r) next(EVERY);
 }
@@ -213,10 +215,12 @@ async function health(): Promise<Away> {
 	}
 }
 
-function goneOr(r: Run, away: Away): void {
+// `unread`: the steps could not be read. With the server itself fine, something in between (a proxy whose sign-in ended) keeps them away: the clock runs, the step stays.
+function goneOr(r: Run, away: Away, unread = false): void {
 	r.away = away;
-	if (!away) return void (r.awayAt = 0);
+	if (!away && !unread) return void (r.awayAt = 0);
 	r.awayAt ||= Date.now();
+	if (!away) return;
 	// One missed answer (a phone that wakes up, a network change) is no restart yet.
 	if (r.hidden && r.step !== 'restarting' && Date.now() - r.awayAt < BLIP_MS) return;
 	if (r.lost) return;
@@ -243,14 +247,11 @@ function take(v: InstallView): void {
 		case 'done':
 			return arrive(v.running, r.back);
 		case 'failed':
-			r.end = said.why ? t(r.back ? 'updates.inApp.goBackStopped' : 'updates.inApp.failed', { message: serverWords(said.why) }) : t('updates.flow.cut');
-			break;
+			return finish(r, said.why ? t(r.back ? 'updates.inApp.goBackStopped' : 'updates.inApp.failed', { message: serverWords(said.why) }) : t('updates.flow.cut'));
 		case 'rolled-back':
-			r.end = /did not start/.test(said.why) ? t('updates.flow.askFailed', { version: plainVersion(r.to) }) : t('updates.inApp.rolledBack', { text: said.why });
-			break;
+			return finish(r, /did not start/.test(said.why) ? t('updates.flow.askFailed', { version: plainVersion(r.to) }) : t('updates.inApp.rolledBack', { text: said.why }));
 		case 'cut':
-			r.end = r.lost ? t('core.api.notAnswering') : t('updates.flow.cut');
-			break;
+			return finish(r, r.lost ? t('core.api.notAnswering') : t('updates.flow.cut'));
 		case 'one-way':
 			void oneWay(r);
 			return;
@@ -264,8 +265,11 @@ function take(v: InstallView): void {
 			r.size = v.progress.size ?? 0;
 			r.to = (r.back ? v.previous : v.progress.version) ?? r.to;
 			go(r, stepOf(v.progress.phase, ''));
-			return;
 	}
+}
+
+function finish(r: Run, why: string): void {
+	r.end = why;
 	r.away = '';
 	show(r);
 	// Closed, and busy with something else: a notice says it, and opens the screen on a press.

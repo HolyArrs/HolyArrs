@@ -391,3 +391,60 @@ test('status: a closed update never comes over typing, and odd answers end clear
 	expect(sent).toEqual([null, null, null, { one_way: true }]);
 	await page.context().close();
 });
+
+// The proxy in front lets /healthz through (docs/run/probes.md) but its own
+// sign-in ended: every answer about the update is its page. There is a way out.
+test('status: an update cut off by a proxy offers a way out', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })).newPage();
+	await signIn(page, owner());
+	let cut = false;
+	let phase = 'idle';
+	const view = () => ({ available: true, mode: 'off', mode_locked: false, check_on: true, source: 'image', launch: {}, running: '1.3.0', installing: phase !== 'idle', progress: { phase, version: '1.3.1' } });
+	await page.route('**/api/v1/app/update', (route) => route.fulfill({ json: { on: true, feed: '', newer: true, latest: '1.3.1', version: '1.3.0', checked_at: '2026-12-26T09:00:00Z' } }));
+	await page.route('**/api/v1/app/update/install*', (route) => {
+		if (cut) return route.fulfill({ status: 403, contentType: 'text/html', body: '<!doctype html><p>Sign in</p>' });
+		if (route.request().method() === 'POST') phase = 'restarting';
+		return route.fulfill({ json: view() });
+	});
+	await open(page, '/health?tab=updates');
+	await page.clock.install();
+	await page.getByTestId('in-app-update-now').click();
+	await page.getByTestId('ask-yes').click();
+	const screen = page.getByTestId('update-screen');
+	await expect(screen.locator('[aria-current="step"]')).toContainText('Restarting');
+	await expect(screen.getByRole('button')).toHaveCount(0);
+	cut = true;
+	for (let i = 0; i < 20; i++) {
+		await page.clock.runFor(5_000);
+		await page.waitForTimeout(50);
+	}
+	await expect(page.getByTestId('update-reload')).toBeVisible();
+	await expect(screen).not.toContainText('doctype');
+	await page.context().close();
+});
+
+// Another person's update: a page with text somebody filled in, even once the
+// field is left, stays theirs. One with nothing to lose shows the screen.
+for (const filled of [true, false]) {
+	test(`status: another person's update ${filled ? 'leaves filled in text alone' : 'shows on a free page'}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })).newPage();
+		await signIn(page, owner());
+		let tell = false;
+		await page.route(/\/live(\?|$)/, (route) => (tell ? route.fulfill({ contentType: 'text/event-stream', body: 'id: x-1\ndata: {"topic":"update","data":{"from":"1.3.0","to":"1.3.1","back":false}}\n\n' }) : route.abort()));
+		await page.route('**/api/v1/app/update/install*', (route) => route.fulfill({ json: { available: true, mode: 'off', mode_locked: false, check_on: true, source: 'image', launch: {}, running: '1.3.0', installing: true, progress: { phase: 'restarting', version: '1.3.1' } } }));
+		await page.goto('/settings/library-folders');
+		await page.waitForLoadState('networkidle');
+		// This form has a Save button of its own, and no bar that says there are unsaved changes.
+		const field = page.locator('#if-paths');
+		await expect(field).toBeEditable();
+		if (filled) await field.fill('/media/extra');
+		await page.locator('h1').first().click();
+		tell = true;
+		if (filled) {
+			await page.waitForTimeout(6_000);
+			await expect(page.getByTestId('update-screen')).toBeHidden();
+			await expect(field).toHaveValue('/media/extra');
+		} else await expect(page.getByTestId('update-screen')).toBeVisible({ timeout: 15_000 });
+		await page.context().close();
+	});
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { awayFrom, canInstall, isView, stepList, stepOf, verdict, type InstallView } from './steps.ts';
 
 const view = (over: Partial<InstallView> = {}): InstallView => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'image', launch: {}, progress: { phase: 'idle' }, running: '1.4.16', ...over });
-const run = { from: '1.4.16', to: '1.4.17', note: 'old' };
+const run = { from: '1.4.16', to: '1.4.17', note: 'old', failed: 'before' };
 
 describe('what an answer means for an update', () => {
 	it.each([
@@ -13,6 +13,7 @@ describe('what an answer means for an update', () => {
 		['the new version answers, with a v', { running: 'v1.4.17' }, 'done'],
 		['the same version, with a v', { running: 'v1.4.16', installing: true }, 'on'],
 		['it stopped', { progress: { phase: 'failed', message: 'no room' } }, 'failed'],
+		['the failure from before this press', { progress: { phase: 'failed', message: 'no room', at: 'before' } }, 'cut'],
 		['the launcher went back', { launch: { rollback: '1.4.17 -> 1.4.16: it did not start properly', rollback_at: 'new', left: '1.4.17' } }, 'rolled-back'],
 		['it went back from this one before, not now', { launch: { rollback: '1.4.17 -> 1.4.16: the owner chose to go back', rollback_at: 'old', left: '1.4.17' } }, 'cut'],
 		['an older going back does not count', { launch: { rollback: 'x', rollback_at: 'new', left: '1.4.12' } }, 'cut'],

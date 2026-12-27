@@ -77,6 +77,7 @@ type Installer struct {
 	prog       Progress
 	staged     *Installed
 	offer      Channel
+	coming     Channel // the newest word on the version being got ready
 }
 
 // Progress is the install's current step.
@@ -131,17 +132,20 @@ func (in *Installer) reserve(l *List, data, sig []byte, c Channel) (get bool, er
 		return false, errors.New(why)
 	}
 	if (in.staged != nil && in.staged.Version == c.Version) || in.installing {
+		if !in.installing {
+			in.offer = c // it may say more now, such as that nobody can go back
+		}
 		in.mu.Unlock()
 		return false, nil
 	}
 	if in.preparing != "" {
 		if in.preparing == c.Version {
-			in.unwanted = false // offered again
+			in.unwanted, in.coming = false, c // offered again
 		}
 		in.mu.Unlock()
 		return false, errPreparing
 	}
-	in.preparing, in.unwanted = c.Version, false
+	in.preparing, in.unwanted, in.coming = c.Version, false, c
 	in.mu.Unlock()
 	return true, nil
 }
@@ -163,7 +167,7 @@ func (in *Installer) fetch(ctx context.Context, c Channel) error {
 		return errGone
 	}
 	if err == nil {
-		in.staged, in.offer = &got, c
+		in.staged, in.offer = &got, in.coming
 	} else {
 		in.wanted = false
 	}
@@ -204,9 +208,14 @@ func (in *Installer) keepReady(version string) {
 	if in.preparing != "" && !sameVersion(in.preparing, version) {
 		in.unwanted = true // only being offered again undoes it (Prepare)
 	}
-	if in.staged != nil && !in.installing && !sameVersion(in.staged.Version, version) {
-		in.staged, in.offer, in.prog = nil, Channel{}, Progress{}
+	if in.staged == nil || in.goingBack || sameVersion(in.staged.Version, version) {
+		return
 	}
+	if in.installing {
+		in.unwanted = true // finish looks once the wait for an import is over
+		return
+	}
+	in.staged, in.offer, in.prog = nil, Channel{}, Progress{}
 }
 
 // Install waits until nothing important runs, copies the database when the
@@ -230,7 +239,7 @@ func (in *Installer) Install(ctx context.Context) error {
 // step; in.mu is held. It stays set after a restart is asked for and is
 // cleared only on failure.
 func (in *Installer) claim() *Installed {
-	in.installing = true
+	in.installing, in.unwanted = true, false
 	in.prog = Progress{Phase: PhaseStarting, Version: in.staged.Version, At: time.Now().UTC()}
 	return in.staged
 }
@@ -247,6 +256,15 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	}()
 	if err := in.waitIdle(ctx, st.Version); err != nil {
 		return err
+	}
+	in.mu.Lock()
+	gone := in.unwanted
+	if gone {
+		in.staged, in.offer = nil, Channel{}
+	}
+	in.mu.Unlock()
+	if gone {
+		return errGone
 	}
 	f := in.folder()
 	// A release that keeps the database leaves an earlier copy alone:

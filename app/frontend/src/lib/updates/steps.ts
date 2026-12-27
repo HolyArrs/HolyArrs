@@ -2,7 +2,7 @@
 import { plainVersion } from './update-notice.ts';
 
 export type Mode = 'off' | 'ask' | 'auto';
-export type Progress = { phase: string; version?: string; message?: string; /** About going back, not an update. */ back?: boolean; got?: number; size?: number };
+export type Progress = { phase: string; version?: string; message?: string; /** About going back, not an update. */ back?: boolean; got?: number; size?: number; at?: string };
 export type InstallView = {
 	available: boolean;
 	mode: Mode;
@@ -41,10 +41,10 @@ export const isView = (v: unknown): v is InstallView => !!v && typeof (v as Inst
 
 export type Verdict = { is: 'on' | 'done' | 'one-way' | 'cut' } | { is: 'failed'; why: string } | { is: 'rolled-back'; why: string };
 
-/** What an answer means for an update the page follows. `note` is when the last going back was as it began: only a newer one is about this update. */
-export function verdict(run: { from: string; to: string; note?: string }, v: InstallView): Verdict {
+/** What an answer means for an update the page follows. `note` and `failed` are when the last going back and the last failure were as it began: only newer ones are about this update. */
+export function verdict(run: { from: string; to: string; note?: string; failed?: string }, v: InstallView): Verdict {
 	if (!same(v.running, run.from)) return { is: 'done' };
-	if (v.progress.phase === 'failed') return { is: 'failed', why: v.progress.message ?? '' };
+	if (v.progress.phase === 'failed' && !(run.failed && run.failed === v.progress.at)) return { is: 'failed', why: v.progress.message ?? '' };
 	if (v.installing || MOVING.includes(v.progress.phase)) return { is: 'on' };
 	if (v.launch.rollback && v.launch.rollback_at !== run.note && same(v.launch.left, run.to)) return { is: 'rolled-back', why: v.launch.rollback };
 	if (v.ready && v.one_way) return { is: 'one-way' };

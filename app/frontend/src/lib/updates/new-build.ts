@@ -13,10 +13,27 @@ function store(): Storage | undefined {
 	}
 }
 
-/** Typing, a dialog (the theme editor is one of its own), unsaved changes, a page of a plugin or something playing (a trailer in a frame says so itself). */
+const typed = new Set<HTMLInputElement | HTMLTextAreaElement>();
+
+/** Remembers the text fields somebody filled in: some forms have their own Save button and no bar that says there are unsaved changes. Search fields hold nothing to lose. Returns the stop function. */
+export function noteTyping(): () => void {
+	const note = (e: Event) => {
+		const f = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+		if (f && /^(INPUT|TEXTAREA)$/.test(f.tagName) && !/^(search|checkbox|radio|range|file|button|submit)$/.test(f.type) && f.getAttribute('role') !== 'combobox') typed.add(f);
+	};
+	document.addEventListener('input', note, true);
+	return () => {
+		document.removeEventListener('input', note, true);
+		typed.clear();
+	};
+}
+
+/** Typing, filled in fields, a dialog (the theme editor is one of its own), unsaved changes, a page of a plugin or something playing (a trailer in a frame says so itself). */
 export function inTheMiddle(doc: Document = document): boolean {
 	const at = doc.activeElement as (HTMLElement & { value?: string }) | null;
 	if (at?.isContentEditable || at?.tagName === 'IFRAME' || (/^(INPUT|TEXTAREA)$/.test(at?.tagName ?? '') && !!at?.value)) return true;
+	for (const f of typed) if (!f.isConnected) typed.delete(f);
+	if ([...typed].some((f) => f.value)) return true;
 	if (doc.fullscreenElement || doc.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [data-testid="savebar"], [data-heard]')) return true;
 	return [...doc.querySelectorAll<HTMLMediaElement>('video, audio')].some((m) => !m.paused && !m.muted);
 }

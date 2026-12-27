@@ -61,7 +61,7 @@
 	import { forgetPluginPages, pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
-	import { flow, reloadWhenFree, takeWord, UpdateScreen, updateTold } from '#lib/updates/index.ts';
+	import { flow, noteTyping, reloadWhenFree, takeWord, UpdateScreen, updateTold } from '#lib/updates/index.ts';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
 	import {
 		buildNav,
@@ -322,6 +322,7 @@
 	onMount(() => live.on('resync', () => void updated.check().catch(() => {})));
 	// The server says when it restarts on another version: every open page shows that and comes back by itself.
 	onMount(() => live.on('update', updateTold));
+	onMount(noteTyping);
 	// A page that slept through the update, or whose person gets no live events, loads the new version in a free moment.
 	$effect(() => {
 		if (updated.current && shellVisible) return reloadWhenFree(() => !!flow.run);

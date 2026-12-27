@@ -92,7 +92,7 @@
 				{#if r.why}<p class="mu" data-testid="update-why">{r.why}</p>{:else if slow}<p class="mu">{t('ui.pageLoader.stillWorkingTheServer')}</p>{:else if canHide(r)}<p class="mu">{t('updates.flow.leave')}</p>{/if}
 			{/if}
 			<p class="sr" aria-live="polite">{r.end || !open ? '' : says(r.step)}</p>
-			{#if slow && r.away === 'gone'}
+			{#if slow && r.away !== 'failed'}
 				<!-- Reloading also brings up a proxy's own sign-in, which this page can't show. -->
 				<div class="acts"><Button variant="secondary" onclick={() => location.reload()} data-testid="update-reload">{t('ui.pageLoader.tryAgain')}</Button></div>
 			{:else if canHide(r)}

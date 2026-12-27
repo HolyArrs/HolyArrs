@@ -72,7 +72,7 @@ func (e *Checker) getNow(ctx context.Context) error {
 		in.progress(PhaseFailed, c.Version, err.Error())
 		return err
 	}
-	if st := in.takeWanted(c); st != nil {
+	if st := in.takeWanted(); st != nil {
 		return in.finish(ctx, *st)
 	}
 	return nil
@@ -133,12 +133,12 @@ func (in *Installer) unwant() {
 
 // takeWanted claims the release just got ready when a person asked for it. One
 // nobody can go back from waits for their answer about that.
-func (in *Installer) takeWanted(c Channel) *Installed {
+func (in *Installer) takeWanted() *Installed {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	was := in.wanted
 	in.wanted = false
-	if !was || c.OneWay || in.staged == nil || in.installing {
+	if !was || in.offer.OneWay || in.staged == nil || in.installing {
 		return nil
 	}
 	return in.claim()

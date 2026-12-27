@@ -11,8 +11,8 @@
 	import { dateTime } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
-	import { flow, follow, INSTALL, startUpdate } from './flow.svelte.ts';
-	import { canInstall, same, type Ready, type InstallView as View, type Mode } from './steps.ts';
+	import { flow, follow, plainly, read, startUpdate } from './flow.svelte.ts';
+	import { canInstall, isView, same, type Ready, type InstallView as View, type Mode } from './steps.ts';
 	import { plainVersion } from './update-notice.ts';
 
 
@@ -26,7 +26,7 @@
 
 	async function load() {
 		try {
-			view = await api.get<View>(INSTALL);
+			view = await read();
 			mode = view.mode;
 			checkOn = view.check_on;
 			// Started on another page, or by itself: this one follows it too.
@@ -51,7 +51,7 @@
 		if (!moving || flow.run) return;
 		const id = setInterval(async () => {
 			try {
-				view = await api.get<View>(INSTALL);
+				view = await read();
 				if (view.installing) follow(view);
 			} catch {
 				// Restarting: the server is away for a few seconds.
@@ -91,15 +91,16 @@
 		busy = true;
 		proof = false;
 		try {
-			view = await api.post<View>('/app/update/go-back', data ? { data } : undefined);
-			follow(view);
+			const v = await api.post<View>('/app/update/go-back', data ? { data } : undefined);
+			if (!isView(v)) throw new TypeError('not an answer of HolyArrs');
+			follow((view = v), true);
 		} catch (e) {
 			const said = e instanceof ApiError ? e.body : {};
 			if (typeof said.data_from === 'string') when = dateTime(said.data_from);
 			else if (said.code === 'reauth') {
 				session.s.localRecent = false;
 				proof = true;
-			} else toasts.push(t('updates.inApp.goBackFailed'), 'fail', { body: message(e) });
+			} else toasts.push(t('updates.inApp.goBackFailed'), 'fail', { body: plainly(e) });
 		} finally {
 			busy = false;
 		}

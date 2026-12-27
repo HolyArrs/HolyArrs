@@ -63,6 +63,12 @@ func (e *Checker) installsOn(ctx context.Context) bool {
 	return mode != ModeOff && e.CanInstall()
 }
 
+// safeAlone says the ready release may install without a person.
+func (in *Installer) safeAlone() bool {
+	c, ok := in.Staged()
+	return ok && c.AutoUpdateSafe && !c.OneWay
+}
+
 // offered gets a release ready when the mode allows it: Ask me downloads
 // and checks it so "Update now" is quick; Automatic also installs it, but
 // only when the release is marked safe for that and is not one way. An
@@ -93,12 +99,12 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 			log.Printf("updates: %s is not installed: %v", c.Version, err)
 			return
 		}
-		if st := in.takeWanted(c); st != nil {
+		if st := in.takeWanted(); st != nil {
 			logged("update now", func() error { return in.finish(ctx, *st) })
 			return
 		}
 		// Read again: it may have been switched off during the download.
-		if mode, _ := e.Mode(ctx); mode == ModeAuto && e.updateOn(ctx) && c.AutoUpdateSafe && !c.OneWay {
+		if mode, _ := e.Mode(ctx); mode == ModeAuto && e.updateOn(ctx) && in.safeAlone() {
 			if err := in.Install(ctx); err != nil {
 				log.Printf("updates: automatic update to %s waits: %v", c.Version, err)
 			}

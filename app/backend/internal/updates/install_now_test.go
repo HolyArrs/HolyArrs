@@ -26,6 +26,7 @@ type nowWorld struct {
 	v        *volume
 	k        signtest.Key
 	srv      *listServer
+	files    string
 	restarts *atomic.Int32
 	told     chan updates.Progress
 }
@@ -50,8 +51,9 @@ func newNow(t *testing.T, extra string) nowWorld {
 		t.Skip("this system cannot install updates in the app")
 	}
 	file := rel.channel("").Files[updates.Platform()]
-	srv.set(k, 3, "v1.3.0", extra+fmt.Sprintf(`,"files":{%q:{"url":"https://github.com/HolyArrs/HolyArrs/releases/download/1.3.0/holyarrs","size":%d,"sha256":%q}}`, updates.Platform(), file.Size, file.SHA256))
-	return nowWorld{w, in, rel, v, k, srv, n, told}
+	files := fmt.Sprintf(`,"files":{%q:{"url":"https://github.com/HolyArrs/HolyArrs/releases/download/1.3.0/holyarrs","size":%d,"sha256":%q}}`, updates.Platform(), file.Size, file.SHA256)
+	srv.set(k, 3, "v1.3.0", extra+files)
+	return nowWorld{w, in, rel, v, k, srv, files, n, told}
 }
 
 func (w nowWorld) press(t *testing.T) (int, updates.InstallView) { t.Helper(); return w.send(t, "") }
@@ -554,5 +556,60 @@ func TestHangingCheckOfTheNewVersionEnds(t *testing.T) {
 	waitFor(t, "an end", func() bool { return !w.in.Installing() })
 	if p := w.in.Progress(); p.Phase != updates.PhaseFailed || w.restarts.Load() != 0 {
 		t.Fatalf("ended on %+v", p)
+	}
+}
+
+// The same version, listed again as one nobody can go back from: a copy got
+// ready before, or on its way, needs the yes too.
+func TestOneWaySaidLater(t *testing.T) {
+	for _, during := range []bool{false, true} {
+		t.Run(fmt.Sprintf("while downloading %v", during), func(t *testing.T) {
+			w := newNow(t, "")
+			ctx := context.Background()
+			if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+				t.Fatal(err)
+			}
+			began, goOn := make(chan struct{}, 8), make(chan struct{})
+			w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+			w.e.CheckUpdate(ctx)
+			<-began
+			ready := func() bool { _, ok := w.in.Staged(); return ok }
+			if !during {
+				close(goOn)
+				waitFor(t, "ready", ready)
+			}
+			w.srv.set(w.k, 4, "v1.3.0", w.files+`,"one_way":true`)
+			w.e.CheckUpdate(ctx)
+			if during {
+				close(goOn)
+				waitFor(t, "ready", ready)
+			}
+			if code, v := w.press(t); code != http.StatusConflict || !v.OneWay || w.in.Installing() {
+				t.Fatalf("installed without a yes: %d %+v", code, v)
+			}
+		})
+	}
+}
+
+// Withdrawn while the update waits for an import: it stops, and Try again does
+// not find it ready.
+func TestWithdrawnWhileWaitingForAnImport(t *testing.T) {
+	w := newNow(t, "")
+	ctx := context.Background()
+	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+		t.Fatal(err)
+	}
+	w.e.CheckUpdate(ctx)
+	waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
+	asked, imported := make(chan struct{}, 1), make(chan struct{})
+	w.in.Busy = func() string { asked <- struct{}{}; <-imported; return "" }
+	w.press(t)
+	<-asked
+	w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
+	w.e.CheckUpdate(ctx)
+	close(imported)
+	waitFor(t, "an end", func() bool { return !w.in.Installing() })
+	if _, ok := w.in.Staged(); ok || w.restarts.Load() != 0 || w.in.Progress().Phase != updates.PhaseFailed {
+		t.Fatalf("ready %v, restarts %d: %+v", ok, w.restarts.Load(), w.in.Progress())
 	}
 }
