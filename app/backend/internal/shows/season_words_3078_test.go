@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -23,7 +24,13 @@ func TestSetSeasonWords(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return ss[slices.IndexFunc(ss, func(x SeasonSummary) bool { return x.Number == n })].OtherNames
+		got := ss[slices.IndexFunc(ss, func(x SeasonSummary) bool { return x.Number == n })].OtherNames
+		// The title page reads them another way.
+		infos, err := InfosOf(ctx, s.Read(), []mediafiles.Title{{Meta: database.Meta{ID: id}, Kind: "show"}})
+		if err != nil || !slices.ContainsFunc(infos[id].Seasons, func(x SeasonSummary) bool { return x.Number == n && slices.Equal(x.OtherNames, got) }) {
+			t.Fatalf("the title page has other names than %v: %v", got, err)
+		}
+		return got
 	}
 	if got := words(2); len(got) != 0 {
 		t.Fatalf("a new season has names %v", got)
