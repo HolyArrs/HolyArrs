@@ -564,7 +564,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				all = dedupe(append(all, more...))
 				return weigh()
 			}
-			if err := lastTry(lastTryQueries(ti, q, ep), show, done, ask, take); err != nil {
+			if err := lastTry(lastTryQueries(ctx, ti, q, ep), show, done, ask, take); err != nil {
 				return err
 			}
 		}

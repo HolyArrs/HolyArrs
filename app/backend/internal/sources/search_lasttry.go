@@ -1,7 +1,10 @@
 package sources
 
 import (
+	"context"
+	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -11,17 +14,31 @@ import (
 // tags, which for anime are often wrong or missing, so the number is asked in
 // the text alone. The running number is asked too in aired and other orders
 // (absolute order asks it in the first search; a daily show has none to ask).
-func lastTryQueries(ti mediafiles.Title, q Query, ep *epSlot) []Query {
+// It is asked under the show's own name when that is plain letters, and not at
+// all when another Library show carries the name: "Name - 02" says nothing
+// about which of the two it is.
+func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlot) []Query {
 	named := q
 	named.byName, named.other, named.slots = true, nameAsk{}, nil
 	out := []Query{named}
 	if ti.EpisodeOrder != nil && (*ti.EpisodeOrder == "absolute" || *ti.EpisodeOrder == "daily") {
 		return out
 	}
-	if rq, ok := runningQuery(ti, ep); ok {
-		rq.byName, rq.drops = true, q.drops
-		out = append(out, rq)
+	rq, ok := runningQuery(ti, ep)
+	if !ok {
+		return out
 	}
+	name := strings.TrimSuffix(rq.Title, fmt.Sprintf(" %02d", rq.running))
+	if own := ti.SearchName(); plainName(own) != "" {
+		name, rq.Title = own, fmt.Sprintf("%s %02d", own, rq.running)
+	}
+	if q.other.shared != nil {
+		if shared, _ := q.other.shared(ctx, name); shared {
+			return out
+		}
+	}
+	rq.byName, rq.drops = true, q.drops
+	out = append(out, rq)
 	return out
 }
 

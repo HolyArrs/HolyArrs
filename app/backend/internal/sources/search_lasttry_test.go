@@ -1,9 +1,11 @@
 package sources
 
 import (
+	"context"
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -90,4 +92,31 @@ func TestLastTry_ChooseList(t *testing.T) {
 	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]},
 		map[string]any{"by_hand": true, "choose": false})
 	relByName(t, f.fixture, "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL")
+}
+
+// The running number is asked under the show's own name, not a short other
+// name, and not when another Library show carries that name.
+func TestLastTry_RunningName(t *testing.T) {
+	ti := mediafiles.Title{Kind: "show", Name: "Copper Valley", Aliases: []string{"CVLY"}}
+	ep := &epSlot{ref: mediafiles.EpisodeRef{Season: 1, Number: 2, Absolute: 2}}
+	for _, shared := range []bool{false, true} {
+		q := Query{Title: ti.Name, TV: true}
+		q.other.shared = func(context.Context, string) (bool, bool) { return shared, false }
+		got := lastTryQueries(context.Background(), ti, q, ep)
+		if shared && len(got) != 1 || !shared && (len(got) != 2 || got[1].Title != "Copper Valley 02") {
+			t.Fatalf("shared %v: %+v", shared, got)
+		}
+	}
+}
+
+// A built-in site near its limit is not asked by the last try.
+func TestLastTry_SiteAtItsLimit(t *testing.T) {
+	c := New(Config{Format: "site", PerWindow: 10, Window: time.Hour})
+	for range 3 {
+		c.hits = append(c.hits, time.Now())
+	}
+	items, _, err := c.search(context.Background(), Query{TV: true, Title: "Copper Valley 02", byName: true, running: 2})
+	if items != nil || err != nil {
+		t.Fatalf("asked anyway: %v %v", items, err)
+	}
 }

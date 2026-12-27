@@ -25,7 +25,11 @@ import (
 // title, unless every release carries an id and none is the asked one: then
 // the site plainly ignored the id, and its answer is dropped and counted.
 func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
-	// A built-in site searches by words as it is; only the running number is new to it.
+	// The last try is an extra search: it leaves the Source's limit alone. A
+	// built-in site searches by words as it is; only the running number is new to it.
+	if q.byName && !c.hasRoom() {
+		return nil, false, nil
+	}
 	if c.cfg.Format == "site" {
 		if q.byName && q.running == 0 {
 			return nil, false, nil
@@ -43,9 +47,8 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 		}
 		caps = &got
 	}
-	// The last try is an extra search: it leaves the Source's limit alone, and
-	// a Source with no show search was already asked for the number in words.
-	if q.byName && (!c.hasRoom() || q.running == 0 && !(caps.TVSearch && caps.Search)) {
+	// A Source with no show search was already asked for the number in words.
+	if q.byName && q.running == 0 && !(caps.TVSearch && caps.Search) {
 		return nil, false, nil
 	}
 	v, ids, err := searchValues(q, *caps, true)
