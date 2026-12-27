@@ -50,46 +50,32 @@ func sendSkip(ctx context.Context, db database.Lister, downloaderID, releaseID, 
 	return skip, rows.Err()
 }
 
-// skipShared adds to skip the torrents that other episodes of the Slot's Version
-// hold in other Downloaders, so one season pack is not downloaded twice. A send
-// begun before attempt and not over counts too: it has no Download row yet.
-// Another Version keeps a copy of its own, and other kinds of titles add nothing.
-func skipShared(ctx context.Context, db *sql.DB, downloaderID, slotID, attempt int64, skip map[string]bool) error {
-	if kind, err := mediafiles.SlotKind(ctx, db, slotID); err != nil || kind != "show" {
-		return err
-	}
-	episodes, err := mediafiles.OtherVersionSlots(ctx, db, slotID)
-	if err != nil || len(episodes) == 0 {
-		return err
-	}
+// liveElsewhere says whether one of these other episodes has the torrent in
+// another Downloader and it is not over yet. The Slot's own old Download does
+// not count.
+func liveElsewhere(ctx context.Context, db database.Lister, downloaderID, slotID int64, episodes []int64, hash string) (bool, error) {
 	followed, err := mediafiles.FollowedDownloads(ctx, db)
 	if err != nil {
-		return err
+		return false, err
 	}
-	const others = `downloader_id <> ? AND downloader_id IN (SELECT id FROM downloaders WHERE protocol = 'torrent' AND removed = 0 AND state != 'disabled')`
-	rows, err := db.QueryContext(ctx, `WITH episodes AS MATERIALIZED (SELECT value AS id FROM json_each(?))
-		SELECT id, external_id, `+rowBusy+` FROM downloads WHERE external_id <> '' AND `+others+`
-			AND NOT EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)
-			AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value IN (SELECT id FROM episodes))
-		UNION ALL
-		SELECT 0, expected_id, 1 FROM downloader_attempts WHERE state = 'pending' AND expected_id <> '' AND `+others+`
-			AND id < ? AND slot_id IN (SELECT id FROM episodes)`, jsonIDs(episodes), downloaderID, slotID, downloaderID, attempt)
+	rows, err := db.QueryContext(ctx, `SELECT id, `+rowBusy+` FROM downloads WHERE external_id = ? COLLATE NOCASE AND downloader_id <> ?
+		AND downloader_id IN (SELECT id FROM downloaders WHERE protocol = 'torrent' AND removed = 0 AND state != 'disabled')
+		AND NOT EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)
+		AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`, hash, downloaderID, slotID, jsonIDs(episodes))
 	if err != nil {
-		return err
+		return false, err
 	}
 	defer rows.Close()
+	live := false
 	for rows.Next() {
 		var id int64
-		var hash string
 		var inUse bool
-		if err := rows.Scan(&id, &hash, &inUse); err != nil {
-			return err
+		if err := rows.Scan(&id, &inUse); err != nil {
+			return false, err
 		}
-		if inUse || followed[id] {
-			skip[strings.ToLower(hash)] = true
-		}
+		live = live || inUse || followed[id]
 	}
-	return rows.Err()
+	return live, rows.Err()
 }
 
 // heldBy finds the Download row that already holds an id on a Downloader (0

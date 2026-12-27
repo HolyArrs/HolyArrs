@@ -120,6 +120,7 @@ type Manager struct {
 	rr               map[string]int           // round robin turn per protocol and priority
 	hosts            map[string]chan struct{} // one send at a time per host (a slot of one)
 	lastSend         map[string]time.Time
+	sending          map[int64]sending       // episodes' torrents being added now, by Slot id
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
 	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when

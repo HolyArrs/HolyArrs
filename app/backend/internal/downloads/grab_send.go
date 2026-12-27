@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"math"
 	"net/http"
 	"strings"
 	"time"
@@ -106,18 +105,19 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		m.downloaderOK(ctx, d)
 		return ext, true, nil
 	}
-	if d.Protocol == "torrent" {
-		begun := int64(math.MaxInt64)
-		if a != nil {
-			begun = a.ID
+	defer func() {
+		if err != nil {
+			m.endSending(slotID) // after a success, Grab ends it once the Download is written
 		}
-		if err := skipShared(ctx, m.Store.Read(), d.ID, slotID, begun, skip); err != nil {
-			return "", false, err
-		}
-	}
+	}()
 	if hash != "" {
 		if skip[hash] {
 			return "", false, torrentTaken{hash}
+		}
+		if d.Protocol == "torrent" {
+			if err := m.shareTorrent(ctx, d.ID, slotID, hash); err != nil {
+				return "", false, err
+			}
 		}
 		if j, err := e.Get(ctx, hash); err == nil {
 			if skip[j.ID] {
@@ -275,10 +275,21 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 	}
 	// A file, a magnet, or a redirect can supply a previously unknown
 	// hash. Check it before attempting a duplicate add.
-	if d.Adapter == "qbittorrent" && !hadHash {
-		if skip[hash] {
-			return "", false, torrentTaken{hash}
+	if d.Protocol == "torrent" && !hadHash {
+		h := hash
+		if h == "" && file != nil {
+			h, _ = torrentFileHash(bytes.TrimRight(file, " \t\r\n"))
 		}
+		if h = strings.ToLower(h); h != "" {
+			if skip[h] {
+				return "", false, torrentTaken{h}
+			}
+			if err := m.shareTorrent(ctx, d.ID, slotID, h); err != nil {
+				return "", false, err
+			}
+		}
+	}
+	if d.Adapter == "qbittorrent" && !hadHash {
 		if j, err := e.Get(ctx, hash); err == nil {
 			if skip[j.ID] {
 				return "", false, torrentTaken{hash}

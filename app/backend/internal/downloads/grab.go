@@ -51,6 +51,10 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 			id, err = m.Grab(ctx, rest[0], int64(relID), by)
 		}
 	}
+	if errors.Is(err, errSending) {
+		r.RunAgain(15 * time.Second)
+		return nil
+	}
 	var wait *spaceNotice
 	if errors.As(err, &wait) {
 		r.SetResult(map[string]any{"space_wait": wait})
@@ -330,7 +334,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				if release != nil {
 					release()
 				}
-				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) || errors.As(err, new(staleGrab)) {
+				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) || errors.Is(err, errSending) || errors.As(err, new(staleGrab)) {
 					return 0, err
 				}
 				fails = append(fails, err)
@@ -347,6 +351,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if release != nil {
 				defer release()
 			}
+			defer m.endSending(slotID)
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
 			if window > 0 && own {

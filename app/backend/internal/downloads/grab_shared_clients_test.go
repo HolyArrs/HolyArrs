@@ -72,40 +72,145 @@ func TestSharedTorrentIsNotAddedToAnotherDownloader(t *testing.T) {
 	})
 }
 
-// Two episodes sent at the same moment to two Downloaders: the later one sees the
-// send of the first before that one has a Download, so only one Downloader gets
-// the torrent.
+// hashless makes every listing one without an info hash, where the hash is only in
+// its torrent file, and gives that hash.
+func hashless(t *testing.T, w *world) string {
+	t.Helper()
+	file := []byte("d4:infod6:lengthi5e4:name5:a.mkv12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaaee")
+	h, err := torrentFileHash(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	src := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) { _, _ = rw.Write(file) }))
+	t.Cleanup(src.Close)
+	w.exec(t, "UPDATE releases SET info_hash = NULL, link_ref = ?", src.URL+"/e.torrent")
+	w.exec(t, "UPDATE sources SET url = ?", src.URL+"/api")
+	return h
+}
+
+// Two episodes sent at the same moment to two Downloaders: while the first is
+// being added, the second one waits without using up a try, and once the first
+// has its Download the second looks for another Release.
 func TestSharedTorrentSentToTwoDownloadersAtOnce(t *testing.T) {
+	for _, tc := range []struct {
+		name, adapter      string
+		inFile, onlyOneTry bool
+	}{
+		{"hash known", "qbittorrent", false, false},
+		{"hash known, next Downloader off", "qbittorrent", false, true},
+		{"hash only in the file", "qbittorrent", true, false},
+		{"hash only in the file, Transmission", "transmission", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			w, m, second, secondRel := sharedPack(t)
+			_, otherID := secondClient(t, w, 1)
+			torrent := hash
+			if tc.inFile {
+				torrent = hashless(t, w)
+			}
+			// Sends to one host wait for each other, so the second one gets its own.
+			w.exec(t, "UPDATE downloaders SET adapter = ?", tc.adapter)
+			w.exec(t, "UPDATE downloaders SET url = 'http://second-lab' WHERE id = ?", otherID)
+			if tc.onlyOneTry {
+				w.exec(t, "INSERT OR REPLACE INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('what_to_pick', 'try_next_downloader', 'false', '', '{}', '', '{}')")
+			}
+			ctx := context.Background()
+			var early error
+			one := &attemptEngine{}
+			one.add = func(AddRequest) (string, error) {
+				short, stop := context.WithTimeout(ctx, 3*time.Second)
+				defer stop()
+				early = m.HandleGrab(short, grabOf(second, secondRel, 1))
+				return torrent, nil
+			}
+			two := &attemptEngine{add: func(AddRequest) (string, error) { return torrent, nil }}
+			m.Engine = func(d domain.Downloader) (Engine, error) {
+				if d.ID == otherID {
+					return two, nil
+				}
+				return one, nil
+			}
+			if err := m.HandleGrab(ctx, grabOf(w.slotID, w.relID, 1)); err != nil {
+				t.Fatal(err)
+			}
+			if len(one.requests) != 1 || len(two.requests) != 0 || w.countDownloads(t) != 1 {
+				t.Fatalf("%d and %d adds, %d Downloads", len(one.requests), len(two.requests), w.countDownloads(t))
+			}
+			if st := slotByID(t, w, second).State; early != nil || st != mediafiles.SlotChosen {
+				t.Fatalf("the second episode is %s after %v, want it to wait without a failed try", st, early)
+			}
+			if err := m.HandleGrab(ctx, grabOf(second, secondRel, 1)); err != nil {
+				t.Fatalf("the Job should end, not retry: %v", err)
+			}
+			wantFellBack(t, w, second, secondRel)
+		})
+	}
+}
+
+// Of two sends without a known hash the one that reads its file first goes on,
+// also when it began later. The other one is refused, so never both and never
+// none of them.
+func TestSharedTorrentLaterSendCanBeFirst(t *testing.T) {
 	w, m, second, secondRel := sharedPack(t)
 	_, otherID := secondClient(t, w, 1)
-	ctx := context.Background()
-	// Sends to one host wait for each other, so the second send here gets a host of
-	// its own and stops at its first Downloader.
+	torrent := hashless(t, w)
 	w.exec(t, "UPDATE downloaders SET url = 'http://second-lab' WHERE id = ?", otherID)
-	w.exec(t, "INSERT OR REPLACE INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('what_to_pick', 'try_next_downloader', 'false', '', '{}', '', '{}')")
-	var early error
-	one := &attemptEngine{}
-	one.add = func(AddRequest) (string, error) {
-		early = m.HandleGrab(ctx, grabOf(second, secondRel, 1))
-		return hash, nil
-	}
-	two := &attemptEngine{add: func(AddRequest) (string, error) { return hash, nil }}
-	m.Engine = func(d domain.Downloader) (Engine, error) {
-		if d.ID == otherID {
-			return two, nil
+	e := &attemptEngine{add: func(AddRequest) (string, error) { return torrent, nil }}
+	m.Engine = func(domain.Downloader) (Engine, error) { return e, nil }
+	ctx := context.Background()
+	nested := false
+	m.Link = func(_ context.Context, rel domain.Release) (string, error) {
+		if !nested {
+			nested = true
+			if err := m.HandleGrab(ctx, grabOf(second, secondRel, 1)); err != nil {
+				t.Errorf("the later send: %v", err)
+			}
 		}
-		return one, nil
+		return rel.LinkRef, nil
 	}
 	if err := m.HandleGrab(ctx, grabOf(w.slotID, w.relID, 1)); err != nil {
 		t.Fatal(err)
 	}
-	if early == nil || len(one.requests) != 1 || len(two.requests) != 0 || w.countDownloads(t) != 1 {
-		t.Fatalf("%d and %d adds, %d Downloads, the early send ended with %v", len(one.requests), len(two.requests), w.countDownloads(t), early)
+	if n := len(e.requests); n != 1 || slotByID(t, w, second).State != mediafiles.SlotDownloading {
+		t.Fatalf("%d adds, the later episode is %s", n, slotByID(t, w, second).State)
 	}
-	if err := m.HandleGrab(ctx, grabOf(second, secondRel, 2)); err != nil {
-		t.Fatalf("the Job should end, not retry: %v", err)
+	wantFellBack(t, w, w.slotID, w.relID)
+}
+
+// A Downloader that stays silent after taking a send holds only that episode:
+// the next ones use the other Downloader.
+func TestSharedTorrentSilentDownloaderHoldsNoOtherEpisode(t *testing.T) {
+	for name, inFile := range map[string]bool{"hash known": false, "hash only in the file": true} {
+		t.Run(name, func(t *testing.T) {
+			w, m, second, secondRel := sharedPack(t)
+			_, otherID := secondClient(t, w, 1)
+			torrent := hash
+			if inFile {
+				torrent = hashless(t, w)
+			}
+			silent := &attemptEngine{add: func(AddRequest) (string, error) { return "", errors.Join(ErrUncertain, errDownloaderUnavailable) }}
+			healthy := &attemptEngine{add: func(AddRequest) (string, error) { return torrent, nil }}
+			m.Engine = func(d domain.Downloader) (Engine, error) {
+				if d.ID == otherID {
+					return healthy, nil
+				}
+				return silent, nil
+			}
+			ctx := context.Background()
+			if err := m.HandleGrab(ctx, grabOf(w.slotID, w.relID, 1)); !errors.Is(err, ErrUncertain) {
+				t.Fatalf("got %v, want an unknown outcome", err)
+			}
+			if err := m.HandleGrab(ctx, grabOf(second, secondRel, 1)); err != nil {
+				t.Fatalf("the healthy Downloader was not used: %v", err)
+			}
+			if st := slotByID(t, w, second).State; st != mediafiles.SlotDownloading || len(healthy.requests) != 1 {
+				t.Fatalf("the second episode is %s after %d adds", st, len(healthy.requests))
+			}
+			if w.openSends(t) != 1 || w.slot(t).State != mediafiles.SlotChosen {
+				t.Fatal("the send without an answer was not kept")
+			}
+		})
 	}
-	wantFellBack(t, w, second, secondRel)
 }
 
 // The next Downloader is still asked when the torrent is not another episode's:
