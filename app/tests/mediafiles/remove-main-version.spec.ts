@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { addFromSearch, inLibrary, noSidewaysScroll, openLibraryTab, owner, signIn } from '../helpers/helpers.ts';
 import { api } from '../helpers/api.ts';
@@ -35,6 +35,10 @@ for (const c of [
 			mkdirSync(join(path, '..'), { recursive: true });
 			writeFileSync(path, 'video');
 		}
+		// An extra stays on disk, and does not keep Main.
+		const extra = join(main.folder_path, 'Featurettes', 'Making of.mkv');
+		mkdirSync(join(extra, '..'), { recursive: true });
+		writeFileSync(extra, 'video');
 		await call('POST', `/titles/${id}/rescan`, {});
 		await expect.poll(async () => (await versions())[0].hands_main_to ?? 0, { timeout: 60_000 }).toBe(0);
 
@@ -68,6 +72,7 @@ for (const c of [
 		await expect(card.getByTestId('version')).toHaveCount(listed ? 1 : 0);
 		if (listed) await expect(card.getByTestId('version')).toContainText('4K');
 		expect((await versions()).map((v) => [v.id, v.main])).toEqual([[other.id, true]]);
+		expect(existsSync(extra)).toBe(true);
 		await info.attach('after', { body: await page.screenshot(), contentType: 'image/png' });
 		// Leave the shared app as it was.
 		await call('POST', `/titles/${id}/delete`, { delete_files: true, apply: true });

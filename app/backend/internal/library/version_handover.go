@@ -2,6 +2,9 @@ package library
 
 import (
 	"context"
+	"database/sql"
+	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -14,11 +17,15 @@ import (
 // holding a file takes over, else the oldest. The title page asks this too,
 // so its menu and question match what removing does.
 func MainHandover(ctx context.Context, q database.Lister, titleID int64) (int64, error) {
-	holds, err := mediafiles.VersionHolds(ctx, q, titleID, importer.HoldingDir+"/")
+	holds, err := versionHolds(ctx, q, titleID)
 	if err != nil {
 		return 0, err
 	}
 	return handover(holds), nil
+}
+
+func versionHolds(ctx context.Context, q database.Lister, titleID int64) ([]mediafiles.VersionHold, error) {
+	return mediafiles.VersionHolds(ctx, q, titleID, importer.HoldingDir+"/")
 }
 
 func handover(holds []mediafiles.VersionHold) int64 {
@@ -26,12 +33,57 @@ func handover(holds []mediafiles.VersionHold) int64 {
 	filled := false
 	for _, h := range holds {
 		switch {
-		case h.Main && (h.Present || h.Stuck):
+		case h.Main && (h.Stuck || holdsFiles(h)):
 			return 0
 		case h.Main:
-		case next == 0 || h.Present && !filled:
-			next, filled = h.ID, h.Present
+		case next == 0 || h.Filled && !filled:
+			next, filled = h.ID, h.Filled
 		}
 	}
 	return next
+}
+
+// holdsFiles says a Version has a file on disk that its removal would lose
+// sight of: one that fills it, or a noted video nobody dealt with yet.
+func holdsFiles(h mediafiles.VersionHold) bool {
+	return h.Filled || slices.ContainsFunc(h.Notes, func(n mediafiles.VersionNote) bool { return !settledNote(h.Folder, n) })
+}
+
+// settledNote is true for a noted video nothing waits for: a person dismissed
+// it, or it is an extra, such as a trailer. A show scan gives an extra the
+// reason of any video without episode numbers, and a show's Specials folder
+// holds episodes.
+func settledNote(folder string, n mediafiles.VersionNote) bool {
+	if n.Dismissed || n.Reason == "extra" {
+		return true
+	}
+	if n.Reason != "" && n.Reason != "no_episode_numbers" {
+		return false
+	}
+	rel := strings.TrimPrefix(n.Path, folder+"/")
+	if slices.ContainsFunc(strings.Split(rel, "/"), func(dir string) bool { return folderWords(dir) == "specials" }) {
+		return false
+	}
+	return movieExtraIn(folder, rel)
+}
+
+// unshareLast takes the shared mark off the one Version of a movie left in the
+// folder that gone, a removed Version of it, was in, so scans look in the
+// folder again. It stays while the folder also holds other movies, or videos
+// nobody matched: those are not this movie's to take.
+func unshareLast(ctx context.Context, tx *sql.Tx, gone mediafiles.Version) error {
+	left, err := versionHolds(ctx, tx, gone.TitleID)
+	if err != nil {
+		return err
+	}
+	left = slices.DeleteFunc(left, func(h mediafiles.VersionHold) bool {
+		return h.LibraryFolderID != gone.LibraryFolderID || !strings.EqualFold(h.Folder, gone.FolderName)
+	})
+	if len(left) != 1 || slices.ContainsFunc(left[0].Notes, func(n mediafiles.VersionNote) bool { return !settledNote(left[0].Folder, n) }) {
+		return nil
+	}
+	if n, err := mediafiles.OthersFilesIn(ctx, tx, gone); err != nil || n > 0 {
+		return err
+	}
+	return mediafiles.ShareIfOthers(tx, left[0].ID)
 }

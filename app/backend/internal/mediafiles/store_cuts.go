@@ -60,12 +60,12 @@ func CutsFolderScanner(ctx context.Context, q database.Querier, v Version) bool 
 	if err != nil || first != v.ID || mine < 2 || others > 0 {
 		return false
 	}
-	n, err := othersFilesIn(ctx, q, v)
+	n, err := OthersFilesIn(ctx, q, v)
 	return err == nil && n == 0
 }
 
-// othersFilesIn counts the files other titles have inside v's folder.
-func othersFilesIn(ctx context.Context, q database.Querier, v Version) (n int, err error) {
+// OthersFilesIn counts the files other titles have inside v's folder.
+func OthersFilesIn(ctx context.Context, q database.Querier, v Version) (n int, err error) {
 	err = q.QueryRowContext(ctx, `SELECT count(*) FROM files f JOIN versions o ON o.id = f.version_id JOIN titles t ON t.id = o.title_id
 		WHERE o.library_folder_id = ? AND o.title_id != ? AND t.state != 'removed' AND f.state IN ('present','missing') AND lower(f.relative_path) LIKE lower(?) ESCAPE '\'`,
 		v.LibraryFolderID, v.TitleID, strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(v.FolderName)+"/%").Scan(&n)

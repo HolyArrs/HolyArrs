@@ -535,7 +535,7 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
 // are really gone from a readable Library folder no longer hold the Version,
-// nor do extras a scan noted; those stay on disk.
+// nor do noted videos nothing waits for (see settledNote); those stay on disk.
 // A main Version goes too when MainHandover names the one that takes over.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)
@@ -574,27 +574,25 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				return err
 			}
 		}
-		var next int64
-		if v.IsMain {
-			holds, err := mediafiles.VersionHolds(ctx, tx, titleID, importer.HoldingDir+"/")
-			if err != nil {
-				return err
-			}
-			if !byHand || len(holds) < 2 {
-				return ErrMainVersion
-			}
-			if next = handover(holds); next == 0 {
-				return ErrVersionHasFiles
-			}
+		holds, err := versionHolds(ctx, tx, titleID)
+		if err != nil {
+			return err
+		}
+		next := handover(holds)
+		if v.IsMain && (!byHand || len(holds) < 2) {
+			return ErrMainVersion
+		}
+		if v.IsMain && next == 0 {
+			return ErrVersionHasFiles
 		}
 		if err := versionIdle(ctx, tx, v.ID); err != nil {
 			return err
 		}
-		n, err := mediafiles.VersionFiles(tx, v.ID, byHand)
-		if err != nil {
+		var n int
+		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('present', 'missing') AND NOT ?", v.ID, byHand).Scan(&n); err != nil {
 			return err
 		}
-		if n > 0 {
+		if n > 0 || byHand && slices.ContainsFunc(holds, func(h mediafiles.VersionHold) bool { return h.ID == v.ID && holdsFiles(h) }) {
 			return ErrVersionHasFiles
 		}
 		if guardHeld {
@@ -618,7 +616,7 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 			return err
 		}
 		if v.SharedFolder {
-			if err := mediafiles.UnshareLast(ctx, tx, v); err != nil {
+			if err := unshareLast(ctx, tx, v); err != nil {
 				return err
 			}
 		}

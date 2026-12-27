@@ -14,19 +14,20 @@ import (
 )
 
 func TestHandover(t *testing.T) {
-	main, held, stuck := mediafiles.VersionHold{ID: 1, Main: true}, mediafiles.VersionHold{ID: 1, Main: true, Present: true}, mediafiles.VersionHold{ID: 1, Main: true, Stuck: true}
+	main, held, stuck := mediafiles.VersionHold{ID: 1, Main: true}, mediafiles.VersionHold{ID: 1, Main: true, Filled: true}, mediafiles.VersionHold{ID: 1, Main: true, Stuck: true}
 	for name, c := range map[string]struct {
 		holds []mediafiles.VersionHold
 		want  int64
 	}{
 		"no Versions":                        {nil, 0},
 		"the only Version stays":             {[]mediafiles.VersionHold{main}, 0},
-		"main with a file stays":             {[]mediafiles.VersionHold{held, {ID: 2, Present: true}}, 0},
-		"an old copy not put back stays":     {[]mediafiles.VersionHold{stuck, {ID: 2, Present: true}}, 0},
-		"the one with a file":                {[]mediafiles.VersionHold{main, {ID: 2}, {ID: 3, Present: true}, {ID: 4, Present: true}}, 3},
+		"main with a file stays":             {[]mediafiles.VersionHold{held, {ID: 2, Filled: true}}, 0},
+		"an old copy not put back stays":     {[]mediafiles.VersionHold{stuck, {ID: 2, Filled: true}}, 0},
+		"the one with a file":                {[]mediafiles.VersionHold{main, {ID: 2}, {ID: 3, Filled: true}, {ID: 4, Filled: true}}, 3},
 		"the oldest while none has a file":   {[]mediafiles.VersionHold{main, {ID: 2}, {ID: 3}}, 2},
-		"main is not the oldest":             {[]mediafiles.VersionHold{{ID: 1, Present: true}, {ID: 2, Main: true}}, 1},
-		"main with a file, not the oldest":   {[]mediafiles.VersionHold{{ID: 1, Present: true}, {ID: 2, Main: true, Present: true}}, 0},
+		"main is not the oldest":             {[]mediafiles.VersionHold{{ID: 1, Filled: true}, {ID: 2, Main: true}}, 1},
+		"main with a file, not the oldest":   {[]mediafiles.VersionHold{{ID: 1, Filled: true}, {ID: 2, Main: true, Filled: true}}, 0},
+		"an unmatched video never picks":     {[]mediafiles.VersionHold{main, {ID: 2, Notes: []mediafiles.VersionNote{{Path: "a.mkv", Reason: "movie_more_than_one"}}}, {ID: 3, Filled: true}}, 3},
 		"another Version's stuck copy is ok": {[]mediafiles.VersionHold{main, {ID: 2, Stuck: true}}, 2},
 	} {
 		if got := handover(c.holds); got != c.want {
@@ -205,5 +206,26 @@ func TestRemoveVersionKeepsTheSharedMark(t *testing.T) {
 				t.Fatalf("%+v", got)
 			}
 		})
+	}
+}
+
+func TestSettledNote(t *testing.T) {
+	for _, c := range []struct {
+		n    mediafiles.VersionNote
+		want bool
+	}{
+		{mediafiles.VersionNote{Path: "Heat (1995)/Heat-trailer.mkv", Reason: "extra"}, true},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Heat-trailer.mkv"}, true},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv"}, false},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv", Reason: "movie_more_than_one"}, false},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Heat 4K.mkv", Reason: "movie_more_than_one", Dismissed: true}, true},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Featurettes/Making of.mkv", Reason: "no_episode_numbers"}, true},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Season 01/Pilot.mkv", Reason: "no_episode_numbers"}, false},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Specials/Christmas.mkv", Reason: "no_episode_numbers"}, false},
+		{mediafiles.VersionNote{Path: "Heat (1995)/Featurettes/S01E09.mkv", Reason: "episode_not_listed"}, false},
+	} {
+		if got := settledNote("Heat (1995)", c.n); got != c.want {
+			t.Errorf("%+v: %v", c.n, got)
+		}
 	}
 }
