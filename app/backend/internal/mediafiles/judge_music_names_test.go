@@ -72,6 +72,16 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Drake.Take.Care.2011.24-44.1.FLAC-GRP", "Drake", "Take Care"},
 		{"Bruno Mars-24K Magic-2016 FLAC", "Bruno Mars", "24K Magic"},
 		{"The 1975-Being Funny in a Foreign Language-2022 FLAC", "The 1975", "Being Funny in a Foreign Language"},
+		// The year before the album, and a genre before the artist.
+		{"Pink Floyd - 1979 - The Wall [FLAC]", "Pink Floyd", "The Wall"},
+		{"Metallica - [2023] 72 Seasons (320)", "Metallica", "72 Seasons"},
+		{"AC/DC - (2014) Rock or Bust [FLAC]", "AC/DC", "Rock or Bust"},
+		{"(Rock) [CD] AC/DC - Rock or Bust - 2014, FLAC (tracks+.cue), lossless", "AC/DC", "Rock or Bust"},
+		{"(Hed) P.E. - Broke (2000) [FLAC]", "(Hed) P.E.", "Broke"},
+		{"Taylor Swift - 1989 - 2014 [FLAC]", "Taylor Swift", "1989"},
+		{"Van Halen - 1984 - FLAC", "Van Halen", "1984"},
+		{"Van Halen - 1984 (1984) [FLAC]", "Van Halen", "1984"},
+		{"Van Halen - 1984 - 1984 [FLAC]", "Van Halen", "1984"},
 		// Tags of every kind end the album's name.
 		{"Pink Floyd The Wall (50th Anniversary Edition) 2023 FLAC", "Pink Floyd", "The Wall"},
 		{"Drake Take Care WEB V0 2011", "Drake", "Take Care"},
@@ -185,7 +195,7 @@ func TestHTMLCodesInShowAndMovieNames(t *testing.T) {
 
 func TestDottedDiscography(t *testing.T) {
 	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC", "AC.DC.Discography.1975-2014.MP3.320-GRP",
-		"AC DC (1975-2014) Discography FLAC", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
+		"AC DC (1975-2014) Discography FLAC", "AC DC 1975-2014 Lossless Discography", "AC DC (Rock) Discography FLAC", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
 		p := releasename.Parse(name, releasename.Hints{Music: true})
 		m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "AC/DC"}})
 		if p.Kind.Value != releasename.KindDiscography || m.Title == nil {

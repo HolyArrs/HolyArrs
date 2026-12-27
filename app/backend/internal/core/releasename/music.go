@@ -308,8 +308,13 @@ func parseMusic(name string, h Hints) Result {
 			r.Group = sure(rest[j+1:])
 			rest = rest[:j]
 		}
+		var year string
+		rest, year = cutLeadingYear(rest)
 		parts := strings.Split(rest, " - ")
 		album, tags = musicAlbumRegion(parts[0])
+		if year != "" {
+			lead = append(lead, year)
+		}
 		for _, seg := range parts[1:] {
 			if len(tags) == 0 && !musicAllTags(seg) && !musicTagStart(seg) {
 				// More of the album name: "Album - Part Two".
@@ -368,11 +373,9 @@ func parseMusic(name string, h Hints) Result {
 		if group != "" {
 			r.Group = sure(group)
 		}
-		if len(m.Readings) > 0 {
-			if a, ok := cutDiscography(m.Readings[0]); ok {
-				artist = a
-				r.Kind = sure(KindDiscography)
-			}
+		if a, ok := cutDiscography(body); ok {
+			artist = a
+			r.Kind = sure(KindDiscography)
 		}
 	}
 	artist = strings.TrimSpace(artist)
@@ -385,6 +388,19 @@ func parseMusic(name string, h Hints) Result {
 		strings.HasPrefix(l, "discography ") || l == "complete discography" {
 		r.Kind = sure(KindDiscography)
 		album = ""
+	}
+	// "(Rock) [CD] Artist": brackets before the artist may be its genre.
+	if a := artist; m.Conf == Sure {
+		for {
+			_, rest, ok := musicBracket(a)
+			if !ok || rest == "" {
+				break
+			}
+			a = rest
+		}
+		if a != artist {
+			m.Alts = append(m.Alts, MusicAlt{Artist: a, Album: album})
+		}
 	}
 	// "Album 2003 2003": the first year may be the end of the album's name.
 	if t := strings.Fields(strings.Join(tags, " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && isYearWord(t[1]) {
@@ -557,7 +573,7 @@ func musicAlbumRegion(s string) (string, []string) {
 			isFormat = isFormat && !nameWord(w, musicWordAt(words, k+1), first)
 			last := k == len(words)-1
 			// A disc count ("2CD") is a tag wherever it stands after the first word.
-			stop := !first && reMusicDiscWord.MatchString(lw) && (last || musicTagWord(strings.ToLower(words[k+1]))) ||
+			stop := !first && reMusicDiscWord.MatchString(lw) && (last || musicTagWord(strings.ToLower(words[k+1])) || isYearWord(words[k+1])) ||
 				!first && reMusicDiscCountWord.MatchString(lw) ||
 				!first && isYearWord(lw) || isFormat || kbpsWord(lw) || reMusicDepth.MatchString(lw) ||
 				isSource && !first && (last || musicTagWord(strings.ToLower(words[k+1])) || isYearWord(strings.ToLower(words[k+1])))

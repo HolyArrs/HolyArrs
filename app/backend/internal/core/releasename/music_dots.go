@@ -122,6 +122,19 @@ func sceneGroup(segs []string) string {
 	return last
 }
 
+// cutLeadingYear takes the year off "1979 - The Wall" and "[1979] The Wall". A
+// year with only tags after it is the album's name ("1984 - FLAC").
+func cutLeadingYear(s string) (rest, year string) {
+	inner, after, ok := musicBracket(s)
+	if !ok {
+		inner, after, ok = strings.Cut(s, " - ")
+	}
+	if inner = strings.TrimSpace(inner); !ok || !isYearWord(inner) || after == "" || musicAllTags(after) || musicTagStart(after) {
+		return s, ""
+	}
+	return after, inner
+}
+
 // maxMusicReadings bounds the readings of a name full of years.
 const maxMusicReadings = 12
 
@@ -257,22 +270,26 @@ func cutEdition(s string) (name, edition string) {
 	return s, ""
 }
 
+var (
+	reMusicBrackets = regexp.MustCompile(`\([^()]*\)|\[[^\[\]]*\]`)
+	// discographyLeadIns are the words between an artist and "Discography".
+	discographyLeadIns = setOf("complete", "full", "entire", "whole", "mega", "huge", "studio", "album", "albums", "lossless",
+		"remaster", "remastered", "the", "band")
+)
+
 // cutDiscography gives the artist of a discography with no clear split: the
-// words before "Discography", before a "Complete" or "Full" in front of it and
-// before its years. "Complete Discography" with one year is an album.
-func cutDiscography(reading string) (string, bool) {
-	words := strings.Fields(reading)
+// words before "Discography", without brackets, years and words such as
+// "Complete". "Complete Discography" with one year is an album.
+func cutDiscography(s string) (string, bool) {
+	words := strings.Fields(reMusicBrackets.ReplaceAllString(s, " "))
 	for i := 1; i < len(words); i++ {
 		switch musicWordAt(words, i) {
 		case "discography", "discografia", "diskografie":
-			if musicWordAt(words, i-1) == "complete" && len(slices.DeleteFunc(slices.Clone(words), func(w string) bool { return !isYearWord(w) })) == 1 {
+			if musicWordAt(words, i-1) == "complete" && i+1 < len(words) && isYearWord(words[i+1]) {
 				return "", false
 			}
-			for i > 1 && slices.Contains([]string{"complete", "full", "studio", "the"}, musicWordAt(words, i-1)) {
+			for i > 1 && (discographyLeadIns[musicWordAt(words, i-1)] || reMusicYearRange.MatchString(words[i-1])) {
 				i--
-			}
-			if i > 2 && isYearWord(words[i-1]) && isYearWord(words[i-2]) {
-				i -= 2
 			}
 			return strings.Join(words[:i], " "), true
 		}
