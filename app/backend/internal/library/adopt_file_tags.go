@@ -38,17 +38,24 @@ func taggedLookup(root, folder string) string {
 // the Library holds none or several of them, or the folder would only add
 // extra copies, the order stays.
 func libraryFirst(ctx context.Context, db Reader, folderID int64, ms []AdoptMatch) {
-	at := -1
+	at, owned := -1, 0
 	for i := 0; i < len(ms) && ms[i].Score >= MatchSure && ms[i].Score == ms[0].Score; i++ {
 		id, err := TitleByTMDB(ctx, db, ms[i].TMDB)
-		if err != nil || id == 0 {
-			continue
-		}
-		here, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? AND library_folder_id = ?", id, folderID)
-		if err != nil || at >= 0 {
+		if err != nil {
 			return
 		}
-		if len(here) == 0 {
+		if id == 0 {
+			continue
+		}
+		vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? AND library_folder_id = ?", id, folderID)
+		if owned++; err != nil || owned > 1 {
+			return
+		}
+		// A 4K or 1080p copy still waiting for its file is the one this
+		// folder brings, as in AnotherVersion.
+		if !slices.ContainsFunc(vs, func(v mediafiles.Version) bool {
+			return v.IsMain || !(v.FourK || v.Label == PlainCopyLabel) || !noFiles(ctx, db, v.ID)
+		}) {
 			at = i
 		}
 	}

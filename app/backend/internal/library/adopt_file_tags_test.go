@@ -2,12 +2,15 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"os"
 	"path/filepath"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -113,5 +116,22 @@ func TestLibraryBreaksTie(t *testing.T) {
 	c := scan(second.ID)
 	if c.Status != "version" || c.Match.TMDB != "32904" || len(c.Others) != 1 || c.Others[0].TMDB != "502304" {
 		t.Fatalf("one in the Library: %+v", c)
+	}
+	// A copy still waiting for its file in the scanned folder is what the
+	// folder brings; a copy with a file there makes it an extra copy.
+	wait := &mediafiles.Version{TitleID: c.TitleID, LibraryFolderID: second.ID, Label: PlainCopyLabel}
+	if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "versions", wait, domain.System); return err }); err != nil {
+		t.Fatal(err)
+	}
+	if c := scan(second.ID); c.Match.TMDB != "32904" {
+		t.Fatalf("waiting copy: %+v", c)
+	}
+	// Both in the Library: the order stays.
+	writeFile(t, filepath.Join(main.Path, "Tony Two (2010)", "Tony.2010.720p.mkv"), "o")
+	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Tony Two (2010)", TMDB: "502304"}}, domain.System); res[0].Error != "" {
+		t.Fatalf("adopt the other %+v", res)
+	}
+	if c := scan(second.ID); c.Match.TMDB != "502304" {
+		t.Fatalf("both in the Library: %+v", c)
 	}
 }
