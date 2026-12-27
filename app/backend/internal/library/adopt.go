@@ -387,9 +387,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	}
 	inGroups := slices.DeleteFunc(slices.Clone(loose), func(f string) bool { return f == "" })
 	if len(inGroups) > 0 && after == "" {
-		if p.LooseMovies, err = looseToTidy(ctx, db, lf, inGroups); err != nil {
-			return p, err
-		}
+		p.LooseMovies = LooseMovieCount(lf.Path, inGroups)
 	}
 	if (p.LooseMovies > 0 || p.LooseTop > 0) && after == "" {
 		p.LooseFolders = loose

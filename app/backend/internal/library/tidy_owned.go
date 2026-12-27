@@ -2,12 +2,9 @@ package library
 
 import (
 	"context"
-	"os"
 	"path"
 	"path/filepath"
 	"strings"
-
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // tidyOwned is every path in a Library folder the Library keeps a record of,
@@ -47,29 +44,4 @@ func ownedBases(rel string, videos []string, owned map[string]bool, fold bool) m
 		}
 	}
 	return out
-}
-
-// looseToTidy counts the loose movies of the named folders that a tidy would
-// look at: the ones the Library does not have yet.
-func looseToTidy(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, folders []string) (int, error) {
-	fold := FoldsCase(lf.Path)
-	owned, err := tidyOwned(ctx, db, lf.ID, fold)
-	if err != nil {
-		return 0, err
-	}
-	n := 0
-	for _, f := range folders {
-		ents, err := os.ReadDir(filepath.Join(lf.Path, filepath.FromSlash(f)))
-		if err != nil {
-			continue
-		}
-		var free []os.DirEntry
-		for _, e := range ents {
-			if !owned[FolderKey(path.Join(f, e.Name()), fold)] {
-				free = append(free, e)
-			}
-		}
-		n += looseMovies(free)
-	}
-	return n, nil
 }

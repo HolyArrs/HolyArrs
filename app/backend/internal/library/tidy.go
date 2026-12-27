@@ -87,6 +87,19 @@ const tidyGroup, tidyKeyPrefix = "where_files_go", "tidy_undo_"
 
 var tidyMu sync.Mutex
 
+// LooseMovieCount counts the loose movies in the folders movieFoldersLoose
+// named.
+func LooseMovieCount(root string, folders []string) int {
+	n := 0
+	for _, f := range folders {
+		ents, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(f)))
+		if err == nil {
+			n += looseMovies(ents)
+		}
+	}
+	return n
+}
+
 // PlanTidy works out where every loose movie of a movie Library folder
 // would go: Title (Year)/Title (Year).ext inside the subfolder it already
 // sits in (at the top for files loose there), read from the file name.

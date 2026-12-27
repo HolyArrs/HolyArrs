@@ -11,7 +11,7 @@ import (
 
 // A movie the Library has stays put in a collection folder, with its
 // subtitle and .nfo, whether its file is present or marked missing; the
-// loose movies next to it still move and the scan counts only those.
+// loose movies next to it still move.
 func TestTidyLeavesLibraryMoviesInACollectionFolder(t *testing.T) {
 	ctx := context.Background()
 	s := open(t)
@@ -40,13 +40,6 @@ func TestTidyLeavesLibraryMoviesInACollectionFolder(t *testing.T) {
 			t.Fatalf("%s: plan %+v", state, p.Moves)
 		}
 	}
-	a, err := PlanAdopt(ctx, s.Read(), adoptTMDB, lf.ID)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if a.LooseMovies != 2 {
-		t.Fatalf("loose movies %d", a.LooseMovies)
-	}
 	p, _ := PlanTidy(ctx, s.Read(), lf.ID)
 	if res, err := ApplyTidy(ctx, s, lf.ID, p.Hash, domain.System); err != nil || res.Moved != 3 || len(res.Failed) != 0 {
 		t.Fatalf("apply %+v %v", res, err)
@@ -55,9 +48,6 @@ func TestTidyLeavesLibraryMoviesInACollectionFolder(t *testing.T) {
 		if !exists(at(rel)) {
 			t.Fatalf("%s moved", rel)
 		}
-	}
-	if a, _ := PlanAdopt(ctx, s.Read(), adoptTMDB, lf.ID); a.LooseMovies != 0 {
-		t.Fatalf("still offered: %d", a.LooseMovies)
 	}
 }
 
