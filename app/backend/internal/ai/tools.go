@@ -467,9 +467,10 @@ func toolLibrary(h *Handlers, r *http.Request, who webserver.Caller, args map[st
 
 func toolCalendar(h *Handlers, r *http.Request, who webserver.Caller, args map[string]any) (any, error) {
 	days := num(args, "days")
-	if days < 1 || days > 60 {
+	if days < 1 {
 		days = 14
 	}
+	days = min(days, 60)
 	from := h.clock().UTC()
 	// The calendar stops before its "to" day, so ask for one more.
 	to := from.AddDate(0, 0, int(days)+1)

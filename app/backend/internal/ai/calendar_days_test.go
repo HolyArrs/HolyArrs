@@ -31,7 +31,7 @@ func TestCalendarToolIncludesLastDay(t *testing.T) {
 		{"the most", map[string]any{"days": 60.0}, "2027-02-26"},
 		{"no number", map[string]any{}, "2027-01-11"},
 		{"too few", map[string]any{"days": 0.0}, "2027-01-11"},
-		{"too many", map[string]any{"days": 61.0}, "2027-01-11"},
+		{"too many", map[string]any{"days": 90.0}, "2027-02-26"},
 	} {
 		if _, msg, isErr := g.tool("calendar", c.args); isErr {
 			t.Fatalf("%s: %s", c.name, msg)
