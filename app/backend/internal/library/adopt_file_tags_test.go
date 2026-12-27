@@ -305,14 +305,18 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 		}
 	}
 	// An import run again leaves the title's own notes as they are.
+	writeFile(t, filepath.Join(lf.Path, "Heat (1995)", "Heat cut.mkv"), "x")
+	if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
+		t.Fatal(err)
+	}
 	note := func() (n int64) {
-		if err := s.Read().QueryRow("SELECT id FROM files WHERE relative_path LIKE '%Alien cut.mkv'").Scan(&n); err != nil {
+		if err := s.Read().QueryRow("SELECT id FROM files WHERE relative_path = 'Heat (1995)/Heat cut.mkv'").Scan(&n); err != nil {
 			t.Fatal(err)
 		}
 		return n
 	}
 	was := note()
-	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Alien Collection", TMDB: "348"}}, domain.System); res[0].Error != "" || note() != was {
+	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}}, domain.System); res[0].Error != "" || note() != was {
 		t.Errorf("run again: %+v, note %d was %d", res[0], note(), was)
 	}
 }
