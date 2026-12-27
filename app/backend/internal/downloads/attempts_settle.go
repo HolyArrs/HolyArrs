@@ -41,6 +41,9 @@ func (m *Manager) settleAttempts(ctx context.Context) {
 			}
 			continue
 		}
+		if m.endTaken(ctx, p[0], p[1], err, domain.System) {
+			continue
+		}
 		log.Printf("downloads: warning: a send for Slot %d was not confirmed by its Downloader and goes back to wanted: %s", p[0], firstLine(err.Error()))
 		m.giveUp(ctx, p[0], p[1], err.Error(), false, domain.System)
 	}

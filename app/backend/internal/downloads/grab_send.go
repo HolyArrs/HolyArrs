@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"math"
 	"net/http"
 	"strings"
 	"time"
@@ -59,6 +60,15 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 	if err != nil {
 		return "", false, err
 	}
+	if a != nil && !a.created && a.expectedID != "" && skip[a.expectedID] {
+		// Another Download holds this torrent here, so the send can never become one
+		// of its own. Kept open, it would hold the Slot until that Download is over.
+		if rerr := m.resolveAttempt(ctx, a.ID); rerr != nil {
+			return "", false, rerr
+		}
+		settled = true
+		return "", false, torrentTaken{a.expectedID}
+	}
 	if a != nil && !a.created {
 		// A recovery is only a lookup. It needs neither the original Source nor a
 		// send-spacing reservation, and may never fetch or append.
@@ -95,6 +105,15 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		}
 		m.downloaderOK(ctx, d)
 		return ext, true, nil
+	}
+	if d.Protocol == "torrent" {
+		begun := int64(math.MaxInt64)
+		if a != nil {
+			begun = a.ID
+		}
+		if err := skipShared(ctx, m.Store.Read(), d.ID, slotID, begun, skip); err != nil {
+			return "", false, err
+		}
 	}
 	if hash != "" {
 		if skip[hash] {

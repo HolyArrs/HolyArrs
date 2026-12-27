@@ -92,13 +92,12 @@ func takenHash(err error) (string, bool) {
 // Trying again would only fail until that one is over, so the episode goes back
 // to wanted and is searched again at once: the search passes by a torrent that
 // is still in use. The Release is not turned down, since it can be sent later,
-// and one a person picked is not swapped for another.
-func (m *Manager) endTaken(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
+// and one a person picked for this episode is not swapped for another at once.
+func (m *Manager) endTaken(ctx context.Context, slotID, relID int64, err error, by domain.Actor) bool {
 	hash, ok := takenHash(err)
 	if !ok {
 		return false
 	}
-	slotID := r.Job.Subject.ID
 	db := m.Store.Read()
 	if kind, kindErr := mediafiles.SlotKind(ctx, db, slotID); kindErr != nil || kind != "show" {
 		return false
@@ -115,9 +114,8 @@ func (m *Manager) endTaken(ctx context.Context, r *jobs.Run, relID int64, err er
 	if _, held := live[strings.ToLower(*rel.InfoHash)]; !held {
 		return false // the search would pick it again: let the Job try again instead
 	}
-	byHand, handErr := m.Store.HasEventFor(ctx, sources.EventChosenByHand, relID)
-	m.giveUp(ctx, slotID, relID, err.Error(), false, domain.Actor{Kind: "job", ID: r.Job.ID})
-	r.SetResult(map[string]any{"not_sent": err.Error()})
+	byHand, handErr := m.Store.HasSlotEventFor(ctx, sources.EventChosenByHand, relID, slotID)
+	m.giveUp(ctx, slotID, relID, err.Error(), false, by)
 	if handErr == nil && !byHand && m.OnFailed != nil {
 		m.OnFailed(ctx, slotID)
 	}
