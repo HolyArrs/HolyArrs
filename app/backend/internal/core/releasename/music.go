@@ -400,6 +400,10 @@ func parseMusic(name string, h Hints) Result {
 		r.Kind = sure(KindDiscography)
 		album = ""
 	}
+	// "Album Opus" may be the album and its format.
+	if k := strings.LastIndexByte(album, ' '); k > 0 && nameWord(album[k+1:], "") {
+		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album[:k]})
+	}
 	// A plain note at the end of the album ("Album (Mixed By Steven Wilson)")
 	// may not be part of its real name: the album without it is another reading.
 	if k := strings.LastIndexByte(album, '('); k > 0 && strings.HasSuffix(album, ")") {
@@ -560,6 +564,7 @@ func musicAlbumRegion(s string) (string, []string) {
 			first := len(name) == 0 && k == 0
 			_, isSource := musicSources[lw]
 			_, isFormat := musicFormats[lw]
+			isFormat = isFormat && (first || !nameWord(w, musicWordAt(words, k+1)))
 			last := k == len(words)-1
 			// A disc count ("2CD") is a tag wherever it stands after the first word.
 			stop := !first && reMusicDiscWord.MatchString(lw) && (last || musicTagWord(strings.ToLower(words[k+1]))) ||

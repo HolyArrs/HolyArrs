@@ -54,7 +54,7 @@ func sceneHeadHasTags(head string) bool {
 func tagsSetOff(body string, dotted bool) bool {
 	words := strings.Fields(strings.ToLower(body))
 	for i, w := range words {
-		if i > 0 && strongFormat(w) || dotted && i > 1 && i == len(words)-1 && isYearWord(w) {
+		if i > 0 && strongFormat(w) || dotted && i > 1 && isYearWord(w) && (i == len(words)-1 || musicAllTags(strings.Join(words[i+1:], " "))) {
 			return true
 		}
 	}
@@ -101,7 +101,10 @@ func musicReadings(s, group string) []string {
 	words := strings.Fields(readingBreaks.Replace(s))
 	var out []string
 	add := func(n int) {
-		if r := strings.Join(words[:n], " "); n > 0 && !slices.Contains(out, r) {
+		if n <= 0 {
+			return
+		}
+		if r := strings.Join(words[:n], " "); !slices.Contains(out, r) {
 			out = append(out, r)
 		}
 	}
@@ -165,6 +168,12 @@ func editionStart(w, next string) bool {
 		return next == "edition" || next == "version" || hardMusicTag(next)
 	}
 	return false
+}
+
+// nameWord says a format word is written as part of a name: "Wave", "Ape" or
+// "Opus" (not "OPUS" or "opus") at the end of the words before the year.
+func nameWord(w, next string) bool {
+	return (w == "Wave" || w == "Ape" || w == "Opus") && (next == "" || isYearWord(next))
 }
 
 // cutEdition takes an edition off the end of the words before the tags.

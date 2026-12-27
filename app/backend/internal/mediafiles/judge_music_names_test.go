@@ -56,7 +56,14 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		// An edition without brackets.
 		{"Adele.25.Deluxe.Edition.2015.FLAC-GRP", "Adele", "25"},
 		{"Pink.Floyd.The.Wall.Remastered.2011.FLAC-GRP", "Pink Floyd", "The Wall"},
+		// An album whose last word is also a format.
 		{"alt-J.An.Awesome.Wave.2012.FLAC-GRP", "alt-J", "An Awesome Wave"},
+		{"alt-J - An Awesome Wave (2012) [FLAC]", "alt-J", "An Awesome Wave"},
+		{"alt-J - An Awesome Wave.2012.MP3.[320kbps]-EICHBAUM", "alt-J", "An Awesome Wave"},
+		{"Artist - Album Opus", "Artist", "Album"},
+		{"Artist - Album OPUS 2019", "Artist", "Album"},
+		// The format is the file's ending, with no group.
+		{"JAY-Z.The.Blueprint.2001.WEB.FLAC", "JAY-Z", "The Blueprint"},
 	} {
 		if got := readMusic(c.name, c.artist, c.album); got != c.album {
 			t.Errorf("%s: got %q, want %q", c.name, got, c.album)
@@ -118,6 +125,21 @@ func TestArtistNameAsWrittenWins(t *testing.T) {
 		if m.Title == nil || m.Title.ID != 2 {
 			t.Errorf("%s: matched %+v", name, m)
 		}
+	}
+}
+
+// "Wave" in an album's name does not make an MP3 lossless.
+func TestFormatNotReadFromTheAlbumName(t *testing.T) {
+	p := releasename.Parse("alt-J - An Awesome Wave (2012) [MP3 320]", releasename.Hints{Music: true})
+	if m := p.Music; m.Format != "mp3" || m.Lossless {
+		t.Fatalf("format %s, lossless %v", m.Format, m.Lossless)
+	}
+}
+
+// Names from a listing can hold anything.
+func TestMusicNamesOfOnlyMarks(t *testing.T) {
+	for _, name := range []string{"{-{", "{}-{}", "-", "[-GRP", "...-GRP", "&#0;-&#1;", "1999-1999-1999"} {
+		readMusic(name, "Artist", "Album")
 	}
 }
 
