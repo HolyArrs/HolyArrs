@@ -113,7 +113,7 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 			err = metadata.ErrShowNotFound
 		}
 		if err == nil {
-			return sh.Name, sh.Year, []library.AdoptMatch{{ID: showID(sh), TMDB: sh.IDs["tmdb"], Name: sh.Name, Year: sh.Year, Score: 1, Poster: sh.Poster}}, nil
+			return sh.Name, sh.Year, []library.AdoptMatch{{ID: showID(sh), TMDB: sh.IDs["tmdb"], Name: sh.Name, Year: sh.Year, Score: 1, Poster: sh.Poster, ByID: true}}, nil
 		}
 		if !errors.Is(err, metadata.ErrShowNotFound) {
 			return "", 0, nil, err
@@ -242,13 +242,6 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			p.Counts[c.Status]++
 			continue
 		}
-		said := library.RecordedOwner(copies, fold, vids) // the show it came in as a copy of before
-		if said != 0 && !reShowTag.MatchString(path.Base(name)) {
-			library.AnotherVersion(ctx, db, &c, lf, said, "show")
-			p.Folders = append(p.Folders, c)
-			p.Counts[c.Status]++
-			continue
-		}
 		parsed, year, ms, err := matchShowFolder(ctx, src, path.Base(name))
 		c.ParsedName, c.ParsedYear = parsed, year
 		library.LibraryFirst(ms, func(m library.AdoptMatch) (int64, error) {
@@ -267,7 +260,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			p.Counts[c.Status]++
 			continue
 		}
-		if said != 0 && library.Doubtful(ms) {
+		if said := library.RecordedOwner(copies, fold, vids); said != 0 && (len(ms) == 0 || !ms[0].ByID) {
 			library.AnotherVersion(ctx, db, &c, lf, said, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++

@@ -69,6 +69,15 @@ func TestShowGuessIsNoCopy(t *testing.T) {
 		}
 		return byFolder(p)["Lab Show (2018)"]
 	}
+	// So is a folder with an id nobody knows.
+	tagged := "Lab Show (2017) {tvdb-99999999}"
+	writeFile(t, filepath.Join(main.Path, tagged, "Season 1", "Lab.Show.S01E01.mkv"), "a")
+	if res, _ := svc.Adopt(ctx, main.ID, []library.AdoptChoice{{Folder: tagged, ID: "tmdb:100"}}, domain.System); !res[0].ExtraCopies {
+		t.Fatalf("%+v", res)
+	}
+	if p, err := PlanShowAdoptFrom(ctx, s.Read(), svc.Shows, main.ID, ""); err != nil || byFolder(p)[tagged].Status != "in_library" {
+		t.Errorf("tagged: %+v %v", byFolder(p)[tagged].Status, err)
+	}
 	if c := again(); c.Status != "unsure" {
 		t.Errorf("before: %+v", c.Status)
 	}

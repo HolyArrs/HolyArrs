@@ -33,58 +33,54 @@ func TagID(m []string) string {
 	return kind + ":" + v
 }
 
-// movieByTag is the movie an id tag (as reTMDBTag reads it) names;
-// metadata.ErrNotFound when nobody knows the id.
-func movieByTag(ctx context.Context, md metadata.Provider, tag []string) (AdoptMatch, []string, error) {
-	id := TagID(tag)
-	if id == "" {
-		return AdoptMatch{}, nil, metadata.ErrNotFound
+// movieByTag is the movie the first of tags (from idTags) somebody knows names,
+// with its other names; metadata.ErrNotFound when nobody knows any.
+func movieByTag(ctx context.Context, md metadata.Provider, tags []string) (AdoptMatch, []string, error) {
+	for _, id := range tags {
+		m, err := md.Movie(ctx, id)
+		if err == nil && m.IDs["tmdb"] != "" {
+			return AdoptMatch{TMDB: m.IDs["tmdb"], Name: m.Name, Year: m.Year, Score: 1, Poster: m.Poster, ByID: true}, m.OtherNames, nil
+		}
+		if err != nil && !errors.Is(err, metadata.ErrNotFound) {
+			return AdoptMatch{}, nil, err
+		}
 	}
-	m, err := md.Movie(ctx, id)
-	if err == nil && m.IDs["tmdb"] == "" {
-		err = metadata.ErrNotFound
-	}
-	return AdoptMatch{TMDB: m.IDs["tmdb"], Name: m.Name, Year: m.Year, Score: 1, Poster: m.Poster}, m.OtherNames, err
+	return AdoptMatch{}, nil, metadata.ErrNotFound
 }
 
-// idTag is the id tag of a folder or file name that decides, a TMDB one before
-// an IMDb one; nil for none. bracketed asks for one in brackets.
-func idTag(name string, bracketed bool) []string {
-	var imdb []string
+// idTags lists the ids in a folder or file name as TagID writes them, TMDB's
+// before IMDb's. bracketed asks for those in brackets only.
+func idTags(name string, bracketed bool) []string {
+	var tmdb, imdb []string
 	for _, m := range reTMDBTag.FindAllStringSubmatch(name, -1) {
 		if bracketed && (!strings.ContainsAny(m[0][:1], "[{(") || !strings.ContainsAny(m[0][len(m[0])-1:], "]})")) {
 			continue
 		}
-		switch id := TagID(m); {
-		case strings.HasPrefix(id, "tmdb:"):
-			return m
-		case id != "" && imdb == nil:
-			imdb = m
+		if id := TagID(m); strings.HasPrefix(id, "tmdb:") {
+			tmdb = append(tmdb, id)
+		} else if id != "" {
+			imdb = append(imdb, id)
 		}
 	}
-	return imdb
+	return append(tmdb, imdb...)
 }
 
-// fileTag is the id tag in brackets on file, the video that becomes the File
-// of the movie folder rel: "8½ (1963)/8½ (1963) {tmdb-422}.mkv". It is nil
+// fileTags lists the ids in brackets on file, the video that becomes the File
+// of the movie folder rel: "8½ (1963)/8½ (1963) {tmdb-422}.mkv". There are none
 // when the folder's own name has a tag, which comes first, and for a loose
 // video, which is looked up by its own name.
-func fileTag(rel, file string) []string {
+func fileTags(rel, file string) []string {
 	if file == "" || file == rel || reTMDBTag.MatchString(path.Base(rel)) {
 		return nil
 	}
-	return idTag(path.Base(file), true)
+	return idTags(path.Base(file), true)
 }
 
 // matchMovieFolder matches the movie folder rel by the id tag on its File,
 // else by its name. A file whose movie has neither the folder's year nor its
 // name may be in the wrong folder: its movie is offered first, to be checked.
 func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file string, budget *int) (string, int, []AdoptMatch, error) {
-	tag := fileTag(rel, file)
-	if tag == nil {
-		return matchCandidateWithBudget(ctx, md, rel, budget)
-	}
-	m, others, err := movieByTag(ctx, md, tag)
+	m, others, err := movieByTag(ctx, md, fileTags(rel, file))
 	if errors.Is(err, metadata.ErrNotFound) {
 		return matchCandidateWithBudget(ctx, md, rel, budget)
 	}
@@ -97,7 +93,7 @@ func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file strin
 	if fits {
 		return name, year, []AdoptMatch{m}, nil
 	}
-	m.Score = MatchSure - 0.01
+	m.Score, m.ByID = MatchSure-0.01, false
 	_, _, ms, err := matchCandidateWithBudget(ctx, md, rel, budget)
 	if ctx.Err() != nil {
 		return name, year, nil, err
@@ -155,13 +151,8 @@ func matchDoubt(c *AdoptCandidate) string {
 	return ""
 }
 
-// Doubtful says no single match is sure, so what a person said before stands.
-func Doubtful(ms []AdoptMatch) bool {
-	return len(ms) == 0 || ms[0].Score < MatchSure || len(ms) > 1 && ms[1].Score >= ms[0].Score
-}
-
 // RecordedOwner is the title a folder's videos are on record for as extra
-// copies, 0 for none: it came in before, whatever title its name fits best.
+// copies, 0 for none. A person said so, and only an id says otherwise, not a name.
 func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, videos []AdoptVideo) int64 {
 	for _, v := range videos {
 		if o, ok := owners[FolderKey(v.Path, fold)]; ok {

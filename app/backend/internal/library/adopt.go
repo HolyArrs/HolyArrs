@@ -53,6 +53,8 @@ type AdoptMatch struct {
 	Poster string `json:"poster,omitempty"`
 	// TitleID is the Library title a guess or a tie may be; 0 when not known.
 	TitleID int64 `json:"title_id,omitempty"`
+	// ByID says an id in the folder's or file's name found it.
+	ByID bool `json:"-"`
 	// Disambiguation is MusicBrainz's note that tells same-name artists apart ("UK punk band").
 	Disambiguation string `json:"disambiguation,omitempty"`
 }
@@ -261,14 +263,10 @@ var ReFolderYear = regexp.MustCompile(`^(.+?)[\s._-]*[(\[]?((?:18|19|20)\d{2})[)
 // matchFolder looks a folder up at the metadata source.
 func matchFolder(ctx context.Context, md metadata.Provider, folder string) (string, int, []AdoptMatch, error) {
 	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
-	if tag := idTag(folder, false); tag != nil {
-		m, _, err := movieByTag(ctx, md, tag)
-		if err == nil {
-			return m.Name, m.Year, []AdoptMatch{m}, nil
-		}
-		if !errors.Is(err, metadata.ErrNotFound) {
-			return name, year, nil, err
-		}
+	if m, _, err := movieByTag(ctx, md, idTags(folder, false)); err == nil {
+		return m.Name, m.Year, []AdoptMatch{m}, nil
+	} else if !errors.Is(err, metadata.ErrNotFound) {
+		return name, year, nil, err
 	}
 	ms, err := md.Search(ctx, name, year)
 	if err == nil && len(ms) == 0 && year != 0 {
@@ -416,16 +414,6 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			p.Counts[c.Status]++
 			continue
 		}
-		var said int64 // the title it came in as a copy of before
-		if !isLoose {
-			said = RecordedOwner(copies, fold, c.Videos)
-		}
-		if said != 0 && !reTMDBTag.MatchString(path.Base(name)) && fileTag(name, c.Main) == nil {
-			AnotherVersion(ctx, db, &c, lf, said, "movie")
-			p.Folders = append(p.Folders, c)
-			p.Counts[c.Status]++
-			continue
-		}
 		if collectionName(path.Base(name)) && len(c.Videos) == 0 {
 			c.ParsedName = path.Base(name)
 			c.Status, c.Why = "no_video", "No movie video found in this collection; samples and subtitles do not count."
@@ -460,7 +448,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 		}
 		c.ParsedName, c.ParsedYear = name, year
 		LibraryFirst(ms, func(m AdoptMatch) (int64, error) { return TitleByTMDB(ctx, db, m.TMDB) })
-		if said != 0 && Doubtful(ms) {
+		if said := RecordedOwner(copies, fold, c.Videos); said != 0 && !isLoose && (len(ms) == 0 || !ms[0].ByID) {
 			AnotherVersion(ctx, db, &c, lf, said, "movie")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++

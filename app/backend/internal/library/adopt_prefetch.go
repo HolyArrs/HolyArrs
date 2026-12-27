@@ -18,12 +18,12 @@ type prefetcher interface {
 // scanWindow is how many folders' lookups one batch carries.
 const scanWindow = 40
 
-// tagRead is the first lookup movieByTag makes for an id tag.
-func tagRead(tag []string) (metadata.TMDBRead, bool) {
-	if tag == nil {
+// tagRead is the first lookup movieByTag makes for tags.
+func tagRead(tags []string) (metadata.TMDBRead, bool) {
+	if len(tags) == 0 {
 		return metadata.TMDBRead{}, false
 	}
-	source, id, _ := strings.Cut(TagID(tag), ":")
+	source, id, _ := strings.Cut(tags[0], ":")
 	if source == "imdb" {
 		return metadata.IMDbFindRead(id), true
 	}
@@ -34,7 +34,7 @@ func tagRead(tag []string) (metadata.TMDBRead, bool) {
 // folderRead is the first lookup matchFolder makes for a folder.
 func folderRead(folder string) metadata.TMDBRead {
 	folder = matchingLookup(folder)
-	if r, ok := tagRead(idTag(folder, false)); ok {
+	if r, ok := tagRead(idTags(folder, false)); ok {
 		return r
 	}
 	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
@@ -43,11 +43,12 @@ func folderRead(folder string) metadata.TMDBRead {
 
 // movieRead is the first lookup matchMovieFolder makes for the folder rel.
 func movieRead(root, rel string) metadata.TMDBRead {
-	if !reTMDBTag.MatchString(path.Base(rel)) {
-		v, _ := mainCandidateVideo(root, rel, nil, false)
-		if r, ok := tagRead(fileTag(rel, v.Path)); ok {
-			return r
-		}
+	if reTMDBTag.MatchString(path.Base(rel)) {
+		return folderRead(rel)
+	}
+	v, _ := mainCandidateVideo(root, rel, nil, false)
+	if r, ok := tagRead(fileTags(rel, v.Path)); ok {
+		return r
 	}
 	return folderRead(rel)
 }

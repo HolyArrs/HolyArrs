@@ -33,14 +33,14 @@ func TestFileIDTag(t *testing.T) {
 		{"Heat (1995) {tmdb-5}", "Heat {tmdb-949}.mkv", ""},
 	} {
 		got := ""
-		if tag := fileTag(tc.folder, tc.folder+"/"+tc.file); tag != nil {
-			got = TagID(tag)
+		if tags := fileTags(tc.folder, tc.folder+"/"+tc.file); len(tags) > 0 {
+			got = tags[0]
 		}
 		if got != tc.want {
 			t.Errorf("%s/%s: %q, want %q", tc.folder, tc.file, got, tc.want)
 		}
 	}
-	if fileTag("Heat {tmdb-949}.mkv", "Heat {tmdb-949}.mkv") != nil || fileTag("Heat (1995)", "") != nil {
+	if fileTags("Heat {tmdb-949}.mkv", "Heat {tmdb-949}.mkv") != nil || fileTags("Heat (1995)", "") != nil {
 		t.Error("a loose video and a folder without a video have no file tag")
 	}
 }
@@ -54,19 +54,20 @@ func TestScanFileIDTag(t *testing.T) {
 		tagMovie("348", "Alien", 1979, ""), tagMovie("406", "Hate", 1980, "", "La Haine"), tagMovie("9", "V/H/S/94", 2021, ""),
 	}}
 	for path, body := range map[string]string{
-		"Tony (2010)/Tony (2010) {tmdb-2}.mkv":          "a",
-		"Tony Two (2010)/Tony {imdb-tt0000002}.mkv":     "a",
-		"V+H+S+94 (2023)/V H S 94 (2021) {tmdb-9}.mkv":  "a",
-		"La Haine (1995)/La Haine {tmdb-406}.mkv":       "a",
-		"Heat/Alien (1979) {tmdb-348}.mkv":              "a",
-		"Heat (1995) tt9999999 {tmdb-949}/Heat.mkv":     "a",
-		"Tony (2010) tt0000002/Tony.mkv":                "a",
-		"Heat (1995)/Alien (1979) {tmdb-348}.mkv":       "a",
-		"Heat [1995]/Heat {tmdb-99999999}.mkv":          "a",
-		"Heat.1995/Heat.mkv":                            "bigger",
-		"Heat.1995/Other {tmdb-348}.mkv":                "a",
-		"Heat - 1995/Heat {tmdb-949}.mkv":               "a",
-		"Heat - 1995/Featurettes/Making {tmdb-348}.mkv": "bigger",
+		"Tony (2010)/Tony (2010) {tmdb-2}.mkv":                  "a",
+		"Tony Two (2010)/Tony {imdb-tt0000002}.mkv":             "a",
+		"V+H+S+94 (2023)/V H S 94 (2021) {tmdb-9}.mkv":          "a",
+		"La Haine (1995)/La Haine {tmdb-406}.mkv":               "a",
+		"Heat/Alien (1979) {tmdb-348}.mkv":                      "a",
+		"Tony (2010) {imdb-tt0000002} {tmdb-99999999}/Tony.mkv": "a",
+		"Heat (1995) tt9999999 {tmdb-949}/Heat.mkv":             "a",
+		"Tony (2010) tt0000002/Tony.mkv":                        "a",
+		"Heat (1995)/Alien (1979) {tmdb-348}.mkv":               "a",
+		"Heat [1995]/Heat {tmdb-99999999}.mkv":                  "a",
+		"Heat.1995/Heat.mkv":                                    "bigger",
+		"Heat.1995/Other {tmdb-348}.mkv":                        "a",
+		"Heat - 1995/Heat {tmdb-949}.mkv":                       "a",
+		"Heat - 1995/Featurettes/Making {tmdb-348}.mkv":         "bigger",
 	} {
 		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(path)), body)
 	}
@@ -76,17 +77,18 @@ func TestScanFileIDTag(t *testing.T) {
 	}
 	got := byFolder(p)
 	for folder, want := range map[string]struct{ status, tmdb string }{
-		"Tony (2010)":                      {"matched", "2"},
-		"Tony Two (2010)":                  {"matched", "2"},
-		"V+H+S+94 (2023)":                  {"matched", "9"},
-		"La Haine (1995)":                  {"matched", "406"}, // by its other name
-		"Heat (1995)":                      {"unsure", "348"},  // another movie's file: a person looks
-		"Heat":                             {"unsure", "348"},  // no year to go by, and another name
-		"Heat (1995) tt9999999 {tmdb-949}": {"matched", "949"}, // the TMDB id comes first
-		"Tony (2010) tt0000002":            {"matched", "2"},   // a bare IMDb id
-		"Heat [1995]":                      {"matched", "949"}, // nobody knows the id: the name
-		"Heat.1995":                        {"matched", "949"}, // the File has no tag
-		"Heat - 1995":                      {"matched", "949"}, // extras don't count
+		"Tony (2010)":     {"matched", "2"},
+		"Tony Two (2010)": {"matched", "2"},
+		"V+H+S+94 (2023)": {"matched", "9"},
+		"La Haine (1995)": {"matched", "406"}, // by its other name
+		"Heat (1995)":     {"unsure", "348"},  // another movie's file: a person looks
+		"Heat":            {"unsure", "348"},  // no year to go by, and another name
+		"Tony (2010) {imdb-tt0000002} {tmdb-99999999}": {"matched", "2"},   // a dead TMDB id, the IMDb one works
+		"Heat (1995) tt9999999 {tmdb-949}":             {"matched", "949"}, // the TMDB id comes first
+		"Tony (2010) tt0000002":                        {"matched", "2"},   // a bare IMDb id
+		"Heat [1995]":                                  {"matched", "949"}, // nobody knows the id: the name
+		"Heat.1995":                                    {"matched", "949"}, // the File has no tag
+		"Heat - 1995":                                  {"matched", "949"}, // extras don't count
 	} {
 		if c := got[folder]; c.Status != want.status || c.Match == nil || c.Match.TMDB != want.tmdb {
 			t.Errorf("%s: %s %+v", folder, c.Status, c.Match)
@@ -281,7 +283,7 @@ func TestChosenCopyOutlivesDoubt(t *testing.T) {
 	ctx := context.Background()
 	lf := addFolder(t, s)
 	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("949", "Heat", 1995, ""), tagMovie("348", "Alien", 1979, "")}}
-	folders := []string{"Heat (2025) {tmdb-99999999}", "Heat (1995)", "Heat"}
+	folders := []string{"Heat (2025) {tmdb-99999999}", "Heat (1995)", "Heat", "Alien (1979) {tmdb-99999999}"}
 	writeFile(t, filepath.Join(lf.Path, "Heat (1995).mkv"), "h")
 	writeFile(t, filepath.Join(lf.Path, folders[0], "x.mkv"), "a")
 	writeFile(t, filepath.Join(lf.Path, folders[1], "Alien (1979) {tmdb-348}.mkv"), "b")
@@ -291,13 +293,14 @@ func TestChosenCopyOutlivesDoubt(t *testing.T) {
 	if res[0].Error != "" {
 		t.Fatal(res[0].Error)
 	}
+	writeFile(t, filepath.Join(lf.Path, folders[3], "z.mkv"), "d")
 	for _, want := range []string{"unsure", "in_library"} {
 		p, err := PlanAdopt(ctx, s.Read(), md, lf.ID)
 		if err != nil {
 			t.Fatal(err)
 		}
 		for _, folder := range folders {
-			if c := byFolder(p)[folder]; c.Status != want || want == "in_library" && c.TitleID != res[0].TitleID {
+			if c := byFolder(p)[folder]; c.Status != want && !(want == "unsure" && c.Status == "matched" && folder == folders[3]) || want == "in_library" && c.TitleID != res[0].TitleID {
 				t.Errorf("%s: %s, want %s", folder, c.Status, want)
 			}
 			if want == "unsure" {
