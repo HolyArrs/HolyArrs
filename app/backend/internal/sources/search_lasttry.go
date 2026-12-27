@@ -4,12 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -29,6 +30,9 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 	named := q // with its other names: an anime is often listed under its romanised one
 	named.byName, named.slots = true, nil
 	out := []Query{named}
+	// Words a person saved on the show are always asked, not only when they are
+	// among the few other names. The callback never fails.
+	_ = askSaved(ti, named, "", func(x Query) error { out = append(out, x); return nil })
 	if ti.EpisodeOrder != nil && (*ti.EpisodeOrder == "absolute" || *ti.EpisodeOrder == "daily") {
 		return out
 	}
@@ -48,7 +52,7 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 	rq.byName, rq.drops = true, q.drops
 	number := fmt.Sprintf(" %02d", rq.running)
 	for _, a := range q.Aliases {
-		if plain := plainName(a); plain != "" {
+		if plain := plainName(a); len(strings.ReplaceAll(plain, " ", "")) >= minNameLetters {
 			rq.Aliases = append(rq.Aliases, plain+number)
 		}
 	}
@@ -62,30 +66,43 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 	return append(out, rq)
 }
 
-// lastTryWeek is how often, in days, the last try is repeated for an episode
-// nothing is ever found for.
-const lastTryWeek = 7
+// lastTryEvery is how long an automatic search waits before it makes the last
+// try for the same Slot again: a week, less the few hours a nightly run drifts.
+const lastTryEvery = 7*24*time.Hour - 12*time.Hour
 
-// lastTryDue says whether a search HolyArrs runs on its own makes the last
-// try: the first time the episode is searched, then once a week, so an episode
-// no Source has does not cost its extra requests every night. The day of the
-// week goes by the Item's id, which spreads them.
-func lastTryDue(last *time.Time, itemID int64, now time.Time) bool {
-	week := func(t time.Time) int64 { return (t.Unix()/86400 + itemID) / lastTryWeek }
-	return last == nil || week(*last) != week(now)
+// lastTries is when each Slot's last try was made, so an episode no Source has
+// does not cost its extra requests every night. It goes by Slot, since each
+// Version of an episode is searched for itself. It is only kept in memory:
+// after a restart a Slot has one try more.
+type lastTries struct {
+	mu sync.Mutex
+	at map[int64]time.Time
 }
 
-// lastTryParam marks an episode search HandleSeason queued whose last try is
-// due: the season search has already noted the episode as searched.
-const lastTryParam = "last_try"
-
-// lastTryNow says whether an automatic search of a Slot that was in the state
-// from makes the last try. After a failed or turned down copy it always does:
-// that copy may have come from it, and another one is needed now.
-func lastTryNow(r *jobs.Run, from mediafiles.SlotState, it mediafiles.Item, now time.Time) bool {
-	marked, _ := r.Job.Params[lastTryParam].(bool)
-	return marked || from != mediafiles.SlotWanted || lastTryDue(it.LastSearchedAt, it.ID, now)
+// due says whether an automatic search of the Slot, which was in the state
+// from, makes the last try: the first time, then once a week. After a failed
+// or turned down copy it always does, as another one is needed now.
+func (l *lastTries) due(slotID int64, from mediafiles.SlotState, now time.Time) bool {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	at, made := l.at[slotID]
+	return from != mediafiles.SlotWanted || !made || now.Sub(at).Abs() >= lastTryEvery
 }
+
+// made notes a last try that asked a Source, and forgets those long past.
+func (l *lastTries) made(slotID int64, now time.Time) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.at == nil {
+		l.at = map[int64]time.Time{}
+	}
+	maps.DeleteFunc(l.at, func(_ int64, at time.Time) bool { return now.Sub(at) >= lastTryEvery })
+	l.at[slotID] = now
+}
+
+// errNotAsked is a last try a Source was left out of: nothing was sent, so it
+// neither answered nor failed.
+var errNotAsked = errors.New("not asked: nothing new to ask, or its search limit is near")
 
 // slowsDown says a Source asked to be left alone: it limits or blocks searches.
 func slowsDown(err error) bool {

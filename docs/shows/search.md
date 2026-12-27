@@ -56,6 +56,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 | --- | --- |
 | Feed check | Reads the TV categories of your Indexers. A new release that fits a missing episode, or is a better copy, is judged by the show's Quality Rules. |
 | Each night | Several missing episodes of one season get one season search. A single missing episode gets its own search. Unaired episodes are never searched. |
+| Nothing found for a missing episode | HolyArrs asks once more by words only (`Copper Valley S01E02`), and by running number when the episode has one (`Copper Valley 02`). This finds episodes an Indexer lists under another season or number. By itself it does this on the first search, then about once a week. **Search now** always does it. |
 | Always | A copy below **Good enough** keeps looking. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
 
 ## Choices

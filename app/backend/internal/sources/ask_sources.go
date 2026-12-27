@@ -114,8 +114,12 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 				skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: "nothing to search for"})
 				continue
 			}
+			if errors.Is(err, errNotAsked) {
+				continue
+			}
 			if q.byName && !slowsDown(err) {
-				continue // it answered the normal search: an extra one it can't do is no fault
+				answered++ // it was asked, and an extra search it can't do is no fault
+				continue
 			}
 			failures = append(failures, src.Name+": "+err.Error())
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: failWhy(err)})

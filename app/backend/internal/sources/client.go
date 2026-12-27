@@ -496,7 +496,7 @@ type Query struct {
 	Album  string
 	// feed asks a built-in site for its newest releases.
 	feed bool
-	// running is the running number the title ends in, for the second search of an episode in absolute order.
+	// running is the running number the title ends in, for the second search of an episode in absolute order and the last try in others.
 	running int
 	// byName is the last try for an episode: words only, no season or ep.
 	byName bool

@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/url"
 	"slices"
@@ -29,23 +30,23 @@ func TestLastTry(t *testing.T) {
 	}
 	for _, c := range []struct {
 		name, order string
-		hand, file  bool
+		file        bool
 		answer      func(url.Values) []string
 		asks        int
 		chosen      string
 	}{
-		{"filed under another number", "aired", false, false, byWords("Copper Valley S01E02", "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"), 3,
+		{"filed under another number", "aired", false, byWords("Copper Valley S01E02", "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"), 3,
 			"Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"},
-		{"running number in aired order", "aired", false, false, byWords("Copper Valley 02", "[Dodgy] Copper Valley - 02 (1080p)"), 4,
+		{"running number in aired order", "aired", false, byWords("Copper Valley 02", "[Dodgy] Copper Valley - 02 (1080p)"), 4,
 			"[Dodgy] Copper Valley - 02 (1080p)"},
-		{"another show and episode are refused", "aired", false, false,
+		{"another show and episode are refused", "aired", false,
 			byWords("Copper Valley S01E02", "Copper.Valley.Rising.S01E02.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01E03.1080p.WEB-DL.H.264-QUILL"), 4, ""},
-		{"nothing anywhere", "aired", false, false, byWords("x"), 4, ""},
-		{"absolute order asked its number already", "absolute", false, false, byWords("x"), 4, ""},
-		{"found by the normal search", "aired", false, false, func(url.Values) []string {
+		{"nothing anywhere", "aired", false, byWords("x"), 4, ""},
+		{"absolute order asked its number already", "absolute", false, byWords("x"), 4, ""},
+		{"found by the normal search", "aired", false, func(url.Values) []string {
 			return []string{"Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"}
 		}, 1, "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"},
-		{"a copy in place is not searched further", "aired", false, true, byWords("x"), 2, ""},
+		{"a copy in place is not searched further", "aired", true, byWords("x"), 2, ""},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			ts := &tvServer{answer: c.answer}
@@ -58,11 +59,7 @@ func TestLastTry(t *testing.T) {
 			if c.file {
 				addFile(t, f, f.slots["S01E02"], "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW")
 			}
-			var params map[string]any
-			if c.hand {
-				params = map[string]any{"by_hand": true}
-			}
-			j := runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, params)
+			j := runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
 			if j.State != "done" {
 				t.Fatalf("job %s %+v", j.State, j.Error)
 			}
@@ -118,9 +115,9 @@ func TestLastTry_SiteAtItsLimit(t *testing.T) {
 	for range 3 {
 		c.hits = append(c.hits, time.Now())
 	}
-	items, _, err := c.search(context.Background(), Query{TV: true, Title: "Copper Valley 02", byName: true, running: 2})
-	if items != nil || err != nil {
-		t.Fatalf("asked anyway: %v %v", items, err)
+	_, _, err := c.search(context.Background(), Query{TV: true, Title: "Copper Valley 02", byName: true, running: 2})
+	if !errors.Is(err, errNotAsked) {
+		t.Fatalf("asked anyway: %v", err)
 	}
 }
 
@@ -133,43 +130,44 @@ func TestLastTry_NameWithAYearIsShared(t *testing.T) {
 	}
 }
 
-// The last try is made on the first search and then once a week, whatever the
-// day, and never skipped for longer when the searches lie further apart.
+// The last try is made on the first automatic search and then once a week, for
+// each Slot on its own: two Versions of an episode do not use up each other's.
 func TestLastTry_OnceAWeek(t *testing.T) {
+	var l lastTries
 	start := time.Date(2026, 12, 1, 3, 0, 0, 0, time.UTC)
-	for id := int64(1); id <= 9; id++ {
-		var last *time.Time
-		n := 0
-		for d := range 29 {
-			now := start.AddDate(0, 0, d)
-			if lastTryDue(last, id, now) {
-				n++
+	n := map[int64]int{}
+	for d := range 28 {
+		now := start.AddDate(0, 0, d).Add(-time.Duration(d) * time.Minute) // a nightly run drifts
+		for _, slot := range []int64{1, 2} {
+			if l.due(slot, mediafiles.SlotWanted, now) {
+				l.made(slot, now)
+				n[slot]++
 			}
-			last = &now
 		}
-		if n != 5 && n != 6 { // the first, then one a week
-			t.Errorf("item %d: %d tries in four weeks", id, n)
-		}
-		if far := start.AddDate(0, 0, 7); !lastTryDue(&start, id, far) {
-			t.Errorf("item %d: not due after a week", id)
-		}
+	}
+	if n[1] != 4 || n[2] != 4 {
+		t.Fatalf("tries in four weeks: %v", n)
+	}
+	if l.made(3, start.AddDate(0, 1, 0)); len(l.at) != 1 {
+		t.Fatalf("old tries are kept: %v", l.at)
 	}
 }
 
-// Which searches make the last try: an automatic one of an episode searched
-// a moment ago does not, a person's, a season search's and one after a failed
-// download do.
+// Which searches make the last try after one was just made: an automatic one
+// does not; a person's and one after a failed download do.
 func TestLastTry_WhoAsks(t *testing.T) {
 	for _, c := range []struct {
 		name   string
 		state  mediafiles.SlotState
+		file   bool
 		params map[string]any
 		asks   int
 	}{
-		{"automatic", mediafiles.SlotWanted, nil, 2},
-		{"a person", mediafiles.SlotWanted, map[string]any{"by_hand": true}, 4},
-		{"after a season search", mediafiles.SlotWanted, map[string]any{lastTryParam: true}, 4},
-		{"after a failed download", mediafiles.SlotFailed, nil, 4},
+		{"automatic", mediafiles.SlotWanted, false, nil, 2},
+		{"a person", mediafiles.SlotWanted, false, map[string]any{"by_hand": true}, 4},
+		{"a person, for a better copy", mediafiles.SlotBetterWanted, true, map[string]any{"by_hand": true}, 2},
+		{"a person's own words", mediafiles.SlotWanted, false, map[string]any{"by_hand": true, "words": "copper"}, 1},
+		{"after a failed download", mediafiles.SlotFailed, false, nil, 4},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			ts := &tvServer{answer: func(url.Values) []string { return nil }}
@@ -179,13 +177,96 @@ func TestLastTry_WhoAsks(t *testing.T) {
 				}
 			})
 			setOrder(t, f, "aired") // gives the episodes running numbers
+			if c.file {
+				addFile(t, f, f.slots["S01E02"], "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW")
+			}
 			s := &Searcher{Store: f.s}
-			s.touchSearched(context.Background(), f.items["S01E02"])
+			s.lastTries.made(f.slots["S01E02"], time.Now())
 			runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, c.params)
 			if len(ts.queries) != c.asks {
 				t.Fatalf("want %d asks, got %d: %v", c.asks, len(ts.queries), ts.queries)
 			}
 		})
+	}
+}
+
+// After a season search found nothing, each episode still gets its last try,
+// though the season search has already noted it as searched.
+func TestLastTry_AfterASeasonSearch(t *testing.T) {
+	ts := &tvServer{answer: func(q url.Values) []string {
+		if q.Get("q") == "Copper Valley S01E02" {
+			return []string{"Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"}
+		}
+		return nil
+	}}
+	f := seedShow(t, ts.start(t), nil)
+	s := &Searcher{Store: f.s}
+	s.touchSearched(context.Background(), f.items["S01E02"])
+	runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
+	if st := f.state(t, "S01E02"); st != mediafiles.SlotChosen {
+		t.Fatalf("S01E02 %s after %v", st, ts.queries)
+	}
+}
+
+// The running number is not the episode number: S02E01 is number 4.
+func TestLastTry_RunningNumberOfALaterSeason(t *testing.T) {
+	ts := &tvServer{answer: func(q url.Values) []string {
+		if q.Get("q") == "Copper Valley 04" {
+			return []string{"[Dodgy] Copper Valley - 01 (1080p)", "[Dodgy] Copper Valley - 04 (1080p)"}
+		}
+		return nil
+	}}
+	f := seedShow(t, ts.start(t), nil)
+	setOrder(t, f, "aired")
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S02E01"]}, nil)
+	if r := relByName(t, f.fixture, "[Dodgy] Copper Valley - 04 (1080p)"); f.state(t, "S02E01") != mediafiles.SlotChosen || r.State != "chosen" {
+		t.Fatalf("S02E01 %s, release %s after %v", f.state(t, "S02E01"), r.State, ts.queries)
+	}
+}
+
+// The kept-back Sources come last, and nobody is asked once something can be
+// taken. A person's list asks every Source at once.
+func TestLastTry_Order(t *testing.T) {
+	for _, c := range []struct {
+		show   bool
+		doneAt int
+		want   string
+	}{
+		{false, 9, "a/first b/first a/kept b/kept"}, {false, 2, "a/first b/first"}, {false, 0, ""}, {true, 9, "a/every b/every"},
+	} {
+		names := map[askPass]string{askFirst: "first", askKept: "kept", askEvery: "every"}
+		var asked []string
+		err := lastTry([]Query{{Title: "a"}, {Title: "b"}}, c.show, func() bool { return len(asked) >= c.doneAt },
+			func(q Query) ([]found, error) { asked = append(asked, q.Title+"/"+names[q.pass]); return nil, nil }, nil)
+		if got := strings.Join(asked, " "); err != nil || got != c.want {
+			t.Errorf("%+v: asked %q, %v", c, got, err)
+		}
+	}
+}
+
+// A Source that was already asked for the number in words is only asked the
+// running number.
+func TestLastTry_NotTheSameTwice(t *testing.T) {
+	asked := 0
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("t") == "caps" {
+			_, _ = w.Write([]byte(`<caps><searching><search available="yes"/></searching></caps>`))
+			return
+		}
+		asked++
+		_, _ = w.Write([]byte(tvRSS()))
+	})
+	c := New(Config{URL: srv.URL, Format: "newznab", AllowLocal: true})
+	q := Query{TV: true, Title: "Copper Valley", Words: "S01E02", byName: true}
+	if _, _, err := c.search(context.Background(), q); !errors.Is(err, errNotAsked) || asked != 0 {
+		t.Fatalf("by words: %d asks, %v", asked, err)
+	}
+	if _, _, err := New(Config{Format: "site"}).search(context.Background(), q); !errors.Is(err, errNotAsked) {
+		t.Fatalf("a built-in site: %v", err)
+	}
+	q.running = 2
+	if _, _, err := c.search(context.Background(), q); err != nil || asked != 1 {
+		t.Fatalf("running number: %d asks, %v", asked, err)
 	}
 }
 
@@ -207,22 +288,33 @@ func TestLastTry_DownloadsOff(t *testing.T) {
 // carries is not asked with a running number.
 func TestLastTry_OtherNames(t *testing.T) {
 	for _, c := range []struct {
-		name   string
-		shared bool
-		want   []string
+		name             string
+		n                int
+		alias, saved     string
+		shared, sameYear bool
+		want             []string
 	}{
-		{"own", false, []string{"Copper Valley S01E02", "dou no tani S01E02", "Copper Valley 02", "dou no tani 02"}},
-		{"shared", true, []string{"Copper Valley S01E02", "dou no tani S01E02", "Copper Valley 02"}},
+		{"own", 1, "Dou no Tani", "", false, false, []string{"Copper Valley S01E02", "dou no tani S01E02", "Copper Valley 02", "dou no tani 02"}},
+		{"an English show asks none", 0, "Dou no Tani", "", false, false, []string{"Copper Valley S01E02", "Copper Valley 02"}},
+		{"too short", 1, "DT", "", false, false, []string{"Copper Valley S01E02", "Copper Valley 02"}},
+		{"shared, another year", 1, "Dou no Tani", "", true, false, []string{"Copper Valley S01E02", "dou no tani S01E02", "Copper Valley 02"}},
+		{"shared, the same year", 1, "Dou no Tani", "", true, true, []string{"Copper Valley S01E02", "Copper Valley 02"}},
+		{"saved words", 0, "Kobber", "Kobber", false, false, []string{"Copper Valley S01E02", "Kobber S01E02", "Copper Valley 02"}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			ts := &tvServer{answer: func(url.Values) []string { return nil }}
 			cl := New(Config{URL: ts.start(t), Format: "newznab", AllowLocal: true})
 			ti := mediafiles.Title{Kind: "show", Name: "Copper Valley"}
+			if c.saved != "" {
+				ti.SearchWords = []string{c.saved}
+			}
 			ep := &epSlot{ref: mediafiles.EpisodeRef{Season: 1, Episode: 2, Absolute: 2}}
 			q := showQuery(ti, 1, ep)
-			q.Aliases = []string{"Dou no Tani"}
-			q.other.n = 1
-			q.other.shared = func(_ context.Context, n string) (bool, bool) { return c.shared && n == "dou no tani", false }
+			q.Aliases = []string{c.alias}
+			q.other.n = c.n
+			q.other.shared = func(_ context.Context, n string) (bool, bool) {
+				return c.shared && strings.EqualFold(n, "dou no tani"), c.sameYear
+			}
 			for _, lq := range lastTryQueries(context.Background(), ti, q, ep) {
 				if _, _, err := cl.searchNamed(context.Background(), lq, lq.other.n); err != nil {
 					t.Fatal(err)

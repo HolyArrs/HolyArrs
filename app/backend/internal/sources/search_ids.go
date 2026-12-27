@@ -28,11 +28,11 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 	// The last try is an extra search: it leaves the Source's limit alone. A
 	// built-in site searches by words as it is; only the running number is new to it.
 	if q.byName && !c.hasRoom() {
-		return nil, false, nil
+		return nil, false, errNotAsked
 	}
 	if c.cfg.Format == "site" {
 		if q.byName && q.running == 0 {
-			return nil, false, nil
+			return nil, false, errNotAsked
 		}
 		items, err := c.siteSearch(ctx, q, c.cfg.Observe)
 		return items, false, err
@@ -49,7 +49,7 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 	}
 	// A Source with no show search was already asked for the number in words.
 	if q.byName && q.running == 0 && !(caps.TVSearch && caps.Search) {
-		return nil, false, nil
+		return nil, false, errNotAsked
 	}
 	v, ids, err := searchValues(q, *caps, true)
 	if err != nil {
