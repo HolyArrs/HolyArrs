@@ -165,6 +165,10 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		return job.ID, nil
 	}
+	// A Release without a hash takes the magnet's own, as Deluge does.
+	if id == "" {
+		id, _ = magnetHash(r.URL)
+	}
 	if r.Skip[id] {
 		return "", errors.New("the torrent belongs to another download")
 	}

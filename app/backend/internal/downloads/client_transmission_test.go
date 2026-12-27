@@ -197,6 +197,37 @@ func TestTransmissionMagnetHashForms(t *testing.T) {
 	}
 }
 
+func TestTransmissionMagnetWithoutReleaseHash(t *testing.T) {
+	raw, err := hex.DecodeString(hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, xt := range map[string]string{"hex": hash, "base32": base32.StdEncoding.EncodeToString(raw)} {
+		t.Run(name, func(t *testing.T) {
+			c, f := newTransmissionHarness(t, true)
+			r := c.release
+			r.InfoHash, r.URL = "", "magnet:?xt=urn:btih:"+xt+"&dn=lab"
+			r.Skip = map[string]bool{hash: true}
+			if id, err := c.engine.Add(context.Background(), r); err == nil {
+				t.Fatalf("Add = %q for a torrent of another download, want a refusal", id)
+			}
+			r.Skip = nil
+			id, err := c.engine.Add(context.Background(), r)
+			f.mu.Lock()
+			defer f.mu.Unlock()
+			if err != nil || id != hash || f.adds != 1 {
+				t.Fatalf("Add = %q, %v after %d adds, want %q after one", id, err, f.adds, hash)
+			}
+		})
+	}
+	c, f := newTransmissionHarness(t, true)
+	r := c.release
+	r.InfoHash, r.URL = "", "magnet:?xt=urn:btih:unreadable&dn=lab"
+	if id, err := c.engine.Add(context.Background(), r); err == nil || f.adds != 0 {
+		t.Fatalf("Add = %q, %v after %d adds, want a refusal and none", id, err, f.adds)
+	}
+}
+
 func TestTransmissionRefreshAndBoundedHandshake(t *testing.T) {
 	c, f := newTransmissionHarness(t, true)
 	if _, err := c.engine.Health(context.Background()); err != nil {
