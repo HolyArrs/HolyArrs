@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"path/filepath"
 	"slices"
 	"testing"
 
@@ -77,6 +78,7 @@ func TestAlsoWantedLeavesOthersAlone(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			w := pickedByHand(t, ep(1), ep(2), ep(3))
 			if name == "has a file" {
+				write(t, filepath.Join(w.lib, "other.mkv"), 2048)
 				if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
 					_, err := database.Insert(tx, "files", &mediafiles.File{VersionID: w.vID, RelativePath: "other.mkv", SlotIDs: []int64{w.slots[2]}, State: "present", Origin: "found", PlacedBy: "copy", Role: "main"}, domain.System)
 					return err
