@@ -175,6 +175,10 @@ func TestShowRetryWithTheOldPlaceTaken(t *testing.T) {
 			if err := w.s.ReadEvents().QueryRow("SELECT count(*) FROM events WHERE kind = 'file_replaced'").Scan(&replaced); err != nil || replaced != 0 {
 				t.Fatalf("History says replaced %d times (%v)", replaced, err)
 			}
+			var said int64
+			if err := w.s.ReadEvents().QueryRow("SELECT slot_id FROM events WHERE kind = 'file_hold_failed'").Scan(&said); err != nil || said != w.slots[2] {
+				t.Fatalf("the warning is on Slot %d, not episode 2's %d (%v)", said, w.slots[2], err)
+			}
 		})
 	}
 }
@@ -343,4 +347,37 @@ func TestShowRetryWithANewFileOfTheSameSize(t *testing.T) {
 	protect(t, w.s, id)
 	again(t, w.s, w.dlID)
 	keptAside(t, w.s, w.lib, id, 2048)
+}
+
+// A rescan before the retry gave the old copy's record the size of the new file
+// at its place. The old copy is still told apart from it.
+func TestShowRetryAfterARescanReadTheNewFile(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	id, _ := oldAt(t, w.s, w.lib, targets(t, w.s, w.dlID)[0].TargetPath, w.vID, w.slots[1], 100)
+	cutImport(t, w.s, w.dlID, "placed")
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET size = 2048 WHERE id = ?", id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	protect(t, w.s, id)
+	again(t, w.s, w.dlID)
+	keptAside(t, w.s, w.lib, id, 100)
+}
+
+// The old copy cannot be moved back, since a file is where its folder was: it is
+// recorded where it waits.
+func TestShowRetryThatCannotMoveTheOldCopyBack(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	target := targets(t, w.s, w.dlID)[0].TargetPath
+	id, _ := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 100)
+	cutImport(t, w.s, w.dlID, "held")
+	if err := os.RemoveAll(filepath.Dir(target)); err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Dir(target), 5)
+	protect(t, w.s, id)
+	again(t, w.s, w.dlID)
+	keptAside(t, w.s, w.lib, id, 100)
 }
