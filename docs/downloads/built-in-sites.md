@@ -35,6 +35,10 @@ Each one becomes an ordinary Indexer. Priority, use and limits work as on any ot
 | TorrentLeech | Movies, shows, music | Your browser cookie | Yes |
 | UNIT3D | Movies and shows | The tracker's address and your API token | Yes |
 
+New sites can show up here without a HolyArrs update. HolyArrs reads a signed list of sites once a day, and looks for a newer one when you open **Add-ons** > **Indexers** or **Add an Indexer**. Press **Refresh** on **Add-ons** > **Indexers** to look right now. The table above is what came with this version; a newer site is listed after these.
+
+A site you already added keeps the **Address** and limits you set, also when its entry on the list changes.
+
 All of them hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
 ## Suggested sites
@@ -146,6 +150,7 @@ An Indexer you added earlier with a cookie keeps working. To switch it, open it,
 | TorrentDay or TorrentLeech needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
 | IPTorrents refused the user ID or the passkey | Check both against your profile page. The user ID is digits only |
 | TorrentsCSV or Internet Archive never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
+| HolyArrs can't read this site right now | The site was taken off the list, or it needs a newer HolyArrs. Update HolyArrs. Your Indexer and its settings stay, and it works again by itself if the site comes back |
 | The site answers with something odd | The site may be down or have moved. Try **Test** later, or fix the **Address** |
 | Nothing is found for music on SubsPlease | Expected. SubsPlease only has shows |
 | Nothing is found for music on Nyaa | Expected. HolyArrs only reads Nyaa's anime |

@@ -3073,5 +3073,8 @@
 	"server.health.the-proxy-s-type-host-or": "the proxy's type, host or port changed, so enter its password again",
 	"server.migrate.left-behind-with-its-movie-which": "left behind with its movie, which TMDB no longer has",
 	"server.migrate.left-behind": "left behind: {why}",
-	"server.migrate.tmdb-has-no-movie-with-id": "TMDB has no movie with id {old}"
+	"server.migrate.tmdb-has-no-movie-with-id": "TMDB has no movie with id {old}",
+	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
+	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
+	"server.sources.offline-mode-is-on": "Offline mode is on"
 }

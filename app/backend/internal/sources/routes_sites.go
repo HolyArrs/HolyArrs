@@ -34,7 +34,7 @@ func (h *Handlers) refreshSites(w http.ResponseWriter, r *http.Request) bool {
 	case err == nil:
 		return true
 	case errors.Is(err, outbound.ErrOffline):
-		webserver.Fail(w, http.StatusConflict, "Offline mode is on, so nothing is downloaded from HolyArrs")
+		webserver.Fail(w, http.StatusConflict, "Offline mode is on")
 	default:
 		webserver.Fail(w, http.StatusBadGateway, "couldn't get the newest list of sites; the sites you see still work")
 	}
