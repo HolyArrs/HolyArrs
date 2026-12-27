@@ -139,6 +139,12 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 		if fakes.on {
 			langs := append(slices.Concat(u.rules.Language.Wanted, ver.AudioLanguages), nameExcuses(plan[i].SourceFile, u.relName, facts)...)
 			if why := heldWhy(facts, minutes, original, langs); why != "" {
+				if why == LengthOff(facts, minutes) {
+					if split := splitMovieWhy(root, plan[i].SourceFile, cands, factInt(facts, "runtime_seconds"), minutes,
+						func(p string) map[string]any { return InspectFacts(p, original) }); split != "" {
+						why = split
+					}
+				}
 				u.copyWhy = why
 				plan[i].Method, plan[i].TargetPath = "refuse", ""
 				plan[i].Why = append(plan[i].Why, why)

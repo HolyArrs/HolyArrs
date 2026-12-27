@@ -648,7 +648,7 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 	// Why a Source or a subtitle site rests (reasonText and siteReason).
 	for (const m of read('sources/health.go').matchAll(/^\tKind\w+:\s+"([^"]+\.)",/gm)) say(m[1], 'sources');
 	for (const m of read('health/states.go').matchAll(/^\t"\w+":\s+"([^"]+\.)",/gm)) say(m[1], 'health');
-	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go'])
+	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go', 'importer/split_movie.go'])
 		for (const m of read(f).matchAll(/return (?=(?:fmt\.Sprintf\()?"(?:file |the ))/g)) {
 			const t = template(expr(read(f), m.index + m[0].length));
 			// The ladder steps are shown by their Pick rules page names (server-words.ts {step} gaps).
