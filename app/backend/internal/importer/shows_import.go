@@ -345,9 +345,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		before = prior[0].Result
 	}
 	moveProof(plan, imp.Result, before)
-	if len(imp.Result) > 0 {
-		imp.Result[0].HeldAsideMore = recorded // this try can be cut short too
-	}
+	imp.Result = carryAllHeld(imp.Result, recorded) // this try can be cut short too
 	imp.State = "placing"
 	var moved []int64
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -476,9 +474,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 	}
-	if err := keepOldCopies(slotFiles(ctx, db, slots), recorded, wholePlaced, abs); err != nil {
-		return imp, err
-	}
+	stuck = keepOldCopies(slotFiles(ctx, db, slots), imp.CreatedAt, stuck, slots, recorded, wholePlaced, abs)
 	if crashAt != nil && len(replacedTo) > 0 {
 		if err := crashAt("held_late"); err != nil {
 			return imp, err
@@ -541,7 +537,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	var lookAgain []int64
 	newFiles := map[int64]int64{}
 	now := time.Now().UTC()
-	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
+	err = im.writeWithStuck(ctx, lf.Path, ti.ID, firstSlot, stuck, by, func(tx *sql.Tx) error {
 		for i, fs := range olds {
 			if imp.Result[i].Outcome != "placed" {
 				continue
@@ -624,7 +620,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				return err
 			}
 			for _, o := range olds[i] {
-				newFiles[o.ID] = id
+				if wholePlaced(o) { // one that stays, or is stuck, was not replaced
+					newFiles[o.ID] = id
+				}
 			}
 			how := r.PlacedBy
 			if r.FellBack {
@@ -735,7 +733,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err != nil {
 		return imp, err
 	}
-	im.recordStuckHolds(ctx, lf.Path, ti.ID, firstSlot, stuck, by)
 	titleID, dlID := ti.ID, d.ID
 	group := "download:" + strconv.FormatInt(d.ID, 10)
 	im.publishSlotOutcomes(ctx, d, slots, imp.ID, titleID, by)
