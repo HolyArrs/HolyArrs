@@ -143,3 +143,24 @@ func TestTidyKnowsAnAccentWrittenEitherWay(t *testing.T) {
 		}
 	}
 }
+
+// Files at the top of the Library folder follow the same rule: another copy of
+// a movie the Library has is not offered a tidy that would leave it there.
+func TestLooseTopLeavesOutAnotherCopy(t *testing.T) {
+	ctx := context.Background()
+	s := open(t)
+	lf := addFolder(t, s)
+	for _, n := range []string{"Dune Part Two (2024).mkv", "Alien (1979).mkv", "Heat (1995).mkv"} {
+		writeFile(t, filepath.Join(lf.Path, n), n)
+	}
+	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{File: "Dune Part Two (2024).mp4", Size: 1}}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	a, err := PlanAdopt(ctx, s.Read(), adoptTMDB, lf.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p, err := PlanTidy(ctx, s.Read(), lf.ID); err != nil || a.LooseTop != 2 || len(p.Moves) != 2 {
+		t.Fatalf("offered %d, would move %+v (%v)", a.LooseTop, p.Moves, err)
+	}
+}

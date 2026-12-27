@@ -11,37 +11,27 @@ import (
 )
 
 // tidyKept is what Tidy leaves where it is: every file a movie in the Library
-// owns and, by folder, the movies those are. The import page counts with it
-// too, so it never offers a tidy of movies that would stay.
+// owns and, by folder, the title and year of those movies. The import page
+// counts with it too, so it never offers a tidy of movies that would stay.
 type tidyKept struct {
 	fold   bool
 	paths  map[string]bool
-	movies map[string]*keptMovies
+	movies map[string]map[string]bool
 }
-
-// keptMovies is the movies the Library has a video of in one folder: their
-// titles with year, and the names of their files.
-type keptMovies struct{ names, bases map[string]bool }
 
 // keepMovies sorts the owned paths by folder once, so a big Library costs
 // one pass, not one for each of its folders.
 func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, fold bool) tidyKept {
-	k := tidyKept{fold, make(map[string]bool, len(owned)), map[string]*keptMovies{}}
+	k := tidyKept{fold, make(map[string]bool, len(owned)), map[string]map[string]bool{}}
 	for p := range owned {
 		p = k.key(p)
 		k.paths[p] = true
-		if !videoExt[strings.ToLower(path.Ext(p))] {
-			continue
-		}
-		m := k.movies[path.Dir(p)]
-		if m == nil {
-			m = &keptMovies{map[string]bool{}, map[string]bool{}}
-			k.movies[path.Dir(p)] = m
-		}
-		base := strings.TrimSuffix(path.Base(p), path.Ext(p))
-		m.bases[strings.ToLower(base)] = true
-		if name := movieKey(base); name != "" {
-			m.names[name] = true
+		if movie := movieKey(p); movie != "" {
+			dir := path.Dir(p)
+			if k.movies[dir] == nil {
+				k.movies[dir] = map[string]bool{}
+			}
+			k.movies[dir][movie] = true
 		}
 	}
 	return k
@@ -51,37 +41,16 @@ func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, fold bool) tidyKep
 // however the disk or the record writes it.
 func (k tidyKept) key(rel string) string { return norm.NFC.String(FolderKey(rel, k.fold)) }
 
-// holds says a video stays: the Library has it, or it is another copy, part,
-// trailer or sample of a movie the Library has in the same folder.
+// holds says a video stays: a movie in the Library owns it, or it is another
+// copy, part, trailer or sample of that movie in the same folder.
 func (k tidyKept) holds(rel string) bool {
 	rel = k.key(rel)
-	if k.paths[rel] {
-		return true
-	}
-	m := k.movies[path.Dir(rel)]
-	if m == nil {
-		return false
-	}
-	name := path.Base(rel)
-	base := strings.TrimSuffix(name, path.Ext(name))
-	if m.names[movieKey(base)] {
-		return true
-	}
-	if !MovieExtra(name) && !isExtraVideo(name) {
-		return false
-	}
-	low := strings.ToLower(base)
-	for b := range m.bases {
-		if strings.HasPrefix(low, b+"-") || strings.HasPrefix(low, b+".") || strings.HasPrefix(low, b+" ") {
-			return true
-		}
-	}
-	return false
+	return k.paths[rel] || k.movies[path.Dir(rel)][movieKey(rel)]
 }
 
-// movieKey is the title and year in a file name, or "" with no year.
-func movieKey(base string) string {
-	name, year := FolderName(base)
+// movieKey is the title and year in a file's name, or "" with no year.
+func movieKey(rel string) string {
+	name, year := FolderName(strings.TrimSuffix(path.Base(rel), path.Ext(rel)))
 	if year == 0 {
 		return ""
 	}
