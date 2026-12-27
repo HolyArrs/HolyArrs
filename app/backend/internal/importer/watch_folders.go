@@ -13,6 +13,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 const watchFoldersKey = "watch_folders"
@@ -78,7 +79,7 @@ var watchSeen = struct {
 
 // WatchPass imports the files in the watched folders that match a wanted
 // Slot with no file yet, moving them into the Library. Anything unsure
-// (no match, a weak match, a sample, a Slot that already has a file) stays
+// (no match, a weak match, a sample, a file without sound, a Slot that already has a file) stays
 // where it is for Import files by hand.
 func (im *Importer) WatchPass(ctx context.Context) error {
 	folders, err := ReadWatchFolders(ctx, im.Store.Read())
@@ -91,6 +92,7 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	fakes := im.refuseFakes(ctx, im.Store.Read())
 	dl := ByHandPlaces{Downloads: append(append([]string{}, places.Downloaders...), places.Downloads...)}
 	now := time.Now()
 	for _, root := range folders {
@@ -125,7 +127,7 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 				continue
 			}
 			g := f.Guess
-			if !watchTakes(f) {
+			if !watchTakes(f) || fakes.on && mediafiles.NoAudioTrack(InspectFacts(f.Path, "")) {
 				watchSeen.Lock()
 				watchSeen.m[f.Path] = mark
 				watchSeen.Unlock()

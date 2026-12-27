@@ -4,8 +4,10 @@ import (
 	"bytes"
 	"context"
 	"database/sql"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -20,7 +22,7 @@ func TestMovieWithoutSoundWaitsInReview(t *testing.T) {
 	const base = "Dune.Part.Two.2024.GERMAN.1080p.WEB.H264-HOLYARRS"
 	for name, old := range map[string]string{"nothing in place": "", "over a copy in place": "Dune.Part.Two.2024.720p.HDTV.x264-OTHER"} {
 		for _, german := range []bool{false, true} {
-			t.Run(name, func(t *testing.T) {
+			t.Run(fmt.Sprintf("%s, German wanted %v", name, german), func(t *testing.T) {
 				w, releaseID, oldID := upgradeWorld(t, base, base, old)
 				replaceDownloadWithAudioMP4(t, w, base)
 				if german {
@@ -123,5 +125,76 @@ func TestByHandImportTakesAFileWithoutSound(t *testing.T) {
 	got, err := (&Importer{Store: w.s, SavePath: dir}).ImportByHand(context.Background(), []ByHandItem{{Path: src, SlotID: w.slots[2]}}, domain.System)
 	if err != nil || len(got) != 1 || got[0].Outcome != "placed" {
 		t.Fatalf("%+v %v", got, err)
+	}
+}
+
+// With the fake checks off, an episode comes in as before too.
+func TestEpisodeWithoutSoundPlacedWithChecksOff(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	replaceShowDownloadWithAudioMP4(t, w, ep(1))
+	setFake(t, w.s, "refuse_tiny_releases", "false")
+	if imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil || imp.State != "done" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if sl := w.slot(t, 1); sl.FileID == nil {
+		t.Fatalf("slot %+v", sl)
+	}
+}
+
+// A Version that asks for a language says why in plain words, and with Turn
+// down downloads with the wrong audio on, the next Release is looked for.
+func TestWithoutSoundForAVersionLanguage(t *testing.T) {
+	const base = "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS"
+	for _, down := range []bool{false, true} {
+		w, releaseID, _ := upgradeWorld(t, base, base, "")
+		replaceDownloadWithAudioMP4(t, w, base)
+		setVersionAudio(t, w, "it")
+		why, state := noAudioWhy, mediafiles.SlotNeedsADecision
+		if down {
+			turnDownWrongAudio(t, w.s)
+			why, state = "wrong audio language: the file has no audio track; this Version asks for it", mediafiles.SlotRejected
+		}
+		var again []int64
+		im := &Importer{Store: w.s, OnRejected: func(_ context.Context, id int64) { again = append(again, id) }}
+		imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+		if err != nil || len(imp.Plan) != 1 || imp.Plan[0].Why[len(imp.Plan[0].Why)-1] != why {
+			t.Fatalf("turn down %v: import %+v %v", down, imp, err)
+		}
+		var rel domain.Release
+		if err := database.Get(context.Background(), w.s.Read(), "releases", releaseID, &rel); err != nil {
+			t.Fatal(err)
+		}
+		if sl := slotOf(t, w); sl.State != state || sl.FileID != nil || (rel.State == "turned_down") != down || (len(again) == 1) != down {
+			t.Fatalf("turn down %v: slot %s release %s again %v", down, sl.State, rel.State, again)
+		}
+	}
+}
+
+// A watched folder leaves a file without sound for a person.
+func TestWatchedFolderLeavesAFileWithoutSound(t *testing.T) {
+	w := showSetup(t, nil)
+	drop := t.TempDir()
+	put := func(n int, tracks ...[]byte) string {
+		p := filepath.Join(drop, strings.TrimSuffix(ep(n), ".mkv")+".mp4")
+		data := append(audioMP4Box("ftyp", []byte("isom\x00\x00\x00\x00isom")), audioMP4Box("moov", bytes.Join(append([][]byte{audioMP4Track("vide", "hvc1", "und")}, tracks...), nil))...)
+		if err := os.WriteFile(p, data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		old := time.Now().Add(-time.Hour)
+		_ = os.Chtimes(p, old, old)
+		return p
+	}
+	silent, sound := put(1), put(2, audioMP4Track("soun", "mp4a", "en"))
+	if _, err := SaveWatchFolders(context.Background(), w.s, []string{drop}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := (&Importer{Store: w.s}).WatchPass(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(silent); err != nil || w.slot(t, 1).FileID != nil {
+		t.Fatalf("the file without sound was taken: %v", err)
+	}
+	if _, err := os.Stat(sound); !os.IsNotExist(err) || w.slot(t, 2).FileID == nil {
+		t.Fatalf("the file with sound was left: %v", err)
 	}
 }

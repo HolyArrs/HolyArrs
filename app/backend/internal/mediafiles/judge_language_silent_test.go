@@ -47,7 +47,7 @@ func TestSilentFileHoldsNoLanguage(t *testing.T) {
 					t.Errorf("ImportedFile = %v, %v, want holds %v", good, holds, c.want)
 				}
 				shown := ScoreOwnedFile(File{MediaInfo: c.facts}, name, ver, title, rules).MeetsLanguage
-				if len(c.version) == 0 && shown != c.want {
+				if shown != c.want {
 					t.Errorf("MeetsLanguage shown = %v, want %v", shown, c.want)
 				}
 			})

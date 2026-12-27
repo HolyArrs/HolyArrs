@@ -308,10 +308,14 @@ func audioForSure(file string) bool {
 // It returns the reason History shows, naming the languages found and missing,
 // or "" when the file stays for a person.
 func (fr fakeRules) wrongAudioWhy(why, file string, facts map[string]any, wanted []string) string {
-	if why != audioMissingWhy || !fr.wrongAudio || !audioForSure(file) {
+	silent := why == noAudioWhy
+	if why != audioMissingWhy && !silent || !fr.wrongAudio || !silent && !audioForSure(file) {
 		return ""
 	}
 	have := stringList(facts["audio_languages"])
+	if silent {
+		have = []string{"no audio track"}
+	}
 	var missing []string
 	for _, l := range wanted {
 		if !slices.Contains(have, l) {
@@ -368,6 +372,9 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		}
 	}
 	if !AudioMeets(facts, v.AudioLanguages) {
+		if mediafiles.NoAudioTrack(facts) {
+			return noAudioWhy
+		}
 		return audioMissingWhy
 	}
 	facts["edition"] = edition
