@@ -56,11 +56,12 @@ func EditionOf(relative string, info map[string]any) string {
 // name. A copy tagged "4K" keeps getting better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
-	if info["edition_source"] == "confirmed" {
+	cut := releasename.KnownCut(edition)
+	if info["edition_source"] == "confirmed" || cut != "" && cut == releasename.CutKey(edition) {
 		return edition
 	}
-	if cut := releasename.KnownCut(edition); cut != "" {
-		return cut
+	if cut != "" {
+		return cut // "extended" of "Ultimate Extended Edition"
 	}
 	bare, _ := releasename.CutEditionTags(path.Base(relative))
 	if bare == path.Base(relative) {
