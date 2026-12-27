@@ -2,7 +2,6 @@
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import { createPersonArt } from '#lib/discover/index.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import Poster from '#lib/ui/Poster.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -119,20 +118,18 @@
 		const who = m.characters?.length ? m.characters.join(' / ') : m.roles?.includes('Director') ? t('discover.people.director') : '';
 		return [who, m.year ? String(m.year) : ''].filter(Boolean).join(' · ');
 	};
-	const personArt = createPersonArt();
-	$effect(() => {
-		for (const m of [...(data?.known_for ?? []), ...(data?.coming_soon ?? []), ...(data?.library ?? []), ...(data?.asked ?? []), ...movies]) personArt.probe(m);
-	});
-	const shownMovies = $derived(personArt.withArt(movies));
+	// A film shows only with a picture; the card hides itself when none of its pictures loads.
+	const withArt = (list: PersonMovie[] | undefined) => (list ?? []).filter((m) => m.backdrop || m.poster);
+	const shownMovies = $derived(withArt(movies));
 	const stats = $derived(data?.stats && role === 'all' && !busy ? { ...data.stats, films: shownMovies.length } : data?.stats);
 
-	const hero = $derived(personArt.withArt(data?.known_for).find((m) => m.backdrop)?.backdrop ?? null);
+	const hero = $derived(withArt(data?.known_for).find((m) => m.backdrop)?.backdrop ?? null);
 	let heroIn = $state(false);
 	$effect(() => {
 		void hero;
 		heroIn = false;
 	});
-	const chips = $derived(personChips(stats, personArt.withArt(data?.library).length, personArt.withArt(data?.asked).length));
+	const chips = $derived(personChips(stats, withArt(data?.library).length, withArt(data?.asked).length));
 	const factsAll = $derived.by((): { text: string; known: boolean }[] => {
 		const p = data?.person;
 		if (!p) return [];
@@ -212,7 +209,7 @@
 		return st?.first_year ? `${st.first_year}–${st.active ? t('discover.people.now') : st.last_year}` : '';
 	});
 	const lead = $derived([serverWords(data?.person.department), ...factsAll.filter((f) => !f.known).map((f) => f.text)].filter(Boolean).join(' · '));
-	const top = $derived(personArt.withArt(data?.known_for).slice(0, 10));
+	const top = $derived(withArt(data?.known_for).slice(0, 10));
 	// Under the name: only what they do and since when; the rest lives in About.
 	const roleWords = $derived.by(() => {
 		const all = [...(data?.known_for ?? []), ...movies].flatMap((m) => m.roles ?? []);
@@ -223,10 +220,10 @@
 		return got.length ? got.join(' · ') : dept === 'Acting' ? t('discover.people.actor') : serverWords(dept ?? '');
 	});
 	const quiet = $derived([roleWords, data?.stats?.first_year ? t('discover.people.since', { year: data.stats.first_year }) : ''].filter(Boolean).join(' · '));
-	const reel = $derived(personArt.withArt(data?.known_for).map((m) => m.backdrop).filter((b): b is string => !!b).slice(0, 6));
+	const reel = $derived(withArt(data?.known_for).map((m) => m.backdrop).filter((b): b is string => !!b).slice(0, 6));
 	// About starts half way through the stills (more of them when there are), so it never shows the banner's picture.
 	const aboutStills = $derived.by(() => {
-		const all = personArt.withArt(data?.known_for).map((m) => m.backdrop).filter((b): b is string => !!b).slice(0, 12);
+		const all = withArt(data?.known_for).map((m) => m.backdrop).filter((b): b is string => !!b).slice(0, 12);
 		const rest = all.slice(reel.length);
 		if (rest.length) return rest;
 		const h = Math.ceil(reel.length / 2);
@@ -326,7 +323,7 @@
 <svelte:head><title>{data?.person.name ?? t('discover.people.person')} · HolyArrs</title>{#if hero && !minimal}<link rel="preload" as="image" href={hero} />{/if}</svelte:head>
 
 {#snippet filmCard(m: PersonMovie)}
-	<WideCard cover title={m.name} href={href(m)} image={m.backdrop} poster={m.poster} kind="movie" subtitle={roleLine(m) || undefined} owned={owned(m)} preview={{ kind: 'movie', tmdb: m.ids.tmdb, year: m.year || undefined, titleId: m.title_id }}
+	<WideCard cover needsArt title={m.name} href={href(m)} image={m.backdrop} poster={m.poster} kind="movie" subtitle={roleLine(m) || undefined} owned={owned(m)} preview={{ kind: 'movie', tmdb: m.ids.tmdb, year: m.year || undefined, titleId: m.title_id }}
 		followTmdb={!m.title_id && (coming.has(m.ids.tmdb) || followsByTmdb({ kind: 'movie', titleId: m.title_id, year: m.year }))}>
 		{#snippet growAction()}
 			{#if action && !m.title_id && !m.ask && !m.never_add && !done[m.ids.tmdb]}
@@ -337,8 +334,8 @@
 {/snippet}
 
 {#snippet row(title: string, list: PersonMovie[] | undefined, anchor: string)}
-	{#if personArt.withArt(list).length}
-		<Shelf {title} {anchor} item="var(--title-item)" items={personArt.withArt(list)} key={(m) => m.ids.tmdb} placeholder="wide" lines={1}>
+	{#if withArt(list).length}
+		<Shelf {title} {anchor} item="var(--title-item)" items={withArt(list)} key={(m) => m.ids.tmdb} placeholder="wide" lines={1}>
 			{#snippet card(m: PersonMovie)}{@render filmCard(m)}{/snippet}
 		</Shelf>
 	{/if}
@@ -586,7 +583,7 @@
 	h1 { margin: 0; font: var(--t-large-title); font-family: var(--font-display); font-size: clamp(32px, 5vw, 60px); letter-spacing: var(--t-large-title-track); text-wrap: balance; }
 	.facts { margin: 0; color: var(--on-art-muted); font: var(--t-subhead); }
 	.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
-	.chips li { padding: 5px 12px; border-radius: var(--r-pill); background: rgb(255 255 255 / .14); backdrop-filter: blur(12px); font: var(--t-footnote); font-weight: 600; font-variant-numeric: tabular-nums; }
+	.chips li { display: inline-flex; align-items: center; background: rgb(255 255 255 / .14); backdrop-filter: blur(12px);  height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); font-variant-numeric: tabular-nums; }
 	.bio { margin: 0; max-width: 72ch; font: var(--t-callout); line-height: 1.55; color: var(--on-art); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 	.bio.open { display: block; }
 	.chips li.award { color: #f5c518; }
@@ -687,6 +684,7 @@
 	/* Known for: wide stills with a numbered line, like an episode list. */
 	.kf-list { margin: 0; padding: 0; list-style: none; }
 	.kf-item { position: relative; min-width: 0; animation: ab-in var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i) * 35ms); }
+	.kf-item:has(:global(.ui-wide.gone)) { display: none; }
 	.kf-pic { position: relative; display: block; min-width: 0; }
 	.kf-pic :global(.ui-wide) { width: 100%; }
 	.kf-eps .kf-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px; border-radius: var(--r-panel); transition: background var(--dur-fast) var(--ease-out); }
@@ -741,7 +739,7 @@
 	.ab-aw { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 	.ab-aw b { color: var(--text); font: 600 15px/1.3 var(--font-ui); }
 	.ab-aw small { color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.ab-tag { padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: 700 12px/1 var(--font-ui); }
+	.ab-tag { display: inline-flex; align-items: center; background: var(--surface-2); color: var(--text-muted); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.won .ab-tag { background: #f5c518; color: #111; }
 	.ab-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0; border-block: 1px solid var(--line, var(--border)); }
 	.ab-figs p { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 22px 8px; text-align: center; }

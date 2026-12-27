@@ -45,6 +45,11 @@ func (a *Auth) PageViewer(r *http.Request) func() (webserver.Caller, bool) {
 // an ended session, a disabled account or changed rights reach a stream
 // that is already open. ok is false when that sign-in no longer works.
 func (a *Auth) Still(r *http.Request) (webserver.Caller, bool) {
+	who, ok := a.still(r)
+	return hereAs(r.Context(), who), ok
+}
+
+func (a *Auth) still(r *http.Request) (webserver.Caller, bool) {
 	who, ok := webserver.From(r.Context())
 	if !ok {
 		return webserver.Caller{}, false

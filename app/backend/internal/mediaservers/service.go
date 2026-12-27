@@ -193,7 +193,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			}
 			m.TokenSecretID = &nid
 		}
-		if err := updateServer(tx, &m, by); err != nil {
+		if err := errors.Join(updateServer(tx, &m, by), forgetWatchIfMoved(ctx, tx, old, m)); err != nil {
 			return err
 		}
 		if old.MonitorPlayback != m.MonitorPlayback || (old.MonitorPlayback && (m.URL != old.URL || m.AllowLocal != old.AllowLocal || in.Token != "")) {
@@ -225,7 +225,7 @@ func Remove(ctx context.Context, s *database.Store, v *secrets.Vault, id int64) 
 			}
 		}
 		// A new server may get this id: it starts with a whole history read.
-		if err := database.PutSetting(tx, watchGroup, watchMarkKey+strconv.FormatInt(id, 10), "", domain.System, time.Now().UTC()); err != nil {
+		if err := forgetWatchRead(ctx, tx, id); err != nil {
 			return err
 		}
 		return deleteServer(tx, id)

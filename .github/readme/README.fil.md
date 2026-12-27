@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: ligtas ang mga file mo, at may limang bagong wika.** Hindi ka na mawawalan ng file kapag naputol ang paglilipat nito o ang pagpapalit dito ng mas magandang kopya. Nagbibilang na ang mga panuntunang "Hindi pa napanood" mula sa araw na dumating ang file, at magagamit na rin ang app sa Belarusian, Irish, Luxembourgish, Maltese at Norwegian Nynorsk. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: may 100 wika na, mas ligtas ang mga panuntunan sa paglilinis, at mas mabilis ang malalaking Library.** Habang hindi nakakonekta ang drive o hindi maabot ang media server, naghihintay lang ang mga panuntunan sa paglilinis at walang binubura. Mas mabilis nang buksan at i-scroll ang malalaking Library, at kusa nang lumalabas ang mga bagong indexer site. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
 
 > Ang bawat poster, trailer at score sa HolyArrs mo ay galing sa server na ako mismo ang nagpapatakbo at nagbabayad, kaya nananatili itong libre para sa lahat. Kung napaganda nang kaunti ng HolyArrs ang movie night mo, ang sponsor ang nagpapanatiling bukas ang ilaw para sa ating lahat 💛
 >

@@ -94,7 +94,7 @@ The restore also refuses a zip that is too big or damaged, holds unexpected file
 
 <details class="ha-more"><summary>What is in a backup</summary>
 
-Each backup is a zip with the main database, the Events database if there is one, and `backup.json` (HolyArrs version, database versions, backup kind, time made). Media, downloads, artwork, logs and the master key are not in it.
+Each backup is a zip with the main database, the Events database if there is one, and `backup.json` (HolyArrs version, database versions, backup kind, time made). Media, downloads, artwork, logs and the master key are not in it. A large metadata cache (stored answers from the metadata server) is left out too: after a restore, HolyArrs fetches those answers again as you open pages.
 
 </details>
 

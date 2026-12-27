@@ -30,7 +30,15 @@ When you raise a rule's **Days on Leaving soon before it is deleted**, the title
 
 A rule can also pick titles that are **In a media server collection named** what you type, such as `Ask for deletion`. Make that collection in Plex, Jellyfin, Emby or Silo and add movies or shows to it; anyone your server lets add to it can put a title up for deletion. The titles still wait on Leaving soon, go to Recently deleted, and follow every other limit. Taking a title out of the collection takes it off Leaving soon on the next run. While a media server cannot be read, its titles are held and nothing is deleted for them.
 
+Rules that look at what was watched wait too. When a media server's watch history has not been read for 48 hours, or no media server is left to read, they pick nothing new, and nothing they put on **Leaving soon** is deleted until the history is read again. **History** then names the server.
+
+If that server is gone for good, switch it off or remove it in **Settings > Media servers**, and the rules go on without it, as long as another media server is still read. Look at **Leaving soon** first: titles that were waiting for the server can go on the next run, and HolyArrs can't know what people watched there in the meantime. A server that is switched off still counts with what was read before; removing it forgets its people and what they watched.
+
 **Never watched and added at least** counts from when the file arrived, not from when you added the title, so a movie that waited months for a download still gets its full time. A better copy of a movie starts the count again, so the movie comes off **Leaving soon** until a rule picks it again. A show counts from the oldest episode file it has, so new episodes do not start it again: a show nobody has watched can go while it is still airing. Select **Keep** on **Leaving soon** to stop that.
+
+A rule for one Library folder leaves a title alone when it also has files in another Library folder, such as HD in Movies and 4K in Movies 4K. The preview lists it with the reason, and it comes off **Leaving soon** on the next run. A rule that picks episodes leaves alone only the episodes that have a copy in another folder. To clean up titles that are in more than one folder, use a rule for **Every Library folder**.
+
+When you restore a movie or show that a rule deleted, HolyArrs marks it **Never clean up this title**, so no rule picks it again. An owner or admin can turn that off on the title page. When a rule deleted only some episodes, the rule leaves the episodes you restore alone, until a better copy is looked for, and goes on for the rest of the show. A rule for whole shows can still pick the show. The date the title was added does not change.
 
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
@@ -46,9 +54,20 @@ A hardlink is a second name for the same file on the same disk. It is instant an
 |---|---|---|
 | **Instant, no extra space** | Downloads and this folder are on the same drive | Each import is instant and uses no extra space |
 | **Folder not found** or **Cannot write here** | The folder is gone or not writable | Stopped until you fix it |
+| **Not the usual drive** | The folder is empty or looks like another drive, or the drive is not mounted. See [When a drive is not mounted](#when-a-drive-is-not-mounted) | Wait until you fix it |
 | **Each import makes a full copy (uses extra space)** | Downloads sit on another drive or mount | Imports work, but each one copies the file: slower, and double the space until the Downloader deletes its copy |
 
 Under 100 MB free adds a low space note. Imports work until the disk fills.
+
+## When a drive is not mounted
+
+The folder of a drive or share that is not mounted is often still there, but empty. Files put in it would land on the disk under it and disappear once the drive is back.
+
+So HolyArrs puts a small hidden file, named `.holyarrs-folder-` and some letters, in each Library folder you add. Leave it there. When it is gone and the files HolyArrs knows are not there either, HolyArrs puts nothing in the folder: imports wait and go on by themselves once the drive is back, and a move stops with every file still in its old place. In Docker, restart the container after you mount the drive on the host: until then it still sees the empty folder. A folder that is empty although HolyArrs knows files in it waits in the same way.
+
+A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. HolyArrs looks every 6 hours and when it starts. An empty one on another drive is not protected until then. If no title uses it yet, you can remove it and add it again while the drive is mounted. Look-only folders never get one.
+
+**It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders** and select **Use this drive** on the folder. Then use **Check files against disk** on it to mark the files of the old drive as missing.
 
 ## Give a folder its own quality
 
@@ -134,6 +153,8 @@ A folder you pick when you add a title always wins. Titles already in the Librar
 3. Select **Move files**.
 
 Its files move with their subtitles and artwork, and so do its copies in **Recently deleted**. When one of the two folders keeps movies as single files, only the movie file moves. Another Version, such as 4K, stays in its own folder.
+
+When movies share one folder, such as a collection, only the movie you move goes, with the files named after it. The other movies and everything else in the folder stay. You can move the others later: they come together again in a folder of the same name, and the last one takes the rest along. In a folder you added single movies from, a video that is not in the Library stays, and the rest stays with it.
 
 HolyArrs first puts every video or track in the new folder. Only when all of them are there does the Library follow, and only then do the old files go. Subtitles and artwork come last. So another drive needs room for the whole title. On some drives that is not possible, for example between two folders on one drive without hard links. There the files go one by one.
 

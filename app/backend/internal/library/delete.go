@@ -30,6 +30,10 @@ const KindCleanHolding = "clean_holding"
 // ErrAlreadyRemoved says the movie or show was already deleted.
 var ErrAlreadyRemoved = errors.New("this was already deleted from the Library")
 
+// ErrOtherFolder says a delete for one Library folder found a copy in another
+// one, which may have come while it waited for its turn.
+var ErrOtherFolder = errors.New("it also has a copy in another Library folder; nothing was deleted")
+
 var ErrProtectedCopy = errors.New("a protected copy is retained; the whole title stays in the Library")
 
 // RemoveChoice is what a delete does besides taking the movie out of the
@@ -41,6 +45,12 @@ type RemoveChoice struct {
 	AcknowledgeProtection bool `json:"acknowledge_protection"`
 	// Leftover lets a found file with a leftover reason go (RemoveLeftover).
 	Leftover bool `json:"-"`
+	// OnlyFolder refuses the delete when it would take a file from any other
+	// Library folder (a clean-up rule for one folder).
+	OnlyFolder *int64 `json:"-"`
+	// InSight makes a delete nobody is watching (a clean-up rule) wait while
+	// a File it takes is out of sight (outOfSight): then nothing changes.
+	InSight bool `json:"-"`
 }
 
 // RemoveFile is one File in a delete. Paths are relative to the Library
@@ -103,10 +113,25 @@ type RemovePlan struct {
 	// Downloads still running for the movie are left in their Downloader.
 	ActiveDownloads int `json:"active_downloads"`
 	itemIDs         []int64
+	// Waits says why an InSight delete has to wait for an episode, by its id.
+	Waits map[int64]error `json:"-"`
+}
+
+// wholeTitle is the title when all of it goes, 0 when only a part does.
+func (p RemovePlan) wholeTitle() int64 {
+	if p.Scope == "title" {
+		return p.TitleID
+	}
+	return 0
 }
 
 // ItemIDs are the episode or track Items a partial removal ends.
 func (p RemovePlan) ItemIDs() []int64 { return p.itemIDs }
+
+// otherFolder says the plan takes a file its choice does not allow.
+func (p RemovePlan) otherFolder(c RemoveChoice) bool {
+	return c.OnlyFolder != nil && slices.ContainsFunc(p.Held, func(f RemoveFile) bool { return f.LibraryFolderID != *c.OnlyFolder })
+}
 
 // planRemove works out a delete. Nothing changes.
 func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, now time.Time) (RemovePlan, mediafiles.Title, error) {
@@ -159,6 +184,11 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 	if err := database.Get(ctx, db, "library_folders", v.LibraryFolderID, &lf); err != nil {
 		return err
 	}
+	if c.InSight {
+		if err := outOfSight(ctx, db, lf, f, now); err != nil {
+			return err
+		}
+	}
 	rf := RemoveFile{FileID: f.ID, LibraryFolderID: lf.ID, Origin: f.Origin, Path: f.RelativePath, Protected: f.Protected, root: lf.Path}
 	if f.Protected {
 		p.Protected = append(p.Protected, rf)
@@ -183,6 +213,8 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
 	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
+	case ownedElsewhere(ctx, db, lf, f, p.wholeTitle()):
+		rf.Why, rf.Reason = whyOwned, "error"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
 		if err != nil {
@@ -249,6 +281,9 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 	}
 	if p.Skipped {
 		return p, ErrProtectedCopy
+	}
+	if p.otherFolder(c) {
+		return p, ErrOtherFolder
 	}
 	if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
 		return p, err

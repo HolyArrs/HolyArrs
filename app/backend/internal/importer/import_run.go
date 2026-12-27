@@ -179,10 +179,51 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		return nil, err
 	}
 	if len(prior) == 1 && !dryRun {
-		restoreMoves(&prior[0])
+		im.restoreMoves(ctx, lf, &prior[0]) // first: one under a drive that is still away can be reached only now
+		// Still away: what the first try wrote down stays as it is.
+		if err := im.folderThere(ctx, lf, false, d.ID, by); err != nil {
+			return nil, err
+		}
+	}
+	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
+	// Release the global file lock while unpacking RAR archives (slow disk I/O),
+	// then re-acquire and re-verify the download and slot state before placing.
+	// The lock is kept when a cut-off run, of this download or of another one of the
+	// title, may have set an old copy aside while the Library still names its old
+	// place. A title removed meanwhile, files kept, would leave the only copy to the
+	// clean-up of the holding folder.
+	nothingAside := len(prior) == 0 && !copyAside(ctx, db, it.TitleID)
+	if nothingAside {
+		unlock()
+		unlock = func() {}
 	}
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	if nothingAside {
+		unlock = im.Store.LockFiles()
+	}
 	defer cleanup()
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if nothingAside && !dryRun {
+		var d2 domain.Download
+		var s2 mediafiles.Slot
+		if database.Get(ctx, db, "downloads", d.ID, &d2) != nil || mediafiles.LoadSlot(ctx, db, sl.ID, &s2) != nil ||
+			(d2.State != "finished" && d2.State != "seeding" && !early) || s2.State != sl.State ||
+			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) || s2.ActiveDownloadID != nil && *s2.ActiveDownloadID != d.ID {
+			return nil, errChangedDuringUnpack
+		}
+		// Where the movie goes may have changed too: a path of the folder it had
+		// then would put the file on the old drive.
+		var v2 mediafiles.Version
+		var lf2 mediafiles.LibraryFolder
+		if database.Get(ctx, db, "versions", ver.ID, &v2) != nil || database.Get(ctx, db, "library_folders", v2.LibraryFolderID, &lf2) != nil ||
+			lf2.ID != lf.ID || lf2.Path != lf.Path || lf2.LookOnly || v2.FolderName != ver.FolderName ||
+			database.Get(ctx, db, "items", it.ID, &it) != nil {
+			return nil, errChangedDuringUnpack
+		}
+		sl, ver = s2, v2 // with the item: Keep up to date may be off by now
+	}
 	cands = append(cands, unpacked...)
 	relName := ""
 	if d.ReleaseID != nil {
@@ -200,7 +241,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		plan = append(plan, unpackStep(root, unpackWhy))
 	}
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
+	lowSpace.unpackToo(unpacked)
 	defer release()
 	minutes := 0
 	if it.Runtime != nil {
@@ -314,14 +357,6 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := im.folderThere(ctx, lf, len(prior) == 0, d.ID, by); err != nil {
 		return imp, err
 	}
-
-	swept := map[string]bool{}
-	for _, st := range plan {
-		if st.Method == "hardlink" && !swept[filepath.Dir(st.TargetPath)] {
-			swept[filepath.Dir(st.TargetPath)] = true
-			sweepStaleParts(filepath.Dir(st.TargetPath))
-		}
-	}
 	heldEarly, sameIdx, oldAbs := "", -1, ""
 	if up.old != nil {
 		oldAbs = filepath.Join(lf.Path, filepath.FromSlash(up.old.RelativePath))
@@ -356,17 +391,16 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			}
 		}
 	}
-	proof := imp.Result
-	imp.Result = execute(plan, trackCopy(d.ID, im.Ops), resumable)
-	keepProof(imp.Result, proof)
+	if err := im.placeFiles(ctx, lf, imp, plan, resumable); err != nil {
+		return imp, err
+	}
+	im.copyRefused(ctx, imp, unpacked, sl.ID, ti.ID, d.ID, by)
 	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly
 	}
-	if crashAt != nil {
-		if err := crashAt("placed"); err != nil {
-			return imp, err
-		}
+	if err := im.stillThere(ctx, lf, imp, by); err != nil {
+		return imp, err
 	}
 	replacedTo := heldEarly
 	var stuckErr error // the old copy could not be put back (#1849)

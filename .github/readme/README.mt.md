@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: il-fajls tiegħek jibqgħu siguri, u ħames lingwi ġodda.** Jekk iċ-ċaqliq ta' fajl jew il-bdil tiegħu b'kopja aħjar jieqaf f'nofsu, m'għadekx titlef fajls. Ir-regoli "Qatt ma ntwera" jgħoddu mill-jum li fih wasal il-fajl, u l-app issa titkellem ukoll bil-Belarussu, bl-Irlandiż, bil-Lussemburgiż, bil-Malti u bin-Norveġiż Nynorsk. [Ara x'hemm ġdid](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 lingwa, regoli tat-tindif aktar siguri, u libreriji kbar aktar veloċi.** Ir-regoli tat-tindif ma jħassru xejn meta disk ma jkunx konness jew server tal-midja ma jkunx disponibbli. Il-libreriji l-kbar jinfetħu u jiskrolljaw aktar malajr, u l-indexers il-ġodda issa jidhru waħedhom. [Ara x'hemm ġdid](https://holyarrs.com/whats-new/)
 
 > Kull poster, trailer u klassifikazzjoni f'HolyArrs tiegħek jiġi minn server li nħaddem u nħallas għalih jien stess, biex kollox jibqa' b'xejn għal kulħadd. Jekk HolyArrs għamillek is-serata tal-films xi ftit isbaħ, sponsor iżomm id-dawl mixgħul għalina lkoll 💛
 >
