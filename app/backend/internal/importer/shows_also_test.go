@@ -6,6 +6,8 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -75,8 +77,12 @@ func TestAlsoWantedLeavesOthersAlone(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			w := pickedByHand(t, ep(1), ep(2), ep(3))
 			if name == "has a file" {
-				alsoExec(t, w, `INSERT INTO files (version_id, relative_path, size, quality, languages, slot_ids, state, placed_by, added_at, created_at, created_by, updated_at, updated_by)
-					SELECT id, 'other.mkv', 1, '{}', '[]', '[]', 'present', 'copy', created_at, created_at, created_by, updated_at, updated_by FROM versions`)
+				if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+					_, err := database.Insert(tx, "files", &mediafiles.File{VersionID: w.vID, RelativePath: "other.mkv", SlotIDs: []int64{w.slots[2]}, State: "present"}, domain.System)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
 			}
 			alsoExec(t, w, change, w.slots[2])
 			ids := alsoImport(t, w)
