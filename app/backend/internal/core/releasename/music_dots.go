@@ -88,6 +88,9 @@ func endsInYear(seg string) bool {
 // the hyphen is part of a word and does not split artist from album.
 func tagsSetOff(seg string) bool {
 	words := strings.Fields(strings.ToLower(seg))
+	if len(words) > 0 && discographyWord(words[0]) {
+		return false
+	}
 	for i, w := range words {
 		if i > 0 && (strongFormat(w) || isYearWord(strings.Trim(w, "()[]{}")) && (i == len(words)-1 || musicAllTags(strings.Join(words[i+1:], " ")))) {
 			return true
@@ -143,7 +146,7 @@ var readingBreaks = strings.NewReplacer("-", " ", "(", " ", ")", " ", "[", " ", 
 // otherRecording are words that name another recording than the album itself:
 // whatever was read before one is not the whole name.
 var otherRecording = setOf("live", "demo", "demos", "karaoke", "remix", "remixes", "tribute", "tour", "vol", "volume",
-	"instrumental", "instrumentals", "bootleg", "concert", "covers")
+	"instrumental", "instrumentals", "bootleg", "concert", "covers", "outtakes", "mixtape")
 
 // videoWords make a name a film or a concert video.
 var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "bluray", "bdrip", "brrip", "dvdrip", "x264", "x265", "h264", "h265", "hevc", "xvid")
@@ -192,7 +195,7 @@ func musicReadings(s, region, group string) []string {
 		add(upTo(len(words)))
 	}
 	// A name with neither hyphen nor group was always read this way.
-	if !other || group == "" && !strings.Contains(s, "-") {
+	if !other || group == "" && spaceHyphens(s) == s {
 		add(region)
 	}
 	slices.SortStableFunc(out, func(a, b string) int { return len(b) - len(a) })
@@ -230,7 +233,7 @@ func hardMusicTag(w string) bool {
 	_, source := musicSources[w]
 	_, format := musicFormats[w]
 	n, _ := strconv.Atoi(w)
-	return w == "" || n >= 128 && musicBitrates[n] || source || format || isYearWord(w) || kbpsWord(w) || reMusicDepth.MatchString(w)
+	return w == "" || w == "hi" || w == "24" || n >= 128 && musicBitrates[n] || source || format || isYearWord(w) || kbpsWord(w) || reMusicDepth.MatchString(w)
 }
 
 // editionStart says an edition of the same album starts at w ("Deluxe
@@ -247,16 +250,14 @@ func editionStart(w, next string) bool {
 }
 
 // nameWord says a format word is part of a name: "Wave", "Ape" and "Opus" are
-// when they start it or a plain word follows them, and a "Wave" or "Ape" when
-// it ends the words before the year.
+// when they start it or a plain word follows them, and "Wave" when it ends the
+// words before the year.
 func nameWord(w, next string, first bool) bool {
-	switch w {
-	case "Wave", "Ape":
-		return first || next == "" || isYearWord(next) || !hardMusicTag(next)
-	case "Opus":
-		return first || !hardMusicTag(next)
+	if w != "Wave" && w != "Ape" && w != "Opus" {
+		return false
 	}
-	return false
+	next, _, _ = strings.Cut(next, "-") // "Opus.128-GRP"
+	return first || !hardMusicTag(next) || w == "Wave" && (next == "" || isYearWord(next))
 }
 
 // cutEdition takes an edition off the end of the words before the tags.
@@ -273,30 +274,35 @@ func cutEdition(s string) (name, edition string) {
 var (
 	reMusicBrackets = regexp.MustCompile(`\([^()]*\)|\[[^\[\]]*\]`)
 	// discographyLeadIns are the words between an artist and "Discography".
-	discographyLeadIns = setOf("complete", "full", "entire", "whole", "mega", "huge", "studio", "album", "albums", "the", "band")
+	discographyLeadIns = setOf("complete", "full", "entire", "whole", "mega", "huge", "studio", "album", "albums", "the", "band", "official")
 )
 
 // cutDiscography gives the artist of a discography with no clear split: the
 // words before "Discography", without brackets, years and words such as
-// "Complete". "Complete Discography" with one year is an album.
+// "Complete". "Complete Discography" with no range of years may be an album.
 func cutDiscography(s string) (string, bool) {
 	words := strings.Fields(reMusicBrackets.ReplaceAllString(s, " "))
 	for i := 1; i < len(words); i++ {
-		switch musicWordAt(words, i) {
-		case "discography", "discografia", "diskografie":
-			if musicWordAt(words, i-1) == "complete" && i+1 < len(words) && isYearWord(words[i+1]) {
-				return "", false
-			}
-			for i > 1 {
-				w := musicWordAt(words, i-1)
-				tag := musicTagWord(w) && !nameWord(words[i-1], w, false) || reMusicDepth.MatchString(w) || reMusicYearRange.MatchString(w) || i > 2 && isYearWord(w)
-				if !tag && !discographyLeadIns[w] {
-					break
-				}
-				i--
-			}
-			return strings.Join(words[:i], " "), true
+		if !discographyWord(musicWordAt(words, i)) {
+			continue
 		}
+		if musicWordAt(words, i-1) == "complete" && !reMusicYearRange.MatchString(s) {
+			return "", false
+		}
+		for i > 1 {
+			w := musicWordAt(words, i-1)
+			tag := musicTagWord(w) && !nameWord(words[i-1], musicWordAt(words, i), false) || reMusicDepth.MatchString(w) || reMusicYearRange.MatchString(w) ||
+				isYearWord(w) && (i > 2 || !strings.EqualFold(words[0], "the")) // not of "The 1975"
+			if !tag && !discographyLeadIns[w] {
+				break
+			}
+			i--
+		}
+		return strings.Join(words[:i], " "), true
 	}
 	return "", false
+}
+
+func discographyWord(w string) bool {
+	return w == "discography" || w == "discografia" || w == "diskografie"
 }

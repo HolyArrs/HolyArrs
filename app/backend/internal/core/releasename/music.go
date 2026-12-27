@@ -308,6 +308,14 @@ func parseMusic(name string, h Hints) Result {
 			r.Group = sure(rest[j+1:])
 			rest = rest[:j]
 		}
+		// "Artist_-_Album-WEB-FLAC-2014-GRP": scene tags after the album.
+		if rs := splitScene(rest); scored && !strings.Contains(rest, " - ") && len(rs) > 2 && musicAllTags(rs[1]) {
+			if g := sceneGroup(rs); g != "" {
+				r.Group = sure(g)
+				rs = rs[:len(rs)-1]
+			}
+			rest = strings.Join(rs, " ")
+		}
 		var year string
 		rest, year = cutLeadingYear(rest)
 		parts := strings.Split(rest, " - ")
@@ -403,7 +411,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 	}
 	// "Album 2003 2003": the first year may be the end of the album's name.
-	if t := strings.Fields(strings.Join(tags, " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && isYearWord(t[1]) {
+	if t := strings.Fields(strings.Join(slices.Concat(tags, lead), " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && hasYearWord(strings.Join(t[1:], " ")) {
 		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album + " " + t[0]})
 	}
 	// "Album Wave" may be the album and its format.
@@ -576,7 +584,7 @@ func musicAlbumRegion(s string) (string, []string) {
 			stop := !first && reMusicDiscWord.MatchString(lw) && (last || musicTagWord(strings.ToLower(words[k+1])) || isYearWord(words[k+1])) ||
 				!first && reMusicDiscCountWord.MatchString(lw) ||
 				!first && isYearWord(lw) || isFormat || kbpsWord(lw) || reMusicDepth.MatchString(lw) ||
-				isSource && !first && (last || musicTagWord(strings.ToLower(words[k+1])) || isYearWord(strings.ToLower(words[k+1])))
+				isSource && !first && (last || musicTagWord(strings.ToLower(words[k+1])) || hardMusicTag(musicWordAt(words, k+1)))
 			if stop {
 				stopped = true
 				tags = append(tags, strings.Join(words[k:], " "))

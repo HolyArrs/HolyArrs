@@ -85,6 +85,10 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Van Halen - 1984 - FLAC", "Van Halen", "1984"},
 		{"Van Halen - 1984 (1984) [FLAC]", "Van Halen", "1984"},
 		{"Van Halen - 1984 - 1984 [FLAC]", "Van Halen", "1984"},
+		{"ACDC_-_Rock_or_Bust-WEB-FLAC-2014-GRP", "AC/DC", "Rock or Bust"},
+		{"Air.-.Moon.Safari.Opus.128-GRP", "Air", "Moon Safari"},
+		{"Queen_Live_at_Wembley_86_[24-96]", "Queen", "Live at Wembley 86"},
+		{"Minor.Threat.Complete.Discography.Vinyl.24bit.96kHz.FLAC", "Minor Threat", "Complete Discography"},
 		// Tags of every kind end the album's name.
 		{"Pink Floyd The Wall (50th Anniversary Edition) 2023 FLAC", "Pink Floyd", "The Wall"},
 		{"Drake Take Care WEB V0 2011", "Drake", "Take Care"},
@@ -120,6 +124,8 @@ func TestMusicNamesStillRefused(t *testing.T) {
 		{"Pink Floyd The Wall 1982 1080p BluRay x264-GRP", "Pink Floyd", "The Wall"},
 		{"Taylor.Swift.1989.Tribute.2014.FLAC-GRP", "Taylor Swift", "1989"},
 		{"Taylor.Swift.1989.Live.At.Wembley.2014-GRP", "Taylor Swift", "1989"},
+		{"Portishead.Dummy.1994.Outtakes.FLAC-GRP", "Portishead", "Dummy"},
+		{"Eminem.Recovery.2010.Mixtape.WEB.MP3-GRP", "Eminem", "Recovery"},
 		{"Artist.Hits.Tape.Two.2019.FLAC-GRP", "Artist", "Hits"},
 		{"Artist.Special.Forces.2019.FLAC-GRP", "Artist", "Special"},
 		{"Artist.First.Deluxe.Lounge.2019.FLAC-GRP", "Artist", "First"},
@@ -198,7 +204,7 @@ func TestHTMLCodesInShowAndMovieNames(t *testing.T) {
 
 func TestDottedDiscography(t *testing.T) {
 	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC", "AC.DC.Discography.1975-2014.MP3.320-GRP",
-		"AC DC (1975-2014) Discography FLAC", "AC DC 1975-2014 Lossless Discography", "AC DC (Rock) Discography FLAC", "AC DC 24bit Vinyl Discography", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
+		"AC DC (1975-2014) Discography FLAC", "AC DC 1975-2014 Lossless Discography", "AC DC (Rock) Discography FLAC", "AC DC 24bit Vinyl Discography", "AC DC Official Discography MP3", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
 		p := releasename.Parse(name, releasename.Hints{Music: true})
 		m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "AC/DC"}})
 		if p.Kind.Value != releasename.KindDiscography || m.Title == nil {
@@ -269,7 +275,8 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 // Of "Tubular Bells" and "Tubular Bells 2003", two years name the second.
 func TestAlbumNameEndingInAYear(t *testing.T) {
 	albums := []AlbumRef{{PartID: 1, Name: "Tubular Bells", Year: 1973}, {PartID: 2, Name: "Tubular Bells 2003", Year: 2003}}
-	for _, name := range []string{"Mike Oldfield - Tubular Bells 2003.2003.MP3.[320kbps]-EICHBAUM", "Mike.Oldfield.Tubular.Bells.2003.2003.MP3.320-GRP"} {
+	for _, name := range []string{"Mike Oldfield - Tubular Bells 2003.2003.MP3.[320kbps]-EICHBAUM", "Mike.Oldfield.Tubular.Bells.2003.2003.MP3.320-GRP",
+		"Mike Oldfield - 2003 - Tubular Bells 2003 [FLAC]", "(Rock) [CD] Mike Oldfield - Tubular Bells 2003 - 2003, FLAC (image+.cue), lossless", "Mike Oldfield Tubular Bells 2003 Hi-Res 2003 FLAC"} {
 		a, _, why := MatchAlbum(releasename.Parse(name, releasename.Hints{Music: true}), "Mike Oldfield", albums)
 		if a == nil || a.PartID != 2 {
 			t.Errorf("%s: %+v %s", name, a, why)
