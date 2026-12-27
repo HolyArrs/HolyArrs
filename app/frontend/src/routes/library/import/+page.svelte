@@ -556,7 +556,7 @@
 		<div class="row pick">
 			<div class="field grow">
 				<label for="lf">{t('library.import.libraryFolder')}</label>
-				<select id="lf" class="input" bind:value={folderId} disabled={scanning || adopting}>
+				<select id="lf" class="input" bind:value={folderId} disabled={scanning || adopting || tidying}>
 					{#each folders as f (f.id)}<option value={f.id}
 							>{f.kind === 'show' ? t('library.import.showsPrefix') : f.kind === 'music' ? t('library.import.musicPrefix') : ''}{f.label ? `${f.label} (${f.path})` : f.path}</option
 						>{/each}
@@ -618,7 +618,7 @@
 					</li>
 				{/each}
 			</ul>
-			<div class="row end">{#if retryFrom !== null}<Button variant="primary" onclick={() => scan(retryFrom ?? '')} disabled={scanning || adopting} data-testid="adopt-scan-again">{t('library.import.scanAgain')}</Button>{:else if restFrom}<Button onclick={() => scan(restFrom)} disabled={scanning || adopting}>{t('library.import.scanRest')}</Button>{/if}<Button href={to('/library')}>{t('library.import.goLibrary')}</Button></div>
+			<div class="row end">{#if retryFrom !== null}<Button variant="primary" onclick={() => scan(retryFrom ?? '')} disabled={scanning || adopting || tidying} data-testid="adopt-scan-again">{t('library.import.scanAgain')}</Button>{:else if restFrom}<Button onclick={() => scan(restFrom)} disabled={scanning || adopting || tidying}>{t('library.import.scanRest')}</Button>{/if}<Button href={to('/library')}>{t('library.import.goLibrary')}</Button></div>
 		</section>
 	{/if}
 
@@ -640,7 +640,7 @@
 				<div class="notice" data-testid="scan-more">
 					{#if plan.partial}<p class="small"><Isolated text={t('library.import.stopped', { next: ltr(plan.next ?? '') })} /></p>{/if}
 					{#if plan.folders.some(canAdopt)}<p class="small">{t('library.import.partNext')}</p>{/if}
-					<Button onclick={() => scanRest(plan?.next ?? '')} disabled={scanning || adopting}>{t('library.import.scanRest')}</Button>
+					<Button onclick={() => scanRest(plan?.next ?? '')} disabled={scanning || adopting || tidying}>{t('library.import.scanRest')}</Button>
 				</div>
 			{/if}
 			{#if plan.folders.length}
@@ -675,7 +675,7 @@
 					<span><b>{t('library.import.follow')}</b><br /><span class="hint">{t('library.import.followHint')}</span></span>
 				</label>
 				<span class="small muted">{t('library.byHand.ticked', { n: picks.length.toLocaleString(appLocale()) })}</span>
-				<Button variant="primary" onclick={adopt} disabled={!picks.length} busy={adopting}>
+				<Button variant="primary" onclick={adopt} disabled={!picks.length || tidying} busy={adopting}>
 					{t(picks.length === 1 ? 'library.import.adoptOne' : 'library.import.adoptMany', { n: picks.length.toLocaleString(appLocale()), word: w, words: ws })}
 				</Button>
 			</div>
