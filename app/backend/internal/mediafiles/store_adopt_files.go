@@ -33,10 +33,12 @@ func AdoptedFileOwners(ctx context.Context, db database.Lister, libraryFolderID 
 	return fileOwners(ctx, db, fold, query, args...)
 }
 
-// RecordedFileOwners is AdoptedFileOwners for every file on record there,
-// extra copies that fill nothing included.
-func RecordedFileOwners(ctx context.Context, db database.Lister, libraryFolderID int64, fold bool) (map[string]AdoptedFileOwner, error) {
-	return fileOwners(ctx, db, fold, adoptedOwnersQuery, libraryFolderID)
+// CopyFileOwners lists the files on record outside their Version's own folder:
+// those of the extra folders a title was given. A rescan notes what lies inside
+// a Version's folder by itself, which may be another title's.
+func CopyFileOwners(ctx context.Context, db database.Lister, libraryFolderID int64, fold bool) (map[string]AdoptedFileOwner, error) {
+	return fileOwners(ctx, db, fold, adoptedOwnersQuery+` AND v.folder_name != ''
+		AND lower(substr(f.relative_path, 1, length(v.folder_name) + 1)) != lower(v.folder_name || '/')`, libraryFolderID)
 }
 
 func fileOwners(ctx context.Context, db database.Lister, fold bool, query string, args ...any) (map[string]AdoptedFileOwner, error) {

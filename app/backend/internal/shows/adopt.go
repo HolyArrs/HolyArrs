@@ -214,7 +214,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		return p, err
 	}
 	fold := library.FoldsCase(lf.Path)
-	notes, err := mediafiles.RecordedFileOwners(ctx, db, lf.ID, fold)
+	copies, err := mediafiles.CopyFileOwners(ctx, db, lf.ID, fold)
 	if err != nil {
 		return p, err
 	}
@@ -242,7 +242,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			p.Counts[c.Status]++
 			continue
 		}
-		if id := library.RecordedOwner(notes, fold, vids...); id != 0 {
+		if id := library.RecordedOwner(copies, fold, vids); id != 0 && !reShowTag.MatchString(path.Base(name)) {
 			library.AnotherVersion(ctx, db, &c, lf, id, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++

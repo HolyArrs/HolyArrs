@@ -4,7 +4,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -45,8 +44,8 @@ func matchingFolderName(s string) string {
 		title = m[1]
 	}
 	// In names such as [REC] (2007), the bracketed text is the title itself.
-	// "²" in "[REC]² (2009)" is no title either.
-	if strings.TrimFunc(title, func(r rune) bool { return unicode.IsNumber(r) || strings.ContainsRune(" -_()[]", r) }) == "" {
+	// The "²" of "[REC]² (2009)" is no title either; the "½" of "8½" is.
+	if strings.Trim(title, " -_()[]0123456789⁰¹²³⁴⁵⁶⁷⁸⁹") == "" {
 		for _, part := range folderBrackets.FindAllString(s, -1) {
 			inner := strings.Trim(part, "[]")
 			if !folderBracketYear.MatchString(part) && !folderReleaseWords.MatchString(inner) && !folderAudioWords.MatchString(inner) {

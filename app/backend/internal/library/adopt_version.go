@@ -27,10 +27,17 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	c.Status, c.Why, c.TitleID = "in_library", "this "+kind+" is already in the Library in another folder", id
 	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? ORDER BY id", id)
 	doubt := matchDoubt(c)
+	if doubt != "" {
+		c.Match.TitleID = id
+	}
 	switch {
 	case c.Loose || c.Main != "" && c.Main == c.Folder:
-		// A single file can't come in as a copy: a guess is no match at all.
-		if doubt != "" {
+		// A single file can't come in as a copy: a guess is no match at all,
+		// and of two that fit a person picks.
+		switch {
+		case doubt != "" && c.Match.Score >= MatchSure:
+			c.Status, c.Why, c.TitleID, c.Others, c.Match = "unsure", doubt, 0, append([]AdoptMatch{*c.Match}, c.Others...), nil
+		case doubt != "":
 			c.Status, c.Why, c.TitleID, c.Match = "unmatched", "no "+kind+" at TMDB fits this folder name; pick one by hand", 0, nil
 		}
 		return

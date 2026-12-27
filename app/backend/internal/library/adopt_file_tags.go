@@ -47,17 +47,12 @@ func movieByTag(ctx context.Context, md metadata.Provider, tag []string) (AdoptM
 	return AdoptMatch{TMDB: m.IDs["tmdb"], Name: m.Name, Year: m.Year, Score: 1, Poster: m.Poster}, m.OtherNames, err
 }
 
-// fileTag is the id tag in brackets on file, the video that becomes the File
-// of the movie folder rel: "8½ (1963)/8½ (1963) {tmdb-422}.mkv". It is nil
-// when the folder's own name has a tag, which comes first, and for a loose
-// video, which is looked up by its own name.
-func fileTag(rel, file string) []string {
-	if file == "" || file == rel || reTMDBTag.MatchString(path.Base(rel)) {
-		return nil
-	}
+// idTag is the id tag of a folder or file name that decides, a TMDB one before
+// an IMDb one; nil for none. bracketed asks for one in brackets.
+func idTag(name string, bracketed bool) []string {
 	var imdb []string
-	for _, m := range reTMDBTag.FindAllStringSubmatch(path.Base(file), -1) {
-		if !strings.ContainsAny(m[0][:1], "[{(") || !strings.ContainsAny(m[0][len(m[0])-1:], "]})") {
+	for _, m := range reTMDBTag.FindAllStringSubmatch(name, -1) {
+		if bracketed && (!strings.ContainsAny(m[0][:1], "[{(") || !strings.ContainsAny(m[0][len(m[0])-1:], "]})")) {
 			continue
 		}
 		switch id := TagID(m); {
@@ -68,6 +63,17 @@ func fileTag(rel, file string) []string {
 		}
 	}
 	return imdb
+}
+
+// fileTag is the id tag in brackets on file, the video that becomes the File
+// of the movie folder rel: "8½ (1963)/8½ (1963) {tmdb-422}.mkv". It is nil
+// when the folder's own name has a tag, which comes first, and for a loose
+// video, which is looked up by its own name.
+func fileTag(rel, file string) []string {
+	if file == "" || file == rel || reTMDBTag.MatchString(path.Base(rel)) {
+		return nil
+	}
+	return idTag(path.Base(file), true)
 }
 
 // matchMovieFolder matches the movie folder rel by the id tag on its File,
@@ -97,6 +103,9 @@ func matchMovieFolder(ctx context.Context, md metadata.Provider, rel, file strin
 		return name, year, nil, err
 	}
 	ms = slices.DeleteFunc(ms, func(o AdoptMatch) bool { return o.TMDB == m.TMDB })
+	if len(ms) > 0 && ms[0].Score >= MatchSure {
+		m.Score = ms[0].Score // the file says one, the folder's name the other
+	}
 	return name, year, append([]AdoptMatch{m}, ms...), nil
 }
 
@@ -108,6 +117,7 @@ func LibraryFirst(ms []AdoptMatch, owner func(AdoptMatch) (int64, error)) {
 	at := -1
 	for i := 0; i < len(ms) && ms[i].Score == ms[0].Score && ms[i].Score >= MatchSure; i++ {
 		id, err := owner(ms[i])
+		ms[i].TitleID = id
 		if err != nil || id != 0 && at >= 0 {
 			return
 		}
@@ -144,7 +154,7 @@ func matchDoubt(c *AdoptCandidate) string {
 
 // RecordedOwner is the title a folder's videos are on record for as extra
 // copies, 0 for none: it came in before, whatever title its name fits best.
-func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, videos ...AdoptVideo) int64 {
+func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, videos []AdoptVideo) int64 {
 	for _, v := range videos {
 		if o, ok := owners[FolderKey(v.Path, fold)]; ok {
 			return o.TitleID

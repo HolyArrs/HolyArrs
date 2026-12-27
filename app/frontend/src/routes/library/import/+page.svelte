@@ -588,7 +588,7 @@
 						<span class="mono small path"><bdi>{r.folder}</bdi></span>
 						{#if r.title_id}
 							<a class="small" href={to(`/library/${r.title_id}`)}>{t('library.import.openThe', { word: w })}</a>
-							{#if r.error}<span class="small bad-text" data-testid="adopt-added-problem">{serverWords(r.error)}</span>{/if}
+							{#if r.error}<span class="small" class:bad-text={!r.extra_copies} data-testid={r.extra_copies ? 'adopt-extra' : 'adopt-added-problem'}>{serverWords(r.error)}</span>{/if}
 							{#if r.episodes !== undefined || r.unknown?.length}
 								<span class="xs muted"
 									>{unit(kind === 'music' ? 'track' : 'episode', r.episodes ?? 0)}{r.unknown?.length

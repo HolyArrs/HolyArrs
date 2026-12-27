@@ -34,7 +34,7 @@ func tagRead(tag []string) (metadata.TMDBRead, bool) {
 // folderRead is the first lookup matchFolder makes for a folder.
 func folderRead(folder string) metadata.TMDBRead {
 	folder = matchingLookup(folder)
-	if r, ok := tagRead(reTMDBTag.FindStringSubmatch(folder)); ok {
+	if r, ok := tagRead(idTag(folder, false)); ok {
 		return r
 	}
 	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))

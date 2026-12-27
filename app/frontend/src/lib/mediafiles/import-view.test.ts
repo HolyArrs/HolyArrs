@@ -82,6 +82,10 @@ describe('pickedOf and matchOptions', () => {
 		expect(matchOptions(amelie, '99', { '99': { name: 'Amélie Two', year: 2020 } }).map((o) => o.label)).toEqual(['Amélie (2001) · 85%', 'Amelia (2009) · 50%', 'Amélie Two (2020)']);
 		expect(matchOptions(notes, undefined)).toEqual([]);
 	});
+	it('says which of two titles that fit is in the Library already (#2968)', () => {
+		const tie = f('Tony (2010)', { status: 'unsure', match: { tmdb_id: '2', name: 'Tony', year: 2010, score: 1, title_id: 5 }, others: [{ tmdb_id: '1', name: 'Tony', year: 2010, score: 1 }] });
+		expect(matchOptions(tie, '2').map((o) => o.label)).toEqual(['Tony (2010) · 100% · Already in the Library', 'Tony (2010) · 100%']);
+	});
 	it('knows a looked-up title that is in the Library already (#2968)', () => {
 		const named = { '422': { name: '8½', year: 1963, owned: true }, '7': { name: 'Amelia' } };
 		expect(['422', '7', '949', undefined].map((id) => pickOwned(notes, id, named))).toEqual([true, false, false, false]);

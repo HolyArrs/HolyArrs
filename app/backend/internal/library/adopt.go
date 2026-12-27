@@ -51,6 +51,8 @@ type AdoptMatch struct {
 	Score float64 `json:"score"`
 	// Poster is the art the lookup already returned; no extra call.
 	Poster string `json:"poster,omitempty"`
+	// TitleID is the Library title a guess or a tie may be; 0 when not known.
+	TitleID int64 `json:"title_id,omitempty"`
 	// Disambiguation is MusicBrainz's note that tells same-name artists apart ("UK punk band").
 	Disambiguation string `json:"disambiguation,omitempty"`
 }
@@ -259,7 +261,7 @@ var ReFolderYear = regexp.MustCompile(`^(.+?)[\s._-]*[(\[]?((?:18|19|20)\d{2})[)
 // matchFolder looks a folder up at the metadata source.
 func matchFolder(ctx context.Context, md metadata.Provider, folder string) (string, int, []AdoptMatch, error) {
 	name, year := FolderName(strings.TrimSpace(reTMDBTag.ReplaceAllString(folder, "")))
-	if tag := reTMDBTag.FindStringSubmatch(folder); tag != nil {
+	if tag := idTag(folder, false); tag != nil {
 		m, _, err := movieByTag(ctx, md, tag)
 		if err == nil {
 			return m.Name, m.Year, []AdoptMatch{m}, nil
@@ -329,15 +331,16 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			known[FolderKey(v.FolderName, fold)] = v.TitleID
 		}
 	}
-	notes, err := mediafiles.RecordedFileOwners(ctx, db, lf.ID, fold)
+	ownedFiles, err := mediafiles.AdoptedFileOwners(ctx, db, lf.ID, fold, "")
 	if err != nil {
 		return p, err
 	}
-	for rel, owner := range notes {
-		if owner.Assigned {
-			known[rel] = owner.TitleID
-			delete(notes, rel)
-		}
+	for rel, owner := range ownedFiles {
+		known[rel] = owner.TitleID
+	}
+	copies, err := mediafiles.CopyFileOwners(ctx, db, lf.ID, fold)
+	if err != nil {
+		return p, err
 	}
 	// Loose videos already in the Library, by their path.
 	rootKnown, err := looseKnown(ctx, db, lf.ID, fold)
@@ -413,7 +416,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			p.Counts[c.Status]++
 			continue
 		}
-		if id := RecordedOwner(notes, fold, AdoptVideo{Path: c.Main}); id != 0 && !isLoose {
+		if id := RecordedOwner(copies, fold, c.Videos); id != 0 && !isLoose && !reTMDBTag.MatchString(path.Base(name)) && fileTag(name, c.Main) == nil {
 			AnotherVersion(ctx, db, &c, lf, id, "movie")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
