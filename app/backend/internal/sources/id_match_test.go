@@ -98,7 +98,7 @@ func TestSearchSlot_LocalNameByID(t *testing.T) {
 				return err
 			}
 			year := 2024
-			_, err := database.Insert(tx, "titles", &mediafiles.Title{Kind: "movie", MetadataSource: "tmdb", Name: "Dune Le Second Volet", Year: &year, SourceIDs: map[string]string{"tmdb": "9"},
+			_, err := database.Insert(tx, "titles", &mediafiles.Title{Kind: "movie", MetadataSource: "tmdb", NewPartsPolicy: "all", Name: "Dune Le Second Volet", Year: &year, SourceIDs: map[string]string{"tmdb": "9"},
 				Aliases: []string{}, Genres: []string{}, MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active"}, domain.System)
 			return err
 		}); err != nil {
