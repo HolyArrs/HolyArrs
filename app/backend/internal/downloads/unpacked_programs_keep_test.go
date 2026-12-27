@@ -62,6 +62,50 @@ func TestPickedOutsideTorrentOfProgramsIsLeftAlone(t *testing.T) {
 	}
 }
 
+// When qBittorrent cannot be asked where it held the torrent, it stays too.
+func TestTorrentThatCannotBeAskedAboutIsLeftAlone(t *testing.T) {
+	w, m := setup(t)
+	root := importsFor(t, w, m)
+	w.outsideTorrent("other", "downloading", 0.4)
+	id := w.adoptOutside(t, m)
+	importNow := m.OnFinished
+	m.OnFinished = func(ctx context.Context, id int64) {
+		w.fake.drop(hash) // it no longer answers for this torrent
+		importNow(ctx, id)
+	}
+	finishWith(t, w, m, root, map[string][]byte{"a.zip": zipOf(t, map[string]int{"setup.exe": bigEnough})})
+	wantKept(t, w, id, root, "a.zip")
+	if sl := w.slot(t); sl.State != mediafiles.SlotNeedsADecision {
+		t.Fatalf("slot %s %v", sl.State, sl.LastReason)
+	}
+}
+
+// Files beside the archive and files from it count together.
+func TestLooseAndUnpackedFilesCountTogether(t *testing.T) {
+	const part = mediafiles.MinVideo * 3 / 4
+	for name, tc := range map[string]struct {
+		loose, packed int
+		kept          bool
+	}{
+		"together enough": {part, part, true},
+		"loose alone":     {part, 100, false},
+		"packed alone":    {100, part, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, m := setup(t)
+			root := importsFor(t, w, m)
+			id := grabbed(t, w, m)
+			finishWith(t, w, m, root, map[string][]byte{"film.xyz": make([]byte, tc.loose),
+				"a.zip": zipOf(t, map[string]int{"setup.exe": bigEnough, "rest.xyz": tc.packed})})
+			if tc.kept {
+				wantKept(t, w, id, root, "a.zip", "film.xyz")
+			} else {
+				wantFailedPath(t, w, id, "dangerous files: setup.exe", true)
+			}
+		})
+	}
+}
+
 // What came out of the archive beside a program is kept when it could be the
 // video under a name not known here, a part of one, or a video called a sample.
 func TestUnpackedFilesThatMayBeTheVideoKeepTheDownload(t *testing.T) {

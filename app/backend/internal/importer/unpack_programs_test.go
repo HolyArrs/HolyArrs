@@ -68,7 +68,7 @@ func shown(t *testing.T, s *database.Store, dl string, dlID int64, ends bool) ([
 	t.Helper()
 	fakeDisk(t, 10<<30)
 	var names []string
-	im := &Importer{Store: s, OnUnpacked: func(_ context.Context, id int64, held []domain.SeenFile, drop func()) bool {
+	im := &Importer{Store: s, OnUnpacked: func(_ context.Context, id int64, held []domain.SeenFile, _ int64, drop func()) bool {
 		if id != dlID {
 			t.Errorf("asked about download %d, want %d", id, dlID)
 		}
@@ -196,6 +196,48 @@ func TestLooseFileListedWithNoSizeIsMeasured(t *testing.T) {
 	}
 	if got, err := shown(t, w.s, w.dl, w.dlID, true); err != nil || got != nil {
 		t.Fatalf("shown %v, import said %v", got, err)
+	}
+}
+
+// An archive inside the archive is not opened, so however small it keeps the
+// download: it may hold the album or the movie.
+func TestArchiveInsideTheArchiveIsNotShown(t *testing.T) {
+	album := func(t *testing.T) (*database.Store, string, int64) { w := albumSetup(t, 1); return w.s, w.dl, w.dlID }
+	movie := func(t *testing.T) (*database.Store, string, int64) { w := setup(t); return w.s, w.dl, w.dlID }
+	for name, tc := range map[string]struct {
+		world func(t *testing.T) (*database.Store, string, int64)
+		inner string
+		data  []byte
+	}{
+		"an album in a zip": {album, "album.zip", zipBytes(t, "01 - One.mp3", "02 - Two.mp3")},
+		"a movie in a rar":  {movie, "film.rar", rar4(relName+".mkv", video, len(video), false, false, false, false)},
+		"zipx":              {movie, "film.zipx", video},
+		"cab":               {movie, "film.cab", video},
+		"ace":               {movie, "film.ace", video},
+		"split file":        {movie, "film.mkv.001", video},
+		"split zip":         {movie, "film.z01", video},
+	} {
+		t.Run(name, func(t *testing.T) {
+			s, dl, id := tc.world(t)
+			var buf bytes.Buffer
+			z := zip.NewWriter(&buf)
+			for n, b := range map[string][]byte{"setup.exe": video, tc.inner: tc.data} {
+				f, err := z.Create(n)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err := f.Write(b); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := z.Close(); err != nil {
+				t.Fatal(err)
+			}
+			putFiles(t, s, dl, id, map[string][]byte{"Rel/a.zip": buf.Bytes()})
+			if got, err := shown(t, s, dl, id, true); errors.Is(err, ErrProgramsOnly) || got != nil {
+				t.Fatalf("shown %v, import said %v", got, err)
+			}
+		})
 	}
 }
 

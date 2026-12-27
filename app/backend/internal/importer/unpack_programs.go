@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -48,17 +49,20 @@ func (im *Importer) programsOnly(ctx context.Context, d domain.Download, root st
 			listed = append(listed, c)
 		}
 	}
-	if worthKeeping(root, loose) || worthKeeping("", listed) {
+	size, mayBe := beside(root, loose)
+	size2, mayBe2 := beside("", listed)
+	if size = max(size, size2); mayBe || mayBe2 || size >= mediafiles.MinVideo {
 		return false
 	}
 	held := make([]domain.SeenFile, 0, len(unpacked))
 	for _, c := range unpacked {
-		if anyMedia(root, c) {
+		// What is in an archive inside the archive is not known.
+		if isArchive(c.Path) || anyMedia(root, c) {
 			return false
 		}
 		held = append(held, domain.SeenFile{Name: filepath.Base(c.Path), Size: c.Size, Progress: 1})
 	}
-	return im.OnUnpacked(ctx, d.ID, held, drop)
+	return im.OnUnpacked(ctx, d.ID, held, size, drop)
 }
 
 // anyMedia is fullMedia, with a track always counted: only videos have samples.
@@ -66,17 +70,25 @@ func anyMedia(root string, c Candidate) bool {
 	return IsAudio(candidateExt(c.Path)) || fullMedia(root, c)
 }
 
-// worthKeeping says whether the files beside the opened archives are, or could
-// be, what was asked for. Sizes add up, so a video cut in parts counts whole.
-func worthKeeping(root string, files []Candidate) bool {
-	var size int64
+// beside looks at the files beside the opened archives: mayBe says one is, or
+// may hold, what was asked for. size adds up, so a video cut in parts under a
+// name not known here counts whole.
+func beside(root string, files []Candidate) (size int64, mayBe bool) {
 	for _, c := range files {
-		if k, _ := archive.Of(c.Path); k != "" || unrar.IsVolume(c.Path) || anyMedia(root, c) {
-			return true
-		}
+		mayBe = mayBe || isArchive(c.Path) || anyMedia(root, c)
 		size += c.Size
 	}
-	return size >= mediafiles.MinVideo
+	return size, mayBe
+}
+
+// closedArchive matches archives and parts of split files that are never opened.
+var closedArchive = regexp.MustCompile(`(?i)\.(zipx|cab|ace|arj|lzh|lha|zst|\d{3})$`)
+
+// isArchive says whether name is an archive or a part of one, also of a kind
+// that is not opened.
+func isArchive(name string) bool {
+	k, _ := archive.Of(name)
+	return k != "" || unrar.IsVolume(name) || closedArchive.MatchString(filepath.Base(name))
 }
 
 // openedArchives lists the files unpackRars reads, by path in lower case: with

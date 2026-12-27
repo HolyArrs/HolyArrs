@@ -12,15 +12,16 @@ import (
 )
 
 // FailUnpacked fails a finished download whose archives held programs, given
-// what they held once the importer found no media in it. Programs loose in a
+// what they held, and the size of the other files beside them, once the importer
+// found no media in it. Programs loose in a
 // download fail it as soon as its file list is read; an archive only shows them
 // once it is unpacked, and the download then ends by the same rules. It reports
 // whether the download ended, and calls drop before its files are removed.
 // A torrent somebody added in the Downloader, and a download the Library or a
 // person still has a use for, are left alone.
-func (m *Manager) FailUnpacked(ctx context.Context, downloadID int64, held []domain.SeenFile, drop func()) bool {
+func (m *Manager) FailUnpacked(ctx context.Context, downloadID int64, held []domain.SeenFile, beside int64, drop func()) bool {
 	st := m.settings(ctx)
-	if !st.failDangerous || !onlyPrograms(held) {
+	if !st.failDangerous || !onlyPrograms(held, beside) {
 		return false
 	}
 	var d domain.Download
@@ -45,10 +46,10 @@ func (m *Manager) FailUnpacked(ctx context.Context, downloadID int64, held []dom
 	return m.failed(ctx, dr, d, next, st, domain.System)
 }
 
-// onlyPrograms says whether files hold a program and too little else to be a
-// video: an archive inside the archive, or a kind not known here, may be one.
-func onlyPrograms(files []domain.SeenFile) bool {
-	programs, other := false, int64(0)
+// onlyPrograms says whether files hold a program and, with the other bytes
+// beside them, too little else to be a video under a name not known here.
+func onlyPrograms(files []domain.SeenFile, other int64) bool {
+	programs := false
 	for _, f := range files {
 		name := path.Base(strings.ReplaceAll(f.Name, `\`, "/"))
 		if dangerousExt[strings.ToLower(path.Ext(strings.TrimRight(name, ". ")))] {
