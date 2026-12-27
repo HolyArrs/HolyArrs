@@ -73,4 +73,8 @@ func TestDubbedDoesNotMeetVersionOriginal(t *testing.T) {
 	if v := audioChoiceVerdict([]string{"ja"}, "ja", p, mediafiles.Verdict{Passed: true, Outcome: "chosen"}, false); v.Passed {
 		t.Fatalf("%+v", v)
 	}
+	// A need of English and Japanese misses the Japanese too.
+	if v := audioChoiceVerdict([]string{"en", "ja"}, "ja", p, mediafiles.Verdict{Passed: true, Outcome: "chosen"}, false); v.Passed {
+		t.Fatalf("%+v", v)
+	}
 }

@@ -63,7 +63,7 @@ This applies to movies and shows. Music is not checked this way.
 
 Searches for a Version also read the language tags in each Release name, such as `FRENCH` or `GERMAN`.
 
-- A name with no language tag counts as the title's original language, unless its Indexer says otherwise (below).
+- A name with no language tag counts as the title's original language, unless its Indexer says otherwise (below). A name that only says `Dubbed` is not counted as the original, for a title whose original language is not English.
 - A name that clearly lacks a language the Version needs is refused.
 - `MULTI`, or `DUAL` with no language named, may hold any language, so these names only get a warning.
 - A language in the name wins over the language tag an Indexer sends with it. The Indexer's tag counts when the name shows no language, or is `MULTI` or `DUAL`.

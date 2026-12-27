@@ -34,6 +34,7 @@ func TestDubbedIsNotOriginal(t *testing.T) {
 		{"The.Lantern.Keepers.2021.Dubbed" + tail, "ja", []string{"ja"}, false, true},
 		{"The.Lantern.Keepers.2021.Dubbed" + tail, "ja", nil, true, true},
 		{"The.Lantern.Keepers.2021.Dubbed" + tail, "ja", []string{"en"}, false, false},
+		{"The.Lantern.Keepers.2021.Dubbed" + tail, "ja", []string{"fr", "ja"}, false, false},
 		{"The.Lantern.Keepers.2021.Dubbed" + tail, "en", nil, false, false},
 		{"The.Lantern.Keepers.2021.Dubbed" + tail, "", nil, false, false},
 		{"The.Lantern.Keepers.2021.DUAL.Dubbed" + tail, "ja", nil, false, false},
@@ -45,5 +46,21 @@ func TestDubbedIsNotOriginal(t *testing.T) {
 		if slices.ContainsFunc(v.Reasons, func(r Reason) bool { return r.Rule == "language" && r.Effect == "fail" }) != c.refused {
 			t.Errorf("%s original %q wanted %v synced %v: %s %+v", c.name, c.original, c.wanted, c.synced, v.Outcome, v.Reasons)
 		}
+	}
+}
+
+// A "Dubbed" name the rules refused before stays refused: with the original
+// turned off and French wanted, the dub named by no language is not let in.
+func TestDubbedNeverLooser(t *testing.T) {
+	title := library[0]
+	title.OriginalLanguage = "ja"
+	r := dubRules(0)
+	r.Language = LanguageRule{Wanted: []string{"fr"}}
+	name := "The.Lantern.Keepers.2021.Dubbed.1080p.WEB-DL-GRP"
+	out := time.Now().Add(-48 * time.Hour)
+	v := Judge(ReleaseFacts{Name: name, Parse: releasename.Parse(name, releasename.Hints{}), Size: 4 << 30, PublishedAt: out},
+		SlotSet{Match: Match{Title: &title, Conf: releasename.Sure, Detail: "test"}, SlotIDs: []int64{1}, RuntimeMinutes: 118, Out: true, OutSince: &out}, r)
+	if !slices.ContainsFunc(v.Reasons, func(x Reason) bool { return x.Rule == "language" && x.Effect == "fail" }) {
+		t.Fatalf("%+v", v.Reasons)
 	}
 }

@@ -127,10 +127,14 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 	if len(need) == 0 {
 		return v
 	}
+	// A "Dubbed" name is not in the original language, though the rest of this assumes it (#2843).
+	if len(p.Languages) == 0 && mediafiles.DubbedAway(p, original) && slices.Contains(need, original) {
+		return refuseCopyChoice(v, "audio_language_missing", "the name has no "+mediafiles.LanguageName(original)+" audio, which this Version needs")
+	}
 	have := slices.Clone(p.Languages)
 	unclear := p.Has("multi") && !p.Has("multi_known") || p.Has("dual") && len(have) == 0
 	// A MULTi the Source describes still carries the original audio next to its listed languages.
-	if (len(have) == 0 && !mediafiles.DubbedAway(p, original) || p.Has("dual") || p.Has("multi_known")) && original != "" {
+	if (len(have) == 0 || p.Has("dual") || p.Has("multi_known")) && original != "" {
 		have = append(have, original)
 	}
 	// A language names never show (the reader does not know it) cannot be clearly missing.
@@ -157,8 +161,6 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "Release names do not show " + mediafiles.LanguageName(unread) + " audio; inspected media decides at import"})
 		return v
-	case missing == original && len(p.Languages) == 0 && mediafiles.DubbedAway(p, original):
-		// A "Dubbed" name is not in the original language (#2843).
 	case (unclear || len(have) == 0) && strict && missing != original:
 		return refuseCopyChoice(v, "audio_language_unclear", "the name does not show "+mediafiles.LanguageName(missing)+" audio, and Search settings ask for names that show it")
 	case len(have) == 0:

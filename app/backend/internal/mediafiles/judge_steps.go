@@ -187,8 +187,9 @@ var langNames = map[string]string{"en": "English", "fr": "French", "de": "German
 
 func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRef) {
 	langs := p.Languages
-	if len(langs) == 0 && DubbedAway(p, t.OriginalLanguage) {
-		v.dubbed(rules.Language, t.OriginalLanguage)
+	// Only ever stricter than the reading below: a dub the rules may want is left to it.
+	if len(langs) == 0 && DubbedAway(p, t.OriginalLanguage) && onlyOriginalWanted(rules.Language, t.OriginalLanguage) {
+		v.add("hard", "language", "fail", "dubbed, with no language named, so not the original language, "+LanguageName(t.OriginalLanguage), 0)
 		return
 	}
 	if len(langs) == 0 && rules.Synced.OldApp() && t.OriginalLanguage != "" {
