@@ -36,7 +36,7 @@
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import { fitChips, arrowKeys } from './actions.ts';
-	import { devLink, devPicture, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, themeModes, type PluginsLook } from './view.ts';
+	import { devLink, devPicture, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, themeModes, theirContact, type PluginsLook } from './view.ts';
 	import type { Plugin } from './types.ts';
 	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, overrideFor, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
 
@@ -169,7 +169,15 @@
 	const maker = (name = '') => (name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').includes('holyarrs') ? '' : name);
 	// Our own themes' words in the picked language; English, and a copy someone made, keeps the theme file's own.
 	const ours = (it: Item) => (lang.value !== 'en' && ABOUT[it.id] && isOurs(it) ? t(ABOUT[it.id]) : '');
-	const contactOf = (it: Item) => it.file?.contact || (isOurs(it) ? 'support@holyarrs.com' : '');
+	// The maker's own links come from the theme's file: installed, or fetched for the preview. Somebody else's never lead to us.
+	const saysWho = (it: Item) => it.file ?? (it.kind === 'pack' && it.row?.source !== 'unsigned' ? peeks[it.id] : undefined);
+	const contactOf = (it: Item) => (isOurs(it) ? it.file?.contact || 'support@holyarrs.com' : theirContact(saysWho(it)?.contact));
+	/** The maker's GitHub profile, as on Plugins; '' when the file names none. */
+	function profileOf(it: Item): string {
+		if (isOurs(it)) return devLink('HolyArrs');
+		const f = saysWho(it);
+		return it.author && f?.author && f.github && maker(f.github) ? devLink(f.github) : '';
+	}
 
 	// A pack not installed yet: its signed file is fetched for a look (GET /theme-packs/{id}/preview), never installed or put in use.
 	let peeks = $state<Record<string, TF>>({});
@@ -261,7 +269,7 @@
 	let editBlurb = $state('');
 	let editFile = $state<TF | undefined>();
 	let editLive = $state(true), editKey = $state<string | undefined>(), editMine = $state<number | undefined>();
-	let editInfo = $state<{ name: string; author: string; avatar?: string; bare?: boolean; contact?: string; cats: string[]; builtin: boolean; customized: boolean; version: string; downloads?: number; owned: boolean; modes?: 'both' | 'dark' | 'light' } | undefined>();
+	let editInfo = $state<{ name: string; author: string; avatar?: string; bare?: boolean; contact?: string; link?: string; cats: string[]; builtin: boolean; customized: boolean; version: string; downloads?: number; owned: boolean; modes?: 'both' | 'dark' | 'light' } | undefined>();
 	function customize(it: Item) {
 		// Editing never switches the app's theme; the editor previews it on its own.
 		editLive = inUse(it);
@@ -271,7 +279,7 @@
 		editCopy = false;
 		editBlurb = about(it);
 		editFile = shownFile(it);
-		editInfo = { name: it.name, author: it.author, avatar: isOurs(it) ? devPicture('HolyArrs') : '', bare: isOurs(it), contact: contactOf(it), cats: catsOf(it).map((c) => catLabel(c)), builtin: it.kind === 'builtin', customized: customized(it), version: it.version, downloads: it.row?.downloads, owned: it.kind === 'mine', modes: modeOf(it) };
+		editInfo = { name: it.name, author: it.author, avatar: isOurs(it) ? devPicture('HolyArrs') : '', bare: isOurs(it), contact: contactOf(it), link: profileOf(it), cats: catsOf(it).map((c) => catLabel(c)), builtin: it.kind === 'builtin', customized: customized(it), version: it.version, downloads: it.row?.downloads, owned: it.kind === 'mine', modes: modeOf(it) };
 		editing = true;
 	}
 	// The person's changes to a theme (theme-overrides), and the file shown for it with them.
@@ -575,7 +583,7 @@
 				<div class="who">
 					<h2 class="tname" dir="auto">{sel.name}</h2>
 					<div class="tdevs small">
-						{#if isOurs(sel)}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else if sel.author}<span class="dev"><Avatar name={sel.author} size={20} /><span class="dn" dir="auto">{sel.author}</span></span>{/if}
+						{#if isOurs(sel)}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else if sel.author && profileOf(sel)}<a class="dev" href={profileOf(sel)} target="_blank" rel="noopener noreferrer" data-testid="theme-maker"><Avatar name={sel.author} size={20} /><span class="dn" dir="auto">{sel.author}</span></a>{:else if sel.author}<span class="dev"><Avatar name={sel.author} size={20} /><span class="dn" dir="auto">{sel.author}</span></span>{/if}
 						{#if contact}{#if contact.startsWith('https://')}<a class="ct" href={contact} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={14} />{t('accounts.theme.hub.contact')}</a>{:else}<button type="button" class="ct" title={contact} onclick={() => copyContact(contact)}><Icon name={copied ? 'check' : 'mail'} size={14} />{copied ? t('plugins.copied') : t('accounts.theme.hub.contact')}</button>{/if}{/if}
 					</div>
 					<div class="xs muted tmeta">{#if mainCat(sel)}<span class="cat">{mainCat(sel)}</span>{/if}{#if sel.kind === 'builtin'}<span class="bi">{t('accounts.theme.hub.builtIn')}</span>{:else if sel.kind === 'pack' && sel.row?.source !== 'unsigned'}<span class="bi" data-testid="theme-signed">{t('plugins.signed')}</span>{/if}{#if customized(sel)}<span class="bi cz">{t('accounts.theme.hub.customized')}</span>{/if}{@render modeTag(modeOf(sel))}<span class="mono">{t('accounts.theme.hub.version', { v: sel.version })}</span></div>
