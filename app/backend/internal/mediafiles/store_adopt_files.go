@@ -37,8 +37,9 @@ func AdoptedFileOwners(ctx context.Context, db database.Lister, libraryFolderID 
 // those of the extra folders a title was given. A rescan notes what lies inside
 // a Version's folder by itself, which may be another title's.
 func CopyFileOwners(ctx context.Context, db database.Lister, libraryFolderID int64, fold bool) (map[string]AdoptedFileOwner, error) {
-	return fileOwners(ctx, db, fold, adoptedOwnersQuery+` AND v.folder_name != ''
-		AND lower(substr(f.relative_path, 1, length(v.folder_name) + 1)) != lower(v.folder_name || '/')`, libraryFolderID)
+	return fileOwners(ctx, db, fold, adoptedOwnersQuery+` AND CASE v.folder_name
+		WHEN '' THEN json_array_length(f.slot_ids) = 0 AND instr(f.relative_path, '/') > 0
+		ELSE lower(substr(f.relative_path, 1, length(v.folder_name) + 1)) != lower(v.folder_name || '/') END`, libraryFolderID)
 }
 
 func fileOwners(ctx context.Context, db database.Lister, fold bool, query string, args ...any) (map[string]AdoptedFileOwner, error) {

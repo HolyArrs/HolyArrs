@@ -155,6 +155,11 @@ func matchDoubt(c *AdoptCandidate) string {
 	return ""
 }
 
+// Doubtful says no single match is sure, so what a person said before stands.
+func Doubtful(ms []AdoptMatch) bool {
+	return len(ms) == 0 || ms[0].Score < MatchSure || len(ms) > 1 && ms[1].Score >= ms[0].Score
+}
+
 // RecordedOwner is the title a folder's videos are on record for as extra
 // copies, 0 for none: it came in before, whatever title its name fits best.
 func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, videos []AdoptVideo) int64 {

@@ -242,8 +242,9 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			p.Counts[c.Status]++
 			continue
 		}
-		if id := library.RecordedOwner(copies, fold, vids); id != 0 && !reShowTag.MatchString(path.Base(name)) {
-			library.AnotherVersion(ctx, db, &c, lf, id, "show")
+		said := library.RecordedOwner(copies, fold, vids) // the show it came in as a copy of before
+		if said != 0 && !reShowTag.MatchString(path.Base(name)) {
+			library.AnotherVersion(ctx, db, &c, lf, said, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue
@@ -262,6 +263,12 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			if library.MetadataDown(err) {
 				c.Status, c.Why, p.Warning = library.NotLookedUp, library.MetadataNotAnswering, cmp.Or(p.Warning, library.MetadataNotAnsweringScan)
 			}
+			p.Folders = append(p.Folders, c)
+			p.Counts[c.Status]++
+			continue
+		}
+		if said != 0 && library.Doubtful(ms) {
+			library.AnotherVersion(ctx, db, &c, lf, said, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue

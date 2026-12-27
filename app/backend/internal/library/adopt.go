@@ -416,8 +416,12 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 			p.Counts[c.Status]++
 			continue
 		}
-		if id := RecordedOwner(copies, fold, c.Videos); id != 0 && !isLoose && !reTMDBTag.MatchString(path.Base(name)) && fileTag(name, c.Main) == nil {
-			AnotherVersion(ctx, db, &c, lf, id, "movie")
+		var said int64 // the title it came in as a copy of before
+		if !isLoose {
+			said = RecordedOwner(copies, fold, c.Videos)
+		}
+		if said != 0 && !reTMDBTag.MatchString(path.Base(name)) && fileTag(name, c.Main) == nil {
+			AnotherVersion(ctx, db, &c, lf, said, "movie")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue
@@ -456,6 +460,12 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 		}
 		c.ParsedName, c.ParsedYear = name, year
 		LibraryFirst(ms, func(m AdoptMatch) (int64, error) { return TitleByTMDB(ctx, db, m.TMDB) })
+		if said != 0 && Doubtful(ms) {
+			AnotherVersion(ctx, db, &c, lf, said, "movie")
+			p.Folders = append(p.Folders, c)
+			p.Counts[c.Status]++
+			continue
+		}
 		if len(ms) > 0 && ms[0].Score >= MatchUnsure {
 			c.Match = &ms[0]
 			c.Others = append(c.Others, ms[1:]...)

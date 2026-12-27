@@ -274,6 +274,41 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 	}
 }
 
+// What a person said also stands when an id leads nowhere or to a movie that
+// doesn't fit, and when the title is kept as a loose file.
+func TestChosenCopyOutlivesDoubt(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("949", "Heat", 1995, ""), tagMovie("348", "Alien", 1979, "")}}
+	folders := []string{"Heat (2025) {tmdb-99999999}", "Heat (1995)", "Heat"}
+	writeFile(t, filepath.Join(lf.Path, "Heat (1995).mkv"), "h")
+	writeFile(t, filepath.Join(lf.Path, folders[0], "x.mkv"), "a")
+	writeFile(t, filepath.Join(lf.Path, folders[1], "Alien (1979) {tmdb-348}.mkv"), "b")
+	writeFile(t, filepath.Join(lf.Path, folders[2], "y.mkv"), "c")
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995).mkv", TMDB: "949"}}, domain.System)
+	if res[0].Error != "" {
+		t.Fatal(res[0].Error)
+	}
+	for _, want := range []string{"unsure", "in_library"} {
+		p, err := PlanAdopt(ctx, s.Read(), md, lf.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, folder := range folders {
+			if c := byFolder(p)[folder]; c.Status != want || want == "in_library" && c.TitleID != res[0].TitleID {
+				t.Errorf("%s: %s, want %s", folder, c.Status, want)
+			}
+			if want == "unsure" {
+				if r, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: folder, TMDB: "949"}}, domain.System); !r[0].ExtraCopies {
+					t.Fatalf("%s: %+v", folder, r[0])
+				}
+			}
+		}
+	}
+}
+
 // Two movies of one name and year: the one in the Library comes first, and
 // a person still checks which one it is.
 func TestScanTieLibraryFirst(t *testing.T) {
