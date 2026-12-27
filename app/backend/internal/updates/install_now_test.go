@@ -357,27 +357,51 @@ func TestOldPagesReloadAfterTheRestart(t *testing.T) {
 }
 
 // With Install updates on Off, a version left ready by an update that stopped
-// is forgotten once a check names another one, or none: it may be withdrawn.
+// is forgotten at the next check, and the next press reads the signed list
+// again: the version may be withdrawn since.
 func TestStoppedUpdateIsNotKeptPastTheNextCheck(t *testing.T) {
-	for name, next := range map[string]struct{ version, extra string }{
-		"newer one out": {"v1.4.0", ""},
-		"withdrawn":     {"v1.3.0", `,"hold":true`},
-	} {
-		t.Run(name, func(t *testing.T) {
+	for _, own := range []bool{false, true} {
+		t.Run(fmt.Sprintf("own feed %v", own), func(t *testing.T) {
 			w := newNow(t, "")
 			ctx := context.Background()
+			if own {
+				f := newFeed(t)
+				f.body = "1.3.0\n"
+				w.ownFeed(t, f)
+			}
 			w.in.IdleWait, w.in.Busy = time.Millisecond, func() string { return "2 imports" }
 			w.press(t)
 			waitFor(t, "an end", func() bool { return !w.in.Installing() })
-			w.e.CheckUpdate(ctx)
-			if c, ok := w.in.Staged(); !ok || c.Version != "v1.3.0" {
-				t.Fatalf("still offered, but no longer ready: %+v %v", c, ok)
+			if _, ok := w.in.Staged(); !ok {
+				t.Fatalf("not got ready: %+v", w.in.Progress())
 			}
-			w.srv.set(w.k, 4, next.version, next.extra)
+			w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
 			w.e.CheckUpdate(ctx)
 			if c, ok := w.in.Staged(); ok {
 				t.Fatalf("still ready: %+v", c)
 			}
+			w.in.Busy = nil
+			w.press(t)
+			waitFor(t, "an end", func() bool { return !w.in.Installing() })
+			if w.restarts.Load() != 0 || !strings.Contains(w.in.Progress().Message, "from the app yet") {
+				t.Fatalf("restarts %d: %+v", w.restarts.Load(), w.in.Progress())
+			}
 		})
+	}
+}
+
+// Withdrawn while a press still downloads it: it is not installed.
+func TestWithdrawnDuringTheDownloadIsNotInstalled(t *testing.T) {
+	w := newNow(t, "")
+	began, goOn := make(chan struct{}, 8), make(chan struct{})
+	w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+	w.press(t)
+	<-began
+	w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
+	w.e.CheckUpdate(context.Background())
+	close(goOn)
+	waitFor(t, "an end", func() bool { return !w.in.Installing() })
+	if p := w.in.Progress(); w.restarts.Load() != 0 || p.Phase != updates.PhaseFailed || !strings.Contains(p.Message, "no longer offered") {
+		t.Fatalf("restarts %d: %+v", w.restarts.Load(), p)
 	}
 }

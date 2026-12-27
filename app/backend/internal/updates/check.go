@@ -251,10 +251,11 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 	default:
 		next.Latest, next.Link = latest, link
 	}
-	// A version got ready by an Update that stopped is not kept past the check
-	// that no longer names it: it may be withdrawn, or older than the newest.
-	if err == nil && e.Installer != nil && (none || !e.installsOn(ctx)) {
-		e.Installer.keepReady(latest)
+	// Nothing offered: what was got ready goes. On Off, a version left ready by
+	// an Update that stopped goes at any check: only the signed list says it was
+	// not withdrawn since, and the next press reads that again.
+	if in := e.Installer; in != nil && (err == nil && none || !e.installsOn(ctx) && !in.Installing()) {
+		in.keepReady("")
 	}
 	e.updMu.Lock()
 	defer e.updMu.Unlock()

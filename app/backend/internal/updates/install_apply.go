@@ -95,6 +95,9 @@ type Progress struct {
 // errNotFed says the person's own release feed names another version.
 var errNotFed = errors.New("your release feed names another version; try again later")
 
+// errGone says a check stopped naming the version while it was got ready.
+var errGone = errors.New("this version is no longer offered; check again")
+
 // ErrNotReady says there is no checked download to install.
 var ErrNotReady = errors.New("no update is downloaded and checked yet")
 
@@ -137,11 +140,11 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 		in.wanted = false
 		in.mu.Unlock()
 		if asked {
-			in.progress(PhaseFailed, c.Version, errNotFed.Error())
+			in.progress(PhaseFailed, c.Version, errGone.Error())
 		} else {
 			in.progress(PhaseIdle, "", "")
 		}
-		return errNotFed
+		return errGone
 	}
 	if err == nil {
 		in.staged, in.offer = &got, c
@@ -182,7 +185,7 @@ func (in *Installer) Staged() (Channel, bool) {
 func (in *Installer) keepReady(version string) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
-	in.unwanted = in.preparing != "" && !in.wanted && !sameVersion(in.preparing, version)
+	in.unwanted = in.preparing != "" && !sameVersion(in.preparing, version)
 	if in.staged != nil && !in.installing && !sameVersion(in.staged.Version, version) {
 		in.staged, in.offer, in.prog = nil, Channel{}, Progress{}
 	}
