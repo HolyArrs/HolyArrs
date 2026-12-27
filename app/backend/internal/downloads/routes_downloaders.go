@@ -61,7 +61,7 @@ type DownloaderView struct {
 	// says HOLYARRS_READONLY_DOWNLOADERS keeps it read only whatever the switch.
 	Writable       bool `json:"writable"`
 	WritableLocked bool `json:"writable_locked"`
-	// ClearFinished: a Usenet job and its files leave the client once imported.
+	// ClearFinished: a Usenet or plugin job and its files leave the client once imported.
 	ClearFinished bool `json:"clear_finished"`
 	// AfterSeeding: a torrent leaves the client once imported and seeded.
 	AfterSeeding SeedingChoice `json:"after_seeding"`

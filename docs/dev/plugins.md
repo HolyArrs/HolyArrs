@@ -375,6 +375,8 @@ A download's fields are written as `ID`, `Name`, `Category`, `SavePath`, `Conten
 
 If you can't remove something, such as the files, answer `remove` with an `error` containing `not supported` or `unsupported`.
 
+For kind `plugin`, HolyArrs calls `remove` with `delete_files` once a download is imported, while **Remove after import** is on. It first finds the download in `list` and reads its `ContentPath`. Without a path, or when the files are still needed, `delete_files` is `false`.
+
 ### Releases
 
 `sources.releases`, hook `releases`. The plugin is an Indexer with the address `plugin://<id>`, in Torznab or Newznab format. Op `"fetch"` hands you each request HolyArrs would send it:

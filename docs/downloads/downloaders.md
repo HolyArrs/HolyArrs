@@ -140,6 +140,14 @@ On by default, since Downloaders usually run at home. Turn it off for a Download
 
 Off means new downloads still go there, but HolyArrs never pauses, changes or removes anything already in it. Use it for a Downloader you share with other apps.
 
+### Remove after import
+
+For SABnzbd, NZBGet and plugins with their own download type, such as Soulseek, and on by default. Once a download HolyArrs sent is fully imported, HolyArrs removes the job and its files from the Downloader. Your Library copy stays.
+
+A plugin's files stay when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another download in the same plugin uses them. Nothing is removed while a path pair has **Place a link instead of copying** ticked. A plugin that cannot delete files keeps the job, and History shows its reason.
+
+This choice needs **HolyArrs can change this Downloader** on.
+
 ### Remove after seeding
 
 Torrent Downloaders only, and off by default. When it is on, HolyArrs removes a torrent it sent once the import is done and seeding is over. Seeding is over when the torrent app stops seeding it on its own. With qBittorrent and rTorrent you can also set a ratio goal or a seeding time goal; whichever comes first counts. An unknown ratio or seeding time never counts.

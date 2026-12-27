@@ -41,8 +41,12 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 	}
 	// A path pair that places links needs the downloaded files kept: the
 	// Library entries point at them.
-	if dr.Protocol != "usenet" || !dr.ClearFinished || readOnlyFor(dr) || dr.Removed || domain.HasLinkPair(dr.PathMap) {
+	if dr.Protocol != "usenet" && !ownType(dr) || !dr.ClearFinished || readOnlyFor(dr) || dr.Removed || domain.HasLinkPair(dr.PathMap) {
 		m.clearDone(ctx, downloadID)
+		return
+	}
+	if ownType(dr) {
+		m.clearOwnType(ctx, d, dr)
 		return
 	}
 	e, err := m.engine(ctx, dr)

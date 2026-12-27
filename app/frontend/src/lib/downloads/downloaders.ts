@@ -362,8 +362,8 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 			category_after_import_music: f.after_import_mode === 'off' ? '' : f.category_after_import_music.trim(),
 			category_after_replace: f.category_after_replace.trim()
 		} : {}),
-		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? { clear_finished: f.clear_finished } : { own_only: f.own_only }),
-		...(seedingFields(f.kind) === 'none' ? {} : { after_seeding: seedingBody(f) })
+		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? {} : { own_only: f.own_only }),
+		...(seedingFields(f.kind) === 'none' ? { clear_finished: f.clear_finished } : { after_seeding: seedingBody(f) })
 	};
 }
 
