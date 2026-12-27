@@ -679,6 +679,7 @@ func TestPickLimit_NeverHidesTheSlotsOwnDownload(t *testing.T) {
 		{mediafiles.SlotNeedsADecision, "finished", mediafiles.SlotNeedsADecision},
 		{mediafiles.SlotStalled, "stalled", mediafiles.SlotStalled},
 		{mediafiles.SlotFailed, "failed", mediafiles.SlotHeld},
+		{mediafiles.SlotFailed, "cleaned", mediafiles.SlotHeld}, // removed by a person, who asked to search again
 	} {
 		lf := &liveFeed{}
 		lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
@@ -689,7 +690,7 @@ func TestPickLimit_NeverHidesTheSlotsOwnDownload(t *testing.T) {
 		sr := &Searcher{Store: f.s, NoDownloadWaited: noDownloadWaited, DownloadLive: func(context.Context, int64) bool { return c.download == "stalled" }}
 		runKind(t, f, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, map[string]any{"by_hand": true})
 		sl := slotState(t, f)
-		if sl.State != c.want || sl.ActiveDownloadID == nil || sl.LastReason == nil || !strings.Contains(*sl.LastReason, mediafiles.LimitWords) {
+		if sl.State != c.want || (sl.ActiveDownloadID == nil) != (c.want == mediafiles.SlotHeld) || sl.LastReason == nil || !strings.Contains(*sl.LastReason, mediafiles.LimitWords) {
 			t.Errorf("from %s: now %s because %v, want %s and the limit named", c.from, sl.State, sl.LastReason, c.want)
 		}
 	}
@@ -720,5 +721,17 @@ func TestPickLimit_GroupWaitOutlastsSourcesOff(t *testing.T) {
 	_ = f.s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'send_group' AND state = 'queued'").Scan(&n)
 	if *sent != 0 || n != 1 {
 		t.Fatalf("sent %d, %d still waiting", *sent, n)
+	}
+}
+
+// The feed may hold a Slot again before the search it was let go for has run: that search asks the other indexers all the same.
+func TestPickLimit_QueuedSearchRunsThoughHeldAgain(t *testing.T) {
+	f := holdForLimitNow(t)
+	other := &liveFeed{}
+	other.set(feedOf(item(tv720, time.Now().Add(-time.Hour), 10, "")))
+	addSource(t, f.s, "Other", other.url(t), 30, "enabled")
+	runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, map[string]any{"bulk": true})
+	if got := relByName(t, f, tv720); got.State != "chosen" || slotState(t, f).State != mediafiles.SlotChosen {
+		t.Fatalf("slot %s, the other indexer's release %s", slotState(t, f).State, got.State)
 	}
 }

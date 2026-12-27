@@ -80,6 +80,7 @@
 			const a = await api.post<{ downloader: string }>(`/followed-groups/releases/${r.id}/download`, { force: confirm?.id === r.id });
 			confirm = null;
 			r.sent_at = new Date().toISOString();
+			r.waits_until = undefined;
 			toasts.push(t('sources.groups.sentTo', { name: a.downloader }), 'ok');
 		} catch (e) {
 			if (e instanceof ApiError && e.status === 409 && e.body.needs_force) confirm = { id: r.id, why: ((e.body.reasons as string[] | undefined) ?? []).map(serverWords).join('; ') };

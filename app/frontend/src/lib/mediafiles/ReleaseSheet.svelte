@@ -169,7 +169,7 @@
 				return;
 			}
 			// Send the Slot the sheet was opened for; with none, the server picks the Version whose rules the Release fits.
-			const body: Record<string, unknown> = { force: r.needs_force };
+			const body: Record<string, unknown> = { force: r.needs_force || confirmId === r.id }; // the list may have been read again since the question
 			if (typeof scope?.body.slot_id === 'number') body.slot_id = scope.body.slot_id;
 			const ch = await api.post<Choice>(`/releases/${r.id}/choose`, body);
 			chosenToast(ch);

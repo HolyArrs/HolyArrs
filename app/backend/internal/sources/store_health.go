@@ -34,6 +34,23 @@ func pickedSince(ctx context.Context, q database.Querier, releaseID int64, since
 	return yes, err
 }
 
+// overSQL is true for a Download that is over and has no files to come: it
+// failed, is gone from its Downloader, or was removed, by a person too.
+const overSQL = "d.state IN ('failed', 'vanished', 'cleaned')"
+
+// anySlotFollows reports whether one of the Slots points at a Download that is not over.
+func anySlotFollows(ctx context.Context, q database.Querier, slotIDs []int64) (yes bool, err error) {
+	err = q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s JOIN downloads d ON d.id = s.active_download_id
+		WHERE s.id IN (SELECT value FROM json_each(?)) AND NOT (`+overSQL+`))`, jsonText(slotIDs)).Scan(&yes)
+	return yes, err
+}
+
+// forgetEndedDownloadTx unties the Slot from a Download that is over.
+func forgetEndedDownloadTx(tx *sql.Tx, slotID int64) error {
+	_, err := tx.Exec(`UPDATE slots SET active_download_id = NULL WHERE id = ? AND active_download_id IN (SELECT d.id FROM downloads d WHERE `+overSQL+`)`, slotID)
+	return err
+}
+
 // picksSince counts a Source's picks after since.
 func picksSince(ctx context.Context, q database.Querier, sourceID int64, since string) (int, error) {
 	var n int

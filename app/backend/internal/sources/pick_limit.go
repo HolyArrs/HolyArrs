@@ -180,11 +180,7 @@ func (s *Searcher) unlessFollowed(ctx context.Context, slotID int64, vs []mediaf
 
 // followsDownload reports whether one of the Slots still waits on a Download of its own.
 func (s *Searcher) followsDownload(ctx context.Context, slotIDs []int64) bool {
-	ended := "s.active_download_id IS NULL"
-	if s.NoDownloadWaited != nil {
-		ended = s.NoDownloadWaited("s.active_download_id")
-	}
-	yes, err := anySlotFollows(ctx, s.Store.Read(), slotIDs, ended)
+	yes, err := anySlotFollows(ctx, s.Store.Read(), slotIDs)
 	return err != nil || yes // when in doubt the Download's files come first
 }
 
@@ -205,6 +201,10 @@ func (s *Searcher) sayLimit(ctx context.Context, slotIDs []int64, releaseID int6
 				continue // a person chose for it meanwhile
 			}
 			if err := mediafiles.SetSlotReasonTx(tx, id, why, by); err != nil {
+				return err
+			}
+			// Still tied to a Download that is over, the missing search would leave it out.
+			if err := forgetEndedDownloadTx(tx, id); err != nil {
 				return err
 			}
 		}

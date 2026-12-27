@@ -367,7 +367,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
-	case from == mediafiles.SlotSearching, from == mediafiles.SlotHeld && handSearch:
+	case from == mediafiles.SlotSearching, from == mediafiles.SlotHeld && (handSearch || mediafiles.WaitsForLimit(c.sl)):
 	default:
 		r.SetResult(map[string]any{"skipped": "slot is " + string(from)})
 		return nil
