@@ -1,0 +1,79 @@
+package arrapi
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+// A lookup by title answers each show with its TVDB id and seasons, in one
+// request per result, and the same search asks no details again (#3043).
+func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
+	var mu sync.Mutex
+	asked := map[string]int{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		asked[r.URL.Path]++
+		mu.Unlock()
+		switch r.URL.Path {
+		case "/3/search/tv":
+			_, _ = w.Write([]byte(`{"results":[{"id":1396,"name":"Breaking Bad","first_air_date":"2008-01-20"},
+				{"id":2,"name":"Broken Details"},{"id":3,"name":"No TVDB"}]}`))
+		case "/3/tv/1396":
+			_, _ = w.Write([]byte(`{"id":1396,"name":"Breaking Bad","status":"Ended","external_ids":{"tvdb_id":81189,"imdb_id":"tt0903747"},
+				"seasons":[{"season_number":0},{"season_number":1},{"season_number":2}]}`))
+		case "/3/tv/3":
+			_, _ = w.Write([]byte(`{"id":3,"name":"No TVDB","seasons":[{"season_number":1}]}`))
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+	rig := newHookRig(t)
+	tmdb := &metadata.TMDB{BaseURL: srv.URL + "/3", Access: func(context.Context) (string, error) { return "k", nil }, Gap: time.Millisecond}
+	app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tmdb": tmdb}}})
+	type answer struct {
+		Title   string `json:"title"`
+		TvdbID  int64  `json:"tvdbId"`
+		Ended   bool   `json:"ended"`
+		Seasons []struct {
+			SeasonNumber int  `json:"seasonNumber"`
+			Monitored    bool `json:"monitored"`
+		} `json:"seasons"`
+	}
+	for pass := 1; pass <= 2; pass++ {
+		rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=Breaking%20Bad")
+		var got []answer
+		if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil || len(got) != 3 {
+			t.Fatalf("pass %d: %d %v %s", pass, rec.Code, err, rec.Body)
+		}
+		bb := got[0]
+		if bb.Title != "Breaking Bad" || bb.TvdbID != 81189 || !bb.Ended || len(bb.Seasons) != 3 || bb.Seasons[0].Monitored || !bb.Seasons[1].Monitored {
+			t.Fatalf("pass %d: %s", pass, rec.Body)
+		}
+		if got[1].Title != "Broken Details" || got[1].TvdbID != 0 || len(got[1].Seasons) != 0 {
+			t.Fatalf("pass %d: a result without details must stay: %s", pass, rec.Body)
+		}
+		if got[2].TvdbID != 0 || len(got[2].Seasons) != 1 {
+			t.Fatalf("pass %d: %s", pass, rec.Body)
+		}
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if asked["/3/tv/1396"] != 1 || asked["/3/tv/3"] != 1 {
+		t.Fatalf("details must be asked once: %v", asked)
+	}
+	for p := range asked {
+		if strings.Contains(p, "/season/") {
+			t.Fatalf("a lookup must not read episodes: %v", asked)
+		}
+	}
+}
