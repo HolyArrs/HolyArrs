@@ -284,6 +284,7 @@ HolyArrs treats these like **Mark failed**:
 - The files do not match the Release name. The import is refused and the download removed: a Usenet job at once, a torrent under **Remove after seeding** once seeding is over. A download that already placed files in your Library stays.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
 - The download was removed outside HolyArrs. It is replaced with the next Release. A torrent the Downloader removed the moment it finished, for example at a seed ratio it already met, is imported instead when its files are complete in its save folder.
+- qBittorrent answered yes to the send but HolyArrs never saw the torrent there, for example because qBittorrent could not fetch the link. History says so, and qBittorrent's own log may say why. It is replaced under the same setting as a download removed outside HolyArrs.
 
 These settings sit under **When downloads go wrong** on **Settings > Download Handling**. Press **Save** in the bar that appears after a change.
 

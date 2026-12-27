@@ -394,11 +394,11 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		next.CleanedAt = &now
 	case !found:
 		m.seen(d.ID)
-		// Removed in the Downloader itself: the row leaves the Downloads list
+		// Removed in the Downloader itself, or never there: the row leaves the Downloads list
 		// (only History keeps it), and cleaned_at starts the same short wait as a
 		// removal in HolyArrs before a job re-added by hand shows as an outside row.
 		next.State = "vanished"
-		next.StateReason = strPtr(VanishedReason(dr.Name))
+		next.StateReason = strPtr(m.goneReason(ctx, dr, d))
 		next.CleanedAt = &now
 	case st.failDangerous && j.State != StateFailed && len(fakeFiles(j.Files, dr.Protocol)) > 0:
 		// Known as soon as the Downloader lists the files, so a fake is not downloaded
