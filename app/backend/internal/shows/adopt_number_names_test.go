@@ -1,0 +1,78 @@
+package shows
+
+import (
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+// numberNamed is a TMDB show whose season holds the given episode names,
+// keyed by episode number.
+func numberNamed(season int, names map[int]string) metadata.Show {
+	sh := metadata.Show{Source: "tmdb", Name: "Lab Show", Year: 2025}
+	for n := 1; n <= 30; n++ {
+		if name, ok := names[n]; ok {
+			sh.Episodes = append(sh.Episodes, metadata.Episode{Season: season, Number: n, Name: name})
+		}
+	}
+	return sh
+}
+
+// Episode names that are a number, "Episode N", or a part number written
+// another way (#2967): the numbers match and so do the names.
+func TestMapEpisodeFilesNumberNames(t *testing.T) {
+	one := func(season, n int, name, file string) (metadata.Show, map[string]fileWant, string) {
+		code := "S0" + string(rune('0'+season%10))
+		if season > 9 {
+			code = "S" + string(rune('0'+season/10)) + string(rune('0'+season%10))
+		}
+		code += "E" + string(rune('0'+n/10)) + string(rune('0'+n%10))
+		return numberNamed(season, map[int]string{n: name}),
+			map[string]fileWant{"Lab Show - " + code + " - " + file + " WEBDL-1080p.mkv": {eps: []string{code}}}, code
+	}
+	for _, c := range []struct {
+		s, n         int
+		source, file string
+	}{
+		{1, 1, "Episode 1", "Episode 1"}, // Fleabag
+		{1, 14, "Episode 14", "Episode 14"}, // Blossoms Shanghai
+		{7, 8, "100", "100"},                // Suits
+		{1, 10, "1984", "1984"},             // Halt and Catch Fire
+		{4, 8, "48:1", "48-1"},              // The Crown
+		{2, 3, "TBA", "TBA"},
+	} {
+		sh, want, code := one(c.s, c.n, c.source, c.file)
+		for k, w := range want {
+			w.check = checkNumber
+			want[k] = w
+		}
+		t.Run(code+" "+c.file, func(t *testing.T) { checkMapped(t, sh, "aired", want) })
+	}
+	t.Run("two stand-ins in one file", func(t *testing.T) {
+		checkMapped(t, numberNamed(1, map[int]string{1: "Episode 1", 2: "Episode 2"}), "aired", map[string]fileWant{
+			"Lab Show - S01E01-E02 - Episode 1 + Episode 2 WEBDL-1080p.mkv": {eps: []string{"S01E01", "S01E02"}, check: checkNumber}})
+	})
+	t.Run("a stand-in that is not the file's name places nothing", func(t *testing.T) {
+		checkMapped(t, numberNamed(1, map[int]string{2: "Episode 2", 3: "Episode 3"}), "aired", map[string]fileWant{
+			"Lab Show - S01E03 - Episode 2 WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}})
+	})
+	t.Run("a special is still not placed by its numbers", func(t *testing.T) {
+		checkMapped(t, numberNamed(0, map[int]string{3: "Episode 3"}), "aired", map[string]fileWant{
+			"Lab Show - S00E03 - Episode 3 WEBDL-1080p.mkv": {why: "S00E03 is a special"}})
+	})
+	for _, c := range []struct {
+		name string
+		s, n int
+		eps  map[int]string
+		file string
+	}{
+		{"part written in words and Roman numerals", 11, 11, map[int]string{10: "Imaginationland", 11: "Imaginationland, Episode II", 12: "Imaginationland, Episode III"}, "Imaginationland (2)"},
+		{"Roman numeral before the part number", 6, 5, map[int]string{4: "Dreamland (1)", 5: "Dreamland II (2)"}, "Dreamland (2)"},
+		{"a name that ends in dots", 6, 11, map[int]string{11: "If...", 12: "If There's Anything I Can't Stand"}, "If…"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			_, want, _ := one(c.s, c.n, "", c.file)
+			checkMapped(t, numberNamed(c.s, c.eps), "aired", want)
+		})
+	}
+}
