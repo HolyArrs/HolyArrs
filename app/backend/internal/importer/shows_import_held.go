@@ -125,7 +125,11 @@ func (im *Importer) writeWithStuck(ctx context.Context, libPath string, titleID,
 		return err
 	}
 	for i, h := range stuck {
-		im.stuckHoldEvents(ctx, titleID, slotID, h.fileID, h.from, rels[i], h.why, by)
+		own, f := slotID, mediafiles.File{} // its own episode or track, not the download's first
+		if database.Get(ctx, im.Store.Read(), "files", h.fileID, &f) == nil && len(f.SlotIDs) > 0 {
+			own = f.SlotIDs[0]
+		}
+		im.stuckHoldEvents(ctx, titleID, own, h.fileID, h.from, rels[i], h.why, by)
 	}
 	return nil
 }
