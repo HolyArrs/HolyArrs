@@ -34,9 +34,6 @@
 	.hpk:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.dline { display: grid; grid-template-columns: var(--tpl); align-items: center; column-gap: var(--gap); height: max(54px, calc(var(--pi, 26px) * 1.5 + 6px)); }
 	@media (min-width: 641px) { .dline { box-sizing: border-box; padding-inline: 10px; } }
-	@media (min-width: 641px) {
-		.dline:not(.chead) > [data-col] { min-width: 0; overflow: hidden; }
-	}
 	:global(html.col-resizing), :global(html.col-resizing *) { cursor: col-resize !important; user-select: none !important; }
 	/* The header row has a fixed height so every divider stays inside it. */
 	.chead { grid-template-rows: minmax(0, 1fr); position: relative; height: 40px; border-bottom: 1px solid var(--line); color: color-mix(in srgb, var(--text) 78%, transparent); font: var(--t-caption); font-size: 12px; font-weight: 600; }
@@ -56,7 +53,6 @@
 	.grip:hover::after, .grip:focus-visible::after, .grip:global(.drag)::after { background: var(--accent); width: 2px; }
 	.grip:focus-visible { outline: none; }
 	.cm { display: flex; justify-content: flex-end; }
-	.dline :global(.num) { text-align: start; font-variant-numeric: tabular-nums; }
 	.grip:active::after { background: var(--accent); width: 2px; }
 	/* A phone shows the rows as cards, with no header row. */
 	@media (max-width: 640px) { .chead { display: none; } }

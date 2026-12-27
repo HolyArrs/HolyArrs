@@ -58,7 +58,8 @@ test('the column headers show over their columns and sort on a wide screen, and 
 	await page.route('**/api/v1/downloads/view**', async (route) => {
 		const res = await route.fetch();
 		const big = { ...row, id: 990102, name: 'Amber.Fathom.2023.1080p.WEB-DL.x264-GROUP', title: 'Amber Fathom', year: 2023, size: 9_000_000_000, import_folder: '/downloads/complete/Amber.Fathom.2023' };
-		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row, big] } });
+		const mid = { ...row, id: 990103, name: 'Cobalt.Harbor.2022.1080p.WEB-DL.x264-GROUP', title: 'Cobalt Harbor', year: 2022, size: 2_000_000_000, import_folder: '/downloads/complete/Cobalt.Harbor.2022' };
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row, big, mid] } });
 	});
 	await page.goto('/downloads');
 	const r = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Quiet Meridian' });
@@ -72,17 +73,21 @@ test('the column headers show over their columns and sort on a wide screen, and 
 		await expect.poll(async () => Math.abs((await x(h)) - (await x(col(r, id)))), { message: id }).toBeLessThanOrEqual(2);
 	}
 	await page.screenshot({ path: test.info().outputPath('column-headers-desktop.png') });
-	// A click on Size sorts by it: high to low first, then low to high, then back to no sort.
-	const order = async () => (await page.getByTestId('dl-table-row').allInnerTexts()).map((s) => (s.includes('Amber Fathom') ? 'Amber Fathom' : s.includes('Quiet Meridian') ? 'Quiet Meridian' : '')).filter(Boolean);
+	// A click on Size sorts by it: high to low first, then low to high, then back to the list's own order.
+	const names = ['Quiet Meridian', 'Amber Fathom', 'Cobalt Harbor'];
+	const order = async () => (await page.getByTestId('dl-table-row').allInnerTexts()).map((s) => names.find((n) => s.includes(n))).filter(Boolean);
+	await expect.poll(async () => (await order()).length).toBe(3);
+	const own = await order();
 	const sizeHead = head.locator('[data-col="size"]');
 	await sizeHead.click();
 	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted high to low');
-	await expect.poll(order).toEqual(['Amber Fathom', 'Quiet Meridian']);
+	await expect.poll(order).toEqual(['Amber Fathom', 'Cobalt Harbor', 'Quiet Meridian']);
 	await sizeHead.click();
 	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted low to high');
-	await expect.poll(order).toEqual(['Quiet Meridian', 'Amber Fathom']);
+	await expect.poll(order).toEqual(['Quiet Meridian', 'Cobalt Harbor', 'Amber Fathom']);
 	await sizeHead.click();
 	await expect(sizeHead).toHaveAttribute('aria-label', 'Size');
+	await expect.poll(order).toEqual(own);
 	const size = page.viewportSize()!;
 	for (const [width, shown] of [[641, true], [640, false], [390, false]] as const) {
 		await page.setViewportSize({ width, height: 844 });
