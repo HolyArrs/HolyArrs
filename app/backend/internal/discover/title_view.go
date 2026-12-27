@@ -271,6 +271,9 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 			if err = shows.AddVersionCounts(ctx, h.Store.Read(), t, v.Show.Seasons, now); err != nil {
 				return v, err
 			}
+			if err = markVersionFiles(ctx, db, v.Versions); err != nil {
+				return v, err
+			}
 		}
 		shows.NameEpisodeGroup(ctx, h.Groups, t, v.Show)
 		// One title's page only; lists don't show quality badges.

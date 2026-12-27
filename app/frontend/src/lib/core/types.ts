@@ -244,6 +244,9 @@ export interface VersionView {
 	new_episodes: 'follow' | 'want' | 'skip';
 	/** The Version's Library folder is look-only: HolyArrs never changes or deletes its files. */
 	look_only?: boolean;
+	/** Holds a file that is present, or one that is missing. Set only on one show's own page. */
+	has_files?: boolean;
+	missing_files?: boolean;
 }
 
 export interface Movie {

@@ -537,7 +537,8 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 // are really gone from a readable Library folder no longer hold the Version.
 // A main Version with such a file may go when the title has another; the
 // oldest one holding a file, else the oldest, becomes main. A main Version
-// that never held a file may go when another one holds a file present.
+// with no file left (none ever, or HolyArrs deleted them) may go when
+// another one holds a file present.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)
 }
@@ -581,10 +582,11 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				FROM versions v WHERE v.title_id = ? AND v.id != ?`, titleID, v.ID).Scan(&others, &filled); err != nil {
 				return err
 			}
-			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ?", v.ID).Scan(&own); err != nil {
+			// Records of deleted files (gone, replaced) are no file.
+			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('present', 'missing')", v.ID).Scan(&own); err != nil {
 				return err
 			}
-			// A main that never held a file gives way to one that holds a file.
+			// A main with no file left gives way to one that holds a file.
 			empty := byHand && own == 0 && filled > 0
 			if !empty && (len(gone) == 0 || others == 0) {
 				return ErrMainVersion

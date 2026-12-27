@@ -293,6 +293,7 @@ export type { BulkRemove, RelinkCopy, RelinkResult } from './bulk.ts';
 export { eachTitle, bulkReport, refreshTitle, relinkReport } from './library-actions.ts';
 export { default as LibraryCards } from './LibraryCards.svelte';
 export { removeCopy, stopItems } from './version-stop.ts';
+export { canRemoveCopy, nextMain } from './version-remove.ts';
 export { createLibraryMarks, rememberMine, remembersMine } from './my-stuff.svelte.ts';
 export { MoviePages, movieGridQuery, type MovieSelection } from './movie-pages.svelte.ts';
 export { LibrarySelection } from './library-selection.svelte.ts';

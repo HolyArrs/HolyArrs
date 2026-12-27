@@ -8,7 +8,7 @@
 	import VersionRows, { type VersionRow } from '#lib/ui/VersionRows.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import { api, ApiError, message } from '../core/api.ts';
-	import { RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
+	import { nextMain, RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { copyActions, editionDevice, editionProblem, editionRefused, saveThenReload, showSaved } from './copy-menu.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -149,9 +149,7 @@
 	}
 
 	export async function remove(v: VersionView) {
-		// The server hands Main to the oldest Version holding a file, else the oldest.
-		const rest = title.versions.filter((o) => o.id !== v.id).sort((a, b) => a.id - b.id);
-		const next = v.main ? (rest.find((o) => { const f = slotOf(o)?.file; return f && f.State !== 'missing'; }) ?? rest[0]) : undefined;
+		const next = v.main ? nextMain(title.versions, v.id, (o) => { const f = slotOf(o)?.file; return !!f && f.State !== 'missing'; }) : undefined;
 		const question = t('movies.versions.stopConfirm', { label: v.label }) + (next ? ` ${t('movies.versions.becomesMain', { next: next.label })}` : '');
 		if (!(await ask(question, { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {

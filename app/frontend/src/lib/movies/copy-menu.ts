@@ -1,4 +1,5 @@
 // Which actions a movie copy's menu offers.
+import { canRemoveCopy } from '../mediafiles/index.ts';
 
 export type CopyAction = 'edition' | 'protect' | 'unprotect' | 'keepAdd' | 'deleteFile' | 'relink' | 'remove';
 
@@ -7,9 +8,7 @@ export function copyActions(version: { main: boolean; look_only?: boolean }, fil
 	if (file && canDeleteFile(version, file)) out.push('deleteFile');
 	// A copy whose file is gone, or that has none, may have a folder that was renamed on disk.
 	if (!file || file.State === 'missing') out.push('relink');
-	// Main can go when its file is gone and another Version can take its place,
-	// or when it has no file and another Version holds one.
-	if (!version.main || (others && file?.State === 'missing') || (!file && filledElsewhere)) out.push('remove');
+	if (canRemoveCopy(version.main, file?.State === 'missing', !!file && file.State !== 'missing', others, filledElsewhere)) out.push('remove');
 	return out;
 }
 
