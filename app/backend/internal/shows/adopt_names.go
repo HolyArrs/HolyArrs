@@ -75,7 +75,10 @@ func (x *episodeIndex) startsAnother(f nameForm, i int) bool {
 
 // cutFromOther says the name f was cut short and may be another episode's
 // than i's.
-func (x *episodeIndex) cutFromOther(f nameForm, i int) bool { return f.Cut && x.startsAnother(f, i) }
+// A name the source itself ends in "..." ("If...") is whole, not cut.
+func (x *episodeIndex) cutFromOther(f nameForm, i int) bool {
+	return f.Cut && !(x.names[i].Cut && x.names[i].Plain == f.Plain) && x.startsAnother(f, i)
+}
 
 // close says a name read from a file is close to episode i's name, though
 // not the same: two sources may spell one name a little apart ("The

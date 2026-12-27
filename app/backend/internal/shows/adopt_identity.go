@@ -471,6 +471,9 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		if byName, _ := x.byTitle(names, k); byName != nil {
 			return fileMatch{idx: byName, check: checkByName}
 		}
+		if i := slices.IndexFunc(sets, func(s []int) bool { return trusted && x.sameStandIn(s, names) }); i >= 0 {
+			return fileMatch{idx: sets[i], check: checkNumber}
+		}
 		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
 	}
 	if names.any() && !slices.Contains(vs, unchecked) {
@@ -480,6 +483,9 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 			return fileMatch{idx: byName, check: checkAgree}
 		case byName != nil:
 			return fileMatch{idx: byName, check: checkByName}
+		case slices.ContainsFunc(sets, func(s []int) bool { return x.samePart(s, names) }):
+			i := slices.IndexFunc(sets, func(s []int) bool { return x.samePart(s, names) })
+			return fileMatch{idx: sets[i], check: checkAgree}
 		case many:
 			return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, and more than one episode has that name; place it by hand", says, names.text)}
 		case len(sets) > 0 && trusted && !x.near(names, slices.Concat(sets...)):

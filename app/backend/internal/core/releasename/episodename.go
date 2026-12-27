@@ -112,6 +112,8 @@ func (f NameForm) Agrees(e NameForm) bool {
 		return false
 	case f.Part > 0 && e.Part > 0 && f.Part != e.Part:
 		return false
+	case f.Cut && e.Cut && f.Plain == e.Plain: // "If..." is that episode's name
+		return true
 	case f.Cut:
 		return len(f.Plain) >= minCut && strings.HasPrefix(e.Plain, f.Plain)
 	case f.Plain == e.Plain:

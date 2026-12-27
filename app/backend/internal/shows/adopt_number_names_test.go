@@ -34,7 +34,7 @@ func TestMapEpisodeFilesNumberNames(t *testing.T) {
 		s, n         int
 		source, file string
 	}{
-		{1, 1, "Episode 1", "Episode 1"}, // Fleabag
+		{1, 1, "Episode 1", "Episode 1"},    // Fleabag
 		{1, 14, "Episode 14", "Episode 14"}, // Blossoms Shanghai
 		{7, 8, "100", "100"},                // Suits
 		{1, 10, "1984", "1984"},             // Halt and Catch Fire
