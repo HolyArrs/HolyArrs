@@ -38,7 +38,8 @@ func TestMarkVersionFiles(t *testing.T) {
 		version int
 		state   string
 	}{{1, "gone"}, {1, "replaced"}, {2, "present"}, {3, "missing"}} {
-		ex("INSERT INTO files (created_at, created_by, updated_at, updated_by, version_id, relative_path, added_at, origin, placed_by, state) VALUES ("+at+", ?, ?, '2026-01-01T00:00:00Z', 'imported', 'move', ?)", f.version, f.state, f.state)
+		ex(`INSERT INTO files (created_at, created_by, updated_at, updated_by, version_id, relative_path, added_at, origin, placed_by, state)
+			VALUES ('2026-01-01T00:00:00Z', '{"kind":"system"}', '2026-01-01T00:00:00Z', '{"kind":"system"}', ?, ?, '2026-01-01T00:00:00Z', 'imported', 'move', ?)`, f.version, f.state, f.state)
 	}
 	vs := []VersionView{{ID: 1}, {ID: 2}, {ID: 3}}
 	if err := markVersionFiles(ctx, s.Read(), vs); err != nil {
