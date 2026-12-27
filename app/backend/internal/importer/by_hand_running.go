@@ -5,6 +5,9 @@ import (
 	"sync/atomic"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 var byHand atomic.Int32
@@ -23,10 +26,16 @@ func byHandStarts() func() {
 // RunningTitle names the title of the import that runs right now, or "" when
 // it can't be told.
 func RunningTitle(ctx context.Context, q database.Querier) string {
-	var name string
-	if err := q.QueryRowContext(ctx, `SELECT t.name FROM jobs q JOIN downloads d ON d.id = json_extract(q.subject, '$.id')
-		JOIN json_each(d.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-		WHERE q.kind = ? AND q.state = 'running' AND json_extract(q.subject, '$.type') = 'download' ORDER BY q.id LIMIT 1`, KindImport).Scan(&name); err != nil {
+	id, err := jobs.RunningSubject(ctx, q, KindImport)
+	if err != nil || id == 0 {
+		return ""
+	}
+	var d domain.Download
+	if database.Get(ctx, q, "downloads", id, &d) != nil || len(d.SlotIDs) == 0 {
+		return ""
+	}
+	_, name, _, err := mediafiles.SlotNames(ctx, q, d.SlotIDs[0])
+	if err != nil {
 		return ""
 	}
 	return name

@@ -251,6 +251,11 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 	default:
 		next.Latest, next.Link = latest, link
 	}
+	// A version got ready by an Update that stopped is not kept past the check
+	// that no longer names it: it may be withdrawn, or older than the newest.
+	if err == nil && e.Installer != nil && (none || !e.installsOn(ctx)) {
+		e.Installer.keepReady(latest)
+	}
 	e.updMu.Lock()
 	defer e.updMu.Unlock()
 	e.upd = &next

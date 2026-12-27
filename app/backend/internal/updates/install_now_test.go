@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/updates/signtest"
 )
 
 // nowWorld is an install whose signed list offers 1.3.0, with the extra fields
@@ -23,6 +24,8 @@ type nowWorld struct {
 	in       *updates.Installer
 	rel      *release
 	v        *volume
+	k        signtest.Key
+	srv      *listServer
 	restarts *atomic.Int32
 	told     chan updates.Progress
 }
@@ -48,7 +51,7 @@ func newNow(t *testing.T, extra string) nowWorld {
 	}
 	file := rel.channel("").Files[updates.Platform()]
 	srv.set(k, 3, "v1.3.0", extra+fmt.Sprintf(`,"files":{%q:{"url":"https://github.com/HolyArrs/HolyArrs/releases/download/1.3.0/holyarrs","size":%d,"sha256":%q}}`, updates.Platform(), file.Size, file.SHA256))
-	return nowWorld{w, in, rel, v, n, told}
+	return nowWorld{w, in, rel, v, k, srv, n, told}
 }
 
 func (w nowWorld) press(t *testing.T) (int, updates.InstallView) {
@@ -350,5 +353,31 @@ func TestOldPagesReloadAfterTheRestart(t *testing.T) {
 	}
 	if v := read(m, "?page=1"); v.Running != "v1.1.0" || v.Progress.Phase != updates.PhaseIdle {
 		t.Fatalf("new page: %+v", v)
+	}
+}
+
+// With Install updates on Off, a version left ready by an update that stopped
+// is forgotten once a check names another one, or none: it may be withdrawn.
+func TestStoppedUpdateIsNotKeptPastTheNextCheck(t *testing.T) {
+	for name, next := range map[string]struct{ version, extra string }{
+		"newer one out": {"v1.4.0", ""},
+		"withdrawn":     {"v1.3.0", `,"hold":true`},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := newNow(t, "")
+			ctx := context.Background()
+			w.in.IdleWait, w.in.Busy = time.Millisecond, func() string { return "2 imports" }
+			w.press(t)
+			waitFor(t, "an end", func() bool { return !w.in.Installing() })
+			w.e.CheckUpdate(ctx)
+			if c, ok := w.in.Staged(); !ok || c.Version != "v1.3.0" {
+				t.Fatalf("still offered, but no longer ready: %+v %v", c, ok)
+			}
+			w.srv.set(w.k, 4, next.version, next.extra)
+			w.e.CheckUpdate(ctx)
+			if c, ok := w.in.Staged(); ok {
+				t.Fatalf("still ready: %+v", c)
+			}
+		})
 	}
 }

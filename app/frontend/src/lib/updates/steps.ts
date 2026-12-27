@@ -23,6 +23,9 @@ export type InstallView = {
 	running: string;
 };
 
+/** What the Update row shows: its button (can), and the line under the version. */
+export type Ready = { can: boolean; down: boolean; busy: boolean; says: string; install: () => void };
+
 export const same = (a: string | undefined, b: string | undefined) => !!a && !!b && plainVersion(a) === plainVersion(b);
 
 /** Whether Update can install here: not in a build without the updater, and not with HOLYARRS_UPDATES=off. */
@@ -30,13 +33,19 @@ export function canInstall(v: InstallView): boolean {
 	return v.available && v.check_on && !(v.mode_locked && v.mode === 'off');
 }
 
+// Phases only a running switch has.
+const MOVING = ['starting', 'waiting', 'copying', 'restarting'];
+
+/** A proxy may answer with a page of its own, also with status 200. */
+export const isView = (v: unknown): v is InstallView => !!v && typeof (v as InstallView).running === 'string' && !!(v as InstallView).progress && !!(v as InstallView).launch;
+
 export type Verdict = { is: 'on' | 'done' | 'one-way' | 'cut' } | { is: 'failed'; why: string } | { is: 'rolled-back'; why: string };
 
 /** What an answer means for an update the page follows. `note` is when the last going back was as it began: only a newer one is about this update. */
 export function verdict(run: { from: string; to: string; note?: string }, v: InstallView): Verdict {
 	if (!same(v.running, run.from)) return { is: 'done' };
 	if (v.progress.phase === 'failed') return { is: 'failed', why: v.progress.message ?? '' };
-	if (v.installing) return { is: 'on' };
+	if (v.installing || MOVING.includes(v.progress.phase)) return { is: 'on' };
 	if (v.launch.rollback && v.launch.rollback_at !== run.note && same(v.launch.left, run.to)) return { is: 'rolled-back', why: v.launch.rollback };
 	if (v.ready && v.one_way) return { is: 'one-way' };
 	return { is: 'cut' };

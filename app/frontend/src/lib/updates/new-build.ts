@@ -45,24 +45,26 @@ export function reloadWhenFree(skip: () => boolean): () => void {
 }
 
 export type Told = { version: string; back: boolean };
+// A page from before 1.4.16 doesn't read the note, so an old one may still lie there.
+const NOTE_MS = 2 * 60_000;
 
 /** Leaves word for the page after the reload. */
-export function leaveWord(t: Told): void {
+export function leaveWord(t: Told, now = Date.now()): void {
 	try {
-		store()?.setItem(TOLD, JSON.stringify(t));
+		store()?.setItem(TOLD, JSON.stringify({ ...t, at: now }));
 	} catch {
 		// Full or blocked: the new page opens without the note.
 	}
 }
 
-export function takeWord(): Told | null {
+export function takeWord(now = Date.now()): Told | null {
 	const s = store();
 	const raw = s?.getItem(TOLD);
 	if (!raw) return null;
 	s?.removeItem(TOLD);
 	try {
-		const t = JSON.parse(raw) as Told;
-		return typeof t.version === 'string' && t.version ? { version: t.version, back: !!t.back } : null;
+		const t = JSON.parse(raw) as Told & { at?: number };
+		return typeof t.version === 'string' && t.version && now - (t.at ?? 0) < NOTE_MS ? { version: t.version, back: !!t.back } : null;
 	} catch {
 		return null;
 	}

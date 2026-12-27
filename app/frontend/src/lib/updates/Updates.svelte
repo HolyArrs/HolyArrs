@@ -4,6 +4,7 @@
 	import Releases from './Releases.svelte';
 	import GoBack from './GoBack.svelte';
 	import InApp from './InApp.svelte';
+	import type { Ready } from './steps.ts';
 	import { RELEASE_PAGES, plainVersion, releaseLink } from './update-notice.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { page } from '$app/state';
@@ -39,7 +40,7 @@
 			: real
 	);
 	let busy = $state(false);
-	let ready = $state<{ down: boolean; busy: boolean; says: string; install: () => void } | null>(null);
+	let ready = $state<Ready | null>(null);
 	async function check() {
 		busy = true;
 		try {
@@ -98,7 +99,7 @@
 				{#if link}<a class="sx-b q" href={link} target="_blank" rel="noopener noreferrer">{standing === 'behind' ? t('updates.releases.title') : t('updates.band.whatChanged')}</a>{/if}
 				{#if canAct && upd?.offline}<button type="button" class="sx-b q" disabled title={t('updates.offline')} data-testid="update-check-offline">{t('updates.band.checkNow')}</button>{/if}
 				{#if canAct && upd?.on}<button type="button" class="sx-b q" aria-busy={busy} disabled={busy} onclick={check}>{upd.checked_at ? t('updates.band.checkAgain') : t('updates.band.checkNow')}</button>{/if}
-				{#if canAct && standing === 'behind' && ready}<button type="button" class="sx-b p" aria-busy={ready.busy} onclick={ready.install} data-testid="in-app-update-now">{t('health.sx.update')}</button>{/if}
+				{#if canAct && standing === 'behind' && ready?.can}<button type="button" class="sx-b p" aria-busy={ready.busy} onclick={ready.install} data-testid="in-app-update-now">{t('health.sx.update')}</button>{/if}
 			</div>
 		</div>
 	</div>

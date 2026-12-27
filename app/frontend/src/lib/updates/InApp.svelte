@@ -12,11 +12,11 @@
 	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { flow, follow, INSTALL, startUpdate } from './flow.svelte.ts';
-	import { canInstall, same, type InstallView as View, type Mode } from './steps.ts';
+	import { canInstall, same, type Ready, type InstallView as View, type Mode } from './steps.ts';
 	import { plainVersion } from './update-notice.ts';
 
 
-	let { canAct, latest, onchecked, onready }: { canAct: boolean; /** The newer version the Update row above names. */ latest?: string; /** Called after the check is turned on or off, and when the server turns out to be newer than this page. */ onchecked?: () => void; /** Tells the Update row above when it can install that version here, and what it does right now. */ onready?: (r: { down: boolean; busy: boolean; says: string; install: () => void } | null) => void } = $props();
+	let { canAct, latest, onchecked, onready }: { canAct: boolean; /** The newer version the Update row above names. */ latest?: string; /** Called after the check is turned on or off, and when the server turns out to be newer than this page. */ onchecked?: () => void; /** Tells the Update row above when it can install that version here, and what it does right now. */ onready?: (r: Ready | null) => void } = $props();
 
 	let view = $state<View | null>(null);
 	let busy = $state(false);
@@ -127,8 +127,9 @@
 	$effect(() => {
 		const on = !!flow.run && !flow.run.end;
 		const ok = on || (!!view && canAct && session.can('users') && canInstall(view));
-		const r = { down: !!view?.ready, busy: on, says: on ? phaseSays : '', install: () => void startUpdate(latest) };
-		onready?.(ok ? r : null);
+		// No button here still needs its reason beside "Update available".
+		const says = on ? phaseSays : ok || !view ? '' : !session.can('users') ? t('updates.flow.admin') : t('updates.flow.image');
+		onready?.(view || on ? { can: ok, down: !!view?.ready, busy: on, says, install: () => void startUpdate(latest) } : null);
 	});
 	$effect(() => () => onready?.(null));
 </script>

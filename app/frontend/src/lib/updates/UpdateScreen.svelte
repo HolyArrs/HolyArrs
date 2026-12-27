@@ -57,9 +57,15 @@
 		e.preventDefault();
 		hide();
 	}
+	// A browser lets Escape or Back through the second time; the screen then follows it, or opens again.
+	function closed() {
+		if (!open || dialog?.open) return;
+		if (r && canHide(r)) hide();
+		else dialog?.showModal();
+	}
 </script>
 
-<dialog bind:this={dialog} class="upd" aria-labelledby="upd-t" oncancel={cancel} data-testid="update-screen">
+<dialog bind:this={dialog} class="upd" aria-labelledby="upd-t" oncancel={cancel} onclose={closed} data-testid="update-screen">
 	{#if r}
 		<div class="in" class:ended={!!r.end}>
 			<div class="orbit"><OrbitMark still={!!r.end} /></div>
@@ -86,7 +92,10 @@
 				{#if r.why}<p class="mu" data-testid="update-why">{r.why}</p>{:else if slow}<p class="mu">{t('ui.pageLoader.stillWorkingTheServer')}</p>{:else if canHide(r)}<p class="mu">{t('updates.flow.leave')}</p>{/if}
 			{/if}
 			<p class="sr" aria-live="polite">{r.end || !open ? '' : says(r.step)}</p>
-			{#if canHide(r)}
+			{#if slow && r.away === 'gone'}
+				<!-- Reloading also brings up a proxy's own sign-in, which this page can't show. -->
+				<div class="acts"><Button variant="secondary" onclick={() => location.reload()} data-testid="update-reload">{t('ui.pageLoader.tryAgain')}</Button></div>
+			{:else if canHide(r)}
 				<div class="acts">
 					<Button variant="secondary" onclick={hide} data-testid="update-close">{t('ui.sheet.close')}</Button>
 					{#if r.end && !r.back}<Button variant="primary" onclick={() => void retry()} data-testid="update-retry">{t('ui.pageLoader.tryAgain')}</Button>{/if}

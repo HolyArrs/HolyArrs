@@ -44,6 +44,11 @@ describe('the note for after the reload', () => {
 		expect(takeWord()).toEqual({ version: '1.4.17', back: false });
 		expect(takeWord()).toBeNull();
 	});
+	it('is not kept for a later update', () => {
+		leaveWord({ version: '1.4.15', back: true }, 1_800_000_000_000);
+		expect(takeWord(1_800_000_000_000 + 3 * 60_000)).toBeNull();
+		expect(kept.size).toBe(0);
+	});
 	it('ignores anything else', () => {
 		kept.set('holyarrs-updated', '{"version":4}');
 		expect(takeWord()).toBeNull();

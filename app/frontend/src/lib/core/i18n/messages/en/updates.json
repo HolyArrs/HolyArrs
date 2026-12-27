@@ -76,6 +76,8 @@
 	"updates.flow.someone": "HolyArrs is updating",
 	"updates.flow.data": "Getting your data ready. With a big Library this can take several minutes.",
 	"updates.flow.leave": "You can close this. The update goes on.",
+	"updates.flow.image": "Update available: pull the new image to get it.",
+	"updates.flow.admin": "Update available: the owner or an admin can install it.",
 	"updates.flow.cut": "HolyArrs restarted before the update was done.",
 	"updates.flow.done": "Updated to {version}",
 	"updates.flow.back": "Back on {version}",

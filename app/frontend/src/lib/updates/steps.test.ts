@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { awayFrom, canInstall, stepList, stepOf, verdict, type InstallView } from './steps.ts';
+import { awayFrom, canInstall, isView, stepList, stepOf, verdict, type InstallView } from './steps.ts';
 
 const view = (over: Partial<InstallView> = {}): InstallView => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'image', launch: {}, progress: { phase: 'idle' }, running: '1.4.16', ...over });
 const run = { from: '1.4.16', to: '1.4.17', note: 'old' };
@@ -7,6 +7,7 @@ const run = { from: '1.4.16', to: '1.4.17', note: 'old' };
 describe('what an answer means for an update', () => {
 	it.each([
 		['a step that runs', { installing: true, progress: { phase: 'waiting' } }, 'on'],
+		['a step only a running switch has', { progress: { phase: 'copying' } }, 'on'],
 		['ready, but claimed already', { installing: true, ready: '1.4.17', progress: { phase: 'ready' } }, 'on'],
 		['the new version answers', { running: '1.4.17' }, 'done'],
 		['the new version answers, with a v', { running: 'v1.4.17' }, 'done'],
@@ -34,6 +35,11 @@ describe('where Update is offered', () => {
 	] as [string, Partial<InstallView>, boolean][])('%s', (_name, over, ok) => {
 		expect(canInstall(view(over))).toBe(ok);
 	});
+});
+
+it('knows its own answer from a page of a proxy', () => {
+	expect(isView(view())).toBe(true);
+	for (const x of [null, undefined, '', { error: '<html>' }, { running: '1.4.16' }]) expect(isView(x)).toBe(false);
 });
 
 describe('while the server is away', () => {

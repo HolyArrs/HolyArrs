@@ -2954,6 +2954,7 @@
 	"server.updates.an-update-is-being-installed-try": "an update is being installed; try again when it is done",
 	"server.updates.only-the-owner-can-put-back": "only the owner can put back the data from before the update",
 	"server.updates.the-backup-from-before-the-update": "the backup from before the update is not ready yet; try again in a few minutes, or see the log",
+	"server.updates.your-release-feed-names-another-version": "your release feed names another version; try again later",
 	"server.updates.this-version-can-t-be-installed": "this version can't be installed from the app yet; try again later",
 	"server.updates.the-older-version-cannot-read-the": "the older version cannot read the data from before the update, so nothing was changed; see the log",
 	"server.library.changed-the-match-from-to": "Changed the match from {was} to {t}",
