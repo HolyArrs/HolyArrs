@@ -3080,5 +3080,11 @@
 	"server.migrate.tmdb-has-no-movie-with-id": "TMDB has no movie with id {old}",
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
-	"server.sources.offline-mode-is-on": "Offline mode is on"
+	"server.sources.offline-mode-is-on": "Offline mode is on",
+	"server.migrate.a-source-at-this-address-is-2": "a Source at this address is already there, kept; the old app's seeding goal is not brought over",
+	"server.migrate.a-source-with-this-name-is-2": "a Source with this name is here; the old app's seeding goal is not brought over",
+	"server.migrate.imported-before-the-old-app-s": "imported before; the old app's seeding goal is not brought over",
+	"server.migrate.left-out-another-app-seeds-longer": "left out: another app seeds longer on this site, and this could end it too soon",
+	"server.migrate.brought-over-cut-to-the-most": "brought over, cut to the most HolyArrs takes",
+	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; the old app's seeding goal is not brought over"
 }
