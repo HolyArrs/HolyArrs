@@ -595,6 +595,11 @@ func (b *builder) naming(s *Snapshot) {
 				b.not(GroupNaming, from, k, why)
 				continue
 			}
+			// One pattern Settings > Naming refuses would fail the whole naming item.
+			if err := checkPattern(ours, pat); err != nil {
+				b.not(GroupNaming, from, k, err.Error())
+				continue
+			}
 			out[ours] = pat
 		}
 		froms = append(froms, k)
@@ -639,6 +644,14 @@ func spaced(p string) string {
 	})
 }
 
+// checkPattern says why Settings > Naming would refuse pat for the naming
+// setting key, with every other setting at its default.
+func checkPattern(key, pat string) error {
+	n := mediafiles.NamingDefaults()
+	setNaming(&n, key, pat)
+	return n.Validate()
+}
+
 // keepAsWritten keeps their pattern p for the naming setting key when
 // translatePattern places all but the keptWord and alsoWritten words and
 // Settings > Naming takes the whole. The words keep their brackets, so
@@ -654,9 +667,7 @@ func keepAsWritten(key, p string, words map[string]bool) (pat string, apart []st
 	// no number gets no zeros.
 	pat = strings.NewReplacer("S{season:00}E{episode:00}", "{episode}", "s{season:00}e{episode:00}", "{episode}").Replace(p)
 	pat = paddedNumber.ReplaceAllString(pat, "$1$2")
-	n := mediafiles.NamingDefaults()
-	setNaming(&n, key, pat)
-	if err := n.Validate(); err != nil {
+	if err := checkPattern(key, pat); err != nil {
 		return "", nil, err.Error(), false
 	}
 	for _, m := range keptWord.FindAllStringSubmatch(named, -1) {

@@ -6,6 +6,7 @@ import (
 	"go/parser"
 	"go/token"
 	"strconv"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -91,6 +92,44 @@ func TestNamingNotKeptAsWritten(t *testing.T) {
 		if n, ok := notMoved(p, string(c.k)+" naming."+c.key); !ok || !strings.Contains(n.Why, c.why) {
 			t.Errorf("%s: listed %v %+v", c.pat, ok, n)
 		}
+	}
+}
+
+// A pattern Settings > Naming refuses is listed on its own. The patterns
+// beside it still come, kept or translated.
+func TestNamingRefusedPatternLeavesTheOthers(t *testing.T) {
+	const title = "{Series Title} - S{season:00}E{episode:00}"
+	for _, c := range []struct {
+		name     string
+		k        Kind
+		naming   map[string]any
+		want     map[string]string
+		bad, why string
+	}{
+		{"translated beside kept", Radarr, map[string]any{"standardMovieFormat": guideMovieName, "movieFolderFormat": "{Quality Full}"},
+			map[string]string{"file_pattern": guideMovieName}, "movieFolderFormat", "must hold {title}"},
+		{"kept beside translated", Radarr, map[string]any{"standardMovieFormat": "{[Custom Formats]}{[Quality Full]}", "movieFolderFormat": "{Movie Title}"},
+			map[string]string{"folder_pattern": "{title}"}, "standardMovieFormat", "must hold {title}"},
+		{"translated beside translated", Sonarr, map[string]any{"standardEpisodeFormat": title, "seasonFolderFormat": "Season"},
+			map[string]string{"episode_pattern": "{title} - {episode}"}, "seasonFolderFormat", "must hold {season}"},
+	} {
+		p, it := planNaming(t, c.k, c.naming)
+		if !reflect.DeepEqual(it.Naming, c.want) {
+			t.Errorf("%s: naming %v, want %v", c.name, it.Naming, c.want)
+		}
+		if n, ok := notMoved(p, string(c.k)+" naming."+c.bad); !ok || !strings.Contains(n.Why, c.why) {
+			t.Errorf("%s: listed %v %+v", c.name, ok, n)
+		}
+	}
+	l := newMoveLabWith(t, func(radarr, _, _ *Snapshot) {
+		radarr.Naming = map[string]any{"standardMovieFormat": guideMovieName, "movieFolderFormat": "{Quality Full}"}
+	})
+	if got := lineOf(t, l.move(t, Choices{}).Report, "naming:radarr"); got.Result != ResChanged {
+		t.Fatalf("line %+v", got)
+	}
+	ns, err := mediafiles.ReadNaming(context.Background(), l.st.Read())
+	if err != nil || ns.FilePattern != guideMovieName || ns.FolderPattern != mediafiles.NamingDefaults().FolderPattern {
+		t.Fatalf("file %q, folder %q, %v", ns.FilePattern, ns.FolderPattern, err)
 	}
 }
 
