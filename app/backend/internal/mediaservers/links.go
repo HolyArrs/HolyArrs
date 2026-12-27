@@ -192,7 +192,7 @@ func (l *Linker) jellyWalk(ctx context.Context, m domain.MediaServer, parent, it
 		in = "&ParentId=" + url.QueryEscape(parent)
 	}
 	for start := 0; ; start += watchPage {
-		b, err := l.do(ctx, m, http.MethodGet, "/Items?Recursive=true&IncludeItemTypes="+itemType+in+"&Fields=ProviderIds&EnableImages=false&EnableUserData=false"+
+		b, err := l.do(ctx, m, http.MethodGet, "/Items?Recursive=true&IncludeItemTypes="+itemType+in+"&CollapseBoxSetItems=false&Fields=ProviderIds&EnableImages=false&EnableUserData=false"+
 			"&StartIndex="+strconv.Itoa(start)+"&Limit="+strconv.Itoa(watchPage), nil)
 		if err != nil {
 			return err
