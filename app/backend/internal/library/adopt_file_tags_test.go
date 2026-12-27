@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"os"
 	"path/filepath"
 	"strings"
@@ -309,15 +310,28 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 	if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	note := func() (n int64) {
-		if err := s.Read().QueryRow("SELECT id FROM files WHERE relative_path = 'Heat (1995)/Heat cut.mkv'").Scan(&n); err != nil {
+	mark := func(q string) (n int) {
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			r, err := tx.Exec(q + " WHERE relative_path = 'Heat (1995)/Heat cut.mkv' AND origin = 'found'")
+			if err == nil {
+				k, _ := r.RowsAffected()
+				n = int(k)
+			}
+			return err
+		}); err != nil {
 			t.Fatal(err)
 		}
 		return n
 	}
-	was := note()
-	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}}, domain.System); res[0].Error != "" || note() != was {
-		t.Errorf("run again: %+v, note %d was %d", res[0], note(), was)
+	if mark("UPDATE files SET release_name = 'marked'") != 1 {
+		t.Fatal("no note to keep")
+	}
+	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}}, domain.System); res[0].Error != "" {
+		t.Fatal(res[0].Error)
+	}
+	var kept string
+	if err := s.Read().QueryRow("SELECT release_name FROM files WHERE relative_path = 'Heat (1995)/Heat cut.mkv'").Scan(&kept); err != nil || kept != "marked" {
+		t.Errorf("run again: the note is now %q, %v", kept, err)
 	}
 }
 
