@@ -188,23 +188,32 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	// Release the global file lock while unpacking RAR archives (slow disk I/O),
 	// then re-acquire and re-verify the download and slot state before placing.
-	// Another try after a cut-off run keeps the lock: the old copy may be set aside
-	// by now while the Library still names its old place. A title removed meanwhile,
-	// files kept, would leave the only copy to the clean-up of the holding folder.
-	firstTry := len(prior) == 0
-	if firstTry {
+	// The lock is kept when a cut-off run, of this download or of another one, may
+	// have set the old copy aside while the Library still names its old place. A
+	// title removed meanwhile, files kept, would leave the only copy to the clean-up
+	// of the holding folder.
+	nothingAside := len(prior) == 0
+	if nothingAside && sl.FileID != nil {
+		var f mediafiles.File
+		err := database.Get(ctx, db, "files", *sl.FileID, &f)
+		if err == nil {
+			_, err = os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		}
+		nothingAside = err == nil
+	}
+	if nothingAside {
 		unlock()
 		unlock = func() {}
 	}
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
-	if firstTry {
+	if nothingAside {
 		unlock = im.Store.LockFiles()
 	}
 	defer cleanup()
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	if firstTry && !dryRun {
+	if nothingAside && !dryRun {
 		var d2 domain.Download
 		var s2 mediafiles.Slot
 		if database.Get(ctx, db, "downloads", d.ID, &d2) != nil || mediafiles.LoadSlot(ctx, db, sl.ID, &s2) != nil ||

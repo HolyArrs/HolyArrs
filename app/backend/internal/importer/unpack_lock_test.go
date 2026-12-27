@@ -107,6 +107,22 @@ func TestUnpackLeavesTheFilesFree(t *testing.T) {
 // its files kept while the next try unpacks: the movie keeps a file. The
 // removal gets its turn before that try or after it, never in between.
 func TestAnotherTryKeepsTheFilesToItself(t *testing.T) {
+	removedWhileUnpacking(t, cutOffWorld(t))
+}
+
+// The same when the next try is of another download, after a new search.
+func TestAnotherDownloadKeepsTheFilesToItself(t *testing.T) {
+	w := cutOffWorld(t)
+	heldSQL(t, w, `INSERT INTO downloads (downloader_id, release_id, slot_ids, external_id, state, progress, files_seen, save_path, started_by, created_at, created_by, updated_at, updated_by)
+		SELECT downloader_id, release_id, slot_ids, 'def', state, progress, files_seen, save_path, started_by, created_at, created_by, updated_at, updated_by FROM downloads`)
+	heldSQL(t, w, "UPDATE slots SET state = 'downloading', active_download_id = (SELECT max(id) FROM downloads)")
+	w.dlID = *slotOf(t, w).ActiveDownloadID
+	removedWhileUnpacking(t, w)
+}
+
+// cutOffWorld has a packed movie whose import was cut off with the old copy set aside.
+func cutOffWorld(t *testing.T) world {
+	t.Helper()
 	fakeDisk(t, 10<<30)
 	w, _, _ := upgradeWorld(t, relName, relName, oldSameName)
 	packDownload(t, w, packedMovie(t))
@@ -114,6 +130,11 @@ func TestAnotherTryKeepsTheFilesToItself(t *testing.T) {
 	if held := heldCopies(t, w); len(held) != 1 {
 		t.Fatalf("set aside: %v", held)
 	}
+	return w
+}
+
+func removedWhileUnpacking(t *testing.T, w world) {
+	t.Helper()
 	remove := func(wait time.Duration) bool {
 		ctx, cancel := context.WithTimeout(context.Background(), wait)
 		defer cancel()
