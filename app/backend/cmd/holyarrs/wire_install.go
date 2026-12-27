@@ -102,10 +102,11 @@ func wireInstaller(c config, s *database.Store, uc *updates.Checker, bm *backups
 			if n += hand; n == 0 {
 				return ""
 			}
-			if n == 1 && hand == 0 {
+			if n == 1 {
 				if t := importer.RunningTitle(context.Background(), s.Read()); t != "" {
 					return t
 				}
+				return "an import"
 			}
 			return fmt.Sprintf("%d imports", n)
 		},

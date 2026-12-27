@@ -1469,6 +1469,7 @@
 	"server.health.only-the-owner-may-change-the": "only the owner may change the proxy",
 	"server.updates.in-app-updates-are-not-available": "In-app updates are not available in this build.",
 	"server.updates.imports": "{n} imports",
+	"server.updates.an-import": "an import",
 	"server.updates.a-download-is-already-running": "a download is already running",
 	"server.updates.holyarrs-updates-sets-the-update-mode": "HOLYARRS_UPDATES sets the update mode, so it cannot be changed here",
 	"server.updates.no-newer-version": "no newer version",

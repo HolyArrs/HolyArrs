@@ -244,7 +244,8 @@ function take(v: InstallView): void {
 		case 'on':
 			r.away = r.why = '';
 			r.awayAt = 0;
-			r.what = v.progress.message ?? '';
+			// Kept once the wait is over: the step stays on the list with its name.
+			if (v.progress.phase === 'waiting') r.what = v.progress.message ?? '';
 			r.got = v.progress.got ?? 0;
 			r.size = v.progress.size ?? 0;
 			r.to = (r.back ? v.previous : v.progress.version) ?? r.to;
