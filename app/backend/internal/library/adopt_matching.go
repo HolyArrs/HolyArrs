@@ -21,6 +21,7 @@ var folderReleaseWords = regexp.MustCompile(`(?i)(?:^|[\s._-])(?:\d{3,4}[pi]|[48
 // matchingFolderName removes release annotations from lookup text, leaving
 // disk paths untouched. A bracketed year remains available to the parser.
 func matchingFolderName(s string) string {
+	s, _ = releasename.CutEditionTags(s)
 	s = strings.Join(strings.Fields(strings.ReplaceAll(s, ".", " ")), " ")
 	s = technicalParentheses.ReplaceAllStringFunc(s, func(part string) string {
 		if isTechnicalAnnotation(part) {

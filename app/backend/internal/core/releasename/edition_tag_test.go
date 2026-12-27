@@ -1,0 +1,37 @@
+package releasename
+
+import (
+	"slices"
+	"testing"
+)
+
+// #3007: the text inside "{edition-…}" is the edition, and the tag is no
+// part of the title, group or other facts.
+func TestParseEditionTag(t *testing.T) {
+	for name, c := range map[string]struct {
+		editions []string
+		title    string
+		year     int
+		group    string
+		res      int
+	}{
+		"Blade Runner (1982) {edition-Final Cut} 1080p BluRay.mkv":                {[]string{"Final Cut"}, "Blade Runner", 1982, "", 1080},
+		"Blade Runner {edition-Final Cut} (1982) 1080p BluRay.mkv":                {[]string{"Final Cut"}, "Blade Runner", 1982, "", 1080},
+		"Blade Runner (1982) - {edition-Director's Cut}.mkv":                      {[]string{"Director's Cut"}, "Blade Runner", 1982, "", 0},
+		"Blade Runner (1982) [Bluray-1080p]-GRP {edition-Workprint}":              {[]string{"Workprint"}, "Blade Runner", 1982, "GRP", 1080},
+		"Movie (2010) {tmdb-345} - {Edition-Ultimate Extended Edition} 2160p.mkv": {[]string{"Ultimate Extended Edition"}, "Movie", 2010, "", 2160},
+		"Movie (2010) {edition-4K Restoration} 1080p.mkv":                         {[]string{"4K Restoration"}, "Movie", 2010, "", 1080},
+		"Movie (2010) Extended {edition-Final Cut} 1080p.mkv":                     {[]string{"Final Cut"}, "Movie", 2010, "", 1080},
+		"Movie (2010) {edition-Final Cut} {edition-Final Cut}.mkv":                {[]string{"Final Cut"}, "Movie", 2010, "", 0},
+		"Movie (2010) Extended {edition-} 1080p.mkv":                              {[]string{"Extended"}, "Movie", 2010, "", 1080},
+	} {
+		p := Parse(name, Hints{})
+		if !slices.Equal(p.Edition, c.editions) || p.Title.Value != c.title || p.Year.Value != c.year || p.Group.Value != c.group || p.Resolution.Value != c.res || p.Original != name {
+			t.Errorf("%q: edition %v title %q year %d group %q res %d original %q", name, p.Edition, p.Title.Value, p.Year.Value, p.Group.Value, p.Resolution.Value, p.Original)
+		}
+	}
+	p := Parse("Show (2019) - S01E02 - Pilot {edition-Extended} WEBDL-1080p.mkv", Hints{})
+	if p.Show == nil || p.Title.Value != "Show" || !slices.Equal(p.Edition, []string{"Extended"}) {
+		t.Errorf("show: %q %v %+v", p.Title.Value, p.Edition, p.Show)
+	}
+}

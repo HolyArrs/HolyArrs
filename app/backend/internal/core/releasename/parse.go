@@ -253,6 +253,16 @@ func Parse(name string, h Hints) Result {
 	if h.Music {
 		return parseMusic(name, h)
 	}
+	// An "{edition-…}" tag is the edition, and its words are no part of the
+	// title or the other facts.
+	if bare, editions := CutEditionTags(name); bare != name {
+		r := Parse(bare, h)
+		r.Original = name
+		if editions != nil {
+			r.Edition = editions
+		}
+		return r
+	}
 	r := Result{Original: name, Kind: sure("movie")}
 	flags := map[string]bool{}
 	s := strings.TrimSpace(name)

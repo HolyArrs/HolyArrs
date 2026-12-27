@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -45,7 +46,8 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 		label = CutName(name)
 	}
 	edition := importer.ParsedEdition(name)
-	if edition == "" {
+	// A tag too long or odd to be a Version's edition gives way to the label.
+	if _, _, err := copyChoices("movie", edition, nil); edition == "" || err != nil {
 		edition = strings.TrimSpace(label)
 	}
 	v, err = AddVersion(ctx, s.Store, titleID, VersionInput{Label: label, LibraryFolderID: from.LibraryFolderID, PickRulesID: from.PickRulesID,
@@ -91,14 +93,15 @@ func (s *Service) linkLastCut(ctx context.Context, titleID int64, from mediafile
 // last " - ", as Jellyfin names versions ("Movie (1994) - Extended Cut"),
 // else the edition the name gives, else "Other cut".
 func CutName(name string) string {
-	if i := strings.LastIndex(name, " - "); i > 0 {
-		if s := strings.TrimSpace(name[i+3:]); s != "" {
+	bare, _ := releasename.CutEditionTags(name)
+	if i := strings.LastIndex(bare, " - "); i > 0 {
+		if s := strings.TrimSpace(bare[i+3:]); s != "" {
 			if l, err := CleanLabel(s); err == nil {
 				return l
 			}
 		}
 	}
-	if e := importer.ParsedEdition(name); e != "" {
+	if e, err := CleanLabel(importer.ParsedEdition(name)); err == nil {
 		return e
 	}
 	return "Other cut"
