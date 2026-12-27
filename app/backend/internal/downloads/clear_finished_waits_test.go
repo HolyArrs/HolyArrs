@@ -206,7 +206,7 @@ func TestReplaceAfterALaterImportClearsTheJob(t *testing.T) {
 }
 
 // A plugin hands back only the episodes it was asked for. The job still holds
-// the only copy of a video no episode fits (#2571), until a person places it.
+// the only copy of a video no episode fits, until a person places it.
 func TestAPluginsPackKeepsTheJobOfAnExtraVideo(t *testing.T) {
 	ctx := context.Background()
 	w, m, im, spy, id, ids, job := waitingPack(t)

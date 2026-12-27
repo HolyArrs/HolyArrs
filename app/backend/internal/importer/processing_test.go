@@ -286,7 +286,7 @@ func TestStoppedCheckPlacesNothing(t *testing.T) {
 }
 
 // A video no episode fits keeps its download, also when a plugin hands back
-// only the files HolyArrs would import (#2571).
+// only the files HolyArrs would import.
 func TestReplacementKeepsTheExtraVideo(t *testing.T) {
 	for name, c := range map[string]struct {
 		give func(CheckAsk) []string
