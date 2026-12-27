@@ -1,7 +1,7 @@
-import { canImportAgain, importAgainBeside, retryMinutes, mayImportAgain, decisionFix, noMatchKind, packImportAgain, reasonKind, reasonWords, refusedLine, unreadFolder } from './decision-fix.ts';
+import { canImportAgain, importAgainBeside, retryMinutes, mayImportAgain, decisionFix, noMatchKind, packImportAgain, reasonKind, reasonWords, refusedLine } from './decision-fix.ts';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import en from '../core/i18n/messages/en/server-lines.json';
-import { plainReason } from '../core/plain.ts';
+import { plainReason, unreadFolder } from '../core/plain.ts';
 import { describe, expect, it } from 'vitest';
 
 const dec = (o: Record<string, unknown>) => ({ kind: 'movie', why: 'conflict', download_id: 7, reason: '', ...o }) as Parameters<typeof decisionFix>[0];
@@ -272,7 +272,7 @@ describe('minutes until the import is tried again', () => {
 });
 
 describe('a folder HolyArrs does not read', () => {
-	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/completed/Music; add a path pair for it in Settings › Downloaders, or press Test there, then import again.";
+	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/completed/Music; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again.";
 	const d = dec({ kind: 'artist', reason });
 	it('leads with Import again and keeps the folder in the line', () => {
 		expect(unreadFolder(reason)).toBe(true);
@@ -280,6 +280,7 @@ describe('a folder HolyArrs does not read', () => {
 		expect(canImportAgain(d)).toBe(true);
 		expect(reasonKind(d)).toBe('plain');
 		expect(reasonWords(reason)).toBe(reason);
+		expect(plainReason(reason)).toEqual({ text: reason });
 	});
 });
 

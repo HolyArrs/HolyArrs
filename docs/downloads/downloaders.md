@@ -132,7 +132,7 @@ Fill **Downloader's path** and **HolyArrs' path** under **Different folder names
 
 The better fix is one shared parent folder mounted at the same path in both containers. See [Folders](../../start/folders/).
 
-HolyArrs reads a finished download only inside its save folder (`HOLYARRS_SAVE_PATH`) or a path pair. When a download is saved anywhere else, its card in Needs a decision names that folder: add a path pair for it, then choose **Import again**.
+HolyArrs reads a finished download's folder only inside its save folder (`HOLYARRS_SAVE_PATH`) or a path pair. A download that is one single file can also be imported from elsewhere when both apps see it at the same path. When a download's folder is saved anywhere else, its card in Needs a decision names a folder: add a path pair for it or for a folder above it, then choose **Import again**.
 
 ### Reach the local network
 

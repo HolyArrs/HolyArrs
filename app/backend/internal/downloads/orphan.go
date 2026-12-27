@@ -409,6 +409,11 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 		return
 	}
 	j, err := e.Get(ctx, d.ExternalID)
+	if err != nil && stale {
+		// The Downloader no longer has the job: the stored row says where the
+		// finished folder is.
+		j, err = Job{State: StateFinished, SavePath: d.SavePath, ContentPath: strings.TrimRight(d.SavePath, `/\`) + "/" + d.FilesSeen[0].Name}, nil
+	}
 	// A job the Downloader has not finished may hold half-written files.
 	if err != nil || j.State != StateFinished {
 		return

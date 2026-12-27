@@ -2,6 +2,7 @@
 import type { Decision } from '../core/types.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { unreadFolder } from '#lib/core/plain.ts';
 import { cap } from './history-lines.ts';
 
 export type Fix = 'edition' | 'version' | 'hand' | 'search' | 'folder' | 'import' | 'match' | 'again' | 'replace';
@@ -26,9 +27,6 @@ const noAccess = (r: string) => /^\s*HolyArrs may not (read the downloaded file|
 const gaveUp = (r: string) => /^\s*the file could not be placed: something went wrong; see the log\.?\s*$/i.test(r);
 // Reading the download folder took longer than its time limit; trying again may read it.
 const slowRead = (r: string) => /^\s*reading the download folder took too long; try again\.?\s*$/i.test(r);
-
-// The download is saved in a folder HolyArrs does not read (importer unreadFolderLead). The line names the folder, so it is shown whole.
-export const unreadFolder = (r: string) => /^\s*HolyArrs doesn't read the folder this download is saved in: /i.test(r);
 
 // The source was no file. A download stored before 1.4.20 may list a folder as one file, which Import again reads again.
 const notPlain = (r: string) => /could not be placed: the source is not a plain file \(a symlink or something else\)\.?\s*$/i.test(r);

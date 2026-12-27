@@ -31,9 +31,9 @@ func writeJobFile(t *testing.T, path string) {
 	}
 }
 
-// Outside the save folder and every path pair a folder or a link lists
-// nothing, whatever its name looks like; a plain file is still listed, and a
-// path that is not here keeps the name the client gave.
+// Outside the save folder and every path pair a folder lists nothing, whatever
+// its name looks like; a plain file is still listed, and a path that is not
+// here keeps the name the client gave. A link is listed as before.
 func TestFinishedOutsideTheRootsListsNoFolder(t *testing.T) {
 	base := t.TempDir()
 	root := filepath.Join(base, "downloads")
@@ -42,16 +42,10 @@ func TestFinishedOutsideTheRootsListsNoFolder(t *testing.T) {
 	writeJobFile(t, filepath.Join(done, "Artist-Album.FLAC", "01.flac"))
 	writeJobFile(t, filepath.Join(done, "Plain", "a.mkv"))
 	writeJobFile(t, filepath.Join(done, "Loose.mkv"))
-	link := filepath.Join(done, "link.mkv")
-	if err := os.Symlink(filepath.Join(root, "in"), link); err != nil {
-		t.Logf("no symlinks here: %v", err)
-		link = filepath.Join(done, "Plain")
-	}
 	elsewhere := []domain.PathMap{{Theirs: "/elsewhere", Ours: filepath.Join(base, "pair") + string(filepath.Separator)}}
 	for content, want := range map[string]string{
 		filepath.Join(done, "Artist-Album.FLAC"): "",
 		filepath.Join(done, "Plain"):             "",
-		link:                                     "",
 		filepath.Join(done, "Loose.mkv"):         "Loose.mkv",
 		filepath.Join(done, "Gone.mkv"):          "Gone.mkv",
 	} {
@@ -78,6 +72,64 @@ func TestFinishedOutsideTheRootsListsNoFolder(t *testing.T) {
 	}
 	if save, files := readFinished(Job{ContentPath: empty}, nil, empty); len(files) != 0 || save != empty {
 		t.Errorf("empty root: save %q files %+v", save, files)
+	}
+}
+
+// A link outside the roots keeps the name and size the client gave, whether it
+// leads to a file, a folder or nothing, and whether links are followed.
+func TestFinishedOutsideTheRootsKeepsALink(t *testing.T) {
+	was := importer.FollowLinks
+	t.Cleanup(func() { importer.FollowLinks = was })
+	base := t.TempDir()
+	root, done, mount := filepath.Join(base, "downloads"), filepath.Join(base, "done"), filepath.Join(base, "mount")
+	writeJobFile(t, filepath.Join(mount, "a.mkv"))
+	if err := os.MkdirAll(done, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, target := range map[string]string{"file.mkv": filepath.Join(mount, "a.mkv"), "folder.mkv": mount, "dead.mkv": filepath.Join(mount, "gone.mkv")} {
+		if err := os.Symlink(target, filepath.Join(done, name)); err != nil {
+			t.Skipf("no symlinks here: %v", err)
+		}
+		for _, follow := range []bool{false, true} {
+			importer.FollowLinks = follow
+			save, files := readFinished(Job{ContentPath: filepath.Join(done, name), Size: 7}, nil, root)
+			if save != done || len(files) != 1 || files[0].Name != name || files[0].Size != 7 {
+				t.Errorf("%s, followed %v: save %q files %+v", name, follow, save, files)
+			}
+		}
+	}
+}
+
+// A one-file job that is a link on a same-path mount is placed when links are
+// followed, and one that leads nowhere says to check the mount and can be
+// imported again.
+func TestSingleLinkJobOutsideTheRoots(t *testing.T) {
+	was := importer.FollowLinks
+	t.Cleanup(func() { importer.FollowLinks = was })
+	importer.FollowLinks = true
+	for _, k := range unreadKinds {
+		t.Run(k.name, func(t *testing.T) {
+			done, mount := completed(t), t.TempDir()
+			target, link := filepath.Join(mount, k.file), filepath.Join(done, k.folder+".1", k.file)
+			writeJobFile(t, target)
+			if err := os.MkdirAll(filepath.Dir(link), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink(target, link); err != nil {
+				t.Skipf("no symlinks here: %v", err)
+			}
+			u := unreadJob(t, k, t.TempDir(), "sabnzbd", sabDone(link, k.folder))
+			if sl := u.w.slot(t); sl.State != mediafiles.SlotInLibrary {
+				t.Fatalf("slot %s reason %v", sl.State, sl.LastReason)
+			}
+			if err := os.Remove(target); err != nil {
+				t.Fatal(err)
+			}
+			dead := unreadJob(t, k, t.TempDir(), "sabnzbd", sabDone(link, k.folder))
+			if got := dead.reason(t); !strings.Contains(got, "link to a file that is not there") || !importer.CanImportAgain(got) {
+				t.Fatalf("dead link: %q", got)
+			}
+		})
 	}
 }
 
@@ -230,7 +282,7 @@ func (u unreadWorld) addPair(t *testing.T, dir string) {
 
 func unreadLine(dir string) string {
 	return "HolyArrs doesn't read the folder this download is saved in: " + dir +
-		"; add a path pair for it in Settings › Downloaders, or press Test there, then import again"
+		"; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again"
 }
 
 // completed is a category's folder of finished jobs, outside the save folder.
@@ -361,6 +413,21 @@ func TestImportAgainDropsAFolderListedAsAFile(t *testing.T) {
 			u.wantImported(t, filepath.Join(dir, c.kind.file))
 		})
 	}
+}
+
+// An old folder-as-file row whose job left the client is read from where the
+// row says it is.
+func TestImportAgainOfAFolderListedAsAFileWithTheJobGone(t *testing.T) {
+	k := unreadKinds[0]
+	done := completed(t)
+	folder := k.folder + ".REPACK.mkv"
+	writeJobFile(t, filepath.Join(done, folder, k.file))
+	u := unreadJob(t, k, t.TempDir(), "sabnzbd", sabDone(filepath.Join(done, folder), folder))
+	u.w.exec(t, "UPDATE downloads SET files_seen = ?, save_path = ?", `[{"name":"`+folder+`","size":2048,"progress":1}]`, done)
+	useEngine(u.m, goneEngine{})
+	u.addPair(t, done)
+	u.importAgain(t)
+	u.wantImported(t, filepath.Join(done, folder, k.file))
 }
 
 // The owner's Test in Settings > Downloaders keeps the folder as a path pair,

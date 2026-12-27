@@ -30,7 +30,7 @@ func TestUnseenWhyForAFolderNotRead(t *testing.T) {
 		return im.unseenWhy(dr, "/theirs", "", nil, dir, true, nil, true)
 	}
 
-	const lead = "HolyArrs doesn't read the folder this download is saved in: /theirs; add a path pair for it in Settings › Downloaders, "
+	const lead = "HolyArrs doesn't read the folder this download is saved in: /theirs; add a path pair for it or for a folder above it in Settings › Downloaders, "
 	if got := why(sab, done); got != lead+"or press Test there, then import again" || !CanImportAgain(got) || RetriesOnItsOwn(got) {
 		t.Errorf("no path pair: %q", got)
 	}
@@ -84,6 +84,7 @@ func TestJobsFolder(t *testing.T) {
 		`D:\done\Music\Lab Band - First Light (2020) [FLAC].#12`:       `D:\done\Music`,
 		"/data/completed/Music/Lab Band - Second Light (2021) [FLAC]":  "/data/completed/Music/Lab Band - Second Light (2021) [FLAC]",
 		"/Lab Band - First Light (2020) [FLAC]":                        "/Lab Band - First Light (2020) [FLAC]",
+		`D:\Lab Band - First Light (2020) [FLAC]`:                      `D:\`,
 	} {
 		if got := jobsFolder(theirs, rel); got != want {
 			t.Errorf("%s: %s, want %s", theirs, got, want)

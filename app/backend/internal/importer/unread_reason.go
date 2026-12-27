@@ -62,15 +62,15 @@ func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, release, root 
 	}
 	theirs = jobsFolder(theirs, release)
 	if len(dr.PathMap) == 0 && (dr.Adapter == "sabnzbd" || dr.Adapter == "nzbget" || dr.Adapter == "holyarrs-usenet") {
-		return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, or press Test there, then import again"
+		return unreadFolderLead + theirs + "; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again"
 	}
-	return unreadFolderLead + theirs + "; add a path pair for it in Settings › Downloaders, then import again"
+	return unreadFolderLead + theirs + "; add a path pair for it or for a folder above it in Settings › Downloaders, then import again"
 }
 
 // copyMark is what a Downloader puts after a folder name that is taken.
 var copyMark = regexp.MustCompile(`[._]#?[0-9]+$`)
 
-// jobsFolder is the folder a path pair should cover: theirs, or the one above
+// jobsFolder is the folder to name for a path pair: theirs, or the one above
 // while theirs is the job's own folder, named like its Release. NZBGet gives
 // that as the download's folder, and SABnzbd's one-file job sits in one.
 func jobsFolder(theirs, release string) string {
@@ -89,6 +89,9 @@ func jobsFolder(theirs, release string) string {
 		i := strings.LastIndexAny(p, `/\`)
 		if i <= 0 || plain(p[i+1:]) != want && plain(copyMark.ReplaceAllString(p[i+1:], "")) != want {
 			break
+		}
+		if strings.HasSuffix(p[:i], ":") {
+			return p[:i+1] // a drive's root keeps its separator
 		}
 		theirs = p[:i]
 	}
