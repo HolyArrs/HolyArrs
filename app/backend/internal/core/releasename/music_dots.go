@@ -3,6 +3,7 @@ package releasename
 import (
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -23,6 +24,33 @@ func spaceDottedWords(s string) string {
 		}
 	}
 	return strings.Join(strings.Fields(strings.Join(words, " ")), " ")
+}
+
+// dotsToSpaces turns dots into spaces; the dot of a sample rate (44.1) stays.
+func dotsToSpaces(s string) string {
+	b := []byte(s)
+	for i, c := range b {
+		if c == '.' && !rateDot(b, i) {
+			b[i] = ' '
+		}
+	}
+	return string(b)
+}
+
+func rateDot(b []byte, i int) bool {
+	digit := func(k int) bool { return k >= 0 && k < len(b) && b[k] >= '0' && b[k] <= '9' }
+	if !digit(i+1) || digit(i+2) {
+		return false
+	}
+	k := i
+	for digit(k - 1) {
+		k--
+	}
+	switch string(b[k:i]) {
+	case "44", "88", "176", "352":
+		return true
+	}
+	return false
 }
 
 // headFormats are the format words that are never part of an artist's name
@@ -48,13 +76,13 @@ func sceneHeadHasTags(head string) bool {
 	return false
 }
 
-// tagsSetOff says a name without its group has its tags set off by dots or
-// spaces, not hyphens ("Blink-182.Album.1999.FLAC"): its hyphens are part of
-// its words and do not split artist from album.
-func tagsSetOff(body string, dotted bool) bool {
-	words := strings.Fields(strings.ToLower(body))
+// tagsSetOff says the words after a name's first hyphen end in tags that dots
+// or spaces set off ("182.Album.1999.FLAC" of "Blink-182.Album.1999.FLAC"):
+// the hyphen is part of a word and does not split artist from album.
+func tagsSetOff(seg string) bool {
+	words := strings.Fields(strings.ToLower(seg))
 	for i, w := range words {
-		if i > 0 && strongFormat(w) || dotted && i > 1 && isYearWord(w) && (i == len(words)-1 || musicAllTags(strings.Join(words[i+1:], " "))) {
+		if i > 0 && (strongFormat(w) || isYearWord(strings.Trim(w, "()[]{}")) && (i == len(words)-1 || musicAllTags(strings.Join(words[i+1:], " ")))) {
 			return true
 		}
 	}
@@ -92,46 +120,73 @@ const maxMusicReadings = 12
 
 var readingBreaks = strings.NewReplacer("-", " ", "(", " ", ")", " ", "[", " ", "]", " ", "{", " ", "}", " ")
 
+// otherRecording are words that name another recording than the album itself:
+// whatever was read before one is not the whole name.
+var otherRecording = setOf("live", "demo", "demos", "karaoke", "remix", "remixes", "tribute", "tour", "vol", "volume",
+	"instrumental", "instrumentals", "bootleg", "concert", "covers")
+
+// videoWords make a name a film or a concert video.
+var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "bluray", "bdrip", "brrip", "dvdrip", "x264", "x265", "h264", "h265", "hevc", "xvid")
+
 // musicReadings gives the words a name without a clear split may spend on its
-// artist and album, the longest first: up to each year (and with it when only tags
-// follow, "Taylor Swift 1989 2014"), up to an edition or a source, and up to
-// the first format. The matcher knows the artists and
-// their albums, so it can tell which one is meant.
-func musicReadings(s, group string) []string {
+// artist and album, the longest first: up to each year (and with it when only
+// tags follow, "Taylor Swift 1989 2014"), up to an edition or a source, up to
+// the first format, and region, the words before the first tag. The matcher
+// knows the artists and their albums, so it can tell which one is meant.
+func musicReadings(s, region, group string) []string {
 	words := strings.Fields(readingBreaks.Replace(s))
 	var out []string
-	add := func(n int) {
-		if n <= 0 {
-			return
-		}
-		if r := strings.Join(words[:n], " "); !slices.Contains(out, r) {
+	add := func(r string) {
+		if r != "" && len(out) < maxMusicReadings && !slices.Contains(out, r) {
 			out = append(out, r)
 		}
 	}
-	for i := 1; i < len(words) && len(out) < maxMusicReadings; i++ {
+	upTo := func(n int) string { return strings.Join(words[:max(n, 0)], " ") }
+	end := len(words)
+	if group != "" {
+		end-- // the group is no word of the name
+	}
+	ended, other := false, false
+	for i := 1; i < end; i++ {
 		w, next := musicWordAt(words, i), musicWordAt(words, i+1)
-		if headFormats[w] || reMusicKbps.MatchString(w) || reMusicDepth.MatchString(w) || reMusicDiscCountWord.MatchString(w) || reMusicDiscWord.MatchString(w) {
-			add(i)
-			slices.Reverse(out)
-			return out
-		}
-		if isYearWord(w) {
-			add(i)
+		switch {
+		case videoWords[w]:
+			return nil
+		case otherRecording[w]:
+			out, other = nil, true
+		case ended:
+		case headFormats[w] || kbpsWord(w) || reMusicDepth.MatchString(w) || reMusicDiscCountWord.MatchString(w) || reMusicDiscWord.MatchString(w):
+			add(upTo(i))
+			ended = true
+		case isYearWord(w):
+			add(upTo(i))
 			if hardMusicTag(next) || editionStart(next, musicWordAt(words, i+2)) {
-				add(i + 1)
+				add(upTo(i + 1))
 			}
-		} else if editionStart(w, next) || musicTagBefore(w, next) {
-			add(i)
+		case editionStart(w, next) || musicTagBefore(w, next):
+			add(upTo(i))
 		}
 	}
-	if len(out) < maxMusicReadings {
-		if group != "" {
-			add(len(words) - 1)
-		}
-		add(len(words))
+	if !ended {
+		add(upTo(end))
+		add(upTo(len(words)))
 	}
-	slices.Reverse(out)
+	// A name with neither hyphen nor group was always read this way.
+	if !other || group == "" && !strings.Contains(s, "-") {
+		add(region)
+	}
+	slices.SortStableFunc(out, func(a, b string) int { return len(b) - len(a) })
 	return out
+}
+
+// kbpsWord says a word is a bit rate: "320kbps", "320k", not "24K".
+func kbpsWord(w string) bool {
+	m := reMusicKbps.FindStringSubmatch(w)
+	if m == nil {
+		return false
+	}
+	n, _ := strconv.Atoi(m[1])
+	return musicBitrates[n] || !strings.HasSuffix(w, "k")
 }
 
 func musicWordAt(words []string, i int) string {
@@ -154,7 +209,7 @@ func musicTagBefore(w, next string) bool {
 func hardMusicTag(w string) bool {
 	_, source := musicSources[w]
 	_, format := musicFormats[w]
-	return w == "" || source || format || isYearWord(w) || reMusicKbps.MatchString(w) || reMusicDepth.MatchString(w)
+	return w == "" || source || format || isYearWord(w) || kbpsWord(w) || reMusicDepth.MatchString(w)
 }
 
 // editionStart says an edition of the same album starts at w ("Deluxe
@@ -170,10 +225,17 @@ func editionStart(w, next string) bool {
 	return false
 }
 
-// nameWord says a format word is written as part of a name: "Wave", "Ape" or
-// "Opus" (not "OPUS" or "opus") at the end of the words before the year.
-func nameWord(w, next string) bool {
-	return (w == "Wave" || w == "Ape" || w == "Opus") && (next == "" || isYearWord(next))
+// nameWord says a format word is part of a name: "Wave", "Ape" and "Opus" are
+// when they start it or a plain word follows them, and a "Wave" or "Ape" when
+// it ends the words before the year.
+func nameWord(w, next string, first bool) bool {
+	switch w {
+	case "Wave", "Ape":
+		return first || next == "" || isYearWord(next) || !hardMusicTag(next)
+	case "Opus":
+		return first || !hardMusicTag(next)
+	}
+	return false
 }
 
 // cutEdition takes an edition off the end of the words before the tags.
@@ -188,14 +250,21 @@ func cutEdition(s string) (name, edition string) {
 }
 
 // cutDiscography gives the artist of a discography with no clear split: the
-// words before "Discography" and before a "Complete" or "Full" in front of it.
+// words before "Discography", before a "Complete" or "Full" in front of it and
+// before its years. "Complete Discography" with one year is an album.
 func cutDiscography(reading string) (string, bool) {
 	words := strings.Fields(reading)
 	for i := 1; i < len(words); i++ {
 		switch musicWordAt(words, i) {
 		case "discography", "discografia", "diskografie":
+			if musicWordAt(words, i-1) == "complete" && len(slices.DeleteFunc(slices.Clone(words), func(w string) bool { return !isYearWord(w) })) == 1 {
+				return "", false
+			}
 			for i > 1 && slices.Contains([]string{"complete", "full", "studio", "the"}, musicWordAt(words, i-1)) {
 				i--
+			}
+			if i > 2 && isYearWord(words[i-1]) && isYearWord(words[i-2]) {
+				i -= 2
 			}
 			return strings.Join(words[:i], " "), true
 		}

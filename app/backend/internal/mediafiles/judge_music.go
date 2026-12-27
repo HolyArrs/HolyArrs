@@ -157,11 +157,22 @@ type AlbumRef struct {
 // clear split; the alternative readings are tried too.
 func albumNames(p releasename.Result, artist string) []string {
 	m := p.Music
-	out := []string{m.Album}
+	var out []string
+	split := sameArtist(artist, releasename.CleanName(m.Artist))
+	other := false // only another split of the name gives this artist
 	for _, a := range m.Alts {
 		if sameArtist(artist, releasename.CleanName(a.Artist)) {
 			out = append(out, a.Album)
+			other = other || !split
 		}
+	}
+	if !other {
+		// The longer album name first ("Tubular Bells 2003").
+		i := 0
+		for i < len(out) && len(out[i]) > len(m.Album) {
+			i++
+		}
+		out = slices.Insert(out, i, m.Album)
 	}
 	return append(out, albumsAfter(m.Readings, artist)...)
 }

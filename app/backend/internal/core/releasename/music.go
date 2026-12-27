@@ -36,8 +36,6 @@ var (
 	reMusicYearRange     = regexp.MustCompile(`\b((?:19|20)\d\d) ?- ?((?:19|20)\d\d)\b`)
 	reMusicKbps          = regexp.MustCompile(`^(\d{2,3}) ?(?:kbps|kbit|kbits|k)$`)
 	reMusicWord          = regexp.MustCompile(`[a-z0-9]+(?:\.[0-9]+)?`)
-	// A number before a year ("Adele.25.2015") is not a decimal ("44.1").
-	reDotBeforeYear = regexp.MustCompile(`(\d)\.((?:19|20)\d\d(?:\D|$))`)
 	// A leading "For someone: " (a usenet poster's dedication).
 	reMusicForPrefix = regexp.MustCompile(`(?i)^for [^\s:\-]{1,40}: +`)
 )
@@ -148,7 +146,7 @@ func musicTagWord(w string) bool {
 	if _, ok := musicEditions[w]; ok {
 		return true
 	}
-	if musicOther[w] || reMusicKbps.MatchString(w) {
+	if musicOther[w] || kbpsWord(w) {
 		return true
 	}
 	if n, err := strconv.Atoi(w); err == nil && musicBitrates[n] && n >= 128 {
@@ -205,7 +203,7 @@ func musicAllTags(s string) bool {
 }
 
 // musicNormalise turns underscores, and dots used as spaces, into spaces;
-// a dot between digits (44.1) stays.
+// the dot of a sample rate (44.1) stays.
 func musicNormalise(s string) string {
 	// Whether dots stand for spaces is read before underscores become spaces.
 	dotted := !strings.Contains(s, " ")
@@ -214,18 +212,6 @@ func musicNormalise(s string) string {
 		return strings.Join(strings.Fields(dotsToSpaces(s)), " ")
 	}
 	return spaceDottedWords(strings.Join(strings.Fields(s), " "))
-}
-
-// dotsToSpaces turns dots into spaces; a dot between digits (44.1) stays.
-func dotsToSpaces(s string) string {
-	b := []byte(reDotBeforeYear.ReplaceAllString(s, "$1 $2"))
-	for i, c := range b {
-		if c != '.' || i > 0 && i < len(b)-1 && b[i-1] >= '0' && b[i-1] <= '9' && b[i+1] >= '0' && b[i+1] <= '9' {
-			continue
-		}
-		b[i] = ' '
-	}
-	return string(b)
 }
 
 // parseMusic reads an album Release name (pick-rules.md 2.5 step 6).
@@ -296,7 +282,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 		r.Notes = append(r.Notes, "the name is very long; only its first 2048 characters were read")
 	}
-	scored, dotted := strings.Contains(s, "_"), !strings.ContainsAny(s, " _")
+	scored := strings.Contains(s, "_")
 	s = musicNormalise(s)
 
 	var artist, album string
@@ -335,7 +321,7 @@ func parseMusic(name string, h Hints) Result {
 			tags = append(tags, seg)
 		}
 		m.Conf = Sure
-	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && (scored || !tagsSetOff(strings.TrimSuffix(s, "-"+group), dotted)) {
+	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && (scored || !tagsSetOff(segs[1])) {
 		m.Scene = true
 		if last := segs[len(segs)-1]; len(segs) >= 3 && !strings.ContainsAny(last, " ()[]") && !musicAllTags(last) {
 			r.Group = sure(last)
@@ -373,12 +359,12 @@ func parseMusic(name string, h Hints) Result {
 		// No clear split: the words before the tags, read as artist and
 		// album together; the matcher tries every split.
 		artist, tags = musicAlbumRegion(body)
+		m.Conf = Guess
+		m.Readings = musicReadings(s, artist, group)
 		var edition string
 		if artist, edition = cutEdition(artist); edition != "" {
 			tags = append(tags, edition)
 		}
-		m.Conf = Guess
-		m.Readings = musicReadings(s, group)
 		if group != "" {
 			r.Group = sure(group)
 		}
@@ -400,8 +386,12 @@ func parseMusic(name string, h Hints) Result {
 		r.Kind = sure(KindDiscography)
 		album = ""
 	}
-	// "Album Opus" may be the album and its format.
-	if k := strings.LastIndexByte(album, ' '); k > 0 && nameWord(album[k+1:], "") {
+	// "Album 2003 2003": the first year may be the end of the album's name.
+	if t := strings.Fields(strings.Join(tags, " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && isYearWord(t[1]) {
+		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album + " " + t[0]})
+	}
+	// "Album Wave" may be the album and its format.
+	if k := strings.LastIndexByte(album, ' '); k > 0 && nameWord(album[k+1:], "", false) {
 		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album[:k]})
 	}
 	// A plain note at the end of the album ("Album (Mixed By Steven Wilson)")
@@ -564,12 +554,12 @@ func musicAlbumRegion(s string) (string, []string) {
 			first := len(name) == 0 && k == 0
 			_, isSource := musicSources[lw]
 			_, isFormat := musicFormats[lw]
-			isFormat = isFormat && (first || !nameWord(w, musicWordAt(words, k+1)))
+			isFormat = isFormat && !nameWord(w, musicWordAt(words, k+1), first)
 			last := k == len(words)-1
 			// A disc count ("2CD") is a tag wherever it stands after the first word.
 			stop := !first && reMusicDiscWord.MatchString(lw) && (last || musicTagWord(strings.ToLower(words[k+1]))) ||
 				!first && reMusicDiscCountWord.MatchString(lw) ||
-				!first && isYearWord(lw) || isFormat || reMusicKbps.MatchString(lw) || reMusicDepth.MatchString(lw) ||
+				!first && isYearWord(lw) || isFormat || kbpsWord(lw) || reMusicDepth.MatchString(lw) ||
 				isSource && !first && (last || musicTagWord(strings.ToLower(words[k+1])) || isYearWord(strings.ToLower(words[k+1])))
 			if stop {
 				stopped = true

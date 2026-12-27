@@ -60,10 +60,25 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"alt-J.An.Awesome.Wave.2012.FLAC-GRP", "alt-J", "An Awesome Wave"},
 		{"alt-J - An Awesome Wave (2012) [FLAC]", "alt-J", "An Awesome Wave"},
 		{"alt-J - An Awesome Wave.2012.MP3.[320kbps]-EICHBAUM", "alt-J", "An Awesome Wave"},
+		{"Eric Prydz - Opus (2016) [FLAC]", "Eric Prydz", "Opus"},
 		{"Artist - Album Opus", "Artist", "Album"},
 		{"Artist - Album OPUS 2019", "Artist", "Album"},
 		// The format is the file's ending, with no group.
 		{"JAY-Z.The.Blueprint.2001.WEB.FLAC", "JAY-Z", "The Blueprint"},
+		{"Jay-Z.The.Black.Album.(2003).FLAC", "JAY-Z", "The Black Album"},
+		{"Jay-Z.The.Black.Album.2003.320kbps-GRP", "JAY-Z", "The Black Album"},
+		// Numbers next to each other.
+		{"Rush.2112.2CD.1976.FLAC-GRP", "Rush", "2112"},
+		{"Drake.Take.Care.2011.24-44.1.FLAC-GRP", "Drake", "Take Care"},
+		{"Bruno Mars-24K Magic-2016 FLAC", "Bruno Mars", "24K Magic"},
+		{"The 1975-Being Funny in a Foreign Language-2022 FLAC", "The 1975", "Being Funny in a Foreign Language"},
+		// Tags of every kind end the album's name.
+		{"Pink Floyd The Wall (50th Anniversary Edition) 2023 FLAC", "Pink Floyd", "The Wall"},
+		{"Drake Take Care WEB V0 2011", "Drake", "Take Care"},
+		{"Drake Take Care [320]", "Drake", "Take Care"},
+		{"Drake_Views_[24-96]", "Drake", "Views"},
+		{"Air.Moon.Safari.Opus.128", "Air", "Moon Safari"},
+		{"Minor Threat Complete Discography 1989 FLAC", "Minor Threat", "Complete Discography"},
 	} {
 		if got := readMusic(c.name, c.artist, c.album); got != c.album {
 			t.Errorf("%s: got %q, want %q", c.name, got, c.album)
@@ -83,6 +98,13 @@ func TestMusicNamesStillRefused(t *testing.T) {
 		{"ACDC.Rock.or.Bust.Live.At.Wembley.2014-GRP", "AC/DC", "Rock or Bust"},
 		{"Adele.25.Bonus.Disc.2015.FLAC-GRP", "Adele", "25"},
 		{"ACDC_Revival-Rock_or_Bust-WEB-FLAC-2014-GRP", "AC/DC", "Rock or Bust"},
+		{"The-1975-Notes_on_a_Conditional_Form-WEB-2020-GRP", "The 1975", "The 1975"},
+		// Another recording, or a film, said after the year.
+		{"Portishead.Dummy.1994.Live.At.Glastonbury.FLAC-GRP", "Portishead", "Dummy"},
+		{"Slipknot.Iowa.Deluxe.Edition.Demos.2001.FLAC-GRP", "Slipknot", "Iowa"},
+		{"Drake.Views.2016.Karaoke.FLAC-GRP", "Drake", "Views"},
+		{"Pink.Floyd.The.Wall.1982.1080p.BluRay.FLAC.x264-GRP", "Pink Floyd", "The Wall"},
+		{"Pink Floyd The Wall 1982 1080p BluRay x264-GRP", "Pink Floyd", "The Wall"},
 		{"Taylor.Swift.1989.Tribute.2014.FLAC-GRP", "Taylor Swift", "1989"},
 		{"Taylor.Swift.1989.Live.At.Wembley.2014-GRP", "Taylor Swift", "1989"},
 		{"Artist.Hits.Tape.Two.2019.FLAC-GRP", "Artist", "Hits"},
@@ -130,9 +152,14 @@ func TestArtistNameAsWrittenWins(t *testing.T) {
 
 // "Wave" in an album's name does not make an MP3 lossless.
 func TestFormatNotReadFromTheAlbumName(t *testing.T) {
-	p := releasename.Parse("alt-J - An Awesome Wave (2012) [MP3 320]", releasename.Hints{Music: true})
-	if m := p.Music; m.Format != "mp3" || m.Lossless {
-		t.Fatalf("format %s, lossless %v", m.Format, m.Lossless)
+	for _, name := range []string{"alt-J - An Awesome Wave (2012) [MP3 320]", "The.Wave.Pictures.Instant.Coffee.Baby.2008.MP3.320-GRP", "ACDC.Rock.or.Bust.2014.MP3.320-GRP"} {
+		p := releasename.Parse(name, releasename.Hints{Music: true})
+		if m := p.Music; m.Format != "mp3" || m.Lossless || m.Bitrate != 320 {
+			t.Errorf("%s: format %s, lossless %v, %d kbps", name, m.Format, m.Lossless, m.Bitrate)
+		}
+	}
+	if m := releasename.Parse("Radiohead - Kid A Opus 2000 160kbps", releasename.Hints{Music: true}).Music; m.Format != "opus" {
+		t.Errorf("format %q, want opus", m.Format)
 	}
 }
 
@@ -157,7 +184,8 @@ func TestHTMLCodesInShowAndMovieNames(t *testing.T) {
 }
 
 func TestDottedDiscography(t *testing.T) {
-	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC"} {
+	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC", "AC.DC.Discography.1975-2014.MP3.320-GRP",
+		"AC DC (1975-2014) Discography FLAC", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
 		p := releasename.Parse(name, releasename.Hints{Music: true})
 		m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "AC/DC"}})
 		if p.Kind.Value != releasename.KindDiscography || m.Title == nil {
@@ -206,7 +234,7 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 		{"AC/DC - Rock or Bust (2015) [FLAC]", []AlbumRef{single, album}, 2},
 		{"AC/DC - Rock or Bust (2024 Remaster) [FLAC]", []AlbumRef{single, album}, 2},
 		{"AC/DC - Rock or Bust (Single) (2014) [FLAC]", []AlbumRef{album, single}, 1},
-		{"ACDC-Rock_or_Bust-CDS-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
+		{"ACDC-Rock_or_Bust-(Single)-WEB-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
 		// The year still decides first.
 		{"AC/DC - Rock or Bust (1979) [FLAC]", []AlbumRef{album, oldEP}, 5},
 		// The album listed twice with nothing to tell the two apart: the first.
@@ -221,6 +249,17 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 		}
 		if got != c.want {
 			t.Errorf("%s: album %d, want %d (%s)", c.name, got, c.want, why)
+		}
+	}
+}
+
+// Of "Tubular Bells" and "Tubular Bells 2003", two years name the second.
+func TestAlbumNameEndingInAYear(t *testing.T) {
+	albums := []AlbumRef{{PartID: 1, Name: "Tubular Bells", Year: 1973}, {PartID: 2, Name: "Tubular Bells 2003", Year: 2003}}
+	for _, name := range []string{"Mike Oldfield - Tubular Bells 2003.2003.MP3.[320kbps]-EICHBAUM", "Mike.Oldfield.Tubular.Bells.2003.2003.MP3.320-GRP"} {
+		a, _, why := MatchAlbum(releasename.Parse(name, releasename.Hints{Music: true}), "Mike Oldfield", albums)
+		if a == nil || a.PartID != 2 {
+			t.Errorf("%s: %+v %s", name, a, why)
 		}
 	}
 }

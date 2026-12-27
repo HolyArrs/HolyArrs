@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -16,27 +17,40 @@ var artistPunctuation = strings.NewReplacer("/", "", "⚡", "", "-", "", "‐", 
 // dropped as well as written apart.
 func artistForms(name string) []string {
 	forms := releasename.NameForms(name)
-	if !strings.ContainsAny(name, "/⚡-‐+") {
-		return forms
-	}
-	// "+" is written "and" ("Florence + The Machine").
-	for _, other := range []string{artistPunctuation.Replace(name), strings.ReplaceAll(name, "+", " and ")} {
-		if other == name {
-			continue
-		}
-		if c := releasename.CleanName(other); len([]rune(c)) > 2 && !slices.Contains(forms, c) {
-			forms = append(slices.Clone(forms), c)
-		}
+	if extra := punctuationForms(name); len(extra) > 0 {
+		return append(slices.Clone(forms), extra...)
 	}
 	return forms
 }
+
+// punctuationForms are the forms NameForms does not have, kept per name since a
+// feed is matched with every artist.
+func punctuationForms(name string) []string {
+	if !strings.ContainsAny(name, "/⚡-‐+") {
+		return nil
+	}
+	if f, ok := punctuationKept.Load(name); ok {
+		return f.([]string)
+	}
+	var out []string
+	// "+" is written "and" ("Florence + The Machine").
+	for _, other := range []string{artistPunctuation.Replace(name), strings.ReplaceAll(name, "+", " and ")} {
+		if c := releasename.CleanName(other); other != name && len([]rune(c)) > 2 && !slices.Contains(releasename.NameForms(name), c) {
+			out = append(out, c)
+		}
+	}
+	punctuationKept.Store(name, out)
+	return out
+}
+
+var punctuationKept sync.Map // name -> []string
 
 // artistNamed finds the library artist a clean name calls, by name or alias,
 // and the alias used ("" for the name). A name as written wins over one with
 // its punctuation dropped ("Ingrid" before "In-Grid"), and a discography, with
 // no album to check, takes only the name as written.
 func artistNamed(lib []TitleRef, want string, discography bool) (*TitleRef, string) {
-	passes := []func(string, string) bool{releasename.SameName, sameArtist}
+	passes := []func(string, string) bool{releasename.SameName, func(name, want string) bool { return slices.Contains(punctuationForms(name), want) }}
 	if discography {
 		passes = passes[:1]
 	}
@@ -61,7 +75,7 @@ func artistNamed(lib []TitleRef, want string, discography bool) (*TitleRef, stri
 
 // sameArtist is releasename.SameName for an artist's name.
 func sameArtist(name, want string) bool {
-	return releasename.SameName(name, want) || slices.Contains(artistForms(name), want)
+	return releasename.SameName(name, want) || slices.Contains(punctuationForms(name), want)
 }
 
 // artistAtStart finds the artist whose name starts a name with no clear
@@ -109,7 +123,7 @@ func albumsAfter(readings []string, artist string) []string {
 }
 
 var (
-	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])(?:single|cds|cdm)(?:[^a-z]|$)`)
+	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])single(?:[^a-z]|$)`)
 	reSaysEP     = regexp.MustCompile(`(?i)(?:^|[^a-z])ep(?:[^a-z]|$)`)
 )
 
