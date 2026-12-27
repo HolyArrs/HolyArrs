@@ -73,8 +73,11 @@ func TestMovieInTwoFilesIsHeldAndSaysSo(t *testing.T) {
 			w := setup(t)
 			var seen []string
 			for i, secs := range c.secs {
-				n := []string{"CD01.mp4", "CD02.mp4"}[i]
+				n := []string{"Dune Part Two (2024)/CD01.mp4", "Dune Part Two (2024)/CD02.mp4"}[i]
 				data := mp4Lasting(secs)
+				if err := os.MkdirAll(filepath.Join(w.dl, "Dune Part Two (2024)"), 0o755); err != nil {
+					t.Fatal(err)
+				}
 				if err := os.WriteFile(filepath.Join(w.dl, n), data, 0o600); err != nil {
 					t.Fatal(err)
 				}
