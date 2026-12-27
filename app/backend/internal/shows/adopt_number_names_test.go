@@ -72,7 +72,36 @@ func TestMapEpisodeFilesNumberNames(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			_, want, _ := one(c.s, c.n, "", c.file)
+			for k, w := range want {
+				w.check = checkAgree
+				want[k] = w
+			}
 			checkMapped(t, numberNamed(c.s, c.eps), "aired", want)
 		})
+	}
+}
+
+// What the number-name rules (#2967) still leave alone, or move by name.
+func TestMapEpisodeFilesNumberNamesStrict(t *testing.T) {
+	xfiles := numberNamed(6, map[int]string{4: "Dreamland (1)", 5: "Dreamland II (2)", 6: "Triangle"})
+	for _, c := range []struct {
+		name string
+		show metadata.Show
+		want map[string]fileWant
+	}{
+		{"the other part number goes to the other part", xfiles, map[string]fileWant{
+			"Lab Show - S06E05 - Dreamland (1) WEBDL-1080p.mkv": {eps: []string{"S06E04"}, check: checkByName}}},
+		{"a part the show lacks", xfiles, map[string]fileWant{
+			"Lab Show - S06E05 - Dreamland (3) WEBDL-1080p.mkv": {check: checkDisagree, why: "which no episode here is called"}}},
+		{"a part of another story", xfiles, map[string]fileWant{
+			"Lab Show - S06E05 - Triangle (2) WEBDL-1080p.mkv": {eps: []string{"S06E06"}, check: checkByName}}},
+		{"a cut name that is only the start of the name", numberNamed(6, map[int]string{11: "Iffy...", 12: "If Only"}), map[string]fileWant{
+			"Lab Show - S06E11 - If… WEBDL-1080p.mkv": {check: checkDisagree, why: "which no episode here is called"}}},
+		{"a number name that is another episode's number", numberNamed(7, map[int]string{8: "100", 9: "101"}), map[string]fileWant{
+			"Lab Show - S07E08 - 101 WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
+		{"a real name over a stand-in", numberNamed(1, map[int]string{2: "Episode 2"}), map[string]fileWant{
+			"Lab Show - S01E02 - The Real Name WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
+	} {
+		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, "aired", c.want) })
 	}
 }
