@@ -1,0 +1,76 @@
+package mediafiles
+
+import (
+	"slices"
+	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+)
+
+// artistPunctuation is what release names drop from an artist's name by
+// running its letters together ("ACDC" for AC/DC, "Blink182").
+var artistPunctuation = strings.NewReplacer("/", "", "⚡", "", "-", "", "‐", "")
+
+// artistForms are the clean forms of an artist's name, its punctuation
+// dropped as well as written apart.
+func artistForms(name string) []string {
+	forms := releasename.NameForms(name)
+	if j := artistPunctuation.Replace(name); j != name {
+		if c := releasename.CleanName(j); len([]rune(c)) > 2 && !slices.Contains(forms, c) {
+			return append(slices.Clone(forms), c)
+		}
+	}
+	return forms
+}
+
+// sameArtist is releasename.SameName for an artist's name.
+func sameArtist(name, want string) bool {
+	return releasename.SameName(name, want) || slices.Contains(artistForms(name), want)
+}
+
+// guessReadings are the clean readings of a name with no clear split.
+func guessReadings(m *releasename.MusicInfo) []string {
+	out := []string{releasename.CleanName(m.Artist)}
+	for _, a := range m.Alts {
+		if a.Album == "" {
+			out = append(out, releasename.CleanName(a.Artist))
+		}
+	}
+	return out
+}
+
+// artistAtStart finds the artist whose name starts a name with no clear
+// split, the longest name first ("Bad Company" before "Bad"). A discography
+// names no album to check the rest against, so nothing but the word
+// "discography" may follow the artist.
+func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
+	var best *TitleRef
+	longest := 0
+	for _, whole := range guessReadings(p.Music) {
+		for i := range lib {
+			t := &lib[i]
+			if t.Kind != "artist" {
+				continue
+			}
+			for _, n := range artistForms(t.Name) {
+				rest, ok := strings.CutPrefix(whole+" ", n+" ")
+				if n == "" || !ok || len(n) <= longest || p.Kind.Value == releasename.KindDiscography && !onlyDiscographyWords(rest) {
+					continue
+				}
+				best, longest = t, len(n)
+			}
+		}
+	}
+	return best
+}
+
+func onlyDiscographyWords(s string) bool {
+	for _, w := range strings.Fields(s) {
+		switch w {
+		case "discography", "discografia", "diskografie", "complete", "the", "full":
+		default:
+			return false
+		}
+	}
+	return true
+}

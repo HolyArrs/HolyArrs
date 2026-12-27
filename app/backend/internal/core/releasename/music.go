@@ -202,20 +202,23 @@ func musicAllTags(s string) bool {
 // musicNormalise turns underscores, and dots used as spaces, into spaces;
 // a dot between digits (44.1) stays.
 func musicNormalise(s string) string {
-	dotsAreSpaces := !strings.Contains(s, " ")
+	s = strings.ReplaceAll(s, "_", " ")
+	if !strings.Contains(s, " ") {
+		return strings.Join(strings.Fields(dotsToSpaces(s)), " ")
+	}
+	return spaceDottedWords(strings.Join(strings.Fields(s), " "))
+}
+
+// dotsToSpaces turns dots into spaces; a dot between digits (44.1) stays.
+func dotsToSpaces(s string) string {
 	b := []byte(s)
 	for i, c := range b {
-		switch {
-		case c == '_':
-			b[i] = ' '
-		case c == '.' && dotsAreSpaces:
-			if i > 0 && i < len(b)-1 && b[i-1] >= '0' && b[i-1] <= '9' && b[i+1] >= '0' && b[i+1] <= '9' {
-				continue
-			}
-			b[i] = ' '
+		if c != '.' || i > 0 && i < len(b)-1 && b[i-1] >= '0' && b[i-1] <= '9' && b[i+1] >= '0' && b[i+1] <= '9' {
+			continue
 		}
+		b[i] = ' '
 	}
-	return strings.Join(strings.Fields(string(b)), " ")
+	return string(b)
 }
 
 // parseMusic reads an album Release name (pick-rules.md 2.5 step 6).
@@ -225,7 +228,7 @@ func parseMusic(name string, h Hints) Result {
 	m := &MusicInfo{Conf: Unknown}
 	r.Music = m
 	flags := map[string]bool{}
-	s := strings.TrimSpace(name)
+	s := strings.TrimSpace(decodeHTMLCodes(name))
 	if n := sitePrefixLen(s); n > 0 {
 		s = s[n:]
 		flags["site_prefix"] = true
@@ -299,6 +302,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 		lead, s = append(lead, inner), rest
 	}
+	segs := splitScene(s)
 	if i := strings.Index(s, " - "); i > 0 {
 		artist = strings.TrimSpace(s[:i])
 		rest := s[i+3:]
@@ -308,9 +312,9 @@ func parseMusic(name string, h Hints) Result {
 			r.Group = sure(rest[j+1:])
 			rest = rest[:j]
 		}
-		segs := strings.Split(rest, " - ")
-		album, tags = musicAlbumRegion(segs[0])
-		for _, seg := range segs[1:] {
+		parts := strings.Split(rest, " - ")
+		album, tags = musicAlbumRegion(parts[0])
+		for _, seg := range parts[1:] {
 			if len(tags) == 0 && !musicAllTags(seg) && !musicTagStart(seg) {
 				// More of the album name: "Album - Part Two".
 				a, t := musicAlbumRegion(seg)
@@ -321,7 +325,7 @@ func parseMusic(name string, h Hints) Result {
 			tags = append(tags, seg)
 		}
 		m.Conf = Sure
-	} else if segs := splitScene(s); len(segs) >= 2 {
+	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) {
 		m.Scene = true
 		if last := segs[len(segs)-1]; len(segs) >= 3 && !strings.ContainsAny(last, " ()[]") && !musicAllTags(last) {
 			r.Group = sure(last)
@@ -357,6 +361,12 @@ func parseMusic(name string, h Hints) Result {
 		a, t := musicAlbumRegion(s)
 		artist, tags = a, t
 		m.Conf = Guess
+		if g := sceneGroup(segs); g != "" {
+			r.Group = sure(g)
+		}
+		if l := longerArtistReading(s); l != "" {
+			m.Alts = append(m.Alts, MusicAlt{Artist: l})
+		}
 	}
 	artist = strings.TrimSpace(artist)
 	album = strings.TrimSpace(album)

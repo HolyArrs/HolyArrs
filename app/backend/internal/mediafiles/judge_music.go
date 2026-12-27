@@ -123,11 +123,11 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 			if t.Kind != "artist" {
 				continue
 			}
-			if releasename.SameName(t.Name, want) {
+			if sameArtist(t.Name, want) {
 				return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by clean name"}
 			}
 			for _, a := range t.Aliases {
-				if releasename.SameName(a, want) {
+				if sameArtist(a, want) {
 					return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s by its other name %s", t.Name, a)}
 				}
 			}
@@ -136,17 +136,8 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 	// No clear split ("Artist Album 2019 FLAC"): the words may start with
 	// an artist's name.
 	if m.Conf == releasename.Guess {
-		whole := releasename.CleanName(m.Artist)
-		for i := range lib {
-			t := &lib[i]
-			if t.Kind != "artist" {
-				continue
-			}
-			for _, n := range releasename.NameForms(t.Name) {
-				if n != "" && strings.HasPrefix(whole+" ", n+" ") {
-					return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by the start of the name"}
-				}
-			}
+		if t := artistAtStart(p, lib); t != nil {
+			return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by the start of the name"}
 		}
 	}
 	if m.Various {
@@ -173,16 +164,17 @@ func albumNames(p releasename.Result, artist string) []string {
 	m := p.Music
 	out := []string{m.Album}
 	for _, a := range m.Alts {
-		if releasename.SameName(artist, releasename.CleanName(a.Artist)) {
+		if a.Album != "" && sameArtist(artist, releasename.CleanName(a.Artist)) {
 			out = append(out, a.Album)
 		}
 	}
 	if m.Conf == releasename.Guess {
-		whole := releasename.CleanName(m.Artist)
-		for _, n := range releasename.NameForms(artist) {
-			if rest, ok := strings.CutPrefix(whole, n+" "); ok && n != "" {
-				out = append(out, rest)
-				break
+		for _, whole := range guessReadings(m) {
+			for _, n := range artistForms(artist) {
+				if rest, ok := strings.CutPrefix(whole, n+" "); ok && n != "" {
+					out = append(out, rest)
+					break
+				}
 			}
 		}
 	}
