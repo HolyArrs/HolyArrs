@@ -169,7 +169,7 @@ A plugin can change what is imported, for example by re-encoding the video. The 
 
 The job's `files` are everything in the download. `import_files` are the ones HolyArrs would import as it stands: the videos and the side files that go with them. Work on those only. It is empty when HolyArrs would not import every part the download was taken for, such as a fake, a sample or a file still being copied, so answer `pass`.
 
-`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual. It is enough to hand back what `import_files` listed. If HolyArrs would not import what you hand back for everything the download was taken for, it imports the originals. A plugin that is turned off or removed while waiting is no longer waited for.
+`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual. It is enough to hand back what `import_files` listed. A plugin that also runs on HolyArrs 1.4.8 to 1.4.16 should copy over the download's other videos too: those versions forget a video no episode fits. If HolyArrs would not import what you hand back for everything the download was taken for, it imports the originals. A plugin that is turned off or removed while waiting is no longer waited for.
 
 ## File change hook
 
@@ -614,7 +614,7 @@ HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reache
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 
-In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The image has no system libraries: a plugin brings its own glibc.
+In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The image has no system libraries: a plugin brings its own glibc, and that goes by the rules for [compiled programs](https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/making-plugins.md#compiled-programs).
 
 ## Developer mode
 
@@ -653,7 +653,7 @@ Plugins are served from `https://api.holyarrs.com/addons/plugins/`, backed by th
 - `blocklist.json`: the signed list of blocked versions, shared by every CPU type.
 - `plugins-test.json`, `plugins-test-linux-arm64.json` and `plugins-test-linux-arm-v7.json`: the signed lists of test versions, with their own counter. Only there after a `--test` publish.
 - `plugins/<id>/<version>/manifest.json` and `plugins/<id>/<version>/plugin` (linux/amd64), and `plugins/<id>/<version>/<platform>/...` for `linux-arm64` and `linux-arm-v7`.
-- `source/<id>/<version>.tar.xz`: the exact source each version was built from.
+- `source/<id>/<version>.tar.xz`: the source of the plugin's own repo that each version was built from. It holds what is committed there, not programs or source the build pulls in from elsewhere.
 
 Every version is built for the same CPU types as the app image. HolyArrs reads the list for the machine it runs on and installs that build. The amd64 files keep the first layout, so older apps still find them.
 

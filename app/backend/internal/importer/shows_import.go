@@ -163,6 +163,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	plan = append(plan, bad...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	plan = keepLeft(ctx, plan)
 	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
