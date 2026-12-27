@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 
@@ -103,6 +104,39 @@ func albumsAfter(readings []string, artist string) []string {
 				break
 			}
 		}
+	}
+	return out
+}
+
+var (
+	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])(?:single|cds|cdm)(?:[^a-z]|$)`)
+	reSaysEP     = regexp.MustCompile(`(?i)(?:^|[^a-z])ep(?:[^a-z]|$)`)
+)
+
+// ofNamedType keeps, of same-named albums, singles and EPs, the kind the name
+// means: the album unless it says single or EP. When a type is unknown or none
+// is of that kind, all are kept.
+func ofNamedType(same []*AlbumRef, name string) []*AlbumRef {
+	if len(same) < 2 {
+		return same
+	}
+	want := "album"
+	if reSaysSingle.MatchString(name) {
+		want = "single"
+	} else if reSaysEP.MatchString(name) {
+		want = "ep"
+	}
+	var out []*AlbumRef
+	for _, a := range same {
+		if a.Type == "" {
+			return same
+		}
+		if a.Type == want {
+			out = append(out, a)
+		}
+	}
+	if len(out) == 0 {
+		return same
 	}
 	return out
 }

@@ -141,7 +141,11 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 type AlbumRef struct {
 	PartID int64
 	Name   string
-	Year   int // 0: no release date
+	Year   int    // 0: no release date
+	Type   string // album, ep, single, ...; "" when unknown
+	// Variant is what sets it apart from an album of the same name: its extra
+	// kinds (live, compilation) and the details source's note.
+	Variant string
 	// Editions are the names of the album's Pressings ("The Great Divide:
 	// The Last Of The Bugs" under "The Great Divide"), tried when no album
 	// is called what the name says.
@@ -163,8 +167,9 @@ func albumNames(p releasename.Result, artist string) []string {
 }
 
 // MatchAlbum finds the album of the matched artist a music name holds. A
-// year tells same-named albums apart; a different year alone (a later
-// remaster) only warns. It returns the album, a warning and, when none
+// year tells same-named albums apart, then whether the name says single or EP;
+// of the same album listed twice, the first in albums is taken. A different
+// year alone (a later remaster) only warns. It returns the album, a warning and, when none
 // matches, why.
 func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumRef, string, string) {
 	if p.Music == nil {
@@ -200,6 +205,9 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		edition = true
 	}
 	y := p.Year.Value
+	if y == 0 || !slices.ContainsFunc(cands, func(a *AlbumRef) bool { return a.Year-y <= 1 && y-a.Year <= 1 }) {
+		cands = ofNamedType(cands, p.Original) // no year to go by
+	}
 	switch {
 	case len(cands) == 0 && p.Music.Album == "":
 		return nil, "", "the name gives no album"
@@ -225,22 +233,27 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 				out = append(out, a)
 			}
 		}
+		out = ofNamedType(out, p.Original)
+		// The same album twice, with nothing to tell the two apart.
+		if len(out) > 1 && !slices.ContainsFunc(out, func(a *AlbumRef) bool { return a.Type != "album" || a.Variant != "" || a.Year != out[0].Year }) {
+			out = out[:1]
+		}
 		return out, len(out) > 0
 	}
 	if same, ok := pick(func(a *AlbumRef) bool { return a.Year == y }); ok {
 		if len(same) > 1 {
-			return nil, "", fmt.Sprintf("%d albums are called %q and came out in %d; the name does not tell them apart", len(same), p.Music.Album, y)
+			return nil, "", fmt.Sprintf("%d albums are called %q and came out in %d; the name does not tell them apart", len(same), same[0].Name, y)
 		}
 		return same[0], "", ""
 	}
 	if near, ok := pick(func(a *AlbumRef) bool { d := a.Year - y; return d == 1 || d == -1 }); ok {
 		if len(near) > 1 {
-			return nil, "", fmt.Sprintf("%d albums are called %q and came out a year from %d; the name does not tell them apart", len(near), p.Music.Album, y)
+			return nil, "", fmt.Sprintf("%d albums are called %q and came out a year from %d; the name does not tell them apart", len(near), near[0].Name, y)
 		}
 		a := near[0]
 		return a, fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year), ""
 	}
-	return nil, "", fmt.Sprintf("%d albums are called %q and the name gives no year that tells them apart", len(cands), p.Music.Album)
+	return nil, "", fmt.Sprintf("%d albums are called %q and the name gives no year that tells them apart", len(cands), cands[0].Name)
 }
 
 // joinNotes joins the warnings that are not empty.

@@ -363,6 +363,17 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 		if p.ReleaseDate != nil {
 			a.Year = p.ReleaseDate.Year()
 		}
+		if p.ReleaseType != nil {
+			a.Type = *p.ReleaseType
+		}
+		a.Variant = strings.Join(p.SecondaryTypes, " ")
+		if p.Disambiguation != nil {
+			a.Variant = strings.TrimSpace(a.Variant + " " + *p.Disambiguation)
+		}
+		if p.ID == part.ID { // the album searched for goes before a twin of it
+			set.albums = slices.Insert(set.albums, 0, a)
+			continue
+		}
 		set.albums = append(set.albums, a)
 	}
 	its, err := mediafiles.TracksOfPart(ctx, db, part.ID)

@@ -185,3 +185,42 @@ func TestLongerAlbumNameWins(t *testing.T) {
 		t.Fatalf("%+v %s", a, why)
 	}
 }
+
+// An album and its title track's single share a name, often a year too ("Rock
+// or Bust"): a name that does not say single or EP means the album.
+func TestAlbumAndSingleOfTheSameName(t *testing.T) {
+	single := AlbumRef{PartID: 1, Name: "Rock or Bust", Year: 2014, Type: "single"}
+	album := AlbumRef{PartID: 2, Name: "Rock or Bust", Year: 2014, Type: "album"}
+	twin := AlbumRef{PartID: 3, Name: "Rock or Bust", Year: 2014, Type: "album"}
+	live := AlbumRef{PartID: 4, Name: "Rock or Bust", Year: 2014, Type: "album", Variant: "live"}
+	oldEP := AlbumRef{PartID: 5, Name: "Rock or Bust", Year: 1979, Type: "ep"}
+	later := AlbumRef{PartID: 6, Name: "Rock or Bust", Year: 2020, Type: "album"}
+	for _, c := range []struct {
+		name   string
+		albums []AlbumRef
+		want   int64 // 0: refused
+	}{
+		{"AC/DC - Rock or Bust (2014) [FLAC]", []AlbumRef{single, album}, 2},
+		{"ACDC.Rock.or.Bust.2014.FLAC[16bit.44.1kHz]-RmKv", []AlbumRef{single, album}, 2},
+		{"ACDC.Rock.or.Bust.FLAC-GRP", []AlbumRef{single, album}, 2},
+		{"AC/DC - Rock or Bust (2015) [FLAC]", []AlbumRef{single, album}, 2},
+		{"AC/DC - Rock or Bust (2024 Remaster) [FLAC]", []AlbumRef{single, album}, 2},
+		{"AC/DC - Rock or Bust (Single) (2014) [FLAC]", []AlbumRef{album, single}, 1},
+		{"ACDC-Rock_or_Bust-CDS-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
+		// The year still decides first.
+		{"AC/DC - Rock or Bust (1979) [FLAC]", []AlbumRef{album, oldEP}, 5},
+		// The album listed twice with nothing to tell the two apart: the first.
+		{"AC/DC - Rock or Bust (2014) [FLAC]", []AlbumRef{twin, album, single}, 3},
+		{"AC/DC - Rock or Bust (2014) [FLAC]", []AlbumRef{album, live}, 0},
+		{"AC/DC - Rock or Bust [FLAC]", []AlbumRef{album, later}, 0},
+	} {
+		a, _, why := MatchAlbum(releasename.Parse(c.name, releasename.Hints{Music: true}), "AC/DC", c.albums)
+		got := int64(0)
+		if a != nil {
+			got = a.PartID
+		}
+		if got != c.want {
+			t.Errorf("%s: album %d, want %d (%s)", c.name, got, c.want, why)
+		}
+	}
+}
