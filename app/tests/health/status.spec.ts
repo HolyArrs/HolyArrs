@@ -312,7 +312,7 @@ for (const width of [1280, 390]) {
 		await expect(screen).toContainText('You have 1.3.0.');
 		await page.getByTestId('update-retry').click();
 		await expect(now).toContainText('Downloading');
-		expect(presses).toBe(2);
+		await expect.poll(() => presses).toBe(2);
 		progress = { phase: 'waiting', version: '1.3.1', message: 'an import' };
 		await expect(now).toHaveText(/Waiting for an import to finish/);
 		progress = { phase: 'copying', version: '1.3.1' };
