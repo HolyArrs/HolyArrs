@@ -163,7 +163,8 @@ func TestRemoveByHandEmptyMain(t *testing.T) {
 			t.Fatalf("main is %+v", got)
 		}
 	}
-	// A Main with a file record, even a replaced one, is not empty.
+	// Records of replaced or deleted files leave a Main empty, except an old
+	// copy that could not be put back.
 	file(vs[2].ID, "Dune FR/old.mkv", "replaced")
 	file(vs[1].ID, "Dune 4K/4k2.mkv", "present")
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
@@ -172,7 +173,21 @@ func TestRemoveByHandEmptyMain(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
+	unresolved := func(on int) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE files SET hold_unresolved = ? WHERE version_id = ? AND state = 'replaced'", on, vs[2].ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	unresolved(1)
 	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); !errors.Is(err, ErrMainVersion) {
-		t.Fatalf("main with old files: %v", err)
+		t.Fatalf("an old copy not put back: %v", err)
+	}
+	unresolved(0)
+	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); err != nil {
+		t.Fatalf("main with old records only: %v", err)
 	}
 }

@@ -582,8 +582,9 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				FROM versions v WHERE v.title_id = ? AND v.id != ?`, titleID, v.ID).Scan(&others, &filled); err != nil {
 				return err
 			}
-			// Records of deleted files (gone, replaced) are no file.
-			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('present', 'missing')", v.ID).Scan(&own); err != nil {
+			// Records of deleted files (gone, replaced) are no file, but an old
+			// copy that could not be put back may be the only one (#1849).
+			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state IN ('present', 'missing') OR hold_unresolved = 1)", v.ID).Scan(&own); err != nil {
 				return err
 			}
 			// A main with no file left gives way to one that holds a file.
