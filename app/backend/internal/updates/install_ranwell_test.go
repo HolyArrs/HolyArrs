@@ -60,6 +60,21 @@ func TestHealthyStartIsRecorded(t *testing.T) {
 	}
 }
 
+// The image's version has no trial, but its good start counts too.
+func TestImageStartIsRecorded(t *testing.T) {
+	v := newVolume(t)
+	t.Setenv("HOLYARRS_FROM_VOLUME", "")
+	v.set("status.json", map[string]any{"left": "1.2.0", "rollback_at": time.Now().Add(time.Hour)})
+	copied := time.Now().Add(-time.Hour)
+	updates.StartRun(v.cfg, "1.1.4", time.Hour, nil).Ready(time.Millisecond, nil)
+	for deadline := time.Now().Add(10 * time.Second); updates.NeverRanWell(v.cfg, copied); {
+		if time.Now().After(deadline) {
+			t.Fatal("the image's good start was not recorded")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
 // A version that had run well and then fails a start does not get the data
 // put back without asking, as long as there is a backup to ask with.
 func TestLaunchKeepsDataOfAVersionThatRanWell(t *testing.T) {

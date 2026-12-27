@@ -6,12 +6,16 @@ import (
 	"time"
 )
 
-// ranWellFile names the last downloaded version that started well, and when.
+// ranWellFile names the last version that started well, and when.
 const ranWellFile = "ran-well.json"
 
 type ranWell struct {
 	Version string    `json:"version"`
 	At      time.Time `json:"at"`
+}
+
+func (r *Run) recordRanWell() {
+	_ = r.f.write(ranWellFile, ranWell{Version: r.version, At: time.Now().UTC()})
 }
 
 // NeverRanWell says the newer version that changed the data never ran well on
