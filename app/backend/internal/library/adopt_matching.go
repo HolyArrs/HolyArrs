@@ -99,12 +99,13 @@ func FolderName(s string) (string, int) {
 	return LeadingArticle(title), year
 }
 
-var reTrailingArticle = regexp.MustCompile(`(?i)^(.+?)\s*,\s*(the|an|a)$`)
+var reTrailingArticle = regexp.MustCompile(`(?i)^(.+?)\s*,\s*(the|an|a)((?:\s*\([^()]+\))*)$`)
 
-// LeadingArticle turns the sorted form "Matrix, The" into "The Matrix".
+// LeadingArticle turns the sorted form "Matrix, The" into "The Matrix", and
+// "Office, The (US)" into "The Office (US)".
 func LeadingArticle(t string) string {
 	if m := reTrailingArticle.FindStringSubmatch(strings.TrimSpace(t)); m != nil {
-		return m[2] + " " + m[1]
+		return m[2] + " " + m[1] + m[3]
 	}
 	return t
 }

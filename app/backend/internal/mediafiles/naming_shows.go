@@ -188,6 +188,9 @@ func SeasonFolder(s NamingSettings, show NameFacts, season int) string {
 			long = w
 		}
 	}
+	if long == "title_year" && strings.Contains(wordKey(s.SeasonFolderPattern), "cleantitleyear") {
+		long = "title" // {Series CleanTitleYear} is made from it
+	}
 	return fit(s, s.SeasonFolderPattern, vals, long, MaxComponent)
 }
 

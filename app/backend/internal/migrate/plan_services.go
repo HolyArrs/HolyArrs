@@ -478,7 +478,9 @@ func translatePattern(p string, words map[string]bool) (string, string, bool) {
 			rest = rest[i+1:]
 			continue
 		}
-		if !words[w] {
+		// A title word our naming reads under their spelling stays as written,
+		// and names files as the same word typed in Settings does.
+		if !words[w] && !(words["title"] && mediafiles.IsTitleWord(w)) {
 			return "", "uses {" + clip(w, 40) + "}, which has no HolyArrs word", false
 		}
 		rest = rest[i+j+1:]
@@ -584,6 +586,14 @@ func (b *builder) naming(s *Snapshot) {
 					why = "it names more than one folder"
 				}
 				b.not(GroupNaming, from, k, why)
+				continue
+			}
+			// Checked on its own: one pattern HolyArrs can't take would
+			// otherwise fail every naming setting of this app.
+			alone := mediafiles.NamingDefaults()
+			setNaming(&alone, ours, pat)
+			if err := alone.Validate(); err != nil {
+				b.not(GroupNaming, from, k, err.Error())
 				continue
 			}
 			out[ours] = pat

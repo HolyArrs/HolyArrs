@@ -3,6 +3,8 @@ package mediafiles
 import (
 	"regexp"
 	"strings"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 func endsWithBracketedYear(title, year string) bool {
@@ -45,8 +47,11 @@ func repeatedTitleYear(before, inner string, vals map[string]string, wrapped boo
 // reTitleTail is what a title carries in brackets behind its name, such as
 // " (US)" or " (2005)", and reTitleOwnYear a year at its very end.
 var (
-	reTitleTail    = regexp.MustCompile(`(?: *[(\[][^()\[\]]+[)\]])+$`)
-	reTitleOwnYear = regexp.MustCompile(`[(\[]\d{4}[)\]]$`)
+	reTitleTail    = regexp.MustCompile(`(?: *\([^()]+\))+$`)
+	reTitleOwnYear = regexp.MustCompile(` *\(\d{4}\)$`)
+	reCleanMark    = regexp.MustCompile("['’‘`:?,](\\s|$|(?:s|m|t|ve|ll|d|re)\\s)")
+	reAccent       = regexp.MustCompile(`[\x{0300}-\x{036F}]`)
+	cleanSigns     = strings.NewReplacer("(", "", ")", "", "[", "", "]", "", "{", "", "}", "", "&", "and", "/", " ")
 )
 
 // sortTitleYear is the sort title with the year behind it, as Sonarr writes
@@ -64,4 +69,39 @@ func sortTitleYear(f NameFacts, year string) string {
 		return t
 	}
 	return t + " (" + year + ")"
+}
+
+// cleanSortTitleYear is a sort title with its year the way Sonarr's Clean
+// word writes it, "Love Death and Robots 2019": the only comma left is the
+// one in front of a moved article, as in "Office, The US 2005".
+func cleanSortTitleYear(v string) string {
+	if i := strings.LastIndex(v, ", "); i > 0 && isArticle(reTitleTail.ReplaceAllString(v[i+2:], "")) {
+		return cleanSigned(v[:i]) + ", " + cleanSigned(v[i+2:])
+	}
+	return cleanSigned(v)
+}
+
+func cleanSigned(v string) string {
+	v = reCleanMark.ReplaceAllString(cleanSigns.Replace(v), "$1")
+	v = norm.NFC.String(reAccent.ReplaceAllString(norm.NFD.String(v), ""))
+	parts := strings.Fields(v)
+	kept := parts[:0]
+	for _, p := range parts {
+		if len(p) > 1 || !strings.Contains("-,!~=@", p) {
+			kept = append(kept, p)
+		}
+	}
+	return strings.Join(kept, " ")
+}
+
+// isArticle says w is an article a sort title moves, in any language.
+func isArticle(w string) bool {
+	for _, list := range articles {
+		for _, a := range list {
+			if strings.TrimSpace(a) == w {
+				return true
+			}
+		}
+	}
+	return false
 }
