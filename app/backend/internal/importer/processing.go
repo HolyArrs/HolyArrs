@@ -203,7 +203,7 @@ func (r *replacement) apply(d *domain.Download, dr *domain.Downloader) {
 
 // keepLeft adds the download's own videos no episode fits to a plan of a
 // plugin's files, so the download still waits for a person (#2571). A plugin's
-// copy of one gives way: it goes with the plugin's folder.
+// copy of one gives way, converted or not: it goes with the plugin's folder.
 func keepLeft(ctx context.Context, plan []mediafiles.PlanStep) []mediafiles.PlanStep {
 	r := replacementFrom(ctx)
 	if r == nil {
@@ -211,10 +211,10 @@ func keepLeft(ctx context.Context, plan []mediafiles.PlanStep) []mediafiles.Plan
 	}
 	own := map[string]bool{}
 	for _, st := range r.left {
-		own[filepath.Base(st.SourceFile)] = true
+		own[releaseStem(st.SourceFile)] = true
 	}
 	plan = slices.DeleteFunc(plan, func(st mediafiles.PlanStep) bool {
-		return st.Unmatched && own[filepath.Base(st.SourceFile)]
+		return st.Unmatched && own[releaseStem(st.SourceFile)]
 	})
 	return append(plan, r.left...)
 }
