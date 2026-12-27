@@ -32,17 +32,19 @@ func TestEditionOf(t *testing.T) {
 	}
 }
 
-// #3007: a tag that names no cut never holds back a better file, but an
-// edition a person confirmed does, as before.
+// #3007: what keeps another cut away is a known cut anywhere in the name, or
+// the exact words a person confirmed, as before.
 func TestCopyCut(t *testing.T) {
-	const p = "M (2010)/M (2010) {edition-4K}.mkv"
-	if got := CopyCut(p, map[string]any{"edition": ""}); got != "" {
-		t.Errorf("a quality tag is the cut %q", got)
-	}
-	if got := CopyCut(p, map[string]any{"edition": "Black & Chrome", "edition_source": "confirmed"}); got != "Black & Chrome" {
-		t.Errorf("confirmed: %q", got)
-	}
-	if got := CopyCut("M (2010)/M (2010) {edition-The Final Cut}.mkv", nil); got != "The Final Cut" {
-		t.Errorf("a cut: %q", got)
+	for _, c := range []struct{ name, stored, source, want string }{
+		{"M (2010) {edition-4K}", "", "unknown", ""},
+		{"M (2010) {edition-The Final Cut}", "", "unknown", "finalcut"},
+		{"M (2010) Extended {edition-4K HDR}", "4K HDR", "name", "extended"},
+		{"M (2010) {edition-4K}", "Black and White Remastered", "confirmed", "Black and White Remastered"},
+		{"M (2010) 1080p", "Extended", "name", "extended"},
+		{"M (2010) Extended", "", "unknown", ""},
+	} {
+		if got := CopyCut("M (2010)/"+c.name+".mkv", map[string]any{"edition": c.stored, "edition_source": c.source}); got != c.want {
+			t.Errorf("%s, stored %q (%s): %q, want %q", c.name, c.stored, c.source, got, c.want)
+		}
 	}
 }

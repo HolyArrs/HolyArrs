@@ -107,7 +107,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			if !SameCut(old, newer) {
 				why = "the new edition differs from the copy in place; choose another Version"
 			} else if facts["edition"] == "" && CutKey(old) != "" {
-				facts["edition"], facts["edition_source"] = old, "name" // or the next plain Release could replace it
+				facts["edition"], facts["edition_source"] = mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo), "name" // or the next plain Release could replace it
 			}
 		}
 		if why != "" {

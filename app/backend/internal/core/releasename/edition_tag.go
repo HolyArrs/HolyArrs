@@ -57,27 +57,24 @@ func EditionKey(name string) string {
 // and when a Release is chosen. A remaster is the same cut restored, a
 // Criterion release names who put the disc out, and a release that names no
 // cut is most likely the theatrical one, so none of them names a cut there.
-// Words beside a known cut ("4K Final Cut", "25th Anniversary Edition") are
-// left out, as a release name gives only the cut.
 func CutKey(name string) string {
-	known, _ := editionWords(name)
-	if len(known) == 0 {
+	if _, other := editionWords(name); len(other) > 0 {
 		return EditionKey(name)
 	}
+	return KnownCut(name)
+}
+
+// KnownCut is the CutKey of only the cuts a release name can give: "extended"
+// for "Ultimate Extended Edition", "" for "4K Dolby Vision" or "Workprint".
+func KnownCut(name string) string {
+	known, _ := editionWords(name)
 	return joinWords(slices.DeleteFunc(known, func(w string) bool { return w == "remastered" || w == "theatrical" || w == "criterion" }))
 }
 
-// NamesCut says an edition's name holds a cut a release name can give. Other
-// text ("4K Dolby Vision", "2019 Remaster", "Workprint") can't be told apart.
-func NamesCut(name string) bool {
-	known, _ := editionWords(name)
-	return len(known) > 0 && CutKey(name) != ""
-}
-
 // SameEdition says two names are the same edition: the same words, or the
-// same cut in a tag's longer name.
+// same known cut in a tag's longer name.
 func SameEdition(a, b string) bool {
-	return EditionKey(a) == EditionKey(b) || NamesCut(a) && CutKey(a) == CutKey(b)
+	return EditionKey(a) == EditionKey(b) || KnownCut(a) != "" && KnownCut(a) == KnownCut(b)
 }
 
 // editionWords splits an edition's name into the editions a release name can

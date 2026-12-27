@@ -226,9 +226,6 @@ func NeedsFacts(facts map[string]any) bool {
 	return factInt(facts, "facts_version") < FactsVersion
 }
 
-// EditionKey returns a comparable key for the edition in a name.
-func EditionKey(name string) string { return releasename.EditionKey(name) }
-
 // FileEdition returns the edition a Library file's path gives: its edition
 // tag, or its folder's, else the edition words in its name.
 func FileEdition(relative string) string {

@@ -22,7 +22,9 @@ func TestEditionTagFolderAndCutNames(t *testing.T) {
 	}
 	for in, want := range map[string]string{
 		"Movie (1994) - {edition-Final Cut}":            "Final Cut",
-		"Movie (1994) - Black and White {edition-Noir}": "Black and White",
+		"Movie (1994) - Black and White {edition-Noir}": "Noir",
+		"Dune - Part Two (2024) {edition-Final Cut}":    "Final Cut",
+		"Movie (1994) - International Cut":              "International Cut",
 		"Movie (1994) {edition-" + longEdition + "}":    "Other cut",
 	} {
 		if got := CutName(in); got != want {

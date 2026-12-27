@@ -89,19 +89,23 @@ func (s *Service) linkLastCut(ctx context.Context, titleID int64, from mediafile
 	_, _ = s.adoptMovieCopy(ctx, titleID, from.ID, CopyAdoption{RelativePath: notes[0].RelativePath}, true, by)
 }
 
-// CutName is the Version name a cut's file name gives: the part after the
-// last " - ", as Jellyfin names versions ("Movie (1994) - Extended Cut"),
-// else the edition the name gives, else "Other cut".
+// CutName is the Version name a cut's file name gives: the text of its
+// edition tag, else the part after the last " - ", as Jellyfin names versions
+// ("Movie (1994) - Extended Cut"), else the edition the name gives, else
+// "Other cut".
 func CutName(name string) string {
-	bare, _ := releasename.CutEditionTags(name)
-	if i := strings.LastIndex(bare, " - "); i > 0 {
-		if s := strings.TrimSpace(bare[i+3:]); s != "" {
-			if l, err := CleanLabel(s); err == nil {
-				return l
-			}
+	bare, tags := releasename.CutEditionTags(name)
+	if len(tags) == 1 {
+		if l, err := CleanLabel(tags[0]); err == nil {
+			return l
 		}
 	}
-	if e, err := CleanLabel(importer.ParsedEdition(name)); err == nil {
+	if i := strings.LastIndex(bare, " - "); i > 0 {
+		if l, err := CleanLabel(strings.TrimSpace(bare[i+3:])); err == nil {
+			return l
+		}
+	}
+	if e := importer.ParsedEdition(bare); e != "" {
 		return e
 	}
 	return "Other cut"

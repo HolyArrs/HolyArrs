@@ -20,33 +20,26 @@ func TestEditionKeyWording(t *testing.T) {
 		{"Director’s Cut", "Directors Cut"}, {"DirectorsCut", "Director's Cut"}, {"Director´s Cut", "Directors Cut"}, {"Criterion Collection", "Criterion"}, {"IMAX Enhanced", "IMAX"},
 		{"Remastered Extended", "Extended Remastered"}, {"Final.Cut", "Final Cut"}, {"Édition Spéciale", "édition spéciale"},
 	} {
-		if EditionKey(same[0]) != EditionKey(same[1]) {
-			t.Errorf("%q is not %q: %q %q", same[0], same[1], EditionKey(same[0]), EditionKey(same[1]))
+		if releasename.EditionKey(same[0]) != releasename.EditionKey(same[1]) {
+			t.Errorf("%q is not %q: %q %q", same[0], same[1], releasename.EditionKey(same[0]), releasename.EditionKey(same[1]))
 		}
 	}
 	for _, other := range [][2]string{
 		{"Ultimate Extended Edition", "Extended"}, {"Director's Edition", "Director's Cut"}, {"Final Cut", "Director's Cut"},
 		{"Special Edition", "Theatrical"}, {"The Cut", "The Edition"}, {"Workprint", ""}, {"25th Anniversary", "50th Anniversary"},
 	} {
-		if EditionKey(other[0]) == EditionKey(other[1]) {
+		if releasename.EditionKey(other[0]) == releasename.EditionKey(other[1]) {
 			t.Errorf("%q is taken for %q", other[0], other[1])
 		}
 	}
-	for name, cut := range map[string]string{
-		"Theatrical Cut": "", "Remastered Edition": "", "Criterion Collection": "", "Original Theatrical Cut": "", "Remastered (2019)": "",
-		"25th Anniversary Edition": "anniversary", "Extended Remastered": "extended", "Ultimate Extended Edition": "extended",
-		"4K Final Cut": "finalcut", "Workprint": "workprint", "The Rogue Cut": "rogue",
+	for name, cut := range map[string][2]string{ // as a confirmed edition, as a tag
+		"Theatrical Cut": {"", ""}, "Remastered Edition": {"", ""}, "Criterion Collection": {"", ""}, "Extended Remastered": {"extended", "extended"},
+		"The Final Cut": {"finalcut", "finalcut"}, "Workprint": {"workprint", ""}, "Black and White Remastered": {"and black remastered white", ""},
+		"25th Anniversary Edition": {"25th anniversary", "anniversary"}, "Ultimate Extended Edition": {"extended ultimate", "extended"},
+		"4K Final Cut": {"4k finalcut", "finalcut"}, "2019 Remaster": {"2019 remaster", ""}, "Dolby Vision": {"dolby vision", ""}, "DVD": {"dvd", ""},
 	} {
-		if got := CutKey(name); got != cut {
-			t.Errorf("CutKey(%q) = %q, want %q", name, got, cut)
-		}
-	}
-	for name, cut := range map[string]bool{
-		"Final Cut": true, "Ultimate Extended Edition": true, "Workprint": false, "": false, "Theatrical": false, "2019 Remaster": false,
-		"4K": false, "DVD": false, "Dolby Vision": false, "UHD Blu-ray": false, "DTS-HD MA": false, "10bit H.265": false,
-	} {
-		if releasename.NamesCut(name) != cut {
-			t.Errorf("NamesCut(%q) = %v", name, !cut)
+		if got := [2]string{CutKey(name), releasename.KnownCut(name)}; got != cut {
+			t.Errorf("%q: %q, want %q", name, got, cut)
 		}
 	}
 	if !releasename.SameEdition("25th Anniversary Edition", "Anniversary") || !releasename.SameEdition("Theatrical Cut", "Theatrical") || releasename.SameEdition("Theatrical", "Remastered") || releasename.SameEdition("Final Cut", "Extended") {
@@ -86,6 +79,7 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		{tag: "Final Cut", release: "Dune.Part.Two.2024.Final.Cut.Remastered" + r, replaced: true, edition: "Final Cut"},
 		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended.Remastered" + r, replaced: true, edition: "Extended Remastered"},
 		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Remastered" + r},
+		{tag: "Ultimate Extended Edition", release: "Dune.Part.Two.2024.Ultimate.Extended.Edition" + r, replaced: true, edition: "Extended"},
 		// The file, or a person, says another cut than the release name.
 		{tag: "Extended", release: "Dune.Part.Two.2024.Extended.and.Theatrical" + r, file: "Dune.Part.Two.2024.Theatrical" + r},
 		{tag: "Extended", release: "Dune.Part.Two.2024.Extended" + r, confirmed: "Theatrical"},

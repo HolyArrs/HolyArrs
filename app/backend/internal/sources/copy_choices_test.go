@@ -252,7 +252,7 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 		{name: "copy is a cut, release is Criterion", copy: "Directors Cut", rel: "Dune.2021.Criterion.1080p.WEB-G", word: "does not match the copy in place"},
 		{name: "copy has two, release too", copy: "Extended Remastered", rel: "Dune.2021.Extended.Remastered.1080p.WEB-G", ok: true, word: "matches the copy in place"},
 		{name: "Version made from a longer tag", ver: "25th Anniversary Edition", rel: "Dune.2021.25th.Anniversary.Edition.1080p.WEB-G", ok: true, word: "matches this Version"},
-		{name: "same cut, longer name", copy: "Special Extended Edition", rel: "Dune.2021.Special.Extended.Edition.1080p.WEB-G", ok: true},
+		{name: "confirmed longer name is its own cut", copy: "Black and White Remastered", rel: "Dune.2021.Remastered.1080p.WEB-G", word: "does not match the copy in place"},
 		{name: "confirmed cut the parser does not know", copy: "Japanese Cut", rel: "Dune.2021.JAPANESE.1080p.WEB-G", word: "unknown"},
 		{name: "two cuts over one", copy: "Extended", rel: "Dune.2021.Extended.Directors.Cut.1080p.WEB-G", word: "ambiguous"},
 		{name: "copy tag in long form", copy: "The Final Cut", rel: "Dune.2021.Final.Cut.1080p.WEB-G", ok: true},
