@@ -48,8 +48,7 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 	}
 	// The Version asks for what a release name can say; the file keeps the
 	// wording of a tag that says it.
-	bare, _ := releasename.CutEditionTags(name)
-	edition, confirmed := cmp.Or(releasename.KnownEdition(importer.ParsedEdition(name)), importer.ParsedEdition(bare)), ""
+	edition, confirmed := releasename.KnownEdition(importer.ParsedEdition(name)), ""
 	if edition == "" {
 		edition = strings.TrimSpace(label)
 		confirmed = edition

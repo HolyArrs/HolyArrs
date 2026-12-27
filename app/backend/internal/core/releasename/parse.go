@@ -257,12 +257,16 @@ func Parse(name string, h Hints) Result {
 		return parseMusic(name, h)
 	}
 	// An "{edition-…}" tag is the edition, and its words are no part of the
-	// title or the other facts.
+	// title or the other facts. A cut in the rest of the name goes before a
+	// tag that names none ("Extended {edition-4K}").
 	if bare, editions := CutEditionTags(name); bare != name {
 		h.tagCut = true
 		r := Parse(bare, h)
 		r.Original = name
-		if editions != nil {
+		cut := slices.IndexFunc(r.Edition, NamesCut)
+		if cut >= 0 && !NamesCut(KnownEdition(strings.Join(editions, " "))) {
+			r.Edition = r.Edition[cut : cut+1]
+		} else if editions != nil {
 			r.Edition = editions
 		}
 		return r

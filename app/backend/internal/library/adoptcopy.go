@@ -85,7 +85,7 @@ func (s *Service) adoptMovieCopy(ctx context.Context, titleID, versionID int64, 
 		}
 		source = "confirmed"
 	}
-	if v.Edition != "" && (edition == "" || !releasename.IsEdition(edition, v.Edition) && (source == "confirmed" || !releasename.IsEdition(mediafiles.CopyCut(filepath.ToSlash(rel), nil), v.Edition))) {
+	if v.Edition != "" && (edition == "" || !releasename.IsEdition(edition, v.Edition)) {
 		return f, fmt.Errorf("%w: this file's edition needs an explicit matching choice", ErrCopyChoice)
 	}
 	if !importer.AudioMeets(facts, v.AudioLanguages) {

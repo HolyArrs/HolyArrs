@@ -288,9 +288,7 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 	}
 	if opt.Adopt != nil && opt.Adopt.File != "" {
 		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)), m.OriginalLanguage)
-		if edition := importer.FileEdition(opt.Adopt.File); edition != "" {
-			opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = edition, "name"
-		}
+		opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = importer.FileEdition(opt.Adopt.File), "name"
 	}
 	// A nil list takes the server's default copies; an empty one is the
 	// caller's own choice of none.

@@ -44,19 +44,20 @@ func EditionOf(relative string, info map[string]any) string {
 	if info["edition_source"] == "confirmed" || info["edition_source"] == EditionRead || len(tags) > 1 || len(tags) == 0 && stored != "" {
 		return stored
 	}
-	if len(tags) == 1 {
+	p := releasename.Parse(name, releasename.Hints{})
+	if len(tags) == 1 && len(p.Edition) == 1 {
 		// A naming pattern may put the quality in the tag: a known edition stays.
-		if releasename.KnownEdition(stored) != "" && (releasename.KnownEdition(tags[0]) == "" || releasename.Parse("M 2000 "+tags[0], releasename.Hints{}).Resolution.Value != 0) {
+		if known := releasename.KnownEdition(stored); known != "" && releasename.Parse("M 2000 "+tags[0], releasename.Hints{}).Resolution.Value != 0 ||
+			releasename.NamesCut(known) && releasename.KnownEdition(p.Edition[0]) == "" {
 			return stored
 		}
-		return tags[0]
+		return p.Edition[0]
 	}
 	folder := path.Base(path.Dir(relative))
 	if _, tags = releasename.CutEditionTags(folder); len(tags) != 1 {
 		return ""
 	}
 	// Only a movie's file, which has the folder's year, takes its tag.
-	p := releasename.Parse(name, releasename.Hints{})
 	if p.Show != nil || len(p.Edition) > 0 || p.Year.Value == 0 || p.Year.Value != releasename.Parse(folder, releasename.Hints{}).Year.Value {
 		return ""
 	}
@@ -77,17 +78,14 @@ func WithEdition(relative string, info map[string]any) map[string]any {
 }
 
 // CopyCut is the edition the upgrade checks go by: the one a person confirmed,
-// else the known ones in its tag or in the rest of its name. A copy tagged
-// "4K" or "Remastered" keeps getting better files.
+// else the known ones in it. A copy tagged "4K" or "Remastered" keeps getting
+// better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
 	if info["edition_source"] == "confirmed" {
 		return edition
 	}
 	known := releasename.KnownEditions(edition)
-	if bare, tags := releasename.CutEditionTags(path.Base(relative)); len(tags) > 0 && !slices.ContainsFunc(known, releasename.NamesCut) {
-		known = releasename.KnownEditions(strings.Join(append(releasename.Parse(bare, releasename.Hints{}).Edition, known...), " "))
-	}
 	if !slices.ContainsFunc(known, releasename.NamesCut) {
 		return ""
 	}

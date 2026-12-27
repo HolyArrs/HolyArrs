@@ -244,7 +244,7 @@ func compareReleases(v, c releasename.Result) map[string]string {
 	}
 	set("edition", len(v.Edition) > 0 && len(c.Edition) > 0,
 		slices.ContainsFunc(v.Edition, func(e string) bool {
-			return slices.ContainsFunc(c.Edition, func(o string) bool { return releasename.IsEdition(e, o) })
+			return slices.ContainsFunc(c.Edition, func(o string) bool { return releasename.IsEdition(e, o) || releasename.IsEdition(o, e) })
 		}))
 	return out
 }

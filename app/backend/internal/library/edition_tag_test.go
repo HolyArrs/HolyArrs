@@ -1,10 +1,12 @@
 package library
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -141,13 +143,15 @@ func TestEditionTagSettlesItsVersion(t *testing.T) {
 // #3007: a leftover cut made its own Version asks for the edition a Release
 // can name, and its file keeps the wording of its tag.
 func TestEditionTagLeftoverVersion(t *testing.T) {
-	for tag, asks := range map[string]string{"Ultimate Extended Edition": "Extended", "Workprint": "Workprint", "4K": "Extended"} {
+	for tag, asks := range map[string]string{"Ultimate Extended Edition": "Extended", "Workprint": "Workprint", "4K": "Extended", "Restored": "Restored"} {
 		svc, s, lf, id := renameWorld(t)
 		ctx := context.Background()
 		folder := versionsOf(t, s, id)[0].FolderName
 		rel := folder + "/Dune - Part Two (2024) {edition-" + tag + "}.mkv"
 		if tag == "4K" { // the rest of the name says the cut
 			rel = folder + "/Dune - Part Two (2024) Extended {edition-4K}.mkv"
+		} else if tag == "Restored" {
+			rel = folder + "/Dune - Part Two (2024) {edition-Restored} [Criterion Collection].mkv"
 		}
 		writeFile(t, filepath.Join(lf.Path, folder, "Dune - Part Two (2024) - International Cut.mkv"), "other")
 		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "cut")
@@ -166,7 +170,7 @@ func TestEditionTagLeftoverVersion(t *testing.T) {
 		if err != nil || len(f) != 1 {
 			t.Fatalf("files %v %v", f, err)
 		}
-		if v.Label != tag || v.Edition != asks || f[0].MediaInfo["edition"] != tag {
+		if want := cmp.Or(map[string]string{"4K": "Extended"}[tag], tag); v.Label != tag || v.Edition != asks || f[0].MediaInfo["edition"] != want {
 			t.Errorf("Version %q asks %q, file has %v", v.Label, v.Edition, f[0].MediaInfo["edition"])
 		}
 	}
@@ -226,6 +230,41 @@ func TestEditionTagOfOurOwnPattern(t *testing.T) {
 					t.Errorf("%s: %q became %q, edition %v", pattern, first, row.RelativePath, row.MediaInfo["edition"])
 				}
 			}
+		}
+	}
+}
+
+// #3007: a movie added without an edition keeps none when a rename writes a
+// quality in the tag, and a cut beside a tag that names none survives one.
+func TestEditionTagAddedThenRenamed(t *testing.T) {
+	for name, want := range map[string]string{"Dune - Part Two (2024) 1080p": "", "Dune - Part Two (2024) Extended {edition-4K}": "Extended"} {
+		s := open(t)
+		lf := addFolder(t, s)
+		svc := &Service{Store: s, Now: func() time.Time { return now }}
+		ctx := context.Background()
+		rel := "Dune - Part Two (2024)/" + name + ".mkv"
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "video")
+		id, err := AddMovie(ctx, s, dune, AddOptions{Adopt: &Adoption{FolderName: "Dune - Part Two (2024)", File: rel, Size: 5}}, nil, now, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := mediafiles.PutNamingSettings(ctx, s, mediafiles.NamingSettings{FilePattern: "{title} ({year}) {edition-{resolution}}", FolderPattern: mediafiles.DefaultFolderPattern,
+			Colon: mediafiles.ColonSpaceDashSpace, Illegal: mediafiles.IllegalReplace, RenameOnImport: true}, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		steps, err := PlanRename(ctx, s.Read(), []int64{id})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := svc.ApplyRename(ctx, steps, 0, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := svc.Rescan(ctx, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID)
+		if cut := mediafiles.CopyCut(f.RelativePath, f.MediaInfo); f.MediaInfo["edition"] != want || cut != want {
+			t.Errorf("%s is now %s: edition %v, cut %q", name, f.RelativePath, f.MediaInfo["edition"], cut)
 		}
 	}
 }

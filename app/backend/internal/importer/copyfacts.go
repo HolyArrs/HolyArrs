@@ -346,8 +346,7 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 	} else if v.Edition != "" && (len(fileEditions) > 1 || len(releaseEditions) > 1) {
 		return "edition is ambiguous; confirm it explicitly"
 	} else if releasename.KnownEdition(edition) == "" {
-		// A tag such as "4K" doesn't hide the cut the rest of the name gives.
-		edition = cmp.Or(mediafiles.CopyCut(fileName, nil), releaseEdition, edition)
+		edition = cmp.Or(releaseEdition, edition) // a tag such as "4K" doesn't hide the Release's
 	}
 	if v.Edition != "" {
 		if edition == "" {
