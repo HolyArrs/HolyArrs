@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -409,20 +408,6 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		}
 	}
 	return merged, true
-}
-
-// withTagEdition returns a file's facts with the edition its tag gives (see
-// mediafiles.EditionOf), and whether that changed them.
-func withTagEdition(relative string, info map[string]any) (map[string]any, bool) {
-	stored, _ := info["edition"].(string)
-	edition := mediafiles.EditionOf(relative, info)
-	if edition == stored {
-		return info, false
-	}
-	out := make(map[string]any, len(info)+2)
-	maps.Copy(out, info)
-	out["edition"], out["edition_source"] = edition, "name"
-	return out, true
 }
 
 func InspectedLanguages(info map[string]any) []string {

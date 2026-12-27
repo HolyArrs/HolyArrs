@@ -33,6 +33,20 @@ type CheckedFile struct {
 	Reason string   `json:"reason,omitempty"`
 }
 
+// withTagEdition returns a file's facts with the edition its tag gives (see
+// mediafiles.EditionOf), and whether that changed them.
+func withTagEdition(relative string, info map[string]any) (map[string]any, bool) {
+	stored, _ := info["edition"].(string)
+	edition := mediafiles.EditionOf(relative, info)
+	if edition == stored {
+		return info, false
+	}
+	out := make(map[string]any, len(info)+2)
+	maps.Copy(out, info)
+	out["edition"], out["edition_source"] = edition, "name"
+	return out, true
+}
+
 // inspectFile reads a video file's details and stores them when they changed.
 // It gives the file's details now (nil when the file cannot be reached) and whether they were stored.
 func (s *Service) inspectFile(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, again bool, original string, by domain.Actor) (map[string]any, bool, error) {
