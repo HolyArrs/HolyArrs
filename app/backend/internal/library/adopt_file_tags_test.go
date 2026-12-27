@@ -276,7 +276,14 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 			t.Errorf("%s: %+v", folder, c)
 		}
 	}
-	// Brought in as their own movies, they are no longer Alien's.
+	// Brought in as their own movies, they are no longer Alien's; a protection
+	// a person gave the note goes along.
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET protected = 1 WHERE relative_path LIKE 'Heat%'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	writeFile(t, filepath.Join(lf.Path, "Alien Collection", "Alien", "Alien cut.mkv"), "c")
 	res, _ = svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}, {Folder: "Alien Collection/Aliens (1986)", TMDB: "679"}}, domain.System)
 	if _, err := svc.RescanTitle(ctx, id, domain.System); err != nil {
@@ -304,6 +311,10 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 		if want == 0 || got[rel] != want {
 			t.Errorf("%s is title %d's, want %d (%+v)", rel, got[rel], want, res)
 		}
+	}
+	var protected string
+	if err := s.Read().QueryRow("SELECT group_concat(relative_path) FROM files WHERE protected = 1").Scan(&protected); err != nil || protected != "Heat (1995)/Heat {tmdb-949}.mkv" {
+		t.Errorf("protected: %q %v", protected, err)
 	}
 	// An import run again leaves the title's own notes as they are.
 	writeFile(t, filepath.Join(lf.Path, "Heat (1995)", "Heat cut.mkv"), "x")

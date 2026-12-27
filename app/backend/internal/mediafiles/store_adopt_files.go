@@ -44,14 +44,22 @@ func CopyFileOwners(ctx context.Context, db database.Lister, libraryFolderID int
 
 // DropOthersNotes removes what scans noted for other titles about the files of
 // folder (or of the one file it is), which was just brought in as a title's
-// own. Real Files stay, and so do notes of a Version whose folder it is or
-// holds.
+// own. What a movie or an episode has as its File stays, and so do notes of a
+// Version whose folder it is or holds. (A show's notes name their episode, so
+// slot_ids alone doesn't tell them apart.)
 func DropOthersNotes(tx *sql.Tx, libraryFolderID int64, folder string) error {
-	_, err := tx.Exec(`DELETE FROM files AS f WHERE f.state IN ('present','missing')
+	note := ` f.state IN ('present','missing')
 		AND lower(substr(f.relative_path || '/', 1, length(?1) + 1)) = lower(?1 || '/')
 		AND f.version_id IN (SELECT id FROM versions WHERE library_folder_id = ?2
 			AND lower(substr(folder_name || '/', 1, length(?1) + 1)) != lower(?1 || '/'))
-		AND `+scanNote, folder, libraryFolderID)
+		AND f.origin = 'found' AND NOT EXISTS (SELECT 1 FROM slots WHERE file_id = f.id)`
+	// A person's protection goes along to the title's own File.
+	if _, err := tx.Exec(`UPDATE files SET protected = 1 WHERE EXISTS (SELECT 1 FROM slots WHERE file_id = files.id)
+		AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ?2)
+		AND relative_path IN (SELECT f.relative_path FROM files f WHERE f.protected = 1 AND`+note+`)`, folder, libraryFolderID); err != nil {
+		return err
+	}
+	_, err := tx.Exec(`DELETE FROM files AS f WHERE`+note, folder, libraryFolderID)
 	return err
 }
 

@@ -103,3 +103,41 @@ func TestShowGuessIsNoCopy(t *testing.T) {
 		t.Errorf("move: %+v", res[0])
 	}
 }
+
+// A folder pointed at the wrong show and then brought in as its own is no
+// longer noted on the first; that show's own notes stay.
+func TestRightShowTakesItsNotes(t *testing.T) {
+	svc, s, tmdb, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	hills := labShow("tmdb", "800")
+	hills.Name, hills.IDs = "Iron Hills", map[string]string{"tmdb": "800"}
+	tmdb.set(hills, "tmdb:800")
+	writeFile(t, filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", "Lab.Show.S01E01.1080p.mkv"), "bigger")
+	writeFile(t, filepath.Join(lf.Path, "Lab Show (2025)", "Season 1", "Lab.Show.S01E01.720p.mkv"), "a")
+	writeFile(t, filepath.Join(lf.Path, "Iron Hills", "Season 1", "Iron.Hills.S01E01.mkv"), "b")
+	res, _ := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}, {Folder: "Iron Hills", ID: "tmdb:100"}}, domain.System)
+	if res[0].Error != "" || !res[1].ExtraCopies {
+		t.Fatalf("%+v", res)
+	}
+	owners := func(rel string) (n, title int64) {
+		if err := s.Read().QueryRow("SELECT count(*), coalesce(max(v.title_id), 0) FROM files f JOIN versions v ON v.id = f.version_id WHERE f.relative_path = ?", rel).Scan(&n, &title); err != nil {
+			t.Fatal(err)
+		}
+		return n, title
+	}
+	lab, iron := "Lab Show (2025)/Season 1/Lab.Show.S01E01.720p.mkv", "Iron Hills/Season 1/Iron.Hills.S01E01.mkv"
+	if n, title := owners(iron); n != 1 || title != res[0].TitleID {
+		t.Fatalf("the test needs the note on the wrong show: %d, title %d", n, title)
+	}
+	own, _ := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Iron Hills", ID: "tmdb:800"}}, domain.System)
+	if own[0].Error != "" {
+		t.Fatal(own[0].Error)
+	}
+	if n, title := owners(iron); n != 1 || title != own[0].TitleID {
+		t.Errorf("%s: on record %d times, title %d, want %d", iron, n, title, own[0].TitleID)
+	}
+	if n, title := owners(lab); n != 1 || title != res[0].TitleID {
+		t.Errorf("%s: on record %d times, title %d", lab, n, title)
+	}
+}
