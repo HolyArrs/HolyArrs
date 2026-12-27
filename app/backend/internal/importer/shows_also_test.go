@@ -3,7 +3,6 @@ package importer
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -215,7 +214,6 @@ func TestAlsoWantedAfterAnEarlyImport(t *testing.T) {
 		t.Fatalf("early: %+v", w.slot(t, 3))
 	}
 	earlyDownload(t, w, "finished", map[int]float64{1: 1, 2: 1, 3: 1})
-	alsoExec(t, w, "UPDATE downloads SET finished_at = updated_at")
 	told := 0
 	im.OnImported = func(context.Context, int64) { told++ }
 	first := *w.slot(t, 1).FileID
@@ -225,8 +223,9 @@ func TestAlsoWantedAfterAnEarlyImport(t *testing.T) {
 	if !isPlaced(w.slot(t, 3)) || *w.slot(t, 1).FileID != first || told != 1 {
 		t.Fatalf("E03 %+v, told %d", w.slot(t, 3), told)
 	}
-	// Nothing is left to join: it ends as such a download always did.
-	if _, err := im.Import(ctx, w.dlID, false, domain.System); !errors.Is(err, ErrAllImported) {
+	// Nothing is left to join, and nothing is placed twice.
+	n := importCount(t, w)
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err == nil || importCount(t, w) != n || told != 1 {
 		t.Fatalf("again: %v", err)
 	}
 }
