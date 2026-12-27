@@ -165,13 +165,13 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]bool, 
 			}
 		}
 		owner := companionsOf(videos, others)
-		keeps := ownedBases(rel, videos, owned, fold)
+		kept := keptIn(rel, owned, fold)
 		// The plainest name first, so a movie's cuts keep their own names.
 		sort.SliceStable(videos, func(i, j int) bool { return len(videos[i]) < len(videos[j]) })
 		for _, v := range videos {
 			base := strings.TrimSuffix(v, filepath.Ext(v))
 			from := path.Join(rel, v)
-			if owned[FolderKey(from, fold)] {
+			if owned[FolderKey(from, fold)] || kept.holds(v) {
 				continue
 			}
 			name, year := FolderName(base)
@@ -190,9 +190,6 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]bool, 
 				newBase, to = base, path.Join(folder, v)
 			}
 			m := TidyMove{TidyFile: TidyFile{From: from, To: to}, Name: name, Year: year, Files: []TidyFile{}}
-			if keeps[FolderKey(base, fold)] {
-				delete(owner, v)
-			}
 			for _, o := range owner[v] {
 				m.Files = append(m.Files, TidyFile{From: path.Join(rel, o), To: path.Join(folder, newBase+o[len(base):])})
 			}
