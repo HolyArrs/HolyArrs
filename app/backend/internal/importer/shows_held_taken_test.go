@@ -270,3 +270,77 @@ func TestShowRetryLeavesACopyOfTheSameSizeAlone(t *testing.T) {
 		t.Fatalf("%+v held %v", f, held)
 	}
 }
+
+// stuckSaid counts the warnings in History that an old copy could not go back.
+func stuckSaid(t *testing.T, s *database.Store) (n int) {
+	t.Helper()
+	if err := s.ReadEvents().QueryRow("SELECT count(*) FROM events WHERE kind = 'file_hold_failed'").Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	return n
+}
+
+// protectedAlbum is an album upgrade cut off with the new tracks in place. The
+// first old track is protected since.
+func protectedAlbum(t *testing.T) (albumWorld, int64) {
+	t.Helper()
+	w := albumSetup(t, 1, "01 - Dawn.flac", "02 - Glass River.flac")
+	var vid, first int64
+	_ = w.s.Read().QueryRow("SELECT id FROM versions LIMIT 1").Scan(&vid)
+	for i, st := range targets(t, w.s, w.dlID) {
+		if id, _ := oldAt(t, w.s, w.lib, st.TargetPath, vid, w.slots[i], 100); i == 0 {
+			first = id
+		}
+	}
+	cutImport(t, w.s, w.dlID, "placed")
+	protect(t, w.s, first)
+	return w, first
+}
+
+// The retry is cut off as well, after it looked at the old copies and before it
+// saved. The next one still knows the old track is protected, and History has
+// one warning, not two.
+func TestAlbumRetryCutOffBeforeItSaves(t *testing.T) {
+	w, first := protectedAlbum(t)
+	cutImport(t, w.s, w.dlID, "held_late")
+	again(t, w.s, w.dlID)
+	keptAside(t, w.s, w.lib, first, 100)
+	if sl, has := slotFile(t, w.s, w.slots[0]); has || sl.State != mediafiles.SlotNeedsADecision {
+		t.Fatalf("protected track: %+v", sl)
+	}
+	if n := stuckSaid(t, w.s); n != 1 {
+		t.Fatalf("%d warnings", n)
+	}
+}
+
+// When the old copy's record cannot be saved, the import does not end as if it
+// were: it is tried again, and then the old copy is recorded.
+func TestAlbumRetryThatCannotRecordTheOldCopy(t *testing.T) {
+	w, first := protectedAlbum(t)
+	sqlDo := func(q string) {
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sqlDo("CREATE TRIGGER no_mark BEFORE UPDATE OF hold_unresolved ON files WHEN NEW.hold_unresolved = 1 BEGIN SELECT RAISE(ABORT, 'disk trouble'); END")
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err == nil {
+		t.Error("the import ended without a record of the old copy")
+	}
+	sqlDo("DROP TRIGGER no_mark")
+	again(t, w.s, w.dlID)
+	keptAside(t, w.s, w.lib, first, 100)
+}
+
+// The new file has the old copy's size and other content: it is not the old copy.
+func TestShowRetryWithANewFileOfTheSameSize(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	target := targets(t, w.s, w.dlID)[0].TargetPath
+	id, _ := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 2048)
+	if err := os.WriteFile(target, []byte(strings.Repeat("o", 2048)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	cutImport(t, w.s, w.dlID, "placed")
+	protect(t, w.s, id)
+	again(t, w.s, w.dlID)
+	keptAside(t, w.s, w.lib, id, 2048)
+}
