@@ -3,8 +3,12 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"errors"
+	"fmt"
+	"net/url"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -41,7 +45,7 @@ func wantHeldForLimit(t *testing.T, f fixture, name string, ago time.Duration) {
 	if want := time.Now().Add(time.Hour - ago); rel.HoldUntil.Sub(want).Abs() > time.Minute {
 		t.Fatalf("held until %v, want about %v", rel.HoldUntil, want)
 	}
-	if sl.LastReason == nil || !strings.Contains(*sl.LastReason, "(its limit)") {
+	if sl.LastReason == nil || !strings.Contains(*sl.LastReason, "is at its pick limit") {
 		t.Fatalf("slot reason %v does not name the limit", sl.LastReason)
 	}
 }
@@ -143,7 +147,7 @@ func TestPickLimit_HandPickNeedsForce(t *testing.T) {
 	rel := relByName(t, f, web1080)
 	sr := &Searcher{Store: f.s}
 	_, err := sr.Choose(context.Background(), rel.ID, f.slotID, false, domain.System)
-	if err == nil || !strings.Contains(err.Error(), "(its limit)") || slotState(t, f).State == mediafiles.SlotChosen {
+	if err == nil || !strings.Contains(err.Error(), "is at its pick limit") || slotState(t, f).State == mediafiles.SlotChosen {
 		t.Fatalf("over the limit without asking: %v", err)
 	}
 	if _, err := sr.Choose(context.Background(), rel.ID, f.slotID, true, domain.System); err != nil {
@@ -181,57 +185,283 @@ func TestPickLimit_ResendWaitsForRoom(t *testing.T) {
 	wantHeldForLimit(t, f, br1080, time.Minute)
 }
 
-// Another Slot taking a Release that is chosen already adds no pick, and never turns it into a held one.
-func TestPickLimit_ChosenReleaseStaysChosen(t *testing.T) {
+// The other copy of a movie taking the same Release adds no pick: both are chosen, and the Release never turns into a held one.
+func TestPickLimit_SecondCopySharesThePick(t *testing.T) {
 	lf := &liveFeed{}
-	lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
+	lf.set(feedOf(item(web1080, time.Now().Add(-2*time.Hour), 50, "")))
 	f := seed(t, lf.url(t))
+	feedOn(t, f)
 	exec(t, f, `UPDATE sources SET limits = '{"grabs_per_window":1,"window_seconds":3600}'`)
-	for range 2 {
-		exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL")
-		runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
-	}
-	if got := relByName(t, f, web1080); got.State != "chosen" || slotState(t, f).State != mediafiles.SlotChosen {
-		t.Fatalf("release %s, slot %s", got.State, slotState(t, f).State)
+	exec(t, f, `INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, is_main)
+		SELECT created_at, created_by, updated_at, updated_by, title_id, '4K', pick_rules_id, library_folder_id, 'Dune 4K', 1, 0 FROM versions LIMIT 1`)
+	exec(t, f, `INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state)
+		SELECT created_at, created_by, updated_at, updated_by, item_id, (SELECT max(id) FROM versions), 'wanted' FROM slots LIMIT 1`)
+	runKind(t, f, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+	var chosen int
+	_ = f.s.Read().QueryRow("SELECT count(*) FROM slots WHERE state = 'chosen'").Scan(&chosen)
+	if got := relByName(t, f, web1080); got.State != "chosen" || chosen != 2 {
+		t.Fatalf("release %s, %d of 2 copies chosen", got.State, chosen)
 	}
 }
 
-// A queued followed group Release is not sent once the group's auto download is off.
-func TestPickLimit_GroupQueueFollowsTheGroup(t *testing.T) {
+// holdForLimitNow searches with the Source full, so the movie waits for room.
+func holdForLimitNow(t *testing.T) fixture {
+	t.Helper()
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
+	f := seed(t, lf.url(t))
+	fullSource(t, f, 10*time.Minute)
+	runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+	wantHeldForLimit(t, f, web1080, 10*time.Minute)
+	return f
+}
+
+// A limit raised or taken off frees the wait at once, not when the old window ends.
+func TestPickLimit_RaisedLimitSendsAtOnce(t *testing.T) {
+	f := holdForLimitNow(t)
+	sr := &Searcher{Store: f.s}
+	if due, _, err := sr.ProbeGrabHeld(context.Background(), time.Now()); err != nil || due {
+		t.Fatalf("due while full: %v %v", due, err)
+	}
+	exec(t, f, `UPDATE sources SET limits = '{"grabs_per_window":5,"window_seconds":3600}'`)
+	if due, _, err := sr.ProbeGrabHeld(context.Background(), time.Now()); err != nil || !due {
+		t.Fatalf("room, but not due: %v", err)
+	}
+	runKind(t, f, sr, jobs.KindGrabHeld, nil, nil)
+	if st := slotState(t, f).State; st != mediafiles.SlotChosen {
+		t.Fatalf("slot %s", st)
+	}
+}
+
+// A wait for one Source's limit keeps no other Source out: the missing search asks them all again.
+func TestPickLimit_MissingSearchAsksTheOthers(t *testing.T) {
+	for _, nothing := range []bool{false, true} {
+		f := holdForLimitNow(t)
+		other := &liveFeed{}
+		name := "other has it"
+		if nothing {
+			name = "other has nothing"
+			other.set(feedOf())
+		} else {
+			other.set(feedOf(item(tv720, time.Now().Add(-time.Hour), 10, "")))
+		}
+		free := addSource(t, f.s, "Other", other.url(t), 30, "enabled")
+		j := runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
+		if n, _ := j.Result["queued"].(float64); n != 1 {
+			t.Fatalf("%s: queued %v, want the waiting movie's search", name, j.Result)
+		}
+		if st := slotState(t, f).State; st == mediafiles.SlotHeld && !nothing {
+			t.Fatalf("%s: still held, so its search would skip it", name)
+		}
+		runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+		if nothing {
+			wantHeldForLimit(t, f, web1080, 10*time.Minute)
+			continue
+		}
+		if got := relByName(t, f, tv720); slotState(t, f).State != mediafiles.SlotChosen || got.State != "chosen" || got.SourceID != free {
+			t.Fatalf("%s: slot %s, its release %s", name, slotState(t, f).State, got.State)
+		}
+	}
+}
+
+// A Release waiting out a delay is not one that waits for a limit: the missing search leaves it.
+func TestPickLimit_MissingSearchLeavesADelay(t *testing.T) {
+	f, _ := holdForFeed(t)
+	j := runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
+	if n, _ := j.Result["queued"].(float64); n != 0 || slotState(t, f).State != mediafiles.SlotHeld {
+		t.Fatalf("queued %v, slot %s", j.Result, slotState(t, f).State)
+	}
+}
+
+// Albums wait and are searched again the same way.
+func TestPickLimit_AlbumIsSearchedAgain(t *testing.T) {
+	ms := &musicServer{answer: func(url.Values) []string { return []string{flac} }}
+	f := seedArtist(t, ms.start(t))
+	fullSource(t, f.fixture, 10*time.Minute)
+	f.albumJob(t, &Searcher{Store: f.s}, lta, nil)
+	for _, l := range ltaTracks {
+		if st := f.state(t, l); st != mediafiles.SlotHeld {
+			t.Fatalf("%s is %s", l, st)
+		}
+	}
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
+	var n int
+	_ = f.s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'search_album' AND subject LIKE ? AND state IN ('queued', 'running', 'done') AND params LIKE '%bulk%'", fmt.Sprintf("%%%d%%", f.albums[lta])).Scan(&n)
+	if n == 0 {
+		t.Fatal("the album waiting for room is not searched again")
+	}
+}
+
+// A delay not over yet is kept; the limit is read again when it ends.
+func TestPickLimit_KeepsAnotherWait(t *testing.T) {
+	now := time.Now()
+	delay := now.Add(time.Hour)
+	full := &sourceFullError{why: "full", until: now.Add(time.Minute)}
+	v := mediafiles.Verdict{HoldUntil: &delay}
+	holdForLimit(&v, full, now)
+	if !v.HoldUntil.Equal(delay) || limitWhy(v) != "" || v.Outcome != "held" {
+		t.Fatalf("a delay became %v %q", v.HoldUntil, limitWhy(v))
+	}
+	past := now.Add(-time.Hour)
+	v = mediafiles.Verdict{HoldUntil: &past}
+	holdForLimit(&v, full, now)
+	if !v.HoldUntil.Equal(full.until) || limitWhy(v) == "" {
+		t.Fatalf("a delay that is over gave %v %q", v.HoldUntil, limitWhy(v))
+	}
+}
+
+// A stalled Release does not take an episode from one that only waits for room.
+func TestPickLimit_WaitBeatsAStall(t *testing.T) {
+	f := seed(t, (&liveFeed{}).url(t))
+	fullSource(t, f, time.Minute)
+	until := time.Now().Add(time.Hour)
+	src := domain.Source{Meta: domain.Meta{ID: f.srcID}, Name: "s", Limits: domain.SourceLimits{GrabsPerWindow: 1}}
+	vs := []mediafiles.Verdict{{Passed: true, Rank: 1, SlotIDs: []int64{1}},
+		{Passed: true, Rank: 2, SlotIDs: []int64{1}, HoldUntil: &until, Reasons: []mediafiles.Reason{{Rule: "stalled"}}}}
+	picks := (&Searcher{Store: f.s}).pickShow(context.Background(), []found{{src: src}, {src: domain.Source{Meta: domain.Meta{ID: 99}}}}, vs, time.Now())
+	if len(picks) != 1 || picks[0].idx != 0 || !picks[0].held {
+		t.Fatalf("picks %+v", picks)
+	}
+}
+
+// Lists a person picks from say the limit before the click, whatever else the Release failed.
+func TestPickLimit_ListsNameTheLimit(t *testing.T) {
 	f := seed(t, "http://127.0.0.1:1/api")
 	fullSource(t, f, time.Minute)
-	var id int64
-	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
-		if _, err := tx.Exec("INSERT INTO followed_groups (id, name, auto_download, created_at) VALUES (1, 'QUILL', 1, ?)", database.FormatTime(time.Now())); err != nil {
-			return err
-		}
-		res, err := tx.Exec("INSERT INTO group_releases (group_id, source_id, name, link_ref, protocol, seen_at) VALUES (1, ?, 'x', 'magnet:?xt=urn:btih:a', 'torrent', ?)",
-			f.srcID, database.FormatTime(time.Now()))
-		if err == nil {
-			id, _ = res.LastInsertId()
-		}
-		return err
-	}); err != nil {
-		t.Fatal(err)
+	given := []ReleaseView{{SourceID: f.srcID, State: "judged", Reasons: []Reason{{Code: "wait.source_limit", Effect: "hold", Text: "old"}, {Code: "step.not_allowed", Effect: "fail", Text: "cam"}}},
+		{SourceID: f.srcID, State: "chosen"}, {SourceID: 999, State: "judged"}}
+	got := limitViews(context.Background(), f.s.Read(), given, time.Now())
+	if !got[0].NeedsForce || len(got[0].Reasons) != 2 || got[0].Reasons[1].Effect != "fail" || !strings.Contains(got[0].Reasons[1].Text, "is at its pick limit: 1 of 1 in the last 1h") {
+		t.Fatalf("%+v", got[0])
 	}
-	sent := 0
-	sr := &Searcher{Store: f.s, SendOutside: func(context.Context, int64, string, string, string, string, domain.Source) (string, error) {
-		sent++
-		return "q", nil
+	if got[1].NeedsForce || got[2].NeedsForce || given[0].NeedsForce || len(given[0].Reasons) != 2 || given[0].Reasons[0].Text != "old" {
+		t.Fatalf("changed more than it should: %+v given %+v", got, given)
+	}
+}
+
+// Two people picking at once: the second is asked, since the limit is read again inside the write.
+func TestPickLimit_HandPickReadsItAgain(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	id := addRelease(t, f, web1080, "judged")
+	fullSource(t, f, time.Minute)
+	for _, force := range []bool{false, true} {
+		err := f.s.Write(context.Background(), func(tx *sql.Tx) error { return handRoomTx(context.Background(), tx, id, force) })
+		var ask *NeedsForceError
+		if errors.As(err, &ask) == force {
+			t.Fatalf("force %v: %v", force, err)
+		}
+	}
+}
+
+// The feed looks again at a Release passed over only for the limit, and not at others passed over.
+func TestPickLimit_FeedLooksAgain(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	limited, ranked := addRelease(t, f, "limited", "passed_over"), addRelease(t, f, "ranked", "passed_over")
+	exec(t, f, "UPDATE releases SET found_by = 'feed'")
+	exec(t, f, `UPDATE releases SET verdict = '{"reasons":[{"step":"rank","rule":"source_limit","effect":"rank"}]}' WHERE id = ?`, limited)
+	exec(t, f, `UPDATE releases SET verdict = '{"reasons":[{"step":"rank","rule":"first","effect":"rank"}]}' WHERE id = ?`, ranked)
+	got, err := releasesSeen(context.Background(), f.s.Read(), f.srcID, []Item{{Title: "limited"}, {Title: "ranked"}})
+	if err != nil || got["limited"].seen || got["limited"].refused != limited || !got["ranked"].seen {
+		t.Fatalf("%+v %v", got, err)
+	}
+}
+
+// groupSender is a followed group with one Release and a Searcher that counts its sends.
+func groupSender(t *testing.T) (f fixture, id int64, sr *Searcher, sent *int, fail *error) {
+	t.Helper()
+	f = seed(t, "http://127.0.0.1:1/api")
+	exec(t, f, "INSERT INTO followed_groups (id, name, auto_download, created_at) VALUES (1, 'QUILL', 1, ?)", database.FormatTime(time.Now()))
+	exec(t, f, "INSERT INTO group_releases (id, group_id, source_id, name, link_ref, protocol, seen_at) VALUES (7, 1, ?, 'x', 'magnet:?xt=urn:btih:a', 'torrent', ?)", f.srcID, database.FormatTime(time.Now()))
+	sent, fail = new(int), new(error)
+	sr = &Searcher{Store: f.s, SendOutside: func(context.Context, int64, string, string, string, string, domain.Source) (string, error) {
+		*sent++
+		return "q", *fail
 	}}
-	sr.sendGroupAuto(context.Background(), []int64{id})
-	if sent != 0 || len(sr.groups.waiting) != 1 {
-		t.Fatalf("sent %d, waiting %v", sent, sr.groups.waiting)
+	return f, 7, sr, sent, fail
+}
+
+// Over the limit a followed group's Release waits as a Job, so a restart keeps it, and it follows the group's switch.
+func TestPickLimit_GroupWaitsAsAJob(t *testing.T) {
+	f, id, sr, sent, _ := groupSender(t)
+	fullSource(t, f, 10*time.Minute)
+	sr.Queue = jobs.New(f.s, jobs.Options{Workers: 1})
+	if err := sr.sendGroupAuto(context.Background(), id, domain.System); err != nil || *sent != 0 {
+		t.Fatalf("sent %d: %v", *sent, err)
 	}
-	exec(t, f, "UPDATE followed_groups SET auto_download = 0")
+	var after string
+	if err := f.s.Read().QueryRow("SELECT run_after FROM jobs WHERE kind = 'send_group' AND state = 'queued'").Scan(&after); err != nil {
+		t.Fatalf("no Job waits: %v", err)
+	}
+	if at, err := time.Parse(database.TimeLayout, after); err != nil || time.Until(at)-50*time.Minute > time.Minute || time.Until(at) < 49*time.Minute {
+		t.Fatalf("waits until %s", after)
+	}
 	exec(t, f, "UPDATE releases SET updated_at = ?", database.FormatTime(time.Now().Add(-2*time.Hour)))
-	sr.sendGroupAuto(context.Background(), nil)
-	if sent != 0 || len(sr.groups.waiting) != 0 {
-		t.Fatalf("after auto off: sent %d, waiting %v", sent, sr.groups.waiting)
+	exec(t, f, "UPDATE followed_groups SET auto_download = 0")
+	runKind(t, f, sr, jobs.KindSendGroup, &domain.Subject{Type: "group_release", ID: id}, nil)
+	if *sent != 0 {
+		t.Fatal("sent after its group was switched off")
 	}
 	exec(t, f, "UPDATE followed_groups SET auto_download = 1")
-	sr.sendGroupAuto(context.Background(), []int64{id})
-	if sent != 1 {
-		t.Fatalf("with room: sent %d", sent)
+	runKind(t, f, sr, jobs.KindSendGroup, &domain.Subject{Type: "group_release", ID: id}, nil)
+	runKind(t, f, sr, jobs.KindSendGroup, &domain.Subject{Type: "group_release", ID: id}, nil)
+	if *sent != 1 {
+		t.Fatalf("with room: sent %d, want once", *sent)
+	}
+}
+
+// By hand it asks first, is sent when forced, and a send that fails gives the pick back.
+func TestPickLimit_GroupByHand(t *testing.T) {
+	f, id, sr, sent, fail := groupSender(t)
+	fullSource(t, f, time.Minute)
+	ctx := context.Background()
+	if _, err := sr.SendGroupRelease(ctx, id, 0, false); sourceFull(err) == nil || *sent != 0 {
+		t.Fatalf("sent %d without asking: %v", *sent, err)
+	}
+	*fail = errors.New("the Downloader is down")
+	if _, err := sr.SendGroupRelease(ctx, id, 0, true); err == nil {
+		t.Fatal("a failed send said nothing")
+	}
+	picks := func() int {
+		n, err := picksSince(ctx, f.s.Read(), f.srcID, database.FormatTime(time.Now().Add(-time.Hour)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	if picks() != 1 {
+		t.Fatalf("%d picks after a failed send, want the one before", picks())
+	}
+	*fail = nil
+	if _, err := sr.SendGroupRelease(ctx, id, 0, true); err != nil || picks() != 2 {
+		t.Fatalf("%d picks: %v", picks(), err)
+	}
+}
+
+// Two followed group Releases sent at once can't both take the last pick.
+func TestPickLimit_TwoGroupSendsAtOnce(t *testing.T) {
+	f, id, sr, _, _ := groupSender(t)
+	exec(t, f, `UPDATE sources SET limits = '{"grabs_per_window":1,"window_seconds":3600}'`)
+	exec(t, f, "INSERT INTO group_releases (id, group_id, source_id, name, link_ref, protocol, seen_at) SELECT 8, group_id, source_id, 'y', link_ref, protocol, seen_at FROM group_releases")
+	var sent atomic.Int32
+	sr.SendOutside = func(context.Context, int64, string, string, string, string, domain.Source) (string, error) {
+		sent.Add(1)
+		time.Sleep(20 * time.Millisecond)
+		return "q", nil
+	}
+	var wg sync.WaitGroup
+	for _, x := range []int64{id, 8} {
+		wg.Go(func() { _, _ = sr.SendGroupRelease(context.Background(), x, 0, false) })
+	}
+	wg.Wait()
+	if sent.Load() != 1 {
+		t.Fatalf("sent %d with one pick left", sent.Load())
+	}
+}
+
+// A full main Source still lets the season search ask a kept-back one.
+func TestPickLimit_OnlyWaitingAsksKeptBack(t *testing.T) {
+	waits := mediafiles.Verdict{Reasons: []mediafiles.Reason{{Rule: limitRule, Effect: "hold", Detail: "full"}}}
+	if !onlyWaiting(nil, nil) || !onlyWaiting([]showPick{{idx: 0}}, []mediafiles.Verdict{waits}) || onlyWaiting([]showPick{{idx: 0}, {idx: 1}}, []mediafiles.Verdict{waits, {}}) {
+		t.Fatal("onlyWaiting")
 	}
 }

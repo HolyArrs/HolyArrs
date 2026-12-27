@@ -25,10 +25,12 @@ const picksSQL = `SELECT d.created_at AS at FROM downloads d JOIN releases r ON 
 		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id)
 	UNION ALL SELECT g.sent_at FROM group_releases g WHERE g.source_id = ? AND g.sent_at > ?`
 
-// downloadedSince reports whether the Release reached a Download after since.
-func downloadedSince(ctx context.Context, q database.Querier, releaseID int64, since string) (bool, error) {
+// pickedSince reports whether picksSQL counts this Release after since.
+func pickedSince(ctx context.Context, q database.Querier, releaseID int64, since string) (bool, error) {
 	var yes bool
-	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM downloads WHERE release_id = ? AND created_at > ?)", releaseID, since).Scan(&yes)
+	err := q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM downloads WHERE release_id = ? AND created_at > ?)
+		OR EXISTS (SELECT 1 FROM releases r WHERE r.id = ? AND r.state = 'chosen' AND r.updated_at > ?
+			AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id))`, releaseID, since, releaseID, since).Scan(&yes)
 	return yes, err
 }
 
@@ -163,22 +165,26 @@ func recentCalls(ctx context.Context, db *sql.DB, sourceID int64) ([]Call, error
 // releaseSeen says whether a Release of that name from the Source came from
 // the feed or is still waiting to be picked. A feed Release that was refused
 // is not seen: seeders, age and size change, so each feed check judges it
-// again. Its id comes back so the new verdict updates the same record.
+// again, and so is one passed over only because its Source had no pick left.
+// Its id comes back so the new verdict updates the same record.
 func releaseSeen(ctx context.Context, q database.Querier, sourceID int64, name string) (bool, int64, error) {
 	var seen bool
 	var refused int64
 	err := q.QueryRowContext(ctx, `SELECT
 				EXISTS (SELECT 1 FROM releases WHERE source_id = ? AND name = ?
-					AND ((found_by = 'feed' AND state <> 'refused') OR state = 'judged')),
+					AND ((found_by = 'feed' AND NOT `+lookAgainSQL+`) OR state = 'judged')),
 				COALESCE((SELECT MAX(id) FROM releases WHERE source_id = ? AND name = ?
-					AND found_by = 'feed' AND state = 'refused'), 0)`,
+					AND found_by = 'feed' AND `+lookAgainSQL+`), 0)`,
 		sourceID, name, sourceID, name).Scan(&seen, &refused)
 	return seen, refused, err
 }
 
+// lookAgainSQL picks the stored feed Releases a feed check judges again.
+const lookAgainSQL = `(state = 'refused' OR state = 'passed_over' AND verdict LIKE '%"source_limit"%')`
+
 const releasesSeenBatchSQL = `SELECT r.name,
-	MAX(CASE WHEN (r.found_by = 'feed' AND r.state <> 'refused') OR r.state = 'judged' THEN 1 ELSE 0 END),
-	COALESCE(MAX(CASE WHEN r.found_by = 'feed' AND r.state = 'refused' THEN r.id END), 0)
+	MAX(CASE WHEN (r.found_by = 'feed' AND NOT ` + lookAgainSQL + `) OR r.state = 'judged' THEN 1 ELSE 0 END),
+	COALESCE(MAX(CASE WHEN r.found_by = 'feed' AND ` + lookAgainSQL + ` THEN r.id END), 0)
 FROM releases r
 WHERE r.source_id = ? AND r.name IN (SELECT value FROM json_each(?))
 GROUP BY r.name`

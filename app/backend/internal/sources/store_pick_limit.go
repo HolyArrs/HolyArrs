@@ -18,18 +18,32 @@ func pickAt(ctx context.Context, q database.Querier, sourceID int64, since strin
 	return time.Parse(database.TimeLayout, at)
 }
 
-// releaseSourceTx reads a Release's Source, name and state.
-func releaseSourceTx(ctx context.Context, tx *sql.Tx, releaseID int64) (sourceID int64, name, state string, err error) {
-	err = tx.QueryRowContext(ctx, "SELECT source_id, name, state FROM releases WHERE id = ?", releaseID).Scan(&sourceID, &name, &state)
-	return sourceID, name, state, err
+// releaseSource reads a Release's Source.
+func releaseSource(ctx context.Context, q database.Querier, releaseID int64) (sourceID int64, err error) {
+	err = q.QueryRowContext(ctx, "SELECT source_id FROM releases WHERE id = ?", releaseID).Scan(&sourceID)
+	return sourceID, err
 }
 
-// chosenSince reports whether the Source's Release of that name is chosen and changed after since.
-func chosenSince(ctx context.Context, q database.Querier, sourceID int64, name, since string) (bool, error) {
-	var yes bool
-	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM releases WHERE source_id = ? AND name = ? AND state = 'chosen' AND updated_at > ?)",
-		sourceID, name, since).Scan(&yes)
-	return yes, err
+// limitHeldSQL lists the Releases held only for their Source's picks limit.
+const limitHeldSQL = `SELECT r.id FROM releases r WHERE r.state = 'held' AND EXISTS (SELECT 1 FROM json_each(r.verdict, '$.reasons') j
+	WHERE json_extract(j.value, '$.rule') = '` + limitRule + `' AND json_extract(j.value, '$.effect') = 'hold')`
+
+// limitHeldSources is the Source of every Release held for its picks limit, by Release.
+func limitHeldSources(ctx context.Context, q database.Lister) (map[int64]int64, error) {
+	rows, err := q.QueryContext(ctx, "SELECT id, source_id FROM releases WHERE id IN ("+limitHeldSQL+")")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]int64{}
+	for rows.Next() {
+		var id, source int64
+		if err := rows.Scan(&id, &source); err != nil {
+			return nil, err
+		}
+		out[id] = source
+	}
+	return out, rows.Err()
 }
 
 // noteLimitWaitTx adds the limit to a Release's verdict reasons, and reports
@@ -44,10 +58,27 @@ func noteLimitWaitTx(ctx context.Context, tx *sql.Tx, releaseID int64, reason st
 	return n > 0, err
 }
 
-// queuedGroupRelease reads a waiting followed group Release: its Source, and
-// whether it is still unsent and its group still downloads on its own.
-func queuedGroupRelease(ctx context.Context, q database.Querier, id int64) (sourceID int64, wanted bool, err error) {
-	err = q.QueryRowContext(ctx, `SELECT g.source_id, g.sent_at IS NULL AND f.auto_download
-		FROM group_releases g JOIN followed_groups f ON f.id = g.group_id WHERE g.id = ?`, id).Scan(&sourceID, &wanted)
-	return sourceID, wanted, err
+// groupStillAuto reports whether a followed group Release is unsent and its group
+// still downloads on its own from a Source that is not turned off.
+func groupStillAuto(ctx context.Context, q database.Querier, id int64) bool {
+	var yes bool
+	err := q.QueryRowContext(ctx, `SELECT g.sent_at IS NULL AND f.auto_download AND s.state <> 'disabled' FROM group_releases g
+		JOIN followed_groups f ON f.id = g.group_id JOIN sources s ON s.id = g.source_id WHERE g.id = ?`, id).Scan(&yes)
+	return err == nil && yes
+}
+
+// claimGroupTx marks a followed group Release sent before it is, so its pick
+// counts at once, and gives back what it said before for a send that fails.
+func claimGroupTx(ctx context.Context, tx *sql.Tx, id int64, now time.Time) (before sql.NullString, err error) {
+	if err = tx.QueryRowContext(ctx, "SELECT sent_at FROM group_releases WHERE id = ?", id).Scan(&before); err != nil {
+		return before, err
+	}
+	_, err = tx.ExecContext(ctx, "UPDATE group_releases SET sent_at = ? WHERE id = ?", database.FormatTime(now), id)
+	return before, err
+}
+
+// unclaimGroupTx puts back what claimGroupTx found.
+func unclaimGroupTx(ctx context.Context, tx *sql.Tx, id int64, before sql.NullString) error {
+	_, err := tx.ExecContext(ctx, "UPDATE group_releases SET sent_at = ? WHERE id = ?", before, id)
+	return err
 }

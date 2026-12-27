@@ -84,7 +84,6 @@ type Searcher struct {
 
 	// discographyMu: see lockDiscography.
 	discographyMu sync.Mutex
-	groups        groupQueue
 
 	mu         sync.Mutex
 	clients    map[int64]*Client

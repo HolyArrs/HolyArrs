@@ -221,11 +221,16 @@ func (h *Handlers) downloadGroupRelease(w http.ResponseWriter, r *http.Request) 
 	}
 	var in struct {
 		DownloaderID int64 `json:"downloader_id"`
+		Force        bool  `json:"force"`
 	}
 	if !webserver.DecodeOptional(w, r, &in, `body is {"downloader_id": 0} (0 or left out: the first that takes it)`) {
 		return
 	}
-	dl, err := h.search().SendGroupRelease(r.Context(), id, in.DownloaderID)
+	dl, err := h.search().SendGroupRelease(r.Context(), id, in.DownloaderID, in.Force)
+	if full := sourceFull(err); full != nil {
+		SearchError(w, &NeedsForceError{Reasons: []string{full.why}})
+		return
+	}
 	if errors.Is(err, ErrNoGroupRelease) {
 		webserver.Fail(w, http.StatusNotFound, err.Error())
 		return

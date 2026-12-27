@@ -2,43 +2,39 @@ package sources
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log"
-	"slices"
-	"sync"
-	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// groupQueue holds the followed group Releases waiting for room.
-type groupQueue struct {
-	mu      sync.Mutex
-	waiting []int64
+// sendGroupAuto sends a followed group's Release on its own. One whose Source
+// has no pick left waits as a Job until there is room, so a restart keeps it.
+func (s *Searcher) sendGroupAuto(ctx context.Context, id int64, by domain.Actor) error {
+	// Read again each time: sent by hand, or the group or Source turned off meanwhile.
+	if s.autoOff(ctx) || !groupStillAuto(ctx, s.Store.Read(), id) {
+		return nil
+	}
+	_, err := s.SendGroupRelease(ctx, id, 0, false)
+	if full := sourceFull(err); full != nil && s.Queue != nil {
+		_, _, err = s.Queue.EnqueueAt(ctx, jobs.KindSendGroup, &domain.Subject{Type: "group_release", ID: id}, nil,
+			fmt.Sprintf("send_group:%d:%d", id, full.until.Unix()), by, full.until)
+	}
+	return err
 }
 
-// sendGroupAuto sends a followed group's new Releases, and the ones an earlier
-// run could not send because their Source had given its picks. The list of
-// waiting ones lives only while HolyArrs runs; the group's page still has them.
-func (s *Searcher) sendGroupAuto(ctx context.Context, fresh []int64) {
-	s.groups.mu.Lock()
-	defer s.groups.mu.Unlock()
-	ids := append(s.groups.waiting, fresh...)
-	s.groups.waiting = nil
-	for _, id := range slices.Compact(ids) {
-		// Read again each time: sent by hand, or the group or Source turned off meanwhile.
-		var src domain.Source
-		sourceID, wanted, err := queuedGroupRelease(ctx, s.Store.Read(), id)
-		if err != nil || !wanted ||
-			database.Get(ctx, s.Store.Read(), "sources", sourceID, &src) != nil || src.State == "disabled" {
-			continue
-		}
-		if over, _ := s.overGrabLimit(ctx, src, time.Now().UTC(), 0); over {
-			s.groups.waiting = append(s.groups.waiting, id)
-			continue
-		}
-		if _, err := s.SendGroupRelease(ctx, id, 0); err != nil {
-			log.Printf("sources: warning: could not send followed group release %d: %v", id, err)
-		}
+// HandleSendGroup sends the followed group Release that waited for room.
+func (s *Searcher) HandleSendGroup(ctx context.Context, r *jobs.Run) error {
+	if r.Job.Subject == nil || r.Job.Subject.Type != "group_release" {
+		return errors.New("send_group needs a group_release subject")
 	}
+	if s.sourcesOff(r) {
+		return nil
+	}
+	if err := s.sendGroupAuto(ctx, r.Job.Subject.ID, jobActor(r)); err != nil {
+		log.Printf("sources: warning: could not send followed group release %d: %v", r.Job.Subject.ID, err)
+	}
+	return nil
 }

@@ -334,7 +334,7 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		if full := limitReached(ctx, s.Store.Read(), all[i].src, now, 0); full != nil && !s.chosenAlready(ctx, all[i].src, all[i].item.Title, now) {
+		if full := limitReached(ctx, s.Store.Read(), all[i].src, now, 0); full != nil && !counted(ctx, s.Store.Read(), all[i].src, all[i].relID, now) {
 			if waits < 0 {
 				waits, room = i, full
 				continue
@@ -364,7 +364,7 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 		return i
 	}
 	if waits >= 0 {
-		holdForLimit(&vs[waits], room)
+		holdForLimit(&vs[waits], room, now)
 	}
 	return waits
 }

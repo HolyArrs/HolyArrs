@@ -3081,5 +3081,7 @@
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
 	"server.sources.offline-mode-is-on": "Offline mode is on",
-	"server.sources.source-already-gave-picks-in-the": "Source {name} already gave {n} picks in the last {window} (its limit)"
+	"server.health.send-group": "send group",
+	"server.sources.indexer-is-at-its-pick-limit": "Indexer {name} is at its pick limit: {n} of {limit} in the last {window}",
+	"server.sources.waiting-for-an-indexer-s-pick": "waiting for an indexer's pick limit; asking the other indexers too"
 }

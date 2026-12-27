@@ -81,7 +81,7 @@ func limitReached(ctx context.Context, q database.Querier, src domain.Source, no
 	}
 	// A second's margin, so the pick is really out of the window when the wait ends.
 	return &sourceFullError{until: until.Add(time.Second).UTC(),
-		why: fmt.Sprintf("Source %s already gave %d picks in the last %s (its limit)", src.Name, n, windowWords(window))}
+		why: fmt.Sprintf("Indexer %s is at its pick limit: %d of %d in the last %s", src.Name, n, limit, windowWords(window))}
 }
 
 // overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, and so do the picked ones this pass chose and has not saved yet.
@@ -92,10 +92,13 @@ func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now tim
 	return false, ""
 }
 
-// chosenAlready reports whether this Source's Release of that name is chosen
-// within the window, so another Slot taking it adds no pick.
-func (s *Searcher) chosenAlready(ctx context.Context, src domain.Source, name string, now time.Time) bool {
-	yes, err := chosenSince(ctx, s.Store.Read(), src.ID, name, database.FormatTime(now.Add(-limitWindow(src))))
+// counted reports whether the Release is one of its Source's picks in the window
+// already, so another Slot taking the same Release adds none.
+func counted(ctx context.Context, q database.Querier, src domain.Source, releaseID int64, now time.Time) bool {
+	if releaseID == 0 {
+		return false
+	}
+	yes, err := pickedSince(ctx, q, releaseID, database.FormatTime(now.Add(-limitWindow(src))))
 	return err == nil && yes
 }
 
@@ -105,40 +108,28 @@ func onlyWaiting(picks []showPick, vs []mediafiles.Verdict) bool {
 }
 
 // grabRoomTx refuses to choose a Release whose Source has no pick left, unless
-// the Release is counted already: chosen, or downloaded within the window.
+// the Release is counted already.
 func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
-	sourceID, name, state, err := releaseSourceTx(ctx, tx, releaseID)
-	if err != nil || state == "chosen" {
-		return nil // a Release with no Source has no limit
-	}
 	var src domain.Source
-	if err := database.Get(ctx, tx, "sources", sourceID, &src); err != nil {
-		return nil
+	sourceID, err := releaseSource(ctx, tx, releaseID)
+	if err != nil || database.Get(ctx, tx, "sources", sourceID, &src) != nil {
+		return nil // a Release whose Source is gone has no limit
 	}
 	now := time.Now().UTC()
-	since := database.FormatTime(now.Add(-limitWindow(src)))
-	// The same Release chosen for another Slot is one download, so no new pick.
-	if chosen, err := chosenSince(ctx, tx, sourceID, name, since); err != nil || chosen {
-		return err
-	}
-	counted, err := downloadedSince(ctx, tx, releaseID, since)
-	if err != nil || counted {
-		return err
-	}
-	if full := limitReached(ctx, tx, src, now, 0); full != nil {
+	if full := limitReached(ctx, tx, src, now, 0); full != nil && !counted(ctx, tx, src, releaseID, now) {
 		return full
 	}
 	return nil
 }
 
-// holdForLimit marks a verdict as waiting for room in its Source's limit. A
-// longer wait it already has stays, and a release policy's hold stays a policy hold.
-func holdForLimit(v *mediafiles.Verdict, full *sourceFullError) {
+// holdForLimit marks a verdict as waiting for room in its Source's limit. A wait
+// it has for another reason comes first: the limit is read again when that ends.
+func holdForLimit(v *mediafiles.Verdict, full *sourceFullError, now time.Time) {
 	v.Outcome = "held"
-	if !v.PolicyHold && (v.HoldUntil == nil || v.HoldUntil.Before(full.until)) {
-		until := full.until
-		v.HoldUntil = &until
+	if v.PolicyHold || v.HoldUntil != nil && now.Before(*v.HoldUntil) {
+		return
 	}
+	v.HoldUntil = &full.until
 	v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "wait", Rule: limitRule, Effect: "hold", Detail: full.why})
 }
 
@@ -206,9 +197,115 @@ func (s *Searcher) holdFull(ctx context.Context, err error, slotIDs []int64, rel
 // The pick needs force then, so the person sees the limit and decides.
 func (s *Searcher) handLimit(ctx context.Context, rel domain.Release) string {
 	var src domain.Source
-	if rel.State == "chosen" || database.Get(ctx, s.Store.Read(), "sources", rel.SourceID, &src) != nil {
+	db, now := s.Store.Read(), time.Now().UTC()
+	if database.Get(ctx, db, "sources", rel.SourceID, &src) != nil {
 		return ""
 	}
-	_, why := s.overGrabLimit(ctx, src, time.Now().UTC(), 0)
-	return why
+	if full := limitReached(ctx, db, src, now, 0); full != nil && !counted(ctx, db, src, rel.ID, now) {
+		return full.why
+	}
+	return ""
 }
+
+// handRoomTx is handLimit read again inside the write of a pick not forced, for
+// a Source that filled up since.
+func handRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64, force bool) error {
+	if full := sourceFull(grabRoomTx(ctx, tx, releaseID)); full != nil && !force {
+		return &NeedsForceError{Reasons: []string{full.why}}
+	}
+	return nil
+}
+
+// limitViews says on every listed Release whose Source has no pick left that
+// choosing it goes over the limit, so a person is asked before it is sent. The
+// views come back changed; the given ones are not touched.
+func limitViews(ctx context.Context, db *sql.DB, vs []ReleaseView, now time.Time) []ReleaseView {
+	out := slices.Clone(vs)
+	fulls := map[int64]*sourceFullError{}
+	for i := range out {
+		v := &out[i]
+		full, read := fulls[v.SourceID]
+		if !read {
+			var src domain.Source
+			if database.Get(ctx, db, "sources", v.SourceID, &src) == nil {
+				full = limitReached(ctx, db, src, now, 0)
+			}
+			fulls[v.SourceID] = full
+		}
+		if full == nil || v.State == "chosen" {
+			continue
+		}
+		// In place of what the search said about it then.
+		v.Reasons = slices.DeleteFunc(slices.Clone(v.Reasons), func(r Reason) bool { return strings.HasSuffix(r.Code, "."+limitRule) })
+		v.Reasons = append(v.Reasons, Reason{Code: "limit." + limitRule, Effect: "fail", Text: full.why})
+		v.NeedsForce = true
+	}
+	return out
+}
+
+// limitHoldsWithRoom lists the Slots waiting only for a Source's limit that has
+// room before the time worked out for it: the limit was raised or taken off, or
+// a pick never left. Longest waiting first.
+func (s *Searcher) limitHoldsWithRoom(ctx context.Context, now time.Time) ([]mediafiles.Slot, error) {
+	db := s.Store.Read()
+	slots, err := mediafiles.HeldSlotsWaiting(ctx, db, now)
+	if err != nil || len(slots) == 0 {
+		return nil, err
+	}
+	of, err := limitHeldSources(ctx, db)
+	if err != nil || len(of) == 0 {
+		return nil, err
+	}
+	room := map[int64]bool{}
+	var out []mediafiles.Slot
+	for _, sl := range slots {
+		id, ok := of[*sl.HeldReleaseID]
+		if !ok {
+			continue
+		}
+		if _, read := room[id]; !read {
+			var src domain.Source
+			room[id] = database.Get(ctx, db, "sources", id, &src) == nil && limitReached(ctx, db, src, now, 0) == nil
+		}
+		if room[id] {
+			out = append(out, sl)
+		}
+	}
+	slices.SortStableFunc(out, func(a, b mediafiles.Slot) int { return a.NextTryAt.Compare(*b.NextTryAt) })
+	return out, nil
+}
+
+// lookPastLimit puts Slots waiting only for a Source's limit back to looking, for
+// the missing search that is about to ask every Source for them: another one may
+// have a Release, and with none the search holds the same one again.
+func (s *Searcher) lookPastLimit(ctx context.Context, list []missingSlot, by domain.Actor) error {
+	if !slices.ContainsFunc(list, func(f missingSlot) bool { return f.held }) {
+		return nil
+	}
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		for _, f := range list {
+			if !f.held {
+				continue
+			}
+			if st, err := slotStateTx(tx, f.id); err != nil || st != mediafiles.SlotHeld {
+				continue // chosen, or let go, since it was listed
+			}
+			if err := passOverHeldTx(tx, f.id, 0, by); err != nil {
+				return err
+			}
+			to := mediafiles.SlotWanted
+			if has, err := mediafiles.SlotHasFileTx(tx, f.id); err != nil {
+				return err
+			} else if has {
+				to = mediafiles.SlotBetterWanted
+			}
+			if err := mediafiles.MoveSlotTx(tx, f.id, to, lookPastWhy, by); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+}
+
+// lookPastWhy is the reason of a Slot lookPastLimit let go, until its search runs.
+const lookPastWhy = "waiting for an indexer's pick limit; asking the other indexers too"

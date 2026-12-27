@@ -61,7 +61,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
 	// sources pick_limit.go: why a Release waits.
-	'Source {name} already gave {n} picks in the last {window} (its limit)': 'sources',
+	'Indexer {name} is at its pick limit: {n} of {limit} in the last {window}': 'sources',
+	"waiting for an indexer's pick limit; asking the other indexers too": 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
 		'Downloader {name} does not answer',

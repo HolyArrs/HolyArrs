@@ -630,14 +630,33 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 	clashes := func(i int) bool { return slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return taken[id] }) }
 	var full []int // over their Source's limit: they wait for what no other Release fills
 	var room []*sourceFullError
+	hold := func() {
+		for k, i := range full {
+			if clashes(i) {
+				vs[i].Outcome = "passed_over"
+				vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room[k].why})
+				continue
+			}
+			holdForLimit(&vs[i], room[k], now)
+			for _, id := range vs[i].SlotIDs {
+				taken[id] = true
+			}
+			out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: true})
+		}
+		full, room = nil, nil
+	}
 	for _, i := range order {
+		// A stalled Release does not take the place of one that only waits for room.
+		if len(full) > 0 && givesWay(vs[i], now) {
+			hold()
+		}
 		if clashes(i) {
 			continue
 		}
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken && !s.chosenAlready(ctx, all[i].src, all[i].item.Title, now) {
+		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken && !counted(ctx, s.Store.Read(), all[i].src, all[i].relID, now) {
 			full, room = append(full, i), append(room, f)
 			continue
 		}
@@ -653,18 +672,7 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		}
 		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
 	}
-	for k, i := range full {
-		if clashes(i) {
-			vs[i].Outcome = "passed_over"
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: limitRule, Effect: "rank", Detail: room[k].why})
-			continue
-		}
-		holdForLimit(&vs[i], room[k])
-		for _, id := range vs[i].SlotIDs {
-			taken[id] = true
-		}
-		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: true})
-	}
+	hold()
 	return out
 }
 
