@@ -16,9 +16,9 @@ func TestSourceUseForMappedFromProviderFlags(t *testing.T) {
 			{
 				Name: "SearchOnly", Kind: "Torznab", Enabled: true, Priority: 25, Protocol: "torrent",
 				Settings: map[string]any{
-					"baseUrl":                    "http://idx.example/api",
-					"link.enablerss":             false,
-					"link.enableautomaticsearch": true,
+					"baseUrl":                      "http://idx.example/api",
+					"link.enablerss":               false,
+					"link.enableautomaticsearch":   true,
 					"link.enableinteractivesearch": false,
 				},
 			},

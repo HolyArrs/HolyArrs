@@ -152,6 +152,7 @@ func (b *builder) profiles(s *Snapshot) {
 			b.not(GroupRules, b.from("custom_formats", i), f.Name, "format scoring rules are not imported; Pick rules score a fixed list of traits")
 		}
 	}
+	wordPlans := b.releaseWordPlans(s)
 	for i, rw := range s.ReleaseProfiles {
 		name := rw.Name
 		if name == "" {
@@ -174,7 +175,23 @@ func (b *builder) profiles(s *Snapshot) {
 			scope = strings.TrimSuffix(scope, ")") + " except tags: " + clip(w, 40) + ")"
 		}
 		what = clip(what, 90) + " " + scope
-		why := "Pick rules test a fixed list of traits, not free words; add a must-have or never trait under Quality Rules if one fits"
+		var plan *wordsPlan
+		for j := range wordPlans {
+			if wordPlans[j].index == i {
+				plan = &wordPlans[j]
+			}
+		}
+		if plan != nil && plan.skipWhy == "" && ownRules {
+			// Its words are traits in Never and Must have on each imported rule.
+			b.p.Mapped = append(b.p.Mapped, b.from("release_profiles", i))
+			continue
+		}
+		why := "no quality profile came over as its own Pick rules to carry the words; add a must-have or never trait under Quality Rules"
+		if plan != nil && plan.skipWhy != "" {
+			why = plan.skipWhy
+		} else if b.noFormats {
+			why = "formats and release words were left out of this import"
+		}
 		if !boolean(rw.Settings["enabled"]) {
 			why = "it was turned off there"
 		}

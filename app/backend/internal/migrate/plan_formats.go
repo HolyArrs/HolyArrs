@@ -68,13 +68,20 @@ func (b *builder) importedRules(s *Snapshot, p Profile, preset string) (*RulesPl
 		UpgradeAllowed: p.UpgradeAllowed, MinScore: p.MinScore, CutoffScore: p.CutoffScore, MinUpgradeScore: p.MinUpgradeScore,
 		Language: p.Language, LanguageCode: subtitles.NormLanguage(strings.ToLower(strings.TrimSpace(p.Language))), FourK: preset == "4K", Sizes: s.QualitySizes,
 		ProperMode: properMode})
-	if !scoresFormats(p) && sameSteps(body, preset) && !sizesChanged(s.Kind, s.QualitySizes) && (properMode == "" || properMode == "take_any") {
+	var words []library.ImportedWords
+	for _, wp := range b.releaseWordPlans(s) {
+		if wp.skipWhy == "" {
+			words = append(words, wp.words...)
+			notes = append(notes, wp.notes...)
+		}
+	}
+	if !scoresFormats(p) && sameSteps(body, preset) && !sizesChanged(s.Kind, s.QualitySizes) && (properMode == "" || properMode == "take_any") && len(words) == 0 {
 		return nil, false
 	}
 	name := clip(b.named(p.Name), maxName)
 	rp := &RulesPlan{App: app, Profile: name, Preset: name, Name: name,
 		ProfileKey: fmt.Sprintf("%s:%s:%d", app, instanceLabel(s.Address), p.ID),
-		Kinds:      []string{map[Kind]string{Sonarr: "show", Radarr: "movie"}[s.Kind]}, Body: &body}
+		Kinds:      []string{map[Kind]string{Sonarr: "show", Radarr: "movie"}[s.Kind]}, Body: &body, Words: words}
 	byName := map[string]Named{}
 	for _, f := range s.CustomFormats {
 		byName[f.Name] = f

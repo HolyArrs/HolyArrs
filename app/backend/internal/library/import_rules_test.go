@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -91,5 +92,43 @@ func TestPushedTraitKeepsYourName(t *testing.T) {
 	var got mediafiles.OwnTrait
 	if err := database.Get(ctx, st.Read(), "own_traits", id, &got); err != nil || got.Name != "Remux" || got.Specs[0].Value != "bdremux" {
 		t.Fatalf("after push %+v %v", got, err)
+	}
+}
+
+// An import carries a profile's release word lists as name traits: the
+// ignored words go into Never and the required words into Must have, both
+// as imported traits that keep their tests, and a second import updates
+// them in place instead of adding more.
+func TestImportPickRulesWithWordLists(t *testing.T) {
+	st := open(t)
+	ctx := context.Background()
+	in := ImportRulesInput{App: "sonarr", ProfileKey: "sonarr:host:1", Name: "HD", Kinds: []string{"show"}, Body: mediafiles.GoodEveryday(),
+		Words: []ImportedWords{
+			{SourceID: "sonarr:host:rw7:ignored", Name: "Block AI Upscales (must not contain)", Never: true,
+				Specs: []mediafiles.OwnSpec{{Name: "ai upscale", Kind: "name", Value: `ai[ ._-]upscale`}}},
+			{SourceID: "sonarr:host:rw7:required", Name: "Block AI Upscales (must contain)",
+				Specs: []mediafiles.OwnSpec{{Name: "x265", Kind: "name", Value: `x265`}}},
+		}}
+	first, err := ImportPickRules(ctx, st, in, domain.System)
+	if err != nil || !first.Created || len(first.NewTraits) != 2 {
+		t.Fatalf("first %+v %v", first, err)
+	}
+	b := first.PickRules.Body
+	neverKey, mustKey := mediafiles.OwnTraitKey(first.NewTraits[0]), mediafiles.OwnTraitKey(first.NewTraits[1])
+	if !slices.Contains(b.Never, neverKey) || slices.Contains(b.MustHave, neverKey) {
+		t.Errorf("ignored words are not only in Never: never %v must %v", b.Never, b.MustHave)
+	}
+	if !slices.Contains(b.MustHave, mustKey) || slices.Contains(b.Never, mustKey) {
+		t.Errorf("required words are not only in Must have: never %v must %v", b.Never, b.MustHave)
+	}
+	again, err := ImportPickRules(ctx, st, in, domain.System)
+	if err != nil || again.Created || len(again.NewTraits) != 0 || again.Updated != 2 {
+		t.Fatalf("again %+v %v", again, err)
+	}
+	if !slices.Equal(again.PickRules.Body.Never, b.Never) || !slices.Equal(again.PickRules.Body.MustHave, b.MustHave) {
+		t.Errorf("repeat import changed the lists: %+v", again.PickRules.Body)
+	}
+	if ts, _ := database.Select[mediafiles.OwnTrait](ctx, st.Read(), "own_traits", "source = 'import'"); len(ts) != 2 {
+		t.Errorf("%d imported traits, want 2", len(ts))
 	}
 }

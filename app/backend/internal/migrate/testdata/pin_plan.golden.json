@@ -126,6 +126,20 @@
                 "points": 7
               }
             ],
+            "words": [
+              {
+                "source_id": "s",
+                "name": "s",
+                "specs": [
+                  {
+                    "name": "",
+                    "kind": "",
+                    "value": ""
+                  }
+                ],
+                "never": true
+              }
+            ],
             "skipped": [
               {
                 "name": "s",

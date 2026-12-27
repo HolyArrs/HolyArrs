@@ -190,7 +190,7 @@ func subtitleProfile(m map[string]any) SubtitleProfile {
 	for _, it := range list(m["items"]) {
 		im := lower(obj(it))
 		l := SubtitleLanguage{Language: str(im["language"]), Forced: boolean(im["forced"]), HI: boolean(im["hi"]),
-				AudioExclude: boolean(im["audio_exclude"]), AudioOnly: boolean(im["audio_only_include"])}
+			AudioExclude: boolean(im["audio_exclude"]), AudioOnly: boolean(im["audio_only_include"])}
 		p.Languages = append(p.Languages, l)
 		if cutoff != 0 && num(im["id"]) == cutoff {
 			p.Cutoff = l.Language
