@@ -5,8 +5,8 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
-	"strconv"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 
