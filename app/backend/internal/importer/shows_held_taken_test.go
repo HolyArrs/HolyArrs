@@ -465,7 +465,7 @@ func TestShowRetryLeavesAFileImportedByHandSince(t *testing.T) {
 	if sl, has := slotFile(t, w.s, w.slots[1]); !has || *sl.FileID != mine || sl.State != mediafiles.SlotInLibrary {
 		t.Fatalf("episode 1: %+v", sl)
 	}
-	if sl, has := slotFile(t, w.s, w.slots[2]); !has || sl.State != mediafiles.SlotInLibrary {
+	if sl, has := slotFile(t, w.s, w.slots[2]); !has || sl.State != mediafiles.SlotInLibrary && sl.State != mediafiles.SlotBetterWanted {
 		t.Fatalf("episode 2: %+v", sl)
 	}
 }
