@@ -51,6 +51,7 @@
 	let ownLimit = $state(100);
 	// A position in older downloads needs the same number of rows on return.
 	snapshotView({ id: 'downloads-pages', capture: () => ({ ownLimit, outsideLimit }),
+		scroller: () => document.querySelector<HTMLElement>('#main [data-page-scroll]'),
 		data: () => loaded && !error ? $state.snapshot({ rows, imports, titles, titlesReady, clientHealth, upTotal, moreOutside, outsideRest, ownRest, spaceWaits, torrent, loaded }) : undefined,
 		restore: (limits, data) => {
 			const changed = ownLimit !== limits.ownLimit || outsideLimit !== limits.outsideLimit;
@@ -58,8 +59,7 @@
 			if (!changed) return;
 			({ ownLimit, outsideLimit } = limits);
 			void load();
-		}
-	});
+		} });
 	// HolyArrs' own older downloads this page has not loaded, per Downloader and stage: the tabs count them too.
 	let ownRest = $state<Rest>({});
 	const ownLeft = $derived(Object.values(ownRest).some((e) => Object.values(e.stages ?? {}).some((n) => (n ?? 0) > 0)));

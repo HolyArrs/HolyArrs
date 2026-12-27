@@ -56,6 +56,7 @@
 	let person = $state(0);
 	let restored = $state(false);
 	snapshotView({ id: 'requests-list', capture: () => ({ tab, apTab, kind, person, count: asks.length }),
+		scroller: () => document.scrollingElement as HTMLElement | null,
 		data: () => loaded && !error ? $state.snapshot({ asks, more, served, loaded }) : undefined,
 		restore: (place, data) => {
 			restored = true;
@@ -63,8 +64,7 @@
 			if (data) ({ asks, more, served, loaded } = data);
 			if (data || place.count > asks.length) void load(!!data, place.count);
 			else if (loaded) void fillTab();
-		}
-	});
+		} });
 	const ofKind = $derived((kind === 'all' ? allAsks : allAsks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
 	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };

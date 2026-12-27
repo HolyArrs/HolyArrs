@@ -1,3 +1,4 @@
+import { flushSync } from 'svelte';
 import { snapshot } from '$app/navigation';
 import { session } from '#lib/core/session.svelte.ts';
 
@@ -20,6 +21,7 @@ export function snapshotView<State, Data>(options: {
 	capture: () => State;
 	data: () => Data | undefined;
 	restore: (state: State, data?: Data) => void;
+	scroller?: () => HTMLElement | null;
 }): void {
 	snapshot({
 		id: options.id,
@@ -33,12 +35,20 @@ export function snapshotView<State, Data>(options: {
 					if (views.size > 8) views.delete(views.keys().next().value!);
 				}
 			}
-			return { state: options.capture(), key };
+			const el = options.scroller?.();
+			const position = el ? { left: el.scrollLeft, top: Math.max(0, el.scrollTop) } : undefined;
+			return { state: options.capture(), key, position };
 		},
 		restore: (saved) => {
 			if (!saved || !('state' in saved)) return;
-			const data = activeAccount() !== null && saved.key ? views.get(saved.key) : undefined;
-			options.restore(saved.state, data as Data | undefined);
+			const data = (activeAccount() !== null && saved.key ? views.get(saved.key) : undefined) as Data | undefined;
+			if (data === undefined || !saved.position) {
+				options.restore(saved.state, data);
+				return;
+			}
+			// Make the cached rows and their position visible in the same frame.
+			flushSync(() => options.restore(saved.state, data));
+			options.scroller?.()?.scrollTo({ ...saved.position, behavior: 'instant' });
 		}
 	});
 }

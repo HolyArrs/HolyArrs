@@ -42,6 +42,28 @@ async function positionOf(el: Locator) {
 	return el.evaluate((node) => node.scrollTop);
 }
 
+async function watchFirstListFrame(page: Page, list: string, scroller: string) {
+	await page.evaluate(({ list, scroller }) => {
+		window.addEventListener('popstate', () => {
+			const sample = () => {
+				const el = document.querySelector(scroller);
+				if (!el || !document.querySelector(list)) {
+					requestAnimationFrame(sample);
+					return;
+				}
+				setTimeout(() => document.documentElement.setAttribute('data-first-list-scroll', String(el.scrollTop)), 0);
+			};
+			requestAnimationFrame(sample);
+		}, { once: true });
+	}, { list, scroller });
+}
+
+async function expectFirstListFrame(page: Page, saved: number) {
+	const root = page.locator('html');
+	await expect(root).toHaveAttribute('data-first-list-scroll', /\d/);
+	expect(Math.abs(Number(await root.getAttribute('data-first-list-scroll')) - saved)).toBeLessThanOrEqual(2);
+}
+
 test('Back restores Requests before its refresh and a new visit starts at the top', async ({ page, isMobile }) => {
 	const read = lateRead();
 	await page.route('**/api/v1/asks?limit=200', async (route) => {
@@ -63,10 +85,12 @@ test('Back restores Requests before its refresh and a new visit starts at the to
 	await expect(request).toHaveCount(0);
 
 	read.hold();
+	await watchFirstListFrame(page, '[data-ask="31"]', 'html');
 	try {
 		await page.goBack();
 		await expect(page).toHaveURL(/\/requests$/);
 		await expect.poll(read.pending).toBe(true);
+		await expectFirstListFrame(page, saved);
 		await expect(request).toBeInViewport();
 		await expect.poll(async () => Math.abs(await positionOf(doc) - saved)).toBeLessThanOrEqual(2);
 	} finally {
@@ -111,17 +135,25 @@ test('Back restores the Downloads table before its refresh and a new visit start
 	await inView.nth(row).click();
 	const detail = page.getByTestId('dl-open-title');
 	await expect(detail).toBeVisible();
-	const saved = await positionOf(table);
-	expect(saved).toBeGreaterThan(500);
+	await detail.evaluate((link) => {
+		link.addEventListener('click', () => {
+			const list = document.querySelector<HTMLElement>('[data-testid="dl-listbox"]');
+			document.documentElement.dataset.leavingListScroll = String(list?.scrollTop);
+		}, { once: true });
+	});
 	await detail.click();
 	await expect(page).toHaveURL(/\/library\/1(?:\?|$)/);
 	await expect(table).toHaveCount(0);
+	const saved = Number(await page.locator('html').getAttribute('data-leaving-list-scroll'));
+	expect(saved).toBeGreaterThan(500);
 
 	read.hold();
+	await watchFirstListFrame(page, '[data-testid="dl-line"]', '[data-testid="dl-listbox"]');
 	try {
 		await page.goBack();
 		await expect(page).toHaveURL(/\/downloads\?show=progress$/);
 		await expect.poll(read.pending).toBe(true);
+		await expectFirstListFrame(page, saved);
 		await expect.poll(async () => Math.abs(await positionOf(table) - saved)).toBeLessThanOrEqual(2);
 	} finally {
 		read.release();
