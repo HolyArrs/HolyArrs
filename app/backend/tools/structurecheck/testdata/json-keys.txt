@@ -1678,6 +1678,7 @@ pack_digest
 pack_episodes
 pack_id
 pack_minutes
+pack_ratio
 pack_slot_ids
 pack_window
 packages

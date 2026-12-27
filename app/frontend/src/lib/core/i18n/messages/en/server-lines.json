@@ -3085,5 +3085,11 @@
 	"server.library.this-file-belongs-to-a-movie": "this file belongs to a movie that is in the Library now, so it stays with it",
 	"server.library.this-file-is-in-the-library": "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this",
 	"server.library.this-file-is-no-longer-where": "this file is no longer where the tidy put it, so there is nothing to put back",
-	"server.library.this-file-moved-since-the-scan": "this file moved since the scan; scan again to see where it is now"
+	"server.library.this-file-moved-since-the-scan": "this file moved since the scan; scan again to see where it is now",
+	"server.migrate.a-source-at-this-address-is-2": "a Source at this address is already there, kept; the old app's seeding goal is not brought over",
+	"server.migrate.a-source-with-this-name-is-2": "a Source with this name is here; the old app's seeding goal is not brought over",
+	"server.migrate.imported-before-the-old-app-s": "imported before; the old app's seeding goal is not brought over",
+	"server.migrate.left-out-another-app-seeds-longer": "left out: another app seeds longer on this site, and this could end it too soon",
+	"server.migrate.brought-over-cut-to-the-most": "brought over, cut to the most HolyArrs takes",
+	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; the old app's seeding goal is not brought over"
 }
