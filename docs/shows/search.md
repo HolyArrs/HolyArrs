@@ -50,7 +50,7 @@ When two shows in your library have the same name, such as a series and its rema
 
 Some releases name an arc and count from 1, such as `Big Bang Mission 05`, where your show has season 3.
 
-1. Open the show, open the menu of the season and press **Files**.
+1. Open the show and press the three dots (**Season tools**) next to the season.
 2. Next to **Search names**, press **Change**.
 3. Type up to 3 names, without the show's name, and press **Save**.
 
