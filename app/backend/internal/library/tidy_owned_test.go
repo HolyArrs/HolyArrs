@@ -189,3 +189,37 @@ func TestTidyLeavesALooseMovieThatIsANote(t *testing.T) {
 		t.Fatalf("plan %+v %v", p.Moves, err)
 	}
 }
+
+// Upper and lower case in a file's name count as the disk counts them.
+func TestTidyKeepsByTheDisksCase(t *testing.T) {
+	owned := map[string]mediafiles.AdoptedFileOwner{FolderKey("Marvel/Dune.mkv", true): {TitleID: 1, Assigned: true}}
+	if !keepMovies(owned, nil, true).holds("MARVEL/dune.MKV") {
+		t.Fatal("a disk that ignores case: the same file would move")
+	}
+	owned = map[string]mediafiles.AdoptedFileOwner{"Marvel/Dune.mkv": {TitleID: 1, Assigned: true}}
+	if k := keepMovies(owned, nil, false); k.holds("Marvel/dune.mkv") || !k.holds("Marvel/Dune.mkv") {
+		t.Fatal("a disk that keeps case: two names are two files")
+	}
+}
+
+// Once a movie leaves the Library its file is loose again and can be tidied.
+func TestTidyMovesARemovedMovie(t *testing.T) {
+	ctx := context.Background()
+	s := open(t)
+	lf := addFolder(t, s)
+	own := "Marvel/Dune Part Two (2024).mkv"
+	for _, n := range []string{own, "Marvel/Alien (1979).mkv"} {
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(n)), n)
+	}
+	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{FolderName: "Marvel", SharedFolder: true, File: own, Size: 1}}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	for want, state := range map[int]string{1: "active", 2: "removed"} {
+		if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE titles SET state = ?", state); return err }); err != nil {
+			t.Fatal(err)
+		}
+		if p, err := PlanTidy(ctx, s.Read(), lf.ID); err != nil || len(p.Moves) != want {
+			t.Fatalf("%s: plan %+v %v", state, p.Moves, err)
+		}
+	}
+}
