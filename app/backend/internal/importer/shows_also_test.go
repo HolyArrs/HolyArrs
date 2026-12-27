@@ -74,28 +74,29 @@ func TestAlsoWantedLeavesOthersAlone(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			w := pickedByHand(t, ep(1), ep(2), ep(3))
+			if name == "has a file" {
+				alsoExec(t, w, `INSERT INTO files (version_id, relative_path, size, quality, languages, slot_ids, state, placed_by, created_at, created_by, updated_at, updated_by)
+					SELECT id, 'other.mkv', 1, '{}', '[]', '[]', 'present', 'copy', created_at, created_by, updated_at, updated_by FROM versions`)
+			}
 			alsoExec(t, w, change, w.slots[2])
 			ids := alsoImport(t, w)
 			if slices.Contains(ids, w.slots[2]) || !slices.Contains(ids, w.slots[3]) {
 				t.Fatalf("slot_ids %v", ids)
 			}
-			if sl := w.slot(t, 2); sl.FileID != nil {
+			if sl := w.slot(t, 2); sl.ActiveDownloadID != nil || name != "has a file" && sl.FileID != nil {
 				t.Fatalf("E02 was filled: %+v", sl)
 			}
 		})
 	}
 }
 
-func TestAlsoWantedKeepsTheCopyInPlace(t *testing.T) {
+// A slot another download is filling stays with it.
+func TestAlsoWantedLeavesABusySlot(t *testing.T) {
 	w := pickedByHand(t, ep(1), ep(2))
-	alsoImport(t, w)
-	first := *w.slot(t, 2).FileID
-	// The same files again, picked for E01 once more: E02 has a copy now.
-	alsoExec(t, w, "UPDATE slots SET state = 'downloading', file_id = NULL, active_download_id = ? WHERE id = ?", w.dlID, w.slots[1])
-	alsoExec(t, w, "UPDATE downloads SET slot_ids = json_array(?), state = 'finished'", w.slots[1])
-	alsoExec(t, w, "DELETE FROM imports")
-	ids := alsoImport(t, w)
-	if slices.Contains(ids, w.slots[2]) || *w.slot(t, 2).FileID != first {
+	alsoExec(t, w, `INSERT INTO downloads (downloader_id, external_id, slot_ids, state, progress, files_seen, save_path, started_by, created_at, created_by, updated_at, updated_by)
+		SELECT downloader_id, 'other', json_array(?), 'downloading', 0, '[]', save_path, started_by, created_at, created_by, updated_at, updated_by FROM downloads`, w.slots[2])
+	alsoExec(t, w, "UPDATE slots SET active_download_id = (SELECT max(id) FROM downloads) WHERE id = ?", w.slots[2])
+	if ids := alsoImport(t, w); len(ids) != 1 || w.slot(t, 2).FileID != nil {
 		t.Fatalf("slot_ids %v", ids)
 	}
 }
