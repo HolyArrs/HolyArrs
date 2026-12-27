@@ -51,6 +51,37 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+// The column headers sort, resize and pick columns, so a wide screen shows them above the rows,
+// each over its own column; a phone shows the rows as cards and has no headers.
+test('the column headers show over their columns on a wide screen and hide on a phone (#3224)', async () => {
+	const row = { id: 990101, phase: 'import_refused', state: 'completed', label: 'Completed', text: '', progress: 1, speed: 0, active: false, name: 'Quiet.Meridian.2024.1080p.WEB-DL.x264-GROUP', title: 'Quiet Meridian', year: 2024, version: 'Main', kind: 'movie', downloader: 'qBittorrent', downloader_kind: 'qbittorrent', protocol: 'torrent', size: 48_000_000, finished_at: '2026-12-17T10:00:00Z', updated_at: '2026-12-17T10:05:00Z', can_act: true, can_import: true, refused_why: 'The file is a sample', import_folder: '/downloads/complete/Quiet.Meridian.2024' };
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row] } });
+	});
+	await page.goto('/downloads');
+	const r = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Quiet Meridian' });
+	await expect(r).toBeVisible();
+	const head = page.getByTestId('dl-colhead');
+	await expect(head).toBeVisible();
+	const x = async (l: typeof r) => (await l.boundingBox())!.x;
+	for (const id of ['title', 'status', 'size']) {
+		const h = head.locator(`[data-col="${id}"]`);
+		await expect(h).toBeVisible();
+		expect(Math.abs((await x(h)) - (await x(col(r, id)))), id).toBeLessThanOrEqual(2);
+	}
+	await page.screenshot({ path: test.info().outputPath('column-headers-desktop.png') });
+	const size = page.viewportSize()!;
+	for (const [width, shown] of [[641, true], [640, false], [390, false]] as const) {
+		await page.setViewportSize({ width, height: 844 });
+		await expect(r).toBeVisible();
+		await (shown ? expect(head).toBeVisible() : expect(head).toBeHidden());
+	}
+	await page.setViewportSize(size);
+	await expect(head).toBeVisible();
+	await page.unroute('**/api/v1/downloads/view**');
+});
+
 // A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
 test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
 	await page.goto('/downloads');
