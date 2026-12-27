@@ -432,3 +432,27 @@ func TestOwnFeedKeepsNoWithdrawnVersionReady(t *testing.T) {
 		})
 	}
 }
+
+// The own feed moves on while a version still downloads, and the signed list
+// goes on offering that one: it is not got ready.
+func TestOwnFeedMovesOnDuringADownload(t *testing.T) {
+	w := newNow(t, "")
+	ctx := context.Background()
+	f := newFeed(t)
+	f.body = "1.3.0\n"
+	w.ownFeed(t, f)
+	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+		t.Fatal(err)
+	}
+	began, goOn := make(chan struct{}, 8), make(chan struct{})
+	w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+	w.e.CheckUpdate(ctx)
+	<-began
+	f.body = "1.2.0\n"
+	w.e.CheckUpdate(ctx)
+	close(goOn)
+	waitFor(t, "the download dropped", func() bool { return w.in.Progress().Phase == updates.PhaseIdle })
+	if _, ok := w.in.Staged(); ok {
+		t.Fatal("got a version ready that the own feed left")
+	}
+}

@@ -185,7 +185,9 @@ func (in *Installer) Staged() (Channel, bool) {
 func (in *Installer) keepReady(version string) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
-	in.unwanted = in.preparing != "" && !sameVersion(in.preparing, version)
+	if in.preparing != "" && !sameVersion(in.preparing, version) {
+		in.unwanted = true // only being offered again undoes it (Prepare)
+	}
 	if in.staged != nil && !in.installing && !sameVersion(in.staged.Version, version) {
 		in.staged, in.offer, in.prog = nil, Channel{}, Progress{}
 	}
