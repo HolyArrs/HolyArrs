@@ -492,7 +492,7 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 		}
 		for _, sid := range h.slots {
 			if _, err := tx.Exec(`UPDATE slots SET state = 'in_library', file_id = ?, last_reason = 'its file was restored', updated_at = ?, updated_by = ?
-				WHERE id = ? AND (state IN ('wanted', 'removed') OR state = 'needs_a_decision' AND file_id IS NULL)`, h.ID, ts, who, sid); err != nil {
+				WHERE id = ? AND (state IN ('wanted', 'removed') OR state IN ('needs_a_decision', 'rejected') AND file_id IS NULL)`, h.ID, ts, who, sid); err != nil {
 				return err
 			}
 			if episode {

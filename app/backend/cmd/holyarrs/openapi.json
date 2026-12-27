@@ -6031,6 +6031,12 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  },
                   "ratio": {
                     "exclusiveMinimum": 0,
                     "maximum": 1000,
@@ -6299,6 +6305,12 @@
                     "maximum": 525600,
                     "minimum": 1,
                     "type": "integer"
+                  },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
                   },
                   "ratio": {
                     "exclusiveMinimum": 0,

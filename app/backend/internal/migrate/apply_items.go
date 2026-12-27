@@ -58,12 +58,21 @@ func (r *run) neverAdd(it Item) (string, string) {
 func (r *run) source(it Item) (string, string) {
 	s := it.Source
 	if r.id("SELECT id FROM sources WHERE name = ? COLLATE NOCASE", it.Name) != 0 {
+		if r.otherSeedGoal(it, "name = ? COLLATE NOCASE", it.Name) {
+			return ResAlready, "a Source with this name is here; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "a Source with this name is here"
 	}
-	if r.sameSource(s) != "" {
+	if name := r.sameSource(s); name != "" {
+		if r.otherSeedGoal(it, "name = ?", name) {
+			return ResAlready, "a Source at this address is already there, kept; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "a Source at this address is already there, kept"
 	}
 	if name := r.sameIndexerHere(it); name != "" {
+		if r.otherSeedGoal(it, "name = ?", name) {
+			return ResAlready, "the same as " + name + ", a Source that is here; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "the same as " + name + ", a Source that is here"
 	}
 	what := s.Format + " at " + s.URL + ", paused until you check and resume it"
@@ -74,6 +83,15 @@ func (r *run) source(it Item) (string, string) {
 	prio := s.Priority
 	in := sources.Input{Name: it.Name, Format: s.Format, Protocol: s.Protocol, URL: s.URL, Kinds: s.Kinds, Categories: s.Categories,
 		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local}
+	if s.SeedGoal != nil {
+		// Added to any limits already set, not put in their place.
+		limits := domain.SourceLimits{}
+		if in.Limits != nil {
+			limits = *in.Limits
+		}
+		limits.SeedGoal = s.SeedGoal
+		in.Limits = &limits
+	}
 	if key := r.prowlarrKey(s.URL); key != "" {
 		in.APIKey = key
 		what += "; uses the key of the Prowlarr you imported from"

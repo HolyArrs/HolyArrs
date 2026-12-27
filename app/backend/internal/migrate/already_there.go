@@ -3,6 +3,7 @@ package migrate
 import (
 	"database/sql"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -124,4 +125,37 @@ func (r *run) fillDownloader(h domain.Downloader, d *DownloaderPlan) (bool, erro
 	return true, r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 		return database.Update(tx, "downloaders", &h, r.by)
 	})
+}
+
+// importedBefore is the line of an item an earlier import made.
+func (r *run) importedBefore(it Item, id int64) (string, string) {
+	if it.Source != nil && r.otherSeedGoal(it, "id = ?", id) {
+		return ResAlready, "imported before; the old app's seeding goal is not brought over"
+	}
+	return ResAlready, "imported before"
+}
+
+// otherSeedGoal is true when the old app had a seeding goal that the Source
+// kept here does not have. An import changes no Source that is here, so its
+// line says so: the goal is not listed under Not imported, and seeding on
+// another goal can end too soon for the site. A usenet Source of the same
+// name has no seeding at all.
+func (r *run) otherSeedGoal(it Item, where string, arg any) bool {
+	want := it.Source.SeedGoal
+	if want == nil {
+		return false
+	}
+	have, err := database.Select[domain.Source](r.ctx, r.m.Store.Read(), "sources", where+" AND name NOT LIKE '% (removed %)' ORDER BY id", arg)
+	if err != nil || len(have) == 0 || have[0].Protocol != "torrent" {
+		return false
+	}
+	// Radarr has no goal for packs, so one here is not one it differs from.
+	return !sameSeedGoal(have[0].Limits.SeedGoal, want, hasPacks(it))
+}
+
+// hasPacks says one of the apps the item is read from has season or
+// discography packs.
+func hasPacks(it Item) bool {
+	return appOf(it.From) != string(Radarr) ||
+		slices.ContainsFunc(it.Source.SameAs, func(x SameIndexer) bool { return x.App != string(Radarr) })
 }

@@ -11,6 +11,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -88,13 +89,15 @@ const tidyGroup, tidyKeyPrefix = "where_files_go", "tidy_undo_"
 var tidyMu sync.Mutex
 
 // LooseMovieCount counts the loose movies in the folders movieFoldersLoose
-// named.
-func LooseMovieCount(root string, folders []string) int {
+// named that a tidy would move.
+func LooseMovieCount(root string, folders []string, kept tidyKept) int {
 	n := 0
 	for _, f := range folders {
 		ents, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(f)))
 		if err == nil {
-			n += looseMovies(ents)
+			n += looseMovies(slices.DeleteFunc(ents, func(e os.DirEntry) bool {
+				return strings.HasPrefix(e.Name(), ".") || kept.holds(path.Join(f, e.Name()))
+			}))
 		}
 	}
 	return n
@@ -115,10 +118,16 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	if lf.LookOnly {
 		return TidyPlan{}, mediafiles.ErrLookOnly
 	}
-	// A movie already in the Library as a loose file keeps its place: Tidy
-	// moves only files no movie owns yet. A flat folder keeps the files at
-	// its top as they are.
-	owned, err := looseKnown(ctx, db, lf.ID, FoldsCase(lf.Path))
+	// A movie already in the Library keeps its place, alone or in a collection
+	// folder: Tidy moves only files no movie owns yet. A scan's note of a video
+	// in another movie's folder is no owner. A flat folder keeps the files at its top
+	// as they are.
+	fold := FoldsCase(lf.Path)
+	owned, err := mediafiles.AdoptedFileOwners(ctx, db, lf.ID, fold, "")
+	if err != nil {
+		return TidyPlan{}, err
+	}
+	loose, err := looseKnown(ctx, db, lf.ID, fold)
 	if err != nil {
 		return TidyPlan{}, err
 	}
@@ -126,7 +135,7 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	if err != nil {
 		return TidyPlan{}, err
 	}
-	p := planTidy(ns, lf.Path, owned, lf.Flat)
+	p := planTidy(ns, lf.Path, keepMovies(owned, loose, fold), lf.Flat)
 	p.LibraryFolderID = lf.ID
 	if u, ok := readTidyUndo(ctx, db, lf.ID); ok {
 		p.UndoFiles = len(u.Moved)
@@ -136,8 +145,7 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 
 // A movie always gets its folder inside the subfolder it was in, so the
 // person's own genre folders stay, whether Group by genre is on or off.
-func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64, flat bool) TidyPlan {
-	fold := FoldsCase(root)
+func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat bool) TidyPlan {
 	p := TidyPlan{Moves: []TidyMove{}, Blocked: []TidyMove{}, Unmatched: []string{}}
 	ents, err := os.ReadDir(root)
 	if err != nil {
@@ -170,7 +178,7 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64,
 		for _, v := range videos {
 			base := strings.TrimSuffix(v, filepath.Ext(v))
 			from := path.Join(rel, v)
-			if _, ok := owned[FolderKey(from, fold)]; ok {
+			if kept.holds(from) {
 				continue
 			}
 			name, year := FolderName(base)
