@@ -532,6 +532,9 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 		if skipGate {
 			params["skip_gate"] = true
 		}
+		if lastTryDue(e.it.LastSearchedAt, e.it.ID, start) {
+			params[lastTryParam] = true
+		}
 		enqueue := s.Queue.EnqueueAt
 		if behind {
 			enqueue = s.Queue.EnqueueIdleAt

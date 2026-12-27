@@ -2,7 +2,6 @@ package sources
 
 import (
 	"context"
-	"errors"
 	"hash/fnv"
 	"regexp"
 	"slices"
@@ -422,8 +421,7 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 		by.IMDb, by.TMDb, by.TVDB, by.TVMaze = "", 0, 0, 0
 		more, err := c.Search(ctx, by)
 		if err != nil {
-			var se *Error
-			if errors.As(err, &se) && (se.Kind == KindRateLimited || se.Kind == KindBlocked) {
+			if slowsDown(err) {
 				return items, err
 			}
 			break
