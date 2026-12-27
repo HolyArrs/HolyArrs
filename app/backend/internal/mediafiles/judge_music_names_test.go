@@ -86,6 +86,7 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Van Halen - 1984 (1984) [FLAC]", "Van Halen", "1984"},
 		{"Van Halen - 1984 - 1984 [FLAC]", "Van Halen", "1984"},
 		{"ACDC_-_Rock_or_Bust-WEB-FLAC-2014-GRP", "AC/DC", "Rock or Bust"},
+		{"Queen_-_Queen_II_24-bit_FLAC-GRP", "Queen", "Queen II"},
 		{"Air.-.Moon.Safari.Opus.128-GRP", "Air", "Moon Safari"},
 		{"Queen_Live_at_Wembley_86_[24-96]", "Queen", "Live at Wembley 86"},
 		{"Minor.Threat.Complete.Discography.Vinyl.24bit.96kHz.FLAC", "Minor Threat", "Complete Discography"},

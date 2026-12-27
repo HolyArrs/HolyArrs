@@ -53,6 +53,18 @@ func musicBracket(s string) (inner, rest string, ok bool) {
 	return s[1:j], strings.TrimSpace(s[j+1:]), true
 }
 
+// afterBrackets is s without the brackets it starts with; s itself when
+// nothing follows them.
+func afterBrackets(s string) string {
+	for {
+		_, rest, ok := musicBracket(s)
+		if !ok || rest == "" {
+			return s
+		}
+		s = rest
+	}
+}
+
 // musicTagStart says a " - " piece starts with tags: a year as its first word
 // ("1977, FLAC (tracks) (Rock)", "1977/2017 (Rock)") or a bracket of tags
 // ("(1977) FLAC"), whatever words follow (RuTracker adds layout and genre).
@@ -309,7 +321,7 @@ func parseMusic(name string, h Hints) Result {
 			rest = rest[:j]
 		}
 		// "Artist_-_Album-WEB-FLAC-2014-GRP": scene tags after the album.
-		if rs := splitScene(rest); scored && !strings.Contains(rest, " - ") && len(rs) > 2 && musicAllTags(rs[1]) {
+		if rs := splitScene(rest); scored && !strings.Contains(rest, " - ") && len(rs) > 2 && musicAllTags(rs[1]) && !strings.HasPrefix(strings.ToLower(rs[1]), "bit") {
 			if g := sceneGroup(rs); g != "" {
 				r.Group = sure(g)
 				rs = rs[:len(rs)-1]
@@ -397,19 +409,6 @@ func parseMusic(name string, h Hints) Result {
 		r.Kind = sure(KindDiscography)
 		album = ""
 	}
-	// "(Rock) [CD] Artist": brackets before the artist may be its genre.
-	if a := artist; m.Conf == Sure {
-		for {
-			_, rest, ok := musicBracket(a)
-			if !ok || rest == "" {
-				break
-			}
-			a = rest
-		}
-		if a != artist {
-			m.Alts = append(m.Alts, MusicAlt{Artist: a, Album: album})
-		}
-	}
 	// "Album 2003 2003": the first year may be the end of the album's name.
 	if t := strings.Fields(strings.Join(slices.Concat(tags, lead), " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && hasYearWord(strings.Join(t[1:], " ")) {
 		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album + " " + t[0]})
@@ -422,6 +421,13 @@ func parseMusic(name string, h Hints) Result {
 	// may not be part of its real name: the album without it is another reading.
 	if k := strings.LastIndexByte(album, '('); k > 0 && strings.HasSuffix(album, ")") {
 		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: strings.TrimSpace(album[:k])})
+	}
+	// "(Rock) [CD] Artist": brackets before the artist may be its genre.
+	if a := afterBrackets(artist); m.Conf == Sure && a != artist {
+		for _, alt := range m.Alts {
+			m.Alts = append(m.Alts, MusicAlt{Artist: a, Album: alt.Album})
+		}
+		m.Alts = append(m.Alts, MusicAlt{Artist: a, Album: album})
 	}
 	m.Artist, m.Album = artist, album
 	r.Title = Field[string]{artist, m.Conf}
