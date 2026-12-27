@@ -48,7 +48,7 @@ func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool 
 			return false
 		}
 	}
-	return !namesOther(c.Path, p, t.Others) && mediafiles.MatchTitle(rp, t.Others).Title == nil
+	return !namesOther(c.Path, p, t.Others) && (own == rel || mediafiles.MatchTitle(rp, t.Others).Title == nil)
 }
 
 // readGrab fills in the grabbed release: its name, whether the Source's id

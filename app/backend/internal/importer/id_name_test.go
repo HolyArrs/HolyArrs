@@ -31,7 +31,7 @@ func importNamed(t *testing.T, rel, verdict string, byHand bool, files ...string
 	var relID int64
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 		year := 2024
-		other := &mediafiles.Title{Kind: "movie", Name: "Kung Fu Panda 4", Year: &year, SourceIDs: map[string]string{"tmdb": "1011985"}, Aliases: []string{}, Genres: []string{},
+		other := &mediafiles.Title{Kind: "movie", MetadataSource: "tmdb", Name: "Kung Fu Panda 4", Year: &year, SourceIDs: map[string]string{"tmdb": "1011985"}, Aliases: []string{}, Genres: []string{},
 			MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active"}
 		if _, err := database.Insert(tx, "titles", other, domain.System); err != nil {
 			return err
