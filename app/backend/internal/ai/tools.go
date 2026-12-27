@@ -471,7 +471,8 @@ func toolCalendar(h *Handlers, r *http.Request, who webserver.Caller, args map[s
 		days = 14
 	}
 	from := h.clock().UTC()
-	to := from.AddDate(0, 0, int(days))
+	// The calendar stops before its "to" day, so ask for one more.
+	to := from.AddDate(0, 0, int(days)+1)
 	return h.read(r, who, "/api/v1/calendar?from="+from.Format("2006-01-02")+"&to="+to.Format("2006-01-02"))
 }
 
