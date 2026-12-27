@@ -36,18 +36,6 @@
 		"path": "node_modules/@sveltejs/kit"
 	},
 	{
-		"name": "clsx",
-		"version": "2.1.1",
-		"license": "MIT",
-		"path": "node_modules/clsx"
-	},
-	{
-		"name": "devalue",
-		"version": "5.9.4",
-		"license": "MIT",
-		"path": "node_modules/devalue"
-	},
-	{
 		"name": "esm-env",
 		"version": "1.2.2",
 		"license": "MIT",
