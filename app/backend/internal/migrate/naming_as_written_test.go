@@ -30,9 +30,9 @@ func planNaming(t *testing.T, k Kind, naming map[string]any) (*Plan, Item) {
 // A word cut short or written in another case is the same word.
 func TestNamingKeptAsWritten(t *testing.T) {
 	for _, c := range []struct{ name, pat, differ string }{
-		{"guide", guideMovieName, "{Custom Formats}"},
+		{"guide", guideMovieName, "{Custom Formats}, {MediaInfo 3D}"},
 		{"bit depth", bitDepthMovieName, "{Custom Formats}, {MediaInfo VideoDynamicRange}"},
-		{"3D only", "{Movie CleanTitle} {(Release Year)} {[MediaInfo 3D]}{[Quality Full]}", ""},
+		{"3D only", "{Movie CleanTitle} {(Release Year)} {[MediaInfo 3D]}{[Quality Full]}", "{MediaInfo 3D}"},
 		{"cut and case", "{Movie Title} {[custom formats:30]}{[Mediainfo VideoDynamicRange]}{[MediaInfo AudioLanguagesAll]}{[Custom Formats]}",
 			"{custom formats}, {Mediainfo VideoDynamicRange}, {MediaInfo AudioLanguagesAll}"},
 	} {

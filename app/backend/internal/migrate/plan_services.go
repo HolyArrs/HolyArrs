@@ -613,7 +613,7 @@ func (b *builder) naming(s *Snapshot) {
 
 // keptWord are their words with no exact one of ours that Settings > Naming
 // takes. Custom Formats stays empty here, VideoDynamicRange gives the HDR
-// type and AudioLanguagesAll is empty for English alone; 3D gives the same text.
+// type, AudioLanguagesAll is empty for English alone and 3D is empty for most files.
 var keptWord = regexp.MustCompile(`(?i)\{[\[(\-._ ]*(Custom Formats|MediaInfo 3D|MediaInfo VideoDynamicRange|MediaInfo AudioLanguagesAll)(?::\d+)?[\]) \-._]*\}`)
 
 // alsoWritten are their words with no translation that Settings > Naming
@@ -642,8 +642,8 @@ func spaced(p string) string {
 // keepAsWritten keeps their pattern p for the naming setting key when
 // translatePattern places all but the keptWord and alsoWritten words and
 // Settings > Naming takes the whole. The words keep their brackets, so
-// " {[MediaInfo 3D]}" does not lose its space. apart are the words that give
-// another text here.
+// " {[MediaInfo 3D]}" does not lose its space. apart are the words that stay
+// empty or can give another text here.
 func keepAsWritten(key, p string, words map[string]bool) (pat string, apart []string, why string, ok bool) {
 	named := spaced(p)
 	if _, why, ok = translatePattern(alsoWritten.ReplaceAllString(keptWord.ReplaceAllString(named, ""), ""), words); !ok {
@@ -660,9 +660,7 @@ func keepAsWritten(key, p string, words map[string]bool) (pat string, apart []st
 		return "", nil, err.Error(), false
 	}
 	for _, m := range keptWord.FindAllStringSubmatch(named, -1) {
-		if !strings.EqualFold(m[1], "MediaInfo 3D") {
-			apart = append(apart, "{"+m[1]+"}")
-		}
+		apart = append(apart, "{"+m[1]+"}")
 	}
 	return pat, apart, "", true
 }
