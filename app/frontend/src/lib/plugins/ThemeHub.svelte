@@ -36,7 +36,7 @@
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import { fitChips, arrowKeys } from './actions.ts';
-	import { devLink, devPicture, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, type PluginsLook } from './view.ts';
+	import { devLink, devPicture, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, themeModes, type PluginsLook } from './view.ts';
 	import type { Plugin } from './types.ts';
 	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, overrideFor, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
 
@@ -146,7 +146,8 @@
 	// The card's category: the first that says more than light or dark.
 	const mainCat = (it: Item) => catLabel(catsOf(it)[0]);
 	// Light and dark are not categories: a small mode tag at the end of the badge row says which modes the theme has.
-	const modeOf = (it: Item): 'both' | 'dark' | 'light' => (it.file?.dark && it.file?.light ? 'both' : it.file?.light ? 'light' : 'dark');
+	// Read from the installed file, or the one fetched for the preview; not known gives no tag.
+	const modeOf = (it: Item) => themeModes(it.file ?? peeks[it.id]);
 	const MODE_TIP = { both: 'accounts.theme.lightDark', dark: 'accounts.theme.darkOnly', light: 'accounts.theme.lightOnly' } as const;
 	// Versions always read x.y.z ("1" is 1.0.0).
 	function full(v: string | undefined): string {
@@ -426,8 +427,8 @@
 	{#if mainCat(it)}<span class="cat">{mainCat(it)}</span>{/if}{#if it.kind === 'builtin'}<span class="bi">{t('accounts.theme.hub.builtIn')}</span>{/if}{#if customized(it)}<span class="bi cz">{t('accounts.theme.hub.customized')}</span>{/if}{@render modeTag(modeOf(it))}
 {/snippet}
 
-{#snippet modeTag(m: 'both' | 'dark' | 'light')}
-	<span class="mtag" title={t(MODE_TIP[m])} aria-label={t(MODE_TIP[m])} role="img" data-testid="theme-mode-{m}">{#if m !== 'dark'}<Icon name="sun" size={12} />{/if}{#if m !== 'light'}<Icon name="moon" size={12} />{/if}</span>
+{#snippet modeTag(m: 'both' | 'dark' | 'light' | undefined)}
+	{#if m}<span class="mtag" title={t(MODE_TIP[m])} aria-label={t(MODE_TIP[m])} role="img" data-testid="theme-mode-{m}">{#if m !== 'dark'}<Icon name="sun" size={12} />{/if}{#if m !== 'light'}<Icon name="moon" size={12} />{/if}</span>{/if}
 {/snippet}
 
 {#snippet dlChip(it: Item)}
