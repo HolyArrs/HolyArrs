@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"golang.org/x/sys/unix"
@@ -22,12 +23,34 @@ func folderID(path string) (dev, ino uint64, err error) {
 	return uint64(st.Dev), st.Ino, nil
 }
 
+// chosenFolder is the grant for the folder the owner just saved. It is opened,
+// not only looked at, because an NFS client mounts a file system inside a share
+// when it is opened; until then its numbers are not the ones a start sees. The
+// share is noted here already, as the server may restart before the first start.
+func chosenFolder(path string) (FolderGrant, error) {
+	fd, err := unix.Open(path, unix.O_PATH|unix.O_DIRECTORY|unix.O_CLOEXEC|unix.O_NOFOLLOW, 0)
+	if err != nil {
+		return FolderGrant{}, err
+	}
+	f := os.NewFile(uintptr(fd), path)
+	defer f.Close()
+	var st unix.Stat_t
+	if err := unix.Fstat(fd, &st); err != nil {
+		return FolderGrant{}, err
+	}
+	g := FolderGrant{Path: path, Dev: uint64(st.Dev), Ino: st.Ino}
+	if mount := mountOf(f, path); onShare(mount) {
+		g.Mount = mount
+	}
+	return g, nil
+}
+
 // openFolder opens an approved folder without following any link on the
 // way (openat2 RESOLVE_NO_SYMLINKS; older kernels check the path resolves
 // to itself) and checks it is still the same folder: the same device and
 // inode, or the very same mount (see mountOf; Unraid's mover changes the
-// inode of a user share's folder, a server restart its device). On NFS only
-// the device may differ.
+// inode of a user share's folder, a server restart its device). On NFS and SMB
+// the share counts instead of the device, which another share may have next time.
 func openFolder(path string, dev, ino uint64, mount string) (*os.File, error) {
 	how := unix.OpenHow{Flags: unix.O_PATH | unix.O_DIRECTORY | unix.O_CLOEXEC, Resolve: unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS}
 	fd, err := unix.Openat2(unix.AT_FDCWD, path, &how)
@@ -50,14 +73,19 @@ func openFolder(path string, dev, ino uint64, mount string) (*os.File, error) {
 		return nil, err
 	}
 	f := os.NewFile(uintptr(fd), path)
-	if uint64(st.Dev) == dev && st.Ino == ino {
-		return f, nil
+	sameDev, sameIno := uint64(st.Dev) == dev, st.Ino == ino
+	sameMount := mount != "" && mountOf(f, path) == mount
+	kept := sameDev && sameIno || sameMount
+	if onShare(mount) {
+		kept = sameIno && sameMount
 	}
-	if mount == "" || mountOf(f, path) != mount || (onNFS(mount) && st.Ino != ino) {
+	if !kept {
 		f.Close()
 		return nil, fmt.Errorf("%s is another folder now", path)
 	}
-	slog.Info("plugins: folder has a new inode or device on the same mount, kept", "path", path, "mount", mount)
+	if !sameDev || !sameIno {
+		slog.Info("plugins: folder has a new inode or device on the same mount, kept", "path", path, "mount", mount)
+	}
 	return f, nil
 }
 
@@ -69,7 +97,7 @@ var procRoot = "/proc/self"
 // folder inside it that was mounted. Such a filesystem may give one folder a new inode at any time, while the mount
 // table still pins which folder is at path, and a mount point cannot be
 // renamed or replaced from inside the container. For a folder anywhere on an
-// NFS share it names the share, which stands in for the device: that is only
+// NFS or SMB share it names the share (see shareSource), which stands in for the device: that is only
 // the number free on this host when the share was mounted. "" for anything
 // else, where only the device and inode identify the folder.
 func mountOf(f *os.File, path string) string {
@@ -94,8 +122,12 @@ func mountOf(f *os.File, path string) string {
 			continue
 		}
 		root := a[3]
-		if b[0] == "nfs" || b[0] == "nfs4" {
-			return b[0] + " " + b[1] + " " + root
+		if onShare(b[0]) {
+			source := shareSource(b)
+			if source == "" {
+				return ""
+			}
+			return b[0] + " " + source + " " + root
 		}
 		// A whole filesystem (root "/") names no folder, and a deleted one
 		// is gone: both stay with the inode.
@@ -105,6 +137,28 @@ func mountOf(f *os.File, path string) string {
 		return b[0] + " " + b[1] + " " + root
 	}
 	return ""
+}
+
+// shareSource is the server and path of a share, from the type, source and
+// options in the mount table. A Docker NFS volume has only ":/path" as its
+// source and the server in the option addr. "" for an SMB share without
+// serverino, where the inodes are made up at every mount.
+func shareSource(b []string) string {
+	var opts []string
+	if len(b) > 2 {
+		opts = strings.Split(b[2], ",")
+	}
+	if !strings.HasPrefix(b[0], "nfs") && !slices.Contains(opts, "serverino") {
+		return ""
+	}
+	if strings.HasPrefix(b[1], ":") {
+		for _, o := range opts {
+			if addr, ok := strings.CutPrefix(o, "addr="); ok {
+				return addr + b[1]
+			}
+		}
+	}
+	return b[1]
 }
 
 // othersWrite reports whether some plugin may write outside the folder at

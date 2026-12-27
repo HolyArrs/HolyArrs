@@ -320,11 +320,12 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 		if err != nil {
 			return err
 		}
-		dev, ino, err := folderID(real)
+		g, err := chosenFolder(real)
 		if err != nil {
 			return fmt.Errorf("%w: %v", ErrFolderRefused, err)
 		}
-		grants[f.Name] = FolderGrant{Path: real, Mode: f.Mode, Dev: dev, Ino: ino, ApprovedAt: time.Now().UTC()}
+		g.Mode, g.ApprovedAt = f.Mode, time.Now().UTC()
+		grants[f.Name] = g
 	}
 	for name := range in.Folders {
 		found := false
@@ -459,20 +460,23 @@ func (e *Engine) writableFolders() ([]string, error) {
 	return out, nil
 }
 
-// onNFS reports whether a recorded mount is an NFS share. The folder's inode
-// is still checked there, so no plugin can swap it unseen.
-func onNFS(mount string) bool { return strings.HasPrefix(mount, "nfs") }
+// onShare reports whether a recorded mount is an NFS or SMB share. The folder's
+// inode is still checked there, so a folder swapped for another is refused.
+func onShare(mount string) bool {
+	fstype, _, _ := strings.Cut(mount, " ")
+	return fstype == "nfs" || fstype == "nfs4" || fstype == "cifs" || fstype == "smb3"
+}
 
 // forgetMounts drops, before any plugin starts, the recorded mount of every
-// folder a plugin could swap. It stays dropped when that plugin is removed:
-// the swap may already have happened.
+// folder a plugin could swap, except on a share (see onShare). It stays
+// dropped when that plugin is removed: the swap may already have happened.
 func (e *Engine) forgetMounts() error {
 	writers, err := e.writableFolders()
 	if err != nil {
 		return err
 	}
 	return e.store.EditMounts(func(_, _ string, g FolderGrant) string {
-		if g.Mount != "" && !onNFS(g.Mount) && othersWrite(g.Path, writers) {
+		if g.Mount != "" && !onShare(g.Mount) && othersWrite(g.Path, writers) {
 			return ""
 		}
 		return g.Mount
@@ -492,7 +496,7 @@ func (e *Engine) recordMounts(id string, fs []GrantedFolder) error {
 				continue
 			}
 			mount := mountOf(f.File, g.Path)
-			if !onNFS(mount) && othersWrite(g.Path, writers) {
+			if !onShare(mount) && othersWrite(g.Path, writers) {
 				continue
 			}
 			if dev, ino, err := folderID(g.Path); err == nil && dev == g.Dev && ino == g.Ino {
