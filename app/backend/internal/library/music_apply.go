@@ -128,10 +128,7 @@ func includeUnwantedTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, now 
 			return err
 		}
 		// Its held tracks count again now: the refresh sees no change here.
-		if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0 WHERE part_id = ? AND kind = 'track'", p.ID); err != nil {
-			return err
-		}
-		if err := restoreTracksTx(ctx, tx, p.ID, now, by); err != nil {
+		if err := restoreUnwantedTracksTx(ctx, tx, p.ID, now, by); err != nil {
 			return err
 		}
 	}

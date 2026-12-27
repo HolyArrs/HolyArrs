@@ -477,6 +477,15 @@ func restoreTracksTx(ctx context.Context, tx *sql.Tx, partID int64, now time.Tim
 	return nil
 }
 
+// restoreUnwantedTracksTx is restoreTracksTx for a release included again
+// with Keep up to date off, which its tracks take too.
+func restoreUnwantedTracksTx(ctx context.Context, tx *sql.Tx, partID int64, now time.Time, by domain.Actor) error {
+	if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0 WHERE part_id = ? AND kind = 'track'", partID); err != nil {
+		return err
+	}
+	return restoreTracksTx(ctx, tx, partID, now, by)
+}
+
 // syncTracksTx makes an album's track rows the tracks given (the chosen
 // Pressing's). Rows match by track id, then recording id, then disc and
 // number, so their Slots and Files stay; tracks no longer there are
