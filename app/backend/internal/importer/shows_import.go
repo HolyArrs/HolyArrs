@@ -475,9 +475,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 	}
-	if err := keepOldCopies(slotFiles(ctx, db, slots), recorded, wholePlaced, abs); err != nil {
-		return imp, err
-	}
+	im.keepOldCopies(ctx, lf.Path, ti.ID, firstSlot, stuck, slots, recorded, wholePlaced, abs, by)
 	if crashAt != nil && len(replacedTo) > 0 {
 		if err := crashAt("held_late"); err != nil {
 			return imp, err
@@ -734,7 +732,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err != nil {
 		return imp, err
 	}
-	im.recordStuckHolds(ctx, lf.Path, ti.ID, firstSlot, stuck, by)
 	titleID, dlID := ti.ID, d.ID
 	group := "download:" + strconv.FormatInt(d.ID, 10)
 	im.publishSlotOutcomes(ctx, d, slots, imp.ID, titleID, by)
