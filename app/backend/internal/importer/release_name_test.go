@@ -6,25 +6,29 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// NameImports says what Plan says of a file carrying the release's name.
-func TestNameImportsAgreesWithPlan(t *testing.T) {
+// NameImports asks Plan, for a release the Source's id put on the movie.
+func TestNameImports(t *testing.T) {
 	year := 1982
 	ti := mediafiles.Title{ID: 1, Kind: "movie", Name: "The Thing", Year: &year, Aliases: []string{"La Cosa"}}
-	tg := Target{TitleID: 1, TitleName: ti.Name, Aliases: OtherNames(ti), Year: year, SlotIDs: []int64{1}}
-	for _, name := range []string{
-		"The.Thing.1982.1080p.BluRay-GRP",
-		"La Cosa (1982) 1080p BluRay-GRP",
-		"Die Cosa (The Thing) (1982) 1080p-GRP",
-		"Нечто.1982.1080p.BluRay-GRP",
-		"Il.Corpo.1982.1080p.BluRay-GRP",
-		"RiffTrax The Thing 1080p WEB-DL-GRP",
-		"The.Thing.Called.Love.1993.1080p-GRP",
+	others := []mediafiles.TitleRef{{ID: 2, Name: "Das Ding", Year: 1982}}
+	for name, want := range map[string]bool{
+		"The.Thing.1982.1080p.BluRay-GRP":             true,
+		"La Cosa (1982) 1080p BluRay-GRP":             true,
+		"Нечто.1982.RUS.1080p.BluRay-GRP":             true,
+		"La.Chose.1982.FRENCH.1080p.BluRay-GRP":       true,
+		"La.Chose.1982.MULTi.1080p.BluRay-GRP":        true,
+		"La.Chose.1983.FRENCH.1080p.BluRay-GRP":       false,
+		"La.Chose.FRENCH.1080p.BluRay-GRP":            false,
+		"La.Chose.1982.1080p.BluRay-GRP":              false,
+		"Das.Ding.1982.GERMAN.1080p.BluRay-GRP":       false, // another movie of the library
+		"The.Thing.Called.Love.1982.FRENCH.1080p-GRP": false,
+		"RiffTrax The Thing 1080p WEB-DL-GRP":         false,
+		"The.Thing.Called.Love.1993.1080p-GRP":        false,
+		"1080p.BluRay-GRP":                            false,
+		"":                                            false,
 	} {
-		tg.ReleaseName = name
-		steps := Plan([]Candidate{{Path: name + ".mkv", Size: 4 << 30}}, tg)
-		plan := len(steps) == 1 && steps[0].Method == "hardlink" && steps[0].Confidence >= MinConfidence
-		if got := NameImports(name, ti, 4<<30); got != plan {
-			t.Errorf("%s: NameImports %v, plan %v %v", name, got, plan, steps[0].Why)
+		if got := NameImports(name, 4<<30, ti, others); got != want {
+			t.Errorf("%q: %v", name, got)
 		}
 	}
 }

@@ -15,15 +15,7 @@ import (
 )
 
 // matchedByID says a stored Release was matched by the id its Source gave.
-func matchedByID(rel domain.Release) bool {
-	reasons, _ := rel.Verdict["reasons"].([]any)
-	for _, r := range reasons {
-		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == "pass" {
-			return true
-		}
-	}
-	return false
-}
+func matchedByID(rel domain.Release) bool { return mediafiles.MatchedByID(rel) }
 
 // heldShowMiss says a waiting show Release no longer names the Slot's show
 // (its year is not the show's), unless it was matched by the Source's id.

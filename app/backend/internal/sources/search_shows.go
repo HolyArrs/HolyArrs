@@ -206,8 +206,7 @@ func (set showSet) ref() mediafiles.TitleRef {
 	return r
 }
 
-// sourceIDRule marks a Release matched by the id its Source gave.
-const sourceIDRule = "source_id"
+const sourceIDRule = mediafiles.SourceIDRule
 
 // sameID says the ids a Source gives for a release are this show's (TVDB
 // or IMDb), so the release is the show's even when its name or year is not.

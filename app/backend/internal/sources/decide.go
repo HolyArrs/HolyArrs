@@ -15,6 +15,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 )
 
 const (
@@ -192,6 +193,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	byIDs := make([]bool, len(all))
 	var asks []policyAsk
 	films := map[string]filmLookup{}
+	var library []mediafiles.TitleRef
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
@@ -207,7 +209,12 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
 		if byID {
-			m = idMatch(c.ti, &ref, f.item)
+			if library == nil { // read once, and only for a name no title matched
+				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
+					return nil, nil, err
+				}
+			}
+			m = idMatch(c.ti, &ref, f.item, library)
 		}
 		ms[i], byIDs[i] = m, byID
 		if m.Title != nil && body.ReleasePolicy != "" {

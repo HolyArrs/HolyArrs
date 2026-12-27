@@ -112,6 +112,8 @@ func showsLanguage(rel releasename.Result, download string, version []string, r 
 		dual, more := rel.Has("dual"), rel.MoreAudio()
 		was := releasename.Parse(download, releasename.Hints{})
 		switch {
+		case DubbedAway(rel, rel.OriginalLanguage):
+			return false
 		case download != "" && len(was.Languages) == 0 && was.Has("dual") == dual && was.MoreAudio() == more:
 			return false
 		case dual && rel.OriginalLanguage != "" && rel.OriginalLanguage != "en":

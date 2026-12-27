@@ -25,15 +25,21 @@ func TestIDMatch_OnlyWhatImportAccepts(t *testing.T) {
 		ti   mediafiles.Title
 		name string
 		want releasename.Conf
+		lib  []mediafiles.TitleRef
 	}{
-		{film, "RiffTrax Fantastic 4 1080p WEB-DL-GRP", releasename.Guess},
-		{lego, "LEGO.Ninjago.Day.of.the.Departed.2016.1080p.WEB-DL-GRP", releasename.Guess},
-		{film, "Les.Quatre.Fantastiques.2007.FRENCH.1080p.BluRay-GRP", releasename.Guess},
-		{film, "Fantastic.Four.Rise.of.the.Silver.Surfer.2007.1080p.BluRay-GRP", releasename.Sure},
-		{film, "Les.4.Fantastiques.et.le.Surfer.d'argent.2007.FRENCH.1080p-GRP", releasename.Sure},
+		{film, "RiffTrax Fantastic 4 1080p WEB-DL-GRP", releasename.Guess, nil},
+		{lego, "LEGO.Ninjago.Day.of.the.Departed.2016.1080p.WEB-DL-GRP", releasename.Guess, nil},
+		{film, "Les.Quatre.Fantastiques.2007.FRENCH.1080p.BluRay-GRP", releasename.Sure, nil},
+		{film, "Les.Quatre.Fantastiques.2007.MULTi.1080p.BluRay-GRP", releasename.Sure, nil},
+		{film, "Les.Quatre.Fantastiques.2005.FRENCH.1080p.BluRay-GRP", releasename.Guess, nil},
+		{film, "Les.Quatre.Fantastiques.FRENCH.1080p.BluRay-GRP", releasename.Guess, nil},
+		{film, "Les.Quatre.Fantastiques.2007.1080p.BluRay.Multi-Subs-GRP", releasename.Guess, nil},
+		{film, "Les.Quatre.Fantastiques.2007.FRENCH.1080p.BluRay-GRP", releasename.Guess, []mediafiles.TitleRef{{ID: 9, Name: "Les Quatre Fantastiques", Year: 2007}}},
+		{film, "Fantastic.Four.Rise.of.the.Silver.Surfer.2007.1080p.BluRay-GRP", releasename.Sure, nil},
+		{film, "Les.4.Fantastiques.et.le.Surfer.d'argent.2007.FRENCH.1080p-GRP", releasename.Sure, nil},
 	} {
 		ref := &mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.Name, Kind: c.ti.Kind}
-		if m := idMatch(c.ti, ref, Item{Title: c.name}); m.Conf != c.want || m.Title == nil {
+		if m := idMatch(c.ti, ref, Item{Title: c.name}, c.lib); m.Conf != c.want || m.Title == nil {
 			t.Errorf("%s: %v %s, want %v", c.name, m.Conf, m.Detail, c.want)
 		}
 	}
