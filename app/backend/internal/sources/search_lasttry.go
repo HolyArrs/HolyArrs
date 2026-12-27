@@ -89,8 +89,12 @@ func (l *lastTries) due(slotID int64, from mediafiles.SlotState, now time.Time) 
 	return from != mediafiles.SlotWanted || !made || now.Sub(at).Abs() >= lastTryEvery
 }
 
-// made notes a last try that asked a Source, and forgets those long past.
-func (l *lastTries) made(slotID int64, now time.Time) {
+// made notes a last try that asked so many Sources, unless that is none, and
+// forgets those long past.
+func (l *lastTries) made(slotID int64, asked int, now time.Time) {
+	if asked == 0 {
+		return
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if l.at == nil {

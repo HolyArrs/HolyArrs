@@ -557,9 +557,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			ask := func(x Query) ([]found, error) {
 				more, _, n, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
-				if n > 0 {
-					s.lastTries.made(slotID, now)
-				}
+				s.lastTries.made(slotID, n, now)
 				return more, err
 			}
 			take := func(more []found) error {

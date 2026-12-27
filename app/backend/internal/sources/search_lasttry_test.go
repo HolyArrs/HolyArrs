@@ -140,7 +140,7 @@ func TestLastTry_OnceAWeek(t *testing.T) {
 		now := start.AddDate(0, 0, d).Add(-time.Duration(d) * time.Minute) // a nightly run drifts
 		for _, slot := range []int64{1, 2} {
 			if l.due(slot, mediafiles.SlotWanted, now) {
-				l.made(slot, now)
+				l.made(slot, 1, now)
 				n[slot]++
 			}
 		}
@@ -148,7 +148,7 @@ func TestLastTry_OnceAWeek(t *testing.T) {
 	if n[1] != 4 || n[2] != 4 {
 		t.Fatalf("tries in four weeks: %v", n)
 	}
-	if l.made(3, start.AddDate(0, 1, 0)); len(l.at) != 1 {
+	if l.made(3, 1, start.AddDate(0, 1, 0)); len(l.at) != 1 {
 		t.Fatalf("old tries are kept: %v", l.at)
 	}
 }
@@ -181,7 +181,7 @@ func TestLastTry_WhoAsks(t *testing.T) {
 				addFile(t, f, f.slots["S01E02"], "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW")
 			}
 			s := &Searcher{Store: f.s}
-			s.lastTries.made(f.slots["S01E02"], time.Now())
+			s.lastTries.made(f.slots["S01E02"], 1, time.Now())
 			runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, c.params)
 			if len(ts.queries) != c.asks {
 				t.Fatalf("want %d asks, got %d: %v", c.asks, len(ts.queries), ts.queries)
