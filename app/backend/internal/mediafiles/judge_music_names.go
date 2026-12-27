@@ -124,7 +124,7 @@ func albumsAfter(readings []string, artist string) []string {
 
 var (
 	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])(?:single|cds|cdm)(?:[^a-z]|$)`)
-	reDiscs      = regexp.MustCompile(`(?i)\d[ ._-]?cds`) // "2CDs" is no single
+	reDiscs      = regexp.MustCompile(`(?i)(?:^|\D)\d{1,2}[ ._-]?cds`) // "2CDs" is no single
 	reSaysEP     = regexp.MustCompile(`(?i)(?:^|[^a-z])ep(?:[^a-z]|$)`)
 )
 

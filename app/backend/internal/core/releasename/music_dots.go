@@ -149,7 +149,8 @@ var readingBreaks = strings.NewReplacer("-", " ", "(", " ", ")", " ", "[", " ", 
 // otherRecording are words that name another recording than the album itself:
 // whatever was read before one is not the whole name.
 var otherRecording = setOf("live", "demo", "demos", "karaoke", "remix", "remixes", "tribute", "tour", "vol", "volume",
-	"instrumental", "instrumentals", "bootleg", "concert", "covers", "outtakes", "mixtape")
+	"instrumental", "instrumentals", "bootleg", "concert", "covers", "outtakes", "mixtape",
+	"acoustic", "commentary", "sessions")
 
 // videoWords make a name a film or a concert video.
 var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "bluray", "bdrip", "brrip", "dvdrip", "x264", "x265", "h264", "h265", "hevc", "xvid", "dvdr", "pal", "ntsc", "mkv", "ac3")
@@ -158,7 +159,7 @@ var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "blura
 // Any other word there ("Acoustic Sessions", "B-Sides") makes it another
 // recording, or belongs to a longer album name.
 var releaseWords = setOf("version", "rip", "dl", "hi", "res", "bits", "khz", "master", "mastered", "digital", "stereo", "mono",
-	"retail", "promo", "advance", "explicit", "clean", "int", "us", "uk", "eu", "jp", "shm", "mfsl", "mofi", "super", "for", "disc", "discs", "cds")
+	"retail", "promo", "advance", "explicit", "clean", "int", "us", "uk", "eu", "jp", "shm", "mfsl", "mofi", "eac", "log", "cue", "super", "for", "disc", "discs", "cds")
 
 // releaseWord says a word after the year is a tag or tells of the release.
 func releaseWord(w string) bool {
