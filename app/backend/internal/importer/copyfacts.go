@@ -10,7 +10,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -236,14 +235,7 @@ func NeedsFacts(facts map[string]any) bool {
 }
 
 // EditionKey returns a comparable key for the edition in a name.
-func EditionKey(name string) string {
-	return strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			return unicode.ToLower(r)
-		}
-		return -1
-	}, name)
-}
+func EditionKey(name string) string { return releasename.EditionKey(name) }
 
 // ParsedEdition returns the edition found in a release name.
 func ParsedEdition(name string) string {

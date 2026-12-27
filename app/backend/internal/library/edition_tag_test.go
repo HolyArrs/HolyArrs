@@ -11,7 +11,7 @@ import (
 
 // #3007: folder names and cut names read the tag, too.
 func TestEditionTagFolderAndCutNames(t *testing.T) {
-	for _, n := range []string{"Blade Runner {edition-Final Cut} (1982)", "Blade Runner (1982) {edition-Final Cut}", "Blade.Runner.(1982).{edition-Final.Cut}"} {
+	for _, n := range []string{"Blade Runner {edition-Final Cut} (1982)", "Blade Runner (1982) {edition-Final Cut}", "Blade.Runner.(1982).{edition-Final.Cut}", "Blade Runner 1982 {edition-Final Cut}"} {
 		if title, year := FolderName(n); title != "Blade Runner" || year != 1982 {
 			t.Errorf("FolderName(%q) = %q %d", n, title, year)
 		}

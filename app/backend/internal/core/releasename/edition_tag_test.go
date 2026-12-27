@@ -34,4 +34,10 @@ func TestParseEditionTag(t *testing.T) {
 	if p.Show == nil || p.Title.Value != "Show" || !slices.Equal(p.Edition, []string{"Extended"}) {
 		t.Errorf("show: %q %v %+v", p.Title.Value, p.Edition, p.Show)
 	}
+	// A bare year the tag followed is still the year.
+	for _, n := range []string{"Blade Runner 1982 {edition-Final Cut}.mkv", "Blade.Runner.1982.{edition-Final.Cut}"} {
+		if p := Parse(n, Hints{}); p.Title.Value != "Blade Runner" || p.Year.Value != 1982 {
+			t.Errorf("%q: %q %d", n, p.Title.Value, p.Year.Value)
+		}
+	}
 }

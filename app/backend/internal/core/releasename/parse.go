@@ -167,6 +167,9 @@ type Hints struct {
 	// NoLanguage are the languages a name from that Source carries when it
 	// shows none (its per-Source list).
 	NoLanguage []string
+	// tagCut says an edition tag was taken out of the name, so a bare year
+	// may now end it.
+	tagCut bool
 }
 
 // Result is a parsed Release name.
@@ -256,6 +259,7 @@ func Parse(name string, h Hints) Result {
 	// An "{edition-…}" tag is the edition, and its words are no part of the
 	// title or the other facts.
 	if bare, editions := CutEditionTags(name); bare != name {
+		h.tagCut = true
 		r := Parse(bare, h)
 		r.Original = name
 		if editions != nil {
@@ -520,7 +524,7 @@ func Parse(name string, h Hints) Result {
 		// dash ("Title - 2003.avi") set it apart.
 		last := i+1 == len(toks)
 		// "*2005*": some anime names star the year.
-		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || tsOver || parenYear && i == titleUpTo || toks[i-1] == "-") {
+		if t := strings.Trim(toks[i], "*"); reYear.MatchString(t) && (!last || tsOver || h.tagCut || parenYear && i == titleUpTo || toks[i-1] == "-") {
 			if y, _ := strconv.Atoi(t); y <= nextYear {
 				yearAt = i
 			}
