@@ -98,7 +98,7 @@ func TestLastTry_ChooseList(t *testing.T) {
 // name, and not when another Library show carries that name.
 func TestLastTry_RunningName(t *testing.T) {
 	ti := mediafiles.Title{Kind: "show", Name: "Copper Valley", Aliases: []string{"CVLY"}}
-	ep := &epSlot{ref: mediafiles.EpisodeRef{Season: 1, Number: 2, Absolute: 2}}
+	ep := &epSlot{ref: mediafiles.EpisodeRef{Season: 1, Episode: 2, Absolute: 2}}
 	for _, shared := range []bool{false, true} {
 		q := Query{Title: ti.Name, TV: true}
 		q.other.shared = func(context.Context, string) (bool, bool) { return shared, false }
