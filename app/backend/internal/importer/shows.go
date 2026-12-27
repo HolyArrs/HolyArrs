@@ -365,7 +365,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			for _, e := range want {
 				s.TargetSlotIDs = append(s.TargetSlotIDs, e.SlotID)
 			}
-			if t.spares != nil && listsEpisodes(named, p) {
+			if t.spares != nil && ListsEpisodes(named, p) {
 				for _, e := range eps {
 					if !e.Wanted && e.SlotID > 0 {
 						t.spares[c.Path] = append(t.spares[c.Path], e.SlotID)

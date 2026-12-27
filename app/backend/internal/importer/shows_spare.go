@@ -23,12 +23,12 @@ var (
 	reListedNext = regexp.MustCompile(`(?i)^(?:v\d)?[ab]?[\s._]*[-~+&]?[\s._]*((?:S\d{1,4}[\s._-]*)?Ep?\.?|\d{1,4}[xх]|[xх])?(\d{1,4})`)
 )
 
-// listsEpisodes says whether name, read as p, clearly lists every episode of
+// ListsEpisodes says whether name, read as p, clearly lists every episode of
 // p. In "S01E01-4.Days" the 4 belongs to the episode's name, yet it reads as
 // a range: a further number counts only when it is marked as an episode (E02,
 // 1x02) or is the very next one in the same width (01-02). An air date lists
 // none: it finds every episode of that day, and the file may hold one of them.
-func listsEpisodes(name string, p releasename.Result) bool {
+func ListsEpisodes(name string, p releasename.Result) bool {
 	if p.Show == nil {
 		return false
 	}

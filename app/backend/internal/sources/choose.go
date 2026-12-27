@@ -217,10 +217,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		if err := passOverHeldTx(tx, slotID, rel.ID, by); err != nil {
 			return err
 		}
-		if err := pickReleaseTx(tx, rel.ID, "chosen", nil, []int64{slotID}, by); err != nil {
+		if ch.SlotIDs, err = pickWithPartnersTx(ctx, tx, c.ti.Kind, rel, slotID, by); err != nil {
 			return err
 		}
-
 		if only := TurnedDownSlots(rel); slices.Contains(only, slotID) {
 			if err := setTurnedDownSlotsTx(tx, rel.ID, slices.DeleteFunc(slices.Clone(only), func(x int64) bool { return x == slotID })); err != nil {
 				return err
@@ -235,8 +234,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if len(overridden) > 0 {
 		data["reasons_overridden"] = overridden
 	}
-	s.addEvent(ctx, by, nil, c.ti.ID, slotID, EventChosenByHand, "Chosen by hand: "+rel.Name, data)
-	s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotChosen, "reason": "chosen by hand: " + rel.Name})
+	s.tellChosen(ctx, by, c.ti.ID, ch, rel.Name, data)
 	s.sendAlbum(ctx, by, nil, slotID, rel.ID)
 	return ch, nil
 }
@@ -771,10 +769,7 @@ func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []i
 		data["reasons_overridden"] = overridden
 	}
 	titleID, _ := mediafiles.SlotTitleID(ctx, s.Store.Read(), took[0])
-	for _, id := range took {
-		s.addEvent(ctx, by, nil, titleID, id, EventChosenByHand, "Chosen by hand: "+rel.Name, data)
-		s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "chosen by hand: " + rel.Name})
-	}
+	s.tellChosen(ctx, by, titleID, ch, rel.Name, data)
 	s.sendAlbum(ctx, by, nil, took[0], rel.ID)
 	return ch, nil
 }

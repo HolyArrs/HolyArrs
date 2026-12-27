@@ -201,12 +201,10 @@ func TestRefusedDoubleLeavesThePartnersDecision(t *testing.T) {
 	}
 }
 
-// An air date finds every episode of that day, and a number in an episode's
-// name can read as the end of a range: neither says the file holds the others,
-// so the ones nobody picked stay wanted.
+// A number in an episode's name can read as the end of a range: it does not
+// say the file holds the others, so the ones nobody picked stay wanted.
 func TestUnclearNumbersFillOnlyThePickedEpisode(t *testing.T) {
 	for _, file := range []string{
-		"Copper.Valley.2025.01.05.1080p.WEB.H264-HOLYARRS.mkv",
 		"Copper.Valley.S01E01-4.Days.2160p.WEB.H265-HOLYARRS.mkv",
 		"[Grp] Copper Valley - 01 - 4 Days [1080p].mkv",
 	} {
@@ -239,6 +237,30 @@ func TestUnclearNumbersFillOnlyThePickedEpisode(t *testing.T) {
 	}
 }
 
+// An air date shared by several episodes does not say which one the file holds:
+// it waits for a decision and fills none of them.
+func TestSharedAirDateFillsNoEpisode(t *testing.T) {
+	w := showSetup(t, []int{1}, "Copper.Valley.2025.01.05.1080p.WEB.H264-HOLYARRS.mkv")
+	ctx := context.Background()
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET air_day = '2025-01-05'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if a := w.slot(t, 1); a.State != mediafiles.SlotNeedsADecision || a.FileID != nil {
+		t.Errorf("S01E01 is %s with file %v, want a decision with none", a.State, a.FileID)
+	}
+	for _, n := range []int{2, 3, 4} {
+		if sl := w.slot(t, n); sl.State != mediafiles.SlotWanted || sl.FileID != nil {
+			t.Errorf("S01E%02d is %s with file %v, want wanted with none", n, sl.State, sl.FileID)
+		}
+	}
+}
+
 func TestListsEpisodes(t *testing.T) {
 	for name, want := range map[string]bool{
 		"Copper.Valley.S01E01E02.1080p.WEB":       true,
@@ -260,7 +282,7 @@ func TestListsEpisodes(t *testing.T) {
 		"[Grp] Copper Valley - 01 - 4 Days":       false,
 		"Copper.Valley.2025.01.02.1080p.WEB":      false,
 	} {
-		if got := listsEpisodes(name, releasename.Parse(name+".mkv", releasename.Hints{Show: true})); got != want {
+		if got := ListsEpisodes(name, releasename.Parse(name+".mkv", releasename.Hints{Show: true})); got != want {
 			t.Errorf("%s: %v, want %v", name, got, want)
 		}
 	}
