@@ -197,10 +197,11 @@ func movieCandidatesLoose(root string, ents []os.DirEntry, shared map[string]boo
 func looseMovies(ents []os.DirEntry) int {
 	seen := map[string]bool{}
 	for _, e := range ents {
-		if e.IsDir() || !videoExt[strings.ToLower(filepath.Ext(e.Name()))] {
+		n := e.Name()
+		if e.IsDir() || strings.HasPrefix(n, ".") || !videoExt[strings.ToLower(filepath.Ext(n))] || sampleName(n) || MovieExtra(n) {
 			continue
 		}
-		name, year := FolderName(strings.TrimSuffix(e.Name(), filepath.Ext(e.Name())))
+		name, year := FolderName(strings.TrimSuffix(n, filepath.Ext(n)))
 		if year != 0 {
 			seen[strings.ToLower(name)+"|"+strconv.Itoa(year)] = true
 		}

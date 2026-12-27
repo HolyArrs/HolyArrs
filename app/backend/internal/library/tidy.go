@@ -153,18 +153,35 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64,
 		if err != nil {
 			continue
 		}
-		var videos, others []string
+		var videos, extras, others []string
 		for _, e := range ents {
-			if e.IsDir() || strings.HasPrefix(e.Name(), ".") {
+			n := e.Name()
+			if e.IsDir() || strings.HasPrefix(n, ".") {
 				continue
 			}
-			if videoExt[strings.ToLower(filepath.Ext(e.Name()))] {
-				videos = append(videos, e.Name())
+			if !videoExt[strings.ToLower(filepath.Ext(n))] {
+				others = append(others, n)
+			} else if sampleName(n) || MovieExtra(n) {
+				extras = append(extras, n)
 			} else {
-				others = append(others, e.Name())
+				videos = append(videos, n)
 			}
 		}
-		owner := companionsOf(videos, others)
+		allVideos := append(append([]string(nil), videos...), extras...)
+		owner := companionsOf(allVideos, others)
+		extrasByFolder := map[string][]string{}
+		for _, x := range extras {
+			if _, ok := owned[FolderKey(path.Join(rel, x), fold)]; ok {
+				continue
+			}
+			xBase := strings.TrimSuffix(x, filepath.Ext(x))
+			_, xYear, _, xFolder := tidyFolder(ns, rel, xBase)
+			if xYear == 0 {
+				continue
+			}
+			key := strings.ToLower(xFolder)
+			extrasByFolder[key] = append(extrasByFolder[key], x)
+		}
 		// The plainest name first, so a movie's cuts keep their own names.
 		sort.SliceStable(videos, func(i, j int) bool { return len(videos[i]) < len(videos[j]) })
 		for _, v := range videos {
@@ -173,16 +190,11 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64,
 			if _, ok := owned[FolderKey(from, fold)]; ok {
 				continue
 			}
-			name, year := FolderName(base)
+			name, year, newBase, folder := tidyFolder(ns, rel, base)
 			if year == 0 {
 				p.Unmatched = append(p.Unmatched, from)
 				continue
 			}
-			if !strings.Contains(name, " ") {
-				name = strings.Join(strings.FieldsFunc(name, func(r rune) bool { return r == '.' || r == '_' }), " ")
-			}
-			newBase := mediafiles.Folder(ns, mediafiles.NameFacts{Title: name, Year: year})
-			folder := path.Join(rel, newBase)
 			to := path.Join(folder, newBase+filepath.Ext(v))
 			// A second cut of the same movie keeps its own name in the folder.
 			if taken[strings.ToLower(to)] {
@@ -192,20 +204,40 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64,
 			for _, o := range owner[v] {
 				m.Files = append(m.Files, TidyFile{From: path.Join(rel, o), To: path.Join(folder, newBase+o[len(base):])})
 			}
+			folderKey := strings.ToLower(folder)
+			for _, x := range extrasByFolder[folderKey] {
+				m.Files = append(m.Files, TidyFile{From: path.Join(rel, x), To: path.Join(folder, x)})
+				for _, o := range owner[x] {
+					m.Files = append(m.Files, TidyFile{From: path.Join(rel, o), To: path.Join(folder, o)})
+				}
+			}
 			m.Why, m.Path, m.Problem = tidyProblem(root, folder, m, taken)
 			if m.Problem != "" {
 				p.Blocked = append(p.Blocked, m)
 				continue
 			}
+			delete(extrasByFolder, folderKey)
 			for _, f := range append([]TidyFile{m.TidyFile}, m.Files...) {
 				taken[strings.ToLower(f.To)] = true
 			}
-			taken[strings.ToLower(folder)+"/"] = true
+			taken[folderKey+"/"] = true
 			p.Moves = append(p.Moves, m)
 		}
 	}
 	p.Hash = tidyHash(p.Moves)
 	return p
+}
+
+func tidyFolder(ns mediafiles.NamingSettings, rel, base string) (name string, year int, newBase, folder string) {
+	name, year = FolderName(base)
+	if year == 0 {
+		return "", 0, "", ""
+	}
+	if !strings.Contains(name, " ") {
+		name = strings.Join(strings.FieldsFunc(name, func(r rune) bool { return r == '.' || r == '_' }), " ")
+	}
+	newBase = mediafiles.Folder(ns, mediafiles.NameFacts{Title: name, Year: year})
+	return name, year, newBase, path.Join(rel, newBase)
 }
 
 // companionsOf gives each video the other files named after it; a file
