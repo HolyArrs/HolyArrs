@@ -621,7 +621,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				return err
 			}
 			for _, o := range olds[i] {
-				newFiles[o.ID] = id
+				if wholePlaced(o) { // one that stays, or is stuck, was not replaced
+					newFiles[o.ID] = id
+				}
 			}
 			how := r.PlacedBy
 			if r.FellBack {
