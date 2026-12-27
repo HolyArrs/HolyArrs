@@ -21,18 +21,19 @@ import (
 
 // listRig serves the routes with a signed card list of the test's own.
 type listRig struct {
-	t       *testing.T
-	srv     *httptest.Server
-	key     ed25519.PrivateKey
-	counter uint64
-	list    []byte
-	topics  []string
+	t      *testing.T
+	srv    *httptest.Server
+	key    ed25519.PrivateKey
+	list   []byte
+	topics []string
 }
+
+// lastCounter keeps each list a test puts newer than the one before it.
+var lastCounter uint64
 
 func (r *listRig) Publish(topic string, _ any) uint64 { r.topics = append(r.topics, topic); return 0 }
 
-// put signs the shipped cards but those in drop, with more behind them, and
-// presses Refresh.
+// put signs the shipped cards but those in drop, with more behind them.
 func (r *listRig) put(drop string, more ...string) {
 	r.t.Helper()
 	raw, err := os.ReadFile("cards/cards.json")
@@ -57,8 +58,8 @@ func (r *listRig) put(drop string, more ...string) {
 	for _, m := range more {
 		x.Cards = append(x.Cards, json.RawMessage(m))
 	}
-	r.counter = max(r.counter, x.Counter) + 1
-	x.Counter = r.counter
+	lastCounter = max(lastCounter, x.Counter) + 1
+	x.Counter = lastCounter
 	payload, _ := json.Marshal(x)
 	r.list, _ = json.Marshal(map[string][]byte{"payload": payload, "signature": ed25519.Sign(r.key, payload)})
 }
@@ -120,14 +121,16 @@ func reCard(id, name string) string {
 // that goes away again leaves the Source on it as the person set it.
 func TestNewSiteComesAndGoes(t *testing.T) {
 	r, u := newListRig(t)
-	before, _ := r.sites("/api/v1/sources/sites")
+	var before []string
+	for _, s := range Sites() {
+		before = append(before, s.ID)
+	}
 	r.put("",
 		reCard("zeta", "zeta"), reCard("cookiesite", "CookieSite"),
 		reCard("iptorrents", "Not IPTorrents"), reCard("unit3d", "Not UNIT3D"),
 		strings.Replace(reCard("readsonly", "Books"), `"kinds":["movie","tv","music"]`, `"kinds":["book"]`, 1),
 		strings.Replace(reCard("mixed", "Mixed"), `"kinds":["movie","tv","music"]`, `"kinds":["movie","book"]`, 1),
 		strings.Replace(reCard("athome", "At Home"), `https://cookiesite.test`, `https://192.168.1.10`, 1))
-	r.topics = nil
 	if err := u.Refresh(context.Background(), nil); err != nil {
 		t.Fatal(err)
 	}
