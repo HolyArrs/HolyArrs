@@ -10,6 +10,10 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
+// TopicSites is the live event for open pages: the sites, or how they
+// answered their last check, changed.
+const TopicSites = "source_sites"
+
 // listSites lists the built-in sites a Source can read directly. It answers
 // at once with the list and the check results in use and looks for newer ones
 // in the background; open pages hear "source_sites" when some came. With ?refresh=1, which Refresh
@@ -17,7 +21,7 @@ import (
 func (h *Handlers) listSites(w http.ResponseWriter, r *http.Request) {
 	if h.Cards != nil {
 		if r.URL.Query().Get("refresh") != "1" {
-			h.Cards.Opened(r.Context(), h.sitesChanged)
+			h.Cards.Opened(r.Context())
 		} else if !h.refreshSites(w, r) {
 			return
 		}
@@ -29,7 +33,7 @@ func (h *Handlers) listSites(w http.ResponseWriter, r *http.Request) {
 func (h *Handlers) refreshSites(w http.ResponseWriter, r *http.Request) bool {
 	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
 	defer cancel()
-	err := h.Cards.Refresh(ctx, h.sitesChanged)
+	err := h.Cards.Refresh(ctx)
 	switch {
 	case err == nil:
 		return true
@@ -43,6 +47,6 @@ func (h *Handlers) refreshSites(w http.ResponseWriter, r *http.Request) bool {
 
 func (h *Handlers) sitesChanged() {
 	if h.Live != nil {
-		h.Live.Publish("source_sites", map[string]any{})
+		h.Live.Publish(TopicSites, map[string]any{})
 	}
 }

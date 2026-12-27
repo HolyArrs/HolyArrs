@@ -68,10 +68,11 @@ func waitFor(t *testing.T, c <-chan struct{}) {
 func TestOpenedLooksOnceAndNeverWaits(t *testing.T) {
 	u, hits := lookRig(t, withCards(t, counterOf(bundle)+1, good), 300*time.Millisecond)
 	came := make(chan struct{}, 99)
+	u.Changed = func() { came <- struct{}{} }
 	ctx, leave := context.WithCancel(context.Background())
 	var wg sync.WaitGroup
 	for range 50 {
-		wg.Go(func() { u.Opened(ctx, func() { came <- struct{}{} }) })
+		wg.Go(func() { u.Opened(ctx) })
 	}
 	wg.Wait()
 	if Current()["demo"] != nil {
@@ -82,8 +83,8 @@ func TestOpenedLooksOnceAndNeverWaits(t *testing.T) {
 	if Current()["demo"] == nil {
 		t.Fatal("the new site is not there")
 	}
-	u.Opened(context.Background(), func() { came <- struct{}{} })
-	if err := u.Refresh(context.Background(), nil); err != nil {
+	u.Opened(context.Background())
+	if err := u.Refresh(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 	if n := hits.Load(); n != 1 || len(came) != 0 {
@@ -94,10 +95,10 @@ func TestOpenedLooksOnceAndNeverWaits(t *testing.T) {
 func TestOpenedStaysQuietWhenItMay(t *testing.T) {
 	u, hits := lookRig(t, withCards(t, counterOf(bundle)+1, good), 0)
 	u.On = func() bool { return false }
-	u.Opened(context.Background(), nil)
+	u.Opened(context.Background())
 	t.Setenv(outbound.EnvOffline, "on")
-	u.Opened(context.Background(), nil)
-	if err := u.Refresh(context.Background(), nil); !errors.Is(err, outbound.ErrOffline) {
+	u.Opened(context.Background())
+	if err := u.Refresh(context.Background()); !errors.Is(err, outbound.ErrOffline) {
 		t.Fatalf("offline: %v", err)
 	}
 	if u.busy != nil || !u.looked.IsZero() || hits.Load() != 0 {
@@ -105,7 +106,7 @@ func TestOpenedStaysQuietWhenItMay(t *testing.T) {
 	}
 	// Refresh is a person asking: it looks with updates off too.
 	t.Setenv(outbound.EnvOffline, "")
-	if err := u.Refresh(context.Background(), nil); err != nil || hits.Load() != 1 || Current()["demo"] == nil {
+	if err := u.Refresh(context.Background()); err != nil || hits.Load() != 1 || Current()["demo"] == nil {
 		t.Fatalf("refresh: %v, %d looks", err, hits.Load())
 	}
 }
@@ -116,10 +117,10 @@ func TestFailedLook(t *testing.T) {
 	u, hits := lookRig(t, withCards(t, counterOf(bundle)+1, good), 0)
 	u.Keys = []ed25519.PublicKey{make([]byte, ed25519.PublicKeySize)}
 	for range 2 {
-		if err := u.Refresh(context.Background(), nil); err == nil || !strings.Contains(err.Error(), "signature") {
+		if err := u.Refresh(context.Background()); err == nil || !strings.Contains(err.Error(), "signature") {
 			t.Fatalf("got %v", err)
 		}
-		u.Opened(context.Background(), nil)
+		u.Opened(context.Background())
 	}
 	if hits.Load() != 1 || Current()["demo"] != nil || Current()["knaben"] == nil {
 		t.Fatalf("%d looks", hits.Load())
@@ -186,4 +187,20 @@ func TestSecondCardWithTheSameIDIsLeftOut(t *testing.T) {
 	if got := Current()["knaben"].Name; got != "Knaben" {
 		t.Fatalf("knaben is now %q", got)
 	}
+}
+
+// Open pages hear of a list the daily look brought, too.
+func TestDailyLookTellsOpenPages(t *testing.T) {
+	u, _ := lookRig(t, withCards(t, counterOf(bundle)+1, good), 0)
+	came := make(chan struct{}, 9)
+	u.Changed = func() { came <- struct{}{} }
+	old := firstCheckAfter
+	firstCheckAfter = time.Millisecond
+	ctx, stop := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { u.Run(ctx); close(done) }()
+	waitFor(t, came)
+	stop()
+	waitFor(t, done)
+	firstCheckAfter = old
 }

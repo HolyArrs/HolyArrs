@@ -45,10 +45,11 @@ Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below 
 | `api.holyarrs.com` pictures | Picture fallback when `image.tmdb.org` fails | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/addons/...` | Plugin list and blocklist, every 6 hours | Plugin list: `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on`. Blocklist: only `HOLYARRS_OFFLINE=on` |
 | `languages.json` and language packs | Keeps language packs current once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
-| `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day, and when someone opens **Add-ons > Indexers** or **Settings > Indexers** (at most every 5 minutes) | `HOLYARRS_ADDON_UPDATES=off` (then only **Refresh** looks) or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day, and when someone opens **Add-ons > Indexers**, **Settings > Indexers** or the Indexers step of the first setup (at most every 5 minutes) | `HOLYARRS_ADDON_UPDATES=off` (then only **Refresh** looks) or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/addons/themes/...`, theme files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes, or `HOLYARRS_OFFLINE=on` |
 | Plugin files, theme files, language packs you pick | Only when you install or update one | Not installing, or `HOLYARRS_OFFLINE=on` |
-| Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons, or `HOLYARRS_OFFLINE=on` |
+| Plugin download numbers | Only while **Add-ons** is open | Not opening Add-ons, or `HOLYARRS_OFFLINE=on` |
+| Indexer site checks | When **Add-ons > Indexers**, **Settings > Indexers** or the Indexers step of the first setup opens, at most once an hour | `HOLYARRS_OFFLINE=on` |
 | `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, `HOLYARRS_UPDATE_CHECK=off`, or `HOLYARRS_OFFLINE=on` |
 
 With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours, so a plugin pulled for safety is still stopped. Nothing else is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. With `HOLYARRS_OFFLINE=on`, **Refresh**, installs and **Check now** are turned off and say so. **Status** shows each of Metadata, Add-on updates and App update checks as on or off.

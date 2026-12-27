@@ -301,7 +301,7 @@
 							<!-- A site that left the list keeps its place in a form that uses it. -->
 							{#if form.site && !siteByID(form.site)}<option value={form.site}>{form.site}</option>{/if}
 						</select>
-						{#if sitesError && !siteList.sites}<LoadError hasData={false} message={sitesError} onretry={readSites} />{/if}
+						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
 					</Field>
 				{:else}
 					<Field id="so-proto" label={t('settings.sources.downloads')}>

@@ -6,6 +6,7 @@ import (
 	"io"
 	"maps"
 	"net/http"
+	"slices"
 	"sync"
 	"time"
 )
@@ -40,9 +41,20 @@ func siteFacts() map[string]SiteFacts {
 	out := make(map[string]SiteFacts, len(sites))
 	for _, s := range sites {
 		if c := siteCard(s.ID); c != nil {
-			out[s.ID] = SiteFacts{About: c.About, Languages: append([]string{}, c.Languages...)}
+			out[s.ID] = SiteFacts{About: c.About, Languages: once(c.Languages)}
 		} else if f, ok := builtinFacts[s.ID]; ok {
 			out[s.ID] = f
+		}
+	}
+	return out
+}
+
+// once is list with each entry kept once, in its order.
+func once(list []string) []string {
+	out := make([]string, 0, len(list))
+	for _, v := range list {
+		if !slices.Contains(out, v) {
+			out = append(out, v)
 		}
 	}
 	return out

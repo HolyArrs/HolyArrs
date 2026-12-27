@@ -84,6 +84,7 @@ func newListRig(t *testing.T) (*listRig, *cards.Updater) {
 	sr := &Searcher{Store: st, Secrets: v}
 	h := &Handlers{Store: st, Vault: v, Search: func() *Searcher { return sr }, Catalog: rigCatalog{}, OldApps: rigOldApps{},
 		PartOn: func(parts.Part) bool { return true }, Live: r, Cards: u}
+	u.Changed = h.sitesChanged
 	rt := webserver.NewRouter()
 	h.Routes(rt)
 	r.srv = httptest.NewServer(rt)
@@ -126,12 +127,12 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 		before = append(before, s.ID)
 	}
 	r.put("",
-		reCard("zeta", "zeta"), reCard("cookiesite", "CookieSite"),
+		reCard("zeta", "zeta"), strings.Replace(reCard("cookiesite", "CookieSite"), `"languages":["en"]`, `"languages":["pl","en","pl"]`, 1),
 		reCard("iptorrents", "Not IPTorrents"), reCard("unit3d", "Not UNIT3D"),
 		strings.Replace(reCard("readsonly", "Books"), `"kinds":["movie","tv","music"]`, `"kinds":["book"]`, 1),
 		strings.Replace(reCard("mixed", "Mixed"), `"kinds":["movie","tv","music"]`, `"kinds":["movie","book"]`, 1),
 		strings.Replace(reCard("athome", "At Home"), `https://cookiesite.test`, `https://192.168.1.10`, 1))
-	if err := u.Refresh(context.Background(), nil); err != nil {
+	if err := u.Refresh(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 	ids, by := r.sites("/api/v1/sources/sites")
@@ -143,6 +144,11 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 	}
 	if s := by["cookiesite"]; s.SignIn != "cookie" || !s.Private || s.GapMS != 3000 || len(by["mixed"].Kinds) != 1 {
 		t.Fatalf("site %+v, mixed %+v", s, by["mixed"])
+	}
+
+	// A language named twice would stop the whole list from being drawn.
+	if got := siteFacts()["cookiesite"].Languages; strings.Join(got, " ") != "pl en" {
+		t.Fatalf("languages %v", got)
 	}
 
 	var x SourceView

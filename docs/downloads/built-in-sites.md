@@ -35,7 +35,7 @@ Each one becomes an ordinary Indexer. Priority, use and limits work as on any ot
 | TorrentLeech | Movies, shows, music | Your browser cookie | Yes |
 | UNIT3D | Movies and shows | The tracker's address and your API token | Yes |
 
-New sites can show up here without a HolyArrs update. HolyArrs reads a signed list of sites once a day, and looks for a newer one when you open **Add-ons** > **Indexers** or **Add an Indexer**. Press **Refresh** on **Add-ons** > **Indexers** to look right now. The table above is what came with this version; a newer site is listed after these.
+New sites can show up in HolyArrs without an update. HolyArrs reads a signed list of sites once a day, and looks for a newer one when you open **Add-ons** > **Indexers** or **Add an Indexer**. Press **Refresh** on **Add-ons** > **Indexers** to look right now. The table above is what came with this version. In **Add an Indexer** a newer site comes after these.
 
 A site you already added keeps the **Address** and limits you set, also when its entry on the list changes.
 

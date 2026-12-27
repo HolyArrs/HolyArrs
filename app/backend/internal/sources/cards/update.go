@@ -75,6 +75,8 @@ type Updater struct {
 	// On, when set, says whether Run may fetch ("Add-on updates"); off,
 	// the saved list stays in use and nothing is fetched.
 	On func() bool
+	// Changed, when set, is called after a look brought a newer list.
+	Changed func()
 
 	mu sync.Mutex
 	// looked is when the last look at the address began, and lookErr how it ended.
@@ -117,31 +119,30 @@ func (u *Updater) Run(ctx context.Context) {
 			t.Reset(CheckEvery)
 			continue
 		}
-		<-u.look(ctx, 0, nil)
+		<-u.look(ctx, 0)
 		t.Reset(CheckEvery)
 	}
 }
 
 // Opened looks for a newer list in the background when the last look is a few
-// minutes old, and calls changed when one came. It never waits, and does
-// nothing while add-on updates are off or HolyArrs is offline.
-func (u *Updater) Opened(ctx context.Context, changed func()) {
+// minutes old. It never waits, and does nothing while add-on updates are off or HolyArrs is offline.
+func (u *Updater) Opened(ctx context.Context) {
 	if outbound.Offline() || u.On != nil && !u.On() {
 		return
 	}
 	// The list is for everyone, so leaving the page does not stop the look.
-	u.look(context.WithoutCancel(ctx), lookAfter, changed)
+	u.look(context.WithoutCancel(ctx), lookAfter)
 }
 
 // Refresh looks for a newer list now and waits for it, also while add-on
 // updates are off, since a person asked. A press right after a look answers
 // with how that one went.
-func (u *Updater) Refresh(ctx context.Context, changed func()) error {
+func (u *Updater) Refresh(ctx context.Context) error {
 	if outbound.Offline() {
 		return outbound.ErrOffline
 	}
 	select {
-	case <-u.look(context.WithoutCancel(ctx), refreshAfter, changed):
+	case <-u.look(context.WithoutCancel(ctx), refreshAfter):
 	case <-ctx.Done():
 		return ctx.Err()
 	}
@@ -153,7 +154,7 @@ func (u *Updater) Refresh(ctx context.Context, changed func()) error {
 // look starts one look at the address unless the last began less than age
 // ago, and gives a channel that closes when it is done. While one runs,
 // everybody shares it.
-func (u *Updater) look(ctx context.Context, age time.Duration, changed func()) <-chan struct{} {
+func (u *Updater) look(ctx context.Context, age time.Duration) <-chan struct{} {
 	u.mu.Lock()
 	defer u.mu.Unlock()
 	if u.busy != nil {
@@ -174,8 +175,8 @@ func (u *Updater) look(ctx context.Context, age time.Duration, changed func()) <
 		u.mu.Lock()
 		u.lookErr, u.busy = err, nil
 		u.mu.Unlock()
-		if changed != nil && inUse() != before {
-			changed()
+		if u.Changed != nil && inUse() != before {
+			u.Changed()
 		}
 		close(done)
 	}()
