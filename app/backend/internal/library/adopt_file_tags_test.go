@@ -119,7 +119,12 @@ func TestLibraryBreaksTie(t *testing.T) {
 	}
 	// A copy still waiting for its file in the scanned folder is what the
 	// folder brings; a copy with a file there makes it an extra copy.
-	wait := &mediafiles.Version{TitleID: c.TitleID, LibraryFolderID: second.ID, Label: PlainCopyLabel}
+	copyOf := func(title int64, label string) *mediafiles.Version {
+		v := versionsOf(t, s, title)[0]
+		v.ID, v.IsMain, v.FourK, v.LibraryFolderID, v.FolderName, v.Label = 0, false, false, second.ID, "", label
+		return &v
+	}
+	wait := copyOf(c.TitleID, PlainCopyLabel)
 	if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "versions", wait, domain.System); return err }); err != nil {
 		t.Fatal(err)
 	}
@@ -137,11 +142,12 @@ func TestLibraryBreaksTie(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	full := copyOf(other, "Drive 2")
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
 		if _, err := tx.Exec("DELETE FROM versions WHERE id = ?", wait.ID); err != nil {
 			return err
 		}
-		_, err := database.Insert(tx, "versions", &mediafiles.Version{TitleID: other, LibraryFolderID: second.ID, Label: "Drive 2"}, domain.System)
+		_, err := database.Insert(tx, "versions", full, domain.System)
 		return err
 	}); err != nil {
 		t.Fatal(err)
