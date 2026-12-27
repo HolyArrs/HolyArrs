@@ -3,7 +3,6 @@
 package database
 
 import (
-	"context"
 	"database/sql"
 	"path/filepath"
 	"testing"
@@ -35,7 +34,7 @@ func TestSQLiteHasTheTime(t *testing.T) {
 
 // TestFirstStartOn32Bit runs every migration, the step that failed on the NAS.
 func TestFirstStartOn32Bit(t *testing.T) {
-	s, err := Open(context.Background(), t.TempDir())
+	s, err := Open(t.TempDir(), Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
