@@ -120,6 +120,7 @@ Remove the name and restart to turn it off. Hidden settings come back when you t
 | `unpack_space` | [Reserve space for unpacking](../downloads/downloaders.md#reserve-space-for-unpacking) in **Settings > Download Handling** |
 | `process_files` | A plugin changes new files after import: **Default audio after import** in **Settings > Libraries > Folders**. See [Pick the default audio track after import](../library/audio-versions.md#pick-the-default-audio-track-after-import) |
 | `plugin_lists` | Outside lists of kind **From a plugin**, read by a plugin you installed |
+| `rclone_folders` | Movie and show [rclone folders](../library/folders.md#rclone-folders) read from the remotes in `rclone.conf` |
 
 Nothing changed after adding a switch? Check the spelling (lowercase, underscores) and restart the container, not only the page.
 

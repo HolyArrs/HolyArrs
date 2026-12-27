@@ -1,7 +1,6 @@
 package library
 
 import (
-	"os"
 	"path"
 	"path/filepath"
 	"strings"
@@ -28,7 +27,7 @@ func mainCandidateVideo(root, rel string, vids []AdoptVideo, loose bool) (AdoptV
 		}
 		return AdoptVideo{}, false
 	}
-	fi, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel)))
+	fi, err := folderLstat(filepath.Join(root, filepath.FromSlash(rel)))
 	if err == nil && fi.Mode().IsRegular() && videoExt[strings.ToLower(path.Ext(rel))] {
 		if MovieExtra(path.Base(rel)) {
 			return AdoptVideo{}, false
@@ -53,7 +52,7 @@ func NamedMovieVideo(root, folder, name string) (AdoptVideo, bool) {
 		return AdoptVideo{}, false
 	}
 	p := filepath.Join(root, local)
-	fi, err := os.Lstat(p)
+	fi, err := folderLstat(p)
 	if err == nil && !fi.Mode().IsRegular() {
 		if linked, ok := importer.LinkedFile(p); ok {
 			fi = linked
@@ -101,13 +100,13 @@ func RecordedMovieVideo(root, folder, rel string) (AdoptVideo, bool) {
 		if strings.HasPrefix(d, ".") || NasSystemDir(d) || strings.EqualFold(d, "sample") || strings.EqualFold(d, "samples") {
 			return AdoptVideo{}, false
 		}
-		if fi, err := os.Lstat(at); err != nil || !fi.IsDir() {
+		if fi, err := folderLstat(at); err != nil || !fi.IsDir() {
 			return AdoptVideo{}, false
 		}
 	}
 	dir = strings.TrimSuffix(dir, "/")
 	v, ok := NamedMovieVideo(root, path.Join(folder, dir), name)
-	if !ok || MovieExtra(rel) || !importer.InsideRealFile(filepath.Join(root, filepath.FromSlash(folder)), filepath.Join(root, filepath.FromSlash(v.Path))) {
+	if !ok || MovieExtra(rel) || !folderInside(filepath.Join(root, filepath.FromSlash(folder)), filepath.Join(root, filepath.FromSlash(v.Path)), true) {
 		return AdoptVideo{}, false
 	}
 	return v, true
@@ -119,7 +118,7 @@ func looseChoice(root, name string) bool {
 	if name == "" || strings.ContainsAny(name, `/\`) || !validFolder(name) || !videoExt[strings.ToLower(filepath.Ext(name))] {
 		return false
 	}
-	fi, err := os.Lstat(filepath.Join(root, name))
+	fi, err := folderLstat(filepath.Join(root, name))
 	if err != nil {
 		return false
 	}

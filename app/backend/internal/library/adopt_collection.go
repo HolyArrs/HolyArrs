@@ -34,7 +34,7 @@ func collectionFiles(dir string) []string {
 }
 
 func collectionFilesIn(dir string, shared bool) []string {
-	ents, err := os.ReadDir(dir)
+	ents, err := folderReadDir(dir)
 	if err != nil {
 		return nil
 	}
@@ -102,7 +102,7 @@ func sampleVideo(name string) bool {
 // candidateVideos limits a file candidate to that exact file. Folder
 // candidates retain the existing disc/extras traversal.
 func candidateVideos(root, rel string) []AdoptVideo {
-	fi, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel)))
+	fi, err := folderLstat(filepath.Join(root, filepath.FromSlash(rel)))
 	if err == nil && fi.Mode().IsRegular() && videoExt[strings.ToLower(path.Ext(rel))] {
 		return []AdoptVideo{{Path: rel, Size: fi.Size()}}
 	}
