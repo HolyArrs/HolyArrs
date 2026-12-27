@@ -62,6 +62,7 @@ func TestImportJudgesAudioByTheTracks(t *testing.T) {
 		{"German, no word in the name", pre + "1080p.WEB.H264-HOLYARRS", []string{"de"}, true},
 		{"German in the name only", pre + "GERMAN.1080p.WEB.H264-HOLYARRS", []string{"en"}, false},
 		{"a track that names no language", pre + "GERMAN.1080p.WEB.H264-HOLYARRS", []string{"en", ""}, true},
+		{"no audio track at all", pre + "GERMAN.1080p.WEB.H264-HOLYARRS", nil, false},
 	} {
 		t.Run(c.what, func(t *testing.T) {
 			w, releaseID, _ := upgradeWorld(t, c.base, c.base, "")
