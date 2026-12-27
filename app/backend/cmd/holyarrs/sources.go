@@ -5,7 +5,6 @@ import (
 	"log"
 	"net"
 	"net/http"
-	"net/url"
 	"os"
 	"strings"
 	"sync"
@@ -87,11 +86,7 @@ func musicBrainzPause(address, interval string) (pause time.Duration, ignored st
 	if interval == "" {
 		return 0, ""
 	}
-	host := ""
-	if u, err := url.Parse(strings.TrimSpace(address)); err == nil {
-		host = strings.ToLower(strings.TrimRight(u.Hostname(), "."))
-	}
-	if host == "" || host == "musicbrainz.org" || strings.HasSuffix(host, ".musicbrainz.org") {
+	if metadata.OnPublicMusicBrainz(address) {
 		return 0, "it needs HOLYARRS_MUSICBRAINZ_URL with the address of your own MusicBrainz server"
 	}
 	d, err := time.ParseDuration(interval)
