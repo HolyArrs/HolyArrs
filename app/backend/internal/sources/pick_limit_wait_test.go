@@ -99,8 +99,8 @@ func TestPickLimit_TwoSettlesAtOnce(t *testing.T) {
 		exec(t, f.fixture, "UPDATE slots SET state = 'wanted'")
 		ids := []int64{}
 		if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
-			for range 2 {
-				r := &domain.Release{SourceID: f.srcID, Name: "R", LinkRef: "x", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
+			for _, name := range []string{"R1", "R2"} {
+				r := &domain.Release{SourceID: f.srcID, Name: name, LinkRef: "x", Protocol: "torrent", Flags: []string{}, Parsed: map[string]any{},
 					MatchedSlotIDs: []int64{}, Verdict: map[string]any{}, FoundBy: "auto_search", State: "judged"}
 				if _, err := database.Insert(tx, "releases", r, domain.System); err != nil {
 					return err
