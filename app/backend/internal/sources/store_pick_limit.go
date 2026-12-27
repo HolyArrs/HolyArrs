@@ -18,10 +18,10 @@ func pickAt(ctx context.Context, q database.Querier, sourceID int64, since strin
 	return time.Parse(database.TimeLayout, at)
 }
 
-// releaseSourceTx reads a Release's Source and state.
-func releaseSourceTx(ctx context.Context, tx *sql.Tx, releaseID int64) (sourceID int64, state string, err error) {
-	err = tx.QueryRowContext(ctx, "SELECT source_id, state FROM releases WHERE id = ?", releaseID).Scan(&sourceID, &state)
-	return sourceID, state, err
+// releaseSourceTx reads a Release's Source, name and state.
+func releaseSourceTx(ctx context.Context, tx *sql.Tx, releaseID int64) (sourceID int64, name, state string, err error) {
+	err = tx.QueryRowContext(ctx, "SELECT source_id, name, state FROM releases WHERE id = ?", releaseID).Scan(&sourceID, &name, &state)
+	return sourceID, name, state, err
 }
 
 // chosenSince reports whether the Source's Release of that name is chosen and changed after since.

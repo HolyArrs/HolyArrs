@@ -107,7 +107,7 @@ func onlyWaiting(picks []showPick, vs []mediafiles.Verdict) bool {
 // grabRoomTx refuses to choose a Release whose Source has no pick left, unless
 // the Release is counted already: chosen, or downloaded within the window.
 func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
-	sourceID, state, err := releaseSourceTx(ctx, tx, releaseID)
+	sourceID, name, state, err := releaseSourceTx(ctx, tx, releaseID)
 	if err != nil || state == "chosen" {
 		return nil // a Release with no Source has no limit
 	}
@@ -116,7 +116,12 @@ func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
 		return nil
 	}
 	now := time.Now().UTC()
-	counted, err := downloadedSince(ctx, tx, releaseID, database.FormatTime(now.Add(-limitWindow(src))))
+	since := database.FormatTime(now.Add(-limitWindow(src)))
+	// The same Release chosen for another Slot is one download, so no new pick.
+	if chosen, err := chosenSince(ctx, tx, sourceID, name, since); err != nil || chosen {
+		return err
+	}
+	counted, err := downloadedSince(ctx, tx, releaseID, since)
 	if err != nil || counted {
 		return err
 	}

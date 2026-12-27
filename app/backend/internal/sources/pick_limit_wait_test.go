@@ -190,8 +190,6 @@ func TestPickLimit_ChosenReleaseStaysChosen(t *testing.T) {
 	for range 2 {
 		exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL")
 		runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
-		r := relByName(t, f, web1080)
-		t.Log(r.ID, r.State, r.Verdict["reasons"], *slotState(t, f).LastReason)
 	}
 	if got := relByName(t, f, web1080); got.State != "chosen" || slotState(t, f).State != mediafiles.SlotChosen {
 		t.Fatalf("release %s, slot %s", got.State, slotState(t, f).State)
