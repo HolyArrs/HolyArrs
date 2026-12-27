@@ -60,10 +60,10 @@ func TestPutBackUnrunLeavesItAlone(t *testing.T) {
 	for name, set := range map[string]func(t *testing.T, dir string){
 		"no going back": func(*testing.T, string) {},
 		"owner chose":   func(t *testing.T, dir string) { wentBack(t, dir, true) },
-		"ran well": func(t *testing.T, dir string) {
+		"began its work": func(t *testing.T, dir string) {
 			wentBack(t, dir, false)
 			b, _ := json.Marshal(map[string]any{"version": "9.9.9", "at": time.Now()})
-			if err := os.WriteFile(filepath.Join(dir, "app", "ran-well.json"), b, 0o600); err != nil {
+			if err := os.WriteFile(filepath.Join(dir, "app", "began.json"), b, 0o600); err != nil {
 				t.Fatal(err)
 			}
 		},

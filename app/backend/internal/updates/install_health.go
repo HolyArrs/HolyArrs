@@ -68,16 +68,14 @@ func (r *Run) Hold() (release func()) {
 // Ready says the database is open, migrations are done and the web server
 // listens; once it still answers after HealthyAfter more, the start counts as
 // healthy. A busy machine can miss an answer, so it is asked again until the
-// watchdog ends the wait. The image's own version has no trial, but that it
-// ran well is recorded too.
+// watchdog ends the wait.
 func (r *Run) Ready(after time.Duration, answering func() bool) {
+	if !r.FromVolume {
+		return
+	}
 	time.AfterFunc(after, func() {
 		for answering != nil && !answering() {
 			time.Sleep(min(after, askAgain))
-		}
-		if !r.FromVolume {
-			r.recordRanWell()
-			return
 		}
 		r.MarkHealthy()
 	})
@@ -87,7 +85,6 @@ func (r *Run) Ready(after time.Duration, answering func() bool) {
 func (r *Run) MarkHealthy() {
 	r.once.Do(func() {
 		r.healthy.Store(true)
-		r.recordRanWell()
 		if r.timer != nil {
 			r.timer.Stop()
 		}

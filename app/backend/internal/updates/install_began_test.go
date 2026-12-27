@@ -10,7 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 )
 
-func TestNeverRanWell(t *testing.T) {
+func TestNeverBegan(t *testing.T) {
 	copied := time.Date(2026, 11, 16, 12, 0, 0, 0, time.UTC)
 	after, before := copied.Add(time.Hour), copied.Add(-time.Hour)
 	left := func(chosen bool, at time.Time) updates.LaunchStatus {
@@ -37,55 +37,44 @@ func TestNeverRanWell(t *testing.T) {
 			v := newVolume(t)
 			v.set("status.json", c.status)
 			if c.ran != nil {
-				v.set("ran-well.json", c.ran)
+				v.set("began.json", c.ran)
 			}
-			if got := updates.NeverRanWell(v.cfg, copied); got != c.want {
+			if got := updates.NeverBegan(v.cfg, copied); got != c.want {
 				t.Fatalf("got %v, want %v", got, c.want)
 			}
 		})
 	}
 }
 
-func TestHealthyStartIsRecorded(t *testing.T) {
+func TestBeganWorkIsRecorded(t *testing.T) {
 	v := newVolume(t)
-	t.Setenv("HOLYARRS_FROM_VOLUME", "1")
 	v.set("status.json", map[string]any{"left": "1.2.0", "rollback_at": time.Now().Add(time.Hour)})
 	copied := time.Now().Add(-time.Hour)
-	if !updates.NeverRanWell(v.cfg, copied) {
-		t.Fatal("nothing ran yet")
+	if !updates.NeverBegan(v.cfg, copied) {
+		t.Fatal("nothing began yet")
 	}
-	updates.StartRun(v.cfg, "1.2.0", time.Hour, nil).MarkHealthy()
-	if updates.NeverRanWell(v.cfg, copied) {
-		t.Fatal("a version that ran well must be remembered")
+	// The image's own version, which has no trial, counts too.
+	updates.StartRun(v.cfg, "1.1.4", time.Hour, nil).Began()
+	if updates.NeverBegan(v.cfg, copied) {
+		t.Fatal("work that began must be remembered")
 	}
+	var none *updates.Run
+	none.Began()
 }
 
-// The image's version has no trial, but its good start counts too.
-func TestImageStartIsRecorded(t *testing.T) {
-	v := newVolume(t)
-	t.Setenv("HOLYARRS_FROM_VOLUME", "")
-	v.set("status.json", map[string]any{"left": "1.2.0", "rollback_at": time.Now().Add(time.Hour)})
-	copied := time.Now().Add(-time.Hour)
-	updates.StartRun(v.cfg, "1.1.4", time.Hour, nil).Ready(time.Millisecond, nil)
-	for deadline := time.Now().Add(10 * time.Second); updates.NeverRanWell(v.cfg, copied); {
-		if time.Now().After(deadline) {
-			t.Fatal("the image's good start was not recorded")
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
-}
-
-// A version that had run well and then fails a start does not get the data
-// put back without asking, as long as there is a backup to ask with.
-func TestLaunchKeepsDataOfAVersionThatRanWell(t *testing.T) {
+// A version that had begun its work and then fails a start does not get the
+// data put back without asking, as long as there is a backup to ask with.
+// Neither does an older one once a later version has worked on the data.
+func TestLaunchKeepsDataThatMayBeNewer(t *testing.T) {
 	for name, c := range map[string]struct {
 		ran, backup, chosen bool
 		want                string
 	}{
-		"never ran":             {false, true, false, "before"},
-		"ran well":              {true, true, false, "newer"},
-		"ran well, no backup":   {true, false, false, "before"},
-		"ran well, owner chose": {true, true, true, "before"},
+		"never ran":          {false, true, false, "before"},
+		"began":              {true, true, false, "newer"},
+		"began, no backup":   {true, false, false, "before"},
+		"a later one began":  {true, true, false, "newer"},
+		"began, owner chose": {true, true, true, "before"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			v := newVolume(t)
@@ -99,7 +88,11 @@ func TestLaunchKeepsDataOfAVersionThatRanWell(t *testing.T) {
 				writeFile(t, filepath.Join(v.cfg, "backups", "main-pre-update-0001-to-0002-20261116T120000.000Z.db"), "x")
 			}
 			if c.ran {
-				v.set("ran-well.json", map[string]any{"version": "1.2.0", "at": v.now})
+				who := "1.2.0"
+				if name == "a later one began" {
+					who = "1.3.0"
+				}
+				v.set("began.json", map[string]any{"version": who, "at": time.Now().Add(time.Minute)})
 			}
 			l := v.launcher()
 			if _, ok := l.Pick(); !ok {

@@ -576,6 +576,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
 	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
 	wirePluginLists(ol, phooks.Broker, pluginEvents.Load)
+	updateRun.Began() // from here on files and data may change
 	if err := q.Start(ctx); err != nil {
 		return err
 	}
