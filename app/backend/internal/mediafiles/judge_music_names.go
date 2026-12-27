@@ -63,37 +63,26 @@ func sameArtist(name, want string) bool {
 	return releasename.SameName(name, want) || slices.Contains(artistForms(name), want)
 }
 
-// guessReadings are the clean readings of a name with no clear split.
-func guessReadings(m *releasename.MusicInfo) []string {
-	out := []string{releasename.CleanName(m.Artist)}
-	for _, a := range m.Alts {
-		if a.Album == "" {
-			out = append(out, releasename.CleanName(a.Artist))
-		}
-	}
-	return out
-}
-
 // artistAtStart finds the artist whose name starts a name with no clear
-// split, the longest name first ("Bad Company" before "Bad"). A discography
-// names no album to check the rest against, so nothing but the word
-// "discography" may follow the artist.
+// split, the longest name first ("Bad Company" before "Bad"). The album after
+// it is checked by MatchAlbum; a discography names none, so it is never
+// matched this way.
 func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
+	if len(p.Music.Readings) == 0 || p.Kind.Value == releasename.KindDiscography {
+		return nil
+	}
+	whole := releasename.CleanName(p.Music.Readings[0]) + " "
 	var best *TitleRef
 	longest := 0
-	for _, whole := range guessReadings(p.Music) {
-		for i := range lib {
-			t := &lib[i]
-			if t.Kind != "artist" {
-				continue
-			}
-			for _, n := range artistForms(t.Name) {
-				rest, ok := strings.CutPrefix(whole+" ", n+" ")
-				// Of two equally long, the name as written wins.
-				shorter := len(n) < longest || len(n) == longest && !slices.Contains(releasename.NameForms(t.Name), n)
-				if n == "" || !ok || shorter || p.Kind.Value == releasename.KindDiscography && !onlyDiscographyWords(rest) {
-					continue
-				}
+	for i := range lib {
+		t := &lib[i]
+		if t.Kind != "artist" {
+			continue
+		}
+		for _, n := range artistForms(t.Name) {
+			// Of two equally long, the name as written wins.
+			shorter := len(n) < longest || len(n) == longest && !slices.Contains(releasename.NameForms(t.Name), n)
+			if n != "" && !shorter && strings.HasPrefix(whole, n+" ") {
 				best, longest = t, len(n)
 			}
 		}
@@ -101,13 +90,19 @@ func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
 	return best
 }
 
-func onlyDiscographyWords(s string) bool {
-	for _, w := range strings.Fields(s) {
-		switch w {
-		case "discography", "discografia", "diskografie", "complete", "completa", "the", "full", "studio", "albums", "collection":
-		default:
-			return false
+// albumsAfter are the words that follow the artist in each reading of a name
+// with no clear split.
+func albumsAfter(readings []string, artist string) []string {
+	forms := artistForms(artist)
+	var out []string
+	for _, r := range readings {
+		whole := releasename.CleanName(r)
+		for _, n := range forms {
+			if rest, ok := strings.CutPrefix(whole, n+" "); ok && n != "" {
+				out = append(out, rest)
+				break
+			}
 		}
 	}
-	return true
+	return out
 }

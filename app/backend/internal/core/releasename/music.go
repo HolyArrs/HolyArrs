@@ -107,22 +107,25 @@ type MusicInfo struct {
 	Artist string `json:"artist"`
 	Album  string `json:"album,omitempty"`
 	// Alts are other readings of the same name: a scene name whose artist
-	// holds a hyphen ("Jay-Z-Album-...") or a name with no clear split.
-	Alts       []MusicAlt `json:"alts,omitempty"`
-	Format     string     `json:"format,omitempty"` // flac, alac, wav, ape, wavpack, dsd, mp3, aac, vorbis, opus, wma
-	Lossless   bool       `json:"lossless,omitempty"`
-	Bitrate    int        `json:"bitrate,omitempty"`     // kbps
-	VBR        string     `json:"vbr,omitempty"`         // V0, V1, V2 or VBR
-	BitDepth   int        `json:"bit_depth,omitempty"`   // 16, 24, 32
-	SampleRate float64    `json:"sample_rate,omitempty"` // kHz
-	Source     string     `json:"source,omitempty"`      // cd, web, vinyl, sacd, cassette, dvd
-	Editions   []string   `json:"editions,omitempty"`    // deluxe, remaster, live, bonus, expanded, anniversary, reissue, limited, special, japan, edition
-	Discs      []int      `json:"discs,omitempty"`       // CD2 names disc 2 only
-	DiscCount  int        `json:"disc_count,omitempty"`  // 2CD
-	YearTo     int        `json:"year_to,omitempty"`     // the last year of a discography
-	Various    bool       `json:"various,omitempty"`     // Various Artists (VA)
-	Scene      bool       `json:"scene,omitempty"`       // Artist-Album-TAGS-YEAR-GROUP
-	Conf       Conf       `json:"conf"`
+	// holds a hyphen ("Jay-Z-Album-...").
+	Alts []MusicAlt `json:"alts,omitempty"`
+	// Readings are the words of a name with no " - " that may be its artist
+	// and album together, the longest first (musicReadings).
+	Readings   []string `json:"-"`
+	Format     string   `json:"format,omitempty"` // flac, alac, wav, ape, wavpack, dsd, mp3, aac, vorbis, opus, wma
+	Lossless   bool     `json:"lossless,omitempty"`
+	Bitrate    int      `json:"bitrate,omitempty"`     // kbps
+	VBR        string   `json:"vbr,omitempty"`         // V0, V1, V2 or VBR
+	BitDepth   int      `json:"bit_depth,omitempty"`   // 16, 24, 32
+	SampleRate float64  `json:"sample_rate,omitempty"` // kHz
+	Source     string   `json:"source,omitempty"`      // cd, web, vinyl, sacd, cassette, dvd
+	Editions   []string `json:"editions,omitempty"`    // deluxe, remaster, live, bonus, expanded, anniversary, reissue, limited, special, japan, edition
+	Discs      []int    `json:"discs,omitempty"`       // CD2 names disc 2 only
+	DiscCount  int      `json:"disc_count,omitempty"`  // 2CD
+	YearTo     int      `json:"year_to,omitempty"`     // the last year of a discography
+	Various    bool     `json:"various,omitempty"`     // Various Artists (VA)
+	Scene      bool     `json:"scene,omitempty"`       // Artist-Album-TAGS-YEAR-GROUP
+	Conf       Conf     `json:"conf"`
 }
 
 // MusicAlt is another reading of a music name.
@@ -293,6 +296,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 		r.Notes = append(r.Notes, "the name is very long; only its first 2048 characters were read")
 	}
+	dotted := !strings.ContainsAny(s, " _")
 	s = musicNormalise(s)
 
 	var artist, album string
@@ -307,6 +311,8 @@ func parseMusic(name string, h Hints) Result {
 		lead, s = append(lead, inner), rest
 	}
 	segs := splitScene(s)
+	group := sceneGroup(segs)
+	body := strings.TrimSuffix(s, "-"+group)
 	if i := strings.Index(s, " - "); i > 0 {
 		artist = strings.TrimSpace(s[:i])
 		rest := s[i+3:]
@@ -329,8 +335,9 @@ func parseMusic(name string, h Hints) Result {
 			tags = append(tags, seg)
 		}
 		m.Conf = Sure
-	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) {
+	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && !(dotted && dottedNameHasTags(body)) {
 		m.Scene = true
+		m.Readings = musicReadings(s, group)
 		if last := segs[len(segs)-1]; len(segs) >= 3 && !strings.ContainsAny(last, " ()[]") && !musicAllTags(last) {
 			r.Group = sure(last)
 			segs = segs[:len(segs)-1]
@@ -362,14 +369,21 @@ func parseMusic(name string, h Hints) Result {
 	} else {
 		// No clear split: the words before the tags, read as artist and
 		// album together; the matcher tries every split.
-		a, t := musicAlbumRegion(s)
-		artist, tags = a, t
-		m.Conf = Guess
-		if g := sceneGroup(segs); g != "" {
-			r.Group = sure(g)
+		artist, tags = musicAlbumRegion(body)
+		var edition string
+		if artist, edition = cutEdition(artist); edition != "" {
+			tags = append(tags, edition)
 		}
-		if l := longerArtistReading(s); l != "" {
-			m.Alts = append(m.Alts, MusicAlt{Artist: l})
+		m.Conf = Guess
+		m.Readings = musicReadings(s, group)
+		if group != "" {
+			r.Group = sure(group)
+		}
+		if len(m.Readings) > 0 {
+			if a, ok := cutDiscography(m.Readings[0]); ok {
+				artist = a
+				r.Kind = sure(KindDiscography)
+			}
 		}
 	}
 	artist = strings.TrimSpace(artist)

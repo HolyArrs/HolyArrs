@@ -41,6 +41,22 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Jay-Z-The_Blueprint-CD-FLAC-2001-GRP", "Jay-Z", "The Blueprint"},
 		{"Heat_Wave-Central_Heating-WEB-FLAC-2019-GRP", "Heat Wave", "Central Heating"},
 		{"Daft_Punk.Discovery.FLAC.WEB", "Daft Punk", "Discovery"},
+		// The artist's own name holds a hyphen.
+		{"Blink-182.Enema.of.the.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
+		{"blink-182-Enema_of_the_State-WEB-FLAC-1999-GRP", "blink-182", "Enema of the State"},
+		{"JAY-Z.The.Blueprint.2001.CD-Rip.FLAC.[16bit.44.1kHz]-NOTAG", "JAY-Z", "The Blueprint"},
+		{"a-ha Hunting High and Low 1985 FLAC", "a-ha", "Hunting High and Low"},
+		// No format, or no year.
+		{"ACDC.Rock.or.Bust.2014-GRP", "AC/DC", "Rock or Bust"},
+		{"The.White.Stripes.Elephant.FLAC-GRP", "The White Stripes", "Elephant"},
+		// The album's name is a year, or ends in a date.
+		{"Van.Halen.1984.FLAC-GRP", "Van Halen", "1984"},
+		{"Artist.Live.in.Berlin.12.05.2019.FLAC-GRP", "Artist", "Live in Berlin 12.05.2019"},
+		{"Artist.Live.in.Berlin.12.05.2019.FLAC", "Artist", "Live in Berlin 12.05.2019"},
+		// An edition without brackets.
+		{"Adele.25.Deluxe.Edition.2015.FLAC-GRP", "Adele", "25"},
+		{"Pink.Floyd.The.Wall.Remastered.2011.FLAC-GRP", "Pink Floyd", "The Wall"},
+		{"alt-J.An.Awesome.Wave.2012.FLAC-GRP", "alt-J", "An Awesome Wave"},
 	} {
 		if got := readMusic(c.name, c.artist, c.album); got != c.album {
 			t.Errorf("%s: got %q, want %q", c.name, got, c.album)
@@ -56,6 +72,12 @@ func TestMusicNamesStillRefused(t *testing.T) {
 		{"ACDC.Back.In.Black.1980.FLAC-GRP", "AC/DC", "Rock or Bust"},
 		{"ACDC.Rock.or.Bust.Live.2014.FLAC-GRP", "AC/DC", "Rock"},
 		{"Me&not - Album (2020) FLAC", "Me", "Album"},
+		{"Blink-182.Revival.Enema.of.the.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
+		{"ACDC.Rock.or.Bust.Live.At.Wembley.2014-GRP", "AC/DC", "Rock or Bust"},
+		{"Adele.25.Bonus.Disc.2015.FLAC-GRP", "Adele", "25"},
+		{"Artist.Hits.Tape.Two.2019.FLAC-GRP", "Artist", "Hits"},
+		{"Artist.Special.Forces.2019.FLAC-GRP", "Artist", "Special"},
+		{"Artist.First.Deluxe.Lounge.2019.FLAC-GRP", "Artist", "First"},
 	} {
 		if got := readMusic(c.name, c.artist, c.album); got != "" {
 			t.Errorf("%s as %s - %s: taken as %q", c.name, c.artist, c.album, got)
@@ -75,6 +97,7 @@ func TestLongestArtistAtTheStartWins(t *testing.T) {
 func TestDiscographyNeverForAShorterOrLookalikeArtist(t *testing.T) {
 	for _, c := range []struct{ name, artist string }{
 		{"Magnum.Opus.Discography.FLAC-GRP", "Magnum"},
+		{"Magnum.Opus.Discography.FLAC", "Magnum"},
 		{"Magnum_Opus_Trio-Discography-WEB-FLAC-2019-GRP", "Magnum"},
 		{"Reflex - Discography (1990-2000) [FLAC]", "Re-Flex"},
 	} {
@@ -105,5 +128,34 @@ func TestHTMLCodesInShowAndMovieNames(t *testing.T) {
 	p := releasename.Parse("Am&eacute;lie.2001.1080p.BluRay.x264-GRP", releasename.Hints{})
 	if p.Title.Value != "Amélie" {
 		t.Fatalf("title %q", p.Title.Value)
+	}
+}
+
+func TestDottedDiscography(t *testing.T) {
+	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC"} {
+		p := releasename.Parse(name, releasename.Hints{Music: true})
+		m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "AC/DC"}})
+		if p.Kind.Value != releasename.KindDiscography || m.Title == nil {
+			t.Errorf("%s: kind %s, matched %+v", name, p.Kind.Value, m)
+		}
+	}
+}
+
+// The tags of a dotted name are read whatever hyphens its artist has.
+func TestTagsOfDottedNames(t *testing.T) {
+	for _, name := range []string{"Blink-182.Enema.of.the.State.Deluxe.Edition.1999.CD.FLAC-GRP", "ACDC.Rock.or.Bust.Deluxe.Edition.2014.CD-Rip.FLAC-GRP"} {
+		p := releasename.Parse(name, releasename.Hints{Music: true})
+		if m := p.Music; m.Format != "flac" || m.Source != "cd" || !hasEdition(m, "deluxe") || p.Year.Value == 0 || p.Group.Value != "GRP" {
+			t.Errorf("%s: %+v, year %d, group %q", name, m, p.Year.Value, p.Group.Value)
+		}
+	}
+}
+
+// With two albums that fit, the longer name is the one meant.
+func TestLongerAlbumNameWins(t *testing.T) {
+	p := releasename.Parse("Artist.Live.2010.2011.FLAC-GRP", releasename.Hints{Music: true})
+	a, _, why := MatchAlbum(p, "Artist", []AlbumRef{{PartID: 1, Name: "Live"}, {PartID: 2, Name: "Live 2010"}})
+	if a == nil || a.PartID != 2 {
+		t.Fatalf("%+v %s", a, why)
 	}
 }

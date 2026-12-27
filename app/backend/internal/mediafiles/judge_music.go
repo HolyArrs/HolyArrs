@@ -128,10 +128,8 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 	}
 	// No clear split ("Artist Album 2019 FLAC"): the words may start with
 	// an artist's name.
-	if m.Conf == releasename.Guess {
-		if t := artistAtStart(p, lib); t != nil {
-			return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by the start of the name"}
-		}
+	if t := artistAtStart(p, lib); t != nil {
+		return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by the start of the name"}
 	}
 	if m.Various {
 		return Match{Conf: releasename.Unknown, Detail: "a various artists Release; it names no single artist"}
@@ -157,21 +155,11 @@ func albumNames(p releasename.Result, artist string) []string {
 	m := p.Music
 	out := []string{m.Album}
 	for _, a := range m.Alts {
-		if a.Album != "" && sameArtist(artist, releasename.CleanName(a.Artist)) {
+		if sameArtist(artist, releasename.CleanName(a.Artist)) {
 			out = append(out, a.Album)
 		}
 	}
-	if m.Conf == releasename.Guess {
-		for _, whole := range guessReadings(m) {
-			for _, n := range artistForms(artist) {
-				if rest, ok := strings.CutPrefix(whole, n+" "); ok && n != "" {
-					out = append(out, rest)
-					break
-				}
-			}
-		}
-	}
-	return out
+	return append(out, albumsAfter(m.Readings, artist)...)
 }
 
 // MatchAlbum finds the album of the matched artist a music name holds. A
