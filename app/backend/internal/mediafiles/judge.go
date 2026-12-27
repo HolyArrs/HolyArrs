@@ -580,6 +580,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	}
 
 	// 1. Match.
+	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	switch {
 	case set.Match.Title == nil:
 		v.add("match", "none", "fail", set.Match.Detail, 0)
@@ -592,7 +593,6 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("match", "title", "pass", set.Match.Detail, 0)
 	}
-	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	if v.failed() {
 		return v.refuse()
 	}

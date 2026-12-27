@@ -339,7 +339,8 @@ for (const line of ['{language} is wanted', '{language} is the original language
 	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
 	'dual or multi audio with no language named; no wanted language confirmed',
 	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
-	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
+	'the name has no {language} audio, which this Version needs',
+	'dubbed, with no language named; audio languages get checked at import', 'dubbed, with no language named, so not the original language, {language}']) handLines[line] = 'mediafiles';
 // health routes_schedules.go (what each Job does), the background loops' names (cmd main.go and the module Loops) and why a stage is off or stopped (core parts, jobs supervisor): shown on Schedules and Health (#2053).
 for (const line of [
 	'Reads names, dates and artwork of every movie again from TMDB.', 'Reads seasons, episodes and air dates of every show again.', 'Reads albums and Pressings of every artist again from MusicBrainz.',

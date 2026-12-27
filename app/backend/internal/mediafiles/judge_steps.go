@@ -187,6 +187,10 @@ var langNames = map[string]string{"en": "English", "fr": "French", "de": "German
 
 func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRef) {
 	langs := p.Languages
+	if len(langs) == 0 && DubbedAway(p, t.OriginalLanguage) {
+		v.dubbed(rules.Language, t.OriginalLanguage)
+		return
+	}
 	if len(langs) == 0 && rules.Synced.OldApp() && t.OriginalLanguage != "" {
 		// As the old apps: no language word means the original language.
 		langs = []string{t.OriginalLanguage}

@@ -207,7 +207,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
 		if byID {
-			m = mediafiles.Match{Title: &ref, Conf: releasename.Sure, Detail: ref.Name + " by the id the Source gives"}
+			m = idMatch(c.ti, &ref, f.item)
 		}
 		ms[i], byIDs[i] = m, byID
 		if m.Title != nil && body.ReleasePolicy != "" {
