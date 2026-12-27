@@ -625,7 +625,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImage(lf, v, movieFolderVideos(lf.Path, v.FolderName))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -641,7 +641,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 				info = map[string]any{}
 			}
 			f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(),
-				Quality: mediafiles.OwnedQuality(release, info), Languages: []string{},
+				Quality: ownedQuality(vid.Path, mediafiles.OwnedQuality(release, info)), Languages: []string{},
 				MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
 			f.Languages = InspectedLanguages(info)
 			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {
@@ -693,7 +693,7 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	if err := s.markLeftovers(ctx, parts, ""); err != nil {
 		return err
 	}
-	if len(only) > 1 {
+	if only = videoOverImage(only); len(only) > 1 {
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {
