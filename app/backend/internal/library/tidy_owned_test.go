@@ -3,10 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
-	"path"
 	"path/filepath"
-	"strconv"
-	"strings"
 	"testing"
 	"time"
 
@@ -85,8 +82,10 @@ func TestTidyLeavesAnotherCopyOfALibraryMovie(t *testing.T) {
 	}
 }
 
-// The import page offers Tidy only for the movies it would move: one the
-// Library has is not counted, and with nothing left the offer is gone.
+// The import page offers Tidy only for the movies it would move. One the
+// Library has is not counted. A rescan notes the other videos in that movie's
+// folder; a note is not a movie in the Library, so those still count and move.
+// With nothing left the offer is gone.
 func TestLooseMoviesLeavesOutLibraryMovies(t *testing.T) {
 	ctx := context.Background()
 	s := open(t)
@@ -112,12 +111,18 @@ func TestLooseMoviesLeavesOutLibraryMovies(t *testing.T) {
 	writeFile(t, at("Marvel/Alien (1979).mkv"), "a")
 	writeFile(t, at("Marvel/Heat (1995).mkv"), "h")
 	check(2)
-	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, version_id, relative_path, slot_ids, size)
-			SELECT created_at, created_by, updated_at, updated_by, version_id, 'Marvel/' || n.column1, '[]', 1 FROM files, (VALUES ('Alien (1979).mkv'), ('Heat (1995).mkv')) n`)
-		return err
-	}); err != nil {
+	svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
 		t.Fatal(err)
+	}
+	var notes int
+	if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE slot_ids = '[]'").Scan(&notes); err != nil || notes != 2 {
+		t.Fatalf("the rescan noted %d videos, want 2 (%v)", notes, err)
+	}
+	check(2)
+	p, _ := PlanTidy(ctx, s.Read(), lf.ID)
+	if res, err := ApplyTidy(ctx, s, lf.ID, p.Hash, domain.System); err != nil || res.Moved != 2 || !exists(at(owned)) {
+		t.Fatalf("apply %+v %v", res, err)
 	}
 	check(0)
 }
@@ -131,66 +136,10 @@ func TestTidyKnowsAnAccentWrittenEitherWay(t *testing.T) {
 		for _, n := range []string{c[0], "Alien (1979).mkv", "Heat (1995).mkv"} {
 			writeFile(t, filepath.Join(root, "Marvel", n), n)
 		}
-		kept := keepMovies(map[string]bool{"Marvel/" + c[1]: true}, false)
+		kept := keepMovies(map[string]mediafiles.AdoptedFileOwner{"Marvel/" + c[1]: {TitleID: 1, Assigned: true}}, false)
 		p := planTidy(mediafiles.NamingSettings{}, root, kept, false)
 		if len(p.Moves)+len(p.Blocked) != 2 || LooseMovieCount(root, []string{"Marvel"}, kept) != 2 {
 			t.Fatalf("on disk %q: moves %+v blocked %+v", c[0], p.Moves, p.Blocked)
 		}
 	}
-}
-
-// A subtitle the Library has a record of stays, whatever it is named after.
-func TestTidyLeavesKnownSubtitles(t *testing.T) {
-	ctx := context.Background()
-	s := open(t)
-	lf := addFolder(t, s)
-	at := func(rel string) string { return filepath.Join(lf.Path, filepath.FromSlash(rel)) }
-	for _, n := range []string{"Dune Part Two (2024).mkv", "Alien (1979).mkv", "Alien (1979).en.srt", "Alien (1979).sv.srt"} {
-		writeFile(t, at("Marvel/"+n), n)
-	}
-	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{FolderName: "Marvel", SharedFolder: true, File: "Marvel/Dune Part Two (2024).mkv", Size: 1}}, nil, now, domain.System); err != nil {
-		t.Fatal(err)
-	}
-	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, relative_path, origin, state)
-			SELECT created_at, created_by, updated_at, updated_by, id, 'sv', 'beside', 'Marvel/Alien (1979).sv.srt', 'found', 'present' FROM files LIMIT 1`)
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-	p, err := PlanTidy(ctx, s.Read(), lf.ID)
-	if err != nil || len(p.Moves) != 1 || len(p.Moves[0].Files) != 1 || p.Moves[0].Files[0].From != "Marvel/Alien (1979).en.srt" {
-		t.Fatalf("plan %+v %v", p.Moves, err)
-	}
-}
-
-// TEMP
-func TestTempKeptSpeed(t *testing.T) {
-	owned := map[string]bool{}
-	for d := 0; d < 400; d++ {
-		for f := 0; f < 50; f++ {
-			owned["Group "+strconv.Itoa(d)+"/Some Movie "+strconv.Itoa(f)+" (1999).mkv"] = true
-		}
-	}
-	start := time.Now()
-	for d := 0; d < 400; d++ {
-		tempKept(owned, "Group "+strconv.Itoa(d))
-	}
-	t.Logf("SPEED per-folder scan, 20000 files, 400 folders: %v", time.Since(start))
-	start = time.Now()
-	keepMovies(owned, false)
-	t.Logf("SPEED one index: %v", time.Since(start))
-}
-func tempKept(owned map[string]bool, rel string) int {
-	n := 0
-	for p := range owned {
-		if path.Dir(p) != rel || !videoExt[strings.ToLower(path.Ext(p))] {
-			continue
-		}
-		base := strings.TrimSuffix(path.Base(p), path.Ext(p))
-		if movieKey(base) != "" {
-			n++
-		}
-	}
-	return n
 }

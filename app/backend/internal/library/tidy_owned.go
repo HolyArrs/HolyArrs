@@ -6,11 +6,13 @@ import (
 	"strings"
 
 	"golang.org/x/text/unicode/norm"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// tidyKept is what Tidy leaves where it is: every path the Library has a
-// record of and, by folder, the movies those are. The import page counts
-// with it too, so it never offers a tidy of movies that would stay.
+// tidyKept is what Tidy leaves where it is: every file a movie in the Library
+// owns and, by folder, the movies those are. The import page counts with it
+// too, so it never offers a tidy of movies that would stay.
 type tidyKept struct {
 	fold   bool
 	paths  map[string]bool
@@ -21,11 +23,11 @@ type tidyKept struct {
 // titles with year, and the names of their files.
 type keptMovies struct{ names, bases map[string]bool }
 
-// keepMovies sorts the known paths by folder once, so a big Library costs
+// keepMovies sorts the owned paths by folder once, so a big Library costs
 // one pass, not one for each of its folders.
-func keepMovies(known map[string]bool, fold bool) tidyKept {
-	k := tidyKept{fold, make(map[string]bool, len(known)), map[string]*keptMovies{}}
-	for p := range known {
+func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, fold bool) tidyKept {
+	k := tidyKept{fold, make(map[string]bool, len(owned)), map[string]*keptMovies{}}
+	for p := range owned {
 		p = k.key(p)
 		k.paths[p] = true
 		if !videoExt[strings.ToLower(path.Ext(p))] {
@@ -49,16 +51,13 @@ func keepMovies(known map[string]bool, fold bool) tidyKept {
 // however the disk or the record writes it.
 func (k tidyKept) key(rel string) string { return norm.NFC.String(FolderKey(rel, k.fold)) }
 
-// has says the Library has a record of this very file.
-func (k tidyKept) has(rel string) bool { return k.paths[k.key(rel)] }
-
 // holds says a video stays: the Library has it, or it is another copy, part,
 // trailer or sample of a movie the Library has in the same folder.
 func (k tidyKept) holds(rel string) bool {
-	if k.has(rel) {
+	rel = k.key(rel)
+	if k.paths[rel] {
 		return true
 	}
-	rel = k.key(rel)
 	m := k.movies[path.Dir(rel)]
 	if m == nil {
 		return false

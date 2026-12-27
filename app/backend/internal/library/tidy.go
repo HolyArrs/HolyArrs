@@ -119,10 +119,11 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 		return TidyPlan{}, mediafiles.ErrLookOnly
 	}
 	// A movie already in the Library keeps its place, alone or in a collection
-	// folder: Tidy moves only files no movie owns yet. A flat folder keeps
-	// the files at its top as they are.
+	// folder: Tidy moves only files no movie owns yet. A scan's note of a video
+	// in a movie's folder is no owner. A flat folder keeps the files at its top
+	// as they are.
 	fold := FoldsCase(lf.Path)
-	known, err := tidyKnown(ctx, db, lf.ID, fold)
+	owned, err := mediafiles.AdoptedFileOwners(ctx, db, lf.ID, fold, "")
 	if err != nil {
 		return TidyPlan{}, err
 	}
@@ -130,7 +131,7 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	if err != nil {
 		return TidyPlan{}, err
 	}
-	p := planTidy(ns, lf.Path, keepMovies(known, fold), lf.Flat)
+	p := planTidy(ns, lf.Path, keepMovies(owned, fold), lf.Flat)
 	p.LibraryFolderID = lf.ID
 	if u, ok := readTidyUndo(ctx, db, lf.ID); ok {
 		p.UndoFiles = len(u.Moved)
@@ -163,7 +164,7 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 			}
 			if videoExt[strings.ToLower(filepath.Ext(e.Name()))] {
 				videos = append(videos, e.Name())
-			} else if !kept.has(path.Join(rel, e.Name())) {
+			} else {
 				others = append(others, e.Name())
 			}
 		}
@@ -353,32 +354,6 @@ func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by databa
 		keep = &left
 	}
 	return res, writeTidyUndo(ctx, st, folderID, keep, by)
-}
-
-// tidyKnown is every path in a Library folder the Library keeps a record of,
-// by its folded path: Files, present or missing, and the subtitles beside
-// them. Tidy moves none of them, in whatever folder they sit.
-func tidyKnown(ctx context.Context, db Reader, folderID int64, fold bool) (map[string]bool, error) {
-	rows, err := db.QueryContext(ctx, `SELECT f.relative_path FROM files f
-		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
-		WHERE v.library_folder_id = ?1 AND t.state != 'removed' AND f.state IN ('present', 'missing')
-		UNION SELECT s.relative_path FROM subtitles s JOIN files f ON f.id = s.file_id
-		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
-		WHERE v.library_folder_id = ?1 AND t.state != 'removed' AND f.state IN ('present', 'missing')
-		AND s.place = 'beside' AND s.state = 'present' AND s.relative_path IS NOT NULL`, folderID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	out := map[string]bool{}
-	for rows.Next() {
-		var rel string
-		if err := rows.Scan(&rel); err != nil {
-			return nil, err
-		}
-		out[FolderKey(rel, fold)] = true
-	}
-	return out, rows.Err()
 }
 
 // tidyRelOK says a kept path stays inside the Library folder.
