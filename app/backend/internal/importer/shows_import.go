@@ -473,7 +473,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 	}
-	stuck = keepOldCopies(slotFiles(ctx, db, slots), stuck, slots, recorded, wholePlaced, abs)
+	stuck = keepOldCopies(slotFiles(ctx, db, slots), imp.CreatedAt, stuck, slots, recorded, wholePlaced, abs)
 	if crashAt != nil && len(replacedTo) > 0 {
 		if err := crashAt("held_late"); err != nil {
 			return imp, err

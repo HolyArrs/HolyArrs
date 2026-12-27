@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"log"
 	"slices"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -86,11 +87,12 @@ func slotFiles(ctx context.Context, db *sql.DB, slots map[int64]*showSlot) []med
 // and whether or not any step placed. Copies set aside in this run are already
 // back by now. It returns stuck, the ones this run could not put back, with
 // those that cannot come back now, their place taken or the move failed
-// (putBackHeld, as for movies). Their Slots hold no file from here on.
-func keepOldCopies(fs []mediafiles.File, stuck []stuckHold, slots map[int64]*showSlot, recorded []string, replaced func(mediafiles.File) bool,
+// (putBackHeld, as for movies). Their Slots hold no file from here on. A file
+// the Library has only since the import started is not one it set aside.
+func keepOldCopies(fs []mediafiles.File, started time.Time, stuck []stuckHold, slots map[int64]*showSlot, recorded []string, replaced func(mediafiles.File) bool,
 	abs func(mediafiles.File) string) []stuckHold {
 	for _, f := range fs {
-		if replaced(f) || slices.ContainsFunc(stuck, func(h stuckHold) bool { return h.fileID == f.ID }) {
+		if replaced(f) || f.CreatedAt.After(started) || slices.ContainsFunc(stuck, func(h stuckHold) bool { return h.fileID == f.ID }) {
 			continue
 		}
 		if held, err := putBackHeld(heldFrom(recorded, f.RelativePath), abs(f), f); err != nil {

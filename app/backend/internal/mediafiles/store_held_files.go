@@ -60,7 +60,7 @@ func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
 		return err
 	}
 	_, err := tx.Exec(`UPDATE slots SET file_id = NULL, state = CASE WHEN state IN ('in_library', 'better_wanted') THEN 'wanted' ELSE state END,
-		updated_at = ?, updated_by = ? WHERE file_id = ?`, now, who, fileID)
+		last_reason = CASE WHEN state IN ('in_library', 'better_wanted') THEN NULL ELSE last_reason END, good_enough = 0, updated_at = ?, updated_by = ? WHERE file_id = ?`, now, who, fileID)
 	return err
 }
 
