@@ -185,7 +185,9 @@ func (l *Linker) jellyItems(ctx context.Context, m domain.MediaServer, itemType 
 
 // jellyWalk reads every item of itemType (Movie, Series) on a Jellyfin or
 // Emby server, or in one of its libraries (parent; "" for all), a page at
-// a time, with its ids (tvdb:1, tmdb:2, imdb:tt3).
+// a time, with its ids (tvdb:1, tmdb:2, imdb:tt3). Recursive lists of movies
+// and shows ask for CollapseBoxSetItems=false: an API key otherwise gets
+// the collection in place of the titles in it, in one library too.
 func (l *Linker) jellyWalk(ctx context.Context, m domain.MediaServer, parent, itemType string, each func(item string, ids []string)) error {
 	in := ""
 	if parent != "" {
@@ -207,13 +209,7 @@ func (l *Linker) jellyWalk(ctx context.Context, m domain.MediaServer, parent, it
 			return errors.New("the server's answer was not an item list")
 		}
 		for _, it := range r.Items {
-			var ids []string
-			for k, v := range it.ProviderIDs {
-				if k = strings.ToLower(k); v != "" && (k == "tvdb" || k == "tmdb" || k == "imdb") {
-					ids = append(ids, k+":"+v)
-				}
-			}
-			each(it.ID, ids)
+			each(it.ID, jellyIDs(it.ProviderIDs))
 		}
 		if len(r.Items) < watchPage {
 			return nil
