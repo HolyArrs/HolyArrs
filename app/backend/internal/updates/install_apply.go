@@ -104,11 +104,22 @@ var ErrNotReady = errors.New("no update is downloaded and checked yet")
 // Prepare downloads and checks the offered release so it is ready to
 // install. It keeps the signed list for the launcher's withdrawn check.
 func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c Channel) error {
+	get, err := in.reserve(l, data, sig, c)
+	if err != nil || !get {
+		return err
+	}
+	return in.fetch(ctx, c)
+}
+
+// reserve notes c as the release being got ready; get is false when it is
+// ready already. It ends before the check that offered c does, so whatever
+// takes the release back later finds it.
+func (in *Installer) reserve(l *List, data, sig []byte, c Channel) (get bool, err error) {
 	if NoUpdater {
-		return errors.New("this build is updated by its package manager")
+		return false, errors.New("this build is updated by its package manager")
 	}
 	if err := in.keepList(data, sig); err != nil {
-		return err
+		return false, err
 	}
 	skip := in.folder().skip()
 	in.mu.Lock()
@@ -117,21 +128,26 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 	}
 	if why := whyNot(l, c, in.Version, skip); why != "" {
 		in.mu.Unlock()
-		return errors.New(why)
+		return false, errors.New(why)
 	}
 	if (in.staged != nil && in.staged.Version == c.Version) || in.installing {
 		in.mu.Unlock()
-		return nil
+		return false, nil
 	}
 	if in.preparing != "" {
 		if in.preparing == c.Version {
 			in.unwanted = false // offered again
 		}
 		in.mu.Unlock()
-		return errPreparing
+		return false, errPreparing
 	}
 	in.preparing, in.unwanted = c.Version, false
 	in.mu.Unlock()
+	return true, nil
+}
+
+// fetch downloads and checks the reserved release.
+func (in *Installer) fetch(ctx context.Context, c Channel) error {
 	got, err := in.stage(ctx, c)
 	in.mu.Lock()
 	in.preparing = ""

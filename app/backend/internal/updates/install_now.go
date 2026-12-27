@@ -54,9 +54,9 @@ func logged(what string, f func() error) {
 // about that first.
 func (e *Checker) getNow(ctx context.Context) error {
 	in := e.Installer
-	l, data, sig, c, err := e.lookUp(ctx)
-	if err == nil {
-		err = in.Prepare(ctx, l, data, sig, c)
+	c, get, err := e.lookUp(ctx)
+	if err == nil && get {
+		err = in.fetch(ctx, c)
 	}
 	switch {
 	case errors.Is(err, errPreparing):
@@ -72,29 +72,30 @@ func (e *Checker) getNow(ctx context.Context) error {
 	return nil
 }
 
-// lookUp reads the release to install from the signed list. With the person's
-// own release feed both must name the same version.
-func (e *Checker) lookUp(ctx context.Context) (*List, []byte, []byte, Channel, error) {
+// lookUp reads the release to install from the signed list and reserves it; get
+// says it still has to be downloaded. With the person's own release feed both
+// must name the same version.
+func (e *Checker) lookUp(ctx context.Context) (c Channel, get bool, err error) {
 	e.checkMu.Lock()
 	defer e.checkMu.Unlock()
 	own := e.ownFeed(ctx)
 	var named string
 	if own != "" {
-		var err error
 		if named, _, _, err = e.readLatest(ctx, own); err != nil {
-			return nil, nil, nil, Channel{}, err
+			return c, false, err
 		}
 	}
 	l, data, sig, c, ok, err := e.readBest(ctx)
 	switch {
 	case err != nil:
-		return nil, nil, nil, Channel{}, err
+		return c, false, err
 	case !ok:
-		return nil, nil, nil, Channel{}, errNotOffered
+		return c, false, errNotOffered
 	case own != "" && !sameVersion(named, c.Version):
-		return nil, nil, nil, c, errNotFed
+		return c, false, errNotFed
 	}
-	return l, data, sig, c, nil
+	get, err = e.Installer.reserve(l, data, sig, c)
+	return c, get, err
 }
 
 // want claims the switch when a release is ready (st), or notes that the one

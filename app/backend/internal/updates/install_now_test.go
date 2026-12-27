@@ -456,3 +456,26 @@ func TestOwnFeedMovesOnDuringADownload(t *testing.T) {
 		t.Fatal("got a version ready that the own feed left")
 	}
 }
+
+// Automatic switched to Ask me while a version downloads: it is got ready, not
+// installed.
+func TestAutomaticSwitchedOffDuringTheDownload(t *testing.T) {
+	w := newNow(t, `,"auto_update_safe":true`)
+	ctx := context.Background()
+	if err := w.e.SetMode(ctx, updates.ModeAuto); err != nil {
+		t.Fatal(err)
+	}
+	began, goOn := make(chan struct{}, 8), make(chan struct{})
+	w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+	w.e.CheckUpdate(ctx)
+	<-began
+	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+		t.Fatal(err)
+	}
+	close(goOn)
+	waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
+	time.Sleep(200 * time.Millisecond)
+	if w.restarts.Load() != 0 || w.in.Installing() {
+		t.Fatal("installed after Automatic was switched off")
+	}
+}

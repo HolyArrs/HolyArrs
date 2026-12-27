@@ -83,9 +83,13 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 		}
 		return
 	}
+	get, err := in.reserve(l, data, sig, c)
 	go func() {
 		ctx := context.WithoutCancel(ctx)
-		if err := in.Prepare(ctx, l, data, sig, c); err != nil {
+		if get {
+			err = in.fetch(ctx, c)
+		}
+		if err != nil {
 			log.Printf("updates: %s is not installed: %v", c.Version, err)
 			return
 		}
@@ -93,7 +97,8 @@ func (e *Checker) offered(ctx context.Context, l *List, data, sig []byte, c Chan
 			logged("update now", func() error { return in.finish(ctx, *st) })
 			return
 		}
-		if mode == ModeAuto && c.AutoUpdateSafe && !c.OneWay {
+		// Read again: it may have been switched off during the download.
+		if mode, _ := e.Mode(ctx); mode == ModeAuto && c.AutoUpdateSafe && !c.OneWay {
 			if err := in.Install(ctx); err != nil {
 				log.Printf("updates: automatic update to %s waits: %v", c.Version, err)
 			}
