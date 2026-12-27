@@ -206,6 +206,8 @@ type Result struct {
 	// and VersionLanguages are those the Version it is in asks for.
 	AudioUnlabelled  bool     `json:"-"`
 	VersionLanguages []string `json:"-"`
+	// NoAudio says a library file was read in full and has no audio track.
+	NoAudio bool `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
 	// SourceAudio is the main audio track the Source's own report named;
