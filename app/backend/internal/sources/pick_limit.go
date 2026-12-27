@@ -96,6 +96,20 @@ func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now tim
 	return false, ""
 }
 
+// chosenAlready reports whether this Source's Release of that name is chosen
+// within the window, so another Slot taking it adds no pick.
+func (s *Searcher) chosenAlready(ctx context.Context, src domain.Source, name string, now time.Time) bool {
+	var yes bool
+	err := s.Store.Read().QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM releases WHERE source_id = ? AND name = ? AND state = 'chosen' AND updated_at > ?)",
+		src.ID, name, database.FormatTime(now.Add(-limitWindow(src)))).Scan(&yes)
+	return err == nil && yes
+}
+
+// onlyWaiting reports whether no pick can be sent before its Source has room.
+func onlyWaiting(picks []showPick, vs []mediafiles.Verdict) bool {
+	return !slices.ContainsFunc(picks, func(p showPick) bool { return limitWhy(vs[p.idx]) == "" })
+}
+
 // grabRoomTx refuses to choose a Release whose Source has no pick left, unless
 // the Release is counted already: chosen, or downloaded within the window.
 func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
@@ -167,10 +181,15 @@ func (s *Searcher) holdFull(ctx context.Context, err error, slotIDs []int64, rel
 		}
 		return err
 	}
+	newWait := false
 	reason, _ := json.Marshal(mediafiles.Reason{Step: "wait", Rule: limitRule, Effect: "hold", Detail: full.why})
 	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, `UPDATE releases SET verdict = json_insert(json_set(verdict, '$.reasons', coalesce(json_extract(verdict, '$.reasons'), json('[]'))), '$.reasons[#]', json(?))
+		res, err := tx.ExecContext(ctx, `UPDATE releases SET verdict = json_insert(json_set(verdict, '$.reasons', coalesce(json_extract(verdict, '$.reasons'), json('[]'))), '$.reasons[#]', json(?))
 			WHERE id = ? AND NOT EXISTS (SELECT 1 FROM json_each(verdict, '$.reasons') WHERE json_extract(value, '$.rule') = ?)`, string(reason), releaseID, limitRule)
+		if err == nil {
+			n, _ := res.RowsAffected()
+			newWait = n > 0
+		}
 		return err
 	}); err != nil {
 		return err
@@ -181,7 +200,8 @@ func (s *Searcher) holdFull(ctx context.Context, err error, slotIDs []int64, rel
 	for _, id := range slotIDs {
 		s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotHeld, "reason": full.why})
 	}
-	if len(slotIDs) > 0 {
+	// A Release that waits again, window after window, is said once.
+	if newWait && len(slotIDs) > 0 {
 		titleID, _ := mediafiles.SlotTitleID(ctx, s.Store.Read(), slotIDs[0])
 		for _, id := range slotIDs {
 			s.addEvent(ctx, by, nil, titleID, id, EventReleaseHeld, "Holding "+strings.TrimSpace(name), map[string]any{"release_id": releaseID, "reason": full.why})

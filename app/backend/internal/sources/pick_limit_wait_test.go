@@ -161,3 +161,75 @@ func TestPickLimit_ShowPicksWaitForRoom(t *testing.T) {
 		t.Fatalf("picks %+v, second %q until %v", picks, vs[1].Outcome, vs[1].HoldUntil)
 	}
 }
+
+// A send that failed gives its pick back; sending it again must find room.
+func TestPickLimit_ResendWaitsForRoom(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(br1080, time.Now().Add(-time.Hour), 10, "")))
+	f := seed(t, lf.url(t))
+	sent := 0
+	sr := &Searcher{Store: f.s}
+	runKind(t, f, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+	rel := relByName(t, f, br1080)
+	sr.OnChosen = func(context.Context, int64, int64) { sent++ }
+	exec(t, f, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL, last_reason = 'not sent: the Downloader did not answer'")
+	exec(t, f, "UPDATE releases SET state = 'passed_over' WHERE id = ?", rel.ID)
+	fullSource(t, f, time.Minute)
+	if err := sr.Resend(context.Background(), f.slotID, rel.ID, domain.System); err != nil || sent != 0 {
+		t.Fatalf("sent %d over the limit: %v", sent, err)
+	}
+	wantHeldForLimit(t, f, br1080, time.Minute)
+}
+
+// Another Slot taking a Release that is chosen already adds no pick, and never turns it into a held one.
+func TestPickLimit_ChosenReleaseStaysChosen(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(web1080, time.Now().Add(-time.Hour), 10, "")))
+	f := seed(t, lf.url(t))
+	exec(t, f, `UPDATE sources SET limits = '{"grabs_per_window":1,"window_seconds":3600}'`)
+	addRelease(t, f, web1080, "chosen")
+	runKind(t, f, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slotID}, nil)
+	if got := relByName(t, f, web1080); got.State != "chosen" || slotState(t, f).State != mediafiles.SlotChosen {
+		t.Fatalf("release %s, slot %s", got.State, slotState(t, f).State)
+	}
+}
+
+// A queued followed group Release is not sent once the group's auto download is off.
+func TestPickLimit_GroupQueueFollowsTheGroup(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	fullSource(t, f, time.Minute)
+	var id int64
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec("INSERT INTO followed_groups (id, name, auto_download, created_at) VALUES (1, 'QUILL', 1, ?)", database.FormatTime(time.Now())); err != nil {
+			return err
+		}
+		res, err := tx.Exec("INSERT INTO group_releases (group_id, source_id, name, link_ref, protocol, seen_at) VALUES (1, ?, 'x', 'magnet:?xt=urn:btih:a', 'torrent', ?)",
+			f.srcID, database.FormatTime(time.Now()))
+		if err == nil {
+			id, _ = res.LastInsertId()
+		}
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	sent := 0
+	sr := &Searcher{Store: f.s, SendOutside: func(context.Context, int64, string, string, string, string, domain.Source) (string, error) {
+		sent++
+		return "q", nil
+	}}
+	sr.sendGroupAuto(context.Background(), []int64{id})
+	if sent != 0 || len(sr.groups.waiting) != 1 {
+		t.Fatalf("sent %d, waiting %v", sent, sr.groups.waiting)
+	}
+	exec(t, f, "UPDATE followed_groups SET auto_download = 0")
+	exec(t, f, "UPDATE releases SET updated_at = ?", database.FormatTime(time.Now().Add(-2*time.Hour)))
+	sr.sendGroupAuto(context.Background(), nil)
+	if sent != 0 || len(sr.groups.waiting) != 0 {
+		t.Fatalf("after auto off: sent %d, waiting %v", sent, sr.groups.waiting)
+	}
+	exec(t, f, "UPDATE followed_groups SET auto_download = 1")
+	sr.sendGroupAuto(context.Background(), []int64{id})
+	if sent != 1 {
+		t.Fatalf("with room: sent %d", sent)
+	}
+}

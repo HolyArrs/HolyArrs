@@ -199,7 +199,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	if !show {
 		picks = s.pickShow(ctx, all, vs, now)
 	}
-	if !show && len(picks) == 0 {
+	if !show && onlyWaiting(picks, vs) {
 		aq.pass = askKept
 		more, f2, n2, s2, _, err := s.askAll(ctx, r, aq, hand, false, ti, ver.ID, set.pr.Body.Tags)
 		if err != nil {

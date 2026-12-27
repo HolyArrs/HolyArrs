@@ -246,9 +246,6 @@ func (s *Searcher) SendGroupRelease(ctx context.Context, id, downloaderID int64)
 	if err := database.Get(ctx, s.Store.Read(), "sources", sourceID, &src); err != nil {
 		return "", errors.New("the release's Source is gone")
 	}
-	if over, why := s.overGrabLimit(ctx, src, time.Now().UTC(), 0); over {
-		return "", &sourceFullError{why: why}
-	}
 	link, err := GrabLink(ctx, s.Store, s.Secrets, domain.Release{SourceID: sourceID, LinkRef: linkRef})
 	if err != nil {
 		return "", err

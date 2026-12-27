@@ -45,10 +45,15 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 		}
 		// Its Source gave its last pick to another search meanwhile: it waits.
 		if sourceFull(err) != nil {
+			err = s.holdFull(ctx, err, pk.slots, ids[pk.idx], name, by)
+			if err == nil && s.slotTaken(ctx, pk.slots) {
+				lost = true // another search took one first: pick again for the rest
+				continue
+			}
 			for _, id := range pk.slots {
 				closed[id], took[id] = true, true
 			}
-			if err = s.holdFull(ctx, err, pk.slots, ids[pk.idx], name, by); err == nil {
+			if err == nil {
 				held++
 			}
 			continue

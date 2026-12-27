@@ -39,6 +39,10 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		if err := passOverHeldTx(tx, slotID, rel.ID, by); err != nil {
 			return err
 		}
+		// The failed send no longer counts, so the Source may have filled up since.
+		if err := grabRoomTx(ctx, tx, rel.ID); err != nil {
+			return err
+		}
 		if err := markChosenTx(tx, rel.ID, slotID, by); err != nil {
 			return err
 		}
@@ -69,7 +73,7 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		return nil
 	})
 	if err != nil {
-		return err
+		return s.holdFull(ctx, err, []int64{slotID}, rel.ID, rel.Name, by)
 	}
 	for _, id := range append([]int64{slotID}, also...) {
 		s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "sent again: " + rel.Name})

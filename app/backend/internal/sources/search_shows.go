@@ -637,7 +637,7 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken {
+		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken && !s.chosenAlready(ctx, all[i].src, all[i].item.Title, now) {
 			full, room = append(full, i), append(room, f)
 			continue
 		}
