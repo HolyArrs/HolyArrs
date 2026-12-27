@@ -394,10 +394,10 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 		if err := database.Get(ctx, tx, "files", fileID, &f); err != nil {
 			return err
 		}
-		if _, has := f.MediaInfo["edition"]; has { // a tag in the new name is our own
+		if strings.Contains(f.RelativePath+toRel, "{edition-") { // a tag in the new name is our own
 			info := mediafiles.WithEdition(f.RelativePath, f.MediaInfo)
-			if _, err := tx.Exec("UPDATE files SET media_info = json_set(media_info, '$.edition', ?, '$.edition_source', ?) WHERE id = ?",
-				info["edition"], info["edition_source"], fileID); err != nil {
+			if _, err := tx.Exec(`UPDATE files SET media_info = json_set(CASE WHEN ?1 != '' THEN json_set(media_info, '$.edition', ?1) ELSE media_info END,
+				'$.edition_source', ?2) WHERE id = ?3`, info["edition"], info["edition_source"], fileID); err != nil {
 				return err
 			}
 		}

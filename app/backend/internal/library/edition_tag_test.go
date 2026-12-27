@@ -237,7 +237,7 @@ func TestEditionTagOfOurOwnPattern(t *testing.T) {
 // #3007: a movie added without an edition keeps none when a rename writes a
 // quality in the tag, and a cut beside a tag that names none survives one.
 func TestEditionTagAddedThenRenamed(t *testing.T) {
-	for name, want := range map[string]string{"Dune - Part Two (2024) 1080p": "", "Dune - Part Two (2024) Extended {edition-4K}": "Extended"} {
+	for name, want := range map[string]any{"Dune - Part Two (2024) 1080p": nil, "Dune - Part Two (2024) Extended {edition-4K}": "Extended"} {
 		s := open(t)
 		lf := addFolder(t, s)
 		svc := &Service{Store: s, Now: func() time.Time { return now }}
@@ -263,8 +263,49 @@ func TestEditionTagAddedThenRenamed(t *testing.T) {
 			t.Fatal(err)
 		}
 		f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID)
-		if cut := mediafiles.CopyCut(f.RelativePath, f.MediaInfo); f.MediaInfo["edition"] != want || cut != want {
+		if cut := mediafiles.CopyCut(f.RelativePath, f.MediaInfo); f.MediaInfo["edition"] != want || want != nil && cut != want {
 			t.Errorf("%s is now %s: edition %v, cut %q", name, f.RelativePath, f.MediaInfo["edition"], cut)
+		}
+	}
+}
+
+// A movie added from a name with two editions, or with none while its
+// release name has one, keeps them in a renamed file.
+func TestRenameKeepsReleaseEditions(t *testing.T) {
+	for name, release := range map[string]string{"Dune.Part.Two.2024.Extended.Remastered.1080p.BluRay.x264-GRP": "", "Dune - Part Two (2024) Bluray-1080p": "Dune.Part.Two.2024.Extended.Remastered.1080p.BluRay.x264-GRP"} {
+		s := open(t)
+		lf := addFolder(t, s)
+		svc := &Service{Store: s, Now: func() time.Time { return now }}
+		ctx := context.Background()
+		rel := "Dune - Part Two (2024)/" + name + ".mkv"
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "video")
+		id, err := AddMovie(ctx, s, dune, AddOptions{Adopt: &Adoption{FolderName: "Dune - Part Two (2024)", File: rel, Size: 5}}, nil, now, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if release != "" { // as a move from Radarr records it
+			if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec("UPDATE files SET release_name = ?", release); return err }); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := mediafiles.PutNamingSettings(ctx, s, mediafiles.NamingSettings{FilePattern: "{title} ({year}) {edition-{Edition Tags}}", FolderPattern: mediafiles.DefaultFolderPattern,
+			Colon: mediafiles.ColonSpaceDashSpace, Illegal: mediafiles.IllegalReplace, RenameOnImport: true}, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		for range 2 {
+			steps, err := PlanRename(ctx, s.Read(), []int64{id})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.ApplyRename(ctx, steps, 0, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.Rescan(ctx, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID); filepath.Base(f.RelativePath) != "Dune - Part Two (2024) {edition-Extended Remastered}.mkv" {
+				t.Errorf("%s became %s", name, f.RelativePath)
+			}
 		}
 	}
 }

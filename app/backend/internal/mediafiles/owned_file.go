@@ -44,8 +44,8 @@ func EditionOf(relative string, info map[string]any) string {
 	if info["edition_source"] == "confirmed" || info["edition_source"] == EditionRead || len(tags) > 1 || len(tags) == 0 && stored != "" {
 		return stored
 	}
-	p := releasename.Parse(name, releasename.Hints{})
-	if len(tags) == 1 && len(p.Edition) == 1 {
+	if len(tags) == 1 {
+		p := releasename.Parse(name, releasename.Hints{})
 		// A naming pattern may put the quality in the tag: a known edition stays.
 		if known := releasename.KnownEdition(stored); known != "" && releasename.Parse("M 2000 "+tags[0], releasename.Hints{}).Resolution.Value != 0 ||
 			releasename.NamesCut(known) && releasename.KnownEdition(p.Edition[0]) == "" {
@@ -57,6 +57,7 @@ func EditionOf(relative string, info map[string]any) string {
 	if _, tags = releasename.CutEditionTags(folder); len(tags) != 1 {
 		return ""
 	}
+	p := releasename.Parse(name, releasename.Hints{})
 	// Only a movie's file, which has the folder's year, takes its tag.
 	if p.Show != nil || len(p.Edition) > 0 || p.Year.Value == 0 || p.Year.Value != releasename.Parse(folder, releasename.Hints{}).Year.Value {
 		return ""
