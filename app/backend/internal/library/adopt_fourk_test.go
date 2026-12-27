@@ -26,7 +26,7 @@ func TestAdoptTakesThePlaceOfAnEmptyCopy(t *testing.T) {
 		t.Fatal(err)
 	}
 	writeFile(t, other.Path+"/Dune 2160p/Dune 2160p.mkv", "video")
-	c := AdoptCandidate{Folder: "Dune 2160p"}
+	c := AdoptCandidate{Folder: "Dune 2160p", Main: "Dune 2160p/Dune 2160p.mkv", Videos: listVideos(other.Path, "Dune 2160p")}
 	AnotherVersion(ctx, s.Read(), &c, other, id, "movie")
 	if c.Status != "version" || c.replaces == 0 {
 		t.Fatalf("status %q replaces %d", c.Status, c.replaces)
