@@ -344,9 +344,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		before = prior[0].Result
 	}
 	moveProof(plan, imp.Result, before)
-	if len(imp.Result) > 0 {
-		imp.Result[0].HeldAsideMore = recorded // this try can be cut short too
-	}
+	imp.Result = carryAllHeld(imp.Result, recorded) // this try can be cut short too
 	imp.State = "placing"
 	var moved []int64
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {

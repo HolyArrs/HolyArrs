@@ -70,6 +70,18 @@ func carryHeld(results []mediafiles.PlaceResult, recorded string) []mediafiles.P
 	return results
 }
 
+// carryAllHeld is carryHeld for the old copies of a show or album import.
+func carryAllHeld(results []mediafiles.PlaceResult, recorded []string) []mediafiles.PlaceResult {
+	if len(recorded) == 0 {
+		return results
+	}
+	if len(results) == 0 {
+		results = append(results, mediafiles.PlaceResult{Outcome: "pending", PlacedBy: "none"})
+	}
+	results[0].HeldAsideMore = recorded
+	return results
+}
+
 // setAsideBefore are the old copies the earlier try of a show or album import set
 // aside.
 func setAsideBefore(prior []mediafiles.Import) []string {
