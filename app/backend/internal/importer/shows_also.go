@@ -16,17 +16,17 @@ import (
 // more than the episodes it was picked from (a pack picked from one episode,
 // a torrent that grew), so the other wanted episodes its files name join the
 // download first and are imported with it.
-func (im *Importer) planShow(ctx context.Context, d *domain.Download, t *ShowTarget, cands []Candidate, items []mediafiles.Item,
-	slotOf map[int64]int64, slots map[int64]*showSlot, early, dryRun bool, by domain.Actor) ([]mediafiles.PlanStep, error) {
+func (im *Importer) planShow(ctx context.Context, d *domain.Download, t *ShowTarget, root string, cands []Candidate,
+	ver mediafiles.Version, ti mediafiles.Title, items []mediafiles.Item, slotOf map[int64]int64, slots map[int64]*showSlot, early, dryRun bool, by domain.Actor) ([]mediafiles.PlanStep, error) {
 	t.videosComing, t.seen = videosComing(*d, cands, early), seenCands(*d)
 	t.oneVideo = videoFiles(cands)+t.videosComing == 1
-	if !early && !dryRun && d.PackFiles == nil && d.ReleaseID != nil && t.ReleaseName != "" {
+	if !early && ti.KeepUpToDate && d.PackFiles == nil && d.ReleaseID != nil && t.ReleaseName != "" {
 		byHand, err := im.Store.HasEventFor(ctx, "release_chosen_by_hand", *d.ReleaseID)
 		if err != nil {
 			return nil, err
 		}
 		if byHand {
-			if err := im.alsoWanted(ctx, d, t, cands, items, slotOf, slots, by); err != nil {
+			if err := im.alsoWanted(ctx, d, t, root, cands, ver, items, slotOf, slots, dryRun, by); err != nil {
 				return nil, err
 			}
 		}
@@ -38,14 +38,14 @@ func (im *Importer) planShow(ctx context.Context, d *domain.Download, t *ShowTar
 // their episode, followed, and held by one of its files. A Slot with a file,
 // one busy with another download and one the release was turned down for stay
 // out, so nothing is ever replaced by this.
-func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowTarget, cands []Candidate, items []mediafiles.Item,
-	slotOf map[int64]int64, slots map[int64]*showSlot, by domain.Actor) error {
-	open, err := openSlots(ctx, im.Store.Read(), *d, items, slotOf)
+func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowTarget, root string, cands []Candidate, ver mediafiles.Version,
+	items []mediafiles.Item, slotOf map[int64]int64, slots map[int64]*showSlot, dryRun bool, by domain.Actor) error {
+	open, err := openSlots(ctx, im.Store.Read(), *d, ver, items, slotOf)
 	if err != nil || len(open) == 0 {
 		return err
 	}
 	probe := *t
-	probe.Episodes = showEpisodes(items, slotOf, slots, false)
+	probe.Episodes = showEpisodes(items, slotOf, slots, dryRun)
 	for i := range probe.Episodes {
 		if open[probe.Episodes[i].SlotID] {
 			probe.Episodes[i].Wanted = true
@@ -57,13 +57,15 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 	sure := false
 	var more []int64
 	for _, st := range PlanEpisodes(cands, probe) {
-		if st.Method != "hardlink" || slices.ContainsFunc(st.Why, func(w string) bool { return strings.Contains(w, "(grabbed as ") }) {
+		// A file not switched on in the Downloader, or still being copied, does
+		// not bring its episode along: it would hold it back from searching.
+		if st.Method != "hardlink" || sourceNotPresent(root, cands, st.SourceFile) || copyInProgress(cands, st.SourceFile) || slices.ContainsFunc(st.Why, func(w string) bool { return strings.Contains(w, "(grabbed as ") }) {
 			continue
 		}
 		for _, id := range st.TargetSlotIDs {
 			switch {
 			case slots[id] != nil:
-				sure = sure || slots[id].live
+				sure = sure || dryRun || slots[id].live
 			case open[id]:
 				more = append(more, id)
 			}
@@ -73,6 +75,16 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 		return nil
 	}
 	slices.Sort(more)
+	if dryRun {
+		// The plan a check plugin and Review see holds them too; nothing is written.
+		for i := range probe.Episodes {
+			if !slices.Contains(more, probe.Episodes[i].SlotID) && slots[probe.Episodes[i].SlotID] == nil {
+				probe.Episodes[i].Wanted = false
+			}
+		}
+		t.Episodes = probe.Episodes
+		return nil
+	}
 	var joined []int64
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {
 		joined = nil
@@ -127,4 +139,16 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 // and no download.
 func emptyWanted(sl mediafiles.Slot) bool {
 	return sl.State == mediafiles.SlotWanted && sl.FileID == nil && sl.ActiveDownloadID == nil
+}
+
+// allEmptyWanted says every one of these Slots is still looking for its
+// episode, with no download of its own.
+func (im *Importer) allEmptyWanted(ctx context.Context, ids []int64) bool {
+	for _, id := range ids {
+		var sl mediafiles.Slot
+		if database.Get(ctx, im.Store.Read(), "slots", id, &sl) != nil || !emptyWanted(sl) {
+			return false
+		}
+	}
+	return true
 }

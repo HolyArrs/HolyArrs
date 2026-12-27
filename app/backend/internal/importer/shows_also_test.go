@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"os"
 	"path/filepath"
 	"slices"
 	"testing"
@@ -111,6 +112,36 @@ func TestAlsoWantedLeavesABusySlot(t *testing.T) {
 	alsoExec(t, w, "UPDATE slots SET active_download_id = (SELECT max(id) FROM downloads) WHERE id = ?", w.slots[2])
 	if ids := alsoImport(t, w); len(ids) != 1 || w.slot(t, 2).FileID != nil {
 		t.Fatalf("slot_ids %v", ids)
+	}
+}
+
+// The plugin that checks a download's files sees the joining ones too.
+func TestAlsoWantedIsCheckedBeforeImport(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2), ep(3))
+	files, _ := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
+	if len(files) != 3 || w.slot(t, 2).State != mediafiles.SlotWanted {
+		t.Fatalf("files %v", files)
+	}
+}
+
+// A file that is not on disk (unticked in the Downloader) holds nothing back.
+func TestAlsoWantedSkipsAFileNotThere(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2), ep(3))
+	if err := os.Remove(filepath.Join(w.dl, packName, ep(2))); err != nil {
+		t.Fatal(err)
+	}
+	if ids := alsoImport(t, w); slices.Contains(ids, w.slots[2]) || !slices.Contains(ids, w.slots[3]) || w.slot(t, 2).State != mediafiles.SlotWanted {
+		t.Fatalf("slot_ids %v", ids)
+	}
+}
+
+func TestAlsoWantedNeedsAFollowedShowAndVersion(t *testing.T) {
+	for _, q := range []string{"UPDATE titles SET keep_up_to_date = 0", "UPDATE versions SET keep_up_to_date = 0"} {
+		w := pickedByHand(t, ep(1), ep(2))
+		alsoExec(t, w, q)
+		if ids := alsoImport(t, w); len(ids) != 1 {
+			t.Fatalf("%s: slot_ids %v", q, ids)
+		}
 	}
 }
 

@@ -12,7 +12,7 @@ import (
 
 // openSlots lists the Slots of the download's Version a release may still
 // fill besides its own: an episode wanted, followed and without a file.
-func openSlots(ctx context.Context, db *sql.DB, d domain.Download, items []mediafiles.Item, slotOf map[int64]int64) (map[int64]bool, error) {
+func openSlots(ctx context.Context, db *sql.DB, d domain.Download, ver mediafiles.Version, items []mediafiles.Item, slotOf map[int64]int64) (map[int64]bool, error) {
 	var rel domain.Release
 	if err := database.Get(ctx, db, "releases", *d.ReleaseID, &rel); err != nil {
 		return nil, err
@@ -48,11 +48,7 @@ func openSlots(ctx context.Context, db *sql.DB, d domain.Download, items []media
 	}
 	out := map[int64]bool{}
 	for _, sl := range rows {
-		keep := followed[sl.ID]
-		if sl.KeepUpToDate != nil {
-			keep = *sl.KeepUpToDate
-		}
-		if keep && emptyWanted(sl) {
+		if mediafiles.SlotKept(sl, followed[sl.ID], ver.KeepUpToDate) && emptyWanted(sl) {
 			out[sl.ID] = true
 		}
 	}

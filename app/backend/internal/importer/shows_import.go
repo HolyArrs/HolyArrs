@@ -157,7 +157,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		plan, err = im.planShow(ctx, &d, &t, cands, items, slotOf, slots, early, dryRun, by)
+		plan, err = im.planShow(ctx, &d, &t, root, cands, ver, ti, items, slotOf, slots, early, dryRun, by)
 		if err != nil {
 			return nil, err
 		}
