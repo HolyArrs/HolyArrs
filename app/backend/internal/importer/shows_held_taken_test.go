@@ -1,0 +1,245 @@
+package importer
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// oldAt puts an old copy of size bytes at target, on slot, and returns its id.
+func oldAt(t *testing.T, s *database.Store, lib, target string, verID, slot int64, size int) (int64, string) {
+	t.Helper()
+	rel, err := filepath.Rel(lib, target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rel = filepath.ToSlash(rel)
+	write(t, target, size)
+	name := strings.TrimSuffix(filepath.Base(target), filepath.Ext(target))
+	var id int64
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		f := &mediafiles.File{SlotIDs: []int64{slot}, VersionID: verID, RelativePath: rel, Size: int64(size), AddedAt: time.Now().Add(-time.Hour),
+			Languages: []string{}, MediaInfo: map[string]any{}, ReleaseName: &name, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}
+		var err error
+		if id, err = database.Insert(tx, "files", f, domain.System); err != nil {
+			return err
+		}
+		_, err = tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", id, slot)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	return id, rel
+}
+
+func targets(t *testing.T, s *database.Store, dlID int64) []mediafiles.PlanStep {
+	t.Helper()
+	dry, err := (&Importer{Store: s}).Import(context.Background(), dlID, true, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out []mediafiles.PlanStep
+	for _, st := range dry.Plan {
+		if st.Method == "hardlink" {
+			out = append(out, st)
+		}
+	}
+	return out
+}
+
+func cutImport(t *testing.T, s *database.Store, dlID int64, stage string) {
+	t.Helper()
+	crashAt = func(at string) error {
+		if at == stage {
+			return errors.New("killed")
+		}
+		return nil
+	}
+	_, err := (&Importer{Store: s}).Import(context.Background(), dlID, false, domain.System)
+	crashAt = nil
+	if err == nil {
+		t.Fatal("no crash")
+	}
+}
+
+// keptAside checks the old copy of a row waits in the holding folder, the row
+// says so, and the clean-up is told to keep it.
+func keptAside(t *testing.T, s *database.Store, lib string, id int64, size int64) {
+	t.Helper()
+	var f mediafiles.File
+	if err := database.Get(context.Background(), s.Read(), "files", id, &f); err != nil {
+		t.Fatal(err)
+	}
+	var unresolved bool
+	_ = s.Read().QueryRow("SELECT hold_unresolved FROM files WHERE id = ?", id).Scan(&unresolved)
+	fi, err := os.Stat(filepath.Join(lib, filepath.FromSlash(f.RelativePath)))
+	if err != nil || fi.Size() != size || f.State != "replaced" || !strings.HasPrefix(f.RelativePath, HoldingDir+"/") || !unresolved {
+		t.Fatalf("old copy not kept: %v %s %s unresolved=%v", err, f.State, f.RelativePath, unresolved)
+	}
+}
+
+func slotFile(t *testing.T, s *database.Store, id int64) (mediafiles.Slot, bool) {
+	t.Helper()
+	var sl mediafiles.Slot
+	if err := database.Get(context.Background(), s.Read(), "slots", id, &sl); err != nil {
+		t.Fatal(err)
+	}
+	return sl, sl.FileID != nil
+}
+
+func protect(t *testing.T, s *database.Store, id int64) {
+	t.Helper()
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET protected = 1 WHERE id = ?", id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func again(t *testing.T, s *database.Store, dlID int64) *mediafiles.Import {
+	t.Helper()
+	imp, err := (&Importer{Store: s}).Import(context.Background(), dlID, false, domain.System)
+	if err != nil {
+		t.Fatalf("the retry stopped: %v", err)
+	}
+	return imp
+}
+
+// The new episode is at the old copy's place when the retry refuses it: the
+// old copy is recorded where it waits, and nothing at its place changes.
+func TestShowRetryWithTheNewFileAtTheOldPlace(t *testing.T) {
+	for name, cuts := range map[string][]string{"one cut": {"placed"}, "two cuts": {"held", "placed"}} {
+		t.Run(name, func(t *testing.T) {
+			w := showSetup(t, []int{1}, ep(1))
+			target := targets(t, w.s, w.dlID)[0].TargetPath
+			id, rel := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 100)
+			for _, c := range cuts {
+				cutImport(t, w.s, w.dlID, c)
+			}
+			protect(t, w.s, id)
+			again(t, w.s, w.dlID)
+			if fi, err := os.Stat(filepath.Join(w.lib, filepath.FromSlash(rel))); err != nil || fi.Size() != 2048 {
+				t.Fatalf("the file at the old place changed: %v", err)
+			}
+			keptAside(t, w.s, w.lib, id, 100)
+			if sl, has := slotFile(t, w.s, w.slots[1]); has || sl.State == mediafiles.SlotInLibrary {
+				t.Fatalf("slot %+v", sl)
+			}
+		})
+	}
+}
+
+// Another file took the old copy's place: the retry goes through, records the
+// old copy as waiting, and leaves the other file alone.
+func TestShowRetryWithTheOldPlaceTaken(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	oldID, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+	cutImport(t, w.s, w.dlID, "held_late")
+	if err := os.Remove(filepath.Join(w.dl, packName, ep(2))); err != nil {
+		t.Fatal(err)
+	}
+	spot := filepath.Join(w.lib, filepath.FromSlash(rel))
+	if err := os.WriteFile(spot, []byte("someone else's file"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	again(t, w.s, w.dlID)
+	if b, _ := os.ReadFile(spot); string(b) != "someone else's file" {
+		t.Fatal("the other file changed")
+	}
+	keptAside(t, w.s, w.lib, oldID, 100)
+	if sl, has := slotFile(t, w.s, w.slots[2]); has || sl.State == mediafiles.SlotInLibrary {
+		t.Fatalf("episode 2: %+v", sl)
+	}
+}
+
+// The share is away at the next start, and the start after that is cut off too:
+// the old copy still comes back.
+func TestShowOldCopyComesBackAfterShareAwayAndSecondCut(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	target := targets(t, w.s, w.dlID)[0].TargetPath
+	id, rel := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 100)
+	cutImport(t, w.s, w.dlID, "held")
+	share := filepath.Join(t.TempDir(), "share")
+	if err := os.Rename(w.lib, share); err != nil {
+		t.Skip(err)
+	}
+	if err := os.Mkdir(w.lib, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); !errors.Is(err, ErrFolderNotThere) {
+		t.Fatalf("unmounted retry: %v", err)
+	}
+	if err := os.Remove(w.lib); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(share, w.lib); err != nil {
+		t.Fatal(err)
+	}
+	cutImport(t, w.s, w.dlID, "held")
+	protect(t, w.s, id)
+	again(t, w.s, w.dlID)
+	f := w.file(t, id)
+	if fi, err := os.Stat(filepath.Join(w.lib, filepath.FromSlash(rel))); err != nil || fi.Size() != 100 || f.State != "present" || f.RelativePath != rel {
+		t.Fatalf("old copy not back: %v %+v", err, f)
+	}
+}
+
+// Music: same as the show, a protected old track after a cut-off upgrade with
+// the new tracks already at their places.
+func TestAlbumRetryWithTheNewFileAtTheOldPlace(t *testing.T) {
+	for name, cuts := range map[string][]string{"one cut": {"placed"}, "two cuts": {"held", "placed"}} {
+		t.Run(name, func(t *testing.T) {
+			w := albumSetup(t, 1, "01 - Dawn.flac", "02 - Glass River.flac")
+			var vid int64
+			_ = w.s.Read().QueryRow("SELECT id FROM versions LIMIT 1").Scan(&vid)
+			plan := targets(t, w.s, w.dlID)
+			var ids []int64
+			for i, st := range plan {
+				id, _ := oldAt(t, w.s, w.lib, st.TargetPath, vid, w.slots[i], 100)
+				ids = append(ids, id)
+			}
+			for _, c := range cuts {
+				cutImport(t, w.s, w.dlID, c)
+			}
+			protect(t, w.s, ids[0])
+			again(t, w.s, w.dlID)
+			for i, st := range plan {
+				if fi, err := os.Stat(st.TargetPath); err != nil || fi.Size() != 2048 {
+					t.Fatalf("track %d: the file at the old place changed: %v", i+1, err)
+				}
+				keptAside(t, w.s, w.lib, ids[i], 100)
+				if sl, has := slotFile(t, w.s, w.slots[i]); has || sl.State == mediafiles.SlotInLibrary {
+					t.Fatalf("track %d: %+v", i+1, sl)
+				}
+			}
+		})
+	}
+}
+
+// A file of the old copy's size at its place may be the old copy itself: the
+// two stay as they are, as for movies.
+func TestShowRetryLeavesACopyOfTheSameSizeAlone(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	oldID, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+	cutImport(t, w.s, w.dlID, "held_late")
+	if err := os.Remove(filepath.Join(w.dl, packName, ep(2))); err != nil {
+		t.Fatal(err)
+	}
+	spot := filepath.Join(w.lib, filepath.FromSlash(rel))
+	write(t, spot, 100)
+	again(t, w.s, w.dlID)
+	held, _ := filepath.Glob(filepath.Join(w.lib, HoldingDir, "*", filepath.FromSlash(rel)))
+	if f := w.file(t, oldID); f.State != "present" || f.RelativePath != rel || len(held) != 1 {
+		t.Fatalf("%+v held %v", f, held)
+	}
+}
