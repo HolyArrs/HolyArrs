@@ -245,7 +245,7 @@ func limitViews(ctx context.Context, db *sql.DB, vs []ReleaseView, now time.Time
 
 // limitHoldsWithRoom lists the Slots waiting only for a Source's limit that has
 // room before the time worked out for it: the limit was raised or taken off, or
-// a pick never left. Longest waiting first.
+// a pick never left.
 func (s *Searcher) limitHoldsWithRoom(ctx context.Context, now time.Time) ([]mediafiles.Slot, error) {
 	db := s.Store.Read()
 	slots, err := mediafiles.HeldSlotsWaiting(ctx, db, now)
@@ -271,8 +271,28 @@ func (s *Searcher) limitHoldsWithRoom(ctx context.Context, now time.Time) ([]med
 			out = append(out, sl)
 		}
 	}
-	slices.SortStableFunc(out, func(a, b mediafiles.Slot) int { return a.NextTryAt.Compare(*b.NextTryAt) })
 	return out, nil
+}
+
+// endLimitWaits makes the Slots of limitHoldsWithRoom due now, so grabHeld takes
+// them with all its checks.
+func (s *Searcher) endLimitWaits(ctx context.Context, now time.Time) error {
+	slots, err := s.limitHoldsWithRoom(ctx, now)
+	if err != nil || len(slots) == 0 {
+		return err
+	}
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		for _, sl := range slots {
+			if held, err := mediafiles.HeldReleaseOf(ctx, tx, sl.ID); err != nil {
+				return err
+			} else if held.Valid && held.Int64 == *sl.HeldReleaseID {
+				if err := mediafiles.SetSlotHeldTx(tx, sl.ID, held.Int64, now); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	})
 }
 
 // lookPastLimit puts Slots waiting only for a Source's limit back to looking, for

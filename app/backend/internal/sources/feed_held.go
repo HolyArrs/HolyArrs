@@ -49,15 +49,13 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 	if err := s.freeStallHeld(ctx, by, now); err != nil {
 		return 0, err
 	}
+	if err := s.endLimitWaits(ctx, now); err != nil {
+		return 0, err
+	}
 	slots, err := mediafiles.HeldSlotsDue(ctx, s.Store.Read(), now)
 	if err != nil {
 		return 0, err
 	}
-	room, err := s.limitHoldsWithRoom(ctx, now)
-	if err != nil {
-		return 0, err
-	}
-	slots = append(slots, room...)
 	// While automatic downloads are off a wait that is over sends nothing: the
 	// Slot goes back to looking and says why, and a person can still choose.
 	if s.autoOff(ctx) {
