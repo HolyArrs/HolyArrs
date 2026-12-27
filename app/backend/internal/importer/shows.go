@@ -386,7 +386,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				break
 			}
 			if len(want) == 0 {
-				s.Method, s.Why = "skip", []string{labels(eps) + " is not filled by this download; left alone"}
+				s.Method, s.Why = "skip", []string{labels(eps) + notFilledWhy}
 				break
 			}
 			if c := t.orderClash(eps); c != "" {

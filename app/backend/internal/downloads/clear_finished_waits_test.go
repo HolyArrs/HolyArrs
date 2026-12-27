@@ -232,7 +232,6 @@ func TestAPluginsPackKeepsTheJobOfAnExtraVideo(t *testing.T) {
 	if rs, err := im.ImportByHand(ctx, []importer.ByHandItem{{Path: extra, SlotID: ids[1], Replace: true}}, luis); err != nil || rs[0].Outcome != "placed" {
 		t.Fatalf("by hand %+v %v", rs, err)
 	}
-	m.ClearFinished(ctx, id)
 	if len(spy.removed) != 1 {
 		t.Fatalf("everything is placed and the job stayed: removed %v", spy.removed)
 	}
