@@ -224,6 +224,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		sl, ver = s2, v2 // with the item: Keep up to date may be off by now
 	}
+	if !dryRun && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
+		return nil, ErrProgramsOnly
+	}
 	cands = append(cands, unpacked...)
 	relName := ""
 	if d.ReleaseID != nil {
@@ -236,10 +239,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			return nil, err
 		}
 	}
-	plan := append(Plan(cands, t), bad...)
-	if unpackWhy != "" {
-		plan = append(plan, unpackStep(root, unpackWhy))
-	}
+	plan := append(append(Plan(cands, t), bad...), unpackSteps(root, unpackWhy)...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
 	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)

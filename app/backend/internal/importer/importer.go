@@ -612,6 +612,11 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// OnUnpacked is shown what the archives of a download held when neither
+	// they nor the download hold a video or music. It answers true when it
+	// ended the download, for programs; it calls drop before it removes the
+	// files, so the unpacked ones do not keep their folder in place.
+	OnUnpacked func(ctx context.Context, downloadID int64, held []domain.SeenFile, drop func()) bool
 	// Check asks the plugins that check finished downloads before an
 	// import places anything; nil asks none.
 	Check func(ctx context.Context, ask CheckAsk) CheckAnswer

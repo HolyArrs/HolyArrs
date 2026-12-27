@@ -516,7 +516,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", old.ID).Scan(&cur); err != nil {
 			return err
 		}
-		if !isActive(cur) {
+		if !isActive(cur) && !(st.unpacked && finishedState(cur)) {
 			return ErrNotActive
 		}
 		if err := database.Update(tx, "downloads", &next, by); err != nil {
@@ -547,7 +547,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			if err := tx.QueryRow("SELECT state, active_download_id FROM slots WHERE id = ?", sid).Scan(&state, &active); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) &&
+				!(st.unpacked && state == string(mediafiles.SlotImporting))) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {

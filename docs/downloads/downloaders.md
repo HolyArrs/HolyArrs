@@ -279,7 +279,7 @@ On **Settings > Download Handling**, turn off **Download on its own** and press 
 HolyArrs treats these like **Mark failed**:
 
 - The Downloader gives up (missing parts, failed repair). Its reason is shown.
-- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`.
+- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`. Programs in an archive with no video or music count too. HolyArrs sees those once the download is finished and unpacked, and then removes it at once, also while it seeds.
 - The download looks fake: a password note, only archives with no video or audio, or a web shortcut with no media beside it. Torrent file lists are read as soon as they arrive, so a fake fails before it downloads.
 - The files do not match the Release name. The import is refused and the download removed: a Usenet job at once, a torrent under **Remove after seeding** once seeding is over. A download that already placed files in your Library stays.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
