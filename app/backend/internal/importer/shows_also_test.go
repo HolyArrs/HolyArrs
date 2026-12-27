@@ -3,9 +3,11 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -19,13 +21,18 @@ import (
 func pickedByHand(t *testing.T, files ...string) showWorld {
 	t.Helper()
 	w := showSetup(t, []int{1}, files...)
-	// What the app records when a person picks a release; the send itself is a
-	// system job.
+	chosenByHand(t, w)
+	return w
+}
+
+// chosenByHand is what the app records when a person picks a release; the
+// send itself is a system job.
+func chosenByHand(t *testing.T, w showWorld) {
+	t.Helper()
 	if err := w.s.AddEvent(context.Background(), &domain.Event{Actor: domain.System, Kind: "release_chosen_by_hand",
 		Summary: "Chosen by hand", Data: map[string]any{"release_id": w.relID}}); err != nil {
 		t.Fatal(err)
 	}
-	return w
 }
 
 func alsoExec(t *testing.T, w showWorld, q string, args ...any) {
@@ -171,5 +178,68 @@ func TestAlsoWantedStaysInItsVersion(t *testing.T) {
 	ids := alsoImport(t, w)
 	if len(ids) != 2 || !slices.Contains(ids, w.slots[2]) {
 		t.Fatalf("slot_ids %v", ids)
+	}
+}
+
+// An episode a search is looking for right now joins too: the search finds its
+// Slot busy and picks nothing for it.
+func TestAlsoWantedJoinsWhileSearching(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2))
+	alsoExec(t, w, "UPDATE slots SET state = 'searching' WHERE id = ?", w.slots[2])
+	if ids := alsoImport(t, w); len(ids) != 2 || !isPlaced(w.slot(t, 2)) {
+		t.Fatalf("slot_ids %v, E02 %+v", ids, w.slot(t, 2))
+	}
+}
+
+// One waiting for a release on purpose is left to it.
+func TestAlsoWantedLeavesAHeldSlot(t *testing.T) {
+	w := pickedByHand(t, ep(1), ep(2))
+	alsoExec(t, w, "UPDATE slots SET state = 'held' WHERE id = ?", w.slots[2])
+	if ids := alsoImport(t, w); len(ids) != 1 {
+		t.Fatalf("slot_ids %v", ids)
+	}
+}
+
+// The picked episodes came in while the torrent was still downloading: the
+// others join once it is finished.
+func TestAlsoWantedAfterAnEarlyImport(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2), ep(3))
+	chosenByHand(t, w)
+	earlyDownload(t, w, "downloading", map[int]float64{1: 1, 2: 1, 3: 0.5})
+	im := &Importer{Store: w.s}
+	ctx := context.Background()
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if !isPlaced(w.slot(t, 1)) || !isPlaced(w.slot(t, 2)) || w.slot(t, 3).State != mediafiles.SlotWanted {
+		t.Fatalf("early: %+v", w.slot(t, 3))
+	}
+	earlyDownload(t, w, "finished", map[int]float64{1: 1, 2: 1, 3: 1})
+	alsoExec(t, w, "UPDATE downloads SET finished_at = updated_at")
+	told := 0
+	im.OnImported = func(context.Context, int64) { told++ }
+	first := *w.slot(t, 1).FileID
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if !isPlaced(w.slot(t, 3)) || *w.slot(t, 1).FileID != first || told != 1 {
+		t.Fatalf("E03 %+v, told %d", w.slot(t, 3), told)
+	}
+	// Nothing is left to join: it ends as such a download always did.
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); !errors.Is(err, ErrAllImported) {
+		t.Fatalf("again: %v", err)
+	}
+}
+
+// A quality below what the Version asks for is imported and a better copy is
+// still looked for, as for the picked episode.
+func TestAlsoWantedKeepsLookingForBetter(t *testing.T) {
+	low := func(n int) string { return strings.Replace(ep(n), "1080p", "480p", 1) }
+	w := pickedByHand(t, low(1), low(2))
+	alsoExec(t, w, "UPDATE releases SET name = 'Copper.Valley.S01.480p.WEB.H264-HOLYARRS'")
+	alsoImport(t, w)
+	a, b := w.slot(t, 1), w.slot(t, 2)
+	if b.FileID == nil || a.State != b.State || a.GoodEnough != b.GoodEnough {
+		t.Fatalf("E01 %s %v, E02 %s %v", a.State, a.GoodEnough, b.State, b.GoodEnough)
 	}
 }

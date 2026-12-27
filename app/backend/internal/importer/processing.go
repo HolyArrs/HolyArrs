@@ -142,7 +142,7 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 		}
 		// A dry run also plans Slots another download fills by now; one still
 		// looking for its episode joins this download and is checked with it.
-		if !wanted && len(st.TargetSlotIDs) > 0 && !im.allEmptyWanted(ctx, st.TargetSlotIDs) {
+		if !wanted && len(st.TargetSlotIDs) > 0 && !im.allOpen(ctx, st.TargetSlotIDs) {
 			continue
 		}
 		files = append(files, st.SourceFile)
