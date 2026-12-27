@@ -31,8 +31,8 @@ func TestLastTry(t *testing.T) {
 	}{
 		{"filed under another number", "aired", false, false, byWords("Copper Valley S01E02", "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"), 3,
 			"Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL"},
-		{"running number in aired order", "aired", false, false, byWords("Copper Valley 02", "[Dodgy] Copper Valley - 02 [36466344]"), 4,
-			"[Dodgy] Copper Valley - 02 [36466344]"},
+		{"running number in aired order", "aired", false, false, byWords("Copper Valley 02", "[Dodgy] Copper Valley - 02 (1080p)"), 4,
+			"[Dodgy] Copper Valley - 02 (1080p)"},
 		{"another show and episode are refused", "aired", false, false,
 			byWords("Copper Valley S01E02", "Copper.Valley.Rising.S01E02.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01E03.1080p.WEB-DL.H.264-QUILL"), 4, ""},
 		{"nothing anywhere", "aired", false, false, byWords("x"), 4, ""},
