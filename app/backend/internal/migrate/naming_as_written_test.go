@@ -249,7 +249,7 @@ func guidePatterns(t *testing.T) map[string]map[string]string {
 }
 
 // Every naming guide pattern for Radarr and Sonarr comes over, and one with
-// Custom Formats in a file name still names files as it did there.
+// Custom Formats in a file name still names files as Settings would with the same text.
 func TestNamingGuidePatternsAllCome(t *testing.T) {
 	guide := guidePatterns(t)
 	facts := mediafiles.NameFacts{Title: "Copper Valley: Ashes", Year: 2025, TMDB: "604", TVDB: "81189", IMDB: "tt0234215", Step: "2160p_bluray", Edition: "Directors Cut",

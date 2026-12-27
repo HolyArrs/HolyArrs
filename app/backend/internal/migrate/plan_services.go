@@ -617,7 +617,7 @@ func (b *builder) naming(s *Snapshot) {
 var keptWord = regexp.MustCompile(`(?i)\{[\[(\-._ ]*(Custom Formats|MediaInfo 3D|MediaInfo VideoDynamicRange|MediaInfo AudioLanguagesAll)(?::\d+)?[\]) \-._]*\}`)
 
 // alsoWritten are their words with no translation that Settings > Naming
-// writes as the old apps do: the show name with or without its year, and an
+// writes as the old apps do, without their "...": the show name with or without its year, and an
 // episode name cut to a length.
 var alsoWritten = regexp.MustCompile(`\{[\[(\-._ ]*(Series (Clean)?TitleWithoutYear|Series CleanTitleYear|Episode (Clean)?Title:\d+)[\]) \-._]*\}`)
 
