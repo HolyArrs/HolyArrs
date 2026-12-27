@@ -52,7 +52,7 @@ func cardText(card *cards.Card, q Query) string {
 	}
 	switch card.SearchText {
 	case "title":
-		return textQuery(Query{Title: q.Title})
+		return titleText(q)
 	case "episode_number":
 		return nyaaText(q)
 	case "imdb":
@@ -60,6 +60,15 @@ func cardText(card *cards.Card, q Query) string {
 			return id
 		}
 		return textQuery(Query{Title: q.Title})
+	}
+	return siteText(q)
+}
+
+// titleText is what a site searched by title is asked for. An album with no
+// title words (a name of marks alone) goes as other sites get it.
+func titleText(q Query) string {
+	if t := textQuery(Query{Title: q.Title}); t != "" || !q.Music {
+		return t
 	}
 	return siteText(q)
 }
