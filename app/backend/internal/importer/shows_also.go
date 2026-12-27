@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -38,7 +40,7 @@ func (im *Importer) planShow(ctx context.Context, d *domain.Download, t *ShowTar
 // out, so nothing is ever replaced by this.
 func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowTarget, cands []Candidate, items []mediafiles.Item,
 	slotOf map[int64]int64, slots map[int64]*showSlot, by domain.Actor) error {
-	open, err := openSlots(ctx, im.Store.Read(), *d)
+	open, err := openSlots(ctx, im.Store.Read(), *d, items, slotOf)
 	if err != nil || len(open) == 0 {
 		return err
 	}
@@ -72,14 +74,14 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 	}
 	slices.Sort(more)
 	var joined []int64
-	all := slices.Clone(d.SlotIDs)
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {
+		joined = nil
 		for _, id := range more {
-			var free bool
-			if err := tx.QueryRowContext(ctx, "SELECT state = 'wanted' AND file_id IS NULL AND active_download_id IS NULL FROM slots WHERE id = ?", id).Scan(&free); err != nil {
+			var sl mediafiles.Slot
+			if err := database.Get(ctx, tx, "slots", id, &sl); err != nil {
 				return err
 			}
-			if !free {
+			if !emptyWanted(sl) {
 				continue
 			}
 			for _, to := range []mediafiles.SlotState{mediafiles.SlotSearching, mediafiles.SlotChosen, mediafiles.SlotDownloading} {
@@ -87,20 +89,28 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 					return err
 				}
 			}
-			if _, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = ?, active_download_id = ? WHERE id = ?", *d.ReleaseID, d.ID, id); err != nil {
+			if err := database.Get(ctx, tx, "slots", id, &sl); err != nil {
 				return err
 			}
-			joined, all = append(joined, id), append(all, id)
+			sl.ChosenReleaseID, sl.ActiveDownloadID = d.ReleaseID, &d.ID
+			if err := database.Update(tx, "slots", &sl, by); err != nil {
+				return err
+			}
+			joined = append(joined, id)
 		}
 		if len(joined) == 0 {
 			return nil
 		}
-		_, err := tx.ExecContext(ctx, "UPDATE downloads SET slot_ids = ? WHERE id = ?", jsonIDs(all), d.ID)
-		return err
+		var cur domain.Download
+		if err := database.Get(ctx, tx, "downloads", d.ID, &cur); err != nil {
+			return err
+		}
+		cur.SlotIDs = append(cur.SlotIDs, joined...)
+		return database.Update(tx, "downloads", &cur, by)
 	}); err != nil || len(joined) == 0 {
 		return err
 	}
-	d.SlotIDs = all
+	d.SlotIDs = append(slices.Clone(d.SlotIDs), joined...)
 	now, _, _, err := readShowSlots(ctx, im.Store.Read(), *d)
 	if err != nil {
 		return err
@@ -113,32 +123,67 @@ func (im *Importer) alsoWanted(ctx context.Context, d *domain.Download, t *ShowT
 	return nil
 }
 
+// emptyWanted says a Slot is looking for its episode: wanted, with no file
+// and no download.
+func emptyWanted(sl mediafiles.Slot) bool {
+	return sl.State == mediafiles.SlotWanted && sl.FileID == nil && sl.ActiveDownloadID == nil
+}
+
 // openSlots lists the Slots of the download's Version a release may still
 // fill besides its own: an episode wanted, followed and without a file.
-func openSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int64]bool, error) {
-	if len(d.SlotIDs) == 0 {
+func openSlots(ctx context.Context, db *sql.DB, d domain.Download, items []mediafiles.Item, slotOf map[int64]int64) (map[int64]bool, error) {
+	var rel domain.Release
+	if err := database.Get(ctx, db, "releases", *d.ReleaseID, &rel); err != nil {
+		return nil, err
+	}
+	turned, _ := rel.Verdict["turned_down_slot_ids"].([]any)
+	if len(turned) == 0 && rel.State == "turned_down" {
 		return nil, nil
 	}
-	rows, err := db.QueryContext(ctx, `SELECT s.id FROM slots first JOIN items fi ON fi.id = first.item_id
-		JOIN slots s ON s.version_id = first.version_id JOIN items i ON i.id = s.item_id AND i.title_id = fi.title_id
-		LEFT JOIN parts p ON p.id = i.part_id JOIN releases r ON r.id = ?
-		WHERE first.id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL
-		AND s.state = 'wanted' AND s.file_id IS NULL AND s.active_download_id IS NULL
-		AND COALESCE(s.keep_up_to_date, i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)) = 1
-		AND CASE WHEN json_array_length(r.verdict, '$.turned_down_slot_ids') > 0
-			THEN NOT EXISTS (SELECT 1 FROM json_each(r.verdict, '$.turned_down_slot_ids') x WHERE x.value = s.id)
-			ELSE r.state != 'turned_down' END`, *d.ReleaseID, d.SlotIDs[0])
+	var ids []int64
+	for _, it := range items {
+		if id := slotOf[it.ID]; id != 0 && !slices.Contains(d.SlotIDs, id) && !slices.ContainsFunc(turned, func(x any) bool { n, _ := x.(float64); return int64(n) == id }) {
+			ids = append(ids, id)
+		}
+	}
+	if len(ids) == 0 {
+		return nil, nil
+	}
+	rows, err := database.Select[mediafiles.Slot](ctx, db, "slots", "id IN (SELECT value FROM json_each(?))", jsonIDs(ids))
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
-	out := map[int64]bool{}
-	for rows.Next() {
-		var id int64
-		if err := rows.Scan(&id); err != nil {
-			return nil, err
-		}
-		out[id] = true
+	parts, err := database.Select[mediafiles.Part](ctx, db, "parts", "id IN (SELECT value FROM json_each(?))", jsonIDs(partIDs(items)))
+	if err != nil {
+		return nil, err
 	}
-	return out, rows.Err()
+	seasonOff := map[int64]bool{}
+	for _, p := range parts {
+		seasonOff[p.ID] = !p.KeepUpToDate
+	}
+	followed := map[int64]bool{}
+	for _, it := range items {
+		followed[slotOf[it.ID]] = it.Kind == "episode" && it.KeepUpToDate && (it.PartID == nil || !seasonOff[*it.PartID])
+	}
+	out := map[int64]bool{}
+	for _, sl := range rows {
+		keep := followed[sl.ID]
+		if sl.KeepUpToDate != nil {
+			keep = *sl.KeepUpToDate
+		}
+		if keep && emptyWanted(sl) {
+			out[sl.ID] = true
+		}
+	}
+	return out, nil
+}
+
+func partIDs(items []mediafiles.Item) []int64 {
+	var out []int64
+	for _, it := range items {
+		if it.PartID != nil && !slices.Contains(out, *it.PartID) {
+			out = append(out, *it.PartID)
+		}
+	}
+	return out
 }
