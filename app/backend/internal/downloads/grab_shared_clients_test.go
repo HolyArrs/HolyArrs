@@ -213,6 +213,133 @@ func TestSharedTorrentSilentDownloaderHoldsNoOtherEpisode(t *testing.T) {
 	}
 }
 
+// A listing that is a magnet and names no info hash is known by the magnet's own,
+// whichever Downloader is asked.
+func TestSharedTorrentMagnetWithoutAStoredHash(t *testing.T) {
+	for _, adapter := range []string{"qbittorrent", "transmission", "deluge", "rtorrent", "aria2"} {
+		t.Run(adapter, func(t *testing.T) {
+			w, m, second, secondRel := sharedPack(t)
+			_, otherID := secondClient(t, w, 0)
+			w.exec(t, "UPDATE downloaders SET adapter = ? WHERE id = ?", adapter, otherID)
+			w.exec(t, "UPDATE releases SET info_hash = NULL, link_ref = ? WHERE id = ?", "magnet:?xt=urn:btih:"+hash, secondRel)
+			w.exec(t, "UPDATE slots SET state = 'downloading' WHERE id = ?", w.slotID)
+			w.exec(t, "UPDATE downloads SET slot_ids = ? WHERE id = ?", jsonIDs([]int64{w.slotID}), w.oldRow(t, 1, hash, "downloading"))
+			e := &attemptEngine{add: func(r AddRequest) (string, error) {
+				if r.Skip[hash] {
+					return "", torrentTaken{hash}
+				}
+				return hash, nil
+			}}
+			m.Engine = func(domain.Downloader) (Engine, error) { return e, nil }
+			if err := m.HandleGrab(context.Background(), grabOf(second, secondRel, 1)); err != nil {
+				t.Fatalf("the Job should end, not retry: %v", err)
+			}
+			wantFellBack(t, w, second, secondRel)
+		})
+	}
+}
+
+// A send that panics holds the torrent for no one.
+func TestSharedTorrentPanicEndsTheSend(t *testing.T) {
+	w, m, second, secondRel := sharedPack(t)
+	_, otherID := secondClient(t, w, 1)
+	w.exec(t, "UPDATE downloaders SET url = 'http://second-lab' WHERE id = ?", otherID)
+	healthy := &attemptEngine{add: func(AddRequest) (string, error) { return hash, nil }}
+	m.Engine = func(d domain.Downloader) (Engine, error) {
+		if d.ID == otherID {
+			return healthy, nil
+		}
+		return &attemptEngine{add: func(AddRequest) (string, error) { panic("broken adapter") }}, nil
+	}
+	ctx := context.Background()
+	func() {
+		defer func() {
+			if recover() == nil {
+				t.Fatal("the send did not panic")
+			}
+		}()
+		_ = m.HandleGrab(ctx, grabOf(w.slotID, w.relID, 1))
+	}()
+	if err := m.HandleGrab(ctx, grabOf(second, secondRel, 1)); err != nil {
+		t.Fatal(err)
+	}
+	if st := slotByID(t, w, second).State; st != mediafiles.SlotDownloading {
+		t.Fatalf("the second episode is %s", st)
+	}
+}
+
+// markLive notes whether the send still held its torrent when the Slot's new
+// state, written with the Download, is told.
+type markLive struct {
+	*world
+	m    *Manager
+	held []bool
+}
+
+func (l *markLive) Publish(topic string, data any) uint64 {
+	if topic == "slot" {
+		l.m.mu.Lock()
+		l.held = append(l.held, len(l.m.sending) == 1)
+		l.m.mu.Unlock()
+	}
+	return l.world.Publish(topic, data)
+}
+
+// The torrent is held until the Download is written, and not after the send.
+func TestSharedTorrentHeldUntilTheDownloadIsWritten(t *testing.T) {
+	w, m, _, _ := sharedPack(t)
+	live := &markLive{world: w, m: m}
+	m.Live = live
+	if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if len(live.held) != 1 || !live.held[0] || len(m.sending) != 0 {
+		t.Fatalf("held %v when the Download was written, %d left after", live.held, len(m.sending))
+	}
+}
+
+// Waiting for another episode's send is no failed try, but not for ever: a Job
+// that is old by then tries and ends as usual.
+func TestSharedTorrentWaitHasALimit(t *testing.T) {
+	w, m, second, secondRel := sharedPack(t)
+	ctx := context.Background()
+	if !m.beginSending(999, w.slotID, nil, hash) {
+		t.Fatal("could not hold the torrent")
+	}
+	if err := m.HandleGrab(ctx, grabOf(second, secondRel, 1)); err != nil {
+		t.Fatalf("a new Job should wait: %v", err)
+	}
+	old := grabOf(second, secondRel, 5)
+	old.Job.CreatedAt = time.Now().Add(-notArrivedGrace - time.Minute)
+	if err := m.HandleGrab(ctx, old); !errors.Is(err, errSending) {
+		t.Fatalf("got %v, want the wait to count as a try", err)
+	}
+	if st := slotByID(t, w, second).State; st != mediafiles.SlotWanted {
+		t.Fatalf("after the last try the episode is %s", st)
+	}
+}
+
+// The check of old sends leaves an episode alone whose torrent is being sent for
+// another one.
+func TestSharedTorrentSettleLeavesAWaitingEpisode(t *testing.T) {
+	w, m, second, secondRel := sharedPack(t)
+	ctx := context.Background()
+	_, otherID := secondClient(t, w, 2)
+	if _, err := m.claimAttempt(ctx, w.downloader(t, otherID), secondRel, second); err != nil {
+		t.Fatal(err)
+	}
+	// Its Downloader was removed, so the send starts afresh with the other one.
+	w.exec(t, "UPDATE downloaders SET removed = 1 WHERE id = ?", otherID)
+	w.advance(notArrivedGrace + time.Minute)
+	if !m.beginSending(999, w.slotID, nil, hash) {
+		t.Fatal("could not hold the torrent")
+	}
+	m.settleAttempts(ctx)
+	if sl := slotByID(t, w, second); sl.State != mediafiles.SlotChosen {
+		t.Fatalf("the episode is %s with the reason %v", sl.State, sl.LastReason)
+	}
+}
+
 // The next Downloader is still asked when the torrent is not another episode's:
 // it is another app's, or the copy of another Version. Movies are as before.
 func TestSharedTorrentStillTriesTheNextDownloader(t *testing.T) {

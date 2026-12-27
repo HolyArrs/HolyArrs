@@ -51,7 +51,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 			id, err = m.Grab(ctx, rest[0], int64(relID), by)
 		}
 	}
-	if errors.Is(err, errSending) {
+	if errors.Is(err, errSending) && time.Since(r.Job.CreatedAt) < notArrivedGrace { // later it counts as a failed try
 		r.RunAgain(15 * time.Second)
 		return nil
 	}
@@ -314,7 +314,8 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			tryNext = false
 		}
 		var fails []error
-		var failed []int64 // the Downloaders that did not answer
+		var failed []int64         // the Downloaders that did not answer
+		defer m.endSending(slotID) // once the Download is written, or the send failed or panicked
 		for i := 0; dl == nil && i < len(dls); i++ {
 			if i > 0 && !tryNext {
 				break
@@ -351,7 +352,6 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if release != nil {
 				defer release()
 			}
-			defer m.endSending(slotID)
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
 			if window > 0 && own {

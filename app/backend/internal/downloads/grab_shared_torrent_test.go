@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -30,7 +31,7 @@ func sharedPack(t *testing.T) (w *world, m *Manager, second, secondRel int64) {
 
 // grabOf is the grab Job of one Slot on its nth try.
 func grabOf(slotID, relID int64, attempt int) *jobs.Run {
-	return &jobs.Run{Job: domain.Job{Subject: &domain.Subject{Type: "slot", ID: slotID}, Params: map[string]any{"release_id": float64(relID)}, Attempt: attempt, MaxAttempts: 5}}
+	return &jobs.Run{Job: domain.Job{Meta: database.Meta{CreatedAt: time.Now()}, Subject: &domain.Subject{Type: "slot", ID: slotID}, Params: map[string]any{"release_id": float64(relID)}, Attempt: attempt, MaxAttempts: 5}}
 }
 
 func (w *world) searched() []int64 {

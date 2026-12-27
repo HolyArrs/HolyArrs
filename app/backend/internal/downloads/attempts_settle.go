@@ -32,7 +32,7 @@ func (m *Manager) settleAttempts(ctx context.Context) {
 			continue // a pack send is settled through the Slot still chosen for it
 		}
 		_, err := m.Grab(ctx, p[0], p[1], domain.System)
-		if err == nil || errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) {
+		if err == nil || errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, errSending) {
 			continue
 		}
 		if errors.Is(err, errPausedRetry) {

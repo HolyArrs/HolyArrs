@@ -105,11 +105,6 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		m.downloaderOK(ctx, d)
 		return ext, true, nil
 	}
-	defer func() {
-		if err != nil {
-			m.endSending(slotID) // after a success, Grab ends it once the Download is written
-		}
-	}()
 	if hash != "" {
 		if skip[hash] {
 			return "", false, torrentTaken{hash}
@@ -279,6 +274,9 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		h := hash
 		if h == "" && file != nil {
 			h, _ = torrentFileHash(bytes.TrimRight(file, " \t\r\n"))
+		}
+		if h == "" {
+			h = linkHash(link)
 		}
 		if h = strings.ToLower(h); h != "" {
 			if skip[h] {
