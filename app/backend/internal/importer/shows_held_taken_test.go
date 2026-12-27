@@ -25,6 +25,9 @@ func oldAt(t *testing.T, s *database.Store, lib, target string, verID, slot int6
 	rel = filepath.ToSlash(rel)
 	write(t, target, size)
 	name := strings.TrimSuffix(filepath.Base(target), filepath.Ext(target))
+	if filepath.Ext(target) == ".mkv" {
+		name = "Copper.Valley.S01E01.480p.HDTV.x264-OLD" // lower than the download, so it is an upgrade
+	}
 	var id int64
 	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
 		f := &mediafiles.File{SlotIDs: []int64{slot}, VersionID: verID, RelativePath: rel, Size: int64(size), AddedAt: time.Now().Add(-time.Hour),
@@ -194,8 +197,8 @@ func TestShowOldCopyComesBackAfterShareAwayAndSecondCut(t *testing.T) {
 	}
 }
 
-// Music: same as the show, a protected old track after a cut-off upgrade with
-// the new tracks already at their places.
+// Music: the same, with one protected old track after a cut-off upgrade with the
+// new tracks already at their places. The other track is upgraded as usual.
 func TestAlbumRetryWithTheNewFileAtTheOldPlace(t *testing.T) {
 	for name, cuts := range map[string][]string{"one cut": {"placed"}, "two cuts": {"held", "placed"}} {
 		t.Run(name, func(t *testing.T) {
@@ -217,10 +220,20 @@ func TestAlbumRetryWithTheNewFileAtTheOldPlace(t *testing.T) {
 				if fi, err := os.Stat(st.TargetPath); err != nil || fi.Size() != 2048 {
 					t.Fatalf("track %d: the file at the old place changed: %v", i+1, err)
 				}
-				keptAside(t, w.s, w.lib, ids[i], 100)
-				if sl, has := slotFile(t, w.s, w.slots[i]); has || sl.State == mediafiles.SlotInLibrary {
-					t.Fatalf("track %d: %+v", i+1, sl)
-				}
+			}
+			keptAside(t, w.s, w.lib, ids[0], 100)
+			if sl, has := slotFile(t, w.s, w.slots[0]); has || sl.State == mediafiles.SlotInLibrary {
+				t.Fatalf("protected track: %+v", sl)
+			}
+			var other mediafiles.File
+			if err := database.Get(context.Background(), w.s.Read(), "files", ids[1], &other); err != nil {
+				t.Fatal(err)
+			}
+			if fi, err := os.Stat(filepath.Join(w.lib, filepath.FromSlash(other.RelativePath))); err != nil || fi.Size() != 100 || other.State != "replaced" {
+				t.Fatalf("other track: %v %+v", err, other)
+			}
+			if sl, has := slotFile(t, w.s, w.slots[1]); !has || *sl.FileID == ids[1] || sl.State != mediafiles.SlotInLibrary {
+				t.Fatalf("other track's slot: %+v", sl)
 			}
 		})
 	}
