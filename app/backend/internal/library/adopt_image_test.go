@@ -87,3 +87,64 @@ func TestLookOnlyDiscImage(t *testing.T) {
 		}
 	}
 }
+
+// What the folder holds can change after an image was counted: the movie
+// follows the disk, and an image never linked does not block a video.
+func TestLookOnlyDiscImageLater(t *testing.T) {
+	svc, s, id, rel := movieWithFoundCopy(t, "")
+	ctx := context.Background()
+	_, lf := folderOfMovie(t, s, id)
+	dir := path.Dir(rel)
+	on := func(name string) string { return filepath.Join(lf.Path, filepath.FromSlash(dir+"/"+name)) }
+	if err := os.Remove(filepath.Join(lf.Path, filepath.FromSlash(rel))); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, on("Film.iso"), "disc")
+	look := true
+	if _, err := UpdateFolder(ctx, s, lf.ID, FolderChange{LookOnly: &look}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	linked := func() string {
+		t.Helper()
+		if _, err := svc.Rescan(ctx, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		sl := slotsOf(t, s, id)[0]
+		if sl.FileID == nil {
+			return ""
+		}
+		var f mediafiles.File
+		if err := database.Get(ctx, s.Read(), "files", *sl.FileID, &f); err != nil || f.State != "present" {
+			t.Fatalf("linked %+v %v", f, err)
+		}
+		return path.Base(f.RelativePath)
+	}
+	if got := linked(); got != "Film.iso" {
+		t.Fatalf("first: %q", got)
+	}
+	// A second image later changes nothing.
+	writeFile(t, on("Other.iso"), "disc two")
+	if got := linked(); got != "Film.iso" {
+		t.Fatalf("second image: %q", got)
+	}
+	// The image goes and a video arrives: the video is the copy.
+	for _, n := range []string{"Film.iso", "Other.iso"} {
+		if err := os.Remove(on(n)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeFile(t, on("Film.mkv"), "video")
+	if got := linked(); got != "Film.mkv" {
+		t.Fatalf("video after the image: %q", got)
+	}
+}
+
+func TestVideoOverImage(t *testing.T) {
+	image, video := mediafiles.File{RelativePath: "M/M.iso"}, mediafiles.File{RelativePath: "M/M.mkv"}
+	if got := videoOverImage([]mediafiles.File{image, video}); len(got) != 1 || got[0].RelativePath != video.RelativePath {
+		t.Fatalf("%+v", got)
+	}
+	if got := videoOverImage([]mediafiles.File{image}); len(got) != 1 {
+		t.Fatalf("%+v", got)
+	}
+}
