@@ -20,10 +20,11 @@ type tidyKept struct {
 }
 
 // keepMovies sorts the owned paths by folder once, so a big Library costs
-// one pass, not one for each of its folders.
-func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, fold bool) tidyKept {
+// one pass, not one for each of its folders. loose is what looseKnown lists: a
+// movie without a folder keeps its file also while that is only a note.
+func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, loose map[string]int64, fold bool) tidyKept {
 	k := tidyKept{fold, make(map[string]bool, len(owned)), map[string]map[string]bool{}}
-	for p := range owned {
+	add := func(p string) {
 		p = k.key(p)
 		k.paths[p] = true
 		if movie := movieKey(p); movie != "" {
@@ -33,6 +34,12 @@ func keepMovies(owned map[string]mediafiles.AdoptedFileOwner, fold bool) tidyKep
 			}
 			k.movies[dir][movie] = true
 		}
+	}
+	for p := range owned {
+		add(p)
+	}
+	for p := range loose {
+		add(p)
 	}
 	return k
 }

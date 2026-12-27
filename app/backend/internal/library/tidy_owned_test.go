@@ -136,7 +136,7 @@ func TestTidyKnowsAnAccentWrittenEitherWay(t *testing.T) {
 		for _, n := range []string{c[0], "Alien (1979).mkv", "Heat (1995).mkv"} {
 			writeFile(t, filepath.Join(root, "Marvel", n), n)
 		}
-		kept := keepMovies(map[string]mediafiles.AdoptedFileOwner{"Marvel/" + c[1]: {TitleID: 1, Assigned: true}}, false)
+		kept := keepMovies(map[string]mediafiles.AdoptedFileOwner{"Marvel/" + c[1]: {TitleID: 1, Assigned: true}}, nil, false)
 		p := planTidy(mediafiles.NamingSettings{}, root, kept, false)
 		if len(p.Moves)+len(p.Blocked) != 2 || LooseMovieCount(root, []string{"Marvel"}, kept) != 2 {
 			t.Fatalf("on disk %q: moves %+v blocked %+v", c[0], p.Moves, p.Blocked)
@@ -162,5 +162,30 @@ func TestLooseTopLeavesOutAnotherCopy(t *testing.T) {
 	}
 	if p, err := PlanTidy(ctx, s.Read(), lf.ID); err != nil || a.LooseTop != 2 || len(p.Moves) != 2 {
 		t.Fatalf("offered %d, would move %+v (%v)", a.LooseTop, p.Moves, err)
+	}
+}
+
+// A movie without a folder keeps its file also while the file is only a note,
+// as after it was gone for one scan with "look again" on.
+func TestTidyLeavesALooseMovieThatIsANote(t *testing.T) {
+	ctx := context.Background()
+	s := open(t)
+	lf := addFolder(t, s)
+	own := "Dune Part Two (2024).mkv"
+	for _, n := range []string{own, "Alien (1979).mkv", "Heat (1995).mkv"} {
+		writeFile(t, filepath.Join(lf.Path, n), n)
+	}
+	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{File: own, Size: 1}}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET slot_ids = '[]', origin = 'found'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	p, err := PlanTidy(ctx, s.Read(), lf.ID)
+	if err != nil || len(p.Moves) != 2 || p.Moves[0].From == own || p.Moves[1].From == own {
+		t.Fatalf("plan %+v %v", p.Moves, err)
 	}
 }

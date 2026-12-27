@@ -120,10 +120,14 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	}
 	// A movie already in the Library keeps its place, alone or in a collection
 	// folder: Tidy moves only files no movie owns yet. A scan's note of a video
-	// in a movie's folder is no owner. A flat folder keeps the files at its top
+	// in another movie's folder is no owner. A flat folder keeps the files at its top
 	// as they are.
 	fold := FoldsCase(lf.Path)
 	owned, err := mediafiles.AdoptedFileOwners(ctx, db, lf.ID, fold, "")
+	if err != nil {
+		return TidyPlan{}, err
+	}
+	loose, err := looseKnown(ctx, db, lf.ID, fold)
 	if err != nil {
 		return TidyPlan{}, err
 	}
@@ -131,7 +135,7 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	if err != nil {
 		return TidyPlan{}, err
 	}
-	p := planTidy(ns, lf.Path, keepMovies(owned, fold), lf.Flat)
+	p := planTidy(ns, lf.Path, keepMovies(owned, loose, fold), lf.Flat)
 	p.LibraryFolderID = lf.ID
 	if u, ok := readTidyUndo(ctx, db, lf.ID); ok {
 		p.UndoFiles = len(u.Moved)
