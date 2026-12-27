@@ -186,16 +186,21 @@ const connectionErrors = new Set([
 	serverLines['server.mediaservers.the-server-is-on-the-local'],
 	serverLines['server.migrate.the-address-is-a-cloud-metadata']
 ]);
-const mediaErrors = new Set(Object.entries(serverLines)
-	.filter(([key, line]) => /^server\.(core|mediaservers)\./.test(key) && !line.includes('{'))
-	.map(([, line]) => line));
+let mediaErrors: Set<string> | null = null;
+function getMediaErrors(): Set<string> {
+	return (mediaErrors ??= new Set(
+		Object.entries(serverLines)
+			.filter(([key, line]) => /^server\.(core|mediaservers)\./.test(key) && !line.includes('{'))
+			.map(([, line]) => line)
+	));
+}
 
 function mediaFailure(d: Record<string, unknown>): string {
 	const error = str(d.reason) || str(d.error);
 	const status = num(d.http_status) || Number(/^the server answered (\d{3})$/.exec(error)?.[1]);
 	// Other words (a plugin's, or ours with no fixed line) stay readable unless
 	// they could carry an address, a page or Kodi's own message.
-	const known = mediaErrors.has(error) || connectionErrors.has(error);
+	const known = getMediaErrors().has(error) || connectionErrors.has(error);
 	const plain = !status && !/:\/\/|<|^Kodi refused/.test(error);
 	const reason = known || plain ? plainWhy(error) : '';
 	if (Number.isInteger(status) && status >= 300 && status < 600) {

@@ -298,7 +298,7 @@ func (a *Auth) strictLocal(r *http.Request) bool {
 	}
 	// The container's own gateway is how LAN visits arrive on a Docker
 	// bridge, but a published port shows every visitor as that address too,
-	// so it counts only when the owner listed it (local_gateway.go).
+	// so it counts only when the owner listed that address (isLocal).
 	if ownGateway(ip) {
 		return a.isLocal(ip.String())
 	}

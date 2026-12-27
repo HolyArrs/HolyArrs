@@ -75,8 +75,9 @@ type Checker struct {
 	// notices only).
 	Installer *Installer
 
-	updMu sync.Mutex
-	upd   *UpdateInfo
+	checkMu sync.Mutex // serializes outbound update checks without blocking Update()
+	updMu   sync.Mutex
+	upd     *UpdateInfo
 	// lastData and lastSig are the last list read that passed its checks.
 	lastData, lastSig []byte
 }
@@ -190,20 +191,26 @@ func (e *Checker) updateLocked(ctx context.Context) UpdateInfo {
 // CheckUpdate asks the feed now (when the check is on and has a feed),
 // whatever the last check's time.
 func (e *Checker) CheckUpdate(ctx context.Context) UpdateInfo {
-	e.updMu.Lock()
-	defer e.updMu.Unlock()
-	return e.checkLocked(ctx, true)
+	e.checkMu.Lock()
+	defer e.checkMu.Unlock()
+	return e.runCheck(ctx, true)
 }
 
-func (e *Checker) checkLocked(ctx context.Context, force bool) UpdateInfo {
+func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
+	e.updMu.Lock()
 	cur := e.updateLocked(ctx)
 	listMode := e.listMode()
 	if !cur.On || (cur.Feed == "" && !listMode) {
+		e.updMu.Unlock()
 		return cur
 	}
 	if !force && cur.CheckedAt != nil && e.now().Sub(*cur.CheckedAt) < e.updateEvery(ctx) {
+		e.updMu.Unlock()
 		return cur
 	}
+	prev := *e.upd
+	e.updMu.Unlock()
+
 	now := e.now()
 	next := UpdateInfo{CheckedAt: &now}
 	var latest, link string
@@ -238,12 +245,14 @@ func (e *Checker) checkLocked(ctx context.Context, force bool) UpdateInfo {
 	switch {
 	case err != nil:
 		// Keep what the last good check found.
-		next.Latest, next.Link, next.Notes, next.NoRelease, next.Problem = e.upd.Latest, e.upd.Link, e.upd.Notes, e.upd.NoRelease, err.Error()
+		next.Latest, next.Link, next.Notes, next.NoRelease, next.Problem = prev.Latest, prev.Link, prev.Notes, prev.NoRelease, err.Error()
 	case none:
 		next.NoRelease = true
 	default:
 		next.Latest, next.Link = latest, link
 	}
+	e.updMu.Lock()
+	defer e.updMu.Unlock()
 	e.upd = &next
 	if b, err := json.Marshal(next); err == nil {
 		_ = e.saveSetting(ctx, settingUpdateState, string(b))
@@ -254,6 +263,9 @@ func (e *Checker) checkLocked(ctx context.Context, force bool) UpdateInfo {
 // ResetUpdate forgets the last answer (the feed or its switches changed),
 // so the next check asks the feed again.
 func (e *Checker) ResetUpdate(ctx context.Context) {
+	// A check still running may get a version ready, so it ends first.
+	e.checkMu.Lock()
+	defer e.checkMu.Unlock()
 	e.updMu.Lock()
 	defer e.updMu.Unlock()
 	e.upd = &UpdateInfo{}
@@ -267,12 +279,12 @@ func (e *Checker) ResetUpdate(ctx context.Context) {
 // answer is older than update_check_every_days. ran is false when the check
 // is off or has nowhere to ask, and then nothing is asked.
 func (e *Checker) Scheduled(ctx context.Context) (info UpdateInfo, ran bool) {
-	e.updMu.Lock()
-	defer e.updMu.Unlock()
+	e.checkMu.Lock()
+	defer e.checkMu.Unlock()
 	if !e.updateOn(ctx) || (e.feed(ctx) == "" && !e.listMode()) {
 		return UpdateInfo{}, false
 	}
-	return e.checkLocked(ctx, false), true
+	return e.runCheck(ctx, false), true
 }
 
 // Every is the time between update checks.

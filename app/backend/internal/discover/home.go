@@ -531,11 +531,9 @@ type homeProgress struct {
 func homeAskProgress(ctx context.Context, db *sql.DB, userID int64) (map[string]homeProgress, error) {
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id, avg(d.progress), max(d.state = 'downloading'), max(d.state = 'stalled'), max(d.state = 'paused'), max(d.eta)
 		FROM slots s JOIN items i ON i.id = s.item_id JOIN downloads d ON d.id = s.active_download_id
-		WHERE d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused') AND i.title_id IN (
-			SELECT k.title_id FROM asks k WHERE k.title_id IS NOT NULL AND k.asked_by = ?
-			UNION
-			SELECT k.title_id FROM ask_people ap JOIN asks k ON k.id = ap.ask_id WHERE ap.user_id = ? AND k.title_id IS NOT NULL
-		)
+		WHERE d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused') AND i.title_id IN
+			(SELECT k.title_id FROM asks k LEFT JOIN ask_people ap ON ap.ask_id = k.id
+			 WHERE k.title_id IS NOT NULL AND (k.asked_by = ? OR ap.user_id = ?))
 		GROUP BY i.title_id`, userID, userID)
 	if err != nil {
 		return nil, err

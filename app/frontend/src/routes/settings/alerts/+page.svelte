@@ -334,7 +334,7 @@
 {/if}
 
 {#if !loaded}
-	<SkSettings rows={2} />
+	<SkSettings rows={4} />
 {:else if !hasData}
 	<LoadError hasData={false} message={error} onretry={() => { load(); if (packError) loadPack(); }} />
 {:else if alerts.length === 0 && !editing}

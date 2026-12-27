@@ -418,7 +418,7 @@
 	.bento > :global(.banner) { grid-column: 1 / -1; }
 
 	.head { display: flex; align-items: center; gap: 10px; min-width: 0; }
-	.lab { flex: 1; min-width: 0; margin: 0; font: 600 14px / 1.3 var(--font-ui); letter-spacing: -0.005em; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.lab { flex: 1; min-width: 0; margin: 0; font: 600 14px / 1.3 var(--font-ui); letter-spacing: -0.005em; color: var(--text); overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
 	.go { flex: none; display: inline-grid; color: var(--text-faint); transition: transform var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 	a.tile:hover .go { color: var(--text); transform: translateX(2px); }
 	.num, .word { margin-top: auto; }
@@ -450,14 +450,15 @@
 	.tile.art .bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 	.tile.art .posters { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
 	.tile.art .posters img { width: 100%; height: 100%; min-width: 0; object-fit: cover; }
-	.tile.art::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgb(0 0 0 / 85%), rgb(0 0 0 / 45%) 50%, rgb(0 0 0 / 30%)); }
+	.tile.art::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / 82%), rgb(0 0 0 / 60%) 22%, rgb(0 0 0 / 28%) 45%, rgb(0 0 0 / 45%) 60%, rgb(0 0 0 / 85%)); }
+	.tile.art .head :global(span.tile) { color: #fff; }
 	/* Calendar: the strip you point at opens. */
 	.tile.art .strips { display: flex; gap: 1px; }
 	.tile.art .strips img { flex: 1 1 0; width: 0; transition: flex-grow .4s var(--ease-out); }
 	.tile.art:has(.strips)::after { pointer-events: none; }
 	@media (hover: hover) and (pointer: fine) { .tile.art .strips img:hover { flex-grow: 4; } }
 	@media (prefers-reduced-motion: reduce) { .tile.art .strips img { transition: none; } }
-	.cal-word { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; pointer-events: none; }
+	.cal-word { white-space: nowrap; overflow: clip visible; text-overflow: ellipsis; max-width: 100%; pointer-events: none; }
 	.tile.art .lab, .tile.art .go { color: #fff; }
 	.tile.art .sm { color: rgb(255 255 255 / 82%); }
 
@@ -495,7 +496,7 @@
 	.ap-short { display: none; }
 	.ap-r { display: flex; gap: 6px; margin-top: 8px; container-type: inline-size; }
 	.ap-r > span { flex: 1; min-width: 0; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--well); font-size: 12px; font-weight: 700; }
-	.ap-r > span.ap-ok { background: var(--orange, #f7931e); color: #1b1205; }
+	.ap-r > span.ap-ok { background: var(--ok-fill); color: #fff; }
 	.ap-r :global(svg) { display: none; width: 14px; height: 14px; }
 	@container (max-width: 135px) { .ap-r em { display: none; } .ap-r :global(svg) { display: block; } }
 	/* Tile icons: two tones of the tile's colour, with no square behind. */
@@ -597,7 +598,7 @@
 		.pn:has(> span:hover) > span:not(:hover) :is(b, i) { visibility: hidden; }
 	}
 	.pn b { font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-	.pn i { font-style: normal; font-size: 11px; opacity: .85; }
+	.pn i { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-size: 11px; opacity: .85; }
 	/* New for you: the count, and up to three covers stacked like sleeves beside it. */
 	.nw { container-type: inline-size; margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-width: 0; }
 	.nw .num { margin-top: 0; flex: none; display: flex; flex-direction: column; gap: 4px; }
@@ -653,7 +654,7 @@
 		.tile { padding-inline: 14px; }
 		.head { gap: 8px; }
 		.lab { font-size: 13px; }
-		.word { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.word { font-size: 16px; white-space: nowrap; overflow: clip visible; text-overflow: ellipsis; }
 		.num { font-size: 32px; }
 	}
 	@container home (max-width: 760px) {
@@ -713,7 +714,7 @@
 }
 	/* Phones: a tile's small line stays on one line, so the two tiles side by side line up. */
 	@container home (max-width: 760px) {
-		.sm { display: block; white-space: nowrap; text-overflow: ellipsis; }
+		.sm { display: block; white-space: nowrap; overflow: clip visible; text-overflow: ellipsis; }
 	}
 	/* A small phone (360): the tile names still fit. */
 	@container home (max-width: 340px) {
@@ -749,7 +750,8 @@
 }
 	.dk-bar { display: flex; gap: 2px; width: 100%; height: 22px; flex: none; margin-top: 2px; }
 	.tile.stat > .num.dk-num { margin-top: auto; padding-top: 8px; }
-	.stat > .num + .sm.dk-sm { min-height: 0; flex: none; margin-bottom: 4px; }
+	/* Taller lines (Odia, Hindi) take their room from the gap above, so the bar stays inside the tile. */
+	.stat > .num + .sm.dk-sm { min-height: 0; flex: none; padding-top: 1px; margin-top: calc(4px - 2 * (1lh - 1.3em)); margin-bottom: 4px; }
 	.dk-bar i { flex: 1 1 0; min-width: 24px; display: flex; align-items: center; justify-content: center; border-radius: calc(4px * var(--radius-scale, 1)); color: #0b1416; }
 	.dk-bar i:first-child { border-start-start-radius: calc(8px * var(--radius-scale, 1)); border-end-start-radius: calc(8px * var(--radius-scale, 1)); }
 	.dk-bar i:last-child { border-start-end-radius: calc(8px * var(--radius-scale, 1)); border-end-end-radius: calc(8px * var(--radius-scale, 1)); }

@@ -32,6 +32,6 @@
 	@media (hover: hover) { .filter-btn:hover { color: var(--text); } }
 	.filter-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-	.cnt { display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--text); color: var(--bg, #111); font: 700 12px/1 var(--font-ui); }
+	.cnt { display: inline-grid; place-items: center; background: var(--text); color: var(--bg, #111); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	@media (pointer: coarse) { .filter-btn { min-width: 38px; min-height: 38px; } }
 </style>

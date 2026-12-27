@@ -361,11 +361,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	}
 	if note := got.note; keptApart(note) && len(targets) > 0 {
 		rest(note)
-		ids := make([]int64, 0, len(looking))
-		for _, e := range looking {
-			ids = append(ids, e.it.ID)
-		}
-		s.touchSearched(ctx, ids...)
+		s.touchSearched(ctx, itemIDs(looking)...)
 		s.keptApartDone(ctx, r, by, ti.ID, targets[0], hand, note)
 		return nil
 	}
@@ -414,7 +410,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	answered, note := got.answered, got.note
 	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && len(picks) == 0 {
 		rest(reason)
-		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), got.skipped, failed, hand || show)
+		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), got.skipped, failed, hand || show, itemIDs(looking)...)
 	}
 	foundBy := "auto_search"
 	if hand {
@@ -557,4 +553,13 @@ func yearQuery(ti mediafiles.Title, q Query) (Query, bool) {
 	q.Aliases, q.other = nil, nameAsk{}
 	q.IMDb, q.TMDb, q.TVDB, q.TVMaze = "", 0, 0, 0
 	return q, true
+}
+
+// itemIDs lists the episode Items of eps.
+func itemIDs(eps []*epSlot) []int64 {
+	out := make([]int64, len(eps))
+	for i, e := range eps {
+		out[i] = e.it.ID
+	}
+	return out
 }

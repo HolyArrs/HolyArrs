@@ -114,6 +114,42 @@ test('a plugin page is told the theme picked in HolyArrs, not the device', async
 	await ctx.close();
 });
 
+// Browsers paint a page that doesn't say it is dark solid white inside the dark app. In the default theme only a page
+// with light text is marked dark; one with dark text, or none of its own, needs that white.
+test('a plugin page with light text is marked dark in the default dark theme, other pages are left alone', async ({ browser }) => {
+	test.setTimeout(300_000);
+	for (const [mode, other] of [['dark', 'light'], ['light', 'dark']] as const) {
+		// The device is the opposite of what the person picks.
+		const ctx = await browser.newContext({ colorScheme: other });
+		const page = await ctx.newPage();
+		await signedIn(page);
+		const pick = async (m: 'dark' | 'light') => {
+			const saved = page.waitForResponse((r) => r.url().endsWith('/my/theme') && r.request().method() === 'PUT');
+			await page.getByRole('button', { name: /account and appearance/ }).click();
+			await page.getByRole('menuitemradio', { name: m === 'dark' ? 'Dark' : 'Light', exact: true }).click();
+			await saved;
+		};
+		const scheme = () => page.frameLocator('iframe').locator('html').evaluate((el) => getComputedStyle(el).colorScheme);
+		const dark = mode === 'dark' ? /only/ : /^normal$/;
+		await page.goto('/add-ons/player/fade');
+		await pick(mode);
+		for (const [id, want] of [['night', dark], ['own', /^dark$/], ['meta', /^normal$/], ['paper', /^normal$/], ['player', /^normal$/], ['fade', dark]] as const) {
+			await page.goto(`/add-ons/player/${id}`);
+			await expect(page.locator('iframe.shown')).toBeVisible();
+			await expect.poll(scheme, `${id} in ${mode}`).toMatch(want);
+			// Fields keep their colours: black text on night's white one, light text on pages that say they are dark.
+			const field = page.frameLocator('iframe').locator('input');
+			if (id === 'night') await expect(field).toHaveCSS('color', 'rgb(0, 0, 0)');
+			if (id === 'own' || id === 'meta') await expect(field).toHaveCSS('color', 'rgb(255, 255, 255)');
+		}
+		// Switching while the page is open: it fades to its new colour, and its color-scheme ends up right too.
+		await pick(other);
+		await page.waitForTimeout(700);
+		expect(await scheme(), `fade after switching to ${other}`).toMatch(other === 'dark' ? /only/ : /^normal$/);
+		await ctx.close();
+	}
+});
+
 // A page with on_titles is an entry in the More menu of a movie or show and opens with that title.
 for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
 	test(`a plugin's action sits in a title's menu and opens its page with the title (${size.width})`, async ({ page }) => {

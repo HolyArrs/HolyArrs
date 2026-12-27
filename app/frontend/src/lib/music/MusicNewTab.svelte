@@ -214,9 +214,9 @@
 								<span class="h-title">{#if c.explicit}<span class="explicit" title={t('music.explicit')} aria-label={t('music.explicit')}>E</span>{/if}{c.name}</span>
 								<span class="h-artist">{c.artist}</span>
 								<span class="art">
-									<img class="wide" src={musicImage({ image: c.artist_image || c.image })} alt="" loading="lazy" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />
+									<img class="wide" src={musicImage({ image: c.artist_image || c.image })} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />
 									<span class="shade"></span>
-									{#if c.image}<img class="cover" src={musicImage(c)} alt="" loading="lazy" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/if}
+									{#if c.image}<img class="cover" src={coverFor(musicImage(c), 60).src ?? musicImage(c)} alt="" width="60" height="60" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/if}
 								</span>
 								<span class="note-below">{heroNote(c)}</span>
 							</a>
@@ -239,7 +239,7 @@
 						{#each tracks.items as raw (raw.key)}
 							{@const c = live(raw)}
 							<li class="track">
-								<img src={musicImage(c)} alt="" loading="lazy" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />
+								<img src={coverFor(musicImage(c), 44).src ?? musicImage(c)} alt="" width="44" height="44" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />
 								<a class="t-words" href={musicCardHref(c)}><span class="t-name">{#if c.explicit}<span class="explicit" title={t('music.explicit')} aria-label={t('music.explicit')}>E</span>{/if}{c.name}</span><span class="t-artist">{rowNote(tracks, c)}</span></a>
 								{#if canAct(c)}<IconButton icon="more" label={manage ? t('music.add', { name: c.artist ?? '' }) : t('music.askFor', { name: c.name })} size="sm" aria-haspopup="dialog" aria-busy={busy === c.key || undefined} onclick={() => void quick(c)} />{/if}
 							</li>

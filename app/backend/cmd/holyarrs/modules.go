@@ -163,7 +163,7 @@ func (a *handlers) oldAppPicture(w http.ResponseWriter, r *http.Request, src str
 // never kept a year as the web app's own picture addresses are.
 func serveCover(w http.ResponseWriter, r *http.Request, name, p string) {
 	if library.StableFile(p) {
-		library.ServeArtwork(w, r, name, p) // already a day, named by the file's time
+		library.ServeArtwork(w, r, name, p) // already a day, named by its mark
 		return
 	}
 	library.ServeArtworkCached(w, r, name, p, "private, max-age=86400")

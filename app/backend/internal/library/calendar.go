@@ -290,7 +290,7 @@ func sortEntries(es []CalendarEntry, order map[string]int) {
 func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]CalendarEntry, error) {
 	// An album known only by month or year has no release day: left out.
 	parts, err := database.Select[mediafiles.Part](ctx, db, "parts", `kind = 'album' AND included = 1 AND dropped_at IS NULL
-		AND (release_date_precision IS NULL OR release_date_precision = 'day')
+		AND coalesce(release_date_precision, 'day') = 'day'
 		AND release_date >= ? AND release_date < ? AND title_id IN (SELECT id FROM titles WHERE kind = 'artist' AND state != 'removed') ORDER BY id`,
 		database.FormatTime(from), database.FormatTime(to))
 	if err != nil {
@@ -423,13 +423,9 @@ func calendarAlbums(ctx context.Context, db Reader, from, to time.Time) ([]Calen
 // from's time zone, overlaps the range. The query reads a day either side
 // and the exact test is made here.
 func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]CalendarEntry, error) {
-	// Split air_date / air_day branches with UNION so SQLite uses both
-	// items_air and items_air_day partial indexes instead of scanning every episode.
-	items, err := database.Select[mediafiles.Item](ctx, db, "items", `id IN (
-			SELECT id FROM items WHERE kind = 'episode' AND dropped_at IS NULL AND air_timed = 1 AND air_date >= ? AND air_date < ?
-			UNION
-			SELECT id FROM items WHERE kind = 'episode' AND dropped_at IS NULL AND (air_timed = 0 OR air_date IS NULL) AND air_day >= ? AND air_day <= ?
-		) AND title_id IN (SELECT id FROM titles WHERE kind = 'show' AND state != 'removed') ORDER BY id`,
+	items, err := database.Select[mediafiles.Item](ctx, db, "items", `kind = 'episode' AND dropped_at IS NULL
+		AND title_id IN (SELECT id FROM titles WHERE kind = 'show' AND state != 'removed')
+		AND ((air_timed = 1 AND air_date >= ? AND air_date < ?) OR ((air_timed = 0 OR air_date IS NULL) AND air_day >= ? AND air_day <= ?)) ORDER BY id`,
 		database.FormatTime(from), database.FormatTime(to), from.AddDate(0, 0, -1).Format("2006-01-02"), to.AddDate(0, 0, 1).Format("2006-01-02"))
 	if err != nil {
 		return nil, err
