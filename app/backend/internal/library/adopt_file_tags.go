@@ -2,8 +2,10 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
+	"log"
 	"path"
 	"regexp"
 	"slices"
@@ -160,4 +162,15 @@ func RecordedOwner(owners map[string]mediafiles.AdoptedFileOwner, fold bool, vid
 		}
 	}
 	return 0
+}
+
+// dropOthersNotes takes back what a scan recorded on another title about the
+// folder just adopted (err nil), such as an earlier wrong guess.
+func (s *Service) dropOthersNotes(ctx context.Context, lf mediafiles.LibraryFolder, folder string, err error) {
+	if err != nil {
+		return
+	}
+	if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.DropOthersNotes(tx, lf.ID, folder) }); err != nil {
+		log.Printf("adopt %s: notes on other titles stay: %v", folder, err)
+	}
 }

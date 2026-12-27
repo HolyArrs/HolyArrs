@@ -98,4 +98,8 @@ func TestShowGuessIsNoCopy(t *testing.T) {
 	if res, _ := svc.Adopt(ctx, other.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}}, domain.System); res[0].Error == "" {
 		t.Errorf("empty: %+v", res[0])
 	}
+	// The move from Sonarr brings along a copy whose files are still missing.
+	if res, _ := svc.Adopt(ctx, other.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100", FromMove: true}}, domain.System); res[0].Error != "" || res[0].TitleID == 0 {
+		t.Errorf("move: %+v", res[0])
+	}
 }

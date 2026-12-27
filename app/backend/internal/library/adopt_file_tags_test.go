@@ -275,6 +275,35 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 			t.Errorf("%s: %+v", folder, c)
 		}
 	}
+	// Brought in as their own movies, they are no longer Alien's.
+	writeFile(t, filepath.Join(lf.Path, "Alien Collection", "Alien", "Alien cut.mkv"), "c")
+	res, _ = svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}, {Folder: "Alien Collection/Aliens (1986)", TMDB: "679"}}, domain.System)
+	if _, err := svc.RescanTitle(ctx, id, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := s.Read().Query("SELECT v.title_id, f.relative_path FROM files f JOIN versions v ON v.id = f.version_id")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	got := map[string]int64{}
+	for rows.Next() {
+		var title int64
+		var rel string
+		if err := rows.Scan(&title, &rel); err != nil {
+			t.Fatal(err)
+		}
+		if got[rel] != 0 {
+			t.Errorf("%s is on record twice", rel)
+		}
+		got[rel] = title
+	}
+	for rel, want := range map[string]int64{"Heat (1995)/Heat {tmdb-949}.mkv": res[0].TitleID, "Alien Collection/Aliens (1986)/Aliens.1986.mkv": res[1].TitleID,
+		"Alien Collection/Alien/Alien.mkv": id, "Alien Collection/Alien/Alien cut.mkv": id} {
+		if want == 0 || got[rel] != want {
+			t.Errorf("%s is title %d's, want %d (%+v)", rel, got[rel], want, res)
+		}
+	}
 }
 
 // What a person said also stands when an id leads nowhere or to a movie that

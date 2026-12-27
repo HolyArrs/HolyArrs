@@ -42,6 +42,19 @@ func CopyFileOwners(ctx context.Context, db database.Lister, libraryFolderID int
 		ELSE lower(substr(f.relative_path, 1, length(v.folder_name) + 1)) != lower(v.folder_name || '/') END`, libraryFolderID)
 }
 
+// DropOthersNotes removes what scans noted for other titles about the files of
+// folder (or of the one file it is), which was just brought in as a title's
+// own. Real Files stay, and so do notes of a Version whose folder it is or
+// holds.
+func DropOthersNotes(tx *sql.Tx, libraryFolderID int64, folder string) error {
+	_, err := tx.Exec(`DELETE FROM files AS f WHERE f.state IN ('present','missing')
+		AND lower(substr(f.relative_path || '/', 1, length(?1) + 1)) = lower(?1 || '/')
+		AND f.version_id IN (SELECT id FROM versions WHERE library_folder_id = ?2
+			AND lower(substr(folder_name || '/', 1, length(?1) + 1)) != lower(?1 || '/'))
+		AND `+scanNote, folder, libraryFolderID)
+	return err
+}
+
 func fileOwners(ctx context.Context, db database.Lister, fold bool, query string, args ...any) (map[string]AdoptedFileOwner, error) {
 	rows, err := db.QueryContext(ctx, query, args...)
 	if err != nil {
