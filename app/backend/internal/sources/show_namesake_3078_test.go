@@ -138,6 +138,25 @@ func TestNamesakeBySeasonName(t *testing.T) {
 	}
 }
 
+// "Rising-09" and "Rising - 09" are both the other show's as well.
+func TestNamesakeGluedNumber(t *testing.T) {
+	f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return nil }}).start(t), nil)
+	addNamesake(t, f, "Copper Valley Rising", 2001)
+	exec(t, f.fixture, `UPDATE titles SET aliases = '["Copper Valley Rising"]' WHERE id = ?`, f.titleID)
+	exec(t, f.fixture, "UPDATE parts SET name = 'Rising' WHERE id = ?", f.parts[2])
+	sr := &Searcher{Store: f.s}
+	set, err := sr.loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"[Grp] Copper Valley Rising-09 [1080p]", "[Grp] Copper Valley Rising - 09 [1080p]"} {
+		p := parseItem(Item{Title: name}, releasename.Hints{Show: true}, set.ref())
+		if sr.namesakes(context.Background(), set.ref())(name, p, time.Now()) == "" {
+			t.Errorf("%s: taken as surely this show's", name)
+		}
+	}
+}
+
 // A name a person gave the season is searched for and read as that season.
 func TestSearchSeasonByAddedName(t *testing.T) {
 	const rel = "Copper.Valley.Big.Bang.Mission.01-03.1080p.WEB-DL.H.264-QUILL"

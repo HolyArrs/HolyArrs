@@ -23,7 +23,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(na
 			return "" // the year has been checked already
 		}
 		plain := p
-		if t.HasSeasonNames() {
+		if p.Show != nil && p.Show.SeasonByName {
 			plain = releasename.Parse(name, releasename.Hints{Show: true})
 		}
 		if !read {
