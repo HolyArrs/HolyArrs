@@ -25,6 +25,10 @@ func TestParseEditionTag(t *testing.T) {
 		"Movie (2010) {edition-Final Cut} {edition-Final Cut}.mkv":                {[]string{"Final Cut"}, "Movie", 2010, "", 0},
 		"Movie (2010) Extended {edition-4K HDR} 1080p.mkv":                        {[]string{"Extended"}, "Movie", 2010, "", 1080},
 		"Movie (2010) {edition-Workprint} [Criterion] 1080p.mkv":                  {[]string{"Workprint"}, "Movie", 2010, "", 1080},
+		"Movie (2010) [Remux-2160p] {edition-Extended}.mkv":                       {[]string{"Extended"}, "Movie", 2010, "", 2160},
+		"Movie (2010) [WEBDL-1080p] {edition-Extended}.mkv":                       {[]string{"Extended"}, "Movie", 2010, "", 1080},
+		"Movie (2010) [Bluray-1080p]":                                             {nil, "Movie", 2010, "", 1080},
+		"Movie (2010) 1080p BluRay [x264-GRP] {edition-Extended}":                 {[]string{"Extended"}, "Movie", 2010, "x264-GRP", 1080},
 		"Movie (2010) Extended {edition-} 1080p.mkv":                              {[]string{"Extended"}, "Movie", 2010, "", 1080},
 	} {
 		p := Parse(name, Hints{})
