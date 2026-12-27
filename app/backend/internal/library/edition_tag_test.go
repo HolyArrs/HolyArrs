@@ -168,3 +168,20 @@ func TestEditionTagLeftoverVersion(t *testing.T) {
 		}
 	}
 }
+
+// #3007: a movie added from its folder gets the edition its folder's tag
+// says, as Plex reads it.
+func TestEditionTagOnTheFolder(t *testing.T) {
+	s := open(t)
+	lf := addFolder(t, s)
+	folder := "Dune - Part Two (2024) {edition-Final Cut}"
+	rel := folder + "/Dune - Part Two (2024).mkv"
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "video")
+	id, err := AddMovie(context.Background(), s, dune, AddOptions{Adopt: &Adoption{FolderName: folder, File: rel, Size: 5}}, nil, now, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID); f.MediaInfo["edition"] != "Final Cut" {
+		t.Errorf("edition %v", f.MediaInfo["edition"])
+	}
+}

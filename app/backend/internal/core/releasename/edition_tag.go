@@ -39,20 +39,20 @@ func EditionKey(name string) string {
 	}, name)
 }
 
-var editionMarks = strings.NewReplacer("'", "", "’", "", ".", " ", "_", " ", "-", " ")
-
-// KnownEdition is the one edition of the list release names are read by that
-// a tag's text holds: "Extended" for "Ultimate Extended Edition", "" for
-// "Workprint", "4K" or a text with several.
+// KnownEdition is the edition of the list release names are read by that a
+// tag's text holds: "Extended" for "Ultimate Extended Edition", "" for
+// "Workprint" or "4K". Of several the last one counts, and one that names
+// another cut goes before Remastered, Theatrical and Criterion.
 func KnownEdition(text string) string {
-	line := " " + strings.ToLower(strings.Join(strings.Fields(editionMarks.Replace(text)), " ")) + " "
-	found := ""
+	line := " " + strings.Join(strings.FieldsFunc(strings.NewReplacer("'", "", "’", "").Replace(strings.ToLower(text)), func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+	}), " ") + " "
+	found, at, cut := "", -1, false
 	for _, e := range editions {
-		if strings.Contains(line, " "+e.words+" ") {
-			if found != "" {
-				return ""
-			}
-			found = e.name
+		i := strings.LastIndex(line, " "+e.words+" ")
+		isCut := e.name != "Remastered" && e.name != "Theatrical" && e.name != "Criterion"
+		if i >= 0 && (isCut && !cut || isCut == cut && i > at) {
+			found, at, cut = e.name, i, isCut
 		}
 	}
 	return found

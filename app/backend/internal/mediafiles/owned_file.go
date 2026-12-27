@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"path"
 	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -41,31 +42,30 @@ func EditionOf(relative string, info map[string]any) string {
 	if len(tags) == 1 {
 		return tags[0]
 	}
-	if _, tags = releasename.CutEditionTags(path.Base(path.Dir(relative))); len(tags) != 1 {
+	folder := path.Base(path.Dir(relative))
+	if _, tags = releasename.CutEditionTags(folder); len(tags) != 1 {
 		return ""
 	}
-	if p := releasename.Parse(name, releasename.Hints{}); p.Show != nil || len(p.Edition) > 0 {
+	// Only a movie's file, which has the folder's year, takes its tag.
+	p := releasename.Parse(name, releasename.Hints{})
+	if p.Show != nil || len(p.Edition) > 0 || p.Year.Value == 0 || p.Year.Value != releasename.Parse(folder, releasename.Hints{}).Year.Value {
 		return ""
 	}
 	return tags[0]
 }
 
 // CopyCut is the edition the upgrade checks go by: the one a person confirmed,
-// else the known edition in its tag or in the rest of its name. A copy tagged
-// "4K" keeps getting better files.
+// else the known one in its tag or in the rest of its name. A copy tagged "4K"
+// keeps getting better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
 	if info["edition_source"] == "confirmed" {
 		return edition
 	}
-	if known := releasename.KnownEdition(edition); known != "" {
-		return known
+	if bare, tags := releasename.CutEditionTags(path.Base(relative)); len(tags) > 0 {
+		edition = strings.Join(append(releasename.Parse(bare, releasename.Hints{}).Edition, edition), " ")
 	}
-	bare, tags := releasename.CutEditionTags(path.Base(relative))
-	if p := releasename.Parse(bare, releasename.Hints{}); len(tags) > 0 && len(p.Edition) == 1 {
-		return p.Edition[0]
-	}
-	return ""
+	return releasename.KnownEdition(edition)
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.

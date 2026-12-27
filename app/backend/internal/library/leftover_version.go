@@ -45,8 +45,8 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 	if strings.TrimSpace(label) == "" {
 		label = CutName(name)
 	}
-	// The Version asks for what a release name can say; the file keeps its
-	// tag's own wording.
+	// The Version asks for what a release name can say; the file keeps the
+	// wording of a tag that says it.
 	edition, confirmed := releasename.KnownEdition(importer.ParsedEdition(name)), ""
 	if edition == "" {
 		edition = strings.TrimSpace(label)

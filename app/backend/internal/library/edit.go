@@ -452,7 +452,7 @@ func RecheckGoodEnoughTx(ctx context.Context, tx *sql.Tx, titleID int64, by doma
 func fileMeetsVersionChoices(v mediafiles.Version, f mediafiles.File) bool {
 	if v.Edition != "" {
 		edition := mediafiles.EditionOf(f.RelativePath, f.MediaInfo)
-		if edition == "" || !releasename.IsEdition(edition, v.Edition) {
+		if edition == "" || !releasename.IsEdition(edition, v.Edition) && !releasename.IsEdition(mediafiles.CopyCut(f.RelativePath, f.MediaInfo), v.Edition) {
 			return false
 		}
 	}

@@ -24,6 +24,7 @@ func TestEditionOf(t *testing.T) {
 		{"M (2010) {edition-Final Cut}/M (2010) Extended 1080p.mkv", nil, ""},
 		{"M (2010) {edition-Final Cut}/M (2010) {edition-Workprint}.mkv", nil, "Workprint"},
 		{"Show (2019) {edition-Remastered}/Show - S01E02.mkv", nil, ""},
+		{"Naruto (2002) {edition-Uncut}/Naruto - 012.mkv", nil, ""},
 		{"M (2010).mkv", nil, ""}, {"", nil, ""},
 	} {
 		if got := EditionOf(c.path, c.info); got != c.want {
@@ -43,6 +44,11 @@ func TestCopyCut(t *testing.T) {
 		{"M (2010) {edition-4K}", "Black and White Remastered", "confirmed", "Black and White Remastered"},
 		{"M (2010) 1080p", "Extended", "name", "Extended"},
 		{"M (2010) Extended", "", "unknown", ""},
+		{"M (2010) {edition-Unrated Extended Cut}", "Extended", "name", "Extended"},
+		{"M (2010) {edition-Remastered Extended Edition}", "Extended", "name", "Extended"},
+		{"M (2010) {edition-Extended, Remastered}", "", "unknown", "Extended"},
+		{"M (2010) Extended {edition-4K Remastered}", "Extended", "name", "Extended"},
+		{"M (2010) Extended {edition-Final Cut}", "Extended", "name", "Final Cut"},
 	} {
 		if got := CopyCut("M (2010)/"+c.name+".mkv", map[string]any{"edition": c.stored, "edition_source": c.source}); got != c.want {
 			t.Errorf("%s, stored %q (%s): %q, want %q", c.name, c.stored, c.source, got, c.want)

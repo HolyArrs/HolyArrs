@@ -82,7 +82,7 @@ func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rules mediaf
 				return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for "+w.this)
 			case len(editions) > 1:
 				return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for "+w.sel)
-			case importer.EditionKey(editions[0]) == importer.EditionKey(w.edition):
+			case releasename.IsEdition(editions[0], w.edition):
 				v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches " + w.this})
 			default:
 				return refuseCopyChoice(v, "edition_wrong", "edition does not match "+w.sel)

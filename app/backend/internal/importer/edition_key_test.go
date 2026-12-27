@@ -21,7 +21,7 @@ func TestIsEditionWording(t *testing.T) {
 		{"Extended Edition", "Extended", true}, {"The Final Cut", "Final Cut", true}, {"Director’s Cut", "Directors Cut", true},
 		{"Final.Cut", "Final Cut", true}, {"25th Anniversary Edition", "Anniversary", true}, {"Original Theatrical Cut", "Theatrical", true},
 		{"Workprint", "workprint", true}, {"Édition Spéciale", "édition spéciale", true},
-		{"Final Cut", "Directors Cut", false}, {"Extended Remastered", "Extended", false}, {"Workprint", "", false}, {"", "Extended", false},
+		{"Final Cut", "Directors Cut", false}, {"Extended Remastered", "Extended", true}, {"Unrated Extended Cut", "Extended", true}, {"Extended", "Extended Remastered", false}, {"Workprint", "", false}, {"", "Extended", false},
 		{"Black and White Remastered", "Black and White", false},
 	} {
 		if releasename.IsEdition(c.edition, c.asked) != c.same {
@@ -44,8 +44,8 @@ func TestEditionFileNameKeepsOneTag(t *testing.T) {
 }
 
 // #3007: a copy added before its tag was read (stored "") is not replaced by
-// another cut before the next rescan. A tag that names no known cut, or
-// several, holds back nothing, and a confirmed edition counts word for word.
+// another cut before the next rescan. A tag that names no known cut holds
+// back nothing, and a confirmed edition counts word for word.
 func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 	const plain, r = "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", ".1080p.WEB.H264-HOLYARRS"
 	for _, c := range []struct {
@@ -58,7 +58,8 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		{tag: "4K Restoration", release: plain, replaced: true},
 		{tag: "Workprint", release: plain, replaced: true},
 		{tag: "2019 Remastered", release: plain, replaced: true},
-		{tag: "Extended Directors Cut", release: plain, replaced: true},
+		{tag: "Unrated Extended Cut", release: plain},
+		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended" + r, replaced: true},
 		{tag: "4K", confirmed: "Theatrical Cut", release: "Dune.Part.Two.2024.Extended" + r},
 		{tag: "4K", confirmed: "Black and White Remastered", release: plain},
 	} {
@@ -88,6 +89,25 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		}
 		if replaced := old.State != "present"; replaced != c.replaced {
 			t.Errorf("{edition-%s} %q: old copy is %s", c.tag, c.confirmed, old.State)
+		}
+	}
+}
+
+// #3007: a Version that asks for an edition takes a file whose tag words it
+// longer, and one whose Release does, but no other cut.
+func TestVersionTakesATagsWording(t *testing.T) {
+	v := mediafiles.Version{Edition: "Extended"}
+	for _, c := range []struct {
+		file, release string
+		ok            bool
+	}{
+		{"M (2010) {edition-Ultimate Extended Edition}.mkv", "M.2010.Extended.1080p.WEB-G", true},
+		{"M (2010) {edition-Ultimate Extended Edition}.mkv", "", true},
+		{"M (2010) {edition-Final Cut}.mkv", "", false},
+		{"M (2010) {edition-Workprint}.mkv", "M.2010.Extended.1080p.WEB-G", false},
+	} {
+		if why := copyRefusal(v, c.file, c.release, "", map[string]any{}); (why == "") != c.ok {
+			t.Errorf("%s from %q: %q", c.file, c.release, why)
 		}
 	}
 }
