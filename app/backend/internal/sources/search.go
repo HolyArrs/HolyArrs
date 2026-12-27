@@ -550,14 +550,14 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 		}
-		// Still nothing for an episode that has no file: the last try.
+		// Still nothing for an episode with no file, or a person's list: the last try.
 		if isShow && words == "" && got.answered > 0 && (show || (gone || !c.hasFile) && (handSearch || s.lastTries.due(slotID, from, now))) {
 			done := func() bool {
 				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
 			}
 			ask := func(x Query) ([]found, error) {
 				more, _, n, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
-				s.lastTries.made(slotID, n, now)
+				s.lastTries.made(slotID, n, show, now)
 				return more, err
 			}
 			take := func(more []found) error {

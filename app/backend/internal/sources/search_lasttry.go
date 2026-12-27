@@ -25,7 +25,8 @@ var yearEnd = regexp.MustCompile(`\s*\((?:19|20)\d\d\)$`)
 // (absolute order asks it in the first search; a daily show has none to ask).
 // It is asked under the show's own name when that is plain letters, and not at
 // all when another Library show carries the name: "Name - 02" says nothing
-// about which of the two it is.
+// about which of the two it is. A year in the name stays in the text: the name
+// has it because another show goes by the same name, in the Library or not.
 func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlot) []Query {
 	named := q // with its other names: an anime is often listed under its romanised one
 	named.byName, named.slots = true, nil
@@ -81,18 +82,20 @@ type lastTries struct {
 
 // due says whether an automatic search of the Slot, which was in the state
 // from, makes the last try: the first time, then once a week. After a failed
-// or turned down copy it always does, as another one is needed now.
+// or turned down copy it always does, as another one is needed now (see forget
+// for one that comes by way of a season search).
 func (l *lastTries) due(slotID int64, from mediafiles.SlotState, now time.Time) bool {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	at, made := l.at[slotID]
-	return from != mediafiles.SlotWanted || !made || now.Sub(at).Abs() >= lastTryEvery
+	return from == mediafiles.SlotFailed || from == mediafiles.SlotRejected || !made || now.Sub(at).Abs() >= lastTryEvery
 }
 
-// made notes a last try that asked so many Sources, unless that is none, and
-// forgets those long past.
-func (l *lastTries) made(slotID int64, asked int, now time.Time) {
-	if asked == 0 {
+// made notes a last try that asked so many Sources, and forgets those long
+// past. One that asked none is not noted, nor one for a person's list: a list
+// takes nothing, so the next automatic search still has to look.
+func (l *lastTries) made(slotID int64, asked int, list bool, now time.Time) {
+	if asked == 0 || list {
 		return
 	}
 	l.mu.Lock()
@@ -102,6 +105,13 @@ func (l *lastTries) made(slotID int64, asked int, now time.Time) {
 	}
 	maps.DeleteFunc(l.at, func(_ int64, at time.Time) bool { return now.Sub(at) >= lastTryEvery })
 	l.at[slotID] = now
+}
+
+// forget lets the next automatic search of a Slot make the last try.
+func (l *lastTries) forget(slotID int64) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	delete(l.at, slotID)
 }
 
 // errNotAsked is a last try a Source was left out of: nothing was sent, so it

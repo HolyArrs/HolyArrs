@@ -118,7 +118,11 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 				continue
 			}
 			if q.byName && !slowsDown(err) {
-				answered++ // it was asked, and an extra search it can't do is no fault
+				// An extra search it can't do is no fault. One that was only out
+				// of reach is asked again next time.
+				if failWhy(err) != KindDown {
+					answered++
+				}
 				continue
 			}
 			failures = append(failures, src.Name+": "+err.Error())

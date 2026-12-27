@@ -523,6 +523,10 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 	n := 0
 	start := time.Now().UTC()
 	for _, e := range eps {
+		// The season search has put a failed or turned down Slot back to wanted.
+		if e.sl.State == mediafiles.SlotFailed || e.sl.State == mediafiles.SlotRejected {
+			s.lastTries.forget(e.sl.ID)
+		}
 		params := map[string]any{}
 		key := "search_slot:" + strconv.FormatInt(e.sl.ID, 10)
 		if hand {
