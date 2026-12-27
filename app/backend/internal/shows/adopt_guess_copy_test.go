@@ -2,6 +2,7 @@ package shows
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -86,5 +87,15 @@ func TestShowGuessIsNoCopy(t *testing.T) {
 	}
 	if c := again(); c.Status != "in_library" || c.TitleID == 0 {
 		t.Errorf("after: %+v", c.Status)
+	}
+	// A folder without a video brings no copy either.
+	if err := os.RemoveAll(filepath.Join(other.Path, "Lab Show (2025)", "Season 1")); err != nil {
+		t.Fatal(err)
+	}
+	if p, err := PlanShowAdoptFrom(ctx, s.Read(), svc.Shows, other.ID, ""); err != nil || byFolder(p)["Lab Show (2025)"].Status != "in_library" {
+		t.Errorf("empty: %+v %v", byFolder(p)["Lab Show (2025)"].Status, err)
+	}
+	if res, _ := svc.Adopt(ctx, other.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}}, domain.System); res[0].Error == "" {
+		t.Errorf("empty: %+v", res[0])
 	}
 }

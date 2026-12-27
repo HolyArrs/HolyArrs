@@ -31,7 +31,7 @@ func TestAdoptTakesThePlaceOfAnEmptyCopy(t *testing.T) {
 	if c.Status != "version" || c.replaces == 0 {
 		t.Fatalf("status %q replaces %d", c.Status, c.replaces)
 	}
-	if err := svc.AdoptVersion(ctx, other, id, "Dune 2160p", domain.System); err != nil {
+	if err := svc.AdoptVersion(ctx, other, id, "Dune 2160p", false, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	vs := versionsOf(t, s, id)

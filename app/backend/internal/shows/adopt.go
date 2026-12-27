@@ -492,7 +492,7 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {
 		// In the Library from another Library folder: this one is another Version.
 		r.TitleID = dup.TitleID
-		return r, s.AdoptVersion(ctx, lf, dup.TitleID, c.Folder, by)
+		return r, s.AdoptVersion(ctx, lf, dup.TitleID, c.Folder, c.FromMove, by)
 	}
 	if err != nil {
 		return r, err

@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -309,6 +310,52 @@ func TestChosenCopyOutlivesDoubt(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+// A folder without a video brings no copy, which would only be searched for,
+// except in the move from an old app. A folder of which nothing is recorded
+// (a hard link of the File) is not said to be.
+func TestNothingToCopy(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	main, pr4k := addFolder(t, s), fourKRules(t, s)
+	uhd, err := AddFolder(ctx, s, FolderInput{Path: t.TempDir(), Kind: "movie", Label: "Movies 4K", DefaultPickRules: &pr4k}, nil, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("949", "Heat", 1995, "")}}
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	writeFile(t, filepath.Join(main.Path, "Heat (1995)", "Heat.mkv"), "h")
+	res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949"}}, domain.System)
+	id := res[0].TitleID
+	writeFile(t, filepath.Join(uhd.Path, "Heat (1995)", "Heat.en.srt"), "s")
+	writeFile(t, filepath.Join(uhd.Path, "Heat extras", "Trailers", "Heat.mkv"), "t")
+	p, err := PlanAdopt(ctx, s.Read(), md, uhd.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c := byFolder(p)["Heat (1995)"]; c.Status != "in_library" || c.TitleID != id {
+		t.Errorf("scan: %+v", c)
+	}
+	for _, folder := range []string{"Heat (1995)", "Heat extras"} {
+		if r, _ := svc.Adopt(ctx, uhd.ID, []AdoptChoice{{Folder: folder, TMDB: "949"}}, domain.System); r[0].Error == "" || len(versionsOf(t, s, id)) != 1 {
+			t.Errorf("%s: %+v, %d copies", folder, r[0], len(versionsOf(t, s, id)))
+		}
+	}
+	twin := filepath.Join(main.Path, "Heat twin", "Heat.mkv")
+	writeFile(t, twin, "x")
+	if err := os.Remove(twin); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Link(filepath.Join(main.Path, "Heat (1995)", "Heat.mkv"), twin); err != nil {
+		t.Skip("no hard links here")
+	}
+	if r, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Heat twin", TMDB: "949"}}, domain.System); r[0].ExtraCopies || r[0].Error == "" {
+		t.Errorf("hard link: %+v", r[0])
+	}
+	if r, _ := svc.Adopt(ctx, uhd.ID, []AdoptChoice{{Folder: "Heat (1995)", TMDB: "949", FromMove: true}}, domain.System); r[0].Error != "" || len(versionsOf(t, s, id)) != 2 {
+		t.Errorf("move: %+v", r[0])
 	}
 }
 
