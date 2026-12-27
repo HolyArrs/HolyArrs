@@ -94,7 +94,7 @@ func TestMapEpisodeFilesNumberNamesStrict(t *testing.T) {
 		{"a part the show lacks", xfiles, map[string]fileWant{
 			"Lab Show - S06E05 - Dreamland (3) WEBDL-1080p.mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 		{"a part of another story", xfiles, map[string]fileWant{
-			"Lab Show - S06E05 - Triangle (2) WEBDL-1080p.mkv": {eps: []string{"S06E06"}, check: checkByName}}},
+			"Lab Show - S06E05 - Triangle (2) WEBDL-1080p.mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 		{"a cut name that is only the start of the name", numberNamed(6, map[int]string{11: "Iffy...", 12: "If Only"}), map[string]fileWant{
 			"Lab Show - S06E11 - If… WEBDL-1080p.mkv": {check: checkDisagree, why: "which no episode here is called"}}},
 		{"a number name that is another episode's number", numberNamed(7, map[int]string{8: "100", 9: "101"}), map[string]fileWant{
