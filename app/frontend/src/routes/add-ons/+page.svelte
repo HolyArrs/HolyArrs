@@ -322,14 +322,19 @@
 	{@const src = pluginIcon(p, size)}{#if src && !broken.has(src)}<img class="pic" {src} alt="" width={size} height={size} style:--pic={size + 'px'} onerror={() => broken.add(src)} />{:else}<span class="pic none" aria-hidden="true" style:--pic={size + 'px'}>{shownName(p).slice(0, 1)}</span>{/if}
 {/snippet}
 
+<!-- Who made it; nothing when the plugin's details could not be loaded, never our own name in its place. -->
+{#snippet who(p: Plugin)}
+	{@const dev = developers(p)[0] || p.author}
+	{#if dev}<Avatar name={dev} src={devPicture(dev)} bare={isProject(dev)} size={16} /><span class="bn" dir="auto">{p.author || dev}</span>{/if}
+{/snippet}
+
 {#snippet card(p: Plugin)}
 	{@const nm = shownName(p)}
-	{@const dev = developers(p)[0]}
 	<TileCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
 		{#snippet icon()}{@render logo(p, 64)}{/snippet}
 		{#snippet name()}{shownName(p)}<span class="tin">{@render tags(p)}</span>{/snippet}
 		{#snippet about()}<span class="tdown" aria-hidden="true">{@render tags(p, true)}</span><span class="otext">{pluginAbout(p)}</span>{/snippet}
-		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet by()}{@render who(p)}{/snippet}
 		{#snippet chips()}{@render footChips(p)}{/snippet}
 		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
 		{#snippet extra()}
@@ -343,12 +348,11 @@
 
 {#snippet big(p: Plugin)}
 	{@const nm = shownName(p)}
-	{@const dev = developers(p)[0]}
 	<LargeCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
 		{#snippet media()}{@render logo(p, 72)}{/snippet}
 		{#snippet name()}{nm}{@render tags(p)}{/snippet}
 		{#snippet about()}{pluginAbout(p)}{/snippet}
-		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet by()}{@render who(p)}{/snippet}
 		{#snippet chips()}{@render footChips(p)}{/snippet}
 		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
 		{#snippet extra()}
@@ -399,13 +403,12 @@
 
 {#snippet row(p: Plugin)}
 	{@const nm = shownName(p)}
-	{@const dev = developers(p)[0]}
 	<ListRow label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} tint={(n) => tint(n, pluginIcon(p))}>
 		{#snippet icon()}{@render logo(p, 32)}{/snippet}
 		{#snippet name()}{nm}{@render tags(p)}{/snippet}
 		{#snippet about()}{pluginAbout(p)}{/snippet}
 		{#snippet cat()}{categoryLabel(categoryOf(p))}{/snippet}
-		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet by()}{@render who(p)}{/snippet}
 		{#snippet ver()}<span class="mono" title={shownVersion(p)}>{shownVersion(p)}</span>{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}{/snippet}
 		{#snippet dl()}{#if p.stats?.downloads != null}<span data-testid="plugin-downloads" title={t(p.stats.downloads === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(p.stats.downloads, appLocale()) })}>{shortCount(p.stats.downloads, appLocale())}</span>{/if}{/snippet}
 		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}

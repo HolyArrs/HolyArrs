@@ -130,8 +130,8 @@
 		</ul>
 	{:else if devs.length}
 		<a class="dev" href={devLink(devs[0])} target="_blank" rel="noopener noreferrer"><Avatar name={devs[0]} src={devPicture(devs[0])} bare={isProject(devs[0])} size={20} />{devs[0]}</a>
-	{:else}
-		{#if (p.author || 'HolyArrs').toLowerCase() === 'holyarrs'}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else}<span class="dev"><Avatar name={p.author ?? ''} src={devPicture(p.author ?? '')} bare={isProject(p.author ?? '')} size={20} />{p.author}</span>{/if}
+	{:else if p.author}
+		{#if isProject(p.author)}<a class="dev" href={devLink('HolyArrs')} target="_blank" rel="noopener noreferrer"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={20} />HolyArrs</a>{:else}<span class="dev"><Avatar name={p.author} src={devPicture(p.author)} size={20} />{p.author}</span>{/if}
 	{/if}
 {/snippet}
 
