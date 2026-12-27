@@ -34,16 +34,13 @@ async function positionOf(el: Locator) {
 	return el.evaluate((node) => node.scrollTop);
 }
 
-test.beforeEach(async ({ page }) => {
-	await signIn(page, owner());
-});
-
 test('Back to Requests waits for cards and a new visit starts at the top', async ({ page, isMobile }) => {
 	const read = lateRead();
 	await page.route('**/api/v1/asks?limit=200', async (route) => {
 		await read.wait();
 		await route.fulfill({ json: { asks: requests }, headers: { 'cache-control': 'no-store' } });
 	});
+	await signIn(page, owner());
 	await page.goto('/requests');
 	const request = page.locator('[data-ask="31"]');
 	await request.scrollIntoViewIfNeeded();
@@ -55,6 +52,7 @@ test('Back to Requests waits for cards and a new visit starts at the top', async
 	expect(saved).toBeGreaterThan(500);
 	await detail.click();
 	await expect(page).toHaveURL(/\/library\/1(?:\?|$)/);
+	await expect(request).toHaveCount(0);
 
 	read.hold();
 	try {
@@ -69,6 +67,7 @@ test('Back to Requests waits for cards and a new visit starts at the top', async
 
 	await page.goForward();
 	await expect(page).toHaveURL(/\/library\/1(?:\?|$)/);
+	await expect(request).toHaveCount(0);
 	await navLink(page, '/requests');
 	await expect(page).toHaveURL(/\/requests$/);
 	await expect(request).toBeAttached();
@@ -81,6 +80,8 @@ test('Back to Downloads restores the table offset and a new visit starts at the 
 		await read.wait();
 		await route.fulfill({ json: { downloads }, headers: { 'cache-control': 'no-store' } });
 	});
+	// Home reads the same Downloads answer as the table.
+	await signIn(page, owner());
 	await navLink(page, '/downloads');
 	const table = page.getByTestId('dl-listbox');
 	await expect(page.getByTestId('dl-line').first()).toBeVisible();
@@ -105,6 +106,7 @@ test('Back to Downloads restores the table offset and a new visit starts at the 
 	expect(saved).toBeGreaterThan(500);
 	await detail.click();
 	await expect(page).toHaveURL(/\/library\/1(?:\?|$)/);
+	await expect(table).toHaveCount(0);
 
 	read.hold();
 	try {
@@ -120,6 +122,7 @@ test('Back to Downloads restores the table offset and a new visit starts at the 
 
 	await page.goForward();
 	await expect(page).toHaveURL(/\/library\/1(?:\?|$)/);
+	await expect(table).toHaveCount(0);
 	await navLink(page, '/downloads');
 	await expect(page).toHaveURL(/\/downloads$/);
 	await expect(page.getByTestId('dl-line').first()).toBeVisible();
