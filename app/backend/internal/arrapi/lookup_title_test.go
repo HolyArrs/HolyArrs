@@ -151,7 +151,7 @@ func TestLookupByTitleAsksTheBestMatchesFirst(t *testing.T) {
 	h := &handler{Deps: Deps{Store: rig.st}}
 	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tvdb:10", metadata.Show{Name: "Kept", Seasons: []metadata.Season{{Number: 4}}})
 	slow := &numbered{quick: 1}
-	list := slow.lookup(t, h, 500*time.Millisecond)
+	list := slow.lookup(t, h, 3*time.Second)
 	if !slices.Equal(slow.asked, []int{1, 2, 3, 4, 5, 6, 7, 8, 9}) {
 		t.Fatalf("asked %v", slow.asked)
 	}
@@ -179,6 +179,43 @@ func TestLookupByTitleSparesTheTVDB(t *testing.T) {
 		}
 		if len(list[9].Seasons) != 1 || len(list[10].Seasons) != 0 || list[10].IDs["tvdb"] != "11" {
 			t.Fatalf("%+v %+v", list[9], list[10])
+		}
+	}
+}
+
+// An answer kept for longer than a day gives way to the source's new one,
+// ids too, and stands when the source fails.
+func TestLookupByTitleReplacesAnOldKeptAnswer(t *testing.T) {
+	for _, c := range []struct {
+		down bool
+		want int64
+	}{{false, 200}, {true, 100}} {
+		rig := newHookRig(t)
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			switch {
+			case r.URL.Path == "/3/search/tv":
+				_, _ = w.Write([]byte(`{"results":[{"id":7,"name":"Moved"}]}`))
+			case c.down:
+				w.WriteHeader(http.StatusNotFound)
+			default:
+				_, _ = w.Write([]byte(`{"id":7,"name":"Moved","external_ids":{"tvdb_id":200},"seasons":[{"season_number":1}]}`))
+			}
+		}))
+		defer srv.Close()
+		old, _ := json.Marshal(metadata.Kept[metadata.Show]{At: time.Now().Add(-25 * time.Hour),
+			V: metadata.Show{IDs: map[string]string{"tvdb": "100"}, Seasons: []metadata.Season{{Number: 1}}}})
+		if err := (metadata.LookupCache{Store: rig.st}).Put(context.Background(), "arrseries|tmdb:7", old, time.Now(), time.Now().Add(time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+		tmdb := &metadata.TMDB{BaseURL: srv.URL + "/3", Access: func(context.Context) (string, error) { return "k", nil }, Gap: time.Millisecond}
+		app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tmdb": tmdb}}})
+		var got []struct {
+			TvdbID  int64 `json:"tvdbId"`
+			Seasons []any `json:"seasons"`
+		}
+		rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=moved")
+		if err := json.Unmarshal(rec.Body.Bytes(), &got); err != nil || len(got) != 1 || got[0].TvdbID != c.want || len(got[0].Seasons) != 1 {
+			t.Fatalf("down %v, want %d: %s", c.down, c.want, rec.Body)
 		}
 	}
 }

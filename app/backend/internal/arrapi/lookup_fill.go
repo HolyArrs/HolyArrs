@@ -1,6 +1,7 @@
 package arrapi
 
 import (
+	"cmp"
 	"context"
 	"sync"
 	"time"
@@ -35,40 +36,47 @@ type showSummarizer interface {
 func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []int) {
 	ctx, cancel := context.WithTimeout(ctx, lookupWait)
 	defer cancel()
-	var ask []*metadata.Show
+	places = places[:min(len(places), lookupMost)]
+	details := make([]*metadata.Show, len(places))
+	var ask []int
 	for n, i := range places {
 		sh := &list[i]
-		if n >= lookupMost || sh.Source == "tvdb" && n >= lookupMostTVDB {
+		if sh.Source == "tvdb" && n >= lookupMostTVDB {
 			break
 		}
 		if sh.IDs[sh.Source] == "" || len(sh.Seasons) > 0 || len(sh.Episodes) > 0 {
 			continue
 		}
 		kept, have := metadata.LoadKept[metadata.Show](ctx, h.Store, lookupKey(sh))
-		if !have || time.Since(kept.At) >= lookupFresh {
-			ask = append(ask, sh)
-		}
 		if have {
-			mergeShow(sh, kept.V)
+			details[n] = &kept.V // an old one stands until the source answers
+		}
+		if !have || time.Since(kept.At) >= lookupFresh {
+			ask = append(ask, n)
 		}
 	}
 	var wg sync.WaitGroup
-	defer wg.Wait()
 	turns := make(chan struct{}, lookupAtOnce)
-	for _, sh := range ask {
+	for _, n := range ask {
 		select {
 		case turns <- struct{}{}:
 		case <-ctx.Done():
 		}
 		if ctx.Err() != nil {
-			return
+			break
 		}
 		wg.Go(func() {
 			defer func() { <-turns }()
-			if full, ok := h.showDetails(ctx, sh); ok {
-				mergeShow(sh, full)
+			if full, ok := h.showDetails(ctx, &list[places[n]]); ok {
+				details[n] = &full
 			}
 		})
+	}
+	wg.Wait()
+	for n, full := range details {
+		if full != nil {
+			mergeShow(&list[places[n]], *full)
+		}
 	}
 }
 
@@ -109,35 +117,22 @@ func (h *handler) showDetails(ctx context.Context, sh *metadata.Show) (metadata.
 	return full, true
 }
 
-// mergeShow puts the details onto a search result. The name and year stay
-// as the search found them, but TheTVDB's search names a show in its original
-// language and its details in English, the name the add uses.
+// mergeShow adds what the search left out. TheTVDB's search names a show in
+// its original language and its details in English, the name the add uses.
 func mergeShow(sh *metadata.Show, full metadata.Show) {
-	name, year, ids := sh.Name, sh.Year, sh.IDs
+	if sh.Source == "tvdb" {
+		sh.Name, sh.Overview = cmp.Or(full.Name, sh.Name), cmp.Or(full.Overview, sh.Overview)
+	}
 	for k, v := range full.IDs {
-		if ids[k] == "" {
-			ids[k] = v
-		}
+		sh.IDs[k] = cmp.Or(sh.IDs[k], v)
 	}
-	if sh.Source == "tvdb" && full.Name != "" {
-		name = full.Name
-		if full.Overview != "" {
-			sh.Overview = full.Overview
-		}
-	}
-	source, status, poster, backdrop, overview := sh.Source, sh.Status, sh.Poster, sh.Backdrop, sh.Overview
-	*sh = full
-	sh.Name, sh.Year, sh.IDs, sh.Source = name, year, ids, source
-	if sh.Status == "" {
-		sh.Status = status
-	}
-	if poster != "" {
-		sh.Poster = poster
-	}
-	if backdrop != "" {
-		sh.Backdrop = backdrop
-	}
-	if overview != "" {
-		sh.Overview = overview
+	sh.Seasons, sh.Status = full.Seasons, cmp.Or(full.Status, sh.Status)
+	sh.Year, sh.Runtime = cmp.Or(sh.Year, full.Year), cmp.Or(sh.Runtime, full.Runtime)
+	sh.Overview, sh.Rating = cmp.Or(sh.Overview, full.Overview), cmp.Or(sh.Rating, full.Rating)
+	sh.Network, sh.AirTime = cmp.Or(sh.Network, full.Network), cmp.Or(sh.AirTime, full.AirTime)
+	sh.Poster, sh.Backdrop = cmp.Or(sh.Poster, full.Poster), cmp.Or(sh.Backdrop, full.Backdrop)
+	sh.Votes, sh.Score = cmp.Or(sh.Votes, full.Votes), cmp.Or(sh.Score, full.Score)
+	if len(sh.Genres) == 0 {
+		sh.Genres = full.Genres
 	}
 }
