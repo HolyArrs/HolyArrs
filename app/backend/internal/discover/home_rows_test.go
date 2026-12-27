@@ -172,6 +172,123 @@ func TestHomeArrivalsCountsOnlyNewFiles(t *testing.T) {
 	}
 }
 
+// A better copy of an episode or movie you already had is not new on Just
+// arrived: it keeps the time its first copy came in, also once the copy is
+// itself older than two weeks. The same holds for one downloaded again after
+// its file was deleted, which leaves a gone file like a replace by hand.
+func TestHomeArrivalsBetterCopyIsNotNew(t *testing.T) {
+	t.Parallel()
+	s := homeStore(t)
+	f := homeFixture{t, s}
+	now := time.Now()
+	old, fresh, days := now.AddDate(0, 0, -90), now.Add(-time.Hour), now.AddDate(0, 0, -3)
+	aired := now.AddDate(0, 0, -100)
+	// older adds the copy a better one replaced, still naming its Slot: an
+	// upgrade marks it replaced, a replace by hand gone.
+	older := func(v mediafiles.Version, sl mediafiles.Slot, name, state string) {
+		f.write(func(ins func(string, any)) {
+			ins("files", &mediafiles.File{SlotIDs: []int64{sl.ID}, VersionID: v.ID, RelativePath: name, AddedAt: old,
+				Origin: "imported", PlacedBy: "move", Role: "main", State: state})
+		})
+	}
+	replaced := func(v mediafiles.Version, sl mediafiles.Slot, name string) { older(v, sl, name, "replaced") }
+
+	up, upv := f.title("movie", "Upgraded Movie")
+	replaced(upv, f.item(mediafiles.Item{TitleID: up.ID, Kind: "movie"}, upv, &fresh, "in_library"), "up-old.mkv")
+
+	byHand, byHandv := f.title("movie", "Replaced By Hand")
+	older(byHandv, f.item(mediafiles.Item{TitleID: byHand.ID, Kind: "movie"}, byHandv, &fresh, "in_library"), "hand-old.mkv", "gone")
+
+	band, bandv := f.title("artist", "Upgraded Band")
+	album := f.part(band, "album", nil, "Lossless Now")
+	replaced(bandv, f.item(mediafiles.Item{TitleID: band.ID, PartID: &album, Kind: "track"}, bandv, &fresh, "in_library"), "track-old.mp3")
+
+	// Upgraded 20 days ago, first had 90 days ago: behind a first copy from 30.
+	aged, agedv := f.title("movie", "Aged Upgrade")
+	twenty, thirty := now.AddDate(0, 0, -20), now.AddDate(0, 0, -30)
+	replaced(agedv, f.item(mediafiles.Item{TitleID: aged.ID, Kind: "movie"}, agedv, &twenty, "in_library"), "aged-old.mkv")
+	month, monthv := f.title("movie", "Month Old")
+	f.item(mediafiles.Item{TitleID: month.ID, Kind: "movie"}, monthv, &thirty, "in_library")
+
+	// Only main files count: an older subtitle naming the Slot does not.
+	subbed, subbedv := f.title("movie", "Old Subtitle")
+	ss := f.item(mediafiles.Item{TitleID: subbed.ID, Kind: "movie"}, subbedv, &days, "in_library")
+	f.write(func(ins func(string, any)) {
+		ins("files", &mediafiles.File{SlotIDs: []int64{ss.ID}, VersionID: subbedv.ID, RelativePath: "old.srt", AddedAt: old,
+			Origin: "imported", PlacedBy: "move", Role: "subtitle", State: "gone"})
+	})
+
+	// A deleted Slot's id given out again: an older copy that named it, in
+	// another Version or written before the new Slot existed, is not its.
+	across, acrossv := f.title("movie", "Reused Elsewhere")
+	as := f.item(mediafiles.Item{TitleID: across.ID, Kind: "movie"}, acrossv, &days, "in_library")
+	same, samev := f.title("movie", "Reused Here")
+	sameSlot := f.item(mediafiles.Item{TitleID: same.ID, Kind: "movie"}, samev, &days, "in_library")
+	older(upv, as, "elsewhere-old.mkv", "gone")
+	older(samev, sameSlot, "here-old.mkv", "gone")
+	f.exec("UPDATE files SET updated_at = ? WHERE relative_path = 'here-old.mkv'", database.FormatTime(old))
+
+	first, firstv := f.title("movie", "First Copy")
+	f.item(mediafiles.Item{TitleID: first.ID, Kind: "movie"}, firstv, &days, "in_library")
+
+	// A first 4K copy of a movie you had in the main Version.
+	k, kv := f.title("movie", "Four K")
+	ks := f.item(mediafiles.Item{TitleID: k.ID, Kind: "movie"}, kv, &old, "in_library")
+	f.write(func(ins func(string, any)) {
+		fourK := mediafiles.Version{TitleID: k.ID, Label: "4K", LibraryFolderID: 1, PickRulesID: 1, FolderName: "Four K 4K"}
+		ins("versions", &fourK)
+		file := mediafiles.File{VersionID: fourK.ID, RelativePath: "k4.mkv", AddedAt: fresh, Origin: "imported", PlacedBy: "move", Role: "main", State: "present"}
+		ins("files", &file)
+		ins("slots", &mediafiles.Slot{ItemID: ks.ItemID, VersionID: fourK.ID, State: "in_library", FileID: &file.ID})
+	})
+
+	// Episode 1 got a better copy, episode 2 its first one.
+	sh, shv := f.title("show", "Mixed Show")
+	s1 := f.part(sh, "season", homeNum(1), "Season 1")
+	e1 := f.item(mediafiles.Item{TitleID: sh.ID, PartID: &s1, Kind: "episode", AirDate: &aired, Numbers: mediafiles.Numbers{Season: homeNum(1), Episode: homeNum(1)}}, shv, &fresh, "in_library")
+	replaced(shv, e1, "mixed-e1-old.mkv")
+	f.item(mediafiles.Item{TitleID: sh.ID, PartID: &s1, Kind: "episode", AirDate: &aired, Numbers: mediafiles.Numbers{Season: homeNum(1), Episode: homeNum(2)}}, shv, &fresh, "in_library")
+
+	only, onlyv := f.title("show", "Only Upgrades")
+	o1 := f.part(only, "season", homeNum(1), "Season 1")
+	oe := f.item(mediafiles.Item{TitleID: only.ID, PartID: &o1, Kind: "episode", AirDate: &aired, Numbers: mediafiles.Numbers{Season: homeNum(1), Episode: homeNum(1)}}, onlyv, &fresh, "in_library")
+	replaced(onlyv, oe, "only-e1-old.mkv")
+
+	cards, err := homeArrivals(context.Background(), s.Read(), "t.state != 'removed'", nil, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, w := range []struct {
+		id   int64
+		line string
+	}{
+		{up.ID, "Movie"},
+		{byHand.ID, "Movie"},
+		{band.ID, "Music"},
+		{first.ID, "New movie"},
+		{subbed.ID, "New movie"},
+		{across.ID, "New movie"},
+		{same.ID, "New movie"},
+		{k.ID, "Movie"},
+		{sh.ID, "S1 · 1 new episode"},
+		{only.ID, "Show"},
+	} {
+		if got := homeCardOf(cards, w.id); got == nil || got.Line != w.line {
+			t.Errorf("title %d: %+v, want line %q", w.id, got, w.line)
+		}
+	}
+	at := map[int64]int{}
+	for i, c := range cards {
+		at[c.TitleID] = i
+	}
+	if at[first.ID] > at[up.ID] || at[first.ID] > at[k.ID] {
+		t.Errorf("better copies from today come before a first copy from 3 days ago: %v", at)
+	}
+	if at[month.ID] > at[aged.ID] {
+		t.Errorf("a better copy from 20 days ago comes before a first copy from 30 days ago: %v", at)
+	}
+}
+
 // Coming soon and New season show the day an episode really airs. A
 // day-only episode is stored as the next midnight UTC and must not read one
 // day late; a timed one is shown on the server's local day. A movie already
