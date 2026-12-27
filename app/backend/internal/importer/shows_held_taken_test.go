@@ -420,7 +420,7 @@ func TestStuckOldCopyLeavesNoSlotInLibraryWithoutAFile(t *testing.T) {
 	w := showSetup(t, []int{1}, ep(1))
 	id, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
 	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE slots SET state = CASE id WHEN ? THEN 'importing' ELSE 'in_library' END WHERE file_id = ?", w.slots[1], id)
+		_, err := tx.Exec("UPDATE slots SET state = CASE id WHEN ? THEN 'importing' ELSE 'in_library' END, good_enough = 1, last_reason = 'placed by hardlink' WHERE file_id = ?", w.slots[1], id)
 		return err
 	}); err != nil {
 		t.Fatal(err)
@@ -431,7 +431,41 @@ func TestStuckOldCopyLeavesNoSlotInLibraryWithoutAFile(t *testing.T) {
 	keptAside(t, w.s, w.lib, id, 100)
 	one, has1 := slotFile(t, w.s, w.slots[1])
 	two, has2 := slotFile(t, w.s, w.slots[2])
-	if has1 || has2 || one.State != mediafiles.SlotImporting || two.State != mediafiles.SlotWanted {
-		t.Fatalf("slots %s %s", one.State, two.State)
+	if has1 || has2 || one.State != mediafiles.SlotImporting || two.State != mediafiles.SlotWanted || two.GoodEnough || two.LastReason != nil {
+		t.Fatalf("slots %+v %+v", one, two)
+	}
+	if DropHeld(context.Background(), w.s, id, nil, domain.System) {
+		t.Fatal("delete at once took the only copy")
+	}
+	keptAside(t, w.s, w.lib, id, 100)
+}
+
+// Somebody gave the episode another file by hand after the cut. The retry for the
+// other episode does not take that file for the old copy.
+func TestShowRetryLeavesAFileImportedByHandSince(t *testing.T) {
+	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+	target := targets(t, w.s, w.dlID)[0].TargetPath
+	old, _ := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 100)
+	cutImport(t, w.s, w.dlID, "held")
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec("UPDATE files SET state = 'replaced', relative_path = relative_path || '#replaced-' || id WHERE id = ?", old); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE slots SET state = 'in_library', active_download_id = NULL WHERE id = ?", w.slots[1])
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	mine, rel := oldAt(t, w.s, w.lib, target, w.vID, w.slots[1], 500)
+	again(t, w.s, w.dlID)
+	f := w.file(t, mine)
+	if fi, err := os.Stat(target); err != nil || fi.Size() != 500 || f.State != "present" || f.RelativePath != rel {
+		t.Fatalf("the file imported by hand: %v %+v", err, f)
+	}
+	if sl, has := slotFile(t, w.s, w.slots[1]); !has || *sl.FileID != mine || sl.State != mediafiles.SlotInLibrary {
+		t.Fatalf("episode 1: %+v", sl)
+	}
+	if sl, has := slotFile(t, w.s, w.slots[2]); !has || sl.State != mediafiles.SlotInLibrary {
+		t.Fatalf("episode 2: %+v", sl)
 	}
 }
