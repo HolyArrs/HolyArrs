@@ -21,8 +21,6 @@ func TestIDMatch_OnlyWhatImportAccepts(t *testing.T) {
 	film := mediafiles.Title{ID: 1, Kind: "movie", Name: "Fantastic Four: Rise of the Silver Surfer", Year: &year, Aliases: []string{"Les 4 Fantastiques et le Surfer d'argent"}}
 	ninjago := 2016
 	lego := mediafiles.Title{ID: 2, Kind: "movie", Name: "Day of the Departed", Year: &ninjago}
-	aired := 2011
-	show := mediafiles.Title{ID: 3, Kind: "show", Name: "Dragon Ball Super", Year: &aired}
 	for _, c := range []struct {
 		ti   mediafiles.Title
 		name string
@@ -33,9 +31,6 @@ func TestIDMatch_OnlyWhatImportAccepts(t *testing.T) {
 		{film, "Les.Quatre.Fantastiques.2007.FRENCH.1080p.BluRay-GRP", releasename.Guess},
 		{film, "Fantastic.Four.Rise.of.the.Silver.Surfer.2007.1080p.BluRay-GRP", releasename.Sure},
 		{film, "Les.4.Fantastiques.et.le.Surfer.d'argent.2007.FRENCH.1080p-GRP", releasename.Sure},
-		{show, "[Judas] DBS - S01E05 (1080p)", releasename.Sure},
-		{show, "Dragon.Ball.Super.2015.S01E05.1080p.WEB-DL-GRP", releasename.Sure},
-		{show, "Some.Other.Cartoon.S01E05.1080p.WEB-DL-GRP", releasename.Guess},
 	} {
 		ref := &mediafiles.TitleRef{ID: c.ti.ID, Name: c.ti.Name, Kind: c.ti.Kind}
 		if m := idMatch(c.ti, ref, Item{Title: c.name}); m.Conf != c.want || m.Title == nil {

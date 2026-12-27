@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -39,7 +40,9 @@ func TestDubbedIsNotOriginal(t *testing.T) {
 		{"The.Lantern.Keepers.2021" + tail, "ja", nil, false, false},
 		{"The.Lantern.Keepers.2021.English.Dubbed" + tail, "ja", []string{"en"}, false, false},
 	} {
-		if v := judge(c.name, c.original, c.wanted, c.synced); (v.Outcome == "refused") != c.refused {
+		// The language reason alone: the Standard points also mark dubs down.
+		v := judge(c.name, c.original, c.wanted, c.synced)
+		if slices.ContainsFunc(v.Reasons, func(r Reason) bool { return r.Rule == "language" && r.Effect == "fail" }) != c.refused {
 			t.Errorf("%s original %q wanted %v synced %v: %s %+v", c.name, c.original, c.wanted, c.synced, v.Outcome, v.Reasons)
 		}
 	}

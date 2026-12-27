@@ -157,6 +157,8 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "Release names do not show " + mediafiles.LanguageName(unread) + " audio; inspected media decides at import"})
 		return v
+	case missing == original && len(p.Languages) == 0 && mediafiles.DubbedAway(p, original):
+		// A "Dubbed" name is not in the original language (#2843).
 	case (unclear || len(have) == 0) && strict && missing != original:
 		return refuseCopyChoice(v, "audio_language_unclear", "the name does not show "+mediafiles.LanguageName(missing)+" audio, and Search settings ask for names that show it")
 	case len(have) == 0:

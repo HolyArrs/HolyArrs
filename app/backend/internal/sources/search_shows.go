@@ -307,7 +307,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref})
 		byID := m.Title == nil && (f.byID || set.sameID(f.item))
 		if byID {
-			m = idMatch(set.ti, &tref, f.item)
+			m = mediafiles.Match{Title: &tref, Conf: releasename.Sure, Detail: tref.Name + " by the id the Source gives"}
 		}
 		ms[i], byIDs[i] = m, byID
 		if m.Title != nil && body.ReleasePolicy != "" {

@@ -6,7 +6,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// idMatch is the match of a release whose name matches no title and that the
+// idMatch is the match of a movie release whose name matches no title and that the
 // Source's id puts on this one. When the import would refuse a file of that
 // name, the release waits for a person to pick it: fetched on its own it would
 // only end up in Review (#2843).
