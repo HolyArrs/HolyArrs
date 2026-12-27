@@ -131,6 +131,21 @@ func TestLibraryBreaksTie(t *testing.T) {
 	if res, _ := svc.Adopt(ctx, main.ID, []AdoptChoice{{Folder: "Tony Two (2010)", TMDB: "502304"}}, domain.System); res[0].Error != "" {
 		t.Fatalf("adopt the other %+v", res)
 	}
+	// The first result has a copy in the scanned folder, the second none
+	// there: the order still stays.
+	other, err := TitleByTMDB(ctx, s.Read(), "502304")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.Exec("DELETE FROM versions WHERE id = ?", wait.ID); err != nil {
+			return err
+		}
+		_, err := database.Insert(tx, "versions", &mediafiles.Version{TitleID: other, LibraryFolderID: second.ID, Label: "Drive 2"}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if c := scan(second.ID); c.Match.TMDB != "502304" {
 		t.Fatalf("both in the Library: %+v", c)
 	}
