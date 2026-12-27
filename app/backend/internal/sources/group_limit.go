@@ -27,11 +27,9 @@ func (s *Searcher) sendGroupAuto(ctx context.Context, fresh []int64) {
 	s.groups.waiting = nil
 	for _, id := range slices.Compact(ids) {
 		// Read again each time: sent by hand, or the group or Source turned off meanwhile.
-		var sourceID int64
-		var wanted bool
 		var src domain.Source
-		if s.Store.Read().QueryRowContext(ctx, `SELECT g.source_id, g.sent_at IS NULL AND f.auto_download
-			FROM group_releases g JOIN followed_groups f ON f.id = g.group_id WHERE g.id = ?`, id).Scan(&sourceID, &wanted) != nil || !wanted ||
+		sourceID, wanted, err := queuedGroupRelease(ctx, s.Store.Read(), id)
+		if err != nil || !wanted ||
 			database.Get(ctx, s.Store.Read(), "sources", sourceID, &src) != nil || src.State == "disabled" {
 			continue
 		}

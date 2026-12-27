@@ -25,6 +25,13 @@ const picksSQL = `SELECT d.created_at AS at FROM downloads d JOIN releases r ON 
 		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id)
 	UNION ALL SELECT g.sent_at FROM group_releases g WHERE g.source_id = ? AND g.sent_at > ?`
 
+// downloadedSince reports whether the Release reached a Download after since.
+func downloadedSince(ctx context.Context, q database.Querier, releaseID int64, since string) (bool, error) {
+	var yes bool
+	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM downloads WHERE release_id = ? AND created_at > ?)", releaseID, since).Scan(&yes)
+	return yes, err
+}
+
 // picksSince counts a Source's picks after since.
 func picksSince(ctx context.Context, q database.Querier, sourceID int64, since string) (int, error) {
 	var n int

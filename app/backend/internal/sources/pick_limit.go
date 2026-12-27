@@ -75,12 +75,8 @@ func limitReached(ctx context.Context, q database.Querier, src domain.Source, no
 	// Room comes back when enough of the oldest picks leave the window.
 	until := now.Add(window)
 	if k := n - limit; k < stored {
-		var at string
-		if q.QueryRowContext(ctx, "SELECT at FROM ("+picksSQL+") ORDER BY at LIMIT 1 OFFSET ?",
-			src.ID, since, src.ID, since, src.ID, since, k).Scan(&at) == nil {
-			if t, err := time.Parse(database.TimeLayout, at); err == nil {
-				until = t.Add(window)
-			}
+		if t, err := pickAt(ctx, q, src.ID, since, k); err == nil {
+			until = t.Add(window)
 		}
 	}
 	// A second's margin, so the pick is really out of the window when the wait ends.
@@ -99,9 +95,7 @@ func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now tim
 // chosenAlready reports whether this Source's Release of that name is chosen
 // within the window, so another Slot taking it adds no pick.
 func (s *Searcher) chosenAlready(ctx context.Context, src domain.Source, name string, now time.Time) bool {
-	var yes bool
-	err := s.Store.Read().QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM releases WHERE source_id = ? AND name = ? AND state = 'chosen' AND updated_at > ?)",
-		src.ID, name, database.FormatTime(now.Add(-limitWindow(src)))).Scan(&yes)
+	yes, err := chosenSince(ctx, s.Store.Read(), src.ID, name, database.FormatTime(now.Add(-limitWindow(src))))
 	return err == nil && yes
 }
 
@@ -113,9 +107,8 @@ func onlyWaiting(picks []showPick, vs []mediafiles.Verdict) bool {
 // grabRoomTx refuses to choose a Release whose Source has no pick left, unless
 // the Release is counted already: chosen, or downloaded within the window.
 func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
-	var sourceID int64
-	var state string
-	if err := tx.QueryRowContext(ctx, "SELECT source_id, state FROM releases WHERE id = ?", releaseID).Scan(&sourceID, &state); err != nil || state == "chosen" {
+	sourceID, state, err := releaseSourceTx(ctx, tx, releaseID)
+	if err != nil || state == "chosen" {
 		return nil // a Release with no Source has no limit
 	}
 	var src domain.Source
@@ -123,9 +116,8 @@ func grabRoomTx(ctx context.Context, tx *sql.Tx, releaseID int64) error {
 		return nil
 	}
 	now := time.Now().UTC()
-	var counted bool
-	if err := tx.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM downloads WHERE release_id = ? AND created_at > ?)",
-		releaseID, database.FormatTime(now.Add(-limitWindow(src)))).Scan(&counted); err != nil || counted {
+	counted, err := downloadedSince(ctx, tx, releaseID, database.FormatTime(now.Add(-limitWindow(src))))
+	if err != nil || counted {
 		return err
 	}
 	if full := limitReached(ctx, tx, src, now, 0); full != nil {
@@ -183,13 +175,8 @@ func (s *Searcher) holdFull(ctx context.Context, err error, slotIDs []int64, rel
 	}
 	newWait := false
 	reason, _ := json.Marshal(mediafiles.Reason{Step: "wait", Rule: limitRule, Effect: "hold", Detail: full.why})
-	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		res, err := tx.ExecContext(ctx, `UPDATE releases SET verdict = json_insert(json_set(verdict, '$.reasons', coalesce(json_extract(verdict, '$.reasons'), json('[]'))), '$.reasons[#]', json(?))
-			WHERE id = ? AND NOT EXISTS (SELECT 1 FROM json_each(verdict, '$.reasons') WHERE json_extract(value, '$.rule') = ?)`, string(reason), releaseID, limitRule)
-		if err == nil {
-			n, _ := res.RowsAffected()
-			newWait = n > 0
-		}
+	if err := s.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		newWait, err = noteLimitWaitTx(ctx, tx, releaseID, string(reason))
 		return err
 	}); err != nil {
 		return err
