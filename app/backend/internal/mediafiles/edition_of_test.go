@@ -31,3 +31,18 @@ func TestEditionOf(t *testing.T) {
 		}
 	}
 }
+
+// #3007: a tag that names no cut never holds back a better file, but an
+// edition a person confirmed does, as before.
+func TestCopyCut(t *testing.T) {
+	const p = "M (2010)/M (2010) {edition-4K}.mkv"
+	if got := CopyCut(p, map[string]any{"edition": ""}); got != "" {
+		t.Errorf("a quality tag is the cut %q", got)
+	}
+	if got := CopyCut(p, map[string]any{"edition": "Black & Chrome", "edition_source": "confirmed"}); got != "Black & Chrome" {
+		t.Errorf("confirmed: %q", got)
+	}
+	if got := CopyCut("M (2010)/M (2010) {edition-Rogue Cut}.mkv", nil); got != "Rogue Cut" {
+		t.Errorf("a cut: %q", got)
+	}
+}

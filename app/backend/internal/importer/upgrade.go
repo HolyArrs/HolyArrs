@@ -9,7 +9,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -105,7 +104,12 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			if edition, _ := facts["edition"].(string); edition != "" {
 				newer.Edition = []string{edition}
 			}
-			if !SameCut(mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo), newer) {
+			old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo)
+			if SameCut(old, newer) {
+				if facts["edition"] == "" && CutKey(old) != "" {
+					facts["edition"], facts["edition_source"] = old, "name" // or the next plain Release could replace it
+				}
+			} else {
 				why = "the new edition differs from the copy in place; choose another Version"
 			}
 		}
@@ -159,27 +163,27 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 	return u, nil
 }
 
-// CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there. Nor does a tag's quality ("4K") or which anniversary it was.
-func CutKey(edition string) string {
-	return strings.Join(slices.DeleteFunc(strings.Fields(EditionKey(edition)), notACut.MatchString), " ")
+// CutKey is releasename.CutKey.
+func CutKey(edition string) string { return releasename.CutKey(edition) }
+
+// SameEdition says edition name is the one a Version asks for: the same
+// words, or a tag's longer name of the same cut.
+func SameEdition(name, asked string) bool {
+	return EditionKey(name) == EditionKey(asked) || CutKey(asked) != "" && CutKey(name) == CutKey(asked)
 }
 
-var notACut = regexp.MustCompile(`^(?:remaster(?:ed)?|digital(?:ly)?|restored|restoration|original|theatrical|release|criterion|` +
-	`[48]k|\d{3,4}p|ultra|u?hd|hdr|hdr10|dv|dolby|vision|sdr|atmos|remux|blu|ray|bluray|web|dl|webdl|webrip|[hx]26[45]|hevc|\d+(?:st|nd|rd|th))$`)
-
 // SameCut says a Release may replace a copy of edition old: old names no cut,
-// or the Release names that cut and no other. A tag's cut is free text, so a
-// word the parser does not know ("Ultimate", "Workprint") counts when the
-// Release has it after its year.
+// or the Release names the same one. A cut the parser does not know
+// ("Workprint") is looked for in the Release's name, after the year.
 func SameCut(old string, rel releasename.Result) bool {
-	cut, named := strings.Fields(CutKey(old)), strings.Fields(CutKey(strings.Join(rel.Edition, " ")))
-	if len(cut) == 0 {
+	cut := CutKey(old)
+	if cut == "" || cut == CutKey(strings.Join(rel.Edition, " ")) {
 		return true
 	}
 	words := releasename.NameWords(rel.Original)
-	words = words[slices.Index(words, strconv.Itoa(rel.Year.Value))+1:]
-	return !slices.ContainsFunc(named, func(w string) bool { return !slices.Contains(cut, w) }) &&
-		!slices.ContainsFunc(cut, func(w string) bool { return !slices.Contains(named, w) && !slices.Contains(words, w) })
+	year := slices.Index(words, strconv.Itoa(rel.Year.Value))
+	return len(rel.Edition) == 0 && year >= 0 &&
+		!slices.ContainsFunc(strings.Fields(cut), func(w string) bool { return !slices.Contains(words[year:], w) })
 }
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {

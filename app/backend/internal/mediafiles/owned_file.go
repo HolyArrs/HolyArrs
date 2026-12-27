@@ -23,7 +23,7 @@ func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRules
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-	cur.Edition = EditionOf(f.RelativePath, f.MediaInfo)
+	cur.Edition = CopyCut(f.RelativePath, f.MediaInfo)
 	return cur
 }
 
@@ -48,6 +48,16 @@ func EditionOf(relative string, info map[string]any) string {
 		return ""
 	}
 	return tags[0]
+}
+
+// CopyCut is EditionOf for the upgrade checks: "" when a tag names no cut, so
+// a copy tagged "4K" or "Dolby Vision" keeps getting better files.
+func CopyCut(relative string, info map[string]any) string {
+	edition := EditionOf(relative, info)
+	if info["edition_source"] != "confirmed" && !releasename.NamesCut(edition) {
+		return ""
+	}
+	return edition
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.
