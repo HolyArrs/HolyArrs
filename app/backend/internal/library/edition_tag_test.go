@@ -146,7 +146,7 @@ func TestEditionTagLeftoverVersion(t *testing.T) {
 		ctx := context.Background()
 		folder := versionsOf(t, s, id)[0].FolderName
 		rel := folder + "/Dune - Part Two (2024) {edition-" + tag + "}.mkv"
-		putFile(t, s, lf, id, folder+"/Dune - Part Two (2024).mkv", "Dune.Part.Two.2024.1080p.WEB-DL-GRP", "imported")
+		writeFile(t, filepath.Join(lf.Path, folder, "Dune - Part Two (2024) - International Cut.mkv"), "other")
 		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "cut")
 		if _, err := svc.Rescan(ctx, domain.System); err != nil {
 			t.Fatal(err)
