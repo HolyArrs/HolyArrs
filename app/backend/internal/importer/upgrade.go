@@ -99,15 +99,8 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			newer := []string{fmt.Sprint(facts["edition"])}
-			if newer[0] == "" { // a name with several ("Extended Remastered") gives no one edition
-				newer = releasename.Parse(u.relName, releasename.Hints{}).Edition
-			}
-			old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo)
-			if !SameCut(old, newer) {
+			if old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo); CutKey(old) != "" && !releasename.IsEdition(fmt.Sprint(facts["edition"]), old) {
 				why = "the new edition differs from the copy in place; choose another Version"
-			} else if facts["edition"] == "" && CutKey(old) != "" {
-				facts["edition"], facts["edition_source"] = mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo), "name" // or the next plain Release could replace it
 			}
 		}
 		if why != "" {
@@ -160,14 +153,14 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 	return u, nil
 }
 
-// CutKey is releasename.CutKey.
-func CutKey(edition string) string { return releasename.CutKey(edition) }
-
-// SameCut says a Release that names these editions may replace a copy of
-// edition old: old names no cut, or the Release names the same one.
-func SameCut(old string, editions []string) bool {
-	cut := CutKey(old)
-	return cut == "" || cut == CutKey(strings.Join(editions, " "))
+// CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there.
+func CutKey(edition string) string {
+	switch k := EditionKey(edition); k {
+	case "remastered", "theatrical", "criterion":
+		return ""
+	default:
+		return k
+	}
 }
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {

@@ -118,8 +118,8 @@ export const canOwnVersion = (l: Pick<Leftover, 'reason'>, kind: string | undefi
 /** The Version name a cut's file name gives: the text of its "{edition-…}" tag, else the part after the last " - ", as Jellyfin names versions ("Movie (1994) - Extended Cut"); "" when there is none. */
 export function cutName(p: string): string {
 	const base = fileName(p).replace(/\.[^.]+$/, '');
-	const tag = /\{edition-([^{}]*)\}/i.exec(base);
-	const i = base.lastIndexOf(' - ');
-	const s = tag ? tag[1].trim() : i > 0 ? base.slice(i + 3).trim() : '';
-	return s.length <= 40 && !/[/\:*?"<>|[\]]/.test(s) && !s.endsWith('.') ? s : '';
+	const bare = base.replace(/ *\{edition-[^{}]*\}/gi, '');
+	const i = bare.lastIndexOf(' - ');
+	const names = [/\{edition-([^{}]*)\}/i.exec(base)?.[1] ?? '', i > 0 ? bare.slice(i + 3) : ''].map((s) => s.trim());
+	return names.find((s) => s && s.length <= 40 && !/[/\\:*?"<>|[\]]/.test(s) && !s.endsWith('.')) ?? '';
 }

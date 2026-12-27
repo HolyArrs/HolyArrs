@@ -78,13 +78,11 @@ func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rules mediaf
 			}
 			editions := rel.Parse.Edition
 			switch {
-			case w.this == "the copy in place" && importer.SameCut(copyEdition, editions):
-				v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches " + w.this})
 			case len(editions) == 0:
 				return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for "+w.this)
 			case len(editions) > 1:
 				return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for "+w.sel)
-			case releasename.SameEdition(editions[0], w.edition):
+			case importer.EditionKey(editions[0]) == importer.EditionKey(w.edition):
 				v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches " + w.this})
 			default:
 				return refuseCopyChoice(v, "edition_wrong", "edition does not match "+w.sel)

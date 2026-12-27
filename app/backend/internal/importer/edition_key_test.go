@@ -12,38 +12,21 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// #3007: an edition tag's own wording is the cut a release names, and another
-// cut never is.
-func TestEditionKeyWording(t *testing.T) {
-	for _, same := range [][2]string{
-		{"Extended Edition", "Extended"}, {"Extended Cut", "Extended"}, {"The Extended Version", "Extended"}, {"The Final Cut", "Final Cut"},
-		{"Director’s Cut", "Directors Cut"}, {"DirectorsCut", "Director's Cut"}, {"Director´s Cut", "Directors Cut"}, {"Criterion Collection", "Criterion"}, {"IMAX Enhanced", "IMAX"},
-		{"Remastered Extended", "Extended Remastered"}, {"Final.Cut", "Final Cut"}, {"Édition Spéciale", "édition spéciale"},
+// #3007: which edition a tag's own wording is.
+func TestIsEditionWording(t *testing.T) {
+	for _, c := range []struct {
+		edition, asked string
+		same           bool
+	}{
+		{"Extended Edition", "Extended", true}, {"The Final Cut", "Final Cut", true}, {"Director’s Cut", "Directors Cut", true},
+		{"Final.Cut", "Final Cut", true}, {"25th Anniversary Edition", "Anniversary", true}, {"Original Theatrical Cut", "Theatrical", true},
+		{"Workprint", "workprint", true}, {"Édition Spéciale", "édition spéciale", true},
+		{"Final Cut", "Directors Cut", false}, {"Extended Remastered", "Extended", false}, {"Workprint", "", false}, {"", "Extended", false},
+		{"Black and White Remastered", "Black and White", false},
 	} {
-		if releasename.EditionKey(same[0]) != releasename.EditionKey(same[1]) {
-			t.Errorf("%q is not %q: %q %q", same[0], same[1], releasename.EditionKey(same[0]), releasename.EditionKey(same[1]))
+		if releasename.IsEdition(c.edition, c.asked) != c.same {
+			t.Errorf("%q asked %q: %v", c.edition, c.asked, !c.same)
 		}
-	}
-	for _, other := range [][2]string{
-		{"Ultimate Extended Edition", "Extended"}, {"Director's Edition", "Director's Cut"}, {"Final Cut", "Director's Cut"},
-		{"Special Edition", "Theatrical"}, {"The Cut", "The Edition"}, {"Workprint", ""}, {"25th Anniversary", "50th Anniversary"},
-	} {
-		if releasename.EditionKey(other[0]) == releasename.EditionKey(other[1]) {
-			t.Errorf("%q is taken for %q", other[0], other[1])
-		}
-	}
-	for name, cut := range map[string][2]string{ // as a confirmed edition, as a tag
-		"Theatrical Cut": {"", ""}, "Remastered Edition": {"", ""}, "Criterion Collection": {"", ""}, "Extended Remastered": {"extended", "extended"},
-		"The Final Cut": {"finalcut", "finalcut"}, "Workprint": {"workprint", ""}, "Black and White Remastered": {"and black remastered white", ""},
-		"25th Anniversary Edition": {"25th anniversary", "anniversary"}, "Ultimate Extended Edition": {"extended ultimate", "extended"},
-		"4K Final Cut": {"4k finalcut", "finalcut"}, "2019 Remaster": {"2019 remaster", ""}, "Dolby Vision": {"dolby vision", ""}, "DVD": {"dvd", ""},
-	} {
-		if got := [2]string{CutKey(name), releasename.KnownCut(name)}; got != cut {
-			t.Errorf("%q: %q, want %q", name, got, cut)
-		}
-	}
-	if !releasename.SameEdition("25th Anniversary Edition", "Anniversary") || !releasename.SameEdition("Theatrical Cut", "Theatrical") || releasename.SameEdition("Theatrical", "Remastered") || releasename.SameEdition("Final Cut", "Extended") {
-		t.Error("SameEdition")
 	}
 }
 
@@ -61,40 +44,33 @@ func TestEditionFileNameKeepsOneTag(t *testing.T) {
 }
 
 // #3007: a copy added before its tag was read (stored "") is not replaced by
-// another cut before the next rescan; one whose tag names no cut, or the same
-// cut, still gets better files, and the new file keeps a named cut.
+// another cut before the next rescan. A tag that names no known cut, or
+// several, holds back nothing, and a confirmed edition counts word for word.
 func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 	const plain, r = "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", ".1080p.WEB.H264-HOLYARRS"
 	for _, c := range []struct {
-		tag, release, file, confirmed string
-		replaced                      bool
-		edition                       string
+		tag, confirmed, release string
+		replaced                bool
 	}{
 		{tag: "Final Cut", release: plain},
-		{tag: "Final Cut", release: "Dune.Part.Two.2024.Final.Cut" + r, replaced: true, edition: "Final Cut"},
+		{tag: "The Final Cut", release: "Dune.Part.Two.2024.Final.Cut" + r, replaced: true},
+		{tag: "Ultimate Extended Edition", release: "Dune.Part.Two.2024.Ultimate.Extended.Edition" + r, replaced: true},
 		{tag: "4K Restoration", release: plain, replaced: true},
-		{tag: "Dolby Vision", release: plain, replaced: true},
-		{tag: "2019 Remaster", release: plain, replaced: true},
-		{tag: "Ultimate Edition", release: "Dune.Part.Two.2024.Ultimate.Edition.Remastered" + r, replaced: true, edition: "Remastered"},
-		{tag: "Final Cut", release: "Dune.Part.Two.2024.Final.Cut.Remastered" + r, replaced: true, edition: "Final Cut"},
-		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended.Remastered" + r, replaced: true, edition: "Extended Remastered"},
-		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Remastered" + r},
-		{tag: "Ultimate Extended Edition", release: "Dune.Part.Two.2024.Ultimate.Extended.Edition" + r, replaced: true, edition: "Extended"},
-		// The file, or a person, says another cut than the release name.
-		{tag: "Extended", release: "Dune.Part.Two.2024.Extended.and.Theatrical" + r, file: "Dune.Part.Two.2024.Theatrical" + r},
-		{tag: "Extended", release: "Dune.Part.Two.2024.Extended" + r, confirmed: "Theatrical"},
+		{tag: "Workprint", release: plain, replaced: true},
+		{tag: "2019 Remastered", release: plain, replaced: true},
+		{tag: "Extended Directors Cut", release: plain, replaced: true},
+		{tag: "4K", confirmed: "Theatrical Cut", release: "Dune.Part.Two.2024.Extended" + r},
+		{tag: "4K", confirmed: "Black and White Remastered", release: plain},
 	} {
-		if c.file == "" {
-			c.file = c.release
-		}
-		w, _, oldID := upgradeWorld(t, c.file, c.release, "Dune.Part.Two.2024.720p.HDTV.x264-OTHER")
+		w, _, oldID := upgradeWorld(t, c.release, c.release, "Dune.Part.Two.2024.720p.HDTV.x264-OTHER")
 		ctx := context.Background()
+		source := "unknown"
+		if c.confirmed != "" {
+			source = "confirmed"
+		}
 		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-			if _, err := tx.Exec("UPDATE downloads SET confirmed_edition = ? WHERE id = ?", c.confirmed, w.dlID); err != nil {
-				return err
-			}
-			_, err := tx.Exec(`UPDATE files SET media_info = json_object('edition', '', 'edition_source', 'unknown'),
-				relative_path = replace(relative_path, '.mkv', ' {edition-' || ? || '}.mkv') WHERE id = ?`, c.tag, oldID)
+			_, err := tx.Exec(`UPDATE files SET media_info = json_object('edition', ?, 'edition_source', ?),
+				relative_path = replace(relative_path, '.mkv', ' {edition-' || ? || '}.mkv') WHERE id = ?`, c.confirmed, source, c.tag, oldID)
 			return err
 		}); err != nil {
 			t.Fatal(err)
@@ -104,19 +80,14 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 			t.Fatal(err)
 		}
 		if refused := slices.Contains(imp.Plan[0].Why, editionDiffersWhy); refused == c.replaced {
-			t.Errorf("%s over {edition-%s}: %s %v", c.release, c.tag, imp.State, imp.Plan[0].Why)
+			t.Errorf("%s over {edition-%s} %q: %s %v", c.release, c.tag, c.confirmed, imp.State, imp.Plan[0].Why)
 		}
-		files, err := database.Select[mediafiles.File](ctx, w.s.Read(), "files", "id = ? OR origin = 'imported' AND id > ?", oldID, oldID)
-		if err != nil {
+		var old mediafiles.File
+		if err := database.Get(ctx, w.s.Read(), "files", oldID, &old); err != nil {
 			t.Fatal(err)
 		}
-		for _, f := range files {
-			if f.ID == oldID && !c.replaced && f.State != "present" {
-				t.Errorf("{edition-%s}: old copy is %s", c.tag, f.State)
-			}
-			if got, _ := f.MediaInfo["edition"].(string); f.ID != oldID && got != c.edition {
-				t.Errorf("%s over {edition-%s}: new file is %q", c.release, c.tag, got)
-			}
+		if replaced := old.State != "present"; replaced != c.replaced {
+			t.Errorf("{edition-%s} %q: old copy is %s", c.tag, c.confirmed, old.State)
 		}
 	}
 }

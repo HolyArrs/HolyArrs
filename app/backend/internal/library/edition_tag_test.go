@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -134,5 +135,36 @@ func TestEditionTagSettlesItsVersion(t *testing.T) {
 			t.Fatal(err)
 		}
 		wantSlot(t, s, id, good)
+	}
+}
+
+// #3007: a leftover cut made its own Version asks for the edition a Release
+// can name, and its file keeps the wording of its tag.
+func TestEditionTagLeftoverVersion(t *testing.T) {
+	for tag, asks := range map[string]string{"Ultimate Extended Edition": "Extended", "Workprint": "Workprint"} {
+		svc, s, lf, id := renameWorld(t)
+		ctx := context.Background()
+		folder := versionsOf(t, s, id)[0].FolderName
+		rel := folder + "/Dune - Part Two (2024) {edition-" + tag + "}.mkv"
+		putFile(t, s, lf, id, folder+"/Dune - Part Two (2024).mkv", "Dune.Part.Two.2024.1080p.WEB-DL-GRP", "imported")
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "cut")
+		if _, err := svc.Rescan(ctx, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		found, err := database.Select[mediafiles.File](ctx, s.Read(), "files", "relative_path = ?", rel)
+		if err != nil || len(found) != 1 {
+			t.Fatalf("leftover %v %v", found, err)
+		}
+		v, err := svc.LeftoverVersion(ctx, id, found[0].ID, "", domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f, err := database.Select[mediafiles.File](ctx, s.Read(), "files", "version_id = ? AND state = 'present'", v.ID)
+		if err != nil || len(f) != 1 {
+			t.Fatalf("files %v %v", f, err)
+		}
+		if v.Label != tag || v.Edition != asks || f[0].MediaInfo["edition"] != tag {
+			t.Errorf("Version %q asks %q, file has %v", v.Label, v.Edition, f[0].MediaInfo["edition"])
+		}
 	}
 }

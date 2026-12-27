@@ -3,7 +3,6 @@ package mediafiles
 import (
 	"path"
 	"slices"
-	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -51,23 +50,22 @@ func EditionOf(relative string, info map[string]any) string {
 	return tags[0]
 }
 
-// CopyCut is what keeps another cut from replacing a Library file: the edition
-// a person confirmed, else the known cut in its edition or the rest of its
-// name. A copy tagged "4K" keeps getting better files.
+// CopyCut is the edition the upgrade checks go by: the one a person confirmed,
+// else the known edition in its tag or in the rest of its name. A copy tagged
+// "4K" keeps getting better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
-	cut := releasename.KnownCut(edition)
-	if info["edition_source"] == "confirmed" || cut != "" && cut == releasename.CutKey(edition) {
+	if info["edition_source"] == "confirmed" {
 		return edition
 	}
-	if cut != "" {
-		return cut // "extended" of "Ultimate Extended Edition"
+	if known := releasename.KnownEdition(edition); known != "" {
+		return known
 	}
-	bare, _ := releasename.CutEditionTags(path.Base(relative))
-	if bare == path.Base(relative) {
-		return ""
+	bare, tags := releasename.CutEditionTags(path.Base(relative))
+	if p := releasename.Parse(bare, releasename.Hints{}); len(tags) > 0 && len(p.Edition) == 1 {
+		return p.Edition[0]
 	}
-	return releasename.KnownCut(strings.Join(releasename.Parse(bare, releasename.Hints{}).Edition, " "))
+	return ""
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.

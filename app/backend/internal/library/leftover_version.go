@@ -45,10 +45,12 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 	if strings.TrimSpace(label) == "" {
 		label = CutName(name)
 	}
-	edition := importer.ParsedEdition(name)
-	// A tag too long or odd to be a Version's edition gives way to the label.
-	if _, _, err := copyChoices("movie", edition, nil); edition == "" || err != nil {
+	// The Version asks for what a release name can say; the file keeps its
+	// tag's own wording.
+	edition, confirmed := releasename.KnownEdition(importer.ParsedEdition(name)), ""
+	if edition == "" {
 		edition = strings.TrimSpace(label)
+		confirmed = edition
 	}
 	v, err = AddVersion(ctx, s.Store, titleID, VersionInput{Label: label, LibraryFolderID: from.LibraryFolderID, PickRulesID: from.PickRulesID,
 		Edition: edition, AudioLanguages: []string{}, SharedWith: from.ID}, s.DownloadFolders(ctx), s.now(), by)
@@ -60,7 +62,7 @@ func (s *Service) LeftoverVersion(ctx context.Context, titleID, fileID int64, la
 		return mediafiles.MoveFoundNoteTx(ctx, tx, f.ID, from.ID, v.ID)
 	})
 	if err == nil {
-		_, err = s.adoptMovieCopy(ctx, titleID, v.ID, CopyAdoption{RelativePath: f.RelativePath, ConfirmedEdition: edition}, true, by)
+		_, err = s.adoptMovieCopy(ctx, titleID, v.ID, CopyAdoption{RelativePath: f.RelativePath, ConfirmedEdition: confirmed}, true, by)
 	}
 	if err != nil {
 		// Put the note back and drop the empty Version: nothing half done.

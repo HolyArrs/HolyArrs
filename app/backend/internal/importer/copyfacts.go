@@ -227,7 +227,7 @@ func NeedsFacts(facts map[string]any) bool {
 }
 
 // FileEdition returns the edition a Library file's path gives: its edition
-// tag, or its folder's, else the edition words in its name.
+// tag, else the edition words in its name, else its folder's tag.
 func FileEdition(relative string) string {
 	relative = filepath.ToSlash(relative)
 	if e := mediafiles.EditionOf(relative, nil); e != "" {
@@ -235,6 +235,9 @@ func FileEdition(relative string) string {
 	}
 	return ParsedEdition(path.Base(relative))
 }
+
+// EditionKey returns a comparable key for the edition in a name.
+func EditionKey(name string) string { return releasename.EditionKey(name) }
 
 // ParsedEdition returns the edition found in a release name.
 func ParsedEdition(name string) string {
@@ -351,10 +354,10 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		if edition == "" {
 			return "edition is unknown; confirm the edition or choose an unconstrained Version"
 		}
-		if !releasename.SameEdition(edition, v.Edition) {
+		if !releasename.IsEdition(edition, v.Edition) {
 			return "edition does not match the selected Version"
 		}
-		if confirmed == "" && releaseEdition != "" && !releasename.SameEdition(releaseEdition, edition) {
+		if confirmed == "" && releaseEdition != "" && !releasename.IsEdition(edition, releaseEdition) {
 			return "file and release name disagree about the edition; confirm it explicitly"
 		}
 	}

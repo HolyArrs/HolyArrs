@@ -37,9 +37,9 @@ func TestEditionOf(t *testing.T) {
 func TestCopyCut(t *testing.T) {
 	for _, c := range []struct{ name, stored, source, want string }{
 		{"M (2010) {edition-4K}", "", "unknown", ""},
-		{"M (2010) {edition-The Final Cut}", "", "unknown", "The Final Cut"},
-		{"M (2010) {edition-Ultimate Extended Edition}", "", "unknown", "extended"},
-		{"M (2010) Extended {edition-4K HDR}", "4K HDR", "name", "extended"},
+		{"M (2010) {edition-The Final Cut}", "", "unknown", "Final Cut"},
+		{"M (2010) {edition-Ultimate Extended Edition}", "", "unknown", "Extended"},
+		{"M (2010) Extended {edition-4K HDR}", "4K HDR", "name", "Extended"},
 		{"M (2010) {edition-4K}", "Black and White Remastered", "confirmed", "Black and White Remastered"},
 		{"M (2010) 1080p", "Extended", "name", "Extended"},
 		{"M (2010) Extended", "", "unknown", ""},
