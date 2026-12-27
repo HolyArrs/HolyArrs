@@ -227,6 +227,9 @@ type ShowNumbers struct {
 	// Name is the episode name a single-episode or daily name gives after its
 	// numbers ("Show.S07E13.Ultimatum.1080p": "Ultimatum"); "" when none.
 	Name string `json:"name,omitempty"`
+	// SeasonByName says the season was given by its name ("Show Rising 05"),
+	// so it is the show's own season, however releases number it.
+	SeasonByName bool `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).

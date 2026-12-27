@@ -8,10 +8,12 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -46,14 +48,14 @@ func TestSearchLeavesNamesakeReleaseToAPerson(t *testing.T) {
 		{"Copper Hills", 2001, pack, true},
 	} {
 		f, sr, rel := seasonSearchRel(t, c.name, func(f showFix) { addNamesake(t, f, c.other, c.year) })
-		if got := len(rel.MatchedSlotIDs) > 0; got != c.taken {
+		if got := !RefusedByRules(rel); got != c.taken {
 			t.Errorf("%s with %s (%d): matched %v, reasons %v", c.name, c.other, c.year, rel.MatchedSlotIDs, rel.Verdict)
 		}
 		if c.taken {
 			continue
 		}
 		var nf *NeedsForceError
-		if _, err := sr.Choose(context.Background(), rel.ID, 0, false, domain.System); !errors.As(err, &nf) || !strings.Contains(strings.Join(nf.Reasons, " "), "another show") {
+		if _, err := sr.Choose(context.Background(), rel.ID, 0, false, domain.System); !errors.As(err, &nf) || !strings.Contains(strings.Join(nf.Reasons, " "), "2 shows are called") {
 			t.Errorf("%s without force: %v", c.name, err)
 		}
 		if ch, err := sr.Choose(context.Background(), rel.ID, 0, true, domain.System); err != nil || !ch.Forced || f.state(t, "S01E02") != mediafiles.SlotChosen {
@@ -67,6 +69,23 @@ func TestSearchLeavesNamesakeReleaseToAPerson(t *testing.T) {
 	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
 	if st := f.state(t, "S01E02"); st == mediafiles.SlotChosen {
 		t.Error("an episode search took a release that may be the other show's")
+	}
+
+	// A person picking by hand still reads that a release holds another episode.
+	set, err := (&Searcher{Store: f.s}).loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	set.target[f.slots["S01E02"]], set.single = true, true
+	sr := &Searcher{Store: f.s}
+	_, vs, err := sr.judgeShow(context.Background(), set, []found{{item: Item{Title: "Copper.Valley.S01E03.1080p.WEB-DL.H.264-QUILL", Size: 1200 << 20, Protocol: "torrent"}}}, true, false, sr.showRules(context.Background()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, rule := range []string{"not_asked", "namesake"} {
+		if !slices.ContainsFunc(vs[0].Reasons, func(r mediafiles.Reason) bool { return r.Rule == rule && r.Effect == "fail" }) {
+			t.Errorf("no %s among %+v", rule, vs[0].Reasons)
+		}
 	}
 }
 
@@ -88,12 +107,34 @@ func TestNamesakeSettledByID(t *testing.T) {
 		t.Fatal(err)
 	}
 	for i, want := range []bool{false, true, true} {
-		if got := len(vs[i].SlotIDs) > 0; got != want {
+		if got := !slices.ContainsFunc(vs[i].Reasons, func(r mediafiles.Reason) bool { return r.Rule == "namesake" }); got != want {
 			t.Errorf("release %d matched %v, want %v: %+v", i, got, want, vs[i].Reasons)
 		}
 	}
 	if !slices.ContainsFunc(vs[1].Reasons, func(r mediafiles.Reason) bool { return r.Rule == sourceIDRule && r.Effect == "pass" }) {
 		t.Errorf("the id is not kept with the release: %+v", vs[1].Reasons)
+	}
+}
+
+// A release read by a season's name is the other show's as well when that has
+// such a season too.
+func TestNamesakeBySeasonName(t *testing.T) {
+	const name = "Copper.Valley.Kyoto.Arc.05.1080p.WEB-DL.H.264-QUILL"
+	for other, shared := range map[string]bool{"Kyoto Arc": true, "Tokyo Arc": false} {
+		f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return nil }}).start(t), nil)
+		addNamesake(t, f, "Copper Valley", 2001)
+		exec(t, f.fixture, "UPDATE parts SET name = 'Kyoto Arc' WHERE id = ?", f.parts[2])
+		exec(t, f.fixture, `INSERT INTO parts (title_id, kind, number, name, keep_up_to_date, source_ids, pressings, created_at, created_by, updated_at, updated_by)
+			SELECT id, 'season', 1, ?, 0, '{}', '[]', created_at, created_by, updated_at, updated_by FROM titles WHERE name = 'Copper Valley' AND year = 2001`, other)
+		sr := &Searcher{Store: f.s}
+		set, err := sr.loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		p := parseItem(Item{Title: name}, releasename.Hints{Show: true}, set.ref())
+		if got := sr.namesakes(context.Background(), set.ref())(name, p, time.Now()) != ""; got != shared {
+			t.Errorf("other show with a season %q: %v, want %v", other, got, shared)
+		}
 	}
 }
 

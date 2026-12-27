@@ -370,7 +370,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			}
 			grabbedAs := ""
 			// A file whose own name says another episode is not the one grabbed.
-			if len(want) == 0 && !(len(found) == 1 && mediafiles.ByName(p, found[0])) {
+			if len(want) == 0 && !t.namesAnother(p, found) {
 				if g := t.grabbed(p, refs); len(g) > 0 {
 					// Search took this release for these episodes (scene or
 					// running numbers); the import keeps that choice.

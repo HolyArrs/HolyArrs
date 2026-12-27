@@ -22,12 +22,9 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(na
 		if p.Year.Value > 0 && t.Year > 0 {
 			return "" // the year has been checked already
 		}
+		plain := p
 		if t.HasSeasonNames() {
-			// "Show Rising 05" was read by this show's own season name.
-			p = releasename.Parse(name, releasename.Hints{Show: true})
-		}
-		if !p.IsShow() {
-			return ""
+			plain = releasename.Parse(name, releasename.Hints{Show: true})
 		}
 		if !read {
 			read = true
@@ -36,7 +33,25 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(na
 					shows = append(shows, o)
 				}
 			}
+			if t.HasSeasonNames() {
+				mediafiles.AddSeasonNames(ctx, s.Store.Read(), shows)
+			}
 		}
+		if mediafiles.MatchTitle(plain, []mediafiles.TitleRef{t}).Title == nil {
+			// "Show Rising 05" was read by this show's own season name: another
+			// show of the name counts when it has such a season too, or when
+			// the name as it stands is its own ("Show Rising S01E05").
+			n := 1
+			for _, o := range shows {
+				lib := []mediafiles.TitleRef{o}
+				if mediafiles.CouldBeShow(p, t, o, posted) && mediafiles.MatchTitle(mediafiles.ParseForLibrary(name, releasename.Hints{Show: true}, lib), lib).Title != nil ||
+					mediafiles.CouldBeShow(plain, t, o, posted) {
+					n++
+				}
+			}
+			return manyShows(n, p.Title.Value)
+		}
+		p = plain
 		key := p.Title.Value + "\n" + p.KanaTitle
 		same, ok := called[key]
 		if !ok {
@@ -53,9 +68,13 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(na
 				n++
 			}
 		}
-		if n == 1 {
-			return ""
-		}
-		return fmt.Sprintf("%d shows are called %q and the name gives no year that tells them apart", n, p.Title.Value)
+		return manyShows(n, p.Title.Value)
 	}
+}
+
+func manyShows(n int, name string) string {
+	if n == 1 {
+		return ""
+	}
+	return fmt.Sprintf("%d shows are called %q and the name gives no year that tells them apart", n, name)
 }

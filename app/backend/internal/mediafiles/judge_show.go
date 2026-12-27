@@ -104,6 +104,10 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 		return nil, strings.Join(p.Notes, "; ") + "; pick the episode by hand"
 	}
 	var out []EpisodeRef
+	named := EpisodeRef.Named
+	if sh.SeasonByName {
+		named = func(e EpisodeRef) (int, int) { return e.Season, e.Episode }
+	}
 	find := func(ok func(EpisodeRef) bool) {
 		for _, e := range eps {
 			if ok(e) {
@@ -115,7 +119,7 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 	case releasename.KindSeasonPack, releasename.KindMultiSeason:
 		// An episode sits in the season release names give it; the stored
 		// season counts only when that finds nothing.
-		find(func(e EpisodeRef) bool { s, _ := e.Named(); return slices.Contains(sh.Seasons, s) })
+		find(func(e EpisodeRef) bool { s, _ := named(e); return slices.Contains(sh.Seasons, s) })
 		if len(out) == 0 {
 			find(func(e EpisodeRef) bool { return slices.Contains(sh.Seasons, e.Season) })
 		}
@@ -154,7 +158,7 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 	for _, n := range sh.Episodes {
 		// Release-name numbers first, as the old apps read scene numbers;
 		// then the stored ones.
-		i := slices.IndexFunc(eps, func(e EpisodeRef) bool { s, x := e.Named(); return s == sh.Seasons[0] && x == n })
+		i := slices.IndexFunc(eps, func(e EpisodeRef) bool { s, x := named(e); return s == sh.Seasons[0] && x == n })
 		if i < 0 {
 			i = slices.IndexFunc(eps, func(e EpisodeRef) bool { return e.Season == sh.Seasons[0] && e.Episode == n })
 		}

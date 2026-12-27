@@ -293,7 +293,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	vs := make([]mediafiles.Verdict, len(all))
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
-	namesake := s.namesakes(ctx, tref)
+	namesake, shared := s.namesakes(ctx, tref), make([]string, len(all))
 	var asks []policyAsk
 	if body.ReleasePolicy != "" && s.ReleasePolicy != nil {
 		set.protected = map[int64]bool{}
@@ -313,11 +313,11 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		if m.Title != nil {
 			other = namesake(f.item.Title, p, f.item.Published)
 		}
-		if other != "" && !sameID {
-			m = mediafiles.Match{Conf: releasename.Unknown, Detail: other}
+		if !sameID {
+			shared[i] = other
 		}
-		byID := sameID && (m.Title == nil || other != "")
-		if byID {
+		byID := sameID // kept with the Release even when the name says it too: a show of the same name may be added while it waits
+		if byID && m.Title == nil {
 			m = mediafiles.Match{Title: &tref, Conf: releasename.Sure, Detail: tref.Name + " by the id the Source gives"}
 		}
 		ms[i], byIDs[i] = m, byID
@@ -362,6 +362,10 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		rels[i].WholeMinutes = ss.WholeMinutes
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], ss)
 		vs[i] = copyChoiceVerdict(set.ti, set.ver, body.Language, "", rels[i], mediafiles.Judge(rels[i], ss, body), checks.NameShowsAudio)
+		if shared[i] != "" { // after the other reasons, which a person picking by hand needs to see
+			vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil
+			vs[i].Reasons = append(vs[i].Reasons, matchFail("namesake", shared[i]))
+		}
 	}
 	s.refuseLive(ctx, all, vs)
 	if set.window > 0 {

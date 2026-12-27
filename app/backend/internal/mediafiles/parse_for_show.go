@@ -90,7 +90,10 @@ type showReading struct {
 
 func readForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) showReading {
 	h.Show, show.Kind = true, "show"
+	file := name
+	name = spaceGluedNumber(name, []TitleRef{show})
 	r := showReading{plain: releasename.Parse(name, h)}
+	r.plain.Original = file
 	if !show.hasSeasonNames() || r.plain.Kind.Value == releasename.KindDaily || MatchTitle(r.plain, others).Title != nil {
 		return r
 	}
@@ -120,10 +123,6 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		}
 	}
 	read, ok := readNamedSeason(name, h, []TitleRef{show})
-	if ok && read.Kind.Value == releasename.KindAbsolute {
-		r.plain = read // a running number, see seasonNameRewritten
-		return r
-	}
 	if !ok || isPack(read) || len(read.Show.Seasons) != 1 || len(read.Show.Episodes) == 0 {
 		return r
 	}
@@ -132,6 +131,7 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	if sh != nil && !slices.Equal(slices.Concat(sh.Episodes, sh.Absolute), read.Show.Episodes) {
 		return r
 	}
+	read.Original = file
 	r.read = read
 	season := read.Show.Seasons[0]
 	if found, _ := MatchEpisodes(read, order, eps); len(found) == len(read.Show.Episodes) && !slices.ContainsFunc(found, func(e EpisodeRef) bool {

@@ -45,10 +45,12 @@ var (
 	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?i:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?i:e|ep)?\s*(\d{1,3})|\s+(\d{1,3})\b)?([vV][0-4])?(?:\b|$)`)
 	// A half number ("03.5", "03.5v2") is a recap between two episodes, not the
 	// third; "03.4K" and "03.7th.Heaven" are the third.
-	gluedNumber = regexp.MustCompile(`^\s*-(\d{1,3}(?:[vV]\d)?)(?:[^\p{L}\p{N}-]|$)`)
+	gluedNumber = regexp.MustCompile(`^\s*-(\d{1,3})(?:[vV]\d)?(?:[\s._\[(]|$)`)
+	mayBeGlued  = regexp.MustCompile(`[\p{L}\p{N}]\s*-\d{1,3}(?:[vV]\d)?(?:[\s._\[(]|$)`)
+	moreNumbers = regexp.MustCompile(`^(?:[vV]\d)?[\s._]*(?:[-–~]|to\b|\d{1,3}(?:[\s._]|$))`)
 	nthSeason   = regexp.MustCompile(`(?i)^[\s._\-–]*(\d{1,2})(?:st|nd|rd|th)[\s._]+Season\b`)
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
-	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
+	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
 	halfNumber   = regexp.MustCompile(`^\.\d(?:[^\p{L}\d]|[vV]\d|$)`)
 )
 
@@ -69,6 +71,13 @@ type namedSeason struct {
 // and a stray "S01E01" after the name is the name's season. A name that
 // already matches a show as it stands is left alone.
 func ParseForLibrary(name string, h releasename.Hints, lib []TitleRef) releasename.Result {
+	if h.Show && !h.Music {
+		if spaced := spaceGluedNumber(name, lib); spaced != name {
+			p := ParseForLibrary(spaced, h, lib)
+			p.Original = name
+			return p
+		}
+	}
 	p := releasename.Parse(name, h)
 	if !h.Show || h.Music || !slices.ContainsFunc(lib, func(t TitleRef) bool { return t.hasSeasonNames() }) {
 		return p
@@ -94,7 +103,35 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (releasen
 		return releasename.Result{}, false
 	}
 	read.Original = name
+	if show := *read.Show; slices.Equal(show.Seasons, []int{ns.season}) {
+		show.SeasonByName = true
+		read.Show = &show
+	}
 	return read, true
+}
+
+// spaceGluedNumber writes "<show> <season name>-9" as "... - 9" when that is
+// also a name of the show, so the number is read the same way in both
+// spellings: with a space it is a running number, not the season's ninth
+// (#3078). A half number and a range stay as they are.
+func spaceGluedNumber(name string, lib []TitleRef) string {
+	if !mayBeGlued.MatchString(name) { // looking for season names costs more
+		return name
+	}
+	ns, ok := findNamedSeason(name, lib)
+	if !ok {
+		return name
+	}
+	rest := name[ns.end:]
+	m := gluedNumber.FindStringSubmatchIndex(rest)
+	if m == nil || halfNumber.MatchString(rest[m[3]:]) || moreNumbers.MatchString(rest[m[3]:]) || !nameMatch(ns.title, releasename.CleanName(name[ns.from:ns.end])) {
+		return name
+	}
+	tail := rest[m[3]:]
+	if v := strings.IndexAny(tail, "._"); v >= 0 && v <= 2 {
+		tail = tail[:v] + " " + tail[v+1:] // "9.[1080p]": the number ends at a space
+	}
+	return name[:ns.end] + " - " + rest[m[2]:m[3]] + tail
 }
 
 // findNamedSeason looks for a show's name followed straight away by one of
@@ -150,21 +187,18 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 // 1-6" is "Show S02E01-E06", "Show Rising" is "Show S02".
 func seasonNameRewritten(name string, ns namedSeason) string {
 	head, rest := name[:ns.start], name[ns.end:]
-	if m := gluedNumber.FindStringSubmatch(rest); m != nil && nameMatch(ns.title, releasename.CleanName(name[ns.from:ns.end])) {
-		// "<show> <season name>" is also a name of the show, and "- 9" after
-		// that is its running number; "-9" is the same (#3078).
-		return fmt.Sprintf("%s - %s %s", name[:ns.end], m[1], strings.TrimLeft(rest[len(m[0]):], " ._"))
-	}
-	if m := partOfSeason.FindStringSubmatch(rest); m != nil && m[1] != "1" && m[1] != "01" && m[1] != "001" {
-		// "(Episodes 7-12)" is not the whole season, and whether they count
-		// from its start is not known.
-		return name
-	}
 	if m := nthSeason.FindStringSubmatch(rest); m != nil {
 		if n, _ := strconv.Atoi(m[1]); n != ns.season {
 			return name
 		}
 		rest = rest[len(m[0]):] // "- 3rd Season 01-03" of the third season
+	}
+	if m := partOfSeason.FindStringSubmatch(rest); m != nil {
+		// "Part 1 (Episodes 1-6)" and "(Episodes 7-12)" are not the whole
+		// season, and whether they count from its start is not known.
+		if n, _ := strconv.Atoi(m[2]); m[1] != "" || n != 1 {
+			return name
+		}
 	}
 	if m := seasonMark.FindStringSubmatchIndex(rest); m != nil {
 		return fmt.Sprintf("%sS%02d%s", head, ns.season, rest[m[4]:])

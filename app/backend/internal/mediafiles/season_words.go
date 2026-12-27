@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"iter"
+	"regexp"
 	"slices"
 	"strings"
 	"unicode"
@@ -67,7 +68,7 @@ func OwnSeasonName(name string, showNames []string) string {
 	spans := nameWords.FindAllStringIndex(name, -1)
 	for k := len(spans) - 1; k > 0; k-- {
 		rest := name[spans[k][0]:]
-		if !standsAlone(rest) {
+		if !standsAlone(rest) || inWord.MatchString(name[:spans[k][0]]) {
 			continue
 		}
 		front := releasename.CleanName(name[:spans[k][0]])
@@ -77,6 +78,9 @@ func OwnSeasonName(name string, showNames []string) string {
 	}
 	return name
 }
+
+// inWord is a name cut after the apostrophe of one word: "Dragon'|s Rising".
+var inWord = regexp.MustCompile("\\p{L}['’`]$")
 
 func standsAlone(name string) bool {
 	letters := 0

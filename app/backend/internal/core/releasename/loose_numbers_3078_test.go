@@ -29,13 +29,15 @@ func TestNamesReadLoosely3078(t *testing.T) {
 		}
 	}
 	// Names that must stay as they were.
-	for _, name := range []string{"Sister Act 2 1993 1080p BluRay x264-GRP", "[Grp] Sister Act 2 [1080p]", "Show - Act 2 1080p WEB-GRP", "[G].Ben-10-Alien.Force.S01E03.[1080p]"} {
+	for _, name := range []string{"Sister Act 2 1993 1080p BluRay x264-GRP", "[Grp] Sister Act 2 [1080p]", "Show - Act 2 1080p WEB-GRP", "[G].Ben-10-Alien.Force.S01E03.[1080p]",
+		"[Grp].Show.Name.[BD][1080p][x265-10-bit][FLAC]", "[Grp].Show.Name.Hi-10-bit.[1080p]", "[Grp].Show.01-10-Batch.[1080p]", "[Grp].Show.Name.2019-10-Oct.[1080p]", "[Grp] Show - Act 2 (1993) [1080p]"} {
 		if p := Parse(name, Hints{Show: true}); p.Show != nil && (slices.Equal(p.Show.Episodes, []int{2}) || slices.Contains(p.Show.Absolute, 10)) {
 			t.Errorf("%s: read as %+v", name, *p.Show)
 		}
 	}
 	for _, name := range []string{
 		"[1/8] \"abc123.par2\"", "Show S02 1080p WEB-GRP [1/8] \"Show.S02E01.mkv\"", "Show 2019 [1/8] \"a8f3.mkv\"", "He said \"Go.mkv\"", "[1/8] \"a.mkv\" \"b.mkv\"",
+		"[Grp] Show Second Season [01/13] - \"[Grp] Show - 01 [1080p].mkv\"", "[Grp] Working II [01/13] - \"[Grp] Working - 01 [1080p].mkv\"", "[1/8] \"Big.Movie.2020.1080p.WEB.x264-GRP.mkv\".exe",
 	} {
 		if f, ok := quotedFile(name); ok {
 			t.Errorf("%s: took the quoted %q", name, f)

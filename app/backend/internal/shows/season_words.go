@@ -27,6 +27,9 @@ func (s *Service) SetSeasonWords(ctx context.Context, titleID int64, number int,
 		if t.Kind != "show" {
 			return library.ErrNotShow
 		}
+		if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" && len(words) > 0 {
+			return library.ErrBadSeasonWords // its page lists the order's seasons, not the show's own
+		}
 		parts, err := mediafiles.PartsOfTitle(ctx, tx, titleID)
 		if err != nil {
 			return err

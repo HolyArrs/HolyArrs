@@ -16,13 +16,13 @@ const minHead = 10
 // episode only, in the numbered episode's season, and not be found in the
 // numbered episode's own name.
 func byHead(f releasename.NameForm, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bool) {
-	if numbered == nil || len([]rune(f.Whole)) < minHead || strings.Contains(sourceForm(numbered.Name).Whole, f.Whole) {
+	if numbered == nil || len([]rune(f.Whole)) < minHead || strings.Contains(sourceForm(numbered.Name).Plain, f.Plain) {
 		return EpisodeRef{}, false
 	}
 	hit := -1
 	for i, e := range eps {
 		head, _, ok := strings.Cut(e.Name, ": ")
-		if !ok || sourceForm(head).Whole != f.Whole {
+		if !ok || sourceForm(head).Plain != f.Plain {
 			continue
 		}
 		if hit >= 0 {
@@ -30,7 +30,7 @@ func byHead(f releasename.NameForm, numbered *EpisodeRef, eps []EpisodeRef) (Epi
 		}
 		hit = i
 	}
-	if hit < 0 || eps[hit].Season != numbered.Season {
+	if hit < 0 || eps[hit].Season != numbered.Season || !strings.HasPrefix(sourceForm(eps[hit].Name).Whole, f.Whole) {
 		return EpisodeRef{}, false
 	}
 	return eps[hit], true
