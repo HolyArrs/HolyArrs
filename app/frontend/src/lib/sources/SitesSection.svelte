@@ -215,9 +215,9 @@
 	li > .st, li > .mid, li > .langs { pointer-events: auto; }
 	li > .st { display: inline-flex; justify-content: flex-end; }
 	.own { min-width: 0; }
-	.nm { display: flex; align-items: center; gap: 8px; min-width: 0; }
+	.nm { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
 	.nm :global(.ui-badge) { flex: none; pointer-events: auto; }
-	.own b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-headline); font-size: 15px; }
+	.own b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-headline); font-size: 15px; }
 	.about { display: block; overflow: hidden; margin-top: 2px; color: var(--text-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 	.kinds { display: flex; justify-content: center; gap: 8px; }
 	.kinds .off { opacity: 0.2; }
