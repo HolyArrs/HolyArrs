@@ -36,6 +36,8 @@ var (
 	reMusicYearRange     = regexp.MustCompile(`\b((?:19|20)\d\d) ?- ?((?:19|20)\d\d)\b`)
 	reMusicKbps          = regexp.MustCompile(`^(\d{2,3}) ?(?:kbps|kbit|kbits|k)$`)
 	reMusicWord          = regexp.MustCompile(`[a-z0-9]+(?:\.[0-9]+)?`)
+	// A number before a year ("Adele.25.2015") is not a decimal ("44.1").
+	reDotBeforeYear = regexp.MustCompile(`(\d)\.((?:19|20)\d\d(?:\D|$))`)
 	// A leading "For someone: " (a usenet poster's dedication).
 	reMusicForPrefix = regexp.MustCompile(`(?i)^for [^\s:\-]{1,40}: +`)
 )
@@ -211,7 +213,7 @@ func musicNormalise(s string) string {
 
 // dotsToSpaces turns dots into spaces; a dot between digits (44.1) stays.
 func dotsToSpaces(s string) string {
-	b := []byte(s)
+	b := []byte(reDotBeforeYear.ReplaceAllString(s, "$1 $2"))
 	for i, c := range b {
 		if c != '.' || i > 0 && i < len(b)-1 && b[i-1] >= '0' && b[i-1] <= '9' && b[i+1] >= '0' && b[i+1] <= '9' {
 			continue

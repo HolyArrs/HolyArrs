@@ -35,6 +35,7 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Blink.182.Enema.Of.The.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
 		{"Blink182.Enema.Of.The.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
 		{"Taylor.Swift.1989.2014.FLAC-GRP", "Taylor Swift", "1989"},
+		{"Adele.25.2015.FLAC-GRP", "Adele", "25"},
 		{"The_1975-Being_Funny-WEB-2022-GRP", "The 1975", "Being Funny"},
 		{"Adele-25-WEB-2015-GRP", "Adele", "25"},
 		{"Jay-Z-The_Blueprint-CD-FLAC-2001-GRP", "Jay-Z", "The Blueprint"},

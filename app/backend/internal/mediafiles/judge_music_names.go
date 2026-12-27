@@ -15,9 +15,13 @@ var artistPunctuation = strings.NewReplacer("/", "", "⚡", "", "-", "", "‐", 
 // dropped as well as written apart.
 func artistForms(name string) []string {
 	forms := releasename.NameForms(name)
-	if j := artistPunctuation.Replace(name); j != name {
-		if c := releasename.CleanName(j); len([]rune(c)) > 2 && !slices.Contains(forms, c) {
-			return append(slices.Clone(forms), c)
+	// "+" is written "and" ("Florence + The Machine").
+	for _, other := range []string{artistPunctuation.Replace(name), strings.ReplaceAll(name, "+", " and ")} {
+		if other == name {
+			continue
+		}
+		if c := releasename.CleanName(other); len([]rune(c)) > 2 && !slices.Contains(forms, c) {
+			forms = append(slices.Clone(forms), c)
 		}
 	}
 	return forms
