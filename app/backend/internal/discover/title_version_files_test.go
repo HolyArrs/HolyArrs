@@ -29,7 +29,7 @@ func TestMarkVersionFiles(t *testing.T) {
 	}
 	const at = "'2026-01-01T00:00:00Z', 'system', '2026-01-01T00:00:00Z', 'system'"
 	ex("INSERT INTO library_folders (id, created_at, created_by, updated_at, updated_by, path, kind, label) VALUES (1, " + at + ", 'x', 'show', 'x')")
-	ex("INSERT INTO pick_rules (id, created_at, created_by, updated_at, updated_by, name) VALUES (1, " + at + ", 'x')")
+	ex("INSERT INTO pick_rules (id, created_at, created_by, updated_at, updated_by, name, body) VALUES (1, " + at + ", 'x', '{}')")
 	ex("INSERT INTO titles (id, created_at, created_by, updated_at, updated_by, kind, name, sort_name, source_ids, metadata_source, why_added, state) VALUES (1, " + at + ", 'show', 'x', 'x', '{}', 'tmdb', 'by_hand', 'active')")
 	for i := 1; i <= 3; i++ {
 		ex("INSERT INTO versions (id, created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id) VALUES (?, "+at+", 1, ?, 1, 1)", i, strconv.Itoa(i))

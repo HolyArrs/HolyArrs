@@ -165,7 +165,7 @@ func TestRemoveByHandEmptyMain(t *testing.T) {
 	}
 	// Records of replaced or deleted files leave a Main empty, except an old
 	// copy that could not be put back.
-	file(vs[2].ID, "Dune FR/old.mkv", "replaced")
+	file(vs[2].ID, ".holyarrs-replaced/2026-01-01/Dune FR/old.mkv", "replaced")
 	file(vs[1].ID, "Dune 4K/4k2.mkv", "present")
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE files SET state = 'gone' WHERE version_id = ? AND state = 'present'", vs[2].ID)
@@ -186,7 +186,13 @@ func TestRemoveByHandEmptyMain(t *testing.T) {
 	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); !errors.Is(err, ErrMainVersion) {
 		t.Fatalf("an old copy not put back: %v", err)
 	}
-	unresolved(0)
+	// Deleted for good from Recently deleted, it no longer holds the Version.
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET relative_path = 'gone-for-good/old.mkv' WHERE version_id = ? AND state = 'replaced'", vs[2].ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); err != nil {
 		t.Fatalf("main with old records only: %v", err)
 	}
