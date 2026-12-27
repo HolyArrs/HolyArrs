@@ -506,7 +506,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		var ok bool
 		if site, ok = SiteByID(id); !ok {
-			return "", "", ErrSite
+			// A Source whose site left the list can still be renamed or changed.
+			if isNew || id == "" || id != src.Extra[extraSiteKind] {
+				return "", "", ErrSite
+			}
+			site.ID = id
 		}
 		if in.Protocol != "" && in.Protocol != "torrent" {
 			return "", "", ErrProtocol

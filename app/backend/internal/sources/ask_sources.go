@@ -270,7 +270,7 @@ func pauseWords(why string) string {
 		return "not reachable"
 	case KindLoginRefused:
 		return "login refused"
-	case KindBroken:
+	case KindBroken, BlockSiteGone:
 		return "setup broken"
 	case KindBlocked:
 		return "blocked"

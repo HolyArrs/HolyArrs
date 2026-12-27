@@ -8,6 +8,7 @@
 	import { onMount, tick } from 'svelte';
 	import { addSite, siteFacts } from './add-site.ts';
 	import { siteChoices, siteFits, type SiteChoice, type SiteFilter } from './api.ts';
+	import { followSites, loadSites } from './site-list.svelte.ts';
 	import type { SourceView } from './types.ts';
 
 	// compact shows only the suggested names on one wrapping row, for the setup card that fits without scrolling.
@@ -31,13 +32,18 @@
 		{ value: 'anime', label: t('sources.suggest.anime') }
 	]);
 
-	onMount(async () => {
+	onMount(() => {
+		void loadSites().catch(() => {});
+		void readSources();
+		return followSites();
+	});
+	async function readSources() {
 		try {
 			have = (await api.get<{ sources: SourceView[] }>('/sources')).sources;
 		} catch {
 			have = null;
 		}
-	});
+	}
 
 	function press(s: SiteChoice) {
 		if (s.key) onpick?.(s.id);

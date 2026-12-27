@@ -15,18 +15,18 @@
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { addSite, siteFacts } from './add-site.ts';
-	import { allSites, siteTaken } from './api.ts';
+	import { allSites, siteTaken, type SiteChoice } from './api.ts';
+	import { followSites, loadSites, siteList, type SiteCheck } from './site-list.svelte.ts';
 	import type { SourceView } from './types.ts';
 
 	// null until the Sources are read, so an added site never shows Add first.
 	let have = $state<SourceView[] | null>(null);
 	let error = $state('');
 	let adding = $state('');
-	const sites = allSites();
+	const sites = $derived(allSites());
 	// What the indexers website shows beside each site: its line, its languages and its last check there.
-	type Check = { ok: boolean; code: number; at: string };
-	let facts = $state<Record<string, { about: string; languages: string[] }>>({});
-	let checks = $state<Record<string, Check>>({});
+	const facts = $derived(siteList.facts);
+	const checks = $derived(siteList.checks);
 	const flagOf = (c: string) => flagSvg(c === 'zh' ? 'zh-cn' : c);
 	const kinds = $derived([
 		{ id: 'movie', icon: 'film', label: t('settings.sources.movies') },
@@ -37,12 +37,12 @@
 	] as const);
 	// As on the website: a site that turned the check away (401, 403, 429) is up but limited.
 	type Now = 'up' | 'limited' | 'down' | 'unknown';
-	const nowOf = (c?: Check): Now => (!c ? 'unknown' : !c.ok ? 'down' : [401, 403, 429].includes(c.code) ? 'limited' : 'up');
+	const nowOf = (c?: SiteCheck): Now => (!c ? 'unknown' : !c.ok ? 'down' : [401, 403, 429].includes(c.code) ? 'limited' : 'up');
 	const nowWord = (n: Now) => t(`sources.sites.now.${n}`);
-	const accessOf = (s: (typeof sites)[number]) => (s.key ? 'private' : 'open');
+	const accessOf = (s: SiteChoice) => (s.key ? 'private' : 'open');
 	const langsOf = (id: string) => facts[id]?.languages ?? ['en'];
 	const langName = (c: string) => { try { return new Intl.DisplayNames([appLocale() ?? 'en'], { type: 'language' }).of(c) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } };
-	const has = (s: (typeof sites)[number], k: string) => (s.kinds as readonly string[]).includes(k);
+	const has = (s: SiteChoice, k: string) => s.kinds.includes(k);
 	// Click a heading to sort by it, again to turn the order round; the Sort menu's Name and first order still work.
 	let sortBy = $state('name');
 	let dir = $state(1);
@@ -95,26 +95,28 @@
 	function host(url: string) {
 		return url ? new URL(url).hostname.replace(/^www\d*\./, '') : '';
 	}
+	const seen = () => JSON.stringify([have, siteList]);
 	async function refresh() {
-		const before = JSON.stringify([have, facts, checks]);
-		await load();
+		const before = seen();
+		await load(true);
 		if (error) return void toasts.push(error, 'fail');
-		const changed = JSON.stringify([have, facts, checks]) !== before;
+		const changed = seen() !== before;
 		toasts.push(t(changed ? 'plugins.listUpdated' : 'plugins.listSame'), changed ? 'ok' : 'info');
 	}
 
-	async function load() {
+	async function load(look = false) {
 		try {
-			const [mine, known] = await Promise.all([api.get<{ sources: SourceView[] }>('/sources'), api.get<{ facts?: typeof facts; status?: typeof checks }>('/sources/sites').catch(() => ({}) as { facts?: typeof facts; status?: typeof checks })]);
+			const [mine] = await Promise.all([api.get<{ sources: SourceView[] }>('/sources'), loadSites(look)]);
 			have = mine.sources;
-			facts = known.facts ?? {};
-			checks = known.status ?? {};
 			error = '';
 		} catch (err) {
 			error = plainMessage(err);
 		}
 	}
-	onMount(load);
+	onMount(() => {
+		void load();
+		return followSites();
+	});
 
 	async function add(id: string) {
 		if (adding) return;
@@ -179,7 +181,7 @@
 	/>
 <Sheet bind:open={addOpen} kind="indexer" />
 {:else if error}
-	<LoadError hasData={false} message={error} onretry={load} />
+	<LoadError hasData={false} message={error} onretry={() => load()} />
 {:else}
 	<SkSettings rows={2} />
 {/if}

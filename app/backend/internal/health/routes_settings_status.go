@@ -181,7 +181,7 @@ func SettingsStatus(in StatusInput) StatusAnswer {
 		known("/settings/sources")
 		for _, s := range in.Sources {
 			switch s.State {
-			case sources.StateUnreachable, sources.StateAuthFailed:
+			case sources.StateUnreachable, sources.StateAuthFailed, sources.BlockSiteGone:
 				add(StatusItem{"copies", "/settings/sources", "The Source " + s.Name + " is not answering", "error"}, "source:"+s.Name)
 			case sources.KindRateLimited:
 				add(StatusItem{"copies", "/settings/sources", "The Source " + s.Name + " asked HolyArrs to slow down, so it waits a while", "warning"}, "source:"+s.Name)

@@ -4,11 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"maps"
 	"net/http"
 	"sync"
 	"time"
-
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // The Indexers tab shows each built-in site as the indexers website does:
@@ -37,10 +36,10 @@ var builtinFacts = map[string]SiteFacts{
 
 // siteFacts gives every built-in site's facts, a carded site's from its card.
 func siteFacts() map[string]SiteFacts {
-	all := cards.Current()
-	out := make(map[string]SiteFacts, len(Sites))
-	for _, s := range Sites {
-		if c := all[s.ID]; c != nil {
+	sites := Sites()
+	out := make(map[string]SiteFacts, len(sites))
+	for _, s := range sites {
+		if c := siteCard(s.ID); c != nil {
 			out[s.ID] = SiteFacts{About: c.About, Languages: append([]string{}, c.Languages...)}
 		} else if f, ok := builtinFacts[s.ID]; ok {
 			out[s.ID] = f
@@ -63,39 +62,25 @@ var siteStatusCache struct {
 	sync.Mutex
 	at   time.Time
 	data map[string]SiteStatus
-	// busy is open while a read is running, else nil.
-	busy chan struct{}
+	busy bool
 }
 
-// siteStatusWait is how long a request waits for the very first read.
-const siteStatusWait = 2 * time.Second
-
-// siteStatuses gives the website's check results, read at most once an hour in
-// the background; on a failed read it keeps the last good copy, or gives nothing.
-func siteStatuses(ctx context.Context) map[string]SiteStatus {
+// siteStatuses gives the website's check results so far. They are read at most
+// once an hour in the background, and changed is called when that brought new
+// ones; a failed read keeps the last good copy.
+func siteStatuses(ctx context.Context, changed func()) map[string]SiteStatus {
 	c := &siteStatusCache
 	c.Lock()
-	if statusURL != "" && c.busy == nil && (c.at.IsZero() || time.Since(c.at) >= time.Hour) {
-		c.busy = make(chan struct{})
-		// The answer is for everyone, so leaving the page does not cancel it.
-		go readSiteStatuses(context.WithoutCancel(ctx), statusURL, c.busy)
-	}
-	busy, data := c.busy, c.data
-	c.Unlock()
-	if data != nil || busy == nil {
-		return data
-	}
-	select {
-	case <-busy:
-	case <-ctx.Done():
-	case <-time.After(siteStatusWait):
-	}
-	c.Lock()
 	defer c.Unlock()
+	if statusURL != "" && !c.busy && (c.at.IsZero() || time.Since(c.at) >= time.Hour) {
+		c.busy = true
+		// The answer is for everyone, so leaving the page does not cancel it.
+		go readSiteStatuses(context.WithoutCancel(ctx), statusURL, changed)
+	}
 	return c.data
 }
 
-func readSiteStatuses(ctx context.Context, url string, done chan struct{}) {
+func readSiteStatuses(ctx context.Context, url string, changed func()) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	var out map[string]SiteStatus
@@ -108,12 +93,15 @@ func readSiteStatuses(ctx context.Context, url string, done chan struct{}) {
 	}
 	c := &siteStatusCache
 	c.Lock()
-	defer c.Unlock()
+	news := ok && !maps.Equal(c.data, out)
 	if ok {
 		c.at, c.data = time.Now(), out
 	} else {
 		c.at = time.Now().Add(-50 * time.Minute) // try again in 10 minutes
 	}
-	c.busy = nil
-	close(done)
+	c.busy = false
+	c.Unlock()
+	if news && changed != nil {
+		changed()
+	}
 }
