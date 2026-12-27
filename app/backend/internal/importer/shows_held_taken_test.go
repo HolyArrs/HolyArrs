@@ -143,25 +143,39 @@ func TestShowRetryWithTheNewFileAtTheOldPlace(t *testing.T) {
 }
 
 // Another file took the old copy's place: the retry goes through, records the
-// old copy as waiting, and leaves the other file alone.
+// old copy as waiting, and leaves the other file alone. That holds too when
+// replaced copies are deleted at once, and History does not call it replaced.
 func TestShowRetryWithTheOldPlaceTaken(t *testing.T) {
-	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
-	oldID, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
-	cutImport(t, w.s, w.dlID, "held_late")
-	if err := os.Remove(filepath.Join(w.dl, packName, ep(2))); err != nil {
-		t.Fatal(err)
-	}
-	spot := filepath.Join(w.lib, filepath.FromSlash(rel))
-	if err := os.WriteFile(spot, []byte("someone else's file"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	again(t, w.s, w.dlID)
-	if b, _ := os.ReadFile(spot); string(b) != "someone else's file" {
-		t.Fatal("the other file changed")
-	}
-	keptAside(t, w.s, w.lib, oldID, 100)
-	if sl, has := slotFile(t, w.s, w.slots[2]); has || sl.State == mediafiles.SlotInLibrary {
-		t.Fatalf("episode 2: %+v", sl)
+	for name, atOnce := range map[string]bool{"held": false, "delete at once": true} {
+		t.Run(name, func(t *testing.T) {
+			w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+			rules := DefaultFileRules()
+			rules.DeleteAtOnce = atOnce
+			if err := SaveFileRules(context.Background(), w.s, rules, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			oldID, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+			cutImport(t, w.s, w.dlID, "held_late")
+			if err := os.Remove(filepath.Join(w.dl, packName, ep(2))); err != nil {
+				t.Fatal(err)
+			}
+			spot := filepath.Join(w.lib, filepath.FromSlash(rel))
+			if err := os.WriteFile(spot, []byte("someone else's file"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			again(t, w.s, w.dlID)
+			if b, _ := os.ReadFile(spot); string(b) != "someone else's file" {
+				t.Fatal("the other file changed")
+			}
+			keptAside(t, w.s, w.lib, oldID, 100)
+			if sl, has := slotFile(t, w.s, w.slots[2]); has || sl.State == mediafiles.SlotInLibrary {
+				t.Fatalf("episode 2: %+v", sl)
+			}
+			var replaced int
+			if err := w.s.ReadEvents().QueryRow("SELECT count(*) FROM events WHERE kind = 'file_replaced'").Scan(&replaced); err != nil || replaced != 0 {
+				t.Fatalf("History says replaced %d times (%v)", replaced, err)
+			}
+		})
 	}
 }
 
