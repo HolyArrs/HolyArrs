@@ -1,0 +1,50 @@
+package mediafiles
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+)
+
+// Namesakes left out of the library no longer make a Release name ambiguous;
+// the year still picks first, also when it picks a left-out one (#2773).
+func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
+	studio := AlbumRef{PartID: 1, Name: "Ring Ring", Year: 1973}
+	single := AlbumRef{PartID: 2, Name: "Ring Ring", Year: 1973, LeftOut: true}
+	later := AlbumRef{PartID: 3, Name: "Ring Ring", Year: 2001, LeftOut: true}
+	abba := []AlbumRef{studio, single, later}
+	both := []AlbumRef{studio, {PartID: 2, Name: "Ring Ring", Year: 1973}}
+	allOut := []AlbumRef{single, later}
+	cases := []struct {
+		name   string
+		albums []AlbumRef
+		part   int64  // 0: refused
+		text   string // in the warning or the reason
+	}{
+		{"ABBA - Ring Ring [FLAC]", abba, 1, ""},
+		{"ABBA - Ring Ring (1973) [FLAC]", abba, 1, ""},
+		{"ABBA - Ring Ring (1974) [FLAC]", abba, 1, "came out in 1973"},
+		{"ABBA - Ring Ring (2014) [FLAC]", abba, 1, "came out in 1973"},
+		// The year names the left-out one: it is that one, not the studio album.
+		{"ABBA - Ring Ring (2001) [FLAC]", abba, 3, ""},
+		{"ABBA - Ring Ring (2002) [FLAC]", abba, 3, "came out in 2001"},
+		// Two in the library are still refused.
+		{"ABBA - Ring Ring [FLAC]", both, 0, "2 albums are called"},
+		{"ABBA - Ring Ring (1973) [FLAC]", both, 0, "2 albums are called"},
+		// Only left-out namesakes: as before.
+		{"ABBA - Ring Ring [FLAC]", allOut, 0, "2 albums are called"},
+		{"ABBA - Ring Ring (1973) [FLAC]", allOut, 2, ""},
+	}
+	for _, c := range cases {
+		p := releasename.Parse(c.name, releasename.Hints{Music: true})
+		a, warn, why := MatchAlbum(p, "ABBA", c.albums)
+		got := int64(0)
+		if a != nil {
+			got = a.PartID
+		}
+		if got != c.part || !strings.Contains(warn+why, c.text) {
+			t.Errorf("%s: album %d (%q %q), want %d with %q", c.name, got, warn, why, c.part, c.text)
+		}
+	}
+}
