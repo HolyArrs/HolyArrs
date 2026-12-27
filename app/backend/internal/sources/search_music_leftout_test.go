@@ -10,7 +10,7 @@ import (
 // A search for an album is not refused because of a namesake the person left
 // out of the library, and a search for the left-out one stays careful (#2773).
 func TestAlbumSearch_LeftOutNamesake(t *testing.T) {
-	ms := &musicServer{answer: func(url.Values) []string { return []string{flac} }}
+	ms := &musicServer{answer: func(url.Values) []string { return []string{"Velvet Cartography - Low Tide Atlas [FLAC]"} }}
 	f := seedArtist(t, ms.start(t))
 	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE parts SET name = ?, included = 0, keep_up_to_date = 0 WHERE id = ?", lta, f.albums[hs])
