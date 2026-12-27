@@ -61,6 +61,16 @@ func nameExcuses(file, relName string, facts map[string]any) []string {
 // takes the place of a copy that has some. By hand it can still be imported.
 const noAudioWhy = "the file holds no audio track"
 
+// holdSilent refuses an episode's step for noAudioWhy, and says whether it did.
+func (fr fakeRules) holdSilent(st *mediafiles.PlanStep, facts map[string]any) bool {
+	if !fr.on || !mediafiles.NoAudioTrack(facts) {
+		return false
+	}
+	st.Method, st.TargetPath = "refuse", ""
+	st.Why = append(st.Why, noAudioWhy)
+	return true
+}
+
 // heldWhy says why a movie file that passed the fake checks still needs a
 // person's look before import: no video or audio track, a play length far from the
 // Title's, or a first audio track in a language the Title doesn't use while no

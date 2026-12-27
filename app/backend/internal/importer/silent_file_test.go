@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -69,7 +70,7 @@ func TestMovieWithoutSoundPlacedStaysWanted(t *testing.T) {
 	}
 }
 
-// Of a pack, only the episode without sound waits.
+// Of a pack, only the episode without sound waits, and the copy it has stays.
 func TestEpisodeWithoutSoundWaitsInReview(t *testing.T) {
 	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
 	replaceShowDownloadWithAudioMP4(t, w, ep(1))
@@ -79,7 +80,17 @@ func TestEpisodeWithoutSoundWaitsInReview(t *testing.T) {
 	if err != nil || len(files) != 2 {
 		t.Fatalf("%v %v", files, err)
 	}
+	oldRel := w.folder + "/Season 01/Copper.Valley.S01E01.720p.HDTV.x264-OLD.mkv"
+	write(t, filepath.Join(w.lib, filepath.FromSlash(oldRel)), 100)
+	old := &mediafiles.File{SlotIDs: []int64{w.slots[1]}, VersionID: w.vID, RelativePath: oldRel, Size: 100, AddedAt: time.Now().Add(-time.Hour),
+		Languages: []string{}, MediaInfo: map[string]any{}, Origin: "imported", PlacedBy: "hardlink", Role: "main", State: "present"}
 	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := database.Insert(tx, "files", old, domain.System); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", old.ID, w.slots[1]); err != nil {
+			return err
+		}
 		_, err := tx.Exec("UPDATE downloads SET files_seen = json_array(json_object('name', ?, 'size', 1), json_object('name', ?, 'size', 1))",
 			packName+"/"+files[0].Name(), packName+"/"+files[1].Name())
 		return err
@@ -89,8 +100,11 @@ func TestEpisodeWithoutSoundWaitsInReview(t *testing.T) {
 	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if sl := w.slot(t, 1); sl.FileID != nil || sl.State != mediafiles.SlotNeedsADecision {
+	if sl := w.slot(t, 1); sl.FileID == nil || *sl.FileID != old.ID || sl.State != mediafiles.SlotNeedsADecision {
 		t.Fatalf("episode without sound %+v", sl)
+	}
+	if _, err := os.Stat(filepath.Join(w.lib, filepath.FromSlash(oldRel))); err != nil {
+		t.Fatal("the copy in place was touched:", err)
 	}
 	if sl := w.slot(t, 2); sl.FileID == nil || sl.State != mediafiles.SlotInLibrary {
 		t.Fatalf("episode with sound %+v", sl)
