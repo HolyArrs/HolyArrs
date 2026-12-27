@@ -4,10 +4,12 @@ package database
 
 import (
 	"database/sql"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 	"unsafe"
@@ -58,6 +60,12 @@ func TestOldSynologyClock(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%v\n%s", err, out)
 		}
+		if strings.Contains(string(out), "--- SKIP") {
+			if os.Getenv("CI") != "" {
+				t.Fatalf("nothing was tested:\n%s", out)
+			}
+			t.Skipf("%s", out)
+		}
 		return
 	}
 	if err := refuseClock64(); err != nil {
@@ -85,10 +93,13 @@ func refuseClock64() error {
 		{Code: unix.BPF_RET | unix.BPF_K, K: unix.SECCOMP_RET_ALLOW},
 	}
 	prog := unix.SockFprog{Len: uint16(len(filter)), Filter: &filter[0]}
-	_, _, e := unix.Syscall(unix.SYS_SECCOMP, unix.SECCOMP_SET_MODE_FILTER, unix.SECCOMP_FILTER_FLAG_TSYNC, uintptr(unsafe.Pointer(&prog)))
+	r, _, e := unix.Syscall(unix.SYS_SECCOMP, unix.SECCOMP_SET_MODE_FILTER, unix.SECCOMP_FILTER_FLAG_TSYNC, uintptr(unsafe.Pointer(&prog)))
 	runtime.KeepAlive(filter)
 	if e != 0 {
 		return e
+	}
+	if r != 0 {
+		return fmt.Errorf("thread %d did not take the filter", r)
 	}
 	return nil
 }
