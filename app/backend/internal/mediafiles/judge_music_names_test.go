@@ -39,6 +39,8 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"The_1975-Being_Funny-WEB-2022-GRP", "The 1975", "Being Funny"},
 		{"Adele-25-WEB-2015-GRP", "Adele", "25"},
 		{"Jay-Z-The_Blueprint-CD-FLAC-2001-GRP", "Jay-Z", "The Blueprint"},
+		{"Heat_Wave-Central_Heating-WEB-FLAC-2019-GRP", "Heat Wave", "Central Heating"},
+		{"Daft_Punk.Discovery.FLAC.WEB", "Daft Punk", "Discovery"},
 	} {
 		if got := readMusic(c.name, c.artist, c.album); got != c.album {
 			t.Errorf("%s: got %q, want %q", c.name, got, c.album)
@@ -66,6 +68,36 @@ func TestLongestArtistAtTheStartWins(t *testing.T) {
 	m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "Bad"}, {ID: 2, Kind: "artist", Name: "Bad Company"}})
 	if m.Title == nil || m.Title.ID != 2 {
 		t.Fatalf("matched %+v", m)
+	}
+}
+
+// A discography names no album, so only the artist's own name may take it.
+func TestDiscographyNeverForAShorterOrLookalikeArtist(t *testing.T) {
+	for _, c := range []struct{ name, artist string }{
+		{"Magnum.Opus.Discography.FLAC-GRP", "Magnum"},
+		{"Magnum_Opus_Trio-Discography-WEB-FLAC-2019-GRP", "Magnum"},
+		{"Reflex - Discography (1990-2000) [FLAC]", "Re-Flex"},
+	} {
+		p := releasename.Parse(c.name, releasename.Hints{Music: true})
+		if m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: c.artist}}); m.Title != nil {
+			t.Errorf("%s taken for %s (%s)", c.name, c.artist, m.Detail)
+		}
+	}
+}
+
+func TestArtistNameAsWrittenWins(t *testing.T) {
+	lib := []TitleRef{{ID: 1, Kind: "artist", Name: "In-Grid"}, {ID: 2, Kind: "artist", Name: "Ingrid"}}
+	for _, name := range []string{"Ingrid - Greatest Hits (2010) FLAC", "Ingrid.Greatest.Hits.2010.FLAC-GRP"} {
+		m := MatchRelease(releasename.Parse(name, releasename.Hints{Music: true}), lib)
+		if m.Title == nil || m.Title.ID != 2 {
+			t.Errorf("%s: matched %+v", name, m)
+		}
+	}
+}
+
+func TestNoGroupFromHalfATag(t *testing.T) {
+	if g := releasename.Parse("Pink Floyd The Wall 1979 CD-Rip", releasename.Hints{Music: true}).Group.Value; g != "" {
+		t.Fatalf("group %q", g)
 	}
 }
 

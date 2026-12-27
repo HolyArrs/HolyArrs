@@ -2,6 +2,7 @@ package releasename
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -24,17 +25,27 @@ func spaceDottedWords(s string) string {
 	return strings.Join(strings.Fields(strings.Join(words, " ")), " ")
 }
 
+// headFormats are the format words that are never part of an artist's name
+// ("Wave", "Ape" and "Opus" can be).
+var headFormats = setOf("flac", "alac", "mp3", "aac", "m4a", "ogg", "wavpack", "dsd")
+
 // sceneHeadHasTags says the first hyphen piece of a name is not a bare artist:
 // it holds a format, or a year with words after it, so the hyphen belongs to
-// "-GROUP" or "CD-Rip" and the name has no clear split.
+// "-GROUP" or "CD-Rip" and the name has no clear split. A discography keeps
+// the split: it names no album to check a shortened artist against.
 func sceneHeadHasTags(head string) bool {
 	words := strings.Fields(strings.ToLower(head))
+	if slices.ContainsFunc(words, func(w string) bool {
+		return w == "discography" || w == "discografia" || w == "diskografie"
+	}) {
+		return false
+	}
 	for i, w := range words {
 		w = strings.Trim(w, "()[]{},;:")
 		if i == 0 {
 			continue
 		}
-		if _, ok := musicFormats[strings.SplitN(w, "[", 2)[0]]; ok {
+		if headFormats[strings.SplitN(w, "[", 2)[0]] {
 			return true
 		}
 		if isYearWord(w) && i < len(words)-1 {
@@ -67,7 +78,8 @@ func sceneGroup(segs []string) string {
 		return ""
 	}
 	last := segs[len(segs)-1]
-	if strings.ContainsAny(last, " ()[]") || musicAllTags(last) {
+	// "CD-Rip", "WEB-DL" and "Hi-Res" are not a group.
+	if l := strings.ToLower(last); l == "rip" || l == "dl" || l == "res" || strings.ContainsAny(last, " ()[]") || musicAllTags(last) {
 		return ""
 	}
 	return last

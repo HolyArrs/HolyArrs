@@ -204,8 +204,10 @@ func musicAllTags(s string) bool {
 // musicNormalise turns underscores, and dots used as spaces, into spaces;
 // a dot between digits (44.1) stays.
 func musicNormalise(s string) string {
+	// Whether dots stand for spaces is read before underscores become spaces.
+	dotted := !strings.Contains(s, " ")
 	s = strings.ReplaceAll(s, "_", " ")
-	if !strings.Contains(s, " ") {
+	if dotted {
 		return strings.Join(strings.Fields(dotsToSpaces(s)), " ")
 	}
 	return spaceDottedWords(strings.Join(strings.Fields(s), " "))

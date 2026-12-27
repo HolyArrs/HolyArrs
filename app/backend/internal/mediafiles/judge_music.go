@@ -118,19 +118,12 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 		if want == "" {
 			continue
 		}
-		for i := range lib {
-			t := &lib[i]
-			if t.Kind != "artist" {
-				continue
+		if t, alias := artistNamed(lib, want, p.Kind.Value == releasename.KindDiscography); t != nil {
+			detail := t.Name + " by clean name"
+			if alias != "" {
+				detail = fmt.Sprintf("%s by its other name %s", t.Name, alias)
 			}
-			if sameArtist(t.Name, want) {
-				return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by clean name"}
-			}
-			for _, a := range t.Aliases {
-				if sameArtist(a, want) {
-					return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s by its other name %s", t.Name, a)}
-				}
-			}
+			return Match{Title: t, Conf: releasename.Sure, Detail: detail}
 		}
 	}
 	// No clear split ("Artist Album 2019 FLAC"): the words may start with

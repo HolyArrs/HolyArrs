@@ -15,6 +15,9 @@ var artistPunctuation = strings.NewReplacer("/", "", "⚡", "", "-", "", "‐", 
 // dropped as well as written apart.
 func artistForms(name string) []string {
 	forms := releasename.NameForms(name)
+	if !strings.ContainsAny(name, "/⚡-‐+") {
+		return forms
+	}
 	// "+" is written "and" ("Florence + The Machine").
 	for _, other := range []string{artistPunctuation.Replace(name), strings.ReplaceAll(name, "+", " and ")} {
 		if other == name {
@@ -25,6 +28,34 @@ func artistForms(name string) []string {
 		}
 	}
 	return forms
+}
+
+// artistNamed finds the library artist a clean name calls, by name or alias,
+// and the alias used ("" for the name). A name as written wins over one with
+// its punctuation dropped ("Ingrid" before "In-Grid"), and a discography, with
+// no album to check, takes only the name as written.
+func artistNamed(lib []TitleRef, want string, discography bool) (*TitleRef, string) {
+	passes := []func(string, string) bool{releasename.SameName, sameArtist}
+	if discography {
+		passes = passes[:1]
+	}
+	for _, same := range passes {
+		for i := range lib {
+			t := &lib[i]
+			if t.Kind != "artist" {
+				continue
+			}
+			if same(t.Name, want) {
+				return t, ""
+			}
+			for _, a := range t.Aliases {
+				if same(a, want) {
+					return t, a
+				}
+			}
+		}
+	}
+	return nil, ""
 }
 
 // sameArtist is releasename.SameName for an artist's name.
@@ -58,7 +89,9 @@ func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
 			}
 			for _, n := range artistForms(t.Name) {
 				rest, ok := strings.CutPrefix(whole+" ", n+" ")
-				if n == "" || !ok || len(n) <= longest || p.Kind.Value == releasename.KindDiscography && !onlyDiscographyWords(rest) {
+				// Of two equally long, the name as written wins.
+				shorter := len(n) < longest || len(n) == longest && !slices.Contains(releasename.NameForms(t.Name), n)
+				if n == "" || !ok || shorter || p.Kind.Value == releasename.KindDiscography && !onlyDiscographyWords(rest) {
 					continue
 				}
 				best, longest = t, len(n)
@@ -71,7 +104,7 @@ func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
 func onlyDiscographyWords(s string) bool {
 	for _, w := range strings.Fields(s) {
 		switch w {
-		case "discography", "discografia", "diskografie", "complete", "the", "full":
+		case "discography", "discografia", "diskografie", "complete", "completa", "the", "full", "studio", "albums", "collection":
 		default:
 			return false
 		}
