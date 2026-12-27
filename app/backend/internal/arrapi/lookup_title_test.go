@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -103,14 +105,80 @@ func (episodesOnly) Show(context.Context, string) (metadata.Show, error) {
 		Episodes: []metadata.Episode{{Season: 1, Number: 1}, {Season: 1, Number: 2}, {Season: 2, Number: 1}}}, nil
 }
 
-// A kept answer is read without waiting for a turn, so slow reads of other
-// results cannot empty it.
-func TestLookupKeptAnswerDoesNotWaitForATurn(t *testing.T) {
+// numbered is a TheTVDB stand-in whose details for the shows past quick wait
+// until the lookup gives up.
+type numbered struct {
+	quick int
+	mu    sync.Mutex
+	asked []int
+}
+
+func (*numbered) SearchShows(context.Context, string) ([]metadata.Show, error) { return nil, nil }
+
+func (s *numbered) Show(ctx context.Context, id string) (metadata.Show, error) {
+	n, _ := strconv.Atoi(strings.TrimPrefix(id, "tvdb:"))
+	s.mu.Lock()
+	s.asked = append(s.asked, n)
+	s.mu.Unlock()
+	if n > s.quick {
+		<-ctx.Done()
+		return metadata.Show{}, ctx.Err()
+	}
+	return metadata.Show{Source: "tvdb", Name: "English " + strconv.Itoa(n), Seasons: []metadata.Season{{Number: 1}}}, nil
+}
+
+func (s *numbered) lookup(t *testing.T, h *handler, wait time.Duration) []metadata.Show {
+	t.Helper()
+	var list []metadata.Show
+	var places []int
+	for n := 1; n <= 30; n++ {
+		list = append(list, metadata.Show{Source: "tvdb", Name: "Original", Status: "ended", IDs: map[string]string{"tvdb": strconv.Itoa(n)}})
+		places = append(places, n-1)
+	}
+	h.Library = &library.Service{Shows: metadata.ShowSources{"tvdb": s}}
+	ctx, cancel := context.WithTimeout(context.Background(), wait)
+	defer cancel()
+	h.fillShows(ctx, list, places)
+	slices.Sort(s.asked)
+	return list
+}
+
+// The best matches are asked first, so a slow source costs only the last
+// ones, which stay as the search gave them. An answer kept earlier still
+// fills its show then.
+func TestLookupByTitleAsksTheBestMatchesFirst(t *testing.T) {
 	rig := newHookRig(t)
 	h := &handler{Deps: Deps{Store: rig.st}}
-	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tmdb:1396", metadata.Show{Name: "Breaking Bad"})
-	noTurns := make(chan struct{})
-	if sh, ok := h.showDetails(context.Background(), noTurns, "tmdb", "tmdb:1396"); !ok || sh.Name != "Breaking Bad" {
-		t.Fatal(sh, ok)
+	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tvdb:10", metadata.Show{Name: "Kept", Seasons: []metadata.Season{{Number: 4}}})
+	slow := &numbered{quick: 1}
+	list := slow.lookup(t, h, 500*time.Millisecond)
+	if !slices.Equal(slow.asked, []int{1, 2, 3, 4, 5, 6, 7, 8, 9}) {
+		t.Fatalf("asked %v", slow.asked)
+	}
+	if best := list[0]; best.Name != "English 1" || best.Status != "ended" || len(best.Seasons) != 1 {
+		t.Fatalf("best match: %+v", best)
+	}
+	if list[1].Name != "Original" || len(list[1].Seasons) != 0 {
+		t.Fatalf("not read in time: %+v", list[1])
+	}
+	if list[9].Name != "Kept" || list[9].Seasons[0].Number != 4 {
+		t.Fatalf("kept: %+v", list[9])
+	}
+}
+
+// TheTVDB's allowance is shared, so only the first results ask for details,
+// and the same search again asks for none.
+func TestLookupByTitleSparesTheTVDB(t *testing.T) {
+	rig := newHookRig(t)
+	h := &handler{Deps: Deps{Store: rig.st}}
+	src := &numbered{quick: 30}
+	for range 2 {
+		list := src.lookup(t, h, time.Minute)
+		if len(src.asked) != lookupMostTVDB || src.asked[9] != 10 {
+			t.Fatalf("asked %v", src.asked)
+		}
+		if len(list[9].Seasons) != 1 || len(list[10].Seasons) != 0 || list[10].IDs["tvdb"] != "11" {
+			t.Fatalf("%+v %+v", list[9], list[10])
+		}
 	}
 }

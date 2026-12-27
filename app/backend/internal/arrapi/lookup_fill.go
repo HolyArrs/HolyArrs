@@ -17,7 +17,10 @@ const (
 	lookupFresh  = 24 * time.Hour   // how long a kept answer spares the source
 	lookupWait   = 15 * time.Second // an app waiting on a lookup gets what has come
 	lookupAtOnce = 8
-	lookupMost   = 25 // what a Discord menu can list; TheTVDB answers 50
+	lookupMost   = 20 // one page of search results
+	// TheTVDB answers 50 results, and all installs share the metadata
+	// server's small hourly allowance for it.
+	lookupMostTVDB = 10
 )
 
 // showSummarizer is a source that can give a show's ids and seasons in one
@@ -26,52 +29,69 @@ type showSummarizer interface {
 	ShowSummary(ctx context.Context, id string) (metadata.Show, error)
 }
 
-// fillShows completes the search results at these places in list. A result
-// whose details cannot be read stays as the search gave it.
+// fillShows completes the search results at these places in list, best match
+// first, so when time runs out only the last ones miss their details. A
+// result whose details cannot be read stays as the search gave it.
 func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []int) {
 	ctx, cancel := context.WithTimeout(ctx, lookupWait)
 	defer cancel()
-	var wg sync.WaitGroup
-	sem := make(chan struct{}, lookupAtOnce)
-	for _, i := range places[:min(len(places), lookupMost)] {
+	var ask []*metadata.Show
+	for n, i := range places {
 		sh := &list[i]
+		if n >= lookupMost || sh.Source == "tvdb" && n >= lookupMostTVDB {
+			break
+		}
 		if sh.IDs[sh.Source] == "" || len(sh.Seasons) > 0 || len(sh.Episodes) > 0 {
 			continue
 		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			if full, ok := h.showDetails(ctx, sem, sh.Source, sh.Source+":"+sh.IDs[sh.Source]); ok {
+		kept, have := metadata.LoadKept[metadata.Show](ctx, h.Store, lookupKey(sh))
+		if !have || time.Since(kept.At) >= lookupFresh {
+			ask = append(ask, sh)
+		}
+		if have {
+			mergeShow(sh, kept.V)
+		}
+	}
+	var wg sync.WaitGroup
+	defer wg.Wait()
+	turns := make(chan struct{}, lookupAtOnce)
+	for _, sh := range ask {
+		select {
+		case turns <- struct{}{}:
+		case <-ctx.Done():
+		}
+		if ctx.Err() != nil {
+			return
+		}
+		wg.Go(func() {
+			defer func() { <-turns }()
+			if full, ok := h.showDetails(ctx, sh); ok {
 				mergeShow(sh, full)
 			}
-		}()
+		})
 	}
-	wg.Wait()
 }
 
-// showDetails is one result's details, kept for a day so that the same
-// search does not ask the source again. Only asking the source takes one of
-// sem's turns, so a kept answer does not wait behind slow reads.
-func (h *handler) showDetails(ctx context.Context, sem chan struct{}, source, id string) (metadata.Show, bool) {
-	key := "arrseries|" + id
-	kept, have := metadata.LoadKept[metadata.Show](ctx, h.Store, key)
-	if have && time.Since(kept.At) < lookupFresh {
-		return kept.V, true
-	}
-	sem <- struct{}{}
-	defer func() { <-sem }()
-	p, err := h.Library.Shows.Get(source)
-	if err != nil || ctx.Err() != nil {
-		return kept.V, have
+func lookupKey(sh *metadata.Show) string {
+	return "arrseries|" + sh.Source + ":" + sh.IDs[sh.Source]
+}
+
+// showDetails asks the source for one result's details and keeps them, so
+// that the same search does not ask again.
+func (h *handler) showDetails(ctx context.Context, sh *metadata.Show) (metadata.Show, bool) {
+	p, err := h.Library.Shows.Get(sh.Source)
+	if err != nil {
+		return metadata.Show{}, false
 	}
 	var full metadata.Show
+	id := sh.Source + ":" + sh.IDs[sh.Source]
 	if s, ok := p.(showSummarizer); ok {
 		full, err = s.ShowSummary(ctx, id)
 	} else {
 		full, err = p.Show(ctx, id)
 	}
 	if err != nil {
-		return kept.V, have
+		return metadata.Show{}, false
 	}
 	// Only what a lookup answers is kept: the seasons, not every episode.
 	seen := map[int]bool{}
@@ -85,17 +105,24 @@ func (h *handler) showDetails(ctx context.Context, sem chan struct{}, source, id
 		}
 	}
 	full.Episodes, full.People, full.OtherNames = nil, nil, nil
-	metadata.KeepOnDisk(ctx, h.Store, key, full)
+	metadata.KeepOnDisk(ctx, h.Store, lookupKey(sh), full)
 	return full, true
 }
 
 // mergeShow puts the details onto a search result. The name and year stay
-// as the search found them.
+// as the search found them, but TheTVDB's search names a show in its original
+// language and its details in English, the name the add uses.
 func mergeShow(sh *metadata.Show, full metadata.Show) {
 	name, year, ids := sh.Name, sh.Year, sh.IDs
 	for k, v := range full.IDs {
 		if ids[k] == "" {
 			ids[k] = v
+		}
+	}
+	if sh.Source == "tvdb" && full.Name != "" {
+		name = full.Name
+		if full.Overview != "" {
+			sh.Overview = full.Overview
 		}
 	}
 	source, status, poster, backdrop, overview := sh.Source, sh.Status, sh.Poster, sh.Backdrop, sh.Overview
