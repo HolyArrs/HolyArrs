@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -500,15 +501,18 @@ func (m *Manager) publish(topic string, data any) {
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {
 	m.mu.Lock()
-	if e := m.engines[d.ID]; e != nil && m.covers(d) {
+	if e := m.engines[d.ID]; e != nil && m.madeFor(d) {
 		m.mu.Unlock()
 		return e, nil
 	}
 	generation := m.engineGeneration[d.ID]
 	m.mu.Unlock()
-	d = m.withHeldCategories(ctx, d)
+	saved := d.VersionCategories // what madeFor compares with
+	d, err := m.withHeldCategories(ctx, d)
+	if err != nil {
+		return nil, err
+	}
 	var e Engine
-	var err error
 	if m.Engine != nil {
 		e, err = m.Engine(d)
 	} else {
@@ -540,14 +544,14 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 	if m.engines == nil {
 		m.engines = map[int64]Engine{}
 	}
-	if existing := m.engines[d.ID]; existing != nil && m.covers(d) {
+	if existing := m.engines[d.ID]; existing != nil && slices.Equal(m.builtWith[d.ID], saved) {
 		m.mu.Unlock()
 		return existing, nil
 	}
 	if m.builtWith == nil {
 		m.builtWith = map[int64][]string{}
 	}
-	m.engines[d.ID], m.builtWith[d.ID] = e, d.VersionCategories
+	m.engines[d.ID], m.builtWith[d.ID] = e, saved
 	m.mu.Unlock()
 	return e, nil
 }

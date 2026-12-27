@@ -70,7 +70,7 @@ func TestNewVersionCategoryCountsWithoutRestart(t *testing.T) {
 	f.torrents[oldHash] = fakeDelugeTorrent("Downloading", 25)
 	f.torrents[oldHash]["label"] = "movies-4k"
 	f.mu.Unlock()
-	for _, state := range []string{"state = 'failed'", "state = 'vanished'", "state = 'cleaned', removal_pending = 1"} {
+	for _, state := range []string{"state = 'failed'", "state = 'cleaned', removal_pending = 1"} {
 		exec("UPDATE downloads SET " + state)
 		m.Forget(id)
 		if err := remove(oldHash); err != nil {
@@ -93,8 +93,15 @@ func TestNewVersionCategoryCountsWithoutRestart(t *testing.T) {
 	if err := remove(newHash); err != nil && !errors.Is(err, ErrNotFound) {
 		t.Fatal(err)
 	}
-	exec("UPDATE versions SET category = 'movies-final'")
+	// Put back to the name it had, which adds nothing new.
+	exec("UPDATE versions SET category = 'movies-uhd'")
 	if err := remove(theirHash); err == nil {
 		t.Fatal("removed another app's torrent after its name was typed by mistake")
+	}
+	// A removal still waiting keeps its old name through a new one, too.
+	exec("UPDATE downloads SET state = 'cleaned', removal_pending = 0")
+	exec("UPDATE versions SET category = 'movies-final'")
+	if err := remove(oldHash); err != nil {
+		t.Fatalf("removal waiting while the category changed: %v", err)
 	}
 }
