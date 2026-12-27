@@ -304,6 +304,17 @@ func TestNotesAreNoChosenCopies(t *testing.T) {
 			t.Errorf("%s is title %d's, want %d (%+v)", rel, got[rel], want, res)
 		}
 	}
+	// An import run again leaves the title's own notes as they are.
+	note := func() (n int64) {
+		if err := s.Read().QueryRow("SELECT id FROM files WHERE relative_path LIKE '%Alien cut.mkv'").Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	was := note()
+	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Alien Collection", TMDB: "348"}}, domain.System); res[0].Error != "" || note() != was {
+		t.Errorf("run again: %+v, note %d was %d", res[0], note(), was)
+	}
 }
 
 // What a person said also stands when an id leads nowhere or to a movie that
