@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { noSidewaysScroll, signIn, setUpFresh } from '../helpers/helpers.ts';
+import { axe } from '../helpers/axe.ts';
 import { dataDir } from '../helpers/data-folder.ts';
 
 // Status: every tab at desktop width and at
@@ -249,6 +250,84 @@ for (const width of [1280, 390]) {
 		await expect(phase).toHaveText("Couldn't go back: the older version cannot read the data from before the update, so nothing was changed; see the log");
 		await expect(back).toBeEnabled();
 		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}
+
+// The server's answers stand in here too: one press asks, starts on the
+// Updates tab, and the screen follows every step to its end.
+for (const width of [1280, 390]) {
+	test(`status: Update asks once and shows its steps at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' })).newPage();
+		await signIn(page, owner());
+		const ready = { phase: 'ready', version: '1.3.1' };
+		let progress: Record<string, unknown> = ready;
+		let installing = false;
+		let running = '1.3.0';
+		let presses = 0;
+		let away = '';
+		const view = () => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'image', launch: {}, ready: '1.3.1', skipped: 'chosen', running, installing, progress });
+		await page.route('**/api/v1/app/update', (route) => route.fulfill({ json: { on: true, feed: '', newer: running === '1.3.0', latest: '1.3.1', version: running, checked_at: '2026-12-26T09:00:00Z' } }));
+		await page.route('**/api/v1/app/update/install*', (route) => {
+			if (route.request().method() === 'POST') {
+				presses++;
+				installing = true;
+				progress = { phase: 'downloading', version: '1.3.1' };
+				return route.fulfill({ status: 202, json: view() });
+			}
+			return away ? route.fulfill({ status: 503, body: 'HolyArrs is updating its data, back soon.\n' }) : route.fulfill({ json: view() });
+		});
+		await page.route('**/healthz', (route) => route.fulfill(away ? { json: { state: away } } : { body: 'ok\n' }));
+		await open(page, '/health');
+		const row = page.getByTestId('status-update-row').getByRole('button', { name: 'Update', exact: true });
+		await row.click();
+		await expect(page.getByTestId('ask-text')).toHaveText(/^Update to 1\.3\.1\? .*HolyArrs went back from 1\.3\.1 before\.$/s);
+		await page.getByTestId('ask-no').click();
+		expect(presses).toBe(0);
+		await row.click();
+		await page.getByTestId('ask-yes').click();
+		const screen = page.getByTestId('update-screen');
+		await expect(page).toHaveURL(/tab=updates/);
+		await expect(screen.getByRole('heading', { name: 'Updating to 1.3.1' })).toBeVisible();
+		const now = screen.locator('[aria-current="step"]');
+		await expect(now).toContainText('Downloading 1.3.1');
+		await expect(screen.getByRole('progressbar')).toHaveCount(0); // no made-up number
+		progress = { phase: 'downloading', version: '1.3.1', got: 30, size: 60 };
+		await expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50');
+		progress = { phase: 'waiting', version: '1.3.1', message: 'Dune: Part Two' };
+		await expect(now).toHaveText(/Waiting for Dune: Part Two to finish/);
+		await noSidewaysScroll(page);
+		await axe(page, 'the update screen');
+		// Closed, the row keeps saying what runs, and its button opens the screen again.
+		await page.keyboard.press('Escape');
+		await expect(screen).toBeHidden();
+		await expect(page.getByTestId('status-updates')).toContainText('Waiting for Dune: Part Two to finish');
+		await page.getByTestId('in-app-update-now').click();
+		await expect(screen).toBeVisible();
+		expect(presses).toBe(1);
+		// It stops: the reason, the version that stays, and another try.
+		installing = false;
+		progress = { phase: 'failed', version: '1.3.1', message: 'not enough free space in the config folder for the 60 MB download' };
+		await expect(page.getByTestId('update-end')).toHaveText('The update stopped: not enough free space in the config folder for the 60 MB download');
+		await expect(screen).toContainText('You have 1.3.0.');
+		await page.getByTestId('update-retry').click();
+		await expect(now).toContainText('Downloading');
+		expect(presses).toBe(2);
+		progress = { phase: 'copying', version: '1.3.1' };
+		await expect(now).toContainText('Copying the database');
+		await expect(page.getByTestId('update-close')).toHaveCount(0);
+		away = 'updating';
+		await expect(now).toContainText('Getting your data ready');
+		await page.keyboard.press('Escape');
+		await expect(screen).toBeVisible();
+		// The new version answers: the page reloads by itself and says so.
+		away = '';
+		running = '1.3.1';
+		installing = false;
+		progress = { phase: 'idle' };
+		await expect(page.getByText('Updated to 1.3.1')).toBeVisible({ timeout: 20_000 });
+		await expect(screen).toBeHidden();
+		await expect(page.getByTestId('status-updates')).toContainText('You have 1.3.1.');
 		await page.context().close();
 	});
 }
