@@ -101,6 +101,8 @@ func TestMapEpisodeFilesNumberNamesStrict(t *testing.T) {
 			"Lab Show - S07E08 - 101 WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
 		{"a real name over a stand-in", numberNamed(1, map[int]string{2: "Episode 2"}), map[string]fileWant{
 			"Lab Show - S01E02 - The Real Name WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
+		{"two other episodes carry the file's very name", numberNamed(1, map[int]string{10: "Dawn (2)", 11: "Dawn II (2)", 12: "Dawn II (2)"}), map[string]fileWant{
+			"Lab Show - S01E10 - Dawn II (2) WEBDL-1080p.mkv": {check: checkDisagree, why: "more than one episode has that name"}}},
 	} {
 		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, "aired", c.want) })
 	}

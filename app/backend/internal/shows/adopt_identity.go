@@ -483,11 +483,11 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 			return fileMatch{idx: byName, check: checkAgree}
 		case byName != nil:
 			return fileMatch{idx: byName, check: checkByName}
+		case many:
+			return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, and more than one episode has that name; place it by hand", says, names.text)}
 		case slices.ContainsFunc(sets, func(s []int) bool { return x.samePart(s, names) }):
 			i := slices.IndexFunc(sets, func(s []int) bool { return x.samePart(s, names) })
 			return fileMatch{idx: sets[i], check: checkAgree}
-		case many:
-			return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, and more than one episode has that name; place it by hand", says, names.text)}
 		case len(sets) > 0 && trusted && !x.near(names, slices.Concat(sets...)):
 			// The name is no episode's (another language, an edited title):
 			// only another episode's name speaks against the numbers.
