@@ -286,12 +286,14 @@ test('members see none of it', async ({ browser }) => {
 	await sam.context().close();
 });
 
-test('import: a folder can be pointed at a movie already in the Library, a single file cannot (#2968)', async ({ browser }) => {
+test('import: a folder can be pointed at a movie already in the Library, a single file or an empty folder cannot (#2968)', async ({ browser }) => {
 	const drive = join(tmp, 'second-drive');
 	rmSync(drive, { recursive: true, force: true });
 	mkdirSync(join(drive, 'Quarry copy'), { recursive: true });
 	writeFileSync(join(drive, 'Quarry copy', 'film.mkv'), 'copy');
 	writeFileSync(join(drive, 'Quarry file.mkv'), 'file');
+	mkdirSync(join(drive, 'Quarry notes'));
+	writeFileSync(join(drive, 'Quarry notes', 'film.srt'), 'text');
 	const p = await fresh(browser);
 	await signIn(p, owner());
 	await p.goto('/settings/library-folders');
@@ -314,10 +316,13 @@ test('import: a folder can be pointed at a movie already in the Library, a singl
 		await expect(found).toContainText('Already in the Library');
 	};
 	await expect(row('Quarry file.mkv')).toBeVisible({ timeout: 30_000 });
-	await lookUp('Quarry file.mkv');
-	await expect(found.getByRole('button', { name: 'Use this' })).toHaveCount(0);
-	await p.keyboard.press('Escape');
-	await expect(look).toHaveCount(0);
+	// Neither a single file nor a folder without a video can be a copy.
+	for (const none of ['Quarry file.mkv', 'Quarry notes']) {
+		await lookUp(none);
+		await expect(found.getByRole('button', { name: 'Use this' })).toHaveCount(0);
+		await p.keyboard.press('Escape');
+		await expect(look).toHaveCount(0);
+	}
 
 	await lookUp('Quarry copy');
 	await found.getByRole('button', { name: 'Use this' }).click();

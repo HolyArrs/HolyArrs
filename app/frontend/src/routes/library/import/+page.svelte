@@ -13,7 +13,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, singleFile, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
+	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canCopy, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -688,8 +688,7 @@
 					<li>
 						<span class="small">{m.name}{m.year ? ` (${m.year})` : ''}</span>
 						{#if m.title_id}<span class="xs muted have">{t('mediafiles.adopt.inLibrary')}</span>{/if}
-						<!-- A movie or show already there gets this folder as another copy; an artist has one folder, and a single file can't be a copy. -->
-						{#if !m.title_id || (kind !== 'music' && !singleFile(lookFolder))}
+						{#if !m.title_id || canCopy(lookFolder, kind)}
 							<Button variant="plain" onclick={() => lookFolder && use(lookFolder.folder, m)}>{t('library.byHand.useThis')}</Button>
 						{/if}
 					</li>

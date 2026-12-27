@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bannerTitle, canTick, folderParts, placeText, findFolders, lookFail, matchOptions, pickedOf, pickOwned, readImportView, sortFolders, statusCounts, statusLabel, tickCounts, tickState } from './import-view.ts';
+import { bannerTitle, canCopy, canTick, folderParts, placeText, findFolders, lookFail, matchOptions, pickedOf, pickOwned, readImportView, sortFolders, statusCounts, statusLabel, tickCounts, tickState } from './import-view.ts';
 import type { AdoptCandidate } from './organise.ts';
 
 const f = (folder: string, over: Partial<AdoptCandidate> = {}): AdoptCandidate => ({
@@ -81,6 +81,16 @@ describe('pickedOf and matchOptions', () => {
 		expect(matchOptions(dup, '1')).toEqual([{ value: '1', label: 'X (2000) · 100%' }]);
 		expect(matchOptions(amelie, '99', { '99': { name: 'Amélie Two', year: 2020 } }).map((o) => o.label)).toEqual(['Amélie (2001) · 85%', 'Amelia (2009) · 50%', 'Amélie Two (2020)']);
 		expect(matchOptions(notes, undefined)).toEqual([]);
+	});
+	it('takes only a folder with a video for a copy of a Library title (#2968)', () => {
+		const v = [{ path: 'A/a.mkv', size: 1 }];
+		expect(canCopy(f('A', { main: 'A/a.mkv', videos: v }), 'movie')).toBe(true);
+		expect(canCopy(f('A'), 'movie')).toBe(false);
+		// Only a trailer; a single file, loose or in a collection.
+		expect(canCopy(f('A', { videos: v }), 'movie')).toBe(false);
+		expect(canCopy(f('a.mkv', { main: 'a.mkv', videos: v, loose: true }), 'movie')).toBe(false);
+		expect(canCopy(f('A/a.mkv', { main: 'A/a.mkv', videos: v }), 'movie')).toBe(false);
+		expect([canCopy(f('S', { videos: v }), 'show'), canCopy(f('S'), 'show'), canCopy(f('M', { videos: v }), 'music')]).toEqual([true, false, false]);
 	});
 	it('says which of two titles that fit is in the Library already (#2968)', () => {
 		const tie = f('Tony (2010)', { status: 'unsure', match: { tmdb_id: '2', name: 'Tony', year: 2010, score: 1, title_id: 5 }, others: [{ tmdb_id: '1', name: 'Tony', year: 2010, score: 1 }] });

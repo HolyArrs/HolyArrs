@@ -91,6 +91,11 @@ export function singleFile(f: AdoptCandidate): boolean {
 	return !!f.loose || f.folder === f.main;
 }
 
+/** The folder can come in as another copy of a movie or show in the Library: it has a folder of its own with a video in it. An artist has one folder. */
+export function canCopy(f: AdoptCandidate, kind: 'movie' | 'show' | 'music'): boolean {
+	return kind === 'movie' ? !!f.main && !singleFile(f) : kind === 'show' && f.videos.length > 0;
+}
+
 // The choices of the match picker: the scan's match and its others once each, plus a looked-up pick.
 export function matchOptions(f: AdoptCandidate, id: string | undefined, named: Record<string, Named> = {}): { value: string; label: string; off?: boolean }[] {
 	const out: { value: string; label: string; off?: boolean }[] = [];
