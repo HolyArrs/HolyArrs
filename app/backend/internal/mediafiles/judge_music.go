@@ -274,7 +274,11 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		return a, fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year), ""
 	}
 	if left := notLeftOut(cands); len(left) == 1 {
-		return left[0], fmt.Sprintf("the name says %d; %s came out in %d", y, left[0].Name, left[0].Year), ""
+		note := ""
+		if a := left[0]; a.Year > 0 {
+			note = fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year)
+		}
+		return left[0], note, ""
 	}
 	return nil, "", fmt.Sprintf("%d albums are called %q and the name gives no year that tells them apart", len(cands), p.Music.Album)
 }

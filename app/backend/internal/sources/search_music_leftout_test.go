@@ -8,7 +8,7 @@ import (
 )
 
 // A search for an album is not refused because of a namesake the person left
-// out of the library, and a search for the left-out one stays careful (#2773).
+// out of the library (#2773).
 func TestAlbumSearch_LeftOutNamesake(t *testing.T) {
 	ms := &musicServer{answer: func(url.Values) []string { return []string{"Velvet Cartography - Low Tide Atlas [FLAC]"} }}
 	f := seedArtist(t, ms.start(t))

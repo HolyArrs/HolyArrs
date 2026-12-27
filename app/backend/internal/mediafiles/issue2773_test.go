@@ -16,6 +16,7 @@ func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
 	abba := []AlbumRef{studio, single, later}
 	both := []AlbumRef{studio, {PartID: 2, Name: "Ring Ring", Year: 1973}}
 	allOut := []AlbumRef{single, later}
+	undated := []AlbumRef{{PartID: 1, Name: "Ring Ring"}, later}
 	cases := []struct {
 		name   string
 		albums []AlbumRef
@@ -32,6 +33,8 @@ func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
 		// Two in the library are still refused.
 		{"ABBA - Ring Ring [FLAC]", both, 0, "2 albums are called"},
 		{"ABBA - Ring Ring (1973) [FLAC]", both, 0, "2 albums are called"},
+		// An album with no date never "came out in 0".
+		{"ABBA - Ring Ring (1974) [FLAC]", undated, 1, ""},
 		// Only left-out namesakes: as before.
 		{"ABBA - Ring Ring [FLAC]", allOut, 0, "2 albums are called"},
 		{"ABBA - Ring Ring (1973) [FLAC]", allOut, 2, ""},
@@ -43,7 +46,7 @@ func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
 		if a != nil {
 			got = a.PartID
 		}
-		if got != c.part || !strings.Contains(warn+why, c.text) {
+		if got != c.part || !strings.Contains(warn+why, c.text) || strings.Contains(warn, "in 0") {
 			t.Errorf("%s: album %d (%q %q), want %d with %q", c.name, got, warn, why, c.part, c.text)
 		}
 	}
