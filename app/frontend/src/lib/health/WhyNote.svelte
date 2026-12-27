@@ -3,6 +3,7 @@
 	import Words from '#lib/ui/Words.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { supportLinks } from './support-links.ts';
+	import { PIRATE, saysName, wordsAt } from './pirate.ts';
 	// Retro about window: types its lines, slams tags in, and sends runners across the title bar.
 	import silkscreen from '@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2?url';
 	import { tick } from 'svelte';
@@ -24,9 +25,39 @@
 	let voice: HTMLAudioElement | undefined;
 	// Says the name; a second press starts it again.
 	function sayName() {
+		pirate?.pause();
 		voice ??= new Audio(to('/why/name.mp3'));
 		voice.currentTime = 0;
 		void voice.play().catch(() => {});
+	}
+	// The pirate tells how to say it: his words light up as he goes, and the label hops on the name.
+	let pirate: HTMLAudioElement | undefined;
+	let talking = $state(false);
+	let heard = $state(0);
+	let label = $state<HTMLElement>();
+	function askPirate() {
+		if (talking) return pirate?.pause();
+		voice?.pause();
+		if (!pirate) {
+			pirate = new Audio(to('/why/pirate.mp3'));
+			pirate.onpause = quiet;
+		}
+		pirate.currentTime = 0;
+		talking = true;
+		heard = 1;
+		pirate.play().then(follow, quiet);
+	}
+	function follow() {
+		if (!talking || !pirate) return;
+		const now = Math.max(1, wordsAt(pirate.currentTime));
+		if (saysName(heard, now) && !reduce()) label?.animate([{ transform: 'none' }, { transform: 'translateY(-9px) rotate(-4deg) scale(1.08)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, 1.4, .4, 1)' });
+		heard = now;
+		requestAnimationFrame(follow);
+	}
+	// Done or stopped: his whole line stays, to read.
+	function quiet() {
+		talking = false;
+		if (heard) heard = PIRATE.length;
 	}
 	let closing = $state(false);
 	let playing = $state(false);
@@ -52,6 +83,8 @@
 	function close() {
 		run++;
 		voice?.pause();
+		pirate?.pause();
+		heard = 0;
 		timers.forEach(clearTimeout);
 		timers = [];
 		resetScene();
@@ -264,7 +297,7 @@
 				<section>
 					<span class="wtag stk">{t('health.why.now')}</span>
 					<p class="big typed">{t('health.why.built')}</p>
-					<div class="onerow"><button type="button" class="wone stk" onclick={sayName} aria-label={t('health.why.hear')} data-testid="why-hear"><Icon name="sound" size={16} stroke={2} />{t('health.why.one')}</button><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span></div>
+					<div class="onerow"><button bind:this={label} type="button" class="wone stk" onclick={sayName} aria-label={t('health.why.hear')} data-testid="why-hear"><Icon name="sound" size={16} stroke={2} />{t('health.why.one')}</button><button type="button" class="wone alt stk" onclick={askPirate} aria-pressed={talking} data-testid="why-pirate"><Icon name={talking ? 'pause' : 'play'} size={16} stroke={2} />{t('health.why.pirate')}</button><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span>{#if heard}<p class="yarn" lang="en" dir="ltr" data-testid="why-yarn">{#each PIRATE as [, word], i}<span class:lit={i < heard}>{word}</span>{' '}{/each}</p>{/if}</div>
 					<p class="say typed">{t('health.why.asks')}</p>
 				</section>
 				<section>
@@ -358,7 +391,11 @@
 	.said { font: 400 10.5px/1.6 var(--pixel); letter-spacing: .16em; word-spacing: .2em; color: var(--muted); }
 	.said .ipa { font: 400 13px/1 var(--font-ui); letter-spacing: .02em; }
 	.wone { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; cursor: pointer; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); font: 400 12px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; --r0: 14deg; }
+	.wone.alt { background: transparent; }
 	.wone:hover { box-shadow: 6px 6px 0 var(--shade); }
+	.yarn { flex-basis: 100%; margin: 0; padding: 8px 12px; border-left: 3px solid var(--red); font: 400 12px/1.8 var(--pixel); letter-spacing: .06em; color: var(--cream); }
+	.yarn span { opacity: .3; }
+	.yarn .lit { opacity: 1; }
 	.wone:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 	.vision { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 	.vision li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--cream) 86%, transparent); }

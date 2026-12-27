@@ -174,6 +174,17 @@ test('status: the Why HolyArrs note ends with the same five ways to help', async
 	expect(new Set(await dialog.locator('.sponsor').evaluateAll((all) => all.map((a) => Math.round(a.getBoundingClientRect().top)))).size).toBe(2);
 	const [said] = await Promise.all([page.waitForResponse('**/why/name.mp3'), page.getByTestId('why-hear').click()]);
 	expect(said.ok()).toBe(true);
+	// The pirate tells it too: his words light up as he goes, and a second press stops him with the whole line left to read.
+	const pirate = page.getByTestId('why-pirate');
+	const [told] = await Promise.all([page.waitForResponse('**/why/pirate.mp3'), pirate.click()]);
+	expect(told.ok()).toBe(true);
+	const yarn = page.getByTestId('why-yarn');
+	await expect(yarn).toContainText('Say it like a pirate: Arr!');
+	await expect(pirate).toHaveAttribute('aria-pressed', 'true');
+	await expect.poll(() => yarn.locator('.lit').count()).toBeGreaterThan(2);
+	await pirate.click();
+	await expect(pirate).toHaveAttribute('aria-pressed', 'false');
+	await expect(yarn.locator('span:not(.lit)')).toHaveCount(0);
 	const shots = process.env.SUPPORT_SHOTS;
 	if (shots) { const box = dialog.locator('.thanks'); await box.scrollIntoViewIfNeeded(); await box.screenshot({ path: join(shots, 'why-thanks-1280.png') }); }
 	await page.context().close();
