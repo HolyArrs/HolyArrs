@@ -36,7 +36,7 @@
 	@media (min-width: 641px) { .dline { box-sizing: border-box; padding-inline: 10px; } }
 	:global(html.col-resizing), :global(html.col-resizing *) { cursor: col-resize !important; user-select: none !important; }
 	/* The header row has a fixed height so every divider stays inside it. */
-	.chead { grid-template-rows: minmax(0, 1fr); position: relative; height: 40px; border-bottom: 1px solid var(--line); color: color-mix(in srgb, var(--text) 78%, transparent); font: var(--t-caption); font-size: 12px; font-weight: 600; }
+	.chead { grid-template-rows: minmax(0, 1fr); position: relative; height: var(--chead-h); border-bottom: 1px solid var(--line); color: color-mix(in srgb, var(--text) 78%, transparent); font: var(--t-caption); font-size: 12px; font-weight: 600; }
 	.chead:hover { background: none; }
 	.ch { position: relative; align-self: stretch; display: flex; align-items: center; min-width: 0; }
 	.ch { cursor: grab; user-select: none; touch-action: none; }

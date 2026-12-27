@@ -125,6 +125,25 @@ test('a row reached with the arrow keys is never under the column headers', asyn
 		await expect(focused).toContainText(`Still Water ${String(i).padStart(2, '0')}`);
 		await expect.poll(gap, { message: `row ${i}` }).toBeGreaterThanOrEqual(-1);
 	}
+	// With a row ticked, the selection toolbar sticks above the header row and stays usable, and rows stop below both.
+	await page.getByTestId('dl-table-row').filter({ hasText: 'Still Water 01' }).getByTestId('dl-pick').check();
+	const bar = page.getByTestId('dl-selbar');
+	await expect(bar).toBeVisible();
+	await page.locator('[data-dl-id] > .dline').filter({ hasText: 'Still Water 24' }).focus();
+	for (let i = 23; i >= 10; i--) {
+		await page.keyboard.press('ArrowUp');
+		await expect(focused).toContainText(`Still Water ${i}`);
+		await expect.poll(gap, { message: `ticked, row ${i}` }).toBeGreaterThanOrEqual(-1);
+	}
+	await expect.poll(async () => {
+		const b = (await bar.boundingBox())!;
+		return (await head.boundingBox())!.y - (b.y + b.height);
+	}).toBeGreaterThanOrEqual(-1);
+	await page.getByTestId('dl-bulk-clear').click();
+	await expect(bar).toBeHidden();
+	// With the toolbar gone, the header row sticks to the top of the list again.
+	const box = page.getByTestId('dl-listbox');
+	await expect.poll(async () => Math.abs((await head.boundingBox())!.y - (await box.boundingBox())!.y)).toBeLessThanOrEqual(1);
 	await page.unroute('**/api/v1/downloads/view**');
 });
 
