@@ -333,7 +333,7 @@ func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bo
 		hit = i
 	}
 	if hit < 0 {
-		return EpisodeRef{}, false
+		return byHead(f, numbered, eps)
 	}
 	return eps[hit], true
 }

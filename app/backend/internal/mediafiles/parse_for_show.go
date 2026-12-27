@@ -42,7 +42,7 @@ func ParseForShow(name string, h releasename.Hints, show TitleRef, others []Titl
 // numbers when files disagree. With wanted nil, or when it does not tell, it
 // is unsure.
 func NumberingOf(names []string, show TitleRef, others []TitleRef, order string, eps []EpisodeRef, wanted func(itemID int64) bool) Numbering {
-	if len(show.SeasonNames) == 0 {
+	if !show.hasSeasonNames() {
 		return NumberingUnsure
 	}
 	all := func(es []EpisodeRef) bool {
@@ -91,7 +91,7 @@ type showReading struct {
 func readForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) showReading {
 	h.Show, show.Kind = true, "show"
 	r := showReading{plain: releasename.Parse(name, h)}
-	if len(show.SeasonNames) == 0 || r.plain.Kind.Value == releasename.KindDaily || MatchTitle(r.plain, others).Title != nil {
+	if !show.hasSeasonNames() || r.plain.Kind.Value == releasename.KindDaily || MatchTitle(r.plain, others).Title != nil {
 		return r
 	}
 	sh := r.plain.Show
@@ -120,6 +120,10 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		}
 	}
 	read, ok := readNamedSeason(name, h, []TitleRef{show})
+	if ok && read.Kind.Value == releasename.KindAbsolute {
+		r.plain = read // a running number, see seasonNameRewritten
+		return r
+	}
 	if !ok || isPack(read) || len(read.Show.Seasons) != 1 || len(read.Show.Episodes) == 0 {
 		return r
 	}

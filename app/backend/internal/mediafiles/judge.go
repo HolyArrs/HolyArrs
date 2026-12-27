@@ -62,6 +62,8 @@ type TitleRef struct {
 	// ("Rising"), by season number; "Season 2" and "Specials" are left out.
 	// Releases may name a season this way instead of "S02".
 	SeasonNames map[int]string
+	// SeasonWords are the other names a person gave those seasons.
+	SeasonWords map[int][]string
 }
 
 // Match is the result of matching a parse to the library.

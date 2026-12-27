@@ -253,6 +253,11 @@ func Parse(name string, h Hints) Result {
 	if h.Music {
 		return parseMusic(name, h)
 	}
+	if file, ok := quotedFile(name); ok {
+		r := Parse(file, h)
+		r.Original = name
+		return r
+	}
 	r := Result{Original: name, Kind: sure("movie")}
 	flags := map[string]bool{}
 	s := strings.TrimSpace(name)
@@ -448,7 +453,8 @@ func Parse(name string, h Hints) Result {
 	body = strings.ReplaceAll(body, "_", " ")
 	// "[Group].Title.-.05.[1080p]": a dotted anime name reads like a
 	// spaced one (same length, so the places found stay right).
-	if lead != "" && !strings.Contains(strings.TrimSpace(body), " ") {
+	dotted := lead != "" && !strings.Contains(strings.TrimSpace(body), " ")
+	if dotted {
 		body = strings.ReplaceAll(body, ".", " ")
 	}
 	sh, pre, kana, post, isShow, backwards := bracketTitleShow(body, lead != "", h.Show)
@@ -456,6 +462,10 @@ func Parse(name string, h Hints) Result {
 		var start, end int
 		if sh, start, end, isShow = findShow(body, lead != "", h.Show); isShow {
 			pre, post = body[:start], body[end:]
+		} else if glued := spaceGluedNumber(body); dotted && h.Show && glued != body {
+			if sh, start, end, isShow = findShow(glued, true, true); isShow {
+				pre, post = glued[:start], glued[end:]
+			}
 		}
 	}
 	if isShow {

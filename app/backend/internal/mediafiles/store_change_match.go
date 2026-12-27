@@ -71,7 +71,7 @@ func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time
 				WHEN file_id IS NOT NULL THEN 'better_wanted' ELSE 'wanted' END, updated_at = ?, updated_by = ?
 			WHERE id IN (` + titleSlotsSQL + `) AND NOT (state = 'needs_a_decision' AND active_download_id IS NOT NULL)`, []any{at, who, titleID}},
 		{"UPDATE items SET source_ids = '{}', last_searched_at = NULL, runtime = CASE kind WHEN 'movie' THEN NULL ELSE runtime END WHERE title_id = ?", []any{titleID}},
-		{"UPDATE parts SET name = CASE number WHEN 0 THEN 'Specials' ELSE 'Season ' || number END WHERE title_id = ? AND kind = 'season' AND number IS NOT NULL", []any{titleID}},
+		{"UPDATE parts SET name = CASE number WHEN 0 THEN 'Specials' ELSE 'Season ' || number END, other_names = '[]' WHERE title_id = ? AND kind = 'season' AND number IS NOT NULL", []any{titleID}},
 		// Files left out because of how the other show is numbered are tried again.
 		{`UPDATE files SET leftover_reason = NULL WHERE origin = 'found' AND leftover_reason IN ('` + ReasonNumberedOtherwise + `', 'seasons_differ')
 			AND version_id IN (SELECT id FROM versions WHERE title_id = ?)`, []any{titleID}},

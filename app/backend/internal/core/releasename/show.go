@@ -528,7 +528,7 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 			return showHit{kind: KindEpisode, n: ShowNumbers{Seasons: []int{1}, Episodes: []int{n}}}, m[0], m[1], true
 		}
 	}
-	return showHit{}, 0, 0, false
+	return actNumber(s, anime && show)
 }
 
 // latinRun drops the CJK alt-titles that fansub names put before, after or

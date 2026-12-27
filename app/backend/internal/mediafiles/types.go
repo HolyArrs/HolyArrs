@@ -189,6 +189,8 @@ type Part struct {
 	UserRemoved    bool     `db:"user_removed"`
 	UserIncluded   bool     `db:"user_included"` // a person asked for it, past the album kinds and statuses
 	Disambiguation *string  `db:"disambiguation"`
+	// OtherNames are the names a person says Releases give this season.
+	OtherNames []string `db:"other_names,json"`
 }
 
 // Numbers locates an Item inside its Title.

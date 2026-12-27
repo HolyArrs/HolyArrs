@@ -26,7 +26,8 @@ func matchedByID(rel domain.Release) bool {
 }
 
 // heldShowMiss says a waiting show Release no longer names the Slot's show
-// (its year is not the show's), unless it was matched by the Source's id.
+// (its year is not the show's, or another show has its name), unless it was
+// matched by the Source's id.
 func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel domain.Release) bool {
 	if matchedByID(rel) {
 		return false
@@ -42,15 +43,26 @@ func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel dom
 	}
 	// The season names are read too, or a release naming a season by its name would look like another show.
 	parts, _ := mediafiles.PartsOfTitle(ctx, db, ti.ID)
-	lib := []mediafiles.TitleRef{showSet{ti: ti, seasonNames: mediafiles.SeasonNamesOf(parts)}.ref()}
+	set := showSet{ti: ti}
+	set.nameSeasons(parts)
+	lib := []mediafiles.TitleRef{set.ref()}
 	p := mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib)
-	return mediafiles.MatchRelease(p, lib).Title == nil
+	return mediafiles.MatchRelease(p, lib).Title == nil || s.namesakes(ctx, lib[0])(rel.Name, p, postedAt(rel)) != ""
+}
+
+// postedAt is when a stored Release was posted; the zero time when not known.
+func postedAt(rel domain.Release) time.Time {
+	if rel.PublishedAt == nil {
+		return time.Time{}
+	}
+	return *rel.PublishedAt
 }
 
 // showSearchSlots returns the episodes a Release that matched none can
 // still be forced onto, and why it needs force. It applies to a Release
-// found by a season search of a show, in two cases. Either the Release has
-// one of the show's names and only its year kept it from matching, or it
+// found by a season search of a show, in three cases. The Release has one of
+// the show's names and only its year kept it from matching, or only that
+// another show in the Library has the name too, or it
 // holds one of the show's names as whole words with only a site's lead word,
 // a release tag or its own group beside them, and it names a season or
 // episode. The Slots are those of the episodes its numbers cover, in the
@@ -83,9 +95,11 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 	lib := []mediafiles.TitleRef{set.ref()}
 	p := asJudged(mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib), rel.Parsed)
 	if mediafiles.MatchRelease(p, lib).Title != nil {
-		return nil, nil, nil, false
-	}
-	if mediafiles.MatchTitle(p, lib).Title != nil {
+		if s.namesakes(ctx, lib[0])(rel.Name, p, postedAt(rel)) == "" {
+			return nil, nil, nil, false
+		}
+		why = append(why, "another show in the library is called "+ti.Name+" too; it was found searching for this one")
+	} else if mediafiles.MatchTitle(p, lib).Title != nil {
 		why = append(why, "its year did not match "+ti.Name+"; it was found searching for it")
 	} else if p.Show != nil && looseShowName(p.Title.Value, p.Group.Value, lib[0], s.otherTitleRefs(ctx, ti.ID)) {
 		why = append(why, fmt.Sprintf("its name %q only loosely matched %s; it was found searching for it", rel.Name, ti.Name))

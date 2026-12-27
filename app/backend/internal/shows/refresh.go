@@ -129,6 +129,11 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
 		}
+		if was != source {
+			if err := forgetSeasonWordsTx(tx, titleID); err != nil {
+				return err
+			}
+		}
 		if t.Original() != original {
 			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
 				return err

@@ -122,6 +122,7 @@ type SeasonSummary struct {
 	Issues       []StatusIssue `json:"-"`
 	Number       int           `json:"number"`
 	Name         string        `json:"name"`
+	OtherNames   []string      `json:"other_names,omitempty"` // names a person says Releases give it
 	KeepUpToDate bool          `json:"keep_up_to_date"`
 	Episodes     int           `json:"episodes"`
 	Aired        int           `json:"aired"`
@@ -227,7 +228,7 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 	out := make([]SeasonSummary, 0, len(parts))
 	index := map[int64]int{}
 	for i, p := range parts {
-		out = append(out, SeasonSummary{Number: library.Deref(p.Number), Name: p.Name, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil})
+		out = append(out, SeasonSummary{Number: library.Deref(p.Number), Name: p.Name, OtherNames: p.OtherNames, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil})
 		index[p.ID] = i
 	}
 	if len(parts) == 0 {

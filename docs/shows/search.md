@@ -44,6 +44,18 @@ If the release failed the rules, **Pick** shows the reasons in the row. Press **
 
 On a season's list, **Choose anyway** also takes a release named for the show with only a site word before it (such as `Watch`), a release tag after it (such as `Uncut`) or its own group beside it. The release must still name a season or episode. A show with a one-word name is never loosened, and a name that belongs to another show in your library is refused.
 
+When two shows in your library have the same name, such as a series and its remake, a release with no year in its name could be either. HolyArrs doesn't pick it by itself unless the Indexer gives the show's id or it was posted before the other show began. Use **Choose anyway** when you know which show it is.
+
+## Add names for a season
+
+Some releases name an arc and count from 1, such as `Big Bang Mission 05`, where your show has season 3.
+
+1. Open the show, open the menu of the season and press **Files**.
+2. Next to **Search names**, press **Change**.
+3. Type up to 3 names, without the show's name, and press **Save**.
+
+HolyArrs then searches for the show's name with each of them, and reads `Big Bang Mission 05` as episode 5 of that season. The numbers must count from the start of the season. A name can belong to one season only. The names go when you change the show's match or its details source, because its seasons may be counted another way.
+
 :::tip
 **Turn down** on an episode's list turns the release down for that episode only. On a season's list it covers every episode the release holds.
 :::

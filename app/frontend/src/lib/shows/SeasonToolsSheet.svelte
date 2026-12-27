@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Side sheet for one season: files on disk, rename preview and history.
 	import { seasonName } from './labels.ts';
+	import SeasonNamesRow from './SeasonNamesRow.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -19,7 +20,9 @@
 		episodes,
 		onchange,
 		ondelete,
-		packWindow = 0
+		packWindow = 0,
+		names,
+		onnames
 	}: {
 		open?: boolean;
 		mode?: 'files' | 'rename' | 'history';
@@ -30,6 +33,9 @@
 		ondelete?: () => void;
 		// Episodes ahead this show takes from a season pack; 0 is the whole season.
 		packWindow?: number;
+		// Other names releases give the season; not given hides the row.
+		names?: string[];
+		onnames?: () => Promise<void> | void;
 	} = $props();
 
 	let events = $state<{ ID: number; At?: string; Kind?: string; Summary?: string }[]>([]);
@@ -115,6 +121,7 @@
 					</li>
 				{:else}<li class="st-empty muted">{t('shows.tools.noFiles')}</li>{/each}
 			</ul>
+			{#if names && season > 0}{#key `${titleId}:${season}`}<SeasonNamesRow {titleId} {season} {names} onsaved={onnames} />{/key}{/if}
 		{:else if mode === 'rename'}
 			{#key season}<RenamePreview {titleId} {season} onDone={() => onchange?.()} />{/key}
 		{:else}

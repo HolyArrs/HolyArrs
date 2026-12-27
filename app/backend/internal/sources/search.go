@@ -491,7 +491,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			// A season with a name of its own is also asked for by it ("Some Show Rising").
 			if isShow {
-				if nq, ok := seasonNameQuery(shows, ep.ref.Season); ok {
+				for _, nq := range seasonNameQueries(shows, ep.ref.Season) {
 					nq.drops = q.drops
 					if err := also(nq); err != nil {
 						return a, err

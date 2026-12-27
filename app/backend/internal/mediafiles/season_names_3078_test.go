@@ -1,0 +1,179 @@
+package mediafiles
+
+import (
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+)
+
+func season(n int, name string, other ...string) Part {
+	return Part{Kind: "season", Number: &n, Name: name, OtherNames: other}
+}
+
+func symphonia(words ...string) TitleRef {
+	t := TitleRef{ID: 1, Name: "Tales of Symphonia: The Animation", Aliases: []string{"Tales of Symphonia"}, Kind: "show"}
+	t.NameSeasons([]Part{season(1, "Season 1"), season(2, "Tales of Symphonia The Animation: Tethe'alla"), season(3, "Tales of Symphonia The Animation: United Worlds", words...)})
+	return t
+}
+
+func heroes() TitleRef {
+	t := TitleRef{ID: 2, Name: "Super Dragon Ball Heroes", Aliases: []string{"Super Dragon Ball Heroes Universe Mission"}, Kind: "show"}
+	t.NameSeasons([]Part{season(2, "Universal Conflict Arc", "Universe Mission"), season(3, "Universe Creation Arc", "Big Bang Mission"), season(5, "Supreme Kai of Time Arc", "Ultra God Mission")})
+	return t
+}
+
+func TestSeasonNames3078(t *testing.T) {
+	for name, want := range map[string]struct {
+		show     TitleRef
+		kind     string
+		season   int
+		episodes []int
+	}{
+		"[Final8]Tales of Symphonia - Tethe`alla - 02 (DVD 10-bit 1024x576 x264 AAC)[C5F781FF]":        {symphonia(), releasename.KindEpisode, 2, []int{2}},
+		"[Final8]Tales of Symphonia - United World - 02 (DVD 10-bit 848x480 x264 AAC)[3E8F969D]":       {symphonia("United World"), releasename.KindEpisode, 3, []int{2}},
+		"[Final8]Tales of Symphonia United World - 3rd Season 01-03 (BD 10-bit 1280x720 x264 AAC)":     {symphonia("United World"), releasename.KindMultiEpisode, 3, []int{1, 2, 3}},
+		"[Desu is dead] Super Dragon Ball Heroes Big Bang Mission Episode 5 (SDBH Episode 25) [1080p]": {heroes(), releasename.KindEpisode, 3, []int{5}},
+		"[Desu is dead] Super Dragon Ball Heroes Ultra God Mission Episode 4 (SDBH EP44) [1080p]":      {heroes(), releasename.KindEpisode, 5, []int{4}},
+		"Super Dragon Ball Heroes Universe Mission - 09 [1080p]":                                       {heroes(), releasename.KindAbsolute, 0, []int{9}},
+		"Super.Dragon.Ball.Heroes.Universe.Mission-9.[1080p]":                                          {heroes(), releasename.KindAbsolute, 0, []int{9}},
+		"[Desu] Super Dragon Ball Heroes - Big Bang Mission-9 [1080p]":                                 {heroes(), releasename.KindEpisode, 3, []int{9}},
+		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc (1080p)":                             {heroes(), releasename.KindSeasonPack, 2, nil},
+		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc (Episodes 1-13) (1080p)":             {heroes(), releasename.KindSeasonPack, 2, nil},
+	} {
+		lib := []TitleRef{want.show}
+		p := ParseForLibrary(name, releasename.Hints{Show: true}, lib)
+		m := MatchTitle(p, lib)
+		if m.Title == nil || p.Show == nil {
+			t.Errorf("%s: no match: %s", name, m.Detail)
+			continue
+		}
+		got := 0
+		if len(p.Show.Seasons) > 0 {
+			got = p.Show.Seasons[0]
+		}
+		if p.Kind.Value != want.kind || got != want.season || !slices.Equal(slices.Concat(p.Show.Episodes, p.Show.Absolute), want.episodes) {
+			t.Errorf("%s: %s season %d %+v, want %+v", name, p.Kind.Value, got, *p.Show, want)
+		}
+	}
+	for name, show := range map[string]TitleRef{
+		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc Part 1 (Episodes 7-12) (1080p)":  heroes(),
+		"[Final8]Tales of Symphonia United World - 2nd Season 01-03 (BD 10-bit 1280x720 x264 AAC)": symphonia("United World"),
+	} {
+		lib := []TitleRef{show}
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
+			t.Errorf("%s: read as %+v", name, p.Show)
+		}
+	}
+}
+
+// A file named with a glued running number is that number at import too.
+func TestGluedRunningNumberFile3078(t *testing.T) {
+	var eps []EpisodeRef
+	for i := 1; i <= 19; i++ {
+		e := EpisodeRef{ItemID: int64(i), Season: 1, Episode: i, Absolute: i}
+		if i > 6 {
+			e.Season, e.Episode = 2, i-6
+		}
+		eps = append(eps, e)
+	}
+	p := ParseForShow("Super.Dragon.Ball.Heroes.Universe.Mission-9.[1080p].mkv", releasename.Hints{}, heroes(), nil, OrderAired, eps, NumberingUnsure)
+	found, why := MatchEpisodes(p, OrderAired, eps)
+	if len(found) != 1 || found[0].Label() != "S02E03" {
+		t.Errorf("found %v (%s), want S02E03", found, why)
+	}
+}
+
+func TestOwnSeasonName(t *testing.T) {
+	show := []string{"Dragon Ball", "Fate", "The Long Show: Extra"}
+	for in, want := range map[string]string{
+		"Dragon Ball Z": "Dragon Ball Z", "Dragon Ball: II": "Dragon Ball: II", "Dragon Ball Season 2": "Dragon Ball Season 2", "Dragon Ball": "Dragon Ball",
+		"Long Show Extra: Rising Sun": "Rising Sun", "Dragon Balls Rising": "Dragon Balls Rising", "Rising": "Rising", "": "",
+	} {
+		if got := OwnSeasonName(in, show); got != want {
+			t.Errorf("OwnSeasonName(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestCleanSeasonWords(t *testing.T) {
+	show := TitleRef{Name: "Super Dragon Ball Heroes", Aliases: []string{"SDBH"}, Kind: "show"}
+	parts := []Part{season(1, "Prison Planet Arc"), season(2, "Conflict Arc", "Universe Mission"), season(3, "Creation Arc")}
+	if got, ok := CleanSeasonWords([]string{" Super Dragon Ball Heroes  Big Bang Mission ", "big bang mission", ""}, 3, show, parts); !ok || !slices.Equal(got, []string{"Big Bang Mission"}) {
+		t.Errorf("got %v, %v", got, ok)
+	}
+	if got, ok := CleanSeasonWords([]string{"Universe Mission"}, 2, show, parts); !ok || len(got) != 1 {
+		t.Errorf("a season's own name again: %v, %v", got, ok)
+	}
+	if got, ok := CleanSeasonWords(nil, 2, show, parts); !ok || len(got) != 0 {
+		t.Errorf("clearing: %v, %v", got, ok)
+	}
+	for _, bad := range []string{"universe mission", "Prison Planet Arc", "Season 4", "Specials", "2024", "Super Dragon Ball Heroes", "SDBH", "one two three four five six seven"} {
+		if got, ok := CleanSeasonWords([]string{bad}, 3, show, parts); ok {
+			t.Errorf("%q was taken as %v", bad, got)
+		}
+	}
+	if _, ok := CleanSeasonWords([]string{"Mission"}, 0, show, parts); ok {
+		t.Error("the specials took a name")
+	}
+}
+
+func TestByFirstHalfOfName3078(t *testing.T) {
+	eps := []EpisodeRef{
+		{ItemID: 5, Season: 2, Episode: 5, Name: "Change Tears to Courage: Kaoru Kamiya's Choice"},
+		{ItemID: 6, Season: 2, Episode: 6, Name: "For the Title of Strongest: Aoshi's New Conflict"},
+		{ItemID: 7, Season: 2, Episode: 7, Name: "The Girl Bandit: Misao Makimachi's Hidden Side"},
+		{ItemID: 8, Season: 2, Episode: 8, Name: "Conquered Village: The Grasp of Shishio's Hands"},
+		{ItemID: 9, Season: 2, Episode: 9, Name: "The Long Reunion: Part 1"},
+		{ItemID: 10, Season: 2, Episode: 10, Name: "The Long Reunion: Part 2"},
+		{ItemID: 11, Season: 2, Episode: 11, Name: "Finale: The Last Stand"},
+		{ItemID: 12, Season: 2, Episode: 12, Name: "The Last Stand: After"},
+		{ItemID: 13, Season: 3, Episode: 1, Name: "Another Season Name: Begins"},
+	}
+	for name, want := range map[string]string{
+		"Rurouni.Kenshin.s02e05.For.the.Title.of.Strongest.DVDRip.480p.x264.AC3.DL-BoB": "S02E06",
+		"Rurouni.Kenshin.s02e06.The.Girl.Bandit.DVDRip.480p.x264-BoB":                   "S02E07",
+		"Rurouni.Kenshin.s02e07.Conquered.Village.DVDRip.480p.x264-BoB":                 "S02E08",
+		"Rurouni.Kenshin.s02e08.Conquered.Village.DVDRip.480p.x264-BoB":                 "S02E08",
+		"Rurouni.Kenshin.s02e05.The.Long.Reunion.DVDRip.480p.x264-BoB":                  "S02E05", // two episodes start so
+		"Rurouni.Kenshin.s02e11.The.Last.Stand.DVDRip.480p.x264-BoB":                    "S02E11", // the numbered one says it too
+		"Rurouni.Kenshin.s02e05.Another.Season.Name.DVDRip.480p.x264-BoB":               "S02E05",
+		"Rurouni.Kenshin.s02e05.Finale.DVDRip.480p.x264-BoB":                            "S02E05", // too short to tell
+		"Rurouni.Kenshin.s02e05.DVDRip.480p.x264-BoB":                                   "S02E05",
+	} {
+		found, why := MatchEpisodes(releasename.Parse(name, releasename.Hints{Show: true}), OrderAired, eps)
+		if len(found) != 1 || found[0].Label() != want {
+			t.Errorf("%s: %v %s, want %s", name, found, why, want)
+		}
+	}
+}
+
+func TestCouldBeShow(t *testing.T) {
+	old := TitleRef{ID: 1, Name: "Rurouni Kenshin", Year: 1996, Kind: "show"}
+	remake := TitleRef{ID: 2, Name: "Rurouni Kenshin", Year: 2023, Kind: "show"}
+	marked := TitleRef{ID: 2, Name: "Rurouni Kenshin (2023)", Year: 2023, Kind: "show"}
+	uk, us := TitleRef{ID: 3, Name: "The Office", Year: 2001, Kind: "show"}, TitleRef{ID: 4, Name: "The Office (US)", Year: 2005, Kind: "show"}
+	at := func(y int) time.Time { return time.Date(y, 6, 1, 0, 0, 0, 0, time.UTC) }
+	for _, c := range []struct {
+		name     string
+		t, other TitleRef
+		posted   time.Time
+		want     bool
+	}{
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, remake, at(2024), true},
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, marked, at(2024), true},
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", marked, old, at(2024), true},
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, remake, time.Time{}, true},
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, remake, at(2012), false},
+		{"Rurouni.Kenshin.1996.S02E02.1080p.WEB-JOD", old, remake, at(2024), false},
+		{"The.Office.S01E01.1080p.WEB-GRP", uk, us, at(2024), false},
+		{"The.Office.S01E01.1080p.WEB-GRP", us, uk, at(2024), true},
+		{"The.Office.US.S01E01.1080p.WEB-GRP", us, uk, at(2024), false},
+		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, uk, at(2024), false},
+	} {
+		if got := CouldBeShow(releasename.Parse(c.name, releasename.Hints{Show: true}), c.t, c.other, c.posted); got != c.want {
+			t.Errorf("%s for %s (%d), other %s (%d), posted %d: %v", c.name, c.t.Name, c.t.Year, c.other.Name, c.other.Year, c.posted.Year(), got)
+		}
+	}
+}

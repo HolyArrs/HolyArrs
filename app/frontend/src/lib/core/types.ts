@@ -142,6 +142,8 @@ export interface AskAlbum {
 export interface SeasonSummary {
 	number: number;
 	name: string;
+	// Names a person says releases give the season.
+	other_names?: string[];
 	keep_up_to_date: boolean;
 	episodes: number;
 	aired: number;

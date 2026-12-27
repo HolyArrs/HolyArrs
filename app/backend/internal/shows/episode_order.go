@@ -36,7 +36,7 @@ func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now ti
 		}
 		ss := SeasonSummary{Number: n, Name: "Season " + strconv.Itoa(n), KeepUpToDate: keep}
 		if p, ok := byNumber[n]; ok {
-			ss.Name, ss.KeepUpToDate, ss.Dropped = p.Name, p.KeepUpToDate, p.DroppedAt != nil
+			ss.Name, ss.OtherNames, ss.KeepUpToDate, ss.Dropped = p.Name, p.OtherNames, p.KeepUpToDate, p.DroppedAt != nil
 		}
 		index[n] = len(out)
 		out = append(out, ss)
