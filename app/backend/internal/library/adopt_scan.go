@@ -400,7 +400,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	for k, v := range fresh {
 		merged[k] = v
 	}
-	if _, set := merged["edition"]; !set {
+	if _, set := merged["edition"]; !set && merged["edition_source"] != mediafiles.EditionRead {
 		if edition := importer.ParsedEdition(path.Base(relative)); edition != "" {
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}

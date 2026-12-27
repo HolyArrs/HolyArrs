@@ -40,6 +40,12 @@ func TestParseEditionTag(t *testing.T) {
 	if p.Show == nil || p.Title.Value != "Show" || !slices.Equal(p.Edition, []string{"Extended"}) {
 		t.Errorf("show: %q %v %+v", p.Title.Value, p.Edition, p.Show)
 	}
+	// A last bracket that is one tag with a hyphen stays a tag.
+	for n, source := range map[string]string{"Heat (1995) 1080p [Blu-ray]": "bluray", "Heat (1995) 1080p [WEB-Rip]": "web_rip", "Heat (1995) 1080p [DVD-R]": "dvd"} {
+		if p := Parse(n, Hints{}); p.Source.Value != source || p.Group.Value != "" {
+			t.Errorf("%q: source %q group %q", n, p.Source.Value, p.Group.Value)
+		}
+	}
 	// A bare year the tag followed is still the year.
 	for _, n := range []string{"Blade Runner 1982 {edition-Final Cut}.mkv", "Blade.Runner.1982.{edition-Final.Cut}", "Blade Runner{edition-Final Cut}1982 1080p.mkv", "Blade Runner 1982 {edition-Final Cut}1080p.mkv"} {
 		if p := Parse(n, Hints{}); p.Title.Value != "Blade Runner" || p.Year.Value != 1982 {

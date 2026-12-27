@@ -259,10 +259,12 @@ func TestEditionTagAddedThenRenamed(t *testing.T) {
 		if _, err := svc.ApplyRename(ctx, steps, 0, domain.System); err != nil {
 			t.Fatal(err)
 		}
+		f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID)
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)), "changed on disk") // so the rescan reads it again
 		if _, err := svc.Rescan(ctx, domain.System); err != nil {
 			t.Fatal(err)
 		}
-		f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID)
+		f = fileRow(t, s, f.ID)
 		if cut := mediafiles.CopyCut(f.RelativePath, f.MediaInfo); f.MediaInfo["edition"] != want || want != nil && cut != want {
 			t.Errorf("%s is now %s: edition %v, cut %q", name, f.RelativePath, f.MediaInfo["edition"], cut)
 		}

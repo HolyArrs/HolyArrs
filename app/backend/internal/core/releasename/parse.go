@@ -441,7 +441,7 @@ func Parse(name string, h Hints) Result {
 			// "[Thai]" at the end is a language, not the group, and
 			// "[Bluray-1080p]" the quality.
 			allTags := !slices.ContainsFunc(strings.Split(inner, "-"), func(w string) bool { return !isTag(w) })
-			if !strings.ContainsAny(inner, " .") && !allTags && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
+			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !allTags && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
