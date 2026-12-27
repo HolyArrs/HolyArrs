@@ -97,6 +97,9 @@ func grabbedMovie(c Candidate, p releasename.Result, m mediafiles.Match, t Targe
 	if rm, ok := grabbedSameName(p, t, ref, names); ok {
 		return rm
 	}
+	if rm, ok := grabbedSwappedName(c, p, t, names); ok {
+		return rm
+	}
 	// "Local title (The Thing) (1982)": the Title's own name in brackets, with
 	// its year, names the movie as surely as the grab does.
 	own := strings.TrimSpace(p.Title.Value)
