@@ -1,47 +1,47 @@
 package importer
 
 import (
-	"regexp"
+	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// reTwoParts matches the colon or spaced dash between the two parts of a name.
-var reTwoParts = regexp.MustCompile(`:\s+|\s+[-–—]\s+`)
-
-// grabbedSwappedName takes the file of a grabbed download that writes the two
-// parts of the movie's name the other way round ("Robby Muller Living The
-// Light" for "Living the Light: Robby Müller"). The grab ties the release to
-// the movie, so this needs the movie's own year and no other movie by that
-// name, and is never surer than likely (#2969).
-func grabbedSwappedName(c Candidate, p releasename.Result, t Target, names []string) (mediafiles.Match, bool) {
-	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
-	year := p.Year.Value
-	if year == 0 {
-		year = rp.Year.Value // the file gives none: the release does
+// withSwappedName gives the movie's other names, with the grabbed release's
+// name added when that is the movie's own name with its two halves swapped
+// ("Robby Muller Living The Light" for "Living the Light: Robby Müller",
+// #2969). The release must give the movie's year, and no other movie in the
+// library may go by that name. Its files then match like those of any grab.
+func withSwappedName(t Target) []string {
+	if t.ReleaseName == "" || t.Year == 0 {
+		return t.Aliases
 	}
-	if t.Year == 0 || year != t.Year || !swappedName(p.Title.Value, names) || namesOther(c.Path, p, t.Others) {
-		return mediafiles.Match{}, false
+	p := releasename.Parse(t.ReleaseName, releasename.Hints{})
+	if p.Year.Value != t.Year || !halvesSwapped(p.Title.Value, append([]string{t.TitleName}, t.Aliases...)) ||
+		mediafiles.MatchTitle(p, t.Others).Title != nil {
+		return t.Aliases
 	}
-	return mediafiles.Match{
-		Title:  &mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year},
-		Conf:   releasename.Likely,
-		Detail: "the movie the download was grabbed for (" + t.TitleName + ", its name's parts swapped)",
-	}, true
+	return append(slices.Clone(t.Aliases), p.Title.Value)
 }
 
-// swappedName reports a title that is one of the names with its two parts the
-// other way round. A name with no such parts, or more than two, never does.
-func swappedName(title string, names []string) bool {
-	want := releasename.CleanName(title)
-	if want == "" {
-		return false
-	}
-	for _, n := range names {
-		if parts := reTwoParts.Split(n, -1); len(parts) == 2 && releasename.SameName(parts[1]+" "+parts[0], want) {
-			return true
-		}
-	}
-	return false
+// halvesSwapped reports a title that is one of names cut in two at any word,
+// with the second half first. The words of each half keep their order, so
+// "Movie 2 Part 1" is not "Movie 1: Part 2".
+func halvesSwapped(title string, names []string) bool {
+	want := noArticles(title)
+	return want != "" && slices.ContainsFunc(names, func(n string) bool {
+		return slices.ContainsFunc(releasename.NameForms(n), func(f string) bool {
+			f = noArticles(f)
+			return len(f) == len(want) && strings.Contains(" "+f+" "+f+" ", " "+want+" ")
+		})
+	})
+}
+
+// noArticles is a clean name without its articles: the one that starts a name
+// is dropped when names are cleaned, and a swap puts it in the middle.
+func noArticles(name string) string {
+	return strings.Join(slices.DeleteFunc(strings.Fields(releasename.CleanName(name)), func(w string) bool {
+		return w == "the" || w == "a" || w == "an"
+	}), " ")
 }
