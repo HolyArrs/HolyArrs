@@ -82,7 +82,8 @@ func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 // episodes (TheTVDB and TVmaze).
 func TestLookupByTitleTakesSeasonsFromEpisodes(t *testing.T) {
 	rig := newHookRig(t)
-	rig.exec(`INSERT OR REPLACE INTO settings (grp, key, value) VALUES ('what_to_pick', 'show_details_source', 'tvdb')`)
+	rig.exec(`INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
+		VALUES ('what_to_pick', 'show_details_source', 'tvdb', ?, '{}', ?, '{}')`, pinStamp, pinStamp)
 	app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tvdb": episodesOnly{}}}})
 	rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=dark")
 	if !strings.Contains(rec.Body.String(), `"seasons":[{"seasonNumber":1,"monitored":true},{"seasonNumber":2,"monitored":true}]`) {
@@ -99,4 +100,16 @@ func (episodesOnly) SearchShows(context.Context, string) ([]metadata.Show, error
 func (episodesOnly) Show(context.Context, string) (metadata.Show, error) {
 	return metadata.Show{Source: "tvdb", Name: "Dark", IDs: map[string]string{"tvdb": "334824"},
 		Episodes: []metadata.Episode{{Season: 1, Number: 1}, {Season: 1, Number: 2}, {Season: 2, Number: 1}}}, nil
+}
+
+// A kept answer is read without waiting for a turn, so slow reads of other
+// results cannot empty it.
+func TestLookupKeptAnswerDoesNotWaitForATurn(t *testing.T) {
+	rig := newHookRig(t)
+	h := &handler{Deps: Deps{Store: rig.st}}
+	metadata.KeepOnDisk(context.Background(), rig.st, "arrseries|tmdb:1396", metadata.Show{Name: "Breaking Bad"})
+	noTurns := make(chan struct{})
+	if sh, ok := h.showDetails(context.Background(), noTurns, "tmdb", "tmdb:1396"); !ok || sh.Name != "Breaking Bad" {
+		t.Fatal(sh, ok)
+	}
 }

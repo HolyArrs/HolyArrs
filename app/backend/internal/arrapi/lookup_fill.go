@@ -41,9 +41,7 @@ func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			sem <- struct{}{}
-			defer func() { <-sem }()
-			if full, ok := h.showDetails(ctx, sh.Source, sh.Source+":"+sh.IDs[sh.Source]); ok {
+			if full, ok := h.showDetails(ctx, sem, sh.Source, sh.Source+":"+sh.IDs[sh.Source]); ok {
 				mergeShow(sh, full)
 			}
 		}()
@@ -52,13 +50,16 @@ func (h *handler) fillShows(ctx context.Context, list []metadata.Show, places []
 }
 
 // showDetails is one result's details, kept for a day so that the same
-// search does not ask the source again.
-func (h *handler) showDetails(ctx context.Context, source, id string) (metadata.Show, bool) {
+// search does not ask the source again. Only asking the source takes one of
+// sem's turns, so a kept answer does not wait behind slow reads.
+func (h *handler) showDetails(ctx context.Context, sem chan struct{}, source, id string) (metadata.Show, bool) {
 	key := "arrseries|" + id
 	kept, have := metadata.LoadKept[metadata.Show](ctx, h.Store, key)
 	if have && time.Since(kept.At) < lookupFresh {
 		return kept.V, true
 	}
+	sem <- struct{}{}
+	defer func() { <-sem }()
 	p, err := h.Library.Shows.Get(source)
 	if err != nil || ctx.Err() != nil {
 		return kept.V, have
