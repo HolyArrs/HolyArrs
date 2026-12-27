@@ -26,13 +26,13 @@
 	.ch[data-col='proto'] .lbl, .ch[data-col='kind'] .lbl { display: flex; }
 	.ch[data-col='poster'] { justify-content: center; } .ch[data-col='poster'] .lbl { display: flex; }
 	@media (min-width: 641px) {
-		.ch[data-col='proto']:has(:global(svg)) .lbl, .ch[data-col='poster'] .lbl, .ch[data-col='kind']:has(:global(svg)) .lbl { transform: translateX(calc(var(--gap) / 2 - 4px)); }
+		.ch[data-col='proto']:has(:global(svg)) .lbl, .ch[data-col='kind']:has(:global(svg)) .lbl { transform: translateX(calc(var(--gap) / 2 - 4px)); }
 	}
 	.ch[data-col='proto'] .lbl { overflow: visible; text-overflow: clip; }
 	.hk { position: relative; align-self: stretch; display: flex; align-items: center; }
 	.hpk { width: 16px; height: 16px; margin: 0 0 0 4px; accent-color: var(--accent); cursor: pointer; }
 	.hpk:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.dline { display: grid; grid-template-columns: var(--tpl); align-items: center; column-gap: var(--gap); height: max(54px, calc(var(--pi, 26px) * 1.5 + 6px)); }
+	.dline { display: grid; grid-template-columns: var(--tpl); align-items: center; column-gap: var(--gap); }
 	@media (min-width: 641px) { .dline { box-sizing: border-box; padding-inline: 10px; } }
 	:global(html.col-resizing), :global(html.col-resizing *) { cursor: col-resize !important; user-select: none !important; }
 	/* The header row has a fixed height so every divider stays inside it. */
@@ -65,6 +65,6 @@
 		.hk { display: flex !important; align-items: center; justify-content: center; min-width: 28px; padding: 0 !important; }
 		.hk .hpk { margin: 0; translate: none; transform: none; }
 		.ch[data-col='poster'] .lbl { transform: translateX(calc(var(--gap) / 2 + 0.5px)); }
-		:global(.tin) .chead { background: color-mix(in srgb, var(--surface-3) 70%, var(--surface-2)); border-bottom-color: var(--line-strong); }
+		:global(.tin) .chead { border-bottom-color: var(--line-strong); }
 	}
 </style>

@@ -99,6 +99,35 @@ test('the column headers show over their columns and sort on a wide screen, and 
 	await page.unroute('**/api/v1/downloads/view**');
 });
 
+// The header row is sticky, so a row the arrow keys move to must stop below it, never under it.
+test('a row reached with the arrow keys is never under the column headers', async () => {
+	const rows = Array.from({ length: 24 }, (_, i) => {
+		const n = String(i + 1).padStart(2, '0');
+		return { id: 990200 + i, phase: 'import_refused', state: 'completed', label: 'Completed', text: '', progress: 1, speed: 0, active: false, name: `Still.Water.${n}.2024.1080p.WEB-DL.x264-GROUP`, title: `Still Water ${n}`, year: 2024, version: 'Main', kind: 'movie', downloader: 'qBittorrent', downloader_kind: 'qbittorrent', protocol: 'torrent', size: 48_000_000, finished_at: '2026-12-17T10:00:00Z', updated_at: '2026-12-17T10:05:00Z', can_act: true, can_import: true, refused_why: 'The file is a sample', import_folder: `/downloads/complete/Still.Water.${n}.2024` };
+	});
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: rows } });
+	});
+	await page.goto('/downloads');
+	await expect(page.getByTestId('dl-table-row')).toHaveCount(24);
+	const head = page.getByTestId('dl-colhead');
+	await expect(head).toBeVisible();
+	const focused = page.locator('[data-dl-id] > .dline:focus');
+	for (let i = 0; i < 24; i++) await page.keyboard.press('ArrowDown');
+	await expect(focused).toContainText('Still Water 24');
+	const gap = async () => {
+		const h = (await head.boundingBox())!;
+		return (await focused.boundingBox())!.y - (h.y + h.height);
+	};
+	for (let i = 23; i >= 1; i--) {
+		await page.keyboard.press('ArrowUp');
+		await expect(focused).toContainText(`Still Water ${String(i).padStart(2, '0')}`);
+		await expect.poll(gap, { message: `row ${i}` }).toBeGreaterThanOrEqual(-1);
+	}
+	await page.unroute('**/api/v1/downloads/view**');
+});
+
 // A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
 test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
 	await page.goto('/downloads');
