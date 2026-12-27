@@ -405,3 +405,23 @@ func TestWithdrawnDuringTheDownloadIsNotInstalled(t *testing.T) {
 		t.Fatalf("restarts %d: %+v", w.restarts.Load(), p)
 	}
 }
+
+// Ask me with the person's own feed: a version the signed list takes back is
+// no longer ready, although that feed still names it.
+func TestOwnFeedKeepsNoWithdrawnVersionReady(t *testing.T) {
+	w := newNow(t, "")
+	ctx := context.Background()
+	f := newFeed(t)
+	f.body = "1.3.0\n"
+	w.ownFeed(t, f)
+	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+		t.Fatal(err)
+	}
+	w.e.CheckUpdate(ctx)
+	waitFor(t, "1.3.0 ready", func() bool { _, ok := w.in.Staged(); return ok })
+	w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
+	w.e.CheckUpdate(ctx)
+	if _, ok := w.in.Staged(); ok {
+		t.Fatal("still ready")
+	}
+}

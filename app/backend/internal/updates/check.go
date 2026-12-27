@@ -225,8 +225,10 @@ func (e *Checker) runCheck(ctx context.Context, force bool) UpdateInfo {
 			if err == nil {
 				e.Installer.keepReady(latest)
 			}
-			if _, _, _, _, lerr := e.readList(ctx, func(v string) bool { return err == nil && sameVersion(v, latest) }); lerr != nil {
+			if _, _, _, gone, lerr := e.readList(ctx, func(v string) bool { return err == nil && sameVersion(v, latest) }); lerr != nil {
 				log.Printf("updates: the signed list cannot be read, so no update is got ready to install: %v", lerr)
+			} else if gone {
+				e.Installer.keepReady("") // withdrawn or held, whatever the own feed says
 			}
 		}
 	case listMode:
