@@ -284,10 +284,11 @@ for (const width of [1280, 390]) {
 		await expect(page.getByTestId('ask-text')).toHaveText(/^Update to 1\.3\.1\? .*HolyArrs went back from 1\.3\.1 before\.$/s);
 		await page.getByTestId('ask-no').click();
 		expect(presses).toBe(0);
-		await row.click();
+		// The question came on the Updates tab, where it starts after a yes.
+		await expect(page).toHaveURL(/tab=updates/);
+		await page.getByTestId('in-app-update-now').click();
 		await page.getByTestId('ask-yes').click();
 		const screen = page.getByTestId('update-screen');
-		await expect(page).toHaveURL(/tab=updates/);
 		await expect(screen.getByRole('heading', { name: 'Updating to 1.3.1' })).toBeVisible();
 		const now = screen.locator('[aria-current="step"]');
 		await expect(now).toContainText('Downloading 1.3.1');
@@ -420,6 +421,16 @@ test('status: an update cut off by a proxy offers a way out', async ({ browser }
 	}
 	await expect(page.getByTestId('update-reload')).toBeVisible();
 	await expect(screen).not.toContainText('doctype');
+	// While nothing answers at all it stays: this page comes back by itself, a browser's error page doesn't.
+	await page.route('**/healthz', (route) => route.abort());
+	await page.getByTestId('update-reload').click();
+	await page.waitForTimeout(500);
+	await expect(screen).toBeVisible();
+	// Something answers: the reload brings up whatever sign-in is in front.
+	await page.unroute('**/healthz');
+	phase = 'idle';
+	cut = false;
+	await Promise.all([page.waitForEvent('load'), page.getByTestId('update-reload').click()]);
 	await page.context().close();
 });
 
@@ -448,3 +459,29 @@ for (const filled of [true, false]) {
 		await page.context().close();
 	});
 }
+
+// Two pages follow an update that fails; Try again on one of them works. The
+// other drops the old failure and follows the new one.
+test('status: a page that shows a failed update follows the next one', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })).newPage();
+	await signIn(page, owner());
+	let tell = false;
+	let progress: Record<string, unknown> = { phase: 'idle' };
+	let installing = false;
+	await page.route(/\/live(\?|$)/, (route) => (tell ? route.fulfill({ contentType: 'text/event-stream', body: 'id: x-1\ndata: {"topic":"update","data":{"from":"1.3.0","to":"1.3.1","back":false}}\n\n' }) : route.abort()));
+	await page.route('**/api/v1/app/update', (route) => route.fulfill({ json: { on: true, feed: '', newer: true, latest: '1.3.1', version: '1.3.0', checked_at: '2026-12-26T09:00:00Z' } }));
+	await page.route('**/api/v1/app/update/install*', (route) => {
+		if (route.request().method() === 'POST') progress = { phase: 'failed', version: '1.3.1', message: 'the download stopped part way', at: '2026-12-26T10:00:00Z' };
+		return route.fulfill({ json: { available: true, mode: 'off', mode_locked: false, check_on: true, source: 'image', launch: {}, running: '1.3.0', installing, progress } });
+	});
+	await open(page, '/health?tab=updates');
+	await page.getByTestId('in-app-update-now').click();
+	await page.getByTestId('ask-yes').click();
+	await expect(page.getByTestId('update-end')).toBeVisible();
+	progress = { phase: 'restarting', version: '1.3.1', at: '2026-12-26T10:01:00Z' };
+	installing = true;
+	tell = true;
+	await expect(page.getByTestId('update-screen').getByRole('heading', { name: 'Updating to 1.3.1' })).toBeVisible({ timeout: 15_000 });
+	await expect(page.getByTestId('update-end')).toHaveCount(0);
+	await page.context().close();
+});

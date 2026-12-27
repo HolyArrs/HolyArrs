@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { inTheMiddle, leaveWord, NOT_AGAIN_MS, reloadForNewBuild, takeWord } from './new-build.ts';
+import { inTheMiddle, leaveWord, NOT_AGAIN_MS, noteTyping, reloadForNewBuild, takeWord } from './new-build.ts';
 
 let kept: Map<string, string>;
 beforeEach(() => {
@@ -35,6 +35,26 @@ describe('a page older than the server', () => {
 		['a silent hero video', doc({}, null, [{ paused: false, muted: true }]), false]
 	])('%s', (_name, d, busy) => {
 		expect(inTheMiddle(d)).toBe(busy);
+	});
+});
+
+describe('fields somebody filled in or ticked', () => {
+	it('count until they are gone, search fields never', () => {
+		let note: (e: unknown) => void = () => {};
+		const free = { activeElement: null, fullscreenElement: null, querySelector: () => null, querySelectorAll: () => [] } as unknown as Document;
+		vi.stubGlobal('document', { addEventListener: (_: string, f: typeof note) => (note = f), removeEventListener: () => {} });
+		const stop = noteTyping();
+		const field = (over: object) => ({ tagName: 'INPUT', type: 'text', value: 'x', isConnected: true, getAttribute: () => null, ...over });
+		note({ target: field({ type: 'search' }) });
+		expect(inTheMiddle(free)).toBe(false);
+		const box = field({ type: 'checkbox', value: 'on' });
+		note({ target: box });
+		expect(inTheMiddle(free)).toBe(true);
+		box.isConnected = false;
+		expect(inTheMiddle(free)).toBe(false);
+		note({ target: field({ tagName: 'TEXTAREA', value: '' }) });
+		expect(inTheMiddle(free)).toBe(false);
+		stop();
 	});
 });
 

@@ -647,7 +647,7 @@
 					{/if}
 				</div>
 			{/if}
-			<div class="row end">
+			<div class="row end" data-unsaved={picks.length > 0 || undefined}>
 				{#if kind === 'show' && !lookOnly}
 					<Field id="import-seasons" style="flex: 1 1 100%" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
 						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">

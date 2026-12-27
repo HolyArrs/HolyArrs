@@ -30,7 +30,7 @@ A newer version also shows as a health warning. A failed check shows only under 
 
 1. Select **Update** on the **Status** page, in the alerts behind the bell, or under **Updates**. HolyArrs asks once.
 2. The update screen shows each step: downloading, checking, waiting for an import that still runs, copying the database when the new version changes it, and restarting. You can close it until the restart; the update goes on.
-3. The page reloads by itself on the new version. Other open pages do too, once nobody is typing or watching in them.
+3. The page reloads by itself on the new version. Other open pages do too, once nobody has something open, filled in or playing there.
 
 If something goes wrong, the screen says what, and HolyArrs stays on the version you have. A new version that does not start is left again by itself, which can take a few minutes.
 

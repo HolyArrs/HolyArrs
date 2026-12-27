@@ -325,7 +325,7 @@
 	onMount(noteTyping);
 	// A page that slept through the update, or whose person gets no live events, loads the new version in a free moment.
 	$effect(() => {
-		if (updated.current && shellVisible) return reloadWhenFree(() => !!flow.run);
+		if (updated.current && shellVisible) return reloadWhenFree(() => !!flow.run && !flow.run.end);
 	});
 	// This page reloaded for an update: say so once the loading screen has left.
 	$effect(() => {

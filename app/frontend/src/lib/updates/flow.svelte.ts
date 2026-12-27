@@ -63,7 +63,7 @@ export function hide(): void {
 	else r.hidden = true;
 }
 
-/** Every Update button: asks once, opens the Updates tab and starts there. */
+/** Every Update button: opens the Updates tab, asks once and starts there. */
 export async function startUpdate(latest?: string): Promise<void> {
 	const r = flow.run;
 	if (r && !r.end) return void (r.hidden = false);
@@ -90,14 +90,21 @@ export async function startUpdate(latest?: string): Promise<void> {
 			v.skipped ? t(v.skipped === 'failed' ? 'updates.flow.askFailed' : 'updates.flow.askLeft', { version: plainVersion(version) }) : '',
 			v.ready && v.one_way ? t('updates.inApp.oneWay') : ''
 		];
-		if (!(await ask(said.filter(Boolean).join('\n\n'), { yes: t('health.sx.update'), danger: v.skipped === 'failed' }))) return;
+		// First to the tab: unsaved changes ask their own question on the way, and then a yes here always starts it.
 		await openTab();
-		// Unsaved changes kept the page here: they come first.
 		if (!onTab()) return;
+		if (!(await ask(said.filter(Boolean).join('\n\n'), { yes: t('health.sx.update'), danger: v.skipped === 'failed' }))) return;
 		await press(v.running, version, !!v.ready && !!v.one_way);
 	} finally {
 		asking = false;
 	}
+}
+
+/** The way out when this page can't read the update any more: a reload brings up the sign-in of whatever is in front. Not while nothing answers at all, or only to say the server is away: this page then comes back by itself. */
+export async function wayOut(): Promise<void> {
+	const said = await fetch(path('/healthz'), { cache: 'no-store', redirect: 'manual' }).then((r) => r.status, () => -1);
+	if (said >= 0 && ![502, 503, 504].includes(said)) location.reload();
+	else look();
 }
 
 /** Try again on the screen: the person said yes already. */
@@ -151,6 +158,8 @@ export function told(x: unknown): void {
 		show(r);
 		return;
 	}
+	// An update that ended badly is over; this is the next one.
+	flow.run = null;
 	// Somebody types or watches something here: the page stays theirs, and loads the new version in a free moment.
 	if (inTheMiddle()) return;
 	begin(e.from, e.to ?? '', !!e.back, !session.can('settings'));

@@ -6,7 +6,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import OrbitMark from '#lib/ui/OrbitMark.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
-	import { canHide, flow, hide, retry } from './flow.svelte.ts';
+	import { canHide, flow, hide, retry, wayOut } from './flow.svelte.ts';
 	import { stepList, type StepId } from './steps.ts';
 	import { plainVersion } from './update-notice.ts';
 
@@ -92,9 +92,9 @@
 				{#if r.why}<p class="mu" data-testid="update-why">{r.why}</p>{:else if slow}<p class="mu">{t('ui.pageLoader.stillWorkingTheServer')}</p>{:else if canHide(r)}<p class="mu">{t('updates.flow.leave')}</p>{/if}
 			{/if}
 			<p class="sr" aria-live="polite">{r.end || !open ? '' : says(r.step)}</p>
-			{#if slow && r.away !== 'failed'}
+			{#if slow && r.away !== 'failed' && r.away !== 'starting'}
 				<!-- Reloading also brings up a proxy's own sign-in, which this page can't show. -->
-				<div class="acts"><Button variant="secondary" onclick={() => location.reload()} data-testid="update-reload">{t('ui.pageLoader.tryAgain')}</Button></div>
+				<div class="acts"><Button variant="secondary" onclick={() => void wayOut()} data-testid="update-reload">{t('ui.pageLoader.tryAgain')}</Button></div>
 			{:else if canHide(r)}
 				<div class="acts">
 					<Button variant="secondary" onclick={hide} data-testid="update-close">{t('ui.sheet.close')}</Button>
