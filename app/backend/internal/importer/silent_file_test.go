@@ -197,4 +197,59 @@ func TestWatchedFolderLeavesAFileWithoutSound(t *testing.T) {
 	if _, err := os.Stat(sound); !os.IsNotExist(err) || w.slot(t, 2).FileID == nil {
 		t.Fatalf("the file with sound was left: %v", err)
 	}
+	// With the fake checks off, the next pass takes it.
+	setFake(t, w.s, "refuse_tiny_releases", "false")
+	if err := (&Importer{Store: w.s}).WatchPass(context.Background()); err != nil || w.slot(t, 1).FileID == nil {
+		t.Fatalf("still left with the checks off: %v", err)
+	}
+}
+
+// An episode without sound that is also smaller than its pack says is not told
+// to be imported.
+func TestEpisodeWithoutSoundInAMixedPack(t *testing.T) {
+	w := mixedPack(t, true)
+	src := filepath.Join(w.dl, packName, ep(1))
+	data, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The same small file, its audio track (type 2) turned into subtitles (17).
+	data = bytes.Replace(data, append(el([]byte{0x83}, 2), 0x86), append(el([]byte{0x83}, 17), 0x86), 1)
+	if err := os.WriteFile(src, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if !mediafiles.NoAudioTrack(InspectFacts(src, "")) {
+		t.Fatalf("the file still has sound: %v", InspectFacts(src, ""))
+	}
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, st := range imp.Plan {
+		if why := strings.Join(st.Why, "; "); st.SourceFile == src && (st.Method != "refuse" || strings.Contains(why, "imported as")) {
+			t.Fatalf("step %s: %s", st.Method, why)
+		}
+	}
+	if sl := w.slot(t, 1); sl.FileID != nil {
+		t.Fatalf("slot %+v", sl)
+	}
+	if sl := w.slot(t, 2); sl.FileID == nil {
+		t.Fatalf("the good episode was not placed: %+v", sl)
+	}
+}
+
+// The same setting looks for the next Release of an episode.
+func TestEpisodeWithoutSoundIsTurnedDownWhenAsked(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	replaceShowDownloadWithAudioMP4(t, w, ep(1))
+	setShowVersionAudio(t, w, "en")
+	turnDownWrongAudio(t, w.s)
+	var again []int64
+	im := &Importer{Store: w.s, OnRejected: func(_ context.Context, id int64) { again = append(again, id) }}
+	if _, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if sl := w.slot(t, 1); sl.State != mediafiles.SlotRejected || len(again) != 1 {
+		t.Fatalf("slot %s again %v", sl.State, again)
+	}
 }

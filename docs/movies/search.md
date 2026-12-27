@@ -95,7 +95,7 @@ HolyArrs turns these away with a plain reason and takes the next good release.
 | File kind | A program in the name (`movie.mkv.exe`), a password-locked archive, a sample or a disc image. |
 | At import | An empty file, a file far too small for its length, a download much smaller than its release said, or an MKV or MP4 video that is cut off or has lost its index (a download that stopped early). The release is turned down and the next one taken. |
 
-A movie or episode with no audio track at all (MKV, WebM or MP4) is not turned down. It waits in Review, and a copy you already have stays in place. A silent film can be brought in from there by hand.
+A movie or episode with no audio track at all (MKV, WebM or MP4) waits in Review, and a copy you already have stays in place. A silent film can be brought in from there by hand. Two settings below change this: with **Turn down fakes by size and file type** off it is imported, and with **Turn down downloads with the wrong audio** on it is turned down when the Version asks for a language.
 
 A file HolyArrs cannot read is not called a fake. It waits for you on [Downloads](downloads.md).
 

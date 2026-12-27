@@ -13,7 +13,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 const watchFoldersKey = "watch_folders"
@@ -127,9 +126,19 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 				continue
 			}
 			g := f.Guess
-			if !watchTakes(f) || fakes.on && mediafiles.NoAudioTrack(InspectFacts(f.Path, "")) {
+			if !watchTakes(f) {
 				watchSeen.Lock()
 				watchSeen.m[f.Path] = mark
+				watchSeen.Unlock()
+				continue
+			}
+			if fakes.silent(InspectFacts(f.Path, "")) {
+				// Looked at again every pass: turning the checks off lets it in.
+				watchSeen.Lock()
+				if held := mark + "|" + noAudioWhy; watchSeen.m[f.Path] != held {
+					watchSeen.m[f.Path] = held
+					log.Printf("watched folder: left %s: %s", f.Path, noAudioWhy)
+				}
 				watchSeen.Unlock()
 				continue
 			}

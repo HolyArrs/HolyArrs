@@ -61,9 +61,15 @@ func nameExcuses(file, relName string, facts map[string]any) []string {
 // takes the place of a copy that has some. By hand it can still be imported.
 const noAudioWhy = "the file holds no audio track"
 
+// silent says whether a file waits for noAudioWhy: it has no sound and the
+// checks are on.
+func (fr fakeRules) silent(facts map[string]any) bool {
+	return fr.on && mediafiles.NoAudioTrack(facts)
+}
+
 // holdSilent refuses an episode's step for noAudioWhy, and says whether it did.
 func (fr fakeRules) holdSilent(st *mediafiles.PlanStep, facts map[string]any) bool {
-	if !fr.on || !mediafiles.NoAudioTrack(facts) {
+	if !fr.silent(facts) {
 		return false
 	}
 	st.Method, st.TargetPath = "refuse", ""

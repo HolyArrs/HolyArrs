@@ -275,7 +275,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
-		if why != "" && pack {
+		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
 			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
 				why, lower[i] = "", real
