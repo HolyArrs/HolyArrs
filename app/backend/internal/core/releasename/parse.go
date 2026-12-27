@@ -421,7 +421,8 @@ func Parse(name string, h Hints) Result {
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil {
 			inner := s[m[2]:m[3]]
 			// "[Thai]" at the end is a language, not the group.
-			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
+			_, _, pair := codecRes(inner) // "[H265/2160p]"
+			if !pair && !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
