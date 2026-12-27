@@ -410,6 +410,11 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 	if err != nil {
 		return nil, err
 	}
+	// A tidy can give a trailer with another extension the movie's own name, so its
+	// old name counts too.
+	extra := func(key string, f TidyFile) bool {
+		return movieExtraIn(path.Dir(key), path.Base(key)) || movieExtraIn(path.Dir(key), path.Base(f.From))
+	}
 	// The videos of each folder: the known ones and the ones the tidy moved that
 	// are still there, the known first. One that got a new name must not claim the
 	// files the renamed movie left behind, and an extra is no movie of its own.
@@ -424,7 +429,7 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 		add(key)
 	}
 	for _, f := range moved {
-		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) && !movieExtraIn(path.Dir(key), path.Base(key)) {
+		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) && !extra(key, f) {
 			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); !errors.Is(err, os.ErrNotExist) {
 				add(key)
 			}
@@ -438,7 +443,7 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 			out[f.To] = tidyInLibrary
 			continue
 		}
-		if videoExt[strings.ToLower(path.Ext(key))] && !movieExtraIn(dir, name) || !inLibrary[dir] {
+		if videoExt[strings.ToLower(path.Ext(key))] && !extra(key, f) || !inLibrary[dir] {
 			continue
 		}
 		// A file named after no video there goes with the movie of the folder.

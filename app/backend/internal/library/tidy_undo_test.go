@@ -244,6 +244,24 @@ func TestUndoTidyKeepsTrailersWithTheirMovie(t *testing.T) {
 	}
 }
 
+// A trailer with another extension got the movie's own name from the tidy. It
+// stays with the Library movie too, and so does its subtitle.
+func TestUndoTidyKeepsATrailerNamedLikeItsMovie(t *testing.T) {
+	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995)-trailer.mp4", "Heat (1995)-trailer.en.srt")
+	tidyExec(t, s, "DELETE FROM subtitles")
+	tidyExec(t, s, "DELETE FROM files WHERE relative_path != 'Heat (1995)/Heat (1995).mkv'")
+	res, err := UndoTidy(context.Background(), s, lf.ID, domain.System)
+	why := failedWhy(res)
+	if err != nil || res.Moved != 1 || len(why) != 3 {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+	for _, n := range []string{"Heat (1995)/Heat (1995).mp4", "Heat (1995)/Heat (1995).en.srt"} {
+		if why[n] != tidyWithLibrary || !exists(filepath.Join(lf.Path, filepath.FromSlash(n))) {
+			t.Fatalf("%s left its movie: %v", n, why)
+		}
+	}
+}
+
 // goneOnce is a request that is given up as soon as a file is at path.
 type goneOnce struct {
 	context.Context
