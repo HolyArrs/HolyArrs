@@ -60,7 +60,7 @@
 	.lg { grid-area: lg; display: inline-flex; position: relative; width: max-content; align-self: start; }
 	.pname { grid-area: nm; margin: 0; font: var(--t-headline); font-size: 15px; font-weight: 600; letter-spacing: normal; min-width: 0; white-space: normal; overflow-wrap: anywhere; overflow: hidden; line-height: 20px; height: 40px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 	.one { grid-area: ds; margin: 0; font-size: 14px; font-weight: 400; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 18px; height: 36px; overflow-wrap: anywhere; }
-	.by { grid-area: by; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); overflow: hidden; white-space: nowrap; }
+	.by { grid-area: by; min-height: 18px; font-size: 12px; line-height: 18px; display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); overflow: hidden; white-space: nowrap; }
 	.ft { grid-area: ft; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; margin-top: auto; }
 	.st { flex: none; max-width: 60%; margin-inline-start: auto; pointer-events: auto; z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
 	.st:has(:global(.open-pg)) { gap: 6px; }

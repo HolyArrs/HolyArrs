@@ -188,8 +188,8 @@
 				twin.row = r;
 				continue;
 			}
-			// The signed file's own author first (installed, or fetched for the preview), then the list's; not known stays empty.
-			const author = isOurs({ kind: 'pack', id: r.id, row: r }) ? 'HolyArrs' : maker(pt?.theme.author || peeks[r.id]?.author || r.author);
+			// The signed file's own author first (installed, or fetched for the preview), then the list's; not known stays empty. A file added by hand may be another theme with a listed id, so it only speaks for itself.
+			const author = isOurs({ kind: 'pack', id: r.id, row: r }) ? 'HolyArrs' : maker(pt?.theme.author || (r.source === 'unsigned' ? '' : peeks[r.id]?.author || r.author));
 			out.push({ key: `pack-${r.id}`, kind: 'pack', id: r.id, name: r.name, author, version: full(r.installed ?? r.version), size: r.size, updated: r.updated, installed: r.state === 'installed', update: !!r.update, needsApp: r.state === 'needs_app' ? r.needs_app : undefined, file: pt?.theme, row: r, pic: '' });
 		}
 		for (const o of ownThemes.list) out.push({ key: `mine-${o.id}`, kind: 'mine', id: o.theme.id, name: o.theme.name, author: o.theme.author ? maker(o.theme.author) : session.s.name, version: full(o.theme.version), installed: true, update: false, file: o.theme, pic: '', mine: o.id });
@@ -242,7 +242,7 @@
 
 	// The words under a theme's name.
 	function about(it: Item): string {
-		const said = ours(it) || it.file?.description || peeks[it.id]?.description || it.row?.description;
+		const said = ours(it) || it.file?.description || (it.kind === 'pack' && it.row?.source !== 'unsigned' ? peeks[it.id]?.description || it.row?.description : '');
 		if (said) return said;
 		if (ABOUT[it.id] && (isOurs(it) || it.kind === 'mine')) return t(ABOUT[it.id]);
 		const modes = it.file ? (it.file.light && it.file.dark ? t('accounts.theme.lightDark') : it.file.light ? t('accounts.theme.lightOnly') : t('accounts.theme.darkOnly')) : '';
