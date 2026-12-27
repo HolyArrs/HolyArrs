@@ -152,7 +152,21 @@ var otherRecording = setOf("live", "demo", "demos", "karaoke", "remix", "remixes
 	"instrumental", "instrumentals", "bootleg", "concert", "covers", "outtakes", "mixtape")
 
 // videoWords make a name a film or a concert video.
-var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "bluray", "bdrip", "brrip", "dvdrip", "x264", "x265", "h264", "h265", "hevc", "xvid")
+var videoWords = setOf("480p", "576p", "720p", "1080p", "1080i", "2160p", "bluray", "bdrip", "brrip", "dvdrip", "x264", "x265", "h264", "h265", "hevc", "xvid", "dvdr", "pal", "ntsc", "mkv", "ac3")
+
+// releaseWords may stand between the year and the format of the album itself.
+// Any other word there ("Acoustic Sessions", "B-Sides") makes it another
+// recording, or belongs to a longer album name.
+var releaseWords = setOf("version", "rip", "dl", "hi", "res", "bits", "khz", "master", "mastered", "digital", "stereo", "mono",
+	"retail", "promo", "advance", "explicit", "clean", "int", "us", "uk", "eu", "jp", "shm", "mfsl", "mofi", "super", "for", "disc", "discs", "cds")
+
+// releaseWord says a word after the year is a tag or tells of the release.
+func releaseWord(w string) bool {
+	return releaseWords[w] || hardMusicTag(w) || musicTagWord(w) || reNumber(strings.ReplaceAll(w, ".", "")) || reOrdinal.MatchString(w) ||
+		reMusicDepth.MatchString(w) || reMusicRate.MatchString(w) || reMusicDiscWord.MatchString(w) || reMusicDiscCountWord.MatchString(w)
+}
+
+var reOrdinal = regexp.MustCompile(`^\d{1,3}(?:st|nd|rd|th)$`)
 
 // musicReadings gives the words a name without a clear split may spend on its
 // artist and album, the longest first: up to each year (and with it when only
@@ -172,19 +186,20 @@ func musicReadings(s, region, group string) []string {
 	if group != "" {
 		end-- // the group is no word of the name
 	}
-	ended, other := false, false
+	ended, other, dated := false, false, false
 	for i := 1; i < end; i++ {
 		w, next := musicWordAt(words, i), musicWordAt(words, i+1)
 		switch {
-		case videoWords[w]:
+		case videoWords[w] || w == "h" && (next == "264" || next == "265"):
 			return nil
-		case otherRecording[w]:
+		case otherRecording[w] || dated && !ended && !releaseWord(w):
 			out, other = nil, true
 		case ended:
 		case headFormats[w] || kbpsWord(w) || reMusicDepth.MatchString(w) || reMusicDiscCountWord.MatchString(w) || reMusicDiscWord.MatchString(w):
 			add(upTo(i))
 			ended = true
 		case isYearWord(w):
+			dated = true
 			add(upTo(i))
 			if hardMusicTag(next) || editionStart(next, musicWordAt(words, i+2)) {
 				add(upTo(i + 1))
@@ -240,8 +255,8 @@ func hardMusicTag(w string) bool {
 }
 
 // editionStart says an edition of the same album starts at w ("Deluxe
-// Edition", "Remastered 2011"). Live, bonus and anniversary may name another
-// recording and stay in the name.
+// Edition", "Remastered 2011", "20th Anniversary Edition"). Live and bonus may name
+// another recording and stay in the name.
 func editionStart(w, next string) bool {
 	switch w {
 	case "super":
@@ -249,7 +264,7 @@ func editionStart(w, next string) bool {
 	case "deluxe", "expanded", "remaster", "remastered", "reissue", "limited", "special", "collectors":
 		return next == "edition" || next == "version" || hardMusicTag(next)
 	}
-	return false
+	return next == "anniversary" && reOrdinal.MatchString(w)
 }
 
 // nameWord says a format word is part of a name: "Wave", "Ape" and "Opus" are

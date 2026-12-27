@@ -70,6 +70,9 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"JAY-Z.The.Blueprint.2001.WEB.FLAC", "JAY-Z", "The Blueprint"},
 		{"Jay-Z.The.Black.Album.(2003).FLAC", "JAY-Z", "The Black Album"},
 		{"Jay-Z.The.Black.Album.2003.320kbps-GRP", "JAY-Z", "The Black Album"},
+		{"Linkin.Park.Meteora.20th.Anniversary.Edition.2023.FLAC-GRP", "Linkin Park", "Meteora"},
+		{"Pink.Floyd.The.Wall.1979.2011.Digital.Remaster.CD.FLAC-GRP", "Pink Floyd", "The Wall"},
+		{"Daft.Punk.Discovery.2001.Japanese.Edition.WEB.FLAC-GRP", "Daft Punk", "Discovery"},
 		// Numbers next to each other.
 		{"Rush.2112.2CD.1976.FLAC-GRP", "Rush", "2112"},
 		{"Drake.Take.Care.2011.24-44.1.FLAC-GRP", "Drake", "Take Care"},
@@ -129,6 +132,14 @@ func TestMusicNamesStillRefused(t *testing.T) {
 		{"Taylor.Swift.1989.Tribute.2014.FLAC-GRP", "Taylor Swift", "1989"},
 		{"Taylor.Swift.1989.Live.At.Wembley.2014-GRP", "Taylor Swift", "1989"},
 		{"Portishead.Dummy.1994.Outtakes.FLAC-GRP", "Portishead", "Dummy"},
+		{"Adele.21.2011.Acoustic.Sessions.FLAC-GRP", "Adele", "21"},
+		{"Nirvana.In.Utero.1993.B-Sides.FLAC-GRP", "Nirvana", "In Utero"},
+		{"Nirvana In Utero 1993 B-Sides FLAC", "Nirvana", "In Utero"},
+		{"The.Killers.Hot.Fuss.2004.Lullaby.Renditions.FLAC-GRP", "The Killers", "Hot Fuss"},
+		{"Radiohead.OK.Computer.1997.String.Quartet.FLAC-GRP", "Radiohead", "OK Computer"},
+		{"Queen.Greatest.Hits.1981.II.FLAC-GRP", "Queen", "Greatest Hits"},
+		{"Pink.Floyd.The.Wall.1982.PAL.DVDR-GRP", "Pink Floyd", "The Wall"},
+		{"Pink.Floyd.The.Wall.1982.WEB-DL.AAC.H.264-GRP", "Pink Floyd", "The Wall"},
 		{"Eminem.Recovery.2010.Mixtape.WEB.MP3-GRP", "Eminem", "Recovery"},
 		{"Artist.Hits.Tape.Two.2019.FLAC-GRP", "Artist", "Hits"},
 		{"Artist.Special.Forces.2019.FLAC-GRP", "Artist", "Special"},
@@ -259,6 +270,8 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 		{"AC/DC - Rock or Bust (Single) (2014) [FLAC]", []AlbumRef{album, single}, 1},
 		{"ACDC-Rock_or_Bust-(Single)-WEB-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
 		{"ACDC-Rock_or_Bust-(CDS)-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
+		{"AC/DC - Rock or Bust (2014) [2 CDs] [FLAC]", []AlbumRef{single, album}, 2},
+		{"ACDC.Rock.or.Bust.2014.2CDs.FLAC-GRP", []AlbumRef{single, album}, 2},
 		// The year still decides first.
 		{"AC/DC - Rock or Bust (1979) [FLAC]", []AlbumRef{album, oldEP}, 5},
 		// The album listed twice with nothing to tell the two apart: the first.
