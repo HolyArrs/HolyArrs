@@ -73,7 +73,8 @@ func TestMovieWithoutSoundPlacedStaysWanted(t *testing.T) {
 func TestEpisodeWithoutSoundWaitsInReview(t *testing.T) {
 	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
 	replaceShowDownloadWithAudioMP4(t, w, ep(1))
-	replaceShowDownloadWithAudioMP4(t, w, ep(2), "en")
+	replaceShowDownloadWithAudioMP4(t, w, ep(2), "de")
+	wantGerman(t, w.s)
 	files, err := os.ReadDir(filepath.Join(w.dl, packName))
 	if err != nil || len(files) != 2 {
 		t.Fatalf("%v %v", files, err)
