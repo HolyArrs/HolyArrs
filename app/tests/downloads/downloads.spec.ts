@@ -52,12 +52,13 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 });
 
 // The column headers sort, resize and pick columns, so a wide screen shows them above the rows,
-// each over its own column; a phone shows the rows as cards and has no headers.
-test('the column headers show over their columns on a wide screen and hide on a phone (#3224)', async () => {
+// each over its own column, and a click on one sorts the list; a phone shows the rows as cards and has no headers.
+test('the column headers show over their columns and sort on a wide screen, and hide on a phone (#3224)', async () => {
 	const row = { id: 990101, phase: 'import_refused', state: 'completed', label: 'Completed', text: '', progress: 1, speed: 0, active: false, name: 'Quiet.Meridian.2024.1080p.WEB-DL.x264-GROUP', title: 'Quiet Meridian', year: 2024, version: 'Main', kind: 'movie', downloader: 'qBittorrent', downloader_kind: 'qbittorrent', protocol: 'torrent', size: 48_000_000, finished_at: '2026-12-17T10:00:00Z', updated_at: '2026-12-17T10:05:00Z', can_act: true, can_import: true, refused_why: 'The file is a sample', import_folder: '/downloads/complete/Quiet.Meridian.2024' };
 	await page.route('**/api/v1/downloads/view**', async (route) => {
 		const res = await route.fetch();
-		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row] } });
+		const big = { ...row, id: 990102, name: 'Amber.Fathom.2023.1080p.WEB-DL.x264-GROUP', title: 'Amber Fathom', year: 2023, size: 9_000_000_000, import_folder: '/downloads/complete/Amber.Fathom.2023' };
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row, big] } });
 	});
 	await page.goto('/downloads');
 	const r = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Quiet Meridian' });
@@ -68,9 +69,20 @@ test('the column headers show over their columns on a wide screen and hide on a 
 	for (const id of ['title', 'status', 'size']) {
 		const h = head.locator(`[data-col="${id}"]`);
 		await expect(h).toBeVisible();
-		expect(Math.abs((await x(h)) - (await x(col(r, id)))), id).toBeLessThanOrEqual(2);
+		await expect.poll(async () => Math.abs((await x(h)) - (await x(col(r, id)))), { message: id }).toBeLessThanOrEqual(2);
 	}
 	await page.screenshot({ path: test.info().outputPath('column-headers-desktop.png') });
+	// A click on Size sorts by it: high to low first, then low to high, then back to no sort.
+	const order = async () => (await page.getByTestId('dl-table-row').allInnerTexts()).map((s) => (s.includes('Amber Fathom') ? 'Amber Fathom' : s.includes('Quiet Meridian') ? 'Quiet Meridian' : '')).filter(Boolean);
+	const sizeHead = head.locator('[data-col="size"]');
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted high to low');
+	await expect.poll(order).toEqual(['Amber Fathom', 'Quiet Meridian']);
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted low to high');
+	await expect.poll(order).toEqual(['Quiet Meridian', 'Amber Fathom']);
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size');
 	const size = page.viewportSize()!;
 	for (const [width, shown] of [[641, true], [640, false], [390, false]] as const) {
 		await page.setViewportSize({ width, height: 844 });
