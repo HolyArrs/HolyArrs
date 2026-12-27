@@ -22,11 +22,11 @@ func TestEditionTagFolderAndCutNames(t *testing.T) {
 		t.Errorf("quality words in the tag cut the title: %q %d", title, year)
 	}
 	for in, want := range map[string]string{
-		"Movie (1994) - {edition-Final Cut}":            "Final Cut",
-		"Movie (1994) - Black and White {edition-Noir}": "Noir",
-		"Dune - Part Two (2024) {edition-Final Cut}":    "Final Cut",
-		"Movie (1994) - International Cut":              "International Cut",
-		"Movie (1994) {edition-" + longEdition + "}":    "Other cut",
+		"Movie (1994) - {edition-Final Cut}":                   "Final Cut",
+		"Movie (1994) - Black and White {edition-Noir}":        "Noir",
+		"Dune - Part Two (2024) {edition-Final Cut}":           "Final Cut",
+		"Movie (1994) - International Cut":                     "International Cut",
+		"Dune - Part Two (2024) {edition-" + longEdition + "}": "Other cut",
 	} {
 		if got := CutName(in); got != want {
 			t.Errorf("CutName(%q) = %q, want %q", in, got, want)
@@ -115,10 +115,10 @@ func TestEditionTagHealsAnAddedCopy(t *testing.T) {
 // #3007: a Version that asks for an edition stops looking for a better copy
 // once a rescan reads that edition from its file's tag.
 func TestEditionTagSettlesItsVersion(t *testing.T) {
-	for tag, good := range map[string]bool{"The Final Cut": true, "Workprint": false} {
+	for tag, good := range map[string]bool{"{edition-The Final Cut}": true, "{edition-Workprint}": false, "Final Cut {edition-4K}": true} {
 		svc, s, lf, id := renameWorld(t)
 		ctx := context.Background()
-		f := putFile(t, s, lf, id, "Dune - Part Two (2024)/Dune - Part Two (2024) {edition-"+tag+"}.mkv", "Dune.Part.Two.2024.2160p.UHD.BluRay.Remux.TrueHD.Atmos.7.1.HEVC-GRP", "imported")
+		f := putFile(t, s, lf, id, "Dune - Part Two (2024)/Dune - Part Two (2024) "+tag+".mkv", "Dune.Part.Two.2024.2160p.UHD.BluRay.Remux.TrueHD.Atmos.7.1.HEVC-GRP", "imported")
 		if err := s.Write(ctx, func(tx *sql.Tx) error {
 			if _, err := tx.Exec("UPDATE versions SET edition = 'Final Cut' WHERE id = ?", f.VersionID); err != nil {
 				return err

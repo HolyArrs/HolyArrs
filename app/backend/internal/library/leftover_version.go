@@ -1,6 +1,7 @@
 package library
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -102,13 +103,10 @@ func CutName(name string) string {
 			return l
 		}
 	}
-	if i := strings.LastIndex(bare, " - "); i > 0 {
+	if i := strings.LastIndex(bare, " - "); i > 0 && len(tags) == 0 {
 		if l, err := CleanLabel(strings.TrimSpace(bare[i+3:])); err == nil {
 			return l
 		}
 	}
-	if e := importer.ParsedEdition(bare); e != "" {
-		return e
-	}
-	return "Other cut"
+	return cmp.Or(importer.ParsedEdition(bare), "Other cut")
 }

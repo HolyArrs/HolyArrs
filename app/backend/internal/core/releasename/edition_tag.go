@@ -39,23 +39,35 @@ func EditionKey(name string) string {
 	}, name)
 }
 
-// KnownEdition is the edition of the list release names are read by that a
-// tag's text holds: "Extended" for "Ultimate Extended Edition", "" for
-// "Workprint" or "4K". Of several the last one counts, and one that names
-// another cut goes before Remastered, Theatrical and Criterion.
-func KnownEdition(text string) string {
+// KnownEditions are the editions of the list release names are read by that a
+// text holds, in the list's order, as Parse gives them.
+func KnownEditions(text string) []string {
 	line := " " + strings.Join(strings.FieldsFunc(strings.NewReplacer("'", "", "’", "").Replace(strings.ToLower(text)), func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
 	}), " ") + " "
-	found, at, cut := "", -1, false
+	var out []string
 	for _, e := range editions {
-		i := strings.LastIndex(line, " "+e.words+" ")
-		isCut := e.name != "Remastered" && e.name != "Theatrical" && e.name != "Criterion"
-		if i >= 0 && (isCut && !cut || isCut == cut && i > at) {
-			found, at, cut = e.name, i, isCut
+		if strings.Contains(line, " "+e.words+" ") {
+			out = append(out, e.name)
 		}
 	}
-	return found
+	return out
+}
+
+// KnownEdition is the one that says most about a tag's text: "Extended" for
+// "Ultimate Extended Edition" or "Extended Remastered", "" for "Workprint".
+// Remastered, Theatrical and Criterion name no other cut, so they go last.
+func KnownEdition(text string) string {
+	known := KnownEditions(text)
+	for _, e := range known {
+		if e != "Remastered" && e != "Theatrical" && e != "Criterion" {
+			return e
+		}
+	}
+	if len(known) > 0 {
+		return known[0]
+	}
+	return ""
 }
 
 // IsEdition says a file's or Release's edition is the asked one: the same
@@ -63,4 +75,14 @@ func KnownEdition(text string) string {
 func IsEdition(edition, asked string) bool {
 	known := KnownEdition(edition)
 	return EditionKey(edition) == EditionKey(asked) || known != "" && EditionKey(known) == EditionKey(asked)
+}
+
+// SameCut says a Release that names these editions is the cut of a copy: the
+// same editions, or the one that says most of a copy that names several.
+func SameCut(release []string, owned string) bool {
+	if len(release) != 1 {
+		return len(release) > 0 && EditionKey(strings.Join(release, " ")) == EditionKey(owned)
+	}
+	onlyKnown := EditionKey(strings.Join(KnownEditions(owned), " ")) == EditionKey(owned)
+	return IsEdition(release[0], owned) || onlyKnown && release[0] == KnownEdition(owned)
 }

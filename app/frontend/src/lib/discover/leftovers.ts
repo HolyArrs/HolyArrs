@@ -120,6 +120,7 @@ export function cutName(p: string): string {
 	const base = fileName(p).replace(/\.[^.]+$/, '');
 	const bare = base.replace(/ *\{edition-[^{}]*\}/gi, '');
 	const i = bare.lastIndexOf(' - ');
-	const names = [/\{edition-([^{}]*)\}/i.exec(base)?.[1] ?? '', i > 0 ? bare.slice(i + 3) : ''].map((s) => s.trim());
-	return names.find((s) => s && s.length <= 40 && !/[/\\:*?"<>|[\]]/.test(s) && !s.endsWith('.')) ?? '';
+	const tag = /\{edition-([^{}]*)\}/i.exec(base)?.[1].trim();
+	const s = tag || (i > 0 ? bare.slice(i + 3).trim() : '');
+	return s.length <= 40 && !/[/\\:*?"<>|[\]]/.test(s) && !s.endsWith('.') ? s : '';
 }

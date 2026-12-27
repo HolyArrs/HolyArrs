@@ -55,17 +55,29 @@ func EditionOf(relative string, info map[string]any) string {
 }
 
 // CopyCut is the edition the upgrade checks go by: the one a person confirmed,
-// else the known one in its tag or in the rest of its name. A copy tagged "4K"
-// keeps getting better files.
+// else the known ones in its tag or in the rest of its name. A copy tagged
+// "4K" or "Remastered" keeps getting better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
 	if info["edition_source"] == "confirmed" {
 		return edition
 	}
-	if bare, tags := releasename.CutEditionTags(path.Base(relative)); len(tags) > 0 {
-		edition = strings.Join(append(releasename.Parse(bare, releasename.Hints{}).Edition, edition), " ")
+	known := releasename.KnownEditions(edition)
+	if bare, tags := releasename.CutEditionTags(path.Base(relative)); len(tags) > 0 && !namesCut(known) {
+		known = releasename.KnownEditions(strings.Join(append(releasename.Parse(bare, releasename.Hints{}).Edition, known...), " "))
 	}
-	return releasename.KnownEdition(edition)
+	if !namesCut(known) {
+		return ""
+	}
+	return strings.Join(known, " ")
+}
+
+func namesCut(known []string) bool {
+	switch releasename.KnownEdition(strings.Join(known, " ")) {
+	case "", "Remastered", "Theatrical", "Criterion":
+		return false
+	}
+	return true
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.

@@ -44,10 +44,11 @@ func TestCopyCut(t *testing.T) {
 		{"M (2010) {edition-4K}", "Black and White Remastered", "confirmed", "Black and White Remastered"},
 		{"M (2010) 1080p", "Extended", "name", "Extended"},
 		{"M (2010) Extended", "", "unknown", ""},
-		{"M (2010) {edition-Unrated Extended Cut}", "Extended", "name", "Extended"},
-		{"M (2010) {edition-Remastered Extended Edition}", "Extended", "name", "Extended"},
-		{"M (2010) {edition-Extended, Remastered}", "", "unknown", "Extended"},
-		{"M (2010) Extended {edition-4K Remastered}", "Extended", "name", "Extended"},
+		{"M (2010) {edition-Unrated Extended Cut}", "Extended", "name", "Extended Unrated"},
+		{"M (2010) {edition-Remastered Extended Edition}", "Extended", "name", "Extended Remastered"},
+		{"M (2010) {edition-Theatrical Remastered}", "", "unknown", ""},
+		{"M (2010) {edition-Extended, Remastered}", "", "unknown", "Extended Remastered"},
+		{"M (2010) Extended {edition-4K Remastered}", "Extended", "name", "Extended Remastered"},
 		{"M (2010) Extended {edition-Final Cut}", "Extended", "name", "Final Cut"},
 	} {
 		if got := CopyCut("M (2010)/"+c.name+".mkv", map[string]any{"edition": c.stored, "edition_source": c.source}); got != c.want {

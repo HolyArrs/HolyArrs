@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"math"
@@ -347,8 +348,9 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		edition = confirmed
 	} else if v.Edition != "" && (len(fileEditions) > 1 || len(releaseEditions) > 1) {
 		return "edition is ambiguous; confirm it explicitly"
-	} else if edition == "" {
-		edition = releaseEdition
+	} else if releasename.KnownEdition(edition) == "" {
+		// A tag such as "4K" doesn't hide the cut the rest of the name gives.
+		edition = cmp.Or(mediafiles.CopyCut(fileName, nil), releaseEdition, edition)
 	}
 	if v.Edition != "" {
 		if edition == "" {

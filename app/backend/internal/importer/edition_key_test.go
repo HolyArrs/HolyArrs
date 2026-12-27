@@ -60,6 +60,10 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		{tag: "2019 Remastered", release: plain, replaced: true},
 		{tag: "Unrated Extended Cut", release: plain},
 		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended" + r, replaced: true},
+		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended.Remastered" + r, replaced: true},
+		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Remastered" + r},
+		{tag: "Unrated Director's Cut", release: "Dune.Part.Two.2024.UNRATED.DIRECTORS.CUT" + r, replaced: true},
+		{tag: "Unrated Director's Cut", release: "Dune.Part.Two.2024.Directors.Cut" + r, replaced: true},
 		{tag: "4K", confirmed: "Theatrical Cut", release: "Dune.Part.Two.2024.Extended" + r},
 		{tag: "4K", confirmed: "Black and White Remastered", release: plain},
 	} {
@@ -104,7 +108,9 @@ func TestVersionTakesATagsWording(t *testing.T) {
 		{"M (2010) {edition-Ultimate Extended Edition}.mkv", "M.2010.Extended.1080p.WEB-G", true},
 		{"M (2010) {edition-Ultimate Extended Edition}.mkv", "", true},
 		{"M (2010) {edition-Final Cut}.mkv", "", false},
-		{"M (2010) {edition-Workprint}.mkv", "M.2010.Extended.1080p.WEB-G", false},
+		{"M (2010) {edition-Workprint}.mkv", "", false},
+		{"M (2010) {edition-4K}.mkv", "M.2010.Extended.1080p.WEB-G", true},
+		{"M (2010) Extended {edition-4K}.mkv", "", true},
 	} {
 		if why := copyRefusal(v, c.file, c.release, "", map[string]any{}); (why == "") != c.ok {
 			t.Errorf("%s from %q: %q", c.file, c.release, why)
