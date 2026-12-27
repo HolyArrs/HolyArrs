@@ -42,7 +42,7 @@ func TestCopyCut(t *testing.T) {
 	if got := CopyCut(p, map[string]any{"edition": "Black & Chrome", "edition_source": "confirmed"}); got != "Black & Chrome" {
 		t.Errorf("confirmed: %q", got)
 	}
-	if got := CopyCut("M (2010)/M (2010) {edition-Rogue Cut}.mkv", nil); got != "Rogue Cut" {
+	if got := CopyCut("M (2010)/M (2010) {edition-The Final Cut}.mkv", nil); got != "The Final Cut" {
 		t.Errorf("a cut: %q", got)
 	}
 }

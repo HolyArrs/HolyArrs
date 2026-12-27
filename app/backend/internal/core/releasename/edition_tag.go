@@ -11,6 +11,9 @@ import (
 // "{edition-Final Cut}".
 var reEditionTag = regexp.MustCompile(`(?i) *\{edition-([^{}]*)\}`)
 
+// reGluedTag is one with a word straight after it, which needs a space then.
+var reGluedTag = regexp.MustCompile(reEditionTag.String() + `\b`)
+
 // CutEditionTags takes the "{edition-…}" tags out of a name and returns the
 // text inside them, exactly as written.
 func CutEditionTags(name string) (string, []string) {
@@ -23,14 +26,14 @@ func CutEditionTags(name string) (string, []string) {
 			editions = append(editions, e)
 		}
 	}
-	return reEditionTag.ReplaceAllString(name, ""), editions
+	return reEditionTag.ReplaceAllString(reGluedTag.ReplaceAllString(name, "$0 "), ""), editions
 }
 
 // editionFiller are the words that only say "this is an edition".
 var editionFiller = setOf("the", "edition", "version", "cut", "collection", "enhanced")
 
-// NameWords returns the lower-case words of a name; "Director's" is one word.
-func NameWords(name string) []string {
+// nameWords returns the lower-case words of a name; "Director's" is one word.
+func nameWords(name string) []string {
 	return strings.FieldsFunc(strings.Map(func(r rune) rune {
 		if strings.ContainsRune("'’‘´`", r) {
 			return -1
@@ -45,7 +48,7 @@ func NameWords(name string) []string {
 func EditionKey(name string) string {
 	known, other := editionWords(name)
 	if len(known)+len(other) == 0 {
-		return strings.Join(NameWords(name), "")
+		return strings.Join(nameWords(name), "")
 	}
 	return joinWords(append(known, other...))
 }
@@ -64,20 +67,23 @@ func CutKey(name string) string {
 	return joinWords(slices.DeleteFunc(known, func(w string) bool { return w == "remastered" || w == "theatrical" || w == "criterion" }))
 }
 
-// reCutWord finds the words that make other text a cut of its own.
-var reCutWord = regexp.MustCompile(`(?i)\b(?:cut|edit|workprint|ultimate|despecialized)\b`)
-
-// NamesCut says an edition tag's text names a cut, not a quality or a disc
-// ("Rogue Cut", but not "4K Dolby Vision" or "2019 Remaster").
+// NamesCut says an edition's name holds a cut a release name can give. Other
+// text ("4K Dolby Vision", "2019 Remaster", "Workprint") can't be told apart.
 func NamesCut(name string) bool {
 	known, _ := editionWords(name)
-	return CutKey(name) != "" && (len(known) > 0 || reCutWord.MatchString(name))
+	return len(known) > 0 && CutKey(name) != ""
+}
+
+// SameEdition says two names are the same edition: the same words, or the
+// same cut in a tag's longer name.
+func SameEdition(a, b string) bool {
+	return EditionKey(a) == EditionKey(b) || NamesCut(a) && CutKey(a) == CutKey(b)
 }
 
 // editionWords splits an edition's name into the editions a release name can
 // give and its other words, without filler.
 func editionWords(name string) (known, other []string) {
-	line := " " + strings.Join(NameWords(name), " ") + " "
+	line := " " + strings.Join(nameWords(name), " ") + " "
 	for _, e := range editions {
 		if strings.Contains(line, " "+e.words+" ") {
 			known = append(known, strings.ReplaceAll(e.words, " ", ""))

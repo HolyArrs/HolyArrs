@@ -354,10 +354,10 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		if edition == "" {
 			return "edition is unknown; confirm the edition or choose an unconstrained Version"
 		}
-		if !SameEdition(edition, v.Edition) {
+		if !releasename.SameEdition(edition, v.Edition) {
 			return "edition does not match the selected Version"
 		}
-		if confirmed == "" && releaseEdition != "" && !SameEdition(releaseEdition, edition) {
+		if confirmed == "" && releaseEdition != "" && !releasename.SameEdition(releaseEdition, edition) {
 			return "file and release name disagree about the edition; confirm it explicitly"
 		}
 	}

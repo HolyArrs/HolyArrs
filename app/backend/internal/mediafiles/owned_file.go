@@ -50,8 +50,8 @@ func EditionOf(relative string, info map[string]any) string {
 	return tags[0]
 }
 
-// CopyCut is EditionOf for the upgrade checks: "" when a tag names no cut, so
-// a copy tagged "4K" or "Dolby Vision" keeps getting better files.
+// CopyCut is EditionOf for the upgrade checks: "" when a tag names no known
+// cut, so a copy tagged "4K" or "Dolby Vision" keeps getting better files.
 func CopyCut(relative string, info map[string]any) string {
 	edition := EditionOf(relative, info)
 	if info["edition_source"] != "confirmed" && !releasename.NamesCut(edition) {

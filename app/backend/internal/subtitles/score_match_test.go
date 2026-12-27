@@ -55,7 +55,7 @@ func TestScore_States(t *testing.T) {
 		t.Errorf("two editions: %q", got)
 	}
 	// An edition tag's own wording is the same cut (#3007).
-	v.ReleaseName = "The Lantern (2010) {edition-Director's Cut} 1080p BluRay"
+	v.ReleaseName = "The Lantern (2010) {edition-The Director's Cut Remastered} 1080p BluRay"
 	if got := states(ScoreCandidate(v, w, sites.Candidate{ReleaseNames: []string{"The.Lantern.2010.Directors.Cut.1080p.BluRay.x264-GRP"}}))["edition"]; got != StateMatch {
 		t.Errorf("tagged edition: %q", got)
 	}

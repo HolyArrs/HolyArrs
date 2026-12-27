@@ -10,7 +10,6 @@ import (
 	"path"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -100,17 +99,15 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			newer := releasename.Parse(u.relName, releasename.Hints{})
-			if edition, _ := facts["edition"].(string); edition != "" {
-				newer.Edition = []string{edition}
+			newer := []string{fmt.Sprint(facts["edition"])}
+			if newer[0] == "" { // a name with several ("Extended Remastered") gives no one edition
+				newer = releasename.Parse(u.relName, releasename.Hints{}).Edition
 			}
 			old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo)
-			if SameCut(old, newer) {
-				if facts["edition"] == "" && CutKey(old) != "" {
-					facts["edition"], facts["edition_source"] = old, "name" // or the next plain Release could replace it
-				}
-			} else {
+			if !SameCut(old, newer) {
 				why = "the new edition differs from the copy in place; choose another Version"
+			} else if facts["edition"] == "" && CutKey(old) != "" {
+				facts["edition"], facts["edition_source"] = old, "name" // or the next plain Release could replace it
 			}
 		}
 		if why != "" {
@@ -166,24 +163,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 // CutKey is releasename.CutKey.
 func CutKey(edition string) string { return releasename.CutKey(edition) }
 
-// SameEdition says edition name is the one a Version asks for: the same
-// words, or a tag's longer name of the same cut.
-func SameEdition(name, asked string) bool {
-	return EditionKey(name) == EditionKey(asked) || CutKey(asked) != "" && CutKey(name) == CutKey(asked)
-}
-
-// SameCut says a Release may replace a copy of edition old: old names no cut,
-// or the Release names the same one. A cut the parser does not know
-// ("Workprint") is looked for in the Release's name, after the year.
-func SameCut(old string, rel releasename.Result) bool {
+// SameCut says a Release that names these editions may replace a copy of
+// edition old: old names no cut, or the Release names the same one.
+func SameCut(old string, editions []string) bool {
 	cut := CutKey(old)
-	if cut == "" || cut == CutKey(strings.Join(rel.Edition, " ")) {
-		return true
-	}
-	words := releasename.NameWords(rel.Original)
-	year := slices.Index(words, strconv.Itoa(rel.Year.Value))
-	return len(rel.Edition) == 0 && year >= 0 &&
-		!slices.ContainsFunc(strings.Fields(cut), func(w string) bool { return !slices.Contains(words[year:], w) })
+	return cut == "" || cut == CutKey(strings.Join(editions, " "))
 }
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {

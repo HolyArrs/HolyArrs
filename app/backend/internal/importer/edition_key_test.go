@@ -42,14 +42,14 @@ func TestEditionKeyWording(t *testing.T) {
 		}
 	}
 	for name, cut := range map[string]bool{
-		"Final Cut": true, "Workprint": true, "Snyder Cut": true, "Ultimate Edition": true, "": false, "Theatrical": false, "2019 Remaster": false,
-		"4K": false, "DVD": false, "Dolby Vision": false, "UHD Blu-ray": false, "DTS-HD MA": false, "10bit H.265": false, "Shortcut": false,
+		"Final Cut": true, "Ultimate Extended Edition": true, "Workprint": false, "": false, "Theatrical": false, "2019 Remaster": false,
+		"4K": false, "DVD": false, "Dolby Vision": false, "UHD Blu-ray": false, "DTS-HD MA": false, "10bit H.265": false,
 	} {
 		if releasename.NamesCut(name) != cut {
 			t.Errorf("NamesCut(%q) = %v", name, !cut)
 		}
 	}
-	if !SameEdition("25th Anniversary Edition", "Anniversary") || !SameEdition("Theatrical Cut", "Theatrical") || SameEdition("Theatrical", "Remastered") || SameEdition("Final Cut", "Extended") {
+	if !releasename.SameEdition("25th Anniversary Edition", "Anniversary") || !releasename.SameEdition("Theatrical Cut", "Theatrical") || releasename.SameEdition("Theatrical", "Remastered") || releasename.SameEdition("Final Cut", "Extended") {
 		t.Error("SameEdition")
 	}
 }
@@ -82,8 +82,8 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		{tag: "4K Restoration", release: plain, replaced: true},
 		{tag: "Dolby Vision", release: plain, replaced: true},
 		{tag: "2019 Remaster", release: plain, replaced: true},
-		{tag: "Workprint", release: plain},
-		{tag: "Workprint", release: "Dune.Part.Two.2024.Workprint" + r, replaced: true, edition: "Workprint"},
+		{tag: "Ultimate Edition", release: "Dune.Part.Two.2024.Ultimate.Edition.Remastered" + r, replaced: true, edition: "Remastered"},
+		{tag: "Final Cut", release: "Dune.Part.Two.2024.Final.Cut.Remastered" + r, replaced: true, edition: "Final Cut"},
 		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Extended.Remastered" + r, replaced: true, edition: "Extended Remastered"},
 		{tag: "Extended Remastered", release: "Dune.Part.Two.2024.Remastered" + r},
 		// The file, or a person, says another cut than the release name.
