@@ -198,6 +198,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		ok := show || slices.Contains([]mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected}, e.sl.State) || (hand && e.sl.State == mediafiles.SlotStalled)
+		if hand && !show && e.kept && s.goneToFill(ctx, *e.sl) {
+			ok = true
+		}
 		if ok && (e.kept || anyEp || show) {
 			looking = append(looking, e)
 		}
@@ -283,7 +286,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		set.target[e.sl.ID] = true
 		targets = append(targets, e.sl.ID)
 		if !show {
-			if err := mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, mediafiles.SlotSearching, "searching season "+strconv.Itoa(season), by); err != nil {
+			if err := mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, mediafiles.SlotSearching, searchingWhy(*e.sl, "searching season "+strconv.Itoa(season)), by); err != nil {
 				delete(set.target, e.sl.ID)
 				continue
 			}

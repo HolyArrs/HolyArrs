@@ -141,6 +141,11 @@ func pick(m map[string]any, keys ...string) map[string]any {
 // hasFile says one of the row's slots has its file in the Library.
 func hasFile(row map[string]any) bool {
 	for _, s := range rows(row, "slots") {
+		// A file the disk check found gone is not there.
+		f, _ := s["file"].(map[string]any)
+		if s["file_missing"] == true || f["State"] == "missing" {
+			continue
+		}
 		// A better copy on its way leaves the old file in place.
 		if s["state"] == "in_library" || s["state"] == "better_wanted" || s["file"] != nil || s["file_id"] != nil {
 			return true

@@ -98,7 +98,7 @@ export interface ArtistInfo {
 	albums: number;
 	included: number;
 	tracks: number;
-	in_library: number;
+	in_library: number; file_missing?: number; // tracks whose file is recorded as missing
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
@@ -125,7 +125,7 @@ export interface AlbumSummary {
 	pressing?: string;
 	pressing_id?: number;
 	tracks: number;
-	in_library: number;
+	in_library: number; file_missing?: number; file_missing_kept?: number; // file_missing: recorded as missing; _kept: those a search looks for
 	missing: number;
 	better_wanted: number;
 	not_out_yet: number;
@@ -146,7 +146,7 @@ export interface SeasonSummary {
 	episodes: number;
 	aired: number;
 	in_library: number;
-	file_missing?: number; // episodes whose file is recorded as missing
+	file_missing?: number; file_missing_kept?: number; // episodes whose file is recorded as missing; _kept: those a search looks for
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
@@ -160,7 +160,7 @@ export interface SeasonSummary {
 	next_air_day?: string;
 	dropped?: boolean;
 	// Each Version's own counts by Version id; only on one show's page, for a show with more than one.
-	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
+	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'file_missing' | 'file_missing_kept' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
 }
 
 export interface ShowInfo {

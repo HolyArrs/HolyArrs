@@ -56,7 +56,7 @@ func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now ti
 		}
 		idx := add(n, r.Keep)
 		out[idx].tally(r.AirDate, r.AirDay, r.Keep, r.State, r.HasFile, now)
-		out[idx].countGone(r.FileGone)
+		out[idx].countGone(r.FileGone, r.Keep, r.State)
 		out[idx].Issues = addStatusIssue(out[idx].Issues, r.State, r.Reason)
 	}
 	return out, nil

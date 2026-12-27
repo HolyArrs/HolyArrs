@@ -285,10 +285,6 @@ type found struct {
 	taken bool
 }
 
-// searchingGone is the reason a Slot carries while a hand search for a copy
-// gone from disk runs; SweepSearching reads it after a restart.
-const searchingGone = "searching by hand: its file is gone from disk"
-
 // Handle searches every enabled Source for the job's Slot, judges each
 // release with the Version's pick rules, stores them with their verdicts and
 // moves the Slot to chosen, held or back to where it was.
@@ -674,19 +670,6 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(result)
 	}
 	return nil
-}
-
-// copyGone reports whether the Slot's File is marked missing from disk, and
-// whether that copy is protected.
-func (s *Searcher) copyGone(ctx context.Context, sl mediafiles.Slot) (gone, protected bool) {
-	if sl.FileID == nil {
-		return false, false
-	}
-	var f mediafiles.File
-	if err := mediafiles.LoadFile(ctx, s.Store.Read(), *sl.FileID, &f); err != nil {
-		return false, false
-	}
-	return f.State == "missing", f.Protected
 }
 
 func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r.Job.ID} }

@@ -28,6 +28,13 @@ func EmptySlotsOfFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason st
 	return err
 }
 
+// GoneSlotSQL matches a Slot (s) In library whose File is gone from disk and
+// not protected: what a person's search takes besides the Slots looking.
+const GoneSlotSQL = `(s.state = 'in_library' AND s.file_id IN (SELECT id FROM files WHERE state = 'missing' AND protected = 0))`
+
+// NoFileSQL matches a Slot (s) with no File on disk, as far as is known.
+const NoFileSQL = `(s.file_id IS NULL OR s.file_id IN (SELECT id FROM files WHERE state = 'missing'))`
+
 // MissingFileIDs are a title's files the disk check recorded as missing.
 func MissingFileIDs(ctx context.Context, db database.Lister, titleID int64) (map[int64]bool, error) {
 	rows, err := db.QueryContext(ctx, "SELECT id FROM files WHERE state = 'missing' AND version_id IN (SELECT id FROM versions WHERE title_id = ?)", titleID)

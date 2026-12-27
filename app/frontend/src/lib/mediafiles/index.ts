@@ -195,7 +195,7 @@ export { showIdOf } from './organise.ts';
 export { showWords } from './organise.ts';
 export { similarTitles } from './title-page.ts';
 export { slotKind } from './title-page.ts';
-export { fileGone } from './library.ts';
+export { fileGone, fileHere } from './library.ts';
 export { slotNotes } from './library.ts';
 export { sortLabel } from './table.ts';
 export { sortName } from './table.ts';

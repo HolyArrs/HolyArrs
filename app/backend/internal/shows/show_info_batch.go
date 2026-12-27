@@ -60,7 +60,7 @@ func InfosOf(ctx context.Context, db database.Lister, ts []mediafiles.Title) (ma
 				}
 				ss := seasonsByTitle[loc.titleID]
 				ss[loc.idx].tally(ep.AirDate, ep.AirDay, ep.KeepUpToDate, ep.SlotState, ep.HasFile, now)
-				ss[loc.idx].countGone(ep.FileGone)
+				ss[loc.idx].countGone(ep.FileGone, ep.KeepUpToDate, ep.SlotState)
 				ss[loc.idx].Issues = addStatusIssue(ss[loc.idx].Issues, ep.SlotState, ep.LastReason)
 			}
 		}

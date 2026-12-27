@@ -475,10 +475,13 @@ type AlbumSummary struct {
 	PressingID     int64      `json:"pressing_id,omitempty"`
 	Edition        bool       `json:"edition,omitempty"` // an extra edition kept as its own album
 	Tracks         int        `json:"tracks"`
-	InLibrary      int        `json:"in_library"`    // tracks with a file in the main Version
-	Missing        int        `json:"missing"`       // out, kept up to date, no file yet
-	BetterWanted   int        `json:"better_wanted"` // in the Library, a better copy is sought
-	NotOutYet      int        `json:"not_out_yet"`
+	InLibrary      int        `json:"in_library"`             // tracks with a file in the main Version
+	FileMissing    int        `json:"file_missing,omitempty"` // tracks whose file is recorded as missing
+	// FileMissingKept counts those kept up to date: what an album search looks for.
+	FileMissingKept int `json:"file_missing_kept,omitempty"`
+	Missing         int `json:"missing"`       // out, kept up to date, no file yet
+	BetterWanted    int `json:"better_wanted"` // in the Library, a better copy is sought
+	NotOutYet       int `json:"not_out_yet"`
 	// not_included, not_out_yet, missing, downloading, failed, partial, complete, no_tracks, not_kept
 	State string `json:"state"`
 }
@@ -504,7 +507,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 		byPart[pr.PartID] = append(byPart[pr.PartID], pr)
 	}
 	tracks := map[int64][]trackState{}
-	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.keep_up_to_date, COALESCE(s.state, '') FROM items i
+	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IS NOT NULL`, titleID, titleID)
 	if err != nil {
@@ -514,7 +517,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 	for rows.Next() {
 		var part int64
 		var ts trackState
-		if err := rows.Scan(&part, &ts.keep, &ts.state); err != nil {
+		if err := rows.Scan(&part, &ts.keep, &ts.state, &ts.gone); err != nil {
 			return nil, err
 		}
 		tracks[part] = append(tracks[part], ts)
@@ -532,6 +535,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 type trackState struct {
 	keep  bool
 	state string
+	gone  bool // its file is recorded as missing
 }
 
 // AlbumOf summarises one album.
@@ -544,7 +548,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	if err != nil {
 		return AlbumSummary{}, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT i.keep_up_to_date, COALESCE(s.state, '') FROM items i
+	rows, err := db.QueryContext(ctx, `SELECT i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.part_id = ? AND i.kind = 'track'`, p.ID)
 	if err != nil {
@@ -554,7 +558,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	var ts []trackState
 	for rows.Next() {
 		var t trackState
-		if err := rows.Scan(&t.keep, &t.state); err != nil {
+		if err := rows.Scan(&t.keep, &t.state, &t.gone); err != nil {
 			return AlbumSummary{}, err
 		}
 		ts = append(ts, t)
@@ -565,76 +569,11 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	return summarise(p, ps, ts), nil
 }
 
-// summarise builds one album's summary from its pressings and track states.
-func summarise(p mediafiles.Part, ps []domain.AlbumPressing, ts []trackState) AlbumSummary {
-	a := AlbumSummary{ID: p.ID, MBID: p.SourceIDs["musicbrainz"], Name: p.Name, SecondaryTypes: p.SecondaryTypes, ReleaseDate: p.ReleaseDate,
-		Included: p.Included, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil, Edition: p.Edition() != ""}
-	if p.ReleaseType != nil {
-		a.Type = *p.ReleaseType
-	}
-	if p.Disambiguation != nil {
-		a.Disambiguation = *p.Disambiguation
-	}
-	if a.SecondaryTypes == nil {
-		a.SecondaryTypes = []string{}
-	}
-	a.Pressings = len(ps)
-	for _, pr := range ps {
-		if pr.Chosen {
-			a.Pressing, a.PressingID = pressingLabel(pr), pr.ID
-		}
-	}
-	downloading, failed := 0, 0
-	for _, t := range ts {
-		a.Tracks++
-		switch mediafiles.SlotState(t.state) {
-		case mediafiles.SlotInLibrary:
-			a.InLibrary++
-		case mediafiles.SlotBetterWanted:
-			a.InLibrary++
-			a.BetterWanted++
-		case mediafiles.SlotNotOutYet:
-			a.NotOutYet++
-		case mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected:
-			if t.keep {
-				a.Missing++
-			}
-		case mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting:
-			downloading++
-		case mediafiles.SlotFailed, mediafiles.SlotNeedsADecision:
-			failed++
-		}
-	}
-	switch {
-	case !a.Included:
-		a.State = "not_included"
-	case a.Tracks == 0:
-		a.State = "no_tracks"
-	case a.InLibrary == a.Tracks:
-		a.State = "complete"
-	case a.NotOutYet == a.Tracks:
-		a.State = "not_out_yet"
-	case !a.KeepUpToDate && a.InLibrary == 0:
-		a.State = "not_kept"
-	case a.InLibrary > 0:
-		a.State = "partial"
-	case a.Missing > 0: // "missing" always comes with a count
-		a.State = "missing"
-	case downloading > 0:
-		a.State = "downloading"
-	case failed > 0:
-		a.State = "failed"
-	case a.NotOutYet > 0:
-		a.State = "not_out_yet"
-	default:
-		a.State = "not_kept"
-	}
-	return a
-}
-
 // ArtistTotals are an artist's album and track counts, as Albums would sum them.
 type ArtistTotals struct {
 	Albums, Included, Tracks, InLibrary, Missing, NotOutYet, BetterWanted int
+	// FileMissing counts tracks whose file is recorded as missing.
+	FileMissing int
 	// Downloading counts tracks on the way; Failed, failed or waiting on a decision.
 	Downloading, Failed int
 	NextRelease         *time.Time
@@ -663,15 +602,16 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 			t.LastRelease = &at
 		}
 	}
-	err = db.QueryRowContext(ctx, `SELECT count(*), COALESCE(sum(s.state IN (?, ?)), 0), COALESCE(sum(s.state = ?), 0),
+	err = db.QueryRowContext(ctx, `SELECT count(*), COALESCE(sum(s.state IN (?, ?) AND f.id IS NULL), 0), COALESCE(sum(s.state IN (?, ?) AND f.id IS NOT NULL), 0), COALESCE(sum(s.state = ?), 0),
 		COALESCE(sum(s.state = ?), 0), COALESCE(sum(s.state IN (?, ?, ?, ?) AND i.keep_up_to_date), 0),
 		COALESCE(sum(s.state IN (?, ?, ?, ?)), 0), COALESCE(sum(s.state IN (?, ?)), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
+		LEFT JOIN files f ON f.id = s.file_id AND f.state = 'missing'
 		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album')`,
-		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet,
+		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet,
 		mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected,
 		mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed, mediafiles.SlotNeedsADecision, titleID, titleID, titleID).
-		Scan(&t.Tracks, &t.InLibrary, &t.BetterWanted, &t.NotOutYet, &t.Missing, &t.Downloading, &t.Failed)
+		Scan(&t.Tracks, &t.InLibrary, &t.FileMissing, &t.BetterWanted, &t.NotOutYet, &t.Missing, &t.Downloading, &t.Failed)
 	return t, err
 }
 

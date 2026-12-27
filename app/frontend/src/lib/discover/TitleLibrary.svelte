@@ -24,7 +24,7 @@
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
-	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
@@ -169,7 +169,7 @@
 	function seasonActions(o: TitleView, se: SeasonSummary): RowAction[] {
 		const name = se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number });
 		return [
-			{ key: 'search', icon: 'search', title: t('discover.titleLibrary.getTheMissingEpisodes'), label: t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number }), disabled: !anyMissing(se) || busyAction === `s${se.number}`, onclick: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) },
+			{ key: 'search', icon: 'search', title: t('discover.titleLibrary.getTheMissingEpisodes'), label: t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number }), disabled: !anyMissing(se, !!o.keep_up_to_date) || busyAction === `s${se.number}`, onclick: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) },
 			{ key: 'pick', icon: 'grid', title: t('discover.titleLibrary.chooseAReleaseFor'), label: t('discover.titleLibrary.chooseAReleaseFor2', { number: se.number }), onclick: () => own.openPick({ label: [name, verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) }) },
 			{ key: 'tools', icon: 'more', title: t('discover.titleLibrary.seasonTools'), label: t('discover.titleLibrary.seasonTools2', { number: se.number }), onclick: () => openTools(o.id, se.number) }
 		];
@@ -293,12 +293,12 @@
 		const sub =
 			leftThere ? t('discover.titleLibrary.leftInDownloader')
 			: k === 'downloading' && handsOff ? t('discover.titleLibrary.onItsWayDownloader')
-			: k === 'have' && o.show ? ''
+			: (k === 'have' && o.show) || ownState.gone || (k === 'missing' && o.show?.file_missing && !o.show.missing) ? ''
 			: k === 'have' ? ownBadges.join(' · ')
 			: k === 'downloading' ? t('discover.titleLibrary.onItsWay')
 			: k === 'failed' ? (ownState.reason ?? t('discover.titleLibrary.lastTryFailed'))
 			: o.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing');
-		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : null;
+		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : ownState.gone && !ownState.guarded ? { label: t('discover.titleLibrary.lookForItNow'), icon: 'search' as const } : null;
 		return { kind: k, title: k === 'have' ? (o.show || leftThere ? ownState.label : t('discover.titleLibrary.inYourLibrary')) : ownState.label, sub, pct, action };
 	});
 
@@ -310,7 +310,7 @@
 		const f = x.file as Record<string, any>;
 		const m = (f?.MediaInfo ?? {}) as Record<string, any>;
 		const name = String(f?.RelativePath ?? '').split(/[\\/]/).pop() ?? '';
-		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : '')), addedOn: addedOn(f?.AddedAt), id: x.id, save: saveHref(owned?.id, f?.ID), versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
+		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : '')), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
 	}));
 
 	let subsOpen = $state(false);
@@ -420,7 +420,7 @@
 							{/snippet}
 							{#snippet notes()}
 								{#if se.downloading}<span class="note dl">{t('discover.titleLibrary.downloading', { downloading: se.downloading })}</span>{/if}
-								{#if se.file_missing}<span class="note fail">{t('mediafiles.state.missingFile')}: {se.file_missing}</span>{/if}
+								{#if se.file_missing}<span class="note fail gone">{t('mediafiles.state.missingFile')}: {se.file_missing}</span>{/if}
 								{#if se.failed}<span class="note fail">{t('discover.titleLibrary.failed', { failed: se.failed })}</span>{/if}
 								{#if se.next_air_date}<span class="note">{t('discover.titleLibrary.next', { v: airWords(se.next_air_day, se.next_air_date) })}</span>{/if}
 							{/snippet}
@@ -430,7 +430,7 @@
 										{@const st = e.slots[0]}
 										{@const pts = manage ? pointsOf(e) : null}
 										{@const gone = fileGone(st)}
-										{@const tone = gone ? 'missing' : epTone(st?.state ?? '', !!st?.file)}
+										{@const tone = gone ? 'missing' : epTone(st?.state ?? '', fileHere(st))}
 										{@const aired = !e.air_date || Date.parse(e.air_date) <= Date.now() || !!st?.file}
 										<!-- The row is not a button itself, since it holds buttons: the title button opens the episode and stretches over the row. -->
 										<div class="epr {tone}" class:future={!aired}>
@@ -632,7 +632,7 @@
 	.epr-ptm { display: none; }
 	.epr-tag { margin-inline-start: 8px; display: inline-flex; align-items: center; background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--text); text-transform: uppercase; vertical-align: middle; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	@media (max-width: 600px) {
-		.note { display: none; }
+		.note:not(.gone) { display: none; }
 		.epr, .epr:has(.epr-pts) { grid-template-columns: 24px 84px minmax(0, 1fr) auto; }
 		.epr-pts { display: none; }
 		.epr-ptm { display: inline; }

@@ -68,11 +68,11 @@ func EpisodeRows(ctx context.Context, q database.Lister, f EpisodeFilter) ([]med
 }
 
 // MainFileOfItems says which File each of the items holds in its title's main
-// Version; an item without a File is left out.
+// Version; an item without a File on disk is left out, as MovieMainFiles does.
 func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (map[int64]int64, error) {
 	files := map[int64]int64{}
 	rows, err := q.QueryContext(ctx, `SELECT s.item_id, s.file_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1
-		WHERE s.file_id IS NOT NULL AND s.item_id IN `+idTuple(itemIDs))
+		JOIN files f ON f.id = s.file_id AND f.state = 'present' WHERE s.item_id IN `+idTuple(itemIDs))
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +155,7 @@ type SlotItem struct {
 // SlotItems reads the items of the given Slots, leaving out those of removed
 // titles.
 func SlotItems(ctx context.Context, q database.Lister, slotIDs []int64) ([]SlotItem, error) {
-	rows, err := q.QueryContext(ctx, `SELECT s.id, s.state, i.id, i.title_id, i.kind, json_extract(i.numbers, '$.season'), s.file_id IS NOT NULL, COALESCE(i.part_id, 0) FROM slots s
+	rows, err := q.QueryContext(ctx, `SELECT s.id, s.state, i.id, i.title_id, i.kind, json_extract(i.numbers, '$.season'), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0), COALESCE(i.part_id, 0) FROM slots s
 		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id WHERE t.state != 'removed' AND s.id IN `+idTuple(slotIDs))
 	if err != nil {
 		return nil, err
@@ -215,7 +215,7 @@ func MissingEpisodes(ctx context.Context, q MissingReader, kept bool, sortColumn
 	from := `FROM items i JOIN titles t ON t.id = i.title_id JOIN versions v ON v.title_id = i.title_id AND v.is_main = 1
 		JOIN slots s ON s.item_id = i.id AND s.version_id = v.id
 		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND t.kind = 'show' AND t.state != 'removed' AND s.state != 'removed'
-		AND s.file_id IS NULL AND i.air_date IS NOT NULL AND i.air_date <= ? AND ` + filter
+		AND ` + mediafiles.NoFileSQL + ` AND i.air_date IS NOT NULL AND i.air_date <= ? AND ` + filter
 	at := database.FormatTime(now)
 	var total int
 	if err := q.QueryRowContext(ctx, "SELECT count(DISTINCT i.id) "+from, at).Scan(&total); err != nil {
@@ -389,7 +389,7 @@ func MissingAlbums(ctx context.Context, q MissingReader, kept bool, sort string,
 			SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id
 			WHERE i.part_id = p.id AND i.kind = 'track' AND i.dropped_at IS NULL
 			AND s.version_id = (SELECT id FROM versions WHERE title_id = t.id ORDER BY is_main DESC, id LIMIT 1)
-			AND s.file_id IS NULL AND s.state NOT IN ('removed', 'not_out_yet')
+			AND ` + mediafiles.NoFileSQL + ` AND s.state NOT IN ('removed', 'not_out_yet')
 			AND (i.keep_up_to_date = 1 OR NOT ` + monitored + `))`
 	var total int
 	if err := q.QueryRowContext(ctx, "SELECT count(*)"+from, kept).Scan(&total); err != nil {

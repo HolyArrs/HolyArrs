@@ -128,29 +128,32 @@ type SeasonSummary struct {
 	Aired        int           `json:"aired"`
 	InLibrary    int           `json:"in_library"`             // episodes with a file in the main Version
 	FileMissing  int           `json:"file_missing,omitempty"` // episodes whose file is recorded as missing
-	Missing      int           `json:"missing"`                // aired, kept up to date, no file yet
-	Gaps         int           `json:"-"`                      // aired, no file, kept up to date or not
-	BetterWanted int           `json:"better_wanted"`          // in the Library, a better copy is sought
-	NotOutYet    int           `json:"not_out_yet"`
-	Kept         int           `json:"kept"`          // episodes whose own Keep up to date switch is on
-	Off          int           `json:"off,omitempty"` // no file, and its own switch is off
-	Downloading  int           `json:"downloading"`   // a Downloader took a copy (downloading, stalled, importing)
-	Failed       int           `json:"failed"`        // the download failed or its import needs a decision
-	NextAirDate  *time.Time    `json:"next_air_date,omitempty"`
-	NextAirDay   string        `json:"next_air_day,omitempty"` // the show's own air day of that episode
-	Dropped      bool          `json:"dropped,omitempty"`
+	// FileMissingKept counts those kept up to date: what a season search looks for.
+	FileMissingKept int        `json:"file_missing_kept,omitempty"`
+	Missing         int        `json:"missing"`       // aired, kept up to date, no file yet
+	Gaps            int        `json:"-"`             // aired, no file, kept up to date or not
+	BetterWanted    int        `json:"better_wanted"` // in the Library, a better copy is sought
+	NotOutYet       int        `json:"not_out_yet"`
+	Kept            int        `json:"kept"`          // episodes whose own Keep up to date switch is on
+	Off             int        `json:"off,omitempty"` // no file, and its own switch is off
+	Downloading     int        `json:"downloading"`   // a Downloader took a copy (downloading, stalled, importing)
+	Failed          int        `json:"failed"`        // the download failed or its import needs a decision
+	NextAirDate     *time.Time `json:"next_air_date,omitempty"`
+	NextAirDay      string     `json:"next_air_day,omitempty"` // the show's own air day of that episode
+	Dropped         bool       `json:"dropped,omitempty"`
 	// ByVersion has each Version's own counts, keyed by Version id; only for a show with more than one.
 	ByVersion map[int64]VersionCounts `json:"by_version,omitempty"`
 }
 
 // VersionCounts are one Version's counts for a season, as the main Version's are above.
 type VersionCounts struct {
-	InLibrary    int `json:"in_library"`
-	FileMissing  int `json:"file_missing"`
-	Missing      int `json:"missing"`
-	BetterWanted int `json:"better_wanted"`
-	Downloading  int `json:"downloading"`
-	Failed       int `json:"failed"`
+	InLibrary       int `json:"in_library"`
+	FileMissing     int `json:"file_missing"`
+	FileMissingKept int `json:"file_missing_kept"`
+	Missing         int `json:"missing"`
+	BetterWanted    int `json:"better_wanted"`
+	Downloading     int `json:"downloading"`
+	Failed          int `json:"failed"`
 }
 
 // Seasons summarises a show's seasons from its episodes and the main
@@ -211,14 +214,14 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 			tallies[k] = &SeasonSummary{}
 		}
 		tallies[k].tally(air, day, keep, state, hasFile, now)
-		tallies[k].countGone(gone)
+		tallies[k].countGone(gone, keep, state)
 	}
 	for k, t := range tallies {
 		ss := &out[k[0]]
 		if ss.ByVersion == nil {
 			ss.ByVersion = map[int64]VersionCounts{}
 		}
-		ss.ByVersion[k[1]] = VersionCounts{InLibrary: t.InLibrary, FileMissing: t.FileMissing, Missing: t.Missing, BetterWanted: t.BetterWanted, Downloading: t.Downloading, Failed: t.Failed}
+		ss.ByVersion[k[1]] = VersionCounts{InLibrary: t.InLibrary, FileMissing: t.FileMissing, FileMissingKept: t.FileMissingKept, Missing: t.Missing, BetterWanted: t.BetterWanted, Downloading: t.Downloading, Failed: t.Failed}
 	}
 	return rows.Err()
 }
@@ -270,7 +273,7 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 			continue
 		}
 		out[idx].tally(air, day, keep, state, hasFile, now)
-		out[idx].countGone(gone)
+		out[idx].countGone(gone, keep, state)
 		out[idx].Issues = addStatusIssue(out[idx].Issues, state, reason)
 	}
 	if err := rows.Err(); err != nil {
@@ -281,9 +284,13 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 
 // countGone counts an episode whose file is recorded as missing. The other
 // counts stay as they are: only the pages read this one.
-func (ss *SeasonSummary) countGone(gone bool) {
-	if gone {
+func (ss *SeasonSummary) countGone(gone, keep bool, state string) {
+	// One whose new copy is on its way, or failed, is counted as that.
+	if st := mediafiles.SlotState(state); gone && (st == mediafiles.SlotInLibrary || st == mediafiles.SlotBetterWanted) {
 		ss.FileMissing++
+		if keep {
+			ss.FileMissingKept++
+		}
 	}
 }
 

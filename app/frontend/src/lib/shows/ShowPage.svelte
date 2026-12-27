@@ -353,7 +353,7 @@
 
 	function episodeItems(ep: EpisodeView): MenuItem[] {
 		const code = episodeLabel(ep, order);
-		const word = searchWord(mainSlot(ep)?.state);
+		const word = searchWord(fileGone(mainSlot(ep)) ? 'wanted' : mainSlot(ep)?.state);
 		const items: MenuItem[] = [];
 		if (word) items.push({ label: word, icon: 'search', onselect: () => searchEpisode(ep), disabled: searching === `e${ep.id}` });
 		if (mainSlot(ep)) items.push({ label: t('shows.page.chooseRelease'), icon: 'list', onselect: () => searchEpisode(ep, true), disabled: searching === `e${ep.id}l` });
@@ -533,7 +533,7 @@
 	certification={title.rating ?? rich?.certification}
 	score={rich?.score}
 	badges={heroBadges}
-	status={heroWords.kind}
+	status={staff && show?.file_missing ? 'missing' : heroWords.kind}
 	statusLabel={staff && show?.file_missing ? t('mediafiles.state.missingFile') : staff && show?.missing ? `${show.missing} missing` : heroWords.label}
 	description={title.overview || rich?.overview}
 	vtName={artName(title.id)}
