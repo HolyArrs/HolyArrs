@@ -293,6 +293,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
+		if fakes.on && !music && mediafiles.NoAudioTrack(inspected[plan[i].SourceFile]) {
+			plan[i].Method, plan[i].TargetPath = "refuse", ""
+			plan[i].Why = append(plan[i].Why, noAudioWhy)
+			delete(olds, i)
+			continue
+		}
 		if len(olds[i]) > 0 {
 			id := olds[i][0].ID
 			plan[i].ReplacesFileID = &id

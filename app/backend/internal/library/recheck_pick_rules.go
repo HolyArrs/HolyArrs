@@ -43,8 +43,9 @@ func (s *Service) handleRecheckPickRules(ctx context.Context, r *jobs.Run) error
 }
 
 // wantedLanguageRechecked is set once the files were judged again after files,
-// too, had to be in a language their Pick rules want.
-const wantedLanguageRechecked = "wanted_language_rechecked"
+// too, had to be in a language their Pick rules want. The name changes when that
+// judgement does, so installs do it once more: _2 is for files without sound.
+const wantedLanguageRechecked = "wanted_language_rechecked_2"
 
 // QueueRecheckWantedLanguage runs once per install. It gives the files of every
 // Pick rules set and every Version that asks for certain languages the re-check
@@ -95,7 +96,7 @@ func (s *Service) recheckWantedLanguage(ctx context.Context, by domain.Actor) (i
 // finds other audio than was stored, and its Version or Pick rules ask for
 // certain languages.
 func recheckAudioTx(ctx context.Context, tx *sql.Tx, was mediafiles.File, info map[string]any, by domain.Actor) error {
-	if was.MediaInfo["audio_unknown"] == info["audio_unknown"] && was.MediaInfo["first_audio_language"] == info["first_audio_language"] && slices.Equal(mediafiles.FileLanguages(was.MediaInfo, nil), mediafiles.FileLanguages(info, nil)) {
+	if mediafiles.NoAudioTrack(was.MediaInfo) == mediafiles.NoAudioTrack(info) && was.MediaInfo["audio_unknown"] == info["audio_unknown"] && was.MediaInfo["first_audio_language"] == info["first_audio_language"] && slices.Equal(mediafiles.FileLanguages(was.MediaInfo, nil), mediafiles.FileLanguages(info, nil)) {
 		return nil
 	}
 	var v mediafiles.Version
