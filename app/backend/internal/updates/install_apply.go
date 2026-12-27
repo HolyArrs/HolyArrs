@@ -206,7 +206,10 @@ func (in *Installer) heard(c Channel) {
 	in.keepReady(c.Version)
 	in.mu.Lock()
 	defer in.mu.Unlock()
-	if in.installing && !in.goingBack && c.OneWay && !in.offer.OneWay {
+	switch {
+	case sameVersion(in.preparing, c.Version):
+		in.coming = c
+	case in.installing && !in.goingBack && c.OneWay && !in.offer.OneWay:
 		in.unwanted = true
 	}
 }
@@ -261,6 +264,9 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 		if err != nil {
 			in.progress(PhaseFailed, st.Version, err.Error())
 			in.mu.Lock()
+			if in.unwanted {
+				in.staged, in.offer = nil, Channel{}
+			}
 			in.installing = false
 			in.mu.Unlock()
 		}
@@ -272,9 +278,6 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	// later: the copy below replaces the one that going back may still need.
 	in.mu.Lock()
 	gone := in.unwanted
-	if gone {
-		in.staged, in.offer = nil, Channel{}
-	}
 	in.mu.Unlock()
 	if gone {
 		return errGone

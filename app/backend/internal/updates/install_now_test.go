@@ -591,13 +591,30 @@ func TestOneWaySaidLater(t *testing.T) {
 	}
 }
 
+// The same while a person's press downloads it on Off.
+func TestOneWaySaidDuringAPressOnOff(t *testing.T) {
+	w := newNow(t, "")
+	began, goOn := make(chan struct{}, 8), make(chan struct{})
+	w.in.Client = &http.Client{Transport: slowHost{w.in.Client.Transport.(releaseHost), began, goOn}}
+	w.press(t)
+	<-began
+	w.srv.set(w.k, 4, "v1.3.0", w.files+`,"one_way":true`)
+	w.e.CheckUpdate(context.Background())
+	close(goOn)
+	waitFor(t, "ready, not installed", func() bool { _, ok := w.in.Staged(); return ok && !w.in.Installing() })
+	if w.restarts.Load() != 0 {
+		t.Fatal("installed without a yes")
+	}
+}
+
 // Withdrawn, or found to be one nobody can go back from, while the update waits
 // for an import: it stops before it touches the copy going back needs, and Try
 // again does not find it ready. Also when a person pressed Update on Off.
 func TestTakenBackWhileWaitingForAnImport(t *testing.T) {
 	for name, extra := range map[string]string{"withdrawn": `,"hold":true`, "one way": `,"one_way":true`} {
-		for _, mode := range []string{updates.ModeOff, updates.ModeAsk} {
+		for _, mode := range []string{updates.ModeOff, updates.ModeAsk, "ask, and the import never ends"} {
 			t.Run(name+", "+mode, func(t *testing.T) {
+				mode, endless := strings.CutSuffix(mode, ", and the import never ends")
 				w := newNow(t, `,"migrates":true`)
 				ctx := context.Background()
 				if err := w.e.SetMode(ctx, mode); err != nil {
@@ -606,7 +623,18 @@ func TestTakenBackWhileWaitingForAnImport(t *testing.T) {
 				copies := 0
 				w.in.Snapshot = func(string) error { copies++; return nil }
 				asked, imported := make(chan struct{}, 1), make(chan struct{})
-				w.in.Busy = func() string { asked <- struct{}{}; <-imported; return "" }
+				w.in.Busy = func() string {
+					select {
+					case asked <- struct{}{}:
+					default:
+					}
+					<-imported
+					if endless {
+						return "2 imports"
+					}
+					return ""
+				}
+				w.in.IdleWait = time.Millisecond
 				w.press(t)
 				<-asked
 				w.srv.set(w.k, 4, "v1.3.0", w.files+extra)
