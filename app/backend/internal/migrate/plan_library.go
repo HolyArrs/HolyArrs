@@ -583,7 +583,6 @@ func (b *builder) titleList(s *Snapshot) {
 	b.cover("titles")
 	b.outsideParents(s)
 	extras := map[string]int{}
-	tags := 0
 	usedMetadata := map[int64]bool{}
 	// Radarr's availability delay is stamped on each imported movie (0 to 365
 	// days); this server's default for new movies is left as it is.
@@ -629,7 +628,8 @@ func (b *builder) titleList(s *Snapshot) {
 			b.not(GroupTitles, from+"."+issue.field, issue.what, issue.why)
 		}
 		tp := &TitlePlan{Kind: kind, ID: id, IDs: ids, Year: t.Year, KeepUpToDate: t.Monitored,
-			Preset: b.presets[b.presetKey(s.Kind, t.ProfileID)], Music: music, app: b.addr}
+			Preset: b.presets[b.presetKey(s.Kind, t.ProfileID)], Music: music, app: b.addr,
+			Tags: mediafiles.CleanTags(t.Tags)}
 		if op := oldPath(t.Path); op != "" {
 			tp.oldRoot = path.Dir(op)
 		}
@@ -691,7 +691,6 @@ func (b *builder) titleList(s *Snapshot) {
 					extras[k]++
 				}
 			}
-			tags += len(t.Tags)
 			continue
 		}
 		if tp.Unresolved != "" {
@@ -758,7 +757,6 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 			extras[k]++
 		}
-		tags += len(t.Tags)
 	}
 	keys := make([]string, 0, len(extras))
 	for k := range extras {
@@ -767,9 +765,6 @@ func (b *builder) titleList(s *Snapshot) {
 	sort.Strings(keys)
 	for _, k := range keys {
 		b.not(GroupTitles, b.from("titles", -1)+"."+k, fmt.Sprintf("%s (on %d titles)", k, extras[k]), "no HolyArrs setting matches it; titles take HolyArrs's own defaults")
-	}
-	if tags > 0 {
-		b.not(GroupTitles, b.from("titles", -1)+".tags", fmt.Sprintf("tags on titles (%d)", tags), "the import does not bring tags over")
 	}
 	if delay != nil {
 		from := b.from("settings", -1) + ".availability_delay"

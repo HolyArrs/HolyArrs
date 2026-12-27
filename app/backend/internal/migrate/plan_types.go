@@ -279,15 +279,18 @@ type TitlePlan struct {
 	app, oldRoot string
 	// seasonsOn are the seasons the app lists as monitored (shows).
 	seasonsOn []int
-	Kind         string            `json:"kind"` // movie, show, artist
-	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs          map[string]string `json:"ids"`
-	Year         int               `json:"year,omitempty"`
+	Kind      string            `json:"kind"` // movie, show, artist
+	ID        string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs       map[string]string `json:"ids"`
+	Year      int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
 	KeepUpToDate bool   `json:"keep_up_to_date"`
 	Preset       string `json:"pick_rules,omitempty"`
+	// Tags are the old app's tags on the title. They route searches the
+	// same way there: a tagged Source serves only titles that share one.
+	Tags []string `json:"tags,omitempty"`
 	// Seasons left off (shows): season numbers not kept up to date.
 	SeasonsOff []int `json:"seasons_off,omitempty"`
 	// EpisodesOff are single episodes not kept up to date (shows).
@@ -430,10 +433,14 @@ type SourcePlan struct {
 	MinSeeders *int             `json:"min_seeders,omitempty"`
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
 	MultiLanguages []string `json:"multi_languages,omitempty"`
-	Priority       int               `json:"priority"`
-	UseFor         *domain.SourceUse `json:"use_for,omitempty"`
-	NeedsKey       bool              `json:"needs_key"`
-	On             bool     `json:"on"`
+	// Tags are the old app's indexer tags. A Source with tags serves only
+	// titles that share one, which is how a tagged indexer worked there.
+	// Prowlarr's tags pick apps and proxies, so they are not copied here.
+	Tags     []string          `json:"tags,omitempty"`
+	Priority int               `json:"priority"`
+	UseFor   *domain.SourceUse `json:"use_for,omitempty"`
+	NeedsKey bool              `json:"needs_key"`
+	On       bool              `json:"on"`
 	// SameAs are the other old indexers that are this same Source (the
 	// same site through Prowlarr, or the same feed in another app); they
 	// come over as this one. Through are the Prowlarr per-site addresses
