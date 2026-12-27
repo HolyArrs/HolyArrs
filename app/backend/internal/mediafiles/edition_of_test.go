@@ -19,6 +19,7 @@ func TestEditionOf(t *testing.T) {
 		{"M (2010)/M (2010) {edition-A} {edition-B}.mkv", info("", "unknown"), ""},
 		{"M (2010)/M (2010).mkv", info("Extended", "name"), "Extended"},
 		{"M (2010)/M (2010) {edition-Ultimate Extended Edition}.mkv", info("Extended", "name"), "Ultimate Extended Edition"},
+		{"M (2010)/M (2010) {edition-Remastered}.mkv", info("Extended", "name"), "Extended"},
 		// A tag HolyArrs wrote is its pattern's, not the edition.
 		{"M (2010)/M (2010) {edition-2160p}.mkv", info("", EditionRead), ""},
 		{"M (2010)/M (2010) {edition-2160p} [Extended].mkv", info("Extended", "name"), "Extended"},

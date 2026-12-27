@@ -87,6 +87,8 @@ HolyArrs records your choice. It skips no other check.
 
 New files with a known edition get the Plex edition tag in the name, for example `{edition-Director's Cut}`. Existing files keep their names until you [rename them](organise.md#rename-files).
 
+HolyArrs reads the tag too, on a file or on its movie folder: the text inside is the edition, as written. Files already in your library get it at the next library rescan.
+
 Plex has its own rules for showing editions. Jellyfin and Emby group versions differently and may not show the tag as a separate edition.
 
 ### What a collection removal does

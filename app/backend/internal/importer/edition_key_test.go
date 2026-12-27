@@ -113,8 +113,9 @@ func TestVersionTakesATagsWording(t *testing.T) {
 		{"M (2010) Extended {edition-4K}.mkv", "", true},
 		{"M.2010.Extended.1080p.WEB-G.mkv", "M (2010) {edition-Ultimate Extended Edition} 1080p WEB-G", true},
 	} {
-		if why := copyRefusal(v, c.file, c.release, "", map[string]any{}); (why == "") != c.ok {
-			t.Errorf("%s from %q: %q", c.file, c.release, why)
+		facts := map[string]any{}
+		if why := copyRefusal(v, c.file, c.release, "", facts); (why == "") != c.ok || c.ok && facts["edition_source"] != mediafiles.EditionRead {
+			t.Errorf("%s from %q: %q, facts %v", c.file, c.release, why, facts)
 		}
 	}
 }

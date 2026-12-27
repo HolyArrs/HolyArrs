@@ -29,8 +29,8 @@ func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRules
 	return cur
 }
 
-// EditionRead is the edition_source of a file whose tag HolyArrs has read or
-// written itself, so it isn't read again.
+// EditionRead is the edition_source of a file whose edition is settled, also
+// when it has none: a tag in its name may be HolyArrs' own and isn't read.
 const EditionRead = "read"
 
 // EditionOf is the edition of a Library file: the one a person confirmed or
@@ -48,7 +48,7 @@ func EditionOf(relative string, info map[string]any) string {
 		p := releasename.Parse(name, releasename.Hints{})
 		// A naming pattern may put the quality in the tag: a known edition stays.
 		if known := releasename.KnownEdition(stored); known != "" && releasename.Parse("M 2000 "+tags[0], releasename.Hints{}).Resolution.Value != 0 ||
-			releasename.NamesCut(known) && releasename.KnownEdition(p.Edition[0]) == "" {
+			releasename.NamesCut(known) && !releasename.NamesCut(releasename.KnownEdition(p.Edition[0])) {
 			return stored
 		}
 		return p.Edition[0]
