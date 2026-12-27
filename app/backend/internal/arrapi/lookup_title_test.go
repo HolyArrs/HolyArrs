@@ -82,7 +82,7 @@ func TestLookupByTitleCarriesTVDBIDAndSeasons(t *testing.T) {
 // episodes (TheTVDB and TVmaze).
 func TestLookupByTitleTakesSeasonsFromEpisodes(t *testing.T) {
 	rig := newHookRig(t)
-	rig.exec(`INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
+	rig.exec(`INSERT OR REPLACE INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
 		VALUES ('what_to_pick', 'show_details_source', 'tvdb', ?, '{}', ?, '{}')`, pinStamp, pinStamp)
 	app := Sonarr(Deps{Store: rig.st, Secrets: rig.vault, Library: &library.Service{Store: rig.st, Shows: metadata.ShowSources{"tvdb": episodesOnly{}}}})
 	rec := serveGET(app, "/sonarr/api/v3/series/lookup?term=dark")
