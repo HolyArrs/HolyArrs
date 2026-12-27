@@ -225,7 +225,7 @@ func TestAlsoWantedAfterAnEarlyImport(t *testing.T) {
 	}
 	// Nothing is left to join, and nothing is placed twice.
 	n := importCount(t, w)
-	if _, err := im.Import(ctx, w.dlID, false, domain.System); err == nil || importCount(t, w) != n || told != 1 {
+	if _, err := im.Import(ctx, w.dlID, false, domain.System); err == nil || importCount(t, w) != n || *w.slot(t, 1).FileID != first {
 		t.Fatalf("again: %v", err)
 	}
 }
