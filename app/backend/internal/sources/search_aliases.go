@@ -303,6 +303,11 @@ func newSharedNames(shows []mediafiles.ShowName) *sharedNames {
 		for _, f := range releasename.NameForms(sh.Name) {
 			add(nameKey(f, false), o)
 		}
+		if short := yearEnd.ReplaceAllString(sh.Name, ""); short != sh.Name {
+			for _, f := range releasename.NameForms(short) {
+				add(nameKey(f, false), o)
+			}
+		}
 		if strings.ToUpper(sh.Name) == sh.Name && strings.ToLower(sh.Name) != sh.Name {
 			add(nameKey(releasename.CleanName(sh.Name), true), o)
 		}

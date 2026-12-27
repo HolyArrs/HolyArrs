@@ -3,11 +3,16 @@ package sources
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
+
+// yearEnd is the year a Library name carries to stand apart from another
+// show of the same name ("Some Show (2023)"); release names often leave it out.
+var yearEnd = regexp.MustCompile(`\s*\((?:19|20)\d\d\)$`)
 
 // lastTryQueries are the extra searches for an episode the normal search
 // found nothing usable for. Newznab sites filter season and ep by their own
@@ -33,7 +38,7 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 		name, rq.Title = own, fmt.Sprintf("%s %02d", own, rq.running)
 	}
 	if q.other.shared != nil {
-		if shared, _ := q.other.shared(ctx, name); shared {
+		if shared, _ := q.other.shared(ctx, yearEnd.ReplaceAllString(name, "")); shared {
 			return out
 		}
 	}

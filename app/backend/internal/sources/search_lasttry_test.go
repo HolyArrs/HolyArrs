@@ -120,3 +120,12 @@ func TestLastTry_SiteAtItsLimit(t *testing.T) {
 		t.Fatalf("asked anyway: %v %v", items, err)
 	}
 }
+
+// A Library show named with its year carries the name without it too.
+func TestLastTry_NameWithAYearIsShared(t *testing.T) {
+	l := newSharedNames([]mediafiles.ShowName{{ID: 2, Name: "Copper Valley (2023)", Year: 2023}})
+	year := 1996
+	if shared, _ := l.has("Copper Valley", 1, &year); !shared {
+		t.Fatal("not shared")
+	}
+}
