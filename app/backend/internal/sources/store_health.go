@@ -17,14 +17,18 @@ func searchCallsSince(ctx context.Context, q database.Querier, sourceID int64, s
 	return n, err
 }
 
-// picksSince counts the Releases of a Source picked after since: those that
-// reached a Download and those chosen but not yet downloaded.
+// picksSQL lists when a Source's picks after since were made: Releases that
+// reached a Download, those chosen but not yet downloaded, and followed group
+// Releases sent. Its arguments are the Source and since, three times over.
+const picksSQL = `SELECT d.created_at AS at FROM downloads d JOIN releases r ON r.id = d.release_id WHERE r.source_id = ? AND d.created_at > ?
+	UNION ALL SELECT r.updated_at FROM releases r WHERE r.source_id = ? AND r.state = 'chosen' AND r.updated_at > ?
+		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id)
+	UNION ALL SELECT g.sent_at FROM group_releases g WHERE g.source_id = ? AND g.sent_at > ?`
+
+// picksSince counts a Source's picks after since.
 func picksSince(ctx context.Context, q database.Querier, sourceID int64, since string) (int, error) {
 	var n int
-	err := q.QueryRowContext(ctx, `SELECT
-		(SELECT count(*) FROM downloads d JOIN releases r ON r.id = d.release_id WHERE r.source_id = ? AND d.created_at > ?) +
-		(SELECT count(*) FROM releases r WHERE r.source_id = ? AND r.state = 'chosen' AND r.updated_at > ?
-			AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.release_id = r.id))`, sourceID, since, sourceID, since).Scan(&n)
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM ("+picksSQL+")", sourceID, since, sourceID, since, sourceID, since).Scan(&n)
 	return n, err
 }
 

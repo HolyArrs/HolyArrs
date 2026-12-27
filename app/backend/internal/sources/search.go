@@ -84,6 +84,7 @@ type Searcher struct {
 
 	// discographyMu: see lockDiscography.
 	discographyMu sync.Mutex
+	groups        groupQueue
 
 	mu         sync.Mutex
 	clients    map[int64]*Client
@@ -448,7 +449,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err := judge(prev); err != nil {
 				return err
 			}
-			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
+			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && limitWhy(vs[w]) == "" && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
 				all, winner, answered = prev, w, 0
 				note = "picked from the last search's results"
 			}
@@ -535,7 +536,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		// Nothing to take: now the kept-back Sources are asked too.
-		if !show && (winner < 0 || vs[winner].Outcome != "chosen" && vs[winner].Outcome != "held") {
+		if !show && (winner < 0 || limitWhy(vs[winner]) != "" || vs[winner].Outcome != "chosen" && vs[winner].Outcome != "held") {
 			kept, err := ask(askKept)
 			if err != nil {
 				return err
@@ -600,7 +601,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			r.SetResult(result)
 			return nil
 		} else if err != nil {
-			return err
+			return s.holdFull(ctx, err, pickSlots, ids[winner], name, by)
 		}
 		result["chosen_release_id"] = ids[winner]
 		data := map[string]any{"release_id": ids[winner]}

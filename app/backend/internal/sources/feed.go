@@ -349,6 +349,12 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				name := cands[w].item.Title
 				if err := s.settleChosen(guarded(ctx, vs[w]), c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
 					continue
+				} else if sourceFull(err) != nil {
+					if err := s.holdFull(ctx, err, []int64{c.sl.ID}, ids[w], name, by); err != nil {
+						return err
+					}
+					held++
+					continue
 				} else if err != nil {
 					return err
 				}

@@ -91,7 +91,6 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 			return s.chooseMany(ctx, rel, many, skipped, kind == "artist", force, nil, by)
 		}
 		if len(many) == 0 && len(skipped) > 0 {
-
 			why := []string{"nothing would gain: " + strings.Join(skipped, "; ")}
 			if !force {
 				return Choice{}, &NeedsForceError{Reasons: why}
@@ -167,6 +166,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if why := policyRefusedFor(rel.Verdict, slotID); why != "" {
 		refused = true
 		overridden = append(overridden, why)
+	}
+	if why := s.handLimit(ctx, rel); why != "" {
+		refused, overridden = true, append(overridden, why)
 	}
 
 	// A music Slot that already has a copy as good is treated as refused, not silently replaced.
@@ -714,6 +716,9 @@ func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []i
 	}
 	if s.dangerousRel(ctx, rel) {
 		overridden = append(overridden, dangerousWhy)
+	}
+	if why := s.handLimit(ctx, rel); why != "" {
+		overridden = append(overridden, why)
 	}
 	if album && len(skipped) > 0 {
 		overridden = append(overridden, "the album would mix copies: "+strings.Join(skipped, "; "))

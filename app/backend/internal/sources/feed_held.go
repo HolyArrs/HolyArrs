@@ -175,6 +175,13 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 			if errors.Is(err, ErrBusy) {
 				continue
 			}
+			// The Source's picks are used up: the wait moves to when there is room.
+			if sourceFull(err) != nil {
+				if err := s.holdFull(ctx, err, pick, rel.ID, rel.Name, by); err != nil {
+					return n, err
+				}
+				continue
+			}
 			return n, err
 		}
 		n++

@@ -60,6 +60,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// sources pick_limit.go: why a Release waits.
+	'Source {name} already gave {n} picks in the last {window} (its limit)': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
 		'Downloader {name} does not answer',

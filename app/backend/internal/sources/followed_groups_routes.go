@@ -230,6 +230,10 @@ func (h *Handlers) downloadGroupRelease(w http.ResponseWriter, r *http.Request) 
 		webserver.Fail(w, http.StatusNotFound, err.Error())
 		return
 	}
+	if sourceFull(err) != nil {
+		webserver.Fail(w, http.StatusConflict, err.Error())
+		return
+	}
 	if err != nil {
 		webserver.Fail(w, http.StatusBadGateway, err.Error())
 		return

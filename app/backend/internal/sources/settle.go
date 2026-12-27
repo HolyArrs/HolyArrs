@@ -43,6 +43,16 @@ func (s *Searcher) settlePicks(ctx context.Context, by domain.Actor, jobID *int6
 		} else {
 			err = s.settleChosenMany(guarded(ctx, vs[pk.idx]), pk.slots, ids[pk.idx], name, by)
 		}
+		// Its Source gave its last pick to another search meanwhile: it waits.
+		if sourceFull(err) != nil {
+			for _, id := range pk.slots {
+				closed[id], took[id] = true, true
+			}
+			if err = s.holdFull(ctx, err, pk.slots, ids[pk.idx], name, by); err == nil {
+				held++
+			}
+			continue
+		}
 		if errors.Is(err, ErrBusy) && s.slotTaken(ctx, pk.slots) {
 			lost = true
 			continue
@@ -133,6 +143,9 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 			if !slices.Contains(pickStates, from) {
 				return busyErr(from)
 			}
+		}
+		if err := grabRoomTx(ctx, tx, releaseID); err != nil {
+			return err
 		}
 		for _, id := range slotIDs {
 			if err := moveSlotTx(tx, id, mediafiles.SlotChosen, "chose "+name, by, releaseID); err != nil {

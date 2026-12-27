@@ -193,12 +193,8 @@ func (s *Searcher) noteGroupReleases(ctx context.Context, all []found) {
 		}
 	}
 	s.pruneGroupReleases(ctx, now)
-	if len(auto) > 0 && !s.autoOff(ctx) {
-		for _, id := range auto {
-			if _, err := s.SendGroupRelease(ctx, id, 0); err != nil {
-				log.Printf("sources: warning: could not send followed group release %d: %v", id, err)
-			}
-		}
+	if !s.autoOff(ctx) {
+		s.sendGroupAuto(ctx, auto)
 	}
 }
 
@@ -249,6 +245,9 @@ func (s *Searcher) SendGroupRelease(ctx context.Context, id, downloaderID int64)
 	var src domain.Source
 	if err := database.Get(ctx, s.Store.Read(), "sources", sourceID, &src); err != nil {
 		return "", errors.New("the release's Source is gone")
+	}
+	if over, why := s.overGrabLimit(ctx, src, time.Now().UTC(), 0); over {
+		return "", &sourceFullError{why: why}
 	}
 	link, err := GrabLink(ctx, s.Store, s.Secrets, domain.Release{SourceID: sourceID, LinkRef: linkRef})
 	if err != nil {
