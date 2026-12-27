@@ -43,6 +43,8 @@ func TestSiteTextMusic(t *testing.T) {
 		{"!!!", "Louden Up Now", "Louden Up Now"},
 		{"Ed Sheeran", "+", "Ed Sheeran"},
 		{"❤️", "Monster", "Monster"},
+		// The emoji's selector does not stick to the word after it.
+		{"I\u2764\ufe0fNY", "Monster", "I NY Monster"},
 	} {
 		q := Query{Music: true, Artist: c.artist, Album: c.album}
 		if got := siteText(q); got != c.want {
@@ -83,6 +85,7 @@ var titleSites = []string{"internetarchive", "bigfangroup"}
 
 // Every built-in site, however it builds its address, is asked for an album
 // with cleaned text, and a name of marks alone never reads the newest list.
+// Internet Archive cannot be asked for such a name, so it is not asked at all.
 func TestBuiltInSitesMusicSearchText(t *testing.T) {
 	t.Parallel()
 	// UNIT3D lists no music of its own but takes a music search when asked.
@@ -106,13 +109,21 @@ func TestBuiltInSitesMusicSearchText(t *testing.T) {
 			{albumOf("P!nk", "Funhouse"), "P nk Funhouse", ""},
 			{albumOf("!!!", "!!!"), "!!! !!!", ""},
 			// The Test button: an artist alone and no title.
+			{Query{Music: true, Artist: "AC/DC"}, "AC DC", ""},
 			{Query{Music: true, Artist: "!!!"}, "!!!", ""},
 		} {
+			all, err := askedOf(t, id, c.q)
+			if id == "internetarchive" && musicText(c.q.Artist+" "+c.q.Album) == "" {
+				if all != "" || err != nil {
+					t.Errorf("%s, %q %q: asked %q (err %v), want nothing", id, c.q.Artist, c.q.Album, all, err)
+				}
+				continue
+			}
 			want := c.want
 			if byTitle && c.title != "" {
 				want = c.title
 			}
-			if all, err := askedOf(t, id, c.q); !strings.Contains(all, want) {
+			if !strings.Contains(all, want) {
 				t.Errorf("%s, %q %q: asked %q (err %v), want %q", id, c.q.Artist, c.q.Album, all, err, want)
 			}
 		}

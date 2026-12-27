@@ -52,7 +52,12 @@ func cardText(card *cards.Card, q Query) string {
 	}
 	switch card.SearchText {
 	case "title":
-		return titleText(q)
+		// A name of marks alone ("!!!") has no cleaned text and sends nothing:
+		// Internet Archive answers those marks with an error.
+		if t := textQuery(Query{Title: q.Title}); t != "" || !q.Music {
+			return t
+		}
+		return musicText(q.Artist + " " + q.Album)
 	case "episode_number":
 		return nyaaText(q)
 	case "imdb":
@@ -64,8 +69,8 @@ func cardText(card *cards.Card, q Query) string {
 	return siteText(q)
 }
 
-// titleText is what a site searched by title is asked for. An album with no
-// title words (a name of marks alone) goes as other sites get it.
+// titleText is what BigFANGroup is asked for. An album with no title words
+// (a name of marks alone) goes as other sites get it.
 func titleText(q Query) string {
 	if t := textQuery(Query{Title: q.Title}); t != "" || !q.Music {
 		return t

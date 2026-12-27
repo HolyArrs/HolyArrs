@@ -32,7 +32,10 @@ func musicText(s string) string {
 		return !isWordRune(r) && !unicode.IsMark(r)
 	})
 	// An emoji's variation selector is a mark with no letter to stay on.
-	words = slices.DeleteFunc(words, func(w string) bool { return strings.IndexFunc(w, isWordRune) < 0 })
+	for i, w := range words {
+		words[i] = strings.TrimLeftFunc(w, unicode.IsMark)
+	}
+	words = slices.DeleteFunc(words, func(w string) bool { return w == "" })
 	return strings.Join(words, " ")
 }
 
