@@ -224,7 +224,7 @@ type ShowNumbers struct {
 	Absolute []int  `json:"absolute,omitempty"` // anime running numbers
 	Special  bool   `json:"special,omitempty"`  // season 0, episode 0, OVA
 	Conf     Conf   `json:"conf"`               // guess when a number may be something else
-	// Name is the episode name a single-episode name gives after its
+	// Name is the episode name a single-episode or daily name gives after its
 	// numbers ("Show.S07E13.Ultimatum.1080p": "Ultimatum"); "" when none.
 	Name string `json:"name,omitempty"`
 }
@@ -406,6 +406,14 @@ func Parse(name string, h Hints) Result {
 			r.Group = sure(after[0])
 			trailing = after[1:]
 			s = s[:i]
+		}
+	}
+	// "(2160p WEB-DL English - GROUP)": the group ends a bracket of tags. The
+	// " - GROUP" part is cut so the tags before it still read.
+	if r.Group.Value == "" {
+		if g, start, end := creditGroup(s); g != "" {
+			r.Group = sure(g)
+			s = s[:start] + s[end:]
 		}
 	}
 	bracketGroup := false

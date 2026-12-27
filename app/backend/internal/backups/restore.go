@@ -163,7 +163,10 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 				}
 			}
 			log.Printf("backup: making the copy from before the update (%s) into a backup", strings.Join(parts, ", "))
-			if _, err := m.write(ctx, KindPreUpdate, at, files, edit); err != nil {
+			done := m.withoutAnswers(ctx, files)
+			_, err := m.write(ctx, KindPreUpdate, at, files, edit)
+			done()
+			if err != nil {
 				return n, err
 			}
 		}

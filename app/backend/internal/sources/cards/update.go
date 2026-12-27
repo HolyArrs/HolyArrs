@@ -16,8 +16,11 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"sync"
 	"sync/atomic"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 // The card list can also come from the indexers site, signed, so a fixed or
@@ -29,9 +32,14 @@ const (
 	// DefaultListURL serves the signed card list.
 	DefaultListURL = "https://api.holyarrs.com/addons/indexers/indexers.json"
 	// CheckEvery is how often the list is fetched again.
-	CheckEvery  = 24 * time.Hour
-	maxListSize = 4 << 20
-	savedName   = "indexers.json"
+	CheckEvery = 24 * time.Hour
+	// lookAfter is how old the last look must be before an opened page asks
+	// for a newer list; the address itself is cached for as long.
+	lookAfter = 5 * time.Minute
+	// refreshAfter is the same for a press on Refresh.
+	refreshAfter = 30 * time.Second
+	maxListSize  = 4 << 20
+	savedName    = "indexers.json"
 )
 
 // pinnedKeys are the ed25519 public keys (base64) a downloaded card list must
@@ -67,21 +75,37 @@ type Updater struct {
 	// On, when set, says whether Run may fetch ("Add-on updates"); off,
 	// the saved list stays in use and nothing is fetched.
 	On func() bool
+	// Changed, when set, is called after a look brought a newer list.
+	Changed func()
+
+	mu sync.Mutex
+	// looked is when the last look at the address began, and lookErr how it ended.
+	looked  time.Time
+	lookErr error
+	// busy is open while a look runs, else nil.
+	busy chan struct{}
 }
 
 // firstCheckAfter is how long after start Run first fetches.
 var firstCheckAfter = time.Minute
 
-// Run loads the saved list, then checks the site now and every CheckEvery
-// until ctx ends. Failures only log; the cards in use stay.
+// Load puts the saved list in use. It runs before anything searches, so a
+// Source on a site that came with a later list is known from the start.
+func (u *Updater) Load() {
+	raw, err := os.ReadFile(filepath.Join(u.Dir, savedName))
+	if err != nil {
+		return
+	}
+	if err := u.apply(raw); err != nil {
+		log.Printf("site cards: saved list: %v", err)
+	}
+}
+
+// Run checks the site now and every CheckEvery until ctx ends. Failures only
+// log; the cards in use stay.
 func (u *Updater) Run(ctx context.Context) {
 	if len(u.keys()) == 0 {
 		return
-	}
-	if raw, err := os.ReadFile(filepath.Join(u.Dir, savedName)); err == nil {
-		if err := u.apply(raw); err != nil {
-			log.Printf("site cards: saved list: %v", err)
-		}
 	}
 	t := time.NewTimer(firstCheckAfter)
 	defer t.Stop()
@@ -95,11 +119,68 @@ func (u *Updater) Run(ctx context.Context) {
 			t.Reset(CheckEvery)
 			continue
 		}
-		if err := u.Check(ctx); err != nil {
-			log.Printf("site cards: %v", err)
-		}
+		<-u.look(ctx, 0)
 		t.Reset(CheckEvery)
 	}
+}
+
+// Opened looks for a newer list in the background when the last look is a few
+// minutes old. It never waits, and does nothing while add-on updates are off or HolyArrs is offline.
+func (u *Updater) Opened(ctx context.Context) {
+	if outbound.Offline() || u.On != nil && !u.On() {
+		return
+	}
+	// The list is for everyone, so leaving the page does not stop the look.
+	u.look(context.WithoutCancel(ctx), lookAfter)
+}
+
+// Refresh looks for a newer list now and waits for it, also while add-on
+// updates are off, since a person asked. A press right after a look answers
+// with how that one went.
+func (u *Updater) Refresh(ctx context.Context) error {
+	if outbound.Offline() {
+		return outbound.ErrOffline
+	}
+	select {
+	case <-u.look(context.WithoutCancel(ctx), refreshAfter):
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	return u.lookErr
+}
+
+// look starts one look at the address unless the last began less than age
+// ago, and gives a channel that closes when it is done. While one runs,
+// everybody shares it.
+func (u *Updater) look(ctx context.Context, age time.Duration) <-chan struct{} {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	if u.busy != nil {
+		return u.busy
+	}
+	done := make(chan struct{})
+	if !u.looked.IsZero() && time.Since(u.looked) < age {
+		close(done)
+		return done
+	}
+	u.looked, u.busy = time.Now(), done
+	go func() {
+		before := inUse()
+		err := u.Check(ctx)
+		if err != nil {
+			log.Printf("site cards: %v", err)
+		}
+		u.mu.Lock()
+		u.lookErr, u.busy = err, nil
+		u.mu.Unlock()
+		if u.Changed != nil && inUse() != before {
+			u.Changed()
+		}
+		close(done)
+	}()
+	return done
 }
 
 // Check fetches the list once, and uses and saves it when it is good and

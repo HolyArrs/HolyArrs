@@ -32,7 +32,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
 	import FollowButton from '#lib/ui/FollowButton.svelte';
-	import { DeleteSheet } from '#lib/mediafiles/index.ts';
+	import { ChangeMatchSheet, DeleteSheet } from '#lib/mediafiles/index.ts';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { SkRail, SkRowTitle, SkTrackRow } from '#lib/ui/sk/index.ts';
@@ -390,12 +390,14 @@
 
 	const albumAsked = (a: PageAlbum) => asked.has(a.mbid) || (!!lookup?.ask && !lookup.ask.albums?.length);
 	let deleteOpen = $state(false);
+	let matchOpen = $state(false);
 	const artistMenu = $derived<MenuItem[]>([
 		{ label: t('discover.titleOwned.searchNow'), icon: 'search', onselect: () => lib?.onSearch?.() },
 		{ kind: 'separator' },
 		{ label: t('music.settings'), icon: 'tools', onselect: () => (artistTab = 'settings') },
 		{ kind: 'separator' },
 		{ label: t('discover.titleOwned.refreshDetails'), icon: 'refresh', onselect: () => lib?.onRefresh?.() },
+		{ label: t('mediafiles.match.title'), icon: 'pencil', onselect: () => (matchOpen = true) },
 		{ label: t('discover.titleOwned.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${titleId}`) },
 		{ label: t('music.deleteArtist'), icon: 'trash', destructive: true, onselect: () => (deleteOpen = true) }
 	]);
@@ -664,7 +666,8 @@
 	</PageLoader>
 </div>
 
-{#if manage && titleId && hero}<DeleteSheet bind:open={deleteOpen} {titleId} name={hero.name} kind="artist" ondone={() => (lib ? void goto(to('/library?kind=artist')) : location.reload())} />{/if}
+{#if manage && titleId && hero}<ChangeMatchSheet bind:open={matchOpen} {titleId} name={hero.name} kind="artist" />
+	<DeleteSheet bind:open={deleteOpen} {titleId} name={hero.name} kind="artist" ondone={() => (lib ? void goto(to('/library?kind=artist')) : location.reload())} />{/if}
 
 {#if manage}
 	<sheets.add bind:this={addDialog} {folders} {rules} {defaults} onadded={(_a, added) => { toasts.push(t('music.added', { what: added.name }), 'ok', { body: t('music.fillingInAlbumsAnd') }); void load(); }} />

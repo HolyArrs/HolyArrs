@@ -368,3 +368,292 @@ func TestDeleteAlbumWithATrackAlreadyGone(t *testing.T) {
 		}
 	}
 }
+
+// failMove makes moving a file whose path holds name fail until the test ends.
+func failMove(t *testing.T, name string) {
+	t.Helper()
+	pl := linkFile
+	t.Cleanup(func() { linkFile = pl })
+	linkFile = func(from, to string) error {
+		if strings.Contains(from, name) {
+			return os.ErrExist // any other error falls back to a rename
+		}
+		return pl(from, to)
+	}
+}
+
+// removedEvents are the item ids and summaries of the title's delete events.
+func removedEvents(t *testing.T, s *database.Store, titleID int64) (out []string) {
+	t.Helper()
+	rows, err := s.ReadEvents().Query(`SELECT summary || ' ' || COALESCE(json_extract(data, '$.item_ids'), '') FROM events
+		WHERE title_id = ? AND kind IN (?, ?, ?) ORDER BY id`, titleID, domain.EventEpisodesRemoved, domain.EventMovieFileRemoved, domain.EventTitleRemoved)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var sum string
+		if err := rows.Scan(&sum); err != nil {
+			t.Fatal(err)
+		}
+		out = append(out, sum)
+	}
+	return out
+}
+
+// Deleting a whole show that stops part way keeps the show with the episodes
+// whose files stay, and media servers and alerts hear about the ones that went.
+func TestDeleteShowFailsPartWay(t *testing.T) {
+	w, sh := seasonWorld(t)
+	ctx := context.Background()
+	failMove(t, "S01E02")
+	p, err := w.svc.Remove(ctx, sh.id, RemoveChoice{DeleteFiles: true}, true, domain.System)
+	if err == nil || p.Applied || len(p.Held) != 1 {
+		t.Fatalf("%+v %v", p, err)
+	}
+	w.checkEnded(t, sh.files[0])
+	w.checkUntouched(t, sh.files[1])
+	w.checkUntouched(t, sh.files[2])
+	if ev := removedEvents(t, w.s, sh.id); len(ev) != 1 || !strings.Contains(ev[0], "S01E01") || strings.Contains(ev[0], ",") {
+		t.Fatalf("events %q", ev)
+	}
+	var state string
+	if err := w.s.Read().QueryRow("SELECT state FROM titles WHERE id = ?", sh.id).Scan(&state); err != nil || state != "active" {
+		t.Fatalf("the show is %s %v", state, err)
+	}
+}
+
+// Deleting a movie with two copies that stops at the second: the first copy is
+// not fetched again, the second stays as it was.
+func TestDeleteMovieFailsPartWay(t *testing.T) {
+	svc, s, lf, id, vs, fs := twoCopyWorld(t)
+	ctx := context.Background()
+	runSQL(t, s, "UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", fs[0].ID, fs[0].SlotIDs[0])
+	pl := linkFile
+	failMove(t, "2160p")
+	if p, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System); err == nil || p.Applied || len(p.Held) != 1 {
+		t.Fatalf("%+v %v", p, err)
+	}
+	after := versionsOf(t, s, id)
+	if after[0].KeepUpToDate || !after[1].KeepUpToDate || !onDisk(lf, fs[1].RelativePath) || onDisk(lf, fs[0].RelativePath) {
+		t.Fatalf("versions %+v", after)
+	}
+	for _, sl := range slotsOf(t, s, id) {
+		if gone := sl.VersionID == vs[0].ID; gone != (sl.FileID == nil) || gone != (sl.State == mediafiles.SlotWanted) {
+			t.Fatalf("slot %+v", sl)
+		}
+	}
+	linkFile = pl
+	if p, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil || !p.Applied || len(p.Held) != 1 {
+		t.Fatalf("retry %+v %v", p, err)
+	}
+}
+
+// Closing the page while the last file goes does not leave it in the Library,
+// whichever delete it was.
+func TestDeleteFinishesWhenThePageIsClosed(t *testing.T) {
+	for name, del := range map[string]func(*Service, context.Context, int64, int64, int64) (RemovePlan, error){
+		"file": func(svc *Service, ctx context.Context, id, _, file int64) (RemovePlan, error) {
+			return svc.RemoveFileOf(ctx, id, file, RemoveChoice{DeleteFiles: true}, true, domain.System)
+		},
+		"version": func(svc *Service, ctx context.Context, id, version, _ int64) (RemovePlan, error) {
+			return svc.StopVersion(ctx, id, version, RemoveChoice{DeleteFiles: true}, true, domain.System)
+		},
+		"title": func(svc *Service, ctx context.Context, id, _, _ int64) (RemovePlan, error) {
+			return svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			svc, s, lf, id, vs, fs := twoCopyWorld(t)
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			pl := linkFile
+			t.Cleanup(func() { linkFile = pl })
+			linkFile = func(from, to string) error {
+				if strings.Contains(from, "2160p") { // the last file of each delete
+					defer cancel()
+				}
+				return pl(from, to)
+			}
+			p, err := del(svc, ctx, id, vs[1].ID, fs[1].ID)
+			if err != nil || !p.Applied || onDisk(lf, fs[1].RelativePath) {
+				t.Fatalf("%+v %v", p, err)
+			}
+			for _, sl := range slotsOf(t, s, id) {
+				if sl.VersionID == vs[1].ID && sl.State == mediafiles.SlotInLibrary {
+					t.Fatalf("still in the Library: %+v", sl)
+				}
+			}
+		})
+	}
+}
+
+// A show folder that is a link to a share that is away is not a deleted
+// folder: no delete takes its episodes out of the Library.
+func TestDeleteStopsWhenALinkedFolderIsAway(t *testing.T) {
+	one := 1
+	for name, sc := range map[string]RemoveScope{"season": {Season: &one}, "show": {}} {
+		t.Run(name, func(t *testing.T) {
+			w, sh := seasonWorld(t)
+			w.addShow(t, "Other Show", 1991, "Other Show", 1) // the Library folder itself is there
+			ctx, c := context.Background(), RemoveChoice{DeleteFiles: true}
+			dir := filepath.Join(w.lf.Path, "Old Show")
+			if err := os.RemoveAll(dir); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink(filepath.Join(t.TempDir(), "away"), dir); err != nil {
+				t.Skip(err)
+			}
+			var p RemovePlan
+			var err error
+			if sc.Whole() {
+				p, err = w.svc.Remove(ctx, sh.id, c, true, domain.System)
+			} else {
+				p, err = w.svc.RemoveEpisodes(ctx, sh.id, sc, c, true, domain.System)
+			}
+			if err == nil || p.Applied || len(p.Held) != 0 {
+				t.Fatalf("a link that is away was taken for deleted files: %+v %v", p, err)
+			}
+			for _, f := range sh.files {
+				if keep, filled, state := w.episodeState(t, f); !keep || !filled || state != string(mediafiles.SlotInLibrary) || w.pathOf(t, f.ID) != f.RelativePath {
+					t.Fatalf("%s changed: keep %v, filled %v, state %s", f.RelativePath, keep, filled, state)
+				}
+			}
+			if !w.seasonKept(t, sh.id) {
+				t.Fatal("the season was ended")
+			}
+		})
+	}
+}
+
+// A file that could not go keeps its built-in subtitles; one that was
+// already gone stays gone.
+func TestFailedDeleteKeepsBuiltInSubtitles(t *testing.T) {
+	w, sh := seasonWorld(t)
+	for lang, state := range map[string]string{"en": "present", "fr": "gone"} {
+		runSQL(t, w.s, `INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, origin, state)
+			VALUES ('2026-01-01T00:00:00Z', '{"kind":"system"}', '2026-01-01T00:00:00Z', '{"kind":"system"}', ?, ?, 'built_in', 'found', ?)`, sh.files[0].ID, lang, state)
+	}
+	failMove(t, "S01E01")
+	one := 1
+	if _, err := w.svc.RemoveEpisodes(context.Background(), sh.id, RemoveScope{Season: &one}, RemoveChoice{DeleteFiles: true}, true, domain.System); err == nil {
+		t.Fatal("the delete did not stop")
+	}
+	var en, fr string
+	if err := w.s.Read().QueryRow(`SELECT (SELECT state FROM subtitles WHERE file_id = ?1 AND language = 'en'), (SELECT state FROM subtitles WHERE file_id = ?1 AND language = 'fr')`,
+		sh.files[0].ID).Scan(&en, &fr); err != nil || en != "present" || fr != "gone" {
+		t.Fatalf("en %s, fr %s, %v", en, fr, err)
+	}
+}
+
+// An episode left In library with its file gone (a delete that stopped before
+// this was recorded, or a power cut) is ended by deleting its season again.
+func TestDeleteAgainEndsAStuckEpisode(t *testing.T) {
+	w, sh := seasonWorld(t)
+	stuck := sh.files[0]
+	if err := os.Remove(filepath.Join(w.lf.Path, filepath.FromSlash(stuck.RelativePath))); err != nil {
+		t.Fatal(err)
+	}
+	runSQL(t, w.s, "UPDATE files SET state = 'gone', relative_path = '.holyarrs-replaced/2026-10-12/' || relative_path WHERE id = ?", stuck.ID)
+	runSQL(t, w.s, "UPDATE slots SET keep_up_to_date = 1 WHERE id = ?", stuck.SlotIDs[0])
+	one := 1
+	if p, err := w.svc.RemoveEpisodes(context.Background(), sh.id, RemoveScope{Season: &one}, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil || !p.Applied || len(p.Held) != 2 {
+		t.Fatalf("%+v %v", p, err)
+	}
+	for _, f := range sh.files {
+		w.checkEnded(t, f)
+	}
+	if w.wantedAgain(t, stuck.SlotIDs[0]) {
+		t.Fatal("the stuck episode is fetched again")
+	}
+}
+
+// Stopping a Version part way tells media servers and alerts which file went.
+func TestStopVersionPartWayIsTold(t *testing.T) {
+	w, sh := seasonWorld(t)
+	failMove(t, "S01E02")
+	p, err := w.svc.StopVersion(context.Background(), sh.id, sh.version, RemoveChoice{DeleteFiles: true}, true, domain.System)
+	if err == nil || p.Applied || len(p.Held) != 1 {
+		t.Fatalf("%+v %v", p, err)
+	}
+	if _, filled, state := w.episodeState(t, sh.files[0]); filled || state != string(mediafiles.SlotWanted) {
+		t.Fatalf("the deleted episode: filled %v, state %s", filled, state)
+	}
+	if ev := removedEvents(t, w.s, sh.id); len(ev) != 1 || !strings.Contains(ev[0], "S01E01") || strings.Contains(ev[0], ",") {
+		t.Fatalf("events %q", ev)
+	}
+}
+
+// A show folder that is empty or not there may be a share of its own that is
+// away: its season stays in the Library until a rescan has looked. A season
+// folder emptied by hand in a show that is there is really gone.
+func TestDeleteSeasonWhenTheShowsOwnFolderIsAway(t *testing.T) {
+	for name, tc := range map[string]struct {
+		leave string // what is left on disk
+		ends  bool
+	}{"empty": {"Old Show", false}, "not there": {"Other", false}, "holds another season": {"Old Show/Season 2/a.mkv", true}} {
+		t.Run(name, func(t *testing.T) {
+			w, sh := seasonWorld(t)
+			w.addShow(t, "Other Show", 1991, "Other Show", 1) // the Library folder itself is there
+			if err := os.RemoveAll(filepath.Join(w.lf.Path, "Old Show")); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.MkdirAll(filepath.Join(w.lf.Path, filepath.FromSlash(tc.leave)), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			one := 1
+			p, err := w.svc.RemoveEpisodes(context.Background(), sh.id, RemoveScope{Season: &one}, RemoveChoice{DeleteFiles: true}, true, domain.System)
+			if (err == nil) != tc.ends || p.Applied != tc.ends || len(p.Held) != 0 {
+				t.Fatalf("%+v %v", p, err)
+			}
+			for _, f := range sh.files {
+				if keep, filled, _ := w.episodeState(t, f); keep == tc.ends || filled == tc.ends {
+					t.Fatalf("%s: keep %v, filled %v", f.RelativePath, keep, filled)
+				}
+			}
+		})
+	}
+}
+
+// The same for a show in a nested folder next to one that is there, and for
+// one whose Version has no folder name yet.
+func TestDeleteSeasonWhenANestedShowFolderIsAway(t *testing.T) {
+	for folder, named := range map[string]bool{"Anime/Old Show": true, "Old Show": false} {
+		w := newShowWorld(t)
+		sh := w.addShow(t, "Old Show", 1990, folder, 2)
+		w.addShow(t, "Other Show", 1991, "Anime/Other Show", 1)
+		if !named {
+			runSQL(t, w.s, "UPDATE versions SET folder_name = '' WHERE id = ?", sh.version)
+		}
+		var ids []int64
+		for i, sl := range slotsOf(t, w.s, sh.id) {
+			ids = append(ids, sl.ItemID)
+			if err := os.Remove(filepath.Join(w.lf.Path, filepath.FromSlash(sh.files[i].RelativePath))); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if p, err := w.svc.RemoveEpisodes(context.Background(), sh.id, RemoveScope{EpisodeIDs: ids}, RemoveChoice{DeleteFiles: true}, true, domain.System); err == nil || p.Applied {
+			t.Fatalf("%s: an empty show folder was taken for deleted files: %+v %v", folder, p, err)
+		}
+	}
+}
+
+// Once a rescan has marked the files of a show folder deleted by hand as
+// missing, the season can be deleted and its episodes leave the Library.
+func TestDeleteSeasonAfterARescanMarkedItMissing(t *testing.T) {
+	w, sh := seasonWorld(t)
+	w.addShow(t, "Other Show", 1991, "Other Show", 1)
+	if err := os.RemoveAll(filepath.Join(w.lf.Path, "Old Show")); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range sh.files {
+		runSQL(t, w.s, "UPDATE files SET state = 'missing' WHERE id = ?", f.ID)
+	}
+	one := 1
+	if p, err := w.svc.RemoveEpisodes(context.Background(), sh.id, RemoveScope{Season: &one}, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil || !p.Applied {
+		t.Fatalf("%+v %v", p, err)
+	}
+	for _, f := range sh.files {
+		w.checkEnded(t, f)
+	}
+}

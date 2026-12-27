@@ -361,7 +361,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	if err != nil {
 		return p, err
 	}
-	p.Warning = MountWarning(ctx, db, lf, len(ents))
+	p.Warning = MountWarning(ctx, db, lf, ents)
 	p.Flat = lf.Flat
 	// Movie folders may sit in letter, genre or collection folders.
 	all, loose := movieCandidatesLoose(lf.Path, ents, shared)
@@ -376,9 +376,11 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	// Loose files directly in the Library folder are offered as they are.
 	// Not in a flat folder, Tidy my folders is offered for them too, as an
 	// option; loose files in a genre folder are still left out.
+	var kept tidyKept
 	if after == "" {
+		kept = keepMovies(ownedFiles, rootKnown, fold)
 		for name, vids := range looseAt {
-			if _, ok := looseOwner(rootKnown, AdoptCandidate{Videos: vids}, fold); !ok && !lf.Flat {
+			if _, ok := looseOwner(rootKnown, AdoptCandidate{Videos: vids}, fold); !ok && !lf.Flat && !kept.holds(name) {
 				if _, year := FolderName(scanName(name)); year != 0 {
 					p.LooseTop++
 				}
@@ -387,7 +389,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 	}
 	inGroups := slices.DeleteFunc(slices.Clone(loose), func(f string) bool { return f == "" })
 	if len(inGroups) > 0 && after == "" {
-		p.LooseMovies = LooseMovieCount(lf.Path, inGroups)
+		p.LooseMovies = LooseMovieCount(lf.Path, inGroups, kept)
 	}
 	if (p.LooseMovies > 0 || p.LooseTop > 0) && after == "" {
 		p.LooseFolders = loose
@@ -577,7 +579,7 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	for i, err := range errs {
 		if err != nil {
 			s.adoptFailed(ctx, lf, &out[i], err)
-			out[i].Waitable = out[i].TitleID == 0 && adoptWaitable(err)
+			out[i].Waitable = out[i].TitleID == 0 && AdoptWaitable(err)
 		}
 	}
 	return out, nil

@@ -84,7 +84,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			plan[i].Why = append(plan[i].Why, CopyingWhy)
 			continue
 		}
-		facts := InspectFacts(plan[i].SourceFile)
+		facts := InspectFacts(plan[i].SourceFile, original)
 		u.facts[plan[i].SourceFile] = facts
 		if sampleByLength(facts, fakes.lengthMinutes(minutes)) {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""

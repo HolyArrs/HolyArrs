@@ -428,12 +428,15 @@ type SourcePlan struct {
 	Kinds      []string         `json:"kinds"`
 	Categories map[string][]int `json:"categories,omitempty"`
 	MinSeeders *int             `json:"min_seeders,omitempty"`
+	// SeedGoal is the indexer's seeding goal; nil when it had none.
+	SeedGoal *domain.SourceSeedGoal `json:"seed_goal,omitempty"`
+	seeds    []appSeedGoal          // each app's own goal, for mergeSeedGoals
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
-	MultiLanguages []string `json:"multi_languages,omitempty"`
+	MultiLanguages []string          `json:"multi_languages,omitempty"`
 	Priority       int               `json:"priority"`
 	UseFor         *domain.SourceUse `json:"use_for,omitempty"`
 	NeedsKey       bool              `json:"needs_key"`
-	On             bool     `json:"on"`
+	On             bool              `json:"on"`
 	// SameAs are the other old indexers that are this same Source (the
 	// same site through Prowlarr, or the same feed in another app); they
 	// come over as this one. Through are the Prowlarr per-site addresses

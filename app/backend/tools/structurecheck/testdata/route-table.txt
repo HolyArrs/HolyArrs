@@ -740,6 +740,7 @@ POST /api/v1/titles/{id}/files/{fid}/keep-and-add auth=manage_library scope=writ
 POST /api/v1/titles/{id}/leftovers/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/unmatch auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/{fid}/version auth=manage_library scope=write assurance=false part=title
+POST /api/v1/titles/{id}/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/move auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/refresh auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/rename auth=manage_library scope=write assurance=false part=title
@@ -851,7 +852,7 @@ PUT /api/v1/settings/naming auth=settings scope=write assurance=false part=media
 PUT /api/v1/settings/old-app-api auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/plex-artwork auth=owner scope=admin assurance=false part=media
 PUT /api/v1/settings/plex-labels auth=owner scope=admin assurance=false part=media
-PUT /api/v1/settings/proxy auth=settings scope=write assurance=false part=core
+PUT /api/v1/settings/proxy auth=settings scope=admin assurance=true part=core
 PUT /api/v1/settings/release-gate auth=settings scope=write assurance=false part=movies
 PUT /api/v1/settings/search auth=settings scope=write assurance=false part=media
 PUT /api/v1/settings/shows auth=settings scope=write assurance=false part=shows

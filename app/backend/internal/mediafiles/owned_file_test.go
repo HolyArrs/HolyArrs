@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -16,7 +17,7 @@ func TestOwnedFileReadsStoredGroup(t *testing.T) {
 	hundred := 100
 	rules.Traits = []TraitPoints{{Trait: OwnTraitKey(1), Points: 100}}
 	rules.GoodEnoughPoints = &hundred
-	name := "The Lord of the Rings - The Rings of Power (2022) S02E02 (1080p AMZN WEB-DL H265 SDR DDP Atmos 5.1 English - HONE)"
+	name := "The Lord of the Rings - The Rings of Power (2022) S02E02 (1080p AMZN WEB-DL H265 SDR DDP Atmos 5.1 English)"
 	hone, other := "HONE", "OTHER"
 	for _, c := range []struct {
 		why    string
@@ -26,6 +27,7 @@ func TestOwnedFileReadsStoredGroup(t *testing.T) {
 	}{
 		{"no stored group", name, nil, 0},
 		{"stored group", name, &hone, 100},
+		{"the group inside the tags", strings.Replace(name, "English)", "English - HONE)", 1), nil, 100},
 		{"the name's own group", "Show.S01E01.1080p.WEB.h264-HONE", &other, 100},
 		{"the name's other group", "Show.S01E01.1080p.WEB.h264-NTb", &hone, 0},
 	} {

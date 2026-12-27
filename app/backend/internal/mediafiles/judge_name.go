@@ -2,7 +2,6 @@ package mediafiles
 
 import (
 	"regexp"
-	"slices"
 	"strconv"
 	"strings"
 
@@ -45,7 +44,7 @@ func JudgeName(name string, mediaInfo map[string]any) string {
 	return withInspectedAudio(withInspectedFacts(name, mediaInfo), mediaInfo)
 }
 
-// withInspectedAudio is name with the audio codec of a video file's first
+// withInspectedAudio is name with the audio codec of a video file's main
 // track, when the name gives none, so it still counts as TrueHD or DTS for
 // the audio traits. The word is added only when the parser reads it back as
 // the audio and still finds the same group.
@@ -84,9 +83,10 @@ var (
 // the name. HDR and the audio codec stay gap fillers: the reader cannot see
 // HDR10+ (it is in the frames) or Dolby Vision in an MKV muxed without its
 // setup block, and an empty HDR read cannot tell SDR from a header it did
-// not understand; the name gives the best audio track, the inspection only
-// the first. Each swap is kept only when the parser reads the new word
-// back and the source and group stay as they were.
+// not understand; the name gives an audio codec more finely (DTS-HD MA) than
+// the header, and a copy judged below its own name would be sought again.
+// Each swap is kept only when the parser reads the new word back and the
+// source and group stay as they were.
 func withInspectedFacts(name string, mediaInfo map[string]any) string {
 	vc, _ := mediaInfo["video_codec"].(string)
 	if w := inspectedCodecWord[strings.ToLower(vc)]; w[0] != "" {
@@ -222,8 +222,3 @@ func RemuxName(name, release string) string {
 // a Usenet post with missing parts says nothing about the torrent of the same
 // name, and the other way round.
 func FailedOn(protocol, name string) string { return protocol + "\x00" + name }
-
-// TurnedDownIn says whether a SlotSet.TurnedDown list holds this Release.
-func (r ReleaseFacts) TurnedDownIn(list []string) bool {
-	return slices.Contains(list, r.Name) || slices.Contains(list, FailedOn(r.Protocol, r.Name)) || r.InfoHash != "" && slices.Contains(list, r.InfoHash)
-}
