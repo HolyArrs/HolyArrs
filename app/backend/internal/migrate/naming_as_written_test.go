@@ -2,6 +2,10 @@ package migrate
 
 import (
 	"context"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -30,7 +34,7 @@ func TestNamingKeptAsWritten(t *testing.T) {
 		{"bit depth", bitDepthMovieName, "{Custom Formats}, {MediaInfo VideoDynamicRange}"},
 		{"3D only", "{Movie CleanTitle} {(Release Year)} {[MediaInfo 3D]}{[Quality Full]}", ""},
 		{"cut and case", "{Movie Title} {[custom formats:30]}{[Mediainfo VideoDynamicRange]}{[MediaInfo AudioLanguagesAll]}{[Custom Formats]}",
-			"{custom formats}, {Mediainfo VideoDynamicRange}, {MediaInfo AudioLanguagesAll}, {Custom Formats}"},
+			"{custom formats}, {Mediainfo VideoDynamicRange}, {MediaInfo AudioLanguagesAll}"},
 	} {
 		p, it := planNaming(t, Radarr, map[string]any{"standardMovieFormat": c.pat, "movieFolderFormat": "{Movie Title} ({Release Year})"})
 		if it.Naming["file_pattern"] != c.pat || it.Naming["folder_pattern"] != "{title} ({year})" {
@@ -152,8 +156,9 @@ func TestNamingKeptAsWrittenGuideShow(t *testing.T) {
 	f := mediafiles.EpisodeFacts{NameFacts: mediafiles.NameFacts{Title: "Copper Valley", Year: 2025, Step: "1080p_web", Audio: "EAC3", Channels: "5.1", VideoCodec: "h264", Group: "GRP", Ext: ".mkv"},
 		Order: mediafiles.OrderAired, Season: 1, Episodes: []int{2, 3}, Absolute: []int{2, 3}, AirDate: "2026-03-14", Titles: []string{"Flood", "Embers"}}
 	for order, want := range map[string]string{
-		mediafiles.OrderAired: "Copper Valley (2025) - S01E02-E03 - Flood + Embers [WEBDL-1080p][EAC3 5.1][h264]-GRP.mkv",
-		mediafiles.OrderDaily: "Copper Valley (2025) - 2026-03-14 - Flood + Embers [WEBDL-1080p][EAC3 5.1][h264]-GRP.mkv",
+		mediafiles.OrderAired:    "Copper Valley (2025) - S01E02-E03 - Flood + Embers [WEBDL-1080p][EAC3 5.1][h264]-GRP.mkv",
+		mediafiles.OrderDaily:    "Copper Valley (2025) - 2026-03-14 - Flood + Embers [WEBDL-1080p][EAC3 5.1][h264]-GRP.mkv",
+		mediafiles.OrderAbsolute: "Copper Valley (2025) - S01E02-E03 - 002-003 - Flood + Embers [WEBDL-1080p][EAC3 5.1][h264]-GRP.mkv",
 	} {
 		f.Order = order
 		if got := mediafiles.EpisodeFile(s, f); got != want {
@@ -203,5 +208,146 @@ func TestNamingKeptAsWrittenPreviewAndAgain(t *testing.T) {
 	again := lineOf(t, l.move(t, Choices{}).Report, "naming:radarr")
 	if again.Result != ResAlready || saved() != guideMovieName {
 		t.Fatalf("second import %+v, pattern %q", again, saved())
+	}
+}
+
+// guidePatterns reads the guide's patterns from the naming tests, so the
+// import is tried with every one the naming engine is.
+func guidePatterns(t *testing.T) map[string]map[string]string {
+	t.Helper()
+	f, err := parser.ParseFile(token.NewFileSet(), "../mediafiles/naming_trash_data_test.go", nil, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	text := func(e ast.Expr) string {
+		s, err := strconv.Unquote(e.(*ast.BasicLit).Value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return s
+	}
+	out := map[string]map[string]string{}
+	ast.Inspect(f, func(n ast.Node) bool {
+		v, ok := n.(*ast.ValueSpec)
+		if !ok {
+			return true
+		}
+		list := map[string]string{}
+		switch x := v.Values[0].(type) {
+		case *ast.CompositeLit:
+			for _, el := range x.Elts {
+				kv := el.(*ast.KeyValueExpr)
+				list[text(kv.Key)] = text(kv.Value)
+			}
+		default:
+			list["default"] = text(x)
+		}
+		out[v.Names[0].Name] = list
+		return false
+	})
+	return out
+}
+
+// Every naming guide pattern for Radarr and Sonarr comes over, and one with
+// Custom Formats in a file name still names files as it did there.
+func TestNamingGuidePatternsAllCome(t *testing.T) {
+	guide := guidePatterns(t)
+	facts := mediafiles.NameFacts{Title: "Copper Valley: Ashes", Year: 2025, TMDB: "604", TVDB: "81189", IMDB: "tt0234215", Step: "2160p_bluray", Edition: "Directors Cut",
+		Audio: "TrueHD", Channels: "7.1", HDR: "DolbyVisionHDR10", VideoCodec: "x265", BitDepth: "10", Group: "GRP", Proper: "Proper",
+		Languages: []string{"ja", "en"}, Release: "Copper.Valley.2025-GRP", Ext: ".mkv"}
+	names := func(s mediafiles.NamingSettings, key string) string {
+		ep := mediafiles.EpisodeFacts{NameFacts: facts, Order: mediafiles.OrderAired, Season: 1, Episodes: []int{2, 3}, Absolute: []int{12, 13},
+			AirDate: "2026-03-14", Titles: []string{"Flood", strings.Repeat("Embers ", 20)}}
+		switch key {
+		case "file_pattern":
+			return mediafiles.FileName(s, facts)
+		case "daily_pattern":
+			ep.Order = mediafiles.OrderDaily
+		case "anime_pattern":
+			ep.Order = mediafiles.OrderAbsolute
+		}
+		return mediafiles.EpisodeFile(s, ep)
+	}
+	seen := 0
+	for _, c := range []struct {
+		list, prefix, field, key string
+		app                      Kind
+	}{
+		{"trashMovieFiles", "", "standardMovieFormat", "file_pattern", Radarr},
+		{"trashMovieFolders", "", "movieFolderFormat", "folder_pattern", Radarr},
+		{"trashShowFolders", "", "seriesFolderFormat", "show_folder_pattern", Sonarr},
+		{"trashSeasonFolder", "", "seasonFolderFormat", "season_folder_pattern", Sonarr},
+		{"trashEpisodes", "standard/", "standardEpisodeFormat", "episode_pattern", Sonarr},
+		{"trashEpisodes", "daily/", "dailyEpisodeFormat", "daily_pattern", Sonarr},
+		{"trashEpisodes", "anime/", "animeEpisodeFormat", "anime_pattern", Sonarr},
+	} {
+		for k, pat := range guide[c.list] {
+			if !strings.HasPrefix(k, c.prefix) {
+				continue
+			}
+			seen++
+			p, it := planNaming(t, c.app, map[string]any{c.field: pat})
+			got := it.Naming[c.key]
+			if got == "" {
+				t.Errorf("%s %s: not imported: %+v", c.list, k, p.NotMoved)
+				continue
+			}
+			if !strings.Contains(pat, "Custom") {
+				continue
+			}
+			theirs, ours := mediafiles.NamingDefaults(), mediafiles.NamingDefaults()
+			setNaming(&theirs, c.key, pat)
+			setNaming(&ours, c.key, got)
+			if a, b := names(theirs, c.key), names(ours, c.key); a != b {
+				t.Errorf("%s %s:\n theirs %q\n ours   %q", c.list, k, a, b)
+			}
+		}
+	}
+	want := 0
+	for _, list := range guide {
+		want += len(list)
+	}
+	if seen != want || want < 30 {
+		t.Fatalf("tried %d of %d patterns", seen, want)
+	}
+}
+
+// The running number is written as the import writes it: a range for several
+// episodes, and no zeros for an episode that has none.
+func TestNamingKeptRunningNumber(t *testing.T) {
+	for _, number := range []string{"{absolute:000}", "{[absolute:00]}"} {
+		for _, kept := range []string{" {[Custom Formats]}", ""} {
+			_, it := planNaming(t, Sonarr, map[string]any{"animeEpisodeFormat": "{Series Title} - S{season:00}E{episode:00} - " + number + kept})
+			s := mediafiles.NamingDefaults()
+			s.AnimePattern = it.Naming["anime_pattern"]
+			for _, c := range []struct {
+				numbers []int
+				want    string
+			}{{[]int{12, 13}, "012-013"}, {[]int{12, 0}, "012"}} {
+				f := mediafiles.EpisodeFacts{NameFacts: mediafiles.NameFacts{Title: "Copper Valley", Ext: ".mkv"}, Order: mediafiles.OrderAbsolute,
+					Season: 1, Episodes: []int{2, 3}, Absolute: c.numbers}
+				want := c.want
+				if strings.Contains(number, "[") {
+					want = "[" + want + "]"
+				}
+				if got := mediafiles.EpisodeFile(s, f); got != "Copper Valley - S01E02-E03 - "+want+".mkv" {
+					t.Errorf("%s%s %v: %q from %q", number, kept, c.numbers, got, s.AnimePattern)
+				}
+			}
+		}
+	}
+}
+
+// The guide's show name and cut episode name are written as they are there:
+// a year the name already has is not doubled, and a long episode name is cut
+// to the length asked.
+func TestNamingKeptGuideShowWords(t *testing.T) {
+	_, it := planNaming(t, Sonarr, map[string]any{"standardEpisodeFormat": "{Series CleanTitleWithoutYear} {(Series Year)} - S{season:00}E{episode:00} - {Episode CleanTitle:12}"})
+	s := mediafiles.NamingDefaults()
+	s.EpisodePattern = it.Naming["episode_pattern"]
+	f := mediafiles.EpisodeFacts{NameFacts: mediafiles.NameFacts{Title: "Doctor's Day (2005)", Year: 2005, Ext: ".mkv"}, Order: mediafiles.OrderAired,
+		Season: 1, Episodes: []int{1}, Titles: []string{"The Miller's Long Night"}}
+	if got, want := mediafiles.EpisodeFile(s, f), "Doctors Day (2005) - S01E01 - The Millers.mkv"; got != want {
+		t.Errorf("got %q, want %q", got, want)
 	}
 }
