@@ -2,7 +2,6 @@ package importer
 
 import (
 	"regexp"
-	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -18,14 +17,11 @@ var reTwoParts = regexp.MustCompile(`:\s+|\s+[-–—]\s+`)
 // name, and is never surer than likely (#2969).
 func grabbedSwappedName(c Candidate, p releasename.Result, t Target, names []string) (mediafiles.Match, bool) {
 	rp := releasename.Parse(t.ReleaseName, releasename.Hints{})
-	title, year := p.Title.Value, p.Year.Value
-	if strings.TrimSpace(title) == "" {
-		title = rp.Title.Value // the file names nothing: the release does
-	}
+	year := p.Year.Value
 	if year == 0 {
-		year = rp.Year.Value
+		year = rp.Year.Value // the file gives none: the release does
 	}
-	if t.Year == 0 || year != t.Year || !swappedName(title, names) || namesOther(c.Path, p, t.Others) {
+	if t.Year == 0 || year != t.Year || !swappedName(p.Title.Value, names) || namesOther(c.Path, p, t.Others) {
 		return mediafiles.Match{}, false
 	}
 	return mediafiles.Match{
