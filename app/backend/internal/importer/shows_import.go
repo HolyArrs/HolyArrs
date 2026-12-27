@@ -154,10 +154,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		plan, err = im.planShow(ctx, showJoin{&d, dr, &t, root, cands, ver, ti, items, slotOf, slots, early, dryRun, by})
-		if err != nil {
+		if err := im.joinWanted(ctx, showJoin{&d, dr, &t, root, cands, ver, ti, items, slotOf, slots, early, dryRun, by}); err != nil {
 			return nil, err
 		}
+		t.videosComing, t.seen = videosComing(d, cands, early), seenCands(d)
+		t.oneVideo = videoFiles(cands)+t.videosComing == 1
+		plan = PlanEpisodes(cands, t)
 	}
 	plan = append(plan, bad...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")

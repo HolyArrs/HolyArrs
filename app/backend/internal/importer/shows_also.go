@@ -46,28 +46,25 @@ func (im *Importer) doneEarly(ctx context.Context, d domain.Download, dr domain.
 	return placed && may && err == nil
 }
 
-// planShow plans a show download's files, the joining episodes included.
-func (im *Importer) planShow(ctx context.Context, j showJoin) ([]mediafiles.PlanStep, error) {
-	t := j.t
-	t.videosComing, t.seen = videosComing(*j.d, j.cands, j.early), seenCands(*j.d)
-	t.oneVideo = videoFiles(j.cands)+t.videosComing == 1
+// joinWanted adds the other missing episodes the files name to the download,
+// or in a dry run only to its plan (what a check plugin and Review see). An
+// import with no Slot waiting and none joining ends here.
+func (im *Importer) joinWanted(ctx context.Context, j showJoin) error {
 	may, err := im.mayJoin(ctx, *j.d, j.ti, j.early)
 	if err != nil {
-		return nil, err
+		return err
 	}
-	if may && t.ReleaseName != "" {
+	if may && j.t.ReleaseName != "" {
 		if err := im.join(ctx, j); err != nil {
-			return nil, err
+			return err
 		}
 	}
 	if !j.dryRun && !anyLive(j.slots) {
-		return nil, im.noneLive(ctx, *j.d, j.dr, j.early)
+		return im.noneLive(ctx, *j.d, j.dr, j.early)
 	}
-	return PlanEpisodes(j.cands, *t), nil
+	return nil
 }
 
-// join adds the episodes joining finds to the download, or in a dry run only
-// to its plan (what a check plugin and Review see).
 func (im *Importer) join(ctx context.Context, j showJoin) error {
 	open, err := openSlots(ctx, im.Store.Read(), j)
 	if err != nil || len(open) == 0 {
@@ -103,6 +100,7 @@ func (im *Importer) join(ctx context.Context, j showJoin) error {
 // found by its file's own numbers, not only as what the release was grabbed as.
 func joining(j showJoin, open map[int64]bool) []int64 {
 	probe := *j.t
+	probe.seen, probe.oneVideo = seenCands(*j.d), videoFiles(j.cands) == 1
 	probe.Episodes = wantedToo(j, slices.Collect(maps.Keys(open)))
 	sure := false
 	var more []int64
