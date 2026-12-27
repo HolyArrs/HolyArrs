@@ -130,7 +130,7 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 			return err
 		}
 		if was != source {
-			if err := forgetSeasonWordsTx(tx, titleID); err != nil {
+			if err := mediafiles.ForgetSeasonWordsTx(tx, titleID); err != nil {
 				return err
 			}
 		}
@@ -231,6 +231,10 @@ func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by d
 		if rerr := library.SetEpisodeGroup(ctx, s.Store, titleID, prev, by); rerr != nil {
 			return out, errors.Join(err, rerr)
 		}
+		return out, err
+	}
+	// The seasons are counted another way now.
+	if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.ForgetSeasonWordsTx(tx, titleID) }); err != nil {
 		return out, err
 	}
 	// Files that matched no episode by the old numbers may match by the

@@ -58,11 +58,9 @@ type TitleRef struct {
 	TagsOnly bool
 	// RuleTags are the tags of the Pick rules its looking Slots use; a tagged Source sharing one also serves the title.
 	RuleTags []string
-	// SeasonNames are the names of the show's seasons that are real names
-	// ("Rising"), by season number; "Season 2" and "Specials" are left out.
-	// Releases may name a season this way instead of "S02".
+	// SeasonNames are the names of the show's seasons that are real names ("Rising"), by season number; "Season 2" and
+	// "Specials" are left out. Releases may use them instead of "S02". SeasonWords are other names a person gave.
 	SeasonNames map[int]string
-	// SeasonWords are the other names a person gave those seasons.
 	SeasonWords map[int][]string
 }
 

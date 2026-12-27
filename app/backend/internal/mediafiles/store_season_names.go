@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"context"
+	"database/sql"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -52,4 +53,12 @@ func showWhere(ctx context.Context, q database.Lister, where string, id int64) T
 		return TitleRef{Kind: "show"}
 	}
 	return WithSeasonNames(ctx, q, TitleRef{ID: ts[0].ID, Name: ts[0].SearchName(), Aliases: ts[0].SearchAliases(), Kind: "show"})
+}
+
+// ForgetSeasonWordsTx drops the names a person gave a show's seasons. It runs
+// when the details come from another source or in another episode order, which
+// may count the seasons another way: a name left on the wrong season would bring wrong episodes.
+func ForgetSeasonWordsTx(tx *sql.Tx, titleID int64) error {
+	_, err := tx.Exec("UPDATE parts SET other_names = '[]' WHERE title_id = ? AND kind = 'season' AND other_names != '[]'", titleID)
+	return err
 }

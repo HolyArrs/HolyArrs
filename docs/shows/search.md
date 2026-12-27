@@ -54,7 +54,7 @@ Some releases name an arc and count from 1, such as `Big Bang Mission 05`, where
 2. Next to **Search names**, press **Change**.
 3. Type up to 3 names, without the show's name, and press **Save**.
 
-HolyArrs then searches for the show's name with each of them, and reads `Big Bang Mission 05` as episode 5 of that season. The numbers must count from the start of the season. A name can belong to one season only. The names go when you change the show's match or its details source, because its seasons may be counted another way.
+HolyArrs then searches for the show's name with each of them, and reads `Big Bang Mission 05` as episode 5 of that season. The numbers must count from the start of the season. A name can belong to one season only. The names go when you change the show's match, its details source or its episode order, because its seasons may be counted another way.
 
 :::tip
 **Turn down** on an episode's list turns the release down for that episode only. On a season's list it covers every episode the release holds.

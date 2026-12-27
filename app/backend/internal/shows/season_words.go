@@ -54,11 +54,3 @@ func (s *Service) SetSeasonWords(ctx context.Context, titleID int64, number int,
 		GroupKey: library.GroupKey(titleID)})
 	return nil
 }
-
-// forgetSeasonWordsTx drops them when the details come from another source,
-// which may count the seasons another way: a name left on the wrong season
-// would bring wrong episodes.
-func forgetSeasonWordsTx(tx *sql.Tx, titleID int64) error {
-	_, err := tx.Exec("UPDATE parts SET other_names = '[]' WHERE title_id = ? AND kind = 'season' AND other_names != '[]'", titleID)
-	return err
-}
