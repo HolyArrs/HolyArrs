@@ -16,15 +16,20 @@ function store(): Storage | undefined {
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 const typed = new Set<Field>();
 
-/** Remembers the fields somebody filled in or ticked: some forms have their own Save button and no bar that says there are unsaved changes. Search fields hold nothing to lose. Returns the stop function. */
+/** Remembers the fields somebody filled in or ticked: some forms have their own Save button and no bar that says there are unsaved changes. What a form sent is no longer unsaved, a switch or list outside a form saves by itself, and search fields hold nothing to lose. Returns the stop function. */
 export function noteTyping(): () => void {
 	const note = (e: Event) => {
 		const f = e.target as Field | null;
-		if (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) && !/^(search|button|submit)$/.test(f.type) && f.getAttribute('role') !== 'combobox') typed.add(f);
+		if (f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) && !/^(search|button|submit)$/.test(f.type) && f.getAttribute('role') !== 'combobox' && (f.form || !/^(checkbox|radio|select)/.test(f.type))) typed.add(f);
+	};
+	const sent = (e: Event) => {
+		for (const f of typed) if (f.form === e.target) typed.delete(f);
 	};
 	document.addEventListener('input', note, true);
+	document.addEventListener('submit', sent, true);
 	return () => {
 		document.removeEventListener('input', note, true);
+		document.removeEventListener('submit', sent, true);
 		typed.clear();
 	};
 }

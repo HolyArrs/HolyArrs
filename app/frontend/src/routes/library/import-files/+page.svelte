@@ -310,7 +310,7 @@
 	</section>
 
 	{#if scan}
-		<section class="tp-sheet tp-pad" aria-labelledby="h-files" data-testid="import-files">
+		<section class="tp-sheet tp-pad" aria-labelledby="h-files" data-unsaved data-testid="import-files">
 			<h2 id="h-files" class="h2">{tr('library.byHand.step2')}</h2>
 			{#if !files.length}
 				<EmptyState compact icon="folder" title={tr('library.byHand.noFiles')} text={tr('library.byHand.noFilesHint')} />

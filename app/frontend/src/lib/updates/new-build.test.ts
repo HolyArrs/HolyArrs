@@ -39,22 +39,39 @@ describe('a page older than the server', () => {
 });
 
 describe('fields somebody filled in or ticked', () => {
-	it('count until they are gone, search fields never', () => {
-		let note: (e: unknown) => void = () => {};
-		const free = { activeElement: null, fullscreenElement: null, querySelector: () => null, querySelectorAll: () => [] } as unknown as Document;
-		vi.stubGlobal('document', { addEventListener: (_: string, f: typeof note) => (note = f), removeEventListener: () => {} });
-		const stop = noteTyping();
-		const field = (over: object) => ({ tagName: 'INPUT', type: 'text', value: 'x', isConnected: true, getAttribute: () => null, ...over });
-		note({ target: field({ type: 'search' }) });
-		expect(inTheMiddle(free)).toBe(false);
-		const box = field({ type: 'checkbox', value: 'on' });
-		note({ target: box });
+	const free = { activeElement: null, fullscreenElement: null, querySelector: () => null, querySelectorAll: () => [] } as unknown as Document;
+	const form = {};
+	const field = (over: object = {}) => ({ tagName: 'INPUT', type: 'text', value: 'x', isConnected: true, form: null, getAttribute: () => null, ...over });
+	const on: Record<string, (e: unknown) => void> = {};
+	let stop = () => {};
+	beforeEach(() => {
+		vi.stubGlobal('document', { addEventListener: (n: string, f: (e: unknown) => void) => (on[n] = f), removeEventListener: () => {} });
+		stop = noteTyping();
+	});
+	afterEach(() => stop());
+
+	it.each([
+		['text', {}, true],
+		['text in a form', { form }, true],
+		['a tick in a form', { form, type: 'checkbox', value: 'on' }, true],
+		['a switch that saves by itself', { type: 'checkbox', value: 'on' }, false],
+		['a list that saves by itself', { tagName: 'SELECT', type: 'select-one' }, false],
+		['a search', { type: 'search' }, false],
+		['an emptied field', { value: '' }, false]
+	])('%s', (_name, over, busy) => {
+		on.input({ target: field(over) });
+		expect(inTheMiddle(free)).toBe(busy);
+	});
+	it('count until the form is sent or they leave the page', () => {
+		on.input({ target: field({ form }) });
+		on.submit({ target: {} });
 		expect(inTheMiddle(free)).toBe(true);
-		box.isConnected = false;
+		on.submit({ target: form });
 		expect(inTheMiddle(free)).toBe(false);
-		note({ target: field({ tagName: 'TEXTAREA', value: '' }) });
+		const gone = field();
+		on.input({ target: gone });
+		gone.isConnected = false;
 		expect(inTheMiddle(free)).toBe(false);
-		stop();
 	});
 });
 

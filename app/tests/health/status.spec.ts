@@ -436,25 +436,33 @@ test('status: an update cut off by a proxy offers a way out', async ({ browser }
 
 // Another person's update: a page with text somebody filled in, even once the
 // field is left, stays theirs. One with nothing to lose shows the screen.
-for (const filled of [true, false]) {
-	test(`status: another person's update ${filled ? 'leaves filled in text alone' : 'shows on a free page'}`, async ({ browser }) => {
+for (const [doing, name] of [['typed', 'leaves filled in text alone'], ['matched', 'leaves matches made by hand alone'], ['nothing', 'shows on a free page']]) {
+	test(`status: another person's update ${name}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width: 1280, height: 844 }, reducedMotion: 'reduce' })).newPage();
 		await signIn(page, owner());
 		let tell = false;
 		await page.route(/\/live(\?|$)/, (route) => (tell ? route.fulfill({ contentType: 'text/event-stream', body: 'id: x-1\ndata: {"topic":"update","data":{"from":"1.3.0","to":"1.3.1","back":false}}\n\n' }) : route.abort()));
 		await page.route('**/api/v1/app/update/install*', (route) => route.fulfill({ json: { available: true, mode: 'off', mode_locked: false, check_on: true, source: 'image', launch: {}, running: '1.3.0', installing: true, progress: { phase: 'restarting', version: '1.3.1' } } }));
-		await page.goto('/settings/library-folders');
-		await page.waitForLoadState('networkidle');
-		// This form has a Save button of its own, and no bar that says there are unsaved changes.
 		const field = page.locator('#if-paths');
-		await expect(field).toBeEditable();
-		if (filled) await field.fill('/media/extra');
+		if (doing === 'matched') {
+			// Import files by hand: the matches live only on the page.
+			await page.route('**/api/v1/manual-import/scan', (route) => route.fulfill({ json: { path: '/dl', more: false, files: [{ path: '/dl/Copper.Valley.S01E02.mkv', name: 'Copper.Valley.S01E02.mkv', size: 10, kind: 'video', guess: { title_id: 7, title_name: 'Copper Valley', title_kind: 'show', year: 2025, version_id: 3, season: 1, episode: 2, confidence: 1 } }] } }));
+			await page.goto('/library/import-files?path=/dl');
+			await expect(page.getByTestId('import-file')).toContainText('Copper Valley');
+		} else {
+			// This form has a Save button of its own, and no bar that says there are unsaved changes.
+			await page.goto('/settings/library-folders');
+			await page.waitForLoadState('networkidle');
+			await expect(field).toBeEditable();
+			if (doing === 'typed') await field.fill('/media/extra');
+		}
 		await page.locator('h1').first().click();
 		tell = true;
-		if (filled) {
+		if (doing !== 'nothing') {
 			await page.waitForTimeout(6_000);
 			await expect(page.getByTestId('update-screen')).toBeHidden();
-			await expect(field).toHaveValue('/media/extra');
+			if (doing === 'typed') await expect(field).toHaveValue('/media/extra');
+			else await expect(page.getByTestId('import-file')).toContainText('Copper Valley');
 		} else await expect(page.getByTestId('update-screen')).toBeVisible({ timeout: 15_000 });
 		await page.context().close();
 	});
