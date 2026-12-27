@@ -106,17 +106,17 @@ func TestUndoTidyLeavesKnownSubtitles(t *testing.T) {
 	}
 }
 
-// Another cut in the same folder that the Library does not know goes back
-// with its own files; the adopted one keeps its own.
-func TestUndoTidyPutsAnUnknownCutBack(t *testing.T) {
+// Another cut in the folder of an adopted movie stays beside it with its own
+// files, whether the Library has a record of it or not.
+func TestUndoTidyLeavesTheOtherCut(t *testing.T) {
 	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995).nfo", "Heat (1995)-Cut.mkv", "Heat (1995)-Cut.nfo")
 	tidyExec(t, s, "DELETE FROM files WHERE relative_path != 'Heat (1995)/Heat (1995).mkv'")
 	res, err := UndoTidy(context.Background(), s, lf.ID, domain.System)
-	if err != nil || res.Moved != 3 || len(res.Failed) != 2 {
+	if err != nil || res.Moved != 1 || len(res.Failed) != 4 || failedWhy(res)["Heat (1995)/Heat (1995)-Cut.mkv"] != tidyWithLibrary {
 		t.Fatalf("undo %+v %v", res, err)
 	}
-	for _, n := range []string{"Heat (1995)-Cut.mkv", "Heat (1995)-Cut.nfo", "Heat (1995)/Heat (1995).mkv", "Heat (1995)/Heat (1995).nfo"} {
-		if !exists(filepath.Join(lf.Path, filepath.FromSlash(n))) {
+	for _, n := range []string{"Heat (1995).mkv", "Heat (1995).nfo", "Heat (1995)-Cut.mkv", "Heat (1995)-Cut.nfo"} {
+		if !exists(filepath.Join(lf.Path, "Heat (1995)", n)) {
 			t.Fatalf("%s is not there", n)
 		}
 	}
@@ -212,17 +212,14 @@ func TestUndoTidyForgetsASideFileThatIsGone(t *testing.T) {
 	}
 }
 
-// Two videos that differ only in their extension: the side files stay with
-// the one the Library knows.
-func TestUndoTidyKeepsSideFilesWithTheKnownOfTwoExtensions(t *testing.T) {
+// Two videos that differ only in their extension stay together, and so do the
+// side files, whichever of the two the Library knows.
+func TestUndoTidyKeepsTwoExtensionsTogether(t *testing.T) {
 	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995).m2ts", "Heat (1995).nfo")
 	tidyExec(t, s, "DELETE FROM files WHERE relative_path != 'Heat (1995)/Heat (1995).mkv'")
 	res, err := UndoTidy(context.Background(), s, lf.ID, domain.System)
-	if err != nil || res.Moved != 2 || failedWhy(res)["Heat (1995)/Heat (1995).nfo"] != tidyWithLibrary {
+	if err != nil || res.Moved != 1 || failedWhy(res)["Heat (1995)/Heat (1995).nfo"] != tidyWithLibrary || !exists(filepath.Join(lf.Path, "Heat (1995)", "Heat (1995).m2ts")) {
 		t.Fatalf("undo %+v %v", res, err)
-	}
-	if !exists(filepath.Join(lf.Path, "Heat (1995).m2ts")) || !exists(filepath.Join(lf.Path, "Heat (1995)", "Heat (1995).nfo")) {
-		t.Fatal("the .nfo left the movie the Library knows")
 	}
 }
 

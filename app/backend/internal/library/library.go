@@ -8,6 +8,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
 	"path"
 	"path/filepath"
 	"strconv"
@@ -99,6 +100,9 @@ type Adoption struct {
 	Size         int64
 	MediaInfo    map[string]any
 }
+
+// errAdoptMoved says a tidy, an undo or a person moved the file after the scan.
+var errAdoptMoved = errors.New("this file moved since the scan; scan again to see where it is now")
 
 // GateDefaults are the Release gate settings for new movies.
 type GateDefaults struct {
@@ -358,6 +362,11 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		return 0, err
 	}
 	defer unlock()
+	if opt.Adopt != nil && opt.Adopt.File != "" {
+		if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File))); errors.Is(err, os.ErrNotExist) {
+			return 0, errAdoptMoved
+		}
+	}
 	var titleID int64
 	err = s.Write(ctx, func(tx *sql.Tx) error {
 		if opt.Adopt != nil && opt.Adopt.SharedFolder {

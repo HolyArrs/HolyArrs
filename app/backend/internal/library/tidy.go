@@ -60,7 +60,8 @@ type TidyPlan struct {
 	Blocked         []TidyMove `json:"blocked"`
 	Unmatched       []string   `json:"unmatched"`
 	Hash            string     `json:"hash"`
-	// UndoFiles is how many files the last tidy moved that Undo puts back.
+	// UndoFiles is how many files the last tidy moved that Undo can put back
+	// now: not the ones in the Library, nor the ones that are not there.
 	UndoFiles int `json:"undo_files"`
 }
 
@@ -131,7 +132,15 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 	p := planTidy(ns, lf.Path, owned, lf.Flat)
 	p.LibraryFolderID = lf.ID
 	if u, ok := readTidyUndo(ctx, db, lf.ID); ok {
-		p.UndoFiles = len(u.Moved)
+		stays, err := tidyStays(ctx, db, lf, u.Moved)
+		if err != nil {
+			return TidyPlan{}, err
+		}
+		for _, f := range u.Moved {
+			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); err == nil && stays[f.To] == "" {
+				p.UndoFiles++
+			}
+		}
 	}
 	return p, nil
 }
@@ -264,7 +273,7 @@ func tidyHash(moves []TidyMove) string {
 func ApplyTidy(ctx context.Context, st *database.Store, folderID int64, hash string, by database.Actor) (TidyResult, error) {
 	tidyMu.Lock()
 	defer tidyMu.Unlock()
-	// No adoption or import may take a file between the plan and its move.
+	// No import, removal or adoption works on a file while it moves.
 	unlock, err := st.LockFilesCtx(ctx)
 	if err != nil {
 		return TidyResult{}, err
@@ -403,55 +412,23 @@ const (
 
 // tidyStays names the moved files, by their new place, that Undo must leave:
 // the ones the Library has since taken in, which would go missing, and the
-// subtitles, .nfo, pictures, trailers and samples that belong to them.
+// others in the folder of such a movie, whatever they are called (subtitles,
+// .nfo, pictures, trailers, samples, another cut).
 func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, moved []TidyFile) (map[string]string, error) {
 	fold := FoldsCase(lf.Path)
 	known, err := tidyKnown(ctx, db, lf.ID, fold)
 	if err != nil {
 		return nil, err
 	}
-	// A tidy can give a trailer with another extension the movie's own name, so its
-	// old name counts too.
-	extra := func(key string, f TidyFile) bool {
-		return movieExtraIn(path.Dir(key), path.Base(key)) || movieExtraIn(path.Dir(key), path.Base(f.From))
-	}
-	// The videos of each folder: the known ones and the ones the tidy moved that
-	// are still there, the known first. One that got a new name must not claim the
-	// files the renamed movie left behind, and an extra is no movie of its own.
-	videos, inLibrary := map[string][]string{}, map[string]bool{}
-	add := func(key string) {
-		if videoExt[strings.ToLower(path.Ext(key))] {
-			videos[path.Dir(key)] = append(videos[path.Dir(key)], path.Base(key))
-			inLibrary[path.Dir(key)] = inLibrary[path.Dir(key)] || known[key]
-		}
-	}
+	inLibrary := map[string]bool{}
 	for key := range known {
-		add(key)
-	}
-	for _, f := range moved {
-		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) && !extra(key, f) {
-			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); !errors.Is(err, os.ErrNotExist) {
-				add(key)
-			}
-		}
+		inLibrary[path.Dir(key)] = true
 	}
 	out := map[string]string{}
 	for _, f := range moved {
-		key := FolderKey(f.To, fold)
-		dir, name := path.Dir(key), path.Base(key)
-		if known[key] {
+		if key := FolderKey(f.To, fold); known[key] {
 			out[f.To] = tidyInLibrary
-			continue
-		}
-		if videoExt[strings.ToLower(path.Ext(key))] && !extra(key, f) || !inLibrary[dir] {
-			continue
-		}
-		// A file named after no video there goes with the movie of the folder.
-		stay := true
-		for v := range companionsOf(videos[dir], []string{name}) {
-			stay = known[path.Join(dir, v)]
-		}
-		if stay {
+		} else if inLibrary[path.Dir(key)] {
 			out[f.To] = tidyWithLibrary
 		}
 	}

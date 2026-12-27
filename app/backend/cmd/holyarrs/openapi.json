@@ -21027,7 +21027,7 @@
     },
     "/api/v1/library-folders/{id}/tidy/undo": {
       "post": {
-        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed; undo can be tried again for it. 409 when there is nothing to undo.",
+        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed, and so does one that is in the Library now, with its subtitles, .nfo and pictures; undo can be tried again for them. A file that is no longer where the tidy put it is listed once. 409 when there is nothing to undo.",
         "operationId": "undoTidy",
         "parameters": [
           {
