@@ -22,6 +22,7 @@ type nowWorld struct {
 	*world
 	in       *updates.Installer
 	rel      *release
+	v        *volume
 	restarts *atomic.Int32
 	told     chan updates.Progress
 }
@@ -47,7 +48,7 @@ func newNow(t *testing.T, extra string) nowWorld {
 	}
 	file := rel.channel("").Files[updates.Platform()]
 	srv.set(k, 3, "v1.3.0", extra+fmt.Sprintf(`,"files":{%q:{"url":"https://github.com/HolyArrs/HolyArrs/releases/download/1.3.0/holyarrs","size":%d,"sha256":%q}}`, updates.Platform(), file.Size, file.SHA256))
-	return nowWorld{w, in, rel, n, told}
+	return nowWorld{w, in, rel, v, n, told}
 }
 
 func (w nowWorld) press(t *testing.T) (int, updates.InstallView) {
@@ -261,5 +262,66 @@ func TestUpdateNowFollowsTheOwnFeed(t *testing.T) {
 	waitFor(t, "restarting", w.settled)
 	if w.restarts.Load() != 1 {
 		t.Fatalf("restarts %d: %+v", w.restarts.Load(), w.in.Progress())
+	}
+}
+
+// A version this install went back from: Automatic leaves it alone, a person
+// who presses Update gets it, and the launcher then starts it.
+func TestUpdateNowAfterGoingBack(t *testing.T) {
+	for name, c := range map[string]struct {
+		chosen bool
+		says   string
+	}{"chosen": {true, "chosen"}, "did not start": {false, "failed"}} {
+		t.Run(name, func(t *testing.T) {
+			w := newNow(t, `,"auto_update_safe":true`)
+			ctx := context.Background()
+			w.v.set("skip.json", []string{"v1.3.0"})
+			w.v.set("status.json", updates.LaunchStatus{Rollback: "v1.3.0 -> v1.1.0", Chosen: c.chosen, Left: "v1.3.0", To: "v1.1.0"})
+			if err := w.e.SetMode(ctx, updates.ModeAuto); err != nil {
+				t.Fatal(err)
+			}
+			if i := w.e.CheckUpdate(ctx); !i.Newer {
+				t.Fatalf("no longer said to be newer: %+v", i)
+			}
+			time.Sleep(100 * time.Millisecond)
+			if w.rel.hits.Load() != 0 || w.restarts.Load() != 0 {
+				t.Fatal("Automatic took a version that was left")
+			}
+			h := &updates.Handlers{Checker: w.e}
+			if got := h.View(ctx).Skipped; got != c.says {
+				t.Fatalf("says %q, want %q", got, c.says)
+			}
+			// It stops before the switch: Automatic still leaves it alone.
+			w.in.IdleWait, w.in.Busy = time.Millisecond, func() string { return "2 imports" }
+			w.press(t)
+			waitFor(t, "an end", func() bool { return !w.in.Installing() })
+			w.e.CheckUpdate(ctx)
+			time.Sleep(100 * time.Millisecond)
+			if h.View(ctx).Skipped != c.says || w.restarts.Load() != 0 {
+				t.Fatal("a stopped update took it off the list")
+			}
+			w.in.Busy = nil
+			w.press(t)
+			waitFor(t, "restarting", w.settled)
+			if w.restarts.Load() != 1 {
+				t.Fatalf("restarts %d: %+v", w.restarts.Load(), w.in.Progress())
+			}
+			l := w.v.launcher()
+			l.ImageVersion, l.Keys = "v1.1.0", w.in.Keys
+			if cur, ok := l.Pick(); !ok || cur.Version != "v1.3.0" {
+				t.Fatalf("launcher picked %+v %v", cur, ok)
+			}
+		})
+	}
+}
+
+// A withdrawn version stays impossible, also for a person.
+func TestUpdateNowNeverTakesAWithdrawnVersion(t *testing.T) {
+	w := newNow(t, "")
+	w.v.set("skip.json", []string{"v1.3.0"})
+	n := 0
+	in := w.v.installer(&n)
+	if err := in.Prepare(context.Background(), &updates.List{Revoked: []string{"1.3.0"}}, nil, nil, w.rel.channel("1.3.0")); err == nil || !strings.Contains(err.Error(), "withdrawn") {
+		t.Fatalf("withdrawn: %v", err)
 	}
 }

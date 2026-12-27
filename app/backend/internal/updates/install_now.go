@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"slices"
 )
 
 // errPreparing says another download is under way.
@@ -140,4 +141,16 @@ func (in *Installer) Installing() bool {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	return in.installing || in.wanted
+}
+
+// skipped says why Automatic leaves version alone: "" when it doesn't.
+func (in *Installer) skipped(version string) string {
+	f := in.folder()
+	if version == "" || !slices.ContainsFunc(f.skip(), func(s string) bool { return sameVersion(s, version) }) {
+		return ""
+	}
+	if s := f.status(); !s.Chosen && sameVersion(s.Left, version) {
+		return "failed"
+	}
+	return "chosen"
 }

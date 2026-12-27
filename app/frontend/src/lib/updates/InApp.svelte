@@ -126,7 +126,7 @@
 	});
 	$effect(() => {
 		const on = !!flow.run && !flow.run.end;
-		const ok = on || (!!view && canAct && session.can('users') && canInstall(view, latest));
+		const ok = on || (!!view && canAct && session.can('users') && canInstall(view));
 		const r = { down: !!view?.ready, busy: on, says: on ? phaseSays : '', install: () => void startUpdate(latest) };
 		onready?.(ok ? r : null);
 	});

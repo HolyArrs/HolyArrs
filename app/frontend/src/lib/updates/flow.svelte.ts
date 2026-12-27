@@ -32,6 +32,8 @@ export type Run = {
 	end: string;
 	/** Another person's update, on a page that may not read its steps. */
 	guest: boolean;
+	/** When the last going back was, as this began. */
+	note?: string;
 	at: number;
 };
 
@@ -65,9 +67,14 @@ export async function startUpdate(latest?: string): Promise<void> {
 		if (same(v.running, latest)) return arrive(v.running, false);
 		if (v.installing) return follow(v);
 		const version = v.ready || latest;
-		if (!version || !canInstall(v, version)) return void (await openTab());
-		const once = v.ready && v.one_way ? `\n\n${t('updates.inApp.oneWay')}` : '';
-		if (!(await ask(t('updates.flow.ask', { version: plainVersion(version) }) + once, { yes: t('health.sx.update') }))) return;
+		if (!version || !canInstall(v)) return void (await openTab());
+		flow.view = v;
+		const said = [
+			t('updates.flow.ask', { version: plainVersion(version) }),
+			v.skipped ? t(v.skipped === 'failed' ? 'updates.flow.askFailed' : 'updates.flow.askLeft', { version: plainVersion(version) }) : '',
+			v.ready && v.one_way ? t('updates.inApp.oneWay') : ''
+		];
+		if (!(await ask(said.filter(Boolean).join('\n\n'), { yes: t('health.sx.update'), danger: v.skipped === 'failed' }))) return;
 		await openTab();
 		await press(v.running, version);
 	} finally {
@@ -95,6 +102,7 @@ async function press(from: string, version: string): Promise<void> {
 export function follow(v: InstallView): void {
 	if (flow.run && !flow.run.end) return;
 	const back = !!v.progress.back;
+	flow.view = v;
 	begin(v.running, (back ? v.previous : v.progress.version) ?? '', back);
 	take(v);
 }
@@ -114,7 +122,7 @@ export function told(x: unknown): void {
 
 function begin(from: string, to: string, back: boolean, guest = false): void {
 	const step: StepId = back || guest ? 'restarting' : 'downloading';
-	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, at: Date.now() };
+	flow.run = { from, to, back, step, seen: [], what: '', got: 0, size: 0, away: '', awayAt: 0, hidden: false, why: '', end: '', guest, note: flow.view?.launch.rollback_at, at: Date.now() };
 	document.addEventListener('visibilitychange', look);
 	next(EVERY);
 }

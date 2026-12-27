@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { awayFrom, canInstall, stepList, stepOf, verdict, type InstallView } from './steps.ts';
 
 const view = (over: Partial<InstallView> = {}): InstallView => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'image', launch: {}, progress: { phase: 'idle' }, running: '1.4.16', ...over });
-const run = { from: '1.4.16', to: '1.4.17' };
+const run = { from: '1.4.16', to: '1.4.17', note: 'old' };
 
 describe('what an answer means for an update', () => {
 	it.each([
@@ -12,8 +12,9 @@ describe('what an answer means for an update', () => {
 		['the new version answers, with a v', { running: 'v1.4.17' }, 'done'],
 		['the same version, with a v', { running: 'v1.4.16', installing: true }, 'on'],
 		['it stopped', { progress: { phase: 'failed', message: 'no room' } }, 'failed'],
-		['the launcher went back', { launch: { rollback: '1.4.17 -> 1.4.16: it did not start properly', left: '1.4.17' } }, 'rolled-back'],
-		['an older going back does not count', { launch: { rollback: 'x', left: '1.4.12' } }, 'cut'],
+		['the launcher went back', { launch: { rollback: '1.4.17 -> 1.4.16: it did not start properly', rollback_at: 'new', left: '1.4.17' } }, 'rolled-back'],
+		['it went back from this one before, not now', { launch: { rollback: '1.4.17 -> 1.4.16: the owner chose to go back', rollback_at: 'old', left: '1.4.17' } }, 'cut'],
+		['an older going back does not count', { launch: { rollback: 'x', rollback_at: 'new', left: '1.4.12' } }, 'cut'],
 		['nobody can go back from it', { ready: '1.4.17', one_way: true, progress: { phase: 'ready' } }, 'one-way'],
 		['restarted before it was done', {}, 'cut']
 	] as [string, Partial<InstallView>, string][])('%s', (_name, over, is) => {
@@ -29,10 +30,9 @@ describe('where Update is offered', () => {
 		['HOLYARRS_UPDATES=ask', { mode_locked: true }, true],
 		['a build without the updater', { available: false }, false],
 		['the check is off or offline', { check_on: false }, false],
-		['this install went back from it', { launch: { left: '1.4.17' } }, false],
-		['it went back from an older one', { launch: { left: '1.4.12' } }, true]
+		['this install went back from it', { launch: { left: '1.4.17' }, skipped: 'chosen' }, true]
 	] as [string, Partial<InstallView>, boolean][])('%s', (_name, over, ok) => {
-		expect(canInstall(view(over), '1.4.17')).toBe(ok);
+		expect(canInstall(view(over))).toBe(ok);
 	});
 });
 

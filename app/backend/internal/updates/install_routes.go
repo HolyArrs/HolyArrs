@@ -33,6 +33,10 @@ type InstallView struct {
 	// Ready is the downloaded, checked version waiting for "Update now".
 	Ready  string `json:"ready,omitempty"`
 	OneWay bool   `json:"one_way,omitempty"`
+	// Skipped says this install went back from the newest version, which then
+	// installs only when a person asks for it: "chosen" when somebody pressed
+	// Go back, "failed" when it did not start.
+	Skipped string `json:"skipped,omitempty"`
 	// Installing says an update or going back runs now, not only a download.
 	Installing bool   `json:"installing,omitempty"`
 	Running    string `json:"running"`
@@ -58,6 +62,7 @@ func (h *Handlers) View(ctx context.Context) InstallView {
 		if v.Previous != "" {
 			v.Source = "update"
 		}
+		v.Skipped = in.skipped(c.Update(ctx).Latest)
 		if ch, ok := in.Staged(); ok {
 			v.Ready, v.OneWay = ch.Version, ch.OneWay
 		}

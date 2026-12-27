@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"time"
 )
@@ -106,10 +107,15 @@ func (in *Installer) Prepare(ctx context.Context, l *List, data, sig []byte, c C
 	if err := in.keepList(data, sig); err != nil {
 		return err
 	}
-	if why := whyNot(l, c, in.Version, in.folder().skip()); why != "" {
+	skip := in.folder().skip()
+	in.mu.Lock()
+	if in.wanted {
+		skip = nil // a person may want a version this install went back from
+	}
+	if why := whyNot(l, c, in.Version, skip); why != "" {
+		in.mu.Unlock()
 		return errors.New(why)
 	}
-	in.mu.Lock()
 	if (in.staged != nil && in.staged.Version == c.Version) || in.installing {
 		in.mu.Unlock()
 		return nil
@@ -229,6 +235,15 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 		if err := in.copyDB(f, st.Version); err != nil {
 			return err
 		}
+	}
+	// Only now: until the switch, Automatic goes on leaving it alone.
+	if slices.Contains(f.skip(), st.Version) {
+		f.dropSkip(st.Version)
+		defer func() {
+			if err != nil {
+				_ = f.addSkip(st.Version)
+			}
+		}()
 	}
 	var cur Installed
 	if f.read(currentFile, &cur) && cur.Version == in.Version {

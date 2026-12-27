@@ -12,10 +12,12 @@ export type InstallView = {
 	offline?: boolean;
 	source: 'image' | 'update';
 	previous?: string;
-	launch: { rollback?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
+	launch: { rollback?: string; rollback_at?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
 	progress: Progress;
 	ready?: string;
 	one_way?: boolean;
+	/** This install went back from the newest version: a person did ('chosen'), or it didn't start ('failed'). */
+	skipped?: 'chosen' | 'failed';
 	/** An update or going back runs now, not only a download. */
 	installing?: boolean;
 	running: string;
@@ -23,19 +25,19 @@ export type InstallView = {
 
 export const same = (a: string | undefined, b: string | undefined) => !!a && !!b && plainVersion(a) === plainVersion(b);
 
-/** Whether Update can install `version` here. Not in a build without the updater, not with HOLYARRS_UPDATES=off, and not a version this install went back from. */
-export function canInstall(v: InstallView, version: string | undefined): boolean {
-	return v.available && v.check_on && !(v.mode_locked && v.mode === 'off') && !same(v.launch.left, version);
+/** Whether Update can install here: not in a build without the updater, and not with HOLYARRS_UPDATES=off. */
+export function canInstall(v: InstallView): boolean {
+	return v.available && v.check_on && !(v.mode_locked && v.mode === 'off');
 }
 
 export type Verdict = { is: 'on' | 'done' | 'one-way' | 'cut' } | { is: 'failed'; why: string } | { is: 'rolled-back'; why: string };
 
-/** What an answer means for an update from `from` to `to` that the page follows. */
-export function verdict(run: { from: string; to: string }, v: InstallView): Verdict {
+/** What an answer means for an update the page follows. `note` is when the last going back was as it began: only a newer one is about this update. */
+export function verdict(run: { from: string; to: string; note?: string }, v: InstallView): Verdict {
 	if (!same(v.running, run.from)) return { is: 'done' };
 	if (v.progress.phase === 'failed') return { is: 'failed', why: v.progress.message ?? '' };
 	if (v.installing) return { is: 'on' };
-	if (v.launch.rollback && same(v.launch.left, run.to)) return { is: 'rolled-back', why: v.launch.rollback };
+	if (v.launch.rollback && v.launch.rollback_at !== run.note && same(v.launch.left, run.to)) return { is: 'rolled-back', why: v.launch.rollback };
 	if (v.ready && v.one_way) return { is: 'one-way' };
 	return { is: 'cut' };
 }
