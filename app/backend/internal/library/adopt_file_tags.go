@@ -5,6 +5,9 @@ import (
 	"path"
 	"slices"
 	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // taggedLookup is the name a movie folder is looked up by. When the folder's
@@ -41,11 +44,11 @@ func libraryFirst(ctx context.Context, db Reader, folderID int64, ms []AdoptMatc
 		if err != nil || id == 0 {
 			continue
 		}
-		var here int
-		if db.QueryRowContext(ctx, "SELECT count(*) FROM versions WHERE title_id = ? AND library_folder_id = ?", id, folderID).Scan(&here) != nil || at >= 0 {
+		here, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ? AND library_folder_id = ?", id, folderID)
+		if err != nil || at >= 0 {
 			return
 		}
-		if here == 0 {
+		if len(here) == 0 {
 			at = i
 		}
 	}
