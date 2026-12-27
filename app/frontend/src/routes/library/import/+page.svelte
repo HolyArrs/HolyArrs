@@ -13,7 +13,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
+	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -37,6 +37,7 @@
 	let scanning = $state(false);
 	let job = $state<JobView | null>(null);
 	let plan = $state<AdoptPlan | null>(null);
+	let tidyFailed = $state<TidyResult['failed']>([]);
 	/** The movie (TMDB id) or show ("<source>:<id>") chosen for each folder. */
 	let sel = $state<Record<string, string>>({});
 	/** Movies, shows or artists picked by a lookup, by id, to show what was chosen. */
@@ -354,8 +355,10 @@
 		);
 	}
 
-	async function scan(after = '') {
+	// tidied: the scan right after a tidy or its undo keeps the list of the files that stayed.
+	async function scan(after = '', tidied = false) {
 		if (!folderId) return;
+		if (!tidied) tidyFailed = [];
 		scanFrom = after;
 		retryFrom = null;
 		cut = null;
@@ -622,7 +625,7 @@
 			</p>
 			{#if fail}<p class="notice bad" role="alert" data-testid="scan-warning">{t(fail.all ? 'library.import.lookFailAll' : 'library.import.lookFailSome', { n: fail.n.toLocaleString(appLocale()), total: fail.of.toLocaleString(appLocale()) })}</p>
 			{:else if plan.warning}<p class="notice bad" role="alert" data-testid="scan-warning">{serverWords(plan.warning)}</p>{/if}
-			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} onDone={() => scan()} />{/if}
+			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} onDone={() => scan('', true)} />{/if}
 			{#if !plan.folders.length}<p class="notice">{t(importKey('noFolders', flat), { word: w })}</p>{/if}
 			{#if plan.more && (plan.partial || !fail?.every)}
 				<div class="notice" data-testid="scan-more">

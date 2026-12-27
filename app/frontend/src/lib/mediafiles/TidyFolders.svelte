@@ -12,13 +12,13 @@
 
 	// loose: movies in genre folders a scan leaves out; looseTop: movies that are files right in the Library folder,
 	// which is fine, so tidying them is only an option; suggestFlat: the folder looks flat but is not set so.
-	let { folderId, loose = 0, looseTop = 0, suggestFlat = false, onDone }: { folderId: number; loose?: number; looseTop?: number; suggestFlat?: boolean; onDone?: () => void } = $props();
+	// failed: the files the last tidy or undo left; the page keeps them, as the scan after onDone builds this anew.
+	let { folderId, loose = 0, looseTop = 0, suggestFlat = false, failed = $bindable([]), onDone }: { folderId: number; loose?: number; looseTop?: number; suggestFlat?: boolean; failed?: TidyResult['failed']; onDone?: () => void } = $props();
 
 	let open = $state(false);
 	let plan = $state<TidyPlan | null>(null);
 	let error = $state('');
 	let busy = $state(false);
-	let failed = $state<TidyResult['failed']>([]);
 	// What the last tidy of this folder left to undo, read on the way in.
 	let undoFiles = $state(0);
 
@@ -40,6 +40,7 @@
 	// Keep the movies as files: only the setting changes, no file moves.
 	async function keepFlat() {
 		busy = true;
+		failed = [];
 		try {
 			await api.put(`/library-folders/${folderId}`, { flat: true });
 			toasts.push(t('library.tidy.keptFlat'), 'ok');
@@ -90,6 +91,7 @@
 	async function undo() {
 		busy = true;
 		error = '';
+		failed = [];
 		try {
 			const r = await api.post<TidyResult>(`/library-folders/${folderId}/tidy/undo`, {});
 			failed = r.failed;
@@ -108,13 +110,13 @@
 </script>
 
 {#snippet failures()}
-	<div class="tp-msg bad" role="alert" data-testid="tidy-failed">
+	<div class="tp-msg bad stayed" role="alert" data-testid="tidy-failed">
 		<p>{t('library.tidy.failed', { n: n(failed.length) })}</p>
 		<ul>{#each failed as f (f.from)}<li class="small"><span class="mono"><Isolated text={ltr(f.from)} /></span>: {serverWords(f.why) ?? f.why}</li>{/each}</ul>
 	</div>
 {/snippet}
 
-{#if loose > 0 || looseTop > 0 || undoFiles > 0}
+{#if loose > 0 || looseTop > 0 || undoFiles > 0 || failed.length}
 	<div class="notice tidy" data-testid="tidy-notice">
 		{#if looseTop > 0}<p class="small" data-testid="tidy-flat-note">{suggestFlat ? t('library.tidy.suggestFlat') : t('library.tidy.looseTop', { n: n(looseTop) })} {t('library.tidy.optional')}</p>{/if}
 		{#if loose > 0}<p class="small">{t('library.tidy.loose', { n: n(loose) })}</p>{/if}
@@ -184,6 +186,8 @@
 	.tidy { display: flex; flex-direction: column; gap: 8px; }
 	.tidy .row { display: flex; flex-wrap: wrap; gap: 8px; }
 	.tidy-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+	.stayed { flex-direction: column; overflow-wrap: anywhere; }
+	.stayed > * { align-self: stretch; }
 	.pair { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: baseline; }
 	.lab { color: var(--text-muted); font: var(--t-caption); }
 	.path { overflow-wrap: anywhere; min-width: 0; }

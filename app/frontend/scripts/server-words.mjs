@@ -119,7 +119,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this': 'library',
 	'this file belongs to a movie that is in the Library now, so it stays with it': 'library',
 	'this file is no longer where the tidy put it, so there is nothing to put back': 'library',
-	'the folder the tidy made for this file is not there; check that its drive is connected, then undo again': 'library',
+	'the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,
 	// put together from a genre (lower case), a decade or a name. server-words.ts only fills a {genre} with a known genre.
 	...Object.fromEntries(['Top picks for you', 'Trending this week everywhere', 'Because you asked for {name}', 'More from {name}', '{genre} picks for you',

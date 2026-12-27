@@ -211,10 +211,12 @@ func planTidy(ns mediafiles.NamingSettings, root string, owned map[string]int64,
 }
 
 // companionsOf gives each video the other files named after it; a file
-// matching two videos goes to the one with the longer name.
+// matching two videos goes to the one with the longer name, or the first of
+// two that differ only in their extension.
 func companionsOf(videos, others []string) map[string][]string {
 	byLen := append([]string(nil), videos...)
-	sort.Slice(byLen, func(i, j int) bool { return len(byLen[i]) > len(byLen[j]) })
+	stem := func(i int) int { return len(byLen[i]) - len(filepath.Ext(byLen[i])) }
+	sort.SliceStable(byLen, func(i, j int) bool { return stem(i) > stem(j) })
 	out := map[string][]string{}
 	for _, o := range others {
 		for _, v := range byLen {
@@ -347,13 +349,16 @@ func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by databa
 		if !tidyRelOK(f.From) || !tidyRelOK(f.To) {
 			continue
 		}
-		if why := stays[f.To]; why != "" {
+		_, toErr := os.Lstat(abs(f.To))
+		missing := errors.Is(toErr, os.ErrNotExist)
+		// A side file that is gone has nothing left to stay with its movie.
+		if why := stays[f.To]; why != "" && !(missing && why == tidyWithLibrary) {
 			res.Failed = append(res.Failed, TidyFailure{From: f.To, Why: why})
 			left.Moved = append([]TidyFile{f}, left.Moved...)
 			continue
 		}
 		_, fromErr := os.Lstat(abs(f.From))
-		if _, err := os.Lstat(abs(f.To)); errors.Is(err, os.ErrNotExist) {
+		if missing {
 			// Its folder or its old place being there shows the drive is too, so
 			// the file itself is gone and no later Undo could find it.
 			if _, err := os.Stat(filepath.Dir(abs(f.To))); err == nil || fromErr == nil {
@@ -393,12 +398,12 @@ const (
 	tidyInLibrary   = "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this"
 	tidyWithLibrary = "this file belongs to a movie that is in the Library now, so it stays with it"
 	tidyGone        = "this file is no longer where the tidy put it, so there is nothing to put back"
-	tidyNoFolder    = "the folder the tidy made for this file is not there; check that its drive is connected, then undo again"
+	tidyNoFolder    = "the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again"
 )
 
 // tidyStays names the moved files, by their new place, that Undo must leave:
 // the ones the Library has since taken in, which would go missing, and the
-// subtitles, .nfo and pictures that belong to them.
+// subtitles, .nfo, pictures, trailers and samples that belong to them.
 func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, moved []TidyFile) (map[string]string, error) {
 	fold := FoldsCase(lf.Path)
 	known, err := tidyKnown(ctx, db, lf.ID, fold)
@@ -406,8 +411,8 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 		return nil, err
 	}
 	// The videos of each folder: the known ones and the ones the tidy moved that
-	// are still there. One that got a new name must not claim the files the
-	// renamed movie left behind.
+	// are still there, the known first. One that got a new name must not claim the
+	// files the renamed movie left behind, and an extra is no movie of its own.
 	videos, inLibrary := map[string][]string{}, map[string]bool{}
 	add := func(key string) {
 		if videoExt[strings.ToLower(path.Ext(key))] {
@@ -419,7 +424,7 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 		add(key)
 	}
 	for _, f := range moved {
-		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) {
+		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) && !movieExtraIn(path.Dir(key), path.Base(key)) {
 			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); !errors.Is(err, os.ErrNotExist) {
 				add(key)
 			}
@@ -433,7 +438,7 @@ func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, move
 			out[f.To] = tidyInLibrary
 			continue
 		}
-		if videoExt[strings.ToLower(path.Ext(key))] || !inLibrary[dir] {
+		if videoExt[strings.ToLower(path.Ext(key))] && !movieExtraIn(dir, name) || !inLibrary[dir] {
 			continue
 		}
 		// A file named after no video there goes with the movie of the folder.
@@ -490,10 +495,11 @@ func readTidyUndo(ctx context.Context, db Reader, folderID int64) (TidyUndo, boo
 	return u, true
 }
 
-// writeTidyUndo keeps u as the folder's undo; nil forgets it.
+// writeTidyUndo keeps u as the folder's undo; nil forgets it. The files have
+// moved by then, so it is written even when the request was given up.
 func writeTidyUndo(ctx context.Context, st *database.Store, folderID int64, u *TidyUndo, by database.Actor) error {
 	key := tidyKeyPrefix + strconv.FormatInt(folderID, 10)
-	return st.Write(ctx, func(tx *sql.Tx) error {
+	return st.Write(context.WithoutCancel(ctx), func(tx *sql.Tx) error {
 		if u == nil {
 			_, err := tx.Exec("DELETE FROM settings WHERE grp = ? AND key = ?", tidyGroup, key)
 			return err

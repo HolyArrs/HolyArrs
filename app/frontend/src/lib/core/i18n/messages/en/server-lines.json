@@ -3081,7 +3081,7 @@
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
 	"server.sources.offline-mode-is-on": "Offline mode is on",
-	"server.library.the-folder-the-tidy-made-for": "the folder the tidy made for this file is not there; check that its drive is connected, then undo again",
+	"server.library.the-folder-the-tidy-made-for": "the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again",
 	"server.library.this-file-belongs-to-a-movie": "this file belongs to a movie that is in the Library now, so it stays with it",
 	"server.library.this-file-is-in-the-library": "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this",
 	"server.library.this-file-is-no-longer-where": "this file is no longer where the tidy put it, so there is nothing to put back"

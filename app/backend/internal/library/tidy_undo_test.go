@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -175,6 +176,117 @@ func TestUndoTidyKeepsFilesOfAnAbsentFolder(t *testing.T) {
 	}
 	if res, err = UndoTidy(ctx, s, lf.ID, domain.System); err != nil || res.Moved != 1 || !exists(filepath.Join(lf.Path, "Heat (1995).mkv")) {
 		t.Fatalf("undo once it is back %+v %v", res, err)
+	}
+}
+
+// A folder renamed on purpose is told apart from a drive that is off by the
+// words: they name both.
+func TestUndoTidySaysWhyAFolderIsNotThere(t *testing.T) {
+	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995).nfo")
+	ctx := context.Background()
+	if err := os.Rename(filepath.Join(lf.Path, "Alien (1979)"), filepath.Join(lf.Path, "Alien 1979 Mine")); err != nil {
+		t.Fatal(err)
+	}
+	res, err := UndoTidy(ctx, s, lf.ID, domain.System)
+	why := failedWhy(res)["Alien (1979)/Alien (1979).mkv"]
+	if err != nil || !strings.Contains(why, "renamed or deleted") || !strings.Contains(why, "drive is off") {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+}
+
+// A side file deleted from the folder of a Library movie is listed once and
+// then forgotten; the ones still there stay listed.
+func TestUndoTidyForgetsASideFileThatIsGone(t *testing.T) {
+	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995).nfo", "Heat (1995)-poster.jpg")
+	ctx := context.Background()
+	if err := os.Remove(filepath.Join(lf.Path, "Heat (1995)", "Heat (1995).nfo")); err != nil {
+		t.Fatal(err)
+	}
+	res, err := UndoTidy(ctx, s, lf.ID, domain.System)
+	why := failedWhy(res)
+	if err != nil || why["Heat (1995)/Heat (1995).nfo"] != tidyGone || why["Heat (1995)/Heat (1995)-poster.jpg"] != tidyWithLibrary {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+	if res, err = UndoTidy(ctx, s, lf.ID, domain.System); err != nil || len(res.Failed) != 2 || failedWhy(res)["Heat (1995)/Heat (1995).nfo"] != "" {
+		t.Fatalf("second undo %+v %v", res, err)
+	}
+}
+
+// Two videos that differ only in their extension: the side files stay with
+// the one the Library knows.
+func TestUndoTidyKeepsSideFilesWithTheKnownOfTwoExtensions(t *testing.T) {
+	_, s, lf, _ := tidied(t, "Heat (1995).mkv", "Heat (1995).m2ts", "Heat (1995).nfo")
+	tidyExec(t, s, "DELETE FROM files WHERE relative_path != 'Heat (1995)/Heat (1995).mkv'")
+	res, err := UndoTidy(context.Background(), s, lf.ID, domain.System)
+	if err != nil || res.Moved != 2 || failedWhy(res)["Heat (1995)/Heat (1995).nfo"] != tidyWithLibrary {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+	if !exists(filepath.Join(lf.Path, "Heat (1995).m2ts")) || !exists(filepath.Join(lf.Path, "Heat (1995)", "Heat (1995).nfo")) {
+		t.Fatal("the .nfo left the movie the Library knows")
+	}
+}
+
+// Trailers and samples stay with the Library movie, with their own side files;
+// those of a movie the Library does not know go back with it.
+func TestUndoTidyKeepsTrailersWithTheirMovie(t *testing.T) {
+	extras := []string{"Heat (1995)-trailer.mkv", "Heat (1995)-trailer.en.srt", "Heat (1995)-sample.mkv"}
+	_, s, lf, _ := tidied(t, append([]string{"Alien (1979)-trailer.mkv", "Heat (1995).mkv"}, extras...)...)
+	tidyExec(t, s, "DELETE FROM files WHERE relative_path != 'Heat (1995)/Heat (1995).mkv'")
+	res, err := UndoTidy(context.Background(), s, lf.ID, domain.System)
+	why := failedWhy(res)
+	if err != nil || res.Moved != 2 || len(why) != 4 || !exists(filepath.Join(lf.Path, "Alien (1979)-trailer.mkv")) {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+	for _, n := range extras {
+		if why["Heat (1995)/"+n] != tidyWithLibrary || !exists(filepath.Join(lf.Path, "Heat (1995)", n)) {
+			t.Fatalf("%s left its movie: %v", n, why)
+		}
+	}
+}
+
+// goneOnce is a request that is given up as soon as a file is at path.
+type goneOnce struct {
+	context.Context
+	path string
+}
+
+func (c goneOnce) Err() error {
+	if exists(c.path) {
+		return context.Canceled
+	}
+	return nil
+}
+
+func (c goneOnce) Done() <-chan struct{} {
+	done := make(chan struct{})
+	if c.Err() != nil {
+		close(done)
+	}
+	return done
+}
+
+// A request given up while files move still keeps what moved, so Undo can put
+// it back, and an undo given up keeps what is left.
+func TestTidyKeepsItsUndoWhenTheRequestIsGivenUp(t *testing.T) {
+	s := open(t)
+	lf := addFolder(t, s)
+	loose := filepath.Join(lf.Path, "Heat (1995).mkv")
+	writeFile(t, loose, "h")
+	writeFile(t, filepath.Join(lf.Path, "Alien (1979).mkv"), "a")
+	ctx := context.Background()
+	p, _ := PlanTidy(ctx, s.Read(), lf.ID)
+	gone := goneOnce{ctx, filepath.Join(lf.Path, "Heat (1995)", "Heat (1995).mkv")}
+	if res, err := ApplyTidy(gone, s, lf.ID, p.Hash, domain.System); err != nil || res.Moved != 2 {
+		t.Fatalf("tidy %+v %v", res, err)
+	}
+	if u, ok := readTidyUndo(ctx, s.Read(), lf.ID); !ok || len(u.Moved) != 2 {
+		t.Fatalf("undo record %+v %v", u, ok)
+	}
+	if res, err := UndoTidy(goneOnce{ctx, loose}, s, lf.ID, domain.System); err != nil || res.Moved != 2 {
+		t.Fatalf("undo %+v %v", res, err)
+	}
+	if u, ok := readTidyUndo(ctx, s.Read(), lf.ID); ok {
+		t.Fatalf("undo record left %+v", u)
 	}
 }
 
