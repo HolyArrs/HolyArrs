@@ -109,8 +109,8 @@ type MusicInfo struct {
 	// Alts are other readings of the same name: a scene name whose artist
 	// holds a hyphen ("Jay-Z-Album-...").
 	Alts []MusicAlt `json:"alts,omitempty"`
-	// Readings are the words of a name with no " - " that may be its artist
-	// and album together, the longest first (musicReadings).
+	// Readings are the words of a name with no clear split that may be its
+	// artist and album together, the longest first (musicReadings).
 	Readings   []string `json:"-"`
 	Format     string   `json:"format,omitempty"` // flac, alac, wav, ape, wavpack, dsd, mp3, aac, vorbis, opus, wma
 	Lossless   bool     `json:"lossless,omitempty"`
@@ -296,7 +296,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 		r.Notes = append(r.Notes, "the name is very long; only its first 2048 characters were read")
 	}
-	dotted := !strings.ContainsAny(s, " _")
+	scored, dotted := strings.Contains(s, "_"), !strings.ContainsAny(s, " _")
 	s = musicNormalise(s)
 
 	var artist, album string
@@ -312,7 +312,7 @@ func parseMusic(name string, h Hints) Result {
 	}
 	segs := splitScene(s)
 	group := sceneGroup(segs)
-	body := strings.TrimSuffix(s, "-"+group)
+	body := spaceHyphens(strings.TrimSuffix(s, "-"+group))
 	if i := strings.Index(s, " - "); i > 0 {
 		artist = strings.TrimSpace(s[:i])
 		rest := s[i+3:]
@@ -335,9 +335,8 @@ func parseMusic(name string, h Hints) Result {
 			tags = append(tags, seg)
 		}
 		m.Conf = Sure
-	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && !(dotted && dottedNameHasTags(body)) {
+	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && (scored || !tagsSetOff(strings.TrimSuffix(s, "-"+group), dotted)) {
 		m.Scene = true
-		m.Readings = musicReadings(s, group)
 		if last := segs[len(segs)-1]; len(segs) >= 3 && !strings.ContainsAny(last, " ()[]") && !musicAllTags(last) {
 			r.Group = sure(last)
 			segs = segs[:len(segs)-1]
@@ -355,6 +354,10 @@ func parseMusic(name string, h Hints) Result {
 		artist = segs[0]
 		if k > 1 {
 			album = strings.Join(segs[1:k], " - ")
+		}
+		// An artist that ends in a number ("Blink-182-Album-WEB-...").
+		if k == 2 && len(segs) >= 4 && reNumber(segs[1]) && !musicAllTags(segs[2]) {
+			m.Alts = append(m.Alts, MusicAlt{Artist: segs[0] + "-" + segs[1], Album: segs[2]})
 		}
 		if k >= 3 {
 			m.Alts = append(m.Alts, MusicAlt{Artist: segs[0] + "-" + segs[1], Album: strings.Join(segs[2:k], " - ")})

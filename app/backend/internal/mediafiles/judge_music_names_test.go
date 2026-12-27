@@ -75,6 +75,9 @@ func TestMusicNamesStillRefused(t *testing.T) {
 		{"Blink-182.Revival.Enema.of.the.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
 		{"ACDC.Rock.or.Bust.Live.At.Wembley.2014-GRP", "AC/DC", "Rock or Bust"},
 		{"Adele.25.Bonus.Disc.2015.FLAC-GRP", "Adele", "25"},
+		{"ACDC_Revival-Rock_or_Bust-WEB-FLAC-2014-GRP", "AC/DC", "Rock or Bust"},
+		{"Taylor.Swift.1989.Tribute.2014.FLAC-GRP", "Taylor Swift", "1989"},
+		{"Taylor.Swift.1989.Live.At.Wembley.2014-GRP", "Taylor Swift", "1989"},
 		{"Artist.Hits.Tape.Two.2019.FLAC-GRP", "Artist", "Hits"},
 		{"Artist.Special.Forces.2019.FLAC-GRP", "Artist", "Special"},
 		{"Artist.First.Deluxe.Lounge.2019.FLAC-GRP", "Artist", "First"},
@@ -143,7 +146,8 @@ func TestDottedDiscography(t *testing.T) {
 
 // The tags of a dotted name are read whatever hyphens its artist has.
 func TestTagsOfDottedNames(t *testing.T) {
-	for _, name := range []string{"Blink-182.Enema.of.the.State.Deluxe.Edition.1999.CD.FLAC-GRP", "ACDC.Rock.or.Bust.Deluxe.Edition.2014.CD-Rip.FLAC-GRP"} {
+	for _, name := range []string{"Blink-182.Enema.of.the.State.Deluxe.Edition.1999.CD.FLAC-GRP", "Blink-182 Enema of the State Deluxe Edition 1999 CD FLAC-GRP",
+		"ACDC.Rock.or.Bust.Deluxe.Edition.2014.CD-Rip.FLAC-GRP"} {
 		p := releasename.Parse(name, releasename.Hints{Music: true})
 		if m := p.Music; m.Format != "flac" || m.Source != "cd" || !hasEdition(m, "deluxe") || p.Year.Value == 0 || p.Group.Value != "GRP" {
 			t.Errorf("%s: %+v, year %d, group %q", name, m, p.Year.Value, p.Group.Value)

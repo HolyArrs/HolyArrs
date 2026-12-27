@@ -48,17 +48,30 @@ func sceneHeadHasTags(head string) bool {
 	return false
 }
 
-// dottedNameHasTags says a name written with dots, its group taken off, has
-// its tags set off by dots too ("Blink-182.Album.1999.FLAC"): its hyphens are
-// part of its words and do not split artist from album.
-func dottedNameHasTags(body string) bool {
+// tagsSetOff says a name without its group has its tags set off by dots or
+// spaces, not hyphens ("Blink-182.Album.1999.FLAC"): its hyphens are part of
+// its words and do not split artist from album.
+func tagsSetOff(body string, dotted bool) bool {
 	words := strings.Fields(strings.ToLower(body))
 	for i, w := range words {
-		if i > 0 && strongFormat(w) || i > 1 && i == len(words)-1 && isYearWord(w) {
+		if i > 0 && strongFormat(w) || dotted && i > 1 && i == len(words)-1 && isYearWord(w) {
 			return true
 		}
 	}
 	return false
+}
+
+// spaceHyphens turns hyphens into spaces; one between digits (24-96,
+// 1975-2014) stays.
+func spaceHyphens(s string) string {
+	digit := func(i int) bool { return i >= 0 && i < len(s) && s[i] >= '0' && s[i] <= '9' }
+	b := []byte(s)
+	for i, c := range b {
+		if c == '-' && !(digit(i-1) && digit(i+1)) {
+			b[i] = ' '
+		}
+	}
+	return string(b)
 }
 
 // sceneGroup is the last hyphen piece of a name when it reads as a group.
@@ -80,9 +93,9 @@ const maxMusicReadings = 12
 var readingBreaks = strings.NewReplacer("-", " ", "(", " ", ")", " ", "[", " ", "]", " ", "{", " ", "}", " ")
 
 // musicReadings gives the words a name without a clear split may spend on its
-// artist and album, the longest first: up to each year and with it (the year
-// may be part of either: "The 1975", "Taylor Swift 1989"), up to an edition or
-// a source, and up to the first format. The matcher knows the artists and
+// artist and album, the longest first: up to each year (and with it when only tags
+// follow, "Taylor Swift 1989 2014"), up to an edition or a source, and up to
+// the first format. The matcher knows the artists and
 // their albums, so it can tell which one is meant.
 func musicReadings(s, group string) []string {
 	words := strings.Fields(readingBreaks.Replace(s))
@@ -101,7 +114,9 @@ func musicReadings(s, group string) []string {
 		}
 		if isYearWord(w) {
 			add(i)
-			add(i + 1)
+			if hardMusicTag(next) || editionStart(next, musicWordAt(words, i+2)) {
+				add(i + 1)
+			}
 		} else if editionStart(w, next) || musicTagBefore(w, next) {
 			add(i)
 		}
