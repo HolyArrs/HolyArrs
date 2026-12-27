@@ -98,6 +98,9 @@
 
 	function start(f: Form) {
 		f.body.tags ??= [];
+		// The server leaves these out when off; their checkboxes would write false in, which reads as a change.
+		f.body.replace_under_min ??= false;
+		f.body.protocol.first ??= false;
 		form = f;
 		sizeStart = { ...f.size };
 		stepsStart = structuredClone(f.steps);

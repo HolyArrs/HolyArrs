@@ -275,3 +275,36 @@ test('accessibility: the list, the remove sheet and a copy in the editor with Ad
 	await bar.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((x) => x.finished)));
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test('opening a set shows no unsaved change, and putting a switch back clears it', async () => {
+	await page.goto('/settings/pick-rules');
+	await expect(row('Standard')).toBeVisible();
+	const sets = await page.getByTestId('pick-rule').locator('a[href*="/settings/pick-rules/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))].filter((h) => /\/\d+$/.test(h)));
+	expect(sets.length).toBeGreaterThan(1);
+	const bar = page.getByTestId('savebar');
+	for (const href of sets) {
+		await page.goto(href);
+		await expect(page.locator('#pr-replace-small')).toBeVisible();
+		await expect(bar, href).toHaveCount(0);
+	}
+
+	// Prefer a kind of download: its first switch appears. Back to either: nothing changed.
+	await page.getByRole('radio', { name: 'Torrent' }).click();
+	await expect(page.locator('#pr-protocol-first')).toBeVisible();
+	await expect(bar).toBeVisible();
+	await page.getByRole('radio', { name: 'Either' }).click();
+	await expect(bar).toHaveCount(0);
+
+	await page.locator('#pr-replace-small').check();
+	await expect(bar).toBeVisible();
+	await page.locator('#pr-replace-small').uncheck();
+	await expect(bar).toHaveCount(0);
+
+	// A saved set that prefers torrents, with first off, opens unchanged too.
+	await page.getByRole('radio', { name: 'Torrent' }).click();
+	await bar.getByRole('button', { name: 'Save' }).click();
+	await expect(bar).toHaveCount(0);
+	await page.reload();
+	await expect(page.locator('#pr-protocol-first')).not.toBeChecked();
+	await expect(bar).toHaveCount(0);
+});
