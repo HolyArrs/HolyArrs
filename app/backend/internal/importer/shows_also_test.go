@@ -68,7 +68,7 @@ func TestAlsoWantedLeavesOthersAlone(t *testing.T) {
 		"not followed":    "UPDATE slots SET keep_up_to_date = 0 WHERE id = ?",
 		"not wanted":      "UPDATE slots SET state = 'not_out_yet' WHERE id = ?",
 		"turned down":     `UPDATE releases SET verdict = json_object('turned_down_slot_ids', json_array(?))`,
-		"another's":       "UPDATE slots SET active_download_id = 999 WHERE id = ?",
+		"has a file":      `UPDATE slots SET file_id = (SELECT max(id) FROM files) WHERE id = ?`,
 		"dropped":         "UPDATE items SET dropped_at = '2026-01-01T00:00:00Z' WHERE id = (SELECT item_id FROM slots WHERE id = ?)",
 		"season not kept": "UPDATE items SET keep_up_to_date = 0 WHERE id = (SELECT item_id FROM slots WHERE id = ?)",
 	} {
