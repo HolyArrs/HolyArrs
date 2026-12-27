@@ -183,14 +183,14 @@ describe('a built-in site that asks for a user id', async () => {
 
 describe('seed goal (#948)', () => {
 	it('turns hours into minutes and drops empty parts', () => {
-		expect(seedGoalOf({ seed_ratio: 1.5, seed_hours: 72, pack_hours: '' })).toEqual({ ratio: 1.5, minutes: 4320 });
-		expect(seedGoalOf({ seed_ratio: '', seed_hours: null, pack_hours: 0 })).toEqual({});
-		expect(seedGoalOf({ seed_ratio: -1, seed_hours: 0.001, pack_hours: 168 })).toEqual({ minutes: 1, pack_minutes: 10080 });
+		expect(seedGoalOf({ seed_ratio: 1.5, seed_hours: 72, pack_hours: '', pack_ratio: '' })).toEqual({ ratio: 1.5, minutes: 4320 });
+		expect(seedGoalOf({ seed_ratio: '', seed_hours: null, pack_hours: 0, pack_ratio: 0 })).toEqual({});
+		expect(seedGoalOf({ seed_ratio: -1, seed_hours: 0.001, pack_hours: 168, pack_ratio: 3 })).toEqual({ minutes: 1, pack_minutes: 10080, pack_ratio: 3 });
 	});
 	it('reads a stored goal back as hours', () => {
-		const f = formFrom({ ...saved, limits: { seed_goal: { ratio: 2, minutes: 90, pack_minutes: 600 } } });
-		expect([f.seed_ratio, f.seed_hours, f.pack_hours]).toEqual([2, 1.5, 10]);
-		expect(formBody(f).limits).toMatchObject({ seed_goal: { ratio: 2, minutes: 90, pack_minutes: 600 } });
+		const f = formFrom({ ...saved, limits: { seed_goal: { ratio: 2, minutes: 90, pack_minutes: 600, pack_ratio: 3 } } });
+		expect([f.seed_ratio, f.seed_hours, f.pack_hours, f.pack_ratio]).toEqual([2, 1.5, 10, 3]);
+		expect(formBody(f).limits).toMatchObject({ seed_goal: { ratio: 2, minutes: 90, pack_minutes: 600, pack_ratio: 3 } });
 	});
 	it('sends an empty goal for Usenet so none is kept', () => {
 		const f = { ...emptyForm(), protocol: 'usenet' as const, seed_ratio: 3 };

@@ -285,7 +285,8 @@
             "seed_goal": {
               "ratio": 0,
               "minutes": 0,
-              "pack_minutes": 0
+              "pack_minutes": 0,
+              "pack_ratio": 0
             },
             "multi_languages": [
               "s"

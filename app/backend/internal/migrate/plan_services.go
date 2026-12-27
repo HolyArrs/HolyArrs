@@ -145,7 +145,10 @@ func (b *builder) indexers(s *Snapshot) {
 		}
 		var seedDone map[string]bool
 		if protocol == "torrent" {
-			sp.SeedGoal, seedDone = seedGoalOf(s.Kind, ix.Settings)
+			sp.SeedGoal, seedDone = seedGoalOf(s.Kind, s.Schema, ix.Settings)
+			if sp.SeedGoal != nil {
+				sp.seeds = []appSeedGoal{{kind: s.Kind, from: from, name: ix.Name, goal: sp.SeedGoal}}
+			}
 		}
 		for _, l := range list(anyKey(ix.Settings, "multiLanguages")) {
 			if c := subtitles.OldAppLanguageCodeByID(string(s.Kind), int64(num(l))); c != "" && !slices.Contains(sp.MultiLanguages, c) && len(sp.MultiLanguages) < 60 {
@@ -197,6 +200,10 @@ func (b *builder) indexers(s *Snapshot) {
 				continue
 			}
 			if strings.HasPrefix(k, "link.") || seedDone[strings.ToLower(k)] {
+				continue
+			}
+			if _, cut := seedDone[strings.ToLower(k)]; cut {
+				b.not(GroupSources, from+"."+k, ix.Name+": "+k, "brought over, cut to the most HolyArrs takes")
 				continue
 			}
 			b.not(GroupSources, from+"."+k, ix.Name+": "+k, "no Source setting matches it")

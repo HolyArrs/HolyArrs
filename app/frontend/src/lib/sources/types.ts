@@ -44,7 +44,7 @@ export interface SourceLimits {
 	timeout_ms?: number;
 	freeleech_only?: boolean;
 	// seed_goal: when a torrent from this Source has seeded enough; missing uses the Downloader's goal.
-	seed_goal?: { ratio?: number; minutes?: number; pack_minutes?: number };
+	seed_goal?: { ratio?: number; minutes?: number; pack_minutes?: number; pack_ratio?: number };
 }
 
 export interface SourceSummary {

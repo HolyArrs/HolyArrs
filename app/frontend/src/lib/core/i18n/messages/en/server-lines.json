@@ -3084,5 +3084,7 @@
 	"server.migrate.a-source-at-this-address-is-2": "a Source at this address is already there, kept; the old app's seeding goal is not brought over",
 	"server.migrate.a-source-with-this-name-is-2": "a Source with this name is here; the old app's seeding goal is not brought over",
 	"server.migrate.imported-before-the-old-app-s": "imported before; the old app's seeding goal is not brought over",
+	"server.migrate.left-out-another-app-seeds-longer": "left out: another app seeds longer on this site, and this could end it too soon",
+	"server.migrate.brought-over-cut-to-the-most": "brought over, cut to the most HolyArrs takes",
 	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; the old app's seeding goal is not brought over"
 }

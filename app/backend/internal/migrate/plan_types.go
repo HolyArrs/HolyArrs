@@ -430,6 +430,7 @@ type SourcePlan struct {
 	MinSeeders *int             `json:"min_seeders,omitempty"`
 	// SeedGoal is the indexer's seeding goal; nil when it had none.
 	SeedGoal *domain.SourceSeedGoal `json:"seed_goal,omitempty"`
+	seeds    []appSeedGoal          // each app's own goal, for mergeSeedGoals
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
 	MultiLanguages []string          `json:"multi_languages,omitempty"`
 	Priority       int               `json:"priority"`

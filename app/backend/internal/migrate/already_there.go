@@ -3,7 +3,6 @@ package migrate
 import (
 	"database/sql"
 	"net/url"
-	"reflect"
 	"slices"
 	"strings"
 
@@ -150,13 +149,8 @@ func (r *run) otherSeedGoal(it Item, where string, arg any) bool {
 	if err != nil || len(have) == 0 || have[0].Protocol != "torrent" {
 		return false
 	}
-	g := have[0].Limits.SeedGoal
-	if g == nil || !reflect.DeepEqual(g.Ratio, want.Ratio) || !reflect.DeepEqual(g.Minutes, want.Minutes) {
-		return true
-	}
-	// Radarr has no goal for packs, so a pack time here is not one it
-	// differs from. For the others no pack time means the normal one.
-	return hasPacks(it) && !reflect.DeepEqual(packMinutes(g), packMinutes(want))
+	// Radarr has no goal for packs, so one here is not one it differs from.
+	return !sameSeedGoal(have[0].Limits.SeedGoal, want, hasPacks(it))
 }
 
 // hasPacks says one of the apps the item is read from has season or

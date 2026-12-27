@@ -8,100 +8,246 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// noSeedLimit stands for a time the old app leaves without a limit: the
-// longest a Source takes, a year. An unset pack time would mean the normal
-// time here, and a goal with no part at all the Downloader's.
-const noSeedLimit = 525600
+// packSwitchSchema is the Sonarr database that brought the season pack switch.
+const packSwitchSchema = 220
 
-// seedGoalOf reads an old app's seeding goal for an indexer, never one that
-// ends sooner than there. Meeting either the ratio or the time ends the
-// seeding, so a missing part is no limit. done are the settings, in lower
-// case, that need no line under Not imported: those carried as they are and
-// those the old app leaves unused.
-func seedGoalOf(kind Kind, settings map[string]any) (g *domain.SourceSeedGoal, done map[string]bool) {
+// The most a Source takes, a year and a ratio of 1000. They stand for "no
+// limit" where an empty part would mean another goal.
+const (
+	noSeedLimit = 525600
+	noSeedRatio = 1000
+)
+
+// seedGoalOf reads an old app's seeding goal for an indexer: what it uses for
+// single files, and what it uses for season or discography packs. done has the
+// settings read, in lower case: true for those carried over and those the old
+// app leaves unused, false for those cut to the most a Source takes.
+func seedGoalOf(kind Kind, schema int, settings map[string]any) (g *domain.SourceSeedGoal, done map[string]bool) {
 	done = map[string]bool{}
-	number := func(key string, most float64) *float64 {
+	ratio := func(key string) *float64 {
 		f, ok := seedNumber(anyKey(settings, key))
-		if !ok || f > most && most != noSeedLimit {
+		if !ok {
 			return nil
 		}
-		f = min(f, most)
-		done[strings.ToLower(key)] = true
+		done[strings.ToLower(key)] = f <= noSeedRatio
 		if f <= 0 {
 			return nil
 		}
+		f = min(f, noSeedRatio)
 		return &f
 	}
 	minutes := func(key string) *int {
-		f := number(key, noSeedLimit)
-		if f == nil {
+		f, ok := seedNumber(anyKey(settings, key))
+		if !ok {
 			return nil
 		}
-		n := max(int(*f), 1)
+		done[strings.ToLower(key)] = f <= noSeedLimit
+		if f <= 0 {
+			return nil
+		}
+		n := max(int(min(f, noSeedLimit)), 1)
 		return &n
 	}
 	if kind == Prowlarr {
-		g := domain.SourceSeedGoal{Ratio: number("torrentBaseSettings.seedRatio", 1000),
-			Minutes: minutes("torrentBaseSettings.seedTime"), PackMinutes: minutes("torrentBaseSettings.packSeedTime")}
-		if g.PackMinutes != nil {
-			return noSooner(g), done // a goal for packs alone must not cut single episodes short
+		one := domain.SeedGoal{Ratio: ratio("torrentBaseSettings.seedRatio"), Minutes: minutes("torrentBaseSettings.seedTime")}
+		pack := one
+		// Prowlarr gives its apps the normal time when packs have none.
+		if m := minutes("torrentBaseSettings.packSeedTime"); m != nil {
+			pack.Minutes = m
 		}
-		return cleanSeedGoal(g), done
+		return joinSeedGoal(one, pack), done
 	}
-	one := domain.SourceSeedGoal{Ratio: number("seedCriteria.seedRatio", 1000), Minutes: minutes("seedCriteria.seedTime")}
-	pack := domain.SourceSeedGoal{Ratio: one.Ratio}
+	one := domain.SeedGoal{Ratio: ratio("seedCriteria.seedRatio"), Minutes: minutes("seedCriteria.seedTime")}
+	pack := one
 	switch kind {
 	case Lidarr:
 		pack.Minutes = minutes("seedCriteria.discographySeedTime")
 	case Sonarr:
-		pack.Minutes = minutes("seedCriteria.seasonPackSeedTime")
-		packRatio := number("seedCriteria.seasonPackSeedRatio", 1000)
+		time, own := minutes("seedCriteria.seasonPackSeedTime"), ratio("seedCriteria.seasonPackSeedRatio")
 		// Newer Sonarr has a switch for its own season pack goal; with it
-		// off the pack settings do nothing there.
-		if on := anyKey(settings, "seedCriteria.seasonPackSeedGoal"); on != nil {
-			done["seedcriteria.seasonpackseedgoal"] = true
-			if f, ok := seedNumber(on); ok && f == 0 {
-				done["seedcriteria.seasonpackseedratio"], done["seedcriteria.seasonpackseedtime"] = true, true
-				return cleanSeedGoal(one), done
-			}
-			pack.Ratio = packRatio
-		}
-	default:
-		return cleanSeedGoal(one), done
-	}
-	if pack.Ratio == nil && pack.Minutes == nil {
-		// No goal of their own: packs get the normal one.
-		return cleanSeedGoal(one), done
-	}
-	out := domain.SourceSeedGoal{Ratio: larger(one.Ratio, pack.Ratio), Minutes: one.Minutes, PackMinutes: pack.Minutes}
-	for key, r := range map[string]*float64{"seedcriteria.seedratio": one.Ratio, "seedcriteria.seasonpackseedratio": pack.Ratio} {
-		if r != nil && (out.Ratio == nil || *r != *out.Ratio) {
-			delete(done, key)
+		// off, packs get the normal one. A backup row can lack it, which is
+		// off too. Older ones only have the time.
+		on := anyKey(settings, "seedCriteria.seasonPackSeedGoal")
+		done["seedcriteria.seasonpackseedgoal"] = true
+		if f, ok := seedNumber(on); on == nil && schema < packSwitchSchema {
+			pack.Minutes = time
+		} else if !ok || f != 0 {
+			pack = domain.SeedGoal{Ratio: own, Minutes: time}
+		} else {
+			done["seedcriteria.seasonpackseedratio"], done["seedcriteria.seasonpackseedtime"] = true, true
 		}
 	}
-	return noSooner(out), done
+	return joinSeedGoal(one, pack), done
 }
 
-// noSooner fills the times that would otherwise end the seeding sooner.
-func noSooner(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
-	year := noSeedLimit
-	if g.Ratio == nil && g.Minutes == nil {
-		g.Minutes = &year
-	}
-	if g.PackMinutes == nil && g.Minutes != nil {
-		g.PackMinutes = &year
-	}
-	if g.PackMinutes != nil && g.Minutes != nil && *g.PackMinutes == *g.Minutes {
-		g.PackMinutes = nil
-	}
-	return &g
-}
-
-func cleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
-	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil {
+// joinSeedGoal is the Source's goal for these two.
+func joinSeedGoal(one, pack domain.SeedGoal) *domain.SourceSeedGoal {
+	g := domain.SourceSeedGoal{Ratio: one.Ratio, Minutes: one.Minutes,
+		PackMinutes: packLimit(one.Minutes, pack.Minutes, noSeedLimit), PackRatio: packLimit(one.Ratio, pack.Ratio, noSeedRatio)}
+	if g == (domain.SourceSeedGoal{}) {
 		return nil
 	}
 	return &g
+}
+
+// packLimit is what a Source keeps for packs: nothing when they have the
+// limit of single files, and no limit written out when they have none, as an
+// empty one would take that of single files.
+func packLimit[N int | float64](one, pack *N, none N) *N {
+	if pack == nil && one != nil {
+		pack = &none
+	}
+	if sameLimit(one, pack) {
+		return nil
+	}
+	return pack
+}
+
+// splitSeedGoal is joinSeedGoal the other way round.
+func splitSeedGoal(g *domain.SourceSeedGoal) (one, pack domain.SeedGoal) {
+	if g == nil {
+		return one, pack
+	}
+	one = domain.SeedGoal{Ratio: g.Ratio, Minutes: g.Minutes}
+	pack = one
+	if g.PackRatio != nil {
+		pack.Ratio = g.PackRatio
+	}
+	if g.PackMinutes != nil {
+		pack.Minutes = g.PackMinutes
+	}
+	return plainSeedGoal(one), plainSeedGoal(pack)
+}
+
+// plainSeedGoal leaves out a part that is no limit, but not both: a goal that
+// is never met is a year, and no goal at all is empty.
+func plainSeedGoal(g domain.SeedGoal) domain.SeedGoal {
+	if noGoal(g) {
+		return g
+	}
+	if g.Ratio != nil && *g.Ratio >= noSeedRatio {
+		g.Ratio = nil
+	}
+	if g.Minutes != nil && *g.Minutes >= noSeedLimit {
+		g.Minutes = nil
+	}
+	if noGoal(g) {
+		year := noSeedLimit
+		g.Minutes = &year
+	}
+	return g
+}
+
+func noGoal(g domain.SeedGoal) bool { return g.Ratio == nil && g.Minutes == nil }
+
+// longerSeedGoal is the goal for one site two apps have: it ends no sooner
+// than either. An app with no goal leaves the other's, as the goal is the
+// site's own rule. An app that has no packs has no say in their goal.
+func longerSeedGoal(a, b *domain.SourceSeedGoal, aPacks, bPacks bool) *domain.SourceSeedGoal {
+	longer := func(x, y domain.SeedGoal) domain.SeedGoal {
+		if noGoal(x) {
+			return y
+		}
+		if noGoal(y) {
+			return x
+		}
+		// Meeting either part ends the seeding, so a part only one of them
+		// has can not stay.
+		g := domain.SeedGoal{Ratio: larger(x.Ratio, y.Ratio), Minutes: larger(x.Minutes, y.Minutes)}
+		if noGoal(g) {
+			year := noSeedLimit
+			g.Minutes = &year
+		}
+		return g
+	}
+	aOne, aPack := splitSeedGoal(a)
+	bOne, bPack := splitSeedGoal(b)
+	pack := longer(aPack, bPack)
+	if aPacks && !bPacks {
+		pack = aPack
+	} else if bPacks && !aPacks {
+		pack = bPack
+	}
+	return joinSeedGoal(longer(aOne, bOne), pack)
+}
+
+// sameSeedGoal compares what two goals do; packs only when they count.
+func sameSeedGoal(a, b *domain.SourceSeedGoal, packs bool) bool {
+	same := func(x, y domain.SeedGoal) bool { return sameLimit(x.Ratio, y.Ratio) && sameLimit(x.Minutes, y.Minutes) }
+	aOne, aPack := splitSeedGoal(a)
+	bOne, bPack := splitSeedGoal(b)
+	return same(aOne, bOne) && (!packs || same(aPack, bPack))
+}
+
+// appSeedGoal is one app's own goal for a Source.
+type appSeedGoal struct {
+	kind       Kind
+	from, name string
+	goal       *domain.SourceSeedGoal
+}
+
+// mergeSeedGoals gives each Source that several apps have one goal, once all
+// of them are read, and lists what it could not keep.
+func (b *builder) mergeSeedGoals() {
+	g := b.items[GroupSources]
+	if g == nil {
+		return
+	}
+	for _, it := range g.Items {
+		if it.Source == nil || len(it.Source.seeds) == 0 {
+			continue
+		}
+		first := it.Source.seeds[0]
+		goal, packs := first.goal, first.kind != Radarr
+		for _, x := range it.Source.seeds[1:] {
+			has := x.kind != Radarr
+			goal = longerSeedGoal(goal, x.goal, packs, has)
+			packs = packs || has
+		}
+		it.Source.SeedGoal = goal
+		for _, x := range it.Source.seeds {
+			b.seedLeft(goal, x)
+		}
+	}
+}
+
+// seedLeft lists the parts of an app's goal that the goal of the merged
+// Source could not keep, as the other app's goal has none.
+func (b *builder) seedLeft(merged *domain.SourceSeedGoal, x appSeedGoal) {
+	was, group, packTime := x.goal, "seedCriteria.", "seasonPackSeedTime"
+	switch x.kind {
+	case Prowlarr:
+		group, packTime = "torrentBaseSettings.", "packSeedTime"
+	case Lidarr:
+		packTime = "discographySeedTime"
+	}
+	one, pack := splitSeedGoal(was)
+	nowOne, nowPack := splitSeedGoal(merged)
+	list := func(lost bool, key string) {
+		if lost {
+			b.not(GroupSources, x.from+"."+group+key, x.name+": "+group+key, "left out: another app seeds longer on this site, and this could end it too soon")
+		}
+	}
+	time := func(was, now *int) bool {
+		return was != nil && *was < noSeedLimit && (now == nil || *now >= noSeedLimit)
+	}
+	list(one.Ratio != nil && nowOne.Ratio == nil, "seedRatio")
+	list(time(one.Minutes, nowOne.Minutes), "seedTime")
+	list(was.PackRatio != nil && pack.Ratio != nil && nowPack.Ratio == nil, "seasonPackSeedRatio")
+	list(was.PackMinutes != nil && time(pack.Minutes, nowPack.Minutes), packTime)
+}
+
+func sameLimit[N int | float64](a, b *N) bool {
+	return a == nil && b == nil || a != nil && b != nil && *a == *b
+}
+
+// larger is the larger of two limits; a missing one is no limit.
+func larger[N int | float64](a, b *N) *N {
+	if a == nil || b == nil {
+		return nil
+	}
+	v := max(*a, *b)
+	return &v
 }
 
 // seedNumber reads a number or its text; an empty or missing value is 0.
@@ -115,48 +261,6 @@ func seedNumber(v any) (float64, bool) {
 	}
 	f, err := strconv.ParseFloat(s, 64)
 	return f, err == nil && !math.IsNaN(f)
-}
-
-// longerSeedGoal is the goal for one site two apps have: it ends no sooner
-// than either. An app with no goal leaves the other's, as the goal is the
-// site's own rule.
-func longerSeedGoal(a, b *domain.SourceSeedGoal) *domain.SourceSeedGoal {
-	if a == nil {
-		return b
-	}
-	if b == nil {
-		return a
-	}
-	return noSooner(domain.SourceSeedGoal{Ratio: larger(a.Ratio, b.Ratio), Minutes: larger(a.Minutes, b.Minutes), PackMinutes: larger(packMinutes(a), packMinutes(b))})
-}
-
-// ratioLeft lists an app's seed ratio that the goal of the merged Source
-// could not keep, as the other app's goal has none.
-func (b *builder) ratioLeft(merged *domain.SourceSeedGoal, from, name string, was *domain.SourceSeedGoal) {
-	if was == nil || was.Ratio == nil || merged != nil && merged.Ratio != nil {
-		return
-	}
-	key := "seedCriteria.seedRatio"
-	if appOf(from) == string(Prowlarr) {
-		key = "torrentBaseSettings.seedRatio"
-	}
-	b.not(GroupSources, from+"."+key, name+": "+key, "no Source setting matches it")
-}
-
-func packMinutes(g *domain.SourceSeedGoal) *int {
-	if g.PackMinutes != nil {
-		return g.PackMinutes
-	}
-	return g.Minutes
-}
-
-// larger is the larger of two limits; a missing one is no limit.
-func larger[N int | float64](a, b *N) *N {
-	if a == nil || b == nil {
-		return nil
-	}
-	v := max(*a, *b)
-	return &v
 }
 
 // flatSeedSettings copies the seeding goal a backup keeps in a nested object
