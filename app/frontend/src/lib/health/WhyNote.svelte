@@ -21,6 +21,13 @@
 	const dogF = [0, 1, 2, 3, 4, 5].map((i) => to(`/why/peanut-run-${i}.png`));
 
 	let dlg = $state<HTMLDialogElement>();
+	let voice: HTMLAudioElement | undefined;
+	// Says the name; a second press starts it again.
+	function sayName() {
+		voice ??= new Audio(to('/why/name.mp3'));
+		voice.currentTime = 0;
+		void voice.play().catch(() => {});
+	}
 	let closing = $state(false);
 	let playing = $state(false);
 	let title = $state('');
@@ -44,6 +51,7 @@
 	}
 	function close() {
 		run++;
+		voice?.pause();
 		timers.forEach(clearTimeout);
 		timers = [];
 		resetScene();
@@ -52,7 +60,7 @@
 		setTimeout(() => { dlg?.close(); closing = false; }, 250);
 	}
 	function onScreenClick(e: MouseEvent) {
-		if (playing && !(e.target as HTMLElement).closest('a')) skip();
+		if (playing && !(e.target as HTMLElement).closest('a, button')) skip();
 	}
 	function onKey(e: KeyboardEvent) {
 		if (e.key === ' ' && playing) { e.preventDefault(); skip(); }
@@ -256,7 +264,7 @@
 				<section>
 					<span class="wtag stk">{t('health.why.now')}</span>
 					<p class="big typed">{t('health.why.built')}</p>
-					<div class="onerow"><span class="wone stk">{t('health.why.one')}</span><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span></div>
+					<div class="onerow"><button type="button" class="wone stk" onclick={sayName} aria-label={t('health.why.hear')} data-testid="why-hear"><Icon name="sound" size={16} stroke={2} />{t('health.why.one')}</button><span class="said typed"><span class="ipa">/ˈhoʊ·li·ɑːrz/</span> · "holy" + "arrs", {t('health.why.oneSay')}</span></div>
 					<p class="say typed">{t('health.why.asks')}</p>
 				</section>
 				<section>
@@ -349,7 +357,9 @@
 	.onerow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; }
 	.said { font: 400 10.5px/1.6 var(--pixel); letter-spacing: .16em; word-spacing: .2em; color: var(--muted); }
 	.said .ipa { font: 400 13px/1 var(--font-ui); letter-spacing: .02em; }
-	.wone { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); font: 400 12px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; --r1: -3deg; --r0: 14deg; transform: rotate(-3deg); }
+	.wone { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; cursor: pointer; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); font: 400 12px/1 var(--pixel); letter-spacing: .16em; text-transform: uppercase; --r0: 14deg; }
+	.wone:hover { box-shadow: 6px 6px 0 var(--shade); }
+	.wone:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
 	.vision { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 	.vision li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--cream) 86%, transparent); }
 	.vision li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; background: var(--red); box-shadow: 2px 2px 0 var(--shade); }
@@ -357,8 +367,8 @@
 	.thanks .big { font-size: 18px; }
 	.give { display: grid; gap: 12px; justify-items: start; margin-top: 16px; padding-top: 16px; border-top: 2px dashed rgb(243 239 229 / 20%); }
 	.give .say { margin: 0; }
-	.sponsor { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 16px; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); text-decoration: none; font: 400 12px/1.3 var(--pixel); letter-spacing: .16em; word-spacing: .2em; text-transform: uppercase; }
-	.give-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; }
+	.sponsor { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 9px; background: var(--red); color: var(--cream); border: 2px solid var(--cream); box-shadow: 4px 4px 0 var(--shade); text-decoration: none; font: 400 11px/1.3 var(--pixel); letter-spacing: .06em; word-spacing: .1em; text-transform: uppercase; }
+	.give-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 10px; width: 100%; }
 	.sponsor.alt { background: transparent; }
 	.sponsor:hover { box-shadow: 6px 6px 0 var(--shade); }
 	.sponsor:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }

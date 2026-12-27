@@ -169,7 +169,11 @@ test('status: the Why HolyArrs note ends with the same five ways to help', async
 	await page.getByTestId('why-open').click();
 	const dialog = page.getByRole('dialog');
 	for (const [name, href] of supportHrefs) await expect(dialog.getByRole('link', { name })).toHaveAttribute('href', href);
-	for (const label of await dialog.locator('.wchip, .sponsor').all()) await expect(label).toHaveCSS('transform', 'none');
+	for (const label of await dialog.locator('.wchip, .wone, .sponsor').all()) await expect(label).toHaveCSS('transform', 'none');
+	// The five ways fit in two rows, and the name can be heard.
+	expect(new Set(await dialog.locator('.sponsor').evaluateAll((all) => all.map((a) => Math.round(a.getBoundingClientRect().top)))).size).toBe(2);
+	const [said] = await Promise.all([page.waitForResponse('**/why/name.mp3'), page.getByTestId('why-hear').click()]);
+	expect(said.ok()).toBe(true);
 	const shots = process.env.SUPPORT_SHOTS;
 	if (shots) { const box = dialog.locator('.thanks'); await box.scrollIntoViewIfNeeded(); await box.screenshot({ path: join(shots, 'why-thanks-1280.png') }); }
 	await page.context().close();
