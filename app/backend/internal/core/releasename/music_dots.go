@@ -273,8 +273,7 @@ func cutEdition(s string) (name, edition string) {
 var (
 	reMusicBrackets = regexp.MustCompile(`\([^()]*\)|\[[^\[\]]*\]`)
 	// discographyLeadIns are the words between an artist and "Discography".
-	discographyLeadIns = setOf("complete", "full", "entire", "whole", "mega", "huge", "studio", "album", "albums", "lossless",
-		"remaster", "remastered", "the", "band")
+	discographyLeadIns = setOf("complete", "full", "entire", "whole", "mega", "huge", "studio", "album", "albums", "the", "band")
 )
 
 // cutDiscography gives the artist of a discography with no clear split: the
@@ -288,7 +287,12 @@ func cutDiscography(s string) (string, bool) {
 			if musicWordAt(words, i-1) == "complete" && i+1 < len(words) && isYearWord(words[i+1]) {
 				return "", false
 			}
-			for i > 1 && (discographyLeadIns[musicWordAt(words, i-1)] || reMusicYearRange.MatchString(words[i-1])) {
+			for i > 1 {
+				w := musicWordAt(words, i-1)
+				tag := musicTagWord(w) && !nameWord(words[i-1], w, false) || reMusicDepth.MatchString(w) || reMusicYearRange.MatchString(w) || i > 2 && isYearWord(w)
+				if !tag && !discographyLeadIns[w] {
+					break
+				}
 				i--
 			}
 			return strings.Join(words[:i], " "), true

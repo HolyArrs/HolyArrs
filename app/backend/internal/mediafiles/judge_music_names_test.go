@@ -41,6 +41,9 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Jay-Z-The_Blueprint-CD-FLAC-2001-GRP", "Jay-Z", "The Blueprint"},
 		{"Heat_Wave-Central_Heating-WEB-FLAC-2019-GRP", "Heat Wave", "Central Heating"},
 		{"Daft_Punk.Discovery.FLAC.WEB", "Daft Punk", "Discovery"},
+		// The hyphen belongs to the group or to CD-Rip, not between artist and album.
+		{"Simon_and_Garfunkel_Sounds_of_Silence_1970_FLAC-GRP", "Simon & Garfunkel", "Sounds of Silence"},
+		{"Björk Fossora 2022 CD-Rip", "Björk", "Fossora"},
 		// The artist's own name holds a hyphen.
 		{"Blink-182.Enema.of.the.State.1999.FLAC-GRP", "blink-182", "Enema of the State"},
 		{"blink-182-Enema_of_the_State-WEB-FLAC-1999-GRP", "blink-182", "Enema of the State"},
@@ -195,7 +198,7 @@ func TestHTMLCodesInShowAndMovieNames(t *testing.T) {
 
 func TestDottedDiscography(t *testing.T) {
 	for _, name := range []string{"AC.DC.Discography.1975-2014.FLAC-GRP", "AC.DC.Discography.FLAC", "AC.DC.Discography.1975-2014.MP3.320-GRP",
-		"AC DC (1975-2014) Discography FLAC", "AC DC 1975-2014 Lossless Discography", "AC DC (Rock) Discography FLAC", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
+		"AC DC (1975-2014) Discography FLAC", "AC DC 1975-2014 Lossless Discography", "AC DC (Rock) Discography FLAC", "AC DC 24bit Vinyl Discography", "AC.DC.Complete.Discography.1975-2014.FLAC-GRP"} {
 		p := releasename.Parse(name, releasename.Hints{Music: true})
 		m := MatchRelease(p, []TitleRef{{ID: 1, Kind: "artist", Name: "AC/DC"}})
 		if p.Kind.Value != releasename.KindDiscography || m.Title == nil {
