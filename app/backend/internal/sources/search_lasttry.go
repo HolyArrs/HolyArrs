@@ -73,22 +73,25 @@ const lastTryEvery = 7*24*time.Hour - 12*time.Hour
 
 // lastTries is when each Source was last asked in a Slot's last try, so an
 // episode no Source has does not cost its extra requests every night. It goes
-// by Slot, since each Version of an episode is searched for itself, and by
-// Source, so one that was down or near its limit, or is new, does not wait a
-// week because another one answered. It is only kept in memory: after a
+// by Slot, since each Version of an episode is searched for itself, by Source,
+// so one that was down or near its limit, or is new, does not wait a week
+// because another one answered, and by what was asked, for the same reason. It is only kept in memory: after a
 // restart each has one try more.
 type lastTries struct {
 	mu sync.Mutex
-	at map[slotSource]time.Time
+	at map[slotAsk]time.Time
 }
 
-type slotSource struct{ slot, source int64 }
+type slotAsk struct {
+	slot, source int64
+	words        string
+}
 
 // forget lets the next automatic search of a Slot ask every Source.
 func (l *lastTries) forget(slotID int64) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	maps.DeleteFunc(l.at, func(k slotSource, _ time.Time) bool { return k.slot == slotID })
+	maps.DeleteFunc(l.at, func(k slotAsk, _ time.Time) bool { return k.slot == slotID })
 }
 
 // needsAnother says a Slot's copy failed or was turned down.
@@ -96,8 +99,8 @@ func needsAnother(st mediafiles.SlotState) bool {
 	return st == mediafiles.SlotFailed || st == mediafiles.SlotRejected
 }
 
-// lastTryRun is the last try of one search of a Slot. A nil one, any other
-// search, asks every Source and notes nothing.
+// lastTryRun is the last try of one search of a Slot. Any other search
+// has none: it asks every Source and notes nothing.
 type lastTryRun struct {
 	*lastTries
 	slotID int64
@@ -106,30 +109,32 @@ type lastTryRun struct {
 	list   bool // for a person's list, which takes nothing: the next automatic search still has to look
 }
 
-// due says whether the Source is asked: the first time, then once a week. One
-// asked by an earlier query of this same try is still asked the next.
-func (t *lastTryRun) due(sourceID int64) bool {
+// due says whether the Source is asked this query of a last try: the first
+// time, then once a week.
+func (q Query) due(sourceID int64) bool {
+	t := q.try
 	if t == nil || t.all {
 		return true
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	at, made := t.at[slotSource{t.slotID, sourceID}]
-	return !made || at.Equal(t.now) || t.now.Sub(at).Abs() >= lastTryEvery
+	at, made := t.at[slotAsk{t.slotID, sourceID, q.Title + " " + q.Words}]
+	return !made || t.now.Sub(at).Abs() >= lastTryEvery
 }
 
-// made notes that the Source was asked, and forgets what is long past.
-func (t *lastTryRun) made(sourceID int64) {
+// made notes that the Source was asked the query, and forgets what is long past.
+func (q Query) made(sourceID int64) {
+	t := q.try
 	if t == nil || t.list {
 		return
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	if t.at == nil {
-		t.at = map[slotSource]time.Time{}
+		t.at = map[slotAsk]time.Time{}
 	}
-	maps.DeleteFunc(t.at, func(_ slotSource, at time.Time) bool { return t.now.Sub(at) >= lastTryEvery })
-	t.at[slotSource{t.slotID, sourceID}] = t.now
+	maps.DeleteFunc(t.at, func(_ slotAsk, at time.Time) bool { return t.now.Sub(at) >= lastTryEvery })
+	t.at[slotAsk{t.slotID, sourceID, q.Title + " " + q.Words}] = t.now
 }
 
 // errNotAsked is a last try a Source was left out of: nothing was sent, so it

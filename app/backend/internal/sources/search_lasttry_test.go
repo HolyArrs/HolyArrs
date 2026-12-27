@@ -208,9 +208,10 @@ func TestLastTry_NameWithAYearIsShared(t *testing.T) {
 	}
 }
 
-// tryOf is an automatic last try of a Slot at a time.
-func tryOf(s *Searcher, slot int64, now time.Time) *lastTryRun {
-	return &lastTryRun{lastTries: &s.lastTries, slotID: slot, now: now}
+// tryOf is the first query, by words, of an automatic last try of S01E02 at a
+// time.
+func tryOf(s *Searcher, slot int64, now time.Time) Query {
+	return Query{Title: "Copper Valley", Words: "S01E02", try: &lastTryRun{lastTries: &s.lastTries, slotID: slot, now: now}}
 }
 
 // A Source is asked in the first automatic last try and then once a week, for
@@ -225,8 +226,8 @@ func TestLastTry_OnceAWeek(t *testing.T) {
 			if r := tryOf(s, slot, now); r.due(7) {
 				r.made(7)
 				n[slot]++
-				if !r.due(7) {
-					t.Fatal("the second query of the same try is not asked")
+				if r.Words = "S01E03"; !r.due(7) {
+					t.Fatal("another query counts as asked")
 				}
 			}
 		}
@@ -236,6 +237,38 @@ func TestLastTry_OnceAWeek(t *testing.T) {
 	}
 	if tryOf(s, 3, start.AddDate(0, 1, 0)).made(7); len(s.lastTries.at) != 1 {
 		t.Fatalf("old tries are kept: %v", s.lastTries.at)
+	}
+}
+
+// A Source that answers the first question of the last try and fails the second
+// is asked only the second again.
+func TestLastTry_EachQuestionItsWeek(t *testing.T) {
+	down := true
+	var asked []string
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		if q.Get("t") == "caps" {
+			_, _ = w.Write([]byte(tvCaps))
+			return
+		}
+		if q.Get("t") == "search" {
+			asked = append(asked, q.Get("q"))
+			if down && q.Get("q") == "Copper Valley 02" {
+				w.WriteHeader(http.StatusBadGateway)
+				return
+			}
+		}
+		_, _ = w.Write([]byte(tvRSS()))
+	})
+	f := seedShow(t, srv.URL+"/api", nil)
+	setOrder(t, f, "aired")
+	s := &Searcher{Store: f.s}
+	for range 3 {
+		runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
+		down = false
+	}
+	if want := []string{"Copper Valley S01E02", "Copper Valley 02", "Copper Valley 02"}; !slices.Equal(asked, want) {
+		t.Fatalf("asked %q, want %q", asked, want)
 	}
 }
 
@@ -324,7 +357,13 @@ func TestLastTry_WhoAsks(t *testing.T) {
 				addFile(t, f, f.slots["S01E02"], "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW")
 			}
 			s := &Searcher{Store: f.s}
-			tryOf(s, f.slots["S01E02"], time.Now()).made(f.srcID)
+			for _, words := range []string{"S01E02", ""} {
+				made := tryOf(s, f.slots["S01E02"], time.Now())
+				if made.Words = words; words == "" {
+					made.Title += " 02"
+				}
+				made.made(f.srcID)
+			}
 			runKind(t, f.fixture, s, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, c.params)
 			if len(ts.queries) != c.asks {
 				t.Fatalf("want %d asks, got %d: %v", c.asks, len(ts.queries), ts.queries)
