@@ -61,7 +61,8 @@ type TidyPlan struct {
 	Unmatched       []string   `json:"unmatched"`
 	Hash            string     `json:"hash"`
 	// UndoFiles is how many files the last tidy moved that Undo can put back
-	// now: not the ones in the Library, nor the ones that are not there.
+	// now: not the ones in the Library, the ones that are not there, or the ones
+	// whose old place is taken.
 	UndoFiles int `json:"undo_files"`
 }
 
@@ -137,7 +138,9 @@ func PlanTidy(ctx context.Context, db Reader, folderID int64) (TidyPlan, error) 
 			return TidyPlan{}, err
 		}
 		for _, f := range u.Moved {
-			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); err == nil && stays[f.To] == "" {
+			_, there := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To)))
+			_, old := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.From)))
+			if stays[f.To] == "" && there == nil && errors.Is(old, os.ErrNotExist) {
 				p.UndoFiles++
 			}
 		}

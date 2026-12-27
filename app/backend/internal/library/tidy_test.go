@@ -173,6 +173,13 @@ func TestTidyConflicts(t *testing.T) {
 	if err != nil || len(res.Failed) != 1 || readBody(t, filepath.Join(lib, "Drama", "Ronin (1998).mkv")) != "new" {
 		t.Fatalf("undo %+v %v", res, err)
 	}
+	// It is offered again once the old place is free.
+	if p2, _ := PlanTidy(ctx, s.Read(), lf.ID); p2.UndoFiles != 0 {
+		t.Fatalf("offers a file it cannot put back: %d", p2.UndoFiles)
+	}
+	if err := os.Remove(filepath.Join(lib, "Drama", "Ronin (1998).mkv")); err != nil {
+		t.Fatal(err)
+	}
 	if p2, _ := PlanTidy(ctx, s.Read(), lf.ID); p2.UndoFiles != 1 {
 		t.Fatalf("left to undo %d", p2.UndoFiles)
 	}

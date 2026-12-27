@@ -355,9 +355,13 @@
 		);
 	}
 
-	// Scans the tidied folder, also when another one was picked by then.
-	function rescanTidied() {
-		folderId = plan?.library_folder_id ?? folderId;
+	// Scans the tidied folder again, also when another one was picked by then. Once another one was scanned, that one stays.
+	function rescanTidied(id: number) {
+		if (plan?.library_folder_id !== id) {
+			tidyFailed = [];
+			return;
+		}
+		folderId = id;
 		void scan('', true);
 	}
 
