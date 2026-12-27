@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"path/filepath"
 	"testing"
 
@@ -105,5 +106,31 @@ func TestEditionTagHealsAnAddedCopy(t *testing.T) {
 				t.Error("the next rescan would write it again")
 			}
 		})
+	}
+}
+
+// #3007: a Version that asks for an edition stops looking for a better copy
+// once a rescan reads that edition from its file's tag.
+func TestEditionTagSettlesItsVersion(t *testing.T) {
+	for tag, good := range map[string]bool{"The Final Cut": true, "Workprint": false} {
+		svc, s, lf, id := renameWorld(t)
+		ctx := context.Background()
+		f := putFile(t, s, lf, id, "Dune - Part Two (2024)/Dune - Part Two (2024) {edition-"+tag+"}.mkv", "Dune.Part.Two.2024.2160p.UHD.BluRay.Remux.TrueHD.Atmos.7.1.HEVC-GRP", "imported")
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			if _, err := tx.Exec("UPDATE versions SET edition = 'Final Cut' WHERE id = ?", f.VersionID); err != nil {
+				return err
+			}
+			if _, err := tx.Exec(`UPDATE files SET media_info = json('{"edition":"","edition_source":"unknown"}') WHERE id = ?`, f.ID); err != nil {
+				return err
+			}
+			_, err := tx.Exec("UPDATE slots SET state = 'better_wanted', good_enough = 0, file_id = ? WHERE version_id = ?", f.ID, f.VersionID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := svc.Rescan(ctx, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		wantSlot(t, s, id, good)
 	}
 }

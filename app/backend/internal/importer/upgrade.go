@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -100,11 +101,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			newer := fmt.Sprint(facts["edition"])
-			if newer == "" { // a name with several ("Extended Remastered") gives no one edition
-				newer = strings.Join(releasename.Parse(u.relName, releasename.Hints{}).Edition, " ")
+			newer := releasename.Parse(u.relName, releasename.Hints{})
+			if edition, _ := facts["edition"].(string); edition != "" {
+				newer.Edition = []string{edition}
 			}
-			if old := CutKey(mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo)); old != "" && old != CutKey(newer) {
+			if !SameCut(mediafiles.EditionOf(u.old.RelativePath, u.old.MediaInfo), newer) {
 				why = "the new edition differs from the copy in place; choose another Version"
 			}
 		}
@@ -163,7 +164,23 @@ func CutKey(edition string) string {
 	return strings.Join(slices.DeleteFunc(strings.Fields(EditionKey(edition)), notACut.MatchString), " ")
 }
 
-var notACut = regexp.MustCompile(`^(?:remastered|restored|restoration|theatrical|criterion|[48]k|uhd|hdr|hdr10|dv|sdr|\d{3,4}p|remux|bluray|\d+(?:st|nd|rd|th))$`)
+var notACut = regexp.MustCompile(`^(?:remaster(?:ed)?|digital(?:ly)?|restored|restoration|original|theatrical|release|criterion|` +
+	`[48]k|\d{3,4}p|ultra|u?hd|hdr|hdr10|dv|dolby|vision|sdr|atmos|remux|blu|ray|bluray|web|dl|webdl|webrip|[hx]26[45]|hevc|\d+(?:st|nd|rd|th))$`)
+
+// SameCut says a Release may replace a copy of edition old: old names no cut,
+// or the Release names that cut and no other. A tag's cut is free text, so a
+// word the parser does not know ("Ultimate", "Workprint") counts when the
+// Release has it after its year.
+func SameCut(old string, rel releasename.Result) bool {
+	cut, named := strings.Fields(CutKey(old)), strings.Fields(CutKey(strings.Join(rel.Edition, " ")))
+	if len(cut) == 0 {
+		return true
+	}
+	words := releasename.NameWords(rel.Original)
+	words = words[slices.Index(words, strconv.Itoa(rel.Year.Value))+1:]
+	return !slices.ContainsFunc(named, func(w string) bool { return !slices.Contains(cut, w) }) &&
+		!slices.ContainsFunc(cut, func(w string) bool { return !slices.Contains(named, w) && !slices.Contains(words, w) })
+}
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {
 	name = mediafiles.RemuxName(name, relName)

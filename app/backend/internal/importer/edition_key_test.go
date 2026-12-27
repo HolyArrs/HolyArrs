@@ -16,7 +16,7 @@ import (
 func TestEditionKeyWording(t *testing.T) {
 	for _, same := range [][2]string{
 		{"Extended Edition", "Extended"}, {"Extended Cut", "Extended"}, {"The Extended Version", "Extended"}, {"The Final Cut", "Final Cut"},
-		{"Director’s Cut", "Directors Cut"}, {"DirectorsCut", "Director's Cut"}, {"Criterion Collection", "Criterion"}, {"IMAX Enhanced", "IMAX"},
+		{"Director’s Cut", "Directors Cut"}, {"DirectorsCut", "Director's Cut"}, {"Director´s Cut", "Directors Cut"}, {"Criterion Collection", "Criterion"}, {"IMAX Enhanced", "IMAX"},
 		{"Remastered Extended", "Extended Remastered"}, {"Final.Cut", "Final Cut"}, {"Édition Spéciale", "édition spéciale"},
 	} {
 		if EditionKey(same[0]) != EditionKey(same[1]) {
@@ -33,7 +33,8 @@ func TestEditionKeyWording(t *testing.T) {
 	}
 	for name, cut := range map[string]string{
 		"Theatrical Cut": "", "Remastered Edition": "", "4K Restoration": "", "4K": "", "2160p HDR": "", "Criterion Collection": "",
-		"25th Anniversary Edition": "anniversary", "Extended Remastered": "extended", "Workprint": "workprint", "The Cut": "thecut", "3D": "3d",
+		"25th Anniversary Edition": "anniversary", "Extended Remastered": "extended", "Workprint": "workprint", "Special Extended Edition": "extended special",
+		"4K Remaster": "", "Original Theatrical Release": "", "4K Dolby Vision": "", "UHD Blu-ray": "", "WEB-DL": "", "Ultra HD Atmos": "", "The Cut": "thecut", "3D": "3d",
 	} {
 		if got := CutKey(name); got != cut {
 			t.Errorf("CutKey(%q) = %q, want %q", name, got, cut)
@@ -67,6 +68,9 @@ func TestUpgradeReadsTheTagOfAnOldCopy(t *testing.T) {
 		{"4K Restoration", "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", true},
 		{"Extended Remastered", "Dune.Part.Two.2024.Extended.Remastered.1080p.WEB.H264-HOLYARRS", true},
 		{"Extended Remastered", "Dune.Part.Two.2024.Remastered.1080p.WEB.H264-HOLYARRS", false},
+		{"Collector's Edition", "Dune.Part.Two.2024.Collectors.Edition.1080p.WEB.H264-HOLYARRS", true},
+		{"Collector's Edition", "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", false},
+		{"Dolby Vision", "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS", true},
 	} {
 		w, _, oldID := upgradeWorld(t, c.release, c.release, "Dune.Part.Two.2024.720p.HDTV.x264-OTHER")
 		ctx := context.Background()

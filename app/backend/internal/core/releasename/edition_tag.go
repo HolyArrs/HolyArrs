@@ -29,27 +29,32 @@ func CutEditionTags(name string) (string, []string) {
 // editionFiller are the words that only say "this is an edition".
 var editionFiller = setOf("the", "edition", "version", "cut", "collection", "enhanced")
 
+// NameWords returns the lower-case words of a name; "Director's" is one word.
+func NameWords(name string) []string {
+	return strings.FieldsFunc(strings.Map(func(r rune) rune {
+		if strings.ContainsRune("'’‘´`", r) {
+			return -1
+		}
+		return unicode.ToLower(r)
+	}, name), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+}
+
 // EditionKey returns a comparable key for an edition's name: the editions a
 // release name can give and the other words in it, in one order, without
 // filler. "The Extended Cut" is "Extended", but "Ultimate Extended Edition"
 // is a cut of its own.
 func EditionKey(name string) string {
-	line := " " + strings.Join(strings.FieldsFunc(strings.Map(func(r rune) rune {
-		if r == '\'' || r == '’' {
-			return -1 // "Director's" is "Directors"
-		}
-		return unicode.ToLower(r)
-	}, name), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) }), " ") + " "
+	line := " " + strings.Join(NameWords(name), " ") + " "
 	raw := strings.ReplaceAll(line, " ", "")
 	var words []string
 	for _, e := range editions {
 		if strings.Contains(line, " "+e.words+" ") {
 			words = append(words, strings.ReplaceAll(e.words, " ", ""))
-			line = strings.ReplaceAll(line, " "+e.words+" ", " ")
+			line = strings.ReplaceAll(line, " "+e.words+" ", " | ")
 		}
 	}
 	for _, w := range strings.Fields(line) {
-		if !editionFiller[w] {
+		if w != "|" && !editionFiller[w] {
 			words = append(words, w)
 		}
 	}
