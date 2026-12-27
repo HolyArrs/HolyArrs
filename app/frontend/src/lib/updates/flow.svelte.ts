@@ -41,6 +41,8 @@ export const flow = $state<{ run: Run | null; view: InstallView | null }>({ run:
 
 const EVERY = 1000;
 const TAB = '/health?tab=updates';
+/** Where the steps are read; page=1 is for pages that follow an update over the restart (see installGet). */
+export const INSTALL = '/app/update/install?page=1';
 let timer: ReturnType<typeof setTimeout> | undefined;
 let asking = false;
 
@@ -94,7 +96,7 @@ async function press(from: string, version: string): Promise<void> {
 		take(await api.post<InstallView>('/app/update/install'));
 	} catch (e) {
 		// No answer at all may still mean it started: the next look tells.
-		if (e instanceof ApiError && e.status && flow.run) flow.run.end = message(e);
+		if (e instanceof ApiError && e.status && flow.run) flow.run.end = t('updates.inApp.failed', { message: message(e) });
 	}
 }
 
@@ -109,15 +111,15 @@ export function follow(v: InstallView): void {
 
 /** The server tells every open page right before it restarts. */
 export function told(x: unknown): void {
-	const e = (x && typeof x === 'object' ? x : {}) as { from?: string; version?: string; back?: boolean };
+	const e = (x && typeof x === 'object' ? x : {}) as { from?: string; to?: string; back?: boolean };
 	if (typeof e.from !== 'string') return;
 	const r = flow.run;
 	if (r && !r.end) {
 		r.hidden = false;
 		return;
 	}
-	// On the way back `version` is the one being left.
-	begin(e.from, e.back ? '' : (e.version ?? ''), !!e.back, !session.can('settings'));
+	begin(e.from, e.to ?? '', !!e.back, !session.can('settings'));
+	if (flow.run) go(flow.run, 'restarting');
 }
 
 function begin(from: string, to: string, back: boolean, guest = false): void {
@@ -137,7 +139,7 @@ function look(): void {
 	if (document.visibilityState === 'visible' && flow.run && !flow.run.end) next(0);
 }
 
-const read = () => api.alone<InstallView>('/app/update/install', AbortSignal.timeout(6000));
+const read = () => api.alone<InstallView>(INSTALL, AbortSignal.timeout(6000));
 
 async function tick(): Promise<void> {
 	const r = flow.run;
@@ -195,10 +197,10 @@ function take(v: InstallView): void {
 		case 'done':
 			return arrive(v.running, r.back);
 		case 'failed':
-			r.end = serverWords(said.why) || t('updates.flow.cut');
+			r.end = said.why ? t(r.back ? 'updates.inApp.goBackStopped' : 'updates.inApp.failed', { message: serverWords(said.why) }) : t('updates.flow.cut');
 			break;
 		case 'rolled-back':
-			r.end = t('updates.inApp.rolledBack', { text: said.why });
+			r.end = /did not start/.test(said.why) ? t('updates.flow.askFailed', { version: plainVersion(r.to) }) : t('updates.inApp.rolledBack', { text: said.why });
 			break;
 		case 'cut':
 			r.end = t('updates.flow.cut');

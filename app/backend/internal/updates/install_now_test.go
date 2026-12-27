@@ -325,3 +325,30 @@ func TestUpdateNowNeverTakesAWithdrawnVersion(t *testing.T) {
 		t.Fatalf("withdrawn: %v", err)
 	}
 }
+
+// Right after the restart a page from before 1.4.16 hears that it still goes
+// on, so it looks again and reloads. A newer page hears the truth.
+func TestOldPagesReloadAfterTheRestart(t *testing.T) {
+	w := newNow(t, "")
+	read := func(m *http.ServeMux, q string) updates.InstallView {
+		rec := httptest.NewRecorder()
+		m.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/v1/app/update/install"+q, nil))
+		var v updates.InstallView
+		if err := json.Unmarshal(rec.Body.Bytes(), &v); err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	m := http.NewServeMux()
+	(&updates.Handlers{Checker: w.e, ImageVersion: "v1.0.0"}).Routes(m)
+	if v := read(m, ""); v.Running != "v1.1.0" || v.Progress.Phase != updates.PhaseIdle {
+		t.Fatalf("the image's own version: %+v", v)
+	}
+	t.Setenv("HOLYARRS_FROM_VOLUME", "1")
+	if v := read(m, ""); v.Running != "v1.0.0" || v.Progress.Phase != updates.PhaseRestarting {
+		t.Fatalf("old page: %+v", v)
+	}
+	if v := read(m, "?page=1"); v.Running != "v1.1.0" || v.Progress.Phase != updates.PhaseIdle {
+		t.Fatalf("new page: %+v", v)
+	}
+}

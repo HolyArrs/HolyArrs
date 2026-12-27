@@ -60,9 +60,13 @@ func launchUpdate(c config) {
 
 // announceRestart tells everyone with a page open that HolyArrs restarts on
 // another version, so the page says so and comes back by itself.
-func announceRestart(hub *webserver.LiveHub) func(updates.Progress) {
+func announceRestart(hub *webserver.LiveHub, in *updates.Installer) func(updates.Progress) {
 	return func(p updates.Progress) {
-		hub.PublishTo("update", map[string]any{"from": version, "version": p.Version, "back": p.Back}, func(webserver.LiveViewer) bool { return true })
+		to := p.Version
+		if p.Back {
+			to = in.Previous(version)
+		}
+		hub.PublishTo("update", map[string]any{"from": version, "to": to, "back": p.Back}, func(webserver.LiveViewer) bool { return true })
 	}
 }
 

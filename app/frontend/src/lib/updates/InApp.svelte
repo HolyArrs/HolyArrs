@@ -11,7 +11,7 @@
 	import { dateTime } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
-	import { flow, follow, startUpdate } from './flow.svelte.ts';
+	import { flow, follow, INSTALL, startUpdate } from './flow.svelte.ts';
 	import { canInstall, same, type InstallView as View, type Mode } from './steps.ts';
 	import { plainVersion } from './update-notice.ts';
 
@@ -26,7 +26,7 @@
 
 	async function load() {
 		try {
-			view = await api.get<View>('/app/update/install');
+			view = await api.get<View>(INSTALL);
 			mode = view.mode;
 			checkOn = view.check_on;
 			// Started on another page, or by itself: this one follows it too.
@@ -51,7 +51,7 @@
 		if (!moving || flow.run) return;
 		const id = setInterval(async () => {
 			try {
-				view = await api.get<View>('/app/update/install');
+				view = await api.get<View>(INSTALL);
 				if (view.installing) follow(view);
 			} catch {
 				// Restarting: the server is away for a few seconds.

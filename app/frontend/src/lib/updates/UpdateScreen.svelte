@@ -99,7 +99,7 @@
 <style>
 	.upd { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: auto; }
 	.upd[open] { display: grid; place-items: center; animation: in var(--dur) var(--ease-out) both; }
-	.in { box-sizing: border-box; width: min(420px, 100%); padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+	.in { box-sizing: border-box; width: min(420px, 100%); min-height: 440px; /* one height, so nothing jumps between steps */ padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 	/* As big as the loading screen the page opens with, so the reload looks like one screen. */
 	.orbit { width: 104px; height: 104px; display: grid; place-items: center; margin-bottom: 8px; }
 	.orbit > :global(.ow) { scale: 1.625; }

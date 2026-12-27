@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
@@ -44,6 +45,7 @@ type InstallView struct {
 
 // installRoutes adds the in-app update routes.
 func (h *Handlers) installRoutes(m *http.ServeMux) {
+	h.opened = time.Now()
 	m.HandleFunc("GET /api/v1/app/update/install", h.installGet)
 	m.HandleFunc("POST /api/v1/app/update/install", h.installNow)
 	m.HandleFunc("POST /api/v1/app/update/go-back", h.goBack)
@@ -70,8 +72,19 @@ func (h *Handlers) View(ctx context.Context) InstallView {
 	return v
 }
 
+// oldPageWait is how long after a start on a downloaded version a page from
+// before 1.4.16 is told that the restart still goes on.
+const oldPageWait = 15 * time.Second
+
 func (h *Handlers) installGet(w http.ResponseWriter, r *http.Request) {
-	webserver.WriteJSON(w, http.StatusOK, h.View(r.Context()))
+	v := h.View(r.Context())
+	// Pages up to 1.4.15 lose sight of an update they started, and would go on
+	// offering the version that runs already. Told once more that it restarts,
+	// they look again and reload. Newer pages say page=1 and hear the truth.
+	if r.URL.Query().Get("page") == "" && v.Source == "update" && v.Progress.Phase == PhaseIdle && time.Since(h.opened) < oldPageWait {
+		v.Running, v.Progress = v.Previous, Progress{Phase: PhaseRestarting, Version: v.Running}
+	}
+	webserver.WriteJSON(w, http.StatusOK, v)
 }
 
 // installNow updates now, downloading the new version first when needed; that

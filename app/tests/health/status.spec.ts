@@ -199,7 +199,7 @@ for (const width of [1280, 390]) {
 		const sent: unknown[] = [];
 		let progress: Record<string, unknown> = { phase: 'idle' };
 		const view = () => ({ available: true, mode: 'ask', mode_locked: false, check_on: true, source: 'update', previous: '1.2.0', launch: {}, running: '1.3.0', progress });
-		await page.route('**/api/v1/app/update/install', (route) => route.fulfill({ json: view() }));
+		await page.route('**/api/v1/app/update/install*', (route) => route.fulfill({ json: view() }));
 		await page.route('**/api/v1/app/update/go-back', (route) => {
 			const body = route.request().postDataJSON() as { data?: boolean } | null;
 			sent.push(body);

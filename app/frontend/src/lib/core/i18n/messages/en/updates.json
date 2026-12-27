@@ -70,7 +70,7 @@
 	"updates.inApp.saveFailed": "Couldn't save",
 	"updates.flow.ask": "Update to {version}? HolyArrs restarts and this page reloads by itself. It usually takes a minute or two.",
 	"updates.flow.askLeft": "HolyArrs went back from {version} before.",
-	"updates.flow.askFailed": "{version} didn't start last time, so HolyArrs went back.",
+	"updates.flow.askFailed": "{version} didn't start, so HolyArrs went back.",
 	"updates.flow.updating": "Updating to {version}",
 	"updates.flow.goingBack": "Going back to {version}",
 	"updates.flow.someone": "HolyArrs is updating",
