@@ -26,7 +26,7 @@ func artistForms(name string) []string {
 // punctuationForms are the forms NameForms does not have, kept per name since a
 // feed is matched with every artist.
 func punctuationForms(name string) []string {
-	if !strings.ContainsAny(name, "/⚡-‐+") {
+	if !strings.ContainsAny(name, "/-+") && !strings.Contains(name, "⚡") && !strings.Contains(name, "‐") {
 		return nil
 	}
 	if f, ok := punctuationKept.Load(name); ok {
@@ -123,7 +123,7 @@ func albumsAfter(readings []string, artist string) []string {
 }
 
 var (
-	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])single(?:[^a-z]|$)`)
+	reSaysSingle = regexp.MustCompile(`(?i)(?:^|[^a-z])(?:single|cds|cdm)(?:[^a-z]|$)`)
 	reSaysEP     = regexp.MustCompile(`(?i)(?:^|[^a-z])ep(?:[^a-z]|$)`)
 )
 

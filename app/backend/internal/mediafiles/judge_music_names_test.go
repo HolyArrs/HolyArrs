@@ -87,6 +87,9 @@ func TestMusicNamesWithDotsAndCodes(t *testing.T) {
 		{"Van Halen - 1984 - 1984 [FLAC]", "Van Halen", "1984"},
 		{"ACDC_-_Rock_or_Bust-WEB-FLAC-2014-GRP", "AC/DC", "Rock or Bust"},
 		{"Queen_-_Queen_II_24-bit_FLAC-GRP", "Queen", "Queen II"},
+		{"Eminem.-.The.Marshall.Mathers.LP.24-bit.FLAC", "Eminem", "The Marshall Mathers LP"},
+		{"Taylor Swift - 1989 - Taylor's Version (2023) [FLAC]", "Taylor Swift", "1989 (Taylor’s Version)"},
+		{"Pearl Jam - Live in Berlin 12.05.2019", "Pearl Jam", "Live in Berlin 12.05.2019"},
 		{"Air.-.Moon.Safari.Opus.128-GRP", "Air", "Moon Safari"},
 		{"Queen_Live_at_Wembley_86_[24-96]", "Queen", "Live at Wembley 86"},
 		{"Minor.Threat.Complete.Discography.Vinyl.24bit.96kHz.FLAC", "Minor Threat", "Complete Discography"},
@@ -255,6 +258,7 @@ func TestAlbumAndSingleOfTheSameName(t *testing.T) {
 		{"AC/DC - Rock or Bust (2024 Remaster) [FLAC]", []AlbumRef{single, album}, 2},
 		{"AC/DC - Rock or Bust (Single) (2014) [FLAC]", []AlbumRef{album, single}, 1},
 		{"ACDC-Rock_or_Bust-(Single)-WEB-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
+		{"ACDC-Rock_or_Bust-(CDS)-FLAC-2014-GRP", []AlbumRef{album, single}, 1},
 		// The year still decides first.
 		{"AC/DC - Rock or Bust (1979) [FLAC]", []AlbumRef{album, oldEP}, 5},
 		// The album listed twice with nothing to tell the two apart: the first.
@@ -280,6 +284,23 @@ func TestAlbumNameEndingInAYear(t *testing.T) {
 		"Mike Oldfield - 2003 - Tubular Bells 2003 [FLAC]", "(Rock) [CD] Mike Oldfield - Tubular Bells 2003 - 2003, FLAC (image+.cue), lossless", "Mike Oldfield Tubular Bells 2003 Hi-Res 2003 FLAC"} {
 		a, _, why := MatchAlbum(releasename.Parse(name, releasename.Hints{Music: true}), "Mike Oldfield", albums)
 		if a == nil || a.PartID != 2 {
+			t.Errorf("%s: %+v %s", name, a, why)
+		}
+	}
+}
+
+// An album and a new recording of it with a longer name.
+func TestLongerNameOfARerecording(t *testing.T) {
+	albums := []AlbumRef{{PartID: 1, Name: "Red", Year: 2012, Type: "album"}, {PartID: 2, Name: "Red (Taylor’s Version)", Year: 2021, Type: "album"}}
+	for name, want := range map[string]int64{
+		"(Pop) [WEB] Taylor Swift - Red (Taylor's Version) - 2021, FLAC (tracks), lossless": 2,
+		"Taylor Swift - Red (Taylor's Version) (2021) [FLAC]":                               2,
+		"Taylor.Swift.Red.Taylors.Version.2021.FLAC-GRP":                                    2,
+		"(Pop) [CD] Taylor Swift - Red - 2012, FLAC (tracks), lossless":                     1,
+		"Taylor.Swift.Red.2012.FLAC-GRP":                                                    1,
+	} {
+		a, _, why := MatchAlbum(releasename.Parse(name, releasename.Hints{Music: true}), "Taylor Swift", albums)
+		if a == nil || a.PartID != want {
 			t.Errorf("%s: %+v %s", name, a, why)
 		}
 	}

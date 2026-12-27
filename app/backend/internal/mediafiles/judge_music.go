@@ -167,19 +167,17 @@ func albumNames(p releasename.Result, artist string) []string {
 		}
 	}
 	if !other {
-		// The longer album name first ("Tubular Bells 2003").
-		i := 0
-		for i < len(out) && len(out[i]) > len(m.Album) {
-			i++
-		}
-		out = slices.Insert(out, i, m.Album)
+		out = append(out, m.Album)
 	}
+	// The longer album name first: "Tubular Bells 2003" before "Tubular Bells",
+	// "Red (Taylor's Version)" before "Red".
+	slices.SortStableFunc(out, func(a, b string) int { return len(b) - len(a) })
 	return append(out, albumsAfter(m.Readings, artist)...)
 }
 
 // MatchAlbum finds the album of the matched artist a music name holds. A
 // year tells same-named albums apart, then whether the name says single or EP;
-// of the same album listed twice, the first in albums is taken. A different
+// of the same album listed twice in that year, the first in albums is taken. A different
 // year alone (a later remaster) only warns. It returns the album, a warning and, when none
 // matches, why.
 func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumRef, string, string) {

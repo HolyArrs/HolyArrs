@@ -11,6 +11,9 @@ import (
 // dots stand for spaces, although the rest of the name has real ones.
 var reDottedYear = regexp.MustCompile(`\.(?:19|20)\d\d(?:\.|$)`)
 
+// reDottedDate is a word that is a date ("12.05.2019").
+var reDottedDate = regexp.MustCompile(`^\d{1,2}\.\d{1,2}\.\d{4}$`)
+
 // spaceDottedWords spaces out the words of a name that are written with dots
 // around a year.
 func spaceDottedWords(s string) string {
@@ -19,7 +22,7 @@ func spaceDottedWords(s string) string {
 	}
 	words := strings.Fields(s)
 	for i, w := range words {
-		if reDottedYear.MatchString(w) {
+		if reDottedYear.MatchString(w) && !reDottedDate.MatchString(w) {
 			words[i] = dotsToSpaces(w)
 		}
 	}
