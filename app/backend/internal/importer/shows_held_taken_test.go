@@ -115,6 +115,10 @@ func again(t *testing.T, s *database.Store, dlID int64) *mediafiles.Import {
 	if err != nil {
 		t.Fatalf("the retry stopped: %v", err)
 	}
+	var open int
+	if err := s.Read().QueryRow("SELECT count(*) FROM imports WHERE state = 'placing'").Scan(&open); err != nil || open != 0 {
+		t.Fatalf("%d imports never ended (%v)", open, err)
+	}
 	return imp
 }
 
@@ -380,4 +384,54 @@ func TestShowRetryThatCannotMoveTheOldCopyBack(t *testing.T) {
 	protect(t, w.s, id)
 	again(t, w.s, w.dlID)
 	keptAside(t, w.s, w.lib, id, 100)
+}
+
+// The Downloader names no files at one try, and that try is cut off too. The one
+// after it still knows where the old copy waits.
+func TestShowRetryAfterATryWithoutFiles(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	id, rel := oldAt(t, w.s, w.lib, targets(t, w.s, w.dlID)[0].TargetPath, w.vID, w.slots[1], 100)
+	cutImport(t, w.s, w.dlID, "held")
+	var seen string
+	if err := w.s.Read().QueryRow("SELECT files_seen FROM downloads WHERE id = ?", w.dlID).Scan(&seen); err != nil {
+		t.Fatal(err)
+	}
+	files := func(v string) {
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE downloads SET files_seen = ? WHERE id = ?", v, w.dlID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	files("[]")
+	cutImport(t, w.s, w.dlID, "placed")
+	files(seen)
+	protect(t, w.s, id)
+	again(t, w.s, w.dlID)
+	if fi, err := os.Stat(filepath.Join(w.lib, filepath.FromSlash(rel))); err != nil || fi.Size() != 100 || w.file(t, id).State != "present" {
+		t.Fatalf("old copy not back: %v %+v", err, w.file(t, id))
+	}
+}
+
+// A Slot that is not part of the import any more and loses its file to a stuck old
+// copy is Wanted: it is not in the Library without a file.
+func TestStuckOldCopyLeavesNoSlotInLibraryWithoutAFile(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	id, rel := oldDouble(t, w, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE slots SET state = CASE id WHEN ? THEN 'importing' ELSE 'in_library' END WHERE file_id = ?", w.slots[1], id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	held := filepath.Join(w.lib, HoldingDir, "2026-12-27", filepath.FromSlash(rel))
+	write(t, held, 100)
+	(&Importer{Store: w.s}).recordStuckHolds(context.Background(), w.lib, 1, w.slots[1], []stuckHold{{id, rel, held, errors.New("taken")}}, domain.System)
+	keptAside(t, w.s, w.lib, id, 100)
+	one, has1 := slotFile(t, w.s, w.slots[1])
+	two, has2 := slotFile(t, w.s, w.slots[2])
+	if has1 || has2 || one.State != mediafiles.SlotImporting || two.State != mediafiles.SlotWanted {
+		t.Fatalf("slots %s %s", one.State, two.State)
+	}
 }
