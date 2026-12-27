@@ -14,6 +14,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func zipBytes(t *testing.T, names ...string) []byte {
@@ -144,6 +145,57 @@ func TestArchivesBesideMediaAreNotShown(t *testing.T) {
 				t.Fatalf("shown %v, import said %v", got, err)
 			}
 		})
+	}
+}
+
+// A loose file that could be the video under a name not known here, or an
+// archive that was not opened, keeps the download even beside a program archive.
+func TestLooseFilesThatMayBeTheVideoAreNotShown(t *testing.T) {
+	big, half := make([]byte, mediafiles.MinVideo), make([]byte, mediafiles.MinVideo/2)
+	for name, files := range map[string]map[string][]byte{
+		"split video":       {"Rel/film.mkv.001": half, "Rel/film.mkv.002": half},
+		"divx":              {"Rel/film.divx": big},
+		"ogm":               {"Rel/film.ogm": big},
+		"flv":               {"Rel/film.flv": big},
+		"disc image":        {"Rel/film.bin": big, "Rel/film.cue": []byte("x")},
+		"zipx":              {"Rel/film.zipx": big},
+		"cab":               {"Rel/film.cab": big},
+		"ace":               {"Rel/film.ace": big},
+		"called a sample":   {"Rel/Free.Sample.2012.1080p.WEB.H264-LAB.mkv": big},
+		"a sample folder":   {"Rel/Sample/film.mkv": big},
+		"a track":           {"Rel/01 - Free Sample.flac": []byte("x")},
+		"no first 7z part":  {"Rel/film.7z.002": []byte("x")},
+		"no first rar part": {"Rel/film.part02.rar": []byte("x")},
+		"a gap in a 7z set": {"Rel/x.7z.001": edgeFile(t, "archive", "testdata", "programs-parts.7z.001"), "Rel/x.7z.002": edgeFile(t, "archive", "testdata", "programs-parts.7z.002"), "Rel/x.7z.004": []byte("x")},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := setup(t)
+			files["Rel/x.zip"] = zipBytes(t, "setup.exe")
+			putFiles(t, w.s, w.dl, w.dlID, files)
+			if got, err := shown(t, w.s, w.dl, w.dlID, true); errors.Is(err, ErrProgramsOnly) || got != nil {
+				t.Fatalf("shown %v, import said %v", got, err)
+			}
+			for f := range files {
+				if _, err := os.Stat(filepath.Join(w.dl, filepath.FromSlash(f))); err != nil {
+					t.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
+// Some Downloaders list a file with no size: the file on disk tells it.
+func TestLooseFileListedWithNoSizeIsMeasured(t *testing.T) {
+	w := setup(t)
+	putFiles(t, w.s, w.dl, w.dlID, map[string][]byte{"Rel/film.divx": make([]byte, mediafiles.MinVideo), "Rel/x.zip": zipBytes(t, "setup.exe")})
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloads SET files_seen = json_set(files_seen, '$[0].size', 0) WHERE id = ?", w.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := shown(t, w.s, w.dl, w.dlID, true); err != nil || got != nil {
+		t.Fatalf("shown %v, import said %v", got, err)
 	}
 }
 

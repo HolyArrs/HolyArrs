@@ -18,7 +18,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/archive"
 
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/unrar"
 )
@@ -55,10 +54,6 @@ func diskFull(err error) bool {
 	return en == syscall.ENOSPC || (runtime.GOOS == "windows" && (en == 112 || en == 39))
 }
 
-// ErrProgramsOnly is returned when the archives of a download held programs
-// and no media, so the download was failed instead of imported.
-var ErrProgramsOnly = errors.New("the download held programs instead of media; it was marked failed")
-
 // fullMedia says whether c is a video or music file that is not a sample.
 func fullMedia(root string, c Candidate) bool {
 	if !IsMedia(candidateExt(c.Path)) {
@@ -69,39 +64,6 @@ func fullMedia(root string, c Candidate) bool {
 		rel = filepath.Base(c.Path)
 	}
 	return !isSample(rel, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size}))
-}
-
-// programsOnly hands what the archives of a download held to OnUnpacked and
-// says whether that ended the download. Media of any size, loose or unpacked,
-// or an archive left closed keeps the download with the import: it may hold
-// what was asked for. It is not asked while files of a pack still come, since
-// what is here then says nothing about the whole.
-func (im *Importer) programsOnly(ctx context.Context, d domain.Download, root string, cands, unpacked []Candidate, drop func()) bool {
-	if im.OnUnpacked == nil || len(unpacked) == 0 || replacementFrom(ctx) != nil {
-		return false
-	}
-	rars, others := false, false
-	for _, c := range cands {
-		k, _ := archive.Of(c.Path)
-		rars, others = rars || unrar.IsVolume(c.Path), others || k != ""
-	}
-	if rars && others {
-		return false // only the RAR sets were opened
-	}
-	for _, f := range d.FilesSeen {
-		// Also a file the import refused to look at, which is not in cands.
-		if fullMedia("", Candidate{Path: filepath.FromSlash(f.Name), Size: f.Size}) {
-			return false
-		}
-	}
-	held := make([]domain.SeenFile, 0, len(unpacked))
-	for _, c := range unpacked {
-		if fullMedia(root, c) {
-			return false
-		}
-		held = append(held, domain.SeenFile{Name: filepath.Base(c.Path), Size: c.Size, Progress: 1})
-	}
-	return im.OnUnpacked(ctx, d.ID, held, drop)
 }
 
 func unpackRars(ctx context.Context, downloadID int64, root string, cands []Candidate, rules FileRules, dryRun bool) (extra []Candidate, cleanup func(), why string) {

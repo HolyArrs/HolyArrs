@@ -493,7 +493,7 @@ func isRarPart(ext string) bool {
 // fakeReason words the failure reason for a fake or dangerous Release.
 func fakeReason(files []File, protocol string) string {
 	if d := dangerous(files); len(d) > 0 {
-		return "dangerous files: " + strings.Join(d, ", ")
+		return "dangerous files: " + firstNames(d)
 	}
 	return "fake files instead of the media: " + strings.Join(fakeFiles(files, protocol), ", ")
 }
