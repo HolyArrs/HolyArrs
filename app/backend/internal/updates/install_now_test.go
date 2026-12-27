@@ -591,25 +591,38 @@ func TestOneWaySaidLater(t *testing.T) {
 	}
 }
 
-// Withdrawn while the update waits for an import: it stops, and Try again does
-// not find it ready.
-func TestWithdrawnWhileWaitingForAnImport(t *testing.T) {
-	w := newNow(t, "")
-	ctx := context.Background()
-	if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
-		t.Fatal(err)
-	}
-	w.e.CheckUpdate(ctx)
-	waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
-	asked, imported := make(chan struct{}, 1), make(chan struct{})
-	w.in.Busy = func() string { asked <- struct{}{}; <-imported; return "" }
-	w.press(t)
-	<-asked
-	w.srv.set(w.k, 4, "v1.3.0", `,"hold":true`)
-	w.e.CheckUpdate(ctx)
-	close(imported)
-	waitFor(t, "an end", func() bool { return !w.in.Installing() })
-	if _, ok := w.in.Staged(); ok || w.restarts.Load() != 0 || w.in.Progress().Phase != updates.PhaseFailed {
-		t.Fatalf("ready %v, restarts %d: %+v", ok, w.restarts.Load(), w.in.Progress())
+// Withdrawn, or found to be one nobody can go back from, while the update waits
+// for an import or copies the data: it stops, and Try again does not find it
+// ready.
+func TestTakenBackBeforeTheSwitch(t *testing.T) {
+	for name, extra := range map[string]string{"withdrawn": `,"hold":true`, "one way": `,"one_way":true`} {
+		for _, copying := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s, copying %v", name, copying), func(t *testing.T) {
+				w := newNow(t, `,"migrates":true`)
+				ctx := context.Background()
+				if err := w.e.SetMode(ctx, updates.ModeAsk); err != nil {
+					t.Fatal(err)
+				}
+				w.e.CheckUpdate(ctx)
+				waitFor(t, "ready", func() bool { _, ok := w.in.Staged(); return ok })
+				began, goOn := make(chan struct{}, 1), make(chan struct{})
+				hold := func() { began <- struct{}{}; <-goOn }
+				w.in.Snapshot = func(string) error { return nil }
+				if copying {
+					w.in.Snapshot = func(string) error { hold(); return nil }
+				} else {
+					w.in.Busy = func() string { hold(); return "" }
+				}
+				w.press(t)
+				<-began
+				w.srv.set(w.k, 4, "v1.3.0", w.files+extra)
+				w.e.CheckUpdate(ctx)
+				close(goOn)
+				waitFor(t, "an end", func() bool { return !w.in.Installing() })
+				if _, ok := w.in.Staged(); ok || w.restarts.Load() != 0 || w.in.Progress().Phase != updates.PhaseFailed {
+					t.Fatalf("ready %v, restarts %d: %+v", ok, w.restarts.Load(), w.in.Progress())
+				}
+			})
+		}
 	}
 }

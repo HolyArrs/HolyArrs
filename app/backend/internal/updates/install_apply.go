@@ -134,6 +134,8 @@ func (in *Installer) reserve(l *List, data, sig []byte, c Channel) (get bool, er
 	if (in.staged != nil && in.staged.Version == c.Version) || in.installing {
 		if !in.installing {
 			in.offer = c // it may say more now, such as that nobody can go back
+		} else if c.OneWay && !in.offer.OneWay && !in.goingBack {
+			in.unwanted = true // nobody said yes to that
 		}
 		in.mu.Unlock()
 		return false, nil
@@ -257,15 +259,6 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	if err := in.waitIdle(ctx, st.Version); err != nil {
 		return err
 	}
-	in.mu.Lock()
-	gone := in.unwanted
-	if gone {
-		in.staged, in.offer = nil, Channel{}
-	}
-	in.mu.Unlock()
-	if gone {
-		return errGone
-	}
 	f := in.folder()
 	// A release that keeps the database leaves an earlier copy alone:
 	// going back past the release that made it still needs it.
@@ -274,6 +267,16 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 		if err := in.copyDB(f, st.Version); err != nil {
 			return err
 		}
+	}
+	// Taken back while it waited or copied: it goes, and the next press looks again.
+	in.mu.Lock()
+	gone := in.unwanted
+	if gone {
+		in.staged, in.offer = nil, Channel{}
+	}
+	in.mu.Unlock()
+	if gone {
+		return errGone
 	}
 	// Only now: until the switch, Automatic goes on leaving it alone.
 	if slices.Contains(f.skip(), st.Version) {
