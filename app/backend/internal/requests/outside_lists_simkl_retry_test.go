@@ -265,7 +265,7 @@ func TestSimklShowListKeepsEachKindApart(t *testing.T) {
 
 // A sync that stops while it adds titles leaves the rest for the next one.
 // Stopped by HolyArrs, only the rest is added, so a title removed since stays
-// out; cut off with no time to save anything, the whole list is read again.
+// out; cut off with no time to save anything, everything that sync read is read again.
 func TestSimklListStoppedWhileAdding(t *testing.T) {
 	for _, died := range []bool{false, true} {
 		t.Run(fmt.Sprintf("died=%t", died), func(t *testing.T) {
