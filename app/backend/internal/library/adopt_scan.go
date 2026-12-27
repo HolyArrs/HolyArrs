@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -375,15 +376,14 @@ func videoFactsUnchanged(old map[string]any, fi os.FileInfo) bool {
 // remains inside the Library folder. Existing non-inspection facts, including a
 // confirmed edition, are retained. An unchanged file is read again only when
 // backfill is set, and a failed read of it (a network share timing out)
-// keeps the old facts so a later rescan tries again. An edition tag in the
-// name that the facts miss is filled in without reading the file.
+// keeps the old facts so a later rescan tries again.
 func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool, original string) (map[string]any, bool) {
 	full, fi := libraryFile(root, relative)
 	if fi == nil {
 		return nil, false
 	}
 	unchanged := videoFactsUnchanged(old, fi)
-	old, tagged := withTagEdition(relative, old)
+	old, tagged := withTagEdition(relative, old) // needs no read
 	if unchanged && !backfill {
 		return old, tagged
 	}
@@ -392,9 +392,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		return old, tagged
 	}
 	merged := make(map[string]any, len(old)+10)
-	for k, v := range old {
-		merged[k] = v
-	}
+	maps.Copy(merged, old)
 	// Header facts a new read may not give again must not linger.
 	for _, k := range importer.HeaderFactKeys {
 		delete(merged, k)
