@@ -172,7 +172,7 @@ func TestRemoveByHandEmptyMain(t *testing.T) {
 		}
 	}
 	set("state = 'gone', hold_unresolved = 1")
-	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); !errors.Is(err, ErrMainVersion) {
+	if err := RemoveVersionByHand(ctx, s, id, vs[2].ID, domain.System); !errors.Is(err, ErrVersionHasFiles) {
 		t.Fatalf("an old copy not put back: %v", err)
 	}
 	set("relative_path = 'gone-for-good/' || id")

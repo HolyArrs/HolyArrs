@@ -535,7 +535,7 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
 // are really gone from a readable Library folder no longer hold the Version,
-// nor do files a scan only noted; those stay on disk.
+// nor do extras a scan noted; those stay on disk.
 // A main Version goes too when MainHandover names the one that takes over.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)
@@ -576,18 +576,22 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		}
 		var next int64
 		if v.IsMain {
-			if next, err = MainHandover(ctx, tx, titleID); err != nil {
+			holds, err := mediafiles.VersionHolds(ctx, tx, titleID, importer.HoldingDir+"/")
+			if err != nil {
 				return err
 			}
-			if !byHand || next == 0 {
+			if !byHand || len(holds) < 2 {
 				return ErrMainVersion
+			}
+			if next = handover(holds); next == 0 {
+				return ErrVersionHasFiles
 			}
 		}
 		if err := versionIdle(ctx, tx, v.ID); err != nil {
 			return err
 		}
-		var n int
-		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state = 'present' AND NOT (? AND origin = 'found' AND slot_ids = '[]') OR state = 'missing' AND NOT ?)", v.ID, byHand, byHand).Scan(&n); err != nil {
+		n, err := mediafiles.VersionFiles(tx, v.ID, byHand)
+		if err != nil {
 			return err
 		}
 		if n > 0 {
@@ -614,7 +618,7 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 			return err
 		}
 		if v.SharedFolder {
-			if err := mediafiles.UnshareLast(tx, v); err != nil {
+			if err := mediafiles.UnshareLast(ctx, tx, v); err != nil {
 				return err
 			}
 		}

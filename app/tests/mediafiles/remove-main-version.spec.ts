@@ -11,9 +11,9 @@ import { axe } from '../helpers/axe.ts';
 test.describe.configure({ timeout: 120_000 });
 
 for (const c of [
-	{ kind: 'movie', words: 'marble comet', name: 'Marble Comet', file: 'Movie', filled: true, phone: false },
-	{ kind: 'movie', words: 'willow signal', name: 'Willow Signal', file: 'Movie', filled: false, phone: false },
-	{ kind: 'show', words: 'kestrel shoals', name: 'Kestrel Shoals', file: 'Season 01/Kestrel Shoals - S01E01', filled: false, phone: true }
+	{ kind: 'movie', words: 'tansy gondola', name: 'Tansy Gondola', file: 'Movie', filled: true, phone: false },
+	{ kind: 'movie', words: 'umber turnstile', name: 'Umber Turnstile', file: 'Movie', filled: false, phone: false },
+	{ kind: 'show', words: 'plover viaduct', name: 'Plover Viaduct', file: 'Season 01/Plover Viaduct - S01E01', filled: false, phone: true }
 ] as const) {
 	test(`a ${c.kind}: 4K, ${c.filled ? 'with its file' : 'still waiting'}, takes over once Main's files are deleted`, async ({ page }, info) => {
 		await signIn(page, owner());
@@ -63,8 +63,10 @@ for (const c of [
 		await page.getByTestId('ask-yes').click();
 		await expect(page.getByText(/Recently deleted still has 1 file of Main/)).toBeVisible();
 		await page.getByTestId('ask-yes').click();
-		await expect(card.getByTestId('version')).toHaveCount(1);
-		await expect(card.getByTestId('version')).toContainText('4K');
+		// A movie with one Version and no file shows no Versions list.
+		const listed = c.filled || c.kind === 'show';
+		await expect(card.getByTestId('version')).toHaveCount(listed ? 1 : 0);
+		if (listed) await expect(card.getByTestId('version')).toContainText('4K');
 		expect((await versions()).map((v) => [v.id, v.main])).toEqual([[other.id, true]]);
 		await info.attach('after', { body: await page.screenshot(), contentType: 'image/png' });
 		// Leave the shared app as it was.

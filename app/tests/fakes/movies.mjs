@@ -84,7 +84,10 @@ export const tmdbMovies = [
 	// Only decisions.spec.ts: approved, found and downloaded; the member sees each step.
 	{ id: 900604, title: 'Cobalt Weathervane', release_date: '2018-03-03', imdb_id: 'tt9006040', overview: 'A weathervane that points to whoever is lost.', dates: [[3, '2018-03-03'], [4, '2018-05-01']] },
 	// Only decisions.spec.ts: the same, through a qBittorrent stand-in such as Decypharr.
-	{ id: 900605, title: 'Saffron Ferrywheel', release_date: '2019-04-04', imdb_id: 'tt9006050', overview: 'A ferry that turns like a wheel between two banks.', dates: [[3, '2019-04-04'], [4, '2019-06-01']] }
+	{ id: 900605, title: 'Saffron Ferrywheel', release_date: '2019-04-04', imdb_id: 'tt9006050', overview: 'A ferry that turns like a wheel between two banks.', dates: [[3, '2019-04-04'], [4, '2019-06-01']] },
+	// Only remove-main-version.spec.ts uses these: Main's file deleted, then Main removed.
+	{ id: 901553, title: 'Tansy Gondola', release_date: '2012-03-03', imdb_id: 'tt9015530', overview: 'A gondola that hangs from a field of yellow flowers.', dates: [[3, '2012-03-03'], [4, '2012-05-01']] },
+	{ id: 901554, title: 'Umber Turnstile', release_date: '2013-04-04', imdb_id: 'tt9015540', overview: 'A turnstile that lets one person through each autumn.', dates: [[3, '2013-04-04'], [4, '2013-06-01']] }
 ];
 
 /**

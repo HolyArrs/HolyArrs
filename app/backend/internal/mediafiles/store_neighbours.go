@@ -125,12 +125,19 @@ func ShareIfOthers(tx *sql.Tx, versionID int64) error {
 
 // UnshareLast takes the mark off the one Version of a movie left in the folder
 // that gone, a removed Version of it, was in, so scans look in the folder
-// again. It stays while other movies have the folder too.
-func UnshareLast(tx *sql.Tx, gone Version) error {
+// again. It stays while the folder also holds other movies, or videos nobody
+// matched: those are not this movie's to take.
+func UnshareLast(ctx context.Context, tx *sql.Tx, gone Version) error {
 	var id int64
 	var n int
 	if err := tx.QueryRow("SELECT coalesce(min(id), 0), count(*) FROM versions WHERE title_id = ? AND library_folder_id = ? AND lower(folder_name) = lower(?)",
 		gone.TitleID, gone.LibraryFolderID, gone.FolderName).Scan(&id, &n); err != nil || n != 1 {
+		return err
+	}
+	if n, err := othersFilesIn(ctx, tx, gone); err != nil || n > 0 {
+		return err
+	}
+	if err := tx.QueryRow("SELECT count(*) FROM files f WHERE f.version_id = ? AND f.state = 'present' AND "+scanNote+" AND NOT ("+extraNote+")", id).Scan(&n); err != nil || n > 0 {
 		return err
 	}
 	return ShareIfOthers(tx, id)

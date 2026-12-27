@@ -10,6 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 func TestHandover(t *testing.T) {
@@ -85,18 +86,34 @@ func TestRemoveMainWhoseFileWasDeleted(t *testing.T) {
 	if err != nil || len(res) != 1 || res[0].Result != "restored" || res[0].Path != first.RelativePath || !onDisk(lf, first.RelativePath) {
 		t.Fatalf("back in the shared folder: %+v %v", res, err)
 	}
-	if err := RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System); !errors.Is(err, ErrMainVersion) || next() != 0 {
+	if err := RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System); !errors.Is(err, ErrVersionHasFiles) || next() != 0 {
 		t.Fatalf("main with a file stays: %v", err)
 	}
 	stop()
-	// A trailer a scan noted in the folder holds nothing.
+	// A trailer a scan noted in the folder holds nothing; a video nobody
+	// matched does, and the answer says so.
+	extra := "extra"
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
 		_, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{}, VersionID: main.ID, RelativePath: path.Join(main.FolderName, "making of.mkv"), Size: 1,
-			AddedAt: now, Languages: []string{}, MediaInfo: map[string]any{}, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}, domain.System)
+			AddedAt: now, Languages: []string{}, MediaInfo: map[string]any{}, Origin: "found", PlacedBy: "none", Role: "main", State: "present", LeftoverReason: &extra}, domain.System)
 		return err
 	}); err != nil {
 		t.Fatal(err)
 	}
+	note := func(reason string) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE files SET leftover_reason = ? WHERE version_id = ? AND origin = 'found'", reason, main.ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	note("movie_more_than_one")
+	if err := RemoveVersionAsked(ctx, s, id, main.ID, true, domain.System); !errors.Is(err, ErrVersionHasFiles) || next() != 0 {
+		t.Fatalf("an unmatched video keeps main: %v", err)
+	}
+	note("extra")
 	if next() != other.ID {
 		t.Fatalf("handover %d, want %d", next(), other.ID)
 	}
@@ -150,5 +167,43 @@ func TestRemoveMainWhoseDriveIsAway(t *testing.T) {
 	}
 	if got := versionsOf(t, s, id); len(got) != 2 || !got[0].IsMain || fileRow(t, s, f.ID).State != "missing" {
 		t.Fatalf("versions %+v", got)
+	}
+}
+
+// The mark of a shared folder stays on the last Version while the folder also
+// holds another movie's file or a video nobody matched.
+func TestRemoveVersionKeepsTheSharedMark(t *testing.T) {
+	for _, c := range []string{"alone", "another movie in a subfolder", "an unmatched video"} {
+		t.Run(c, func(t *testing.T) {
+			_, s, lf, id := renameWorld(t)
+			ctx := context.Background()
+			main := versionsOf(t, s, id)[0]
+			cut, err := AddVersion(ctx, s, id, VersionInput{Label: "Cut", LibraryFolderID: lf.ID, SharedWith: main.ID}, nil, now, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			switch c {
+			case "another movie in a subfolder":
+				other, err := AddMovie(ctx, s, metadata.Movie{Name: "Arrival", Year: 2016, IDs: map[string]string{"tmdb": "329865"}}, AddOptions{}, nil, now, domain.System)
+				if err != nil {
+					t.Fatal(err)
+				}
+				putFile(t, s, lf, other, path.Join(main.FolderName, "Arrival", "a.mkv"), "A-X", "imported")
+			case "an unmatched video":
+				f := putFile(t, s, lf, id, path.Join(main.FolderName, "b.mkv"), "B-X", "found")
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE files SET slot_ids = '[]', leftover_reason = 'movie_more_than_one' WHERE id = ?", f.ID)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := RemoveVersionByHand(ctx, s, id, cut.ID, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if got := versionsOf(t, s, id); len(got) != 1 || got[0].SharedFolder != (c != "alone") {
+				t.Fatalf("%+v", got)
+			}
+		})
 	}
 }
