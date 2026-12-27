@@ -124,9 +124,11 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 	r, u := newListRig(t)
 	var before []string
 	for _, s := range Sites() {
-		before = append(before, s.ID)
+		if s.ID != "immortalseed" { // left out below, so only the test's own sites are new
+			before = append(before, s.ID)
+		}
 	}
-	r.put("",
+	r.put("immortalseed",
 		reCard("zeta", "zeta"), strings.Replace(reCard("cookiesite", "CookieSite"), `"languages":["en"]`, `"languages":["pl","en","pl"]`, 1),
 		reCard("iptorrents", "Not IPTorrents"), reCard("unit3d", "Not UNIT3D"),
 		strings.Replace(reCard("readsonly", "Books"), `"kinds":["movie","tv","music"]`, `"kinds":["book"]`, 1),
