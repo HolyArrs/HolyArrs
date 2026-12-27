@@ -394,6 +394,13 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 		if err := database.Get(ctx, tx, "files", fileID, &f); err != nil {
 			return err
 		}
+		if _, movie := f.MediaInfo["edition"]; movie { // a tag in the new name is our own
+			info := mediafiles.WithEdition(f.RelativePath, f.MediaInfo)
+			if _, err := tx.Exec("UPDATE files SET media_info = json_set(media_info, '$.edition', ?, '$.edition_source', ?) WHERE id = ?",
+				info["edition"], info["edition_source"], fileID); err != nil {
+				return err
+			}
+		}
 		if _, err := tx.Exec("UPDATE files SET relative_path = ?, updated_at = ?, updated_by = ? WHERE id = ?",
 			toRel, database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
 			return err

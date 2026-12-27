@@ -18,6 +18,11 @@ func TestEditionOf(t *testing.T) {
 		{"M (2010)/M (2010) {edition-Final Cut}.mkv", info("", "confirmed"), ""},
 		{"M (2010)/M (2010) {edition-A} {edition-B}.mkv", info("", "unknown"), ""},
 		{"M (2010)/M (2010).mkv", info("Extended", "name"), "Extended"},
+		{"M (2010)/M (2010) {edition-Ultimate Extended Edition}.mkv", info("Extended", "name"), "Ultimate Extended Edition"},
+		// A tag HolyArrs wrote is its pattern's, not the edition.
+		{"M (2010)/M (2010) {edition-2160p}.mkv", info("", EditionRead), ""},
+		{"M (2010)/M (2010) {edition-2160p} [Extended].mkv", info("Extended", "name"), "Extended"},
+		{"M (2010)/M (2010) {edition-Extended Bluray-2160p}.mkv", info("Extended", "name"), "Extended"},
 		// The tag on the movie folder alone, as Plex allows.
 		{"M (2010) {edition-Final Cut}/M (2010).mkv", info("", "unknown"), "Final Cut"},
 		{"M (2010) {edition-Final Cut}/M (2010).mkv", info("Extended", "name"), "Extended"},

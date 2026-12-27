@@ -190,7 +190,7 @@ func withVersionAudio(body mediafiles.PickRulesBody, audio []string) mediafiles.
 	return body
 }
 
-// copyEditionOf is the edition recorded on a Slot's copy in place. A copy whose
+// copyEditionOf is the cut of a Slot's copy in place (mediafiles.CopyCut). A copy whose
 // name gives no step has no Current, so its file is read for the edition the
 // importer checks at an upgrade.
 func copyEditionOf(ctx context.Context, db *sql.DB, cur *mediafiles.Current, hasFile bool, sl mediafiles.Slot) string {

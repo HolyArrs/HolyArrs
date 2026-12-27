@@ -36,15 +36,10 @@ type CheckedFile struct {
 // withTagEdition returns a file's facts with the edition its tag gives (see
 // mediafiles.EditionOf), and whether that changed them.
 func withTagEdition(relative string, info map[string]any) (map[string]any, bool) {
-	stored, _ := info["edition"].(string)
-	edition := mediafiles.EditionOf(relative, info)
-	if edition == stored {
+	if stored, _ := info["edition"].(string); stored == mediafiles.EditionOf(relative, info) {
 		return info, false
 	}
-	out := make(map[string]any, len(info)+2)
-	maps.Copy(out, info)
-	out["edition"], out["edition_source"] = edition, "name"
-	return out, true
+	return mediafiles.WithEdition(relative, info), true
 }
 
 // inspectFile reads a video file's details and stores them when they changed.

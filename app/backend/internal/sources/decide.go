@@ -45,7 +45,7 @@ type slotCtx struct {
 	pr      mediafiles.PickRules
 	cur     *mediafiles.Current
 	hasFile bool
-	// copyEdition is the edition recorded on the copy in place ("": none), read even when its name gives no step.
+	// copyEdition is the cut of the copy in place ("": none), read even when its name gives no step.
 	copyEdition string
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool

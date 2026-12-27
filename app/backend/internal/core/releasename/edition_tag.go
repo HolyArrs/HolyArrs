@@ -56,18 +56,21 @@ func KnownEditions(text string) []string {
 
 // KnownEdition is the one that says most about a tag's text: "Extended" for
 // "Ultimate Extended Edition" or "Extended Remastered", "" for "Workprint".
-// Remastered, Theatrical and Criterion name no other cut, so they go last.
 func KnownEdition(text string) string {
 	known := KnownEditions(text)
-	for _, e := range known {
-		if e != "Remastered" && e != "Theatrical" && e != "Criterion" {
-			return e
-		}
+	if i := slices.IndexFunc(known, NamesCut); i > 0 {
+		return known[i]
 	}
 	if len(known) > 0 {
 		return known[0]
 	}
 	return ""
+}
+
+// NamesCut says a known edition is another cut than the usual one, which
+// Remastered, Theatrical and Criterion are not.
+func NamesCut(known string) bool {
+	return known != "" && known != "Remastered" && known != "Theatrical" && known != "Criterion"
 }
 
 // IsEdition says a file's or Release's edition is the asked one: the same
@@ -77,12 +80,15 @@ func IsEdition(edition, asked string) bool {
 	return EditionKey(edition) == EditionKey(asked) || known != "" && EditionKey(known) == EditionKey(asked)
 }
 
-// SameCut says a Release that names these editions is the cut of a copy: the
-// same editions, or the one that says most of a copy that names several.
+// SameCut says a Release that names these editions is the cut of a copy: it
+// names the same ones, or the one that says most of a copy that has several.
 func SameCut(release []string, owned string) bool {
-	if len(release) != 1 {
-		return len(release) > 0 && EditionKey(strings.Join(release, " ")) == EditionKey(owned)
+	known := KnownEditions(strings.Join(release, " "))
+	switch EditionKey(owned) {
+	case EditionKey(strings.Join(release, " ")), EditionKey(strings.Join(known, " ")):
+		return len(release) > 0
+	case EditionKey(strings.Join(KnownEditions(owned), " ")):
+		return len(known) == 1 && known[0] == KnownEdition(owned)
 	}
-	onlyKnown := EditionKey(strings.Join(KnownEditions(owned), " ")) == EditionKey(owned)
-	return IsEdition(release[0], owned) || onlyKnown && release[0] == KnownEdition(owned)
+	return false
 }

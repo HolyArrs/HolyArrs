@@ -141,11 +141,14 @@ func TestEditionTagSettlesItsVersion(t *testing.T) {
 // #3007: a leftover cut made its own Version asks for the edition a Release
 // can name, and its file keeps the wording of its tag.
 func TestEditionTagLeftoverVersion(t *testing.T) {
-	for tag, asks := range map[string]string{"Ultimate Extended Edition": "Extended", "Workprint": "Workprint"} {
+	for tag, asks := range map[string]string{"Ultimate Extended Edition": "Extended", "Workprint": "Workprint", "4K": "Extended"} {
 		svc, s, lf, id := renameWorld(t)
 		ctx := context.Background()
 		folder := versionsOf(t, s, id)[0].FolderName
 		rel := folder + "/Dune - Part Two (2024) {edition-" + tag + "}.mkv"
+		if tag == "4K" { // the rest of the name says the cut
+			rel = folder + "/Dune - Part Two (2024) Extended {edition-4K}.mkv"
+		}
 		writeFile(t, filepath.Join(lf.Path, folder, "Dune - Part Two (2024) - International Cut.mkv"), "other")
 		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(rel)), "cut")
 		if _, err := svc.Rescan(ctx, domain.System); err != nil {
@@ -183,5 +186,46 @@ func TestEditionTagOnTheFolder(t *testing.T) {
 	}
 	if f := fileRow(t, s, *slotsOf(t, s, id)[0].FileID); f.MediaInfo["edition"] != "Final Cut" {
 		t.Errorf("edition %v", f.MediaInfo["edition"])
+	}
+}
+
+// #3007: a tag the naming pattern writes is never read back, so names stay
+// as they are however often files are renamed and rescanned.
+func TestEditionTagOfOurOwnPattern(t *testing.T) {
+	for _, pattern := range []string{"{title} ({year}) {edition-{resolution}} [{Edition Tags}]", "{title} ({year}) {edition-{Edition Tags} {resolution}}",
+		"{title} ({year}) {edition-{Edition Tags}}", "{title} ({year})"} {
+		for _, edition := range []string{"Extended", ""} {
+			svc, s, lf, id := renameWorld(t)
+			ctx := context.Background()
+			f := putFile(t, s, lf, id, "Dune - Part Two (2024)/a.mkv", "Dune.Part.Two.2024."+edition+".2160p.BluRay.x265-GRP", "imported")
+			f.MediaInfo["edition"], f.MediaInfo["edition_source"] = edition, "name"
+			if err := svc.updateFileInspection(ctx, f.ID, f.MediaInfo, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if err := mediafiles.PutNamingSettings(ctx, s, mediafiles.NamingSettings{FilePattern: pattern, FolderPattern: mediafiles.DefaultFolderPattern,
+				Colon: mediafiles.ColonSpaceDashSpace, Illegal: mediafiles.IllegalReplace, RenameOnImport: true}, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			first := ""
+			for range 3 {
+				steps, err := PlanRename(ctx, s.Read(), []int64{id})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err := svc.ApplyRename(ctx, steps, 0, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := svc.Rescan(ctx, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				row := fileRow(t, s, f.ID)
+				if first == "" {
+					first = row.RelativePath
+				}
+				if row.RelativePath != first || row.MediaInfo["edition"] != edition {
+					t.Errorf("%s: %q became %q, edition %v", pattern, first, row.RelativePath, row.MediaInfo["edition"])
+				}
+			}
+		}
 	}
 }

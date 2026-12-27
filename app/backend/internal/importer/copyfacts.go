@@ -237,9 +237,6 @@ func FileEdition(relative string) string {
 	return ParsedEdition(path.Base(relative))
 }
 
-// EditionKey returns a comparable key for the edition in a name.
-func EditionKey(name string) string { return releasename.EditionKey(name) }
-
 // ParsedEdition returns the edition found in a release name.
 func ParsedEdition(name string) string {
 	editions := releasename.Parse(name, releasename.Hints{}).Edition
@@ -359,7 +356,7 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		if !releasename.IsEdition(edition, v.Edition) {
 			return "edition does not match the selected Version"
 		}
-		if confirmed == "" && releaseEdition != "" && !releasename.IsEdition(edition, releaseEdition) {
+		if confirmed == "" && releaseEdition != "" && !releasename.IsEdition(edition, releaseEdition) && !releasename.IsEdition(releaseEdition, edition) {
 			return "file and release name disagree about the edition; confirm it explicitly"
 		}
 	}
@@ -367,11 +364,11 @@ func copyRefusal(v mediafiles.Version, fileName, releaseName, confirmed string, 
 		return audioMissingWhy
 	}
 	facts["edition"] = edition
-	facts["edition_source"] = "name"
+	facts["edition_source"] = mediafiles.EditionRead
 	if confirmed != "" {
 		facts["edition_source"] = "confirmed"
 	}
-	if edition == "" {
+	if edition == "" && len(fileEditions)+len(releaseEditions) > 0 {
 		facts["edition_source"] = "unknown"
 	}
 	return ""

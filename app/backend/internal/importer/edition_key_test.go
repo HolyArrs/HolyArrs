@@ -111,6 +111,7 @@ func TestVersionTakesATagsWording(t *testing.T) {
 		{"M (2010) {edition-Workprint}.mkv", "", false},
 		{"M (2010) {edition-4K}.mkv", "M.2010.Extended.1080p.WEB-G", true},
 		{"M (2010) Extended {edition-4K}.mkv", "", true},
+		{"M.2010.Extended.1080p.WEB-G.mkv", "M (2010) {edition-Ultimate Extended Edition} 1080p WEB-G", true},
 	} {
 		if why := copyRefusal(v, c.file, c.release, "", map[string]any{}); (why == "") != c.ok {
 			t.Errorf("%s from %q: %q", c.file, c.release, why)
