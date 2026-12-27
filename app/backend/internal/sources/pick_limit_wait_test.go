@@ -286,13 +286,18 @@ func TestPickLimit_AlbumIsSearchedAgain(t *testing.T) {
 		}
 	}
 	// The night's share ends in the middle of the album: it is let go and searched as a whole all the same.
-	setSetting(t, f.fixture, SettingMissingCount, "1")
-	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
+	part := missingSlot{id: f.slots[ltaTracks[0]], part: f.albums[lta], ver: f.verID, kind: "artist", held: true}
+	list, err := (&Searcher{Store: f.s}).lookPastLimit(context.Background(), []missingSlot{part}, domain.System)
+	if err != nil || len(list) != len(ltaTracks) {
+		t.Fatalf("%d of %d tracks go to the search: %v", len(list), len(ltaTracks), err)
+	}
 	for _, l := range ltaTracks {
-		if st := f.state(t, l); st == mediafiles.SlotHeld {
-			t.Fatalf("%s still waits for a Release already let go", l)
+		if st := f.state(t, l); st != mediafiles.SlotWanted {
+			t.Fatalf("%s is %s after its Release was let go", l, st)
 		}
 	}
+	f.albumJob(t, &Searcher{Store: f.s}, lta, nil)
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, nil)
 	var n int
 	_ = f.s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'search_album' AND subject LIKE ? AND state IN ('queued', 'running', 'done') AND params LIKE '%bulk%'", fmt.Sprintf("%%%d%%", f.albums[lta])).Scan(&n)
 	if n == 0 {
@@ -576,8 +581,10 @@ func TestPickLimit_RemovedByHandStaysRemoved(t *testing.T) {
 // Room at the Source ends the waits for its limit, never the delay another copy gives the same Release.
 func TestPickLimit_RoomLeavesTheOtherCopysDelay(t *testing.T) {
 	f := holdForLimitNow(t)
+	exec(t, f, `INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, is_main)
+		SELECT created_at, created_by, updated_at, updated_by, title_id, '4K', pick_rules_id, library_folder_id, 'Dune 4K', 1, 0 FROM versions LIMIT 1`)
 	exec(t, f, `INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state, held_release_id, next_try_at, last_reason)
-		SELECT created_at, created_by, updated_at, updated_by, item_id, version_id + 1000, 'held', held_release_id, ?, 'holding it' FROM slots`, database.FormatTime(time.Now().Add(48*time.Hour)))
+		SELECT created_at, created_by, updated_at, updated_by, item_id, (SELECT max(id) FROM versions), 'held', held_release_id, ?, 'holding it' FROM slots`, database.FormatTime(time.Now().Add(48*time.Hour)))
 	exec(t, f, "UPDATE sources SET limits = '{}'")
 	got, err := (&Searcher{Store: f.s}).limitHoldsWithRoom(context.Background(), time.Now())
 	if err != nil || len(got) != 1 || got[0].ID != f.slotID {
