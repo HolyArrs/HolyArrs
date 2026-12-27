@@ -507,7 +507,7 @@
 						</TitleSection>
 					{/if}
 					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
-					{:else}<MovieVersions bind:this={own.movieVersions} list={libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
+					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}
 		</div>

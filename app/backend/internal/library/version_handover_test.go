@@ -89,6 +89,14 @@ func TestRemoveMainWhoseFileWasDeleted(t *testing.T) {
 		t.Fatalf("main with a file stays: %v", err)
 	}
 	stop()
+	// A trailer a scan noted in the folder holds nothing.
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "files", &mediafiles.File{SlotIDs: []int64{}, VersionID: main.ID, RelativePath: path.Join(main.FolderName, "making of.mkv"), Size: 1,
+			AddedAt: now, Languages: []string{}, MediaInfo: map[string]any{}, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	if next() != other.ID {
 		t.Fatalf("handover %d, want %d", next(), other.ID)
 	}
@@ -106,6 +114,9 @@ func TestRemoveMainWhoseFileWasDeleted(t *testing.T) {
 	if len(got) != 1 || got[0].ID != other.ID || !got[0].IsMain || got[0].Label != "4K" || got[0].Edition != "Final Cut" || got[0].FolderName != other.FolderName {
 		t.Fatalf("versions %+v", got)
 	}
+	if got[0].SharedFolder {
+		t.Fatal("alone in its folder now, scans must look there again")
+	}
 	if f := fileRow(t, s, second.ID); f.State != "present" || f.RelativePath != rel || !onDisk(lf, rel) {
 		t.Fatalf("the other file %+v", f)
 	}
@@ -113,5 +124,31 @@ func TestRemoveMainWhoseFileWasDeleted(t *testing.T) {
 		if sl.VersionID != other.ID || sl.State != "in_library" {
 			t.Fatalf("slots %+v", sl)
 		}
+	}
+}
+
+// Main's file is only out of reach: its share is not mounted, and the local
+// folder under it holds something else. Main and its record stay.
+func TestRemoveMainWhoseDriveIsAway(t *testing.T) {
+	_, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	main := versionsOf(t, s, id)[0]
+	f := putFile(t, s, lf, id, path.Join(main.FolderName, "Dune 1080p.mkv"), "Dune.1080p-X", "imported")
+	if _, err := AddVersion(ctx, s, id, VersionInput{Label: "4K", LibraryFolderID: lf.ID}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET state = 'missing' WHERE id = ?", f.ID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dropDrive(t, lf.Path)
+	writeFile(t, lf.Path+"/local.txt", "x")
+	if err := RemoveVersionByHand(ctx, s, id, main.ID, domain.System); !errors.Is(err, ErrFolderUnread) {
+		t.Fatalf("drive away: %v", err)
+	}
+	if got := versionsOf(t, s, id); len(got) != 2 || !got[0].IsMain || fileRow(t, s, f.ID).State != "missing" {
+		t.Fatalf("versions %+v", got)
 	}
 }

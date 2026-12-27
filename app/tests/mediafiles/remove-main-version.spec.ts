@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { addFromSearch, inLibrary, noSidewaysScroll, openLibraryTab, owner, signIn } from '../helpers/helpers.ts';
 import { api } from '../helpers/api.ts';
 import { axe } from '../helpers/axe.ts';
-import { tmp } from '../helpers/data-folder.ts';
 
 // Main's files are deleted through HolyArrs, then Main itself is removed: a
 // movie whose 4K Version holds a file, on a desktop, and a show whose 4K
@@ -12,17 +11,15 @@ import { tmp } from '../helpers/data-folder.ts';
 test.describe.configure({ timeout: 120_000 });
 
 for (const c of [
-	{ kind: 'movie', words: 'dune', name: 'Dune: Part Two', file: 'Movie', filled: true, phone: false },
-	{ kind: 'show', words: 'tidal atlas', name: 'Tidal Atlas', file: 'Season 01/Tidal Atlas - S01E01', filled: false, phone: true }
+	{ kind: 'movie', words: 'marble comet', name: 'Marble Comet', file: 'Movie', filled: true, phone: false },
+	{ kind: 'show', words: 'kestrel shoals', name: 'Kestrel Shoals', file: 'Season 01/Kestrel Shoals - S01E01', filled: false, phone: true }
 ] as const) {
 	test(`a ${c.kind}: 4K takes over once Main's files are deleted`, async ({ page }, info) => {
 		await signIn(page, owner());
 		const call = await api(page);
-		const dir = join(tmp, `remove-main-${c.kind}`);
-		mkdirSync(dir, { recursive: true });
-		expect((await call('POST', '/library-folders', { path: dir, kind: c.kind, label: `Remove main ${c.kind}` })).ok()).toBe(true);
 		const dialog = await addFromSearch(page, c.words, c.name, c.kind);
 		await dialog.getByLabel('Also keep a second Version').check();
+		await dialog.getByLabel('Search when added').uncheck();
 		await dialog.getByRole('button', { name: 'Add to Library' }).click();
 		await expect(dialog).toBeHidden();
 		await page.goto(`/library?kind=${c.kind}`);
@@ -69,5 +66,7 @@ for (const c of [
 		await expect(card.getByTestId('version')).toContainText('4K');
 		expect((await versions()).map((v) => [v.id, v.main])).toEqual([[other.id, true]]);
 		await info.attach('after', { body: await page.screenshot(), contentType: 'image/png' });
+		// Leave the shared app as it was.
+		await call('POST', `/titles/${id}/delete`, { delete_files: true, apply: true });
 	});
 }

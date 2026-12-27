@@ -534,7 +534,8 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 }
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
-// are really gone from a readable Library folder no longer hold the Version.
+// are really gone from a readable Library folder no longer hold the Version,
+// nor do files a scan only noted; those stay on disk.
 // A main Version goes too when MainHandover names the one that takes over.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
 	return removeVersion(ctx, s, titleID, versionID, true, false, by)
@@ -586,7 +587,7 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 			return err
 		}
 		var n int
-		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state = 'present' OR state = 'missing' AND NOT ?)", v.ID, byHand).Scan(&n); err != nil {
+		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state = 'present' AND NOT (? AND origin = 'found' AND slot_ids = '[]') OR state = 'missing' AND NOT ?)", v.ID, byHand, byHand).Scan(&n); err != nil {
 			return err
 		}
 		if n > 0 {
@@ -609,8 +610,16 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		if _, err := tx.Exec("DELETE FROM files WHERE version_id = ?", v.ID); err != nil {
 			return err
 		}
-		if _, err = tx.Exec("DELETE FROM versions WHERE id = ?", v.ID); err != nil || !v.IsMain {
+		if _, err = tx.Exec("DELETE FROM versions WHERE id = ?", v.ID); err != nil {
 			return err
+		}
+		if v.SharedFolder {
+			if err := mediafiles.UnshareLast(tx, v); err != nil {
+				return err
+			}
+		}
+		if !v.IsMain {
+			return nil
 		}
 		_, err = tx.Exec("UPDATE versions SET is_main = 1 WHERE id = ?", next)
 		return err
@@ -640,14 +649,14 @@ func dropKeptEpisodes(ctx context.Context, tx *sql.Tx, versionID int64, by domai
 
 // reallyGone checks on disk that the files recorded as missing are not
 // there, in a Library folder that can be read and holds something: an empty
-// or unreadable one may be a drive that is not mounted.
+// or unreadable one, or one on another drive, may be a drive not mounted.
 func reallyGone(ctx context.Context, q database.Querier, folderID int64, paths []string) error {
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, q, "library_folders", folderID, &lf); err != nil {
 		return err
 	}
 	// One name is enough: a big folder is not listed while the database waits.
-	if !holdsSomething(lf.Path) {
+	if !holdsSomething(lf.Path) || importer.FolderThere(ctx, q, lf) != nil {
 		return ErrFolderUnread
 	}
 	for _, p := range paths {

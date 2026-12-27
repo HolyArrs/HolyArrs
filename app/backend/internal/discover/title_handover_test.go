@@ -65,5 +65,17 @@ func TestTitleViewHandsMainTo(t *testing.T) {
 		says(0, "main holds a file")
 		ex("UPDATE files SET state = 'gone', relative_path = '.holyarrs-replaced/2026-01-01/a.mkv' WHERE id = ?", f)
 		says(vids[1], "its file was deleted")
+		// Lists leave it out: they would ask once per title.
+		list, err := WithTitleFacts(ctx, s.Read(), mediafiles.TitleSelection{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var title mediafiles.Title
+		if err := database.Get(ctx, s.Read(), "titles", id, &title); err != nil {
+			t.Fatal(err)
+		}
+		if v, err := h.View(list, title); err != nil || len(v.Versions) != 2 || v.Versions[0].HandsMainTo != 0 {
+			t.Fatalf("%s in a list: %+v %v", kind, v.Versions, err)
+		}
 	}
 }
