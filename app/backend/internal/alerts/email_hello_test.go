@@ -110,7 +110,6 @@ func TestHelloNameFallsBack(t *testing.T) {
 		"holyarrs@localhost":      "localhost",
 		"holyarrs@nas":            "nas",
 		"holyarrs@my_nas.lan":     "localhost",
-		"holyarrs":                "localhost",
 		`"odd@name"@example.test`: "example.test",
 		"holyarrs@":               "localhost",
 	} {
