@@ -282,7 +282,7 @@ func parseMusic(name string, h Hints) Result {
 		}
 		r.Notes = append(r.Notes, "the name is very long; only its first 2048 characters were read")
 	}
-	scored := strings.Contains(s, "_")
+	scored, dotted := strings.Contains(s, "_"), !strings.ContainsAny(s, " _")
 	s = musicNormalise(s)
 
 	var artist, album string
@@ -321,7 +321,7 @@ func parseMusic(name string, h Hints) Result {
 			tags = append(tags, seg)
 		}
 		m.Conf = Sure
-	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && (scored || !tagsSetOff(segs[1])) {
+	} else if len(segs) >= 2 && !sceneHeadHasTags(segs[0]) && !(dotted && len(segs) == 2 && endsInYear(segs[0])) && (scored || !tagsSetOff(segs[1])) {
 		m.Scene = true
 		if last := segs[len(segs)-1]; len(segs) >= 3 && !strings.ContainsAny(last, " ()[]") && !musicAllTags(last) {
 			r.Group = sure(last)

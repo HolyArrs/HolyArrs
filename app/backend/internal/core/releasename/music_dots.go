@@ -76,6 +76,13 @@ func sceneHeadHasTags(head string) bool {
 	return false
 }
 
+// endsInYear says a piece holds an artist, an album and then a year
+// ("Artist.Album.2014-GRP").
+func endsInYear(seg string) bool {
+	words := strings.Fields(seg)
+	return len(words) > 2 && isYearWord(strings.Trim(words[len(words)-1], "()[]{}"))
+}
+
 // tagsSetOff says the words after a name's first hyphen end in tags that dots
 // or spaces set off ("182.Album.1999.FLAC" of "Blink-182.Album.1999.FLAC"):
 // the hyphen is part of a word and does not split artist from album.
@@ -209,7 +216,8 @@ func musicTagBefore(w, next string) bool {
 func hardMusicTag(w string) bool {
 	_, source := musicSources[w]
 	_, format := musicFormats[w]
-	return w == "" || source || format || isYearWord(w) || kbpsWord(w) || reMusicDepth.MatchString(w)
+	n, _ := strconv.Atoi(w)
+	return w == "" || n >= 128 && musicBitrates[n] || source || format || isYearWord(w) || kbpsWord(w) || reMusicDepth.MatchString(w)
 }
 
 // editionStart says an edition of the same album starts at w ("Deluxe
