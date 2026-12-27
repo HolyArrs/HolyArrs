@@ -134,8 +134,6 @@ func (in *Installer) reserve(l *List, data, sig []byte, c Channel) (get bool, er
 	if (in.staged != nil && in.staged.Version == c.Version) || in.installing {
 		if !in.installing {
 			in.offer = c // it may say more now, such as that nobody can go back
-		} else if c.OneWay && !in.offer.OneWay && !in.goingBack {
-			in.unwanted = true // nobody said yes to that
 		}
 		in.mu.Unlock()
 		return false, nil
@@ -202,6 +200,17 @@ func (in *Installer) Staged() (Channel, bool) {
 	return in.offer, in.staged != nil
 }
 
+// heard takes the list's newest word on the release it offers. One that waits to
+// install, and turns out to be one nobody can go back from, needs a yes first.
+func (in *Installer) heard(c Channel) {
+	in.keepReady(c.Version)
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	if in.installing && !in.goingBack && c.OneWay && !in.offer.OneWay {
+		in.unwanted = true
+	}
+}
+
 // keepReady forgets a release got ready to install, or still being got ready,
 // unless it is version.
 func (in *Installer) keepReady(version string) {
@@ -259,16 +268,8 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	if err := in.waitIdle(ctx, st.Version); err != nil {
 		return err
 	}
-	f := in.folder()
-	// A release that keeps the database leaves an earlier copy alone:
-	// going back past the release that made it still needs it.
-	if st.Migrates {
-		in.progress(PhaseCopying, st.Version, "")
-		if err := in.copyDB(f, st.Version); err != nil {
-			return err
-		}
-	}
-	// Taken back while it waited or copied: it goes, and the next press looks again.
+	// Taken back while it waited: it goes, and the next press looks again. Not
+	// later: the copy below replaces the one that going back may still need.
 	in.mu.Lock()
 	gone := in.unwanted
 	if gone {
@@ -277,6 +278,15 @@ func (in *Installer) finish(ctx context.Context, st Installed) (err error) {
 	in.mu.Unlock()
 	if gone {
 		return errGone
+	}
+	f := in.folder()
+	// A release that keeps the database leaves an earlier copy alone:
+	// going back past the release that made it still needs it.
+	if st.Migrates {
+		in.progress(PhaseCopying, st.Version, "")
+		if err := in.copyDB(f, st.Version); err != nil {
+			return err
+		}
 	}
 	// Only now: until the switch, Automatic goes on leaving it alone.
 	if slices.Contains(f.skip(), st.Version) {

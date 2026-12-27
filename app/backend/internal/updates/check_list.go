@@ -79,7 +79,7 @@ func (e *Checker) readList(ctx context.Context, may func(version string) bool) (
 		return "", "", "", true, nil
 	}
 	if e.Installer != nil {
-		e.Installer.keepReady(c.Version) // one it replaces is no longer ready
+		e.Installer.heard(c) // one it replaces is no longer ready
 	}
 	e.offered(ctx, best, data, sig, c, may == nil || may(c.Version))
 	return c.Version, c.ChangelogURL, c.NotesShort, false, nil
