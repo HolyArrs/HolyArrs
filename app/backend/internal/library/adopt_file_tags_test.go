@@ -498,3 +498,51 @@ func TestPrefetchFileIDTag(t *testing.T) {
 		}
 	}
 }
+
+// What a person marked is never lost: a protected note stays until the File
+// has the protection, and a title's own notes stay, a loose movie's too.
+func TestMarkedNotesStay(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	md := &metadata.Static{Movies: []metadata.Movie{tagMovie("949", "Heat", 1995, ""), tagMovie("348", "Alien", 1979, "")}}
+	svc := &Service{Store: s, Metadata: md, Now: func() time.Time { return now }}
+	writeFile(t, filepath.Join(lf.Path, "Alien (1979).mkv"), "a")
+	writeFile(t, filepath.Join(lf.Path, "Heat", "big.mkv"), "bigger")
+	writeFile(t, filepath.Join(lf.Path, "Heat", "small.mkv"), "s")
+	res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Alien (1979).mkv", TMDB: "348"}, {Folder: "Heat", TMDB: "348"}}, domain.System)
+	if res[0].Error != "" || !res[1].ExtraCopies {
+		t.Fatalf("%+v", res)
+	}
+	alien := res[0].TitleID
+	exec := func(q string) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(q); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec("UPDATE files SET protected = 1 WHERE relative_path LIKE 'Heat/%'")
+	res, _ = svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Heat", TMDB: "949"}}, domain.System)
+	if res[0].Error != "" {
+		t.Fatal(res[0].Error)
+	}
+	count := func(where string, args ...any) (n int) {
+		t.Helper()
+		if err := s.Read().QueryRow("SELECT count(*) FROM files f JOIN versions v ON v.id = f.version_id WHERE "+where, args...).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	if count("relative_path = 'Heat/big.mkv' AND protected = 1 AND title_id = ?", res[0].TitleID) != 1 || count("relative_path = 'Heat/big.mkv' AND title_id = ?", alien) != 0 {
+		t.Error("the File takes the protection and the note goes")
+	}
+	if count("relative_path = 'Heat/small.mkv' AND protected = 1") != 1 {
+		t.Error("a protected note without a File stays")
+	}
+	// The loose movie's file, unlinked by hand, then the same import again.
+	exec("UPDATE slots SET file_id = NULL WHERE file_id = (SELECT id FROM files WHERE relative_path = 'Alien (1979).mkv')")
+	exec("UPDATE files SET origin = 'found', slot_ids = '[]' WHERE relative_path = 'Alien (1979).mkv'")
+	if res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Alien (1979).mkv", TMDB: "348"}}, domain.System); res[0].Error != "" || count("relative_path = 'Alien (1979).mkv'") != 1 {
+		t.Errorf("own note: %+v, %d on record", res[0], count("relative_path = 'Alien (1979).mkv'"))
+	}
+}

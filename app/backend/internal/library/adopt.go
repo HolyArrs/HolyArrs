@@ -598,14 +598,14 @@ func (s *Service) adoptChoice(ctx context.Context, lf mediafiles.LibraryFolder, 
 		return s.adoptArtistOne(ctx, lf, c, by)
 	case "show":
 		r, err := s.showParts().AdoptOne(ctx, lf, c, by)
-		s.dropOthersNotes(ctx, lf, c.Folder, err)
+		s.dropOthersNotes(ctx, lf, c.Folder, r.TitleID, err)
 		s.rescanAdopted(ctx, r.TitleID, err, by)
 		return r, err
 	}
 	r := AdoptResult{Folder: c.Folder}
 	id, file, err := s.adoptOne(ctx, lf, c, by)
 	r.TitleID, r.File = id, file
-	s.dropOthersNotes(ctx, lf, c.Folder, err)
+	s.dropOthersNotes(ctx, lf, c.Folder, id, err)
 	s.rescanAdopted(ctx, id, err, by)
 	return r, err
 }
