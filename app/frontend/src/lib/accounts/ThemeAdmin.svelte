@@ -55,7 +55,7 @@
 	}
 	function toggleCss(on: boolean) {
 		cssOn = on;
-		if (!on && css) void saveCss('');
+		if (!on && session.s.customCss) void saveCss('');
 	}
 </script>
 
