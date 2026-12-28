@@ -15,7 +15,7 @@ import (
 )
 
 // Music cover preload: everything the UI will show is fetched before
-// anyone opens the page. At start, whenever a new catalog
+// anyone opens the page. Once music is used (used.go), whenever a new catalog
 // bundle arrives and when a region is first asked for, every album and
 // artist an engine page can show has its pictures stored: every shown
 // Browse page, the Browse tile covers, Explore's engine rows and New &
@@ -85,6 +85,9 @@ type musicPreload struct {
 	// haveReady is set when a preload pass first finished: before that
 	// (start, the first pass running) rows are not checked against have.
 	haveReady bool
+	// filling is set while the first pass runs and most covers are not stored
+	// yet: rows are not checked against have, or a visitor would lose them.
+	filling bool
 	// pauseUntil holds the preload back after the server said 429.
 	pauseUntil time.Time
 	st         musicPreloadStatus
@@ -103,26 +106,6 @@ type musicPreloadStatus struct {
 	Failed   int       `json:"failed"`
 	Started  time.Time `json:"started,omitzero"`
 	Finished time.Time `json:"finished,omitzero"`
-}
-
-// shouldPreload reports whether background cover preloading (startup and
-// package sync) should run: true once a music library folder exists or a
-// music page has already been opened in this process.
-func (h *Handlers) shouldPreload(ctx context.Context) bool {
-	if !h.musicTplOn() || !h.PartIsOn(parts.Music) {
-		return false
-	}
-	h.musicPre.mu.Lock()
-	asked := len(h.musicPre.asked) > 0
-	h.musicPre.mu.Unlock()
-	if asked {
-		return true
-	}
-	if h.Store == nil {
-		return false
-	}
-	var one int
-	return h.Store.Read().QueryRowContext(ctx, "SELECT 1 FROM library_folders WHERE kind = 'music' LIMIT 1").Scan(&one) == nil
 }
 
 // tplPreload asks for the covers of a region's pages for bundle b ("" asks
@@ -158,7 +141,7 @@ func (h *Handlers) tplPreload(b *rowtpl.Bundle, region string) {
 		}
 	}
 	if len(p.queue) > 0 && !p.running {
-		p.running, p.st.Running = true, true
+		p.running, p.st.Running, p.filling = true, true, !p.haveReady
 		go jobs.Guard("music-cover-preload", h.runPreload)
 	}
 }
@@ -203,7 +186,7 @@ func (h *Handlers) artReady() bool {
 	p := &h.musicPre
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	return p.haveReady || len(p.have) > 0
+	return p.haveReady || len(p.have) > 0 && !p.filling
 }
 
 // tplHasArt answers the engine's picture check for bundle b: an item whose
@@ -279,7 +262,7 @@ func (h *Handlers) runPreload() {
 		if len(p.queue) == 0 {
 			p.running, p.st.Running = false, false
 			p.st.Finished = time.Now().UTC()
-			p.haveReady = true
+			p.haveReady, p.filling = true, false
 			if len(p.missed) > 0 {
 				ver := p.version
 				time.AfterFunc(musicPreloadRetry, func() { h.retryPreload(ver) })
@@ -307,9 +290,28 @@ func (h *Handlers) runPreload() {
 			}
 		}
 		p.st.Total += len(todo)
+		filling := p.filling
 		p.mu.Unlock()
+		if filling && h.mostlyStored(todo) {
+			p.mu.Lock()
+			p.filling = false
+			p.mu.Unlock()
+		}
 		h.preloadWarm(ver, todo)
 	}
+}
+
+// mostlyStored says whether most of the items have their picture on disk, as
+// after a restart. It looks at up to 100 of them, spread over the whole list.
+func (h *Handlers) mostlyStored(items []preloadKey) bool {
+	look := min(len(items), 100)
+	n := 0
+	for i := range look {
+		if h.localArt(items[i*len(items)/look]) {
+			n++
+		}
+	}
+	return 2*n > look
 }
 
 // preloadItems answers the albums and artists of a region's engine pages:
