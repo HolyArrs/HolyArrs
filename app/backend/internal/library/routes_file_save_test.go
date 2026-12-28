@@ -270,7 +270,7 @@ func TestFileSaveLinkedMount(t *testing.T) {
 	}
 	link("movie.mkv", target)
 	id := g.record(g.dir+"/movie.mkv", "main", "present")
-	g.notFound("untrusted mount", g.get("GET", id, nil, nil))
+	g.notFound("mount not listed", g.get("GET", id, nil, nil))
 	importer.LinkTargets = []string{mount}
 	w := g.get("GET", id, nil, nil)
 	if w.Code != 200 || w.Body.String() != "movie bytes" || w.Header().Get("Content-Disposition") != "attachment; filename=movie.mkv" || w.Header().Get("Content-Type") != "video/x-matroska" {
@@ -283,12 +283,22 @@ func TestFileSaveLinkedMount(t *testing.T) {
 	link("folder", filepath.Dir(target))
 	g.notFound("directory link", g.get("GET", g.record(g.dir+"/folder/abc123", "main", "present"), nil, nil))
 	outside := filepath.Join(t.TempDir(), "other.mkv")
-	writeFile(t, outside, "private")
+	writeFile(t, outside, "elsewhere")
 	if err := os.Symlink(outside, filepath.Join(mount, "escape")); err != nil {
 		t.Fatal(err)
 	}
 	link("other.mkv", filepath.Join(mount, "escape"))
-	g.notFound("indirect escape", g.get("GET", g.record(g.dir+"/other.mkv", "main", "present"), nil, nil))
+	// Through the mount to a video elsewhere: the Library reads it, so it saves.
+	if w := g.get("GET", g.record(g.dir+"/other.mkv", "main", "present"), nil, nil); w.Code != 200 || w.Body.String() != "elsewhere" {
+		t.Fatalf("a video behind the mount: %d %q", w.Code, w.Body.String())
+	}
+	notes := filepath.Join(t.TempDir(), "notes.txt")
+	writeFile(t, notes, "private")
+	link("notes.mkv", filepath.Join(mount, "notes"))
+	if err := os.Symlink(notes, filepath.Join(mount, "notes")); err != nil {
+		t.Fatal(err)
+	}
+	g.notFound("another kind of file behind the mount", g.get("GET", g.record(g.dir+"/notes.mkv", "main", "present"), nil, nil))
 	importer.FollowLinks = false
 	g.notFound("following disabled", g.get("GET", id, nil, nil))
 	importer.FollowLinks = true

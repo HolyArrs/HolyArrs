@@ -79,7 +79,7 @@ var errNotSaveable = errors.New("not saveable")
 
 // save sends one present main file of a title the person may see. A Kid, a
 // side file, a file of another title, one not on disk, a folder or a link
-// outside the allowed folders all answer 404.
+// the Library does not follow all answer 404.
 func (h *FileSaveHandlers) save(w http.ResponseWriter, r *http.Request) {
 	if c, ok := webserver.From(r.Context()); ok && (c.MaxRating != "" || c.Via == "plugin") {
 		webserver.Fail(w, http.StatusNotFound, "not found")
@@ -123,8 +123,9 @@ func fromStart(rng string) bool {
 }
 
 // open finds the file through the Library's own rows only (the request
-// names ids, never a path) and opens it inside an allowed folder. It must be
-// a present main file of a Version of that title, and a regular file.
+// names ids, never a path) and opens it inside its Library folder, or where
+// a link the Library follows leads. It must be a present main file of a
+// Version of that title, and a regular file.
 func (h *FileSaveHandlers) open(ctx context.Context, titleID, fileID int64) (*os.File, os.FileInfo, string, error) {
 	db := h.Store.Read()
 	var t mediafiles.Title
@@ -156,8 +157,11 @@ func (h *FileSaveHandlers) open(ctx context.Context, titleID, fileID int64) (*os
 	return file, st, f.RelativePath, nil
 }
 
-// openInside confines the save to the Library or an explicitly trusted
-// mount. Only the final file may link out of the Library.
+// openInside opens rel under root through os.Root, which refuses absolute
+// paths, ".." and links that lead out of root. What it refuses may still be a
+// linked file the Library counts as its own (openLinked). It is checked to be
+// a regular file before it is opened (a pipe would block the open) and again
+// after, in case it was swapped in between.
 func openInside(root, rel string) (*os.File, os.FileInfo, error) {
 	if root == "" {
 		return nil, nil, errNotSaveable
@@ -169,41 +173,40 @@ func openInside(root, rel string) (*os.File, os.FileInfo, error) {
 	defer dir.Close()
 	name := filepath.FromSlash(rel)
 	before, err := dir.Stat(name)
-	if err != nil && importer.LinksFollowed() && filepath.IsLocal(name) && filepath.Clean(name) == name {
-		// Readlink checks the parent through the Library root. Open the
-		// resolved target under its own root so a changed link cannot
-		// redirect the download outside the configured mount.
-		if _, err := dir.Readlink(name); err != nil {
-			return nil, nil, errNotSaveable
-		}
-		real, resolveErr := filepath.EvalSymlinks(filepath.Join(root, name))
-		if resolveErr != nil {
-			return nil, nil, errNotSaveable
-		}
-		mount := importer.LinkTargetRoot(real)
-		if mount == "" {
-			return nil, nil, errNotSaveable
-		}
-		name, err = filepath.Rel(mount, real)
-		if err != nil {
-			return nil, nil, errNotSaveable
-		}
-		dir, err = os.OpenRoot(mount)
-		if err != nil {
-			return nil, nil, err
-		}
-		defer dir.Close()
-		before, err = dir.Stat(name)
+	if err != nil {
+		return openLinked(root, rel)
 	}
-	// Check before opening to avoid blocking on a pipe, and again
-	// afterwards in case the file was swapped.
-	if err != nil || !before.Mode().IsRegular() {
+	if !before.Mode().IsRegular() {
 		return nil, nil, errNotSaveable
 	}
 	f, err := dir.Open(name)
 	if err != nil {
 		return nil, nil, err
 	}
+	return sameRegular(f, before)
+}
+
+// openLinked opens a file that sits behind a link, by the rule the Library
+// reads its files with (libraryFile). Never HolyArrs's own data, which a
+// share may show a second time.
+func openLinked(root, rel string) (*os.File, os.FileInfo, error) {
+	full, before := libraryFile(root, rel)
+	if before == nil {
+		return nil, nil, errNotSaveable
+	}
+	real, err := filepath.EvalSymlinks(full)
+	if err != nil || importer.OwnData(real) {
+		return nil, nil, errNotSaveable
+	}
+	f, err := os.Open(real)
+	if err != nil {
+		return nil, nil, err
+	}
+	return sameRegular(f, before)
+}
+
+// sameRegular hands f on when it is the regular file that was checked.
+func sameRegular(f *os.File, before os.FileInfo) (*os.File, os.FileInfo, error) {
 	st, err := f.Stat()
 	if err != nil || !st.Mode().IsRegular() || !os.SameFile(before, st) {
 		_ = f.Close()

@@ -50,7 +50,7 @@ func LinkedFile(p string) (os.FileInfo, bool) {
 	if err != nil || UnsafeFolder(filepath.Dir(real), dataDir()) {
 		return nil, false
 	}
-	if !strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) && LinkTargetRoot(real) == "" {
+	if !strings.EqualFold(filepath.Ext(real), filepath.Ext(p)) && !inLinkTargets(real) {
 		noteRefusedLink(p, real)
 		return nil, false
 	}
@@ -76,9 +76,10 @@ func noteRefusedLink(p, real string) {
 // separated like PATH.
 var LinkTargets = filepath.SplitList(os.Getenv("HOLYARRS_LINK_TARGETS"))
 
-// LinkTargetRoot returns the trusted folder containing a resolved path,
-// or an empty string. Callers can open the file relative to that folder.
-func LinkTargetRoot(real string) string {
+// inLinkTargets says whether real, a resolved path, is inside one of the
+// LinkTargets. A filesystem root or a folder overlapping the data folder is
+// never trusted, nor is a relative or missing one.
+func inLinkTargets(real string) bool {
 	for _, dir := range LinkTargets {
 		if !filepath.IsAbs(dir) {
 			continue
@@ -88,10 +89,10 @@ func LinkTargetRoot(real string) string {
 			continue
 		}
 		if under(r, real) {
-			return r
+			return true
 		}
 	}
-	return ""
+	return false
 }
 
 // hasDotDot says whether a path has a ".." part (with either separator).
