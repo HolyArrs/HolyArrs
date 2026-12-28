@@ -337,7 +337,7 @@ func TestPublishResources(t *testing.T) {
 	for _, c := range []struct {
 		name      string
 		min       string
-		resources map[string]any
+		resources any
 		want      *plugins.Resources
 		refused   string
 	}{
@@ -348,6 +348,13 @@ func TestPublishResources(t *testing.T) {
 		{"a test build of the first version to read them", "1.3.0-test.1", all, nil, `needs min_app_version 1.3.0 or newer`},
 		{"more than the app allows", "1.3.1", map[string]any{"cpus": 65}, nil, `resources "cpus" must be 1 to 64`},
 		{"a limit the app doesn't know", "1.3.1", map[string]any{"disk_mib": 100}, nil, `unknown resources key "disk_mib"`},
+		{"no limit named", "1.3.0", map[string]any{}, nil, "resources must name at least one limit"},
+		{"zero", "1.3.0", 0, nil, "resources must name at least one limit"},
+		{"false", "1.3.0", false, nil, "resources must name at least one limit"},
+		{"an empty string", "1.3.0", "", nil, "resources must name at least one limit"},
+		{"a minimum with a v", "v1.3.0", all, nil, "min_app_version must be a plain version"},
+		{"a minimum with a build part", "1.3.0+x", all, nil, "min_app_version must be a plain version"},
+		{"no minimum", "", all, nil, "min_app_version must be a plain version"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			src := t.TempDir()

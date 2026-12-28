@@ -145,3 +145,40 @@ func TestReachesAppOnlyForForwarders(t *testing.T) {
 		}
 	}
 }
+
+// A first install approves what the plugin asks for, so the list shows its
+// own limits before the plugin is installed.
+func TestListedLimitsShownBeforeInstall(t *testing.T) {
+	ls, pub := newListServer(t)
+	e, _ := newEngine(t, ls, pub)
+	m := mux(e)
+	ls.publishWith("1.0.0", []byte("limits100"), 2, func(man map[string]any) {
+		man["resources"] = map[string]any{"memory_mib": 1024, "processes": 4096}
+	})
+	p := row(t, call(t, m, "GET", "/api/v1/plugins", http.StatusOK), "tailscale")
+	r, _ := p["resources"].(map[string]any)
+	if p["installed"] != false || r["memory_mib"] != 1024.0 || r["processes"] != 4096.0 {
+		t.Fatalf("not installed, the listed limits: %v", p["resources"])
+	}
+}
+
+// An update that raises a plugin's own limits waits for the owner, and the
+// list shows the new ones while it waits.
+func TestUpdateRaisingLimitsAsks(t *testing.T) {
+	ls, pub := newListServer(t)
+	e, _ := newEngine(t, ls, pub)
+	m := mux(e)
+	limits := func(mib int) func(map[string]any) {
+		return func(man map[string]any) { man["resources"] = map[string]any{"memory_mib": mib} }
+	}
+	ls.publishWith("1.0.0", []byte("raise100"), 2, limits(1024))
+	call(t, m, "POST", "/api/v1/plugins/tailscale/install", http.StatusOK)
+	ls.publishWith("1.0.1", []byte("raise101"), 3, limits(2048))
+	call(t, m, "POST", "/api/v1/plugins/tailscale/install", http.StatusUnprocessableEntity)
+	p := row(t, call(t, m, "GET", "/api/v1/plugins", http.StatusOK), "tailscale")
+	r, _ := p["resources"].(map[string]any)
+	asks, _ := p["needs_approval"].([]any)
+	if p["installed_version"] != "1.0.0" || !slices.Contains(asks, "resources") || r["memory_mib"] != 2048.0 {
+		t.Fatalf("the raised limits did not wait: %v %v %v", p["installed_version"], asks, p["resources"])
+	}
+}

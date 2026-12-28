@@ -418,11 +418,20 @@ def cmd_publish(a):
 
     listed = any(e["id"] == pid for plat, *_ in PLATFORMS for e in (pls[plat] or {}).get("entries") or [])
     meta = load_meta(a.src, pid, listed)
-    min_app = tuple(int(x) for x in meta["min_app_version"].split("-")[0].split("."))
-    if meta["access"].get("events") and min_app < (1, 3, 1):
+    # An empty one would be left out of the manifest without a word; the app refuses it.
+    if "resources" in meta and not (isinstance(meta["resources"], dict) and meta["resources"]):
+        raise Fail('resources must name at least one limit, such as {"memory_mib": 1024}, or be left out')
+    events, resources = meta["access"].get("events"), meta.get("resources")
+    min_app = ()
+    if events or resources:
+        stated = str(meta.get("min_app_version", ""))
+        if not SEMVER_RE.match(stated):
+            raise Fail(f"min_app_version must be a plain version such as 1.3.0, not {stated!r}")
+        min_app = tuple(int(x) for x in stated.split("-")[0].split("."))
+    if events and min_app < (1, 3, 1):
         raise Fail("access.events needs min_app_version 1.3.1 or newer: older apps refuse the manifest")
     # Refused, not raised or left out: the author chooses which of the two to give up.
-    if meta.get("resources") and min_app < (1, 3, 0):
+    if resources and min_app < (1, 3, 0):
         raise Fail("resources needs min_app_version 1.3.0 or newer: older apps don't read it")
     # The picture robot's copy of the logo, when it made one for this run.
     logo = f"images/{pid}/icon-256.webp"
