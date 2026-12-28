@@ -53,7 +53,7 @@ var (
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
 	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
 	actNamed     = regexp.MustCompile(`(?i)-\s+Act\s?\d{1,2}\b`)
-	// Some of the season only: "Part 2", "Cour 2", "(05-08)", "#12".
+	// Some of the season only: "Part 2", "Cour 2", or "(05-08)".
 	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt|Cour)[\s._]*\d{1,2}\b|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
 	seasonOnly   = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
 	// A number or a season mark right after the name: "[05]", "1x05", "S04", "(12-19)".
