@@ -146,6 +146,9 @@ func TestRemoveLeaveThenSentAgainShows(t *testing.T) {
 	if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
 		t.Fatal(err)
 	}
+	if len(hiddenKeys(ctx, m.Store.Read())) != 1 {
+		t.Fatal("not hidden first")
+	}
 	d := w.download(t, id)
 	d.State = "downloading"
 	if err := m.Store.Write(ctx, func(tx *sql.Tx) error { return updateReused(tx, &d, luis) }); err != nil {
@@ -184,5 +187,72 @@ func TestRemoveLeaveKeepsItsCategoryAfterAnUpgrade(t *testing.T) {
 				t.Fatalf("moves %v", me.moves)
 			}
 		})
+	}
+}
+
+// In a mixed selection an outside torrent is left too: hidden, running or
+// not, and never removed.
+func TestLeaveOutsideTorrentsOfWritableDownloader(t *testing.T) {
+	t.Parallel()
+	x := seed41(t, mediafiles.SlotDownloading, "downloading")
+	exec41(t, x.s, "UPDATE downloaders SET writable = 1")
+	running := fmt.Sprintf(`{"hash":"%040x","name":"Running","category":"linux","size":100,"progress":0.5,"state":"downloading","added_on":1700000009}`, 9)
+	list := outsideTorrents(2, 0)
+	pointQB(t, x, qbList(t, list[:len(list)-1]+","+running+"]").URL)
+	feedStore(t, x.dl)
+	var id int64
+	_ = x.s.Read().QueryRow("SELECT id FROM downloaders LIMIT 1").Scan(&id)
+	do(t, "POST", fmt.Sprintf("%s/api/v1/downloaders/%d/bulk", x.srv.URL, id), fmt.Sprintf(`{"action":"hide","hashes":["%040x","%040x"]}`, 1, 9), 200)
+	if v := view(t, x.srv.URL+"/api/v1/downloads/view"); v.OutsideTotal != 1 {
+		t.Fatalf("outside %d", v.OutsideTotal)
+	}
+	if len(x.deleted) != 0 {
+		t.Fatalf("deleted %v", x.deleted)
+	}
+}
+
+// A left torrent deleted in the client and added again shows again; one that
+// only changes, or drops out for a moment, stays off Downloads.
+func TestLeftTorrentAddedAgainShows(t *testing.T) {
+	_, m := setup(t)
+	ctx := context.Background()
+	var dl int64
+	_ = m.Store.Read().QueryRow("SELECT id FROM downloaders LIMIT 1").Scan(&dl)
+	now := time.Now()
+	write := func(w itemWrite) {
+		t.Helper()
+		now = now.Add(time.Hour)
+		p := &persister{db: m.Store, now: func() time.Time { return now }, dirty: map[itemKey]itemWrite{{dl, hash}: w}, urgent: true}
+		if err := p.flush(ctx); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(itemWrite{job: Job{ID: hash, Name: "Dune", AddedAt: 100}})
+	if err := m.HideItems(ctx, dl, []string{hash}); err != nil {
+		t.Fatal(err)
+	}
+	write(itemWrite{job: Job{ID: hash, Name: "Dune", AddedAt: 100, Uploaded: 5}})
+	write(itemWrite{gone: true})
+	write(itemWrite{job: Job{ID: hash, Name: "Dune", AddedAt: 100}})
+	if len(hiddenKeys(ctx, m.Store.Read())) != 1 {
+		t.Fatal("the same torrent came back to Downloads")
+	}
+	write(itemWrite{job: Job{ID: hash, Name: "Dune", AddedAt: 200}})
+	if h := hiddenKeys(ctx, m.Store.Read()); len(h) != 0 {
+		t.Fatalf("added again, still hidden: %v", h)
+	}
+}
+
+// Only a left torrent keeps its category: one whose row ended another way,
+// then added again by hand, moves after an upgrade as before.
+func TestEndedButNotLeftStillMoves(t *testing.T) {
+	const rel = "Dune (2024)/Dune.mkv"
+	w, m, id, e := replacedDownload(t, rel)
+	if err := execSQL(w, fmt.Sprintf("UPDATE downloads SET state = 'cleaned' WHERE id = %d", id)); err != nil {
+		t.Fatal(err)
+	}
+	m.MoveReplaced(context.Background(), replRoot, rel)
+	if len(e.moves) != 1 || e.moves[0] != hash+"|holyarrs-old" {
+		t.Fatalf("moves %v", e.moves)
 	}
 }

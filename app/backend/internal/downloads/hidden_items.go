@@ -26,8 +26,8 @@ func hideOnly(locked bool, state string) bool {
 	return locked && (state == "done" || state == "finished" || state == "seeding" || state == "failed")
 }
 
-// hideItems answers a bulk "hide": the jobs must be ended jobs of a
-// read-only Downloader the reader lists now. Hiding another app's job is a
+// hideItems answers a bulk "hide", for jobs the reader lists now: ended ones
+// of a read-only Downloader, or any the person leaves in another one. Hiding another app's job is a
 // Downloader owner's call, as removing it is.
 func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys []string) {
 	if len(keys) == 0 || len(keys) > 1000 {
@@ -45,10 +45,6 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 		webserver.Fail(w, http.StatusNotFound, ErrNoDownloader.Error())
 		return
 	}
-	if !readOnlyFor(d) {
-		webserver.Fail(w, http.StatusConflict, "HolyArrs may change this Downloader: remove the jobs instead")
-		return
-	}
 	if a.DLSync == nil {
 		webserver.Fail(w, http.StatusConflict, ErrNotSupported.Error())
 		return
@@ -64,7 +60,7 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 			webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+item)
 			return
 		}
-		if _, st, _ := clientPhase(j); !hideOnly(true, st) {
+		if _, st, _ := clientPhase(j); readOnlyFor(d) && !hideOnly(true, st) {
 			webserver.Fail(w, http.StatusConflict, "only finished or failed jobs can be hidden; "+item+" is still running")
 			return
 		}

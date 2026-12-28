@@ -11,8 +11,8 @@ import (
 )
 
 // On a read-only Downloader, Remove hides ended jobs (#2547): the view stops
-// listing them and the client is never asked. Running jobs, writable
-// Downloaders, unknown ids and bad bodies are refused.
+// listing them and the client is never asked. Running jobs, unknown
+// ids and bad bodies are refused.
 func TestHideEndedJobsOfReadOnlyDownloader(t *testing.T) {
 	t.Parallel()
 	x := seed41(t, mediafiles.SlotDownloading, "downloading")
@@ -25,9 +25,6 @@ func TestHideEndedJobsOfReadOnlyDownloader(t *testing.T) {
 	_ = x.s.Read().QueryRow("SELECT id FROM downloaders LIMIT 1").Scan(&id)
 	bulk := fmt.Sprintf("%s/api/v1/downloaders/%d/bulk", x.srv.URL, id)
 	one, two := fmt.Sprintf("%040x", 1), fmt.Sprintf("%040X", 2)
-
-	// Writable: hiding is refused, the person removes instead.
-	do(t, "POST", bulk, `{"action":"hide","hashes":["`+one+`"]}`, 409)
 
 	exec41(t, x.s, "UPDATE downloaders SET writable = 0")
 	v := view(t, x.srv.URL+"/api/v1/downloads/view")

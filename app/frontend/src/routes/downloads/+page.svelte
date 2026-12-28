@@ -439,11 +439,12 @@
 		let kept = 0;
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
-			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r));
-			// Ended jobs of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
+			const leave = choice.in_client === 'leave';
+			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r) && !leave);
+			// Jobs left in the Downloader, or ended ones of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
 			const hideRows = new Map<number, DownloadRow[]>();
 			for (const r of list) {
-				if (!r.client_item || !hidesOnly(r) || !r.downloader_id || !r.hash) continue;
+				if (!r.client_item || !(leave || hidesOnly(r)) || !r.downloader_id || !r.hash) continue;
 				const rows = hideRows.get(r.downloader_id);
 				if (rows) rows.push(r);
 				else hideRows.set(r.downloader_id, [r]);
@@ -493,7 +494,7 @@
 			} else {
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
-				const searching = one && choice.turn_down && choice.search_again;
+				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
 				const hid = list.filter(hidesOnly).length;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
 				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
@@ -717,7 +718,7 @@
 				<label class="checkline"><input type="radio" name="in-client" value="leave" bind:group={choice.in_client} /><span><b>{t('downloads.rm.leaveIt')}</b><br /><span class="hint">{t('downloads.rm.leaveItHint', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span></label>
 			</fieldset>
 			{/if}
-			{#if targets.some((r) => r.client_item)}
+			{#if targets.some((r) => r.client_item) && choice.in_client !== 'leave'}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
 				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets)) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>

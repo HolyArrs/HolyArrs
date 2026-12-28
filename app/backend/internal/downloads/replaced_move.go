@@ -91,6 +91,7 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 	primaryReady := map[int64]map[string]bool{}
 	primaryBlocked := map[int64]map[string]bool{}
 	alreadyHandled := map[int64]map[string]bool{}
+	left := hiddenKeys(ctx, m.Store.Read())
 
 	for _, dlID := range primaryOrder {
 		g := primaries[dlID]
@@ -113,8 +114,8 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 		}
 		primaryReady[dr.ID][hash] = true
 
-		// Its cross-seeds may move; a torrent the person let go of stays.
-		if moved, err := m.replacedMoved(ctx, g.dl.ID); err != nil || moved || g.dl.State == "cleaned" {
+		// Its cross-seeds may move; a torrent the person left there stays.
+		if moved, err := m.replacedMoved(ctx, g.dl.ID); err != nil || moved || left[clientKey{dr.ID, hash}] {
 			if alreadyHandled[dr.ID] == nil {
 				alreadyHandled[dr.ID] = map[string]bool{}
 			}
@@ -157,11 +158,13 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 		if readOnlyFor(dr) {
 			continue
 		}
-		handled, err := m.letGoJobs(ctx, dr.ID)
-		if err != nil {
-			continue // tried again on the next upgrade
-		}
+		handled := map[string]bool{}
 		maps.Copy(handled, alreadyHandled[dr.ID])
+		for k := range left {
+			if k.downloader == dr.ID {
+				handled[k.hash] = true
+			}
+		}
 		m.moveExtraReplaced(ctx, dr, valid, primaryReady[dr.ID], primaryBlocked[dr.ID], handled)
 	}
 }

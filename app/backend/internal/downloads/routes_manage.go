@@ -169,7 +169,7 @@ type bulkIn struct {
 	DeleteFiles bool     `json:"delete_files"`
 }
 
-const bulkHelp = `body is {"action": "start", "pause", "recheck", "reannounce", "top", "bottom", "up", "down", "force", "unforce", "remove" or "hide", "hashes": [info hash...], "delete_files": false}; "hide" takes ended jobs of a read-only Downloader (any kind) off the Downloads screen and leaves them in it`
+const bulkHelp = `body is {"action": "start", "pause", "recheck", "reannounce", "top", "bottom", "up", "down", "force", "unforce", "remove" or "hide", "hashes": [info hash...], "delete_files": false}; "hide" takes jobs (of a read-only Downloader only ended ones) off the Downloads screen and leaves them in the Downloader`
 
 // bulkItems runs one action on many torrents of one Downloader, in one call
 // to the client. Removing a torrent HolyArrs did not send needs the settings

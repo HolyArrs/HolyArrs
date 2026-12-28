@@ -180,11 +180,13 @@ func (p *persister) flush(ctx context.Context) error {
 			}
 			j := w.job
 			data, _ := json.Marshal(j)
+			// A job added again after it was hidden is a new one, so it shows.
 			if _, err := tx.Exec(`INSERT INTO dl_items (downloader_id, key, name, state, phase, size, done_bytes, uploaded, ratio, category, save_path, added_at, completed_at, last_change_at, gone_at, data)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)
 				ON CONFLICT (downloader_id, key) DO UPDATE SET name = excluded.name, state = excluded.state, phase = excluded.phase, size = excluded.size,
 				done_bytes = excluded.done_bytes, uploaded = excluded.uploaded, ratio = excluded.ratio, category = excluded.category, save_path = excluded.save_path,
-				added_at = excluded.added_at, completed_at = excluded.completed_at, last_change_at = excluded.last_change_at, gone_at = NULL, data = excluded.data`,
+				added_at = excluded.added_at, completed_at = excluded.completed_at, last_change_at = excluded.last_change_at, gone_at = NULL, data = excluded.data,
+				hidden_at = CASE WHEN dl_items.added_at > 0 AND excluded.added_at > dl_items.added_at THEN NULL ELSE dl_items.hidden_at END`,
 				k.id, k.key, j.Name, j.State, j.Detail, j.Size, int64(float64(j.Size)*j.Progress), j.Uploaded, j.Ratio, j.Category, j.SavePath, j.AddedAt, j.DoneAt, at, string(data)); err != nil {
 				return err
 			}
