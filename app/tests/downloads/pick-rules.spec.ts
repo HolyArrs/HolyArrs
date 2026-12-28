@@ -277,6 +277,7 @@ test('accessibility: the list, the remove sheet and a copy in the editor with Ad
 });
 
 test('opening a set, or undoing a change by hand, shows no unsaved change; a real one does', async () => {
+	test.setTimeout(90_000); // every set, and thirteen changes made and put back
 	const me = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
 	const call = (method: string, path: string, data?: unknown) => page.request.fetch(`/api/v1${path}`, { method, data, headers: { 'X-CSRF-Token': me.csrf } });
 	type Rules = { id: number; name: string; kinds: string[]; body: Record<string, unknown> };
@@ -299,6 +300,7 @@ test('opening a set, or undoing a change by hand, shows no unsaved change; a rea
 			await expect(bar, r.name).toHaveCount(0);
 		}
 		await expect(page.getByTestId('trash-resync')).toBeEnabled();
+		await openAdvanced(page);
 
 		// Each change shows the bar, and putting it back by hand hides it.
 		const box = (id: string, v: string) => () => page.locator(id).fill(v);
