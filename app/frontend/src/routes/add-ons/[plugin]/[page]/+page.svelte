@@ -19,8 +19,6 @@
 	const plugin = $derived(page.params.plugin ?? '');
 	const pageId = $derived(page.params.page ?? '');
 	let src = $state('');
-	// What the server takes to renew the address in src.
-	let keep = '';
 	let title = $state('');
 	let failed = $state(false);
 	// The page's file didn't come (the plugin is starting, stopped or busy): the app says so instead of the browser's own light error page.
@@ -43,29 +41,32 @@
 		// Set when the page was opened from a title's menu.
 		const query = page.url.searchParams;
 		void attempt;
+		// An answer that comes after the person went to another plugin page is not for that one.
+		let left = false;
 		failed = false;
 		broken = false;
 		shown = false;
 		src = '';
 		streamUrl = '';
 		void pluginPages().then((ps) => (title = ps.find((p) => p.plugin === pl && p.id === pg)?.title ?? pg));
-		api.post<{ url: string; keep: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
+		api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
 			.then((r) => {
 				const now = look();
 				custom = now.custom;
 				firstLook = JSON.stringify({ holyarrsTheme: now });
-				keep = r.keep;
+				if (left) return;
 				src = withTitle(themedPage(r.url, theme.value), query);
 			})
-			.catch(() => (failed = true));
+			.catch(() => (failed = !left));
+		return () => (left = true);
 	});
 
 	// The frame's address ends on its own, so it is renewed for as long as the page is open here.
 	$effect(() => {
 		if (!src) return;
-		const at = keep;
+		const keep = src.split('/')[4]; // /api/v1/plugin-page-files/{token}/...
 		const open = `/plugin-pages/${encodeURIComponent(plugin)}/${encodeURIComponent(pageId)}/open`;
-		return keepPageOpen(() => api.post(open, { keep: at }));
+		return keepPageOpen(() => api.post(open, { keep }));
 	});
 
 	// A page that is still loading after a few seconds shows as it comes in (Firefox fires no load event for some failures).

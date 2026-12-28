@@ -52,8 +52,8 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 }
 
 // openPage gives a short-lived address for one plugin page; the sandboxed
-// frame loads its files from there. The app's page sends keep back while the
-// page stays open, so the address the frame already has goes on working.
+// frame loads its files from there. While the page stays open the app
+// sends that address's token back as keep, so it goes on working.
 func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 	pl, pg := r.PathValue("plugin"), r.PathValue("page")
 	p, ok := h.Reg.page(pl, pg)
@@ -74,7 +74,7 @@ func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusNotFound, "this page has ended; open it again")
 		return
 	}
-	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": "/api/v1/plugin-page-files/" + tok + "/" + p.File, "keep": tok, "expires": until})
+	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": "/api/v1/plugin-page-files/" + tok + "/" + p.File, "expires": until})
 }
 
 // pageFile hands one file of a plugin page, fetched from the plugin, while the

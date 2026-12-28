@@ -204,10 +204,15 @@ export function themedPage(url: string, theme: 'light' | 'dark'): string {
 /**
  * Keeps an open plugin page's address alive; the server ends it ten minutes after its last renewal. Asks every minute,
  * so a page is back within a minute of a sleep, a lost connection or a restart, and at once when its tab is shown
- * again. Returns the stop, for when the page is left.
+ * again. A tab hidden for a day stops asking until then, so a forgotten one doesn't hold its sign-in open for ever.
+ * Returns the stop, for when the page is left.
  */
 export function keepPageOpen(renew: () => Promise<unknown>, doc: Document = document): () => void {
-	const now = () => void renew().catch(() => {});
+	let seen = Date.now();
+	const now = () => {
+		if (doc.visibilityState === 'visible') seen = Date.now();
+		if (Date.now() - seen < 24 * 3_600_000) void renew().catch(() => {});
+	};
 	const shown = () => {
 		if (doc.visibilityState === 'visible') now();
 	};

@@ -20,9 +20,13 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 		raw, _ := json.Marshal(FeedAnswer{Status: 200, Body: []byte("x")})
 		return Answer{Data: raw}
 	})
-	if w := g.do(plug("player"), "PUT", "/api/v1/plugin-hooks/pages", `[{"id":"p","title":"P","file":"p.html"},{"id":"q","title":"Q","file":"q.html"}]`); w.Code != http.StatusNoContent {
-		t.Fatal(w.Code, w.Body)
+	register := func() {
+		t.Helper()
+		if w := g.do(plug("player"), "PUT", "/api/v1/plugin-hooks/pages", `[{"id":"p","title":"P","file":"p.html"},{"id":"q","title":"Q","file":"q.html"}]`); w.Code != http.StatusNoContent {
+			t.Fatal(w.Code, w.Body)
+		}
 	}
+	register()
 	allow := "everyone"
 	g.h.Access = func(string, string) (string, bool) { return allow, false }
 	in := map[int64]bool{5: true, 6: true}
@@ -37,12 +41,12 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 	other := &webserver.Caller{Via: "session", UserID: 6, Role: webserver.RoleMember}
 	open := func(who *webserver.Caller) string {
 		t.Helper()
-		var out struct{ URL, Keep string }
+		var out struct{ URL string }
 		w := g.do(who, "POST", "/api/v1/plugin-pages/player/p/open", "")
-		if _ = json.Unmarshal(w.Body.Bytes(), &out); out.URL != "/api/v1/plugin-page-files/"+out.Keep+"/p.html" {
+		if _ = json.Unmarshal(w.Body.Bytes(), &out); out.URL == "" {
 			t.Fatalf("open: %d %s", w.Code, w.Body)
 		}
-		return out.Keep
+		return strings.Split(out.URL, "/")[4]
 	}
 	link := open(member)
 	url := "/api/v1/plugin-page-files/" + link + "/p.html"
@@ -50,7 +54,7 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 		t.Helper()
 		body, _ := json.Marshal(map[string]string{"keep": link})
 		w := g.do(who, "POST", "/api/v1/plugin-pages/player/"+pg+"/open", string(body))
-		if (w.Code == http.StatusOK) != want || (want && !strings.Contains(w.Body.String(), `"keep":"`+link+`"`)) {
+		if (w.Code == http.StatusOK) != want || (want && !strings.Contains(w.Body.String(), `/`+link+`/p.html"`)) {
 			t.Errorf("%s: keep answered %d %s, want kept %v", what, w.Code, w.Body, want)
 		}
 	}
@@ -90,6 +94,18 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 	for _, odd := range []string{"x", "hms_", "hms_short", link + "A", strings.ToLower(link), "../" + link, link + "/p.html", strings.Repeat("A", 900)} {
 		keep("not a link: "+odd, member, "p", odd, false)
 	}
+
+	ended := g.h.pageToks.m[link] // the sign-in the page was opened with
+	ended.viewer = func() (webserver.Caller, bool) { return webserver.Caller{}, false }
+	g.h.pageToks.m[link] = ended
+	load("signed out and in again in another tab, before renewing", false)
+	keep("signed in again", member, "p", link, true)
+	load("after signing in again", true)
+
+	g.h.Reg.Drop("player")
+	keep("the plugin stopped", member, "p", link, false)
+	register()
+	keep("the plugin is back", member, "p", link, true)
 
 	allow = "admins"
 	load("no longer let in", false)
