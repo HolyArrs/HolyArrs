@@ -33,7 +33,9 @@ Various Artists compilations and files without IDs don't count. When the files d
 
 Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so. Adopting never moves or deletes a file: one that the picked pressing has no track for stays where it is and is listed as left alone. Choose a pressing that has the track, and the next scan links it.
 
-Choosing another edition on the album page removes tracks absent from that edition. Their imported or adopted audio files move to the holding folder, where the normal retention period applies. Protected files, look-only folders, files HolyArrs only found, and files shared with tracks that stay retain the usual deletion safeguards. Automatic metadata refreshes keep file-backed tracks instead of deleting their files. So does approving a request for another edition.
+When an album changes to another edition, each file follows its track: by the MusicBrainz IDs, then by title, then by track number. A file whose title the new edition writes differently can end up without a track.
+
+Choosing another edition on the album page removes tracks absent from that edition. Their imported or adopted audio files move to the holding folder, where the normal retention period applies. When only the title of a track has no place on the new edition but its number has, the file stays where it is and is listed with the artist's unmatched files. Protected files, look-only folders, files HolyArrs only found, and files shared with tracks that stay retain the usual deletion safeguards. Automatic metadata refreshes keep file-backed tracks instead of deleting their files. So does approving a request for another edition.
 
 ## Change how tracks are named
 

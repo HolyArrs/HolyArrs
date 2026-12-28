@@ -410,8 +410,8 @@ func keptEditionsTx(tx *sql.Tx, p mediafiles.Part) (map[string]bool, error) {
 }
 
 // syncTracksTx makes an album's track rows the tracks given (the chosen
-// Pressing's). Rows match by track id, then recording id, then disc and
-// number, so their Slots and Files stay; tracks no longer there are
+// Pressing's). Rows match by track id, recording id, title or number (see
+// matchTracks), so their Slots and Files stay; tracks no longer there are
 // removed, or kept and flagged when a File or Download holds them; new
 // tracks get one Slot per Version, not out yet or wanted by the album's
 // release date. No tracks changes nothing: an empty list is never taken
@@ -421,7 +421,7 @@ func syncTracksTx(ctx context.Context, tx *sql.Tx, titleID int64, p mediafiles.P
 	if len(tracks) == 0 {
 		return out, nil
 	}
-	items, err := database.Select[mediafiles.Item](ctx, tx, "items", "part_id = ? AND kind = 'track' ORDER BY id", p.ID)
+	items, err := albumTrackRows(ctx, tx, p.ID)
 	if err != nil {
 		return out, err
 	}
@@ -429,31 +429,8 @@ func syncTracksTx(ctx context.Context, tx *sql.Tx, titleID int64, p mediafiles.P
 	if err != nil {
 		return out, err
 	}
-	claimed := map[int64]bool{}
-	match := make([]*mediafiles.Item, len(tracks))
-	find := func(ok func(it mediafiles.Item, tr domain.PressingTrack) bool) {
-		for i, tr := range tracks {
-			if match[i] != nil {
-				continue
-			}
-			for j := range items {
-				if !claimed[items[j].ID] && ok(items[j], tr) {
-					match[i], claimed[items[j].ID] = &items[j], true
-					break
-				}
-			}
-		}
-	}
-	find(func(it mediafiles.Item, tr domain.PressingTrack) bool {
-		return tr.ID != "" && it.SourceIDs["musicbrainz"] == tr.ID
-	})
-	find(func(it mediafiles.Item, tr domain.PressingTrack) bool {
-		return tr.RecordingID != "" && it.RecordingID != nil && *it.RecordingID == tr.RecordingID
-	})
-	find(func(it mediafiles.Item, tr domain.PressingTrack) bool {
-		return it.Numbers.Disc != nil && it.Numbers.Track != nil && *it.Numbers.Disc == tr.Disc && *it.Numbers.Track == tr.Number
-	})
-	res, err := dropTracksTx(tx, p.ID, claimed, now, by)
+	m := matchTracks(items, tracks)
+	res, err := dropTracksTx(tx, p.ID, m.claimed, now, by)
 	if err != nil {
 		return out, err
 	}
@@ -467,7 +444,7 @@ func syncTracksTx(ctx context.Context, tx *sql.Tx, titleID int64, p mediafiles.P
 			length = &l
 		}
 		disc, num := tr.Disc, tr.Number
-		if it := match[i]; it != nil {
+		if it := m.match[i]; it != nil {
 			changed := !EqStr(it.Name, &name) || !EqStr(it.RecordingID, &rec) || !EqInt(it.LengthMS, length) || it.SourceIDs["musicbrainz"] != tr.ID ||
 				!EqInt(it.Numbers.Disc, &disc) || !EqInt(it.Numbers.Track, &num) || it.DroppedAt != nil || !EqTime(it.AirDate, p.ReleaseDate)
 			if !changed {
