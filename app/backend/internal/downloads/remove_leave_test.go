@@ -4,11 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -216,9 +218,6 @@ func TestLeaveOutsideTorrentsOfWritableDownloader(t *testing.T) {
 	if len(x.deleted) != 0 {
 		t.Fatalf("deleted %v", x.deleted)
 	}
-	// HolyArrs' own running download is removed through its row, not hidden here.
-	exec41(t, x.s, "UPDATE downloads SET external_id = ?", fmt.Sprintf("%040x", 9))
-	do(t, "POST", fmt.Sprintf("%s/api/v1/downloaders/%d/bulk", x.srv.URL, id), fmt.Sprintf(`{"action":"hide","hashes":["%040x"]}`, 9), 409)
 }
 
 // A left torrent deleted in the client and added again shows again; one that
@@ -362,5 +361,48 @@ func TestBareMarkThenAddedAgain(t *testing.T) {
 		if hidden := len(hiddenKeys(ctx, m.Store.Read())) == 1; hidden == later {
 			t.Fatalf("added later %v: hidden %v", later, hidden)
 		}
+	}
+}
+
+// An old finished download HolyArrs follows is listed as a client row. Left
+// there in a mixed selection, its own row ends too, so neither its seeding
+// rules nor a waiting clear remove it later.
+func TestLeaveOldDownloadListedAsClientRow(t *testing.T) {
+	for _, protocol := range []string{"torrent", "usenet"} {
+		t.Run(protocol, func(t *testing.T) {
+			w, m, id, eng := seededDownload(t, "qbittorrent", `{"delete_files":true}`, Job{Detail: "stoppedUP", Ratio: 0.3})
+			ctx := context.Background()
+			if protocol == "usenet" {
+				exec41(t, w.s, `UPDATE downloaders SET protocol = 'usenet', after_import = 'leave', clear_finished = 1`)
+				exec41(t, w.s, `UPDATE downloads SET clear_retry_at = '2000-01-01T00:00:00Z', clear_tries = 1`)
+				m.Forget(1)
+			}
+			a := &Web{Store: w.s, Downloads: m, DLSync: &Sync{Store: &Store{}, DB: w.s}}
+			a.DLSync.Store.Update(1, 0, eng.jobs, time.Now())
+			r := httptest.NewRequest("POST", "/", nil)
+			r = r.WithContext(webserver.ContextWith(r.Context(), webserver.Caller{UserID: 1, Role: webserver.RoleOwner, Via: "session"}))
+			rec := httptest.NewRecorder()
+			a.hideItems(rec, r, 1, []string{hash})
+			if rec.Code != 200 {
+				t.Fatalf("%d %s", rec.Code, rec.Body)
+			}
+			laterChecks(w, m)
+			m.cleanSeeded(ctx)
+			if d := w.download(t, id); len(eng.removed) != 0 || d.State != "cleaned" || len(hiddenKeys(ctx, m.Store.Read())) != 1 {
+				t.Fatalf("removed %v, state %s", eng.removed, d.State)
+			}
+		})
+	}
+}
+
+// Added again by hand while qBittorrent still has it, it shows again.
+func TestLeftTorrentAddedAgainByHandShows(t *testing.T) {
+	_, m := setup(t)
+	ctx := context.Background()
+	if err := m.HideItems(ctx, 1, []string{hash}); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.ShowItems(ctx, 1, []string{strings.ToUpper(hash)}); err != nil || len(hiddenKeys(ctx, m.Store.Read())) != 0 {
+		t.Fatalf("still hidden %v", err)
 	}
 }

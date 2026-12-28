@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -145,6 +146,10 @@ func (a *Web) addTorrents(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		itemError(w, err)
 		return
+	}
+	// One left there earlier (#3360) is wanted on Downloads again.
+	if err := a.Manager().ShowItems(r.Context(), id, out.Hashes); err != nil {
+		log.Printf("downloads: showing added torrents again: %v", err)
 	}
 	webserver.WriteJSON(w, http.StatusOK, out)
 }

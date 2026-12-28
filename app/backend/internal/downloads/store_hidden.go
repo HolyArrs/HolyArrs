@@ -62,11 +62,39 @@ func (m *Manager) jobGone(ctx context.Context, downloaderID int64, key string) b
 	return err == nil && n > 0
 }
 
-// followed says HolyArrs has a live download for the job.
-func (m *Manager) followed(ctx context.Context, downloaderID int64, key string) bool {
-	var n int
-	err := m.Store.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = lower(?) AND state NOT IN ('cleaned', 'vanished')", downloaderID, key).Scan(&n)
-	return err != nil || n > 0
+// followedJobs lists the jobs of one Downloader HolyArrs has a live download
+// for: its row by lower-case job id.
+func (m *Manager) followedJobs(ctx context.Context, downloaderID int64) (map[string]int64, error) {
+	rows, err := m.Store.Read().QueryContext(ctx, "SELECT id, external_id FROM downloads WHERE downloader_id = ? AND external_id != '' AND state NOT IN ('cleaned', 'vanished')", downloaderID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]int64{}
+	for rows.Next() {
+		var id int64
+		var key string
+		if err := rows.Scan(&id, &key); err != nil {
+			return nil, err
+		}
+		out[strings.ToLower(key)] = id
+	}
+	return out, rows.Err()
+}
+
+// ShowItems ends the hide mark of jobs a person adds again.
+func (m *Manager) ShowItems(ctx context.Context, downloaderID int64, keys []string) error {
+	if len(keys) == 0 {
+		return nil
+	}
+	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+		for _, k := range keys {
+			if err := showItem(tx, downloaderID, k); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 // hiddenKeys reads every hidden job for the screen, by Downloader and

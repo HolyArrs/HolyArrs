@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -27,8 +28,9 @@ func hideOnly(locked bool, state string) bool {
 }
 
 // hideItems answers a bulk "hide", for jobs the reader lists now: ended ones
-// of a read-only Downloader, or any the person leaves in another one, but not a
-// running one HolyArrs follows itself. Hiding another app's job is a
+// of a read-only Downloader, or any the person leaves in another one. One
+// HolyArrs still follows (an old download listed as a client row) ends as
+// Leave it there does, or its seeding rules would remove it later. Hiding another app's job is a
 // Downloader owner's call, as removing it is.
 func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys []string) {
 	if len(keys) == 0 || len(keys) > 1000 {
@@ -61,7 +63,7 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 			webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+item)
 			return
 		}
-		if _, st, _ := clientPhase(j); !hideOnly(true, st) && (readOnlyFor(d) || a.Manager().followed(r.Context(), id, j.ID)) {
+		if _, st, _ := clientPhase(j); readOnlyFor(d) && !hideOnly(true, st) {
 			webserver.Fail(w, http.StatusConflict, "only finished or failed jobs can be hidden; "+item+" is still running")
 			return
 		}
@@ -70,10 +72,37 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 	if !a.changeOutsideOK(w, r, id, keys) {
 		return
 	}
-	if err := a.Manager().HideItems(r.Context(), id, exact); err != nil {
-		webserver.Fail(w, http.StatusInternalServerError, err.Error())
+	followed, err := a.Manager().followedJobs(r.Context(), id)
+	if err != nil {
+		webserver.Internal(w, "api", err)
 		return
 	}
-	a.manyChangedEvent(r, id, keys, "hide", "hid from Downloads", nil)
+	outside := make([]string, 0, len(exact))
+	for _, k := range exact {
+		if _, ok := followed[strings.ToLower(k)]; !ok {
+			outside = append(outside, k)
+		}
+	}
+	if len(outside) > 0 {
+		if err := a.Manager().HideItems(r.Context(), id, outside); err != nil {
+			webserver.Fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		a.manyChangedEvent(r, id, outside, "hide", "hid from Downloads", nil)
+	}
+	who := ""
+	if p, ok := webserver.From(r.Context()); ok {
+		who = p.Name
+	}
+	for _, k := range exact {
+		row, ok := followed[strings.ToLower(k)]
+		if !ok {
+			continue
+		}
+		if _, err := a.Manager().RemoveSaid(r.Context(), row, RemoveChoice{InClient: InClientLeave}, actor(r), who); err != nil && !errors.Is(err, ErrNotActive) {
+			webserver.Fail(w, http.StatusConflict, err.Error())
+			return
+		}
+	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(keys)})
 }
