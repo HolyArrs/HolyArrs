@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { startWidth } from '#lib/ui/box-width.ts';
 	import Words from '#lib/ui/Words.svelte';
 	import Isolated from '#lib/ui/Isolated.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -203,7 +204,7 @@
 	let view = $state<ImportView>(readImportView(savedViews.get('library.import.view')));
 	let posterSize = $state<PosterSize>('m');
 	let density = $state<Density>('large');
-	let planWidth = $state(1000);
+	let planWidth = $state(startWidth());
 	const phone = $derived(planWidth < 640);
 	$effect(() => {
 		posterSize = loadPosterSize(myId, undefined, 'import');
@@ -632,7 +633,7 @@
 			{/if}
 			{#if plan.folders.length}
 				<div class="checkbar" class:held={adopting} bind:clientWidth={planWidth} inert={adopting} aria-busy={adopting}>
-					<ImportToolbar {phone} compact={phone || planWidth < 900} {view} {setView} {sizeItems} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} {filters} bind:filter findLabel={t(importKey('searchFolders', flat))} bind:findOpen hasWords={!!q.trim()}>
+					<ImportToolbar {phone} {view} {setView} {sizeItems} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} {filters} bind:filter findLabel={t(importKey('searchFolders', flat))} bind:findOpen hasWords={!!q.trim()}>
 						{#snippet find()}<DlFind bind:term={q} shown={shown.length} total={plan?.folders.length ?? 0} searchKey="" placeholder={t(importKey('searchFolders', flat))} note={t(importKey(shown.length === 1 ? 'folderCountOne' : 'folderCountMany', flat), { n: shown.length.toLocaleString(appLocale()) })} testid="import-find" />{/snippet}
 					</ImportToolbar>
 					{#if shown.length}
@@ -646,7 +647,7 @@
 					{/if}
 				</div>
 			{/if}
-			<div class="row end">
+			<div class="row end" data-unsaved={picks.length > 0 || undefined}>
 				{#if kind === 'show' && !lookOnly}
 					<Field id="import-seasons" style="flex: 1 1 100%" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
 						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">

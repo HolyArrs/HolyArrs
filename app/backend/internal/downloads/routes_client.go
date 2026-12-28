@@ -428,6 +428,7 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 		err := e.Remove(r.Context(), id, files)
 		if err == nil && perr == nil {
 			a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
+			a.Manager().letGo(r.Context(), did, id)
 			a.itemRemovedEvent(r, did, id, files, why)
 		}
 		return err

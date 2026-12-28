@@ -217,7 +217,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 	for _, v := range vs {
 		known[library.FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = library.MountWarning(ctx, db, lf, len(ents))
+	p.Warning = library.MountWarning(ctx, db, lf, ents)
 	// Show folders may sit in letter, genre or language folders.
 	all := library.ShowFolders(lf.Path, ents)
 	todo := library.AfterIn(all, after)
@@ -355,33 +355,6 @@ type ShowAdoption struct {
 	Adopted  int
 	Episodes int
 	Unknown  []string
-}
-
-// adoptFileInfo is the media info of one mapped file: the quality step its
-// name gives, and with read its header facts. It reads the disk, so it runs
-// before the write.
-func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool, original string) map[string]any {
-	release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
-	p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
-	info := map[string]any{"step": mediafiles.StepFor(p)}
-	if read {
-		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false, original); ok {
-			info = inspected
-		}
-	}
-	return info
-}
-
-// inspectAdoptFiles reads the header facts of every mapped file with
-// episodes, outside the write.
-func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile, original string) map[string]map[string]any {
-	out := make(map[string]map[string]any, len(files))
-	for _, af := range files {
-		if len(af.Keys) > 0 {
-			out[af.Path] = adoptFileInfo(root, af, true, original)
-		}
-	}
-	return out
 }
 
 // adoptEpisodesTx records the mapped files of a show folder as adopted

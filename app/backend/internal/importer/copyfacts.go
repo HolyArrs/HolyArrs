@@ -95,13 +95,16 @@ func InspectFacts(file, original string) map[string]any {
 // FactsVersion is bumped when the stored fact keys change or the reader
 // learns a new container (4: AVI and MPEG-TS/M2TS; 5: untagged Matroska
 // tracks read as eng; 6: a cover stored as a video track is skipped; 7: the Dolby
-// Vision profile; 8: the audio track list, and the codec and channels of the main track), so
+// Vision profile; 8: the audio track list, and the codec and channels of the main track;
+// 9: a commentary gives a video no language, French version or main track), so
 // old facts get read again.
-const FactsVersion = 8
+const FactsVersion = 9
 
-// HeaderFactKeys lists the fact keys that come from the file header.
+// HeaderFactKeys lists the fact keys a read of the file may leave out; a new
+// read clears the old ones.
 var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec",
-	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate", "audio_track_list"}
+	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate", "audio_track_list",
+	"first_audio_language", "french_version", "name_languages"}
 
 func factsOf(i mediafiles.Info) map[string]any {
 	facts := map[string]any{"inspection_status": i.Status, "container": i.Container, "video_codec": i.VideoCodec,
@@ -132,17 +135,10 @@ func factsOf(i mediafiles.Info) map[string]any {
 		}
 	}
 	facts["subtitle_languages"] = subs
-	// The first audio track is what players start with; an untagged one names no language.
-	videos, firstAudio, seenAudio := 0, "", false
+	videos := 0
 	for _, t := range i.Tracks {
-		switch {
-		case t.Kind == "video":
+		if t.Kind == "video" {
 			videos++
-		case t.Kind == "audio" && !seenAudio:
-			seenAudio = true
-			if l, ok := mediafiles.NormalizeLanguage(t.Language); ok && !t.Untagged {
-				firstAudio = l
-			}
 		}
 	}
 	if len(i.Tracks) > 0 {
@@ -151,14 +147,13 @@ func factsOf(i mediafiles.Info) map[string]any {
 	if list := audioTrackList(i.Tracks); list != nil {
 		facts["audio_track_list"] = list
 	}
-	if firstAudio != "" {
-		facts["first_audio_language"] = firstAudio
-	}
 	var fv []string
-	for _, t := range i.Tracks {
-		if t.Kind == "audio" {
-			fv = append(fv, releasename.FrenchVersionOfTrack(t.Language, t.Name))
+	for n, t := range mediafiles.FilmAudio(i.Tracks) {
+		// The first track is what players start with; an untagged one names no language.
+		if l, ok := mediafiles.NormalizeLanguage(t.Language); ok && n == 0 && !t.Untagged {
+			facts["first_audio_language"] = l
 		}
+		fv = append(fv, releasename.FrenchVersionOfTrack(t.Language, t.Name))
 	}
 	if v := releasename.FrenchVersionOfTracks(fv...); v != "" {
 		facts["french_version"] = v
@@ -284,8 +279,9 @@ const audioMissingWhy = "inspected audio does not establish every language requi
 
 // audioForSure reports whether every audio track of the file names its own
 // language. Only then does a missing language prove the file is not the one
-// asked for; anything unread or untagged stays for a person.
-func audioForSure(file string) bool {
+// asked for; anything unread or untagged stays for a person, and so does a
+// track in a wanted language that only its name makes a commentary.
+func audioForSure(file string, wanted []string) bool {
 	i, err := mediafiles.Inspect(file)
 	if err != nil || i.Status != "complete" || i.AudioUnknown || i.AudioUntagged != "" {
 		return false
@@ -295,7 +291,8 @@ func audioForSure(file string) bool {
 		if t.Kind != "audio" {
 			continue
 		}
-		if _, ok := mediafiles.NormalizeLanguage(t.Language); !ok || t.Untagged {
+		l, ok := mediafiles.NormalizeLanguage(t.Language)
+		if !ok || t.Untagged || !t.Commentary && slices.Contains(wanted, l) && !slices.Contains(i.AudioLanguages, l) {
 			return false
 		}
 		tracks++
@@ -308,7 +305,7 @@ func audioForSure(file string) bool {
 // It returns the reason History shows, naming the languages found and missing,
 // or "" when the file stays for a person.
 func (fr fakeRules) wrongAudioWhy(why, file string, facts map[string]any, wanted []string) string {
-	if why != audioMissingWhy || !fr.wrongAudio || !audioForSure(file) {
+	if why != audioMissingWhy || !fr.wrongAudio || !audioForSure(file, wanted) {
 		return ""
 	}
 	have := stringList(facts["audio_languages"])

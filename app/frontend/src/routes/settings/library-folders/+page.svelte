@@ -19,7 +19,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, FolderProcess, SavedTrailersCard, StorageGroups, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderOtherDrive, FolderProcess, SavedTrailersCard, StorageGroups, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -337,7 +337,7 @@
 	// Look only: nothing is written there, so writes and hardlinks do not matter.
 	const lookOk = (f: LibraryFolder) => !!f.look_only && f.health !== 'missing';
 	const rowTone = (f: LibraryFolder) => (copiesOk(f) || lookOk(f) ? 'ok' : tone(f.health));
-	const rowHealth = (f: LibraryFolder) => (lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
+	const rowHealth = (f: LibraryFolder) => (f.other_drive ? t('settings.libraryFolders.otherDriveState') : lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
 	// The one /data folder layout that makes imports instant.
 	const copiesDoc = 'https://docs.holyarrs.com/start/folders/';
 	async function setCopies(f: LibraryFolder, on: boolean) {
@@ -493,7 +493,7 @@
 					<div class="top"><span class="name">{f.label || f.path}</span><span class="kind" data-testid="folder-kind">{f.kind === 'show' ? t('settings.libraryFolders.forShows') : f.kind === 'music' ? t('settings.libraryFolders.forMusic') : t('settings.libraryFolders.forMovies')}</span></div>
 				{/if}
 				<div class="where"><bdi dir="ltr">{shortPath(f.path)}</bdi></div>
-				{#if f.health_reason && rowTone(f) !== 'ok' && f.health !== 'no_hardlink'}<div class="why {rowTone(f)}">{f.health_reason}</div>{/if}
+				{#if !f.other_drive && f.health_reason && rowTone(f) !== 'ok' && f.health !== 'no_hardlink'}<div class="why {rowTone(f)}">{f.health_reason}</div>{/if}
 			</div>
 			<div class="free">{#each [freeParts(f.free_space)] as fp}{#if fp[0].trim()}<small>{fp[0].trim()}</small>{/if}<b>{bytes(f.free_space)}</b>{#if fp[1]?.trim()}<small>{fp[1].trim()}</small>{/if}{/each}</div>
 			{#if rules.length}
@@ -517,7 +517,7 @@
 				<IconButton icon="pencil" label={t('settings.libraryFolders.renameOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => ((editing = f.id), (editLabel = f.label))} />
 				<IconButton icon="folderMove" label={t('settings.libraryFolders.changePathOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} aria-expanded={moving === f.id} onclick={() => openMove(f)} />
 				<IconButton icon="trash" label={t('settings.libraryFolders.removePath', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => remove(f)} />
-			</div>
+			</div>{#if f.other_drive}<div class="nt lo od"><span class="ql" aria-hidden="true"></span><div class="nv"><FolderOtherDrive folder={f} {canEdit} onsaved={(n) => (took(n), void recheckSettingsStatus('library_folder'))} /></div></div>{/if}
 			{#if canEdit || f.new_title_tags?.length}
 				<div class="nt" data-testid="folder-tags">
 					<label class="ql" for="nt-{f.id}">{t('settings.libraryFolders.newTags')}</label>
@@ -677,7 +677,7 @@
 	.qpick :global(.ui-pop) { display: flex; min-width: 0; }
 	.qpick :global(.trigger.row), .qro { display: flex; align-items: center; gap: 6px; width: auto; max-width: 100%; min-width: 0; min-height: 36px; padding: 4px 8px; }
 	.ql { flex: none; color: var(--text-muted); font: 500 12px/1.3 var(--font-ui); }
-	.qv { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
+	.qv { min-width: 0; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.own .qv { color: var(--text); }
 	.qc { flex: none; display: inline-flex; color: var(--text-muted); transform: rotate(90deg); }
 	@media (pointer: coarse) { .qpick :global(.trigger.row) { min-height: 44px; } }
@@ -724,7 +724,6 @@
 	.fl {
 		border: var(--sheet-edge); border-radius: var(--sheet-r);
 		background: var(--sheet-bg);
-		
 		box-shadow: var(--sheet-shadow);
 		overflow: hidden;
 	}
@@ -735,7 +734,7 @@
 	.fl .folder:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
 	.fl-groups { display: flex; flex-direction: column; gap: 18px; }
 	.fl-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px 6px; }
-	.fl-group h3 .cnt { padding: 3px 8px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+	.fl-group h3 .cnt { display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2);  min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); font-variant-numeric: tabular-nums; }
 	.kind { display: none; }
 	.fl-head { display: none; }
 	.fl-add { display: flex; }
@@ -767,6 +766,7 @@
 		.folder .nt.np { grid-area: np; }
 		.folder .nt.lo { grid-area: lo; }
 		.folder .nt.flt { grid-area: flt; }
+		.folder:has(.od) { grid-template-areas: 'ic grow grow' 'ic st st' 'ic od od' 'ic free free' 'ic q q' 'ic acts acts' 'ic nt nt' 'ic na na' 'ic np np' 'ic lo lo' 'ic flt flt'; } .folder .nt.od { grid-area: od; }
 		.nt.lo .ql { display: none; }
 		.nt .ql { padding: 0; font: 400 15px/1.3 var(--font-ui); color: var(--text); }
 		.folder .qpick { grid-area: q; width: auto; border-block: 1px solid var(--line); }

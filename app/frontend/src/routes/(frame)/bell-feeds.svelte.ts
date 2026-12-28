@@ -9,7 +9,8 @@ import { live } from '#lib/core/live.svelte.ts';
 import { to } from '#lib/core/paths.ts';
 import { pollVisible } from '#lib/core/loader.ts';
 import { inbox } from '#lib/core/inbox.svelte.ts';
-import { toasts } from '#lib/core/toasts.svelte.ts';
+import { alertsPanel, toasts } from '#lib/core/toasts.svelte.ts';
+import { startUpdate } from '#lib/updates/index.ts';
 import type { UpdateInfo } from '#lib/core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -33,6 +34,13 @@ export function decisionPins(): PinnedAlert[] {
 const known = new Set<number>();
 
 const TOLD = 'holyarrs.bell.told';
+const UPDATES = '/health?tab=updates';
+
+// The bell's Update asks and starts it like every other Update button.
+async function update(latest?: string) {
+	alertsPanel.open = false;
+	await startUpdate(latest);
+}
 
 /** Runs while someone is signed in. `canManage` turns on the parts only staff see (failed downloads, a new version). Returns the stop function. */
 export function startBellFeeds(canManage: boolean): () => void {
@@ -79,7 +87,7 @@ export function startBellFeeds(canManage: boolean): () => void {
 			api
 				.get<UpdateInfo>('/app/update')
 				.then((u) => {
-					feedPins.update = u.on && u.newer && u.latest ? { key: 'update', title: t('frame.feeds.update'), body: t('frame.feeds.updateReady', { version: u.latest }), tone: 'info', href: '/health?tab=updates', label: t('frame.feeds.updateLabel') } : null;
+					feedPins.update = u.on && u.newer && u.latest ? { key: 'update', title: t('frame.feeds.update'), body: t('frame.feeds.updateReady', { version: u.latest }), tone: 'info', href: UPDATES, label: t('frame.feeds.updateLabel'), run: { label: t('frame.feeds.updateLabel'), go: () => update(u.latest) } } : null;
 				})
 				.catch(() => {});
 		void check();

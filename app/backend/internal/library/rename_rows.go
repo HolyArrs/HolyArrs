@@ -26,6 +26,8 @@ type planRows struct {
 	inside          map[string]bool
 	dirs            map[string]*dirIndex
 	liveFolders     map[int64]map[string][]int64 // nil until a movie would move
+	fileIDs         []int64
+	ofOthers        map[int64]bool // nil until a file would get a new name
 }
 
 func (r *planRows) statRootOK(root string) bool {
@@ -124,6 +126,19 @@ func (r *planRows) folderUsedByOther(ctx context.Context, db Reader, lf, version
 		}
 	}
 	return false, nil
+}
+
+// ownedElsewhere is the plan's ownedElsewhere: one read for all its files, at
+// the first that would get a new name.
+func (r *planRows) ownedElsewhere(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, f mediafiles.File) (bool, error) {
+	if r.ofOthers == nil {
+		var err error
+		if r.ofOthers, err = mediafiles.FilesOfOthers(ctx, db, r.fileIDs); err != nil {
+			return false, err
+		}
+	}
+	exact, owned := r.ofOthers[f.ID]
+	return owned && (exact || FoldsCase(lf.Path)), nil
 }
 
 // dirIndex is a folder's entries with their lower-case names in order.
@@ -268,6 +283,7 @@ func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[i
 	seenSlot := map[int64]bool{}
 	var slotIDs []int64
 	for _, f := range files {
+		rows.fileIDs = append(rows.fileIDs, f.ID)
 		tid := rows.versions[f.VersionID].TitleID
 		out[tid] = append(out[tid], f)
 		if k := kindByID[tid]; k == "show" || k == "artist" {

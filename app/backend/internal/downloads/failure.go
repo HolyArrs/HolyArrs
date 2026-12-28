@@ -614,6 +614,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			}
 			if err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
+			} else {
+				m.letGo(ctx, dr.ID, next.ExternalID)
 			}
 		}
 	}

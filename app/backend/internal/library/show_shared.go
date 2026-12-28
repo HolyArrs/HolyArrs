@@ -5,15 +5,29 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
+	"slices"
 	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
+
+// storedShowID is the SQL condition for a stored show id: the path is written
+// out, not bound, so the index on that path is used. A TMDB id that is a copied
+// TVDB or TVmaze id is another show's (mediafiles.Title.TrustedTMDB).
+func storedShowID(k string) string {
+	q := "json_extract(source_ids, '$." + k + "') = ?"
+	if k == "tmdb" {
+		q += " AND json_extract(source_ids, '$.tmdb') NOT IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), ''))"
+	}
+	return q
+}
 
 // ShowByIDs finds a show Title sharing any of ids; 0 when there is none.
 func ShowByIDs(ctx context.Context, db database.Querier, ids map[string]string) (int64, error) {
@@ -23,9 +37,8 @@ func ShowByIDs(ctx context.Context, db database.Querier, ids map[string]string) 
 			continue
 		}
 		var id int64
-		// The path is written out, not bound, so the titles_<id> index
-		// on that path is used. k comes only from the list above.
-		err := db.QueryRowContext(ctx, "SELECT id FROM titles WHERE kind = 'show' AND state != 'removed' AND json_extract(source_ids, '$."+k+"') = ?", v).Scan(&id)
+		// k comes only from the list above.
+		err := db.QueryRowContext(ctx, "SELECT id FROM titles WHERE kind = 'show' AND state != 'removed' AND "+storedShowID(k), v).Scan(&id)
 		if err == nil {
 			return id, nil
 		}
@@ -47,8 +60,7 @@ func showOnNeverAdd(ctx context.Context, db database.Querier, ids map[string]str
 			continue
 		}
 		var n int
-		// The path is written out, so never_add_tmdb is used for tmdb.
-		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM never_add WHERE kind = 'show' AND json_extract(source_ids, '$."+k+"') = ?", ids[k]).Scan(&n); err != nil || n > 0 {
+		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM never_add WHERE kind = 'show' AND "+storedShowID(k), ids[k]).Scan(&n); err != nil || n > 0 {
 			return n > 0, err
 		}
 	}
@@ -84,10 +96,10 @@ func Deref(p *int) int {
 }
 
 // mountWarning says a Library folder looks like a dropped mount: it is
-// empty while the Library knows files in it. Scanning it would find
-// nothing to adopt.
-func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, entries int) string {
-	if entries > 0 {
+// empty, but for the hidden file HolyArrs keeps there, while the Library knows
+// files in it. Scanning it would find nothing to adopt.
+func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, ents []os.DirEntry) string {
+	if slices.ContainsFunc(ents, func(e os.DirEntry) bool { return !importer.IsMarker(e.Name()) }) {
 		return ""
 	}
 	var n int
