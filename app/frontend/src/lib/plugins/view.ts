@@ -72,6 +72,7 @@ export function noLockNotice(reason: PluginOverview['file_lock_reason']): string
 export function netLockNotice(reason: PluginOverview['net_lock_reason']): string {
 	if (reason === 'blocked') return t('plugins.netLockBlocked');
 	if (reason === 'turned_off') return t('plugins.netLockTurnedOff');
+	if (reason === 'check_failed') return t('plugins.netLockCheckFailed');
 	return t('plugins.netLockOldKernel');
 }
 
@@ -449,6 +450,16 @@ export function devPicture(login: string): string {
 	// The project itself always shows its own logo.
 	if (login.trim().toLowerCase() === 'holyarrs') return toOwn('/brand/mark-color.svg');
 	return isLogin(login) ? toOwn(`/api/v1/plugin-images/images/avatars/${login}-64.webp`) : '';
+}
+
+/** Somebody else's contact as shown: '' when it leads to HolyArrs (our address, our site or our GitHub page). */
+export function theirContact(contact = ''): string {
+	return /(@|\/\/)([^/]*\.)?holyarrs\.com\.?([/:?#]|$)|\/\/(www\.)?github\.com\/holyarrs([/?#]|$)/i.test(contact) ? '' : contact;
+}
+
+/** Which modes a theme has, for its sun and moon mark; undefined when its file is not known. */
+export function themeModes(f?: { light?: unknown; dark?: unknown }): 'both' | 'dark' | 'light' | undefined {
+	return f?.light && f.dark ? 'both' : f?.light ? 'light' : f?.dark ? 'dark' : undefined;
 }
 
 /** A required folder has no path yet: the server refuses to start it, so Start waits too. */

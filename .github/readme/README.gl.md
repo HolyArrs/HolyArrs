@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Patrocinadores"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.11: bibliotecas grandes máis rápidas, mellores páxinas no móbil.** Inicio, Películas, Calendario e Explorar abren moito máis rápido en bibliotecas grandes, e corrixíronse varios deseños para móbil. [Mira as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 idiomas, regras de limpeza máis seguras e bibliotecas grandes máis rápidas.** Mentres un disco ou un servidor multimedia non estea dispoñible, as regras de limpeza non eliminan nada. As bibliotecas grandes ábrense antes e percórrense con máis fluidez, e os indexadores novos agora aparecen por si sós na app. [Mira as novidades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler e puntuación do teu HolyArrs vén dun servidor que manteño e pago eu mesmo, así segue sendo de balde para todo o mundo. Se HolyArrs fixo a túa noite de cine un pouco mellor, un patrocinio mantén as luces acesas para todos nós 💛
 >

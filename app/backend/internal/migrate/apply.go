@@ -344,6 +344,7 @@ type run struct {
 	// noWait: titles the metadata server keeps out fail at once (deferred is set)
 	// and are tried again, waiting, after the rest of the import.
 	noWait, deferred bool
+	ids              movieIDs
 }
 
 // referenceTime returns the persisted start of this move. Source timestamps
@@ -378,9 +379,7 @@ func (r *run) folderGroup(p *Plan) {
 	r.coming, r.comingAll, r.left, r.unseen, r.movieFolders = map[string][]string{}, nil, map[string]bool{}, map[string]string{}, map[string]int{}
 	for _, g := range p.Groups {
 		for _, it := range g.Items {
-			if t := it.Title; t != nil && t.Kind == "movie" {
-				r.movieFolders[strings.ToLower(t.Folder)]++
-			}
+			r.planMovie(it.Title)
 		}
 		if g.Name != GroupFolders {
 			continue
@@ -475,7 +474,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		it   Item
 		line int
 	}
-	var again []later
+	var again, last []later
 	r.noWait = !dry && library.HasAdoptWait(ctx)
 	// handle brings in one item and writes its line; a retry puts the line
 	// where the first try left it (at, or -1 for a new line).
@@ -487,7 +486,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			return
 		}
 		var res, detail string
-		r.choose, r.deferred = "", false
+		r.choose, r.deferred, r.ids.last = "", false, false
 		r.attn, r.attnFolder, r.found, r.attnTitle, r.here, r.missing = "", "", "", 0, "", ""
 		switch {
 		case g.Skipped && !strings.HasPrefix(it.Key, "names:"):
@@ -495,10 +494,18 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		case partOf(it) != "" && !m.partOn(partOf(it)):
 			res, detail = ResSkipped, "its part is off"
 		default:
-			res, detail = r.one(g.Name, it)
+			if res, detail = r.one(g.Name, it); r.ids.lastTurn && res != ResFailed {
+				detail += mergedNote
+			}
 		}
 		if r.deferred && at < 0 && res == ResFailed {
 			again = append(again, later{it, len(r.rep.Lines)})
+		}
+		if r.ids.last {
+			last = append(last, later{it, at})
+			if at < 0 {
+				last[len(last)-1].line = len(r.rep.Lines)
+			}
 		}
 		// The old app's past downloads come to the title's History,
 		// also for a title moved before.
@@ -550,6 +557,21 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			}
 		}
 	}
+	// retry gives lines another turn: those still kept out, and whether one came in.
+	retry := func(g *Group, lines []later) (still []later, got bool) {
+		for _, a := range lines {
+			if ctx.Err() != nil {
+				break
+			}
+			handle(g, a.it, a.line)
+			if r.rep.Lines[a.line].Result != ResFailed {
+				got = true
+			} else if r.deferred {
+				still = append(still, a)
+			}
+		}
+		return still, got
+	}
 	for gi := range p.Groups {
 		g := &p.Groups[gi]
 		for _, it := range g.Items {
@@ -561,24 +583,18 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		// before the later groups, whose items (turned-down releases, asks)
 		// need their title in the Library. A title that comes in starts the
 		// waits over.
-		got := false
-		for len(again) > 0 && library.AdoptWaitRound(ctx, len(again), got) {
-			got = false
-			var still []later
-			for _, a := range again {
-				if ctx.Err() != nil {
-					break
-				}
-				handle(g, a.it, a.line)
-				if r.deferred && r.rep.Lines[a.line].Result == ResFailed {
-					still = append(still, a)
-				} else if r.rep.Lines[a.line].Result != ResFailed {
-					got = true
-				}
+		wait := func() {
+			got := false
+			for len(again) > 0 && library.AdoptWaitRound(ctx, len(again), got) {
+				again, got = retry(g, again)
 			}
-			again = still
 		}
-		again = nil
+		wait()
+		// Movies merged into another one of this import, now that it is in.
+		r.ids.lastTurn = true
+		again, _ = retry(g, last)
+		wait()
+		again, last, r.ids.lastTurn = nil, nil, false
 	}
 	r.noWait = false
 	r.rep.Next = next(r.rep)
@@ -671,23 +687,6 @@ func (r *run) hasActiveMark(key string) bool {
 	err := r.m.Store.Read().QueryRowContext(r.ctx, `SELECT 1 FROM move_made m JOIN moves v ON v.id=m.move_id
 		WHERE m.key=? AND v.state!='undone' LIMIT 1`, key).Scan(&one)
 	return err == nil
-}
-
-// fingerprint reads a marked row's created_at and natural key ("" when the
-// row is gone or its kind has none).
-func fingerprint(ctx context.Context, q rowQuerier, what string, id int64) string {
-	fp, _ := readFingerprint(ctx, q, what, id)
-	return fp
-}
-
-func readFingerprint(ctx context.Context, q rowQuerier, what string, id int64) (string, error) {
-	n, ok := natural[what]
-	if !ok {
-		return "", nil
-	}
-	var fp string
-	err := q.QueryRowContext(ctx, "SELECT created_at || char(31) || "+n[1]+" FROM "+n[0]+" WHERE id = ?", id).Scan(&fp)
-	return fp, err
 }
 
 // markTx records, in the transaction that made the row, that this move

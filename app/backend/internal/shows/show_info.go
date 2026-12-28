@@ -130,9 +130,10 @@ type SeasonSummary struct {
 	Gaps         int           `json:"-"`             // aired, no file, kept up to date or not
 	BetterWanted int           `json:"better_wanted"` // in the Library, a better copy is sought
 	NotOutYet    int           `json:"not_out_yet"`
-	Kept         int           `json:"kept"`        // episodes whose own Keep up to date switch is on
-	Downloading  int           `json:"downloading"` // a Downloader took a copy (downloading, stalled, importing)
-	Failed       int           `json:"failed"`      // the download failed or its import needs a decision
+	Kept         int           `json:"kept"`          // episodes whose own Keep up to date switch is on
+	Off          int           `json:"off,omitempty"` // no file, and its own switch is off
+	Downloading  int           `json:"downloading"`   // a Downloader took a copy (downloading, stalled, importing)
+	Failed       int           `json:"failed"`        // the download failed or its import needs a decision
 	NextAirDate  *time.Time    `json:"next_air_date,omitempty"`
 	NextAirDay   string        `json:"next_air_day,omitempty"` // the show's own air day of that episode
 	Dropped      bool          `json:"dropped,omitempty"`
@@ -279,6 +280,8 @@ func (ss *SeasonSummary) tally(air sql.NullString, day string, keep bool, state 
 	ss.Episodes++
 	if keep {
 		ss.Kept++
+	} else if !hasFile {
+		ss.Off++
 	}
 	aired := false
 	if air.Valid {

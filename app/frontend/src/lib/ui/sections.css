@@ -90,4 +90,4 @@ a.sx-tile:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb
 	.sx-kv { flex-wrap: wrap; }
 	.sx-row.wrap { flex-wrap: wrap; }
 }
-@media (max-width: 380px) { .sx-tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .sx-tiles { grid-template-columns: minmax(0, 1fr); } }

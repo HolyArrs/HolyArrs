@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Homiylar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.11: katta kutubxonalar tezroq, telefon sahifalari yaxshiroq.** Bosh sahifa, Filmlar, Taqvim va Kashf qilish katta kutubxonalarda ancha tez ochiladi, telefondagi bir nechta ko‘rinish tuzatildi. [Yangiliklarni ko‘ring](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 ta til, xavfsizroq tozalash qoidalari va tezroq ishlaydigan katta kutubxonalar.** Diskka yoki media serverga ulanib bo‘lmasa, tozalash qoidalari kutadi va hech narsani o‘chirmaydi. Katta kutubxonalar tezroq ochiladi va tezroq varaqlanadi, yangi indekser saytlari esa endi o‘z-o‘zidan paydo bo‘ladi. [Yangiliklarni ko‘ring](https://holyarrs.com/whats-new/)
 
 > HolyArrs’dagi har bir poster, treyler va reyting men o‘zim yuritadigan va o‘zim pul to‘laydigan serverdan keladi, shuning uchun u hamma uchun bepul qoladi. Agar HolyArrs kino kechangizni biroz yaxshiroq qilgan bo‘lsa, homiylik hammamiz uchun chiroqni yoqib turadi 💛
 >
