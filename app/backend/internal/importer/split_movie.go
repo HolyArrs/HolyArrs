@@ -5,9 +5,11 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -15,106 +17,123 @@ import (
 // the Library, so the bigger half would go in as the whole movie, over a whole
 // copy even, and the other half could be cleared with the download.
 
-// maxParts keeps a year or a resolution from reading as a part number.
-const maxParts = 20
+const (
+	// maxParts keeps a year or a resolution from reading as a part number.
+	maxParts = 20
+	// wholeShare: a file this close to the movie's runtime (in percent, room
+	// for a PAL copy) is the whole movie, whatever lies beside it.
+	wholeShare = 5
+)
 
 // partMark is the part number or letter in a name: cd1, Disc 02, pt.3, part b.
 var partMark = regexp.MustCompile(`(^|[^a-z])(cd|dvd|disc|disk|part|pt)[ ._-]?([0-9]+|[a-d]($|[^a-z]))`)
 
-// otherPart returns the part numbers of two names that are the same but for
-// them; ok is false for any other two names.
-func otherPart(a, b string) (n, m int, ok bool) {
-	a, b = strings.ToLower(a), strings.ToLower(b)
-	as, bs := partMark.FindAllStringSubmatchIndex(a, -1), partMark.FindAllStringSubmatchIndex(b, -1)
-	if len(as) != len(bs) {
-		return 0, 0, false
-	}
-	ai, bi := 0, 0
-	for i := range as {
-		x, xEnd := partNumber(a, as[i])
-		y, yEnd := partNumber(b, bs[i])
-		if a[ai:as[i][6]] != b[bi:bs[i][6]] {
-			return 0, 0, false
+// partName is a name with its part numbers taken out.
+type partName struct {
+	rest string
+	nums []int
+}
+
+func readPartName(name string) partName {
+	name = strings.ToLower(name)
+	var p partName
+	from := 0
+	for _, at := range partMark.FindAllStringSubmatchIndex(name, -1) {
+		start, end := at[6], at[7]
+		n := 0
+		if c := name[start]; c >= 'a' {
+			n, end = int(c-'a')+1, start+1
+		} else if v, err := strconv.Atoi(name[start:end]); err == nil {
+			n = v
 		}
-		ai, bi = xEnd, yEnd
+		p.rest += name[from:start] + "#"
+		p.nums = append(p.nums, n)
+		from = end
+	}
+	p.rest += name[from:]
+	return p
+}
+
+// otherPart returns the part number of b when it names another part of what a
+// names a part of: the same name but for that number.
+func (a partName) otherPart(b partName) (int, bool) {
+	if a.rest != b.rest || len(a.nums) != len(b.nums) {
+		return 0, false
+	}
+	n, m := 0, 0
+	for i, x := range a.nums {
+		y := b.nums[i]
 		if x == y {
 			continue
 		}
 		// CD1/movie.cd1 names its part twice, with one number.
-		if x < 1 || y < 1 || x > maxParts || y > maxParts || ok && (x != n || y != m) {
-			return 0, 0, false
+		if x < 1 || y < 1 || x > maxParts || y > maxParts || m != 0 && (x != n || y != m) {
+			return 0, false
 		}
-		n, m, ok = x, y, true
+		n, m = x, y
 	}
-	return n, m, ok && a[ai:] == b[bi:]
+	return m, m != 0
 }
 
-// partNumber reads the number or letter of one partMark match and where it ends.
-func partNumber(s string, at []int) (n, end int) {
-	if c := s[at[6]]; c >= 'a' {
-		return int(c-'a') + 1, at[6] + 1
-	}
-	n, err := strconv.Atoi(s[at[6]:at[7]])
-	if err != nil {
-		n = -1
-	}
-	return n, at[7]
+// partFile is a video that may be one part of a movie.
+type partFile struct {
+	path         string
+	file, folder partName
+	alone        bool // the one video in its folder
 }
 
-// partsOf lists the other parts of the movie file main in the download, by
-// part number. The file names say it, or the folders they are in; a file
-// without a part number has none.
-func partsOf(main string, cands []Candidate) map[int]string {
-	stem := func(p string) string { return strings.TrimSuffix(filepath.Base(p), filepath.Ext(p)) }
-	folder := func(p string) string { return filepath.Base(filepath.Dir(p)) }
-	parts := map[int]string{}
+func partFiles(cands []Candidate) []partFile {
+	var out []partFile
+	in := map[string]int{}
 	for _, c := range cands {
-		if c.Path == main || !videoExt[candidateExt(c.Path)] {
+		if !videoExt[candidateExt(c.Path)] || isSample(c.Path, releasename.Result{}) {
 			continue
 		}
-		_, m, ok := otherPart(stem(main), stem(c.Path))
-		if !ok {
-			_, m, ok = otherPart(folder(main), folder(c.Path))
-		}
-		if ok {
-			parts[m] = c.Path
-		}
+		dir := filepath.Dir(c.Path)
+		in[dir]++
+		out = append(out, partFile{path: c.Path, folder: readPartName(filepath.Base(dir)),
+			file: readPartName(strings.TrimSuffix(filepath.Base(c.Path), filepath.Ext(c.Path)))})
 	}
-	return parts
+	for i := range out {
+		out[i].alone = in[filepath.Dir(out[i].path)] == 1
+	}
+	return out
 }
 
-// filesOfSplit counts the files of a movie that came in parts, main playing
-// secs being one of them; 0 when it is the whole movie or nothing says it is
-// not. The names say it, as in the old apps; the lengths only clear a file
-// that is the whole movie beside a bonus disc. minutes is the movie's runtime.
-// A length that is not known (0) clears nothing: waiting for a person loses
-// nothing.
-func filesOfSplit(main string, cands []Candidate, secs, minutes int, length func(string) int) int {
-	parts := partsOf(main, cands)
+// filesOfSplit counts the files of the movie that main, playing secs, is one
+// part of; 0 when it is the whole movie or nothing says it is not. The names
+// say it, as in the old apps: the file names, or the folders of two files that
+// have a folder each. The length only clears a file that is the whole movie
+// beside a bonus disc or another part of the story. Not knowing it (0) clears
+// nothing: waiting for a person loses nothing.
+func filesOfSplit(main string, files []partFile, secs, minutes int) int {
+	if want := minutes * 60; secs > 0 && want > 0 && max(secs-want, want-secs)*100 <= want*wholeShare {
+		return 0
+	}
+	at := slices.IndexFunc(files, func(f partFile) bool { return f.path == main })
+	if at < 0 {
+		return 0
+	}
+	parts := map[int]bool{}
+	for _, f := range files {
+		m, ok := files[at].file.otherPart(f.file)
+		if !ok && files[at].alone && f.alone {
+			m, ok = files[at].folder.otherPart(f.folder)
+		}
+		if ok {
+			parts[m] = true
+		}
+	}
 	if len(parts) == 0 {
 		return 0
 	}
-	want, all := minutes*60, secs
-	if want <= 0 || secs <= 0 || secs < want && LengthOff(map[string]any{"runtime_seconds": secs}, minutes) != "" {
-		return len(parts) + 1
-	}
-	for _, p := range parts {
-		one := length(p)
-		if one <= 0 {
-			return len(parts) + 1
-		}
-		all += one
-	}
-	if off := func(s int) int { return max(s-want, want-s) }; off(all) < off(secs) {
-		return len(parts) + 1
-	}
-	return 0
+	return len(parts) + 1
 }
 
 // splitMovieWhy says why a download's movie file waits in Review when it is
 // one part of the movie; "" when it is not.
-func splitMovieWhy(main string, cands []Candidate, secs, minutes int, length func(string) int) string {
-	n := filesOfSplit(main, cands, secs, minutes, length)
+func splitMovieWhy(main string, cands []Candidate, secs, minutes int) string {
+	n := filesOfSplit(main, partFiles(cands), secs, minutes)
 	if n == 0 {
 		return ""
 	}
@@ -124,36 +143,49 @@ func splitMovieWhy(main string, cands []Candidate, secs, minutes int, length fun
 // noteSplit notes on a video found by hand that it is one part of its movie,
 // so it starts unticked and a watched folder leaves it for a person.
 func noteSplit(f *ByHandFile, bt *byHandTitle) {
-	if f.Note == "" && bt.t.Kind == "movie" {
-		f.Note = splitNote(f.Path, bt.movie.Runtime)
+	dir := filepath.Dir(f.Path)
+	if f.Note != "" || bt.t.Kind != "movie" || !partMark.MatchString(strings.ToLower(filepath.Base(dir)+"/"+filepath.Base(f.Path))) {
+		return
 	}
+	beside, ok := bt.near[dir]
+	if !ok {
+		beside = partFiles(filesBeside(dir))
+		if bt.near == nil {
+			bt.near = map[string][]partFile{}
+		}
+		bt.near[dir] = beside
+	}
+	minutes, secs := 0, 0
+	if bt.movie.Runtime != nil {
+		minutes = *bt.movie.Runtime
+	}
+	if info, err := mediafiles.Inspect(f.Path); err == nil {
+		secs = int(info.Duration.Seconds())
+	}
+	f.Note = splitNote(filesOfSplit(f.Path, beside, secs, minutes), secs, minutes)
 }
 
-func splitNote(file string, runtime *int) string {
-	dir := filepath.Dir(file)
-	if !partMark.MatchString(strings.ToLower(filepath.Base(dir) + "/" + filepath.Base(file))) {
-		return ""
+func splitNote(files, secs, minutes int) string {
+	if files > 0 {
+		return fmt.Sprintf("the movie is in %d files, and HolyArrs keeps one file for a movie", files)
 	}
-	minutes := 0
-	if runtime != nil {
-		minutes = *runtime
+	if secs < minutes*60 {
+		// Its other part may still be on its way.
+		return LengthOff(map[string]any{"runtime_seconds": secs}, minutes)
 	}
-	secs := playSeconds(file)
-	if n := filesOfSplit(file, partsBeside(dir), secs, minutes, playSeconds); n > 0 {
-		return fmt.Sprintf("the movie is in %d files, and HolyArrs keeps one file for a movie", n)
-	}
-	// Its other part may still be on its way.
-	return LengthOff(map[string]any{"runtime_seconds": secs}, minutes)
+	return ""
 }
 
-// partsBeside lists the files in dir and in the folders beside it that are
+// filesBeside lists the files in dir and in the folders beside it that are
 // named as other parts of it (CD1 and CD2).
-func partsBeside(dir string) []Candidate {
+func filesBeside(dir string) []Candidate {
 	dirs := []string{dir}
-	beside, _ := os.ReadDir(filepath.Dir(dir))
-	for _, e := range beside {
-		if _, _, ok := otherPart(filepath.Base(dir), e.Name()); ok && e.IsDir() {
-			dirs = append(dirs, filepath.Join(filepath.Dir(dir), e.Name()))
+	if own := readPartName(filepath.Base(dir)); len(own.nums) > 0 {
+		beside, _ := os.ReadDir(filepath.Dir(dir))
+		for _, e := range beside {
+			if _, ok := own.otherPart(readPartName(e.Name())); ok && e.IsDir() {
+				dirs = append(dirs, filepath.Join(filepath.Dir(dir), e.Name()))
+			}
 		}
 	}
 	var out []Candidate
@@ -166,12 +198,4 @@ func partsBeside(dir string) []Candidate {
 		}
 	}
 	return out
-}
-
-func playSeconds(file string) int {
-	info, err := mediafiles.Inspect(file)
-	if err != nil {
-		return 0
-	}
-	return int(info.Duration.Seconds())
 }

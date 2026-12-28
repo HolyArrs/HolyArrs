@@ -45,11 +45,49 @@ func TestOtherPart(t *testing.T) {
 		{"電影 cd1", "電影 cd2", true},
 	} {
 		for _, p := range [][2]string{{c.a, c.b}, {c.b, c.a}} {
-			if _, _, ok := otherPart(p[0], p[1]); ok != c.want {
+			if _, ok := readPartName(p[0]).otherPart(readPartName(p[1])); ok != c.want {
 				t.Errorf("otherPart(%q, %q) = %v, want %v", p[0], p[1], ok, c.want)
 			}
 		}
 	}
+}
+
+func TestFilesOfSplit(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		files []string // the first is judged
+		want  int
+	}{
+		{"two of a kind", []string{"x/m.cd1.avi", "x/m.cd2.avi", "x/m.nfo", "x/m.sample.cd3.avi"}, 2},
+		{"three", []string{"x/m pt1.avi", "x/m pt2.avi", "x/m pt3.avi"}, 3},
+		{"a folder each", []string{"x/CD1/a.avi", "x/CD2/b.avi", "x/CD2/sample.avi"}, 2},
+		{"two drives of movies", []string{"disk1/a.mkv", "disk1/b.mkv", "disk2/c.mkv", "disk2/d.mkv"}, 0},
+		{"on its own", []string{"x/m.cd1.avi"}, 0},
+		{"no videos beside it", []string{"x/m.cd1.avi", "x/m.cd2.srt"}, 0},
+	} {
+		var cands []Candidate
+		for _, f := range c.files {
+			cands = append(cands, Candidate{Path: filepath.FromSlash(f)})
+		}
+		if got := filesOfSplit(cands[0].Path, partFiles(cands), 0, 0); got != c.want {
+			t.Errorf("%s: %d files, want %d", c.name, got, c.want)
+		}
+	}
+}
+
+func TestFilesOfSplitInAFullFolder(t *testing.T) {
+	var cands []Candidate
+	for i := range ByHandMax {
+		cands = append(cands, Candidate{Path: filepath.Join("disk1", "movie "+strconv.Itoa(i/2)+" part "+strconv.Itoa(i%2+1)+".mkv")})
+	}
+	start := time.Now()
+	files := partFiles(cands)
+	for _, c := range cands {
+		if got := filesOfSplit(c.Path, files, 0, 0); got != 2 {
+			t.Fatalf("%s: %d files", c.Path, got)
+		}
+	}
+	t.Logf("%d files in %v", len(cands), time.Since(start))
 }
 
 // mp4Lasting is a small video file whose header says it plays secs.
@@ -115,6 +153,9 @@ func TestMovieInTwoFilesNeverPassesAsWhole(t *testing.T) {
 		{"one folder per disc", 98, "true", []string{"CD1/" + relName + ".mp4", "CD2/" + relName + ".mp4"}, []int{49 * 60, 49 * 60}, cameInTwo},
 		{"a folder per disc, other file names, checks off", 98, "false", []string{"CD1/" + relName + "-a.mp4", "CD2/" + relName + "-b.mp4"}, []int{49 * 60, 49 * 60}, cameInTwo},
 		{"another movie of the story beside it", 98, "true", []string{"Dune Part Two 2024 pt2.mp4", "Dune Part Two 2024 pt1.mp4"}, []int{98 * 60, 90 * 60}, ""},
+		{"an extended cut", 100, "true", two, []int{90 * 60, 40 * 60}, cameInTwo},
+		{"a runtime that is wrong", 45, "true", two, []int{48 * 60, 42 * 60}, cameInTwo},
+		{"a PAL copy and a trailer disc", 98, "true", []string{"Disc 1/" + relName + ".mp4", "Disc 2/trailer.mp4"}, []int{94 * 60, 5 * 60}, ""},
 		{"one short file", 98, "true", two[:1], []int{49 * 60}, "it plays 49 min but the title runs 98 min"},
 		{"the whole movie and a bonus disc", 98, "true", two, []int{98 * 60, 40 * 60}, ""},
 		{"the whole movie on its own", 98, "true", two[:1], []int{98 * 60}, ""},

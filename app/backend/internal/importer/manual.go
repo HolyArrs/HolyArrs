@@ -92,6 +92,7 @@ type byHandTitle struct {
 	slots map[int64]mediafiles.Slot
 	refs  []mediafiles.EpisodeRef
 	movie mediafiles.Item
+	near  map[string][]partFile // by folder, see noteSplit
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {

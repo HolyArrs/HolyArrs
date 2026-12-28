@@ -137,8 +137,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		// Not a fake check, so it also counts with those turned off.
-		if why := splitMovieWhy(plan[i].SourceFile, cands, factInt(facts, "runtime_seconds"), minutes,
-			func(p string) int { return factInt(InspectFacts(p, original), "runtime_seconds") }); why != "" {
+		if why := splitMovieWhy(plan[i].SourceFile, cands, factInt(facts, "runtime_seconds"), minutes); why != "" {
 			u.copyWhy = why
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
