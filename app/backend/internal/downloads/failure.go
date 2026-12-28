@@ -555,7 +555,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 				return err
 			}
 			if !replace {
-				if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotNeedsADecision, reason+"; not replaced (setting)", by); err != nil {
+				if err := waitNotReplacedTx(tx, sid, reason, by); err != nil {
 					return err
 				}
 			}
