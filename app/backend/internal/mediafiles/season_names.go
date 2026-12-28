@@ -53,7 +53,7 @@ var (
 	actNamed     = regexp.MustCompile(`(?i)-\s+Act\s?\d{1,2}\b`)
 	// Some of the season only: "Part 2", "Vol 2", "(05)" or
 	// "(05-08)"; or none of it: "OVA", "Special 1", "Soundtrack".
-	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Parts?|Pt|Cour|Vol(?:ume)?|No)[\s._]*(?:\d{1,2}|[IVX]{1,4}|One|Two|Three|Four)\b|\d(?:st|nd|rd|th)[\s._]+(?:Cour|Half)\b|(?:OVA|OAD|SP\d*|Specials?|Bonus|OST|Soundtrack|NC(?:OP|ED)\d*)\b|(?:[\p{L}']+[\s._]+){1,3}Special[\s._]*\d|[\[(]\s*\d{1,2}(?:v\d)?\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
+	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Parts?|Pt|Act|Cour|Vol(?:ume)?|No)[\s._]*(?:\d{1,2}|[IVX]{1,4}|One|Two|Three|Four)\b|\d(?:st|nd|rd|th)[\s._]+(?:Cour|Half)\b|(?:OVA|OAD|SP\d*|Specials?|Bonus|OST|Soundtrack|NC(?:OP|ED)\d*)\b|(?:[\p{L}']+[\s._]+){1,3}Special[\s._]*\d|[\[(]\s*\d{1,2}(?:v\d)?\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
 	// "(121-180)" and "(Episodes 121-180)": a season by its running numbers.
 	runningRange = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]\s*(?:(?:Episodes?|Eps?)[\s._]*)?0*(\d{2,3})\s*[-–~]\s*0*(\d{2,3})\s*[\])]`)
 	// "(01-12)" and "(Episodes 1-6)": the season's own, from its start.

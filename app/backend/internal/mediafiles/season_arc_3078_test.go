@@ -169,7 +169,7 @@ func TestNotTheWholeSeason3078(t *testing.T) {
 	show.NameSeasons([]Part{season(1, "Season 1"), season(4, "Some Show: The Final Season")})
 	lib := []TitleRef{show}
 	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "[Batch] [1080p]": true,
-		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "Part II [1080p]": false, "Part Two [1080p]": false, "2nd Cour [1080p]": false, "NCOP1 [1080p]": false, "Specials [1080p]": false, "Bonus Features [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
+		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "- Act 2 [1080p]": false, "Part II [1080p]": false, "Part Two [1080p]": false, "2nd Cour [1080p]": false, "NCOP1 [1080p]": false, "Specials [1080p]": false, "Bonus Features [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
 		"(05) [1080p]": false, "[02v2] [1080p]": false, "No.02 [1080p]": false, "OVA [1080p]": false, "Special [1080p]": false, "The Final Chapters Special 1 [1080p]": false, "Soundtrack [FLAC]": false, "Vol.2 [1080p]": false, "S06 [1080p]": true} { // releases call it season 6
 		p := ParseForLibrary("[Grp] Some Show The Final Season "+rest, releasename.Hints{Show: true}, lib)
 		found, _ := MatchEpisodes(p, OrderAired, []EpisodeRef{{Season: 1, Episode: 1}, {Season: 4, Episode: 1, AltSeason: 6, AltEpisode: 1}, {Season: 5, Episode: 1}})
@@ -342,7 +342,10 @@ func TestEpisodeNamed3078(t *testing.T) {
 // is not read by that number, which would be the show's own.
 func TestWordsAfterTypedName3078(t *testing.T) {
 	_, eps := arcs()
-	if found, _ := MatchEpisodes(ParseForShow("[Desu] Super Dragon Ball Heroes Big Bang Mission Final - 05 [1080p].mkv", releasename.Hints{}, heroes(), nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 {
-		t.Errorf("read as %s", labels(found))
+	for _, rest := range []string{"Final - 05", "Extra Part 2", "- Act 2"} {
+		name := "[Desu] Super Dragon Ball Heroes Big Bang Mission " + rest + " [1080p].mkv"
+		if found, _ := MatchEpisodes(ParseForShow(name, releasename.Hints{}, heroes(), nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 {
+			t.Errorf("%s: read as %s", rest, labels(found))
+		}
 	}
 }
