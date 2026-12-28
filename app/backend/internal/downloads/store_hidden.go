@@ -67,10 +67,10 @@ func showItem(tx *sql.Tx, downloaderID int64, key string) error {
 // not list it. The row of a job gone for long is swept (goneKeep), so without
 // one the last full read decides, unless the job was sent after it.
 func (m *Manager) jobGone(ctx context.Context, d domain.Download) bool {
-	var gone bool
-	err := m.Store.Read().QueryRowContext(ctx, "SELECT gone_at IS NOT NULL FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?)", d.DownloaderID, d.ExternalID).Scan(&gone)
+	var goneAt sql.NullString
+	err := m.Store.Read().QueryRowContext(ctx, "SELECT gone_at FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?)", d.DownloaderID, d.ExternalID).Scan(&goneAt)
 	if err == nil {
-		return gone
+		return goneAt.Valid && (d.StartedAt == nil || goneAt.String > database.FormatTime(*d.StartedAt))
 	}
 	if !errors.Is(err, sql.ErrNoRows) || m.Sync == nil {
 		return false
@@ -115,6 +115,11 @@ func (m *Manager) ShowItems(ctx context.Context, downloaderID int64, keys []stri
 	return m.Store.Write(ctx, func(tx *sql.Tx) error {
 		for _, k := range keys {
 			if err := showItem(tx, downloaderID, k); err != nil {
+				return err
+			}
+			// Its ended download hides it no longer either (removedKeepsListing).
+			if _, err := tx.Exec("UPDATE downloads SET cleaned_at = ? WHERE downloader_id = ? AND lower(external_id) = lower(?) AND state = 'cleaned' AND removal_pending IS NULL AND clear_retry_at IS NULL",
+				database.FormatTime(m.now().Add(-removedKeepsListing)), downloaderID, k); err != nil {
 				return err
 			}
 		}

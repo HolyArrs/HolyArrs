@@ -43,12 +43,8 @@ func TestHideEndedJobsOfReadOnlyDownloader(t *testing.T) {
 	do(t, "POST", bulk, `{"action":"hide","hashes":["  "]}`, 400)
 	do(t, "POST", bulk, `{"action":"hide","hashes":["nope"]}`, 404)
 	do(t, "POST", bulk, `{"action":"hide","hashes":["`+fmt.Sprintf("%040x", 9)+`"]}`, 409)
-	// Any case finds the job; a refused batch hides nothing.
-	do(t, "POST", bulk, `{"action":"hide","hashes":["`+one+`","nope"]}`, 404)
-	if v := view(t, x.srv.URL+"/api/v1/downloads/view"); v.OutsideTotal != 4 {
-		t.Fatalf("refused batch hid some: %d", v.OutsideTotal)
-	}
-	do(t, "POST", bulk, `{"action":"hide","hashes":["`+one+`","`+two+`"]}`, 200)
+	// Any case finds the job; one gone meanwhile does not hold up the others.
+	do(t, "POST", bulk, `{"action":"hide","hashes":["`+one+`","nope","`+two+`"]}`, 200)
 	if v := view(t, x.srv.URL+"/api/v1/downloads/view"); v.OutsideTotal != 2 {
 		t.Fatalf("after hide: outside %d", v.OutsideTotal)
 	}

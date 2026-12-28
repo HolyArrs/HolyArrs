@@ -328,7 +328,7 @@ func TestRemoveLeaveHistorySaysLeft(t *testing.T) {
 // A job the Downloader no longer has is not "left there": nothing is hidden
 // and History does not say so.
 func TestLeaveOfAJobAlreadyGone(t *testing.T) {
-	for name, there := range map[string]bool{"read as gone": false, "swept long ago": false, "sent after the last read": true, "still listed": true} {
+	for name, there := range map[string]bool{"read as gone": false, "swept long ago": false, "sent after the last read": true, "sent again since": true, "still listed": true} {
 		t.Run(name, func(t *testing.T) {
 			w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
 			ctx := context.Background()
@@ -337,6 +337,8 @@ func TestLeaveOfAJobAlreadyGone(t *testing.T) {
 			switch name {
 			case "read as gone":
 				exec41(t, w.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, gone_at) VALUES (1, ?, 't', 't')`, hash)
+			case "sent again since":
+				exec41(t, w.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, gone_at) VALUES (1, ?, 't', '2019-01-01T00:00:00.000000000Z')`, hash)
 			case "sent after the last read":
 				v.ReadAt = time.Date(2019, 1, 1, 0, 0, 0, 0, time.UTC)
 			case "still listed":
@@ -429,14 +431,42 @@ func TestLeaveOldDownloadListedAsClientRow(t *testing.T) {
 	}
 }
 
-// Added again by hand while qBittorrent still has it, it shows again.
-func TestLeftTorrentAddedAgainByHandShows(t *testing.T) {
-	_, m := setup(t)
-	ctx := context.Background()
-	if err := m.HideItems(ctx, 1, []string{hash}); err != nil {
-		t.Fatal(err)
-	}
-	if err := m.ShowItems(ctx, 1, []string{strings.ToUpper(hash)}); err != nil || len(hiddenKeys(ctx, m.Store.Read())) != 0 {
-		t.Fatalf("still hidden %v", err)
+// Added again right after it was left, a torrent is back on Downloads: by
+// hand in HolyArrs while the client still has it, or deleted and added in the
+// client itself. Until then it stays off.
+func TestLeftTorrentAddedAgainIsListed(t *testing.T) {
+	for _, how := range []string{"not added", "in HolyArrs", "in the client"} {
+		t.Run(how, func(t *testing.T) {
+			x := seed41(t, mediafiles.SlotInLibrary, "seeding")
+			ctx := context.Background()
+			one := fmt.Sprintf("%040x", 1)
+			exec41(t, x.s, "UPDATE downloaders SET writable = 1")
+			exec41(t, x.s, "UPDATE downloads SET external_id = ?", one)
+			pointQB(t, x, qbList(t, outsideTorrents(1, 0)).URL)
+			feedStore(t, x.dl)
+			var id, dl int64
+			_ = x.s.Read().QueryRow("SELECT id, downloader_id FROM downloads").Scan(&id, &dl)
+			m := x.dl.Manager()
+			if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+				t.Fatal(err)
+			}
+			want := 1
+			switch how {
+			case "not added":
+				want = 0
+			case "in HolyArrs":
+				if err := m.ShowItems(ctx, dl, []string{strings.ToUpper(one)}); err != nil {
+					t.Fatal(err)
+				}
+			case "in the client":
+				exec41(t, x.s, "UPDATE dl_items SET hidden_at = NULL") // as the reader's write does
+				later := strings.Replace(outsideTorrents(1, 0), "1700000000", fmt.Sprint(time.Now().Add(time.Minute).Unix()), 1)
+				pointQB(t, x, qbList(t, later).URL)
+				feedStore(t, x.dl)
+			}
+			if v := view(t, x.srv.URL+"/api/v1/downloads/view"); v.OutsideTotal != want {
+				t.Fatalf("outside %d, want %d", v.OutsideTotal, want)
+			}
+		})
 	}
 }

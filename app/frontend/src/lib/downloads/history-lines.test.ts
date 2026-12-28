@@ -177,7 +177,7 @@ describe('system rows', () => {
 		expect(eventText(ev('download_removed'), ctx).line).toBe('Removed from downloader');
 	});
 	it('a remove says whether the files went, why they stayed, and a retry that worked later', () => {
-		expect(eventText(ev('download_removed', { Data: { delete_files: false, left: true } }), ctx).line).toBe('Taken off Downloads · left in the download app');
+		expect(eventText(ev('download_removed', { Data: { delete_files: false, left: true } }), ctx).line).toBe('Left in the download app');
 		expect(eventText(ev('download_removed', { Data: { delete_files: true } }), ctx).line).toBe('Removed from downloader · files deleted');
 		expect(eventText(ev('download_removed', { Data: { delete_files: false, kept: '/data/media is a whole save folder' } }), ctx).line).toBe('Removed from downloader · files kept: /data/media is a whole save folder');
 		expect(eventText(ev('download_removed', { Data: { retried: true, delete_files: false } }), ctx).line).toBe('Removed from downloader on a later try');

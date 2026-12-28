@@ -60,14 +60,17 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 	for _, item := range keys {
 		j, ok := jobs[strings.ToLower(item)]
 		if !ok {
-			webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+item)
-			return
+			continue // gone since the page was read: nothing left to hide
 		}
 		if _, st, _ := clientPhase(j); readOnlyFor(d) && !hideOnly(true, st) {
 			webserver.Fail(w, http.StatusConflict, "only finished or failed jobs can be hidden; "+item+" is still running")
 			return
 		}
 		exact = append(exact, j.ID)
+	}
+	if len(exact) == 0 {
+		webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+keys[0])
+		return
 	}
 	if !a.changeOutsideOK(w, r, id, keys) {
 		return
@@ -81,14 +84,14 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 	if p, ok := webserver.From(r.Context()); ok {
 		who = p.Name
 	}
+	refused := ""
 	for _, k := range exact {
 		row, ok := followed[strings.ToLower(k)]
 		if !ok {
 			continue
 		}
 		if _, err := a.Manager().RemoveSaid(r.Context(), row, RemoveChoice{InClient: InClientLeave}, actor(r), who); errors.Is(err, ErrImporting) || errors.Is(err, ErrCutOff) || errors.Is(err, ErrDownloaderReadOnly) {
-			webserver.Fail(w, http.StatusConflict, err.Error())
-			return
+			refused = err.Error() // the others are still left
 		} else if err != nil && !errors.Is(err, ErrNotActive) {
 			webserver.Internal(w, "api", err)
 			return
@@ -107,5 +110,9 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 		}
 		a.manyChangedEvent(r, id, outside, "hide", "hid from Downloads", nil)
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(keys)})
+	if refused != "" {
+		webserver.Fail(w, http.StatusConflict, refused)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(exact)})
 }
