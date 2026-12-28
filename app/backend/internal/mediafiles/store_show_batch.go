@@ -15,7 +15,7 @@ type ShowSeasonRow struct {
 	TitleID      int64
 	Number       int
 	Name         string
-	OtherNames   []string
+	OtherNames   []SeasonWord
 	KeepUpToDate bool
 	Dropped      bool
 }

@@ -23,7 +23,11 @@ func (set *showSet) nameSeasons(parts []mediafiles.Part) {
 func seasonNameQueries(set showSet, season int) []Query {
 	var out []Query
 	base := shortShowName(set.ti)
-	for _, name := range append([]string{set.seasonNames[season]}, set.seasonWords[season]...) {
+	names := []string{set.seasonNames[season]}
+	for _, w := range set.seasonWords[season] {
+		names = append(names, w.Name)
+	}
+	for _, name := range names {
 		if name == "" || slices.ContainsFunc(out, func(q Query) bool { return strings.EqualFold(q.Title, base+" "+name) }) {
 			continue
 		}

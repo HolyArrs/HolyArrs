@@ -10,6 +10,7 @@
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { ago, bytes } from '#lib/core/format.ts';
+	import type { SeasonName } from '#lib/core/types.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 	let {
@@ -34,7 +35,7 @@
 		// Episodes ahead this show takes from a season pack; 0 is the whole season.
 		packWindow?: number;
 		// Other names releases give the season; not given hides the row.
-		names?: string[];
+		names?: SeasonName[];
 		onnames?: () => Promise<void> | void;
 	} = $props();
 

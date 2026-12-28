@@ -19,14 +19,14 @@ func nameRef(sh metadata.Show) mediafiles.TitleRef {
 			continue
 		}
 		name := mediafiles.OwnSeasonName(se.Name, names)
-		if ref.SeasonNames[se.Number] == "" {
+		if se.First == 0 {
 			ref.SeasonNames[se.Number] = name
 			continue
 		}
 		if ref.SeasonWords == nil {
-			ref.SeasonWords = map[int][]string{}
+			ref.SeasonWords = map[int][]mediafiles.SeasonWord{}
 		}
-		ref.SeasonWords[se.Number] = append(ref.SeasonWords[se.Number], name)
+		ref.SeasonWords[se.Number] = append(ref.SeasonWords[se.Number], mediafiles.SeasonWord{Name: name, First: se.First})
 	}
 	return ref
 }
@@ -43,10 +43,9 @@ func storedSeasons(ctx context.Context, db library.Reader, titleID int64) []meta
 		if p.Kind != "season" || p.Number == nil {
 			continue
 		}
-		for _, name := range append([]string{p.Name}, p.OtherNames...) {
-			if mediafiles.RealSeasonName(name) {
-				out = append(out, metadata.Season{Number: *p.Number, Name: name})
-			}
+		out = append(out, metadata.Season{Number: *p.Number, Name: p.Name})
+		for _, w := range p.OtherNames {
+			out = append(out, metadata.Season{Number: *p.Number, Name: w.Name, First: max(w.First, 1)})
 		}
 	}
 	return out

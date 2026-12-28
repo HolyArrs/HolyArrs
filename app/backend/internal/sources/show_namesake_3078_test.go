@@ -132,7 +132,7 @@ func TestNamesakeBySeasonName(t *testing.T) {
 			t.Fatal(err)
 		}
 		p := parseItem(Item{Title: name}, releasename.Hints{Show: true}, set.ref())
-		if got := sr.namesakes(context.Background(), set.ref())(name, p, time.Now()) != ""; got != shared {
+		if got := sr.namesakes(context.Background(), set.ref())(found{item: Item{Title: name, Published: time.Now()}}, p, false).why != ""; got != shared {
 			t.Errorf("other show with a season %q: %v, want %v", other, got, shared)
 		}
 	}
@@ -151,7 +151,7 @@ func TestNamesakeGluedNumber(t *testing.T) {
 	}
 	for _, name := range []string{"[Grp] Copper Valley Rising-09 [1080p]", "[Grp] Copper Valley Rising - 09 [1080p]"} {
 		p := parseItem(Item{Title: name}, releasename.Hints{Show: true}, set.ref())
-		if sr.namesakes(context.Background(), set.ref())(name, p, time.Now()) == "" {
+		if sr.namesakes(context.Background(), set.ref())(found{item: Item{Title: name, Published: time.Now()}}, p, false).why == "" {
 			t.Errorf("%s: taken as surely this show's", name)
 		}
 	}
@@ -168,7 +168,7 @@ func TestSearchSeasonByAddedName(t *testing.T) {
 	}}
 	f := seedShow(t, ts.start(t), nil)
 	exec(t, f.fixture, `UPDATE titles SET name = 'Copper Valley: The Animation', aliases = '["Copper Valley", "CPVY"]' WHERE id = ?`, f.titleID)
-	exec(t, f.fixture, `UPDATE parts SET name = 'Copper Valley The Animation: Rising', other_names = '["Big Bang Mission"]' WHERE id = ?`, f.parts[1])
+	exec(t, f.fixture, `UPDATE parts SET name = 'Copper Valley The Animation: Rising', other_names = '[{"name":"Big Bang Mission"}]' WHERE id = ?`, f.parts[1])
 	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, map[string]any{"version_id": f.verID, "bulk": true})
 	if asked := askedFor(ts); !slices.Contains(asked, "Copper Valley Rising") || !slices.Contains(asked, "Copper Valley Big Bang Mission") {
 		t.Fatalf("asked for %q", asked)

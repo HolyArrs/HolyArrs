@@ -21,8 +21,7 @@ func byHead(f releasename.NameForm, numbered *EpisodeRef, eps []EpisodeRef) (Epi
 	}
 	hit := -1
 	for i, e := range eps {
-		head, _, ok := strings.Cut(e.Name, ": ")
-		if !ok || sourceForm(head).Plain != f.Plain {
+		if !headIs(e, f) {
 			continue
 		}
 		if hit >= 0 {
@@ -34,4 +33,10 @@ func byHead(f releasename.NameForm, numbered *EpisodeRef, eps []EpisodeRef) (Epi
 		return EpisodeRef{}, false
 	}
 	return eps[hit], true
+}
+
+// headIs says f is the episode's name up to its ": ".
+func headIs(e EpisodeRef, f releasename.NameForm) bool {
+	head, _, ok := strings.Cut(e.Name, ": ")
+	return ok && sourceForm(head).Plain == f.Plain
 }

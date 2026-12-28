@@ -13,6 +13,14 @@ import (
 // MaxSeasonNameWords is the longest season name found in a Release name.
 const MaxSeasonNameWords = 6
 
+// SeasonWord is a name a person says Releases give a season. First is the
+// number the season's first episode has after it, when that is not 1: an arc
+// may run on from the season before.
+type SeasonWord struct {
+	Name  string `json:"name"`
+	First int    `json:"first,omitempty"`
+}
+
 // NameSeasons gives the show its seasons' names from its parts: the details
 // source's own ones without the show's name in front, and the other names a
 // person added.
@@ -29,7 +37,7 @@ func (t *TitleRef) NameSeasons(parts []Part) {
 			continue
 		}
 		if t.SeasonWords == nil {
-			t.SeasonWords = map[int][]string{}
+			t.SeasonWords = map[int][]SeasonWord{}
 		}
 		t.SeasonWords[*p.Number] = p.OtherNames
 	}
@@ -40,17 +48,24 @@ func (t *TitleRef) hasSeasonNames() bool { return len(t.SeasonNames)+len(t.Seaso
 // HasSeasonNames says a season of the show can be given by its name.
 func (t TitleRef) HasSeasonNames() bool { return t.hasSeasonNames() }
 
+// seasonAndWord is a name of a season; typed says a person gave it.
+type seasonAndWord struct {
+	SeasonWord
+	season int
+	typed  bool
+}
+
 // namesOfSeasons goes through every name of every season.
-func (t *TitleRef) namesOfSeasons() iter.Seq2[int, string] {
-	return func(yield func(int, string) bool) {
+func (t *TitleRef) namesOfSeasons() iter.Seq[seasonAndWord] {
+	return func(yield func(seasonAndWord) bool) {
 		for n, name := range t.SeasonNames {
-			if !yield(n, name) {
+			if !yield(seasonAndWord{SeasonWord{Name: name}, n, false}) {
 				return
 			}
 		}
-		for n, names := range t.SeasonWords {
-			for _, name := range names {
-				if !yield(n, name) {
+		for n, words := range t.SeasonWords {
+			for _, w := range words {
+				if !yield(seasonAndWord{w, n, true}) {
 					return
 				}
 			}
@@ -92,35 +107,46 @@ func standsAlone(name string) bool {
 	return letters >= 4 && RealSeasonName(name) && strings.Trim(strings.ToUpper(name), "IVX ") != ""
 }
 
+// maxFirst is the highest number read after a season's name.
+const maxFirst = 999
+
 // CleanSeasonWords cleans the other names a person gives season number of a
 // show, without the show's name in front. ok is false when there are too
 // many, one can't be found in a Release name, or one says something else
-// already: a number, the show itself or another season.
-func CleanSeasonWords(in []string, number int, show TitleRef, parts []Part) (out []string, ok bool) {
+// already: a number, the show itself or another season. Another season may
+// have the name when the later one of the two starts at a later number.
+func CleanSeasonWords(in []SeasonWord, number int, show TitleRef, parts []Part) (out []SeasonWord, ok bool) {
 	if number <= 0 {
-		return nil, false
-	}
-	words, ok := CleanSearchWordsList(in)
-	if !ok {
 		return nil, false
 	}
 	names := append([]string{show.Name}, show.Aliases...)
 	show.NameSeasons(parts)
-	out = []string{}
-	for _, w := range words {
-		w = OwnSeasonName(w, names)
-		c := releasename.CleanName(w)
-		if !RealSeasonName(w) || strings.IndexFunc(w, unicode.IsLetter) < 0 || len(nameWords.FindAllString(w, -1)) > MaxSeasonNameWords || nameMatch(&show, c) {
+	out = []SeasonWord{}
+	for _, w := range in {
+		cleaned, ok := CleanSearchWordsList([]string{w.Name})
+		if !ok || w.First < 0 || w.First > maxFirst {
 			return nil, false
 		}
-		for n, other := range show.namesOfSeasons() {
-			if n != number && releasename.CleanName(other) == c {
+		if len(cleaned) == 0 {
+			continue
+		}
+		name, first := OwnSeasonName(cleaned[0], names), max(w.First, 1)
+		c := releasename.CleanName(name)
+		if !RealSeasonName(name) || strings.IndexFunc(name, unicode.IsLetter) < 0 || len(nameWords.FindAllString(name, -1)) > MaxSeasonNameWords || nameMatch(&show, c) {
+			return nil, false
+		}
+		for o := range show.namesOfSeasons() {
+			if from := max(o.First, 1); o.season != number && releasename.CleanName(o.Name) == c && (from == first || (o.season < number) != (from < first)) {
 				return nil, false
 			}
 		}
-		if !slices.ContainsFunc(out, func(o string) bool { return releasename.CleanName(o) == c }) {
-			out = append(out, w)
+		if slices.ContainsFunc(out, func(o SeasonWord) bool { return releasename.CleanName(o.Name) == c }) {
+			continue
 		}
+		if first == 1 {
+			first = 0
+		}
+		out = append(out, SeasonWord{name, first})
 	}
-	return out, true
+	return out, len(out) <= MaxSearchWords
 }

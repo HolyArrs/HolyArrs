@@ -134,7 +134,7 @@ func (h *SeasonHandlers) Routes(m *http.ServeMux) {
 const KeepHelp = `send {"keep_up_to_date": true or false}`
 
 // seasonHelp is the body of PUT /titles/{id}/seasons/{number}.
-const seasonHelp = `send {"keep_up_to_date": true or false}, {"other_names": ["Big Bang Mission"]} or both`
+const seasonHelp = `send {"keep_up_to_date": true or false}, {"other_names": [{"name": "Big Bang Mission"}]} or both`
 
 // EpisodeKeepHelp is the body of PUT /episodes/{id}.
 const EpisodeKeepHelp = `send {"keep_up_to_date": true or false}, with optional "version_id" to choose for that Version alone ("keep_up_to_date": null follows the episode again)`
@@ -199,8 +199,8 @@ func (h *SeasonHandlers) setSeason(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var body struct {
-		KeepUpToDate *bool     `json:"keep_up_to_date"`
-		OtherNames   *[]string `json:"other_names"`
+		KeepUpToDate *bool                    `json:"keep_up_to_date"`
+		OtherNames   *[]mediafiles.SeasonWord `json:"other_names"`
 	}
 	if !webserver.Decode(w, r, &body, seasonHelp) {
 		return

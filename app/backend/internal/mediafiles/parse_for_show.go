@@ -13,6 +13,7 @@ const (
 	NumberingUnsure    Numbering = iota
 	NumberingBySeason            // from 1 in each season
 	NumberingByRunning           // by the show's running numbers
+	NumberingByName              // from 1 in the season named, which release names number another way
 )
 
 // ParseForShow reads the name of a file of one show whose episodes eps are
@@ -24,9 +25,17 @@ const (
 //
 // The number after a season's name can also be a running number. by says which
 // it is (see NumberingOf). When unsure, it is left as it stands if the season
-// has an episode with that running number too.
+// has an episode with that running number too. A name a person gave the season
+// counts as that person said, whatever by is.
 func ParseForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef, by Numbering) releasename.Result {
 	r := readForShow(name, h, show, others, order, eps)
+	switch {
+	case r.stated, by == NumberingBySeason && r.past:
+		return r.read // also past the season's end: it is no running number
+	case by == NumberingByName && r.own != nil:
+		r.read.Show.SeasonByName = true
+		return r.read
+	}
 	if len(r.found) == 0 || by == NumberingByRunning || by == NumberingUnsure && slices.ContainsFunc(r.running, func(e EpisodeRef) bool { return e.Season == r.found[0].Season }) {
 		return r.plain
 	}
@@ -34,8 +43,8 @@ func ParseForShow(name string, h releasename.Hints, show TitleRef, others []Titl
 }
 
 // NumberingOf works out how the files of one download or folder count, from
-// all their names. A file that can only be a running number settles it. Else
-// wanted, the episodes the download was grabbed for, decides. A running number
+// all their names. Wanted, the episodes the download was grabbed for, decides
+// first; else a file that can only be a running number settles it. A running number
 // from outside the season ("Show Rising - 01") speaks for running numbers when
 // that episode is wanted, and for the season when only the season's is. Failing
 // that, the reading that gives wanted episodes is the right one, and running
@@ -48,12 +57,14 @@ func NumberingOf(names []string, show TitleRef, others []TitleRef, order string,
 	all := func(es []EpisodeRef) bool {
 		return len(es) > 0 && !slices.ContainsFunc(es, func(e EpisodeRef) bool { return !wanted(e.ItemID) })
 	}
-	by, outside := NumberingUnsure, false
+	by, outside, past, named, unnamed := NumberingUnsure, false, false, false, false
 	for _, name := range names {
 		r := readForShow(name, releasename.Hints{}, show, others, order, eps)
 		if len(r.found) == 0 {
-			if r.running != nil {
-				return NumberingByRunning
+			past = past || r.running != nil
+			if r.own != nil && wanted != nil {
+				other := all(r.alt) || all(r.running)
+				named, unnamed = named || all(r.own) && !other, unnamed || other
 			}
 			continue
 		}
@@ -72,8 +83,13 @@ func NumberingOf(names []string, show TitleRef, others []TitleRef, order string,
 			by = NumberingBySeason
 		}
 	}
-	if outside {
+	switch {
+	case named && !unnamed:
+		return NumberingByName
+	case outside:
 		return NumberingBySeason
+	case past:
+		return NumberingByRunning
 	}
 	return by
 }
@@ -86,6 +102,11 @@ func NumberingOf(names []string, show TitleRef, others []TitleRef, order string,
 type showReading struct {
 	plain, read    releasename.Result
 	found, running []EpisodeRef
+	stated         bool // read counts as a person said
+	past           bool // the numbers are past the end of the season
+	// own is the season's episodes by its own count and alt those release
+	// names mean by the same numbers, when they differ; found is nil then.
+	own, alt []EpisodeRef
 }
 
 func readForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) showReading {
@@ -112,26 +133,38 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	if !given && MatchTitle(r.plain, []TitleRef{{Name: show.Name, Kind: "show"}}).Title != nil {
 		return r
 	}
+	n, ok := readNamedSeason(name, h, []TitleRef{show})
 	if given {
 		// Only S01 is ever a stand-in for the season named: groups start again
 		// from it. Any other season is meant, also one the show does not have yet.
 		if sh.Special || !slices.Equal(sh.Seasons, []int{1}) {
 			return r
 		}
-		if found, _ := MatchEpisodes(r.plain, order, eps); len(found) > 0 {
+		if found, _ := MatchEpisodes(r.plain, order, eps); len(found) > 0 && !n.stated {
 			return r
 		}
 	}
-	read, ok := readNamedSeason(name, h, []TitleRef{show})
+	if !ok && n.stated && sh != nil {
+		// "Big Bang Mission 11-12" over two seasons: not running numbers either.
+		none := releasename.ShowNumbers{Conf: sh.Conf}
+		r.read, r.stated = r.plain, true
+		r.read.Kind.Value, r.read.Show = releasename.KindEpisode, &none
+		return r
+	}
+	read := n.read
 	if !ok || isPack(read) || len(read.Show.Seasons) != 1 || len(read.Show.Episodes) == 0 {
 		return r
 	}
 	// Both readings must agree on the numbers: "Show Rising 2 - 05" is not
 	// episodes 2 to 5.
-	if sh != nil && !slices.Equal(slices.Concat(sh.Episodes, sh.Absolute), read.Show.Episodes) {
+	if sh != nil && !slices.EqualFunc(slices.Concat(sh.Episodes, sh.Absolute), read.Show.Episodes, func(a, b int) bool { return a == b+n.before }) {
 		return r
 	}
 	read.Original = file
+	if r.stated = n.stated; r.stated {
+		r.read = read
+		return r
+	}
 	// A file that release names count another way is left open below, so its
 	// numbers are looked up both ways here.
 	both := *read.Show
@@ -139,7 +172,8 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	read.Show = &both
 	r.read = read
 	season := read.Show.Seasons[0]
-	if found, _ := MatchEpisodes(read, order, eps); len(found) == len(read.Show.Episodes) && !slices.ContainsFunc(found, func(e EpisodeRef) bool {
+	found, _ := MatchEpisodes(read, order, eps)
+	if len(found) == len(read.Show.Episodes) && !slices.ContainsFunc(found, func(e EpisodeRef) bool {
 		// Release names that count this season another way (AltEpisode) could
 		// mean either count. Another number for the season alone changes nothing.
 		// An episode found by its title alone says nothing about the number.
@@ -147,7 +181,16 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		return e.Season != season || n != e.Episode || !slices.Contains(read.Show.Episodes, n)
 	}) {
 		r.found = found
+	} else if len(found) > 0 {
+		own := both
+		own.SeasonByName = true
+		byOwn := read
+		byOwn.Show = &own
+		if mine, _ := MatchEpisodes(byOwn, order, eps); len(mine) == len(own.Episodes) && !slices.ContainsFunc(mine, func(e EpisodeRef) bool { return e.Season != season || !slices.Contains(own.Episodes, e.Episode) }) {
+			r.own, r.alt = mine, found
+		}
 	}
+	r.past = len(found) == 0
 	if given {
 		return r
 	}

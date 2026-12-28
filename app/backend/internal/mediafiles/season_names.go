@@ -39,7 +39,7 @@ var (
 	nameWords    = regexp.MustCompile(`[\p{L}\p{N}]+`)
 	leadingGroup = regexp.MustCompile(`^\s*[\[(][^\])]*[\])]\s*`)
 	// A season mark right after the season's name ("S01E01"): the name wins.
-	seasonMark = regexp.MustCompile(`^([\s._\-–]*)[Ss]\d{1,2}([Ee]\d)`)
+	seasonMark = regexp.MustCompile(`^[\s._\-–]*[Ss](\d{1,2})([Ee]0*(\d{1,3}))`)
 	// Episode numbers right after the name: "01", "01v2", "1-6", "01 ~ 06", "01   03".
 	// Three digits at most, so a year or a size ("1080p") is never one.
 	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?i:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?i:e|ep)?\s*(\d{1,3})|\s+(\d{1,3})\b)?([vV][0-4])?(?:\b|$)`)
@@ -47,6 +47,7 @@ var (
 	// third; "03.4K" and "03.7th.Heaven" are the third.
 	gluedNumber = regexp.MustCompile(`^\s*-(\d{1,3})(?:[vV]\d)?(?:[\s._\[(]|$)`)
 	mayBeGlued  = regexp.MustCompile(`[\p{L}\p{N}]\s*-\d{1,3}(?:[vV]\d)?(?:[\s._\[(]|$)`)
+	endsInExt   = regexp.MustCompile(`^\.[A-Za-z]\w{1,3}$`)
 	moreNumbers = regexp.MustCompile(`^(?:[vV]\d)?[\s._]*(?:[-–~]|to\b|\d{1,3}(?:[\s._]|$))`)
 	nthSeason   = regexp.MustCompile(`(?i)^[\s._\-–]*(\d{1,2})(?:st|nd|rd|th)[\s._]+Season\b`)
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
@@ -55,12 +56,53 @@ var (
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
-// the season name starts and ends in it, and which show and season it is.
+// the season name starts and ends in it, which show it is and how the numbers
+// after the name count.
 type namedSeason struct {
 	from       int // where the show's name starts, after any group
 	start, end int
 	title      *TitleRef
-	season     int
+	counts     []seasonCount // by season; more than one when an arc runs on into the next season
+	typed      bool          // a person gave the name, so how it counts is not in doubt
+}
+
+// seasonCount says the season's first episode is number first after the name.
+type seasonCount struct{ season, first int }
+
+// alone says the name is one season's only, counted from 1.
+func (ns namedSeason) alone() bool { return len(ns.counts) == 1 && ns.counts[0].first == 1 }
+
+// of is the season that number n after the name falls in.
+func (ns namedSeason) of(n int) (seasonCount, bool) {
+	for _, c := range slices.Backward(ns.counts) {
+		if n >= c.first {
+			return c, true
+		}
+	}
+	return seasonCount{}, false
+}
+
+// add takes in one more season of the same name; what a person gave wins.
+func (ns *namedSeason) add(c seasonCount, typed bool) {
+	i, had := slices.BinarySearchFunc(ns.counts, c.season, func(a seasonCount, n int) int { return a.season - n })
+	switch {
+	case !had:
+		ns.counts = slices.Insert(ns.counts, i, c)
+	case typed:
+		ns.counts[i] = c
+	}
+	ns.typed = ns.typed || typed
+}
+
+// inOrder says each later season starts at a later number: two seasons that
+// both count from 1 leave it open which one a number means.
+func (ns namedSeason) inOrder() bool {
+	for i := 1; i < len(ns.counts); i++ {
+		if ns.counts[i].first <= ns.counts[i-1].first {
+			return false
+		}
+	}
+	return len(ns.counts) > 0
 }
 
 // ParseForLibrary reads a Release name as releasename.Parse does, but when it
@@ -85,29 +127,41 @@ func ParseForLibrary(name string, h releasename.Hints, lib []TitleRef) releasena
 	if MatchTitle(p, lib).Title != nil {
 		return p
 	}
-	if read, ok := readNamedSeason(name, h, lib); ok {
-		return read
+	if n, ok := readNamedSeason(name, h, lib); ok {
+		return n.read
 	}
 	return p
 }
 
+// namedReading is a name read by a season's name: before is how many numbers
+// after the name belong to earlier seasons, and stated says how the name
+// counts is known, not worked out; it is set also when the name was not read.
+type namedReading struct {
+	read   releasename.Result
+	before int
+	stated bool
+}
+
 // readNamedSeason reads a name that gives a show of lib and one of its season
 // names as that season of that show.
-func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (releasename.Result, bool) {
+func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedReading, bool) {
 	ns, ok := findNamedSeason(name, lib)
 	if !ok {
-		return releasename.Result{}, false
+		return namedReading{}, false
 	}
-	read := releasename.Parse(seasonNameRewritten(name, ns), h)
+	// A name that is also one of the show's own may come with running numbers.
+	stated := ns.typed && (!ns.alone() || !nameMatch(ns.title, releasename.CleanName(name[ns.from:ns.end])))
+	written, seasons, before := seasonNameRewritten(name, ns)
+	read := releasename.Parse(written, h)
 	if m := MatchTitle(read, lib); !read.IsShow() || m.Title == nil || m.Title.ID != ns.title.ID {
-		return releasename.Result{}, false
+		return namedReading{stated: stated}, false
 	}
 	read.Original = name
-	if show := *read.Show; slices.Equal(show.Seasons, []int{ns.season}) {
+	if show := *read.Show; slices.Equal(show.Seasons, seasons) {
 		show.SeasonByName = true
 		read.Show = &show
 	}
-	return read, true
+	return namedReading{read, before, stated}, true
 }
 
 // spaceGluedNumber writes "<show> <season name>-9" as "... - 9" when that is
@@ -128,7 +182,7 @@ func spaceGluedNumber(name string, lib []TitleRef) string {
 		return name
 	}
 	tail := rest[m[3]:]
-	if v := strings.IndexAny(tail, "._"); v >= 0 && v <= 2 {
+	if v := strings.IndexAny(tail, "._"); v >= 0 && v <= 2 && !endsInExt.MatchString(tail[v:]) {
 		tail = tail[:v] + " " + tail[v+1:] // "9.[1080p]": the number ends at a space
 	}
 	return name[:ns.end] + " - " + rest[m[2]:m[3]] + tail
@@ -138,7 +192,8 @@ func spaceGluedNumber(name string, lib []TitleRef) string {
 // its season names, at the start of the Release name (a group tag before it is
 // skipped). Other words between them, or a season name elsewhere in the name,
 // do not count. The longest season name wins, then the first in the name; one
-// that two seasons share says neither.
+// that two seasons share says neither, unless a person said at which number
+// each of them starts.
 func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 	skip := 0
 	for {
@@ -160,71 +215,100 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 		}
 	}
 	var best namedSeason
-	bestWords, shared := 0, false
+	bestWords := 0
 	for i := range lib {
 		t := &lib[i]
 		if t.Kind != "show" {
 			continue
 		}
-		for n, sn := range t.namesOfSeasons() {
-			for _, r := range runs[releasename.CleanName(sn)] {
+		for sn := range t.namesOfSeasons() {
+			for _, r := range runs[releasename.CleanName(sn.Name)] {
 				k, m := r[0], r[1]
 				start := skip + spans[k][0]
 				if m < bestWords || m == bestWords && (best.title != t || start > best.start) || !nameMatch(t, releasename.CleanName(name[skip:start])) {
 					continue
 				}
-				// Two names of one season are no doubt; two seasons are.
-				shared = m == bestWords && start == best.start && (shared || n != best.season)
-				best, bestWords = namedSeason{skip, start, skip + spans[k+m-1][1], t, n}, m
+				if m != bestWords || start != best.start {
+					best, bestWords = namedSeason{from: skip, start: start, end: skip + spans[k+m-1][1], title: t}, m
+				}
+				best.add(seasonCount{sn.season, max(sn.First, 1)}, sn.typed)
 			}
 		}
 	}
-	return best, bestWords > 0 && !shared
+	return best, best.inOrder()
 }
 
 // seasonNameRewritten spells the season name as the season number, with the
 // episode numbers after it in the form the name reader knows: "Show Rising
-// 1-6" is "Show S02E01-E06", "Show Rising" is "Show S02".
-func seasonNameRewritten(name string, ns namedSeason) string {
-	head, rest := name[:ns.start], name[ns.end:]
+// 1-6" is "Show S02E01-E06", "Show Rising" is "Show S02". It also gives the
+// seasons written and how many numbers after the name come before them; no
+// seasons when it leaves the name as it is.
+func seasonNameRewritten(name string, ns namedSeason) (string, []int, int) {
+	head, rest, only := name[:ns.start], name[ns.end:], ns.counts[0].season
 	if m := nthSeason.FindStringSubmatch(rest); m != nil {
-		if n, _ := strconv.Atoi(m[1]); n != ns.season {
-			return name
+		if n, _ := strconv.Atoi(m[1]); n != only || !ns.alone() {
+			return name, nil, 0
 		}
 		rest = rest[len(m[0]):] // "- 3rd Season 01-03" of the third season
 	}
 	if m := partOfSeason.FindStringSubmatch(rest); m != nil {
 		// "Part 1 (Episodes 1-6)" and "(Episodes 7-12)" are not the whole
 		// season, and whether they count from its start is not known.
-		if n, _ := strconv.Atoi(m[2]); m[1] != "" || n != 1 {
-			return name
+		if n, _ := strconv.Atoi(m[2]); m[1] != "" || n != 1 || !ns.alone() {
+			return name, nil, 0
 		}
 	}
 	if m := seasonMark.FindStringSubmatchIndex(rest); m != nil {
-		return fmt.Sprintf("%sS%02d%s", head, ns.season, rest[m[4]:])
+		given, _ := strconv.Atoi(rest[m[2]:m[3]])
+		n, _ := strconv.Atoi(rest[m[6]:m[7]])
+		switch tail := rest[m[1]:]; {
+		case given != 1 && slices.ContainsFunc(ns.counts, func(c seasonCount) bool { return c.season == given }):
+			only = given // "Big Bang Mission S04E01" of an arc that seasons 3 and 4 share
+		case given != 1 && ns.typed:
+			return name, nil, 0 // another season is meant, or another count
+		case !ns.alone():
+			// Groups start again from S01, so the number is the arc's.
+			c, ok := ns.of(n)
+			if !ok || moreNumbers.MatchString(tail) || tail != "" && strings.ContainsAny(tail[:1], "Ee") {
+				return name, nil, 0
+			}
+			return fmt.Sprintf("%sS%02dE%02d%s", head, c.season, n-c.first+1, tail), []int{c.season}, c.first - 1
+		}
+		return fmt.Sprintf("%sS%02d%s", head, only, rest[m[4]:]), []int{only}, 0
 	}
 	// "3v3" is a match, not version 3 of episode 3.
 	if m := afterNumbers.FindStringSubmatch(rest); m != nil && (m[4] == "" || len(m[1]) > 1 || m[2] != "") {
 		from, _ := strconv.Atoi(m[1])
-		to := 0
+		to := from
 		for _, s := range m[2:4] {
 			if s != "" {
 				to, _ = strconv.Atoi(s)
 			}
 		}
 		tail := rest[len(m[0]):]
-		if halfNumber.MatchString(tail) {
-			return name
+		c, ok := ns.of(from)
+		if last, _ := ns.of(to); !ok || last != c || to < from || halfNumber.MatchString(tail) {
+			// Not read as anything: a backwards range ("6-1"), a recap ("03.5")
+			// and a run over two seasons.
+			return name, nil, 0
 		}
-		switch {
-		case to == 0:
-			return fmt.Sprintf("%sS%02dE%02d%s %s", head, ns.season, from, m[4], tail)
-		case to < from:
-			// A backwards range ("6-1") is not read as anything.
-			return name
-		case to > from:
-			return fmt.Sprintf("%sS%02dE%02d-E%02d %s %s", head, ns.season, from, to, m[4], tail)
+		before := c.first - 1
+		if to == from {
+			return fmt.Sprintf("%sS%02dE%02d%s %s", head, c.season, from-before, m[4], tail), []int{c.season}, before
 		}
+		return fmt.Sprintf("%sS%02dE%02d-E%02d %s %s", head, c.season, from-before, to-before, m[4], tail), []int{c.season}, before
 	}
-	return fmt.Sprintf("%sS%02d%s", head, ns.season, rest)
+	if ns.alone() {
+		return fmt.Sprintf("%sS%02d%s", head, only, rest), []int{only}, 0
+	}
+	// The whole arc: every season it runs over, when they are all known.
+	last := ns.counts[len(ns.counts)-1].season
+	if ns.counts[0].first != 1 || last-only != len(ns.counts)-1 {
+		return name, nil, 0
+	}
+	var seasons []int
+	for n := only; n <= last; n++ {
+		seasons = append(seasons, n)
+	}
+	return fmt.Sprintf("%sS%02d-S%02d%s", head, only, last, rest), seasons, 0
 }

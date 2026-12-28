@@ -16,13 +16,20 @@ import (
 
 // matchedByID says a stored Release was matched by the id its Source gave.
 func matchedByID(rel domain.Release) bool {
+	_, ok := idReason(rel, "pass")
+	return ok
+}
+
+// idReason is what a stored Release's verdict says of the id its Source gave.
+func idReason(rel domain.Release, effect string) (string, bool) {
 	reasons, _ := rel.Verdict["reasons"].([]any)
 	for _, r := range reasons {
-		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == "pass" {
-			return true
+		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == effect {
+			detail, _ := m["detail"].(string)
+			return detail, true
 		}
 	}
-	return false
+	return "", false
 }
 
 // heldShowMiss says a waiting show Release no longer names the Slot's show
@@ -47,15 +54,7 @@ func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel dom
 	set.nameSeasons(parts)
 	lib := []mediafiles.TitleRef{set.ref()}
 	p := mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib)
-	return mediafiles.MatchRelease(p, lib).Title == nil || s.namesakes(ctx, lib[0])(rel.Name, p, postedAt(rel)) != ""
-}
-
-// postedAt is when a stored Release was posted; the zero time when not known.
-func postedAt(rel domain.Release) time.Time {
-	if rel.PublishedAt == nil {
-		return time.Time{}
-	}
-	return *rel.PublishedAt
+	return mediafiles.MatchRelease(p, lib).Title == nil || s.namesakes(ctx, lib[0])(foundAgain(rel, domain.Source{}), p, false).why != ""
 }
 
 // showSearchSlots returns the episodes a Release that matched none can

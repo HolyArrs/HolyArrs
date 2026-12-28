@@ -57,11 +57,11 @@ type TitleRef struct {
 	// TagsOnly says an untagged Source serves no copy of the title (already checked against the Sources there are).
 	TagsOnly bool
 	// RuleTags are the tags of the Pick rules its looking Slots use; a tagged Source sharing one also serves the title.
-	RuleTags []string
-	// SeasonNames are the names of the show's seasons that are real names ("Rising"), by season number; "Season 2" and
-	// "Specials" are left out. Releases may use them instead of "S02". SeasonWords are other names a person gave.
+	RuleTags  []string
+	SourceIDs map[string]string // as in Title
+	// SeasonNames are the seasons' real names ("Rising", not "Season 2"), by number, that Releases may use for "S02"; SeasonWords those a person gave.
 	SeasonNames map[int]string
-	SeasonWords map[int][]string
+	SeasonWords map[int][]SeasonWord
 }
 
 // Match is the result of matching a parse to the library.

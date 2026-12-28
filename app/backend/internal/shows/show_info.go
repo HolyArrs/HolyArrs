@@ -122,7 +122,6 @@ type SeasonSummary struct {
 	Issues       []StatusIssue `json:"-"`
 	Number       int           `json:"number"`
 	Name         string        `json:"name"`
-	OtherNames   []string      `json:"other_names,omitempty"` // names a person says Releases give it
 	KeepUpToDate bool          `json:"keep_up_to_date"`
 	Episodes     int           `json:"episodes"`
 	Aired        int           `json:"aired"`
@@ -140,6 +139,8 @@ type SeasonSummary struct {
 	Dropped      bool          `json:"dropped,omitempty"`
 	// ByVersion has each Version's own counts, keyed by Version id; only for a show with more than one.
 	ByVersion map[int64]VersionCounts `json:"by_version,omitempty"`
+
+	OtherNames []mediafiles.SeasonWord `json:"other_names,omitempty"` // names a person says Releases give it
 }
 
 // VersionCounts are one Version's counts for a season, as the main Version's are above.

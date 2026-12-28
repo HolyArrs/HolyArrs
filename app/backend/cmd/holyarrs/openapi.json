@@ -5573,7 +5573,19 @@
           "other_names": {
             "description": "Names a person says releases give the season.",
             "items": {
-              "type": "string"
+              "properties": {
+                "first": {
+                  "description": "The number the season's first episode has after the name, when not 1.",
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
             },
             "type": "array"
           }
@@ -41626,7 +41638,19 @@
                   "other_names": {
                     "description": "Up to 3 names releases give the season, such as an arc; an empty list removes them.",
                     "items": {
-                      "type": "string"
+                      "properties": {
+                        "first": {
+                          "description": "The number the season's first episode has after the name, when not 1.",
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
                     },
                     "type": "array"
                   }

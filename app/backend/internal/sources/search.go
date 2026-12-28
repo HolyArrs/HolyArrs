@@ -280,6 +280,8 @@ type found struct {
 	relID int64
 	// byID: a stored Release that was matched by the id its Source gave.
 	byID bool
+	// otherID is why it was refused when that id was another show's; the id itself is not stored.
+	otherID string
 	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
 	taken bool
 }

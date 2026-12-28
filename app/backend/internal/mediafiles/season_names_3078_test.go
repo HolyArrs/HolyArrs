@@ -9,7 +9,14 @@ import (
 )
 
 func season(n int, name string, other ...string) Part {
-	return Part{Kind: "season", Number: &n, Name: name, OtherNames: other}
+	return Part{Kind: "season", Number: &n, Name: name, OtherNames: seasonWords(other...)}
+}
+
+func seasonWords(names ...string) (out []SeasonWord) {
+	for _, n := range names {
+		out = append(out, SeasonWord{Name: n})
+	}
+	return out
 }
 
 func symphonia(words ...string) TitleRef {
@@ -105,22 +112,34 @@ func TestOwnSeasonName(t *testing.T) {
 func TestCleanSeasonWords(t *testing.T) {
 	show := TitleRef{Name: "Super Dragon Ball Heroes", Aliases: []string{"SDBH"}, Kind: "show"}
 	parts := []Part{season(1, "Prison Planet Arc"), season(2, "Conflict Arc", "Universe Mission"), season(3, "Creation Arc")}
-	if got, ok := CleanSeasonWords([]string{" Super Dragon Ball Heroes  Big Bang Mission ", "big bang mission", ""}, 3, show, parts); !ok || !slices.Equal(got, []string{"Big Bang Mission"}) {
+	if got, ok := CleanSeasonWords(seasonWords(" Super Dragon Ball Heroes  Big Bang Mission ", "big bang mission", ""), 3, show, parts); !ok || !slices.Equal(got, seasonWords("Big Bang Mission")) {
 		t.Errorf("got %v, %v", got, ok)
 	}
-	if got, ok := CleanSeasonWords([]string{"Universe Mission"}, 2, show, parts); !ok || len(got) != 1 {
+	if got, ok := CleanSeasonWords(seasonWords("Universe Mission"), 2, show, parts); !ok || len(got) != 1 {
 		t.Errorf("a season's own name again: %v, %v", got, ok)
 	}
 	if got, ok := CleanSeasonWords(nil, 2, show, parts); !ok || len(got) != 0 {
 		t.Errorf("clearing: %v, %v", got, ok)
 	}
 	for _, bad := range []string{"universe mission", "Prison Planet Arc", "Season 4", "Specials", "2024", "Super Dragon Ball Heroes", "SDBH", "one two three four five six seven"} {
-		if got, ok := CleanSeasonWords([]string{bad}, 3, show, parts); ok {
+		if got, ok := CleanSeasonWords(seasonWords(bad), 3, show, parts); ok {
 			t.Errorf("%q was taken as %v", bad, got)
 		}
 	}
-	if _, ok := CleanSeasonWords([]string{"Mission"}, 0, show, parts); ok {
+	if _, ok := CleanSeasonWords(seasonWords("Mission"), 0, show, parts); ok {
 		t.Error("the specials took a name")
+	}
+	// The same name on a later season is fine when it starts at a later number.
+	for _, c := range []struct {
+		season, first int
+		ok            bool
+	}{{3, 7, true}, {1, 7, false}, {3, 1, false}, {3, 0, false}, {3, -2, false}, {3, 1000, false}} {
+		if got, ok := CleanSeasonWords([]SeasonWord{{"Universe Mission", c.first}}, c.season, show, parts); ok != c.ok {
+			t.Errorf("season %d from %d: %v %v", c.season, c.first, got, ok)
+		}
+	}
+	if _, ok := CleanSeasonWords(seasonWords("one", "two", "three", "four"), 3, show, parts); ok {
+		t.Error("four names were taken")
 	}
 }
 
@@ -164,6 +183,8 @@ func TestCouldBeShow(t *testing.T) {
 	brother := TitleRef{ID: 5, Name: "Rurouni Kenshin: Brotherhood", Aliases: []string{"Rurouni Kenshin (2009)", "Rurouni Kenshin"}, Year: 2009, Kind: "show"}
 	noYear := TitleRef{ID: 6, Name: "Rurouni Kenshin", Kind: "show"}
 	uk, us := TitleRef{ID: 3, Name: "The Office", Year: 2001, Kind: "show"}, TitleRef{ID: 4, Name: "The Office (US)", Year: 2005, Kind: "show"}
+	innocent, theInnocent := TitleRef{ID: 7, Name: "Innocent", Year: 2018, Kind: "show"}, TitleRef{ID: 8, Name: "The Innocent", Year: 2021, Kind: "show"}
+	alsoInnocent := TitleRef{ID: 9, Name: "The Innocent", Aliases: []string{"Innocent (2021)", "Innocent"}, Year: 2021, Kind: "show"}
 	at := func(y int) time.Time { return time.Date(y, 6, 1, 0, 0, 0, 0, time.UTC) }
 	for _, c := range []struct {
 		name     string
@@ -184,6 +205,11 @@ func TestCouldBeShow(t *testing.T) {
 		{"The.Office.S01E01.1080p.WEB-GRP", us, uk, at(2024), true},
 		{"The.Office.US.S01E01.1080p.WEB-GRP", us, uk, at(2024), false},
 		{"Rurouni.Kenshin.S02E02.1080p.WEB-JOD", old, uk, at(2024), false},
+		{"Innocent.S01.1080p.WEB-GRP", innocent, theInnocent, at(2024), false},
+		{"The Innocent S01 WEB-DL 1080p NF Rus Eng", innocent, theInnocent, at(2024), true},
+		{"Innocent.S01.1080p.WEB-GRP", theInnocent, innocent, at(2024), true},
+		{"The.Innocent.S01.1080p.WEB-GRP", theInnocent, innocent, at(2024), false},
+		{"Innocent.S01.1080p.WEB-GRP", innocent, alsoInnocent, at(2024), true},
 	} {
 		if got := CouldBeShow(releasename.Parse(c.name, releasename.Hints{Show: true}), c.t, c.other, c.posted); got != c.want {
 			t.Errorf("%s for %s (%d), other %s (%d), posted %d: %v", c.name, c.t.Name, c.t.Year, c.other.Name, c.other.Year, c.posted.Year(), got)
