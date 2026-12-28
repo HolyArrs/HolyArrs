@@ -80,16 +80,24 @@ func TitleExplore(ctx context.Context, store *database.Store, member int64, pg e
 	return out, err
 }
 
-// ExploreTitleCount adds to the per-layer measuring counts: smart-titled
-// rows against plain ones. Fixed head rows are left out.
-func ExploreTitleCount(ctx context.Context, store *database.Store, now time.Time, member int64, field string, layers []string) {
+func validTitleLayers(layers []string) []string {
 	var keep []string
 	for _, l := range layers {
 		if ValidTitleLayer(l) {
 			keep = append(keep, l)
 		}
 	}
-	if len(keep) == 0 || !startup.FeatureOn(startup.RowTitleStats) {
+	return keep
+}
+
+// ExploreTitleCount adds to the per-layer measuring counts: smart-titled
+// rows against plain ones. Fixed head rows are left out.
+func ExploreTitleCount(ctx context.Context, store *database.Store, now time.Time, member int64, field string, layers []string) {
+	if !startup.FeatureOn(startup.RowTitleStats) {
+		return
+	}
+	keep := validTitleLayers(layers)
+	if len(keep) == 0 {
 		return
 	}
 	day := engine.Day(now)
