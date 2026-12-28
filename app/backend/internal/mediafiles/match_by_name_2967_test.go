@@ -14,7 +14,7 @@ func TestMatchEpisodesByName2967(t *testing.T) {
 		s, n int
 		name string
 	}{
-		{11, 10, "Imaginationland"}, {11, 11, "Imaginationland, Episode II"}, {11, 12, "Imaginationland, Episode III"},
+		{11, 9, "More Crap"}, {11, 10, "Imaginationland"}, {11, 11, "Imaginationland, Episode II"}, {11, 12, "Imaginationland, Episode III"},
 		{6, 4, "Dreamland (1)"}, {6, 5, "Dreamland II (2)"},
 		{1, 5, "World War II (1)"}, {1, 6, "World War II (2)"},
 		{2, 5, "You and I (1)"}, {2, 6, "You and I (2)"},
@@ -25,6 +25,10 @@ func TestMatchEpisodesByName2967(t *testing.T) {
 	for name, want := range map[string]string{
 		"Show.S11E11.Imaginationland.Part.2.1080p.WEB-GRP": "S11E11",
 		"Show.S11E12.Imaginationland.1080p.WEB-GRP":        "S11E12",
+		// The number is off, or names no episode: the very same name wins.
+		"Show.S11E09.Imaginationland.1080p.WEB-GRP":        "S11E10",
+		"Show.S11E40.Imaginationland.1080p.WEB-GRP":        "S11E10",
+		"Show.S11E09.Imaginationland.Part.3.1080p.WEB-GRP": "S11E12",
 		"Show.S06E04.Dreamland.Part.2.1080p.WEB-GRP":       "S06E05",
 		"Show.S06E05.Dreamland.II.1080p.WEB-GRP":           "S06E05",
 		"Show.S01E05.World.War.II.1080p.WEB-GRP":           "S01E05",

@@ -306,7 +306,8 @@ func NamesOneOfDay(p releasename.Result, eps []EpisodeRef) bool {
 // must agree with exactly one episode's name, as the file matcher reads
 // names (case and punctuation aside; "Classy Christmas Part 2" agrees with
 // a "Classy Christmas" kept as one episode, never with "Part 1"), and not
-// with the numbered episode's. A name cut short with "..." moves nothing.
+// with the numbered episode's; when several agree, one of the very same
+// name is it. A name cut short with "..." moves nothing.
 // In another season, when the numbers name an episode, it needs the whole name, leading article kept. The numbers win when the
 // numbered episode's name is unknown or a stand-in ("TBA"), and when two
 // episodes share the name.
@@ -321,21 +322,24 @@ func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bo
 			return EpisodeRef{}, false
 		}
 	}
-	hit := -1
+	var hits, exact []int
 	for i, e := range eps {
 		src := sourceForm(e.Name)
 		if !f.Agrees(src) || numbered != nil && e.Season != numbered.Season && f.Whole != src.Whole {
 			continue
 		}
-		if hit >= 0 {
-			return EpisodeRef{}, false
+		hits = append(hits, i)
+		if f.Plain == src.Plain {
+			exact = append(exact, i)
 		}
-		hit = i
 	}
-	if hit < 0 {
+	if len(exact) == 1 {
+		hits = exact // "Imaginationland" beside "Imaginationland, Episode II"
+	}
+	if len(hits) != 1 {
 		return EpisodeRef{}, false
 	}
-	return eps[hit], true
+	return eps[hits[0]], true
 }
 
 // sourceForms keeps each episode name's form once worked out: a search
