@@ -37,6 +37,8 @@ type Searcher struct {
 	NoDownloadWaited func(col string) string
 	// LiveTorrents lists the info hashes a send would refuse as another Download's, each with its Release. Nil means none.
 	LiveTorrents func(ctx context.Context) (map[string]int64, error)
+	// SharesTorrent says these Slots can join the running Download of a torrent. Nil means never.
+	SharesTorrent func(ctx context.Context, slotIDs []int64, hash string) bool
 	// DownloadLive says a Download is still in its Downloader. Nil means never.
 	DownloadLive func(ctx context.Context, downloadID int64) bool
 	// Secrets opens a Source's secret_ref, its API key. Nil means no keys.

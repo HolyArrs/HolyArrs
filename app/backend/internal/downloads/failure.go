@@ -240,8 +240,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
 		moved, freed = nil, nil
 		// Read the state again inside the write so an earlier sync that ended the download wins.
-		var cur string
-		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", d.ID).Scan(&cur); err != nil {
+		cur, err := asStoredTx(tx, &next)
+		if err != nil {
 			return err
 		}
 		if !removable(cur) {
@@ -512,8 +512,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 	var moved []int64
 	stalls := 0
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
-		var cur string
-		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", old.ID).Scan(&cur); err != nil {
+		cur, err := asStoredTx(tx, &next)
+		if err != nil {
 			return err
 		}
 		if !isActive(cur) && !(st.unpacked && finishedState(cur)) {
@@ -526,7 +526,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			// The next send of this Release waits longer for each stall in a row.
 			var rel domain.Release
 			if err := database.Get(ctx, tx, "releases", *next.ReleaseID, &rel); err == nil {
-				if stalls, err = mediafiles.AddStallTx(tx, rel.Name, m.now()); err != nil {
+				if stalls, err = m.addStallsTx(tx, rel, next); err != nil {
 					return err
 				}
 			}

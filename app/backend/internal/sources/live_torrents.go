@@ -28,14 +28,21 @@ func (s *Searcher) refuseLive(ctx context.Context, all []found, vs []mediafiles.
 			continue
 		}
 		var has bool
-		if hash := strings.ToLower(listingHash(it.InfoHash, it.Link)); hash != "" {
-			_, has = live[hash]
+		held := func(h string) bool { _, ok := live[h]; return ok }
+		hashes := []string{strings.ToLower(listingHash(it.InfoHash, it.Link))}
+		if hashes[0] != "" {
+			has = held(hashes[0])
 		} else {
 			if sent == nil {
 				sent = listingKeys(ctx, s.Store.Read(), slices.Collect(maps.Values(live)))
 			}
 			key := listingKey{all[i].src.ID, it.Title, it.Size}
-			has = sent[key] || slices.ContainsFunc(learnedHashes(ctx, s.Store.Read(), key), func(h string) bool { _, ok := live[h]; return ok })
+			hashes = slices.DeleteFunc(learnedHashes(ctx, s.Store.Read(), key), func(h string) bool { return !held(h) })
+			has = sent[key] || len(hashes) > 0
+		}
+		// A pack listed once per episode is fetched once: this episode can join it.
+		if has && len(hashes) > 0 && s.SharesTorrent != nil {
+			has = slices.ContainsFunc(hashes, func(h string) bool { return !s.SharesTorrent(ctx, vs[i].SlotIDs, h) })
 		}
 		if has {
 			vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil

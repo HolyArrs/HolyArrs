@@ -211,9 +211,13 @@ func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) 
 	rel := releasename.Parse(t.ReleaseName, releasename.Hints{Show: true})
 	differs := !same(rel) && !same(t.parse(t.ReleaseName, 0, refs))
 	var want []Episode
+	held := 0
 	for _, e := range t.Episodes {
 		if e.Wanted {
 			want = append(want, e)
+		}
+		if e.Wanted || e.asked {
+			held++ // one placed already counts: the file may be its own, not the one still wanted
 		}
 	}
 	if differs {
@@ -222,7 +226,7 @@ func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) 
 		}
 		return want
 	}
-	if len(want) == 0 || len(want) > max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
+	if len(want) == 0 || held > max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
 		return nil
 	}
 	return want

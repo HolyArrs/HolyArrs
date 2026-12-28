@@ -109,8 +109,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	if m.endNotNZB(ctx, r, int64(relID), err) {
 		return nil
 	}
-	if m.endTaken(ctx, r.Job.Subject.ID, int64(relID), err, domain.Actor{Kind: "job", ID: r.Job.ID}) {
-		r.SetResult(map[string]any{"not_sent": err.Error()})
+	if m.handleTaken(ctx, r, int64(relID), err) {
 		return nil
 	}
 	var fe interface{ Final() bool }
@@ -560,12 +559,7 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 		if turnDown {
 			return sources.TurnDownWholeTx(tx, releaseID, "could not be sent: "+reason, by)
 		}
-		_, err = tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
-			WHERE id = ? AND state = 'chosen'
-			AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id)
-			AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)`,
-			database.FormatTime(m.now()), actorJSONText(by), releaseID)
-		return err
+		return m.passOverTx(ctx, tx, releaseID, by)
 	})
 	if err != nil || !freed {
 		return

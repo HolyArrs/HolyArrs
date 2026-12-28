@@ -89,6 +89,7 @@ func takenHash(err error) (string, bool) {
 }
 
 // endTaken ends an episode's grab whose torrent another Download still holds.
+// When that Download has a file for the episode, the episode joins it.
 // Trying again would only fail until that one is over, so the episode goes back
 // to wanted and is searched again at once: the search passes by a torrent that
 // is still in use. The Release is not turned down, since it can be sent later,
@@ -105,6 +106,9 @@ func (m *Manager) endTaken(ctx context.Context, slotID, relID int64, err error, 
 	// The listing may have come without a hash; the search needs it to know the torrent.
 	if m.Store.Write(ctx, func(tx *sql.Tx) error { return sources.LearnInfoHashTx(tx, relID, hash) }) != nil {
 		return false
+	}
+	if m.joinShared(ctx, slotID, relID, hash, by) {
+		return true
 	}
 	var rel domain.Release
 	live, liveErr := m.LiveTorrents(ctx)

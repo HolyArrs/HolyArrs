@@ -20,6 +20,11 @@ import (
 // where both listings are the same torrent.
 func sharedPack(t *testing.T) (w *world, m *Manager, second, secondRel int64) {
 	t.Helper()
+	// These tests are about a torrent whose files are not listed in time: with a
+	// list, the other episode joins the download (TestJoinShared).
+	was := fileListGrace
+	fileListGrace = -100 * 365 * 24 * time.Hour // over at once, whatever the test clock says
+	t.Cleanup(func() { fileListGrace = was })
 	w, m = setup(t)
 	w.exec(t, "UPDATE titles SET kind = 'show'")
 	secondRel = otherRelease(t, w)

@@ -165,6 +165,12 @@ func SetSlotChosenTx(tx *sql.Tx, slotID, releaseID int64) error {
 	return err
 }
 
+// FollowDownloadTx has a Slot follow a Download and the Release it came from.
+func FollowDownloadTx(tx *sql.Tx, slotID, releaseID, downloadID int64) error {
+	_, err := tx.Exec("UPDATE slots SET chosen_release_id = ?, active_download_id = ? WHERE id = ?", releaseID, downloadID, slotID)
+	return err
+}
+
 // SetSlotReasonTx replaces the reason shown for a Slot's state, keeping the state.
 func SetSlotReasonTx(tx *sql.Tx, slotID int64, reason string, by database.Actor) error {
 	who, _ := json.Marshal(by)

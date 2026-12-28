@@ -389,3 +389,14 @@ func pendingAttemptCount(tx *sql.Tx, downloaderID int64) (int, error) {
 	err := tx.QueryRow("SELECT count(*) FROM downloader_attempts WHERE downloader_id = ? AND state = 'pending'", downloaderID).Scan(&n)
 	return n, err
 }
+
+// passOverTx lets go of a chosen Release no Slot is chosen for any more and no
+// Download came of, so it no longer reads as sent and a search can pick it again.
+func (m *Manager) passOverTx(ctx context.Context, tx *sql.Tx, releaseID int64, by domain.Actor) error {
+	_, err := tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
+		WHERE id = ? AND state = 'chosen'
+		AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id)
+		AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)`,
+		database.FormatTime(m.now()), actorJSONText(by), releaseID)
+	return err
+}
