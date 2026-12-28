@@ -60,7 +60,7 @@ To keep Prowlarr running and let it push Indexers into HolyArrs instead, see [Ol
 
 | From | In HolyArrs |
 | --- | --- |
-| qBittorrent, SABnzbd | A **Downloader**, added paused, using the `holyarrs` category so it never picks up the old apps' downloads. |
+| qBittorrent, SABnzbd | A **Downloader**, added paused. A password or key you typed here is saved with it. |
 
 Stays behind: download categories and SABnzbd's usenet servers.
 

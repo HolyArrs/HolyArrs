@@ -14,7 +14,7 @@ import (
 
 // a SABnzbd or qBittorrent read with a typed key arrives at the typed
 // address with that key, may reach the local network when that address is
-// local, and is not paused; one with no kept key stays paused.
+// local, and stays paused; one with no kept key has none.
 func TestImportedDownloaderCarriesTypedKey(t *testing.T) {
 	l := newMoveLab(t)
 	ctx := context.Background()
@@ -62,7 +62,7 @@ func TestImportedDownloaderCarriesTypedKey(t *testing.T) {
 		if got, _ := v.Get(ctx, *ref); got != want {
 			t.Fatalf("%s holds another key", name)
 		}
-		if state == "disabled" || local != on {
+		if state != "disabled" || local != on {
 			t.Fatalf("%s: state %s local %v", name, state, local)
 		}
 	}

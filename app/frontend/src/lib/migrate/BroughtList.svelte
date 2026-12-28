@@ -1,16 +1,24 @@
 <script lang="ts">
-	// Settings > Import: the Downloaders a read just brought. One that answers is resumed;
-	// one that does not says so in one muted line; one whose key the old app hides asks for it once.
+	// Settings > Import: the Downloaders a read just brought. They stay paused; one that answers
+	// gets Resume, one that does not says so in one muted line; one whose key the old app hides asks for it once.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import TestTag from '#lib/ui/TestTag.svelte';
-	import { BroughtKey, checkBrought, kindWords } from '#lib/downloads/index.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { BroughtKey, checkBrought, kindWords, resumeBrought } from '#lib/downloads/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { appName, type AppKind } from './move.ts';
 	import type { Brought } from './bring.ts';
 
 	let { items }: { items: Brought[] } = $props();
-	let tests = $state<Record<number, { ok: boolean; text: string }>>({});
+	let tests = $state<Record<number, { ok: boolean; text: string; paused?: boolean }>>({});
+	let failed = $state<Record<number, string>>({});
 	const seen = new Set<number>();
+
+	async function resume(id: number) {
+		const why = await resumeBrought(id);
+		failed = { ...failed, [id]: why };
+		if (!why) tests = { ...tests, [id]: { ...tests[id], paused: false } };
+	}
 
 	$effect(() => {
 		for (const b of items) {
@@ -26,9 +34,11 @@
 		{@const test = tests[b.id]}
 		<li>
 			<div class="top">
-				<div class="text"><b>{b.name}</b><span>{t('welcome.foundIn', { app: appName(b.app as AppKind) })}</span></div>
+				<div class="text"><b>{b.name}</b><span>{t('welcome.foundIn', { app: appName(b.app as AppKind) })}</span>{#if test?.paused}<span>{t('settings.downloaders.state.paused')}</span>{/if}</div>
 				{#if test}<TestTag ok={test.ok} text={test.text} app={kindWords[b.kind as keyof typeof kindWords] ?? b.kind} />{/if}
+				{#if test?.ok && test.paused}<Button size="sm" onclick={() => resume(b.id)}>{t('settings.downloaders.resume')}</Button>{/if}
 			</div>
+			{#if failed[b.id]}<p class="line" role="alert">{failed[b.id]}</p>{/if}
 			{#if test && !test.ok && b.needs}
 				<BroughtKey id={b.id} kind={b.kind} app={appName(b.app as AppKind)} needs={b.needs} onsaved={(r) => (tests = { ...tests, [b.id]: r })} />
 			{:else if test && !test.ok}
