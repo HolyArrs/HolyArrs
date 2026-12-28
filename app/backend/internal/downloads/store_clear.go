@@ -86,11 +86,7 @@ func updateReused(tx *sql.Tx, dl *domain.Download, by domain.Actor) error {
 	}
 	_, err := tx.Exec(`UPDATE downloads SET clear_retry_at = NULL, clear_tries = 0, clear_error = '', removal_pending = NULL,
 		removal_retry_at = NULL, removal_tries = 0, removal_refused = '' WHERE id = ?`, dl.ID)
-	if err != nil {
-		return err
-	}
-	// Followed again, so a job once left in the Downloader is no longer hidden.
-	return showItem(tx, dl.DownloaderID, dl.ExternalID)
+	return err
 }
 
 // dueNow makes every waiting clear due at once (Clear now).

@@ -57,13 +57,13 @@ type matchWrite struct {
 	recat          bool
 }
 
-// persister batches what the reader saw into dl_items, torrent_log and
-// dl_match_queue, so the database is hit in one transaction and only when
-// something changed.
 // hideKeeps is how long a hidden job may be missing from a client that gives
 // no added time and still come back hidden, as after the client's restart.
 const hideKeeps = time.Hour
 
+// persister batches what the reader saw into dl_items, torrent_log and
+// dl_match_queue, so the database is hit in one transaction and only when
+// something changed.
 type persister struct {
 	db    *database.Store
 	lines LinesFunc

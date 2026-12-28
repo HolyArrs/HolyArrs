@@ -2,7 +2,6 @@ package downloads
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"strings"
@@ -139,23 +138,30 @@ func TestRemoveLeaveStaysOffDownloads(t *testing.T) {
 	}
 }
 
-// Sent again later, HolyArrs follows the torrent again and shows it.
+// Sent by HolyArrs later, a torrent once left there is followed and shown
+// again: one HolyArrs had sent before, and one it never knew.
 func TestRemoveLeaveThenSentAgainShows(t *testing.T) {
-	w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
-	ctx := context.Background()
-	if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
-		t.Fatal(err)
-	}
-	if len(hiddenKeys(ctx, m.Store.Read())) != 1 {
-		t.Fatal("not hidden first")
-	}
-	d := w.download(t, id)
-	d.State = "downloading"
-	if err := m.Store.Write(ctx, func(tx *sql.Tx) error { return updateReused(tx, &d, luis) }); err != nil {
-		t.Fatal(err)
-	}
-	if h := hiddenKeys(ctx, m.Store.Read()); len(h) != 0 {
-		t.Fatalf("still hidden: %v", h)
+	for _, known := range []bool{true, false} {
+		w, m := setup(t)
+		ctx := context.Background()
+		if known {
+			id := grabbed(t, w, m)
+			if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+				t.Fatal(err)
+			}
+			exec41(t, w.s, `UPDATE slots SET state = 'chosen', active_download_id = NULL`)
+		} else if err := m.HideItems(ctx, 1, []string{hash}); err != nil {
+			t.Fatal(err)
+		}
+		if len(hiddenKeys(ctx, m.Store.Read())) != 1 {
+			t.Fatal("not hidden first")
+		}
+		if _, err := m.Grab(ctx, w.slotID, w.relID, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if h := hiddenKeys(ctx, m.Store.Read()); len(h) != 0 {
+			t.Fatalf("known %v: still hidden %v", known, h)
+		}
 	}
 }
 
@@ -209,6 +215,9 @@ func TestLeaveOutsideTorrentsOfWritableDownloader(t *testing.T) {
 	if len(x.deleted) != 0 {
 		t.Fatalf("deleted %v", x.deleted)
 	}
+	// HolyArrs' own running download is removed through its row, not hidden here.
+	exec41(t, x.s, "UPDATE downloads SET external_id = ?", fmt.Sprintf("%040x", 9))
+	do(t, "POST", fmt.Sprintf("%s/api/v1/downloaders/%d/bulk", x.srv.URL, id), fmt.Sprintf(`{"action":"hide","hashes":["%040x"]}`, 9), 409)
 }
 
 // A left torrent deleted in the client and added again shows again; one that

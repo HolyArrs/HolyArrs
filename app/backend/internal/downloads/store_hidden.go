@@ -55,6 +55,13 @@ func showItem(tx *sql.Tx, downloaderID int64, key string) error {
 	return err
 }
 
+// followed says HolyArrs has a live download for the job.
+func (m *Manager) followed(ctx context.Context, downloaderID int64, key string) bool {
+	var n int
+	err := m.Store.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = lower(?) AND state NOT IN ('cleaned', 'vanished')", downloaderID, key).Scan(&n)
+	return err != nil || n > 0
+}
+
 // hiddenKeys reads every hidden job for the screen, by Downloader and
 // lower-case key; a failed read hides nothing.
 func hiddenKeys(ctx context.Context, db *sql.DB) map[clientKey]bool {
