@@ -77,7 +77,7 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 				log.Printf("downloads: warning: %q never arrived in %s (not in its queue or history after %s); it will be sent again", rel.Name, d.Name, notArrivedGrace)
 				return "", false, fmt.Errorf("%s does not have it in its queue or history, so the send never arrived", d.Name)
 			}
-			log.Printf("downloads: warning: could not confirm %q in %s: %s", rel.Name, d.Name, firstLine(err.Error()))
+			m.warnUnconfirmed(a.ID, rel.Name, d.Name, err)
 			return "", false, err
 		}
 		if ext == "" {

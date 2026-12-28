@@ -55,10 +55,12 @@ type Publisher interface {
 // Manager sends Releases to Downloaders and keeps Download records in step.
 type Manager struct {
 	diskSpace spaceManager
-	Store     *database.Store
-	Live      Publisher                                 // may be nil
-	Engine    func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
-	SavePath  string                                    // where the Downloader saves, as it sees it
+	// settleAfter is the last send record settleAttempts looked at (poll loop only).
+	settleAfter int64
+	Store       *database.Store
+	Live        Publisher                                 // may be nil
+	Engine      func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
+	SavePath    string                                    // where the Downloader saves, as it sees it
 	// ConfigDir is HolyArrs's own config folder. A Downloader's save root is
 	// never kept inside it or around it.
 	ConfigDir string
@@ -141,6 +143,7 @@ type Manager struct {
 	early            map[int64]earlyMark     // the last look at each multi-episode torrent, by download id
 	recovery         map[int64]*recoveryMark // re-send passes after a Downloader answers again, by Downloader id
 	recoverySeen     map[int64]bool          // Downloaders the first look after a start has counted
+	unconfirmed      map[warnKey]time.Time   // when each unconfirmed send was last logged
 }
 
 // missCount is how many syncs in a row a download was missing, the snapshot

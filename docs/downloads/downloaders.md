@@ -245,8 +245,10 @@ If nothing else passes your rules and no copy is in place, the title shows **Nee
 **Symptom:** A row says **Check whether this download arrived**.
 **Cause:** The connection dropped while qBittorrent, Transmission, Deluge, rTorrent, aria2 or NZBGet was taking a Release. HolyArrs does not send it again by itself.
 **Fix:**
-1. Look for the download in the Downloader app.
+1. Look for the download in the Downloader app. If the Downloader is down, wait until it answers, then look.
 2. In HolyArrs, press **Give up on it**. The download stays in the Downloader. Pick another Release under **Needs a decision** if you want one.
+
+If a row is still there after about 15 minutes, Health shows a warning for that Downloader, and Home soon after. It goes away once no send is left unconfirmed.
 
 **Symptom:** **Sign-in refused**.
 **Fix:** Copy the key or password from the Downloader, type it again, press **Test**.

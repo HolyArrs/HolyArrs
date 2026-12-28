@@ -20,7 +20,7 @@ import (
 )
 
 var (
-	ErrPendingAttempt = errors.New("this Downloader has an unknown send outcome; reconcile or abandon it before editing or removing the Downloader")
+	ErrPendingAttempt = errors.New("HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it")
 	ErrAttemptStopped = errors.New("this send was abandoned; inspect the Downloader before choosing a different Release")
 )
 
@@ -34,6 +34,7 @@ type Attempt struct {
 	State        string `json:"state"`
 	CreatedAt    string `json:"created_at"`
 	UpdatedAt    string `json:"updated_at"`
+	ReleaseName  string `json:"release_name"` // "" when the Release is gone
 }
 
 type sendAttempt struct {
@@ -48,10 +49,11 @@ func (m *Manager) Attempts(ctx context.Context, downloaderID int64) ([]Attempt, 
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", downloaderID, &d); err != nil {
 		return nil, err
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT id, downloader_id, release_id, slot_id, state, created_at, updated_at
-		FROM downloader_attempts WHERE downloader_id = ? AND (state = 'pending' OR id IN
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT a.id, a.downloader_id, a.release_id, a.slot_id, a.state, a.created_at, a.updated_at, COALESCE(r.name, '')
+		FROM downloader_attempts a LEFT JOIN releases r ON r.id = a.release_id AND r.created_at = a.release_created_at
+		WHERE a.downloader_id = ? AND (a.state = 'pending' OR a.id IN
 		(SELECT id FROM downloader_attempts WHERE downloader_id = ? AND state <> 'pending' ORDER BY id DESC LIMIT 100))
-		ORDER BY id DESC`, downloaderID, downloaderID)
+		ORDER BY a.id DESC`, downloaderID, downloaderID)
 	if err != nil {
 		return nil, err
 	}
@@ -59,7 +61,7 @@ func (m *Manager) Attempts(ctx context.Context, downloaderID int64) ([]Attempt, 
 	out := []Attempt{}
 	for rows.Next() {
 		var a Attempt
-		if err := rows.Scan(&a.ID, &a.DownloaderID, &a.ReleaseID, &a.SlotID, &a.State, &a.CreatedAt, &a.UpdatedAt); err != nil {
+		if err := rows.Scan(&a.ID, &a.DownloaderID, &a.ReleaseID, &a.SlotID, &a.State, &a.CreatedAt, &a.UpdatedAt, &a.ReleaseName); err != nil {
 			return nil, err
 		}
 		out = append(out, a)

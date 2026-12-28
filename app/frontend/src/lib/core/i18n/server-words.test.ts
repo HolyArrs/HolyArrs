@@ -59,6 +59,17 @@ describe('serverWords', () => {
 		for (const line of ['Popular now and close to you', 'Out soon', 'Season two']) expect(serverWords(line)).toBe(line);
 	});
 
+	it('shows the unconfirmed send lines in the picked language, the Downloader named in each place', () => {
+		speak({
+			'server.health.holyarrs-can-t-tell-whether-got': '{n} {name} / {name2}',
+			'server.health.holyarrs-can-t-tell-whether-got-2': '1 {name} / {name2}',
+			'server.downloads.holyarrs-can-t-tell-whether-a': 'blocked'
+		});
+		expect(serverWords("HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it")).toBe('blocked');
+		expect(serverWords("HolyArrs can't tell whether Lab 2 got 1 download. Look in Lab 2, then press Give up on it in Settings > Downloaders. A download already there stays")).toBe('1 Lab 2 / Lab 2');
+		expect(serverWords("HolyArrs can't tell whether Lab got 13 downloads. Look in Lab, then press Give up on it for each in Settings > Downloaders. Downloads already there stay")).toBe('13 Lab / Lab');
+	});
+
 	it('leaves English row titles and badges exactly as the server sent them', () => {
 		for (const line of ['Popular drama', 'Out Nov 11', 'Added 3d ago', 'Season 2', 'Directing']) expect(serverWords(line)).toBe(line);
 	});

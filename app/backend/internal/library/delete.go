@@ -256,6 +256,9 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 	if p.otherFolder(c) {
 		return p, ErrOtherFolder
 	}
+	if p, err = s.planWithAside(ctx, p, c, by); err != nil {
+		return p, err
+	}
 	holdErr := s.holdFiles(ctx, &p, t.ID, by)
 	ctx = context.WithoutCancel(ctx) // files may have gone by now
 	if holdErr != nil {

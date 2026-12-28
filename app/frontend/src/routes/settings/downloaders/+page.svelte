@@ -265,8 +265,7 @@
 	async function abandonAttempt(d: DownloaderView, attempt: DownloaderAttempt) {
 		if (
 			!(await ask(
-				t('settings.downloaders.confirmAbandon', { release: attempt.release_id, slot: attempt.slot_id, name: d.name, app: kindWords[d.kind] })
-			, { yes: t('ui.ask.stop') }))
+				t('settings.downloaders.confirmSend', { release: attempt.release_name || t('settings.downloaders.releaseNumber', { id: attempt.release_id }), name: d.name, app: kindWords[d.kind] }), { yes: t('ui.ask.stop') }))
 		)
 			return;
 		abandoning = attempt.id;
@@ -274,6 +273,7 @@
 			await api.post(`/downloaders/${d.id}/attempts/${attempt.id}/abandon`);
 			toasts.push(t('settings.downloaders.abandoned'), 'ok', { body: t('settings.downloaders.checkFirst') });
 			await loadAttempts(d);
+			void recheckSettingsStatus('downloader');
 		} catch (err) {
 			toasts.push(t('settings.downloaders.abandonFailed'), 'fail', { body: message(err) });
 		} finally {
@@ -557,7 +557,7 @@
 						<p class="small">{t('settings.downloaders.couldNotConfirm', { app: kindWords[d.kind] })}</p>
 						{#each pendingAttempts(attempts[d.id]) as attempt (attempt.id)}
 							<div class="attempt-row">
-								<p class="small">{t('settings.downloaders.attemptLine', { release: attempt.release_id, slot: attempt.slot_id, ago: ago(attempt.created_at) })}</p>
+								<p class="small">{t('settings.downloaders.sendLine', { release: attempt.release_name || t('settings.downloaders.releaseNumber', { id: attempt.release_id }), ago: ago(attempt.created_at) })}</p>
 								<Button variant="plain" type="button" disabled={abandoning === attempt.id} aria-busy={abandoning === attempt.id} onclick={() => abandonAttempt(d, attempt)}>{t('settings.downloaders.giveUp')}</Button>
 							</div>
 						{/each}
