@@ -3,10 +3,11 @@ import { protocolOf } from './size.ts';
 import { partialPack, stageOf } from './status-tabs.ts';
 import type { DownloadRow } from '../core/types.ts';
 
-export type Problem = { text: string; tone: 'fail' | 'wait' };
+/** `said` is the full reason, shown in place of the words `text` stands for. */
+export type Problem = { text: string; tone: 'fail' | 'wait'; said?: string };
 
 type Bits = Pick<DownloadRow, 'phase' | 'state' | 'progress' | 'text'> &
-	Partial<Pick<DownloadRow, 'protocol' | 'downloader_kind' | 'tracker_problem' | 'availability' | 'seeds' | 'peers' | 'client_hint' | 'replaced' | 'pack'>>;
+	Partial<Pick<DownloadRow, 'protocol' | 'downloader_kind' | 'tracker_problem' | 'availability' | 'seeds' | 'peers' | 'client_hint' | 'replaced' | 'pack' | 'reviewWhy'>>;
 
 /** The message key that shows each problem's words in the picked language. */
 export const PROBLEM_KEY: Record<string, string> = {
@@ -43,6 +44,8 @@ export function problem(r: Bits): Problem | null {
 		if ((failed || /fail|error|need|unable|cannot/i.test(t)) && /repair|par2?\b|verif/i.test(t)) return { text: 'repair needed', tone: failed ? 'fail' : 'wait' };
 		if (r.client_hint === 'repairing') return { text: 'repairing', tone: 'wait' };
 	}
+	// Not every decision is a stuck import: the row says its own reason when it has one.
+	if (stage === 'decide' && r.reviewWhy) return { text: 'import blocked', tone: 'fail', said: r.reviewWhy };
 	if (r.phase === 'import_refused' || stage === 'decide') return { text: 'import blocked', tone: 'fail' };
 	if (r.tracker_problem === 'error') return { text: 'tracker error', tone: 'fail' };
 	if (r.tracker_problem === 'announce') return { text: 'no tracker reply', tone: 'wait' };

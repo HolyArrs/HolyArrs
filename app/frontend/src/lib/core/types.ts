@@ -632,6 +632,7 @@ export interface DownloadView {
 
 export interface DownloadRow extends DownloadView {
 	spaceNote?: string;
+	reviewWhy?: string; // Why the row waits in Review, filled on the page from its open decisions.
 	phase: string;
 	name: string;
 	title_id?: number;

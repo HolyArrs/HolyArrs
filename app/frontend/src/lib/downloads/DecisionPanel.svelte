@@ -1,14 +1,12 @@
 <script lang="ts">
 	import { ask as askSure } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import serverLines from '#lib/core/i18n/messages/en/server-lines.json';
-	import { cap } from './history-lines.ts';
 	// Choices for a download that needs a decision: one reason, one primary fix, the rest under More, and the plan behind Why. A season pack or album gets the same shape for the whole pack.
 	import Button from '#lib/ui/Button.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { decisionName, groupDecisions, manyWords, whyWords, type DecisionGroup } from './downloaders.ts';
-	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, noMatchKind, reasonKind, reasonWords, refusedLine, type Fix } from './decision-fix.ts';
+	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, reasonKind, reasonWords, type Fix } from './decision-fix.ts';
+	import { pausedRetry, reasonLine } from './decision-reason.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
 	import { editionDecisionBody, readTags } from '../mediafiles/index.ts';
 		import { to } from '../core/paths.ts';
@@ -131,26 +129,6 @@
 	}
 
 	const primary = (d: Decision): Fix => decisionFix(d);
-	// The decision API capitalizes the stored line and adds a full stop. Only this refusal replaces the tag advice.
-	const pausedRetry = cap(serverLines['server.downloads.this-earlier-torrent-is-still-paused']) + '.';
-	// Set edition only for an edition refusal; a file refused in place of the copy points to another Version.
-	function reasonLine(d: Decision): string {
-		if (d.reading) return t('downloads.dp.readingFolder');
-		const k = reasonKind(d);
-		if (k === 'edition') return t('downloads.dp.editionUnknown');
-		if (k === 'copy') return t('downloads.dp.copyInPlace');
-		// A file missing from the download says so, as Sonarr and Lidarr do; it is never blamed on another app.
-		if (k === 'taken' && !d.reason) return whyWords(d);
-		if (d.why === 'link_refused' && d.reason) return serverWords(d.reason.replace(/^not sent: /, ''));
-		if (k === 'nomatch') {
-			const m = noMatchKind(d.reason);
-			return t(m === 'episode' ? 'downloads.dp.noMatchEpisode' : m === 'track' ? 'downloads.dp.noMatchTrack' : 'downloads.dp.noMatchMovie');
-		}
-		// The server line, in the picked language (server-lines.json), names the refused file.
-		if (k === 'refused') return refusedLine(d.reason);
-		const r = d.reason ? reasonWords(plainReason(d.reason).text) : '';
-		return r || whyWords(d);
-	}
 	// Import files by hand, opened on the download's folder so its files can be matched.
 	const byHandHref = (d: Decision) => to(`/library/import-files?path=${encodeURIComponent(d.import_folder ?? '')}`);
 	const versionLabel = (d: Decision) => (d.versions > 1 ? t('downloads.dp.anotherVersion') : t('downloads.dp.addVersion'));
