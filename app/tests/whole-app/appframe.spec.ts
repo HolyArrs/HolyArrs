@@ -323,6 +323,11 @@ test('a folded menu section stays folded, comes back folded, and still shows wha
 		await page.goto('/settings/downloaders');
 		await expect(section('Pages in Libraries')).toBeVisible();
 		expect(await underHeading(page, '.acc-row')).toEqual(inMenu);
+		for (const height of [900, 720]) {
+			await page.setViewportSize({ width: 1280, height });
+			await axe(page, `/settings/downloaders, ${height}px high`);
+		}
+		await page.setViewportSize({ width: 1280, height: 900 });
 
 		// The arrow points down at open rows and sideways once they are folded, whatever page came before.
 		const arrow = (name: string | RegExp) => section(name).evaluate((el) => [el.querySelector('.chev')!, el.querySelector('svg')!].map((e) => getComputedStyle(e).rotate).join(' '));

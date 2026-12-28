@@ -232,8 +232,8 @@
 	.pill { position: absolute; z-index: 0; left: 0; right: 0; top: 0; border-radius: calc(9px * var(--radius-scale, 1)); background: var(--surface-3); opacity: 0; transition: transform var(--dur) var(--ease-spring), height var(--dur) var(--ease-spring), opacity var(--dur-fast) var(--ease-out); }
 	.pill.on { opacity: 1; }
 	.pill.still { transition: opacity var(--dur-fast) var(--ease-out); }
-	.section + .section { margin-top: 14px; }
-	.sec { display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 6px 10px 0 12px; border: 0; border-radius: calc(7px * var(--radius-scale, 1)); background: none; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); text-align: start; white-space: nowrap; overflow: hidden; position: relative; cursor: pointer; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), color var(--dur-fast) var(--ease-out); }
+	.section + .section { margin-top: 12px; }
+	.sec { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 4px 10px 0 12px; border: 0; border-radius: calc(7px * var(--radius-scale, 1)); background: none; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); text-align: start; white-space: nowrap; overflow: hidden; position: relative; cursor: pointer; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), color var(--dur-fast) var(--ease-out); }
 	.section + .section { transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.sec .t { display: block; flex: 1; min-width: 0; padding-top: .2em; margin-top: -.2em; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.collapsed .sec .t { opacity: 0; }
@@ -249,8 +249,8 @@
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
 	/* Settings: the heading carries the section's name as a link, its status flag and a fold button, with the same height, spacing and rows as the main menu, so moving between them does not shift. */
-	.acc + .acc { margin-top: 14px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
-	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 26px; padding: 6px 10px 0 12px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
+	.acc + .acc { margin-top: 12px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
+	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 28px; padding: 4px 10px 0 12px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.sec:hover { color: var(--text); }
 	.sec:disabled { cursor: default; opacity: 1; }
 	.sec:focus-visible, .acc-row a.t:focus-visible, .acc-fold:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
@@ -260,12 +260,12 @@
 	:global([dir='rtl']) .shut .chev { rotate: 90deg; }
 	.collapsed .chev, .collapsed .acc-fold { display: none; }
 	/* Settings heading: the name is a link to the section's page and sits above the selected fill when that page is open.
-	   Its padding makes the fill and the target 24px tall without moving the word or the rows. */
+	   The link and the fold button are 24px tall, the least a pointer target may be. */
 	.acc-row > * { position: relative; z-index: 1; }
-	.acc-row a.t { display: block; line-height: 20px; margin-block: -2px; padding-block: 2px; border-radius: calc(7px * var(--radius-scale, 1)); color: inherit; text-decoration: none; transition: color var(--dur-fast) var(--ease-out), opacity var(--label-dur) var(--ease-out) var(--label-delay); }
+	.acc-row a.t { display: block; line-height: 24px; border-radius: calc(7px * var(--radius-scale, 1)); color: inherit; text-decoration: none; transition: color var(--dur-fast) var(--ease-out), opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.acc-row a.t:hover, .acc-row a.t[aria-current='page'] { color: var(--text); }
 	/* The fold button: its own small hover so the two targets read apart; on touch it reaches 44px. */
-	.acc-fold { flex: none; display: grid; place-items: center; width: 24px; height: 20px; margin-inline-end: -5px; padding: 0; border: 0; border-radius: calc(6px * var(--radius-scale, 1)); background: none; color: inherit; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+	.acc-fold { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-inline-end: -5px; padding: 0; border: 0; border-radius: calc(6px * var(--radius-scale, 1)); background: none; color: inherit; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 	.acc-fold:hover { background: color-mix(in srgb, var(--surface-3) 70%, transparent); color: var(--text); }
 	/* The rows fold to nothing from their real height; the slim inline margin keeps a row's dot button from being clipped. */
 	.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur) var(--ease-out); }
@@ -289,13 +289,13 @@
 		.ui-sidebar { padding-block: 6px; }
 		.top { margin-bottom: 2px; }
 		.section + .section { margin-top: 6px; }
-		.sec, .acc-row { height: 24px; padding-top: 3px; }
+		.sec, .acc-row { height: 24px; padding-top: 0; }
 		ul { gap: 0; }
 	}
 	/* Touch: headings are as tall as the rows, in short windows as well. */
 	@media (pointer: coarse) {
 		.sec, .acc-row { height: 44px; padding-top: 0; }
-		.acc-row a.t { line-height: 44px; margin-block: 0; padding-block: 0; }
+		.acc-row a.t { line-height: 44px; }
 		.acc-fold::before { content: ''; position: absolute; inset: -12px -10px; }
 	}
 	@media (max-width: 767px) { .ui-sidebar { display: none; } }
