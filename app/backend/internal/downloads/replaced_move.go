@@ -93,7 +93,7 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 	alreadyHandled := map[int64]map[string]bool{}
 	left, err := readHidden(ctx, m.Store.Read())
 	if err != nil {
-		return // which ones were left there is not known: tried again on the next upgrade
+		return // which ones were left there is not known: better not moved than wrongly
 	}
 
 	for _, dlID := range primaryOrder {

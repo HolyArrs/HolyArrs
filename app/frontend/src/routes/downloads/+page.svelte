@@ -496,7 +496,7 @@
 				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
 				const hid = stay + list.filter((r) => r.client_item && (hidesOnly(r) || choice.in_client === 'leave')).length;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
-				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : choice.in_client === 'leave' && hid ? { body: t('downloads.hl.leftThere') } : {});
+				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : choice.in_client === 'leave' && hid === list.length ? { body: t('downloads.hl.leftThere') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
 				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}

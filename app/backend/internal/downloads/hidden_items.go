@@ -77,6 +77,23 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 		webserver.Internal(w, "api", err)
 		return
 	}
+	who := ""
+	if p, ok := webserver.From(r.Context()); ok {
+		who = p.Name
+	}
+	for _, k := range exact {
+		row, ok := followed[strings.ToLower(k)]
+		if !ok {
+			continue
+		}
+		if _, err := a.Manager().RemoveSaid(r.Context(), row, RemoveChoice{InClient: InClientLeave}, actor(r), who); errors.Is(err, ErrImporting) || errors.Is(err, ErrCutOff) || errors.Is(err, ErrDownloaderReadOnly) {
+			webserver.Fail(w, http.StatusConflict, err.Error())
+			return
+		} else if err != nil && !errors.Is(err, ErrNotActive) {
+			webserver.Internal(w, "api", err)
+			return
+		}
+	}
 	outside := make([]string, 0, len(exact))
 	for _, k := range exact {
 		if _, ok := followed[strings.ToLower(k)]; !ok {
@@ -89,20 +106,6 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 			return
 		}
 		a.manyChangedEvent(r, id, outside, "hide", "hid from Downloads", nil)
-	}
-	who := ""
-	if p, ok := webserver.From(r.Context()); ok {
-		who = p.Name
-	}
-	for _, k := range exact {
-		row, ok := followed[strings.ToLower(k)]
-		if !ok {
-			continue
-		}
-		if _, err := a.Manager().RemoveSaid(r.Context(), row, RemoveChoice{InClient: InClientLeave}, actor(r), who); err != nil && !errors.Is(err, ErrNotActive) {
-			webserver.Fail(w, http.StatusConflict, err.Error())
-			return
-		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(keys)})
 }

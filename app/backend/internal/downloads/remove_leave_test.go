@@ -328,16 +328,50 @@ func TestRemoveLeaveHistorySaysLeft(t *testing.T) {
 // A job the Downloader no longer has is not "left there": nothing is hidden
 // and History does not say so.
 func TestLeaveOfAJobAlreadyGone(t *testing.T) {
-	w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
-	ctx := context.Background()
-	exec41(t, w.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, gone_at) VALUES (1, ?, 't', 't')`, hash)
-	exec41(t, w.s, `UPDATE downloads SET state = 'failed'`)
-	if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+	for name, there := range map[string]bool{"read as gone": false, "swept long ago": false, "sent after the last read": true, "still listed": true} {
+		t.Run(name, func(t *testing.T) {
+			w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+			ctx := context.Background()
+			exec41(t, w.s, `UPDATE downloads SET state = 'failed', started_at = '2020-01-01T00:00:00.000000000Z'`)
+			v := SyncView{Fresh: true, Complete: true, ReadAt: w.clock, Items: map[string]Job{}}
+			switch name {
+			case "read as gone":
+				exec41(t, w.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, gone_at) VALUES (1, ?, 't', 't')`, hash)
+			case "sent after the last read":
+				v.ReadAt = time.Date(2019, 1, 1, 0, 0, 0, 0, time.UTC)
+			case "still listed":
+				v.Items[strings.ToUpper(hash)] = Job{ID: hash}
+			}
+			m.Sync = &fakeSource{on: true, fallback: map[int64]bool{}, changed: make(chan struct{}), view: v}
+			if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+				t.Fatal(err)
+			}
+			var left bool
+			if err := w.s.ReadEvents().QueryRow("SELECT json_extract(data, '$.left') FROM events WHERE kind = 'download_removed' AND download_id = ?", id).Scan(&left); err != nil || left != there || len(hiddenKeys(ctx, m.Store.Read())) == 1 != there {
+				t.Fatalf("left %v %v", left, err)
+			}
+		})
+	}
+}
+
+// Left after an earlier Remove that still waits for the Downloader: that ends.
+func TestHideEndsAWaitingRemoval(t *testing.T) {
+	w, m, id, se := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+	eng := &diskEngine{seedEngine: se, fail: errors.New("down")}
+	m.Engine = func(domain.Downloader) (Engine, error) { return eng, nil }
+	if err := m.Remove(context.Background(), id, RemoveChoice{}, luis, "luis"); err != nil {
 		t.Fatal(err)
 	}
-	var left int
-	if err := w.s.ReadEvents().QueryRow("SELECT json_extract(data, '$.left') FROM events WHERE kind = 'download_removed' AND download_id = ?", id).Scan(&left); err != nil || left != 0 || len(hiddenKeys(ctx, m.Store.Read())) != 0 {
-		t.Fatalf("left %d %v", left, err)
+	if r, _ := waits(t, m, id); r == nil {
+		t.Fatal("no removal waits")
+	}
+	if err := m.HideItems(context.Background(), 1, []string{hash}); err != nil {
+		t.Fatal(err)
+	}
+	eng.fail = nil
+	laterChecks(w, m)
+	if len(se.removed) != 0 {
+		t.Fatalf("removed %v", se.removed)
 	}
 }
 

@@ -3,10 +3,13 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"log"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // The hide marks of #2547, kept on dl_items (see hidden_items.go).
@@ -19,6 +22,11 @@ func (m *Manager) HideItems(ctx context.Context, downloaderID int64, keys []stri
 	return m.Store.Write(ctx, func(tx *sql.Tx) error {
 		for _, k := range keys {
 			if err := hideItem(tx, downloaderID, k, at); err != nil {
+				return err
+			}
+			// A removal or clear still waiting from an earlier choice ends too.
+			if _, err := tx.Exec(`UPDATE downloads SET removal_pending = NULL, removal_retry_at = NULL, removal_tries = 0, removal_refused = '',
+				clear_retry_at = NULL, clear_tries = 0, clear_error = '' WHERE downloader_id = ? AND lower(external_id) = lower(?) AND state = 'cleaned'`, downloaderID, k); err != nil {
 				return err
 			}
 		}
@@ -55,11 +63,28 @@ func showItem(tx *sql.Tx, downloaderID int64, key string) error {
 	return err
 }
 
-// jobGone says the last read of the Downloader no longer listed the job.
-func (m *Manager) jobGone(ctx context.Context, downloaderID int64, key string) bool {
-	var n int
-	err := m.Store.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?) AND gone_at IS NOT NULL", downloaderID, key).Scan(&n)
-	return err == nil && n > 0
+// jobGone says the Downloader no longer has the job of d: its last read did
+// not list it. The row of a job gone for long is swept (goneKeep), so without
+// one the last full read decides, unless the job was sent after it.
+func (m *Manager) jobGone(ctx context.Context, d domain.Download) bool {
+	var gone bool
+	err := m.Store.Read().QueryRowContext(ctx, "SELECT gone_at IS NOT NULL FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?)", d.DownloaderID, d.ExternalID).Scan(&gone)
+	if err == nil {
+		return gone
+	}
+	if !errors.Is(err, sql.ErrNoRows) || m.Sync == nil {
+		return false
+	}
+	v := m.Sync.View(d.DownloaderID)
+	if !v.Fresh || !v.Complete || d.StartedAt == nil || !d.StartedAt.Before(v.ReadAt.Add(-time.Minute)) {
+		return false
+	}
+	for id := range v.Items {
+		if strings.EqualFold(id, d.ExternalID) {
+			return false
+		}
+	}
+	return true
 }
 
 // followedJobs lists the jobs of one Downloader HolyArrs has a live download
