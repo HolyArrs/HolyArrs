@@ -351,7 +351,7 @@ func historyData(d map[string]any, e database.Event, release string, r historyRe
 // file's, from what the release name says.
 func qualityOfRelease(side, name string) map[string]any {
 	p := releasename.Parse(name, releasename.Hints{})
-	return fullQuality(side, qualityName(p.Source.Value, p.Resolution.Value), p.Resolution.Value)
+	return fullQuality(side, qualityName(p.Source.Value, mediafiles.ResolutionClass(p.Resolution.Value)), mediafiles.ResolutionClass(p.Resolution.Value))
 }
 
 // historyInclude fills the episode, series or movie of each row when the

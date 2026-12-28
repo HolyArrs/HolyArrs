@@ -173,9 +173,10 @@ func mediaFileOf(side string, f mediafiles.File, root, folder string) *mediaFile
 		mf.SceneName = *f.ReleaseName
 	}
 	mf.ReleaseGroup = f.ReleaseGroup()
-	mf.MediaInfo = mediaInfoOf(f)
+	f.Quality.Resolution = mediafiles.ResolutionClass(f.Quality.Resolution) // the old apps have no 1440p, and Seerr takes a width over 2000 for 4K
 	name := qualityName(f.Quality.Source, f.Quality.Resolution)
 	mf.Quality = fullQuality(side, name, f.Quality.Resolution)
+	mf.MediaInfo = mediaInfoOf(f)
 	if side == "radarr" {
 		mf.Edition, mf.OriginalFilePath = ptr(""), ptr("")
 		if e := mediafiles.EditionOf(f.RelativePath, f.MediaInfo); e != "" {
