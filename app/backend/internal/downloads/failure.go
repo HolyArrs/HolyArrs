@@ -255,16 +255,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				return err
 			}
 		}
-		if !gone {
-			pending := 0
-			if later {
-				pending = removalCheckLater
-			} else if c.DeleteFiles {
-				pending = 1
-			}
-			if _, err := tx.Exec("UPDATE downloads SET removal_pending = ?, removal_retry_at = NULL, removal_tries = 0, removal_refused = '' WHERE id = ?", pending, d.ID); err != nil {
-				return err
-			}
+		if err := settleRemovalTx(tx, d.ID, c, gone, later); err != nil {
+			return err
 		}
 		if c.TurnDown && next.ReleaseID != nil {
 			if err := sources.TurnDownWholeTx(tx, *next.ReleaseID, "the download was "+reason, by); err != nil {
