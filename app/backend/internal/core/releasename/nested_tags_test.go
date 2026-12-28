@@ -37,8 +37,10 @@ func TestParseNestedTags(t *testing.T) {
 			t.Errorf("%q: %q %d %q %v", name, p.Title.Value, p.Year.Value, p.Group.Value, p.Edition)
 		}
 	}
-	// An ID tag alone changes nothing about the editions.
-	if p := Parse("Movie 2020 Extended Remastered 1080p {tmdb-1}", Hints{}); len(p.Edition) != 2 {
-		t.Errorf("editions %v", p.Edition)
+	// An ID tag or an empty edition tag changes nothing about the editions.
+	for _, name := range []string{"Movie 2020 Extended Remastered 1080p {tmdb-1}", "Movie 2020 Extended Remastered {edition-} 1080p"} {
+		if p := Parse(name, Hints{}); len(p.Edition) != 2 {
+			t.Errorf("%q: editions %v", name, p.Edition)
+		}
 	}
 }

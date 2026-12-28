@@ -168,7 +168,7 @@ type Hints struct {
 	// shows none (its per-Source list).
 	NoLanguage []string
 	// tagCut says an edition or ID tag was taken out of the name, so a bare year
-	// may now end it.
+	// may now end it. No more tags are taken out then.
 	tagCut bool
 }
 
