@@ -30,17 +30,18 @@
 	const selectedKeys = $derived(new Set(selected.map(copyKey)));
 	const last = $derived(Math.min(page.total, page.offset + page.copies.length));
 
-	// The newest request and the words it asked for: an older answer may arrive last and is dropped.
+	// The newest request, and the words of the list on screen. An older answer may arrive last and is dropped.
 	let asks = 0;
 	let asked = '';
 	async function load() {
 		const ask = ++asks;
-		asked = q.trim();
+		const words = q.trim();
 		busy = true;
 		try {
 			const got = await api.get<LibraryCopyPage>(copiesQuery({ q, codec, sort, limit: pageSize, offset }));
 			if (ask !== asks) return;
 			page = got;
+			asked = words;
 			error = '';
 		} catch (e) {
 			if (ask === asks) error = message(e);

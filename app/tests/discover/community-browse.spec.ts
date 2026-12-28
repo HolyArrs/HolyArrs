@@ -337,6 +337,9 @@ for (const viewport of viewports) {
 	});
 }
 
+// A list of one copy, for the tests that answer by hand.
+const onlyRow = (title: string) => ({ copies: [{ file_id: 1, version_id: 1, title_id: 77, title, version: '1080p', edition: '', version_audio_languages: [], relative_path: 'a.mkv', protected: false, codec: 'h264', inspection_status: 'complete', container: 'matroska', audio_languages: [], audio_tracks: 1, audio_unknown: false, added_at: '' }], total: 1, limit: 50, offset: 0, codecs: { h264: 1 } });
+
 // The copies search waits 250 ms after the last letter. The clock is held so each control is pressed inside that wait.
 test.describe('Video codecs while a search is still waiting', () => {
 	async function openCopies(page: Page) {
@@ -402,8 +405,7 @@ test.describe('Video codecs while a search is still waiting', () => {
 		await page.route(/\/api\/v1\/library\/copies\?/, async (route) => {
 			const q = new URL(route.request().url()).searchParams.get('q') ?? '';
 			if (q === 'old') await held;
-			const row = { file_id: 1, version_id: 1, title_id: 77, title: q === 'old' ? 'Old answer' : 'New answer', version: '1080p', edition: '', version_audio_languages: [], relative_path: 'a.mkv', protected: false, codec: 'h264', inspection_status: 'complete', container: 'matroska', audio_languages: [], audio_tracks: 1, audio_unknown: false, added_at: '' };
-			await route.fulfill({ json: { copies: [row], total: 1, limit: 50, offset: 0, codecs: { h264: 1 } } });
+			await route.fulfill({ json: onlyRow(q === 'old' ? 'Old answer' : 'New answer') });
 		});
 		const oldSent = page.waitForRequest((r) => r.url().includes('q=old'));
 		await type('old');
@@ -418,5 +420,69 @@ test.describe('Video codecs while a search is still waiting', () => {
 		await page.clock.runFor(1000);
 		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
 		await expect(page.getByRole('link', { name: /^Old answer/ })).toHaveCount(0);
+	});
+
+	test('Next after a failed search asks for the first page of the words again', async ({ page }) => {
+		const { type } = await openCopies(page);
+		const asked: (string | null)[][] = [];
+		await page.route(/\/api\/v1\/library\/copies\?/, async (route) => {
+			const url = new URL(route.request().url());
+			asked.push([url.searchParams.get('q'), url.searchParams.get('offset')]);
+			await route.fulfill({ status: 500, json: { error: 'The list could not be read' } });
+		});
+		await type('star');
+		await page.clock.runFor(300);
+		await expect(page.getByRole('alert')).toBeVisible();
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect.poll(() => asked.length).toBe(2);
+		expect(asked).toEqual([['star', '0'], ['star', '0']]);
+	});
+
+	test('an older failure that arrives last is dropped', async ({ page }) => {
+		const { type } = await openCopies(page);
+		let release = () => {};
+		const held = new Promise<void>((done) => (release = done));
+		await page.route(/\/api\/v1\/library\/copies\?/, async (route) => {
+			if (new URL(route.request().url()).searchParams.get('q') !== 'old') return route.fulfill({ json: onlyRow('New answer') });
+			await held;
+			await route.fulfill({ status: 500, json: { error: 'The list could not be read' } });
+		});
+		const oldSent = page.waitForRequest((r) => r.url().includes('q=old'));
+		await type('old');
+		await page.clock.runFor(300);
+		await oldSent;
+		await type('new');
+		await page.clock.runFor(300);
+		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
+		const oldRead = page.waitForEvent('requestfinished', (r) => r.url().includes('q=old'));
+		release();
+		await oldRead;
+		await page.clock.runFor(1000);
+		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
+		await expect(page.getByRole('alert')).toHaveCount(0);
+	});
+
+	test('Next stays off while the newer search is still out', async ({ page }) => {
+		const { type } = await openCopies(page);
+		const release: Record<string, () => void> = {};
+		await page.route(/\/api\/v1\/library\/copies\?/, async (route) => {
+			const q = new URL(route.request().url()).searchParams.get('q') ?? '';
+			await new Promise<void>((done) => (release[q] = done));
+			await route.fulfill({ json: onlyRow(q === 'old' ? 'Old answer' : 'New answer') });
+		});
+		const next = page.getByRole('button', { name: 'Next' });
+		await type('old');
+		await page.clock.runFor(300);
+		await expect.poll(() => !!release.old).toBe(true);
+		await type('new');
+		await page.clock.runFor(300);
+		await expect.poll(() => !!release.new).toBe(true);
+		const oldRead = page.waitForEvent('requestfinished', (r) => r.url().includes('q=old'));
+		release.old();
+		await oldRead;
+		await page.clock.runFor(100);
+		await expect(next).toBeDisabled();
+		release.new();
+		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
 	});
 });
