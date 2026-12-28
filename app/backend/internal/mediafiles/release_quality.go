@@ -32,12 +32,3 @@ func RecordReleaseQuality(mediaInfo map[string]any, name string, p releasename.R
 		delete(mediaInfo, RecordedQualityKey)
 	}
 }
-
-// RecordedName is the name a file just placed is judged by: with the quality
-// it took from its download, when it took one, as on every later look.
-func RecordedName(name string, mediaInfo map[string]any) string {
-	if mediaInfo[RecordedQualityKey] == nil {
-		return name
-	}
-	return JudgeName(name, mediaInfo)
-}

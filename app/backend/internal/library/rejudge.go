@@ -105,6 +105,63 @@ func (s *Service) RecheckAdoptedPoints(ctx context.Context) (int, error) {
 	})
 }
 
+// RecheckTrackPoints runs once per install. Good enough points used to be
+// counted from the name alone, so a file that reaches them with its audio
+// tracks or size stayed marked "better copy wanted". Only marked files are
+// judged again: no search starts because of it.
+func (s *Service) RecheckTrackPoints(ctx context.Context) (int, error) {
+	const key = "track_points_rechecked"
+	if database.SettingOr(ctx, s.Store.Read(), "this_app", key, "") != "" {
+		return 0, nil
+	}
+	sets, err := database.Select[mediafiles.PickRules](ctx, s.Store.Read(), "pick_rules", "1=1 ORDER BY id")
+	if err != nil {
+		return 0, err
+	}
+	var ids []int64
+	for _, p := range sets {
+		if p.Body.GoodEnoughPoints == nil {
+			continue
+		}
+		vs, err := mediafiles.VersionIDsWithPickRules(ctx, s.Store.Read(), p.ID)
+		if err != nil {
+			return 0, err
+		}
+		ids = append(ids, vs...)
+	}
+	return s.repairVersions(ctx, ids, key, func(tx *sql.Tx, id int64) (int, error) {
+		var v mediafiles.Version
+		if err := database.Get(ctx, tx, "versions", id, &v); errors.Is(err, database.ErrNotFound) {
+			return 0, nil
+		} else if err != nil {
+			return 0, err
+		}
+		var t mediafiles.Title
+		if err := database.Get(ctx, tx, "titles", v.TitleID, &t); err != nil {
+			return 0, err
+		}
+		var pr mediafiles.PickRules
+		if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
+			return 0, err
+		}
+		slots, err := mediafiles.MarkedSlots(ctx, tx, v.ID)
+		if err != nil {
+			return 0, err
+		}
+		changed := 0
+		for _, sl := range slots {
+			// Only a Slot that looks already may keep looking.
+			keep := t.KeepUpToDate && sl.State == mediafiles.SlotBetterWanted
+			changes, err := goodEnoughSlotsTx(ctx, tx, v, t, pr, []mediafiles.Slot{sl}, keep, domain.System)
+			if err != nil {
+				return 0, err
+			}
+			changed += len(changes)
+		}
+		return changed, nil
+	})
+}
+
 // rejudgeVersions reads the quality of each Version's files again (adopted
 // ones only unless all), then marks the setting done.
 func (s *Service) rejudgeVersions(ctx context.Context, versionIDs []int64, all bool, setting string) (int, error) {

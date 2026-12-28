@@ -731,7 +731,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 				if err != nil {
 					return err
 				}
-				ge := mediafiles.ReachesGoodEnough(release, pr.Body)
+				ge := mediafiles.OwnedFileReachesGoodEnough(*file, release, v, t, pr.Body)
 				state, why := mediafiles.SlotInLibrary, "adopted from "+a.FolderName
 				if !ge && v.KeepUpToDate && t.KeepUpToDate {
 					state, why = mediafiles.SlotBetterWanted, "adopted below good enough, so a better copy is sought"

@@ -190,7 +190,7 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 			if err := mediafiles.SetReleaseNameTx(ctx, tx, id, release); err != nil {
 				return err
 			}
-			ge := mediafiles.ReachesGoodEnough(release, pr.Body)
+			ge := mediafiles.OwnedFileReachesGoodEnough(mediafiles.File{RelativePath: f.Path, Size: f.Size}, release, v, t, pr.Body)
 			state, why := mediafiles.SlotInLibrary, "linked to its album folder by hand"
 			if !ge && v.KeepUpToDate && t.KeepUpToDate {
 				state, why = mediafiles.SlotBetterWanted, "linked by hand below good enough, so a better copy is sought"

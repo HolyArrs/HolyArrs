@@ -639,7 +639,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 					newFiles[o.ID] = id
 				}
 			}
-			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), p.Group.Value, f.MediaInfo, ver, ti, pr.Body)
+			ge, holdsAudio := mediafiles.ImportedFile(*f, name, ver, ti, pr.Body)
 			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
 				short, shortWhy = append(short, f.SlotIDs...), why
 			}

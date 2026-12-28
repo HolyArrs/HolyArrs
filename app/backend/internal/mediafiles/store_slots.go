@@ -218,3 +218,10 @@ func ChosenForRelease(ctx context.Context, q database.Querier, slotID, releaseID
 	return q.QueryRowContext(ctx, `SELECT count(*) FROM slots WHERE id = ? AND state = 'chosen' AND chosen_release_id = ? AND created_at = ?`,
 		slotID, releaseID, createdAt).Scan(&n) == nil && n > 0
 }
+
+// MarkedSlots are a Version's Slots whose File is not marked good enough and
+// that are not already handling a release.
+func MarkedSlots(ctx context.Context, q database.Lister, versionID int64) ([]Slot, error) {
+	return database.Select[Slot](ctx, q, "slots", `version_id = ? AND state IN ('in_library', 'better_wanted') AND good_enough = 0
+		AND file_id IS NOT NULL AND active_download_id IS NULL AND held_release_id IS NULL`, versionID)
+}

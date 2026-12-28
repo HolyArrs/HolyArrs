@@ -108,16 +108,26 @@ func ScoreOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody
 
 // OwnedFileReachesGoodEnough is OwnedReachesGoodEnoughFor for File f.
 func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules PickRulesBody) bool {
-	return ownedReachesGoodEnough(name, f.MediaInfo, f.ReleaseGroup(), v, t, rules)
+	return ownedReachesGoodEnough(name, f, v, t, rules)
+}
+
+// fileReaches says whether File f reaches good enough by its name and indexer
+// flags, or by the step and points shown for it (CurrentOfOwnedFile), which
+// also count its audio tracks and size. Those only ever add: by the shown
+// points alone, every dub a "not original" trait takes points from would be
+// searched again.
+func fileReaches(name string, f File, v Version, t Title, rules PickRulesBody) bool {
+	return reachesGoodEnough(JudgeName(name, f.MediaInfo), f.ReleaseGroup(), SourceFlags(f.MediaInfo), t, rules) ||
+		currentReaches(CurrentOfOwnedFile(f, name, v, t, rules), rules)
 }
 
 // ImportedFile judges a file just placed: whether it is good enough, and
-// whether it holds the audio it is wanted for. As on every later look, its own
-// tracks (facts) say the latter, not the languages its name claims, and group
-// is the one stored on the File, read when name names none.
-func ImportedFile(name, group string, facts map[string]any, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
-	holdsAudio = fileMeetsLanguage(name, facts, v, t, rules)
-	return holdsAudio && reachesGoodEnough(name, group, SourceFlags(facts), t, rules), holdsAudio
+// whether it holds the audio it is wanted for. As on every later look, f is
+// the File as it is stored, and its tracks say the latter, not the languages
+// name claims.
+func ImportedFile(f File, name string, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
+	holdsAudio = fileMeetsLanguage(JudgeName(name, f.MediaInfo), f.MediaInfo, v, t, rules)
+	return holdsAudio && fileReaches(name, f, v, t, rules), holdsAudio
 }
 
 // fileMeetsLanguage is meetsLanguage for a file with this name and inspected

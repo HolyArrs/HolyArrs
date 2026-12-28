@@ -270,15 +270,16 @@ func ReachesGoodEnoughFor(releaseName string, t Title, rules PickRulesBody) bool
 // reachesGoodEnough is ReachesGoodEnoughFor with the group stored on the
 // File (withGroup) and the indexer flags of the Release it came from.
 func reachesGoodEnough(releaseName, group string, flags []string, t Title, rules PickRulesBody) bool {
-	p := releasename.Parse(releaseName, hintsFor(rules))
-	p.SourceFlags = flags
-	withTitle(&p, t)
-	withGroup(&p, group)
-	idx := rankStep(rules, stepIndex(rules, StepFor(p)))
+	return currentReaches(currentOfTitleFile(releaseName, group, flags, 0, time.Time{}, nil, t, rules), rules)
+}
+
+// currentReaches says whether a copy's step and points reach good enough.
+func currentReaches(cur Current, rules PickRulesBody) bool {
+	idx := rankStep(rules, stepIndex(rules, cur.Step))
 	if idx < 0 || idx < stepIndex(rules, rules.GoodEnoughAt) {
 		return false
 	}
-	return rules.GoodEnoughPoints == nil || sumPoints(p, rules) >= *rules.GoodEnoughPoints
+	return rules.GoodEnoughPoints == nil || cur.Points >= *rules.GoodEnoughPoints
 }
 
 // CurrentOf describes a File already in the Library from its release name,

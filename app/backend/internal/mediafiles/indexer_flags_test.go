@@ -52,7 +52,7 @@ func TestIndexerFlagTraits(t *testing.T) {
 		min := 50
 		rules.GoodEnoughPoints = &min
 		want := c.want >= min
-		if got, _ := ImportedFile(name, "", info, Version{}, Title{}, rules); got != want {
+		if got, _ := ImportedFile(f, name, Version{}, Title{}, rules); got != want {
 			t.Errorf("import with %v: good enough %v, want %v", c.flags, got, want)
 		}
 		if got := OwnedFileReachesGoodEnough(f, name, Version{}, Title{}, rules); got != want {
