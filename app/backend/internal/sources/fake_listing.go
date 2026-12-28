@@ -212,14 +212,13 @@ func (it *Item) alsoFake(o Item) {
 	}
 }
 
-// noMedia says a magnet's name is a program, or for a movie or a show an archive.
+// noMedia says a magnet's name is a program, or for a movie or a show an
+// archive. ".com" is left out: names end in a site's address.
 func noMedia(name, kind string) string {
+	ext := strings.ToLower(path.Ext(name))
 	archive, _ := importer.ArchiveKind(name)
-	packed := kind != "artist" && (archive != "" || strings.EqualFold(path.Ext(name), ".rar"))
-	p := releasename.Parse(name, releasename.Hints{})
-	// "Movie.2019.www.site.com" ends in a site's address.
-	program := p.Has("executable") && (!strings.EqualFold(path.Ext(name), ".com") || p.Has("double_extension"))
-	if !packed && !program {
+	packed := kind != "artist" && (archive != "" || ext == ".rar")
+	if !packed && !slices.Contains([]string{".exe", ".scr", ".msi", ".bat", ".cmd", ".lnk", ".js", ".vbs", ".ps1"}, ext) {
 		return ""
 	}
 	return fmt.Sprintf("its magnet link leads to %q, not to media", name)
