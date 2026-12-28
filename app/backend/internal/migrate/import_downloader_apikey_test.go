@@ -71,8 +71,12 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	}
 	it := Item{Key: "downloader:http://10.0.0.5:8090", Name: "qBittorrent", Needs: "your password", Downloader: &DownloaderPlan{Adapter: "qbittorrent", URL: "http://10.0.0.5:8090", Username: "radarr"}}
 	r := start()
-	if got, why := r.one(GroupDownloaders, it); got != ResCreated || r.needsOf(it) != "your password" {
-		t.Fatal(got, why, r.needsOf(it))
+	if got, why := r.one(GroupDownloaders, it); got != ResCreated || r.needsAfter(it, got) != "your password" {
+		t.Fatal(got, why, r.needsAfter(it, got))
+	}
+	// Imported again with still no password: it still asks for it.
+	if got, why := start().one(GroupDownloaders, it); got != ResAlready || r.needsAfter(it, got) != "your password" {
+		t.Fatal(got, why, r.needsAfter(it, got))
 	}
 	if err := secretsfile.SaveMoveCredential(ctx, l.st, v, string(QBittorrent), secretsfile.MoveCredential{Address: "http://10.0.0.5:8090", Username: "admin", Password: "typed-pass"}, by); err != nil {
 		t.Fatal(err)

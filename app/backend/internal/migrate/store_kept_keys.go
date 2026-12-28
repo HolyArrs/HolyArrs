@@ -75,6 +75,20 @@ func (r *run) needsOf(it Item) string {
 	return it.Needs
 }
 
+// needsAfter is what an item's line still asks for once it had its turn: what
+// a new row waits for, or the key a Downloader brought earlier never got.
+func (r *run) needsAfter(it Item, res string) string {
+	switch {
+	case res == ResCreated || res == ResCreate:
+		return r.needsOf(it)
+	case res == ResAlready && it.Downloader != nil:
+		if h := r.sameDownloaderRow(it.Downloader); h != nil && h.SecretRef == nil && h.State == "disabled" {
+			return r.needsOf(it)
+		}
+	}
+	return ""
+}
+
 // markKeptKeys leaves a Downloader whose key is kept out of what the plan
 // asks for. Run after PlanHash, which stays what the import computes.
 func (m *Mover) markKeptKeys(ctx context.Context, p *Plan) {
