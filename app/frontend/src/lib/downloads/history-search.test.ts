@@ -122,10 +122,13 @@ describe('search look rows', () => {
 		expect(rowExtra(passed, rowStep(passed))).toBe(`1080p · ${note}`);
 		const decide = one(ev('needs_decision', { Data: { reason: 'nothing could be placed; look at the import plan' } }));
 		expect(rowExtra(decide, rowStep(decide))).toBe('Nothing could be placed');
+		// It waits for a choice (amber); only a real failure is red.
+		expect(rowStep(decide)).toMatchObject({ failed: true, needs: true });
 		const gone = one(ev('file_missing', { Data: {} }));
 		expect(rowExtra(gone, rowStep(gone))).toBe('File missing');
 		const placed = one(ev('import_failed', { Data: {} }));
 		expect(rowExtra(placed, rowStep(placed))).toBe('Nothing could be placed');
+		expect(rowStep(placed).needs).toBeUndefined();
 		const imp = dl(ev('import_done', { Data: { size_bytes: 2_000_000_000 } }), ev('download_sent'));
 		expect(rowExtra(imp, rowStep(imp))).toMatch(/GB/);
 		// A past download brought from an old app says where it came from.

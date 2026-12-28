@@ -173,7 +173,7 @@
 			{ value: 'sabnzbd' as const, name: 'SABnzbd', badge: 'SB', hue: 45, hint: t('settings.downloaders.mostUsed') },
 			{ value: 'nzbget' as const, name: 'NZBGet', badge: 'NG', hue: 140 }
 		] },
-		{ id: 'builtin', title: 'HolyArrs Built-in', tiles: [
+		{ id: 'builtin', title: t('settings.downloaders.builtInHead'), tiles: [
 			{ value: 'holyarrs-torrent' as const, name: 'HolyArrs Torrent', badge: 'HT', hue: 160 },
 			{ value: 'holyarrs-usenet' as const, name: 'HolyArrs Usenet', badge: 'HU', hue: 160 },
 			{ value: 'holyarrs-soulseek' as const, name: 'HolyArrs Soulseek', badge: 'HS', hue: 160 },
@@ -768,7 +768,7 @@
 	.dl .ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: calc(10px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text); }
 	.top { display: flex; align-items: center; gap: 8px; min-width: 0; }
 	.name { font: 600 15px/1.3 var(--font-ui); letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.sub { margin-top: 3px; color: var(--text-muted); font: 400 13px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.sub { margin-top: 3px; color: var(--text-muted); font: 400 13px/1.3 var(--font-ui); min-width: 0; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
 	.facts { margin-top: 2px; color: var(--text-muted); font: 400 12px/1.35 var(--font-ui); }
 	.num { display: flex; justify-content: flex-start; min-width: 0; align-items: baseline; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.num b { font: 600 15px/1 var(--font-ui); } .num small { color: var(--text-muted); font: 400 12px/1 var(--font-ui); }

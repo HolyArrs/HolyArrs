@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: telefonoko orri txukunagoak, deskonprimitze seguruagoa.** Pluginen botoiak, ordenatzeko botoiak, musika zerrenda eta Arakatu atalaren trailerra hobeto sartzen dira telefonoan, eta deskargek leku librea itxaroten dute deskonprimitu aurretik. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 hizkuntza, garbiketa-arau seguruagoak eta liburutegi handi azkarragoak.** Garbiketa-arauek ez dute ezer ezabatzen unitate bat deskonektatuta edo multimedia-zerbitzari bat eskuraezin dagoen bitartean. Liburutegi handiak azkarrago irekitzen eta korritzen dira, eta indexatzaile berriak berez agertzen dira orain. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >

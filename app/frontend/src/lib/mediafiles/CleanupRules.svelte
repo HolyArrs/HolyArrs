@@ -228,7 +228,7 @@
 				<div class="cond-row">
 					<label class="cond">
 						<span class="words">{t('mediafiles.cleanup.grace')}</span>
-						<span class="days"><input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} /></span>
+						<span class="days"><input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} required /></span>
 					</label>
 				</div>
 				<div class="cond-row">

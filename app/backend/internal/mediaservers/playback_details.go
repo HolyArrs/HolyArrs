@@ -2,10 +2,10 @@ package mediaservers
 
 import (
 	"context"
-	"database/sql"
 	"regexp"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -113,7 +113,7 @@ func (p plexPlayback) details(media plexPlaybackMedia, part plexPlaybackPart) st
 
 // Match a file using the same path mapping that HolyArrs uses to tell
 // Plex about an import. The path sent by Plex is only compared as text.
-func bindPlaybackFile(ctx context.Context, q *sql.Tx, server domain.MediaServer, entry *PlaybackEntry) error {
+func bindPlaybackFile(ctx context.Context, q database.Lister, server domain.MediaServer, entry *PlaybackEntry) error {
 	if entry.SourcePart == "" {
 		return nil
 	}

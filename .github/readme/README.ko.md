@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: 더 깔끔한 휴대폰 화면, 더 안전한 압축 해제.** 플러그인 버튼, 정렬 버튼, 음악 목록, 탐색 예고편이 휴대폰에 더 잘 맞고, 다운로드는 압축을 풀기 전에 빈 공간을 기다립니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 언어는 100개, 정리 규칙은 더 안전하게, 큰 라이브러리는 더 빠르게.** 드라이브나 미디어 서버에 연결할 수 없는 동안에는 정리 규칙이 아무것도 삭제하지 않고 기다립니다. 큰 라이브러리는 더 빨리 열리고 스크롤도 빨라졌으며, 새 인덱서 사이트는 이제 저절로 나타납니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

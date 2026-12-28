@@ -5,12 +5,15 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"os"
+	"slices"
 	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -84,10 +87,10 @@ func Deref(p *int) int {
 }
 
 // mountWarning says a Library folder looks like a dropped mount: it is
-// empty while the Library knows files in it. Scanning it would find
-// nothing to adopt.
-func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, entries int) string {
-	if entries > 0 {
+// empty, but for the hidden file HolyArrs keeps there, while the Library knows
+// files in it. Scanning it would find nothing to adopt.
+func MountWarning(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, ents []os.DirEntry) string {
+	if slices.ContainsFunc(ents, func(e os.DirEntry) bool { return !importer.IsMarker(e.Name()) }) {
 		return ""
 	}
 	var n int
@@ -282,6 +285,7 @@ const StepSearchShow = "search_show"
 // search and the show Jobs. The shows package fills them in with UseShows.
 type ShowParts interface {
 	Refresh(ctx context.Context, titleID int64, by domain.Actor, jobID *int64) (RefreshOutcome, error)
+	ChangeMatch(ctx context.Context, titleID int64, id string, by domain.Actor) error
 	PlanAdopt(ctx context.Context, folderID int64, after string) (AdoptPlan, error)
 	AdoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, by domain.Actor) (AdoptResult, error)
 	RecordFound(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error)
@@ -315,6 +319,7 @@ type noShows struct{}
 func (noShows) Refresh(context.Context, int64, domain.Actor, *int64) (RefreshOutcome, error) {
 	return RefreshOutcome{}, ErrNoShows
 }
+func (noShows) ChangeMatch(context.Context, int64, string, domain.Actor) error { return ErrNoShows }
 func (noShows) PlanAdopt(context.Context, int64, string) (AdoptPlan, error) {
 	return AdoptPlan{}, ErrNoShows
 }

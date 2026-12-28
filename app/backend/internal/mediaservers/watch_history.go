@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -71,11 +72,18 @@ func (p *watchPass) list() []watchRow {
 // or too-big page keeps the rows of its last whole pass.
 func (l *Linker) ReadWatchHistory(ctx context.Context) error {
 	ctx = background(ctx)
-	l.reading.Lock()
+	for !l.reading.TryLock() { // another read is going
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(250 * time.Millisecond):
+		}
+	}
 	defer l.reading.Unlock()
 	if !WatchHistoryOn(ctx, l.Store.Read()) {
 		return nil
 	}
+	ctx = withMatchGen(ctx, l.Store.Read())
 	ms, err := enabledServers(ctx, l.Store.Read())
 	if err != nil {
 		return err
@@ -188,6 +196,29 @@ func (l *Linker) ReadWatchHistorySoon() {
 			}
 		})
 	}()
+}
+
+// readWatchFirst reads the watch history before a run of rules that use it,
+// when the last read is not from just now: this app or a server was off, and
+// the next scheduled read may come after the run. When a server cannot be
+// read, its old rows count until they are watchStale.
+func (c *Cleanup) readWatchFirst(ctx context.Context) {
+	l, q := c.linker.Load(), c.Store.Read()
+	if l == nil || !WatchHistoryOn(ctx, q) {
+		return
+	}
+	rules, err := listCleanupRules(ctx, q)
+	if err != nil || !slices.ContainsFunc(rules, func(r CleanupRule) bool { return r.State == "on" && readsWatch(r) }) {
+		return
+	}
+	if why, err := watchHistoryOld(ctx, q, c.now(), keptFresh); err == nil && why == "" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute) // imports wait behind this Job
+	defer cancel()
+	if err := l.ReadWatchHistory(ctx); err != nil {
+		log.Printf("clean-up rules: watch history: %v", err)
+	}
 }
 
 // Watched sums what each account watched, most plays first. An account

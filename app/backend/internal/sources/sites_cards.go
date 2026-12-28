@@ -16,16 +16,6 @@ import (
 // Sites read through a site card: the card says how to ask and where each
 // value sits, and the calls go out under the Source's own network rules.
 
-// cardSite is the add form's entry for a carded site.
-func cardSite(id string) Site {
-	c := cards.Current()[id]
-	if c == nil {
-		return Site{}
-	}
-	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, Kinds: c.Kinds,
-		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}
-}
-
 // queryKinds are the card kinds a call is for: the one a search wants, or
 // for the newest list those the Source's categories name (all when none).
 func queryKinds(card *cards.Card, q Query) []string {

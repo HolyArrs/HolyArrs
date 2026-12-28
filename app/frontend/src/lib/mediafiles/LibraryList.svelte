@@ -38,7 +38,7 @@
 	import { partOff } from './parts.svelte.ts';
 	import { buildEntries, buildEntryIndexes, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry } from './library-view.ts';
 	import { needsAttention, barOf, flipFrom, posterNote, posterYear } from './poster.ts';
-	import { columnSort, columnsFor, fitColumns, progressOf, sortName, sortsFor, tableMinWidth, type Column } from './table.ts';
+	import { columnSort, columnsFor, fitColumns, rowTitleFloor, progressOf, sortName, sortsFor, tableMinWidth, type Column } from './table.ts';
 	import { artName, slotKind } from './title-page.ts';
 	import { boxWidth } from '#lib/ui/box-width.ts';
 	import { t as tr } from '#lib/core/i18n/i18n.svelte.ts';
@@ -71,17 +71,17 @@
 	const actsW = $derived(12 + (touchActs ? 48 : 0));
 	const factCols = $derived(chosenCols.filter((c) => c.id !== 'status'));
 	const rowStatus = $derived(kind === 'all' || chosenCols.some((c) => c.id === 'status'));
-	const rowW = (c: Column) => colPx(c);
 	// All mixes kinds, so its rows show the status, and the score only while sorted by it.
 	const rowPool = $derived(kind === 'all' ? [columnsFor('movie')[0], ...factCols.filter((c) => c.id === 'score' && sort.key === 'score')] : chosenCols);
-	const rowFit = $derived.by(() => {
-		const room = listWidth - 10 - 52 - 120 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
-		const fit = fitColumns(rowPool, room, rowW);
-		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW) : fit;
-	});
-	const rowCols = $derived(rowFit.shown);
+	const sortedCol = $derived(rowPool.find((c) => columnSort[c.id] === sort.key)?.id);
+	const fitRows = (title: number) => {
+		const fit = (mark: number) => fitColumns(rowPool, listWidth - 10 - 52 - title - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0) - mark, colPx, 12, sortedCol);
+		return fit(0).cut.length ? fit(28 + 12) : fit(0);
+	};
+	const rowTitle = $derived(rowStatus ? rowTitleFloor((w) => fitRows(w).shown.some((c) => c.id === 'status')) : 190);
+	const rowFit = $derived(fitRows(rowTitle)), rowCols = $derived(rowFit.shown);
 	const rowCut = $derived(rowFit.cut.length);
-	const factsTpl = $derived([...rowCols.map((c) => `${rowW(c)}px`), ...(rowCut ? ['28px'] : [])].join(' ') || '0px');
+	const factsTpl = $derived([...rowCols.map((c) => `${colPx(c)}px`), ...(rowCut ? ['28px'] : [])].join(' ') || '0px');
 	$effect(() => {
 		const ids = phone || kind === 'all' ? [] : (view === 'rows' ? rowFit.cut : view === 'table' ? chosenCols.slice(shownCols.length) : []).map((c) => c.id);
 		if (ids.join() !== cutIds.join()) cutIds = ids;
@@ -111,7 +111,7 @@
 	};
 
 	// Posters are laid out in whole rows, so they are drawn a row at a time near the screen, like the other views' rows.
-	let vw = $state(1280);
+	let vw = $state(typeof window === 'undefined' ? 1280 : window.innerWidth);
 	const narrow = $derived(vw < 640);
 	const gapX = $derived(narrow ? 12 : 18);
 	const gapY = $derived(narrow ? 18 : 26);
@@ -385,7 +385,7 @@
 			</ul>
 			</div>
 		{:else}
-			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} style="--acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
+			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} style="--row-title: {rowTitle}px; --acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
 				{#if view === 'rows' && !phone}
 					<div class="lh" role="presentation" style="--facts: {factsTpl}">
 						{#if selecting}<span></span>{/if}
@@ -607,8 +607,8 @@
 	.with-rail { min-width: 0; }
 	.with-rail.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 12px; align-items: start; }
 	/* Rows: a ledger. 54 px a title, a small poster, the name and year, the kept bell, the status with its colour dot, three facts, the actions. */
-	.lh, .lr { display: grid; grid-template-columns: 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
-	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(120px, 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
+	.lh, .lr { display: grid; grid-template-columns: 52px minmax(var(--row-title, 190px), 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
+	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(var(--row-title, 190px), 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
 	.lk { display: flex; }
 	.lsel { display: grid; place-items: center; padding-inline-start: 10px; }
 	.lr { position: relative; }

@@ -6,26 +6,28 @@
 	let { Hub, Sheet, flagSvg }: { Hub: Component<any, any, any>; Sheet: Component<any, any, any>; flagSvg: (code: string) => string } = $props();
 	let addOpen = $state(false);
 	import Icon from '../ui/Icon.svelte';
+	import ExperimentalBadge from './ExperimentalBadge.svelte';
 	import LoadError from '../ui/LoadError.svelte';
 	import { SkSettings } from '../ui/sk/index.ts';
 	import { api } from '../core/api.ts';
-	import { t } from '../core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '../core/i18n/i18n.svelte.ts';
+	import { serverWords } from '../core/i18n/server-words.ts';
 	import { to } from '../core/paths.ts';
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { addSite, siteFacts } from './add-site.ts';
-	import { allSites, siteTaken } from './api.ts';
+	import { allSites, siteTaken, type SiteChoice } from './api.ts';
+	import { followSites, loadSites, siteList, type SiteCheck } from './site-list.svelte.ts';
 	import type { SourceView } from './types.ts';
 
 	// null until the Sources are read, so an added site never shows Add first.
 	let have = $state<SourceView[] | null>(null);
 	let error = $state('');
 	let adding = $state('');
-	const sites = allSites();
+	const sites = $derived(allSites());
 	// What the indexers website shows beside each site: its line, its languages and its last check there.
-	type Check = { ok: boolean; code: number; at: string };
-	let facts = $state<Record<string, { about: string; languages: string[] }>>({});
-	let checks = $state<Record<string, Check>>({});
+	const facts = $derived(siteList.facts);
+	const checks = $derived(siteList.checks);
 	const flagOf = (c: string) => flagSvg(c === 'zh' ? 'zh-cn' : c);
 	const kinds = $derived([
 		{ id: 'movie', icon: 'film', label: t('settings.sources.movies') },
@@ -36,19 +38,19 @@
 	] as const);
 	// As on the website: a site that turned the check away (401, 403, 429) is up but limited.
 	type Now = 'up' | 'limited' | 'down' | 'unknown';
-	const nowOf = (c?: Check): Now => (!c ? 'unknown' : !c.ok ? 'down' : [401, 403, 429].includes(c.code) ? 'limited' : 'up');
+	const nowOf = (c?: SiteCheck): Now => (!c ? 'unknown' : !c.ok ? 'down' : [401, 403, 429].includes(c.code) ? 'limited' : 'up');
 	const nowWord = (n: Now) => t(`sources.sites.now.${n}`);
-	const accessOf = (s: (typeof sites)[number]) => (s.key ? 'private' : 'open');
+	const accessOf = (s: SiteChoice) => (s.key ? 'private' : 'open');
 	const langsOf = (id: string) => facts[id]?.languages ?? ['en'];
-	const langName = (c: string) => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }).of(c) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } };
-	const has = (s: (typeof sites)[number], k: string) => (s.kinds as readonly string[]).includes(k);
+	const langName = (c: string) => { try { return new Intl.DisplayNames([appLocale() ?? 'en'], { type: 'language' }).of(c) ?? c.toUpperCase(); } catch { return c.toUpperCase(); } };
+	const has = (s: SiteChoice, k: string) => s.kinds.includes(k);
 	// Click a heading to sort by it, again to turn the order round; the Sort menu's Name and first order still work.
 	let sortBy = $state('name');
 	let dir = $state(1);
 	const items = $derived.by(() => {
 		const out = sites.map((s) => {
 			const mine = have ? siteTaken(s, have) : undefined;
-			return { key: s.id, name: s.name, about: facts[s.id]?.about || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, now: nowOf(checks[s.id]), check: checks[s.id] };
+			return { key: s.id, name: s.name, about: serverWords(facts[s.id]?.about) || siteFacts(s), mark: s.name.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2).toUpperCase(), group: t(mine ? 'migrate.added' : 'sources.suggest.notAdded'), fact: host(s.url), installed: !!mine, site: s, mine, note: facts[s.id]?.experimental ? `${t('sources.sites.experimental')}. ${t('sources.sites.experimentalTip')}` : '', now: nowOf(checks[s.id]), check: checks[s.id] };
 		});
 		const order: Record<string, number> = { up: 0, limited: 1, unknown: 2, down: 3, open: 0, signup: 1, private: 2 };
 		const val = (i: (typeof out)[number]): string | number =>
@@ -86,7 +88,7 @@
 	}
 	function checkTip(i: (typeof items)[number]) {
 		const c = i.check;
-		if (!c) return t('sources.sites.nowTip.unknown');
+		if (!c) return nowWord('unknown');
 		const h = Math.floor((Date.now() - Date.parse(c.at)) / 36e5);
 		const when = h < 1 ? t('sources.sites.checkedRecently') : h === 1 ? t('sources.sites.checkedHour') : t('sources.sites.checked', { n: h });
 		return `${nowWord(i.now)} · ${c.code || t('sources.sites.noAnswer')}\n${when}`;
@@ -94,26 +96,28 @@
 	function host(url: string) {
 		return url ? new URL(url).hostname.replace(/^www\d*\./, '') : '';
 	}
+	const seen = () => JSON.stringify([have, siteList]);
 	async function refresh() {
-		const before = JSON.stringify([have, facts, checks]);
-		await load();
+		const before = seen();
+		await load(true);
 		if (error) return void toasts.push(error, 'fail');
-		const changed = JSON.stringify([have, facts, checks]) !== before;
+		const changed = seen() !== before;
 		toasts.push(t(changed ? 'plugins.listUpdated' : 'plugins.listSame'), changed ? 'ok' : 'info');
 	}
 
-	async function load() {
+	async function load(look = false) {
 		try {
-			const [mine, known] = await Promise.all([api.get<{ sources: SourceView[] }>('/sources'), api.get<{ facts?: typeof facts; status?: typeof checks }>('/sources/sites').catch(() => ({}) as { facts?: typeof facts; status?: typeof checks })]);
+			const [mine] = await Promise.all([api.get<{ sources: SourceView[] }>('/sources'), loadSites(look)]);
 			have = mine.sources;
-			facts = known.facts ?? {};
-			checks = known.status ?? {};
 			error = '';
 		} catch (err) {
 			error = plainMessage(err);
 		}
 	}
-	onMount(load);
+	onMount(() => {
+		void load();
+		return followSites();
+	});
 
 	async function add(id: string) {
 		if (adding) return;
@@ -142,7 +146,7 @@
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 				<li class="cols" data-testid="site-row" data-id={i.key} onclick={(e) => { if (!(e.target as Element).closest('.st, .open')) show(i); }}>
 					<button type="button" class="open" aria-label={t('plugins.openDetails', { name: i.name })} onclick={() => show(i)}></button>
-					<span class="own"><b>{i.name}</b><span class="about" title={i.about}>{i.about}</span></span>
+					<span class="own"><span class="nm"><b>{i.name}</b>{#if i.note}<ExperimentalBadge />{/if}</span><span class="about" title={i.about}>{i.about}</span></span>
 					<span class="c kinds">{#each kinds as k (k.id)}{@const on = has(i.site, k.id)}<span class:off={!on} aria-hidden="true" title={k.label}><Icon name={k.icon} size={16} /></span>{#if on}<span class="sr">{k.label}</span>{/if}{/each}</span>
 					<span class="c langs">{#each few as c (c)}<span class="lg" title={langName(c)}><svg viewBox="0 0 30 20" aria-hidden="true">{@html flagOf(c)}</svg>{c.toUpperCase()}</span>{:else}<span class="lg">{t('sources.sites.anyLanguage')}</span>{/each}{#if all.length > few.length}{@const rest = all.filter((c) => !few.includes(c)).map(langName).join(', ')}<span class="lg more" title={rest} aria-label={rest}>+{all.length - few.length}</span>{/if}</span>
 					<span class="c mid" title={t('sources.sites.proto.torrent')}><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" /><path d="M5 8h4M15 8h4" /></svg><span class="sr">{t('sources.sites.proto.torrent')}</span></span>
@@ -178,7 +182,7 @@
 	/>
 <Sheet bind:open={addOpen} kind="indexer" />
 {:else if error}
-	<LoadError hasData={false} message={error} onretry={load} />
+	<LoadError hasData={false} message={error} onretry={() => load()} />
 {:else}
 	<SkSettings rows={2} />
 {/if}
@@ -211,13 +215,14 @@
 	li > .st, li > .mid, li > .langs { pointer-events: auto; }
 	li > .st { display: inline-flex; justify-content: flex-end; }
 	.own { min-width: 0; }
-	.own b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-headline); font-size: 15px; }
+	.nm { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+	.nm :global(.ui-badge) { flex: none; pointer-events: auto; }
+	.own b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--t-headline); font-size: 15px; }
 	.about { display: block; overflow: hidden; margin-top: 2px; color: var(--text-muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 	.kinds { display: flex; justify-content: center; gap: 8px; }
 	.kinds .off { opacity: 0.2; }
 	.langs { display: flex; justify-content: center; gap: 6px; min-width: 0; overflow: hidden; }
-	.lg { flex: none; }
-	.lg { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 11px; font-weight: 600; }
+	.lg { display: inline-flex; align-items: center; gap: 4px; flex: none; border: 1px solid var(--line-strong); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.lg svg { width: 18px; height: 12px; border-radius: 2px; }
 	.mid { display: flex; justify-content: center; color: var(--text-muted); }
 	.pi { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
