@@ -235,7 +235,7 @@
 	@media (hover: hover) { .pb:hover:not(:disabled) { background: rgb(var(--ink-rgb, 255 255 255) / 0.12); } }
 	.pills { display: flex; gap: 6px; }
 	/* Sources and Downloads rows: the Parts row height, never stretched to fill the card (two apps stay two short rows). */
-	:global(.card.bring) > .apps[data-testid='tool-rows']:not(.tiles), :global(.sheet.glass > .card.bring) > .apps[data-testid='tool-rows']:not(.tiles) { flex: 0 0 auto; grid-auto-rows: 82px; align-content: start; }
+	:global(.card.bring) > .apps[data-testid='tool-rows']:not(.tiles), :global(.sheet.glass > .card.bring) > .apps[data-testid='tool-rows']:not(.tiles) { flex: 0 0 auto; grid-auto-rows: minmax(82px, auto); align-content: start; }
 	/* Manage and Add another: one fixed look on every step (Parts, Sources, Downloads), whatever size the row's own text is. */
 	.pills .pb, :global(.card.bring) .pills .pb { min-height: 40px; height: 40px; padding: 0 16px; border-radius: var(--r-btn); border: 1px solid var(--g-line-hover, var(--line-strong)); background: none; color: var(--ink, var(--text)); font: 600 14px/1 var(--font-ui); letter-spacing: 0; white-space: nowrap; }
 	/* Tiles (Sources): the apps side by side like the media servers, logo and name centred, tick in the corner. */

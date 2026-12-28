@@ -8,6 +8,7 @@ import { noSidewaysScroll, owner, signIn } from "../helpers/helpers.ts";
 const shots = process.env.SHOTS;
 
 async function bothWidths(page: Page, name: string) {
+  if (shots) await page.waitForTimeout(2500); // the loader has faded
   for (const [width, height] of [[390, 844], [1280, 900]] as const) {
     await page.setViewportSize({ width, height });
     await noSidewaysScroll(page);
@@ -37,6 +38,7 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await expect(page).toHaveURL(/step=choose/);
   await expect(page.locator("#move-primary")).toBeEnabled();
   await page.locator("#move-primary").click();
+  await page.getByRole("dialog", { name: "Import 1 item?" }).getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByTestId("done-result")).toContainText("Imported", { timeout: 30_000 });
   expect(await state()).toEqual(["admin paused"]);
 
@@ -54,6 +56,10 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await expect(row).toContainText(`127.0.0.1:${qbitPort}`);
   await expect(row).toHaveClass(/look/);
   await bothWidths(page, "setup-downloads");
+  // On a phone the buttons wrap under the name and stay inside the row.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const [box, button] = [await row.boundingBox(), await page.getByTestId("tool-qbittorrent-manage").boundingBox()];
+  expect(button!.y + button!.height).toBeLessThanOrEqual(box!.y + box!.height);
   await page.getByTestId("tool-qbittorrent-manage").click();
   await expect(page.getByRole("button", { name: "Resume: qBittorrent" })).toBeVisible();
   await bothWidths(page, "setup-manage");
