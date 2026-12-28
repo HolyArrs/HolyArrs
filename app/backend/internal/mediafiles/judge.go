@@ -254,10 +254,10 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	}
 	if len(cands) == 0 && !p.IsShow() {
 		r, bracketed := readAgain(p.Original)
-		native := strings.IndexFunc(p.Original, func(c rune) bool { return c > unicode.MaxLatin1 && unicode.IsLetter(c) }) >= 0
+		head, native := nativeHead(p.Original)
 		for i := range lib {
 			t := &lib[i]
-			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, p.Original)) {
+			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, head)) {
 				cands = append(cands, t)
 			}
 		}
@@ -580,6 +580,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	}
 
 	// 1. Match.
+	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	switch {
 	case set.Match.Title == nil:
 		v.add("match", "none", "fail", set.Match.Detail, 0)
@@ -592,7 +593,6 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("match", "title", "pass", set.Match.Detail, 0)
 	}
-	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	if v.failed() {
 		return v.refuse()
 	}

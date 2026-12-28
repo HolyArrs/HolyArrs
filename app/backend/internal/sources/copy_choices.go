@@ -129,6 +129,10 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 	if len(need) == 0 {
 		return v
 	}
+	// A "Dubbed" name is not in the original language, though the rest of this assumes it.
+	if len(p.Languages) == 0 && mediafiles.DubbedAway(p, original) && slices.Contains(need, original) {
+		return refuseCopyChoice(v, "audio_language_missing", "the name has no "+mediafiles.LanguageName(original)+" audio, which this Version needs")
+	}
 	have := slices.Clone(p.Languages)
 	unclear := p.Has("multi") && !p.Has("multi_known") || p.Has("dual") && len(have) == 0
 	// A MULTi the Source describes still carries the original audio next to its listed languages.

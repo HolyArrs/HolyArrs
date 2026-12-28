@@ -48,17 +48,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(waiting, id)
 		}
 	}
-	liveAny := false
-	for _, ss := range slots {
-		liveAny = liveAny || ss.live
-	}
+	liveAny := anyLive(slots)
 	if !dryRun && !liveAny && len(waiting) > 0 {
 		if err := reopenPack(ctx, im.Store, d.ID); err != nil {
 			return nil, err
 		}
 		return nil, ErrPackWaiting
 	}
-	if !dryRun && !liveAny {
+	if !dryRun && !liveAny && !im.doneEarly(ctx, d, dr, ti) {
 		return nil, im.noneLive(ctx, d, dr, early)
 	}
 	var lf mediafiles.LibraryFolder
@@ -157,6 +154,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
+		if err := im.joinWanted(ctx, showJoin{d: &d, dr: dr, t: &t, root: root, cands: cands, ver: ver, ti: ti, items: items, slotOf: slotOf, slots: slots, early: early, dryRun: dryRun, by: by}); err != nil {
+			return nil, err
+		}
 		t.videosComing, t.seen = videosComing(d, cands, early), seenCands(d)
 		t.oneVideo = videoFiles(cands)+t.videosComing == 1
 		plan = PlanEpisodes(cands, t)
@@ -275,7 +275,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
-		if why != "" && pack {
+		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
 			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
 				why, lower[i] = "", real
@@ -293,7 +293,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if len(olds[i]) > 0 {
+		if !fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) && len(olds[i]) > 0 {
 			id := olds[i][0].ID
 			plan[i].ReplacesFileID = &id
 		}

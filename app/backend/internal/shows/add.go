@@ -447,11 +447,21 @@ type SeasonVersion struct{ PartID, VersionID int64 }
 // episode kept up to date that is looking for a copy, in a show and
 // Version kept up to date, or with a Slot that wants its episode itself.
 func ShowSeasonsToSearch(ctx context.Context, db database.Lister, titleID int64) ([]SeasonVersion, error) {
+	return seasonsToSearch(ctx, db, titleID, "0")
+}
+
+// ShowSeasonsByHand is ShowSeasonsToSearch for a person's search, which also
+// looks for episodes whose files are gone from disk.
+func ShowSeasonsByHand(ctx context.Context, db database.Lister, titleID int64) ([]SeasonVersion, error) {
+	return seasonsToSearch(ctx, db, titleID, mediafiles.GoneSlotSQL)
+}
+
+func seasonsToSearch(ctx context.Context, db database.Lister, titleID int64, also string) ([]SeasonVersion, error) {
 	rows, err := db.QueryContext(ctx, `SELECT DISTINCT p.id, s.version_id FROM parts p JOIN items i ON i.part_id = p.id JOIN slots s ON s.item_id = i.id
 		JOIN titles t ON t.id = p.title_id JOIN versions v ON v.id = s.version_id
 		WHERE p.title_id = ? AND t.keep_up_to_date = 1 AND COALESCE(s.keep_up_to_date, v.keep_up_to_date = 1 AND p.keep_up_to_date = 1 AND i.keep_up_to_date = 1) = 1
 		AND i.dropped_at IS NULL
-		AND s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') ORDER BY p.number, s.version_id`, titleID)
+		AND (s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') OR `+also+`) ORDER BY p.number, s.version_id`, titleID)
 	if err != nil {
 		return nil, err
 	}

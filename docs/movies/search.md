@@ -95,6 +95,8 @@ HolyArrs turns these away with a plain reason and takes the next good release.
 | File kind | A program in the name (`movie.mkv.exe`), a password-locked archive, a sample or a disc image. |
 | At import | An empty file, a file far too small for its length, a download much smaller than its release said, or an MKV or MP4 video that is cut off or has lost its index (a download that stopped early). The release is turned down and the next one taken. |
 
+A movie or episode with no audio track at all (MKV, WebM or MP4) waits in Review, and a copy you already have stays in place. A silent film can be brought in from there by hand. Two settings below change this: with **Turn down fakes by size and file type** off it is imported unless the Version asks for a language, and with **Turn down downloads with the wrong audio** on it is turned down when the Version asks for a language. An episode that is also smaller than its pack says is turned down as a fake.
+
 A file HolyArrs cannot read is not called a fake. It waits for you on [Downloads](downloads.md).
 
 The cut-off check reads only the start and the structure of MKV, WebM and MP4 files. It does not find damage in the middle of a video, and files of other kinds are let through unchecked.
@@ -136,8 +138,8 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 | Check Indexer feeds every (minutes) | 10 to 120. 0 turns them off. | 15 | An Indexer limits requests. |
 | Turn down Releases posted before release | The early check. | On | Rarely. |
 | Hours a Release may be early | Grace for time zones, 0 to 720. | 24 | Good releases get turned away as early. |
-| Turn down fakes by size and file type | Size and file kind checks, and the empty and cut-off file checks at import. | On | Rarely. |
-| Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |
+| Turn down fakes by size and file type | Size and file kind checks, and the empty, cut-off and no-sound file checks at import. | On | Rarely. |
+| Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with no audio track is turned down too. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |
 | Skip Releases that don't name the audio language | When a Version, or the Quality Rules it follows, need an audio language, a name with only MULTI or DUAL, or with no language and an unknown original one, is never picked on its own. Rules where **The original language is fine** is on still take them. Off: names that show the language come first. | Off | DUAL or MULTI names keep bringing files without your language. |
 | Check file sizes at import | Smallest sizes and the release size check at import. | On | Rarely. |
 | Smallest video file to import (MB) | 0 uses 1 MB per minute of the movie. Any other value replaces that. | 0 | Short films get refused. |

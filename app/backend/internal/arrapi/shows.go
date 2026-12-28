@@ -508,7 +508,8 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 	if kind == "tvdbid" {
 		kind = "tvdb"
 	}
-	if hasKind && (kind == "tvdb" || kind == "tmdb" || kind == "imdb" || kind == "tvmaze") {
+	byID := hasKind && (kind == "tvdb" || kind == "tmdb" || kind == "imdb" || kind == "tvmaze")
+	if byID {
 		v = strings.TrimSpace(v)
 		if kind != "imdb" && atoi64(v) <= 0 {
 			writeJSON(w, http.StatusOK, out) // a malformed id finds nothing
@@ -544,6 +545,18 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	if !byID {
+		var unknown []int
+		for i, sh := range list {
+			if id, err := library.ShowByIDs(ctx, h.Store.Read(), sh.IDs); err != nil {
+				internalError(w, err)
+				return
+			} else if id == 0 {
+				unknown = append(unknown, i)
+			}
+		}
+		h.fillShows(ctx, list, unknown)
+	}
 	for _, sh := range list {
 		id, err := library.ShowByIDs(ctx, h.Store.Read(), sh.IDs)
 		if err != nil {
@@ -567,7 +580,18 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 		}
 		out = append(out, s)
 	}
+	if !byID {
+		// An app cannot add a show without a TVDB id, so those come last.
+		slices.SortStableFunc(out, func(a, b series) int { return noTVDBID(a) - noTVDBID(b) })
+	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+func noTVDBID(s series) int {
+	if s.TvdbID == 0 && s.ID == 0 {
+		return 1
+	}
+	return 0
 }
 
 // sanitizeFolder is the folder name the old apps suggest for a new show:

@@ -3,10 +3,12 @@ package translate
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
@@ -18,6 +20,7 @@ type OpenAI struct {
 	URL, Key, Model string
 	HTTP            *http.Client
 	Timeout         time.Duration // per call; three minutes when 0
+	noTemp          atomic.Bool   // set once the server rejects temperature
 }
 
 // base returns the API base. A bare host such as http://ollama:11434 gets /v1.
@@ -82,14 +85,24 @@ func (o *OpenAI) Translate(ctx context.Context, b Batch) ([]Line, error) {
 	// The answer budget: the text again with room for a longer language and
 	// the JSON around each line.
 	budget := min(max(chars+24*len(b.Lines)+256, 512), 16000)
-	body, _ := json.Marshal(map[string]any{
-		"model":       o.Model,
-		"messages":    []chatMessage{{"system", prompt(b)}, {"user", string(user)}},
-		"temperature": 0.2,
-		"max_tokens":  budget,
-		"stream":      false,
-	})
+	payload := map[string]any{
+		"model":      o.Model,
+		"messages":   []chatMessage{{"system", prompt(b)}, {"user", string(user)}},
+		"max_tokens": budget,
+		"stream":     false,
+	}
+	sendTemp := !o.noTemp.Load()
+	if sendTemp {
+		payload["temperature"] = 0.2
+	}
+	body, _ := json.Marshal(payload)
 	out, err := send(ctx, o.HTTP, http.MethodPost, o.base()+"/chat/completions", o.headers(), body, o.Timeout, o.Key)
+	if sendTemp && temperatureRefused(err) {
+		o.noTemp.Store(true)
+		delete(payload, "temperature")
+		body, _ = json.Marshal(payload)
+		out, err = send(ctx, o.HTTP, http.MethodPost, o.base()+"/chat/completions", o.headers(), body, o.Timeout, o.Key)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -115,6 +128,15 @@ func (o *OpenAI) Translate(ctx context.Context, b Batch) ([]Line, error) {
 	// A reply that ran out of room keeps its complete lines; Run asks for the
 	// rest again.
 	return lines, nil
+}
+
+func temperatureRefused(err error) bool {
+	var e *Error
+	if !errors.As(err, &e) || e.Kind != KindRefused {
+		return false
+	}
+	msg := strings.ToLower(e.Msg)
+	return strings.Contains(msg, "(400)") && strings.Contains(msg, "temperature")
 }
 
 // Models lists the model names the server offers, for the settings test.

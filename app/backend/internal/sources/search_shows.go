@@ -206,9 +206,6 @@ func (set showSet) ref() mediafiles.TitleRef {
 	return r
 }
 
-// sourceIDRule marks a Release matched by the id its Source gave.
-const sourceIDRule = "source_id"
-
 // sameID says the ids a Source gives for a release are this show's (TVDB
 // or IMDb), so the release is the show's even when its name or year is not.
 func (set showSet) sameID(it Item) bool {
@@ -339,7 +336,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			Checks: checks}
 		if byID {
 			// Kept with the Release, so it stays matched when it is judged again while it waits.
-			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this show's"})
+			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: mediafiles.SourceIDRule, Effect: "pass", Detail: "the Source's id for it is this show's"})
 		}
 		if ss.Match.Title != nil {
 			set.lines(&ss, rels[i], refs, byItem, rules, turnedFor)

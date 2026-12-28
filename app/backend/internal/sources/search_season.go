@@ -46,7 +46,15 @@ func showQuery(ti mediafiles.Title, season int, ep *epSlot) Query {
 // title and running number, as anime Releases are named ("Mashle 17"). It
 // takes the shortest plain-letter name of the show.
 func absoluteQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
-	if ti.EpisodeOrder == nil || *ti.EpisodeOrder != "absolute" || ep == nil || ep.ref.Absolute <= 0 {
+	if ti.EpisodeOrder == nil || *ti.EpisodeOrder != "absolute" {
+		return Query{}, false
+	}
+	return runningQuery(ti, ep)
+}
+
+// runningQuery is the search for an episode by the title and running number.
+func runningQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
+	if ep == nil || ep.ref.Absolute <= 0 {
 		return Query{}, false
 	}
 	name := ""
@@ -190,6 +198,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		ok := show || slices.Contains([]mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected}, e.sl.State) || (hand && e.sl.State == mediafiles.SlotStalled)
+		if hand && !show && e.kept && s.goneToFill(ctx, *e.sl) {
+			ok = true
+		}
 		if ok && (e.kept || anyEp || show) {
 			looking = append(looking, e)
 		}
@@ -266,10 +277,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 				continue
 			}
 			to := s.restSlot(ctx, e.sl, e.sl.State, e.hasFile)
-			if st := s.slotState(ctx, e.sl.ID); st == mediafiles.SlotSearching {
-				_ = mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, to, reason, by)
-				s.publish("slot", map[string]any{"id": e.sl.ID, "state": to, "reason": reason})
-			}
+			_ = s.endSearch(ctx, e.sl.ID, to, reason, false, by)
 		}
 	}
 	defer rest("the season search stopped before it finished")
@@ -278,7 +286,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		set.target[e.sl.ID] = true
 		targets = append(targets, e.sl.ID)
 		if !show {
-			if err := mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, mediafiles.SlotSearching, "searching season "+strconv.Itoa(season), by); err != nil {
+			if err := mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, mediafiles.SlotSearching, searchingWhy(*e.sl, "searching season "+strconv.Itoa(season)), by); err != nil {
 				delete(set.target, e.sl.ID)
 				continue
 			}
@@ -515,6 +523,10 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 	n := 0
 	start := time.Now().UTC()
 	for _, e := range eps {
+		// The season search has put a failed or turned down Slot back to wanted.
+		if needsAnother(e.sl.State) {
+			s.lastTries.forget(e.sl.ID)
+		}
 		params := map[string]any{}
 		key := "search_slot:" + strconv.FormatInt(e.sl.ID, 10)
 		if hand {

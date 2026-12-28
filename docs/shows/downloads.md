@@ -100,7 +100,7 @@ Stuck episodes from one pack share a card with **Search again for these episodes
 
 HolyArrs settles each episode on its own:
 
-- Episodes the pack holds go into the Library.
+- Episodes the pack holds go into the Library. A release you picked yourself, even from a single episode, also fills the other episodes of that Version that you keep up to date, that HolyArrs is still looking for or that wait in Review, and that its files name. This happens once the whole download is finished. Episodes that have a file, are held for a release or are already downloading are left alone, and so is a file the Downloader did not finish.
 - Episodes it should have held but does not go back to looking. The release is turned down for those episodes only.
 - Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed.
 - A file worse than its release name said, or worse than your copy, is refused for that episode.
