@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, followSites, loadSites, pickSite, siteByID, siteList, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -171,7 +171,7 @@
 		formOpen = true;
 	}
 
-	const sendProto = $derived(form.format === 'site' ? 'torrent' : form.protocol);
+	const sendProto = $derived(form.format === 'site' ? siteProtocol(form.site) : form.protocol);
 	const sendTo = $derived(sendToChoices(downloaders ?? [], sendProto, form.downloader_id));
 	// A chosen Downloader that is not on the list (removed, or of the other
 	// kind after a switch) means any Downloader. Only a removed one is worth a
@@ -182,6 +182,7 @@
 		form.downloader_id = 0;
 	});
 	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
+	const siteToken = $derived(form.site === 'unit3d' || siteByID(form.site)?.uses === 'unit3d');
 	const siteNeedsUser = $derived(asksUser(form.site));
 	// A cookie site signs in only with the browser cookie, as IPTorrents can.
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
@@ -345,7 +346,7 @@
 					</Field>
 				{/if}
 				{#if siteNeedsKey && !siteCookie}
-					<Field id="so-key" label={form.site === 'unit3d' ? t('settings.sources.tokenLabel') : t('settings.sources.siteKeyLabel')} hint={form.site === 'unit3d' ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
+					<Field id="so-key" label={siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel')} hint={siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
@@ -411,7 +412,7 @@
 						<input id="so-timeout" class="input" type="number" min="1" max="300" bind:value={form.timeout_s} />
 					</Field>
 			</details>
-			{#if form.protocol === 'torrent' || form.format === 'site'}
+			{#if form.protocol === 'torrent' || (form.format === 'site' && siteProtocol(form.site) === 'torrent')}
 				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours || form.pack_ratio)} data-testid="so-seed-goal">
 					<summary>{t('settings.sources.seedGoal')}</summary>
 					<p class="hint">{t('settings.sources.seedGoalHint')}{#if Math.max(Number(form.seed_ratio), Number(form.pack_ratio)) >= 1000 || Math.max(Number(form.seed_hours), Number(form.pack_hours)) >= 8760}{' '}{t('settings.sources.seedNoLimit')}{/if}</p>

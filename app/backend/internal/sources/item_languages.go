@@ -90,7 +90,7 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 			it.Languages = append(it.Languages, s)
 		}
 	}
-	it.AudioListed = src.Extra[extraSiteKind] == siteUnit3D
+	it.AudioListed = siteReader(src.Extra[extraSiteKind]) == siteUnit3D
 	it.Audio = storedAudio(parsed)
 }
 

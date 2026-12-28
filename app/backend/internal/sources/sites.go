@@ -129,7 +129,7 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 	if card := siteCard(c.cfg.Site); card != nil {
 		return c.cardSearch(ctx, card, base, q)
 	}
-	switch c.cfg.Site {
+	switch siteReader(c.cfg.Site) {
 	case siteUnit3D:
 		return c.unit3dSearch(ctx, base, q)
 	case "thepiratebay":

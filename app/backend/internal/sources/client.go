@@ -86,6 +86,8 @@ type Config struct {
 	PathKeys []string
 	// Site names the built-in site a site-format Source reads (see sites.go).
 	Site string
+	// Named is set for a site whose card only names a reader.
+	Named bool
 	// SiteUser is the person's user id on that site, for a site that asks for one beside the key.
 	SiteUser string
 	// SiteLogin is how the Source signs in to that site: "cookie", or empty for user id + passkey.
@@ -777,7 +779,8 @@ func (c *Client) Test(ctx context.Context) (int, error) {
 	if c.cfg.Format == "site" {
 		return c.siteTest(ctx)
 	}
-	if c.cfg.Format == "rss" {
+	// A named site's caps answer without a key, so its Test reads the newest list.
+	if c.cfg.Format == "rss" || c.cfg.Named {
 		items, err := c.Feed(ctx, nil)
 		return len(items), err
 	}
