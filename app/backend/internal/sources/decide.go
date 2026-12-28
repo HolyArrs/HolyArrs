@@ -148,8 +148,12 @@ func dedupeEach(all []found, dropped func(found)) []found {
 				seen[h] = true
 				if !dup {
 					kept[h] = i
-				} else if k, first := kept[h], f.item.Title; len(all[k].sameHash) < 50 && first != all[k].item.Title {
-					all[k].sameHash = append(append(all[k].sameHash, first), f.sameHash...)
+				} else {
+					k := kept[h]
+					all[k].item.alsoFake(f.item)
+					if len(all[k].sameHash) < 50 && f.item.Title != all[k].item.Title {
+						all[k].sameHash = append(append(all[k].sameHash, f.item.Title), f.sameHash...)
+					}
 				}
 			} else if s, ok := names[nameOf(f)]; seen[item] || ok && s != f.src.ID {
 				dup = true // the same item of this Source, or the same release from another Source

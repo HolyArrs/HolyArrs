@@ -42,9 +42,6 @@ const (
 // an answer (markSameSize), or one info hash under unrelated names, now or in
 // an earlier search. A person can still pick one.
 func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []found, vs []mediafiles.Verdict) {
-	if !slices.ContainsFunc(vs, func(v mediafiles.Verdict) bool { return v.Passed }) {
-		return
-	}
 	byHash := map[string][]int{}
 	why := make([]string, len(vs))
 	for i := range vs {
@@ -52,20 +49,25 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 		if it.Protocol != "torrent" {
 			continue
 		}
-		why[i] = cmp.Or(it.Fake, noMedia(cmp.Or(it.MagnetName, magnetName(it.Link)), ti.Kind))
+		why[i] = cmp.Or(it.Fake, noMedia(it.magnetName(), ti.Kind))
 		if h := strings.ToLower(listingHash(it.InfoHash, it.Link)); h != "" {
 			byHash[h] = append(byHash[h], i)
 		}
 	}
 	kept := s.hashesKept(ctx, byHash)
-	own := ownNames(ti)
+	var own map[string]bool
+	if ti.Kind != "artist" { // an album's name starts with the artist's
+		own = ownNames(ti)
+	}
 	for h, idx := range byHash {
-		var names []listedName
-		for _, n := range kept[h].names {
-			names = append(names, readListed(n, own))
-		}
+		listed := kept[h].names
 		for _, i := range idx {
-			for _, n := range append([]string{all[i].item.Title}, all[i].sameHash...) {
+			listed = append(append(listed, all[i].item.Title), all[i].sameHash...)
+		}
+		slices.Sort(listed)
+		var names []listedName
+		if listed = slices.Compact(listed); len(listed) >= sharedHashNames {
+			for _, n := range listed {
 				names = append(names, readListed(n, own))
 			}
 		}
@@ -76,14 +78,20 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 			shared = "this torrent was already refused as a fake listing"
 		}
 		for _, i := range idx {
-			why[i] = cmp.Or(why[i], shared)
+			// Another Title's release is left for that Title's own search: only
+			// there are its other names known.
+			if vs[i].Passed || len(vs[i].SlotIDs) > 0 {
+				why[i] = cmp.Or(why[i], shared)
+			}
 		}
 	}
 	for i, w := range why {
 		if w == "" {
 			continue
 		}
-		vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil
+		if vs[i].Passed {
+			vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil
+		}
 		vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "hard", Rule: fakeRule, Effect: "fail", Detail: w})
 	}
 }
@@ -93,7 +101,7 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 func (s *Searcher) heldFake(ctx context.Context, slotID, releaseID int64) bool {
 	f, ok := s.storedFound(ctx, releaseID, false)
 	c, err := s.loadSlot(ctx, slotID)
-	if !ok || err != nil {
+	if !ok || err != nil || f.item.Fake != "" { // refused before: a person chose it all the same
 		return false
 	}
 	vs := []mediafiles.Verdict{{Passed: true}}
@@ -106,7 +114,7 @@ func (s *Searcher) heldFake(ctx context.Context, slotID, releaseID int64) bool {
 // before known releases are left out. Sizes that are all the same are not
 // counted: sites round them, or make one up when they have none.
 func markSameSize(items []Item) []Item {
-	at := make([]int, 0, len(items))
+	var at []int
 	for i, it := range items {
 		if it.Protocol == "torrent" && it.Size >= fakeMinSize {
 			at = append(at, i)
@@ -119,7 +127,7 @@ func markSameSize(items []Item) []Item {
 			to++
 		}
 		near := at[from:to]
-		if len(near) < sameSizeNames || items[near[0]].Size == items[near[len(near)-1]].Size || items[near[len(near)-1]].Fake != "" && items[near[0]].Fake != "" {
+		if len(near) < sameSizeNames || items[near[0]].Size == items[near[len(near)-1]].Size {
 			continue
 		}
 		names := make([]listedName, 0, 50) // enough to tell, however long the answer
@@ -129,12 +137,12 @@ func markSameSize(items []Item) []Item {
 			}
 			names = append(names, read[i])
 		}
-		apart := unrelated(names, sameSizeNames)
-		if len(apart) < sameSizeNames {
-			continue
-		}
-		for _, i := range near {
-			items[i].Fake = fmt.Sprintf("its indexer lists unrelated releases at nearly the same size, such as %q", otherThan(apart, items[i].Title))
+		if apart := unrelated(names, sameSizeNames); len(apart) == sameSizeNames {
+			for _, i := range near {
+				if items[i].Fake == "" {
+					items[i].Fake = fmt.Sprintf("its indexer lists unrelated releases at nearly the same size, such as %q", otherThan(apart, items[i].Title))
+				}
+			}
 		}
 	}
 	return items
@@ -167,11 +175,24 @@ func magnetName(link string) string {
 	return name
 }
 
+func (it Item) magnetName() string { return cmp.Or(it.MagnetName, magnetName(it.Link)) }
+
+// alsoFake gives a listing what another listing of the same torrent shows.
+func (it *Item) alsoFake(o Item) {
+	it.Fake = cmp.Or(it.Fake, o.Fake)
+	if n := o.magnetName(); noMedia(n, "") != "" {
+		it.MagnetName = n
+	}
+}
+
 // noMedia says a magnet's name is a program, or for a movie or a show an archive.
 func noMedia(name, kind string) string {
 	archive, _ := importer.ArchiveKind(name)
 	packed := kind != "artist" && (archive != "" || strings.EqualFold(path.Ext(name), ".rar"))
-	if p := releasename.Parse(name, releasename.Hints{}); !packed && !p.Has("executable") {
+	p := releasename.Parse(name, releasename.Hints{})
+	// "Movie.2019.www.site.com" ends in a site's address.
+	program := p.Has("executable") && (!strings.EqualFold(path.Ext(name), ".com") || p.Has("double_extension"))
+	if !packed && !program {
 		return ""
 	}
 	return fmt.Sprintf("its magnet link leads to %q, not to media", name)

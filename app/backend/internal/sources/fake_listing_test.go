@@ -107,6 +107,8 @@ func TestFakeListing_MagnetName(t *testing.T) {
 		{"Copper.Valley.S01E01.zip[eztvx.to]", "show", true},
 		{"Copper+Valley+S01E01.ZIP", "movie", true},
 		{"Copper.Valley.S01E01.mkv.exe", "show", true},
+		{"Glass.Orchard.2019.1080p.WEB.www.SomeSite.com", "movie", false},
+		{"Glass.Orchard.2019.mkv.com", "movie", true},
 		{"Low.Tide.Atlas.zip", "artist", false},
 		{"Low.Tide.Atlas.exe", "artist", true},
 		{"", "show", false},
@@ -296,5 +298,84 @@ func TestFakeListing_StoredAgain(t *testing.T) {
 	vs := []mediafiles.Verdict{{Passed: true}}
 	if sr.refuseFake(context.Background(), mediafiles.Title{Kind: "show", Name: "Copper Valley"}, []found{foundAgain(rel, src)}, vs); vs[0].Passed {
 		t.Fatal("the stored listing passes")
+	}
+}
+
+// Two Sources list one torrent and only the copy dedupe drops shows the ZIP.
+func TestFakeListing_OtherCopyShowsIt(t *testing.T) {
+	f := seed(t, "http://src")
+	link := "magnet:?xt=urn:btih:" + liveHash + "&dn="
+	all := dedupe([]found{
+		{src: domain.Source{ID: f.srcID}, item: Item{Title: web1080, Protocol: "torrent", InfoHash: liveHash, Link: link + "x"}},
+		{src: domain.Source{ID: f.srcID + 1}, item: Item{Title: web1080, Protocol: "torrent", InfoHash: liveHash, Link: link + "x.zip"}},
+	})
+	vs := []mediafiles.Verdict{{Passed: true}}
+	(&Searcher{Store: f.s}).refuseFake(context.Background(), mediafiles.Title{Kind: "movie", Name: "Dune"}, all, vs)
+	if len(all) != 1 || vs[0].Passed {
+		t.Fatalf("%d kept, passed %v", len(all), vs[0].Passed)
+	}
+}
+
+// One hash on many names is one size, which the size rule leaves alone. The hash
+// tells, also when all other names are of Titles nobody wants.
+func TestFakeListing_OneHashInAnswer(t *testing.T) {
+	names := []string{"Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", "Iron.Harbor.S01E01", "Glass.Orchard.S01E01", "Night.Desk.S01E01", "Low.Tide.S01E01", "Red.Lantern.S01E01"}
+	for _, n := range []int{1, 6} {
+		var list []string
+		for _, name := range names[:n] {
+			list = append(list, tvItem(name, 1_552_000_000, liveHash))
+		}
+		lf := &liveFeed{}
+		lf.set(feedOf(list...))
+		f := seedShow(t, lf.url(t), nil)
+		runKind(t, f.fixture, withDownloads(&Searcher{Store: f.s}), jobs.KindFeedCheck, nil, nil)
+		rel := relByName(t, f.fixture, names[0])
+		if fake := n == 6; (f.state(t, "S01E01") == mediafiles.SlotChosen) == fake || hasCode(rel, "hard.fake_listing") != fake {
+			t.Fatalf("%d names: episode %s, %s %v", n, f.state(t, "S01E01"), rel.State, reasonCodes(rel))
+		}
+	}
+}
+
+// A search for one Title says nothing about another Title's release, whose
+// other names it does not know.
+func TestFakeListing_OtherTitle(t *testing.T) {
+	f := seed(t, "http://src")
+	all := []found{{src: domain.Source{ID: f.srcID}, item: Item{Title: "Attack.on.Titan.S04", Protocol: "torrent", InfoHash: liveHash}, sameHash: []string{"Shingeki.no.Kyojin.S04", "L'Attaque.des.Titans.S04"}}}
+	refuse := func(ti mediafiles.Title, v mediafiles.Verdict) bool {
+		vs := []mediafiles.Verdict{v}
+		(&Searcher{Store: f.s}).refuseFake(context.Background(), ti, all, vs)
+		return len(vs[0].Reasons) > 0
+	}
+	if refuse(mediafiles.Title{Kind: "show", Name: "Titans"}, mediafiles.Verdict{Outcome: "refused"}) {
+		t.Error("marked by another Title's search")
+	}
+	if refuse(mediafiles.Title{Kind: "show", Name: "Attack on Titan", Aliases: []string{"Shingeki no Kyojin", "L'Attaque des Titans"}}, mediafiles.Verdict{Passed: true}) {
+		t.Error("its own names")
+	}
+	all[0].item.Title, all[0].sameHash = "Red Lantern - Low Tide", []string{"Red Lantern - Glass Orchard", "Red Lantern - Iron Harbor"}
+	if !refuse(mediafiles.Title{Kind: "artist", Name: "Red Lantern"}, mediafiles.Verdict{Passed: true}) {
+		t.Error("three albums on one hash")
+	}
+}
+
+// What a person chose although it was refused is not undone while it waits.
+func TestFakeListing_HeldByHand(t *testing.T) {
+	ts := &tvServer{answer: func(url.Values) []string { return nil }}
+	f := seedShow(t, ts.start(t), nil)
+	id, hash := f.slots["S01E01"], liveHash
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		rel := &domain.Release{SourceID: f.srcID, Name: "Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", LinkRef: "x", Protocol: "torrent", InfoHash: &hash,
+			Flags: []string{}, Parsed: map[string]any{sameHashKey: []string{"Iron.Harbor.S02E01", "Glass.Orchard.S01E01"}}, MatchedSlotIDs: []int64{id}, FoundBy: "feed", State: "held",
+			Verdict: map[string]any{"pick_slot_ids": []int64{id}, "reasons": []map[string]any{{"step": "hard", "rule": fakeRule, "effect": "fail", "detail": "x"}}}}
+		if _, err := database.Insert(tx, "releases", rel, domain.System); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE slots SET state = 'held', held_release_id = ?, next_try_at = ? WHERE id = ?", rel.ID, database.FormatTime(time.Now().Add(-time.Minute)), id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (&Searcher{Store: f.s}).grabHeld(context.Background(), domain.System, nil, time.Now().UTC()); err != nil || f.state(t, "S01E01") != mediafiles.SlotChosen {
+		t.Fatalf("episode is %s (%v)", f.state(t, "S01E01"), err)
 	}
 }
