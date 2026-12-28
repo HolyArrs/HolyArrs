@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -55,8 +56,8 @@ func anotherAlbum(ctx context.Context, db *sql.DB, lie string, cands []Candidate
 	}
 	files, tagged, known, off, foreign := 0, 0, 0, 0, 0
 	for _, st := range PlanTracks(cands, t) {
-		if st.Method != "hardlink" || copyInProgress(cands, st.SourceFile) {
-			continue // a file still being copied plays short
+		if _, err := os.Stat(st.SourceFile); err != nil || st.Method != "hardlink" || copyInProgress(cands, st.SourceFile) {
+			continue // a file not here yet says nothing, one still being copied plays short
 		}
 		files++
 		it := items[st.TargetSlotIDs[0]]

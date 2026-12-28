@@ -248,6 +248,24 @@ func TestAlbumImportAnotherAlbumStillCopying(t *testing.T) {
 	}
 }
 
+// The files that are here tell it is another album, also while most are not here yet.
+func TestAlbumImportAnotherAlbumMostNotHereYet(t *testing.T) {
+	w := songWorld(t, []song{{"01.flac", 60_000, nil}, {"02.flac", 60_000, nil}, {"03.flac", 60_000, nil}})
+	w.namesake(t, "First Light")
+	for _, n := range []string{"02.flac", "03.flac"} {
+		if err := os.Remove(filepath.Join(w.dl, albumRel, n)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st := w.state(t, 0); st == mediafiles.SlotInLibrary {
+		t.Fatalf("track 1 was placed (%+v)", imp.Plan)
+	}
+}
+
 // allPlaced imports the download and checks that every track is in the library.
 func (w albumWorld) allPlaced(t *testing.T) {
 	t.Helper()
