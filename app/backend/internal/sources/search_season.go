@@ -22,7 +22,7 @@ func showQuery(ti mediafiles.Title, season int, ep *epSlot) Query {
 	q.TVDB, _ = strconv.Atoi(ti.SourceIDs["tvdb"])
 	q.TVMaze, _ = strconv.Atoi(ti.SourceIDs["tvmaze"])
 	q.IMDb = ti.SourceIDs["imdb"]
-	q.TMDb, _ = strconv.Atoi(ti.SourceIDs["tmdb"])
+	q.TMDb, _ = strconv.Atoi(ti.TrustedTMDB())
 	order := "aired"
 	if ti.EpisodeOrder != nil {
 		order = *ti.EpisodeOrder

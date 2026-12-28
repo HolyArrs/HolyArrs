@@ -20,7 +20,7 @@ import (
 type seriesIn struct {
 	ID               int64   `json:"id"`
 	TvdbID           int64   `json:"tvdbId"`
-	TmdbID           int64   `json:"tmdbId"`
+	TmdbID           looseID `json:"tmdbId"`
 	Title            string  `json:"title"`
 	QualityProfileID looseID `json:"qualityProfileId"`
 	Seasons          []struct {
@@ -82,7 +82,7 @@ func (h *handler) addSeries(w http.ResponseWriter, r *http.Request) {
 func (h *handler) addOneSeries(ctx context.Context, in seriesIn, by domain.Actor) (int64, *failure, error) {
 	idKey, prop, idVal, label := "tvdb", "TvdbId", in.TvdbID, "TVDB"
 	if idVal <= 0 && in.TmdbID > 0 {
-		idKey, prop, idVal, label = "tmdb", "TmdbId", in.TmdbID, "TMDB"
+		idKey, prop, idVal, label = "tmdb", "TmdbId", int64(in.TmdbID), "TMDB"
 	}
 	if idVal <= 0 {
 		return 0, &failure{PropertyName: "TvdbId", ErrorMessage: "send the show's TVDB or TMDB id", AttemptedValue: in.TvdbID}, nil
