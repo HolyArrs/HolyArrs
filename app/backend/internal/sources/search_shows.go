@@ -356,6 +356,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		vs[i] = copyChoiceVerdict(set.ti, set.ver, body.Language, "", rels[i], mediafiles.Judge(rels[i], ss, body), checks.NameShowsAudio)
 	}
 	s.refuseLive(ctx, all, vs)
+	s.refuseSharedHash(ctx, all, vs)
 	if set.window > 0 {
 		packWindow(rels, vs)
 	}

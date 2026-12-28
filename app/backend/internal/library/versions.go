@@ -628,13 +628,17 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 	})
 }
 
-// versionIdle refuses a Version with a download or import under way.
+// versionIdle refuses a Version with a download or import under way. A
+// finished download still counts while a Slot waits for a person, also when it
+// is searched again meanwhile, or an import of it began and did not end. Any
+// other does not: hands-off mode lets go of its download and records no import.
 func versionIdle(ctx context.Context, q database.Querier, versionID int64) error {
 	var busy int
 	err := q.QueryRowContext(ctx, `SELECT count(*) FROM slots sl WHERE sl.version_id = ? AND (sl.state IN ('chosen', 'downloading', 'stalled', 'importing')
 		OR EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = sl.id
 			AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-				OR d.state IN ('finished', 'seeding') AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
+				OR d.state IN ('finished', 'seeding') AND (sl.state = 'needs_a_decision' OR sl.state = 'searching' AND sl.active_download_id = d.id OR EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id))
+				AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
 	if err == nil && busy > 0 {
 		return ErrVersionBusy
 	}

@@ -8,15 +8,18 @@ export type Fix = 'edition' | 'version' | 'hand' | 'search' | 'folder' | 'import
 
 type D = Pick<Decision, 'kind' | 'why' | 'download_id' | 'reason'> & Partial<Pick<Decision, 'import_file' | 'import_folder' | 'in_the_way'>>;
 
+// The name of the Pick rules a pack file's reason ends with (importer notAllowedAs) is a person's own words ("copy in place"), never read for what to fix.
+const ownWords = (r: string) => r.replace(/( it is not allowed by the Pick rules )".*"([.;]\s*)?$/s, '$1""');
+
 // A placing that failed: what follows the lead may hold the system's words and file paths, which are never read for what to fix.
 const placingFailed = (r: string) => /^\s*the file (for .+? )?could not be placed\b/i.test(r);
 // The importer refused the file in place of the copy that is already there.
-const copyInPlace = (r: string) => !placingFailed(r) && /copy in place/i.test(r);
+const copyInPlace = (r: string) => !placingFailed(r) && /copy in place/i.test(ownWords(r));
 // The importer could not settle the edition (the lines of copyRefusal), which Set edition can fix.
 const editionRefusal = (r: string) => /^\s*(edition (is|does)\b|file and release name disagree about the edition)/i.test(r);
 
 // The files could not be read because no save folder or path pair is set up, or the one set up leads nowhere (Settings > Downloaders).
-const noSaveFolder = (r: string) => !placingFailed(r) && /HOLYARRS_SAVE_PATH|where the Downloader says it is/.test(r);
+const noSaveFolder = (r: string) => !placingFailed(r) && /HOLYARRS_SAVE_PATH|where the Downloader says it is/.test(ownWords(r));
 
 // HolyArrs may not read the downloaded file or write to the Library folder: a permission the person gives outside HolyArrs.
 const noAccess = (r: string) => /^\s*HolyArrs may not (read the downloaded file|write to the folder this file goes to)/i.test(r);

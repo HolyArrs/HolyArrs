@@ -93,11 +93,13 @@ HolyArrs turns these away with a plain reason and takes the next good release.
 | Early | Posted before the movie's first date, beyond 24 h of grace for time zones. When you search yourself, you get a warning and decide. |
 | Too small | Under 1 MB per minute of the movie, or under 20 MB when the length is unknown. |
 | File kind | A program in the name (`movie.mkv.exe`), a password-locked archive, a sample or a disc image. |
-| At import | An empty file, a file far too small for its length, a download much smaller than its release said, or an MKV or MP4 video that is cut off or has lost its index (a download that stopped early). The release is turned down and the next one taken. |
+| At import | An empty file, a file far too small for its length, a download much smaller than its release said, a picture smaller than the size the name says, or an MKV or MP4 video that is cut off or has lost its index (a download that stopped early). The release is turned down and the next one taken. |
 
 A movie or episode with no audio track at all (MKV, WebM or MP4) waits in Review, and a copy you already have stays in place. A silent film can be brought in from there by hand. Two settings below change this: with **Turn down fakes by size and file type** off it is imported unless the Version asks for a language, and with **Turn down downloads with the wrong audio** on it is turned down when the Version asks for a language. An episode that is also smaller than its pack says is turned down as a fake.
 
 A file HolyArrs cannot read is not called a fake. It waits for you on [Downloads](downloads.md).
+
+The size check reads the picture from the file and compares it with the size in the release name, or in the file name when the release name gives none. The reason names what was read, for example `file is 1440p (2560x1440), the Release name said 2160p`. A widescreen file cut to 1920x800 or 3840x1600 still counts as 1080p or 2160p, and a DVD with stretched pixels counts by the width it is shown at. A file that really is 540p, 1440p or 4320p passes when its name says so. Your Quality Rules still judge a 1440p file as 1080p, a 540p file as SD and a 4320p file as 2160p.
 
 The cut-off check reads only the start and the structure of MKV, WebM and MP4 files. It does not find damage in the middle of a video, and files of other kinds are let through unchecked.
 

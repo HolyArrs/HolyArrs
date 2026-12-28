@@ -279,6 +279,8 @@ type found struct {
 	byID bool
 	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
 	taken bool
+	// sameHash: the names of the listings of this torrent that dedupe left out.
+	sameHash []string
 }
 
 // Handle searches every enabled Source for the job's Slot, judges each

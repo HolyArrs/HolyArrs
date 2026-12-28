@@ -316,8 +316,8 @@ func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engi
 
 // keepFilesWhy says why a seeded torrent's files must stay, or "" when they
 // may go: never when a Library folder is in or around them, when they are a
-// whole save folder, when another torrent in the client uses them, or when
-// they are in or around HolyArrs's own data.
+// whole save folder, when another torrent in the client uses them, when they
+// are in or around HolyArrs's own data, or when a Library file is a link to them.
 func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Downloader, j Job) string {
 	content := contentOf(j)
 	if content == "" {
@@ -350,11 +350,11 @@ func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Download
 			return why
 		}
 	}
-	// Last, since it looks at the disk.
+	// Last, since these look at the disk.
 	if importer.OwnData(local) {
 		return local + nearOwnData
 	}
-	return ""
+	return m.linkedWhy(ctx, dr, j)
 }
 
 // contentOf is where a job's data is, as the client sees it.

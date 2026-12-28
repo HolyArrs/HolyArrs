@@ -194,6 +194,9 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// importer.PlaceError, the refusal of a folder Import by hand may not read.
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
+	// importer upgrade.go notAllowedAs: a pack file's smaller picture ({d}) and the step it really is, which the Pick rules
+	// named {rules} leave out. The name is a person's own and stays as typed (server-words.ts).
+	'{d}; as {step} it is not allowed by the Pick rules "{rules}"': 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
 	'the file holds no video track': 'importer', 'the file holds no audio track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
@@ -345,6 +348,8 @@ for (const line of [
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
 // downloads Covers: the short line naming what a season or album download holds.
 for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
+// downloads store_unseen.go: why a torrent that never showed up in qBittorrent ended, with the Downloader's name.
+handLines['never seen in {name} after it was sent; its own log may say why'] = 'downloads';
 // suggest fresh.go: a card's strip whose words are put together at run time.
 for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
 // mediafiles judge_steps.go and sources copy_choices.go: a Release's audio language reasons; {language} is the English
