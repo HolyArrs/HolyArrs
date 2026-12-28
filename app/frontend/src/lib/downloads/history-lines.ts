@@ -135,12 +135,17 @@ export function removedLine(d: Record<string, unknown>): string {
 	const kept = typeof d.kept === 'string' && d.kept ? say('downloads.hl.filesKeptWhy', { why: plainWhy(d.kept) }) : '';
 	return join(say(d.retried === true ? 'downloads.hl.removedLater' : 'downloads.hl.removedDl'), kept || (d.delete_files === true && say('downloads.hp.filesDeletedLow')));
 }
+// A file refused for a smaller picture than its name said (importer smallerWhy and notAllowedAs): shown as sent,
+// so its Release and Pick rules words and the quoted name of the person's Pick rules are not reworded.
+const smallerPicture = /^[Ff]ile is \d+p \(\d+x\d+(?:, shown as \d+x\d+)?\), (?:the Release name|its file name) said \d+p(?:; as .+? it is not allowed by the Pick rules ".*")?$/s;
+
 export function plainWhy(reason: string): string {
 	const whole = serverWords(reason.trim());
 	if (whole !== reason.trim()) return whole;
 	let s = reason.trim().replace(/[.;]\s*$/, '');
 	const known = serverWords(s);
 	if (known !== s) return known;
+	if (smallerPicture.test(s)) return s;
 	const dl = /^the downloader says (.+)$/i.exec(s);
 	if (dl) s = dl[1].toLowerCase() === 'error' ? say('downloads.hl.dlError') : say('downloads.hl.dlSays', { says: dl[1] });
 	s = s.replace(/[;,]?\s*(look at the import plan|match the files by hand)$/i, '');

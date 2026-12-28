@@ -274,13 +274,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if len(olds[i]) > 0 {
 			oldName = fileName(olds[i][0])
 		}
-		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
+		why, smaller := lieWhy(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
 		if why != "" && pack {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
-			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
-				why, lower[i] = "", real
-				plan[i].TargetPath = sizedPath(plan[i].TargetPath, real)
-				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", real))
+			if lower[i], why = packSmaller(why, smaller, p, pr, inspected[plan[i].SourceFile], olds[i]); lower[i] > 0 {
+				plan[i].TargetPath = sizedPath(plan[i].TargetPath, lower[i])
+				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", lower[i]))
 			}
 		}
 		if why == "" && music && len(olds[i]) > 0 {

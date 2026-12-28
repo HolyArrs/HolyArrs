@@ -3080,5 +3080,10 @@
 	"server.migrate.tmdb-has-no-movie-with-id": "TMDB has no movie with id {old}",
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
-	"server.sources.offline-mode-is-on": "Offline mode is on"
+	"server.sources.offline-mode-is-on": "Offline mode is on",
+	"server.importer.as-it-is-not-allowed-by": "{d}; as {step} it is not allowed by the Pick rules \"{rules}\"",
+	"server.importer.file-is-p-x-shown-as": "file is {size}p ({w}x{h}, shown as {shown}x{h2}), its file name said {claim}p",
+	"server.importer.file-is-p-x-shown-as-2": "file is {size}p ({w}x{h}, shown as {shown}x{h2}), the Release name said {claim}p",
+	"server.importer.file-is-p-x-its-file": "file is {size}p ({w}x{h}), its file name said {claim}p",
+	"server.importer.file-is-p-x-the-release": "file is {size}p ({w}x{h}), the Release name said {claim}p"
 }

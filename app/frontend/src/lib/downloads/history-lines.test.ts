@@ -54,6 +54,17 @@ describe('line 2', () => {
 		expect(eventText(ev('import_failed', { Data: { reason: 'no video file found' } }), ctx).line).toBe('No video file found');
 		expect(eventText(ev('import_rejected'), ctx).line).toBe('Nothing could be placed');
 		expect(plainWhy('no Release passed the Pick rules')).toBe('nothing good enough was found');
+		// A smaller picture than the name said stays as sent, the Pick rules name too.
+		for (const line of [
+			'file is 1440p (2560x1440), the Release name said 2160p',
+			'file is 1440p (2560x1440), its file name said 2160p',
+			'file is 576p (720x436, shown as 1018x436), the Release name said 1080p',
+			'file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules "4K"',
+			'file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules "Release Pick rules"'
+		])
+			expect(plainWhy(line)).toBe(line);
+		// Other lines are still reworded.
+		expect(plainWhy('file is 720p, name said 1080p; no Release passed the Pick rules')).not.toContain('Pick rules');
 		expect(plainWhy('not sent: no Usenet Downloader is set up')).toBe('not sent: no Usenet Downloader is set up');
 		expect(resolutionOf('Se7en.1995.1080p.BluRay')).toBe('1080p');
 		expect(resolutionOf('Dune.2160p.WEB')).toBe('4K');

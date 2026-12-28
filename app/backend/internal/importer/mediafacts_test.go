@@ -84,7 +84,7 @@ func TestLengthFloorFollowsSizeFloors(t *testing.T) {
 func TestLieOfUsesRealPictureSize(t *testing.T) {
 	rules := mediafiles.PickRulesBody{}
 	name := "Harbor.of.Glass.2018.1080p.BluRay.x264-GRP"
-	if why := lieOf(name, name, false, "", rules, map[string]any{"width": 1280, "height": 720}); !strings.Contains(why, "file is 720p, name said 1080p") {
+	if why := lieOf(name, name, false, "", rules, map[string]any{"width": 1280, "height": 720}); why != "file is 720p (1280x720), the Release name said 1080p" {
 		t.Fatalf("720p named 1080p: %q", why)
 	}
 	if why := lieOf(name, "", false, "", rules, map[string]any{"width": 1280, "height": 536}); why == "" {

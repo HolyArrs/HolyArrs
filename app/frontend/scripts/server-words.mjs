@@ -179,6 +179,9 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// importer.PlaceError, the refusal of a folder Import by hand may not read.
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
+	// importer upgrade.go notAllowedAs: a pack file's smaller picture ({d}) and the step it really is, which the Pick rules
+	// named {rules} leave out. The name is a person's own and stays as typed (server-words.ts).
+	'{d}; as {step} it is not allowed by the Pick rules "{rules}"': 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
 	'the file holds no video track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
