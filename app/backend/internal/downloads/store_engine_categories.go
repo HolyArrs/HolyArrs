@@ -61,9 +61,9 @@ func (m *Manager) sentWith(id int64) func(ctx context.Context, external string) 
 // letGo forgets the category of a failed Download once its Downloader has let
 // the torrent go, so the same torrent added there later by another app is not
 // taken for ours.
-func (m *Manager) letGo(ctx context.Context, id int64) {
+func (m *Manager) letGo(ctx context.Context, downloader int64, external string) {
 	_ = m.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE downloads SET category = '' WHERE id = ? AND state = 'failed'", id)
+		_, err := tx.Exec("UPDATE downloads SET category = '' WHERE downloader_id = ? AND lower(external_id) = lower(?) AND state = 'failed'", downloader, external)
 		return err
 	})
 }

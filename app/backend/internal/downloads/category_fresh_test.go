@@ -4,12 +4,14 @@ import (
 	"cmp"
 	"context"
 	"database/sql"
+	"fmt"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // guardedClient is a stand-in for one Downloader kind that refuses removals
@@ -160,7 +162,7 @@ func TestVersionCategoryChangeKeepsOwnRemovalsOnly(t *testing.T) {
 				t.Fatal("removed another app's torrent")
 			}
 			r.exec(`INSERT INTO downloads (downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
-				VALUES (?, ?, ?, 'downloading', 'movies-4k', '{}', datetime('now'), datetime('now'), '{}', '{}')`, r.d, r.w.relID, strings.ToUpper(ours))
+				VALUES (?, ?, ?, 'downloading', 'movies-4k', '{}', '2026-10-12T10:00:00Z', '2026-10-12T10:00:00Z', '{}', '{}')`, r.d, r.w.relID, strings.ToUpper(ours))
 			r.exec("UPDATE versions SET category = 'movies-uhd'")
 			if !r.removed(oursNew) {
 				t.Error("the new category does not count until a restart")
@@ -271,7 +273,7 @@ func TestEngineIsMadeAgainOnlyForACategoryChange(t *testing.T) {
 	old := row()
 	ask(old, 1, "first use")
 	exec(`INSERT INTO downloads (downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
-		VALUES (?, ?, 'x', 'downloading', ?, '{}', datetime('now'), datetime('now'), '{}', '{}')`, id, w.relID, strings.ToUpper(old.Category))
+		VALUES (?, ?, 'x', 'downloading', ?, '{}', '2026-10-12T10:00:00Z', '2026-10-12T10:00:00Z', '{}', '{}')`, id, w.relID, strings.ToUpper(old.Category))
 	ask(row(), 1, "a download starts")
 	exec("UPDATE downloads SET state = 'cleaned'")
 	ask(row(), 1, "a download ends")
@@ -296,7 +298,7 @@ func TestFailedTorrentLetGoIsNoLongerOurs(t *testing.T) {
 			r := newCategoryRig(t, start)
 			ours := r.id("a")
 			r.exec(`INSERT INTO downloads (id, downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
-				VALUES (77, ?, ?, ?, 'downloading', 'movies-4k', '{}', datetime('now'), datetime('now'), '{}', '{}')`, r.d, r.w.relID, ours)
+				VALUES (77, ?, ?, ?, 'downloading', 'movies-4k', '{}', '2026-10-12T10:00:00Z', '2026-10-12T10:00:00Z', '{}', '{}')`, r.d, r.w.relID, ours)
 			r.c.put(ours, "movies-4k")
 			if err := r.m.MarkFailed(context.Background(), 77, domain.System, ""); err != nil {
 				t.Fatal(err)
@@ -336,5 +338,25 @@ func TestOlderCopyDoesNotBringBackACategory(t *testing.T) {
 				t.Errorf("removed another app's torrent: %v", err)
 			}
 		})
+	}
+}
+
+// The same goes for a failed torrent a person removes on the Downloader page
+// after HolyArrs could not.
+func TestFailedTorrentRemovedByHandIsNoLongerOurs(t *testing.T) {
+	x := seed41(t, mediafiles.SlotWanted, "failed")
+	pointQB(t, x, qbList(t, outsideTorrents(1, 0)).URL)
+	feedStore(t, x.dl)
+	hash := fmt.Sprintf("%040x", 1)
+	exec41(t, x.s, "UPDATE downloads SET category = 'movies-4k', external_id = '"+strings.ToUpper(hash)+"'")
+	var id int64
+	_ = x.s.Read().QueryRow("SELECT id FROM downloaders LIMIT 1").Scan(&id)
+	sent := x.dl.Manager().sentWith(id)
+	if got := sent(context.Background(), hash); got != "movies-4k" {
+		t.Fatalf("sent with %q before the removal", got)
+	}
+	do(t, "POST", fmt.Sprintf("%s/api/v1/downloaders/%d/items/%s/remove", x.srv.URL, id, hash), `{"delete_files":false}`, 200)
+	if got := sent(context.Background(), hash); got != "" {
+		t.Errorf("still ours after it was removed: %q", got)
 	}
 }
