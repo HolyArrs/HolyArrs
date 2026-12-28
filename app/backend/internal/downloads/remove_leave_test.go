@@ -325,3 +325,42 @@ func TestRemoveLeaveHistorySaysLeft(t *testing.T) {
 		}
 	}
 }
+
+// A job the Downloader no longer has is not "left there": nothing is hidden
+// and History does not say so.
+func TestLeaveOfAJobAlreadyGone(t *testing.T) {
+	w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+	ctx := context.Background()
+	exec41(t, w.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, gone_at) VALUES (1, ?, 't', 't')`, hash)
+	exec41(t, w.s, `UPDATE downloads SET state = 'failed'`)
+	if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+		t.Fatal(err)
+	}
+	var left int
+	if err := w.s.ReadEvents().QueryRow("SELECT json_extract(data, '$.left') FROM events WHERE kind = 'download_removed' AND download_id = ?", id).Scan(&left); err != nil || left != 0 || len(hiddenKeys(ctx, m.Store.Read())) != 0 {
+		t.Fatalf("left %d %v", left, err)
+	}
+}
+
+// A mark set before the reader ever stored the job: the job itself stays
+// hidden, the same torrent added later shows.
+func TestBareMarkThenAddedAgain(t *testing.T) {
+	for _, later := range []bool{false, true} {
+		_, m := setup(t)
+		ctx := context.Background()
+		if err := m.HideItems(ctx, 1, []string{hash}); err != nil {
+			t.Fatal(err)
+		}
+		added := m.now().Add(-time.Hour)
+		if later {
+			added = m.now().Add(time.Hour)
+		}
+		p := &persister{db: m.Store, now: time.Now, dirty: map[itemKey]itemWrite{{1, hash}: {job: Job{ID: hash, Name: "Dune", AddedAt: added.Unix()}}}, written: map[itemKey]time.Time{}, urgent: true}
+		if err := p.flush(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if hidden := len(hiddenKeys(ctx, m.Store.Read())) == 1; hidden == later {
+			t.Fatalf("added later %v: hidden %v", later, hidden)
+		}
+	}
+}

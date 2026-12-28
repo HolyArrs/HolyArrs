@@ -86,7 +86,9 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 		webserver.WriteJSON(w, http.StatusOK, struct {
 			DownloadView
 			ClientNote string `json:"client_note,omitempty"`
-		}{v, note})
+			// Left is true when the job stays in the Downloader.
+			Left bool `json:"left,omitempty"`
+		}{v, note, hiddenKeys(r.Context(), a.read())[clientKey{d.DownloaderID, strings.ToLower(d.ExternalID)}]})
 	}
 }
 

@@ -130,8 +130,9 @@ export function resolutionOf(release: string): string {
 	return r === '2160p' || r === '4k' || r === 'uhd' ? '4K' : r;
 }
 
-/** A remove from the Downloader: whether its files went, or why they stayed, and a retry that worked later. */
+/** A remove from the Downloader: that it was left there, or whether its files went, or why they stayed, and a retry that worked later. */
 export function removedLine(d: Record<string, unknown>): string {
+	if (d.left === true) return say('downloads.hl.leftThere');
 	const kept = typeof d.kept === 'string' && d.kept ? say('downloads.hl.filesKeptWhy', { why: plainWhy(d.kept) }) : '';
 	return join(say(d.retried === true ? 'downloads.hl.removedLater' : 'downloads.hl.removedDl'), kept || (d.delete_files === true && say('downloads.hp.filesDeletedLow')));
 }
@@ -308,7 +309,7 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 		case 'download_paused': return t(TAG.paused, join(num(d.progress) ? say('downloads.hl.pausedAt', { pct: Math.round(num(d.progress) * 100) }) : say('downloads.hl.paused'), res));
 		case 'download_finished': return t(TAG.getting, join(res, sizeOf(d)));
 		case 'download_seeding': return t(TAG.came, join(say('downloads.hl.sharing'), res));
-		case 'download_removed': return d.moved_out === true ? t(TAG.changed, say('downloads.hl.movedOut')) : d.outside === true ? t(TAG.removed, say('downloads.hl.removedOutside')) : t(TAG.changed, d.left === true ? say('downloads.hl.leftThere') : removedLine(d));
+		case 'download_removed': return d.moved_out === true ? t(TAG.changed, say('downloads.hl.movedOut')) : d.outside === true ? t(TAG.removed, say('downloads.hl.removedOutside')) : t(TAG.changed, removedLine(d));
 		case 'download_changed': return t(TAG.changed, e.Summary || say('downloads.hl.changedDl'));
 		case 'download_failed': return t(TAG.failed, join(plainWhy(str(d.reason)) || say('downloads.hl.dlFailed'), fromApp(d)));
 		case 'download_vanished': return t(TAG.removed, say('downloads.hl.removedOutside'));

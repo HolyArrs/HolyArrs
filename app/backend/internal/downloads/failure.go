@@ -203,6 +203,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		// would come back there as a job from outside.
 		c.DeleteFiles, hide = false, hide || !gone && d.ExternalID != ""
 	}
+	// Nothing is left there when the Downloader no longer has it.
+	hide = hide && !m.jobGone(ctx, d.DownloaderID, d.ExternalID)
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
 		if err := m.doneRemovable(ctx, dr, d, &c); err != nil {

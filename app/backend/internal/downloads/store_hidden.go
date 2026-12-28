@@ -55,6 +55,13 @@ func showItem(tx *sql.Tx, downloaderID int64, key string) error {
 	return err
 }
 
+// jobGone says the last read of the Downloader no longer listed the job.
+func (m *Manager) jobGone(ctx context.Context, downloaderID int64, key string) bool {
+	var n int
+	err := m.Store.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?) AND gone_at IS NOT NULL", downloaderID, key).Scan(&n)
+	return err == nil && n > 0
+}
+
 // followed says HolyArrs has a live download for the job.
 func (m *Manager) followed(ctx context.Context, downloaderID int64, key string) bool {
 	var n int

@@ -436,7 +436,7 @@
 		// Removed in HolyArrs, but the Downloader refused: said at once, and HolyArrs asks it again.
 		const notes: string[] = [];
 		const left = (choice.in_client ? choice.in_client === 'remove' : choice.delete_files) ? twinsLeft.length : 0;
-		let kept = 0;
+		let kept = 0, stay = 0;
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
 			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r) && choice.in_client !== 'leave');
@@ -480,8 +480,8 @@
 			}
 			for (const r of list.filter((x) => !x.client_item)) {
 				try {
-					const res = await api.post<{ client_note?: string }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false, in_client: choice.in_client }));
-					if (res?.client_note) notes.push(`${who(r)}: ${serverWords(res.client_note)}`);
+					const res = await api.post<{ client_note?: string; left?: boolean }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false, in_client: choice.in_client }));
+					if (res?.left) stay++; if (res?.client_note) notes.push(`${who(r)}: ${serverWords(res.client_note)}`);
 				} catch (err) {
 					bad.push(`${who(r)}: ${message(err)}`);
 					failed.add(r);
@@ -494,7 +494,7 @@
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
 				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
-				const hid = list.filter((r) => hidesOnly(r) || (choice.in_client === 'leave' && !r.downloader_gone)).length;
+				const hid = stay + list.filter((r) => r.client_item && (hidesOnly(r) || choice.in_client === 'leave')).length;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
 				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : choice.in_client === 'leave' && hid ? { body: t('downloads.hl.leftThere') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
