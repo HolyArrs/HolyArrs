@@ -229,8 +229,8 @@
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr) !important; row-gap: 6px; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .ctl { justify-self: stretch !important; width: 100% !important; justify-content: flex-start; }
 }
-/* A field with several controls keeps the page's own order, so its help comes after the last one: the numbered rows around here fit one control. */
-.settings-shell.settings-shell .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *, .pm *):has(> :not(:first-child, .hint, .field-error) ~ :is(input, select, textarea, label.checkline, .sablogin)) > :not(:first-child) { grid-row: auto !important; }
+/* A field with several controls or two lines of help keeps the page's own order, so help comes last and no two share a row: the numbered rows around here fit one of each. */
+.settings-shell.settings-shell .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *, .pm *):has(> .hint ~ .hint, > :not(:first-child, .hint, .field-error) ~ :is(input, select, textarea, label.checkline, .sablogin)) > :not(:first-child) { grid-row: auto !important; }
 /* No frames. Each box title and group name is a plain heading with a thin full-width line under it. Labels sit in a
    fixed left column (--l-w), right-aligned against the control; controls share one wide width (--c-w) with help under them; a switch
    has its help on the same line beside it. Long path and pattern boxes (mono) get more room. */
