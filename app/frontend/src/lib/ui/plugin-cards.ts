@@ -202,15 +202,16 @@ export function themedPage(url: string, theme: 'light' | 'dark'): string {
 }
 
 /**
- * Keeps an open plugin page's address alive; it ends ten minutes after its last renewal. Renews every few minutes,
- * and at once when a tab that was asleep is shown again. Returns the stop, for when the page is left.
+ * Keeps an open plugin page's address alive; the server ends it ten minutes after its last renewal. Asks every minute,
+ * so a page is back within a minute of a sleep, a lost connection or a restart, and at once when its tab is shown
+ * again. Returns the stop, for when the page is left.
  */
 export function keepPageOpen(renew: () => Promise<unknown>, doc: Document = document): () => void {
 	const now = () => void renew().catch(() => {});
 	const shown = () => {
 		if (doc.visibilityState === 'visible') now();
 	};
-	const every = setInterval(now, 3 * 60 * 1000);
+	const every = setInterval(now, 60_000);
 	doc.addEventListener('visibilitychange', shown);
 	return () => {
 		clearInterval(every);

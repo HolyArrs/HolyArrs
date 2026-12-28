@@ -12,7 +12,8 @@ import (
 )
 
 // An open page keeps its address: the app's page renews it for the person who
-// opened it, also after their device slept past its life, and for nobody else.
+// opened it, also after their device slept or HolyArrs restarted, and nobody
+// else can take or read a link in use.
 func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 	g := newRig(t, map[string][]string{"player": {"pages.add"}})
 	stub(t, g.h.Reg.Broker, "player", Pages, func(Job) Answer {
@@ -36,19 +37,20 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 	other := &webserver.Caller{Via: "session", UserID: 6, Role: webserver.RoleMember}
 	open := func(who *webserver.Caller) string {
 		t.Helper()
-		var out struct{ URL string }
+		var out struct{ URL, Keep string }
 		w := g.do(who, "POST", "/api/v1/plugin-pages/player/p/open", "")
-		if _ = json.Unmarshal(w.Body.Bytes(), &out); out.URL == "" {
+		if _ = json.Unmarshal(w.Body.Bytes(), &out); out.URL != "/api/v1/plugin-page-files/"+out.Keep+"/p.html" {
 			t.Fatalf("open: %d %s", w.Code, w.Body)
 		}
-		return out.URL
+		return out.Keep
 	}
-	url := open(member)
+	link := open(member)
+	url := "/api/v1/plugin-page-files/" + link + "/p.html"
 	keep := func(what string, who *webserver.Caller, pg, link string, want bool) {
 		t.Helper()
 		body, _ := json.Marshal(map[string]string{"keep": link})
 		w := g.do(who, "POST", "/api/v1/plugin-pages/player/"+pg+"/open", string(body))
-		if (w.Code == http.StatusOK) != want || (want && !strings.Contains(w.Body.String(), `"url":"`+link+`"`)) {
+		if (w.Code == http.StatusOK) != want || (want && !strings.Contains(w.Body.String(), `"keep":"`+link+`"`)) {
 			t.Errorf("%s: keep answered %d %s, want kept %v", what, w.Code, w.Body, want)
 		}
 	}
@@ -62,58 +64,63 @@ func TestPageLinkIsKeptWhileOpen(t *testing.T) {
 	}
 	for range 5 {
 		passed += 4 * time.Minute
-		keep("still open", member, "p", url, true)
+		keep("still open", member, "p", link, true)
 	}
 	load("twenty minutes open", true)
-	passed += time.Hour
-	load("asleep for an hour, before renewing", false)
+	if n := len(g.h.pageToks.m); n != 1 {
+		t.Errorf("%d links after renewing one", n)
+	}
+	keep("somebody else, while open", other, "p", link, false)
+	keep("the owner, who did not open it", owner, "p", link, false)
+	keep("for another page", member, "q", link, false)
+	load("after everybody else asked", true)
+
+	passed += 48 * time.Hour
+	load("asleep for two days, before renewing", false)
 	open(other) // another open tidies old links away
-	keep("somebody else", other, "p", url, false)
-	keep("the owner, who did not open it", owner, "p", url, false)
-	keep("for another page", member, "q", url, false)
-	keep("no such link", member, "p", "/api/v1/plugin-page-files/hms_NOPE/p.html", false)
-	keep("not a link", member, "p", "x", false)
-	load("after everybody else asked", false)
-	keep("woke up", member, "p", url, true)
+	keep("woke up", member, "p", link, true)
 	load("after waking up", true)
 
+	g.h.pageToks = newStreams()
+	g.h.pageToks.now = func() time.Time { return start.Add(passed) }
+	load("HolyArrs restarted, before renewing", false)
+	keep("restarted", member, "p", link, true)
+	load("after the restart", true)
+
+	for _, odd := range []string{"x", "hms_", "hms_short", link + "A", strings.ToLower(link), "../" + link, link + "/p.html", strings.Repeat("A", 900)} {
+		keep("not a link: "+odd, member, "p", odd, false)
+	}
+
 	allow = "admins"
-	keep("no longer let in", member, "p", url, false)
+	load("no longer let in", false)
+	keep("no longer let in", member, "p", link, false)
 	allow = "everyone"
 	in[5] = false
-	keep("signed out", member, "p", url, false)
+	load("signed out", false)
 	in[5] = true
 	passed += streamLife + time.Second
 	load("closed, ten minutes on", false)
-	passed += pageWake
-	open(other)
-	keep("closed for more than a day", member, "p", url, false)
 }
 
-// Kept links are capped per person, the least recently renewed going first.
-func TestPageLinksAreCappedPerPerson(t *testing.T) {
+// A link somebody else starts again after it ended opens the page with their
+// own rights, never with those of the person who had it.
+func TestPageLinkStartsAgainWithTheAskersRights(t *testing.T) {
 	s := newStreams()
-	s.wake = pageWake
-	var passed time.Duration
 	start := time.Now()
-	s.now = func() time.Time { return start.Add(passed) }
-	add := func(person int64) string {
-		passed += time.Second
-		tok, _ := s.add(stream{plugin: "p", ref: "p", person: person})
-		return tok
+	s.now = func() time.Time { return start }
+	as := func(id int64) stream {
+		return stream{plugin: "p", ref: "p", person: id, viewer: func() (webserver.Caller, bool) { return webserver.Caller{UserID: id}, true }}
 	}
-	other, first, second := add(6), add(5), add(5)
-	passed += time.Second
-	s.renew(first)
-	for range pageLinks - 1 {
-		add(5)
+	tok, _ := s.add(as(1))
+	start = start.Add(streamLife + time.Second)
+	if _, ok := s.renew(tok, as(2)); !ok {
+		t.Fatal("an ended link did not start again")
 	}
-	for tok, want := range map[string]bool{other: true, first: true, second: false} {
-		if _, ok := s.ended(tok); ok != want {
-			t.Errorf("kept %v, want %v", ok, want)
-		}
+	v, ok := s.open(tok)
+	if who, _ := v.viewer(); !ok || who.UserID != 2 {
+		t.Errorf("opens as %d", who.UserID)
 	}
-	if len(s.m) != pageLinks+1 {
-		t.Errorf("%d links kept", len(s.m))
+	if _, ok := s.renew(tok, as(1)); ok {
+		t.Error("a link in use changed hands")
 	}
 }

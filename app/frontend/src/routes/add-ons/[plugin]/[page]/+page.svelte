@@ -19,6 +19,8 @@
 	const plugin = $derived(page.params.plugin ?? '');
 	const pageId = $derived(page.params.page ?? '');
 	let src = $state('');
+	// What the server takes to renew the address in src.
+	let keep = '';
 	let title = $state('');
 	let failed = $state(false);
 	// The page's file didn't come (the plugin is starting, stopped or busy): the app says so instead of the browser's own light error page.
@@ -47,11 +49,12 @@
 		src = '';
 		streamUrl = '';
 		void pluginPages().then((ps) => (title = ps.find((p) => p.plugin === pl && p.id === pg)?.title ?? pg));
-		api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
+		api.post<{ url: string; keep: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
 			.then((r) => {
 				const now = look();
 				custom = now.custom;
 				firstLook = JSON.stringify({ holyarrsTheme: now });
+				keep = r.keep;
 				src = withTitle(themedPage(r.url, theme.value), query);
 			})
 			.catch(() => (failed = true));
@@ -59,8 +62,8 @@
 
 	// The frame's address ends on its own, so it is renewed for as long as the page is open here.
 	$effect(() => {
-		const at = src;
-		if (!at) return;
+		if (!src) return;
+		const at = keep;
 		const open = `/plugin-pages/${encodeURIComponent(plugin)}/${encodeURIComponent(pageId)}/open`;
 		return keepPageOpen(() => api.post(open, { keep: at }));
 	});
