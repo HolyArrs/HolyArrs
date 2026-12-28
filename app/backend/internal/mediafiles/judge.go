@@ -84,7 +84,7 @@ type Current struct {
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
-	// Edition is the existing file's recorded edition ("": not known).
+	// Edition is the cut of the existing file ("": not known, see CopyCut).
 	Edition string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
@@ -101,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names, info hashes or FailedOn names turned down for these Slots
+	TurnedDown    []string // what was turned down for these Slots, from TurnedDownKeys
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
@@ -254,10 +254,10 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	}
 	if len(cands) == 0 && !p.IsShow() {
 		r, bracketed := readAgain(p.Original)
-		native := strings.IndexFunc(p.Original, func(c rune) bool { return c > unicode.MaxLatin1 && unicode.IsLetter(c) }) >= 0
+		head, native := nativeHead(p.Original)
 		for i := range lib {
 			t := &lib[i]
-			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, p.Original)) {
+			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, head)) {
 				cands = append(cands, t)
 			}
 		}
@@ -580,6 +580,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	}
 
 	// 1. Match.
+	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	switch {
 	case set.Match.Title == nil:
 		v.add("match", "none", "fail", set.Match.Detail, 0)
@@ -592,7 +593,6 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("match", "title", "pass", set.Match.Detail, 0)
 	}
-	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	if v.failed() {
 		return v.refuse()
 	}

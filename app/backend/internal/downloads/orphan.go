@@ -188,6 +188,10 @@ func (m *Manager) ImportAgain(ctx context.Context, id int64, by domain.Actor) er
 	return m.importAgainWith(ctx, id, by, importer.CanImportAgain)
 }
 
+// errStillFull says every Slot the retry would take waits for room on a disk
+// that is still too full.
+var errStillFull = errors.New("the Library disk is still too full")
+
 // importAgainWith is Import again for the Slots whose reason retry accepts;
 // the other Slots of the download keep their cards.
 func (m *Manager) importAgainWith(ctx context.Context, id int64, by domain.Actor, retry func(reason string) bool) error {
@@ -219,6 +223,15 @@ func (m *Manager) importAgainWith(ctx context.Context, id int64, by domain.Actor
 				}
 			}
 		}()
+		// Asked here and not before: a share that hangs then holds up nothing else.
+		if !importer.RoomAgain(ctx, m.Store, id) {
+			full := retry
+			retry = func(reason string) bool { return !importer.NoRoom(reason) && full(reason) }
+			if m.waitsForImport(ctx, id, retry) != nil {
+				done <- errStillFull
+				return
+			}
+		}
 		err := m.importAgain(ctx, id, by, retry)
 		done <- err
 		if err != nil && !errors.Is(err, ErrNotWaiting) {
@@ -375,14 +388,12 @@ func (m *Manager) backToCards(ctx context.Context, again map[int64]string, by do
 
 // readFilesAgain reads the files of a finished download that has no file
 // list, the way the first read did, and stores them: the folder may be there
-// now that a path pair, a mount or a permission was fixed. With nothing to
-// read it changes nothing.
+// now that a path pair, a mount or a permission was fixed. A list with a file
+// switched off before it was finished is read again too: it may be on and
+// complete by now. With nothing to read it changes nothing.
 func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp *atomic.Bool) {
-	if len(d.FilesSeen) > 0 {
-		return
-	}
 	var dr domain.Downloader
-	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed {
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed || len(d.FilesSeen) > 0 && !importer.SwitchedOff(d, dr) {
 		return
 	}
 	e, err := m.engine(ctx, dr)
@@ -413,7 +424,7 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 			return nil
 		}
 		var now domain.Download
-		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) > 0 {
+		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) != len(d.FilesSeen) {
 			return err
 		}
 		if j.SavePath != "" {

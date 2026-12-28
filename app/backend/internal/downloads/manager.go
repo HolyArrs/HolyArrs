@@ -108,7 +108,8 @@ type Manager struct {
 	Sync SyncSource
 	// ClockGuard pauses a download's stall clock while its Downloader is down, for
 	// a grace after it comes back or HolyArrs starts, and across a gap between
-	// reads (sleep, a clock jump). Tests that jump the clock leave it off.
+	// reads (sleep, a clock jump). The speed window of the crawling torrent rule
+	// skips such a gap too. Tests that jump the clock leave it off.
 	ClockGuard bool
 
 	mu               sync.Mutex
@@ -121,6 +122,7 @@ type Manager struct {
 	lastSend         map[string]time.Time
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
 	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
+	noList           map[int64]time.Time     // finished torrents whose file list could not be read, since when, by download id
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
 	takenFromDisk    map[int64]bool          // finished downloads imported from disk after the Downloader dropped them
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id

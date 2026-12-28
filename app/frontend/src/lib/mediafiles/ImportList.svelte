@@ -6,7 +6,7 @@
 	import ImportFolderFiles from './ImportFolderFiles.svelte';
 	import { importKey } from './adopt-parts.ts';
 	import { canAdopt, fileName, score, sureName, type AdoptCandidate } from './organise.ts';
-	import { bannerTitle, folderParts, matchOptions, placeText, needsLook, pickedOf, statusLabel, type ImportView, type Named } from './import-view.ts';
+	import { bannerTitle, folderParts, matchOptions, placeText, needsLook, pickOwned, pickedOf, statusLabel, type ImportView, type Named } from './import-view.ts';
 	import { bytes } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -82,6 +82,7 @@
 	}
 
 	function pillText(f: AdoptCandidate): string {
+		if (pickOwned(f, sel[f.folder], named)) return statusLabel('in_library', kind);
 		const label = statusLabel(f.status, kind);
 		return f.match && (f.status === 'matched' || (f.status === 'unsure' && !sureName(f))) ? `${label} · ${score(f.match.score)}` : label;
 	}
@@ -96,7 +97,7 @@
 {/snippet}
 
 {#snippet pill(f: AdoptCandidate)}
-	<span class="pill {f.status === 'matched' || f.status === 'version' ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
+	<span class="pill {f.status === 'matched' || f.status === 'version' || pickOwned(f, sel[f.folder], named) ? 'ok' : needsLook(f) ? 'un' : 'off'}" title={serverWords(f.why) || undefined}>{pillText(f)}</span>
 {/snippet}
 
 {#snippet titleLine(f: AdoptCandidate, big = false)}
@@ -120,7 +121,7 @@
 		{#if near[f.folder]}
 			<select class="pk" class:un={needsLook(f) && !ticked[f.folder]} value={sel[f.folder] ?? ''} title={now} aria-label={t('library.import.matchFor', { folder: f.folder })} onchange={(e) => choose(f, e.currentTarget)} data-testid="import-pick">
 				{#if !sel[f.folder]}<option value="" disabled>{t('library.import.nonePicked', { word: w })}</option>{/if}
-				{#each opts as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
+				{#each opts as o (o.value)}<option value={o.value} disabled={o.off}>{o.label}</option>{/each}
 				<option value={LOOK}>{t('library.import.notThis')}</option>
 			</select>
 		{:else}

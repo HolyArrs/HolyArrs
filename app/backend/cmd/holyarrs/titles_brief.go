@@ -11,14 +11,14 @@ import (
 )
 
 // listTitlesBrief writes GET /api/v1/titles?brief=1 (mediafiles.ListTitlesBrief).
-func (a *handlers) listTitlesBrief(w http.ResponseWriter, r *http.Request, ts []mediafiles.Title, byID bool) {
+func (a *handlers) listTitlesBrief(w http.ResponseWriter, r *http.Request, key string, ts []mediafiles.Title, byID bool) {
 	fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
 	name := func(t mediafiles.Title) string {
 		v := discover.TitleView{Kind: t.Kind, Name: t.Name, CustomName: t.CustomName != nil}
 		fillText(&v, t.TrustedTMDB())
 		return v.Name
 	}
-	mediafiles.ListTitlesBrief(w, r, a.s.Store, ts, byID, func(t mediafiles.Title) bool {
+	mediafiles.ListTitlesBrief(w, r, a.s.Store, key, ts, byID, func(t mediafiles.Title) bool {
 		if p, ok := parts.ForTitleKind(t.Kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
 			return false // its part is off: hidden, as in the full list
 		}
@@ -27,6 +27,7 @@ func (a *handlers) listTitlesBrief(w http.ResponseWriter, r *http.Request, ts []
 }
 
 // maxBriefIDs caps one ids read: a page asks for the posters of the rows it shows.
+// The frontend batches to the same size (BATCH in lib/mediafiles/title-art.ts).
 const maxBriefIDs = 500
 
 // briefIDs reads the ids of GET /api/v1/titles?brief=1&ids=1,2,3, a page's
@@ -42,24 +43,20 @@ func briefIDs(r *http.Request, brief bool, query string) ([]int64, string) {
 	if len(r.URL.Query()["ids"]) > 1 {
 		return nil, "ids can be given once"
 	}
-	// Counted before parsing, so repeats cannot make a long ask pass.
+	// Counted before parsing, so a long ask is refused before any id is read.
 	raw := r.URL.Query().Get("ids")
 	if strings.Count(raw, ",") >= maxBriefIDs {
 		return nil, "ids takes at most " + strconv.Itoa(maxBriefIDs) + " title ids"
 	}
 	fields := strings.Split(raw, ",")
-	var ids []int64
-	seen := map[int64]bool{}
+	ids := make([]int64, 0, len(fields))
 	for _, s := range fields {
 		s = strings.TrimSpace(s)
 		n, err := strconv.ParseInt(s, 10, 64)
 		if err != nil || n <= 0 || s[0] == '+' {
 			return nil, "ids must be title ids joined by commas"
 		}
-		if !seen[n] {
-			seen[n] = true
-			ids = append(ids, n)
-		}
+		ids = append(ids, n) // repeats are harmless: the store reads each id once
 	}
 	return ids, ""
 }

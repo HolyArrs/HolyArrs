@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { dateTime, duration, percent } from '#lib/core/format.ts';
-	import { lang, t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { plainMessage } from '#lib/core/settings.ts';
 	import Button from '#lib/ui/Button.svelte';
@@ -162,12 +162,13 @@
 		return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${ss}` : `${minutes}:${ss}`;
 	}
 
-	const number = (n: number) => n.toLocaleString(lang.value);
+	const number = (n: number) => n.toLocaleString(appLocale());
 	const playCount = (n: number) => t(n === 1 ? 'library.stats.unit.play.one' : 'library.stats.unit.play.other', { n: number(n) });
 
 	onMount(() => {
 		void refresh();
-		const poll = window.setInterval(() => {
+		const ask = () => {
+			if (document.hidden) return;
 			// A slow answer is waited for, not asked for again.
 			if (view && !view.enabled || askedAt && performance.now() - askedAt < pollInterval * 6) return;
 			// "7 days" moves on at midnight on a page left open.
@@ -178,13 +179,22 @@
 				filters = { ...filters, ...dates };
 			}
 			void refresh();
-		}, pollInterval);
+		};
+		const poll = window.setInterval(ask, pollInterval);
 		// A single clock for all cards. Sampling performance.now also keeps
 		// the clock from lagging if the browser throttles the timer.
 		const tick = window.setInterval(() => {
+			if (document.hidden) return;
 			if (view?.active?.some((play) => play.state === 'playing')) clockNow = performance.now();
 		}, 250);
+		const onVis = () => {
+			if (document.hidden) return;
+			clockNow = performance.now();
+			ask();
+		};
+		document.addEventListener('visibilitychange', onVis);
 		return () => {
+			document.removeEventListener('visibilitychange', onVis);
 			window.clearInterval(poll);
 			window.clearInterval(tick);
 		};

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: snellere grote bibliotheken, werkende updates in de app.** Start, Bibliotheekstatistieken en updates kosten veel minder tijd bij een grote bibliotheek, een update die je in de app installeert blijft geïnstalleerd, en zoekopdrachten kiezen betere releases. [Wat is er nieuw](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: een artiestenmap importeren laat je muziekbestanden met rust.** Bestanden die je zelf hebt verwijderd staan als ontbrekend en je kunt er opnieuw naar laten zoeken, de zoekfunctie vindt meer anime-afleveringen, en een tweede exemplaar van een film blijft bij de juiste titel. [Wat is er nieuw](https://holyarrs.com/whats-new/)
 
 > Elke poster, trailer en score in je HolyArrs komt van een server die ik zelf draai en betaal, zodat het voor iedereen gratis blijft. Heeft HolyArrs je filmavond een beetje beter gemaakt? Met een sponsor blijven de lichten aan voor ons allemaal 💛
 >

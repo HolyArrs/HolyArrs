@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: bibliotecas grandes mais rápidas, atualizações na app que funcionam.** Início, Estatísticas da Biblioteca e as atualizações demoram muito menos numa biblioteca grande, uma atualização instalada pela app continua instalada, e as pesquisas escolhem lançamentos melhores. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: importar a pasta de um artista não mexe nos seus ficheiros de música.** Os ficheiros que apagou à mão aparecem como em falta e podem ser procurados de novo, a pesquisa encontra mais episódios de anime, e uma segunda cópia de um filme fica com o título certo. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

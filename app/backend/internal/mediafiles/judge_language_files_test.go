@@ -92,7 +92,7 @@ func TestFileHoldsTheAudioWanted(t *testing.T) {
 				if got := OwnedFileReachesGoodEnough(f, c.name, v, title, r); got != c.want {
 					t.Errorf("good enough %v, want %v", got, c.want)
 				}
-				if ge, holds := ImportedFile(c.name, c.facts, v, title, r); ge != c.want || holds != c.want {
+				if ge, holds := ImportedFile(c.name, "", c.facts, v, title, r); ge != c.want || holds != c.want {
 					t.Errorf("at import: good enough %v, holds the audio %v, want %v", ge, holds, c.want)
 				}
 				// The Version's own line says it when the Version asks.
@@ -114,7 +114,7 @@ func TestGoodEnoughPointsStayThoseOfTheName(t *testing.T) {
 	if !OwnedReachesGoodEnoughFor(name, facts, titleIn("ja"), rules) {
 		t.Error("in the Library: below good enough")
 	}
-	if ge, holds := ImportedFile(name, facts, Version{}, titleIn("ja"), rules); !ge || !holds {
+	if ge, holds := ImportedFile(name, "", facts, Version{}, titleIn("ja"), rules); !ge || !holds {
 		t.Errorf("at import: good enough %v, holds the audio %v", ge, holds)
 	}
 }
@@ -151,6 +151,9 @@ func TestReleaseForTheAudioWanted(t *testing.T) {
 		want bool
 	}{
 		{"wanted language", german, "en", germanOnly, nil, audioFacts("en"), "", true},
+		{"a silent file, over a name like its own", plain, "en", english, nil,
+			map[string]any{"inspection_status": "complete", "container": "matroska", "audio_tracks": float64(0), "audio_unknown": true},
+			"Troll.2022.720p-AAA", true},
 		{"wanted language beside the original", "Troll.2022.German.DL" + tail, "en", germanOnly, nil, audioFacts("en"), "", true},
 		{"wanted language, over a plain name", german, "en", germanOnly, nil, audioFacts("en"), "Troll.2022.720p-AAA", true},
 		{"no language word means the original", plain, "de", germanOnly, nil, audioFacts("en"), "", true},

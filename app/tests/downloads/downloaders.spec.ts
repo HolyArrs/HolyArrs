@@ -246,8 +246,14 @@ test('a Try the next Release after changed by hand is kept, and the save says wh
 	await expect(saved).toBeVisible();
 });
 
-// With only a SABnzbd added, settings that do something only for torrents are left out.
+// With only Usenet Downloaders, settings that do something only for torrents are left out. The import tests may
+// have added a torrent one before this file runs, so the page is told of the Usenet ones only.
 test('Download Handling leaves out torrent settings while only Usenet Downloaders are added', async () => {
+	await page.route('**/api/v1/downloaders', async (route) => {
+		const res = await route.fetch();
+		const { downloaders, ...rest } = (await res.json()) as { downloaders: { protocol: string }[] };
+		await route.fulfill({ response: res, json: { ...rest, downloaders: downloaders.filter((d) => d.protocol === 'usenet') } });
+	});
 	await page.goto('/settings/download-handling');
 	await expect(page.locator('#wrong-card details.advanced > summary')).toBeVisible();
 	await openAdvanced(page.locator('#wrong-card'));
@@ -256,6 +262,7 @@ test('Download Handling leaves out torrent settings while only Usenet Downloader
 	await expect(page.locator('#remove-stalled')).toHaveCount(0);
 	await expect(page.locator('#dead-rule')).toHaveCount(0);
 	await expect(page.locator('#st-prefer')).toHaveCount(0);
+	await page.unroute('**/api/v1/downloaders');
 });
 
 test('a movie downloads through qBittorrent; Mark failed sends the next Release by itself', async () => {

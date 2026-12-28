@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: kiiremad suured meediakogud, toimivad uuendused rakenduses.** Avaleht, Meediakogu statistika ja uuendused võtavad suure meediakogu korral palju vähem aega, rakenduses paigaldatud uuendus jääb paigaldatuks ning otsingud valivad paremaid väljalaskeid. [Mis uut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: artisti kausta importimine jätab sinu muusikafailid rahule.** Käsitsi kustutatud faile näidatakse puuduvatena ja neid saab uuesti otsida, otsing leiab rohkem anime episoode ning filmi teine koopia jääb õige pealkirja juurde. [Mis uut](https://holyarrs.com/whats-new/)
 
 > Iga poster, treiler ja hinnang sinu HolyArrsis tuleb serverist, mida ma ise pean ja mille eest ise maksan, et see jääks kõigile tasuta. Kui HolyArrs tegi sinu filmiõhtu veidi paremaks, hoiab sponsor tuled meil kõigil põlemas 💛
 >

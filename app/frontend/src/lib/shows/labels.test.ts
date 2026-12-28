@@ -143,6 +143,9 @@ describe('chosenWhy', () => {
 	it('gives the reason under a chosen episode', () => {
 		expect(chosenWhy({ state: 'chosen', reason: 'No Downloader has confirmed this Release yet. You can choose another one.' })).toBe('No Downloader has confirmed this Release yet. You can choose another one.');
 	});
+	it('gives the reason under a held episode', () => {
+		expect(chosenWhy({ state: 'held', reason: 'Indexer Owl is at its pick limit: 1 of 1 in the last 1h' })).toBe('Indexer Owl is at its pick limit: 1 of 1 in the last 1h');
+	});
 	it('stays empty for other states or no reason', () => {
 		expect(chosenWhy({ state: 'chosen' })).toBe('');
 		expect(chosenWhy({ state: 'wanted', reason: 'x' })).toBe('');

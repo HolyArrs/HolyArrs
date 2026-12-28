@@ -73,6 +73,7 @@ var Words = map[string]string{
 	// patterns (and the TRaSH guides') give the same names.
 	"release_torrent": "the name of the download (torrent) the file came in, which often carries the right quality, language and group when the file inside is named loosely; for a season pack the episode number is added, such as Show.S01E03.MULTI.1080p-TEAM",
 	"title_year":      "the name with the year, such as Dune (2024)",
+	"sort_title_year": "the sort title with the year, such as Matrix, The (1999)",
 	"quality_full":    "the quality as Radarr names it, with Proper or Repack, such as Bluray-1080p Proper",
 	"quality_title":   "the quality as Radarr names it, such as Bluray-1080p",
 	"proper":          "the word Proper or Repack when the release is a fixed one; empty otherwise",
@@ -478,7 +479,7 @@ func values(f NameFacts) map[string]string {
 	return map[string]string{"title": f.Title, "sort_title": sortTitleIn(f.Title, f.lang), "title_first": titleFirstIn(f.Title, f.lang), "year": year, "quality": quality,
 		"resolution": res, "source": src, "audio": f.Audio, "hdr": f.HDR, "edition": f.Edition, "group": f.Group,
 		"tmdb": f.TMDB, "tvdb": f.TVDB, "imdb": f.IMDB, "release": siteless(f.Release), "release_torrent": siteless(torrentOr(f)),
-		"title_year": titleYear, "quality_title": qt, "quality_full": strings.TrimSpace(qt + " " + f.Proper),
+		"title_year": titleYear, "sort_title_year": sortTitleYear(f, year), "quality_title": qt, "quality_full": strings.TrimSpace(qt + " " + f.Proper),
 		"proper": f.Proper, "video_codec": f.VideoCodec, "audio_channels": f.Channels, "bit_depth": f.BitDepth, "hdr_type": hdrType(f.HDR),
 		"audio_languages": audioLanguages(f.Languages), "three_d": f.ThreeD, "french_version": f.FrenchVersion}
 }

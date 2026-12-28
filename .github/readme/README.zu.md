@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: imitapo emikhulu esheshayo, izibuyekezo ku-app ezisebenzayo.** Ikhasi elithi Ekhaya, Izibalo zeMtapo nezibuyekezo kuthatha isikhathi esincane kakhulu emtapweni omkhulu, isibuyekezo esifakwe ngaphakathi ku-app sihlala sifakiwe, futhi ukusesha kukhetha okukhishiwe okungcono. [Bona okusha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: ukungenisa ifolda yomculi akuwathinti amafayela akho omculo.** Amafayela owasuse ngesandla aboniswa njengangekho futhi angaphinde afunwe, ukusesha kuthola iziqephu eziningi ze-anime, futhi ikhophi yesibili ye-movie ihlala nesihloko esifanele. [Bona okusha](https://holyarrs.com/whats-new/)
 
 > Wonke ama-poster, ama-trailer nezikolo ku-HolyArrs yakho kuvela kuseva engiyiqhuba futhi ngiyikhokhele ngokwami, ngakho ihlala imahhala kuwo wonke umuntu. Uma i-HolyArrs yenze ubusuku bakho be-movie baba ngcono kancane, umxhasi ugcina izibani zikhanya kithi sonke 💛
 >

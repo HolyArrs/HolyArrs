@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: suuret kirjastot nopeammin, toimivat päivitykset sovelluksessa.** Etusivu, Kirjastotilastot ja päivitykset vievät paljon vähemmän aikaa suuressa kirjastossa, sovelluksessa asennettu päivitys pysyy asennettuna, ja haut valitsevat parempia julkaisuja. [Katso mitä uutta](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: artistikansion tuonti jättää musiikkitiedostosi rauhaan.** Käsin poistamasi tiedostot näkyvät puuttuvina ja niitä voi etsiä uudelleen, haku löytää enemmän anime-jaksoja, ja elokuvan toinen kopio pysyy oikean nimikkeen alla. [Katso mitä uutta](https://holyarrs.com/whats-new/)
 
 > Jokainen julisteesi, traileri ja arvosana HolyArrsissa tulee palvelimelta, jota ylläpidän ja maksan itse, jotta se pysyy kaikille ilmaisena. Jos HolyArrs paransi elokuvailtaasi edes vähän, sponsorointi pitää valot päällä meille kaikille 💛
 >

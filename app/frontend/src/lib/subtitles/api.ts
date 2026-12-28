@@ -342,11 +342,6 @@ export function matchTitles<T>(index: TitleIndex<T>, q: string, max = TITLE_MATC
 	return { shown, more: false };
 }
 
-// The filter's options are All of them (0) and then the matches. These keep
-// the arrow-key place inside them when the list changes under it.
-export function clampOption(active: number, matches: number): number {
-	return active > matches ? matches : active;
-}
 // soon runs run once, wait ms after the first call; calls while it waits join
 // that run instead of putting it off, so a steady stream of calls still gets a
 // run every wait.
@@ -365,6 +360,22 @@ export function oncePer(run: () => void, wait: number): { soon: () => void; stop
 			timer = undefined;
 		}
 	};
+}
+
+// Whether typed text holds anything to search for once folded: punctuation
+// alone matches every title, so it picks none.
+export function hasSearch(q: string): boolean {
+	return fold(q).trim() !== '';
+}
+
+// The filter's options are All of them (0) and then the matches. When the
+// matches change under the arrow keys, the place follows its title, and
+// clears when that title has left the list.
+export function followOption(active: number, before: { id: number }[], after: { id: number }[]): number {
+	if (active <= 0) return active;
+	const id = before[active - 1]?.id;
+	const at = id === undefined ? -1 : after.findIndex((t) => t.id === id);
+	return at < 0 ? -1 : at + 1;
 }
 
 // The title id at an option, 0 for All of them; undefined past the end.

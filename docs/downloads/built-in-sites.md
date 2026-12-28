@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents, TorrentDay, TorrentLeech or any UNIT3D tracker as an Indexer, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents, TorrentDay, TorrentLeech, ImmortalSeed, HD-Space or any UNIT3D tracker as an Indexer, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 20 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 22 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Indexer. Priority, use and limits work as on any other Indexer. See [Indexers](sources.md).
 
@@ -33,19 +33,31 @@ Each one becomes an ordinary Indexer. Priority, use and limits work as on any ot
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 | TorrentDay | Movies, shows, music | Your browser cookie | Yes |
 | TorrentLeech | Movies, shows, music | Your browser cookie | Yes |
+| ImmortalSeed (experimental) | Movies, shows, music | Your browser cookie | Yes |
+| HD-Space (experimental) | Movies, shows, music | Your browser cookie, and your **Browser user agent** if the site showed a bot check | Yes |
 | UNIT3D | Movies and shows | The tracker's address and your API token | Yes |
 
 All of them hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+
+## Experimental sites
+
+A site marked **Experimental** is new, and nobody has tried it with an account yet. Check the site's rules first, then try a search and a download. Tell us how it went, also when it works: [ImmortalSeed](https://github.com/HolyArrs/HolyArrs-Indexers/issues/8) or [HD-Space](https://github.com/HolyArrs/HolyArrs-Indexers/issues/7). The mark goes away once somebody confirmed that the site works.
+
+## New sites
+
+New sites can show up in HolyArrs without an update. HolyArrs reads a signed list of sites once a day, and looks for a newer one when you open **Add-ons** > **Indexers** or **Add an Indexer**. Press **Refresh** on **Add-ons** > **Indexers** to look right now. The table above is what came with this version. In **Add an Indexer** a newer site comes after these.
+
+A site you already added keeps the **Address** and limits you set, also when its entry on the list changes.
 
 ## Suggested sites
 
 With no Indexers yet, **Settings > Indexers** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
 
-In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, TorrentDay, TorrentLeech, UNIT3D) opens **Add an Indexer** with the site filled in. **Add an Indexer** shows the same list.
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (such as IPTorrents, TorrentDay or UNIT3D) opens **Add an Indexer** with the site filled in. **Add an Indexer** shows the same list.
 
 A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
-The owner also finds every built-in site under **Add-ons** > **Indexers**, with the ones already added marked **Added**. Filter by **Category**, **Language**, **Protocol**, **Access** and **Status**, or sort by a column. **Add** adds an open site right away; a site that needs your account opens **Add an Indexer**. **Status** shows how the site answered the last check by the HolyArrs indexers website. The **+** button opens **Add an indexer**, where you can also ask for a site on GitHub.
+The owner also finds every built-in site under **Add-ons** > **Indexers**, with the ones already added marked **Added**. Filter by **Category**, **Language**, **Protocol**, **Access** and **Status**, or sort by a column. **Add** adds an open site right away; a site that needs your account opens **Add an Indexer**. **Status** shows how the site answered the last check by the HolyArrs indexers website, or **Not checked**. The **+** button opens **Add an indexer**, where you can also ask for a site on GitHub.
 
 ## Add a built-in site
 
@@ -56,7 +68,7 @@ The owner also finds every built-in site under **Add-ons** > **Indexers**, with 
 
    You should see the name, **Address** and limits filled in for you.
 
-5. For IPTorrents, fill in **User ID** and **Passkey**. For TorrentDay and TorrentLeech, paste your **Cookie**. For UNIT3D, type the tracker's **Address** and your **API token**. See below.
+5. For IPTorrents, fill in **User ID** and **Passkey**. For TorrentDay, TorrentLeech, ImmortalSeed and HD-Space, paste your **Cookie**. For UNIT3D, type the tracker's **Address** and your **API token**. See below.
 6. Press **Save**. HolyArrs tests it right away.
 
    You should see **Working** under it.
@@ -107,7 +119,9 @@ After saving, you cannot change the site of an Indexer. To switch, add a new one
 
 **TorrentDay** and **TorrentLeech** are private sites. Each searches with your own account, through the site's own list, and hands out files only to your signed-in browser, so HolyArrs fetches each file with your cookie and sends the file to your Downloader. TorrentLeech shows upload times in your account's time zone, so set the account to UTC for right ages.
 
-## TorrentDay and TorrentLeech: browser cookie
+**ImmortalSeed** and **HD-Space** are private sites that work the same way, and are experimental. ImmortalSeed gives no upload times, so its releases show no age. HD-Space shows them in the time zone of your profile there, so set that to GMT for right ages.
+
+## TorrentDay, TorrentLeech, ImmortalSeed and HD-Space: browser cookie
 
 HolyArrs never signs in for you. Sign in to the site in your browser, copy the whole Cookie line from a request to the site, and paste it into **Cookie**. HolyArrs keeps it encrypted and never puts it in a link.
 
@@ -143,9 +157,10 @@ An Indexer you added earlier with a cookie keeps working. To switch it, open it,
 | You see | Try |
 |---|---|
 | IPTorrents says it needs your user ID and your passkey | Fill in both **User ID** and **Passkey** |
-| TorrentDay or TorrentLeech needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
+| A private site needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
 | IPTorrents refused the user ID or the passkey | Check both against your profile page. The user ID is digits only |
 | TorrentsCSV or Internet Archive never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
+| HolyArrs can't read this site right now | The site was taken off the list, or it needs a newer HolyArrs. Update HolyArrs. Your Indexer and its settings stay, and it works again by itself if the site comes back |
 | The site answers with something odd | The site may be down or have moved. Try **Test** later, or fix the **Address** |
 | Nothing is found for music on SubsPlease | Expected. SubsPlease only has shows |
 | Nothing is found for music on Nyaa | Expected. HolyArrs only reads Nyaa's anime |

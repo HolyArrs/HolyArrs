@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"slices"
@@ -27,7 +28,7 @@ var transmissionNames = map[string]string{
 	"rpc-version": "rpc_version", "hashString": "hash_string", "downloadDir": "download_dir", "download-dir": "download_dir",
 	"totalSize": "total_size", "sizeWhenDone": "size_when_done", "percentDone": "percent_done", "leftUntilDone": "left_until_done",
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
-	"isFinished": "is_finished", "errorString": "error_string", "recheckProgress": "recheck_progress",
+	"isFinished": "is_finished", "fileStats": "file_stats", "errorString": "error_string", "recheckProgress": "recheck_progress",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
 	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 }
@@ -68,6 +69,9 @@ type transmissionTorrent struct {
 		Length int64  `json:"length"`
 		Done   int64  `json:"bytes_completed"`
 	} `json:"files"`
+	Stats []struct {
+		Wanted any `json:"wanted"` // true or false, 1 or 0 from some
+	} `json:"file_stats"`
 }
 
 // NewTransmission returns a client for the Transmission at base, using the given login and h.
@@ -276,7 +280,8 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 // setSeedGoal sets one torrent's own ratio and idle limits in Transmission
 // (mode 1 overrides the global ones). Transmission has no seed-time limit, so
 // the seed time becomes its idle limit, as the arr apps do: it never stops
-// seeding before that many minutes have passed.
+// seeding before that many minutes have passed. It keeps the limit in 16
+// bits, so a longer time turns the idle limit off (mode 2).
 func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
 	id = strings.ToLower(id)
 	if !releasename.ValidInfoHash(id) {
@@ -286,7 +291,9 @@ func (tr *Transmission) setSeedGoal(ctx context.Context, id string, g domain.See
 	if g.Ratio != nil {
 		args["seedRatioLimit"], args["seedRatioMode"] = *g.Ratio, 1
 	}
-	if g.Minutes != nil {
+	if g.Minutes != nil && *g.Minutes > math.MaxUint16 {
+		args["seedIdleMode"] = 2
+	} else if g.Minutes != nil {
 		args["seedIdleLimit"], args["seedIdleMode"] = *g.Minutes, 1
 	}
 	if len(args) == 1 {
@@ -478,7 +485,7 @@ func (tr *Transmission) call(ctx context.Context, method string, args map[string
 func (tr *Transmission) torrents(ctx context.Context, id string, files bool) ([]transmissionTorrent, error) {
 	fields := []string{"hashString", "name", "labels", "downloadDir", "totalSize", "percentDone", "leftUntilDone", "metadataPercentComplete", "recheckProgress", "rateDownload", "rateUpload", "peersSendingToUs", "peersGettingFromUs", "eta", "status", "error", "errorString"}
 	if files {
-		fields = append(fields, "files")
+		fields = append(fields, "files", "fileStats")
 	}
 	a := map[string]any{"fields": fields}
 	if id != "" {
@@ -525,12 +532,13 @@ func (t transmissionTorrent) job(category string) Job {
 	if t.Recheck > 0 && t.Recheck < 1 {
 		j.Detail += fmt.Sprintf("; checking %.0f%%", t.Recheck*100)
 	}
-	for _, f := range t.Files {
+	for i, f := range t.Files {
 		p := float64(0)
 		if f.Length > 0 {
 			p = max(0, min(1, float64(f.Done)/float64(f.Length)))
 		}
-		j.Files = append(j.Files, File{Name: f.Name, Size: max(0, f.Length), Progress: p})
+		on := i >= len(t.Stats) || t.Stats[i].Wanted != false && t.Stats[i].Wanted != 0.0
+		j.Files = append(j.Files, File{Name: f.Name, Size: max(0, f.Length), Progress: p, Priority: onPriority(on)})
 	}
 	return j
 }

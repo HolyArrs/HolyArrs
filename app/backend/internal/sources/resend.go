@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -39,6 +40,10 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		if err := passOverHeldTx(tx, slotID, rel.ID, by); err != nil {
 			return err
 		}
+		// The failed send no longer counts, so the Source may have filled up since.
+		if err := grabRoomTx(ctx, tx, rel.ID); err != nil {
+			return err
+		}
 		if err := markChosenTx(tx, rel.ID, slotID, by); err != nil {
 			return err
 		}
@@ -69,7 +74,13 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		return nil
 	})
 	if err != nil {
-		return err
+		if sourceFull(err) == nil {
+			return err
+		}
+		if err := s.holdFull(ctx, err, s.lostWith(ctx, rel, slotID), rel.ID, rel.Name, by); err != nil {
+			return err
+		}
+		return ErrHeldForRoom
 	}
 	for _, id := range append([]int64{slotID}, also...) {
 		s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "sent again: " + rel.Name})
@@ -78,4 +89,18 @@ func (s *Searcher) Resend(ctx context.Context, slotID, releaseID int64, by domai
 		s.OnChosen(ctx, slotID, rel.ID)
 	}
 	return nil
+}
+
+// ErrHeldForRoom says a Release was not sent again but waits: its Source has no pick left.
+var ErrHeldForRoom = errors.New("the Release waits for its indexer's pick limit")
+
+// lostWith lists the Slot and the others of its season pack that lost the same send.
+func (s *Searcher) lostWith(ctx context.Context, rel domain.Release, slotID int64) []int64 {
+	out := []int64{slotID}
+	for _, id := range PickSlots(rel) {
+		if id != slotID && !TurnedDownFor(rel, id) && mediafiles.SlotNotSent(ctx, s.Store.Read(), id) {
+			out = append(out, id)
+		}
+	}
+	return out
 }

@@ -59,5 +59,7 @@
 	"settings.search.albumsHint": "Released albums, one search each",
 	"settings.search.discographies": "Take whole discographies",
 	"settings.search.tolerance": "Tracks an album Release may lack",
-	"settings.search.toleranceHint": "0 needs every track; -1 skips the check"
+	"settings.search.toleranceHint": "0 needs every track; -1 skips the check",
+	"settings.search.groups": "Followed release groups",
+	"settings.search.groupsHint": "Follow a release group by name. Its new releases show up in History, under {tab}."
 }

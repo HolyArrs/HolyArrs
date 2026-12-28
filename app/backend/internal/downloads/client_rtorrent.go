@@ -199,7 +199,7 @@ func (r *RTorrent) Get(ctx context.Context, id string) (Job, error) {
 		return Job{}, err
 	}
 	j := r.job(row)
-	v, err := r.call(ctx, "f.multicall", strings.ToUpper(row.hash), "", "f.path=", "f.size_bytes=", "f.completed_chunks=", "f.size_chunks=")
+	v, err := r.call(ctx, "f.multicall", strings.ToUpper(row.hash), "", "f.path=", "f.size_bytes=", "f.completed_chunks=", "f.size_chunks=", "f.priority=")
 	if err != nil {
 		return Job{}, rtNotFound(err)
 	}
@@ -222,7 +222,7 @@ func (r *RTorrent) Get(ctx context.Context, id string) (Job, error) {
 		if total := asInt(cols[3]); total > 0 {
 			progress = max(0, min(1, float64(asInt(cols[2]))/float64(total)))
 		}
-		j.Files = append(j.Files, File{Name: name, Size: max(0, asInt(cols[1])), Progress: progress})
+		j.Files = append(j.Files, File{Name: name, Size: max(0, asInt(cols[1])), Progress: progress, Priority: onPriority(len(cols) < 5 || asInt(cols[4]) > 0)})
 	}
 	return j, nil
 }

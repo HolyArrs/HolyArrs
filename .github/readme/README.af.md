@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: vinniger groot biblioteke, bywerkings in die app wat werk.** Tuis, Biblioteekstatistiek en bywerkings neem baie minder tyd met 'n groot biblioteek, 'n bywerking wat jy in die app installeer, bly geïnstalleer, en soektogte kies beter vrystellings. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.18: as jy 'n kunstenaar se vouer invoer, bly jou musieklêers net soos hulle is.** Lêers wat jy self uitgevee het, wys as ontbrekend en kan weer gesoek word, die soektog vind meer anime-episodes, en 'n tweede kopie van 'n fliek bly by die regte titel. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >
