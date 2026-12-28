@@ -263,3 +263,27 @@ func TestWaitingForAPersonIsNoFailedStart(t *testing.T) {
 		t.Fatalf("counted as a failed start: %s", b)
 	}
 }
+
+// Jobs go on after the launcher's copy is made, so the copy no longer carries
+// the mark of the data.
+func TestTheLauncherCopyMayLackSomething(t *testing.T) {
+	dir, to := t.TempDir(), t.TempDir()
+	s, err := database.Open(dir, database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if err := s.MarkWork(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	uc := &updates.Checker{Store: s, Version: version}
+	wireInstaller(config{ConfigDir: dir}, s, uc, &backups.Manager{Store: s, Dir: dir}, func() {})
+	if err := uc.Installer.Snapshot(to); err != nil {
+		t.Fatal(err)
+	}
+	copied, err := database.WorkMark(filepath.Join(to, database.MainFile))
+	now, err2 := database.WorkMark(filepath.Join(dir, database.MainFile))
+	if err != nil || err2 != nil || copied == 0 || now == copied {
+		t.Fatalf("copy %d %v, data %d %v", copied, err, now, err2)
+	}
+}

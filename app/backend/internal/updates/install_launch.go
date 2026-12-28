@@ -158,7 +158,8 @@ func (l *Launcher) revert(f folder, bad, why string) {
 	chosen := f.read(goBackFile, &g) && g.Version == bad
 	// The copy is only put back when it was made for the version being
 	// left; an older one stays for going back further. When that version did
-	// work on the data, the older one asks before it puts a backup back.
+	// work on the data, the older one asks before it puts a backup back; the
+	// copy then stays, as a second way back, until the next one replaces it.
 	switch {
 	case copyFor(f) != bad:
 	case !chosen && workedSince(l.ConfigDir, f):
