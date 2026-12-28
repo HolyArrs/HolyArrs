@@ -320,6 +320,9 @@ type Slot struct {
 	// KeepUpToDate is this Version's own choice for the Item: nil follows
 	// the Item and the Version (see SlotKept).
 	KeepUpToDate *bool `db:"keep_up_to_date"`
+	// first_file_at (see FirstArrivals) is kept by the database and has no
+	// field: Update writes every field, so a Slot read before a File was
+	// linked would undo what the link set.
 }
 
 // PickRules is one named rule set. The rule body is a JSON column.

@@ -183,13 +183,14 @@ func TestHomeArrivalsBetterCopyIsNotNew(t *testing.T) {
 	now := time.Now()
 	old, fresh, days := now.AddDate(0, 0, -90), now.Add(-time.Hour), now.AddDate(0, 0, -3)
 	aired := now.AddDate(0, 0, -100)
-	// older adds the copy a better one replaced, still naming its Slot: an
-	// upgrade marks it replaced, a replace by hand gone.
+	// older adds the copy that filled the Slot before the better one it has
+	// now: an upgrade marks it replaced, a replace by hand gone.
 	older := func(v mediafiles.Version, sl mediafiles.Slot, name, state string) {
-		f.write(func(ins func(string, any)) {
-			ins("files", &mediafiles.File{SlotIDs: []int64{sl.ID}, VersionID: v.ID, RelativePath: name, AddedAt: old,
-				Origin: "imported", PlacedBy: "move", Role: "main", State: state})
-		})
+		file := mediafiles.File{SlotIDs: []int64{sl.ID}, VersionID: v.ID, RelativePath: name, AddedAt: old,
+			Origin: "imported", PlacedBy: "move", Role: "main", State: state}
+		f.write(func(ins func(string, any)) { ins("files", &file) })
+		f.exec("UPDATE slots SET file_id = ? WHERE id = ?", file.ID, sl.ID)
+		f.exec("UPDATE slots SET file_id = ? WHERE id = ?", *sl.FileID, sl.ID)
 	}
 	replaced := func(v mediafiles.Version, sl mediafiles.Slot, name string) { older(v, sl, name, "replaced") }
 
@@ -209,24 +210,6 @@ func TestHomeArrivalsBetterCopyIsNotNew(t *testing.T) {
 	replaced(agedv, f.item(mediafiles.Item{TitleID: aged.ID, Kind: "movie"}, agedv, &twenty, "in_library"), "aged-old.mkv")
 	month, monthv := f.title("movie", "Month Old")
 	f.item(mediafiles.Item{TitleID: month.ID, Kind: "movie"}, monthv, &thirty, "in_library")
-
-	// Only main files count: an older subtitle naming the Slot does not.
-	subbed, subbedv := f.title("movie", "Old Subtitle")
-	ss := f.item(mediafiles.Item{TitleID: subbed.ID, Kind: "movie"}, subbedv, &days, "in_library")
-	f.write(func(ins func(string, any)) {
-		ins("files", &mediafiles.File{SlotIDs: []int64{ss.ID}, VersionID: subbedv.ID, RelativePath: "old.srt", AddedAt: old,
-			Origin: "imported", PlacedBy: "move", Role: "subtitle", State: "gone"})
-	})
-
-	// A deleted Slot's id given out again: an older copy that named it, in
-	// another Version or written before the new Slot existed, is not its.
-	across, acrossv := f.title("movie", "Reused Elsewhere")
-	as := f.item(mediafiles.Item{TitleID: across.ID, Kind: "movie"}, acrossv, &days, "in_library")
-	same, samev := f.title("movie", "Reused Here")
-	sameSlot := f.item(mediafiles.Item{TitleID: same.ID, Kind: "movie"}, samev, &days, "in_library")
-	older(upv, as, "elsewhere-old.mkv", "gone")
-	older(samev, sameSlot, "here-old.mkv", "gone")
-	f.exec("UPDATE files SET updated_at = ? WHERE relative_path = 'here-old.mkv'", database.FormatTime(old))
 
 	first, firstv := f.title("movie", "First Copy")
 	f.item(mediafiles.Item{TitleID: first.ID, Kind: "movie"}, firstv, &days, "in_library")
@@ -266,9 +249,6 @@ func TestHomeArrivalsBetterCopyIsNotNew(t *testing.T) {
 		{byHand.ID, "Movie"},
 		{band.ID, "Music"},
 		{first.ID, "New movie"},
-		{subbed.ID, "New movie"},
-		{across.ID, "New movie"},
-		{same.ID, "New movie"},
 		{k.ID, "Movie"},
 		{sh.ID, "S1 · 1 new episode"},
 		{only.ID, "Show"},
@@ -324,6 +304,9 @@ func TestHomeArrivalsUpgradeWaveKeepsFirstCopies(t *testing.T) {
 			f.exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, added_at, origin, placed_by, role, state)
 				SELECT created_at, created_by, updated_at, updated_by, json_array(id), version_id, 'old-' || id, ?, 'imported', 'move', 'main', 'replaced'
 				FROM slots`, database.FormatTime(had))
+			// Each Slot held the old copy before the new one, as after an upgrade.
+			f.exec(`UPDATE slots SET file_id = o.id FROM files o WHERE o.relative_path = 'old-' || slots.id`)
+			f.exec(`UPDATE slots SET file_id = n.id FROM files n WHERE n.relative_path = 'new-' || slots.item_id`)
 			first, fv := f.title("movie", "First Copy")
 			f.item(mediafiles.Item{TitleID: first.ID, Kind: "movie"}, fv, &days, "in_library")
 

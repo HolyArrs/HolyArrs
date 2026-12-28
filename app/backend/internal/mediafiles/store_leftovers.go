@@ -101,11 +101,16 @@ func EpisodeSlotTx(ctx context.Context, tx *sql.Tx, versionID, itemID int64) (Ep
 // LinkFileInPlaceTx makes a File fill slotIDs where it lies: the Slots it
 // held before are let go, a dropped episode nothing holds any more is
 // removed (holding is the SQL that says a Slot holds its episode), and
-// the File stops being a leftover.
+// the File stops being a leftover. The first arrival the File gave its
+// Slots goes (see forgetFirstArrivalTx); the Slots it fills again take it
+// back as they are linked, so only a Slot it leaves, never its own, loses it.
 func LinkFileInPlaceTx(ctx context.Context, tx *sql.Tx, fileID int64, slotIDs []int64, goodEnough bool, state SlotState, why, holding string, now time.Time, by database.Actor) error {
 	at := database.FormatTime(now)
 	olds, err := slotItems(ctx, tx, fileID)
 	if err != nil {
+		return err
+	}
+	if err := forgetFirstArrivalTx(ctx, tx, fileID); err != nil {
 		return err
 	}
 	if _, err := tx.ExecContext(ctx, `UPDATE slots SET file_id = NULL, good_enough = 0, state = 'wanted', updated_at = ?, updated_by = ? WHERE file_id = ?`, at, actorJSON(by), fileID); err != nil {
@@ -144,6 +149,29 @@ func SetFileQualityTx(ctx context.Context, tx *sql.Tx, fileID int64, q Quality) 
 // Slots it filled are empty again. Nothing on disk changes.
 func UnlinkFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason string, now time.Time, by database.Actor) error {
 	return unlinkFileTx(ctx, tx, fileID, "file matched by hand elsewhere", reason, now, by)
+}
+
+// UnlinkWrongFileTx is UnlinkFileTx for a File that leaves its Slots because
+// it was never theirs: a wrong match undone, a file the old app numbers
+// another way. The first arrival it gave a Slot goes with it, so Home's Just
+// arrived does not date the Slot's real copy by it; see forgetFirstArrivalTx.
+func UnlinkWrongFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason string, now time.Time, by database.Actor) error {
+	if err := forgetFirstArrivalTx(ctx, tx, fileID); err != nil {
+		return err
+	}
+	return UnlinkFileTx(ctx, tx, fileID, reason, now, by)
+}
+
+// forgetFirstArrivalTx clears the first arrival (FirstArrivals) that the File
+// gave each Slot it fills. A Slot dated by an earlier copy keeps that date:
+// the copy was the Slot's own. A copy of its own that came after this File is
+// not remembered, so the Slot then has no date until it is linked again. A
+// File that leaves a Slot for a better copy must not come here, since its date
+// is the Slot's.
+func forgetFirstArrivalTx(ctx context.Context, tx *sql.Tx, fileID int64) error {
+	_, err := tx.ExecContext(ctx, `UPDATE slots SET first_file_at = NULL
+		WHERE file_id = ? AND first_file_at = (SELECT added_at FROM files WHERE id = ?)`, fileID, fileID)
+	return err
 }
 
 // unlinkFileTx is UnlinkFileTx with the reason the freed Slots show.

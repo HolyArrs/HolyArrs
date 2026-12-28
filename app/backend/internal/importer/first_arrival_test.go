@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -56,6 +57,19 @@ func TestUpgradeKeepsFirstArrival(t *testing.T) {
 	}
 }
 
+// One episode of a two-episode file upgraded on its own keeps its first
+// arrival too: the old file stays for the other episode, and the upgraded one
+// is taken out of its slot_ids, which were the only link back to it.
+func TestUpgradeOfOneOfTwoEpisodesKeepsFirstArrival(t *testing.T) {
+	d := showSetup(t, []int{1}, ep(1))
+	oldID, _ := oldDouble(t, d, "Copper.Valley.S01E01E02.720p.HDTV.x264-OLD")
+	importAtOnce(t, d.s, d.dlID, false)
+	if of := d.file(t, oldID); of.State != "present" || !slices.Equal(of.SlotIDs, []int64{d.slots[2]}) {
+		t.Fatalf("the old file should stay and hold only episode 2: %+v", of)
+	}
+	checkFirstArrival(t, d.s, d.slots[1])
+}
+
 // importAtOnce imports the download with delete at once on or off.
 func importAtOnce(t *testing.T, s *database.Store, dlID int64, atOnce bool) {
 	t.Helper()
@@ -75,11 +89,11 @@ func importAtOnce(t *testing.T, s *database.Store, dlID int64, atOnce bool) {
 func checkFirstArrival(t *testing.T, s *database.Store, slotID int64) {
 	t.Helper()
 	ctx := context.Background()
-	var item, title, vID, fileID int64
+	var item, vID, fileID int64
 	var newAt string
-	if err := s.Read().QueryRowContext(ctx, `SELECT s.item_id, v.title_id, v.id, f.id, f.added_at
-		FROM slots s JOIN versions v ON v.id = s.version_id JOIN files f ON f.id = s.file_id WHERE s.id = ?`, slotID).
-		Scan(&item, &title, &vID, &fileID, &newAt); err != nil {
+	if err := s.Read().QueryRowContext(ctx, `SELECT s.item_id, s.version_id, f.id, f.added_at
+		FROM slots s JOIN files f ON f.id = s.file_id WHERE s.id = ?`, slotID).
+		Scan(&item, &vID, &fileID, &newAt); err != nil {
 		t.Fatal(err)
 	}
 	var oldAt sql.NullString
@@ -87,7 +101,7 @@ func checkFirstArrival(t *testing.T, s *database.Store, slotID int64) {
 		vID, fileID).Scan(&oldAt); err != nil {
 		t.Fatal(err)
 	}
-	first, err := mediafiles.FirstArrivals(ctx, s.Read(), []int64{title}, []int64{item})
+	first, err := mediafiles.FirstArrivals(ctx, s.Read(), []int64{item})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -8,7 +8,7 @@ import (
 )
 
 // Home asks this for each Item that arrived lately: it must go by index from
-// those Titles and Items, never read all files or Slots.
+// those Items, never read all Slots.
 func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 	t.Parallel()
 	s, err := database.Open(t.TempDir(), database.Options{})
@@ -16,7 +16,7 @@ func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = s.Close() })
-	rows, err := s.Read().Query("EXPLAIN QUERY PLAN "+firstArrivalsSQL, "[1,2]", "[3,4]")
+	rows, err := s.Read().Query("EXPLAIN QUERY PLAN "+firstArrivalsSQL, "[3,4]")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -36,21 +36,23 @@ func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 		t.Fatal(err)
 	}
 	all := strings.Join(plan, " / ")
-	// Each older copy must look its own Slot up. The other way round (every
-	// Slot searching all older copies) took 7 s for a show of 2,000 episodes.
-	if strings.Contains(all, "AUTOMATIC") || !strings.Contains(all, "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)") {
-		t.Errorf("searches the older copies once for each Slot: %s", all)
+	// Joining the older copies took 7 s for a show of 2,000 episodes when
+	// SQLite picked the wrong order. The Slots keep the time now, so no other
+	// table is searched and no index is built for the query.
+	if strings.Contains(all, "AUTOMATIC") {
+		t.Errorf("builds an index for the query: %s", all)
 	}
 	for _, d := range plan {
-		for _, table := range []string{"SCAN v", "SCAN f", "SCAN s", "SCAN versions", "SCAN files", "SCAN slots"} {
-			if d == table || strings.HasPrefix(d, table+" ") {
-				t.Errorf("reads a whole table (%s): %s", d, all)
-			}
+		if strings.HasPrefix(d, "SEARCH ") && !strings.HasPrefix(d, "SEARCH slots ") {
+			t.Errorf("searches another table (%s): %s", d, all)
 		}
 	}
-	for _, want := range []string{"(title_id=?)", "(version_id=?)", "(item_id=?)"} {
-		if !strings.Contains(all, want) {
-			t.Errorf("plan lacks %s: %s", want, all)
+	for _, d := range plan {
+		if d == "SCAN slots" || strings.HasPrefix(d, "SCAN slots ") {
+			t.Errorf("reads every Slot (%s): %s", d, all)
 		}
+	}
+	if !strings.Contains(all, "(item_id=?)") {
+		t.Errorf("plan lacks (item_id=?): %s", all)
 	}
 }

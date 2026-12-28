@@ -385,7 +385,7 @@ func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs [
 			if err != nil || f.State != "present" || f.Role != "main" || f.Origin == "found" {
 				continue
 			}
-			if err := mediafiles.UnlinkFileTx(ctx, tx, id, "unmatched", s.now(), by); err != nil {
+			if err := mediafiles.UnlinkWrongFileTx(ctx, tx, id, "unmatched", s.now(), by); err != nil {
 				return err
 			}
 			n++
