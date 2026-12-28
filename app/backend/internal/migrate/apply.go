@@ -341,9 +341,10 @@ type run struct {
 	movieFolders map[string]int
 	// prowlarr is the kept Prowlarr address and key, read once.
 	prowlarr *secretsfile.MoveCredential
-	// noWait: titles the metadata server keeps out fail at once (deferred is set)
-	// and are tried again, waiting, after the rest of the import.
+	// noWait: titles the metadata server keeps out fail at once (deferred is set), to wait after the rest.
 	noWait, deferred bool
+	tvdbTries        map[string]int // waits for TheTVDB by show id (sourceWithFiles)
+	tvdbOver         bool           // no more waits for it
 	ids              movieIDs
 }
 
@@ -470,10 +471,6 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		total += len(g.Items)
 	}
 	done := 0
-	type later struct {
-		it   Item
-		line int
-	}
 	var again, last []later
 	r.noWait = !dry && library.HasAdoptWait(ctx)
 	// handle brings in one item and writes its line; a retry puts the line
@@ -497,6 +494,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			if res, detail = r.one(g.Name, it); r.ids.lastTurn && res != ResFailed {
 				detail += mergedNote
 			}
+			detail += r.keptOwnLimits(it, res)
 		}
 		if r.deferred && at < 0 && res == ResFailed {
 			again = append(again, later{it, len(r.rep.Lines)})
@@ -588,6 +586,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			for len(again) > 0 && library.AdoptWaitRound(ctx, len(again), got) {
 				again, got = retry(g, again)
 			}
+			again, _ = retry(g, r.giveUpTVDB(again))
 		}
 		wait()
 		// Movies merged into another one of this import, now that it is in.
@@ -759,7 +758,7 @@ func (r *run) one(group string, it Item) (string, string) {
 				return ResAlready, "imported before; " + added
 			}
 		}
-		return ResAlready, "imported before"
+		return r.importedBefore(it, id)
 	}
 	switch {
 	case it.Folder != nil:

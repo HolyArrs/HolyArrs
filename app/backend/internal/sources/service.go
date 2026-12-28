@@ -748,7 +748,10 @@ func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
 	if g.PackMinutes != nil && *g.PackMinutes <= 0 {
 		g.PackMinutes = nil
 	}
-	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil {
+	if g.PackRatio != nil && *g.PackRatio <= 0 {
+		g.PackRatio = nil
+	}
+	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil && g.PackRatio == nil {
 		return nil
 	}
 	return &g
@@ -756,7 +759,8 @@ func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
 
 func validSeedGoal(g domain.SourceSeedGoal) bool {
 	okMin := func(m *int) bool { return m == nil || *m <= 525600 }
-	return (g.Ratio == nil || *g.Ratio <= 1000) && okMin(g.Minutes) && okMin(g.PackMinutes)
+	okRatio := func(r *float64) bool { return r == nil || *r <= 1000 }
+	return okRatio(g.Ratio) && okRatio(g.PackRatio) && okMin(g.Minutes) && okMin(g.PackMinutes)
 }
 
 // slowLine is the test line for a slow-down answer: the Source's own reason

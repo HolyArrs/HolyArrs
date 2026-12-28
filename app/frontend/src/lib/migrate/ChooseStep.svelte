@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	import { ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	let keepOpen = false;
 </script>
 
@@ -101,7 +102,8 @@
 	// People who keep their Plex, Jellyfin or Emby sign-in need no invite.
 	const invitees = $derived(peopleItems.filter((it) => !it.person?.sign_in));
 	const inviteOn = $derived(peopleOn && invitees.length > 0);
-	const asked = $derived(peopleItems.filter((it) => it.person?.was_owner || it.person?.was_admin));
+	// Only the owner makes admins, so an admin is not asked who keeps that role.
+	const asked = $derived(peopleItems.filter((it) => it.person?.was_owner || (it.person?.was_admin && session.s.role !== 'admin')));
 	const pathRules = $derived(!!plan && oldRows.length === 0 && (extra.length > 0 || plan.not_moved.some((n) => n.group === 'titles')));
 	const needFolders = $derived(oldRows.filter((p) => held.includes(p) || !picks[p]));
 	const shared = $derived(sharedTargets(picks, others));

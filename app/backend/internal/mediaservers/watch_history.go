@@ -307,15 +307,13 @@ type jellyItem struct {
 // jellyWatchPass reads a Jellyfin or Emby server's series, its users and
 // each user's played movies and episodes, a page at a time.
 func (l *Linker) jellyWatchPass(ctx context.Context, m domain.MediaServer, keys map[string]int64) (*watchPass, error) {
-	series, err := l.jellyItems(ctx, m, "Series")
-	if err != nil {
-		return nil, err
-	}
+	// Every copy counts: a show in two libraries is two series here, each
+	// with its own episodes.
 	seriesTitle := map[string]int64{}
-	for id, sid := range series {
-		if t := keys["show|"+id]; t != 0 {
-			seriesTitle[sid] = t
-		}
+	if err := l.jellyWalk(ctx, m, "", "Series", func(item string, ids []string) {
+		seriesTitle[item] = titleOfIDs("show", ids, keys)
+	}); err != nil {
+		return nil, err
 	}
 	b, err := l.do(ctx, m, http.MethodGet, "/Users", nil)
 	if err != nil {
@@ -349,11 +347,8 @@ func (l *Linker) jellyWatchPass(ctx context.Context, m domain.MediaServer, keys 
 				}
 				switch it.Type {
 				case "Movie":
-					for k, v := range it.ProviderIDs {
-						if id := keys["movie|"+strings.ToLower(k)+":"+v]; id != 0 && v != "" {
-							p.add(u.ID, id, 0, 0, it.UserData.PlayCount, at)
-							break
-						}
+					if id := titleOfIDs("movie", jellyIDs(it.ProviderIDs), keys); id != 0 {
+						p.add(u.ID, id, 0, 0, it.UserData.PlayCount, at)
 					}
 				case "Episode":
 					if id := seriesTitle[it.SeriesID]; id != 0 && it.ParentIndexNumber != nil && it.IndexNumber != nil && *it.IndexNumber > 0 {

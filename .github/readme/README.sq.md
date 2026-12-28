@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 gjuhë, rregulla pastrimi më të sigurta dhe biblioteka të mëdha më të shpejta.** Rregullat e pastrimit nuk fshijnë asgjë kur një disk nuk është i lidhur ose serveri i medias nuk përgjigjet. Bibliotekat e mëdha hapen dhe shfletohen më shpejt, dhe indeksuesit e rinj tani shfaqen vetë. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: serialet e sjella nga Sonarr i gjejnë skedarët e tyre.** Episodet me gjatësi të dyfishtë dhe ato speciale përputhen siç duhet, synimet e seeding të torrentëve vijnë me importimin, dhe serialet e parë në Jellyfin llogariten sërish. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >

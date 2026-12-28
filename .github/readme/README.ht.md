@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Esponsò"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 lang, règ netwayaj ki gen mwens risk, ak gwo Bibliyotèk ki pi rapid.** Règ netwayaj yo p ap efase anyen toutotan yon disk pa konekte oswa yon sèvè medya pa disponib. Kounye a gwo Bibliyotèk yo ouvri pi vit, yo defile pi vit, epi nouvo endeksè yo parèt poukont yo. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: seri ki soti nan Sonarr yo jwenn fichye yo.** Epizòd ki de fwa pi long ak epizòd espesyal yo matche byen, objektif seeding torrent yo vini lè ou enpòte, epi seri ou gade sou Jellyfin yo konte ankò. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
 
 > Chak afich, chak bann anons ak chak evalyasyon nan HolyArrs ou soti sou yon sèvè mwen jere epi mwen peye ak pwòp lajan mwen, konsa li rete gratis pou tout moun. Si HolyArrs fè sware fim ou yo yon ti jan pi bèl, yon esponsò ede kenbe limyè a limen pou nou tout 💛
 >

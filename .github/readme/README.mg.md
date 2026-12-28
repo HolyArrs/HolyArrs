@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Mpanohana"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: fiteny 100, fitsipiky ny fanadiovana azo antoka kokoa, ary Tahiry lehibe haingana kokoa.** Miandry ka tsy mamafa na inona na inona ny fitsipiky ny fanadiovana raha mbola misy kapila na lohamilina media tsy mifandray. Haingana kokoa ny fanokafana sy ny fitetezana ny Tahiry lehibe, ary miseho ho azy izao ny tranonkala mpanondro vaovao. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: mahita ny rakitrany ireo andian-tantara nafindra avy amin'ny Sonarr.** Mifanaraka tsara ny fizarana lava avo roa heny sy ny fizarana manokana, tonga miaraka amin'ny fampidirana ny tanjona seeding an'ny torrent, ary isaina indray ny andian-tantara nojerena tao amin'ny Jellyfin. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
 
 > Avy amin'ny lohamilina ampandehaniko sy aloako ny afisy, santionany ary naoty rehetra ao amin'ny HolyArrs-nao, ka maimaim-poana ho an'ny rehetra foana izany. Raha nataon'ny HolyArrs nahafinaritra kokoa ny fotoana fijerenao sarimihetsika, dia ny mpanohana no mitazona azy handeha ho an'ny rehetra 💛
 >

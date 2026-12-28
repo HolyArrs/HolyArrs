@@ -126,7 +126,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 }
 
 func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
-	r := mediafiles.EpisodeRef{ItemID: it.ID}
+	r := mediafiles.EpisodeRef{ItemID: it.ID, Alias: it.Numbers.OtherNumber()}
 	if it.Numbers.Season != nil {
 		r.Season = *it.Numbers.Season
 	}
@@ -337,6 +337,7 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 		}
 		out = append(out, r)
 	}
+	im.clearByHand(ctx, out)
 	return out, nil
 }
 

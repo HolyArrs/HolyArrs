@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Urraitheoirí"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 teanga, rialacha glantacháin níos sábháilte, agus leabharlanna móra níos tapúla.** Ní scriosann rialacha glantacháin rud ar bith fad is nach bhfuil tiomántán ceangailte nó nach bhfuil teacht ar fhreastalaí meán. Osclaíonn agus scrollaíonn leabharlanna móra níos tapúla, agus nochtann innéacsóirí nua uathu féin anois. [Féach cad atá nua](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: aimsíonn seónna a tugadh ó Sonarr a gcuid comhad.** Meaitseálann eipeasóidí dúbailte agus eipeasóidí speisialta i gceart, tagann spriocanna síolaithe na dtorrent trasna leis an iompórtáil, agus áirítear arís seónna a breathnaíodh ar Jellyfin. [Féach cad atá nua](https://holyarrs.com/whats-new/)
 
 > Gach póstaer, tréiléar agus scór i do HolyArrs, tagann sé ó fhreastalaí atá á rith agam féin agus a n-íocaim féin as, ionas go bhfanfaidh sé saor in aisce do chách. Má chuir HolyArrs beagán feabhais ar an oíche scannán agat, is iad na hurraitheoirí a choinníonn na soilse ar lasadh dúinn uile 💛
 >

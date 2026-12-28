@@ -88,6 +88,15 @@ export function chooseWarnings(r: ReleaseView, slotState?: string, show = false,
 	return out;
 }
 
+// Whether choosing it goes over its indexer's pick limit, as the server listed it.
+export const overLimit = (r: Pick<ReleaseView, 'reasons'>): boolean => r.reasons.some((x) => x.code === 'limit.source_limit');
+
+// Adds what the server says a forced pick overrides, so the question names it.
+export function withForced(reasons: Reason[], said: unknown): Reason[] {
+	const more = Array.isArray(said) ? said.filter((x): x is string => typeof x === 'string' && !reasons.some((r) => r.text === x)) : [];
+	return [...reasons, ...more.map((text) => ({ code: 'force', effect: 'fail', text }))];
+}
+
 export function listedName(r: Pick<ReleaseView, 'title_name' | 'episode' | 'turned_down_for' | 'state' | 'album'>): string {
 	if (r.album) return [r.title_name, r.album].filter(Boolean).join(' – ');
 	const ep = r.state === 'turned_down' && r.turned_down_for ? r.turned_down_for : r.episode;

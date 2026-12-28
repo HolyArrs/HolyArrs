@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Ndị na-enye onyinye"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: asụsụ 100, iwu nhicha adịkwuola nchebe, nnukwu Ọba adịkwuola ngwa.** Iwu nhicha na-eche, ha anaghị ehichapụ ihe ọ bụla mgbe e jikọghị diski ma ọ bụ mgbe e nweghị ike iru sava midia. Nnukwu Ọba na-emepe ngwa ngwa karịa, ịpịgharị n'ime ya dịkwa ngwa karịa, saịtị indeksa ọhụrụ na-apụtakwa n'onwe ha ugbu a. [Lee ihe ọhụrụ](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: ihe nkiri e si na Sonarr bubata na-ahụ faịlụ ha.** Akụkụ ndị ogologo ha okpukpu abụọ na akụkụ pụrụ iche na-adakọ nke ọma, ebumnuche seeding nke torrent na-eso mgbe ị na-ebubata, a na-agụkwa ihe nkiri e lere na Jellyfin ọzọ. [Lee ihe ọhụrụ](https://holyarrs.com/whats-new/)
 
 > Posta, trela na akara mmasị niile dị na HolyArrs gị si na sava m na-elekọta ma na-akwụ ụgwọ ya n'onwe m, ka ọ nọgide bụrụ n'efu maka mmadụ niile. Ọ bụrụ na HolyArrs mere ka abalị ị na-ele ihe nkiri tọkwuo ụtọ, onyinye gị na-eme ka ọkụ na-enwu maka anyị niile 💛
 >

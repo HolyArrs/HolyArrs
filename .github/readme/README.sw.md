@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Wafadhili"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: lugha 100, kanuni za usafishaji zilizo salama zaidi, na Maktaba kubwa zenye kasi zaidi.** Kanuni za usafishaji husubiri bila kufuta chochote wakati diski au seva ya midia haipatikani. Kufungua Maktaba kubwa na kusogeza orodha zake ni haraka zaidi, na tovuti mpya za indeksa sasa huonekana zenyewe. [Tazama mapya](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: vipindi vilivyohamishwa kutoka Sonarr sasa vinapata faili zake.** Vipindi vyenye urefu maradufu na vipindi maalum vinalingana vizuri, malengo ya kusambaza torrent yanakuja wakati wa kuingiza, na vipindi vilivyotazamwa kwenye Jellyfin vinahesabiwa tena. [Tazama mapya](https://holyarrs.com/whats-new/)
 
 > Kila posta, trela na alama katika HolyArrs yako hutoka kwenye seva ninayoiendesha na kuilipia mwenyewe, ili ibaki bure kwa kila mtu. Kama HolyArrs imefanya usiku wako wa filamu kuwa bora kidogo, ufadhili unaweka taa zikiwaka kwa ajili yetu sote 💛
 >

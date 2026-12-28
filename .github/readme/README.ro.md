@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 de limbi, reguli de curățenie mai sigure și Biblioteci mari mai rapide.** Cât timp un disc sau un server media nu e disponibil, regulile de curățenie nu șterg nimic. Bibliotecile mari se deschid și se derulează mai repede, iar indexatorii noi apar acum singuri în aplicație. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: serialele mutate din Sonarr își găsesc fișierele.** Episoadele de lungime dublă și cele speciale se potrivesc corect, țintele de seeding ale torrentelor vin la import, iar serialele văzute în Jellyfin contează din nou. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

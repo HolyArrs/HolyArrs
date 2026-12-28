@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -52,8 +53,13 @@ func (b *builder) people(s *Snapshot) {
 		if choice == PersonMerge || choice == PersonSkip {
 			pp.Choice = choice
 		}
+		var held []string
 		add := func(p string, ok bool) {
-			if ok {
+			switch {
+			case !ok:
+			case b.limited && !slices.Contains(b.grant, p):
+				held = append(held, p)
+			default:
 				pp.Perms = append(pp.Perms, p)
 			}
 		}
@@ -66,6 +72,9 @@ func (b *builder) people(s *Snapshot) {
 		add("settings", has("MANAGE_SETTINGS") && pp.Role == "admin")
 		if has("MANAGE_SETTINGS") && pp.Role != "admin" {
 			b.not(GroupPeople, from+".permissions", name+": MANAGE_SETTINGS", "settings access requires a confirmed HolyArrs admin role, so it is not granted")
+		}
+		if len(held) > 0 {
+			b.not(GroupPeople, from+".permissions", name+": "+strings.Join(held, ", "), "you don't have this permission yourself, so it is not given")
 		}
 		var dropped []string
 		for _, p := range u.Permissions {
@@ -515,7 +524,11 @@ func (b *builder) leftBehind(s *Snapshot) {
 	for i, l := range s.AppLinks {
 		b.not(GroupOther, b.from("app_links", i), l.Name, "HolyArrs is one app; it needs no links between its parts")
 	}
-	for i := range s.AppProfiles {
+	for i, p := range s.AppProfiles {
+		if from := b.from("app_profiles", i); profileCameOver(s, p) {
+			b.p.Mapped = append(b.p.Mapped, from)
+			continue
+		}
 		b.not(GroupOther, b.from("app_profiles", i), "sync profile", "HolyArrs is one app; nothing is synced between apps")
 	}
 }

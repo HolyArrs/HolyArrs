@@ -523,6 +523,17 @@ func TestTransmissionSetSeedGoal(t *testing.T) {
 			if _, ok := args[wantIdleKey]; ok || args[wantRatioKey] != 2.25 {
 				t.Fatalf("ratio-only args = %v", args)
 			}
+			// Transmission keeps minutes in 16 bits: a longer time is no limit.
+			for minutes, want := range map[int]float64{65535: 1, 65536: 2, 525600: 2} {
+				got = nil
+				if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{Minutes: &minutes}); err != nil {
+					t.Fatal(err)
+				}
+				args, _ = got[wantArgsKey].(map[string]any)
+				if _, sent := args[wantIdleKey]; args[wantIdleModeKey] != want || sent != (want == 1) {
+					t.Fatalf("%d minutes: args = %v", minutes, args)
+				}
+			}
 			// Nothing to set: no call at all.
 			got = nil
 			if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{}); err != nil || got != nil {

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 tale, veiliger opruimreëls en vinniger groot biblioteke.** Opruimreëls wag terwyl 'n skyf of 'n mediabediener nie bereikbaar is nie. Groot biblioteke maak gouer oop en rol vinniger, en nuwe indekseerder-werwe verskyn nou vanself. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: reekse wat van Sonarr af kom, kry hul lêers.** Dubbellengte-episodes en spesiale episodes pas nou reg, torrents se saaidoelwitte kom saam met die invoer, en reekse wat jy in Jellyfin gekyk het, tel weer. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >

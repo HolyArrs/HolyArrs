@@ -255,7 +255,7 @@ func Parse(name string, h Hints) Result {
 	}
 	r := Result{Original: name, Kind: sure("movie")}
 	flags := map[string]bool{}
-	s := strings.TrimSpace(name)
+	s := strings.TrimSpace(decodeHTMLCodes(name))
 
 	if n := sitePrefixLen(s); n > 0 {
 		s = s[n:]

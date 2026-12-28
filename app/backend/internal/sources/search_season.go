@@ -71,6 +71,37 @@ func absoluteQuery(ti mediafiles.Title, ep *epSlot) (Query, bool) {
 	return Query{TV: true, Title: fmt.Sprintf("%s %02d", name, ep.ref.Absolute), running: ep.ref.Absolute}, true
 }
 
+// otherNumbers are the further searches for an episode by a number that is not
+// the one q asks for: its running number, and the one an older app gave it.
+func otherNumbers(q Query, ti mediafiles.Title, ep *epSlot) []Query {
+	var out []Query
+	if aq, ok := absoluteQuery(ti, ep); ok {
+		aq.drops = q.drops
+		out = append(out, aq)
+	}
+	if aq, ok := aliasQuery(q, ti, ep); ok {
+		out = append(out, aq)
+	}
+	return out
+}
+
+// aliasQuery is the second search for an episode the app a show was moved from
+// numbers otherwise ("S08E21", a special here): releases are mostly named by
+// TheTVDB's numbers, which Sonarr searches by. An episode whose own number is
+// the first of the parts there is found by its own search.
+func aliasQuery(q Query, ti mediafiles.Title, ep *epSlot) (Query, bool) {
+	if ep == nil || ep.ref.Alias.Episode <= 0 || ti.EpisodeOrder != nil && *ti.EpisodeOrder != "aired" {
+		return Query{}, false
+	}
+	a := ep.ref.Alias
+	if s, n := ep.ref.Named(); s == a.Season && n == a.Episode {
+		return Query{}, false
+	}
+	q.Season, q.Episode = a.Season, strconv.Itoa(a.Episode)
+	q.Words = fmt.Sprintf("S%02dE%02d", a.Season, a.Episode)
+	return q, true
+}
+
 // seasonNameQuery is the extra search for a season that has a name of its
 // own: the show's name and the season's ("Some Show Rising"), as releases of
 // such seasons are named instead of "S02". ok is false for a season with only
@@ -171,6 +202,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	}
 	words := searchWords(r)
 	withWords(&ti, words)
+	if !show {
+		if err := s.lookPastPart(ctx, part.ID, ver.ID, by); err != nil {
+			return err
+		}
+	}
 	set, err := s.loadShow(ctx, ti, ver)
 	if err != nil {
 		return err
@@ -393,7 +429,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return err
 	}
 	// Nothing to take: now the kept-back Sources are asked too.
-	if !show && len(picks) == 0 {
+	if !show && onlyWaiting(picks, vs) {
 		kept, err := ask(askKept)
 		if err != nil {
 			return err

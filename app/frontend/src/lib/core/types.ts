@@ -244,6 +244,8 @@ export interface VersionView {
 	new_episodes: 'follow' | 'want' | 'skip';
 	/** The Version's Library folder is look-only: HolyArrs never changes or deletes its files. */
 	look_only?: boolean;
+	/** On the main Version of one title: the Version that becomes main when this one is removed. Missing while main can't be removed. */
+	hands_main_to?: number;
 }
 
 export interface Movie {

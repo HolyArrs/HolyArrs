@@ -113,7 +113,9 @@ export function createOwnedTitle() {
 			const failedSlot = (o.slots ?? []).find((x) => x.state === 'failed' && x.reason);
 			if (failedSlot) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed'), reason: serverWords(failedSlot.reason) };
 			if (ownFailed) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed') };
-			return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
+			// A found release that waits (a delay, an indexer's pick limit) says why.
+			const held = (o.slots ?? []).find((x) => x.state === 'held' && x.reason);
+			return { kind: 'missing', label: t('discover.titleOwned.notDownloaded'), reason: held ? serverWords(held.reason) : undefined };
 		});
 		async function ownRun(what: 'search' | 'refresh' | 'keep') {
 			const o = owned;

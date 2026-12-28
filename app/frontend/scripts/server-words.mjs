@@ -60,6 +60,11 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// sources pick_limit.go: why a Release waits.
+	'Indexer {name} is at its pick limit: {n} of {limit} in the last {window}': 'sources',
+	"waiting for an indexer's pick limit; asking the other indexers too": 'sources',
+	// sources settle.go: a Slot whose Release waits out a delay.
+	'holding {name}': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
 		'Downloader {name} does not answer',
@@ -114,7 +119,14 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
-	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	'this Version still has files; remove them first': 'library', "this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	// library library.go: errAdoptMoved, kept in a var.
+	'this file moved since the scan; scan again to see where it is now': 'library',
+	// library tidy.go: why Undo last tidy leaves a file where it is, kept in consts.
+	'this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this': 'library',
+	'this file belongs to a movie that is in the Library now, so it stays with it': 'library',
+	'this file is no longer where the tidy put it, so there is nothing to put back': 'library',
+	'the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,
 	// put together from a genre (lower case), a decade or a name. server-words.ts only fills a {genre} with a known genre.
 	...Object.fromEntries(['Top picks for you', 'Trending this week everywhere', 'Because you asked for {name}', 'More from {name}', '{genre} picks for you',

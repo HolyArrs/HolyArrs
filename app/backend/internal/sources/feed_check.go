@@ -185,6 +185,12 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 	}
 	for _, answer := range answers {
 		if answer.observed && answer.callErr == nil {
+			// A limit over more than an hour, such as a day, has to know these
+			// after a restart, so they are stored.
+			if l := answer.src.Limits; l.SearchesPerWindow > 0 && l.WindowSeconds > 3600 {
+				Record(ctx, s.Store, answer.src.ID, "feed", answer.callTook, nil)
+				continue
+			}
 			s.rememberQuietFeedCall(ctx, answer.src, answer.observedAt, answer.callTook)
 		}
 	}

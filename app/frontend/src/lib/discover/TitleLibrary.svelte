@@ -297,6 +297,7 @@
 			: k === 'have' ? ownBadges.join(' · ')
 			: k === 'downloading' ? t('discover.titleLibrary.onItsWay')
 			: k === 'failed' ? (ownState.reason ?? t('discover.titleLibrary.lastTryFailed'))
+			: ownState.reason ? ownState.reason
 			: o.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing');
 		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : null;
 		return { kind: k, title: k === 'have' ? (o.show || leftThere ? ownState.label : t('discover.titleLibrary.inYourLibrary')) : ownState.label, sub, pct, action };
@@ -507,7 +508,7 @@
 						</TitleSection>
 					{/if}
 					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
-					{:else}<MovieVersions bind:this={own.movieVersions} list={libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
+					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}
 		</div>

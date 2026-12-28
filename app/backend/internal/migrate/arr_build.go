@@ -177,6 +177,7 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 	movieFiles := movieFileNames(in.sets["filequalities"])
 	past := pastByTitle(in.sets["past"])
 	off := episodesOffByTitle(in.sets["episodesoff"])
+	numbering := numberingByTitle(in.sets["episodenumbers"])
 	in.eachTitle(func(m map[string]any) {
 		t := r.title(m, profileName, labels)
 		t.Files = files[num(m["id"])]
@@ -193,6 +194,7 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 		}
 		t.History = past[num(m["id"])]
 		t.EpisodesOff = off[num(m["id"])]
+		t.Numbering = numbering[num(m["id"])]
 		if t.Folder == "" {
 			t.Folder = folderOf(t.Path, s.Folders)
 		}
@@ -527,6 +529,7 @@ func provider(m map[string]any, labels func(any) []string) Provider {
 		set = fieldsToMap(f)
 	} else if o := obj(m["settings"]); o != nil {
 		set = o
+		flatSeedSettings(set)
 	}
 	enabled, seen := false, false
 	for k, v := range m {

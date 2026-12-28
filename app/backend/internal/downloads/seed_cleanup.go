@@ -99,6 +99,10 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		refused[d.ID] = err == nil && !ok && refused[d.ID]
 		if refused[d.ID] {
 			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+		} else if err == nil && ok {
+			var owed bool
+			owed, err = mediafiles.SlotsOwed(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+			ok = !owed
 		}
 		if err == nil && ok {
 			list = append(list, d)

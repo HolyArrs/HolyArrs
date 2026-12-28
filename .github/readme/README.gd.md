@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Luchd-taice"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 cànan, riaghailtean sgioblachaidh nas sàbhailte, is leabharlannan mòra nas luaithe.** Cha sguab riaghailtean sgioblachaidh dad às fhad ’s nach eil draibh ceangailte no nach eil frithealaiche mheadhanan ri fhaighinn. Tha leabharlannan mòra a’ fosgladh is a’ sgroladh nas luaithe, agus nochdaidh inneacsairean ùra leotha fhèin a-nis. [Faic na tha ùr](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: lorgaidh prògraman a ghluaiseadh bho Sonarr na faidhlichean aca.** Tha eapasodan dà uiread an fhaid is eapasodan sònraichte a’ maidseadh mar bu chòir, thig amasan sìolaidh nan torrent a-null leis an ion-phortadh, agus thèid prògraman a choimhead thu air Jellyfin a chunntadh a-rithist. [Faic na tha ùr](https://holyarrs.com/whats-new/)
 
 > Thig gach postair, trèilear is rangachadh san HolyArrs agad o fhrithealaiche a ruitheas mi is a phàigheas mi fhìn, gus am fuirich e an-asgaidh dhan a h-uile duine. Ma rinn HolyArrs oidhche nam filmichean beagan na b’ fheàrr dhut, cumaidh an taic agad an solas air dhuinn uile 💛
 >

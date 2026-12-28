@@ -6031,6 +6031,12 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  },
                   "ratio": {
                     "exclusiveMinimum": 0,
                     "maximum": 1000,
@@ -6299,6 +6305,12 @@
                     "maximum": 525600,
                     "minimum": 1,
                     "type": "integer"
+                  },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
                   },
                   "ratio": {
                     "exclusiveMinimum": 0,
@@ -7724,6 +7736,11 @@
           },
           "folder_path": {
             "type": "string"
+          },
+          "hands_main_to": {
+            "description": "On the main Version of one title: the Version that becomes main when this one is removed. Left out while the main Version can't be removed, and in lists.",
+            "format": "int64",
+            "type": "integer"
           },
           "id": {
             "format": "int64",
@@ -19244,6 +19261,9 @@
                 "properties": {
                   "downloader_id": {
                     "type": "integer"
+                  },
+                  "force": {
+                    "type": "boolean"
                   }
                 },
                 "type": "object"
@@ -19258,6 +19278,9 @@
           },
           "404": {
             "description": "No such release."
+          },
+          "409": {
+            "description": "Its indexer is at its pick limit: needs_force is true and reasons says so. Send force to download it anyway."
           },
           "502": {
             "description": "The Downloader or Source refused it."
@@ -21027,7 +21050,7 @@
     },
     "/api/v1/library-folders/{id}/tidy/undo": {
       "post": {
-        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed; undo can be tried again for it. 409 when there is nothing to undo.",
+        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed, and so does one that is in the Library now, with its subtitles, .nfo and pictures; undo can be tried again for them. A file that is no longer where the tidy put it is listed once. 409 when there is nothing to undo.",
         "operationId": "undoTidy",
         "parameters": [
           {
@@ -42136,7 +42159,7 @@
     },
     "/api/v1/titles/{id}/versions/{vid}": {
       "delete": {
-        "description": "Removes a Version that has no file present or missing, no download or import under way and no finished download still waiting to be imported. A missing file that is really gone from a readable Library folder goes with it. Nothing on disk changes. The main Version goes only when the title has another Version and its missing files are really gone, or when it never held a file and another Version holds a file present; the oldest Version holding a file, else the oldest, becomes main.",
+        "description": "Removes a Version that has no file present or missing (an extra a scan noted, such as a trailer, doesn't count), no download or import under way and no finished download still waiting to be imported. A missing file that is really gone from a readable Library folder goes with it. Nothing on disk changes. The main Version goes the same way when the title has another Version, unless an old copy of it that could not be put back still waits in the holding folder; the oldest Version holding a file, else the oldest, becomes main (hands_main_to on the title's main Version).",
         "operationId": "deleteVersion",
         "parameters": [
           {
@@ -42182,7 +42205,7 @@
                 }
               }
             },
-            "description": "The main Version when neither case lets it go, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
+            "description": "The main Version when it can't go, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
           }
         },
         "summary": "Remove a Version",

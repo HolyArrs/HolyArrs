@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsoroj"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 lingvoj, pli sekuraj purigreguloj kaj pli rapidaj grandaj Bibliotekoj.** Dum disko aŭ aŭdvida servilo ne estas atingebla, la purigreguloj atendas kaj forviŝas nenion. Grandaj Bibliotekoj malfermiĝas kaj rulumiĝas pli rapide, kaj novaj indeksiloj nun aperas per si mem en la aplikaĵo. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: serioj translokitaj el Sonarr trovas siajn dosierojn.** Duoble longaj epizodoj kaj specialaj epizodoj nun ĝuste kongruas, la semadaj celoj de torentoj transvenas dum importo, kaj serioj spektitaj en Jellyfin denove kalkuliĝas. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
 
 > Ĉiu afiŝo, filmanonco kaj takso en via HolyArrs venas el servilo, kiun mi mem prizorgas kaj pagas, por ke ĝi restu senpaga por ĉiuj. Se HolyArrs iom plibeligis vian filmvesperon, via sponsorado helpas, ke la lumoj ne estingiĝu por ni ĉiuj 💛
 >

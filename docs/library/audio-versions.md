@@ -23,7 +23,7 @@ HolyArrs never copies a file into a second Version on its own.
 
 To keep only one copy, in your language, set the languages on the main Version instead of adding a second one. A second Version means a second copy.
 
-- **One title:** on the title page, open the main Version, choose **Change** and enter its audio languages, such as `it`. A movie shows its Versions once it has a file; before that, use one of the next two ways.
+- **One title:** on the title page, open the main Version, choose **Change** and enter its audio languages, such as `it`. A movie shows its Versions once it has a file or a second Version; before that, use one of the next two ways.
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
 - **New titles:** in **Settings > Libraries > Folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
 

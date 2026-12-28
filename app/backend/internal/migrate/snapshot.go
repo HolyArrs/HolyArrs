@@ -120,6 +120,9 @@ type Title struct {
 	// EpisodesOff are single episodes switched off (Sonarr), even in a
 	// season that is on.
 	EpisodesOff []sources.EpisodeNumber `json:"episodes_off,omitempty"`
+	// Numbering is the show's whole episode list as the app numbers it, so
+	// an episode here can also answer to the number the app gave it (Sonarr).
+	Numbering []OldEpisode `json:"numbering,omitempty"`
 	// MusicAlbums keeps per-album monitoring and the selected pressing for
 	// Lidarr artists. It contains public MusicBrainz identifiers only.
 	MusicAlbums []MusicAlbum `json:"music_albums,omitempty"`

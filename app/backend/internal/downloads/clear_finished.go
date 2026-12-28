@@ -39,6 +39,12 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearDone(ctx, downloadID)
 		return
 	}
+	// And the file of an episode that is wanted again because nothing could
+	// be read from its name.
+	if owed, err := mediafiles.SlotsOwed(ctx, m.Store.Read(), d.ID, d.SlotIDs); err != nil || owed {
+		m.clearDone(ctx, downloadID)
+		return
+	}
 	var dr domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {

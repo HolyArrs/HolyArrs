@@ -54,6 +54,9 @@ type builder struct {
 	outsideAdded int
 	roots        []FolderPlan // every app's root folders (OldPath, Kind)
 	parents      []string     // the current app's outside parent folders (old paths)
+	// limited and grant: the permissions an admin's import may give.
+	limited bool
+	grant   []string
 }
 
 // waitFrom is one app's untagged default wait rule as Pick rules waits.
@@ -189,7 +192,7 @@ func (e *RuleError) Error() string { return e.Text }
 func BuildPlan(in []Input, ch Choices) *Plan {
 	p := &Plan{covered: map[string]bool{}, Snapshots: []int64{}, Apps: []string{}, NotMoved: []NotMoved{}, NeedsInput: []string{}, Paths: []string{}}
 	b := &builder{p: p, rules: ch.PathRules, skip: map[string]bool{}, items: map[string]*Group{}, keys: map[string]bool{},
-		presets: map[string]string{}, imported: map[string]bool{}, noFormats: ch.NoFormats, rename: ch.Names == NamesRename, titles: map[string]string{}, planned: map[string]bool{}, personRefs: map[string]string{}, choices: ch.People,
+		presets: map[string]string{}, imported: map[string]bool{}, noFormats: ch.NoFormats, rename: ch.Names == NamesRename, titles: map[string]string{}, planned: map[string]bool{}, personRefs: map[string]string{}, choices: ch.People, limited: ch.Limited, grant: ch.Grant,
 		waits: map[string][]waitFrom{}, listNames: map[string]bool{}, fourK: map[string]bool{}, titleSrc: map[string]titleCopy{}, unplaced: map[string]unplacedCopy{}}
 	for _, s := range ch.Skip {
 		b.skip[s] = true
@@ -245,6 +248,7 @@ func BuildPlan(in []Input, ch Choices) *Plan {
 		p.Apps = append(p.Apps, string(x.Snap.Kind))
 		b.snapshot(x.Snap)
 	}
+	b.mergeSeedGoals()
 	b.fourKClashes()
 	b.dropUnmergedFiles()
 	b.waitItems()

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsoren"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 Sproochen, méi sécher Opraumreegelen a méi Tempo fir grouss Bibliothéiken.** D'Opraumreegele waarden, wann eng Festplack oder e Medieserver net erreechbar ass. Grouss Bibliothéike loosse sech méi séier opmaachen an duerchscrollen, an nei Indexer-Sitten tauchen elo vun eleng op. [Kuck, wat nei ass](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: Serien, déi vu Sonarr geplënnert sinn, fannen hir Fichieren.** Duebel laang Episoden a Specialle passen elo richteg zesummen, d'Seeding-Ziler vun Torrente kommen beim Import mat, a Serien, déi op Jellyfin gekuckt goufen, zielen erëm. [Kuck, wat nei ass](https://holyarrs.com/whats-new/)
 
 > All Poster, all Trailer an all Bewäertung an dengem HolyArrs kënnt vun engem Server, deen ech selwer bedreiwen a bezuelen, fir datt alles fir jidderee gratis bleift. Wann HolyArrs däi Filmowend e bësse besser gemaach huet, da suergt e Sponsor dofir, datt d'Luucht fir eis all net ausgeet 💛
 >

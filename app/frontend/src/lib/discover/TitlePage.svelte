@@ -56,7 +56,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast } from '#lib/mediafiles/index.ts';
+	import { chosenToast, overLimit } from '#lib/mediafiles/index.ts';
 	import TitleInfoMenu from '#lib/ui/TitleInfoMenu.svelte';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
@@ -320,7 +320,7 @@
 		if (pick) {
 			// Send the checked release; if that fails, the release list on the Library page offers the rest.
 			try {
-				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force }));
+				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force || overLimit(pick.release) }));
 				return void goto(to(`/library/${title.id}`));
 			} catch (e) {
 				toasts.push(t('mediafiles.releaseSheet.sendFailed'), 'fail', { body: message(e) });
@@ -514,10 +514,15 @@
 	const sectionCrumb = $derived(details?.kind === 'show' ? { label: t('discover.titlePage.tvShows'), href: backHref ?? to('/library?kind=show') } : { label: t('discover.titlePage.movies'), href: backHref ?? to('/library?kind=movie') });
 	// Title page sections from running plugins, for titles in the Library: plain data drawn here.
 	let pluginSections = $state<PluginCard[]>([]);
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let sectionsFor = 0;
 	$effect(() => {
-		const id = owned?.id;
-		pluginSections = [];
-		if (id) void titleSections(id).then((c) => (pluginSections = c));
+		const id = owned?.id ?? 0;
+		let live = true;
+		if (id !== sectionsFor) pluginSections = [];
+		sectionsFor = id;
+		if (id) void titleSections(id).then((c) => live && (pluginSections = c));
+		return () => (live = false);
 	});
 </script>
 

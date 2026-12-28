@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: izilimi ezingu-100, imithetho yokuhlanza ephephe kakhudlwana, neMitapo emikhulu eshesha kakhudlwana.** Imithetho yokuhlanza iyalinda futhi ayisusi lutho uma idrayivu noma iseva yemidiya ingaxhunyiwe. IMitapo emikhulu ivuleka iphinde iskroleke ngokushesha kakhudlwana, futhi amasayithi amasha e-indexer manje avela ngokwawo. [Bona okusha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.17: izinhlelo ezisuswe ku-Sonarr seziwathola amafayela azo.** Iziqephu ezinde ngokuphindwe kabili nezikhethekile ziyahambisana manje, izinhloso ze-seeding zama-torrent ziza nazo lapho ungenisa, futhi izinhlelo ezibukwe ku-Jellyfin ziyabalwa futhi. [Bona okusha](https://holyarrs.com/whats-new/)
 
 > Wonke ama-poster, ama-trailer nezikolo ku-HolyArrs yakho kuvela kuseva engiyiqhuba futhi ngiyikhokhele ngokwami, ngakho ihlala imahhala kuwo wonke umuntu. Uma i-HolyArrs yenze ubusuku bakho be-movie baba ngcono kancane, umxhasi ugcina izibani zikhanya kithi sonke 💛
 >

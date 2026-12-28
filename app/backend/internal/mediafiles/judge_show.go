@@ -63,6 +63,9 @@ type EpisodeRef struct {
 	// when that differs (an anime part TMDB keeps inside one season); 0: none.
 	AltSeason  int
 	AltEpisode int
+	// Alias is how the app a show was moved from numbers the episode, when
+	// that is another number.
+	Alias EpisodeAlias
 	// Name is the episode's name from the details source; "" when unknown.
 	// A single-episode Release whose name is exactly another episode's goes
 	// to that one (see byName).
@@ -78,6 +81,39 @@ func (e EpisodeRef) Named() (int, int) {
 		return e.AltSeason, e.AltEpisode
 	}
 	return e.Season, e.Episode
+}
+
+// ownNumber says the season and episode are the episode's own: how release
+// names number it, or the stored ones.
+func (e EpisodeRef) ownNumber(season, episode int) bool {
+	s, n := e.Named()
+	return s == season && n == episode || e.Season == season && e.Episode == episode
+}
+
+// ByAlias says one of the episodes was found only by the number another app
+// gives it.
+func ByAlias(p releasename.Result, found []EpisodeRef) bool {
+	return p.Show != nil && len(p.Show.Seasons) > 0 && slices.ContainsFunc(found, func(e EpisodeRef) bool {
+		return e.Alias.heldBy(p.Show.Seasons[0], p.Show.Episodes) &&
+			!slices.ContainsFunc(p.Show.Episodes, func(n int) bool { return e.ownNumber(p.Show.Seasons[0], n) })
+	})
+}
+
+// numberIndex is the place of the episode that number n of a release names,
+// or -1. The numbers release names use come first, as the older apps read
+// scene numbers; then the stored ones; an alias only when neither names an
+// episode, and only when the release names all of its parts. Each is looked
+// for over the whole list, so an alias never takes another episode's own
+// number.
+func numberIndex(eps []EpisodeRef, season, n int, episodes []int) int {
+	i := slices.IndexFunc(eps, func(e EpisodeRef) bool { s, x := e.Named(); return s == season && x == n })
+	if i < 0 {
+		i = slices.IndexFunc(eps, func(e EpisodeRef) bool { return e.Season == season && e.Episode == n })
+	}
+	if i < 0 {
+		i = slices.IndexFunc(eps, func(e EpisodeRef) bool { return e.Alias.Has(season, n) && e.Alias.heldBy(season, episodes) })
+	}
+	return i
 }
 
 // isPack says the Release holds whole seasons.
@@ -151,25 +187,28 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 		return nil, "the name gives no episode numbers"
 	}
 	var missing []string
+	var taken []int
 	for _, n := range sh.Episodes {
-		// Release-name numbers first, as the old apps read scene numbers;
-		// then the stored ones.
-		i := slices.IndexFunc(eps, func(e EpisodeRef) bool { s, x := e.Named(); return s == sh.Seasons[0] && x == n })
-		if i < 0 {
-			i = slices.IndexFunc(eps, func(e EpisodeRef) bool { return e.Season == sh.Seasons[0] && e.Episode == n })
-		}
+		i := numberIndex(eps, sh.Seasons[0], n, sh.Episodes)
 		if i < 0 {
 			missing = append(missing, fmt.Sprintf("S%02dE%02d", sh.Seasons[0], n))
 			continue
 		}
-		out = append(out, eps[i])
+		// Two numbers of one release can name one episode (a two-parter
+		// the other provider counts twice): it is held once.
+		if !slices.Contains(taken, i) {
+			taken = append(taken, i)
+			out = append(out, eps[i])
+		}
 	}
 	if p.Kind.Value == releasename.KindEpisode && sh.Name != "" {
 		var numbered *EpisodeRef
 		if len(out) == 1 {
 			numbered = &out[0]
 		}
-		if e, ok := byName(sh.Name, numbered, eps); ok {
+		// "Goodbye Toby Part 2" is not "Goodbye Toby" when its number is known
+		// to be one part of it.
+		if e, ok := byName(sh.Name, numbered, eps); ok && (numbered != nil || !e.Alias.Has(sh.Seasons[0], sh.Episodes[0]) || e.Alias.heldBy(sh.Seasons[0], sh.Episodes)) {
 			return []EpisodeRef{e}, ""
 		}
 	}
@@ -359,8 +398,7 @@ func ByName(p releasename.Result, e EpisodeRef) bool {
 	if sh == nil || sh.Name == "" || p.Kind.Value != releasename.KindEpisode || len(sh.Seasons) == 0 || len(sh.Episodes) != 1 {
 		return false
 	}
-	s, n := e.Named()
-	return !(s == sh.Seasons[0] && n == sh.Episodes[0]) && !(e.Season == sh.Seasons[0] && e.Episode == sh.Episodes[0])
+	return !e.ownNumber(sh.Seasons[0], sh.Episodes[0]) && !e.Alias.heldBy(sh.Seasons[0], sh.Episodes)
 }
 
 // MatchRun is MatchEpisodes for a Release being chosen or imported. A run
@@ -378,7 +416,8 @@ func MatchRun(p releasename.Result, order string, eps []EpisodeRef) (found []Epi
 	n := p.Show.Episodes[last]
 	later := func(e EpisodeRef) bool {
 		s, x := e.Named()
-		return s == season && x >= n || e.Season == season && e.Episode >= n
+		return s == season && x >= n || e.Season == season && e.Episode >= n ||
+			e.Alias.Season == season && e.Alias.last() >= n
 	}
 	if p.Show.Episodes[last-1] != n-1 || slices.ContainsFunc(eps, later) {
 		return nil, "", why

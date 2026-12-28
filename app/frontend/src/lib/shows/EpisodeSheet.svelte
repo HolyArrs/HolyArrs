@@ -103,20 +103,25 @@
 		};
 	});
 
-	// Reloads history and the synopsis each time the sheet opens on an episode.
+	// Starts clean each time the sheet opens on an episode. Kept apart from the reads below: a live update runs those again, and must not close or empty what is on screen.
+	$effect(() => {
+		if (!open || !ep) return;
+		keep = ep.keep_up_to_date !== false;
+		story = '';
+		events = [];
+		subs = null;
+		subsMore = false;
+	});
 	$effect(() => {
 		const e = ep;
 		if (!open || !e) return;
-		keep = e.keep_up_to_date !== false;
-		story = '';
-		events = [];
 		void api.get<{ events?: typeof events }>(`/events?episode=${e.id}&limit=20`).then((r) => (events = r.events ?? []), () => {});
 		if (tmdb && e.season != null)
 			void api
 				.get<{ episodes?: { number: number; overview?: string }[] }>(`/metadata/show/${encodeURIComponent(tmdb)}/seasons/${e.season}`)
 				.then((r) => (story = r.episodes?.find((x) => x.number === e.episode)?.overview ?? ''), () => {});
 	});
-	$effect(() => { if (open && ep && manage) { subs = null; subsMore = false; void loadSubs(); } });
+	$effect(() => { if (open && ep && manage) void loadSubs(); });
 
 	async function loadSubs() {
 		const id = ep?.id;

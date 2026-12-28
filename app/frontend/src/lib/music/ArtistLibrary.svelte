@@ -385,6 +385,9 @@
 								{#if manage}<KeepTick look={a.keep_up_to_date ? 'on' : 'off'} label={t('music.keepUpToDate', { name: a.name })} title={!a.included ? t('music.notIncludedByThe') : a.keep_up_to_date ? t('music.keptUpToDate2') : t('music.notKeptUpTo2')} disabled={busy === `k${a.id}` || !a.included} onclick={() => keepAlbum(a)} />{/if}
 							{/snippet}
 							{#snippet note()}{[year(a.release_date), a.tracks ? t('music.tracks', { n: a.tracks }) : '', a.not_out_yet && albumStateOf(a).label !== t('music.notOutYet') ? t('music.notOutYet') : '', a.dropped ? t('music.noLongerListed') : ''].filter(Boolean).join(' · ')} · <span data-testid="album-state">{albumStateOf(a).label}</span>{/snippet}
+							<!-- An album waits as one Release, so its reason is said once, not under every track. -->
+							{@const waits = manage ? (tracks[a.id] ?? []).map((tr) => tr.slots[0]).find((x) => x?.state === 'held' && x.reason)?.reason : ''}
+							{#if waits}<p class="muted waits" data-testid="album-waits">{serverWords(waits)}</p>{/if}
 							<ol class="tracks">
 								{#each tracks[a.id] ?? [] as tr (tr.id)}
 									{@const st = tr.slots[0]}
@@ -520,6 +523,7 @@
 	.list { display: grid; gap: 8px; }
 	.list :global(.lrow) { content-visibility: auto; contain-intrinsic-size: auto 66px; }
 	.open-page { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-height: var(--tap); padding: 0 16px; border-top: .5px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--accent-text); font: 600 14px/1 var(--font-ui); text-decoration: none; }
+	.waits { margin: 0 0 8px; font: var(--t-footnote); }
 	.tracks { display: grid; margin: 0; padding: 0 8px 8px; list-style: none; }
 	.trk { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto 32px; align-items: center; gap: 12px; min-height: 42px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); font: 500 14px/1.2 var(--font-ui); content-visibility: auto; contain-intrinsic-size: auto 42px; }
 	.trk:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }

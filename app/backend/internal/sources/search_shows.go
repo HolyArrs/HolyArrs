@@ -627,33 +627,59 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 	taken := map[int64]bool{}
 	picked := map[int64]int{} // by Source, those not held: a held one is not sent yet
 	var out []showPick
-	for _, i := range order {
-		clash := false
-		for _, id := range vs[i].SlotIDs {
-			clash = clash || taken[id]
-		}
-		if clash {
-			continue
-		}
-		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
-			continue
-		}
-		if over, why := s.overGrabLimit(ctx, all[i].src, now, picked[all[i].src.ID]); over && !all[i].taken {
-			vs[i].Outcome = "passed_over"
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: "source_limit", Effect: "rank", Detail: why})
-			continue
-		}
-		held := vs[i].PolicyHold || vs[i].HoldUntil != nil && now.Before(*vs[i].HoldUntil)
+	clashes := func(i int) bool { return slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return taken[id] }) }
+	var full []int // over their Source's limit: they wait for what no other Release fills
+	var room []*sourceFullError
+	take := func(i int, held bool) {
 		vs[i].Outcome = "chosen"
 		if held {
 			vs[i].Outcome = "held"
-		} else if !all[i].taken { // a taken one is counted in the store already
-			picked[all[i].src.ID]++
 		}
 		for _, id := range vs[i].SlotIDs {
 			taken[id] = true
 		}
 		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
+	}
+	var later []int // held longer than a better Release of the same Slots waits for room
+	for _, i := range order {
+		if clashes(i) {
+			continue
+		}
+		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
+			continue
+		}
+		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken && !counted(ctx, s.Store.Read(), all[i].src, all[i].relID, now) {
+			full, room = append(full, i), append(room, f)
+			continue
+		}
+		waits := false
+		for k, j := range full {
+			waits = waits || sentLater(vs[i], room[k].until, now) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return slices.Contains(vs[j].SlotIDs, id) })
+		}
+		if waits {
+			later = append(later, i)
+			continue
+		}
+		held := vs[i].PolicyHold || vs[i].HoldUntil != nil && now.Before(*vs[i].HoldUntil)
+		if !held && !all[i].taken { // a taken one is counted in the store already
+			picked[all[i].src.ID]++
+		}
+		take(i, held)
+	}
+	for k, i := range full {
+		if clashes(i) || s.followsDownload(ctx, vs[i].SlotIDs) {
+			passOverForLimit(&vs[i], room[k].why)
+			continue
+		}
+		holdForLimit(&vs[i], room[k], now)
+		take(i, true)
+	}
+	for _, i := range later {
+		if clashes(i) {
+			vs[i].Outcome = "passed_over"
+			continue
+		}
+		take(i, true)
 	}
 	return out
 }
