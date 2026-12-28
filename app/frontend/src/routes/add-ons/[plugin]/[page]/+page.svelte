@@ -51,13 +51,13 @@
 		void pluginPages().then((ps) => (title = ps.find((p) => p.plugin === pl && p.id === pg)?.title ?? pg));
 		api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
 			.then((r) => {
+				if (left) return;
 				const now = look();
 				custom = now.custom;
 				firstLook = JSON.stringify({ holyarrsTheme: now });
-				if (left) return;
 				src = withTitle(themedPage(r.url, theme.value), query);
 			})
-			.catch(() => (failed = !left));
+			.catch(() => (failed ||= !left));
 		return () => (left = true);
 	});
 
