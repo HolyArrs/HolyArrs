@@ -3083,5 +3083,6 @@
 	"server.sources.offline-mode-is-on": "Offline mode is on",
 	"server.importer.the-movie-came-in-files-and": "the movie came in {n} files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
 	"server.importer.the-movie-is-in-files-and": "the movie is in {files} files, and HolyArrs keeps one file for a movie",
-	"server.importer.the-files-are-another-album-with": "the files are another album with the same name"
+	"server.importer.the-files-are-another-album-with": "the files are another album with the same name",
+	"server.migrate.only-settings-with-a-holyarrs-match-2": "only settings with a HolyArrs match; nothing on disk is renamed; these words stay empty or read differently here: {differ}"
 }
