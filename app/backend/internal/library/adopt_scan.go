@@ -482,7 +482,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh {
+		if fresh || newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}
@@ -625,7 +625,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := withLookOnlyImage(lf, v, movieFolderVideos(lf.Path, v.FolderName))
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -641,7 +641,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 				info = map[string]any{}
 			}
 			f := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(),
-				Quality: ownedQuality(vid.Path, mediafiles.OwnedQuality(release, info)), Languages: []string{},
+				Quality: mediafiles.OwnedQuality(release, info), Languages: []string{},
 				MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
 			f.Languages = InspectedLanguages(info)
 			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {

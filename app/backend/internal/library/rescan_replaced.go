@@ -81,7 +81,9 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 			name = *f.ReleaseName
 		}
 		p := releasename.Parse(mediafiles.JudgeName(name, info), releasename.Hints{Size: f.Size, Show: t.Kind == "show"})
-		f.Quality = mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value, Audio: f.Quality.Audio}
+		audio := f.Quality.Audio
+		f.Quality = mediafiles.QualityOf(p, info)
+		f.Quality.Audio = audio
 		info["step"] = mediafiles.StepFor(p)
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, s.now(), by); err != nil {
 			return err

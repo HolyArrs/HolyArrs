@@ -351,7 +351,7 @@ func validFolder(folder string) bool {
 // scanName is the name a scan matches: a folder name as it is, a loose
 // video's or disc image's file name without its extension.
 func scanName(name string) string {
-	if videoExt[strings.ToLower(path.Ext(name))] || discImage(name) {
+	if videoExt[strings.ToLower(path.Ext(name))] || importer.IsDiscImage(name) {
 		return strings.TrimSuffix(name, path.Ext(name))
 	}
 	return name

@@ -1,86 +1,80 @@
 package library
 
 import (
+	"context"
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Disc images. A movie kept as one .iso in its own folder of a look-only
-// Library folder is that movie's copy (#2441). HolyArrs never mounts or
-// unpacks it. Downloads, imports and writable folders keep to videos.
+// Library folder is that movie's copy (#2441), as Radarr counts it.
+// HolyArrs never mounts or unpacks it. Downloads, imports and writable
+// folders keep to videos.
 
-func discImage(rel string) bool { return strings.EqualFold(path.Ext(rel), ".iso") }
-
-// withLookOnlyImage adds to vids, the videos of v's movie folder, the one
-// disc image directly in that folder. Any video that is not an extra wins
-// over it, and with several images none is picked.
-func withLookOnlyImage(lf mediafiles.LibraryFolder, v mediafiles.Version, vids []AdoptVideo) []AdoptVideo {
-	if !lf.LookOnly || v.SharedFolder || v.FolderName == "" {
-		return vids
+// lookOnlyImages lists the disc images directly in a movie folder of a
+// look-only Library folder, samples and extras aside. vids are the folder's
+// videos: any of them that is not an extra is the movie, so there are none.
+func lookOnlyImages(lf mediafiles.LibraryFolder, folder string, vids []AdoptVideo) []AdoptVideo {
+	if !lf.LookOnly || lf.Kind != "movie" || folder == "" || slices.ContainsFunc(vids, func(v AdoptVideo) bool {
+		return !movieExtraIn(folder, strings.TrimPrefix(v.Path, folder+"/"))
+	}) {
+		return nil
 	}
-	for _, vid := range vids {
-		if !movieExtraIn(v.FolderName, strings.TrimPrefix(vid.Path, v.FolderName+"/")) {
-			return vids
-		}
-	}
-	ents, err := os.ReadDir(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)))
-	if err != nil {
-		return vids
-	}
-	var found []AdoptVideo
+	dir := filepath.Join(lf.Path, filepath.FromSlash(folder))
+	ents, _ := os.ReadDir(dir) // a folder that can't be read has none
+	var out []AdoptVideo
 	for _, e := range ents {
 		name := e.Name()
-		if !discImage(name) || importer.IsAppleDouble(name) || sampleVideo(name) || movieExtraIn(v.FolderName, name) {
+		if !importer.IsDiscImage(name) || importer.IsAppleDouble(name) || sampleVideo(name) || movieExtraIn(folder, name) {
 			continue
 		}
-		p := filepath.Join(lf.Path, filepath.FromSlash(v.FolderName), name)
-		fi, err := os.Lstat(p)
-		if err != nil {
-			continue
+		fi, err := e.Info()
+		if linked, ok := importer.LinkedFile(filepath.Join(dir, name)); ok {
+			fi, err = linked, nil
 		}
-		if !fi.Mode().IsRegular() {
-			linked, ok := importer.LinkedFile(p)
-			if !ok {
-				continue
-			}
-			fi = linked
-		}
-		if fi.Mode().IsRegular() && fi.Size() > 0 {
-			found = append(found, AdoptVideo{Path: path.Join(v.FolderName, name), Size: fi.Size()})
+		if err == nil && fi.Mode().IsRegular() && fi.Size() > 0 {
+			out = append(out, AdoptVideo{Path: path.Join(folder, name), Size: fi.Size()})
 		}
 	}
-	if len(found) != 1 {
+	return out
+}
+
+// withLookOnlyImages is vids, the videos of v's movie folder, and its disc
+// images. Several of them are listed like several videos: none is linked.
+func withLookOnlyImages(lf mediafiles.LibraryFolder, v mediafiles.Version, vids []AdoptVideo) []AdoptVideo {
+	if v.SharedFolder {
 		return vids
 	}
-	return append(vids, found[0])
+	return append(vids, lookOnlyImages(lf, v.FolderName, vids)...)
+}
+
+// newImageBeside says the movie folder of rel, a file that is gone, holds a
+// disc image the database does not know.
+func newImageBeside(lf mediafiles.LibraryFolder, rel string, known map[string]bool) bool {
+	return slices.ContainsFunc(lookOnlyImages(lf, path.Dir(rel), nil), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
+}
+
+// HoldsLookOnlyImage says folder, a movie folder of Library folder lfID,
+// holds one disc image a rescan links as the movie.
+func (s *Service) HoldsLookOnlyImage(ctx context.Context, lfID int64, folder string) bool {
+	var lf mediafiles.LibraryFolder
+	return database.Get(ctx, s.Store.Read(), "library_folders", lfID, &lf) == nil && len(lookOnlyImages(lf, folder, nil)) == 1
 }
 
 // videoOverImage drops the disc images from the found files of a movie
 // folder when there is a video among them: an image noted earlier and never
 // linked must not keep a later video from being the copy.
 func videoOverImage(notes []mediafiles.File) []mediafiles.File {
-	var videos []mediafiles.File
-	for _, f := range notes {
-		if !discImage(f.RelativePath) {
-			videos = append(videos, f)
-		}
-	}
-	if len(videos) == 0 {
+	image := func(f mediafiles.File) bool { return importer.IsDiscImage(f.RelativePath) }
+	if !slices.ContainsFunc(notes, func(f mediafiles.File) bool { return !image(f) }) {
 		return notes
 	}
-	return videos
-}
-
-// ownedQuality is the quality of a found or adopted movie file: a disc
-// image's source is known from its kind, whatever its name says.
-func ownedQuality(rel string, q mediafiles.Quality) mediafiles.Quality {
-	if discImage(rel) {
-		q.Source = "disc_image"
-	}
-	return q
+	return slices.DeleteFunc(slices.Clone(notes), image)
 }

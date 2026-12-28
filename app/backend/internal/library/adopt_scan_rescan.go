@@ -366,7 +366,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 		// Movie version: walk the folder unlocked and only acquire the locks
 		// when unknown videos or unlinked found files need DB work.
-		vids := withLookOnlyImage(lf, v, movieFolderVideos(lf.Path, v.FolderName))
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName))
 		var unknown []AdoptVideo
 		for _, vid := range vids {
 			if !known[strings.ToLower(vid.Path)] {
@@ -417,7 +417,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 					info = map[string]any{}
 				}
 				f := &mediafiles.File{SlotIDs: []int64{}, VersionID: curV.ID, RelativePath: vid.Path, Size: vid.Size, AddedAt: s.now(),
-					Quality: ownedQuality(vid.Path, mediafiles.OwnedQuality(release, info)), Languages: []string{},
+					Quality: mediafiles.OwnedQuality(release, info), Languages: []string{},
 					MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
 				f.Languages = InspectedLanguages(info)
 				if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {
