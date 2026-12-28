@@ -87,6 +87,8 @@
 		busy = true;
 		// What this save sends; a box changed while it is on the way stays unsaved.
 		const sent = snapshot();
+		const was = p;
+		let ok = false;
 		try {
 			// Every folder is sent, so a cleared one is cleared on the server rather than left as it was.
 			const chosen = Object.fromEntries(folders.map((f) => [f.name, value(f.name)]));
@@ -101,11 +103,14 @@
 			body.limits = own;
 			await api.post(`/plugins/${encodeURIComponent(p.id)}/approve`, body);
 			saved = sent;
+			ok = true;
 			toasts.push(t('plugins.accessSaved'), 'ok');
 		} catch (e) {
 			toasts.push(t('plugins.accessFailed'), 'fail', { body: message(e) });
 		} finally {
 			await reload();
+			// The boxes show what the server kept (it tidies hosts and drops a limit of 0), unless the list could not be read.
+			if (ok && p !== was && snapshot() === sent) fill();
 			busy = false;
 		}
 	}

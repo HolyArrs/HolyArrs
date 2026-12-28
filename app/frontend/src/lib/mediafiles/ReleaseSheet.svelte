@@ -99,8 +99,12 @@
 	});
 	const hidden = $derived(matching.length - good.length);
 
+	// A live update hands over the same title again: its list is read again in place. Only another title, scope or Source shows the loading rows.
+	let listFor = '';
 	$effect(() => {
-		if (open) void load();
+		const list = open ? `${titleId} ${scope?.query ?? ''} ${src}` : '';
+		if (open) void load(list === listFor);
+		listFor = list;
 	});
 	// Poll while a search runs so results show as they arrive.
 	$effect(() => {

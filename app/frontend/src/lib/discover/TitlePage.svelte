@@ -514,10 +514,15 @@
 	const sectionCrumb = $derived(details?.kind === 'show' ? { label: t('discover.titlePage.tvShows'), href: backHref ?? to('/library?kind=show') } : { label: t('discover.titlePage.movies'), href: backHref ?? to('/library?kind=movie') });
 	// Title page sections from running plugins, for titles in the Library: plain data drawn here.
 	let pluginSections = $state<PluginCard[]>([]);
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let sectionsFor = 0;
 	$effect(() => {
-		const id = owned?.id;
-		pluginSections = [];
-		if (id) void titleSections(id).then((c) => (pluginSections = c));
+		const id = owned?.id ?? 0;
+		let live = true;
+		if (id !== sectionsFor) pluginSections = [];
+		sectionsFor = id;
+		if (id) void titleSections(id).then((c) => live && (pluginSections = c));
+		return () => (live = false);
 	});
 </script>
 

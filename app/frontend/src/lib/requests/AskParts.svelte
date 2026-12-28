@@ -130,23 +130,30 @@
 		return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 	};
 
-	// The approver's episode ticks, by season (absent means as asked).
-	let ticks = $state<Record<number, number[]>>({});
+	// The approver's episode ticks, by season (absent means as asked), each with what was asked for then.
+	let ticks = $state<Record<number, { on: number[]; then?: number[] }>>({});
 	$effect(() => {
 		void askId;
 		ticks = {};
 	});
 	// A season's episode list: asked when the list opens, or when the season count is missing.
 	const listOf = (s: { number: number; episodes: number }) => kept?.seasons[String(s.number)] ?? (kept && (openSeason === s.number || !s.episodes) ? ctx.episodes(a.tmdb_id, s.number) : null);
-	const picks = $derived(seasons.map((s) => seasonPick(s, listOf(s), ticks[s.number])));
-	function tickSeason(p: SeasonPick) {
-		const next = { ...ticks, [p.number]: p.tick === 'all' ? [] : [...p.all] };
-		if (!p.all.length && p.tick !== 'all') delete next[p.number];
-		ticks = next;
+	const picks = $derived(seasons.map((s) => seasonPick(s, listOf(s), ticks[s.number]?.on, ticks[s.number]?.then)));
+	function setTicks(p: SeasonPick, on: number[]) {
+		ticks = { ...ticks, [p.number]: { on, then: seasons.find((s) => s.number === p.number)?.asked } };
+	}
+	function tickSeason(p: SeasonPick, box: HTMLInputElement) {
+		if (p.all.length || p.tick !== 'none') setTicks(p, p.tick === 'all' || !p.all.length ? [] : [...p.all]);
+		else {
+			const next = { ...ticks };
+			delete next[p.number];
+			ticks = next;
+		}
+		// The browser ticked the box itself; one that went from partly ticked to left out must not stay ticked.
+		box.checked = picks.find((x) => x.number === p.number)?.tick === 'all';
 	}
 	function tickEpisode(p: SeasonPick, n: number) {
-		const next = p.ticked.includes(n) ? p.ticked.filter((x) => x !== n) : [...p.ticked, n].sort((x, y) => x - y);
-		ticks = { ...ticks, [p.number]: next };
+		setTicks(p, p.ticked.includes(n) ? p.ticked.filter((x) => x !== n) : [...p.ticked, n].sort((x, y) => x - y));
 	}
 	const shortDay = (d?: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? new Date(`${d.slice(0, 10)}T12:00:00`).toLocaleDateString(appLocale(), { month: 'short', day: 'numeric', year: 'numeric' }) : '');
 
@@ -219,7 +226,7 @@
 				{#each picks as p, i (p.number)}
 					{@const s = seasons[i]}
 					<li class="sp-row" class:on={openSeason === s.number} class:off={p.tick === 'none'} data-testid="ask-season" data-tick={p.tick}>
-						{#if editable}<label class="sp-tk"><input class="tick" type="checkbox" checked={p.tick === 'all'} indeterminate={p.tick === 'some'} aria-label={s.number === 0 ? t('requests.parts.tickSpecials') : t('requests.parts.tickSeason', { n: s.number })} onchange={() => tickSeason(p)} /></label>{/if}
+						{#if editable}<label class="sp-tk"><input class="tick" type="checkbox" checked={p.tick === 'all'} indeterminate={p.tick === 'some'} aria-label={s.number === 0 ? t('requests.parts.tickSpecials') : t('requests.parts.tickSeason', { n: s.number })} onchange={(e) => tickSeason(p, e.currentTarget)} /></label>{/if}
 						<button type="button" class="sp-open" aria-pressed={openSeason === s.number} onclick={() => (openSeason = s.number)}>
 							<span class="sp-num">{s.number === 0 ? t('requests.parts.sp') : s.number}</span>
 							<span class="sp-t"><span class="sp-n">{seasonTitle(s.number)}</span><span class="sp-s">{p.tick === 'none' ? t('requests.parts.leftOut') : !(s.episodes || p.all.length) ? t('requests.parts.notOut') : t('requests.parts.someEpisodes', { kept: p.ticked.length || s.episodes, n: s.episodes || p.all.length })}</span></span>
@@ -267,8 +274,8 @@
 					<header class="sp-h">
 						<span class="sp-ht">{seasonTitle(s.number)}</span>
 						{#if editable && p.all.length}
-							<button type="button" class="sp-a" aria-label={t('requests.parts.tickAllIn', { where: seasonTitle(s.number) })} onclick={() => (ticks = { ...ticks, [p.number]: [...p.all] })}>{t('requests.parts.all')}</button>
-							<button type="button" class="sp-a" aria-label={t('requests.parts.untickAllIn', { where: seasonTitle(s.number) })} onclick={() => (ticks = { ...ticks, [p.number]: [] })}>{t('requests.parts.none')}</button>
+							<button type="button" class="sp-a" aria-label={t('requests.parts.tickAllIn', { where: seasonTitle(s.number) })} onclick={() => setTicks(p, [...p.all])}>{t('requests.parts.all')}</button>
+							<button type="button" class="sp-a" aria-label={t('requests.parts.untickAllIn', { where: seasonTitle(s.number) })} onclick={() => setTicks(p, [])}>{t('requests.parts.none')}</button>
 						{/if}
 					</header>
 					{#if list === null}<p class="hint">{t('requests.parts.loadingSeason', { n: s.number })}</p>
@@ -358,7 +365,7 @@
 							<li class:off={p.tick === 'none'} data-testid="ask-season" data-tick={p.tick}>
 								<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 								<div class="line rowtap" onclick={(e) => { if (!(e.target as HTMLElement).closest('input, button')) openSeason = openSeason === s.number ? 0 : s.number; }}>
-									{#if editable}<input class="tick" type="checkbox" checked={p.tick === 'all'} indeterminate={p.tick === 'some'} aria-label={s.number === 0 ? t('requests.parts.tickSpecials') : t('requests.parts.tickSeason', { n: s.number })} onchange={() => tickSeason(p)} />{/if}
+									{#if editable}<input class="tick" type="checkbox" checked={p.tick === 'all'} indeterminate={p.tick === 'some'} aria-label={s.number === 0 ? t('requests.parts.tickSpecials') : t('requests.parts.tickSeason', { n: s.number })} onchange={(e) => tickSeason(p, e.currentTarget)} />{/if}
 									<button type="button" class="season" aria-expanded={openSeason === s.number} onclick={() => (openSeason = openSeason === s.number ? 0 : s.number)}>
 										<span class="t">{t('requests.parts.season', { n: s.number })}{#if words}<span class="sub"> · {words}</span>{/if}</span>
 										<span class="y">{p.tick === 'none' ? t('requests.parts.leftOut') : p.ticked.length !== p.asked.length || p.tick === 'some' ? t('requests.parts.ticked', { n: p.ticked.length }) : ''}</span>
