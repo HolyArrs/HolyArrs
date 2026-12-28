@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -23,6 +24,20 @@ func (m *Manager) ClientCategories(ctx context.Context, d domain.Downloader) ([]
 		return nil, ErrCannotList
 	}
 	return l.ListCategories(ctx)
+}
+
+// oldAppCategories are the categories Sonarr, Radarr and Lidarr name after
+// themselves.
+var oldAppCategories = []string{"tv-sonarr", "sonarr", "radarr", "lidarr"}
+
+// pickable are the client's categories d may be given on its own. With OwnOnly
+// the client is shared with other apps, so the ones the old apps named after
+// themselves are left to them: d would count their torrents as HolyArrs's own.
+func pickable(d domain.Downloader, have []string) []string {
+	if !d.OwnOnly {
+		return have
+	}
+	return slices.DeleteFunc(slices.Clone(have), func(c string) bool { return slices.Contains(oldAppCategories, foldCategory(c)) })
 }
 
 // CategoryPicks are the client's categories that fit each kind, by kind.
@@ -64,7 +79,7 @@ func (m *Manager) SettleCategories(ctx context.Context, d domain.Downloader, pic
 			if *f != "" {
 				continue
 			}
-			if c := PickFreeCategory(kind, have, taken); c != "" {
+			if c := PickFreeCategory(kind, pickable(d, have), taken); c != "" {
 				*f, picked[kind] = c, c
 			}
 		}
