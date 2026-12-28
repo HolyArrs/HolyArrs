@@ -369,13 +369,13 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 var extractOther = archive.Extract
 
 // dropUnpack removes the unpack kept for a plugin check of a download whose
-// import does not follow (held or turned down).
+// import does not follow (held or turned down) or took a plugin's files.
 func dropUnpack(root string, downloadID int64) {
 	name := fmt.Sprintf(".holyarrs-unpack-%d", downloadID)
-	for _, pat := range []string{filepath.Join(root, name), filepath.Join(root, "*", name)} {
-		found, _ := filepath.Glob(pat)
-		for _, p := range found {
-			_ = os.RemoveAll(p)
-		}
+	_ = os.RemoveAll(filepath.Join(root, name))
+	// Read, not matched with a pattern: release folders have brackets in their names.
+	inside, _ := os.ReadDir(root)
+	for _, e := range inside {
+		_ = os.RemoveAll(filepath.Join(root, e.Name(), name))
 	}
 }
