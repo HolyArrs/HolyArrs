@@ -486,6 +486,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if err := mover.Recover(ctx); err != nil {
 		log.Printf("moves cut off by a stop: %v", err)
 	}
+	recovering := time.Now() // media servers are told of these renames once they are watched
 	if c.SafeMode {
 		log.Printf("safe mode: renames cut off by a stop are finished on the next normal start")
 	} else if n, err := lib.RecoverRenames(ctx, domain.System); err != nil || n > 0 {
@@ -658,6 +659,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
+		media.CatchUp(ctx, recovering)
 		lib.WatchIDFiles()
 	}
 	optional(jobs.Loop{Name: "pack_watched", Label: "Season packs watched check", Every: 15 * time.Minute, Run: func(ctx context.Context) error {

@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -108,5 +109,48 @@ func TestRenameNamesTheMovieFolderItLeft(t *testing.T) {
 	got, want := oldFolders(t, s, domain.EventRenamed), filepath.Join(lf.Path, duneDir)
 	if len(got) != 2 || got[0] != "" || got[1] != want {
 		t.Fatalf("old folders %q, want none, then %q", got, want)
+	}
+}
+
+// Tracks that go into another album folder name the one they left, so the old
+// album does not stay beside the new one. A new track name names none.
+func TestLeftAlbum(t *testing.T) {
+	for _, c := range []struct{ from, to, want string }{
+		{"Lab Band/Old Days/01.flac", "Lab Band/Old Days (2010)/01.flac", "Lab Band/Old Days"},
+		{"Lab Band/Old Days/CD 1/01.flac", "Lab Band/Old Days (2010)/1-01.flac", "Lab Band/Old Days"},
+		{"Lab Band/Old Days/CD 1/01.flac", "Lab Band/Old Days/1-01.flac", ""},
+		{"Lab Band/Old Days/1.flac", "Lab Band/Old Days/01.flac", ""},
+		{"Lab Band/01.flac", "Lab Band/Old Days/01.flac", "Lab Band"}, // a loose track
+		{"Lab Band/01.flac", "Lab Band/02.flac", ""},
+		{"01.flac", "Lab Band/Old Days/01.flac", ""},
+		{"Lab Band/../01.flac", "Lab Band/Old Days/01.flac", ""},
+		{"../Old Days/01.flac", "Lab Band/Old Days/01.flac", ""},
+		{"Lab Band//01.flac", "Lab Band/Old Days/01.flac", ""},
+		{"Lab Band/Old\\Days/01.flac", "Lab Band/Old Days/01.flac", ""},
+	} {
+		if got := leftAlbum(c.from, c.to); got != c.want {
+			t.Errorf("%s to %s: %q, want %q", c.from, c.to, got, c.want)
+		}
+	}
+}
+
+func TestRenameNamesTheAlbumFolderItLeft(t *testing.T) {
+	svc, s, _, lf := musicService(t)
+	ctx := t.Context()
+	id, vID := refreshedLabArtist(t, svc)
+	sl := trackSlots(t, s, id)
+	putTrack(t, s, lf.Path, vID, "Lab Band/old days/track1.flac", "imported", sl[rgOld+":1:1"])
+	putTrack(t, s, lf.Path, vID, "Lab Band/Middle (2018)/wrong.mp3", "imported", sl[rgMid+":1:1"])
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil || n != 2 {
+		t.Fatalf("renamed %d %v", n, err)
+	}
+	got := oldFolders(t, s, domain.EventRenamed)
+	slices.Sort(got)
+	if want := []string{"", filepath.Join(lf.Path, "Lab Band", "old days")}; !slices.Equal(got, want) {
+		t.Fatalf("old folders %q, want %q", got, want)
 	}
 }

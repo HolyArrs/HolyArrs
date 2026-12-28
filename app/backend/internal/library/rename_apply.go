@@ -390,7 +390,7 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 		}
 	}
 	var f mediafiles.File
-	left := "" // the movie folder this File took along to a new name
+	left := "" // the movie or album folder this File took along to a new name
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "files", fileID, &f); err != nil {
 			return err
@@ -421,7 +421,11 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 		return err
 	}
 	var titleID int64
-	_ = s.Store.Read().QueryRowContext(ctx, "SELECT title_id FROM versions WHERE id = ?", f.VersionID).Scan(&titleID)
+	var kind string
+	_ = s.Store.Read().QueryRowContext(ctx, "SELECT t.id, t.kind FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.id = ?", f.VersionID).Scan(&titleID, &kind)
+	if album := leftAlbum(f.RelativePath, toRel); left == "" && kind == "artist" && album != "" {
+		left = filepath.Join(root, filepath.FromSlash(album))
+	}
 	data := map[string]any{"file_id": fileID, "from": f.RelativePath, "to": toRel, "slot_ids": f.SlotIDs}
 	if left != "" {
 		data["old_folder"] = left
