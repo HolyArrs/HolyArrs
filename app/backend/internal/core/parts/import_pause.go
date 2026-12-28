@@ -27,10 +27,6 @@ const ImportBusySQL = `SELECT count(*) FROM moves m LEFT JOIN jobs a ON a.id = m
 const importHeldSQL = `SELECT count(*) FROM moves m JOIN jobs a ON a.id = m.job_id
 	WHERE m.state IN ('queued', 'running') AND a.state = 'queued'`
 
-// ImportHeldNote is the progress note of an import that waits because
-// hands-off mode is on; the page shows it in the picked language.
-const ImportHeldNote = "waits until hands-off mode is turned off"
-
 // ImportHeld reports whether hands-off mode holds move id in the queue.
 func ImportHeld(ctx context.Context, q database.Querier, id int64) bool {
 	var n int

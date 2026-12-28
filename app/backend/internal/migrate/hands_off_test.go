@@ -113,22 +113,38 @@ func (l *heldLab) state(id int64) Move {
 	return mv
 }
 
-// note is the progress note the import page gets.
-func (l *heldLab) note() string {
+// held is what the import page and the list of earlier imports are told.
+func (l *heldLab) held() bool {
+	l.t.Helper()
+	one, all := l.heldAnswers(false)
+	if one != all {
+		l.t.Fatalf("held: %v on the import, %v in the list", one, all)
+	}
+	return one
+}
+
+func (l *heldLab) heldAnswers(safeMode bool) (one, all bool) {
 	l.t.Helper()
 	r := webserver.NewRouter()
-	(&Handlers{Store: l.st, Mover: func() *Mover { return l.mv }, SafeMode: func() bool { return false }}).Routes(r)
-	req := httptest.NewRequest("GET", "/api/v1/migrate/moves/1", nil)
-	req = req.WithContext(webserver.ContextWith(req.Context(), webserver.Caller{UserID: 1, Name: "owner", Role: webserver.RoleOwner, Via: "session"}))
-	rec := httptest.NewRecorder()
-	r.ServeHTTP(rec, req)
-	var out struct {
-		Note string `json:"progress_note"`
+	(&Handlers{Store: l.st, Mover: func() *Mover { return l.mv }, SafeMode: func() bool { return safeMode }}).Routes(r)
+	get := func(path string, out any) {
+		l.t.Helper()
+		req := httptest.NewRequest("GET", path, nil)
+		req = req.WithContext(webserver.ContextWith(req.Context(), webserver.Caller{UserID: 1, Name: "owner", Role: webserver.RoleOwner, Via: "session"}))
+		rec := httptest.NewRecorder()
+		r.ServeHTTP(rec, req)
+		if err := json.Unmarshal(rec.Body.Bytes(), out); err != nil || rec.Code != http.StatusOK {
+			l.t.Fatalf("GET %s: %d %s", path, rec.Code, rec.Body)
+		}
 	}
-	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil || rec.Code != http.StatusOK {
-		l.t.Fatalf("GET move: %d %s", rec.Code, rec.Body)
+	var page struct{ Move Move }
+	var list struct{ Moves []Move }
+	get("/api/v1/migrate/moves/1", &page)
+	get("/api/v1/migrate/moves", &list)
+	if len(list.Moves) != 1 {
+		l.t.Fatalf("%d imports listed, want 1", len(list.Moves))
 	}
-	return out.Note
+	return page.Move.Held, list.Moves[0].Held
 }
 
 // finishes turns the mode off and checks the import then ends whole.
@@ -143,7 +159,7 @@ func (l *heldLab) finishes(id int64) {
 	if n := l.count(l.t, "SELECT count(*) FROM files"); n != 1 {
 		l.t.Fatalf("%d files in the Library, want the one the import brings", n)
 	}
-	if got := l.note(); got == parts.ImportHeldNote {
+	if l.held() {
 		l.t.Fatal("a finished import still says it waits")
 	}
 }
@@ -168,7 +184,7 @@ func TestImportCutOffInHandsOffModeHoldsNothingUp(t *testing.T) {
 		t.Fatal("the import never started")
 	}
 	l.handsOff(true)
-	if got := l.note(); got == parts.ImportHeldNote {
+	if l.held() {
 		t.Fatal("an import that runs says it waits")
 	}
 	l.stop()
@@ -177,8 +193,11 @@ func TestImportCutOffInHandsOffModeHoldsNothingUp(t *testing.T) {
 
 	l.start()
 	l.othersRun("after the restart")
-	if got := l.note(); got != parts.ImportHeldNote {
-		t.Fatalf("progress note %q, want %q", got, parts.ImportHeldNote)
+	if !l.held() {
+		t.Fatal("the pages are not told that the import waits for hands-off mode")
+	}
+	if one, all := l.heldAnswers(true); one || all {
+		t.Fatal("safe mode blames hands-off mode")
 	}
 	l.shutDown()
 	l.start()
@@ -207,8 +226,8 @@ func TestImportQueuedInHandsOffModeHoldsNothingUp(t *testing.T) {
 	if s := l.state(id).State; s != "queued" {
 		t.Fatalf("the import is %s in hands-off mode", s)
 	}
-	if got := l.note(); got != parts.ImportHeldNote {
-		t.Fatalf("progress note %q, want %q", got, parts.ImportHeldNote)
+	if !l.held() {
+		t.Fatal("the pages are not told that the import waits for hands-off mode")
 	}
 	l.finishes(id)
 }
@@ -224,7 +243,7 @@ func TestUndoEndsInHandsOffMode(t *testing.T) {
 		t.Fatal(err)
 	}
 	l.handsOff(true)
-	if got := l.note(); got == parts.ImportHeldNote {
+	if l.held() {
 		t.Fatal("an undo says it waits for hands-off mode")
 	}
 	l.queueOthers()

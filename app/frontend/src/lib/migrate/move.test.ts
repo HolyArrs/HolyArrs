@@ -149,6 +149,8 @@ describe('move helpers', () => {
 		const m = { state: 'done' as const };
 		expect(moveStateWord({ state: 'queued' })).toEqual({ word: 'Waiting', tone: 'wait' });
 		expect(moveStateWord({ state: 'running' })).toEqual({ word: 'Importing', tone: 'info' });
+		// Hands-off mode holds it after a restart: the list says what its own page says.
+		expect(moveStateWord({ state: 'running', held: true })).toEqual({ word: 'Waiting', tone: 'wait' });
 		expect(moveStateWord(m).word).toBe('Imported');
 		expect(moveStateWord({ state: 'failed' }).word).toBe('Stopped with errors');
 		expect(moveStateWord({ state: 'undone' }).word).toBe('Undone');

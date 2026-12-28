@@ -7,7 +7,7 @@
 	import StepCapsule from './StepCapsule.svelte';
 	import FolderOutcome from './FolderOutcome.svelte';
 	import type { ShowList } from './ItemsSheet.svelte';
-	import { folderOutcome, HELD_NOTE, needsGroups, progressWords, type Report } from './move.ts';
+	import { folderOutcome, needsGroups, progressWords, type Report } from './move.ts';
 	import { to } from '../core/paths.ts';
 
 	const countSteps = moveContext<boolean | undefined>('move-hide-count') !== true;
@@ -17,6 +17,7 @@
 		running = false,
 		progress = 0,
 		note = '',
+		held = false,
 		lost = false,
 		safeMode = false,
 		onshow
@@ -25,6 +26,8 @@
 		running?: boolean;
 		progress?: number;
 		note?: string;
+		/** The import waits until hands-off mode is turned off. */
+		held?: boolean;
 		lost?: boolean;
 		safeMode?: boolean;
 		onshow: ShowList;
@@ -38,7 +41,6 @@
 	const linkedPeople = $derived(lines.filter((l) => l.group === 'people' && made(l) && !l.needs).length);
 	const needs = $derived(needsGroups(dry?.needs_input ?? []).flatMap((g) => g.items.map((t, i) => ({ key: `${g.label}-${i}`, name: t, hint: g.label }))));
 	const detail = $derived(progressWords(note));
-	const held = $derived(note === HELD_NOTE);
 	const fo = $derived(folderOutcome(lines));
 </script>
 
@@ -58,7 +60,7 @@
 		</div>
 		<div class="srow">
 			{#if held && !lost}
-				<p class="txt hint" role="status"><Words key="migrate.waitsForHandsOff" links={{ a: to('/settings/library-folders') }} /></p>
+				<p class="txt hint" role="status"><span><Words key="migrate.waitsForHandsOff" links={{ a: to('/settings/library-folders#hands-off') }} linkClass="ul" /></span></p>
 			{:else}
 				<p class="txt hint">{t('migrate.youCanLeaveThis')}</p>
 			{/if}
@@ -101,5 +103,6 @@
 	.cap { grid-column: 1 / -1; min-width: 0; }
 	p.txt { margin: 0; grid-column: 1 / -1; font: var(--t-callout); }
 	p.txt.hint { color: var(--text-muted); }
+	p.txt :global(.ul) { text-decoration: underline; color: var(--text); }
 	.notice { margin: 4px 0 8px; }
 </style>

@@ -687,7 +687,7 @@
 		/>
 		{#if planError}<p class="form-error" role="alert">{planError}</p>{/if}
 	{:else if step === 'move'}
-		<MoveStep {dry} running={moveRunning} {progress} note={progressNote} {lost} {safeMode} onshow={show} />
+		<MoveStep {dry} running={moveRunning} {progress} note={progressNote} held={!!current?.held} {lost} {safeMode} onshow={show} />
 	{:else if step === 'done' && current}
 		{@const Done = embedded ? SetupDone : DoneStep}<Done move={current} groups={doneGroups} openChoices={doneOpen} {progress} note={progressNote} {lost} onchoose={chooseAgain} onshow={show} />
 	{/if}
