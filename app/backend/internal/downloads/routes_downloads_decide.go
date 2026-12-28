@@ -67,7 +67,7 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case errors.Is(err, database.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		webserver.Fail(w, http.StatusNotFound, "no such download")
-	case errors.Is(err, ErrNotActive), errors.Is(err, ErrImporting), errors.Is(err, ErrDownloaderReadOnly):
+	case errors.Is(err, ErrNotActive), errors.Is(err, ErrImporting), errors.Is(err, ErrCutOff), errors.Is(err, ErrDownloaderReadOnly):
 		webserver.Fail(w, http.StatusConflict, err.Error())
 	case err != nil:
 		webserver.Internal(w, "api", err)
@@ -284,7 +284,7 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 					if name == "" {
 						name = filepath.Base(relPath)
 					}
-					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, mediafiles.File{ReleaseName: &relName, Group: &grp}.ReleaseGroup())
 					out[i].Copy = &c
 				}
 			}

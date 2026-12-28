@@ -33,6 +33,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	m.keepEarlyMarks(dls)
 	useStore := m.storeOn()
 	finished := finishedRows(ctx, db)
 	if len(dls) == 0 {
@@ -189,10 +190,16 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 				}
 			}
 			if ok && j.State == StateFinished {
-				if full, err := e.Get(ctx, d.ExternalID); err == nil {
+				full, err := e.Get(ctx, d.ExternalID)
+				switch {
+				case m.listWaits(dr, d.ID, err):
+					// Done but not taken yet, as while a client still moves the files. If
+					// it is removed now, the look on disk finds it.
+					j.State, j.Progress = StateQueued, 1
+				case err == nil:
 					j = full
 				}
-				if len(j.Files) == 0 {
+				if j.State == StateFinished && len(j.Files) == 0 {
 					j.SavePath, j.Files = readFinished(j, dr.PathMap, mapLocal(m.SavePath, dr.PathMap))
 				}
 			} else if ok && dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed && st.failDangerous {
@@ -238,6 +245,14 @@ func (m *Manager) Interval(active int) time.Duration {
 	return 30 * time.Second
 }
 
+// healthEvery is how long to wait between two checks of every Downloader.
+func (m *Manager) healthEvery() time.Duration {
+	if m.HealthEvery > 0 {
+		return m.HealthEvery
+	}
+	return time.Minute
+}
+
 // Poke makes the sync loop run now.
 func (m *Manager) Poke() {
 	m.mu.Lock()
@@ -262,10 +277,7 @@ func (m *Manager) Run(ctx context.Context) {
 	}
 	w := m.wake
 	m.mu.Unlock()
-	every := m.HealthEvery
-	if every <= 0 {
-		every = time.Minute
-	}
+	every := m.healthEvery()
 	var changed <-chan struct{}
 	if m.Sync != nil {
 		changed = m.Sync.Changed()

@@ -39,7 +39,7 @@ type upgrade struct {
 	copyWhy string
 }
 
-func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
+func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, db, "pick_rules", ver.PickRulesID, &pr); err != nil {
@@ -74,7 +74,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			plan[i].Why = append(plan[i].Why, u.copyWhy)
 			continue
 		}
-		if sourceNotPresent(root, cands, plan[i].SourceFile) {
+		if sourceNotPresent(root, cands, plan[i].SourceFile) || switchedOffAt(d, dr, root, plan[i].SourceFile) {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, NotPresentYetWhy)
 			continue
@@ -84,7 +84,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			plan[i].Why = append(plan[i].Why, CopyingWhy)
 			continue
 		}
-		facts := InspectFacts(plan[i].SourceFile)
+		facts := InspectFacts(plan[i].SourceFile, original)
 		u.facts[plan[i].SourceFile] = facts
 		if sampleByLength(facts, fakes.lengthMinutes(minutes)) {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
@@ -99,7 +99,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			if edition, _ := u.old.MediaInfo["edition"].(string); cutKey(edition) != "" && cutKey(edition) != cutKey(fmt.Sprint(facts["edition"])) {
+			newer := releasename.Parse(u.relName, releasename.Hints{}).Edition
+			if edition, _ := facts["edition"].(string); edition != "" {
+				newer = []string{edition}
+			}
+			if old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo); CutKey(old) != "" && !releasename.SameCut(newer, old) {
 				why = "the new edition differs from the copy in place; choose another Version"
 			}
 		}
@@ -153,10 +157,10 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 	return u, nil
 }
 
-// cutKey is the EditionKey an upgrade compares with the copy in place. A remaster is the same cut restored, and a release that names no cut is most likely the theatrical one, so neither names a cut there.
-func cutKey(edition string) string {
-	switch k := EditionKey(edition); k {
-	case "remastered", "theatrical":
+// CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there.
+func CutKey(edition string) string {
+	switch k := releasename.EditionKey(edition); k {
+	case "remastered", "theatrical", "criterion":
 		return ""
 	default:
 		return k
@@ -380,8 +384,8 @@ func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl media
 				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, why, by); err != nil {
 					return err
 				}
-			}
-			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?),
+			} else if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down',
+				verdict = json_remove(json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), '$.turned_down_slot_ids'),
 				updated_at = ?, updated_by = ? WHERE id = ?`, why, database.FormatTime(time.Now()), actorText(by), *d.ReleaseID); err != nil {
 				return err
 			}

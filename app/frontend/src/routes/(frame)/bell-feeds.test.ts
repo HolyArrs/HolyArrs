@@ -4,7 +4,7 @@ type Listener = (data: unknown, topic: string) => void;
 const listeners = new Map<string, Set<Listener>>();
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('#lib/core/api.ts', () => ({ api: { get: vi.fn(() => new Promise(() => {})), post: vi.fn() } }));
+vi.mock('#lib/core/api.ts', () => ({ api: { get: vi.fn(() => new Promise(() => {})), post: vi.fn(), onSignedOut: vi.fn() } }));
 vi.mock('#lib/core/live.svelte.ts', () => ({
 	live: {
 		on(topic: string, fn: Listener) {
@@ -22,6 +22,8 @@ vi.mock('#lib/core/toasts.svelte.ts', () => ({ toasts: { push: vi.fn(), record: 
 const { startBellFeeds, decisionPins } = await import('./bell-feeds.svelte.ts');
 const { decisions } = await import('#lib/downloads/index.ts');
 const { toasts } = await import('#lib/core/toasts.svelte.ts');
+// The feeds' polls listen for the tab coming back.
+vi.stubGlobal('document', new EventTarget());
 
 // The live stream hands every topic listener null on a resync (server restart, missed events).
 const fire = (data: unknown) => listeners.get('download')?.forEach((fn) => fn(data, 'resync'));

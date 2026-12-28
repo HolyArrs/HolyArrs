@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: kārtīgākas tālruņa lapas, drošāka izpakošana.** Spraudņu pogas, kārtošanas pogas, mūzikas saraksts un Izpētes treileris labāk der tālrunī, un lejupielādes pirms izpakošanas gaida brīvu vietu. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: komentāru audio celiņš vairs neskaitās tava valoda.** Importējot ar roku, seriāls tiek atrasts arī tad, ja tā nosaukums ir tikai mapē virs sezonas, norvēģu un dāņu nosaukumi atbilst savai filmai, un serveris bez mūzikas vairs nelejupielādē mūzikas vāciņus. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >

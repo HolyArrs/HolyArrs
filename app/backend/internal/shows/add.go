@@ -131,6 +131,9 @@ func splitShowID(id string) (kind, v string, ok bool) {
 	return "", "", false
 }
 
+// listForAdd is library.ListFolders, replaced in tests.
+var listForAdd = library.ListFolders
+
 // AddShow adds a show by id with its season choice, new-season policy,
 // episode order and details source. Seasons, episodes, a main Version and
 // one Slot per episode are written at once; each Slot starts not out yet
@@ -226,7 +229,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			}
 		}
 		opt.Adopt.SeasonsDiffer = opt.SeasonsDiffer
-		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
+		opt.Adopt.inspected = inspectAdoptFiles(lf.Path, adoptFiles, sh.OriginalLanguage)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
 		}
@@ -277,19 +280,21 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			return 0, 0, err
 		}
 	}
+	// Listing the Library folder can be slow, so it is done before taking
+	// the writer; which folders are taken is still checked inside the write.
+	var onDisk library.FolderList
+	if opt.Adopt == nil {
+		if err := refuseShow(ctx, db, sh.IDs); err != nil {
+			return 0, 0, err
+		}
+		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], IMDB: sh.IDs["imdb"]}))
+	}
 	now := s.Clock()
 	var t mediafiles.Title
 	var sync ShowSync
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if existing, err := library.ShowByIDs(ctx, tx, sh.IDs); err != nil {
+		if err := refuseShow(ctx, tx, sh.IDs); err != nil {
 			return err
-		} else if existing != 0 {
-			return &ShowAlreadyAddedError{TitleID: existing}
-		}
-		if on, err := library.ShowOnNeverAdd(ctx, tx, sh.IDs); err != nil {
-			return err
-		} else if on {
-			return ErrShowNeverAdd
 		}
 		prID := opt.PickRulesID
 		if prID == 0 && lf.DefaultPickRules != nil {
@@ -328,24 +333,16 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if t.Year != nil {
 			year = *t.Year
 		}
-		folder := mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: t.Name, Year: year, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]})
+		var folder string
 		if opt.Adopt != nil {
 			folder = opt.Adopt.FolderName
 		} else {
 			// A folder for this show already on disk under a slightly different
 			// name is used as is, so the scan after the add finds its files.
-			fold := library.FoldsCase(lf.Path)
-			taken := map[string]bool{}
-			if rows, err := tx.QueryContext(ctx, "SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID); err == nil {
-				for rows.Next() {
-					var n string
-					if rows.Scan(&n) == nil {
-						taken[library.FolderKey(n, fold)] = true
-					}
-				}
-				rows.Close()
+			var err error
+			if folder, err = onDisk.FindForAdd(ctx, tx, lf.ID, &t, year, library.MainLabelFor(opt.MainFourK, opt.MainLabel), opt.MainFourK); err != nil {
+				return err
 			}
-			folder = library.FindFolder(lf.Path, folder, library.TitleFacts(&t, year), func(d string) bool { return taken[library.FolderKey(d, fold)] })
 		}
 		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: library.NewTitleAudio(&lf, opt.Adopt != nil)}
 		if _, err := database.Insert(tx, "versions", v, by); err != nil {
@@ -406,7 +403,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if opt.Adopt == nil {
 			return nil
 		}
-		if err := adoptEpisodesTx(ctx, tx, t.ID, v.ID, prID, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
+		if err := adoptEpisodesTx(ctx, tx, *v, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
 			return err
 		}
 		// The episodes a file was adopted for stay kept up to date, so they
@@ -441,11 +438,21 @@ type SeasonVersion struct{ PartID, VersionID int64 }
 // episode kept up to date that is looking for a copy, in a show and
 // Version kept up to date, or with a Slot that wants its episode itself.
 func ShowSeasonsToSearch(ctx context.Context, db database.Lister, titleID int64) ([]SeasonVersion, error) {
+	return seasonsToSearch(ctx, db, titleID, "0")
+}
+
+// ShowSeasonsByHand is ShowSeasonsToSearch for a person's search, which also
+// looks for episodes whose files are gone from disk.
+func ShowSeasonsByHand(ctx context.Context, db database.Lister, titleID int64) ([]SeasonVersion, error) {
+	return seasonsToSearch(ctx, db, titleID, mediafiles.GoneSlotSQL)
+}
+
+func seasonsToSearch(ctx context.Context, db database.Lister, titleID int64, also string) ([]SeasonVersion, error) {
 	rows, err := db.QueryContext(ctx, `SELECT DISTINCT p.id, s.version_id FROM parts p JOIN items i ON i.part_id = p.id JOIN slots s ON s.item_id = i.id
 		JOIN titles t ON t.id = p.title_id JOIN versions v ON v.id = s.version_id
 		WHERE p.title_id = ? AND t.keep_up_to_date = 1 AND COALESCE(s.keep_up_to_date, v.keep_up_to_date = 1 AND p.keep_up_to_date = 1 AND i.keep_up_to_date = 1) = 1
 		AND i.dropped_at IS NULL
-		AND s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') ORDER BY p.number, s.version_id`, titleID)
+		AND (s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') OR `+also+`) ORDER BY p.number, s.version_id`, titleID)
 	if err != nil {
 		return nil, err
 	}

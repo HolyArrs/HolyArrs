@@ -45,6 +45,7 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 	if len(p.Held) == 0 {
 		return nil
 	}
+	keepUsedSubtitles(p)
 	going := map[string]bool{}
 	for _, h := range p.Held {
 		going[filepath.Join(h.root, filepath.FromSlash(h.Path))] = true

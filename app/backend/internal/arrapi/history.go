@@ -195,7 +195,8 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 		}
 		// The old apps keep one import row per file and episode. Tools that
 		// repair a file (InfiniDysk) find it by its droppedPath.
-		// shortcut: the rows of one import share the Event's id; only grab rows' ids are used again (history/failed).
+		// Each extra row gets its own id, far above any Event's.
+		n := int64(0)
 		for _, f := range files {
 			eps := []int64{row.EpisodeID}
 			if kind == "show" && len(f.slots) > 0 {
@@ -207,6 +208,8 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 			for _, ep := range eps {
 				one := row
 				one.EpisodeID = ep
+				one.ID += n << 24 // stays in 32 bits, as the old apps' ids do
+				n++
 				one.Data = map[string]any{}
 				one.droppedPath, one.importedPath = f.from, f.to
 				out = append(out, one)
@@ -553,6 +556,19 @@ func (h *handler) failGrab(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			writeJSON(w, http.StatusOK, map[string]any{})
+			return
+		}
+	}
+	if e.DownloadID != nil {
+		// Its file is still coming in: turning it down now would search while
+		// that import runs.
+		waiting, err := mediafiles.SlotsWaiting(ctx, h.Store.Read(), *e.DownloadID)
+		if err != nil {
+			internalError(w, err)
+			return
+		}
+		if waiting {
+			message(w, http.StatusConflict, "This download is still being imported; decide about it on the Downloads page")
 			return
 		}
 	}

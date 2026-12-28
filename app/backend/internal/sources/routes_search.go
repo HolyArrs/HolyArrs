@@ -259,6 +259,7 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 			out = append(out, releaseView(x))
 		}
 		h.named(r.Context(), out)
+		out = limitViews(r.Context(), db, out, time.Now().UTC())
 	}
 	stale := len(jobIDs) > 0 && rulesChangedSince(r.Context(), db, t.ID, jobIDs)
 	// Searches of this Title still running, so a screen can wait for them.

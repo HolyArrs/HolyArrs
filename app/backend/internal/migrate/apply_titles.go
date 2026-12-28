@@ -27,7 +27,10 @@ func (r *run) titleHere(t *TitlePlan) int64 {
 	var id int64
 	switch t.Kind {
 	case "movie":
-		id, _ = library.TitleByTMDB(r.ctx, db, strings.TrimPrefix(t.ID, "tmdb:"))
+		old := strings.TrimPrefix(t.ID, "tmdb:")
+		if id, _ = library.TitleByTMDB(r.ctx, db, old); id == 0 {
+			id = r.movieHere(old)
+		}
 	case "show":
 		ids := map[string]string{}
 		for _, k := range []string{"tvdb", "tmdb", "imdb"} {
@@ -76,7 +79,7 @@ func (r *run) title(it Item) (string, string) {
 					return ResAdopt, "uses the folder " + dir + " where it is; no file is moved or renamed"
 				}
 				if r.linkEmpty(id, vid, lfID, t) {
-					placedNote := placedWords(r.placeByOldEpisodes(id, lfID, t, true))
+					placedNote := placedWords(r.placeByOldEpisodes(id, lfID, t, true)) + r.aliasNote(id, t)
 					_ = r.recordQualities(id, t)
 					d := "uses the folder " + dir + " where it is"
 					d += placedNote
@@ -93,12 +96,12 @@ func (r *run) title(it Item) (string, string) {
 			// Moving again after reading the old app brings the quality it
 			// recorded for each file to titles moved before.
 			d := "already in the Library"
-			if !r.dry {
+			if !r.dry && !r.idChanged(t) {
+				placed := r.placeWaiting(id, t) // before the qualities, see finishMovedTitle
 				if n := r.recordQualities(id, t); n > 0 {
 					d = "already in the Library; the quality or release of " + strconv.Itoa(n) + " files was updated"
 				}
-				// Files of a show imported before are placed again too.
-				d += r.placeWaiting(id, t)
+				d += placed
 			}
 			if t.FourK != nil {
 				// Undo stays simple: a title that was already here keeps
@@ -234,6 +237,14 @@ func (r *run) title(it Item) (string, string) {
 	}
 	var res []library.AdoptResult
 	var err error
+	// The id a movie is added under: the one TMDB has for it now.
+	tmdbHere := strings.TrimPrefix(t.ID, "tmdb:")
+	if t.Kind == "movie" {
+		if res, d, done := r.checkMovie(it, noFiles); done {
+			return res, d
+		}
+		tmdbHere = r.tmdbNow(tmdbHere)
+	}
 	if noFiles {
 		var id int64
 		err = r.withShowIDs(t, func(sid, o string) error {
@@ -248,7 +259,7 @@ func (r *run) title(it Item) (string, string) {
 	} else {
 		c := library.AdoptChoice{Folder: t.Folder, ID: t.ID, FromMove: true}
 		if t.Kind == "movie" {
-			c = library.AdoptChoice{Folder: t.Folder, FromMove: true, TMDB: strings.TrimPrefix(t.ID, "tmdb:"), ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
+			c = library.AdoptChoice{Folder: t.Folder, FromMove: true, TMDB: tmdbHere, ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays}
 			// A merged movie's main copy keeps the file its own app
 			// recorded: the folder may hold the 4K app's bigger file too.
 			if t.FourK != nil {
@@ -265,6 +276,10 @@ func (r *run) title(it Item) (string, string) {
 				c.Seasons, c.EpisodeOrder, c.NewSeasons, c.SeasonFolders = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons, t.SeasonFolders
 			}
 			var e error
+			if c.Source, e = r.sourceWithFiles(sid, t); e != nil {
+				r.deferred = true
+				return e
+			}
 			actx := r.ctx
 			if r.noWait {
 				actx = library.WithoutAdoptWait(actx)
@@ -303,7 +318,7 @@ func (r *run) title(it Item) (string, string) {
 	// Adopting a folder another movie already owns answers that movie. It
 	// is not this one, so it gets no undo mark and no 4K copy.
 	if t.Kind == "movie" && !noFiles {
-		if mine, _ := library.TitleByTMDB(r.ctx, r.m.Store.Read(), strings.TrimPrefix(t.ID, "tmdb:")); mine != id {
+		if mine, _ := library.TitleByTMDB(r.ctx, r.m.Store.Read(), tmdbHere); mine != id {
 			return ResFailed, "its folder " + filepath.ToSlash(dir) + " belongs to another movie in the Library"
 		}
 	}
@@ -377,17 +392,9 @@ func (r *run) title(it Item) (string, string) {
 			_ = shows.New(r.m.Library).SetSeason(r.ctx, id, n, false, r.by) // a season the show does not have is fine
 		}
 	}
+	offNote := ""
 	if other == "" {
-		bySeason := map[int][]int{}
-		for _, e := range t.EpisodesOff {
-			bySeason[e.Season] = append(bySeason[e.Season], e.Episode)
-		}
-		for n, eps := range bySeason {
-			_ = shows.New(r.m.Library).SkipEpisodes(r.ctx, id, n, eps, r.by) // a season the show does not have is fine
-		}
-		if t.Kind == "show" && fk != nil {
-			_ = r.applyFourKShowKeep(id, fk)
-		}
+		offNote = r.keepEpisodesOff(id, t, fk)
 	}
 	d := "uses the folder " + filepath.ToSlash(dir) + " where it is"
 	if noFiles {
@@ -411,8 +418,7 @@ func (r *run) title(it Item) (string, string) {
 		r.attnTitle, r.here = id, other
 		d = seasonsNote(d, other, !noFiles && fallback == "")
 	}
-	d += placedWords(placed, freed)
-	d += fourKNote
+	d += placedWords(placed, freed) + r.aliasNote(id, t) + offNote + fourKNote
 	d = skippedNote(d, musicSkipped)
 	if noFiles {
 		return ResCreated, d
@@ -433,7 +439,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		if r.m.Library.Metadata == nil {
 			return 0, errors.New("no metadata source")
 		}
-		tmdb := strings.TrimPrefix(t.ID, "tmdb:")
+		tmdb := r.tmdbNow(strings.TrimPrefix(t.ID, "tmdb:"))
 		m, err := r.m.Library.Metadata.Movie(r.ctx, "tmdb:"+tmdb)
 		if err != nil {
 			return 0, fmt.Errorf("TMDB %s: %w", tmdb, err)
@@ -443,7 +449,7 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		return id, err
 	case "show":
 		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import", Source: r.importSource(t.ID, ""),
-			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
+			Adopt: &shows.ShowAdoption{FolderName: t.Folder}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
 			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
 		return id, err
 	case "artist":
@@ -717,8 +723,8 @@ func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) 
 // copy's. A season the 4K app does not list (newer than its data) is left to
 // follow the main copy. When the 4K Version itself is off (or in a look-only
 // folder), its Version flag already keeps all inherited Slots off. It is safe
-// to run again.
-func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
+// to run again. off are its switched-off episodes by their numbers here.
+func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan, off []sources.EpisodeNumber) error {
 	if fk == nil || !fk.KeepUpToDate {
 		return nil
 	}
@@ -734,8 +740,8 @@ func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
 	for _, s := range fk.seasonsOn {
 		listed[s] = true
 	}
-	offEp := make(map[sources.EpisodeNumber]bool, len(fk.EpisodesOff))
-	for _, ep := range fk.EpisodesOff {
+	offEp := make(map[sources.EpisodeNumber]bool, len(off))
+	for _, ep := range off {
 		offEp[ep] = true
 	}
 	return r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {

@@ -78,13 +78,13 @@ type Current struct {
 	Group      string
 	Fix        int
 	ImportedAt time.Time
-	// Download is the name of the download the file came from ("": not
-	// known); a Release of the same name is never better (sameRelease).
-	Download string
+	// Download names the download the file came from, Release the file itself
+	// ("": not known); a Release of either name is never better (sameRelease).
+	Download, Release string
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
-	// Edition is the existing file's recorded edition ("": not known).
+	// Edition is the cut of the existing file ("": not known, see CopyCut).
 	Edition string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
@@ -101,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names or info hashes turned down for these Slots
+	TurnedDown    []string // what was turned down for these Slots, from TurnedDownKeys
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
@@ -122,6 +122,7 @@ type SlotSet struct {
 	// their lengths is known (RuntimeMinutes 0): the fake-size floor then
 	// counts Checks.EpisodeMinutes for each.
 	FloorEpisodes int
+	OtherCopy     int // what another copy of the Item takes (see OtherCopies)
 	// Checks are the early and fake-size checks (4.3.5); the zero value
 	// checks nothing.
 	Checks Checks
@@ -210,31 +211,8 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	if p.IsMusic() {
 		return matchArtist(p, lib)
 	}
-	name := releasename.CleanName(p.Title.Value)
-	// "Local title / Original title" (RuTracker): either side may be the name.
-	var sides []string
-	if strings.Contains(p.Title.Value, " / ") {
-		for _, part := range strings.Split(p.Title.Value, " / ") {
-			if c := releasename.CleanName(part); c != "" {
-				sides = append(sides, c)
-			}
-		}
-	}
-	// The title with its kana spelled out is a second name to try.
-	if p.KanaTitle != "" {
-		sides = append(sides, releasename.CleanName(p.KanaTitle))
-	}
-	if w := releasename.AmpReading(name); w != "" {
-		sides = append(sides, w)
-	}
-	// "[Group] Title (2005)": an anime movie name puts its group first. The
-	// parse keeps that bracket in the title, as a title may be bracketed
-	// itself ("[REC]"), so the name without the group is a second name to try.
-	if g := releasename.CleanName(p.Group.Value); g != "" {
-		if rest, ok := strings.CutPrefix(name, g+" "); ok {
-			sides = append(sides, rest)
-		}
-	}
+	names := titleReadings(p)
+	name, sides := names[0], names[1:]
 	var cands []*TitleRef
 	for i := range lib {
 		t := &lib[i]
@@ -248,15 +226,15 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 			cands = append(cands, t)
 		}
 	}
-	if p.IsShow() {
+	if cands = spelledFirst(p, names, cands); p.IsShow() {
 		cands = withTaggedShows(p, name, lib, cands)
 	}
 	if len(cands) == 0 && !p.IsShow() {
 		r, bracketed := readAgain(p.Original)
-		native := strings.IndexFunc(p.Original, func(c rune) bool { return c > unicode.MaxLatin1 && unicode.IsLetter(c) }) >= 0
+		head, native := nativeHead(p.Original)
 		for i := range lib {
 			t := &lib[i]
-			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, p.Original)) {
+			if t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, head)) {
 				cands = append(cands, t)
 			}
 		}
@@ -579,6 +557,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	}
 
 	// 1. Match.
+	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	switch {
 	case set.Match.Title == nil:
 		v.add("match", "none", "fail", set.Match.Detail, 0)
@@ -591,7 +570,6 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("match", "title", "pass", set.Match.Detail, 0)
 	}
-	v.Reasons = append(v.Reasons, set.MatchReasons...)
 	if v.failed() {
 		return v.refuse()
 	}
@@ -672,7 +650,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("hard", "gate", "fail", "the Title is not out yet", 0)
 	}
-	if slices.Contains(set.TurnedDown, rel.Name) || (rel.InfoHash != "" && slices.Contains(set.TurnedDown, rel.InfoHash)) {
+	if rel.TurnedDownIn(set.TurnedDown) {
 		v.add("hard", "turned_down", "fail", "this Release was turned down for this Slot before", 0)
 	} else {
 		v.add("hard", "turned_down", "pass", "not turned down before", 0)
@@ -697,6 +675,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.Step = &StepRef{Index: idx, Name: step}
 		v.add("step", "allowed", "pass", StepWord(step)+" is allowed", 0)
 	}
+	v.leaveToOtherCopy(rel, rules, set.OtherCopy)
 
 	// 4. Better than what we have.
 	if set.Current != nil && v.Step != nil {

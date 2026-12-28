@@ -14,21 +14,10 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// matchedByID says a stored Release was matched by the id its Source gave.
-func matchedByID(rel domain.Release) bool {
-	reasons, _ := rel.Verdict["reasons"].([]any)
-	for _, r := range reasons {
-		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == "pass" {
-			return true
-		}
-	}
-	return false
-}
-
 // heldShowMiss says a waiting show Release no longer names the Slot's show
 // (its year is not the show's), unless it was matched by the Source's id.
 func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel domain.Release) bool {
-	if matchedByID(rel) {
+	if mediafiles.MatchedByID(rel) {
 		return false
 	}
 	db := s.Store.Read()
@@ -81,8 +70,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 		return nil, nil, nil, false
 	}
 	lib := []mediafiles.TitleRef{set.ref()}
-	// The report's audio counts here too, as it did when the Release was judged.
-	p := withSourceAudio(mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib), Item{Audio: storedAudio(rel.Parsed)})
+	p := asJudged(mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib), rel.Parsed)
 	if mediafiles.MatchRelease(p, lib).Title != nil {
 		return nil, nil, nil, false
 	}
@@ -116,7 +104,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 	ups := s.policyUpgrades(ctx, rel.Name, heldSlots)
 	for _, e := range held {
 		sl := slots[e.ItemID]
-		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || turnedDownFor(rel, sl.ID) {
+		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || TurnedDownFor(rel, sl.ID) {
 			continue
 		}
 		if slotHasProtectedCopy(ctx, db, sl.ID) {

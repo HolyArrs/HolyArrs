@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -272,6 +273,22 @@ func StableArtworkURL(url string) bool {
 func StableFile(path string) bool {
 	_, err := os.Stat(filepath.Join(filepath.Dir(path), checkName(filepath.Base(path))))
 	return err == nil
+}
+
+// StableTag is the browser's mark for the stored picture at path when it came
+// from a stable address (StableFile), else "". It follows the source's own
+// mark and the size, not the file's time, which moves when it is shown.
+func StableTag(path string) string {
+	mark, err := os.ReadFile(filepath.Join(filepath.Dir(path), checkName(filepath.Base(path))))
+	if err != nil {
+		return ""
+	}
+	st, err := os.Stat(path)
+	if err != nil {
+		return ""
+	}
+	h := sha256.Sum256(mark)
+	return hex.EncodeToString(h[:6]) + "-" + strconv.FormatInt(st.Size(), 36)
 }
 
 // checkName is the hidden file beside a picture that keeps its ETag; its
@@ -598,11 +615,14 @@ func (c *ArtworkCache) Path(name string) (string, bool) {
 		return "", false
 	}
 	p := filepath.Join(c.Dir, name)
-	if _, err := os.Stat(p); err != nil {
+	st, err := os.Stat(p)
+	if err != nil {
 		return "", false
 	}
-	now := time.Now()
-	_ = os.Chtimes(p, now, now)
+	// To the hour is enough for trim, and saves a disk write per picture shown.
+	if now := time.Now(); now.Sub(st.ModTime()) > time.Hour {
+		_ = os.Chtimes(p, now, now)
+	}
 	return p, true
 }
 

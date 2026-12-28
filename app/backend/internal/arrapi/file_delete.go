@@ -29,6 +29,11 @@ func (h *handler) episodeFile(w http.ResponseWriter, r *http.Request) {
 	}
 	eps, err := h.episodesWhere(ctx, "id IN "+idList(items))
 	if err == nil {
+		// Asked for by id it answers even when it reads as missing elsewhere:
+		// a repair tool looks its file up to delete it.
+		for i := range eps {
+			eps[i].EpisodeFileID = id
+		}
 		err = h.withFiles(ctx, eps)
 	}
 	if err != nil {

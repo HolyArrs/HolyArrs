@@ -23,7 +23,8 @@
 		onretry,
 		onremovemany,
 		onall,
-		onclear
+		onclear,
+		barH = $bindable(0)
 	}: {
 		pickedRows: DownloadRow[];
 		/** Ticked torrents a torrent Downloader can steer by hash. */
@@ -41,6 +42,8 @@
 		onremovemany?: (rows: DownloadRow[], withFiles?: boolean) => void;
 		onall: () => void;
 		onclear: () => void;
+		/** The wide-screen toolbar's height, so the column headers can stick below it. */
+		barH?: number;
 	} = $props();
 
 	const PHONE_BULK = $derived<{ action: BulkAction; label: string; icon: 'play' | 'pause' | 'refresh' }[]>([{ action: 'start', label: t('downloads.act.start'), icon: 'play' }, { action: 'pause', label: t('downloads.act.pause'), icon: 'pause' }, { action: 'recheck', label: t('downloads.act.checkAgain'), icon: 'refresh' }]);
@@ -50,7 +53,7 @@
 	]);
 </script>
 
-	<div class="selbar" role="toolbar" aria-label={t('downloads.sel.label')} data-testid="dl-selbar">
+	<div class="selbar" role="toolbar" aria-label={t('downloads.sel.label')} bind:offsetHeight={barH} data-testid="dl-selbar">
 		<span class="sn" aria-live="polite"><Words key="downloads.sel.selectedCount" vars={{ n: pickedRows.length }} /></span>
 		{#if bulkRows.length}{#each BULK as b (b.action)}<button type="button" class="xbn" disabled={batchBusy} onclick={() => onbulk?.(bulkRows, b.action)} data-testid="dl-bulk-{b.action}">{b.label}</button>{/each}{/if}
 		{#if pickedRows.some(steerable)}{#each steer as m (m.mode)}<button type="button" class="xbn" onclick={() => onsteer?.(pickedRows.filter(steerable), m.mode)} data-testid="dl-bulk-steer-{m.mode}">{m.short}</button>{/each}{/if}
@@ -81,7 +84,7 @@
 	.xbn:disabled { opacity: 0.5; cursor: not-allowed; }
 	@media (max-width: 640px) {
 		.selbar { display: none; }
-		.psel { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tabbar, 56px) + env(safe-area-inset-bottom) + 8px); z-index: 45; display: grid; gap: 4px; padding: 6px 8px 8px; border: 1px solid var(--line-strong); border-radius: calc(18px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 97%, transparent); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); box-shadow: var(--shadow-modal); animation: pselIn 220ms var(--ease-out); }
+		.psel { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tabbar, 56px) + env(safe-area-inset-bottom) + 8px); z-index: 45; display: grid; gap: 4px; padding: 6px 8px 8px; border: 1px solid var(--line-strong); border-radius: calc(18px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 97%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: var(--shadow-modal); animation: pselIn 220ms var(--ease-out); }
 		.pst { display: flex; align-items: center; gap: 4px; }
 		.pst .sn { flex: 1; padding-left: 8px; color: var(--text-muted); font: 400 13px/1 var(--font-ui); }
 		.pst .sn :global(b) { color: var(--text); font-weight: 600; }

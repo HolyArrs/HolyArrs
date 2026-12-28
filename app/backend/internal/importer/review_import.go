@@ -51,7 +51,7 @@ func (im *Importer) ReviewFile(ctx context.Context, downloadID int64) string {
 		}
 		found = c.Path
 	}
-	if found == "" {
+	if found == "" || switchedOffAt(d, dr, root, found) {
 		return ""
 	}
 	if fi, err := os.Lstat(found); err != nil {
@@ -122,6 +122,7 @@ func (im *Importer) ImportReviewFile(ctx context.Context, slotID, downloadID int
 		}
 		return ByHandResult{Outcome: "refused", Error: ErrNoReviewFile.Error()}, nil
 	}
+	defer byHandStarts()()
 	unlock := im.Store.LockFiles()
 	defer unlock()
 	db := im.Store.Read()

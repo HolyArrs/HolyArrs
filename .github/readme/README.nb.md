@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: ryddigere telefonsider, tryggere utpakking.** Plugin-knapper, sorteringsknapper, musikklisten og Utforsk-traileren passer bedre på telefoner, og nedlastinger venter på ledig plass før de pakkes ut. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: et kommentarspor teller ikke lenger som språket ditt.** Når du importerer for hånd, blir serien funnet selv om bare mappen over sesongmappen har navnet. Norske og danske navn treffer riktig film, og en server uten musikk laster ikke lenger ned musikkomslag. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

@@ -66,6 +66,7 @@ func planRemoveFile(ctx context.Context, db Reader, titleID, fileID int64, kind 
 	if err := planFile(ctx, db, &p, t, f, c, rules.HoldingDays, now); err != nil {
 		return p, t, f, err
 	}
+	keepUsedSubtitles(&p)
 	if p.Skipped {
 		for _, h := range p.Held {
 			h.To = ""
@@ -106,7 +107,11 @@ func (s *Service) RemoveLeftover(ctx context.Context, titleID, fileID int64, by 
 	if !ok {
 		return RemovePlan{}, ErrNoSuchFile
 	}
-	if !leftoverCopy(f, c) {
+	fills, err := mediafiles.FileFillsListed(ctx, s.Store.Read(), f.ID)
+	if err != nil {
+		return RemovePlan{}, err
+	}
+	if fills || !leftoverCopy(f, c) {
 		return RemovePlan{}, ErrFileKept{Why: "it is not a leftover copy"}
 	}
 	return s.removeOneFile(ctx, t.Kind, titleID, fileID, c, true, by)
@@ -159,6 +164,7 @@ func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileI
 		}
 		removed = p.Held[0]
 	}
+	ctx = context.WithoutCancel(ctx) // the file has gone by now
 	// The episodes the file held, named for hooks, alerts and media
 	// servers, read before its Slots are emptied.
 	var items []int64

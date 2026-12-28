@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: pages sur téléphone plus propres, décompression plus sûre.** Les boutons de plugins, les boutons de tri, la liste de musique et la bande-annonce d'Explorer s'adaptent mieux aux téléphones, et les téléchargements attendent de l'espace libre avant la décompression. [Quoi de neuf](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: une piste de commentaires ne compte plus comme votre langue.** L'import à la main trouve la série même quand seul le dossier au-dessus de la saison porte son nom. Les noms norvégiens et danois correspondent à leur film, et un serveur sans musique ne télécharge plus de pochettes d'albums. [Quoi de neuf](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note de ton HolyArrs vient d'un serveur que je fais tourner et que je paie moi-même, pour qu'il reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée film un peu meilleure, un sponsor garde la lumière allumée pour nous tous 💛
 >

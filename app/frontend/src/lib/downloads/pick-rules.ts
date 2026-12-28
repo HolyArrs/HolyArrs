@@ -420,6 +420,19 @@ export function tidyBody(body: PickRulesBody): PickRulesBody {
 	return b;
 }
 
+/**
+ * What saving the body would store, as text: two bodies that mean the same give
+ * the same text. Off, empty and left out are one, only the steps have an order,
+ * and steps that rank equal count as the page shows them.
+ */
+export function rulesKey(body: PickRulesBody): string {
+	const b = { ...tidyBody(body), steps: JSON.stringify(stepBlocks(body)), equal_steps: undefined };
+	return JSON.stringify(b, (_, v: unknown) => {
+		if (v === false || (Array.isArray(v) && !v.length)) return undefined;
+		return Array.isArray(v) ? v.map((x) => JSON.stringify(x)).sort() : v;
+	});
+}
+
 /** The server's ceiling for a size; as the largest size it means no limit at the top. */
 const open = 2 ** 50;
 
@@ -516,6 +529,13 @@ export function fieldKey(field: string): string {
 export function copyName(name: string): string {
 	const tail = ' copy';
 	return [...name].slice(0, 200 - tail.length).join('') + tail;
+}
+
+/** The body of a copy. It is the owner's own: importing again or a sync app changes only the original. */
+export function copyBody(body: PickRulesBody): PickRulesBody {
+	const b = structuredClone(body);
+	if (b.synced?.from === 'import') b.synced.profile_id = '';
+	return b;
 }
 
 function joinWords(parts: string[]): string {
