@@ -306,8 +306,9 @@ func NamesOneOfDay(p releasename.Result, eps []EpisodeRef) bool {
 // must agree with exactly one episode's name, as the file matcher reads
 // names (case and punctuation aside; "Classy Christmas Part 2" agrees with
 // a "Classy Christmas" kept as one episode, never with "Part 1"), and not
-// with the numbered episode's; when several agree, the closest is it, if
-// there is only one ("Imaginationland" is not "Imaginationland, Episode II"). A name cut short with "..." moves nothing.
+// with the numbered episode's; when several agree, the closest one counts
+// ("Imaginationland" is not "Imaginationland, Episode II"). A name cut
+// short with "..." moves nothing.
 // In another season, when the numbers name an episode, it needs the whole name, leading article kept. The numbers win when the
 // numbered episode's name is unknown or a stand-in ("TBA"), and when two
 // episodes share the name.
