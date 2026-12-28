@@ -172,9 +172,7 @@ func mediaFileOf(side string, f mediafiles.File, root, folder string) *mediaFile
 	if f.ReleaseName != nil {
 		mf.SceneName = *f.ReleaseName
 	}
-	if f.Group != nil {
-		mf.ReleaseGroup = *f.Group
-	}
+	mf.ReleaseGroup = f.ReleaseGroup()
 	mf.MediaInfo = mediaInfoOf(f)
 	name := qualityName(f.Quality.Source, f.Quality.Resolution)
 	mf.Quality = fullQuality(side, name, f.Quality.Resolution)
@@ -344,7 +342,7 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 			m.MovieFile.MovieID = t.ID
 			st.MovieFileCount, st.SizeOnDisk = 1, f.Size
 			if f.Group != nil {
-				st.ReleaseGroups = []string{*f.Group}
+				st.ReleaseGroups = []string{f.ReleaseGroup()}
 			}
 			if q, ok := m.MovieFile.Quality["quality"].(wireQuality); ok {
 				st.MovieFileQualities = []map[string]any{{"id": q.ID, "name": q.Name, "source": q.Source, "resolution": q.Resolution, "modifier": q.Modifier}}

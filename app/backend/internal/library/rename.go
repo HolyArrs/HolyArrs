@@ -227,8 +227,8 @@ func addMediaLabels(f mediafiles.File, fa *mediafiles.NameFacts) {
 	// A file Radarr or Sonarr named "[EAC3 Atmos 5.1]" with no release kept
 	// keeps its Atmos on rename.
 	fa.AddAtmos(path.Base(strings.ReplaceAll(f.RelativePath, `\`, "/")))
-	if f.Group != nil && strings.TrimSpace(*f.Group) != "" && !releasename.IsRepostMark(*f.Group) {
-		fa.Group = strings.TrimSpace(*f.Group)
+	if g := strings.TrimSpace(f.ReleaseGroup()); g != "" && !releasename.IsRepostMark(g) {
+		fa.Group = g
 	}
 	if v, ok := f.MediaInfo["french_version"].(string); ok {
 		fa.AddFrenchVersion(v)

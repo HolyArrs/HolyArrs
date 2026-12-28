@@ -167,7 +167,7 @@ type Hints struct {
 	// NoLanguage are the languages a name from that Source carries when it
 	// shows none (its per-Source list).
 	NoLanguage []string
-	// tagCut says an edition tag was taken out of the name, so a bare year
+	// tagCut says an edition or ID tag was taken out of the name, so a bare year
 	// may now end it.
 	tagCut bool
 }
@@ -271,6 +271,13 @@ func Parse(name string, h Hints) Result {
 		} else if editions != nil {
 			r.Edition = editions
 		}
+		return r
+	}
+	// A media ID tag names no group, quality or title.
+	if bare := CutIDTags(name); bare != name {
+		h.tagCut = true
+		r := Parse(bare, h)
+		r.Original = name
 		return r
 	}
 	r := Result{Original: name, Kind: sure("movie")}

@@ -12,8 +12,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-var reIDTag = regexp.MustCompile(`(?i)[\[{(]\s*(?:tmdb|tvdb|imdb|tvmaze)(?:id)?[-_=: ]?[a-z]*\d+\s*[\]})]`)
-
 // reIDTagParts reads the source and id out of one id tag.
 var reIDTagParts = regexp.MustCompile(`(?i)[\[{(]\s*(tmdb|tvdb|imdb|tvmaze)(?:id)?[-_=: ]?([a-z]*\d+)\s*[\]})]`)
 
@@ -184,7 +182,7 @@ func pickFolder(dirs []string, want string, f FolderFacts) string {
 	}
 
 	names := []string{f.Name}
-	if local, _ := FolderName(strings.TrimSpace(reIDTag.ReplaceAllString(want, ""))); local != "" {
+	if local, _ := FolderName(strings.TrimSpace(releasename.CutIDTags(want))); local != "" {
 		names = append(names, local)
 	}
 	names = append(names, f.Other...)
@@ -225,7 +223,7 @@ func orWant(got, want string) string {
 func matchName(dirs []string, name, clean string, year int, offByOne bool) (string, bool) {
 	var exact, loose, nearExact, nearLoose []string
 	for _, dir := range dirs {
-		n, y := FolderName(strings.TrimSpace(reIDTag.ReplaceAllString(dir, "")))
+		n, y := FolderName(strings.TrimSpace(releasename.CutIDTags(dir)))
 		ex, lo := &exact, &loose
 		if c := releasename.CleanName(n); c != clean {
 			if !releasename.SameName(name, c) {

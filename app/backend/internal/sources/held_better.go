@@ -138,8 +138,8 @@ func heldFileOf(f mediafiles.File, v mediafiles.Version) HeldFile {
 	if audio := mediafiles.FileLanguages(f.MediaInfo, v.AudioLanguages); len(audio) > 0 {
 		read.Languages = audio
 	}
-	if read.Group == "" && f.Group != nil {
-		read.Group = *f.Group
+	if read.Group == "" {
+		read.Group = f.ReleaseGroup()
 	}
 	return HeldFile{Size: f.Size, Read: read}
 }

@@ -20,7 +20,7 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time, audio tracks and stored group).
 func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) Current {
-	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
+	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), f.ReleaseGroup(), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
 	withAudio(cur.parse, f.MediaInfo, v)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
@@ -100,7 +100,7 @@ func ScoreOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody
 
 // OwnedFileReachesGoodEnough is OwnedReachesGoodEnoughFor for File f.
 func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules PickRulesBody) bool {
-	return ownedReachesGoodEnough(name, f.MediaInfo, storedGroup(f), v, t, rules)
+	return ownedReachesGoodEnough(name, f.MediaInfo, f.ReleaseGroup(), v, t, rules)
 }
 
 // ImportedFile judges a file just placed: whether it is good enough, and
@@ -153,12 +153,19 @@ func NoAudioTrack(mediaInfo map[string]any) bool {
 	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0))
 }
 
-// storedGroup is the release group stored on f ("" when none).
-func storedGroup(f File) string {
+// ReleaseGroup is the release group stored on f ("" when none). The rest of an
+// ID tag stored as one ("78}") gives way to the group f's release name has.
+func (f File) ReleaseGroup() string {
 	if f.Group == nil {
 		return ""
 	}
-	return *f.Group
+	if !releasename.IsIDTagGroup(*f.Group) {
+		return *f.Group
+	}
+	if f.ReleaseName == nil {
+		return ""
+	}
+	return releasename.Parse(*f.ReleaseName, releasename.Hints{}).Group.Value
 }
 
 // withGroup gives a file's parse the group stored on its File when the
