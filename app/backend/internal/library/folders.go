@@ -685,11 +685,7 @@ func DeleteFolder(ctx context.Context, s *database.Store, id int64) error {
 		if err := trows.Close(); err != nil {
 			return err
 		}
-		if _, err := tx.Exec(`DELETE FROM files WHERE version_id IN (SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id
-			WHERE v.library_folder_id = ? AND t.state = 'removed')`, id); err != nil {
-			return err
-		}
-		if _, err := tx.Exec(`DELETE FROM versions WHERE library_folder_id = ? AND title_id IN (SELECT id FROM titles WHERE state = 'removed')`, id); err != nil {
+		if err := dropRemovedVersions(ctx, tx, id); err != nil {
 			return err
 		}
 		// A deleted title whose Main Version was here but has another on

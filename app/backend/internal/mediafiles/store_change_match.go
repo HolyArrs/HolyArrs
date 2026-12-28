@@ -16,6 +16,30 @@ func TitleSlotIDs(ctx context.Context, q database.Lister, titleID int64) ([]int6
 	return idList(ctx, q, titleSlotsSQL, titleID)
 }
 
+// VersionSlotIDs lists a Version's Slots.
+func VersionSlotIDs(ctx context.Context, q database.Lister, versionID int64) ([]int64, error) {
+	return idList(ctx, q, "SELECT id FROM slots WHERE version_id = ?", versionID)
+}
+
+const removedVersionsSQL = `SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id
+	WHERE v.library_folder_id = ? AND t.state = 'removed'`
+
+// RemovedSlotIDs lists the Slots of deleted titles' Versions in a Library folder.
+func RemovedSlotIDs(ctx context.Context, q database.Lister, folderID int64) ([]int64, error) {
+	return idList(ctx, q, "SELECT id FROM slots WHERE version_id IN ("+removedVersionsSQL+")", folderID)
+}
+
+// DeleteRemovedVersionsTx deletes those Versions, their files first.
+func DeleteRemovedVersionsTx(ctx context.Context, tx *sql.Tx, folderID int64) error {
+	for _, q := range []string{"DELETE FROM files WHERE version_id IN (" + removedVersionsSQL + ")",
+		"DELETE FROM versions WHERE id IN (" + removedVersionsSQL + ")"} {
+		if _, err := tx.ExecContext(ctx, q, folderID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // TitleFileIDs lists a Title's main Files.
 func TitleFileIDs(ctx context.Context, q database.Lister, titleID int64) ([]int64, error) {
 	return idList(ctx, q, "SELECT id FROM files WHERE role = 'main' AND version_id IN (SELECT id FROM versions WHERE title_id = ?)", titleID)

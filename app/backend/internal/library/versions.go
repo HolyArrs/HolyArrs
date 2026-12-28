@@ -612,6 +612,9 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		if _, err := tx.Exec("DELETE FROM files WHERE version_id = ?", v.ID); err != nil {
 			return err
 		}
+		if err := forgetVersionSlots(ctx, tx, v.ID); err != nil {
+			return err
+		}
 		if _, err = tx.Exec("DELETE FROM versions WHERE id = ?", v.ID); err != nil {
 			return err
 		}
