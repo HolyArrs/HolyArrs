@@ -73,7 +73,7 @@
 	// Members see Failed only when one of their asks failed (else it would hide there unseen).
 	const tabs = $derived(askTabs.filter((t) => approver || t.tab !== 'failed' || counts.failed > 0));
 	// The kind chips show once asks of more than one kind are listed.
-	const bothKinds = $derived(new Set(asks.map((a) => a.kind)).size > 1);
+	const bothKinds = $derived(new Set(allAsks.map((a) => a.kind)).size > 1);
 	const counts = $derived(tabCounts(viewed));
 	// Bulk choice: waiting asks only.
 	let chosen = $state<Set<number>>(new Set());
@@ -86,6 +86,14 @@
 		chosen = next;
 	}
 	const UNDO_MS = 6000;
+
+	/** Puts the server's answer on its card, whether the list read it or the tab's own read did. */
+	function replace(x: Ask) {
+		for (const list of [asks, more]) {
+			const i = list.findIndex((a) => a.id === x.id);
+			if (i >= 0) list[i] = x;
+		}
+	}
 
 	/** Sends one waiting decision; false when the server refused it. */
 	async function commit(id: number): Promise<boolean> {
@@ -100,22 +108,18 @@
 			const r = await api.post<{ ask: Ask; notice?: string }>(path, body);
 			// A list load that started before this answer is older than it; drop that load.
 			loadGen++;
-			const i = asks.findIndex((x) => x.id === r.ask.id);
-			if (i >= 0) asks[i] = r.ask;
+			replace(r.ask);
 			// The quality picked could not be used (that copy was there): say so.
 			if (r.notice) toasts.push(t('requests.page.approvedToast', { one: r.ask.name }), 'info', { body: serverWords(r.notice) });
 			void refreshInbox();
 			return true;
 		} catch (err) {
-			const a = asks.find((x) => x.id === id);
+			const a = allAsks.find((x) => x.id === id);
 			const name = a?.name ?? t('requests.page.theRequest');
 			if (err instanceof ApiError && err.status === 409 && /already decided/.test(String(err.body.error ?? ''))) {
 				// Someone else answered it first (two approvers at once): show their answer, not "Try again". The one ask is read on its own, so a list load started meanwhile cannot drop it.
 				const now = await api.get<Ask>(`/asks/${id}`).catch(() => undefined);
-				if (now) {
-					const i = asks.findIndex((x) => x.id === id);
-					if (i >= 0) asks[i] = now;
-				}
+				if (now) replace(now);
 				const declined = now?.state === 'turned_down';
 				const by = now && (declined || !now.auto_approved) ? askCards.decidedBy(now) : '';
 				toasts.push(by ? t(declined ? 'requests.page.alreadyDeclined' : 'requests.page.alreadyApproved', { name }) : t('requests.page.alreadyAnswered', { name }), 'info', by ? { body: personText(t('requests.board.by', { name: by })) } : {});
@@ -198,7 +202,7 @@
 	let rules = $state<PickRulesView[]>([]);
 
 	let fillGen = 0;
-	/** A tab the server counts requests in but the cut list has none of: read that tab's own requests, so its cards can be opened and removed. */
+	/** A tab the server counts more requests in than the cut list carries: read that tab's own requests, so each one counted has its card. */
 	async function fillTab() {
 		const gen = ++fillGen;
 		const states = approver && served ? statesToFill(apTab, served.counts[apTab], asks) : [];
@@ -207,7 +211,7 @@
 			return;
 		}
 		try {
-			const rs = await Promise.all(states.map((s) => api.get<{ asks: Ask[] }>(`/asks?state=${s}`)));
+			const rs = await Promise.all(states.map((s) => api.get<{ asks: Ask[] }>(`/asks?state=${s}&limit=500`)));
 			if (gen === fillGen) more = rs.flatMap((r) => r.asks);
 		} catch {
 			if (gen === fillGen) more = [];
@@ -358,7 +362,7 @@
 	const askCardsCtx = {
 		get approver() { return approver; },
 		get titleLive() { return askLive.titleLive; },
-		get asks() { return asks; },
+		get asks() { return allAsks; },
 		load,
 		loadLive: askLive.loadLive,
 	};
@@ -379,7 +383,7 @@
 	});
 	// The member the poster size and the panel are remembered for.
 	let myId = $state<number | undefined>();
-	const people = $derived(askers(asks));
+	const people = $derived(askers(allAsks));
 	const ctx: BoardCtx = {
 		get shown() { return shown; },
 		live: (a) => {

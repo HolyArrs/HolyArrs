@@ -139,6 +139,14 @@ describe('statesToFill', () => {
 		const listed = [{ state: 'approved' as const }, { state: 'asked' as const }];
 		expect(statesToFill('done', 250, listed)).toEqual(['available', 'turned_down']);
 		expect(statesToFill('done', 0, listed)).toEqual([]);
-		expect(statesToFill('processing', 254, listed)).toEqual([]);
+		expect(statesToFill('processing', 1, listed)).toEqual([]);
+	});
+	it('reads Waiting and Processing when the list has only some of them (#3390)', () => {
+		const listed = [{ state: 'approved' as const }, { state: 'approved' as const }, { state: 'approved' as const }, { state: 'asked' as const }];
+		expect(statesToFill('processing', 6, listed)).toEqual(['approved']);
+		expect(statesToFill('pending', 140, listed)).toEqual(['asked']);
+		expect(statesToFill('processing', 3, listed)).toEqual([]);
+		// Done is the long history: it loads as it scrolls, not all over again on every read.
+		expect(statesToFill('done', 335, [{ state: 'available' as const }])).toEqual([]);
 	});
 });
