@@ -66,9 +66,24 @@ func withAudio(p *releasename.Result, mediaInfo map[string]any, v Version) {
 	said := languagesOf(*p)
 	p.AudioLanguages, p.VersionLanguages = FileLanguages(mediaInfo, v.AudioLanguages), v.AudioLanguages
 	p.AudioUnlabelled, _ = mediaInfo["audio_unknown"].(bool)
+	p.NoAudio = NoAudioTrack(mediaInfo)
 	if mediaInfo["first_audio_language"] == nil && slices.Contains(p.AudioLanguages, "en") {
 		p.AudioUnlabelled = p.AudioUnlabelled || slices.ContainsFunc(said, func(l string) bool { return l != "en" })
 	}
+}
+
+// NoAudioTrack reports that the stored facts show a file without any audio
+// track. Only a complete read of Matroska or MP4 says so: the AVI and TS
+// readers can miss a track and still call the read complete.
+func NoAudioTrack(mediaInfo map[string]any) bool {
+	switch mediaInfo["container"] {
+	case "matroska", "webm", "mp4":
+	default:
+		return false
+	}
+	// An int fresh from the read, a float64 back from the database.
+	n := mediaInfo["audio_tracks"]
+	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0))
 }
 
 // storedGroup is the release group stored on f ("" when none).

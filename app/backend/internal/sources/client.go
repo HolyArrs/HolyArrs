@@ -10,7 +10,6 @@ import (
 	"net"
 	"net/http"
 	"net/url"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -497,8 +496,11 @@ type Query struct {
 	Album  string
 	// feed asks a built-in site for its newest releases.
 	feed bool
-	// running is the running number the title ends in, for the second search of an episode in absolute order.
+	// running is the running number the title ends in, for the second search of an episode in absolute order and the last try in others.
 	running int
+	// byName is the last try for an episode: words only, no season or ep.
+	byName bool
+	try    *lastTryRun // of the last try; nil for any other search
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
 	hand  bool
@@ -607,7 +609,7 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 		v.Set("q", musicText(q.Artist+" "+q.Album))
 	case q.Music:
 		return nil, false, &Error{Kind: KindBroken, Msg: "the Source offers no music search"}
-	case q.TV && caps.TVSearch:
+	case q.TV && caps.TVSearch && !(q.byName && caps.Search):
 		v.Set("t", "tvsearch")
 		if withIDs && q.TVDB > 0 && caps.Supports("tv", "tvdbid") {
 			v.Set("tvdbid", strconv.Itoa(q.TVDB))
@@ -714,26 +716,6 @@ func fullLink(source, format, link string) string {
 		return link
 	}
 	return base.ResolveReference(ref).String()
-}
-
-// withSubCategories adds to each parent category asked (2000, 5000: a whole
-// thousand) the sub-categories the Source lists under it. Some sites match
-// categories exactly, so asking only for Movies misses a release filed under
-// Movies/SD; the older apps send the whole range for the same reason.
-// Sub-categories a person chose stay as chosen.
-func withSubCategories(asked, offered []int) []int {
-	out := slices.Clone(asked)
-	for _, p := range asked {
-		if p <= 0 || p%1000 != 0 || p >= 100000 {
-			continue
-		}
-		for _, c := range offered {
-			if c > p && c < p+1000 && !slices.Contains(out, c) {
-				out = append(out, c)
-			}
-		}
-	}
-	return out
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a

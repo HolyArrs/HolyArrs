@@ -14,7 +14,7 @@
 	import RowIcon from '#lib/ui/RowIcon.svelte';
 	import ChoiceBar from '#lib/ui/ChoiceBar.svelte';
 	import { HistoryTimeline } from '#lib/downloads/index.ts';
-	import { KeepSwitch } from '#lib/mediafiles/index.ts';
+	import { fileGone, KeepSwitch } from '#lib/mediafiles/index.ts';
 	import SettingsGroup from '#lib/ui/SettingsGroup.svelte';
 	import SettingRow from '#lib/ui/SettingRow.svelte';
 	import SettingPick from '#lib/ui/SettingPick.svelte';
@@ -388,12 +388,13 @@
 							<ol class="tracks">
 								{#each tracks[a.id] ?? [] as tr (tr.id)}
 									{@const st = tr.slots[0]}
-									{@const tn = tone(st?.state)}
+									{@const gone = fileGone(st)}
+									{@const tn = gone ? 'missing' : tone(st?.state)}
 									<li class="trk {tn}">
 										<span class="trk-n">{tr.disc > 1 ? `${tr.disc}-` : ''}{tr.number}</span>
 										<span class="trk-name">{tr.name ?? t('music.track2', { n: tr.number })}</span>
 										<span class="trk-len">{len(tr.length_ms)}</span>
-										<StatusLabel tone={tn}>{serverWords(st?.state_label) ?? t('music.missing')}</StatusLabel>
+										<StatusLabel tone={tn}>{gone ? t('mediafiles.state.missingFile') : (serverWords(st?.state_label) ?? t('music.missing'))}</StatusLabel>
 										{#if manage && st}<RowIcon icon="search" title={t('music.lookForItNow')} label={t('music.lookFor', { name: tr.name ?? '' })} disabled={tn === 'have' || tn === 'downloading' || busy === `t${tr.id}`} onclick={() => search({ slot_id: st.id }, `t${tr.id}`, tr.name ? t('music.searchingFor', { name: tr.name }) : t('music.searchingForTrack'))} />{/if}
 									</li>
 								{:else}

@@ -27,3 +27,21 @@ func EmptySlotsOfFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason st
 		WHERE file_id = ? AND state IN ('in_library', 'better_wanted')`, reason, database.FormatTime(now), actorJSON(by), fileID)
 	return err
 }
+
+// MissingFileIDs are a title's files the disk check recorded as missing.
+func MissingFileIDs(ctx context.Context, db database.Lister, titleID int64) (map[int64]bool, error) {
+	rows, err := db.QueryContext(ctx, "SELECT id FROM files WHERE state = 'missing' AND version_id IN (SELECT id FROM versions WHERE title_id = ?)", titleID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
+	}
+	return out, rows.Err()
+}

@@ -291,13 +291,15 @@ type OrderEpisodeRow struct {
 	AirDay    string
 	Keep      bool
 	State     string // the main Version's Slot state, "" when none
-	HasFile   bool   // the Slot holds a File
+	HasFile   bool   // the Slot holds a File that is there
+	FileGone  bool   // the Slot's File is recorded as missing
 }
 
 // OrderEpisodeRows reads every episode of a show with its release-name
 // season and the main Version's Slot state, in that season's order.
 func OrderEpisodeRows(ctx context.Context, q database.Lister, titleID int64) ([]OrderEpisodeRow, error) {
-	rows, err := q.QueryContext(ctx, `SELECT COALESCE(i.part_id, 0), COALESCE(json_extract(i.numbers, '$.alt_season'), 0) AS sn, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), s.file_id IS NOT NULL, COALESCE(s.last_reason, '') FROM items i
+	rows, err := q.QueryContext(ctx, `SELECT COALESCE(i.part_id, 0), COALESCE(json_extract(i.numbers, '$.alt_season'), 0) AS sn, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0), COALESCE(s.last_reason, ''),
+		COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		WHERE i.title_id = ? AND i.kind = 'episode' ORDER BY sn`, titleID, titleID)
 	if err != nil {
@@ -307,7 +309,7 @@ func OrderEpisodeRows(ctx context.Context, q database.Lister, titleID int64) ([]
 	var out []OrderEpisodeRow
 	for rows.Next() {
 		var r OrderEpisodeRow
-		if err := rows.Scan(&r.PartID, &r.AltSeason, &r.AirDate, &r.AirDay, &r.Keep, &r.State, &r.HasFile, &r.Reason); err != nil {
+		if err := rows.Scan(&r.PartID, &r.AltSeason, &r.AirDate, &r.AirDay, &r.Keep, &r.State, &r.HasFile, &r.Reason, &r.FileGone); err != nil {
 			return nil, err
 		}
 		out = append(out, r)

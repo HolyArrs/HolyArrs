@@ -72,6 +72,12 @@ export function ofKind(t: Pick<TitleView, 'kind'>, k: Kind): boolean {
 	return k === 'all' || t.kind === k;
 }
 
+// Whether a Slot's file is recorded as missing, with nothing on the way to replace it.
+export function fileGone(s: { state?: string; file_missing?: boolean; file?: Record<string, any> | null } | null | undefined): boolean {
+	if (!s || !(s.file_missing || s.file?.State === 'missing')) return false;
+	return !['chosen', 'searching', 'downloading', 'stalled', 'importing', 'failed', 'needs_a_decision'].includes(s.state ?? '');
+}
+
 // Shows and artists use their totals; movies read their slots, only those of the given Versions when set (a Library folder's).
 export function filterStatuses(t: TitleView, versions?: Set<number>): Record<Filter, boolean> {
 	const status = { all: true, missing: false, gaps: false, file_missing: false, not_out_yet: false, better: false, have: false };
@@ -79,6 +85,7 @@ export function filterStatuses(t: TitleView, versions?: Set<number>): Record<Fil
 		const totals = t.kind === 'show' ? t.show : t.artist;
 		if (totals) {
 			status.have = totals.in_library > 0;
+			status.file_missing = t.kind === 'show' && !!t.show?.file_missing;
 			status.better = totals.better_wanted > 0;
 			status.not_out_yet = totals.not_out_yet > 0;
 			status.missing = totals.missing > 0;

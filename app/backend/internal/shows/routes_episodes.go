@@ -25,6 +25,8 @@ type EpisodeSlot struct {
 	StateLabel string `json:"state_label"`
 	Reason     string `json:"reason,omitempty"`
 	FileID     *int64 `json:"file_id,omitempty"`
+	// FileMissing says the disk check recorded that file as missing.
+	FileMissing bool `json:"file_missing,omitempty"`
 	// GoodEnough is the saved flag that stops the search for a better copy.
 	GoodEnough bool `json:"good_enough"`
 	// KeepUpToDate is this Version's own choice for the episode, absent
@@ -198,6 +200,11 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
+	gone, err := mediafiles.MissingFileIDs(r.Context(), db, t.ID)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
 	score := slotScorer(r.Context(), db, t, vs)
 	listed := map[int64]bool{}
 	for _, it := range its {
@@ -208,6 +215,7 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 	for _, s := range slots {
 		es := EpisodeSlot{ID: s.ID, Version: label[s.VersionID], VersionID: s.VersionID, State: string(s.State), StateLabel: h.StateLabels[s.State], FileID: s.FileID, GoodEnough: s.GoodEnough, KeepUpToDate: s.KeepUpToDate}
 		if s.FileID != nil {
+			es.FileMissing = gone[*s.FileID]
 			f := files[*s.FileID]
 			if wantPoints && f != nil && listed[s.ItemID] {
 				es.Points, es.GoodEnoughPoints = score(*f, s.VersionID)
@@ -285,8 +293,13 @@ func (h *EpisodeHandlers) setEpisode(w http.ResponseWriter, r *http.Request) {
 	}
 	v := EpisodeViewOf(it)
 	if sl != nil {
+		gone, err := mediafiles.MissingFileIDs(r.Context(), h.Store.Read(), it.TitleID)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 		v.Slots = append(v.Slots, EpisodeSlot{ID: sl.ID, Version: ver.Label, VersionID: sl.VersionID, State: string(sl.State), StateLabel: h.StateLabels[sl.State], FileID: sl.FileID,
-			GoodEnough: sl.GoodEnough, KeepUpToDate: sl.KeepUpToDate})
+			GoodEnough: sl.GoodEnough, KeepUpToDate: sl.KeepUpToDate, FileMissing: sl.FileID != nil && gone[*sl.FileID]})
 	}
 	webserver.WriteJSON(w, http.StatusOK, v)
 }
