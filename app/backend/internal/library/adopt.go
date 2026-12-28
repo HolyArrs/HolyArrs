@@ -172,15 +172,16 @@ func NasSystemDir(name string) bool {
 
 func listVideos(lib, folder string) []AdoptVideo { return ListVideosN(lib, folder, maxScanVideos) }
 
-// listVideosN is listVideos reading at most limit videos.
-func ListVideosN(lib, folder string, limit int) []AdoptVideo {
-	return listVideosWhere(lib, folder, limit, nil)
+// ListVideosN is listVideos reading at most limit videos. names are names its
+// files may carry besides the folder's own: the title's and its episodes'.
+func ListVideosN(lib, folder string, limit int, names ...string) []AdoptVideo {
+	return listVideosWhere(lib, folder, limit, nil, names...)
 }
 
 // listVideosWhere is ListVideosN keeping only the videos keep accepts, by
 // their path inside the folder with forward slashes; nil keeps all. Only
 // kept videos count toward limit.
-func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool) []AdoptVideo {
+func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool, names ...string) []AdoptVideo {
 	root := filepath.Join(lib, folder)
 	// Never nil: the list goes to the page as JSON, and a folder with no
 	// video must read as an empty list there, not as null.
@@ -201,12 +202,6 @@ func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool) 
 		if (e.Type()&fs.ModeSymlink != 0 && !isLink) || (!isLink && !e.Type().IsRegular()) || importer.IsAppleDouble(e.Name()) || !videoExt[strings.ToLower(filepath.Ext(p))] || len(out) >= limit {
 			return nil
 		}
-		base := strings.ToLower(strings.TrimSuffix(e.Name(), filepath.Ext(e.Name())))
-		for _, w := range strings.FieldsFunc(base, func(r rune) bool { return !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9') }) {
-			if w == "sample" {
-				return nil
-			}
-		}
 		if keep != nil && !keep(filepath.ToSlash(rel)) {
 			return nil
 		}
@@ -214,7 +209,7 @@ func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool) 
 		if isLink {
 			fi, err = linked, nil
 		}
-		if err != nil {
+		if err != nil || sampleName(e.Name()) && folderSampleMark(folder, e.Name(), names) {
 			return nil
 		}
 		out = append(out, AdoptVideo{Path: path.Join(folder, filepath.ToSlash(rel)), Size: fi.Size()})
@@ -639,7 +634,7 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	if err != nil || !importer.InsideRealFile(lf.Path, filepath.Join(lf.Path, c.Folder)) {
 		return 0, "", errors.New("no such folder in the Library folder")
 	}
-	fileOnly := fi.Mode().IsRegular() && videoExt[strings.ToLower(path.Ext(c.Folder))] && !sampleVideo(path.Base(c.Folder))
+	fileOnly := fi.Mode().IsRegular() && videoExt[strings.ToLower(path.Ext(c.Folder))] && (!sampleVideo(path.Base(c.Folder)) || !looseSampleMark(path.Base(c.Folder), fi.Size(), nil))
 	if !fi.IsDir() && !fileOnly {
 		return 0, "", errors.New("choose a movie folder or a video file")
 	}
@@ -675,14 +670,14 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	if err != nil {
 		return 0, "", fmt.Errorf("TMDB %s: %w", c.TMDB, err)
 	}
-	a := &Adoption{FolderName: c.Folder, SharedFolder: fileOnly}
+	a, names := &Adoption{FolderName: c.Folder, SharedFolder: fileOnly}, append([]string{m.Name}, m.OtherNames...)
 	if fileOnly {
 		a.FolderName = path.Dir(c.Folder)
 	}
-	if v, ok := mainCandidateVideo(lf.Path, c.Folder, nil, false); ok {
+	if v, ok := mainCandidateVideo(lf.Path, c.Folder, nil, false, names...); ok {
 		a.File, a.Size = v.Path, v.Size
 	}
-	if v, ok := RecordedMovieVideo(lf.Path, c.Folder, c.File); ok && !fileOnly {
+	if v, ok := RecordedMovieVideo(lf.Path, c.Folder, c.File, names...); ok && !fileOnly {
 		a.File, a.Size = v.Path, v.Size
 	}
 	return s.adoptAs(ctx, lf, c, m, a, by)

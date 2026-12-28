@@ -143,7 +143,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, t.names()...)
 	defer cleanup()
 	cands = append(cands, unpacked...)
 	if unpackWhy != "" {
@@ -157,8 +157,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		t.videosComing, t.seen = videosComing(d, cands, early), seenCands(d)
-		t.oneVideo = videoFiles(cands)+t.videosComing == 1
+		t.videosComing, t.seen = videosComing(d, cands, early, t.names()...), seenCands(d)
+		t.oneVideo = videoFiles(cands, t.names()...)+t.videosComing == 1
 		plan = PlanEpisodes(cands, t)
 	}
 	plan = append(plan, bad...)
@@ -183,7 +183,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	claimedSet := claimSet(d, cands, early)
 	mismatch := anotherAlbum(ctx, db, fakes.claimMismatch(claimed, claimedSet), cands, items, ns.MusicReadTags)
-	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
+	pack := !music && relName != "" && videoFiles(claimedSet, t.names()...) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
 	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {

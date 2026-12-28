@@ -34,3 +34,6 @@ func (t Title) Original() string {
 	}
 	return *t.OriginalLanguage
 }
+
+// Names are the title's own name and its other names.
+func (t TitleRef) Names() []string { return append([]string{t.Name}, t.Aliases...) }

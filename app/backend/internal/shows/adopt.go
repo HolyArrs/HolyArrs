@@ -289,6 +289,11 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		if err != nil {
 			return p, err
 		}
+		// An episode with "sample" in its own name is known only now.
+		if names := showFileNames(sh); strings.Contains(strings.ToLower(strings.Join(names, " ")), "sample") {
+			vids = library.ListVideosN(lf.Path, name, maxShowVideos, names...)
+			c.Videos = vids
+		}
 		c.Files = mapEpisodeFiles(vids, sh, defs.EpisodeOrder)
 		for _, f := range c.Files {
 			if len(f.Episodes) > 0 {
@@ -600,7 +605,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
 	}
 	var unknown []library.AdoptVideo
-	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos) {
+	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos, showFileNames(sh)...) {
 		if !known[strings.ToLower(vid.Path)] || notes[strings.ToLower(vid.Path)] != 0 {
 			unknown = append(unknown, vid)
 		}

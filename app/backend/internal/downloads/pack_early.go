@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -165,6 +166,7 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 	complete := 0
 	seen := make([]domain.SeenFile, len(j.Files))
 	rooted := rootFolder(j.Files)
+	names := sync.OnceValue(func() []string { return m.packNames(ctx, *d) })
 	for i, f := range j.Files {
 		seen[i] = domain.SeenFile{Name: f.Name, Size: f.Size, Progress: f.Progress, Priority: f.Priority}
 		if f.Priority == 0 || !importer.IsVideo(path.Ext(f.Name)) {
@@ -172,7 +174,7 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 		}
 		p := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true})
 		sh := p.Show
-		if importer.IsSample(f.Name, p) || packExtra(f.Name, rooted, sh) {
+		if importer.IsSample(f.Name, p) && importer.IsSample(f.Name, p, names()...) || packExtra(f.Name, rooted, sh) {
 			continue
 		}
 		if f.Progress >= 1 {
@@ -288,6 +290,24 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 	case m.OnFinished != nil:
 		m.OnFinished(ctx, d.ID)
 	}
+}
+
+// packNames are the names of a Download's show and of its episodes, which its
+// files may carry.
+func (m *Manager) packNames(ctx context.Context, d domain.Download) []string {
+	if len(d.SlotIDs) == 0 {
+		return nil
+	}
+	show := mediafiles.ShowOfSlot(ctx, m.Store.Read(), d.SlotIDs[0])
+	names := show.Names()
+	its, err := mediafiles.EpisodesOfTitle(ctx, m.Store.Read(), show.ID)
+	if err != nil {
+		return names
+	}
+	for _, it := range its {
+		names = append(names, mediafiles.RefOf(it).Name)
+	}
+	return names
 }
 
 // inTempFolder says qBittorrent keeps the unfinished torrent in its folder for

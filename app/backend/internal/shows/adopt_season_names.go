@@ -31,6 +31,15 @@ func nameRef(sh metadata.Show) mediafiles.TitleRef {
 	return ref
 }
 
+// showFileNames are the names a show's files may carry: its own and its episodes'.
+func showFileNames(sh metadata.Show) []string {
+	names := append([]string{sh.Name}, sh.OtherNames...)
+	for _, e := range sh.Episodes {
+		names = append(names, e.Name)
+	}
+	return names
+}
+
 // storedSeasons are the seasons of a show in the Library that have a name of
 // their own, once more for each other name a person gave them.
 func storedSeasons(ctx context.Context, db library.Reader, titleID int64) []metadata.Season {
