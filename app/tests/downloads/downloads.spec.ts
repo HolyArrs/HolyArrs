@@ -96,6 +96,15 @@ test('the column headers show over their columns and sort on a wide screen, and 
 	}
 	await page.setViewportSize(size);
 	await expect(head).toBeVisible();
+	// On an empty tab there is nothing to pick, so the header's select-all box is off.
+	const pickAll = page.getByTestId('dl-head-pick');
+	await expect(pickAll).toBeEnabled();
+	const tab = (name: string) => page.locator('[data-testid="dl-subseg-item"], [role="tab"]').filter({ hasText: name }).first();
+	await tab('Waiting').click();
+	await expect(page.getByTestId('dl-table-row')).toHaveCount(0);
+	await expect(pickAll).toBeDisabled();
+	await tab('All').click();
+	await expect(pickAll).toBeEnabled();
 	await page.unroute('**/api/v1/downloads/view**');
 });
 

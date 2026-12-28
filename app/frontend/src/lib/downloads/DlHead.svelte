@@ -9,7 +9,7 @@
 </script>
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="dline chead" data-testid="dl-colhead" oncontextmenu={cols.headMenu}>
-	<span class="hk">{#if !watch}<input type="checkbox" class="hpk" checked={list.length > 0 && picked.size === list.length} indeterminate={picked.size > 0 && picked.size < list.length} aria-label={t('downloads.list.selectAll')} title={t('downloads.list.selectAllTitle')} onchange={() => (picked.size === list.length ? onclear() : onall())} data-testid="dl-head-pick" />{/if}</span>
+	<span class="hk">{#if !watch}<input type="checkbox" class="hpk" disabled={!list.length} checked={list.length > 0 && picked.size === list.length} indeterminate={picked.size > 0 && picked.size < list.length} aria-label={t('downloads.list.selectAll')} title={t('downloads.list.selectAllTitle')} onchange={() => (picked.size === list.length ? onclear() : onall())} data-testid="dl-head-pick" />{/if}</span>
 	{#each cols.vis as id (id)}
 		{@const c = COL[id]}
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
