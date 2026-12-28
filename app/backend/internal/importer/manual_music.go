@@ -37,6 +37,7 @@ type musicAlbum struct {
 	year     int
 	releases map[string]bool // the MusicBrainz ids of its pressings
 	tracks   []musicTrack
+	beside   *besideTitles // read once a file name is asked about; see titles
 }
 
 type musicTrack struct {
@@ -483,9 +484,9 @@ func (al *musicAlbum) track(f *ByHandFile, tg tags.Tags) (*musicTrack, bool) {
 		}
 		if hit := al.numbered(disc, tg.Track, discs, false); hit != nil {
 			if tg.Title == "" {
-				return hit, hit.fits(f) >= 0
+				return hit, hit.fits(f) >= 0 && !al.titles().takes(f.Path, hit.disc, hit.number)
 			}
-			return hit, sameSong(tg.Title, hit.name) || hit.fits(f) > 0 && sameTake(tg.Title, hit.name)
+			return hit, sameSong(tg.Title, hit.name) || hit.fits(f) > 0 && sameTake(tg.Title, hit.name) && !al.titles().takes(f.Path, hit.disc, hit.number)
 		}
 		// Counting across the album or reading "201" is only a reading of the
 		// number: it counts when the title agrees, else the title or the file name
@@ -522,15 +523,25 @@ func sameTake(a, b string) bool {
 
 // byFileName matches the file name the way an album download is matched.
 func (al *musicAlbum) byFileName(f *ByHandFile) (*musicTrack, bool) {
-	ts := make([]Track, len(al.tracks))
-	for i, tr := range al.tracks {
-		ts[i] = Track{ItemID: tr.item.ID, Disc: tr.disc, Number: tr.number, Name: tr.name, SlotID: int64(i + 1), Wanted: true}
-	}
-	steps := PlanTracks([]Candidate{{Path: f.Path, Size: f.Size}}, AlbumTarget{Tracks: ts})
+	b := al.titles()
+	steps := PlanTracks([]Candidate{{Path: f.Path, Size: f.Size}}, AlbumTarget{Tracks: b.tracks, beside: b})
 	if len(steps) == 1 && steps[0].Method == "hardlink" {
 		return &al.tracks[steps[0].TargetSlotIDs[0]-1], true
 	}
 	return nil, false
+}
+
+// titles is the album's tracks as an album download sees them, with the files
+// on disk beside the one that is matched.
+func (al *musicAlbum) titles() *besideTitles {
+	if al.beside == nil {
+		ts := make([]Track, len(al.tracks))
+		for i, tr := range al.tracks {
+			ts[i] = Track{ItemID: tr.item.ID, Disc: tr.disc, Number: tr.number, Name: tr.name, SlotID: int64(i + 1), Wanted: true}
+		}
+		al.beside = newBesideTitles(ts, filesOfFolder)
+	}
+	return al.beside
 }
 
 // numbered finds the track at disc and number. A file with no disc on an

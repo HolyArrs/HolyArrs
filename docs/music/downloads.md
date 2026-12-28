@@ -90,14 +90,14 @@ The file name comes first:
 | `CD2/01 - Night Train.flac`, `2-01 Night Train.flac`, `201 Night Train.flac` | disc 2, track 1 |
 | `Night Train.flac` | the track with that name |
 
-When the name is not enough, HolyArrs reads the file's tags, see [Reading a track's own tags](naming-reference.md#reading-a-tracks-own-tags). When the number points to one track and the title to another, the file is left alone. HolyArrs never guesses.
+When the name is not enough, HolyArrs reads the file's tags, see [Reading a track's own tags](naming-reference.md#reading-a-tracks-own-tags). When the number points to one track and the title to another, the file is left alone. The same goes for a file whose title is no track of the album when another file in its folder has the title of the track its number points to: `03 - Hidden Tune.flac` does not become track 3, "Night Train", next to `04 - Night Train.flac`. HolyArrs never guesses.
 
 </details>
 
 <details class="ha-more"><summary>What is left alone</summary>
 
 - Covers, logs, cue sheets, playlists and text files stay in the download.
-- A bonus track whose number is not on the chosen pressing is left alone and listed in the import.
+- A bonus track whose number is not on the chosen pressing is left alone and listed in the import. So is one in the middle of the album when the files after it show that the numbers have moved up.
 - Tracks you already have, or that are not kept up to date.
 - When two files fit one track, such as a FLAC and an MP3, the bigger one is used.
 

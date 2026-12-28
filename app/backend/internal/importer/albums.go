@@ -45,6 +45,7 @@ type AlbumTarget struct {
 	Naming       *mediafiles.NamingSettings
 	KeepNames    bool
 	Tags         func(path string) (tags.Tags, error)
+	beside       *besideTitles // nil: the files planned are all there are
 }
 
 var audioExt = map[string]bool{".flac": true, ".mp3": true, ".m4a": true, ".aac": true, ".ogg": true, ".opus": true, ".wav": true,
@@ -213,6 +214,10 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		}
 		return nil, hits
 	}
+	beside := t.beside
+	if beside == nil {
+		beside = plannedTitles(cands, t.Tracks)
+	}
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
 		ext := strings.ToLower(filepath.Ext(c.Path))
@@ -239,6 +244,8 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 					if n := fold(tr.Name); n != "" && !strings.Contains(fold(base), n) {
 						if other, _ := byName(base, disc); other != nil && other != tr {
 							tr, why = nil, "the number says one track and the name another"
+						} else if beside.takes(c.Path, tr.Disc, tr.Number) {
+							tr, why = nil, "the number says one track, but another file has that track's name"
 						}
 					}
 				}
