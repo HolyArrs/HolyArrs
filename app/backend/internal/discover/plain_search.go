@@ -113,22 +113,18 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 		}
 		picked = append(picked, x.t)
 	}
-	fillText := TitleTextFiller(r, h.Metadata, picked)
-	var art map[string]metadata.CardArt
-	if len(picked) > 0 && h.Explore != nil {
-		art = h.Explore.Cards.Library(r, picked)
+	var cards *CardArt
+	if h.Explore != nil {
+		cards = &h.Explore.Cards
 	}
+	fill := LibraryViewFiller(r, h.Metadata, cards, picked)
 	views := make([]TitleView, 0, len(picked))
 	for _, t := range picked {
 		v, err := h.TitleView(ctx, t)
 		if err != nil {
 			return nil, err
 		}
-		id := t.TrustedTMDB()
-		fillText(&v, id)
-		if p, ok := art[t.Kind+":"+id]; ok {
-			ApplyLibraryCardArt(&v, p)
-		}
+		fill(&v, t)
 		views = append(views, v)
 	}
 	return views, nil

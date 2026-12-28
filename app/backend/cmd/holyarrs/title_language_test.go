@@ -398,7 +398,12 @@ func TestSearchLibraryAndSuggestInPersonsLanguage(t *testing.T) {
 			if lang == "es-ES" {
 				name = "Once"
 			}
-			_, _ = w.Write([]byte(`{"results":[{"id":11,"title":"` + name + `","release_date":"2024-05-01","genre_ids":[18]}]}`))
+			// "onc" also finds a movie outside the Library, listed first.
+			first := ""
+			if r.URL.Query().Get("query") == "onc" {
+				first = `{"id":9912,"title":"Once Again","release_date":"2023-05-01","genre_ids":[18]},`
+			}
+			_, _ = w.Write([]byte(`{"results":[` + first + `{"id":11,"title":"` + name + `","release_date":"2024-05-01","genre_ids":[18]}]}`))
 		default:
 			w.WriteHeader(404)
 		}
@@ -417,7 +422,7 @@ func TestSearchLibraryAndSuggestInPersonsLanguage(t *testing.T) {
 		}
 		if _, err := tx.Exec(`INSERT INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at)
 			VALUES ('movie', '11', 'es', 'https://image.tmdb.org/t/p/w780/es-clean.jpg', 'https://image.tmdb.org/t/p/w500/es-logo.png', 0, ?),
-			       ('movie', '11', 'en', 'https://image.tmdb.org/t/p/w780/en-clean.jpg', 'https://image.tmdb.org/t/p/w500/en-logo.png', 0, ?)`, now, now); err != nil {
+			       ('movie', '11', 'en', 'https://image.tmdb.org/t/p/w780/en-clean.jpg', 'https://image.tmdb.org/t/p/w500/en-pick.png', 0, ?)`, now, now); err != nil {
 			return err
 		}
 		return nil
@@ -452,11 +457,11 @@ func TestSearchLibraryAndSuggestInPersonsLanguage(t *testing.T) {
 		return out
 	}
 	esLib := askLib("q=eleven", map[string]string{"X-HolyArrs-Language": "es"})
-	if len(esLib.Titles) != 1 || esLib.Titles[0].Name != "Once" || esLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/es-logo.png" || esLib.Titles[0].Backdrop != "https://image.tmdb.org/t/p/w780/es-clean.jpg" {
+	if len(esLib.Titles) != 1 || esLib.Titles[0].Name != "Once" || esLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/es-logo.png" || esLib.Titles[0].Backdrop != "https://image.tmdb.org/t/p/w1280/en-bg.jpg" {
 		t.Fatalf("Spanish library search: %+v", esLib.Titles)
 	}
 	enLib := askLib("q=eleven", nil)
-	if len(enLib.Titles) != 1 || enLib.Titles[0].Name != "Eleven" || enLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/en-logo.png" {
+	if len(enLib.Titles) != 1 || enLib.Titles[0].Name != "Eleven" || enLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/en-logo.png" || enLib.Titles[0].Backdrop != "https://image.tmdb.org/t/p/w1280/en-bg.jpg" {
 		t.Fatalf("English library search: %+v", enLib.Titles)
 	}
 	// People results in library search also carry the localized title name.
@@ -487,6 +492,11 @@ func TestSearchLibraryAndSuggestInPersonsLanguage(t *testing.T) {
 		if len(esSug.Items) != 1 || esSug.Items[0].Name != "Once" {
 			t.Fatalf("Spanish search suggest (%s): %+v", q, esSug.Items)
 		}
+	}
+	// The Library's title is ranked by the name shown, so it stays above an
+	// outside movie that matches the typed words just as well.
+	if got := askSuggest("q=onc&kind=movie", map[string]string{"X-HolyArrs-Language": "es"}); len(got.Items) != 2 || got.Items[0].Name != "Once" || got.Items[1].Name != "Once Again" {
+		t.Fatalf("Spanish suggestion order: %+v", got.Items)
 	}
 	enSug := askSuggest("q=eleven&kind=movie", nil)
 	if len(enSug.Items) != 1 || enSug.Items[0].Name != "Eleven" {

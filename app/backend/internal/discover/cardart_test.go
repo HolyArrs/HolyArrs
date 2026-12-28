@@ -172,16 +172,102 @@ func TestCardArtQueuesMissingLanguageWhenEnglishCached(t *testing.T) {
 
 func TestApplyLibraryCardArtEdgeCases(t *testing.T) {
 	t.Parallel()
-	// A titled backdrop is skipped so the logo does not repeat the title text.
-	v := TitleView{Kind: "movie", Backdrop: "keep-bg.jpg", Logo: "old-logo.png"}
-	ApplyLibraryCardArt(&v, metadata.CardArt{Art: "titled-bg.jpg", Logo: "zh-logo.png", HasTitle: true})
-	if v.Backdrop != "keep-bg.jpg" || v.Logo != "zh-logo.png" {
-		t.Fatalf("HasTitle pick: %+v", v)
+	pick := metadata.CardArt{Art: "clean-bg.jpg", Logo: "zh-logo.png"}
+	for name, c := range map[string]struct {
+		in       TitleView
+		pick     metadata.CardArt
+		bg, logo string
+	}{
+		"the Library's backdrop stays":        {TitleView{Kind: "movie", Backdrop: "own-bg.jpg", Logo: "en-logo.png"}, pick, "own-bg.jpg", "zh-logo.png"},
+		"a media server picture stays":        {TitleView{Kind: "show", Backdrop: "/api/v1/artwork/ab12.jpg"}, pick, "/api/v1/artwork/ab12.jpg", "zh-logo.png"},
+		"no backdrop takes the pick":          {TitleView{Kind: "movie", Logo: "en-logo.png"}, pick, "clean-bg.jpg", "zh-logo.png"},
+		"a titled pick is not a backdrop":     {TitleView{Kind: "movie"}, metadata.CardArt{Art: "titled.jpg", HasTitle: true}, "", ""},
+		"a custom name keeps its logo":        {TitleView{Kind: "movie", CustomName: true, Logo: "keep.png"}, pick, "clean-bg.jpg", "keep.png"},
+		"a language without art changes none": {TitleView{Kind: "movie", Backdrop: "own-bg.jpg", Logo: "en-logo.png"}, metadata.CardArt{}, "own-bg.jpg", "en-logo.png"},
+		"an artist is left alone":             {TitleView{Kind: "artist", Backdrop: "own-bg.jpg", Logo: "band.png"}, pick, "own-bg.jpg", "band.png"},
+	} {
+		v := c.in
+		ApplyLibraryCardArt(&v, c.pick)
+		if v.Backdrop != c.bg || v.Logo != c.logo {
+			t.Errorf("%s: backdrop %q logo %q, want %q and %q", name, v.Backdrop, v.Logo, c.bg, c.logo)
+		}
 	}
-	// A custom-named title keeps its own logo choice while still getting a clean backdrop.
-	custom := TitleView{Kind: "movie", CustomName: true, Backdrop: "old-bg.jpg", Logo: "keep-logo.png"}
-	ApplyLibraryCardArt(&custom, metadata.CardArt{Art: "clean-bg.jpg", Logo: "zh-logo.png"})
-	if custom.Backdrop != "clean-bg.jpg" || custom.Logo != "keep-logo.png" {
-		t.Fatalf("CustomName pick: %+v", custom)
+}
+
+// English keeps the pictures the Library stored and asks only for a missing
+// one; another language takes its own logo.
+func TestLibraryViewFillerEnglishUnchanged(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	now := database.FormatTime(time.Now().UTC())
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		for _, id := range []string{"1", "2", "3"} {
+			for _, lang := range []string{"en", "es"} {
+				if _, err := tx.Exec(`INSERT INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at) VALUES ('movie', ?, ?, 'pick-bg.jpg', ?, 0, ?)`, id, lang, lang+"-pick.png", now); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	c := &CardArt{Store: func() *database.Store { return s }, Metadata: func() metadata.Provider { return metadata.Lab() }}
+	ts := []mediafiles.Title{
+		{Kind: "movie", SourceIDs: map[string]string{"tmdb": "1"}, Backdrop: "own-bg.jpg", Logo: "own.png"},
+		{Kind: "movie", SourceIDs: map[string]string{"tmdb": "2"}, Logo: "own.png"},
+		{Kind: "movie", SourceIDs: map[string]string{"tmdb": "3"}, Backdrop: "own-bg.jpg"},
+		{Kind: "artist", Backdrop: "own-bg.jpg", Logo: "own.png"},
+	}
+	for lang, want := range map[string][][2]string{
+		"en": {{"own-bg.jpg", "own.png"}, {"pick-bg.jpg", "own.png"}, {"own-bg.jpg", "en-pick.png"}, {"own-bg.jpg", "own.png"}},
+		"es": {{"own-bg.jpg", "es-pick.png"}, {"pick-bg.jpg", "es-pick.png"}, {"own-bg.jpg", "es-pick.png"}, {"own-bg.jpg", "own.png"}},
+	} {
+		r := httptest.NewRequest(http.MethodGet, "/", nil)
+		r.Header.Set("X-HolyArrs-Language", lang)
+		fill := LibraryViewFiller(r, metadata.Lab(), c, ts)
+		for i, x := range ts {
+			v := TitleView{Kind: x.Kind, Backdrop: x.Backdrop, Logo: x.Logo}
+			fill(&v, x)
+			if v.Backdrop != want[i][0] || v.Logo != want[i][1] {
+				t.Errorf("%s title %d: backdrop %q logo %q, want %v", lang, i, v.Backdrop, v.Logo, want[i])
+			}
+		}
+	}
+	// Without card art (plain search before Explore is set up) nothing breaks.
+	v := TitleView{Kind: "movie", Logo: "own.png"}
+	LibraryViewFiller(httptest.NewRequest(http.MethodGet, "/", nil), nil, nil, ts)(&v, ts[1])
+	if v.Logo != "own.png" {
+		t.Errorf("logo %q without card art", v.Logo)
+	}
+}
+
+// A title row in another language asks for that language's pictures even when
+// the English ones were served; in English only bare cards are asked for.
+func TestRowCardArtQueuesOtherLanguage(t *testing.T) {
+	t.Parallel()
+	for lang, want := range map[string][]string{"es": {"1", "2"}, "en": {"2"}} {
+		var asked []string
+		h := &Handlers{Deps: Deps{
+			FillCardArt: func(_ *http.Request, items []ItemView) { items[0].CardArt.Logo = "en-pick.png" },
+			QueueCardItems: func(_ context.Context, items []engine.Item) {
+				for _, x := range items {
+					asked = append(asked, x.TMDBID)
+				}
+			},
+		}}
+		items := make([]ItemView, 2)
+		items[0].Kind, items[0].TMDBID = "movie", "1"
+		items[1].Kind, items[1].TMDBID = "show", "2"
+		r := httptest.NewRequest(http.MethodGet, "/", nil)
+		r.Header.Set("X-HolyArrs-Language", lang)
+		h.rowCardArt(r, items)
+		if !slices.Equal(asked, want) {
+			t.Errorf("%s: asked for %v, want %v", lang, asked, want)
+		}
 	}
 }

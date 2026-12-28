@@ -3,6 +3,7 @@ package discover
 import (
 	"context"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -65,9 +66,11 @@ func applyTitleText(v *TitleView, x metadata.TitleText) {
 	}
 }
 
-// ApplyLibraryCardArt puts a picked card logo and textless backdrop on a
-// Library title view. A titled backdrop is skipped so the logo does not
-// repeat the title text, and a custom-named title keeps its own logo choice.
+// ApplyLibraryCardArt puts a picked card logo on a Library title view, and a
+// picked backdrop only when the title has none: the Library's own picture
+// (one copied from the media server too) always wins, as on Home,
+// Explore and the Library page. A titled backdrop is skipped so the logo does not repeat the title
+// text, and a custom-named title keeps its own logo choice.
 func ApplyLibraryCardArt(v *TitleView, p metadata.CardArt) {
 	if v == nil || (v.Kind != "movie" && v.Kind != "show") {
 		return
@@ -75,8 +78,36 @@ func ApplyLibraryCardArt(v *TitleView, p metadata.CardArt) {
 	if p.Logo != "" && !v.CustomName {
 		v.Logo = p.Logo
 	}
-	if p.Art != "" && !p.HasTitle {
+	if v.Backdrop == "" && p.Art != "" && !p.HasTitle {
 		v.Backdrop = p.Art
+	}
+}
+
+// LibraryViewFiller readies a list of Library titles for the asking page's
+// language once: each view gets its name, synopsis and card logo. In English
+// the stored logo and backdrop are right already, so only a missing one is
+// looked for.
+func LibraryViewFiller(r *http.Request, p metadata.Provider, cards *CardArt, ts []mediafiles.Title) func(*TitleView, mediafiles.Title) {
+	fillText := TitleTextFiller(r, p, ts)
+	english := metadata.TextLanguage(r) == "en"
+	if english {
+		ts = slices.DeleteFunc(slices.Clone(ts), func(t mediafiles.Title) bool { return t.Logo != "" && t.Backdrop != "" })
+	}
+	var art map[string]metadata.CardArt
+	if cards != nil && len(ts) > 0 {
+		art = cards.Library(r, ts)
+	}
+	return func(v *TitleView, t mediafiles.Title) {
+		id := t.TrustedTMDB()
+		fillText(v, id)
+		pick, ok := art[t.Kind+":"+id]
+		if !ok {
+			return
+		}
+		if english && v.Logo != "" {
+			pick.Logo = ""
+		}
+		ApplyLibraryCardArt(v, pick)
 	}
 }
 
