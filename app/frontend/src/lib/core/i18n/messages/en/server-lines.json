@@ -3145,5 +3145,7 @@
 	"server.migrate.the-key-the-import-filled-in": "the key the import filled in is gone",
 	"server.health.holyarrs-can-t-tell-whether-got": "HolyArrs can't tell whether {name} got {n} downloads. Look in {name2}, then press Give up on it for each in Settings > Downloaders. Downloads already there stay",
 	"server.health.holyarrs-can-t-tell-whether-got-2": "HolyArrs can't tell whether {name} got 1 download. Look in {name2}, then press Give up on it in Settings > Downloaders. A download already there stays",
-	"server.downloads.holyarrs-can-t-tell-whether-a": "HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it"
+	"server.downloads.holyarrs-can-t-tell-whether-a": "HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it",
+	"server.sources.this-site-left-the-list-paste": "this site left the list: paste the whole feed address with your new key in it",
+	"server.sources.this-site-needs-your-key-paste": "this site needs your key: paste it from your account on the site"
 }

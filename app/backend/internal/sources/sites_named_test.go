@@ -33,9 +33,11 @@ func namedServer(t *testing.T) *httptest.Server {
 			// Caps answer anyone, as on many indexers.
 			_, _ = w.Write([]byte(`<caps><searching><search available="yes" supportedParams="q"/></searching></caps>`))
 		case r.URL.Path == "/api" && q.Get("apikey") == "go+od", r.URL.Path == "/feed.xml" && q.Get("pass") == "go+od":
-			_, _ = w.Write([]byte(`<rss><channel><item><title>Made Up 2001 1080p</title><link>http://` + r.Host + `/get/1</link></item></channel></rss>`))
+			_, _ = w.Write([]byte(`<rss><channel><item><title>Made Up 2001 1080p</title><link>http://` + r.Host + `/get/1?k=go%2Bod</link></item></channel></rss>`))
 		case r.URL.Path == "/api":
 			_, _ = w.Write([]byte(`<error code="100" description="Incorrect user credentials"/>`))
+		case r.Header.Get("Authorization") == "Bearer go+od" && r.URL.Path == "/api/torrents/7":
+			_, _ = w.Write([]byte(`{"attributes":{"download_link":"http://` + r.Host + `/torrent/download/7.rsskey"}}`))
 		case r.Header.Get("Authorization") == "Bearer go+od":
 			_, _ = w.Write([]byte(`{"data":[{"attributes":{"name":"Made Up 2001 1080p","download_link":"http://` + r.Host + `/torrent/download/7.rsskey","details_link":"http://` + r.Host + `/torrents/7"}}]}`))
 		default:

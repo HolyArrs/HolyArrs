@@ -190,6 +190,8 @@
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
 
 	function setFormat(v: string) {
+		// A Usenet site picked before says nothing about a feed typed by hand.
+		if (form.format === 'site' && v !== 'site') form.protocol = 'torrent';
 		form.format = v as SourceForm['format'];
 		firstSite();
 	}

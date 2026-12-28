@@ -51,6 +51,7 @@ var (
 	ErrSeeders       = errors.New("min_seeders must be 0 or more")
 	ErrSeedGoal      = errors.New("seed_goal is a torrent Source's ratio above 0 and up to 1000, and minutes from 1 to 1 year")
 	ErrSiteKey       = errors.New("this site needs your key: paste it from your account on the site")
+	ErrFeedKey       = errors.New("this site left the list: paste the whole feed address with your new key in it")
 	ErrSiteUser      = errors.New("site_user is your user id on the site: digits only")
 	ErrSiteLogin     = errors.New("site_login is passkey or cookie, and site_agent is one line of up to 500 characters")
 )
@@ -548,7 +549,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		src.Protocol = proto
 	}
 	// A key pasted with a space around it can come back in an indexer's download links, so a grab would send r=KEY%20 and fail.
-	key = namedKey(src, strings.TrimSpace(in.APIKey))
+	if key, err = namedKey(src, strings.TrimSpace(in.APIKey), in.URL); err != nil {
+		return "", "", err
+	}
 	if raw := strings.TrimSpace(in.URL); raw != "" || isNew {
 		// A typed address must never hold a real path marker, or a stored passkey would be filled into it.
 		raw = strings.ReplaceAll(raw, pathMark, "HOLYARRS-PATHKEY")

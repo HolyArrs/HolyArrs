@@ -30,7 +30,6 @@ func useNamed(in *Input, src *domain.Source, site *Site) (id string, err error) 
 	src.Format, site.ID = site.Uses, ""
 	if src.Format == "rss" {
 		in.URL = namedFeed(id, in.URL, key)
-		in.UseFor = &domain.SourceUse{Feed: true}
 	}
 	return id, nil
 }
@@ -54,12 +53,15 @@ func namedFeed(id, address, key string) string {
 }
 
 // namedKey is what a new key typed for src is stored as: for a named rss site
-// the whole query its card asks for, else the key itself.
-func namedKey(src *domain.Source, key string) string {
-	if id := src.Extra[extraNamedSite]; key != "" && id != "" && src.Format == "rss" {
-		if _, q := splitRSS(namedFeed(id, "", key)); q != "" {
-			return q
-		}
+// the whole query its card asks for, else the key itself. Without the card a
+// key alone doesn't say where it goes, so the whole address is asked for.
+func namedKey(src *domain.Source, key, address string) (string, error) {
+	id := src.Extra[extraNamedSite]
+	if key == "" || id == "" || src.Format != "rss" || strings.Contains(address, "?") {
+		return key, nil
 	}
-	return key
+	if _, q := splitRSS(namedFeed(id, "", key)); q != "" {
+		return q, nil
+	}
+	return "", ErrFeedKey
 }
