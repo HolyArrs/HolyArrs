@@ -7,7 +7,7 @@ vi.mock('#lib/core/api.ts', async (orig) => ({
 	api: {
 		get: vi.fn(async (path: string) => {
 			calls.push({ m: 'get', path });
-			return { downloaders: [{ id: 7, name: 'SABnzbd', kind: 'sabnzbd', url: 'http://sab:8080', username: '', secret: '', category: 'tv', priority: 1, path_map: [], tags: [] }] };
+			return { downloaders: [{ id: 7, name: 'SABnzbd', kind: 'sabnzbd', url: 'http://sab:8080', username: '', secret: '', category: 'tv', priority: 1, path_map: [], tags: [], health: { state: 'paused' } }, { id: 8, name: 'On', health: { state: 'working' } }] };
 		}),
 		post: vi.fn(async (path: string) => {
 			calls.push({ m: 'post', path });
@@ -23,7 +23,7 @@ vi.mock('#lib/core/api.ts', async (orig) => ({
 	}
 }));
 
-import { checkBrought, hiddenWhere, saveHiddenKey } from './brought.ts';
+import { checkBrought, hiddenWhere, pausedDownloaders, resumeBrought, saveHiddenKey } from './brought.ts';
 
 describe('brought Downloaders', () => {
 	beforeEach(() => {
@@ -48,6 +48,12 @@ describe('brought Downloaders', () => {
 		expect(put.body.secret).toBe('abc');
 		expect(put.body.category).toBe('tv');
 		expect(calls.at(-1)!.path).toBe('/downloaders/7/test');
+	});
+
+	it('lists only the paused ones, and Resume asks for that one', async () => {
+		expect(await pausedDownloaders()).toEqual([{ id: 7, name: 'SABnzbd' }]);
+		expect(await resumeBrought(7)).toBe('');
+		expect(calls.at(-1)!.path).toBe('/downloaders/7/resume');
 	});
 
 	it('names where SABnzbd shows its key', () => {

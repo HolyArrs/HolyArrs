@@ -1,0 +1,71 @@
+import { expect, test, type Page } from "@playwright/test";
+import { qbitPort } from "../fakes/ports.mjs";
+import { api } from "../helpers/api.ts";
+import { noSidewaysScroll, owner, signIn } from "../helpers/helpers.ts";
+
+// #3214: qBittorrent read with its password and imported stays paused, says so
+// on Import and in Setup, and only Resume turns it on.
+const shots = process.env.SHOTS;
+
+async function bothWidths(page: Page, name: string) {
+  for (const [width, height] of [[390, 844], [1280, 900]] as const) {
+    await page.setViewportSize({ width, height });
+    await noSidewaysScroll(page);
+    if (shots) await page.screenshot({ path: `${shots}/${name}-${width}.png` });
+  }
+}
+
+test("an imported Downloader stays paused until Resume", async ({ page }) => {
+  await signIn(page, owner());
+  const call = await api(page);
+  const state = async () => {
+    const list = (await (await call("GET", "/downloaders")).json()).downloaders as { url: string; username: string; health: { state: string } }[];
+    return list.filter((d) => d.url.endsWith(`:${qbitPort}`)).map((d) => `${d.username} ${d.health.state}`);
+  };
+
+  // The reporter's way: read qBittorrent with its user name and password, then import.
+  await page.goto("/settings/move");
+  await page.getByRole("button", { name: "Add an app" }).first().click();
+  const sheet = page.getByRole("dialog", { name: /^Add an app$/ });
+  await sheet.getByLabel("App", { exact: true }).selectOption("qbittorrent");
+  await sheet.getByLabel("Address", { exact: true }).fill(`http://127.0.0.1:${qbitPort}`);
+  await sheet.locator("#move-user").fill("admin");
+  await sheet.locator("#move-pass").fill("made-up-pass");
+  await sheet.getByRole("button", { name: "Add qBittorrent" }).click();
+  await expect(sheet).toBeHidden();
+  await page.locator("#move-primary").click();
+  await expect(page).toHaveURL(/step=choose/);
+  await expect(page.locator("#move-primary")).toBeEnabled();
+  await page.locator("#move-primary").click();
+  await expect(page.getByTestId("done-result")).toContainText("Imported", { timeout: 30_000 });
+  expect(await state()).toEqual(["admin paused"]);
+
+  // Done says it still needs you, also after a reload.
+  await page.reload();
+  const todo = page.locator("#move-todo");
+  await expect(todo).toContainText("qBittorrent");
+  await expect(todo).toContainText("Paused");
+  await bothWidths(page, "import-done");
+
+  // Setup neither resumes it nor ticks it.
+  await page.goto("/welcome?first=1&step=downloads");
+  const row = page.locator(".app", { has: page.getByTestId("tool-qbittorrent") });
+  await expect(row).toContainText("Paused");
+  await expect(row).toContainText(`127.0.0.1:${qbitPort}`);
+  await expect(row).toHaveClass(/look/);
+  await bothWidths(page, "setup-downloads");
+  await page.getByTestId("tool-qbittorrent-manage").click();
+  await expect(page.getByRole("button", { name: "Resume: qBittorrent" })).toBeVisible();
+  await bothWidths(page, "setup-manage");
+  await page.goto("/welcome?first=1&step=done");
+  await expect(page.getByTestId("welcome-done")).toContainText("qBittorrent · Paused");
+  await bothWidths(page, "setup-done");
+  expect(await state()).toEqual(["admin paused"]);
+
+  // Only the owner's Resume turns it on.
+  await page.goto("/welcome?first=1&step=downloads");
+  await page.getByTestId("tool-qbittorrent-manage").click();
+  await page.getByRole("button", { name: "Resume: qBittorrent" }).click();
+  await expect.poll(state).toEqual(["admin working"]);
+  await expect(page.getByRole("button", { name: "Resume: qBittorrent" })).toHaveCount(0);
+});

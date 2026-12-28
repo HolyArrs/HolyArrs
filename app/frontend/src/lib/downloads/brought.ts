@@ -31,6 +31,16 @@ export async function checkBrought(id: number): Promise<{ ok: boolean; text: str
 	}
 }
 
+/** The Downloaders that are paused now; none when the list cannot be read. */
+export async function pausedDownloaders(): Promise<{ id: number; name: string }[]> {
+	try {
+		const list = (await api.get<{ downloaders: DownloaderView[] }>('/downloaders')).downloaders ?? [];
+		return list.filter((d) => d.health?.state === 'paused').map((d) => ({ id: d.id, name: d.name }));
+	} catch {
+		return [];
+	}
+}
+
 /** The owner's Resume on a brought row; "" when it worked, else why not. */
 export async function resumeBrought(id: number): Promise<string> {
 	try {

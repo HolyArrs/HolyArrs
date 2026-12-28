@@ -864,7 +864,7 @@
 	"server.migrate.import-row-was-replaced": "import row was replaced",
 	"server.migrate.imported-before-in-this-import": "imported before in this import",
 	"server.migrate.imported-from-the-old-app-s": "imported from the old app's exclusions",
-	"server.migrate.imported-sources-and-downloaders-are-always": "Imported Indexers and Downloaders are always added paused and cannot reach your home network. Check each one under Settings › Indexers and Settings › Downloaders, turn on \"May reach the local network\" only for one that lives on your network, then resume it.",
+	"server.migrate.imported-sources-and-downloaders-are-always": "Imported Indexers and Downloaders are always added paused. Check each one under Settings › Indexers and Settings › Downloaders, then resume it. An Indexer on your home network also needs \"May reach the local network\" turned on.",
 	"server.migrate.in-cinemas": "in cinemas",
 	"server.migrate.is-you-as-you-confirmed": "is you, as you confirmed",
 	"server.migrate.it-aims-for-or-lower-standard": "it aims for {cutoff} or lower; Standard picks the best copy up to 1080p",

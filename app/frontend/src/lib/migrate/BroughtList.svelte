@@ -34,9 +34,9 @@
 		{@const test = tests[b.id]}
 		<li>
 			<div class="top">
-				<div class="text"><b>{b.name}</b><span>{t('welcome.foundIn', { app: appName(b.app as AppKind) })}</span>{#if test?.paused}<span>{t('settings.downloaders.state.paused')}</span>{/if}</div>
+				<div class="text"><b>{b.name}</b><span>{t('welcome.foundIn', { app: appName(b.app as AppKind) })}{#if test?.paused}{' · '}{t('settings.downloaders.state.paused')}{/if}</span></div>
 				{#if test}<TestTag ok={test.ok} text={test.text} app={kindWords[b.kind as keyof typeof kindWords] ?? b.kind} />{/if}
-				{#if test?.ok && test.paused}<Button size="sm" onclick={() => resume(b.id)}>{t('settings.downloaders.resume')}</Button>{/if}
+				{#if test?.ok && test.paused}<Button size="sm" onclick={() => resume(b.id)} aria-label={`${t('settings.downloaders.resume')}: ${b.name}`}>{t('settings.downloaders.resume')}</Button>{/if}
 			</div>
 			{#if failed[b.id]}<p class="line" role="alert">{failed[b.id]}</p>{/if}
 			{#if test && !test.ok && b.needs}
@@ -51,9 +51,9 @@
 <style>
 	.brought { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
 	li { padding: 12px 14px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); border: 1px solid var(--line); min-width: 0; }
-	.top { display: flex; align-items: center; gap: 12px; min-width: 0; }
-	.text { flex: 1; min-width: 0; }
-	.text b { display: block; font: 600 15px/1.3 var(--font-ui); color: var(--text); }
+	.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+	.text { flex: 1 1 180px; min-width: 0; }
+	.text b { display: block; font: 600 15px/1.3 var(--font-ui); color: var(--text); overflow-wrap: anywhere; }
 	.text span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--text-muted); overflow-wrap: anywhere; }
 	.line { margin: 8px 0 0; color: var(--text-muted); font: var(--t-footnote); }
 </style>

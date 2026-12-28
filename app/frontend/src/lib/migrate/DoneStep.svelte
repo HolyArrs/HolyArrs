@@ -12,6 +12,7 @@
 	import { doneLook, moveCounts, noFolderCount, progressWords, running as isRunning, seasonsShows, type Bucket, type Move } from './move.ts';
 	import { to } from '../core/paths.ts';
 	import { dateTime } from '../core/format.ts';
+	import { pausedDownloaders, resumeBrought } from '#lib/downloads/index.ts';
 
 	const countSteps = moveContext<boolean | undefined>('move-hide-count') !== true;
 
@@ -49,6 +50,17 @@
 	// The import made Alerts: the Finish your alerts card asks for what each still needs.
 	// Rename was chosen: the Rename preview shows each change before any file moves.
 	const renameNext = $derived(!rep?.undo && !undone && move.choices?.names === 'rename');
+	// Downloaders this import brought are paused: nothing downloads until each is resumed.
+	let paused = $state<{ id: number; name: string; why?: string }[]>([]);
+	const hasDls = $derived(!busy && !rep?.undo && !undone && lines.some((l) => l.group === 'downloaders'));
+	$effect(() => {
+		if (hasDls) void pausedDownloaders().then((l) => (paused = l));
+		else paused = [];
+	});
+	async function resume(id: number) {
+		const why = await resumeBrought(id);
+		paused = why ? paused.map((d) => (d.id === id ? { ...d, why } : d)) : paused.filter((d) => d.id !== id);
+	}
 	const madeAlerts = $derived(!rep?.undo && !undone && lines.some((l) => l.group === 'alerts' && l.result === 'created'));
 </script>
 
@@ -75,7 +87,7 @@
 </SettingsCard>
 
 {#if rep && !busy}
-	{#if plainNext || renameNext || noFolder > 0 || openChoices > 0 || (counts.failed ?? 0) > 0 || seasons.length > 0}
+	{#if plainNext || renameNext || noFolder > 0 || openChoices > 0 || (counts.failed ?? 0) > 0 || seasons.length > 0 || paused.length > 0}
 	<SettingsCard id="move-todo" title={t('migrate.needsYou')}>
 		{#if plainNext}
 			{#each rep.next ?? [] as n (n)}
@@ -89,6 +101,9 @@
 						{#if !act}{:else if typeof go === 'string'}<a class="quiet" href={go}>{act}</a>{:else}<button type="button" class="quiet" onclick={go}>{act}</button>{/if}
 					</div>
 				{/snippet}
+				{#each paused as d (d.id)}
+					{@render card(d.name, d.why || t('settings.downloaders.state.paused'), t('settings.downloaders.resume'), () => void resume(d.id))}
+				{/each}
 				{#if noFolder > 0}
 					{@render card(noFolder === 1 ? t('migrate.titleHaveNoFolder', { n: noFolder }) : t('migrate.titlesHaveNoFolder', { n: noFolder }), t('migrate.addTheirFolderThen'), t('migrate.folders'), to('/settings/library-folders'))}
 				{/if}

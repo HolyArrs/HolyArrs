@@ -150,7 +150,7 @@ func (r *run) downloader(it Item) (string, string) {
 	c, secret := r.downloaderKey(d)
 	if secret != "" {
 		kept := "password"
-		if d.Adapter == "sabnzbd" {
+		if c.Password == "" {
 			kept = "key"
 		}
 		what += "; keeps the " + kept + " you typed to read it"
@@ -175,6 +175,9 @@ func (r *run) downloader(it Item) (string, string) {
 	if secret != "" {
 		if row.Username == "" {
 			row.Username = clip(c.Username, 100)
+		}
+		if d.Adapter == "qbittorrent" && c.Password == "" {
+			row.Username = "" // with a user name the key would be sent as a password
 		}
 	}
 	err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
@@ -768,7 +771,7 @@ func (r *run) prowlarrKey(addr string) string {
 
 // downloaderKey is the kept read credential of the SABnzbd or qBittorrent
 // at d's address (same scheme, host and port) and its secret: the API key
-// for SABnzbd, the password for qBittorrent. "" when none matches.
+// for SABnzbd, the password or API key for qBittorrent. "" when none matches.
 func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, string) {
 	kind := map[string]Kind{"sabnzbd": SABnzbd, "qbittorrent": QBittorrent}[d.Adapter]
 	if r.m.Secrets == nil || kind == "" || originOf(d.URL) == "" {
@@ -783,7 +786,7 @@ func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, stri
 	if originOf(c.Address) != originOf(d.URL) {
 		return secretsfile.MoveCredential{}, ""
 	}
-	if kind == QBittorrent {
+	if kind == QBittorrent && c.Password != "" {
 		return c, c.Password
 	}
 	return c, strings.TrimSpace(c.APIKey)

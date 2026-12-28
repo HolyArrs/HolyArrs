@@ -95,7 +95,7 @@
 					{#if test?.ok && !downloaderStep.dlForm}<KindCategories id={d.id} name={d.name} main={d.category} movies={d.category_movies} shows={d.category_shows} music={d.category_music} save />{/if}
 					{#if !downloaderStep.dlForm}
 						<div class="row-acts">
-							{#if test?.ok && test.paused}<button type="button" class="quiet" disabled={busy} onclick={() => downloaderStep.resumeDl(d.id)}>{t('settings.downloaders.resume')}</button>{/if}
+							{#if test?.ok && test.paused}<button type="button" class="quiet" disabled={busy} onclick={() => downloaderStep.resumeDl(d.id)} aria-label={`${t('settings.downloaders.resume')}: ${d.name}`}>{t('settings.downloaders.resume')}</button>{/if}
 							<button type="button" class="quiet" disabled={busy} onclick={() => downloaderStep.editDl(d)} aria-label={t('welcome.edit', { name: d.name })}>{t('welcome.edit2')}</button>
 							<button type="button" class="quiet danger" disabled={busy} onclick={() => downloaderStep.removeDl(d)} aria-label={t('welcome.remove', { name: d.name })}>{t('welcome.remove2')}</button>
 						</div>

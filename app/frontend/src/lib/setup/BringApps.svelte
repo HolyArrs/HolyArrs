@@ -96,12 +96,12 @@
 	<!-- Sources and Downloads: one row per app in the same look; a ticked row says where an import brought it from. -->
 	<div class="apps" class:tiles={view === 'tiles'} role="group" data-testid="tool-rows">
 		{#each rows as r (r.key)}
-			<div class="app" class:on={r.done}>
-				<button class="app-hit" type="button" disabled={busy} onclick={r.open} data-testid="tool-{r.key}" aria-label={r.done ? `${r.name}, ${t('welcome.choose.imported')}` : r.name}></button>
-				<span class="app-tick" class:todo={!r.done} aria-hidden="true">{#if r.done}<Icon name="check" size={14} stroke={2.5} />{/if}</span>
+			<div class="app" class:on={r.done} class:look={r.look}>
+				<button class="app-hit" type="button" disabled={busy} onclick={r.open} data-testid="tool-{r.key}" aria-label={r.done ? `${r.name}, ${t('welcome.choose.imported')}` : r.look ? `${r.name}, ${t('settings.downloaders.state.paused')}` : r.name}></button>
+				<span class="app-tick" class:todo={!r.done && !r.look} aria-hidden="true">{#if r.done}<Icon name="check" size={14} stroke={2.5} />{:else if r.look}<Icon name="alert" size={14} stroke={2.5} />{/if}</span>
 				<span class="app-logos">{#if r.logo}<img class="app-logo" src={r.logo} alt="" width="48" height="48" />{:else}<span class="app-logo icon"><Icon name={r.icon ?? 'search'} size={26} /></span>{/if}</span>
-				<span class="app-name">{r.name}{#each r.from as f (f)}<span class="from-tag" data-testid="tool-{r.key}-from">{t('downloads.hl.fromApp', { app: f })}</span>{/each}{#if r.done && r.line}<span class="app-count">{r.line}</span>{/if}</span>
-				{#if r.done && r.manage && r.another}
+				<span class="app-name">{r.name}{#each r.from as f (f)}<span class="from-tag" data-testid="tool-{r.key}-from">{t('downloads.hl.fromApp', { app: f })}</span>{/each}{#if (r.done || r.look) && r.line}<span class="app-count">{r.line}</span>{/if}</span>
+				{#if (r.done || r.look) && r.manage && r.another}
 					<span class="acts pills">
 						<button class="pb" type="button" disabled={busy} onclick={r.manage} data-testid="tool-{r.key}-manage">{t('welcome.choose.manage')}</button>
 						<button class="pb" type="button" disabled={busy} onclick={r.another} data-testid="tool-{r.key}-another">{t('welcome.addAnother')}</button>
