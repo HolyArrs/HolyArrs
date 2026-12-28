@@ -12,7 +12,27 @@ import (
 
 // otherYearKey marks a stored Release that only a search under another year
 // found, so judging it again still looks for the film that year may belong to.
+// It holds the ids the Source gave, which may name that film.
 const otherYearKey = "other_year"
+
+func otherYearIDs(it Item) map[string]any {
+	return map[string]any{"tmdb": it.TMDb, "imdb": it.IMDb}
+}
+
+// readOtherYear takes back the mark and the ids of a stored Release.
+func (it *Item) readOtherYear(parsed map[string]any) {
+	ids, ok := parsed[otherYearKey].(map[string]any)
+	if !ok {
+		return
+	}
+	tmdb, _ := ids["tmdb"].(float64)
+	it.OtherYear, it.TMDb = true, int(tmdb)
+	it.IMDb, _ = ids["imdb"].(string)
+}
+
+// filmsPage is how many films a lookup gives at most. A full page may leave
+// some out.
+const filmsPage = 20
 
 // otherYearQueries are the extra searches for a movie the normal search found
 // nothing usable for. Releases often carry the year a film was first shown at
@@ -69,7 +89,7 @@ func nearYear(all []found, year int) []found {
 // otherYearFilm checks a Release found under another year than the movie's. A
 // film of the same name that is as near to that year as the movie is may be
 // the one released, so the Release waits for a person to pick. So it does when
-// the films of that name could not be looked up. library is the other movies.
+// the films of that name could not all be looked up. library is the other movies.
 func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup, ti mediafiles.Title, it Item, p releasename.Result, m mediafiles.Match, library []mediafiles.TitleRef) mediafiles.Match {
 	if m.Conf == releasename.Guess || sameMovieID(ti, it) {
 		return m
@@ -93,9 +113,28 @@ func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup
 		if id := f.IDs["tmdb"]; id == "" || id == ti.SourceIDs["tmdb"] || f.Year < p.Year.Value-1 || f.Year > p.Year.Value+1 {
 			continue
 		}
-		if releasename.SameName(f.Name, name) || releasename.SameName(f.Name, own) {
-			return doubt(fmt.Sprintf("another film is called %q (%d)", f.Name, f.Year))
+		for _, n := range append([]string{f.Name}, f.OtherNames...) {
+			if releasename.SameName(n, name) || releasename.SameName(n, own) {
+				return doubt(fmt.Sprintf("another film is called %q (%d)", n, f.Year))
+			}
 		}
 	}
+	if len(got.films) >= filmsPage {
+		return doubt("too many films have a name like that to check them all")
+	}
 	return m
+}
+
+// filmsMissed says a Release found under another year was judged while films
+// could not be looked up.
+func filmsMissed(all []found, films map[string]filmLookup) bool {
+	if !slices.ContainsFunc(all, func(f found) bool { return f.item.OtherYear }) {
+		return false
+	}
+	for _, l := range films {
+		if l.err != nil {
+			return true
+		}
+	}
+	return false
 }

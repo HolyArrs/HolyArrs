@@ -87,12 +87,12 @@ type lastTries struct {
 type slotAsk struct {
 	slot, source int64
 	words        string
-	year         int // a movie's; 0 for an episode
+	year, own    int // the year asked and the movie's own, which may be corrected; 0 for an episode
 }
 
 // askOf is the question q asks a Source.
 func (t *lastTryRun) askOf(q Query, sourceID int64) slotAsk {
-	return slotAsk{t.slotID, sourceID, q.Title + " " + q.Words, q.Year}
+	return slotAsk{t.slotID, sourceID, q.Title + " " + q.Words, q.Year, t.year}
 }
 
 // forget lets the next automatic search of a Slot ask every Source.
@@ -112,6 +112,7 @@ func needsAnother(st mediafiles.SlotState) bool {
 type lastTryRun struct {
 	*lastTries
 	slotID int64
+	year   int // the movie's
 	now    time.Time
 	all    bool // ask every Source: a person asks, or a copy failed and another is needed now
 	cut    bool // the question now asked was cut short: another name of the show was left out or not answered

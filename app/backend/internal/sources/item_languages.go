@@ -100,6 +100,7 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 		it.addFlag(f)
 	}
 	it.OtherYear = parsed[otherYearKey] == true
+	it.readOtherYear(parsed)
 }
 
 // asJudged gives a stored Release's name the audio track, languages and

@@ -54,6 +54,8 @@ type slotCtx struct {
 	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
+	// films are the films looked up while judging, kept for a whole search.
+	films map[string]filmLookup
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
 }
@@ -176,6 +178,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	if err != nil {
 		return nil, nil, err
 	}
+	if c.films == nil {
+		c.films = map[string]filmLookup{}
+	}
 	ref := c.ref()
 	checks := Checks(ctx, s.Store.Read())
 	var outSince *time.Time
@@ -192,7 +197,6 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
 	var asks []policyAsk
-	films := map[string]filmLookup{}
 	var library []mediafiles.TitleRef
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
@@ -203,7 +207,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			m = s.nameShared(ctx, c.ti.ID, p, m)
 		}
 		if m.Title != nil && outSince != nil && !f.byID {
-			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
+			m = s.sameNameFilm(ctx, c.films, c.ti, f.item, p, m)
 		}
 		if m.Title != nil && f.item.OtherYear {
 			if library == nil {
@@ -211,7 +215,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 					return nil, nil, err
 				}
 			}
-			m = s.otherYearFilm(ctx, films, c.ti, f.item, p, m, library)
+			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library)
 		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
@@ -450,7 +454,7 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 				rel.Parsed[freeleechKey] = true
 			}
 			if f.item.OtherYear {
-				rel.Parsed[otherYearKey] = true
+				rel.Parsed[otherYearKey] = otherYearIDs(f.item)
 			}
 			if f.item.DoubleUpload {
 				rel.Parsed[doubleUploadKey] = true

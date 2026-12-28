@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
+	"net/http"
 	"net/url"
 	"slices"
 	"testing"
@@ -129,6 +131,16 @@ func TestOtherYear(t *testing.T) {
 		{"another film in the library", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(t *testing.T, x *otherYearRig) {
 			x.addMovie(t, "Glass Orchard", 1970)
 		}, both, false, true},
+		{"another film's original name", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
+			o := film("900", "The Greenhouse", 1970)
+			o.OtherNames = []string{"Glass Orchard"}
+			x.films = append(x.films, o)
+		}, both, false, true},
+		{"more films than one lookup gives", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
+			for i := range filmsPage - 1 {
+				x.films = append(x.films, film(fmt.Sprint(1000+i), "Glass Orchard", 1980+i))
+			}
+		}, both, false, true},
 		{"films not looked up", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
 			x.films, x.err = nil, errors.New("down")
 		}, both, false, true},
@@ -181,7 +193,8 @@ func TestOtherYear_List(t *testing.T) {
 }
 
 // HolyArrs asks each year by itself once a week; a person's list does not use
-// that up, a search by hand always asks, and a corrected year is a new question.
+// that up, a search by hand always asks, and a corrected year asks both again,
+// one of them the same as before.
 func TestOtherYear_OnceAWeek(t *testing.T) {
 	x := newOtherYear(t)
 	for i, c := range []struct {
@@ -190,7 +203,7 @@ func TestOtherYear_OnceAWeek(t *testing.T) {
 		asks   int
 	}{
 		{map[string]any{"by_hand": true, "choose": false}, 1971, 3}, {nil, 1971, 3}, {nil, 1971, 1},
-		{map[string]any{"by_hand": true}, 1971, 3}, {nil, 1974, 3}, {nil, 1974, 1},
+		{map[string]any{"by_hand": true}, 1971, 3}, {nil, 1973, 3}, {nil, 1973, 1},
 	} {
 		exec(t, x.fixture, `UPDATE titles SET year = ?`, c.year)
 		if got := x.search(t, c.params); len(got) != c.asks {
@@ -273,6 +286,63 @@ func TestOtherYear_JudgedAgain(t *testing.T) {
 	x.search(t, map[string]any{reuseParam: true})
 	if r := relByName(t, x.fixture, name); r.State == "chosen" || x.slot(t) == mediafiles.SlotChosen {
 		t.Fatalf("taken after a failed Download: %s %v", r.State, reasonCodes(r))
+	}
+}
+
+// The id a Source gave is kept with the Release: one that is another film's is
+// still not taken when it is judged again after a failed Download.
+func TestOtherYear_JudgedAgainKeepsID(t *testing.T) {
+	const good, wrong = "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", "Glass.Orchard.1970.1080p.WEB-DL.x264-OXBOW"
+	list := true
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		if q.Get("t") == "caps" {
+			_, _ = w.Write([]byte(tvCaps))
+			return
+		}
+		items := ""
+		if list && q.Get("q") == askBefore {
+			for i, it := range [][2]string{{good, ""}, {wrong, `<torznab:attr name="tmdbid" value="900"/><torznab:attr name="imdb" value="0900900"/>`}} {
+				items += fmt.Sprintf(`<item><title>%s</title><enclosure url="http://src/%d.torrent" length="6291456000" type="application/x-bittorrent"/><torznab:attr name="seeders" value="50"/>%s</item>`, it[0], i, it[1])
+			}
+		}
+		_, _ = w.Write([]byte(`<rss xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel>` + items + `</channel></rss>`))
+	})
+	x := newOtherYear(t)
+	exec(t, x.fixture, `UPDATE sources SET url = ?`, srv.URL+"/api")
+	x.search(t, nil)
+	if r := relByName(t, x.fixture, good); r.State != "chosen" {
+		t.Fatalf("%s: %s %v", good, r.State, reasonCodes(r))
+	}
+	list = false
+	exec(t, x.fixture, `UPDATE releases SET state = 'turned_down' WHERE name = ?`, good)
+	exec(t, x.fixture, `UPDATE slots SET state = 'failed'`)
+	x.search(t, map[string]any{reuseParam: true})
+	r := relByName(t, x.fixture, wrong)
+	if r.State == "chosen" || x.slot(t) == mediafiles.SlotChosen {
+		t.Fatalf("taken after a failed Download: %s %v", r.State, reasonCodes(r))
+	}
+	var it Item
+	if it.readStored(r.Parsed, domain.Source{}); !it.OtherYear || it.TMDb != 900 || it.IMDb != "900900" {
+		t.Errorf("read back %+v", it)
+	}
+}
+
+// While films cannot be looked up, each name and year is tried once in a
+// search, and the next automatic search asks the Sources again.
+func TestOtherYear_LookupDown(t *testing.T) {
+	x := newOtherYear(t)
+	x.lists[askBefore] = []string{"Glass.Orchard.1970.1080p.BluRay.x264-QUILL|6000", "Glass.Orchard.1970.720p.BluRay.x264-OXBOW|5000"}
+	x.lists[askAfter] = []string{"Glass.Orchard.1972.1080p.BluRay.x264-QUILL|6000"}
+	tries := 0
+	x.s.SearchMovies = func(context.Context, string, int) ([]metadata.Movie, error) { tries++; return x.films, x.err }
+	x.err = errors.New("down")
+	if x.search(t, nil); tries != 2 || x.slot(t) == mediafiles.SlotChosen {
+		t.Fatalf("%d lookups, want 2; the Slot is %s", tries, x.slot(t))
+	}
+	x.err = nil
+	if got := x.search(t, nil); !slices.Equal(got, []string{askOwn, askBefore}) || x.slot(t) != mediafiles.SlotChosen {
+		t.Fatalf("next search asked %q, the Slot is %s", got, x.slot(t))
 	}
 }
 

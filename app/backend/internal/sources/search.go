@@ -415,7 +415,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
 	c.listing, shows.listing = show, show
-	c.searched = true
+	c.searched, c.films = true, map[string]filmLookup{}
 	judge := func(all []found) error {
 		var err error
 		if isShow {
@@ -541,7 +541,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		// Still nothing for a movie or episode with no file, or a person's list:
 		// the last try. A movie not out yet has no other year to be found under.
 		if (isShow || out) && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
-			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, now: now, all: handSearch || show || needsAnother(from), list: show}
+			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, year: q.Year, now: now, all: handSearch || show || needsAnother(from), list: show}
 			done := func() bool {
 				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
 			}
@@ -565,6 +565,10 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			if err := lastTry(queries, show, done, ask, take); err != nil {
 				return err
+			}
+			// What could not be checked is asked again next time, not in a week.
+			if !show && !isShow && filmsMissed(all, c.films) {
+				s.lastTries.forget(slotID)
 			}
 		}
 		answered, note = got.answered, got.note
