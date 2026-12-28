@@ -5,6 +5,7 @@
 	import WishEditor from './LanguageWants.svelte';
 	import {
 		fileName,
+		foundBeside,
 		foundSrt,
 		fromWords,
 		kindLabel,
@@ -433,9 +434,10 @@
 												{#if s.relative_path?.endsWith('.srt')}<Button variant="plain" size="sm" onclick={() => clean(s.ID)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean">{t('subtitles.panel.clean')}</Button>{/if}
 												<Button variant="plain" size="sm" onclick={() => openTurn(s)} aria-label={t('subtitles.panel.turnDownFor', { name: langName(s.language, langs) })} data-testid="subtitle-turn-down">{t('subtitles.panel.turnDown')}</Button>
 											</span>
-										{:else if foundSrt(s)}
+										{:else if foundSrt(s) || (data?.turn_down_found && foundBeside(s))}
 											<span class="row sub-actions">
-												<Button variant="plain" size="sm" onclick={() => clean(s.ID, true)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean-found">{t('subtitles.panel.clean')}</Button>
+												{#if foundSrt(s)}<Button variant="plain" size="sm" onclick={() => clean(s.ID, true)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean-found">{t('subtitles.panel.clean')}</Button>{/if}
+												{#if data?.turn_down_found}<Button variant="plain" size="sm" onclick={() => openTurn(s)} aria-label={t('subtitles.panel.turnDownFor', { name: langName(s.language, langs) })} data-testid="subtitle-turn-down-found">{t('subtitles.panel.turnDown')}</Button>{/if}
 											</span>
 										{/if}
 									</div>
@@ -479,7 +481,7 @@
 									{/if}
 									{#if turning === s.ID}
 										<form class="inline" onsubmit={turnDown} aria-label={t('subtitles.panel.turnDown')}>
-											<p class="small">{t('subtitles.panel.turnIntro')}</p>
+											<p class="small">{ours(s) ? t('subtitles.panel.turnIntro') : t('subtitles.panel.turnFoundIntro')}</p>
 											<div class="field">
 												<label for="{idp}-why-{s.ID}">{t('subtitles.panel.why')}</label>
 												<input id="{idp}-why-{s.ID}" class="input" maxlength="200" bind:value={reason} placeholder={t('subtitles.panel.whyPlaceholder')} />

@@ -98,6 +98,7 @@
 	"subtitles.panel.titleOf": "Subtitles of {label}",
 	"subtitles.panel.turnDown": "Turn down",
 	"subtitles.panel.turnDownFor": "Turn down {name}",
+	"subtitles.panel.turnFoundIntro": "Another app saved this subtitle. It goes to the holding folder and another one is searched for. If none is found, the video has none in this language. That app may put the same one back.",
 	"subtitles.panel.turnIntro": "It won’t be picked again for this file. Another one is searched for.",
 	"subtitles.panel.turnItDown": "Turn it down",
 	"subtitles.panel.turnedDown": "Subtitle turned down",

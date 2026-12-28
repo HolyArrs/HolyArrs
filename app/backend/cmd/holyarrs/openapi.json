@@ -6970,6 +6970,10 @@
             "minimum": 1,
             "type": "number"
           },
+          "turn_down_found": {
+            "description": "On lets Turn down take subtitles another app left beside the video. Off refuses them with a 400.",
+            "type": "boolean"
+          },
           "use_built_in": {
             "type": "boolean"
           }
@@ -38783,7 +38787,7 @@
     },
     "/api/v1/subtitles/{id}/turn-down": {
       "post": {
-        "description": "Moves a fetched subtitle to the holding folder, never takes it again for this File, and queues a new search.",
+        "description": "Moves a fetched subtitle to the holding folder, never takes it again for this File, and queues a new search. With turn_down_found on it also moves a subtitle another app saved; that app may put it back.",
         "operationId": "turnDownSubtitle",
         "parameters": [
           {
@@ -38822,7 +38826,7 @@
                 }
               }
             },
-            "description": "Not fetched from a site."
+            "description": "Not fetched from a site, or another app's subtitle while turn_down_found is off."
           },
           "404": {
             "content": {
@@ -38842,7 +38846,7 @@
                 }
               }
             },
-            "description": "Not a subtitle file beside the video."
+            "description": "Not a subtitle file beside the video. Another app's is also refused when it holds pictures, or when HolyArrs would not look for another one."
           }
         },
         "summary": "Turn a subtitle down",
@@ -42056,6 +42060,10 @@
                       },
                       "type": "array"
                     },
+                    "turn_down_found": {
+                      "description": "Whether the owner lets Turn down take a subtitle another app saved.",
+                      "type": "boolean"
+                    },
                     "wishes": {
                       "items": {
                         "$ref": "#/components/schemas/SubtitleWish"
@@ -42065,7 +42073,8 @@
                   },
                   "required": [
                     "wishes",
-                    "files"
+                    "files",
+                    "turn_down_found"
                   ],
                   "type": "object"
                 }

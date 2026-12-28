@@ -75,6 +75,8 @@
 	"settings.subtitles.whenToLookDesc": "New files search at once, then on a timer",
 	"settings.subtitles.better": "Look for better subtitles",
 	"settings.subtitles.betterHint": "Searches again for recent ones under 99",
+	"settings.subtitles.turnDownFound": "Also turn down subtitles from other apps",
+	"settings.subtitles.turnDownFoundHint": "Lets Turn down, and plugins allowed to change subtitles, take away a subtitle another app saved beside your video, such as Bazarr's, and look for another one. The file goes to the holding folder. The other app may put the same one back, so block that subtitle there first or turn the language off there.",
 	"settings.subtitles.searchHours": "Look for missing subtitles every",
 	"settings.subtitles.batch": "Files per run, at most",
 	"settings.subtitles.batchHint": "Protects site rate limits",

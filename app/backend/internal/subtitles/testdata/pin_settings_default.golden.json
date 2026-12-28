@@ -12,6 +12,7 @@
   "better": true,
   "better_hours": 12,
   "better_days": 7,
+  "turn_down_found": false,
   "batch": 100,
   "adaptive": true,
   "sync_from_fps": 25,

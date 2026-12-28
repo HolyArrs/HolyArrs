@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { subsPort } from '../fakes/index.mjs';
 import { moviesDir, noSidewaysScroll, owner, signIn, libraryTool, openSeasonNamed, episodeAction, openAdvanced, openLibraryTab, openOwnTab, openSubtitles } from '../helpers/helpers.ts';
@@ -540,6 +540,53 @@ test('Cleanup: English gets its own steps, the other languages keep theirs; Clea
 	await expect(page.getByRole('status').filter({ hasText: /Subtitle cleaned|Nothing to clean/ })).toBeVisible();
 	await subs.getByTestId('subtitle-clean-all').click();
 	await expect(page.getByRole('status').filter({ hasText: /Subtitles cleaned|Nothing to clean/ }).first()).toBeVisible();
+});
+
+test("Another app's subtitle: Turn down shows once the owner allows it, says what happens, and another one is looked for", async () => {
+	const theirs = '1\n00:00:01,000 --> 00:00:02,000\nHallo\n\n';
+	const file = files.movie.replace(/\.mkv$/, '.de.srt');
+	const there = () => existsSync(file) && readFileSync(file, 'utf8') === theirs;
+	writeFileSync(file, theirs);
+	await page.goto('/library');
+	await page.getByRole('link', { name: /Quill Atlas/ }).first().click();
+	const title = page.url();
+	let card = await openSubtitles(page);
+	await card.getByTestId('subtitle-choose').click(); // it looks at the folder first
+	await expect(card.getByTestId('subtitle-choices').getByRole('heading').first()).toBeVisible({ timeout: 30_000 });
+	await page.reload(); // the list of choices is still open
+	card = await openSubtitles(page);
+	const de = () => card.getByTestId('subtitle-row').filter({ hasText: 'German' });
+	const down = () => de().getByRole('button', { name: 'Turn down German' });
+	await expect(de()).toHaveCount(1);
+	await expect(down()).toHaveCount(0);
+
+	await page.goto('/settings/subtitles');
+	const allow = page.getByLabel('Also turn down subtitles from other apps');
+	await expect(allow).not.toBeChecked();
+	await allow.check();
+	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
+	await page.goto(title);
+	card = await openSubtitles(page);
+
+	// This movie doesn't want German, so no other would come: it says so and leaves the file.
+	await down().click();
+	await expect(de()).toContainText('That app may put the same one back.');
+	await axe(page, "turn down another app's subtitle", '[data-testid="subtitles"]');
+	await de().getByTestId('subtitle-turn-down-yes').click();
+	await expect(de().getByRole('alert')).toContainText("doesn't want that language");
+	expect(there()).toBe(true);
+	await de().getByRole('button', { name: 'Cancel' }).click();
+
+	await card.getByTestId('subtitle-wish-change').click();
+	await card.getByRole('button', { name: 'Add a language' }).click();
+	await card.locator('select[id$="-lang-2"]').selectOption('de');
+	await card.getByRole('button', { name: 'Save languages' }).click();
+	await expect(page.getByText('Subtitle languages saved')).toBeVisible();
+	await down().click();
+	await de().getByTestId('subtitle-turn-down-yes').click();
+	await expect(page.getByText('Subtitle turned down')).toBeVisible();
+	expect(there()).toBe(false);
 });
 
 test('Show page: the show follows the default languages', async () => {
