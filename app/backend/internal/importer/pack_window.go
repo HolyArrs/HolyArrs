@@ -12,13 +12,13 @@ import (
 // pack file is found by name, else by its place in the torrent's file list (a
 // file renamed in the client). A file skipped in the client or not listed at
 // all never comes, so nothing waits for it. A normal download keeps every
-// file.
-func packReady(d domain.Download, early bool) ([]domain.SeenFile, map[int64]bool) {
+// file but those switched off before they were finished.
+func packReady(d domain.Download, dr domain.Downloader, early bool) ([]domain.SeenFile, map[int64]bool) {
 	if early {
 		return earlyReady(d), nil
 	}
 	if d.PackFiles == nil {
-		return d.FilesSeen, nil
+		return withoutSwitchedOff(d, dr), nil
 	}
 	off := map[int]bool{}
 	waiting := map[int64]bool{}
@@ -47,13 +47,44 @@ func packReady(d domain.Download, early bool) ([]domain.SeenFile, map[int64]bool
 	return files, waiting
 }
 
+// switchedOff finds the files a person set to not download in qBittorrent
+// before they were finished: such a file never comes, but can lie there at its
+// full size with holes in it. Only qBittorrent tells priorities, and a list
+// where nothing has one or any progress was not read from it.
+func switchedOff(d domain.Download, dr domain.Downloader) func(domain.SeenFile) bool {
+	tells := dr.Adapter == "qbittorrent" && slices.ContainsFunc(d.FilesSeen, func(f domain.SeenFile) bool { return f.Priority != 0 || f.Progress > 0 })
+	return func(f domain.SeenFile) bool { return tells && f.Priority == 0 && f.Progress < 1 }
+}
+
+// SwitchedOff says the file list names such a file.
+func SwitchedOff(d domain.Download, dr domain.Downloader) bool {
+	return slices.ContainsFunc(d.FilesSeen, switchedOff(d, dr))
+}
+
+// switchedOffAt says file is one of them.
+func switchedOffAt(d domain.Download, dr domain.Downloader, root, file string) bool {
+	d.FilesSeen = slices.DeleteFunc(slices.Clone(d.FilesSeen), not(switchedOff(d, dr)))
+	off, _ := candidates(root, d.FilesSeen)
+	return slices.ContainsFunc(off, func(c Candidate) bool { return c.Path == file })
+}
+
+func not(is func(domain.SeenFile) bool) func(domain.SeenFile) bool {
+	return func(f domain.SeenFile) bool { return !is(f) }
+}
+
+func withoutSwitchedOff(d domain.Download, dr domain.Downloader) []domain.SeenFile {
+	return slices.DeleteFunc(slices.Clone(d.FilesSeen), switchedOff(d, dr))
+}
+
 // claimSet is what a download's size is measured from against the Release's
 // claimed size. A season pack fetched a few episodes at a time holds only
 // some of its files so far, so every file the client lists counts; a partial
-// window is never read as a fake.
-func claimSet(d domain.Download, cands []Candidate, early bool) []Candidate {
-	if d.PackFiles == nil && !early {
-		return cands
+// window is never read as a fake. Files left out because they were switched
+// off count too.
+func claimSet(d domain.Download, dr domain.Downloader, cands []Candidate, early bool) []Candidate {
+	if d.PackFiles != nil || early {
+		return seenCands(d)
 	}
-	return seenCands(d)
+	d.FilesSeen = slices.DeleteFunc(slices.Clone(d.FilesSeen), not(switchedOff(d, dr)))
+	return slices.Concat(cands, seenCands(d))
 }

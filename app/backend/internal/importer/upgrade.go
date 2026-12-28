@@ -39,7 +39,7 @@ type upgrade struct {
 	copyWhy string
 }
 
-func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
+func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, db, "pick_rules", ver.PickRulesID, &pr); err != nil {
@@ -74,7 +74,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			plan[i].Why = append(plan[i].Why, u.copyWhy)
 			continue
 		}
-		if sourceNotPresent(root, cands, plan[i].SourceFile) {
+		if sourceNotPresent(root, cands, plan[i].SourceFile) || switchedOffAt(d, dr, root, plan[i].SourceFile) {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, NotPresentYetWhy)
 			continue

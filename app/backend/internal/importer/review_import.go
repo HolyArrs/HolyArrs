@@ -51,7 +51,7 @@ func (im *Importer) ReviewFile(ctx context.Context, downloadID int64) string {
 		}
 		found = c.Path
 	}
-	if found == "" {
+	if found == "" || switchedOffAt(d, dr, root, found) {
 		return ""
 	}
 	if fi, err := os.Lstat(found); err != nil {

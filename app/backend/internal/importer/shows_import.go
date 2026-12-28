@@ -40,7 +40,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if !early && !dryRun && d.PackFiles == nil && d.State != "finished" && d.State != "seeding" {
 		return nil, ErrPackWaiting // it changed since Import read it: its files may be unfinished
 	}
-	files, waiting := packReady(d, early)
+	files, waiting := packReady(d, dr, early)
 	for id := range waiting {
 		if ss := slots[id]; ss != nil && ss.live && !dryRun {
 			ss.live = false // its file is switched on but not finished: it stays downloading
@@ -181,7 +181,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
-	claimedSet := claimSet(d, cands, early)
+	claimedSet := claimSet(d, dr, cands, early)
 	mismatch := fakes.claimMismatch(claimed, claimedSet)
 	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
@@ -510,7 +510,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}
