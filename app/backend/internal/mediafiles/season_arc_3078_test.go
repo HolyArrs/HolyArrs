@@ -337,3 +337,12 @@ func TestEpisodeNamed3078(t *testing.T) {
 		}
 	}
 }
+
+// A file whose name has other words between the season's name and its number
+// is not read by that number, which would be the show's own.
+func TestWordsAfterTypedName3078(t *testing.T) {
+	_, eps := arcs()
+	if found, _ := MatchEpisodes(ParseForShow("[Desu] Super Dragon Ball Heroes Big Bang Mission Final - 05 [1080p].mkv", releasename.Hints{}, heroes(), nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 {
+		t.Errorf("read as %s", labels(found))
+	}
+}
