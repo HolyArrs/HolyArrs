@@ -184,8 +184,8 @@ func why(reason string) string {
 		strings.HasPrefix(reason, "inspected audio does not establish"), strings.HasPrefix(reason, "the first audio track is "),
 		reason == "the file holds no video track", strings.HasPrefix(reason, "it plays "):
 		return "conflict"
-	case strings.HasPrefix(reason, "no ") && strings.HasSuffix(reason, " Downloader is set up"):
-		// A new search found Releases that nothing can take (sources.NoDownloader).
+	case strings.HasPrefix(reason, "no ") && strings.HasSuffix(reason, " Downloader is set up"), reason == "automatic downloads are off", reason == ErrOutsideTorrent.Error():
+		// A new search found Releases that nothing takes (sources/no_downloader.go), or the Downloader holds the torrent outside HolyArrs.
 		return "not_sent"
 	}
 	return "ran_out"

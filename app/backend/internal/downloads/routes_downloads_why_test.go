@@ -103,62 +103,72 @@ func TestWhyCountsCopyRefusalsAsAStuckImport(t *testing.T) {
 	}
 }
 
-// Files that arrived and wait because a check or a plugin held them are a stuck import: no search ran out of Releases.
-func TestWhyCountsHeldFilesAsAStuckImport(t *testing.T) {
+// Every reason a Slot can wait in Review with, and the way it is sorted. Add a new one here: a reason why does not know counts as ran_out.
+func TestWhyOfEveryReviewReason(t *testing.T) {
 	t.Parallel()
-	for _, r := range []string{
-		importer.ReviewHeldPrefix,
-		importer.ReviewHeldPrefix + ": the picture is upside down",
-		importer.SlowReadWhy,
-		"HolyArrs refused movie.mkv: the Downloader reported a file outside the download folder",
-		"inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement",
-		"file and release name disagree about the edition; confirm it explicitly",
-		"the file holds no video track",
-		"it plays 12 min but the title runs 116 min; check it is the right one",
-		"the first audio track is FR, not the title's EN",
+	for want, reasons := range map[string][]string{
+		"conflict": {
+			// A plugin or a check held the files (importer/check.go, unread_reason.go, copyfacts.go, file_checks.go).
+			importer.ReviewHeldPrefix,
+			importer.ReviewHeldPrefix + ": the picture is upside down",
+			"HolyArrs refused movie.mkv: the Downloader reported a file outside the download folder",
+			"inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement",
+			"edition is ambiguous; confirm it explicitly",
+			"edition is unknown; confirm the edition or choose an unconstrained Version",
+			"edition does not match the selected Version",
+			"file and release name disagree about the edition; confirm it explicitly",
+			"the copy in place is protected; choose another Version for an upgrade",
+			"the new edition differs from the copy in place; choose another Version",
+			"the file holds no video track",
+			"it plays 12 min but the title runs 116 min; check it is the right one",
+			"the first audio track is FR, not the title's EN",
+			// The files could not be read, matched or placed (importer/place_why.go, files_pending.go, unread_reason.go).
+			importer.SlowReadWhy,
+			importer.NotPresentYetWhy,
+			importer.CopyingWhy,
+			"no file in the download matched this movie; match the files by hand",
+			"no file in the download matched an episode; match the files by hand",
+			"no file in the download matched a track; match the files by hand",
+			"a file with the same name that HolyArrs did not place is already in the folder; move it out of the folder, then import again",
+			"HolyArrs may not write to the folder this file goes to in the Library; give the user HolyArrs runs as (PUID and PGID) write access to it, then import again",
+			"HolyArrs may not read the downloaded file; give the user HolyArrs runs as (PUID and PGID) read access to the file and the folder it is in, then import again",
+			"HolyArrs can't find the downloaded file where the Downloader says it is; check the path pair in Settings › Downloaders and that the download folder is mounted, then import again",
+			"HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and Lab has no path pair. Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings › Downloaders, then import again",
+			"the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
+			"the file could not be placed: something went wrong; see the log",
+			"the file for S01E01 could not be placed: a bigger file in the same download holds the same episode",
+			"nothing could be placed: not enough free space in the Library folder",
+			// The archives could not be unpacked (importer/unpack.go).
+			"Packed in password-protected archive files; they cannot be unpacked",
+			"The archive files look damaged or incomplete, so they could not be unpacked",
+			"An archive file holds a path that is not safe, so it was not unpacked",
+			"Not enough free space to unpack the archive files next to the download",
+			"The archive files could not be unpacked safely",
+			"The archive files would unpack to more than is allowed",
+			"Packed in a RAR format from before RAR 1.5, which HolyArrs cannot unpack",
+			"The disk filled up while the archive files were being unpacked; nothing was imported",
+		},
+		// A Release was found and went to no Downloader (grab.go, sources/no_downloader.go).
+		"not_sent": {
+			(&TagsError{Protocol: "torrent", Title: []string{"kids"}}).Error(),
+			ErrOutsideTorrent.Error(),
+			sources.NoDownloader("usenet"),
+			sources.NoDownloader("torrent"),
+			"automatic downloads are off",
+		},
+		"not_replaced": {"Removed outside HolyArrs; not replaced (setting)"},
+		"ran_out": {
+			"the download failed and no other Release passed the Pick rules (3 found, 3 refused)",
+			"searched again and no Release passed the Pick rules (0 found, 0 refused)",
+			// These two have no way of their own; the Why box shows the reason instead.
+			"send abandoned; inspect the Downloader before choosing another Release",
+			"the search stopped before it finished",
+		},
 	} {
-		if got := why(r); got != "conflict" {
-			t.Errorf("%q: %s, want conflict", r, got)
-		}
-	}
-}
-
-// Every other reason an import leaves (importer/place_why.go, files_pending.go) is one too.
-func TestWhyCountsUnreadFilesAsAStuckImport(t *testing.T) {
-	t.Parallel()
-	for _, r := range []string{
-		importer.NotPresentYetWhy,
-		importer.CopyingWhy,
-		"HolyArrs may not read the downloaded file; give the user HolyArrs runs as (PUID and PGID) read access to the file and the folder it is in, then import again",
-		"the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
-		"no file in the download matched a track; match the files by hand",
-	} {
-		if got := why(r); got != "conflict" {
-			t.Errorf("%q: %s, want conflict", r, got)
-		}
-	}
-}
-
-// A new search that found Releases nothing can take did not run out of them.
-func TestWhyCountsNoDownloaderAsNotSent(t *testing.T) {
-	t.Parallel()
-	for _, p := range []string{"usenet", "torrent"} {
-		if got := why(sources.NoDownloader(p)); got != "not_sent" {
-			t.Errorf("%s: %s, want not_sent", p, got)
-		}
-	}
-}
-
-// A search that found nothing to take still says HolyArrs ran out.
-func TestWhyKeepsRanOut(t *testing.T) {
-	t.Parallel()
-	for _, r := range []string{
-		"the download failed and no other Release passed the Pick rules (3 found, 3 refused)",
-		"searched again and no Release passed the Pick rules (0 found, 0 refused)",
-		"no other Release passed the Pick rules",
-	} {
-		if got := why(r); got != "ran_out" {
-			t.Errorf("%q: %s, want ran_out", r, got)
+		for _, r := range reasons {
+			if got := why(r); got != want {
+				t.Errorf("%q: %s, want %s", r, got, want)
+			}
 		}
 	}
 }

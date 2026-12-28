@@ -154,8 +154,10 @@
 	// Import files by hand, opened on the download's folder so its files can be matched.
 	const byHandHref = (d: Decision) => to(`/library/import-files?path=${encodeURIComponent(d.import_folder ?? '')}`);
 	const versionLabel = (d: Decision) => (d.versions > 1 ? t('downloads.dp.anotherVersion') : t('downloads.dp.addVersion'));
-	// Nothing ran out of Releases here: automatic downloads are off, a person abandoned the send, or the search was cut off. The box says that reason.
-	const otherStop = (d: Decision) => d.why === 'ran_out' && /^\s*(automatic downloads are off|send abandoned;|the search stopped before it finished)/i.test(d.reason ?? '');
+	// The general line would be wrong here, so the box says the decision's own reason: a stop that is not about Releases running out, or a Release that was not sent for something else than the title's tags.
+	const ownReason = (d: Decision) =>
+		(d.why === 'ran_out' && !!d.reason?.trim() && !/passed the Pick rules/i.test(d.reason)) ||
+		(d.why === 'not_sent' && /^\s*(no [\w-]+ Downloader is set up|automatic downloads are off|the Downloader already has this torrent outside HolyArrs)/i.test(d.reason ?? ''));
 	function more(d: Decision, key: string, fix: Fix): MenuItem[] {
 		const out: MenuItem[] = [];
 				if (d.import_file && fix !== 'import') out.push({ label: t('downloads.dp.importFile'), onselect: () => importFile(d, key) });
@@ -218,7 +220,7 @@
 {#snippet why(d: Decision, key: string)}
 	{@const r = d.reason ? plainReason(d.reason) : null}
 	<div class="raw" id="why-{key}" hidden={!whyOpen[key]} data-testid="decision-why-box">
-		<p>{(d.why === 'not_sent' && d.reason === pausedRetry) || otherStop(d) ? reasonLine(d) : whyWords(d)}</p>
+		<p>{(d.why === 'not_sent' && d.reason === pausedRetry) || ownReason(d) ? reasonLine(d) : whyWords(d)}</p>
 		{#if r && reasonKind(d) !== 'plain'}<p>{reasonWords(r.text)}</p>{/if}
 		{#if d.has_copy}<p>{t('downloads.dp.hasCopy')}</p>{/if}
 		{#if admin && d.release_name}<p class="mono">{t('downloads.dp.releaseColon', { name: d.release_name })}</p>{/if}

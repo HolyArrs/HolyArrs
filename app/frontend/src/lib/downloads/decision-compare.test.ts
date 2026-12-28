@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from 'svelte/server';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
+import serverLines from '#lib/core/i18n/messages/en/server-lines.json';
 import DecisionPanel from './DecisionPanel.svelte';
 import type { Decision } from '../core/types.ts';
 
@@ -64,15 +65,41 @@ describe('Why a Release was not sent', () => {
 });
 
 describe('Why a decision waits when Releases did not run out', () => {
-	const box = (reason: string) => {
-		const { body } = render(DecisionPanel, { props: { items: [{ ...base, why: 'ran_out', reason, has_copy: false }] } });
+	const box = (reason: string, why: Decision['why'] = 'ran_out') => {
+		const { body } = render(DecisionPanel, { props: { items: [{ ...base, why, reason, has_copy: false }] } });
 		return body.split('data-testid="decision-why-box"')[1]?.split('</div>')[0];
 	};
-	it.each(['Automatic downloads are off.', 'Send abandoned; inspect the Downloader before choosing another Release.', 'The search stopped before it finished.'])('says %s', (reason) => {
-		expect(box(reason)).toContain(reason);
-		expect(box(reason)).not.toContain('ran out of Releases');
+	const outside = "The Downloader already has this torrent outside HolyArrs, and Show only HolyArrs items is on: move it to HolyArrs's category there, or turn that setting off.";
+	const own: [Decision['why'], string][] = [
+		['not_sent', 'No Usenet Downloader is set up.'],
+		['not_sent', 'No torrent Downloader is set up.'],
+		['not_sent', 'Automatic downloads are off.'],
+		['not_sent', outside],
+		['ran_out', 'Send abandoned; inspect the Downloader before choosing another Release.'],
+		['ran_out', 'The search stopped before it finished.'],
+		['ran_out', 'A reason no one sorted yet.']
+	];
+	it.each(own)('%s: says %s', (why, reason) => {
+		expect(box(reason, why)).toContain(reason);
+		expect(box(reason, why)).not.toContain('ran out of Releases');
+		expect(box(reason, why)).not.toContain('check the tags');
 	});
 	it.each(['The download failed and no other Release passed the Pick rules (3 found, 3 refused).', 'Searched again and no Release passed the Pick rules (0 found, 0 refused).', ''])('still says HolyArrs ran out for "%s"', (reason) => {
 		expect(box(reason)).toContain('ran out of Releases');
+	});
+	it('says these reasons in the picked language', () => {
+		const { value, words } = lang;
+		const keys = own.slice(0, 6).map(([why, reason]) => {
+			const bare = reason.slice(0, -1).toLowerCase();
+			return { why, reason, key: Object.entries(serverLines).find(([, line]) => line.toLowerCase() === bare)?.[0] ?? '' };
+		});
+		try {
+			lang.value = 'de';
+			lang.words = { ...words, ...Object.fromEntries(keys.map(({ key }, i) => [key, `Grund ${i}`])) };
+			keys.forEach(({ why, reason }, i) => expect(box(reason, why)).toContain(`Grund ${i}`));
+		} finally {
+			lang.value = value;
+			lang.words = words;
+		}
 	});
 });
