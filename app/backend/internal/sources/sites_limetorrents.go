@@ -31,7 +31,8 @@ func (c *Client) limeTorrentsSearch(ctx context.Context, base, text string, q Qu
 		case q.Music:
 			cat = "music"
 		case q.TV:
-			cat = "tv"
+			// The site matches this one in capitals only: "tv" gets an empty answer.
+			cat = "TV"
 		default:
 			cat = "movies"
 		}

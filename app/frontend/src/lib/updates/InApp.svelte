@@ -1,5 +1,6 @@
 <!-- In-app updates: the mode, a downloaded version ready to install, progress, and going back one version. -->
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import '#lib/ui/sections.css';
@@ -10,26 +11,12 @@
 	import { dateTime } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
+	import { flow, follow, plainly, read, startUpdate } from './flow.svelte.ts';
+	import { canInstall, isView, same, type Ready, type InstallView as View, type Mode } from './steps.ts';
 	import { plainVersion } from './update-notice.ts';
 
-	type Mode = 'off' | 'ask' | 'auto';
-	type View = {
-		available: boolean;
-		mode: Mode;
-		mode_locked: boolean;
-		check_on: boolean;
-		/** HOLYARRS_OFFLINE is on: the check cannot be turned on. */
-		offline?: boolean;
-		source: 'image' | 'update';
-		previous?: string;
-		launch: { rollback?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
-		progress: { phase: string; version?: string; message?: string; /** About going back, not an update. */ back?: boolean };
-		ready?: string;
-		one_way?: boolean;
-		running: string;
-	};
 
-	let { canAct, onchecked, onready }: { canAct: boolean; /** Called after the check is turned on or off. */ onchecked?: () => void; /** Tells the Update row above when a downloaded version waits, and how to install it. */ onready?: (r: { busy: boolean; install: () => void } | null) => void } = $props();
+	let { canAct, latest, onchecked, onready }: { canAct: boolean; /** The newer version the Update row above names. */ latest?: string; /** Called after the check is turned on or off, and when the server turns out to be newer than this page. */ onchecked?: () => void; /** Tells the Update row above when it can install that version here, and what it does right now. */ onready?: (r: Ready | null) => void } = $props();
 
 	let view = $state<View | null>(null);
 	let busy = $state(false);
@@ -39,28 +26,33 @@
 
 	async function load() {
 		try {
-			view = await api.get<View>('/app/update/install');
+			view = await read();
 			mode = view.mode;
 			checkOn = view.check_on;
+			// Started on another page, or by itself: this one follows it too.
+			if (view.installing) follow(view);
+			// The server is on the version the row above still offers, so the row is old.
+			if (same(view.running, latest)) onchecked?.();
 		} catch {
 			view = null;
 		}
 	}
 	$effect(() => {
-		if (canAct) load();
+		if (canAct) void untrack(load);
+	});
+	// What the update screen hears belongs here too.
+	$effect(() => {
+		if (flow.view) view = flow.view;
 	});
 
-	// While an update runs the page follows it; after the restart the server
-	// answers again with the new version and the page reloads.
+	// A version that downloads by itself (Ask me, Automatic) is followed here; an update that runs is followed by flow.svelte.ts, over the restart.
 	const moving = $derived(['downloading', 'checking', 'waiting', 'copying', 'restarting'].includes(view?.progress.phase ?? ''));
 	$effect(() => {
-		if (!moving) return;
-		const was = view?.running;
+		if (!moving || flow.run) return;
 		const id = setInterval(async () => {
 			try {
-				const v = await api.get<View>('/app/update/install');
-				if (v.running !== was) location.reload();
-				view = v;
+				view = await read();
+				if (view.installing) follow(view);
 			} catch {
 				// Restarting: the server is away for a few seconds.
 			}
@@ -91,17 +83,6 @@
 		}
 	}
 
-	async function act(path: string, failed: string) {
-		busy = true;
-		try {
-			view = await api.post<View>(path);
-		} catch (e) {
-			toasts.push(failed, 'fail', { body: message(e) });
-		} finally {
-			busy = false;
-		}
-	}
-
 	// An older version may not read what the update made of the data. The data
 	// from before it then goes back too, which undoes changes: asked first, and
 	// like a restore it wants a recent password.
@@ -110,14 +91,16 @@
 		busy = true;
 		proof = false;
 		try {
-			view = await api.post<View>('/app/update/go-back', data ? { data } : undefined);
+			const v = await api.post<View>('/app/update/go-back', data ? { data } : undefined);
+			if (!isView(v)) throw new TypeError('not an answer of HolyArrs');
+			follow((view = v), true);
 		} catch (e) {
 			const said = e instanceof ApiError ? e.body : {};
 			if (typeof said.data_from === 'string') when = dateTime(said.data_from);
 			else if (said.code === 'reauth') {
 				session.s.localRecent = false;
 				proof = true;
-			} else toasts.push(t('updates.inApp.goBackFailed'), 'fail', { body: message(e) });
+			} else toasts.push(t('updates.inApp.goBackFailed'), 'fail', { body: plainly(e) });
 		} finally {
 			busy = false;
 		}
@@ -143,9 +126,11 @@
 		}
 	});
 	$effect(() => {
-		const ok = !!view?.ready && !moving && canAct;
-		const b = busy;
-		onready?.(ok ? { busy: b, install: () => act('/app/update/install', t('updates.inApp.updateFailed')) } : null);
+		const on = !!flow.run && !flow.run.end;
+		const ok = on || (!!view && canAct && session.can('users') && canInstall(view));
+		// No button here still needs its reason beside "Update available".
+		const says = on ? phaseSays : ok || !view ? '' : !session.can('users') ? t('updates.flow.admin') : t('updates.flow.image');
+		onready?.(view || on ? { can: ok, down: !!view?.ready, busy: on, says, install: () => void startUpdate(latest) } : null);
 	});
 	$effect(() => () => onready?.(null));
 </script>

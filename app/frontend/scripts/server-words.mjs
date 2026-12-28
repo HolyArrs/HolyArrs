@@ -60,6 +60,11 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// sources pick_limit.go: why a Release waits.
+	'Indexer {name} is at its pick limit: {n} of {limit} in the last {window}': 'sources',
+	"waiting for an indexer's pick limit; asking the other indexers too": 'sources',
+	// sources settle.go: a Slot whose Release waits out a delay.
+	'holding {name}': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
 		'Downloader {name} does not answer',
@@ -107,6 +112,9 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// library delete.go and deleteshows.go: why a file stays on disk.
 	...Object.fromEntries(['kept: files stay on disk unless you choose to delete them', 'kept: the Library folder is look-only; HolyArrs never deletes files there',
 		'kept: found on disk, not imported or adopted; HolyArrs never deletes it', 'kept: the file is not on disk', 'kept: it also holds {names}, which stays', 'not in the Library'].map((l) => [l, 'library'])),
+	// library formats_convert.go longPattern: why a format with a too long pattern is left out.
+	...Object.fromEntries(['a {n}-byte release group pattern (the limit is {limit})', 'a {n}-byte release title pattern (the limit is {limit})',
+		'a {n}-byte edition pattern (the limit is {limit})'].map((l) => [l, 'library'])),
 	// library adoptmusic.go: why an album folder or a track was left alone.
 	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
 		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
@@ -114,7 +122,14 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
-	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	'this Version still has files; remove them first': 'library', "this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	// library library.go: errAdoptMoved, kept in a var.
+	'this file moved since the scan; scan again to see where it is now': 'library',
+	// library tidy.go: why Undo last tidy leaves a file where it is, kept in consts.
+	'this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this': 'library',
+	'this file belongs to a movie that is in the Library now, so it stays with it': 'library',
+	'this file is no longer where the tidy put it, so there is nothing to put back': 'library',
+	'the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,
 	// put together from a genre (lower case), a decade or a name. server-words.ts only fills a {genre} with a known genre.
 	...Object.fromEntries(['Top picks for you', 'Trending this week everywhere', 'Because you asked for {name}', 'More from {name}', '{genre} picks for you',
@@ -149,6 +164,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'Download removed by {name}; its files were kept: {why}': 'downloads', 'Download removed; its files were kept: {why}': 'downloads',
 	// Why the files stayed (seed_cleanup.go keepFilesWhy, remove_done.go doneKeepWhy), said inside the line above.
 	'{path} is a Library folder or is in or around one': 'downloads', '{path} is a whole save folder': 'downloads',
+	"{path} is in or around HolyArrs's own data": 'downloads',
 	'{name} did not say where they are': 'downloads', 'HolyArrs could not read its Library folders': 'downloads',
 	'HolyArrs could not check whether another torrent uses them': 'downloads', 'another torrent in {name} uses {path}': 'downloads',
 	'HolyArrs could not reach {name}': 'downloads',
@@ -158,6 +174,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"Not downloaded: it's on {name}. Approve it again to download it anyway.": 'requests',
 	"It's on {name}, one of the streaming services set in Requests settings, so it was not downloaded. Approve it again to download it anyway.": 'requests',
 	"HolyArrs is putting this download's files in the library; remove it once that is done": 'downloads',
+	'the import of this download was cut short; import it from its card first, or choose Stop looking there if that fails, then remove it': 'downloads',
 	'this Downloader is read-only: turn on "HolyArrs can change this Downloader" in its settings to remove it from here': 'downloads',
 	// migrate seasonsNote: a show found only by the old app's TMDB number, with and without files to place.
 	"{d}; found only by the old app's TMDB number, as {other}: check that it is the same show. If it is, its seasons are numbered differently here, so its files wait in Leftover files for you to place; if it is not, remove it. Keep up to date is off and the old app's season choices were not used, so nothing is downloaded until you turn it on": 'migrate',
@@ -178,7 +195,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
-	'the file holds no video track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
+	'the file holds no video track': 'importer', 'the file holds no audio track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
 	// importer refusedMedia: the file name and its refusal, put together at run time.
 	'HolyArrs refused {name}: the Downloader reported a file outside the download folder': 'importer',
@@ -337,7 +354,9 @@ for (const line of ['{language} is wanted', '{language} is the original language
 	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
 	'dual or multi audio with no language named; no wanted language confirmed',
 	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
-	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
+	'the name has no {language} audio, which this Version needs',
+	'dubbed, with no language named, so not the original language, {language}',
+	"the Source's id says it is {name}, but the release name does not; pick the Title by hand"]) handLines[line] = 'mediafiles';
 // health routes_schedules.go (what each Job does), the background loops' names (cmd main.go and the module Loops) and why a stage is off or stopped (core parts, jobs supervisor): shown on Schedules and Health (#2053).
 for (const line of [
 	'Reads names, dates and artwork of every movie again from TMDB.', 'Reads seasons, episodes and air dates of every show again.', 'Reads albums and Pressings of every artist again from MusicBrainz.',
@@ -357,6 +376,8 @@ for (const line of [
 ]) handLines[line] = 'health';
 // backups restore.go: what a backup was made before.
 for (const line of ['before updating from {prev} to {version}', 'before updating the data ({parts})']) handLines[line] = 'backups';
+// library holding_restore.go: why an episode is back in the Library.
+for (const line of ['its file was restored', 'its file was restored after a clean-up rule deleted it']) handLines[line] = 'library';
 // importer and mediafiles judge: why a file was or was not imported.
 for (const line of ['{name} by clean name', '{name} ({year}) by clean name', '{name} ({year}) by clean name and year', '{name} ({year}) by clean name; the name says {year2}', 'holds {names}',
 	'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
@@ -636,9 +657,9 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 		const kind = k.slice(1, k.indexOf('"', 1));
 		if (!new RegExp(`"${kind}":\\s+\\{Label`).test(schedules)) say(kind.replace(/_/g, ' '), 'health');
 	}
-	// The Indexers tab: each built-in site's line.
-	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
-	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
+	// The Indexers tab: each built-in site's line, as sites_facts.go cardAbout sends it.
+	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{About: "([^"]+)", Languages/gm)) say(m[1], 'sources');
+	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about.replace(/^Experimental\. | Needs your browser cookie\.$/g, ''), 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
 	for (const m of read('sources/bot_check.go').matchAll(/^\tBlock\w+:\s+"([^"]+)",/gm)) say(m[1], 'sources');
 	// Why a Source or a subtitle site rests (reasonText and siteReason).

@@ -183,10 +183,13 @@ func SeasonFolder(s NamingSettings, show NameFacts, season int) string {
 	vals["season"], vals["season_padded"] = fmt.Sprint(season), fmt.Sprintf("%02d", season)
 	// A long show name is shortened, never the season number after it.
 	long := "title"
-	for _, w := range []string{"sort_title", "title_year"} {
+	for _, w := range []string{"sort_title", "title_year", "sort_title_year"} {
 		if UsesWord(s.SeasonFolderPattern, w) {
 			long = w
 		}
+	}
+	if long == "title_year" && strings.Contains(wordKey(s.SeasonFolderPattern), "cleantitleyear") {
+		long = "title" // {Series CleanTitleYear} is made from it
 	}
 	return fit(s, s.SeasonFolderPattern, vals, long, MaxComponent)
 }

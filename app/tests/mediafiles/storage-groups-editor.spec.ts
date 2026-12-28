@@ -137,7 +137,7 @@ test('the tabs fit on a phone in every language, right to left too', async () =>
 		const buttons = [...el.querySelectorAll('button')];
 		const bad: string[] = [];
 		for (const [l, ws] of Object.entries(words)) {
-			document.documentElement.dir = ['ar', 'fa', 'he'].includes(l) ? 'rtl' : 'ltr';
+			document.documentElement.dir = ['ar', 'fa', 'he', 'ur', 'ps', 'ckb', 'sd'].includes(l) ? 'rtl' : 'ltr';
 			buttons.forEach((b, i) => (b.textContent = `${ws[i]} (12)`));
 			buttons.forEach((b) => { if (b.scrollWidth > b.clientWidth + 1) bad.push(`${l}: ${b.textContent}`); });
 		}

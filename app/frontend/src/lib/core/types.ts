@@ -98,7 +98,7 @@ export interface ArtistInfo {
 	albums: number;
 	included: number;
 	tracks: number;
-	in_library: number;
+	in_library: number; file_missing?: number; // tracks whose file is recorded as missing
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
@@ -125,7 +125,7 @@ export interface AlbumSummary {
 	pressing?: string;
 	pressing_id?: number;
 	tracks: number;
-	in_library: number;
+	in_library: number; file_missing?: number; file_missing_kept?: number; // file_missing: recorded as missing; _kept: those a search looks for
 	missing: number;
 	better_wanted: number;
 	not_out_yet: number;
@@ -145,19 +145,21 @@ export interface SeasonSummary {
 	keep_up_to_date: boolean;
 	episodes: number;
 	aired: number;
-	in_library: number;
+	in_library: number; file_missing?: number; file_missing_kept?: number; // episodes whose file is recorded as missing; _kept: those a search looks for
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
 	// Episodes whose own Keep up to date switch is on.
 	kept?: number;
+	// Episodes without a file whose own switch is off.
+	off?: number;
 	downloading?: number;
 	failed?: number;
 	next_air_date?: string;
 	next_air_day?: string;
 	dropped?: boolean;
 	// Each Version's own counts by Version id; only on one show's page, for a show with more than one.
-	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
+	by_version?: Record<string, Pick<SeasonSummary, 'in_library' | 'file_missing' | 'file_missing_kept' | 'missing' | 'better_wanted' | 'downloading' | 'failed'>>;
 }
 
 export interface ShowInfo {
@@ -183,7 +185,7 @@ export interface ShowInfo {
 	// Aired episodes with no file, kept up to date or not.
 	gaps?: number;
 	not_out_yet: number;
-	in_library: number;
+	in_library: number; file_missing?: number; // episodes whose file is recorded as missing
 	better_wanted: number;
 	downloading?: number;
 	failed?: number;
@@ -200,6 +202,7 @@ export interface EpisodeSlot {
 	state_label: string;
 	reason?: string;
 	file_id?: number;
+	file_missing?: boolean; // the disk check recorded that file as missing
 	good_enough?: boolean;
 	keep_up_to_date?: boolean; // This Version's own choice; absent when it follows the episode and the Version.
 	points?: number; // set when the list is asked for with points=1
@@ -242,6 +245,8 @@ export interface VersionView {
 	new_episodes: 'follow' | 'want' | 'skip';
 	/** The Version's Library folder is look-only: HolyArrs never changes or deletes its files. */
 	look_only?: boolean;
+	/** On the main Version of one title: the Version that becomes main when this one is removed. Missing while main can't be removed. */
+	hands_main_to?: number;
 }
 
 export interface Movie {
@@ -419,6 +424,8 @@ export interface LibraryFolder {
 	// new_title_audio: audio languages the main copy of each new movie or show here needs.
 	new_title_audio?: string[];
 	look_only?: boolean;
+	/** The drive at the path does not look like the one used before; an edit with this_drive says it is right. */
+	other_drive?: boolean;
 	/** Movies sit as files right in this folder, no folder each. */
 	flat?: boolean;
 	/** What a plugin changes in each new file after import (held back). */

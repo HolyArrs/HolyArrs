@@ -65,6 +65,7 @@ func planRemoveFile(ctx context.Context, db Reader, titleID, fileID int64, kind 
 	if err := planFile(ctx, db, &p, t, f, c, rules.HoldingDays, now); err != nil {
 		return p, t, f, err
 	}
+	keepUsedSubtitles(&p)
 	if p.Skipped {
 		for _, h := range p.Held {
 			h.To = ""
@@ -151,6 +152,7 @@ func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileI
 	if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
 		return p, err
 	}
+	ctx = context.WithoutCancel(ctx) // the file has gone by now
 	// The episodes the file held, named for hooks, alerts and media
 	// servers, read before its Slots are emptied.
 	var items []int64

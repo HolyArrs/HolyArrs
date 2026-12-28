@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: je bestanden blijven veilig, en vijf nieuwe talen.** Een verplaatsing of een upgrade naar een betere kopie die halverwege wordt afgebroken, kost je geen bestand meer. Regels met 'Nooit gekeken' tellen vanaf de dag dat een bestand binnenkwam, en de app spreekt nu ook Belarussisch, Iers, Luxemburgs, Maltees en Noors (Nynorsk). [Wat is er nieuw](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: een commentaarspoor telt niet meer als jouw taal.** Bij importeren met de hand wordt de serie ook gevonden als alleen de map boven het seizoen de naam heeft. Noorse en Deense namen worden aan de juiste film gekoppeld, en een server zonder muziek downloadt geen muziekhoezen meer. [Wat is er nieuw](https://holyarrs.com/whats-new/)
 
 > Elke poster, trailer en score in je HolyArrs komt van een server die ik zelf draai en betaal, zodat het voor iedereen gratis blijft. Heeft HolyArrs je filmavond een beetje beter gemaakt? Met een sponsor blijven de lichten aan voor ons allemaal 💛
 >

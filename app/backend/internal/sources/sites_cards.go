@@ -16,16 +16,6 @@ import (
 // Sites read through a site card: the card says how to ask and where each
 // value sits, and the calls go out under the Source's own network rules.
 
-// cardSite is the add form's entry for a carded site.
-func cardSite(id string) Site {
-	c := cards.Current()[id]
-	if c == nil {
-		return Site{}
-	}
-	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, Kinds: c.Kinds,
-		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}
-}
-
 // queryKinds are the card kinds a call is for: the one a search wants, or
 // for the newest list those the Source's categories name (all when none).
 func queryKinds(card *cards.Card, q Query) []string {
@@ -62,7 +52,12 @@ func cardText(card *cards.Card, q Query) string {
 	}
 	switch card.SearchText {
 	case "title":
-		return textQuery(Query{Title: q.Title})
+		// A name of marks alone ("!!!") has no cleaned text and sends nothing:
+		// Internet Archive answers those marks with an error.
+		if t := textQuery(Query{Title: q.Title}); t != "" || !q.Music {
+			return t
+		}
+		return musicText(q.Artist + " " + q.Album)
 	case "episode_number":
 		return nyaaText(q)
 	case "imdb":
@@ -70,6 +65,15 @@ func cardText(card *cards.Card, q Query) string {
 			return id
 		}
 		return textQuery(Query{Title: q.Title})
+	}
+	return siteText(q)
+}
+
+// titleText is what BigFANGroup is asked for. An album with no title words
+// (a name of marks alone) goes as other sites get it.
+func titleText(q Query) string {
+	if t := textQuery(Query{Title: q.Title}); t != "" || !q.Music {
+		return t
 	}
 	return siteText(q)
 }

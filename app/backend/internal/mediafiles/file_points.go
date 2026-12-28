@@ -42,7 +42,7 @@ func filePoints(cur Current, rules PickRulesBody) FilePoints {
 		GoodEnoughAt:     rules.GoodEnoughAt,
 		Points:           cur.Points,
 		GoodEnoughPoints: rules.GoodEnoughPoints,
-		MeetsLanguage:    cur.parse == nil || len(cur.parse.VersionLanguages) > 0 || meetsLanguage(*cur.parse, rules),
+		MeetsLanguage:    cur.parse == nil || len(cur.parse.VersionLanguages) > 0 && !cur.parse.NoAudio || meetsLanguage(*cur.parse, rules),
 		Traits:           []TraitScore{},
 	}
 	idx := stepIndex(rules, cur.Step)

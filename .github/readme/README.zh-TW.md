@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: 你的檔案安全無虞，還新增五種語言。** 移動檔案或換成更好的版本時，即使中途中斷也不會再遺失檔案。「從未觀看」規則從檔案入庫那天開始計算天數，應用程式現在還支援白俄羅斯語、愛爾蘭語、盧森堡語、馬爾他語和新挪威語。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: 講評音軌不再算作你的語言。** 手動匯入時，即使只有季的上一層資料夾帶有劇名，也能找到這部劇；挪威文和丹麥文名稱能對上各自的電影；沒有音樂的伺服器不再下載音樂封面。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >

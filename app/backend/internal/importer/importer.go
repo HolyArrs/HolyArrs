@@ -52,6 +52,9 @@ type Target struct {
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
+	// byID says the Source's own id put the grabbed release on this movie, and
+	// byHand that a person chose it.
+	byID, byHand bool
 }
 
 // candidateExt is a file's extension, read from its container when the name
@@ -253,6 +256,7 @@ const MinConfidence = 0.7
 
 // Plan turns candidate files into copy steps for a movie.
 func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
+	t.Aliases = withSwappedName(t)
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
@@ -397,10 +401,12 @@ func copyDirect(src, dst string) (err error) {
 
 // Execute runs the steps with ops and returns one result per step.
 func Execute(steps []mediafiles.PlanStep, ops Ops) []mediafiles.PlaceResult {
-	return execute(steps, ops, nil)
+	out, _ := execute(steps, ops, nil, func(string) error { return nil })
+	return out
 }
 
-func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time) []mediafiles.PlaceResult {
+// execute ends at the first file that landed does not find where it was put.
+func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time, landed func(target string) error) ([]mediafiles.PlaceResult, error) {
 	if ops.Link == nil {
 		ops.Link = os.Link
 	}
@@ -423,8 +429,13 @@ func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Tim
 			r.Error = strings.Join(s.Why, "; ")
 		}
 		out = append(out, r)
+		if r.Outcome == "placed" {
+			if err := landed(s.TargetPath); err != nil {
+				return out, err
+			}
+		}
 	}
-	return out
+	return out, nil
 }
 
 func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.PlaceResult {
@@ -505,6 +516,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		r.Outcome, r.Error = "refused", "a file appeared at the target"
 		return r
 	}
+	sweepStaleParts(filepath.Dir(s.TargetPath)) // a by-hand import cut off here left no note of it
 	if err := CheckSpace(filepath.Dir(s.TargetPath), sfi.Size()); err != nil {
 		r.Outcome, r.Error = "refused", err.Error()
 		return r
@@ -630,6 +642,8 @@ type Importer struct {
 	MayMove func(d domain.Downloader) bool
 
 	runs sync.Map
+
+	cutOff *[]string // see SweepCutOff
 
 	spaceMu sync.Mutex
 	booked  map[string]int64

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -314,6 +315,9 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			}
 		}
 	}
+	if knownPaths, err = knownBesides(ctx, db, lf, titleID, knownPaths); err != nil {
+		return err
+	}
 	n, err := s.recordFound(ctx, lf, titleID, knownPaths, by)
 	if err != nil {
 		return err
@@ -379,17 +383,18 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		return nil, false
 	}
 	unchanged := videoFactsUnchanged(old, fi)
+	old, tagged := withTagEdition(relative, old) // needs no read
+	old, beside := withSoundBeside(full, old)
+	tagged = tagged || beside
 	if unchanged && !backfill {
-		return old, false
+		return old, tagged
 	}
 	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
-		return old, false
+		return old, tagged
 	}
 	merged := make(map[string]any, len(old)+10)
-	for k, v := range old {
-		merged[k] = v
-	}
+	maps.Copy(merged, old)
 	// Header facts a new read may not give again must not linger.
 	for _, k := range importer.HeaderFactKeys {
 		delete(merged, k)
@@ -397,11 +402,12 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	for k, v := range fresh {
 		merged[k] = v
 	}
-	if _, set := merged["edition"]; !set {
+	if _, set := merged["edition"]; !set && merged["edition_source"] != mediafiles.EditionRead {
 		if edition := importer.ParsedEdition(path.Base(relative)); edition != "" {
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}
 	}
+	merged, _ = withSoundBeside(full, merged)
 	return merged, true
 }
 
@@ -493,7 +499,7 @@ func unreachable(dir string, known int) string {
 	if err != nil {
 		return "the folder is not there"
 	}
-	if len(ents) == 0 && known > 0 {
+	if known > 0 && !slices.ContainsFunc(ents, func(e os.DirEntry) bool { return !importer.IsMarker(e.Name()) }) {
 		return "the folder is empty"
 	}
 	return ""
@@ -731,23 +737,6 @@ func (s *Service) handleRescan(ctx context.Context, r *jobs.Run) error {
 	res, err := s.Rescan(ctx, JobActor(r))
 	r.SetResult(map[string]any{"folders": res.Folders, "unreachable": res.Unreachable, "missing": res.Missing, "back": res.Back, "found": res.Found})
 	return err
-}
-
-// adoptTally counts the folders that went in cleanly and the ones that did
-// not, with the first reason a folder failed.
-func adoptTally(res []AdoptResult) (adopted, failed int, firstWhy string) {
-	for _, x := range res {
-		switch {
-		case x.Error != "":
-			failed++
-			if firstWhy == "" {
-				firstWhy = x.Error
-			}
-		case x.TitleID != 0:
-			adopted++
-		}
-	}
-	return adopted, failed, firstWhy
 }
 
 // ScanWants says whether a scan reads the Library folder entry e: a

@@ -195,6 +195,7 @@ function groupState(t: TitleView, now: number): LibState | null {
 	const failed = s.failed ?? 0;
 	if (failed > 0) return make('failed', tr('mediafiles.state.failedN', { n: failed }));
 	if (dl > 0) return make('downloading', tr('mediafiles.state.downloadingN', { n: dl }));
+	if (s.file_missing) return make('missing_file', tr('mediafiles.state.missingFile'));
 	// A show is kept when anything in it is ticked (keepLook); an artist by its own switch.
 	const kept = show ? keepLook(t) !== 'off' : t.keep_up_to_date;
 	if (!s.in_library && !s.missing && !s.not_out_yet && !s.better_wanted && !askOf(t)) return kept ? null : notKept();

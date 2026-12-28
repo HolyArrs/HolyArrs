@@ -277,7 +277,7 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 			case tr == nil:
 				s.Method, s.Why = "skip", []string{"the file name gives no track number or track name; left alone"}
 			case !tr.Wanted:
-				s.Method, s.Why = "skip", []string{trackLabel(tr.Disc, tr.Number, discs) + " is not filled by this download; left alone"}
+				s.Method, s.Why = "skip", []string{trackLabel(tr.Disc, tr.Number, discs) + notFilledWhy}
 			default:
 				s.Method, s.Confidence = "hardlink", 1
 				s.TargetSlotIDs = []int64{tr.SlotID}

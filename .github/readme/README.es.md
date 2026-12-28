@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: tus archivos están a salvo, y cinco idiomas nuevos.** Si un traslado o el cambio por una copia mejor se corta a medias, ya no pierdes ningún archivo. Las reglas «Nunca visto» cuentan desde el día en que llegó el archivo, y la app ahora también habla bielorruso, irlandés, luxemburgués, maltés y noruego nynorsk. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: una pista de comentarios ya no cuenta como tu idioma.** Al importar a mano se encuentra la serie aunque solo la carpeta que está por encima de la temporada lleve su nombre, los nombres noruegos y daneses coinciden con su película y un servidor sin música ya no descarga carátulas de música. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >

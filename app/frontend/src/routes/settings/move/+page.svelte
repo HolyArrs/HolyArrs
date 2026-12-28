@@ -569,7 +569,8 @@
 		const m = current;
 		if (!m) return;
 		picked = m.snapshots.filter((id) => snapshots.some((s) => s.id === id));
-		people = { ...people, ...((m.choices?.people ?? {}) as Record<string, PersonChoice>) };
+		const before = Object.entries((m.choices?.people ?? {}) as Record<string, PersonChoice>);
+		people = { ...people, ...Object.fromEntries(before.filter(([, v]) => v !== 'admin' || session.s.role !== 'admin')) }; // only the owner makes admins
 		// The move's other choices too: the groups it left out and its folders.
 		skip = [...(m.choices?.skip ?? skip)];
 		noFormats = !!m.choices?.no_formats; names = m.choices?.names ?? 'keep';
@@ -632,6 +633,7 @@
 {:else if loadError}
 	<LoadError hasData={false} message={loadError} onretry={load} />
 {:else}
+	{#if step === 'choose'}<span hidden data-unsaved></span>{/if}
 	{#if !embedded}<MoveSteps {step} busy={railBusy} fill={railFill} locked={moveRunning && step === 'move'} onpick={back} />{/if}
 	{#if passwordFlow.mustSetPw && !passwordFlow.pwSheet}
 		<SettingsCard id="move-password" title={passwordFlow.pwStale ? t('ui.confirm.confirmItSYou') : t('settings.move.setPasswordFirst')} icon="shield">

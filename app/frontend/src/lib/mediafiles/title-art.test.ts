@@ -69,7 +69,12 @@ describe('posters by id', () => {
 		vi.useFakeTimers({ now: 5_000_000, toFake: ['Date'] });
 		await titleArtOf([20]);
 		fail = true;
-		expect([...(await titleArtOf([20, 21]))]).toEqual([[20, '/art/20.jpg']]);
+		const told = vi.fn();
+		expect([...(await titleArtOf([20, 21], told))]).toEqual([[20, '/art/20.jpg']]);
+		expect(told).toHaveBeenCalledOnce();
+		fail = false;
+		await titleArtOf([20, 21], told);
+		expect(told).toHaveBeenCalledOnce();
 	});
 
 	it('asks again past the keep and answers the old poster if that read fails', async () => {
