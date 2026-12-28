@@ -4,7 +4,7 @@ import type { IconName } from '#lib/ui/Icon.svelte';
 import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | null;
+export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | 'owner_or_admin' | null;
 
 export interface NavItem {
 	href: string;
@@ -18,7 +18,7 @@ export interface NavItem {
 	/** Overall progress, 0 to 100, drawn as a ring around the icon. */
 	ring?: number;
 	/** A small "needs attention" flag (Settings, for people who change settings). */
-	dot?: boolean;
+	dot?: boolean | 'bad';
 }
 
 export interface NavSection {
@@ -46,7 +46,7 @@ export interface NavInput {
 	/** A Kid (age-rating limit) never sees music: it carries no rating. */
 	kid?: boolean;
 	/** Something in Settings needs a fix (only known to people who change settings). */
-	settingsAttention?: boolean;
+	settingsAttention?: boolean | 'bad';
 	playbackEnabled?: boolean;
 	/** Pages of running plugins; the ones the owner pinned get a row. */
 	pages?: PluginPageEntry[];
@@ -107,11 +107,11 @@ export function buildNav(input: NavInput): NavSection[] {
 		{
 			id: 'activity',
 			label: t('frame.nav.activity'),
-			items: input.allowed('manage') || input.allowed('staff')
+			items: input.allowed('manage') || input.allowed('staff') || (input.playbackEnabled && input.allowed('owner_or_admin'))
 				? [
 						{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: 'manage_library', also: ['/downloads/decide'], ...downloadsBadge(input) },
 						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' },
-						...(input.playbackEnabled ? [{ href: '/activity/playback', label: t('settings.mediaServers.playback.title'), icon: 'play', need: 'owner' } as const] : [])
+						...(input.playbackEnabled ? [{ href: '/activity/playback', label: t('settings.mediaServers.playback.title'), icon: 'play', need: 'owner_or_admin' } as const] : [])
 					]
 				: []
 		},
@@ -122,7 +122,7 @@ export function buildNav(input: NavInput): NavSection[] {
 				? [
 						{ href: '/health', label: t('frame.nav.status'), icon: 'shield', need: 'manage_library' },
 						{ href: '/add-ons', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
-						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: true } : {}) }
+						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: input.settingsAttention } : {}) }
 					]
 				: []
 		}

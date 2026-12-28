@@ -5,7 +5,7 @@ import type { DownloadRow } from '#lib/core/types.ts';
 import { stageOf } from '#lib/downloads/index.ts';
 import type { CalendarEntry, HealthCheck, TitleView } from '#lib/core/types.ts';
 import type { Fresh } from '#lib/ui/fresh.ts';
-import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+import { t, appLocale, relativeLocale } from '#lib/core/i18n/i18n.svelte.ts';
 import { indexerCheck, serverWords } from '#lib/core/i18n/server-words.ts';
 import { serverRow, type ServerRow } from '#lib/discover/index.ts';
 import type { ExploreRow } from '#lib/ui/title-cards.ts';
@@ -378,7 +378,7 @@ export function upLine(c: { line?: string; at?: string }, today: string, locale 
 export function upCard(at: string | undefined, line: { sub: string; when: string; now: boolean }, today: string, locale = appLocale()): { soon: string; tag: string; more: string; date: string } {
 	const day = /^\d{4}-\d{2}-\d{2}/.test(at ?? '') ? Date.parse(`${at!.slice(0, 10)}T00:00:00Z`) : NaN;
 	const left = Math.round((day - Date.parse(`${today}T00:00:00Z`)) / 86400000);
-	const words = !line.now && left > 0 ? new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(left, 'day') : '';
+	const words = !line.now && left > 0 ? new Intl.RelativeTimeFormat(relativeLocale(locale), { numeric: 'auto' }).format(left, 'day') : '';
 	const tag = /^S\d+\s*E\d+$/i.test(line.sub) ? line.sub : '';
 	return {
 		soon: words ? words.charAt(0).toLocaleUpperCase(locale) + words.slice(1) : line.when,
@@ -520,6 +520,9 @@ export function libraryCards(lib: HomeAnswer['library'], downloadsHref?: string)
 	}
 	return out;
 }
+
+/** libraryEmpty: no item of any kind has a file on disk yet, so the disk tile's 0 B says nothing on its own (#2499). */
+export const libraryEmpty = (cards: Pick<LibraryCardView, 'segments'>[]) => !cards.some((c) => c.segments.some((s) => s.key === 'on_disk' && s.count > 0));
 
 /** fallbackRows is the order used while GET /home is unreachable: only the rows the page can fill itself. */
 export function fallbackRows(owner: boolean): HomeRow[] {

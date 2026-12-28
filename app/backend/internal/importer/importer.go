@@ -45,34 +45,13 @@ type Target struct {
 	Naming      *mediafiles.NamingSettings
 	ReleaseName string // the grabbed release's name, when the download is a grab
 	Protocol    string // the Downloader's protocol, stored on the File
-	oneVideo    bool   // the download holds a single video (movieName)
+	// OriginalLanguage is the title's original language; the file's audio
+	// is named from a track in it.
+	OriginalLanguage string
+	oneVideo         bool // the download holds a single video (movieName)
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
-}
-
-func (t Target) fileName(p releasename.Result, source string) string {
-	ns := mediafiles.NamingDefaults()
-	if t.Naming != nil {
-		ns = *t.Naming
-	}
-	base, ext := libraryExt(source)
-	if !ns.RenameOnImport {
-		return EditionFileName(mediafiles.CleanWith(ns, base)+strings.ToLower(ext), mediafiles.CleanWith(ns, t.Edition))
-	}
-	release, p := t.movieName(source, p)
-	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
-	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
-		facts.AddFrenchVersion(FrenchVersionOf(source))
-	}
-	if t.Edition != "" {
-		facts.Edition = t.Edition
-	}
-	if facts.NeedsMedia(ns.FilePattern) {
-		facts.AddMedia(InspectFacts(source)) // as Rename files does later, so both agree
-	}
-	name := mediafiles.FileName(ns, facts)
-	return NameWithEdition(ns, name, t.Edition)
 }
 
 // candidateExt is a file's extension, read from its container when the name
@@ -362,14 +341,6 @@ type Ops struct {
 
 var activeParts sync.Map
 
-// MinFreeSpace is the default free space, in bytes, an import needs.
-const MinFreeSpace = 100 << 20
-
-var freeSpaceOf = FreeSpace
-
-// CheckSpace fails when dir cannot hold size more bytes plus the default margin.
-func CheckSpace(dir string, size int64) error { return CheckSpaceMin(dir, size, MinFreeSpace/mib) }
-
 // CopyNoReplace copies src to dst and never overwrites an existing dst.
 func CopyNoReplace(src, dst string) error { return copyFile(src, dst) }
 
@@ -383,59 +354,6 @@ func openSource(src string) (*os.File, error) {
 		openHook(src)
 	}
 	return os.Open(src)
-}
-
-func copyFile(src, dst string) (err error) {
-	in, err := openSource(src)
-	if err != nil {
-		return err
-	}
-	defer in.Close()
-	out, err := CreateTemp(filepath.Dir(dst), ".holyarrs-", ".part")
-	if err != nil {
-		return err
-	}
-	tmp := out.Name()
-	activeParts.Store(tmp, true)
-	defer activeParts.Delete(tmp)
-	defer os.Remove(tmp)
-	if _, err = files.CopyData(out, in); err != nil {
-		_ = out.Close()
-		return err
-	}
-	if err = out.Sync(); err != nil {
-		_ = out.Close()
-		return err
-	}
-	if err = out.Close(); err != nil {
-		return err
-	}
-	if _, err = os.Lstat(dst); err == nil {
-		return fmt.Errorf("%s appeared while copying", dst)
-	}
-	if beforeFinish != nil {
-		beforeFinish()
-	}
-	link := os.Link
-	if linkHook != nil {
-		link = linkHook
-	}
-	if err = link(tmp, dst); err != nil {
-		if errors.Is(err, fs.ErrExist) {
-			return fmt.Errorf("%s appeared while copying", dst)
-		}
-		// No hardlink here: rename the finished copy into place rather than
-		// writing the whole file a second time.
-		rerr := renameNoReplace(tmp, dst)
-		if rerr == nil {
-			return nil
-		}
-		if errors.Is(rerr, fs.ErrExist) {
-			return fmt.Errorf("%s appeared while copying", dst)
-		}
-		return copyDirect(src, dst)
-	}
-	return nil
 }
 
 // CreateTemp makes a new temporary file in dir.
@@ -479,10 +397,12 @@ func copyDirect(src, dst string) (err error) {
 
 // Execute runs the steps with ops and returns one result per step.
 func Execute(steps []mediafiles.PlanStep, ops Ops) []mediafiles.PlaceResult {
-	return execute(steps, ops, nil)
+	out, _ := execute(steps, ops, nil, func(string) error { return nil })
+	return out
 }
 
-func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time) []mediafiles.PlaceResult {
+// execute ends at the first file that landed does not find where it was put.
+func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time, landed func(target string) error) ([]mediafiles.PlaceResult, error) {
 	if ops.Link == nil {
 		ops.Link = os.Link
 	}
@@ -505,8 +425,13 @@ func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Tim
 			r.Error = strings.Join(s.Why, "; ")
 		}
 		out = append(out, r)
+		if r.Outcome == "placed" {
+			if err := landed(s.TargetPath); err != nil {
+				return out, err
+			}
+		}
 	}
-	return out
+	return out, nil
 }
 
 func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.PlaceResult {
@@ -587,6 +512,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		r.Outcome, r.Error = "refused", "a file appeared at the target"
 		return r
 	}
+	sweepStaleParts(filepath.Dir(s.TargetPath)) // a by-hand import cut off here left no note of it
 	if err := CheckSpace(filepath.Dir(s.TargetPath), sfi.Size()); err != nil {
 		r.Outcome, r.Error = "refused", err.Error()
 		return r
@@ -712,6 +638,8 @@ type Importer struct {
 	MayMove func(d domain.Downloader) bool
 
 	runs sync.Map
+
+	cutOff *[]string // see SweepCutOff
 
 	spaceMu sync.Mutex
 	booked  map[string]int64

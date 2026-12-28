@@ -51,6 +51,45 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+// A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
+test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
+	await page.goto('/downloads');
+	await expect(iron()).toBeVisible();
+	const tab = page.locator('[data-testid="rail-item"][data-key="progress"]');
+	const row = page.getByTestId('dl-tabrow');
+	const places = () => page.locator('[data-testid="dl-strip"] input, [data-testid="dl-strip"] button, [data-testid="rail-item"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+	// The row fits itself once as it opens; its places count from then on.
+	let before: number[] = [];
+	await expect.poll(async () => { const now = await places(); const same = now.join() === before.join(); before = now; return same; }, { intervals: [250] }).toBe(true);
+	await tab.click();
+	await expect(tab).toHaveAttribute('aria-selected', 'true');
+	await expect.poll(places).toEqual(before);
+	// The keyboard reaches the tab's own steps: Tab goes to them, the arrows move between them.
+	await tab.focus();
+	await page.keyboard.press('Tab');
+	const steps = page.getByTestId('dl-subseg-item');
+	await expect(steps.first()).toBeFocused();
+	await page.keyboard.press('ArrowRight');
+	await expect(steps.nth(1)).toBeFocused();
+	await expect(steps.nth(1)).toHaveAttribute('aria-selected', 'true');
+	await page.keyboard.press('Escape');
+	await expect(tab).toBeFocused();
+	// On a narrow window the steps slide into view.
+	await page.setViewportSize({ width: 768, height: 800 });
+	await page.locator('[data-testid="rail-item"][data-key="done"]').click();
+	await tab.click();
+	await expect(steps.last()).toBeInViewport({ ratio: 1 });
+	await page.setViewportSize({ width: 1280, height: 720 });
+	await tab.focus();
+	await row.evaluate((el) => ((el as HTMLElement).dataset.same = 'yes'));
+	await fetch(`${qbit}/set?progress=0.72&eta=110`);
+	await expect(col(iron(), 'progress')).toContainText('72%', { timeout: 15_000 });
+	await expect(tab).toBeFocused();
+	await expect(row).toHaveAttribute('data-same', 'yes');
+	await fetch(`${qbit}/set?progress=0.7&eta=120`);
+	await expect(col(iron(), 'progress')).toContainText('70%', { timeout: 15_000 });
+});
+
 // Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
 test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
 	await page.goto('/downloads');
@@ -73,6 +112,35 @@ test('Held files opens from next to the speeds, with Turned down one tab over', 
 	await expect(page.getByText(/Iron Lullaby/).first()).toBeVisible();
 	// The tests after this one start from the Downloads screen.
 	await page.goto('/downloads');
+});
+
+// A grab held for space has no row yet, so the page itself says why (#2712): the
+// status button on a wide screen, the list on top on a phone.
+test('a grab waiting for space says why on a wide screen and on a phone', async () => {
+	const wait = { name: 'Quiet.Meridian.2024.1080p.WEB-DL.x264-GROUP', unknown: true };
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		await route.fulfill({ response: res, json: { ...(await res.json()), space_waits: [wait, { ...wait }] } });
+	});
+	const why = `${wait.name} · Cannot check space. Check the folders in Settings > Download Handling.`;
+	await page.goto('/downloads');
+	await expect(page.getByTestId('space-waits')).toBeHidden();
+	await page.getByRole('button', { name: 'More status' }).click();
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('space-wait-desktop.png') });
+	const line = page.getByTestId('dl-note').filter({ hasText: why });
+	await expect(line).toHaveCount(1);
+	// A long release name wraps instead of running out of the box.
+	expect((await line.boundingBox())!.width).toBeLessThanOrEqual(400);
+	await page.keyboard.press('Escape');
+	const size = page.viewportSize()!;
+	for (const width of [700, 390]) {
+		await page.setViewportSize({ width, height: 800 });
+		await expect(page.getByTestId('space-waits').getByText(wait.name).first()).toBeVisible();
+	}
+	await page.screenshot({ path: test.info().outputPath('space-wait-phone.png') });
+	await page.setViewportSize(size);
+	await page.unroute('**/api/v1/downloads/view**');
 });
 
 test('Seeding rules: the sheet opens from the details, sets a ratio and saves it to qBittorrent', async () => {
@@ -219,4 +287,34 @@ test('a failed download its Downloader no longer has can still be removed (#695)
 	await page.getByTestId('dl-remove-confirm').click();
 	await expect(page.getByText('Download removed')).toBeVisible();
 	await expect(failed).toHaveCount(0);
+});
+
+test('a read-only Downloader: Select all + Remove hides its finished jobs and leaves them there (#2547)', async () => {
+	const list = (await (await page.request.get('/api/v1/downloaders')).json()) as Record<string, unknown>[] | { downloaders: Record<string, unknown>[] };
+	const dl = (Array.isArray(list) ? list : list.downloaders).find((d) => d.kind === 'qbittorrent' || d.adapter === 'qbittorrent')!;
+	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
+	await fetch(`${qbit}/set?outside=3`);
+	expect((await put(false)).ok()).toBe(true);
+	try {
+		await page.goto('/downloads');
+		const old = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Old.Outside.Job' });
+		await expect(old).toHaveCount(3, { timeout: 30_000 });
+		for (const box of await old.getByTestId('dl-pick').all()) await box.click();
+		await page.getByTestId('tb-remove-btn').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.getByTestId('dl-remove-hide-only')).toContainText('only hides them here');
+		await expect(dialog.getByTestId('dl-remove-files')).toHaveCount(0);
+		const before = (await (await fetch(`${qbit}/state`)).json()).deleted.length;
+		await expect(dialog.getByTestId('dl-remove-confirm')).toHaveText('Hide 3');
+		await dialog.getByTestId('dl-remove-confirm').click();
+		await expect(page.getByText('3 downloads hidden')).toBeVisible();
+		await expect(old).toHaveCount(0);
+		await page.reload();
+		await expect(page.getByRole('heading', { level: 1, name: 'Downloads' })).toBeVisible();
+		await expect(old).toHaveCount(0);
+		// The Downloader keeps them: nothing was deleted there.
+		expect((await (await fetch(`${qbit}/state`)).json()).deleted.length).toBe(before);
+	} finally {
+		await put(true);
+	}
 });

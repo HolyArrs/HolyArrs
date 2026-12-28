@@ -371,7 +371,10 @@
 >
 	{#if loadError && !bridges}
 		<LoadError hasData={false} message={loadError} onretry={load} />
-	{:else if bridges}
+	{:else if !bridges}
+		<!-- Most people link none: the Link button holds that height while the list loads. -->
+		{#if mayEdit && !compact}<div><Button type="button" icon="plus" disabled>{t('sources.bridge.link')}</Button></div>{/if}
+	{:else}
 		{#if bridges.length}
 			<ul class="bridges" data-testid="bridges">
 				{#each bridges as b (b.id)}
@@ -522,7 +525,7 @@
 	.brow { display: flex; align-items: center; gap: 12px; }
 	.brow .grow b { display: block; font: 600 15px/1.3 var(--font-ui); }
 	.addr { display: block; margin-top: 2px; }
-	.ctag { flex: none; padding: 4px 8px; border-radius: var(--r-pill); font: 500 12px/1.2 var(--font-ui); color: var(--ok-text, #30d158); border: 1px solid color-mix(in srgb, var(--ok-text, #30d158) 40%, transparent); }
+	.ctag { display: inline-flex; align-items: center; flex: none; color: var(--ok-text, #30d158); border: 1px solid color-mix(in srgb, var(--ok-text, #30d158) 40%, transparent); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.ctag.bad { color: var(--fail-text, #ff6961); border-color: color-mix(in srgb, var(--fail-text, #ff6961) 40%, transparent); }
 	.row-acts { display: flex; gap: 8px; }
 	.quiet { display: inline-flex; align-items: center; min-height: 32px; border: 0; padding: 0 8px; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: 500 13px/1.2 var(--font-ui); cursor: pointer; }

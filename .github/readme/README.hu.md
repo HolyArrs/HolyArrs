@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: javítások a Kodihoz, a feliratokhoz és a fájlnevekhez.** A Kodi-könyvtár frissítése, a subdl feliratok, az Atmos a fájlnevekben és a cím törlése most már úgy működik, ahogy kell. [Újdonságok](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 nyelv, biztonságosabb takarítási szabályok és gyorsabb működés nagy Médiatárakkal.** A takarítási szabályok semmit sem törölnek, amíg egy meghajtó vagy egy médiaszerver nem érhető el. A nagy Médiatárak gyorsabban nyílnak meg és gyorsabban görgethetők, az új indexelők pedig mostantól maguktól megjelennek. [Újdonságok](https://holyarrs.com/whats-new/)
 
 > A HolyArrsodban minden poszter, trailer és értékelés egy általam üzemeltetett és fizetett szerverről jön, hogy mindenkinek ingyenes maradhasson. Ha a HolyArrs egy kicsit jobbá tette a filmes estédet, egy szponzoráció mindannyiunk számára életben tartja a projektet 💛
 >

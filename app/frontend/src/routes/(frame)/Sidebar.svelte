@@ -167,7 +167,7 @@
 						<!-- The name opens the section's own page; the chevron beside it folds the section. -->
 						<div class="acc-row" class:shut={!open} id="{id}-sec-{s.id}" title={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section">
 							{#if s.href}<a class="t" href={link(s.href)} aria-current={currentHref === s.href ? 'page' : undefined} tabindex={collapsed ? -1 : undefined} onclick={onpick}>{s.label}</a>{:else}<span class="t">{s.label}</span>{/if}
-							{#if s.items.some((i) => i.dot)}<span class="flag" aria-hidden="true"></span>{/if}
+							{#if s.items.some((i) => i.dot)}<span class="flag" class:bad={s.items.some((i) => i.dot === 'bad')} aria-hidden="true"></span>{/if}
 							<button type="button" class="fold-btn" aria-expanded={open} aria-controls="{id}-list-{s.id}" aria-label={t('frame.sidebar.sectionPages', { name: s.label ?? '' })} tabindex={collapsed ? -1 : undefined} onclick={() => flip(s.id)}>
 								<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2} /></span>
 							</button>
@@ -200,8 +200,8 @@
 		--w: var(--sidebar-expanded);
 		position: fixed; z-index: 40; inset-block: 0; inset-inline: 0 auto; width: var(--w); display: flex; flex-direction: column;
 		padding: 10px 10px 10px; background: var(--sidebar-bg); border-inline-end: 1px solid var(--line);
-		backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-		/* Folding and opening is one move: the width, the content beside it (AppShell), the frosted frame and the section headings all
+		-webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+		/* Folding and opening is one move: the width, the content beside it (AppShell) and the section headings all
 		   start on the same frame with the same duration and curve. Icons and the logo stay put at the left; only words fade.
 		   Opening: the words fade in a beat later, once there is room for them. Folding: they fade out quickly, at once. */
 		transition: width var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), box-shadow var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out));
@@ -234,7 +234,7 @@
 	.section + .section { margin-top: 14px; }
 	.sec { display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 6px 10px 0 12px; border: 0; border-radius: calc(7px * var(--radius-scale, 1)); background: none; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); text-align: start; white-space: nowrap; overflow: hidden; position: relative; cursor: pointer; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), color var(--dur-fast) var(--ease-out); }
 	.section + .section { transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
-	.sec .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
+	.sec .t { display: block; flex: 1; min-width: 0; padding-top: .2em; margin-top: -.2em; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.collapsed .sec .t { opacity: 0; }
 	.div { position: absolute; left: 14px; right: 14px; top: 13px; height: 1px; background: var(--line-strong); opacity: 0; transition: opacity var(--label-dur) var(--ease-out), top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.collapsed .div { opacity: 1; }
@@ -248,7 +248,7 @@
 	.scroll.scrolling { scrollbar-color: var(--text-muted) transparent; }
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
-	/* Settings: the heading carries the section's name as a link, its red flag and a fold button, with the same height, spacing and rows as the main menu, so moving between them does not shift. */
+	/* Settings: the heading carries the section's name as a link, its status flag and a fold button, with the same height, spacing and rows as the main menu, so moving between them does not shift. */
 	.acc + .acc { margin-top: 14px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 26px; padding: 6px 10px 0 12px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), margin-bottom var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.sec:hover { color: var(--text); }
@@ -273,7 +273,8 @@
 	.fold > ul { min-height: 0; overflow: hidden; margin-inline: -4px; padding-inline: 4px; }
 	@media (prefers-reduced-motion: reduce) { .fold, .chev { transition: none; } }
 	.acc-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
-	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
+	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); }
+	.acc-row .flag.bad { background: var(--fail); }
 	/* Folded: the group name row takes no room, so each line sits halfway between its two groups. */
 	.collapsed .acc-row { justify-content: center; padding: 0; height: 0; margin-bottom: 0; overflow: hidden; }
 	/* Folded: the heading word leaves the row (so the flag centres) but stays where it was while it fades. */

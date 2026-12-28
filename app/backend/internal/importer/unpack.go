@@ -95,7 +95,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 		if len(others) == 0 {
 			return nil, noop, ""
 		}
-		return unpackOthers(ctx, downloadID, root, others, rules)
+		return unpackOthers(ctx, downloadID, root, others, rules, dryRun)
 	}
 	sort.Strings(firsts)
 
@@ -140,19 +140,10 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
-	if !rules.SkipFreeSpaceCheck {
-		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
-			return nil, noop, whyNoSpace
-		}
-	}
-	limit := total + unpackMargin
-	whyLimit := whyTooBig
-	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
-		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
-			limit, whyLimit = room, whyNoSpace
-		}
-	}
 	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !dryRun {
+		unpacking.Store(downloadID, unpackWork{tmp, total})
+	}
 	cleanup = func() { _ = os.RemoveAll(tmp) }
 	if keep {
 		// A plugin is to look at the files before the import: the unpack
@@ -165,11 +156,23 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 			return extra, cleanup, ""
 		}
 	}
+	_ = os.RemoveAll(tmp) // what a run cut short left there is no used space
+	if !rules.SkipFreeSpaceCheck {
+		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
+			return nil, noop, whyNoSpace
+		}
+	}
+	limit := total + unpackMargin
+	whyLimit := whyTooBig
+	if free := freeSpaceOf(existingDir(parent)); free >= 0 && !rules.SkipFreeSpaceCheck {
+		if room := max(free-int64(rules.MinFreeMB)*mib, 0); room < limit {
+			limit, whyLimit = room, whyNoSpace
+		}
+	}
 	fail := func(why string) ([]Candidate, func(), string) {
 		cleanup()
 		return nil, noop, why
 	}
-	_ = os.RemoveAll(tmp)
 	for i, s := range sets {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {
@@ -276,7 +279,7 @@ func unpackStep(root, why string) mediafiles.PlanStep {
 	return mediafiles.PlanStep{SourceFile: root, TargetSlotIDs: []int64{}, Method: "refuse", Why: []string{why}}
 }
 
-func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []string, rules FileRules) ([]Candidate, func(), string) {
+func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []string, rules FileRules, dryRun bool) ([]Candidate, func(), string) {
 	noop := func() {}
 	sort.Strings(firsts)
 	var total int64
@@ -289,6 +292,22 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
+	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	if !dryRun {
+		unpacking.Store(downloadID, unpackWork{tmp, 0})
+	}
+	cleanup := func() { _ = os.RemoveAll(tmp) }
+	if checkPlanFrom(ctx) {
+		// As for RAR: the plugin looks at these files and the import reuses them.
+		cleanup = noop
+	}
+	done := filepath.Join(tmp, unpackDone)
+	if _, err := os.Stat(done); err == nil {
+		if extra, err := scanUnpacked(tmp); err == nil && len(extra) > 0 {
+			return extra, cleanup, ""
+		}
+	}
+	_ = os.RemoveAll(tmp) // what a run cut short left there is no used space
 	if !rules.SkipFreeSpaceCheck {
 		if err := CheckSpaceMin(parent, total, rules.MinFreeMB); err != nil {
 			return nil, noop, whyNoSpace
@@ -301,23 +320,10 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 			limit, whyLimit = room, whyNoSpace
 		}
 	}
-	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
-	cleanup := func() { _ = os.RemoveAll(tmp) }
-	if checkPlanFrom(ctx) {
-		// As for RAR: the plugin looks at these files and the import reuses them.
-		cleanup = noop
-	}
-	done := filepath.Join(tmp, unpackDone)
-	if _, err := os.Stat(done); err == nil {
-		if extra, err := scanUnpacked(tmp); err == nil && len(extra) > 0 {
-			return extra, cleanup, ""
-		}
-	}
 	fail := func(why string) ([]Candidate, func(), string) {
 		_ = os.RemoveAll(tmp)
 		return nil, noop, why
 	}
-	_ = os.RemoveAll(tmp)
 	for i, first := range firsts {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {

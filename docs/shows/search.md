@@ -56,7 +56,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 | --- | --- |
 | Feed check | Reads the TV categories of your Indexers. A new release that fits a missing episode, or is a better copy, is judged by the show's Quality Rules. |
 | Each night | Several missing episodes of one season get one season search. A single missing episode gets its own search. Unaired episodes are never searched. |
-| Always | A copy below **Good enough** keeps looking. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
+| Always | A copy below **Good enough** keeps looking. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
 
 ## Choices
 
@@ -73,6 +73,7 @@ Change these on **Settings > Searching**, see the settings reference below.
 
 When a show's **Season packs** is set to **Get a few episodes at a time**, HolyArrs searches only the next few missing episodes of a season, one by one. A season pack is taken only when no single-episode release for that episode passes the Quality Rules. HolyArrs then takes just those episodes from the pack. See [Get a season pack a few episodes at a time](downloads.md#get-a-season-pack-a-few-episodes-at-a-time).
 
+- The nightly search moves on to the next episodes once these are found. To get a later one sooner, search that episode yourself.
 - Only qBittorrent can take part of a pack. Usenet and the other Downloaders get the whole season.
 - A release with more than one season is always turned away for these shows.
 - The **A season pack is taken when** and **Season pack or single episodes** settings do not apply.
@@ -93,8 +94,8 @@ On **Downloads**, click **Held files** next to the speeds (on a phone, open the 
 ## If it does not work
 
 **An episode is never searched.**
-Cause: **Keep up to date** is off somewhere, or the episode has not aired.
-Fix: turn it on for the show, the season, the episode and the Version.
+Cause: **Keep up to date** is off somewhere, or the episode has not aired. Or a file under [Leftover files](organise.md#leftover-files) may be that episode: HolyArrs then leaves it to you and searches the next missing episodes instead.
+Fix: turn it on for the show, the season, the episode and the Version. For a leftover file, **Match** it or choose **Leave alone** on the title's **Library** tab.
 
 **A season pack is turned away.**
 Cause: not every episode has aired, or some episodes already have a copy as good.
@@ -134,7 +135,7 @@ Feed check interval and the nightly search count are shared with movies, see [Se
 | Several episodes | `S01E02E03` or `S01E02-E04` |
 | A whole season (season pack) | `Copper.Valley.S01.1080p.BluRay` |
 | Several seasons | `S01-S03`, `S01 and S02`, `Seasons 1, 2 and 3` |
-| An air date, for talk shows and news | `The.Late.Lamp.Show.2025.03.14` |
+| An air date, for talk shows and news | `The.Late.Lamp.Show.2025.03.14`. When several episodes aired that day, the episode name, or a part number with no other words (`Part.2`), picks; without one a special gives way, and with two regular episodes you pick it from that episode's own search |
 | A running number, for anime | `[Group] Starfall Kitchen - 112 [1080p]` |
 | A special | `S00E03`, `S04E00` or `OVA 02` |
 | A season named by its name | `Copper.Valley.Rising.01-03` or `Copper Valley Rising` |

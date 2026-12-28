@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: correctifs pour Kodi, les sous-titres et les noms de fichiers.** Les mises à jour de la bibliothèque Kodi, les sous-titres subdl, Atmos dans les noms de fichiers et la suppression d'un titre fonctionnent maintenant comme il se doit. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 langues, des règles de nettoyage plus sûres et de grandes bibliothèques plus rapides.** Quand un disque ou un serveur multimédia n'est pas accessible, les règles de nettoyage attendent et ne suppriment rien. Les grandes bibliothèques s'ouvrent et défilent plus vite, et les nouveaux indexeurs apparaissent maintenant tout seuls dans l'application. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >

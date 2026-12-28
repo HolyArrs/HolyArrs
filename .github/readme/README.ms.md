@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: pembetulan untuk Kodi, sari kata dan nama fail.** Kemas kini pustaka Kodi, sari kata subdl, Atmos dalam nama fail dan pemadaman tajuk kini berfungsi seperti sepatutnya. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 bahasa, peraturan pembersihan lebih selamat, dan Pustaka besar lebih pantas.** Selagi pemacu tidak bersambung atau pelayan media tidak dapat dicapai, peraturan pembersihan menunggu dan tidak memadam apa-apa. Pustaka besar kini lebih pantas dibuka dan ditatal. Laman pengindeks baharu pula kini muncul dengan sendirinya. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
 
 > Setiap poster, treler dan skor dalam HolyArrs anda datang daripada pelayan yang saya jalankan dan bayar sendiri, supaya ia kekal percuma untuk semua orang. Jika HolyArrs menjadikan malam menonton filem anda sedikit lebih baik, seorang penaja membantu menghidupkan lampu untuk kita semua 💛
 >
