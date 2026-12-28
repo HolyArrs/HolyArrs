@@ -427,9 +427,9 @@ func Parse(name string, h Hints) Result {
 		for _, t := range after[1:] {
 			allTags = allTags && isTag(t)
 		}
-		// "Spider-Man 1080p": nothing of a release comes before the hyphen,
-		// so it is one in the title.
-		if !compound && !repost && !releaseBegan(s, i, h.Show) {
+		// "Spider-Man 1080p": only title words come before the hyphen, so it
+		// is one in the title.
+		if !repost && onlyTitleWords(s[:i]) && !rePartOrYear.MatchString(after[0]) {
 			compound = true
 		}
 		// "WEBDL-1080p", the old apps' quality word at the end of a Library
@@ -633,21 +633,30 @@ func isTag(tok string) bool {
 	return false
 }
 
-// releaseBegan says a year, a quality or language word or episode numbers
-// come before s[i].
-func releaseBegan(s string, i int, show bool) bool {
-	if slices.ContainsFunc(reSeparators.Split(s[:i], -1), func(w string) bool { return isTag(w) || reYear.MatchString(w) }) {
-		return true
+// rePartOrYear is what a name may put after a title's hyphen itself:
+// "Movie-2010", "Movie-cd1".
+var rePartOrYear = regexp.MustCompile(`(?i)^(?:(?:19|20)\d\d|(?:cd|dis[ck]|part|pt)\d+)$`)
+
+// onlyTitleWords says s has no digit and no word a release name adds to the
+// title. In doubt it says no.
+func onlyTitleWords(s string) bool {
+	if strings.ContainsAny(s, "0123456789") || len(KnownEditions(s)) > 0 {
+		return false
 	}
-	_, start, _, ok := findShow(strings.ReplaceAll(s, "_", " "), false, show)
-	return ok && start < i
+	return !slices.ContainsFunc(reSeparators.Split(s, -1), func(w string) bool {
+		return isTag(w) || slices.ContainsFunc(strings.FieldsFunc(w, func(r rune) bool { return r == '-' || r == '+' || r == '_' }), func(w string) bool {
+			low := strings.ToLower(w)
+			return isTag(w) || isLangWord(w) || notGroupWords[low] || low == "limited" || low == "nordic"
+		})
+	})
 }
 
 // IsTitleEnd says g is no group but the end of a title with a hyphen: "Man"
 // of "Spider-Man 1080p".
 func IsTitleEnd(name, g string) bool {
-	i := strings.Index(name, "-"+g)
-	return g != "" && i > 0 && !releaseBegan(name, i, false)
+	before, after, ok := strings.Cut(name, "-"+g)
+	return ok && g != "" && before != "" && onlyTitleWords(before) && !rePartOrYear.MatchString(g) &&
+		(after == "" || strings.ContainsAny(after[:1], " ._([{"))
 }
 
 // HasTag says one of the words of s is a quality, source or language tag.

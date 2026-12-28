@@ -16,6 +16,8 @@ func TestReleaseGroupOfAnIDTag(t *testing.T) {
 		{"Man", "Spider-Man 1080p BluRay-GRP", "GRP"},
 		{"Man", "Some.Movie.2010.1080p.WEB.h264-Man", "Man"},
 		{"GRP", "Spider-Man 1080p BluRay", "GRP"}, // an old app knew it
+		{"GRP", "Heat [Bluray-1080p]-GRP", "GRP"},
+		{"GRP", "Naruto - 123-GRP", "GRP"},
 	} {
 		f := File{Group: &c.stored, ReleaseName: &c.name}
 		if got := f.ReleaseGroup(); got != c.want {
