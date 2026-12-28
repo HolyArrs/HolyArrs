@@ -329,11 +329,17 @@
 		if (moreBusy || !served || asks.length >= served.total) return;
 		moreBusy = true;
 		const gen = loadGen;
+		const cards = allAsks.length;
 		try {
-			const r = await readMore((p) => api.get<ListPage>(p), asks.length);
-			if (gen !== loadGen || !r.asks.length) return;
-			const have = new Set(asks.map((a) => a.id));
-			asks = [...asks, ...r.asks.filter((a) => !have.has(a.id))];
+			// A page the tab's own read already carries adds no card, and the scroll would not ask again: read on.
+			do {
+				const r = await readMore((p) => api.get<ListPage>(p), asks.length);
+				if (gen !== loadGen || !r.asks.length) return;
+				const have = new Set(asks.map((a) => a.id));
+				const fresh = r.asks.filter((a) => !have.has(a.id));
+				if (!fresh.length) return;
+				asks = [...asks, ...fresh];
+			} while (allAsks.length === cards && asks.length < served.total);
 		} catch {
 			// The next scroll near the end tries again.
 		} finally {
