@@ -2,6 +2,7 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { COL, COLUMNS, IDS, KEY, MAX_W, MIN_W, OLD_KEY, defaults, dump, load, move, moveVisible, nextSort, toggle as toggleCol, visible, type ColId, type Layout, type SwarmFacet } from './columns.ts';
 import { tick } from 'svelte';
 import { KIND_WORD } from './size.ts';
+import { rowSpan, rowTops } from './rows-window.ts';
 import type { DownloadRow } from '../core/types.ts';
 
 /** What the column grid needs from the page that owns it. */
@@ -28,19 +29,21 @@ export function createColumns(ctx: ColumnsContext) {
 	let vTop = $state(0);
 	let vH = $state(900);
 	let ulTop = $state(0);
-	let rowH = $state(0);
+	// Rows differ in height (a line about disk space, a version tag on a phone), so each keeps its own, read when drawn.
+	// A row not drawn yet counts as the lowest one seen: that only ever goes down, and no height here depends on which
+	// rows are drawn, so reading them cannot move the window back and forth.
+	const heights = new Map<number, number>();
+	let measured = $state(0);
+	let lowest = $state(0);
 	const windowed = $derived(list.length > WINDOW_FROM);
-	const rh = $derived(rowH || (phone ? 65 : 45));
-	const span = $derived.by(() => {
-		const n = list.length;
-		if (!windowed) return { a: 0, b: n };
-		const off = vTop - ulTop;
-		const b = Math.min(n, Math.max(0, Math.ceil((off + vH) / rh)) + OVERSCAN);
-		let a = Math.min(Math.max(0, Math.floor(off / rh) - OVERSCAN), Math.max(0, b - 1));
-		// Start on an even row so the striped rows keep their colours.
-		a -= a % 2;
-		return { a, b };
+	const rh = $derived(lowest || (phone ? 65 : 45));
+	const tops = $derived.by(() => {
+		void measured;
+		return windowed ? rowTops(list.map((r) => r.id), heights, rh) : [0];
 	});
+	const span = $derived(windowed ? rowSpan(tops, vTop - ulTop, vH, OVERSCAN) : { a: 0, b: list.length });
+	const padTop = $derived(windowed ? tops[span.a] : 0);
+	const padBottom = $derived(windowed ? tops[list.length] - tops[span.b] : 0);
 	const shownRows = $derived(windowed ? list.slice(span.a, span.b) : list);
 	function measure() {
 		if (!listEl) return;
@@ -79,21 +82,37 @@ export function createColumns(ctx: ColumnsContext) {
 		ro.observe(el);
 		return () => ro.disconnect();
 	});
-	// Desktop and phone rows differ in height, so read it from a drawn row.
+	// Desktop and phone rows differ in height, so a change between them starts over.
+	let measuredPhone = false;
 	$effect(() => {
 		void shownRows;
-		void phone;
+		const narrow = phone;
 		if (!windowed || !ulEl) return;
 		tick().then(() => {
-			const h = ulEl?.querySelector<HTMLElement>('.drow')?.offsetHeight;
-			if (h && h !== rowH) rowH = h;
+			let changed = narrow !== measuredPhone;
+			if (changed) {
+				measuredPhone = narrow;
+				heights.clear();
+				lowest = 0;
+			}
+			for (const el of ulEl?.querySelectorAll<HTMLElement>(':scope > .drow') ?? []) {
+				const id = Number(el.dataset.dlId);
+				const h = el.offsetHeight;
+				const was = heights.get(id);
+				// A pixel either way is rounding, or the line the last drawn row goes without.
+				if (!h || (was !== undefined && Math.abs(was - h) <= 1)) continue;
+				heights.set(id, h);
+				if (!lowest || h < lowest) lowest = h;
+				changed = true;
+			}
+			if (changed) measured++;
 		});
 	});
 	/** Scrolls a row that is not drawn into the window, so it can be focused. */
 	function reveal(i: number) {
 		if (!windowed || !listEl || (i >= span.a && i < span.b)) return;
 		measure();
-		listEl.scrollTop = Math.max(0, ulTop + i * rh - vH / 2);
+		listEl.scrollTop = Math.max(0, ulTop + tops[i] - vH / 2);
 		vTop = listEl.scrollTop;
 	}
 	let gap = $state(10);
@@ -496,10 +515,10 @@ export function createColumns(ctx: ColumnsContext) {
 		set vH(v) { vH = v; },
 		get ulTop() { return ulTop; },
 		set ulTop(v) { ulTop = v; },
-		get rowH() { return rowH; },
-		set rowH(v) { rowH = v; },
 		get windowed() { return windowed; },
 		get rh() { return rh; },
+		get padTop() { return padTop; },
+		get padBottom() { return padBottom; },
 		get span() { return span; },
 		get shownRows() { return shownRows; },
 		get measure() { return measure; },
