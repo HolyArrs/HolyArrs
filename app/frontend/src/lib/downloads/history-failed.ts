@@ -14,16 +14,14 @@ const whys: [RegExp, FailedWhy][] = [
 	[/^subtitle_/, 'subs']
 ];
 
-// The importer's own reasons for a file whose picture is smaller than its name claimed: the short form, and the measured
-// form that names the frame and which name made the claim. A pack file may add the step it really is and the Pick rules
-// that leave it out; that rules name is the person's own words, so anything may stand between its quotes.
-const shortSaid = /^file is \d{3,4}p, name said \d{3,4}p$/;
-const measuredSaid = /^file is \d{3,4}p \(\d{2,5}x\d{2,5}(?:, shown as \d{2,5}x\d{2,5})?\), (?:the Release|its file) name said \d{3,4}p(?:; as [^;"]+ it is not allowed by the Pick rules "[\s\S]*")?$/;
+// How the importer starts every reason for a picture smaller than its name claimed: "file is 720p, name said 1080p",
+// "file is 1440p (2560x1440), the Release name said 2160p", with or without the Pick rules after it.
+const sizeSaid = /^file is \d+p\b.*\bname said \d+p\b/;
 
 /** True when an import_rejected reason says the file was not the size its name said. Other reasons, and missing or odd data, are not. */
 export function nameMismatch(e: Pick<EventRecord, 'Kind' | 'Data'>): boolean {
 	const reason = e.Kind === 'import_rejected' ? e.Data?.reason : undefined;
-	return typeof reason === 'string' && (shortSaid.test(reason) || measuredSaid.test(reason));
+	return typeof reason === 'string' && sizeSaid.test(reason);
 }
 
 const importOf = (e: EventRecord) => (typeof e.Data?.import_id === 'number' && e.Data.import_id > 0 ? e.Data.import_id : 0);

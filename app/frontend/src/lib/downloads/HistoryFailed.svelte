@@ -67,17 +67,16 @@
 		<span class="d" aria-hidden="true"></span>
 		<b>{t(total === 1 ? 'downloads.hfail.one' : 'downloads.hfail.many', { n: total })}</b>
 		<span class="why">{groups.map((g) => `${g.why.label} ${g.n}`).join(' · ')}</span>
-		<span class="sp"></span>
 		{#if !already}<Button variant="secondary" size="sm" iconAfter="chevronRight" data-testid="history-show-failed" onclick={show}>{t('downloads.hfail.show')}</Button>{/if}
 	</section>
 {/if}
 
 <style>
-	.fs { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 18px; padding: 0 14px; border-radius: 14px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
+	.fs { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 18px; padding: 8px 14px; border-radius: 14px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	.d { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--fail); }
 	b { flex: none; font: 600 15px/1.2 var(--font-ui); color: var(--text); white-space: nowrap; }
-	.why { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
-	.sp { flex: 1; }
-	.fs > :global(.ui-btn) { flex: none; border-radius: var(--r-btn); }
-	@media (max-width: 767px) { .why { display: none; } }
+	.why { min-width: 0; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
+	.fs > :global(.ui-btn) { flex: none; margin-inline-start: auto; border-radius: var(--r-btn); }
+	/* A phone has no room beside the count, so the reasons take their own line under it. */
+	@media (max-width: 767px) { .fs { flex-wrap: wrap; row-gap: 6px; } .why { order: 1; flex: 1 0 100%; } }
 </style>

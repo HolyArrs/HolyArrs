@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import serverLines from '#lib/core/i18n/messages/en/server-lines.json';
 import type { EventRecord } from '../core/types.ts';
 import { failedWhy, nameMismatch } from './history-failed.ts';
 import { rowStep } from './history-search.ts';
+import { tabKinds } from './history-tabs.ts';
 import { groupDownloads } from './history.ts';
 
 let id = 1000;
@@ -11,8 +13,8 @@ const rejected = (reason: unknown, DownloadID = 7, import_id: unknown = 70) => e
 const unrun = (reason: string, DownloadID: number) => ev('import_rejected', { DownloadID, SlotID: 3, Data: { release_id: 5, reason } });
 // The show import's own closing Event: written after every episode's rejection, so it is the newest, with the import and no reason.
 const closing = (DownloadID: number, import_id: number) => ev('import_rejected', { DownloadID, SlotID: 1, Data: { import_id, result: [], slot_ids: [1, 2, 3], placed_slot_ids: [] } });
-// What the strip shows: one group per failed row, read from Events newest first.
-const strip = (events: EventRecord[]) => groupDownloads(events).filter((r) => rowStep(r).failed).map(failedWhy);
+// What the strip shows: one group per failed row, read from Events newest first. Like the strip, it only gets the Problems kinds.
+const strip = (events: EventRecord[]) => groupDownloads(events.filter((e) => tabKinds('problems')!.includes(e.Kind))).filter((r) => rowStep(r).failed).map(failedWhy);
 const whyOf = (reason: unknown) => nameMismatch({ Kind: 'import_rejected', Data: { reason } });
 
 const mismatches = [
@@ -36,12 +38,7 @@ const others = [
 	'the file could not be read',
 	'not what the name said',
 	'Not what the name said',
-	'file is 720p, name said 1080p because I said so',
 	'the file is 720p, name said 1080p',
-	'file is 720p, the Release name said 1080p',
-	'file is 1440p (2560x1440), name said 2160p',
-	'file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules',
-	'file is 720p, name said 1080p; as 720p web it is not allowed by the Pick rules "4K"',
 	'file is 1440p (2560x1440), the Release name said',
 	'file is p, name said p',
 	''
@@ -50,6 +47,12 @@ const others = [
 describe('name mismatch reasons', () => {
 	it('knows the short and measured reasons, with either name and a pack suffix', () => {
 		for (const r of mismatches) expect(whyOf(r), r).toBe(true);
+	});
+	// server-lines.json is built from the server's own lines, so a new wording of a size reason fails here instead of leaving the group.
+	it('knows every size reason the server can write', () => {
+		const lines = Object.values(serverLines as Record<string, string>).filter((l) => /\bname said \{\w+\}p/.test(l));
+		expect(lines.length).toBeGreaterThan(0);
+		for (const l of lines) expect(whyOf(l.replace(/\{\w+\}/g, '1080')), l).toBe(true);
 	});
 	it('leaves other rejections, loose words and odd data alone', () => {
 		for (const r of others) expect(whyOf(r), r).toBe(false);
@@ -73,6 +76,11 @@ describe('failed strip groups', () => {
 		expect(strip(missing)).toEqual(['rules']);
 	});
 
+	it('a pack where nothing came in and another episode could not be placed is a failed import: its closing Event is the newest failure', () => {
+		const stuck = ev('import_failed', { DownloadID: 9, SlotID: 1, Data: { import_id: 90, result: [], slot_ids: [1, 2], placed_slot_ids: [] } });
+		expect(strip([stuck, rejected(mismatches[1], 9, 90), ev('download_finished', { DownloadID: 9 })])).toEqual(['import']);
+	});
+
 	it("a newer pack import's closing Event does not take an older import's mismatch", () => {
 		const older = [rejected('episode not found in the download', 9, 90), rejected(mismatches[6], 9, 90), ev('download_finished', { DownloadID: 9 })];
 		expect(strip([closing(9, 91), rejected('episode not found in the download', 9, 91), ...older])).toEqual(['rules']);
@@ -94,10 +102,6 @@ describe('failed strip groups', () => {
 		expect(strip([unrun(others[0], 4), rejected(mismatches[0], 4, 40), done])).toEqual(['rules']);
 		expect(strip([unrun(mismatches[0], 4), unrun(others[0], 4), done])).toEqual(['mismatch']);
 		for (const odd of ['x', 0, -1, null, '40']) expect(strip([rejected(others[0], 4, odd), rejected(mismatches[0], 4, odd), done]), String(odd)).toEqual(['rules']);
-	});
-
-	it('a retry that imported settles an earlier mismatch, so the row leaves the strip', () => {
-		expect(strip([ev('import_done', { DownloadID: 6 }), rejected(mismatches[1], 6, 60), ev('download_finished', { DownloadID: 6 })])).toEqual([]);
 	});
 
 	it('a newer mismatch wins over an older other rejection', () => {

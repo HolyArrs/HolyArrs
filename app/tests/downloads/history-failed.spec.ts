@@ -40,3 +40,16 @@ test('the failed strip groups files that were not what the name said on their ow
 	await expect(strip.locator('.why')).toHaveText('Not what the name said 3 · No copy met your rules 2 · Import failed 1');
 	await expect(page.getByTestId('history-row').first()).toBeVisible();
 });
+
+test('a phone shows why the week failed, in full and without a sideways scroll', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await signIn(page, owner());
+	await page.route('**/api/v1/events?*', (route) => route.fulfill({ json: { events, total: events.length } }));
+	await page.goto('/downloads/history');
+	const why = page.getByTestId('history-failed').locator('.why');
+	await expect(why).toBeVisible();
+	await expect(why).toContainText('Not what the name said 3');
+	expect(await why.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+	await expect(page.getByTestId('history-show-failed')).toBeInViewport();
+});
