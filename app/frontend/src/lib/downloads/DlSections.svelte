@@ -718,6 +718,8 @@
 	@media (min-width: 641px) {
 		.app { --dl-gutter: 40px; }
 		.hdr { padding-left: 36px; }
+		/* The tabs and filter chips start at the table's edge; 1px keeps the tab group's outline. */
+		.tabrow, .lchips { padding-inline: 1px; }
 		.body { padding: 14px 40px 0; }
 	.hdr { position: relative; z-index: 6; min-height: var(--topbar); box-sizing: border-box; padding-block: 0; border-bottom: 1px solid var(--line); }
 	.hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
