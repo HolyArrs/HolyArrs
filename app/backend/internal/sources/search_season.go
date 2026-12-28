@@ -171,6 +171,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	}
 	words := searchWords(r)
 	withWords(&ti, words)
+	if !show {
+		if err := s.lookPastPart(ctx, part.ID, ver.ID, by); err != nil {
+			return err
+		}
+	}
 	set, err := s.loadShow(ctx, ti, ver)
 	if err != nil {
 		return err
@@ -393,7 +398,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return err
 	}
 	// Nothing to take: now the kept-back Sources are asked too.
-	if !show && len(picks) == 0 {
+	if !show && onlyWaiting(picks, vs) {
 		kept, err := ask(askKept)
 		if err != nil {
 			return err

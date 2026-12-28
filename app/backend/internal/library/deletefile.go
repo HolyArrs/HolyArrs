@@ -152,6 +152,7 @@ func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileI
 	if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
 		return p, err
 	}
+	ctx = context.WithoutCancel(ctx) // the file has gone by now
 	// The episodes the file held, named for hooks, alerts and media
 	// servers, read before its Slots are emptied.
 	var items []int64

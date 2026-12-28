@@ -13,7 +13,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
+	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -37,6 +37,9 @@
 	let scanning = $state(false);
 	let job = $state<JobView | null>(null);
 	let plan = $state<AdoptPlan | null>(null);
+	let tidyFailed = $state<TidyResult['failed']>([]);
+	/** A tidy or its undo is moving files: no scan starts, it would show places from before. */
+	let tidying = $state(false);
 	/** The movie (TMDB id) or show ("<source>:<id>") chosen for each folder. */
 	let sel = $state<Record<string, string>>({});
 	/** Movies, shows or artists picked by a lookup, by id, to show what was chosen. */
@@ -354,8 +357,17 @@
 		);
 	}
 
-	async function scan(after = '') {
-		if (!folderId) return;
+	// Scans the tidied folder again, also when another one was picked by then.
+	function rescanTidied() {
+		folderId = plan?.library_folder_id ?? folderId;
+		tidying = false;
+		void scan('', true);
+	}
+
+	// tidied: the scan right after a tidy or its undo keeps the list of the files that stayed.
+	async function scan(after = '', tidied = false) {
+		if (!folderId || tidying) return;
+		if (!tidied) tidyFailed = [];
 		scanFrom = after;
 		retryFrom = null;
 		cut = null;
@@ -544,13 +556,13 @@
 		<div class="row pick">
 			<div class="field grow">
 				<label for="lf">{t('library.import.libraryFolder')}</label>
-				<select id="lf" class="input" bind:value={folderId} disabled={scanning || adopting}>
+				<select id="lf" class="input" bind:value={folderId} disabled={scanning || adopting || tidying}>
 					{#each folders as f (f.id)}<option value={f.id}
 							>{f.kind === 'show' ? t('library.import.showsPrefix') : f.kind === 'music' ? t('library.import.musicPrefix') : ''}{f.label ? `${f.label} (${f.path})` : f.path}</option
 						>{/each}
 				</select>
 			</div>
-			<Button variant="primary" icon="search" onclick={() => scan()} disabled={adopting || !folderId} busy={scanning}>{t('library.byHand.scan')}</Button>
+			<Button variant="primary" icon="search" onclick={() => scan()} disabled={adopting || tidying || !folderId} busy={scanning}>{t('library.byHand.scan')}</Button>
 		</div>
 		{#if cut && !plan && !results && !scanning}
 			{@const cutFlat = !!folders.find((f) => f.id === cut?.lf)?.flat}
@@ -606,7 +618,7 @@
 					</li>
 				{/each}
 			</ul>
-			<div class="row end">{#if retryFrom !== null}<Button variant="primary" onclick={() => scan(retryFrom ?? '')} disabled={scanning || adopting} data-testid="adopt-scan-again">{t('library.import.scanAgain')}</Button>{:else if restFrom}<Button onclick={() => scan(restFrom)} disabled={scanning || adopting}>{t('library.import.scanRest')}</Button>{/if}<Button href={to('/library')}>{t('library.import.goLibrary')}</Button></div>
+			<div class="row end">{#if retryFrom !== null}<Button variant="primary" onclick={() => scan(retryFrom ?? '')} disabled={scanning || adopting || tidying} data-testid="adopt-scan-again">{t('library.import.scanAgain')}</Button>{:else if restFrom}<Button onclick={() => scan(restFrom)} disabled={scanning || adopting || tidying}>{t('library.import.scanRest')}</Button>{/if}<Button href={to('/library')}>{t('library.import.goLibrary')}</Button></div>
 		</section>
 	{/if}
 
@@ -622,13 +634,13 @@
 			</p>
 			{#if fail}<p class="notice bad" role="alert" data-testid="scan-warning">{t(fail.all ? 'library.import.lookFailAll' : 'library.import.lookFailSome', { n: fail.n.toLocaleString(appLocale()), total: fail.of.toLocaleString(appLocale()) })}</p>
 			{:else if plan.warning}<p class="notice bad" role="alert" data-testid="scan-warning">{serverWords(plan.warning)}</p>{/if}
-			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} onDone={() => scan()} />{/if}
+			{#if plan.kind !== 'show' && plan.kind !== 'music'}<TidyFolders folderId={plan.library_folder_id} loose={plan.loose_movies ?? 0} looseTop={plan.loose_top ?? 0} suggestFlat={!!plan.suggest_flat} bind:failed={tidyFailed} bind:busy={tidying} onDone={rescanTidied} />{/if}
 			{#if !plan.folders.length}<p class="notice">{t(importKey('noFolders', flat), { word: w })}</p>{/if}
 			{#if plan.more && (plan.partial || !fail?.every)}
 				<div class="notice" data-testid="scan-more">
 					{#if plan.partial}<p class="small"><Isolated text={t('library.import.stopped', { next: ltr(plan.next ?? '') })} /></p>{/if}
 					{#if plan.folders.some(canAdopt)}<p class="small">{t('library.import.partNext')}</p>{/if}
-					<Button onclick={() => scanRest(plan?.next ?? '')} disabled={scanning || adopting}>{t('library.import.scanRest')}</Button>
+					<Button onclick={() => scanRest(plan?.next ?? '')} disabled={scanning || adopting || tidying}>{t('library.import.scanRest')}</Button>
 				</div>
 			{/if}
 			{#if plan.folders.length}
@@ -663,7 +675,7 @@
 					<span><b>{t('library.import.follow')}</b><br /><span class="hint">{t('library.import.followHint')}</span></span>
 				</label>
 				<span class="small muted">{t('library.byHand.ticked', { n: picks.length.toLocaleString(appLocale()) })}</span>
-				<Button variant="primary" onclick={adopt} disabled={!picks.length} busy={adopting}>
+				<Button variant="primary" onclick={adopt} disabled={!picks.length || tidying} busy={adopting}>
 					{t(picks.length === 1 ? 'library.import.adoptOne' : 'library.import.adoptMany', { n: picks.length.toLocaleString(appLocale()), word: w, words: ws })}
 				</Button>
 			</div>

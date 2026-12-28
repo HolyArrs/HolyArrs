@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -175,7 +176,7 @@ func (f missingFilter) from() string {
 	ph := strings.TrimSuffix(strings.Repeat("?, ", len(f.States)), ", ")
 	return ` FROM slots s JOIN items i ON i.id = s.item_id JOIN versions v ON v.id = s.version_id
 		JOIN titles t ON t.id = i.title_id
-		WHERE s.state IN (` + ph + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active'
+		WHERE (s.state IN (` + ph + `)` + f.limitHeld() + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active'
 		AND ` + free + `
 		AND NOT ` + mediafiles.LookOnlySQL + `
 		AND NOT (t.kind = 'artist' AND t.id IN (SELECT json_extract(j.subject, '$.id') FROM jobs j WHERE j.kind = 'refresh_title' AND j.state IN ('queued', 'running') AND j.dedupe_key LIKE '%:match'))
@@ -183,6 +184,21 @@ func (f missingFilter) from() string {
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
 			OR (? AND t.kind = 'artist' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL)))`
+}
+
+// limitHeld adds the Slots of the states asked for that wait only for a Source's
+// picks limit, since another Source may have what they want.
+func (f missingFilter) limitHeld() string {
+	file := ""
+	switch missing, better := slices.Contains(f.States, "wanted"), slices.Contains(f.States, "better_wanted"); {
+	case missing && !better:
+		file = " AND s.file_id IS NULL"
+	case better && !missing:
+		file = " AND s.file_id IS NOT NULL"
+	case !missing:
+		return ""
+	}
+	return " OR " + mediafiles.LimitWaitSQL + file
 }
 
 func (f missingFilter) args(shows, music bool) []any {
@@ -249,7 +265,8 @@ type packWindowSlot struct {
 // packWindowSlots lists the Slots of such shows that a missing search with f
 // can list, in episode order.
 func packWindowSlots(ctx context.Context, db *sql.DB, f missingFilter, shows bool, held []int64) ([]packWindowSlot, error) {
-	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id, s.state`+f.from()+notHeld(held)+`
+	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id,
+		CASE WHEN s.state <> 'held' THEN s.state WHEN s.file_id IS NULL THEN 'wanted' ELSE 'better_wanted' END`+f.from()+notHeld(held)+`
 		AND t.kind = 'show' AND t.pack_window > 0 ORDER BY t.id, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id`, f.args(shows, false)...)
 	if err != nil {
 		return nil, err
@@ -295,6 +312,32 @@ func packComingSlots(ctx context.Context, db *sql.DB) (map[int64]bool, error) {
 type missingSlot struct {
 	id, part, ver int64
 	kind          string
+	held          bool // it waits only for a Source's picks limit
+}
+
+// limitWaitsOf lists the Slots of a season or album in one Version that wait
+// only for a Source's picks limit.
+func limitWaitsOf(ctx context.Context, q database.Lister, partID, versionID int64) ([]missingSlot, error) {
+	rows, err := q.QueryContext(ctx, "SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.part_id = ? AND s.version_id = ? AND "+mediafiles.LimitWaitSQL, partID, versionID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []missingSlot
+	for rows.Next() {
+		sl := missingSlot{part: partID, ver: versionID, held: true}
+		if err := rows.Scan(&sl.id); err != nil {
+			return nil, err
+		}
+		out = append(out, sl)
+	}
+	return out, rows.Err()
+}
+
+// slotPartTx is the season or album a Slot belongs to, 0 for a movie.
+func slotPartTx(tx *sql.Tx, slotID int64) (part int64, err error) {
+	err = tx.QueryRow("SELECT COALESCE(i.part_id, 0) FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?", slotID).Scan(&part)
+	return part, err
 }
 
 // missingSlots lists the Slots to search, least recently searched first, up
@@ -302,7 +345,7 @@ type missingSlot struct {
 // (given as id text) because their own search covers them, and the Slots in
 // held, which their own search would skip.
 func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, held []int64, limit int) ([]missingSlot, error) {
-	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id` + f.from()
+	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id, s.state = 'held'` + f.from()
 	if len(skipTitles) > 0 {
 
 		// Their own search covers them, so the cap goes to the rest.
@@ -321,7 +364,7 @@ func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music
 	var out []missingSlot
 	for rows.Next() {
 		var s missingSlot
-		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver); err != nil {
+		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver, &s.held); err != nil {
 			return nil, err
 		}
 		out = append(out, s)

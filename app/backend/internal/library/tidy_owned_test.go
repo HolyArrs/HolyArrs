@@ -3,10 +3,12 @@ package library
 import (
 	"context"
 	"database/sql"
+	"os"
 	"path/filepath"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -55,6 +57,19 @@ func TestTidyLeavesLibraryMoviesInACollectionFolder(t *testing.T) {
 	}
 }
 
+// adoptThenLose adopts Dune from its file, whose file is then no longer on disk.
+func adoptThenLose(t *testing.T, s *database.Store, lf mediafiles.LibraryFolder, a Adoption) {
+	t.Helper()
+	at := filepath.Join(lf.Path, filepath.FromSlash(a.File))
+	writeFile(t, at, "dune")
+	if _, err := AddMovie(context.Background(), s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &a}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(at); err != nil {
+		t.Fatal(err)
+	}
+}
+
 // Another file of the Library's movie with the same name stays too, with the
 // files named after both, also while the Library's own file is marked missing.
 func TestTidyLeavesAnotherCopyOfALibraryMovie(t *testing.T) {
@@ -65,9 +80,7 @@ func TestTidyLeavesAnotherCopyOfALibraryMovie(t *testing.T) {
 	for _, rel := range []string{"Dune Part Two (2024).mkv", "Dune Part Two (2024).nfo", "Alien (1979).mkv", "Heat (1995).mkv"} {
 		writeFile(t, at("Marvel/"+rel), rel)
 	}
-	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{FolderName: "Marvel", SharedFolder: true, File: "Marvel/Dune Part Two (2024).mp4", Size: 1}}, nil, now, domain.System); err != nil {
-		t.Fatal(err)
-	}
+	adoptThenLose(t, s, lf, Adoption{FolderName: "Marvel", SharedFolder: true, File: "Marvel/Dune Part Two (2024).mp4", Size: 1})
 	p, err := PlanTidy(ctx, s.Read(), lf.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -153,9 +166,7 @@ func TestLooseTopLeavesOutAnotherCopy(t *testing.T) {
 	for _, n := range []string{"Dune Part Two (2024).mkv", "Alien (1979).mkv", "Heat (1995).mkv"} {
 		writeFile(t, filepath.Join(lf.Path, n), n)
 	}
-	if _, err := AddMovie(ctx, s, dune, AddOptions{LibraryFolderID: lf.ID, Adopt: &Adoption{File: "Dune Part Two (2024).mp4", Size: 1}}, nil, now, domain.System); err != nil {
-		t.Fatal(err)
-	}
+	adoptThenLose(t, s, lf, Adoption{File: "Dune Part Two (2024).mp4", Size: 1})
 	a, err := PlanAdopt(ctx, s.Read(), adoptTMDB, lf.ID)
 	if err != nil {
 		t.Fatal(err)

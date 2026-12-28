@@ -143,7 +143,7 @@ export function packWindowValue(n: number): number {
 	return Math.min(10, Math.max(1, Math.round(n)));
 }
 
-// Why a chosen episode is still waiting (for example no Downloader has taken the Release yet).
+// Why a found episode is still waiting: no Downloader has taken the Release yet, or it is held (a delay, an indexer's pick limit).
 export function chosenWhy(s: { state: string; reason?: string } | undefined): string {
-	return s?.state === 'chosen' && s.reason ? s.reason : '';
+	return (s?.state === 'chosen' || s?.state === 'held') && s.reason ? s.reason : '';
 }

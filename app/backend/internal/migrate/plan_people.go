@@ -515,7 +515,11 @@ func (b *builder) leftBehind(s *Snapshot) {
 	for i, l := range s.AppLinks {
 		b.not(GroupOther, b.from("app_links", i), l.Name, "HolyArrs is one app; it needs no links between its parts")
 	}
-	for i := range s.AppProfiles {
+	for i, p := range s.AppProfiles {
+		if from := b.from("app_profiles", i); profileCameOver(s, p) {
+			b.p.Mapped = append(b.p.Mapped, from)
+			continue
+		}
 		b.not(GroupOther, b.from("app_profiles", i), "sync profile", "HolyArrs is one app; nothing is synced between apps")
 	}
 }

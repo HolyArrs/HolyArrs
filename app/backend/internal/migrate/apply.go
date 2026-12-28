@@ -497,6 +497,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			if res, detail = r.one(g.Name, it); r.ids.lastTurn && res != ResFailed {
 				detail += mergedNote
 			}
+			detail += r.keptOwnLimits(it, res)
 		}
 		if r.deferred && at < 0 && res == ResFailed {
 			again = append(again, later{it, len(r.rep.Lines)})

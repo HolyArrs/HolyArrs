@@ -118,6 +118,7 @@
 	"sources.groups.download": "Download",
 	"sources.groups.sent": "Sent",
 	"sources.groups.sentTo": "Sent to {name}",
+	"sources.groups.waits": "Waiting for the indexer's pick limit, tried again {date}",
 	"sources.sites.category": "Category",
 	"sources.sites.languages": "Languages",
 	"sources.sites.language": "Language",

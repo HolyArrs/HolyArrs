@@ -3,7 +3,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { bitrateWords } from './title-page.ts';
-	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort } from './releases.ts';
+	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort, withForced, overLimit } from './releases.ts';
 	import ReleaseTags from './ReleaseTags.svelte';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
@@ -159,8 +159,8 @@
 		}
 	}
 	async function choose(r: ReleaseView) {
-		// A forced pick needs a second click to confirm.
-		if (r.needs_force && confirmId !== r.id) return void (confirmId = r.id);
+		// A forced pick needs a second click to confirm. For a title not added yet the server can't ask later, so its limit is asked here.
+		if ((r.needs_force || (check && overLimit(r))) && confirmId !== r.id) return void (confirmId = r.id);
 		busyId = r.id;
 		try {
 			if (check) {
@@ -169,7 +169,7 @@
 				return;
 			}
 			// Send the Slot the sheet was opened for; with none, the server picks the Version whose rules the Release fits.
-			const body: Record<string, unknown> = { force: r.needs_force };
+			const body: Record<string, unknown> = { force: r.needs_force || confirmId === r.id }; // the list may have been read again since the question
 			if (typeof scope?.body.slot_id === 'number') body.slot_id = scope.body.slot_id;
 			const ch = await api.post<Choice>(`/releases/${r.id}/choose`, body);
 			chosenToast(ch);
@@ -179,6 +179,7 @@
 			// The server can demand force even when the row did not say so.
 			if (e instanceof ApiError && e.status === 409 && e.body.needs_force) {
 				r.needs_force = true;
+				r.reasons = withForced(r.reasons, e.body.reasons);
 				confirmId = r.id;
 			} else toasts.push(t('mediafiles.releaseSheet.sendFailed'), 'fail', { body: message(e) });
 		} finally {

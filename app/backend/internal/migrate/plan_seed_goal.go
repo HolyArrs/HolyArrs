@@ -263,10 +263,10 @@ func seedNumber(v any) (float64, bool) {
 	return f, err == nil && !math.IsNaN(f)
 }
 
-// flatSeedSettings copies the seeding goal a backup keeps in a nested object
+// flatSeedSettings copies the seeding goal and limits a backup keeps in a nested object
 // to the dotted names the API gives it ("seedCriteria.seedRatio").
 func flatSeedSettings(set map[string]any) {
-	for _, group := range []string{"seedCriteria", "torrentBaseSettings"} {
+	for _, group := range []string{"seedCriteria", "torrentBaseSettings", "baseSettings"} {
 		m, _ := anyKey(set, group).(map[string]any)
 		for k, v := range m {
 			set[group+"."+k] = v

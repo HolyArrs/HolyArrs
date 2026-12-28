@@ -93,6 +93,7 @@ func (s *Searcher) Register(q *jobs.Queue) {
 	q.Handle(jobs.KindSearchSeason, s.givesTurn(s.HandleSeason))
 	q.Handle(jobs.KindSearchAlbum, s.givesTurn(s.HandleAlbum))
 	q.Handle(jobs.KindReleaseCheck, s.HandleCheck)
+	q.Handle(jobs.KindSendGroup, s.HandleSendGroup)
 }
 
 // HandleFeed reads the newest Releases of every feed Source, matches them to Titles whose Slots want one, judges them per Slot, and chooses or holds the best.
@@ -349,6 +350,12 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 				name := cands[w].item.Title
 				if err := s.settleChosen(guarded(ctx, vs[w]), c.sl.ID, ids[w], name, by); errors.Is(err, ErrBusy) {
 					continue
+				} else if sourceFull(err) != nil {
+					if err := s.holdFull(ctx, err, []int64{c.sl.ID}, ids[w], name, by); err != nil {
+						return err
+					}
+					held++
+					continue
 				} else if err != nil {
 					return err
 				}
@@ -369,8 +376,8 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 					return err
 				}
 				held++
-				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(map[string]any{"release_id": ids[w]}, c.note))
-				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+				s.addEvent(ctx, by, &jobID, c.ti.ID, c.sl.ID, EventReleaseHeld, "Feed check holding "+name, noted(heldData(ids[w], vs[w]), c.note))
+				s.publish("slot", map[string]any{"id": c.sl.ID, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[w])})
 			}
 		}
 		if !judgedMovie {
@@ -399,7 +406,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
-// ProbeGrabHeld reports whether the scheduled held-Release Job can change a Slot: a held Release's wait is over, or a Slot is held only for a stall hold (grabHeld frees those). It finds nothing while the Sources part is off.
+// ProbeGrabHeld reports whether the scheduled held-Release Job can change a Slot: a held Release's wait is over, a Slot is held only for a stall hold (grabHeld frees those), or a Source at its picks limit has room again. It finds nothing while the Sources part is off.
 func (s *Searcher) ProbeGrabHeld(ctx context.Context, now time.Time) (bool, any, error) {
 	if !s.on() {
 		return false, nil, nil
@@ -408,8 +415,11 @@ func (s *Searcher) ProbeGrabHeld(ctx context.Context, now time.Time) (bool, any,
 	if err != nil || due {
 		return due, nil, err
 	}
-	holds, err := s.stallOnlyHolds(ctx, now.UTC())
-	return len(holds) > 0, nil, err
+	if holds, err := s.stallOnlyHolds(ctx, now.UTC()); err != nil || len(holds) > 0 {
+		return len(holds) > 0, nil, err
+	}
+	room, err := s.limitHoldsWithRoom(ctx, now.UTC())
+	return len(room) > 0, nil, err
 }
 
 // HandleGrabHeld chooses every Held Release whose wait is over.
@@ -527,6 +537,9 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	held = append(held, later...)
 	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, held, limit)
 	if err != nil {
+		return err
+	}
+	if list, err = s.lookPastLimit(ctx, list, jobActor(r)); err != nil {
 		return err
 	}
 	ids := make([]int64, 0, len(list))

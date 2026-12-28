@@ -82,7 +82,7 @@ func (r *run) source(it Item) (string, string) {
 	local := false
 	prio := s.Priority
 	in := sources.Input{Name: it.Name, Format: s.Format, Protocol: s.Protocol, URL: s.URL, Kinds: s.Kinds, Categories: s.Categories,
-		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local}
+		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Limits: s.Limits, Priority: &prio, AllowLocal: &local}
 	if s.SeedGoal != nil {
 		// Added to any limits already set, not put in their place.
 		limits := domain.SourceLimits{}
