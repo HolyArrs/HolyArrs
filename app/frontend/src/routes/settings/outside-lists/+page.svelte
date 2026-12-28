@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { rulesFolder } from '#lib/mediafiles/index.ts';
-	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
+	import { firstField } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -9,6 +9,7 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import Words from '#lib/ui/Words.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -38,6 +39,9 @@
 
 	// The list form, for a new list (editId null) or a change.
 	let formOpen = $state(false);
+	// The form keeps its words while the sheet closes.
+	let shown = $state(false);
+	const savedName = $derived(lists.find((l) => l.id === editId)?.name ?? '');
 	let editId = $state<number | null>(null);
 	let name = $state('');
 	let kind = $state('tmdb_list');
@@ -159,7 +163,7 @@
 		newSeasons = l?.new_seasons || 'all';
 		enabled = l?.enabled ?? true;
 		hours = l?.sync_every_hours ?? 12;
-		formOpen = true;
+		formOpen = shown = true;
 	}
 
 	/** Switches between a movie and a show list; folder and Pick rules start over. */
@@ -172,6 +176,7 @@
 
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
+		if (!formOpen) return;
 		formError = '';
 		saving = true;
 		const body = {
@@ -373,13 +378,14 @@
 
 <PageHeader title={t('core.settings.outsideLists.label')}>
 	{#snippet actions()}
-		{#if !formOpen && loaded && hasData && lists.length}<Button icon="plus" variant="primary" type="button" onclick={() => openForm()}>{t('settings.outsideLists.add')}</Button>{/if}
+		{#if loaded && hasData && lists.length}<Button icon="plus" variant="primary" type="button" onclick={() => openForm()}>{t('settings.outsideLists.add')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 
-{#if formOpen}
-	<form class="sc-form" use:editForm={editId} onsubmit={save} aria-label={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name })}>
-		<SettingsCard title={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name })}>
+<Sheet bind:open={formOpen} keepTyped title={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name: savedName })} placement="center" size="lg" onclose={() => (shown = false)}>
+{#if shown}
+	<form class="sc-form" use:firstField onsubmit={save} aria-label={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name: savedName })}>
+		<SettingsCard title={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name: savedName })}>
 			<Field id="ol-name" label={t('settings.outsideLists.name')}>
 				<input id="ol-name" class="input" bind:value={name} maxlength="80" required placeholder={t('settings.outsideLists.nameExample')} />
 			</Field>
@@ -482,6 +488,7 @@
 		</SettingsCard>
 	</form>
 {/if}
+</Sheet>
 
 {#if !loaded}
 	<SkSettings rows={2} />
@@ -489,12 +496,12 @@
 	<LoadError hasData={false} message={error} onretry={load} />
 {:else}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
-	{#if lists.length === 0 && !formOpen}
+	{#if lists.length === 0}
 		<EmptyState icon="inbox" title={t('settings.outsideLists.none')} text={t('settings.outsideLists.noneText')} action={{ label: t('settings.outsideLists.add'), onclick: () => openForm(), icon: 'plus' }} />
 	{:else if lists.length}
-		<ul class="card rows lists-card" aria-label={t('settings.outsideLists.title')}>
-			{#each withoutEditing(lists, formOpen ? editId : null) as l (l.id)}
-				<li class="list" data-testid="outside-list" data-edit-row={l.id}>
+		<ul class="rows lists-card item-cards" aria-label={t('settings.outsideLists.title')}>
+			{#each lists as l (l.id)}
+				<li class="list item-card" data-testid="outside-list">
 					<div class="grow">
 						<div class="row" style="gap: var(--s-2)">
 							<b>{l.name}</b>
@@ -515,9 +522,9 @@
 						{/if}
 						{#if l.last_error}<p class="small bad-text" role="status">{l.last_error}</p>{/if}
 					</div>
-					<div class="row acts">
+					<div class="row acts item-acts">
 						<Button icon="refresh" type="button" onclick={() => syncNow(l)} disabled={busyId === l.id || !l.enabled} aria-busy={busyId === l.id}>{t('settings.outsideLists.readNow')}</Button>
-						<Button type="button" data-edit-change onclick={() => openForm(l)}>{t('settings.outsideLists.changeButton')}</Button>
+						<Button type="button" onclick={() => openForm(l)}>{t('settings.outsideLists.changeButton')}</Button>
 						<Button type="button" onclick={() => remove(l)} disabled={busyId === l.id}>{t('settings.outsideLists.remove')}</Button>
 					</div>
 				</li>

@@ -30,6 +30,8 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 		{SlotNeedsADecision, SlotSearching}, {SlotNeedsADecision, SlotChosen}, {SlotNeedsADecision, SlotBetterWanted}, {SlotNeedsADecision, SlotInLibrary},
 		// Stage 4.2.1: a pack that did not hold an episode.
 		{SlotImporting, SlotWanted}, {SlotImporting, SlotBetterWanted},
+		// An import asked for again that found only programs.
+		{SlotImporting, SlotFailed},
 		// A hand search for a copy gone from disk that found nothing.
 		{SlotSearching, SlotInLibrary},
 	}

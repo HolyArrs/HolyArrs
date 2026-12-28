@@ -188,13 +188,15 @@ export function askSeasons(a: Pick<Ask, 'seasons' | 'future_only'> & Pick<Partia
 
 const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
-/** Works out one season's ticks; `ticked` is the approver's own pick (undefined means as asked). */
-export function seasonPick(row: SeasonRow, list: { number: number }[] | null, ticked?: number[]): SeasonPick {
+/** Works out one season's ticks; `ticked` is the approver's own pick (undefined means as asked) and `then` the episodes asked for when they picked (undefined means the whole season). A waiting ask grows when someone else asks for more: what came since is ticked too. */
+export function seasonPick(row: SeasonRow, list: { number: number }[] | null, ticked?: number[], then?: number[]): SeasonPick {
 	const all = list?.length ? list.map((e) => e.number) : range(row.episodes);
 	const asked = row.asked ? row.asked : all;
-	const t = (ticked ?? asked).filter((n) => !all.length || all.includes(n));
-	// A season with no episode list yet is ticked whole unless the approver unticked it.
-	const tick: SeasonTick = !all.length ? (ticked && !ticked.length ? 'none' : 'all') : !t.length ? 'none' : t.length < all.length ? 'some' : 'all';
+	const since = ticked && then ? asked.filter((n) => !then.includes(n) && !ticked.includes(n)) : [];
+	const t = (ticked ? [...ticked, ...since].sort((x, y) => x - y) : asked).filter((n) => !all.length || all.includes(n));
+	// No episode list yet: single episodes stay single ones, and a whole season is ticked unless the approver left all of it out.
+	const unlisted: SeasonTick = row.asked ? (t.length ? 'some' : 'none') : ticked && !ticked.length && !then ? 'none' : 'all';
+	const tick: SeasonTick = !all.length ? unlisted : !t.length ? 'none' : t.length < all.length ? 'some' : 'all';
 	return { number: row.number, all, asked, ticked: t, tick };
 }
 
@@ -222,7 +224,7 @@ export function picksHead(picks: SeasonPick[]): string {
 }
 
 /** Whether the ticks differ from what was asked. */
-export const picksChanged = (picks: SeasonPick[]) => picks.some((p) => p.ticked.length !== p.asked.length || p.ticked.some((n) => !p.asked.includes(n)));
+export const picksChanged = (picks: SeasonPick[]) => picks.some((p) => p.ticked.length !== p.asked.length || (p.tick === 'none' && !p.all.length) || p.ticked.some((n) => !p.asked.includes(n)));
 
 /** "3 of 4 seasons · 30 episodes" or "11 of 12 albums" after the approver left some out. */
 export function keptWords(kept: number, all: number, noun: 'season' | 'album', extra = ''): string {

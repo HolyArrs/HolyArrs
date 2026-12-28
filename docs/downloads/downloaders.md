@@ -132,6 +132,8 @@ Fill **Downloader's path** and **HolyArrs' path** under **Different folder names
 
 The better fix is one shared parent folder mounted at the same path in both containers. See [Folders](../../start/folders/).
 
+HolyArrs reads a finished download's folder only inside its save folder (`HOLYARRS_SAVE_PATH`) or a path pair. A download that is one single file can also be imported from elsewhere when both apps see it at the same path. When a download's folder is saved anywhere else that HolyArrs can see, its card in Needs a decision names a folder: add a path pair for it or for a folder above it, with the same path on both sides when both apps see it there. For a SABnzbd or NZBGet without path pairs, **Test** can add it for you. HolyArrs then imports the downloads that waited for it; **Import again** on the card tries one yourself.
+
 ### Reach the local network
 
 On by default, since Downloaders usually run at home. Turn it off for a Downloader on the internet.
@@ -139,6 +141,14 @@ On by default, since Downloaders usually run at home. Turn it off for a Download
 ### HolyArrs can change this Downloader
 
 Off means new downloads still go there, but HolyArrs never pauses, changes or removes anything already in it. Use it for a Downloader you share with other apps.
+
+### Remove after import
+
+For SABnzbd, NZBGet and plugins with their own download type, such as Soulseek, and on by default. Once a download HolyArrs sent is fully imported, HolyArrs removes the job and its files from the Downloader. Your Library copy stays. Files the import left out, such as a bonus track or a cover, go too. If an album still misses a track and HolyArrs could not tell what one of the music files is, the download stays and History says so: match the file by hand, then remove the download yourself.
+
+A plugin's files stay when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another download in the same plugin uses them. Nothing is removed while a path pair has **Place a link instead of copying** ticked. A plugin that cannot delete files keeps the job, and History shows its reason.
+
+This choice needs **HolyArrs can change this Downloader** on.
 
 ### Remove after seeding
 
@@ -150,7 +160,7 @@ With no goal on the Indexer or the Downloader, a stopped qBittorrent torrent cou
 
 A torrent whose import was refused goes the same way once seeding is over, with its files, when **Remove failed downloads** is on. It is never removed before then, so a private tracker does not count it against you.
 
-**Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, when another torrent in the same app uses the same files, or when they are HolyArrs's own files in its config folder. Downloads in a folder of their own there, like `/config/downloads`, are deleted as usual. Every removal shows in History.
+**Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, when another torrent in the same app uses the same files, when a Library file is a link to them (**Place a link instead of copying**), or when they are HolyArrs's own files in its config folder. Downloads in a folder of their own there, like `/config/downloads`, are deleted as usual. Every removal shows in History.
 
 Any removal works this way, by hand or on its own: while another torrent in the same app (a cross-seed) still uses the files, they stay and History says why. Remove every copy at once to delete them. On the Downloads page, cross-seeds of the same files show as one row with a ×2 (or more) mark; its details list each tracker's torrent. A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
 
@@ -245,8 +255,10 @@ If nothing else passes your rules and no copy is in place, the title shows **Nee
 **Symptom:** A row says **Check whether this download arrived**.
 **Cause:** The connection dropped while qBittorrent, Transmission, Deluge, rTorrent, aria2 or NZBGet was taking a Release. HolyArrs does not send it again by itself.
 **Fix:**
-1. Look for the download in the Downloader app.
+1. Look for the download in the Downloader app. If the Downloader is down, wait until it answers, then look.
 2. In HolyArrs, press **Give up on it**. The download stays in the Downloader. Pick another Release under **Needs a decision** if you want one.
+
+If a row is still there after about 15 minutes, Health shows a warning for that Downloader, and Home soon after. It goes away once no send is left unconfirmed.
 
 **Symptom:** **Sign-in refused**.
 **Fix:** Copy the key or password from the Downloader, type it again, press **Test**.
@@ -279,11 +291,12 @@ On **Settings > Download Handling**, turn off **Download on its own** and press 
 HolyArrs treats these like **Mark failed**:
 
 - The Downloader gives up (missing parts, failed repair). Its reason is shown.
-- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`.
+- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`. Programs in an archive with no video or music count too. HolyArrs sees those once the download is finished and unpacked, and then removes it at once, also while it seeds. It stays when 20 MB or more of other files came with them, when an archive beside them or inside them was not opened, and when HolyArrs took in the torrent on its own or qBittorrent already held it outside the categories of HolyArrs.
 - The download looks fake: a password note, only archives with no video or audio, or a web shortcut with no media beside it. Torrent file lists are read as soon as they arrive, so a fake fails before it downloads.
 - The files do not match the Release name. The import is refused and the download removed: a Usenet job at once, a torrent under **Remove after seeding** once seeding is over. A download that already placed files in your Library stays.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
 - The download was removed outside HolyArrs. It is replaced with the next Release. A torrent the Downloader removed the moment it finished, for example at a seed ratio it already met, is imported instead when its files are complete in its save folder.
+- qBittorrent answered yes to the send but HolyArrs never saw the torrent there, for example because qBittorrent could not fetch the link. History says so, and qBittorrent's own log may say why. It is replaced under the same setting as a download removed outside HolyArrs.
 
 These settings sit under **When downloads go wrong** on **Settings > Download Handling**. Press **Save** in the bar that appears after a change.
 
@@ -297,7 +310,7 @@ A setting that only works with one kind of Downloader shows only once one of tha
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
 | Import a pack's episodes as each one finishes | off | You want to start watching while a pack still downloads (qBittorrent only). See [Show downloads](../shows/downloads.md) |
-| When you remove a download: **In the download app** | Remove it | You want it kept there (**Leave it there**) |
+| When you remove a download: **In the download app** | Remove it | You want it kept there (**Leave it there**). HolyArrs then takes it off Downloads and never removes, clears or moves it again. It shows again once you add it again, or when a search picks the same Release for a title you left wanted (block the Release to prevent that); when you add it in the app itself, a torrent app other than qBittorrent must have been without it for an hour first |
 | When you remove a download: **This release** | Block, search again | You pick the next Release yourself (**Block it only**), or the same one may be picked again (**Don't block it**) |
 | Stalled after (hours) | 6 | Your downloads are slow by nature. Range 0.1 to 168 (6 minutes to 7 days). The stall clock pauses while the Downloader is unreachable or checking the torrent, for 10 minutes after it comes back or HolyArrs starts, and across a gap in polling (the computer slept, or HolyArrs was down). |
 | Try the next Release after (hours) | 24 | You prefer waiting over replacing. Counted from the last progress. Range: the stalled time up to 720. While you leave it as it was, it follows a higher **Stalled after (hours)** as you type, and goes back when you lower that again. If you changed it yourself and it is still lower, the save is refused and points to it |

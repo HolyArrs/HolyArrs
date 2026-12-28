@@ -10,7 +10,6 @@ import (
 	"net"
 	"net/http"
 	"net/url"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -240,9 +239,9 @@ func (c *Client) fetch(ctx context.Context, raw string) ([]byte, error) {
 	return c.send(ctx, http.MethodGet, raw, nil, nil)
 }
 
-// send makes one call to the Source: a GET, or a POST with a JSON body for a
+// sendOnce makes one call to the Source: a GET, or a POST with a JSON body for a
 // built-in site that asks for one. head adds headers, such as a site cookie.
-func (c *Client) send(ctx context.Context, method, raw string, payload []byte, head http.Header) ([]byte, error) {
+func (c *Client) sendOnce(ctx context.Context, method, raw string, payload []byte, head http.Header) ([]byte, error) {
 	identity := []string{c.cfg.URL, c.cfg.APIKey}
 	if c.cfg.Proxy != nil {
 		identity = append(identity, c.cfg.Proxy.String())
@@ -497,8 +496,11 @@ type Query struct {
 	Album  string
 	// feed asks a built-in site for its newest releases.
 	feed bool
-	// running is the running number the title ends in, for the second search of an episode in absolute order.
+	// running is the running number the title ends in, for the second search of an episode in absolute order and the last try in others.
 	running int
+	// byName is the last try for an episode: words only, no season or ep.
+	byName bool
+	try    *lastTryRun // of the last try; nil for any other search
 	// hand is a person's search: an id answer is topped up by a search by
 	// words, so a release the site did not tag with the id is still listed.
 	hand  bool
@@ -527,6 +529,10 @@ type Item struct {
 	Published    time.Time
 	InfoHash     string
 	Files        int
+	// Fake says why the listing cannot be true, once that is known; see refuseFake.
+	Fake string
+	// MagnetName is the name in the magnet of a Source that links to a download address.
+	MagnetName string
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -607,7 +613,7 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 		v.Set("q", musicText(q.Artist+" "+q.Album))
 	case q.Music:
 		return nil, false, &Error{Kind: KindBroken, Msg: "the Source offers no music search"}
-	case q.TV && caps.TVSearch:
+	case q.TV && caps.TVSearch && !(q.byName && caps.Search):
 		v.Set("t", "tvsearch")
 		if withIDs && q.TVDB > 0 && caps.Supports("tv", "tvdbid") {
 			v.Set("tvdbid", strconv.Itoa(q.TVDB))
@@ -697,7 +703,7 @@ func (c *Client) items(body []byte) ([]Item, error) {
 	for n := range items {
 		items[n].Link = fullLink(c.cfg.URL, c.cfg.Format, items[n].Link)
 	}
-	return items, nil
+	return markSameSize(items), nil
 }
 
 // fullLink completes a link that names no server from its Source's address.
@@ -714,26 +720,6 @@ func fullLink(source, format, link string) string {
 		return link
 	}
 	return base.ResolveReference(ref).String()
-}
-
-// withSubCategories adds to each parent category asked (2000, 5000: a whole
-// thousand) the sub-categories the Source lists under it. Some sites match
-// categories exactly, so asking only for Movies misses a release filed under
-// Movies/SD; the older apps send the whole range for the same reason.
-// Sub-categories a person chose stay as chosen.
-func withSubCategories(asked, offered []int) []int {
-	out := slices.Clone(asked)
-	for _, p := range asked {
-		if p <= 0 || p%1000 != 0 || p >= 100000 {
-			continue
-		}
-		for _, c := range offered {
-			if c > p && c < p+1000 && !slices.Contains(out, c) {
-				out = append(out, c)
-			}
-		}
-	}
-	return out
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a

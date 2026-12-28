@@ -53,7 +53,7 @@ func TestCleanHoldingAndACopyNobodyNames(t *testing.T) {
 		{"a row names it, an ordinary replaced copy", "", gone, func(t *testing.T, s *database.Store, _ mediafiles.LibraryFolder, f mediafiles.File) {
 			setFile(t, s, f.ID+2, "UPDATE files SET state = 'replaced', relative_path = ? WHERE id = ?", importer.HoldingDir+"/"+now.AddDate(0, 0, -10).Format("2006-01-02")+"/"+rel)
 		}},
-		{"the title was removed", "", gone, do("UPDATE titles SET state = 'removed' WHERE id = (SELECT v.title_id FROM versions v JOIN files f ON f.version_id = v.id WHERE f.id = ?)")},
+		{"the title was removed", "", kept, do("UPDATE titles SET state = 'removed' WHERE id = (SELECT v.title_id FROM versions v JOIN files f ON f.version_id = v.id WHERE f.id = ?)")},
 		{"another copy fills its Slot", "", gone, do("UPDATE slots SET file_id = (SELECT max(id) FROM files) WHERE id IN (SELECT j.value FROM files f, json_each(f.slot_ids) j WHERE f.id = ?)")},
 		{"the Library expects nothing there", "", gone, do("UPDATE files SET relative_path = 'elsewhere/x.mkv' WHERE id = ?")},
 	} {

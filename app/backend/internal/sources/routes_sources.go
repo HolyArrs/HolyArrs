@@ -76,7 +76,7 @@ func viaOf(x domain.Source) string {
 
 // SourceViewOf is x as the API shows it, with its summary.
 func SourceViewOf(x domain.Source, sum Summary) SourceView {
-	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(x.URL), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
+	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(siteAddress(x)), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
 		Categories: x.Categories, MinSeeders: x.MinSeeders, Limits: x.Limits, Priority: x.Priority, State: x.State, Health: HealthOf(x),
 		AllowLocal: x.AllowLocal, Proxy: x.ProxyURL, ProxyAllowLocal: x.ProxyAllowLocal, Summary: sum, Tags: x.Tags, MultiLanguages: x.MultiLanguages, NoLanguageLanguages: x.NoLanguageLanguages, Via: viaOf(x)}
 	if v.NoLanguageLanguages == nil {
@@ -314,8 +314,8 @@ func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.
 	if err != nil {
 		// Worked out once, outside the database write: it may look at the address.
 		dial := probeDialOf(x)
-		cause := CauseAt(err, x.URL, dial)
-		out["text"], out["cause"] = explainWith(x.URL, err, cause, dial), cause
+		cause := CauseAt(err, siteAddress(x), dial)
+		out["text"], out["cause"] = explainWith(siteAddress(x), err, cause, dial), cause
 		if repause && x.State == "enabled" && h.search() != nil {
 			h.search().TryFailed(context.WithoutCancel(r.Context()), x, err)
 			if database.Get(r.Context(), h.Store.Read(), "sources", x.ID, &x) == nil {

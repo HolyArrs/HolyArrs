@@ -62,3 +62,21 @@ describe('Why a Release was not sent', () => {
 		}
 	});
 });
+
+// #3103: the path pair is added in Settings first, so that link leads on a movie, an episode and an album.
+describe('A download in a folder HolyArrs does not read', () => {
+	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/media/music; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again.";
+	const buttons = (html: string) => [...html.matchAll(/<(a|button)[^>]*class="ui-btn (primary|secondary)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => `${m[2]}: ${m[3].replace(/<[^>]*>/g, '').trim()}`);
+	it('names the folder and leads to the Downloaders, with Import again beside it', () => {
+		const { body } = render(DecisionPanel, { props: { items: [{ ...base, download_id: 7, reason, has_copy: false }] } });
+		expect(body.split('data-testid="decision-reason"')[1]).toContain('/data/media/music');
+		expect(body).toMatch(/href="[^"]*\/settings\/downloaders"/);
+		expect(buttons(body)).toEqual(['primary: Open Downloaders', 'secondary: Import again']);
+	});
+	it('does the same on the card of a whole album', () => {
+		const track = { ...base, kind: 'artist', album: 'First Light', download_id: 7, reason, has_copy: false, pack_slot_ids: [1, 2] } as Decision;
+		const { body } = render(DecisionPanel, { props: { items: [track, { ...track, slot_id: 2 }] } });
+		const head = body.split('data-testid="decision-pack"')[1]?.split('class="subs')[0] ?? '';
+		expect(buttons(head)).toEqual(['primary: Open Downloaders', 'secondary: Import again']);
+	});
+});

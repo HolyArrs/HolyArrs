@@ -68,7 +68,13 @@ func siteText(q Query) string {
 		return ""
 	}
 	if q.Music {
-		return strings.TrimSpace(q.Artist + " " + q.Album)
+		// Release names write "AC/DC" as "AC DC". A name of marks alone ("!!!")
+		// goes as written: with no words a site lists its newest instead.
+		written := strings.TrimSpace(q.Artist + " " + q.Album)
+		if t := musicText(written); t != "" {
+			return t
+		}
+		return written
 	}
 	t := textQuery(Query{Title: q.Title})
 	if q.TV {
@@ -103,7 +109,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	if card := siteCard(c.cfg.Site); card != nil && card.SearchText == "episode_number" && !q.feed {
 		if b, ok, _ := cardRequest(card, base, q, c.cfg.APIKey); ok {
 			if items, ok := c.answerAgain(b.URL); ok {
-				return items, nil
+				return markSameSize(items), nil
 			}
 		}
 	}
@@ -116,7 +122,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	if observer != nil && ctx.Err() == nil {
 		observer(op, time.Since(start), err)
 	}
-	return items, err
+	return markSameSize(items), err
 }
 
 func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]Item, error) {

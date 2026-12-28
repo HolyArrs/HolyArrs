@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -82,6 +83,9 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: why})
 			continue
 		}
+		if !q.due(src.ID) {
+			continue
+		}
 		_ = r.Progress(ctx, float64(i)/float64(len(srcs)+1), "searching "+src.Name)
 		if s.onAsk != nil {
 			s.onAsk(src.Name)
@@ -113,12 +117,24 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 				skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: "nothing to search for"})
 				continue
 			}
+			if errors.Is(err, errNotAsked) {
+				continue
+			}
+			if q.byName && !slowsDown(err) {
+				// An extra search it can't do is no fault. One that was only out
+				// of reach is asked again next time.
+				if failWhy(err) != KindDown {
+					q.made(src.ID)
+				}
+				continue
+			}
 			failures = append(failures, src.Name+": "+err.Error())
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: failWhy(err)})
 			s.pause(ctx, src, err)
 			continue
 		}
 		answered++
+		q.made(src.ID)
 		// The title search worked, so earlier failures are over; a slow-down
 		// on an other name then pauses the Source from a fresh count.
 		s.recovered(ctx, src)
@@ -280,4 +296,24 @@ func pauseWords(why string) string {
 		return "the site refuses HolyArrs's address"
 	}
 	return "paused"
+}
+
+// droppedLine says how many id answers were left out as not the title, and
+// from which Sources.
+func droppedLine(n int, sources []string) string {
+	what := "releases"
+	if n == 1 {
+		what = "release"
+	}
+	return fmt.Sprintf("Left out %d %s from %s: the Source ignored the id and sent other titles", n, what, strings.Join(sources, ", "))
+}
+
+// refusedData records how many Releases the Pick rules turned down, so the
+// requester can be told why nothing came. A missing download client is
+// staff business and is left out.
+func refusedData(found int, blocked string) map[string]any {
+	if blocked != "" {
+		return nil
+	}
+	return map[string]any{"found": found}
 }

@@ -40,6 +40,8 @@ var delugeStatusKeys = []string{
 type Deluge struct {
 	Category string
 	Others   []string // more categories that are also ours
+	// SentWith names the category HolyArrs sent one torrent with (see sentWith).
+	SentWith func(ctx context.Context, id string) string
 
 	base string
 	pass string
@@ -179,7 +181,7 @@ func (d *Deluge) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 	}
 	if r.Skip[expected] {
-		return "", errors.New("the torrent belongs to another download")
+		return "", torrentTaken{expected}
 	}
 	labels, err := d.ready(ctx)
 	if err != nil {
@@ -187,7 +189,7 @@ func (d *Deluge) Add(ctx context.Context, r AddRequest) (string, error) {
 	}
 	if existing, err := d.Get(ctx, expected); err == nil {
 		if r.Skip[existing.ID] {
-			return "", errors.New("the torrent belongs to another download")
+			return "", torrentTaken{expected}
 		}
 		if !sameCategory(existing.Category, r.Category) {
 			return "", fmt.Errorf("deluge torrent %s already belongs to another category", expected)
@@ -284,7 +286,7 @@ func (d *Deluge) Remove(ctx context.Context, id string, deleteFiles bool) error 
 		if err != nil {
 			return err
 		}
-		if !sameCategory(job.Category, d.Category) && !hasCategory(d.Others, job.Category) {
+		if !hasCategory(oursFor(ctx, d.SentWith, id, d.Category, d.Others), job.Category) {
 			return errors.New("refusing to remove a torrent outside the configured category")
 		}
 	}
@@ -650,8 +652,9 @@ func appendDelugeFiles(value any, out *[]File) {
 			if progress > 1 {
 				progress = 1
 			}
+			priority, told := v["priority"].(float64)
 			if name = safeRelName(name); name != "" {
-				*out = append(*out, File{Name: name, Size: int64(size), Progress: progress})
+				*out = append(*out, File{Name: name, Size: int64(size), Progress: progress, Priority: onPriority(!told || priority > 0)})
 			}
 			return
 		}

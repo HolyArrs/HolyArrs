@@ -197,7 +197,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		unlock()
 		unlock = func() {}
 	}
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, titleNames(ti)...)
 	if nothingAside {
 		unlock = im.Store.LockFiles()
 	}
@@ -224,22 +224,20 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		sl, ver = s2, v2 // with the item: Keep up to date may be off by now
 	}
-	cands = append(cands, unpacked...)
-	relName := ""
-	if d.ReleaseID != nil {
-		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
+	if !dryRun && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
+		return nil, ErrProgramsOnly
 	}
+	cands = append(cands, unpacked...)
 	t := Target{LibraryPath: lf.Path, FolderName: folder, TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), Year: year, SlotIDs: d.SlotIDs, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition,
-		ReleaseName: relName, Protocol: dr.Protocol, OriginalLanguage: ti.Original(), oneVideo: videoFiles(cands) == 1}
-	if relName != "" {
+		Protocol: dr.Protocol, OriginalLanguage: ti.Original()}
+	t.readGrab(ctx, im.Store, d.ReleaseID)
+	t.oneVideo = videoFiles(cands, t.names()...) == 1
+	if t.ReleaseName != "" {
 		if t.Others, err = otherTitles(ctx, db, "movie", ti.ID); err != nil {
 			return nil, err
 		}
 	}
-	plan := append(Plan(cands, t), bad...)
-	if unpackWhy != "" {
-		plan = append(plan, unpackStep(root, unpackWhy))
-	}
+	plan := append(append(Plan(cands, t), bad...), unpackSteps(root, unpackWhy)...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
 	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
@@ -253,7 +251,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
-	up, err := checkUpgrade(ctx, db, sl, ver, d, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original)
+	up, err := checkUpgrade(ctx, db, sl, ver, d, dr, root, plan, cands, im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by), minutes, original, t.names()...)
 	if err != nil {
 		return nil, err
 	}
@@ -481,7 +479,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	slotTo, reason := mediafiles.SlotNeedsADecision, waitForFiles(d, im.nothingPlaced(dr, d.FilesSeen, plan), time.Now())
 	if why := notPlacedWhy(root, plan, imp.Result); why != "" {
 		reason = why
-	} else if why := im.unseenWhy(dr, d.FilesSeen, root, rootOK, plan, len(cands) == 0); why != "" {
+	} else if why := im.unseenWhy(dr, d.SavePath, t.ReleaseName, d.FilesSeen, root, rootOK, plan, len(cands) == 0); why != "" {
 		reason = why
 	}
 	if unpackWhy != "" {

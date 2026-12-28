@@ -313,21 +313,30 @@ func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) 
 	scopeOf := map[string]string{"movie": "movie", "show": "show", "artist": "music"}
 	if kind != "people" {
 		if ts, err := mediafiles.SearchTitles(ctx, h.Store(), q); err == nil {
-			n := 0
+			picked := make([]mediafiles.Title, 0, min(len(ts), 3*suggestFromEach))
 			for _, t := range ts {
-				if n == 3*suggestFromEach {
+				if len(picked) == 3*suggestFromEach {
 					break
 				}
 				sc, ok := scopeOf[t.Kind]
 				if !ok || !visible(t) || (t.Kind == "artist" && !withMusic) || (kind != "all" && sc != kind) {
 					continue
 				}
+				picked = append(picked, t)
+			}
+			var fillText func(*TitleView, string)
+			if h.Metadata != nil {
+				fillText = TitleTextFiller(r, h.Metadata(), picked)
+			}
+			for _, t := range picked {
 				v, err := h.TitleView(ctx, t)
 				if err != nil {
 					continue
 				}
-				n++
-				row := SuggestRow{Kind: t.Kind, Name: t.Name, TitleID: t.ID, State: "have"}
+				if fillText != nil {
+					fillText(&v, t.TrustedTMDB())
+				}
+				row := SuggestRow{Kind: t.Kind, Name: v.Name, TitleID: t.ID, State: "have"}
 				if len(v.Artwork) > 0 {
 					row.Art = v.Artwork[0]
 				}
@@ -341,7 +350,9 @@ func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) 
 					}
 					row.TMDB = t.SourceIDs["tmdb"]
 				}
-				row.score = suggestScore(suggestText(t.Name, q), 0.5, row.State)
+				// Score against both the localized display name and the canonical name so
+				// queries in either language rank Library matches accurately.
+				row.score = suggestScore(max(suggestText(v.Name, q), suggestText(t.Name, q)), 0.5, row.State)
 				out = append(out, row)
 			}
 		}

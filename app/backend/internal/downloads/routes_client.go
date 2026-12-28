@@ -256,7 +256,9 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 	for _, d := range ds {
 		h := strings.ToLower(d.ExternalID)
 		if d.State == "cleaned" || d.State == "vanished" {
-			if hidesClientCopy(d, now) {
+			// A job the client took after the removal is one added again.
+			again := d.RemovalPending == nil && rows[at[h]].StartedAt != nil && rows[at[h]].StartedAt.After(cleanedAt(d))
+			if hidesClientCopy(d, now) && !again {
 				hiding[h] = true
 			}
 		} else {
@@ -428,6 +430,7 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 		err := e.Remove(r.Context(), id, files)
 		if err == nil && perr == nil {
 			a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
+			a.Manager().letGo(r.Context(), did, id)
 			a.itemRemovedEvent(r, did, id, files, why)
 		}
 		return err

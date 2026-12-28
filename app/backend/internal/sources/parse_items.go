@@ -64,6 +64,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if h := MagnetHash(strings.TrimSpace(a.Value)); h != "" && i.InfoHash == "" {
 					i.InfoHash = h
 				}
+				i.MagnetName = magnetName(strings.TrimSpace(a.Value))
 			case "files":
 				if n, err := strconv.Atoi(a.Value); err == nil && n > 0 {
 					i.Files = n
@@ -84,6 +85,9 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		}
 		if len(i.Languages) == 0 {
 			i.Languages = addLanguages(nil, it.Language)
+		}
+		if i.InfoHash == "" {
+			i.InfoHash = MagnetHash(i.Link)
 		}
 		if i.Title == "" || i.Link == "" {
 			continue
