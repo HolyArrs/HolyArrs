@@ -7,7 +7,7 @@
 	import StepCapsule from './StepCapsule.svelte';
 	import FolderOutcome from './FolderOutcome.svelte';
 	import type { ShowList } from './ItemsSheet.svelte';
-	import { folderOutcome, needsGroups, progressWords, type Report } from './move.ts';
+	import { folderOutcome, HELD_NOTE, needsGroups, progressWords, type Report } from './move.ts';
 	import { to } from '../core/paths.ts';
 
 	const countSteps = moveContext<boolean | undefined>('move-hide-count') !== true;
@@ -38,6 +38,7 @@
 	const linkedPeople = $derived(lines.filter((l) => l.group === 'people' && made(l) && !l.needs).length);
 	const needs = $derived(needsGroups(dry?.needs_input ?? []).flatMap((g) => g.items.map((t, i) => ({ key: `${g.label}-${i}`, name: t, hint: g.label }))));
 	const detail = $derived(progressWords(note));
+	const held = $derived(note === HELD_NOTE);
 	const fo = $derived(folderOutcome(lines));
 </script>
 
@@ -48,13 +49,19 @@
 				{#if lost}
 					<StepCapsule tone="soft" fill={progress} status="pending" word={t('migrate.canTReachHolyarrs2')} detail={t('migrate.tryingAgain')} testid="move-progress" />
 					<p class="sr-only" role="status">{t('migrate.canTReachHolyarrs')}</p>
+				{:else if held}
+					<StepCapsule tone="wait" progress fill={progress} status="pending" word={t('migrate.waiting')} label={t('migrate.moveProgress')} testid="move-progress" />
 				{:else}
 					<StepCapsule tone="go" live progress fill={progress} status="processing" word={t('migrate.moving')} detail={detail || undefined} label={t('migrate.moveProgress')} testid="move-progress" />
 				{/if}
 			</div>
 		</div>
 		<div class="srow">
-			<p class="txt hint">{t('migrate.youCanLeaveThis')}</p>
+			{#if held && !lost}
+				<p class="txt hint" role="status"><Words key="migrate.waitsForHandsOff" links={{ a: to('/settings/library-folders') }} /></p>
+			{:else}
+				<p class="txt hint">{t('migrate.youCanLeaveThis')}</p>
+			{/if}
 		</div>
 	{:else}
 		{#if safeMode}

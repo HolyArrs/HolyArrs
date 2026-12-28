@@ -83,3 +83,86 @@ func TestImportPausesSearchesAndSyncs(t *testing.T) {
 		t.Fatal("still held after the import finished")
 	}
 }
+
+// An import that hands-off mode keeps in the queue pauses nothing, for it
+// would wait as long as the mode is on. One that runs still does, and so does
+// an undo, which the mode does not hold.
+func TestImportHeldByHandsOffPausesNothing(t *testing.T) {
+	cases := []struct {
+		name                     string
+		move, job, undo, undoJob string
+		off, on                  bool // paused with the mode off and on
+	}{
+		{"cut off by a restart", "running", "queued", "", "", true, false},
+		{"not started yet", "queued", "queued", "", "", true, false},
+		{"running", "running", "running", "", "", true, true},
+		{"undo waits its turn", "done", "done", "queued", "queued", true, true},
+		{"undo runs", "done", "done", "running", "running", true, true},
+		{"done", "done", "done", "", "", false, false},
+		{"its job is gone", "running", "failed", "", "", false, false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			s, err := database.Open(t.TempDir(), database.Options{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(func() { _ = s.Close() })
+			ctx := context.Background()
+			c := &Control{Store: s, Reg: jobs.NewRegistry()}
+			if err := c.Load(ctx); err != nil {
+				t.Fatal(err)
+			}
+			q := jobs.New(s, jobs.Options{})
+			job := func(kind, state string) any {
+				if state == "" {
+					return nil
+				}
+				id, _, err := q.Enqueue(ctx, kind, nil, nil, "", domain.System)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE jobs SET state = ? WHERE id = ?", state, id)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
+				return id
+			}
+			move, undo := job("migrate_move", tc.job), job("migrate_undo", tc.undoJob)
+			if err := s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("INSERT INTO moves (id, created_at, owner_id, state, job_id, undo_state, undo_job_id) VALUES (1, '2026-12-09T00:00:00Z', 1, ?, ?, ?, ?)",
+					tc.move, move, tc.undo, undo)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			// The answer kept from the first look serves the switches after it:
+			// turning the mode off must bring the pause back at once.
+			for _, on := range []bool{true, false, true, false} {
+				if err := SetHandsOff(ctx, s, c, on, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				want := tc.off
+				if on {
+					want = tc.on
+				}
+				for _, k := range []string{"search_slot", "search_missing", "feed_check", "grab_held", "sync_outside_lists"} {
+					if c.Held(ctx, s.Read(), k, nil) != want || c.KindOff(k) != want {
+						t.Fatalf("hands-off %v: %s paused %v, want %v", on, k, !want, want)
+					}
+				}
+				if got := c.Held(ctx, s.Read(), "migrate_move", nil); got != on {
+					t.Fatalf("hands-off %v: the import itself is held %v", on, got)
+				}
+				if got := ImportRunning(ctx, s.Read()); got != want {
+					t.Fatalf("hands-off %v: ImportRunning %v, want %v", on, got, want)
+				}
+				if got := ImportHeld(ctx, s.Read(), 1); got != (on && tc.off && !tc.on) {
+					t.Fatalf("hands-off %v: ImportHeld %v", on, got)
+				}
+			}
+		})
+	}
+}

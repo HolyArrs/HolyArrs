@@ -8,6 +8,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -181,6 +182,9 @@ func (h *Handlers) getMove(w http.ResponseWriter, r *http.Request) {
 	}
 	if job != 0 {
 		progress, note, _ = jobs.ProgressOf(r.Context(), h.Store.Read(), job)
+	}
+	if parts.ImportHeld(r.Context(), h.Store.Read(), mv.ID) {
+		note = parts.ImportHeldNote
 	}
 	if mv.State == "done" || mv.State == "undone" {
 		progress = 1

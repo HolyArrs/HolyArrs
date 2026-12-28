@@ -422,6 +422,9 @@ export function needsLook(result: string): boolean {
 	return result === 'failed' || result === 'not_found' || result === 'skipped' || result === 'kept';
 }
 
+/** The server's note of an import that hands-off mode holds (parts.ImportHeldNote). */
+export const HELD_NOTE = 'waits until hands-off mode is turned off';
+
 /** The server's "3 of 10 imported" line as "3 of 10", in the picked language. */
 export function progressWords(note: string): string {
 	const m = /^(\d+) of (\d+)\s+(?:imported|undone)\.?(?: wait (\d+) (\d+))?$/.exec(note);
