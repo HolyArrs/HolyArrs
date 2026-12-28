@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"net/http/httptest"
@@ -16,6 +17,7 @@ import (
 type guardedClient struct {
 	d    domain.Downloader
 	pass string
+	ids  int // how long its ids are, 40 when unset
 	put  func(id, category string)
 	has  func(id string) bool
 }
@@ -35,12 +37,16 @@ func guardedClients(t *testing.T) map[string]func(t *testing.T) guardedClient {
 				}
 				return -1
 			}
-			return guardedClient{d: domain.Downloader{Adapter: adapter, URL: u}, has: func(id string) bool { return find(id) >= 0 },
+			ids := 40
+			if adapter != "aria2" {
+				ids = 16
+			}
+			return guardedClient{d: domain.Downloader{Adapter: adapter, URL: u}, ids: ids, has: func(id string) bool { return find(id) >= 0 },
 				put: func(id, category string) {
 					if i := find(id); i >= 0 {
 						f.jobs = append(f.jobs[:i], f.jobs[i+1:]...)
 					}
-					j := &a2Job{status: "active", dir: "/downloads/" + category, name: "a.mkv", total: 10}
+					j := &a2Job{status: "active", dir: "/data/downloads/complete/" + category, name: "a.mkv", total: 10}
 					if adapter == "aria2" {
 						j.hash = id
 					} else {
@@ -105,6 +111,8 @@ func newCategoryRig(t *testing.T, start func(t *testing.T) guardedClient) *categ
 	return r
 }
 
+func (r *categoryRig) id(digit string) string { return strings.Repeat(digit, cmp.Or(r.c.ids, 40)) }
+
 func (r *categoryRig) exec(q string, args ...any) {
 	r.t.Helper()
 	if err := r.w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
@@ -140,13 +148,10 @@ func (r *categoryRig) removed(id string) bool {
 // A Version's new category counts right away, a torrent we sent with the old
 // one stays removable, and no other app's torrent ever is (#3057).
 func TestVersionCategoryChangeKeepsOwnRemovalsOnly(t *testing.T) {
-	const (
-		ours, oursNew     = "1111111111111111111111111111111111111111", "2222222222222222222222222222222222222222"
-		theirs, theirsOld = "3333333333333333333333333333333333333333", "4444444444444444444444444444444444444444"
-	)
 	for name, start := range guardedClients(t) {
 		t.Run(name, func(t *testing.T) {
 			r := newCategoryRig(t, start)
+			ours, oursNew, theirs, theirsOld := r.id("a"), r.id("b"), r.id("c"), r.id("d")
 			r.c.put(theirs, "another-app")
 			r.c.put(theirsOld, "movies-4k")
 			r.c.put(oursNew, "movies-uhd")
@@ -216,10 +221,10 @@ func TestVersionCategoryChangeKeepsOwnRemovalsOnly(t *testing.T) {
 // A client first made by a send, which carries the Version's category in place
 // of the Downloader's, still knows the Downloader's own.
 func TestEngineMadeByASendKeepsTheMainCategory(t *testing.T) {
-	const ours = "1111111111111111111111111111111111111111"
 	for name, start := range guardedClients(t) {
 		t.Run(name, func(t *testing.T) {
 			r := newCategoryRig(t, start)
+			ours := r.id("a")
 			r.exec("UPDATE versions SET category = 'movies-4k'")
 			d := r.row()
 			d.Category = "movies-4k"
