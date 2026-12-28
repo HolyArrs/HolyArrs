@@ -341,8 +341,8 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 			m.MovieFileID, m.MovieFile = f.ID, mediaFileOf(h.side, f, lf.Path, v.FolderName)
 			m.MovieFile.MovieID = t.ID
 			st.MovieFileCount, st.SizeOnDisk = 1, f.Size
-			if f.Group != nil {
-				st.ReleaseGroups = []string{f.ReleaseGroup()}
+			if g := f.ReleaseGroup(); g != "" {
+				st.ReleaseGroups = []string{g}
 			}
 			if q, ok := m.MovieFile.Quality["quality"].(wireQuality); ok {
 				st.MovieFileQualities = []map[string]any{{"id": q.ID, "name": q.Name, "source": q.Source, "resolution": q.Resolution, "modifier": q.Modifier}}

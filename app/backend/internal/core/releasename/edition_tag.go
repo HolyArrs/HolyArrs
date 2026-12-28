@@ -11,9 +11,6 @@ import (
 // "{edition-Final Cut}".
 var reEditionTag = regexp.MustCompile(`(?i) *\{edition-([^{}]*)\}`)
 
-// reGluedTag is one with a word straight after it, which needs a space then.
-var reGluedTag = regexp.MustCompile(reEditionTag.String() + `\b`)
-
 // CutEditionTags takes the "{edition-…}" tags out of a name and returns the
 // text inside them, exactly as written.
 func CutEditionTags(name string) (string, []string) {
@@ -26,7 +23,7 @@ func CutEditionTags(name string) (string, []string) {
 			editions = append(editions, e)
 		}
 	}
-	return reEditionTag.ReplaceAllString(reGluedTag.ReplaceAllString(name, "$0 "), ""), editions
+	return cutTags(reEditionTag, name), editions
 }
 
 // EditionKey returns a comparable key for an edition's name.

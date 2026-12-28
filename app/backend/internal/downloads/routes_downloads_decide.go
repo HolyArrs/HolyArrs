@@ -284,7 +284,7 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 					if name == "" {
 						name = filepath.Base(relPath)
 					}
-					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, mediafiles.File{ReleaseName: &relName, Group: &grp}.ReleaseGroup())
 					out[i].Copy = &c
 				}
 			}

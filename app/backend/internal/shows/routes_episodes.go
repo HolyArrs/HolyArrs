@@ -221,6 +221,10 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 				es.Points, es.GoodEnoughPoints = score(*f, s.VersionID)
 			}
 			if wantFiles {
+				if f != nil && f.Group != nil {
+					g := f.ReleaseGroup()
+					f.Group = &g
+				}
 				es.File = f
 			}
 		}

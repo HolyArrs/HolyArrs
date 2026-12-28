@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -189,7 +190,7 @@ func (h *handler) seasonCountsOf(ctx context.Context, ids []int64) (map[int64]ma
 		c.firstAired = parseTime(row.FirstAired)
 		c.ReleaseGroups = []string{}
 		for _, g := range strings.Split(row.ReleaseGroups, ",") {
-			if g != "" {
+			if g != "" && !releasename.IsIDTagGroup(g) {
 				c.ReleaseGroups = append(c.ReleaseGroups, g)
 			}
 		}
