@@ -336,3 +336,87 @@ for (const viewport of viewports) {
 		});
 	});
 }
+
+// The copies search waits 250 ms after the last letter. The clock is held so each control is pressed inside that wait.
+test.describe('Video codecs while a search is still waiting', () => {
+	async function openCopies(page: Page) {
+		await page.clock.install();
+		const mocked = await signedInCommunity(page);
+		await page.goto('/library/copies');
+		await expect(page.getByText('1–2 of 51')).toBeVisible();
+		await page.clock.pauseAt(Date.now() + 60_000);
+		mocked.copyQueries.length = 0;
+		const asked = () => mocked.copyQueries.map((url) => [url.searchParams.get('q'), url.searchParams.get('offset'), url.searchParams.get('codec'), url.searchParams.get('sort')]);
+		return { asked, type: (words: string) => page.getByTestId('copies-find-input').fill(words) };
+	}
+
+	test('Next with new words loads their first page, once', async ({ page }) => {
+		const { asked, type } = await openCopies(page);
+		await type('star');
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect.poll(() => asked().length).toBe(1);
+		await page.clock.runFor(1000);
+		await expect(page.getByText('1–2 of 51')).toBeVisible();
+		expect(asked()).toEqual([['star', '0', null, 'title']]);
+	});
+
+	test('Next with the same words goes to the next page and stays there', async ({ page }) => {
+		const { asked, type } = await openCopies(page);
+		await type('  ');
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect(page.getByText('51–51 of 51')).toBeVisible();
+		await page.clock.runFor(1000);
+		await expect(page.getByText('51–51 of 51')).toBeVisible();
+		expect(asked()).toEqual([[null, '50', null, 'title']]);
+	});
+
+	test('Previous keeps the typed words', async ({ page }) => {
+		const { asked, type } = await openCopies(page);
+		await page.getByRole('button', { name: 'Next' }).click();
+		await expect(page.getByText('51–51 of 51')).toBeVisible();
+		await type('star');
+		await page.getByRole('button', { name: 'Previous' }).click();
+		await expect(page.getByText('1–2 of 51')).toBeVisible();
+		await page.clock.runFor(1000);
+		expect(asked()).toEqual([[null, '50', null, 'title'], ['star', '0', null, 'title']]);
+	});
+
+	for (const [control, value, want] of [
+		['Codec', 'h264', ['star', '0', 'h264', 'title']],
+		['Sort', 'codec', ['star', '0', null, 'codec']]
+	] as const) {
+		test(`${control} keeps the typed words`, async ({ page }) => {
+			const { asked, type } = await openCopies(page);
+			await type('star');
+			await page.getByLabel(control, { exact: true }).selectOption(value);
+			await expect.poll(() => asked().length).toBe(1);
+			await page.clock.runFor(1000);
+			expect(asked()).toEqual([want]);
+		});
+	}
+
+	test('an older answer that arrives last is dropped', async ({ page }) => {
+		const { type } = await openCopies(page);
+		let release = () => {};
+		const held = new Promise<void>((done) => (release = done));
+		await page.route(/\/api\/v1\/library\/copies\?/, async (route) => {
+			const q = new URL(route.request().url()).searchParams.get('q') ?? '';
+			if (q === 'old') await held;
+			const row = { file_id: 1, version_id: 1, title_id: 77, title: q === 'old' ? 'Old answer' : 'New answer', version: '1080p', edition: '', version_audio_languages: [], relative_path: 'a.mkv', protected: false, codec: 'h264', inspection_status: 'complete', container: 'matroska', audio_languages: [], audio_tracks: 1, audio_unknown: false, added_at: '' };
+			await route.fulfill({ json: { copies: [row], total: 1, limit: 50, offset: 0, codecs: { h264: 1 } } });
+		});
+		const oldSent = page.waitForRequest((r) => r.url().includes('q=old'));
+		await type('old');
+		await page.clock.runFor(300);
+		await oldSent;
+		await type('new');
+		await page.clock.runFor(300);
+		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
+		const oldRead = page.waitForEvent('requestfinished', (r) => r.url().includes('q=old'));
+		release();
+		await oldRead;
+		await page.clock.runFor(1000);
+		await expect(page.getByRole('link', { name: /^New answer/ })).toBeVisible();
+		await expect(page.getByRole('link', { name: /^Old answer/ })).toHaveCount(0);
+	});
+});

@@ -30,20 +30,31 @@
 	const selectedKeys = $derived(new Set(selected.map(copyKey)));
 	const last = $derived(Math.min(page.total, page.offset + page.copies.length));
 
+	// The newest request and the words it asked for: an older answer may arrive last and is dropped.
+	let asks = 0;
+	let asked = '';
 	async function load() {
+		const ask = ++asks;
+		asked = q.trim();
 		busy = true;
 		try {
-			page = await api.get<LibraryCopyPage>(copiesQuery({ q, codec, sort, limit: pageSize, offset }));
+			const got = await api.get<LibraryCopyPage>(copiesQuery({ q, codec, sort, limit: pageSize, offset }));
+			if (ask !== asks) return;
+			page = got;
 			error = '';
 		} catch (e) {
-			error = message(e);
+			if (ask === asks) error = message(e);
 		} finally {
-			busy = false;
-			loaded = true;
+			if (ask === asks) {
+				busy = false;
+				loaded = true;
+			}
 		}
 	}
 
+	// Anything that loads the list now stops a search still waiting, as this load already carries its words.
 	function applyFilters() {
+		clearTimeout(typing);
 		offset = 0;
 		void load();
 	}
@@ -95,6 +106,9 @@
 	}
 
 	function move(by: number) {
+		// New words make a new list, so it starts at its first page, not beside a page of the old one.
+		if (q.trim() !== asked) return applyFilters();
+		clearTimeout(typing);
 		offset = Math.max(0, offset + by);
 		void load();
 	}
