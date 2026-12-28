@@ -265,7 +265,7 @@ func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
 		f.ReleaseName = &name
 		changed = true
 	}
-	if f.ReleaseGroup() == "" {
+	if f.Group == nil || *f.Group == "" || releasename.IsIDTagGroup(*f.Group) {
 		g := r.Group
 		if releasename.IsIDTagGroup(g) {
 			g = ""

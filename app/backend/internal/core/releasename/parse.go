@@ -454,8 +454,8 @@ func Parse(name string, h Hints) Result {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
-			} else if strings.ContainsAny(inner, "-+") && allLangWords(inner) {
-				// "[Hindi-English]": read each language on its own.
+			} else if strings.ContainsAny(inner, "-+") && !isTag(inner) && (allTags || allLangWords(inner)) {
+				// "[Hindi-English]", "[WEBDL-1080p]": read each word on its own.
 				s = s[:m[2]] + strings.NewReplacer("-", " ", "+", " ").Replace(inner) + s[m[3]:]
 			}
 		}
