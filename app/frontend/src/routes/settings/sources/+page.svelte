@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -190,9 +190,7 @@
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
 
 	function setFormat(v: string) {
-		// A Usenet site picked before says nothing about a feed typed by hand.
-		if (form.format === 'site' && v !== 'site') form.protocol = 'torrent';
-		form.format = v as SourceForm['format'];
+		switchFormat(form, v as SourceForm['format']);
 		firstSite();
 	}
 

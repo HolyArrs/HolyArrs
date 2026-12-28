@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyForm, formBody, freeleechKnown, pickSite } from './api.ts';
+import { emptyForm, formBody, freeleechKnown, pickSite, switchFormat } from './api.ts';
 import { siteList, type BuiltInSite } from './site-list.svelte.ts';
 
 const named = (uses: 'newznab' | 'unit3d'): BuiltInSite => ({ id: `n-${uses}`, name: uses, url: 'https://named.test', private: true, sign_in: 'key', uses, kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 });
@@ -14,6 +14,20 @@ describe('named sites', () => {
 		expect([formBody(f).protocol, formBody(f).min_seeders, (formBody(f).limits as Record<string, unknown>).seed_goal, freeleechKnown(f)]).toEqual(['usenet', 0, {}, false]);
 		pickSite(f, 'n-unit3d');
 		expect([formBody(f).protocol, freeleechKnown(f)]).toEqual(['torrent', true]);
+		siteList.sites = null;
+	});
+
+	it('the kind of download follows the kind of feed, there and back', () => {
+		siteList.sites = [named('newznab')];
+		const f = emptyForm();
+		switchFormat(f, 'site');
+		pickSite(f, 'n-newznab');
+		const seen = [f.protocol];
+		for (const to of ['torznab', 'site'] as const) {
+			switchFormat(f, to);
+			seen.push(f.protocol);
+		}
+		expect(seen).toEqual(['usenet', 'torrent', 'usenet']);
 		siteList.sites = null;
 	});
 });

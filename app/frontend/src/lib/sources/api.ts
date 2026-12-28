@@ -242,6 +242,14 @@ export function pickSite(f: SourceForm, id: string): void {
 	f.timeout_s = s.timeout_ms / 1000;
 }
 
+// switchFormat changes a form's kind of feed. A picked site says what it
+// downloads by; a feed typed by hand after one starts as a torrent feed.
+export function switchFormat(f: SourceForm, to: SourceForm['format']): void {
+	if (to === 'site' && f.site) f.protocol = siteProtocol(f.site);
+	else if (f.format === 'site' && to !== 'site') f.protocol = 'torrent';
+	f.format = to;
+}
+
 // freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker, also one picked by name.
 export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
 	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab'].includes(siteByID(f.site)?.uses ?? '')));

@@ -132,6 +132,17 @@ func TestNamedSiteOpenAndGone(t *testing.T) {
 	if err != nil || key != "" || src.URL != "https://open.test/new.xml" || !slices.Equal(src.Kinds, []string{"tv"}) {
 		t.Fatalf("add %+v %v", src, err)
 	}
+	// A key typed anyway is not stored: the feed has no place for it.
+	for _, isNew := range []bool{true, false} {
+		again := src
+		in := Input{Name: "Open", Format: "rss", APIKey: "k"}
+		if isNew {
+			in.Format, in.Site, again = "site", card.ID, domain.Source{}
+		}
+		if key, _, err := fill(in, &again, isNew); err != nil || key != "" {
+			t.Fatalf("key for an open feed: %q %v", key, err)
+		}
+	}
 	restore()
 	if _, ok := SiteByID(card.ID); ok {
 		t.Fatal("the card is still there")

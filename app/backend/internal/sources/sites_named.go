@@ -29,7 +29,7 @@ func useNamed(in *Input, src *domain.Source, site *Site) (id string, err error) 
 	}
 	src.Format, site.ID = site.Uses, ""
 	if src.Format == "rss" {
-		in.URL = namedFeed(id, in.URL, key)
+		in.URL, in.APIKey = namedFeed(id, in.URL, key), ""
 	}
 	return id, nil
 }
@@ -60,8 +60,14 @@ func namedKey(src *domain.Source, key, address string) (string, error) {
 	if key == "" || id == "" || src.Format != "rss" || strings.Contains(address, "?") {
 		return key, nil
 	}
-	if _, q := splitRSS(namedFeed(id, "", key)); q != "" {
-		return q, nil
+	site, ok := SiteByID(id)
+	if !ok {
+		return "", ErrFeedKey
 	}
-	return "", ErrFeedKey
+	if site.SignIn != "key" {
+		// The feed asks for none, so there is nothing to store.
+		return "", nil
+	}
+	_, q := splitRSS(namedFeed(id, "", key))
+	return q, nil
 }

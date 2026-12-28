@@ -4,10 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
@@ -105,5 +109,43 @@ func TestNamedSiteKeepsWhatIsTurnedOff(t *testing.T) {
 	var src domain.Source
 	if _, _, err := fill(in, &src, true); err != nil || src.UseFor.Feed {
 		t.Fatalf("%+v %v", src.UseFor, err)
+	}
+}
+
+// The regular check for new Releases takes one from a named site, keeps its
+// link without the key, and puts the key back for the Downloader.
+func TestNamedSiteInTheFeedJob(t *testing.T) {
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("pass") != "go+od" {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		_, _ = fmt.Fprintf(w, `<rss><channel><item><title>%s</title><link>http://%s/get/1?k=go%%2Bod</link><size>4294967296</size><pubDate>%s</pubDate></item></channel></rss>`,
+			web1080, r.Host, time.Now().Add(-time.Hour).Format(time.RFC1123Z))
+	}))
+	t.Cleanup(site.Close)
+	f := seed(t, "")
+	v, err := secrets.Open(context.Background(), f.s, make([]byte, secrets.KeySize))
+	if err != nil {
+		t.Fatal(err)
+	}
+	card := namedCard(t, "rss", `,"feed":"/feed.xml?cat=1&pass={key}"`)
+	defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+	local, none := true, 0
+	if _, err := Add(context.Background(), f.s, v, Input{Name: "Mine", Format: "site", Site: card.ID, URL: site.URL, APIKey: "go+od", AllowLocal: &local, MinSeeders: &none}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var got domain.Release
+	sr := &Searcher{Store: f.s, Secrets: v, OnChosen: func(ctx context.Context, _, rel int64) {
+		_ = database.Get(ctx, f.s.Read(), "releases", rel, &got)
+	}}
+	if j := runKind(t, f, sr, jobs.KindFeedCheck, nil, nil); j.State != "done" {
+		t.Fatalf("feed job %s %v", j.State, j.Error)
+	}
+	if got.Name != web1080 || strings.Contains(got.LinkRef, "od") {
+		t.Fatalf("chose %q with link %q", got.Name, got.LinkRef)
+	}
+	if link, err := GrabLink(context.Background(), f.s, v, got); err != nil || link != site.URL+"/get/1?k=go%2Bod" {
+		t.Fatalf("grab %q %v", link, err)
 	}
 }
