@@ -10,43 +10,44 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-func TestSplitMovieWhy(t *testing.T) {
-	root := filepath.FromSlash("/dl/x")
-	p := func(n string) string { return filepath.Join(root, filepath.FromSlash(n)) }
-	const min = 60
+func TestOtherPart(t *testing.T) {
 	for _, c := range []struct {
-		name  string
-		files map[string]int // name -> seconds; the first is judged
-		order []string
-		want  bool
+		a, b string
+		want bool
 	}{
-		{"CD01 and CD02", map[string]int{"CD01.avi": 49 * min, "CD02.avi": 49 * min}, []string{"CD01.avi", "CD02.avi"}, true},
-		{"scene names", map[string]int{"M.1979.XviD.CD1-GRP.avi": 49 * min, "M.1979.XviD.CD2-GRP.avi": 49 * min}, []string{"M.1979.XviD.CD1-GRP.avi", "M.1979.XviD.CD2-GRP.avi"}, true},
-		{"folders", map[string]int{"CD1/m.avi": 49 * min, "CD2/m.avi": 49 * min}, []string{"CD1/m.avi", "CD2/m.avi"}, true},
-		{"part 2 movie on two discs", map[string]int{"M.Part.2.CD1.mkv": 49 * min, "M.Part.2.CD2.mkv": 49 * min}, []string{"M.Part.2.CD1.mkv", "M.Part.2.CD2.mkv"}, true},
-		{"three parts", map[string]int{"m pt1.mkv": 33 * min, "m pt2.mkv": 33 * min, "m pt3.mkv": 33 * min}, []string{"m pt1.mkv", "m pt2.mkv", "m pt3.mkv"}, true},
-		{"parts too short together", map[string]int{"CD1.avi": 20 * min, "CD2.avi": 20 * min}, []string{"CD1.avi", "CD2.avi"}, false},
-		{"a part nobody can read", map[string]int{"CD1.avi": 49 * min, "CD2.avi": 0}, []string{"CD1.avi", "CD2.avi"}, false},
-		{"one part only", map[string]int{"CD1.avi": 49 * min}, []string{"CD1.avi"}, false},
-		{"the same part twice", map[string]int{"m.cd1.avi": 49 * min, "m.cd1.mkv": 49 * min}, []string{"m.cd1.avi", "m.cd1.mkv"}, false},
-		{"other names", map[string]int{"alpha cd1.avi": 49 * min, "beta cd2.avi": 49 * min}, []string{"alpha cd1.avi", "beta cd2.avi"}, false},
-		{"no part numbers", map[string]int{"a.avi": 49 * min, "b.avi": 49 * min}, []string{"a.avi", "b.avi"}, false},
+		{"CD01", "CD02", true},
+		{"M.1979.XviD.CD1-GRP", "m.1979.xvid.cd2-grp", true},
+		{"M disc 1", "M disc 2", true},
+		{"M.dvd.a", "M.dvd.b", true},
+		{"M part a", "M part b", true},
+		{"M pt1", "M pt3", true},
+		{"M CD1 of 2", "M CD2 of 2", true},
+		{"M.Part.2.CD1", "M.Part.2.CD2", true},
+		{"M CD1 cd1", "M CD2 cd2", true},
+		{"M cd1", "M cd1", false},
+		{"M cd1", "N cd2", false},
+		{"M cd1", "M cd2 extra", false},
+		{"M cd1 pt2", "M cd2 pt1", false},
+		{"M Part 1 2010", "M Part 2 2011", false},
+		{"M.DVD.480p", "M.DVD.720p", false},
+		{"M dvd", "M dvd2", false},
+		{"M cd0", "M cd1", false},
+		{"M abcd1", "M abcd2", false},
+		{"M part of", "M part two", false},
+		{"M cd99999999999999999999", "M cd2", false},
+		{"", "", false},
+		{"電影 cd1", "電影 cd2", true},
 	} {
-		var cands []Candidate
-		for _, n := range c.order {
-			cands = append(cands, Candidate{Path: p(n)})
-		}
-		got := splitMovieWhy(root, p(c.order[0]), cands, c.files[c.order[0]], 98, func(path string) map[string]any {
-			rel, _ := filepath.Rel(root, path)
-			return map[string]any{"runtime_seconds": c.files[filepath.ToSlash(rel)]}
-		})
-		if (got != "") != c.want {
-			t.Errorf("%s: %q, want split %v", c.name, got, c.want)
+		for _, p := range [][2]string{{c.a, c.b}, {c.b, c.a}} {
+			if _, _, ok := otherPart(p[0], p[1]); ok != c.want {
+				t.Errorf("otherPart(%q, %q) = %v, want %v", p[0], p[1], ok, c.want)
+			}
 		}
 	}
 }
@@ -60,57 +61,199 @@ func mp4Lasting(secs int) []byte {
 	return append(audioMP4Box("ftyp", []byte("isom\x00\x00\x00\x00isom")), audioMP4Box("moov", moov)...)
 }
 
-func TestMovieInTwoFilesIsHeldAndSaysSo(t *testing.T) {
+const cameInTwo = "the movie came in 2 files"
+
+// splitWorld is a movie of minutes (0: not known) whose finished download
+// holds files, each lasting the given seconds (0: no length in it).
+func splitWorld(t *testing.T, minutes int, names []string, secs []int) world {
+	t.Helper()
+	w := setup(t)
+	js := []string{}
+	for i, n := range names {
+		p := filepath.Join(w.dl, filepath.FromSlash(n))
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		data := mp4Lasting(secs[i])
+		if err := os.WriteFile(p, data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		js = append(js, `{"name":"`+n+`","size":`+strconv.Itoa(len(data))+`,"progress":1,"priority":1}`)
+	}
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		if minutes > 0 {
+			if _, err := tx.Exec("UPDATE items SET runtime = ?", minutes); err != nil {
+				return err
+			}
+		}
+		_, err := tx.Exec("UPDATE downloads SET files_seen = ? WHERE id = ?", "["+strings.Join(js, ",")+"]", w.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	return w
+}
+
+func TestMovieInTwoFilesNeverPassesAsWhole(t *testing.T) {
+	const dir = "Dune Part Two (2024)/"
+	two := []string{dir + "CD01.mp4", dir + "CD02.mp4"}
 	for _, c := range []struct {
-		name, want string
-		secs       []int
+		name    string
+		minutes int
+		checks  string // refuse_tiny_releases
+		files   []string
+		secs    []int
+		want    string // the reason it waits with; "" is imported
 	}{
-		{"two halves", "the movie is in 2 files that play 98 min together", []int{49 * 60, 49 * 60}},
-		{"two halves of a shorter film", "it plays 30 min but the title runs 98 min", []int{30 * 60, 30 * 60}},
-		{"one short file", "it plays 49 min but the title runs 98 min", []int{49 * 60}},
+		{"two halves", 98, "true", two, []int{49 * 60, 49 * 60}, cameInTwo},
+		{"two halves, checks off", 98, "false", two, []int{49 * 60, 49 * 60}, cameInTwo},
+		{"two halves, runtime not known", 0, "true", two, []int{49 * 60, 49 * 60}, cameInTwo},
+		{"two halves of a short film", 16, "true", two, []int{8 * 60, 8 * 60}, cameInTwo},
+		{"a long first half", 98, "true", two, []int{88 * 60, 10 * 60}, cameInTwo},
+		{"a second half nobody can read", 98, "true", two, []int{49 * 60, 0}, cameInTwo},
+		{"a long first half beside one nobody can read", 98, "true", two, []int{88 * 60, 0}, cameInTwo},
+		{"one folder per disc", 98, "true", []string{"CD1/" + relName + ".mp4", "CD2/" + relName + ".mp4"}, []int{49 * 60, 49 * 60}, cameInTwo},
+		{"a folder per disc, other file names, checks off", 98, "false", []string{"CD1/" + relName + "-a.mp4", "CD2/" + relName + "-b.mp4"}, []int{49 * 60, 49 * 60}, cameInTwo},
+		{"another movie of the story beside it", 98, "true", []string{"Dune Part Two 2024 pt2.mp4", "Dune Part Two 2024 pt1.mp4"}, []int{98 * 60, 90 * 60}, ""},
+		{"one short file", 98, "true", two[:1], []int{49 * 60}, "it plays 49 min but the title runs 98 min"},
+		{"the whole movie and a bonus disc", 98, "true", two, []int{98 * 60, 40 * 60}, ""},
+		{"the whole movie on its own", 98, "true", two[:1], []int{98 * 60}, ""},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			w := setup(t)
-			var seen []string
-			for i, secs := range c.secs {
-				n := []string{"Dune Part Two (2024)/CD01.mp4", "Dune Part Two (2024)/CD02.mp4"}[i]
-				data := mp4Lasting(secs)
-				if err := os.MkdirAll(filepath.Join(w.dl, "Dune Part Two (2024)"), 0o755); err != nil {
-					t.Fatal(err)
-				}
-				if err := os.WriteFile(filepath.Join(w.dl, n), data, 0o600); err != nil {
-					t.Fatal(err)
-				}
-				seen = append(seen, n)
+			w := splitWorld(t, c.minutes, c.files, c.secs)
+			setFake(t, w.s, "refuse_tiny_releases", c.checks)
+			cleared := false
+			im := &Importer{Store: w.s, OnImported: func(context.Context, int64) { cleared = true }}
+			imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+			if err != nil {
+				t.Fatal(err)
 			}
-			if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
-				if _, err := tx.Exec("UPDATE items SET runtime = 98"); err != nil {
-					return err
+			slot, entries := slotOf(t, w), []os.DirEntry(nil)
+			entries, _ = os.ReadDir(w.lib)
+			if c.want == "" {
+				if slot.State != mediafiles.SlotInLibrary || len(entries) == 0 {
+					t.Fatalf("not imported: slot %+v, plan %+v", slot, imp.Plan)
 				}
-				js := []string{}
-				for _, n := range seen {
-					fi, err := os.Stat(filepath.Join(w.dl, n))
-					if err != nil {
-						return err
-					}
-					js = append(js, `{"name":"`+n+`","size":`+strconv.FormatInt(fi.Size(), 10)+`,"progress":1,"priority":1}`)
+				return
+			}
+			if slot.State != mediafiles.SlotNeedsADecision || slot.LastReason == nil || !strings.Contains(*slot.LastReason, c.want) {
+				t.Errorf("slot is %s, plan %+v, want it to wait with %q", slot.State, imp.Plan, c.want)
+			}
+			if slot.FileID != nil || len(entries) != 0 || cleared {
+				t.Errorf("half a movie went in: file %v, Library %v, the download may be cleared: %v", slot.FileID, entries, cleared)
+			}
+			for _, n := range c.files {
+				if _, err := os.Stat(filepath.Join(w.dl, filepath.FromSlash(n))); err != nil {
+					t.Error(err)
 				}
-				_, err := tx.Exec("UPDATE downloads SET files_seen = ? WHERE id = ?", "["+strings.Join(js, ",")+"]", w.dlID)
+			}
+		})
+	}
+}
+
+func TestHalfAMovieNeverReplacesTheWholeOne(t *testing.T) {
+	const base = "Dune.Part.Two.2024.1080p.WEB.H264-HOLYARRS"
+	w, _, oldID := upgradeWorld(t, base, base, "Dune.Part.Two.2024.720p.WEB.H264-HOLYARRS")
+	js := []string{}
+	for _, n := range []string{base + ".cd1.mp4", base + ".cd2.mp4"} {
+		data := mp4Lasting(49 * 60)
+		if err := os.WriteFile(filepath.Join(w.dl, n), data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		js = append(js, `{"name":"`+n+`","size":`+strconv.Itoa(len(data))+`,"progress":1,"priority":1}`)
+	}
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloads SET files_seen = ? WHERE id = ?", "["+strings.Join(js, ",")+"]", w.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	slot := slotOf(t, w)
+	if slot.FileID == nil || *slot.FileID != oldID || slot.LastReason == nil || !strings.Contains(*slot.LastReason, cameInTwo) {
+		t.Fatalf("the whole copy was replaced by half a movie: %+v", slot)
+	}
+}
+
+func TestMovieInTwoRarSetsIsHeld(t *testing.T) {
+	one, two := mp4Lasting(49*60), mp4Lasting(49*60)
+	w := packedWorld(t, map[string][]byte{
+		relName + "/CD1/dune-a.rar": rar4(relName+".cd1.mp4", one, len(one), false, false, false, false),
+		relName + "/CD2/dune-b.rar": rar4(relName+".cd2.mp4", two, len(two), false, false, false, false),
+	})
+	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	slot := slotOf(t, w)
+	if slot.FileID != nil || slot.LastReason == nil || !strings.Contains(*slot.LastReason, cameInTwo) {
+		why := ""
+		if slot.LastReason != nil {
+			why = *slot.LastReason
+		}
+		t.Fatalf("slot is %s: %q", slot.State, why)
+	}
+}
+
+func TestWatchPassLeavesASplitMovie(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		files []string
+		secs  int
+		taken bool
+	}{
+		{"files side by side", []string{relName + ".cd1.mp4", relName + ".cd2.mp4"}, 49 * 60, false},
+		{"a folder per disc", []string{relName + "/CD1/" + relName + ".mp4", relName + "/CD2/" + relName + ".mp4"}, 49 * 60, false},
+		{"a folder per disc, other file names", []string{relName + "/CD1/" + relName + "-a.mp4", relName + "/CD2/" + relName + "-b.mp4"}, 49 * 60, false},
+		{"the first half on its own", []string{relName + ".cd1.mp4"}, 49 * 60, false},
+		{"the whole movie", []string{relName + ".mp4"}, 98 * 60, true},
+		{"the whole movie, marked as a disc", []string{relName + ".cd1.mp4"}, 98 * 60, true},
+		{"a whole movie beside another part", []string{relName + ".pt2.mp4", relName + ".pt1.mp4"}, 98 * 60, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			w := splitWorld(t, 98, nil, nil)
+			ctx := context.Background()
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE slots SET state = 'wanted' WHERE id = ?", w.slotID)
 				return err
 			}); err != nil {
 				t.Fatal(err)
 			}
-			setFake(t, w.s, "refuse_tiny_releases", "true")
-			imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
-			if err != nil {
+			drop := t.TempDir()
+			old := time.Now().Add(-time.Hour)
+			for _, n := range c.files {
+				p := filepath.Join(drop, filepath.FromSlash(n))
+				if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(p, mp4Lasting(c.secs), 0o600); err != nil {
+					t.Fatal(err)
+				}
+				_ = os.Chtimes(p, old, old)
+			}
+			if _, err := SaveWatchFolders(ctx, w.s, []string{drop}, domain.System); err != nil {
 				t.Fatal(err)
 			}
-			slot := slotOf(t, w)
-			if slot.State != mediafiles.SlotNeedsADecision || slot.FileID != nil || slot.LastReason == nil || !strings.Contains(*slot.LastReason, c.want) {
-				t.Fatalf("slot %+v, import %+v", slot, imp.Plan)
+			im := &Importer{Store: w.s}
+			for range 2 { // the second pass has marked the first one's files
+				if err := im.WatchPass(ctx); err != nil {
+					t.Fatal(err)
+				}
 			}
-			if entries, _ := os.ReadDir(w.lib); len(entries) != 0 {
-				t.Fatal("something reached the Library")
+			if !c.taken {
+				scan, err := im.ScanByHand(ctx, drop)
+				if err != nil || len(scan.Files) != len(c.files) {
+					t.Fatalf("scan %+v %v", scan, err)
+				}
+				for _, f := range scan.Files {
+					if f.Note == "" {
+						t.Errorf("%s starts ticked in Import files by hand", f.Name)
+					}
+				}
+			}
+			if got := slotOf(t, w).FileID != nil; got != c.taken {
+				t.Fatalf("taken %v, want %v", got, c.taken)
 			}
 		})
 	}

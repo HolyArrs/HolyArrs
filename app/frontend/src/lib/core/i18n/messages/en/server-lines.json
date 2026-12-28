@@ -3081,5 +3081,6 @@
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
 	"server.sources.offline-mode-is-on": "Offline mode is on",
-	"server.importer.the-movie-is-in-files-that": "the movie is in {parts} files that play {total} min together; HolyArrs keeps one file for a movie, so join them into one or pick another release"
+	"server.importer.the-movie-came-in-files-and": "the movie came in {n} files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
+	"server.importer.the-movie-is-in-files-and": "the movie is in {n} files, and HolyArrs keeps one file for a movie"
 }
