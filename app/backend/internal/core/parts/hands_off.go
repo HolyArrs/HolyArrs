@@ -76,6 +76,7 @@ func SetHandsOff(ctx context.Context, s *database.Store, c *Control, on bool, by
 		c.mu.Lock()
 		c.init()
 		c.handsOff = on
+		c.imp.at.Store(0) // a waiting import may have started since: ask again
 		c.flag()
 		c.mu.Unlock()
 		c.apply()

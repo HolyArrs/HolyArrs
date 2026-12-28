@@ -166,3 +166,42 @@ func TestImportHeldByHandsOffPausesNothing(t *testing.T) {
 		})
 	}
 }
+
+// The mode goes off, the waiting import starts, and the mode goes on again at
+// once: the import runs, so it pauses searches, whatever was read before.
+func TestImportStartedBetweenHandsOffSwitchesPauses(t *testing.T) {
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	ctx := context.Background()
+	c := &Control{Store: s, Reg: jobs.NewRegistry()}
+	if err := c.Load(ctx); err != nil {
+		t.Fatal(err)
+	}
+	id, _, err := jobs.New(s, jobs.Options{}).Enqueue(ctx, "migrate_move", nil, nil, "", domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	exec := func(q string, args ...any) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mode := func(on, paused bool) {
+		t.Helper()
+		if err := SetHandsOff(ctx, s, c, on, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if got := c.Held(ctx, s.Read(), "search_slot", nil); got != paused {
+			t.Fatalf("mode on %v: search paused %v, want %v", on, got, paused)
+		}
+	}
+	exec("INSERT INTO moves (id, created_at, owner_id, state, job_id) VALUES (1, '2026-12-09T00:00:00Z', 1, 'running', ?)", id)
+	mode(true, false)
+	mode(false, true)
+	exec("UPDATE jobs SET state = 'running' WHERE id = ?", id)
+	mode(true, true)
+}
