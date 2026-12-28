@@ -144,7 +144,7 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 			return err
 		}
 		naming = naming.ForShow(t)
-		facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
+		facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], TVmaze: t.SourceIDs["tvmaze"], IMDB: t.SourceIDs["imdb"]}
 		if t.Year != nil {
 			facts.Year = *t.Year
 		}

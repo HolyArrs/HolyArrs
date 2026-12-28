@@ -12,3 +12,8 @@ func (t Title) TrustedTMDB() string {
 	}
 	return v
 }
+
+// TrustedTMDB is Title.TrustedTMDB for callers that hold only the ids.
+func TrustedTMDB(kind, tmdb, tvdb, tvmaze string) string {
+	return Title{Kind: kind, SourceIDs: map[string]string{"tmdb": tmdb, "tvdb": tvdb, "tvmaze": tvmaze}}.TrustedTMDB()
+}

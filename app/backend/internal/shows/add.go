@@ -287,7 +287,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if err := refuseShow(ctx, db, sh.IDs); err != nil {
 			return 0, 0, err
 		}
-		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], IMDB: sh.IDs["imdb"]}))
+		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], TVmaze: sh.IDs["tvmaze"], IMDB: sh.IDs["imdb"]}))
 	}
 	now := s.Clock()
 	var t mediafiles.Title
