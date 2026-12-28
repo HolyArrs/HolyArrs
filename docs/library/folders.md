@@ -22,7 +22,7 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 5. Enter a **Name**, or leave it empty to use the last part of the path, such as `movies`.
 6. Select **Add**. You should see the folder's card in its group, with its free space, full path and health state. Select **Cancel**, or press Escape, to close the window without adding.
 
-Each folder is a card under **Movies**, **Shows** or **Music**. Select a card to open the folder's settings: its quality, tags and audio for new titles, the check, rename, change path and remove buttons, and **Look only**. Select a group's name to fold its cards away; HolyArrs remembers this in your browser.
+Each folder is a card under **Movies**, **Shows** or **Music**. Select a card to open the folder's settings: its quality, tags and audio for new titles, the check, rename, change path and remove buttons, and **Look only**.
 
 To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
 
@@ -48,7 +48,7 @@ For instant moves, keep downloads and media under one shared parent folder on on
 
 ## What the check tells you
 
-The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. The refresh button in a folder's settings runs it again.
+The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. **Check again** in a folder's settings runs it again.
 
 A hardlink is a second name for the same file on the same disk. It is instant and uses no extra space.
 
@@ -69,7 +69,7 @@ So HolyArrs puts a small hidden file, named `.holyarrs-folder-` and some letters
 
 A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. HolyArrs looks every 6 hours and when it starts. An empty one on another drive is not protected until then. If no title uses it yet, you can remove it and add it again while the drive is mounted. Look-only folders never get one.
 
-**It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders** and select **Use this drive** on the folder. Then use **Check files against disk** on it to mark the files of the old drive as missing.
+**It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders**, select the folder's card, then **Use this drive**. Then use **Check files against disk** there to mark the files of the old drive as missing.
 
 ## Give a folder its own quality
 
@@ -247,7 +247,7 @@ Only the owner, or an admin signed in with a password, can change the list. An A
 
 <details class="ha-more"><summary>Check files against disk</summary>
 
-If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Libraries > Folders**, press **Check files against disk** on the folder.
+If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Libraries > Folders**, select the folder's card, then **Check files against disk**.
 
 The check only looks. It lists files that are gone, files that are back, files marked missing earlier that are still gone, and titles with no file left on the disk. You choose what to fix, and confirm each step:
 

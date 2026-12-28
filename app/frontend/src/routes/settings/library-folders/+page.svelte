@@ -8,7 +8,6 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
-	import IconButton from '#lib/ui/IconButton.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -16,16 +15,15 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { forgetTags, switchDropped } from '#lib/ui/tags.ts';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import './library-folders-extras.css';
 	import { onMount, tick } from 'svelte';
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, freeParts, kindWord, sizeParts, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderFacts, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, kindWord, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { bytes, dateTime, folderHealth, tone } from '#lib/core/format.ts';
+	import { folderHealth, tone } from '#lib/core/format.ts';
 	import type { LibraryFolder, PickRulesView } from '#lib/core/types.ts';
 
 	let folders = $state<LibraryFolder[]>([]);
@@ -58,43 +56,49 @@
 	let formError = $state('');
 	let saving = $state(false);
 	let addButton = $state<HTMLElement | null>(null);
-	// Cancel, Escape, the close button and a click outside all end here. The dialog puts focus back on the button that opened it;
-	// when that button is gone (the empty page's button, once the first folder is added), the one above the list takes it.
-	function addClosed() {
+	// Starts without the last try's error. Cleared here and not on closing: a window opened again at once never tells that it was closed.
+	function openAdd() {
 		formError = '';
 		addDropped = false;
-		if (document.activeElement && document.activeElement !== document.body) return;
+		adding = true;
+	}
+	// Cancel, Escape, the close button and a click outside all end here. The button above the list takes the focus;
+	// an empty page has none, and there the dialog itself gives it back to the button that opened it.
+	function addClosed() {
 		void tick().then(() => addButton?.querySelector('button')?.focus());
 	}
 
 	// The folder whose settings are open. It stays set while the sheet plays its closing animation.
 	let folderOpen = $state(false);
 	let shownId = $state<number | null>(null);
-	const shown = $derived(folders.find((f) => f.id === shownId) ?? null);
+	// A folder just removed stays here while its window closes, so the window does not go blank first.
+	let gone = $state.raw<LibraryFolder | null>(null);
+	const shown = $derived(folders.find((f) => f.id === shownId) ?? (gone?.id === shownId ? gone : null));
 	function openFolder(f: LibraryFolder) {
 		if (shownId !== f.id) (editing = null), (moving = null), (moveError = '');
 		shownId = f.id;
 		folderOpen = true;
 	}
-	// The dialog puts focus back on the card that opened it; opened from a link (or the folder was removed) the card or the add button takes it.
+	// The folder's card always takes the focus, also when a link opened the window and the browser hands it to something else; a removed folder leaves it to the add button.
 	function folderClosed() {
 		editing = null;
 		moving = null;
 		moveError = '';
-		if (document.activeElement && document.activeElement !== document.body) return;
 		const id = shownId;
-		void tick().then(() => ((id !== null && document.querySelector<HTMLElement>(`#folder-${id} .open`)) || addButton?.querySelector('button'))?.focus());
+		void tick().then(() => ((id !== null && document.querySelector<HTMLElement>(`#folder-${id} .open`)) || addButton?.querySelector('button') || document.querySelector<HTMLElement>('#main .ui-empty button'))?.focus());
 	}
 
 	let editing = $state<number | null>(null);
 	let editLabel = $state('');
-	let busyId = $state<number | null>(null);
+	// The folders with a save on its way; one with two is in here twice, so the first to end leaves it busy.
+	let busyIds = $state<number[]>([]);
+	const free = (id: number) => (busyIds = busyIds.toSpliced(busyIds.indexOf(id), 1));
 
 	// Change path: the files were already moved; the server checks each one and moves nothing.
 	let moving = $state<number | null>(null);
 	let movePath = $state('');
 	let moveError = $state('');
-	let moveBusy = $state(false);
+	let moveIds = $state<number[]>([]);
 	function openMove(f: LibraryFolder) {
 		moving = moving === f.id ? null : f.id;
 		movePath = f.path;
@@ -111,18 +115,23 @@
 			moving = null;
 			return;
 		}
-		moveBusy = true;
-		busyId = f.id;
+		// The path box keeps the focus and stays read-only while the files are checked: a browser drops every key pressed on a disabled control, Escape too.
+		document.getElementById(`mv-${f.id}`)?.focus();
+		moveIds.push(f.id);
+		busyIds.push(f.id);
 		try {
 			const n = await api.put<LibraryFolder>(`/library-folders/${f.id}/path`, { path: p });
 			took(n);
-			moving = null;
+			if (moving === f.id) moving = null;
 			toasts.push(t('settings.libraryFolders.pathChanged'), n.health === 'ok' ? 'ok' : 'info', { body: n.health === 'ok' ? undefined : folderHealth(n.health) });
 		} catch (err) {
-			moveError = folderMissing(err, p, f.kind) ?? message(err);
+			const why = folderMissing(err, p, f.kind) ?? message(err);
+			// The window can be closed, or show another folder, while the files are checked: say it then as a message.
+			if (folderOpen && moving === f.id) moveError = why;
+			else toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: why });
 		} finally {
-			moveBusy = false;
-			busyId = null;
+			moveIds = moveIds.filter((id) => id !== f.id);
+			free(f.id);
 		}
 	}
 
@@ -245,7 +254,9 @@
 			void recheckSettingsStatus('library_folder');
 			toasts.push(t('settings.libraryFolders.added'), f.health === 'ok' ? 'ok' : 'info', { body: f.health === 'ok' ? undefined : folderHealth(f.health) });
 		} catch (err) {
-			formError = folderMissing(err, path, kind) ?? message(err);
+			const why = folderMissing(err, path, kind) ?? message(err);
+			if (adding) formError = why;
+			else toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: why });
 		} finally {
 			saving = false;
 		}
@@ -256,7 +267,7 @@
 	const took = (n: LibraryFolder) => (folders = folders.map((x) => (x.id === n.id ? { ...n, new_title_tags: x.new_title_tags, only_tagged_sources: x.only_tagged_sources } : x)));
 
 	async function recheck(f: LibraryFolder) {
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			const n = await api.post<LibraryFolder>(`/library-folders/${f.id}/check`);
 			took(n);
@@ -265,20 +276,20 @@
 		} catch (err) {
 			toasts.push(t('settings.libraryFolders.checkFailed'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
 	async function saveLabel(f: LibraryFolder) {
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			const n = await api.put<LibraryFolder>(`/library-folders/${f.id}`, { label: editLabel.trim() });
 			took(n);
-			editing = null;
+			if (editing === f.id) editing = null;
 		} catch (err) {
 			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
@@ -288,7 +299,7 @@
 		if ((was ?? 0) === id) return;
 		const put = (v: number | null) => (folders = folders.map((x) => (x.id === f.id ? { ...x, default_pick_rules_id: v } : x)));
 		put(id || null);
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			const n = await api.put<LibraryFolder>(`/library-folders/${f.id}`, qualityBody(id));
 			took(n);
@@ -296,14 +307,14 @@
 			put(was);
 			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
 	// Audio languages for new titles: saved when the field is left; a refused list puts the saved one back.
 	async function saveAudio(f: LibraryFolder, el: HTMLInputElement) {
 		const codes = el.value.split(/[\s,;]+/).map((c) => c.trim().toLowerCase()).filter(Boolean);
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			const n = await api.put<LibraryFolder>(`/library-folders/${f.id}`, { new_title_audio: codes });
 			took(n);
@@ -312,7 +323,7 @@
 			el.value = (f.new_title_audio ?? []).join(', ');
 			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
@@ -363,10 +374,10 @@
 	const lookOk = (f: LibraryFolder) => !!f.look_only && f.health !== 'missing';
 	const rowTone = (f: LibraryFolder) => (copiesOk(f) || lookOk(f) ? 'ok' : tone(f.health));
 	const rowHealth = (f: LibraryFolder) => (f.other_drive ? t('settings.libraryFolders.otherDriveState') : lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
-	// The one /data folder layout that makes imports instant.
-	const copiesDoc = 'https://docs.holyarrs.com/start/folders/';
+	// The cause and the fix for each state that is not fine.
+	const whyDoc = 'https://docs.holyarrs.com/start/folders/#if-it-does-not-work';
 	async function setCopies(f: LibraryFolder, on: boolean) {
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			const n = await api.put<LibraryFolder>(`/library-folders/${f.id}`, { copies_expected: on });
 			took(n);
@@ -375,34 +386,37 @@
 		} catch (err) {
 			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
-	async function setLookOnly(f: LibraryFolder, on: boolean) {
-		busyId = f.id;
+	async function setLookOnly(f: LibraryFolder, box: HTMLInputElement) {
+		busyIds.push(f.id);
+		let saved = false;
 		try {
-			let n = await api.put<LibraryFolder>(`/library-folders/${f.id}`, { look_only: on });
+			took(await api.put<LibraryFolder>(`/library-folders/${f.id}`, { look_only: box.checked }));
+			saved = true;
 			// Check the folder again either way: off tests writes and hardlinks, on reads the free space back.
-			n = await api.post<LibraryFolder>(`/library-folders/${f.id}/check`);
-			took(n);
+			took(await api.post<LibraryFolder>(`/library-folders/${f.id}/check`));
 			void recheckSettingsStatus('library_folder');
 		} catch (err) {
-			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
+			box.checked = !!folders.find((x) => x.id === f.id)?.look_only;
+			toasts.push(t(saved ? 'settings.libraryFolders.checkFailed' : 'settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
 	// Flat changes only the setting: no file moves either way.
-	async function setFlat(f: LibraryFolder, on: boolean) {
-		busyId = f.id;
+	async function setFlat(f: LibraryFolder, box: HTMLInputElement) {
+		busyIds.push(f.id);
 		try {
-			took(await api.put<LibraryFolder>(`/library-folders/${f.id}`, { flat: on }));
+			took(await api.put<LibraryFolder>(`/library-folders/${f.id}`, { flat: box.checked }));
 		} catch (err) {
+			box.checked = !!folders.find((x) => x.id === f.id)?.flat;
 			toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 
@@ -425,17 +439,17 @@
 
 	async function remove(f: LibraryFolder) {
 		if (!(await ask(t('settings.libraryFolders.confirmRemove', { path: f.path }), { yes: t('ui.ask.remove'), danger: true }))) return;
-		busyId = f.id;
+		busyIds.push(f.id);
 		try {
 			await api.del(`/library-folders/${f.id}`);
-			if (shownId === f.id) folderOpen = false;
+			if (shownId === f.id) (gone = f), (folderOpen = false);
 			folders = folders.filter((x) => x.id !== f.id);
 			toasts.push(t('settings.libraryFolders.removed'), 'ok');
 			void recheckSettingsStatus('library_folder');
 		} catch (err) {
 			toasts.push(t('settings.libraryFolders.removeFailed'), 'fail', { body: message(err) });
 		} finally {
-			busyId = null;
+			free(f.id);
 		}
 	}
 </script>
@@ -448,14 +462,14 @@
 {#if session.can('owner') || (loaded && !error && folders.length)}
 	<div class="fl-bar">
 		{#if session.can('owner')}
-			<label class="checkline ho" class:on={session.s.handsOff} id="hands-off" title={t('settings.libraryFolders.handsOffDesc')} data-testid="hands-off">
+			<label class="checkline ho" class:on={session.s.handsOff} id="hands-off" data-testid="hands-off">
 				<input type="checkbox" checked={session.s.handsOff} disabled={handsBusy} aria-label={t('settings.libraryFolders.handsOffOnLabel')} aria-describedby="hands-off-hint" onchange={(e) => { e.currentTarget.checked = session.s.handsOff; void flipHandsOff(); }} data-testid="hands-off-on" />
-				<span class="ho-txt"><b>{t('settings.libraryFolders.handsOff')}</b><span class="hint" id="hands-off-hint">{t('settings.libraryFolders.handsOffHint')}</span></span>
+				<span class="ho-txt"><b>{t('settings.libraryFolders.handsOff')}</b><span class="hint" id="hands-off-hint">{t('settings.libraryFolders.handsOffDesc')} {t('settings.libraryFolders.handsOffHint')}</span></span>
 			</label>
 		{/if}
 		{#if loaded && !error && folders.length}
 			<!-- The button stays on the page while the form is open, so closing the form puts focus back on it. -->
-			<div class="fl-add" bind:this={addButton}><Button variant="primary" icon="plus" type="button" onclick={() => (adding = true)} aria-haspopup="dialog" data-testid="lf-add">{t('settings.libraryFolders.add')}</Button></div>
+			<div class="fl-add" bind:this={addButton}><Button variant="primary" icon="plus" type="button" onclick={openAdd} aria-haspopup="dialog" data-testid="lf-add">{t('settings.libraryFolders.add')}</Button></div>
 		{/if}
 	</div>
 {/if}
@@ -506,30 +520,27 @@
 {:else if error}
 	<LoadError hasData={false} message={error} onretry={load} />
 {:else if folders.length === 0}
-	<EmptyState icon="folder" title={t('settings.libraryFolders.none')} text={t('settings.libraryFolders.noneText')} action={{ label: t('settings.libraryFolders.add'), icon: 'plus', onclick: () => (adding = true) }} />
+	<EmptyState icon="folder" title={t('settings.libraryFolders.none')} text={t('settings.libraryFolders.noneText')} action={{ label: t('settings.libraryFolders.add'), icon: 'plus', onclick: openAdd }} />
 {:else}
-	<LibraryFolderGroups {folders} {rules} {titleDefaults} tone={rowTone} health={rowHealth} reveal={folderOpen ? shown?.kind || 'movie' : null} onopen={openFolder} />
+	<LibraryFolderGroups {folders} {rules} {titleDefaults} tone={rowTone} health={rowHealth} onopen={openFolder} />
 {/if}
 
-<!-- One folder's settings, opened from its card: centred on every screen size, wider on large screens; the body scrolls. -->
+<!-- One folder's settings, opened from its card: centred on every screen size, wider on large screens; the body scrolls. Keyed by folder: every folder gets its own boxes, so a tick or text left on one never shows on the next. -->
 <Sheet bind:open={folderOpen} title={shown ? shown.label || shown.path : ''} description={shown ? (shown.kind === 'show' ? t('settings.libraryFolders.forShows') : shown.kind === 'music' ? t('settings.libraryFolders.forMusic') : t('settings.libraryFolders.forMovies')) : undefined} placement="center" size="lg" onclose={folderClosed}>
-	{#if shown}
+	{#if shown}{#key shown.id}
 		{@const f = shown}
-		{@const size = sizeParts(f.free_space)}
-		{@const fp = freeParts(f.free_space)}
-		<div class="fs k-{f.kind || 'movie'}" data-testid="folder-settings" data-id={f.id}>
+		<div class="fs" data-testid="folder-settings" data-id={f.id}>
 			<div class="sum">
-				<div class="free">{#if fp[0].trim()}<span class="fw">{fp[0].trim()}</span>{/if}<b>{size.num}</b><small>{size.unit}</small>{#if fp[1]?.trim()}<span class="fw">{fp[1].trim()}</span>{/if}</div>
-				<div class="where"><bdi dir="ltr">{f.path}</bdi></div>
-				<div class="foot"><span class="st {rowTone(f)}"><i></i><span>{rowHealth(f)}</span>{#if f.health === 'no_hardlink' && !f.look_only}<a class="why-link" href={copiesDoc} target="_blank" rel="noopener noreferrer">{t('settings.libraryFolders.whyCopies')}</a>{/if}</span></div>
-				{#if !f.other_drive && f.health_reason && rowTone(f) !== 'ok' && f.health !== 'no_hardlink'}<div class="why {rowTone(f)}">{f.health_reason}</div>{/if}
+				<FolderFacts folder={f} tone={rowTone(f)} health={rowHealth(f)} {whyDoc} />
+				{#if f.health === 'no_hardlink' && !f.look_only}<div><Button type="button" disabled={busyIds.includes(f.id)} onclick={() => setCopies(f, !f.copies_expected)}>{f.copies_expected ? t('settings.libraryFolders.warnAgain') : t('settings.libraryFolders.copiesExpected')}</Button></div>{/if}
+				{#if f.other_drive}<FolderOtherDrive folder={f} {canEdit} onsaved={(n) => (took(n), void recheckSettingsStatus('library_folder'))} />{/if}
 			</div>
 			<div class="ctl">
 				{#if editing === f.id}
 					<form class="ed" onsubmit={(e) => (e.preventDefault(), saveLabel(f))}>
 						<label class="sr-only" for="ed-{f.id}">{t('settings.libraryFolders.name')}</label>
 						<input id="ed-{f.id}" class="input" bind:value={editLabel} maxlength="64" />
-						<Button variant="primary" type="submit" disabled={busyId === f.id}>{t('settings.libraryFolders.save')}</Button>
+						<Button variant="primary" type="submit" disabled={busyIds.includes(f.id)}>{t('settings.libraryFolders.save')}</Button>
 						<Button type="button" onclick={() => (editing = null)}>{t('settings.libraryFolders.cancel')}</Button>
 					</form>
 				{/if}
@@ -539,7 +550,7 @@
 					<div class="qpick" class:own={q.own} data-testid="folder-quality">
 						{#if canEdit}
 							<Menu label={t('settings.libraryFolders.qualityFor', { name: f.label || f.path, value: q.text })} variant="row" align="start" width={240} portal items={qualityChoices(rules, f.kind, f.default_pick_rules_id, titleDefaults).map((c) => ({ label: c.label, checked: c.checked, onselect: () => void setQuality(f, c.id) }))}>
-								{#snippet trigger()}<span class="ql">{t('settings.libraryFolders.quality')}</span><span class="qv" title={q.text}>{q.text}</span><span class="qc" aria-hidden="true"><Icon name="chevronRight" size={16} /></span>{/snippet}
+								{#snippet trigger()}<span class="ql">{t('settings.libraryFolders.quality')}</span><span class="qv" title={q.text}>{q.text}</span><span class="qc" aria-hidden="true"><Icon name="chevronDown" size={16} /></span>{/snippet}
 							</Menu>
 						{:else}
 							<div class="qro"><span class="ql">{t('settings.libraryFolders.quality')}</span><span class="qv">{q.text}</span></div>
@@ -547,28 +558,26 @@
 					</div>
 				{/if}
 				<div class="acts">
-					<IconButton icon="refresh" label={t('settings.libraryFolders.checkAgain', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => recheck(f)} />
-					{#if canEdit}<IconButton icon="tools" label={t('settings.libraryFolders.checkFiles', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => (checking = f)} />{/if}
-					{#if f.health === 'no_hardlink' && !f.look_only}<Button type="button" disabled={busyId === f.id} onclick={() => setCopies(f, !f.copies_expected)}>{f.copies_expected ? t('settings.libraryFolders.warnAgain') : t('settings.libraryFolders.copiesExpected')}</Button>{/if}
-					<IconButton icon="pencil" label={t('settings.libraryFolders.renameOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} aria-expanded={editing === f.id} onclick={() => ((editing = f.id), (editLabel = f.label))} />
-					<IconButton icon="folderMove" label={t('settings.libraryFolders.changePathOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} aria-expanded={moving === f.id} onclick={() => openMove(f)} />
-					<IconButton icon="trash" label={t('settings.libraryFolders.removePath', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => remove(f)} />
+					{#if canEdit}<Button icon="tools" size="sm" variant="plain" title={t('settings.libraryFolders.checkFiles', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => (checking = f)}>{t('library.disk.title')}</Button>{/if}
+					<Button icon="refresh" size="sm" variant="plain" title={t('settings.libraryFolders.checkAgain', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => recheck(f)}>{t('settings.health.checkAgain')}</Button>
+					<Button icon="pencil" size="sm" variant="plain" title={t('settings.libraryFolders.renameOf', { path: f.path })} disabled={busyIds.includes(f.id)} aria-expanded={editing === f.id} onclick={() => ((editing = f.id), (editLabel = f.label))}>{t('shows.tools.rename')}</Button>
+					<Button icon="folderMove" size="sm" variant="plain" title={t('settings.libraryFolders.changePathOf', { path: f.path })} disabled={busyIds.includes(f.id)} aria-expanded={moving === f.id} onclick={() => openMove(f)}>{t('settings.libraryFolders.changePath')}</Button>
+					<Button icon="trash" size="sm" variant="plain" title={t('settings.libraryFolders.removePath', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => remove(f)}>{t('ui.ask.remove')}</Button>
 				</div>
 			</div>
 		{#if moving === f.id}
 			<form class="mv" onsubmit={(e) => (e.preventDefault(), changePath(f))} aria-label={t('settings.libraryFolders.changePath')}>
 				<label for="mv-{f.id}">{t('settings.libraryFolders.newPath')}</label>
 				<div class="mv-row">
-					<input id="mv-{f.id}" class="input mono" dir="ltr" bind:value={movePath} autocomplete="off" spellcheck="false" disabled={moveBusy} aria-describedby="mv-{f.id}-hint" />
-					<Button variant="primary" type="submit" busy={moveBusy} disabled={moveBusy}>{moveBusy ? t('settings.libraryFolders.checkingFiles') : t('settings.libraryFolders.changePath')}</Button>
-					<Button type="button" disabled={moveBusy} onclick={() => (moving = null)}>{t('settings.libraryFolders.cancel')}</Button>
+					<input id="mv-{f.id}" class="input mono" dir="ltr" bind:value={movePath} autocomplete="off" spellcheck="false" readonly={moveIds.includes(f.id)} aria-describedby="mv-{f.id}-hint" />
+					<Button variant="primary" type="submit" busy={moveIds.includes(f.id)} disabled={moveIds.includes(f.id)}>{moveIds.includes(f.id) ? t('settings.libraryFolders.checkingFiles') : t('settings.libraryFolders.changePath')}</Button>
+					<Button type="button" disabled={moveIds.includes(f.id)} onclick={() => (moving = null)}>{t('settings.libraryFolders.cancel')}</Button>
 				</div>
 				<p class="hint" id="mv-{f.id}-hint">{t('settings.libraryFolders.changePathHint')}</p>
 				{#if moveError}<p class="form-error" role="alert">{moveError}</p>{/if}
 			</form>
 		{/if}
 		<div class="more">
-			{#if f.other_drive}<div class="nt lo"><span class="ql" aria-hidden="true"></span><div class="nv"><FolderOtherDrive folder={f} {canEdit} onsaved={(n) => (took(n), void recheckSettingsStatus('library_folder'))} /></div></div>{/if}
 			{#if canEdit || f.new_title_tags?.length}
 				<div class="nt" data-testid="folder-tags">
 					<label class="ql" for="nt-{f.id}">{t('settings.libraryFolders.newTags')}</label>
@@ -585,7 +594,7 @@
 				</div>
 			{/if}
 			{#if f.kind !== 'music' && (canEdit || f.new_title_audio?.length)}
-				<div class="nt na" data-testid="folder-audio">
+				<div class="nt" data-testid="folder-audio">
 					<label class="ql" for="na-{f.id}">{t('settings.libraryFolders.newAudio')}</label>
 					<div class="nv">
 						<input id="na-{f.id}" class="input mono" dir="ltr" value={(f.new_title_audio ?? []).join(', ')} placeholder="it" disabled={!canEdit} autocomplete="off" spellcheck="false" aria-describedby="na-{f.id}-hint" data-testid="na-{f.id}" onchange={(e) => void saveAudio(f, e.currentTarget)} />
@@ -594,7 +603,7 @@
 				</div>
 			{/if}
 			{#if f.kind !== 'music' && !f.look_only && !session.held('process_files') && (canEdit || f.process_recipe?.default_audio || f.process_recipe?.keep_audio)}
-				<div class="nt np" data-testid="folder-process">
+				<div class="nt" data-testid="folder-process">
 					<label class="ql" for="pd-{f.id}">{t('settings.libraryFolders.processDefault')}</label>
 					<div class="nv"><FolderProcess folder={f} {canEdit} onsaved={took} /></div>
 				</div>
@@ -603,33 +612,31 @@
 				<div class="nt lo" data-testid="folder-look-only">
 					<span class="ql" aria-hidden="true"></span>
 					<div class="nv">
-						<label class="only"><input type="checkbox" checked={!!f.look_only} disabled={!canEdit || busyId === f.id} onchange={(e) => setLookOnly(f, e.currentTarget.checked)} aria-describedby="lo-{f.id}-hint" data-testid="look-only-{f.id}" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
+						<label class="only"><input type="checkbox" checked={!!f.look_only} disabled={!canEdit || busyIds.includes(f.id)} onchange={(e) => setLookOnly(f, e.currentTarget)} aria-describedby="lo-{f.id}-hint" data-testid="look-only-{f.id}" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
 						<p class="hint only-hint" id="lo-{f.id}-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if f.kind !== 'music'}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
 					</div>
 				</div>
 			{/if}
 			{#if f.kind === 'movie' && (canEdit || f.flat)}
-				<div class="nt lo flt" data-testid="folder-flat">
+				<div class="nt lo" data-testid="folder-flat">
 					<span class="ql" aria-hidden="true"></span>
 					<div class="nv">
-						<label class="only"><input type="checkbox" checked={!!f.flat} disabled={!canEdit || busyId === f.id} onchange={(e) => setFlat(f, e.currentTarget.checked)} aria-describedby="fl-{f.id}-hint" data-testid="flat-{f.id}" /><span>{t('settings.libraryFolders.flat')}</span></label>
+						<label class="only"><input type="checkbox" checked={!!f.flat} disabled={!canEdit || busyIds.includes(f.id)} onchange={(e) => setFlat(f, e.currentTarget)} aria-describedby="fl-{f.id}-hint" data-testid="flat-{f.id}" /><span>{t('settings.libraryFolders.flat')}</span></label>
 						<p class="hint only-hint" id="fl-{f.id}-hint">{t('settings.libraryFolders.flatHint')}</p>
 					</div>
 				</div>
 			{/if}
 		</div>
 		</div>
-	{/if}
+	{/key}{/if}
 </Sheet>
 
-<!-- The settings that apply to every folder: each its own framed card, so they read apart from the folder list above. -->
-<div class="lf-extras">
 <SavedTrailersCard />
 
 {#if folders.length}
 	<div class="sc-form">
 		<SettingsCard id="storage-groups" title={t('mediafiles.storage.title')} description={t('mediafiles.storage.desc')}>
-			<StorageGroups {folders} {canEdit} placement="center" />
+			<StorageGroups {folders} {canEdit} />
 		</SettingsCard>
 	</div>
 {/if}
@@ -675,8 +682,6 @@
 	</form>
 {/if}
 
-</div>
-
 {#if checking}<FileCheck folderId={checking.id} name={checking.label || checking.path} onclose={() => (checking = null)} />{/if}
 
 <style>
@@ -696,41 +701,19 @@
 	.ho-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 	.ho-txt b { font: 600 14px/1.3 var(--font-ui); color: var(--text); }
 	.ho-txt .hint { color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
-	/* Free room: the number large, the unit small beside it, as on the Home storage tile. */
-	.free { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; margin-top: 14px; font-variant-numeric: tabular-nums; }
-	.free b { font: 800 34px/1 var(--font-display); letter-spacing: -0.04em; color: var(--text); }
-	.free small, .free .fw { font: 500 13px/1.2 var(--font-ui); color: var(--text-muted); }
-	.free small { margin-inline-start: -2px; }
-	/* The whole path, wrapped at any character so a long one never runs out of the card. */
-	.where { display: block; margin-top: 8px; color: var(--text-muted); font: 400 13px/1.45 var(--font-ui); overflow-wrap: anywhere; }
-	.why { display: block; margin-top: 6px; font: 500 13px/1.4 var(--font-ui); color: var(--fail-text, var(--fail)); overflow-wrap: anywhere; }
-	.why.wait { color: var(--wait-text, var(--wait)); }
-	/* The state and the quality at the card's foot; the state wraps under when space is short. */
-	/* Status and quality each get their own line, whatever their length, so every card reads the same. */
-	.foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; padding-top: 14px; min-width: 0; }
-	/* The state is a quiet pill; a long state in any language wraps inside it. */
-	.st { flex: 0 1 auto; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; min-width: 0; padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: 500 12px/1.3 var(--font-ui); }
-	.st i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
-	.st.wait { color: var(--wait-text, var(--text)); background: color-mix(in srgb, var(--wait) 14%, transparent); }
-	.st.fail { color: var(--fail-text, var(--text)); background: color-mix(in srgb, var(--fail) 12%, transparent); }
-	.st.wait i { background: var(--wait); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wait) 22%, transparent); }
-	.st.fail i { background: var(--fail); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fail) 22%, transparent); }
-	.st .why-link { flex: none; color: var(--accent-text, var(--text)); text-decoration: underline; text-underline-offset: 2px; }
-
 	/* The folder's sheet: the summary, then quality and the folder's buttons, then its other settings. */
 	.fs { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-	.fs .sum { display: flex; flex-direction: column; min-width: 0; }
-	.fs .free { margin-top: 0; }
-	.fs .foot { margin-top: 0; padding-top: 10px; }
+	.fs .sum { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 	.ctl { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-width: 0; padding-top: 14px; border-top: 1px solid var(--line); }
 	.qpick { flex: 0 1 320px; min-width: 0; }
 	.qpick :global(.ui-pop) { display: flex; min-width: 0; }
 	.qpick :global(.trigger.row), .qro { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: calc(10px * var(--radius-scale, 1)); }
 	.ql { flex: none; color: var(--text-muted); font: 500 12px/1.3 var(--font-ui); }
-	.qv { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 14px/1.3 var(--font-ui); text-align: start; }
-	.own .qv, .qv.own { color: var(--text); }
-	.qc { flex: none; display: inline-flex; color: var(--text-muted); transform: rotate(90deg); }
-	.acts { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 2px; margin-inline-start: auto; }
+	.qv { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; color: var(--text-muted); font: 500 14px/1.3 var(--font-ui); text-align: start; }
+	.own .qv { color: var(--text); }
+	.qc { flex: none; display: inline-flex; color: var(--text-muted); }
+	/* Named, on a line of their own; pulled out by a button's padding so the first name lines up with the rest. */
+	.acts { flex: 1 1 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 2px; margin-inline: -12px; }
 	.ed { flex: 1 1 100%; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 	.ed .input { flex: 1 1 180px; max-width: 360px; min-width: 0; min-height: 36px; }
 
@@ -747,7 +730,7 @@
 	.nt .nv :global(.input) { flex: 1 1 140px; min-width: 0; min-height: 36px; height: 36px; }
 	.only { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font: 400 14px/1.4 var(--font-ui); color: var(--text); }
 	.only input { margin-top: 3px; flex: none; }
-	.only-hint { margin: 2px 0 0 24px; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
+	.only-hint { margin: 2px 0 0; margin-inline-start: 24px; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
 	.only-off { margin: 6px 0 0; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
 
 	/* Change path: opens right under the button line. */
@@ -770,14 +753,14 @@
 		.add-form :global(.ti .input), .nt .nv :global(.input) { min-height: 44px; height: 44px; }
 	}
 
-	/* A narrow sheet (phones): labels go above their fields, quality takes the whole line and the buttons sit under it at the end. */
+	/* A narrow sheet (phones): labels go above their fields, and quality takes the whole line. */
 	@container settings (max-width: 560px) {
 		.nt { grid-template-columns: minmax(0, 1fr); }
 		.nt .ql { padding-top: 0; }
 		.nt.lo .ql { display: none; }
 		.qpick { flex: 1 1 100%; }
-	}
-	@container settings (max-width: 600px) {
-		.free b { font-size: 30px; }
+		/* The longest name has the first line to itself, the rest go two by two. */
+		.acts { display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; }
+		.acts > :global(:first-child) { grid-column: 1 / -1; }
 	}
 </style>
