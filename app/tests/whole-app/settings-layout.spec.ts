@@ -54,6 +54,27 @@ test('a long choice fits its select', async () => {
 	expect(short).toBeLessThanOrEqual(1);
 });
 
+test('help under several controls comes after the last one', async () => {
+	const after = async (first: string, next: string) => {
+		await expect(page.locator(next)).toBeVisible();
+		// Both are read in one go: the sheet may still be sliding in.
+		const gap = await page.evaluate(([a, b]) => document.querySelector(b)!.getBoundingClientRect().top - document.querySelector(a)!.getBoundingClientRect().bottom, [first, next]);
+		expect(gap, `${next} under ${first}`).toBeGreaterThanOrEqual(-1);
+	};
+	for (const width of [320, 390, 1280]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/settings/users');
+		await page.getByRole('button', { name: 'Invite someone' }).click();
+		await after('[data-testid="invite-access-movies"]', '[data-testid="invite-access-shows"]');
+		await after('[data-testid="invite-access-shows"]', '[data-testid="invite-access-music"]');
+		await after('[data-testid="invite-access-music"]', '#invite-access-hint');
+		await page.goto('/settings/pick-rules/new');
+		await after('#pr-keep-add', '#pr-keep-hint');
+		await after('#pr-group-add', '#pr-group-hint');
+	}
+	await page.setViewportSize({ width: 1920, height: 1080 });
+});
+
 test('frosted Glass pads each section', async () => {
 	await page.goto('/settings/api');
 	const section = page.locator('section.ui-settings').first();
