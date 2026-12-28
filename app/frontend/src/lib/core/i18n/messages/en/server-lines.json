@@ -3131,5 +3131,6 @@
 	"server.importer.file-is-p-x-shown-as-2": "file is {size}p ({w}x{h}, shown as {shown}x{h2}), the Release name said {claim}p",
 	"server.importer.file-is-p-x-its-file": "file is {size}p ({w}x{h}), its file name said {claim}p",
 	"server.importer.file-is-p-x-the-release": "file is {size}p ({w}x{h}), the Release name said {claim}p",
-	"server.downloads.never-seen-in-after-it-was": "never seen in {name} after it was sent; its own log may say why"
+	"server.downloads.never-seen-in-after-it-was": "never seen in {name} after it was sent; its own log may say why",
+	"server.migrate.the-key-the-import-filled-in": "the key the import filled in is gone"
 }
