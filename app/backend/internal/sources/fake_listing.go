@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -32,9 +33,6 @@ const (
 	sameSizeSpan  = 256
 	sameSizeNames = 5
 	fakeMinSize   = mediafiles.MinVideo
-	// sameHashKey keeps the names of the listings of a stored Release's
-	// torrent that dedupe left out.
-	sameHashKey = "same_hash"
 )
 
 // refuseFake refuses torrents whose listing cannot be true: a magnet that
@@ -74,14 +72,16 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 		shared := ""
 		if apart := unrelated(names, sharedHashNames); len(apart) == sharedHashNames {
 			shared = fmt.Sprintf("this torrent is also listed under unrelated names, such as %q", otherThan(apart, all[idx[0]].item.Title))
-		} else if kept[h].fake {
-			shared = "this torrent was already refused as a fake listing"
 		}
 		for _, i := range idx {
 			// Another Title's release is left for that Title's own search: only
 			// there are its other names known.
 			if vs[i].Passed || len(vs[i].SlotIDs) > 0 {
 				why[i] = cmp.Or(why[i], shared)
+			}
+			// Said again by every search, or judging it anew would forget it.
+			if kept[h].fake {
+				why[i] = cmp.Or(why[i], "this torrent was already refused as a fake listing")
 			}
 		}
 	}
@@ -148,6 +148,33 @@ func markSameSize(items []Item) []Item {
 	return items
 }
 
+// knownFakes looks at the feed items whose name was refused before as a fake
+// listing. The same torrent stays refused, though the others that gave it away
+// may have left the feed. Another torrent of that name is a new Release: judged
+// as the stored one it would be sent with the fake's link.
+func (s *Searcher) knownFakes(ctx context.Context, all []found) {
+	for i, f := range all {
+		if f.relID == 0 {
+			continue
+		}
+		var rel domain.Release
+		if err := database.Get(ctx, s.Store.Read(), "releases", f.relID, &rel); err != nil {
+			continue
+		}
+		why, hash := fakeBefore(rel), ""
+		if rel.InfoHash != nil {
+			hash = *rel.InfoHash
+		}
+		switch {
+		case why == "":
+		case f.item.InfoHash == hash && f.item.Size == rel.Size:
+			all[i].item.Fake = cmp.Or(f.item.Fake, why)
+		default:
+			all[i].relID = 0
+		}
+	}
+}
+
 // fakeBefore is why a stored Release was refused as a fake listing, "" when it
 // was not. Judged again from the store, there is no answer to compare it with.
 func fakeBefore(rel domain.Release) string {
@@ -180,7 +207,7 @@ func (it Item) magnetName() string { return cmp.Or(it.MagnetName, magnetName(it.
 // alsoFake gives a listing what another listing of the same torrent shows.
 func (it *Item) alsoFake(o Item) {
 	it.Fake = cmp.Or(it.Fake, o.Fake)
-	if n := o.magnetName(); noMedia(n, "") != "" {
+	if n := o.magnetName(); noMedia(it.magnetName(), "") == "" && noMedia(n, "") != "" {
 		it.MagnetName = n
 	}
 }

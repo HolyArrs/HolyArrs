@@ -204,6 +204,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	s.retryResting(ctx, srcs)
+	s.knownFakes(ctx, all)
 	all = dedupeEach(all, func(f found) { drops.add(f.src, f.item.Title, dropSame) })
 	s.noteGroupReleases(ctx, all)
 	// Nothing to match: skip loading Slots, which at library scale costs one record per episode or track.

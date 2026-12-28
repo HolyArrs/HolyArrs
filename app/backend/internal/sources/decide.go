@@ -446,9 +446,6 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			if f.item.Files > 0 && f.item.Protocol == "torrent" {
 				rel.Parsed[fileCountKey] = f.item.Files
 			}
-			if len(f.sameHash) > 0 {
-				rel.Parsed[sameHashKey] = f.sameHash
-			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
 			}

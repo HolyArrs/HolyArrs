@@ -22,23 +22,20 @@ func (s *Searcher) hashesKept(ctx context.Context, hashes map[string][]int) map[
 	if err != nil || len(want) == 0 {
 		return out
 	}
-	rows, err := s.Store.Read().QueryContext(ctx, `SELECT info_hash, name, COALESCE(json_extract(parsed, '$.`+sameHashKey+`'), '[]'),
-			instr(COALESCE(verdict, ''), '"rule":"`+fakeRule+`"') > 0
+	rows, err := s.Store.Read().QueryContext(ctx, `SELECT info_hash, name, instr(COALESCE(verdict, ''), '"rule":"`+fakeRule+`"') > 0
 		FROM releases WHERE info_hash IN (SELECT value FROM json_each(?))`, string(list))
 	if err != nil {
 		return out // this search's own names still count
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var h, name, more string
+		var h, name string
 		var fake bool
-		if rows.Scan(&h, &name, &more, &fake) != nil {
+		if rows.Scan(&h, &name, &fake) != nil {
 			continue
 		}
 		k := out[h]
-		var others []string
-		_ = json.Unmarshal([]byte(more), &others)
-		k.names, k.fake = append(append(k.names, name), others...), k.fake || fake
+		k.names, k.fake = append(k.names, name), k.fake || fake
 		out[h] = k
 	}
 	return out

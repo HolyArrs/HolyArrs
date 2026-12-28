@@ -220,17 +220,6 @@ func TestFakeListing_Magnet(t *testing.T) {
 	}
 }
 
-// The names dedupe leaves out are kept with the Release.
-func TestFakeListing_NamesKept(t *testing.T) {
-	lf := &liveFeed{}
-	lf.set(feedOf(tvItem(web1080, 4<<30, liveHash), tvItem("Iron.Harbor.2019.1080p.WEB-DL", 4<<30, liveHash)))
-	m := seed(t, lf.url(t))
-	runKind(t, m, withDownloads(&Searcher{Store: m.s}), jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: m.slotID}, map[string]any{"by_hand": true, "choose": false})
-	if got := fmt.Sprint(relByName(t, m, web1080).Parsed[sameHashKey]); got != "[Iron.Harbor.2019.1080p.WEB-DL]" {
-		t.Fatalf("kept %s", got)
-	}
-}
-
 // A Release that waits is looked at again right before it is sent.
 func TestFakeListing_Held(t *testing.T) {
 	for _, others := range [][]string{nil, {"Iron.Harbor.S02E01.1080p", "Glass.Orchard.S01E01.1080p"}} {
@@ -243,9 +232,9 @@ func TestFakeListing_Held(t *testing.T) {
 			if _, err := database.Insert(tx, "releases", rel, domain.System); err != nil {
 				return err
 			}
-			if others != nil {
-				o := &domain.Release{SourceID: f.srcID, Name: others[0], LinkRef: "y", Protocol: "torrent", InfoHash: &hash,
-					Flags: []string{}, Parsed: map[string]any{sameHashKey: others[1:]}, MatchedSlotIDs: []int64{}, FoundBy: "feed", State: "refused", Verdict: map[string]any{}}
+			for _, name := range others {
+				o := &domain.Release{SourceID: f.srcID, Name: name, LinkRef: "y", Protocol: "torrent", InfoHash: &hash,
+					Flags: []string{}, Parsed: map[string]any{}, MatchedSlotIDs: []int64{}, FoundBy: "feed", State: "refused", Verdict: map[string]any{}}
 				if _, err := database.Insert(tx, "releases", o, domain.System); err != nil {
 					return err
 				}
@@ -352,6 +341,19 @@ func TestFakeListing_OtherTitle(t *testing.T) {
 	if refuse(mediafiles.Title{Kind: "show", Name: "Attack on Titan", Aliases: []string{"Shingeki no Kyojin", "L'Attaque des Titans"}}, mediafiles.Verdict{Passed: true}) {
 		t.Error("its own names")
 	}
+	// Once refused, any search keeps it so: each writes the verdict anew.
+	hash := liveHash
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := database.Insert(tx, "releases", &domain.Release{SourceID: f.srcID, Name: "x", LinkRef: "x", Protocol: "torrent", InfoHash: &hash, Flags: []string{}, Parsed: map[string]any{},
+			MatchedSlotIDs: []int64{}, FoundBy: "feed", State: "refused", Verdict: map[string]any{"reasons": []map[string]any{{"rule": fakeRule}}}}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if !refuse(mediafiles.Title{Kind: "show", Name: "Titans"}, mediafiles.Verdict{Outcome: "refused"}) {
+		t.Error("forgotten by another Title's search")
+	}
+	all[0].item.InfoHash = "f" + liveHash[1:]
 	all[0].item.Title, all[0].sameHash = "Red Lantern - Low Tide", []string{"Red Lantern - Glass Orchard", "Red Lantern - Iron Harbor"}
 	if !refuse(mediafiles.Title{Kind: "artist", Name: "Red Lantern"}, mediafiles.Verdict{Passed: true}) {
 		t.Error("three albums on one hash")
@@ -365,7 +367,7 @@ func TestFakeListing_HeldByHand(t *testing.T) {
 	id, hash := f.slots["S01E01"], liveHash
 	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
 		rel := &domain.Release{SourceID: f.srcID, Name: "Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", LinkRef: "x", Protocol: "torrent", InfoHash: &hash,
-			Flags: []string{}, Parsed: map[string]any{sameHashKey: []string{"Iron.Harbor.S02E01", "Glass.Orchard.S01E01"}}, MatchedSlotIDs: []int64{id}, FoundBy: "feed", State: "held",
+			Flags: []string{}, Parsed: map[string]any{}, MatchedSlotIDs: []int64{id}, FoundBy: "feed", State: "held",
 			Verdict: map[string]any{"pick_slot_ids": []int64{id}, "reasons": []map[string]any{{"step": "hard", "rule": fakeRule, "effect": "fail", "detail": "x"}}}}
 		if _, err := database.Insert(tx, "releases", rel, domain.System); err != nil {
 			return err
@@ -377,5 +379,48 @@ func TestFakeListing_HeldByHand(t *testing.T) {
 	}
 	if _, err := (&Searcher{Store: f.s}).grabHeld(context.Background(), domain.System, nil, time.Now().UTC()); err != nil || f.state(t, "S01E01") != mediafiles.SlotChosen {
 		t.Fatalf("episode is %s (%v)", f.state(t, "S01E01"), err)
+	}
+}
+
+// The site is cleaned: the same names now lead to the real torrents. The
+// release sent has the real link, never the one stored for the fake.
+func TestFakeListing_SiteRepaired(t *testing.T) {
+	name := func(e int) string { return fmt.Sprintf("Copper.Valley.S01E%02d.1080p.WEB-DL.H.264-QUILL", e) }
+	answer := func(link string, hash int, size func(e int) int64) string {
+		var list []string
+		for e := 1; e <= 6; e++ {
+			list = append(list, strings.Replace(tvItem(name(e), size(e), fmt.Sprintf("%040x", hash+e)), "http://src/", "http://src/"+link+"/", 1))
+		}
+		return feedOf(list...)
+	}
+	lf := &liveFeed{}
+	f := seedShow(t, lf.url(t), nil)
+	sr := withDownloads(&Searcher{Store: f.s})
+	lf.set(answer("fake", 0, func(e int) int64 { return int64(1_552_000_000 + e*2) }))
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	lf.set(answer("real", 100, func(e int) int64 { return int64(1_400_000_000 + e*9_000_000) }))
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	var link string
+	if err := f.s.Read().QueryRow("SELECT r.link_ref FROM slots s JOIN releases r ON r.id = s.chosen_release_id WHERE s.id = ?", f.slots["S01E01"]).Scan(&link); err != nil || !strings.Contains(link, "/real/") {
+		t.Fatalf("episode %s has %q (%v)", f.state(t, "S01E01"), link, err)
+	}
+}
+
+// Without a hash the listing itself is remembered: it stays refused when the
+// others have left the feed.
+func TestFakeListing_FeedMovesOn(t *testing.T) {
+	var list []string
+	for e := 1; e <= 6; e++ {
+		list = append(list, tvItem(fmt.Sprintf("Copper.Valley.S01E%02d.1080p.WEB-DL.H.264-QUILL", e), int64(1_552_000_000+e*2), ""))
+	}
+	lf := &liveFeed{}
+	f := seedShow(t, lf.url(t), nil)
+	sr := withDownloads(&Searcher{Store: f.s})
+	for _, n := range []int{6, 1, 1} {
+		lf.set(feedOf(list[:n]...))
+		runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+		if f.state(t, "S01E01") == mediafiles.SlotChosen {
+			t.Fatalf("picked with %d in the feed", n)
+		}
 	}
 }
