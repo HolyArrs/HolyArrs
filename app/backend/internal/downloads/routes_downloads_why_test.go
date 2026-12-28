@@ -1,6 +1,11 @@
 package downloads
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+)
 
 // An unpack that falls short is a stuck import on the Needs a decision
 // card, not "ran out of Releases".
@@ -94,6 +99,66 @@ func TestWhyCountsCopyRefusalsAsAStuckImport(t *testing.T) {
 	} {
 		if got := why(r); got != "conflict" {
 			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
+// Files that arrived and wait because a check or a plugin held them are a stuck import: no search ran out of Releases.
+func TestWhyCountsHeldFilesAsAStuckImport(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		importer.ReviewHeldPrefix,
+		importer.ReviewHeldPrefix + ": the picture is upside down",
+		importer.SlowReadWhy,
+		"HolyArrs refused movie.mkv: the Downloader reported a file outside the download folder",
+		"inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement",
+		"file and release name disagree about the edition; confirm it explicitly",
+		"the file holds no video track",
+		"it plays 12 min but the title runs 116 min; check it is the right one",
+		"the first audio track is FR, not the title's EN",
+	} {
+		if got := why(r); got != "conflict" {
+			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
+// Every other reason an import leaves (importer/place_why.go, files_pending.go) is one too.
+func TestWhyCountsUnreadFilesAsAStuckImport(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		importer.NotPresentYetWhy,
+		importer.CopyingWhy,
+		"HolyArrs may not read the downloaded file; give the user HolyArrs runs as (PUID and PGID) read access to the file and the folder it is in, then import again",
+		"the downloaded file is a link to a file that is not there; check that the drive it points to is mounted in HolyArrs, then import again",
+		"no file in the download matched a track; match the files by hand",
+	} {
+		if got := why(r); got != "conflict" {
+			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
+// A new search that found Releases nothing can take did not run out of them.
+func TestWhyCountsNoDownloaderAsNotSent(t *testing.T) {
+	t.Parallel()
+	for _, p := range []string{"usenet", "torrent"} {
+		if got := why(sources.NoDownloader(p)); got != "not_sent" {
+			t.Errorf("%s: %s, want not_sent", p, got)
+		}
+	}
+}
+
+// A search that found nothing to take still says HolyArrs ran out.
+func TestWhyKeepsRanOut(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		"the download failed and no other Release passed the Pick rules (3 found, 3 refused)",
+		"searched again and no Release passed the Pick rules (0 found, 0 refused)",
+		"no other Release passed the Pick rules",
+	} {
+		if got := why(r); got != "ran_out" {
+			t.Errorf("%q: %s, want ran_out", r, got)
 		}
 	}
 }

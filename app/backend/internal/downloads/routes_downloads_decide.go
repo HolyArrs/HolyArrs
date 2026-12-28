@@ -178,8 +178,15 @@ func why(reason string) string {
 		// The unpack reasons (importer/unpack.go): the import could not finish, Releases did not run out.
 		strings.Contains(reason, "RAR file"), strings.Contains(reason, "archive file"), strings.HasPrefix(reason, "Packed in "), strings.HasPrefix(reason, "Not enough free space to unpack"),
 		// The file was refused in place of the copy, or its edition was not settled (importer/upgrade.go, copyfacts.go).
-		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "):
+		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "), strings.HasPrefix(reason, "file and release name disagree about the edition"),
+		// The files arrived and a check held them for a person (importer/check.go, unread_reason.go, copyfacts.go, file_checks.go), or reading them took too long.
+		strings.HasPrefix(reason, importer.ReviewHeldPrefix), strings.HasPrefix(reason, "HolyArrs refused "), reason == importer.SlowReadWhy,
+		strings.HasPrefix(reason, "inspected audio does not establish"), strings.HasPrefix(reason, "the first audio track is "),
+		reason == "the file holds no video track", strings.HasPrefix(reason, "it plays "):
 		return "conflict"
+	case strings.HasPrefix(reason, "no ") && strings.HasSuffix(reason, " Downloader is set up"):
+		// A new search found Releases that nothing can take (sources.NoDownloader).
+		return "not_sent"
 	}
 	return "ran_out"
 }

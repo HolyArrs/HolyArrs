@@ -62,3 +62,17 @@ describe('Why a Release was not sent', () => {
 		}
 	});
 });
+
+describe('Why a decision waits when Releases did not run out', () => {
+	const box = (reason: string) => {
+		const { body } = render(DecisionPanel, { props: { items: [{ ...base, why: 'ran_out', reason, has_copy: false }] } });
+		return body.split('data-testid="decision-why-box"')[1]?.split('</div>')[0];
+	};
+	it.each(['Automatic downloads are off.', 'Send abandoned; inspect the Downloader before choosing another Release.', 'The search stopped before it finished.'])('says %s', (reason) => {
+		expect(box(reason)).toContain(reason);
+		expect(box(reason)).not.toContain('ran out of Releases');
+	});
+	it.each(['The download failed and no other Release passed the Pick rules (3 found, 3 refused).', 'Searched again and no Release passed the Pick rules (0 found, 0 refused).', ''])('still says HolyArrs ran out for "%s"', (reason) => {
+		expect(box(reason)).toContain('ran out of Releases');
+	});
+});
