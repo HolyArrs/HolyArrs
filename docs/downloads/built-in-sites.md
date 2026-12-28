@@ -47,7 +47,7 @@ A site marked **Experimental** is new, and nobody has tried it with an account y
 
 New sites can show up in HolyArrs without an update. HolyArrs reads a signed list of sites once a day, and looks for a newer one when you open **Add-ons** > **Indexers** or **Add an Indexer**. Press **Refresh** on **Add-ons** > **Indexers** to look right now. The table above is what came with this version. In **Add an Indexer** a newer site comes after these.
 
-A site you already added keeps the **Address** and limits you set, also when its entry on the list changes.
+A site you already added keeps the **Address** and limits you set, also when its entry on the list changes. One exception: when a site moved for good, HolyArrs uses its new address in place of the old one.
 
 ## Suggested sites
 
