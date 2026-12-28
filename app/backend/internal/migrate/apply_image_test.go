@@ -11,7 +11,7 @@ import (
 )
 
 // A Radarr movie whose only copy is an .iso in a look-only folder comes over
-// with that file, as a disc image, whatever quality Radarr recorded (#2441).
+// with that file, as a disc image, whatever quality Radarr recorded.
 func TestMoveBringsADiscImage(t *testing.T) {
 	const image = "The Matrix (1999).iso"
 	for _, c := range []struct{ name, recorded, want string }{

@@ -14,7 +14,7 @@ import (
 )
 
 // Disc images. A movie kept as one .iso in its own folder of a look-only
-// Library folder is that movie's copy (#2441), as Radarr counts it.
+// Library folder is that movie's copy, as Radarr counts it.
 // HolyArrs never mounts or unpacks it. Downloads, imports and writable
 // folders keep to videos.
 

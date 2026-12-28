@@ -14,7 +14,7 @@ import (
 )
 
 // A movie kept as one .iso in its own folder of a look-only Library folder
-// is that movie's copy, by a whole rescan and by the title's own (#2441).
+// is that movie's copy, by a whole rescan and by the title's own.
 func TestLookOnlyDiscImage(t *testing.T) {
 	for _, c := range []struct {
 		name  string
