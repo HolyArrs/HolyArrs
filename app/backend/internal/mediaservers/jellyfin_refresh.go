@@ -54,7 +54,7 @@ func (l *Linker) jellyfinRefresh(ctx context.Context, m domain.MediaServer, us [
 			return l.jellyfinRefreshAll(ctx, m)
 		}
 		for _, lib := range holding {
-			if u.Change == Deleted || (lib.Kind != "show" && lib.Kind != "music") {
+			if u.Change == Deleted || u.Left || (lib.Kind != "show" && lib.Kind != "music") {
 				add(lib.Key, lib.Key)
 				continue
 			}

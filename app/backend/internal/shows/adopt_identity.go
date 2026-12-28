@@ -325,6 +325,9 @@ func (x *episodeIndex) byAirDay(found, picked []mediafiles.EpisodeRef, day strin
 	if !names.any() || x.tvdb && len(picked) == 1 && x.names[picked[0].ItemID-1].Plain == "" {
 		return byDay(checkNumber)
 	}
+	if x.noNames(set, names) {
+		return byDay(checkNumber)
+	}
 	if slices.ContainsFunc(set, func(i int) bool { return x.names[i].Plain == "" }) {
 		// Sources may date an episode a day apart; with no name here to
 		// check the file's against, the day alone places nothing.
@@ -470,6 +473,9 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		// no name to check the file's against: only the name may place it.
 		if byName, _ := x.byTitle(names, k); byName != nil {
 			return fileMatch{idx: byName, check: checkByName}
+		}
+		if trusted && len(sets) == 1 && x.noNames(sets[0], names) {
+			return fileMatch{idx: sets[0], check: checkNumber}
 		}
 		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
 	}

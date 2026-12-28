@@ -35,6 +35,7 @@ var (
 	reLangCount  = regexp.MustCompile(`^\d+[xX]([A-Za-z]+)$`)
 	reSeparators = regexp.MustCompile(`[\s._()\[\]]+`)
 	reLastBrack  = regexp.MustCompile(`\[([^\[\]]+)\]\s*$`)
+	reBitDepth   = regexp.MustCompile(`(?i)^(8|10|12)-bit,?$`)
 	reCRC        = regexp.MustCompile(`\s*\[[0-9A-Fa-f]{8}\]\s*$`)
 	reNumNext    = regexp.MustCompile(`(?i)^[EXS]?\d{1,4}(?:E\d{1,4})?$`)
 	reLeadBrack  = regexp.MustCompile(`^\[([^\[\]]+)\]\s*`) // a group name may hold spaces: [Lab Fansub]
@@ -386,7 +387,8 @@ func Parse(name string, h Hints) Result {
 		}
 		// A name whose marker was cut may have a hyphen inside its title
 		// (Spider-Man); the words after it are then not a group.
-		compound := tagWords[strings.ToLower(before+"-"+after[0])] || (repost && len(after) > 1)
+		compound := tagWords[strings.ToLower(before+"-"+after[0])] || (repost && len(after) > 1) ||
+			reBitDepth.MatchString(before+"-"+after[0]) // "[4K, SDR, 10-bit]"
 		// "S01E01-02", "1x01-02", a date: a number after the hyphen
 		// that the episode reader takes as part of the episode numbers is
 		// not a group. One reader decides, so a new episode form needs no
@@ -421,7 +423,8 @@ func Parse(name string, h Hints) Result {
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil {
 			inner := s[m[2]:m[3]]
 			// "[Thai]" at the end is a language, not the group.
-			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
+			// Nor is "[H265/2160p]" or "[10-bit]".
+			if specList(inner) == nil && !reBitDepth.MatchString(inner) && !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
@@ -529,7 +532,7 @@ func Parse(name string, h Hints) Result {
 		r.Year.Conf = Unknown
 	}
 	r.KanaTitle = kanaReading(toks[:end])
-	title := strings.Join(latinRun(toks[:end]), " ")
+	title := strings.TrimRight(strings.Join(latinRun(toks[:end]), " "), " /") // "RU / EN / (2026)"
 	if m := reArticle.FindStringSubmatch(title); m != nil {
 		title = m[2] + " " + m[1]
 	}

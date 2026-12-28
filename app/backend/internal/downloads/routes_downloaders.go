@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 	"time"
 
@@ -240,6 +241,9 @@ func (a *Web) editDownloader(w http.ResponseWriter, r *http.Request) {
 	a.Manager().Forget(id)
 	if len(before.PathMap) == 0 {
 		d, _ = a.Manager().LearnSaveRoot(r.Context(), d, actor(r))
+	}
+	if len(d.PathMap) > 0 && !slices.Equal(before.PathMap, d.PathMap) {
+		a.Manager().importUnreadAgain(r.Context(), id, actor(r))
 	}
 	// A kind the edit left out may take the client's fitting category.
 	d = a.settleCategories(r, d, in.CategoryMovies == nil && in.CategoryShows == nil && in.CategoryMusic == nil)
