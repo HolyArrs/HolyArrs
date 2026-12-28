@@ -26,6 +26,8 @@ func TestSharedHash_Names(t *testing.T) {
 		{"Copper.Valley.S01.1080p", "Copper.Valley.S02.1080p", true},
 		{"Copper.Valley.S03.1080p", "Iron.Harbor.S03.1080p", true},
 		{"Glass.Orchard.2019.1080p", "Iron.Harbor.2019.1080p", true},
+		{"Night.Desk.2024.01.01.1080p", "Night.Desk.2024.01.02.1080p", true},
+		{"[Grp] Copper Valley - 05 [1080p]", "[Grp] Copper Valley - 06 [1080p]", true},
 	} {
 		a, b := releasename.Parse(tc.a, releasename.Hints{}), releasename.Parse(tc.b, releasename.Hints{})
 		if got := unrelatedNames(a, b); got != tc.unrelated || unrelatedNames(b, a) != tc.unrelated {
@@ -93,5 +95,20 @@ func TestSharedHash_Search(t *testing.T) {
 	}
 	if _, err := sr.Choose(context.Background(), rel.ID, m.slotID, true, domain.System); err != nil {
 		t.Fatalf("by hand, anyway: %v", err)
+	}
+	// The next look gets the one name alone: the refusal stays.
+	m2 := seed(t, lf.url(t))
+	sr2 := withDownloads(&Searcher{Store: m2.s})
+	sub2 := &domain.Subject{Type: "slot", ID: m2.slotID}
+	for _, name := range []string{"Iron.Harbor.2019.1080p.WEB-DL", web1080} {
+		lf.set(feedOf(listing(name)))
+		runKind(t, m2, sr2, jobs.KindSearchSlot, sub2, look)
+	}
+	lf.set(feedOf(listing(web1080), listing("Glass.Orchard.2021.1080p.WEB-DL")))
+	runKind(t, m2, sr2, jobs.KindSearchSlot, sub2, look)
+	lf.set(feedOf(listing(web1080)))
+	runKind(t, m2, sr2, jobs.KindSearchSlot, sub2, look)
+	if r := relByName(t, m2, web1080); !hasCode(r, "hard.shared_hash") {
+		t.Fatalf("forgotten: %v", reasonCodes(r))
 	}
 }

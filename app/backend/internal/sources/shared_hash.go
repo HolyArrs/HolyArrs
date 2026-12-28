@@ -14,22 +14,23 @@ import (
 // unbelievable (#3317). Two can be one thing under its translated title.
 const sharedHashNames = 3
 
-// refuseSharedHash refuses a passing torrent whose info hash is also listed,
-// now or in an earlier search, under unrelated names: one torrent cannot be
-// all of them. A person can still pick it.
+// refuseSharedHash refuses a torrent whose info hash is also listed, now or in
+// an earlier search, under unrelated names: one torrent cannot be all of them.
+// A hash refused so before stays refused, since a search keeps only one of
+// its names. A person can still pick it.
 func (s *Searcher) refuseSharedHash(ctx context.Context, all []found, vs []mediafiles.Verdict) {
-	passing := map[string][]int{} // hash -> passing candidates
+	byHash := map[string][]int{} // hash -> candidates
 	for i := range vs {
 		it := all[i].item
-		if h := strings.ToLower(listingHash(it.InfoHash, it.Link)); vs[i].Passed && it.Protocol == "torrent" && h != "" {
-			passing[h] = append(passing[h], i)
+		if h := strings.ToLower(listingHash(it.InfoHash, it.Link)); it.Protocol == "torrent" && h != "" {
+			byHash[h] = append(byHash[h], i)
 		}
 	}
-	if len(passing) == 0 {
+	if len(byHash) == 0 || !slices.ContainsFunc(vs, func(v mediafiles.Verdict) bool { return v.Passed }) {
 		return
 	}
-	names := s.storedNames(ctx, passing)
-	for h, idx := range passing {
+	names, before := s.storedNames(ctx, byHash)
+	for h, idx := range byHash {
 		var apart []releasename.Result
 		var example string
 		for _, i := range idx {
@@ -48,13 +49,17 @@ func (s *Searcher) refuseSharedHash(ctx context.Context, all []found, vs []media
 				break
 			}
 		}
-		if len(apart) < sharedHashNames {
+		if len(apart) < sharedHashNames && !before[h] {
 			continue
+		}
+		detail := "this torrent is also listed under unrelated names"
+		if example != "" {
+			detail += fmt.Sprintf(", for example %q", example)
 		}
 		for _, i := range idx {
 			vs[i].Passed, vs[i].Outcome, vs[i].HoldUntil = false, "refused", nil
 			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "hard", Rule: "shared_hash", Effect: "fail",
-				Detail: fmt.Sprintf("this torrent is also listed under unrelated names, for example %q", example)})
+				Detail: detail})
 		}
 	}
 }
@@ -72,5 +77,6 @@ func unrelatedNames(a, b releasename.Result) bool {
 	apart := func(m, n []int) bool {
 		return len(m) > 0 && len(n) > 0 && !slices.ContainsFunc(m, func(v int) bool { return slices.Contains(n, v) })
 	}
-	return apart(a.Show.Seasons, b.Show.Seasons) || apart(a.Show.Episodes, b.Show.Episodes)
+	days := a.Show.AirDate != "" && b.Show.AirDate != "" && a.Show.AirDate != b.Show.AirDate
+	return days || apart(a.Show.Seasons, b.Show.Seasons) || apart(a.Show.Episodes, b.Show.Episodes) || apart(a.Show.Absolute, b.Show.Absolute)
 }
