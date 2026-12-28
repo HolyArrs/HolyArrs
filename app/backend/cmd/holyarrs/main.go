@@ -166,6 +166,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		log.Printf("holyarrs: not started: %v", err)
 		// Older than the data: the page may offer to put back the data
 		// from before the update; once it has, stop so the app starts on it.
+		defer waitForPerson(err)()
 		putBackDone := make(chan struct{})
 		swap.set(webserver.UnderURLBase(c.URLBase, refusedHandler(c.ConfigDir, err, putBackDone)))
 		select {
@@ -487,6 +488,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	mover := &migrate.Mover{Store: s, Library: lib, Queue: q, Secrets: vault, PartOn: func(p string) bool { return !c.SafeMode && pc.On(parts.Part(p)) }}
 	mover.Register(q)
 	go migrate.SweepTemp(os.TempDir(), time.Now()) // backup copies a stop cut off are removed
+	// From here on this start may change files.
+	if err := s.MarkWork(ctx); err != nil {
+		return err
+	}
 	// A move or undo whose Job a crash left behind is failed, so it never
 	// blocks the next one; one whose Job is still there resumes.
 	if err := mover.Recover(ctx); err != nil {
@@ -576,7 +581,6 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
 	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
 	wirePluginLists(ol, phooks.Broker, pluginEvents.Load)
-	updateRun.Began() // from here on files and data may change
 	if err := q.Start(ctx); err != nil {
 		return err
 	}

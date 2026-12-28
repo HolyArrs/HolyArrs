@@ -14,16 +14,14 @@ import (
 )
 
 // putBackUnrun puts the data from before an update back by itself when the
-// newer version that changed it never got as far as its work, so there is
-// nothing newer to lose. The data it replaces stays in backups. The caller holds the config
-// folder's lock; hold says the work started and returns how to end it.
+// newer version changed it but never got to work on it, so nothing is lost.
+// The data it replaces stays in backups. The caller holds the config folder's
+// lock; hold says slow work begins and returns how to end it.
 func putBackUnrun(dir string, refused error, hold func() (release func())) bool {
 	var nd *database.NewerDataError
 	if !errors.As(refused, &nd) {
 		return false
 	}
-	// Before anything slow: a big copy is zipped on the way, which must not
-	// trip a downloaded version's watchdog.
 	defer hold()()
 	bm, err := backups.OpenHeld(dir, version)
 	if err != nil {
@@ -31,11 +29,14 @@ func putBackUnrun(dir string, refused error, hold func() (release func())) bool 
 		return false
 	}
 	b, err := bm.NewestPreUpdate()
-	if err != nil || !updates.NeverBegan(dir, b.CreatedAt) {
+	if err != nil || !bm.HoldsAll(b) {
 		return false
 	}
-	log.Printf("holyarrs: the newer version never ran well, so the data from before the update goes back (%s)", b.Name)
-	err = bm.StageFor(b.Name, func(staged string) error { return readsBoth(staged, dir) })
+	log.Printf("holyarrs: a newer version changed the data but never got to work on it, so the data from before that update goes back (%s)", b.Name)
+	err = bm.StageFor(b.Name, func(staged string) error {
+		_, err := readable(staged, dir)
+		return err
+	})
 	if err == nil {
 		_, err = backups.ApplyStaged(dir)
 	}
@@ -46,33 +47,45 @@ func putBackUnrun(dir string, refused error, hold func() (release func())) bool 
 	return true
 }
 
-// readsBoth checks that this build reads both databases once the ones in
-// staged take the place of those in dir.
-func readsBoth(staged, dir string) error {
+// waitForPerson keeps the page of a version older than its data open: waiting
+// for an answer is no failed start of a downloaded version. The returned func
+// runs when the wait ends.
+func waitForPerson(refused error) (done func()) {
+	var nd *database.NewerDataError
+	if updateRun == nil || !errors.As(refused, &nd) {
+		return func() {}
+	}
+	updateRun.Hold()
+	return updateRun.CleanStop
+}
+
+// readable checks, read-only, that this build reads both databases, each
+// taken from the first of dirs that has it. One that is nowhere passes.
+func readable(dirs ...string) (tooNew bool, err error) {
 	mainV, eventsV := database.SchemaVersions()
 	for _, x := range []struct {
 		name string
 		know int
 	}{{database.MainFile, mainV}, {database.EventsFile, eventsV}} {
-		p := filepath.Join(staged, x.name)
-		if _, err := os.Stat(p); err != nil {
-			p = filepath.Join(dir, x.name)
+		for _, dir := range dirs {
+			p := filepath.Join(dir, x.name)
 			if _, err := os.Stat(p); err != nil {
 				continue
 			}
-		}
-		db, err := sql.Open("sqlite", database.FileURI(p)+"?mode=ro")
-		if err != nil {
-			return err
-		}
-		have, err := database.SchemaVersion(db)
-		db.Close()
-		if err != nil {
-			return err
-		}
-		if have > x.know {
-			return fmt.Errorf("%s would still be from a newer HolyArrs", x.name)
+			db, err := sql.Open("sqlite", database.FileURI(p)+"?mode=ro")
+			if err != nil {
+				return false, fmt.Errorf("%s: %w", x.name, err)
+			}
+			have, err := database.SchemaVersion(db)
+			db.Close()
+			if err != nil {
+				return false, fmt.Errorf("%s: %w", x.name, err)
+			}
+			if have > x.know {
+				return true, errors.New(updates.TooNewLine(x.name, have, x.know))
+			}
+			break
 		}
 	}
-	return nil
+	return false, nil
 }

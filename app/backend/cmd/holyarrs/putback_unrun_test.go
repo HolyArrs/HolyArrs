@@ -1,103 +1,181 @@
 package main
 
 import (
+	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"io"
 	"net"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/backups"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// wentBack writes what the launcher leaves after it left a version on its own.
-func wentBack(t *testing.T, dir string, chosen bool) {
+// start opens dir as a version that knows more migrations (nil: this build),
+// and works on the data when it gets that far.
+func start(t *testing.T, dir string, main, events map[string]string, works bool) {
 	t.Helper()
-	app := filepath.Join(dir, "app")
-	if err := os.MkdirAll(app, 0o750); err != nil {
+	opt := database.Options{}
+	if main != nil {
+		opt.MainMigrations = mainWith(t, main)
+	}
+	if events != nil {
+		opt.EventsMigrations = eventsWith(t, events)
+	}
+	s, err := database.Open(dir, opt)
+	if err != nil {
 		t.Fatal(err)
 	}
-	b, _ := json.Marshal(map[string]any{"source": "image", "left": "9.9.9", "chosen": chosen, "rollback_at": time.Now().Add(time.Minute)})
-	if err := os.WriteFile(filepath.Join(app, "status.json"), b, 0o600); err != nil {
-		t.Fatal(err)
+	defer s.Close()
+	if works {
+		if err := s.MarkWork(context.Background()); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
 
 func noHold() func() { return func() {} }
 
-// The newer version never ran well: the data from before the update goes
-// back by itself and the newer data stays in backups.
 func TestPutBackUnrun(t *testing.T) {
-	dir, err := oldThenNew(t, "CREATE TABLE future(x);")
-	if err != nil {
-		t.Fatal(err)
+	v1 := map[string]string{"9998_a.sql": "CREATE TABLE a(x);"}
+	v2 := map[string]string{"9998_a.sql": "CREATE TABLE a(x);", "9999_b.sql": "CREATE TABLE b(x);"}
+	ev := map[string]string{"9999_e.sql": "CREATE TABLE e(x);"}
+	newest := func(t *testing.T, dir string) string {
+		zips, _ := filepath.Glob(filepath.Join(dir, "backups", "holyarrs-backup-pre-update-*.zip"))
+		if len(zips) == 0 {
+			t.Fatal("no backup")
+		}
+		return zips[len(zips)-1]
 	}
-	wentBack(t, dir, false)
-	_, refused := database.Open(dir, database.Options{})
-	var nd *database.NewerDataError
-	if !errors.As(refused, &nd) {
-		t.Fatalf("got %v", refused)
+	adopt := func(t *testing.T, dir string) {
+		_, unlock, err := backups.OpenDir(dir, version)
+		if err != nil {
+			t.Fatal(err)
+		}
+		unlock()
 	}
-	if !putBackUnrun(dir, refused, noHold) {
-		t.Fatal("not put back")
-	}
-	if v, err := openVersion(t, dir); err != nil || v != nd.Know {
-		t.Fatalf("version %d, %v", v, err)
-	}
-	if kept, _ := filepath.Glob(filepath.Join(dir, "backups", "before-restore-*", database.MainFile)); len(kept) != 1 {
-		t.Fatalf("kept %v", kept)
-	}
-}
-
-// Anything that shows the newer version ran, or a person chose, leaves the
-// data alone, so the page asks.
-func TestPutBackUnrunLeavesItAlone(t *testing.T) {
-	for name, set := range map[string]func(t *testing.T, dir string){
-		"no going back": func(*testing.T, string) {},
-		"owner chose":   func(t *testing.T, dir string) { wentBack(t, dir, true) },
-		"began its work": func(t *testing.T, dir string) {
-			wentBack(t, dir, false)
-			b, _ := json.Marshal(map[string]any{"version": "9.9.9", "at": time.Now()})
-			if err := os.WriteFile(filepath.Join(dir, "app", "began.json"), b, 0o600); err != nil {
-				t.Fatal(err)
-			}
-		},
-		"no backup": func(t *testing.T, dir string) {
-			wentBack(t, dir, false)
+	for name, c := range map[string]struct {
+		do   func(t *testing.T, dir string)
+		want bool
+	}{
+		"never worked": {func(t *testing.T, dir string) { start(t, dir, v1, nil, false) }, true},
+		"never worked, three starts": {func(t *testing.T, dir string) {
+			start(t, dir, v1, nil, false)
+			start(t, dir, v1, nil, false)
+			start(t, dir, v1, nil, false)
+		}, true},
+		"only the events data changed": {func(t *testing.T, dir string) { start(t, dir, nil, ev, false) }, true},
+		"both changed":                 {func(t *testing.T, dir string) { start(t, dir, v1, ev, false) }, true},
+		"worked":                       {func(t *testing.T, dir string) { start(t, dir, v1, nil, true) }, false},
+		"worked, events data changed":  {func(t *testing.T, dir string) { start(t, dir, nil, ev, true) }, false},
+		"worked once, then stopped":    {func(t *testing.T, dir string) { start(t, dir, v1, nil, true); start(t, dir, v1, nil, false) }, false},
+		"worked, then a second update": {func(t *testing.T, dir string) { start(t, dir, v1, nil, true); start(t, dir, v2, nil, false) }, false},
+		"two updates, neither worked":  {func(t *testing.T, dir string) { start(t, dir, v1, nil, false); start(t, dir, v2, nil, false) }, true},
+		"no backup": {func(t *testing.T, dir string) {
+			start(t, dir, v1, nil, false)
 			if err := os.RemoveAll(filepath.Join(dir, "backups")); err != nil {
 				t.Fatal(err)
 			}
-		},
-	} {
-		t.Run(name, func(t *testing.T) {
-			dir, err := oldThenNew(t, "CREATE TABLE future(x);")
-			if err != nil {
+		}, false},
+		"only an older backup is left": {func(t *testing.T, dir string) {
+			start(t, dir, v1, nil, false)
+			_, refused := database.Open(dir, database.Options{})
+			if !putBackUnrun(dir, refused, noHold) {
+				t.Fatal("first update not undone")
+			}
+			start(t, dir, nil, nil, true) // months of work
+			time.Sleep(5 * time.Millisecond)
+			start(t, dir, v1, nil, false)
+			adopt(t, dir)
+			if err := os.Remove(newest(t, dir)); err != nil {
 				t.Fatal(err)
 			}
-			set(t, dir)
-			_, refused := database.Open(dir, database.Options{})
-			if putBackUnrun(dir, refused, noHold) {
-				t.Fatal("put back")
+		}, false},
+		"the backup is damaged": {func(t *testing.T, dir string) {
+			start(t, dir, v1, nil, false)
+			adopt(t, dir)
+			p := newest(t, dir)
+			b, _ := os.ReadFile(p)
+			if err := os.WriteFile(p, b[:len(b)/2], 0o600); err != nil {
+				t.Fatal(err)
 			}
-			if _, err := database.Open(dir, database.Options{}); err == nil {
-				t.Fatal("data changed")
+		}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			start(t, dir, nil, nil, true)
+			c.do(t, dir)
+			before, _ := database.WorkMark(filepath.Join(dir, database.MainFile))
+			_, refused := database.Open(dir, database.Options{})
+			var nd *database.NewerDataError
+			if !errors.As(refused, &nd) {
+				t.Fatalf("got %v", refused)
+			}
+			kept := func() int {
+				ds, _ := filepath.Glob(filepath.Join(dir, "backups", "before-restore-*"))
+				return len(ds)
+			}
+			had := kept()
+			if got := putBackUnrun(dir, refused, noHold); got != c.want {
+				t.Fatalf("put back %v, want %v", got, c.want)
+			}
+			_, err := openVersion(t, dir)
+			if (err == nil) != c.want {
+				t.Fatalf("opens: %v", err)
+			}
+			if c.want && kept() != had+1 {
+				t.Fatal("the newer data was not kept")
+			}
+			if now, _ := database.WorkMark(filepath.Join(dir, database.MainFile)); now != before {
+				t.Fatal("the mark changed")
 			}
 		})
 	}
 }
 
-// The app itself opens on the old data, with no code page.
-func TestOlderVersionOpensByItself(t *testing.T) {
-	dir, err := oldThenNew(t, "CREATE TABLE future(x);")
-	if err != nil {
-		t.Fatal(err)
+// Data from a version before the mark has none, so the owner is asked.
+func TestPutBackUnrunWithoutAMark(t *testing.T) {
+	dir := t.TempDir()
+	start(t, dir, nil, nil, false)
+	start(t, dir, map[string]string{"9999_b.sql": "CREATE TABLE b(x);"}, nil, false)
+	_, refused := database.Open(dir, database.Options{})
+	if putBackUnrun(dir, refused, noHold) {
+		t.Fatal("put back without a mark")
 	}
-	wentBack(t, dir, false)
+}
+
+// The slow part, which may make a big copy into a backup, is held.
+func TestPutBackUnrunHoldsTheWatchdog(t *testing.T) {
+	dir := t.TempDir()
+	start(t, dir, nil, nil, true)
+	start(t, dir, map[string]string{"9999_b.sql": "CREATE TABLE b(x);"}, nil, false)
+	_, refused := database.Open(dir, database.Options{})
+	held, released := false, false
+	putBackUnrun(dir, refused, func() func() {
+		if zips, _ := filepath.Glob(filepath.Join(dir, "backups", "*.zip")); len(zips) != 0 {
+			t.Error("the backup was made before the hold")
+		}
+		held = true
+		return func() { released = true }
+	})
+	if !held || !released {
+		t.Fatalf("held %v, released %v", held, released)
+	}
+}
+
+// The app itself opens on the old data with no code page, and marks its work.
+func TestOlderVersionOpensByItself(t *testing.T) {
+	dir := t.TempDir()
+	start(t, dir, nil, nil, true)
+	start(t, dir, map[string]string{"9999_b.sql": "CREATE TABLE b(x);"}, nil, false)
+	before, _ := database.WorkMark(filepath.Join(dir, database.MainFile))
 	l, _ := net.Listen("tcp", "127.0.0.1:0")
 	addr := l.Addr().String()
 	_ = l.Close()
@@ -109,17 +187,52 @@ func TestOlderVersionOpensByItself(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- serve(ctx, c, runOpts{}) }()
 	defer func() { cancel(); <-done }()
-	for deadline := time.Now().Add(2 * time.Minute); ; {
+	for deadline := time.Now().Add(time.Minute); ; time.Sleep(100 * time.Millisecond) {
 		resp, err := http.Get("http://" + addr + "/readyz")
 		if err == nil {
 			resp.Body.Close()
-			if resp.StatusCode == 200 {
-				return
+			if resp.StatusCode == http.StatusOK {
+				break
 			}
 		}
 		if time.Now().After(deadline) {
 			t.Fatalf("never ready: %v", err)
 		}
-		time.Sleep(200 * time.Millisecond)
 	}
+	if now, err := database.WorkMark(filepath.Join(dir, database.MainFile)); err != nil || now == 0 || now == before {
+		t.Fatalf("mark %d, was %d, %v", now, before, err)
+	}
+}
+
+// The mark is written before a start finishes moves and renames that a stop
+// cut off, the first thing in it that changes files.
+func TestWorkIsMarkedBeforeFilesMove(t *testing.T) {
+	src, err := os.ReadFile("main.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	src = bytes.ReplaceAll(src, []byte("\r"), nil)
+	mark := bytes.Index(src, []byte("s.MarkWork(ctx)"))
+	for _, later := range []string{"mover.Recover(ctx)", "lib.RecoverRenames(ctx", "q.Start(ctx)", "pc.Start(ctx)"} {
+		if at := strings.Index(string(src), later); mark < 0 || at < mark {
+			t.Errorf("%s comes before the mark", later)
+		}
+	}
+}
+
+// eventsWith is this build's events migrations plus extra ones (name: SQL).
+func eventsWith(t *testing.T, extra map[string]string) fstest.MapFS {
+	t.Helper()
+	ms, err := database.EmbeddedMigrations("migrations/events")
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := fstest.MapFS{}
+	for _, m := range ms {
+		out[m.Name] = &fstest.MapFile{Data: []byte(m.SQL)}
+	}
+	for n, q := range extra {
+		out[n] = &fstest.MapFile{Data: []byte(q)}
+	}
+	return out
 }

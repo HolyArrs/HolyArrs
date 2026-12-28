@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"flag"
 	"fmt"
@@ -139,30 +138,12 @@ func updateCheckCmd(args []string, errOut io.Writer) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
-	mainV, eventsV := database.SchemaVersions()
-	for _, x := range []struct {
-		name string
-		know int
-	}{{database.MainFile, mainV}, {database.EventsFile, eventsV}} {
-		p := filepath.Join(*dir, x.name)
-		if _, err := os.Stat(p); err != nil {
-			continue
-		}
-		db, err := sql.Open("sqlite", database.FileURI(p)+"?mode=ro")
-		if err != nil {
-			fmt.Fprintf(errOut, "%s: %v\n", x.name, err)
-			return 1
-		}
-		have, err := database.SchemaVersion(db)
-		db.Close()
-		if err != nil {
-			fmt.Fprintf(errOut, "%s: %v\n", x.name, err)
-			return 1
-		}
-		if have > x.know {
-			fmt.Fprintln(errOut, updates.TooNewLine(x.name, have, x.know))
+	if tooNew, err := readable(*dir); err != nil {
+		fmt.Fprintln(errOut, err)
+		if tooNew {
 			return updates.ExitDataTooNew
 		}
+		return 1
 	}
 	return 0
 }
