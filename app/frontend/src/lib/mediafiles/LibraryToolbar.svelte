@@ -80,7 +80,7 @@
 <div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
 	{#if phone}
 		{#if shelfItems.length > 1}
-			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={loaded && !error ? countText : kindTitle} items={shelfItems} width={200} align="start" /></span>
+			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={kindTitle} items={shelfItems} width={200} align="start" /></span>
 		{:else}
 			<p class="count" aria-live="polite">{#if loaded && !error}{countText}{/if}</p>
 		{/if}
@@ -203,7 +203,11 @@
 		.t-sel, .t-add, .t-view, .filter-btn, .t-fix { display: inline-flex; }
 		.t-del { display: inline-flex; }
 		.toolbar .count { order: 0; flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; }
-		.toolbar .count.shelf { flex: none; }
+		.toolbar .count.shelf { flex: 1 1 0; min-width: 76px; }
+		/* The Movies / TV shows / Music switch keeps its name and arrow, or nobody finds it (#3182); the other buttons make room. */
+		.toolbar:has(.count.shelf) { --tb: min(var(--tap), calc((100vw - 124px) / 6)); }
+		.toolbar:has(.count.shelf):has(.t-fix > :global(*)) { --tb: min(var(--tap), calc((100vw - 188px) / 6)); }
+		.toolbar:has(.count.shelf):has(.t-fix > :global(*)):has(.fn) { --tb: min(var(--tap), calc((100vw - 216px) / 6)); }
 		.t-view { order: 1; }
 		.filter-btn { order: 2; }
 		.t-find { order: 3; }
@@ -217,6 +221,14 @@
 		.fn { margin: 0 6px 0 5px; }
 		.toolbar :global(.ui-ibtn.filled) { background: var(--accent-fill); }
 		.toolbar :global(.trigger.button > span), .toolbar :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+		.toolbar .count.shelf :global(.trigger.button) { width: auto; max-width: 100%; padding: 0 8px; gap: 4px; }
+		.toolbar .count.shelf :global(.trigger.button > span), .toolbar .count.shelf :global(.trigger.button > svg:last-child) { position: static; width: auto; height: auto; clip-path: none; }
+		.toolbar .count.shelf :global(.trigger.button > svg:last-child) { flex: none; width: 14px; }
+		.toolbar .count.shelf :global(.trigger.button > svg:first-child) { display: none; }
+		/* A filter count or the amber pair leaves no room for the name: the kind's icon and the arrow then. */
+		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf { min-width: 52px; }
+		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf :global(.trigger.button > span) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf :global(.trigger.button > svg:first-child) { display: block; flex: none; }
 		.toolbar .find-box :global(.ui-ibtn) { background: none; }
 		.find-box { position: absolute; inset: 6px 8px; z-index: 2; flex: none; max-width: none; display: flex; align-items: center; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
 		.find-box .find { height: 100%; min-height: 0; padding-right: 40px; }
