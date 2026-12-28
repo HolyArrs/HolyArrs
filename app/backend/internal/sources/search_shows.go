@@ -274,7 +274,13 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		refs[i] = set.eps[i].ref
 		byItem[set.eps[i].it.ID] = &set.eps[i]
 	}
-	turned := map[int64][]string{}
+	slotIDs := make([]int64, 0, len(set.eps))
+	for i := range set.eps {
+		if set.eps[i].sl != nil {
+			slotIDs = append(slotIDs, set.eps[i].sl.ID)
+		}
+	}
+	turned, _ := s.turnedDownBatch(ctx, slotIDs)
 	turnedFor := func(slotID int64) []string {
 		if l, ok := turned[slotID]; ok {
 			return l

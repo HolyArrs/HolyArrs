@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"net/http/httptest"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -137,6 +139,88 @@ func TestListedReleasesInPageLanguage(t *testing.T) {
 		h.listState("turned_down")(w, r)
 		if !strings.Contains(w.Body.String(), want) {
 			t.Fatalf("%s: %s", lang, w.Body.String())
+		}
+	}
+}
+
+func TestTurnedDownNamesUsesPartialIndex(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/feed")
+
+	singlePlan := explainDetails(t, f.s.Read(), turnedDownNamesSQL, f.slotID, f.slotID)
+	if !strings.Contains(singlePlan, "releases_turned_down") {
+		t.Fatalf("expected turnedDownNamesSQL to use releases_turned_down, got: %s", singlePlan)
+	}
+	if !strings.Contains(singlePlan, "SCAN releases USING INDEX releases_turned_down") {
+		t.Fatalf("expected turnedDownNamesSQL to scan via releases_turned_down, got: %s", singlePlan)
+	}
+
+	batchPlan := explainDetails(t, f.s.Read(), turnedDownNamesBatchSQL, jsonText([]int64{f.slotID, f.slotID + 1}))
+	if !strings.Contains(batchPlan, "releases_turned_down") {
+		t.Fatalf("expected turnedDownNamesBatchSQL to use releases_turned_down, got: %s", batchPlan)
+	}
+	if !strings.Contains(batchPlan, "SCAN r USING INDEX releases_turned_down") {
+		t.Fatalf("expected turnedDownNamesBatchSQL to scan via releases_turned_down, got: %s", batchPlan)
+	}
+}
+
+func TestTurnedDownNamesForSlotsParity(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/feed")
+	ctx := context.Background()
+	s1 := f.slotID
+	s2 := f.slotID + 100
+	s3 := f.slotID + 200
+	s4 := f.slotID + 300
+
+	insert := func(name, hash, protocol, state string, matched []int64, verdict map[string]any) {
+		t.Helper()
+		if err := f.s.Write(ctx, func(tx *sql.Tx) error {
+			var h *string
+			if hash != "" {
+				h = &hash
+			}
+			_, err := database.Insert(tx, "releases", &domain.Release{
+				SourceID: f.srcID, Name: name, InfoHash: h, LinkRef: "x", Protocol: protocol,
+				Flags: []string{}, Parsed: map[string]any{}, MatchedSlotIDs: matched, Verdict: verdict,
+				FoundBy: "feed", State: state,
+			}, domain.System)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Whole release turned down (uses matched_slot_ids)
+	insert("Whole.1080p-GRP", "h1", "torrent", "turned_down", []int64{s1, s2, s1}, map[string]any{})
+	// Per-slot turned down while release itself is not in state='turned_down'
+	insert("PerSlot.1080p-GRP", "h2", "torrent", "judged", []int64{s1, s2, s3}, map[string]any{"turned_down_slot_ids": []int64{s2}})
+	// state='turned_down' narrowed to turned_down_slot_ids (must NOT apply to s1)
+	insert("Narrow.1080p-GRP", "h3", "usenet", "turned_down", []int64{s1, s3}, map[string]any{"turned_down_slot_ids": []int64{s3}})
+	// Failed download scoped to protocol
+	insert("FailProto.1080p-GRP", "h4", "usenet", "turned_down", []int64{s1}, map[string]any{"turned_down_reason": "the download failed: connection reset"})
+	// Failed download with refused content (cross-protocol)
+	insert("FailFake.1080p-GRP", "h5", "usenet", "turned_down", []int64{s2}, map[string]any{"turned_down_reason": "the download failed: fake files"})
+	// Unrelated judged release (must be ignored)
+	insert("Active.1080p-GRP", "h6", "torrent", "judged", []int64{s1, s2, s3, s4}, map[string]any{})
+
+	empty, err := turnedDownNamesForSlots(ctx, f.s.Read(), nil)
+	if err != nil || len(empty) != 0 {
+		t.Fatalf("empty slotIDs = %v, %v", empty, err)
+	}
+
+	batch, err := turnedDownNamesForSlots(ctx, f.s.Read(), []int64{s1, s2, s3, s4})
+	if err != nil {
+		t.Fatalf("turnedDownNamesForSlots: %v", err)
+	}
+	for _, id := range []int64{s1, s2, s3, s4} {
+		want, err := turnedDownNames(ctx, f.s.Read(), id)
+		if err != nil {
+			t.Fatalf("turnedDownNames(%d): %v", id, err)
+		}
+		got := slices.Clone(batch[id])
+		slices.Sort(want)
+		slices.Sort(got)
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("slot %d mismatch:\n got=%v\nwant=%v", id, got, want)
 		}
 	}
 }
