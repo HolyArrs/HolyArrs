@@ -52,10 +52,13 @@
 	const renameNext = $derived(!rep?.undo && !undone && move.choices?.names === 'rename');
 	// Downloaders this import brought are paused: nothing downloads until each is resumed.
 	let paused = $state<{ id: number; name: string; why?: string }[]>([]);
-	const hasDls = $derived(!busy && !rep?.undo && !undone && lines.some((l) => l.group === 'downloaders'));
+	const dlKeys = $derived(busy || rep?.undo || undone ? '' : lines.filter((l) => l.group === 'downloaders').map((l) => l.key).join('\n'));
 	$effect(() => {
-		if (hasDls) void pausedDownloaders().then((l) => (paused = l));
+		const keys = dlKeys.split('\n');
+		let stale = false;
+		if (dlKeys) void pausedDownloaders().then((l) => { if (!stale) paused = l.filter((d) => keys.includes(`downloader:${d.url}`)); });
 		else paused = [];
+		return () => { stale = true; };
 	});
 	async function resume(id: number) {
 		const why = await resumeBrought(id);
@@ -102,7 +105,10 @@
 					</div>
 				{/snippet}
 				{#each paused as d (d.id)}
-					{@render card(d.name, d.why || t('settings.downloaders.state.paused'), t('settings.downloaders.resume'), () => void resume(d.id))}
+					<div class="box card1" data-testid="paused-downloader">
+						<span class="txt"><b>{d.name}</b><span class="sub" role={d.why ? 'alert' : undefined}>{d.why || t('settings.downloaders.state.paused')}</span></span>
+						<button type="button" class="quiet" onclick={() => resume(d.id)} aria-label={`${t('settings.downloaders.resume')}: ${d.name}`}>{t('settings.downloaders.resume')}</button>
+					</div>
 				{/each}
 				{#if noFolder > 0}
 					{@render card(noFolder === 1 ? t('migrate.titleHaveNoFolder', { n: noFolder }) : t('migrate.titlesHaveNoFolder', { n: noFolder }), t('migrate.addTheirFolderThen'), t('migrate.folders'), to('/settings/library-folders'))}

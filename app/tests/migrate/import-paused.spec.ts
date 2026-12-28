@@ -37,6 +37,8 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await page.locator("#move-primary").click();
   await expect(page).toHaveURL(/step=choose/);
   await expect(page.locator("#move-primary")).toBeEnabled();
+  // The password is kept, so nothing asks for it again.
+  await expect(page.getByText("Reconnect 1 Downloader")).toHaveCount(0);
   await page.locator("#move-primary").click();
   await page.getByRole("dialog", { name: "Import 1 item?" }).getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByTestId("done-result")).toContainText("Imported", { timeout: 30_000 });
@@ -48,6 +50,9 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await expect(todo).toContainText("qBittorrent");
   await expect(todo).toContainText("Paused");
   await bothWidths(page, "import-done");
+
+  await expect(todo.getByRole("button", { name: "Resume: qBittorrent" })).toBeVisible();
+  await expect(page.getByText("Keys to add again")).toHaveCount(0);
 
   // Setup neither resumes it nor ticks it.
   await page.goto("/welcome?first=1&step=downloads");

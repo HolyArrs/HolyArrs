@@ -51,7 +51,7 @@ describe('brought Downloaders', () => {
 	});
 
 	it('lists only the paused ones, and Resume asks for that one', async () => {
-		expect(await pausedDownloaders()).toEqual([{ id: 7, name: 'SABnzbd' }]);
+		expect(await pausedDownloaders()).toEqual([{ id: 7, name: 'SABnzbd', url: 'http://sab:8080' }]);
 		expect(await resumeBrought(7)).toBe('');
 		expect(calls.at(-1)!.path).toBe('/downloaders/7/resume');
 	});

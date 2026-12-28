@@ -516,7 +516,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		}
 		needs := ""
 		if res == ResCreated || res == ResCreate {
-			needs = it.Needs
+			needs = r.needsOf(it)
 		}
 		if at >= 0 {
 			r.rep.Counts[r.rep.Lines[at].Result]--

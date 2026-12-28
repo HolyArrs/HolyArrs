@@ -122,6 +122,9 @@ func (r *run) downloader(it Item) (string, string) {
 		if added := r.addKindCategoriesTo(d, have.ID); added != "" {
 			unseen += "; " + added
 		}
+		if added := r.fillKey(it.Key, d, have.ID); added != "" {
+			unseen += "; " + added
+		}
 		if filled := r.fillEmptyMaps(it.Key, d, maps); filled != "" {
 			return ResAlready, "a Downloader at this address is here; " + filled + unseen
 		}
@@ -149,11 +152,7 @@ func (r *run) downloader(it Item) (string, string) {
 	// that is left.
 	c, secret := r.downloaderKey(d)
 	if secret != "" {
-		kept := "password"
-		if c.Password == "" {
-			kept = "key"
-		}
-		what += "; keeps the " + kept + " you typed to read it"
+		what += "; keeps the " + keptWord(c) + " you typed to read it"
 	}
 	what += unseen
 	if r.dry {
@@ -173,12 +172,7 @@ func (r *run) downloader(it Item) (string, string) {
 	local, _ := sources.BridgeIsLocal(r.ctx, d.URL)
 	row.AllowLocal = local || (secret != "" && c.AllowLocalNetwork)
 	if secret != "" {
-		if row.Username == "" {
-			row.Username = clip(c.Username, 100)
-		}
-		if d.Adapter == "qbittorrent" && c.Password == "" {
-			row.Username = "" // with a user name the key would be sent as a password
-		}
+		row.Username = keptUser(d.Adapter, row.Username, c)
 	}
 	err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 		if secret != "" {
@@ -767,27 +761,4 @@ func (r *run) prowlarrKey(addr string) string {
 		return ""
 	}
 	return c.APIKey
-}
-
-// downloaderKey is the kept read credential of the SABnzbd or qBittorrent
-// at d's address (same scheme, host and port) and its secret: the API key
-// for SABnzbd, the password or API key for qBittorrent. "" when none matches.
-func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, string) {
-	kind := map[string]Kind{"sabnzbd": SABnzbd, "qbittorrent": QBittorrent}[d.Adapter]
-	if r.m.Secrets == nil || kind == "" || originOf(d.URL) == "" {
-		return secretsfile.MoveCredential{}, ""
-	}
-	c, _, ok, err := secretsfile.ReadMoveCredentialAt(r.ctx, r.m.Store, r.m.Secrets, string(kind), d.URL)
-	if err != nil || !ok {
-		if c, ok, err = secretsfile.ReadMoveCredential(r.ctx, r.m.Store, r.m.Secrets, string(kind)); err != nil || !ok {
-			return secretsfile.MoveCredential{}, ""
-		}
-	}
-	if originOf(c.Address) != originOf(d.URL) {
-		return secretsfile.MoveCredential{}, ""
-	}
-	if kind == QBittorrent && c.Password != "" {
-		return c, c.Password
-	}
-	return c, strings.TrimSpace(c.APIKey)
 }

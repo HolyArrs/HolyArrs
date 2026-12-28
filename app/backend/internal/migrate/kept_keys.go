@@ -1,0 +1,158 @@
+package migrate
+
+import (
+	"context"
+	"database/sql"
+	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate/secretsfile"
+)
+
+// The password or key typed to read qBittorrent or SABnzbd goes with the
+// Downloader an import brings, so all that is left is its Resume.
+
+const addedPaused = "; added paused: check it and resume it yourself"
+
+// downloaderKey is the kept read credential of the SABnzbd or qBittorrent
+// at d's address (same scheme, host and port) and its secret: the API key,
+// or qBittorrent's password when it was read without a key. "" when none
+// matches.
+func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, string) {
+	kind := map[string]Kind{"sabnzbd": SABnzbd, "qbittorrent": QBittorrent}[d.Adapter]
+	if r.m.Secrets == nil || kind == "" || originOf(d.URL) == "" {
+		return secretsfile.MoveCredential{}, ""
+	}
+	c, _, ok, err := secretsfile.ReadMoveCredentialAt(r.ctx, r.m.Store, r.m.Secrets, string(kind), d.URL)
+	if err != nil || !ok {
+		if c, ok, err = secretsfile.ReadMoveCredential(r.ctx, r.m.Store, r.m.Secrets, string(kind)); err != nil || !ok {
+			return secretsfile.MoveCredential{}, ""
+		}
+	}
+	if originOf(c.Address) != originOf(d.URL) {
+		return secretsfile.MoveCredential{}, ""
+	}
+	if key := strings.TrimSpace(c.APIKey); key != "" {
+		// Reading used the key alone, so a password typed beside it was never tried.
+		c.Username, c.Password = "", ""
+		return c, key
+	}
+	if kind == QBittorrent {
+		return c, c.Password
+	}
+	return c, ""
+}
+
+// keptWord names the kept secret as its app does.
+func keptWord(c secretsfile.MoveCredential) string {
+	if c.Password != "" {
+		return "password"
+	}
+	return "key"
+}
+
+// keptUser is the user name that goes with the kept secret. A qBittorrent key
+// takes none: with a user name it would be sent as a password.
+func keptUser(adapter, have string, c secretsfile.MoveCredential) string {
+	if c.Username != "" {
+		return clip(c.Username, 100)
+	}
+	if adapter == "qbittorrent" && c.Password == "" {
+		return ""
+	}
+	return have
+}
+
+// needsOf is what a new row still waits for: nothing when the key is kept.
+func (r *run) needsOf(it Item) string {
+	if it.Needs != "" && it.Downloader != nil {
+		if _, secret := r.downloaderKey(it.Downloader); secret != "" {
+			return ""
+		}
+	}
+	return it.Needs
+}
+
+// markKeptKeys leaves a Downloader whose key is kept out of what the plan
+// asks for. Run after PlanHash, which stays what the import computes.
+func (m *Mover) markKeptKeys(ctx context.Context, p *Plan) {
+	r := &run{m: m, ctx: ctx}
+	for _, g := range p.Groups {
+		if g.Name != GroupDownloaders {
+			continue
+		}
+		for i := range g.Items {
+			it := &g.Items[i]
+			if it.Needs != "" && r.needsOf(*it) == "" {
+				it.Needs = ""
+				it.Detail = it.Downloader.Adapter + " at " + it.Downloader.URL + addedPaused
+			}
+		}
+	}
+}
+
+// fillKey gives a still paused Downloader with no key the one typed since: an
+// app that uses the client was read first, the client itself later. It says
+// what it did, or "". The change is marked so Undo takes the key out again.
+func (r *run) fillKey(key string, d *DownloaderPlan, id int64) string {
+	var have domain.Downloader
+	if err := database.Get(r.ctx, r.m.Store.Read(), "downloaders", id, &have); err != nil || have.Removed || have.SecretRef != nil || have.State != "disabled" {
+		return ""
+	}
+	c, secret := r.downloaderKey(d)
+	if secret == "" {
+		return ""
+	}
+	if r.dry {
+		return "it will keep the " + keptWord(c) + " you typed to read it"
+	}
+	before := have.Username
+	have.Username = keptUser(have.Adapter, have.Username, c)
+	if err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
+		ref, err := r.m.Secrets.PutTx(tx, "downloader_secret", secret, r.by)
+		if err != nil {
+			return err
+		}
+		have.SecretRef = &ref
+		if err := database.Update(tx, "downloaders", &have, r.by); err != nil {
+			return err
+		}
+		var sealed string
+		if err := tx.QueryRow("SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed); err != nil {
+			return err
+		}
+		return r.markTx(tx, key+"#key", "downloader_key", id, before, carriedKeyMark(ref, sealed))
+	}); err != nil {
+		return ""
+	}
+	return "it now keeps the " + keptWord(c) + " you typed to read it"
+}
+
+// undoDownloaderKey takes out the key an import filled in, unless the
+// Downloader has another key or was resumed since.
+func (m *Mover) undoDownloaderKey(ctx context.Context, x madeRow, by domain.Actor) (string, string) {
+	var have domain.Downloader
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", x.row, &have); err != nil || have.Removed {
+		return ResKept, "already gone"
+	}
+	if have.SecretRef == nil || have.State != "disabled" {
+		return ResKept, keptChanged
+	}
+	ref := *have.SecretRef
+	var sealed string
+	if m.Store.Read().QueryRowContext(ctx, "SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed) != nil || carriedKeyMark(ref, sealed) != x.after {
+		return ResKept, keptChanged
+	}
+	have.SecretRef, have.Username = nil, x.before
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) error {
+		if err := database.Update(tx, "downloaders", &have, by); err != nil {
+			return err
+		}
+		_, err := tx.Exec("DELETE FROM secrets WHERE id = ? AND NOT EXISTS (SELECT 1 FROM downloaders WHERE secret_ref = ?)", ref, ref)
+		return err
+	}); err != nil {
+		return ResFailed, err.Error()
+	}
+	return ResRemoved, "the key the import filled in is gone"
+}

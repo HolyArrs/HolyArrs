@@ -595,6 +595,8 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 		return m.undoCollection(ctx, x)
 	case "downloader_maps":
 		return m.undoDownloaderMaps(ctx, x, by)
+	case "downloader_key":
+		return m.undoDownloaderKey(ctx, x, by)
 	case "music_policy":
 		if x.fp == "" {
 			return ResKept, keptUnknown

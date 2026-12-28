@@ -32,10 +32,10 @@ export async function checkBrought(id: number): Promise<{ ok: boolean; text: str
 }
 
 /** The Downloaders that are paused now; none when the list cannot be read. */
-export async function pausedDownloaders(): Promise<{ id: number; name: string }[]> {
+export async function pausedDownloaders(): Promise<{ id: number; name: string; url: string }[]> {
 	try {
 		const list = (await api.get<{ downloaders: DownloaderView[] }>('/downloaders')).downloaders ?? [];
-		return list.filter((d) => d.health?.state === 'paused').map((d) => ({ id: d.id, name: d.name }));
+		return list.filter((d) => d.health?.state === 'paused').map((d) => ({ id: d.id, name: d.name, url: d.url }));
 	} catch {
 		return [];
 	}

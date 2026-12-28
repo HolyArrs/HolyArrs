@@ -40,12 +40,13 @@ export function createWelcomeTools(ctx: any) {
 		dlOpen = true;
 	}
 	const dlRows = $derived.by((): ToolRow[] => {
-		const list: { id: number; kind: string; name: string; url: string }[] = ctx.downloaderStep.dlList;
+		const list: { id: number; kind: string; name: string; url: string; health?: { state: string } }[] = ctx.downloaderStep.dlList;
 		const kinds = [...new Set(['qbittorrent', 'sabnzbd', ...list.map((d) => d.kind)])];
 		return kinds.map((k) => {
 			const mine = list.filter((d) => d.kind === k);
 			const from = [...new Set(mine.map((d) => ctx.downloaderStep.found[d.id]).filter(Boolean).map((a: string) => ctx.appName(a)))];
-			const paused = mine.filter((d) => ctx.downloaderStep.dlTests[d.id]?.paused);
+			// The list knows it before its test answers; Resume and the test say it after.
+			const paused = mine.filter((d) => ctx.downloaderStep.dlTests[d.id]?.paused ?? d.health?.state === 'paused');
 			return {
 				key: k,
 				name: (kindWords as Record<string, string>)[k] ?? k,
