@@ -330,9 +330,9 @@
 .settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-sheet section.ui-settings::before { content: none; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-sheet section.ui-settings > header, .settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-sheet form.card > h3:first-child { display: none; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-sheet section.ui-settings > footer { margin-top: 16px; }
-/* Save and Cancel under a form: on the start edge like the fields above them, Save first, with room and a hairline between them and the last field. The older card rules take the space above them away, so it is set here. */
+/* Save and Cancel under a form: on the start edge like the fields above them, with room and a hairline between them and the last field. The older card rules take the space above them away, so it is set here. */
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings .ui-actions.ui-actions.ui-actions { margin-top: 24px !important; padding-top: 16px; border-top: 1px solid var(--line) !important; }
-.settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-actions > .end { flex-direction: row-reverse; justify-content: flex-end; margin-inline-start: 0; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-actions > .end { justify-content: flex-start; margin-inline-start: 0; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content .ui-actions > .start:not(:has(*)) { display: none; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings:not(.ui-sheet *) > footer .ui-actions { margin-top: 0 !important; padding-top: 0; border-top: 0 !important; }
 /* A plain button on its own line (such as None of these) has no box, only its inner padding: it moves out by that padding so its words start on the same edge as the labels, and its hover fill reaches past it. */
@@ -374,5 +374,5 @@
 /* Particle themes put a band of the page colour behind a section's heading (settings +layout.svelte); the card already keeps particles off its words, so the band only needs square bottom corners. */
 :root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; border-radius: 0; background: none; }
 /* Frosted Glass draws each card's fill on a layer under it (tokens.css); the card itself stays see-through with the frosted edge. */
-:root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings { border: 0; background: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 32px rgb(0 0 0 / 18%), var(--theme-card, 0 0 0 1px var(--line)); }
+:root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings:not(.ui-sheet *) { border: 0; background: transparent; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 8px 32px rgb(0 0 0 / 18%), var(--theme-card, 0 0 0 1px var(--line)); }
 :root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; border-radius: 0; background: none; }

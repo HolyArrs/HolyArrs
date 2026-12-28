@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
+	import { firstField } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -77,6 +77,7 @@
 	}
 
 	let editing = $state<SiteView | null>(null);
+	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
 	let isNew = $state(false);
 	let form = $state<SiteForm | null>(null);
 	let formError = $state('');
@@ -196,7 +197,7 @@
 	function startAdd() {
 		const k = kinds.find((x) => !x.needs_account && !x.later && !x.default_off) ?? kinds.find((x) => !x.later);
 		if (!k) return;
-		isNew = true;
+		isNew = formOpen = true;
 		editing = { ID: 0 } as SiteView;
 		form = siteForm(k);
 		formError = '';
@@ -213,10 +214,12 @@
 		editing = s;
 		form = siteForm(k, s);
 		formError = '';
+		formOpen = true;
 	}
 
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
+		if (!formOpen) return;
 		if (!form) return;
 		if (needs.length) {
 			formError = t('settings.subtitles.needsAccount', { fields: needs.map((n) => accountWords[n].toLowerCase()).join(t('settings.subtitles.and')) });
@@ -228,8 +231,7 @@
 			const body = siteBody(form);
 			const saved = isNew ? await api.post<SiteView>('/subtitle-sites', body) : await api.put<SiteView>(`/subtitle-sites/${editing!.ID}`, body);
 			toasts.push(t('settings.subtitles.siteSaved', { name: saved.name }), 'ok');
-			editing = null;
-			form = null;
+			formOpen = false;
 			await loadSites();
 			await test(saved);
 		} catch (err) {
@@ -392,12 +394,12 @@
 				<h2 id="h-sites" class="h2">{t('settings.subtitles.sites')}</h2>
 				<p class="small muted">{t('settings.subtitles.sitesNote')}</p>
 			</div>
-			{#if !editing && sites.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.subtitles.add')}</Button>{/if}
+			{#if sites.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.subtitles.add')}</Button>{/if}
 		</div>
 
-		<Sheet open={!!editing && !!form} title={isNew || !editing ? t('settings.subtitles.add') : t('settings.subtitles.change', { name: editing.name })} placement="center" size="lg" onclose={() => ((editing = null), (form = null))}>
+		<Sheet bind:open={formOpen} keepTyped title={isNew || !editing ? t('settings.subtitles.add') : t('settings.subtitles.change', { name: editing.name })} placement="center" size="lg" onclose={() => ((editing = null), (form = null))}>
 		{#if editing && form}
-			<form class="card" use:editForm={isNew ? null : editing.ID} onsubmit={save} aria-labelledby="h-site-form">
+			<form class="card" use:firstField onsubmit={save} aria-labelledby="h-site-form">
 				<h3 id="h-site-form" class="h3">{isNew ? t('settings.subtitles.add') : t('settings.subtitles.change', { name: editing.name })}</h3>
 				{#if isNew}
 					<fieldset class="group">
@@ -475,21 +477,21 @@
 				</label>
 				{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 				<div class="row" style="margin-top: var(--s-5)">
+					<Button type="button" onclick={() => (formOpen = false)}>{t('settings.subtitles.cancel')}</Button>
 					<Button variant="primary" type="submit" disabled={busy || !form.name.trim() || !form.url.trim()} aria-busy={busy}>{t('settings.subtitles.save')}</Button>
-					<Button type="button" onclick={() => ((editing = null), (form = null))}>{t('settings.subtitles.cancel')}</Button>
 				</div>
 			</form>
 		{/if}
 		</Sheet>
 
-		{#if sites.length === 0 && !editing}
+		{#if sites.length === 0}
 			<EmptyState compact icon="subtitle" title={t('settings.subtitles.none')} text={t('settings.subtitles.noneText')} action={{ label: t('settings.subtitles.add'), icon: 'plus', onclick: startAdd }} />
 		{:else}
 			<ul class="list item-cards">
-				{#each withoutEditing(sites, editing?.ID, (x) => x.ID) as s (s.ID)}
+				{#each sites as s (s.ID)}
 					{@const k = kindOf(s.kind)}
 					{@const st = siteState(s, k, dateTime)}
-					<li class="card item-card" data-testid="subtitle-site" data-edit-row={s.ID}>
+					<li class="card item-card" data-testid="subtitle-site">
 						<div class="head">
 							<span class="ic"><Icon name="subtitle" /></span>
 							<div class="grow">
@@ -517,7 +519,7 @@
 								{:else}
 									<Button type="button" onclick={() => setPaused(s, true)} aria-label={t('settings.subtitles.pauseName', { name: s.name })}>{t('settings.subtitles.pause')}</Button>
 								{/if}
-								<Button type="button" data-edit-change onclick={() => startChange(s)} aria-label={t('settings.subtitles.changeName', { name: s.name })}>{t('settings.subtitles.changeButton')}</Button>
+								<Button type="button" onclick={() => startChange(s)} aria-label={t('settings.subtitles.changeName', { name: s.name })}>{t('settings.subtitles.changeButton')}</Button>
 							{/if}
 							<Button type="button" onclick={() => remove(s)} aria-label={t('settings.subtitles.removeName', { name: s.name })}>{t('settings.subtitles.remove')}</Button>
 						</div>

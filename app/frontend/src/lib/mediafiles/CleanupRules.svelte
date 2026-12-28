@@ -1,5 +1,6 @@
 <!-- Settings: clean-up rules. A rule is saved in Preview; its preview lists every title it would pick and why, and only a rule previewed in the last day can be turned on. Picked titles wait on Leaving soon before they go to Recently deleted. -->
 <script lang="ts">
+	import { firstField } from '#lib/ui/sheet-form.ts';
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api, message } from '#lib/core/api.ts';
@@ -150,8 +151,8 @@
 	{/if}
 </div>
 
-<Sheet bind:open={editOpen} title={editing ? t('mediafiles.cleanup.edit') : t('mediafiles.cleanup.add')} placement="center" size="lg">
-	<form class="editor" onsubmit={(e) => { e.preventDefault(); void save(); }}>
+<Sheet bind:open={editOpen} keepTyped title={editing ? t('mediafiles.cleanup.edit') : t('mediafiles.cleanup.add')} placement="center" size="lg">
+	<form class="editor" use:firstField onsubmit={(e) => { e.preventDefault(); void save(); }}>
 		<label class="row-f">{t('mediafiles.cleanup.name')}<input class="input" bind:value={draft.name} maxlength="100" required data-testid="cleanup-name" /></label>
 		<div class="pair">
 			<label class="row-f">{t('mediafiles.cleanup.kind')}

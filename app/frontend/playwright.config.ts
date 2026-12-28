@@ -136,6 +136,8 @@ export default defineConfig({
 		{ name: 'settings', testMatch: '**/whole-app/settings.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Settings layout: button fills, help lines, long choices, frosted Glass (#2224).
 		{ name: 'settingslayout', testMatch: '**/whole-app/settings-layout.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Settings pop-up forms: focus in and back, typed words kept until you say so, one frame on frosted Glass, a phone.
+		{ name: 'settingsforms', testMatch: '**/whole-app/settings-forms.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules: copy Standard, change a step and a trait, save and reload, a mistake named on its field, remove the copy (asked first), a ready-made set cannot be removed, the music steps, a phone and accessibility.
 		{ name: 'pickrules', testMatch: '**/downloads/pick-rules.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules tags: the Sources card saves tags and fits at every width in en, de and ar.

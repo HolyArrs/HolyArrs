@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FromPlugin } from '#lib/plugins/index.ts';
-	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
+	import { firstField } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -39,6 +39,7 @@
 	let error = $state('');
 
 	let editing = $state<SourceView | null>(null);
+	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
 	let isNew = $state(false);
 	let form = $state<SourceForm>(emptyForm());
 	let busy = $state(false);
@@ -154,7 +155,7 @@
 	function startAdd() {
 		// A new site can have come since this page was opened.
 		void readSites();
-		isNew = true;
+		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as SourceView;
 		form = emptyForm();
 		sendGone = false;
@@ -167,6 +168,7 @@
 		form = formFrom(s);
 		sendGone = false;
 		formError = '';
+		formOpen = true;
 	}
 
 	const sendProto = $derived(form.format === 'site' ? 'torrent' : form.protocol);
@@ -195,6 +197,7 @@
 
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
+		if (!formOpen) return;
 		busy = true;
 		formError = '';
 		try {
@@ -202,7 +205,7 @@
 			const saved = isNew ? await api.post<SourceView>('/sources', body) : await api.put<SourceView>(`/sources/${editing!.id}`, body);
 			toasts.push(t('settings.sources.saved', { name: saved.name }), 'ok');
 			forgetTags();
-			editing = null;
+			formOpen = false;
 			await load();
 			// A changed Source is tested again, so its state never rests on an old test.
 			await test(saved);
@@ -266,7 +269,7 @@
 
 <PageHeader title={t('core.settings.sources.label')}>
 	{#snippet actions()}
-		{#if !editing && sources.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.sources.add')}</Button>{/if}
+		{#if sources.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.sources.add')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 
@@ -274,16 +277,16 @@
 	{t('settings.sources.lead')}
 </p>
 
-{#if !editing}<FromPlugin kind="source" taken={sources.map((x) => x.url)} onadded={load} />{/if}
+<FromPlugin kind="source" taken={sources.map((x) => x.url)} onadded={load} />
 
-<Sheet open={!!editing} title={isNew || !editing ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
+<Sheet bind:open={formOpen} keepTyped title={isNew || !editing ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
 {#if editing && isNew && !partOff('sources')}
 	<!-- A form someone has started typing in stays open. -->
 	<a class="sites-link" href={to('/add-ons/indexers')} data-testid="sources-builtin-link">{t('settings.sources.browseBuiltIn')} ›</a>
 {/if}
 
 {#if editing}
-	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
+	<form class="sc-form" use:firstField onsubmit={save} aria-label={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
 			<Field id="so-name" label={t('settings.sources.name')}>
 				<input id="so-name" class="input" bind:value={form.name} maxlength="80" required />
@@ -441,7 +444,7 @@
 				<span><b>{t('settings.sources.local')}</b><br /><span class="hint">{t('settings.sources.localHint')}</span></span>
 			</label>
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<FormActions save={t('settings.sources.save')} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.sources.cancel')} />
+			<FormActions save={t('settings.sources.save')} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (formOpen = false)} cancelLabel={t('settings.sources.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}
@@ -451,9 +454,9 @@
 	<SkSettings rows={1} />
 {:else if error && !sources.length}
 	<LoadError hasData={false} message={error} onretry={load} />
-{:else if partOff('sources') && sources.length === 0 && !editing}
+{:else if partOff('sources') && sources.length === 0}
 	<EmptyState icon="source" title={t('settings.sources.off')} text={t('settings.sources.offText')} action={{ label: t('settings.sources.openParts'), href: to('/settings/parts') }} />
-{:else if sources.length === 0 && !editing}
+{:else if sources.length === 0}
 	<EmptyState
 		icon="source"
 		title={t('settings.sources.none')}
@@ -466,8 +469,8 @@
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
 	{#if partOff('sources')}<EmptyState compact icon="source" title={t('settings.sources.off')} text={t('settings.sources.offText')} action={{ label: t('settings.sources.openParts'), href: to('/settings/parts') }} />{/if}
 	<ul class="ix item-cards" aria-label={t('core.settings.sources.label')}>
-		{#each withoutEditing(sources, editing?.id) as s (s.id)}
-			<li class="item-card" data-testid="source" data-edit-row={s.id} title={t('settings.sources.rowTitle', { url: s.url, priority: s.priority, uses: uses(s) })}>
+		{#each sources as s (s.id)}
+			<li class="item-card" data-testid="source" title={t('settings.sources.rowTitle', { url: s.url, priority: s.priority, uses: uses(s) })}>
 				<div class="head">
 					<div class="top"><a class="name" href={to(`/settings/sources/${s.id}`)}>{s.name}</a>{#if s.via}<span class="chip" data-testid="source-via">{s.via === 'jackett' ? t('settings.sources.badgeJackett') : t('settings.sources.badgeProwlarr')}</span>{:else if s.format === 'site'}<span class="chip" data-testid="source-via">{t('settings.sources.badgeBuiltIn')}</span>{/if}{#if results[s.id]}<span data-testid={results[s.id].ok ? 'source-test' : undefined}><TestTag ok={results[s.id].ok} text={results[s.id].text} hover={results[s.id].hover} extra={results[s.id].extra} /></span>{/if}</div>
 					{#if healthTone(s.health) === 'ok'}<span class="st"><span class="sr-only" data-testid="source-state">{healthWord(s.health)}</span></span>{:else}<span class="st {healthTone(s.health)}"><i></i><span data-testid="source-state">{healthWord(s.health)}</span></span>{/if}
@@ -499,7 +502,7 @@
 						{#if s.state === 'paused'}<Button variant="secondary" size="sm" type="button" disabled={testing === s.id} aria-busy={testing === s.id} onclick={() => test(s, 'try')} data-testid="source-try">{t('settings.sources.tryNow')}</Button>{/if}
 					{/if}
 					<Button variant="secondary" size="sm" href={to(`/settings/sources/${s.id}`)}>{t('settings.sources.health')}</Button>
-					<Button variant="secondary" size="sm" type="button" data-edit-change onclick={() => startChange(s)}>{t('settings.sources.changeButton')}</Button>
+					<Button variant="secondary" size="sm" type="button" onclick={() => startChange(s)}>{t('settings.sources.changeButton')}</Button>
 					<Button variant="secondary" size="sm" type="button" onclick={() => remove(s)} aria-label={t('settings.sources.removeName', { name: s.name })}>{t('settings.sources.remove')}</Button>
 				</div>
 			</li>
@@ -511,7 +514,7 @@
 	{/if}
 {/if}
 
-{#if loaded && !editing && limits && !partOff('sources')}
+{#if loaded && limits && !partOff('sources')}
 	<form class="sc-form limits" onsubmit={saveLimits} data-testid="source-limits">
 		<SettingsCard id="limits-card" title={t('settings.sources.limits')}>
 			<Field id="lim-age" label={t('settings.sources.minAge')} hint={t('settings.sources.minAgeHint')}>

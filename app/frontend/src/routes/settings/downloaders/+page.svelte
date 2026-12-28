@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FromPlugin } from '#lib/plugins/index.ts';
-	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
+	import { changed, firstField } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -40,6 +40,7 @@
 	let error = $state('');
 
 	let editing = $state<DownloaderView | null>(null);
+	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
 	let isNew = $state(false);
 	let form = $state<DownloaderForm>(emptyForm());
 	// A new Downloader shows only the app tiles until one is picked.
@@ -139,7 +140,7 @@
 	});
 
 	function startAdd() {
-		isNew = true;
+		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as DownloaderView;
 		form = emptyForm();
 		formError = '';
@@ -153,6 +154,7 @@
 		form = formFrom(d);
 		qbitWay = d.username ? 'login' : 'key';
 		formError = '';
+		formOpen = true;
 	}
 	// qBittorrent signs in with an API key (5.2 or newer) or a user name and password.
 	let qbitWay = $state<'key' | 'login'>('key');
@@ -209,6 +211,7 @@
 	}
 	async function save(e?: SubmitEvent) {
 		e?.preventDefault();
+		if (!formOpen) return;
 		busy = true;
 		formError = '';
 		try {
@@ -217,7 +220,7 @@
 			const saved = isNew ? await api.post<DownloaderView>('/downloaders', body) : await api.put<DownloaderView>(`/downloaders/${editing!.id}`, body);
 			toasts.push(t('settings.downloaders.saved', { name: saved.name }), 'ok');
 			forgetTags();
-			editing = null;
+			formOpen = false;
 			await load();
 			await test(saved);
 		} catch (err) {
@@ -338,7 +341,7 @@
 {:else}
 <PageHeader title={t('settings.downloaders.title')}>
 	{#snippet actions()}
-		{#if !editing && list.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.downloaders.add')}</Button>{/if}
+		{#if list.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.downloaders.add')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 
@@ -346,7 +349,7 @@
 	{t('settings.downloaders.lead')}
 </p>
 {#if saved && settings.auto_downloads === false}<p class="notice warn" role="status" data-testid="dl-auto-off"><Icon name="info" size={18} /><span>{t('settings.downloaders.downloadingOff')}</span></p>{/if}
-{#if !editing}<FromPlugin kind="downloader" taken={list.map((d) => d.url)} onadded={load} />{/if}
+<FromPlugin kind="downloader" taken={list.map((d) => d.url)} onadded={load} />
 {/if}
 
 {#snippet moreFields()}
@@ -394,7 +397,7 @@
 						</label>
 						{#if samePathPair(p)}<p class="hint" data-testid="pm-same-{i}">{t('settings.downloaders.samePair')}</p>{/if}
 					</td>
-					<td class="pm-x"><Button variant="plain" size="sm" type="button" onclick={() => form.path_map.splice(i, 1)} data-testid="pm-remove-{i}">{t('settings.downloaders.remove')}</Button></td>
+					<td class="pm-x"><Button variant="plain" size="sm" type="button" onclick={(e: MouseEvent) => (form.path_map.splice(i, 1), changed(e.target))} data-testid="pm-remove-{i}">{t('settings.downloaders.remove')}</Button></td>
 				</tr>
 			{/each}
 			</tbody>
@@ -405,9 +408,9 @@
 </details>
 {/snippet}
 
-<Sheet open={!!editing} title={isNew || !editing ? t('settings.downloaders.add') : t('settings.downloaders.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
+<Sheet bind:open={formOpen} keepTyped title={isNew || !editing ? t('settings.downloaders.add') : t('settings.downloaders.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
 {#if editing}
-	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.downloaders.add') : t('settings.downloaders.change', { name: editing.name })}>
+	<form class="sc-form" use:firstField onsubmit={save} aria-label={isNew ? t('settings.downloaders.add') : t('settings.downloaders.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.downloaders.add') : t('settings.downloaders.change', { name: editing.name })}>
 			{#if isNew}
 				<SettingGroup label={t('settings.downloaders.whichApp')}>
@@ -498,7 +501,7 @@
 			{/if}
 			{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<FormActions save={!isNew || kindChosen ? t('settings.downloaders.save') : undefined} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.downloaders.cancel')}>
+			<FormActions save={!isNew || kindChosen ? t('settings.downloaders.save') : undefined} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (formOpen = false)} cancelLabel={t('settings.downloaders.cancel')}>
 				{#snippet start()}
 					{#if !isNew && editing}{@const cur = editing}<Button variant="secondary" type="button" disabled={testing === cur.id} aria-busy={testing === cur.id} onclick={() => test(cur, testBody(form, cur))} data-testid="dl-form-test">{t('settings.downloaders.test')}</Button>{/if}
 					{#if !isNew && editing && results[editing.id]}{@const r = results[editing.id]}<TestTag ok={r.ok} text={r.text} app={kindWords[editing.kind]} />{#if !r.ok}<span class="small bad-text">{r.text}</span>{/if}{/if}
@@ -514,13 +517,13 @@
 	<SkSettings rows={1} />
 {:else if error && !listOk}
 	<LoadError hasData={false} message={error} onretry={() => { load(); if (setLoadError) loadSettings(); }} />
-{:else if list.length === 0 && !editing}
+{:else if list.length === 0}
 	<EmptyState icon="downloader" title={t('settings.downloaders.none')} text={t('settings.downloaders.noneText')} action={{ label: t('settings.downloaders.add'), onclick: startAdd, icon: 'plus' }} />
 {:else}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
 	<ul class="fl item-cards">
-		{#each withoutEditing(list, editing?.id) as d (d.id)}
-			<li class="dl item-card" data-testid="downloader" data-edit-row={d.id}>
+		{#each list as d (d.id)}
+			<li class="dl item-card" data-testid="downloader">
 				<div class="main" title={t('settings.downloaders.rowTitle', { host: hostOf(d.url), priority: d.priority, category: d.category })}>
 					<span class="ic"><Icon name={d.protocol === 'usenet' ? 'usenet' : d.protocol === 'torrent' ? 'torrent' : 'plug'} size={20} /></span>
 					<div class="grow">
@@ -566,7 +569,7 @@
 					{:else}
 						<Button variant="secondary" size="sm" type="button" onclick={() => setPaused(d, true)}>{t('settings.downloaders.pause')}</Button>
 					{/if}
-					<Button variant="secondary" size="sm" type="button" data-edit-change onclick={() => startChange(d)}>{t('settings.downloaders.changeButton')}</Button>
+					<Button variant="secondary" size="sm" type="button" onclick={() => startChange(d)}>{t('settings.downloaders.changeButton')}</Button>
 					<Button variant="secondary" size="sm" type="button" onclick={() => remove(d)} aria-label={t('settings.downloaders.removeName', { name: d.name })}>{t('settings.downloaders.remove')}</Button>
 				</div>
 			</li>

@@ -261,7 +261,7 @@ test('media servers: add Jellyfin, test it, a wrong key is said plainly', async 
 	await expect(card.getByTestId('media-result')).toContainText('Last checked');
 	await card.getByRole('button', { name: 'Change' }).click();
 	await page.getByLabel('API key').fill('wrong-key');
-	await page.getByRole('button', { name: 'Save', exact: true }).click();
+	await page.locator('form.sc-form').getByRole('button', { name: 'Save', exact: true }).click();
 	await card.getByRole('button', { name: 'Test' }).click();
 	await expect(card.getByTestId('media-test')).toHaveText('Not connected');
 	await expect(card.getByTestId('media-result')).toContainText(/Key or password refused/i);
