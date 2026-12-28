@@ -71,7 +71,7 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 		t.Logo = ""
 	}
 	// A photo the server was just asked for is not asked for again in this run.
-	needArt := len(t.Artwork) == 0 && healed != StandInEmptied
+	needArt := !slices.ContainsFunc(t.Artwork, isPoster) && healed != StandInEmptied
 	own := s.OwnArt.On()
 	needWide := !own && (t.Backdrop == "" || t.Logo == "")
 	if s.Artwork == nil || (!own && s.ImageServer == "") || !metadata.ValidMBID(mbid) || !needArt && !needWide {
@@ -80,10 +80,10 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 	if needWide {
 		wide, logo := "", ""
 		if t.Backdrop == "" {
-			wide = s.serverLink(ctx, titleID, "wide", mbid, "1920.webp")
+			wide = s.serverLink(ctx, titleID, "wide", mbid)
 		}
 		if t.Logo == "" {
-			logo = s.serverLink(ctx, titleID, "logo", mbid, "1200.png")
+			logo = s.serverLink(ctx, titleID, "logo", mbid)
 		}
 		if wide != "" || logo != "" {
 			s.fillWide(ctx, was, mbid, wide, logo, by)
@@ -127,41 +127,6 @@ func (s *Service) refreshArtistPictures(ctx context.Context, t mediafiles.Title,
 	}
 }
 
-// RestoreArtistPicture is for a page that asks for a cache picture whose
-// file is gone: it fetches the pictures of the artist showing it again and
-// answers the picture's cache name now, which differs when the source's
-// address changed ("" when no artist shows it).
-func (s *Service) RestoreArtistPicture(ctx context.Context, name string) string {
-	var id int64
-	var kind string
-	err := s.Store.Read().QueryRowContext(ctx, `SELECT id, CASE ?2 WHEN backdrop THEN 'backdrop' WHEN logo THEN 'logo' ELSE 'poster' END
-		FROM titles WHERE kind = 'artist' AND state != 'removed' AND (artwork = ?1 OR backdrop = ?2 OR logo = ?2) LIMIT 1`,
-		`["poster:`+name+`"]`, artworkLink+name).Scan(&id, &kind)
-	if errors.Is(err, sql.ErrNoRows) {
-		return ""
-	}
-	var t mediafiles.Title
-	if err == nil {
-		_, err = s.FillArtistPictures(ctx, id, domain.System)
-	}
-	if err == nil {
-		err = database.Get(ctx, s.Store.Read(), "titles", id, &t)
-	}
-	if err != nil {
-		log.Printf("library: lost picture %s: %v", name, err)
-		return ""
-	}
-	switch {
-	case kind == "backdrop":
-		return strings.TrimPrefix(t.Backdrop, artworkLink)
-	case kind == "logo":
-		return strings.TrimPrefix(t.Logo, artworkLink)
-	case len(t.Artwork) > 0:
-		return strings.TrimPrefix(t.Artwork[0], "poster:")
-	}
-	return ""
-}
-
 func (s *Service) artistPoster(ctx context.Context, titleID int64, mbid string) string {
 	if s.OwnArt.On() {
 		name, _ := s.OwnMusicPicture(ctx, "artist", mbid)
@@ -170,14 +135,21 @@ func (s *Service) artistPoster(ctx context.Context, titleID int64, mbid string) 
 	if s.ImageServer == "" {
 		return ""
 	}
-	return s.serverPicture(ctx, titleID, "artist", mbid, "500.webp")
+	return s.serverPicture(ctx, titleID, "artist", mbid)
+}
+
+// serverPictureURL is the metadata server's address for an artist's photo
+// ("artist"), background ("wide") or logo, in the size kept here.
+func (s *Service) serverPictureURL(kind, mbid string) string {
+	file := map[string]string{"artist": "500.webp", "wide": "1920.webp", "logo": "1200.png"}[kind]
+	return strings.TrimRight(s.ImageServer, "/") + "/" + kind + "/" + mbid + "/" + file
 }
 
 // serverPicture stores one of the metadata server's pictures of an artist
 // and answers its cache name ("" when the server has not stored it yet; a
 // redirect or stand-in is never kept).
-func (s *Service) serverPicture(ctx context.Context, titleID int64, kind, mbid, file string) string {
-	name, err := s.Artwork.FetchStored(ctx, strings.TrimRight(s.ImageServer, "/")+"/"+kind+"/"+mbid+"/"+file, nil)
+func (s *Service) serverPicture(ctx context.Context, titleID int64, kind, mbid string) string {
+	name, err := s.Artwork.FetchStored(ctx, s.serverPictureURL(kind, mbid), nil)
 	if err != nil {
 		log.Printf("library: %s picture for artist %d: %v", kind, titleID, err)
 		return ""
@@ -186,22 +158,32 @@ func (s *Service) serverPicture(ctx context.Context, titleID int64, kind, mbid, 
 }
 
 // serverLink is serverPicture as a local link.
-func (s *Service) serverLink(ctx context.Context, titleID int64, kind, mbid, file string) string {
-	if name := s.serverPicture(ctx, titleID, kind, mbid, file); name != "" {
+func (s *Service) serverLink(ctx context.Context, titleID int64, kind, mbid string) string {
+	if name := s.serverPicture(ctx, titleID, kind, mbid); name != "" {
 		return "/api/v1/artwork/" + url.PathEscape(name)
 	}
 	return ""
 }
+
+// isPoster says an artwork entry is a poster; other kinds name themselves ("backdrop:").
+func isPoster(a string) bool { return strings.HasPrefix(a, "poster:") || !strings.Contains(a, ":") }
 
 // fillArt keeps a stored picture (its cache name) as the artwork if the
 // artwork is still empty or what was read, and the title still is the artist it
 // shows; it says whether the picture is now the artwork.
 func (s *Service) fillArt(ctx context.Context, was mediafiles.Title, mbid, name string, by domain.Actor) bool {
 	old, _ := json.Marshal(was.Artwork)
+	art := []string{"poster:" + name}
+	for _, a := range was.Artwork {
+		if !isPoster(a) { // a plugin's background stays
+			art = append(art, a)
+		}
+	}
+	pics, _ := json.Marshal(art)
 	var n int64
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		res, err := tx.Exec("UPDATE titles SET artwork = ?, updated_at = ?, updated_by = ? WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND (artwork = ? OR "+emptyArtwork+")",
-			`["poster:`+name+`"]`, database.FormatTime(s.now()), ActorText(by), was.ID, mbid, string(old))
+			string(pics), database.FormatTime(s.now()), ActorText(by), was.ID, mbid, string(old))
 		if err == nil {
 			n, err = res.RowsAffected()
 		}
