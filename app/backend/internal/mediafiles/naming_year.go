@@ -36,5 +36,6 @@ func repeatedTitleYear(before, inner string, vals map[string]string, wrapped boo
 	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" {
 		return false
 	}
+	pt.clean = pt.clean && vals[keyOldWords] != "" // a Clean name shows its year without the brackets
 	return endsWithBracketedYear(tokValue(pt, vals), vals["year"])
 }

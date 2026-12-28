@@ -579,9 +579,12 @@ func (b *builder) naming(s *Snapshot) {
 				words = musicOurWords
 			}
 			pat, why, ok := translatePattern(str(v), words)
-			if !ok && s.Kind != Lidarr {
-				var apart []string
-				pat, apart, why, ok = keepAsWritten(ours, str(v), words)
+			// A Clean word is kept too: {title} would write another name.
+			if s.Kind != Lidarr && (!ok || strings.Contains(str(v), "CleanTitle")) {
+				kept, apart, keptWhy, keptOK := keepAsWritten(ours, str(v), words)
+				if keptOK || !ok {
+					pat, why, ok = kept, keptWhy, keptOK
+				}
 				for _, w := range apart {
 					if !slices.ContainsFunc(differ, func(have string) bool { return strings.EqualFold(have, w) }) {
 						differ = append(differ, w)
