@@ -331,9 +331,17 @@ test('opening a set, or undoing a change by hand, shows no unsaved change; a rea
 		await expect(bar).toBeVisible();
 		await page.getByRole('button', { name: 'Remove AAA' }).click();
 		await expect(bar).toHaveCount(0);
-		// With nothing to save, leaving asks nothing.
-		await page.goBack();
-		await expect(page.getByRole('dialog', { name: 'Leave without saving?' })).toHaveCount(0);
+		// With a change, leaving asks first; with it put back, it asks nothing.
+		const away = page.locator('aside').getByRole('link', { name: 'Quality Rules', exact: true });
+		const ask = page.getByRole('dialog', { name: 'Leave without saving?' });
+		await page.locator('#pr-replace-small').check();
+		await away.click();
+		await ask.getByRole('button', { name: 'Stay' }).click();
+		await expect(ask).toBeHidden();
+		await page.locator('#pr-replace-small').uncheck();
+		await away.click();
+		await expect(page).toHaveURL(/\/settings\/pick-rules$/);
+		await expect(ask).toHaveCount(0);
 
 		// A real change is still kept, and stays after a reload.
 		await open(made.id);
