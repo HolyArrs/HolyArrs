@@ -1,7 +1,6 @@
 package sources
 
 import (
-	"net/url"
 	"slices"
 	"strings"
 
@@ -58,34 +57,8 @@ func isCoded(id string) bool {
 	return slices.ContainsFunc(codedSites, func(s Site) bool { return s.ID == id })
 }
 
-// siteReader is the code a site is read with: its own id, or for a card with
-// uses the kind it names.
-func siteReader(id string) string {
-	if c := cards.Current()[id]; c != nil && c.Uses != "" && !isCoded(id) {
-		return c.Uses
-	}
-	return id
-}
-
-// namedSite says whether a site's card only names a reader.
-func namedSite(id string) bool {
-	c := cards.Current()[id]
-	return c != nil && c.Uses != "" && !isCoded(id)
-}
-
-// namedFeed is the whole address of a named site's feed: the site's address,
-// the card's feed path and the person's key in its query, which fill stores
-// as a secret.
-func namedFeed(id, address, key string) string {
-	c := cards.Current()[id]
-	if c == nil {
-		return address
-	}
-	return strings.TrimRight(strings.TrimSpace(address), "/") + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
-}
-
 // siteCard is the card a site is read with now; nil for a site read by code
-// (also one a card only names) and for one the list doesn't have.
+// or saved as a type of its own (see sites_named.go) and for one the list doesn't have.
 func siteCard(id string) *cards.Card {
 	if isCoded(id) {
 		return nil

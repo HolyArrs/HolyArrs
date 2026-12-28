@@ -10,6 +10,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // The Indexers tab shows each built-in site as the indexers website does:
@@ -43,7 +45,7 @@ func siteFacts() map[string]SiteFacts {
 	sites := Sites()
 	out := make(map[string]SiteFacts, len(sites))
 	for _, s := range sites {
-		if c := siteCard(s.ID); c != nil {
+		if c := cards.Current()[s.ID]; c != nil && !isCoded(s.ID) {
 			about, experimental := cardAbout(c.About)
 			out[s.ID] = SiteFacts{about, once(c.Languages), experimental}
 		} else if f, ok := builtinFacts[s.ID]; ok {

@@ -16,7 +16,7 @@ import (
 
 func namedCard(t *testing.T, uses, extra string) *cards.Card {
 	t.Helper()
-	c, err := cards.Parse([]byte(`{"format":2,"uses":"` + uses + `","id":"named-` + uses + `","name":"Named ` + uses + `","about":"A made-up site.","languages":["en"],"kinds":["movie","tv","music"],"private":true,
+	c, err := cards.Parse([]byte(`{"format":2,"uses":"` + uses + `","id":"named-` + uses + `","name":"Named ` + uses + `","about":"Experimental. A made-up site.","languages":["es"],"kinds":["movie","tv","music"],"private":true,
 "addresses":["https://named.test"],"sign_in":{"type":"key","name":"API token","where":"My settings, API key"},"pacing":{"gap_ms":500,"per_hour":100,"timeout_ms":5000},"maintainers":["test"]` + extra + `}`))
 	if err != nil {
 		t.Fatal(err)
@@ -58,7 +58,8 @@ func TestNamedSites(t *testing.T) {
 	} {
 		t.Run(s.uses, func(t *testing.T) {
 			card := namedCard(t, s.uses, s.extra)
-			defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+			restore := cards.UseForTest(map[string]*cards.Card{card.ID: card})
+			defer restore()
 			site, ok := SiteByID(card.ID)
 			if !ok || site.Uses != s.uses || site.KeyName != "API token" || site.KeyWhere == "" || siteCard(card.ID) != nil {
 				t.Fatalf("list %+v %v", site, ok)
@@ -74,15 +75,24 @@ func TestNamedSites(t *testing.T) {
 				t.Fatalf("add: key %q, %v", key, err)
 			}
 			if src.Format != s.format || src.Protocol != s.protocol || !strings.HasPrefix(src.URL, "https://named.test") || strings.Contains(src.URL, "od") ||
-				src.Extra[extraSiteKind] != card.ID || src.Limits.GapMS != 500 || src.UseFor.AutoSearch == (s.uses == "rss") || !src.UseFor.Feed {
+				src.Extra[extraNamedSite] != card.ID || src.Limits.GapMS != 500 || src.UseFor.AutoSearch == (s.uses == "rss") || !src.UseFor.Feed {
 				t.Fatalf("saved %+v", src)
 			}
 			// Saved again without a key it keeps its site, type and address.
 			before := src
-			if _, _, err := fill(Input{Name: "Renamed", Format: src.Format}, &src, false); err != nil || src.Format != before.Format || src.URL != before.URL || src.Extra[extraSiteKind] != card.ID {
+			if _, _, err := fill(Input{Name: "Renamed", Format: src.Format}, &src, false); err != nil || src.Format != before.Format || src.URL != before.URL || src.Extra[extraNamedSite] != card.ID {
 				t.Fatalf("change: %+v %v", src, err)
 			}
-			cfg := Config{Site: card.ID, Named: namedSite(card.ID), URL: strings.Replace(src.URL, "https://named.test", srv.URL, 1), Format: src.Format, Protocol: src.Protocol, AllowLocal: true, APIKey: key}
+			// A new key alone goes where the first one went.
+			if k, _, err := fill(Input{Name: "Renamed", Format: src.Format, APIKey: "new"}, &src, false); err != nil || k != strings.Replace(s.key, key[strings.LastIndex(key, "=")+1:], "new", 1) {
+				t.Fatalf("new key: %q %v", k, err)
+			}
+			if f := siteFacts()[card.ID]; f.About != "A made-up site." || !f.Experimental || !slices.Equal(f.Languages, []string{"es"}) {
+				t.Fatalf("facts %+v", f)
+			}
+			// From here on the card is gone: a saved Source doesn't need it.
+			restore()
+			cfg := Config{Site: src.Extra[extraSiteKind], Named: true, URL: strings.Replace(src.URL, "https://named.test", srv.URL, 1), Format: src.Format, Protocol: src.Protocol, AllowLocal: true, APIKey: key}
 			if n, err := New(cfg).Test(context.Background()); err != nil || n != 1 {
 				t.Fatalf("test %d %v", n, err)
 			}
@@ -121,5 +131,19 @@ func TestNamedSiteOpenAndGone(t *testing.T) {
 	}
 	if _, _, err := fill(Input{Name: "Still open", Format: "rss"}, &src, false); err != nil || src.URL != "https://open.test/new.xml" {
 		t.Fatalf("gone: %+v %v", src, err)
+	}
+}
+
+// A card with its own reader that later names a type leaves Sources saved
+// from it as they are, so a cookie is never sent as a key.
+func TestCardThatChangesItsType(t *testing.T) {
+	card := namedCard(t, "torznab", "")
+	defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+	src := domain.Source{Name: "Old", Format: "site", Protocol: "torrent", URL: "https://named.test", Extra: map[string]string{extraSiteKind: card.ID}}
+	if _, _, err := fill(Input{Name: "Old", Format: "site", Site: card.ID, URL: "https://named.test"}, &src, false); err != nil || src.Format != "site" || src.Extra[extraNamedSite] != "" {
+		t.Fatalf("%+v %v", src, err)
+	}
+	if _, err := New(Config{Format: "site", Site: card.ID, URL: "https://named.test", APIKey: "uid=1"}).Test(context.Background()); err == nil || !strings.Contains(err.Error(), "not on the list") {
+		t.Fatal(err)
 	}
 }

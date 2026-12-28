@@ -289,6 +289,9 @@ describe('freeleech only', () => {
 		expect(body('n-rss').b.use_for).toEqual({ feed: true, auto_search: false, hand_search: false });
 		expect(['n-torznab', 'n-newznab', 'n-unit3d', 'n-rss'].map((id) => freeleechKnown(body(id).f))).toEqual([true, false, true, false]);
 		expect(['n-torznab', 'n-rss', 'knaben'].map((id) => feedOnly(body(id).f))).toEqual([false, true, false]);
+		const { siteTaken } = await import('./api.ts');
+		expect(siteTaken({ id: 'n-unit3d', name: 'Lat' }, [{ site: 'unit3d', named_site: 'n-unit3d', name: 'Mine' }])).toBeTruthy();
+		expect(formFrom({ ...saved, format: 'rss', named_site: 'n-rss' }).named_site).toBe('n-rss');
 		takeSites(answer);
 	});
 

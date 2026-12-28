@@ -345,6 +345,9 @@ func mayPauseRelease(ctx context.Context, db database.Querier, id int64, stalled
 		site, ok := sources.SiteByID(src.Extra["site"])
 		return ok && !site.Private
 	}
+	if site, ok := sources.SiteByID(src.Extra["named_site"]); ok && site.Private {
+		return false
+	}
 	return src.Format == "torznab"
 }
 

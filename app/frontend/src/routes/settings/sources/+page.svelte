@@ -183,6 +183,8 @@
 	});
 	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
 	const siteToken = $derived(form.site === 'unit3d' || siteByID(form.site)?.uses === 'unit3d');
+	// keySite is the list's entry for this Source: its own words for the key.
+	const keySite = $derived(siteByID(form.named_site || form.site));
 	const siteNeedsUser = $derived(asksUser(form.site));
 	// A cookie site signs in only with the browser cookie, as IPTorrents can.
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
@@ -346,12 +348,12 @@
 					</Field>
 				{/if}
 				{#if siteNeedsKey && !siteCookie}
-					<Field id="so-key" label={siteByID(form.site)?.key_name || (siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={siteByID(form.site)?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
+					<Field id="so-key" label={keySite?.key_name || (siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={keySite?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
-			{:else if form.format !== 'rss'}
-				<Field id="so-key" label={t('settings.sources.apiKeyLabel')} hint={t('settings.sources.apiKeyHint')}>
+			{:else if form.format !== 'rss' || keySite?.sign_in === 'key'}
+				<Field id="so-key" label={keySite?.key_name || t('settings.sources.apiKeyLabel')} hint={keySite?.key_where || t('settings.sources.apiKeyHint')}>
 					<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 				</Field>
 			{/if}

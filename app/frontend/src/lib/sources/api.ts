@@ -9,6 +9,7 @@ export interface SourceForm {
 	// site is the built-in site a site Source reads.
 	site: string;
 	// site_user is the person's user id on a built-in site that asks for one beside the key.
+	named_site: string;
 	site_user: string;
 	// site_login is how an IPTorrents Source signs in: user id + passkey, or a browser cookie.
 	site_login: 'passkey' | 'cookie';
@@ -89,6 +90,7 @@ export function emptyForm(): SourceForm {
 		name: '',
 		format: 'torznab',
 		site: '',
+		named_site: '',
 		site_user: '',
 		site_login: 'passkey',
 		site_agent: '',
@@ -130,6 +132,7 @@ export function formFrom(s: SourceView): SourceForm {
 		name: s.name,
 		format: s.format === 'bridge' ? 'torznab' : s.format,
 		site: s.site ?? '',
+		named_site: s.named_site ?? '',
 		site_user: s.site_user ?? '',
 		site_login: s.site_login === 'cookie' ? 'cookie' : 'passkey',
 		site_agent: s.site_agent ?? '',
@@ -204,12 +207,12 @@ export function allSites(): SiteChoice[] {
 // siteTaken finds the Source a built-in site was already added as.
 // A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
 // also known by its name. Any number of UNIT3D trackers can be added.
-export function siteTaken<T extends { site?: string; name: string }>(s: Pick<SiteChoice, 'id' | 'name'>, have: readonly T[]): T | undefined {
-	return s.id === 'unit3d' ? undefined : have.find((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+export function siteTaken<T extends { site?: string; named_site?: string; name: string }>(s: Pick<SiteChoice, 'id' | 'name'>, have: readonly T[]): T | undefined {
+	return s.id === 'unit3d' ? undefined : have.find((h) => h.site === s.id || h.named_site === s.id || fold(h.name).startsWith(fold(s.name)));
 }
 
 // siteChoices is every built-in site not added yet.
-export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
+export function siteChoices(have: readonly { site?: string; named_site?: string; name: string }[]): SiteChoice[] {
 	return allSites().filter((s) => !siteTaken(s, have));
 }
 
