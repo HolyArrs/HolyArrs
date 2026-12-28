@@ -5,6 +5,8 @@ import (
 	"errors"
 	"testing"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // laterChecks runs what the next syncs do about removals and clears.
@@ -56,15 +58,16 @@ func TestRemoveLeaveItThereAtLaterChecks(t *testing.T) {
 
 // Removing without the files still works when the Downloader answers only later.
 func TestRemoveKeepingFilesRetriedLater(t *testing.T) {
-	w, m, id, eng := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "downloading"})
-	if err := execSQL(w, `UPDATE downloads SET state = 'downloading'`); err != nil {
-		t.Fatal(err)
-	}
+	w, m, id, se := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+	eng := &diskEngine{seedEngine: se, fail: errors.New("down")}
+	m.Engine = func(domain.Downloader) (Engine, error) { return eng, nil }
 	if err := m.Remove(context.Background(), id, RemoveChoice{}, luis, "luis"); err != nil {
 		t.Fatal(err)
 	}
-	if len(eng.removed) != 1 || eng.removed[0] != hash+"|keep" {
-		t.Fatalf("removed %v", eng.removed)
+	eng.fail = nil
+	laterChecks(w, m)
+	if len(se.removed) != 1 || se.removed[0] != hash+"|keep" {
+		t.Fatalf("removed %v", se.removed)
 	}
 }
 
@@ -86,6 +89,8 @@ func TestRemoveLeaveEndsWaitingClear(t *testing.T) {
 			}
 			asked := len(eng.removed)
 			laterChecks(w, m)
+			// A leftover video imported by hand asks for the clear again.
+			m.ClearFinished(context.Background(), id)
 			_, c := waits(t, m, id)
 			switch in {
 			case InClientRemove: // removed with files at once, as before
