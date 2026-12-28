@@ -49,3 +49,19 @@ func SlotsWaiting(ctx context.Context, db *sql.DB, downloadID int64) (bool, erro
 	err := db.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots WHERE active_download_id = ? AND state IN ('downloading', 'importing', 'needs_a_decision', 'searching'))", downloadID).Scan(&ok)
 	return ok, err
 }
+
+// SlotsOwed says whether a Slot of the download, in slotIDs, is still wanted
+// and has no file, while no import of this download placed one for it. Its
+// file may be in the download under a name nothing could be read from, so an
+// automatic clean-up keeps the download, whatever its newest import says of
+// the other Slots. One that another download fills now does not count. A
+// Slot keeps pointing at a download that failed, so its own state tells.
+func SlotsOwed(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM (`+waitingSlotsSQL+`) w JOIN slots o ON o.id = w.id
+		WHERE (COALESCE(o.active_download_id, ?1) = ?1 OR o.state NOT IN ('downloading', 'stalled', 'importing', 'needs_a_decision'))
+		AND NOT EXISTS (SELECT 1 FROM imports i, json_each(i.result) r, json_each(i.plan, '$[' || r.key || '].target_slot_ids') t
+			WHERE i.download_id = ?1 AND json_extract(r.value, '$.outcome') = 'placed' AND t.value = o.id))`,
+		downloadID, slotList(slotIDs)).Scan(&ok)
+	return ok, err
+}
