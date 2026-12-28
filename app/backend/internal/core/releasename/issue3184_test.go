@@ -33,6 +33,7 @@ func TestIssue3184JoinedQualityWords(t *testing.T) {
 		{show + "[HDR/2160p]", "MobLand", "", 2160},
 		{show + "[AV1/2160p]", "MobLand", "av1", 2160},
 		{movie + "[HEVC/2160p/HDR]", "Nocturne", "h265", 2160},
+		{"Ноктюрн / Nocturne / (2026) WEB-DL [H.265/2160p]", "Ноктюрн / Nocturne", "h265", 2160},
 		{"Nocturne (2026) BDRemux [H.264/1080p]", "Nocturne", "h264", 1080},
 		{show + "[1080p/2160p]", "MobLand", "", 1080},
 		{movie + "[1080p/2160p]", "Nocturne", "", 1080},
@@ -82,6 +83,7 @@ func TestIssue3184JoinedWordsBesidesTheSize(t *testing.T) {
 	for name, res := range map[string]int{
 		"Nocturne (2026) BDRip 1080p [2160p, Remaster]": 1080,
 		"Nocturne (2026) WEBDL-1080p [HEVC/2160p]":      1080,
+		"Nocturne (2026) BDRip 1080 [2160p, Remaster]":  1080,
 		"Nocturne (2026) WEB-DL [1080p, 2160p]":         2160, // as before
 		"MobLand S02E01 WEB-DL 2160p [1080p/720p]":      2160,
 		"MobLand S02E01 WEB-DL [2160p/1080p]":           1080,

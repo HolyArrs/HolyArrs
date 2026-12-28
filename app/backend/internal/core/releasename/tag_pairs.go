@@ -10,13 +10,12 @@ import (
 // old apps' quality word) into its two tags, and a list like "HEVC/2160p"
 // into its parts; other words stay as they are. A size in a list counts only
 // when the name has no other: "BDRip 1080p [2160p, Remaster]" is 1080p. Of
-// two in lists ("1080p/2160p") the lower stays, so a file is never taken for
-// more than it may be.
+// two in lists ("1080p/2160p") the lower stays.
 func splitTagPairs(toks []string) []string {
 	out := make([]string, 0, len(toks))
 	var listed []int // where out holds a size from a list
 	own := false
-	for _, t := range toks {
+	for i, t := range toks {
 		if a, b, ok := strings.Cut(t, "-"); ok && a != "" && b != "" && !tagWords[strings.ToLower(t)] && (isTag(a) || isOldAppSource(a) || strings.EqualFold(a, "hybrid")) && tagRun(b) {
 			out = append(out, a)
 			out = append(out, strings.Split(b, "-")...)
@@ -26,7 +25,7 @@ func splitTagPairs(toks []string) []string {
 		parts := specList(t)
 		if parts == nil {
 			out = append(out, t)
-			own = own || writtenSize(t) > 0
+			own = own || writtenSize(t) > 0 || bareSize(toks, i)
 			continue
 		}
 		for _, p := range parts {
@@ -73,6 +72,13 @@ func specList(tok string) []string {
 var reCodecNum = regexp.MustCompile(`^[hx]?26[45]$`)
 
 var rangeWords = setOf("hdr", "hdr10", "hdr10+", "hdr10plus", "hlg", "dv", "dovi", "sdr")
+
+// bareSize says toks[i] is a size without its "p" next to a source or size
+// word ("BDRip 1080"), as readQuality reads it.
+func bareSize(toks []string, i int) bool {
+	near := func(j int) bool { return j >= 0 && j < len(toks) && sourceOrRes(strings.ToLower(toks[j])) }
+	return reResBare.MatchString(toks[i]) && (near(i-1) || near(i+1))
+}
 
 // writtenSize is the resolution a word gives in numbers ("2160p",
 // "1920x1080", "WEB1080p"), or 0.

@@ -532,7 +532,7 @@ func Parse(name string, h Hints) Result {
 		r.Year.Conf = Unknown
 	}
 	r.KanaTitle = kanaReading(toks[:end])
-	title := strings.Join(latinRun(toks[:end]), " ")
+	title := strings.TrimRight(strings.Join(latinRun(toks[:end]), " "), " /") // "RU / EN / (2026)"
 	if m := reArticle.FindStringSubmatch(title); m != nil {
 		title = m[2] + " " + m[1]
 	}
