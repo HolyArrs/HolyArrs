@@ -420,6 +420,20 @@ export function tidyBody(body: PickRulesBody): PickRulesBody {
 	return b;
 }
 
+/**
+ * What saving the body would store, as text: two bodies that mean the same give
+ * the same text. Off, empty and left out are one, only the steps have an order,
+ * and steps that rank equal count as the page shows them.
+ */
+export function rulesKey(body: PickRulesBody): string {
+	const b = { ...tidyBody(body), steps: JSON.stringify(stepBlocks(body)), equal_steps: undefined };
+	return JSON.stringify(b, (_, v: unknown) => {
+		if (v === false || (Array.isArray(v) && !v.length)) return undefined;
+		if (Array.isArray(v)) return v.map((x) => JSON.stringify(x)).sort();
+		return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort(([a], [z]) => (a < z ? -1 : 1))) : v;
+	});
+}
+
 /** The server's ceiling for a size; as the largest size it means no limit at the top. */
 const open = 2 ** 50;
 

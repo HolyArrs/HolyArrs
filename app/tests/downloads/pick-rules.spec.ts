@@ -276,40 +276,74 @@ test('accessibility: the list, the remove sheet and a copy in the editor with Ad
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
-test('opening a set shows no unsaved change, and putting a switch back clears it', async () => {
-	await page.goto('/settings/pick-rules');
-	await expect(row('Standard')).toBeVisible();
-	const sets = await page.getByTestId('pick-rule').locator('a[href*="/settings/pick-rules/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))].filter((h) => /\/\d+$/.test(h)));
-	expect(sets.length).toBeGreaterThan(1);
+test('opening a set, or undoing a change by hand, shows no unsaved change; a real one does', async () => {
+	const me = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const call = (method: string, path: string, data?: unknown) => page.request.fetch(`/api/v1${path}`, { method, data, headers: { 'X-CSRF-Token': me.csrf } });
+	type Rules = { id: number; name: string; kinds: string[]; body: Record<string, unknown> };
+	const all = ((await (await call('GET', '/pick-rules')).json()) as { pick_rules: Rules[] }).pick_rules;
+	const standard = (await (await call('GET', `/pick-rules/${all.find((r) => r.name === 'Standard')!.id}`)).json()) as Rules;
+	// Prefers torrents with "first" off, has equal steps, and carries a TRaSH Guides profile.
+	const body = { ...standard.body, protocol: { prefer: 'torrent', wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false }, equal_steps: [['1080p_web', '1080p_tv']], synced: { from: 'trash', app: 'radarr', profile_id: 'x', name: 'Guide', at: '2026-01-01T00:00:00Z' } };
+	const sent = await call('POST', '/pick-rules', { name: 'Guide set', kinds: ['movie', 'show'], body, movie_folder_id: 0, show_folder_id: 0 });
+	expect(sent.status(), await sent.text()).toBeLessThan(300);
+	const made = (await sent.json()) as Rules;
 	const bar = page.getByTestId('savebar');
-	for (const href of sets) {
-		await page.goto(href);
+	const open = async (id: number) => {
+		await page.goto(`/settings/pick-rules/${id}`);
 		await expect(page.locator('#pr-replace-small')).toBeVisible();
-		await expect(bar, href).toHaveCount(0);
+	};
+	try {
+		expect(all.some((r) => r.kinds.includes('music'))).toBe(true);
+		for (const r of [...all, made]) {
+			await open(r.id);
+			await expect(bar, r.name).toHaveCount(0);
+		}
+		await expect(page.getByTestId('trash-resync')).toBeEnabled();
+
+		// Each change shows the bar, and putting it back by hand hides it.
+		const box = (id: string, v: string) => () => page.locator(id).fill(v);
+		const chip = (name: string) => () => page.getByRole('button', { name, exact: true }).first().click();
+		const pick = (name: string) => () => page.getByRole('radio', { name, exact: true }).click();
+		const undo: [string, () => Promise<unknown>, () => Promise<unknown>][] = [
+			['small files', () => page.locator('#pr-replace-small').check(), () => page.locator('#pr-replace-small').uncheck()],
+			['prefer', pick('Either'), pick('Torrent')],
+			['torrents first', () => page.locator('#pr-protocol-first').check(), () => page.locator('#pr-protocol-first').uncheck()],
+			['good enough points', box('#pr-good-enough-points', '5'), box('#pr-good-enough-points', '')],
+			['fixed copies age', box('#pr-proper-age', '3'), box('#pr-proper-age', '')],
+			['size', box('#pr-size-max', '7'), box('#pr-size-max', '6')],
+			['language', chip('French'), chip('French')],
+			['equal steps', () => page.getByTestId('step-equal-1080p_tv').click(), () => page.getByTestId('step-equal-1080p_tv').click()],
+			['name', box('#pr-name', 'Other'), box('#pr-name', 'Guide set')]
+		];
+		for (const [what, change, back] of undo) {
+			await change();
+			await expect(bar, `${what} changed`).toBeVisible();
+			await back();
+			await expect(bar, `${what} put back`).toHaveCount(0);
+		}
+		// Leaving the empty blocked group box adds nothing; a group added and taken off neither.
+		const group = page.locator('#pr-group-add');
+		await group.focus();
+		await group.blur();
+		await expect(bar).toHaveCount(0);
+		await group.fill('AAA');
+		await group.press('Enter');
+		await expect(bar).toBeVisible();
+		await page.getByRole('button', { name: 'Remove AAA' }).click();
+		await expect(bar).toHaveCount(0);
+		// With nothing to save, leaving asks nothing.
+		await page.goBack();
+		await expect(page.getByRole('dialog', { name: 'Leave without saving?' })).toHaveCount(0);
+
+		// A real change is still kept, and stays after a reload.
+		await open(made.id);
+		await page.locator('#pr-replace-small').check();
+		await bar.getByRole('button', { name: 'Save' }).click();
+		await expect(bar).toHaveCount(0);
+		await page.reload();
+		await expect(page.locator('#pr-replace-small')).toBeChecked();
+		await expect(bar).toHaveCount(0);
+	} finally {
+		await call('DELETE', `/pick-rules/${made.id}`);
 	}
-
-	// Prefer a kind of download: its first switch appears. Back to either: nothing changed.
-	await page.getByRole('radio', { name: 'Torrent' }).click();
-	await expect(page.locator('#pr-protocol-first')).toBeVisible();
-	await expect(bar).toBeVisible();
-	await page.getByRole('radio', { name: 'Either' }).click();
-	await expect(bar).toHaveCount(0);
-
-	await page.locator('#pr-replace-small').check();
-	await expect(bar).toBeVisible();
-	await page.locator('#pr-replace-small').uncheck();
-	await expect(bar).toHaveCount(0);
-
-	// Leaving the empty blocked group box adds nothing.
-	await page.locator('#pr-group-add').focus();
-	await page.locator('#pr-group-add').blur();
-	await expect(bar).toHaveCount(0);
-
-	// A saved set that prefers torrents, with first off, opens unchanged too.
-	await page.getByRole('radio', { name: 'Torrent' }).click();
-	await bar.getByRole('button', { name: 'Save' }).click();
-	await expect(bar).toHaveCount(0);
-	await page.reload();
-	await expect(page.locator('#pr-protocol-first')).not.toBeChecked();
-	await expect(bar).toHaveCount(0);
 });
