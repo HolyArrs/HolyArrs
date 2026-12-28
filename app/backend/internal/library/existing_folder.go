@@ -1,6 +1,7 @@
 package library
 
 import (
+	"context"
 	"os"
 	"path"
 	"path/filepath"
@@ -9,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -106,6 +108,31 @@ func (l FolderList) Find(f FolderFacts, taken func(string) bool) string {
 		}
 	}
 	return l.parent + pickFolder(dirs, l.base, f)
+}
+
+// FindForAdd is Find for title t, being added to Library folder lfID with a main
+// copy of this label. No folder of another title is taken, also not of a deleted
+// one: its files may still be there. Only when nothing is found does the title
+// get the folder back that a deleted copy of itself had, if the name still fits.
+func (l FolderList) FindForAdd(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title, year int, label string, fourK bool) (string, error) {
+	find := func(names []string) string {
+		taken := map[string]bool{}
+		for _, n := range names {
+			taken[FolderKey(n, l.fold)] = true
+		}
+		return l.Find(TitleFacts(t, year), func(d string) bool { return taken[FolderKey(d, l.fold)] })
+	}
+	names, err := mediafiles.VersionFolderNames(ctx, q, lfID)
+	if err != nil {
+		return "", err
+	}
+	if got := find(names); got != l.parent+l.base {
+		return got, nil
+	}
+	if names, err = mediafiles.VersionFoldersNotFor(ctx, q, lfID, t.ID, label, fourK); err != nil {
+		return "", err
+	}
+	return find(names), nil
 }
 
 // existingParent returns parent ("M/" or "") with each folder replaced by

@@ -283,12 +283,10 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	// Listing the Library folder can be slow, so it is done before taking
 	// the writer; which folders are taken is still checked inside the write.
 	var onDisk library.FolderList
-	var fold bool
 	if opt.Adopt == nil {
 		if err := refuseShow(ctx, db, sh.IDs); err != nil {
 			return 0, 0, err
 		}
-		fold = library.FoldsCase(lf.Path)
 		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], IMDB: sh.IDs["imdb"]}))
 	}
 	now := s.Clock()
@@ -341,17 +339,10 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		} else {
 			// A folder for this show already on disk under a slightly different
 			// name is used as is, so the scan after the add finds its files.
-			taken := map[string]bool{}
-			if rows, err := tx.QueryContext(ctx, "SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID); err == nil {
-				for rows.Next() {
-					var n string
-					if rows.Scan(&n) == nil {
-						taken[library.FolderKey(n, fold)] = true
-					}
-				}
-				rows.Close()
+			var err error
+			if folder, err = onDisk.FindForAdd(ctx, tx, lf.ID, &t, year, library.MainLabelFor(opt.MainFourK, opt.MainLabel), opt.MainFourK); err != nil {
+				return err
 			}
-			folder = onDisk.Find(library.TitleFacts(&t, year), func(d string) bool { return taken[library.FolderKey(d, fold)] })
 		}
 		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: library.NewTitleAudio(&lf, opt.Adopt != nil)}
 		if _, err := database.Insert(tx, "versions", v, by); err != nil {
