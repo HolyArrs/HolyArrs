@@ -3,105 +3,282 @@ package downloads
 import (
 	"context"
 	"database/sql"
-	"errors"
+	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// A Version's new category counts right away: the client kept in memory is made
-// again, so Remove takes our torrents in the new and the old category and still
-// no other app's (#3057).
-func TestNewVersionCategoryCountsWithoutRestart(t *testing.T) {
-	const oldHash, newHash, theirHash = delugeHash, "1111111111111111111111111111111111111111", "2222222222222222222222222222222222222222"
-	ctx := context.Background()
-	w, m := setup(t)
-	f := &fakeDeluge{connected: true, torrents: map[string]map[string]any{}}
-	for hash, label := range map[string]string{oldHash: "movies-4k", newHash: "movies-uhd", theirHash: "another-app"} {
-		f.torrents[hash] = fakeDelugeTorrent("Downloading", 25)
-		f.torrents[hash]["label"] = label
+// guardedClient is a stand-in for one Downloader kind that refuses removals
+// by category.
+type guardedClient struct {
+	d    domain.Downloader
+	pass string
+	put  func(id, category string)
+	has  func(id string) bool
+}
+
+func guardedClients(t *testing.T) map[string]func(t *testing.T) guardedClient {
+	t.Helper()
+	aria := func(adapter string) func(t *testing.T) guardedClient {
+		return func(t *testing.T) guardedClient {
+			a2Fast(t)
+			f := &fakeAria2{}
+			u := startAria2(t, f)
+			find := func(id string) int {
+				for i, j := range f.jobs {
+					if (j.hash == id || j.gid == id) && j.status != "removed" {
+						return i
+					}
+				}
+				return -1
+			}
+			return guardedClient{d: domain.Downloader{Adapter: adapter, URL: u}, has: func(id string) bool { return find(id) >= 0 },
+				put: func(id, category string) {
+					if i := find(id); i >= 0 {
+						f.jobs = append(f.jobs[:i], f.jobs[i+1:]...)
+					}
+					j := &a2Job{status: "active", dir: "/downloads/" + category, name: "a.mkv", total: 10}
+					if adapter == "aria2" {
+						j.hash = id
+					} else {
+						j.gid = id
+					}
+					f.put(j)
+				}}
+		}
 	}
-	u := startDeluge(t, f)
+	return map[string]func(t *testing.T) guardedClient{
+		"aria2":           aria("aria2"),
+		"holyarrs-direct": aria("holyarrs-direct"),
+		"deluge": func(t *testing.T) guardedClient {
+			f := &fakeDeluge{connected: true}
+			u := startDeluge(t, f)
+			return guardedClient{d: domain.Downloader{Adapter: "deluge", URL: u}, pass: f.password,
+				has: func(id string) bool { return f.torrents[id] != nil },
+				put: func(id, category string) {
+					f.torrents[id] = fakeDelugeTorrent("Downloading", 25)
+					f.torrents[id]["label"] = category
+				}}
+		},
+		"rtorrent": func(t *testing.T) guardedClient {
+			f := &fakeRTorrent{}
+			u := startRTorrent(t, f)
+			return guardedClient{d: domain.Downloader{Adapter: "rtorrent", URL: u + "/RPC2"},
+				has: func(id string) bool { return f.items[strings.ToUpper(id)] != nil },
+				put: func(id, category string) {
+					f.items[strings.ToUpper(id)] = &rtItem{name: "a.mkv", label: category, size: 10}
+				}}
+		},
+		"transmission": func(t *testing.T) guardedClient {
+			f := &fakeTransmission{token: "x", items: map[string]map[string]any{}}
+			s := httptest.NewServer(f)
+			t.Cleanup(s.Close)
+			return guardedClient{d: domain.Downloader{Adapter: "transmission", URL: s.URL, Username: "task"}, pass: "<transmission-test-password>",
+				has: func(id string) bool { return f.items[id] != nil },
+				put: func(id, category string) {
+					f.items[id] = map[string]any{"hashString": id, "name": "a.mkv", "labels": []string{category}, "status": 4}
+				}}
+		},
+	}
+}
+
+// categoryRig is one guarded client behind a Manager.
+type categoryRig struct {
+	t *testing.T
+	w *world
+	m *Manager
+	c guardedClient
+	d int64
+}
+
+func newCategoryRig(t *testing.T, start func(t *testing.T) guardedClient) *categoryRig {
+	w, m := setup(t)
+	r := &categoryRig{t: t, w: w, m: m, c: start(t)}
+	m.FromVault = func(context.Context, int64) (string, error) { return r.c.pass, nil }
+	d := r.c.d
 	secret := int64(1)
-	m.FromVault = func(context.Context, int64) (string, error) { return f.password, nil }
-	id := w.addDownloader(t, &domain.Downloader{Name: "Deluge", Adapter: "deluge", Protocol: "torrent", URL: u,
-		SecretRef: &secret, AllowLocal: true, Writable: true, Category: "holyarrs"})
+	d.Name, d.Protocol, d.SecretRef, d.AllowLocal, d.Writable, d.Category = "Client", "torrent", &secret, true, true, "holyarrs"
+	r.d = w.addDownloader(t, &d)
+	return r
+}
+
+func (r *categoryRig) exec(q string, args ...any) {
+	r.t.Helper()
+	if err := r.w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+		r.t.Fatal(err)
+	}
+}
+
+func (r *categoryRig) row() domain.Downloader {
+	r.t.Helper()
+	var d domain.Downloader
+	if err := database.Get(context.Background(), r.w.s.Read(), "downloaders", r.d, &d); err != nil {
+		r.t.Fatal(err)
+	}
+	return d
+}
+
+// removed asks for one removal and reports whether the client let it go.
+func (r *categoryRig) removed(id string) bool {
+	r.t.Helper()
+	if !r.c.has(id) {
+		r.t.Fatalf("%s is not in the client", id)
+	}
+	err := r.m.ControlEngine(context.Background(), r.row(), func(e Engine) error { return e.Remove(context.Background(), id, false) })
+	if gone := !r.c.has(id); gone != (err == nil) {
+		r.t.Fatalf("%s gone %v, but the answer was %v", id, gone, err)
+	}
+	if err != nil && !strings.Contains(err.Error(), "categor") {
+		r.t.Fatalf("%s: %v", id, err)
+	}
+	return err == nil
+}
+
+// A Version's new category counts right away, a torrent we sent with the old
+// one stays removable, and no other app's torrent ever is (#3057).
+func TestVersionCategoryChangeKeepsOwnRemovalsOnly(t *testing.T) {
+	const (
+		ours, oursNew     = "1111111111111111111111111111111111111111", "2222222222222222222222222222222222222222"
+		theirs, theirsOld = "3333333333333333333333333333333333333333", "4444444444444444444444444444444444444444"
+	)
+	for name, start := range guardedClients(t) {
+		t.Run(name, func(t *testing.T) {
+			r := newCategoryRig(t, start)
+			r.c.put(theirs, "another-app")
+			r.c.put(theirsOld, "movies-4k")
+			r.c.put(oursNew, "movies-uhd")
+			r.exec("UPDATE versions SET category = 'movies-4k'")
+			if r.removed(theirs) { // makes the client with the old name
+				t.Fatal("removed another app's torrent")
+			}
+			r.exec(`INSERT INTO downloads (downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
+				VALUES (?, ?, ?, 'downloading', 'movies-4k', '{}', datetime('now'), datetime('now'), '{}', '{}')`, r.d, r.w.relID, strings.ToUpper(ours))
+			r.exec("UPDATE versions SET category = 'movies-uhd'")
+			if !r.removed(oursNew) {
+				t.Error("the new category does not count until a restart")
+			}
+			for _, c := range []struct {
+				set  string
+				want bool
+			}{
+				{"state = 'downloading', removal_pending = NULL", true},
+				{"state = 'finished', removal_pending = NULL", true},
+				{"state = 'failed', removal_pending = NULL", true},
+				{"state = 'cleaned', removal_pending = 1", true},
+				{"state = 'cleaned', removal_pending = NULL", false},
+				{"state = 'vanished', removal_pending = NULL", false},
+				{"state = 'failed', removal_pending = NULL, category = ''", false},
+				{"state = 'failed', removal_pending = NULL, category = 'movies-hd'", false}, // relabelled since by someone else
+			} {
+				r.exec("UPDATE downloads SET category = 'movies-4k'")
+				r.exec("UPDATE downloads SET " + c.set)
+				for _, restart := range []bool{false, true} {
+					if restart {
+						r.m.Forget(r.d)
+					}
+					r.c.put(ours, "movies-4k")
+					if got := r.removed(ours); got != c.want {
+						t.Errorf("ours in the old category, %s, restart %v: removed %v", c.set, restart, got)
+					}
+				}
+			}
+			// Our failed torrent does not make the rest of its old category ours.
+			r.exec("UPDATE downloads SET state = 'failed', category = 'movies-4k'")
+			for _, id := range []string{theirs, theirsOld} {
+				if r.removed(id) {
+					t.Errorf("removed another app's torrent %s", id)
+				}
+			}
+			// Another Downloader's record says nothing about this one.
+			other := r.w.addDownloader(t, &domain.Downloader{Name: "Other", Adapter: "deluge", Protocol: "torrent", URL: "http://192.0.2.1", Category: "holyarrs"})
+			r.exec("UPDATE downloads SET downloader_id = ?", other)
+			r.c.put(ours, "movies-4k")
+			if r.removed(ours) {
+				t.Error("removed a torrent another Downloader was sent")
+			}
+			// A name typed by mistake and put back is not kept.
+			r.exec("UPDATE versions SET category = 'another-app'")
+			r.c.put(oursNew, "holyarrs")
+			if !r.removed(oursNew) {
+				t.Error("the Downloader's own category is refused")
+			}
+			r.exec("UPDATE versions SET category = 'movies-uhd'")
+			if r.removed(theirs) {
+				t.Error("removed another app's torrent after its category was typed by mistake")
+			}
+		})
+	}
+}
+
+// A client first made by a send, which carries the Version's category in place
+// of the Downloader's, still knows the Downloader's own.
+func TestEngineMadeByASendKeepsTheMainCategory(t *testing.T) {
+	const ours = "1111111111111111111111111111111111111111"
+	for name, start := range guardedClients(t) {
+		t.Run(name, func(t *testing.T) {
+			r := newCategoryRig(t, start)
+			r.exec("UPDATE versions SET category = 'movies-4k'")
+			d := r.row()
+			d.Category = "movies-4k"
+			if _, err := r.m.engine(context.Background(), d); err != nil {
+				t.Fatal(err)
+			}
+			r.c.put(ours, "holyarrs")
+			if !r.removed(ours) {
+				t.Error("the Downloader's own category is refused")
+			}
+		})
+	}
+}
+
+// The client is made again, which signs in again, only when a category is new
+// or gone: never for a download that starts or ends, a send, or an older copy.
+func TestEngineIsMadeAgainOnlyForACategoryChange(t *testing.T) {
+	w, m := setup(t)
+	id := w.downloader(t, 1).ID
+	made := 0
+	m.Engine = func(domain.Downloader) (Engine, error) { made++; return &Qbittorrent{}, nil }
 	exec := func(q string, args ...any) {
 		t.Helper()
-		if err := w.s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
 			t.Fatal(err)
 		}
 	}
-	remove := func(hash string) error {
+	row := func() (d domain.Downloader) {
 		t.Helper()
-		var d domain.Downloader
-		if err := database.Get(ctx, w.s.Read(), "downloaders", id, &d); err != nil {
+		if err := database.Get(context.Background(), w.s.Read(), "downloaders", id, &d); err != nil {
 			t.Fatal(err)
 		}
-		return m.ControlEngine(ctx, d, func(e Engine) error { return e.Remove(ctx, hash, false) })
+		return d
 	}
-
-	exec("UPDATE versions SET category = 'movies-4k'")
-	// Makes the client while the old name is the Version's.
-	if err := remove(theirHash); err == nil {
-		t.Fatal("removed another app's torrent")
+	ask := func(d domain.Downloader, want int, when string) {
+		t.Helper()
+		if _, err := m.engine(context.Background(), d); err != nil {
+			t.Fatal(err)
+		}
+		if made != want {
+			t.Fatalf("%s: made %d times, want %d", when, made, want)
+		}
 	}
-	// Our Download sent with the old name holds it on the Downloader.
+	old := row()
+	ask(old, 1, "first use")
 	exec(`INSERT INTO downloads (downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
-		VALUES (?, ?, ?, 'finished', 'movies-4k', '{}', datetime('now'), datetime('now'), '{}', '{}')`, id, w.relID, oldHash)
-	exec("UPDATE versions SET category = 'movies-uhd'")
-
-	for _, hash := range []string{newHash, oldHash} {
-		if err := remove(hash); err != nil {
-			t.Fatalf("our torrent %s: %v", hash, err)
-		}
+		VALUES (?, ?, 'x', 'downloading', ?, '{}', datetime('now'), datetime('now'), '{}', '{}')`, id, w.relID, strings.ToUpper(old.Category))
+	ask(row(), 1, "a download starts")
+	exec("UPDATE downloads SET state = 'cleaned'")
+	ask(row(), 1, "a download ends")
+	exec("UPDATE versions SET category = 'movies-4k'")
+	ask(row(), 2, "a new category")
+	send := row()
+	send.Category = "movies-4k"
+	for range 3 {
+		ask(send, 2, "a send")
+		ask(old, 2, "an older copy")
+		ask(row(), 2, "a sync")
 	}
-	if err := remove(theirHash); err == nil {
-		t.Fatal("removed another app's torrent")
-	}
-	f.mu.Lock()
-	if f.torrents[theirHash] == nil || len(f.removed) != 2 {
-		t.Fatalf("removed %v", f.removed)
-	}
-	// The same torrent back in the client, its Download failed or waiting for
-	// its removal: after a restart the old name is in no Version and the
-	// database has dropped it, but the torrent is still ours.
-	f.torrents[oldHash] = fakeDelugeTorrent("Downloading", 25)
-	f.torrents[oldHash]["label"] = "movies-4k"
-	f.mu.Unlock()
-	for _, state := range []string{"state = 'failed'", "state = 'cleaned', removal_pending = 1"} {
-		exec("UPDATE downloads SET " + state)
-		m.Forget(id)
-		if err := remove(oldHash); err != nil {
-			t.Fatalf("after a restart, %s: %v", state, err)
-		}
-		f.mu.Lock()
-		f.torrents[oldHash] = fakeDelugeTorrent("Downloading", 25)
-		f.torrents[oldHash]["label"] = "movies-4k"
-		f.mu.Unlock()
-	}
-	// Gone for good: nothing of ours is left there.
-	exec("UPDATE downloads SET state = 'cleaned', removal_pending = NULL")
-	m.Forget(id)
-	if err := remove(oldHash); err == nil {
-		t.Fatal("removed a torrent in a category nothing of ours uses any more")
-	}
-	// Another app's name typed by mistake and put right at once: never sent to,
-	// so the next new name leaves it out.
-	exec("UPDATE versions SET category = 'another-app'")
-	if err := remove(newHash); err != nil && !errors.Is(err, ErrNotFound) {
-		t.Fatal(err)
-	}
-	// Put back to the name it had, which adds nothing new.
-	exec("UPDATE versions SET category = 'movies-uhd'")
-	if err := remove(theirHash); err == nil {
-		t.Fatal("removed another app's torrent after its name was typed by mistake")
-	}
-	// A removal still waiting keeps its old name through a new one, too.
-	exec("UPDATE downloads SET state = 'cleaned', removal_pending = 0")
-	exec("UPDATE versions SET category = 'movies-final'")
-	if err := remove(oldHash); err != nil {
-		t.Fatalf("removal waiting while the category changed: %v", err)
-	}
+	exec("UPDATE versions SET category = ''")
+	ask(old, 3, "the category is gone")
 }

@@ -2,47 +2,68 @@ package downloads
 
 import (
 	"context"
-	"fmt"
+	"database/sql"
+	"errors"
 	"slices"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// madeFor reports whether the cached engine of d was made with the Version
-// categories d has now. A change makes the engine again, so a new one counts
-// without a restart (#3057), and a name typed by mistake and put back does not
-// stay. The caller holds m.mu.
-func (m *Manager) madeFor(d domain.Downloader) bool {
-	made := m.builtWith[d.ID]
-	return len(made) == len(d.VersionCategories) &&
-		!slices.ContainsFunc(d.VersionCategories, func(c string) bool { return !slices.Contains(made, c) })
-}
-
-// withHeldCategories adds to d the categories of our own Downloads that may
-// still be in the client. The database drops a name no Version uses once its
-// Download has failed or been removed, while the torrent can still wait for its
-// removal. Names we never sent to are not added. qBittorrent refuses no removal
-// by category, and there the list only widens Pause all.
-func (m *Manager) withHeldCategories(ctx context.Context, d domain.Downloader) (domain.Downloader, error) {
-	if protocol, ok := builtInProtocol(d.Adapter); d.Adapter == "qbittorrent" || ok && protocol == "torrent" || m.Store == nil {
+// savedCategories gives d the categories its saved row has now. The caller's
+// copy may be older, and a send puts the Version's own category in Category.
+func (m *Manager) savedCategories(ctx context.Context, d domain.Downloader) (domain.Downloader, error) {
+	if m.Store == nil {
 		return d, nil
 	}
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT DISTINCT category FROM downloads
-		WHERE downloader_id = ? AND category != '' AND (state NOT IN ('cleaned', 'vanished') OR removal_pending IS NOT NULL)`, d.ID)
-	if err != nil {
-		return d, fmt.Errorf("read the categories of its downloads: %w", err)
+	var now domain.Downloader
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.ID, &now); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return d, nil // not saved yet
+		}
+		return d, err
 	}
-	defer rows.Close()
-	held := slices.Clone(d.VersionCategories)
-	for rows.Next() {
+	d.Category, d.VersionCategories = now.Category, now.Categories()
+	return d, nil
+}
+
+// madeFor reports whether the cached engine of d was made with the categories
+// d has now. A Version's new category makes the engine again, so it counts
+// without a restart (#3057), and one typed by mistake and put back does not
+// stay. The caller holds m.mu.
+func (m *Manager) madeFor(d domain.Downloader) bool {
+	made, now := m.builtWith[d.ID], d.Categories()
+	return len(made) == len(now) && !slices.ContainsFunc(now, func(c string) bool { return !hasCategory(made, c) })
+}
+
+// sentWith returns a look-up of the category HolyArrs sent one torrent of
+// Downloader id with, "" for a torrent that is not ours. The Downloader's own
+// list drops an old name once its last Download failed or was removed, while
+// that torrent can still wait for its removal. Only that exact torrent counts
+// then, never everything in a category we once used.
+func (m *Manager) sentWith(id int64) func(ctx context.Context, external string) string {
+	return func(ctx context.Context, external string) string {
+		if m.Store == nil {
+			return ""
+		}
 		var c string
-		if err := rows.Scan(&c); err != nil {
-			return d, fmt.Errorf("read the categories of its downloads: %w", err)
+		if err := m.Store.Read().QueryRowContext(ctx, `SELECT category FROM downloads
+			WHERE downloader_id = ? AND lower(external_id) = lower(?) AND category != ''
+			AND (state NOT IN ('cleaned', 'vanished') OR removal_pending IS NOT NULL) ORDER BY id DESC LIMIT 1`, id, external).Scan(&c); err != nil {
+			return "" // not known to be ours, so it stays refused
 		}
-		if !hasCategory(held, c) {
-			held = append(held, c)
+		return c
+	}
+}
+
+// oursFor lists the categories that make torrent id ours: the Downloader's,
+// and the one it was sent with.
+func oursFor(ctx context.Context, sentWith func(context.Context, string) string, id, category string, others []string) []string {
+	ours := append([]string{category}, others...)
+	if sentWith != nil && id != "" {
+		if c := sentWith(ctx, id); c != "" {
+			ours = append(ours, c)
 		}
 	}
-	d.VersionCategories = held
-	return d, rows.Err()
+	return ours
 }

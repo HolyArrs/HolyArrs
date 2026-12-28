@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -115,7 +114,7 @@ type Manager struct {
 
 	mu               sync.Mutex
 	engines          map[int64]Engine
-	builtWith        map[int64][]string // the Version categories each cached engine was made with
+	builtWith        map[int64][]string // the categories each cached engine was made with
 	engineGeneration map[int64]uint64
 	settled          map[int64]bool // imported Downloaders settleImported has fitted this run
 	wake             chan struct{}
@@ -304,7 +303,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 			return e, nil
 		case "direct":
 			e := NewBuiltInDirect(d.URL, secret, h)
-			e.Category, e.Others = d.Category, otherCategories(d)
+			e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 			e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 			e.Keep = m.libraryFolders
 			return e, nil
@@ -322,7 +321,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return NewSabnzbd(d.URL, secret, h), nil
 	case "transmission":
 		e := NewTransmission(d.URL, d.Username, secret, h)
-		e.category, e.others = d.Category, otherCategories(d)
+		e.category, e.others, e.sentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		return e, nil
 	case "nzbget":
 		e := NewNZBGet(d.URL, d.Username, secret, h)
@@ -330,11 +329,11 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return e, nil
 	case "deluge":
 		e := NewDeluge(d.URL, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		return e, nil
 	case "rtorrent":
 		e := NewRTorrent(d.URL, d.Username, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 		e.Keep = m.libraryFolders
 		return e, nil
@@ -346,7 +345,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return m.PluginEngine(id), nil
 	case "aria2":
 		e := NewAria2(d.URL, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 		e.Keep = m.libraryFolders
 		e.LimitDown, e.LimitUp = caps.down, caps.up // a cap set on this Downloader goes on what it takes
@@ -500,6 +499,10 @@ func (m *Manager) publish(topic string, data any) {
 }
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {
+	d, err := m.savedCategories(ctx, d)
+	if err != nil {
+		return nil, err
+	}
 	m.mu.Lock()
 	if e := m.engines[d.ID]; e != nil && m.madeFor(d) {
 		m.mu.Unlock()
@@ -507,11 +510,6 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 	}
 	generation := m.engineGeneration[d.ID]
 	m.mu.Unlock()
-	saved := d.VersionCategories // what madeFor compares with
-	d, err := m.withHeldCategories(ctx, d)
-	if err != nil {
-		return nil, err
-	}
 	var e Engine
 	if m.Engine != nil {
 		e, err = m.Engine(d)
@@ -544,14 +542,14 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 	if m.engines == nil {
 		m.engines = map[int64]Engine{}
 	}
-	if existing := m.engines[d.ID]; existing != nil && slices.Equal(m.builtWith[d.ID], saved) {
+	if existing := m.engines[d.ID]; existing != nil && m.madeFor(d) {
 		m.mu.Unlock()
 		return existing, nil
 	}
 	if m.builtWith == nil {
 		m.builtWith = map[int64][]string{}
 	}
-	m.engines[d.ID], m.builtWith[d.ID] = e, saved
+	m.engines[d.ID], m.builtWith[d.ID] = e, d.Categories()
 	m.mu.Unlock()
 	return e, nil
 }

@@ -40,7 +40,8 @@ type Transmission struct {
 	session          string
 	modern           bool
 	category         string
-	others           []string // more categories that are also ours
+	others           []string                                    // more categories that are also ours
+	sentWith         func(ctx context.Context, id string) string // the category HolyArrs sent one torrent with
 }
 
 type transmissionRefusedError struct{ error }
@@ -137,7 +138,10 @@ func (tr *Transmission) ListAll(ctx context.Context) ([]Job, error) {
 // Get returns the torrent with the given id.
 func (tr *Transmission) Get(ctx context.Context, id string) (Job, error) {
 	j, err := tr.get(ctx, id, tr.category)
-	for _, c := range tr.others {
+	if !errors.Is(err, errTransmissionForeign) {
+		return j, err
+	}
+	for _, c := range oursFor(ctx, tr.sentWith, id, tr.category, tr.others)[1:] {
 		if !errors.Is(err, errTransmissionForeign) {
 			break
 		}
