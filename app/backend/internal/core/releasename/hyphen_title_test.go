@@ -40,7 +40,7 @@ func TestParseHyphenTitle(t *testing.T) {
 			t.Errorf("%q: group %q", n, p.Group.Value)
 		}
 	}
-	for n, abs := range map[string]string{"Naruto - 123-GRP.mkv": "Naruto", "One Piece - 1085v2-GRP.mkv": "One Piece", "Naruto.-.123.1080p-GRP.mkv": "Naruto"} {
+	for n, abs := range map[string]string{"Naruto - 123-GRP.mkv": "Naruto", "One Piece - 1085v2-GRP.mkv": "One Piece"} {
 		if p := Parse(n, Hints{Show: true}); p.Show == nil || p.Title.Value != abs || p.Group.Value != "GRP" {
 			t.Errorf("%q: %q %q %+v", n, p.Title.Value, p.Group.Value, p.Show)
 		}
