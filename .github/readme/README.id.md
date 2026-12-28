@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: serial pindahan dari Sonarr kini menemukan filenya.** Episode berdurasi ganda dan episode spesial sudah cocok, target seeding torrent ikut terbawa saat impor, dan serial yang ditonton di Jellyfin kembali terhitung. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: trek komentar tidak lagi dihitung sebagai bahasamu.** Impor manual menemukan serialnya meski hanya folder di atas musim yang menyebut namanya. Nama Norwegia dan Denmark cocok dengan filmnya, dan server tanpa musik tidak lagi mengunduh sampul musik. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >

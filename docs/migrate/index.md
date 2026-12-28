@@ -83,6 +83,7 @@ To type many keys at once, see [Import keys from a file](import-secrets.md).
 - titles leave the Library; their files stay where they are,
 - Indexers, Downloaders, Alerts, subtitle sites, people, requests and Never-add entries it added are removed,
 - Outside lists it added are removed while still paused,
+- **Keep complete** goes off again for the movie collections it turned on; movies it added in the meantime stay,
 - naming, default subtitle languages and waits on Quality Rules go back to what they were.
 
 What you set up or changed after the import stays, and the undo report lists it: a secret you typed, a person or Outside list you turned on, naming, languages or waits you changed. Library folders that held titles stay, because the removed titles keep their History.
@@ -118,7 +119,7 @@ Body of plan, dry-run and moves (moves also take `"plan_hash"`):
 }
 ```
 
-A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
+A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `collections`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
 
 </details>
 

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: phim bộ chuyển từ Sonarr sang đã tìm được tệp của mình.** Các tập dài gấp đôi và tập đặc biệt được ghép đúng, mục tiêu seed torrent đi theo khi nhập, và phim bộ đã xem trên Jellyfin lại được tính. [Xem có gì mới](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: rãnh âm thanh bình luận không còn được tính là ngôn ngữ của bạn.** Nhập thủ công vẫn tìm ra phim bộ khi chỉ thư mục nằm trên mùa có tên phim, tên tiếng Na Uy và Đan Mạch khớp đúng phim, và máy chủ không có nhạc không còn tải ảnh bìa nhạc. [Xem có gì mới](https://holyarrs.com/whats-new/)
 
 > Mọi poster, trailer và điểm đánh giá trong HolyArrs của bạn đều đến từ một máy chủ do chính tôi vận hành và trả tiền, để nó luôn miễn phí cho mọi người. Nếu HolyArrs làm buổi xem phim của bạn vui hơn một chút, một lượt tài trợ sẽ giúp giữ đèn sáng cho tất cả chúng ta 💛
 >

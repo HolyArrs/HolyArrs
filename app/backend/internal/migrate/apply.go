@@ -341,6 +341,8 @@ type run struct {
 	movieFolders map[string]int
 	// prowlarr is the kept Prowlarr address and key, read once.
 	prowlarr *secretsfile.MoveCredential
+	// collections is what the Movie collections group checks, read once.
+	collections *collectionsHere
 	// noWait: titles the metadata server keeps out fail at once (deferred is set), to wait after the rest.
 	noWait, deferred bool
 	tvdbTries        map[string]int // waits for TheTVDB by show id (sourceWithFiles)
@@ -603,14 +605,6 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 	return r.rep
 }
 
-func (r *run) line(group string, it Item, res, detail, needs string) {
-	r.rep.Lines = append(r.rep.Lines, Line{Group: group, Key: it.Key, Name: it.Name, Result: res, Detail: detail, Needs: needs})
-	r.rep.Counts[res]++
-	if needs != "" {
-		r.rep.NeedsInput = append(r.rep.NeedsInput, GroupLabels[group]+" \""+it.Name+"\": "+needs)
-	}
-}
-
 // made says whether a live (not undone) move already made key, and its row.
 func (r *run) made(key string) (int64, bool) {
 	var id int64
@@ -739,6 +733,10 @@ func (r *run) one(group string, it Item) (string, string) {
 				}
 			}
 		}
+	}
+	// Asks for its own mark: one switched on before can still need a warning.
+	if it.Collection != nil {
+		return r.collection(it)
 	}
 	if id, ok := r.madeItem(it); ok && group != GroupRules && it.Ask == nil &&
 		(it.Person == nil || it.Person.StableIdentity && it.Person.Choice != PersonSkip && it.Person.Choice != PersonMerge && it.Person.Role != "owner") {

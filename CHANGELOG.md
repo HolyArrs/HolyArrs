@@ -4,6 +4,58 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.19] - 2026-12-28
+### Changed
+- A commentary track no longer counts as one of a movie's or episode's languages. A file that has your language only as commentary counts as missing it, so HolyArrs looks for a better copy. Files in your Library are read again bit by bit after updating. ([#2936](https://github.com/HolyArrs/HolyArrs/pull/2936), [#2933](https://github.com/HolyArrs/HolyArrs/issues/2933)) [@jcharette]
+- "Titles to search each night" counts a whole season or album as one, so 20 covers up to 20 of them instead of one big album, and HD and 4K copies take turns. If you raised the number for this, lower it again. ([#3203](https://github.com/HolyArrs/HolyArrs/pull/3203), [#3031](https://github.com/HolyArrs/HolyArrs/issues/3031)) [rkon88]
+### Fixed
+- Save to device works for files linked to a streaming mount. ([#2708](https://github.com/HolyArrs/HolyArrs/pull/2708), [#3307](https://github.com/HolyArrs/HolyArrs/issues/3307)) [@maaximal]
+- LimeTorrents finds shows again, also for an Indexer saved with its old address. ([#3108](https://github.com/HolyArrs/HolyArrs/pull/3108), [#2932](https://github.com/HolyArrs/HolyArrs/issues/2932)) [@iboros445] [@6spiderman]
+- Import by hand and watched folders find the show when only a folder above the season folder names it, and no longer take an episode for a movie of the same name. ([#3022](https://github.com/HolyArrs/HolyArrs/pull/3022), [#3309](https://github.com/HolyArrs/HolyArrs/pull/3309), [#3021](https://github.com/HolyArrs/HolyArrs/issues/3021)) [@alexneo2003] [@jcharette]
+- Import: Norwegian and Danish names match when a release writes ø and å as oe and aa. A "Boe" release stays with "Boe" when "Bø" is in the Library too. ([#3047](https://github.com/HolyArrs/HolyArrs/pull/3047), [#3313](https://github.com/HolyArrs/HolyArrs/pull/3313), [#3046](https://github.com/HolyArrs/HolyArrs/issues/3046)) [@mathiash98]
+- Library: a movie or show you deleted but kept the files of finds its old folder when you add it again. ([#3205](https://github.com/HolyArrs/HolyArrs/pull/3205), [#3004](https://github.com/HolyArrs/HolyArrs/issues/3004))
+- Shows without a TVDB or IMDb id are matched to releases by their TMDB id, and other apps can add a show with only that id. ([#2929](https://github.com/HolyArrs/HolyArrs/pull/2929), [#2928](https://github.com/HolyArrs/HolyArrs/issues/2928)) [@jcharette]
+- Music: a server with only movies and shows no longer downloads music covers. They load once you have a music folder or open a music page. ([#3029](https://github.com/HolyArrs/HolyArrs/pull/3029), [#3017](https://github.com/HolyArrs/HolyArrs/issues/3017)) [@jcharette] [@jasonkim]
+- Music pages keep all their rows while covers load for the first time, and switching Music on or off no longer needs a restart. ([#3029](https://github.com/HolyArrs/HolyArrs/pull/3029)) [@jcharette]
+- Music: built-in sites find artists like AC/DC, Jay-Z and R.E.M. ([#3195](https://github.com/HolyArrs/HolyArrs/pull/3195), [#3165](https://github.com/HolyArrs/HolyArrs/issues/3165)) [@zeezey]
+- Transmission takes magnets with a base32 hash, and magnets from sites that give no hash. ([#3132](https://github.com/HolyArrs/HolyArrs/pull/3132), [#3228](https://github.com/HolyArrs/HolyArrs/pull/3228), [#3129](https://github.com/HolyArrs/HolyArrs/issues/3129)) [@baptiste-gislot]
+- Downloads: Remove works on a torrent right after its Version gets a new category, and leaves another app's torrent alone. ([#3225](https://github.com/HolyArrs/HolyArrs/pull/3225), [#3057](https://github.com/HolyArrs/HolyArrs/issues/3057))
+- Email alerts work through mail relays that refuse a sender called localhost, such as Google Workspace's. ([#3229](https://github.com/HolyArrs/HolyArrs/pull/3229), [#3069](https://github.com/HolyArrs/HolyArrs/issues/3069)) [@cisxxc]
+- Profilarr, TRaSH and imports: formats with a long list of release groups (up to 2,000 bytes) are no longer skipped. Sync or import again to get the skipped ones. ([#3157](https://github.com/HolyArrs/HolyArrs/pull/3157), [#3088](https://github.com/HolyArrs/HolyArrs/issues/3088)) [@zeezey] [@filippobaroni]
+- Quality Rules: "Unsaved changes" only shows after a real change, and goes away when you put it back. ([#3234](https://github.com/HolyArrs/HolyArrs/pull/3234), [#3058](https://github.com/HolyArrs/HolyArrs/issues/3058))
+- Backups: restoring checks the right file when the config folder has a # or ? in its path. ([#2990](https://github.com/HolyArrs/HolyArrs/pull/2990), [#2989](https://github.com/HolyArrs/HolyArrs/issues/2989)) [@zeezey]
+- Indexers: a site that answers over https is no longer said to speak http. ([#3108](https://github.com/HolyArrs/HolyArrs/pull/3108)) [@iboros445]
+### Plugins
+- Soulseek (slskd) is updated to 0.2.8. ([HolyArrs-Plugins#3](https://github.com/HolyArrs/HolyArrs-Plugins/pull/3)) [@mbartsch]
+
+## [1.4.18] - 2026-12-28
+### Added
+- Importing from Radarr turns on Keep complete for the movie collections it monitors, so their new movies keep coming. ([#2914](https://github.com/HolyArrs/HolyArrs/pull/2914), [#3291](https://github.com/HolyArrs/HolyArrs/pull/3291), [#2913](https://github.com/HolyArrs/HolyArrs/issues/2913)) [@zeezey]
+- Import: a Sonarr alert set to On Import Complete comes over as an import alert. ([#2910](https://github.com/HolyArrs/HolyArrs/pull/2910), [#2909](https://github.com/HolyArrs/HolyArrs/issues/2909)) [@zeezey]
+- arr API: connected apps hear which file was imported, with its path, release, languages, download and the files it replaced. The message for a sent download has its download id, which was always empty. ([#2912](https://github.com/HolyArrs/HolyArrs/pull/2912), [#3282](https://github.com/HolyArrs/HolyArrs/pull/3282), [#2911](https://github.com/HolyArrs/HolyArrs/issues/2911)) [@zeezey]
+- A plugin that stopped because its folder was missing, for example a network share that came up late, starts by itself once the folder is back. ([#3292](https://github.com/HolyArrs/HolyArrs/pull/3292))
+### Changed
+- A movie or episode without any sound waits in Review, and the copy you have stays. Files already in the Library are checked once more after updating. A video with its sound in a file beside it is left alone. ([#3200](https://github.com/HolyArrs/HolyArrs/pull/3200), [#3332](https://github.com/HolyArrs/HolyArrs/pull/3332), [#3089](https://github.com/HolyArrs/HolyArrs/issues/3089)) [@filippobaroni] [@zeezey]
+- Library import: a folder without a year whose title is already in the Library waits for you to pick the title. ([#3208](https://github.com/HolyArrs/HolyArrs/pull/3208), [#2968](https://github.com/HolyArrs/HolyArrs/issues/2968)) [Wideground]
+- arr API: importing by hand over a file is sent as an upgrade, so apps with upgrades off, like Pulsarr, no longer announce it as new. ([#3282](https://github.com/HolyArrs/HolyArrs/pull/3282), [#2911](https://github.com/HolyArrs/HolyArrs/issues/2911)) [@zeezey]
+### Fixed
+- Music: importing an artist folder, or approving a request for another edition, no longer moves or deletes your files. ([#3274](https://github.com/HolyArrs/HolyArrs/pull/3274), [#3301](https://github.com/HolyArrs/HolyArrs/pull/3301), [#3273](https://github.com/HolyArrs/HolyArrs/issues/3273)) [@zeezey]
+- A movie, episode or track you deleted by hand reads "Missing file" everywhere, and "Look for it" or "Get missing" fetches a new copy. ([#3180](https://github.com/HolyArrs/HolyArrs/pull/3180), [#3277](https://github.com/HolyArrs/HolyArrs/pull/3277), [#3104](https://github.com/HolyArrs/HolyArrs/issues/3104)) [@shandshellin] [@zeezey]
+- Import: a file you switch off in qBittorrent, Transmission, Deluge or rTorrent before it has finished is no longer imported as complete, and no longer replaces a good copy. ([#3280](https://github.com/HolyArrs/HolyArrs/pull/3280), [#3294](https://github.com/HolyArrs/HolyArrs/pull/3294))
+- Shows: episodes an Indexer lists under another season or number are found. When a search comes up empty, HolyArrs asks again by words and by running number. ([#3204](https://github.com/HolyArrs/HolyArrs/pull/3204), [#3096](https://github.com/HolyArrs/HolyArrs/issues/3096)) [@atrotter01]
+- Shows: a pack you pick from one episode also imports the other missing episodes its files hold. ([#3209](https://github.com/HolyArrs/HolyArrs/pull/3209), [#3185](https://github.com/HolyArrs/HolyArrs/issues/3185)) [@OleksiyPenkov]
+- Search no longer downloads a movie release that the import would refuse for its name or language. Releases you pick by hand import even when the name is off. ([#3206](https://github.com/HolyArrs/HolyArrs/pull/3206), [#2843](https://github.com/HolyArrs/HolyArrs/issues/2843)) [@AplAddict]
+- Library import: a second copy of a movie or show is no longer matched to another title, and an ID like {tmdb-78} in a movie's file name counts. ([#3208](https://github.com/HolyArrs/HolyArrs/pull/3208), [#2968](https://github.com/HolyArrs/HolyArrs/issues/2968)) [Wideground]
+- Movie files with a Plex tag like {edition-Final Cut} get that edition, also files already in your Library, and renaming keeps the tag. ([#3196](https://github.com/HolyArrs/HolyArrs/pull/3196), [#3007](https://github.com/HolyArrs/HolyArrs/issues/3007)) [@hunkydoris]
+- Movies with a hyphen in the title and no year in the file name, like Spider-Man, keep their whole title. ([#3298](https://github.com/HolyArrs/HolyArrs/pull/3298), [#3297](https://github.com/HolyArrs/HolyArrs/issues/3297))
+- A TMDB, IMDb or TVDB tag at the end of a file name is no longer read as the release group. ([#3293](https://github.com/HolyArrs/HolyArrs/pull/3293), [#3290](https://github.com/HolyArrs/HolyArrs/issues/3290))
+- arr API: searching a show by title, for example from Doplarr, returns its TVDB id and seasons, so it can be requested. ([#3197](https://github.com/HolyArrs/HolyArrs/pull/3197), [#3043](https://github.com/HolyArrs/HolyArrs/issues/3043)) [@JyriLampio]
+- The subtitle translator works with newer Claude and OpenAI models that refuse some settings or think before they answer. ([#2868](https://github.com/HolyArrs/HolyArrs/pull/2868), [#3281](https://github.com/HolyArrs/HolyArrs/pull/3281), [#2811](https://github.com/HolyArrs/HolyArrs/issues/2811)) [@stanleykinkelaar] [@jcharette]
+- Plugins: a folder on a network share (NFS or SMB) stays chosen after a server restart or a move to another host. If a plugin is already stopped for this, open it and select Save once. ([#2756](https://github.com/HolyArrs/HolyArrs/pull/2756), [#3283](https://github.com/HolyArrs/HolyArrs/pull/3283), [#2742](https://github.com/HolyArrs/HolyArrs/issues/2742)) [@SpyrosPsarras]
+- Import: a Sonarr that names folders like "Abandons, The (2025) - Season 1" keeps that naming, and one pattern HolyArrs can't use no longer stops the rest. ([#2876](https://github.com/HolyArrs/HolyArrs/pull/2876), [#3286](https://github.com/HolyArrs/HolyArrs/pull/3286), [#2875](https://github.com/HolyArrs/HolyArrs/issues/2875)) [@zeezey]
+- Import: people from Seerr with both the movie and the show request permission, and old admins who come over as members, can request titles again. ([#2952](https://github.com/HolyArrs/HolyArrs/pull/2952), [#2951](https://github.com/HolyArrs/HolyArrs/issues/2951)) [@zeezey]
+- Import: the lists on the import page are readable on phones again. ([#3291](https://github.com/HolyArrs/HolyArrs/pull/3291))
+
 ## [1.4.17] - 2026-12-28
 ### Added
 - Shows moved from Sonarr: double-length episodes and specials that Sonarr numbers differently find their files, also when you move again, and searches ask for Sonarr's number too. ([#2721](https://github.com/HolyArrs/HolyArrs/pull/2721)) [@AplAddict]
@@ -30,7 +82,9 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Downloads: the column headers show again on a wide screen, so you can sort, resize, reorder and pick columns. ([#3238](https://github.com/HolyArrs/HolyArrs/pull/3238), [#3303](https://github.com/HolyArrs/HolyArrs/pull/3303), [#3224](https://github.com/HolyArrs/HolyArrs/issues/3224)) [@TomasGalvao] [@wai-lau]
 - Downloads: the status tabs have no grey strip behind them and line up with the table. ([#3304](https://github.com/HolyArrs/HolyArrs/pull/3304))
 - Custom CSS now loads, applies as soon as you save it, and stays off in safe mode. ([#3278](https://github.com/HolyArrs/HolyArrs/pull/3278), [#3300](https://github.com/HolyArrs/HolyArrs/pull/3300), [#3264](https://github.com/HolyArrs/HolyArrs/issues/3264)) [@diegope] [@penica]
-- Accounts: importing people and setting request limits follow the same rules as the People page.
+### Security
+- Import: only the owner can keep somebody as admin in an import from Seerr or Overseerr, and an admin can't hand out permissions they don't have. ([GHSA-h35f-gj2x-6q62](https://github.com/HolyArrs/HolyArrs/security/advisories/GHSA-h35f-gj2x-6q62)) [@mandopatriot]
+- Accounts: only the owner can change the request limits, qualities and folders of an admin or the owner. ([GHSA-x87c-php2-83g9](https://github.com/HolyArrs/HolyArrs/security/advisories/GHSA-x87c-php2-83g9)) [@mandopatriot]
 ### Plugins
 - Fidelity is updated to 1.4.0. ([HolyArrs-Plugins#12](https://github.com/HolyArrs/HolyArrs-Plugins/pull/12)) [@atocqueville]
 - Postarr is updated to 1.0.2. ([HolyArrs-Plugins#13](https://github.com/HolyArrs/HolyArrs-Plugins/pull/13)) [@ArChAnG3LsFuRy]

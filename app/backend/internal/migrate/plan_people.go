@@ -63,7 +63,9 @@ func (b *builder) people(s *Snapshot) {
 				pp.Perms = append(pp.Perms, p)
 			}
 		}
-		add("ask", has("REQUEST") || pp.Role != "member")
+		// The old app's owner and admins could ask for everything, so as members here they still may.
+		ask := has("REQUEST") || has("REQUEST_MOVIE") && has("REQUEST_TV") || pp.WasOwner || pp.WasAdmin
+		add("ask", ask)
 		add("ask_four_k", has("REQUEST_4K") || has("REQUEST_4K_MOVIE") && has("REQUEST_4K_TV"))
 		add("auto_approve", has("AUTO_APPROVE") || has("AUTO_APPROVE_MOVIE"))
 		add("auto_approve_shows", has("AUTO_APPROVE") || has("AUTO_APPROVE_TV"))
@@ -81,6 +83,11 @@ func (b *builder) people(s *Snapshot) {
 			switch p {
 			case "ADMIN", "REQUEST", "AUTO_APPROVE", "AUTO_APPROVE_MOVIE", "AUTO_APPROVE_TV", "MANAGE_REQUESTS", "MANAGE_SETTINGS", "AUTO_APPROVE_4K", "REQUEST_4K":
 				continue
+			case "REQUEST_MOVIE", "REQUEST_TV":
+				// Part of the ask permission above.
+				if ask {
+					continue
+				}
 			case "REQUEST_4K_MOVIE", "REQUEST_4K_TV":
 				// Both halves together became the ask-for-4K permission above.
 				if has("REQUEST_4K_MOVIE") && has("REQUEST_4K_TV") {
@@ -411,7 +418,7 @@ func alertServer(set map[string]any, key string) (string, bool) {
 
 // alertMomentOf maps an old app's on-switch to a HolyArrs moment.
 var alertMomentOf = map[string]string{"onGrab": alerts.MomentGrab, "onDownload": alerts.MomentImport, "onUpgrade": alerts.MomentImport,
-	"onReleaseImport": alerts.MomentImport, "onRename": alerts.MomentRename, "onSeriesAdd": alerts.MomentAdd, "onMovieAdded": alerts.MomentAdd,
+	"onReleaseImport": alerts.MomentImport, "onImportComplete": alerts.MomentImport, "onRename": alerts.MomentRename, "onSeriesAdd": alerts.MomentAdd, "onMovieAdded": alerts.MomentAdd,
 	"onArtistAdd": alerts.MomentAdd, "onSeriesDelete": alerts.MomentDelete, "onMovieDelete": alerts.MomentDelete, "onArtistDelete": alerts.MomentDelete,
 	"onHealthIssue": alerts.MomentHealth, "onHealthRestored": alerts.MomentHealth, "onManualInteractionRequired": alerts.MomentDecision}
 
@@ -776,6 +783,10 @@ func PlanHash(p *Plan) string {
 		Groups    []group `json:"groups"`
 	}{Snapshots: p.Snapshots}
 	for _, g := range p.Groups {
+		// Left out when empty, so a plan approved before this group came keeps its hash.
+		if g.Name == GroupCollections && len(g.Items) == 0 && !g.Skipped {
+			continue
+		}
 		items := make([]Item, 0, len(g.Items))
 		for _, it := range g.Items {
 			it.Name, it.From, it.Detail, it.Why = "", "", "", ""

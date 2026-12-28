@@ -15,8 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// frameMKV writes a small Matroska file whose video track is w by h, displayed
-// shown wide when shown is not 0, so the importer reads a real header.
+// Include audio so the silent-video check doesn't mask the size decision.
 func frameMKV(t *testing.T, path string, w, h, shown int) {
 	t.Helper()
 	video := append(el([]byte{0xb0}, byte(w>>8), byte(w)), el([]byte{0xba}, byte(h>>8), byte(h))...)
@@ -24,8 +23,10 @@ func frameMKV(t *testing.T, path string, w, h, shown int) {
 		video = append(video, el([]byte{0x54, 0xb0}, byte(shown>>8), byte(shown))...)
 	}
 	track := append(append(el([]byte{0x83}, 1), el([]byte{0x86}, []byte("V_AV1")...)...), el([]byte{0xe0}, video...)...)
+	audio := append(el([]byte{0x83}, 2), el([]byte{0x86}, []byte("A_AAC")...)...)
+	tracks := append(el([]byte{0xae}, track...), el([]byte{0xae}, audio...)...)
 	data := append(el([]byte{0x1a, 0x45, 0xdf, 0xa3}, el([]byte{0x42, 0x82}, []byte("matroska")...)...),
-		el([]byte{0x18, 0x53, 0x80, 0x67}, el([]byte{0x16, 0x54, 0xae, 0x6b}, el([]byte{0xae}, track...)...)...)...)
+		el([]byte{0x18, 0x53, 0x80, 0x67}, el([]byte{0x16, 0x54, 0xae, 0x6b}, tracks...)...)...)
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		t.Fatal(err)
 	}

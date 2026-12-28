@@ -52,6 +52,9 @@ type Target struct {
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
+	// byID says the Source's own id put the grabbed release on this movie, and
+	// byHand that a person chose it.
+	byID, byHand bool
 }
 
 // candidateExt is a file's extension, read from its container when the name

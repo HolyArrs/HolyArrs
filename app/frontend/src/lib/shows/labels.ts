@@ -70,6 +70,7 @@ export function episodeLabel(e: Pick<EpisodeView, 'season' | 'episode' | 'absolu
 export function seasonLine(s: SeasonSummary): string {
 	const parts = [t('shows.season.inLibrary', { in: s.in_library, aired: s.aired })];
 	if (s.missing) parts.push(t('shows.season.missing', { n: s.missing }));
+	if (s.file_missing) parts.push(`${t('mediafiles.state.missingFile')}: ${s.file_missing}`);
 	if (s.not_out_yet) parts.push(t('shows.season.notOutYet', { n: s.not_out_yet }));
 	if (s.next_air_date) parts.push(t('shows.season.next', { date: date(s.next_air_day || s.next_air_date) }));
 	return parts.join(' · ');
@@ -77,7 +78,8 @@ export function seasonLine(s: SeasonSummary): string {
 
 export function showProgress(s: ShowInfo | undefined): string {
 	if (!s) return '';
-	return t('shows.progressListed', { in: s.in_library, total: allEpisodes(s) });
+	const line = t('shows.progressListed', { in: s.in_library, total: allEpisodes(s) });
+	return s.file_missing ? `${line} · ${t('mediafiles.state.missingFile')}: ${s.file_missing}` : line;
 }
 
 export function mainSlot(e: EpisodeView) {

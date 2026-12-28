@@ -250,6 +250,13 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 		{name: "copy is Theatrical, another cut", copy: "Theatrical", rel: "Dune.2021.Extended.1080p.WEB-G", ok: true},
 		{name: "copy is Criterion, version still asks", ver: "Criterion", copy: "Criterion", rel: "Dune.2021.1080p.WEB-G", word: "unknown"},
 		{name: "copy is a cut, release is Criterion", copy: "Directors Cut", rel: "Dune.2021.Criterion.1080p.WEB-G", word: "does not match the copy in place"},
+		{name: "both name the same two", copy: "Extended Remastered", rel: "Dune.2021.Extended.Remastered.1080p.WEB-G", ok: true, word: "matches the copy in place"},
+		{name: "both have the same tag, in its own order", copy: "Directors Cut Extended", rel: "Dune (2021) {edition-Extended Director's Cut} 1080p WEB-G", ok: true, word: "matches the copy in place"},
+		{name: "one more cut than the copy", copy: "Directors Cut", rel: "Dune.2021.Extended.Directors.Cut.1080p.WEB-G", word: "ambiguous"},
+		{name: "confirmed words of its own", copy: "Black and White Remastered", rel: "Dune.2021.Remastered.1080p.WEB-G", word: "does not match the copy in place"},
+		{name: "release tag words it longer", ver: "Extended", copy: "Extended", rel: "Dune (2021) {edition-Ultimate Extended Edition} 1080p WEB-G", ok: true, word: "matches the copy in place"},
+		{name: "release tag has one more edition", copy: "Extended", rel: "Dune (2021) {edition-Extended Remastered} 1080p WEB-G", word: "does not match the copy in place"},
+		{name: "release tag is another cut", ver: "Extended", rel: "Dune (2021) {edition-Final Cut} 1080p WEB-G", word: "does not match the selected Version"},
 		{name: "show ignores editions", kind: "show", copy: "IMAX", rel: "Show.S01E01.1080p.WEB-G", ok: true},
 		{name: "music ignores editions", kind: "music", copy: "IMAX", rel: "Artist-Album-2020-FLAC", ok: true},
 	} {
@@ -271,6 +278,13 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 // TestChoose_CopyEditionWithoutStep keeps the edition check for a copy whose
 // name gives no step, such as an adopted "Dune Part Two.mkv".
 func TestChoose_CopyEditionWithoutStep(t *testing.T) {
+	copyEditionWithoutStep(t, "Dune Part Two.mkv", "IMAX")
+	// #3007: a copy stored before its tag was read.
+	copyEditionWithoutStep(t, "Dune Part Two {edition-The IMAX Edition}.mkv", "")
+}
+
+func copyEditionWithoutStep(t *testing.T, name, stored string) {
+	t.Helper()
 	f := seed(t, "http://127.0.0.1:1/api")
 	var versionID int64
 	if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", f.slotID).Scan(&versionID); err != nil {
@@ -278,8 +292,8 @@ func TestChoose_CopyEditionWithoutStep(t *testing.T) {
 	}
 	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
 		fl := &mediafiles.File{
-			SlotIDs: []int64{f.slotID}, VersionID: versionID, RelativePath: "Dune Part Two.mkv", Size: 1,
-			AddedAt: time.Now(), Languages: []string{}, MediaInfo: map[string]any{"edition": "IMAX", "edition_source": "name"},
+			SlotIDs: []int64{f.slotID}, VersionID: versionID, RelativePath: name, Size: 1,
+			AddedAt: time.Now(), Languages: []string{}, MediaInfo: map[string]any{"edition": stored, "edition_source": "name"},
 			Origin: "adopted", PlacedBy: "move", Role: "main", State: "present",
 		}
 		if _, err := database.Insert(tx, "files", fl, domain.System); err != nil {

@@ -13,7 +13,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
+	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canCopy, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named, type TidyResult } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -454,11 +454,11 @@
 		}
 	}
 
-	function use(folder: string, m: { key: string; name: string; year?: number; poster?: string }) {
+	function use(folder: string, m: { key: string; name: string; year?: number; poster?: string; title_id?: number }) {
 		const id = m.key;
 		if (!id) return;
 		sel[folder] = id;
-		named[id] = { name: m.name, year: m.year, poster: m.poster };
+		named[id] = { name: m.name, year: m.year, poster: m.poster, owned: !!m.title_id };
 		ticked[folder] = true;
 		lookFor = null;
 	}
@@ -600,7 +600,7 @@
 						<span class="mono small path"><bdi>{r.folder}</bdi></span>
 						{#if r.title_id}
 							<a class="small" href={to(`/library/${r.title_id}`)}>{t('library.import.openThe', { word: w })}</a>
-							{#if r.error}<span class="small bad-text" data-testid="adopt-added-problem">{serverWords(r.error)}</span>{/if}
+							{#if r.error}<span class="small" class:bad-text={!r.extra_copies} data-testid={r.extra_copies ? 'adopt-extra' : 'adopt-added-problem'}>{serverWords(r.error)}</span>{/if}
 							{#if r.episodes !== undefined || r.unknown?.length}
 								<span class="xs muted"
 									>{unit(kind === 'music' ? 'track' : 'episode', r.episodes ?? 0)}{r.unknown?.length
@@ -699,9 +699,8 @@
 				{#each found as m (m.key)}
 					<li>
 						<span class="small">{m.name}{m.year ? ` (${m.year})` : ''}</span>
-						{#if m.title_id}
-							<span class="xs muted">{t('mediafiles.adopt.inLibrary')}</span>
-						{:else}
+						{#if m.title_id}<span class="xs muted have">{t('mediafiles.adopt.inLibrary')}</span>{/if}
+						{#if !m.title_id || canCopy(lookFolder, kind)}
 							<Button variant="plain" onclick={() => lookFolder && use(lookFolder.folder, m)}>{t('library.byHand.useThis')}</Button>
 						{/if}
 					</li>
@@ -779,6 +778,7 @@
 		min-height: 44px;
 		padding: var(--s-1) 0;
 	}
+	.found .have { margin-inline-start: auto; text-align: end; }
 	.found li + li { border-top: 1px solid var(--line); }
 	.end {
 		justify-content: flex-end;

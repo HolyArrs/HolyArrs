@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: Sonarr에서 옮긴 프로그램이 파일을 잘 찾습니다.** 두 배 길이 에피소드와 스페셜 에피소드가 제대로 연결되고, 토렌트 시딩 목표는 가져오기 때 함께 옮겨지며, Jellyfin에서 본 프로그램도 다시 시청한 것으로 처리됩니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: 코멘터리 음성은 이제 내 언어로 치지 않습니다.** 파일을 직접 가져올 때 시즌 위 폴더에만 프로그램 이름이 있어도 알아보고, 노르웨이어와 덴마크어 이름도 해당 영화에 맞춰지며, 음악이 없는 서버는 더 이상 음악 커버를 내려받지 않습니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

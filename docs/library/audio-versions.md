@@ -53,6 +53,7 @@ Only new imports are changed. Files already in the Library stay as they are.
 - Codes for one language are the same: `eng` matches `en`, `fra` matches `fr`.
 - Every language you list must be among the file's audio tracks.
 - A Version with no languages follows the languages its Quality Rules want. For those, a copy with an unlabelled track is left as it is.
+- A file with no audio track at all has none of the languages, so it is not good enough where one is wanted. When only the Quality Rules want a language, a video in your Library with its sound in a file beside it (`Movie.mka` or `Movie.ger.ac3` next to `Movie.mkv`) is left alone.
 - On import, only tracks found in the file count. Release names, subtitles and language tags in a name do not. See [Codecs and media inspection](codecs-inspection.md).
 - The title's original language describes the movie or show. It says nothing about a file's tracks.
 - One file with several languages can meet several Versions. An import still fills only the Version the download was for.
@@ -63,7 +64,7 @@ This applies to movies and shows. Music is not checked this way.
 
 Searches for a Version also read the language tags in each Release name, such as `FRENCH` or `GERMAN`.
 
-- A name with no language tag counts as the title's original language, unless its Indexer says otherwise (below).
+- A name with no language tag counts as the title's original language, unless its Indexer says otherwise (below). A name that only says `Dubbed` never counts as the original language a Version needs, for a title whose original language is not English.
 - A name that clearly lacks a language the Version needs is refused.
 - `MULTI`, or `DUAL` with no language named, may hold any language, so these names only get a warning.
 - A language in the name wins over the language tag an Indexer sends with it. The Indexer's tag counts when the name shows no language, or is `MULTI` or `DUAL`.

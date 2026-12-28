@@ -39,7 +39,7 @@ type upgrade struct {
 	copyWhy string
 }
 
-func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
+func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, db, "pick_rules", ver.PickRulesID, &pr); err != nil {
@@ -74,7 +74,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			plan[i].Why = append(plan[i].Why, u.copyWhy)
 			continue
 		}
-		if sourceNotPresent(root, cands, plan[i].SourceFile) {
+		if sourceNotPresent(root, cands, plan[i].SourceFile) || switchedOffAt(d, dr, root, plan[i].SourceFile) {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, NotPresentYetWhy)
 			continue
@@ -99,7 +99,11 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if why == "" && u.old != nil {
-			if edition, _ := u.old.MediaInfo["edition"].(string); CutKey(edition) != "" && CutKey(edition) != CutKey(fmt.Sprint(facts["edition"])) {
+			newer := releasename.Parse(u.relName, releasename.Hints{}).Edition
+			if edition, _ := facts["edition"].(string); edition != "" {
+				newer = []string{edition}
+			}
+			if old := mediafiles.CopyCut(u.old.RelativePath, u.old.MediaInfo); CutKey(old) != "" && !releasename.SameCut(newer, old) {
 				why = "the new edition differs from the copy in place; choose another Version"
 			}
 		}
@@ -155,7 +159,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 
 // CutKey is the EditionKey an upgrade compares with the copy in place, here and when a Release is chosen. A remaster is the same cut restored, a Criterion release names who put the disc out, and a release that names no cut is most likely the theatrical one, so none of them names a cut there.
 func CutKey(edition string) string {
-	switch k := EditionKey(edition); k {
+	switch k := releasename.EditionKey(edition); k {
 	case "remastered", "theatrical", "criterion":
 		return ""
 	default:

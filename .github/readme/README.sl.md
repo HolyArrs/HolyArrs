@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzorji"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: serije, prenesene iz Sonarr, najdejo svoje datoteke.** Dvojno dolge in posebne epizode se pravilno ujemajo, cilji sejanja torrentov se prenesejo ob uvozu, serije, gledane v Jellyfin, pa spet štejejo. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: zvočna sled s komentarjem ne šteje več kot tvoj jezik.** Ročni uvoz najde serijo, tudi ko ima njeno ime samo mapa nad mapo sezone. Norveška in danska imena se ujemajo s svojimi filmi, strežnik brez glasbe pa ne prenaša več glasbenih ovitkov. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
 
 > Vsak plakat, napovednik in ocena v tvojem HolyArrsu prihaja s strežnika, ki ga sam vzdržujem in plačujem, da ostane brezplačen za vse. Če ti je HolyArrs vsaj malo polepšal filmski večer, sponzorstvo vsem nam prižge luči 💛
 >

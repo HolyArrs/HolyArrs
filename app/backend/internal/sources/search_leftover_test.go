@@ -224,7 +224,7 @@ func TestMissingSearchGivesLeftoverEpisodesPlacesToTheNext(t *testing.T) {
 		t.Fatalf("one show: queued %v and %d season searches, want only S02E01", got, seasons)
 	}
 
-	// A 4K copy has no leftover files: its season 1 takes the second place.
+	// A 4K copy has no leftover files: its season 1 takes a place, first in episode order.
 	var uhd []int64
 	err := f.s.Write(ctx, func(tx *sql.Tx) error {
 		var pr, lf int64
@@ -245,8 +245,8 @@ func TestMissingSearchGivesLeftoverEpisodesPlacesToTheNext(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got, seasons := run(map[string]any{"scheduled": true}); len(got) != 2 || got[0] != f.slots["S02E01"] || got[1] != uhd[0] || seasons != 0 {
-		t.Fatalf("with a 4K copy: queued %v and %d season searches, want S02E01 %d and the 4K S01E01 %d", got, seasons, f.slots["S02E01"], uhd[0])
+	if got, seasons := run(map[string]any{"scheduled": true}); len(got) != 2 || got[0] != uhd[0] || got[1] != f.slots["S02E01"] || seasons != 0 {
+		t.Fatalf("with a 4K copy: queued %v and %d season searches, want the 4K S01E01 %d and S02E01 %d", got, seasons, uhd[0], f.slots["S02E01"])
 	}
 	exec(t, f.fixture, "DELETE FROM slots WHERE id = ?", uhd[0])
 

@@ -82,6 +82,7 @@ type Searcher struct {
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
 
+	lastTries lastTries
 	// discographyMu: see lockDiscography.
 	discographyMu sync.Mutex
 
@@ -280,10 +281,6 @@ type found struct {
 	taken bool
 }
 
-// searchingGone is the reason a Slot carries while a hand search for a copy
-// gone from disk runs; SweepSearching reads it after a restart.
-const searchingGone = "searching by hand: its file is gone from disk"
-
 // Handle searches every enabled Source for the job's Slot, judges each
 // release with the Version's pick rules, stores them with their verdicts and
 // moves the Slot to chosen, held or back to where it was.
@@ -372,16 +369,11 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if !show {
 		defer func() {
 			ctx := context.WithoutCancel(ctx)
-			if s.slotState(ctx, slotID) != mediafiles.SlotSearching {
-				return
-			}
 			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 			if from == mediafiles.SlotNeedsADecision {
 				to = from
 			}
-			if mediafiles.MoveSlot(ctx, s.Store, slotID, to, "the search stopped before it finished", by) == nil {
-				s.publish("slot", map[string]any{"id": slotID, "state": to})
-			}
+			_ = s.endSearch(ctx, slotID, to, "the search stopped before it finished", false, by)
 		}()
 	}
 
@@ -509,8 +501,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		if keptApart(got.note) {
 			note = got.note
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": note})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, false, by)
 			}
 			s.touchSearched(ctx, c.it.ID)
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
@@ -546,12 +537,30 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 		}
+		// Still nothing for an episode with no file, or a person's list: the last try.
+		if isShow && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
+			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, now: now, all: handSearch || show || needsAnother(from), list: show}
+			done := func() bool {
+				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
+			}
+			ask := func(x Query) ([]found, error) {
+				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				return more, err
+			}
+			take := func(more []found) error {
+				s.realSeeders(ctx, more, judged)
+				all = dedupe(append(all, more...))
+				return weigh()
+			}
+			if err := lastTry(lastTryQueries(ctx, ti, q, ep), show, done, ask, take); err != nil {
+				return err
+			}
+		}
 		answered, note = got.answered, got.note
 
 		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && winner < 0 {
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, false, by)
 			}
 			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show, c.it.ID)
 		}
@@ -650,33 +659,14 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			// it go, so the clean-up of Review rows whose download ended (#1070)
 			// does not take this decision away again on the next sync.
 			untie := from == mediafiles.SlotFailed && to == mediafiles.SlotNeedsADecision
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-				if err := mediafiles.MoveSlotTx(tx, slotID, to, reason, by); err != nil || !untie {
-					return err
-				}
-				return mediafiles.ClearSlotDownloadTx(tx, slotID)
-			}); err != nil {
+			if err := s.endSearch(ctx, slotID, to, reason, untie, by); err != nil {
 				return err
 			}
-			s.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason})
 		}
 		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
 		r.SetResult(result)
 	}
 	return nil
-}
-
-// copyGone reports whether the Slot's File is marked missing from disk, and
-// whether that copy is protected.
-func (s *Searcher) copyGone(ctx context.Context, sl mediafiles.Slot) (gone, protected bool) {
-	if sl.FileID == nil {
-		return false, false
-	}
-	var f mediafiles.File
-	if err := mediafiles.LoadFile(ctx, s.Store.Read(), *sl.FileID, &f); err != nil {
-		return false, false
-	}
-	return f.State == "missing", f.Protected
 }
 
 func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r.Job.ID} }
@@ -773,24 +763,4 @@ func (s *Searcher) SweepSearching(ctx context.Context, olderThan time.Duration) 
 		}
 	}
 	return n, nil
-}
-
-// droppedLine says how many id answers were left out as not the title, and
-// from which Sources.
-func droppedLine(n int, sources []string) string {
-	what := "releases"
-	if n == 1 {
-		what = "release"
-	}
-	return fmt.Sprintf("Left out %d %s from %s: the Source ignored the id and sent other titles", n, what, strings.Join(sources, ", "))
-}
-
-// refusedData records how many Releases the Pick rules turned down, so the
-// requester can be told why nothing came. A missing download client is
-// staff business and is left out.
-func refusedData(found int, blocked string) map[string]any {
-	if blocked != "" {
-		return nil
-	}
-	return map[string]any{"found": found}
 }

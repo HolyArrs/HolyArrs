@@ -21,6 +21,7 @@ const (
 	GroupNeverAdd    = "never_add"
 	GroupTurnedDown  = "turned_down"
 	GroupLists       = "outside_lists"
+	GroupCollections = "collections"
 	GroupSources     = "sources"
 	GroupDownloaders = "downloaders"
 	GroupNaming      = "naming"
@@ -37,12 +38,14 @@ const (
 // seconds while the long title list is still moving. Downloaders stay after
 // the titles: a linked client's items are matched to titles as it arrives.
 // The Turned down list comes after Sources: each release is kept under one.
-var GroupOrder = []string{GroupFolders, GroupRules, GroupSources, GroupTitles, GroupNeverAdd, GroupLists, GroupDownloaders, GroupTurnedDown,
+// Movie collections come after the titles and the Never-add list: Keep
+// complete needs a movie here and must not add an excluded one.
+var GroupOrder = []string{GroupFolders, GroupRules, GroupSources, GroupTitles, GroupNeverAdd, GroupLists, GroupCollections, GroupDownloaders, GroupTurnedDown,
 	GroupNaming, GroupSubtitles, GroupPeople, GroupRequests, GroupAlerts}
 
 // GroupLabels are the groups' names on the move screen.
 var GroupLabels = map[string]string{
-	GroupFolders: "Library folders", GroupRules: "Pick rules", GroupTitles: "Titles", GroupNeverAdd: "Never-add list", GroupTurnedDown: "Turned down", GroupLists: "Outside lists",
+	GroupFolders: "Library folders", GroupRules: "Pick rules", GroupTitles: "Titles", GroupNeverAdd: "Never-add list", GroupTurnedDown: "Turned down", GroupLists: "Outside lists", GroupCollections: "Movie collections",
 	GroupSources: "Sources", GroupDownloaders: "Downloaders", GroupNaming: "Naming", GroupSubtitles: "Subtitles",
 	GroupPeople: "People", GroupRequests: "Requests", GroupAlerts: "Alerts", GroupOther: "Other settings",
 }
@@ -170,6 +173,7 @@ type Item struct {
 	Title       *TitlePlan        `json:"title,omitempty"`
 	NeverAdd    *NeverAddPlan     `json:"never_add,omitempty"`
 	OutsideList *OutsideListPlan  `json:"outside_list,omitempty"`
+	Collection  *CollectionPlan   `json:"collection,omitempty"`
 	Source      *SourcePlan       `json:"source,omitempty"`
 	Downloader  *DownloaderPlan   `json:"downloader,omitempty"`
 	Naming      map[string]string `json:"naming,omitempty"`

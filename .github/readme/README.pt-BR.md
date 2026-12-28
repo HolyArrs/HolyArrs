@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: séries trazidas do Sonarr agora encontram seus arquivos.** Episódios de duração dupla e especiais são reconhecidos direito, as metas de seeding dos torrents vêm na importação e as séries assistidas no Jellyfin voltam a contar. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: uma faixa de comentários não conta mais como o seu idioma.** A importação à mão encontra a série mesmo quando só a pasta acima da temporada tem o nome. Nomes noruegueses e dinamarqueses batem com seus filmes, e um servidor sem música não baixa mais capas de música. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Cada pôster, trailer e nota do seu HolyArrs vem de um servidor que eu mantenho e pago do meu bolso, para que continue grátis para todo mundo. Se o HolyArrs deixou sua noite de filme um pouco melhor, patrocinar mantém as luzes acesas para todos nós 💛
 >

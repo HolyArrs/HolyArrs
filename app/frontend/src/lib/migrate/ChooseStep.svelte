@@ -89,7 +89,7 @@
 	// The word beside a count (the number is its own element), one and many.
 	const counted = (): Record<string, [string, string]> => ({ titles: [t('migrate.title2'), t('migrate.titles3')], wishlist: [t('migrate.request2'), t('migrate.requests3')], people: [t('migrate.person2'), t('migrate.people3')] });
 	// Read in "Also: folders, naming and alerts".
-	const named = (): Record<string, string> => ({ folders: t('migrate.folders2'), pick_rules: t('migrate.pickRules2'), never_add: t('migrate.neverAddList2'), outside_lists: t('migrate.outsideLists3'), naming: t('migrate.naming2'), subtitles: t('migrate.subtitles2'), sources: t('migrate.sources3'), downloaders: t('migrate.downloaders3'), alerts: t('migrate.alerts3'), other: t('migrate.otherSettings2') });
+	const named = (): Record<string, string> => ({ folders: t('migrate.folders2'), pick_rules: t('migrate.pickRules2'), never_add: t('migrate.neverAddList2'), outside_lists: t('migrate.outsideLists3'), collections: t('migrate.movieCollections2'), naming: t('migrate.naming2'), subtitles: t('migrate.subtitles2'), sources: t('migrate.sources3'), downloaders: t('migrate.downloaders3'), alerts: t('migrate.alerts3'), other: t('migrate.otherSettings2') });
 	const clean = (n: string) => n.replace(/\s*\((Prowlarr|Jackett)\)$/i, '');
 
 	const kindOf = $derived(new Map((plan?.groups.find((g) => g.name === 'folders')?.items ?? []).map((it) => [it.folder?.old_path ?? '', it.folder?.kind ?? ''])));

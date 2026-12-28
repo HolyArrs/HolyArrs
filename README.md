@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: shows moved from Sonarr find their files.** Double-length episodes and specials match up, torrent seeding goals come over on import, and watched Jellyfin shows count again. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: a commentary track no longer counts as your language.** Importing by hand finds the show when only the folder above the season names it, Norwegian and Danish names match their movie, and a server without music no longer downloads music covers. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >
