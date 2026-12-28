@@ -45,13 +45,14 @@ export function createWelcomeTools(ctx: any) {
 		return kinds.map((k) => {
 			const mine = list.filter((d) => d.kind === k);
 			const from = [...new Set(mine.map((d) => ctx.downloaderStep.found[d.id]).filter(Boolean).map((a: string) => ctx.appName(a)))];
+			const paused = mine.filter((d) => ctx.downloaderStep.dlTests[d.id]?.paused);
 			return {
 				key: k,
 				name: (kindWords as Record<string, string>)[k] ?? k,
 				logo: k === 'qbittorrent' || k === 'sabnzbd' ? ctx.bring.appLogo(k) : undefined,
 				icon: 'downloader' as IconName,
-				done: mine.length > 0,
-				line: mine.map((d) => host(d.url)).join(' · '),
+				done: mine.length > paused.length,
+				line: [...mine.map((d) => host(d.url)), ...(paused.length ? [t('settings.downloaders.state.paused')] : [])].join(' · '),
 				from,
 				open: () => (mine.length ? openDl(undefined, false) : openDl(k)),
 				manage: () => openDl(undefined, false),
