@@ -47,12 +47,18 @@ func packReady(d domain.Download, dr domain.Downloader, early bool) ([]domain.Se
 	return files, waiting
 }
 
-// switchedOff finds the files a person set to not download in qBittorrent
+// tellsSwitchedOff are the Downloaders that say which files are switched off.
+var tellsSwitchedOff = []string{"qbittorrent", "transmission", "deluge", "rtorrent"}
+
+// switchedOff finds the files a person set to not download in the Downloader
 // before they were finished: such a file never comes, but can lie there at its
-// full size with holes in it. Only qBittorrent tells priorities, and a list
-// where nothing has one or any progress was not read from it.
+// full size with holes in it. A list where nothing has a priority was not read
+// from the Downloader, or is one an older HolyArrs stored without them; only
+// qBittorrent's always had them, so there any progress will do.
 func switchedOff(d domain.Download, dr domain.Downloader) func(domain.SeenFile) bool {
-	tells := dr.Adapter == "qbittorrent" && slices.ContainsFunc(d.FilesSeen, func(f domain.SeenFile) bool { return f.Priority != 0 || f.Progress > 0 })
+	tells := slices.Contains(tellsSwitchedOff, dr.Adapter) && slices.ContainsFunc(d.FilesSeen, func(f domain.SeenFile) bool {
+		return f.Priority != 0 || f.Progress > 0 && dr.Adapter == "qbittorrent"
+	})
 	return func(f domain.SeenFile) bool { return tells && f.Priority == 0 && f.Progress < 1 }
 }
 

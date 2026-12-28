@@ -650,8 +650,9 @@ func appendDelugeFiles(value any, out *[]File) {
 			if progress > 1 {
 				progress = 1
 			}
+			priority, told := v["priority"].(float64)
 			if name = safeRelName(name); name != "" {
-				*out = append(*out, File{Name: name, Size: int64(size), Progress: progress})
+				*out = append(*out, File{Name: name, Size: int64(size), Progress: progress, Priority: onPriority(!told || priority > 0)})
 			}
 			return
 		}

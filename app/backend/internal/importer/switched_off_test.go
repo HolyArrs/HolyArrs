@@ -59,7 +59,8 @@ func TestSwitchedOffRuleLeavesOtherFilesAlone(t *testing.T) {
 		"switched off once finished":          {"qbittorrent", [2]domain.SeenFile{seenAt(ep(1), 1, 1), seenAt(ep(2), 1, 0)}},
 		"an old list, both switched on":       {"qbittorrent", [2]domain.SeenFile{seenAt(ep(1), 0.2, 1), seenAt(ep(2), 0.1, 1)}},
 		"no progress and no priority at all":  {"qbittorrent", [2]domain.SeenFile{seenAt(ep(1), 0, 0), seenAt(ep(2), 0, 0)}},
-		"an old list from another Downloader": {"transmission", [2]domain.SeenFile{seenAt(ep(1), 0.2, 0), seenAt(ep(2), 0.1, 0)}},
+		"a list stored without priorities":    {"deluge", [2]domain.SeenFile{seenAt(ep(1), 0.2, 0), seenAt(ep(2), 0.1, 0)}},
+		"an old list from another Downloader": {"aria2", [2]domain.SeenFile{seenAt(ep(1), 0.2, 0), seenAt(ep(2), 0.1, 0)}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w := showSetup(t, []int{1, 2}, ep(1), ep(2))
@@ -192,6 +193,23 @@ func TestSwitchedOffEpisodeIsNotReplacedByABonusVideo(t *testing.T) {
 			}
 			if got := w.slot(t, 1).FileID != nil; got == off {
 				t.Fatalf("E01 has a file: %v", got)
+			}
+		})
+	}
+}
+
+// Transmission, Deluge and rTorrent say which files are off too.
+func TestSwitchedOffInEveryDownloaderThatTells(t *testing.T) {
+	for _, adapter := range tellsSwitchedOff {
+		t.Run(adapter, func(t *testing.T) {
+			w := showSetup(t, []int{1, 2}, ep(1), ep(2))
+			setSeen(t, w.s, seenAt(packName+"/"+ep(1), 1, 1), seenAt(packName+"/"+ep(2), 0.7, 0))
+			alsoExec(t, w, "UPDATE downloaders SET adapter = ?", adapter)
+			if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if one, two := w.slot(t, 1), w.slot(t, 2); one.FileID == nil || two.FileID != nil || two.State != mediafiles.SlotWanted {
+				t.Fatalf("E1 has a file: %v, E2 %s, has a file: %v", one.FileID != nil, two.State, two.FileID != nil)
 			}
 		})
 	}

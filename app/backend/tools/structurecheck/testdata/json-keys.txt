@@ -827,6 +827,7 @@ file_missing_kept
 file_name
 file_path
 file_pattern
+file_stats
 file_rules
 file_url
 file_versions
