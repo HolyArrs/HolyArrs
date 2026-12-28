@@ -1462,6 +1462,7 @@
 	"server.downloads.did-not-say-where-they-are": "{name} did not say where they are",
 	"server.downloads.is-a-library-folder-or-is": "{path} is a Library folder or is in or around one",
 	"server.downloads.is-a-whole-save-folder": "{path} is a whole save folder",
+	"server.downloads.a-library-file-is-a-link": "a Library file is a link to them",
 	"server.downloads.another-torrent-in-uses": "another torrent in {name} uses {path}",
 	"server.downloads.download-removed-its-files-were-kept": "Download removed; its files were kept: {why}",
 	"server.downloads.holyarrs-could-not-check-whether-another": "HolyArrs could not check whether another torrent uses them",

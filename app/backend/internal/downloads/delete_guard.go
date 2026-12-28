@@ -2,11 +2,16 @@ package downloads
 
 import (
 	"context"
+	"errors"
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // cantCheckShared is why files stay when the client's list could not be read.
@@ -14,11 +19,27 @@ const cantCheckShared = "HolyArrs could not check whether another torrent uses t
 
 // sharedKeep says, for each id about to be removed with its files, why its
 // files must stay: another torrent in the same Downloader, not removed in
-// the same request, has data at, in or around the same place (a cross-seed).
+// the same request, has data at, in or around the same place (a cross-seed),
+// or a Library file is a link to them.
 // Ids missing from the answer may lose their files.
 func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader, ids []string) map[string]string {
 	out := map[string]string{}
-	if dr.Protocol == "usenet" || len(ids) == 0 {
+	if dr.Protocol == "usenet" {
+		// Its jobs share no files, but a Library file may be a link to them.
+		if domain.HasLinkPair(dr.PathMap) {
+			for _, id := range ids {
+				if j, err := e.Get(ctx, id); err == nil {
+					if why := m.linkedWhy(ctx, dr, j); why != "" {
+						out[id] = why
+					}
+				} else if !errors.Is(err, ErrNotFound) {
+					out[id] = "HolyArrs could not reach " + dr.Name
+				}
+			}
+		}
+		return out
+	}
+	if len(ids) == 0 {
 		return out
 	}
 	jobs, err := m.clientJobs(ctx, e, dr)
@@ -36,7 +57,11 @@ func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader
 	for _, id := range ids {
 		for _, j := range jobs {
 			if sameJob(j, id) {
-				if why := sharedWhy(dr, jobs, j, inRequest); why != "" {
+				why := sharedWhy(dr, jobs, j, inRequest)
+				if why == "" {
+					why = m.linkedWhy(ctx, dr, j)
+				}
+				if why != "" {
 					out[id] = why
 				}
 				break
@@ -85,6 +110,43 @@ func sharedWhy(dr domain.Downloader, jobs []Job, target Job, skip func(Job) bool
 		ol := mapLocal(oc, dr.PathMap)
 		if domain.SameOrUnder(ol, local) || domain.SameOrUnder(local, ol) {
 			return "another torrent in " + dr.Name + " uses " + content
+		}
+	}
+	return ""
+}
+
+// linkedWhy says why j's files must stay because a Library file is a link to
+// them, or "". The import's record says where to look, the link on disk
+// decides: a better copy may have taken its place.
+func (m *Manager) linkedWhy(ctx context.Context, dr domain.Downloader, j Job) string {
+	content := contentOf(j)
+	if content == "" || m.Store == nil {
+		return ""
+	}
+	const cantRead = "HolyArrs could not read its Library folders"
+	local := filepath.Clean(mapLocal(content, dr.PathMap))
+	inside := func(p string) bool { return domain.SameOrUnder(filepath.Clean(p), local) }
+	paths, err := mediafiles.LinkedPaths(ctx, m.Store.Read(), inside)
+	if err != nil {
+		return cantRead
+	}
+	for _, p := range paths {
+		fi, err := os.Lstat(p)
+		if errors.Is(err, fs.ErrNotExist) || err == nil && fi.Mode()&os.ModeSymlink == 0 {
+			continue
+		}
+		to := ""
+		if err == nil {
+			to, err = os.Readlink(p)
+		}
+		if err != nil {
+			return cantRead
+		}
+		if !filepath.IsAbs(to) {
+			to = filepath.Join(filepath.Dir(p), to)
+		}
+		if inside(to) {
+			return "a Library file is a link to them"
 		}
 	}
 	return ""

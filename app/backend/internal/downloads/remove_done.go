@@ -58,10 +58,11 @@ func (m *Manager) doneSettled(ctx context.Context, d domain.Download, c *RemoveC
 
 // doneKeepWhy says why a finished download's files must stay although the
 // person asked to delete them, or "": they are in or around a Library folder,
-// they are a whole save folder, or another torrent uses them. A Library copy
-// that is a hard link of a download file is a second name for the same data,
-// so deleting the download's name leaves it whole. later is true when the
-// Downloader could not be asked; the check then runs again on the later try.
+// they are a whole save folder, another torrent uses them, or a Library file
+// is a link to them. A Library copy that is a hard link of a download file is
+// a second name for the same data, so deleting the download's name leaves it
+// whole. later is true when the Downloader could not be asked; the check then
+// runs again on the later try.
 func (m *Manager) doneKeepWhy(ctx context.Context, dr domain.Downloader, d domain.Download) (why string, later bool) {
 	e, err := m.engine(ctx, dr)
 	if err != nil {
