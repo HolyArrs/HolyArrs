@@ -298,11 +298,13 @@
 		{#if g.pack}
 			{@const w = manyWords(d.kind)}
 			{@const again = packImportAgain(g.items)}
+			{@const pair = again && decisionFix(d) === 'folder'}
 			<div class="dec" data-testid="decision-pack">
 				<p class="line"><span class="why">{packLine(g)}.</span> <span class="sub">· {d.kind === 'artist' ? t('downloads.hp.album') : t('downloads.dp.seasonPack')} · {ago(d.since)}</span></p>
 				<div class="acts">
+					{#if pair}<Button size="sm" variant="primary" href={to('/settings/downloaders')}>{t('downloads.dp.openDownloaders')}</Button>{/if}
 					{#if again}
-						<Button size="sm" variant="primary" onclick={() => importAgain(d, g.key)} disabled={busy === g.key || g.items.some((x) => x.reading)} busy={busy === g.key} data-testid="decision-pack-fix">{t('downloads.act.importAgain')}</Button>
+						<Button size="sm" variant={pair ? undefined : 'primary'} onclick={() => importAgain(d, g.key)} disabled={busy === g.key || g.items.some((x) => x.reading)} busy={busy === g.key} data-testid="decision-pack-fix">{t('downloads.act.importAgain')}</Button>
 					{:else}
 						<Button size="sm" variant="primary" onclick={() => act(d, 'search', true, g.key)} disabled={busy === g.key} busy={busy === g.key} data-testid="decision-pack-fix">{t('downloads.dp.searchThese', { many: w?.many ?? '' })}</Button>
 					{/if}

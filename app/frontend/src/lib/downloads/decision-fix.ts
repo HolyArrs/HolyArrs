@@ -84,7 +84,8 @@ export function refusedLine(r: string): string {
 
 export function decisionFix(d: D): Fix {
 	const r = d.reason ?? '';
-	if (noSaveFolder(r)) return 'folder';
+	// The path pair is added there first; Import again sits beside it.
+	if (noSaveFolder(r) || unreadFolder(r)) return 'folder';
 	// A file HolyArrs did not place sits where this one goes: Replace it leads, Keep the one there sits beside it.
 	if (d.in_the_way && d.download_id) return 'replace';
 	if (d.kind === 'movie' && d.download_id && editionRefusal(r)) return 'edition';

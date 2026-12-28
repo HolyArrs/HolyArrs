@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -54,7 +53,11 @@ func TestFinishedOutsideTheRootsListsNoFolder(t *testing.T) {
 		if len(files) == 1 {
 			got = files[0].Name
 		}
-		if len(files) > 1 || got != want || save != done {
+		wantSave := done
+		if want == "" {
+			wantSave = content // the job's own folder
+		}
+		if len(files) > 1 || got != want || save != wantSave {
 			t.Errorf("%s: save %q files %+v", content, save, files)
 		}
 	}
@@ -333,7 +336,7 @@ func TestImportOfAFolderNotRead(t *testing.T) {
 
 type goneEngine struct{ Engine }
 
-func (goneEngine) Get(context.Context, string) (Job, error) { return Job{}, errors.New("no such job") }
+func (goneEngine) Get(context.Context, string) (Job, error) { return Job{}, ErrNotFound }
 
 // A row stored before: NZBGet's job folder as the save path and no files. The
 // line still names the folder the jobs share, also when the client no longer
@@ -353,12 +356,8 @@ func TestImportAgainOfAnOldRowNamesTheSharedFolder(t *testing.T) {
 				}
 				u.importAgain(t)
 				u.wantReason(t, unreadLine(done))
-				want := dir
-				if kept {
-					want = done
-				}
-				if d := u.w.download(t, u.id); d.SavePath != want {
-					t.Fatalf("saved in %q, want %q", d.SavePath, want)
+				if d := u.w.download(t, u.id); d.SavePath != dir {
+					t.Fatalf("saved in %q, want %q", d.SavePath, dir)
 				}
 				u.addPair(t, done)
 				useEngine(u.m, &jobEngine{job: nzbgetDone(dir, k.folder)})
@@ -452,6 +451,7 @@ func TestImportOfAFolderNotReadAfterTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	u.w.exec(t, "UPDATE downloads SET downloader_id = ?", d.ID)
+	u.w.exec(t, "UPDATE releases SET name = ?", k.folder)
 	u.m.Engine = nil
 	u.m.mu.Lock()
 	u.m.engines = nil
@@ -465,9 +465,8 @@ func TestImportOfAFolderNotReadAfterTest(t *testing.T) {
 	if want := []domain.PathMap{{Theirs: done, Ours: done}}; !slices.Equal(tested.PathMap, want) {
 		t.Fatalf("path pairs %+v, want %+v", tested.PathMap, want)
 	}
-	useEngine(u.m, &jobEngine{job: nzbgetDone(dir, k.folder)})
-	u.importAgain(t)
-	u.wantImported(t, filepath.Join(dir, k.file))
+	// Nobody presses Import again: Test asked for the waiting import itself.
+	u.waitImported(t, filepath.Join(dir, k.file))
 }
 
 // A folder inside the save folder that was read and holds no matching file

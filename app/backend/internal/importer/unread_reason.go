@@ -39,6 +39,12 @@ func (im *Importer) unreadReason(dr domain.Downloader, files []domain.SeenFile) 
 // the save folder and every path pair, which HolyArrs never reads.
 const unreadFolderLead = "HolyArrs doesn't read the folder this download is saved in: "
 
+// NeedsPathPair reports whether an import stopped for want of a path pair (or
+// a save folder), so new pairs are worth a try.
+func NeedsPathPair(reason string) bool {
+	return strings.HasPrefix(reason, unreadFolderLead) || strings.Contains(reason, "HOLYARRS_SAVE_PATH")
+}
+
 // unreadFolderWhy says that the download's folder is not one HolyArrs reads,
 // when the folder is there (root, as HolyArrs sees it) but outside the save
 // folder and every path pair. It names the folder as the Downloader does
@@ -60,7 +66,7 @@ func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, release, root 
 	if fi, err := os.Stat(root); err != nil || !fi.IsDir() {
 		return ""
 	}
-	theirs = jobsFolder(theirs, release)
+	theirs = JobsFolder(theirs, release)
 	if len(dr.PathMap) == 0 && (dr.Adapter == "sabnzbd" || dr.Adapter == "nzbget" || dr.Adapter == "holyarrs-usenet") {
 		return unreadFolderLead + theirs + "; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again"
 	}
@@ -70,10 +76,10 @@ func (im *Importer) unreadFolderWhy(dr domain.Downloader, theirs, release, root 
 // copyMark is what a Downloader puts after a folder name that is taken.
 var copyMark = regexp.MustCompile(`[._]#?[0-9]+$`)
 
-// jobsFolder is the folder to name for a path pair: theirs, or the one above
+// JobsFolder is the folder to name for a path pair: theirs, or the one above
 // while theirs is the job's own folder, named like its Release. NZBGet gives
 // that as the download's folder, and SABnzbd's one-file job sits in one.
-func jobsFolder(theirs, release string) string {
+func JobsFolder(theirs, release string) string {
 	// Letters and digits only: Downloaders change the other characters.
 	plain := func(s string) string {
 		return strings.Map(func(r rune) rune {

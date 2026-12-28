@@ -86,11 +86,11 @@ func TestJobsFolder(t *testing.T) {
 		"/Lab Band - First Light (2020) [FLAC]":                        "/Lab Band - First Light (2020) [FLAC]",
 		`D:\Lab Band - First Light (2020) [FLAC]`:                      `D:\`,
 	} {
-		if got := jobsFolder(theirs, rel); got != want {
+		if got := JobsFolder(theirs, rel); got != want {
 			t.Errorf("%s: %s, want %s", theirs, got, want)
 		}
 	}
-	if got := jobsFolder("/data/x", ""); got != "/data/x" {
+	if got := JobsFolder("/data/x", ""); got != "/data/x" {
 		t.Errorf("no release: %s", got)
 	}
 }

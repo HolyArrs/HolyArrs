@@ -274,9 +274,11 @@ describe('minutes until the import is tried again', () => {
 describe('a folder HolyArrs does not read', () => {
 	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/completed/Music; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again.";
 	const d = dec({ kind: 'artist', reason });
-	it('leads with Import again and keeps the folder in the line', () => {
+	it('leads to the Downloaders, with Import again beside it, and keeps the folder in the line', () => {
 		expect(unreadFolder(reason)).toBe(true);
-		expect(decisionFix(d)).toBe('again');
+		expect(decisionFix(d)).toBe('folder');
+		expect(importAgainBeside(d, 'folder')).toBe(true);
+		expect(packImportAgain([d, d])).toBe(true);
 		expect(canImportAgain(d)).toBe(true);
 		expect(reasonKind(d)).toBe('plain');
 		expect(reasonWords(reason)).toBe(reason);

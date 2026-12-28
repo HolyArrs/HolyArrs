@@ -99,6 +99,8 @@ func (a *Web) importDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	err := a.Manager().ImportAgain(r.Context(), id, actor(r))
 	switch {
+	case errors.Is(err, errNoAnswer):
+		webserver.Fail(w, http.StatusBadGateway, err.Error())
 	case errors.Is(err, database.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		webserver.Fail(w, http.StatusNotFound, "no such download")
 	case errors.Is(err, ErrNotWaiting):
