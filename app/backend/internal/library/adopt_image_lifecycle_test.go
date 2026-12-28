@@ -226,3 +226,48 @@ func TestDiscImagesRenamedAtOnce(t *testing.T) {
 		}
 	}
 }
+
+// A drive that went away with the videos is still noticed when an image that
+// was always beside them is on another disk: nothing is marked missing.
+func TestVideosGoneBesideADiscImage(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	lf := addFolder(t, s)
+	setLookOnly(t, s, lf.ID, true)
+	svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+	ids := []int64{}
+	for folder, tmdb := range map[string]string{"Heat (1995)": "949", "Empty Movie (2001)": "5001"} {
+		writeFile(t, filepath.Join(lf.Path, folder, "Film.mkv"), "video")
+		writeFile(t, filepath.Join(lf.Path, folder, "Film.iso"), "disc")
+		res, _ := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: folder, TMDB: tmdb}}, domain.System)
+		if res[0].Error != "" {
+			t.Fatalf("adopt %+v", res)
+		}
+		ids = append(ids, res[0].TitleID)
+		if err := os.Remove(filepath.Join(lf.Path, folder, "Film.mkv")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	res, err := svc.Rescan(ctx, domain.System)
+	if err != nil || res.Unreachable != 1 || res.Missing != 0 {
+		t.Fatalf("rescan %+v %v", res, err)
+	}
+	for _, id := range ids {
+		if f := linkedFile(t, s, id); f == nil || path.Base(f.RelativePath) != "Film.mkv" || f.State != "present" {
+			t.Fatalf("copy %+v", f)
+		}
+	}
+}
+
+// A second folder of a movie that holds only an image is listed as another
+// copy, as the scan says.
+func TestSecondFolderWithADiscImage(t *testing.T) {
+	_, s, id, _ := imageMovie(t, "Film.iso")
+	ctx := context.Background()
+	v, lf := folderOfMovie(t, s, id)
+	svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+	writeFile(t, filepath.Join(lf.Path, "Second folder", "Film.iso"), "disc")
+	if n, err := svc.recordExtraCopies(ctx, lf, v, "Second folder", domain.System); err != nil || n != 1 {
+		t.Fatalf("recorded %d %v", n, err)
+	}
+}

@@ -55,7 +55,7 @@ func withLookOnlyImages(lf mediafiles.LibraryFolder, v mediafiles.Version, vids 
 	return append(vids, lookOnlyImages(lf, v.FolderName, vids)...)
 }
 
-// newImageBeside says the movie folder of rel, a file that is gone, holds a
+// newImageBeside says the movie folder of rel, an image that is gone, holds a
 // disc image the database does not know.
 func newImageBeside(lf mediafiles.LibraryFolder, rel string, known map[string]bool) bool {
 	return slices.ContainsFunc(lookOnlyImages(lf, path.Dir(rel), nil), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })

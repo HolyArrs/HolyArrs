@@ -482,7 +482,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh || newImageBeside(lf, f.RelativePath, known) {
+		if fresh || importer.IsDiscImage(f.RelativePath) && newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}

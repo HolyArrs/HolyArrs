@@ -125,15 +125,13 @@ func TestLookOnlyDiscImageLater(t *testing.T) {
 		t.Fatalf("first: %q", got)
 	}
 	// A second image later changes nothing.
-	writeFile(t, on("Other.iso"), "disc two")
+	writeFile(t, on("Second.iso"), "disc two")
 	if got := linked(); got != "Film.iso" {
 		t.Fatalf("second image: %q", got)
 	}
 	// The image goes and a video arrives: the video is the copy.
-	for _, n := range []string{"Film.iso", "Other.iso"} {
-		if err := os.Remove(on(n)); err != nil {
-			t.Fatal(err)
-		}
+	if err := os.Remove(on("Film.iso")); err != nil {
+		t.Fatal(err)
 	}
 	writeFile(t, on("Film.mkv"), "video")
 	if got := linked(); got != "Film.mkv" {
