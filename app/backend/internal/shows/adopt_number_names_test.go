@@ -147,3 +147,26 @@ func TestMapEpisodeFilesOwnNumeral(t *testing.T) {
 	checkMapped(t, split, "aired", map[string]fileWant{
 		"Lab Show - S02E01 - Episode 1 WEBDL-1080p.mkv": {eps: []string{"S01E13"}, check: checkNumber}})
 }
+
+// A season the source splits otherwise than Sonarr did: the file's numbers
+// are one episode's by release name and another's here, and "TBA" does not
+// tell which.
+func TestMapEpisodeFilesStandInTwoWays(t *testing.T) {
+	sh := metadata.Show{Source: "tmdb", Name: "Lab Show", Year: 2025, Episodes: []metadata.Episode{
+		{Season: 1, Number: 13, Name: "Harbour Lights", AltSeason: 2, AltEpisode: 1},
+		{Season: 2, Number: 1, Name: "TBA", AltSeason: 3, AltEpisode: 1}}}
+	checkMapped(t, sh, "aired", map[string]fileWant{"Lab Show - S02E01 - TBA WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}})
+}
+
+// A two-part story and its two-part sequel: the closer name is the episode.
+func TestMapEpisodeFilesSequelInParts(t *testing.T) {
+	sh := numberNamed(4, map[int]string{2: "Quarry (1)", 3: "Quarry (2)", 4: "Quarry II (1)", 5: "Quarry II (2)"})
+	for file, want := range map[string]fileWant{
+		"Lab Show - S04E03 - Quarry (2) WEBDL-1080p.mkv":    {eps: []string{"S04E03"}, check: checkAgree},
+		"Lab Show - S04E05 - Quarry II (2) WEBDL-1080p.mkv": {eps: []string{"S04E05"}, check: checkAgree},
+		"Lab Show - S04E05 - Quarry (2) WEBDL-1080p.mkv":    {eps: []string{"S04E03"}, check: checkByName},
+		"Lab Show - S04E09 - Quarry II (2) WEBDL-1080p.mkv": {eps: []string{"S04E05"}, check: checkByName},
+	} {
+		checkMapped(t, sh, "aired", map[string]fileWant{file: want})
+	}
+}

@@ -13,7 +13,7 @@ func TestNameFormParts(t *testing.T) {
 		{"Imaginationland (3)", "Imaginationland: Episode Three", true, true},
 		{"Imaginationland (1)", "Imaginationland, Episode II", false, false},
 		{"Imaginationland (2)", "Imaginationland (Episode 2)", true, true},
-		{"Dreamland (2)", "Dreamland II (2)", true, true},
+		{"Dreamland (2)", "Dreamland II (2)", true, false},
 		{"Dreamland (1)", "Dreamland II (2)", false, false},
 		{"Dreamland II", "Dreamland II (2)", true, false},
 		{"Dreamland II (2)", "Dreamland II", true, false},

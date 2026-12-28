@@ -135,15 +135,16 @@ func (f NameForm) Agrees(e NameForm) bool {
 	case f.Cut:
 		return len(f.Plain) >= minCut && strings.HasPrefix(e.Plain, f.Plain)
 	case f.Part > 0 || e.Part > 0:
-		return f.Base != "" && f.Base == e.Base || f.samePart(e)
+		return f.Base != "" && f.Base == e.Base || f.Loosely(e)
 	}
 	return false
 }
 
-// samePart says two names are the same part of one story.
-func (f NameForm) samePart(e NameForm) bool {
-	return f.Part > 0 && f.Part == e.Part && f.Base != "" && e.Base != "" &&
-		(f.Base == e.Base || f.Story == e.Base || f.Base == e.Story)
+// Loosely says two names are the same part of one story only when a
+// numeral of one is read as its part number ("Dreamland (2)", "Dreamland II
+// (2)"). It may be a sequel's instead, so a closer name goes first.
+func (f NameForm) Loosely(e NameForm) bool {
+	return f.Part > 0 && f.Part == e.Part && f.Base != e.Base && f.Base != "" && e.Base != "" && (f.Story == e.Base || f.Base == e.Story)
 }
 
 // Closeness ranks names that agree: the very same name, then the same part
@@ -155,7 +156,7 @@ func (f NameForm) Closeness(e NameForm) int {
 		return 3
 	case f.Part > 0 && f.Part == e.Part && f.Base == e.Base:
 		return 2
-	case f.samePart(e):
+	case f.Loosely(e):
 		return 1
 	}
 	return 0
@@ -167,7 +168,7 @@ func (f NameForm) Closeness(e NameForm) int {
 // to it, with or without the "..."; byTitle also wants it to start no other
 // episode's name.
 func (f NameForm) Same(e NameForm) bool {
-	return f.Plain != "" && (f.Plain == e.Plain || !f.Cut && f.samePart(e))
+	return f.Plain != "" && (f.Plain == e.Plain || !f.Cut && f.Part > 0 && f.Part == e.Part && f.Base != "" && f.Base == e.Base)
 }
 
 // standInNumber is the number a stand-in name gives ("Episode 3": 3); -1

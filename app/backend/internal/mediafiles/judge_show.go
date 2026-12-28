@@ -319,7 +319,7 @@ func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bo
 	}
 	if numbered != nil {
 		own := sourceForm(numbered.Name)
-		if own.Plain == "" || f.Agrees(own) {
+		if own.Plain == "" || f.Agrees(own) && !f.Loosely(own) {
 			return EpisodeRef{}, false
 		}
 	}
@@ -336,7 +336,7 @@ func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bo
 			hit = -1 // two alike
 		}
 	}
-	if hit < 0 {
+	if hit < 0 || numbered != nil && eps[hit].ItemID == numbered.ItemID {
 		return EpisodeRef{}, false
 	}
 	return eps[hit], true

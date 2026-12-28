@@ -53,11 +53,14 @@ func (x *episodeIndex) sameAcrossSeasons(idx []int, season int, names fileNames,
 func titleAgrees(file, ep string) bool { return formOf(file).Agrees(sourceForm(ep)) }
 
 // agree says the name f read from a file names episode i: the names agree,
-// a name cut short starting no other episode's name, or f is close enough
-// to confirm it.
+// a name cut short starting no other episode's name and one read loosely
+// being no other's more closely, or f is close enough to confirm it.
 func (x *episodeIndex) agree(f nameForm, i int) bool {
 	if !f.Agrees(x.names[i]) {
 		return x.close(f, i)
+	}
+	if f.Loosely(x.names[i]) && slices.ContainsFunc(x.names, func(e nameForm) bool { return f.Closeness(e) > 1 }) {
+		return false
 	}
 	return !x.cutFromOther(f, i)
 }

@@ -18,6 +18,7 @@ func TestMatchEpisodesByName2967(t *testing.T) {
 		{6, 4, "Dreamland (1)"}, {6, 5, "Dreamland II (2)"},
 		{1, 5, "World War II (1)"}, {1, 6, "World War II (2)"},
 		{2, 5, "You and I (1)"}, {2, 6, "You and I (2)"},
+		{4, 2, "Quarry (1)"}, {4, 3, "Quarry (2)"}, {4, 4, "Quarry II (1)"}, {4, 5, "Quarry II (2)"},
 		{3, 4, "Harbour"}, {3, 5, "Harbour II"},
 	} {
 		eps = append(eps, EpisodeRef{ItemID: int64(i + 1), Season: e.s, Episode: e.n, Name: e.name})
@@ -37,7 +38,11 @@ func TestMatchEpisodesByName2967(t *testing.T) {
 		"Show.S01E06.World.War.II.Part.2.1080p.WEB-GRP":    "S01E06",
 		"Show.S02E05.You.and.I.1080p.WEB-GRP":              "S02E05",
 		"Show.S02E06.You.and.I.1080p.WEB-GRP":              "S02E06",
-		"Show.S03E05.Harbour.II.Part.2.1080p.WEB-GRP":      "S03E05",
+		// A sequel in parts of its own, with a number that is off.
+		"Show.S04E03.Quarry.II.Part.2.1080p.WEB-GRP":  "S04E05",
+		"Show.S04E05.Quarry.Part.2.1080p.WEB-GRP":     "S04E03",
+		"Show.S04E05.Quarry.II.Part.2.1080p.WEB-GRP":  "S04E05",
+		"Show.S03E05.Harbour.II.Part.2.1080p.WEB-GRP": "S03E05",
 	} {
 		got, why := MatchEpisodes(releasename.Parse(name, releasename.Hints{}), "aired", eps)
 		if len(got) != 1 || got[0].Label() != want {
