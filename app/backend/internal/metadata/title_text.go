@@ -193,7 +193,10 @@ type tmdbTranslation struct {
 
 // titleTexts picks each app language's text from TMDB's translations: the
 // language's first country, then its others, field by field. English is
-// the record itself and is left out, as are languages with no text.
+// the record itself and is left out, as are languages with no text. A first
+// country that is listed without a name uses the original title there (TMDB
+// leaves it empty then), so no other country's name is borrowed, only the
+// second country's (#3346: France got Canada's).
 func titleTexts(list []tmdbTranslation) map[string]TitleText {
 	out := map[string]TitleText{}
 	for _, lang := range textLanguages {
@@ -218,8 +221,9 @@ func titleTexts(list []tmdbTranslation) map[string]TitleText {
 		}
 		slices.SortStableFunc(same, func(a, b tmdbTranslation) int { return rank(a) - rank(b) })
 		var x TitleText
+		ownCountry := len(same) > 0 && rank(same[0]) == 0
 		for _, tr := range same {
-			if x.Name == "" {
+			if x.Name == "" && (!ownCountry || rank(tr) < 2) {
 				x.Name = strings.TrimSpace(cmp.Or(tr.Data.Title, tr.Data.Name))
 			}
 			if x.Overview == "" {
@@ -229,7 +233,8 @@ func titleTexts(list []tmdbTranslation) map[string]TitleText {
 				x.Tagline = strings.TrimSpace(tr.Data.Tagline)
 			}
 		}
-		if x != (TitleText{}) {
+		// An empty es-419 entry still counts as kept, else it borrows Spain's (textIn).
+		if x != (TitleText{}) || lang == "es-419" && ownCountry {
 			out[lang] = x
 		}
 	}
