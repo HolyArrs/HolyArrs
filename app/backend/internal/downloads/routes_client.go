@@ -643,7 +643,7 @@ func (a *Web) itemSwarm(w http.ResponseWriter, r *http.Request) {
 		Peers    []Peer    `json:"peers"`
 	}{}
 	err := a.onItem(r, false, func(e Engine, id string) error {
-		return asTorrent(e, func(t TorrentController) error {
+		return asReader(e, func(t TorrentReader) error {
 			var err error
 			if out.Trackers, err = t.Trackers(r.Context(), id); err != nil {
 				return err
@@ -666,7 +666,7 @@ func (a *Web) itemSwarm(w http.ResponseWriter, r *http.Request) {
 func (a *Web) itemFiles(w http.ResponseWriter, r *http.Request) {
 	var files []TorrentFile
 	err := a.onItem(r, false, func(e Engine, id string) error {
-		return asInspector(e, func(t TorrentInspector) error {
+		return asReader(e, func(t TorrentReader) error {
 			var err error
 			files, err = t.TorrentFiles(r.Context(), id)
 			return err
