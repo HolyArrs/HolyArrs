@@ -264,3 +264,328 @@ test('a phone fits the pop-up form and its question', async () => {
 	await question().getByRole('button', { name: 'Leave without saving', exact: true }).click();
 	await expect(form()).toHaveCount(0);
 });
+
+// A save that is slower than the person: its answer must not reach a form it was not sent from.
+
+/** Keeps the matching requests waiting until go() is called, then answers them or lets them through. */
+async function hold(url: RegExp, method: string, answer?: { status?: number; json: unknown }) {
+	let release = () => {};
+	const held = new Promise<void>((r) => (release = r));
+	const sent: { url: string; body: Record<string, unknown> }[] = [];
+	await page.route(url, async (r) => {
+		const q = r.request();
+		if (q.method() !== method) return r.fallback();
+		sent.push({ url: q.url(), body: q.postDataJSON() });
+		await held;
+		return answer ? r.fulfill(answer) : r.fallback();
+	});
+	return {
+		sent,
+		/** Answers what waits and returns once the page has had time to act on it. */
+		async go() {
+			const landed = page.waitForResponse((r) => r.request().method() === method && sent.some((s) => s.url === r.url()));
+			release();
+			await (await landed).finished();
+			await page.waitForTimeout(500);
+		},
+		off: () => page.unroute(url)
+	};
+}
+const refused = { status: 400, json: { error: 'No room left' } };
+const press = (name: string) => page.getByRole('dialog').getByRole('button', { name, exact: true }).click();
+const nameBox = () => page.getByRole('dialog').getByLabel('Name', { exact: true });
+const saveButton = () => page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true });
+
+async function sabnzbd() {
+	const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const headers = { 'X-CSRF-Token': csrf };
+	for (const name of ['Slow one', 'Slow two']) {
+		const made = await page.request.post('/api/v1/downloaders', { headers, data: { name, kind: 'sabnzbd', url: 'http://10.99.99.2:8080', secret: 'abc', allow_local_network: true, category: 'slow' } });
+		if (!made.ok() && !/that name/.test(await made.text())) throw new Error(await made.text());
+	}
+	const settings = await (await page.request.get('/api/v1/settings/downloaders')).json();
+	const put = async (data: unknown) => expect((await page.request.put('/api/v1/settings/downloaders', { headers, data })).ok()).toBe(true);
+	await put({ ...settings, downloads_sab_outside: true });
+	await page.goto('/settings/downloaders');
+	return () => put(settings);
+}
+const downloader = (name: string) => page.getByTestId('downloader').filter({ hasText: name }).getByRole('button', { name: 'Change', exact: true });
+
+test('a slow SABnzbd save writes its own values and leaves the next form alone', async () => {
+	const restore = await sabnzbd();
+	const first = await hold(/\/api\/v1\/settings\/downloaders$/, 'PUT');
+	const writes: { url: string; body: Record<string, unknown> }[] = [];
+	page.on('request', (q) => {
+		if (q.method() === 'PUT' && /\/api\/v1\/downloaders\/\d+$/.test(q.url())) writes.push({ url: q.url(), body: q.postDataJSON() });
+	});
+	await downloader('Slow one').click();
+	await page.getByLabel('Priority', { exact: true }).fill('7');
+	await page.getByTestId('dl-outside-jobs').uncheck();
+	await press('Save');
+	await press('Cancel');
+	await downloader('Slow two').click();
+	await nameBox().fill('Half typed');
+	await expect.soft(saveButton()).toBeEnabled();
+	await first.go();
+	await expect.poll(() => writes.length).toBe(1);
+	expect(writes[0].body).toMatchObject({ name: 'Slow one', priority: 7 });
+	await expect(nameBox()).toHaveValue('Half typed');
+	// A box not touched in this form follows the stored choice.
+	await expect(page.getByTestId('dl-outside-jobs')).not.toBeChecked();
+	page.removeAllListeners('request');
+	await first.off();
+	await page.keyboard.press('Escape');
+	await press('Leave without saving');
+	await restore();
+});
+
+test('a slow save does not put back a box ticked in the next form', async () => {
+	const restore = await sabnzbd();
+	const first = await hold(/\/api\/v1\/settings\/downloaders$/, 'PUT');
+	await downloader('Slow one').click();
+	await page.getByTestId('dl-outside-jobs').uncheck();
+	await press('Save');
+	await press('Cancel');
+	await downloader('Slow two').click();
+	await page.getByTestId('dl-outside-jobs').uncheck();
+	await page.getByTestId('dl-outside-jobs').check();
+	await first.go();
+	await expect(page.getByTestId('dl-outside-jobs')).toBeChecked();
+	await first.off();
+	await page.keyboard.press('Escape');
+	await press('Leave without saving');
+	await restore();
+});
+
+for (const [path, row, api] of [
+	['downloaders', 'downloader', 'downloaders'],
+	['media-servers', 'media-server', 'media-servers'],
+	['alerts', 'alert', 'alerts'],
+	['sources', 'source', 'sources'],
+	['outside-lists', 'outside-list', 'outside-lists'],
+	['subtitles', 'subtitle-site', 'subtitle-sites']
+]) {
+	const item = path === 'sources' ? 'Forms one' : 'Forms';
+	const changeItem = () => page.getByTestId(row).filter({ hasText: item }).getByRole('button', { name: /^Change/ }).click();
+	const url = new RegExp(`/api/v1/${api}/\\d+$`);
+
+	test(`${path}: a late answer leaves the form opened again as it is`, async () => {
+		await page.goto(`/settings/${path}`);
+		const slow = await hold(url, 'PUT');
+		await changeItem();
+		await press('Save');
+		await press('Cancel');
+		await changeItem();
+		await nameBox().fill('Half typed');
+		await expect.soft(saveButton()).toBeEnabled();
+		await slow.go();
+		await expect(nameBox()).toHaveValue('Half typed');
+		await slow.off();
+		await page.keyboard.press('Escape');
+		await press('Leave without saving');
+	});
+
+	test(`${path}: a save that fails after Cancel is told in a message`, async () => {
+		await page.goto(`/settings/${path}`);
+		const slow = await hold(url, 'PUT', refused);
+		await changeItem();
+		await press('Save');
+		await press('Cancel');
+		await slow.go();
+		await expect(page.getByText(`Couldn't save ${item}`, { exact: true })).toBeVisible();
+		await slow.off();
+	});
+}
+
+test('Save pressed twice sends once', async () => {
+	const slow = await hold(/\/api\/v1\/sources\/\d+$/, 'PUT');
+	await change(names[0]).click();
+	await press('Save');
+	await form().getByLabel('Name', { exact: true }).press('Enter');
+	await expect(saveButton()).toBeDisabled();
+	await slow.go();
+	await expect(form()).toHaveCount(0);
+	expect(slow.sent).toHaveLength(1);
+	await slow.off();
+});
+
+test('Cancel, then Save on another item: each save goes to its own', async () => {
+	const slow = await hold(/\/api\/v1\/sources\/\d+$/, 'PUT');
+	await change(names[0]).click();
+	await press('Save');
+	await press('Cancel');
+	await change(names[1]).click();
+	await press('Save');
+	await expect.poll(() => slow.sent.length).toBe(2);
+	expect(slow.sent.map((s) => s.body.name)).toEqual(names);
+	await slow.go();
+	await expect(form()).toHaveCount(0);
+	await slow.off();
+});
+
+test('a save that fails after the page was left is told in a message', async () => {
+	await page.goto('/settings/alerts');
+	await page.getByRole('link', { name: /^Indexers/ }).first().click();
+	const slow = await hold(/\/api\/v1\/sources\/\d+$/, 'PUT', refused);
+	await change(names[0]).click();
+	await press('Save');
+	await page.evaluate(() => history.back());
+	await expect(page).toHaveURL(/\/settings\/alerts$/);
+	await slow.go();
+	await expect(page.getByText(`Couldn't save ${names[0]}`, { exact: true })).toBeVisible();
+	await slow.off();
+});
+
+// Made-up people, keys and member lists: the answers come from the test, so nothing is changed.
+const people = ['Ann', 'Ben'].map((name, i) => ({ id: 900 + i, name, role: 'member', state: 'active', perms: ['ask'], links: [], sso_links: [], hidden_parts: [], created_at: '2026-01-01T00:00:00Z' }));
+async function fakePeople() {
+	await page.route(/\/api\/v1\/users$/, async (r) => {
+		const real = (await (await r.fetch()).json()) as { users: unknown[] };
+		await r.fulfill({ json: { ...real, users: [...real.users, ...people] } });
+	});
+	await page.goto('/settings/users');
+}
+
+test('users: a late save leaves the next person’s window as it is', async () => {
+	await fakePeople();
+	const slow = await hold(/\/api\/v1\/users\/\d+$/, 'PUT', { json: {} });
+	await page.getByRole('button', { name: 'Change Ann' }).click();
+	await press('Save');
+	await press('Cancel');
+	await page.getByRole('button', { name: 'Change Ben' }).click();
+	await slow.go();
+	await expect(page.getByRole('dialog', { name: 'Change Ben' })).toBeVisible();
+	await slow.off();
+	await page.keyboard.press('Escape');
+	await page.unroute(/\/api\/v1\/users$/);
+});
+
+test('users: a late new password leaves the next person’s window as it is', async () => {
+	await fakePeople();
+	const slow = await hold(/\/api\/v1\/users\/\d+\/password$/, 'POST', { json: {} });
+	const box = () => page.getByRole('dialog').locator('input[type=password]');
+	await page.getByRole('button', { name: 'Set a new password for Ann' }).click();
+	await box().fill('for Ann 1234');
+	await press('Set password');
+	await press('Cancel');
+	await page.getByRole('button', { name: 'Set a new password for Ben' }).click();
+	await box().fill('half typed');
+	await slow.go();
+	await expect(box()).toHaveValue('half typed');
+	await slow.off();
+	await page.keyboard.press('Escape');
+	await page.unroute(/\/api\/v1\/users$/);
+});
+
+test('users: a late invite leaves the form opened again as it is', async () => {
+	await page.goto('/settings/users');
+	const slow = await hold(/\/api\/v1\/users\/invites$/, 'POST', { json: { path: '/invite/made-up', max_uses: 1 } });
+	const open = () => page.getByRole('button', { name: 'Invite someone', exact: true }).first().click();
+	await open();
+	await page.locator('#invite-form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await open();
+	await page.locator('#inv-note').fill('half typed');
+	await slow.go();
+	await expect(page.locator('#inv-note')).toHaveValue('half typed');
+	await slow.off();
+	await page.keyboard.press('Escape');
+});
+
+test('AI keys: a late save leaves the next key’s window as it is', async () => {
+	const keys = ['First key', 'Second key'].map((label, i) => ({ id: 900 + i, label, hint: 'ab', scopes: ['mcp'], mcp_groups: ['see'], created_at: '2026-01-01T00:00:00Z' }));
+	await page.route(/\/api\/v1\/auth\/keys$/, (r) => r.fulfill({ json: { keys } }));
+	await page.goto('/settings/ai');
+	const slow = await hold(/\/api\/v1\/auth\/keys\/\d+$/, 'PUT', { json: { mcp_groups: ['see'] } });
+	const edit = (label: string) => page.getByTestId('ai-key-edit').and(page.getByRole('button', { name: `Change what ${label} may do` })).click();
+	await edit('First key');
+	await press('Save');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await edit('Second key');
+	await slow.go();
+	await expect(page.getByRole('dialog', { name: /Second key/ })).toBeVisible();
+	await slow.off();
+	await page.keyboard.press('Escape');
+	await page.unroute(/\/api\/v1\/auth\/keys$/);
+});
+
+test('Library folders: a late failure is told in a message and leaves the form opened again as it is', async () => {
+	await page.goto('/settings/library-folders');
+	const slow = await hold(/\/api\/v1\/library-folders$/, 'POST', refused);
+	await page.getByTestId('lf-add').click();
+	await page.locator('#lf-path').fill('/media/slow');
+	await page.locator('#lf-add-form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await press('Cancel');
+	await page.getByTestId('lf-add').click();
+	await page.locator('#lf-path').fill('/media/half-typed');
+	await slow.go();
+	await expect(page.locator('#lf-path')).toHaveValue('/media/half-typed');
+	await expect(page.getByRole('dialog').locator('.form-error')).toHaveCount(0);
+	await expect(page.getByText("Couldn't save /media/slow", { exact: true })).toBeVisible();
+	await slow.off();
+	await page.keyboard.press('Escape');
+});
+
+test('Sign-in: a late member list stays out of another server’s window', async () => {
+	await page.route(/\/api\/v1\/auth\/settings$/, async (r) => {
+		const real = (await (await r.fetch()).json()) as Record<string, Record<string, unknown>>;
+		await r.fulfill({ json: { ...real, jellyfin: { ...real.jellyfin, url: 'http://10.99.99.1:8096' }, emby: { ...real.emby, url: 'http://10.99.99.1:8097' } } });
+	});
+	await page.goto('/settings/sign-in');
+	const slow = await hold(/\/api\/v1\/auth\/import\/jellyfin\/preview$/, 'POST', { json: { people: [{ id: 'x', name: 'From Jellyfin', kid: false, server_admin: false }] } });
+	const open = (app: string) => page.locator('form.way').filter({ has: page.locator(`#${app}-url`) }).getByRole('button', { name: 'Import members' }).click();
+	await open('jellyfin');
+	await page.locator('form.imp input').nth(0).fill('admin');
+	await page.locator('form.imp input').nth(1).fill('made up');
+	await page.locator('form.imp').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await press('Cancel');
+	await open('emby');
+	await slow.go();
+	await expect(page.getByRole('dialog')).not.toContainText('From Jellyfin');
+	await slow.off();
+	await page.keyboard.press('Escape');
+	await page.unroute(/\/api\/v1\/auth\/settings$/);
+});
+
+test('Sign-in: an import that fails after Cancel is told in a message', async () => {
+	await page.route(/\/api\/v1\/auth\/settings$/, async (r) => {
+		const real = (await (await r.fetch()).json()) as Record<string, Record<string, unknown>>;
+		await r.fulfill({ json: { ...real, jellyfin: { ...real.jellyfin, url: 'http://10.99.99.1:8096' } } });
+	});
+	await page.route(/\/api\/v1\/auth\/import\/jellyfin\/preview$/, (r) => r.fulfill({ json: { people: [{ id: 'x', name: 'From Jellyfin', kid: false, server_admin: false }] } }));
+	await page.goto('/settings/sign-in');
+	const slow = await hold(/\/api\/v1\/auth\/import\/jellyfin$/, 'POST', refused);
+	await page.locator('form.way').filter({ has: page.locator('#jellyfin-url') }).getByRole('button', { name: 'Import members' }).click();
+	await page.locator('form.imp input').nth(0).fill('admin');
+	await page.locator('form.imp input').nth(1).fill('made up');
+	await page.locator('form.imp').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await press('Import 1');
+	await press('Cancel');
+	await slow.go();
+	await expect(page.getByText('No room left.', { exact: true })).toBeVisible();
+	await expect(page.getByText('Import members from Jellyfin', { exact: true }).filter({ visible: true })).toBeVisible();
+	await slow.off();
+	await page.unroute(/\/api\/v1\/auth\/import\/jellyfin\/preview$/);
+	await page.unroute(/\/api\/v1\/auth\/settings$/);
+});
+
+test('Trakt: the secret typed when Save was pressed is the one saved', async () => {
+	await page.goto('/settings/outside-lists');
+	const slow = await hold(/\/api\/v1\/settings\/trakt-key$/, 'PUT', { json: { key: 'made…up' } });
+	const secrets: unknown[] = [];
+	await page.route(/\/api\/v1\/settings\/trakt-secret$/, (r) => {
+		secrets.push(r.request().postDataJSON());
+		return r.fulfill(refused);
+	});
+	await page.locator('#trakt-card summary, #trakt-card [aria-expanded]').first().click();
+	await page.locator('#trakt').fill('made-up-id');
+	await page.locator('#trakt-secret').fill('pressed with this');
+	await page.locator('#trakt-secret').press('Enter');
+	await page.locator('#trakt-secret').fill('typed afterwards');
+	await slow.go();
+	expect(secrets).toEqual([{ secret: 'pressed with this' }]);
+	await slow.off();
+	await page.unroute(/\/api\/v1\/settings\/trakt-secret$/);
+});

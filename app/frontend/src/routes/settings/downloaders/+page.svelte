@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FromPlugin } from '#lib/plugins/index.ts';
-	import { changed, firstField } from '#lib/ui/sheet-form.ts';
+	import { changed, firstField, formOpenings } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -22,7 +22,7 @@
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, clearsAfterImport, seedingFields, handlingKinds, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
@@ -41,6 +41,7 @@
 
 	let editing = $state<DownloaderView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
+	const forms = formOpenings(() => formOpen);
 	let isNew = $state(false);
 	let form = $state<DownloaderForm>(emptyForm());
 	// A new Downloader shows only the app tiles until one is picked.
@@ -140,6 +141,9 @@
 	});
 
 	function startAdd() {
+		forms.opened();
+		busy = false;
+		seedOutsideJobs();
 		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as DownloaderView;
 		form = emptyForm();
@@ -149,6 +153,9 @@
 	// HOLYARRS_READONLY_DOWNLOADERS keeps a Downloader read only; its switch shows locked.
 	const writableLocked = $derived(!isNew && !!editing?.writable_locked);
 	function startChange(d: DownloaderView) {
+		forms.opened();
+		busy = false;
+		seedOutsideJobs();
 		isNew = false;
 		editing = d;
 		form = formFrom(d);
@@ -197,15 +204,25 @@
 	// "Show jobs other apps sent" is one choice for every Usenet Downloader; its panel shows and saves it.
 	let outsideJobs = $state(true);
 	let loadedOutside = $state<boolean | null>(null);
+	const storedOutsideJobs = () => (saved ? ((JSON.parse(saved) as DownloaderSettings).downloads_sab_outside ?? true) : null);
+	let outsideTouched = false;
+	function seedOutsideJobs() {
+		outsideTouched = false;
+		loadedOutside = storedOutsideJobs();
+		outsideJobs = loadedOutside ?? true;
+	}
+	// The stored choice can arrive, or change, while a form is open: a box not touched there follows it.
 	$effect(() => {
-		if (editing || isNew) {
-			loadedOutside = saved ? ((JSON.parse(saved) as DownloaderSettings).downloads_sab_outside ?? true) : null;
-			outsideJobs = loadedOutside ?? true;
-		}
+		const now = storedOutsideJobs();
+		if (now === null) return;
+		untrack(() => {
+			if (loadedOutside === null || !outsideTouched) outsideJobs = now;
+			loadedOutside = now;
+		});
 	});
-	async function saveOutsideJobs() {
-		if (loadedOutside === null || outsideJobs === loadedOutside || (form.kind !== 'sabnzbd' && form.kind !== 'nzbget')) return;
-		const next = await api.put<DownloaderSettings>('/settings/downloaders', { ...(JSON.parse(saved) as DownloaderSettings), downloads_sab_outside: outsideJobs });
+	async function saveOutsideJobs(kind: DownloaderForm['kind'], wanted: boolean, was: boolean | null) {
+		if (was === null || wanted === was || (kind !== 'sabnzbd' && kind !== 'nzbget')) return;
+		const next = await api.put<DownloaderSettings>('/settings/downloaders', { ...(JSON.parse(saved) as DownloaderSettings), downloads_sab_outside: wanted });
 		settings = { ...settings, downloads_sab_outside: next.downloads_sab_outside };
 		saved = JSON.stringify(next);
 	}
@@ -214,19 +231,24 @@
 		if (!formOpen) return;
 		busy = true;
 		formError = '';
+		// Everything is read now: after a wait the form on screen can be another one.
+		const sent = forms.sent();
+		const body = $state.snapshot(formBody(form));
+		const id = isNew ? null : editing!.id;
+		const name = form.name.trim();
 		try {
-			await saveOutsideJobs();
-			const body = formBody(form);
-			const saved = isNew ? await api.post<DownloaderView>('/downloaders', body) : await api.put<DownloaderView>(`/downloaders/${editing!.id}`, body);
+			await saveOutsideJobs(form.kind, outsideJobs, loadedOutside);
+			const saved = id === null ? await api.post<DownloaderView>('/downloaders', body) : await api.put<DownloaderView>(`/downloaders/${id}`, body);
 			toasts.push(t('settings.downloaders.saved', { name: saved.name }), 'ok');
 			forgetTags();
-			formOpen = false;
+			if (sent.shown()) formOpen = false;
 			await load();
 			await test(saved);
 		} catch (err) {
-			formError = message(err);
+			if (sent.shown()) formError = message(err);
+			else toasts.push(t('ui.form.saveFailed', { name }), 'fail', { body: message(err) });
 		} finally {
-			busy = false;
+			if (sent.latest()) busy = false;
 		}
 	}
 
@@ -374,7 +396,7 @@
 	</label>
 {:else if loadedOutside !== null}
 	<label class="checkline">
-		<input id="sab-outside" type="checkbox" bind:checked={outsideJobs} data-testid="dl-outside-jobs" />
+		<input id="sab-outside" type="checkbox" bind:checked={outsideJobs} onchange={() => (outsideTouched = true)} data-testid="dl-outside-jobs" />
 		<span><b>{t('settings.downloaders.outsideJobs')}</b><br /><span class="hint">{t('settings.downloaders.sabOutsideHint')}</span></span>
 	</label>
 {/if}

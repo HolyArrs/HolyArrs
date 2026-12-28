@@ -14,6 +14,7 @@
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
 	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
@@ -140,6 +141,7 @@
 	let editPersonal = $state(false);
 	let saving = $state(false);
 	let editOpen = $state(false);
+	const edits = formOpenings(() => editOpen);
 
 	const isOwner = $derived(session.s.role === 'owner');
 	// Only the owner may invite another admin.
@@ -172,7 +174,7 @@
 	}
 	// Settings search links to #inv-note: open the invite sheet so the layout can find and focus that field. The sheet moves focus to its first button when it opens, so put it on the note field once the dialog is showing.
 	function openInviteAtNote() {
-		inviteOpen = true;
+		openInvite();
 		let tries = 0;
 		const put = () => {
 			const el = document.getElementById('inv-note');
@@ -226,21 +228,28 @@
 
 	// The invite form opens as a sheet from the header; People come first.
 	let inviteOpen = $state(false);
+	const invitations = formOpenings(() => inviteOpen);
+	function openInvite() {
+		invitations.opened();
+		making = false;
+		inviteOpen = true;
+	}
 
 	async function makeInvite(e: SubmitEvent) {
 		e.preventDefault();
 		making = true;
+		const sent = invitations.sent();
 		try {
 			const r = await api.post<{ path: string; max_uses: number }>('/users/invites', { role, perms, note: note.trim(), days, max_uses: uses, max_rating: maxRating, rating_country: 'US', hidden_parts: inviteHidden, ...(role === 'member' && mediaPick ? mediaPick : {}) });
 			link = location.origin + to(r.path);
 			linkOnce = r.max_uses === 1;
-			note = '';
-			inviteOpen = false;
+			if (sent.latest()) note = '';
+			if (sent.shown()) inviteOpen = false;
 			await load();
 		} catch (err) {
 			toasts.push(t('settings.users.inviteFailed'), 'fail', { body: message(err) });
 		} finally {
-			making = false;
+			if (sent.latest()) making = false;
 		}
 	}
 
@@ -268,7 +277,9 @@
 	let pwFor = $state<User | null>(null);
 	let pwNew = $state('');
 	let pwOpen = $state(false);
+	const passwords = formOpenings(() => pwOpen);
 	function openPassword(u: User) {
+		passwords.opened();
 		pwFor = u;
 		pwNew = '';
 		pwOpen = true;
@@ -277,10 +288,11 @@
 		e.preventDefault();
 		const u = pwFor;
 		if (!u) return;
+		const sent = passwords.sent();
 		try {
 			await api.post(`/users/${u.id}/password`, { password: pwNew });
 			toasts.push(t('settings.users.passwordSet', { name: u.name }), 'ok', { body: t('settings.users.signedOutEverywhere') });
-			pwOpen = false;
+			if (sent.shown()) pwOpen = false;
 		} catch (err) {
 			toasts.push(t('settings.users.passwordFailed'), 'fail', { body: message(err) });
 		}
@@ -292,6 +304,8 @@
 	}
 
 	function openEdit(u: User) {
+		edits.opened();
+		saving = false;
 		editing = u;
 		mixes['edit-preset'] = null;
 		said['edit-preset'] = '';
@@ -312,7 +326,7 @@
 		editOpen = true;
 	}
 
-	async function put(u: User, body: Record<string, unknown>, done: string) {
+	async function put(u: User, body: Record<string, unknown>, done: string, latest = () => true) {
 		saving = true;
 		try {
 			await api.put(`/users/${u.id}`, body);
@@ -323,16 +337,17 @@
 			toasts.push(t('settings.users.couldntSave'), 'fail', { body: message(e) });
 			return false;
 		} finally {
-			saving = false;
+			if (latest()) saving = false;
 		}
 	}
 
 	async function saveEdit(e: SubmitEvent) {
 		e.preventDefault();
 		if (!editing) return;
-		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden, personal_view: editPersonal };
+		const body: Record<string, unknown> = $state.snapshot({ perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden, personal_view: editPersonal });
 		if (isOwner) body.role = editRole;
 		const u = editing;
+		const sent = edits.sent();
 		const row = limits[u.id];
 		if (row) {
 			// People who approve have no weekly limit to edit: their stored values go back as they are, beside the qualities.
@@ -350,7 +365,7 @@
 				return;
 			}
 		}
-		if (await put(u, body, t('settings.users.saved', { name: u.name }))) editOpen = false;
+		if ((await put(u, body, t('settings.users.saved', { name: u.name }), sent.latest)) && sent.shown()) editOpen = false;
 	}
 
 	async function setState(u: User, state: 'active' | 'disabled') {
@@ -420,7 +435,7 @@
 
 <PageHeader title={t('core.settings.users.label')}>
 	{#snippet actions()}
-		{#if loaded && hasData}<Button icon="plus" variant="primary" type="button" onclick={() => (inviteOpen = true)}>{t('settings.users.invite')}</Button>{/if}
+		{#if loaded && hasData}<Button icon="plus" variant="primary" type="button" onclick={openInvite}>{t('settings.users.invite')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 

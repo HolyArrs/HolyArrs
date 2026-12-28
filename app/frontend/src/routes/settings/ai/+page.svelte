@@ -10,6 +10,7 @@
 	import FormActions from '#lib/ui/FormActions.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import { DEFAULT_MCP_GROUPS, MCP_GROUPS, aiKeyBody, aiKeyGroupsBody, aiURL, isAIKey, type McpGroup } from '#lib/ai/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { api, ApiError } from '#lib/core/api.ts';
@@ -37,6 +38,7 @@
 	let revokeBusy = $state(false);
 	let editing = $state<ApiKey | null>(null);
 	let editOpen = $state(false);
+	const edits = formOpenings(() => editOpen);
 	let editGroups = $state<string[]>([]);
 	let editBusy = $state(false);
 
@@ -131,6 +133,8 @@
 	}
 
 	function askEdit(k: ApiKey) {
+		edits.opened();
+		editBusy = false;
 		editing = k;
 		editGroups = [...(k.mcp_groups ?? [])];
 		editOpen = true;
@@ -141,15 +145,16 @@
 		const k = editing;
 		if (!k || editBusy) return;
 		editBusy = true;
+		const sent = edits.sent();
 		try {
 			const r = await api.put<{ mcp_groups: string[] }>(`/auth/keys/${k.id}`, aiKeyGroupsBody(editGroups));
 			keys = keys.map((x) => (x.id === k.id ? { ...x, mcp_groups: r.mcp_groups } : x));
-			editOpen = false;
+			if (sent.shown()) editOpen = false;
 			toasts.push(t('settings.ai.groupsSaved', { name: k.label }), 'ok');
 		} catch (err) {
 			toasts.push(t('settings.ai.groupsSaveFailed', { name: k.label }), 'fail', { body: keyNote(err) });
 		} finally {
-			editBusy = false;
+			if (sent.latest()) editBusy = false;
 		}
 	}
 
