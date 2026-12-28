@@ -21,8 +21,8 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `name` | Shown on the Plugins page |
 | `version` | Plain `X.Y.Z`. A published version never changes |
 | `author` | Who made it |
-| `access.hosts` | Websites the plugin may reach, up to 10. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
-| `access.folders` | Folders the owner picks for it at install, up to 10. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
+| `access.hosts` | Websites the plugin may reach, up to 100. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
+| `access.folders` | Folders the owner picks for it at install, up to 100. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
 | `access.actions` | HolyArrs actions it may call |
 | `access.events` | Optional. What happens in HolyArrs that the plugin wants to be told, such as `["library.add"]`. See [Events](#events) |
 | `min_app_version` | Oldest HolyArrs that may install it |
@@ -324,7 +324,7 @@ HolyArrs waits up to 30 seconds for each answer. A plugin that has not asked for
 - **libraries**: `kind` is `movie`, `show` or `music`; other kinds and empty keys are skipped. At most 200 libraries with 50 paths each; a longer list is turned down whole. Keys are up to 200 characters.
 - **refresh**: `change` is `Created`, `Modified` or `Deleted`, `kind` is `movie`, `show` or `artist`. Paths are on the server's side, after the owner's [path pair](../library/media-servers.md#paths). A library scan the owner starts sends each folder of the picked libraries as `Modified`.
 - **people**: up to 5000 accounts; ids up to 200 characters, repeats dropped. The owner links each person in **Settings > People**. Plugin servers never offer sign-in, and a person's link shows as `plugin:<id>`.
-- **watch_history**: pages of up to 5000 `plays`, each `{"account": "u1", "account_name": "Ana", "kind": "movie" | "episode", "ids": ["tmdb:329865"], "season": 1, "episode": 2, "plays": 3, "last_played": "2026-11-30T20:15:00Z"}`. `ids` are `tmdb:`, `tvdb:` or `imdb:` ids, at most 5 used, the show's ids for an episode. An episode needs `episode` 1 or more; `last_played` is RFC 3339 or a plain date. Give `next` for the next page, or `""` on the last; the cursor is up to 500 characters, and a pass reads at most 200 pages. Rows for titles not in the Library are skipped.
+- **watch_history**: pages of up to 5000 `plays`, each `{"account": "u1", "account_name": "Ana", "kind": "movie" | "episode", "ids": ["tmdb:329865"], "season": 1, "episode": 2, "plays": 3, "last_played": "2026-11-30T20:15:00Z"}`. `ids` are `tmdb:`, `tvdb:` or `imdb:` ids, at most 5 used, the show's ids for an episode. An episode needs `episode` 1 or more; `last_played` is RFC 3339 or a plain date. Give `next` for the next page, or `""` on the last; the cursor is up to 500 characters, and a pass reads at most 200 pages. Rows for titles not in the Library are skipped. If your server keeps no watch history, answer `{"plays": []}`, not an error: clean-up rules that look at what was watched wait for a server whose history can't be read.
 - **item_link**: the title's page on the server, `http` or `https` only, up to 2000 characters. Answer `{"url": ""}` when the server doesn't have the title. The **Open in** button is named after the media server.
 
 A watch history pass that comes back empty, or with under half the rows the last pass kept, is not saved: the old rows stay and the card says how many came back. So send the whole history in every pass, never only what changed.
@@ -533,6 +533,9 @@ HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` 
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
+- The page's address lasts 10 minutes. Its files load only while the person who opened the page is signed in and may still open it.
+- All your pages share their files, except that the `file` of a page loads only for people who may open that page. If your page links to another of your pages, expect that some people can't open it.
+
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
 
 - The page's address ends in `?theme=light` or `?theme=dark`, so you can draw in the right theme from the first paint.
@@ -574,10 +577,11 @@ body { color: var(--ha-text, #1d1d1f); font-family: var(--ha-font, system-ui); }
 button { background: var(--ha-accent-fill, #d42d24); color: var(--ha-on-accent, #fff); border-radius: var(--ha-radius, 12px); }
 ```
 
-- Leave `body` without a background to show the theme's own background behind your page. A background you set yourself is kept.
+- `html` and `body` are always see-through, so the theme's own background shows behind your page. Put a background of your own on an element inside `body`.
+- Set `color-scheme` to the mode in your CSS or script, as in the script above. Without it, browsers put solid white behind your page in the default theme's dark mode. From HolyArrs 1.4.16 a page whose `body` text is light is marked dark for you.
 - With a theme other than the default, HolyArrs also sets the names it uses itself (`--bg`, `--surface-1` to `--surface-3`, `--line`, `--line-strong`, `--text`, `--text-muted`, `--accent`, `--accent-fill`, `--accent-text`, `--on-accent`, `--ok`, `--wait`, `--fail`, `--info`, `--r-card`, `--font-ui`), so a page already written with those names follows the theme. A page with no styles of its own gets the theme's text colour and font and a see-through background.
 - Your own CSS always wins over what HolyArrs adds, variables of the same name included. With a theme other than the default, text in the theme's colour that lands on a background you painted and can't be read there is turned black or white.
-- With the default theme only the `--ha-*` variables are set.
+- With the default theme only the `--ha-*` variables are set, apart from the see-through background and that mark.
 - The font files of the built-in fonts are handed to your page; if one doesn't arrive, the next name in the font list is used.
 
 ## The sandbox
@@ -603,10 +607,10 @@ A plugin that asks for the `system.gpu` action can use the graphics card once th
 - open `/dev/nvidia*`, `/dev/dri` and `/dev/dxg` (Docker Desktop on Windows);
 - read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
 - read `/proc` and the hardware folders under `/sys` that drivers look at;
-- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
+- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. In rootless Docker or Podman with `PUID=0` the plugin is that root, so it can also change small settings of HolyArrs, such as having it stopped first when memory runs out, never its memory or files. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
 - call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so HolyArrs makes such a plugin's TCP sockets itself, bound to the loopback address: a listening one can be reached only from the same machine (inside the container, unless HolyArrs uses the host's network), never from the network. Without the network lock (the owner turned it off) it can also accept network connections.
 
-HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings.
+HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings. In rootless Docker or Podman, `PUID=0` is an ordinary account of the host, which cannot change those settings, so the card works there.
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: korrasolevamad telefonilehed, turvalisem lahtipakkimine.** Pluginanupud, sortimisnupud, muusikaloend ja Avasta treiler mahuvad telefonis paremini ning allalaadimised ootavad enne lahtipakkimist vaba ruumi. [Mis uut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 keelt, turvalisemad koristusreeglid ja kiiremad suured meediakogud.** Kui ketas või meediaserver pole kättesaadav, jäävad koristusreeglid ootele. Suuri meediakogusid saab kiiremini avada ja kerida ning uued indekseerijasaidid ilmuvad nüüd ise. [Mis uut](https://holyarrs.com/whats-new/)
 
 > Iga poster, treiler ja hinnang sinu HolyArrsis tuleb serverist, mida ma ise pean ja mille eest ise maksan, et see jääks kõigile tasuta. Kui HolyArrs tegi sinu filmiõhtu veidi paremaks, hoiab sponsor tuled meil kõigil põlemas 💛
 >

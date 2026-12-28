@@ -353,7 +353,7 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 	for _, v := range vs {
 		known[FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = MountWarning(ctx, db, lf, len(ents))
+	p.Warning = MountWarning(ctx, db, lf, ents)
 	p.Offset, p.Total = ScanPlace(ents, after)
 	p.Offset -= min(p.Offset, len(p.Folders)) // a restarted scan's finished folders are in this part
 	// The page shows how many artist folders of this part are read, as a movie scan's.
@@ -776,9 +776,10 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 // found Files: shown, never renamed, moved or deleted, filling no Slot.
 func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error) {
 	db := s.Store.Read()
-	n := 0
+	var found []*mediafiles.File
 	for _, f := range listAudio(lf.Path, v.FolderName, maxArtistFiles) {
-		if known[strings.ToLower(f.Path)] {
+		low := strings.ToLower(f.Path)
+		if known[low] {
 			continue
 		}
 		var exists int
@@ -787,14 +788,10 @@ func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFo
 		if exists > 0 {
 			continue
 		}
+		known[low] = true
 		release := strings.TrimSuffix(path.Base(f.Path), path.Ext(f.Path))
-		file := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(), Languages: []string{},
-			MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
-		if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := mediafiles.InsertFoundTx(ctx, tx, lf.ID, file, by); return err }); err != nil {
-			return n, err
-		}
-		n++
-		known[strings.ToLower(f.Path)] = true
+		found = append(found, &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(), Languages: []string{},
+			MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"})
 	}
-	return n, nil
+	return s.saveFoundTracks(ctx, lf.ID, found, by)
 }

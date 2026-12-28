@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: aufgeräumtere Handy-Seiten, sicherer entpacken.** Plugin-Schaltflächen, Sortier-Schaltflächen, die Musikliste und der Entdecken-Trailer passen besser auf Handys, und Downloads warten vor dem Entpacken auf freien Speicherplatz. [Was ist neu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 Sprachen, sicherere Aufräumregeln und mehr Tempo für große Bibliotheken.** Aufräumregeln warten ab, solange ein Laufwerk oder ein Medienserver nicht erreichbar ist. Große Bibliotheken lassen sich schneller öffnen und durchscrollen, und neue Indexer-Seiten tauchen jetzt von selbst auf. [Was ist neu](https://holyarrs.com/whats-new/)
 
 > Jedes Poster, jeder Trailer und jede Bewertung in deinem HolyArrs kommt von einem Server, den ich selbst betreibe und bezahle, damit es für alle kostenlos bleibt. Wenn HolyArrs deinen Filmabend ein bisschen schöner gemacht hat, hält ein Sponsoring für uns alle das Licht an 💛
 >

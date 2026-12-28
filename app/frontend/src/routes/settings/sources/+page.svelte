@@ -20,7 +20,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, cookieSite, pickSite, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, followSites, loadSites, pickSite, siteByID, siteList, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -103,23 +103,56 @@
 	onMount(() => {
 		// Add-ons › Indexers links here for a site that asks for an account: its form opens filled in.
 		const site = page.url.searchParams.get('add');
-		if (site && builtInSites.some((x) => x.id === site)) pickAccountSite(site);
 		// Its + button opens an empty form.
-		else if (site === 'own') startAdd();
+		if (site === 'own') startAdd();
+		else wanted = site ?? '';
+		void readSites().then(() => {
+			// Without the list the form opens too, and says what went wrong.
+			if (wanted && !editing && (siteByID(wanted) || sitesError)) {
+				startAdd();
+				setFormat('site');
+			}
+		});
 		load();
 		void loadLimits();
 		loadDownloaders();
 		// A Source that pauses or answers again updates its row without a reload.
-		return live.on('source', (d) => {
+		const unfollow = followSites();
+		const off = live.on('source', (d) => {
 			const v = d as { id?: number; health?: SourceHealth };
 			if (!v?.id || !v.health) return;
 			const health = v.health;
 			if (health.state === 'working' && !results[v.id]?.ok) delete results[v.id];
 			sources = sources.map((x) => x.id === v.id ? { ...x, health, state: health.state === 'working' ? 'enabled' : x.state } : x);
 		});
+		return () => {
+			unfollow();
+			off();
+		};
 	});
 
+	// The built-in sites for the form and the Type column. A failed read is told only in the form, which needs them.
+	let sitesError = $state('');
+	async function readSites() {
+		try {
+			await loadSites();
+			sitesError = '';
+		} catch (e) {
+			sitesError = message(e);
+		}
+		firstSite();
+	}
+	// The site a link from Add-ons asked for.
+	let wanted = '';
+	function firstSite() {
+		if (!isNew || !editing || form.format !== 'site' || form.site || !siteList.sites?.length) return;
+		pickSite(form, siteByID(wanted)?.id ?? siteList.sites[0].id);
+		wanted = '';
+	}
+
 	function startAdd() {
+		// A new site can have come since this page was opened.
+		void readSites();
 		isNew = true;
 		editing = { id: 0, name: '' } as SourceView;
 		form = emptyForm();
@@ -145,14 +178,14 @@
 		sendGone = !!editing && sendProto === editing.protocol && form.downloader_id === (editing.downloader_id ?? 0);
 		form.downloader_id = 0;
 	});
-	const siteNeedsKey = $derived(builtInSites.find((x) => x.id === form.site)?.key ?? false);
-	const siteNeedsUser = $derived(builtInSites.find((x) => x.id === form.site)?.user ?? false);
+	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
+	const siteNeedsUser = $derived(asksUser(form.site));
 	// A cookie site signs in only with the browser cookie, as IPTorrents can.
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
 
 	function setFormat(v: string) {
 		form.format = v as SourceForm['format'];
-		if (form.format === 'site' && !form.site) pickSite(form, builtInSites[0].id);
+		firstSite();
 	}
 
 	function toggleKind(k: string, on: boolean) {
@@ -199,13 +232,6 @@
 		forgetTags();
 		await load();
 		void recheckSettingsStatus('source');
-	}
-
-	// A built-in site that asks for an account opens the add form with the site filled in.
-	function pickAccountSite(id: string) {
-		if (!editing) startAdd();
-		form.format = 'site';
-		pickSite(form, id);
 	}
 
 	async function setPaused(s: SourceView, paused: boolean) {
@@ -270,9 +296,13 @@
 				</Field>
 				{#if form.format === 'site'}
 					<Field id="so-site" label={t('settings.sources.siteLabel')}>
-						<select id="so-site" class="input" value={form.site} disabled={!isNew} onchange={(e) => pickSite(form, e.currentTarget.value)}>
-							{#each builtInSites as s (s.id)}<option value={s.id}>{s.name}</option>{/each}
+						<select id="so-site" class="input" aria-describedby={siteList.facts[form.site]?.experimental ? 'so-site-hint' : undefined} value={form.site} disabled={!isNew} onchange={(e) => pickSite(form, e.currentTarget.value)}>
+							{#each siteList.sites ?? [] as s (s.id)}<option value={s.id}>{s.name}{#if siteList.facts[s.id]?.experimental}{` (${t('sources.sites.experimental')})`}{/if}</option>{/each}
+							<!-- A site that left the list keeps its place in a form that uses it. -->
+							{#if form.site && !siteByID(form.site)}<option value={form.site}>{form.site}</option>{/if}
 						</select>
+						{#if siteList.facts[form.site]?.experimental}<span class="hint" id="so-site-hint" data-testid="so-experimental">{t('sources.sites.experimentalTip')}</span>{/if}
+						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
 					</Field>
 				{:else}
 					<Field id="so-proto" label={t('settings.sources.downloads')}>
@@ -454,7 +484,7 @@
 					{#if !results[s.id].ok}<p class="note bad-text" role="status" data-testid="source-test">{serverWords(results[s.id].text)}<ConnectHelp text={results[s.id].text} /></p>{/if}
 				{/if}
 				</td>
-				<td data-label={t('settings.sources.colType')}>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (builtInSites.find((x) => x.id === s.site)?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</td>
+				<td data-label={t('settings.sources.colType')}>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (siteByID(s.site ?? '')?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</td>
 				<td class="n" data-label={t('settings.sources.colPriority')}>{s.priority}</td>
 				<td class="n" data-label={t('settings.sources.colSpeed')}>{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}>{ms(s.summary.avg_ms_24h)}</span>{:else}<span class="muted">–</span>{/if}</td>
 				<td class="n" data-label={t('settings.sources.colPicks')}><span data-testid="source-picked" title={t('settings.sources.pickedTitle', { n: s.summary.grabs_30d ?? 0, pick: s.summary.last_grab ? ago(s.summary.last_grab) : t('settings.sources.never'), result: s.summary.last_result ? ago(s.summary.last_result) : t('settings.sources.never') })}>{s.summary.grabs_30d ?? 0}</span></td>

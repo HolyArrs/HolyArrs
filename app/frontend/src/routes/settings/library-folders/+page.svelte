@@ -21,7 +21,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, freeParts, kindWord, sizeParts, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, freeParts, kindWord, sizeParts, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -362,7 +362,7 @@
 	// Look only: nothing is written there, so writes and hardlinks do not matter.
 	const lookOk = (f: LibraryFolder) => !!f.look_only && f.health !== 'missing';
 	const rowTone = (f: LibraryFolder) => (copiesOk(f) || lookOk(f) ? 'ok' : tone(f.health));
-	const rowHealth = (f: LibraryFolder) => (lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
+	const rowHealth = (f: LibraryFolder) => (f.other_drive ? t('settings.libraryFolders.otherDriveState') : lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
 	// The one /data folder layout that makes imports instant.
 	const copiesDoc = 'https://docs.holyarrs.com/start/folders/';
 	async function setCopies(f: LibraryFolder, on: boolean) {
@@ -522,7 +522,7 @@
 				<div class="free">{#if fp[0].trim()}<span class="fw">{fp[0].trim()}</span>{/if}<b>{size.num}</b><small>{size.unit}</small>{#if fp[1]?.trim()}<span class="fw">{fp[1].trim()}</span>{/if}</div>
 				<div class="where"><bdi dir="ltr">{f.path}</bdi></div>
 				<div class="foot"><span class="st {rowTone(f)}"><i></i><span>{rowHealth(f)}</span>{#if f.health === 'no_hardlink' && !f.look_only}<a class="why-link" href={copiesDoc} target="_blank" rel="noopener noreferrer">{t('settings.libraryFolders.whyCopies')}</a>{/if}</span></div>
-				{#if f.health_reason && rowTone(f) !== 'ok' && f.health !== 'no_hardlink'}<div class="why {rowTone(f)}">{f.health_reason}</div>{/if}
+				{#if !f.other_drive && f.health_reason && rowTone(f) !== 'ok' && f.health !== 'no_hardlink'}<div class="why {rowTone(f)}">{f.health_reason}</div>{/if}
 			</div>
 			<div class="ctl">
 				{#if editing === f.id}
@@ -568,6 +568,7 @@
 			</form>
 		{/if}
 		<div class="more">
+			{#if f.other_drive}<div class="nt lo"><span class="ql" aria-hidden="true"></span><div class="nv"><FolderOtherDrive folder={f} {canEdit} onsaved={(n) => (took(n), void recheckSettingsStatus('library_folder'))} /></div></div>{/if}
 			{#if canEdit || f.new_title_tags?.length}
 				<div class="nt" data-testid="folder-tags">
 					<label class="ql" for="nt-{f.id}">{t('settings.libraryFolders.newTags')}</label>

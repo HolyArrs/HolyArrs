@@ -1,5 +1,6 @@
 // Removing requests (people who approve): one request, or all the failed or all the finished ones, behind one confirm sheet.
 import { api, message } from '#lib/core/api.ts';
+import { refreshInbox } from '#lib/core/inbox.svelte.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { Ask } from '#lib/core/types.ts';
@@ -68,6 +69,7 @@ export function createRemoveFlow(ctx: { load: (quiet?: boolean) => Promise<void>
 			// Closed as soon as the server has answered; the list reads again in the background.
 			open = false;
 			void ctx.load();
+			void refreshInbox();
 		} catch (err) {
 			error = message(err);
 		} finally {

@@ -414,6 +414,15 @@ func aiErrorPage(w http.ResponseWriter, msg string) {
 // aiAuthorize checks the request and hands it to the web page where the
 // person signs in (if needed) and allows the app.
 func (a *Auth) aiAuthorize(w http.ResponseWriter, r *http.Request) {
+	// No URL base here: UnderURLBase puts it on every redirect.
+	page := aiConnectPage + "?" + r.URL.RawQuery
+	_, signedIn := a.session(w, r)
+	// An app named by an https address is looked up once the person has signed
+	// in: the allow page checks the request again.
+	if !signedIn && strings.HasPrefix(r.URL.Query().Get("client_id"), "https://") {
+		http.Redirect(w, r, "/login?next="+url.QueryEscape(page), http.StatusFound)
+		return
+	}
 	// Faults are shown here, never sent back: anyone can register any return
 	// address, so sending to it before the person allows would make this an
 	// open redirect.
@@ -421,13 +430,11 @@ func (a *Auth) aiAuthorize(w http.ResponseWriter, r *http.Request) {
 		aiErrorPage(w, msg)
 		return
 	}
-	base := webserver.URLBaseFrom(r.Context())
-	page := aiConnectPage + "?" + r.URL.RawQuery
-	if _, ok := a.session(w, r); !ok {
-		http.Redirect(w, r, base+"/login?next="+url.QueryEscape(page), http.StatusFound)
+	if !signedIn {
+		http.Redirect(w, r, "/login?next="+url.QueryEscape(page), http.StatusFound)
 		return
 	}
-	http.Redirect(w, r, base+page, http.StatusFound)
+	http.Redirect(w, r, page, http.StatusFound)
 }
 
 // aiConnectInfo tells the allow page what is asking.
