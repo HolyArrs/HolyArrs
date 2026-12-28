@@ -742,7 +742,7 @@ func (s *Sender) emailTo(ctx context.Context, a domain.Alert, m Message, to []st
 	}
 	defer c.Close()
 	if err := c.Hello(helloName(a.SMTPFrom)); err != nil {
-		return again("mail server did not greet", err)
+		return fail("mail server refused the greeting", err)
 	}
 	if a.SMTPSecurity == "starttls" {
 		if err := c.StartTLS(tc); err != nil {
