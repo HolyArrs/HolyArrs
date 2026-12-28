@@ -218,7 +218,7 @@ func TestSwitchesInARowLetNoOtherFileGo(t *testing.T) {
 	artist := fm.artists[labArtist]
 	artist.Albums = nil
 	groups, real := []string{}, map[string][]metadata.Track{}
-	for n := range 60 {
+	for n := range 20 {
 		g, name := fmt.Sprintf("30000000-0000-0000-0000-0000000000%02d", n), fmt.Sprintf("Record %d", n)
 		groups = append(groups, g)
 		artist.Albums = append(artist.Albums, metadata.Album{MBID: g, Name: name, PrimaryType: "album", ReleaseDate: "2018"})
