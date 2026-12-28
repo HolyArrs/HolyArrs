@@ -3,6 +3,7 @@ package migrate
 import (
 	"context"
 	"database/sql"
+	"strings"
 	"testing"
 	"time"
 
@@ -37,6 +38,15 @@ func TestImportedDownloaderCarriesTypedKey(t *testing.T) {
 		{Key: "downloader:qbit", Name: "qBittorrent", Downloader: &DownloaderPlan{Adapter: "qbittorrent", URL: "http://10.0.0.5:8090", Username: "admin"}},
 		{Key: "downloader:other", Name: "Other SAB", Downloader: &DownloaderPlan{Adapter: "sabnzbd", URL: "http://192.168.1.21:8080"}},
 	}
+	// The preview says what the import will do: paused, and the kept secret.
+	r.dry = true
+	for i, want := range []string{"keeps the key you typed", "keeps the password you typed", ""} {
+		got, why := r.one(GroupDownloaders, items[i])
+		if got != ResCreate || !strings.Contains(why, "paused until you check and resume it") || !strings.Contains(why, want) || (want == "" && strings.Contains(why, "you typed")) {
+			t.Fatalf("preview %s: %s %q", items[i].Name, got, why)
+		}
+	}
+	r.dry = false
 	for _, it := range items {
 		if got, why := r.one(GroupDownloaders, it); got != ResCreated {
 			t.Fatalf("%s %s: %s", it.Name, got, why)
