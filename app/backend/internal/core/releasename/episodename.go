@@ -39,9 +39,13 @@ func PlainTitle(s string) string { return strings.ReplaceAll(CleanName(s), " ", 
 
 // NameForm is an episode name as names are compared: plain, plain with a
 // part number left off, the part number (0 for none), whether it was cut
-// short with "...", and whole: plain with a leading article kept.
+// short with "...", and whole: plain with a leading article kept. Story is
+// Base without a numeral that repeats the part number ("dreamland" for
+// "Dreamland II (2)"), "" when it ends in none: it may be the story's own
+// ("World War II (2)"), so it counts only between two equal part numbers.
 type NameForm struct {
 	Plain, Base, Whole string
+	Story              string
 	Part               int
 	Cut                bool
 }
@@ -66,7 +70,7 @@ func FormOf(s string) NameForm {
 		if n := PartValue(word); n > 0 {
 			base := s[:m[0]]
 			if r := reRomanEnd.FindStringSubmatchIndex(base); r != nil && PartValue(base[r[2]:r[3]]) == n {
-				base = base[:r[0]] // "Dreamland II (2)" gives its part twice
+				f.Story = PlainTitle(base[:r[0]])
 			}
 			f.Part, f.Base = n, PlainTitle(base)
 		}
@@ -131,9 +135,15 @@ func (f NameForm) Agrees(e NameForm) bool {
 	case f.Cut:
 		return len(f.Plain) >= minCut && strings.HasPrefix(e.Plain, f.Plain)
 	case f.Part > 0 || e.Part > 0:
-		return f.Base != "" && f.Base == e.Base
+		return f.Base != "" && f.Base == e.Base || f.samePart(e)
 	}
 	return false
+}
+
+// samePart says two names are the same part of one story.
+func (f NameForm) samePart(e NameForm) bool {
+	return f.Part > 0 && f.Part == e.Part && f.Base != "" && e.Base != "" &&
+		(f.Base == e.Base || f.Story == e.Base || f.Base == e.Story)
 }
 
 // same says two names are one name: equal, or one name with the same part
@@ -142,7 +152,7 @@ func (f NameForm) Agrees(e NameForm) bool {
 // to it, with or without the "..."; byTitle also wants it to start no other
 // episode's name.
 func (f NameForm) Same(e NameForm) bool {
-	return f.Plain != "" && (f.Plain == e.Plain || !f.Cut && f.Part > 0 && f.Part == e.Part && f.Base != "" && f.Base == e.Base)
+	return f.Plain != "" && (f.Plain == e.Plain || !f.Cut && f.samePart(e))
 }
 
 // standInNumber is the number a stand-in name gives ("Episode 3": 3); -1

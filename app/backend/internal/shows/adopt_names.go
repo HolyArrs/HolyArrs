@@ -74,8 +74,7 @@ func (x *episodeIndex) startsAnother(f nameForm, i int) bool {
 }
 
 // cutFromOther says the name f was cut short and may be another episode's
-// than i's.
-// A name the source itself ends in "..." ("If...") is whole, not cut.
+// than i's. A name the source itself ends in "..." ("If...") is whole, not cut.
 func (x *episodeIndex) cutFromOther(f nameForm, i int) bool {
 	return f.Cut && !(x.names[i].Cut && x.names[i].Plain == f.Plain) && x.startsAnother(f, i)
 }
@@ -186,7 +185,8 @@ func (x *episodeIndex) noNames(set []int, names fileNames) bool {
 		if f == plainTitle(e.Name) {
 			continue
 		}
-		if n := standInNumber(f); sourceForm(f).Plain != "" || n >= 0 && n != e.Number {
+		_, named := x.refs[i].Named()
+		if n := standInNumber(f); sourceForm(f).Plain != "" || n >= 0 && n != e.Number && n != named {
 			return false
 		}
 	}
