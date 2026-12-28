@@ -229,6 +229,25 @@ func TestAlbumImportAnotherAlbumTwoDiscs(t *testing.T) {
 	world(300_000, 360_000, 180_000, 240_000).wholeAlbumRefused(t, "another album with the same name")
 }
 
+// Files still being copied play short; they wait and say nothing about the album.
+func TestAlbumImportAnotherAlbumStillCopying(t *testing.T) {
+	w := songWorld(t, []song{{"01.flac", 180_000, nil}, {"02.flac", 60_000, nil}, {"03.flac", 60_000, nil}})
+	w.namesake(t, "First Light")
+	mapExec(t, w.s, "UPDATE downloads SET files_seen = json_set(files_seen, '$[1].size', 900000, '$[2].size', 900000)")
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st := w.state(t, 0); st != mediafiles.SlotInLibrary {
+		t.Fatalf("track 1: %s (%+v)", st, imp.Plan)
+	}
+	for i := 1; i < 3; i++ {
+		if st := w.state(t, i); st == mediafiles.SlotRejected || st == mediafiles.SlotInLibrary {
+			t.Fatalf("track %d: %s, want it to wait (%+v)", i+1, st, imp.Plan)
+		}
+	}
+}
+
 // allPlaced imports the download and checks that every track is in the library.
 func (w albumWorld) allPlaced(t *testing.T) {
 	t.Helper()
