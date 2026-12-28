@@ -318,3 +318,10 @@ func ShowsWithLeftovers(ctx context.Context, q database.Lister, states []string,
 	}
 	return out, rows.Err()
 }
+
+// SetFileOriginTx puts back how a File came to be here, after a link in place
+// that is no match of a leftover.
+func SetFileOriginTx(ctx context.Context, tx *sql.Tx, fileID int64, origin string) error {
+	_, err := tx.ExecContext(ctx, `UPDATE files SET origin = ? WHERE id = ?`, origin, fileID)
+	return err
+}

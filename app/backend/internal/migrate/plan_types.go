@@ -365,6 +365,8 @@ type FourKPlan struct {
 	app, oldRoot string
 	// seasonsOn are the seasons the app lists as monitored (shows).
 	seasonsOn []int
+	// numbering is the 4K app's episode list, as TitlePlan.numbering.
+	numbering []OldEpisode
 	// OldEpisodes are the 4K show app's episodes in each file, by base name.
 	OldEpisodes map[string][]OldEpisode `json:"old_episodes,omitempty"`
 }

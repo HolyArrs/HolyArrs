@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"path/filepath"
 	"testing"
 
@@ -108,37 +109,88 @@ func (l *moveLab) landsOn(t *testing.T, release string) string {
 	return found[0].Name
 }
 
-// A show with files, known to Sonarr by its TheTVDB id, comes in on TheTVDB
-// as one without files does (importSource).
-func TestMoveShowWithFilesComesInOnTheTVDB(t *testing.T) {
-	for name, files := range map[string][]int{"no files": nil, "with files": {12, 16}} {
-		t.Run(name, func(t *testing.T) {
-			l := officeLab(t, nil, []string{"tmdb", "tvdb"}, files...)
-			l.move(t, Choices{})
-			if _, src := l.showID(t); src != "tvdb" {
-				t.Errorf("the show follows %s, want tvdb", src)
+// busyShows is a source that is not answering for the first calls.
+type busyShows struct {
+	*manyShows
+	busy int
+}
+
+func (b *busyShows) Show(ctx context.Context, id string) (metadata.Show, error) {
+	if b.busy != 0 {
+		b.busy--
+		return metadata.Show{}, metadata.ErrServicePending
+	}
+	return b.manyShows.Show(ctx, id)
+}
+
+// A show with files comes in on TheTVDB when its numbers name other episodes
+// on TMDB, and stays on TMDB when they do not, or when TheTVDB's answer is not
+// the list Sonarr had.
+func TestMoveShowWithFilesPicksTheSourceOfSonarrsNumbers(t *testing.T) {
+	const release = "Cunk.on.Earth.S04E12.1080p.WEB-DL-GRP"
+	for _, c := range []struct {
+		name, source, lands string
+		change              func(l *moveLab)
+	}{
+		{"numbers differ", "tvdb", "The Deposition", nil},
+		{"numbers agree", "tmdb", "The Deposition", func(l *moveLab) {
+			sh := officeShow("tvdb")
+			sh.Source = "tmdb"
+			l.mv.Library.Shows["tmdb"] = &manyShows{list: []metadata.Show{sh}}
+		}},
+		{"names in another language", "tmdb", "Did I Stutter?", func(l *moveLab) {
+			sh := officeShow("tvdb")
+			for i := range sh.Episodes {
+				sh.Episodes[i].Name = fmt.Sprintf("\u8a71 %d", i)
 			}
-			if got := l.landsOn(t, "Cunk.on.Earth.S04E12.1080p.WEB-DL-GRP"); got != "The Deposition" {
-				t.Errorf("S04E12 is taken for %q, in Sonarr it is The Deposition", got)
+			l.mv.Library.Shows["tvdb"] = &manyShows{list: []metadata.Show{sh}}
+		}},
+		{"TheTVDB not to be had", "tmdb", "Did I Stutter?", func(l *moveLab) { delete(l.mv.Library.Shows, "tvdb") }},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			l := officeLab(t, nil, []string{"tmdb", "tvdb"}, 12, 16)
+			if c.change != nil {
+				c.change(l)
+			}
+			l.move(t, Choices{})
+			if _, src := l.showID(t); src != c.source {
+				t.Errorf("the show follows %s, want %s", src, c.source)
+			}
+			if got := l.landsOn(t, release); got != c.lands {
+				t.Errorf("S04E12 is taken for %q, want %q", got, c.lands)
+			}
+			want := map[string]string{"Cunk.on.Earth.S04E12.1080p.WEB.mkv": "The Deposition", "Cunk.on.Earth.S04E16.1080p.WEB.mkv": "Did I Stutter?"}
+			if got := l.held(t); !maps.Equal(got, want) {
+				t.Errorf("files on %v, want %v", got, want)
 			}
 		})
 	}
 }
 
-// The show is kept on TMDB (TheTVDB not to be had): a release that gives only
-// TheTVDB's number still means the episode it means in Sonarr.
-func TestMovedShowOnTMDBReadsReleaseNumbersAsSonarr(t *testing.T) {
-	l := officeLab(t, nil, []string{"tmdb"}, 12, 16)
-	l.move(t, Choices{})
-	for release, want := range map[string]string{
-		"Cunk.on.Earth.S04E12.1080p.WEB-DL-GRP":                "The Deposition",
-		"Cunk.on.Earth.S04E13.1080p.WEB-DL-GRP":                "Dinner Party",
-		"Cunk.on.Earth.S04E16.1080p.WEB-DL-GRP":                "Did I Stutter?",
-		"Cunk.on.Earth.S04E12.The.Deposition.1080p.WEB-DL-GRP": "The Deposition",
-	} {
-		if got := l.landsOn(t, release); got != want {
-			t.Errorf("%s is taken for %q, want %q", release, got, want)
+// While titles can be tried again later, a busy TheTVDB is waited for a few
+// times; then the show comes in on the default source.
+func TestSourceWithFilesWaitsForTheTVDB(t *testing.T) {
+	l := officeLab(t, nil, []string{"tmdb", "tvdb"}, 12)
+	tvdb := &busyShows{&manyShows{list: []metadata.Show{officeShow("tvdb")}}, 0}
+	l.mv.Library.Shows["tvdb"] = tvdb
+	tp := &TitlePlan{Kind: "show", numbering: cunkNumbering}
+	r := &run{m: l.mv, ctx: context.Background(), noWait: true}
+	tvdb.busy = 4 // two asks: each lookup asks TheTVDB for the show's ids too
+	if src, err := r.sourceWithFiles("tvdb:414217", tp); err == nil {
+		t.Fatalf("not waited for: %q", src)
+	}
+	tvdb.busy = 0
+	if src, err := r.sourceWithFiles("tvdb:414217", tp); err != nil || src != "tvdb" {
+		t.Fatalf("after the wait: %q %v", src, err)
+	}
+	tvdb.busy = -1
+	for i := 1; i < maxTVDBTries; i++ {
+		if _, err := r.sourceWithFiles("tvdb:414217", tp); err == nil {
+			t.Fatalf("gave up at try %d", i+1)
 		}
+	}
+	if src, err := r.sourceWithFiles("tvdb:414217", tp); err != nil || src != "" {
+		t.Fatalf("still waiting: %q %v", src, err)
 	}
 }
 
@@ -202,40 +254,69 @@ func TestFourKSwitchesOffTheSameEpisodes(t *testing.T) {
 	}
 }
 
-// A show already here on TMDB that is switched to TheTVDB keeps each file on
-// its own episode.
-func TestSwitchToTheTVDBKeepsFilesOnTheirEpisodes(t *testing.T) {
-	l := officeLab(t, nil, []string{"tmdb"}, 12, 16)
+// A show already here keeps each file, and each choice, on its own episode
+// when its details source changes, there and back: a double episode here is
+// both of its parts there.
+func TestSwitchSourceKeepsFilesOnTheirEpisodes(t *testing.T) {
+	off := []sources.EpisodeNumber{{Season: 4, Episode: 10}, {Season: 4, Episode: 18}, {Season: 4, Episode: 19}}
+	l := officeLab(t, off, []string{"tmdb"}, 7, 12, 16, 18)
 	l.move(t, Choices{})
 	id, _ := l.showID(t)
-	held := func() map[string]string {
-		rows, err := l.st.Read().Query(`SELECT f.relative_path, i.name FROM files f JOIN slots s ON s.file_id = f.id JOIN items i ON i.id = s.item_id WHERE i.kind = 'episode'`)
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer rows.Close()
-		out := map[string]string{}
-		for rows.Next() {
-			var p, n string
-			if err := rows.Scan(&p, &n); err != nil {
+	onTMDB := map[string]string{"Cunk.on.Earth.S04E07.1080p.WEB.mkv": "Money", "Cunk.on.Earth.S04E12.1080p.WEB.mkv": "The Deposition",
+		"Cunk.on.Earth.S04E16.1080p.WEB.mkv": "Did I Stutter?", "Cunk.on.Earth.S04E18.1080p.WEB.mkv": "Goodbye, Toby"}
+	onTVDB := maps.Clone(onTMDB)
+	onTVDB["Cunk.on.Earth.S04E07.1080p.WEB.mkv"] = "Money (1) + Money (2)"
+	onTVDB["Cunk.on.Earth.S04E18.1080p.WEB.mkv"] = "Goodbye, Toby (1) + Goodbye, Toby (2)"
+	l.mv.Library.Shows["tvdb"] = &manyShows{list: []metadata.Show{officeShow("tvdb")}}
+	for i, c := range []struct {
+		source, off string
+		files       map[string]string
+		episodes    int
+	}{
+		{"tmdb", `["Branch Wars","Goodbye, Toby"]`, onTMDB, 14},
+		{"tvdb", `["Branch Wars","Goodbye, Toby (1)","Goodbye, Toby (2)"]`, onTVDB, 19},
+		{"tmdb", `["Branch Wars","Goodbye, Toby"]`, onTMDB, 14},
+		{"tvdb", `["Branch Wars","Goodbye, Toby (1)","Goodbye, Toby (2)"]`, onTVDB, 19},
+	} {
+		if i > 0 {
+			if _, err := shows.New(l.mv.Library).SwitchSource(context.Background(), id, c.source, domain.System); err != nil {
 				t.Fatal(err)
 			}
-			out[filepath.Base(p)] = n
 		}
-		return out
+		if got := l.held(t); !maps.Equal(got, c.files) {
+			t.Errorf("step %d on %s: files on %v, want %v", i, c.source, got, c.files)
+		}
+		if got := l.offNames(t, "i.keep_up_to_date = 0"); got != c.off {
+			t.Errorf("step %d on %s: off %s, want %s", i, c.source, got, c.off)
+		}
+		if n := l.count(t, "SELECT count(*) FROM items WHERE kind = 'episode'"); n != c.episodes {
+			t.Errorf("step %d on %s: %d episodes, want %d", i, c.source, n, c.episodes)
+		}
 	}
-	before := held()
-	if len(before) != 2 {
-		t.Fatalf("before the switch: %v", before)
+	if n := l.count(t, "SELECT count(*) FROM files WHERE leftover_reason IS NOT NULL"); n != 0 {
+		t.Errorf("%d files wait in Leftovers", n)
 	}
-	l.mv.Library.Shows["tvdb"] = &manyShows{list: []metadata.Show{officeShow("tvdb")}}
-	if _, err := shows.New(l.mv.Library).SwitchSource(context.Background(), id, "tvdb", domain.System); err != nil {
+}
+
+// held is the episode each file is on; several are joined.
+func (l *moveLab) held(t *testing.T) map[string]string {
+	t.Helper()
+	rows, err := l.st.Read().Query(`SELECT f.relative_path, i.name FROM files f JOIN slots s ON s.file_id = f.id JOIN items i ON i.id = s.item_id
+		WHERE i.kind = 'episode' ORDER BY json_extract(i.numbers, '$.episode')`)
+	if err != nil {
 		t.Fatal(err)
 	}
-	after := held()
-	for f, n := range before {
-		if after[f] != n {
-			t.Errorf("%s was on %q, after the switch it is on %q", f, n, after[f])
+	defer rows.Close()
+	out := map[string]string{}
+	for rows.Next() {
+		var p, n string
+		if err := rows.Scan(&p, &n); err != nil {
+			t.Fatal(err)
 		}
+		if p = filepath.Base(p); out[p] != "" {
+			n = out[p] + " + " + n
+		}
+		out[p] = n
 	}
+	return out
 }

@@ -529,6 +529,7 @@ type AdoptChoice struct {
 	// SeasonsDiffer leaves every file of a show folder for the person to
 	// place: the old app numbers the show's seasons differently.
 	SeasonsDiffer bool `json:"-"`
+	Source        string `json:"-"` // a show's details source, from the move ("": this server's default)
 	// FromMove marks a folder the move from Sonarr or Radarr brings in: it
 	// sets Keep up to date itself, so the saved default is left out.
 	FromMove bool `json:"-"`

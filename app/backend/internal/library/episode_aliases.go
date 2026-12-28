@@ -67,15 +67,7 @@ func planAliases(eps []mediafiles.Item, old []OldEpisode) (map[int64]mediafiles.
 			here[id] = append(here[id], found{o, part})
 		}
 	}
-	owner := map[[2]int]int64{}
-	for _, e := range eps {
-		r := mediafiles.RefOf(e)
-		owner[[2]int{r.Season, r.Episode}] = e.ID
-	}
-	for _, e := range eps { // the numbers release names use win
-		s, n := mediafiles.RefOf(e).Named()
-		owner[[2]int{s, n}] = e.ID
-	}
+	owner := numberOwners(eps)
 	out := map[int64]mediafiles.EpisodeAlias{}
 	for _, e := range eps {
 		list := here[e.ID]
@@ -91,7 +83,7 @@ func planAliases(eps []mediafiles.Item, old []OldEpisode) (map[int64]mediafiles.
 		}
 		for i, o := range list {
 			safe = safe && o.Number == first.Number+i
-			switch owner[[2]int{o.Season, o.Number}] {
+			switch owner[[2]int{o.Season, o.Number}].ID {
 			case e.ID:
 			case 0:
 				other = append(other, o.OldEpisode)

@@ -19,7 +19,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 func (r *run) titleHere(t *TitlePlan) int64 {
@@ -276,6 +275,10 @@ func (r *run) title(it Item) (string, string) {
 				c.Seasons, c.EpisodeOrder, c.NewSeasons, c.SeasonFolders = library.SeasonsAll, t.EpisodeOrder, t.NewSeasons, t.SeasonFolders
 			}
 			var e error
+			if c.Source, e = r.sourceWithFiles(sid, t); e != nil {
+				r.deferred = true
+				return e
+			}
 			actx := r.ctx
 			if r.noWait {
 				actx = library.WithoutAdoptWait(actx)
@@ -388,17 +391,9 @@ func (r *run) title(it Item) (string, string) {
 			_ = shows.New(r.m.Library).SetSeason(r.ctx, id, n, false, r.by) // a season the show does not have is fine
 		}
 	}
+	offNote := ""
 	if other == "" {
-		bySeason := map[int][]int{}
-		for _, e := range t.EpisodesOff {
-			bySeason[e.Season] = append(bySeason[e.Season], e.Episode)
-		}
-		for n, eps := range bySeason {
-			_ = shows.New(r.m.Library).SkipEpisodes(r.ctx, id, n, eps, r.by) // a season the show does not have is fine
-		}
-		if t.Kind == "show" && fk != nil {
-			_ = r.applyFourKShowKeep(id, fk)
-		}
+		offNote = r.keepEpisodesOff(id, t, fk)
 	}
 	d := "uses the folder " + filepath.ToSlash(dir) + " where it is"
 	if noFiles {
@@ -422,8 +417,7 @@ func (r *run) title(it Item) (string, string) {
 		r.attnTitle, r.here = id, other
 		d = seasonsNote(d, other, !noFiles && fallback == "")
 	}
-	d += placedWords(placed, freed) + r.aliasNote(id, t)
-	d += fourKNote
+	d += placedWords(placed, freed) + r.aliasNote(id, t) + offNote + fourKNote
 	d = skippedNote(d, musicSkipped)
 	if noFiles {
 		return ResCreated, d
@@ -721,80 +715,4 @@ func (r *run) keepForFourK(id int64, t *TitlePlan, fk *FourKPlan, other string) 
 		return "; its 4K copy is not kept up to date: " + err.Error(), false
 	}
 	return "", alone
-}
-
-// applyFourKShowKeep sets per-Slot Keep up to date overrides on a merged show's
-// 4K Version whenever the 4K app's season/episode choices differ from the main
-// copy's. A season the 4K app does not list (newer than its data) is left to
-// follow the main copy. When the 4K Version itself is off (or in a look-only
-// folder), its Version flag already keeps all inherited Slots off. It is safe
-// to run again.
-func (r *run) applyFourKShowKeep(titleID int64, fk *FourKPlan) error {
-	if fk == nil || !fk.KeepUpToDate {
-		return nil
-	}
-	vID := r.id("SELECT id FROM versions WHERE title_id = ? AND four_k = 1 AND is_main = 0 AND keep_up_to_date = 1 LIMIT 1", titleID)
-	if vID == 0 {
-		return nil
-	}
-	listed := make(map[int]bool, len(fk.SeasonsOff)+len(fk.seasonsOn))
-	offSeason := make(map[int]bool, len(fk.SeasonsOff))
-	for _, s := range fk.SeasonsOff {
-		offSeason[s], listed[s] = true, true
-	}
-	for _, s := range fk.seasonsOn {
-		listed[s] = true
-	}
-	offEp := make(map[sources.EpisodeNumber]bool, len(fk.EpisodesOff))
-	for _, ep := range fk.EpisodesOff {
-		offEp[ep] = true
-	}
-	return r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
-		rows, err := tx.Query(`SELECT s.id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0),
-			(i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1))
-			FROM slots s
-			JOIN items i ON i.id = s.item_id
-			LEFT JOIN parts p ON p.id = i.part_id
-			WHERE s.version_id = ?`, vID)
-		if err != nil {
-			return err
-		}
-		type slotUpdate struct {
-			id   int64
-			keep any
-		}
-		var updates []slotUpdate
-		for rows.Next() {
-			var sid int64
-			var season, ep int
-			var mainKept bool
-			if err := rows.Scan(&sid, &season, &ep, &mainKept); err != nil {
-				_ = rows.Close()
-				return err
-			}
-			if !listed[season] {
-				continue
-			}
-			want4K := !offSeason[season] && !offEp[sources.EpisodeNumber{Season: season, Episode: ep}]
-			if want4K != mainKept {
-				if want4K {
-					updates = append(updates, slotUpdate{id: sid, keep: 1})
-				} else {
-					updates = append(updates, slotUpdate{id: sid, keep: 0})
-				}
-			}
-		}
-		if err := rows.Close(); err != nil {
-			return err
-		}
-		if err := rows.Err(); err != nil {
-			return err
-		}
-		for _, u := range updates {
-			if _, err := tx.Exec("UPDATE slots SET keep_up_to_date = ? WHERE id = ?", u.keep, u.id); err != nil {
-				return err
-			}
-		}
-		return nil
-	})
 }

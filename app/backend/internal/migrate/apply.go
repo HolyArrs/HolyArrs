@@ -341,9 +341,9 @@ type run struct {
 	movieFolders map[string]int
 	// prowlarr is the kept Prowlarr address and key, read once.
 	prowlarr *secretsfile.MoveCredential
-	// noWait: titles the metadata server keeps out fail at once (deferred is set)
-	// and are tried again, waiting, after the rest of the import.
+	// noWait: titles the metadata server keeps out fail at once (deferred is set), to wait after the rest.
 	noWait, deferred bool
+	tvdbTries        map[string]int // waits for TheTVDB by show id (sourceWithFiles)
 	ids              movieIDs
 }
 

@@ -515,7 +515,8 @@ func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	}
 	note, kept := r.keepForFourK(id, t, fk, other)
 	if t.Kind == "show" && other == "" {
-		_ = r.applyFourKShowKeep(id, fk)
+		off, _ := r.offHere(id, fk.numbering, fk.EpisodesOff)
+		_ = r.applyFourKShowKeep(id, fk, off)
 	}
 	if kept {
 		note = fourKOnlyKept
