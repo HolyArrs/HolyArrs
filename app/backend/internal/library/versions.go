@@ -628,13 +628,16 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 	})
 }
 
-// versionIdle refuses a Version with a download or import under way.
+// versionIdle refuses a Version with a download or import under way. A
+// finished download whose Slot hands-off mode marked downloaded is not one:
+// that mode records no import, and none is waiting.
 func versionIdle(ctx context.Context, q database.Querier, versionID int64) error {
 	var busy int
 	err := q.QueryRowContext(ctx, `SELECT count(*) FROM slots sl WHERE sl.version_id = ? AND (sl.state IN ('chosen', 'downloading', 'stalled', 'importing')
 		OR EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = sl.id
 			AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-				OR d.state IN ('finished', 'seeding') AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
+				OR d.state IN ('finished', 'seeding') AND NOT (sl.state = 'in_library' AND sl.last_reason IS ?)
+				AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID, mediafiles.HandsOffDownloadedWhy).Scan(&busy)
 	if err == nil && busy > 0 {
 		return ErrVersionBusy
 	}
