@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { innerWidth } from 'svelte/reactivity/window';
 	import { tick, type Snippet } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -80,7 +81,7 @@
 <div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
 	{#if phone}
 		{#if shelfItems.length > 1}
-			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={kindTitle} items={shelfItems} width={200} align="start" /></span>
+			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={(innerWidth.current ?? 0) < 640 || !loaded || error ? kindTitle : countText} items={shelfItems} width={200} align="start" /></span>
 		{:else}
 			<p class="count" aria-live="polite">{#if loaded && !error}{countText}{/if}</p>
 		{/if}
@@ -224,6 +225,9 @@
 		.toolbar .count.shelf :global(.trigger.button) { width: auto; max-width: 100%; padding: 0 8px; gap: 4px; }
 		.toolbar .count.shelf :global(.trigger.button > span), .toolbar .count.shelf :global(.trigger.button > svg:last-child) { position: static; width: auto; height: auto; clip-path: none; }
 		.toolbar .count.shelf :global(.trigger.button > svg:last-child) { flex: none; width: 14px; }
+		/* A long name is cut with "…" and keeps its arrow. */
+		.toolbar .count.shelf :global(*) { min-width: 0; max-width: 100%; }
+		.toolbar .count.shelf :global(.trigger.button > span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		.toolbar .count.shelf :global(.trigger.button > svg:first-child) { display: none; }
 		/* A filter count or the amber pair leaves no room for the name: the kind's icon and the arrow then. */
 		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf { min-width: 52px; }
