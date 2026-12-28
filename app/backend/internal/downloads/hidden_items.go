@@ -69,7 +69,8 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 		exact = append(exact, j.ID)
 	}
 	if len(exact) == 0 {
-		webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+keys[0])
+		item := keys[0]
+		webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+item)
 		return
 	}
 	if !a.changeOutsideOK(w, r, id, keys) {
