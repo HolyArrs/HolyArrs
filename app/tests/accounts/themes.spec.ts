@@ -57,6 +57,36 @@ test('custom CSS loads before sign-in and for the signed-in owner', async ({ bro
 	}
 });
 
+test('saving custom CSS in Settings restyles the page at once, and the sign-in page after sign-out', async ({ browser }) => {
+	const page = await fresh(browser);
+	await signIn(page, owner());
+	const probe = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--custom-css-check').trim());
+	await page.goto('/settings/appearance');
+	const toggle = page.getByTestId('theme-css-on');
+	try {
+		await expect(page.locator('link[data-custom-css]')).toHaveCount(0);
+		await toggle.locator('..').click();
+		for (const value of ['first', 'second']) {
+			await page.getByTestId('theme-css').fill(`:root { --custom-css-check: ${value}; }`);
+			await page.getByTestId('theme-css-save').click();
+			await expect.poll(probe).toBe(value);
+		}
+		const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+		expect((await page.request.post('/api/v1/auth/logout', { headers: { 'X-CSRF-Token': csrf } })).ok()).toBe(true);
+		await page.goto('/login');
+		await expect.poll(probe).toBe('second');
+		await signIn(page, owner());
+		await page.goto('/settings/appearance');
+		await toggle.locator('..').click();
+		await expect(page.locator('link[data-custom-css]')).toHaveCount(0);
+		await expect.poll(probe).toBe('');
+	} finally {
+		const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+		await own.request.put('/api/v1/settings/theme/css', { headers: { 'X-CSRF-Token': csrf }, data: { css: '' } });
+		await page.context().close();
+	}
+});
+
 test('the owner picks Matrix: the page changes at once, Undo is offered, and the account keeps it', async () => {
 	await own.goto('/settings/appearance');
 	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
