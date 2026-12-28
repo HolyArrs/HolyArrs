@@ -144,12 +144,13 @@ func TestRemoveLeaveThenSentAgainShows(t *testing.T) {
 	for _, known := range []bool{true, false} {
 		w, m := setup(t)
 		ctx := context.Background()
+		exec41(t, w.s, `UPDATE downloaders SET writable = 1`)
 		if known {
 			id := grabbed(t, w, m)
 			if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
 				t.Fatal(err)
 			}
-			exec41(t, w.s, `UPDATE slots SET state = 'chosen', active_download_id = NULL`)
+			exec41(t, w.s, `UPDATE slots SET state = 'chosen', active_download_id = NULL, chosen_release_id = ?`, w.relID)
 		} else if err := m.HideItems(ctx, 1, []string{hash}); err != nil {
 			t.Fatal(err)
 		}
