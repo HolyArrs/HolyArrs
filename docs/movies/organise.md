@@ -47,7 +47,7 @@ Movies/
 
 You should see the new names on the movie page. If anything changed since the preview opened, HolyArrs renames nothing and shows a fresh preview.
 
-Sound files named like a video, such as `Movie.ger.ac3` next to `Movie.mkv`, get its new name too and keep their language. If the new name is taken, that file stays and the preview says why.
+Sound files named like a video, such as `Movie.ger.ac3` next to `Movie.mkv`, get its new name too and keep their language. If the new name is taken, that file stays and the preview says why. A link, or a name with any other ending, stays as it is; see [Audio versions](../library/audio-versions.md) for the endings.
 
 A rename also renames a movie's folder when it no longer matches the folder pattern, and the rest of the folder goes with it. The preview shows the new folder before anything moves. A folder shared with other movies keeps its name. So does one whose new name is already taken, or one that holds another video or a link.
 

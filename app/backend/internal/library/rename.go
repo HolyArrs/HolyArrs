@@ -178,6 +178,12 @@ func planSubtitles(root, from, to string, taken map[string]bool, rows *planRows)
 		}
 	}
 	for _, group := range groups {
+		// Two copies of one name see the same sound file; it moves once. The
+		// NUL keeps the note apart from the target names in taken.
+		source := "\x00" + strings.ToLower(group[0])
+		if isSoundFile(group[0]) && taken[source] {
+			continue
+		}
 		ms := make([]SubtitleMove, len(group))
 		skip := ""
 		for i, sub := range group {
@@ -213,6 +219,7 @@ func planSubtitles(root, from, to string, taken map[string]bool, rows *planRows)
 				continue
 			}
 			taken[strings.ToLower(ms[i].To)] = true
+			taken[source] = true
 		}
 		out = append(out, ms...)
 	}

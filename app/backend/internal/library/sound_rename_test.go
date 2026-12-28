@@ -185,3 +185,115 @@ func TestMoveFromASharedFolderTakesTheSoundFiles(t *testing.T) {
 	w.only(w.to, append(of("Alien"), "Alien.mka", "Alien.ger.ac3")...)
 	w.only(w.from, append(append(of("Aliens"), of("Alien.3")...), "Aliens.ger.ac3", "Alien.3.mka")...)
 }
+
+// The usual endings of a sound file: a language, the kind of track, or both.
+// Anything else may be another file, and stays.
+func TestRenameTakesOnlyKnownSoundEndings(t *testing.T) {
+	svc, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, lf, id, subDir+"x.mkv", duneRelease, "adopted")
+	goes := []string{"x.mka", "X.GER.AC3", "x.eng.commentary.mka", "x - Commentary.mp3", "x (German).ac3", "x.fre_forced.dts", "x.pt-BR.eac3", "x - German.flac", "x [ita].m4a", "x.es-419.forced.ac3"}
+	stays := []string{"x soundtrack.mp3", "x 2.mka", "x.2.0.mka", "x.1.mka", "x-trailer.mka", "x It Follows.mka", "x.ger.eng.mka", "x - theme song.mp3", "x.sample.mka", "x German.mka", "x_fre.dts", "x.it-follows.mka", "x.German.DTS.mka"}
+	for _, n := range append(append([]string{}, goes...), stays...) {
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(subDir+n)), n)
+	}
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 {
+		t.Fatalf("plan %+v %v", plan, err)
+	}
+	got := map[string]bool{}
+	for _, m := range plan[0].Subtitles {
+		got[filepath.Base(m.From)] = true
+	}
+	for _, n := range goes {
+		if !got[n] {
+			t.Errorf("%s is left behind", n)
+		}
+	}
+	for _, n := range stays {
+		if got[n] {
+			t.Errorf("%s is taken", n)
+		}
+	}
+	if _, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range stays {
+		holds(t, lf, subDir+n, n)
+	}
+}
+
+// renameUp renames Up.mkv in a flat folder and says the files named stay put.
+func renameUp(t *testing.T, link []string, stay ...string) {
+	t.Helper()
+	svc, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, lf, id, "Up.mkv", duneRelease, "adopted")
+	mount := filepath.Join(t.TempDir(), "m.mkv")
+	writeFile(t, mount, "video")
+	for _, n := range link {
+		if err := os.Symlink(mount, filepath.Join(lf.Path, n)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, n := range stay {
+		writeFile(t, filepath.Join(lf.Path, n), n)
+	}
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 {
+		t.Fatalf("plan %+v %v", plan, err)
+	}
+	if _, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range stay {
+		holds(t, lf, n, n)
+	}
+}
+
+// Another movie was renamed before and its sound stayed under the old name.
+func TestRenameLeavesTheSoundAnotherVideoLeftBehind(t *testing.T) {
+	renameUp(t, nil, "Up 2.mka", "Up 2.ger.ac3")
+}
+
+// The longer video is a link, also where its name ends like a language.
+func TestRenameLeavesTheSoundOfALinkedVideo(t *testing.T) {
+	renameUp(t, []string{"Up In The Air.mkv", "Up.German.mkv"}, "Up In The Air.mka", "Up.German.mka")
+}
+
+func TestMoveLeavesTheSoundOfOtherVideos(t *testing.T) {
+	w := newShared(t, true)
+	mount := filepath.Join(t.TempDir(), "m.mkv")
+	writeFile(t, mount, "video")
+	if err := os.Symlink(mount, w.at(w.from, coll+"/Alien.German.mkv")); err != nil {
+		t.Fatal(err)
+	}
+	others := []string{"Alien.German.mka", "Alien 5.mka", "Alien Resurrection.mka"}
+	for _, n := range append([]string{"Alien.ger.ac3"}, others...) {
+		writeFile(t, w.at(w.from, coll+"/"+n), n)
+	}
+	w.move("Alien")
+	w.only(w.to, append(of("Alien"), "Alien.ger.ac3")...)
+	w.only(w.from, others...)
+}
+
+// Two copies of one name share the sound file: it moves with one of them.
+func TestRenameMovesASharedSoundFileOnce(t *testing.T) {
+	svc, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, lf, id, subDir+"x.mkv", duneRelease, "adopted")
+	putFile(t, s, lf, id, subDir+"x.mp4", "Dune.Part.Two.2024.1080p.BluRay-HOLYARRS", "adopted")
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(subDir+"x.mka")), "sound")
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 2 || len(plan[0].Subtitles)+len(plan[1].Subtitles) != 1 {
+		t.Fatalf("plan %+v %v", plan, err)
+	}
+	if n, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil || n != 2 {
+		t.Fatalf("renamed %d %v", n, err)
+	}
+	for _, st := range plan {
+		for _, m := range st.Subtitles {
+			holds(t, lf, m.To, "sound")
+		}
+	}
+}

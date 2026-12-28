@@ -51,20 +51,59 @@ func soundBeside(video string) (bool, error) {
 	return false, nil
 }
 
+// trackWords are the words besides a language that say which sound a file is.
+var trackWords = map[string]bool{"forced": true, "foreign": true, "commentary": true, "sdh": true, "cc": true, "dub": true, "dubbed": true}
+
+// ownSoundName says name is the video's name, or that name and an ending that
+// can only describe a sound track: at most one language, and track words. It
+// is stricter than soundNamedFor, as moving another film's file is worse than
+// leaving one behind: "Up 2.mka" may belong to a film once called "Up 2".
+func ownSoundName(stem, name string) bool {
+	if !soundNamedFor(stem, name) {
+		return false
+	}
+	rest := strings.TrimSuffix(name, filepath.Ext(name))[len(stem):]
+	if rest == "" {
+		return true
+	}
+	if !slices.ContainsFunc([]string{".", "[", "(", " [", " (", " - "}, func(p string) bool { return strings.HasPrefix(rest, p) }) {
+		return false
+	}
+	languages, words := 0, 0
+	for _, w := range strings.FieldsFunc(rest, func(r rune) bool { return strings.ContainsRune(" ._[]()", r) }) {
+		if w == "-" {
+			continue
+		}
+		words++
+		if trackWords[strings.ToLower(w)] {
+			continue
+		}
+		// What follows a hyphen is a region or a script, as in pt-BR or zh-Hans.
+		if _, region, ok := strings.Cut(w, "-"); ok && (len(region) < 2 || len(region) > 4) {
+			return false
+		}
+		if importer.Language(w) == "" {
+			return false
+		}
+		languages++
+	}
+	return words > 0 && languages <= 1
+}
+
 // besideSound lists the sound files among ents that move with the video
-// called stem. Only plain files count, and one named after another video
-// with a longer name ("Up In The Air.mka" next to "Up.mkv") is that video's.
+// called stem. Only plain files move, and one named after another video with
+// a longer name, a link included, is that video's.
 func besideSound(stem string, ents []os.DirEntry) []string {
 	var longer, out []string
 	for _, e := range ents {
 		n := e.Name()
-		if s := strings.TrimSuffix(n, filepath.Ext(n)); e.Type().IsRegular() && importer.IsVideo(filepath.Ext(n)) && len(s) > len(stem) && strings.EqualFold(s[:len(stem)], stem) {
+		if s := strings.TrimSuffix(n, filepath.Ext(n)); !e.IsDir() && importer.IsVideo(filepath.Ext(n)) && len(s) > len(stem) && strings.EqualFold(s[:len(stem)], stem) {
 			longer = append(longer, s)
 		}
 	}
 	for _, e := range ents {
 		n := e.Name()
-		if e.Type().IsRegular() && soundNamedFor(stem, n) && !slices.ContainsFunc(longer, func(s string) bool { return soundNamedFor(s, n) }) {
+		if e.Type().IsRegular() && ownSoundName(stem, n) && !slices.ContainsFunc(longer, func(s string) bool { return soundNamedFor(s, n) }) {
 			out = append(out, n)
 		}
 	}
