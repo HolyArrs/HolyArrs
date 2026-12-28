@@ -92,6 +92,14 @@
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
 	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
 	let follows = $state<Followed[]>([]);
+	let followsQuery = $state('');
+	let followsAll = $state(false);
+	const FOLLOWS_CAP = 10;
+	const filteredFollows = $derived.by(() => {
+		const q = followsQuery.trim().toLowerCase();
+		return q ? follows.filter((f) => `${f.name} ${f.artist ?? ''} ${f.year ?? ''}`.toLowerCase().includes(q)) : follows;
+	});
+	const shownFollows = $derived(followsAll || followsQuery.trim() ? filteredFollows : filteredFollows.slice(0, FOLLOWS_CAP));
 	let unfollowing = $state('');
 	const followKey = (f: Followed) => f.unfollow;
 	const followHref = (f: Followed) => (f.title_id ? `/library/${f.title_id}` : f.mbid ? `/music/album/${encodeURIComponent(f.mbid)}` : f.tmdb_id ? detailPath(f.kind === 'movie' ? 'movie' : 'show', f.tmdb_id) : '');
@@ -488,8 +496,11 @@
 		<div class="txt"><span class="label">{t('accounts.account.following')}</span><span class="hint">{t('accounts.account.followingHint')}</span></div>
 		<div class="ctl"><span class="chip">{follows.length ? follows.length : t('accounts.account.none')}</span></div>
 		{#if follows.length}
+			{#if follows.length > 8}
+				<div class="follows-find below"><input class="input" type="search" bind:value={followsQuery} placeholder={t('accounts.account.searchFollows')} aria-label={t('accounts.account.searchFollows')} /></div>
+			{/if}
 			<ul class="follows below" data-testid="follows">
-				{#each follows as f (followKey(f))}
+				{#each shownFollows as f (followKey(f))}
 					<li>
 						<a href={to(followHref(f))}>{f.name || t('accounts.account.loading')}{#if f.year}&nbsp;({f.year}){/if}{#if f.artist}<span class="muted">{` · ${f.artist}`}</span>{/if}</a>
 						<span class="xs muted">{followKind(f)}</span>
@@ -497,6 +508,9 @@
 					</li>
 				{/each}
 			</ul>
+			{#if !followsQuery.trim() && filteredFollows.length > FOLLOWS_CAP}
+				<div class="follows-more below"><Button variant="secondary" size="sm" type="button" onclick={() => (followsAll = !followsAll)}>{followsAll ? t('accounts.account.showFewerFollows') : t('accounts.account.showAllFollows', { count: filteredFollows.length })}</Button></div>
+			{/if}
 		{/if}
 	</div>
 	<!-- Owner and admins only: staff alerts are set up for everyone in Notifications, so this group points there. -->
@@ -507,7 +521,7 @@
 		</div>
 	{/if}
 {/snippet}
-{#if shows('alerts')}<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />{/if}
+{#if shows('alerts')}<SettingsCard id="alerts-me" title={part === 'alerts' ? '' : t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />{/if}
 
 {#if shows('account') && showWatchlistCard(watch) && watch}
 	<SettingsCard id="watchlist-me" title={t('accounts.account.watchlist')} description={t('accounts.account.watchlistDesc')} icon="requests">
@@ -634,6 +648,8 @@
 	.rows { display: contents; }
 	/* Shown-once secrets look the same as on Users and Sign-in: a red edge. */
 	.follows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; min-width: 0; }
+	.follows-find { margin-bottom: 6px; max-width: 320px; }
+	.follows-more { margin-top: 8px; }
 	.follows li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--line); }
 	.follows li a, .follows .wl-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.follows .xs { flex: none; }

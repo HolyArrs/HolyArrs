@@ -81,6 +81,7 @@
 
 	let allJobs = $state(false);
 	let disks = $state<Disk[] | null>(null);
+	let disksFailed = $state(false);
 	let upd = $state<Update | null>(null);
 	let updFailed = $state(false);
 	let srv = $state<Health | null>(null);
@@ -169,7 +170,11 @@
 		if (why === disksFor && Date.now() - disksAt < 60_000) return;
 		disksFor = why;
 		disksAt = Date.now();
-		api.get<{ disks: Disk[] }>('/health/disks').then((d) => (disks = d.disks), () => (disks ??= []));
+		disksFailed = false;
+		api.get<{ disks: Disk[] }>('/health/disks').then(
+			(d) => { disks = d.disks; disksFailed = false; },
+			() => { disksFailed = true; disks ??= []; }
+		);
 	}
 	function loadUpdate() {
 		updFailed = false;
@@ -247,7 +252,7 @@
 				{/if}
 			{/snippet}
 			<section class="sx-sec" aria-labelledby="s-need" data-testid="status-attention">
-				<div class="sx-h"><h2 id="s-need">{t('health.sx.needs')}</h2>{#if checkedWord}<span class="sx-nt">{checkedWord}</span>{/if}</div>
+				<div class="sx-h"><h2 id="s-need">{t('health.sx.needs')}</h2></div>
 				<div class="sx-card">
 					{#each needItems as it (it.row.key)}
 						{@const r = it.row}
@@ -296,6 +301,8 @@
 			<div class="sx-card">
 				{#if disks === null}
 					<div class="sx-row" role="status"><span class="sx-sr">{t('health.sections.loadingStorage')}</span><Skeleton lines={2} /></div>
+				{:else if disksFailed && !disks.length}
+					<div class="sx-row"><div class="sx-tx"><small>{t('health.sections.disksFailed')}</small></div><span class="sx-ac"><button type="button" class="sx-b" onclick={() => loadDisks(`${tab}:${checkRuns}:retry`)}>{t('health.sections.tryAgain')}</button></span></div>
 				{:else if !disks.length}
 					<div class="sx-row"><div class="sx-tx"><small>{t('health.sections.noFolders')}</small></div></div>
 				{:else}
@@ -310,7 +317,11 @@
 							<div class="sx-ac">
 								<div class="sx-dsk">
 									<b>{[d.free_bytes >= 0 ? `${bytes(d.free_bytes)} ${t('health.sections.free')}` : '', d.total_bytes > 0 ? `${t('health.sections.of')} ${bytes(d.total_bytes)}` : ''].filter(Boolean).join(' ')}</b>
-									<i class="sx-bar" class:warn={p !== null && p >= 85} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p ?? undefined} aria-label={t('health.sections.used', { name: d.label || d.path })}><i style:width="{p ?? 0}%"></i></i>
+									{#if p !== null}
+										<i class="sx-bar" class:warn={p >= 85} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p} aria-label={t('health.sections.used', { name: d.label || d.path })}><i style:width="{p}%"></i></i>
+									{:else}
+										<i class="sx-bar" aria-hidden="true"><i style:width="0%"></i></i>
+									{/if}
 								</div>
 							</div>
 						</div>

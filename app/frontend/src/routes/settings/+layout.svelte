@@ -88,10 +88,15 @@
 			arrive();
 			push(workspace, false);
 		} else if (m === 'swap') swap(workspace);
-		// Keep the current capsule in view on narrow screens.
-		const cur = capsRow?.querySelector<HTMLElement>('[aria-current="page"]');
-		cur?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 	}
+	// Keep the current capsule in view on narrow screens (direct load and navigation).
+	$effect(() => {
+		void currentSection?.href;
+		const row = capsRow;
+		if (!row) return;
+		const cur = row.querySelector<HTMLElement>('[aria-current="page"]');
+		cur?.scrollIntoView({ block: 'nearest', inline: 'center' });
+	});
 	// Escape on a page (nothing open, not typing) goes back to the Settings home.
 	function escape(e: KeyboardEvent) {
 		if (e.key !== 'Escape' || e.defaultPrevented || home) return;
@@ -181,7 +186,7 @@
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
 {#if tiles.length && home && backdrop.value === 'posters' && !minimalLook()}
 	<div class="sx-wall" aria-hidden="true" data-poster-wall>
-		<div class="tiles">{#each tiles as src, i (i)}<img {src} alt="" decoding="async" />{/each}</div>
+		<div class="tiles">{#each tiles as src, i (i)}<img {src} alt="" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />{/each}</div>
 		<div class="veil"></div>
 	</div>
 {/if}

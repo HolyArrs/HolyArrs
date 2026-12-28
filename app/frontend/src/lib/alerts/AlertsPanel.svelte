@@ -300,7 +300,7 @@
 	.mono { font-family: ui-monospace, Consolas, monospace; font-weight: 400; color: var(--text-muted); font-size: 12px; }
 	.tlist { display: flex; flex-direction: column; padding: 0 2px; }
 	.lb { padding: 12px 10px 4px; font: var(--t-footnote); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-muted); }
-	.tr { flex: none; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 4px 7px 10px; border-top: 1px solid color-mix(in srgb, var(--text) 5%, transparent); border-radius: 0; }
+	.tr { flex: none; display: flex; align-items: center; gap: 10px; min-height: 42px; padding-block: 7px; padding-inline: 10px 4px; border-top: 1px solid color-mix(in srgb, var(--text) 5%, transparent); border-radius: 0; }
 	.lb + .tr { border-top: 0; }
 	.tr:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
 	.tr.pr { gap: 10px; }
