@@ -13,7 +13,7 @@
 	import { supportLinks } from './support-links.ts';
 	import { nextRun, until } from './schedules.ts';
 	import type { Health } from './types.ts';
-	import { everyKind, needsAttention, nothingLinked, stopped, type StatusGroup, type StatusRow } from './rows.ts';
+	import { everyKind, mergeCopies, needsAttention, nothingLinked, stopped, type StatusGroup, type StatusRow } from './rows.ts';
 	import { api } from '../core/api.ts';
 	import { ago, bytes, date, dateTime } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
@@ -106,26 +106,14 @@
 	const keyKitNote = $derived(libRows.find((r) => r.key === 'backups:key' && r.tone === 'ok' && r.reason)?.reason);
 	const jobs = $derived(groups.find((g) => g.id === 'jobs')?.rows ?? []);
 	const allRows = $derived(groups.flatMap((g) => g.rows));
-	// Several folders that copy instead of hardlink become one row.
-	type Item = { row: StatusRow; merged?: StatusRow[] };
 	const problems = $derived(needsAttention(allRows));
 	// A connection that is trying again by itself is not asking anything of you.
 	const isRetry = (r: StatusRow) => r.word === t('health.run.retrying');
 	const newer = $derived(!!upd?.newer);
 	const retryRows = $derived(problems.filter(isRetry));
 	const dot = ' \u00b7 ';
-	const needItems = $derived.by(() => {
-		// The Update row below says it once, so the health check for it stays out.
-		const rows = problems.filter((r) => !isRetry(r) && !(newer && r.group === 'app'));
-		const cp = rows.filter((r) => r.copies !== undefined);
-		const out: Item[] = [];
-		for (const r of rows) {
-			if (cp.length > 1 && r.copies !== undefined) {
-				if (r === cp[0]) out.push({ row: r, merged: cp });
-			} else out.push({ row: r });
-		}
-		return out;
-	});
+	// The Update row below says it once, so the health check for it stays out.
+	const needItems = $derived(mergeCopies(problems.filter((r) => !isRetry(r) && !(newer && r.group === 'app'))));
 	const needCount = $derived(needItems.length + (newer ? 1 : 0));
 	const firstFix = $derived(needItems.map((i) => i.row.fix).find(Boolean));
 	// The newest time any check ran, said once per section.
