@@ -53,7 +53,7 @@ Only new imports are changed. Files already in the Library stay as they are.
 - Codes for one language are the same: `eng` matches `en`, `fra` matches `fr`.
 - Every language you list must be among the file's audio tracks.
 - A Version with no languages follows the languages its Quality Rules want. For those, a copy with an unlabelled track is left as it is.
-- A file with no audio track at all has none of the languages, so it is not good enough where one is wanted.
+- A file with no audio track at all has none of the languages, so it is not good enough where one is wanted. When only the Quality Rules want a language, a video in your Library with its sound in a file beside it (`Movie.mka` or `Movie.ger.ac3` next to `Movie.mkv`) is left alone.
 - On import, only tracks found in the file count. Release names, subtitles and language tags in a name do not. See [Codecs and media inspection](codecs-inspection.md).
 - The title's original language describes the movie or show. It says nothing about a file's tracks.
 - One file with several languages can meet several Versions. An import still fills only the Version the download was for.

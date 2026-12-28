@@ -59,6 +59,9 @@ func (s *Service) QueueRecheckWantedLanguage(ctx context.Context) error {
 }
 
 func (s *Service) recheckWantedLanguage(ctx context.Context, by domain.Actor) (int, error) {
+	if err := s.noteSoundBeside(ctx, by); err != nil {
+		return 0, err
+	}
 	sets, err := database.Select[mediafiles.PickRules](ctx, s.Store.Read(), "pick_rules", "1=1 ORDER BY id")
 	if err != nil {
 		return 0, err

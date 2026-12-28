@@ -139,9 +139,14 @@ func withAudio(p *releasename.Result, mediaInfo map[string]any, v Version) {
 	}
 }
 
+// SoundBeside is the stored fact that a video in the Library without any audio
+// track has its sound in a file of its own beside it.
+const SoundBeside = "sound_beside"
+
 // NoAudioTrack reports that the stored facts show a file without any audio
 // track. Only a complete read of Matroska or MP4 says so: the AVI and TS
-// readers can miss a track and still call the read complete.
+// readers can miss a track and still call the read complete. A video in the
+// Library with its sound beside it is not without sound.
 func NoAudioTrack(mediaInfo map[string]any) bool {
 	switch mediaInfo["container"] {
 	case "matroska", "webm", "mp4":
@@ -150,7 +155,7 @@ func NoAudioTrack(mediaInfo map[string]any) bool {
 	}
 	// An int fresh from the read, a float64 back from the database.
 	n := mediaInfo["audio_tracks"]
-	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0))
+	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0)) && mediaInfo[SoundBeside] != true
 }
 
 // ReleaseGroup is the release group stored on f ("" when none). What versions
