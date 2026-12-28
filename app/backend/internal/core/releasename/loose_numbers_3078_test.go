@@ -30,7 +30,8 @@ func TestNamesReadLoosely3078(t *testing.T) {
 	}
 	// Names that must stay as they were.
 	for _, name := range []string{"Sister Act 2 1993 1080p BluRay x264-GRP", "[Grp] Sister Act 2 [1080p]", "Show - Act 2 1080p WEB-GRP", "[G].Ben-10-Alien.Force.S01E03.[1080p]",
-		"[Grp].Show.Name.[BD][1080p][x265-10-bit][FLAC]", "[Grp].Show.Name.Hi-10-bit.[1080p]", "[Grp].Show.01-10-Batch.[1080p]", "[Grp].Show.Name.2019-10-Oct.[1080p]", "[Grp] Show - Act 2 (1993) [1080p]"} {
+		"[Grp].Show.Name.[BD][1080p][x265-10-bit][FLAC]", "[Grp].Show.Name.Hi-10-bit.[1080p]", "[Grp].Show.01-10-Batch.[1080p]", "[Grp].Show.Name.2019-10-Oct.[1080p]", "[Grp] Show - Act 2 (1993) [1080p]",
+		"[Grp].Show.OVA-10-The.End.[1080p]", "[Grp].Show.NCOP-10-The.End.[1080p]", "[Grp] Show 2nd Season - Act 2 [1080p]"} {
 		if p := Parse(name, Hints{Show: true}); p.Show != nil && (slices.Equal(p.Show.Episodes, []int{2}) || slices.Contains(p.Show.Absolute, 10)) {
 			t.Errorf("%s: read as %+v", name, *p.Show)
 		}

@@ -83,6 +83,10 @@ func arcReads(t *testing.T, show TitleRef, eps []EpisodeRef) {
 		"[Desu] " + s + "Big Bang Mission S01E12E13 [1080p]":                           "",
 		"[Desu] " + s + "Big Bang Mission S05E01 [1080p]":                              "",
 		"[Desu] " + s + "Big Bang Mission - 3rd Season 01 [1080p]":                     "",
+		"[Desu] " + s + "Big Bang Mission S5 - 05 [1080p]":                            "",
+		"[Desu] " + s + "Big Bang Mission S4 - 01 [1080p]":                            "S04E01",
+		"[Desu] " + s + "Big Bang Mission E12-E13 [1080p]":                            "S04E01 S04E02",
+		"[Desu] " + s + "Big Bang Mission E05-E07 [1080p]":                            "S03E05 S03E06 S03E07",
 		"[Desu] " + s + "Universe Mission - 09 [1080p]":                                "S02E03",
 		"[Desu] " + s + "Universe Mission-01~06 [1080p]":                               "S01E01 S01E02 S01E03 S01E04 S01E05 S01E06",
 	} {
@@ -112,6 +116,9 @@ func TestSeasonMarkAfterName3078(t *testing.T) {
 	for name, want := range map[string]int{
 		"Super Dragon Ball Heroes Big Bang Mission S04E01 1080p":      0,
 		"Super Dragon Ball Heroes Big Bang Mission S01E05 1080p":      3,
+		"Super Dragon Ball Heroes Big Bang Mission S5 - 05 1080p":     0,
+		"Super Dragon Ball Heroes Big Bang Mission S05 - 05 1080p":    0,
+		"Super Dragon Ball Heroes Big Bang Mission S1 - 05 1080p":     3,
 		"Super Dragon Ball Heroes Big Bang Mission S03E05 1080p":      3,
 		"Super Dragon Ball Heroes Universe Creation Arc S02E05 1080p": 3,
 	} {
@@ -163,11 +170,29 @@ func TestNotTheWholeSeason3078(t *testing.T) {
 	lib := []TitleRef{show}
 	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "(01-12) [1080p]": true, "[Batch] [1080p]": true,
 		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
-		"(05) [1080p]": false, "Vol.2 [1080p]": false, "S06 [1080p]": true} { // releases call it season 6
+		"(05) [1080p]": false, "[02v2] [1080p]": false, "No.02 [1080p]": false, "OVA [1080p]": false, "Special [1080p]": false, "The Final Chapters Special 1 [1080p]": false, "Soundtrack [FLAC]": false, "Vol.2 [1080p]": false, "S06 [1080p]": true} { // releases call it season 6
 		p := ParseForLibrary("[Grp] Some Show The Final Season "+rest, releasename.Hints{Show: true}, lib)
 		found, _ := MatchEpisodes(p, OrderAired, []EpisodeRef{{Season: 1, Episode: 1}, {Season: 4, Episode: 1, AltSeason: 6, AltEpisode: 1}, {Season: 5, Episode: 1}})
 		if got := MatchTitle(p, lib).Title != nil && labels(found) == "S04E01"; got != want {
 			t.Errorf("%s: read %v as %+v", rest, got, p.Show)
+		}
+	}
+}
+
+// A season by its running numbers is read when they can't be its own.
+func TestSeasonByRunningNumbers3078(t *testing.T) {
+	show := TitleRef{ID: 1, Name: "Some Show", Kind: "show", SeasonNames: map[int]string{2: "Sky Island", 3: "Rising"}}
+	var eps []EpisodeRef
+	for s, n := range []int{20, 24, 12} {
+		for e := 1; e <= n; e++ {
+			eps = append(eps, EpisodeRef{Season: s + 1, Episode: e, Absolute: len(eps) + 1})
+		}
+	}
+	for name, want := range map[string]int{"Rising (45-56)": 12, "Rising (045-050)": 6, "Rising (Episodes 45-56)": 12, "Rising (40-56)": 0, "Rising (05-08)": 0, "Rising (50-60)": 0,
+		"Sky Island (25-44)": 20, "Sky Island (21-44)": 0} { // 21 to 24 may be its own
+		found, _ := MatchEpisodes(ParseForLibrary("[Grp] Some Show "+name+" [1080p]", releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
+		if len(found) != want {
+			t.Errorf("%s: %s", name, labels(found))
 		}
 	}
 }
@@ -206,6 +231,12 @@ func TestPastTheEnd3078(t *testing.T) {
 		return out
 	}
 	long := list(20, 26)
+	for i := range long {
+		long[i].Absolute = i + 1
+	}
+	if p := releasename.Parse("[G] Show - 08 [1080p]", releasename.Hints{Show: true}); PastTheEnd(p, long[7:8], long, append(list(6), EpisodeRef{Episode: 1}, EpisodeRef{Episode: 2})) || !PastTheEnd(p, long[7:8], long, list(6)) {
+		t.Error("specials numbered on from the last episode")
+	}
 	for _, c := range []struct {
 		name  string
 		other []EpisodeRef

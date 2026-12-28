@@ -108,9 +108,11 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 		name, posted := f.item.Title, f.item.Published
 		mine := []mediafiles.TitleRef{t}
 		byName := mediafiles.MatchRelease(p, mine).Title != nil
-		if !byName && !sameID || byName && p.Year.Value > 0 && t.Year > 0 {
-			return doubt{} // no match, or the year has been checked already
+		if !byName && !sameID {
+			return doubt{}
 		}
+		// The year fits this show; only another show of the same year is left.
+		dated := byName && p.Year.Value > 0 && t.Year > 0
 		if !read {
 			read = true
 			for _, o := range s.otherTitleRefs(ctx, t.ID) {
@@ -145,7 +147,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			}
 		}
 		if mediafiles.MatchTitle(plain, mine).Title == nil {
-			if sameID {
+			if sameID || dated {
 				return doubt{}
 			}
 			if d := twinsID(f.item, plain); d.why != "" {
@@ -190,7 +192,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 				n++
 			}
 		}
-		if !sameID && n == 1 {
+		if !sameID && !dated && n == 1 {
 			return twinsID(f.item, p)
 		}
 		return manyShows(n, p.Title.Value)

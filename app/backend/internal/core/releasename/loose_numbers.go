@@ -18,6 +18,9 @@ var (
 	rePostCounter = regexp.MustCompile(`[\[(]\d{1,4}/\d{1,4}[\])]`)
 	// reYearNext is a year right after a number: "Act 2 (1993)" is a movie.
 	reYearNext   = regexp.MustCompile(`^[\s\[(]*(?:19|20)\d\d\b`)
+	// reExtraEnd is a name that ends in a kind of extra, or in a season: the
+	// number after it is not an episode of the show's first season.
+	reExtraEnd = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|NC?OP|NC?ED|\d(?:st|nd|rd|th)[\s._]+Season)[\s._]*$`)
 	reQuotedFile = regexp.MustCompile(`"([^"]+)\.([A-Za-z0-9]{2,4})"`)
 )
 
@@ -25,7 +28,7 @@ var (
 // "Part 2" is. "Sister Act 2" has no dash before it and stays a title.
 func actNumber(s string, ok bool) (showHit, int, int, bool) {
 	m := reAct.FindStringSubmatchIndex(s)
-	if !ok || m == nil || atoi(s[m[2]:m[3]]) == 0 || reYearNext.MatchString(s[m[3]:]) {
+	if !ok || m == nil || atoi(s[m[2]:m[3]]) == 0 || reYearNext.MatchString(s[m[3]:]) || reExtraEnd.MatchString(s[:m[0]]) {
 		return showHit{}, 0, 0, false
 	}
 	return episodeHit(1, []int{atoi(s[m[2]:m[3]])}), m[0], m[3], true
@@ -39,7 +42,7 @@ func spaceGluedNumber(s string) string {
 		title = s[:i]
 	}
 	m := reGluedNumber.FindStringSubmatchIndex(title)
-	if m == nil || tagNumbers[atoi(title[m[4]:m[5]])] || HasTag(title[:m[3]]) || strings.HasPrefix(strings.ToLower(title[m[8]:]), "bit") {
+	if m == nil || tagNumbers[atoi(title[m[4]:m[5]])] || HasTag(title[:m[3]]) || reExtraEnd.MatchString(title[:m[3]]) || strings.HasPrefix(strings.ToLower(title[m[8]:]), "bit") {
 		return s
 	}
 	end := m[5]

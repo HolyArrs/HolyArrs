@@ -232,7 +232,8 @@ type ShowNumbers struct {
 	// so it is the show's own season, however releases number it.
 	SeasonByName bool `json:"-"`
 	// SeasonGiven is another season number beside that name ("Show Rising
-	// S05"): it must be the one releases use for the season named.
+	// S05"): it must be the one releases use for the season named. Beside
+	// running numbers it is the season named, which must have all of them.
 	SeasonGiven int `json:"-"`
 }
 

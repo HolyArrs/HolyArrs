@@ -260,6 +260,22 @@ func TestNamesakeWithShorterSeasons(t *testing.T) {
 	}
 }
 
+// Two shows of one name and one year: the year settles nothing, the id and the
+// episode's name do.
+func TestNamesakeOfTheSameYear(t *testing.T) {
+	ours := [3]string{"One Morning in Copper Valley", "Two Mornings in Copper Valley", "Three Mornings in Copper Valley"}
+	f, sr, set := twoShows(t, ours, [3]string{"A Long Day Out", "Another Day Out Walking", "The Last Day Out"})
+	exec(t, f.fixture, "UPDATE titles SET year = 2015 WHERE year = 2001")
+	for name, waits := range map[string]bool{"Another.Day.Out.Walking": true, "Two.Mornings.in.Copper.Valley": false, "1080p": false} {
+		if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley.2015.S01E02." + name + ".WEB-DL.H.264-JOD"}}); (got != "") != waits {
+			t.Errorf("%s: %q", name, got)
+		}
+	}
+	if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley.2015.S01E02.1080p.WEB-DL.H.264-JOD", TVDB: 777}}); got == "" {
+		t.Error("the other show's id was not seen")
+	}
+}
+
 // The other show's id counts too when the release goes by a name only the
 // show searched has.
 func TestOtherShowsIDUnderOwnName(t *testing.T) {

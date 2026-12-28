@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"regexp"
 	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -171,6 +172,12 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	// Both readings must agree on the numbers: "Show Rising 2 - 05" is not
 	// episodes 2 to 5.
 	if sh != nil && !slices.EqualFunc(slices.Concat(sh.Episodes, sh.Absolute), read.Show.Episodes, func(a, b int) bool { return a == b+n.before }) {
+		switch {
+		case n.stated && rangeOfEpisodes.MatchString(name):
+			r.read, r.stated = read, true // "E12-E13"
+		case n.stated:
+			r.read, r.stated = noNumbers(r.plain), true
+		}
 		return r
 	}
 	read.Original = file
@@ -212,6 +219,8 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	}
 	return r
 }
+
+var rangeOfEpisodes = regexp.MustCompile(`(?i)\bE\d{1,3}\s*[-–~]\s*E\d`)
 
 // sameSeason says the season a file gives by number is the one it gives by
 // name, as the show numbers it or as release names do.

@@ -51,8 +51,13 @@ var (
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
 	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
 	actNamed     = regexp.MustCompile(`(?i)-\s+Act\s?\d{1,2}\b`)
-	// Some of the season only: "Part 2", "Vol 2", "(05)" or "(05-08)".
-	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt|Cour|Vol(?:ume)?)[\s._]*\d{1,2}\b|[\[(]\s*\d{1,2}\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
+	// Some of the season only: "Part 2", "Vol 2", "(05)" or
+	// "(05-08)"; or none of it: "OVA", "Special 1", "Soundtrack".
+	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt|Cour|Vol(?:ume)?|No)[\s._]*\d{1,2}\b|(?:OVA|OAD|SP\d*|Special|OST|Soundtrack|NCOP|NCED)\b|(?:[\p{L}']+[\s._]+){1,3}Special[\s._]*\d|[\[(]\s*\d{1,2}(?:v\d)?\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
+	// "(121-180)" and "(Episodes 121-180)": a season by its running numbers.
+	runningRange = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]\s*(?:(?:Episodes?|Eps?)[\s._]*)?0*(\d{2,3})\s*[-–~]\s*0*(\d{2,3})\s*[\])]`)
+	// "S5 - 05" is "S05E05".
+	dashedMark = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\s+-\s+(\d{1,3})\b`)
 	seasonOnly   = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
 	// A number or a season mark right after the name: "[05]", "1x05", "S04", "(12-19)".
 	numberNext = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]?\s*(?:s|season)?[\s._]*\d{1,3}\b`)
@@ -181,6 +186,15 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 	if !ok {
 		return namedReading{}, false
 	}
+	if m := runningRange.FindStringSubmatch(name[ns.end:]); m != nil && m[1] != "1" && m[1] != "01" && ns.alone() && !ns.typed {
+		read := releasename.Parse(fmt.Sprintf("%s- %s-%s %s", name[:ns.start], m[1], m[2], name[ns.end+len(m[0]):]), h)
+		if t := MatchTitle(read, lib).Title; t != nil && t.ID == ns.title.ID && read.Show != nil && len(read.Show.Absolute) > 1 {
+			show := *read.Show
+			show.SeasonGiven = ns.counts[0].season
+			read.Original, read.Show = name, &show
+			return namedReading{read: read, show: t.ID}, true
+		}
+	}
 	written, seasons, before := seasonNameRewritten(name, ns)
 	given := 0 // the season number a pack has beside the name
 	if m := seasonOnly.FindStringSubmatch(name[ns.end:]); m != nil {
@@ -296,6 +310,9 @@ func seasonNameRewritten(name string, ns namedSeason) (string, []int, int) {
 			return name, nil, 0
 		}
 		rest = rest[len(m[0]):] // "- 3rd Season 01-03" of the third season
+	}
+	if m := dashedMark.FindStringSubmatch(rest); m != nil {
+		rest = " S" + m[1] + "E" + m[2] + rest[len(m[0]):]
 	}
 	if m := partOfSeason.FindStringSubmatch(rest); m != nil {
 		// "Part 1 (Episodes 1-6)" and "(Episodes 7-12)" are not the whole

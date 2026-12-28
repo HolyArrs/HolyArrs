@@ -99,7 +99,8 @@ func hasLatin(s string) bool {
 func PastTheEnd(p releasename.Result, found, eps, other []EpisodeRef) bool {
 	total, last := 0, ""
 	for _, e := range other {
-		if e.Season > 0 {
+		// Groups number specials on from the last episode.
+		if e.Season > 0 || p.Kind.Value == releasename.KindAbsolute {
 			total++
 			last = max(last, e.AirDay)
 		}

@@ -148,6 +148,12 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 			}
 			out = append(out, eps[i])
 		}
+		// "Rising (07-12)" may also be the season's own seventh to twelfth.
+		if g := sh.SeasonGiven; g > 0 && slices.ContainsFunc(append(slices.Clone(out), eps...), func(e EpisodeRef) bool {
+			return e.Season != g && slices.Contains(sh.Absolute, e.Absolute) || e.Season == g && e.Absolute != e.Episode && slices.Contains(sh.Absolute, e.Episode)
+		}) {
+			return nil, fmt.Sprintf("the numbers may not be running numbers of season %d", g)
+		}
 		if len(missing) > 0 {
 			return nil, "no episode has the running number " + strings.Join(missing, ", ")
 		}
