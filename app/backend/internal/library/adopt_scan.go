@@ -241,7 +241,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	for _, f := range files {
 		s.lockFree("looking")
 		knownPaths[strings.ToLower(f.RelativePath)] = true
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		fi, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			_, stored, err := s.inspectFile(ctx, lf, f, backfill, originals[f.VersionID], by)
@@ -250,6 +250,13 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			}
 			if stored && backfill {
 				(*backfillLeft)--
+			}
+		}
+		if lf.Kind == "music" && statErr == nil {
+			if info := changedMusicFacts(lf.Path, f, fi); info != nil {
+				if err := s.updateMusicFile(ctx, f.ID, info, by); err != nil {
+					return err
+				}
 			}
 		}
 		if f.State == "present" {
