@@ -58,7 +58,7 @@ var (
 	runningRange = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]\s*(?:(?:Episodes?|Eps?)[\s._]*)?0*(\d{2,3})\s*[-–~]\s*0*(\d{2,3})\s*[\])]`)
 	// "S5 - 05" is "S05E05".
 	dashedMark = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\s+-\s+(\d{1,3})\b`)
-	seasonOnly   = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
+	seasonOnly = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
 	// A number or a season mark right after the name: "[05]", "1x05", "S04", "(12-19)".
 	numberNext = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]?\s*(?:s|season)?[\s._]*\d{1,3}\b`)
 	// A half number ("03.5", "03.5v2") is a recap between two episodes, not the

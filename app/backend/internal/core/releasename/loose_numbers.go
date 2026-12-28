@@ -17,10 +17,10 @@ var (
 	// rePostCounter is the file counter of a Usenet subject: "[1/8]", "(01/13)".
 	rePostCounter = regexp.MustCompile(`[\[(]\d{1,4}/\d{1,4}[\])]`)
 	// reYearNext is a year right after a number: "Act 2 (1993)" is a movie.
-	reYearNext   = regexp.MustCompile(`^[\s\[(]*(?:19|20)\d\d\b`)
+	reYearNext = regexp.MustCompile(`^[\s\[(]*(?:19|20)\d\d\b`)
 	// reExtraEnd is a name that ends in a kind of extra, or in a season: the
 	// number after it is not an episode of the show's first season.
-	reExtraEnd = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|NC?OP|NC?ED|\d(?:st|nd|rd|th)[\s._]+Season)[\s._]*$`)
+	reExtraEnd   = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|NC?OP|NC?ED|\d(?:st|nd|rd|th)[\s._]+Season)[\s._]*$`)
 	reQuotedFile = regexp.MustCompile(`"([^"]+)\.([A-Za-z0-9]{2,4})"`)
 )
 

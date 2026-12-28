@@ -107,7 +107,7 @@ Included bool `db:"included"`
 UserRemoved bool `db:"user_removed"`
 UserIncluded bool `db:"user_included"`
 Disambiguation *string `db:"disambiguation"`
-OtherNames []string `db:"other_names,json"`
+OtherNames []SeasonWord `db:"other_names,json"`
 == Numbers
 Season *int `json:"season,omitempty"`
 Episode *int `json:"episode,omitempty"`
@@ -182,6 +182,7 @@ ReplacesFileID *int64 `json:"replaces_file_id,omitempty"`
 Confidence float64 `json:"confidence"`
 Why []string `json:"why"`
 Unmatched bool `json:"unmatched,omitempty"`
+Unread bool `json:"unread,omitempty"`
 == PlaceResult
 SourceFile string `json:"source_file"`
 Outcome string `json:"outcome"`
