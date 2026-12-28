@@ -57,7 +57,7 @@ func TestSeasonNames3078(t *testing.T) {
 		"[Desu] Super Dragon Ball Heroes Universe Mission-09v2 [1080p]":                                               {heroes(), releasename.KindAbsolute, 0, []int{9}},
 		"[Desu] Super Dragon Ball Heroes Universe Mission-01~06 [1080p]":                                              {heroes(), releasename.KindMultiEpisode, 2, []int{1, 2, 3, 4, 5, 6}},
 		"[Desu] Super Dragon Ball Heroes - Conflict Arc (1080p)":                                                      {heroes(), releasename.KindSeasonPack, 4, nil},
-		"[Desu] Super Dragon Ball Heroes - Conflict Arc (Episodes 1-13) (1080p)":                                      {heroes(), releasename.KindSeasonPack, 4, nil},
+		"[Desu] Super Dragon Ball Heroes - Conflict Arc (Episodes 1-13) (1080p)":                                      {heroes(), releasename.KindMultiEpisode, 4, []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}},
 		`[1/8] "[Tsundere] Tales of Symphonia ~ Tethe'alla Arc - 02 [BDRip h264 1920x1080 10bit FLAC][D76334CE].mkv"`: {symphoniaArc(), releasename.KindEpisode, 2, []int{2}},
 		"[Tsundere] Tales of Symphonia ~ Tethealla Arc - 01v2 [BDRip h264 1920x1080 10bit FLAC][57648F61]":            {symphoniaArc(), releasename.KindEpisode, 2, []int{1}},
 		"Tales.of.Symphonia.Tethealla.02.1080p.BluRay.x264-GRP":                                                       {symphoniaArc(), releasename.KindEpisode, 2, []int{2}},
@@ -148,6 +148,16 @@ func TestCleanSeasonWords(t *testing.T) {
 		if got, ok := CleanSeasonWords([]SeasonWord{{"Universe Mission", c.first}}, c.season, show, parts); ok != c.ok {
 			t.Errorf("season %d from %d: %v %v", c.season, c.first, got, ok)
 		}
+	}
+	// The details source's own name for the later season gives way to what the
+	// person said of it.
+	own := []Part{season(1, "Season 1"), season(2, "Universe Mission")}
+	if _, ok := CleanSeasonWords(seasonWords("Universe Mission"), 1, show, own); ok {
+		t.Error("two seasons were given one name from 1")
+	}
+	own[1].OtherNames = []SeasonWord{{"Universe Mission", 7}}
+	if _, ok := CleanSeasonWords(seasonWords("Universe Mission"), 1, show, own); !ok {
+		t.Error("the first season of the arc was refused")
 	}
 	if _, ok := CleanSeasonWords(seasonWords("one", "two", "three", "four"), 3, show, parts); ok {
 		t.Error("four names were taken")

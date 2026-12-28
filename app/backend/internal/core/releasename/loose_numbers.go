@@ -20,7 +20,7 @@ var (
 	reYearNext = regexp.MustCompile(`^[\s\[(]*(?:19|20)\d\d\b`)
 	// reExtraEnd is a name that ends in a kind of extra, or in a season: the
 	// number after it is not an episode of the show's first season.
-	reExtraEnd   = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|NC?OP|NC?ED|\d(?:st|nd|rd|th)[\s._]+Season)[\s._]*$`)
+	reExtraEnd   = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|(?:NC)?OP|(?:NC)?ED|PV|CM|Menu|II|III|IV|(?:\d(?:st|nd|rd|th)|Second|Third|Fourth|Final)[\s._]+Season)[\s._]*$`)
 	reQuotedFile = regexp.MustCompile(`"([^"]+)\.([A-Za-z0-9]{2,4})"`)
 )
 

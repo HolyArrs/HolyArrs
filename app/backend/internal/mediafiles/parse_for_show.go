@@ -165,6 +165,11 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		r.read, r.stated = noNumbers(r.plain), true
 		return r
 	}
+	if ok && n.stated && isPack(n.read) && sh != nil && len(sh.Episodes)+len(sh.Absolute) > 0 {
+		// The name gives no number of its season, so what else reads as one is not.
+		r.read, r.stated = noNumbers(r.plain), true
+		return r
+	}
 	read := n.read
 	if !ok || isPack(read) || len(read.Show.Seasons) != 1 || len(read.Show.Episodes) == 0 {
 		return r

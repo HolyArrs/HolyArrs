@@ -172,6 +172,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			if mediafiles.MatchRelease(p, []mediafiles.TitleRef{o}).Title == nil || postedBefore(posted, o) {
 				continue
 			}
+			notOurs := false // its episode name is not that of our episode
 			if _, usable := mediafiles.EpisodeNamed(p, nil); usable {
 				theirs, _ := mediafiles.EpisodeNamed(p, episodesOf(o.ID))
 				ours, _ := mediafiles.EpisodeNamed(p, episodesOf(t.ID))
@@ -183,12 +184,13 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 				if ours.Fits && !theirs.Maybe && (!ours.Moved || theirs.Known && !idIsOther(t.SourceIDs, o.SourceIDs, f.item)) {
 					continue
 				}
+				notOurs = ours.Known && !ours.Maybe
 			}
 			switch {
 			case sameID:
 			case idIsOther(t.SourceIDs, o.SourceIDs, f.item):
 				return doubt{sourceIDRule, "the Source's id for it is that of " + showLabel(o)}
-			case mediafiles.CouldBeShow(p, t, o, posted) && !tooLate(p, o):
+			case mediafiles.CouldBeShow(p, t, o, posted) && (notOurs || !tooLate(p, o)):
 				n++
 			}
 		}

@@ -16,10 +16,12 @@ import (
 // tells shows of the same name apart.
 func matchShow(p releasename.Result, cands []*TitleRef) Match {
 	if p.Year.Value > 0 {
-		for _, t := range cands {
-			if t.Year == p.Year.Value {
-				return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s (%d) by clean name and year", t.Name, t.Year)}
-			}
+		// Two of one name and year stay open.
+		same := slices.DeleteFunc(slices.Clone(cands), func(t *TitleRef) bool { return t.Year != p.Year.Value })
+		if len(same) > 1 {
+			cands = same
+		} else if len(same) == 1 {
+			return Match{Title: same[0], Conf: releasename.Sure, Detail: fmt.Sprintf("%s (%d) by clean name and year", same[0].Name, same[0].Year)}
 		}
 	}
 	if len(cands) == 1 {

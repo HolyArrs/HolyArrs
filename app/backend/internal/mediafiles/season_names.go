@@ -42,7 +42,7 @@ var (
 	seasonMark = regexp.MustCompile(`^[\s._\-–]*[Ss](\d{1,2})([Ee]0*(\d{1,3}))`)
 	// Episode numbers right after the name: "01", "01v2", "1-6", "01 ~ 06", "01   03".
 	// Three digits at most, so a year or a size ("1080p") is never one.
-	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?i:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?i:e|ep)?\s*(\d{1,3})|\s+(\d{1,3})\b)?([vV][0-4])?(?:\b|$)`)
+	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?i:e|eps?|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?i:e|ep)?\s*(\d{1,3})|\s+(\d{1,3})\b)?([vV][0-4])?(?:\b|$)`)
 	gluedNumber  = regexp.MustCompile(`^\s*-(\d{1,3})(?:[vV]\d)?(?:[\s._\[(]|$)`)
 	mayBeGlued   = regexp.MustCompile(`[\p{L}\p{N}]\s*-\d{1,3}(?:[vV]\d)?(?:[\s._\[(]|$)`)
 	endsInExt    = regexp.MustCompile(`^\.[A-Za-z]\w{1,3}$`)
@@ -53,9 +53,11 @@ var (
 	actNamed     = regexp.MustCompile(`(?i)-\s+Act\s?\d{1,2}\b`)
 	// Some of the season only: "Part 2", "Vol 2", "(05)" or
 	// "(05-08)"; or none of it: "OVA", "Special 1", "Soundtrack".
-	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt|Cour|Vol(?:ume)?|No)[\s._]*\d{1,2}\b|(?:OVA|OAD|SP\d*|Special|OST|Soundtrack|NCOP|NCED)\b|(?:[\p{L}']+[\s._]+){1,3}Special[\s._]*\d|[\[(]\s*\d{1,2}(?:v\d)?\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
+	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Parts?|Pt|Cour|Vol(?:ume)?|No)[\s._]*(?:\d{1,2}|[IVX]{1,4}|One|Two|Three|Four)\b|\d(?:st|nd|rd|th)[\s._]+(?:Cour|Half)\b|(?:OVA|OAD|SP\d*|Specials?|Bonus|OST|Soundtrack|NC(?:OP|ED)\d*)\b|(?:[\p{L}']+[\s._]+){1,3}Special[\s._]*\d|[\[(]\s*\d{1,2}(?:v\d)?\s*[\])]|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
 	// "(121-180)" and "(Episodes 121-180)": a season by its running numbers.
 	runningRange = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]\s*(?:(?:Episodes?|Eps?)[\s._]*)?0*(\d{2,3})\s*[-–~]\s*0*(\d{2,3})\s*[\])]`)
+	// "(01-12)" and "(Episodes 1-6)": the season's own, from its start.
+	fromStart = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]\s*(?:(?:Episodes?|Eps?)[\s._]*)?0*1\s*[-–~]\s*0*(\d{1,3})\s*[\])]`)
 	// "S5 - 05" is "S05E05".
 	dashedMark = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\s+-\s+(\d{1,3})\b`)
 	seasonOnly = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
@@ -187,7 +189,14 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 		return namedReading{}, false
 	}
 	if m := runningRange.FindStringSubmatch(name[ns.end:]); m != nil && m[1] != "1" && m[1] != "01" && ns.alone() && !ns.typed {
-		read := releasename.Parse(fmt.Sprintf("%s- %s-%s %s", name[:ns.start], m[1], m[2], name[ns.end+len(m[0]):]), h)
+		front := name[:ns.start]
+		if ns.from == 0 { // running numbers are read after a [group] only
+			front = "[x] " + strings.ReplaceAll(front, ".", " ")
+		}
+		read := releasename.Parse(fmt.Sprintf("%s- %s-%s %s", front, m[1], m[2], name[ns.end+len(m[0]):]), h)
+		if ns.from == 0 {
+			read.Group = releasename.Parse(name, h).Group
+		}
 		if t := MatchTitle(read, lib).Title; t != nil && t.ID == ns.title.ID && read.Show != nil && len(read.Show.Absolute) > 1 {
 			show := *read.Show
 			show.SeasonGiven = ns.counts[0].season
@@ -319,6 +328,11 @@ func seasonNameRewritten(name string, ns namedSeason) (string, []int, int) {
 		// season, and whether they count from its start is not known.
 		if n, _ := strconv.Atoi(m[2]); m[1] != "" || n != 1 || !ns.alone() {
 			return name, nil, 0
+		}
+	}
+	if m := fromStart.FindStringSubmatch(rest); m != nil && ns.alone() {
+		if to, _ := strconv.Atoi(m[1]); to > 1 {
+			return fmt.Sprintf("%sS%02dE01-E%02d %s", head, only, to, rest[len(m[0]):]), []int{only}, 0
 		}
 	}
 	if someOfSeason.MatchString(rest) {

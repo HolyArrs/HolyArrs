@@ -136,6 +136,9 @@ func CleanSeasonWords(in []SeasonWord, number int, show TitleRef, parts []Part) 
 			return nil, false
 		}
 		for o := range show.namesOfSeasons() {
+			if !o.typed && slices.ContainsFunc(show.SeasonWords[o.season], func(w SeasonWord) bool { return sameSeasonName(w.Name, o.Name) }) {
+				continue // the person said at which number it starts there
+			}
 			if from := max(o.First, 1); o.season != number && sameSeasonName(o.Name, name) && (from == first || (o.season < number) != (from < first)) {
 				return nil, false
 			}

@@ -19,7 +19,8 @@ import (
 // of other's starts that way ("Innocent" beside "The Innocent"). A Release
 // posted before other began is not other's.
 func CouldBeShow(p releasename.Result, t, other TitleRef, posted time.Time) bool {
-	if p.Year.Value > 0 && t.Year > 0 || other.Year > 0 && !posted.IsZero() && posted.Year() < other.Year {
+	sameYear := p.Year.Value == t.Year && other.Year == t.Year // the year tells nothing then
+	if p.Year.Value > 0 && t.Year > 0 && !sameYear || other.Year > 0 && !posted.IsZero() && posted.Year() < other.Year {
 		return false
 	}
 	if MatchRelease(p, []TitleRef{other}).Title == nil {
@@ -95,7 +96,7 @@ func hasLatin(s string) bool {
 // PastTheEnd says a Release of the episodes found of one show can't be of
 // another that is over: it has no episode of those numbers, and they come later
 // in their show than it has episodes at all, so numbering its seasons another
-// way doesn't give it one either. A day counts when it is after its last one.
+// way doesn't give it one either (only splitting its episodes would). A day counts when it is after its last one.
 func PastTheEnd(p releasename.Result, found, eps, other []EpisodeRef) bool {
 	total, last := 0, ""
 	for _, e := range other {

@@ -168,8 +168,8 @@ func TestNotTheWholeSeason3078(t *testing.T) {
 	show := TitleRef{ID: 1, Name: "Some Show", Kind: "show"}
 	show.NameSeasons([]Part{season(1, "Season 1"), season(4, "Some Show: The Final Season")})
 	lib := []TitleRef{show}
-	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "(01-12) [1080p]": true, "[Batch] [1080p]": true,
-		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
+	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "[Batch] [1080p]": true,
+		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "Part II [1080p]": false, "Part Two [1080p]": false, "2nd Cour [1080p]": false, "NCOP1 [1080p]": false, "Specials [1080p]": false, "Bonus Features [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
 		"(05) [1080p]": false, "[02v2] [1080p]": false, "No.02 [1080p]": false, "OVA [1080p]": false, "Special [1080p]": false, "The Final Chapters Special 1 [1080p]": false, "Soundtrack [FLAC]": false, "Vol.2 [1080p]": false, "S06 [1080p]": true} { // releases call it season 6
 		p := ParseForLibrary("[Grp] Some Show The Final Season "+rest, releasename.Hints{Show: true}, lib)
 		found, _ := MatchEpisodes(p, OrderAired, []EpisodeRef{{Season: 1, Episode: 1}, {Season: 4, Episode: 1, AltSeason: 6, AltEpisode: 1}, {Season: 5, Episode: 1}})
@@ -188,11 +188,17 @@ func TestSeasonByRunningNumbers3078(t *testing.T) {
 			eps = append(eps, EpisodeRef{Season: s + 1, Episode: e, Absolute: len(eps) + 1})
 		}
 	}
-	for name, want := range map[string]int{"Rising (45-56)": 12, "Rising (045-050)": 6, "Rising (Episodes 45-56)": 12, "Rising (40-56)": 0, "Rising (05-08)": 0, "Rising (50-60)": 0,
+	for name, want := range map[string]int{"Rising (45-56)": 12, "Rising (045-050)": 6, "Rising (Episodes 45-56)": 12, "Rising (40-56)": 0, "Rising (05-08)": 0, "Rising (01-12)": 12, "Rising (Episodes 1-6)": 6, "Rising Eps 7-12": 6, "Rising (50-60)": 0,
 		"Sky Island (25-44)": 20, "Sky Island (21-44)": 0} { // 21 to 24 may be its own
 		found, _ := MatchEpisodes(ParseForLibrary("[Grp] Some Show "+name+" [1080p]", releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
 		if len(found) != want {
 			t.Errorf("%s: %s", name, labels(found))
+		}
+		if strings.Contains(name, "(45") {
+			p := ParseForLibrary("Some.Show.Rising.(45-56).1080p.WEB-GRP", releasename.Hints{Show: true}, []TitleRef{show})
+			if found, _ := MatchEpisodes(p, OrderAired, eps); len(found) != 12 || p.Group.Value != "GRP" {
+				t.Errorf("with no group in front: %s, group %q", labels(found), p.Group.Value)
+			}
 		}
 	}
 }

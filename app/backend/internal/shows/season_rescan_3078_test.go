@@ -28,7 +28,10 @@ func TestFolderScanReadsSeasonWords(t *testing.T) {
 				}
 			}
 			for file, want := range map[string]string{"- 05": "[[3 5]]", "- 12": "[[4 1]]", "S01E05": "[[3 5]]", "S03E05": "[[3 5]]", "S04E01": "[[4 1]]",
-				"- 20": "[]", "- 11-12": "[]", "[05]": "[]", "1x05": "[]", "OVA - 01": "[]"} {
+				"- 20": "[]", "- 11-12": "[]", "[05]": "[]", "1x05": "[]", "OVA - 01": "[]", "Part II": "[]", "S5 - 05": "[]"} {
+				if alt && file == "S5 - 05" {
+					want = "[[4 5]]" // releases call season 4 so here
+				}
 				vids := []library.AdoptVideo{{Path: "Some Heroes/[Desu] Some Heroes Big Bang Mission " + file + " [1080p].mkv", Size: 1}}
 				if got := fmt.Sprint(mapEpisodeFiles(vids, sh, "aired")[0].Keys); got != want {
 					t.Errorf("%s, numbered another way %v, %s: %s, want %s", src, alt, file, got, want)

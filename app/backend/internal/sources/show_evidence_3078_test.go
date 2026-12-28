@@ -135,6 +135,8 @@ func TestFeedTellsNamesakesByID(t *testing.T) {
 		{ID: 1, Name: "Copper Valley", Year: 2015, Kind: "show", SourceIDs: map[string]string{"tvdb": "4242", "imdb": "tt0123"}},
 		{ID: 2, Name: "Copper Valley", Year: 2001, Kind: "show", SourceIDs: map[string]string{"tvdb": "777"}},
 		{ID: 3, Name: "Other Hills", Year: 2001, Kind: "show", SourceIDs: map[string]string{"tvdb": "888"}},
+		{ID: 4, Name: "Twin Hills", Year: 2010, Kind: "show", SourceIDs: map[string]string{"tvdb": "998"}},
+		{ID: 5, Name: "Twin Hills", Year: 2010, Kind: "show", SourceIDs: map[string]string{"tvdb": "999"}},
 	}
 	for _, c := range []struct {
 		it   Item
@@ -145,6 +147,8 @@ func TestFeedTellsNamesakesByID(t *testing.T) {
 		{Item{Title: "Copper.Valley.S01E02.1080p.WEB-JOD", IMDb: "123"}, 1},
 		{Item{Title: "Copper.Valley.S01E02.1080p.WEB-JOD", TVDB: 888}, 0},
 		{Item{Title: "Copper.Valley.2001.S01E02.1080p.WEB-JOD", TVDB: 4242}, 2},
+		{Item{Title: "Twin.Hills.2010.S01E02.1080p.WEB-JOD", TVDB: 999}, 5},
+		{Item{Title: "Twin.Hills.2010.S01E02.1080p.WEB-JOD"}, 0},
 		{Item{Title: "Something.Else.S01E02.1080p.WEB-JOD", TVDB: 777}, 0},
 	} {
 		got := int64(0)
@@ -266,13 +270,25 @@ func TestNamesakeOfTheSameYear(t *testing.T) {
 	ours := [3]string{"One Morning in Copper Valley", "Two Mornings in Copper Valley", "Three Mornings in Copper Valley"}
 	f, sr, set := twoShows(t, ours, [3]string{"A Long Day Out", "Another Day Out Walking", "The Last Day Out"})
 	exec(t, f.fixture, "UPDATE titles SET year = 2015 WHERE year = 2001")
-	for name, waits := range map[string]bool{"Another.Day.Out.Walking": true, "Two.Mornings.in.Copper.Valley": false, "1080p": false} {
+	for name, waits := range map[string]bool{"Another.Day.Out.Walking": true, "Two.Mornings.in.Copper.Valley": false, "1080p": true} {
 		if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley.2015.S01E02." + name + ".WEB-DL.H.264-JOD"}}); (got != "") != waits {
 			t.Errorf("%s: %q", name, got)
 		}
 	}
 	if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley.2015.S01E02.1080p.WEB-DL.H.264-JOD", TVDB: 777}}); got == "" {
 		t.Error("the other show's id was not seen")
+	}
+}
+
+// A finished show released with its double episodes split may go past its own
+// count: the name that fits no episode of the show searched makes it wait.
+func TestNamesakeWithSplitEpisodes(t *testing.T) {
+	names := [3]string{"One Morning in Copper Valley", "Two Mornings in Copper Valley", "Three Mornings in Copper Valley"}
+	_, sr, set := twoShows(t, names, [3]string{"A Long Day Out / Another Day", "The Lost Dog Returns / Copper Snow", ""})
+	for name, waits := range map[string]bool{"The.Lost.Dog.Returns.1080p": true, "Three.Mornings.in.Copper.Valley.1080p": false, "1080p": false} {
+		if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley.S01E03." + name + ".WEB-DL.H.264-JOD"}}); (got != "") != waits {
+			t.Errorf("%s: %q", name, got)
+		}
 	}
 }
 
