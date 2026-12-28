@@ -338,12 +338,12 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 	// Listing the Library folder can be slow, so it is done before taking
 	// the writer; which folders are taken is still checked inside the write.
 	adopts := opt.Adopt != nil && opt.Adopt.FolderName != ""
-	var onDisk FolderList
+	var onDisk ArtistFolderList
 	if !adopts {
 		if err := refuseArtist(ctx, db, a.MBID, mbid); err != nil {
 			return 0, 0, err
 		}
-		onDisk = listForAdd(lf.Path, mediafiles.ArtistFolder(ns, mediafiles.TrackFacts{Artist: a.Name}))
+		onDisk = listForArtist(ctx, lf.Path, mediafiles.ArtistFolder(ns, mediafiles.TrackFacts{Artist: a.Name}), a.Name, [2]string{a.MBID, mbid}, ns.MusicReadTags)
 	}
 	now := s.now()
 	var t mediafiles.Title
@@ -398,7 +398,7 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 			// A folder for this artist already on disk under a slightly different
 			// name is used as is, so the scan after the add finds its files.
 			var err error
-			if v.FolderName, err = onDisk.FindForArtist(ctx, tx, lf.ID, &t, [2]string{a.MBID, mbid}); err != nil {
+			if v.FolderName, err = onDisk.FindForArtist(ctx, tx, lf.ID, &t); err != nil {
 				return err
 			}
 		}

@@ -7,6 +7,9 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+	"unicode"
+
+	"golang.org/x/text/unicode/norm"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -133,14 +136,42 @@ func (l FolderList) FindForAdd(ctx context.Context, q database.Lister, lfID int6
 	return find(names), nil
 }
 
-// FindForArtist is FindForAdd for an artist, known by either of mbids. It is
-// stricter: no year tells artists apart, so "Beat" is not "The Beat", nor is
-// "Nirvana (UK)" "Nirvana". Only a folder that a deleted copy of the artist had,
-// and nobody else has, may differ as much as a movie's.
-func (l FolderList) FindForArtist(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title, mbids [2]string) (string, error) {
+// ArtistFolderList is a FolderList for an artist, known by either of mbids.
+type ArtistFolderList struct {
+	FolderList
+	name   string
+	mbids  [2]string
+	there  bool            // the folder wanted is on disk, as a folder or a link
+	theirs map[string]bool // folders with a similar name whose files are another artist's
+}
+
+// listForArtist is ListFolders for an artist. With readTags, the few folders
+// with a similar name have some files' tags read, so this too comes before the
+// database write.
+func listForArtist(ctx context.Context, root, want, name string, mbids [2]string, readTags bool) ArtistFolderList {
+	l := ArtistFolderList{FolderList: listForAdd(root, want), name: name, mbids: mbids, theirs: map[string]bool{}}
+	_, err := os.Lstat(filepath.Join(root, want))
+	l.there = err == nil
+	for _, d := range l.names {
+		if l.similar(d) && !sameFolderName(d, l.base, l.fold) {
+			l.theirs[d] = otherArtistsFolder(ctx, root, d, name, mbids, readTags)
+		}
+	}
+	return l
+}
+
+func (l ArtistFolderList) similar(dir string) bool {
+	return !strings.HasPrefix(dir, ".") && !NasSystemDir(dir) && (sameArtistFolder(dir, l.name) || sameArtistFolder(dir, l.base))
+}
+
+// FindForArtist is FindForAdd for an artist. It is stricter: no year tells
+// artists apart, so "Beat" is not "The Beat", nor is "Nirvana (UK)" "Nirvana".
+// Only a folder that a deleted copy of the artist had, and nobody else has, may
+// differ as much as a movie's.
+func (l ArtistFolderList) FindForArtist(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title) (string, error) {
 	rows, err := q.QueryContext(ctx, `SELECT v.folder_name, t.kind = 'artist' AND t.state = 'removed' AND v.is_main = 1 AND v.shared_folder = 0
 		AND (COALESCE(json_extract(t.source_ids, '$.musicbrainz'), '') IN (?2, ?3) OR `+wasHas("?2")+` OR `+wasHas("?3")+`)
-		FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ?1`, lfID, mbids[0], mbids[1])
+		FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ?1`, lfID, l.mbids[0], l.mbids[1])
 	if err != nil {
 		return "", err
 	}
@@ -155,32 +186,32 @@ func (l FolderList) FindForArtist(ctx context.Context, q database.Lister, lfID i
 		k := FolderKey(name, l.fold)
 		before, seen := had[k]
 		had[k] = own && (before || !seen)
+		// A folder that holds a title's folder is no artist's own.
+		for up := path.Dir(name); up != "." && up != "/"; up = path.Dir(up) {
+			had[FolderKey(up, l.fold)] = false
+		}
 	}
 	if err := rows.Err(); err != nil {
 		return "", err
 	}
-	var free, old []string
+	if own, seen := had[FolderKey(l.base, l.fold)]; l.there && (own || !seen) {
+		return l.parent + l.base, nil
+	}
+	var free, similar, old []string
 	for _, n := range l.names {
 		own, seen := had[FolderKey(n, l.fold)]
 		switch {
 		case sameFolderName(n, l.base, l.fold):
-			if own || !seen {
-				return l.parent + l.base, nil
-			}
-		case strings.HasPrefix(n, ".") || NasSystemDir(n):
-		case !seen:
+		case !seen && l.similar(n) && !l.theirs[n]:
 			free = append(free, n)
 		case own:
 			old = append(old, n)
-		}
-	}
-	for _, dirs := range [][]string{free, old} {
-		var hits []string
-		for _, d := range dirs {
-			if sameArtistFolder(d, t.Name) || sameArtistFolder(d, l.base) {
-				hits = append(hits, d)
+			if l.similar(n) {
+				similar = append(similar, n)
 			}
 		}
+	}
+	for _, hits := range [][]string{free, similar} {
 		if len(hits) == 1 {
 			return l.parent + hits[0], nil
 		}
@@ -189,12 +220,17 @@ func (l FolderList) FindForArtist(ctx context.Context, q database.Lister, lfID i
 }
 
 // sameArtistFolder says a folder is named like an artist but for letter case,
-// accents, punctuation and a "The" moved to the end. A name of one or two
-// letters is too short for that ("Mø" and "Mo"): only its case may differ.
+// accents, punctuation and a "The" moved to the end. Only the case may differ
+// in a name of one or two letters, too short for more ("Mø" and "Mo"), and in
+// one written with marks of their own, which are its vowels in Hindi or Thai.
 func sameArtistFolder(dir, name string) bool {
-	dir, name = LeadingArticle(dir), LeadingArticle(name)
+	dir, name = norm.NFC.String(LeadingArticle(dir)), norm.NFC.String(LeadingArticle(name))
+	if strings.EqualFold(dir, name) {
+		return true
+	}
+	mark := func(r rune) bool { return unicode.Is(unicode.M, r) }
 	c := releasename.WholeName(name)
-	return strings.EqualFold(dir, name) || len([]rune(c)) > 2 && releasename.WholeName(dir) == c
+	return len([]rune(c)) > 2 && !strings.ContainsFunc(dir+name, mark) && releasename.WholeName(dir) == c
 }
 
 // existingParent returns parent ("M/" or "") with each folder replaced by

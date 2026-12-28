@@ -4,12 +4,14 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -70,6 +72,20 @@ func TestAddArtistFindsItsFolder(t *testing.T) {
 		{"a short name without its sign", "A+", "A", "A+"},
 		{"a short name in other case", "U2", "u2", "u2"},
 		{"only signs", "!!!", "---", "!!!"},
+		{"Hindi vowels", "मीरा", "मोरी", "मीरा"},
+		{"Hindi vowels, other way", "मोरी", "मीरा", "मोरी"},
+		{"Hindi vowels added", "किरन", "कोरन", "किरन"},
+		{"Hindi vowels added, other way", "कोरन", "किरन", "कोरन"},
+		{"Tamil vowels", "கமலி", "கமலா", "கமலி"},
+		{"Tamil vowels, other way", "கமலா", "கமலி", "கமலா"},
+		{"Thai vowels", "มาลี", "มาลู", "มาลี"},
+		{"Thai vowels, other way", "มาลู", "มาลี", "มาลู"},
+		{"Japanese sound mark", "ハント", "ハント\u3099", "ハント"},
+		{"Japanese sound mark, other way", "ハント\u3099", "ハント", "ハント\u3099"},
+		{"Japanese, its own folder with separate marks", "ハンド", "ハント\u3099", "ハント\u3099"},
+		{"Russian, its own folder with separate marks", "Йорш", "И\u0306орш", "И\u0306орш"},
+		{"Russian, other way", "И\u0306орш", "Йорш", "Йорш"},
+		{"accents as separate marks", "Björk", "Bjo\u0308rk", "Bjo\u0308rk"},
 		{"a hidden folder", "Trash", ".Trash", "Trash"},
 		{"a folder of the server", "Recycle", "#recycle", "Recycle"},
 	} {
@@ -334,5 +350,197 @@ func TestAddArtistListsOutsideTheWrite(t *testing.T) {
 	}
 	if listed != 1 {
 		t.Fatalf("listed %d times", listed)
+	}
+}
+
+// The files of a folder with a similar name say whose it is: by the ids in their
+// tags, else by the names. Without tags the name of the folder decides.
+func TestAddArtistReadsTheTagsOfASimilarFolder(t *testing.T) {
+	ctx := context.Background()
+	const theirID, ourID, various = "MUSICBRAINZ_ALBUMARTISTID=" + twinArtist, "MUSICBRAINZ_ALBUMARTISTID=" + labArtist, "MUSICBRAINZ_ALBUMARTISTID=" + variousArtistsID
+	for _, c := range []struct {
+		name, artist, disk string
+		albums             []string // the tags of each album's file, separated by "|"
+		loose              bool     // the files are not in album folders
+		noTags             bool     // reading tags is off
+		merged             bool     // the tags have the id asked for, MusicBrainz answers another
+		theirs             bool
+	}{
+		{name: "their id", artist: "Lab Band", disk: "Lab Band!", albums: []string{theirID}, theirs: true},
+		{name: "their id, our name", artist: "AIR", disk: "Air", albums: []string{theirID + "|ALBUMARTIST=AIR"}, theirs: true},
+		{name: "their id, files loose", artist: "Lab Band", disk: "Lab Band!", albums: []string{theirID}, loose: true, theirs: true},
+		{name: "our id", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID}},
+		{name: "our id from before a merge", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID}, merged: true},
+		{name: "our id, another name", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID + "|ALBUMARTIST=Old Name"}},
+		{name: "our id beside a guest's", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID + " " + twinArtist}},
+		{name: "mostly ours", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID, theirID, ourID}},
+		{name: "half ours", artist: "Lab Band", disk: "Lab.Band", albums: []string{ourID, theirID}, theirs: true},
+		{name: "their id on one of two", artist: "Lab Band", disk: "Lab.Band", albums: []string{"", theirID}, theirs: true},
+		{name: "a compilation", artist: "Lab Band", disk: "Lab.Band", albums: []string{various + "|ARTIST=Someone"}},
+		{name: "a compilation by name", artist: "Lab Band", disk: "Lab.Band", albums: []string{"ALBUMARTIST=Various Artists|ARTIST=Someone"}},
+		{name: "their name has a sign", artist: "Live", disk: "Live!", albums: []string{"ALBUMARTIST=Live!"}, theirs: true},
+		{name: "our name has a sign", artist: "Live!", disk: "Live", albums: []string{"ARTIST=Live"}, theirs: true},
+		{name: "their name has an accent", artist: "Mother", disk: "Møther", albums: []string{"ARTIST=Møther"}, theirs: true},
+		{name: "our name without its accents", artist: "Björk", disk: "Bjork", albums: []string{"ARTIST=Bjork"}},
+		{name: "our name in other case", artist: "Lab Band", disk: "LAB BAND", albums: []string{"ARTIST=LAB BAND"}},
+		{name: "our name with a guest", artist: "Lab Band", disk: "Lab.Band", albums: []string{"ARTIST=Lab Band feat. Someone"}},
+		{name: "our name with a guest in brackets", artist: "Lab Band", disk: "Lab.Band", albums: []string{"ARTIST=Lab Band (ft. Someone)"}},
+		{name: "straight quotes and hyphens", artist: "Lab’s Jay\u2010Z & Co", disk: "Labs Jay-Z and Co;Lab's Jay-Z and Co", albums: []string{"ARTIST=Lab's Jay-Z and Co"}},
+		{name: "no tags", artist: "Live", disk: "Live!", albums: []string{""}},
+		{name: "no files", artist: "Live", disk: "Live!"},
+		{name: "reading tags is off", artist: "Lab Band", disk: "Lab Band!", albums: []string{theirID}, noTags: true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			svc, s, fm, lf := musicService(t)
+			a := metadata.Artist{MBID: labArtist, Name: c.artist, Type: "group", Status: "running"}
+			if c.merged {
+				a.MBID = restArtist
+			}
+			fm.artists[labArtist] = a
+			if c.noTags {
+				ns := mediafiles.NamingDefaults()
+				ns.MusicReadTags = false
+				if err := mediafiles.PutNamingSettings(ctx, s, ns, domain.System); err != nil {
+					t.Fatal(err)
+				}
+			}
+			disk := strings.Split(c.disk, ";")
+			folder := disk[len(disk)-1]
+			makeDirs(t, lf.Path, disk...)
+			for i, tags := range c.albums {
+				p := filepath.Join(lf.Path, folder, fmt.Sprintf("Album %d", i), "01.flac")
+				if c.loose {
+					p = filepath.Join(lf.Path, folder, "01.flac")
+				}
+				flacFile(t, p, 200000, 0, append([]string{"TITLE=Song"}, strings.Split(tags, "|")...)...)
+			}
+			id, _, err := svc.AddArtist(ctx, labArtist, ArtistAddOptions{}, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := mainFolderOf(t, s, id)
+			if c.theirs && got == folder || !c.theirs && got != folder {
+				t.Errorf("folder %q, on disk %q", got, folder)
+			}
+		})
+	}
+}
+
+// A folder that can't be read is not taken for a similar name.
+func TestAddArtistLeavesAFolderItCannotRead(t *testing.T) {
+	if os.Geteuid() <= 0 {
+		t.Skip("needs a user that folder permissions hold back")
+	}
+	svc, s, _, lf := musicService(t)
+	makeDirs(t, lf.Path, "Lab.Band")
+	dir := filepath.Join(lf.Path, "Lab.Band")
+	if err := os.Chmod(dir, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
+	id, _, err := svc.AddArtist(context.Background(), labArtist, ArtistAddOptions{}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := mainFolderOf(t, s, id); got != "Lab Band" {
+		t.Errorf("folder %q", got)
+	}
+}
+
+// Another artist's tagged music, in a folder with a similar name, stays where it
+// is when the artist added changes an album's Pressing and is deleted with its
+// files. The artist's own tagged music is found and follows those choices.
+func TestAddArtistLeavesOthersMusicAlone(t *testing.T) {
+	ctx := context.Background()
+	for _, own := range []bool{false, true} {
+		t.Run(fmt.Sprintf("own=%v", own), func(t *testing.T) {
+			svc, s, _, lf := musicService(t)
+			folder, mbid := "Lab Band!", twinArtist
+			if own {
+				mbid = labArtist
+			}
+			var songs []string
+			for i, f := range []string{"CD1/01 - Song 1.flac", "CD1/02 - Song 2.flac", "CD1/03 - Song 3.flac", "CD2/01 - Song 4.flac"} {
+				p := filepath.Join(lf.Path, folder, "Old Days (2010)", filepath.FromSlash(f))
+				flacFile(t, p, 200000, 0, "MUSICBRAINZ_ALBUMARTISTID="+mbid, fmt.Sprintf("TITLE=Song %d", i+1))
+				songs = append(songs, p)
+			}
+			there := func() (n int) {
+				for _, p := range songs {
+					if _, err := os.Stat(p); err == nil {
+						n++
+					}
+				}
+				return n
+			}
+			id, _, err := svc.AddArtist(ctx, labArtist, ArtistAddOptions{}, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.RescanTitle(ctx, id, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			var linked int
+			if err := s.Read().QueryRow("SELECT count(*) FROM slots WHERE file_id IS NOT NULL").Scan(&linked); err != nil || own != (linked > 0) {
+				t.Fatalf("%d tracks linked (%v)", linked, err)
+			}
+			album := partOf(t, svc, id, rgOld)
+			for _, mbid := range []string{relOldDx, relOldUS} {
+				var pressing int64
+				if err := s.Read().QueryRow("SELECT id FROM pressings WHERE part_id = ? AND mbid = ?", album, mbid).Scan(&pressing); err != nil {
+					t.Fatal(err)
+				}
+				if _, err := svc.SetAlbum(ctx, album, nil, pressing, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				if n := there(); !own && n != 4 {
+					t.Fatalf("%d of 4 songs left after a Pressing switch", n)
+				}
+			}
+			if _, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if n := there(); !own && n != 4 {
+				t.Fatalf("%d of 4 songs left after the delete", n)
+			}
+		})
+	}
+}
+
+// The folder of the naming setup is kept when it is a link, also with a real
+// folder of a similar name beside it.
+func TestAddArtistKeepsALinkedFolder(t *testing.T) {
+	svc, s, _, lf := musicService(t)
+	makeDirs(t, lf.Path, "LAB BAND")
+	if err := os.Symlink(t.TempDir(), filepath.Join(lf.Path, "Lab Band")); err != nil {
+		t.Skip(err)
+	}
+	id, _, err := svc.AddArtist(context.Background(), labArtist, ArtistAddOptions{}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := mainFolderOf(t, s, id); got != "Lab Band" {
+		t.Errorf("folder %q", got)
+	}
+}
+
+// A folder that holds another artist's folder is not taken for a similar name.
+func TestAddArtistLeavesAFolderOfFolders(t *testing.T) {
+	ctx := context.Background()
+	svc, s, fm, lf := musicService(t)
+	fm.artists[twinArtist] = metadata.Artist{MBID: twinArtist, Name: "ROCK", Type: "group", Status: "running"}
+	makeDirs(t, lf.Path, "Rock/Lab Band")
+	if _, _, err := svc.AddArtist(ctx, labArtist, ArtistAddOptions{WhyAdded: "import", Adopt: &MusicAdoption{FolderName: "Rock/Lab Band"}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	id, _, err := svc.AddArtist(ctx, twinArtist, ArtistAddOptions{}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := mainFolderOf(t, s, id); got != "ROCK" {
+		t.Errorf("folder %q", got)
 	}
 }
