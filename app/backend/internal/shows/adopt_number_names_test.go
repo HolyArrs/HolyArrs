@@ -134,3 +134,16 @@ func TestMapEpisodeFilesOtherStandIn(t *testing.T) {
 			"Daily Lab - 2024-01-05 - TBA [WEBDL-1080p].mkv": {eps: []string{"S29E02"}, check: checkNumber}})
 	})
 }
+
+// Names that end in a numeral of their own keep agreeing with the part
+// they are, and a season split by the release names its own numbers.
+func TestMapEpisodeFilesOwnNumeral(t *testing.T) {
+	checkMapped(t, numberNamed(6, map[int]string{4: "Dreamland (1)", 5: "Dreamland II (2)"}), "aired", map[string]fileWant{
+		"Lab Show - S06E05 - Dreamland II WEBDL-1080p.mkv": {eps: []string{"S06E05"}, check: checkAgree}})
+	checkMapped(t, numberNamed(1, map[int]string{5: "You and I (1)", 6: "You and I (2)"}), "aired", map[string]fileWant{
+		"Lab Show - S01E05 - You and I WEBDL-1080p.mkv": {eps: []string{"S01E05"}, check: checkAgree}})
+	split := numberNamed(1, map[int]string{13: "Episode 13"})
+	split.Episodes[0].AltSeason, split.Episodes[0].AltEpisode = 2, 1
+	checkMapped(t, split, "aired", map[string]fileWant{
+		"Lab Show - S02E01 - Episode 1 WEBDL-1080p.mkv": {eps: []string{"S01E13"}, check: checkNumber}})
+}
