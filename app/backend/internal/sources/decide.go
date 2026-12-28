@@ -111,6 +111,7 @@ func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
 	names := map[string]int64{} // protocol and name -> Source of the first copy kept; -1 once two Sources kept it
 	drop := make([]bool, len(all))
+	kept := map[string]int{} // hash key -> index in all of the listing kept
 	nameOf := func(f found) string {
 		return f.item.Protocol + "\x00" + strings.ToLower(strings.TrimSpace(f.item.Title))
 	}
@@ -145,6 +146,11 @@ func dedupeEach(all []found, dropped func(found)) []found {
 				h := "h:" + strings.ToLower(f.item.InfoHash)
 				dup = seen[h]
 				seen[h] = true
+				if !dup {
+					kept[h] = i
+				} else if k, first := kept[h], f.item.Title; len(all[k].sameHash) < 50 && first != all[k].item.Title {
+					all[k].sameHash = append(append(all[k].sameHash, first), f.sameHash...)
+				}
 			} else if s, ok := names[nameOf(f)]; seen[item] || ok && s != f.src.ID {
 				dup = true // the same item of this Source, or the same release from another Source
 			}
@@ -245,6 +251,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
+	s.refuseSharedHash(ctx, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])
