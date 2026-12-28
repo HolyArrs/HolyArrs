@@ -474,8 +474,8 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		if byName, _ := x.byTitle(names, k); byName != nil {
 			return fileMatch{idx: byName, check: checkByName}
 		}
-		if i := slices.IndexFunc(sets, func(s []int) bool { return trusted && x.noNames(s, names) }); i >= 0 && !slices.Contains(vs, disagrees) {
-			return fileMatch{idx: sets[i], check: checkNumber}
+		if trusted && len(sets) == 1 && x.noNames(sets[0], names) {
+			return fileMatch{idx: sets[0], check: checkNumber}
 		}
 		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
 	}

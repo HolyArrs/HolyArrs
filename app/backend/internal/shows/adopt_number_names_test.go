@@ -156,6 +156,8 @@ func TestMapEpisodeFilesStandInTwoWays(t *testing.T) {
 		{Season: 1, Number: 13, Name: "Harbour Lights", AltSeason: 2, AltEpisode: 1},
 		{Season: 2, Number: 1, Name: "TBA", AltSeason: 3, AltEpisode: 1}}}
 	checkMapped(t, sh, "aired", map[string]fileWant{"Lab Show - S02E01 - TBA WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}})
+	sh.Episodes[0].Name = "Episode 13"
+	checkMapped(t, sh, "aired", map[string]fileWant{"Lab Show - S02E01 - TBA WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}})
 }
 
 // A two-part story and its two-part sequel: the closer name is the episode.
