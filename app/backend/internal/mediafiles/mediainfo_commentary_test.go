@@ -20,14 +20,11 @@ func TestInspectSkipsCommentaryAudioTracks(t *testing.T) {
 	if len(got.Tracks) != 4 {
 		t.Fatalf("Tracks = %d, want 4 (raw tracks preserved)", len(got.Tracks))
 	}
-	if !got.Tracks[1].IsCommentary() || !got.Tracks[2].IsCommentary() || got.Tracks[3].IsCommentary() {
-		t.Fatalf("unexpected commentary flags: %+v", got.Tracks)
-	}
 	if !ExtraAudio(got.Tracks[1]) || !ExtraAudio(got.Tracks[2]) || ExtraAudio(got.Tracks[3]) {
 		t.Fatalf("unexpected ExtraAudio flags: %+v", got.Tracks)
 	}
-	if got.AudioTracks != 1 {
-		t.Fatalf("AudioTracks = %d, want 1", got.AudioTracks)
+	if got.AudioTracks != 3 {
+		t.Fatalf("AudioTracks = %d, want 3 (what the file holds)", got.AudioTracks)
 	}
 	if !slices.Equal(got.AudioLanguages, []string{"en"}) {
 		t.Fatalf("AudioLanguages = %v, want [en]", got.AudioLanguages)

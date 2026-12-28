@@ -60,7 +60,7 @@ type Track struct {
 	Default         bool
 	Forced          bool
 	HearingImpaired bool
-	Commentary      bool
+	Commentary      bool // the file itself marks it as one
 
 	// Video.
 	Width, Height int
@@ -98,10 +98,10 @@ type Info struct {
 	// Matroska) when an audio track names none; it is not in
 	// AudioLanguages, as the file name may know better.
 	AudioUntagged string
-	// AudioCodecs are the audio tracks' codecs ("alac", "flac", "aac",
+	// AudioCodecs are the codecs of the FilmAudio tracks ("alac", "flac", "aac",
 	// "mp3", ...); a track whose codec is not known adds nothing.
 	AudioCodecs []string
-	// AudioChannels has one entry per audio track, in file order; 0 when
+	// AudioChannels has one entry per FilmAudio track, in file order; 0 when
 	// the headers do not say.
 	AudioChannels []int
 
@@ -275,20 +275,11 @@ func (t Track) Picture() bool {
 	return false
 }
 
-// isCommentary says the track is a commentary stream, by container flag or name.
-func isCommentary(t Track) bool { return t.IsCommentary() }
-
-// IsCommentary says the track is a commentary stream, by container flag or name.
-func (t Track) IsCommentary() bool {
-	return t.Commentary || strings.Contains(strings.ToLower(t.Name), "commentary")
-}
-
 func buildInfo(h headers, size int64) Info {
 	info := Info{Container: h.container, Duration: h.duration, Tracks: h.tracks}
 	var videoCodecs []string
 	firstVideo := true
 	hasVideo := slices.ContainsFunc(h.tracks, func(t Track) bool { return t.Kind == "video" && !isPicture(t) })
-	hasAudio := slices.ContainsFunc(h.tracks, func(t Track) bool { return t.Kind == "audio" && !isCommentary(t) })
 	for _, t := range h.tracks {
 		switch t.Kind {
 		case "video":
@@ -302,26 +293,25 @@ func buildInfo(h headers, size int64) Info {
 				info.DisplayWidth, info.DVProfile = t.DisplayWidth, t.DVProfile
 			}
 		case "audio":
-			if hasAudio && isCommentary(t) {
-				continue // commentary track says nothing about the film's main audio
-			}
 			info.AudioTracks++
-			info.AudioChannels = append(info.AudioChannels, t.Channels)
-			if t.Format != "" {
-				info.AudioCodecs = append(info.AudioCodecs, t.Format)
-			}
-			if normalized, ok := normalizeLanguage(t.Language); ok && t.Untagged {
-				info.AudioUntagged = normalized
-			} else if ok {
-				info.AudioLanguages = append(info.AudioLanguages, normalized)
-			} else {
-				info.AudioUnknown = true
-			}
 		case "subtitle":
 			lang, _ := normalizeLanguage(t.Language)
 			info.SubtitleTracks = append(info.SubtitleTracks, SubtitleTrack{
 				Codec: t.Codec, Language: lang, Forced: t.Forced, Default: t.Default, HearingImpaired: t.HearingImpaired,
 			})
+		}
+	}
+	for _, t := range FilmAudio(h.tracks) {
+		info.AudioChannels = append(info.AudioChannels, t.Channels)
+		if t.Format != "" {
+			info.AudioCodecs = append(info.AudioCodecs, t.Format)
+		}
+		if normalized, ok := normalizeLanguage(t.Language); ok && t.Untagged {
+			info.AudioUntagged = normalized
+		} else if ok {
+			info.AudioLanguages = append(info.AudioLanguages, normalized)
+		} else {
+			info.AudioUnknown = true
 		}
 	}
 	info.VideoCodec = oneCodec(videoCodecs)
