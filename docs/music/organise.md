@@ -31,7 +31,7 @@ With **Use music file tags to match artists and tracks** turned on in **Settings
 
 Various Artists compilations and files without IDs don't count. When the files disagree, or the ID they agree on is one MusicBrainz no longer knows, the folder name decides as before; for a duet album the artist whose name fits the folder is picked. If the server that HolyArrs gets details from is down, scan again later. Tags are only read, never changed.
 
-Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so.
+Album folders named "Album (Year)", "Year - Album" and "Artist - Album (Year)" all match. HolyArrs picks the pressing whose track count matches your files. If that is not the usual pressing, the album's History says so. Adopting never moves or deletes a file: one that the picked pressing has no track for stays where it is and is listed as left alone. Choose a pressing that has the track, and the next scan links it.
 
 Choosing another edition on the album page removes tracks absent from that edition. Their imported or adopted audio files move to the holding folder, where the normal retention period applies. Protected files, look-only folders, files HolyArrs only found, and files shared with tracks that stay retain the usual deletion safeguards. Automatic metadata refreshes keep file-backed tracks instead of deleting their files.
 

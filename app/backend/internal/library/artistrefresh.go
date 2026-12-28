@@ -316,6 +316,12 @@ func (s *Service) handleRefreshArtists(ctx context.Context, r *jobs.Run) error {
 // chooses its Pressing by MusicBrainz id or row id (a person's choice,
 // kept across refreshes); the tracks follow the new Pressing at once.
 func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressingID int64, by domain.Actor) (mediafiles.Part, error) {
+	return s.setAlbum(ctx, partID, keep, pressingID, by, s.holdDroppedFiles)
+}
+
+// setAlbum is SetAlbum; letGo takes the files off the tracks a new Pressing
+// no longer has.
+func (s *Service) setAlbum(ctx context.Context, partID int64, keep *bool, pressingID int64, by domain.Actor, letGo letGoFiles) (mediafiles.Part, error) {
 	var p mediafiles.Part
 	var t mediafiles.Title
 	var changed []string
@@ -375,24 +381,8 @@ func (s *Service) SetAlbum(ctx context.Context, partID int64, keep *bool, pressi
 		return p, err
 	}
 	if pressingID != 0 && len(chosenTracks) > 0 {
-		dropped, err := database.Select[mediafiles.Item](ctx, s.Store.Read(), "items", "part_id = ? AND kind = 'track' AND dropped_at IS NOT NULL", p.ID)
-		if err != nil {
+		if err := s.dropLeftTracks(ctx, t.ID, p, chosenTracks, letGo, by); err != nil {
 			return p, err
-		}
-		if len(dropped) > 0 {
-			ids := make([]int64, 0, len(dropped))
-			for _, it := range dropped {
-				ids = append(ids, it.ID)
-			}
-			if _, err := s.RemoveEpisodes(ctx, t.ID, RemoveScope{TrackIDs: ids}, RemoveChoice{DeleteFiles: true}, true, by); err != nil {
-				return p, err
-			}
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-				_, err := syncTracksTx(ctx, tx, t.ID, p, chosenTracks, s.now(), by)
-				return err
-			}); err != nil {
-				return p, err
-			}
 		}
 	}
 	if len(changed) == 0 {
