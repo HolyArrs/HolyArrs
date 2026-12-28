@@ -5482,7 +5482,7 @@
             "type": "boolean"
           },
           "missing_search_count": {
-            "description": "Slots looked for in the daily missing search, oldest searched first; 0 is off, at most 500 (default 20).",
+            "description": "Searches the daily missing search queues, oldest searched first; an album or season counts once. 0 is off, at most 500 (default 20).",
             "type": "integer"
           },
           "missing_search_music": {
@@ -32355,7 +32355,7 @@
     },
     "/api/v1/search/better": {
       "post": {
-        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchBetter",
         "requestBody": {
           "content": {
@@ -32429,7 +32429,7 @@
     },
     "/api/v1/search/missing": {
       "post": {
-        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchMissing",
         "requestBody": {
           "content": {
@@ -34224,7 +34224,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 Slots a day; the show choices. Fields left out keep their value.",
+        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 searches a day; the show choices. Fields left out keep their value.",
         "operationId": "putSearchSettings",
         "requestBody": {
           "content": {

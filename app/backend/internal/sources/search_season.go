@@ -127,7 +127,9 @@ func tvCategories(src domain.Source) []int {
 // Otherwise each looking episode gets its own search.
 //
 // Params: version_id (required), by_hand, choose (false only judges and
-// stores, for a person to choose from), skip_gate, bulk.
+// stores, for a person to choose from), skip_gate, bulk, alone (the most
+// episodes searched one by one now; left out, all of them) and better (those
+// may be episodes that look for a better copy as well).
 func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if r.Job.Subject == nil || r.Job.Subject.Type != "part" {
 		return errors.New("search_season needs a part subject")
@@ -245,7 +247,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	if !show && (!whole || len(looking) < 2) {
-		n, err := s.queueEpisodes(ctx, looking, hand, skipGate, false, by)
+		now, _, err := s.aloneNow(ctx, r, looking)
+		if err != nil {
+			return err
+		}
+		n, err := s.queueEpisodes(ctx, now, hand, skipGate, false, by)
 		if err != nil {
 			return err
 		}
@@ -256,12 +262,12 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	// rest puts the Slots still searching back to looking. It also runs when the
 	// search is cut off by a stop or an error, so none is left searching; a stop
 	// has ended ctx, so it writes without it.
-	rest := func(reason string) {
+	restOf := func(eps []*epSlot, reason string) {
 		if show {
 			return
 		}
 		ctx := context.WithoutCancel(ctx)
-		for _, e := range looking {
+		for _, e := range eps {
 			if !set.target[e.sl.ID] {
 				continue
 			}
@@ -272,6 +278,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			}
 		}
 	}
+	rest := func(reason string) { restOf(looking, reason) }
 	defer rest("the season search stopped before it finished")
 	targets := []int64{}
 	for _, e := range looking {
@@ -483,8 +490,13 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 				left = slices.DeleteFunc(left, func(e *epSlot) bool { return listed[e.sl.ID] })
 			}
 		}
+		now, later, err := s.aloneNow(ctx, r, left)
+		if err != nil {
+			return err
+		}
+		restOf(later, fmt.Sprintf("no Release passed the Pick rules (%d found, %d refused)", len(all), refused))
 		rest(reason)
-		n, err := s.queueEpisodes(ctx, left, hand, skipGate, !hand, by)
+		n, err := s.queueEpisodes(ctx, now, hand, skipGate, !hand, by)
 		if err != nil {
 			return err
 		}
