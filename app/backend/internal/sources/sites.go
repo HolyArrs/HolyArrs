@@ -122,7 +122,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	if observer != nil && ctx.Err() == nil {
 		observer(op, time.Since(start), err)
 	}
-	return items, err
+	return markSameSize(items), err
 }
 
 func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]Item, error) {

@@ -85,6 +85,9 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		if len(i.Languages) == 0 {
 			i.Languages = addLanguages(nil, it.Language)
 		}
+		if i.InfoHash == "" {
+			i.InfoHash = MagnetHash(i.Link)
+		}
 		if i.Title == "" || i.Link == "" {
 			continue
 		}

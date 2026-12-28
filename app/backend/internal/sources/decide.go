@@ -251,7 +251,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
-	s.refuseSharedHash(ctx, all, vs)
+	s.refuseFake(ctx, c.ti, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])
@@ -441,6 +441,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.item.Files > 0 && f.item.Protocol == "torrent" {
 				rel.Parsed[fileCountKey] = f.item.Files
+			}
+			if len(f.sameHash) > 0 {
+				rel.Parsed[sameHashKey] = f.sameHash
 			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
