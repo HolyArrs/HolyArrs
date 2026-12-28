@@ -3,6 +3,7 @@ package migrate
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"strings"
 
@@ -82,9 +83,15 @@ func (r *run) needsAfter(it Item, res string) string {
 	case res == ResCreated || res == ResCreate:
 		return r.needsOf(it)
 	case res == ResAlready && it.Downloader != nil:
-		if h := r.sameDownloaderRow(it.Downloader); h != nil && h.SecretRef == nil && h.State == "disabled" {
+		h := r.sameDownloaderRow(it.Downloader)
+		if h == nil || h.SecretRef != nil || h.State != "disabled" {
+			return ""
+		}
+		if r.dry { // the import fills it by the row's own address
+			it.Downloader = &DownloaderPlan{Adapter: h.Adapter, URL: h.URL}
 			return r.needsOf(it)
 		}
+		return it.Needs
 	}
 	return ""
 }
@@ -105,6 +112,14 @@ func (m *Mover) markKeptKeys(ctx context.Context, p *Plan) {
 			}
 		}
 	}
+}
+
+// filledKey is what fillKey changed beside the key, for Undo.
+type filledKey struct {
+	WasUser  string `json:"was_user"`
+	User     string `json:"user"`
+	WasLocal bool   `json:"was_local"`
+	Local    bool   `json:"local"`
 }
 
 // fillKey gives a still paused Downloader with no key the one typed since: an
@@ -132,8 +147,14 @@ func (r *run) fillKey(key string, id int64) string {
 		if have.Removed || have.SecretRef != nil || have.State != "disabled" || have.URL != read.URL || have.Adapter != read.Adapter {
 			return errors.New("changed meanwhile")
 		}
-		before := have.Username
+		was := filledKey{WasUser: have.Username, WasLocal: have.AllowLocal}
 		have.Username = keptUser(have.Adapter, have.Username, c)
+		have.AllowLocal = have.AllowLocal || c.AllowLocalNetwork
+		was.User, was.Local = have.Username, have.AllowLocal
+		before, err := json.Marshal(was)
+		if err != nil {
+			return err
+		}
 		ref, err := r.m.Secrets.PutTx(tx, "downloader_secret", secret, r.by)
 		if err != nil {
 			return err
@@ -146,7 +167,7 @@ func (r *run) fillKey(key string, id int64) string {
 		if err := tx.QueryRow("SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed); err != nil {
 			return err
 		}
-		return r.markTx(tx, key+"#key", "downloader_key", id, before, carriedKeyMark(ref, sealed))
+		return r.markTx(tx, key+"#key", "downloader_key", id, string(before), carriedKeyMark(ref, sealed))
 	}); err != nil {
 		return ""
 	}
@@ -154,13 +175,17 @@ func (r *run) fillKey(key string, id int64) string {
 }
 
 // undoDownloaderKey takes out the key an import filled in, unless the
-// Downloader has another key or was resumed since.
+// Downloader has another key or user name, or was resumed, since.
 func (m *Mover) undoDownloaderKey(ctx context.Context, x madeRow, by domain.Actor) (string, string) {
 	var have domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", x.row, &have); err != nil || have.Removed {
 		return ResKept, "already gone"
 	}
-	if have.SecretRef == nil || have.State != "disabled" {
+	var was filledKey
+	if json.Unmarshal([]byte(x.before), &was) != nil {
+		return ResKept, keptUnknown
+	}
+	if have.SecretRef == nil || have.State != "disabled" || have.Username != was.User || have.AllowLocal != was.Local {
 		return ResKept, keptChanged
 	}
 	ref := *have.SecretRef
@@ -168,7 +193,7 @@ func (m *Mover) undoDownloaderKey(ctx context.Context, x madeRow, by domain.Acto
 	if m.Store.Read().QueryRowContext(ctx, "SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed) != nil || carriedKeyMark(ref, sealed) != x.after {
 		return ResKept, keptChanged
 	}
-	have.SecretRef, have.Username = nil, x.before
+	have.SecretRef, have.Username, have.AllowLocal = nil, was.WasUser, was.WasLocal
 	if err := m.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Update(tx, "downloaders", &have, by); err != nil {
 			return err

@@ -66,7 +66,7 @@ Stays behind: download categories and SABnzbd's usenet servers.
 
 ## Before you turn things on
 
-Type each key again and resume each item. See [After the import](index.md#after-the-import).
+Type each key the report lists and resume each item. See [After the import](index.md#after-the-import).
 
 ## If it does not work
 

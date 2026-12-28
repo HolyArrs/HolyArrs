@@ -78,7 +78,7 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	if got, why := start().one(GroupDownloaders, it); got != ResAlready || r.needsAfter(it, got) != "your password" {
 		t.Fatal(got, why, r.needsAfter(it, got))
 	}
-	if err := secretsfile.SaveMoveCredential(ctx, l.st, v, string(QBittorrent), secretsfile.MoveCredential{Address: "http://10.0.0.5:8090", Username: "admin", Password: "typed-pass"}, by); err != nil {
+	if err := secretsfile.SaveMoveCredential(ctx, l.st, v, string(QBittorrent), secretsfile.MoveCredential{Address: "http://10.0.0.5:8090", Username: "admin", Password: "typed-pass", AllowLocalNetwork: true}, by); err != nil {
 		t.Fatal(err)
 	}
 	// Pointed at another host (or scheme) since: that one never gets the password.
@@ -93,7 +93,12 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	}
 	for _, other := range []string{"http://10.0.0.99:8090", "https://10.0.0.5:8090", "http://10.0.0.5:9999"} {
 		move(other)
-		if _, why := start().one(GroupDownloaders, it); strings.Contains(why, "keeps") || l.count(t, "SELECT count(*) FROM downloaders WHERE secret_ref IS NOT NULL") != 0 {
+		o := start()
+		got, why := o.one(GroupDownloaders, it)
+		if strings.HasPrefix(other, "https") && o.needsAfter(it, got) != "your password" {
+			t.Fatal("nothing filled and nothing asked for", why)
+		}
+		if strings.Contains(why, "keeps") || l.count(t, "SELECT count(*) FROM downloaders WHERE secret_ref IS NOT NULL") != 0 {
 			t.Fatal(other, why)
 		}
 	}
@@ -150,6 +155,21 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 		t.Fatal(res, why)
 	}
 	set("disabled")
+	// So does one whose user name the owner changed.
+	user := func(name string) {
+		t.Helper()
+		if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE downloaders SET username = ? WHERE id = ?", name, d.ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	user("mine")
+	if res, why := l.mv.undoOne(ctx, mark(), by); res != ResKept || row().Username != "mine" {
+		t.Fatal(res, why)
+	}
+	user("admin")
 	if res, why := l.mv.undoOne(ctx, mark(), by); res != ResRemoved {
 		t.Fatal(res, why)
 	}
