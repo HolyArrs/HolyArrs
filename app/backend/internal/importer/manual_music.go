@@ -552,6 +552,9 @@ func (al *musicAlbum) movedTracks() *movedUp {
 		for i, tr := range al.tracks {
 			ts[i] = Track{ItemID: tr.item.ID, Disc: tr.disc, Number: tr.number, Name: tr.name, SlotID: int64(i + 1), Wanted: true}
 		}
+		if al.names == nil {
+			al.names = filesOnDisk(false)
+		}
 		al.moved = newMovedUp(ts, al.artist, al.names)
 	}
 	return al.moved
