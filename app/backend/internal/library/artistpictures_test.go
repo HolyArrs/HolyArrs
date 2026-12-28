@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -177,20 +178,19 @@ func TestArtistPicturesLostComeBack(t *testing.T) {
 			_, err := svc.RefreshArtist(ctx, id, domain.System, nil)
 			return err
 		}},
-		{"page asks for the photo", true, func(svc *Service, _ int64) error {
-			if got := svc.RestoreArtistPicture(ctx, old("artist")); svc.Artwork.lost("poster:"+got) || got == "" {
-				return fmt.Errorf("photo %q", got)
+		{"page asks for each", true, func(svc *Service, id int64) error {
+			for _, k := range []string{"artist", "logo", "wide"} {
+				_, fetch := svc.LostPicture(ctx, old(k))
+				if got := fetch(ctx); got == "" || svc.Artwork.lost("poster:"+got) {
+					return fmt.Errorf("%s %q", k, got)
+				}
 			}
-			return nil
-		}},
-		{"page asks for the logo", true, func(svc *Service, _ int64) error {
-			if got := svc.RestoreArtistPicture(ctx, old("logo")); !strings.HasSuffix(got, ".png") {
-				return fmt.Errorf("logo %q", got)
-			}
-			return nil
+			_, err := svc.RefreshArtist(ctx, id, domain.System, nil) // saves the names they have now
+			return err
 		}},
 		{"server has none", false, func(svc *Service, _ int64) error {
-			if got := svc.RestoreArtistPicture(ctx, old("artist")); got != old("artist") {
+			_, fetch := svc.LostPicture(ctx, old("artist"))
+			if got := fetch(ctx); got != "" {
 				return fmt.Errorf("photo %q", got)
 			}
 			return nil
@@ -220,6 +220,35 @@ func TestArtistPicturesLostComeBack(t *testing.T) {
 				t.Fatalf("saved names changed: %v %q %q", ti.Artwork, ti.Backdrop, ti.Logo)
 			}
 		})
+	}
+}
+
+// TestArtistPictureLostBesidePluginBackdrop: a refresh brings a lost photo
+// back beside a plugin's background, and never replaces a file that is there.
+func TestArtistPictureLostBesidePluginBackdrop(t *testing.T) {
+	ctx := context.Background()
+	svc, s, _, _ := musicService(t)
+	id := addBareArtist(t, svc)
+	w := newPictureWorld(t)
+	w.photo = true
+	withPictureWorld(t, svc, w)
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE titles SET artwork = ? WHERE id = ?", `["backdrop:plugin.jpg","poster:`+ArtworkName("https://old.test/a.webp")+`"]`, id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"poster:" + ArtworkName(svc.ImageServer+"/artist/"+labArtist+"/500.webp"), "backdrop:plugin.jpg"}
+	for range 2 {
+		if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+			t.Fatal(err)
+		}
+		if got := titleOf(t, s, id).Artwork; !slices.Equal(got, want) {
+			t.Fatalf("artwork %v, want %v", got, want)
+		}
+	}
+	if n := strings.Count(w.order(), "artist"); n != 1 {
+		t.Errorf("photo asked %d times", n)
 	}
 }
 

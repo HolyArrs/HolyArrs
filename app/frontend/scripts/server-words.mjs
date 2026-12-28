@@ -364,6 +364,9 @@ for (const line of ['its file was restored', 'its file was restored after a clea
 // importer and mediafiles judge: why a file was or was not imported.
 for (const line of ['{name} by clean name', '{name} ({year}) by clean name', '{name} ({year}) by clean name and year', '{name} ({year}) by clean name; the name says {year2}', 'holds {names}',
 	'the files are another album with the same name', 'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
+// importer unreadFolderWhy: the folder's path is joined into the line.
+for (const line of ["HolyArrs doesn't read the folder this download is saved in: {path}; add a path pair for it or for a folder above it in Settings › Downloaders, then import again",
+	"HolyArrs doesn't read the folder this download is saved in: {path}; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again"]) handLines[line] = 'importer';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 

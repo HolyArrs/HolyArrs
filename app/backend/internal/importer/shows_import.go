@@ -510,7 +510,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.SavePath, relName, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}

@@ -163,7 +163,7 @@ func (s *Service) recordExtraCopies(ctx context.Context, lf mediafiles.LibraryFo
 		return s.showParts().RecordFound(ctx, lf, v, map[string]bool{}, by)
 	}
 	n := 0
-	for _, vid := range listVideos(lf.Path, folder) {
+	for _, vid := range withLookOnlyImages(lf, mediafiles.Version{FolderName: folder}, listVideos(lf.Path, folder)) {
 		rel := strings.TrimPrefix(vid.Path, folder+"/")
 		if movieExtraIn(folder, rel) || partFile(folder, rel) || s.linkedTwin(ctx, lf, v.ID, vid.Path) {
 			continue

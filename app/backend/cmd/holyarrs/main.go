@@ -343,9 +343,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	im.OnRejected = func(ctx context.Context, slotID int64) {
 		enqueue(ctx, jobs.KindSearchSlot, domain.Subject{Type: "slot", ID: slotID}, nil, fmt.Sprintf("search_slot:%d", slotID))
 	}
-	// A finished Import: clear a Usenet download out of its Downloader, and
-	// move a torrent to its category after import. ClearFinished acts only on
-	// Usenet, so the two never meet.
+	// A finished Import: clear a Usenet or plugin download out of its
+	// Downloader, and move a torrent to its category after import.
+	// ClearFinished never acts on torrents, so the two never meet.
 	im.OnImported = func(ctx context.Context, downloadID int64) {
 		dm.ClearFinished(ctx, downloadID)
 		dm.MoveAfterImport(ctx, downloadID)

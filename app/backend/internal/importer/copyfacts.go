@@ -52,9 +52,17 @@ func EditionFileName(name, edition string) string {
 	return base + tag + strings.ToLower(ext)
 }
 
-// InspectFacts reads the media facts of a file.
+// IsDiscImage says a file is a disc image by its name.
+func IsDiscImage(name string) bool { return strings.EqualFold(filepath.Ext(name), ".iso") }
+
+// InspectFacts reads the media facts of a file. A disc image is not opened:
+// it is only marked as one.
 func InspectFacts(file, original string) map[string]any {
-	i, err := mediafiles.Inspect(file)
+	image := IsDiscImage(file)
+	i, err := mediafiles.Info{Status: "unsupported"}, error(nil)
+	if !image {
+		i, err = mediafiles.Inspect(file)
+	}
 	if err != nil {
 		i = mediafiles.Info{Status: "error", AudioUnknown: true}
 	}
@@ -78,6 +86,9 @@ func InspectFacts(file, original string) map[string]any {
 		i.AudioLanguages = []string{}
 	}
 	facts := factsOf(i)
+	if image {
+		facts[mediafiles.DiscImageKey] = true
+	}
 	mediafiles.SetMainAudio(facts, original)
 	if len(i.AudioLanguages) == 0 || i.AudioUnknown {
 		// Untagged audio (all or some tracks): the name's language (ITA,

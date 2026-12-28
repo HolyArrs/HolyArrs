@@ -322,7 +322,7 @@ func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Download
 	local := filepath.Clean(mapLocal(content, dr.PathMap))
 	keep, err := m.libraryFolders(ctx)
 	if err != nil {
-		return "HolyArrs could not read its Library folders"
+		return cantReadFolders
 	}
 	if inLibrary(local, keep) {
 		return local + " is a Library folder or is in or around one"

@@ -90,7 +90,7 @@ New titles and second copies on that quality go there, whether you add them by h
 
 ## Look-only folders
 
-Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it.
+Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it. A movie kept as one `.iso` disc image in its own folder there counts as that movie's copy. If a video is there too when HolyArrs first looks, the video is the copy. With more than one image, the title page lists them so you can pick. HolyArrs never mounts or unpacks the image, so a version that asks for an audio language can't take one.
 
 To keep just one file from being replaced, use **Protect this copy** instead. HolyArrs can still rename and move that file.
 

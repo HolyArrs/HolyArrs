@@ -214,6 +214,7 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		return nil, hits
 	}
 	var steps []mediafiles.PlanStep
+	numberOnly := map[int]bool{} // steps whose file is matched by bareNumber
 	for _, c := range cands {
 		ext := strings.ToLower(filepath.Ext(c.Path))
 		base := strings.TrimSuffix(filepath.Base(c.Path), filepath.Ext(c.Path))
@@ -228,6 +229,9 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 			if d := discOf(c.Path); d > 0 && disc == 0 {
 				disc = d
 			}
+			// bareNumber says only a number matches the file to tr, with no track
+			// name to back it: with a folder per side it may be another track.
+			bareNumber := func(tr Track) bool { return num > 0 && !strings.Contains(fold(base), fold(tr.Name)) }
 			var tr *Track
 			why := ""
 			if num > 0 {
@@ -271,15 +275,17 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 				}
 				s.Method, s.Why = "skip", []string{"more than one track has this name (" + strings.Join(labels, ", ") + "); which one it is needs a decision"}
 			case tr == nil && why != "":
-				s.Method, s.Why = "skip", []string{why + "; left alone"}
+				s.Method, s.Why, s.Unread = "skip", []string{why + "; left alone"}, true
 			case tr == nil && num > 0:
-				s.Method, s.Why = "skip", []string{"no such track on the chosen pressing (a bonus track?); left alone"}
+				s.Method, s.Why, s.Unread = "skip", []string{"no such track on the chosen pressing (a bonus track?); left alone"}, true
 			case tr == nil:
-				s.Method, s.Why = "skip", []string{"the file name gives no track number or track name; left alone"}
+				s.Method, s.Why, s.Unread = "skip", []string{"the file name gives no track number or track name; left alone"}, true
 			case !tr.Wanted:
 				s.Method, s.Why = "skip", []string{trackLabel(tr.Disc, tr.Number, discs) + " is not filled by this download; left alone"}
+				s.Unread = bareNumber(*tr)
 			default:
 				s.Method, s.Confidence = "hardlink", 1
+				numberOnly[len(steps)] = bareNumber(*tr)
 				s.TargetSlotIDs = []int64{tr.SlotID}
 				s.TargetPath = filepath.Join(t.LibraryPath, filepath.FromSlash(t.trackFile(*tr, ext, discs, c.Path)))
 				s.Why = []string{why, "holds " + trackLabel(tr.Disc, tr.Number, discs)}
@@ -296,15 +302,17 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 	sort.SliceStable(order, func(a, b int) bool {
 		return sizeOf(cands, steps[order[a]].SourceFile) > sizeOf(cands, steps[order[b]].SourceFile)
 	})
-	taken := map[int64]bool{}
+	taken := map[int64]int{}
 	for _, i := range order {
 		id := steps[i].TargetSlotIDs[0]
-		if taken[id] {
+		if first, ok := taken[id]; ok {
 			steps[i].Method, steps[i].TargetPath = "skip", ""
 			steps[i].Why = append(steps[i].Why, biggerTrackWhy)
+			// Two files numbered alike may be two tracks.
+			steps[i].Unread = numberOnly[i] || numberOnly[first]
 			continue
 		}
-		taken[id] = true
+		taken[id] = i
 	}
 	return steps
 }

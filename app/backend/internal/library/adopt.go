@@ -417,6 +417,8 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 		}
 		if v, ok := mainCandidateVideo(lf.Path, name, c.Videos, isLoose); ok {
 			c.Main = v.Path
+		} else if images := lookOnlyImages(lf, name, c.Videos); len(images) == 1 {
+			c.Videos, c.Main = append(c.Videos, images...), images[0].Path
 		}
 		if id, ok := looseOwner(rootKnown, c, fold); isLoose && ok {
 			c.Status, c.Why, c.TitleID = "in_library", "this file already belongs to a movie in the Library", id
