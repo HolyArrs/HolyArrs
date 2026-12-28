@@ -31,6 +31,32 @@ test.afterAll(async () => {
 	await member?.context().close();
 });
 
+test('custom CSS loads before sign-in and for the signed-in owner', async ({ browser }) => {
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const saved = (await (await own.request.get('/api/v1/settings/theme/css')).json()) as { css: string };
+	const put = (css: string) => own.request.put('/api/v1/settings/theme/css', { headers: { 'X-CSRF-Token': csrf }, data: { css } });
+	const css = ':root { --custom-css-check: loaded; }';
+	const anonymous = await fresh(browser);
+	try {
+		expect((await put(css)).ok()).toBe(true);
+		const response = anonymous.waitForResponse((r) => new URL(r.url()).pathname.endsWith('/api/v1/public/custom.css'));
+		await anonymous.goto('/login');
+		const stylesheet = await response;
+		expect(stylesheet.status()).toBe(200);
+		expect(stylesheet.headers()['content-type']).toContain('text/css');
+		expect(await stylesheet.text()).toBe(css);
+		await expect.poll(() => anonymous.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--custom-css-check').trim())).toBe('loaded');
+		await own.reload();
+		await expect.poll(() => own.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--custom-css-check').trim())).toBe('loaded');
+		expect((await put('')).ok()).toBe(true);
+		await anonymous.reload();
+		await expect(anonymous.locator('link[data-custom-css]')).toHaveCount(0);
+	} finally {
+		expect((await put(saved.css)).ok()).toBe(true);
+		await anonymous.context().close();
+	}
+});
+
 test('the owner picks Matrix: the page changes at once, Undo is offered, and the account keeps it', async () => {
 	await own.goto('/settings/appearance');
 	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
