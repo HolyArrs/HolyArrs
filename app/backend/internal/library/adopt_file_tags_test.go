@@ -539,6 +539,14 @@ func TestMarkedNotesStay(t *testing.T) {
 	if count("relative_path = 'Heat/small.mkv' AND protected = 1") != 1 {
 		t.Error("a protected note without a File stays")
 	}
+	// Another title whose own folder lies inside this one keeps its notes.
+	exec("UPDATE versions SET folder_name = 'Heat/Alien' WHERE folder_name = ''")
+	exec("UPDATE files SET relative_path = 'Heat/Alien/cut.mkv', protected = 0 WHERE relative_path = 'Heat/small.mkv'")
+	svc.dropOthersNotes(ctx, lf, "Heat", res[0].TitleID, nil)
+	if count("relative_path = 'Heat/Alien/cut.mkv' AND title_id = ?", alien) != 1 {
+		t.Error("a note in its title's own folder stays")
+	}
+	exec("UPDATE versions SET folder_name = '' WHERE folder_name = 'Heat/Alien'")
 	// The loose movie's file, unlinked by hand, then the same import again.
 	exec("UPDATE slots SET file_id = NULL WHERE file_id = (SELECT id FROM files WHERE relative_path = 'Alien (1979).mkv')")
 	exec("UPDATE files SET origin = 'found', slot_ids = '[]' WHERE relative_path = 'Alien (1979).mkv'")
