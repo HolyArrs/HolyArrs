@@ -139,18 +139,12 @@ export interface AskAlbum {
 	songs?: string[];
 }
 
-// A name releases give a season; first is the number its first episode has
-// after the name, when not 1.
-export interface SeasonName {
-	name: string;
-	first?: number;
-}
-
+// A name releases give a season; first is its first episode's number after it, when not 1.
+export type SeasonName = { name: string; first?: number };
 export interface SeasonSummary {
 	number: number;
 	name: string;
-	// Names a person says releases give the season.
-	other_names?: SeasonName[];
+	other_names?: SeasonName[]; // given by a person
 	keep_up_to_date: boolean;
 	episodes: number;
 	aired: number;
