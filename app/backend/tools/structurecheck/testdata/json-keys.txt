@@ -828,8 +828,8 @@ file_missing_kept
 file_name
 file_path
 file_pattern
-file_stats
 file_rules
+file_stats
 file_url
 file_versions
 filelist
@@ -2727,7 +2727,9 @@ warmed
 warning
 warnings
 was_admin
+was_local
 was_owner
+was_user
 wasted
 watch_folders
 watch_history
