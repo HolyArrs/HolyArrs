@@ -126,7 +126,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 }
 
 func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
-	r := mediafiles.EpisodeRef{ItemID: it.ID}
+	r := mediafiles.EpisodeRef{ItemID: it.ID, Alias: it.Numbers.OtherNumber()}
 	if it.Numbers.Season != nil {
 		r.Season = *it.Numbers.Season
 	}
@@ -182,7 +182,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 		refs = append(refs, mediafiles.TitleRef{ID: t.ID, Name: t.Name, Aliases: OtherNames(t), Year: year, Kind: t.Kind})
 	}
 	mediafiles.AddSeasonNames(ctx, db, refs)
-	cache := map[int64]*byHandTitle{}
+	cache, stops := map[int64]*byHandTitle{}, showFolderStops(places)
 	music, err := newMusicLibrary(ctx, db)
 	if err != nil {
 		return out, err
@@ -244,7 +244,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 			out.Files = append(out.Files, f)
 			return nil
 		}
-		if err := im.guessByHand(ctx, db, cache, refs, &f); err != nil {
+		if err := im.guessByHand(ctx, db, cache, refs, stops, &f); err != nil {
 			return err
 		}
 		out.Files = append(out.Files, f)
@@ -253,7 +253,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 	return out, err
 }
 
-func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, f *ByHandFile) error {
+func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, stops []string, f *ByHandFile) error {
 	p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
 	if p.Title.Value == "" {
 		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
@@ -265,7 +265,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	if f.InLibrary {
 		f.Note = "already a file in the Library"
 	}
-	m, named := matchByHand(f, p, refs)
+	m, named := matchByHand(f, p, refs, stops)
 	f.Guess.Detail = m.Detail
 	if m.Title == nil {
 		return nil
@@ -337,6 +337,7 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 		}
 		out = append(out, r)
 	}
+	im.clearByHand(ctx, out)
 	return out, nil
 }
 
@@ -647,6 +648,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	}
 	heldRel := ""
 	if rec.old != nil {
+		step.ReplacesFileID = &rec.old.ID
 		heldRel = rec.old.RelativePath + "#replaced-" + strconv.FormatInt(rec.old.ID, 10)
 		if rec.held != "" {
 			if hr, err := filepath.Rel(lf.Path, rec.held); err == nil {

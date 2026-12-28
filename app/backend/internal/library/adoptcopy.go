@@ -73,7 +73,7 @@ func (s *Service) adoptMovieCopy(ctx context.Context, titleID, versionID int64, 
 		return f, fmt.Errorf("%w: choose an existing video file", ErrCopyChoice)
 	}
 	facts := importer.InspectFacts(abs, t.Original())
-	edition := importer.ParsedEdition(filepath.Base(abs))
+	edition := importer.FileEdition(rel)
 	source := "name"
 	if edition == "" {
 		source = "unknown"
@@ -85,7 +85,7 @@ func (s *Service) adoptMovieCopy(ctx context.Context, titleID, versionID int64, 
 		}
 		source = "confirmed"
 	}
-	if v.Edition != "" && (edition == "" || importer.EditionKey(v.Edition) != importer.EditionKey(edition)) {
+	if v.Edition != "" && (edition == "" || !releasename.IsEdition(edition, v.Edition)) {
 		return f, fmt.Errorf("%w: this file's edition needs an explicit matching choice", ErrCopyChoice)
 	}
 	if !importer.AudioMeets(facts, v.AudioLanguages) {

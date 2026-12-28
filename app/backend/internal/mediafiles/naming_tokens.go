@@ -44,6 +44,7 @@ var wordAliases = map[string]string{
 	"seriestitlewithoutyearthe": "sort_title", "seriescleantitlewithoutyearthe": "sort_title",
 	"movietitlefirstcharacter": "title_first", "seriestitlefirstcharacter": "title_first",
 	"movietitleyear": "title_year", "moviecleantitleyear": "title_year", "seriestitleyear": "title_year", "seriescleantitleyear": "title_year",
+	"seriestitletheyear": "sort_title_year", "seriescleantitletheyear": "sort_title_year",
 	"releaseyear": "year", "movieyear": "year", "seriesyear": "year",
 	"originaltitle": "release", "originalfilename": "release",
 	// Release facts.
@@ -100,6 +101,17 @@ func lookupWord(key string) string {
 		return w
 	}
 	return wordAliases[key]
+}
+
+// IsTitleWord says name, the text between a word's braces, gives a movie's
+// or show's title here, whichever way an old app spells it.
+func IsTitleWord(name string) bool {
+	t := parseTok(name)
+	switch t.word {
+	case "title", "sort_title", "title_year", "sort_title_year":
+		return t.badFmt == ""
+	}
+	return false
 }
 
 // parseTok reads the text between a word's braces.
@@ -167,6 +179,8 @@ func tokValue(t tok, vals map[string]string) string {
 		v = vals[keyAbsolute]
 	case t.word == "title_year" && t.clean:
 		v = strings.TrimSpace(vals["title"] + " " + vals["year"])
+	case t.word == "sort_title_year" && t.clean:
+		v, t.clean = cleanSortTitleYear(v), false
 	}
 	if v == "" {
 		return ""

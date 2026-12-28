@@ -221,6 +221,10 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 				p.Skipped = true
 			}
 		}
+		absent := func() bool {
+			return missingForRemoval(lf.Path, f.RelativePath) && importer.FolderThere(ctx, db, lf) == nil &&
+				(f.State == "missing" || holdsSomething(filepath.Join(lf.Path, filepath.FromSlash(titleFolderOf(v, f)))))
+		}
 		switch {
 		case !c.DeleteFiles:
 			rf.Why = "kept: files stay on disk unless you choose to delete them"
@@ -230,8 +234,13 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 			rf.Why = "kept: found on disk, not imported or adopted; HolyArrs never deletes it"
 		case len(out) > 0:
 			rf.Why = "kept: it also holds " + strings.Join(out, ", ") + ", which stays"
-		case f.State == "missing":
+		case f.State == "missing" || absent():
+			// Not on disk, so there is nothing to hold and it must not stop the
+			// rest. An empty Library or title folder may be a share that is not
+			// mounted: there the file stays planned and the delete fails instead,
+			// until a rescan has marked it missing.
 			rf.Why = "kept: the file is not on disk"
+			rf.absent = absent()
 		case ownedElsewhere(ctx, db, lf, f, 0):
 			rf.Why = whyOwned
 		default:
@@ -350,7 +359,9 @@ func uniq(ids []int64) map[int64]bool {
 // Library (apply false: only the plan). The episodes stop being kept up
 // to date (the season too, for a season), and with delete_files their
 // imported and adopted files go to the holding folder, so their Slots look
-// for nothing until Keep up to date is turned on again. The show stays.
+// for nothing until Keep up to date is turned on again. The show stays. A
+// delete that stops part way ends only the episodes whose files went; the
+// same delete can be tried again for the rest.
 func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveScope, c RemoveChoice, apply bool, by domain.Actor) (RemovePlan, error) {
 	c = handsOffChoice(ctx, s.Store.Read(), c)
 	unlock := s.Store.LockFiles()
@@ -368,13 +379,23 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 	for _, why := range p.Waits {
 		return p, why
 	}
-	if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
-		return p, err
+	holdErr := s.holdFiles(ctx, &p, t.ID, by)
+	// Files may have gone by now: a cancelled request must not leave their
+	// episodes in the Library.
+	ctx = context.WithoutCancel(ctx)
+	if holdErr != nil {
+		return p, errors.Join(holdErr, s.endHeldFiles(ctx, t, p, by))
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		ts, who := database.FormatTime(s.now()), ActorText(by)
 		for id := range set {
 			if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE id = ?", ts, who, id); err != nil {
+				return err
+			}
+			// Its Slot may still name a file that went earlier, when a delete
+			// was cut off before it was recorded.
+			if _, err := tx.Exec(`UPDATE slots SET file_id = NULL, good_enough = 0, keep_up_to_date = NULL, state = 'wanted', last_reason = 'its file was deleted', updated_at = ?, updated_by = ?
+				WHERE item_id = ? AND state IN ('in_library', 'better_wanted') AND EXISTS (SELECT 1 FROM files f WHERE f.id = slots.file_id AND f.state = 'gone')`, ts, who, id); err != nil {
 				return err
 			}
 		}
@@ -392,8 +413,16 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 		}
 		// The episodes of a held file have no copy any more.
 		for _, h := range p.Held {
-			if _, err := tx.Exec(`UPDATE slots SET file_id = NULL, good_enough = 0, state = 'wanted', last_reason = 'its file was deleted',
-				updated_at = ?, updated_by = ? WHERE file_id = ? AND state IN ('in_library', 'better_wanted')`, ts, who, h.FileID); err != nil {
+			if err := mediafiles.EndFileTx(ctx, tx, h.FileID, s.now(), by); err != nil {
+				return err
+			}
+		}
+		// Nor have those of a file that was already gone from disk.
+		for _, k := range p.Kept {
+			if !k.absent {
+				continue
+			}
+			if err := mediafiles.EndAbsentFileTx(ctx, tx, k.FileID, s.now(), by); err != nil {
 				return err
 			}
 		}

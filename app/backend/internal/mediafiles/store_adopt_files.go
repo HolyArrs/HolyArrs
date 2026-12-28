@@ -30,6 +30,42 @@ func AdoptedFileOwners(ctx context.Context, db database.Lister, libraryFolderID 
 	} else {
 		query += " AND json_array_length(f.slot_ids) > 0"
 	}
+	return fileOwners(ctx, db, fold, query, args...)
+}
+
+// CopyFileOwners lists the files on record outside their Version's own folder:
+// those of the extra folders a title was given. A rescan notes what lies inside
+// a Version's folder by itself, which may be another title's.
+func CopyFileOwners(ctx context.Context, db database.Lister, libraryFolderID int64, fold bool) (map[string]AdoptedFileOwner, error) {
+	return fileOwners(ctx, db, fold, adoptedOwnersQuery+` AND CASE v.folder_name
+		WHEN '' THEN json_array_length(f.slot_ids) = 0 AND instr(f.relative_path, '/') > 0
+		ELSE lower(substr(f.relative_path, 1, length(v.folder_name) + 1)) != lower(v.folder_name || '/') END`, libraryFolderID)
+}
+
+// DropOthersNotes removes what scans noted for titles other than titleID about the files of
+// folder (or of the one file it is), which was just brought in as a title's
+// own. What a movie or an episode has as its File stays, and so do notes of a
+// Version whose folder it is or holds. (A show's notes name their episode, so
+// slot_ids alone doesn't tell them apart.)
+func DropOthersNotes(tx *sql.Tx, libraryFolderID, titleID int64, folder string) error {
+	note := ` f.state IN ('present','missing')
+		AND lower(substr(f.relative_path || '/', 1, length(?1) + 1)) = lower(?1 || '/')
+		AND f.version_id IN (SELECT id FROM versions WHERE library_folder_id = ?2 AND title_id != ?3
+			AND lower(substr(folder_name || '/', 1, length(?1) + 1)) != lower(?1 || '/'))
+		AND f.origin = 'found' AND NOT EXISTS (SELECT 1 FROM slots WHERE file_id = f.id)`
+	// A person's protection goes along to the title's own File.
+	if _, err := tx.Exec(`UPDATE files SET protected = 1 WHERE EXISTS (SELECT 1 FROM slots WHERE file_id = files.id)
+		AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ?2)
+		AND relative_path IN (SELECT f.relative_path FROM files f WHERE f.protected = 1 AND`+note+`)`, folder, libraryFolderID, titleID); err != nil {
+		return err
+	}
+	// Without such a File yet, the protected note stays.
+	_, err := tx.Exec(`DELETE FROM files AS f WHERE`+note+` AND (f.protected = 0 OR EXISTS (SELECT 1 FROM files o JOIN slots s ON s.file_id = o.id
+		JOIN versions v ON v.id = o.version_id WHERE v.library_folder_id = ?2 AND o.relative_path = f.relative_path AND o.protected = 1))`, folder, libraryFolderID, titleID)
+	return err
+}
+
+func fileOwners(ctx context.Context, db database.Lister, fold bool, query string, args ...any) (map[string]AdoptedFileOwner, error) {
 	rows, err := db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err

@@ -145,7 +145,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 | Fewest seeders | Torrents with fewer seeders are skipped. Uses the count the trackers report, not the site's, when they answer | 1 | You want healthier torrents |
 | Tags | Only titles with a matching tag use it. Empty means all titles. A title without tags uses only Indexers without tags. A title gets its tags from its Library folder, from Tags when it is added, or from the Tags row on its Library tab | Empty | An Indexer is for some titles only |
 | Send downloads to | Every Release chosen from this Indexer goes only to this Downloader, whatever the title's tags. If that Downloader is paused or down, the download waits and never goes to another one. If it is removed, the Indexer goes back to any Downloader and its settings say so | Any Downloader | Private trackers that must use their own torrent app |
-| Seeding goal | Torrents only. When a torrent from this Indexer has seeded enough: **Ratio goal**, **Seed time goal (hours)**, and **Season pack or discography (hours)** for whole seasons and discographies (empty uses the seed time). **Remove after seeding** uses it before the Downloader's goal; qBittorrent gets the ratio and seed time when HolyArrs sends the torrent, Transmission gets the ratio and the seed time as its idle limit, and Deluge gets the ratio, so they stop seeding there. Prowlarr fills it from the indexer's seed ratio and seed times | Empty: the Downloader's goal | Private trackers with their own ratio or seed time rules |
+| Seeding goal | Torrents only. When a torrent from this Indexer has seeded enough: **Ratio goal**, **Seed time goal (hours)**, and **Season pack or discography ratio** and **Season pack or discography (hours)** for whole seasons and discographies (empty uses the normal ratio or time). **Remove after seeding** uses it before the Downloader's goal; qBittorrent gets the ratio and seed time when HolyArrs sends the torrent, Transmission gets the ratio and the seed time as its idle limit, and Deluge gets the ratio, so they stop seeding there. Prowlarr fills it from the indexer's seed ratio and seed times | Empty: the Downloader's goal | Private trackers with their own ratio or seed time rules |
 | Limits | **Most searches per window**, **Window (hours)**, **Least time between calls (ms)**, **Give up after (seconds)**. 0 is no limit, except give up after: 1 to 300 | 0 | The site has a daily cap or slows you down |
 | Proxy | Sends every call through an HTTP or SOCKS5 proxy, such as `socks5://name@host:1080` or `http://host:3128` | Empty | The site needs another route |
 | Reach the local network | Lets it call this machine or your home network | Off | Jackett or Prowlarr runs at home |
@@ -158,7 +158,9 @@ Keys and proxy passwords are stored encrypted and shown hidden. Moving an Indexe
 
 <details class="ha-more"><summary>Health page and what is kept</summary>
 
-An Indexer can be **Working** and still be close to a limit. **Settings > Indexers** and its **Health** page say why and name the Indexer. If none is monitored or searched automatically, turn on **RSS monitoring** or **Automatic searches** for at least one.
+When an Indexer has given all its picks for the window, a Release from it waits until there is room, and the title says so. Other Indexers are still searched every night, and one that has the title is used instead. Picking by hand goes over the limit only after you confirm it.
+
+An Indexer can be **Working** and still be close to a limit. Calls made before HolyArrs restarted still count. **Settings > Indexers** and its **Health** page say why and name the Indexer. If none is monitored or searched automatically, turn on **RSS monitoring** or **Automatic searches** for at least one.
 
 **Health** on an Indexer shows its state and last answer, average response time, calls, failures and picked Releases per day over 7, 14, 30 or 90 days, and recent calls.
 

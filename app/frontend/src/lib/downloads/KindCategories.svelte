@@ -20,14 +20,20 @@
 	let cats = $state<string[]>([]);
 	const pre = $derived(save ? 'dl-kc-' + id : 'dl-cat');
 
+	// The setup page reads its Downloaders again every few seconds, and the list with them: the pickers stay on screen until another Downloader shows.
+	let shownFor = 0;
 	$effect(() => {
 		const want = id;
 		if (!want) return;
-		listed = null;
+		if (want !== shownFor) listed = null;
+		shownFor = want;
 		api.get<{ listed: boolean; categories: string[]; picks?: Record<string, string> }>(`/downloaders/${want}/categories`)
 			.then((r) => {
-				cats = r.categories ?? [];
-				listed = r.listed;
+				// A list already read stays when the app is too busy to answer again.
+				if (r.listed || !listed) {
+					cats = r.categories ?? [];
+					listed = r.listed;
+				}
 				// Nothing chosen yet (saved before picks, or the client was slow on save):
 				// pre-fill the client's fitting ones. A kind someone set, even to "Same as", stays.
 				const p = r.picks ?? {};
@@ -41,7 +47,7 @@
 					}
 				}
 			})
-			.catch(() => (listed = false));
+			.catch(() => (listed ??= false));
 	});
 
 	// Options: the app's list, plus the current one if the app no longer has it.

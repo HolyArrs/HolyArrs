@@ -52,6 +52,9 @@ type Target struct {
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
+	// byID says the Source's own id put the grabbed release on this movie, and
+	// byHand that a person chose it.
+	byID, byHand bool
 }
 
 // candidateExt is a file's extension, read from its container when the name
@@ -253,6 +256,7 @@ const MinConfidence = 0.7
 
 // Plan turns candidate files into copy steps for a movie.
 func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
+	t.Aliases = withSwappedName(t)
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int

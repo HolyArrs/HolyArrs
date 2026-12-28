@@ -47,9 +47,13 @@ func (r LanguageRule) AsksLanguage() bool {
 // meetsLanguage says whether a file holds the audio it is wanted for: every
 // language its Version asks for, else one of the rules' (or the original one,
 // when that is fine). Only the file's own tracks can say it does not, so a
-// track that names no language, or a name alone, leaves the file as it is.
+// track that names no language, or a name alone, leaves the file as it is. A
+// file with no audio track at all holds none of them.
 func meetsLanguage(p releasename.Result, rules PickRulesBody) bool {
 	r := rules.Language
+	if p.NoAudio {
+		return len(p.VersionLanguages) == 0 && !r.AsksLanguage()
+	}
 	if p.Music != nil || len(p.AudioLanguages) == 0 || p.AudioUnlabelled {
 		return true
 	}
@@ -89,6 +93,10 @@ func languageUpgrade(rel releasename.Result, rules PickRulesBody, cur *Current) 
 	}
 	rel.OriginalLanguage = p.OriginalLanguage
 	if !meetsLanguage(p, rules) {
+		// A file without sound proves nothing about names like its own.
+		if p.NoAudio {
+			cur = &Current{}
+		}
 		return showsLanguage(rel, cur.Download, p.VersionLanguages, rules.Language)
 	}
 	want := rules.Language.Wanted
@@ -112,6 +120,8 @@ func showsLanguage(rel releasename.Result, download string, version []string, r 
 		dual, more := rel.Has("dual"), rel.MoreAudio()
 		was := releasename.Parse(download, releasename.Hints{})
 		switch {
+		case DubbedAway(rel, rel.OriginalLanguage):
+			return false
 		case download != "" && len(was.Languages) == 0 && was.Has("dual") == dual && was.MoreAudio() == more:
 			return false
 		case dual && rel.OriginalLanguage != "" && rel.OriginalLanguage != "en":

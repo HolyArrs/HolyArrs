@@ -141,7 +141,7 @@ func (h *handler) runCommand(ctx context.Context, name string, in commandIn, by 
 			return nil, err
 		}
 		// Every season with a kept episode that still needs a copy.
-		list, err := shows.ShowSeasonsToSearch(ctx, h.Store.Read(), in.SeriesID)
+		list, err := shows.ShowSeasonsByHand(ctx, h.Store.Read(), in.SeriesID)
 		if err != nil {
 			return nil, err
 		}

@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -40,7 +41,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if !early && !dryRun && d.PackFiles == nil && d.State != "finished" && d.State != "seeding" {
 		return nil, ErrPackWaiting // it changed since Import read it: its files may be unfinished
 	}
-	files, waiting := packReady(d, early)
+	files, waiting := packReady(d, dr, early)
 	for id := range waiting {
 		if ss := slots[id]; ss != nil && ss.live && !dryRun {
 			ss.live = false // its file is switched on but not finished: it stays downloading
@@ -48,17 +49,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(waiting, id)
 		}
 	}
-	liveAny := false
-	for _, ss := range slots {
-		liveAny = liveAny || ss.live
-	}
+	liveAny := anyLive(slots)
 	if !dryRun && !liveAny && len(waiting) > 0 {
 		if err := reopenPack(ctx, im.Store, d.ID); err != nil {
 			return nil, err
 		}
 		return nil, ErrPackWaiting
 	}
-	if !dryRun && !liveAny {
+	if !dryRun && !liveAny && !im.doneEarly(ctx, d, dr, ti) {
 		return nil, im.noneLive(ctx, d, dr, early)
 	}
 	var lf mediafiles.LibraryFolder
@@ -157,12 +155,17 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		t.videosComing, t.seen = videosComing(d, cands, early), seenCands(d)
+		if err := im.joinWanted(ctx, showJoin{d: &d, dr: dr, t: &t, root: root, cands: cands, ver: ver, ti: ti, items: items, slotOf: slotOf, slots: slots, early: early, dryRun: dryRun, by: by}); err != nil {
+			return nil, err
+		}
+		t.videosComing, t.seen, t.placed = videosComing(d, cands, early), seenCands(d), placedBefore(ctx, db, d.ID)
 		t.oneVideo = videoFiles(cands)+t.videosComing == 1
+		t.spares = map[string][]int64{}
 		plan = PlanEpisodes(cands, t)
 	}
 	plan = append(plan, bad...)
 	gone := sourcesGone(root, plan, dr.Protocol == "usenet")
+	plan = keepLeft(ctx, plan)
 	sweepPlaces(ctx, db, placesOf([]mediafiles.Import{{Plan: plan}}))
 	lowSpace, release := im.guard(plan, lf.Path, cands, rules)
 	defer release()
@@ -173,7 +176,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	lowSpace.unpackToo(unpacked)
 
-	filled := hardlinkedSlots(plan)
+	moving := map[int][]int64{} // plan step to the other episodes whose copy it replaces too
 	olds := map[int][]mediafiles.File{}
 	inspected := map[string]map[string]any{}
 	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by)
@@ -181,7 +184,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
-	claimedSet := claimSet(d, cands, early)
+	claimedSet := claimSet(d, dr, cands, early)
 	mismatch := fakes.claimMismatch(claimed, claimedSet)
 	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
@@ -275,7 +278,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
-		if why != "" && pack {
+		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
 			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
 				why, lower[i] = "", real
@@ -293,12 +296,20 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if len(olds[i]) > 0 {
-			id := olds[i][0].ID
-			plan[i].ReplacesFileID = &id
+		if fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) {
+			delete(olds, i)
+			continue
 		}
+		if moving[i], err = t.claimName(ctx, db, &plan[i], ver.ID, olds[i], verSlots, slots, items); err != nil {
+			return nil, err
+		}
+		if plan[i].Method != "hardlink" {
+			delete(olds, i)
+			continue
+		}
+		noteReplaces(&plan[i], olds[i])
 	}
-	filled = hardlinkedSlots(plan)
+	filled := hardlinkedSlots(plan, moving)
 	for i, st := range plan {
 		for _, id := range st.TargetSlotIDs {
 			if ss := slots[id]; ss != nil && st.Method == "hardlink" {
@@ -344,9 +355,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		before = prior[0].Result
 	}
 	moveProof(plan, imp.Result, before)
-	if len(imp.Result) > 0 {
-		imp.Result[0].HeldAsideMore = recorded // this try can be cut short too
-	}
+	imp.Result = carryAllHeld(imp.Result, recorded) // this try can be cut short too
 	imp.State = "placing"
 	var moved []int64
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -380,7 +389,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	heldFirst := map[int]string{}
 	for i, fs := range olds {
 		for _, f := range fs {
-			if !whole(f) || !covers(plan[i], f) || filepath.Clean(abs(f)) != filepath.Clean(plan[i].TargetPath) {
+			if !whole(f) || !covers(slices.Concat(plan[i].TargetSlotIDs, moving[i]), f) || filepath.Clean(abs(f)) != filepath.Clean(plan[i].TargetPath) {
 				continue
 			}
 			if r := heldFrom(recorded, f.RelativePath); r != "" {
@@ -421,7 +430,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err := im.stillThere(ctx, lf, imp, by); err != nil {
 		return imp, err
 	}
-	placedSlot := placedSlots(plan, imp.Result)
+	placedSlot := placedSlots(plan, moving, imp.Result)
 	wholePlaced := func(f mediafiles.File) bool { return allIn(f.SlotIDs, placedSlot) }
 	replacedTo := map[int64]string{}
 	var stuck []stuckHold         // old copies that could not be put back (#1849)
@@ -475,9 +484,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 	}
-	if err := keepOldCopies(slotFiles(ctx, db, slots), recorded, wholePlaced, abs); err != nil {
-		return imp, err
-	}
+	stuck = keepOldCopies(slotFiles(ctx, db, slots), imp.CreatedAt, stuck, slots, recorded, wholePlaced, abs)
 	if crashAt != nil && len(replacedTo) > 0 {
 		if err := crashAt("held_late"); err != nil {
 			return imp, err
@@ -510,7 +517,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}
@@ -537,10 +544,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			failed++
 		}
 	}
-	var lookAgain []int64
+	var lookAgain, shared []int64
 	newFiles := map[int64]int64{}
 	now := time.Now().UTC()
-	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
+	err = im.writeWithStuck(ctx, lf.Path, ti.ID, firstSlot, stuck, by, func(tx *sql.Tx) error {
 		for i, fs := range olds {
 			if imp.Result[i].Outcome != "placed" {
 				continue
@@ -576,6 +583,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				continue
 			}
 			step := plan[i]
+			spares, err := t.sparesTx(ctx, tx, step, ver.ID, slots, moving[i], olds[i])
+			if err != nil {
+				return err
+			}
+			plan[i].TargetSlotIDs = slices.Concat(step.TargetSlotIDs, spares)
 			rel, err := filepath.Rel(lf.Path, step.TargetPath)
 			if err != nil {
 				return err
@@ -595,7 +607,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 					name, p.Resolution.Value = sizedName(name, real), real
 				}
 			}
-			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
+			f := &mediafiles.File{SlotIDs: plan[i].TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName, "protocol": t.Protocol}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
@@ -623,35 +635,21 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				return err
 			}
 			for _, o := range olds[i] {
-				newFiles[o.ID] = id
-			}
-			how := r.PlacedBy
-			if r.FellBack {
-				how += " (hardlink not possible)"
+				if wholePlaced(o) { // one that stays, or is stuck, was not replaced
+					newFiles[o.ID] = id
+				}
 			}
 			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), p.Group.Value, f.MediaInfo, ver, ti, pr.Body)
 			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
-				short, shortWhy = append(short, step.TargetSlotIDs...), why
+				short, shortWhy = append(short, f.SlotIDs...), why
 			}
-			for _, sid := range step.TargetSlotIDs {
-				ss := slots[sid]
-				if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", id, ge, sid); err != nil {
-					return err
-				}
-				ss.to, ss.reason = mediafiles.SlotInLibrary, "placed by "+how
-				if len(olds[i]) > 0 {
-					ss.reason += "; replaced " + fileName(olds[i][0])
-				}
-				if err := mediafiles.MoveSlotTx(tx, sid, ss.to, ss.reason, by); err != nil {
-					return err
-				}
-				if !ge && kept(ss) {
-					ss.to = mediafiles.SlotBetterWanted
-					if err := mediafiles.MoveSlotTx(tx, sid, ss.to, ss.reason+"; below good enough, so a better copy is sought", by); err != nil {
-						return err
-					}
-				}
+			if err := fillSlotsTx(tx, step.TargetSlotIDs, slots, id, ge, placedHow(r, olds[i]), kept, by); err != nil {
+				return err
 			}
+			if err := shareTx(ctx, tx, spares, items, slots, id, ge, r, olds[i], kept); err != nil {
+				return err
+			}
+			shared = append(shared, spares...)
 		}
 		var downFor []int64
 		for _, id := range d.SlotIDs {
@@ -734,19 +732,19 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if err != nil {
 		return imp, err
 	}
-	im.recordStuckHolds(ctx, lf.Path, ti.ID, firstSlot, stuck, by)
 	titleID, dlID := ti.ID, d.ID
 	group := "download:" + strconv.FormatInt(d.ID, 10)
-	im.publishSlotOutcomes(ctx, d, slots, imp.ID, titleID, by)
-	summary, placedIDs := showImportSummary(imp.State, placed, unpackWhy, d.SlotIDs, slots)
+	allIDs := slices.Concat(d.SlotIDs, shared)
+	im.publishSlotOutcomes(ctx, d, allIDs, slots, imp.ID, titleID, by)
+	summary, placedIDs := showImportSummary(imp.State, placed, unpackWhy, allIDs, slots)
 	e := &domain.Event{Actor: by, Kind: "import_" + imp.State, TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID, Summary: summary,
-		Data: map[string]any{"import_id": imp.ID, "result": imp.Result, "from": imp.FromPath, "paths": planPaths(imp.Plan), "slot_ids": d.SlotIDs,
+		Data: map[string]any{"import_id": imp.ID, "result": imp.Result, "from": imp.FromPath, "paths": planPaths(imp.Plan), "slot_ids": allIDs,
 			"placed_slot_ids": placedIDs}, GroupKey: group}
 	noteUnmatched(e, imp.Plan)
 	if imp.State == "partly_done" {
 		im.noteCleanupWait(ctx, d, slots, e)
 	}
-	im.markShowUpgrade(ctx, e.Data, newFiles, len(placedIDs))
+	im.markShowUpgrade(ctx, e.Data, newFiles, len(placedIDs)-len(shared))
 	if im.Store.AddEvent(ctx, e) == nil {
 		im.publish("event", e)
 	}

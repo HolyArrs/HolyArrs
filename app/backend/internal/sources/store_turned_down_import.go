@@ -118,8 +118,8 @@ func sourceToFile(ctx context.Context, tx *sql.Tx, indexer, protocol string) (in
 func matchNamedSlots(name string, exact []EpisodeNumber, all []mediafiles.NumberedSlot) []int64 {
 	var out []int64
 	if len(exact) > 0 {
-		for _, n := range exact {
-			out = append(out, slotsNumbered(all, n.Season, []int{n.Episode})...)
+		for _, e := range exact {
+			out = append(out, slotsOfEpisode(e, all)...)
 		}
 		return sortedOnce(out)
 	}
@@ -197,4 +197,20 @@ func slotsNumbered(all []mediafiles.NumberedSlot, season int, episodes []int) []
 func sortedOnce(ids []int64) []int64 {
 	slices.Sort(ids)
 	return slices.Compact(ids)
+}
+
+// slotsOfEpisode is the Slots one of the old app's episodes names: as
+// slotsNumbered reads it, and only when that names none, every Version's Slot
+// of the episode that has the number as its alias, or as a part of it.
+func slotsOfEpisode(e EpisodeNumber, all []mediafiles.NumberedSlot) []int64 {
+	out := slotsNumbered(all, e.Season, []int{e.Episode})
+	if len(out) > 0 {
+		return out
+	}
+	for _, sl := range all {
+		if sl.Alias.Has(e.Season, e.Episode) {
+			out = append(out, sl.ID)
+		}
+	}
+	return out
 }
