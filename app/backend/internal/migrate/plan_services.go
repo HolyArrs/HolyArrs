@@ -420,7 +420,7 @@ var namingPart = map[Kind]string{Sonarr: "show_", Lidarr: "music_"}
 var patternWords = [][2]string{
 	{"S{season:00}E{episode:00}", "{episode}"}, {"s{season:00}e{episode:00}", "{episode}"},
 	{"{Movie TitleThe}", "{sort_title}"}, {"{Movie Title}", "{title}"}, {"{Movie CleanTitle}", "{title}"},
-	{"{Series TitleThe}", "{sort_title}"}, {"{Series TitleYear}", "{title} ({year})"}, {"{Series Title}", "{title}"}, {"{Series CleanTitle}", "{title}"},
+	{"{Series TitleTheYear}", "{sort_title_year}"}, {"{Series TitleThe}", "{sort_title}"}, {"{Series TitleYear}", "{title} ({year})"}, {"{Series Title}", "{title}"}, {"{Series CleanTitle}", "{title}"},
 	{"{Release Year}", "{year}"}, {"{Series Year}", "{year}"}, {"{Quality Full}", "{quality_full}"}, {"{Quality Title}", "{quality_title}"}, {"{Quality Proper}", "{proper}"},
 	{"{Edition Tags}", "{edition}"}, {"{Release Group}", "{group}"}, {"{TmdbId}", "{tmdb}"}, {"{TvdbId}", "{tvdb}"}, {"{ImdbId}", "{imdb}"},
 	{"{Original Title}", "{release}"}, {"{Episode Title}", "{episode_title}"}, {"{Episode CleanTitle}", "{episode_title}"},
@@ -486,7 +486,7 @@ func translatePattern(p string, words map[string]bool) (string, string, bool) {
 	return out, "", true
 }
 
-var ourWords = map[string]bool{"title": true, "sort_title": true, "year": true, "quality": true, "resolution": true, "source": true,
+var ourWords = map[string]bool{"title": true, "sort_title": true, "sort_title_year": true, "year": true, "quality": true, "resolution": true, "source": true,
 	"edition": true, "group": true, "tmdb": true, "tvdb": true, "imdb": true, "release": true, "season": true, "episode": true,
 	"episode_title": true, "air_date": true, "absolute": true, "season_padded": true,
 	"quality_full": true, "quality_title": true, "proper": true, "audio": true, "audio_channels": true, "audio_languages": true,

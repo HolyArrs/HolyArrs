@@ -647,6 +647,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	}
 	heldRel := ""
 	if rec.old != nil {
+		step.ReplacesFileID = &rec.old.ID
 		heldRel = rec.old.RelativePath + "#replaced-" + strconv.FormatInt(rec.old.ID, 10)
 		if rec.held != "" {
 			if hr, err := filepath.Rel(lf.Path, rec.held); err == nil {

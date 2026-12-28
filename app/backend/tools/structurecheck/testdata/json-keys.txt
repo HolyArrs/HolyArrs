@@ -218,6 +218,7 @@ app_links
 app_profiles
 app_token
 app_version
+applicationUrl
 applied
 applies_to
 apply
@@ -277,7 +278,10 @@ attr
 attributes
 attribution
 audio
+audioChannels
+audioCodec
 audioIsDefault
+audioLanguages
 audioTrack
 audio_channels
 audio_decision
@@ -538,6 +542,7 @@ css
 current
 current_name
 cursor
+customFormatInfo
 customFormatScore
 customFormats
 custom_formats
@@ -581,6 +586,7 @@ deleteFiles
 delete_at_once
 delete_files
 deleted
+deletedFiles
 deleted_at
 delivery
 deluge
@@ -646,6 +652,7 @@ download
 downloadAllowed
 downloadClient
 downloadClientHasPostImportCategory
+downloadClientType
 downloadCount
 downloadId
 downloadSpeed
@@ -1927,6 +1934,7 @@ recording
 recording_id
 recordings
 recordsFiltered
+recycleBinPath
 redirect_from_env
 redirect_uris
 redirect_url
@@ -1978,6 +1986,7 @@ released_at
 releases
 remaining
 remoteIds
+remoteMovie
 remotePoster
 remoteUrl
 remote_path
@@ -1999,6 +2008,7 @@ replace_vanished
 replaced
 replaced_by
 replaces_file_id
+replaces_more
 reply
 repo
 report
@@ -2286,6 +2296,7 @@ sort_name
 sound
 source
 sourceName
+sourcePath
 sourceTitle
 sourceType
 source_audio
@@ -2674,7 +2685,10 @@ version_label
 versions
 via
 via_plugin
+videoCodec
 videoDetails
+videoDynamicRange
+videoDynamicRangeType
 video_decision
 videoname
 videos
