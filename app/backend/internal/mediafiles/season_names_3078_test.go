@@ -141,6 +141,9 @@ func TestCleanSeasonWords(t *testing.T) {
 	if _, ok := CleanSeasonWords(seasonWords("one", "two", "three", "four"), 3, show, parts); ok {
 		t.Error("four names were taken")
 	}
+	if got, ok := CleanSeasonWords([]SeasonWord{{"Big Bang", 0}, {"Big-Bang", 12}}, 3, show, parts); ok {
+		t.Errorf("one name from two numbers: %v", got)
+	}
 }
 
 func TestByFirstHalfOfName3078(t *testing.T) {

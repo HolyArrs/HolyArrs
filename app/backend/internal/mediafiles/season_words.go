@@ -140,11 +140,14 @@ func CleanSeasonWords(in []SeasonWord, number int, show TitleRef, parts []Part) 
 				return nil, false
 			}
 		}
-		if slices.ContainsFunc(out, func(o SeasonWord) bool { return releasename.CleanName(o.Name) == c }) {
-			continue
-		}
 		if first == 1 {
 			first = 0
+		}
+		if i := slices.IndexFunc(out, func(o SeasonWord) bool { return releasename.CleanName(o.Name) == c }); i >= 0 {
+			if out[i].First != first {
+				return nil, false
+			}
+			continue
 		}
 		out = append(out, SeasonWord{name, first})
 	}

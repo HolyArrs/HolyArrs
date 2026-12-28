@@ -2,12 +2,17 @@ package sources
 
 import (
 	"context"
+	"fmt"
+	"net/http"
 	"net/url"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -147,6 +152,80 @@ func TestFeedTellsNamesakesByID(t *testing.T) {
 		}
 		if got != c.want {
 			t.Errorf("%s with ids %d %q: show %d, want %d", c.it.Title, c.it.TVDB, c.it.IMDb, got, c.want)
+		}
+	}
+}
+
+// The quick look before a feed check reads the id too, or the check never runs.
+func TestFeedProbeTellsNamesakesByID(t *testing.T) {
+	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("t") == "caps" {
+			_, _ = w.Write([]byte(tvCaps))
+			return
+		}
+		fmt.Fprintf(w, `<rss xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel><item><title>Copper.Valley.S01E02.1080p.WEB-DL.H.264-JOD</title><guid>g1</guid><pubDate>%s</pubDate>
+			<enclosure url="http://x.invalid/1" length="1258291200" type="application/x-bittorrent"/><torznab:attr name="tvdbid" value="4242"/><torznab:attr name="seeders" value="50"/></item></channel></rss>`, time.Now().Format(time.RFC1123Z))
+	})
+	f := seedShow(t, srv.URL+"/api", nil)
+	addNamesake(t, f, "Copper Valley", 2001)
+	const other = "(SELECT id FROM titles WHERE name = 'Copper Valley' AND year = 2001)"
+	exec(t, f.fixture, "UPDATE titles SET keep_up_to_date = 1 WHERE id = "+other)
+	exec(t, f.fixture, `INSERT INTO versions (title_id, label, pick_rules_id, library_folder_id, folder_name, keep_up_to_date, is_main, created_at, created_by, updated_at, updated_by)
+		SELECT `+other+`, label, pick_rules_id, library_folder_id, 'CV2001', 1, 1, created_at, created_by, updated_at, updated_by FROM versions WHERE id = ?`, f.verID)
+	exec(t, f.fixture, `INSERT INTO items (title_id, kind, numbers, name, source_ids, keep_up_to_date, created_at, created_by, updated_at, updated_by)
+		SELECT `+other+`, 'episode', numbers, 'Another Name', '{}', 1, created_at, created_by, updated_at, updated_by FROM items WHERE id = ?`, f.items["S01E02"])
+	exec(t, f.fixture, `INSERT INTO slots (item_id, version_id, state, created_at, created_by, updated_at, updated_by)
+		SELECT i.id, v.id, 'wanted', i.created_at, i.created_by, i.updated_at, i.updated_by FROM items i JOIN versions v ON v.title_id = i.title_id WHERE i.title_id = `+other)
+	sr := &Searcher{Store: f.s}
+	if refs, _, err := sr.wantedTitleRefs(context.Background()); err != nil || len(refs) < 2 {
+		t.Fatalf("both shows are not wanted: %d %v", len(refs), err)
+	}
+	if work, _, err := sr.ProbeFeed(context.Background(), time.Now()); err != nil || !work {
+		t.Errorf("the probe saw no work: %v", err)
+	}
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	if st := f.state(t, "S01E02"); st != mediafiles.SlotChosen {
+		t.Errorf("the check left the episode %s", st)
+	}
+}
+
+// "Copper.Valley.Rising.01" is as much the show "Copper Valley Rising" as the
+// spellings with spaces are.
+func TestNamesakeDottedSeasonName(t *testing.T) {
+	f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return nil }}).start(t), nil)
+	addNamesake(t, f, "Copper Valley Rising", 2001)
+	exec(t, f.fixture, "UPDATE parts SET name = 'Rising' WHERE id = ?", f.parts[2])
+	sr := &Searcher{Store: f.s}
+	set, err := sr.loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range f.slots {
+		set.target[id] = true
+	}
+	for _, name := range []string{"Copper.Valley.Rising.01", "Copper.Valley.Rising.-.01", "Copper Valley Rising - 01", "Copper.Valley.Rising.E01", "Copper.Valley.Rising.S02E01", "Copper.Valley.Rising"} {
+		if got := doubtOf(t, sr, set, found{item: Item{Title: name + ".1080p.WEB-DL.H.264-JOD", TVDB: 777}}); got == "" {
+			t.Errorf("%s: taken", name)
+		}
+	}
+}
+
+// What one release says about the other shows does not depend on the ones
+// before it.
+func TestNamesakesInAnyOrder(t *testing.T) {
+	f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return nil }}).start(t), nil)
+	addNamesake(t, f, "Copper Valley (2001)", 2001)
+	exec(t, f.fixture, "UPDATE titles SET year = NULL WHERE id = ?", f.titleID)
+	sr := &Searcher{Store: f.s}
+	set, err := sr.loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	why := sr.namesakes(context.Background(), set.ref())
+	for _, name := range []string{"Copper.Valley.2015.S01E02.1080p.WEB-JOD", "Copper.Valley.S01E02.1080p.WEB-JOD"} {
+		got := why(found{item: Item{Title: name}}, releasename.Parse(name, releasename.Hints{Show: true}), false)
+		if yearless := !strings.Contains(name, "2015"); (got.why != "") != yearless {
+			t.Errorf("%s: %q", name, got.why)
 		}
 	}
 }

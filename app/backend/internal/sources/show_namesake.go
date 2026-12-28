@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"strconv"
@@ -45,6 +46,25 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 	var shows []mediafiles.TitleRef
 	read := false
 	called := map[string][]mediafiles.TitleRef{} // by the name as read; a search returns few different ones
+	// calledAs is the other shows ok takes, worked out once for each key.
+	calledAs := func(key string, ok func(mediafiles.TitleRef) bool) []mediafiles.TitleRef {
+		same, had := called[key]
+		if !had {
+			for _, o := range shows {
+				if ok(o) {
+					same = append(same, o)
+				}
+			}
+			called[key] = same
+		}
+		return same
+	}
+	fits := func(p releasename.Result, o mediafiles.TitleRef) bool {
+		return mediafiles.MatchTitle(p, []mediafiles.TitleRef{o}).Title != nil
+	}
+	key := func(p releasename.Result) string {
+		return fmt.Sprint(p.Title.Value, "\n", p.KanaTitle, "\n", p.Year.Value, "\n")
+	}
 	names := map[int64][]mediafiles.EpisodeRef{}
 	episodeNamed := func(p releasename.Result, id int64) (mediafiles.NamedEpisode, bool) {
 		if _, ok := mediafiles.EpisodeNamed(p, nil); !ok {
@@ -87,16 +107,24 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 		if !byName {
 			// Only the id says it is this show's, and ids are sometimes wrong:
 			// not against a name that is another show's own.
-			for _, o := range shows {
-				if mediafiles.MatchRelease(p, []mediafiles.TitleRef{{ID: o.ID, Name: o.Name, Year: o.Year, Kind: "show"}}).Title != nil {
+			main := func(o mediafiles.TitleRef) mediafiles.TitleRef {
+				return mediafiles.TitleRef{ID: o.ID, Name: o.Name, Year: o.Year, Kind: "show"}
+			}
+			for _, o := range calledAs(key(p)+"id", func(o mediafiles.TitleRef) bool { return fits(p, main(o)) }) {
+				if mediafiles.MatchRelease(p, []mediafiles.TitleRef{main(o)}).Title != nil {
 					return doubt{"namesake", fmt.Sprintf("the Source's id for it is this show's, but its name is that of %s", showLabel(o))}
 				}
 			}
 			return doubt{}
 		}
 		plain := p
-		if p.Show != nil && p.Show.SeasonByName {
+		if p.Show != nil && t.HasSeasonNames() {
 			plain = releasename.Parse(name, releasename.Hints{Show: true})
+			if plain.Show == nil { // "Show.Rising.01" and "Show.Rising" give no show by themselves
+				title := strings.TrimRight(plain.Title.Value, " -0123456789")
+				plain = p
+				plain.Title.Value = cmp.Or(title, p.Title.Value)
+			}
 		}
 		if mediafiles.MatchTitle(plain, mine).Title == nil {
 			if sameID {
@@ -106,7 +134,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			// show of the name counts when it has such a season too, or when
 			// the name as it stands is its own ("Show Rising S01E05").
 			n := 1
-			for _, o := range shows {
+			for _, o := range calledAs(key(p)+key(plain)+"season", func(o mediafiles.TitleRef) bool { return fits(p, o) || fits(plain, o) }) {
 				lib := []mediafiles.TitleRef{o}
 				if mediafiles.CouldBeShow(p, t, o, posted) && mediafiles.MatchTitle(mediafiles.ParseForLibrary(name, releasename.Hints{Show: true}, lib), lib).Title != nil ||
 					mediafiles.CouldBeShow(plain, t, o, posted) {
@@ -116,18 +144,8 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			return manyShows(n, p.Title.Value)
 		}
 		p = plain
-		key := p.Title.Value + "\n" + p.KanaTitle
-		same, ok := called[key]
-		if !ok {
-			for _, o := range shows {
-				if mediafiles.MatchTitle(p, []mediafiles.TitleRef{o}).Title != nil {
-					same = append(same, o)
-				}
-			}
-			called[key] = same
-		}
 		n := 1
-		for _, o := range same {
+		for _, o := range calledAs(key(p), func(o mediafiles.TitleRef) bool { return fits(p, o) }) {
 			if mediafiles.MatchRelease(p, []mediafiles.TitleRef{o}).Title == nil || postedBefore(posted, o) {
 				continue
 			}

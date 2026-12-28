@@ -136,8 +136,9 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	n, ok := readNamedSeason(name, h, []TitleRef{show})
 	if given {
 		// Only S01 is ever a stand-in for the season named: groups start again
-		// from it. Any other season is meant, also one the show does not have yet.
-		if sh.Special || !slices.Equal(sh.Seasons, []int{1}) {
+		// from it. Any other season is meant, also one the show does not have yet,
+		// by release numbers unless a person named it.
+		if sh.Special || !slices.Equal(sh.Seasons, []int{1}) && !(ok && n.stated) {
 			return r
 		}
 		if found, _ := MatchEpisodes(r.plain, order, eps); len(found) > 0 && !n.stated {

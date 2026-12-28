@@ -75,6 +75,17 @@ func TestArcOverTwoSeasons3078(t *testing.T) {
 	if p := ParseForLibrary("[Desu] "+s+"Big Bang Mission [1080p]", releasename.Hints{Show: true}, lib); p.Show == nil || !slices.Equal(p.Show.Seasons, []int{3, 4}) {
 		t.Errorf("whole arc: %+v", p.Show)
 	}
+	// Other leftovers after the name are not the whole arc, nor the show's own
+	// numbers.
+	for _, rest := range []string{"[05]", "(05)", "1x05", "E12E13", "Final - 05", "OVA - 01", "SP1", "(01-11)", "(12-19)", "S03", "Season 4", "2020-02-23"} {
+		name := "[Desu] " + s + "Big Bang Mission " + rest + " [1080p]"
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
+			t.Errorf("%s: read as %+v", name, p.Show)
+		}
+		if found, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 && !strings.HasPrefix(rest, "S0") && rest != "Season 4" { // those give a season themselves
+			t.Errorf("file %s: %s", name, labels(found))
+		}
+	}
 	delete(lib[0].SeasonWords, 3)
 	for _, name := range []string{"[Desu] " + s + "Big Bang Mission [1080p]", "[Desu] " + s + "Big Bang Mission - 05 [1080p]"} {
 		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
@@ -100,6 +111,30 @@ func TestSeasonMarkAfterName3078(t *testing.T) {
 		}
 		if got != want {
 			t.Errorf("%s: season %d, want %d", name, got, want)
+		}
+	}
+}
+
+// A name that gives the season's number as well means the same episode in a
+// search and as a file, also when release names number the season another way:
+// the season a person said, else the one release names mean.
+func TestSeasonNumberAndName3078(t *testing.T) {
+	typed, eps := arcs()
+	for i := range eps {
+		switch e := &eps[i]; {
+		case e.Season == 2 && e.Episode > 7:
+			e.AltSeason, e.AltEpisode = 3, e.Episode-7
+		case e.Season > 2:
+			e.AltSeason, e.AltEpisode = e.Season+1, e.Episode
+		}
+	}
+	source := TitleRef{ID: 2, Name: typed.Name, Kind: "show", SeasonNames: map[int]string{3: "Big Bang Mission"}}
+	const name = "Super Dragon Ball Heroes Big Bang Mission S03E05 1080p"
+	for want, show := range map[string]TitleRef{"S03E05": typed, "S02E12": source} {
+		search, _ := MatchEpisodes(ParseForLibrary(name, releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
+		file, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps)
+		if labels(search) != want || labels(file) != want {
+			t.Errorf("search %q, file %q, want %q", labels(search), labels(file), want)
 		}
 	}
 }

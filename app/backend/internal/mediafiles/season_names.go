@@ -52,7 +52,9 @@ var (
 	nthSeason   = regexp.MustCompile(`(?i)^[\s._\-–]*(\d{1,2})(?:st|nd|rd|th)[\s._]+Season\b`)
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
 	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
-	halfNumber   = regexp.MustCompile(`^\.\d(?:[^\p{L}\d]|[vV]\d|$)`)
+	// A number or a season mark right after the name: "[05]", "1x05", "S04", "(12-19)".
+	numberNext = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]?\s*(?:s|season)?[\s._]*\d{1,3}\b`)
+	halfNumber = regexp.MustCompile(`^\.\d(?:[^\p{L}\d]|[vV]\d|$)`)
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
@@ -157,7 +159,11 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 		return namedReading{stated: stated}, false
 	}
 	read.Original = name
-	if show := *read.Show; slices.Equal(show.Seasons, seasons) {
+	// "Show Rising S03E05" gives the season itself, the way releases number it,
+	// unless a person said which season the name is.
+	said := releasename.Parse(name, h).Show
+	byName := stated || said == nil || len(said.Seasons) == 0 || slices.Equal(said.Seasons, []int{1})
+	if show := *read.Show; byName && slices.Equal(show.Seasons, seasons) {
 		show.SeasonByName = true
 		read.Show = &show
 	}
@@ -304,6 +310,11 @@ func seasonNameRewritten(name string, ns namedSeason) (string, []int, int) {
 	// The whole arc: every season it runs over, when they are all known.
 	last := ns.counts[len(ns.counts)-1].season
 	if ns.counts[0].first != 1 || last-only != len(ns.counts)-1 {
+		return name, nil, 0
+	}
+	// Only a bare name is the whole arc, not "[05]", "OVA - 01" or an air day.
+	one := releasename.Parse(fmt.Sprintf("%sS%02d%s", head, only, rest), releasename.Hints{Show: true})
+	if one.Kind.Value != releasename.KindSeasonPack || numberNext.MatchString(rest) {
 		return name, nil, 0
 	}
 	var seasons []int

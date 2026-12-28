@@ -44,7 +44,7 @@ If the release failed the rules, **Pick** shows the reasons in the row. Press **
 
 On a season's list, **Choose anyway** also takes a release named for the show with only a site word before it (such as `Watch`), a release tag after it (such as `Uncut`) or its own group beside it. The release must still name a season or episode. A show with a one-word name is never loosened, and a name that belongs to another show in your library is refused.
 
-When two shows in your library have the same name, such as a series and its remake, a release with no year in its name could be either. HolyArrs works out which one it is from the day it was posted, the episode's name and the id the Indexer gives. A release with the other show's episode name or id is refused, and one that nothing tells apart is not picked by itself. Use **Choose anyway** when you know which show it is.
+When two shows in your library have the same name, such as a series and its remake, a release with no year in its name could be either. HolyArrs works out which one it is from the day it was posted, the episode's name and the id the Indexer gives. A release with the other show's episode name or id is refused, and one that nothing tells apart is not picked by itself. A feed check with both shows wanted goes by the year and the id only. Use **Choose anyway** when you know which show it is.
 
 ## Add names for a season
 

@@ -34,8 +34,18 @@ func scanFolders(rows *sql.Rows) ([]string, error) {
 // FlatRoots returns the cleaned paths of the flat movie Library folders. On a
 // read error it returns what it has, so callers fall back to title folders.
 func FlatRoots(ctx context.Context, db database.Lister) map[string]bool {
+	return folderRoots(ctx, db, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+}
+
+// LibraryRoots returns the cleaned paths of every Library folder, as
+// FlatRoots does. A movie can lie loose in one that is not flat, too.
+func LibraryRoots(ctx context.Context, db database.Lister) map[string]bool {
+	return folderRoots(ctx, db, "SELECT path FROM library_folders WHERE stand_in = 0")
+}
+
+func folderRoots(ctx context.Context, db database.Lister, query string) map[string]bool {
 	out := map[string]bool{}
-	rows, err := db.QueryContext(ctx, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+	rows, err := db.QueryContext(ctx, query)
 	if err != nil {
 		return out
 	}

@@ -181,6 +181,8 @@ func SeasonFolder(s NamingSettings, show NameFacts, season int) string {
 	show = NameFacts{Title: show.Title, Year: show.Year, TMDB: show.TMDB, TVDB: show.TVDB, IMDB: show.IMDB, lang: show.lang}
 	vals := values(show)
 	vals["season"], vals["season_padded"] = fmt.Sprint(season), fmt.Sprintf("%02d", season)
+	// A season folder is found again by its name: the show name in it stays as it was.
+	vals[keyOldWords] = "1"
 	// A long show name is shortened, never the season number after it.
 	long := "title"
 	for _, w := range []string{"sort_title", "title_year"} {

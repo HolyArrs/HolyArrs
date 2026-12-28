@@ -37,7 +37,7 @@
 		if (e.key !== 'Escape' || e.isComposing) return;
 		e.preventDefault(); // the season's sheet stays open
 		e.stopPropagation();
-		stop();
+		if (!busy) stop();
 	}
 
 	async function save(e: SubmitEvent) {
@@ -68,14 +68,14 @@
 			<div class="sn-grid">
 				<span></span><span class="hint" aria-hidden="true">{t('shows.tools.namesFirst')}</span>
 				{#each values, i (i)}
-					<input class="input" bind:value={values[i].name} minlength="3" maxlength="120" autocomplete="off" dir="auto" aria-label="{t('mediafiles.searchWords.label')} {i + 1}" aria-describedby="{id}-hint{error ? ` ${id}-error` : ''}" />
+					<input class="input" bind:value={values[i].name} required={!!values[i].first} minlength="3" maxlength="120" autocomplete="off" dir="auto" aria-label="{t('mediafiles.searchWords.label')} {i + 1}" aria-describedby="{id}-hint{error ? ` ${id}-error` : ''}" />
 					<input class="input" type="number" inputmode="numeric" min="1" max="999" placeholder="1" bind:value={values[i].first} aria-label="{t('shows.tools.namesFirst')} {i + 1}" aria-describedby="{id}-hint" />
 				{/each}
 			</div>
 			<span class="hint" id="{id}-hint">{t('shows.tools.namesHint')}</span>
 			{#if error}<p class="form-error" id="{id}-error" role="alert">{error}</p>{/if}
 			<div class="sn-actions">
-				<Button variant="plain" onclick={stop}>{t('mediafiles.dialogs.cancel')}</Button>
+				<Button variant="plain" onclick={stop} disabled={busy}>{t('mediafiles.dialogs.cancel')}</Button>
 				<Button variant="primary" type="submit" {busy}>{t('mediafiles.dialogs.save')}</Button>
 			</div>
 		</form>

@@ -7,9 +7,11 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
-// LibraryArtwork serves a stored Library picture by its cache name (c nil:
-// not found).
-func LibraryArtwork(w http.ResponseWriter, r *http.Request, c *library.ArtworkCache) {
+// LibraryArtwork serves a stored Library picture by its cache name (no
+// cache: not found). An artist's picture the cache dropped is fetched again
+// (within the person's miss budget).
+func LibraryArtwork(w http.ResponseWriter, r *http.Request, lib *library.Service, misses *ArtworkBudget) {
+	c := lib.Artwork
 	if c == nil {
 		http.NotFound(w, r)
 		return
@@ -17,8 +19,14 @@ func LibraryArtwork(w http.ResponseWriter, r *http.Request, c *library.ArtworkCa
 	name := r.PathValue("name")
 	p, ok := c.Path(name)
 	if !ok {
-		http.NotFound(w, r)
-		return
+		if !misses.MissOK(w, r) {
+			return
+		}
+		name = lib.RestoreArtistPicture(r.Context(), name)
+		if p, ok = c.Path(name); !ok {
+			http.NotFound(w, r)
+			return
+		}
 	}
 	// ?size=250: the small copy for thumbnails (made here once, like album covers).
 	if r.URL.Query().Get("size") == "250" {

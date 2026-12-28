@@ -41641,6 +41641,8 @@
                       "properties": {
                         "first": {
                           "description": "The number the season's first episode has after the name, when not 1.",
+                          "maximum": 999,
+                          "minimum": 0,
                           "type": "integer"
                         },
                         "name": {
