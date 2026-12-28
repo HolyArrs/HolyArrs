@@ -37,7 +37,11 @@ func TestFakeListing_Unrelated(t *testing.T) {
 		{"titles", []string{"Copper.Valley.S03.1080p", "Iron.Harbor.S03.1080p", "Glass.Orchard.2019.1080p"}, 3},
 		{"no title", []string{"", "[1080p]"}, 0},
 	} {
-		if got := unrelated(tc.names, own, 9); len(got) != tc.want && !(tc.want == 0 && len(got) < 2) {
+		var names []listedName
+		for _, n := range tc.names {
+			names = append(names, readListed(n, own))
+		}
+		if got := unrelated(names, 9); len(got) != tc.want && !(tc.want == 0 && len(got) < 2) {
 			t.Errorf("%s: %d apart, want %d: %q", tc.what, len(got), tc.want, got)
 		}
 	}
@@ -72,10 +76,10 @@ func TestFakeListing_SameSize(t *testing.T) {
 	} {
 		n := 0
 		for _, it := range markSameSize(tc.items) {
-			if it.SameSize != "" {
+			if it.Fake != "" {
 				n++
-				if strings.Contains(it.SameSize, `"`+it.Title+`"`) {
-					t.Errorf("%s: names itself: %s", tc.what, it.SameSize)
+				if strings.Contains(it.Fake, `"`+it.Title+`"`) {
+					t.Errorf("%s: names itself: %s", tc.what, it.Fake)
 				}
 			}
 		}
@@ -88,7 +92,7 @@ func TestFakeListing_SameSize(t *testing.T) {
 		long[i].Title = fmt.Sprintf("Life.Below.S01E01.%d", i)
 	}
 	start := time.Now()
-	if markSameSize(long); time.Since(start) > 20*time.Second {
+	if markSameSize(long); time.Since(start) > 10*time.Second {
 		t.Errorf("20,000 listings took %s", time.Since(start))
 	}
 }
@@ -107,11 +111,11 @@ func TestFakeListing_MagnetName(t *testing.T) {
 		{"Low.Tide.Atlas.exe", "artist", true},
 		{"", "show", false},
 	} {
-		if got := magnetNamesNoMedia("magnet:?xt=urn:btih:"+liveHash+"&dn="+tc.dn, tc.kind); (got != "") != tc.fake {
+		if got := noMedia(magnetName("magnet:?xt=urn:btih:"+liveHash+"&dn="+tc.dn), tc.kind); (got != "") != tc.fake {
 			t.Errorf("%s %q: %q", tc.kind, tc.dn, got)
 		}
 	}
-	if magnetNamesNoMedia("https://site.example/x.zip", "show") != "" {
+	if magnetName("https://site.example/x.zip?dn=x.zip") != "" {
 		t.Error("a link that is no magnet")
 	}
 }
@@ -194,6 +198,26 @@ func TestFakeListing_Feed(t *testing.T) {
 	}
 }
 
+// A magnet that leads to a ZIP is not picked, and its hash is known from the
+// link alone, so the next listing of it is refused too.
+func TestFakeListing_Magnet(t *testing.T) {
+	magnet := func(name, dn string) string {
+		x := tvItem(name, 4<<30, "")
+		from := strings.Index(x, `url="`) + 5
+		return x[:from] + "magnet:?xt=urn:btih:" + liveHash + "&amp;dn=" + dn + x[from+strings.Index(x[from:], `"`):]
+	}
+	lf := &liveFeed{}
+	m := seed(t, lf.url(t))
+	sr := withDownloads(&Searcher{Store: m.s})
+	for _, dn := range []string{"x.zip", "x"} {
+		lf.set(feedOf(magnet(web1080, dn)))
+		runKind(t, m, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: m.slotID}, map[string]any{"by_hand": true})
+		if r := relByName(t, m, web1080); !hasCode(r, "hard.fake_listing") || r.InfoHash == nil || *r.InfoHash != liveHash {
+			t.Fatalf("%s: %s %v, hash %v", dn, r.State, reasonCodes(r), r.InfoHash)
+		}
+	}
+}
+
 // The names dedupe leaves out are kept with the Release.
 func TestFakeListing_NamesKept(t *testing.T) {
 	lf := &liveFeed{}
@@ -236,5 +260,41 @@ func TestFakeListing_Held(t *testing.T) {
 		if _, err := (&Searcher{Store: f.s}).grabHeld(context.Background(), domain.System, nil, time.Now().UTC()); err != nil || f.state(t, "S01E01") != want {
 			t.Fatalf("listed as well under %v: episode is %s, want %s (%v)", others, f.state(t, "S01E01"), want, err)
 		}
+	}
+}
+
+// Prowlarr links to its own download address and gives the magnet beside it.
+func TestFakeListing_MagnetBeside(t *testing.T) {
+	x := strings.Replace(tvItem(web1080, 4<<30, ""), "</item>", `<torznab:attr name="magneturl" value="magnet:?xt=urn:btih:`+liveHash+`&amp;dn=Glass.zip"/></item>`, 1)
+	lf := &liveFeed{}
+	lf.set(feedOf(x))
+	m := seed(t, lf.url(t))
+	runKind(t, m, withDownloads(&Searcher{Store: m.s}), jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: m.slotID}, map[string]any{"by_hand": true})
+	if r := relByName(t, m, web1080); !hasCode(r, "hard.fake_listing") {
+		t.Fatalf("%s %v", r.State, reasonCodes(r))
+	}
+}
+
+// After a failed download the next pick comes from the stored results. A fake
+// one without an info hash is known there by its verdict.
+func TestFakeListing_StoredAgain(t *testing.T) {
+	name := func(e int) string { return fmt.Sprintf("Copper.Valley.S01E%02d.1080p.WEB-DL.H.264-QUILL", e) }
+	lf := &liveFeed{}
+	var list []string
+	for e := 1; e <= 6; e++ {
+		list = append(list, tvItem(name(e), int64(1_552_000_000+e*2), ""))
+	}
+	lf.set(feedOf(list...))
+	f := seedShow(t, lf.url(t), nil)
+	sr := withDownloads(&Searcher{Store: f.s})
+	runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, map[string]any{"by_hand": true})
+	rel := relByName(t, f.fixture, name(1))
+	var src domain.Source
+	if err := database.Get(context.Background(), f.s.Read(), "sources", rel.SourceID, &src); err != nil || !hasCode(rel, "hard.fake_listing") {
+		t.Fatalf("%v %v", err, reasonCodes(rel))
+	}
+	vs := []mediafiles.Verdict{{Passed: true}}
+	if sr.refuseFake(context.Background(), mediafiles.Title{Kind: "show", Name: "Copper Valley"}, []found{foundAgain(rel, src)}, vs); vs[0].Passed {
+		t.Fatal("the stored listing passes")
 	}
 }

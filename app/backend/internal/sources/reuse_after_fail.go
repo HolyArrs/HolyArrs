@@ -74,6 +74,7 @@ func foundAgain(rel domain.Release, src domain.Source) found {
 		it.InfoHash = *rel.InfoHash
 	}
 	it.readStored(rel.Parsed, src)
+	it.Fake = fakeBefore(rel)
 	return found{src: src, item: it, relID: rel.ID, byID: mediafiles.MatchedByID(rel)}
 }
 

@@ -727,6 +727,7 @@ func (s *Searcher) storedFound(ctx context.Context, id int64, took bool) (found,
 		it.InfoHash = *rel.InfoHash
 	}
 	it.readStored(rel.Parsed, src)
+	it.Fake = fakeBefore(rel)
 	return found{src: src, item: it, relID: rel.ID, byID: mediafiles.MatchedByID(rel)}, true
 }
 

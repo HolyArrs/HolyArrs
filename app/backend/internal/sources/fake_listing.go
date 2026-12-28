@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -51,7 +52,7 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 		if it.Protocol != "torrent" {
 			continue
 		}
-		why[i] = cmp.Or(magnetNamesNoMedia(it.Link, ti.Kind), it.SameSize)
+		why[i] = cmp.Or(it.Fake, noMedia(cmp.Or(it.MagnetName, magnetName(it.Link)), ti.Kind))
 		if h := strings.ToLower(listingHash(it.InfoHash, it.Link)); h != "" {
 			byHash[h] = append(byHash[h], i)
 		}
@@ -59,12 +60,17 @@ func (s *Searcher) refuseFake(ctx context.Context, ti mediafiles.Title, all []fo
 	kept := s.hashesKept(ctx, byHash)
 	own := ownNames(ti)
 	for h, idx := range byHash {
-		names := kept[h].names
+		var names []listedName
+		for _, n := range kept[h].names {
+			names = append(names, readListed(n, own))
+		}
 		for _, i := range idx {
-			names = append(append(names, all[i].item.Title), all[i].sameHash...)
+			for _, n := range append([]string{all[i].item.Title}, all[i].sameHash...) {
+				names = append(names, readListed(n, own))
+			}
 		}
 		shared := ""
-		if apart := unrelated(names, own, sharedHashNames); len(apart) == sharedHashNames {
+		if apart := unrelated(names, sharedHashNames); len(apart) == sharedHashNames {
 			shared = fmt.Sprintf("this torrent is also listed under unrelated names, such as %q", otherThan(apart, all[idx[0]].item.Title))
 		} else if kept[h].fake {
 			shared = "this torrent was already refused as a fake listing"
@@ -107,33 +113,50 @@ func markSameSize(items []Item) []Item {
 		}
 	}
 	slices.SortFunc(at, func(a, b int) int { return cmp.Compare(items[a].Size, items[b].Size) })
+	read := map[int]listedName{} // each name is read once
 	for from, to := 0, 0; from < len(at); from++ {
 		for to < len(at) && items[at[to]].Size-items[at[from]].Size < sameSizeSpan {
 			to++
 		}
 		near := at[from:to]
-		if len(near) < sameSizeNames || items[near[0]].Size == items[near[len(near)-1]].Size || items[near[len(near)-1]].SameSize != "" && items[near[0]].SameSize != "" {
+		if len(near) < sameSizeNames || items[near[0]].Size == items[near[len(near)-1]].Size || items[near[len(near)-1]].Fake != "" && items[near[0]].Fake != "" {
 			continue
 		}
-		names := make([]string, 0, 50) // enough to tell, however long the answer
+		names := make([]listedName, 0, 50) // enough to tell, however long the answer
 		for _, i := range near[:min(len(near), cap(names))] {
-			names = append(names, items[i].Title)
+			if _, ok := read[i]; !ok {
+				read[i] = readListed(items[i].Title, nil)
+			}
+			names = append(names, read[i])
 		}
-		apart := unrelated(names, nil, sameSizeNames)
+		apart := unrelated(names, sameSizeNames)
 		if len(apart) < sameSizeNames {
 			continue
 		}
 		for _, i := range near {
-			items[i].SameSize = fmt.Sprintf("its indexer lists unrelated releases at nearly the same size, such as %q", otherThan(apart, items[i].Title))
+			items[i].Fake = fmt.Sprintf("its indexer lists unrelated releases at nearly the same size, such as %q", otherThan(apart, items[i].Title))
 		}
 	}
 	return items
 }
 
-// magnetNamesNoMedia says a magnet's own name is a program, or for a movie or
-// a show an archive. Sites add their name in brackets after it.
-func magnetNamesNoMedia(link, kind string) string {
-	if !strings.HasPrefix(strings.ToLower(link), "magnet:?") {
+// fakeBefore is why a stored Release was refused as a fake listing, "" when it
+// was not. Judged again from the store, there is no answer to compare it with.
+func fakeBefore(rel domain.Release) string {
+	reasons, _ := rel.Verdict["reasons"].([]any)
+	for _, x := range reasons {
+		if r, _ := x.(map[string]any); r["rule"] == fakeRule {
+			why, _ := r["detail"].(string)
+			return why
+		}
+	}
+	return ""
+}
+
+// magnetName is the name a magnet link gives, without the site's own name in
+// brackets after it; "" when link is no magnet.
+func magnetName(link string) string {
+	if len(link) < len("magnet:?") || !strings.EqualFold(link[:len("magnet:?")], "magnet:?") {
 		return ""
 	}
 	q, _ := url.ParseQuery(link[len("magnet:?"):])
@@ -141,11 +164,15 @@ func magnetNamesNoMedia(link, kind string) string {
 	if i := strings.LastIndexByte(name, '['); i > 0 && strings.HasSuffix(name, "]") {
 		name = strings.TrimSpace(name[:i])
 	}
+	return name
+}
+
+// noMedia says a magnet's name is a program, or for a movie or a show an archive.
+func noMedia(name, kind string) string {
 	archive, _ := importer.ArchiveKind(name)
-	if archive == "" && !strings.EqualFold(path.Ext(name), ".rar") || kind == "artist" {
-		if p := releasename.Parse(name, releasename.Hints{}); !p.Has("executable") {
-			return ""
-		}
+	packed := kind != "artist" && (archive != "" || strings.EqualFold(path.Ext(name), ".rar"))
+	if p := releasename.Parse(name, releasename.Hints{}); !packed && !p.Has("executable") {
+		return ""
 	}
 	return fmt.Sprintf("its magnet link leads to %q, not to media", name)
 }
@@ -161,41 +188,41 @@ func ownNames(ti mediafiles.Title) map[string]bool {
 	return out
 }
 
+// listedName is a release name as compared.
+type listedName struct {
+	name  string
+	title string // "" when it names none
+	show  releasename.ShowNumbers
+}
+
+func readListed(name string, own map[string]bool) listedName {
+	p := releasename.Parse(name, releasename.Hints{})
+	o := listedName{name: name, title: releasename.CleanName(p.Title.Value)}
+	for n := range own {
+		if o.title == n || strings.Contains(n, " ") && strings.Contains(" "+o.title+" ", " "+n+" ") {
+			o.title = "\x00"
+			break
+		}
+	}
+	if p.Show != nil {
+		o.show = *p.Show
+	}
+	return o
+}
+
 // unrelated picks up to most names of which no two can be the same content.
 // The widest come first, so a season pack also listed as its episodes is one.
-func unrelated(names []string, own map[string]bool, most int) []string {
-	type one struct {
-		name  string
-		title string
-		show  releasename.ShowNumbers
-	}
-	list := make([]one, 0, len(names))
-	for _, n := range names {
-		p := releasename.Parse(n, releasename.Hints{})
-		o := one{name: n, title: releasename.CleanName(p.Title.Value)}
-		if o.title == "" {
-			continue
-		}
-		for n := range own {
-			if o.title == n || strings.Contains(n, " ") && strings.Contains(" "+o.title+" ", " "+n+" ") {
-				o.title = "\x00"
-				break
-			}
-		}
-		if p.Show != nil {
-			o.show = *p.Show
-		}
-		list = append(list, o)
-	}
-	single := func(o one) int {
+// It sorts the list it is given.
+func unrelated(list []listedName, most int) []string {
+	single := func(o listedName) int {
 		return min(1, len(o.show.Episodes)+len(o.show.Absolute)+len(o.show.AirDate))
 	}
-	slices.SortStableFunc(list, func(a, b one) int {
+	slices.SortStableFunc(list, func(a, b listedName) int {
 		return cmp.Or(cmp.Compare(single(a), single(b)), cmp.Compare(len(b.show.Seasons), len(a.show.Seasons)), cmp.Compare(len(b.show.Episodes), len(a.show.Episodes)))
 	})
-	var apart []one
+	var apart []listedName
 	for _, o := range list {
-		if len(apart) < most && !slices.ContainsFunc(apart, func(p one) bool {
+		if o.title != "" && len(apart) < most && !slices.ContainsFunc(apart, func(p listedName) bool {
 			return sameTitle(o.title, p.title) && sameNumbers(o.show, p.show)
 		}) {
 			apart = append(apart, o)

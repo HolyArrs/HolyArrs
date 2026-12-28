@@ -529,8 +529,10 @@ type Item struct {
 	Published    time.Time
 	InfoHash     string
 	Files        int
-	// SameSize says why its size makes the listing a fake one; see markSameSize.
-	SameSize string
+	// Fake says why the listing cannot be true, once that is known; see refuseFake.
+	Fake string
+	// MagnetName is the name in the magnet of a Source that links to a download address.
+	MagnetName string
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
