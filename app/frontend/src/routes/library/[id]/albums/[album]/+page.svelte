@@ -27,7 +27,7 @@
 	import { audienceStatus } from '#lib/ui/title-status.ts';
 	import { SkTrackRow } from '#lib/ui/sk/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads } from '#lib/downloads/index.ts';
-	import { crumbFor, RenamePreview, ShowDeleteDialog, ShowReleases } from '#lib/mediafiles/index.ts';
+	import { crumbFor, fileGone, RenamePreview, ShowDeleteDialog, ShowReleases } from '#lib/mediafiles/index.ts';
 	import { albumCover, albumKind, albumStateOf, albumYear, pressingLabel, trackLength, noSongsLine, TRACK_REASK_MS, sleep, trackListView } from '#lib/music/index.ts';
 	import type { PressingView, TrackView } from '#lib/music/index.ts';
 	import { ReportSheet, hasFile } from '#lib/requests/index.ts';
@@ -332,8 +332,8 @@
 					<!-- Like a movie or an artist: Get missing while tracks are missing, Include for a left-out album, a quiet In Library when there is nothing to do. -->
 					{#if !album!.included}
 						<ActionButton icon="plus" label={tr('music.include')} caption={tr('music.include')} primary disabled={busy === 'include'} onclick={include} data-testid="hero-library" />
-					{:else if album!.missing > 0 || album!.state === 'better_wanted'}
-						<ActionButton icon="search" label={st.label} caption={album!.state === 'better_wanted' && !album!.missing ? tr('shows.search.better') : tr('discover.titlePage.getMissing')} primary disabled={busy === 'search'} onclick={() => search(true)} data-testid="hero-library" />
+					{:else if album!.missing > 0 || album!.file_missing_kept || album!.state === 'better_wanted'}
+						<ActionButton icon="search" label={st.label} caption={album!.state === 'better_wanted' && !album!.missing && !album!.file_missing_kept ? tr('shows.search.better') : tr('discover.titlePage.getMissing')} primary disabled={busy === 'search'} onclick={() => search(true)} data-testid="hero-library" />
 					{:else}
 						<ActionButton icon="check" label={tr('shows.page.goLibrary')} caption={tr('shows.page.inLibraryCaption')} onclick={toLibrary} data-testid="hero-library" />
 					{/if}
@@ -365,10 +365,10 @@
 				<p class="small muted">{album.included ? noSongsLine() : tr('library.album.leftOut')}</p>
 				{#if staff && album.included}<Button icon="refresh" busy={busy === 'refresh'} disabled={busy === 'refresh'} onclick={refresh} data-testid="album-refresh">{tr('music.refreshDetails')}</Button>{/if}
 			{:else}
-				{@const allOk = tracks.every((x) => x.slots.length > 0 && x.slots.every((sl) => tone(sl.state) === 'ok'))}
+				{@const allOk = tracks.every((x) => x.slots.length > 0 && x.slots.every((sl) => tone(sl.state) === 'ok' && !fileGone(sl)))}
 				<ol class="tracks">
 					{#each tracks as t (t.id)}
-						{@const here = t.slots.some((sl) => tone(sl.state) === 'ok')}
+						{@const here = t.slots.some((sl) => tone(sl.state) === 'ok' && !fileGone(sl))}
 						<li class="trk" data-testid="track">
 							<span class="trk-n" aria-hidden="true">{discs > 1 ? `${t.disc}-` : ''}{t.number}</span>
 							<span class="trk-name">{t.name || tr('shows.page.nameUnknown')}</span>
@@ -376,7 +376,7 @@
 							{#if staff}
 								<span class="trk-st">
 									{#each allOk ? [] : t.slots as sl (sl.id)}
-										<span data-testid="track-state"><StatusLabel tone={labelTone(sl.state)}>{t.slots.length > 1 ? `${sl.version}: ` : ''}{serverWords(sl.state_label)}</StatusLabel></span>
+										<span data-testid="track-state"><StatusLabel tone={fileGone(sl) ? 'missing' : labelTone(sl.state)}>{t.slots.length > 1 ? `${sl.version}: ` : ''}{fileGone(sl) ? tr('mediafiles.state.missingFile') : serverWords(sl.state_label)}</StatusLabel></span>
 									{/each}
 								</span>
 								<RowIcon icon="trash" label={tr('mediafiles.showDelete.deleteLabel', { what: trackLabel(t) })} onclick={() => deleter?.open({ trackIds: [t.id], label: trackLabel(t) })} data-testid="delete-track" />

@@ -168,7 +168,9 @@ An old file that can't be removed, for example on a read-only drive, stays where
 
 The trash button removes the folder from HolyArrs and leaves every file in place. HolyArrs refuses while titles in the Library use the folder. Move those titles first. Titles you deleted from the Library don't count. They stay in History.
 
-When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules.
+When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules. The same goes for a season, episodes, an album or tracks, unless the Library folder or the title's own folder is empty, or a link that leads nowhere: that can be a share that is not mounted, so the delete stops and changes nothing until a rescan has marked the files missing.
+
+If a delete stops part way, for example because a file cannot be moved, what was already deleted leaves the Library with **Keep up to date** off, so it is not downloaded again. The other files stay. Fix the cause and delete again to finish.
 
 Deleting a show, season, episodes, movie or album with its files also takes the artwork and metadata a media server wrote for them, such as thumbnails, posters, covers and `.nfo` files. A folder's own artwork goes only once no video or track of it is left, and then the emptied folder is removed. Files loose in a Library folder keep their artwork. They go to **Recently deleted** with the video and come back with it. Files with other names stay.
 
@@ -228,6 +230,8 @@ A Library folder must exist, be a folder, be a full path, be writable, and not s
 - your Library folders,
 - the folders your Downloaders save into, as HolyArrs sees them: `HOLYARRS_SAVE_PATH` and the HolyArrs side of each Downloader path pair,
 - the **Extra import folders** on **Settings > Libraries > Folders**.
+
+An episode file with no show in its name, like `s01e04_Pilot.avi`, takes the show from the nearest folder that names one, past folders like `Season_01`, `Specials` and `Disc 1`. When that folder is named only by the show and a year, like `Show (2005)`, only a show from that year matches. The folders in the list above never name a show.
 
 A video without a file extension can be imported when its Matroska, WebM or MP4 header identifies a video track. For an episode with a scrambled file name, automatic import can use the release or folder name when there is a single video and the name identifies one episode.
 

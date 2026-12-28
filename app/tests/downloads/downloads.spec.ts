@@ -51,6 +51,111 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+// The column headers sort, resize and pick columns, so a wide screen shows them above the rows,
+// each over its own column, and a click on one sorts the list; a phone shows the rows as cards and has no headers.
+test('the column headers show over their columns and sort on a wide screen, and hide on a phone (#3224)', async () => {
+	const row = { id: 990101, phase: 'import_refused', state: 'completed', label: 'Completed', text: '', progress: 1, speed: 0, active: false, name: 'Quiet.Meridian.2024.1080p.WEB-DL.x264-GROUP', title: 'Quiet Meridian', year: 2024, version: 'Main', kind: 'movie', downloader: 'qBittorrent', downloader_kind: 'qbittorrent', protocol: 'torrent', size: 48_000_000, finished_at: '2026-12-17T10:00:00Z', updated_at: '2026-12-17T10:05:00Z', can_act: true, can_import: true, refused_why: 'The file is a sample', import_folder: '/downloads/complete/Quiet.Meridian.2024' };
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		const big = { ...row, id: 990102, name: 'Amber.Fathom.2023.1080p.WEB-DL.x264-GROUP', title: 'Amber Fathom', year: 2023, size: 9_000_000_000, import_folder: '/downloads/complete/Amber.Fathom.2023' };
+		const mid = { ...row, id: 990103, name: 'Cobalt.Harbor.2022.1080p.WEB-DL.x264-GROUP', title: 'Cobalt Harbor', year: 2022, size: 2_000_000_000, import_folder: '/downloads/complete/Cobalt.Harbor.2022' };
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: [row, big, mid] } });
+	});
+	await page.goto('/downloads');
+	const r = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Quiet Meridian' });
+	await expect(r).toBeVisible();
+	const head = page.getByTestId('dl-colhead');
+	await expect(head).toBeVisible();
+	const x = async (l: typeof r) => (await l.boundingBox())!.x;
+	for (const id of ['title', 'status', 'size']) {
+		const h = head.locator(`[data-col="${id}"]`);
+		await expect(h).toBeVisible();
+		await expect.poll(async () => Math.abs((await x(h)) - (await x(col(r, id)))), { message: id }).toBeLessThanOrEqual(2);
+	}
+	await page.screenshot({ path: test.info().outputPath('column-headers-desktop.png') });
+	// A click on Size sorts by it: high to low first, then low to high, then back to the list's own order.
+	const names = ['Quiet Meridian', 'Amber Fathom', 'Cobalt Harbor'];
+	const order = async () => (await page.getByTestId('dl-table-row').allInnerTexts()).map((s) => names.find((n) => s.includes(n))).filter(Boolean);
+	await expect.poll(async () => (await order()).length).toBe(3);
+	const own = await order();
+	const sizeHead = head.locator('[data-col="size"]');
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted high to low');
+	await expect.poll(order).toEqual(['Amber Fathom', 'Cobalt Harbor', 'Quiet Meridian']);
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size, sorted low to high');
+	await expect.poll(order).toEqual(['Quiet Meridian', 'Cobalt Harbor', 'Amber Fathom']);
+	await sizeHead.click();
+	await expect(sizeHead).toHaveAttribute('aria-label', 'Size');
+	await expect.poll(order).toEqual(own);
+	const size = page.viewportSize()!;
+	for (const [width, shown] of [[641, true], [640, false], [390, false]] as const) {
+		await page.setViewportSize({ width, height: 844 });
+		await expect(r).toBeVisible();
+		await (shown ? expect(head).toBeVisible() : expect(head).toBeHidden());
+	}
+	await page.setViewportSize(size);
+	await expect(head).toBeVisible();
+	// On an empty tab there is nothing to pick, so the header's select-all box is off.
+	const pickAll = page.getByTestId('dl-head-pick');
+	await expect(pickAll).toBeEnabled();
+	const tab = (name: string) => page.locator('[data-testid="dl-subseg-item"], [role="tab"]').filter({ hasText: name }).first();
+	await tab('Waiting').click();
+	await expect(page.getByTestId('dl-table-row')).toHaveCount(0);
+	await expect(pickAll).toBeDisabled();
+	await tab('All').click();
+	await expect(pickAll).toBeEnabled();
+	await page.unroute('**/api/v1/downloads/view**');
+});
+
+// The header row is sticky, so a row the arrow keys move to must stop below it, never under it.
+test('a row reached with the arrow keys is never under the column headers', async () => {
+	const rows = Array.from({ length: 24 }, (_, i) => {
+		const n = String(i + 1).padStart(2, '0');
+		return { id: 990200 + i, phase: 'import_refused', state: 'completed', label: 'Completed', text: '', progress: 1, speed: 0, active: false, name: `Still.Water.${n}.2024.1080p.WEB-DL.x264-GROUP`, title: `Still Water ${n}`, year: 2024, version: 'Main', kind: 'movie', downloader: 'qBittorrent', downloader_kind: 'qbittorrent', protocol: 'torrent', size: 48_000_000, finished_at: '2026-12-17T10:00:00Z', updated_at: '2026-12-17T10:05:00Z', can_act: true, can_import: true, refused_why: 'The file is a sample', import_folder: `/downloads/complete/Still.Water.${n}.2024` };
+	});
+	await page.route('**/api/v1/downloads/view**', async (route) => {
+		const res = await route.fetch();
+		await route.fulfill({ response: res, json: { ...(await res.json()), downloads: rows } });
+	});
+	await page.goto('/downloads');
+	await expect(page.getByTestId('dl-table-row')).toHaveCount(24);
+	const head = page.getByTestId('dl-colhead');
+	await expect(head).toBeVisible();
+	const focused = page.locator('[data-dl-id] > .dline:focus');
+	for (let i = 0; i < 24; i++) await page.keyboard.press('ArrowDown');
+	await expect(focused).toContainText('Still Water 24');
+	const gap = async () => {
+		const h = (await head.boundingBox())!;
+		return (await focused.boundingBox())!.y - (h.y + h.height);
+	};
+	for (let i = 23; i >= 1; i--) {
+		await page.keyboard.press('ArrowUp');
+		await expect(focused).toContainText(`Still Water ${String(i).padStart(2, '0')}`);
+		await expect.poll(gap, { message: `row ${i}` }).toBeGreaterThanOrEqual(-1);
+	}
+	// With a row ticked, the selection toolbar sticks above the header row and stays usable, and rows stop below both.
+	await page.getByTestId('dl-table-row').filter({ hasText: 'Still Water 01' }).getByTestId('dl-pick').check();
+	const bar = page.getByTestId('dl-selbar');
+	await expect(bar).toBeVisible();
+	await page.locator('[data-dl-id] > .dline').filter({ hasText: 'Still Water 24' }).focus();
+	for (let i = 23; i >= 10; i--) {
+		await page.keyboard.press('ArrowUp');
+		await expect(focused).toContainText(`Still Water ${i}`);
+		await expect.poll(gap, { message: `ticked, row ${i}` }).toBeGreaterThanOrEqual(-1);
+	}
+	await expect.poll(async () => {
+		const b = (await bar.boundingBox())!;
+		return (await head.boundingBox())!.y - (b.y + b.height);
+	}).toBeGreaterThanOrEqual(-1);
+	await page.getByTestId('dl-bulk-clear').click();
+	await expect(bar).toBeHidden();
+	// With the toolbar gone, the header row sticks to the top of the list again.
+	const box = page.getByTestId('dl-listbox');
+	await expect.poll(async () => Math.abs((await head.boundingBox())!.y - (await box.boundingBox())!.y)).toBeLessThanOrEqual(1);
+	await page.unroute('**/api/v1/downloads/view**');
+});
+
 // A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
 test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
 	await page.goto('/downloads');
@@ -90,19 +195,24 @@ test('a progress update keeps the focused tab, and picking a tab moves nothing',
 	await expect(col(iron(), 'progress')).toContainText('70%', { timeout: 15_000 });
 });
 
-// Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
-test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
+// Held and Turned down open from More status on a wide screen; a phone has them in the All downloads menu.
+test('Held files opens from More status, with Turned down one tab over', async () => {
 	await page.goto('/downloads');
 	const held = page.getByTestId('dl-held-link');
+	const more = page.getByRole('button', { name: 'More status' });
+	await more.click();
 	await expect(held).toBeVisible();
 	await expect(held).toHaveText('Held files');
-	// A narrow window (no phone bar above 640 px) keeps it as an icon; a phone has it in the All downloads menu instead.
+	await page.keyboard.press('Escape');
+	await expect(held).toBeHidden();
+	// A narrow window (no phone bar above 640 px) shows it next to the speeds, as an icon; a phone has it in the All downloads menu instead.
 	await page.setViewportSize({ width: 760, height: 720 });
 	await expect(held).toBeVisible();
 	await expect(held).toHaveAccessibleName('Held files');
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(held).toBeHidden();
 	await page.setViewportSize({ width: 1280, height: 720 });
+	await more.click();
 	await held.click();
 	await expect(page).toHaveURL(/\/library\/held$/);
 	await page.getByRole('link', { name: 'Turned down' }).click();
@@ -292,7 +402,8 @@ test('a failed download its Downloader no longer has can still be removed (#695)
 test('a read-only Downloader: Select all + Remove hides its finished jobs and leaves them there (#2547)', async () => {
 	const list = (await (await page.request.get('/api/v1/downloaders')).json()) as Record<string, unknown>[] | { downloaders: Record<string, unknown>[] };
 	const dl = (Array.isArray(list) ? list : list.downloaders).find((d) => d.kind === 'qbittorrent' || d.adapter === 'qbittorrent')!;
-	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
+	const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { headers: { 'X-CSRF-Token': csrf }, data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
 	await fetch(`${qbit}/set?outside=3`);
 	expect((await put(false)).ok()).toBe(true);
 	try {

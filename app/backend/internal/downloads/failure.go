@@ -215,7 +215,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		// A cross-seed twin still in the client keeps the files.
 		if e, err := m.engine(ctx, dr); err == nil {
 			// A client that cannot list now is asked again when the removal is retried.
-			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared {
+			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared || kept == cantReach(dr) {
 				kept = ""
 			} else if kept != "" {
 				c.DeleteFiles = false
@@ -493,7 +493,7 @@ func isRarPart(ext string) bool {
 // fakeReason words the failure reason for a fake or dangerous Release.
 func fakeReason(files []File, protocol string) string {
 	if d := dangerous(files); len(d) > 0 {
-		return "dangerous files: " + strings.Join(d, ", ")
+		return "dangerous files: " + firstNames(d)
 	}
 	return "fake files instead of the media: " + strings.Join(fakeFiles(files, protocol), ", ")
 }
@@ -516,7 +516,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", old.ID).Scan(&cur); err != nil {
 			return err
 		}
-		if !isActive(cur) {
+		if !isActive(cur) && !(st.unpacked && finishedState(cur)) {
 			return ErrNotActive
 		}
 		if err := database.Update(tx, "downloads", &next, by); err != nil {
@@ -547,7 +547,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			if err := tx.QueryRow("SELECT state, active_download_id FROM slots WHERE id = ?", sid).Scan(&state, &active); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) &&
+				!(st.unpacked && state == string(mediafiles.SlotImporting))) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {
@@ -614,6 +615,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			}
 			if err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
+			} else {
+				m.letGo(ctx, dr.ID, next.ExternalID)
 			}
 		}
 	}

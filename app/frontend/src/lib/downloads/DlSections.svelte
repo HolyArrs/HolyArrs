@@ -245,9 +245,12 @@
 	// Ctrl or Cmd click toggles a row, Shift click picks a range, Ctrl+A picks every row.
 	let picked = $state<Set<number>>(new Set());
 	let selecting = $state(false);
+	/** The selection toolbar's height on a wide screen; the column headers stick below it. */
+	let selH = $state(0);
 	const choosing = $derived(picked.size > 0 || selecting);
 	let anchor = 0;
 	const pickedRows = $derived(list.filter((r) => picked.has(r.id)));
+	const selShown = $derived(!!(pickedRows.length || selecting) && !watch);
 	// Toolbar actions apply to the ticked rows, else the open row. Start and Pause follow pausable, as the pane's own button does (NZBGet takes only those two).
 	const able = (r: DownloadRow) => pausable(r) && !r.client_locked && busy !== r.id;
 	const startT = $derived(toolbarTargets(pickedRows, openRow, 'paused', able));
@@ -585,9 +588,9 @@
 {#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k + c.key)}<Chip label={c.label} selected onclick={() => dropLabel(c.k, c.key)} onremove={() => dropLabel(c.k, c.key)} />{/each}</div>{/if}
 <p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr-only">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr-only">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr-only">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<div class="listbox" bind:this={cols.listEl} onscroll={() => { nearEnd(); scrolled = (cols.listEl?.scrollTop ?? 0) > 0; }} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
-{#if (pickedRows.length || selecting) && !watch}
-	<DlSelBars {pickedRows} {bulkRows} steer={STEER} {startT} {pauseT} {batchBusy} {steerable} {mayEdit} {runOn} {onbulk} {onsteer} {onretry} {onremovemany} onall={() => (picked = new Set(list.map((r) => r.id)))} onclear={clearPicked} />
+<div class="listbox" bind:this={cols.listEl} style="--selbar-h: {selShown ? selH : 0}px" onscroll={() => { nearEnd(); scrolled = (cols.listEl?.scrollTop ?? 0) > 0; }} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
+{#if selShown}
+	<DlSelBars bind:barH={selH} {pickedRows} {bulkRows} steer={STEER} {startT} {pauseT} {batchBusy} {steerable} {mayEdit} {runOn} {onbulk} {onsteer} {onretry} {onremovemany} onall={() => (picked = new Set(list.map((r) => r.id)))} onclear={clearPicked} />
 {/if}
 {#if list.length && !loading}
 	<div class="tw" onscroll={cols.sync} data-testid="dl-tablebox"><div class="tin">
@@ -624,7 +627,7 @@
 	:global(.chead) + .dlrows { border-top: 0; }
 	.app { display: flex; flex-direction: column; height: var(--app-h, auto); min-height: 420px; min-width: 0; overflow: clip; }
 	.body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; padding-top: 14px; }
-	.listbox { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+	.listbox { --chead-h: 40px; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 	.listbox .tw { overflow: visible; }
 	.listbox :global(.chead) { position: sticky; top: 0; z-index: 4; background: color-mix(in srgb, var(--text) 3%, var(--surface-2)); }
 	.hdr { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; padding: 3px var(--dl-gutter); border-bottom: 1px solid transparent; background: var(--sidebar-bg); }
@@ -638,7 +641,7 @@
 	.psb:hover, .psx:hover { background: var(--surface-3); }
 	.psb:focus-visible, .psx:focus-visible, .psearch input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.psearch input { width: 150px; height: 30px; padding: 0 8px; border: 1px solid var(--line); border-radius: calc(8px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text); font: var(--t-footnote); }
-	.tabrow { position: relative; z-index: 6; display: flex; flex: none; align-items: center; height: 44px; min-width: 0; padding: 0 var(--dl-gutter); border-bottom: 1px solid var(--line); background: var(--sidebar-bg); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+	.tabrow { position: relative; z-index: 6; display: flex; flex: none; align-items: center; height: 44px; min-width: 0; padding: 0 var(--dl-gutter); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
 	.tabrow::-webkit-scrollbar { display: none; }
 	.tabrow { container: tr / inline-size; }
 	.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -698,6 +701,9 @@
 	@media (min-width: 641px) {
 		.tin { border: 1px solid var(--line-strong); border-radius: var(--r-card); background: var(--surface-2); box-shadow: var(--shadow-card); overflow: clip; }
 		.listbox :global(.tin .chead) { background: color-mix(in srgb, var(--surface-3) 70%, var(--surface-2)); }
+		/* The column headers stick below the selection toolbar, and a row scrolled into view stops below both. */
+		.listbox { scroll-padding-top: calc(var(--chead-h) + var(--selbar-h, 0px)); }
+		.listbox :global(.chead) { top: var(--selbar-h, 0px); }
 	}
 	/* Chrome drops its ::-webkit scrollbar rules once scrollbar-width or scrollbar-color is set, so those two are Firefox only. */
 	@supports not selector(::-webkit-scrollbar) {
@@ -712,6 +718,8 @@
 	@media (min-width: 641px) {
 		.app { --dl-gutter: 40px; }
 		.hdr { padding-left: 36px; }
+		/* The tabs and filter chips start at the table's edge; 1px keeps the tab group's outline. */
+		.tabrow, .lchips { padding-inline: 1px; }
 		.body { padding: 14px 40px 0; }
 	.hdr { position: relative; z-index: 6; min-height: var(--topbar); box-sizing: border-box; padding-block: 0; border-bottom: 1px solid var(--line); }
 	.hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }

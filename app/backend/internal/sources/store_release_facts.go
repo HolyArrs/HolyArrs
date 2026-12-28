@@ -10,6 +10,7 @@ import (
 
 // ReleaseFacts is what the old apps' History and hooks tell of a Release.
 type ReleaseFacts struct {
+	Name        string
 	Size        int64
 	Protocol    string
 	PublishedAt string // empty when unknown
@@ -32,7 +33,7 @@ func ReleaseFactsOf(ctx context.Context, q database.Lister, ids []int64) (map[in
 	if err != nil {
 		return out, err
 	}
-	rows, err := q.QueryContext(ctx, `SELECT r.id, r.size, r.protocol, COALESCE(r.published_at, ''), COALESCE(r.info_hash, ''),
+	rows, err := q.QueryContext(ctx, `SELECT r.id, r.name, r.size, r.protocol, COALESCE(r.published_at, ''), COALESCE(r.info_hash, ''),
 		COALESCE(s.name, ''), s.id IS NOT NULL, COALESCE(json_extract(r.parsed, '$.info_url'), '')
 		FROM releases r LEFT JOIN sources s ON s.id = r.source_id WHERE r.id IN (SELECT value FROM json_each(?))`, string(in))
 	if err != nil {
@@ -42,7 +43,7 @@ func ReleaseFactsOf(ctx context.Context, q database.Lister, ids []int64) (map[in
 	for rows.Next() {
 		var id int64
 		var f ReleaseFacts
-		if err := rows.Scan(&id, &f.Size, &f.Protocol, &f.PublishedAt, &f.InfoHash, &f.SourceName, &f.FromSource, &f.InfoURL); err != nil {
+		if err := rows.Scan(&id, &f.Name, &f.Size, &f.Protocol, &f.PublishedAt, &f.InfoHash, &f.SourceName, &f.FromSource, &f.InfoURL); err != nil {
 			return out, err
 		}
 		f.InfoURL = webLink(f.InfoURL)

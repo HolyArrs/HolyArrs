@@ -451,6 +451,7 @@ const (
 	keptReplaced = "this is no longer the row the import made (it was removed and its place reused, or renamed), so it stays"
 	keptUnknown  = "it cannot be checked to be the row the import made (marked before this check existed), so it stays; remove it by hand if you want"
 	keptChanged  = "you changed it since the import, so it stays as you left it"
+	keptExcluded = "Keep complete, turned on by an import, could download it, so it stays; you can remove it under Settings › Lists & Tracking"
 )
 
 var (
@@ -537,7 +538,8 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 			}
 			return res, why
 		case "never_add":
-			return del("", "already gone")
+			return del(` AND NOT (kind = 'movie' AND EXISTS (SELECT 1 FROM move_made mm JOIN moves mv ON mv.id = mm.move_id AND mv.state != 'undone'
+				JOIN movie_collections c ON c.id = mm.row_id AND c.source_id = mm.after AND c.keep_complete = 1 WHERE mm.what = 'collection'))`, keptExcluded)
 		case "turned_down":
 			return del(" AND state = 'turned_down' AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)",
 				"it was downloaded or taken off the list since, so it stays")
@@ -589,6 +591,8 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 		}
 	}
 	switch x.what {
+	case "collection":
+		return m.undoCollection(ctx, x)
 	case "downloader_maps":
 		return m.undoDownloaderMaps(ctx, x, by)
 	case "music_policy":

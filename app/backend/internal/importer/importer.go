@@ -52,6 +52,9 @@ type Target struct {
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
+	// byID says the Source's own id put the grabbed release on this movie, and
+	// byHand that a person chose it.
+	byID, byHand bool
 }
 
 // candidateExt is a file's extension, read from its container when the name
@@ -253,6 +256,7 @@ const MinConfidence = 0.7
 
 // Plan turns candidate files into copy steps for a movie.
 func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
+	t.Aliases = withSwappedName(t)
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
@@ -612,6 +616,12 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// OnUnpacked is shown what the archives of a download held when neither
+	// they nor the download hold a video or music. beside is the size of the
+	// other files that lie beside the archives. It answers true when it
+	// ended the download, for programs; it calls drop before it removes the
+	// files, so the unpacked ones do not keep their folder in place.
+	OnUnpacked func(ctx context.Context, downloadID int64, held []domain.SeenFile, beside int64, drop func()) bool
 	// Check asks the plugins that check finished downloads before an
 	// import places anything; nil asks none.
 	Check func(ctx context.Context, ask CheckAsk) CheckAnswer

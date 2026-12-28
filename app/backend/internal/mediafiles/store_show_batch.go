@@ -27,6 +27,7 @@ type ShowEpisodeRow struct {
 	KeepUpToDate bool
 	SlotState    string
 	HasFile      bool
+	FileGone     bool
 	LastReason   string
 }
 
@@ -70,7 +71,8 @@ const showEpisodeRowsSQL = `WITH main_versions AS MATERIALIZED (
 	FROM titles t WHERE t.id IN (SELECT value FROM json_each(?))
 )
 SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date,
-	COALESCE(s.state, ''), COALESCE(f.state = 'present', 0), COALESCE(s.last_reason, '')
+	COALESCE(s.state, ''), COALESCE(f.state = 'present', 0), COALESCE(s.last_reason, ''),
+	COALESCE(f.state = 'missing', 0)
 FROM main_versions m
 JOIN parts p ON p.title_id = m.title_id AND p.kind = 'season'
 JOIN items i ON i.part_id = p.id
@@ -94,7 +96,7 @@ func ShowEpisodeRows(ctx context.Context, db database.Lister, titleIDs []int64) 
 	var out []ShowEpisodeRow
 	for rows.Next() {
 		var r ShowEpisodeRow
-		if err := rows.Scan(&r.PartID, &r.AirDate, &r.AirDay, &r.KeepUpToDate, &r.SlotState, &r.HasFile, &r.LastReason); err != nil {
+		if err := rows.Scan(&r.PartID, &r.AirDate, &r.AirDay, &r.KeepUpToDate, &r.SlotState, &r.HasFile, &r.LastReason, &r.FileGone); err != nil {
 			return nil, err
 		}
 		out = append(out, r)

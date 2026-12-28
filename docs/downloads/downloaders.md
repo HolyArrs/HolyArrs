@@ -150,7 +150,7 @@ With no goal on the Indexer or the Downloader, a stopped qBittorrent torrent cou
 
 A torrent whose import was refused goes the same way once seeding is over, with its files, when **Remove failed downloads** is on. It is never removed before then, so a private tracker does not count it against you.
 
-**Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, when another torrent in the same app uses the same files, or when they are HolyArrs's own files in its config folder. Downloads in a folder of their own there, like `/config/downloads`, are deleted as usual. Every removal shows in History.
+**Also delete its files** deletes the downloaded files too. HolyArrs keeps them when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, when another torrent in the same app uses the same files, when a Library file is a link to them (**Place a link instead of copying**), or when they are HolyArrs's own files in its config folder. Downloads in a folder of their own there, like `/config/downloads`, are deleted as usual. Every removal shows in History.
 
 Any removal works this way, by hand or on its own: while another torrent in the same app (a cross-seed) still uses the files, they stay and History says why. Remove every copy at once to delete them. On the Downloads page, cross-seeds of the same files show as one row with a ×2 (or more) mark; its details list each tracker's torrent. A cross-seed twin in a second torrent app is not detected, so leave **Also delete its files** off if you cross-seed between apps.
 
@@ -279,7 +279,7 @@ On **Settings > Download Handling**, turn off **Download on its own** and press 
 HolyArrs treats these like **Mark failed**:
 
 - The Downloader gives up (missing parts, failed repair). Its reason is shown.
-- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`.
+- The download holds programs such as `.exe`, `.bat`, `.scr` or `.lnk`, including `movie.mkv.exe`. Programs in an archive with no video or music count too. HolyArrs sees those once the download is finished and unpacked, and then removes it at once, also while it seeds. It stays when 20 MB or more of other files came with them, when an archive beside them or inside them was not opened, and when HolyArrs took in the torrent on its own or qBittorrent already held it outside the categories of HolyArrs.
 - The download looks fake: a password note, only archives with no video or audio, or a web shortcut with no media beside it. Torrent file lists are read as soon as they arrive, so a fake fails before it downloads.
 - The files do not match the Release name. The import is refused and the download removed: a Usenet job at once, a torrent under **Remove after seeding** once seeding is over. A download that already placed files in your Library stays.
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.

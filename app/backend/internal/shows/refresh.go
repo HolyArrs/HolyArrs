@@ -114,6 +114,13 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	s.applyEpisodeGroup(metadata.NoCache(ctx), t, &sh)
 	out.AltStale = sh.AltStale
 	was := t.MetadataSource
+	if was != source { // files may move between episodes
+		unlock, err := s.Store.LockFilesCtx(ctx)
+		if err != nil {
+			return out, err
+		}
+		defer unlock()
+	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
@@ -134,9 +141,17 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 				return err
 			}
 		}
+		var plan *switchPlan
 		var err error
-		out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by)
-		return err
+		if was != source {
+			if plan, err = planSwitchTx(ctx, tx, titleID, sh, by); err != nil {
+				return err
+			}
+		}
+		if out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by); err != nil {
+			return err
+		}
+		return plan.finishTx(ctx, tx, titleID, by)
 	})
 	if err != nil {
 		return out, err

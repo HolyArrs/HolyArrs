@@ -68,7 +68,13 @@ func siteText(q Query) string {
 		return ""
 	}
 	if q.Music {
-		return strings.TrimSpace(q.Artist + " " + q.Album)
+		// Release names write "AC/DC" as "AC DC". A name of marks alone ("!!!")
+		// goes as written: with no words a site lists its newest instead.
+		written := strings.TrimSpace(q.Artist + " " + q.Album)
+		if t := musicText(written); t != "" {
+			return t
+		}
+		return written
 	}
 	t := textQuery(Query{Title: q.Title})
 	if q.TV {

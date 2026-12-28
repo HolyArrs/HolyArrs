@@ -206,14 +206,17 @@ func (set showSet) ref() mediafiles.TitleRef {
 	return r
 }
 
-// sourceIDRule marks a Release matched by the id its Source gave.
-const sourceIDRule = "source_id"
-
 // sameID says the ids a Source gives for a release are this show's (TVDB
 // or IMDb), so the release is the show's even when its name or year is not.
+// The TMDB id decides only for a show with neither: TMDB can list as one show
+// what TVDB lists as two.
 func (set showSet) sameID(it Item) bool {
 	tvdb, _ := strconv.Atoi(set.ti.SourceIDs["tvdb"])
 	imdb := strings.TrimLeft(strings.TrimPrefix(set.ti.SourceIDs["imdb"], "tt"), "0")
+	if tvdb == 0 && imdb == "" {
+		tmdb, _ := strconv.Atoi(set.ti.TrustedTMDB())
+		return it.TMDb > 0 && it.TMDb == tmdb
+	}
 	return it.TVDB > 0 && it.TVDB == tvdb || it.IMDb != "" && it.IMDb == imdb
 }
 
@@ -339,7 +342,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			Checks: checks}
 		if byID {
 			// Kept with the Release, so it stays matched when it is judged again while it waits.
-			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this show's"})
+			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: mediafiles.SourceIDRule, Effect: "pass", Detail: "the Source's id for it is this show's"})
 		}
 		if ss.Match.Title != nil {
 			set.lines(&ss, rels[i], refs, byItem, rules, turnedFor)
@@ -627,33 +630,59 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 	taken := map[int64]bool{}
 	picked := map[int64]int{} // by Source, those not held: a held one is not sent yet
 	var out []showPick
-	for _, i := range order {
-		clash := false
-		for _, id := range vs[i].SlotIDs {
-			clash = clash || taken[id]
-		}
-		if clash {
-			continue
-		}
-		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
-			continue
-		}
-		if over, why := s.overGrabLimit(ctx, all[i].src, now, picked[all[i].src.ID]); over && !all[i].taken {
-			vs[i].Outcome = "passed_over"
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: "source_limit", Effect: "rank", Detail: why})
-			continue
-		}
-		held := vs[i].PolicyHold || vs[i].HoldUntil != nil && now.Before(*vs[i].HoldUntil)
+	clashes := func(i int) bool { return slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return taken[id] }) }
+	var full []int // over their Source's limit: they wait for what no other Release fills
+	var room []*sourceFullError
+	take := func(i int, held bool) {
 		vs[i].Outcome = "chosen"
 		if held {
 			vs[i].Outcome = "held"
-		} else if !all[i].taken { // a taken one is counted in the store already
-			picked[all[i].src.ID]++
 		}
 		for _, id := range vs[i].SlotIDs {
 			taken[id] = true
 		}
 		out = append(out, showPick{idx: i, slots: vs[i].SlotIDs, held: held})
+	}
+	var later []int // held longer than a better Release of the same Slots waits for room
+	for _, i := range order {
+		if clashes(i) {
+			continue
+		}
+		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
+			continue
+		}
+		if f := limitReached(ctx, s.Store.Read(), all[i].src, now, picked[all[i].src.ID]); f != nil && !all[i].taken && !counted(ctx, s.Store.Read(), all[i].src, all[i].relID, now) {
+			full, room = append(full, i), append(room, f)
+			continue
+		}
+		waits := false
+		for k, j := range full {
+			waits = waits || sentLater(vs[i], room[k].until, now) && slices.ContainsFunc(vs[i].SlotIDs, func(id int64) bool { return slices.Contains(vs[j].SlotIDs, id) })
+		}
+		if waits {
+			later = append(later, i)
+			continue
+		}
+		held := vs[i].PolicyHold || vs[i].HoldUntil != nil && now.Before(*vs[i].HoldUntil)
+		if !held && !all[i].taken { // a taken one is counted in the store already
+			picked[all[i].src.ID]++
+		}
+		take(i, held)
+	}
+	for k, i := range full {
+		if clashes(i) || s.followsDownload(ctx, vs[i].SlotIDs) {
+			passOverForLimit(&vs[i], room[k].why)
+			continue
+		}
+		holdForLimit(&vs[i], room[k], now)
+		take(i, true)
+	}
+	for _, i := range later {
+		if clashes(i) {
+			vs[i].Outcome = "passed_over"
+			continue
+		}
+		take(i, true)
 	}
 	return out
 }
