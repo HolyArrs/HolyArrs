@@ -130,10 +130,20 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		bare.Show = false
 		given = releasename.Parse(name, bare).Show != nil
 	}
-	if !given && MatchTitle(r.plain, []TitleRef{{Name: show.Name, Kind: "show"}}).Title != nil {
+	act := actNamed.MatchString(name) // "Show - Act 2" may be a season called so
+	if !given && !act && MatchTitle(r.plain, []TitleRef{{Name: show.Name, Kind: "show"}}).Title != nil {
 		return r
 	}
 	n, ok := readNamedSeason(name, h, []TitleRef{show})
+	if act && ok {
+		r.plain = n.read
+		sh = r.plain.Show
+	}
+	if given && ok && sameSeason(sh.Seasons, n.read.Show.Seasons, eps) {
+		// The name and the number say one season, so its own numbers count.
+		r.read, r.stated = n.read, true
+		return r
+	}
 	if given {
 		// Only S01 is ever a stand-in for the season named: groups start again
 		// from it. Any other season is meant, also one the show does not have yet,
@@ -199,6 +209,15 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		r.running = running
 	}
 	return r
+}
+
+// sameSeason says the season a file gives by number is the one it gives by
+// name, as the show numbers it or as release names do.
+func sameSeason(given, named []int, eps []EpisodeRef) bool {
+	if len(given) != 1 || len(named) != 1 {
+		return false
+	}
+	return given[0] == named[0] || given[0] > 1 && slices.ContainsFunc(eps, func(e EpisodeRef) bool { return e.Season == named[0] && e.AltSeason == given[0] })
 }
 
 // runningNumbers is the regular episodes that have the running numbers nums,

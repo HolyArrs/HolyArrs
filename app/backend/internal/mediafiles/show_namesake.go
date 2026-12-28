@@ -91,3 +91,32 @@ func hasLatin(s string) bool {
 	}
 	return false
 }
+
+// PastTheEnd says a Release of the episodes found of one show can't be of
+// another that is over: they come later in their show than the other has
+// episodes at all, or aired after its last one. How the Release numbers its
+// seasons makes no difference to that.
+func PastTheEnd(p releasename.Result, found, eps, other []EpisodeRef) bool {
+	total, last := 0, ""
+	for _, e := range other {
+		if e.Season > 0 {
+			total++
+			last = max(last, e.AirDay)
+		}
+	}
+	if total == 0 || len(found) == 0 {
+		return false
+	}
+	if p.Kind.Value == releasename.KindDaily {
+		return last != "" && p.Show.AirDate > last
+	}
+	return !slices.ContainsFunc(found, func(f EpisodeRef) bool {
+		place := 0
+		for _, e := range eps {
+			if e.Season > 0 && (e.Season < f.Season || e.Season == f.Season && e.Episode <= f.Episode) {
+				place++
+			}
+		}
+		return f.Season == 0 || place <= total
+	})
+}

@@ -53,9 +53,9 @@ type TitleRef struct {
 	Runtime          int    // minutes
 	Kind             string // "show" for a show, "artist" for an artist; "" or "movie" for a movie
 	// Tags are the title's, with those of its copies' Library folders that ask only tagged Sources; a feed matches a tagged Source's releases only to titles sharing one.
-	Tags []string
-	// TagsOnly says an untagged Source serves no copy of the title (already checked against the Sources there are).
-	TagsOnly bool
+	Tags     []string
+	TagsOnly bool // an untagged Source serves no copy of the title (already checked against the Sources there are)
+	Ended    bool // the show is over: its list of episodes is whole
 	// RuleTags are the tags of the Pick rules its looking Slots use; a tagged Source sharing one also serves the title.
 	RuleTags  []string
 	SourceIDs map[string]string // as in Title

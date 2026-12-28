@@ -7,7 +7,7 @@ import (
 )
 
 // A download picked for S02E05 whose file says the next episode's name is
-// not that episode: it is left for a person, not filed as S02E05 (#3078). A
+// not that episode: it is left for a person, not filed as S02E05. A
 // file that gives no name, or the episode's own, still is.
 func TestPlanEpisodesFileNamesAnotherEpisode(t *testing.T) {
 	const plain = "Some.Show.S02E05.DVDRip.x264-BoB"

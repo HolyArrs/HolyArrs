@@ -87,7 +87,8 @@ func TestEpisodeNameTellsNamesakesApart(t *testing.T) {
 		{"S01E02", theirs, 777, "the Source's id for it is that of Copper Valley (2001)"},
 		{"S01", theirs, 0, "2 shows are called"},
 	} {
-		_, sr, set := twoShows(t, ours, c.theirs)
+		f, sr, set := twoShows(t, ours, c.theirs)
+		exec(t, f.fixture, "UPDATE titles SET status = 'running' WHERE year = 2001") // its list may be old
 		got := doubtOf(t, sr, set, found{item: Item{Title: s + c.name + end, TVDB: c.tvdb}})
 		if (got == "") != (c.want == "") || !strings.Contains(got, c.want) {
 			t.Errorf("%s with %q, id %d: %q, want %q", c.name, c.theirs[1], c.tvdb, got, c.want)
@@ -226,6 +227,45 @@ func TestNamesakesInAnyOrder(t *testing.T) {
 		got := why(found{item: Item{Title: name}}, releasename.Parse(name, releasename.Hints{Show: true}), false)
 		if yearless := !strings.Contains(name, "2015"); (got.why != "") != yearless {
 			t.Errorf("%s: %q", name, got.why)
+		}
+	}
+}
+
+// A show that is over can't have the later episodes; one still running may.
+func TestNamesakeThatIsOver(t *testing.T) {
+	names := [3]string{"One Morning in Copper Valley", "Two Mornings in Copper Valley", "Three Mornings in Copper Valley"}
+	for status, waits := range map[string]bool{"ended": false, "running": true} {
+		f, sr, set := twoShows(t, names, [3]string{"A Day Out", "", ""})
+		exec(t, f.fixture, "UPDATE titles SET status = ? WHERE year = 2001", status)
+		for name, want := range map[string]bool{"S01E01": true, "S01E03": waits, "S02E01": waits, "S01": true} {
+			got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley." + name + ".1080p.WEB-DL.H.264-JOD"}})
+			if (got != "") != want {
+				t.Errorf("the other show %s, %s: %q", status, name, got)
+			}
+		}
+	}
+}
+
+// The other show's id counts too when the release goes by a name only the
+// show searched has.
+func TestOtherShowsIDUnderOwnName(t *testing.T) {
+	f := seedShow(t, (&tvServer{answer: func(url.Values) []string { return nil }}).start(t), nil)
+	addNamesake(t, f, "Copper Valley", 2001)
+	exec(t, f.fixture, "UPDATE parts SET name = 'Rising' WHERE id = ?", f.parts[2])
+	exec(t, f.fixture, `UPDATE titles SET aliases = '["Kupfertal"]' WHERE id = ?`, f.titleID)
+	sr := &Searcher{Store: f.s}
+	set, err := sr.loadShow(context.Background(), mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range f.slots {
+		set.target[id] = true
+	}
+	for _, name := range []string{"[G] Copper Valley Rising - 01 [1080p]", "Kupfertal.S01E02.1080p.WEB-DL.H.264-JOD"} {
+		for id, taken := range map[int]bool{777: false, 4242: true, 0: true, 999: true} {
+			if got := doubtOf(t, sr, set, found{item: Item{Title: name, TVDB: id}}); (got == "") != taken {
+				t.Errorf("%s with id %d: %q", name, id, got)
+			}
 		}
 	}
 }

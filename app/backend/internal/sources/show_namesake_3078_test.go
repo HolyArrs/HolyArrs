@@ -30,7 +30,7 @@ func addNamesake(t *testing.T, f showFix, name string, year int) {
 	}
 }
 
-// Two shows of the Library with one name (#3078): a release with no year is
+// Two shows of the Library with one name: a release with no year is
 // not taken for the one searched, by a season or an episode search, and
 // stays for a person to pick.
 func TestSearchLeavesNamesakeReleaseToAPerson(t *testing.T) {

@@ -117,7 +117,7 @@ func TestSeasonMarkAfterName3078(t *testing.T) {
 
 // A name that gives the season's number as well means the same episode in a
 // search and as a file, also when release names number the season another way:
-// the season a person said, else the one release names mean.
+// that season's own.
 func TestSeasonNumberAndName3078(t *testing.T) {
 	typed, eps := arcs()
 	for i := range eps {
@@ -128,13 +128,90 @@ func TestSeasonNumberAndName3078(t *testing.T) {
 			e.AltSeason, e.AltEpisode = e.Season+1, e.Episode
 		}
 	}
-	source := TitleRef{ID: 2, Name: typed.Name, Kind: "show", SeasonNames: map[int]string{3: "Big Bang Mission"}}
-	const name = "Super Dragon Ball Heroes Big Bang Mission S03E05 1080p"
-	for want, show := range map[string]TitleRef{"S03E05": typed, "S02E12": source} {
-		search, _ := MatchEpisodes(ParseForLibrary(name, releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
-		file, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps)
-		if labels(search) != want || labels(file) != want {
-			t.Errorf("search %q, file %q, want %q", labels(search), labels(file), want)
+	source := TitleRef{ID: 2, Name: typed.Name, Kind: "show"}
+	source.NameSeasons([]Part{season(3, typed.Name+": Big Bang Mission")})
+	for what, show := range map[string]TitleRef{"typed": typed, "source": source} {
+		for _, number := range []string{"S03E05", "S04E05"} { // the show's number, and release names' one
+			if what == "typed" && number == "S04E05" {
+				continue // season 4 has the name too
+			}
+			name := "Super Dragon Ball Heroes Big Bang Mission " + number + " 1080p"
+			search, _ := MatchEpisodes(ParseForLibrary(name, releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
+			file, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps)
+			if labels(search) != "S03E05" || labels(file) != "S03E05" {
+				t.Errorf("%s name, %s: search %q, file %q", what, number, labels(search), labels(file))
+			}
+		}
+	}
+}
+
+// Part of a season, or another season's number, is not the whole season.
+func TestNotTheWholeSeason3078(t *testing.T) {
+	show := TitleRef{ID: 1, Name: "Some Show", Kind: "show"}
+	show.NameSeasons([]Part{season(1, "Season 1"), season(4, "Some Show: The Final Season")})
+	lib := []TitleRef{show}
+	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "(01-12) [1080p]": true, "[Batch] [1080p]": true,
+		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false} {
+		p := ParseForLibrary("[Grp] Some Show The Final Season "+rest, releasename.Hints{Show: true}, lib)
+		if got := MatchTitle(p, lib).Title != nil; got != want {
+			t.Errorf("%s: read %v as %+v", rest, got, p.Show)
+		}
+	}
+}
+
+// "- Act 2" is a season's name when the show has a season called so.
+func TestSeasonCalledAct3078(t *testing.T) {
+	var eps []EpisodeRef
+	for i := range 6 {
+		eps = append(eps, EpisodeRef{ItemID: int64(i + 1), Season: i/3 + 1, Episode: i%3 + 1})
+	}
+	for what, part := range map[string]Part{"source": season(2, "Act 2"), "typed": season(2, "Season 2", "Act 2"), "none": season(2, "Season 2")} {
+		show := TitleRef{ID: 1, Name: "Some Show", Kind: "show"}
+		show.NameSeasons([]Part{part})
+		for name, want := range map[string]string{"[Grp] Some Show - Act 2 [1080p]": "S02E01 S02E02 S02E03", "[Grp] Some Show - Act 2 - 03 [1080p]": "S02E03"} {
+			if what == "none" {
+				if want = "S01E02"; strings.Contains(name, "03") {
+					continue
+				}
+			}
+			search, _ := MatchEpisodes(ParseForLibrary(name, releasename.Hints{Show: true}, []TitleRef{show}), OrderAired, eps)
+			file, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingBySeason), OrderAired, eps)
+			if labels(search) != want || labels(file) != want {
+				t.Errorf("%s, %s: search %q, file %q, want %q", what, name, labels(search), labels(file), want)
+			}
+		}
+	}
+}
+
+func TestPastTheEnd3078(t *testing.T) {
+	list := func(seasons ...int) (out []EpisodeRef) {
+		for s, n := range seasons {
+			for e := 1; e <= n; e++ {
+				out = append(out, EpisodeRef{Season: s + 1, Episode: e, AirDay: fmt.Sprintf("19%02d-01-%02d", 91+s, e)})
+			}
+		}
+		return out
+	}
+	long := list(20, 26)
+	for _, c := range []struct {
+		name  string
+		other []EpisodeRef
+		want  bool
+	}{
+		{"Show.S02E05.1080p.WEB-JOD", list(6), true},
+		{"Show.S02.1080p.WEB-JOD", list(6), true},
+		{"Show.S01E06.1080p.WEB-JOD", list(6), false},
+		{"Show.S01E07.1080p.WEB-JOD", list(6), true},
+		{"Show.S01.1080p.WEB-JOD", list(6), false},
+		{"Show.S02E05.1080p.WEB-JOD", list(30), false}, // the other may well be released in two seasons
+		{"Show.S02E05.1080p.WEB-JOD", nil, false},      // its episodes are not known
+		{"Show.S09E05.1080p.WEB-JOD", list(6), false},  // not this show's either
+		{"Show.1992.01.05.1080p.WEB-JOD", list(6), true},
+	} {
+		p := releasename.Parse(c.name, releasename.Hints{Show: true})
+		found, _ := MatchEpisodes(p, OrderAired, long)
+		if got := PastTheEnd(p, found, long, c.other); got != c.want {
+			t.Errorf("%s beside %d episodes: %v", c.name, len(c.other), got)
 		}
 	}
 }

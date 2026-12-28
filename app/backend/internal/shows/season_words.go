@@ -15,7 +15,7 @@ import (
 
 // SetSeasonWords saves the other names Releases give a season of a show
 // ("Big Bang Mission"), so a search asks for them and a Release named that way
-// is read as this season (#3078). A name may start at a later number when the
+// is read as this season. A name may start at a later number when the
 // season before has it too. An empty list takes them away.
 func (s *Service) SetSeasonWords(ctx context.Context, titleID int64, number int, words []mediafiles.SeasonWord, by domain.Actor) error {
 	var t mediafiles.Title

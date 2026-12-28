@@ -36,11 +36,11 @@ func imdbOf(ids map[string]string) string {
 }
 
 // namesakes finds out whether a Release matched to the show t could as well
-// be another show of the Library that goes by the same name (#3078): a search
+// be another show of the Library that goes by the same name: a search
 // and a held Release are set against one show only, so its name alone looks
 // sure. What settles it, in this order: the year, the day it was posted, the
-// name of the episode, the Source's id, and which show the name is the main
-// one of. The other shows, and episode names, are read once, when the first
+// name of the episode, the Source's id, which show the name is the main one
+// of, and whether the other show ended before it had that many episodes. The other shows, and episode names, are read once, when the first
 // Release needs them.
 func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f found, p releasename.Result, sameID bool) doubt {
 	var shows []mediafiles.TitleRef
@@ -66,22 +66,40 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 		return fmt.Sprint(p.Title.Value, "\n", p.KanaTitle, "\n", p.Year.Value, "\n")
 	}
 	names := map[int64][]mediafiles.EpisodeRef{}
-	episodeNamed := func(p releasename.Result, id int64) (mediafiles.NamedEpisode, bool) {
-		if _, ok := mediafiles.EpisodeNamed(p, nil); !ok {
-			return mediafiles.NamedEpisode{}, false
-		}
+	episodesOf := func(id int64) []mediafiles.EpisodeRef {
 		eps, ok := names[id]
 		if !ok {
 			items, err := mediafiles.EpisodesOfTitle(ctx, s.Store.Read(), id)
 			if err != nil {
-				return mediafiles.NamedEpisode{}, false
+				return nil
 			}
 			for _, it := range items {
 				eps = append(eps, mediafiles.RefOf(it))
 			}
 			names[id] = eps
 		}
-		return mediafiles.EpisodeNamed(p, eps)
+		return eps
+	}
+	// tooLate says the Release holds only episodes the show o never got to.
+	tooLate := func(p releasename.Result, o mediafiles.TitleRef) bool {
+		if !o.Ended {
+			return false
+		}
+		eps := episodesOf(t.ID)
+		held, _ := mediafiles.MatchEpisodes(p, mediafiles.OrderAired, eps)
+		return mediafiles.PastTheEnd(p, held, eps, episodesOf(o.ID))
+	}
+	// twinsID is the doubt when the Source's id is that of a show with t's own
+	// name, though the Release goes by a name only t has.
+	twinsID := func(it Item, p releasename.Result) doubt {
+		own := releasename.Result{Title: p.Title, Show: &releasename.ShowNumbers{}}
+		own.Title.Value = t.Name
+		for _, o := range calledAs("twins", func(o mediafiles.TitleRef) bool { return fits(own, o) }) {
+			if !fits(p, o) && idIsOther(t.SourceIDs, o.SourceIDs, it) {
+				return doubt{sourceIDRule, "the Source's id for it is that of " + showLabel(o)}
+			}
+		}
+		return doubt{}
 	}
 	return func(f found, p releasename.Result, sameID bool) doubt {
 		if f.otherID != "" {
@@ -130,6 +148,9 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			if sameID {
 				return doubt{}
 			}
+			if d := twinsID(f.item, plain); d.why != "" {
+				return d
+			}
 			// "Show Rising 05" was read by this show's own season name: another
 			// show of the name counts when it has such a season too, or when
 			// the name as it stands is its own ("Show Rising S01E05").
@@ -149,8 +170,9 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			if mediafiles.MatchRelease(p, []mediafiles.TitleRef{o}).Title == nil || postedBefore(posted, o) {
 				continue
 			}
-			if theirs, ok := episodeNamed(p, o.ID); ok {
-				ours, _ := episodeNamed(p, t.ID)
+			if _, usable := mediafiles.EpisodeNamed(p, nil); usable {
+				theirs, _ := mediafiles.EpisodeNamed(p, episodesOf(o.ID))
+				ours, _ := mediafiles.EpisodeNamed(p, episodesOf(t.ID))
 				if theirs.Fits && !ours.Maybe {
 					return doubt{"namesake", fmt.Sprintf("its episode name is that of %s of %s, and no episode of this show has it", theirs.Episode.Label(), showLabel(o))}
 				}
@@ -164,9 +186,12 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			case sameID:
 			case idIsOther(t.SourceIDs, o.SourceIDs, f.item):
 				return doubt{sourceIDRule, "the Source's id for it is that of " + showLabel(o)}
-			case mediafiles.CouldBeShow(p, t, o, posted):
+			case mediafiles.CouldBeShow(p, t, o, posted) && !tooLate(p, o):
 				n++
 			}
+		}
+		if !sameID && n == 1 {
+			return twinsID(f.item, p)
 		}
 		return manyShows(n, p.Title.Value)
 	}

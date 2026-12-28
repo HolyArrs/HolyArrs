@@ -52,6 +52,10 @@ var (
 	nthSeason   = regexp.MustCompile(`(?i)^[\s._\-–]*(\d{1,2})(?:st|nd|rd|th)[\s._]+Season\b`)
 	// "Part 1 (Episodes 7-12)" after the name: some episodes of the season.
 	partOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(Part|Pt)[\s._]*\d{1,2}[\s._]*)?[\[(]\s*(?:Episodes?|Eps?)[\s._]*(\d{1,3})\s*[-–~]\s*\d{1,3}\s*[\])]`)
+	actNamed     = regexp.MustCompile(`(?i)-\s+Act\s?\d{1,2}\b`)
+	// Some of the season only: "Part 2", "Cour 2", "(05-08)", "#12".
+	someOfSeason = regexp.MustCompile(`(?i)^[\s._\-–]*(?:(?:Part|Pt|Cour)[\s._]*\d{1,2}\b|[\[(]\s*0*(?:[2-9]|[1-9]\d+)\s*[-–~]\s*\d{1,3}\s*[\])]|#\d)`)
+	seasonOnly   = regexp.MustCompile(`(?i)^[\s._\-–]*(?:S|Season[\s._]*)(\d{1,2})\b`)
 	// A number or a season mark right after the name: "[05]", "1x05", "S04", "(12-19)".
 	numberNext = regexp.MustCompile(`(?i)^[\s._\-–]*[\[(]?\s*(?:s|season)?[\s._]*\d{1,3}\b`)
 	halfNumber = regexp.MustCompile(`^\.\d(?:[^\p{L}\d]|[vV]\d|$)`)
@@ -126,8 +130,8 @@ func ParseForLibrary(name string, h releasename.Hints, lib []TitleRef) releasena
 	if !h.Show || h.Music || !slices.ContainsFunc(lib, func(t TitleRef) bool { return t.hasSeasonNames() }) {
 		return p
 	}
-	if MatchTitle(p, lib).Title != nil {
-		return p
+	if MatchTitle(p, lib).Title != nil && !actNamed.MatchString(name) {
+		return p // but "Show - Act 2" may be a season called so
 	}
 	if n, ok := readNamedSeason(name, h, lib); ok {
 		return n.read
@@ -159,11 +163,7 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 		return namedReading{stated: stated}, false
 	}
 	read.Original = name
-	// "Show Rising S03E05" gives the season itself, the way releases number it,
-	// unless a person said which season the name is.
-	said := releasename.Parse(name, h).Show
-	byName := stated || said == nil || len(said.Seasons) == 0 || slices.Equal(said.Seasons, []int{1})
-	if show := *read.Show; byName && slices.Equal(show.Seasons, seasons) {
+	if show := *read.Show; slices.Equal(show.Seasons, seasons) {
 		show.SeasonByName = true
 		read.Show = &show
 	}
@@ -173,7 +173,7 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 // spaceGluedNumber writes "<show> <season name>-9" as "... - 9" when that is
 // also a name of the show, so the number is read the same way in both
 // spellings: with a space it is a running number, not the season's ninth
-// (#3078). A half number and a range stay as they are.
+// A half number and a range stay as they are.
 func spaceGluedNumber(name string, lib []TitleRef) string {
 	if !mayBeGlued.MatchString(name) { // looking for season names costs more
 		return name
@@ -262,6 +262,14 @@ func seasonNameRewritten(name string, ns namedSeason) (string, []int, int) {
 		// season, and whether they count from its start is not known.
 		if n, _ := strconv.Atoi(m[2]); m[1] != "" || n != 1 || !ns.alone() {
 			return name, nil, 0
+		}
+	}
+	if someOfSeason.MatchString(rest) {
+		return name, nil, 0
+	}
+	if m := seasonOnly.FindStringSubmatch(rest); m != nil {
+		if n, _ := strconv.Atoi(m[1]); n != 1 && n != only {
+			return name, nil, 0 // "Show Rising S05" of a season 4: one of them is wrong
 		}
 	}
 	if m := seasonMark.FindStringSubmatchIndex(rest); m != nil {

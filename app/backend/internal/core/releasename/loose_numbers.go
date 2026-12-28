@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// Number forms read only when nothing plainer in the name gives one (#3078).
+// Number forms read only when nothing plainer in the name gives one.
 
 var (
 	// reAct is "- Act 2" at the end of a [group] name, right before its tags.

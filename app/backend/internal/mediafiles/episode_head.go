@@ -12,7 +12,7 @@ const minHead = 10
 
 // byHead is byName for a Release that gives only the first half of an
 // episode's name: "For the Title of Strongest" for "For the Title of
-// Strongest: Aoshi's New Conflict" (#3078). It must be the first half of one
+// Strongest: Aoshi's New Conflict". It must be the first half of one
 // episode only, in the numbered episode's season, and not be found in the
 // numbered episode's own name.
 func byHead(f releasename.NameForm, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bool) {
