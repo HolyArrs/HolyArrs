@@ -10,6 +10,8 @@ export interface NavItem {
 	href: string;
 	label: string;
 	icon: IconName;
+	/** A plugin's own picture, shown in place of the icon. */
+	image?: string;
 	need: Need;
 	/** Other paths that count as this place (for the selected row). */
 	also?: string[];
@@ -146,7 +148,7 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 		const home = asked && (has(asked) ? asked : (own.find(has) ?? asked));
 		const placed = out.find((o) => o.section === home);
 		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
-		const item: NavItem = { href, label: p.title, icon: 'plug', need: null };
+		const item: NavItem = { href, label: p.title, icon: 'plug', need: null, ...(p.plugin_icon?.startsWith('data:image/') ? { image: p.plugin_icon } : {}) };
 		if (placed) {
 			// After a row that is gone (its part is off), the page goes last in the section.
 			const at = placed.section.items.findIndex((i) => i.href === p.place?.after);

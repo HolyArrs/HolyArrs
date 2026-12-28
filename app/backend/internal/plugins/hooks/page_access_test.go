@@ -66,11 +66,15 @@ func TestPageAccess(t *testing.T) {
 		}
 		return nil
 	}
+	// Only a pinned page carries the plugin's picture: the list is read often.
+	g.h.Icon = func(string) string { return "data:image/png;base64,AA==" }
 	for _, on := range []bool{false, true} {
 		pinned = on
 		for _, who := range []*webserver.Caller{owner, people["member"]} {
 			if list := g.do(who, "GET", "/api/v1/plugin-pages", "").Body.String(); strings.Contains(list, `"pinned":true,"place":{"section":"activity"}`) != on {
 				t.Errorf("pinned %v: %s", on, list)
+			} else if strings.Contains(list, `"plugin_icon":"data:image/png;base64,AA=="`) != on {
+				t.Errorf("icon when pinned %v: %s", on, list)
 			}
 		}
 	}

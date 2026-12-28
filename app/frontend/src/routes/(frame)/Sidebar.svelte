@@ -132,7 +132,7 @@
 					<ul id="{id}-list-{s.id}" class:sub={accordion} aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
 						{#each s.items as item (key(s, item))}
 							<li onpointerenter={() => warmHover(item.href)} onpointerleave={warmCancel} onpointerdown={() => warmNow(item.href)}>
-								<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
+								<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} image={item.image} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
 							</li>
 						{/each}
 					</ul>

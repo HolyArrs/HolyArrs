@@ -118,6 +118,8 @@ type PluginPage struct {
 	Pinned bool `json:"pinned,omitempty"`
 	// Place is where the owner put it, over the plugin's own suggestion.
 	Place *Place `json:"place,omitempty"`
+	// Icon is the plugin's own picture for its sidebar row, a data URL.
+	Icon string `json:"plugin_icon,omitempty"`
 }
 
 // Pages lists the pages of plugins that still hold pages.add.
