@@ -153,19 +153,21 @@ func NoAudioTrack(mediaInfo map[string]any) bool {
 	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0))
 }
 
-// ReleaseGroup is the release group stored on f ("" when none). The rest of an
-// ID tag stored as one ("78}") gives way to the group f's release name has.
+// ReleaseGroup is the release group stored on f ("" when none). What versions
+// before 1.4.18 took for one, the rest of an ID tag ("78}") or the end of a
+// title ("Man" of "Spider-Man"), gives way to the group f's release name has.
 func (f File) ReleaseGroup() string {
 	if f.Group == nil {
 		return ""
 	}
-	if !releasename.IsIDTagGroup(*f.Group) {
+	name := ""
+	if f.ReleaseName != nil {
+		name = *f.ReleaseName
+	}
+	if !releasename.IsIDTagGroup(*f.Group) && !releasename.IsTitleEnd(name, *f.Group) {
 		return *f.Group
 	}
-	if f.ReleaseName == nil {
-		return ""
-	}
-	return releasename.Parse(*f.ReleaseName, releasename.Hints{}).Group.Value
+	return releasename.Parse(name, releasename.Hints{}).Group.Value
 }
 
 // withGroup gives a file's parse the group stored on its File when the

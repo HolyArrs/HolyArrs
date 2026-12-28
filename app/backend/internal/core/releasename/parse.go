@@ -643,6 +643,13 @@ func releaseBegan(s string, i int, show bool) bool {
 	return ok && start < i
 }
 
+// IsTitleEnd says g is no group but the end of a title with a hyphen: "Man"
+// of "Spider-Man 1080p".
+func IsTitleEnd(name, g string) bool {
+	i := strings.Index(name, "-"+g)
+	return g != "" && i > 0 && !releaseBegan(name, i, false)
+}
+
 // HasTag says one of the words of s is a quality, source or language tag.
 func HasTag(s string) bool {
 	return slices.ContainsFunc(reSeparators.Split(s, -1), isTag)
