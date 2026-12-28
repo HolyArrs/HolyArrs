@@ -79,8 +79,11 @@ func wireInstaller(c config, s *database.Store, uc *updates.Checker, bm *backups
 			if _, err := os.Stat(filepath.Join(c.ConfigDir, database.MainFile)); err != nil {
 				return nil
 			}
-			_, _, err := s.Snapshot(dir)
-			return err
+			if _, _, err := s.Snapshot(dir); err != nil {
+				return err
+			}
+			// Jobs go on until the restart, so the copy may lack something.
+			return s.MarkWork(context.Background())
 		},
 		BackupFor: func(main, events int) (*updates.Backup, error) {
 			b, err := bm.PreUpdateFor(main, events)

@@ -166,7 +166,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		log.Printf("holyarrs: not started: %v", err)
 		// Older than the data: the page may offer to put back the data
 		// from before the update; once it has, stop so the app starts on it.
-		defer waitForPerson(err)()
+		waitForPerson(err)
 		putBackDone := make(chan struct{})
 		swap.set(webserver.UnderURLBase(c.URLBase, refusedHandler(c.ConfigDir, err, putBackDone)))
 		select {

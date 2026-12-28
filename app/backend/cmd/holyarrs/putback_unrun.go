@@ -48,15 +48,13 @@ func putBackUnrun(dir string, refused error, hold func() (release func())) bool 
 }
 
 // waitForPerson keeps the page of a version older than its data open: waiting
-// for an answer is no failed start of a downloaded version. The returned func
-// runs when the wait ends.
-func waitForPerson(refused error) (done func()) {
+// for an answer is no failed start of a downloaded version, however it ends.
+func waitForPerson(refused error) {
 	var nd *database.NewerDataError
-	if updateRun == nil || !errors.As(refused, &nd) {
-		return func() {}
+	if updateRun != nil && errors.As(refused, &nd) {
+		updateRun.Hold()
+		updateRun.CleanStop()
 	}
-	updateRun.Hold()
-	return updateRun.CleanStop
 }
 
 // readable checks, read-only, that this build reads both databases, each

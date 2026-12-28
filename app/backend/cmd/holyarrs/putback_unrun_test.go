@@ -16,6 +16,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/backups"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 )
 
 // start opens dir as a version that knows more migrations (nil: this build),
@@ -235,4 +236,30 @@ func eventsWith(t *testing.T, extra map[string]string) fstest.MapFS {
 		out[n] = &fstest.MapFile{Data: []byte(q)}
 	}
 	return out
+}
+
+// Waiting on the page is no failed start, also when it ends in a kill.
+func TestWaitingForAPersonIsNoFailedStart(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("HOLYARRS_FROM_VOLUME", "1")
+	pending := filepath.Join(dir, "app", "pending.json")
+	if err := os.MkdirAll(filepath.Dir(pending), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(pending, []byte(`{"version":"1.2.0","starts":1}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	ended := make(chan int, 1)
+	was := updateRun
+	t.Cleanup(func() { updateRun = was })
+	updateRun = updates.StartRun(dir, "1.2.0", 300*time.Millisecond, func(code int) { ended <- code })
+	waitForPerson(&database.NewerDataError{})
+	select {
+	case <-ended:
+		t.Fatal("the watchdog ended the wait")
+	case <-time.After(600 * time.Millisecond):
+	}
+	if b, _ := os.ReadFile(pending); !strings.Contains(string(b), `"starts":0`) {
+		t.Fatalf("counted as a failed start: %s", b)
+	}
 }

@@ -11,8 +11,8 @@ import (
 
 // The work mark is a random number in each database file (SQLite's
 // user_version, which nothing else uses). Every start writes a new one right
-// before it may change files. A copy of the data that carries the same mark
-// lacks nothing: no start has worked on the data since the copy was made.
+// before it may change files, and so does a command that changes the data. A
+// copy that carries the same mark as the data lacks nothing.
 
 // workMarkAt is where a database file's header holds it.
 const workMarkAt = 60

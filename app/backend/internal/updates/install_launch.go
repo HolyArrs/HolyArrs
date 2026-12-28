@@ -181,8 +181,7 @@ func (l *Launcher) revert(f folder, bad, why string) {
 	})
 }
 
-// workedSince says a start has worked on the data since the database copy was
-// made, and a backup from after the copy is there to ask about.
+// workedSince says the data was worked on since the database copy was made, and a backup from after the copy is there to ask about.
 func workedSince(configDir string, f folder) bool {
 	then, err := database.WorkMark(filepath.Join(f.path(dbCopyFolder), database.MainFile))
 	if err != nil {
