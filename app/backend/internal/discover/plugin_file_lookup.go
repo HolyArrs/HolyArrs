@@ -20,7 +20,7 @@ import (
 const lookersPerFolder = 8
 
 var (
-	lookStall   = 5 * time.Second
+	lookStall   = 10 * time.Second // a sleeping disk takes about that to spin up
 	folderLooks sync.Map // Library folder path -> *folderLook
 )
 
