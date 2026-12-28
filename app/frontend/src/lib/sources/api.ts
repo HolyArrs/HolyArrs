@@ -284,7 +284,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
 			...(freeleechKnown(f) && f.freeleech_only ? { freeleech_only: true } : {}),
-			seed_goal: f.protocol === 'torrent' || f.format === 'site' ? seedGoalOf(f) : {}
+			seed_goal: (f.format === 'site' ? siteProtocol(f.site) : f.protocol) === 'torrent' ? seedGoalOf(f) : {}
 		},
 		allow_local_network: f.allow_local_network,
 		proxy: f.proxy.trim(),

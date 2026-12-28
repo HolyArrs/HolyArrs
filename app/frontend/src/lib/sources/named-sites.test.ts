@@ -1,0 +1,19 @@
+import { describe, expect, it } from 'vitest';
+import { emptyForm, formBody, freeleechKnown, pickSite } from './api.ts';
+import { siteList, type BuiltInSite } from './site-list.svelte.ts';
+
+const named = (uses: 'newznab' | 'unit3d'): BuiltInSite => ({ id: `n-${uses}`, name: uses, url: 'https://named.test', private: true, sign_in: 'key', uses, kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 });
+
+describe('named sites', () => {
+	it('a Newznab one is Usenet with no torrent fields; a UNIT3D one is a torrent that knows freeleech', () => {
+		siteList.sites = [named('newznab'), named('unit3d')];
+		const f = emptyForm();
+		f.format = 'site';
+		f.seed_ratio = 2;
+		pickSite(f, 'n-newznab');
+		expect([formBody(f).protocol, formBody(f).min_seeders, (formBody(f).limits as Record<string, unknown>).seed_goal, freeleechKnown(f)]).toEqual(['usenet', 0, {}, false]);
+		pickSite(f, 'n-unit3d');
+		expect([formBody(f).protocol, freeleechKnown(f)]).toEqual(['torrent', true]);
+		siteList.sites = null;
+	});
+});
