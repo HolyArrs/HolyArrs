@@ -84,6 +84,7 @@ const (
 // Routes registers the hook routes.
 func (h *Handlers) Routes(m *http.ServeMux) {
 	h.pageToks = newStreams()
+	h.pageToks.wake = pageWake
 	h.large = make(chan struct{}, largeAtOnce)
 	// Plugin side: called with a plugin token only.
 	m.HandleFunc("GET /api/v1/plugin-hooks/downloader", h.next(Downloader))

@@ -13,7 +13,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import { bridgeCall, openCall, pageLoadFailed, playerCall, pluginPages, themedPage, withTitle, type PlayerCall } from '#lib/ui/plugin-cards.ts';
+	import { bridgeCall, keepPageOpen, openCall, pageLoadFailed, playerCall, pluginPages, themedPage, withTitle, type PlayerCall } from '#lib/ui/plugin-cards.ts';
 	import { pageFonts, pageLook, type PageLook } from '#lib/plugins/index.ts';
 
 	const plugin = $derived(page.params.plugin ?? '');
@@ -55,6 +55,14 @@
 				src = withTitle(themedPage(r.url, theme.value), query);
 			})
 			.catch(() => (failed = true));
+	});
+
+	// The frame's address ends on its own, so it is renewed for as long as the page is open here.
+	$effect(() => {
+		const at = src;
+		if (!at) return;
+		const open = `/plugin-pages/${encodeURIComponent(plugin)}/${encodeURIComponent(pageId)}/open`;
+		return keepPageOpen(() => api.post(open, { keep: at }));
 	});
 
 	// A page that is still loading after a few seconds shows as it comes in (Firefox fires no load event for some failures).

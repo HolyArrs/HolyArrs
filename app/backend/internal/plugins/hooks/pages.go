@@ -52,7 +52,8 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 }
 
 // openPage gives a short-lived address for one plugin page; the sandboxed
-// frame loads its files from there.
+// frame loads its files from there. The app's page sends it back as keep
+// while the page stays open, so the same address goes on working.
 func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 	pl, pg := r.PathValue("plugin"), r.PathValue("page")
 	p, ok := h.Reg.page(pl, pg)
@@ -61,9 +62,33 @@ func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}
-	tok, until := h.pageToks.add(stream{plugin: pl, ref: pg, viewer: h.Viewer(r)})
-	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": "/api/v1/plugin-page-files/" + tok + "/" + p.File, "expires": until})
+	var in struct {
+		Keep string `json:"keep"`
+	}
+	_ = json.NewDecoder(io.LimitReader(r.Body, 1<<10)).Decode(&in) // opening sends no body
+	if in.Keep != "" {
+		tok, _, _ := strings.Cut(strings.TrimPrefix(in.Keep, pageFiles), "/")
+		at, ok := h.pageToks.ended(tok)
+		if ok = ok && at.plugin == pl && at.ref == pg && at.person == who.UserID; ok {
+			_, ok = at.viewer()
+		}
+		var until time.Time
+		if ok {
+			until, ok = h.pageToks.renew(tok)
+		}
+		if !ok {
+			webserver.Fail(w, http.StatusNotFound, "this page has ended; open it again")
+			return
+		}
+		webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": pageFiles + tok + "/" + p.File, "expires": until})
+		return
+	}
+	tok, until := h.pageToks.add(stream{plugin: pl, ref: pg, person: who.UserID, viewer: h.Viewer(r)})
+	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": pageFiles + tok + "/" + p.File, "expires": until})
 }
+
+// pageFiles starts every address a page's files are loaded from.
+const pageFiles = "/api/v1/plugin-page-files/"
 
 // pageFile hands one file of a plugin page, fetched from the plugin, while the
 // person who opened the page is signed in and may still open it.

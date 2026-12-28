@@ -202,6 +202,23 @@ export function themedPage(url: string, theme: 'light' | 'dark'): string {
 }
 
 /**
+ * Keeps an open plugin page's address alive; it ends ten minutes after its last renewal. Renews every few minutes,
+ * and at once when a tab that was asleep is shown again. Returns the stop, for when the page is left.
+ */
+export function keepPageOpen(renew: () => Promise<unknown>, doc: Document = document): () => void {
+	const now = () => void renew().catch(() => {});
+	const shown = () => {
+		if (doc.visibilityState === 'visible') now();
+	};
+	const every = setInterval(now, 3 * 60 * 1000);
+	doc.addEventListener('visibilitychange', shown);
+	return () => {
+		clearInterval(every);
+		doc.removeEventListener('visibilitychange', shown);
+	};
+}
+
+/**
  * Whether a plugin page's frame got an error instead of the page. Browsers fire the frame's load event either way and
  * show their own light error page, so the app reads the frame's own entry in the page's resource timings: status 0 is a
  * refused or broken answer (Chrome), 400 and up an error (Firefox). No entry or no status (Safari) counts as loaded.
