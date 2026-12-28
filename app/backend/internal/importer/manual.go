@@ -99,7 +99,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}}
+	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}

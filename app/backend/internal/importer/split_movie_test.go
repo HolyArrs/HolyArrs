@@ -38,7 +38,14 @@ func TestOtherPart(t *testing.T) {
 		{"M.DVD.480p", "M.DVD.720p", false},
 		{"M dvd", "M dvd2", false},
 		{"M cd0", "M cd1", false},
-		{"M abcd1", "M abcd2", false},
+		{"moviecd1", "moviecd2", true},
+		{"M cd - 1", "M cd - 2", true},
+		{"M.p1", "M.p2", true},
+		{"M part a cd1", "M part a cd2", true},
+		{"M 1080p.5", "M 1080p.2", false},
+		{"M 1080p DVD 5.1", "M 1080p DVD 2.0", false},
+		{"M abcda", "M abcdb", false},
+		{"M mp3", "M mp4", false},
 		{"M part of", "M part two", false},
 		{"M cd99999999999999999999", "M cd2", false},
 		{"", "", false},
@@ -75,19 +82,37 @@ func TestFilesOfSplit(t *testing.T) {
 	}
 }
 
-func TestFilesOfSplitInAFullFolder(t *testing.T) {
-	var cands []Candidate
-	for i := range ByHandMax {
-		cands = append(cands, Candidate{Path: filepath.Join("disk1", "movie "+strconv.Itoa(i/2)+" part "+strconv.Itoa(i%2+1)+".mkv")})
+// A folder full of split movies is read once for the whole scan.
+func TestNoteSplitInAFullFolder(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "disk1")
+	if err := os.Mkdir(dir, 0o755); err != nil {
+		t.Fatal(err)
 	}
-	start := time.Now()
-	files := partFiles(cands)
-	for _, c := range cands {
-		if got := filesOfSplit(c.Path, files, 0, 0); got != 2 {
-			t.Fatalf("%s: %d files", c.Path, got)
+	var files []string
+	for i := range ByHandMax {
+		p := filepath.Join(dir, "movie "+strconv.Itoa(i/2)+" part "+strconv.Itoa(i%2+1)+".mkv")
+		if err := os.WriteFile(p, nil, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		files = append(files, p)
+	}
+	start, cache := time.Now(), map[int64]*byHandTitle{}
+	for i, p := range files {
+		id := int64(i / 2)
+		if cache[id] == nil {
+			cache[id] = &byHandTitle{near: nearOf(cache)}
+			cache[id].t.Kind = "movie"
+		}
+		f := ByHandFile{Path: p}
+		noteSplit(&f, cache[id])
+		if !strings.Contains(f.Note, "in 2 files") {
+			t.Fatalf("%s: %q", p, f.Note)
 		}
 	}
-	t.Logf("%d files in %v", len(cands), time.Since(start))
+	t.Logf("%d files of %d movies in %v", len(files), len(cache), time.Since(start))
+	if n := len(nearOf(cache)); n != 1 {
+		t.Fatalf("%d folder lists, want one shared", n)
+	}
 }
 
 // mp4Lasting is a small video file whose header says it plays secs.

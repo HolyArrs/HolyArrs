@@ -25,8 +25,10 @@ const (
 	wholeShare = 5
 )
 
-// partMark is the part number or letter in a name: cd1, Disc 02, pt.3, part b.
-var partMark = regexp.MustCompile(`(^|[^a-z])(cd|dvd|disc|disk|part|pt)[ ._-]?([0-9]+|[a-d]($|[^a-z]))`)
+// partMark is the part number or letter in a name: cd1, Disc 02, pt.3, part b,
+// moviecd1, p2 (never the p of 1080p).
+var partMark = regexp.MustCompile(`(?:^|[^a-z])(?:cd|dvd|disc|disk|part|pt)[ ._-]*([0-9]+|[a-d](?:$|[^a-z]))` +
+	`|(?:cd|dvd|disc|disk)[ ._-]*([0-9]+)|(?:^|[^a-z0-9])p([0-9]+)`)
 
 // partName is a name with its part numbers taken out.
 type partName struct {
@@ -39,7 +41,11 @@ func readPartName(name string) partName {
 	var p partName
 	from := 0
 	for _, at := range partMark.FindAllStringSubmatchIndex(name, -1) {
-		start, end := at[6], at[7]
+		g := 2 // the group that matched
+		for at[g] < 0 {
+			g += 2
+		}
+		start, end := at[g], at[g+1]
 		n := 0
 		if c := name[start]; c >= 'a' {
 			n, end = int(c-'a')+1, start+1
@@ -150,9 +156,6 @@ func noteSplit(f *ByHandFile, bt *byHandTitle) {
 	beside, ok := bt.near[dir]
 	if !ok {
 		beside = partFiles(filesBeside(dir))
-		if bt.near == nil {
-			bt.near = map[string][]partFile{}
-		}
 		bt.near[dir] = beside
 	}
 	minutes, secs := 0, 0
@@ -163,6 +166,14 @@ func noteSplit(f *ByHandFile, bt *byHandTitle) {
 		secs = int(info.Duration.Seconds())
 	}
 	f.Note = splitNote(filesOfSplit(f.Path, beside, secs, minutes), secs, minutes)
+}
+
+// nearOf is the one list of folders already read that a scan's titles share.
+func nearOf(cache map[int64]*byHandTitle) map[string][]partFile {
+	for _, bt := range cache {
+		return bt.near
+	}
+	return map[string][]partFile{}
 }
 
 func splitNote(files, secs, minutes int) string {
