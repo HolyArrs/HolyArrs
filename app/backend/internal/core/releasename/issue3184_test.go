@@ -95,3 +95,29 @@ func TestIssue3184JoinedWordsBesidesTheSize(t *testing.T) {
 		t.Errorf("languages %v", p.Languages)
 	}
 }
+
+// A source in the list is read with the size beside it: a cam must not pass
+// for a TV copy.
+func TestIssue3184SourceInAJoinedList(t *testing.T) {
+	for name, want := range map[string]string{
+		"Nocturne (2026) [CAMRip, 1080p, H.264]":     "cam",
+		"Nocturne (2026) [CAMRip/H.264/1080p]":       "cam",
+		"Nocturne (2026) [TS, 1080p, x264]":          "telesync",
+		"Nocturne (2026) [WEB-DL, 1080p, H.264]":     "web_dl",
+		"Nocturne (2026) [BDRemux/H.265/2160p]":      "remux",
+		"MobLand S02E01 [HDTV, 1080p, H.264]":        "tv",
+		"MobLand S02E01 The Web, Part 2 1080p HDTV":  "tv",
+		"MobLand S02E01 The Web, Part 2 1080p H.264": "",
+	} {
+		if p := Parse(name, Hints{}); p.Source.Value != want || p.Resolution.Value == 0 {
+			t.Errorf("%q: source %q, %dp, want %q", name, p.Source.Value, p.Resolution.Value, want)
+		}
+	}
+	// A rip with no size is still an SD rip.
+	if p := Parse("Nocturne (2026) [BDRip, Remaster]", Hints{}); p.Source.Value != "bluray" || p.Resolution.Value != 480 {
+		t.Errorf("BDRip list: %q %dp", p.Source.Value, p.Resolution.Value)
+	}
+	if p := Parse("MobLand S02E01 1080p WEB-DL 10-bit", Hints{}); p.Group.Value != "" {
+		t.Errorf("group %q", p.Group.Value)
+	}
+}

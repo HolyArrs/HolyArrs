@@ -90,6 +90,23 @@ func writtenSize(t string) int {
 	return 0
 }
 
+// splitSources cuts a source word out of a joined one ("CAMRip," or
+// "CAMRip/H" of "[CAMRip/H.264/1080p]"), so a cam is not taken for a TV copy
+// of its size. It is only for words after the title; "Web," stays, as an
+// episode can be called that.
+func splitSources(low []string) []string {
+	out := make([]string, 0, len(low))
+	for _, t := range low {
+		parts := strings.FieldsFunc(t, func(c rune) bool { return c == '/' || c == ',' })
+		if len(parts) > 0 && parts[0] != t && slices.ContainsFunc(parts, func(p string) bool { _, ok := sourceRank[p]; return ok && p != "web" }) {
+			out = append(out, parts...)
+			continue
+		}
+		out = append(out, t)
+	}
+	return out
+}
+
 // tagRun says every dash-joined part of s is a tag ("Remux-2160p").
 func tagRun(s string) bool {
 	for p := range strings.SplitSeq(s, "-") {

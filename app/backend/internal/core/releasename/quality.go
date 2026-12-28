@@ -116,6 +116,7 @@ var audioGlued = map[string]string{"ddpa": "eac3", "ddp": "eac3", "dd+": "eac3",
 
 // readQuality reads source, resolution, codec and audio from the tags.
 func readQuality(r *Result, low []string, flags map[string]bool) {
+	low = splitSources(low)
 	// Source: the best-ranked word wins.
 	best := len(sourceRules)
 	complete := false
