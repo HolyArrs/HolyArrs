@@ -563,6 +563,12 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		return err
 	}
 	defer unlock()
+	if byHand {
+		// Its rows go with it, and with them the only trace of a copy set aside.
+		if _, err := (&Service{Store: s}).putBackAside(ctx, titleID, versionID, true, by); err != nil {
+			return err
+		}
+	}
 	return s.Write(ctx, func(tx *sql.Tx) error {
 		v, err := versionOf(ctx, tx, titleID, versionID)
 		if err != nil {

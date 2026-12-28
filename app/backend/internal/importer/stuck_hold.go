@@ -70,3 +70,22 @@ func (im *Importer) recordStuckHolds(ctx context.Context, libPath string, titleI
 		im.stuckHoldEvents(ctx, titleID, slotID, h.fileID, h.from, rel, h.why, by)
 	}
 }
+
+// RecordStuckHold records one old copy that a cut-off import left at held and
+// that a removal could not put back. It fails when that is not written down, so
+// the title is not removed before.
+func (im *Importer) RecordStuckHold(ctx context.Context, libPath string, titleID int64, f mediafiles.File, held string, why error, by domain.Actor) error {
+	rel := ""
+	if err := im.Store.Write(ctx, func(tx *sql.Tx) (err error) {
+		rel, err = recordStuckHoldTx(tx, libPath, held, f.ID, by)
+		return err
+	}); err != nil {
+		return err
+	}
+	var slotID int64
+	if len(f.SlotIDs) > 0 {
+		slotID = f.SlotIDs[0]
+	}
+	im.stuckHoldEvents(ctx, titleID, slotID, f.ID, f.RelativePath, rel, why, by)
+	return nil
+}

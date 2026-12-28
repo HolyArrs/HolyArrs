@@ -78,7 +78,7 @@ With **Settings > Naming > Delete files at once** on, deleted and replaced files
 
 1. Open the movie and press **Delete**.
 2. Read **What will happen**. It updates as you change the options:
-   - **Also delete its files** (off). Off, every file stays on disk. On, files HolyArrs imported or adopted move to `.holyarrs-replaced` inside their Library folder. HolyArrs never touches files it only found.
+   - **Also delete its files** (off). Off, every file stays on disk. A copy that an interrupted import had moved aside goes back to its place too; if it can't, **Recently deleted** lists it. On, files HolyArrs imported or adopted move to `.holyarrs-replaced` inside their Library folder. HolyArrs never touches files it only found.
    - **Add it to the Never-add list** (off). Outside lists can then never add the movie again. You can still add it yourself.
 3. Confirm.
 
