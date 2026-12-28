@@ -269,3 +269,49 @@ func TestLeftUnreadableMovesNothing(t *testing.T) {
 		t.Fatalf("moves %v", e.moves)
 	}
 }
+
+// A client that gives no added time: gone for a moment it stays hidden, gone
+// for longer it was added again and shows.
+func TestLeftTorrentAddedAgainWithoutAddedTime(t *testing.T) {
+	_, m := setup(t)
+	ctx := context.Background()
+	var dl int64
+	_ = m.Store.Read().QueryRow("SELECT id FROM downloaders LIMIT 1").Scan(&dl)
+	now := time.Now()
+	p := &persister{db: m.Store, now: func() time.Time { return now }, dirty: map[itemKey]itemWrite{}, written: map[itemKey]time.Time{}}
+	write := func(w itemWrite) {
+		t.Helper()
+		p.dirty[itemKey{dl, hash}], p.urgent = w, true
+		if err := p.flush(ctx); err != nil {
+			t.Fatal(err)
+		}
+	}
+	job := itemWrite{job: Job{ID: hash, Name: "Dune"}}
+	write(job)
+	if err := m.HideItems(ctx, dl, []string{hash}); err != nil {
+		t.Fatal(err)
+	}
+	for _, away := range []time.Duration{5 * time.Minute, 2 * time.Hour} {
+		write(itemWrite{gone: true})
+		now = now.Add(away)
+		write(job)
+		if hidden := len(hiddenKeys(ctx, m.Store.Read())) == 1; hidden != (away < hideKeeps) {
+			t.Fatalf("away %v: hidden %v", away, hidden)
+		}
+		now = now.Add(time.Minute)
+	}
+}
+
+// History says the job was left, not removed from the download app.
+func TestRemoveLeaveHistorySaysLeft(t *testing.T) {
+	for in, want := range map[string]string{InClientLeave: "1", InClientRemove: "0"} {
+		w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+		if err := m.Remove(context.Background(), id, RemoveChoice{InClient: in}, luis, "luis"); err != nil {
+			t.Fatal(err)
+		}
+		var left string
+		if err := w.s.ReadEvents().QueryRow("SELECT json_extract(data, '$.left') FROM events WHERE kind = 'download_removed' AND download_id = ?", id).Scan(&left); err != nil || left != want {
+			t.Fatalf("%s: left %q %v", in, left, err)
+		}
+	}
+}

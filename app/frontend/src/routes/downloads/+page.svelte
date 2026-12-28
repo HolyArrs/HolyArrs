@@ -494,7 +494,7 @@
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
 				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
-				const hid = list.filter(hidesOnly).length;
+				const hid = list.filter((r) => hidesOnly(r) || (choice.in_client === 'leave' && !r.downloader_gone)).length;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
 				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });

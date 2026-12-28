@@ -323,7 +323,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	}
 	m.publish("download", next)
 	said := "Download " + reason
-	extra := map[string]any{"delete_files": c.DeleteFiles}
+	extra := map[string]any{"delete_files": c.DeleteFiles, "left": hide}
 	if kept != "" {
 		said += "; its files were kept: " + kept
 		extra["kept"] = kept

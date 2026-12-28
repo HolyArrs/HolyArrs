@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"sort"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -552,6 +553,10 @@ func (a *Web) listMatches(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	unsure = a.dropOtherApps(r.Context(), unsure)
+	if len(unsure) > 0 {
+		left := hiddenKeys(r.Context(), a.read())
+		unsure = slices.DeleteFunc(unsure, func(v MatchView) bool { return left[clientKey{v.DownloaderID, strings.ToLower(v.Hash)}] })
+	}
 	counts := map[string]int{LinkLinked: 0, LinkUnsure: 0, LinkNotMedia: 0, linkSkipped: 0}
 	rs, err := a.Store.Read().QueryContext(r.Context(), "SELECT state, COUNT(*) FROM client_links GROUP BY state")
 	if err != nil {
