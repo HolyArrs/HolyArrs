@@ -427,6 +427,11 @@ func Parse(name string, h Hints) Result {
 		for _, t := range after[1:] {
 			allTags = allTags && isTag(t)
 		}
+		// "Spider-Man 1080p": nothing of a release comes before the hyphen,
+		// so it is one in the title.
+		if !compound && !repost && !releaseBegan(s, i, h.Show) {
+			compound = true
+		}
 		// "WEBDL-1080p", the old apps' quality word at the end of a Library
 		// file name: the part after the hyphen is a tag, not a group.
 		if !compound && allTags && after[0] != "" && !isTag(after[0]) {
@@ -626,6 +631,16 @@ func isTag(tok string) bool {
 		return true
 	}
 	return false
+}
+
+// releaseBegan says a year, a quality or language word or episode numbers
+// come before s[i].
+func releaseBegan(s string, i int, show bool) bool {
+	if slices.ContainsFunc(reSeparators.Split(s[:i], -1), func(w string) bool { return isTag(w) || reYear.MatchString(w) }) {
+		return true
+	}
+	_, start, _, ok := findShow(strings.ReplaceAll(s, "_", " "), false, show)
+	return ok && start < i
 }
 
 // HasTag says one of the words of s is a quality, source or language tag.
