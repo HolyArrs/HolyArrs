@@ -13,6 +13,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"golang.org/x/text/language"
 )
 
 // soundOnly are sound files that are never a music track (importer.IsAudio).
@@ -54,6 +55,25 @@ func soundBeside(video string) (bool, error) {
 // trackWords are the words besides a language that say which sound a file is.
 var trackWords = map[string]bool{"forced": true, "foreign": true, "commentary": true, "sdh": true, "cc": true, "dub": true, "dubbed": true}
 
+// scripts are what a language code may name after its hyphen besides a region.
+var scripts = map[string]bool{"hans": true, "hant": true, "latn": true, "cyrl": true, "arab": true}
+
+// regionOrScript says s can follow the hyphen of a language code, as in pt-BR,
+// es-419 or zh-Hans.
+func regionOrScript(s string) bool {
+	if scripts[strings.ToLower(s)] || s == "419" {
+		return true
+	}
+	r, err := language.ParseRegion(s)
+	return len(s) == 2 && err == nil && r.IsCountry()
+}
+
+// sequelNumber says w reads as a roman numeral: "VI" is the sixth film, not
+// Vietnamese, which a file name writes "vi".
+func sequelNumber(w string) bool {
+	return w != strings.ToLower(w) && strings.Trim(strings.ToLower(w), "ivxlcdm") == ""
+}
+
 // ownSoundName says name is the video's name, or that name and an ending that
 // can only describe a sound track: at most one language, and track words. It
 // is stricter than soundNamedFor, as moving another film's file is worse than
@@ -78,11 +98,8 @@ func ownSoundName(stem, name string) bool {
 		if trackWords[strings.ToLower(w)] {
 			continue
 		}
-		// What follows a hyphen is a region or a script, as in pt-BR or zh-Hans.
-		if _, region, ok := strings.Cut(w, "-"); ok && (len(region) < 2 || len(region) > 4) {
-			return false
-		}
-		if importer.Language(w) == "" {
+		code, after, hyphen := strings.Cut(w, "-")
+		if sequelNumber(code) || (hyphen && !regionOrScript(after)) || importer.Language(w) == "" {
 			return false
 		}
 		languages++

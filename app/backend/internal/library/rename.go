@@ -654,7 +654,39 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			out = append(out, st)
 		}
 	}
+	keepSharedSound(out, rows)
 	return out, nil
+}
+
+// keepSharedSound leaves a sound file where a video of the same old name is
+// not renamed: it may be that video's sound.
+func keepSharedSound(steps []RenameStep, rows *planRows) {
+	full := func(st RenameStep, rel string) string {
+		return filepath.Join(rows.folders[st.LibraryFolderID].Path, filepath.FromSlash(rel))
+	}
+	going := map[string]bool{}
+	for _, st := range steps {
+		if st.To != "" {
+			going[full(st, st.From)] = true
+		}
+	}
+	for _, st := range steps {
+		video := full(st, st.From)
+		stem := strings.TrimSuffix(filepath.Base(video), filepath.Ext(video))
+		for i, m := range st.Subtitles {
+			d := rows.index(filepath.Dir(video))
+			if !m.Sound || m.To == "" || d == nil {
+				continue
+			}
+			for _, e := range d.startingWith(stem) {
+				n := e.Name()
+				if !e.IsDir() && importer.IsVideo(filepath.Ext(n)) && strings.EqualFold(strings.TrimSuffix(n, filepath.Ext(n)), stem) && !going[filepath.Join(filepath.Dir(video), n)] {
+					st.Subtitles[i].To, st.Subtitles[i].Skip = "", n+" keeps the same name"
+					break
+				}
+			}
+		}
+	}
 }
 
 // ApplyRename carries out the steps of a plan that are not skipped. Each
