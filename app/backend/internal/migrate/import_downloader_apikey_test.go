@@ -77,6 +77,23 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	if err := secretsfile.SaveMoveCredential(ctx, l.st, v, string(QBittorrent), secretsfile.MoveCredential{Address: "http://10.0.0.5:8090", Username: "admin", Password: "typed-pass"}, by); err != nil {
 		t.Fatal(err)
 	}
+	// Pointed at another host (or scheme) since: that one never gets the password.
+	move := func(url string) {
+		t.Helper()
+		if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE downloaders SET url = ?", url)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, other := range []string{"http://10.0.0.99:8090", "https://10.0.0.5:8090", "http://10.0.0.5:9999"} {
+		move(other)
+		if _, why := start().one(GroupDownloaders, it); strings.Contains(why, "keeps") || l.count(t, "SELECT count(*) FROM downloaders WHERE secret_ref IS NOT NULL") != 0 {
+			t.Fatal(other, why)
+		}
+	}
+	move("http://10.0.0.5:8090")
 	r = start()
 	r.dry = true
 	if got, why := r.one(GroupDownloaders, it); got != ResAlready || !strings.Contains(why, "will keep the password") || r.needsOf(it) != "" {

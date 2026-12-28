@@ -3,6 +3,7 @@ package migrate
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -95,21 +96,30 @@ func (m *Mover) markKeptKeys(ctx context.Context, p *Plan) {
 // fillKey gives a still paused Downloader with no key the one typed since: an
 // app that uses the client was read first, the client itself later. It says
 // what it did, or "". The change is marked so Undo takes the key out again.
-func (r *run) fillKey(key string, d *DownloaderPlan, id int64) string {
+func (r *run) fillKey(key string, id int64) string {
 	var have domain.Downloader
 	if err := database.Get(r.ctx, r.m.Store.Read(), "downloaders", id, &have); err != nil || have.Removed || have.SecretRef != nil || have.State != "disabled" {
 		return ""
 	}
-	c, secret := r.downloaderKey(d)
+	// By the row's own address: the owner may have pointed it at another host,
+	// which must never be sent this key.
+	c, secret := r.downloaderKey(&DownloaderPlan{Adapter: have.Adapter, URL: have.URL})
 	if secret == "" {
 		return ""
 	}
 	if r.dry {
 		return "it will keep the " + keptWord(c) + " you typed to read it"
 	}
-	before := have.Username
-	have.Username = keptUser(have.Adapter, have.Username, c)
+	read := have
 	if err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
+		if err := database.Get(r.ctx, tx, "downloaders", id, &have); err != nil {
+			return err
+		}
+		if have.Removed || have.SecretRef != nil || have.State != "disabled" || have.URL != read.URL || have.Adapter != read.Adapter {
+			return errors.New("changed meanwhile")
+		}
+		before := have.Username
+		have.Username = keptUser(have.Adapter, have.Username, c)
 		ref, err := r.m.Secrets.PutTx(tx, "downloader_secret", secret, r.by)
 		if err != nil {
 			return err

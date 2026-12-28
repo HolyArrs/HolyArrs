@@ -122,7 +122,7 @@ func (r *run) downloader(it Item) (string, string) {
 		if added := r.addKindCategoriesTo(d, have.ID); added != "" {
 			unseen += "; " + added
 		}
-		if added := r.fillKey(it.Key, d, have.ID); added != "" {
+		if added := r.fillKey(it.Key, have.ID); added != "" {
 			unseen += "; " + added
 		}
 		if filled := r.fillEmptyMaps(it.Key, d, maps); filled != "" {

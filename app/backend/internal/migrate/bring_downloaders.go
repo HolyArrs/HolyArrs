@@ -164,7 +164,7 @@ func (r *run) downloaderAgain(it Item, id int64) string {
 	if filled := r.fillEmptyMaps(it.Key, it.Downloader, maps); filled != "" {
 		added = strings.TrimPrefix(added+"; "+filled, "; ")
 	}
-	if kept := r.fillKey(it.Key, it.Downloader, id); kept != "" {
+	if kept := r.fillKey(it.Key, id); kept != "" {
 		added = strings.TrimPrefix(added+"; "+kept, "; ")
 	}
 	return added
