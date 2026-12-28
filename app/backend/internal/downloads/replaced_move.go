@@ -91,7 +91,10 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 	primaryReady := map[int64]map[string]bool{}
 	primaryBlocked := map[int64]map[string]bool{}
 	alreadyHandled := map[int64]map[string]bool{}
-	left := hiddenKeys(ctx, m.Store.Read())
+	left, err := readHidden(ctx, m.Store.Read())
+	if err != nil {
+		return // which ones were left there is not known: tried again on the next upgrade
+	}
 
 	for _, dlID := range primaryOrder {
 		g := primaries[dlID]

@@ -55,21 +55,31 @@ func showItem(tx *sql.Tx, downloaderID int64, key string) error {
 	return err
 }
 
-// hiddenKeys reads every hidden job, by Downloader and lower-case key.
+// hiddenKeys reads every hidden job for the screen, by Downloader and
+// lower-case key; a failed read hides nothing.
 func hiddenKeys(ctx context.Context, db *sql.DB) map[clientKey]bool {
+	out, err := readHidden(ctx, db)
+	if err != nil {
+		log.Printf("downloads: reading hidden jobs: %v", err)
+	}
+	return out
+}
+
+// readHidden is hiddenKeys for a caller that must not act when the read fails.
+func readHidden(ctx context.Context, db *sql.DB) (map[clientKey]bool, error) {
 	out := map[clientKey]bool{}
 	rows, err := db.QueryContext(ctx, "SELECT downloader_id, key FROM dl_items WHERE hidden_at IS NOT NULL")
 	if err != nil {
-		log.Printf("downloads: reading hidden jobs: %v", err)
-		return out
+		return out, err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var k string
-		if rows.Scan(&id, &k) == nil {
-			out[clientKey{id, strings.ToLower(k)}] = true
+		if err := rows.Scan(&id, &k); err != nil {
+			return out, err
 		}
+		out[clientKey{id, strings.ToLower(k)}] = true
 	}
-	return out
+	return out, rows.Err()
 }

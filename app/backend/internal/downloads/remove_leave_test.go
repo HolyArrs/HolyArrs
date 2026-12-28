@@ -256,3 +256,16 @@ func TestEndedButNotLeftStillMoves(t *testing.T) {
 		t.Fatalf("moves %v", e.moves)
 	}
 }
+
+// When it cannot be read which torrents were left there, none is moved.
+func TestLeftUnreadableMovesNothing(t *testing.T) {
+	const rel = "Dune (2024)/Dune.mkv"
+	w, m, _, e := replacedDownload(t, rel)
+	if err := execSQL(w, "ALTER TABLE dl_items RENAME TO dl_items_away"); err != nil {
+		t.Fatal(err)
+	}
+	m.MoveReplaced(context.Background(), replRoot, rel)
+	if len(e.moves) != 0 {
+		t.Fatalf("moves %v", e.moves)
+	}
+}
