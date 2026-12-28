@@ -29,3 +29,18 @@ func KindRunning(ctx context.Context, q database.Querier, kind string) (bool, er
 	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM jobs WHERE kind = ? AND state = 'running')", kind).Scan(&running)
 	return running, err
 }
+
+// RunningSubject is the subject id of the oldest Job of the kind running right
+// now, 0 when none runs.
+func RunningSubject(ctx context.Context, q database.Querier, kind string) (int64, error) {
+	var id int64
+	err := q.QueryRowContext(ctx, "SELECT COALESCE((SELECT json_extract(subject, '$.id') FROM jobs WHERE kind = ? AND state = 'running' ORDER BY id LIMIT 1), 0)", kind).Scan(&id)
+	return id, err
+}
+
+// CountRunning counts the Jobs of the kind running right now.
+func CountRunning(ctx context.Context, q database.Querier, kind string) (int, error) {
+	var n int
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM jobs WHERE kind = ? AND state = 'running'", kind).Scan(&n)
+	return n, err
+}

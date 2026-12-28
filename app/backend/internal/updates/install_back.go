@@ -157,6 +157,7 @@ func (in *Installer) GoBack(ctx context.Context, old *Backup) error {
 func (in *Installer) leave() {
 	_ = in.folder().write(goBackFile, Installed{Version: in.Version})
 	in.back(PhaseRestarting, "")
+	in.announce()
 	if in.Restart != nil {
 		in.Restart()
 	}

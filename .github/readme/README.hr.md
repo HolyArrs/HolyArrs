@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: tvoje datoteke ostaju na sigurnom, i pet novih jezika.** Ako se premještanje ili zamjena boljom kopijom prekine na pola puta, više ne gubiš datoteku. Pravila „Nikad gledano” broje od dana kad je datoteka stigla, a aplikacija sada govori i bjeloruski, irski, luksemburški, malteški i norveški nynorsk. [Pogledaj što je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 jezika, sigurnija pravila čišćenja i brži rad velikih biblioteka.** Dok je disk ili medijski poslužitelj nedostupan, pravila čišćenja ništa ne brišu. Velike biblioteke brže se otvaraju i listaju, a novi indekseri sada se pojavljuju sami. [Pogledaj što je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sâm vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsku večer, sponzorstvo drži svjetla upaljenima za sve nas 💛
 >

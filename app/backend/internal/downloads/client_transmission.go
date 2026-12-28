@@ -40,7 +40,8 @@ type Transmission struct {
 	session          string
 	modern           bool
 	category         string
-	others           []string // more categories that are also ours
+	others           []string                                    // more categories that are also ours
+	sentWith         func(ctx context.Context, id string) string // the category HolyArrs sent one torrent with
 }
 
 type transmissionRefusedError struct{ error }
@@ -137,7 +138,10 @@ func (tr *Transmission) ListAll(ctx context.Context) ([]Job, error) {
 // Get returns the torrent with the given id.
 func (tr *Transmission) Get(ctx context.Context, id string) (Job, error) {
 	j, err := tr.get(ctx, id, tr.category)
-	for _, c := range tr.others {
+	if !errors.Is(err, errTransmissionForeign) {
+		return j, err
+	}
+	for _, c := range oursFor(ctx, tr.sentWith, id, tr.category, tr.others)[1:] {
 		if !errors.Is(err, errTransmissionForeign) {
 			break
 		}
@@ -165,6 +169,10 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		return job.ID, nil
 	}
+	// A Release without a hash takes the magnet's own, as Deluge does.
+	if id == "" {
+		id, _ = magnetHash(r.URL)
+	}
 	if r.Skip[id] {
 		return "", errors.New("the torrent belongs to another download")
 	}
@@ -189,7 +197,9 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", errors.New("invalid torrent address")
 	}
 	if u.Scheme == "magnet" {
-		if id == "" || !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
+		// A magnet may spell the same hash in base32, so the decoded hash counts too.
+		h, _ := magnetHash(r.URL)
+		if id == "" || h != id && !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
 			return "", errors.New("the magnet needs its matching info hash")
 		}
 		a["filename"] = r.URL

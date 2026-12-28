@@ -199,7 +199,13 @@ export function createLive(factory: SourceFactory = (u) => new EventSource(u) as
 		if (checking) return;
 		checking = true;
 		try {
-			await api.get('/auth/me');
+			// Confirming a password ends the stream and brings a new sign-in at the same moment, so the
+			// first question can still go out with the old one: a no counts only when it is said twice.
+			await api.get('/auth/me').catch(async (e) => {
+				if (!(e instanceof ApiError && e.status === 401)) throw e;
+				await new Promise((done) => setTimeout(done, 1000));
+				await api.get('/auth/me');
+			});
 		} catch (e) {
 			if (e instanceof ApiError && e.status === 401) {
 				clearTimeout(retry);

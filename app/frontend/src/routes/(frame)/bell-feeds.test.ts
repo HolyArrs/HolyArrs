@@ -4,7 +4,7 @@ type Listener = (data: unknown, topic: string) => void;
 const listeners = new Map<string, Set<Listener>>();
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('#lib/core/api.ts', () => ({ api: { get: vi.fn(() => new Promise(() => {})), post: vi.fn() } }));
+vi.mock('#lib/core/api.ts', () => ({ api: { get: vi.fn(() => new Promise(() => {})), post: vi.fn(), onSignedOut: vi.fn() } }));
 vi.mock('#lib/core/live.svelte.ts', () => ({
 	live: {
 		on(topic: string, fn: Listener) {

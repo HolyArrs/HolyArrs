@@ -24,7 +24,7 @@ const (
 	SettingMissingBetter = "missing_search_better"
 	// SettingRespectsGate makes bulk searches skip Slots that are not out yet.
 	SettingRespectsGate = "bulk_search_respects_gate"
-	// SettingBulkCap is the most Slots one bulk search asked by a person queues.
+	// SettingBulkCap is the most searches one bulk search asked by a person queues.
 	SettingBulkCap = "bulk_search_cap"
 	// defaultBulkCap is used when SettingBulkCap is unset or not a positive number.
 	defaultBulkCap = 500
@@ -86,12 +86,12 @@ var askCatchUpPerRun = 3
 
 // Register adds the search Job handlers to a queue.
 func (s *Searcher) Register(q *jobs.Queue) {
-	q.Handle(jobs.KindSearchSlot, s.Handle)
+	q.Handle(jobs.KindSearchSlot, s.givesTurn(s.Handle))
 	q.Handle(jobs.KindFeedCheck, s.HandleFeed)
 	q.Handle(jobs.KindGrabHeld, s.HandleGrabHeld)
 	q.Handle(jobs.KindSearchMissing, s.HandleSearchMissing)
-	q.Handle(jobs.KindSearchSeason, s.HandleSeason)
-	q.Handle(jobs.KindSearchAlbum, s.HandleAlbum)
+	q.Handle(jobs.KindSearchSeason, s.givesTurn(s.HandleSeason))
+	q.Handle(jobs.KindSearchAlbum, s.givesTurn(s.HandleAlbum))
 	q.Handle(jobs.KindReleaseCheck, s.HandleCheck)
 }
 
@@ -427,7 +427,7 @@ func (s *Searcher) HandleGrabHeld(ctx context.Context, r *jobs.Run) error {
 }
 
 // HandleSearchMissing queues a search for Slots still looking, least recently searched first.
-// The scheduled run takes up to missing_search_count wanted Slots, plus better_wanted ones when missing_search_better is on. A person can pass which ("missing" or "better") to search the whole list up to bulk_search_cap. Slots not out yet are skipped while bulk_search_respects_gate is on.
+// The scheduled run queues up to missing_search_count searches for wanted Slots, and better_wanted ones when missing_search_better is on; missingSlots says how they are counted. A person can pass which ("missing" or "better") to search the whole list up to bulk_search_cap. Slots not out yet are skipped while bulk_search_respects_gate is on.
 func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	if s.sourcesOff(r) {
 		return nil
@@ -480,6 +480,16 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	shows := titleID > 0 || Setting(ctx, db, SettingMissingShows) != "false"
 	music := titleID > 0 || Setting(ctx, db, SettingMissingMusic) != "false"
 
+	// An empty episode that a leftover file in its folder may be is skipped by
+	// its own search, so it gets no place under the cap: the next ones do.
+	var held []int64
+	if limit > 0 {
+		var err error
+		if held, err = leftoverHeldSlots(ctx, db, filter); err != nil {
+			return err
+		}
+	}
+
 	// Approved requests go first. A Title with an approved ask and something never searched gets the one-title search that approval starts, oldest approval first, whatever the cap. The same Job is used so the two never run twice.
 	// It is skipped while approval's own scan and search are still to run, and after a one-title search was queued since the approval. Then the Title rejoins the oldest-searched-first turn below. Without this, an ask approved behind a large never-searched Library would wait for months.
 	// Like approval, it covers shows and music whatever the nightly switches, unless "Search when approved" is off.
@@ -490,7 +500,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		approveOn := database.SettingOr(ctx, db, "this_app", "ask_search_on_approve", "") != "false"
 
 		// The approved asks are few. The jobs table only grows, so it is read once for the last one-title search of each Title, and through its state index for what is still to run.
-		tids, err := approvedAskTitles(ctx, db, filter, approveOn || Setting(ctx, db, SettingMissingShows) != "false",
+		tids, err := approvedAskTitles(ctx, db, filter, held, approveOn || Setting(ctx, db, SettingMissingShows) != "false",
 			approveOn || Setting(ctx, db, SettingMissingMusic) != "false", min(limit, askCatchUpPerRun))
 		if err != nil {
 			return err
@@ -509,7 +519,13 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		}
 		startAfter = at
 	}
-	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, limit)
+	// The later episodes of a show that takes a few at a time wait for their turn.
+	few, later, err := s.nextFewSlots(ctx, db, filter, shows, held)
+	if err != nil {
+		return err
+	}
+	held = append(held, later...)
+	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, held, few, limit)
 	if err != nil {
 		return err
 	}
@@ -518,13 +534,17 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		ids = append(ids, f.id)
 	}
 
-	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search.
-	type seasonKey struct{ part, ver int64 }
+	// Episodes of one season in one Version are searched together as a season when there are several. A single one gets an episode search, and so do the next few of a show that takes a few at a time.
 	perSeason := map[seasonKey]int{}
 	for _, f := range list {
-		if f.kind == "show" && f.part > 0 {
-			perSeason[seasonKey{f.part, f.ver}]++
+		if k, together := f.searchedTogether(few); together && f.kind == "show" {
+			perSeason[k]++
 		}
+	}
+	// A season still airing, or whose own search finds nothing, goes on with its episodes one by one. Together the seasons of one run search at most as many as the limit, or a night of old seasons would ask the Sources ten times over; the other episodes get their turn later.
+	var alone map[seasonKey]int
+	if titleID == 0 {
+		alone = dealPlaces(perSeason, limit)
 	}
 	queued, seasons, albums := 0, 0, 0
 	start := time.Now().UTC()
@@ -546,6 +566,11 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 			params["version_id"] = f.ver
 			kind, subject = jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.part}
 			key = fmt.Sprintf("search_season:%d:%d", f.part, f.ver)
+			if n := alone[k]; n > 0 {
+				params["alone"], params["better"] = n, slices.Contains(states, string(mediafiles.SlotBetterWanted))
+				// Its own key: a request for the season that comes while this waits searches every episode.
+				key = "missing_" + key
+			}
 		}
 		// Tracks are always searched as their album.
 		if k := (seasonKey{f.part, f.ver}); f.kind == "artist" && f.part > 0 {

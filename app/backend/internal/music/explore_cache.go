@@ -59,6 +59,9 @@ func (h *Handlers) clearMusicDaysSoon() {
 // Control, so they run only while Music is on and stop when it is turned off.
 func (h *Handlers) MusicLoops() []jobs.Loop {
 	return []jobs.Loop{{Name: "music_warm", Label: "Music read-ahead", Run: func(ctx context.Context) error {
+		if !h.waitMusicUsed(ctx) {
+			return nil
+		}
 		// Explore → Music v7 first: its layer 1 is read back from disk (or
 		// fetched) within seconds of start, before the slower read-ahead.
 		select {

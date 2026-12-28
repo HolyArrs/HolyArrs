@@ -215,7 +215,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	}
 	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok && len(picks) == 0 {
 		rest(reason)
-		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), skipped, failed, hand || show)
+		ids := make([]int64, 0, len(looking))
+		for _, t := range looking {
+			ids = append(ids, t.it.ID)
+		}
+		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), skipped, failed, hand || show, ids...)
 	}
 	foundBy := "auto_search"
 	if hand {

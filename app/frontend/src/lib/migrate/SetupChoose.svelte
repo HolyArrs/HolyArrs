@@ -324,7 +324,7 @@
 	.seen.some { color: var(--wait-text); }
 	.frows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 	.frow { display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding-block: 8px; padding-inline: 16px 8px; border-radius: calc(14px * var(--radius-scale, 1)); border: 1px solid var(--g-line, rgb(255 255 255 / 0.12)); background: var(--g-bg, rgb(255 255 255 / 0.05)); }
-	.pickhit .hit { flex: none; margin-inline-start: auto; font: 600 12px/1 var(--font-ui); padding: 3px 8px; border-radius: var(--r-pill); color: color-mix(in srgb, var(--ok-text) 80%, var(--text)); background: color-mix(in srgb, var(--ok-text) 16%, transparent); }
+	.pickhit .hit { display: inline-flex; align-items: center; flex: none; margin-inline-start: auto; color: color-mix(in srgb, var(--ok-text) 80%, var(--text)); background: color-mix(in srgb, var(--ok-text) 16%, transparent); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.pickhit .hit.some { color: var(--wait-text); background: color-mix(in srgb, var(--wait-text) 16%, transparent); }
 	.pickhit .hit.bad { color: color-mix(in srgb, var(--fail-text) 80%, var(--text)); background: color-mix(in srgb, var(--fail-text) 16%, transparent); }
 	.ferr { grid-column: 2 / -1; margin: 0; }
