@@ -313,7 +313,11 @@ test('opening a set, or undoing a change by hand, shows no unsaved change; a rea
 			['size', box('#pr-size-max', '7'), box('#pr-size-max', '6')],
 			['language', chip('French'), chip('French')],
 			['equal steps', () => page.getByTestId('step-equal-1080p_tv').click(), () => page.getByTestId('step-equal-1080p_tv').click()],
-			['name', box('#pr-name', 'Other'), box('#pr-name', 'Guide set')]
+			['name', box('#pr-name', 'Other'), box('#pr-name', 'Guide set')],
+			['kinds', () => page.locator('#pr-kinds').getByLabel('TV shows').uncheck(), () => page.locator('#pr-kinds').getByLabel('TV shows').check()],
+			['movie folder', () => page.locator('#pr-folder-movie').selectOption({ index: 1 }), () => page.locator('#pr-folder-movie').selectOption({ index: 0 })],
+			['show folder', () => page.locator('#pr-folder-show').selectOption({ index: 1 }), () => page.locator('#pr-folder-show').selectOption({ index: 0 })],
+			['a step size', () => page.locator('#pr-size-add').selectOption('1080p_web'), () => page.getByTestId('own-sizes').getByRole('button').click()]
 		];
 		for (const [what, change, back] of undo) {
 			await change();
