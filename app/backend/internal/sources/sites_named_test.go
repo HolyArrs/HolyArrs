@@ -92,7 +92,12 @@ func TestNamedSites(t *testing.T) {
 			}
 			// From here on the card is gone: a saved Source doesn't need it.
 			restore()
-			cfg := Config{Site: src.Extra[extraSiteKind], Named: true, URL: strings.Replace(src.URL, "https://named.test", srv.URL, 1), Format: src.Format, Protocol: src.Protocol, AllowLocal: true, APIKey: key}
+			cfg, err := ConfigFor(context.Background(), src, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			cfg.URL, cfg.APIKey, cfg.AllowLocal = strings.Replace(src.URL, "https://named.test", srv.URL, 1), key, true
+			cfg.GapMS = 0
 			if n, err := New(cfg).Test(context.Background()); err != nil || n != 1 {
 				t.Fatalf("test %d %v", n, err)
 			}
