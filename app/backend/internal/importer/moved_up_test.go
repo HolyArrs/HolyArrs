@@ -68,7 +68,33 @@ func TestPlanTracksNumbersMovedUp(t *testing.T) {
 		{"disc in the number", [][]string{four, second}, []string{"2-02 Hidden Tune.mp3", "2-03 Encore.mp3"}, "0 202"},
 		{"two copies of the moved file", [][]string{four}, []string{"03 - Hidden Tune.flac", "04 - Night Train.flac", "04 - Night Train.mp3"}, "0 103 0"},
 
+		// Another recording of the song, or a track spelled in another way, is
+		// no proof: the number decides.
+		{"radio edit behind a misspelled track", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour (Radio Edit).mp3"}, "104 0"},
+		{"single version", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour (Single Version).mp3"}, "104 0"},
+		{"mono", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour (Mono).mp3"}, "104 0"},
+		{"stereo remaster", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour (2011 Stereo Remaster).mp3"}, "104 0"},
+		{"clean", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour [Clean].mp3"}, "104 0"},
+		{"edit behind a dash", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour - Radio Edit.mp3"}, "104 0"},
+		{"radio edit behind another song", [][]string{four}, []string{"03 - Hidden Tune.mp3", "04 - Night Train (Radio Edit).mp3"}, "103 0"},
+		{"radio edit with a guest", [][]string{four}, []string{"03 - Hidden Tune.mp3", "04 - Night Train feat. Guest - Radio Edit.mp3"}, "103 0"},
+		{"radio edit in front of the guest", [][]string{four}, []string{"03 - Hidden Tune.mp3", "04 - Night Train (Radio Edit) (feat. Guest).mp3"}, "103 0"},
+		{"misspelled last track", [][]string{four}, []string{"04 - Harbor.mp3", "05 - Harbour.mp3"}, "104 0"},
+		{"misspelled track inside", [][]string{four}, []string{"03 - Nite Trane.mp3", "04 - Night Train.mp3"}, "103 0"},
+		{"misspelled with the artist and a tail", [][]string{four}, []string{"04 - Lab Band - Harbor (Live in Town).mp3", "05 - Harbour.mp3"}, "104 0"},
+		{"'n' for and", [][]string{{"Dawn", "Rock and Roll"}}, []string{"01 - Dawn.mp3", "02 - Rock 'n' Roll.mp3", "03 - Rock and Roll.mp3"}, "101 102 0"},
+		{"Pt. for Part", [][]string{{"Dawn", "Part 2"}}, []string{"01 - Dawn.mp3", "02 - Pt. 2.mp3", "03 - Part 2.mp3"}, "101 102 0"},
+		{"a misspelled track is no extra song", [][]string{four}, []string{"01 - Down.mp3", "02 - Opening.mp3", "04 - Glass River.mp3"}, "101 102 0"},
+		{"misspelled track behind another song", [][]string{four}, []string{"01 - Skit.mp3", "03 - Nite Trane.mp3", "04 - Night Train.mp3"}, "101 103 0"},
+		{"a generic title is no extra song", [][]string{four}, []string{"04 - Hidden Tune.mp3", "05 - Track 05.mp3", "06 - Harbour.mp3"}, "104 0 0"},
+		{"edit that is a track of its own", [][]string{{"Dawn", "Harbour (Radio Edit)", "Noon"}}, []string{"01 - Dawn.mp3", "02 - Hidden Tune.mp3", "03 - Harbour (Radio Edit).mp3", "04 - Noon.mp3"}, "101 0 102 103"},
+
 		// Not proven: everything as it was.
+		{"nothing in the track's place", [][]string{four}, []string{"01 - Skit.mp3", "04 - Night Train.mp3"}, "101 0"},
+		{"only the artist in the track's place", [][]string{four}, []string{"01 - Skit.mp3", "03 - Lab Band.mp3", "04 - Night Train.mp3"}, "101 103 0"},
+		{"only the artist in front", [][]string{four}, []string{"01 - Lab Band.mp3", "02 - Dawn.mp3", "03 - Glass River.mp3"}, "101 0 0"},
+		{"a generic title in front", [][]string{four}, []string{"01 - Track 01.mp3", "02 - Dawn.mp3", "03 - Glass River.mp3"}, "101 0 0"},
+		{"perhaps the cut title of its own number", [][]string{{"Harbour", "Dawn", "Dawn, Part 2"}}, []string{"01 - Skit.mp3", "02 - Opening.mp3", "03 - Dawn.mp3"}, "101 102 0"},
 		{"no contradiction", [][]string{four}, []string{"01 - Dawn.mp3", "02 - Glass River.mp3", "03 - Night Train.mp3", "04 - Harbour.mp3"}, "101 102 103 104"},
 		{"translated titles", [][]string{four}, []string{"01 - Morgenrot.mp3", "02 - Glasfluss.mp3", "03 - Nachtzug.mp3", "04 - Hafen.mp3"}, "101 102 103 104"},
 		{"translated, the original as a bonus", [][]string{four}, []string{"01 - Morgenrot.mp3", "02 - Glasfluss.mp3", "03 - Nachtzug.mp3", "04 - Hafen.mp3", "05 - Night Train.mp3"}, "101 102 103 104 0"},
@@ -111,14 +137,25 @@ func TestPlanTracksNumbersMovedUpWithTags(t *testing.T) {
 	}{
 		{"numbers only", "101 102 0 103 104", []string{"01.mp3", "02.mp3", "03.mp3", "04.mp3", "05.mp3"},
 			map[string]string{"01": "Dawn", "02": "Glass River", "03": "Hidden Tune", "04": "Night Train", "05": "Harbour"}},
+		{"titles that are close to each other", "101 0 102 103 104", []string{"01.mp3", "02.mp3", "03.mp3", "04.mp3", "05.mp3"},
+			map[string]string{"01": "Dawn", "02": "Hidden Tune", "03": "Glass River", "04": "Night Train", "05": "Night Trail"}},
 		{"numbers only, right", "101 102 103 104", []string{"01.mp3", "02.mp3", "03.mp3", "04.mp3"},
 			map[string]string{"01": "Dawn", "02": "Glass River", "03": "Night Train", "04": "Harbour"}},
 		{"the tag speaks for the number", "103 0", []string{"03 - Nite Trane.mp3", "04 - Night Train.mp3"},
 			map[string]string{"03 - Nite Trane": "Night Train", "04 - Night Train": "Night Train"}},
+		{"the tag of a translated name speaks for the number", "103 0", []string{"03 - Nachtzug.mp3", "04 - Night Train.mp3"},
+			map[string]string{"03 - Nachtzug": "Night Train", "04 - Night Train": "Night Train"}},
+		{"a misspelled tag speaks for the number", "103 0", []string{"03 - Nachtzug.mp3", "04 - Night Train.mp3"},
+			map[string]string{"03 - Nachtzug": "Nite Train"}},
+		{"the tag of the later file says a radio edit", "103 0", []string{"03 - Hidden Tune.mp3", "04 - Night Train.mp3"},
+			map[string]string{"04 - Night Train": "Night Train (Radio Edit)"}},
 		{"the tag of the later file says another song", "103 104", []string{"03 - Hidden Tune.mp3", "04 - Night Train.mp3"},
 			map[string]string{"03 - Hidden Tune": "Hidden Tune", "04 - Night Train": "Harbour"}},
 	} {
 		at := albumOf(fourSongs)
+		if strings.HasPrefix(c.name, "titles that are close") {
+			at = albumOf([]string{"Dawn", "Glass River", "Night Train", "Night Trail"})
+		}
 		at.Tags = func(p string) (tags.Tags, error) {
 			base := strings.TrimSuffix(filepath.Base(p), ".mp3")
 			if c.titles[base] == "" {
@@ -258,5 +295,18 @@ func TestNumbersMovedUpReadsAFolderOnce(t *testing.T) {
 	}
 	if reads != 1 {
 		t.Fatalf("read %d times", reads)
+	}
+}
+
+// "201" is disc 2, track 1 on an album of several discs and track 201 on any
+// other, also when both albums have their files in one folder.
+func TestFolderNamesByDiscs(t *testing.T) {
+	names := newFolderNames(func(string) []string { return []string{"/d/201 - Dawn.mp3"} }, nil)
+	for range 2 {
+		for discs, at := range map[int][2]int{1: {1, 201}, 2: {2, 1}} {
+			if ff := names.folder("/d", discs); len(ff.byNum[at]) != 1 {
+				t.Errorf("%d discs: %v, want %v", discs, ff.byNum, at)
+			}
+		}
 	}
 }

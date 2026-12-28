@@ -17,6 +17,7 @@ type movedUp struct {
 	at     map[[2]int]int            // the place in tracks of a disc and number
 	keys   []string                  // by place in tracks, its songKey
 	plain  []string                  // by place in tracks, its folded name
+	cores  [][]rune                  // by place in tracks, its titleCore
 	twins  map[writtenOn]int         // how many tracks of a disc have one title
 	dirs   map[string]map[string]int // by folder and path, what of answers
 }
@@ -35,6 +36,7 @@ func newMovedUp(tracks []Track, artist string, names *folderNames) *movedUp {
 		}
 		key := songKey(tr.Name)
 		m.keys, m.plain = append(m.keys, key), append(m.plain, foldAnd(tr.Name))
+		m.cores = append(m.cores, titleCore(tr.Name))
 		m.twins[writtenOn{tr.Disc, key}]++
 	}
 	return m
@@ -63,10 +65,13 @@ func (m *movedUp) read(ff *folderFiles) map[string]int {
 	if ff.mixed {
 		return nil
 	}
-	titled := map[int][]*namedFile{}
+	titled, exact := map[int][]*namedFile{}, map[*namedFile]bool{}
 	for _, i := range m.at {
 		if fs := m.titled(ff, i); len(fs) > 0 {
 			titled[i] = fs
+			for _, f := range fs {
+				exact[f] = true
+			}
 		}
 	}
 	if len(titled) == 0 {
@@ -82,11 +87,11 @@ func (m *movedUp) read(ff *folderFiles) map[string]int {
 	for i, fs := range titled {
 		tr := m.tracks[i]
 		holders := ff.byNum[[2]int{tr.Disc, tr.Number}]
-		if len(holders) == 0 || !m.proven(tr, fs[0].num, foreign, titled) || slices.ContainsFunc(holders, func(f *namedFile) bool { return !m.givesWay(f, tr) }) {
+		if len(holders) == 0 || !m.proven(tr, fs[0].num, foreign, titled) || slices.ContainsFunc(holders, func(f *namedFile) bool { return !m.givesWay(f, i, exact[f]) }) {
 			continue
 		}
 		for _, f := range holders {
-			if _, ok := out[f.path]; !ok && m.foreign(f) {
+			if _, ok := out[f.path]; !ok {
 				out[f.path] = noTrack
 			}
 		}
@@ -125,16 +130,27 @@ func (m *movedUp) titled(ff *folderFiles, i int) []*namedFile {
 }
 
 // givesWay says neither the name nor the title tag of a file speaks for the
-// track whose number it has.
-func (m *movedUp) givesWay(f *namedFile, tr Track) bool {
-	if fold(f.text) == m.artist || !f.otherTitle(tr.Name) {
+// track whose number it has. When the name is only close to the track's, the
+// number decides: "04 - Harbor" is track 4, "Harbour", also beside
+// "05 - Harbour". A file with exactly the title of another track is that one,
+// however close the two are ("Part 1", "Part 2").
+func (m *movedUp) givesWay(f *namedFile, i int, exact bool) bool {
+	name := m.tracks[i].Name
+	if fold(f.text) == m.artist || !f.otherTitle(name) {
 		return false
 	}
-	tag := m.names.titleTag(f)
-	return tag == "" || (&namedFile{text: tag}).otherTitle(tr.Name)
+	if exact {
+		return true
+	}
+	if f.resembles(m.cores[i]) {
+		return false
+	}
+	tag := &namedFile{text: m.names.titleTag(f)}
+	return tag.text == "" || tag.otherTitle(name) && !tag.resembles(m.cores[i])
 }
 
-// foreign says the file has a title, and it is that of no track.
+// foreign says the file has a title, and it is that of no track, nor close to
+// one: a misspelled track is no extra song.
 func (m *movedUp) foreign(f *namedFile) bool {
 	if fold(f.text) == m.artist || slices.ContainsFunc(f.titles(), numberWord.MatchString) {
 		return false
@@ -145,7 +161,7 @@ func (m *movedUp) foreign(f *namedFile) bool {
 	text := foldAnd(f.text)
 	return !slices.ContainsFunc(m.plain, func(k string) bool {
 		return len(k) >= 3 && strings.Contains(text, k)
-	})
+	}) && !f.resembles(m.cores...)
 }
 
 // proven says the songs that are no track explain why the file of tr has the

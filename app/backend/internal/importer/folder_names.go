@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/tags"
@@ -13,8 +14,27 @@ import (
 // "Track" in "03 - Track 03".
 var numberWord = regexp.MustCompile(`(?i)^(?:(?:unknown|audio|cd)[\s_]*)*(?:track|title|titel|titre|t[ií]tulo|piste|pista|traccia|spur|faixa|unknown|untitled|audio)?[\s\d._#()\[\]-]*$`)
 
-// songKey is what two writings of the same song title have in common.
-func songKey(title string) string { return foldAnd(songName(title)) }
+var (
+	// guestTail and remasterTail are what may follow a title that is still
+	// exactly the track's. Unlike songTail they leave a radio edit, a mono mix
+	// or a clean version apart: those are other recordings of the song.
+	guestTail    = regexp.MustCompile(`(?i)\s*(?:[(\[]\s*(?:feat\.?|ft\.?|featuring)\s[^()\[\]]*[)\]]|\s(?:feat\.?|ft\.?|featuring)\s[^()\[\]]*)$`)
+	remasterTail = regexp.MustCompile(`(?i)\s*(?:[(\[]\s*` + remastered + `\s*[)\]]|\s-\s` + remastered + `)$`)
+	otherVersion = regexp.MustCompile(`(?i)\b(?:live|acoustic|demo|instrumental|karaoke|(?:re)?mix(?:es)?|unplugged|session|edit|version|mono|stereo|clean|explicit)\b`)
+)
+
+const remastered = `(?:(?:19|20)\d{2}\s+)?(?:digital(?:ly)?\s+)?remaster(?:ed)?(?:\s+(?:version|(?:19|20)\d{2}))?`
+
+// songKey is what two writings of exactly the same title have in common.
+func songKey(title string) string {
+	for range 3 {
+		title = remasterTail.ReplaceAllString(title, "")
+		if !otherVersion.MatchString(guestTail.FindString(title)) {
+			title = guestTail.ReplaceAllString(title, "")
+		}
+	}
+	return foldAnd(title)
+}
 
 type readTags func(path string) (tags.Tags, error)
 
@@ -60,8 +80,8 @@ func titleAndRest(text string) [][2]string {
 }
 
 // otherTitle says the file has a title, and that title is not name, also not a
-// cut or longer writing of it. It says nothing about a translated or
-// misspelled title: only the files beside it can tell those from another song.
+// cut or longer writing of it. A misspelled title is for resembles, and only
+// the files beside it can tell a translated title from another song.
 func (f *namedFile) otherTitle(name string) bool {
 	n, a := fold(name), foldAnd(name)
 	if n == "" || strings.Contains(fold(f.text), n) || strings.Contains(foldAnd(f.text), a) {
@@ -73,6 +93,53 @@ func (f *namedFile) otherTitle(name string) bool {
 		}
 	}
 	return true
+}
+
+// resembles says a title of the file may be a misspelled or shortened writing
+// of one of names (see titleCore), such as "Harbor" of "Harbour" or "Pt. 2" of
+// "Part 2".
+func (f *namedFile) resembles(names ...[]rune) bool {
+	return slices.ContainsFunc(f.titles(), func(t string) bool {
+		core := titleCore(t)
+		return slices.ContainsFunc(names, func(n []rune) bool { return alike(core, n) })
+	})
+}
+
+// titleCore is a title without the tails and the brackets behind it.
+func titleCore(title string) []rune {
+	title = songName(title)
+	if i := strings.IndexAny(title, "(["); i > 0 {
+		title = title[:i]
+	}
+	return []rune(foldAnd(title))
+}
+
+// alike says at least half of the longer title is the same in both, by the
+// letters to change, add or leave out.
+func alike(a, b []rune) bool {
+	if len(a) > len(b) {
+		a, b = b, a
+	}
+	if len(a) == 0 || 2*(len(b)-len(a)) > len(b) {
+		return false
+	}
+	row := make([]int, len(b)+1)
+	for j := range row {
+		row[j] = j
+	}
+	for i, x := range a {
+		corner := row[0]
+		row[0] = i + 1
+		for j, y := range b {
+			change := corner
+			if x != y {
+				change++
+			}
+			corner = row[j+1]
+			row[j+1] = min(change, corner+1, row[j]+1)
+		}
+	}
+	return 2*row[len(b)] <= len(b)
 }
 
 // folderFiles are the numbered audio files of one folder.

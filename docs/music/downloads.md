@@ -99,7 +99,14 @@ There is one exception, and it needs an exact match. A folder may hold a song in
 | `03 - Hidden Tune.flac` | none: the pressing has no such song, and the next file has the title of track 3 |
 | `04 - Night Train.flac` | track 3, "Night Train" |
 
-The later files then go by their title, when it is exactly the title of a track and no file with another number has that title too.
+The later files then go by their title, but only when all of this is true:
+
+- The title is exactly the title of a track. The artist's name, a "feat." and a remaster note beside it don't count. A radio edit, a mono mix or a clean version is not the same title.
+- No file with another number has that title too.
+- Enough songs the pressing does not have stand in front of the file to explain its number: one for a number that is one too high, two for two.
+- The file whose place it takes has a clearly different title. `04 - Harbor.flac` stays track 4, "Harbour", also next to `05 - Harbour.flac`.
+
+In every other case the number decides, as it always does.
 
 </details>
 
