@@ -15,22 +15,15 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // A Version removed after its hands-off download leaves nothing that names the
-// next Version added, which gets the same version and Slot ids.
+// next Version added, which gets a Slot id of its own.
 func TestVersionAddedAfterHandsOffRemoveIsItsOwn(t *testing.T) {
 	for _, state := range []string{"finished", "seeding"} {
 		t.Run(state, func(t *testing.T) {
 			w, m := setup(t)
 			ctx := context.Background()
-			library.SetForgetSlots(func(ctx context.Context, tx *sql.Tx, ids []int64) error {
-				if err := sources.ForgetSlotsTx(ctx, tx, ids); err != nil {
-					return err
-				}
-				return ForgetSlotsTx(ctx, tx, ids)
-			})
 			var titleID, folderID int64
 			if err := w.s.Read().QueryRow("SELECT title_id, library_folder_id FROM versions").Scan(&titleID, &folderID); err != nil {
 				t.Fatal(err)
@@ -86,11 +79,6 @@ func TestVersionAddedAfterHandsOffRemoveIsItsOwn(t *testing.T) {
 			if _, err := im.Import(ctx, old, false, domain.System); err != nil {
 				t.Fatal(err)
 			}
-			// What else keeps Slot ids by number alone, with another Slot's id beside it.
-			w.exec(t, `UPDATE downloads SET pack_files = json_array(json_object('i', 0, 'name', 'x', 'slots', json_array(?, 999), 'items', json_array(), 'eps', json_array(), 'on', json('true'))) WHERE id = ?`, sid, old)
-			w.exec(t, `INSERT INTO client_links (downloader_id, hash, state, title_id, slot_ids, matched_at) VALUES (1, 'other', 'linked', ?, json_array(?, 999), '')`, titleID, sid)
-			w.exec(t, `UPDATE releases SET verdict = json_object('pick_slot_ids', json_array(?, 999), 'turned_down_slot_ids', json_array(?)) WHERE id = ?`, sid, sid, w.relID)
-
 			if err := library.RemoveVersionByHand(ctx, w.s, titleID, v.ID, domain.System); err != nil {
 				t.Fatal(err)
 			}
@@ -101,18 +89,6 @@ func TestVersionAddedAfterHandsOffRemoveIsItsOwn(t *testing.T) {
 					t.Fatal(err)
 				}
 				return s.String
-			}
-			for q, want := range map[string]string{
-				"SELECT slot_ids FROM downloads":                                       "[]",
-				"SELECT json_extract(pack_files, '$[0].slots') FROM downloads":         "[999]",
-				"SELECT slot_ids FROM client_links":                                    "[999]",
-				"SELECT matched_slot_ids FROM releases":                                "[]",
-				"SELECT json_extract(verdict, '$.pick_slot_ids') FROM releases":        "[999]",
-				"SELECT json_extract(verdict, '$.turned_down_slot_ids') FROM releases": "",
-			} {
-				if got := one(q); got != want {
-					t.Errorf("%s = %q, want %q", q, got, want)
-				}
 			}
 
 			// The old row has no Slot now: the Downloads page still lists it under
@@ -132,8 +108,8 @@ func TestVersionAddedAfterHandsOffRemoveIsItsOwn(t *testing.T) {
 			}
 
 			again, sid2 := add()
-			if again.ID != v.ID || sid2 != sid {
-				t.Fatalf("ids not reused (version %d/%d, Slot %d/%d): the test proves nothing", v.ID, again.ID, sid, sid2)
+			if sid2 == sid {
+				t.Fatalf("the new Version got the removed one's Slot id %d", sid)
 			}
 			if ds, err := database.Select[domain.Download](ctx, w.s.Read(), "downloads", ""); err != nil || len(ds) != 1 || slices.Contains(ds[0].SlotIDs, sid2) {
 				t.Errorf("the old download names the new Version: %+v %v (%d)", ds, err, len(ds))
