@@ -17,7 +17,7 @@ Plugins add extra features to HolyArrs, such as [remote access with Tailscale](r
 
 ## Limits
 
-Every running plugin is held to these limits:
+Every running plugin is held to these limits. A plugin can ask for more memory, processor, processes or open files; what it asks for is listed when you install it, and installing approves it.
 
 - Memory: up to 512 MB.
 - Processor: up to 1 CPU core.

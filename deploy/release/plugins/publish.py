@@ -78,7 +78,7 @@ def version_rel(pid, ver, plat):
 
 # Optional page fields copied from holyarrs-plugin.json into the manifest.
 DETAIL_KEYS = ("long_description", "how_it_works", "whats_new", "developers", "updated", "licence", "repo", "category",
-               "support_email", "support_url", "settings", "download_types")
+               "support_email", "support_url", "settings", "download_types", "resources")
 # Download types a plugin brings (for example soulseek), checked as the app checks them (plugins/manifest.go).
 DOWNLOAD_TYPE_RE = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 
@@ -418,8 +418,12 @@ def cmd_publish(a):
 
     listed = any(e["id"] == pid for plat, *_ in PLATFORMS for e in (pls[plat] or {}).get("entries") or [])
     meta = load_meta(a.src, pid, listed)
-    if meta["access"].get("events") and tuple(int(x) for x in meta["min_app_version"].split("-")[0].split(".")) < (1, 3, 1):
+    min_app = tuple(int(x) for x in meta["min_app_version"].split("-")[0].split("."))
+    if meta["access"].get("events") and min_app < (1, 3, 1):
         raise Fail("access.events needs min_app_version 1.3.1 or newer: older apps refuse the manifest")
+    # Refused, not raised or left out: the author chooses which of the two to give up.
+    if meta.get("resources") and min_app < (1, 3, 0):
+        raise Fail("resources needs min_app_version 1.3.0 or newer: older apps don't read it")
     # The picture robot's copy of the logo, when it made one for this run.
     logo = f"images/{pid}/icon-256.webp"
     if not all(os.path.isfile(os.path.join(a.out, "images", pid, f"icon-{s}.webp")) for s in (128, 256)):
