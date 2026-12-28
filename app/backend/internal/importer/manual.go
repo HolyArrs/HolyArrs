@@ -182,7 +182,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 		refs = append(refs, mediafiles.TitleRef{ID: t.ID, Name: t.Name, Aliases: OtherNames(t), Year: year, Kind: t.Kind})
 	}
 	mediafiles.AddSeasonNames(ctx, db, refs)
-	cache := map[int64]*byHandTitle{}
+	cache, stops := map[int64]*byHandTitle{}, showFolderStops(places)
 	music, err := newMusicLibrary(ctx, db)
 	if err != nil {
 		return out, err
@@ -244,7 +244,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 			out.Files = append(out.Files, f)
 			return nil
 		}
-		if err := im.guessByHand(ctx, db, cache, refs, places.all(), &f); err != nil {
+		if err := im.guessByHand(ctx, db, cache, refs, stops, &f); err != nil {
 			return err
 		}
 		out.Files = append(out.Files, f)
@@ -253,7 +253,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 	return out, err
 }
 
-func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, roots []string, f *ByHandFile) error {
+func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, stops []string, f *ByHandFile) error {
 	p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
 	if p.Title.Value == "" {
 		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
@@ -265,7 +265,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	if f.InLibrary {
 		f.Note = "already a file in the Library"
 	}
-	m, named := matchByHand(f, p, refs, roots)
+	m, named := matchByHand(f, p, refs, stops)
 	f.Guess.Detail = m.Detail
 	if m.Title == nil {
 		return nil

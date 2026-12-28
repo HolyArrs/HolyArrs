@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -30,7 +31,9 @@ func TestByShowFolder(t *testing.T) {
 		"/downloads/Season 1/s01e01.mkv":                                                 0, // an import place is no show
 	} {
 		var got int64
-		if m := byShowFolder(&ByHandFile{Path: filepath.FromSlash(path), Size: 700 << 20}, refs, []string{filepath.FromSlash("/downloads")}); m.Title != nil {
+		f := &ByHandFile{Path: filepath.FromSlash(path), Size: 700 << 20}
+		p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
+		if m, _ := matchByHand(f, p, refs, []string{filepath.FromSlash("/downloads")}); m.Title != nil {
 			got = m.Title.ID
 		}
 		if got != want {

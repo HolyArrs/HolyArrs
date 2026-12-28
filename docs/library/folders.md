@@ -229,7 +229,7 @@ A Library folder must exist, be a folder, be a full path, be writable, and not s
 - the folders your Downloaders save into, as HolyArrs sees them: `HOLYARRS_SAVE_PATH` and the HolyArrs side of each Downloader path pair,
 - the **Extra import folders** on **Settings > Libraries > Folders**.
 
-An episode file with no show in its name, like `s01e04_Pilot.avi`, takes the show from the nearest folder that names one, past season folders like `Season_01`. A year in that folder's name must be the show's.
+An episode file with no show in its name, like `s01e04_Pilot.avi`, takes the show from the nearest folder that names one, past folders like `Season_01`, `Specials` and `Disc 1`. When that folder is named only by the show and a year, like `Show (2005)`, only a show from that year matches. The folders in the list above never name a show.
 
 A video without a file extension can be imported when its Matroska, WebM or MP4 header identifies a video track. For an episode with a scrambled file name, automatic import can use the release or folder name when there is a single video and the name identifies one episode.
 
