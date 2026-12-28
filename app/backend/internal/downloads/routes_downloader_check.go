@@ -48,8 +48,15 @@ func (a *Web) listDownloaderAttempts(w http.ResponseWriter, r *http.Request) {
 		downloaderError(w, err)
 		return
 	}
+	// A Release name can give away a title the caller may not see, so anyone with
+	// a hidden Library part or an age-rating limit gets none.
+	who, _ := webserver.From(r.Context())
+	limited := len(who.HiddenParts) > 0 || who.MaxRating != ""
 	out := make([]DownloaderAttemptView, 0, len(attempts))
 	for _, attempt := range attempts {
+		if limited {
+			attempt.ReleaseName = ""
+		}
 		out = append(out, downloaderAttemptView(attempt))
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"attempts": out})
