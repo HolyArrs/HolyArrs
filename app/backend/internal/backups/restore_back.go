@@ -1,9 +1,14 @@
 package backups
 
 import (
+	"archive/zip"
 	"errors"
+	"io"
 	"os"
+	"path/filepath"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
 // errCopyNotReady says the copy from before the update is not a backup yet.
@@ -57,4 +62,37 @@ func (m *Manager) StageFor(name string, reads func(dir string) error) error {
 	}
 	defer f.Close()
 	return m.stage(f, reads)
+}
+
+// HoldsAll says no start has worked on the data since the backup was taken,
+// so putting it back loses nothing. It reads only the start of each database
+// in the backup.
+func (m *Manager) HoldsAll(b Info) bool {
+	zr, err := zip.OpenReader(b.Path)
+	if err != nil {
+		return false
+	}
+	defer zr.Close()
+	found := false
+	for _, f := range zr.File {
+		if f.Name != database.MainFile && f.Name != database.EventsFile {
+			continue
+		}
+		r, err := f.Open()
+		if err != nil {
+			return false
+		}
+		header := make([]byte, database.MarkHeader)
+		_, err = io.ReadFull(r, header)
+		_ = r.Close()
+		if err != nil {
+			return false
+		}
+		now, err := database.WorkMark(filepath.Join(m.Dir, f.Name))
+		if mark := database.MarkIn(header); err != nil || mark == 0 || mark != now {
+			return false
+		}
+		found = true
+	}
+	return found
 }

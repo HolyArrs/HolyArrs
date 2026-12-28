@@ -91,14 +91,15 @@ type byHandTitle struct {
 	main  int64
 	slots map[int64]mediafiles.Slot
 	refs  []mediafiles.EpisodeRef
-	movie int64
+	movie mediafiles.Item
+	near  map[string][]partFile // by folder, see noteSplit
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}}
+	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -109,7 +110,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 	}
 	for _, it := range items {
 		if it.Kind == "movie" {
-			bt.movie = it.ID
+			bt.movie = it
 			continue
 		}
 		bt.refs = append(bt.refs, episodeRef(it))
@@ -276,7 +277,8 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	}
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = bt.t.ID, bt.t.Name, bt.t.Kind, m.Title.Year
 	f.Guess.VersionID, f.Guess.Confidence = bt.main, confidence(m.Conf)
-	item := bt.movie
+	noteSplit(f, bt)
+	item := bt.movie.ID
 	if bt.t.Kind == "show" {
 		item = 0
 		if mediafiles.SeasonsDiffer(ctx, db, bt.t.ID) != 0 {
