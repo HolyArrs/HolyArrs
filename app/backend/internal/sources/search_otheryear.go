@@ -12,21 +12,17 @@ import (
 
 // otherYearKey marks a stored Release that only a search under another year
 // found, so judging it again still looks for the film that year may belong to.
-// It holds the ids the Source gave, which may name that film.
 const otherYearKey = "other_year"
 
-func otherYearIDs(it Item) map[string]any {
-	return map[string]any{"tmdb": it.TMDb, "imdb": it.IMDb}
-}
+// movieIDsKey holds the ids the Source gave for a movie's Release. One refused
+// for being another film's is then still refused when it is judged again.
+const movieIDsKey = "movie_ids"
 
-// readOtherYear takes back the mark and the ids of a stored Release.
-func (it *Item) readOtherYear(parsed map[string]any) {
-	ids, ok := parsed[otherYearKey].(map[string]any)
-	if !ok {
-		return
-	}
+// readMovieIDs takes back the ids of a movie's stored Release.
+func (it *Item) readMovieIDs(parsed map[string]any) {
+	ids, _ := parsed[movieIDsKey].(map[string]any)
 	tmdb, _ := ids["tmdb"].(float64)
-	it.OtherYear, it.TMDb = true, int(tmdb)
+	it.TMDb = int(tmdb)
 	it.IMDb, _ = ids["imdb"].(string)
 }
 
@@ -89,7 +85,8 @@ func nearYear(all []found, year int) []found {
 // otherYearFilm checks a Release found under another year than the movie's. A
 // film of the same name that is as near to that year as the movie is may be
 // the one released, so the Release waits for a person to pick. So it does when
-// the films of that name could not all be looked up. library is the other movies.
+// the films of that name could not all be looked up, or the movie itself is not
+// among them. library is the other movies.
 func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup, ti mediafiles.Title, it Item, p releasename.Result, m mediafiles.Match, library []mediafiles.TitleRef) mediafiles.Match {
 	if m.Conf == releasename.Guess || sameMovieID(ti, it) {
 		return m
@@ -109,8 +106,15 @@ func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup
 		return doubt("other films of that name could not be looked up")
 	}
 	name, own := releasename.CleanName(p.Title.Value), releasename.CleanName(ti.SearchName())
+	known := false
 	for _, f := range got.films {
-		if id := f.IDs["tmdb"]; id == "" || id == ti.SourceIDs["tmdb"] || f.Year < p.Year.Value-1 || f.Year > p.Year.Value+1 {
+		id := f.IDs["tmdb"]
+		if id != "" && id == ti.SourceIDs["tmdb"] {
+			known = true
+			continue
+		}
+		// A film with no year yet may be of any year.
+		if id == "" || f.Year != 0 && (f.Year < p.Year.Value-1 || f.Year > p.Year.Value+1) {
 			continue
 		}
 		for _, n := range append([]string{f.Name}, f.OtherNames...) {
@@ -118,6 +122,9 @@ func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup
 				return doubt(fmt.Sprintf("another film is called %q (%d)", n, f.Year))
 			}
 		}
+	}
+	if !known {
+		return doubt("the films looked up by that name do not hold this one")
 	}
 	if len(got.films) >= filmsPage {
 		return doubt("too many films have a name like that to check them all")

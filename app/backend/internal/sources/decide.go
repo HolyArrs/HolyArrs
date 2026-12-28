@@ -388,6 +388,11 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 	vs []mediafiles.Verdict, show bool) ([]int64, error) {
 	ids := make([]int64, len(all))
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		var movie bool
+		if err := tx.QueryRow(`SELECT EXISTS (SELECT 1 FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+			WHERE s.id = ? AND t.kind = 'movie')`, slotID).Scan(&movie); err != nil {
+			return err
+		}
 		for i, f := range all {
 			v := vs[i]
 			state := v.Outcome
@@ -454,7 +459,10 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 				rel.Parsed[freeleechKey] = true
 			}
 			if f.item.OtherYear {
-				rel.Parsed[otherYearKey] = otherYearIDs(f.item)
+				rel.Parsed[otherYearKey] = true
+			}
+			if movie && (f.item.TMDb > 0 || f.item.IMDb != "") {
+				rel.Parsed[movieIDsKey] = map[string]any{"tmdb": f.item.TMDb, "imdb": f.item.IMDb}
 			}
 			if f.item.DoubleUpload {
 				rel.Parsed[doubleUploadKey] = true

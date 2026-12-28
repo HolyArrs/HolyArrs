@@ -141,6 +141,12 @@ func TestOtherYear(t *testing.T) {
 				x.films = append(x.films, film(fmt.Sprint(1000+i), "Glass Orchard", 1980+i))
 			}
 		}, both, false, true},
+		{"another film with no year known", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
+			x.films = append(x.films, film("900", "Glass Orchard", 0))
+		}, both, false, true},
+		{"the movie itself not looked up", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
+			x.films = nil
+		}, both, false, true},
 		{"films not looked up", askBefore, "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", false, func(_ *testing.T, x *otherYearRig) {
 			x.films, x.err = nil, errors.New("down")
 		}, both, false, true},
@@ -290,9 +296,23 @@ func TestOtherYear_JudgedAgain(t *testing.T) {
 }
 
 // The id a Source gave is kept with the Release: one that is another film's is
-// still not taken when it is judged again after a failed Download.
+// still not taken when it is judged again after a failed Download, whichever
+// year it carries and whichever search found it.
 func TestOtherYear_JudgedAgainKeepsID(t *testing.T) {
-	const good, wrong = "Glass.Orchard.1970.1080p.BluRay.x264-QUILL", "Glass.Orchard.1970.1080p.WEB-DL.x264-OXBOW"
+	for _, c := range []struct {
+		at, wrong string
+		marked    bool
+	}{
+		{askBefore, "Glass.Orchard.1970.1080p.WEB-DL.x264-OXBOW", true},
+		{askBefore, "The.Glass.Orchard.1971.1080p.WEB-DL.x264-OXBOW", false},
+		{askOwn, "The.Glass.Orchard.1971.1080p.WEB-DL.x264-OXBOW", false},
+	} {
+		t.Run(c.at+"/"+c.wrong, func(t *testing.T) { judgedAgainKeepsID(t, c.at, c.wrong, c.marked) })
+	}
+}
+
+func judgedAgainKeepsID(t *testing.T, at, wrong string, marked bool) {
+	const good = "Glass.Orchard.1970.1080p.BluRay.x264-QUILL"
 	list := true
 	srv := serve(t, func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
@@ -301,8 +321,8 @@ func TestOtherYear_JudgedAgainKeepsID(t *testing.T) {
 			return
 		}
 		items := ""
-		if list && q.Get("q") == askBefore {
-			for i, it := range [][2]string{{good, ""}, {wrong, `<torznab:attr name="tmdbid" value="900"/><torznab:attr name="imdb" value="0900900"/>`}} {
+		for i, it := range [][3]string{{good, "", askBefore}, {wrong, `<torznab:attr name="tmdbid" value="900"/><torznab:attr name="imdb" value="0900900"/>`, at}} {
+			if list && q.Get("q") == it[2] {
 				items += fmt.Sprintf(`<item><title>%s</title><enclosure url="http://src/%d.torrent" length="6291456000" type="application/x-bittorrent"/><torznab:attr name="seeders" value="50"/>%s</item>`, it[0], i, it[1])
 			}
 		}
@@ -310,6 +330,7 @@ func TestOtherYear_JudgedAgainKeepsID(t *testing.T) {
 	})
 	x := newOtherYear(t)
 	exec(t, x.fixture, `UPDATE sources SET url = ?`, srv.URL+"/api")
+	exec(t, x.fixture, `UPDATE titles SET cinema_date = '1971-03-21T00:00:00.000Z'`)
 	x.search(t, nil)
 	if r := relByName(t, x.fixture, good); r.State != "chosen" {
 		t.Fatalf("%s: %s %v", good, r.State, reasonCodes(r))
@@ -323,7 +344,7 @@ func TestOtherYear_JudgedAgainKeepsID(t *testing.T) {
 		t.Fatalf("taken after a failed Download: %s %v", r.State, reasonCodes(r))
 	}
 	var it Item
-	if it.readStored(r.Parsed, domain.Source{}); !it.OtherYear || it.TMDb != 900 || it.IMDb != "900900" {
+	if it.readStored(r.Parsed, domain.Source{}); it.OtherYear != marked || it.TMDb != 900 || it.IMDb != "900900" {
 		t.Errorf("read back %+v", it)
 	}
 }
