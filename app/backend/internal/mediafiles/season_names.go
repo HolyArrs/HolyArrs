@@ -172,7 +172,7 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (namedRea
 
 // spaceGluedNumber writes "<show> <season name>-9" as "... - 9" when that is
 // also a name of the show, so the number is read the same way in both
-// spellings: with a space it is a running number, not the season's ninth
+// spellings: with a space it is a running number, not the season's ninth.
 // A half number and a range stay as they are.
 func spaceGluedNumber(name string, lib []TitleRef) string {
 	if !mayBeGlued.MatchString(name) { // looking for season names costs more
