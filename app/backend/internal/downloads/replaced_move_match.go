@@ -365,11 +365,13 @@ func packStillServes(dr domain.Downloader, j Job, f ReplacedFile, remaining []me
 	return false
 }
 
+// torrentMediaFiles are a torrent's videos and tracks. A sample clip counts
+// too: only a file the Library holds keeps the torrent.
 func torrentMediaFiles(j Job) []File {
 	var out []File
 	for _, f := range j.Files {
 		base := strings.ToLower(path.Base(strings.ReplaceAll(f.Name, `\`, "/")))
-		if !isMediaExt(base) || sampleClip(base, f.Size) {
+		if !isMediaExt(base) {
 			continue
 		}
 		out = append(out, f)

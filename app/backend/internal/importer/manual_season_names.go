@@ -41,8 +41,8 @@ func bySeasonName(f *ByHandFile, refs []mediafiles.TitleRef) (mediafiles.Match, 
 }
 
 // EpisodeFileNames is the names of the videos among files that are episodes,
-// not samples, previews or other extras. names are the show's own names, whose
-// "sample" does not make a file one.
+// not samples, previews or other extras. names are the show's own names and its
+// episodes', whose "sample" does not make a file one.
 func EpisodeFileNames(files []Candidate, names ...string) []string {
 	var out []string
 	for _, c := range files {

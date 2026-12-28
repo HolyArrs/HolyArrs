@@ -11,19 +11,18 @@ import (
 )
 
 // A season pack that still serves an episode whose name has the word
-// "sample" keeps its category; a small sample clip does not hold it.
+// "sample" keeps its category, however small the episode is.
 func TestMoveReplacedPackKeptForEpisodeNamedSample(t *testing.T) {
 	for _, c := range []struct {
 		name, first, second string
+		held                string // the file still in the Library
 		size                int64
 		moves               int
 	}{
-		{"episode named sample", "Show.S01E01.mkv", "Show.S01E02.Free.Sample.mkv", 1 << 30, 0},
-		{"show named sample", "The.Sample.S01E01.mkv", "The.Sample.S01E02.mkv", 1 << 30, 0},
-		{"at the limit", "Show.S01E01.mkv", "Show.S01E02.Free.Sample.mkv", mediafiles.SampleBelow, 0},
-		{"just under the limit", "Show.S01E01.mkv", "Show.S01E02.Free.Sample.mkv", mediafiles.SampleBelow - 1, 1},
-		{"a sample clip", "Show.S01E01.mkv", "Show.S01E01.sample.mkv", 40 << 20, 1},
-		{"no such word", "Show.S01E01.mkv", "Show.S01E02.mkv", 40 << 20, 0},
+		{"episode named sample", "Show.S01E01.mkv", "Show.S01E02.Free.Sample.mkv", "Show.S01E02.Free.Sample.mkv", 1 << 30, 0},
+		{"show named sample", "The.Sample.S01E01.mkv", "The.Sample.S01E02.mkv", "The.Sample.S01E02.mkv", 1 << 30, 0},
+		{"a small episode named sample", "Show.S01E01.mkv", "Show.S01E02.Free.Sample.mkv", "Show.S01E02.Free.Sample.mkv", 100 << 20, 0},
+		{"no such word", "Show.S01E01.mkv", "Show.S01E02.mkv", "Show.S01E02.mkv", 40 << 20, 0},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			w, m, id, _ := replacedDownload(t, "Other/Unrelated.mkv")
@@ -37,7 +36,7 @@ func TestMoveReplacedPackKeptForEpisodeNamedSample(t *testing.T) {
 			}
 			show, _, _ := strings.Cut(c.first, ".S01")
 			if err := execSQL(w, fmt.Sprintf(`INSERT INTO files (slot_ids, version_id, relative_path, size, added_at, origin, placed_by, role, state, created_at, created_by, updated_at, updated_by)
-				SELECT '[]', id, '%s/%s', %d, '2026-01-01T00:00:00Z', 'adopted', 'hardlink', 'main', 'present', '2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}' FROM versions LIMIT 1`, show, c.second, c.size)); err != nil {
+				SELECT '[]', id, '%s/%s', %d, '2026-01-01T00:00:00Z', 'adopted', 'hardlink', 'main', 'present', '2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}' FROM versions LIMIT 1`, show, c.held, c.size)); err != nil {
 				t.Fatal(err)
 			}
 			const first = 2 << 30
@@ -76,5 +75,14 @@ func TestMarkGroupsVideoNamedSample(t *testing.T) {
 		if got := rows[0].Group != "" && rows[0].Group == rows[1].Group; got != c.same {
 			t.Errorf("%s: grouped %v, want %v", c.name, got, c.same)
 		}
+	}
+}
+
+// A sample clip in a torrent does not keep it: the Library holds no such file.
+func TestSampleClipServesNothing(t *testing.T) {
+	j := Job{SavePath: "/data/dl", ContentPath: "/data/dl/Show.S01E01", Files: []File{{Name: "Show.S01E01/Show.S01E01.mkv", Size: 2 << 30}, {Name: "Show.S01E01/Show.S01E01.sample.mkv", Size: 40 << 20}}}
+	left := []mediafiles.TitleFileRef{{RelativePath: "Show/Show.S01E02.mkv", SizeBytes: 1 << 30}}
+	if packStillServes(domain.Downloader{}, j, ReplacedFile{Root: t.TempDir(), Rel: "Show/Show.S01E01.mkv", Size: 2 << 30}, left) {
+		t.Error("the clip keeps the torrent")
 	}
 }

@@ -29,11 +29,26 @@ func TestPlanMovieNamedSample(t *testing.T) {
 	}
 }
 
-// A name of the one word "Sample" reads the same as the mark, so it frees nothing.
+// A name of the one word "Sample" counts only in front of a year or an episode
+// number; anywhere else it reads the same as the mark.
 func TestOneWordNameKeepsTheSampleMark(t *testing.T) {
-	tg := Target{LibraryPath: t.TempDir(), FolderName: "Sample (2012)", TitleID: 1, TitleName: "Sample", Year: 2012, SlotIDs: []int64{1}}
-	if s := Plan([]Candidate{{Path: filepath.Join(t.TempDir(), "sample.2012.1080p.mkv"), Size: 2 << 30}}, tg); s[0].Method != "refuse" {
-		t.Fatalf("%s %v", s[0].Method, s[0].Why)
+	tg := Target{LibraryPath: t.TempDir(), FolderName: "Sample (2019)", TitleID: 1, TitleName: "Sample", Year: 2019, SlotIDs: []int64{1}}
+	for name, want := range map[string]string{
+		"Sample.2019.1080p.WEB-DL.x264-GRP.mkv":        "hardlink",
+		"Sample (2019).mkv":                            "hardlink",
+		"sample.2019.1080p.web-dl.x264-grp-sample.mkv": "refuse",
+		"sample.mkv":             "refuse",
+		"grp-sample.mkv":         "refuse",
+		"Sample/Sample.2019.mkv": "refuse",
+	} {
+		if s := Plan([]Candidate{{Path: filepath.Join(t.TempDir(), filepath.FromSlash(name)), Size: 2 << 30}}, tg); s[0].Method != want {
+			t.Errorf("%s: %s %v, want %s", name, s[0].Method, s[0].Why, want)
+		}
+	}
+	show := ShowTarget{LibraryPath: t.TempDir(), FolderName: "Sample", Show: mediafiles.TitleRef{ID: 1, Name: "Sample"},
+		Episodes: []Episode{{Ref: mediafiles.EpisodeRef{ItemID: 2, Season: 1, Episode: 2}, SlotID: 2, Wanted: true}}}
+	if s := PlanEpisodes([]Candidate{{Path: filepath.Join(t.TempDir(), "Sample.S01E02.1080p.WEB-DL.mkv"), Size: 2 << 30}}, show); s[0].Method != "hardlink" {
+		t.Errorf("a show named Sample: %s %v", s[0].Method, s[0].Why)
 	}
 }
 

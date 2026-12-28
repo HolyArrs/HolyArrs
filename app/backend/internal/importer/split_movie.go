@@ -88,11 +88,13 @@ type partFile struct {
 	alone        bool // the one video in its folder
 }
 
-func partFiles(cands []Candidate) []partFile {
+// partFiles are the videos among cands, sample clips left out. names are the
+// movie's own, whose word "sample" is no mark of one.
+func partFiles(cands []Candidate, names ...string) []partFile {
 	var out []partFile
 	in := map[string]int{}
 	for _, c := range cands {
-		if !videoExt[candidateExt(c.Path)] || isSample(c.Path, releasename.Result{}) {
+		if !videoExt[candidateExt(c.Path)] || isSample(c.Path, releasename.Result{}, names...) {
 			continue
 		}
 		dir := filepath.Dir(c.Path)
@@ -138,8 +140,8 @@ func filesOfSplit(main string, files []partFile, secs, minutes int) int {
 
 // splitMovieWhy says why a download's movie file waits in Review when it is
 // one part of the movie; "" when it is not.
-func splitMovieWhy(main string, cands []Candidate, secs, minutes int) string {
-	n := filesOfSplit(main, partFiles(cands), secs, minutes)
+func splitMovieWhy(main string, cands []Candidate, secs, minutes int, names ...string) string {
+	n := filesOfSplit(main, partFiles(cands, names...), secs, minutes)
 	if n == 0 {
 		return ""
 	}
@@ -153,10 +155,14 @@ func noteSplit(f *ByHandFile, bt *byHandTitle) {
 	if f.Note != "" || bt.t.Kind != "movie" || !partMark.MatchString(strings.ToLower(filepath.Base(dir)+"/"+filepath.Base(f.Path))) {
 		return
 	}
-	beside, ok := bt.near[dir]
+	key := dir
+	if named, _ := sampleInName(f.Path, bt.names); named {
+		key += "|" + bt.t.Name // the shared list left this movie's files out
+	}
+	beside, ok := bt.near[key]
 	if !ok {
-		beside = partFiles(filesBeside(dir))
-		bt.near[dir] = beside
+		beside = partFiles(filesBeside(dir), bt.names...)
+		bt.near[key] = beside
 	}
 	minutes, secs := 0, 0
 	if bt.movie.Runtime != nil {

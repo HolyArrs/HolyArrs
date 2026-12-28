@@ -115,7 +115,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 			bt.movie = it
 			continue
 		}
-		if bt.refs = append(bt.refs, episodeRef(it)); it.Name != nil {
+		if bt.refs = append(bt.refs, mediafiles.RefOf(it)); it.Name != nil {
 			bt.names = append(bt.names, *it.Name)
 		}
 	}
@@ -460,7 +460,8 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	// file carries.
 	relName, oneVideo := "", false
 	if item.Kind != "track" {
-		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID, titleNames(ti)...)
+		names := append(titleNames(ti), mediafiles.RefOf(item).Name)
+		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID, names...)
 	}
 	release := releaseStem(src)
 	var target string
@@ -482,7 +483,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
-		e := Episode{Ref: episodeRef(item), SlotID: sl.ID}
+		e := Episode{Ref: mediafiles.RefOf(item), SlotID: sl.ID}
 		if item.Name != nil {
 			e.Name = *item.Name
 		}

@@ -42,26 +42,3 @@ func otherTitles(ctx context.Context, db *sql.DB, kind string, id int64) ([]medi
 
 // titleNames are a title's own name and its other names.
 func titleNames(ti mediafiles.Title) []string { return append([]string{ti.Name}, OtherNames(ti)...) }
-
-func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
-	r := mediafiles.EpisodeRef{ItemID: it.ID}
-	if it.Numbers.Season != nil {
-		r.Season = *it.Numbers.Season
-	}
-	if it.Numbers.Episode != nil {
-		r.Episode = *it.Numbers.Episode
-	}
-	if it.Numbers.Absolute != nil {
-		r.Absolute = *it.Numbers.Absolute
-	}
-	if it.Numbers.AltSeason != nil && it.Numbers.AltEpisode != nil {
-		r.AltSeason, r.AltEpisode = *it.Numbers.AltSeason, *it.Numbers.AltEpisode
-	}
-	if it.AirDay != nil {
-		r.AirDay = *it.AirDay
-	}
-	if it.Name != nil {
-		r.Name = *it.Name
-	}
-	return r
-}

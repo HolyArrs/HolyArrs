@@ -39,11 +39,15 @@ func (im *Importer) ReviewFile(ctx context.Context, downloadID int64) string {
 		return ""
 	}
 	cands, _ := candidates(root, d.FilesSeen)
+	var names []string
+	if len(d.SlotIDs) > 0 {
+		names = mediafiles.ShowOfSlot(ctx, db, d.SlotIDs[0]).Names()
+	}
 	found := ""
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		p := releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size})
-		if !videoExt[ext] || programExt[ext] || p.Has("double_extension") || isSample(c.Path, p) {
+		if !videoExt[ext] || programExt[ext] || p.Has("double_extension") || isSample(c.Path, p, names...) {
 			continue
 		}
 		if found != "" {

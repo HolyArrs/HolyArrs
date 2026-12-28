@@ -625,7 +625,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName))
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
