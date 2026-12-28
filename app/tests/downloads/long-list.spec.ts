@@ -73,10 +73,9 @@ test('wide: a wider Poster column is counted for the whole list', async ({ page 
 	test.setTimeout(60_000);
 	await openLong(page, 2000);
 	const low = await rowHeight(page);
-	// The header row is not shown for now, so the grip is sent the double-click itself.
 	const grip = page.locator('[data-grip="poster"]').first();
-	await grip.dispatchEvent('dblclick');
-	await grip.dispatchEvent('dblclick');
+	await grip.dblclick();
+	await grip.dblclick();
 	await expect.poll(() => rowHeight(page)).toBeGreaterThan(low + 30);
 	const h = await rowHeight(page);
 	await jump(page, 0.5);
