@@ -159,6 +159,12 @@ describe('status rows', () => {
 		expect(rows.map((r) => r.reason)).toEqual(['qBittorrent - Anime and another Downloader both use the category "music", so downloads in it can show twice. Give qBittorrent - Anime its own category in Settings › Downloaders.']);
 	});
 
+	it('shows an unconfirmed send on its Downloader, fixed in Settings > Downloaders', () => {
+		const message = `HolyArrs can't tell whether Lab got 1 download. Look in Lab, then press Give up on it in Settings > Downloaders. A download already there stays`;
+		const rows = buildRows({ checks: [{ key: 'unconfirmed_send:1', kind: 'unconfirmed_send', subject: 'Lab', state: 'warning', message } as never] });
+		expect(rows.map((r) => [r.name, r.group, r.tone, r.reason, r.fix])).toEqual([['Not confirmed: Lab', 'downloaders', 'wait', message, '/settings/downloaders']]);
+	});
+
 	it('does not count a starting part as a problem', () => {
 		expect(needsAttention(buildRows({ states: [link('source', 1, 'starting')] }))).toEqual([]);
 	});

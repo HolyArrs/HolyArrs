@@ -132,6 +132,8 @@ export interface DownloaderAttempt {
 	state: 'pending' | 'resolved' | 'abandoned';
 	created_at: string;
 	updated_at: string;
+	/** Empty when the Release is gone. */
+	release_name?: string;
 }
 
 export interface DownloaderForm {

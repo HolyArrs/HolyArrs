@@ -26,12 +26,13 @@ type DownloaderAttemptView struct {
 	State        string `json:"state"`
 	CreatedAt    string `json:"created_at"`
 	UpdatedAt    string `json:"updated_at"`
+	ReleaseName  string `json:"release_name"`
 }
 
 func downloaderAttemptView(attempt Attempt) DownloaderAttemptView {
 	return DownloaderAttemptView{
 		ID: attempt.ID, DownloaderID: attempt.DownloaderID, ReleaseID: attempt.ReleaseID, SlotID: attempt.SlotID,
-		State: string(attempt.State), CreatedAt: attempt.CreatedAt, UpdatedAt: attempt.UpdatedAt,
+		State: string(attempt.State), CreatedAt: attempt.CreatedAt, UpdatedAt: attempt.UpdatedAt, ReleaseName: attempt.ReleaseName,
 	}
 }
 

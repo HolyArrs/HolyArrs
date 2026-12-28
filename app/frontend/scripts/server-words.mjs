@@ -67,6 +67,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'holding {name}': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
+		"HolyArrs can't tell whether {name} got 1 download. Look in {name2}, then press Give up on it in Settings > Downloaders. A download already there stays",
+		"HolyArrs can't tell whether {name} got {n} downloads. Look in {name2}, then press Give up on it for each in Settings > Downloaders. Downloads already there stay",
 		'Downloader {name} does not answer',
 		'Downloader {name} does not answer: {d}',
 		'Downloader {name} turned down the sign-in',
@@ -119,6 +121,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
 		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
 		'not in an album folder; left alone'].map((l) => [l, 'library'])),
+	// downloads attempts.go ErrPendingAttempt: kept in a var, so the scan cannot see it.
+	"HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it": 'downloads',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
