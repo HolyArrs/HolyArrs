@@ -118,7 +118,7 @@ func (h *Handlers) SearchArtist(w http.ResponseWriter, r *http.Request, t mediaf
 		JOIN titles t ON t.id = p.title_id JOIN versions v ON v.id = s.version_id
 		WHERE p.title_id = ? AND p.kind = 'album' AND t.keep_up_to_date = 1 AND v.keep_up_to_date = 1 AND p.keep_up_to_date = 1 AND p.included = 1
 		AND p.dropped_at IS NULL AND i.keep_up_to_date = 1 AND i.dropped_at IS NULL
-		AND s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') ORDER BY p.release_date, p.id, s.version_id`, t.ID)
+		AND (s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') OR `+mediafiles.GoneSlotSQL+`) ORDER BY p.release_date, p.id, s.version_id`, t.ID)
 	if err != nil {
 		webserver.Internal(w, "music", err)
 		return

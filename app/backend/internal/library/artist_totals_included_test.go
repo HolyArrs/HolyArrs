@@ -16,7 +16,7 @@ import (
 )
 
 // An artist's track counts cover only included releases and tracks, neither of
-// them dropped (#3082). Each case holds a file on a track, takes the track out
+// them dropped. Each case holds a file on a track, takes the track out
 // of the artist through the app's own paths, then puts it in every state.
 
 // holdTrack puts a file on a track, so that leaving it out keeps its row.

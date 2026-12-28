@@ -28,10 +28,7 @@ func (c *Client) bigFanGroupSearch(ctx context.Context, base string, q Query) ([
 	if q.feed {
 		v.Set("year", "1")
 	} else {
-		term := textQuery(Query{Title: q.Title})
-		if q.Music && term == "" {
-			term = strings.TrimSpace(q.Artist + " " + q.Album)
-		}
+		term := titleText(q)
 		if term == "" {
 			return nil, ErrNothingToSearch
 		}

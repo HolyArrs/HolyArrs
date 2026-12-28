@@ -15,7 +15,7 @@ import (
 )
 
 // An artist's track counts and Home's say the same while a release is left
-// out and once it is included again, before any refresh (#3082).
+// out and once it is included again, before any refresh.
 func TestArtistTotalsMatchHomeForAReleaseIncludedAgain(t *testing.T) {
 	t.Parallel()
 	s := homeStore(t)

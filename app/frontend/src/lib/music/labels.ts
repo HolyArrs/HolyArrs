@@ -106,9 +106,10 @@ export function albumState(state: string): { label: string; tone: string } {
 	return { label, tone };
 }
 
-/** An album's state, saying Not out yet for one without tracks that comes out later. */
-export function albumStateOf(a: Pick<AlbumSummary, 'state' | 'release_date'>, now = Date.now()): { label: string; tone: string } {
+/** An album's state, saying Not out yet for one without tracks that comes out later, and Missing file for one with a file gone. */
+export function albumStateOf(a: Pick<AlbumSummary, 'state' | 'release_date' | 'file_missing'>, now = Date.now()): { label: string; tone: string } {
 	if (a.state === 'no_tracks' && a.release_date && Date.parse(a.release_date) > now) return albumState('not_out_yet');
+	if (a.file_missing && !['not_included', 'downloading', 'failed'].includes(a.state)) return { label: t('mediafiles.state.missingFile'), tone: 'wait' };
 	return albumState(a.state);
 }
 
@@ -118,6 +119,7 @@ export function artistProgress(a: ArtistInfo | undefined): string {
 	if (!a.tracks) return t('music.ofAlbumsIncludedTracks', { included: a.included, albums: a.albums });
 	const parts = [t('music.ofTracksInThe', { n: a.in_library, total: a.tracks })];
 	if (a.missing) parts.push(t('music.missing2', { n: a.missing }));
+	if (a.file_missing) parts.push(`${t('mediafiles.state.missingFile')}: ${a.file_missing}`);
 	if (a.not_out_yet) parts.push(t('music.notOutYet2', { n: a.not_out_yet }));
 	return parts.join(' · ');
 }

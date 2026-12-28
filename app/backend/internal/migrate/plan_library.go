@@ -657,6 +657,7 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		tp.EpisodesOff = t.EpisodesOff
+		tp.numbering = t.Numbering
 		gateNote := ""
 		if kind == "movie" {
 			if v := str(anyKey(t.Extra, "minimum_availability")); v != "" {

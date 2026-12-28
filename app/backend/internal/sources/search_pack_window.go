@@ -25,7 +25,6 @@ func (s *Searcher) nextFewSlots(ctx context.Context, db *sql.DB, f missingFilter
 	}
 	few = map[int64]bool{}
 	windows := map[int64]int{}
-	type seasonKey struct{ part, ver int64 }
 	wanted := map[seasonKey]int{}
 	for _, sl := range slots {
 		window, ok := windows[sl.title]

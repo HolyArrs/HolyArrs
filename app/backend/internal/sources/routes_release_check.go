@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -76,6 +77,7 @@ func (h *Handlers) getCheck(w http.ResponseWriter, r *http.Request) {
 	if views == nil {
 		views = []ReleaseView{}
 	}
+	views = limitViews(r.Context(), h.Store.Read(), views, time.Now().UTC())
 	body := map[string]any{"releases": views, "total": len(views), "limit": len(views), "offset": 0, "running_job_ids": []int64{}}
 	if j.State == "queued" || j.State == "running" {
 		body["running_job_ids"] = []int64{id}

@@ -688,7 +688,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 		}
 		if i := pickPressing(ps, len(d.files), statuses, defs.PressingRule); !tagged && !r.Edition && i >= 0 && !ps[i].Chosen {
-			if _, err := s.SetAlbum(ctx, r.PartID, nil, ps[i].ID, by); err != nil {
+			if _, err := s.setAlbum(ctx, r.PartID, nil, ps[i].ID, by, s.unlinkDroppedFiles(v.ID)); err != nil {
 				return err
 			}
 		}

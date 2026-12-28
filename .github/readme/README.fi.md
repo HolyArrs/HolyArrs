@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 kieltä, turvallisemmat siivoussäännöt ja lisää vauhtia suuriin kirjastoihin.** Siivoussäännöt odottavat, jos levyyn tai mediapalvelimeen ei saada yhteyttä. Suuret kirjastot avautuvat ja vierivät nopeammin, ja uudet indeksoijasivustot ilmestyvät nyt näkyviin itsestään. [Katso mitä uutta](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: kommenttiraita ei enää kelpaa sinun kieleksesi.** Käsin tuonti löytää sarjan, vaikka vain kauden yläpuolella oleva kansio kertoo sen nimen. Norjan- ja tanskankieliset nimet löytävät oikean elokuvansa, eikä musiikiton palvelin enää lataa musiikin kansikuvia. [Katso mitä uutta](https://holyarrs.com/whats-new/)
 
 > Jokainen julisteesi, traileri ja arvosana HolyArrsissa tulee palvelimelta, jota ylläpidän ja maksan itse, jotta se pysyy kaikille ilmaisena. Jos HolyArrs paransi elokuvailtaasi edes vähän, sponsorointi pitää valot päällä meille kaikille 💛
 >

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -382,17 +383,18 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		return nil, false
 	}
 	unchanged := videoFactsUnchanged(old, fi)
+	old, tagged := withTagEdition(relative, old) // needs no read
+	old, beside := withSoundBeside(full, old)
+	tagged = tagged || beside
 	if unchanged && !backfill {
-		return old, false
+		return old, tagged
 	}
 	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
-		return old, false
+		return old, tagged
 	}
 	merged := make(map[string]any, len(old)+10)
-	for k, v := range old {
-		merged[k] = v
-	}
+	maps.Copy(merged, old)
 	// Header facts a new read may not give again must not linger.
 	for _, k := range importer.HeaderFactKeys {
 		delete(merged, k)
@@ -400,11 +402,12 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	for k, v := range fresh {
 		merged[k] = v
 	}
-	if _, set := merged["edition"]; !set {
+	if _, set := merged["edition"]; !set && merged["edition_source"] != mediafiles.EditionRead {
 		if edition := importer.ParsedEdition(path.Base(relative)); edition != "" {
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}
 	}
+	merged, _ = withSoundBeside(full, merged)
 	return merged, true
 }
 
@@ -482,7 +485,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh {
+		if fresh || importer.IsDiscImage(f.RelativePath) && newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}
@@ -625,7 +628,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -693,7 +696,7 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	if err := s.markLeftovers(ctx, parts, ""); err != nil {
 		return err
 	}
-	if len(only) > 1 {
+	if only = videoOverImage(only); len(only) > 1 {
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {
@@ -734,23 +737,6 @@ func (s *Service) handleRescan(ctx context.Context, r *jobs.Run) error {
 	res, err := s.Rescan(ctx, JobActor(r))
 	r.SetResult(map[string]any{"folders": res.Folders, "unreachable": res.Unreachable, "missing": res.Missing, "back": res.Back, "found": res.Found})
 	return err
-}
-
-// adoptTally counts the folders that went in cleanly and the ones that did
-// not, with the first reason a folder failed.
-func adoptTally(res []AdoptResult) (adopted, failed int, firstWhy string) {
-	for _, x := range res {
-		switch {
-		case x.Error != "":
-			failed++
-			if firstWhy == "" {
-				firstWhy = x.Error
-			}
-		case x.TitleID != 0:
-			adopted++
-		}
-	}
-	return adopted, failed, firstWhy
 }
 
 // ScanWants says whether a scan reads the Library folder entry e: a
