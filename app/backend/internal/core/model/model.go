@@ -77,11 +77,13 @@ type SourceLimits struct {
 }
 
 // SourceSeedGoal is a Source's seeding goal: a ratio and/or minutes, and the
-// minutes for a whole-season or discography pack (nil uses Minutes).
+// minutes and ratio for a whole-season or discography pack (nil uses Minutes
+// and Ratio).
 type SourceSeedGoal struct {
 	Ratio       *float64 `json:"ratio,omitempty"`
 	Minutes     *int     `json:"minutes,omitempty"`
 	PackMinutes *int     `json:"pack_minutes,omitempty"`
+	PackRatio   *float64 `json:"pack_ratio,omitempty"`
 }
 
 // Source is a place HolyArrs searches for Releases.
@@ -198,8 +200,8 @@ type Downloader struct {
 	Removed      bool       `db:"removed"` // removed by a person but kept for its Download history
 	// Writable is "HolyArrs can change this Downloader"; off, HolyArrs only reads it.
 	Writable bool `db:"writable"`
-	// ClearFinished removes a Usenet job and its files from the client once
-	// its Import fully succeeded.
+	// ClearFinished removes a job and its files from the client once its
+	// Import fully succeeded: Usenet, and plugins with their own download type.
 	ClearFinished bool `db:"clear_finished"`
 	// Tags: titles with one of these go only to Downloaders that have it.
 	Tags []string `db:"tags,json"`

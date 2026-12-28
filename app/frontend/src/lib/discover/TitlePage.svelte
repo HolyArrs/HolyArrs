@@ -56,7 +56,7 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast } from '#lib/mediafiles/index.ts';
+	import { chosenToast, overLimit } from '#lib/mediafiles/index.ts';
 	import TitleInfoMenu from '#lib/ui/TitleInfoMenu.svelte';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
@@ -320,7 +320,7 @@
 		if (pick) {
 			// Send the checked release; if that fails, the release list on the Library page offers the rest.
 			try {
-				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force }));
+				chosenToast(await api.post<Choice>(`/releases/check/${pick.checkId}/pick`, { release_id: pick.release.id, title_id: title.id, force: pick.release.needs_force || overLimit(pick.release) }));
 				return void goto(to(`/library/${title.id}`));
 			} catch (e) {
 				toasts.push(t('mediafiles.releaseSheet.sendFailed'), 'fail', { body: message(e) });
@@ -514,10 +514,15 @@
 	const sectionCrumb = $derived(details?.kind === 'show' ? { label: t('discover.titlePage.tvShows'), href: backHref ?? to('/library?kind=show') } : { label: t('discover.titlePage.movies'), href: backHref ?? to('/library?kind=movie') });
 	// Title page sections from running plugins, for titles in the Library: plain data drawn here.
 	let pluginSections = $state<PluginCard[]>([]);
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let sectionsFor = 0;
 	$effect(() => {
-		const id = owned?.id;
-		pluginSections = [];
-		if (id) void titleSections(id).then((c) => (pluginSections = c));
+		const id = owned?.id ?? 0;
+		let live = true;
+		if (id !== sectionsFor) pluginSections = [];
+		sectionsFor = id;
+		if (id) void titleSections(id).then((c) => live && (pluginSections = c));
+		return () => (live = false);
 	});
 </script>
 
@@ -559,7 +564,7 @@
 			{#snippet byline()}{#if ownedOn && serverCopy}<span data-testid="server-copy">{t('discover.titlePage.serverQuality', { server: ownedOn, quality: serverCopy.quality })}</span>{/if}{/snippet}
 			{#snippet actions()}
 				{#if owned}
-					<ActionButton icon={getMissing ? 'search' : ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={getMissing ? t('discover.titlePage.getMissing') : ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage ? t('discover.titlePage.searchNow') : ownState.label} primary={ownState.kind !== 'have' || getMissing} onclick={() => (manage && (getMissing || ownState.kind === 'failed' || ownState.kind === 'missing') ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
+					<ActionButton icon={getMissing ? 'search' : ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={getMissing ? t('discover.titlePage.getMissing') : ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage && !ownState.guarded ? t('discover.titlePage.searchNow') : ownState.label} primary={ownState.kind !== 'have' || getMissing} onclick={() => (manage && (getMissing || ownState.kind === 'failed' || (ownState.kind === 'missing' && !ownState.guarded)) ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
 					{#if manage && ownState.kind !== 'missing'}<WatchLinks titleId={owned.id} />{/if}
 					{#if own.held.length}<ActionButton icon="star" pill label={t('mediafiles.heldBetter.title')} caption={t('mediafiles.filter.better')} onclick={() => (own.heldOpen = true)} data-testid="hero-better-copy" />{/if}
 					<TitleInfoMenu titleId={owned.id} {askers} items={titleMenu} search={ownState.kind !== 'have' && ownState.kind !== 'downloading'} label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} />

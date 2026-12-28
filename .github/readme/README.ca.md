@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 idiomes, regles de neteja més segures i Biblioteques grans més ràpides.** Mentre un disc o un servidor multimèdia no estigui disponible, les regles de neteja no suprimeixen res. Les Biblioteques grans s'obren més de pressa i s'hi navega amb més fluïdesa, i els indexadors nous ara apareixen sols a l'app. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: una pista de comentaris ja no compta com el teu idioma.** En importar a mà es troba la sèrie encara que només la carpeta de sobre de la temporada en porti el nom, els noms noruecs i danesos coincideixen amb la seva pel·lícula, i un servidor sense música ja no baixa caràtules de música. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
 
 > Cada pòster, tràiler i puntuació del teu HolyArrs ve d'un servidor que porto i pago jo mateix, perquè segueixi sent gratuït per a tothom. Si HolyArrs t'ha fet la nit de pel·lícula una mica millor, un patrocini ens manté els llums encesos a tots 💛
 >

@@ -8,8 +8,10 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"net/http/httptrace"
 	"net/url"
 	"strings"
+	"sync/atomic"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
@@ -173,6 +175,24 @@ func httpConnect(ctx context.Context, d *net.Dialer, p *url.URL, addr string) (n
 		return nil, err
 	}
 	return tc, nil
+}
+
+// errOverTLS marks a failed call that did connect over TLS.
+var errOverTLS = errors.New("connected over https")
+
+// send is sendOnce, and marks a failure after a TLS connection: whatever went
+// wrong then, the address does speak https.
+func (c *Client) send(ctx context.Context, method, raw string, payload []byte, head http.Header) ([]byte, error) {
+	var secure atomic.Bool
+	body, err := c.sendOnce(httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{GotConn: func(i httptrace.GotConnInfo) {
+		if _, ok := i.Conn.(*tls.Conn); ok {
+			secure.Store(true)
+		}
+	}}), method, raw, payload, head)
+	if se := (*Error)(nil); secure.Load() && errors.As(err, &se) {
+		se.cause = errors.Join(se.cause, errOverTLS)
+	}
+	return body, err
 }
 
 // sameHostRedirect follows a redirect only to the same host, so the key in

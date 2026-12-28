@@ -357,7 +357,7 @@ func (s *Service) handleMove(ctx context.Context, r *jobs.Run) error {
 		summary = fmt.Sprintf("Moved %d files to Library folder %s; still in the old folder: %d", moved, lf.Label, len(left))
 	}
 	s.Emit(done, &domain.Event{Actor: JobActor(r), Kind: domain.EventTitleMoved, TitleID: &titleID, JobID: &r.Job.ID,
-		Summary: summary, Data: map[string]any{"plans": plans}, GroupKey: GroupKey(titleID)})
+		Summary: summary, Data: movedData(plans, before, moved), GroupKey: GroupKey(titleID)})
 	// Saved now, over the notes: when the app stops at this moment the Job runs
 	// once more, and has nothing left to do.
 	_ = r.SaveResult(done, map[string]any{"dry_run": false, "plans": plans, "files": moved, "other_files": others, "left": left})

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"log/slog"
 	"path"
 	"slices"
 	"strconv"
@@ -153,6 +154,48 @@ func initialsOf(name []string, word string) bool {
 	return true
 }
 
+// placedHow is a Slot's reason once its file is placed.
+func placedHow(r mediafiles.PlaceResult, olds []mediafiles.File) string {
+	how := "placed by " + r.PlacedBy
+	if r.FellBack {
+		how += " (hardlink not possible)"
+	}
+	if len(olds) > 0 {
+		how += "; replaced " + fileName(olds[0])
+	}
+	return how
+}
+
+const belowGoodEnoughWhy = "; below good enough, so a better copy is sought"
+
+// fillSlotsTx puts a placed file on the download's own Slots, and keeps
+// looking for a better copy where one is wanted.
+func fillSlotsTx(tx *sql.Tx, ids []int64, slots map[int64]*showSlot, fileID int64, goodEnough bool, how string, kept func(*showSlot) bool, by domain.Actor) error {
+	for _, id := range ids {
+		ss := slots[id]
+		if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", fileID, goodEnough, id); err != nil {
+			return err
+		}
+		ss.to, ss.reason = mediafiles.SlotInLibrary, how
+		if err := mediafiles.MoveSlotTx(tx, id, ss.to, ss.reason, by); err != nil {
+			return err
+		}
+		if !goodEnough && kept(ss) {
+			ss.to = mediafiles.SlotBetterWanted
+			if err := mediafiles.MoveSlotTx(tx, id, ss.to, ss.reason+belowGoodEnoughWhy, by); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
+}
+
+// swapFileTx puts another file on a Slot and changes nothing else of it.
+func swapFileTx(tx *sql.Tx, id, fileID int64, goodEnough bool) error {
+	_, err := tx.Exec("UPDATE slots SET file_id = ?, good_enough = ? WHERE id = ?", fileID, goodEnough, id)
+	return err
+}
+
 // markLied notes on each Slot why its file is not what the Release said.
 func markLied(slots map[int64]*showSlot, ids []int64, why string) {
 	for _, id := range ids {
@@ -162,12 +205,13 @@ func markLied(slots map[int64]*showSlot, ids []int64, why string) {
 	}
 }
 
-// hardlinkedSlots is the set of Slots a plan step places a file on.
-func hardlinkedSlots(plan []mediafiles.PlanStep) map[int64]bool {
+// hardlinkedSlots is the set of Slots a plan step places a file on, with
+// those that move along with it.
+func hardlinkedSlots(plan []mediafiles.PlanStep, moving map[int][]int64) map[int64]bool {
 	filled := map[int64]bool{}
-	for _, st := range plan {
+	for i, st := range plan {
 		if st.Method == "hardlink" {
-			for _, id := range st.TargetSlotIDs {
+			for _, id := range slices.Concat(st.TargetSlotIDs, moving[i]) {
 				filled[id] = true
 			}
 		}
@@ -238,7 +282,7 @@ func readShowSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int6
 func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int64]*showSlot, dryRun bool) []Episode {
 	var out []Episode
 	for _, it := range items {
-		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
+		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID, Alias: it.Numbers.OtherNumber()}, SlotID: slotOf[it.ID]}
 		e.asked = slots[e.SlotID] != nil
 		if it.Numbers.Season != nil {
 			e.Ref.Season = *it.Numbers.Season
@@ -277,4 +321,14 @@ func downReason(slots map[int64]*showSlot, ids []int64, music bool) string {
 		return "the files did not fill these tracks"
 	}
 	return "the files did not fill these episodes"
+}
+
+// placedBefore is the files earlier imports of the download placed. When that
+// cannot be read it is none, which keeps a file for a person rather than not.
+func placedBefore(ctx context.Context, db *sql.DB, downloadID int64) []string {
+	files, err := mediafiles.PlacedSources(ctx, db, downloadID)
+	if err != nil {
+		slog.Warn("import: the files placed before could not be read", "download", downloadID, "error", err)
+	}
+	return files
 }

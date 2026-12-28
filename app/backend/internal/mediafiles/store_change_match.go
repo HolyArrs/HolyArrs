@@ -57,7 +57,7 @@ func OtherTitleWithID(ctx context.Context, q database.Querier, kind string, titl
 
 // ForgetMatchTx lets a Title's rows go of the movie, show or artist it was
 // matched to: Releases held or refused for it, the source's ids of its
-// episodes, its seasons' names and its collection. Files and choices stay.
+// episodes and what an older app numbered them, its seasons' names and its collection. Files and choices stay.
 // A Slot whose finished download waits for a person's decision keeps it.
 func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time, by database.Actor) error {
 	at, who := database.FormatTime(now), actorJSON(by)
@@ -70,8 +70,8 @@ func ForgetMatchTx(ctx context.Context, tx *sql.Tx, titleID int64, now time.Time
 			state = CASE WHEN state NOT IN ('held', 'failed', 'rejected', 'needs_a_decision') THEN state
 				WHEN file_id IS NOT NULL THEN 'better_wanted' ELSE 'wanted' END, updated_at = ?, updated_by = ?
 			WHERE id IN (` + titleSlotsSQL + `) AND NOT (state = 'needs_a_decision' AND active_download_id IS NOT NULL)`, []any{at, who, titleID}},
-		{"UPDATE items SET source_ids = '{}', last_searched_at = NULL, runtime = CASE kind WHEN 'movie' THEN NULL ELSE runtime END WHERE title_id = ?", []any{titleID}},
-		{"UPDATE parts SET name = CASE number WHEN 0 THEN 'Specials' ELSE 'Season ' || number END WHERE title_id = ? AND kind = 'season' AND number IS NOT NULL", []any{titleID}},
+		{"UPDATE items SET source_ids = '{}', numbers = json_remove(numbers, '$.alias'), last_searched_at = NULL, runtime = CASE kind WHEN 'movie' THEN NULL ELSE runtime END WHERE title_id = ?", []any{titleID}},
+		{"UPDATE parts SET name = CASE number WHEN 0 THEN 'Specials' ELSE 'Season ' || number END, other_names = '[]' WHERE title_id = ? AND kind = 'season' AND number IS NOT NULL", []any{titleID}},
 		// Files left out because of how the other show is numbered are tried again.
 		{`UPDATE files SET leftover_reason = NULL WHERE origin = 'found' AND leftover_reason IN ('` + ReasonNumberedOtherwise + `', 'seasons_differ')
 			AND version_id IN (SELECT id FROM versions WHERE title_id = ?)`, []any{titleID}},

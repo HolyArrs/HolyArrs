@@ -52,13 +52,15 @@ func FileMissedAt(ctx context.Context, db database.Lister, libraryFolderID int64
 
 // MarkStuckHoldTx points an old copy that could not be put back at where it
 // waits in the holding folder, marked so the clean-up keeps it, and frees the
-// Slots that still named it (#1849).
+// Slots that still named it (#1849). One that was in the Library is Wanted then:
+// it has no file, and Restore fills it again.
 func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
 	if _, err := tx.Exec("UPDATE files SET state = 'replaced', relative_path = ?, hold_unresolved = 1, updated_at = ?, updated_by = ? WHERE id = ?",
 		rel, now, who, fileID); err != nil {
 		return err
 	}
-	_, err := tx.Exec("UPDATE slots SET file_id = NULL, updated_at = ?, updated_by = ? WHERE file_id = ?", now, who, fileID)
+	_, err := tx.Exec(`UPDATE slots SET file_id = NULL, state = CASE WHEN state IN ('in_library', 'better_wanted') THEN 'wanted' ELSE state END,
+		last_reason = CASE WHEN state IN ('in_library', 'better_wanted') THEN NULL ELSE last_reason END, good_enough = 0, updated_at = ?, updated_by = ? WHERE file_id = ?`, now, who, fileID)
 	return err
 }
 

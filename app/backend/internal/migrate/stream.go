@@ -207,6 +207,7 @@ type slimTitle struct {
 	LanguageProfileID, ArtistName, Name, MetadataProfileID, ArtistMetadataID      any
 	Seasons                                                                       slimSeasons
 	MovieFile                                                                     *slimFile
+	Collection                                                                    slimCollection
 	// Statistics is only read for an artist's file count (the folder step).
 	Statistics *struct{ TrackFileCount any }
 }
@@ -249,6 +250,18 @@ func (f *slimFile) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
+// slimCollection is the TMDB id of the collection a movie is in; anything but
+// an object reads as none.
+type slimCollection struct{ tmdb any }
+
+func (c *slimCollection) UnmarshalJSON(b []byte) error {
+	var v struct{ TmdbID any }
+	if decodeNumbers(b, &v) == nil {
+		c.tmdb = v.TmdbID
+	}
+	return nil
+}
+
 // row is the title as the lower-case row the builder reads.
 func (t *slimTitle) row() map[string]any {
 	m := make(map[string]any, 16)
@@ -257,7 +270,8 @@ func (t *slimTitle) row() map[string]any {
 		"tmdbid": t.TmdbID, "imdbid": t.ImdbID, "tvdbid": t.TvdbID, "tvmazeid": t.TvMazeID, "foreignartistid": t.ForeignArtistID,
 		"title": t.Title, "year": t.Year, "minimumavailability": t.MinimumAvailability, "seriestype": t.SeriesType,
 		"seasonfolder": t.SeasonFolder, "monitornewitems": t.MonitorNewItems, "languageprofileid": t.LanguageProfileID,
-		"artistname": t.ArtistName, "name": t.Name, "metadataprofileid": t.MetadataProfileID, "artistmetadataid": t.ArtistMetadataID} {
+		"artistname": t.ArtistName, "name": t.Name, "metadataprofileid": t.MetadataProfileID, "artistmetadataid": t.ArtistMetadataID,
+		"collectiontmdbid": t.Collection.tmdb} {
 		if v != nil {
 			m[k] = v
 		}

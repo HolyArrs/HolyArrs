@@ -60,6 +60,7 @@ type Track struct {
 	Default         bool
 	Forced          bool
 	HearingImpaired bool
+	Commentary      bool // the file itself marks it as one
 
 	// Video.
 	Width, Height int
@@ -97,10 +98,10 @@ type Info struct {
 	// Matroska) when an audio track names none; it is not in
 	// AudioLanguages, as the file name may know better.
 	AudioUntagged string
-	// AudioCodecs are the audio tracks' codecs ("alac", "flac", "aac",
+	// AudioCodecs are the codecs of the FilmAudio tracks ("alac", "flac", "aac",
 	// "mp3", ...); a track whose codec is not known adds nothing.
 	AudioCodecs []string
-	// AudioChannels has one entry per audio track, in file order; 0 when
+	// AudioChannels has one entry per FilmAudio track, in file order; 0 when
 	// the headers do not say.
 	AudioChannels []int
 
@@ -293,22 +294,24 @@ func buildInfo(h headers, size int64) Info {
 			}
 		case "audio":
 			info.AudioTracks++
-			info.AudioChannels = append(info.AudioChannels, t.Channels)
-			if t.Format != "" {
-				info.AudioCodecs = append(info.AudioCodecs, t.Format)
-			}
-			if normalized, ok := normalizeLanguage(t.Language); ok && t.Untagged {
-				info.AudioUntagged = normalized
-			} else if ok {
-				info.AudioLanguages = append(info.AudioLanguages, normalized)
-			} else {
-				info.AudioUnknown = true
-			}
 		case "subtitle":
 			lang, _ := normalizeLanguage(t.Language)
 			info.SubtitleTracks = append(info.SubtitleTracks, SubtitleTrack{
 				Codec: t.Codec, Language: lang, Forced: t.Forced, Default: t.Default, HearingImpaired: t.HearingImpaired,
 			})
+		}
+	}
+	for _, t := range FilmAudio(h.tracks) {
+		info.AudioChannels = append(info.AudioChannels, t.Channels)
+		if t.Format != "" {
+			info.AudioCodecs = append(info.AudioCodecs, t.Format)
+		}
+		if normalized, ok := normalizeLanguage(t.Language); ok && t.Untagged {
+			info.AudioUntagged = normalized
+		} else if ok {
+			info.AudioLanguages = append(info.AudioLanguages, normalized)
+		} else {
+			info.AudioUnknown = true
 		}
 	}
 	info.VideoCodec = oneCodec(videoCodecs)

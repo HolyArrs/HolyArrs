@@ -204,3 +204,35 @@ func TestReplaceAfterALaterImportClearsTheJob(t *testing.T) {
 		})
 	}
 }
+
+// A plugin hands back only the episodes it was asked for. The job still holds
+// the only copy of a video no episode fits, until a person places it.
+func TestAPluginsPackKeepsTheJobOfAnExtraVideo(t *testing.T) {
+	ctx := context.Background()
+	w, m, im, spy, id, ids, job := waitingPack(t)
+	if r, err := im.ReplaceTaken(ctx, ids[0], id, luis); err != nil || r.Outcome != "placed" {
+		t.Fatalf("replace %+v %v", r, err)
+	}
+	extra := filepath.Join(job, "Copper.Valley.S01E09.1080p.WEB.H264-HOLYARRS.mkv")
+	putFile(t, extra, 2048)
+	w.exec(t, "UPDATE downloads SET files_seen = json_insert(files_seen, '$[#]', json_object('name', ?, 'size', 2048, 'progress', 1, 'priority', 1)) WHERE id = ?",
+		filepath.Base(job)+"/"+filepath.Base(extra), id)
+	out, asked := t.TempDir(), 0
+	im.Check = func(_ context.Context, ask importer.CheckAsk) importer.CheckAnswer {
+		asked++
+		for _, f := range ask.Import {
+			putFile(t, filepath.Join(out, filepath.Base(f)), 512)
+		}
+		return importer.CheckAnswer{Answer: importer.CheckReplace, Dir: out}
+	}
+	lastEpisodeArrives(t, w, m, id, ids, job)
+	if _, err := os.Stat(extra); err != nil || asked == 0 || len(spy.removed) != 0 {
+		t.Fatalf("asked %d times, the only copy of the extra video: %v, removed %v", asked, err, spy.removed)
+	}
+	if rs, err := im.ImportByHand(ctx, []importer.ByHandItem{{Path: extra, SlotID: ids[1], Replace: true}}, luis); err != nil || rs[0].Outcome != "placed" {
+		t.Fatalf("by hand %+v %v", rs, err)
+	}
+	if len(spy.removed) != 1 {
+		t.Fatalf("everything is placed and the job stayed: removed %v", spy.removed)
+	}
+}

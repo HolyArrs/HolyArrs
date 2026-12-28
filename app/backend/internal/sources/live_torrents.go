@@ -51,5 +51,9 @@ func (s *Searcher) restSlot(ctx context.Context, sl *mediafiles.Slot, from media
 	if sl.ActiveDownloadID != nil && s.DownloadLive != nil && s.DownloadLive(ctx, *sl.ActiveDownloadID) {
 		return mediafiles.SlotStalled
 	}
+	// Another search by hand had already taken it for its File gone from disk.
+	if from == mediafiles.SlotSearching && sl.LastReason != nil && *sl.LastReason == searchingGone {
+		from = mediafiles.SlotInLibrary
+	}
 	return restSlotState(from, hasFile)
 }

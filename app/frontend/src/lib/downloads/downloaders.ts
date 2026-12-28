@@ -362,7 +362,8 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 			category_after_import_music: f.after_import_mode === 'off' ? '' : f.category_after_import_music.trim(),
 			category_after_replace: f.category_after_replace.trim()
 		} : {}),
-		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? { clear_finished: f.clear_finished } : { own_only: f.own_only }),
+		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? {} : { own_only: f.own_only }),
+		...(clearsAfterImport(f.kind) ? { clear_finished: f.clear_finished } : {}),
 		...(seedingFields(f.kind) === 'none' ? {} : { after_seeding: seedingBody(f) })
 	};
 }
@@ -370,6 +371,11 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 function goal(v: number | '' | null): number | null {
 	const n = Number(v);
 	return v === '' || v === null || !Number.isFinite(n) || n <= 0 ? null : n;
+}
+
+/** Whether Remove after import does anything: for Usenet, and plugins with their own download type. */
+export function clearsAfterImport(kind: DownloaderView['kind']): boolean {
+	return kind === 'sabnzbd' || kind === 'nzbget' || kind === 'plugin' || kind === 'holyarrs-usenet';
 }
 
 /** Which After seeding fields a Downloader gets: none for Usenet, goals only where ratio and time are reported. */

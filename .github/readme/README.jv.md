@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: ana 100 basa, aturan reresik luwih aman, lan Pustaka gedhé luwih cepet.** Yèn disk lagi ora kasambung utawa server média ora bisa dihubungi, aturan reresik ngentèni dhisik lan ora mbusak apa-apa. Pustaka gedhé saiki luwih cepet dibukak lan digeser, déné situs indexer anyar saiki katon dhéwé. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: trek swara komentar ora diétung manèh dadi basamu.** Impor manual saiki nemu serialé senajan jenengé mung ana ing folder sadhuwuré musim, jeneng basa Norwegia lan Denmark cocog karo filmé, lan server tanpa musik ora ngundhuh sampul musik manèh. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
 
 > Saben poster, trailer lan skor ing HolyArrs sampéyan asalé saka server sing daklakokaké lan dakbayar dhéwé, supaya tetep gratis kanggo kabèh wong. Yèn HolyArrs gawé acara nonton film ing omah dadi luwih nyenengaké, sponsor njaga supaya serveré tetep urip kanggo kita kabèh 💛
 >
