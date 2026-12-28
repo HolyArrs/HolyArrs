@@ -562,6 +562,9 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
+	for _, f := range folders {
+		logKept(f.File, a.Grants[f.Name])
+	}
 	if err := e.recordMounts(id, folders); err != nil {
 		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
 	}
