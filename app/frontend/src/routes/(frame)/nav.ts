@@ -266,6 +266,17 @@ export function writeShutSections(storage: Pick<Storage, 'setItem'> | undefined,
 	}
 }
 
+/** What a folded section still has to say: its rows' counts added up, their worst dot, and both in words for its name. */
+export function sectionNews(items: NavItem[]): { count: number; dot: boolean | 'bad'; words: string } {
+	const counted = items.filter((i) => (i.badge ?? 0) > 0);
+	const dot = items.some((i) => i.dot === 'bad') ? 'bad' : items.some((i) => i.dot);
+	return {
+		count: counted.reduce((n, i) => n + (i.badge ?? 0), 0),
+		dot,
+		words: counted.map((i) => `, ${i.badgeLabel ?? i.badge}`).join('') + (dot ? t('frame.sidebar.needsAttentionComma') : '')
+	};
+}
+
 /** Maps a viewport width onto the three shell layouts. */
 export function shellMode(width: number): ShellMode {
 	return width < 768 ? 'phone' : width < 1120 ? 'tablet' : 'desktop';

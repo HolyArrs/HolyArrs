@@ -1,4 +1,4 @@
-import { buildNav, currentHref, destinations, filterDestinations, homeHref, isCurrent, readShutSections, readSidebarPref, shellMode, writeShutSections, writeSidebarPref, SIDEBAR_SHUT_KEY, type NavInput } from './nav.ts';
+import { buildNav, currentHref, destinations, filterDestinations, homeHref, isCurrent, readShutSections, readSidebarPref, sectionNews, shellMode, writeShutSections, writeSidebarPref, SIDEBAR_SHUT_KEY, type NavInput, type NavItem } from './nav.ts';
 import { describe, expect, it } from 'vitest';
 
 const owner: NavInput = { allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, decisions: 1, unread: 0 };
@@ -146,6 +146,13 @@ describe('shell helpers', () => {
 		expect(readShutSections(refusing)).toEqual([]);
 		expect(() => writeShutSections(refusing, ['library'])).not.toThrow();
 		expect(readShutSections(undefined)).toEqual([]);
+	});
+	it('adds up what the rows of a folded section would show', () => {
+		const row = (over: Partial<NavItem>): NavItem => ({ href: '/x', label: 'X', icon: 'clock', need: null, ...over });
+		expect(sectionNews([row({}), row({ badge: 0, badgeLabel: '0 waiting' })])).toEqual({ count: 0, dot: false, words: '' });
+		expect(sectionNews([row({ badge: 2, badgeLabel: '2 waiting' }), row({ badge: 1 })])).toEqual({ count: 3, dot: false, words: ', 2 waiting, 1' });
+		expect(sectionNews([row({ dot: true }), row({})])).toEqual({ count: 0, dot: true, words: ', needs attention' });
+		expect(sectionNews([row({ dot: true }), row({ dot: 'bad' })]).dot).toBe('bad');
 	});
 	it('maps widths to shell modes', () => {
 		expect(shellMode(390)).toBe('phone');

@@ -240,7 +240,7 @@ test('menu section headings fold their rows, and the choice is kept', async () =
 	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
 	await page.goto('/settings/downloaders');
 	await expect(heading).not.toHaveAttribute('aria-current', 'page');
-	const downloads = side.getByRole('button', { name: 'Pages in Downloads', exact: true });
+	const downloads = side.getByRole('button', { name: /^Pages in Downloads/ });
 	await expect(downloads).toHaveAttribute('aria-expanded', 'true');
 	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
 	// Folding the open page's section hides the selected fill with it.
@@ -256,6 +256,84 @@ test('menu section headings fold their rows, and the choice is kept', async () =
 	await downloads.click();
 	await expect(downloads).toHaveAttribute('aria-expanded', 'true');
 	await page.evaluate(() => localStorage.removeItem('holyarrs.sidebar.shut'));
+});
+
+test('a folded menu section stays folded, comes back folded, and still shows what waits in it', async ({ browser }) => {
+	test.setTimeout(90_000);
+	await page.setViewportSize({ width: 1280, height: 900 });
+	const side = page.locator('#sidebar');
+	const section = (name: string | RegExp) => side.getByRole('button', { name, exact: typeof name === 'string' });
+	// Three requests wait, and a settings page is broken.
+	await page.route('**/api/v1/messages', async (r) => {
+		const res = await r.fetch();
+		await r.fulfill({ response: res, json: { ...(await res.json()), waiting: 3 } });
+	});
+	await page.route('**/api/v1/settings/status', (r) => r.fulfill({ json: { items: [{ group: 'copies', page: '/settings/downloaders', text: 'Does not answer', severity: 'error' }], unset: {}, known: [], metadata_up: true } }));
+	try {
+		// The menu is read again in the background; the open page's section stays the way you left it.
+		const readAgain = async () => {
+			const pages = page.waitForResponse((r) => r.url().endsWith('/api/v1/plugin-pages'));
+			await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+			await pages;
+			await page.waitForTimeout(500);
+		};
+		await page.goto('/downloads');
+		await section(/^Activity/).click();
+		await readAgain();
+		await expect(section(/^Activity/)).toHaveAttribute('aria-expanded', 'false');
+		await page.goto('/settings/downloaders');
+		await section(/^Pages in Downloads/).click();
+		await expect(section('Pages in Downloads, needs attention')).toHaveAttribute('aria-expanded', 'false');
+
+		// Opening a page shows its section for this visit; the fold you chose is still there afterwards.
+		await page.goto('/');
+		await section('Library').click();
+		await page.goto('/library/stats');
+		await expect(section('Library')).toHaveAttribute('aria-expanded', 'true');
+		await page.goto('/');
+		await expect(section('Library')).toHaveAttribute('aria-expanded', 'false');
+
+		// A folded heading carries its rows' count and red dot, for the eye and for screen readers.
+		await section('System').click();
+		await expect(section('System, needs attention').locator('.flag.bad')).toBeVisible();
+		await section('Your stuff').click();
+		await expect(section(/^Your stuff, 3 /).locator('.count')).toHaveText('3');
+		await axe(page, '/ with folded sections');
+
+		// The thin lines of the icons-only menu are not buttons you can press by accident.
+		await page.getByRole('button', { name: 'Hide sidebar' }).click();
+		for (const line of await side.locator('.sec').all()) await expect(line).toBeDisabled();
+		await page.getByRole('banner').getByRole('button', { name: 'Show sidebar' }).click();
+
+		// Rows start at the same distance under a heading in both menus, and on a touch screen a heading is as tall as a row.
+		const underHeading = (p: Page, heading: string) => p.locator(`#sidebar ${heading}`).first().evaluate((el) => {
+			const box = el.getBoundingClientRect();
+			return { height: box.height, toRow: el.parentElement!.querySelector('.ui-sbi')!.getBoundingClientRect().top - box.top };
+		});
+		await page.evaluate(() => localStorage.removeItem('holyarrs.sidebar.shut'));
+		const tablet = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, storageState: await page.context().storageState() });
+		const touch = await tablet.newPage();
+		await page.reload();
+		await expect(section('Library')).toHaveAttribute('aria-expanded', 'true');
+		const inMenu = await underHeading(page, '.sec');
+		await touch.goto('/');
+		await touch.getByRole('banner').getByRole('button', { name: 'Show sidebar' }).click();
+		await expect.poll(async () => (await underHeading(touch, '.sec')).height).toBe(44);
+		await tablet.close();
+		await page.goto('/settings/downloaders');
+		await expect(section('Pages in Libraries')).toBeVisible();
+		expect(await underHeading(page, '.acc-row')).toEqual(inMenu);
+
+		// The arrow points down at open rows and sideways once they are folded, whatever page came before.
+		const arrow = (name: string | RegExp) => section(name).evaluate((el) => [el.querySelector('.chev')!, el.querySelector('svg')!].map((e) => getComputedStyle(e).rotate).join(' '));
+		await expect.poll(() => arrow('Pages in Libraries')).toBe('none none');
+		await section('Pages in Libraries').click();
+		await expect.poll(() => arrow('Pages in Libraries')).toBe('-90deg none');
+	} finally {
+		await page.unroute('**/api/v1/messages');
+		await page.unroute('**/api/v1/settings/status');
+		await page.evaluate(() => localStorage.removeItem('holyarrs.sidebar.shut'));
+	}
 });
 
 test('the calendar date bar reaches the same edges as the top bar on wide screens', async () => {
