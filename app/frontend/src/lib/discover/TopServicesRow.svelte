@@ -136,27 +136,25 @@
 <!-- With no list at all (a cold metadata server) the row is left out, never shown empty. -->
 {#if (loading && hold) || chips.length > 0}
 	<section class="top" data-testid="top-services-row" data-row="top_services">
-		<!-- A new list starts at rank 1, not where the last one was scrolled to. -->
-		{#key `${row?.service ?? ''}|${type}|${genre?.id ?? ''}`}
-			<!-- While loading, the source line and chips keep their space so nothing below moves. -->
-			<Shelf {title} subtitle={source || (loading ? ' ' : undefined)} {tools} href={seeAll} item={ranked ? 'calc(var(--explore-item, 180px) / 0.68)' : 'var(--explore-item, 180px)'} items={cards} waiting={loading} key={(c) => c.key} placeholder="poster">
-				{#snippet card(raw: Ranked)}
-					{@const c = owned ? { ...matchOwned(raw, owned), rank: raw.rank } : raw}
-					{@const mark = ownedMark(c, owned ? ownedTitle(c, owned) : undefined, who)}
-					{@const preview = c.ref?.startsWith('tmdb:') && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: c.ref.slice(5), year: c.year, titleId: c.titleId } : undefined}
-					{#snippet cardAsk()}{@render ask?.(c)}{/snippet}
-					{#if ranked}
-						<div class="ranked">
-							<span class="rank" class:two={c.rank > 9} aria-hidden="true">{c.rank}</span>
-							<div class="pc"><PosterCard title={c.name} href={href(c)} image={c.image ?? c.art?.art ?? null} kind={c.kind} owned={mark} fresh={c.fresh} {preview} action={ask ? cardAsk : undefined} actionOnHover followTmdb={followsByTmdb(c)} /></div>
-							<span class="sr">{t('discover.topServicesRow.number', { rank: c.rank })}</span>
-						</div>
-					{:else}
-						<PosterCard title={c.name} href={href(c)} image={c.image ?? c.art?.art ?? null} kind={c.kind} owned={mark} fresh={c.fresh} {preview} action={ask ? cardAsk : undefined} actionOnHover followTmdb={followsByTmdb(c)} />
-					{/if}
-				{/snippet}
-			</Shelf>
-		{/key}
+		<!-- A new list starts at rank 1; only the cards are redrawn, so the chips keep their scroll. -->
+		<!-- While loading, the source line and chips keep their space so nothing below moves. -->
+		<Shelf {title} subtitle={source || (loading ? ' ' : undefined)} {tools} listKey={`${row?.service ?? ''}|${type}|${genre?.id ?? ''}`} href={seeAll} item={ranked ? 'calc(var(--explore-item, 180px) / 0.68)' : 'var(--explore-item, 180px)'} items={cards} waiting={loading} key={(c) => c.key} placeholder="poster">
+			{#snippet card(raw: Ranked)}
+				{@const c = owned ? { ...matchOwned(raw, owned), rank: raw.rank } : raw}
+				{@const mark = ownedMark(c, owned ? ownedTitle(c, owned) : undefined, who)}
+				{@const preview = c.ref?.startsWith('tmdb:') && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: c.ref.slice(5), year: c.year, titleId: c.titleId } : undefined}
+				{#snippet cardAsk()}{@render ask?.(c)}{/snippet}
+				{#if ranked}
+					<div class="ranked">
+						<span class="rank" class:two={c.rank > 9} aria-hidden="true">{c.rank}</span>
+						<div class="pc"><PosterCard title={c.name} href={href(c)} image={c.image ?? c.art?.art ?? null} kind={c.kind} owned={mark} fresh={c.fresh} {preview} action={ask ? cardAsk : undefined} actionOnHover followTmdb={followsByTmdb(c)} /></div>
+						<span class="sr">{t('discover.topServicesRow.number', { rank: c.rank })}</span>
+					</div>
+				{:else}
+					<PosterCard title={c.name} href={href(c)} image={c.image ?? c.art?.art ?? null} kind={c.kind} owned={mark} fresh={c.fresh} {preview} action={ask ? cardAsk : undefined} actionOnHover followTmdb={followsByTmdb(c)} />
+				{/if}
+			{/snippet}
+		</Shelf>
 	</section>
 {/if}
 

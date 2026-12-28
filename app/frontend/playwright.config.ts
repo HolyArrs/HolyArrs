@@ -57,6 +57,8 @@ export default defineConfig({
 		{ name: 'movies', testMatch: '**/movies/movies.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore owned marks: a movie with its file reads In your library by genre and on the main page, desktop and phone.
 		{ name: 'ownedmarks', testMatch: '**/discover/explore-owned-marks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Explore's streaming row: picking a service leaves the chips scrolled where they were, at phone width.
+		{ name: 'servicechips', testMatch: '**/discover/service-chips.spec.ts', use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },
 		// Calendar with nothing from today on: Today goes to the end of the list, desktop and phone.
 		{ name: 'calendartoday', testMatch: '**/discover/calendar-today.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'lists', testMatch: '**/requests/lists.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
