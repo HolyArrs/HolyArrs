@@ -6,8 +6,9 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { EventFeed } from './history-feed.svelte.ts';
-	import { groupDownloads, type HistoryFilter, type HistoryRow } from './history.ts';
-	import { fineCheck, tabKinds } from './history-tabs.ts';
+	import { groupDownloads, type HistoryFilter } from './history.ts';
+	import { tabKinds } from './history-tabs.ts';
+	import { failedWhy, type FailedWhy } from './history-failed.ts';
 	import { dirQuery, readSearch, whenFrom, rowStep } from './history-search.ts';
 
 	/** True once the strip knows whether it shows, so the list under it can appear at its final place. */
@@ -31,27 +32,25 @@
 		};
 	});
 
-	// Why a row failed, in a few plain groups.
-	type Why = { key: string; label: string };
-	const whys: { re: RegExp; why: () => Why }[] = [
-		{ re: /^(stopped_looking|import_rejected)$/, why: () => ({ key: 'rules', label: t('downloads.hfail.rules') }) },
-		{ re: /^needs_decision$/, why: () => ({ key: 'decide', label: t('downloads.hfail.decide') }) },
-		{ re: /^download_/, why: () => ({ key: 'download', label: t('downloads.hfail.download') }) },
-		{ re: /^(import_failed|file_hold_failed)$/, why: () => ({ key: 'import', label: t('downloads.hfail.import') }) },
-		{ re: /^search_failed$/, why: () => ({ key: 'indexer', label: t('downloads.hfail.indexer') }) },
-		{ re: /^subtitle_/, why: () => ({ key: 'subs', label: t('downloads.hfail.subtitles') }) }
-	];
-	const other = (): Why => ({ key: 'other', label: t('downloads.hfail.other') });
-	function whyOf(row: HistoryRow): Why {
-		const bad = row.events.find((e) => whys.some((w) => w.re.test(e.Kind)) && !fineCheck(e))?.Kind ?? row.head.Kind;
-		return (whys.find((w) => w.re.test(bad)) ?? { why: other }).why();
-	}
+	// The words for each group of failedWhy.
+	const label: Record<FailedWhy, () => string> = {
+		rules: () => t('downloads.hfail.rules'),
+		mismatch: () => t('downloads.hfail.mismatch'),
+		decide: () => t('downloads.hfail.decide'),
+		download: () => t('downloads.hfail.download'),
+		import: () => t('downloads.hfail.import'),
+		indexer: () => t('downloads.hfail.indexer'),
+		subs: () => t('downloads.hfail.subtitles'),
+		other: () => t('downloads.hfail.other')
+	};
+	type Why = { key: FailedWhy; label: string };
 
 	const groups = $derived.by(() => {
 		const by = new Map<string, { why: Why; n: number }>();
 		for (const r of groupDownloads(feed.events)) {
 			if (!rowStep(r).failed) continue;
-			const why = whyOf(r);
+			const key = failedWhy(r);
+			const why = { key, label: label[key]() };
 			const g = by.get(why.key);
 			if (g) g.n++;
 			else by.set(why.key, { why, n: 1 });

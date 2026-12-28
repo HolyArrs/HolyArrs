@@ -30,6 +30,17 @@ Each title page has a History card with its latest rows. **All … rows** (it sh
 
 Example: to see why a movie was grabbed last night, open the movie, press **All … rows**, and read the rows for the chosen Release and the send.
 
+## Failed this week
+
+When something failed in the last 7 days, a line on top of History says how many, like **3 failed this week**, and why. Press **Show failed** to list those rows.
+
+**Not what the name said** counts downloads HolyArrs did not import because the file's picture is smaller than its name said.
+
+Example: a Release named `1080p` holds a 720p file. HolyArrs turns it down, and its row gives the reason, like `file is 720p, name said 1080p`.
+
+- Each download counts once, by its latest failure. If a later try was turned down for another reason, or failed another way, the download counts under that newer reason instead.
+- A season pack counts once. It is **Not what the name said** when any episode of its latest import was, even if other episodes were missing or turned down for other reasons.
+
 ## How long rows are kept
 
 Open **Settings > General** and find the **History** card.

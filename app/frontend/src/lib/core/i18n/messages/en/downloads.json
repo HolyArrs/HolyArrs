@@ -267,6 +267,7 @@
 	"downloads.hfail.one": "1 failed this week",
 	"downloads.hfail.many": "{n} failed this week",
 	"downloads.hfail.rules": "No copy met your rules",
+	"downloads.hfail.mismatch": "Not what the name said",
 	"downloads.hfail.decide": "Waiting for your decision",
 	"downloads.hfail.download": "Download failed",
 	"downloads.hfail.import": "Import failed",
