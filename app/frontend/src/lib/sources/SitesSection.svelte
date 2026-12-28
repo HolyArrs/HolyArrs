@@ -16,7 +16,7 @@
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { addSite, siteFacts } from './add-site.ts';
-	import { allSites, siteTaken, type SiteChoice } from './api.ts';
+	import { allSites, siteProtocol, siteTaken, type SiteChoice } from './api.ts';
 	import { followSites, loadSites, siteList, type SiteCheck } from './site-list.svelte.ts';
 	import type { SourceView } from './types.ts';
 
@@ -54,7 +54,7 @@
 		});
 		const order: Record<string, number> = { up: 0, limited: 1, unknown: 2, down: 3, open: 0, signup: 1, private: 2 };
 		const val = (i: (typeof out)[number]): string | number =>
-			sortBy === 'has' ? kinds.map((k) => (has(i.site, k.id) ? '0' : '1')).join('') : sortBy === 'lang' ? langsOf(i.key).join(' ') : sortBy === 'proto' ? 'torrent' : sortBy === 'access' ? order[accessOf(i.site)] : sortBy === 'now' ? order[i.now] : i.name.toLowerCase();
+			sortBy === 'has' ? kinds.map((k) => (has(i.site, k.id) ? '0' : '1')).join('') : sortBy === 'lang' ? langsOf(i.key).join(' ') : sortBy === 'proto' ? siteProtocol(i.key) : sortBy === 'access' ? order[accessOf(i.site)] : sortBy === 'now' ? order[i.now] : i.name.toLowerCase();
 		return out.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : a.name.localeCompare(b.name)) * dir; });
 	});
 	function sortOn(k: string) {
@@ -84,7 +84,7 @@
 	function dropFits(i: (typeof items)[number], p: Record<string, string>) {
 		const on = (k: string) => (p[k] ?? 'all') === 'all';
 		pickedLang = on('lang') ? '' : p.lang;
-		return (on('cat') || has(i.site, p.cat)) && (on('lang') || langsOf(i.key).includes(p.lang)) && (on('proto') || p.proto === 'torrent') && (on('access') || accessOf(i.site) === p.access) && (on('now') || i.now === p.now);
+		return (on('cat') || has(i.site, p.cat)) && (on('lang') || langsOf(i.key).includes(p.lang)) && (on('proto') || p.proto === siteProtocol(i.key)) && (on('access') || accessOf(i.site) === p.access) && (on('now') || i.now === p.now);
 	}
 	function checkTip(i: (typeof items)[number]) {
 		const c = i.check;
@@ -149,7 +149,7 @@
 					<span class="own"><span class="nm"><b>{i.name}</b>{#if i.note}<ExperimentalBadge />{/if}</span><span class="about" title={i.about}>{i.about}</span></span>
 					<span class="c kinds">{#each kinds as k (k.id)}{@const on = has(i.site, k.id)}<span class:off={!on} aria-hidden="true" title={k.label}><Icon name={k.icon} size={16} /></span>{#if on}<span class="sr">{k.label}</span>{/if}{/each}</span>
 					<span class="c langs">{#each few as c (c)}<span class="lg" title={langName(c)}><svg viewBox="0 0 30 20" aria-hidden="true">{@html flagOf(c)}</svg>{c.toUpperCase()}</span>{:else}<span class="lg">{t('sources.sites.anyLanguage')}</span>{/each}{#if all.length > few.length}{@const rest = all.filter((c) => !few.includes(c)).map(langName).join(', ')}<span class="lg more" title={rest} aria-label={rest}>+{all.length - few.length}</span>{/if}</span>
-					<span class="c mid" title={t('sources.sites.proto.torrent')}><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" /><path d="M5 8h4M15 8h4" /></svg><span class="sr">{t('sources.sites.proto.torrent')}</span></span>
+					{#if siteProtocol(i.key) === 'usenet'}<span class="c mid" title={t('sources.sites.proto.usenet')}><Icon name="mail" size={16} /><span class="sr">{t('sources.sites.proto.usenet')}</span></span>{:else}<span class="c mid" title={t('sources.sites.proto.torrent')}><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z" /><path d="M5 8h4M15 8h4" /></svg><span class="sr">{t('sources.sites.proto.torrent')}</span></span>{/if}
 					<span class="c mid" title={t(i.site.key ? 'sources.sites.private' : 'sources.sites.open')}><Icon name={i.site.key ? 'key' : 'globe'} size={16} /><span class="sr">{t(i.site.key ? 'sources.sites.private' : 'sources.sites.open')}</span></span>
 					<span class="c mid" title={checkTip(i)}><span class="sq {i.now}" aria-hidden="true"></span><span class="sr">{nowWord(i.now)}</span></span>
 					<span class="st">{@render action(i)}</span>

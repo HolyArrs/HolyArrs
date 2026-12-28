@@ -67,3 +67,16 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 	}
 	return out, nil
 }
+
+// UseForTest puts m over the built-in cards until the returned func is called.
+func UseForTest(m map[string]*Card) (restore func()) {
+	all := map[string]*Card{}
+	for id, c := range Builtin() {
+		all[id] = c
+	}
+	for id, c := range m {
+		all[id] = c
+	}
+	old := current.Swap(&all)
+	return func() { current.Store(old) }
+}

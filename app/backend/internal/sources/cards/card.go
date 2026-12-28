@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"reflect"
 	"regexp"
 	"slices"
 	"strconv"
@@ -18,15 +19,23 @@ import (
 
 // Version is the card format this code understands. HolyArrs skips cards
 // with a higher number, so older installs never break on newer cards.
-const Version = 1
+const Version = 2
+
+// Readers HolyArrs already has, which a format 2 card names with "uses" in
+// place of its own search and reader.
+var usesKinds = map[string][]string{"newznab": {"movie", "tv", "music"}, "unit3d": {"movie", "tv"}}
 
 // MaxBytes is the largest card file.
 const MaxBytes = 32 << 10
 
 // Card is one site, as data.
 type Card struct {
-	Schema    string   `json:"$schema,omitempty"`
-	Format    int      `json:"format"`
+	Schema string `json:"$schema,omitempty"`
+	Format int    `json:"format"`
+	// Uses is "" for a card with its own search and reader (format 1), else
+	// "newznab" or "unit3d" (format 2): the site is read as that kind, and
+	// the card gives only its name, address and pacing.
+	Uses      string   `json:"uses,omitempty"`
 	ID        string   `json:"id"`
 	Name      string   `json:"name"`
 	About     string   `json:"about"`
@@ -109,8 +118,12 @@ func Parse(b []byte) (*Card, error) {
 func (c *Card) Check() error {
 	var errs []error
 	bad := func(f string, a ...any) { errs = append(errs, fmt.Errorf(f, a...)) }
-	if c.Format != Version {
-		bad("format must be %d", Version)
+	want := 1
+	if c.Uses != "" {
+		want = 2
+	}
+	if c.Format != want {
+		bad("format must be %d", want)
 	}
 	if !idRe.MatchString(c.ID) {
 		bad("id %q: use 1-40 lowercase letters, numbers and dashes", c.ID)
@@ -158,6 +171,13 @@ func (c *Card) Check() error {
 	}
 	if c.Pacing.TimeoutMS < 2000 || c.Pacing.TimeoutMS > 60000 {
 		bad("pacing.timeout_ms: 2000 to 60000")
+	}
+	if c.Uses != "" {
+		c.checkUses(bad)
+		if len(c.Maintainers) == 0 {
+			bad("maintainers: at least one GitHub name")
+		}
+		return errors.Join(errs...)
 	}
 	need := map[string]bool{}
 	checkReq := func(name string, r *Request) {
@@ -225,6 +245,27 @@ func (c *Card) Check() error {
 		}
 	}
 	return errors.Join(errs...)
+}
+
+// checkUses checks what only a card that names a reader must hold to.
+func (c *Card) checkUses(bad func(string, ...any)) {
+	kinds, ok := usesKinds[c.Uses]
+	if !ok {
+		bad(`uses: "newznab" or "unit3d"`)
+		return
+	}
+	for _, k := range c.Kinds {
+		if !has(kinds, k) {
+			bad("kinds: a %s site has only %s", c.Uses, strings.Join(kinds, ", "))
+		}
+	}
+	if c.SignIn.Type != "key" {
+		bad(`sign_in.type: "key" for a card with uses`)
+	}
+	if c.Search.Path != "" || c.Search.Method != "" || len(c.Search.Body) > 0 || len(c.Search.Headers) > 0 ||
+		c.Latest != nil || c.SearchText != "" || len(c.Categories) > 0 || !reflect.DeepEqual(c.Reader, readers.Spec{}) {
+		bad("a card with uses has no search, latest, search_text, categories or reader")
+	}
 }
 
 // Query is what HolyArrs is looking for.

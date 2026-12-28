@@ -19,6 +19,8 @@ type Site struct {
 	SignIn string `json:"sign_in"`
 	// Kinds are the media types the site serves.
 	Kinds []string `json:"kinds"`
+	// Uses is "newznab" or "unit3d" for a named site read as that kind.
+	Uses string `json:"uses,omitempty"`
 	// Limits are polite defaults: one call at a time with a gap, a cap per hour.
 	GapMS     int `json:"gap_ms"`
 	PerHour   int `json:"per_hour"`
@@ -52,13 +54,31 @@ func isCoded(id string) bool {
 	return slices.ContainsFunc(codedSites, func(s Site) bool { return s.ID == id })
 }
 
+// siteReader is the code a site is read with: its own id, or for a card with
+// uses the kind it names.
+func siteReader(id string) string {
+	if c := cards.Current()[id]; c != nil && c.Uses != "" && !isCoded(id) {
+		return c.Uses
+	}
+	return id
+}
+
+// namedSite says whether a site's card only names a reader.
+func namedSite(id string) bool {
+	c := cards.Current()[id]
+	return c != nil && c.Uses != "" && !isCoded(id)
+}
+
 // siteCard is the card a site is read with now; nil for a site read by code
-// and for one the list doesn't have.
+// (also one a card only names) and for one the list doesn't have.
 func siteCard(id string) *cards.Card {
 	if isCoded(id) {
 		return nil
 	}
-	return cards.Current()[id]
+	if c := cards.Current()[id]; c != nil && c.Uses == "" {
+		return c
+	}
+	return nil
 }
 
 // Sites lists the sites that can be added now, in the order the add form
@@ -132,7 +152,7 @@ func cardSite(c *cards.Card) (Site, bool) {
 	if len(kinds) == 0 {
 		return Site{}, false
 	}
-	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Kinds: kinds,
+	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, Kinds: kinds,
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 

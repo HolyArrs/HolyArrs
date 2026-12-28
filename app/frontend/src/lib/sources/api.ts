@@ -220,13 +220,16 @@ export function siteFits(s: Pick<SiteChoice, 'kinds' | 'anime'>, f: SiteFilter):
 	return !s.anime && s.kinds.includes(f);
 }
 
+// siteProtocol is what a built-in site's releases are downloaded by.
+export const siteProtocol = (id: string) => (siteByID(id)?.uses === 'newznab' ? 'usenet' : 'torrent');
+
 // pickSite fills a new form with a built-in site's address and limits.
 export function pickSite(f: SourceForm, id: string): void {
 	const s = siteByID(id);
 	if (!s) return;
 	const before = siteByID(f.site);
 	f.site = s.id;
-	f.protocol = 'torrent';
+	f.protocol = siteProtocol(s.id);
 	f.url = s.url;
 	if (!f.name.trim() || f.name === before?.name) f.name = s.name;
 	f.kinds = [...s.kinds];
@@ -263,7 +266,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			: f.format === 'site' && cookieSite(f.site)
 				? { site_agent: f.site_agent.trim() }
 				: {}),
-		protocol: f.format === 'site' ? 'torrent' : f.protocol,
+		protocol: f.format === 'site' ? siteProtocol(f.site) : f.protocol,
 		url: f.url.trim(),
 		api_key: f.api_key,
 		use_for: { feed: f.feed, auto_search: rss ? false : f.auto_search, hand_search: rss ? false : f.hand_search },

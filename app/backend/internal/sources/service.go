@@ -50,6 +50,7 @@ var (
 	ErrNoVault       = errors.New("keys cannot be stored: the secrets vault is not open")
 	ErrSeeders       = errors.New("min_seeders must be 0 or more")
 	ErrSeedGoal      = errors.New("seed_goal is a torrent Source's ratio above 0 and up to 1000, and minutes from 1 to 1 year")
+	ErrSiteKey       = errors.New("this site needs your API key: paste it from your profile on the site")
 	ErrSiteUser      = errors.New("site_user is your user id on the site: digits only")
 	ErrSiteLogin     = errors.New("site_login is passkey or cookie, and site_agent is one line of up to 500 characters")
 )
@@ -311,7 +312,7 @@ func SetPaused(ctx context.Context, s *database.Store, id int64, paused bool, by
 
 // ConfigFor builds the Client settings for a Source and opens its key, passkey and proxy password.
 func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config, error) {
-	cfg := Config{Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
+	cfg := Config{Named: namedSite(src.Extra[extraSiteKind]), Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
 		GapMS: src.Limits.GapMS, PerWindow: src.Limits.SearchesPerWindow, ProxyAllowLocal: src.ProxyAllowLocal,
 		Window: time.Duration(src.Limits.WindowSeconds) * time.Second, Timeout: time.Duration(src.Limits.TimeoutMS) * time.Millisecond}
 	open := func(ref *int64) (string, error) {
@@ -514,8 +515,19 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 			}
 			site.ID = id
 		}
-		if in.Protocol != "" && in.Protocol != "torrent" {
+		want := "torrent"
+		if site.Uses == "newznab" {
+			want = "usenet"
+		}
+		if in.Protocol != "" && in.Protocol != want {
 			return "", "", ErrProtocol
+		}
+		if isNew && site.Uses != "" && strings.TrimSpace(in.APIKey) == "" {
+			return "", "", ErrSiteKey
+		}
+		if site.Uses == "newznab" {
+			// Kept as an ordinary Newznab Source that remembers its site.
+			src.Format = "newznab"
 		}
 		if isNew && strings.TrimSpace(in.URL) == "" {
 			in.URL = site.URL
@@ -528,6 +540,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 	}
 	proto := cmp.Or(in.Protocol, addressProto(in, src))
+	if site.Uses == "newznab" && isNew {
+		proto = "usenet"
+	}
 	if proto == "" && isNew {
 		proto = "torrent"
 		if src.Format == "newznab" {
