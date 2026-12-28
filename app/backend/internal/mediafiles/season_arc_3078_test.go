@@ -36,6 +36,39 @@ func labels(eps []EpisodeRef) string {
 
 func TestArcOverTwoSeasons3078(t *testing.T) {
 	show, eps := arcs()
+	t.Run("names of the seasons only", func(t *testing.T) { arcReads(t, show, eps) })
+	show.Aliases = []string{show.Name + ": Big Bang Mission", show.Name + " Universe Mission"}
+	t.Run("also names of the show", func(t *testing.T) { arcReads(t, show, eps) })
+
+	const s = "Super Dragon Ball Heroes "
+	show, _ = arcs()
+	// The whole arc is both seasons; without the first one's name it is not known.
+	lib := []TitleRef{show}
+	for rest, want := range map[string][]int{"": {3, 4}, "S03 ": {3}, "Season 4 ": {4}} {
+		if p := ParseForLibrary("[Desu] "+s+"Big Bang Mission "+rest+"[1080p]", releasename.Hints{Show: true}, lib); p.Show == nil || !slices.Equal(p.Show.Seasons, want) {
+			t.Errorf("whole arc %q: %+v", rest, p.Show)
+		}
+	}
+	// Other leftovers after the name are not the whole arc, nor the show's own
+	// numbers.
+	for _, rest := range []string{"[05]", "(05)", "1x05", "E12E13", "Final - 05", "OVA - 01", "SP1", "(01-11)", "(12-19)", "2020-02-23"} {
+		name := "[Desu] " + s + "Big Bang Mission " + rest + " [1080p]"
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
+			t.Errorf("%s: read as %+v", name, p.Show)
+		}
+		if found, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 {
+			t.Errorf("file %s: %s", name, labels(found))
+		}
+	}
+	delete(lib[0].SeasonWords, 3)
+	for _, name := range []string{"[Desu] " + s + "Big Bang Mission [1080p]", "[Desu] " + s + "Big Bang Mission - 05 [1080p]"} {
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
+			t.Errorf("%s: read as %+v", name, p.Show)
+		}
+	}
+}
+
+func arcReads(t *testing.T, show TitleRef, eps []EpisodeRef) {
 	const s = "Super Dragon Ball Heroes "
 	for name, want := range map[string]string{
 		"[Desu is dead] " + s + "Big Bang Mission Episode 5 (SDBH Episode 25) [1080p]": "S03E05",
@@ -68,28 +101,6 @@ func TestArcOverTwoSeasons3078(t *testing.T) {
 			if got := labels(found); got != want {
 				t.Errorf("file %s, numbering %d: %q, want %q", name, by, got, want)
 			}
-		}
-	}
-	// The whole arc is both seasons; without the first one's name it is not known.
-	lib := []TitleRef{show}
-	if p := ParseForLibrary("[Desu] "+s+"Big Bang Mission [1080p]", releasename.Hints{Show: true}, lib); p.Show == nil || !slices.Equal(p.Show.Seasons, []int{3, 4}) {
-		t.Errorf("whole arc: %+v", p.Show)
-	}
-	// Other leftovers after the name are not the whole arc, nor the show's own
-	// numbers.
-	for _, rest := range []string{"[05]", "(05)", "1x05", "E12E13", "Final - 05", "OVA - 01", "SP1", "(01-11)", "(12-19)", "S03", "Season 4", "2020-02-23"} {
-		name := "[Desu] " + s + "Big Bang Mission " + rest + " [1080p]"
-		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
-			t.Errorf("%s: read as %+v", name, p.Show)
-		}
-		if found, _ := MatchEpisodes(ParseForShow(name+".mkv", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure), OrderAired, eps); len(found) > 0 && !strings.HasPrefix(rest, "S0") && rest != "Season 4" { // those give a season themselves
-			t.Errorf("file %s: %s", name, labels(found))
-		}
-	}
-	delete(lib[0].SeasonWords, 3)
-	for _, name := range []string{"[Desu] " + s + "Big Bang Mission [1080p]", "[Desu] " + s + "Big Bang Mission - 05 [1080p]"} {
-		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); MatchTitle(p, lib).Title != nil {
-			t.Errorf("%s: read as %+v", name, p.Show)
 		}
 	}
 }
@@ -151,9 +162,11 @@ func TestNotTheWholeSeason3078(t *testing.T) {
 	show.NameSeasons([]Part{season(1, "Season 1"), season(4, "Some Show: The Final Season")})
 	lib := []TitleRef{show}
 	for rest, want := range map[string]bool{"[1080p]": true, "S04 [1080p]": true, "S01 [1080p]": true, "(01-12) [1080p]": true, "[Batch] [1080p]": true,
-		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false} {
+		"Part 2 [1080p]": false, "Part 2 - 05 [1080p]": false, "Cour 2 [1080p]": false, "(05-08) [1080p]": false, "#12 [1080p]": false, "S05 [1080p]": false, "Season 5 [1080p]": false,
+		"(05) [1080p]": false, "Vol.2 [1080p]": false, "S06 [1080p]": true} { // releases call it season 6
 		p := ParseForLibrary("[Grp] Some Show The Final Season "+rest, releasename.Hints{Show: true}, lib)
-		if got := MatchTitle(p, lib).Title != nil; got != want {
+		found, _ := MatchEpisodes(p, OrderAired, []EpisodeRef{{Season: 1, Episode: 1}, {Season: 4, Episode: 1, AltSeason: 6, AltEpisode: 1}, {Season: 5, Episode: 1}})
+		if got := MatchTitle(p, lib).Title != nil && labels(found) == "S04E01"; got != want {
 			t.Errorf("%s: read %v as %+v", rest, got, p.Show)
 		}
 	}
@@ -203,6 +216,9 @@ func TestPastTheEnd3078(t *testing.T) {
 		{"Show.S01E06.1080p.WEB-JOD", list(6), false},
 		{"Show.S01E07.1080p.WEB-JOD", list(6), true},
 		{"Show.S01.1080p.WEB-JOD", list(6), false},
+		{"Show.S02E05.1080p.WEB-JOD", list(2, 2, 2), true},
+		{"Show.S02E05.1080p.WEB-JOD", list(2, 6), false}, // it has that episode itself
+		{"Show.S02.1080p.WEB-JOD", list(2, 6), false},
 		{"Show.S02E05.1080p.WEB-JOD", list(30), false}, // the other may well be released in two seasons
 		{"Show.S02E05.1080p.WEB-JOD", nil, false},      // its episodes are not known
 		{"Show.S09E05.1080p.WEB-JOD", list(6), false},  // not this show's either

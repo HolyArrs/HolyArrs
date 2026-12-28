@@ -117,6 +117,9 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 	}
 	switch p.Kind.Value {
 	case releasename.KindSeasonPack, releasename.KindMultiSeason:
+		if g := sh.SeasonGiven; g > 0 && !slices.ContainsFunc(eps, func(e EpisodeRef) bool { return e.Season == sh.Seasons[0] && e.AltSeason == g }) {
+			return nil, fmt.Sprintf("the name says season %d but names season %d", g, sh.Seasons[0])
+		}
 		// An episode sits in the season release names give it; the stored
 		// season counts only when that finds nothing.
 		find(func(e EpisodeRef) bool { s, _ := named(e); return slices.Contains(sh.Seasons, s) })

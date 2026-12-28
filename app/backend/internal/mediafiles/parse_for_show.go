@@ -112,6 +112,9 @@ type showReading struct {
 func readForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) showReading {
 	h.Show, show.Kind = true, "show"
 	file := name
+	if quoted, ok := releasename.QuotedFile(name); ok {
+		name = quoted
+	}
 	name = spaceGluedNumber(name, []TitleRef{show})
 	r := showReading{plain: releasename.Parse(name, h)}
 	r.plain.Original = file
@@ -139,8 +142,9 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 		r.plain = n.read
 		sh = r.plain.Show
 	}
-	if given && ok && sameSeason(sh.Seasons, n.read.Show.Seasons, eps) {
-		// The name and the number say one season, so its own numbers count.
+	if given && ok && (sameSeason(sh.Seasons, n.read.Show.Seasons, eps) || len(sh.Seasons) > 1 && slices.Equal(sh.Seasons, n.read.Show.Episodes)) {
+		// The name and the number say one season, so its own numbers count; and
+		// "3rd Season 01-03" by itself reads as seasons 1 to 3.
 		r.read, r.stated = n.read, true
 		return r
 	}
@@ -157,9 +161,7 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	}
 	if !ok && n.stated && sh != nil {
 		// "Big Bang Mission 11-12" over two seasons: not running numbers either.
-		none := releasename.ShowNumbers{Conf: sh.Conf}
-		r.read, r.stated = r.plain, true
-		r.read.Kind.Value, r.read.Show = releasename.KindEpisode, &none
+		r.read, r.stated = noNumbers(r.plain), true
 		return r
 	}
 	read := n.read

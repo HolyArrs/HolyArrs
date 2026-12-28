@@ -246,6 +246,20 @@ func TestNamesakeThatIsOver(t *testing.T) {
 	}
 }
 
+// A finished show with shorter seasons still has the episode of that number,
+// however late that comes in the show searched.
+func TestNamesakeWithShorterSeasons(t *testing.T) {
+	names := [3]string{"One Morning in Copper Valley", "Two Mornings in Copper Valley", "Three Mornings in Copper Valley"}
+	f, sr, set := twoShows(t, names, [3]string{"A Day Out", "", ""})
+	exec(t, f.fixture, `INSERT INTO items (title_id, kind, numbers, name, source_ids, created_at, created_by, updated_at, updated_by)
+		SELECT (SELECT id FROM titles WHERE year = 2001), 'episode', numbers, 'Another Day Out', '{}', created_at, created_by, updated_at, updated_by FROM items WHERE id = ?`, f.items["S02E01"])
+	for name, waits := range map[string]bool{"S02E01": true, "S02": true, "S01E03": false} {
+		if got := doubtOf(t, sr, set, found{item: Item{Title: "Copper.Valley." + name + ".1080p.WEB-DL.H.264-JOD"}}); (got != "") != waits {
+			t.Errorf("%s: %q", name, got)
+		}
+	}
+}
+
 // The other show's id counts too when the release goes by a name only the
 // show searched has.
 func TestOtherShowsIDUnderOwnName(t *testing.T) {

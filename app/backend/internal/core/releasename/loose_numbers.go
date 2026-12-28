@@ -49,10 +49,10 @@ func spaceGluedNumber(s string) string {
 	return s[:m[3]] + " - " + s[m[4]:end] + " - " + s[m[8]:]
 }
 
-// quotedFile is the video file a Usenet subject quotes next to its file
+// QuotedFile is the video file a Usenet subject quotes next to its file
 // counter ("[1/8] \"[Group] Show - 02 [1080p].mkv\""). The words around it
 // win when they say anything the file's name does not ("Second Season").
-func quotedFile(name string) (string, bool) {
+func QuotedFile(name string) (string, bool) {
 	c := rePostCounter.FindStringIndex(name)
 	if c == nil || strings.Count(name, `"`) != 2 {
 		return "", false

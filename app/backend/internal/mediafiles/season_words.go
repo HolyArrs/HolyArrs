@@ -136,14 +136,14 @@ func CleanSeasonWords(in []SeasonWord, number int, show TitleRef, parts []Part) 
 			return nil, false
 		}
 		for o := range show.namesOfSeasons() {
-			if from := max(o.First, 1); o.season != number && releasename.CleanName(o.Name) == c && (from == first || (o.season < number) != (from < first)) {
+			if from := max(o.First, 1); o.season != number && sameSeasonName(o.Name, name) && (from == first || (o.season < number) != (from < first)) {
 				return nil, false
 			}
 		}
 		if first == 1 {
 			first = 0
 		}
-		if i := slices.IndexFunc(out, func(o SeasonWord) bool { return releasename.CleanName(o.Name) == c }); i >= 0 {
+		if i := slices.IndexFunc(out, func(o SeasonWord) bool { return sameSeasonName(o.Name, name) }); i >= 0 {
 			if out[i].First != first {
 				return nil, false
 			}
@@ -152,4 +152,9 @@ func CleanSeasonWords(in []SeasonWord, number int, show TitleRef, parts []Part) 
 		out = append(out, SeasonWord{name, first})
 	}
 	return out, len(out) <= MaxSearchWords
+}
+
+// sameSeasonName says releases write two names alike.
+func sameSeasonName(a, b string) bool {
+	return slices.ContainsFunc(releasename.NameForms(a), func(f string) bool { return slices.Contains(releasename.NameForms(b), f) })
 }

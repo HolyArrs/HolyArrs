@@ -20,11 +20,13 @@ func TestArcPackImport3078(t *testing.T) {
 		words map[int][]mediafiles.SeasonWord
 		from  int
 		last  int // last file placed
+		alias []string
 	}{
-		"name on season 3 only": {source, map[int][]mediafiles.SeasonWord{3: word(0)}, 3, 11},
-		"name on both seasons":  {source, map[int][]mediafiles.SeasonWord{3: word(0), 4: word(12)}, 3, 19},
-		"everything wanted":     {source, map[int][]mediafiles.SeasonWord{3: word(0), 4: word(12)}, 1, 19},
-		"the source's own name": {map[int]string{3: "Big Bang Mission"}, nil, 3, 11},
+		"name on season 3 only":   {source, map[int][]mediafiles.SeasonWord{3: word(0)}, 3, 11, nil},
+		"name on both seasons":    {source, map[int][]mediafiles.SeasonWord{3: word(0), 4: word(12)}, 3, 19, nil},
+		"everything wanted":       {source, map[int][]mediafiles.SeasonWord{3: word(0), 4: word(12)}, 1, 19, nil},
+		"also a name of the show": {source, map[int][]mediafiles.SeasonWord{3: word(0), 4: word(12)}, 1, 19, []string{"Super Dragon Ball Heroes Big Bang Mission"}},
+		"the source's own name":   {map[int]string{3: "Big Bang Mission"}, nil, 3, 11, nil},
 	} {
 		var eps []Episode
 		for s, n := range []int{6, 13, 11, 8} {
@@ -38,7 +40,7 @@ func TestArcPackImport3078(t *testing.T) {
 		for i := 1; i <= 20; i++ {
 			files = append(files, Candidate{Path: fmt.Sprintf("/dl/arc/[Desu] Super Dragon Ball Heroes Big Bang Mission - %02d [1080p].mkv", i), Size: 300 << 20})
 		}
-		show := mediafiles.TitleRef{ID: 2, Name: "Super Dragon Ball Heroes", Kind: "show", SeasonNames: c.names, SeasonWords: c.words}
+		show := mediafiles.TitleRef{ID: 2, Name: "Super Dragon Ball Heroes", Kind: "show", Aliases: c.alias, SeasonNames: c.names, SeasonWords: c.words}
 		for i, s := range PlanEpisodes(files, ShowTarget{LibraryPath: t.TempDir(), FolderName: "SDBH", Show: show, Order: mediafiles.OrderAired, Episodes: eps, ReleaseName: rel}) {
 			want := []int64{int64(19 + i + 1)} // season 3 starts at the 20th episode
 			if i+1 > c.last {

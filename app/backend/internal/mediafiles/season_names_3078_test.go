@@ -25,9 +25,17 @@ func symphonia(words ...string) TitleRef {
 	return t
 }
 
+// symphoniaArc has the arc's name as a search word of the show and as a name of season 2.
+func symphoniaArc() TitleRef {
+	t := symphonia()
+	t.Aliases = append(t.Aliases, "Tales of Symphonia Tethe'alla Arc")
+	t.SeasonWords = map[int][]SeasonWord{2: seasonWords("Tethe'alla Arc")}
+	return t
+}
+
 func heroes() TitleRef {
 	t := TitleRef{ID: 2, Name: "Super Dragon Ball Heroes", Aliases: []string{"Super Dragon Ball Heroes Universe Mission"}, Kind: "show"}
-	t.NameSeasons([]Part{season(2, "Universal Conflict Arc", "Universe Mission"), season(3, "Universe Creation Arc", "Big Bang Mission"), season(5, "Supreme Kai of Time Arc", "Ultra God Mission")})
+	t.NameSeasons([]Part{season(2, "Universe Mission"), season(3, "Universe Creation Arc", "Big Bang Mission"), season(4, "Conflict Arc"), season(5, "Supreme Kai of Time Arc", "Ultra God Mission")})
 	return t
 }
 
@@ -38,18 +46,21 @@ func TestSeasonNames3078(t *testing.T) {
 		season   int
 		episodes []int
 	}{
-		"[Final8]Tales of Symphonia - Tethe`alla - 02 (DVD 10-bit 1024x576 x264 AAC)[C5F781FF]":        {symphonia(), releasename.KindEpisode, 2, []int{2}},
-		"[Final8]Tales of Symphonia - United World - 02 (DVD 10-bit 848x480 x264 AAC)[3E8F969D]":       {symphonia("United World"), releasename.KindEpisode, 3, []int{2}},
-		"[Final8]Tales of Symphonia United World - 3rd Season 01-03 (BD 10-bit 1280x720 x264 AAC)":     {symphonia("United World"), releasename.KindMultiEpisode, 3, []int{1, 2, 3}},
-		"[Desu is dead] Super Dragon Ball Heroes Big Bang Mission Episode 5 (SDBH Episode 25) [1080p]": {heroes(), releasename.KindEpisode, 3, []int{5}},
-		"[Desu is dead] Super Dragon Ball Heroes Ultra God Mission Episode 4 (SDBH EP44) [1080p]":      {heroes(), releasename.KindEpisode, 5, []int{4}},
-		"Super Dragon Ball Heroes Universe Mission - 09 [1080p]":                                       {heroes(), releasename.KindAbsolute, 0, []int{9}},
-		"Super.Dragon.Ball.Heroes.Universe.Mission-9.[1080p]":                                          {heroes(), releasename.KindAbsolute, 0, []int{9}},
-		"[Desu] Super Dragon Ball Heroes - Big Bang Mission-9 [1080p]":                                 {heroes(), releasename.KindEpisode, 3, []int{9}},
-		"[Desu] Super Dragon Ball Heroes Universe Mission-09v2 [1080p]":                                {heroes(), releasename.KindAbsolute, 0, []int{9}},
-		"[Desu] Super Dragon Ball Heroes Universe Mission-01~06 [1080p]":                               {heroes(), releasename.KindMultiEpisode, 2, []int{1, 2, 3, 4, 5, 6}},
-		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc (1080p)":                             {heroes(), releasename.KindSeasonPack, 2, nil},
-		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc (Episodes 1-13) (1080p)":             {heroes(), releasename.KindSeasonPack, 2, nil},
+		"[Final8]Tales of Symphonia - Tethe`alla - 02 (DVD 10-bit 1024x576 x264 AAC)[C5F781FF]":                       {symphonia(), releasename.KindEpisode, 2, []int{2}},
+		"[Final8]Tales of Symphonia - United World - 02 (DVD 10-bit 848x480 x264 AAC)[3E8F969D]":                      {symphonia("United World"), releasename.KindEpisode, 3, []int{2}},
+		"[Final8]Tales of Symphonia United World - 3rd Season 01-03 (BD 10-bit 1280x720 x264 AAC)":                    {symphonia("United World"), releasename.KindMultiEpisode, 3, []int{1, 2, 3}},
+		"[Desu is dead] Super Dragon Ball Heroes Big Bang Mission Episode 5 (SDBH Episode 25) [1080p]":                {heroes(), releasename.KindEpisode, 3, []int{5}},
+		"[Desu is dead] Super Dragon Ball Heroes Ultra God Mission Episode 4 (SDBH EP44) [1080p]":                     {heroes(), releasename.KindEpisode, 5, []int{4}},
+		"Super Dragon Ball Heroes Universe Mission - 09 [1080p]":                                                      {heroes(), releasename.KindAbsolute, 0, []int{9}},
+		"Super.Dragon.Ball.Heroes.Universe.Mission-9.[1080p]":                                                         {heroes(), releasename.KindAbsolute, 0, []int{9}},
+		"[Desu] Super Dragon Ball Heroes - Big Bang Mission-9 [1080p]":                                                {heroes(), releasename.KindEpisode, 3, []int{9}},
+		"[Desu] Super Dragon Ball Heroes Universe Mission-09v2 [1080p]":                                               {heroes(), releasename.KindAbsolute, 0, []int{9}},
+		"[Desu] Super Dragon Ball Heroes Universe Mission-01~06 [1080p]":                                              {heroes(), releasename.KindMultiEpisode, 2, []int{1, 2, 3, 4, 5, 6}},
+		"[Desu] Super Dragon Ball Heroes - Conflict Arc (1080p)":                                                      {heroes(), releasename.KindSeasonPack, 4, nil},
+		"[Desu] Super Dragon Ball Heroes - Conflict Arc (Episodes 1-13) (1080p)":                                      {heroes(), releasename.KindSeasonPack, 4, nil},
+		`[1/8] "[Tsundere] Tales of Symphonia ~ Tethe'alla Arc - 02 [BDRip h264 1920x1080 10bit FLAC][D76334CE].mkv"`: {symphoniaArc(), releasename.KindEpisode, 2, []int{2}},
+		"[Tsundere] Tales of Symphonia ~ Tethealla Arc - 01v2 [BDRip h264 1920x1080 10bit FLAC][57648F61]":            {symphoniaArc(), releasename.KindEpisode, 2, []int{1}},
+		"Tales.of.Symphonia.Tethealla.02.1080p.BluRay.x264-GRP":                                                       {symphoniaArc(), releasename.KindEpisode, 2, []int{2}},
 	} {
 		lib := []TitleRef{want.show}
 		p := ParseForLibrary(name, releasename.Hints{Show: true}, lib)
@@ -70,7 +81,7 @@ func TestSeasonNames3078(t *testing.T) {
 		"[Desu] Super Dragon Ball Heroes - Big Bang Mission Part 1 (Episodes 1-6) (1080p)":         heroes(),
 		"[Final8]Tales of Symphonia United World - 3rd Season (Episodes 2-3) [1080p]":              symphonia("United World"),
 		"Super.Dragon.Ball.Heroes.Universe.Mission-9.5.[1080p]":                                    heroes(),
-		"[Desu] Super Dragon Ball Heroes - Universal Conflict Arc Part 1 (Episodes 7-12) (1080p)":  heroes(),
+		"[Desu] Super Dragon Ball Heroes - Conflict Arc Part 1 (Episodes 7-12) (1080p)":            heroes(),
 		"[Final8]Tales of Symphonia United World - 2nd Season 01-03 (BD 10-bit 1280x720 x264 AAC)": symphonia("United World"),
 	} {
 		lib := []TitleRef{show}
@@ -141,7 +152,7 @@ func TestCleanSeasonWords(t *testing.T) {
 	if _, ok := CleanSeasonWords(seasonWords("one", "two", "three", "four"), 3, show, parts); ok {
 		t.Error("four names were taken")
 	}
-	if got, ok := CleanSeasonWords([]SeasonWord{{"Big Bang", 0}, {"Big-Bang", 12}}, 3, show, parts); ok {
+	if got, ok := CleanSeasonWords([]SeasonWord{{"Hero's Bang", 0}, {"Heros Bang", 12}}, 3, show, parts); ok {
 		t.Errorf("one name from two numbers: %v", got)
 	}
 }

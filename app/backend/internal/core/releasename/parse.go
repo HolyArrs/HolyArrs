@@ -230,6 +230,9 @@ type ShowNumbers struct {
 	// SeasonByName says the season was given by its name ("Show Rising 05"),
 	// so it is the show's own season, however releases number it.
 	SeasonByName bool `json:"-"`
+	// SeasonGiven is another season number beside that name ("Show Rising
+	// S05"): it must be the one releases use for the season named.
+	SeasonGiven int `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
@@ -256,7 +259,7 @@ func Parse(name string, h Hints) Result {
 	if h.Music {
 		return parseMusic(name, h)
 	}
-	if file, ok := quotedFile(name); ok {
+	if file, ok := QuotedFile(name); ok {
 		r := Parse(file, h)
 		r.Original = name
 		return r

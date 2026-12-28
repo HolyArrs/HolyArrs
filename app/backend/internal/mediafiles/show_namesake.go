@@ -93,9 +93,9 @@ func hasLatin(s string) bool {
 }
 
 // PastTheEnd says a Release of the episodes found of one show can't be of
-// another that is over: they come later in their show than the other has
-// episodes at all, or aired after its last one. How the Release numbers its
-// seasons makes no difference to that.
+// another that is over: it has no episode of those numbers, and they come later
+// in their show than it has episodes at all, so numbering its seasons another
+// way doesn't give it one either. A day counts when it is after its last one.
 func PastTheEnd(p releasename.Result, found, eps, other []EpisodeRef) bool {
 	total, last := 0, ""
 	for _, e := range other {
@@ -105,6 +105,9 @@ func PastTheEnd(p releasename.Result, found, eps, other []EpisodeRef) bool {
 		}
 	}
 	if total == 0 || len(found) == 0 {
+		return false
+	}
+	if theirs, _ := MatchEpisodes(p, OrderAired, other); len(theirs) > 0 {
 		return false
 	}
 	if p.Kind.Value == releasename.KindDaily {

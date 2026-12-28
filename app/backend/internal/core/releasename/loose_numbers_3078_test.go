@@ -39,7 +39,7 @@ func TestNamesReadLoosely3078(t *testing.T) {
 		"[1/8] \"abc123.par2\"", "Show S02 1080p WEB-GRP [1/8] \"Show.S02E01.mkv\"", "Show 2019 [1/8] \"a8f3.mkv\"", "He said \"Go.mkv\"", "[1/8] \"a.mkv\" \"b.mkv\"",
 		"[Grp] Show Second Season [01/13] - \"[Grp] Show - 01 [1080p].mkv\"", "[Grp] Working II [01/13] - \"[Grp] Working - 01 [1080p].mkv\"", "[1/8] \"Big.Movie.2020.1080p.WEB.x264-GRP.mkv\".exe",
 	} {
-		if f, ok := quotedFile(name); ok {
+		if f, ok := QuotedFile(name); ok {
 			t.Errorf("%s: took the quoted %q", name, f)
 		}
 	}
