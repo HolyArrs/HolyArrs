@@ -9,10 +9,12 @@
 	const words = $derived(freeParts(f.free_space).map((w) => w.trim()));
 </script>
 
-<!-- Only these two states come with a measured number: for a folder that is missing or cannot be written to, the server has none and sends 0. -->
-{#if f.health === 'ok' || f.health === 'no_hardlink'}<span class="free">{#if words[0]}<span class="fw">{words[0]}</span>{/if}<b>{size.num}</b><small>{size.unit}</small>{#if words[1]}<span class="fw">{words[1]}</span>{/if}</span>{/if}
+<!-- Only these states come with a measured number: for a folder that is missing or cannot be written to, the server has none and sends 0. -->
+{#if f.health === 'ok' || f.health === 'no_hardlink' || f.health === 'unknown'}<span class="free">{#if words[0]}<span class="fw">{words[0]}</span>{/if}<b>{size.num}</b><small>{size.unit}</small>{#if words[1]}<span class="fw">{words[1]}</span>{/if}</span>{/if}
 <span class="where"><bdi dir="ltr">{f.path}</bdi></span>
 <span class="st {tone}"><i></i><span>{health}{#if whyDoc && tone !== 'ok' && !f.other_drive}{' '}<a class="why-link" href={whyDoc} target="_blank" rel="noopener noreferrer">{t('settings.libraryFolders.whyCopies')}</a>{/if}</span></span>
+<!-- Why the hardlink test could not run, in the server's words. -->
+{#if f.health === 'unknown' && !f.other_drive}<span class="where">{f.health_reason}</span>{/if}
 
 <style>
 	/* Free room: the number large, the unit small beside it, as on the Home storage tile. */
