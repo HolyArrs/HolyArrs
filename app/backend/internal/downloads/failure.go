@@ -199,7 +199,9 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	case InClientRemove:
 		c.DeleteFiles = true
 	case InClientLeave:
-		c.DeleteFiles = false
+		// The job is the person's now: it stays off Downloads as well, or it
+		// would come back there as a job from outside.
+		c.DeleteFiles, hide = false, hide || !gone && d.ExternalID != ""
 	}
 	kept, later := "", false
 	if finishedState(d.State) && !gone {

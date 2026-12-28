@@ -12,7 +12,7 @@ import (
 // Hiding a job HolyArrs may not remove (#2547): on a Downloader set so
 // HolyArrs only reads it, Remove takes a finished or failed job off the
 // Downloads screen and leaves it in the Downloader, as the arr apps'
-// "ignore" does. The mark lives on the job's dl_items row, so it ends with
+// "ignore" does. Leave it there does the same on any Downloader. The mark lives on the job's dl_items row, so it ends with
 // the row once the Downloader drops the job.
 
 // hideKeyMax caps one item key; client ids are short (an info hash, a

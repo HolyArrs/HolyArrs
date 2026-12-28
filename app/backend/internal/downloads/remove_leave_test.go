@@ -2,11 +2,15 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"errors"
+	"fmt"
+	"strings"
 	"testing"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // laterChecks runs what the next syncs do about removals and clears.
@@ -47,6 +51,9 @@ func TestRemoveLeaveItThereAtLaterChecks(t *testing.T) {
 			laterChecks(w, m)
 			if r, c := waits(t, m, id); len(eng.removed) != 0 || r != nil || c != nil {
 				t.Fatalf("removed %v, waiting %v %v", eng.removed, r, c)
+			}
+			if !hiddenKeys(context.Background(), m.Store.Read())[clientKey{w.download(t, id).DownloaderID, hash}] {
+				t.Fatal("still listed in Downloads")
 			}
 			err := m.Remove(context.Background(), id, RemoveChoice{InClient: InClientRemove}, luis, "luis")
 			if !errors.Is(err, ErrNotActive) {
@@ -105,6 +112,76 @@ func TestRemoveLeaveEndsWaitingClear(t *testing.T) {
 				if len(eng.removed) != 1 || eng.removed[0] != hash+"|keep" || c != nil {
 					t.Fatalf("removed %v, clear waits %v", eng.removed, c)
 				}
+			}
+		})
+	}
+}
+
+// A left torrent stays off Downloads for good; it does not come back a few
+// minutes later as a torrent from outside. The other torrents stay listed.
+func TestRemoveLeaveStaysOffDownloads(t *testing.T) {
+	t.Parallel()
+	x := seed41(t, mediafiles.SlotInLibrary, "seeding")
+	exec41(t, x.s, "UPDATE downloaders SET writable = 1")
+	exec41(t, x.s, "UPDATE downloads SET external_id = ?", fmt.Sprintf("%040x", 1))
+	pointQB(t, x, qbList(t, outsideTorrents(3, 0)).URL)
+	feedStore(t, x.dl)
+	var id int64
+	_ = x.s.Read().QueryRow("SELECT id FROM downloads").Scan(&id)
+	if err := x.dl.Manager().Remove(context.Background(), id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+		t.Fatal(err)
+	}
+	exec41(t, x.s, "UPDATE downloads SET cleaned_at = '2020-01-01T00:00:00Z'")
+	feedStore(t, x.dl)
+	v := view(t, x.srv.URL+"/api/v1/downloads/view")
+	if v.OutsideTotal != 2 || len(v.Downloads) != 2 {
+		t.Fatalf("%d outside, %d rows", v.OutsideTotal, len(v.Downloads))
+	}
+}
+
+// Sent again later, HolyArrs follows the torrent again and shows it.
+func TestRemoveLeaveThenSentAgainShows(t *testing.T) {
+	w, m, id, _ := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
+	ctx := context.Background()
+	if err := m.Remove(ctx, id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+		t.Fatal(err)
+	}
+	d := w.download(t, id)
+	d.State = "downloading"
+	if err := m.Store.Write(ctx, func(tx *sql.Tx) error { return updateReused(tx, &d, luis) }); err != nil {
+		t.Fatal(err)
+	}
+	if h := hiddenKeys(ctx, m.Store.Read()); len(h) != 0 {
+		t.Fatalf("still hidden: %v", h)
+	}
+}
+
+// A better copy replaces the file of a left torrent: its category stays,
+// while its cross-seed, which nobody let go of, moves as before.
+func TestRemoveLeaveKeepsItsCategoryAfterAnUpgrade(t *testing.T) {
+	const rel = "Dune (2024)/Dune.mkv"
+	cross := strings.Repeat("b", 40)
+	for name, forget := range map[string]string{"known import": "", "import history gone": "DELETE FROM imports"} {
+		t.Run(name, func(t *testing.T) {
+			w, m, id, _ := replacedDownload(t, rel)
+			job := func(h, cat string) Job {
+				return Job{ID: h, Name: "Dune.2024.2160p", Category: cat, ContentPath: "/data/dl/Dune.mkv", Size: 20 << 20,
+					Files: []File{{Name: "Dune.mkv", Size: 20 << 20}}}
+			}
+			me := newMultiMoveEngine(job(hash, "holyarrs"), job(cross, "holyarrs.cross"))
+			m.Engine = func(domain.Downloader) (Engine, error) { return me, nil }
+			m.Forget(w.download(t, id).DownloaderID)
+			if err := m.Remove(context.Background(), id, RemoveChoice{InClient: InClientLeave}, luis, "luis"); err != nil {
+				t.Fatal(err)
+			}
+			if forget != "" {
+				if err := execSQL(w, forget); err != nil {
+					t.Fatal(err)
+				}
+			}
+			m.MoveReplacedFiles(context.Background(), []ReplacedFile{{Root: replRoot, Rel: rel, Size: 20 << 20}})
+			if len(me.moves) != 1 || me.moves[0] != cross+"|holyarrs-old" {
+				t.Fatalf("moves %v", me.moves)
 			}
 		})
 	}

@@ -49,6 +49,12 @@ func hideItem(tx *sql.Tx, downloaderID int64, key, at string) error {
 	return err
 }
 
+// showItem ends the hide mark of one job inside a write.
+func showItem(tx *sql.Tx, downloaderID int64, key string) error {
+	_, err := tx.Exec("UPDATE dl_items SET hidden_at = NULL WHERE downloader_id = ? AND lower(key) = lower(?) AND hidden_at IS NOT NULL", downloaderID, key)
+	return err
+}
+
 // hiddenKeys reads every hidden job, by Downloader and lower-case key.
 func hiddenKeys(ctx context.Context, db *sql.DB) map[clientKey]bool {
 	out := map[clientKey]bool{}

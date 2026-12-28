@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -112,7 +113,8 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 		}
 		primaryReady[dr.ID][hash] = true
 
-		if moved, err := m.replacedMoved(ctx, g.dl.ID); err != nil || moved {
+		// Its cross-seeds may move; a torrent the person let go of stays.
+		if moved, err := m.replacedMoved(ctx, g.dl.ID); err != nil || moved || g.dl.State == "cleaned" {
 			if alreadyHandled[dr.ID] == nil {
 				alreadyHandled[dr.ID] = map[string]bool{}
 			}
@@ -155,7 +157,12 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 		if readOnlyFor(dr) {
 			continue
 		}
-		m.moveExtraReplaced(ctx, dr, valid, primaryReady[dr.ID], primaryBlocked[dr.ID], alreadyHandled[dr.ID])
+		handled, err := m.letGoJobs(ctx, dr.ID)
+		if err != nil {
+			continue // tried again on the next upgrade
+		}
+		maps.Copy(handled, alreadyHandled[dr.ID])
+		m.moveExtraReplaced(ctx, dr, valid, primaryReady[dr.ID], primaryBlocked[dr.ID], handled)
 	}
 }
 
