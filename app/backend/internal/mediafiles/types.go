@@ -308,6 +308,8 @@ type PlanStep struct {
 	// episodes than the show lists): the download stays until a person
 	// decides, as nothing else holds it (#2571).
 	Unmatched bool `json:"unmatched,omitempty"`
+	// Unread marks a music file whose track HolyArrs could not tell.
+	Unread bool `json:"unread,omitempty"`
 }
 
 // PlaceResult is the outcome for one file of an Import.

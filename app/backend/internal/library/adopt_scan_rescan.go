@@ -366,7 +366,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 		// Movie version: walk the folder unlocked and only acquire the locks
 		// when unknown videos or unlinked found files need DB work.
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName))
 		var unknown []AdoptVideo
 		for _, vid := range vids {
 			if !known[strings.ToLower(vid.Path)] {

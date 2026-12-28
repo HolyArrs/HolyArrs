@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 	"time"
 
@@ -61,7 +62,7 @@ type DownloaderView struct {
 	// says HOLYARRS_READONLY_DOWNLOADERS keeps it read only whatever the switch.
 	Writable       bool `json:"writable"`
 	WritableLocked bool `json:"writable_locked"`
-	// ClearFinished: a Usenet job and its files leave the client once imported.
+	// ClearFinished: a Usenet or plugin job and its files leave the client once imported.
 	ClearFinished bool `json:"clear_finished"`
 	// AfterSeeding: a torrent leaves the client once imported and seeded.
 	AfterSeeding SeedingChoice `json:"after_seeding"`
@@ -240,6 +241,9 @@ func (a *Web) editDownloader(w http.ResponseWriter, r *http.Request) {
 	a.Manager().Forget(id)
 	if len(before.PathMap) == 0 {
 		d, _ = a.Manager().LearnSaveRoot(r.Context(), d, actor(r))
+	}
+	if len(d.PathMap) > 0 && !slices.Equal(before.PathMap, d.PathMap) {
+		a.Manager().importUnreadAgain(r.Context(), id, actor(r))
 	}
 	// A kind the edit left out may take the client's fitting category.
 	d = a.settleCategories(r, d, in.CategoryMovies == nil && in.CategoryShows == nil && in.CategoryMusic == nil)

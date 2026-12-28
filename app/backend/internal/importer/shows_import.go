@@ -182,7 +182,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	claimedSet := claimSet(d, cands, early)
-	mismatch := fakes.claimMismatch(claimed, claimedSet)
+	mismatch := anotherAlbum(ctx, db, fakes.claimMismatch(claimed, claimedSet), cands, items, ns.MusicReadTags)
 	pack := !music && relName != "" && videoFiles(claimedSet, t.names()...) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
 	lower := map[int]int{} // plan step to the real size of a pack's lower file
@@ -510,7 +510,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.SavePath, relName, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}

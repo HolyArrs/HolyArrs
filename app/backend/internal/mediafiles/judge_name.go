@@ -72,8 +72,8 @@ var inspectedCodecWord = map[string][2]string{"h264": {"x264", "h264"}, "hevc": 
 // The words of a name that give its codec and resolution. Each match
 // keeps the separator before it (group 1) and after it (group 3).
 var (
-	nameCodec = regexp.MustCompile(`(?i)(^|[ ._\[(-])([hx]\.? ?26[45]|hevc|avc|av1|vp9|xvid|divx|vc-?1|mpeg-?2|ma10p|hi10p?)([ ._\])-]|$)`)
-	nameRes   = regexp.MustCompile(`(?i)(^|[ ._\[(-])(\d{3,4}[pi])([ ._\])-]|$)`)
+	nameCodec = regexp.MustCompile(`(?i)(^|[ ._\[(/,-])([hx]\.? ?26[45]|hevc|avc|av1|vp9|xvid|divx|vc-?1|mpeg-?2|ma10p|hi10p?)([ ._\])/,-]|$)`)
+	nameRes   = regexp.MustCompile(`(?i)(^|[ ._\[(/,-])(\d{3,4}[pi])([ ._\])/,-]|$)`)
 )
 
 // withInspectedFacts is name with the video codec and resolution the file
@@ -140,8 +140,20 @@ func isVideoInfo(mediaInfo map[string]any) bool {
 // the name judged with the inspection's resolution, read for resolution,
 // source, codec and HDR.
 func OwnedQuality(name string, mediaInfo map[string]any) Quality {
-	p := releasename.Parse(JudgeName(name, mediaInfo), releasename.Hints{})
-	return Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value}
+	return QualityOf(releasename.Parse(JudgeName(name, mediaInfo), releasename.Hints{}), mediaInfo)
+}
+
+// DiscImageKey is the media info key that marks a file as a disc image (.iso).
+const DiscImageKey = "disc_image"
+
+// QualityOf is the quality of a File whose name reads as p. A disc image is
+// one whatever its name says; only a DVD keeps that, the finer word.
+func QualityOf(p releasename.Result, mediaInfo map[string]any) Quality {
+	q := Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value}
+	if image, _ := mediaInfo[DiscImageKey].(bool); image && q.Source != "dvd" {
+		q.Source = "disc_image"
+	}
+	return q
 }
 
 // RecordedQualityKey is the media info key of the quality the old app
@@ -176,6 +188,9 @@ func ownedReachesGoodEnough(name string, mediaInfo map[string]any, group string,
 		return true
 	}
 	p := releasename.Parse(judge, hintsFor(rules))
+	if image, _ := mediaInfo[DiscImageKey].(bool); image && p.Source.Value == "" && p.Resolution.Value == 0 {
+		return true // a whole disc nothing is known of is not taken for a bad copy
+	}
 	if p.Music != nil || p.Source.Value != "" || p.Resolution.Value == 0 {
 		return false
 	}

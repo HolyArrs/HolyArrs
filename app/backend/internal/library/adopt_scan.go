@@ -482,7 +482,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh {
+		if fresh || importer.IsDiscImage(f.RelativePath) && newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}
@@ -625,7 +625,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -693,7 +693,7 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	if err := s.markLeftovers(ctx, parts, ""); err != nil {
 		return err
 	}
-	if len(only) > 1 {
+	if only = videoOverImage(only); len(only) > 1 {
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {

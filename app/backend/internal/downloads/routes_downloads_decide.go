@@ -99,6 +99,8 @@ func (a *Web) importDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	err := a.Manager().ImportAgain(r.Context(), id, actor(r))
 	switch {
+	case errors.Is(err, errNoAnswer):
+		webserver.Fail(w, http.StatusBadGateway, err.Error())
 	case errors.Is(err, database.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		webserver.Fail(w, http.StatusNotFound, "no such download")
 	case errors.Is(err, ErrNotWaiting):
@@ -178,7 +180,9 @@ func why(reason string) string {
 		// The unpack reasons (importer/unpack.go): the import could not finish, Releases did not run out.
 		strings.Contains(reason, "RAR file"), strings.Contains(reason, "archive file"), strings.HasPrefix(reason, "Packed in "), strings.HasPrefix(reason, "Not enough free space to unpack"),
 		// The file was refused in place of the copy, or its edition was not settled (importer/upgrade.go, copyfacts.go).
-		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "):
+		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "),
+		// The file is not the whole movie, or may be another one (importer/split_movie.go, file_checks.go).
+		strings.HasPrefix(reason, "the movie came in "), strings.HasPrefix(reason, "it plays "):
 		return "conflict"
 	}
 	return "ran_out"
