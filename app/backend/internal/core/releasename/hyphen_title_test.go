@@ -33,14 +33,14 @@ func TestParseHyphenTitle(t *testing.T) {
 	// Everything that looks like a release before the hyphen keeps the group.
 	for _, n := range []string{"Show.S01E02.1080p.WEB.h264-GRP", "Show.S01E02-GRP", "Show.S01-GRP", "Show 1x02-GRP", "Show.2024.05.06-GRP", "Spider-Man.2002-GRP",
 		"Movie_Title_1080p-GRP", "Movie.Title.x264-GRP", "Heat Bluray-1080p-GRP", "Heat [WEBDL-1080p]-GRP", "Heat {tmdb-949} [Bluray-1080p]-GRP", "Movie.Title.DVDRip-XviD-GRP",
-		"Movie.Title.HDTV-x264-GRP", "Movie.Title.WEB-DL-1080p-GRP", "Naruto - 123-GRP", "One Piece - 1085v2-GRP", "One.Piece.1071-GRP", "Movie.Title.H.264-GRP",
+		"Movie.Title.HDTV-x264-GRP", "Movie.Title.WEB-DL-1080p-GRP", "Naruto - 123-GRP", "One Piece - 1085v2-GRP", "One.Piece.1071-GRP", "Heat.{tmdb-949}-GRP", "Movie.Title.H.264-GRP",
 		"Movie.Title.UNCUT-GRP", "Movie.Title.LiMiTED-GRP", "Movie.Title.NORDiC-GRP", "Movie.Title.SUBBED-GRP", "Movie.Title.VOSTFR-GRP", "Film.DUTCH-GRP", "Film.Hindi-GRP",
 		"the-matrix-1999-1080p-bluray-x264-GRP", "Movie+Title+2002+1080p-GRP"} {
 		if p := Parse(n, Hints{}); p.Group.Value != "GRP" || IsTitleEnd(n, "GRP") {
 			t.Errorf("%q: group %q", n, p.Group.Value)
 		}
 	}
-	for n, abs := range map[string]string{"Naruto - 123-GRP.mkv": "Naruto", "One Piece - 1085v2-GRP.mkv": "One Piece"} {
+	for n, abs := range map[string]string{"Naruto - 123-GRP.mkv": "Naruto", "One Piece - 1085v2-GRP.mkv": "One Piece", "Naruto.-.123.1080p-GRP.mkv": "Naruto"} {
 		if p := Parse(n, Hints{Show: true}); p.Show == nil || p.Title.Value != abs || p.Group.Value != "GRP" {
 			t.Errorf("%q: %q %q %+v", n, p.Title.Value, p.Group.Value, p.Show)
 		}

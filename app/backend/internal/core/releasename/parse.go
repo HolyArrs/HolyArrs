@@ -429,7 +429,7 @@ func Parse(name string, h Hints) Result {
 		}
 		// "Spider-Man 1080p": only title words come before the hyphen, so it
 		// is one in the title.
-		if !repost && onlyTitleWords(s[:i]) && !rePartOrYear.MatchString(after[0]) {
+		if !repost && onlyTitleWords(s[:i]) && !strings.ContainsAny(s[i+1:i+2], "._") && !rePartOrYear.MatchString(after[0]) {
 			compound = true
 		}
 		// "WEBDL-1080p", the old apps' quality word at the end of a Library
@@ -637,10 +637,10 @@ func isTag(tok string) bool {
 // "Movie-2010", "Movie-cd1".
 var rePartOrYear = regexp.MustCompile(`(?i)^(?:(?:19|20)\d\d|(?:cd|dis[ck]|part|pt)\d+)$`)
 
-// onlyTitleWords says s has no digit and no word a release name adds to the
-// title. In doubt it says no.
+// onlyTitleWords says s ends in a word and has no digit and no word a release
+// name adds to the title. In doubt it says no.
 func onlyTitleWords(s string) bool {
-	if strings.ContainsAny(s, "0123456789") || len(KnownEditions(s)) > 0 {
+	if strings.ContainsAny(s, "0123456789") || strings.TrimRight(s, " ._") != s || len(KnownEditions(s)) > 0 {
 		return false
 	}
 	return !slices.ContainsFunc(reSeparators.Split(s, -1), func(w string) bool {
