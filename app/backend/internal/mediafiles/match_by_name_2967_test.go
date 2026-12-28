@@ -29,6 +29,7 @@ func TestMatchEpisodesByName2967(t *testing.T) {
 		"Show.S11E09.Imaginationland.1080p.WEB-GRP":        "S11E10",
 		"Show.S11E40.Imaginationland.1080p.WEB-GRP":        "S11E10",
 		"Show.S11E09.Imaginationland.Part.3.1080p.WEB-GRP": "S11E12",
+		"Show.S11E12.Imaginationland.Part.2.1080p.WEB-GRP": "S11E11",
 		"Show.S06E04.Dreamland.Part.2.1080p.WEB-GRP":       "S06E05",
 		"Show.S06E05.Dreamland.II.1080p.WEB-GRP":           "S06E05",
 		"Show.S01E05.World.War.II.1080p.WEB-GRP":           "S01E05",

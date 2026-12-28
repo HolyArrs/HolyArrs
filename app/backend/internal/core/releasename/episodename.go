@@ -146,6 +146,21 @@ func (f NameForm) samePart(e NameForm) bool {
 		(f.Base == e.Base || f.Story == e.Base || f.Base == e.Story)
 }
 
+// Closeness ranks names that agree: the very same name, then the same part
+// of a story, then that with a numeral left out, then a part number on one
+// side only.
+func (f NameForm) Closeness(e NameForm) int {
+	switch {
+	case f.Plain == e.Plain:
+		return 3
+	case f.Part > 0 && f.Part == e.Part && f.Base == e.Base:
+		return 2
+	case f.samePart(e):
+		return 1
+	}
+	return 0
+}
+
 // same says two names are one name: equal, or one name with the same part
 // number written two ways. Placing a file by its name alone needs this. A
 // name cut short ("Until We Meet Again...") is the same only as a name equal
