@@ -756,15 +756,22 @@ func (e *Engine) folderOf(id, file string, writable bool) (name, rel string, ok 
 		return "", "", false
 	}
 	m := e.readManifest(id)
-	for _, g := range grantsFor(m, approvalFor(p, m)) {
-		if writable && g.Mode != FolderReadWrite {
-			continue
-		}
-		roots := []string{filepath.Clean(g.Path)}
-		if real, err := filepath.EvalSymlinks(g.Path); err == nil && real != roots[0] {
-			roots = append(roots, real)
-		}
-		for _, root := range roots {
+	grants := grantsFor(m, approvalFor(p, m))
+	// The paths as written first: following the links of a granted folder
+	// whose network share is away hangs, also for a file in another one.
+	for _, follow := range []bool{false, true} {
+		for _, g := range grants {
+			if writable && g.Mode != FolderReadWrite {
+				continue
+			}
+			root := filepath.Clean(g.Path)
+			if follow {
+				real, err := filepath.EvalSymlinks(g.Path)
+				if err != nil || real == root {
+					continue
+				}
+				root = real
+			}
 			if r, err := filepath.Rel(root, file); err == nil && filepath.IsLocal(r) {
 				return g.Name, filepath.ToSlash(r), true
 			}

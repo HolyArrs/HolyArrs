@@ -3,7 +3,7 @@ package discover
 import (
 	"context"
 	"database/sql"
-	"path/filepath"
+	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -18,7 +18,8 @@ type FolderOf func(plugin, file string) (name, rel string, ok bool)
 // episode Slot: PluginFile (folder and path, as for the subtitle hook) and
 // File without its Library path (size, quality, languages). Only for a plugin
 // caller and only for files inside a folder the owner gave it; links out of
-// that folder don't count. Everyone else's Slots stay as they were.
+// that folder don't count. A file that can't be looked up in time is left out
+// (see lookFiles). Everyone else's Slots stay as they were.
 func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.EpisodeSlot, folderOf FolderOf) {
 	who, ok := webserver.From(ctx)
 	if !ok || !who.IsPlugin() || who.PluginID == "" || folderOf == nil {
@@ -44,19 +45,30 @@ func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.Epi
 	if err != nil {
 		return
 	}
+	byRoot := map[string][]mediafiles.File{}
+	byID := map[int64]mediafiles.File{}
 	for _, f := range fs {
-		root, ok := roots[f.VersionID]
-		if !ok {
-			continue
-		}
-		real, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(f.RelativePath)))
-		if err != nil {
-			continue // gone from disk, or a broken link
-		}
-		if name, rel, ok := folderOf(who.PluginID, real); ok {
-			got[f.ID] = found{f, &shows.PluginFile{Folder: name, Path: rel}}
+		if root, ok := roots[f.VersionID]; ok {
+			byRoot[root] = append(byRoot[root], f)
+			byID[f.ID] = f
 		}
 	}
+	// Each Library folder on its own, so one that is away holds up no other.
+	var wg sync.WaitGroup
+	var mu sync.Mutex
+	for root, files := range byRoot {
+		wg.Go(func() {
+			res := lookFiles(ctx, root, who.PluginID, files, folderOf)
+			mu.Lock()
+			defer mu.Unlock()
+			for _, r := range res {
+				if r.pf != nil {
+					got[r.id] = found{byID[r.id], r.pf}
+				}
+			}
+		})
+	}
+	wg.Wait()
 	for _, sl := range slots {
 		for i := range sl {
 			if sl[i].FileID == nil {
