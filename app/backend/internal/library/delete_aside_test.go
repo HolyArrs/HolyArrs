@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 
@@ -142,10 +143,71 @@ func TestRemoveVersionPutsBackACopySetAside(t *testing.T) {
 		t.Fatal(err)
 	}
 	writeFile(t, filepath.Join(lf.Path, importer.HoldingDir, "2026-01-02", filepath.FromSlash(rel)), "video")
+	// Its folder is gone, so the copy can't go back: the person is asked first.
+	var waits *HeldFilesError
+	if err := RemoveVersionAsked(ctx, s, id, v.ID, false, domain.System); !errors.As(err, &waits) || waits.N != 1 {
+		t.Fatalf("its folder is gone: %v", err)
+	}
+	if !recentlyDeleted(t, &Service{Store: s, Now: func() time.Time { return now }}, id)[f.ID] {
+		t.Fatal("Recently deleted does not list it")
+	}
+	setFile(t, s, f.ID, "UPDATE files SET state = 'missing', hold_unresolved = 0, relative_path = ? WHERE id = ?", rel)
+	if err := os.MkdirAll(filepath.Join(lf.Path, "Dune 4K"), 0o755); err != nil {
+		t.Fatal(err)
+	}
 	if err := RemoveVersionAsked(ctx, s, id, v.ID, false, domain.System); !errors.Is(err, ErrVersionHasFiles) {
 		t.Fatalf("remove: %v", err)
 	}
 	if r := fileRow(t, s, f.ID); diskText(lf, rel) != "video" || r.State != "present" {
 		t.Fatalf("at its place %q, row %s", diskText(lf, rel), r.State)
+	}
+}
+
+// A folder in the holding folder that can't be read never stops a title from
+// being removed: the clean-up leaves such a day alone and looks again.
+func TestRemoveWithAHoldingFolderNobodyCanRead(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("needs folder rights")
+	}
+	svc, s, lf, id, f, held := asideWorld(t, "")
+	ctx := context.Background()
+	dir := filepath.Dir(filepath.Join(lf.Path, filepath.FromSlash(held)))
+	if err := os.Chmod(dir, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
+	if _, err := svc.Remove(ctx, id, RemoveChoice{}, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	svc.Now = time.Now // the day it waits in is old enough by now
+	if _, err := svc.CleanHolding(ctx, domain.System); err != nil {
+		t.Logf("clean-up: %v", err)
+	}
+	if err := os.Chmod(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.CleanHolding(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if r := fileRow(t, s, f.ID); !onDisk(lf, held) || r.State != "replaced" {
+		t.Fatalf("held %v, row %s %s", onDisk(lf, held), r.State, r.RelativePath)
+	}
+}
+
+// Two imports were cut off on different days. The newest copy is the one kept,
+// not the first the clean-up comes to.
+func TestCleanHoldingListsTheNewestCopySetAside(t *testing.T) {
+	svc, s, lf, id, f, held := asideWorld(t, "")
+	older := filepath.Join(lf.Path, importer.HoldingDir, "2020-01-02", filepath.FromSlash(f.RelativePath))
+	writeFile(t, older, "an older copy")
+	setFile(t, s, id, "UPDATE titles SET state = 'removed' WHERE id = ?")
+	svc.Now = time.Now
+	for range 2 {
+		if _, err := svc.CleanHolding(context.Background(), domain.System); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if r := fileRow(t, s, f.ID); r.RelativePath != held || !onDisk(lf, held) {
+		t.Fatalf("row %s %s, held %v", r.State, r.RelativePath, onDisk(lf, held))
 	}
 }

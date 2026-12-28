@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"log"
+	"os"
 	"path/filepath"
 	"strconv"
 	"time"
@@ -77,7 +78,12 @@ func (im *Importer) recordStuckHolds(ctx context.Context, libPath string, titleI
 func (im *Importer) RecordStuckHold(ctx context.Context, libPath string, titleID int64, f mediafiles.File, held string, why error, by domain.Actor) error {
 	rel := ""
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) (err error) {
-		rel, err = recordStuckHoldTx(tx, libPath, held, f.ID, by)
+		if rel, err = recordStuckHoldTx(tx, libPath, held, f.ID, by); err != nil {
+			return err
+		}
+		if fi, serr := os.Stat(held); serr == nil { // a rescan may have read the size from the new copy
+			err = mediafiles.SetFileSizeTx(tx, f.ID, fi.Size())
+		}
 		return err
 	}); err != nil {
 		return err
