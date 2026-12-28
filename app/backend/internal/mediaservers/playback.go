@@ -158,7 +158,7 @@ func playbackPlayerState(state string) string {
 
 // monitorsPlayback reports the kinds of server whose streams can be read.
 func monitorsPlayback(kind string) bool {
-	return kind == "plex" || kind == "jellyfin" || kind == "emby"
+	return kind == "plex" || kind == "jellyfin" || kind == "emby" || kind == "silo"
 }
 
 // PollPlayback observes only the connections whose owners enabled monitoring.
@@ -191,6 +191,13 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	// One limit for the streams and every lookup: a longer pass would leave a gap in all servers' watch time.
 	request, cancel := context.WithTimeout(ctx, playbackTimeout)
 	defer cancel()
+	if server.Kind == "silo" {
+		samples, err := l.siloPlayback(request, server.MediaServer, time.Now())
+		if err != nil {
+			return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
+		}
+		return l.keepPlayback(ctx, server, samples)
+	}
 	var body []byte
 	var err error
 	parse := parsePlayback
@@ -232,6 +239,11 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 			samples[key] = sample
 		}
 	}
+	return l.keepPlayback(ctx, server, samples)
+}
+
+// keepPlayback saves what a pass saw on a server.
+func (l *Linker) keepPlayback(ctx context.Context, server playbackSource, samples map[playbackKey]playbackSample) error {
 	previous, _ := l.playbackSeen.Load(server.ID)
 	applied, err := savePlaybackSnapshot(ctx, l.Store, server.ID, server.Generation, samples, time.Now(), previous == server.Generation)
 	if applied {
