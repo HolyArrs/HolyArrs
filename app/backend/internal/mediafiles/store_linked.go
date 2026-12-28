@@ -12,11 +12,24 @@ import (
 // import linked to, not by the download: a cross-seed, another Downloader or a
 // later grab can hold the same files. All files of those Versions count, also
 // ones marked missing or that fill no Slot any more, since a rename or a match
-// by hand changes the path the import wrote down.
-func LinkedPaths(ctx context.Context, db database.Lister, inside func(source string) bool) ([]string, error) {
-	versions, err := linkedVersions(ctx, db, inside)
-	if err != nil || len(versions) == 0 {
-		return nil, err
+// by hand changes the path the import wrote down. That path counts too: the
+// link may still be there after its Title or Slot is gone.
+func LinkedPaths(ctx context.Context, db database.Lister, links []PlacedLink, inside func(source string) bool) ([]string, error) {
+	var versions []int64
+	var out []string
+	for _, l := range links {
+		if !inside(l.Source) {
+			continue
+		}
+		if l.VersionID != 0 {
+			versions = append(versions, l.VersionID)
+		}
+		if l.Target != "" {
+			out = append(out, l.Target)
+		}
+	}
+	if len(versions) == 0 {
+		return out, nil
 	}
 	rows, err := db.QueryContext(ctx, `SELECT lf.path, f.relative_path FROM files f JOIN versions v ON v.id = f.version_id
 		JOIN library_folders lf ON lf.id = v.library_folder_id
@@ -25,7 +38,6 @@ func LinkedPaths(ctx context.Context, db database.Lister, inside func(source str
 		return nil, err
 	}
 	defer rows.Close()
-	var out []string
 	for rows.Next() {
 		var root, rel string
 		if err := rows.Scan(&root, &rel); err != nil {
@@ -36,26 +48,30 @@ func LinkedPaths(ctx context.Context, db database.Lister, inside func(source str
 	return out, rows.Err()
 }
 
-// linkedVersions lists the Versions an import placed such a link for. Only
-// imports that placed links are read, so without any this costs next to nothing.
-func linkedVersions(ctx context.Context, db database.Lister, inside func(source string) bool) ([]int64, error) {
-	rows, err := db.QueryContext(ctx, `SELECT DISTINCT json_extract(p.value, '$.source_file'), s.version_id
-		FROM imports i, json_each(i.plan) p, json_each(p.value, '$.target_slot_ids') t JOIN slots s ON s.id = t.value
+// PlacedLink is a link an import put in the Library: the download's file, where
+// the link went, and the Version it fills (0 when its Slot is gone).
+type PlacedLink struct {
+	Source, Target string
+	VersionID      int64
+}
+
+// PlacedLinks lists the files of every import that placed links. Only those are
+// read, so without any this costs next to nothing.
+func PlacedLinks(ctx context.Context, db database.Lister) ([]PlacedLink, error) {
+	rows, err := db.QueryContext(ctx, `SELECT DISTINCT json_extract(p.value, '$.source_file'), COALESCE(json_extract(p.value, '$.target_path'), ''), COALESCE(s.version_id, 0)
+		FROM imports i, json_each(i.plan) p LEFT JOIN json_each(p.value, '$.target_slot_ids') t LEFT JOIN slots s ON s.id = t.value
 		WHERE instr(i.result, '"linked":true') > 0`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []int64
+	var out []PlacedLink
 	for rows.Next() {
-		var source string
-		var version int64
-		if err := rows.Scan(&source, &version); err != nil {
+		var l PlacedLink
+		if err := rows.Scan(&l.Source, &l.Target, &l.VersionID); err != nil {
 			return nil, err
 		}
-		if inside(source) {
-			out = append(out, version)
-		}
+		out = append(out, l)
 	}
 	return out, rows.Err()
 }

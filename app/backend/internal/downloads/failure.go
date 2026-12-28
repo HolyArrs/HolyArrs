@@ -215,7 +215,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		// A cross-seed twin still in the client keeps the files.
 		if e, err := m.engine(ctx, dr); err == nil {
 			// A client that cannot list now is asked again when the removal is retried.
-			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared {
+			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared || kept == cantReach(dr) {
 				kept = ""
 			} else if kept != "" {
 				c.DeleteFiles = false

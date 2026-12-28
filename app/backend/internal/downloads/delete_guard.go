@@ -7,15 +7,20 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // cantCheckShared is why files stay when the client's list could not be read.
 const cantCheckShared = "HolyArrs could not check whether another torrent uses them"
+
+// cantReach is why files stay when the client could not say where they are.
+func cantReach(dr domain.Downloader) string { return "HolyArrs could not reach " + dr.Name }
 
 // sharedKeep says, for each id about to be removed with its files, why its
 // files must stay: another torrent in the same Downloader, not removed in
@@ -24,16 +29,17 @@ const cantCheckShared = "HolyArrs could not check whether another torrent uses t
 // Ids missing from the answer may lose their files.
 func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader, ids []string) map[string]string {
 	out := map[string]string{}
+	linked := m.linkedCheck(ctx, dr)
 	if dr.Protocol == "usenet" {
 		// Its jobs share no files, but a Library file may be a link to them.
 		if domain.HasLinkPair(dr.PathMap) {
 			for _, id := range ids {
 				if j, err := e.Get(ctx, id); err == nil {
-					if why := m.linkedWhy(ctx, dr, j); why != "" {
+					if why := linked(j); why != "" {
 						out[id] = why
 					}
 				} else if !errors.Is(err, ErrNotFound) {
-					out[id] = "HolyArrs could not reach " + dr.Name
+					out[id] = cantReach(dr)
 				}
 			}
 		}
@@ -59,7 +65,7 @@ func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader
 			if sameJob(j, id) {
 				why := sharedWhy(dr, jobs, j, inRequest)
 				if why == "" {
-					why = m.linkedWhy(ctx, dr, j)
+					why = linked(j)
 				}
 				if why != "" {
 					out[id] = why
@@ -119,6 +125,17 @@ func sharedWhy(dr domain.Downloader, jobs []Job, target Job, skip func(Job) bool
 // them, or "". The import's record says where to look, the link on disk
 // decides: a better copy may have taken its place.
 func (m *Manager) linkedWhy(ctx context.Context, dr domain.Downloader, j Job) string {
+	return m.linkedCheck(ctx, dr)(j)
+}
+
+// linkedCheck is linkedWhy for many jobs: the imports are read once, for the
+// first job that needs them.
+func (m *Manager) linkedCheck(ctx context.Context, dr domain.Downloader) func(Job) string {
+	links := sync.OnceValues(func() ([]mediafiles.PlacedLink, error) { return mediafiles.PlacedLinks(ctx, m.Store.Read()) })
+	return func(j Job) string { return m.linkedTo(ctx, dr, j, links) }
+}
+
+func (m *Manager) linkedTo(ctx context.Context, dr domain.Downloader, j Job, links func() ([]mediafiles.PlacedLink, error)) string {
 	content := contentOf(j)
 	if content == "" || m.Store == nil {
 		return ""
@@ -126,13 +143,24 @@ func (m *Manager) linkedWhy(ctx context.Context, dr domain.Downloader, j Job) st
 	const cantRead = "HolyArrs could not read its Library folders"
 	local := filepath.Clean(mapLocal(content, dr.PathMap))
 	inside := func(p string) bool { return domain.SameOrUnder(filepath.Clean(p), local) }
-	paths, err := mediafiles.LinkedPaths(ctx, m.Store.Read(), inside)
+	all, err := links()
+	if err != nil {
+		return cantRead
+	}
+	paths, err := mediafiles.LinkedPaths(ctx, m.Store.Read(), all, inside)
 	if err != nil {
 		return cantRead
 	}
 	for _, p := range paths {
 		fi, err := os.Lstat(p)
-		if errors.Is(err, fs.ErrNotExist) || err == nil && fi.Mode()&os.ModeSymlink == 0 {
+		if errors.Is(err, fs.ErrNotExist) {
+			// On a drive that is not mounted a link only looks gone.
+			if m.libraryAway(ctx, p) {
+				return cantRead
+			}
+			continue
+		}
+		if err == nil && fi.Mode()&os.ModeSymlink == 0 {
 			continue
 		}
 		to := ""
@@ -150,6 +178,20 @@ func (m *Manager) linkedWhy(ctx context.Context, dr domain.Downloader, j Job) st
 		}
 	}
 	return ""
+}
+
+// libraryAway says the Library folder that holds p can't be told to be there.
+func (m *Manager) libraryAway(ctx context.Context, p string) bool {
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, m.Store.Read(), "library_folders", "stand_in = 0")
+	if err != nil {
+		return true
+	}
+	for _, lf := range lfs {
+		if domain.SameOrUnder(p, lf.Path) && importer.FolderThere(ctx, m.Store.Read(), lf) != nil {
+			return true
+		}
+	}
+	return false
 }
 
 // sharedKeepByID is sharedKeep for a Downloader known by its id.
