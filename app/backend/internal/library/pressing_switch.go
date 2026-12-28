@@ -20,6 +20,13 @@ func (s *Service) holdDroppedFiles(ctx context.Context, titleID int64, trackIDs 
 	return err
 }
 
+// ChooseEditionKeepingFiles is ChooseEdition for an approved request: nobody
+// chose to remove anything, so the files of tracks that edition lacks stay
+// where they are, as after a refresh.
+func (s *Service) ChooseEditionKeepingFiles(ctx context.Context, partID int64, release string, by domain.Actor) (bool, error) {
+	return s.chooseEdition(ctx, partID, release, by, func(context.Context, int64, []int64, domain.Actor) error { return nil })
+}
+
 // unlinkDroppedFiles is what an import does: it never deletes or moves a
 // file. The folder scan that runs beside it may have linked a file to a track
 // of the usual Pressing already; that file stays where it is, fills no track

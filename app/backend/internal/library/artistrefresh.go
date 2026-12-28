@@ -610,6 +610,10 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 // the album's Pressings are not read yet they are read first. It reports
 // whether the edition was found and chosen.
 func (s *Service) ChooseEdition(ctx context.Context, partID int64, release string, by domain.Actor) (bool, error) {
+	return s.chooseEdition(ctx, partID, release, by, s.holdDroppedFiles)
+}
+
+func (s *Service) chooseEdition(ctx context.Context, partID int64, release string, by domain.Actor, letGo letGoFiles) (bool, error) {
 	find := func() (int64, error) {
 		var id int64
 		err := s.Store.Read().QueryRowContext(ctx, "SELECT id FROM pressings WHERE part_id = ? AND lower(mbid) = lower(?) AND dropped_at IS NULL", partID, release).Scan(&id)
@@ -655,7 +659,7 @@ func (s *Service) ChooseEdition(ctx context.Context, partID int64, release strin
 			return false, err
 		}
 	}
-	_, err = s.SetAlbum(ctx, partID, nil, id, by)
+	_, err = s.setAlbum(ctx, partID, nil, id, by, letGo)
 	return err == nil, err
 }
 
