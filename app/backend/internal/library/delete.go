@@ -34,23 +34,6 @@ var ErrOtherFolder = errors.New("it also has a copy in another Library folder; n
 
 var ErrProtectedCopy = errors.New("a protected copy is retained; the whole title stays in the Library")
 
-// RemoveChoice is what a delete does besides taking the movie out of the
-// Library. Both are off by default: files stay on disk, and lists may add
-// the movie again.
-type RemoveChoice struct {
-	DeleteFiles           bool `json:"delete_files"`
-	NeverAdd              bool `json:"never_add"`
-	AcknowledgeProtection bool `json:"acknowledge_protection"`
-	// Leftover lets a found file with a leftover reason go (RemoveLeftover).
-	Leftover bool `json:"-"`
-	// OnlyFolder refuses the delete when it would take a file from any other
-	// Library folder (a clean-up rule for one folder).
-	OnlyFolder *int64 `json:"-"`
-	// InSight makes a delete nobody is watching (a clean-up rule) wait while
-	// a File it takes is out of sight (outOfSight): then nothing changes.
-	InSight bool `json:"-"`
-}
-
 // RemoveFile is one File in a delete. Paths are relative to the Library
 // folder; To is where a held file goes in the holding folder.
 type RemoveFile struct {
@@ -89,6 +72,7 @@ var deleteHeld = removeInPlace
 
 // RemovePlan says what deleting a movie does.
 type RemovePlan struct {
+	absent  *RemoveFile
 	TitleID int64  `json:"title_id"`
 	Name    string `json:"name"`
 	// Scope is what is deleted: title (the whole movie or show), season or
@@ -210,6 +194,12 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
 	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
+	case c.arrFile && f.Role == "main" && missingForRemoval(lf.Path, f.RelativePath):
+		if err := importer.FolderThere(ctx, db, lf); err != nil {
+			return err
+		}
+		p.absent = &rf
+		return nil
 	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
 	case ownedElsewhere(ctx, db, lf, f, p.wholeTitle()):
@@ -439,6 +429,17 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 			_ = os.Remove(dir) // only an empty one goes
 		}
 	}
+}
+
+// Built-in tracks leave with the video. Beside subtitles keep their own state
+// until their files are moved or removed.
+func (s *Service) markRemovedTx(ctx context.Context, tx *sql.Tx, fileID int64, rel string, by domain.Actor) error {
+	now := s.now()
+	if err := mediafiles.MarkFileGoneTx(tx, fileID, rel, now, by); err != nil {
+		return err
+	}
+	_, err := tx.ExecContext(ctx, "UPDATE subtitles SET state = 'gone', updated_at = ? WHERE file_id = ? AND state = 'present' AND place <> 'beside'", database.FormatTime(now), fileID)
+	return err
 }
 
 // holdFiles moves each held File of a plan to the holding folder, or deletes

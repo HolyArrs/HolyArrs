@@ -251,6 +251,11 @@ describe('serverWords', () => {
 		expect(serverWords('Waiting for approval')).toBe('En attente de validation');
 	});
 
+	it('says a torrent was never seen in its Downloader in the picked language', () => {
+		speak({ 'server.downloads.never-seen-in-after-it-was': 'jamais vu dans {name} après son envoi ; son propre journal peut dire pourquoi' });
+		expect(serverWords('never seen in qBittorrent p3 after it was sent; its own log may say why')).toBe('jamais vu dans qBittorrent p3 après son envoi ; son propre journal peut dire pourquoi');
+	});
+
 	it('fills a line with slots back in', () => {
 		speak({ 'server.discover.s-new-episodes': 'S{season} · {fresh} nouveaux épisodes' });
 		expect(serverWords('S5 · 3 new episodes')).toBe('S5 · 3 nouveaux épisodes');

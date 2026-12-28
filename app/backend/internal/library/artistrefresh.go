@@ -326,6 +326,7 @@ func (s *Service) setAlbum(ctx context.Context, partID int64, keep *bool, pressi
 	var t mediafiles.Title
 	var changed []string
 	var chosenTracks []domain.PressingTrack
+	var byNumber *trackMatch
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "parts", partID, &p); err != nil {
 			return err
@@ -368,6 +369,10 @@ func (s *Service) setAlbum(ctx context.Context, partID int64, keep *bool, pressi
 				}
 			}
 			chosenTracks = pr.Tracks
+			var err error
+			if byNumber, err = matchTracksByNumber(ctx, tx, p.ID, chosenTracks); err != nil {
+				return err
+			}
 			if !pr.Chosen || pr.ChosenBy != "person" {
 				if err := s.choosePressingTx(ctx, tx, p, pr, "person", by); err != nil {
 					return err
@@ -381,7 +386,7 @@ func (s *Service) setAlbum(ctx context.Context, partID int64, keep *bool, pressi
 		return p, err
 	}
 	if pressingID != 0 && len(chosenTracks) > 0 {
-		if err := s.dropLeftTracks(ctx, t.ID, p, chosenTracks, letGo, by); err != nil {
+		if err := s.dropLeftTracks(ctx, t.ID, p, chosenTracks, byNumber.claimed, letGo, by); err != nil {
 			return p, err
 		}
 	}
