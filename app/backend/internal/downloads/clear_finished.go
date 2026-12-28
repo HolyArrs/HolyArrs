@@ -52,6 +52,15 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearDone(ctx, downloadID)
 		return
 	}
+	// A music file whose track HolyArrs could not tell, while a track of the
+	// album is still looked for, may be that one: the job stays.
+	if left, err := mediafiles.TrackFileLeft(ctx, m.Store.Read(), d.ID, d.SlotIDs); err != nil || left {
+		m.clearDone(ctx, downloadID)
+		if left {
+			m.event(ctx, &d, "download_not_removed", fmt.Sprintf("The imported download stays in %s: it holds a music file that may be a missing track. Match it by hand, then remove the download", dr.Name))
+		}
+		return
+	}
 	if ownType(dr) {
 		m.clearOwnType(ctx, d, dr)
 		return

@@ -21,6 +21,8 @@ describe('remove after import', () => {
 		['a plugin with its own type off', 'plugin', false, false],
 		['HolyArrs Usenet off', 'holyarrs-usenet', false, false],
 		['older server without the field counts as on', 'sabnzbd', undefined, true],
+		['HolyArrs Soulseek never sends it', 'holyarrs-soulseek', true, undefined],
+		['HolyArrs Direct never sends it', 'holyarrs-direct', true, undefined],
 		['qBittorrent never sends it', 'qbittorrent', true, undefined],
 		['Transmission never sends it', 'transmission', false, undefined]
 	];

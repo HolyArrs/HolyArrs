@@ -144,7 +144,7 @@ Off means new downloads still go there, but HolyArrs never pauses, changes or re
 
 ### Remove after import
 
-For SABnzbd, NZBGet and plugins with their own download type, such as Soulseek, and on by default. Once a download HolyArrs sent is fully imported, HolyArrs removes the job and its files from the Downloader. Your Library copy stays.
+For SABnzbd, NZBGet and plugins with their own download type, such as Soulseek, and on by default. Once a download HolyArrs sent is fully imported, HolyArrs removes the job and its files from the Downloader. Your Library copy stays. Files the import left out, such as a bonus track or a cover, go too. If an album still misses a track and HolyArrs could not tell what one of the music files is, the download stays and History says so: match the file by hand, then remove the download yourself.
 
 A plugin's files stay when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another download in the same plugin uses them. Nothing is removed while a path pair has **Place a link instead of copying** ticked. A plugin that cannot delete files keeps the job, and History shows its reason.
 

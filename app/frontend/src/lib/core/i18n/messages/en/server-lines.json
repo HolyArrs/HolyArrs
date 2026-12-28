@@ -3086,5 +3086,9 @@
 	"server.importer.the-movie-came-in-files-and": "the movie came in {n} files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
 	"server.importer.the-movie-is-in-files-and": "the movie is in {files} files, and HolyArrs keeps one file for a movie",
 	"server.importer.the-files-are-another-album-with": "the files are another album with the same name",
-	"server.migrate.only-settings-with-a-holyarrs-match-2": "only settings with a HolyArrs match; nothing on disk is renamed; these words stay empty or read differently here: {differ}"
+	"server.migrate.only-settings-with-a-holyarrs-match-2": "only settings with a HolyArrs match; nothing on disk is renamed; these words stay empty or read differently here: {differ}",
+	"server.downloads.the-imported-download-is-no-longer": "The imported download is no longer in {name}",
+	"server.downloads.the-imported-download-stays-in-it": "The imported download stays in {name}: it holds a music file that may be a missing track. Match it by hand, then remove the download",
+	"server.downloads.cleared-the-imported-download-and-its": "Cleared the imported download and its files from {name}",
+	"server.downloads.cleared-the-imported-download-from-its": "Cleared the imported download from {name}; its files were kept: {kept}"
 }

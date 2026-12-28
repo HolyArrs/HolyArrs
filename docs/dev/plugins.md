@@ -375,7 +375,7 @@ A download's fields are written as `ID`, `Name`, `Category`, `SavePath`, `Conten
 
 If you can't remove something, such as the files, answer `remove` with an `error` containing `not supported` or `unsupported`.
 
-For kind `plugin`, HolyArrs calls `remove` with `delete_files` once a download is imported, while **Remove after import** is on. It first finds the download in `list` and reads its `ContentPath`. Without a path, or when the files are still needed, `delete_files` is `false`.
+For kind `plugin`, HolyArrs calls `remove` with `delete_files` once a download is imported, while **Remove after import** is on. It first finds the download in `list` and reads its `ContentPath`, or `SavePath` and `Name` when that is empty. When none of them says where the files are, or the files are still needed, `delete_files` is `false`. After any other `error`, HolyArrs asks again later.
 
 ### Releases
 
