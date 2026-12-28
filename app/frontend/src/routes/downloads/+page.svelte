@@ -452,7 +452,7 @@
 				for (let i = 0; i < rows.length; i += 1000) {
 					const part = rows.slice(i, i + 1000);
 					try {
-						await api.post(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) });
+						stay += (await api.post<{ count: number }>(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) })).count;
 					} catch (err) {
 						bad.push(message(err));
 						part.forEach((r) => failed.add(r));
@@ -494,7 +494,7 @@
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
 				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
-				const hid = stay + list.filter((r) => r.client_item && (hidesOnly(r) || choice.in_client === 'leave')).length;
+				const hid = stay;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
 				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : choice.in_client === 'leave' && hid === list.length ? { body: t('downloads.hl.leftThere') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
