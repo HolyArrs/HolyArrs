@@ -99,18 +99,18 @@ func TestAlbumImportAnotherAlbumSameName(t *testing.T) {
 		songs    []song
 		refused  bool
 	}{
-		{"other titles and lengths", "First Light", []song{{"01 - Stage Talk.flac", 6 * min, nil}, {"02 - Encore.flac", 7 * min, nil}, {"03 - Goodbye.flac", 9 * min, nil}}, true},
-		{"numbers only, other lengths", "First Light", []song{{"01.flac", 6 * min, nil}, {"02.flac", 7 * min, nil}, {"03.flac", 9 * min, nil}}, true},
-		{"same titles, every length off: a live recording", "First Light", []song{{"01 - Dawn.flac", 6 * min, nil}, {"02 - Glass River.flac", 7 * min, nil}, {"03 - Night Train.flac", 9 * min, nil}}, true},
+		{"other titles and lengths", "First Light", []song{{"01 - Stage Talk.flac", 2 * min, nil}, {"02 - Encore.flac", 3 * min, nil}, {"03 - Goodbye.flac", 6 * min, nil}}, true},
+		{"numbers only, other lengths", "First Light", []song{{"01.flac", 2 * min, nil}, {"02.flac", 3 * min, nil}, {"03.flac", 6 * min, nil}}, true},
+		{"same titles, every length off: a live recording", "First Light", []song{{"01 - Dawn.flac", 2 * min, nil}, {"02 - Glass River.flac", 3 * min, nil}, {"03 - Night Train.flac", 6 * min, nil}}, true},
 		{"tagged as the other album", "First Light", []song{{"01 - Dawn.flac", 3 * min, rg(otherRG)}, {"02 - Glass River.flac", 4 * min, rg(otherRG)}, {"03 - Night Train.flac", 5 * min, rg(otherRG)}}, true},
 
 		{"the right album", "First Light", []song{{"01 - Dawn.flac", 3*min + 4000, nil}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 5 * min, nil}}, false},
 		{"right, titles in another script", "First Light", []song{{"01 - 夜明け.flac", 3 * min, nil}, {"02 - ガラスの川.flac", 4 * min, nil}, {"03 - 夜汽車.flac", 5 * min, nil}}, false},
 		{"right, one track much longer", "First Light", []song{{"01 - Dawn.flac", 3 * min, nil}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 6 * min, nil}}, false},
-		{"right by its tags, odd lengths", "First Light", []song{{"01 - A.flac", 6 * min, rg(oursRG)}, {"02 - B.flac", 7 * min, rg(oursRG)}, {"03 - C.flac", 9 * min, rg(oursRG)}}, false},
+		{"right by its tags, odd lengths", "First Light", []song{{"01 - A.flac", 2 * min, rg(oursRG)}, {"02 - B.flac", 3 * min, rg(oursRG)}, {"03 - C.flac", 6 * min, rg(oursRG)}}, false},
 		{"tagged with an id no album has", "First Light", []song{{"01 - Dawn.flac", 3 * min, rg("22222222-89d4-357a-8c66-a9d0bf526fd1")}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 5 * min, nil}}, false},
 		{"lengths not known", "First Light", []song{{"01 - X.flac", 0, nil}, {"02 - Y.flac", 0, nil}, {"03 - Z.flac", 0, nil}}, false},
-		{"no other album of that name", "Second Light", []song{{"01 - X.flac", 6 * min, nil}, {"02 - Y.flac", 7 * min, nil}, {"03 - Z.flac", 9 * min, nil}}, false},
+		{"no other album of that name", "Second Light", []song{{"01 - X.flac", 2 * min, nil}, {"02 - Y.flac", 3 * min, nil}, {"03 - Z.flac", 6 * min, nil}}, false},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -136,7 +136,7 @@ func TestAlbumImportAnotherAlbumSameName(t *testing.T) {
 // The wrong album never takes the place of a good copy, also not when it is
 // the better format (#2773).
 func TestAlbumImportAnotherAlbumKeepsTheCopies(t *testing.T) {
-	w := songWorld(t, []song{{"01.flac", 360_000, nil}, {"02.flac", 420_000, nil}, {"03.flac", 540_000, nil}})
+	w := songWorld(t, []song{{"01.flac", 120_000, nil}, {"02.flac", 180_000, nil}, {"03.flac", 360_000, nil}})
 	w.namesake(t, "First Light")
 	w.haveTracks(t, "mp3", "Lab Band - First Light (2020) [MP3 320]")
 	if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {

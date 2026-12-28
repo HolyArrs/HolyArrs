@@ -3080,5 +3080,6 @@
 	"server.migrate.tmdb-has-no-movie-with-id": "TMDB has no movie with id {old}",
 	"server.sources.couldn-t-get-the-newest-list": "couldn't get the newest list of sites; the sites you see still work",
 	"server.sources.holyarrs-can-t-read-this-site": "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
-	"server.sources.offline-mode-is-on": "Offline mode is on"
+	"server.sources.offline-mode-is-on": "Offline mode is on",
+	"server.importer.the-files-are-another-album-with": "the files are another album with the same name"
 }
