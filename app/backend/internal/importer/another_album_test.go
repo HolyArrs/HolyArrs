@@ -194,3 +194,51 @@ func TestAlbumImportMergedAlbumIsNoNamesake(t *testing.T) {
 		}
 	}
 }
+
+// One odd file never speaks for a whole album: only its track has a known length.
+func TestAlbumImportAnotherAlbumOneLengthKnown(t *testing.T) {
+	w := songWorld(t, []song{{"01 - Daybreak.flac", 210_000, nil}, {"02 - Glass River.flac", 240_000, nil}, {"03 - Night Train.flac", 300_000, nil}})
+	w.namesake(t, "First Light")
+	mapExec(t, w.s, "UPDATE items SET length_ms = NULL WHERE id != ?", w.tracks[0])
+	w.allPlaced(t)
+}
+
+// A title written shorter or with "&" is still the track's title.
+func TestAlbumImportAnotherAlbumTitleSpelling(t *testing.T) {
+	w := songWorld(t, []song{{"01 - Dawn & Dusk.flac", 210_000, nil}, {"02 - Glass River.flac", 270_000, nil}, {"03 - Night Train.flac", 300_000, nil}})
+	w.namesake(t, "First Light")
+	mapExec(t, w.s, "UPDATE items SET name = 'Dawn and Dusk' WHERE id = ?", w.tracks[0])
+	mapExec(t, w.s, "UPDATE items SET name = 'Glass River (English version)' WHERE id = ?", w.tracks[1])
+	w.allPlaced(t)
+}
+
+// Two discs with the same track numbers are each compared with their own disc.
+func TestAlbumImportAnotherAlbumTwoDiscs(t *testing.T) {
+	names := []string{"CD1/01.flac", "CD1/02.flac", "CD2/01.flac", "CD2/02.flac"}
+	world := func(ms ...int) albumWorld {
+		w := albumSetup(t, 2, names...)
+		for i, n := range names {
+			if err := os.WriteFile(filepath.Join(w.dl, albumRel, filepath.FromSlash(n)), songFile(ms[i]), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		w.namesake(t, "First Light") // 3, 4, 5 and 6 minutes
+		return w
+	}
+	world(180_000, 240_000, 300_000, 360_000).allPlaced(t)
+	world(300_000, 360_000, 180_000, 240_000).wholeAlbumRefused(t, "another album with the same name")
+}
+
+// allPlaced imports the download and checks that every track is in the library.
+func (w albumWorld) allPlaced(t *testing.T) {
+	t.Helper()
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range w.slots {
+		if st := w.state(t, i); st != mediafiles.SlotInLibrary {
+			t.Fatalf("track %d: %s (%+v)", i+1, st, imp.Plan)
+		}
+	}
+}

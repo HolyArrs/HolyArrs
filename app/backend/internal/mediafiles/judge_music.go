@@ -167,6 +167,8 @@ type AlbumRef struct {
 	// LeftOut: not in the library and not the album being searched. It only
 	// counts when no namesake that is in the library fits.
 	LeftOut bool
+	// Live: a live album. A left-out one still counts when the name says live.
+	Live bool
 }
 
 // AlbumName is the album a music name holds for a matched artist: the
@@ -229,9 +231,9 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		}
 		edition = true
 	}
-	y := p.Year.Value
+	y, live := p.Year.Value, slices.Contains(p.Music.Editions, "live")
 	if y == 0 {
-		cands = notLeftOut(cands)
+		cands = notLeftOut(cands, live)
 	}
 	switch {
 	case len(cands) == 0 && p.Music.Album == "":
@@ -258,7 +260,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 				out = append(out, a)
 			}
 		}
-		return notLeftOut(out), len(out) > 0
+		return notLeftOut(out, live), len(out) > 0
 	}
 	if same, ok := pick(func(a *AlbumRef) bool { return a.Year == y }); ok {
 		if len(same) > 1 {
@@ -273,7 +275,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		a := near[0]
 		return a, fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year), ""
 	}
-	if left := notLeftOut(cands); len(left) == 1 {
+	if left := notLeftOut(cands, live); len(left) == 1 {
 		note := ""
 		if a := left[0]; a.Year > 0 {
 			note = fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year)
@@ -284,9 +286,9 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 }
 
 // notLeftOut drops the albums left out of the library from a set of namesakes,
-// unless that would leave none.
-func notLeftOut(albums []*AlbumRef) []*AlbumRef {
-	out := slices.DeleteFunc(slices.Clone(albums), func(a *AlbumRef) bool { return a.LeftOut })
+// unless that would leave none. A live one stays when the name says live.
+func notLeftOut(albums []*AlbumRef, live bool) []*AlbumRef {
+	out := slices.DeleteFunc(slices.Clone(albums), func(a *AlbumRef) bool { return a.LeftOut && !(live && a.Live) })
 	if len(out) == 0 {
 		return albums
 	}

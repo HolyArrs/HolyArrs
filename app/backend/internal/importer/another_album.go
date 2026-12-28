@@ -84,13 +84,13 @@ func anotherAlbum(ctx context.Context, db *sql.DB, lie string, cands []Candidate
 		off++
 		n := ""
 		if it.Name != nil {
-			n = fold(*it.Name)
+			n = foldAnd(firstPart(*it.Name))
 		}
-		if n == "" || !strings.Contains(fold(filepath.Base(st.SourceFile)), n) && !strings.Contains(fold(tg.Title), n) {
+		if n == "" || !strings.Contains(foldAnd(filepath.Base(st.SourceFile)), n) && !strings.Contains(foldAnd(tg.Title), n) {
 			foreign++ // neither the title nor the length is the track's
 		}
 	}
-	if tagged*2 > files || foreign > 0 && foreign*2 >= known || known >= recordingFiles && off == known {
+	if tagged*2 > files || foreign > 0 && foreign*2 >= files || off >= recordingFiles && off == known && off*2 >= files {
 		return anotherAlbumWhy
 	}
 	return ""

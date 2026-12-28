@@ -16,6 +16,7 @@ func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
 	abba := []AlbumRef{studio, single, later}
 	both := []AlbumRef{studio, {PartID: 2, Name: "Ring Ring", Year: 1973}}
 	allOut := []AlbumRef{single, later}
+	concert := []AlbumRef{studio, {PartID: 4, Name: "Ring Ring", Year: 1979, LeftOut: true, Live: true}}
 	undated := []AlbumRef{{PartID: 1, Name: "Ring Ring"}, later}
 	cases := []struct {
 		name   string
@@ -30,6 +31,10 @@ func TestMatchAlbumLeftOutNamesakes(t *testing.T) {
 		// The year names the left-out one: it is that one, not the studio album.
 		{"ABBA - Ring Ring (2001) [FLAC]", abba, 3, ""},
 		{"ABBA - Ring Ring (2002) [FLAC]", abba, 3, "came out in 2001"},
+		// A name that says live is not taken for the studio album.
+		{"ABBA - Ring Ring (Live) [FLAC]", concert, 0, "2 albums are called"},
+		{"ABBA - Ring Ring (Live) (1979) [FLAC]", concert, 4, ""},
+		{"ABBA - Ring Ring [FLAC]", concert, 1, ""},
 		// Two in the library are still refused.
 		{"ABBA - Ring Ring [FLAC]", both, 0, "2 albums are called"},
 		{"ABBA - Ring Ring (1973) [FLAC]", both, 0, "2 albums are called"},
