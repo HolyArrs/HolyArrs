@@ -45,7 +45,7 @@ type AlbumTarget struct {
 	Naming       *mediafiles.NamingSettings
 	KeepNames    bool
 	Tags         func(path string) (tags.Tags, error)
-	beside       *besideTitles // nil: the files planned are all there are
+	moved        *movedUp // nil: the files planned are all there are
 }
 
 var audioExt = map[string]bool{".flac": true, ".mp3": true, ".m4a": true, ".aac": true, ".ogg": true, ".opus": true, ".wav": true,
@@ -214,9 +214,9 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		}
 		return nil, hits
 	}
-	beside := t.beside
-	if beside == nil {
-		beside = plannedTitles(cands, t.Tracks)
+	numbers := t.moved
+	if numbers == nil {
+		numbers = newMovedUp(t.Tracks, t.Artist, plannedFiles(cands, t.Tags))
 	}
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
@@ -236,7 +236,17 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 			var tr *Track
 			why := ""
 			if num > 0 {
-				if tr = find(disc, num); tr != nil {
+				tr = find(disc, num)
+				i, moved := noTrack, false
+				if tr == nil || fold(tr.Name) != "" && !strings.Contains(fold(base), fold(tr.Name)) {
+					i, moved = numbers.of(c.Path)
+				}
+				switch {
+				case i != noTrack:
+					tr, why = &t.Tracks[i], "it has the name of this track; its number moved up behind a song the chosen pressing lacks"
+				case moved:
+					tr, why = nil, "a song the chosen pressing lacks; another file has the name of the track with this number"
+				case tr != nil:
 					why = "track number " + strconv.Itoa(num)
 					if disc > 0 {
 						why = "disc " + strconv.Itoa(disc) + ", " + why
@@ -244,8 +254,6 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 					if n := fold(tr.Name); n != "" && !strings.Contains(fold(base), n) {
 						if other, _ := byName(base, disc); other != nil && other != tr {
 							tr, why = nil, "the number says one track and the name another"
-						} else if beside.takes(c.Path, tr.Disc, tr.Number) {
-							tr, why = nil, "the number says one track, but another file has that track's name"
 						}
 					}
 				}

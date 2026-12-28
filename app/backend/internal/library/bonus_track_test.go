@@ -60,7 +60,7 @@ func (i shortImport) links(t *testing.T) string {
 // The bonus song never becomes the file of the track whose number it has, in
 // whatever order the import and the scan run, and stays listed.
 func TestBonusTrackIsNotTheTrackOfItsNumber(t *testing.T) {
-	want := "01 - Song m1.mp3 = Song m1; 02 - Song m2.mp3 = Song m2; 03 - Hidden Tune.mp3 = music_no_track; 04 - Song m3.mp3 = music_no_track; 05 - Song m4.mp3 = Song m4"
+	want := "01 - Song m1.mp3 = Song m1; 02 - Song m2.mp3 = Song m2; 03 - Hidden Tune.mp3 = music_no_track; 04 - Song m3.mp3 = Song m3; 05 - Song m4.mp3 = Song m4"
 	for name, c := range map[string]struct {
 		order          string
 		tagged, notags bool
@@ -103,11 +103,11 @@ func TestBonusTrackIsNotTheTrackOfItsNumber(t *testing.T) {
 			if got != want {
 				t.Errorf("links:\n %s\nwant\n %s", got, want)
 			}
-			if n, _, err := i.svc.UnmatchedMusic(ctx); err != nil || n != 2 {
-				t.Errorf("unmatched list: %d files, %v; want 2", n, err)
+			if n, _, err := i.svc.UnmatchedMusic(ctx); err != nil || n != 1 {
+				t.Errorf("unmatched list: %d files, %v; want 1", n, err)
 			}
-			if n := raceString(t, i.s, "SELECT count(*) FROM slots WHERE file_id IS NULL AND item_id IN (SELECT id FROM items WHERE name = 'Song m3')"); n != "1" {
-				t.Errorf("Song m3 is not shown as missing")
+			if n := raceString(t, i.s, "SELECT count(*) FROM slots WHERE file_id IS NULL AND item_id IN (SELECT id FROM items WHERE name LIKE 'Song m_')"); n != "0" {
+				t.Errorf("%s tracks are shown as missing", n)
 			}
 			disk := []string{}
 			for _, f := range bonusFolder {
@@ -120,16 +120,36 @@ func TestBonusTrackIsNotTheTrackOfItsNumber(t *testing.T) {
 	}
 }
 
-// Leaving the real song out of the unmatched list does not hand its track to
-// the bonus song.
-func TestBonusTrackAfterTheRealOneWasDismissed(t *testing.T) {
+// Tracks of an artist that is in the Library already are linked by the next
+// scan; the wrong link an older version made stays for a person to change.
+func TestBonusTrackScanAfterAnOlderVersion(t *testing.T) {
+	i := bonusWorld(t, bonusFolder[:3], false)
+	i.scan(t)
+	for _, f := range bonusFolder[3:] {
+		writeFile(t, filepath.Join(i.lf.Path, "Lab Band", "Middle (2018)", f), "audio "+f)
+	}
+	for range 2 {
+		i.scan(t)
+		if got := i.links(t); !strings.HasSuffix(got, "03 - Hidden Tune.mp3 = Song m3; 04 - Song m3.mp3 = "+importer.FoundHasFile+"; 05 - Song m4.mp3 = Song m4") {
+			t.Fatal(got)
+		}
+	}
+}
+
+// What the scan of a new folder shows is what adopting it does.
+func TestBonusTrackPreviewIsTheImport(t *testing.T) {
 	i := bonusWorld(t, bonusFolder, false)
+	part := partOf(t, i.svc, i.id, rgMid)
+	got, err := i.svc.PreviewAlbumFolder(context.Background(), part, "Middle (2018)")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Linked != 4 || len(got.Unknown) != 1 || !strings.Contains(got.Unknown[0], "03 - Hidden Tune.mp3") || got.Preview[3].Track != "track 03 Song m3" {
+		t.Fatalf("%+v", got)
+	}
 	i.run(t)
-	i.scan(t)
-	raceExec(t, i.s, "UPDATE files SET leftover_dismissed = 1 WHERE relative_path LIKE '%04 - Song m3.mp3'")
-	i.scan(t)
-	if got := i.links(t); !strings.Contains(got, "03 - Hidden Tune.mp3 = music_no_track") {
-		t.Fatal(got)
+	if len(i.a.Unknown) != 1 || i.a.Unknown[0] != got.Unknown[0] || !strings.Contains(i.links(t), "04 - Song m3.mp3 = Song m3") {
+		t.Fatalf("%q, %s", i.a.Unknown, i.links(t))
 	}
 }
 

@@ -133,7 +133,7 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 	if len(files) == 0 {
 		return out, nil
 	}
-	mapped, _ := mapTrackFiles(lf.Path, files, tracks, ns)
+	mapped, _ := mapTrackFiles(lf.Path, t.Name, files, tracks, ns)
 	if dry {
 		for _, f := range mapped {
 			if f.slot != 0 {

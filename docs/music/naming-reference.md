@@ -53,8 +53,9 @@ HolyArrs matches a file to a track by name first: a track number (`03`, `1-03`, 
 It reads the file's tags (the title, track and disc numbers of FLAC and MP3 files) only when:
 
 - the name has no number and no track name,
-- two tracks share a name, or
-- the number and the name point to different tracks.
+- two tracks share a name,
+- the number and the name point to different tracks, or
+- the name has a number and no title, and its folder may hold a song the pressing does not have.
 
 The tag title must match the track's name, so a file with wrong tags is left alone. Tags are only read, never changed.
 

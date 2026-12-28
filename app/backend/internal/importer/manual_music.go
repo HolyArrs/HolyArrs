@@ -37,7 +37,9 @@ type musicAlbum struct {
 	year     int
 	releases map[string]bool // the MusicBrainz ids of its pressings
 	tracks   []musicTrack
-	beside   *besideTitles // read once a file name is asked about; see titles
+	artist   string
+	names    *folderNames
+	moved    *movedUp // see movedTracks
 }
 
 type musicTrack struct {
@@ -86,6 +88,7 @@ type musicLibrary struct {
 	// roots are the Library and import folders: their own names are never an artist or an album.
 	roots  []string
 	loaded map[int64]*musicArtist
+	names  *folderNames
 }
 
 func newMusicLibrary(ctx context.Context, db *sql.DB) (*musicLibrary, error) {
@@ -97,7 +100,7 @@ func newMusicLibrary(ctx context.Context, db *sql.DB) (*musicLibrary, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &musicLibrary{db: db, readTags: ns.MusicReadTags, artists: artists, loaded: map[int64]*musicArtist{}}, nil
+	return &musicLibrary{db: db, readTags: ns.MusicReadTags, artists: artists, loaded: map[int64]*musicArtist{}, names: filesOnDisk(ns.MusicReadTags)}, nil
 }
 
 func (ml *musicLibrary) isRoot(dir string) bool {
@@ -121,7 +124,7 @@ func (ml *musicLibrary) artist(ctx context.Context, t mediafiles.Title) (*musicA
 	if len(vers) > 0 {
 		main = vers[0].ID
 	}
-	a, err := loadMusicArtist(ctx, ml.db, t, main)
+	a, err := loadMusicArtist(ctx, ml.db, t, main, ml.names)
 	if err != nil {
 		return nil, err
 	}
@@ -131,7 +134,7 @@ func (ml *musicLibrary) artist(ctx context.Context, t mediafiles.Title) (*musicA
 
 // loadMusicArtist reads one artist's albums and tracks with the Slots of
 // one of its versions.
-func loadMusicArtist(ctx context.Context, db *sql.DB, t mediafiles.Title, versionID int64) (*musicArtist, error) {
+func loadMusicArtist(ctx context.Context, db *sql.DB, t mediafiles.Title, versionID int64, names *folderNames) (*musicArtist, error) {
 	a := &musicArtist{t: t, main: versionID}
 	parts, err := database.Select[mediafiles.Part](ctx, db, "parts", "title_id = ? AND kind = 'album' AND dropped_at IS NULL", t.ID)
 	if err != nil {
@@ -151,7 +154,7 @@ func loadMusicArtist(ctx context.Context, db *sql.DB, t mediafiles.Title, versio
 	}
 	byPart := map[int64]*musicAlbum{}
 	for _, p := range parts {
-		al := &musicAlbum{part: p, releases: map[string]bool{}}
+		al := &musicAlbum{part: p, releases: map[string]bool{}, artist: t.Name, names: names}
 		if p.ReleaseDate != nil {
 			al.year = p.ReleaseDate.Year()
 		}
@@ -465,6 +468,7 @@ func (a *musicArtist) album(tg tags.Tags, dirAlbum string, dirYear int) (*musicA
 // and the name disagree. The play length is a second opinion: within a few
 // seconds of the track it vouches for a number whose title reads differently,
 // and far off it takes the sureness from a match by number or file name alone.
+// In a folder whose numbers have moved up (see movedUp) the title goes first.
 func (al *musicAlbum) track(f *ByHandFile, tg tags.Tags) (*musicTrack, bool) {
 	discs := 1
 	for _, tr := range al.tracks {
@@ -483,10 +487,19 @@ func (al *musicAlbum) track(f *ByHandFile, tg tags.Tags) (*musicTrack, bool) {
 			disc = discOf(f.Path)
 		}
 		if hit := al.numbered(disc, tg.Track, discs, false); hit != nil {
-			if tg.Title == "" {
-				return hit, hit.fits(f) >= 0 && !al.titles().takes(f.Path, hit.disc, hit.number)
+			if tg.Title != "" && sameSong(tg.Title, hit.name) {
+				return hit, true
 			}
-			return hit, sameSong(tg.Title, hit.name) || hit.fits(f) > 0 && sameTake(tg.Title, hit.name) && !al.titles().takes(f.Path, hit.disc, hit.number)
+			i, moved := al.movedTracks().of(f.Path)
+			switch {
+			case moved && i != noTrack:
+				return &al.tracks[i], al.tracks[i].fits(f) >= 0
+			case moved:
+				return hit, false
+			case tg.Title == "":
+				return hit, hit.fits(f) >= 0
+			}
+			return hit, hit.fits(f) > 0 && sameTake(tg.Title, hit.name)
 		}
 		// Counting across the album or reading "201" is only a reading of the
 		// number: it counts when the title agrees, else the title or the file name
@@ -523,25 +536,25 @@ func sameTake(a, b string) bool {
 
 // byFileName matches the file name the way an album download is matched.
 func (al *musicAlbum) byFileName(f *ByHandFile) (*musicTrack, bool) {
-	b := al.titles()
-	steps := PlanTracks([]Candidate{{Path: f.Path, Size: f.Size}}, AlbumTarget{Tracks: b.tracks, beside: b})
+	m := al.movedTracks()
+	steps := PlanTracks([]Candidate{{Path: f.Path, Size: f.Size}}, AlbumTarget{Tracks: m.tracks, moved: m})
 	if len(steps) == 1 && steps[0].Method == "hardlink" {
 		return &al.tracks[steps[0].TargetSlotIDs[0]-1], true
 	}
 	return nil, false
 }
 
-// titles is the album's tracks as an album download sees them, with the files
-// on disk beside the one that is matched.
-func (al *musicAlbum) titles() *besideTitles {
-	if al.beside == nil {
+// movedTracks is the album's tracks as an album download sees them, with the
+// files on disk beside the one that is matched.
+func (al *musicAlbum) movedTracks() *movedUp {
+	if al.moved == nil {
 		ts := make([]Track, len(al.tracks))
 		for i, tr := range al.tracks {
 			ts[i] = Track{ItemID: tr.item.ID, Disc: tr.disc, Number: tr.number, Name: tr.name, SlotID: int64(i + 1), Wanted: true}
 		}
-		al.beside = newBesideTitles(ts, filesOfFolder)
+		al.moved = newMovedUp(ts, al.artist, al.names)
 	}
-	return al.beside
+	return al.moved
 }
 
 // numbered finds the track at disc and number. A file with no disc on an
