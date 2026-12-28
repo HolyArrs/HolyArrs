@@ -204,13 +204,22 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	var asks []policyAsk
 	films := map[string]filmLookup{}
 	var library []mediafiles.TitleRef
+	var otherTitles []mediafiles.TitleRef
+	otherTitlesLoaded := false
+	loadOthers := func() []mediafiles.TitleRef {
+		if !otherTitlesLoaded {
+			otherTitles = s.otherTitleRefs(ctx, c.ti.ID)
+			otherTitlesLoaded = true
+		}
+		return otherTitles
+	}
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
-			m = s.nameShared(ctx, c.ti.ID, p, m)
+			m = s.nameShared(ctx, c.ti.ID, p, m, loadOthers)
 		}
 		if m.Title != nil && outSince != nil && !f.byID {
 			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)

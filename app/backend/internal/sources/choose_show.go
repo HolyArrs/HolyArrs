@@ -214,12 +214,43 @@ func looseWords(name string) []string {
 	return slices.DeleteFunc(strings.Fields(releasename.CleanName(name)), func(w string) bool { return w == "and" || w == "amp" })
 }
 
+// otherTitleRefRow projects only the columns titleRef needs for active Titles.
+type otherTitleRefRow struct {
+	ID               int64             `db:"id"`
+	Kind             string            `db:"kind"`
+	Name             string            `db:"name"`
+	CustomName       *string           `db:"custom_name"`
+	ProviderName     string            `db:"provider_name"`
+	Aliases          []string          `db:"aliases,json"`
+	Year             *int              `db:"year"`
+	OriginalLanguage *string           `db:"original_language"`
+	Tags             []string          `db:"tags,json"`
+	SourceIDs        map[string]string `db:"source_ids,json"`
+	Status           string            `db:"status"`
+}
+
 // otherTitleRefs are the other active Titles of the library, so a loose name
 // is not read as one of them. A failed read returns none.
 func (s *Searcher) otherTitleRefs(ctx context.Context, id int64) []mediafiles.TitleRef {
-	ts, err := database.Select[mediafiles.Title](ctx, s.Store.Read(), "titles", "state = 'active' AND id != ?", id)
+	rows, err := database.Select[otherTitleRefRow](ctx, s.Store.Read(), "titles", "state = 'active' AND id != ?", id)
 	if err != nil {
 		return nil
 	}
-	return titleRefs(ts)
+	refs := make([]mediafiles.TitleRef, 0, len(rows))
+	for _, r := range rows {
+		refs = append(refs, titleRef(mediafiles.Title{
+			ID:               r.ID,
+			Kind:             r.Kind,
+			Name:             r.Name,
+			CustomName:       r.CustomName,
+			ProviderName:     r.ProviderName,
+			Aliases:          r.Aliases,
+			Year:             r.Year,
+			OriginalLanguage: r.OriginalLanguage,
+			Tags:             r.Tags,
+			SourceIDs:        r.SourceIDs,
+			Status:           r.Status,
+		}))
+	}
+	return refs
 }

@@ -15,14 +15,20 @@ import (
 // was for, as Radarr does, when no other Title in the library, movie or show,
 // goes by that name. Then it is the searched movie, never surer than likely;
 // otherwise it stays for a person to pick.
-func (s *Searcher) nameShared(ctx context.Context, id int64, p releasename.Result, m mediafiles.Match) mediafiles.Match {
+func (s *Searcher) nameShared(ctx context.Context, id int64, p releasename.Result, m mediafiles.Match, loadOthers func() []mediafiles.TitleRef) mediafiles.Match {
 	if !sameArticle(p.Original, m.Title.Name) {
 		return m // "Beast" for "The Beast" may be another film (#1911)
 	}
 	if looseBracket(p.Original) {
 		return m // "[BD] [Returns]": a word set apart after the tags may name a sequel
 	}
-	for _, o := range s.otherTitleRefs(ctx, id) {
+	var others []mediafiles.TitleRef
+	if loadOthers != nil {
+		others = loadOthers()
+	} else {
+		others = s.otherTitleRefs(ctx, id)
+	}
+	for _, o := range others {
 		if o.Kind == "artist" {
 			continue
 		}
