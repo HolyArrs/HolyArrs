@@ -179,10 +179,12 @@ func rejudgeVersionTx(ctx context.Context, tx *sql.Tx, versionID int64, all bool
 
 // OldRelease is what the old app recorded of the release one of its files
 // came from: the name it was downloaded as (Sonarr's and Radarr's scene
-// name) and its release group.
+// name), its release group and its indexer flags.
 type OldRelease struct {
 	Name  string `json:"name,omitempty"`
 	Group string `json:"group,omitempty"`
+	// Flags are its indexer flags (mediafiles.IndexerFlags).
+	Flags []string `json:"flags,omitempty"`
 }
 
 // SetRecordedFiles stores what the old app recorded for each of a title's
@@ -255,12 +257,19 @@ func (s *Service) setRecordedFiles(ctx context.Context, titleID, versionID int64
 // file name (as adoption sets it) or empty: a name HolyArrs took from a
 // Release it downloaded is kept. The group is set only when the File has
 // none or the rest of an ID tag: the old app's, else the one its new release
-// name names.
+// name names. The flags are taken only when the File has none.
 func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
-	if f.Origin != "adopted" || r == (OldRelease{}) {
+	if f.Origin != "adopted" || r.Name == "" && r.Group == "" && len(r.Flags) == 0 {
 		return false
 	}
 	changed := false
+	if len(r.Flags) > 0 && len(mediafiles.SourceFlags(f.MediaInfo)) == 0 {
+		if f.MediaInfo == nil {
+			f.MediaInfo = map[string]any{}
+		}
+		f.MediaInfo[mediafiles.SourceFlagsKey] = r.Flags
+		changed = true
+	}
 	base := strings.TrimSuffix(path.Base(f.RelativePath), path.Ext(f.RelativePath))
 	if r.Name != "" && (f.ReleaseName == nil || *f.ReleaseName == "" || *f.ReleaseName == base) && r.Name != base {
 		name := r.Name

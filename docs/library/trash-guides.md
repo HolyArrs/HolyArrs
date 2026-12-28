@@ -60,7 +60,7 @@ HolyArrs reads the flags an Indexer sends with a Release:
 - Newznab: pre-release listing (scene), nuked and subtitles.
 - [UNIT3D](../downloads/built-in-sites.md) trackers: freeleech, double upload and internal.
 
-A File keeps the flags of the Release it was imported from, so both get the same points. A Release or File with no known flags counts as having none: a test for a flag doesn't fit, and a test with **Not** does. That covers Files imported by older versions or added from disk, so a Release that has the flag can replace one of those once if your Quality Rules allow the upgrade.
+A File keeps the flags of the Release it was imported from, so both get the same points. A File moved over from Sonarr or Radarr keeps the flags recorded there. A Release or File with no known flags counts as having none: a test for a flag doesn't fit, and a test with **Not** does. That covers Files imported by older versions or added from disk, so a Release that has the flag can replace one of those once if your Quality Rules allow the upgrade.
 
 An entry that tests a flag Radarr no longer sets is left out.
 

@@ -282,6 +282,19 @@ var (
 		16: mediafiles.FlagApproved, 32: mediafiles.FlagInternal, 128: mediafiles.FlagScene, 256: mediafiles.FlagFreeleech75, 512: mediafiles.FlagFreeleech25, 2048: mediafiles.FlagNuked}
 )
 
+// OldAppFlags are the indexer flags in an old app's number for a file, where
+// each flag is one bit; bits HolyArrs has no flag for are left out.
+func OldAppFlags(app string, bits int64) []string {
+	flags := map[string]map[int]string{"sonarr": sonarrFlags, "radarr": radarrFlags}[app]
+	var out []string
+	for bit := 1; bit <= 2048; bit *= 2 {
+		if f := flags[bit]; f != "" && bits&int64(bit) != 0 {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
 // TrashMaxPoints is the Pick rules points bound; TRaSH scores past it are cut.
 const TrashMaxPoints = mediafiles.MaxPoints
 
