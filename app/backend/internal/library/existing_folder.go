@@ -133,6 +133,70 @@ func (l FolderList) FindForAdd(ctx context.Context, q database.Lister, lfID int6
 	return find(names), nil
 }
 
+// FindForArtist is FindForAdd for an artist, known by either of mbids. It is
+// stricter: no year tells artists apart, so "Beat" is not "The Beat", nor is
+// "Nirvana (UK)" "Nirvana". Only a folder that a deleted copy of the artist had,
+// and nobody else has, may differ as much as a movie's.
+func (l FolderList) FindForArtist(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title, mbids [2]string) (string, error) {
+	rows, err := q.QueryContext(ctx, `SELECT v.folder_name, t.kind = 'artist' AND t.state = 'removed' AND v.is_main = 1 AND v.shared_folder = 0
+		AND (COALESCE(json_extract(t.source_ids, '$.musicbrainz'), '') IN (?2, ?3) OR `+wasHas("?2")+` OR `+wasHas("?3")+`)
+		FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ?1`, lfID, mbids[0], mbids[1])
+	if err != nil {
+		return "", err
+	}
+	defer rows.Close()
+	had := map[string]bool{} // each folder a Version has, and whether only deleted copies of this artist do
+	for rows.Next() {
+		var name string
+		var own bool
+		if err := rows.Scan(&name, &own); err != nil {
+			return "", err
+		}
+		k := FolderKey(name, l.fold)
+		before, seen := had[k]
+		had[k] = own && (before || !seen)
+	}
+	if err := rows.Err(); err != nil {
+		return "", err
+	}
+	var free, old []string
+	for _, n := range l.names {
+		own, seen := had[FolderKey(n, l.fold)]
+		switch {
+		case sameFolderName(n, l.base, l.fold):
+			if own || !seen {
+				return l.parent + l.base, nil
+			}
+		case strings.HasPrefix(n, ".") || NasSystemDir(n):
+		case !seen:
+			free = append(free, n)
+		case own:
+			old = append(old, n)
+		}
+	}
+	for _, dirs := range [][]string{free, old} {
+		var hits []string
+		for _, d := range dirs {
+			if sameArtistFolder(d, t.Name) || sameArtistFolder(d, l.base) {
+				hits = append(hits, d)
+			}
+		}
+		if len(hits) == 1 {
+			return l.parent + hits[0], nil
+		}
+	}
+	return l.parent + pickFolder(old, l.base, TitleFacts(t, 0)), nil
+}
+
+// sameArtistFolder says a folder is named like an artist but for letter case,
+// accents, punctuation and a "The" moved to the end. A name of one or two
+// letters is too short for that ("Mø" and "Mo"): only its case may differ.
+func sameArtistFolder(dir, name string) bool {
+	dir, name = LeadingArticle(dir), LeadingArticle(name)
+	c := releasename.WholeName(name)
+	return strings.EqualFold(dir, name) || len([]rune(c)) > 2 && releasename.WholeName(dir) == c
+}
+
 // existingParent returns parent ("M/" or "") with each folder replaced by
 // the one folder on disk that differs from it only in letter case, when
 // the folder as spelled is missing.
