@@ -16,6 +16,8 @@ func TestIssue3184InspectedFactsInAJoinedList(t *testing.T) {
 		{"MobLand S02E01 WEB-DL [1080p, HEVC, SDR]", "av1", "1080p", "av1", 1080},
 		{"MobLand S02E01 WEB-DL [HEVC/2160p/HDR]", "h264", "1080p", "h264", 1080},
 		{"MobLand S02E01 WEB-DL [HEVC/2160p]", "hevc", "2160p", "h265", 2160},
+		// Swapped in place, so the group stays the last word.
+		{"MobLand S02E01 WEB-DL [HEVC/2160p] [GROUP]", "hevc", "1080p", "h265", 1080},
 		// "bit" is not the release group, which would keep the facts out.
 		{"MobLand S02E01 WEB-DL [4K, SDR, 10-bit]", "hevc", "1080p", "h265", 1080},
 		{"MobLand S02E01 WEB-DL [4K, SDR, 10-bit]", "hevc", "2160p", "h265", 2160},

@@ -73,7 +73,7 @@ var inspectedCodecWord = map[string][2]string{"h264": {"x264", "h264"}, "hevc": 
 // keeps the separator before it (group 1) and after it (group 3).
 var (
 	nameCodec = regexp.MustCompile(`(?i)(^|[ ._\[(/,-])([hx]\.? ?26[45]|hevc|avc|av1|vp9|xvid|divx|vc-?1|mpeg-?2|ma10p|hi10p?)([ ._\])/,-]|$)`)
-	nameRes   = regexp.MustCompile(`(?i)(^|[ ._\[(-])(\d{3,4}[pi])([ ._\])-]|$)`)
+	nameRes   = regexp.MustCompile(`(?i)(^|[ ._\[(/,-])(\d{3,4}[pi])([ ._\])/,-]|$)`)
 )
 
 // withInspectedFacts is name with the video codec and resolution the file
