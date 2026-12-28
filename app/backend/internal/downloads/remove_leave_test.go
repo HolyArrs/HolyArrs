@@ -222,7 +222,7 @@ func TestLeftTorrentAddedAgainShows(t *testing.T) {
 	write := func(w itemWrite) {
 		t.Helper()
 		now = now.Add(time.Hour)
-		p := &persister{db: m.Store, now: func() time.Time { return now }, dirty: map[itemKey]itemWrite{{dl, hash}: w}, urgent: true}
+		p := &persister{db: m.Store, now: func() time.Time { return now }, dirty: map[itemKey]itemWrite{{dl, hash}: w}, written: map[itemKey]time.Time{}, urgent: true}
 		if err := p.flush(ctx); err != nil {
 			t.Fatal(err)
 		}

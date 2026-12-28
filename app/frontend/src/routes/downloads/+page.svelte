@@ -439,12 +439,11 @@
 		let kept = 0;
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
-			const leave = choice.in_client === 'leave';
-			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r) && !leave);
+			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r) && choice.in_client !== 'leave');
 			// Jobs left in the Downloader, or ended ones of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
 			const hideRows = new Map<number, DownloadRow[]>();
 			for (const r of list) {
-				if (!r.client_item || !(leave || hidesOnly(r)) || !r.downloader_id || !r.hash) continue;
+				if (!r.client_item || !(choice.in_client === 'leave' || hidesOnly(r)) || !r.downloader_id || !r.hash) continue;
 				const rows = hideRows.get(r.downloader_id);
 				if (rows) rows.push(r);
 				else hideRows.set(r.downloader_id, [r]);
