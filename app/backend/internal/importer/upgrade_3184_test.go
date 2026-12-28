@@ -7,7 +7,7 @@ import (
 )
 
 // A size read from a joined list ("[H.265/2160p]") is a claim like any other:
-// a 1080p file under it is refused before it can replace a copy (#3184).
+// a 1080p file under it is refused before it can replace a copy.
 func TestIssue3184AJoinedSizeIsCheckedAgainstTheFile(t *testing.T) {
 	facts := map[string]any{"width": 1920, "height": 1080}
 	for name, refused := range map[string]bool{

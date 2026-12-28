@@ -6,7 +6,7 @@ import (
 )
 
 // Russian trackers join the codec, resolution and HDR words with "/" or ","
-// ("[H.265/2160p] [4K, SDR, 10-bit]") and put " / " before the season (#3184).
+// ("[H.265/2160p] [4K, SDR, 10-bit]") and put " / " before the season.
 func TestIssue3184JoinedQualityWords(t *testing.T) {
 	const show, movie = "MobLand S02E01 WEB-DL ", "Nocturne (2026) WEB-DL "
 	for _, c := range []struct {

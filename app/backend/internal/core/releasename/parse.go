@@ -423,8 +423,8 @@ func Parse(name string, h Hints) Result {
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil {
 			inner := s[m[2]:m[3]]
 			// "[Thai]" at the end is a language, not the group.
-			// Nor is "[H265/2160p]".
-			if specList(inner) == nil && !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
+			// Nor is "[H265/2160p]" or "[10-bit]".
+			if specList(inner) == nil && !reBitDepth.MatchString(inner) && !strings.ContainsAny(inner, " .") && !isTag(inner) && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]

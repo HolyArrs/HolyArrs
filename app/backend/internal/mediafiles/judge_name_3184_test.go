@@ -7,7 +7,7 @@ import (
 )
 
 // The file inspection also corrects a name whose quality words are joined
-// ("[1080p, HEVC, SDR]", "[H.265/2160p]") (#3184).
+// ("[1080p, HEVC, SDR]", "[H.265/2160p]").
 func TestIssue3184InspectedFactsInAJoinedList(t *testing.T) {
 	for _, c := range []struct {
 		name, codec, res, wantCodec string
@@ -19,6 +19,7 @@ func TestIssue3184InspectedFactsInAJoinedList(t *testing.T) {
 		// "bit" is not the release group, which would keep the facts out.
 		{"MobLand S02E01 WEB-DL [4K, SDR, 10-bit]", "hevc", "1080p", "h265", 1080},
 		{"MobLand S02E01 WEB-DL [4K, SDR, 10-bit]", "hevc", "2160p", "h265", 2160},
+		{"MobLand S02E01 WEB-DL 1080p [10-bit]", "hevc", "1080p", "h265", 1080},
 	} {
 		n := JudgeName(c.name, map[string]any{"video_codec": c.codec, "resolution": c.res})
 		if p := releasename.Parse(n, releasename.Hints{}); p.Codec.Value != c.wantCodec || p.Resolution.Value != c.wantRes {

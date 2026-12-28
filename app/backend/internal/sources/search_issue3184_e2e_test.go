@@ -11,7 +11,7 @@ import (
 )
 
 // A Russian tracker's "RU / EN / SxEx" name with "[H.264/1080p]" is chosen: it
-// was read with no resolution, so as SD, and refused by 1080p Pick rules (#3184).
+// was read with no resolution, so as SD, and refused by 1080p Pick rules.
 func TestSearch3184_RussianTrackerNameIsChosen(t *testing.T) {
 	const want = "Гангстерленд / MobLand  / S1E2 of 10 (2026) WEB-DL [H.264/1080p]"
 	ts := &tvServer{answer: func(url.Values) []string { return []string{want} }}
