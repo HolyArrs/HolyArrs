@@ -51,7 +51,8 @@ type RenameStep struct {
 	// and why.
 	Result string `json:"result,omitempty"`
 	// Subtitles are the subtitle files beside the video
-	// (name.lang[.hi|.forced].ext); they follow it to its new name.
+	// (name.lang[.hi|.forced].ext) and the sound files named like it; they
+	// follow it to its new name.
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
 	// FolderKept says why a movie folder the naming pattern would rename
 	// keeps its old name (#1502); the file itself may still be renamed.
@@ -66,14 +67,16 @@ type RenameStep struct {
 	restyle bool
 }
 
-// SubtitleMove is one subtitle file that follows its video in a rename.
-// From and To are relative to the Library folder; a move with Skip set
-// is shown but never carried out (the video still moves).
+// SubtitleMove is one subtitle or sound file that follows its video in a
+// rename. From and To are relative to the Library folder; a move with Skip
+// set is shown but never carried out (the video still moves).
 type SubtitleMove struct {
 	From   string `json:"from"`
 	To     string `json:"to,omitempty"`
 	Skip   string `json:"skip,omitempty"`
 	Result string `json:"result,omitempty"`
+	// Sound marks a sound file, so the preview can call it one.
+	Sound bool `json:"sound,omitempty"`
 	// pair marks the .sub of a VobSub pair: it goes with the .idx just
 	// before it, or not at all.
 	pair bool
@@ -161,18 +164,24 @@ func textSub(p string) bool {
 	return subtitleNames().TextSub(head[:n])
 }
 
-// planSubtitles works out where each subtitle beside a renamed video goes:
-// the video's new name, then the same language and tags. The files of a
-// pair are skipped together when either cannot move.
-func planSubtitles(root, from, to string, taken map[string]bool, readDir func(dir, base string) ([]os.DirEntry, bool)) []SubtitleMove {
+// planSubtitles works out where each subtitle and sound file beside a
+// renamed video goes: the video's new name, then the same language and tags.
+// The files of a pair are skipped together when either cannot move.
+func planSubtitles(root, from, to string, taken map[string]bool, rows *planRows) []SubtitleMove {
 	oldBase := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	newBase := strings.TrimSuffix(path.Base(to), path.Ext(to))
 	var out []SubtitleMove
-	for _, group := range besideSubtitlesWith(root, from, readDir) {
+	groups := besideSubtitlesWith(root, from, rows.readDir)
+	if d := rows.index(filepath.Join(root, filepath.FromSlash(path.Dir(from)))); d != nil {
+		for _, n := range besideSound(oldBase, d.startingWith(oldBase)) {
+			groups = append(groups, []string{path.Join(path.Dir(from), n)})
+		}
+	}
+	for _, group := range groups {
 		ms := make([]SubtitleMove, len(group))
 		skip := ""
 		for i, sub := range group {
-			ms[i] = SubtitleMove{From: sub, pair: i > 0}
+			ms[i] = SubtitleMove{From: sub, Sound: isSoundFile(sub), pair: i > 0}
 			nt := path.Join(path.Dir(to), newBase+path.Base(sub)[len(oldBase):])
 			fromAbs := filepath.Join(root, filepath.FromSlash(sub))
 			toAbs := filepath.Join(root, filepath.FromSlash(nt))
@@ -631,8 +640,8 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			if st.Skip == "" {
 				st.To = to
 				taken[strings.ToLower(to)] = true
-				if t.Kind != "artist" { // music has no subtitles
-					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken, rows.readDir)
+				if t.Kind != "artist" { // music has no subtitles or sound files
+					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken, rows)
 				}
 			}
 			out = append(out, st)

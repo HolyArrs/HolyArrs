@@ -58,6 +58,8 @@ Episode files follow the patterns in **Settings > Naming > Show names**, see [Sh
 
 You should see the new names on the show page. Rename does exactly what the preview showed. If something changed in between, nothing is renamed and you get a fresh preview.
 
+Sound files named like an episode, such as `Show S01E01.ger.ac3` next to `Show S01E01.mkv`, get its new name too and keep their language. If the new name is taken, that file stays and the preview says why.
+
 Only files HolyArrs imported or adopted are renamed. A file holding two episodes gets one name for both. A show in several Versions is renamed per Version, and each file stays in its own Version's folder.
 
 ## Change the match

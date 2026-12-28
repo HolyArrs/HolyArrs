@@ -6,6 +6,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -17,6 +18,23 @@ import (
 // soundOnly are sound files that are never a music track (importer.IsAudio).
 var soundOnly = map[string]bool{".ac3": true, ".eac3": true, ".ec3": true, ".dts": true, ".dtshd": true, ".thd": true, ".truehd": true, ".mp2": true}
 
+// isSoundFile says a file of this name can hold a video's sound.
+func isSoundFile(name string) bool {
+	ext := strings.ToLower(filepath.Ext(name))
+	return importer.IsAudio(ext) || soundOnly[ext]
+}
+
+// soundNamedFor says name is a sound file named like the video called stem
+// (its file name without the extension).
+func soundNamedFor(stem, name string) bool {
+	rest := strings.TrimSuffix(name, filepath.Ext(name))
+	if !isSoundFile(name) || len(rest) < len(stem) || !strings.EqualFold(rest[:len(stem)], stem) {
+		return false
+	}
+	rest = rest[len(stem):]
+	return rest == "" || strings.ContainsRune(". -_[(", rune(rest[0]))
+}
+
 // soundBeside says a sound file named like the video lies next to it:
 // "Movie.mka" or "Movie.ger.ac3" with "Movie.mkv".
 func soundBeside(video string) (bool, error) {
@@ -24,18 +42,33 @@ func soundBeside(video string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	stem := strings.ToLower(strings.TrimSuffix(filepath.Base(video), filepath.Ext(video)))
+	stem := strings.TrimSuffix(filepath.Base(video), filepath.Ext(video))
 	for _, e := range entries {
-		name := strings.ToLower(e.Name())
-		ext := filepath.Ext(name)
-		if e.IsDir() || !importer.IsAudio(ext) && !soundOnly[ext] {
-			continue
-		}
-		if rest, ok := strings.CutPrefix(strings.TrimSuffix(name, ext), stem); ok && (rest == "" || strings.ContainsRune(". -_[(", rune(rest[0]))) {
+		if !e.IsDir() && soundNamedFor(stem, e.Name()) {
 			return true, nil
 		}
 	}
 	return false, nil
+}
+
+// besideSound lists the sound files among ents that move with the video
+// called stem. Only plain files count, and one named after another video
+// with a longer name ("Up In The Air.mka" next to "Up.mkv") is that video's.
+func besideSound(stem string, ents []os.DirEntry) []string {
+	var longer, out []string
+	for _, e := range ents {
+		n := e.Name()
+		if s := strings.TrimSuffix(n, filepath.Ext(n)); e.Type().IsRegular() && importer.IsVideo(filepath.Ext(n)) && len(s) > len(stem) && strings.EqualFold(s[:len(stem)], stem) {
+			longer = append(longer, s)
+		}
+	}
+	for _, e := range ents {
+		n := e.Name()
+		if e.Type().IsRegular() && soundNamedFor(stem, n) && !slices.ContainsFunc(longer, func(s string) bool { return soundNamedFor(s, n) }) {
+			out = append(out, n)
+		}
+	}
+	return out
 }
 
 // noSoundOfItsOwn says a video has no audio track, so its sound can come and
