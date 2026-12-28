@@ -82,6 +82,32 @@ var (
 )
 
 func nameForms(libName string) []string {
+	forms := markedForms(libName)
+	// German releases write ä, ö, ü as ae, oe, ue ("Die Mumie kehrt zurueck"),
+	// Norwegian and Danish ones ø, å as oe, aa ("Trollet paa Blaabaeroeya").
+	// CleanName already reads æ as ae.
+	german, nordic := reUmlaut.Replace(libName), reNordic.Replace(libName)
+	for _, w := range []string{german, nordic, reNordic.Replace(german)} {
+		if w == libName {
+			continue
+		}
+		for _, f := range markedForms(w) {
+			if !slices.Contains(forms, f) {
+				forms = append(forms, f)
+			}
+		}
+	}
+	return forms
+}
+
+// WrittenOut says whether a library name cleans to want only with its letters
+// written out ("Bø" as "boe"), so a Title really called that can go first.
+func WrittenOut(libName, want string) bool {
+	return slices.Contains(NameForms(libName), want) && !slices.Contains(markedForms(libName), want)
+}
+
+// markedForms are NameForms without the letters written out.
+func markedForms(libName string) []string {
 	forms := []string{CleanName(libName)}
 	if strings.ContainsAny(libName, "'’ʼ`‘´＇") {
 		forms = append(forms, CleanName(reApostrophe.Replace(libName)))
@@ -106,15 +132,6 @@ func nameForms(libName string) []string {
 		if c := CleanName(reApostrophe.Replace(j)); strings.Contains(c, " ") || len([]rune(c)) > 2 {
 			forms = append(forms, CleanName(j), c)
 		}
-	}
-	// German releases write ä, ö, ü as ae, oe, ue ("Die Mumie kehrt zurueck").
-	if strings.ContainsAny(libName, "äöüÄÖÜ") {
-		forms = append(forms, CleanName(reUmlaut.Replace(libName)))
-	}
-	// Norwegian and Danish releases write æ, ø, å as ae, oe, aa ("Trollet paa
-	// Blaabaeroeya"). CleanName already reads æ as ae.
-	if strings.ContainsAny(libName, "øåØÅ") {
-		forms = append(forms, CleanName(reNordic.Replace(libName)))
 	}
 	// A last number written the other way: "Rambo III" as "Rambo 3", "Rocky 2" as "Rocky II".
 	if c := forms[0]; strings.Contains(c, " ") {

@@ -124,10 +124,14 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 				continue
 			}
 			if releasename.SameName(t.Name, want) {
+				t = artistSpelled(lib, t, want)
 				return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by clean name"}
 			}
 			for _, a := range t.Aliases {
 				if releasename.SameName(a, want) {
+					if o := artistSpelled(lib, t, want); o != t {
+						return Match{Title: o, Conf: releasename.Sure, Detail: o.Name + " by clean name"}
+					}
 					return Match{Title: t, Conf: releasename.Sure, Detail: fmt.Sprintf("%s by its other name %s", t.Name, a)}
 				}
 			}
@@ -144,6 +148,7 @@ func matchArtist(p releasename.Result, lib []TitleRef) Match {
 			}
 			for _, n := range releasename.NameForms(t.Name) {
 				if n != "" && strings.HasPrefix(whole+" ", n+" ") {
+					t = artistSpelled(lib, t, n)
 					return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by the start of the name"}
 				}
 			}
