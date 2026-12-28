@@ -16,7 +16,7 @@ func TestIssue3184JoinedQualityWords(t *testing.T) {
 		{"Король Талсы / Tulsa King  / S4E1-5 of 10 (2026) WEB-DL [H.265/2160p] [4K, SDR, 10-bit]  HDRezka, Lostfilm, TVShows (обновляемая)", "Король Талсы / Tulsa King", "h265", 2160},
 		{"Гангстерленд / MobLand  / S2E1-10 of 10 (2026) WEB-DL [H.264/1080p]", "Гангстерленд / MobLand", "h264", 1080},
 		{"Ноктюрн / Nocturne (2026) WEB-DL [H.265/2160p]", "Ноктюрн / Nocturne", "h265", 2160},
-		// Sonarr 4.0.20 and Radarr 6.4.4 read the resolution of each of these.
+		// Lists that Sonarr 4.0.20 and Radarr 6.4.4 read the same size from.
 		{show + "[H265/2160p]", "MobLand", "h265", 2160},
 		{show + "[HEVC/2160p]", "MobLand", "h265", 2160},
 		{show + "[x.265/1080p]", "MobLand", "h265", 1080},
@@ -30,15 +30,25 @@ func TestIssue3184JoinedQualityWords(t *testing.T) {
 		{show + "[1080p, H.264, SDR]", "MobLand", "h264", 1080},
 		{"MobLand S02E01 [WEB-DL/2160p]", "MobLand", "", 2160},
 		{"MobLand S02E01 HDTVRip [XviD/720p]", "MobLand", "xvid", 720},
+		{show + "[HDR/2160p]", "MobLand", "", 2160},
+		{show + "[AV1/2160p]", "MobLand", "av1", 2160},
 		{movie + "[HEVC/2160p/HDR]", "Nocturne", "h265", 2160},
-		{"Nocturne 1080p/H.264 WEB-DL", "Nocturne", "h264", 1080},
+		{"Nocturne (2026) BDRemux [H.264/1080p]", "Nocturne", "h264", 1080},
+		{show + "[1080p/2160p]", "MobLand", "", 1080},
+		{movie + "[1080p/2160p]", "Nocturne", "", 1080},
+		{"Nocturne 1080p/H.264 WEB-DL", "Nocturne", "h264", 1080}, // no year to end the title
 		// They read these web releases as 480p.
 		{show + "[4K, SDR, 10-bit]", "MobLand", "", 2160},
 		{show + "[4K/HEVC]", "MobLand", "h265", 2160},
+		{show + "[H.265/4K]", "MobLand", "h265", 2160},
+		{show + "[4K/H.265]", "MobLand", "h265", 2160},
+		{show + "[x265/4K]", "MobLand", "h265", 2160},
+		{show + "[4K/SDR]", "MobLand", "", 2160},
 		{movie + "[4K, SDR, 10-bit]", "Nocturne", "", 2160},
 		// The 4K master of a disc rip is not its size, and a number wins.
 		{"Nocturne (2026) BDRip [4K, Remaster]", "Nocturne", "", 480},
 		{"Nocturne (2026) BDRip 1080p [4K, Remaster]", "Nocturne", "", 1080},
+		{"Nocturne (2026) HDRip [4K, Remaster]", "Nocturne", "", 720},
 		{"Nocturne (2026) WEB-DL 1080p [4K, SDR]", "Nocturne", "", 1080},
 		// A slash or comma inside a real title stays.
 		{"AC/DC S01E01 1080p WEB-DL", "AC/DC", "", 1080},
@@ -67,9 +77,18 @@ func TestIssue3184JoinedWordsBesidesTheSize(t *testing.T) {
 			t.Errorf("%q: HDR %v, want %v", name, p.HDR.Value, hdr)
 		}
 	}
-	// Two sizes are never sure.
-	if p := Parse("MobLand S02E01 WEB-DL [1080p/2160p]", Hints{}); p.Resolution.Conf == Sure {
-		t.Errorf("two sizes read as sure: %+v", p.Resolution)
+	// A list never outranks a size written on its own, and of two the lower
+	// counts. It stays sure, so a file that is less is still refused.
+	for name, res := range map[string]int{
+		"Nocturne (2026) BDRip 1080p [2160p, Remaster]": 1080,
+		"Nocturne (2026) WEBDL-1080p [HEVC/2160p]":      1080,
+		"Nocturne (2026) WEB-DL [1080p, 2160p]":         2160, // as before
+		"MobLand S02E01 WEB-DL 2160p [1080p/720p]":      2160,
+		"MobLand S02E01 WEB-DL [2160p/1080p]":           1080,
+	} {
+		if p := Parse(name, Hints{}); p.Resolution != sure(res) {
+			t.Errorf("%q: %+v, want %dp", name, p.Resolution, res)
+		}
 	}
 	// Languages joined the same way still read.
 	if p := Parse("Nocturne (2026) WEB-DL [H.265/2160p] 2xUkr/Eng | Sub Ukr/Eng", Hints{}); !slices.Equal(p.Languages, []string{"uk", "en"}) {
