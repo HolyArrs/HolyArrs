@@ -19,12 +19,16 @@ function startsFrom(tops: number[], y: number): number {
 	return lo;
 }
 
+/** The row that covers `y`; the first one above the list. */
+export function rowAt(tops: number[], y: number): number {
+	return Math.max(0, startsFrom(tops, Math.floor(y) + 1) - 1);
+}
+
 /** Rows a up to b: the ones in view from `off` for `view` pixels, plus `over` on each side. `a` is even, so the striped rows keep their colours. */
 export function rowSpan(tops: number[], off: number, view: number, over: number): { a: number; b: number } {
 	const n = tops.length - 1;
 	const b = Math.min(n, startsFrom(tops, off + view) + over);
-	const first = Math.max(0, startsFrom(tops, Math.floor(off) + 1) - 1);
-	let a = Math.min(Math.max(0, first - over), Math.max(0, b - 1));
+	let a = Math.min(Math.max(0, rowAt(tops, off) - over), Math.max(0, b - 1));
 	a -= a % 2;
 	return { a, b };
 }

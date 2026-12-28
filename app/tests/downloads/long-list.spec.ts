@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { owner, signIn } from '../helpers/helpers.ts';
 
 // A Downloads list over 100 rows draws only the rows near the screen. Its rows
@@ -19,6 +19,77 @@ const lists = [
 	// A version tag makes a phone row one pixel or more taller.
 	{ name: 'rows with a version tag', on: sizes.slice(1), rows: () => Array.from({ length: count }, (_, i) => view(i + 1, i % 3 ? {} : { version: '4K HDR' })), waits: [] as number[] }
 ];
+
+// Every row the same height, or every third one waiting for disk space.
+async function openLong(page: Page, total: number, waiting = false) {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await signIn(page, owner());
+	const downloads = Array.from({ length: total }, (_, i) => view(i + 1));
+	const spaceWaits = downloads.filter((d) => waiting && d.id % 3 === 0).map((d) => ({ name: d.name, download_id: d.id, short: 5_000_000_000 }));
+	await page.route('**/api/v1/downloads/view**', (route) => route.fulfill({ json: { downloads, clients: [], totals: { speed: 0, up_speed: 0 }, space_waits: spaceWaits } }));
+	await page.route('**/api/v1/needs-decision', (route) => route.fulfill({ json: { items: [], count: 0 } }));
+	await page.goto('/downloads');
+	await expect(page.getByTestId('dl-table-row').first()).toBeVisible();
+}
+
+const rest = (page: Page) => page.waitForTimeout(250);
+const jump = async (page: Page, at: number) => {
+	await page.getByTestId('dl-listbox').evaluate((el, at) => (el.scrollTop = (el.scrollHeight - el.clientHeight) * at), at);
+	await rest(page);
+};
+
+// The furthest a row on screen lands from where a scroll of `step` pixels upwards should put it.
+async function driftScrollingUp(page: Page, steps: number, step = 300) {
+	const box = page.getByTestId('dl-listbox');
+	let worst = 0;
+	for (let i = 0; i < steps; i++) {
+		const mark = await box.evaluate((el) => {
+			const top = el.getBoundingClientRect().top;
+			const row = [...el.querySelectorAll<HTMLElement>('[data-testid="dl-table-row"]')].find((r) => r.getBoundingClientRect().top > top + 40)!;
+			return { id: row.dataset.dlId!, y: row.getBoundingClientRect().top };
+		});
+		await box.evaluate((el, step) => (el.scrollTop -= step), step);
+		await rest(page);
+		const y = await box.evaluate((el, id) => el.querySelector(`[data-testid="dl-table-row"][data-dl-id="${id}"]`)?.getBoundingClientRect().top, mark.id);
+		expect(y, `row ${mark.id} is still drawn after step ${i}`).toBeDefined();
+		worst = Math.max(worst, Math.abs(y! - mark.y - step));
+	}
+	return worst;
+}
+
+const listHeight = (page: Page) => page.getByTestId('dl-list').evaluate((el) => (el as HTMLElement).offsetHeight);
+const rowHeight = (page: Page) => page.getByTestId('dl-table-row').first().evaluate((el) => (el as HTMLElement).offsetHeight);
+
+test('wide: equal rows keep their place and the list its full height', async ({ page }) => {
+	test.setTimeout(60_000);
+	await openLong(page, 2000);
+	const h = await rowHeight(page);
+	await jump(page, 0.5);
+	expect(await driftScrollingUp(page, 6)).toBeLessThanOrEqual(2);
+	expect(Math.abs((await listHeight(page)) - 2000 * h)).toBeLessThanOrEqual(5);
+});
+
+test('wide: a wider Poster column is counted for the whole list', async ({ page }) => {
+	test.setTimeout(60_000);
+	await openLong(page, 2000);
+	const low = await rowHeight(page);
+	// The header row is not shown for now, so the grip is sent the double-click itself.
+	const grip = page.locator('[data-grip="poster"]').first();
+	await grip.dispatchEvent('dblclick');
+	await grip.dispatchEvent('dblclick');
+	await expect.poll(() => rowHeight(page)).toBeGreaterThan(low + 30);
+	const h = await rowHeight(page);
+	await jump(page, 0.5);
+	expect(await driftScrollingUp(page, 6)).toBeLessThanOrEqual(2);
+	expect(Math.abs((await listHeight(page)) - 2000 * h)).toBeLessThanOrEqual(5);
+});
+
+test('wide: scrolling up after a jump keeps the rows on screen in place', async ({ page }) => {
+	test.setTimeout(60_000);
+	await openLong(page, 400, true);
+	await jump(page, 0.8);
+	expect(await driftScrollingUp(page, 12)).toBeLessThanOrEqual(2);
+});
 
 for (const list of lists) {
 	for (const size of list.on) {

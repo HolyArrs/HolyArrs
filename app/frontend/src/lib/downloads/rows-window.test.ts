@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rowSpan, rowTops } from './rows-window.ts';
+import { rowAt, rowSpan, rowTops } from './rows-window.ts';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -15,6 +15,11 @@ describe('the rows of a long list', () => {
 		expect(rowSpan(tops, 4545, 900, 10)).toEqual({ a: 90, b: 131 });
 		expect(rowSpan(tops, -40, 900, 10)).toEqual({ a: 0, b: 30 });
 		expect(rowSpan(tops, 300 * 45, 900, 10)).toEqual({ a: 288, b: 300 });
+	});
+
+	it('names the row at a height', () => {
+		const tops = rowTops(ids(3), new Map([[1, 71]]), 55);
+		expect([-5, 0, 54, 55, 125, 126, 900].map((y) => rowAt(tops, y))).toEqual([0, 0, 0, 1, 1, 2, 2]);
 	});
 
 	it('covers the view when rows are of different heights', () => {

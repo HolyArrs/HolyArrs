@@ -2,7 +2,7 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { COL, COLUMNS, IDS, KEY, MAX_W, MIN_W, OLD_KEY, defaults, dump, load, move, moveVisible, nextSort, toggle as toggleCol, visible, type ColId, type Layout, type SwarmFacet } from './columns.ts';
 import { tick } from 'svelte';
 import { KIND_WORD } from './size.ts';
-import { rowSpan, rowTops } from './rows-window.ts';
+import { rowAt, rowSpan, rowTops } from './rows-window.ts';
 import type { DownloadRow } from '../core/types.ts';
 
 /** What the column grid needs from the page that owns it. */
@@ -82,30 +82,42 @@ export function createColumns(ctx: ColumnsContext) {
 		ro.observe(el);
 		return () => ro.disconnect();
 	});
-	// Desktop and phone rows differ in height, so a change between them starts over.
-	let measuredPhone = false;
+	// The screen size and the poster size set the height of every row, so a change of either starts over.
+	let measuredShape = '';
 	$effect(() => {
 		void shownRows;
-		const narrow = phone;
+		const shape = `${phone} ${posterW}`;
 		if (!windowed || !ulEl) return;
-		tick().then(() => {
-			let changed = narrow !== measuredPhone;
-			if (changed) {
-				measuredPhone = narrow;
+		tick().then(async () => {
+			const fresh = shape !== measuredShape;
+			if (fresh) {
+				measuredShape = shape;
 				heights.clear();
 				lowest = 0;
 			}
-			for (const el of ulEl?.querySelectorAll<HTMLElement>(':scope > .drow') ?? []) {
+			// The row at the top of the view, and where it starts before these heights are read.
+			const top = rowAt(tops, (listEl?.scrollTop ?? 0) - ulTop);
+			const was = tops[top] ?? 0;
+			let changed = fresh;
+			// The last drawn row has no line under it on a wide screen, so it is a pixel short: it is read once another follows it.
+			for (const el of ulEl?.querySelectorAll<HTMLElement>(':scope > .drow:not(:last-child)') ?? []) {
 				const id = Number(el.dataset.dlId);
 				const h = el.offsetHeight;
-				const was = heights.get(id);
-				// A pixel either way is rounding, or the line the last drawn row goes without.
-				if (!h || (was !== undefined && Math.abs(was - h) <= 1)) continue;
+				const had = heights.get(id);
+				// A pixel either way is rounding.
+				if (!h || (had !== undefined && Math.abs(had - h) <= 1)) continue;
 				heights.set(id, h);
 				if (!lowest || h < lowest) lowest = h;
 				changed = true;
 			}
-			if (changed) measured++;
+			if (!changed) return;
+			measured++;
+			// A row above the view turned out higher or lower than it counted for: scroll by the same, so what is on screen stays put.
+			const moved = fresh ? 0 : tops[top] - was;
+			if (!moved || !listEl) return;
+			await tick();
+			listEl.scrollTop += moved;
+			vTop = listEl.scrollTop;
 		});
 	});
 	/** Scrolls a row that is not drawn into the window, so it can be focused. */
