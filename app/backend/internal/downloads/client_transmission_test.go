@@ -496,7 +496,7 @@ func TestTransmissionSetSeedGoal(t *testing.T) {
 			tr := NewTransmission(srv.URL, "", "", nil)
 			tr.modern = modern
 			ratio, minutes := 2.25, 4320
-			if err := tr.SetSeedGoal(context.Background(), strings.ToUpper(hash), domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}); err != nil {
+			if err := tr.setSeedGoal(context.Background(), strings.ToUpper(hash), domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}); err != nil {
 				t.Fatal(err)
 			}
 			wantMethod, wantArgsKey, wantRatioKey, wantModeKey, wantIdleKey, wantIdleModeKey := "torrent-set", "arguments", "seedRatioLimit", "seedRatioMode", "seedIdleLimit", "seedIdleMode"
@@ -516,7 +516,7 @@ func TestTransmissionSetSeedGoal(t *testing.T) {
 			}
 			// Ratio only: the idle limit stays on the client's own setting.
 			got = nil
-			if err := tr.SetSeedGoal(context.Background(), hash, domain.SeedGoal{Ratio: &ratio}); err != nil {
+			if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{Ratio: &ratio}); err != nil {
 				t.Fatal(err)
 			}
 			args, _ = got[wantArgsKey].(map[string]any)
@@ -525,10 +525,10 @@ func TestTransmissionSetSeedGoal(t *testing.T) {
 			}
 			// Nothing to set: no call at all.
 			got = nil
-			if err := tr.SetSeedGoal(context.Background(), hash, domain.SeedGoal{}); err != nil || got != nil {
+			if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{}); err != nil || got != nil {
 				t.Fatalf("empty goal sent %v (err=%v)", got, err)
 			}
-			if err := tr.SetSeedGoal(context.Background(), "bad", domain.SeedGoal{Ratio: &ratio}); !errors.Is(err, errBadHash) {
+			if err := tr.setSeedGoal(context.Background(), "bad", domain.SeedGoal{Ratio: &ratio}); !errors.Is(err, errBadHash) {
 				t.Fatalf("bad hash err = %v, want errBadHash", err)
 			}
 		})

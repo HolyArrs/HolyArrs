@@ -66,6 +66,12 @@ type seedGoalSetter interface {
 	SetSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error
 }
 
+// SetSeedGoal is setSeedGoal for the built-in Transmission, under the name an
+// engine served by a plugin has too.
+func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error {
+	return tr.setSeedGoal(ctx, id, g)
+}
+
 // pushSeedGoal hands a new torrent its Source's goal, so the client stops
 // seeding there. qBittorrent and Transmission take it here (qBittorrent also on
 // add); Deluge takes the ratio on add.
