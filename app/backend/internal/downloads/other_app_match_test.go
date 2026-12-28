@@ -97,7 +97,7 @@ func TestUsenetOtherCategoriesNotMatched(t *testing.T) {
 	}
 
 	// One the person left in its app is not asked about (#3360).
-	exec41(t, x.s, `INSERT INTO dl_items (downloader_id, key, last_change_at, hidden_at) SELECT downloader_id, upper(hash), 't', 't' FROM client_links WHERE name = 'sabnzbd_nzo_b'`)
+	exec41(t, x.s, `INSERT INTO dl_items (downloader_id, key, category, last_change_at, hidden_at) SELECT downloader_id, key, category, 't', 't' FROM dl_match_queue WHERE name = 'sabnzbd_nzo_b'`)
 	if err := json.Unmarshal(do(t, "GET", x.srv.URL+"/api/v1/downloads/matches", "", 200), &got); err != nil || len(got.Matches) != 0 || got.Counts[LinkUnsure] != 0 {
 		t.Fatalf("left there: matches %v counts %v %v", got.Matches, got.Counts, err)
 	}
