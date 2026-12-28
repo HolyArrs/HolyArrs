@@ -108,8 +108,8 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if dr.Protocol == "torrent" {
 		return m.seedThenRemove(ctx, dr, d)
 	}
-	e, err := m.engine(ctx, dr)
-	if err != nil {
+	e, _, err := m.engineToRemove(ctx, dr, &d)
+	if e == nil {
 		return err
 	}
 	if err := e.Remove(ctx, d.ExternalID, true); err != nil && !errors.Is(err, ErrNotFound) {
@@ -368,10 +368,10 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 // removeFromClient asks the Downloader to drop a removed download; a failure
 // stays in removal_pending and is asked again later, unless the Downloader
 // refused it outright (see removalRefused).
-// It returns that refusal in words, or "".
+// It returns that refusal, or why the job stays there, in words, or "".
 func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id int64, next *domain.Download, deleteFiles bool) string {
-	e, err := m.engine(ctx, dr)
-	if err == nil {
+	e, left, err := m.engineToRemove(ctx, dr, next)
+	if e != nil {
 		err = e.Remove(ctx, next.ExternalID, deleteFiles)
 	}
 	if err != nil && !errors.Is(err, ErrNotFound) {
@@ -387,7 +387,7 @@ func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id
 		return summary
 	}
 	m.removalDone(ctx, id)
-	return ""
+	return left
 }
 
 // dangerous returns names of files that run code or hide their type. The bidi control characters reverse text, so a name can look like a harmless extension.
@@ -589,7 +589,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		m.event(ctx, &next, "download_changed", "Left in "+dr.Name+" to keep seeding (Remove stalled and dead torrents is off)")
 	}
 	if next.State == "failed" && st.removeFailed && !leave {
-		if e, err := m.engine(ctx, dr); err == nil {
+		if e, _, _ := m.engineToRemove(ctx, dr, &next); e != nil {
 			// Keep the files when a torrent client itself reported the failure, so the user can look at them.
 			// Usenet failures leave broken chunks in the client's incomplete folder once the history entry is removed.
 			// A stall keeps them too: the download may only have paused.
