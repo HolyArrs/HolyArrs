@@ -49,6 +49,8 @@ export interface AdoptMatch {
 	year: number;
 	score: number;
 	poster?: string;
+	/** The Library title this one is, when the scan is not sure of it. */
+	title_id?: number;
 	/** MusicBrainz's note that tells same-name artists apart. */
 	disambiguation?: string;
 }

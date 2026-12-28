@@ -269,6 +269,15 @@
             "release_gate": "s",
             "sync_every_hours": 7
           },
+          "collection": {
+            "source_id": "s",
+            "movies": [
+              {
+                "tmdb": "s",
+                "name": "s"
+              }
+            ]
+          },
           "source": {
             "format": "s",
             "protocol": "s",

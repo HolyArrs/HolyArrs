@@ -253,7 +253,8 @@ func (s *Service) setRecordedFiles(ctx context.Context, titleID, versionID int64
 // becomes the release name only while the File's release name is its own
 // file name (as adoption sets it) or empty: a name HolyArrs took from a
 // Release it downloaded is kept. The group is set only when the File has
-// none: the old app's, else the one its new release name names.
+// none or the rest of an ID tag: the old app's, else the one its new release
+// name names.
 func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
 	if f.Origin != "adopted" || r == (OldRelease{}) {
 		return false
@@ -265,8 +266,11 @@ func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
 		f.ReleaseName = &name
 		changed = true
 	}
-	if f.Group == nil || *f.Group == "" {
+	if f.Group == nil || *f.Group == "" || releasename.IsIDTagGroup(*f.Group) {
 		g := r.Group
+		if releasename.IsIDTagGroup(g) {
+			g = ""
+		}
 		if g == "" && f.ReleaseName != nil {
 			g = releasename.Parse(*f.ReleaseName, releasename.Hints{}).Group.Value
 		}

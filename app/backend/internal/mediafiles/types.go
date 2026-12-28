@@ -343,6 +343,7 @@ type PlanStep struct {
 	// (a path pair with "Place a link" on).
 	Symlink        bool     `json:"symlink,omitempty"`
 	ReplacesFileID *int64   `json:"replaces_file_id,omitempty"`
+	ReplacesMore   []int64  `json:"replaces_more,omitempty"` // other files it replaces (two single episodes by one of both)
 	Confidence     float64  `json:"confidence"`
 	Why            []string `json:"why"`
 	// Unmatched marks a video the show has no episode for (a pack with more

@@ -188,7 +188,8 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			// An unchanged file with nothing to put right needs no second look.
 			// The rest go through InspectLibraryVideo, which leaves alone what
 			// is not a Library file (a link while links are not followed).
-			if backfill || !videoFactsUnchanged(f.MediaInfo, fi) || namesOtherResolution(f, f.MediaInfo) {
+			_, tagged := withTagEdition(f.RelativePath, f.MediaInfo)
+			if backfill || tagged || noSoundOfItsOwn(f.MediaInfo) || !videoFactsUnchanged(f.MediaInfo, fi) || namesOtherResolution(f, f.MediaInfo) {
 				info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill, originals[f.VersionID])
 				replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 				if changed || replaced {

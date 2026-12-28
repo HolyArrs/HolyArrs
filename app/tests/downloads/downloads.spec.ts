@@ -195,19 +195,24 @@ test('a progress update keeps the focused tab, and picking a tab moves nothing',
 	await expect(col(iron(), 'progress')).toContainText('70%', { timeout: 15_000 });
 });
 
-// Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
-test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
+// Held and Turned down open from More status on a wide screen; a phone has them in the All downloads menu.
+test('Held files opens from More status, with Turned down one tab over', async () => {
 	await page.goto('/downloads');
 	const held = page.getByTestId('dl-held-link');
+	const more = page.getByRole('button', { name: 'More status' });
+	await more.click();
 	await expect(held).toBeVisible();
 	await expect(held).toHaveText('Held files');
-	// A narrow window (no phone bar above 640 px) keeps it as an icon; a phone has it in the All downloads menu instead.
+	await page.keyboard.press('Escape');
+	await expect(held).toBeHidden();
+	// A narrow window (no phone bar above 640 px) shows it next to the speeds, as an icon; a phone has it in the All downloads menu instead.
 	await page.setViewportSize({ width: 760, height: 720 });
 	await expect(held).toBeVisible();
 	await expect(held).toHaveAccessibleName('Held files');
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(held).toBeHidden();
 	await page.setViewportSize({ width: 1280, height: 720 });
+	await more.click();
 	await held.click();
 	await expect(page).toHaveURL(/\/library\/held$/);
 	await page.getByRole('link', { name: 'Turned down' }).click();
@@ -397,7 +402,8 @@ test('a failed download its Downloader no longer has can still be removed (#695)
 test('a read-only Downloader: Select all + Remove hides its finished jobs and leaves them there (#2547)', async () => {
 	const list = (await (await page.request.get('/api/v1/downloaders')).json()) as Record<string, unknown>[] | { downloaders: Record<string, unknown>[] };
 	const dl = (Array.isArray(list) ? list : list.downloaders).find((d) => d.kind === 'qbittorrent' || d.adapter === 'qbittorrent')!;
-	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
+	const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { headers: { 'X-CSRF-Token': csrf }, data: { name: dl.name, kind: dl.kind ?? dl.adapter, url: dl.url, writable } });
 	await fetch(`${qbit}/set?outside=3`);
 	expect((await put(false)).ok()).toBe(true);
 	try {

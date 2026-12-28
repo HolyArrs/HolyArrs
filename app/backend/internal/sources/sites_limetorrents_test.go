@@ -51,6 +51,40 @@ func TestLimeTorrentsSearchAndFeed(t *testing.T) {
 	}
 }
 
+// Like the site, the stand-in sends an empty answer for a category whose
+// letter case it does not know.
+func TestLimeTorrentsSearchCategories(t *testing.T) {
+	var seen string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen = r.URL.Path
+		for _, cat := range []string{"movies", "TV", "music"} {
+			if strings.HasPrefix(r.URL.Path, "/searchrss/"+cat+"/") {
+				_, _ = w.Write([]byte(`<rss><channel><item><title>A</title><size>9</size><enclosure url="http://x/abcdef0123456789abcdef0123456789abcdef01.torrent"/></item></channel></rss>`))
+				return
+			}
+		}
+	}))
+	defer srv.Close()
+
+	c := siteClient(srv.URL, "limetorrents", "")
+	for name, tc := range map[string]struct {
+		q    Query
+		path string
+	}{
+		"movie": {Query{Title: "Dune"}, "/searchrss/movies/"},
+		"show":  {Query{TV: true, Title: "Yellowstone"}, "/searchrss/TV/"},
+		"music": {Query{Music: true, Artist: "Air", Album: "Moon Safari"}, "/searchrss/music/"},
+	} {
+		items, err := c.Search(context.Background(), tc.q)
+		if err != nil || len(items) != 1 {
+			t.Errorf("%s: got %d items, err %v, path %q", name, len(items), err, seen)
+		}
+		if !strings.HasPrefix(seen, tc.path) {
+			t.Errorf("%s: path = %q, want it to start with %q", name, seen, tc.path)
+		}
+	}
+}
+
 func TestLimeTorrentsOddAnswers(t *testing.T) {
 	h := "abcdef0123456789abcdef0123456789abcdef01"
 	item := func(size, url string) string {

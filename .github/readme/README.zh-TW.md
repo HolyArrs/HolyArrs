@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: 從 Sonarr 搬來的影集找得到檔案了。** 雙倍長度的集數和特別篇可以正確比對，種子的做種目標會隨匯入一起帶過來，在 Jellyfin 看過的影集也重新算作已觀看。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: 講評音軌不再算作你的語言。** 手動匯入時，即使只有季的上一層資料夾帶有劇名，也能找到這部劇；挪威文和丹麥文名稱能對上各自的電影；沒有音樂的伺服器不再下載音樂封面。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >

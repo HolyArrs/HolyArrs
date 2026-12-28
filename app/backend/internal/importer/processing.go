@@ -131,6 +131,10 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 	if err != nil {
 		return nil, nil, false
 	}
+	var d domain.Download
+	if err := database.Get(ctx, im.Store.Read(), "downloads", downloadID, &d); err != nil {
+		return nil, nil, false
+	}
 	side := ReadSideFiles(ctx, im.Store.Read())
 	filled := map[int64]bool{}
 	for _, st := range imp.Plan {
@@ -146,8 +150,9 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 				wanted, filled[id] = true, true
 			}
 		}
-		// A dry run also plans Slots another download fills by now.
-		if !wanted && len(st.TargetSlotIDs) > 0 {
+		// A dry run also plans Slots of the download another one fills by now.
+		// One that is not the download's joins it, and is checked with it.
+		if !wanted && slices.ContainsFunc(st.TargetSlotIDs, func(id int64) bool { return slices.Contains(d.SlotIDs, id) }) {
 			continue
 		}
 		files = append(files, st.SourceFile)

@@ -292,7 +292,7 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 	}
 	if opt.Adopt != nil && opt.Adopt.File != "" {
 		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)), m.OriginalLanguage)
-		if edition := importer.ParsedEdition(path.Base(opt.Adopt.File)); edition != "" {
+		if edition := importer.FileEdition(opt.Adopt.File); edition != "" {
 			opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = edition, "name"
 		}
 	}
@@ -434,17 +434,10 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		} else if !lf.Flat {
 			// Reuse a folder already there under a slightly different name
 			// (case, accents, dots), like shows do, so no second folder is made.
-			taken := map[string]bool{}
-			if rows, err := tx.QueryContext(ctx, "SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID); err == nil {
-				for rows.Next() {
-					var n string
-					if rows.Scan(&n) == nil {
-						taken[FolderKey(n, fold)] = true
-					}
-				}
-				rows.Close()
+			var err error
+			if folderName, err = onDisk.FindForAdd(ctx, tx, lf.ID, t, year, MainLabelFor(opt.MainFourK, opt.MainLabel), opt.MainFourK); err != nil {
+				return err
 			}
-			folderName = onDisk.Find(TitleFacts(t, year), func(d string) bool { return taken[FolderKey(d, fold)] })
 		}
 		v := &mediafiles.Version{TitleID: t.ID, Label: MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID,
 			FolderName: folderName, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: NewTitleAudio(&lf, opt.Adopt != nil)}

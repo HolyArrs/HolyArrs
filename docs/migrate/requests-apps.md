@@ -25,7 +25,8 @@ Bring over the people who ask for titles, their limits and their requests, so no
 | From Seerr or Overseerr | In HolyArrs |
 | --- | --- |
 | People | People, turned off until you invite them, as **members** with matching permissions and their weekly request limit. Passwords stay behind. |
-| Admins | Members, unless you turn on **Keep as admin**. |
+| Admins | Members who may request titles, unless you turn on **Keep as admin**. |
+| Separate permissions for movies and shows | Someone with both may request titles here. A member with only one of them may not, and it is listed as not moved. |
 | The owner | You, only if you turn on **This is me**. |
 | Waiting, approved and finished requests | **Requests**, with the right person. They do not count against anyone's weekly limit. |
 
@@ -54,6 +55,7 @@ The same choice shows when HolyArrs cannot tell if a person is one an earlier im
 | An approved request shows as failed | Its title did not come over. | Import the Radarr or Sonarr that holds it. The request finds it by itself; one for 4K does so after a restart. |
 | A season that is not there shows as done | It was imported with 1.4.15 or older. | Remove that request, read Seerr again, then import again. |
 | A person is missing | Their email was not one plain address. | Invite them by hand. |
+| Someone from an earlier import cannot request titles | Importing again leaves the permissions of people who are already here as they are. | Turn on **Request titles** for them under **Settings > People**. |
 
 ## For experts
 

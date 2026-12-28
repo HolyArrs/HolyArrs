@@ -87,6 +87,9 @@ type Engine struct {
 	agent string
 	// BlockEvery is the blocklist check interval; 0 means DefaultBlockEvery.
 	BlockEvery time.Duration
+	// FolderEvery is how often a missing folder is looked for again; 0 means
+	// DefaultFolderEvery.
+	FolderEvery time.Duration
 	// Replay lists the history events of the given plugin event names with
 	// an id above after, oldest first, at most limit (catch-up after a
 	// stop); LastEventID is the newest history id. Either may be nil.

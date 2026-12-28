@@ -100,7 +100,7 @@ Stuck episodes from one pack share a card with **Search again for these episodes
 
 HolyArrs settles each episode on its own:
 
-- Episodes the pack holds go into the Library.
+- Episodes the pack holds go into the Library. A release you picked yourself, even from a single episode, also fills the other episodes of that Version that you keep up to date, that HolyArrs is still looking for or that wait in Review, and that its files name. This happens once the whole download is finished. Episodes that have a file, are held for a release or are already downloading are left alone, and so is a file the Downloader did not finish.
 - Episodes it should have held but does not go back to looking. The release is turned down for those episodes only.
 - Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed. A file that holds more than one episode also fills the others that have no copy and that nothing else is about to fill.
 - A file worse than its release name said, or worse than your copy, is refused for that episode.
@@ -148,7 +148,7 @@ Fix: none needed. Watch an episode or press **Get the next 2 episodes**.
 | Show folder pattern | `{title} ({year})` | Your media server wants another layout. Applies to shows added from now on. |
 | `{title_first}` in a pattern | Not used. Puts the first letter of the sorted title in a name, such as `{title_first}/{title} ({year})` for A to Z folders. | You keep shows in letter folders. |
 | A folder for each season | On | You want every episode in the show folder. A show's own **Season folders** choice in its Edit dialog wins over this. |
-| Season folder pattern | `Season {season}` | You prefer `Season 01`, or the show name first (`{title} Season {season_padded}`). It takes `{title}`, `{sort_title}`, `{year}` and the ids. |
+| Season folder pattern | `Season {season}` | You prefer `Season 01`, or the show name first (`{title} Season {season_padded}`). It takes `{title}`, `{sort_title}`, `{sort_title_year}` (`Abandons, The (2025)`), `{year}` and the ids. |
 | Episode file name pattern | `{title} - {episode} - {episode_title} {quality}` | Your media server wants another name. |
 | Folder for specials (season 0) | `Specials` | Your media server expects `Season 00`. |
 | For shows ordered by air day | `{title} - {air_date} - {episode_title} {quality}` | Talk shows and news need another layout. |

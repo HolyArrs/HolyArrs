@@ -145,9 +145,10 @@ func (b *BuiltInDirect) Remove(ctx context.Context, id string, deleteFiles bool)
 	if target == nil {
 		return ErrNotFound
 	}
+	ours := oursFor(ctx, b.SentWith, target.GID, b.Category, b.Others)
 	if b.Category != "" {
 		job := b.directJob(*target)
-		if !sameCategory(job.Category, b.Category) && !hasCategory(b.Others, job.Category) {
+		if !hasCategory(ours, job.Category) {
 			return errors.New("refusing to remove a Direct transfer outside the configured category")
 		}
 	}
@@ -172,7 +173,7 @@ func (b *BuiltInDirect) Remove(ctx context.Context, id string, deleteFiles bool)
 	}
 	item, why := safeDeleteTarget(deleteAsk{client: "Built-in Direct", content: location,
 		name: theirBase(location), others: others, saveRoot: b.SaveRoot, pathMap: b.PathMap,
-		cats: append([]string{b.Category}, b.Others...)}, keep)
+		cats: ours}, keep)
 	if why != "" {
 		return errors.New("refusing Direct file removal: " + why)
 	}

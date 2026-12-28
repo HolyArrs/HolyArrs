@@ -388,14 +388,12 @@ func (m *Manager) backToCards(ctx context.Context, again map[int64]string, by do
 
 // readFilesAgain reads the files of a finished download that has no file
 // list, the way the first read did, and stores them: the folder may be there
-// now that a path pair, a mount or a permission was fixed. With nothing to
-// read it changes nothing.
+// now that a path pair, a mount or a permission was fixed. A list with a file
+// switched off before it was finished is read again too: it may be on and
+// complete by now. With nothing to read it changes nothing.
 func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp *atomic.Bool) {
-	if len(d.FilesSeen) > 0 {
-		return
-	}
 	var dr domain.Downloader
-	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed {
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed || len(d.FilesSeen) > 0 && !importer.SwitchedOff(d, dr) {
 		return
 	}
 	e, err := m.engine(ctx, dr)
@@ -426,7 +424,7 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 			return nil
 		}
 		var now domain.Download
-		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) > 0 {
+		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) != len(d.FilesSeen) {
 			return err
 		}
 		if j.SavePath != "" {

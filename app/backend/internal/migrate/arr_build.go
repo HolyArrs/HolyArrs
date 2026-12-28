@@ -137,6 +137,11 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 		s.RemotePathMappings = append(s.RemotePathMappings, RemotePathMapping{Host: clip(str(m["host"]), 200),
 			RemotePath: clip(str(m["remotepath"]), 1000), LocalPath: clip(str(m["localpath"]), 1000)})
 	}
+	for _, m := range in.sets["collections"] {
+		if boolean(m["monitored"]) {
+			s.Collections = append(s.Collections, Collection{TMDB: num(m["tmdbid"]), Name: clip(str(m["title"]), 200)})
+		}
+	}
 	s.Notifications = linkSafe(prov(in.sets["notifications"]), true)
 	s.Metadata = prov(in.sets["metadata"])
 	s.AppLinks = prov(in.sets["applinks"])
@@ -292,6 +297,7 @@ func (r arrReader) title(m map[string]any, profileName map[int64]string, labels 
 	case Radarr:
 		t.Kind, t.Name, t.Year = "movie", str(m["title"]), int(num(m["year"]))
 		t.Extra["minimum_availability"] = str(m["minimumavailability"])
+		t.Collection = num(m["collectiontmdbid"])
 	case Sonarr:
 		t.Kind, t.Name, t.Year = "show", str(m["title"]), int(num(m["year"]))
 		t.Extra["show_type"] = str(m["seriestype"])

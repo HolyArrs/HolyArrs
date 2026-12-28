@@ -119,7 +119,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		notOut := t.sl.State == mediafiles.SlotNotOutYet
-		if show || slices.Contains(albumLooking, t.sl.State) || hand && t.sl.State == mediafiles.SlotStalled || notOut && (hand && !keptOnly || skipGate) {
+		if show || slices.Contains(albumLooking, t.sl.State) || hand && t.sl.State == mediafiles.SlotStalled || notOut && (hand && !keptOnly || skipGate) || hand && t.kept && s.goneToFill(ctx, *t.sl) {
 			looking = append(looking, t)
 		}
 	}
@@ -155,7 +155,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			set.notOut[t.sl.ID] = true
 		}
 		if !show {
-			if err := mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, mediafiles.SlotSearching, "searching "+part.Name, by); err != nil {
+			if err := mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, mediafiles.SlotSearching, searchingWhy(*t.sl, "searching "+part.Name), by); err != nil {
 				continue
 			}
 			s.publish("slot", map[string]any{"id": t.sl.ID, "state": mediafiles.SlotSearching})

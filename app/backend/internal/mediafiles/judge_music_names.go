@@ -61,10 +61,13 @@ func artistNamed(lib []TitleRef, want string, discography bool) (*TitleRef, stri
 				continue
 			}
 			if same(t.Name, want) {
-				return t, ""
+				return artistSpelled(lib, t, want), ""
 			}
 			for _, a := range t.Aliases {
 				if same(a, want) {
+					if o := artistSpelled(lib, t, want); o != t {
+						return o, ""
+					}
 					return t, a
 				}
 			}
@@ -88,7 +91,7 @@ func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
 	}
 	whole := releasename.CleanName(p.Music.Readings[0]) + " "
 	var best *TitleRef
-	longest := 0
+	longest, form := 0, ""
 	for i := range lib {
 		t := &lib[i]
 		if t.Kind != "artist" {
@@ -98,11 +101,14 @@ func artistAtStart(p releasename.Result, lib []TitleRef) *TitleRef {
 			// Of two equally long, the name as written wins.
 			shorter := len(n) < longest || len(n) == longest && !slices.Contains(releasename.NameForms(t.Name), n)
 			if n != "" && !shorter && strings.HasPrefix(whole, n+" ") {
-				best, longest = t, len(n)
+				best, longest, form = t, len(n), n
 			}
 		}
 	}
-	return best
+	if best == nil {
+		return nil
+	}
+	return artistSpelled(lib, best, form)
 }
 
 // albumsAfter are the words that follow the artist in each reading of a name

@@ -14,7 +14,7 @@
 	import RowIcon from '#lib/ui/RowIcon.svelte';
 	import ChoiceBar from '#lib/ui/ChoiceBar.svelte';
 	import { HistoryTimeline } from '#lib/downloads/index.ts';
-	import { KeepSwitch } from '#lib/mediafiles/index.ts';
+	import { fileGone, KeepSwitch } from '#lib/mediafiles/index.ts';
 	import SettingsGroup from '#lib/ui/SettingsGroup.svelte';
 	import SettingRow from '#lib/ui/SettingRow.svelte';
 	import SettingPick from '#lib/ui/SettingPick.svelte';
@@ -144,7 +144,7 @@
 	);
 	const have = $derived(kept.reduce((n, a) => n + a.in_library, 0));
 	const total = $derived(kept.reduce((n, a) => n + a.tracks, 0));
-	const missing = $derived(kept.reduce((n, a) => n + a.missing, 0));
+	const missing = $derived(kept.reduce((n, a) => n + a.missing + (a.file_missing_kept ?? 0), 0));
 	// Tracks below Good enough that the artist search looks for (included, kept up to date albums).
 	const better = $derived(betterCopies(albums));
 	const fullAlbums = $derived(kept.filter((a) => a.tracks > 0 && a.in_library >= a.tracks).length);
@@ -163,7 +163,7 @@
 	});
 	// The same four states as a movie or a show: downloading, failed, have, missing.
 	const libKind = $derived<'have' | 'downloading' | 'failed' | 'missing'>(kept.some((a) => a.state === 'downloading') ? 'downloading' : kept.some((a) => a.state === 'failed') ? 'failed' : have > 0 ? 'have' : 'missing');
-	const libSub = $derived(libKind === 'downloading' ? t('discover.titleLibrary.onItsWay') : libKind === 'failed' ? t('discover.titleLibrary.lastTryFailed') : title?.gate_reason || (libKind === 'missing' ? (title?.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing')) : undefined));
+	const libSub = $derived(libKind === 'downloading' ? t('discover.titleLibrary.onItsWay') : libKind === 'failed' ? t('discover.titleLibrary.lastTryFailed') : title?.gate_reason || (libKind === 'missing' && !kept.some((a) => a.file_missing) ? (title?.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing')) : undefined));
 
 	const year = (iso?: string) => (iso ? iso.slice(0, 4) : '');
 	const len = (ms?: number) => {
@@ -218,9 +218,9 @@
 	const albumActions = (a: AlbumSummary): RowAction[] => [
 		...(!a.included ? [{ key: 'include', icon: 'plus' as const, label: `${t('music.include')} ${a.name}`, title: t('music.include'), disabled: busy === `i${a.id}`, testid: 'album-include', onclick: () => includeAlbum(a) }] : []),
 		...(!a.tracks && a.included ? [{ key: 'refresh', icon: 'refresh' as const, label: t('library.page.refreshing', { name: a.name }), title: t('music.refreshDetails'), disabled: busy === 'refresh', testid: 'album-refresh', onclick: refresh }] : []),
-		...(a.included ? [!a.missing && a.better_wanted
+		...(a.included ? [!a.missing && !a.file_missing_kept && a.better_wanted
 			? { key: 'search', icon: 'search' as const, label: t('requests.reports.findBetter', { name: a.name }), title: t('shows.search.better'), disabled: busy === `a${a.id}`, testid: 'album-find-better', onclick: () => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name })) }
-			: { key: 'search', icon: 'search' as const, label: t('music.getTheMissingTracks2', { name: a.name }), title: t('music.getTheMissingTracks'), disabled: !a.missing || busy === `a${a.id}`, onclick: () => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name })) }] : []),
+			: { key: 'search', icon: 'search' as const, label: t('music.getTheMissingTracks2', { name: a.name }), title: t('music.getTheMissingTracks'), disabled: !(a.missing || a.file_missing_kept) || busy === `a${a.id}`, onclick: () => search({ album_id: a.id }, `a${a.id}`, t('music.searchingFor', { name: a.name })) }] : []),
 		{ key: 'pick', icon: 'grid', label: t('music.chooseAReleaseFor', { name: a.name }), title: t('music.chooseARelease'), onclick: () => pick({ label: a.name, query: `album_id=${a.id}`, body: { album_id: a.id } }) },
 		{ key: 'link', icon: 'folder', label: t('music.linkAFolderFor', { name: a.name }), title: t('music.linkAFolder'), testid: 'album-link-folder', onclick: () => (linkAlbum = { id: a.id, name: a.name }) },
 		{ key: 'delete', icon: 'trash', label: t('mediafiles.showDelete.deleteLabel', { what: a.name }), title: t('library.album.deleteAlbum'), testid: 'album-delete', onclick: () => albumDeleter?.open({ albumId: a.id, label: a.name }) }
@@ -391,13 +391,14 @@
 							<ol class="tracks">
 								{#each tracks[a.id] ?? [] as tr (tr.id)}
 									{@const st = tr.slots[0]}
-									{@const tn = tone(st?.state)}
+									{@const gone = fileGone(st)}
+									{@const tn = gone ? 'missing' : tone(st?.state)}
 									<li class="trk {tn}">
 										<span class="trk-n">{tr.disc > 1 ? `${tr.disc}-` : ''}{tr.number}</span>
 										<span class="trk-name">{tr.name ?? t('music.track2', { n: tr.number })}</span>
 										<span class="trk-len">{len(tr.length_ms)}</span>
-										<StatusLabel tone={tn}>{serverWords(st?.state_label) ?? t('music.missing')}</StatusLabel>
-										{#if manage && st}<RowIcon icon="search" title={t('music.lookForItNow')} label={t('music.lookFor', { name: tr.name ?? '' })} disabled={tn === 'have' || tn === 'downloading' || busy === `t${tr.id}`} onclick={() => search({ slot_id: st.id }, `t${tr.id}`, tr.name ? t('music.searchingFor', { name: tr.name }) : t('music.searchingForTrack'))} />{/if}
+										<StatusLabel tone={tn}>{gone ? t('mediafiles.state.missingFile') : (serverWords(st?.state_label) ?? t('music.missing'))}</StatusLabel>
+										{#if manage && st}<RowIcon icon="search" title={t('music.lookForItNow')} label={t('music.lookFor', { name: tr.name ?? '' })} disabled={tn === 'have' || tn === 'downloading' || (gone && !(tr.keep_up_to_date && a.keep_up_to_date)) || busy === `t${tr.id}`} onclick={() => search({ slot_id: st.id }, `t${tr.id}`, tr.name ? t('music.searchingFor', { name: tr.name }) : t('music.searchingForTrack'))} />{/if}
 									</li>
 								{:else}
 									{#each [0, 1, 2] as i (i)}<li class="trk skel"></li>{/each}

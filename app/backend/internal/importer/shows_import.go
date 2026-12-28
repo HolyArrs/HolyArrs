@@ -41,7 +41,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if !early && !dryRun && d.PackFiles == nil && d.State != "finished" && d.State != "seeding" {
 		return nil, ErrPackWaiting // it changed since Import read it: its files may be unfinished
 	}
-	files, waiting := packReady(d, early)
+	files, waiting := packReady(d, dr, early)
 	for id := range waiting {
 		if ss := slots[id]; ss != nil && ss.live && !dryRun {
 			ss.live = false // its file is switched on but not finished: it stays downloading
@@ -49,17 +49,14 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(waiting, id)
 		}
 	}
-	liveAny := false
-	for _, ss := range slots {
-		liveAny = liveAny || ss.live
-	}
+	liveAny := anyLive(slots)
 	if !dryRun && !liveAny && len(waiting) > 0 {
 		if err := reopenPack(ctx, im.Store, d.ID); err != nil {
 			return nil, err
 		}
 		return nil, ErrPackWaiting
 	}
-	if !dryRun && !liveAny {
+	if !dryRun && !liveAny && !im.doneEarly(ctx, d, dr, ti) {
 		return nil, im.noneLive(ctx, d, dr, early)
 	}
 	var lf mediafiles.LibraryFolder
@@ -158,6 +155,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
+		if err := im.joinWanted(ctx, showJoin{d: &d, dr: dr, t: &t, root: root, cands: cands, ver: ver, ti: ti, items: items, slotOf: slotOf, slots: slots, early: early, dryRun: dryRun, by: by}); err != nil {
+			return nil, err
+		}
 		t.videosComing, t.seen, t.placed = videosComing(d, cands, early), seenCands(d), placedBefore(ctx, db, d.ID)
 		t.oneVideo = videoFiles(cands)+t.videosComing == 1
 		t.spares = map[string][]int64{}
@@ -184,7 +184,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if d.ReleaseID != nil {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
-	claimedSet := claimSet(d, cands, early)
+	claimedSet := claimSet(d, dr, cands, early)
 	mismatch := fakes.claimMismatch(claimed, claimedSet)
 	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
@@ -278,7 +278,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			oldName = fileName(olds[i][0])
 		}
 		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
-		if why != "" && pack {
+		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
 			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
 				why, lower[i] = "", real
@@ -296,6 +296,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
+		if fakes.holdSilent(&plan[i], inspected[plan[i].SourceFile]) {
+			delete(olds, i)
+			continue
+		}
 		if moving[i], err = t.claimName(ctx, db, &plan[i], ver.ID, olds[i], verSlots, slots, items); err != nil {
 			return nil, err
 		}
@@ -303,10 +307,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
-		if len(olds[i]) > 0 {
-			id := olds[i][0].ID
-			plan[i].ReplacesFileID = &id
-		}
+		noteReplaces(&plan[i], olds[i])
 	}
 	filled := hardlinkedSlots(plan, moving)
 	for i, st := range plan {
@@ -516,7 +517,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, files, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}

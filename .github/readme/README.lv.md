@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.17: no Sonarr pārceltie seriāli atrod savus failus.** Dubulta garuma un īpašās sērijas tiek pareizi piesaistītas, torrentu sēklošanas mērķi pārnāk importējot, un Jellyfin skatītie seriāli atkal tiek ieskaitīti. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: komentāru audio celiņš vairs neskaitās tava valoda.** Importējot ar roku, seriāls tiek atrasts arī tad, ja tā nosaukums ir tikai mapē virs sezonas, norvēģu un dāņu nosaukumi atbilst savai filmai, un serveris bez mūzikas vairs nelejupielādē mūzikas vāciņus. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >
