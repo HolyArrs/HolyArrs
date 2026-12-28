@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"net/url"
 	"slices"
 	"strings"
 
@@ -19,8 +20,11 @@ type Site struct {
 	SignIn string `json:"sign_in"`
 	// Kinds are the media types the site serves.
 	Kinds []string `json:"kinds"`
-	// Uses is "newznab" or "unit3d" for a named site read as that kind.
+	// Uses is the type a named site is read as: torznab, newznab, unit3d or rss.
 	Uses string `json:"uses,omitempty"`
+	// KeyName is what the site calls its key or cookie, KeyWhere how to find it.
+	KeyName  string `json:"key_name,omitempty"`
+	KeyWhere string `json:"key_where,omitempty"`
 	// Limits are polite defaults: one call at a time with a gap, a cap per hour.
 	GapMS     int `json:"gap_ms"`
 	PerHour   int `json:"per_hour"`
@@ -67,6 +71,17 @@ func siteReader(id string) string {
 func namedSite(id string) bool {
 	c := cards.Current()[id]
 	return c != nil && c.Uses != "" && !isCoded(id)
+}
+
+// namedFeed is the whole address of a named site's feed: the site's address,
+// the card's feed path and the person's key in its query, which fill stores
+// as a secret.
+func namedFeed(id, address, key string) string {
+	c := cards.Current()[id]
+	if c == nil {
+		return address
+	}
+	return strings.TrimRight(strings.TrimSpace(address), "/") + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
 }
 
 // siteCard is the card a site is read with now; nil for a site read by code
@@ -152,7 +167,7 @@ func cardSite(c *cards.Card) (Site, bool) {
 	if len(kinds) == 0 {
 		return Site{}, false
 	}
-	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, Kinds: kinds,
+	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, KeyName: c.SignIn.Name, KeyWhere: c.SignIn.Where, Kinds: kinds,
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 

@@ -51,7 +51,7 @@ A site you already added keeps the **Address** and limits you set, also when its
 
 ## Sites that ask only for a key
 
-Some sites on the list are Newznab (Usenet) or UNIT3D (torrent) sites that HolyArrs knows by name. Choose one in **Add an Indexer**, paste your **API key** or **API token** from your profile on that site, and save. The address is filled in for you. A Usenet site needs a Usenet Downloader.
+Some sites on the list are sites HolyArrs knows by name and reads as Torznab, Newznab, UNIT3D or RSS. Choose one in **Add an Indexer**, paste the key it asks for, and save. The address is filled in for you, and the form says where to find the key when the site's entry does. A Usenet site needs a Usenet Downloader. An RSS site shows only its newest releases, so it can't be searched.
 
 ## Suggested sites
 

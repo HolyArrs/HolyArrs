@@ -522,12 +522,8 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if in.Protocol != "" && in.Protocol != want {
 			return "", "", ErrProtocol
 		}
-		if isNew && site.Uses != "" && strings.TrimSpace(in.APIKey) == "" {
+		if isNew && site.Uses != "" && site.SignIn == "key" && strings.TrimSpace(in.APIKey) == "" {
 			return "", "", ErrSiteKey
-		}
-		if site.Uses == "newznab" {
-			// Kept as an ordinary Newznab Source that remembers its site.
-			src.Format = "newznab"
 		}
 		if isNew && strings.TrimSpace(in.URL) == "" {
 			in.URL = site.URL
@@ -537,6 +533,14 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		if isNew && in.Kinds == nil {
 			in.Kinds = site.Kinds
+		}
+		if site.Uses != "" && site.Uses != siteUnit3D {
+			// Kept as an ordinary Source of that type that remembers its site.
+			src.Format = site.Uses
+			if isNew && site.Uses == "rss" {
+				in.URL = namedFeed(site.ID, in.URL, strings.TrimSpace(in.APIKey))
+				in.UseFor = &domain.SourceUse{Feed: true}
+			}
 		}
 	}
 	proto := cmp.Or(in.Protocol, addressProto(in, src))

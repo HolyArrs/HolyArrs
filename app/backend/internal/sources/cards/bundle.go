@@ -54,7 +54,9 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 		if json.Unmarshal(one, &head) == nil && head.Format > Version {
 			continue
 		}
-		c, err := Parse(one)
+		// A key this version doesn't know is left out, not the whole site: a
+		// later version can add one to a card that works here.
+		c, err := parse(one, false)
 		if err != nil {
 			log.Printf("site cards: %s: %v", head.ID, err)
 			continue

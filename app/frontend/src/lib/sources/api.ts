@@ -239,9 +239,9 @@ export function pickSite(f: SourceForm, id: string): void {
 	f.timeout_s = s.timeout_ms / 1000;
 }
 
-// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker.
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker, also one picked by name.
 export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
-	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && f.site === 'unit3d');
+	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab'].includes(siteByID(f.site)?.uses ?? '')));
 }
 
 // An rss Source only feeds.
@@ -253,8 +253,11 @@ function codeList(v: string): string[] {
 		.filter(Boolean);
 }
 
+// feedOnly says the Source can't be searched: an rss feed, also one picked by name.
+export const feedOnly = (f: Pick<SourceForm, 'format' | 'site'>) => f.format === 'rss' || (f.format === 'site' && siteByID(f.site)?.uses === 'rss');
+
 export function formBody(f: SourceForm): Record<string, unknown> {
-	const rss = f.format === 'rss';
+	const rss = feedOnly(f);
 	return {
 		name: f.name.trim(),
 		format: f.format,

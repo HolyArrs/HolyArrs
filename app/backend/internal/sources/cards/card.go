@@ -21,9 +21,9 @@ import (
 // with a higher number, so older installs never break on newer cards.
 const Version = 2
 
-// Readers HolyArrs already has, which a format 2 card names with "uses" in
-// place of its own search and reader.
-var usesKinds = map[string][]string{"newznab": {"movie", "tv", "music"}, "unit3d": {"movie", "tv"}}
+// Uses are the types HolyArrs reads itself. A format 2 card names one with
+// "uses" in place of its own search and reader.
+var Uses = []string{"torznab", "newznab", "unit3d", "rss"}
 
 // MaxBytes is the largest card file.
 const MaxBytes = 32 << 10
@@ -32,10 +32,13 @@ const MaxBytes = 32 << 10
 type Card struct {
 	Schema string `json:"$schema,omitempty"`
 	Format int    `json:"format"`
-	// Uses is "" for a card with its own search and reader (format 1), else
-	// "newznab" or "unit3d" (format 2): the site is read as that kind, and
-	// the card gives only its name, address and pacing.
-	Uses      string   `json:"uses,omitempty"`
+	// Uses is "" for a card with its own search and reader, else one of Uses
+	// (format 2): the site is read as that type, and the card gives only its
+	// name, address, sign-in and pacing.
+	Uses string `json:"uses,omitempty"`
+	// Feed is the path of the feed of a card that uses "rss". {key} may stand
+	// in its query, never in its path, so the key is kept as a secret.
+	Feed      string   `json:"feed,omitempty"`
 	ID        string   `json:"id"`
 	Name      string   `json:"name"`
 	About     string   `json:"about"`
@@ -60,6 +63,10 @@ type Card struct {
 // into HolyArrs' secret store, never into the card.
 type SignIn struct {
 	Type string `json:"type"` // none, key, cookie
+	// Name is what the site calls its key or cookie, and Where says how to
+	// find it there. Both are optional and need format 2.
+	Name  string `json:"name,omitempty"`
+	Where string `json:"where,omitempty"`
 }
 
 // Pacing keeps HolyArrs gentle with the site.
@@ -98,12 +105,16 @@ func Load(path string) (*Card, error) {
 
 // Parse reads and checks a card. Unknown keys are refused, so a typo
 // never goes unnoticed.
-func Parse(b []byte) (*Card, error) {
+func Parse(b []byte) (*Card, error) { return parse(b, true) }
+
+func parse(b []byte, strict bool) (*Card, error) {
 	if len(b) > MaxBytes {
 		return nil, fmt.Errorf("the card is %d KB; the most is %d KB", len(b)>>10, MaxBytes>>10)
 	}
 	d := json.NewDecoder(bytes.NewReader(b))
-	d.DisallowUnknownFields()
+	if strict {
+		d.DisallowUnknownFields()
+	}
 	var c Card
 	if err := d.Decode(&c); err != nil {
 		return nil, fmt.Errorf("not a card: %w", err)
@@ -118,12 +129,11 @@ func Parse(b []byte) (*Card, error) {
 func (c *Card) Check() error {
 	var errs []error
 	bad := func(f string, a ...any) { errs = append(errs, fmt.Errorf(f, a...)) }
-	want := 1
-	if c.Uses != "" {
-		want = 2
+	if c.Format < 1 || c.Format > Version {
+		bad("format must be 1 to %d", Version)
 	}
-	if c.Format != want {
-		bad("format must be %d", want)
+	if c.Format == 1 && (c.Uses != "" || c.Feed != "" || c.SignIn.Name != "" || c.SignIn.Where != "") {
+		bad("uses, feed, sign_in.name and sign_in.where need format 2")
 	}
 	if !idRe.MatchString(c.ID) {
 		bad("id %q: use 1-40 lowercase letters, numbers and dashes", c.ID)
@@ -163,6 +173,12 @@ func (c *Card) Check() error {
 	default:
 		bad(`sign_in.type: "none", "key" or "cookie"`)
 	}
+	if len(c.SignIn.Name) > 40 || len(c.SignIn.Where) > 160 {
+		bad("sign_in: name up to 40 characters, where up to 160")
+	}
+	if c.SignIn.Type == "none" && (c.SignIn.Name != "" || c.SignIn.Where != "") {
+		bad("sign_in: name and where are for a site that asks for something")
+	}
 	if c.Pacing.GapMS < 500 || c.Pacing.GapMS > 600000 {
 		bad("pacing.gap_ms: 500 to 600000")
 	}
@@ -171,6 +187,9 @@ func (c *Card) Check() error {
 	}
 	if c.Pacing.TimeoutMS < 2000 || c.Pacing.TimeoutMS > 60000 {
 		bad("pacing.timeout_ms: 2000 to 60000")
+	}
+	if c.Uses == "" && c.Feed != "" {
+		bad(`feed: only for a card that uses "rss"`)
 	}
 	if c.Uses != "" {
 		c.checkUses(bad)
@@ -247,20 +266,29 @@ func (c *Card) Check() error {
 	return errors.Join(errs...)
 }
 
-// checkUses checks what only a card that names a reader must hold to.
+// checkUses checks what only a card that names a type must hold to.
 func (c *Card) checkUses(bad func(string, ...any)) {
-	kinds, ok := usesKinds[c.Uses]
-	if !ok {
-		bad(`uses: "newznab" or "unit3d"`)
+	if !has(Uses, c.Uses) {
+		bad("uses: one of %s", strings.Join(Uses, ", "))
 		return
 	}
-	for _, k := range c.Kinds {
-		if !has(kinds, k) {
-			bad("kinds: a %s site has only %s", c.Uses, strings.Join(kinds, ", "))
-		}
+	if has(c.Kinds, "book") {
+		bad("kinds: a card with uses has movie, tv or music")
 	}
-	if c.SignIn.Type != "key" {
-		bad(`sign_in.type: "key" for a card with uses`)
+	if c.Uses == "rss" {
+		_, query, _ := strings.Cut(c.Feed, "?")
+		if !strings.HasPrefix(c.Feed, "/") || strings.Contains(c.Feed, "#") {
+			bad("feed: the path of the feed, starting with /")
+		}
+		slots := slotRe.FindAllString(c.Feed, -1)
+		if c.SignIn.Type == "key" && (len(slots) != 1 || !strings.Contains(query, "{key}")) || c.SignIn.Type == "none" && len(slots) > 0 {
+			bad(`feed: {key} once, after the ?, with sign_in.type "key", and no slot without it`)
+		}
+	} else if c.Feed != "" {
+		bad(`feed: only for a card that uses "rss"`)
+	}
+	if c.SignIn.Type != "key" && (c.SignIn.Type != "none" || c.Uses == "unit3d") {
+		bad("sign_in.type: a %s site takes a key", c.Uses)
 	}
 	if c.Search.Path != "" || c.Search.Method != "" || len(c.Search.Body) > 0 || len(c.Search.Headers) > 0 ||
 		c.Latest != nil || c.SearchText != "" || len(c.Categories) > 0 || !reflect.DeepEqual(c.Reader, readers.Spec{}) {

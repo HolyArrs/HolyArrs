@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
+	"slices"
 	"strings"
 	"testing"
 
@@ -12,80 +14,112 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
-func namedCard(t *testing.T, uses, kinds string) *cards.Card {
+func namedCard(t *testing.T, uses, extra string) *cards.Card {
 	t.Helper()
-	c, err := cards.Parse([]byte(`{"format":2,"uses":"` + uses + `","id":"named-` + uses + `","name":"Named ` + uses + `","about":"A made-up site.","languages":["en"],"kinds":[` + kinds + `],"private":true,
-"addresses":["https://named.test"],"sign_in":{"type":"key"},"pacing":{"gap_ms":500,"per_hour":100,"timeout_ms":5000},"maintainers":["test"]}`))
+	c, err := cards.Parse([]byte(`{"format":2,"uses":"` + uses + `","id":"named-` + uses + `","name":"Named ` + uses + `","about":"A made-up site.","languages":["en"],"kinds":["movie","tv","music"],"private":true,
+"addresses":["https://named.test"],"sign_in":{"type":"key","name":"API token","where":"My settings, API key"},"pacing":{"gap_ms":500,"per_hour":100,"timeout_ms":5000},"maintainers":["test"]` + extra + `}`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	return c
 }
 
-// A card with uses is added by name with only a key, read by the Newznab or
-// UNIT3D code, and says so when the key is missing or refused.
-func TestNamedSites(t *testing.T) {
-	nz, u3d := namedCard(t, "newznab", `"movie","tv","music"`), namedCard(t, "unit3d", `"movie","tv"`)
-	defer cards.UseForTest(map[string]*cards.Card{nz.ID: nz, u3d.ID: u3d})()
-
+// namedServer answers as a Torznab or Newznab indexer, an rss feed and a UNIT3D tracker, to the key "go+od" alone.
+func namedServer(t *testing.T) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
 		switch {
-		case r.URL.Path == "/api" && r.URL.Query().Get("t") == "caps":
+		case r.URL.Path == "/api" && q.Get("t") == "caps":
 			// Caps answer anyone, as on many indexers.
 			_, _ = w.Write([]byte(`<caps><searching><search available="yes" supportedParams="q"/></searching></caps>`))
-		case r.URL.Path == "/api" && r.URL.Query().Get("apikey") == "good":
-			_, _ = w.Write([]byte(`<rss><channel><item><title>Made Up 2001 1080p</title><link>http://` + r.Host + `/get/1.nzb</link></item></channel></rss>`))
+		case r.URL.Path == "/api" && q.Get("apikey") == "go+od", r.URL.Path == "/feed.xml" && q.Get("pass") == "go+od":
+			_, _ = w.Write([]byte(`<rss><channel><item><title>Made Up 2001 1080p</title><link>http://` + r.Host + `/get/1</link></item></channel></rss>`))
 		case r.URL.Path == "/api":
 			_, _ = w.Write([]byte(`<error code="100" description="Incorrect user credentials"/>`))
-		case r.Header.Get("Authorization") == "Bearer good":
+		case r.Header.Get("Authorization") == "Bearer go+od":
 			_, _ = w.Write([]byte(`{"data":[{"attributes":{"name":"Made Up 2001 1080p","download_link":"http://` + r.Host + `/torrent/download/7.rsskey","details_link":"http://` + r.Host + `/torrents/7"}}]}`))
 		default:
 			w.WriteHeader(http.StatusUnauthorized)
 		}
 	}))
 	t.Cleanup(srv.Close)
+	return srv
+}
 
-	for _, s := range []struct {
-		card                     *cards.Card
-		format, protocol, stored string
-	}{{nz, "newznab", "usenet", "newznab"}, {u3d, "site", "torrent", "unit3d"}} {
-		site, ok := SiteByID(s.card.ID)
-		if !ok || site.Uses != s.card.Uses || siteCard(s.card.ID) != nil {
-			t.Fatalf("%s: list %+v %v", s.card.ID, site, ok)
-		}
-		var src domain.Source
-		if _, _, err := fill(Input{Name: site.Name, Format: "site", Site: s.card.ID}, &src, true); !errors.Is(err, ErrSiteKey) {
-			t.Fatalf("%s: no key: %v", s.card.ID, err)
-		}
-		src = domain.Source{}
-		if _, _, err := fill(Input{Name: site.Name, Format: "site", Site: s.card.ID, APIKey: "good"}, &src, true); err != nil {
-			t.Fatalf("%s: add: %v", s.card.ID, err)
-		}
-		if src.Format != s.format || src.Protocol != s.protocol || src.URL != "https://named.test" || src.Extra[extraSiteKind] != s.card.ID {
-			t.Fatalf("%s: saved %+v", s.card.ID, src)
-		}
-		cfg := Config{Site: s.card.ID, Named: namedSite(s.card.ID), URL: srv.URL, Format: src.Format, Protocol: src.Protocol, AllowLocal: true, APIKey: "good"}
-		if n, err := New(cfg).Test(context.Background()); err != nil || n != 1 {
-			t.Fatalf("%s: test %d %v", s.card.ID, n, err)
-		}
-		items, err := New(cfg).Search(context.Background(), Query{Title: "Made Up", Year: 2001})
-		if err != nil || len(items) != 1 || items[0].Protocol != s.protocol {
-			t.Fatalf("%s: search %+v %v", s.card.ID, items, err)
-		}
-		cfg.APIKey = "bad"
-		_, err = New(cfg).Test(context.Background())
-		if err == nil || !strings.Contains(Explain(err), "Key or password refused") {
-			t.Fatalf("%s: refused: %v / %s", s.card.ID, err, Explain(err))
-		}
-	}
-
-	for name, js := range map[string]string{
-		"format 1 with uses": `"format":1,"uses":"newznab"`,
-		"unknown reader":     `"format":2,"uses":"gazelle"`,
-		"format 2 alone":     `"format":2`,
+// A card with uses is added by name with only a key, read by the code of its
+// type, and says so when the key is missing or refused.
+func TestNamedSites(t *testing.T) {
+	srv := namedServer(t)
+	for _, s := range []struct{ uses, extra, format, protocol, key string }{
+		{"newznab", "", "newznab", "usenet", "go+od"},
+		{"torznab", "", "torznab", "torrent", "go+od"},
+		{"unit3d", "", "site", "torrent", "go+od"},
+		{"rss", `,"feed":"/feed.xml?cat=1&pass={key}"`, "rss", "torrent", "cat=1&pass=go%2Bod"},
 	} {
-		if _, err := cards.Parse([]byte(`{` + js + `,"id":"x","name":"X","about":"x","languages":["en"],"kinds":["movie"],"addresses":["https://x.test"],"sign_in":{"type":"key"},"pacing":{"gap_ms":500,"per_hour":1,"timeout_ms":5000},"maintainers":["t"]}`)); err == nil {
-			t.Errorf("%s: accepted", name)
-		}
+		t.Run(s.uses, func(t *testing.T) {
+			card := namedCard(t, s.uses, s.extra)
+			defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+			site, ok := SiteByID(card.ID)
+			if !ok || site.Uses != s.uses || site.KeyName != "API token" || site.KeyWhere == "" || siteCard(card.ID) != nil {
+				t.Fatalf("list %+v %v", site, ok)
+			}
+			in := Input{Name: site.Name, Format: "site", Site: card.ID, URL: site.URL}
+			var src domain.Source
+			if _, _, err := fill(in, &src, true); !errors.Is(err, ErrSiteKey) {
+				t.Fatalf("no key: %v", err)
+			}
+			in.APIKey, src = " go+od ", domain.Source{}
+			key, _, err := fill(in, &src, true)
+			if err != nil || key != s.key {
+				t.Fatalf("add: key %q, %v", key, err)
+			}
+			if src.Format != s.format || src.Protocol != s.protocol || !strings.HasPrefix(src.URL, "https://named.test") || strings.Contains(src.URL, "od") ||
+				src.Extra[extraSiteKind] != card.ID || src.Limits.GapMS != 500 || src.UseFor.AutoSearch == (s.uses == "rss") || !src.UseFor.Feed {
+				t.Fatalf("saved %+v", src)
+			}
+			// Saved again without a key it keeps its site, type and address.
+			before := src
+			if _, _, err := fill(Input{Name: "Renamed", Format: src.Format}, &src, false); err != nil || src.Format != before.Format || src.URL != before.URL || src.Extra[extraSiteKind] != card.ID {
+				t.Fatalf("change: %+v %v", src, err)
+			}
+			cfg := Config{Site: card.ID, Named: namedSite(card.ID), URL: strings.Replace(src.URL, "https://named.test", srv.URL, 1), Format: src.Format, Protocol: src.Protocol, AllowLocal: true, APIKey: key}
+			if n, err := New(cfg).Test(context.Background()); err != nil || n != 1 {
+				t.Fatalf("test %d %v", n, err)
+			}
+			if s.uses != "rss" {
+				for _, q := range []Query{{Title: "Made Up", Year: 2001}, {TV: true, Title: "Made Up", Season: 1, Episode: "2"}, {Music: true, Artist: "Made", Album: "Up"}} {
+					items, err := New(cfg).Search(context.Background(), q)
+					if err != nil || len(items) != 1 || items[0].Protocol != s.protocol {
+						t.Fatalf("search %+v: %+v %v", q, items, err)
+					}
+				}
+			}
+			cfg.APIKey = strings.Replace(key, "go", "ba", 1)
+			_, err = New(cfg).Test(context.Background())
+			if err == nil || !strings.Contains(Explain(err), "Key or password refused") || strings.Contains(err.Error(), url.QueryEscape("ba+od")) {
+				t.Fatalf("refused: %v / %s", err, Explain(err))
+			}
+		})
+	}
+}
+
+// A named site that asks for nothing is added without a key, and one that left the list keeps working.
+func TestNamedSiteOpenAndGone(t *testing.T) {
+	card, err := cards.Parse([]byte(`{"format":2,"uses":"rss","feed":"/new.xml","id":"open-feed","name":"Open","about":"x","languages":["en"],"kinds":["tv"],"private":false,"addresses":["https://open.test"],"sign_in":{"type":"none"},"pacing":{"gap_ms":500,"per_hour":1,"timeout_ms":5000},"maintainers":["t"]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	restore := cards.UseForTest(map[string]*cards.Card{card.ID: card})
+	var src domain.Source
+	key, _, err := fill(Input{Name: "Open", Format: "site", Site: card.ID}, &src, true)
+	if err != nil || key != "" || src.URL != "https://open.test/new.xml" || !slices.Equal(src.Kinds, []string{"tv"}) {
+		t.Fatalf("add %+v %v", src, err)
+	}
+	restore()
+	if _, ok := SiteByID(card.ID); ok {
+		t.Fatal("the card is still there")
+	}
+	if _, _, err := fill(Input{Name: "Still open", Format: "rss"}, &src, false); err != nil || src.URL != "https://open.test/new.xml" {
+		t.Fatalf("gone: %+v %v", src, err)
 	}
 }

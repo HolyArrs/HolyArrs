@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -346,7 +346,7 @@
 					</Field>
 				{/if}
 				{#if siteNeedsKey && !siteCookie}
-					<Field id="so-key" label={siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel')} hint={siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
+					<Field id="so-key" label={siteByID(form.site)?.key_name || (siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={siteByID(form.site)?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
@@ -357,7 +357,7 @@
 			{/if}
 			<SettingGroup label={t('settings.sources.useFor')}>
 				<label class="checkline"><input type="checkbox" bind:checked={form.feed} /><span><b>{t('settings.sources.newest')}</b><br /><span class="hint">{t('settings.sources.newestHint')}</span></span></label>
-				{#if form.format !== 'rss'}
+				{#if !feedOnly(form)}
 					<label class="checkline"><input type="checkbox" bind:checked={form.auto_search} /><span><b>{t('settings.sources.auto')}</b><br /><span class="hint">{t('settings.sources.autoHint')}</span></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.hand_search} /><span><b>{t('settings.sources.hand')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.only_if_empty} data-testid="so-only-if-empty" /><span><b>{t('settings.sources.onlyIfEmpty')}</b><br /><span class="hint">{t('settings.sources.onlyIfEmptyHint')}</span></span></label>
