@@ -29,7 +29,8 @@ var romanised = map[string]bool{
 	"ml": true, "kn": true, "bn": true, "mr": true, "pa": true, "gu": true, "ur": true, "ar": true,
 	"fa": true, "he": true, "ru": true, "uk": true, "be": true, "bg": true, "sr": true, "mk": true,
 	"el": true, "ka": true, "hy": true, "km": true, "lo": true, "my": true, "ne": true, "si": true,
-	"am": true, "mn": true, "kk": true,
+	"am": true, "mn": true, "kk": true, "ky": true, "tg": true, "as": true, "or": true,
+	"ku": true, "ps": true, "sd": true,
 }
 
 // nameSearches is how many other names a search of the title asks a

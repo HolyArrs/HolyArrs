@@ -13,6 +13,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -32,6 +33,12 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearDone(ctx, downloadID)
 		return
 	}
+	// So is the file of an episode that still waits, on its card or for its
+	// import. Placing the last one asks for the clear again.
+	if wait, err := mediafiles.SlotsWaiting(ctx, m.Store.Read(), d.ID); err != nil || wait {
+		m.clearDone(ctx, downloadID)
+		return
+	}
 	var dr domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -47,9 +54,15 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 	}
 	e, err := m.engine(ctx, dr)
 	var folder string
+	var seen bool // the files were on disk here before the clear
+	look := func() error {
+		_, err := os.Lstat(filepath.Clean(mapLocal(folder, dr.PathMap)))
+		return err
+	}
 	if err == nil {
 		if j, gerr := e.Get(ctx, d.ExternalID); gerr == nil {
 			folder = j.ContentPath
+			seen = folder != "" && look() == nil
 		}
 		err = e.Remove(ctx, d.ExternalID, true)
 	}
@@ -86,10 +99,13 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 			return
 		}
 		said = "Cleared the imported download and its files from " + dr.Name
+	} else if seen && errors.Is(look(), os.ErrNotExist) {
+		// Some Downloaders, such as Decypharr, delete the files themselves.
+		said = "Cleared the imported download and its files from " + dr.Name
 	} else if folder != "" {
 		// The Downloader keeps a finished job's files when its history row
 		// goes, so say where they stayed and what lets HolyArrs reach them.
-		said += "; its files were kept in " + folder + ": HolyArrs deletes them only inside a path pair or the save path it can see, and never in or around a Library folder"
+		said += "; its files were kept in " + folder + ": HolyArrs deletes them only inside a path pair or the save path it can see, and never in or around a Library folder or HolyArrs's own data"
 	}
 	m.event(ctx, &d, "download_removed", said)
 }
@@ -117,8 +133,8 @@ func (m *Manager) finishedFolder(ctx context.Context, content, relName string, d
 	if err != nil || !fi.IsDir() || fi.Mode()&(os.ModeSymlink|os.ModeIrregular) != 0 {
 		return "", "", false
 	}
-	// As for a torrent's files: never in or around a Library folder, and
-	// nothing when the Library folders cannot be read.
+	// As for a torrent's files: never in or around a Library folder or
+	// HolyArrs's own data, and nothing when the Library folders cannot be read.
 	if keep, err := m.libraryFolders(ctx); err != nil || nearLibrary(local, keep) {
 		return "", "", false
 	}
@@ -134,6 +150,9 @@ func (m *Manager) finishedFolder(ctx context.Context, content, relName string, d
 			continue
 		}
 		if p, err := filepath.Rel(r, local); err == nil && p != "." && !filepath.IsAbs(p) {
+			if importer.OwnData(local) {
+				return "", "", false
+			}
 			return r, p, emptyOnly
 		}
 	}

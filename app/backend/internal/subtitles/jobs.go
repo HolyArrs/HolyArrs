@@ -65,7 +65,13 @@ func (s *Service) handleSearch(ctx context.Context, r *jobs.Run) error {
 		days = int(d)
 	}
 	res, err := s.Search(ctx, r.Job.Subject.ID, SearchOptions{Better: better, BetterDays: days}, jobActor(r))
-	if errors.Is(err, ErrNotFound) || errors.Is(err, ErrNotMain) || errors.Is(err, ErrMusic) {
+	if errors.Is(err, mediafiles.ErrLookOnly) {
+		// Nothing is saved in a look-only folder, but what is there is listed.
+		if _, lerr := s.Look(ctx, r.Job.Subject.ID, jobActor(r)); lerr != nil {
+			return lerr
+		}
+	}
+	if errors.Is(err, ErrNotFound) || errors.Is(err, ErrNotMain) || errors.Is(err, ErrMusic) || errors.Is(err, mediafiles.ErrLookOnly) {
 		r.SetResult(map[string]any{"skipped": err.Error()})
 		return nil
 	}
@@ -105,18 +111,43 @@ func (s *Service) handleMissing(ctx context.Context, r *jobs.Run) error {
 const ofOffKinds = `SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
 		WHERE s.file_id IS NOT NULL AND ((i.kind = 'movie' AND NOT ?) OR (i.kind = 'episode' AND NOT ?))`
 
-// onRemoved matches the subtitles rows of Files whose title was removed.
-const onRemoved = `file_id IN (SELECT f.id FROM files f JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
-		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE t.state = 'removed')`
-
 // dropRemoved clears the pending wishes and looks of Files whose title was
 // removed, so no search stays due for them. A restored title is looked at again.
 func (s *Service) dropRemoved(ctx context.Context) error {
-	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE place = 'wish' AND "+onRemoved); err != nil {
+	// Resolve affected file_ids on the read pool (via slots_file) so we skip
+	// the single SQLite writer completely when nothing needs clearing.
+	rows, err := s.Store.Read().QueryContext(ctx, `SELECT DISTINCT s.file_id FROM slots s
+		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+		WHERE t.state = 'removed' AND s.file_id IS NOT NULL`)
+	if err != nil {
+		return err
+	}
+	var ids []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			_ = rows.Close()
 			return err
 		}
-		_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE "+onRemoved)
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return err
+	}
+	_ = rows.Close()
+	if len(ids) == 0 {
+		return nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return err
+	}
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE place = 'wish' AND file_id IN (SELECT value FROM json_each(?))", string(raw)); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE file_id IN (SELECT value FROM json_each(?))", string(raw))
 		return err
 	})
 }
@@ -143,19 +174,31 @@ func (s *Service) dueFiles(ctx context.Context, batch int) ([]int64, error) {
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	if len(out) >= batch {
 		return out, nil
 	}
 	return s.staleFiles(ctx, batch, out, seen)
 }
 
-// staleFiles appends to out, up to limit, Files that were never looked at or
-// were looked at under a different wish than they have now.
+// videoReplaced says, for a File f and its look l, that the video was replaced
+// in place since the look: its details were read again later and name another
+// size or modified time. The look's built-in rows are the old video's.
+const videoReplaced = `COALESCE(l.looked_at <= f.updated_at AND (l.video_size IS NOT CAST(json_extract(f.media_info, '$.inspection_size') AS INTEGER)
+			OR l.video_modified IS NOT CAST(json_extract(f.media_info, '$.inspection_modified') AS INTEGER))
+			AND json_extract(f.media_info, '$.inspection_modified') IS NOT NULL, 0)`
+
+// staleFiles appends to out, up to limit, Files that were never looked at,
+// were looked at under a different wish than they have now, or whose video
+// was replaced in place since. Those are looked at also without a wish, so a
+// track that is gone is no longer listed. One look settles each.
 func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen map[int64]bool) ([]int64, error) {
 	db := s.Store.Read()
-	// Files never looked at, or looked at under another wish.
 	rows, err := db.QueryContext(ctx, `SELECT DISTINCT f.id, i.title_id, f.version_id, i.id, l.wish,
-		json_extract(f.media_info, '$.audio_languages'), json_extract(f.media_info, '$.audio_unknown') FROM files f
+		json_extract(f.media_info, '$.audio_languages'), json_extract(f.media_info, '$.audio_unknown'),
+		`+videoReplaced+` FROM files f
 		JOIN slots s ON s.file_id = f.id JOIN items i ON i.id = s.item_id
 		JOIN titles t ON t.id = i.title_id LEFT JOIN subtitle_looks l ON l.file_id = f.id
 		WHERE f.role = 'main' AND f.state = 'present' AND t.state != 'removed' AND i.kind IN ('movie', 'episode') ORDER BY l.looked_at IS NOT NULL, l.looked_at, f.id`)
@@ -166,21 +209,30 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 		file, title, version, item int64
 		wish, audio                sql.NullString
 		unknown                    sql.NullBool
+		replaced                   bool
 	}
 	var cs []cand
 	for rows.Next() {
 		var c cand
-		if rows.Scan(&c.file, &c.title, &c.version, &c.item, &c.wish, &c.audio, &c.unknown) == nil {
+		if rows.Scan(&c.file, &c.title, &c.version, &c.item, &c.wish, &c.audio, &c.unknown, &c.replaced) == nil {
 			cs = append(cs, c)
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	res := newWishResolver(ctx, db)
 	for _, c := range cs {
 		if len(out) >= limit {
 			break
 		}
 		if seen[c.file] {
+			continue
+		}
+		if c.replaced {
+			seen[c.file] = true
+			out = append(out, c.file)
 			continue
 		}
 		w, err := res.For(ctx, c.title, c.version, c.item)
@@ -202,9 +254,8 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 	return out, nil
 }
 
-// QueueLook asks for a look at every File whose wish changed or that was never
-// looked at. A look reads what is on disk and lists the missing subtitles
-// without asking any site. Only one look Job runs at a time.
+// QueueLook asks for a look at every File staleFiles names. A look reads what
+// is on disk and lists the missing subtitles without asking any site. Only one look Job runs at a time.
 func (s *Service) QueueLook(ctx context.Context) error {
 	if s.Enqueue == nil {
 		return errors.New("no job queue")
@@ -261,6 +312,9 @@ func (s *Service) handleBetter(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
 	// Machine-made subtitles of any age get a look for a file made by a person
 	// once a week, in the room the batch has left.
 	if room := set.Batch - len(ids); room > 0 {
@@ -302,11 +356,11 @@ func (s *Service) OnEvent(e domain.Event) {
 				log.Printf("subtitles: queue search for file %d: %v", newID, err)
 			}
 		}
-	case "adopted":
-		// Files adopted from disk get their missing subtitles listed now; the
-		// schedule searches for them later.
+	case "adopted", domain.EventLibraryRescanned:
+		// Files adopted from disk, and videos replaced in place, get their
+		// subtitles listed now; the schedule searches for missing ones later.
 		if err := s.QueueLook(ctx); err != nil {
-			log.Printf("subtitles: queue look after adopting: %v", err)
+			log.Printf("subtitles: queue look after %s: %v", e.Kind, err)
 		}
 	case "import_done", "import_partly_done":
 		for _, id := range s.placedFiles(ctx, e) {
@@ -453,6 +507,8 @@ type MissingTitle struct {
 	Name  string `json:"name"`
 	Kind  string `json:"kind"`
 	Count int    `json:"count"`
+	// Year tells same-named titles apart in the filter; 0 when unknown.
+	Year int `json:"year,omitempty"`
 }
 
 // MissingTitles lists by name the movies and shows missing a wanted subtitle,
@@ -462,7 +518,7 @@ func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, err
 }
 
 func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) ([]MissingTitle, error) {
-	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
+	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*), COALESCE(t.year, 0)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
 	if err != nil {
 		return nil, err
 	}
@@ -470,7 +526,7 @@ func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafi
 	out := []MissingTitle{}
 	for rows.Next() {
 		var m MissingTitle
-		if err := rows.Scan(&m.ID, &m.Name, &m.Kind, &m.Count); err != nil {
+		if err := rows.Scan(&m.ID, &m.Name, &m.Kind, &m.Count, &m.Year); err != nil {
 			return nil, err
 		}
 		out = append(out, m)

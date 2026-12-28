@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: snyggare telefonsidor, säkrare uppackning.** Pluginknappar, sorteringsknappar, musiklistan och Utforska-trailern passar bättre på telefoner, och nedladdningar väntar på ledigt utrymme innan de packas upp. [Se vad som är nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 språk, säkrare städregler och bättre fart i stora bibliotek.** Städreglerna väntar så länge en disk eller en mediaserver inte går att nå. Stora bibliotek går snabbare att öppna och scrolla i, och nya indexerarsajter dyker nu upp av sig själva. [Se vad som är nytt](https://holyarrs.com/whats-new/)
 
 > Varje affisch, trailer och betyg i ditt HolyArrs kommer från en server som jag driver och betalar själv, så att det förblir gratis för alla. Om HolyArrs har gjort filmkvällen lite bättre håller en sponsor lamporna tända för oss alla 💛
 >

@@ -22,7 +22,8 @@ import (
 // for this search or not. When none has, the untagged Sources are asked too
 // and note says so. When they have but this search has no Source left to ask
 // (a Source taken through the Pick rules' tags counts), nobody is asked and
-// note is the line that says why (keptApart tells the two apart).
+// note is the line that says why (keptApart tells the two apart). RSS Sources
+// cannot be asked: what they still have for q.slots comes from feedLosers.
 func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bool, ti mediafiles.Title, versionID int64, ruleTags []string) (all []found, failures []string, answered int, skipped []skippedSource, note string, err error) {
 	ruleTags = mediafiles.CleanTags(ruleTags) // Source tags are stored this way
 	now := time.Now().UTC()
@@ -34,12 +35,16 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 	if err != nil {
 		return nil, nil, 0, nil, "", err
 	}
+	lost, err := s.feedLosers(ctx, ti, versionID, q.slots, q.pass, ruleTags)
+	if err != nil {
+		return nil, nil, 0, nil, "", err
+	}
 	every := slices.Clone(srcs)
 	srcs = slices.DeleteFunc(srcs, func(src domain.Source) bool {
 		// Untagged Sources are no part of a search kept to tagged ones; nothing is said about them.
 		return src.State == "disabled" || cp.only && len(src.Tags) == 0 || src.Format == "rss" || hand && !src.UseFor.HandSearch || !hand && !src.UseFor.AutoSearch || tv && !handlesTV(src) || q.Music && !handlesMusic(src) || !tv && !q.Music && !handlesMovies(src)
 	})
-	if cp.only && !slices.ContainsFunc(srcs, func(src domain.Source) bool {
+	if cp.only && len(lost) == 0 && !slices.ContainsFunc(srcs, func(src domain.Source) bool {
 		return cp.takes(src.Tags, ruleTags) && mediafiles.RulesTakeSource(src.Tags, ruleTags) && !pausedNow(src, now)
 	}) {
 		if line := cp.keptApartLine(every, ti.Kind, hand, now); line != "" {
@@ -124,7 +129,8 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			all = append(all, found{src: src, item: item, keys: secretValues(cl.cfg)})
 		}
 	}
-	return all, failures, answered, skipped, note, nil
+	// Last, so a Release a Source just listed wins over its stored copy.
+	return append(all, lost...), failures, answered, skipped, note, nil
 }
 
 // skippedSource is a Source a search could not use: paused, or failed this
@@ -176,18 +182,46 @@ func noAnswer(failures []string, answered int, skipped []skippedSource) (reason 
 // nightly search runs as soon as the computer is on, before its VPN or
 // Prowlarr is up, and would otherwise wait for the next night. Its later
 // tries add nothing to History.
-func (s *Searcher) endNoAnswer(ctx context.Context, r *jobs.Run, by domain.Actor, titleID, slotID int64, reason string, data map[string]any, skipped []skippedSource, failed, person bool) error {
+// Once it stops trying, its items count as searched when some Source works, so
+// the nightly search moves on to titles that Source may have: tags or a refused
+// login can last for months. After a short outage of their only Source this
+// costs them one round. With no Source working they stay first in line.
+func (s *Searcher) endNoAnswer(ctx context.Context, r *jobs.Run, by domain.Actor, titleID, slotID int64, reason string, data map[string]any, skipped []skippedSource, failed, person bool, items ...int64) error {
 	down := !person && slices.ContainsFunc(skipped, func(k skippedSource) bool { return k.Why == KindDown })
 	if !down || r.Job.Attempt <= 1 {
 		s.addEvent(ctx, by, &r.Job.ID, titleID, slotID, EventSearchFailed, reason, data)
 	}
-	switch {
-	case down && r.Job.Attempt < r.Job.MaxAttempts:
+	if down && r.Job.Attempt < r.Job.MaxAttempts {
 		return r.Later(errors.New(reason))
-	case failed:
+	}
+	if !person && sourceWorks(ctx, s.Store.Read()) {
+		s.touchSearched(ctx, items...)
+	}
+	if failed {
 		return errors.New(reason)
 	}
 	return nil
+}
+
+// givesTurn wraps a search so that one HolyArrs runs on its own gives up its
+// turn when it ends in an error, such as a title or leftover file that cannot
+// be read: what it looked for counts as searched, or it would be first in line
+// every night. A search that is tried again later, or that found no working
+// Source, keeps its turn (see endNoAnswer).
+func (s *Searcher) givesTurn(search jobs.Handler) jobs.Handler {
+	return func(ctx context.Context, r *jobs.Run) error {
+		err := search(ctx, r)
+		var later interface{ RetryAt() time.Time }
+		hand, _ := r.Job.Params["by_hand"].(bool)
+		if err == nil || ctx.Err() != nil || errors.As(err, &later) || hand || r.Job.Params["choose"] == false || r.Job.Subject == nil || !sourceWorks(ctx, s.Store.Read()) {
+			return err
+		}
+		version, _ := r.Job.Params["version_id"].(float64)
+		if items, readErr := searchedItems(ctx, s.Store.Read(), *r.Job.Subject, int64(version)); readErr == nil {
+			s.touchSearched(ctx, items...)
+		}
+		return err
+	}
 }
 
 // folderTagsNote is what a search says when its Library folder asks only tagged
@@ -236,7 +270,7 @@ func pauseWords(why string) string {
 		return "not reachable"
 	case KindLoginRefused:
 		return "login refused"
-	case KindBroken:
+	case KindBroken, BlockSiteGone:
 		return "setup broken"
 	case KindBlocked:
 		return "blocked"

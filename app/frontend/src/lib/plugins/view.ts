@@ -452,6 +452,16 @@ export function devPicture(login: string): string {
 	return isLogin(login) ? toOwn(`/api/v1/plugin-images/images/avatars/${login}-64.webp`) : '';
 }
 
+/** Somebody else's contact as shown: '' when it leads to HolyArrs (our address, our site or our GitHub page). */
+export function theirContact(contact = ''): string {
+	return /(@|\/\/)([^/]*\.)?holyarrs\.com\.?([/:?#]|$)|\/\/(www\.)?github\.com\/holyarrs([/?#]|$)/i.test(contact) ? '' : contact;
+}
+
+/** Which modes a theme has, for its sun and moon mark; undefined when its file is not known. */
+export function themeModes(f?: { light?: unknown; dark?: unknown }): 'both' | 'dark' | 'light' | undefined {
+	return f?.light && f.dark ? 'both' : f?.light ? 'light' : f?.dark ? 'dark' : undefined;
+}
+
 /** A required folder has no path yet: the server refuses to start it, so Start waits too. */
 export function foldersMissing(p: Plugin): boolean {
 	return (p.access?.folders ?? []).some((f) => typeof f !== 'string' && !!f.required && !p.grants?.[f.name]?.path?.trim());

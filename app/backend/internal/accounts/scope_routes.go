@@ -40,6 +40,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/downloads/{id}/detail":              webserver.ScopeAdmin,
 	// Reading a .torrent is a download from the Source, so a read-only key may not.
 	"GET /api/v1/release-files/{id}":                             webserver.ScopeWrite,
+	"GET /api/v1/releases/check/{id}/files/{rid}":                webserver.ScopeWrite,
 	"GET /api/v1/downloads/{id}/files":                           webserver.ScopeAdmin,
 	"PUT /api/v1/downloads/{id}/files":                           webserver.ScopeAdmin,
 	"GET /api/v1/downloaders/{id}/items/{hash}/detail":           webserver.ScopeAdmin,
@@ -117,6 +118,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/settings/old-app-api":                           webserver.ScopeAdmin,
 	"POST /api/v1/settings/old-app-api/keys/{side}":              webserver.ScopeAdmin,
 	"DELETE /api/v1/settings/old-app-api/keys/{side}":            webserver.ScopeAdmin,
+	"PUT /api/v1/settings/proxy":                                 webserver.ScopeAdmin, // the app proxy and its password
 
 	// Playback asks for an owner or admin browser session in the handler.
 	"GET /api/v1/media-servers/playback-sources":            webserver.ScopeAdmin,
