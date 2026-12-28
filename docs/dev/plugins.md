@@ -62,6 +62,22 @@ A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a d
 
 The `plugin-torrent` and `plugin-usenet` Downloader kinds keep working as before.
 
+### Serve a built-in Downloader kind
+
+Held back behind the `downloader_plugins` switch. A plugin can serve a Downloader of a kind HolyArrs has built in, in place of HolyArrs's own code for it. For now only Transmission can be served.
+
+- The owner keeps the Downloader as it is (kind, address, user name, password, categories) and sets its `plugin` field to the plugin's id with `PUT /api/v1/downloaders/{id}`. When a password is saved, it has to be typed again in that call, and in a Test that names the plugin, so the saved one never goes to a plugin by itself. `""` goes back to the built-in code. While the switch is off, the built-in code serves every Downloader, and the field can only be cleared. Removing the plugin clears it too.
+- The plugin asks for `sources.downloader` and answers the same `downloader` jobs as any plugin download client. Every job also carries `downloader`: `{"id": 3, "url": "http://transmission:9091", "username": "me", "secret": "...", "category": "holyarrs", "categories": ["holyarrs", "tv"]}`, the Downloader the owner saved, so one plugin can serve several. `categories` are all the categories HolyArrs follows on it, the main one first; `get`, `remove`, `pause` and `resume` take a download in any of them. Use the `secret` only to sign in to that address, and never print it.
+- An `add` job also carries `save_path` when HolyArrs has a save folder, and `skip`, the ids that belong to other downloads. After a restart HolyArrs may send `add` with `reconcile_only: true` and no file: look the torrent up by `info_hash` in `category` and answer its id, or `{"id": ""}` when it is not there. Never add anything for such a job.
+- A torrent's id is its info hash in lowercase, as the built-in code uses, so downloads keep their link when the owner moves a Downloader between the plugin and the built-in code.
+- Answer `list_all`, which carries only `downloader`, with every torrent in it, whatever its category and whichever app added it, each with its own category. HolyArrs asks before it deletes files, to see whether another torrent uses them. When the answer is an error, it keeps the files.
+- Answer `get` with the error `download not found in the Downloader` when the download is not there, and `the torrent belongs to another category` when it sits in a category not in `categories`. Any other error leaves the download as it is, so an outage never reads as a download removed by hand.
+- Answer `add` with an error that starts `the Downloader send outcome is unknown` when the torrent may have arrived anyway. HolyArrs then looks it up again instead of sending the Release elsewhere, as it does when the plugin does not answer in time.
+- HolyArrs leaves trackers and web seeds that point at the home network out of the file before it is sent, unless the Source may reach the home network.
+- Answer `seed_goal` (`{"id": "<hash>", "ratio": 1.5, "minutes": 90}`) by giving that torrent its own limits. It comes right after an `add` when the Release's Source has a seed goal, and a part the Source leaves out is not sent. Transmission has no seed-time limit, so there `minutes` is the idle limit. An error is shown in History and the download goes on.
+- Fill each job in `list` and `get` as the built-in code does, since HolyArrs reads them the same way. For Transmission, `Detail` is Transmission's own status number as text (`"0"` is stopped), which tells a torrent the client stopped after seeding. Put the torrent's other labels in `Tags`: HolyArrs never gives up on a stalled or dead one labelled `holyarrs-keep`.
+- The plugin reaches the Downloader's address only when the owner adds that host and port on the Plugins page.
+
 ## Events
 
 A plugin that lists `access.events` is told each one as it happens: one line of JSON on its standard input per event.
