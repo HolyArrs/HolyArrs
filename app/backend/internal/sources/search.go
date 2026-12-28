@@ -538,14 +538,18 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 		}
-		// Still nothing for an episode with no file, or a person's list: the last try.
-		if isShow && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
+		// Still nothing for a movie or episode with no file, or a person's list:
+		// the last try. A movie not out yet has no other year to be found under.
+		if (isShow || out) && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
 			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, now: now, all: handSearch || show || needsAnother(from), list: show}
 			done := func() bool {
 				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
 			}
 			ask := func(x Query) ([]found, error) {
-				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, isShow, ti, c.ver.ID, c.pr.Body.Tags)
+				if !isShow {
+					more = nearYear(more, q.Year)
+				}
 				return more, err
 			}
 			take := func(more []found) error {
@@ -553,7 +557,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				all = dedupe(append(all, more...))
 				return weigh()
 			}
-			if err := lastTry(lastTryQueries(ctx, ti, q, ep), show, done, ask, take); err != nil {
+			var queries []Query
+			if isShow {
+				queries = lastTryQueries(ctx, ti, q, ep)
+			} else {
+				queries = s.otherYearQueries(ti, q, now)
+			}
+			if err := lastTry(queries, show, done, ask, take); err != nil {
 				return err
 			}
 		}

@@ -205,11 +205,19 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		if m.Title != nil && outSince != nil && !f.byID {
 			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
 		}
+		if m.Title != nil && f.item.OtherYear {
+			if library == nil {
+				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
+					return nil, nil, err
+				}
+			}
+			m = s.otherYearFilm(ctx, films, c.ti, f.item, p, m, library)
+		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
 		if byID {
-			if library == nil { // read once, and only for a name no title matched
+			if library == nil { // read once, and only when a release needs it
 				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
 					return nil, nil, err
 				}
@@ -440,6 +448,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
+			}
+			if f.item.OtherYear {
+				rel.Parsed[otherYearKey] = true
 			}
 			if f.item.DoubleUpload {
 				rel.Parsed[doubleUploadKey] = true

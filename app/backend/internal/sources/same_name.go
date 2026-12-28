@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 
@@ -14,6 +15,26 @@ import (
 type filmLookup struct {
 	films []metadata.Movie
 	err   error
+}
+
+// filmsCalled looks up the films a release's name may mean, once for each name
+// and year in seen.
+func (s *Searcher) filmsCalled(ctx context.Context, seen map[string]filmLookup, p releasename.Result) filmLookup {
+	if s.SearchMovies == nil {
+		return filmLookup{err: errors.New("no metadata to look films up in")}
+	}
+	key := fmt.Sprintf("%s %d", releasename.WholeName(p.Title.Value), p.Year.Value)
+	got, ok := seen[key]
+	if !ok {
+		// No year in the lookup: the metadata server answers name-only
+		// searches itself; the caller checks the year.
+		got.films, got.err = s.SearchMovies(ctx, p.Title.Value, 0)
+		seen[key] = got
+		if got.err != nil {
+			log.Printf("look up films called %q: %v", p.Title.Value, got.err)
+		}
+	}
+	return got
 }
 
 // sameNameFilm checks a movie match whose release name is not the movie's
@@ -36,17 +57,7 @@ func (s *Searcher) sameNameFilm(ctx context.Context, seen map[string]filmLookup,
 	if s.SearchMovies == nil || ti.SourceIDs["tmdb"] == "" || p.Year.Value == 0 {
 		return m
 	}
-	key := fmt.Sprintf("%s %d", whole, p.Year.Value)
-	got, ok := seen[key]
-	if !ok {
-		// No year in the lookup: the metadata server answers name-only
-		// searches itself; the year is checked below.
-		got.films, got.err = s.SearchMovies(ctx, p.Title.Value, 0)
-		seen[key] = got
-		if got.err != nil {
-			log.Printf("look up films called %q: %v", p.Title.Value, got.err)
-		}
-	}
+	got := s.filmsCalled(ctx, seen, p)
 	// Without an answer, only a different leading article is doubt enough to wait.
 	if got.err != nil && releasename.Article(p.Title.Value) != releasename.Article(name) {
 		m.Conf, m.Detail = releasename.Guess, fmt.Sprintf("the name drops or adds a word of %q, and other films could not be looked up", name)

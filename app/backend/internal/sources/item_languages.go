@@ -86,7 +86,7 @@ func withSourceAudio(p releasename.Result, it Item) releasename.Result {
 }
 
 // readStored takes back the languages, audio and indexer flags src sent for a
-// stored Release.
+// stored Release, and whether a search under another year found it.
 func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	raw, _ := parsed["source_languages"].([]any)
 	for _, v := range raw {
@@ -99,6 +99,7 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	for _, f := range mediafiles.SourceFlags(parsed) {
 		it.addFlag(f)
 	}
+	it.OtherYear = parsed[otherYearKey] == true
 }
 
 // asJudged gives a stored Release's name the audio track, languages and
