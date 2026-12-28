@@ -330,7 +330,8 @@
 	}
 	// The pane menu is the row's list minus what the pane shows as buttons, plus a torrent's checks, force start, sheets and Mark failed.
 	function paneMenu(r: DownloadRow, copy = false): MenuItem[] {
-		if (!r.can_act) return [];
+		// A hidden-only copy in the Trackers list keeps its Remove (#2547).
+		if (!r.can_act && !(copy && r.hide_only)) return [];
 		const off = busy === r.id || queueBusy === r.id;
 		const items = menuItems(r, paneKeys(r, copy));
 		const extra = new Set(paneExtras(r, { steer: !!onsteer && mayEdit(r), fail: !watch && !inHistory(r) && !r.client_item }));

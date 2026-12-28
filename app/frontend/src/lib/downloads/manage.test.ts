@@ -188,3 +188,17 @@ describe('a locked Downloader', () => {
 		expect(tt([r], undefined, 'any').rows).toHaveLength(1);
 	});
 });
+
+describe('an ended job of a read-only Downloader (#2547)', () => {
+	const ended = { protocol: 'torrent', state: 'seeding', can_act: false, client_locked: true, hide_only: true };
+	const running = { protocol: 'torrent', state: 'downloading', can_act: false, client_locked: true };
+	it('takes Remove from the toolbar, and only Remove', () => {
+		expect(tt([ended, running], undefined, 'any').rows).toEqual([ended]);
+		expect(tt([], ended, 'any').rows).toEqual([ended]);
+		expect(tt([ended], undefined, 'running').rows).toEqual([]);
+		expect(tt([ended], undefined, 'paused').rows).toEqual([]);
+	});
+	it('leaves a running one out', () => {
+		expect(tt([running], undefined, 'any')).toEqual({ rows: [], why: 'this Downloader is read-only' });
+	});
+});
