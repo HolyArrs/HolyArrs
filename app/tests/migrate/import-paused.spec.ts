@@ -21,10 +21,9 @@ async function bothWidths(page: Page, name: string) {
 test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await signIn(page, owner());
   const call = await api(page);
-  const state = async () => {
-    const list = (await (await call("GET", "/downloaders")).json()).downloaders as { id: number; url: string; username: string; health: { state: string } }[];
-    return list.filter((d) => d.url === `http://${address}`).map((d) => `${d.username} ${d.health.state}`);
-  };
+  type Dl = { id: number; url: string; username: string; health: { state: string } };
+  const list = async () => ((await (await call("GET", "/downloaders")).json()).downloaders as Dl[]).filter((d) => d.url === `http://${address}`);
+  const state = async () => (await list()).map((d) => `${d.username} ${d.health.state}`);
 
   // Only this read: earlier tests on the same server leave theirs.
   const forget = async () => {
@@ -51,6 +50,8 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await page.getByRole("dialog", { name: "Import 1 item?" }).getByRole("button", { name: "Import", exact: true }).click();
   await expect(page.getByTestId("done-result")).toContainText("Imported", { timeout: 30_000 });
   expect(await state()).toEqual(["admin paused"]);
+
+  const donePage = page.url();
 
   // Done says it still needs you, also after a reload.
   await page.reload();
@@ -88,9 +89,14 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
   await expect.poll(state).toEqual(["admin working"]);
   await expect(page.getByRole("button", { name: "Resume: qBittorrent" })).toHaveCount(0);
 
+  // Import's own Resume does the same, and the row stays to say so.
+  for (const d of await list()) await call("POST", `/downloaders/${d.id}/pause`);
+  await page.goto(donePage);
+  await todo.getByRole("button", { name: "Resume: qBittorrent" }).click();
+  await expect(todo.getByRole("status")).toHaveText("Working");
+  await expect.poll(state).toEqual(["admin working"]);
+
   // Leave the server as it was.
-  for (const d of (await (await call("GET", "/downloaders")).json()).downloaders as { id: number; url: string }[]) {
-    if (d.url === `http://${address}`) await call("DELETE", `/downloaders/${d.id}`);
-  }
+  for (const d of await list()) await call("DELETE", `/downloaders/${d.id}`);
   await forget();
 });
