@@ -146,7 +146,7 @@ func (r *categoryRig) removed(id string) bool {
 }
 
 // A Version's new category counts right away, a torrent we sent with the old
-// one stays removable, and no other app's torrent ever is (#3057).
+// one stays removable, and no other app's torrent ever is.
 func TestVersionCategoryChangeKeepsOwnRemovalsOnly(t *testing.T) {
 	for name, start := range guardedClients(t) {
 		t.Run(name, func(t *testing.T) {
@@ -286,4 +286,55 @@ func TestEngineIsMadeAgainOnlyForACategoryChange(t *testing.T) {
 	}
 	exec("UPDATE versions SET category = ''")
 	ask(old, 3, "the category is gone")
+}
+
+// Once the client let a failed torrent go, the same torrent added there later
+// by another app is not ours, though our failed Download still stands.
+func TestFailedTorrentLetGoIsNoLongerOurs(t *testing.T) {
+	for name, start := range guardedClients(t) {
+		t.Run(name, func(t *testing.T) {
+			r := newCategoryRig(t, start)
+			ours := r.id("a")
+			r.exec(`INSERT INTO downloads (id, downloader_id, release_id, external_id, state, category, started_by, created_at, updated_at, created_by, updated_by)
+				VALUES (77, ?, ?, ?, 'downloading', 'movies-4k', '{}', datetime('now'), datetime('now'), '{}', '{}')`, r.d, r.w.relID, ours)
+			r.c.put(ours, "movies-4k")
+			if err := r.m.MarkFailed(context.Background(), 77, domain.System, ""); err != nil {
+				t.Fatal(err)
+			}
+			if r.c.has(ours) {
+				// Direct only lets go of a finished file it can prove is ours, so
+				// this one is still there and must stay removable.
+				if name != "holyarrs-direct" {
+					t.Fatal("the failed torrent was not removed")
+				}
+				if !r.removed(ours) {
+					t.Error("ours is refused while it is still in the client")
+				}
+				return
+			}
+			r.c.put(ours, "movies-4k")
+			if r.removed(ours) {
+				t.Error("removed a torrent another app added after ours was gone")
+			}
+		})
+	}
+}
+
+// A caller holding an older copy of the Downloader does not bring back a
+// category the person has cleared since.
+func TestOlderCopyDoesNotBringBackACategory(t *testing.T) {
+	for name, start := range guardedClients(t) {
+		t.Run(name, func(t *testing.T) {
+			r := newCategoryRig(t, start)
+			theirs := r.id("a")
+			r.c.put(theirs, "radarr")
+			r.exec("UPDATE downloaders SET category_movies = 'radarr', category_after_replace = 'radarr' WHERE id = ?", r.d)
+			old := r.row()
+			r.exec("UPDATE downloaders SET category_movies = '', category_after_replace = '' WHERE id = ?", r.d)
+			err := r.m.ControlEngine(context.Background(), old, func(e Engine) error { return e.Remove(context.Background(), theirs, false) })
+			if err == nil || !r.c.has(theirs) {
+				t.Errorf("removed another app's torrent: %v", err)
+			}
+		})
+	}
 }

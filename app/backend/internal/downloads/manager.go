@@ -499,6 +499,9 @@ func (m *Manager) publish(topic string, data any) {
 }
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {
+	m.mu.Lock()
+	generation := m.engineGeneration[d.ID] // before the read, so an edit after it is seen
+	m.mu.Unlock()
 	d, err := m.savedCategories(ctx, d)
 	if err != nil {
 		return nil, err
@@ -508,7 +511,6 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 		m.mu.Unlock()
 		return e, nil
 	}
-	generation := m.engineGeneration[d.ID]
 	m.mu.Unlock()
 	var e Engine
 	if m.Engine != nil {

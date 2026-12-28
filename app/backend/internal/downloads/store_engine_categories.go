@@ -18,19 +18,21 @@ func (m *Manager) savedCategories(ctx context.Context, d domain.Downloader) (dom
 	}
 	var now domain.Downloader
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.ID, &now); err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return d, nil // not saved yet
+		if errors.Is(err, database.ErrNotFound) {
+			return d, nil // not saved
 		}
 		return d, err
 	}
-	d.Category, d.VersionCategories = now.Category, now.Categories()
+	d.Category, d.VersionCategories = now.Category, now.VersionCategories
+	d.CategoryMovies, d.CategoryShows, d.CategoryMusic = now.CategoryMovies, now.CategoryShows, now.CategoryMusic
+	d.CategoryAfterImport, d.CategoryAfterReplace = now.CategoryAfterImport, now.CategoryAfterReplace
+	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic = now.CategoryAfterImportMovies, now.CategoryAfterImportShows, now.CategoryAfterImportMusic
 	return d, nil
 }
 
 // madeFor reports whether the cached engine of d was made with the categories
 // d has now. A Version's new category makes the engine again, so it counts
-// without a restart (#3057), and one typed by mistake and put back does not
-// stay. The caller holds m.mu.
+// without a restart, and one typed by mistake and put back does not stay. The caller holds m.mu.
 func (m *Manager) madeFor(d domain.Downloader) bool {
 	made, now := m.builtWith[d.ID], d.Categories()
 	return len(made) == len(now) && !slices.ContainsFunc(now, func(c string) bool { return !hasCategory(made, c) })
@@ -54,6 +56,16 @@ func (m *Manager) sentWith(id int64) func(ctx context.Context, external string) 
 		}
 		return c
 	}
+}
+
+// letGo forgets the category of a failed Download once its Downloader has let
+// the torrent go, so the same torrent added there later by another app is not
+// taken for ours.
+func (m *Manager) letGo(ctx context.Context, id int64) {
+	_ = m.Store.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloads SET category = '' WHERE id = ? AND state = 'failed'", id)
+		return err
+	})
 }
 
 // oursFor lists the categories that make torrent id ours: the Downloader's,
