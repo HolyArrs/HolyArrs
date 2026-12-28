@@ -3135,5 +3135,6 @@
 	"server.migrate.the-same-as-a-source-that-2": "the same as {name}, a Source that is here; the old app's seeding goal is not brought over",
 	"server.library.deleted-files-of": "Deleted {held} files of {name}",
 	"server.migrate.only-the-owner-can-make-admins": "only the owner can make admins",
-	"server.migrate.you-don-t-have-this-permission": "you don't have this permission yourself, so it is not given"
+	"server.migrate.you-don-t-have-this-permission": "you don't have this permission yourself, so it is not given",
+	"server.health.library-folder-hardlinks-from-downloads-could": "Library folder {name}: hardlinks from downloads could not be tested, so imports may be copied ({d})"
 }

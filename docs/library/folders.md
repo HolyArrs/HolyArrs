@@ -58,7 +58,7 @@ A hardlink is a second name for the same file on the same disk. It is instant an
 | **Folder not found** or **Cannot write here** | The folder is gone or not writable | Stopped until you fix it |
 | **Not the usual drive** | The folder is empty or looks like another drive, or the drive is not mounted. See [When a drive is not mounted](#when-a-drive-is-not-mounted) | Wait until you fix it |
 | **Each import makes a full copy (uses extra space)** | Downloads sit on another drive or mount | Imports work, but each one copies the file: slower, and double the space until the Downloader deletes its copy |
-| **Could not check hardlinks** | HolyArrs could not make its test file in a download folder. The card names the folder | Imports work. They are instant when the drive allows it, and copy the file when it does not |
+| **Could not check hardlinks** | HolyArrs could not make its test file in a download folder. The card names the folder | Not tested. An import is instant when the drive allows it, and copies the file when it does not. **Needs attention** says so; if copies are on purpose, select **Copying is expected** |
 
 Under 100 MB free adds a low space note. Imports work until the disk fills.
 
