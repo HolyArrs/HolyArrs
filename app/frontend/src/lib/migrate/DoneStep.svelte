@@ -55,7 +55,9 @@
 	type PausedDl = { id: number; name: string; ok?: boolean; why?: string; busy?: boolean; on?: boolean };
 	let paused = $state<PausedDl[]>([]);
 	const put = (id: number, x: Partial<PausedDl>) => (paused = paused.map((d) => (d.id === id ? { ...d, ...x } : d)));
-	const dlKeys = $derived(busy || rep?.undo || undone ? '' : lines.filter((l) => l.group === 'downloaders').map((l) => l.key).join('\n'));
+	// One the owner added is "here" already and not this import's to resume.
+	const broughtHere = (l: { group: string; result: string; detail?: string }) => l.group === 'downloaders' && (l.result === 'created' || !!l.detail?.startsWith('imported before'));
+	const dlKeys = $derived(busy || rep?.undo || undone ? '' : lines.filter(broughtHere).map((l) => l.key).join('\n'));
 	$effect(() => {
 		const keys = dlKeys.split('\n');
 		let stale = false;

@@ -99,14 +99,20 @@ func (r *run) needsAfter(it Item, res string) string {
 // markKeptKeys leaves a Downloader whose key is kept out of what the plan
 // asks for. Run after PlanHash, which stays what the import computes.
 func (m *Mover) markKeptKeys(ctx context.Context, p *Plan) {
-	r := &run{m: m, ctx: ctx}
+	r := &run{m: m, ctx: ctx, dry: true}
 	for _, g := range p.Groups {
 		if g.Name != GroupDownloaders {
 			continue
 		}
 		for i := range g.Items {
 			it := &g.Items[i]
-			if it.Needs != "" && r.needsOf(*it) == "" {
+			needs := it.Needs
+			if needs != "" && r.sameDownloaderRow(it.Downloader) != nil {
+				needs = r.needsAfter(*it, ResAlready) // one that is here is asked by its own row
+			} else if needs != "" {
+				needs = r.needsOf(*it)
+			}
+			if it.Needs != "" && needs == "" {
 				it.Needs = ""
 				it.Detail = it.Downloader.Adapter + " at " + it.Downloader.URL + addedPaused
 			}
@@ -171,36 +177,47 @@ func (r *run) fillKey(key string, id int64) string {
 	}); err != nil {
 		return ""
 	}
-	return "it now keeps the " + keptWord(c) + " you typed to read it"
+	words := "it now keeps the " + keptWord(c) + " you typed to read it"
+	if have.AllowLocal && !read.AllowLocal {
+		words += " and may reach the local network"
+	}
+	return words
 }
 
 // undoDownloaderKey takes out the key an import filled in, unless the
 // Downloader has another key or user name, or was resumed, since.
 func (m *Mover) undoDownloaderKey(ctx context.Context, x madeRow, by domain.Actor) (string, string) {
-	var have domain.Downloader
-	if err := database.Get(ctx, m.Store.Read(), "downloaders", x.row, &have); err != nil || have.Removed {
-		return ResKept, "already gone"
-	}
 	var was filledKey
 	if json.Unmarshal([]byte(x.before), &was) != nil {
 		return ResKept, keptUnknown
 	}
-	if have.SecretRef == nil || have.State != "disabled" || have.Username != was.User || have.AllowLocal != was.Local {
-		return ResKept, keptChanged
-	}
-	ref := *have.SecretRef
-	var sealed string
-	if m.Store.Read().QueryRowContext(ctx, "SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed) != nil || carriedKeyMark(ref, sealed) != x.after {
-		return ResKept, keptChanged
-	}
-	have.SecretRef, have.Username, have.AllowLocal = nil, was.WasUser, was.WasLocal
-	if err := m.Store.Write(ctx, func(tx *sql.Tx) error {
+	// Checked in the same write, so a Resume or an edit meanwhile is never undone.
+	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
+		var have domain.Downloader
+		if err := database.Get(ctx, tx, "downloaders", x.row, &have); err != nil || have.Removed {
+			return errUndoGone
+		}
+		if have.SecretRef == nil || have.State != "disabled" || have.Username != was.User || have.AllowLocal != was.Local {
+			return errUndoChanged
+		}
+		ref := *have.SecretRef
+		var sealed string
+		if tx.QueryRow("SELECT value FROM secrets WHERE id = ?", ref).Scan(&sealed) != nil || carriedKeyMark(ref, sealed) != x.after {
+			return errUndoChanged
+		}
+		have.SecretRef, have.Username, have.AllowLocal = nil, was.WasUser, was.WasLocal
 		if err := database.Update(tx, "downloaders", &have, by); err != nil {
 			return err
 		}
 		_, err := tx.Exec("DELETE FROM secrets WHERE id = ? AND NOT EXISTS (SELECT 1 FROM downloaders WHERE secret_ref = ?)", ref, ref)
 		return err
-	}); err != nil {
+	})
+	switch {
+	case errors.Is(err, errUndoGone):
+		return ResKept, "already gone"
+	case errors.Is(err, errUndoChanged):
+		return ResKept, keptChanged
+	case err != nil:
 		return ResFailed, err.Error()
 	}
 	return ResRemoved, "the key the import filled in is gone"

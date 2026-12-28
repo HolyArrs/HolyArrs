@@ -91,6 +91,12 @@ test("an imported Downloader stays paused until Resume", async ({ page }) => {
 
   // Import's own Resume does the same, and the row stays to say so.
   for (const d of await list()) await call("POST", `/downloaders/${d.id}/pause`);
+  // One that does not answer offers its settings, not Resume.
+  await page.route("**/api/v1/downloaders/*/test", (r) => r.fulfill({ json: { ok: false, text: "refused", health: { state: "paused" } } }));
+  await page.goto(donePage);
+  await expect(todo.getByRole("link", { name: "Edit qBittorrent" })).toBeVisible();
+  await expect(todo.getByRole("button", { name: "Resume: qBittorrent" })).toHaveCount(0);
+  await page.unroute("**/api/v1/downloaders/*/test");
   await page.goto(donePage);
   await todo.getByRole("button", { name: "Resume: qBittorrent" }).click();
   await expect(todo.getByRole("status")).toHaveText("Working");

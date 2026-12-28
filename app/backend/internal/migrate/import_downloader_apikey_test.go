@@ -94,6 +94,16 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	for _, other := range []string{"http://10.0.0.99:8090", "https://10.0.0.5:8090", "http://10.0.0.5:9999"} {
 		move(other)
 		o := start()
+		o.dry = true
+		if got, _ := o.one(GroupDownloaders, it); strings.HasPrefix(other, "https") && o.needsAfter(it, got) != "your password" {
+			t.Fatal("the preview says no password is needed")
+		}
+		plan := &Plan{Groups: []Group{{Name: GroupDownloaders, Items: []Item{it}}}}
+		l.mv.markKeptKeys(ctx, plan)
+		if strings.HasPrefix(other, "https") && plan.Groups[0].Items[0].Needs != "your password" {
+			t.Fatal("Choose says no password is needed")
+		}
+		o.dry = false
 		got, why := o.one(GroupDownloaders, it)
 		if strings.HasPrefix(other, "https") && o.needsAfter(it, got) != "your password" {
 			t.Fatal("nothing filled and nothing asked for", why)
@@ -103,13 +113,20 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 		}
 	}
 	move("http://10.0.0.5:8090")
+	// As an app that reached it outside the home network left it.
+	if err := l.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloaders SET allow_local_network = 0")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	r = start()
 	r.dry = true
 	if got, why := r.one(GroupDownloaders, it); got != ResAlready || !strings.Contains(why, "will keep the password") || r.needsOf(it) != "" {
 		t.Fatal(got, why, r.needsOf(it))
 	}
 	r.dry = false
-	if got, why := r.one(GroupDownloaders, it); got != ResAlready || !strings.Contains(why, "now keeps the password") {
+	if got, why := r.one(GroupDownloaders, it); got != ResAlready || !strings.Contains(why, "now keeps the password you typed to read it and may reach the local network") {
 		t.Fatal(got, why)
 	}
 	row := func() domain.Downloader {
@@ -121,7 +138,7 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 		return ds[0]
 	}
 	d := row()
-	if d.SecretRef == nil || d.Username != "admin" || d.State != "disabled" {
+	if d.SecretRef == nil || !d.AllowLocal || d.Username != "admin" || d.State != "disabled" {
 		t.Fatalf("key %v user %q state %s", d.SecretRef != nil, d.Username, d.State)
 	}
 	if got, _ := v.Get(ctx, *d.SecretRef); got != "typed-pass" {
@@ -173,7 +190,7 @@ func TestImportFillsKeyTypedAfterTheDownloaderCame(t *testing.T) {
 	if res, why := l.mv.undoOne(ctx, mark(), by); res != ResRemoved {
 		t.Fatal(res, why)
 	}
-	if d := row(); d.SecretRef != nil || d.Username != "radarr" {
+	if d := row(); d.SecretRef != nil || d.AllowLocal || d.Username != "radarr" {
 		t.Fatalf("after undo: key %v user %q", d.SecretRef != nil, d.Username)
 	}
 }
