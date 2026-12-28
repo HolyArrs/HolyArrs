@@ -344,6 +344,7 @@ type run struct {
 	// noWait: titles the metadata server keeps out fail at once (deferred is set), to wait after the rest.
 	noWait, deferred bool
 	tvdbTries        map[string]int // waits for TheTVDB by show id (sourceWithFiles)
+	tvdbOver         bool           // no more waits for it
 	ids              movieIDs
 }
 
@@ -470,10 +471,6 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 		total += len(g.Items)
 	}
 	done := 0
-	type later struct {
-		it   Item
-		line int
-	}
 	var again, last []later
 	r.noWait = !dry && library.HasAdoptWait(ctx)
 	// handle brings in one item and writes its line; a retry puts the line
@@ -589,6 +586,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 			for len(again) > 0 && library.AdoptWaitRound(ctx, len(again), got) {
 				again, got = retry(g, again)
 			}
+			again, _ = retry(g, r.giveUpTVDB(again))
 		}
 		wait()
 		// Movies merged into another one of this import, now that it is in.

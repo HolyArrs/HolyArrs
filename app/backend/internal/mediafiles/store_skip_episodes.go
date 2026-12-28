@@ -30,10 +30,3 @@ func SkipEpisodesTx(ctx context.Context, tx *sql.Tx, titleID int64, season int, 
 		strings.TrimSuffix(strings.Repeat("?,", len(episodes)), ",")+")", args...)
 	return true, err
 }
-
-// CopySlotChoicesTx gives an episode each Version's own Keep up to date choice
-// for another one.
-func CopySlotChoicesTx(ctx context.Context, tx *sql.Tx, from, to int64) error {
-	_, err := tx.ExecContext(ctx, `UPDATE slots SET keep_up_to_date = (SELECT f.keep_up_to_date FROM slots f WHERE f.item_id = ? AND f.version_id = slots.version_id) WHERE item_id = ?`, from, to)
-	return err
-}

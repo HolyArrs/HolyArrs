@@ -2,6 +2,7 @@ package library
 
 import (
 	"cmp"
+	"maps"
 	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -17,51 +18,38 @@ func asOld(e mediafiles.Item) OldEpisode {
 // PairEpisodes says which episodes of another source's list (to) each episode
 // here (from) is, by id, in episode order. One of them can be several there, as
 // parts of it, and several can be one there. known are pairs an earlier list
-// gave. In this order: air day and name; a known pair; the same number on the
-// same day; the only episode of a day in both; the same number, unless it is
-// plainly another episode. An episode left out has no match.
+// gave. The surest sign goes first: the air day and name; a known pair; the
+// name, with its number or as the only one of that name; the number, on the
+// same day or in a season both lists number alike; the day, when only one
+// episode of each list aired on it; the number, unless it is plainly another
+// episode. An episode left out has no match.
 func PairEpisodes(from, to []mediafiles.Item, known map[int64]int64) map[int64][]int64 {
-	type link struct {
-		from, to int64
-		part     int
-	}
-	var links []link
-	add := func(l link) {
-		if !slices.ContainsFunc(links, func(x link) bool { return x.from == l.from && x.to == l.to }) {
-			links = append(links, l)
-		}
-	}
-	count := func(eps []mediafiles.Item) map[string]int {
-		names := map[string]int{}
-		for _, e := range eps {
-			names[plainName(asOld(e).Title)]++
-		}
-		return names
-	}
+	type ends struct{ from, to int64 }
+	links := map[ends]int{} // to the part it is, 0: all of it
+	names := nameCounts(from)
 	here, there := indexEpisodes(from), indexEpisodes(to)
-	names := count(from)
 	for _, e := range from {
 		if id, part := sameEpisode(asOld(e), there, names); id != 0 {
-			add(link{e.ID, id, part})
+			links[ends{e.ID, id}] = part
 		}
 	}
-	names = count(to)
+	namesTo := nameCounts(to)
 	for _, e := range to {
-		if id, part := sameEpisode(asOld(e), here, names); id != 0 {
-			add(link{id, e.ID, part})
+		if id, part := sameEpisode(asOld(e), here, namesTo); id != 0 {
+			links[ends{id, e.ID}] = max(part, links[ends{id, e.ID}])
 		}
 	}
 	// Several on one are its parts; without part numbers they only share a
 	// name and a day, and stay open.
 	fromN, toN := map[int64]int{}, map[int64]int{}
-	for _, l := range links {
+	for l := range links {
 		fromN[l.from]++
 		toN[l.to]++
 	}
 	out, taken := map[int64][]int64{}, map[int64]bool{}
 	pair := func(a, b int64) { out[a], taken[b] = append(out[a], b), true }
-	for _, l := range links {
-		if fromN[l.from] > 1 && toN[l.to] > 1 || (fromN[l.from] > 1 || toN[l.to] > 1) && l.part == 0 {
+	for l, part := range links {
+		if fromN[l.from] > 1 && toN[l.to] > 1 || (fromN[l.from] > 1 || toN[l.to] > 1) && part == 0 {
 			continue
 		}
 		pair(l.from, l.to)
@@ -71,21 +59,52 @@ func PairEpisodes(from, to []mediafiles.Item, known map[int64]int64) map[int64][
 		byID[e.ID], order[e.ID] = e, i
 	}
 	another := func(a, b mediafiles.Item) bool { return anotherEpisode(b, []OldEpisode{asOld(a)}, to) }
-	for _, e := range from {
-		if b, ok := byID[known[e.ID]]; ok && out[e.ID] == nil && !taken[b.ID] && !another(e, b) {
-			pair(e.ID, b.ID)
+	// each pairs every episode still open with the one pick gives it.
+	each := func(pick func(e mediafiles.Item) (mediafiles.Item, bool)) {
+		for _, e := range from {
+			if out[e.ID] != nil {
+				continue
+			}
+			if b, ok := pick(e); ok && !taken[b.ID] {
+				pair(e.ID, b.ID)
+			}
 		}
 	}
 	number := func(e mediafiles.Item) (mediafiles.Item, bool) {
-		o := asOld(e)
-		b, ok := there.number[[2]int{o.Season, o.Number}]
-		return b, ok && out[e.ID] == nil && !taken[b.ID]
+		r := mediafiles.RefOf(e)
+		b, ok := there.number[[2]int{r.Season, r.Episode}]
+		return b, ok
 	}
-	for _, e := range from {
-		if b, ok := number(e); ok && airDay(e) != "" && airDay(e) == airDay(b) {
-			pair(e.ID, b.ID)
+	// elsewhere says a real name is one the other list has too, so the name
+	// and not the number or the day tells which episode it is.
+	elsewhere := func(e mediafiles.Item, in episodeIndex) bool {
+		n := nameOf(e)
+		return !reCountingName.MatchString(n) && len(in.name[n]) > 0
+	}
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		b, ok := byID[known[e.ID]]
+		return b, ok && !another(e, b)
+	})
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		b, ok := number(e)
+		return b, ok && nameOf(e) != "" && nameOf(e) == nameOf(b)
+	})
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		n := nameOf(e)
+		if reCountingName.MatchString(n) || names[n] != 1 || namesTo[n] != 1 {
+			return mediafiles.Item{}, false
 		}
-	}
+		return there.name[n][0], true
+	})
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		b, ok := number(e)
+		return b, ok && airDay(e) != "" && airDay(e) == airDay(b)
+	})
+	alike := seasonsAlike(from, to)
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		b, ok := number(e)
+		return b, ok && alike[mediafiles.RefOf(e).Season] && !elsewhere(e, there) && !elsewhere(b, here)
+	})
 	only := func(eps []mediafiles.Item) (mediafiles.Item, bool) {
 		eps = slices.DeleteFunc(slices.Clone(eps), func(e mediafiles.Item) bool { return mediafiles.RefOf(e).Season <= 0 })
 		if len(eps) != 1 {
@@ -93,20 +112,56 @@ func PairEpisodes(from, to []mediafiles.Item, known map[int64]int64) map[int64][
 		}
 		return eps[0], true
 	}
-	for day, eps := range here.day {
-		a, okA := only(eps)
-		b, okB := only(there.day[day])
-		if okA && okB && out[a.ID] == nil && !taken[b.ID] {
-			pair(a.ID, b.ID)
-		}
-	}
-	for _, e := range from {
-		if b, ok := number(e); ok && !another(e, b) {
-			pair(e.ID, b.ID)
-		}
-	}
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		a, okA := only(here.day[airDay(e)])
+		b, okB := only(there.day[airDay(e)])
+		return b, okA && okB && a.ID == e.ID && !elsewhere(e, there) && !elsewhere(b, here)
+	})
+	each(func(e mediafiles.Item) (mediafiles.Item, bool) {
+		b, ok := number(e)
+		return b, ok && !another(e, b)
+	})
 	for _, ids := range out {
 		slices.SortFunc(ids, func(a, b int64) int { return cmp.Compare(order[a], order[b]) })
+	}
+	return out
+}
+
+func nameOf(e mediafiles.Item) string {
+	if e.Name == nil {
+		return ""
+	}
+	return plainName(*e.Name)
+}
+
+func nameCounts(eps []mediafiles.Item) map[string]int {
+	out := map[string]int{}
+	for _, e := range eps {
+		out[nameOf(e)]++
+	}
+	return out
+}
+
+// seasonsAlike are the regular seasons both lists give the same episode
+// numbers.
+func seasonsAlike(a, b []mediafiles.Item) map[int]bool {
+	numbers := func(eps []mediafiles.Item) map[int]map[int]bool {
+		out := map[int]map[int]bool{}
+		for _, e := range eps {
+			r := mediafiles.RefOf(e)
+			if r.Season <= 0 || e.DroppedAt != nil {
+				continue
+			}
+			if out[r.Season] == nil {
+				out[r.Season] = map[int]bool{}
+			}
+			out[r.Season][r.Episode] = true
+		}
+		return out
+	}
+	x, y, out := numbers(a), numbers(b), map[int]bool{}
+	for season, eps := range x {
+		out[season] = maps.Equal(eps, y[season])
 	}
 	return out
 }
@@ -116,10 +171,7 @@ func PairEpisodes(from, to []mediafiles.Item, known map[int64]int64) map[int64][
 // that can stand beside the ones here (planAliases) are no difference. today
 // (YYYY-MM-DD) leaves out episodes still to air, which a source may not list.
 func NumbersDiffer(eps []mediafiles.Item, old []OldEpisode, today string) bool {
-	names := map[string]int{}
-	for _, o := range old {
-		names[plainName(o.Title)]++
-	}
+	names := oldNames(old)
 	index, owner := indexEpisodes(eps), numberOwners(eps)
 	missing := 0
 	for _, o := range old {
@@ -143,11 +195,20 @@ func NumbersDiffer(eps []mediafiles.Item, old []OldEpisode, today string) bool {
 func ListAgrees(eps []mediafiles.Item, old []OldEpisode) bool {
 	index, same := indexEpisodes(eps), 0
 	for _, o := range old {
-		if e, ok := index.number[[2]int{o.Season, o.Number}]; ok && plainName(asOld(e).Title) == plainName(o.Title) {
+		if e, ok := index.number[[2]int{o.Season, o.Number}]; ok && nameOf(e) == plainName(o.Title) {
 			same++
 		}
 	}
 	return same*2 > len(old)
+}
+
+// oldNames is how many old episodes carry each name.
+func oldNames(old []OldEpisode) map[string]int {
+	names := map[string]int{}
+	for _, o := range old {
+		names[plainName(o.Title)]++
+	}
+	return names
 }
 
 // numberOwners is the episode each season and number names here; the numbers
@@ -171,10 +232,7 @@ func numberOwners(eps []mediafiles.Item) map[[2]int]mediafiles.Item {
 // whose episode is not found here counts as it stands, unless it names another
 // episode here: open is how many of those there are.
 func OldNumbersHere(eps []mediafiles.Item, all []OldEpisode, off [][2]int) (here [][2]int, open int) {
-	names := map[string]int{}
-	for _, o := range all {
-		names[plainName(o.Title)]++
-	}
+	names := oldNames(all)
 	index, owner := indexEpisodes(eps), numberOwners(eps)
 	listed, is := map[[2]int]OldEpisode{}, map[[2]int]int64{}
 	parts := map[int64]int{} // how many old episodes each one here is

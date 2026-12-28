@@ -2,10 +2,12 @@ package migrate
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"maps"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -173,7 +175,7 @@ func TestSourceWithFilesWaitsForTheTVDB(t *testing.T) {
 	l := officeLab(t, nil, []string{"tmdb", "tvdb"}, 12)
 	tvdb := &busyShows{&manyShows{list: []metadata.Show{officeShow("tvdb")}}, 0}
 	l.mv.Library.Shows["tvdb"] = tvdb
-	tp := &TitlePlan{Kind: "show", numbering: cunkNumbering}
+	tp := &TitlePlan{Kind: "show", ID: "tvdb:414217", numbering: cunkNumbering}
 	r := &run{m: l.mv, ctx: context.Background(), noWait: true}
 	tvdb.busy = 4 // two asks: each lookup asks TheTVDB for the show's ids too
 	if src, err := r.sourceWithFiles("tvdb:414217", tp); err == nil {
@@ -191,6 +193,15 @@ func TestSourceWithFilesWaitsForTheTVDB(t *testing.T) {
 	}
 	if src, err := r.sourceWithFiles("tvdb:414217", tp); err != nil || src != "" {
 		t.Fatalf("still waiting: %q %v", src, err)
+	}
+	// The waits of the move ended first: only that show gets its last try.
+	r.tvdbTries = map[string]int{tp.ID: 1}
+	left := r.giveUpTVDB([]later{{it: Item{Title: &TitlePlan{ID: "tvdb:1"}}}, {it: Item{Title: tp}}, {it: Item{}}})
+	if len(left) != 1 || left[0].it.Title != tp {
+		t.Fatalf("tried again: %+v", left)
+	}
+	if src, err := r.sourceWithFiles("tvdb:414217", tp); err != nil || src != "" {
+		t.Fatalf("not let in at the end: %q %v", src, err)
 	}
 }
 
@@ -295,6 +306,83 @@ func TestSwitchSourceKeepsFilesOnTheirEpisodes(t *testing.T) {
 	}
 	if n := l.count(t, "SELECT count(*) FROM files WHERE leftover_reason IS NOT NULL"); n != 0 {
 		t.Errorf("%d files wait in Leftovers", n)
+	}
+}
+
+func (l *moveLab) follow(t *testing.T, source string) {
+	t.Helper()
+	id, _ := l.showID(t)
+	if _, err := shows.New(l.mv.Library).SwitchSource(context.Background(), id, source, domain.System); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func (l *moveLab) set(t *testing.T, q string) {
+	t.Helper()
+	if err := l.st.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q); return err }); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// slotOf is a column of the Slot of the episode of that name.
+func (l *moveLab) slotOf(t *testing.T, episode, column string) (v string) {
+	t.Helper()
+	if err := l.st.Read().QueryRow("SELECT COALESCE(s."+column+", '-') FROM slots s JOIN items i ON i.id = s.item_id WHERE i.name = ?", episode).Scan(&v); err != nil {
+		t.Fatal(episode, err)
+	}
+	return v
+}
+
+// Two files with a half each, and a file whose episode the other source does
+// not list, are where they were when the show goes back.
+func TestSwitchSourceThereAndBackLosesNoFile(t *testing.T) {
+	l := officeLab(t, nil, []string{"tmdb", "tvdb"}, 7, 8, 14)
+	short := officeShow("tmdb")
+	short.Episodes = slices.DeleteFunc(short.Episodes, func(e metadata.Episode) bool { return e.Name == "Chair Model" })
+	l.move(t, Choices{})
+	l.mv.Library.Shows["tmdb"] = &manyShows{list: []metadata.Show{short}}
+	want := l.held(t)
+	if len(want) != 3 || want["Cunk.on.Earth.S04E08.1080p.WEB.mkv"] != "Money (2)" {
+		t.Fatalf("at first: %v", want)
+	}
+	l.follow(t, "tmdb")
+	if got := l.held(t); got["Cunk.on.Earth.S04E07.1080p.WEB.mkv"] != "Money" || len(got) != 3 {
+		t.Errorf("on tmdb: %v", got)
+	}
+	l.follow(t, "tvdb")
+	if got := l.held(t); !maps.Equal(got, want) {
+		t.Errorf("back on tvdb: %v, want %v", got, want)
+	}
+	if n := l.count(t, "SELECT count(*) FROM items WHERE kind = 'episode' AND dropped_at IS NOT NULL"); n != 0 {
+		t.Errorf("%d episodes still flagged as gone", n)
+	}
+}
+
+// A double episode that becomes two: its further part gets the file and the
+// Version's choice, not the running download. Two that become one keep a want.
+func TestSwitchSourceSlotsOfADoubleEpisode(t *testing.T) {
+	l := officeLab(t, nil, []string{"tmdb"}, 7)
+	l.move(t, Choices{})
+	l.mv.Library.Shows["tvdb"] = &manyShows{list: []metadata.Show{officeShow("tvdb")}}
+	l.set(t, "UPDATE slots SET state = 'downloading', keep_up_to_date = 0 WHERE item_id = (SELECT id FROM items WHERE name = 'Money')")
+	l.follow(t, "tvdb")
+	if a, b := l.slotOf(t, "Money (1)", "state"), l.slotOf(t, "Money (2)", "state"); a != "downloading" || b != "in_library" {
+		t.Errorf("states %s and %s", a, b)
+	}
+	if k := l.slotOf(t, "Money (2)", "keep_up_to_date"); k != "0" {
+		t.Errorf("second part's choice %s", k)
+	}
+	if n := l.count(t, "SELECT count(*) FROM files WHERE relative_path LIKE '%S04E07%' AND json_array_length(slot_ids) = 2"); n != 1 {
+		t.Errorf("%d files list both Slots", n)
+	}
+	l.set(t, "UPDATE slots SET state = 'in_library' WHERE state = 'downloading'")
+	l.set(t, "UPDATE slots SET keep_up_to_date = 1 WHERE item_id = (SELECT id FROM items WHERE name = 'Money (2)')")
+	l.follow(t, "tmdb")
+	if k := l.slotOf(t, "Money", "keep_up_to_date"); k != "1" {
+		t.Errorf("choice of the two together %s", k)
+	}
+	if n := l.count(t, "SELECT count(*) FROM files WHERE relative_path LIKE '%S04E07%' AND json_array_length(slot_ids) = 1"); n != 1 {
+		t.Errorf("%d files list one Slot", n)
 	}
 }
 

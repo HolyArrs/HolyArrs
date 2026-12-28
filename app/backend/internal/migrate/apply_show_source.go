@@ -1,16 +1,30 @@
 package migrate
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
+// later is a title to try again, and its line in the report.
+type later struct {
+	it   Item
+	line int
+}
+
 // maxTVDBTries is how often a show waits for TheTVDB (the metadata server has
-// an hourly allowance for it) before it comes in on the default source. The waits
-// of a move (library.AdoptWaitRound) go on longer than that.
+// an hourly allowance for it) before it comes in on the default source.
 const maxTVDBTries = 4
+
+// giveUpTVDB is the lines still kept out only because TheTVDB is busy, when
+// the waits of the move are over: tried once more, those shows come in on the
+// default source.
+func (r *run) giveUpTVDB(left []later) []later {
+	r.tvdbOver = true
+	return slices.DeleteFunc(left, func(l later) bool { return l.it.Title == nil || r.tvdbTries[l.it.Title.ID] == 0 })
+}
 
 // sourceWithFiles is the details source a show whose files are here comes in
 // on, "" for this server's default. Sonarr names files, and asks for releases,
@@ -35,11 +49,11 @@ func (r *run) sourceWithFiles(id string, t *TitlePlan) (string, error) {
 	}
 	there, err := svc.LookupShow(r.ctx, id, "tvdb")
 	if err != nil {
-		if r.noWait && library.AdoptWaitable(err) && r.tvdbTries[id] < maxTVDBTries {
+		if r.noWait && !r.tvdbOver && library.AdoptWaitable(err) && r.tvdbTries[t.ID] < maxTVDBTries {
 			if r.tvdbTries == nil {
 				r.tvdbTries = map[string]int{}
 			}
-			r.tvdbTries[id]++
+			r.tvdbTries[t.ID]++
 			return "", err
 		}
 		return "", nil
