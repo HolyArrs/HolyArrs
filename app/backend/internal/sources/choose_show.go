@@ -14,21 +14,23 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// matchedByID says a stored Release was matched by the id its Source gave.
-func matchedByID(rel domain.Release) bool {
+// idReason is what a stored Release's verdict says of the id its Source gave.
+func idReason(rel domain.Release, effect string) (string, bool) {
 	reasons, _ := rel.Verdict["reasons"].([]any)
 	for _, r := range reasons {
-		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == "pass" {
-			return true
+		if m, _ := r.(map[string]any); m["rule"] == sourceIDRule && m["effect"] == effect {
+			detail, _ := m["detail"].(string)
+			return detail, true
 		}
 	}
-	return false
+	return "", false
 }
 
 // heldShowMiss says a waiting show Release no longer names the Slot's show
-// (its year is not the show's), unless it was matched by the Source's id.
+// (its year is not the show's, or another show has its name), unless it was
+// matched by the Source's id.
 func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel domain.Release) bool {
-	if matchedByID(rel) {
+	if mediafiles.MatchedByID(rel) {
 		return false
 	}
 	db := s.Store.Read()
@@ -42,9 +44,11 @@ func (s *Searcher) heldShowMiss(ctx context.Context, sl mediafiles.Slot, rel dom
 	}
 	// The season names are read too, or a release naming a season by its name would look like another show.
 	parts, _ := mediafiles.PartsOfTitle(ctx, db, ti.ID)
-	lib := []mediafiles.TitleRef{showSet{ti: ti, seasonNames: mediafiles.SeasonNamesOf(parts)}.ref()}
+	set := showSet{ti: ti}
+	set.nameSeasons(parts)
+	lib := []mediafiles.TitleRef{set.ref()}
 	p := mediafiles.ParseForLibrary(rel.Name, releasename.Hints{Size: rel.Size, Show: true}, lib)
-	return mediafiles.MatchRelease(p, lib).Title == nil
+	return mediafiles.MatchRelease(p, lib).Title == nil || s.namesakes(ctx, lib[0])(foundAgain(rel, domain.Source{}), p, false).why != ""
 }
 
 // showSearchSlots returns the episodes a Release that matched none can

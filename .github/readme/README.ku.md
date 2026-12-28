@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 ziman, qaydeyên paqijkirinê yên ewletir û pirtûkxaneyên mezin ên bileztir.** Dema ku dîskek an servereke medyayê ne berdest be, qaydeyên paqijkirinê li bendê dimînin û tiştekî jê nabin. Pirtûkxaneyên mezin zûtir vedibin û gera di nav wan de jî bileztir e, û malperên nû yên îndekseran êdî bi xwe xuya dibin. [Binêre ka çi nû ye](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: şopa dengî ya şîroveyê êdî wek zimanê te nayê hesibandin.** Têxistina bi destan rêzefîlmê dibîne, her çend navê wê tenê li ser peldanka li jor sezonê be, navên norwêcî û danîmarkî bi fîlmê xwe re li hev tên, û serverek bê muzîk êdî bergên muzîkê danaxîne. [Binêre ka çi nû ye](https://holyarrs.com/whats-new/)
 
 > Hemû afîş, fragman û nirxandinên ku tu di HolyArrs de dibînî ji serverekê tên ku ez bi xwe dixebitînim û pereyê wê didim, da ku ew ji bo her kesî belaş bimîne. Heke HolyArrs şeva te ya fîlman hinekî xweştir kiribe, sponsoriya te alîkarî dike ku çira ji bo me hemûyan vêketî bimîne 💛
 >

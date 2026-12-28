@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 支援 100 種語言，清理規則更安全，大型媒體庫更快。** 硬碟或媒體伺服器連不上時，清理規則會先等著，什麼都不刪。大型媒體庫開啟和捲動都更快了，新的索引器網站現在也會自動出現。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.19: 講評音軌不再算作你的語言。** 手動匯入時，即使只有季的上一層資料夾帶有劇名，也能找到這部劇；挪威文和丹麥文名稱能對上各自的電影；沒有音樂的伺服器不再下載音樂封面。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >

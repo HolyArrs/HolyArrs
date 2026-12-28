@@ -1,7 +1,7 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import type { HeldBetter } from '#lib/mediafiles/index.ts';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { fileGone, fileHere, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { tick } from 'svelte';
 import { pickTab, readTab, visibleTabs, type TitleTab, type TitleTabItem } from '#lib/ui/title-tabs.ts';
@@ -90,11 +90,11 @@ export function createOwnedTitle() {
 		}
 		let busyAction = $state('');
 		const ownFiles = $derived((owned?.slots ?? []).filter((x) => x.file));
-		const ownBadges = $derived(qualityBadges(owned?.show_files ?? ownFiles.map((x) => x.file)));
+		const ownBadges = $derived(qualityBadges(owned?.show_files ?? (ownFiles.some(fileHere) ? ownFiles.filter(fileHere) : ownFiles).map((x) => x.file)));
 		const ownDownload = $derived((owned?.slots ?? []).find((x) => x.download?.active || x.state === 'downloading' || x.state === 'importing'));
 		const ownFailed = $derived((owned?.slots ?? []).some((x) => x.state === 'failed') || (owned?.show?.failed ?? 0) > 0);
 		// One state for the hero button and the status line: have, downloading, failed, missing.
-		const ownState = $derived.by((): { kind: 'have' | 'downloading' | 'failed' | 'missing'; label: string; reason?: string } => {
+		const ownState = $derived.by((): { kind: 'have' | 'downloading' | 'failed' | 'missing'; label: string; reason?: string; gone?: boolean; guarded?: boolean } => {
 			const o = owned;
 			if (!o) return { kind: 'missing', label: '' };
 			if (o.show) {
@@ -104,7 +104,7 @@ export function createOwnedTitle() {
 				return showOwnedWords(sh);
 			}
 			if (ownDownload) return { kind: 'downloading', label: ownDownload.download ? t('discover.titleOwned.downloadingPercent', { percent: Math.floor(Math.min(Math.max(ownDownload.download.progress, 0), 1) * 100) }) : t('discover.titleOwned.downloading') };
-			if (ownFiles.length) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+			if (ownFiles.some(fileHere)) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
 			// Finished in hands-off mode: the file stays in the Downloader.
 			if ((o.slots ?? []).some(leftInDownloader)) return { kind: 'have', label: t('discover.titleOwned.downloaded') };
 			// A copy that is stuck or waits on a person says so, with the server's reason: never "Not downloaded yet".
@@ -113,7 +113,14 @@ export function createOwnedTitle() {
 			const failedSlot = (o.slots ?? []).find((x) => x.state === 'failed' && x.reason);
 			if (failedSlot) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed'), reason: serverWords(failedSlot.reason) };
 			if (ownFailed) return { kind: 'failed', label: t('discover.titleOwned.downloadFailed') };
-			return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
+			// Its file was deleted from disk; a protected copy is never looked for again.
+			const goneFiles = ownFiles.filter(fileGone);
+			if (goneFiles.length) return { kind: 'missing', label: t('mediafiles.state.missingFile'), gone: true, guarded: goneFiles.every((x) => x.file?.Protected) };
+			// A new copy is looked for in place of a file that is gone.
+			const trying = ownFiles.find((x) => x.state === 'searching' || x.state === 'chosen');
+			// A found release that waits (a delay, an indexer's pick limit) says why.
+			const held = (o.slots ?? []).find((x) => x.state === 'held' && x.reason);
+			return { kind: 'missing', label: trying ? serverWords(trying.state_label) : t('discover.titleOwned.notDownloaded'), reason: held ? serverWords(held.reason) : undefined };
 		});
 		async function ownRun(what: 'search' | 'refresh' | 'keep') {
 			const o = owned;

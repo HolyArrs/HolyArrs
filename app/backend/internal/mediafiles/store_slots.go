@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"log"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -179,6 +180,19 @@ func NotSentSlots(ctx context.Context, q database.Lister) ([]NotSentSlot, error)
 		out = append(out, s)
 	}
 	return out, rows.Err()
+}
+
+// LimitWords are in the reason of every Slot that waits only because an
+// indexer has no pick left; nothing else a held Slot says holds them.
+const LimitWords = " is at its pick limit: "
+
+// LimitWaitSQL picks those Slots, read as s. One a release policy holds since
+// has no time to try again and is not one of them.
+const LimitWaitSQL = "s.state = 'held' AND s.next_try_at IS NOT NULL AND s.last_reason LIKE '%" + LimitWords + "%'"
+
+// WaitsForLimit is LimitWaitSQL for a Slot already read.
+func WaitsForLimit(s Slot) bool {
+	return s.State == SlotHeld && s.NextTryAt != nil && s.LastReason != nil && strings.Contains(*s.LastReason, LimitWords)
 }
 
 // SlotNotSent says the Slot is still wanted after a lost send: its last reason

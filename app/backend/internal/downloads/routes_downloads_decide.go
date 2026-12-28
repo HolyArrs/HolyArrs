@@ -99,6 +99,8 @@ func (a *Web) importDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	err := a.Manager().ImportAgain(r.Context(), id, actor(r))
 	switch {
+	case errors.Is(err, errNoAnswer):
+		webserver.Fail(w, http.StatusBadGateway, err.Error())
 	case errors.Is(err, database.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		webserver.Fail(w, http.StatusNotFound, "no such download")
 	case errors.Is(err, ErrNotWaiting):
@@ -179,10 +181,12 @@ func why(reason string) string {
 		strings.Contains(reason, "RAR file"), strings.Contains(reason, "archive file"), strings.HasPrefix(reason, "Packed in "), strings.HasPrefix(reason, "Not enough free space to unpack"),
 		// The file was refused in place of the copy, or its edition was not settled (importer/upgrade.go, copyfacts.go).
 		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "), strings.HasPrefix(reason, "file and release name disagree about the edition"),
+		// The file is not the whole movie (importer/split_movie.go).
+		strings.HasPrefix(reason, "the movie came in "),
 		// The files arrived and a check held them for a person (importer/check.go, unread_reason.go, copyfacts.go, file_checks.go), or reading them took too long.
 		strings.HasPrefix(reason, importer.ReviewHeldPrefix), strings.HasPrefix(reason, "HolyArrs refused "), reason == importer.SlowReadWhy,
 		strings.HasPrefix(reason, "inspected audio does not establish"), strings.HasPrefix(reason, "the first audio track is "),
-		reason == "the file holds no video track", strings.HasPrefix(reason, "it plays "):
+		reason == "the file holds no video track", reason == "the file holds no audio track", strings.HasPrefix(reason, "it plays "):
 		return "conflict"
 	case strings.HasPrefix(reason, "no ") && strings.HasSuffix(reason, " Downloader is set up"), reason == "automatic downloads are off", reason == ErrOutsideTorrent.Error():
 		// A new search found Releases that nothing takes (sources/no_downloader.go), or the Downloader holds the torrent outside HolyArrs.
@@ -291,7 +295,7 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 					if name == "" {
 						name = filepath.Base(relPath)
 					}
-					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, mediafiles.File{ReleaseName: &relName, Group: &grp}.ReleaseGroup())
 					out[i].Copy = &c
 				}
 			}

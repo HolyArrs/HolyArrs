@@ -493,12 +493,13 @@ func reviveArtistTx(ctx context.Context, tx *sql.Tx, id int64, t *mediafiles.Tit
 // artistPicture finds an artist's picture and keeps it as the artist's
 // artwork. Nothing found, or the picture source down, changes nothing and
 // fails nothing.
-func (s *Service) artistPicture(ctx context.Context, titleID int64, mbid string, by domain.Actor) {
+func (s *Service) artistPicture(ctx context.Context, t mediafiles.Title, by domain.Actor) {
+	mbid := t.SourceIDs["musicbrainz"]
 	if s.Artwork == nil || !metadata.ValidMBID(mbid) {
 		return
 	}
-	if name := s.artistPoster(ctx, titleID, mbid); name != "" {
-		s.fillArt(ctx, titleID, mbid, name, by)
+	if name := s.artistPoster(ctx, t.ID, mbid); name != "" {
+		s.fillArt(ctx, t, mbid, name, by)
 	}
 }
 

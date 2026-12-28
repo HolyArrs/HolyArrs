@@ -112,6 +112,8 @@ export default defineConfig({
 		{ name: 'subtitles', testMatch: '**/subtitles/subtitles.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['shows'] },
 		// Several Versions per show: add a show with a 4K Version, both Versions searched with their own pack, History names the Version, change, add and remove Versions, a busy Version stays, a phone.
 		{ name: 'showversions', testMatch: '**/shows/show-versions.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['shows', 'downloaders'] },
+		// Main's files deleted, then Main removed: the 4K Version takes over, for a movie and for a show on a phone.
+		{ name: 'removemain', testMatch: '**/mediafiles/remove-main-version.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Parts: Requests and Music turned off hide their menu entries and Settings tiles, a direct link says the part is off, its routes answer 409, and on again everything is back.
 		{ name: 'parts', testMatch: '**/whole-app/parts.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Move from other apps: read a fake old Radarr and Seerr, the plan with a suggested path rule, a dry run, the move and its report, a second try adds nothing, undo, a phone and accessibility.
@@ -121,6 +123,8 @@ export default defineConfig({
 		// The rest of the app frame: signed-in devices, This app, Schedules, the log viewer, the API page and the update notice; a phone and accessibility.
 		// The whole app under a URL base behind a reverse proxy: its own HolyArrs, no other project needed.
 		{ name: 'urlbase', testMatch: '**/whole-app/urlbase.spec.ts', use: { ...devices['Desktop Chrome'] } },
+		// Live news replaces the open record with a fresh copy: scroll, ticks, open panels and questions stay.
+		{ name: 'liverefresh', testMatch: '**/whole-app/live-refresh.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'schedules', testMatch: '**/health/schedules.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'copychoices', testMatch: '**/whole-app/copy-choices.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore memory: heap, DOM nodes and listeners back to the start after 20 Home, Explore and title rounds.

@@ -33,6 +33,19 @@ func TestWhyCountsUnpackReasonsAsAStuckImport(t *testing.T) {
 	}
 }
 
+// Half a movie, or a file of another length, arrived and waits for a person.
+func TestWhyCountsAMovieInPartsAsAStuckImport(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		"the movie came in 2 files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
+		"it plays 49 min but the title runs 98 min; check it is the right one",
+	} {
+		if got := why(r); got != "conflict" {
+			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
 // A file that matched but could not be placed waits for a person with its own
 // plain line, never as "ran out of Releases".
 func TestWhyCountsPlacingReasonsAsAStuckImport(t *testing.T) {
@@ -120,6 +133,7 @@ func TestWhyOfEveryReviewReason(t *testing.T) {
 			"the copy in place is protected; choose another Version for an upgrade",
 			"the new edition differs from the copy in place; choose another Version",
 			"the file holds no video track",
+			"the file holds no audio track",
 			"it plays 12 min but the title runs 116 min; check it is the right one",
 			"the first audio track is FR, not the title's EN",
 			// The files could not be read, matched or placed (importer/place_why.go, files_pending.go, unread_reason.go).

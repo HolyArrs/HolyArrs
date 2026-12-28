@@ -57,6 +57,15 @@ func ImportSettled(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 	return ok, err
 }
 
+// SlotsUnfilled says whether one of a download's Slots still has no file and
+// was not removed or rejected, whatever its newest import says: the download
+// may hold the only file for it.
+func SlotsUnfilled(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, "SELECT EXISTS ("+unfilledSlotsSQL+")", downloadID, slotList(slotIDs)).Scan(&ok)
+	return ok, err
+}
+
 // ImportRefused reports whether the newest import of the download refused
 // it, no import of it placed a file or was cut short placing one, and
 // nothing about it is at work, waiting for a person, or an episode of a pack

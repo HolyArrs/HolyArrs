@@ -161,7 +161,7 @@ func (l *Linker) siloTell(ctx context.Context, m domain.MediaServer, us []Update
 	var first error
 	for _, u := range us {
 		p := u.Path
-		if u.Change == Deleted && !u.Flat { // a flat root is not gone, only a file in it
+		if (u.Change == Deleted || u.Left) && !u.Flat { // a flat root is not gone, only a file in it
 			p = path.Dir(strings.TrimRight(strings.ReplaceAll(p, `\`, "/"), "/"))
 		}
 		// A bare drive ("D:") or the root would scan everything.

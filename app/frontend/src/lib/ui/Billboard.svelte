@@ -152,8 +152,10 @@
 
 	// A picture still not in after a while (a slow server): the title's name shows in its place, never an empty box; the picture still replaces it when it loads.
 	let artSlow = $state(false);
+	// Only another picture starts over: the same one in a fresh list would never load again, and the trailer waits for it.
+	const picture = $derived(pictures[0]);
 	$effect(() => {
-		void pictures[0];
+		void picture;
 		artLoaded = false;
 		artFailed = false;
 		artSlow = false;

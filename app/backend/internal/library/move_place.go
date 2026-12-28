@@ -291,3 +291,19 @@ func readNotes(saved map[string]any) *moveNotes {
 	}
 	return r.Notes
 }
+
+// movedData is what the event of a finished move carries. With files moved it
+// names the folder they left, which nothing in the Library points at any more:
+// media servers are told of it from here. After a cut-off the plans can be
+// empty, and the notes still know it.
+func movedData(plans []MovePlan, before *moveNotes, moved int) map[string]any {
+	data := map[string]any{"plans": plans}
+	switch {
+	case moved == 0:
+	case len(plans) > 0:
+		data["old_folder"] = plans[0].FromDir
+	case before != nil:
+		data["old_folder"] = before.Plan.FromDir
+	}
+	return data
+}

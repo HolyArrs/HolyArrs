@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -124,14 +125,62 @@ func channelCount(words string) float64 {
 	return n
 }
 
-// extraWords mark a commentary, a description for the blind or a music-only
-// track in a track's name.
-var extraWords = []string{"commentary", "description", "descriptive", "kommentar", "commentaire", "comentario", "commento",
-	"deskription", "isolated score"}
+// commentaryWord is the word for a commentary in the languages we know it in.
+const commentaryWord = `(commentar(y|ies)|kommentar|commentaire|commentaar|coment[aá]rio|comment[oi]\b)`
+
+// commentaryName finds a commentary by its track's name, and notCommentary a
+// name that says the track has none, such as "Without Director's Commentary".
+var (
+	commentaryName = regexp.MustCompile(commentaryWord)
+	notCommentary  = regexp.MustCompile(`\b(no|non|without|ohne|sans|sin|sem|senza)[ -]((director['’]?s?|audio) )?` + commentaryWord)
+)
+
+// extraWords mark a description for the blind or a music-only track in a
+// track's name.
+var extraWords = []string{"description", "descriptive", "deskription", "isolated score"}
+
+// commentary says an audio track is a commentary, by the file's own mark or
+// by its name.
+func commentary(t Track) bool {
+	n := strings.ToLower(t.Name)
+	return t.Commentary || commentaryName.MatchString(n) && !notCommentary.MatchString(n)
+}
 
 // ExtraAudio says an audio track is a commentary, a description for the
-// blind or the music alone, by its name: none is the film's own sound.
+// blind or the music alone: none is the film's own sound.
 func ExtraAudio(t Track) bool {
 	n := strings.ToLower(t.Name)
-	return slices.ContainsFunc(extraWords, func(w string) bool { return strings.Contains(n, w) })
+	return commentary(t) || slices.ContainsFunc(extraWords, func(w string) bool { return strings.Contains(n, w) })
+}
+
+// FilmAudio is the audio tracks that say which languages a video is in: all
+// but its commentaries, or all of them when it has nothing else. The file's own
+// mark is proof; a name alone is not: on a match, "English Commentary" next to
+// the stadium's sound is the main one. So a track only named so counts until
+// another one names a language.
+func FilmAudio(tracks []Track) []Track {
+	var all, unmarked, film []Track
+	known := false
+	for _, t := range tracks {
+		if t.Kind != "audio" {
+			continue
+		}
+		all = append(all, t)
+		if t.Commentary {
+			continue
+		}
+		unmarked = append(unmarked, t)
+		if !commentary(t) {
+			film = append(film, t)
+			_, ok := normalizeLanguage(t.Language)
+			known = known || ok && !t.Untagged
+		}
+	}
+	switch {
+	case known:
+		return film
+	case len(unmarked) > 0:
+		return unmarked
+	}
+	return all
 }
