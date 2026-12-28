@@ -20,6 +20,12 @@ var (
 	// rePartNumber is the part number at the end of the name of an episode
 	// in parts: "(1)", "(Part 1)", "Part 1", "Pt. 2", "Part I", "Part One".
 	rePartNumber = regexp.MustCompile(`(?i)[\s,:;-]*(?:\(\s*(?:(?:part|pt\.?)\s*)?([0-9]{1,2}|[ivx]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\s*\)|\b(?:part|pt\.?)\s*([0-9]{1,2}|[ivx]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten))\s*$`)
+	// reEpisodePart is a part number written as an episode of the story
+	// before it: "Imaginationland, Episode II". The mark between them keeps
+	// "Episode 2" and "The Lost Episode 2" the names they are.
+	reEpisodePart = regexp.MustCompile(`(?i)\s*[,:;(-]\s*episode\s+([0-9]{1,2}|[ivx]{1,5}|one|two|three|four|five|six|seven|eight|nine|ten)\s*\)?\s*$`)
+	// reRomanEnd is a Roman numeral ending a name: "Dreamland II".
+	reRomanEnd = regexp.MustCompile(`(?i)[\s,:;-]+([ivx]{1,5})$`)
 	// rePlaceholder is an episode name that names no episode in letters
 	// and digits: a stand-in a source uses before the real name is known.
 	rePlaceholder = regexp.MustCompile(`^(?:tba|tbd|tbc|tobeannounced|untitled|episode\d*|ep\d+|folge\d+|\d+)$`)
@@ -58,7 +64,15 @@ func FormOf(s string) NameForm {
 	if m := rePartNumber.FindStringSubmatchIndex(s); m != nil {
 		word := s[max(m[2], m[4]):max(m[3], m[5])]
 		if n := PartValue(word); n > 0 {
-			f.Part, f.Base = n, PlainTitle(s[:m[0]])
+			base := s[:m[0]]
+			if r := reRomanEnd.FindStringSubmatchIndex(base); r != nil && PartValue(base[r[2]:r[3]]) == n {
+				base = base[:r[0]] // "Dreamland II (2)" gives its part twice
+			}
+			f.Part, f.Base = n, PlainTitle(base)
+		}
+	} else if m := reEpisodePart.FindStringSubmatchIndex(s); m != nil {
+		if n, base := PartValue(s[m[2]:m[3]]), PlainTitle(s[:m[0]]); n > 0 && base != "" {
+			f.Part, f.Base = n, base
 		}
 	}
 	return f
@@ -112,12 +126,10 @@ func (f NameForm) Agrees(e NameForm) bool {
 		return false
 	case f.Part > 0 && e.Part > 0 && f.Part != e.Part:
 		return false
-	case f.Cut && e.Cut && f.Plain == e.Plain: // "If..." is that episode's name
+	case f.Plain == e.Plain: // also "If...", when that is the whole name
 		return true
 	case f.Cut:
 		return len(f.Plain) >= minCut && strings.HasPrefix(e.Plain, f.Plain)
-	case f.Plain == e.Plain:
-		return true
 	case f.Part > 0 || e.Part > 0:
 		return f.Base != "" && f.Base == e.Base
 	}

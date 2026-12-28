@@ -169,6 +169,30 @@ func namesOf(t string) fileNames {
 	return n
 }
 
+// noNames says neither side names the episodes set: the source gives each
+// a stand-in ("Episode 3", "100", "TBA"), and so does the file, the same one
+// or one that gives no other episode's number. Sonarr writes the stand-in
+// into the file name, so nothing there speaks against the numbers.
+func (x *episodeIndex) noNames(set []int, names fileNames) bool {
+	titles := names.forCount(len(set))
+	if len(set) == 0 || len(titles) != len(set) {
+		return false
+	}
+	for j, i := range set {
+		f, e := titles[j].Plain, x.eps[i]
+		if x.names[i].Plain != "" {
+			return false
+		}
+		if f == plainTitle(e.Name) {
+			continue
+		}
+		if n := standInNumber(f); sourceForm(f).Plain != "" || n >= 0 && n != e.Number {
+			return false
+		}
+	}
+	return true
+}
+
 func (n fileNames) any() bool { return n.Whole.Plain != "" }
 
 // forCount is the names to set against k episodes: the parts, when there

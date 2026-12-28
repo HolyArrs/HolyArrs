@@ -325,6 +325,9 @@ func (x *episodeIndex) byAirDay(found, picked []mediafiles.EpisodeRef, day strin
 	if !names.any() || x.tvdb && len(picked) == 1 && x.names[picked[0].ItemID-1].Plain == "" {
 		return byDay(checkNumber)
 	}
+	if x.noNames(set, names) {
+		return byDay(checkNumber)
+	}
 	if slices.ContainsFunc(set, func(i int) bool { return x.names[i].Plain == "" }) {
 		// Sources may date an episode a day apart; with no name here to
 		// check the file's against, the day alone places nothing.
@@ -471,7 +474,7 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		if byName, _ := x.byTitle(names, k); byName != nil {
 			return fileMatch{idx: byName, check: checkByName}
 		}
-		if i := slices.IndexFunc(sets, func(s []int) bool { return trusted && x.sameStandIn(s, names) }); i >= 0 {
+		if i := slices.IndexFunc(sets, func(s []int) bool { return trusted && x.noNames(s, names) }); i >= 0 {
 			return fileMatch{idx: sets[i], check: checkNumber}
 		}
 		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
@@ -485,9 +488,6 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 			return fileMatch{idx: byName, check: checkByName}
 		case many:
 			return fileMatch{check: checkDisagree, why: fmt.Sprintf("%s, name says %q, and more than one episode has that name; place it by hand", says, names.text)}
-		case slices.ContainsFunc(sets, func(s []int) bool { return x.samePart(s, names) }):
-			i := slices.IndexFunc(sets, func(s []int) bool { return x.samePart(s, names) })
-			return fileMatch{idx: sets[i], check: checkAgree}
 		case len(sets) > 0 && trusted && !x.near(names, slices.Concat(sets...)):
 			// The name is no episode's (another language, an edited title):
 			// only another episode's name speaks against the numbers.

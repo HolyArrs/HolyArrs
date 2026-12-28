@@ -101,9 +101,36 @@ func TestMapEpisodeFilesNumberNamesStrict(t *testing.T) {
 			"Lab Show - S07E08 - 101 WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
 		{"a real name over a stand-in", numberNamed(1, map[int]string{2: "Episode 2"}), map[string]fileWant{
 			"Lab Show - S01E02 - The Real Name WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
-		{"two other episodes carry the file's very name", numberNamed(1, map[int]string{10: "Dawn (2)", 11: "Dawn II (2)", 12: "Dawn II (2)"}), map[string]fileWant{
-			"Lab Show - S01E10 - Dawn II (2) WEBDL-1080p.mkv": {check: checkDisagree, why: "more than one episode has that name"}}},
+		{"a stand-in with another number than the episode's", numberNamed(1, map[int]string{3: "TBA"}), map[string]fileWant{
+			"Lab Show - S01E03 - Episode 4 WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
+		{"one real name beside a stand-in in a double episode", numberNamed(1, map[int]string{1: "Episode 1", 2: "Episode 2"}), map[string]fileWant{
+			"Lab Show - S01E01-E02 - Episode 1 + The Real Name WEBDL-1080p.mkv": {why: "gives that episode no name to check it by"}}},
+		{"another file of the season says its numbers are off", numberNamed(1, map[int]string{1: "Episode 1", 2: "Harbour Lights", 3: "Winter Garden"}), map[string]fileWant{
+			"Lab Show - S01E01 - Episode 1 WEBDL-1080p.mkv":     {why: whyNumbersAlone},
+			"Lab Show - S01E02 - Winter Garden WEBDL-1080p.mkv": {eps: []string{"S01E03"}, check: checkByName}}},
 	} {
 		t.Run(c.name, func(t *testing.T) { checkMapped(t, c.show, "aired", c.want) })
 	}
+}
+
+// A file saved while the episode had no name yet carries another stand-in
+// than the source gives now.
+func TestMapEpisodeFilesOtherStandIn(t *testing.T) {
+	for source, files := range map[string][]string{
+		"Episode 3": {"TBA", "TBD", "Folge 3", "3"},
+		"TBA":       {"Episode 3", "TBD"},
+	} {
+		for _, file := range files {
+			t.Run(file+" for "+source, func(t *testing.T) {
+				checkMapped(t, numberNamed(2, map[int]string{3: source}), "aired", map[string]fileWant{
+					"Lab Show - S02E03 - " + file + " WEBDL-1080p.mkv": {eps: []string{"S02E03"}, check: checkNumber}})
+			})
+		}
+	}
+	t.Run("a daily show", func(t *testing.T) {
+		sh := dailyLab()
+		sh.Episodes[1].Name = "Episode 2"
+		checkMapped(t, sh, "daily", map[string]fileWant{
+			"Daily Lab - 2024-01-05 - TBA [WEBDL-1080p].mkv": {eps: []string{"S29E02"}, check: checkNumber}})
+	})
 }
