@@ -215,3 +215,38 @@ test('Plex plays are counted per library, and the Library filter narrows the his
 		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
 	}
 });
+
+test('Playback asks nothing while its tab is hidden, and once with today\'s dates on coming back', async ({ page }) => {
+	await signIn(page, owner());
+	await page.clock.install({ time: new Date('2027-01-10T23:58:00Z') });
+	const asked: URL[] = [];
+	let slow = false;
+	await page.route('**/api/v1/media-servers/playback-sources', (r) => r.fulfill({ json: { media_servers: [{ id: 1, name: 'Plex', kind: 'plex' }] } }));
+	await page.route('**/api/v1/media-servers/1/playback?**', (r) => {
+		asked.push(new URL(r.request().url()));
+		if (slow) return;
+		return r.fulfill({ json: { enabled: true, stale: false, last_seen_at: null, active: [], history: [], people: [], libraries: [], plays: 0, watch_ms: 0, viewers: 0, methods: [], top_titles: [], top_viewers: [], top_libraries: [], days: [] } });
+	});
+	const show = (hidden: boolean) => page.evaluate((h) => {
+		Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
+		document.dispatchEvent(new Event('visibilitychange'));
+	}, hidden);
+	await page.goto('/activity/playback');
+	await page.getByRole('radio', { name: '7 days' }).click();
+	await expect.poll(() => asked.at(-1)?.searchParams.get('through')).toBe('2027-01-10');
+
+	await show(true);
+	const before = asked.length;
+	await page.clock.runFor(5 * 60_000);
+	expect(asked.length).toBe(before);
+	slow = true;
+	await show(false);
+	await expect.poll(() => asked.length).toBe(before + 1);
+	expect(asked.at(-1)?.searchParams.get('through')).toBe('2027-01-11');
+
+	// That answer is still on its way: leaving and coming back waits for it.
+	await show(true);
+	await show(false);
+	await page.clock.runFor(6_000);
+	expect(asked.length).toBe(before + 1);
+});

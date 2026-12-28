@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -328,6 +328,7 @@ describe('serverWords and a Release language reason (#2053)', () => {
 		speak({ 'server.mediafiles.is-wanted': 'Idioma {language}: deseado' });
 		lang.value = 'es';
 		expect(serverWords('Spanish is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('es')}: deseado`);
+		expect(serverWords('Kurdish (Sorani) is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('ckb')}: deseado`);
 		expect(serverWords('Better quality is wanted')).toBe('Better quality is wanted');
 	});
 
@@ -343,5 +344,21 @@ describe('serverWords and a Release language reason (#2053)', () => {
 			['the file for S02E15 could not be placed: a file appeared at the target.', '<the file for S02E15 could not be placed: <a file appeared at the target>.>'],
 			['Nothing known here.', 'Nothing known here.']
 		]) expect(serverWords(line)).toBe(want);
+	});
+});
+
+describe('lazy server-words compilation', () => {
+	it('does not build RegExp tables on import or in English, and builds on first non-English call', async () => {
+		vi.resetModules();
+		const { lang: freshLang } = await import('./i18n.svelte.ts');
+		const fresh = await import('./server-words.ts');
+		expect(fresh.isServerWordsBuilt()).toBe(false);
+		freshLang.value = 'en';
+		expect(fresh.serverWords('sign in as the owner to manage playback')).toBe('sign in as the owner to manage playback');
+		expect(fresh.isServerWordsBuilt()).toBe(false);
+		freshLang.value = 'fr';
+		freshLang.words = { ...(en as Record<string, string>), 'server.mediaservers.sign-in-as-the-owner-to': 'connectez-vous' };
+		expect(fresh.serverWords('sign in as the owner to manage playback')).toBe('connectez-vous');
+		expect(fresh.isServerWordsBuilt()).toBe(true);
 	});
 });

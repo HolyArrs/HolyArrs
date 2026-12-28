@@ -83,6 +83,8 @@ type Engine struct {
 	Proxy         *Proxy
 	// HTTP fetches lists and files; nil uses a client with a timeout.
 	HTTP *http.Client
+	// agent, when set, is the User-Agent of this engine's fetches.
+	agent string
 	// BlockEvery is the blocklist check interval; 0 means DefaultBlockEvery.
 	BlockEvery time.Duration
 	// Replay lists the history events of the given plugin event names with

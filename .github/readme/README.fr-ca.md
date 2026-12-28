@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: pages pour téléphone plus propres, décompression plus sûre.** Les boutons de plugiciels, les boutons de tri, la liste de musique et la bande-annonce d'Explorer s'adaptent mieux aux téléphones, et les téléchargements attendent de l'espace libre avant la décompression. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.16: 100 langues, des règles de nettoyage plus sûres et de grandes bibliothèques plus rapides.** Quand un disque ou un serveur multimédia n'est pas accessible, les règles de nettoyage attendent et ne suppriment rien. Les grandes bibliothèques s'ouvrent et défilent plus vite, et les nouveaux indexeurs apparaissent maintenant tout seuls dans l'application. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >

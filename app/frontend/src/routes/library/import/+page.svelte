@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { startWidth } from '#lib/ui/box-width.ts';
 	import Words from '#lib/ui/Words.svelte';
 	import Isolated from '#lib/ui/Isolated.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -11,10 +12,8 @@
 	import Field from '#lib/ui/Field.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { reaskWhileFilling } from '#lib/music/index.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
-	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
-	import type { LookupArtist } from '#lib/music/index.ts';
+	import { ImportList, ImportToolbar, adoptInParts, askThrough, canAdopt, cutFromJobs, cutKeyOf, cutsGone, findCut, findKept, holdWhile, importKey, itemsAreFiles, foldersThenNotes, jobForgotten, notesThenLocks, scansGone, staleCuts, keepAsking, partEnd, lookFail, quiet, scanEnd, scanFromFirstLeft, throughNow, type Cut, type PartResult, LibraryToolPage, PosterLightbox, TidyFolders, choices, fileName, findFolders, finished, followJob, throughJobs, scanCount, waitOf, lookupIdHint, lookupMatches, matchKey, canTick, pickedOf, readImportView, showIdOf, sortFolders, startPicks, statusCounts, statusLabel, tickCounts, type AdoptCandidate, type AdoptPlan, type AdoptResult, type ImportFilter, type ImportView, type JobView, type Named } from '#lib/mediafiles/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -23,9 +22,8 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { views as savedViews } from '#lib/core/views.svelte.ts';
-	import type { LibraryFolder, LookupMovie } from '#lib/core/types.ts';
+	import type { LibraryFolder } from '#lib/core/types.ts';
 	import { unit } from '#lib/mediafiles/index.ts';
-	import type { LookupShow } from '#lib/core/types.ts';
 	import { appLocale, ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { seasonChoices } from '#lib/shows/index.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -206,7 +204,7 @@
 	let view = $state<ImportView>(readImportView(savedViews.get('library.import.view')));
 	let posterSize = $state<PosterSize>('m');
 	let density = $state<Density>('large');
-	let planWidth = $state(1000);
+	let planWidth = $state(startWidth());
 	const phone = $derived(planWidth < 640);
 	$effect(() => {
 		posterSize = loadPosterSize(myId, undefined, 'import');
@@ -434,23 +432,9 @@
 		looking = true;
 		lookError = '';
 		try {
-			if (kind === 'music') {
-				const ask = () => api.get<{ artists: LookupArtist[]; pending?: boolean }>(`/artists/lookup?term=${encodeURIComponent(term.trim())}`);
-				// A name never searched before answers "pending" while the search runs: ask again quietly.
-				const artists = (await reaskWhileFilling(await ask(), ask, () => {})).artists;
-				found = artists.map((a) => ({ key: `mbid:${a.mbid}`, name: a.disambiguation ? `${a.name} (${a.disambiguation})` : a.name, poster: a.image, title_id: a.title_id }));
-				if (!found.length) lookError = t('library.import.nothingFound', { id: 'mbid:<id>' });
-			} else if (kind === 'show') {
-				const shows = (await api.get<{ shows: LookupShow[] }>(`/shows/lookup?term=${encodeURIComponent(term.trim())}`)).shows;
-				found = shows.map((s) => ({ key: showIdOf(s), name: s.name, year: s.year, poster: s.poster, title_id: s.title_id })).filter((s) => s.key);
-				if (!found.length) lookError = t('library.import.nothingFound', { id: 'tvdb:<id>' });
-			} else {
-				const m = term.trim().match(/^(.*?)\s+\(?((?:19|20)\d\d)\)?$/);
-				const ask = m ? `term=${encodeURIComponent(m[1])}&year=${m[2]}` : `term=${encodeURIComponent(term.trim())}`;
-				const movies = (await api.get<{ movies: LookupMovie[] }>(`/titles/lookup?${ask}`)).movies;
-				found = movies.map((x) => ({ key: x.ids.tmdb ?? '', name: x.name, year: x.year, poster: x.poster, title_id: x.title_id })).filter((x) => x.key);
-				if (!found.length) lookError = t('library.import.nothingFound', { id: 'tmdb:<id>' });
-			}
+			const of = kind === 'music' ? 'artist' : kind;
+			found = (await lookupMatches(of, term)).map((m) => (of === 'movie' ? { ...m, key: m.key.replace('tmdb:', '') } : m));
+			if (!found.length) lookError = t('library.import.nothingFound', { id: lookupIdHint[of] });
 		} catch (err) {
 			lookError = message(err);
 		} finally {
@@ -649,7 +633,7 @@
 			{/if}
 			{#if plan.folders.length}
 				<div class="checkbar" class:held={adopting} bind:clientWidth={planWidth} inert={adopting} aria-busy={adopting}>
-					<ImportToolbar {phone} compact={phone || planWidth < 900} {view} {setView} {sizeItems} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} {filters} bind:filter findLabel={t(importKey('searchFolders', flat))} bind:findOpen hasWords={!!q.trim()}>
+					<ImportToolbar {phone} {view} {setView} {sizeItems} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} {filters} bind:filter findLabel={t(importKey('searchFolders', flat))} bind:findOpen hasWords={!!q.trim()}>
 						{#snippet find()}<DlFind bind:term={q} shown={shown.length} total={plan?.folders.length ?? 0} searchKey="" placeholder={t(importKey('searchFolders', flat))} note={t(importKey(shown.length === 1 ? 'folderCountOne' : 'folderCountMany', flat), { n: shown.length.toLocaleString(appLocale()) })} testid="import-find" />{/snippet}
 					</ImportToolbar>
 					{#if shown.length}
@@ -663,7 +647,7 @@
 					{/if}
 				</div>
 			{/if}
-			<div class="row end">
+			<div class="row end" data-unsaved={picks.length > 0 || undefined}>
 				{#if kind === 'show' && !lookOnly}
 					<Field id="import-seasons" style="flex: 1 1 100%" label={t('requests.addShow.seasons')} hint={importSeasons.find(([v]) => v === seasonsAll)?.[2]}>
 						<select id="import-seasons" class="input" bind:value={seasonsAll} disabled={adopting} aria-describedby="import-seasons-hint" data-testid="import-seasons">

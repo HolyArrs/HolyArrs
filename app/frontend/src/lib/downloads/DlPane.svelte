@@ -22,7 +22,7 @@
 	import { to } from '../core/paths.ts';
 	import { percent } from '../core/format.ts';
 	import { sheetIn, sheetOut } from '../core/transitions.ts';
-	import type { Decision, DownloadRow, TitleView } from '../core/types.ts';
+	import type { Decision, DownloadRow } from '../core/types.ts';
 
 	const isPaused = (r: DownloadRow | undefined) => r?.state === 'paused';
 	type ClientAction = 'pause' | 'resume' | 'top' | 'recheck' | 'reannounce' | 'retry';
@@ -34,7 +34,7 @@
 		ontab: (id: number, tab: PaneTab) => void;
 		pane: PaneDetail;
 		importOf: Map<number, ImportRecord>;
-		titles: Map<number, TitleView>;
+		titles: Map<number, string>;
 		titlesReady: boolean;
 		watch: boolean;
 		busy: number;
@@ -343,11 +343,11 @@
 		.pb { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
 		.pb .big { width: 56px; height: 84px; border-radius: var(--r-poster); }
 		.pb .big.square { height: 56px; }
-		.pt { flex-basis: 100%; }
+		.pt { flex-basis: calc(100% - 48px); }
 		.phd .pt { order: 0; }
 		.phd .xtabs { order: 1; }
 		.phd .pcl { order: 2; margin-left: auto; }
-		.phd .pcx { order: 2; width: 32px; height: 32px; }
+		.phd .pcx { order: 0; width: 32px; height: 32px; }
 		.pact { order: 3; flex: 1 0 100%; margin-left: 0; flex-wrap: wrap; padding-bottom: 4px; }
 		.pact .xbt { flex-wrap: wrap; }
 		.dpane { height: min(60dvh, calc(100dvh - var(--tabbar, 56px) - env(safe-area-inset-bottom) - 340px), 520px) !important; }

@@ -56,7 +56,7 @@
 			<span class="desc" id="fd-{f.id}">
 				<span class="free">{#if fp[0].trim()}<span class="fw">{fp[0].trim()}</span>{/if}<b>{size.num}</b><small>{size.unit}</small>{#if fp[1]?.trim()}<span class="fw">{fp[1].trim()}</span>{/if}</span>
 				<span class="where"><bdi dir="ltr">{f.path}</bdi></span>
-				{#if f.health_reason && tone(f) !== 'ok' && f.health !== 'no_hardlink'}<span class="why {tone(f)}">{f.health_reason}</span>{/if}
+				{#if !f.other_drive && f.health_reason && tone(f) !== 'ok' && f.health !== 'no_hardlink'}<span class="why {tone(f)}">{f.health_reason}</span>{/if}
 				<span class="foot">
 					<span class="st {tone(f)}"><i></i><span>{health(f)}</span></span>
 					{#if rules.length}<span class="qline"><span class="ql">{t('settings.libraryFolders.quality')}</span> <span class="qv" class:own={qualityValue(f, rules, titleDefaults).own}>{qualityValue(f, rules, titleDefaults).text}</span></span>{/if}
