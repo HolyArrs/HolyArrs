@@ -34,15 +34,16 @@ type TidyFile struct {
 }
 
 // TidyMove is one loose movie: its video and the files named after it
-// (subtitles, .nfo, pictures). Problem says why it cannot move.
+// (subtitles, .nfo, pictures), and its trailers, samples and other extras,
+// which keep their own names. Problem says why it cannot move.
 type TidyMove struct {
 	TidyFile
 	Name    string     `json:"name"`
 	Year    int        `json:"year"`
 	Files   []TidyFile `json:"files"`
 	Problem string     `json:"problem,omitempty"`
-	// Why is the kind of problem: exists, two or has_movie; Path is the
-	// file or folder it is about.
+	// Why is the kind of problem: exists, two, has_movie or no_movie (an
+	// extra whose movie is not a loose file there); Path is the file or folder it is about.
 	Why  string `json:"why,omitempty"`
 	Path string `json:"path,omitempty"`
 }
@@ -99,8 +100,8 @@ func LooseMovieCount(root string, folders []string, kept tidyKept) int {
 	for _, f := range folders {
 		ents, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(f)))
 		if err == nil {
-			n += looseMovies(slices.DeleteFunc(ents, func(e os.DirEntry) bool {
-				return strings.HasPrefix(e.Name(), ".") || kept.holds(path.Join(f, e.Name()))
+			n += looseMovies(slices.DeleteFunc(slices.Clone(ents), func(e os.DirEntry) bool {
+				return strings.HasPrefix(e.Name(), ".") || kept.holds(path.Join(f, e.Name())) || looseExtra(e, ents)
 			}))
 		}
 	}
@@ -177,32 +178,35 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 		}
 		var videos, extras, others []string
 		for _, e := range ents {
-			n := e.Name()
-			if e.IsDir() || strings.HasPrefix(n, ".") {
+			if e.IsDir() || strings.HasPrefix(e.Name(), ".") {
 				continue
 			}
-			if !videoExt[strings.ToLower(filepath.Ext(n))] {
-				others = append(others, n)
-			} else if sampleName(n) || MovieExtra(n) {
-				extras = append(extras, n)
+			if !videoExt[strings.ToLower(filepath.Ext(e.Name()))] {
+				others = append(others, e.Name())
+			} else if looseExtra(e, ents) {
+				extras = append(extras, e.Name())
 			} else {
-				videos = append(videos, n)
+				videos = append(videos, e.Name())
 			}
 		}
-		allVideos := append(append([]string(nil), videos...), extras...)
-		owner := companionsOf(allVideos, others)
-		extrasByFolder := map[string][]string{}
+		owner := companionsOf(slices.Concat(videos, extras), others)
+		// A movie's extras, by its title and year, until a move takes them.
+		movies, extrasOf := map[string]bool{}, map[string][]string{}
+		for _, v := range videos {
+			movies[movieKey(kept.key(v))] = true
+		}
 		for _, x := range extras {
-			if _, ok := owned[FolderKey(path.Join(rel, x), fold)]; ok {
-				continue
+			from, key := path.Join(rel, x), movieKey(kept.key(x))
+			switch {
+			case kept.holds(from):
+			case key == "":
+				p.Unmatched = append(p.Unmatched, from)
+			case movies[key]:
+				extrasOf[key] = append(extrasOf[key], x)
+			default:
+				p.Blocked = append(p.Blocked, TidyMove{TidyFile: TidyFile{From: from}, Files: []TidyFile{},
+					Why: "no_movie", Problem: "this looks like a trailer, sample or extra, and its movie is not a loose file here"})
 			}
-			xBase := strings.TrimSuffix(x, filepath.Ext(x))
-			_, xYear, _, xFolder := tidyFolder(ns, rel, xBase)
-			if xYear == 0 {
-				continue
-			}
-			key := strings.ToLower(xFolder)
-			extrasByFolder[key] = append(extrasByFolder[key], x)
 		}
 		// The plainest name first, so a movie's cuts keep their own names.
 		sort.SliceStable(videos, func(i, j int) bool { return len(videos[i]) < len(videos[j]) })
@@ -212,11 +216,16 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 			if kept.holds(from) {
 				continue
 			}
-			name, year, newBase, folder := tidyFolder(ns, rel, base)
+			name, year := FolderName(base)
 			if year == 0 {
 				p.Unmatched = append(p.Unmatched, from)
 				continue
 			}
+			if !strings.Contains(name, " ") {
+				name = strings.Join(strings.FieldsFunc(name, func(r rune) bool { return r == '.' || r == '_' }), " ")
+			}
+			newBase := mediafiles.Folder(ns, mediafiles.NameFacts{Title: name, Year: year})
+			folder := path.Join(rel, newBase)
 			to := path.Join(folder, newBase+filepath.Ext(v))
 			// A second cut of the same movie keeps its own name in the folder.
 			if taken[strings.ToLower(to)] {
@@ -226,10 +235,9 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 			for _, o := range owner[v] {
 				m.Files = append(m.Files, TidyFile{From: path.Join(rel, o), To: path.Join(folder, newBase+o[len(base):])})
 			}
-			folderKey := strings.ToLower(folder)
-			for _, x := range extrasByFolder[folderKey] {
-				m.Files = append(m.Files, TidyFile{From: path.Join(rel, x), To: path.Join(folder, x)})
-				for _, o := range owner[x] {
+			key := movieKey(kept.key(v))
+			for _, x := range extrasOf[key] {
+				for _, o := range append([]string{x}, owner[x]...) {
 					m.Files = append(m.Files, TidyFile{From: path.Join(rel, o), To: path.Join(folder, o)})
 				}
 			}
@@ -238,11 +246,11 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 				p.Blocked = append(p.Blocked, m)
 				continue
 			}
-			delete(extrasByFolder, folderKey)
+			delete(extrasOf, key)
 			for _, f := range append([]TidyFile{m.TidyFile}, m.Files...) {
 				taken[strings.ToLower(f.To)] = true
 			}
-			taken[folderKey+"/"] = true
+			taken[strings.ToLower(folder)+"/"] = true
 			p.Moves = append(p.Moves, m)
 		}
 	}
@@ -250,16 +258,10 @@ func planTidy(ns mediafiles.NamingSettings, root string, kept tidyKept, flat boo
 	return p
 }
 
-func tidyFolder(ns mediafiles.NamingSettings, rel, base string) (name string, year int, newBase, folder string) {
-	name, year = FolderName(base)
-	if year == 0 {
-		return "", 0, "", ""
-	}
-	if !strings.Contains(name, " ") {
-		name = strings.Join(strings.FieldsFunc(name, func(r rune) bool { return r == '.' || r == '_' }), " ")
-	}
-	newBase = mediafiles.Folder(ns, mediafiles.NameFacts{Title: name, Year: year})
-	return name, year, newBase, path.Join(rel, newBase)
+// looseExtra says a loose video is a trailer, a sample or another extra by its
+// name, as looseGroups reads them, not a movie of its own.
+func looseExtra(e os.DirEntry, ents []os.DirEntry) bool {
+	return MovieExtra(e.Name()) || sampleName(e.Name()) && entrySampleMark(e, ents)
 }
 
 // companionsOf gives each video the other files named after it; a file

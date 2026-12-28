@@ -352,15 +352,15 @@ func TestTidyKeepsExtrasAndSamplesMarked(t *testing.T) {
 		writeFile(t, filepath.Join(lib, "Alien (1979).mkv"), "al")
 		writeFile(t, filepath.Join(lib, "Heat (1995)-trailer.mp4"), "tr")
 
-		if got := LooseMovieCount(lib, []string{""}); got != 1 {
+		if got := LooseMovieCount(lib, []string{""}, tidyKept{}); got != 1 {
 			t.Fatalf("LooseMovieCount = %d, want 1", got)
 		}
 		p, err := PlanTidy(ctx, s.Read(), lf.ID)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(p.Moves) != 0 || len(p.Unmatched) != 0 {
-			t.Fatalf("expected 0 moves with single movie + stray trailer, got %+v", p)
+		if len(p.Moves) != 1 || p.Moves[0].From != "Alien (1979).mkv" || len(p.Moves[0].Files) != 0 || len(p.Unmatched) != 0 {
+			t.Fatalf("expected only Alien to move, got %+v", p)
 		}
 
 		writeFile(t, filepath.Join(lib, "Ronin (1998).mkv"), "rn")
@@ -369,8 +369,8 @@ func TestTidyKeepsExtrasAndSamplesMarked(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(p.Moves) != 2 || len(p.Unmatched) != 0 {
-			t.Fatalf("expected 2 moves and no unmatched, got %+v", p)
+		if len(p.Moves) != 2 || len(p.Unmatched) != 1 || len(p.Blocked) != 1 || p.Blocked[0].Why != "no_movie" {
+			t.Fatalf("expected 2 moves and both trailers listed, got %+v", p)
 		}
 		for _, m := range p.Moves {
 			for _, f := range m.Files {
