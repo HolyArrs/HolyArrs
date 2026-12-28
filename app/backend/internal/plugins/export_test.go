@@ -31,6 +31,9 @@ func KeyForTest(e *Engine, id string) string {
 // KeepForwardingForTest runs the 1.3.0 upgrade step again.
 func KeepForwardingForTest(e *Engine) { e.keepForwarding() }
 
+// LookForFoldersForTest is one look for the folders that were missing.
+func LookForFoldersForTest(e *Engine) { e.startReturned(context.Background()) }
+
 // MayTokenForTest says whether a start here may get an API token.
 func MayTokenForTest(e *Engine) bool { return e.mayToken() }
 

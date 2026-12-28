@@ -309,7 +309,7 @@ func TestDiscography_GrabLimitCountsItOnce(t *testing.T) {
 			exec(t, d.fixture, "UPDATE downloads SET state = 'failed'")
 			d.answer = []string{flac}
 			d.albumJob(t, d.sr, lta, nil)
-			d.wantTracks(t, "over the limit", ltaTracks, mediafiles.SlotWanted)
+			d.wantTracks(t, "over the limit", ltaTracks, mediafiles.SlotHeld)
 		})
 	}
 }

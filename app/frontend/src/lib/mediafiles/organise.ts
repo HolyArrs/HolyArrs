@@ -49,6 +49,8 @@ export interface AdoptMatch {
 	year: number;
 	score: number;
 	poster?: string;
+	/** The Library title this one is, when the scan is not sure of it. */
+	title_id?: number;
 	/** MusicBrainz's note that tells same-name artists apart. */
 	disambiguation?: string;
 }
@@ -156,6 +158,13 @@ export interface TidyPlan {
 export interface TidyResult {
 	moved: number;
 	failed: { from: string; why: string }[];
+}
+
+/** The files a tidy or an undo left where they are, together under each reason: a movie and its subtitles share one. */
+export function tidyReasons(failed: TidyResult['failed']): { why: string; files: string[] }[] {
+	const by = new Map<string, string[]>();
+	for (const f of failed) by.set(f.why, [...(by.get(f.why) ?? []), f.from]);
+	return [...by].map(([why, files]) => ({ why, files }));
 }
 
 export interface AdoptResult {

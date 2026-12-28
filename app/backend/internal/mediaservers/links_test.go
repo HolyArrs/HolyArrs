@@ -283,3 +283,37 @@ func TestBrowserAddress(t *testing.T) {
 		t.Errorf("browser address not used first: %q", got)
 	}
 }
+
+// Jellyfin collapses items inside collections into box sets unless
+// CollapseBoxSetItems=false is sent, hiding those series from both watch
+// history and open links.
+func TestJellyWalkDisablesCollapseBoxSetItems(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/Items" {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
+		if r.URL.Query().Get("CollapseBoxSetItems") != "false" {
+			// Mimic Jellyfin returning the box set instead of the series.
+			_, _ = w.Write([]byte(`{"Items":[{"Id":"box-1","ProviderIds":{}}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"Items":[{"Id":"sr-7","ProviderIds":{"Tvdb":"100"}}]}`))
+	}))
+	t.Cleanup(srv.Close)
+
+	w := newWorld(t)
+	ctx := context.Background()
+	m, err := Add(ctx, w.s, w.v, Input{Name: "Home", Kind: "jellyfin", URL: srv.URL, Token: tok}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l := &Linker{Store: w.s, Vault: w.v}
+	got, err := l.jellyItems(ctx, m, "Series")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got["tvdb:100"] != "sr-7" {
+		t.Fatalf("jellyItems returned %v, want tvdb:100 -> sr-7", got)
+	}
+}

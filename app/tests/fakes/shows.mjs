@@ -124,6 +124,12 @@ export const fakeShows = [
 		tmdb: 800709, tvdb: 810709, tvmaze: 820709, imdb: 'tt8007090', name: 'Pewter Lagoon', first: '2019-05-05', status: 'Ended', network: 'Lab Seven',
 		overview: 'A grey lagoon gives back what it takes, but never on time.',
 		episodes: [[1, 1, 'Ebb', '2019-05-05'], [1, 2, 'Slack', '2019-05-12'], [1, 3, 'Flood', '2019-05-19']]
+	},
+	{
+		// Only remove-main-version.spec.ts uses it: Main's episode deleted, then Main removed.
+		tmdb: 801553, tvdb: 811553, tvmaze: 821553, imdb: 'tt8015530', name: 'Plover Viaduct', first: '2018-04-01', status: 'Ended', network: 'Lab Seven',
+		overview: 'Birds hold up a railway bridge whenever a train is late.',
+		episodes: [[1, 1, 'First Arch', '2018-04-01'], [1, 2, 'Keystone', '2018-04-08']]
 	}
 ];
 
