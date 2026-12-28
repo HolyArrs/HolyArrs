@@ -333,6 +333,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			log.Printf("remove rejected download %d: %v", downloadID, err)
 		}
 	}
+	// Archives that held only programs: the download fails as one with the
+	// programs loose in it does.
+	im.OnUnpacked = dm.FailUnpacked
 	im.OnRejected = func(ctx context.Context, slotID int64) {
 		enqueue(ctx, jobs.KindSearchSlot, domain.Subject{Type: "slot", ID: slotID}, nil, fmt.Sprintf("search_slot:%d", slotID))
 	}

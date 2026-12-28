@@ -143,10 +143,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
 	defer cleanup()
-	cands = append(cands, unpacked...)
-	if unpackWhy != "" {
-		bad = append(bad, unpackStep(root, unpackWhy))
+	if !dryRun && !early && len(waiting) == 0 && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
+		return nil, ErrProgramsOnly
 	}
+	cands = append(cands, unpacked...)
+	bad = append(bad, unpackSteps(root, unpackWhy)...)
 	var plan []mediafiles.PlanStep
 	if music {
 		at, err := albumTarget(ctx, db, lf, ver, ti, items, slotOf, slots, dryRun, ns)

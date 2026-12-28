@@ -58,6 +58,12 @@ describe('line 2', () => {
 		expect(resolutionOf('Se7en.1995.1080p.BluRay')).toBe('1080p');
 		expect(resolutionOf('Dune.2160p.WEB')).toBe('4K');
 	});
+	it('calls a torrent removed only when the Downloader had it', () => {
+		const gone = eventText(ev('download_vanished', { Data: { reason: 'removed outside HolyArrs: qBittorrent no longer has it' } }), ctx);
+		expect([gone.tag.word, gone.line]).toEqual(['Removed', 'Removed outside HolyArrs']);
+		const unseen = eventText(ev('download_vanished', { Data: { reason: 'never seen in qBittorrent after it was sent; its own log may say why' } }), ctx);
+		expect([unseen.tag.word, unseen.line]).toEqual(['Failed', 'Never seen in qBittorrent after it was sent; its own log may say why']);
+	});
 	it('never says what comes next or repeats the step', () => {
 		for (const [k, d] of [['title_added', { search_on_add: true }], ['search_done', {}], ['download_vanished', {}], ['file_missing', {}], ['release_chosen', { release: 'Dune.1080p' }], ['download_sent', { release: 'Dune.1080p' }], ['download_finished', { release: 'Dune.1080p' }]] as const)
 			expect(eventText(ev(k, { Data: { ...d } }), ctx).line, k).not.toMatch(/will look|brings it|sending it|bringing it|in the Library$|^Sent to download|^Downloaded/);

@@ -311,7 +311,8 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 		case 'download_removed': return d.moved_out === true ? t(TAG.changed, say('downloads.hl.movedOut')) : d.outside === true ? t(TAG.removed, say('downloads.hl.removedOutside')) : t(TAG.changed, removedLine(d));
 		case 'download_changed': return t(TAG.changed, e.Summary || say('downloads.hl.changedDl'));
 		case 'download_failed': return t(TAG.failed, join(plainWhy(str(d.reason)) || say('downloads.hl.dlFailed'), fromApp(d)));
-		case 'download_vanished': return t(TAG.removed, say('downloads.hl.removedOutside'));
+		// Nobody is known to have removed a torrent HolyArrs never saw in the Downloader.
+		case 'download_vanished': return /^never seen in /.test(str(d.reason)) ? t(TAG.failed, plainWhy(str(d.reason))) : t(TAG.removed, say('downloads.hl.removedOutside'));
 		case 'download_not_removed': return t(TAG.failed, (e.Summary && serverWords(e.Summary.trim())) || say('downloads.hl.notRemoved'));
 		case 'download_not_moved': return t(TAG.failed, say('downloads.hl.notMoved'));
 		case 'import_done': return t(TAG.came, join(resolutionOf(releaseOf([e])), sizeOf(d), fromApp(d)));
