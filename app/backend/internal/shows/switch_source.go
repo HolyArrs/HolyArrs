@@ -165,8 +165,7 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, s 
 			if err := setKeep(row[o], p.keep[first]); err != nil {
 				return err
 			}
-			if _, err := tx.ExecContext(ctx, `UPDATE slots SET keep_up_to_date = (SELECT f.keep_up_to_date FROM slots f WHERE f.item_id = ? AND f.version_id = slots.version_id) WHERE item_id = ?`,
-				row[first].ID, row[o].ID); err != nil {
+			if err := mediafiles.CopySlotChoicesTx(ctx, tx, row[first].ID, row[o].ID); err != nil {
 				return err
 			}
 		}
