@@ -104,10 +104,14 @@ func TestAlbumImportAnotherAlbumSameName(t *testing.T) {
 		{"same titles, every length off: a live recording", "First Light", []song{{"01 - Dawn.flac", 2 * min, nil}, {"02 - Glass River.flac", 3 * min, nil}, {"03 - Night Train.flac", 6 * min, nil}}, true},
 		{"tagged as the other album", "First Light", []song{{"01 - Dawn.flac", 3 * min, rg(otherRG)}, {"02 - Glass River.flac", 4 * min, rg(otherRG)}, {"03 - Night Train.flac", 5 * min, rg(otherRG)}}, true},
 
+		{"only the title track is the same", "First Light", []song{{"01 - Dawn.flac", 3 * min, nil}, {"02 - Encore.flac", 3 * min, nil}, {"03 - Goodbye.flac", 6 * min, nil}}, true},
+		{"a single of the same name", "First Light", []song{{"01 - Dawn.flac", 3 * min, nil}, {"02 - B-Side.flac", 3 * min, nil}}, true},
+
 		{"the right album", "First Light", []song{{"01 - Dawn.flac", 3*min + 4000, nil}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 5 * min, nil}}, false},
 		{"right, titles in another script", "First Light", []song{{"01 - 夜明け.flac", 3 * min, nil}, {"02 - ガラスの川.flac", 4 * min, nil}, {"03 - 夜汽車.flac", 5 * min, nil}}, false},
 		{"right, one track much longer", "First Light", []song{{"01 - Dawn.flac", 3 * min, nil}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 6 * min, nil}}, false},
 		{"right by its tags, odd lengths", "First Light", []song{{"01 - A.flac", 2 * min, rg(oursRG)}, {"02 - B.flac", 3 * min, rg(oursRG)}, {"03 - C.flac", 6 * min, rg(oursRG)}}, false},
+		{"right titles, two lengths off", "First Light", []song{{"01 - Dawn.flac", 2 * min, nil}, {"02 - Glass River.flac", 3 * min, nil}, {"03 - Night Train.flac", 5 * min, nil}}, false},
 		{"tagged with an id no album has", "First Light", []song{{"01 - Dawn.flac", 3 * min, rg("22222222-89d4-357a-8c66-a9d0bf526fd1")}, {"02 - Glass River.flac", 4 * min, nil}, {"03 - Night Train.flac", 5 * min, nil}}, false},
 		{"lengths not known", "First Light", []song{{"01 - X.flac", 0, nil}, {"02 - Y.flac", 0, nil}, {"03 - Z.flac", 0, nil}}, false},
 		{"no other album of that name", "Second Light", []song{{"01 - X.flac", 2 * min, nil}, {"02 - Y.flac", 3 * min, nil}, {"03 - Z.flac", 6 * min, nil}}, false},
@@ -116,7 +120,7 @@ func TestAlbumImportAnotherAlbumSameName(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			w := songWorld(t, c.songs)
 			w.namesake(t, c.namesake)
-			if c.refused {
+			if c.refused && len(c.songs) == len(w.slots) {
 				w.wholeAlbumRefused(t, "another album with the same name")
 				return
 			}
@@ -125,7 +129,7 @@ func TestAlbumImportAnotherAlbumSameName(t *testing.T) {
 				t.Fatal(err)
 			}
 			for i := range w.slots {
-				if st := w.state(t, i); st != mediafiles.SlotInLibrary {
+				if st := w.state(t, i); (st == mediafiles.SlotInLibrary) == c.refused {
 					t.Fatalf("track %d: %s (%+v)", i+1, st, imp.Plan)
 				}
 			}
@@ -156,5 +160,37 @@ func TestAlbumImportAnotherAlbumKeepsTheCopies(t *testing.T) {
 	_ = w.s.Read().QueryRow("SELECT COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases WHERE id = ?", w.relID).Scan(&why)
 	if !strings.Contains(why, "another album with the same name") {
 		t.Errorf("turned down saying %q", why)
+	}
+}
+
+// Only one track is asked for: the whole download still tells it is another album.
+func TestAlbumImportAnotherAlbumOneTrackAsked(t *testing.T) {
+	w := songWorld(t, []song{{"01 - Dawn.flac", 180_000, nil}, {"02 - Encore.flac", 180_000, nil}, {"03 - Goodbye.flac", 360_000, nil}})
+	w.namesake(t, "First Light")
+	mapExec(t, w.s, fmt.Sprintf("UPDATE downloads SET slot_ids = '[%d]'", w.slots[0]))
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st := w.state(t, 0); st != mediafiles.SlotRejected {
+		t.Fatalf("track 1: %s (%+v)", st, imp.Plan)
+	}
+}
+
+// An album MusicBrainz merged into this one is no namesake: files tagged
+// before the merge still go in.
+func TestAlbumImportMergedAlbumIsNoNamesake(t *testing.T) {
+	rg := []string{"MUSICBRAINZ_RELEASEGROUPID=" + otherRG}
+	w := songWorld(t, []song{{"01 - Dawn.flac", 180_000, rg}, {"02 - Glass River.flac", 240_000, rg}, {"03 - Night Train.flac", 300_000, rg}})
+	w.namesake(t, "First Light")
+	mapExec(t, w.s, "UPDATE parts SET dropped_at = '2026-01-01T00:00:00Z' WHERE source_ids LIKE '%"+otherRG+"%'")
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range w.slots {
+		if st := w.state(t, i); st != mediafiles.SlotInLibrary {
+			t.Fatalf("track %d: %s (%+v)", i+1, st, imp.Plan)
+		}
 	}
 }

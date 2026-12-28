@@ -17,72 +17,80 @@ const (
 	// otherLength is how far a file plays from its track before it speaks for
 	// another recording; pressings of one album differ by a few seconds.
 	otherLength = 15_000
-	// fewestLengths is how many files with a known length it takes to judge by them.
-	fewestLengths = 3
+	// recordingFiles is how many files it takes to call an album with the right
+	// titles another recording (a live one) by its lengths alone.
+	recordingFiles = 3
 )
 
-// anotherAlbum says why the files planned for one album are another album of
-// the artist with the same name, or "" when they are not or nothing tells. A
-// Release name can't always tell namesakes apart; the files can. It reads
-// them only when the artist has such a namesake.
-// lie is a reason the whole download was already found out for; it is kept.
-func anotherAlbum(ctx context.Context, db *sql.DB, lie string, plan []mediafiles.PlanStep, slots map[int64]*showSlot, readTags bool) string {
-	if lie != "" {
+// anotherAlbum says why a download is another album of the artist with the
+// same name as the one it is for, or "" when it is not or nothing tells. A
+// Release name can't always tell namesakes apart; the files can. It looks at
+// every file against the whole album, items, also when only some tracks are
+// asked for, and reads files only when the artist has such a namesake.
+// lie is a reason the download was already found out for; it is kept.
+func anotherAlbum(ctx context.Context, db *sql.DB, lie string, cands []Candidate, items []mediafiles.Item, readTags bool) string {
+	if lie != "" || len(items) == 0 || items[0].Kind != "track" || items[0].PartID == nil {
 		return lie
 	}
-	var partID int64
-	files := map[string]mediafiles.Item{}
-	for _, st := range plan {
-		if st.Method != "hardlink" || len(st.TargetSlotIDs) != 1 {
-			continue
-		}
-		ss := slots[st.TargetSlotIDs[0]]
-		if ss == nil || ss.it.Kind != "track" || ss.it.PartID == nil || partID != 0 && partID != *ss.it.PartID {
-			return ""
-		}
-		partID = *ss.it.PartID
-		files[st.SourceFile] = ss.it
-	}
-	if partID == 0 {
-		return ""
-	}
-	ours, theirs, err := namesakeIDs(ctx, db, partID)
+	ours, theirs, err := namesakeIDs(ctx, db, *items[0].PartID)
 	if err != nil || theirs == nil {
 		return ""
 	}
-	known, off, named, other := 0, 0, 0, 0
-	for file, it := range files {
+	t := AlbumTarget{}
+	if readTags {
+		t.Tags = tags.ReadFile
+	}
+	for i, it := range items {
+		tr := Track{ItemID: it.ID, Disc: 1, SlotID: int64(i), Wanted: true}
+		if it.Numbers.Disc != nil && *it.Numbers.Disc > 0 {
+			tr.Disc = *it.Numbers.Disc
+		}
+		if it.Numbers.Track != nil {
+			tr.Number = *it.Numbers.Track
+		}
+		if it.Name != nil {
+			tr.Name = *it.Name
+		}
+		t.Tracks = append(t.Tracks, tr)
+	}
+	files, tagged, known, off, foreign := 0, 0, 0, 0, 0
+	for _, st := range PlanTracks(cands, t) {
+		if st.Method != "hardlink" {
+			continue
+		}
+		files++
+		it := items[st.TargetSlotIDs[0]]
 		var tg tags.Tags
 		if readTags {
-			tg, _ = tags.ReadFile(file)
+			tg, _ = tags.ReadFile(st.SourceFile)
 		}
 		switch id := strings.ToLower(tg.ReleaseGroupID); {
 		case id != "" && id == ours:
 			return ""
 		case theirs[id]:
-			other++
+			tagged++
 		}
-		if it.Name != nil {
-			if n := fold(*it.Name); n != "" && (strings.Contains(fold(filepath.Base(file)), n) || fold(tg.Title) == n) {
-				named++
-			}
+		ms := 0
+		if it.LengthMS != nil && *it.LengthMS > 0 {
+			ms = tags.LengthFile(st.SourceFile)
 		}
-		if it.LengthMS == nil || *it.LengthMS <= 0 {
+		if ms <= 0 {
 			continue
 		}
-		if ms := tags.LengthFile(file); ms > 0 {
-			known++
-			if ms-*it.LengthMS > otherLength || *it.LengthMS-ms > otherLength {
-				off++
-			}
+		known++
+		if ms-*it.LengthMS <= otherLength && *it.LengthMS-ms <= otherLength {
+			continue
+		}
+		off++
+		n := ""
+		if it.Name != nil {
+			n = fold(*it.Name)
+		}
+		if n == "" || !strings.Contains(fold(filepath.Base(st.SourceFile)), n) && !strings.Contains(fold(tg.Title), n) {
+			foreign++ // neither the title nor the length is the track's
 		}
 	}
-	switch {
-	case other*2 > len(files):
-		return anotherAlbumWhy
-	case known < fewestLengths:
-		return ""
-	case off == known, named == 0 && off*2 > known:
+	if tagged*2 > files || foreign > 0 && foreign*2 >= known || known >= recordingFiles && off == known {
 		return anotherAlbumWhy
 	}
 	return ""
@@ -95,15 +103,15 @@ func namesakeIDs(ctx context.Context, db *sql.DB, partID int64) (ours string, th
 	if err := mediafiles.LoadPart(ctx, db, partID, &p); err != nil {
 		return "", nil, err
 	}
-	parts, err := mediafiles.PartsOfTitle(ctx, db, p.TitleID)
+	albums, err := mediafiles.AlbumPartsOfTitle(ctx, db, p.TitleID)
 	if err != nil {
 		return "", nil, err
 	}
 	ours, want := strings.ToLower(p.SourceIDs["musicbrainz"]), releasename.CleanName(p.Name)
-	for _, o := range parts {
+	for _, o := range albums {
 		id := strings.ToLower(o.SourceIDs["musicbrainz"])
 		// Another edition of this album kept as its own row has the same id.
-		if o.ID == p.ID || o.Kind != "album" || id != "" && id == ours || !releasename.SameName(o.Name, want) {
+		if o.ID == p.ID || id != "" && id == ours || !releasename.SameName(o.Name, want) {
 			continue
 		}
 		if theirs == nil {
