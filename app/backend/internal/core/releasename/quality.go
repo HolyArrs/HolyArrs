@@ -163,6 +163,10 @@ func readQuality(r *Result, low []string, flags map[string]bool) {
 		case reResBare.MatchString(t) && (i > 0 && sourceOrRes(low[i-1]) || i+1 < len(low) && sourceOrRes(low[i+1])):
 			seen = append(seen, atoi(t)) // "UHDBD.2160", a number next to a source word
 		default:
+			// "WEB-DL [4K, SDR]". On a disc rip "4K," may be its master ("[4K, Remaster]").
+			if strings.HasPrefix(r.Source.Value, "web") {
+				t = strings.TrimSuffix(t, ",")
+			}
 			if v := resWords[t]; v > word && (t != "hd" || word == 0) {
 				word = v
 			}
