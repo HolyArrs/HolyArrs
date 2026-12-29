@@ -499,6 +499,11 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 			for i, f := range j.Files {
 				next.FilesSeen[i] = domain.SeenFile{Name: f.Name, Size: f.Size, Progress: f.Progress, Priority: f.Priority}
 			}
+		} else if next.State == "finished" && j.SavePath != "" && j.SavePath == j.ContentPath && domain.PathKey(j.SavePath) != domain.PathKey(d.SavePath) && m.namesLost(d.FilesSeen, j.SavePath, dr) {
+			// readFinished gave the job's own folder. Decypharr 2 had another name
+			// for it before, so the names noted then lead nowhere now. Without
+			// them the import asks for a path pair.
+			next.FilesSeen = []domain.SeenFile{}
 		}
 	}
 	if !isActive(next.State) {

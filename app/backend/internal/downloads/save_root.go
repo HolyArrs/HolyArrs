@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -113,4 +114,19 @@ func keepSaveRoot(ctx context.Context, s *database.Store, id int64, pm []domain.
 		return database.Update(tx, "downloaders", &d, by)
 	})
 	return d, err
+}
+
+// namesLost says whether p, a finished job's own folder as dr names it, is one
+// readFinished may not walk (outside the save folder and every path pair) that
+// holds none of files, the names noted before.
+func (m *Manager) namesLost(files []domain.SeenFile, p string, dr domain.Downloader) bool {
+	local := filepath.Clean(mapLocal(p, dr.PathMap))
+	roots := []string{mapLocal(m.SavePath, dr.PathMap)}
+	for _, pm := range dr.PathMap {
+		roots = append(roots, pm.Ours)
+	}
+	return !underAny(local, roots) && !slices.ContainsFunc(files, func(f domain.SeenFile) bool {
+		_, err := os.Lstat(filepath.Join(local, strings.ReplaceAll(f.Name, `\`, "/")))
+		return err == nil
+	})
 }
