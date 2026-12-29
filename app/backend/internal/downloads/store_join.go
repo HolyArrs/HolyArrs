@@ -11,11 +11,13 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
+const runningOfWhere = `downloader_id IN (SELECT id FROM downloaders) AND lower(external_id) = lower(?) AND release_id IS NOT NULL
+	AND state IN ('sent', 'queued', 'downloading') AND removal_pending IS NULL ORDER BY id`
+
 // runningOf lists the Downloads of a torrent that other episodes may join. One
 // that is stalled or paused would only hold them back from another Release.
 func runningOf(ctx context.Context, db database.Lister, hash string) ([]domain.Download, error) {
-	return database.Select[domain.Download](ctx, db, "downloads", `external_id = ? COLLATE NOCASE AND release_id IS NOT NULL
-		AND state IN ('sent', 'queued', 'downloading') AND removal_pending IS NULL ORDER BY id`, hash)
+	return database.Select[domain.Download](ctx, db, "downloads", runningOfWhere, hash)
 }
 
 // beingRemoved says a Download is about to be taken out of its Downloader.
