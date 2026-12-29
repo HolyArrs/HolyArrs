@@ -14,6 +14,7 @@ import (
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
@@ -352,5 +353,35 @@ func TestAvistazTakesNoCookie(t *testing.T) {
 	site, ok := SiteByID("tokensite")
 	if !ok || site.SecondName != "PID" || site.SignIn != "password" || site.Uses != siteAvistaz {
 		t.Fatalf("%+v", site)
+	}
+}
+
+// The site's words in a search answer are cleaned and cut like those of a refusal.
+func TestAvistazSearchWordsHoldNoSecret(t *testing.T) {
+	g, s := avistazRig(t)
+	said, _ := json.Marshal(map[string]string{"message": "Closed for " + madeUpUser + " " + madeUpPass + " " + madeUpPin + " made-up-session-1 " + strings.Repeat("x", 500)})
+	s.set(func() { s.list = func(url.Values) string { return string(said) } })
+	err := g.search()
+	if !isKind(err, KindBroken) || !strings.Contains(err.Error(), "TokenSite says: Closed for") || len(err.Error()) > 300 {
+		t.Fatal(err)
+	}
+	g.clean(err.Error())
+}
+
+// A download link that holds the PID is stored without it and whole again for
+// the Downloader, with no token or cookie beside it.
+func TestAvistazDownloadLink(t *testing.T) {
+	g, _ := avistazRig(t)
+	src := g.load()
+	cfg, err := ConfigFor(context.Background(), src, g.v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	link := src.URL + "/rss/download/1/" + madeUpPin + ".torrent"
+	kept := cleanLink(link, secretValues(cfg))
+	g.clean(kept)
+	got, err := GrabLink(context.Background(), g.st, g.v, domain.Release{SourceID: src.ID, LinkRef: kept})
+	if err != nil || got != link {
+		t.Fatal(got, err)
 	}
 }

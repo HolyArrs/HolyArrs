@@ -43,7 +43,7 @@ func (c *Client) avistazSignIn(ctx context.Context, card *cards.Card, base strin
 			err = &Error{Kind: KindLoginRefused, reason: siteReason(err)}
 		}
 		failed := (&signInAsk{card: card, login: l}).failed(ctx, err)
-		if why := c.scrub(siteReason(err)); why != "" && loginRefused(err) {
+		if why := c.siteWords(siteReason(err)); why != "" && loginRefused(err) {
 			return "", &Error{Kind: KindLoginRefused, Msg: card.Name + " refused the sign-in: " + why}
 		}
 		return "", failed
@@ -75,6 +75,13 @@ func siteReason(err error) string {
 		return se.reason
 	}
 	return ""
+}
+
+// siteWords is what a site said with nothing of the sign-in in it. It is cut
+// last, so a cut never leaves part of a secret.
+func (c *Client) siteWords(said string) string {
+	r := []rune(c.scrub(said))
+	return string(r[:min(len(r), 200)])
 }
 
 // jsonReason is the "message" of a JSON answer on one line, kept short.
@@ -118,6 +125,9 @@ func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, 
 			return nil, err
 		}
 		items, err := parseAvistaz(card.Name, raw)
+		if se := (*Error)(nil); errors.As(err, &se) {
+			se.Msg = c.siteWords(withoutSession(se.Msg, session))
+		}
 		if err != nil || len(items) > 0 {
 			return items, err
 		}
