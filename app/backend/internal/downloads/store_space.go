@@ -83,6 +83,25 @@ func (m *Manager) spaceWaits(ctx context.Context) []spaceNotice {
 			out = append(out, *result.Wait)
 		}
 	}
+	return append(out, m.siteWaits(ctx)...)
+}
+
+// siteWaits are the Releases whose grab waits for their site's card.
+func (m *Manager) siteWaits(ctx context.Context) []spaceNotice {
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT DISTINCT r.name, json_extract(j.result, '$.site_wait') FROM jobs j
+		JOIN releases r ON r.id = json_extract(j.params, '$.release_id')
+		WHERE j.kind = ? AND j.state IN ('queued', 'running') AND json_extract(j.result, '$.site_wait') IS NOT NULL`, KindGrab)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var out []spaceNotice
+	for rows.Next() {
+		var n spaceNotice
+		if rows.Scan(&n.Name, &n.Why) == nil {
+			out = append(out, n)
+		}
+	}
 	return out
 }
 

@@ -173,3 +173,13 @@ func NoCard(err error) bool {
 	var se *Error
 	return errors.As(err, &se) && (se.Detail == BlockNoList || se.Detail == BlockSiteGone)
 }
+
+// WhyNoCard is why err is a missing card, in words for the person, and whether
+// the site list still has to arrive; "" for any other error.
+func WhyNoCard(err error) (why string, arrives bool) {
+	var se *Error
+	if !NoCard(err) || !errors.As(err, &se) {
+		return "", false
+	}
+	return blockText[se.Detail], se.Detail == BlockNoList
+}

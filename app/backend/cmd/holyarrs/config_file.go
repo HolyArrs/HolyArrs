@@ -19,6 +19,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	setupmod "github.com/HolyArrs/holyarrs/app/backend/internal/setup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // configApplyLimit bounds applying the file, so a download app that never
@@ -75,7 +76,7 @@ func applyConfigFile(ctx context.Context, a *handlers, au *accounts.Auth, s *dat
 		}
 	}
 	list := a.s.SiteCards
-	if list != nil && lacksSites(file) > 0 {
+	if list != nil && len(lackingSites(file)) > 0 && !cards.Fresh() {
 		// A fresh start has no site list yet: give the first look a moment.
 		look, stop := context.WithTimeout(ctx, siteListLimit)
 		if err := list.Refresh(look); err != nil {
@@ -83,38 +84,55 @@ func applyConfigFile(ctx context.Context, a *handlers, au *accounts.Auth, s *dat
 		}
 		stop()
 	}
-	lacking := lacksSites(file)
+	lacked := lackingSites(file)
 	res := file.Apply(limit, api, configMemory{a.s.Secrets})
 	report(res, res.Failed)
-	if list == nil || lacking == 0 {
+	// The Sources that failed for want of their site are added when a list
+	// brings it. Nothing else in the file is touched again while HolyArrs runs.
+	waiting := slices.DeleteFunc(res.FailedSources, func(n int) bool { return !slices.Contains(lacked, n) })
+	if list == nil || len(waiting) == 0 {
 		return
 	}
-	// The Sources are applied again when a list brings their sites.
-	others := res.Failed - res.Sources
+	failed := res.Failed - len(waiting)
 	var mu sync.Mutex
-	again := func() {
+	arrived := func() {
 		mu.Lock()
 		defer mu.Unlock()
-		now := lacksSites(file)
-		if ctx.Err() != nil || now >= lacking {
+		var now, later []int
+		for _, n := range waiting {
+			if sources.HasSite(file.SourceSite(n)) {
+				now = append(now, n)
+			} else {
+				later = append(later, n)
+			}
+		}
+		if ctx.Err() != nil || len(now) == 0 {
 			return
 		}
-		lacking = now
+		waiting = later
 		limit, cancel := context.WithTimeout(ctx, configApplyLimit)
 		defer cancel()
-		res := file.ApplySources(limit, api, configMemory{a.s.Secrets})
-		report(res, others+res.Failed)
+		res := file.AddSources(limit, api, configMemory{a.s.Secrets}, now)
+		failed += res.Failed
+		report(res, failed+len(waiting))
 	}
-	list.OnArrive(again)
-	again() // it may have come since the check above
+	list.OnArrive(arrived)
+	arrived() // it may have come since the check above
 }
 
 // siteListLimit is how long a start waits for the site list the file needs.
 var siteListLimit = 20 * time.Second
 
-// lacksSites counts the file's Sources on a site there is no card for now.
-func lacksSites(file *setupmod.ConfigFile) int {
-	return len(slices.DeleteFunc(file.Sites(), sources.HasSite))
+// lackingSites are the places in the file of the Sources on a site there is
+// no card for now.
+func lackingSites(file *setupmod.ConfigFile) []int {
+	var out []int
+	for n := range file.SourceCount() {
+		if id := file.SourceSite(n); id != "" && !sources.HasSite(id) {
+			out = append(out, n)
+		}
+	}
+	return out
 }
 
 // configMemory keeps the file's fingerprints sealed in the vault.

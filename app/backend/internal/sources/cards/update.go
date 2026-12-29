@@ -15,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -38,6 +39,8 @@ const (
 	refreshAfter = 30 * time.Second
 	maxListSize  = 4 << 20
 	savedName    = "indexers.json"
+	// lookedName is touched at each look that worked; it holds the card version.
+	lookedName = "looked"
 )
 
 // pinnedKeys are the ed25519 public keys (base64) a downloaded card list must
@@ -63,11 +66,12 @@ func Current() map[string]*Card {
 	return nil
 }
 
-// fresh says a look worked since the start; until then the saved list may be
-// older than this version, and lack sites.
+// fresh says a look worked since the start, or this version of the cards made
+// one in the last CheckEvery; until then the saved list may be older than this
+// version, and lack sites.
 var fresh atomic.Bool
 
-// Fresh says whether the list was looked up since HolyArrs started.
+// Fresh says whether the list was looked up lately.
 func Fresh() bool { return fresh.Load() }
 
 // Updater fetches the signed card list and swaps it in when it checks out.
@@ -123,7 +127,26 @@ func (u *Updater) Load() {
 	}
 	if err := u.apply(raw); err != nil {
 		log.Printf("site cards: saved list: %v", err)
+		return
 	}
+	mark := filepath.Join(u.Dir, lookedName)
+	st, err := os.Stat(mark)
+	if err != nil {
+		return // saved by a version before this mark
+	}
+	by, _ := os.ReadFile(mark)
+	if age := time.Since(st.ModTime()); string(by) == strconv.Itoa(Version) && age >= 0 && age < CheckEvery {
+		fresh.Store(true)
+	}
+}
+
+// lookedNow notes a look that worked, for the next start.
+func (u *Updater) lookedNow() {
+	fresh.Store(true)
+	if err := os.MkdirAll(u.Dir, 0o750); err != nil {
+		return
+	}
+	_ = os.WriteFile(filepath.Join(u.Dir, lookedName), []byte(strconv.Itoa(Version)), 0o640)
 }
 
 // Run looks for a newer list every CheckEvery until ctx ends. While a site is
@@ -253,12 +276,12 @@ func (u *Updater) Check(ctx context.Context) error {
 		return err
 	}
 	if err := u.apply(raw); errors.Is(err, errNotNewer) {
-		fresh.Store(true)
+		u.lookedNow()
 		return nil
 	} else if err != nil {
 		return err
 	}
-	fresh.Store(true)
+	u.lookedNow()
 	if err := os.MkdirAll(u.Dir, 0o750); err != nil {
 		return err
 	}

@@ -14,7 +14,7 @@ An Indexer is a feed HolyArrs asks for Releases. It reads 4 kinds itself:
 | Torznab | Torrents (Jackett and Prowlarr give these) | Yes |
 | Newznab | Usenet | Yes |
 | RSS | RSS monitoring only | No |
-| Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents (cookie), TorrentDay, TorrentLeech, ImmortalSeed, HD-Space, NZBgeek, NZBFinder, NinjaCentral, NzbPlanet, Nzb.life, SpeedApp, Lat-Team or Torrenteros, or any UNIT3D tracker, read directly | Yes |
+| Built-in site | A site read directly, such as Knaben or 1337x, or any UNIT3D tracker. [All the sites](built-in-sites.md) | Yes |
 
 Many sites can be read directly, so you need no Jackett or Prowlarr for them. The list of them is fetched from the internet once (**Refresh list** when **Add-on updates** is off). See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add an Indexer.
 

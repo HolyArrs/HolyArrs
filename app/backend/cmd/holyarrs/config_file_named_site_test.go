@@ -4,6 +4,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -167,4 +168,145 @@ func TestConfigFileWaitsForTheSiteList(t *testing.T) {
 			t.Error(out)
 		}
 	})
+}
+
+// A list that comes late adds only the Sources that failed for want of their
+// site: what a person edited, deleted or made while HolyArrs ran stays so, also
+// when the list that brings one site drops another.
+func TestLateSiteListTouchesNothingElse(t *testing.T) {
+	clearEnvSetupVars(t)
+	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
+	listOf := func(counter int, ids ...string) []byte {
+		var all []json.RawMessage
+		for _, id := range ids {
+			raw, err := os.ReadFile("../../internal/sources/testdata/cards/" + id + ".json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			all = append(all, raw)
+		}
+		payload, _ := json.Marshal(map[string]any{"format": 1, "counter": counter, "cards": all})
+		out, _ := json.Marshal(map[string][]byte{"payload": payload, "signature": ed25519.Sign(priv, payload)})
+		return out
+	}
+	var list atomic.Value
+	list.Store(listOf(5, "yts"))
+	site := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write(list.Load().([]byte)) }))
+	t.Cleanup(site.Close)
+	var u *cards.Updater
+	cardsTest = func(x *cards.Updater) {
+		x.URL, x.HTTP, x.Keys, u = site.URL, site.Client(), []ed25519.PublicKey{pub}, x
+	}
+	t.Cleanup(func() { cardsTest = nil })
+	defer cards.EmptyForTest()()
+	k := envSetupKey()
+	t.Setenv("TEST_API_KEY", k)
+	t.Setenv(accounts.EnvOwnerName, "river")
+	t.Setenv(accounts.EnvOwnerPassword, envSetupFile(t, "a long enough phrase\n"))
+	t.Setenv(accounts.EnvAPIKey, envSetupFile(t, k+"\n"))
+	file := filepath.Join(t.TempDir(), "config.yaml")
+	t.Setenv(setupmod.EnvConfigFile, file)
+	feed := func(name string) string {
+		return "  - name: " + name + "\n    format: torznab\n    url: http://127.0.0.1:1/api\n    allow_local_network: true\n    priority: 20\n"
+	}
+	body := "version: 1\nsources:\n" + feed("Edited") + feed("Deleted") +
+		"  - name: Yts\n    format: site\n    site: yts\n  - name: Late\n    format: site\n    site: knaben\n  - name: Mine\n    format: site\n    site: nyaa\n"
+	if err := os.WriteFile(file, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out := startWithConfig(t, t.TempDir(), func(get func(string) string) {
+		type row struct {
+			ID       int64  `json:"id"`
+			Name     string `json:"name"`
+			Format   string `json:"format"`
+			Priority int    `json:"priority"`
+		}
+		read := func() map[string]row {
+			var x struct{ Sources []row }
+			_ = json.Unmarshal([]byte(get("/api/v1/sources")), &x)
+			by := map[string]row{}
+			for _, s := range x.Sources {
+				by[s.Name] = s
+			}
+			return by
+		}
+		was := read()
+		if len(was) != 3 {
+			t.Fatalf("at start %+v", was)
+		}
+		get(fmt.Sprintf(`PUT /api/v1/sources/%d {"name":"Edited","priority":7}`, was["Edited"].ID))
+		get(fmt.Sprintf("DELETE /api/v1/sources/%d ", was["Deleted"].ID))
+		get(`POST /api/v1/sources {"name":"Mine","format":"torznab","url":"http://127.0.0.1:1/mine","allow_local_network":true}`)
+		list.Store(listOf(6, "knaben", "nyaa"))
+		<-u.LookForTest()
+		for end := time.Now().Add(20 * time.Second); strings.Contains(get("/api/v1/auth/state"), `"setup_open":true`); time.Sleep(50 * time.Millisecond) {
+			if time.Now().After(end) {
+				t.Fatalf("setup never finished: %+v", read())
+			}
+		}
+		now := read()
+		if now["Late"].Format != "site" || now["Edited"].Priority != 7 || now["Mine"].Format != "torznab" || now["Yts"].ID != was["Yts"].ID || len(now) != 4 {
+			t.Fatalf("after the list %+v", now)
+		}
+	})
+	if !strings.Contains(out, "3 added, 0 changed, 0 already right, 2 failed") || !strings.Contains(out, "1 added, 0 changed, 1 already right, 0 failed") {
+		t.Error(out)
+	}
+}
+
+// A list looked up lately that lacks a site of the file costs a start no wait,
+// and says the site is not on it; one saved by an older version may be old.
+func TestRetiredSiteCostsNoWait(t *testing.T) {
+	clearEnvSetupVars(t)
+	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
+	raw, err := os.ReadFile("../../internal/sources/testdata/cards/yts.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	payload, _ := json.Marshal(map[string]any{"format": 1, "counter": 5, "cards": []json.RawMessage{raw}})
+	list, _ := json.Marshal(map[string][]byte{"payload": payload, "signature": ed25519.Sign(priv, payload)})
+	hang := make(chan struct{})
+	var slow atomic.Bool
+	site := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if slow.Load() {
+			<-hang
+			return
+		}
+		_, _ = w.Write(list)
+	}))
+	t.Cleanup(site.Close)
+	t.Cleanup(func() { close(hang) })
+	cardsTest = func(x *cards.Updater) { x.URL, x.HTTP, x.Keys = site.URL, site.Client(), []ed25519.PublicKey{pub} }
+	old := siteListLimit
+	siteListLimit = 3 * time.Second
+	t.Cleanup(func() { cardsTest, siteListLimit = nil, old })
+	defer cards.EmptyForTest()()
+	k := envSetupKey()
+	t.Setenv("TEST_API_KEY", k)
+	t.Setenv(accounts.EnvOwnerName, "river")
+	t.Setenv(accounts.EnvOwnerPassword, envSetupFile(t, "a long enough phrase\n"))
+	t.Setenv(accounts.EnvAPIKey, envSetupFile(t, k+"\n"))
+	file := filepath.Join(t.TempDir(), "config.yaml")
+	t.Setenv(setupmod.EnvConfigFile, file)
+	if err := os.WriteFile(file, []byte("version: 1\nsources:\n  - name: R\n    format: site\n    site: retired\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	start := func() string {
+		cards.EmptyForTest()
+		return startWithConfig(t, dir, func(func(string) string) {})
+	}
+	if out := start(); !strings.Contains(out, "taken off the list") {
+		t.Fatalf("first start: %s", out)
+	}
+	slow.Store(true)
+	if out := start(); !strings.Contains(out, "taken off the list") || strings.Contains(out, "is not here yet") {
+		t.Fatalf("it waited, or forgot the look: %s", out)
+	}
+	if err := os.Remove(filepath.Join(dir, "cards", "looked")); err != nil {
+		t.Fatal(err)
+	}
+	if out := start(); !strings.Contains(out, "is not here yet") || !strings.Contains(out, "newest site list yet") {
+		t.Fatalf("a list from an older version: %s", out)
+	}
 }

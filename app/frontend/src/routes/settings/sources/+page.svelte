@@ -158,9 +158,9 @@
 			fetchError = message(e);
 		} finally {
 			fetching = false;
-			// The busy button lost the focus; with the list here it is gone.
+			// The busy button lost the focus, and is gone once the list is here. Focus that moved on stays.
 			await tick();
-			document.querySelector<HTMLElement>(noSiteList() ? '[data-testid=so-no-list] button' : '#so-site')?.focus();
+			if (!document.activeElement || document.activeElement === document.body) document.querySelector<HTMLElement>(noSiteList() ? '[data-testid=so-no-list] button' : '#so-site')?.focus();
 		}
 	}
 	// The site a link from Add-ons asked for.
@@ -347,7 +347,10 @@
 						{#if siteList.facts[form.site]?.experimental}<span class="hint" id="so-site-hint" data-testid="so-experimental">{t('sources.sites.experimentalTip')}</span>{/if}
 						{#if isNew && noSiteList()}
 							<!-- No list yet: say so, and let the person ask for it now. -->
-							<p class="hint" role="status" data-testid="so-no-list">{t('sources.sites.noList')} <Button size="sm" variant="secondary" type="button" busy={fetching} onclick={fetchSites}>{t('sources.sites.noListRefresh')}</Button></p>
+							<div class="no-list" data-testid="so-no-list">
+								<p class="hint" role="status">{t('sources.sites.noList')}</p>
+								<Button size="sm" variant="secondary" type="button" busy={fetching} onclick={fetchSites}>{t('sources.sites.noListRefresh')}</Button>
+							</div>
 							{#if fetchError}<p class="form-error" role="alert">{fetchError}</p>{/if}
 						{/if}
 						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
@@ -596,6 +599,8 @@
 {/if}
 
 <style>
+	.no-list { display: grid; justify-items: start; gap: var(--s-2); }
+	.no-list p { margin: 0; }
 	.testline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 	.list {
 		display: flex;
