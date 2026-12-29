@@ -46,7 +46,7 @@
 					confirmMove = false;
 					passwordFlow.resumeMove = true;
 					passwordFlow.pwSheet = true;
-				} else if (readOpen && !embedded) passwordFlow.pwSheet = true; // Asked from Add an app: on top of it, not on the page behind.
+				}
 			} else if (path === '/migrate/moves') passwordFlow.waitForCheck();
 		};
 		// The password pop-up closed without an answer: a later check must not start this import. The confirm that was pressed is gone, so the cursor goes to Import, or to the step that started.
@@ -767,7 +767,7 @@
 </Sheet>
 
 <Sheet bind:open={passwordFlow.pwSheet} onclose={() => (passwordFlow.resumeMove = false)} title={passwordFlow.pwStale ? t('ui.confirm.confirmItSYou') : t('settings.move.setPasswordFirst')} size="sm">
-	<PasswordCheck flow={passwordFlow} submit={passwordFlow.resumeMove ? t('settings.move.setPasswordMove') : t('settings.move.setPasswordLabel')} oneCol />
+	<PasswordCheck flow={passwordFlow} submit={t('settings.move.setPasswordMove')} oneCol />
 </Sheet>
 
 <BeforeSheet

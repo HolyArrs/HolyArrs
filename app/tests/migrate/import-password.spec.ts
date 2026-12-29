@@ -24,6 +24,8 @@ test("Import asks for the password in a pop-up", async ({ page }) => {
   await add.getByRole("button", { name: "Add qBittorrent" }).click();
   await expect(add).toBeHidden();
   await page.locator("#move-primary").click();
+  // As long as a real library makes it: Import is far below the top.
+  await page.addStyleTag({ content: "#move-step { min-height: 2400px; }" });
 
   // The first start is turned back as an old password check would be.
   let asked = false;
@@ -70,40 +72,49 @@ test("Import asks for the password in a pop-up", async ({ page }) => {
   await forget();
 });
 
-// The same question from inside a sheet: a card on the page behind it could not be reached.
-const askInSheet = async (page: Page) => {
-  await page.route("**/api/v1/migrate/key-lookup", (r) =>
-    (r.request().postDataJSON() as { use_plex?: boolean }).use_plex
+// The same question from a button inside a sheet: a card on the page behind it could not be reached.
+const setPasswordFor = async (page: Page) => {
+  await page.route("**/api/v1/users", async (r) => {
+    const response = await r.fetch();
+    const body = await response.json();
+    body.users.push({ ...body.users[0], id: 990, name: "ana", role: "member", perms: ["ask"], links: [] });
+    await r.fulfill({ response, json: body });
+  });
+  const sent: unknown[] = [];
+  await page.route("**/api/v1/users/990/password", (r) => {
+    sent.push(r.request().postDataJSON());
+    return sent.length === 1
       ? r.fulfill({ status: 403, json: { error: "confirm your local password again", code: "reauth" } })
-      : r.fulfill({ json: { key: "", need_login: true, plex_available: true } }),
-  );
-  await page.goto("/settings/move");
-  await page.getByRole("button", { name: "Add an app" }).first().click();
-  const add = page.getByRole("dialog", { name: /^Add an app$/ });
-  await add.getByLabel("App", { exact: true }).selectOption("seerr");
-  await add.locator("#rs-host").fill("seerr.invalid");
-  await add.locator(".key-fetch").click();
-  await add.getByTestId("read-key-plex").click();
-  return add;
+      : r.fulfill({ status: 204 });
+  });
+  await page.goto("/settings/users");
+  await page.getByRole("button", { name: "Set a new password for ana" }).click();
+  const sheet = page.getByRole("dialog", { name: "New password for ana" });
+  await sheet.locator("#pw-new").fill("a-made-up-word");
+  await sheet.getByRole("button", { name: "Set password" }).click();
+  return { sheet, sent };
 };
 
 test("A button in a sheet asks on top of the sheet, which keeps what was typed", async ({ page }) => {
   await signIn(page, owner());
-  const add = await askInSheet(page);
+  const { sheet, sent } = await setPasswordFor(page);
   const box = page.getByRole("dialog", { name: "Confirm your password" });
   await expect(box.locator("input[type=password]:visible")).toBeFocused();
   await box.locator("input[type=password]:visible").fill(owner().password);
   await box.getByRole("button", { name: "Confirm", exact: true }).click();
   await expect(box).toBeHidden();
-  await expect(add.locator("#rs-host")).toHaveValue("seerr.invalid");
+  await expect(sheet.locator("#pw-new")).toHaveValue("a-made-up-word");
+  await sheet.getByRole("button", { name: "Set password" }).click();
+  await expect(sheet).toBeHidden();
+  expect(sent).toEqual([{ password: "a-made-up-word" }, { password: "a-made-up-word" }]);
 });
 
-test("An owner who signs in with Plex is asked on top of the sheet too", async ({ page }) => {
+test("An owner who signs in with Plex is asked to do that again, on top of the sheet too", async ({ page }) => {
   await signIn(page, owner());
   await page.route("**/api/v1/auth/me", async (r) => {
     const response = await r.fetch();
     await r.fulfill({ response, json: { ...(await response.json()), has_password: false, auth_method: "plex" } });
   });
-  await askInSheet(page);
-  await page.getByRole("dialog", { name: "Confirm it's you first." }).getByRole("button", { name: "Sign in again" }).click({ trial: true });
+  await setPasswordFor(page);
+  await page.getByRole("dialog", { name: "Sign in again first" }).getByRole("button", { name: /Plex/ }).click({ trial: true });
 });
