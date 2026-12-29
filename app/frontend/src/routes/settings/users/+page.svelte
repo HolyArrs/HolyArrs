@@ -16,7 +16,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitValue } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -31,26 +31,6 @@
 	import { ago } from '#lib/core/format.ts';
 	import { HiddenCard } from '#lib/discover/index.ts';
 
-	interface User {
-		id: number;
-		name: string;
-		role: Role;
-		state: 'active' | 'disabled' | 'locked';
-		perms: Perm[];
-		two_factor: boolean;
-		password: boolean;
-		links: { provider: string; name: string }[];
-		sso_links?: { kind: 'oidc' | 'forward_auth'; issuer: string; name: string }[];
-		created_at: string;
-		avatar?: string | null;
-		last_seen_at?: string;
-		max_rating?: string;
-		rating_country?: string;
-		off_reason?: string;
-		hidden_parts?: string[];
-		personal_view?: boolean;
-	}
-
 	const permWord = $derived<Record<Perm, string>>({
 		ask: t('settings.users.permAsk'),
 		ask_four_k: t('settings.users.permAsk4k'),
@@ -62,10 +42,6 @@
 		settings: t('settings.users.permSettings'),
 		save_files: t('settings.users.permSaveFiles')
 	});
-	const defaults: Record<'admin' | 'member', Perm[]> = {
-		admin: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'approve', 'manage_library'],
-		member: ['ask']
-	};
 	// What new people start with, set in the New people card; the invite form opens with it.
 	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
 	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
@@ -404,13 +380,6 @@
 
 	// The owner unlinks someone's single sign-on or trusted proxy identity; the sessions it made end with it.
 	const ssoWord = (k: string) => (k === 'oidc' ? t('settings.users.sso') : t('settings.users.proxy'));
-	const hostOf = (u: string) => {
-		try {
-			return new URL(u).host;
-		} catch {
-			return u;
-		}
-	};
 	async function unlinkSSO(u: User, l: { kind: string; issuer: string }) {
 		if (!(await ask(t('settings.users.confirmUnlink', { name: u.name, kind: ssoWord(l.kind) }), { yes: t('ui.ask.unlink'), danger: true }))) return;
 		const body: Record<string, unknown> = { kind: l.kind, issuer: l.issuer };
@@ -481,7 +450,7 @@
 							<ul class="sso-links" data-testid="user-sso-links">
 								{#each u.sso_links as l (l.kind + l.issuer)}
 									<li class="xs muted">
-										<span>{l.kind === 'oidc' ? t('settings.users.ssoCap') : t('settings.users.proxyCap')}: <span class="mono">{hostOf(l.issuer)}</span>{#if l.name}, {l.name}{/if}</span>
+										<span>{l.kind === 'oidc' ? t('settings.users.ssoCap') : t('settings.users.proxyCap')}: <span class="mono">{issuerHost(l.issuer)}</span>{#if l.name}, {l.name}{/if}</span>
 										{#if isOwner}
 											<Button variant="secondary" type="button" onclick={() => unlinkSSO(u, l)} aria-label={t('settings.users.unlinkLabel', { kind: ssoWord(l.kind), name: u.name })}>{t('settings.users.unlink')}</Button>
 										{/if}
