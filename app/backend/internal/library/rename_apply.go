@@ -725,19 +725,16 @@ func (s *Service) emptyOldMovieFolder(ctx context.Context, d, nd, toRel string, 
 	rows.Close()
 	moveSidecars(d, nd, tracked)
 	if nrel, err := filepath.Rel(root, nd); err == nil && len(notes) > 0 {
-		nrel = filepath.ToSlash(nrel)
-		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
-			for id, p := range notes {
-				np := nrel + p[len(rel):]
-				if _, err := os.Lstat(filepath.Join(root, filepath.FromSlash(np))); err != nil {
-					continue // it stayed (its name was taken in the new folder)
+		if moved := existingMovedNotes(root, rel, filepath.ToSlash(nrel), notes); len(moved) > 0 {
+			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+				for id, np := range moved {
+					if _, err := tx.Exec("UPDATE files SET relative_path = ? WHERE id = ?", np, id); err != nil {
+						return err
+					}
 				}
-				if _, err := tx.Exec("UPDATE files SET relative_path = ? WHERE id = ?", np, id); err != nil {
-					return err
-				}
-			}
-			return nil
-		})
+				return nil
+			})
+		}
 	}
 	removeIDFiles(d)
 	_ = os.Remove(d) // only when empty

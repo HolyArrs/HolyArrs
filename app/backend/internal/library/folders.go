@@ -583,29 +583,41 @@ func TitleTags(lf mediafiles.LibraryFolder, typed []string) []string {
 	return mediafiles.CleanTags(append(TagsFromFolder(lf), typed...))
 }
 
-// freeLabel says whether label is free among the folders of kind (skipping
-// the folder with id skip). With number, a taken label gets " 2", " 3" and so on.
-func freeLabel(all []mediafiles.LibraryFolder, kind, label string, skip int64, number bool) (string, bool) {
-	taken := func(l string) bool {
-		for _, o := range all {
-			if o.ID != skip && o.Kind == kind && strings.EqualFold(o.Label, l) {
-				return true
-			}
+// folderHasHeldOnDisk reports whether a Library folder still holds any
+// restorable deleted or replaced file on disk. It reads paths via the read pool
+// and delegates disk stats to anyHeldOnDisk so slow filesystems stay outside
+// the SQLite write lock.
+func folderHasHeldOnDisk(ctx context.Context, db *sql.DB, id int64) (bool, error) {
+	var root string
+	if err := db.QueryRowContext(ctx, "SELECT path FROM library_folders WHERE id = ?", id).Scan(&root); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return false, nil
 		}
-		return false
+		return false, err
 	}
-	if !taken(label) {
-		return label, true
+	prefix := importer.HoldingDir + "/"
+	rows, err := db.QueryContext(ctx, `SELECT f.relative_path FROM files f JOIN versions v ON v.id = f.version_id
+		WHERE v.library_folder_id = ? AND f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ?`, id, len(prefix), prefix)
+	if err != nil {
+		return false, err
 	}
-	if !number {
-		return "", false
-	}
-	for n := 2; n < 1000; n++ {
-		if l := fmt.Sprintf("%s %d", label, n); !taken(l) {
-			return l, true
+	var held []string
+	for rows.Next() {
+		var rel string
+		if err := rows.Scan(&rel); err != nil {
+			_ = rows.Close()
+			return false, err
 		}
+		held = append(held, rel)
 	}
-	return label, true
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return false, err
+	}
+	if err := rows.Close(); err != nil {
+		return false, err
+	}
+	return anyHeldOnDisk(root, held), nil
 }
 
 // DeleteFolder removes a Library folder no title in the Library uses. Titles
@@ -615,9 +627,16 @@ func freeLabel(all []mediafiles.LibraryFolder, kind, label string, skip int64, n
 func DeleteFolder(ctx context.Context, s *database.Store, id int64) error {
 	// Holding a file or restoring one waits, so nothing restorable lands
 	// in the folder between the check and the delete.
-	unlock := s.LockFiles()
+	unlock, err := s.LockFilesCtx(ctx)
+	if err != nil {
+		return err
+	}
 	defer unlock()
 	marker, err := mediafiles.FolderMarker(ctx, s.Read(), id)
+	if err != nil {
+		return err
+	}
+	heldOnDisk, err := folderHasHeldOnDisk(ctx, s.Read(), id)
 	if err != nil {
 		return err
 	}
@@ -643,30 +662,8 @@ func DeleteFolder(ctx context.Context, s *database.Store, id int64) error {
 		if n > 0 {
 			return ErrFolderListed
 		}
-		// A deleted file still in the holding folder can be restored from
-		// Recently deleted; when the folder is gone from disk, none can.
-		prefix := importer.HoldingDir + "/"
-		rows, err := tx.Query(`SELECT f.relative_path FROM files f JOIN versions v ON v.id = f.version_id
-			WHERE v.library_folder_id = ? AND f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ?`, id, len(prefix), prefix)
-		if err != nil {
-			return err
-		}
-		var held []string
-		for rows.Next() {
-			var rel string
-			if err := rows.Scan(&rel); err != nil {
-				_ = rows.Close()
-				return err
-			}
-			held = append(held, rel)
-		}
-		if err := rows.Close(); err != nil {
-			return err
-		}
-		for _, rel := range held {
-			if st, err := os.Lstat(filepath.Join(root, filepath.FromSlash(rel))); err == nil && (st.Mode().IsRegular() || st.Mode()&os.ModeSymlink != 0) {
-				return ErrFolderHeld
-			}
+		if heldOnDisk {
+			return ErrFolderHeld
 		}
 		var gone []int64
 		trows, err := tx.Query(`SELECT DISTINCT v.title_id FROM versions v JOIN titles t ON t.id = v.title_id
