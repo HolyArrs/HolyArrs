@@ -137,8 +137,9 @@ func TestAddPluginFiles(t *testing.T) {
 			t.Errorf("%s: file %+v; want id %d, size 1234, no Library path", c.name, got.File, fid)
 		}
 		for i := range sl[1] {
-			if sl[1][i].PluginFileUnknown {
-				t.Errorf("%s: slot %d unknown on a disk that answers", c.name, i)
+			gone := i == 3 || i == 2 && !linked
+			if want := gone && c.who == &plugin && c.granted != nil; sl[1][i].PluginFileUnknown != want {
+				t.Errorf("%s: slot %d unknown %v, want %v", c.name, i, !want, want)
 			}
 		}
 		if sl[1][1].File != nil || sl[1][1].PluginFile != nil {

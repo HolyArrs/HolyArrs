@@ -2,8 +2,6 @@ package discover
 
 import (
 	"context"
-	"errors"
-	"io/fs"
 	"path/filepath"
 	"sync"
 	"time"
@@ -20,8 +18,9 @@ import (
 // those requests are answered at once.
 const maxLooks = 8
 
-// lookStall is how long one file may take. A sleeping disk needs about ten
-// seconds to spin up.
+// lookStall is how long a look goes on without finding a file. A sleeping disk
+// needs about ten seconds to spin up. Failed looks don't extend it: a share
+// that takes seconds to fail each file would hold the request for all of them.
 var lookStall = 15 * time.Second
 
 var libraryLooks sync.Map // Library folder path -> *folderLooks
@@ -39,11 +38,11 @@ type look struct {
 
 type lookedFile struct {
 	id int64
-	pf *shows.PluginFile // nil: not there, or in none of the plugin's folders
+	pf *shows.PluginFile // nil: in none of the plugin's folders
 }
 
 // lookFiles says where a plugin finds files, all of the Library folder root.
-// The ones whose disk did not answer, or not in time, are missing from the result.
+// The ones that could not be found (in time) are missing from the result.
 func lookFiles(ctx context.Context, root string, files []mediafiles.File, folderOf FolderOf) []lookedFile {
 	v, _ := libraryLooks.LoadOrStore(root, &folderLooks{running: map[*look]bool{}})
 	l := v.(*folderLooks)
@@ -63,14 +62,12 @@ func lookFiles(ctx context.Context, root string, files []mediafiles.File, folder
 			}
 			l.at(me, f)
 			real, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(f.RelativePath)))
-			if err != nil && !errors.Is(err, fs.ErrNotExist) {
-				continue // a share that is away can also answer with an error
+			if err != nil {
+				continue // the share may be away, also when it says there is no such file
 			}
 			r := lookedFile{id: f.ID}
-			if err == nil { // else gone from disk, or a broken link
-				if name, rel, ok := folderOf(real); ok {
-					r.pf = &shows.PluginFile{Folder: name, Path: rel}
-				}
+			if name, rel, ok := folderOf(real); ok {
+				r.pf = &shows.PluginFile{Folder: name, Path: rel}
 			}
 			found <- r
 		}

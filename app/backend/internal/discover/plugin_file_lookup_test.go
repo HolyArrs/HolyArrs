@@ -113,17 +113,21 @@ func TestLookFilesHanging(t *testing.T) {
 	}
 }
 
-// A look that fails is not the same as a file that is gone.
-func TestLookFilesError(t *testing.T) {
+// A file that can't be found is missing from the result, whatever the reason:
+// an unmounted share and a link into one say there is no such file.
+func TestLookFilesNotFound(t *testing.T) {
 	t.Parallel()
 	root, titles := lookLibrary(t, 1)
 	if err := os.Symlink("loop", filepath.Join(root, "loop")); err != nil {
 		t.Skip("symlinks unavailable here")
 	}
-	files := append(titles[0], mediafiles.File{ID: 7, RelativePath: "gone.mkv"}, mediafiles.File{ID: 8, RelativePath: "loop"})
+	if err := os.Symlink(filepath.Join(root, "nowhere"), filepath.Join(root, "away")); err != nil {
+		t.Fatal(err)
+	}
+	files := append(titles[0], mediafiles.File{ID: 7, RelativePath: "gone.mkv"}, mediafiles.File{ID: 8, RelativePath: "loop"}, mediafiles.File{ID: 9, RelativePath: "away/a.mkv"})
 	got := lookFiles(context.Background(), root, files, func(string) (string, string, bool) { return "TV", "a", true })
-	if len(got) != 3 || got[0].pf == nil || got[1].pf == nil || got[2].id != 7 || got[2].pf != nil {
-		t.Fatalf("got %+v; want two files, one gone, and nothing for the one that failed", got)
+	if len(got) != 2 || got[0].id != 0 || got[0].pf == nil || got[1].id != 1 || got[1].pf == nil {
+		t.Fatalf("got %+v; want the two files that are there", got)
 	}
 }
 

@@ -40,8 +40,8 @@ type EpisodeSlot struct {
 	// PluginFile is where a plugin finds the file: the folder the owner gave
 	// it and the path inside. Only for a plugin, only when it holds the file.
 	PluginFile *PluginFile `json:"plugin_file,omitempty"`
-	// PluginFileUnknown says the disk did not answer (in time), so it is not
-	// known whether the plugin holds the file. Ask again later.
+	// PluginFileUnknown says the file could not be found on its disk (in
+	// time), which may be away, so it is not known whether the plugin holds it.
 	PluginFileUnknown bool `json:"plugin_file_unknown,omitempty"`
 }
 
