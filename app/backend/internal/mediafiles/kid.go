@@ -36,11 +36,15 @@ func (h *Handlers) TitleAllowed(r *http.Request, t Title) bool {
 }
 
 // LibraryRating is the rating of the Library movie or show with that TMDB
-// id; false when it is not in the Library.
+// id, or of a Library card's own title; false when it is not in the Library.
 func (h *Handlers) LibraryRating(ctx context.Context, kind, tmdbID string) (string, bool) {
 	var rating string
+	where, arg := "json_extract(source_ids, '$.tmdb') = ? AND NOT "+CopiedTMDB(""), any(tmdbID)
+	if id, ok := metadata.LibraryCard(tmdbID); ok {
+		where, arg = "id = ?", id
+	}
 	err := h.Store.Read().QueryRowContext(ctx, `SELECT rating FROM titles WHERE kind = ? AND state != 'removed'
-		AND json_extract(source_ids, '$.tmdb') = ? ORDER BY id LIMIT 1`, kind, tmdbID).Scan(&rating)
+		AND `+where+` ORDER BY id LIMIT 1`, kind, arg).Scan(&rating)
 	return rating, err == nil
 }
 
@@ -211,7 +215,7 @@ func (h *Handlers) KidAllowed(ctx context.Context, v metadata.View, refs []Ratin
 		known := make([]bool, len(batch))
 		var need []int
 		for j, ref := range batch {
-			if got[j], known[j] = h.KnownRating(ctx, ref); !known[j] && ref.TMDBID != "" && (ref.Kind == "movie" || ref.Kind == "show") {
+			if got[j], known[j] = h.KnownRating(ctx, ref); !known[j] && metadata.OnTMDB(ref.Kind, ref.TMDBID) {
 				need = append(need, j)
 			}
 		}

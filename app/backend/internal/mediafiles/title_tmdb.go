@@ -1,5 +1,7 @@
 package mediafiles
 
+import "github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+
 // TrustedTMDB is the Title's TMDB id for asking TMDB about it. For a show
 // whose TMDB id is the same number as its own TVDB or TVmaze id it is "":
 // that number was copied into the wrong field and on TMDB names another
@@ -16,4 +18,17 @@ func (t Title) TrustedTMDB() string {
 // TrustedTMDB is Title.TrustedTMDB for callers that hold only the ids.
 func TrustedTMDB(kind, tmdb, tvdb, tvmaze string) string {
 	return Title{Kind: kind, SourceIDs: map[string]string{"tmdb": tmdb, "tvdb": tvdb, "tvmaze": tvmaze}}.TrustedTMDB()
+}
+
+// CopiedTMDB is the SQL condition for a show whose TMDB id is copied
+// (TrustedTMDB). table is "" or the table's alias with its dot.
+func CopiedTMDB(table string) string {
+	id := func(k string) string { return "json_extract(" + table + "source_ids, '$." + k + "')" }
+	return "(" + table + "kind = 'show' AND " + id("tmdb") + " IN (COALESCE(" + id("tvdb") + ", ''), COALESCE(" + id("tvmaze") + ", '')))"
+}
+
+// CardID is the SQL for a Library title's id on an Explore card: its TMDB id,
+// or for a copied one the title's own (metadata.LibraryCardPrefix).
+func CardID(table string) string {
+	return "CASE WHEN " + CopiedTMDB(table) + " THEN '" + metadata.LibraryCardPrefix + "' || " + table + "id ELSE json_extract(" + table + "source_ids, '$.tmdb') END"
 }

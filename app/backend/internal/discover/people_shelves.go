@@ -113,7 +113,7 @@ func (h *Handlers) libraryShelf(ctx context.Context, limit metadata.View, p meta
 	if clause != "" {
 		where += " AND " + clause
 	}
-	rows, err := h.Store.Read().QueryContext(ctx, `SELECT t.kind, COALESCE(json_extract(t.source_ids, '$.tmdb'), ''), t.people
+	rows, err := h.Store.Read().QueryContext(ctx, `SELECT t.kind, CASE WHEN `+mediafiles.CopiedTMDB("t.")+` THEN '' ELSE COALESCE(json_extract(t.source_ids, '$.tmdb'), '') END, t.people
 		FROM titles t WHERE `+where+` ORDER BY t.created_at DESC`, args...)
 	if err != nil {
 		return nil, err
