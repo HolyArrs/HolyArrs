@@ -63,8 +63,13 @@ func (s *Service) bringBackHeld(ctx context.Context, lf mediafiles.LibraryFolder
 			continue
 		}
 		to := filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))
+		// A rescan stores the size of whatever is at a file's place, so the
+		// held copy needs that size too to be a spare.
 		if fi, serr := os.Stat(to); err == nil && serr == nil && fi.Size() == f.Size {
-			continue // the Library has its file, this one is a spare
+			held, herr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(prefix+place)))
+			if herr == nil && held.Size() == f.Size {
+				continue // the Library has its file, this one is a spare
+			}
 		}
 		if err == nil {
 			_, lerr := os.Lstat(to)
