@@ -2,9 +2,11 @@ package discover
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strconv"
 	"testing"
 	"time"
 
@@ -237,6 +239,66 @@ func TestCopiedIDCardsForAKid(t *testing.T) {
 	for id, want := range map[string]bool{"501": false, "502": false, "503": true} {
 		if _, ok := c.h.LibraryRating(context.Background(), "show", id); ok != want {
 			t.Errorf("Library rating for %s: %v", id, ok)
+		}
+	}
+}
+
+// A copy rated over a Kid's limit is hidden, from the pool and from the page.
+func TestCopiedIDCardOverAKidsLimit(t *testing.T) {
+	c := newCopiedCards(t)
+	c.exec(`UPDATE titles SET rating = 'TV-MA' WHERE id = ?`, c.ids["Tvdb copy"])
+	items, err := ExploreReturning(context.Background(), c.s.Read(), c.now)
+	if err != nil || len(items) != 3 {
+		t.Fatalf("%d items, %v", len(items), err)
+	}
+	c.h.KidMax = func(*http.Request) metadata.View { return metadata.View{Max: "TV-Y"} }
+	allow := c.h.Explore.KidAllow(context.Background(), "TV-Y")
+	for _, it := range items {
+		if allow(it) == (it.Name == "Tvdb copy") {
+			t.Errorf("%s: allowed %v", it.Name, allow(it))
+		}
+	}
+	got := c.cards(items)
+	if _, shown := got["Tvdb copy"]; shown || len(got) != 2 {
+		t.Errorf("cards %+v", got)
+	}
+}
+
+// A pool stored by an older build still has a copy's TMDB id, so it is not shown.
+func TestCopiedIDOldPoolIsNotShown(t *testing.T) {
+	for _, x := range []struct {
+		version int
+		shown   bool
+	}{{engine.PoolVersion, true}, {engine.PoolVersion - 1, false}} {
+		for _, daysAgo := range []int{0, 1} {
+			c := newCopiedCards(t)
+			c.h.ServiceTopCache = &ServiceTopCache{}
+			ctx := context.Background()
+			c.exec(`INSERT INTO users (id, name, role, state, created_at, updated_at, created_by, updated_by, password_hash) VALUES (7, 'member', 'member', 'active', 't', 't', '"system"', '"system"', 'x')`)
+			row := engine.Row{ID: "returning", Type: engine.TypeReturning, Title: "Returning"}
+			for i := range 12 {
+				row.Items = append(row.Items, engine.Item{Kind: "show", TMDBID: strconv.Itoa(501 + i), Name: "Show"})
+			}
+			day := engine.Day(c.h.Explore.Now().AddDate(0, 0, -daysAgo))
+			raw, err := json.Marshal(engine.Pool{Version: x.version, Member: 7, Switch: "shows", Date: day, Rows: []engine.Row{row}, Built: c.now})
+			if err != nil {
+				t.Fatal(err)
+			}
+			c.exec(`INSERT INTO explore_pool (member_id, type_switch, day, built_at, pool) VALUES (7, 'shows', ?, 't', ?)`, day, string(raw))
+			pg, building, err := c.h.ExplorePageFor(ctx, httptest.NewRequest("GET", "/api/v1/explore/head", nil), 7, "shows")
+			if err != nil {
+				t.Fatal(err)
+			}
+			shown := false
+			for _, r := range append(slices.Clone(pg.Head), pg.Tail...) {
+				shown = shown || slices.ContainsFunc(r.Items, func(it engine.Item) bool { return it.TMDBID == "501" })
+			}
+			if shown != x.shown {
+				t.Errorf("version %d, %d days old: shown %v", x.version, daysAgo, shown)
+			}
+			if !x.shown && !building {
+				t.Errorf("version %d, %d days old: no new pool is asked for", x.version, daysAgo)
+			}
 		}
 	}
 }

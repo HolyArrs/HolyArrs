@@ -60,6 +60,10 @@ func (h *Handlers) explorePage(ctx context.Context, r *http.Request, member int6
 			return engine.Page{}, false, err
 		}
 	}
+	if pool != nil && pool.Version != engine.PoolVersion {
+		// Its cards may name another show. The Library's own head stands in.
+		pool = nil
+	}
 	if pool != nil {
 		got, ok := e.Page(key)
 		if ok && now.Sub(got.At) < ExplorePageTTL && got.Built.Equal(pool.Built) {
