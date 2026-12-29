@@ -65,4 +65,17 @@ func TestLooksWhileSomethingIsMissing(t *testing.T) {
 	if n := hits.Load(); n != 6 {
 		t.Fatalf("a site the list lacks: %d looks", n)
 	}
+	// The config file starts to wait while the daily wait runs: that is heard at
+	// once, also with updates off.
+	u = updater()
+	time.AfterFunc(100*time.Millisecond, func() { u.Want(true) })
+	run(u)
+	if n := hits.Load(); n != 9 {
+		t.Fatalf("the config file waits for a site: %d looks", n)
+	}
+	u.Want(false)
+	run(u)
+	if n := hits.Load(); n != 9 {
+		t.Fatalf("nothing waits any more: %d looks", n)
+	}
 }

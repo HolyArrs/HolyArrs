@@ -97,6 +97,30 @@ type Updater struct {
 	busy chan struct{}
 	// arrived are called, apart from Changed, after each newer list.
 	arrived []func()
+	// wanted says the config file waits for a site; wake tells Run so.
+	wanted atomic.Bool
+	wake   chan struct{}
+}
+
+// Want says whether something besides the saved Sources waits for a site the
+// list lacks. Run then looks as it does for a saved Source.
+func (u *Updater) Want(on bool) {
+	if u.wanted.Swap(on) == on || !on {
+		return
+	}
+	select {
+	case u.woken() <- struct{}{}:
+	default:
+	}
+}
+
+func (u *Updater) woken() chan struct{} {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	if u.wake == nil {
+		u.wake = make(chan struct{}, 1)
+	}
+	return u.wake
 }
 
 // firstCheckAfter is how long after start Run first fetches when nothing is
@@ -114,9 +138,9 @@ var (
 	lackingTries = 6
 )
 
-// missing says whether there is no list at all, or a saved Source needs a
-// site the one in use lacks.
-func (u *Updater) missing() bool { return len(Current()) == 0 || u.Needed != nil && u.Needed() }
+// missing says whether there is no list at all, or a saved Source or the
+// config file needs a site the one in use lacks.
+func (u *Updater) missing() bool { return len(Current()) == 0 || u.wanted.Load() || u.Needed != nil && u.Needed() }
 
 // Load puts the saved list in use. It runs before anything searches, so a
 // Source on a site that came with a later list is known from the start.
@@ -166,6 +190,9 @@ func (u *Updater) Run(ctx context.Context) {
 		select {
 		case <-ctx.Done():
 			return
+		case <-u.woken():
+			t.Reset(retryAfter[0])
+			continue
 		case <-t.C:
 		}
 		if outbound.Offline() || u.On != nil && !u.On() && !u.missing() {

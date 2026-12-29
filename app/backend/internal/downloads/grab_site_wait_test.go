@@ -57,6 +57,11 @@ func TestGrabWaitsForItsSitesCard(t *testing.T) {
 	if ws := m.spaceWaits(ctx); len(ws) != 1 || ws[0].Why != why || ws[0].Name == "" {
 		t.Fatalf("waits %+v", ws)
 	}
+	// The list came, but a later try failed for another reason: the note is old.
+	w.exec(t, `UPDATE jobs SET error = '{"code":"error","message":"the Downloader is away"}'`)
+	if got := sources.StuckReason(ctx, w.s.Read(), w.slot(t)); got != sources.StuckChoiceReason || len(m.spaceWaits(ctx)) != 0 {
+		t.Fatalf("an old reason still shows: %q", got)
+	}
 	w.exec(t, "DELETE FROM jobs")
 	if got := sources.StuckReason(ctx, w.s.Read(), w.slot(t)); got != sources.StuckChoiceReason {
 		t.Fatalf("reason %q", got)

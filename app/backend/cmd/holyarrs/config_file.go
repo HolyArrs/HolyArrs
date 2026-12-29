@@ -115,8 +115,10 @@ func applyConfigFile(ctx context.Context, a *handlers, au *accounts.Auth, s *dat
 		res := file.AddSources(limit, api, configMemory{a.s.Secrets}, now)
 		failed += res.Failed
 		report(res, failed+len(waiting))
+		list.Want(len(waiting) > 0)
 	}
 	list.OnArrive(arrived)
+	list.Want(true)
 	arrived() // it may have come since the check above
 }
 
