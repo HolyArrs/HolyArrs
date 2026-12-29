@@ -13,16 +13,16 @@ import (
 )
 
 // changedMusicFacts gives a music file's facts with its size and modified
-// time as they are on disk now, or nil when there is nothing to store. Only
-// the file's details are looked at, never its content. A file with no stamp
-// yet counts as changed only when its size did, so a rescan does not write
-// every track once just to stamp it.
+// time as they are on disk now, or nil when there is nothing to store. A
+// changed file that was checked before is read again; one nobody checked is
+// never opened. A file with no stamp yet counts as changed only when its size
+// did, so a rescan does not write every track once just to stamp it.
 func changedMusicFacts(root string, f mediafiles.File, onDisk os.FileInfo) map[string]any {
 	_, stamped := inspectionSize(f.MediaInfo["inspection_size"])
 	if f.Size == onDisk.Size() && (!stamped || videoFactsUnchanged(f.MediaInfo, onDisk)) {
 		return nil
 	}
-	_, fi := libraryFile(root, f.RelativePath)
+	full, fi := libraryFile(root, f.RelativePath)
 	if fi == nil {
 		return nil
 	}
@@ -30,12 +30,15 @@ func changedMusicFacts(root string, f mediafiles.File, onDisk os.FileInfo) map[s
 	if info == nil {
 		info = map[string]any{}
 	}
+	if status, _ := info["inspection_status"].(string); status != "" {
+		info, _ = readMusicFacts(full, info)
+	}
 	info["inspection_size"] = fi.Size()
 	info["inspection_modified"] = strconv.FormatInt(fi.ModTime().UnixNano(), 10)
 	return info
 }
 
-// updateMusicFile stores the size and modified time changedMusicFacts read.
+// updateMusicFile stores what changedMusicFacts read.
 // The quality and languages stay: the video updates judge them by rules that
 // do not fit a track.
 func (s *Service) updateMusicFile(ctx context.Context, fileID int64, info map[string]any, by domain.Actor) error {
