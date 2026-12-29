@@ -11,8 +11,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// Some Newznab sites find no season pack by its season number. A season nothing
-// can be taken for is asked once more by words, and only then.
+// Some Newznab sites find no season pack by its season number. A season that
+// leaves a missing episode without a release is asked once more by words.
 func TestSeasonWords(t *testing.T) {
 	const pack = "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
 	byWords := func(names ...string) func(url.Values) []string {
@@ -221,7 +221,7 @@ func TestSeasonWords_SomeEpisodesFound(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			ts := &tvServer{answer: func(q url.Values) []string {
 				if q.Get("t") == "search" {
-					return []string{pack}
+					return []string{one("1"), pack} // the stand-in tells items apart by place
 				}
 				return c.normal
 			}}
