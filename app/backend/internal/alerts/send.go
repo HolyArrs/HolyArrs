@@ -245,26 +245,6 @@ type Sender struct {
 	wg sync.WaitGroup
 }
 
-// dialer connects only to public addresses unless the Alert may reach the
-// local network; the check runs on each address after DNS. Link-local and
-// cloud metadata addresses are refused even then.
-func dialer(a domain.Alert) *outbound.Dialer {
-	if a.AllowLocal {
-		return outbound.PolicyDialer(outbound.NotMetadata)
-	}
-	return outbound.PolicyDialer(outbound.PublicOnly)
-}
-
-// client sends Discord messages for one Alert. Redirects are never
-// followed, so the message (and the link's token) cannot be sent on.
-func client(a domain.Alert) *http.Client {
-	t := http.DefaultTransport.(*http.Transport).Clone()
-	t.Proxy = nil // the policy must see the real address
-	t.DialContext = dialer(a).DialContext
-	return &http.Client{Timeout: 15 * time.Second, Transport: t,
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-}
-
 // Send tells every enabled Alert that speaks for m.Moment. One Alert
 // failing does not stop the others; the errors are joined, recorded on the
 // Alert and written as an Event.

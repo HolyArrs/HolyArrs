@@ -93,13 +93,47 @@ func Client(base string, allowLocal bool) *http.Client {
 	dial := policyDial(allow)
 	return &http.Client{
 		Timeout:   clientTimeout,
-		Transport: &http.Transport{Proxy: nil, DialContext: dial, TLSHandshakeTimeout: tlsWait, MaxIdleConnsPerHost: 2},
+		Transport: &http.Transport{Proxy: nil, DialContext: dial, TLSHandshakeTimeout: tlsWait, MaxIdleConns: 8, MaxIdleConnsPerHost: 2, IdleConnTimeout: 90 * time.Second},
 		CheckRedirect: func(r *http.Request, via []*http.Request) error {
 			if r.URL.Host != host || r.URL.Scheme != scheme || len(via) > 3 {
 				return errors.New("the Downloader sent us to another address")
 			}
 			return nil
 		},
+	}
+}
+
+// closeEngineIdle closes idle keep-alive connections held by a built-in
+// downloader engine when it is discarded or evicted from Manager.engines.
+func closeEngineIdle(e Engine) {
+	if e == nil {
+		return
+	}
+	var h *http.Client
+	switch c := rawEngine(e).(type) {
+	case *Qbittorrent:
+		h = c.http
+	case *Sabnzbd:
+		h = c.http
+	case *Transmission:
+		h = c.http
+	case *NZBGet:
+		h = c.http
+	case *Deluge:
+		h = c.http
+	case *RTorrent:
+		h = c.http
+	case *BuiltInSoulseek:
+		h = c.http
+	case *BuiltInDirect:
+		if c.Aria2 != nil {
+			h = c.Aria2.http
+		}
+	case *Aria2:
+		h = c.http
+	}
+	if h != nil {
+		h.CloseIdleConnections()
 	}
 }
 

@@ -33,7 +33,9 @@ type aiCIMD struct {
 	mu sync.Mutex
 	m  map[string]cimdEntry
 	// http is the fetcher; tests set it (and may reach this computer).
-	http *http.Client
+	http     *http.Client
+	httpOnce sync.Once
+	shared   *http.Client
 }
 
 type cimdEntry struct {
@@ -46,13 +48,23 @@ func (c *aiCIMD) fetcher() *http.Client {
 	if c.http != nil {
 		return c.http
 	}
-	d := outbound.PolicyDialer(outbound.PublicOnly)
-	d.Timeout = cimdTimeout
-	return &http.Client{
-		Timeout:       cimdTimeout,
-		Transport:     &http.Transport{DialContext: d.DialContext, Proxy: nil, TLSHandshakeTimeout: cimdTimeout},
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
-	}
+	c.httpOnce.Do(func() {
+		d := outbound.PolicyDialer(outbound.PublicOnly)
+		d.Timeout = cimdTimeout
+		c.shared = &http.Client{
+			Timeout: cimdTimeout,
+			Transport: &http.Transport{
+				DialContext:         d.DialContext,
+				Proxy:               nil,
+				TLSHandshakeTimeout: cimdTimeout,
+				MaxIdleConns:        16,
+				MaxIdleConnsPerHost: 2,
+				IdleConnTimeout:     30 * time.Second,
+			},
+			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+		}
+	})
+	return c.shared
 }
 
 // client reads (or recalls) the app named by an https client_id.

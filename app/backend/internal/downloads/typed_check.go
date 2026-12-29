@@ -34,16 +34,22 @@ func (m *Manager) CheckTyped(ctx context.Context, saved domain.Downloader, in In
 	}
 	var e Engine
 	var err error
+	ephemeral := false
 	switch {
 	case m.Engine != nil:
 		e, err = m.Engine(d)
 	case useSaved:
 		e, err = m.EngineFor(ctx, d)
+		ephemeral = true
 	default:
 		e, err = m.engineWith(d, in.Secret)
+		ephemeral = true
 	}
 	if err != nil {
 		return d, Health{}, err
+	}
+	if ephemeral {
+		defer closeEngineIdle(e)
 	}
 	h, err := e.Health(ctx)
 	if err != nil {
