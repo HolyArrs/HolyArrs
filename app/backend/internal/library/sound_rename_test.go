@@ -261,6 +261,29 @@ func TestRenameLeavesTheSoundOfALinkedVideo(t *testing.T) {
 	renameUp(t, []string{"Up In The Air.mkv", "Up.German.mkv"}, "Up In The Air.mka", "Up.German.mka")
 }
 
+// A sound file that is a link stays under its name.
+func TestRenameLeavesALinkedSoundFile(t *testing.T) {
+	svc, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, lf, id, "Up.mkv", duneRelease, "adopted")
+	mount := filepath.Join(t.TempDir(), "m.mka")
+	writeFile(t, mount, "sound")
+	link := filepath.Join(lf.Path, "Up.mka")
+	if err := os.Symlink(mount, link); err != nil {
+		t.Fatal(err)
+	}
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 || len(plan[0].Subtitles) != 0 {
+		t.Fatalf("plan %+v %v", plan, err)
+	}
+	if _, err := svc.ApplyRename(ctx, plan, 0, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if to, err := os.Readlink(link); err != nil || to != mount {
+		t.Fatalf("link %q %v", to, err)
+	}
+}
+
 func TestMoveLeavesTheSoundOfOtherVideos(t *testing.T) {
 	w := newShared(t, true)
 	mount := filepath.Join(t.TempDir(), "m.mkv")
