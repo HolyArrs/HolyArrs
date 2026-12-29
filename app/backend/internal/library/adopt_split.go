@@ -25,24 +25,47 @@ import (
 func splitOnDisk(ctx context.Context, md metadata.Provider, root, folder, main string, minutes int, names ...string) (int, []AdoptVideo) {
 	var vids []AdoptVideo
 	if folder == main {
-		dir := path.Dir(main)
-		ents, err := os.ReadDir(filepath.Join(root, filepath.FromSlash(dir)))
-		if err != nil {
-			return 0, nil
-		}
-		for _, e := range ents {
-			if e.IsDir() || strings.HasPrefix(e.Name(), ".") || !videoExt[strings.ToLower(path.Ext(e.Name()))] || MovieExtra(e.Name()) {
-				continue
-			}
-			rel := path.Join(dir, e.Name())
-			if fi, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel))); err == nil && fi.Mode().IsRegular() {
-				vids = append(vids, AdoptVideo{Path: rel, Size: fi.Size()})
-			}
-		}
+		vids = videosBeside(root, path.Dir(main))
 	} else {
 		vids = listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }, names...)
 	}
 	return splitAmong(ctx, md, root, main, vids, minutes, names...)
+}
+
+// videosBeside lists the videos directly in the folder dir of the Library
+// folder root, no extras. It reads through an os.Root, so dir cannot lead out
+// of the Library folder. A linked video counts when links are followed.
+func videosBeside(root, dir string) []AdoptVideo {
+	r, err := os.OpenRoot(root)
+	if err != nil {
+		return nil
+	}
+	defer r.Close()
+	d, err := r.Open(filepath.FromSlash(dir))
+	if err != nil {
+		return nil
+	}
+	defer d.Close()
+	ents, _ := d.ReadDir(-1)
+	var vids []AdoptVideo
+	for _, e := range ents {
+		if e.IsDir() || strings.HasPrefix(e.Name(), ".") || !videoExt[strings.ToLower(path.Ext(e.Name()))] || MovieExtra(e.Name()) {
+			continue
+		}
+		rel := path.Join(dir, e.Name())
+		fi, err := r.Lstat(filepath.FromSlash(rel))
+		if err != nil {
+			continue
+		}
+		if linked, ok := importer.LinkedFile(filepath.Join(root, filepath.FromSlash(rel))); ok {
+			fi = linked
+		}
+		if fi.Mode().IsRegular() {
+			vids = append(vids, AdoptVideo{Path: rel, Size: fi.Size()})
+		}
+	}
+	slices.SortFunc(vids, func(a, b AdoptVideo) int { return cmp.Compare(a.Path, b.Path) })
+	return vids
 }
 
 // splitAmong is splitOnDisk among the videos vids.
