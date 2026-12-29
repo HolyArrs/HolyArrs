@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -96,7 +98,14 @@ func TestSourceWaitsForTheSiteList(t *testing.T) {
 		t.Fatal(err)
 	}
 	waits(BlockSiteGone)
-	// Started again on that saved list, with no look yet, it may just be old.
+	// Started again the same day that look still counts. A list saved by an
+	// older version has no note of a look, and may just be old.
+	cards.EmptyForTest()
+	(&cards.Updater{Dir: u.Dir, Keys: u.Keys}).Load()
+	waits(BlockSiteGone)
+	if err := os.Remove(filepath.Join(u.Dir, "looked")); err != nil {
+		t.Fatal(err)
+	}
 	cards.EmptyForTest()
 	(&cards.Updater{Dir: u.Dir, Keys: u.Keys}).Load()
 	waits(BlockNoList)
