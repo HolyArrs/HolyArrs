@@ -147,7 +147,8 @@ func TestWatchHistoryPlexEveryAccount(t *testing.T) {
 		t.Fatalf("rows %v, want %v", got, want)
 	}
 
-	// ana's Plex account is linked to a person with a picture; luis is not linked.
+	// ana's Plex account is linked to a person with a picture; luis is not
+	// linked, so the picture is the one Plex has.
 	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 		if _, err := tx.Exec(`INSERT INTO users(id, created_at, created_by, updated_at, updated_by, name, role, password_hash) VALUES (7, 't', '{}', 't', '{}', 'Ana B', 'member', '')`); err != nil {
 			return err
@@ -170,7 +171,7 @@ func TestWatchHistoryPlexEveryAccount(t *testing.T) {
 	for _, p := range sum.People {
 		switch p.Name {
 		case "luis":
-			if p.Linked || p.Movies != 1 || p.Episodes != 0 || p.Server != "Plex" || p.LastWatchedAt == nil || p.Avatar != nil {
+			if p.Linked || p.Movies != 1 || p.Episodes != 0 || p.Server != "Plex" || p.LastWatchedAt == nil || p.Avatar == nil || *p.Avatar != *serverPicture(1, "1") {
 				t.Fatalf("luis %+v", p)
 			}
 		case "ana":

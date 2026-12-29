@@ -21944,6 +21944,41 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/library/stats/watched/{server}/{account}/picture": {
+      "get": {
+        "description": "The picture an account in Who watched what has on its own Plex, Jellyfin or Emby server, read by HolyArrs. The browser never gets the server's address or token.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "server",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The picture."
+          },
+          "404": {
+            "description": "The account has no picture, or its server did not answer."
+          }
+        },
+        "summary": "Read a watcher's media server picture",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/library/unmatched-music": {
       "get": {
         "description": "How many found music files fit no track, with the count per artist. Needs Manage Library.",

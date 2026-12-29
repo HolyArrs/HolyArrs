@@ -267,6 +267,9 @@ func Watched(ctx context.Context, q watchReader) (WatchedSummary, error) {
 		if p := &out.People[i]; p.UserID != nil {
 			p.Avatar = pictures[*p.UserID]
 		}
+		if p := &out.People[i]; p.Avatar == nil && hasPictures(p.ServerKind) {
+			p.Avatar = serverPicture(p.server, p.account)
+		}
 	}
 	return out, nil
 }
