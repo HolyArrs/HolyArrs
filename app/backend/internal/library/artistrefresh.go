@@ -496,7 +496,7 @@ func Albums(ctx context.Context, db database.Lister, titleID int64) ([]AlbumSumm
 	tracks := map[int64][]trackState{}
 	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
-		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IS NOT NULL`, titleID, titleID)
+		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IS NOT NULL AND i.dropped_at IS NULL`, titleID, titleID)
 	if err != nil {
 		return nil, err
 	}
@@ -537,7 +537,7 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	}
 	rows, err := db.QueryContext(ctx, `SELECT i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
-		WHERE i.part_id = ? AND i.kind = 'track'`, p.ID)
+		WHERE i.part_id = ? AND i.kind = 'track' AND i.dropped_at IS NULL`, p.ID)
 	if err != nil {
 		return AlbumSummary{}, err
 	}
@@ -556,7 +556,8 @@ func albumSummary(ctx context.Context, db database.Lister, p mediafiles.Part) (A
 	return summarise(p, ps, ts), nil
 }
 
-// ArtistTotals are an artist's album and track counts, as Albums would sum them.
+// ArtistTotals are an artist's album counts and track counts across its
+// included albums, as Albums would sum them.
 type ArtistTotals struct {
 	Albums, Included, Tracks, InLibrary, Missing, NotOutYet, BetterWanted int
 	// FileMissing counts tracks whose file is recorded as missing.
@@ -594,7 +595,7 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 		COALESCE(sum(s.state IN (?, ?, ?, ?)), 0), COALESCE(sum(s.state IN (?, ?)), 0) FROM items i
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1)
 		LEFT JOIN files f ON f.id = s.file_id AND f.state = 'missing'
-		WHERE i.title_id = ? AND i.kind = 'track' AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album')`,
+		WHERE i.title_id = ? AND i.kind = 'track' AND i.dropped_at IS NULL AND i.part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'album' AND included = 1)`,
 		mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotInLibrary, mediafiles.SlotBetterWanted, mediafiles.SlotBetterWanted, mediafiles.SlotNotOutYet,
 		mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotRejected,
 		mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed, mediafiles.SlotNeedsADecision, titleID, titleID, titleID).
