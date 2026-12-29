@@ -479,7 +479,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
-		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
+		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, DetailsSource: ti.MetadataSource, Order: mediafiles.OrderAired, Naming: &showNaming,
 			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, OriginalLanguage: ti.Original(), oneVideo: oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder

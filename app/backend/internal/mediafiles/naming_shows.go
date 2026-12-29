@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"path"
 	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // Episode orders a show can follow (titles.episode_order).
@@ -18,12 +20,15 @@ const (
 // multi-episode file, all of one season).
 type EpisodeFacts struct {
 	NameFacts
-	Order    string // aired, daily or absolute
-	Season   int
-	Episodes []int
-	Absolute []int    // running numbers, 0 when unknown
-	AirDate  string   // YYYY-MM-DD of the first episode
-	Titles   []string // episode names
+	// DetailsSource is where the show's details, and so its episode numbers, come from.
+	DetailsSource string
+	Order         string // aired, daily or absolute
+	Season        int
+	Episodes      []int
+	Absolute      []int    // running numbers, 0 when unknown
+	AirDate       string   // YYYY-MM-DD of the first episode
+	AirDays       []string // YYYY-MM-DD of each episode, "" when unknown
+	Titles        []string // episode names
 }
 
 // episodeCode is S01E02; a file holding several episodes is written in
@@ -108,28 +113,71 @@ func episodeTitles(ts []string) string {
 // number (only episodes it has a name for); set once at start.
 var EpisodeNamer func(tmdbID string, season int, lang string) map[int]string
 
+// DatedName is an episode of a TMDB season: its air day, its English name
+// and its name in an app language ("" when it has none).
+type DatedName struct{ AirDay, English, Name string }
+
+// EpisodeDater gives a TMDB season's episodes with their air days and both
+// names; set once at start.
+var EpisodeDater func(tmdbID string, season int, lang string) []DatedName
+
 // episodesInLanguage swaps the episode names for their names in s's title
 // language, where it has them. Only aired order: the other orders number
 // episodes differently than TMDB's seasons.
 func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
-	if s.TitleLanguage == "" || s.TitleLanguage == "en" || f.TMDB == "" || EpisodeNamer == nil ||
+	if s.TitleLanguage == "" || s.TitleLanguage == "en" || f.TMDB == "" ||
 		(f.Order != OrderAired && f.Order != "") || len(f.Titles) == 0 {
 		return f
 	}
-	names := EpisodeNamer(f.TMDB, f.Season, s.TitleLanguage)
-	if len(names) == 0 {
-		return f
+	var name func(i int) string
+	if f.DetailsSource == "tmdb" {
+		if EpisodeNamer == nil {
+			return f
+		}
+		names := EpisodeNamer(f.TMDB, f.Season, s.TitleLanguage)
+		name = func(i int) string {
+			if i < len(f.Episodes) {
+				return names[f.Episodes[i]]
+			}
+			return ""
+		}
+	} else {
+		if EpisodeDater == nil {
+			return f
+		}
+		season := EpisodeDater(f.TMDB, f.Season, s.TitleLanguage)
+		name = func(i int) string { return sameEpisodeName(season, f, i) }
 	}
 	titles := append([]string(nil), f.Titles...)
 	for i := range titles {
-		if i < len(f.Episodes) {
-			if n := strings.TrimSpace(names[f.Episodes[i]]); n != "" {
-				titles[i] = n
-			}
+		if n := strings.TrimSpace(name(i)); n != "" {
+			titles[i] = n
 		}
 	}
 	f.Titles = titles
 	return f
+}
+
+// sameEpisodeName is the translated name of the TMDB episode that is surely
+// f's i-th one, or "". Other sources count episodes their own way (a two-part
+// episode as two where TMDB has one), so a number proves nothing: it must be
+// the only episode TMDB has on that air day, under the same English name.
+func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
+	if i >= len(f.AirDays) || f.AirDays[i] == "" {
+		return ""
+	}
+	var found DatedName
+	n := 0
+	for _, e := range season {
+		if e.AirDay == f.AirDays[i] {
+			found, n = e, n+1
+		}
+	}
+	want := releasename.CleanName(f.Titles[i])
+	if n != 1 || want == "" || releasename.CleanName(found.English) != want {
+		return ""
+	}
+	return found.Name
 }
 
 // EpisodeFile renders an episode file name (with its extension) from the

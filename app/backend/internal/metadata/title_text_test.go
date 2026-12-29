@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -266,6 +267,25 @@ func TestSeasonText(t *testing.T) {
 	before := hits.Load()
 	if got, err := p.SeasonText(ctx, "8", 1, "en"); err != nil || got != nil || hits.Load() != before {
 		t.Fatalf("English asked out: %+v %v", got, err)
+	}
+}
+
+// Season names are paired by episode id, so answers of different ages never cross.
+func TestSeasonNames(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("language") == "es-ES" {
+			_, _ = w.Write([]byte(`{"episodes":[{"id":72,"episode_number":1,"name":"Dos"},{"id":71,"episode_number":2,"name":" Piloto "}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"episodes":[{"id":71,"episode_number":1,"name":"Pilot","air_date":"2020-01-02"},{"id":73,"episode_number":2,"name":"New"}]}`))
+	}))
+	t.Cleanup(srv.Close)
+	got, err := newTMDB(srv, fakeCred).SeasonNames(context.Background(), "8", 1, "es")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []SeasonName{{AirDay: "2020-01-02", English: "Pilot", Name: "Piloto"}, {English: "New"}}; !slices.Equal(got, want) {
+		t.Fatalf("season names %+v, want %+v", got, want)
 	}
 }
 

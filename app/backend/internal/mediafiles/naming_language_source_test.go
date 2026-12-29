@@ -1,0 +1,66 @@
+package mediafiles
+
+import "testing"
+
+// A show that follows another source counts episodes its own way: a
+// translated name is used only for the episode that is surely the same one.
+func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
+	namer, dater := EpisodeNamer, EpisodeDater
+	t.Cleanup(func() { EpisodeNamer, EpisodeDater = namer, dater })
+	// TMDB counts the two-part fourth episode as one, so its numbers run one behind from there.
+	EpisodeNamer = func(string, int, string) map[int]string {
+		return map[int]string{4: "Niagara FR", 5: "La Mafia", 6: "L'amant"}
+	}
+	EpisodeDater = func(tmdbID string, season int, _ string) []DatedName {
+		switch {
+		case tmdbID == "1" && season == 6:
+			return []DatedName{
+				{"2009-10-08", "Niagara", "Niagara FR"},
+				{"2009-10-15", "Mafia", "La Mafia"},
+				{"2009-10-22", "The Lover", "L'amant"},
+				{"2009-10-29", "Koi Pond", ""},
+				{"2009-11-05", "Double Date", "Rendez-vous"},
+				{"2009-11-05", "Murder", "Meurtre"},
+				{"", "Undated", "Sans date"},
+			}
+		case tmdbID == "1" && season == 0:
+			return []DatedName{{"2008-07-10", "Kevin's Loan", "Le pret de Kevin"}}
+		}
+		return nil
+	}
+	fr := NamingDefaults()
+	fr.TitleLanguage = "fr"
+	ep := func(source string, season int, eps []int, days, titles []string) EpisodeFacts {
+		return EpisodeFacts{NameFacts: NameFacts{Title: "Office", TMDB: "1", Ext: ".mkv"}, DetailsSource: source, Order: OrderAired,
+			Season: season, Episodes: eps, AirDays: days, Titles: titles}
+	}
+	one := func(number int, day, title string) EpisodeFacts {
+		return ep("tvdb", 6, []int{number}, []string{day}, []string{title})
+	}
+	noData := one(6, "2009-10-15", "Mafia")
+	noData.TMDB = "2"
+	for _, c := range []struct {
+		name string
+		f    EpisodeFacts
+		want string
+	}{
+		{"the same episode under another number", one(6, "2009-10-15", "Mafia"), "S06E06 - La Mafia"},
+		{"an article and capitals do not matter", one(7, "2009-10-22", "lover"), "S06E07 - L'amant"},
+		{"tvmaze is matched the same way", ep("tvmaze", 6, []int{6}, []string{"2009-10-15"}, []string{"Mafia"}), "S06E06 - La Mafia"},
+		{"two parts that TMDB holds as one", one(5, "2009-10-08", "Niagara (2)"), "S06E05 - Niagara (2)"},
+		{"another name on that day", one(6, "2009-10-22", "Mafia"), "S06E06 - Mafia"},
+		{"another air day", one(6, "2009-10-16", "Mafia"), "S06E06 - Mafia"},
+		{"two episodes that day", one(9, "2009-11-05", "Murder"), "S06E09 - Murder"},
+		{"no translation", one(8, "2009-10-29", "Koi Pond"), "S06E08 - Koi Pond"},
+		{"no air day", one(10, "", "Undated"), "S06E10 - Undated"},
+		{"in another season at TMDB", ep("tvdb", 7, []int{1}, []string{"2009-10-15"}, []string{"Mafia"}), "S07E01 - Mafia"},
+		{"a special", ep("tvdb", 0, []int{3}, []string{"2008-07-10"}, []string{"Kevin's Loan"}), "S00E03 - Le pret de Kevin"},
+		{"each episode of one file by itself", ep("tvdb", 6, []int{5, 6}, []string{"2009-10-08", "2009-10-15"}, []string{"Niagara (2)", "Mafia"}), "S06E05-E06 - Niagara (2) + La Mafia"},
+		{"no TMDB data", noData, "S06E06 - Mafia"},
+		{"TMDB details go by number", ep("tmdb", 6, []int{6}, []string{"2009-10-15"}, []string{"Mafia"}), "S06E06 - L'amant"},
+	} {
+		if got, want := EpisodeFile(fr, c.f), "Office - "+c.want+".mkv"; got != want {
+			t.Errorf("%s: %q, want %q", c.name, got, want)
+		}
+	}
+}

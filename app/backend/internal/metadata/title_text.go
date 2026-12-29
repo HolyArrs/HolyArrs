@@ -469,6 +469,49 @@ func (t *TMDB) SeasonText(ctx context.Context, tmdbID string, season int, lang s
 	return out, nil
 }
 
+// SeasonName is one episode of a season with its air day, its English name
+// and its name in an app language ("" when it has none).
+type SeasonName struct{ AirDay, English, Name string }
+
+// SeasonNames pairs a season's English episodes with their names in lang,
+// by TMDB episode id: the two answers are kept apart and may differ in age.
+func (t *TMDB) SeasonNames(ctx context.Context, tmdbID string, season int, lang string) ([]SeasonName, error) {
+	if lang == "" || lang == "en" {
+		return nil, nil
+	}
+	n, err := strconv.ParseInt(tmdbID, 10, 64)
+	if err != nil || n <= 0 || season < 0 || season > 999 {
+		return nil, ErrNotFound
+	}
+	path := "/tv/" + strconv.FormatInt(n, 10) + "/season/" + strconv.Itoa(season)
+	// The same read a show's refresh from TMDB makes, so it may be kept already.
+	english, err := t.seasonEpisodes(ctx, path)
+	if err != nil {
+		return nil, err
+	}
+	b, err := t.get(ctx, path, url.Values{"language": {TMDBLanguage(lang)}})
+	if err != nil {
+		return nil, err
+	}
+	var res tmdbSeasonEpisodes
+	if err := json.Unmarshal(b, &res); err != nil {
+		return nil, fmt.Errorf("TMDB: odd answer: %w", err)
+	}
+	names := map[int64]string{}
+	for _, e := range res.Episodes {
+		names[e.ID] = strings.TrimSpace(e.Name)
+	}
+	out := make([]SeasonName, 0, len(english.Episodes))
+	for _, e := range english.Episodes {
+		x := SeasonName{English: e.Name, Name: names[e.ID]}
+		if e.AirDate != nil {
+			_, x.AirDay = dayStart(*e.AirDate)
+		}
+		out = append(out, x)
+	}
+	return out, nil
+}
+
 // Texter reads a title's kept text in an app language.
 type Texter interface {
 	KeptText(ctx context.Context, kind, tmdbID, lang string) (TitleText, bool)
@@ -516,6 +559,7 @@ func KeptNames(ctx context.Context, p Provider, refs [][2]string, lang string) m
 // SeasonTexter reads a season's episode texts in an app language.
 type SeasonTexter interface {
 	SeasonText(ctx context.Context, tmdbID string, season int, lang string) (map[int]TitleText, error)
+	SeasonNames(ctx context.Context, tmdbID string, season int, lang string) ([]SeasonName, error)
 }
 
 // SeasonTexterFor returns the season text surface selected for ctx.
