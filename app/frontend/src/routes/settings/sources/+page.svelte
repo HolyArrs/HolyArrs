@@ -21,9 +21,9 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, followSites, loadSites, pickSite, siteByID, siteList, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
-	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
-	import { onMount } from 'svelte';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
+	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -144,11 +144,30 @@
 		}
 		firstSite();
 	}
+	// Refresh while the list is missing.
+	let fetching = $state(false);
+	let fetchError = $state('');
+	async function fetchSites() {
+		fetching = true;
+		fetchError = '';
+		try {
+			await loadSites(true);
+			// The form stood on the only type there was; go to a site now.
+			if (!noSiteList() && form.site === 'unit3d' && !form.url && !form.api_key) pickSite(form, allSites()[0].id);
+		} catch (e) {
+			fetchError = message(e);
+		} finally {
+			fetching = false;
+			// The busy button lost the focus, and is gone once the list is here. Focus that moved on stays.
+			await tick();
+			if (!document.activeElement || document.activeElement === document.body) document.querySelector<HTMLElement>(noSiteList() ? '[data-testid=so-no-list] button' : '#so-site')?.focus();
+		}
+	}
 	// The site a link from Add-ons asked for.
 	let wanted = '';
 	function firstSite() {
 		if (!isNew || !editing || form.format !== 'site' || form.site || !siteList.sites?.length) return;
-		pickSite(form, siteByID(wanted)?.id ?? siteList.sites[0].id);
+		pickSite(form, siteByID(wanted)?.id ?? allSites()[0].id); // a suggested site first
 		wanted = '';
 	}
 
@@ -171,7 +190,7 @@
 		formOpen = true;
 	}
 
-	const sendProto = $derived(form.format === 'site' ? 'torrent' : form.protocol);
+	const sendProto = $derived(form.format === 'site' ? siteProtocol(form.site) : form.protocol);
 	const sendTo = $derived(sendToChoices(downloaders ?? [], sendProto, form.downloader_id));
 	// A chosen Downloader that is not on the list (removed, or of the other
 	// kind after a switch) means any Downloader. Only a removed one is worth a
@@ -182,12 +201,22 @@
 		form.downloader_id = 0;
 	});
 	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
+	const siteToken = $derived(form.site === 'unit3d' || siteByID(form.site)?.uses === 'unit3d');
+	// keySite is the list's entry for this Source: its own words for the key.
+	const keySite = $derived(keySiteOf(form));
 	const siteNeedsUser = $derived(asksUser(form.site));
-	// A cookie site signs in only with the browser cookie, as IPTorrents can.
-	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
+	// A cookie site signs in only with the browser cookie, as a password site also can.
+	const sitePassword = $derived(passwordSite(form.site));
+	const siteTrades = $derived(tokenSite(form.site));
+	const siteCookie = $derived(cookieSite(form.site) || (sitePassword && form.site_login === 'cookie'));
+	// The other way to sign in needs its own secret, so the saved one doesn't stand in for it.
+	function changeLogin(v: string) {
+		form.site_login = v === 'cookie' ? 'cookie' : 'passkey';
+		form.api_key = '';
+	}
 
 	function setFormat(v: string) {
-		form.format = v as SourceForm['format'];
+		switchFormat(form, v as SourceForm['format']);
 		firstSite();
 	}
 
@@ -216,13 +245,22 @@
 		}
 	}
 
-	async function test(s: SourceView, how: 'test' | 'try' = 'test') {
+	// A site that wants something only a person can give, such as the words in a picture.
+	let signIn = $state<{ source: SourceView; ask: SignInAsk | null; failed: string } | null>(null);
+
+	async function test(s: SourceView, how: 'test' | 'try' = 'test', said?: { step: string; answer: string; code: string }) {
 		testing = s.id;
+		// The window follows one Source: another one's test leaves it alone, and once closed it stays closed.
+		const inWindow = signIn?.source.id === s.id;
+		const windowIsMine = () => signIn?.source.id === s.id;
 		try {
-			const r = await api.post<{ ok: boolean; text: string; ms: number; health: SourceHealth }>(`/sources/${s.id}/${how}`);
+			const r = await api.post<{ ok: boolean; text: string; ms: number; health: SourceHealth; sign_in?: SignInAsk }>(`/sources/${s.id}/${how}`, said ? { sign_in: said } : undefined);
+			if (r.sign_in && (windowIsMine() || (!inWindow && !signIn))) signIn = { source: s, ask: r.sign_in, failed: '' };
+			else if (windowIsMine()) signIn = r.ok ? null : { source: s, ask: null, failed: r.text };
 			results[s.id] = { ok: r.ok, text: r.text, hover: r.ok ? `${r.text} (${ms(r.ms)})` : '', extra: r.ok ? testCount(r.text) : '' };
 		} catch (err) {
 			results[s.id] = { ok: false, text: message(err) };
+			if (windowIsMine()) signIn = { source: s, ask: null, failed: message(err) };
 		} finally {
 			testing = 0;
 			await load();
@@ -307,6 +345,14 @@
 							{#if form.site && !siteByID(form.site)}<option value={form.site}>{form.site}</option>{/if}
 						</select>
 						{#if siteList.facts[form.site]?.experimental}<span class="hint" id="so-site-hint" data-testid="so-experimental">{t('sources.sites.experimentalTip')}</span>{/if}
+						{#if isNew && noSiteList()}
+							<!-- No list yet: say so, and let the person ask for it now. -->
+							<div class="no-list" data-testid="so-no-list">
+								<p class="hint" role="status">{t('sources.sites.noList')}</p>
+								<Button size="sm" variant="secondary" type="button" busy={fetching} onclick={fetchSites}>{t('sources.sites.noListRefresh')}</Button>
+							</div>
+							{#if fetchError}<p class="form-error" role="alert">{fetchError}</p>{/if}
+						{/if}
 						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
 					</Field>
 				{:else}
@@ -324,10 +370,10 @@
 				</span>
 			</Field>
 			{#if form.format === 'site'}
-				{#if siteNeedsUser && isNew}
+				{#if sitePassword && !siteTrades}
 					<Field id="so-login" label={t('settings.sources.siteLoginLabel')}>
-						<select id="so-login" class="input" bind:value={form.site_login} data-testid="so-login">
-							<option value="passkey">{t('settings.sources.siteLoginPasskey')}</option>
+						<select id="so-login" class="input" value={form.site_login} onchange={(e) => changeLogin(e.currentTarget.value)} data-testid="so-login">
+							<option value="passkey">{t('settings.sources.siteLoginPassword')}</option>
 							<option value="cookie">{t('settings.sources.siteLoginCookie')}</option>
 						</select>
 					</Field>
@@ -339,24 +385,36 @@
 					<Field id="so-agent" label={t('settings.sources.siteAgentLabel')} hint={t('settings.sources.siteAgentHint')}>
 						<input id="so-agent" class="input mono" bind:value={form.site_agent} maxlength="500" autocomplete="off" spellcheck="false" />
 					</Field>
+				{:else if sitePassword}
+					<Field id="so-user" label={keySite?.key_name || t('settings.sources.siteNameLabel')} hint={siteTrades ? undefined : keySite?.key_where}>
+						<input id="so-user" class="input" bind:value={form.site_user} maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
+					</Field>
+					<Field id="so-key" label={t('settings.sources.sitePasswordLabel')} hint={t('settings.sources.sitePasswordHint')}>
+						<input id="so-key" class="input" type="password" bind:value={form.api_key} autocomplete="new-password" aria-describedby="so-key-hint" />
+					</Field>
+					{#if keySite?.second_name}
+						<Field id="so-second" label={keySite.second_name} hint={(siteTrades && keySite.key_where) || t('settings.sources.siteSecondHint')}>
+							<input id="so-second" class="input" type="password" bind:value={form.site_secret} autocomplete="new-password" aria-describedby="so-second-hint" />
+						</Field>
+					{/if}
 				{:else if siteNeedsUser}
-					<Field id="so-user" label={t('settings.sources.siteUserLabel')} hint={t('settings.sources.siteUserHint')}>
+					<Field id="so-user" label={userLabel(form.site)} hint={t('settings.sources.siteUserHint')}>
 						<input id="so-user" class="input mono" bind:value={form.site_user} inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" />
 					</Field>
 				{/if}
-				{#if siteNeedsKey && !siteCookie}
-					<Field id="so-key" label={form.site === 'unit3d' ? t('settings.sources.tokenLabel') : t('settings.sources.siteKeyLabel')} hint={form.site === 'unit3d' ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
+				{#if siteNeedsKey && !siteCookie && !sitePassword}
+					<Field id="so-key" label={keySite?.key_name || (siteToken ? t('settings.sources.tokenLabel') : keySite?.sign_in === 'key' ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={keySite?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
-			{:else if form.format !== 'rss'}
-				<Field id="so-key" label={t('settings.sources.apiKeyLabel')} hint={t('settings.sources.apiKeyHint')}>
+			{:else if form.format !== 'rss' || keySite?.sign_in === 'key'}
+				<Field id="so-key" label={keySite?.key_name || t('settings.sources.apiKeyLabel')} hint={keySite?.key_where || t('settings.sources.apiKeyHint')}>
 					<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 				</Field>
 			{/if}
 			<SettingGroup label={t('settings.sources.useFor')}>
 				<label class="checkline"><input type="checkbox" bind:checked={form.feed} /><span><b>{t('settings.sources.newest')}</b><br /><span class="hint">{t('settings.sources.newestHint')}</span></span></label>
-				{#if form.format !== 'rss'}
+				{#if !feedOnly(form)}
 					<label class="checkline"><input type="checkbox" bind:checked={form.auto_search} /><span><b>{t('settings.sources.auto')}</b><br /><span class="hint">{t('settings.sources.autoHint')}</span></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.hand_search} /><span><b>{t('settings.sources.hand')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.only_if_empty} data-testid="so-only-if-empty" /><span><b>{t('settings.sources.onlyIfEmpty')}</b><br /><span class="hint">{t('settings.sources.onlyIfEmptyHint')}</span></span></label>
@@ -411,7 +469,7 @@
 						<input id="so-timeout" class="input" type="number" min="1" max="300" bind:value={form.timeout_s} />
 					</Field>
 			</details>
-			{#if form.protocol === 'torrent' || form.format === 'site'}
+			{#if form.protocol === 'torrent' || (form.format === 'site' && siteProtocol(form.site) === 'torrent')}
 				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours || form.pack_ratio)} data-testid="so-seed-goal">
 					<summary>{t('settings.sources.seedGoal')}</summary>
 					<p class="hint">{t('settings.sources.seedGoalHint')}{#if Math.max(Number(form.seed_ratio), Number(form.pack_ratio)) >= 1000 || Math.max(Number(form.seed_hours), Number(form.pack_hours)) >= 8760}{' '}{t('settings.sources.seedNoLimit')}{/if}</p>
@@ -452,6 +510,11 @@
 	</form>
 {/if}
 </Sheet>
+
+{#if signIn}
+	{@const s = signIn.source}
+	<SignInSheet name={s.name} ask={signIn.ask} failed={signIn.failed} busy={testing === s.id} onanswer={(step, answer, code) => test(s, 'test', { step, answer, code })} onagain={() => test(s)} onclose={() => (signIn = null)} />
+{/if}
 
 {#if !loaded}
 	<SkSettings rows={1} />
@@ -536,6 +599,8 @@
 {/if}
 
 <style>
+	.no-list { display: grid; justify-items: start; gap: var(--s-2); }
+	.no-list p { margin: 0; }
 	.testline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 	.list {
 		display: flex;

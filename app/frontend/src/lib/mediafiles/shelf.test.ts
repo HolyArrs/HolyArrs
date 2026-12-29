@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { shelfKinds } from './shelf.ts';
+import { shelfEntries } from './shelf.ts';
 
-describe('shelfKinds', () => {
-	it('lists Movies, TV shows and Music', () => {
-		expect(shelfKinds(() => true, false)).toEqual(['movie', 'show', 'artist']);
+describe('shelfEntries', () => {
+	const on = () => true;
+	it('lists Movies, TV shows, Music and then Stats for people who manage the Library', () => {
+		expect(shelfEntries({ on, kid: false, manage: true }).map((e) => e.key)).toEqual(['movie', 'show', 'artist', 'stats']);
+	});
+	it('leaves Stats out for people who do not manage the Library', () => {
+		expect(shelfEntries({ on, kid: false, manage: false }).map((e) => e.key)).toEqual(['movie', 'show', 'artist']);
 	});
 	it('drops parts that are off and Music for a Kid', () => {
-		expect(shelfKinds((p) => p !== 'shows', false)).toEqual(['movie', 'artist']);
-		expect(shelfKinds((p) => p !== 'shows', true)).toEqual(['movie']);
-		expect(shelfKinds(() => false, false)).toEqual([]);
+		expect(shelfEntries({ on: (p) => p !== 'shows', kid: true, manage: false }).map((e) => e.key)).toEqual(['movie']);
+	});
+	it('links Stats to the stats page', () => {
+		expect(shelfEntries({ on, kid: false, manage: true }).at(-1)?.href).toBe('/library/stats');
 	});
 });

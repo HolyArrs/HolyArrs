@@ -8,9 +8,7 @@
 		value,
 		onchange,
 		sizeItems,
-		sizeLabel = '',
-		label = t('mediafiles.view.label'),
-		testid = 'library-view'
+		sizeLabel = ''
 	}: {
 		options: { value: T; label: string; icon: IconName }[];
 		value: T;
@@ -18,8 +16,6 @@
 		/** null keeps the menu's place in a view that has no art size. */
 		sizeItems?: MenuItem[] | null;
 		sizeLabel?: string;
-		label?: string;
-		testid?: string;
 	} = $props();
 	let buttons: HTMLButtonElement[] = $state([]);
 
@@ -34,11 +30,11 @@
 	}
 </script>
 
-<div class="vs" role="radiogroup" aria-label={label} data-testid={testid}>
+<div class="vs" role="radiogroup" aria-label={t('mediafiles.view.label')} data-testid="library-view">
 	{#each options as o, i (o.value)}
 		{@const on = o.value === value}
 		<div class="seg" class:on>
-			<button bind:this={buttons[i]} type="button" role="radio" aria-checked={on} aria-label={o.label} title={o.label} tabindex={on || (i === 0 && !options.some((x) => x.value === value)) ? 0 : -1} onclick={() => !on && onchange(o.value)} onkeydown={(e) => key(e, i)}>
+			<button bind:this={buttons[i]} type="button" role="radio" aria-checked={on} aria-label={o.label} title={o.label} tabindex={on ? 0 : -1} onclick={() => !on && onchange(o.value)} onkeydown={(e) => key(e, i)}>
 				<Icon name={o.icon} size={16} />
 			</button>
 		</div>

@@ -55,10 +55,12 @@ type Publisher interface {
 // Manager sends Releases to Downloaders and keeps Download records in step.
 type Manager struct {
 	diskSpace spaceManager
-	Store     *database.Store
-	Live      Publisher                                 // may be nil
-	Engine    func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
-	SavePath  string                                    // where the Downloader saves, as it sees it
+	// settleAfter is the last send record settleAttempts looked at (poll loop only).
+	settleAfter int64
+	Store       *database.Store
+	Live        Publisher                                 // may be nil
+	Engine      func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
+	SavePath    string                                    // where the Downloader saves, as it sees it
 	// ConfigDir is HolyArrs's own config folder. A Downloader's save root is
 	// never kept inside it or around it.
 	ConfigDir string
@@ -121,6 +123,7 @@ type Manager struct {
 	rr               map[string]int           // round robin turn per protocol and priority
 	hosts            map[string]chan struct{} // one send at a time per host (a slot of one)
 	lastSend         map[string]time.Time
+	sending          map[int64]sending       // episodes' torrents being added now, by Slot id
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
 	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
 	noList           map[int64]time.Time     // finished torrents whose file list could not be read, since when, by download id
@@ -141,6 +144,7 @@ type Manager struct {
 	early            map[int64]earlyMark     // the last look at each multi-episode torrent, by download id
 	recovery         map[int64]*recoveryMark // re-send passes after a Downloader answers again, by Downloader id
 	recoverySeen     map[int64]bool          // Downloaders the first look after a start has counted
+	unconfirmed      map[warnKey]time.Time   // when each unconfirmed send was last logged
 }
 
 // missCount is how many syncs in a row a download was missing, the snapshot

@@ -80,11 +80,22 @@ func (m *Manager) adoptOutside(ctx context.Context) {
 		}
 	}
 	rs.Close()
+	if len(links) == 0 {
+		return
+	}
+	left, err := readHidden(ctx, db)
+	if err != nil {
+		log.Printf("downloads: looking for outside torrents to import: %v", err)
+		return
+	}
 	taken := 0
 	views := map[int64]SyncView{}
 	for _, l := range links {
 		if taken >= adoptMax || ctx.Err() != nil {
 			return
+		}
+		if left[clientKey{l.downloader, strings.ToLower(l.hash)}] {
+			continue // the person left it there: not HolyArrs' to take in
 		}
 		var dr domain.Downloader
 		if database.Get(ctx, db, "downloaders", l.downloader, &dr) != nil || dr.Removed || dr.State == "disabled" || dr.Protocol != "torrent" {

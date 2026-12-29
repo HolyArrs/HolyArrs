@@ -11,6 +11,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"maps"
 	"math"
 	"net/url"
 	"slices"
@@ -50,8 +51,10 @@ var (
 	ErrNoVault       = errors.New("keys cannot be stored: the secrets vault is not open")
 	ErrSeeders       = errors.New("min_seeders must be 0 or more")
 	ErrSeedGoal      = errors.New("seed_goal is a torrent Source's ratio above 0 and up to 1000, and minutes from 1 to 1 year")
+	ErrSiteKey       = errors.New("this site needs your key: paste it from your account on the site")
+	ErrFeedKey       = errors.New("this site left the list: paste the whole feed address with your new key in it")
 	ErrSiteUser      = errors.New("site_user is your user id on the site: digits only")
-	ErrSiteLogin     = errors.New("site_login is passkey or cookie, and site_agent is one line of up to 500 characters")
+	ErrSiteLogin     = errors.New("site_login is passkey, password or cookie, and site_agent is one line of up to 500 characters")
 )
 
 // AllKinds lists the media types a Source may serve.
@@ -66,17 +69,19 @@ var DefaultCategories = map[string][]int{"movie": {2000}, "tv": {5000}, "music":
 type Input struct {
 	Name   string `json:"name"`
 	Format string `json:"format"`
-	// Site names the built-in site a site-format Source reads (knaben,
-	// torrentscsv, subsplease, nyaa, yts, unit3d, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9, bigfangroup). It is set when the Source is added.
+	// Site is the id of the site a site-format Source reads, from the site
+	// list (GET /api/v1/sources/sites). It is set when the Source is added.
 	Site string `json:"site,omitempty"`
-	// SiteUser is the person's user id on a built-in site that asks for one
-	// beside its key (IPTorrents: the passkey goes in APIKey). Nil keeps it.
+	// SiteUser is the person's user id on a site that asks for one beside its
+	// key, or the user name of a password sign-in. Nil keeps it.
 	SiteUser *string `json:"site_user,omitempty"`
-	// SiteLogin is how a Source signs in to IPTorrents: "passkey" (user id +
-	// passkey, the default) or "cookie" (a browser cookie, kept as the key).
+	// SiteLogin is how a Source signs in to a password site: "password" (the
+	// default) or "cookie" (a browser cookie, kept as the key).
 	SiteLogin *string `json:"site_login,omitempty"`
 	// SiteAgent is the browser user agent sent with that cookie; optional.
-	SiteAgent       *string              `json:"site_agent,omitempty"`
+	SiteAgent *string `json:"site_agent,omitempty"`
+	// SiteSecret is the second secret a site asks beside the password; empty keeps it.
+	SiteSecret      string               `json:"site_secret,omitempty"`
 	Protocol        string               `json:"protocol"`
 	URL             string               `json:"url"`
 	APIKey          string               `json:"api_key"`
@@ -132,6 +137,9 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 		if err := putSecret(tx, v, &src.PathSecretRef, "source_path_key", strings.Join(path, "/"), by); err != nil {
 			return err
 		}
+		if err := putSecret(tx, v, &src.SiteSecretRef, "source_site_secret", siteSecret(in, src), by); err != nil {
+			return err
+		}
 		if err := putSecret(tx, v, &src.ProxySecretRef, "source_proxy_password", pass, by); err != nil {
 			return err
 		}
@@ -158,6 +166,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		return src, err
 	}
 	old := src
+	old.Extra = maps.Clone(src.Extra) // fill changes src's own
 	key, pass, err := fill(in, &src, false)
 	if err != nil {
 		return old, err
@@ -192,6 +201,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 	if src.SecretRef != nil && key == "" && !in.ClearKey && hostOf(src.URL) != hostOf(old.URL) {
 		return old, ErrKeyAgain
 	}
+	if src.SecretRef != nil && key == "" && !in.ClearKey && (passwordLogin(src) != passwordLogin(old) || otherSecretWay(old, src)) {
+		return old, ErrLoginAgain
+	}
 	// The stored proxy address has no password, so a changed scheme, name or host needs it typed again.
 	if src.ProxySecretRef != nil && pass == "" && src.ProxyURL != "" && src.ProxyURL != old.ProxyURL {
 		return old, ErrProxyAgain
@@ -212,6 +224,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			}
 		}
 		if err := putSecret(tx, v, &src.SecretRef, "source_api_key", key, by); err != nil {
+			return err
+		}
+		if err := saveSignInTx(ctx, tx, v, in, old, &src, key, by); err != nil {
 			return err
 		}
 		if urlSent && !(pathKept && slices.Equal(path, oldPath)) {
@@ -280,6 +295,9 @@ func Remove(ctx context.Context, s *database.Store, id int64) error {
 		if err := dropSecret(tx, &src.ProxySecretRef); err != nil {
 			return err
 		}
+		if err := errors.Join(dropSecret(tx, &src.SiteSecretRef), forgetSessionTx(ctx, tx, id)); err != nil {
+			return err
+		}
 		if err := dropSecret(tx, &src.PathSecretRef); err != nil {
 			return err
 		}
@@ -311,7 +329,7 @@ func SetPaused(ctx context.Context, s *database.Store, id int64, paused bool, by
 
 // ConfigFor builds the Client settings for a Source and opens its key, passkey and proxy password.
 func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config, error) {
-	cfg := Config{Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
+	cfg := Config{Named: src.Extra[extraNamedSite] != "", Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
 		GapMS: src.Limits.GapMS, PerWindow: src.Limits.SearchesPerWindow, ProxyAllowLocal: src.ProxyAllowLocal,
 		Window: time.Duration(src.Limits.WindowSeconds) * time.Second, Timeout: time.Duration(src.Limits.TimeoutMS) * time.Millisecond}
 	open := func(ref *int64) (string, error) {
@@ -324,8 +342,21 @@ func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config
 	if cfg.APIKey, err = open(src.SecretRef); err != nil {
 		return cfg, fmt.Errorf("reading the Source key: %w", err)
 	}
-	// A key stored by an older version may still carry whitespace around it.
-	cfg.APIKey = strings.TrimSpace(cfg.APIKey)
+	if passwordLogin(src) {
+		if cfg.Login, err = loginFor(ctx, src, sec); err != nil {
+			return cfg, err
+		}
+	} else {
+		// A key stored by an older version may still carry whitespace around it.
+		cfg.APIKey = strings.TrimSpace(cfg.APIKey)
+		if src.Extra[extraSiteLogin] == "password" {
+			// The site's card asks for something else now; the password is not that.
+			cfg.APIKey = ""
+		}
+		if src.Format == "site" && notThisKey(siteCard(cfg.Site), cfg.SiteLogin) {
+			cfg.APIKey = ""
+		}
+	}
 	if strings.Contains(src.URL, pathMark) {
 		plain, err := open(src.PathSecretRef)
 		if err != nil {
@@ -494,6 +525,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		return "", "", ErrName
 	}
 	src.Name = name
+	if !isNew {
+		sameNamed(&in, src)
+	}
 	if isNew || in.Format != "" {
 		if !slices.Contains([]string{"torznab", "newznab", "rss", "site"}, in.Format) {
 			return "", "", ErrFormat
@@ -501,6 +535,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		src.Format = in.Format
 	}
 	var site Site
+	var named string
 	if src.Format == "site" {
 		id := in.Site
 		if id == "" {
@@ -510,11 +545,15 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if site, ok = SiteByID(id); !ok {
 			// A Source whose site left the list can still be renamed or changed.
 			if isNew || id == "" || id != src.Extra[extraSiteKind] {
-				return "", "", ErrSite
+				return "", "", errNoSite()
 			}
 			site.ID = id
 		}
-		if in.Protocol != "" && in.Protocol != "torrent" {
+		if !isNew && site.Uses != "" && id != src.Extra[extraSiteKind] {
+			// A named site is saved as a type of its own, so it is only picked when adding.
+			return "", "", ErrSite
+		}
+		if in.Protocol != "" && in.Protocol != namedProtocol(site) {
 			return "", "", ErrProtocol
 		}
 		if isNew && strings.TrimSpace(in.URL) == "" {
@@ -525,6 +564,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		if isNew && in.Kinds == nil {
 			in.Kinds = site.Kinds
+		}
+		if isNew && site.Uses != "" && site.Uses != siteAvistaz {
+			if named, err = useNamed(&in, src, &site); err != nil {
+				return "", "", err
+			}
 		}
 	}
 	proto := cmp.Or(in.Protocol, addressProto(in, src))
@@ -541,7 +585,13 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		src.Protocol = proto
 	}
 	// A key pasted with a space around it can come back in an indexer's download links, so a grab would send r=KEY%20 and fail.
-	key = strings.TrimSpace(in.APIKey)
+	if key, err = namedKey(src, strings.TrimSpace(in.APIKey), in.URL); err != nil {
+		return "", "", err
+	}
+	if signsInWithPassword(site, in, src, isNew) {
+		// A password is kept as typed: it may start or end with a space.
+		key = in.APIKey
+	}
 	if raw := strings.TrimSpace(in.URL); raw != "" || isNew {
 		// A typed address must never hold a real path marker, or a stored passkey would be filled into it.
 		raw = strings.ReplaceAll(raw, pathMark, "HOLYARRS-PATHKEY")
@@ -667,47 +717,15 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 	if isNew {
 		src.State = "enabled"
 		src.Extra = newSourceExtra()
+		if named != "" {
+			src.Extra[extraNamedSite] = named
+		}
 	}
-	if site.ID != "" {
-		if src.Extra == nil {
-			src.Extra = map[string]string{}
-		}
-		src.Extra[extraSiteKind] = site.ID
-		if in.SiteUser != nil {
-			user := strings.TrimSpace(*in.SiteUser)
-			if len(user) > 20 || strings.Trim(user, "0123456789") != "" {
-				return "", "", ErrSiteUser
-			}
-			if user == "" {
-				delete(src.Extra, extraSiteUser)
-			} else {
-				src.Extra[extraSiteUser] = user
-			}
-		}
-		if in.SiteLogin != nil {
-			switch strings.TrimSpace(*in.SiteLogin) {
-			case "", "passkey":
-				delete(src.Extra, extraSiteLogin)
-			case "cookie":
-				if site.ID != "iptorrents" {
-					return "", "", ErrSiteLogin
-				}
-				src.Extra[extraSiteLogin] = "cookie"
-			default:
-				return "", "", ErrSiteLogin
-			}
-		}
-		if in.SiteAgent != nil {
-			agent := strings.TrimSpace(*in.SiteAgent)
-			if len(agent) > 500 || strings.ContainsAny(agent, "\r\n") {
-				return "", "", ErrSiteLogin
-			}
-			if agent == "" {
-				delete(src.Extra, extraSiteAgent)
-			} else {
-				src.Extra[extraSiteAgent] = agent
-			}
-		}
+	if err := fillSite(in, src, site, isNew); err != nil {
+		return "", "", err
+	}
+	if err := checkPasswordSource(src, key); err != nil {
+		return "", "", err
 	}
 	if in.OnlyIfEmpty != nil {
 		if src.Extra == nil {

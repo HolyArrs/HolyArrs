@@ -2,6 +2,7 @@ package hooks
 
 import (
 	"crypto/rand"
+	"regexp"
 	"sync"
 	"time"
 
@@ -15,6 +16,7 @@ type stream struct {
 	plugin, ref string // ref: a file id for media, a page id for pages
 	until       time.Time
 	// person is the only one a media link plays for; 0 is anyone signed in.
+	// For a page it is who opened it, the only one who may renew it.
 	person int64
 	// viewer is who opened a page, read again for each of its files.
 	viewer func() (webserver.Caller, bool)
@@ -36,16 +38,39 @@ func (s *streams) issue(plugin, ref string) (string, time.Time) {
 
 func (s *streams) add(v stream) (string, time.Time) {
 	tok := "hms_" + rand.Text()
-	v.until = s.now().Add(streamLife)
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return tok, s.put(tok, v)
+}
+
+// linkShape is what add makes; renew takes nothing else.
+var linkShape = regexp.MustCompile(`^hms_[A-Z2-7]{26}$`)
+
+// renew gives the link tok its full life again, for v. One that ended, or that
+// a restart forgot, starts again: the caller has already checked that v's
+// person may have it. A link in use stays with its own person and page.
+func (s *streams) renew(tok string, v stream) (time.Time, bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	old, ok := s.m[tok]
+	inUse := ok && !s.now().After(old.until)
+	if !linkShape.MatchString(tok) || inUse && (old.person != v.person || old.plugin != v.plugin || old.ref != v.ref) {
+		return time.Time{}, false
+	}
+	return s.put(tok, v), true
+}
+
+// put keeps v under tok for its full life and forgets every ended link. s.mu
+// is held.
+func (s *streams) put(tok string, v stream) time.Time {
 	for k, old := range s.m {
 		if s.now().After(old.until) {
 			delete(s.m, k)
 		}
 	}
+	v.until = s.now().Add(streamLife)
 	s.m[tok] = v
-	return tok, v.until
+	return v.until
 }
 
 // open is what a live token names.

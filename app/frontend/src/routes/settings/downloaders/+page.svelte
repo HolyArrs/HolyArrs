@@ -269,8 +269,7 @@
 	async function abandonAttempt(d: DownloaderView, attempt: DownloaderAttempt) {
 		if (
 			!(await ask(
-				t('settings.downloaders.confirmAbandon', { release: attempt.release_id, slot: attempt.slot_id, name: d.name, app: kindWords[d.kind] })
-			, { yes: t('ui.ask.stop') }))
+				t('settings.downloaders.confirmSend', { release: attempt.release_name || t('settings.downloaders.releaseNumber', { id: attempt.release_id }), name: d.name, app: kindWords[d.kind] }), { yes: t('ui.ask.stop') }))
 		)
 			return;
 		abandoning = attempt.id;
@@ -278,6 +277,7 @@
 			await api.post(`/downloaders/${d.id}/attempts/${attempt.id}/abandon`);
 			toasts.push(t('settings.downloaders.abandoned'), 'ok', { body: t('settings.downloaders.checkFirst') });
 			await loadAttempts(d);
+			void recheckSettingsStatus('downloader');
 		} catch (err) {
 			toasts.push(t('settings.downloaders.abandonFailed'), 'fail', { body: message(err) });
 		} finally {
@@ -360,7 +360,7 @@
 	<Field id="dl-prio" label={t('settings.downloaders.priority')} hint={t('settings.downloaders.priorityHint')}>
 		<input id="dl-prio" class="input" type="number" min="1" max="50" bind:value={form.priority} />
 	</Field>
-{#if form.kind !== 'plugin'}<KindCategories id={isNew ? 0 : (editing?.id ?? 0)} main={form.category} ownOnly={form.own_only} bind:movies={form.category_movies} bind:shows={form.category_shows} bind:music={form.category_music} />{/if}
+{#if form.kind !== 'plugin'}<KindCategories id={isNew ? 0 : (editing?.id ?? 0)} main={form.category} bind:movies={form.category_movies} bind:shows={form.category_shows} bind:music={form.category_music} />{/if}
 <Field id="dl-tags" label={t('settings.downloaders.tags')} hint={t('settings.downloaders.tagsHint')}>
 	<TagInput id="dl-tags" bind:value={form.tags} describedby="dl-tags-hint" testid="dl-tags" />
 </Field>
@@ -553,7 +553,7 @@
 						<p class="small">{t('settings.downloaders.couldNotConfirm', { app: kindWords[d.kind] })}</p>
 						{#each pendingAttempts(attempts[d.id]) as attempt (attempt.id)}
 							<div class="attempt-row">
-								<p class="small">{t('settings.downloaders.attemptLine', { release: attempt.release_id, slot: attempt.slot_id, ago: ago(attempt.created_at) })}</p>
+								<p class="small">{t('settings.downloaders.sendLine', { release: attempt.release_name || t('settings.downloaders.releaseNumber', { id: attempt.release_id }), ago: ago(attempt.created_at) })}</p>
 								<Button variant="plain" type="button" disabled={abandoning === attempt.id} aria-busy={abandoning === attempt.id} onclick={() => abandonAttempt(d, attempt)}>{t('settings.downloaders.giveUp')}</Button>
 							</div>
 						{/each}

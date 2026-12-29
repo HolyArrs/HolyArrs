@@ -118,6 +118,9 @@ func (r *run) fillDownloader(h domain.Downloader, d *DownloaderPlan) (bool, erro
 	if h.Username != "" || d.Username == "" {
 		return false, nil
 	}
+	if h.Adapter == "qbittorrent" && h.SecretRef != nil {
+		return false, nil // signs in with an API key; a user name would make it a password
+	}
 	if r.dry {
 		return true, nil
 	}

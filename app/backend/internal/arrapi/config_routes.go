@@ -53,22 +53,6 @@ func (h *handler) delayRules(w http.ResponseWriter, r *http.Request) ([]obj, boo
 	return l, true
 }
 
-// saveDelay stores the delay rules. A default rule that no app sent
-// (sentDefault) is only listed, never stored: once stored it would count as
-// sent and change the preferred protocol of the Pick rules.
-func (h *handler) saveDelay(w http.ResponseWriter, r *http.Request, l []obj, sentDefault bool) bool {
-	isDefault := func(o obj) bool { return sameID(o, 1) }
-	var was []obj
-	if _, err := readConfig(r.Context(), h.Store, h.side, "delay", &was); err != nil {
-		internalError(w, err)
-		return false
-	}
-	if !sentDefault && !slices.ContainsFunc(was, isDefault) {
-		l = slices.DeleteFunc(l, isDefault)
-	}
-	return h.saveAndFold(w, r, "delay", l)
-}
-
 func (h *handler) listDelay(w http.ResponseWriter, r *http.Request) {
 	if l, ok := h.delayRules(w, r); ok {
 		writeJSON(w, http.StatusOK, l)
@@ -102,7 +86,7 @@ func (h *handler) addDelay(w http.ResponseWriter, r *http.Request) {
 		next = max(next, int64(num(o["id"])))
 	}
 	in["id"] = next + 1
-	if !h.saveDelay(w, r, append(l, in), false) {
+	if !h.saveAndFold(w, r, "delay", append(l, in)) {
 		return
 	}
 	writeJSON(w, http.StatusCreated, in)
@@ -128,7 +112,7 @@ func (h *handler) putDelay(w http.ResponseWriter, r *http.Request) {
 	}
 	in["id"] = id
 	l[i] = in
-	if h.saveDelay(w, r, l, id == 1) {
+	if h.saveAndFold(w, r, "delay", l) {
 		writeJSON(w, http.StatusAccepted, in)
 	}
 }
@@ -151,7 +135,7 @@ func (h *handler) deleteDelay(w http.ResponseWriter, r *http.Request) {
 		notFound(w)
 		return
 	}
-	if h.saveDelay(w, r, slices.Delete(l, i, i+1), false) {
+	if h.saveAndFold(w, r, "delay", slices.Delete(l, i, i+1)) {
 		writeJSON(w, http.StatusOK, obj{})
 	}
 }

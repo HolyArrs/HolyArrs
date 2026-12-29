@@ -1,4 +1,4 @@
-import { lastLibraryKind, partOff, shelfKinds } from '#lib/mediafiles/index.ts';
+import { lastLibraryKind, type ShelfKind, partsNow } from '#lib/mediafiles/index.ts';
 import { redirect, type Load } from '@sveltejs/kit';
 import { session } from '#lib/core/session.svelte.ts';
 
@@ -6,7 +6,17 @@ import { session } from '#lib/core/session.svelte.ts';
 export const load: Load = ({ url }) => {
 	const k = url.searchParams.get('kind');
 	if (k === 'movie' || k === 'show' || k === 'artist') return;
+	const off = (part: string) => partsNow.answer?.parts.find((p) => p.part === part)?.on === false;
+	const allowed = (
+		[
+			['movie', 'movies'],
+			['show', 'shows'],
+			['artist', 'music']
+		] as [ShelfKind, string][]
+	)
+		.filter(([kind, part]) => !off(part) && !(kind === 'artist' && session.kid))
+		.map(([kind]) => kind);
 	const next = new URL(url);
-	next.searchParams.set('kind', lastLibraryKind(shelfKinds((part) => !partOff(part), !!session.kid)));
+	next.searchParams.set('kind', lastLibraryKind(allowed));
 	redirect(307, next.pathname + next.search + next.hash);
 };

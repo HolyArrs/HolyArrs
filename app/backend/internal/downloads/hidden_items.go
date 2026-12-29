@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 
@@ -12,7 +13,7 @@ import (
 // Hiding a job HolyArrs may not remove (#2547): on a Downloader set so
 // HolyArrs only reads it, Remove takes a finished or failed job off the
 // Downloads screen and leaves it in the Downloader, as the arr apps'
-// "ignore" does. The mark lives on the job's dl_items row, so it ends with
+// "ignore" does. Leave it there does the same on any Downloader. The mark lives on the job's dl_items row, so it ends with
 // the row once the Downloader drops the job.
 
 // hideKeyMax caps one item key; client ids are short (an info hash, a
@@ -20,16 +21,17 @@ import (
 const hideKeyMax = 200
 
 // hideOnly says Remove on a client job only hides it: its Downloader is
-// read-only and the job has ended (finished, also one stopped after sharing,
-// or failed), so nothing in the Downloader is left waiting on HolyArrs.
-func hideOnly(locked bool, j Job) bool {
-	return locked && (j.State == StateFinished || j.State == StateFailed)
+// read-only and the job has ended (finished or failed), so nothing in the
+// Downloader is left waiting on HolyArrs.
+func hideOnly(locked bool, state string) bool {
+	return locked && (state == "done" || state == "finished" || state == "seeding" || state == "failed")
 }
 
-// hideItems answers a bulk "hide" on a read-only Downloader. A job that left
-// it or runs again since the page read it is skipped, so one job can't hold
-// back the rest; count says how many were hidden, running how many still run. Hiding another app's job is
-// a Downloader owner's call, as removing it is.
+// hideItems answers a bulk "hide", for jobs the reader lists now: ended ones
+// of a read-only Downloader, or any the person leaves in another one. One
+// HolyArrs still follows (an old download listed as a client row) ends as
+// Leave it there does, or its seeding rules would remove it later. Hiding another app's job is a
+// Downloader owner's call, as removing it is.
 func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys []string) {
 	if len(keys) == 0 || len(keys) > 1000 {
 		webserver.Fail(w, http.StatusBadRequest, "hashes needs 1 to 1000 item ids")
@@ -46,10 +48,6 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 		webserver.Fail(w, http.StatusNotFound, ErrNoDownloader.Error())
 		return
 	}
-	if !readOnlyFor(d) {
-		webserver.Fail(w, http.StatusConflict, "HolyArrs may change this Downloader: remove the jobs instead")
-		return
-	}
 	if a.DLSync == nil {
 		webserver.Fail(w, http.StatusConflict, ErrNotSupported.Error())
 		return
@@ -58,34 +56,64 @@ func (a *Web) hideItems(w http.ResponseWriter, r *http.Request, id int64, keys [
 	for _, j := range a.DLSync.Store.Current(id).Items {
 		jobs[strings.ToLower(j.ID)] = j
 	}
-	exact, running := make([]string, 0, len(keys)), 0
+	exact := make([]string, 0, len(keys))
 	for _, item := range keys {
 		j, ok := jobs[strings.ToLower(item)]
 		if !ok {
-			continue
+			continue // gone since the page was read: nothing left to hide
 		}
-		if !hideOnly(true, j) {
-			running++
-			continue
+		if _, st, _ := clientPhase(j); readOnlyFor(d) && !hideOnly(true, st) {
+			webserver.Fail(w, http.StatusConflict, "only finished or failed jobs can be hidden; "+item+" is still running")
+			return
 		}
 		exact = append(exact, j.ID)
 	}
-	if len(exact) == 0 && running > 0 {
-		webserver.Fail(w, http.StatusConflict, "only finished or failed jobs can be hidden; these are still running")
-		return
-	}
 	if len(exact) == 0 {
-		// All gone from the Downloader already: nothing is left to hide.
-		webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": 0, "running": 0})
+		item := keys[0]
+		webserver.Fail(w, http.StatusNotFound, "the Downloader does not list "+item)
 		return
 	}
-	if !a.changeOutsideOK(w, r, id, exact) {
+	if !a.changeOutsideOK(w, r, id, keys) {
 		return
 	}
-	if err := a.Manager().HideItems(r.Context(), id, exact); err != nil {
-		webserver.Fail(w, http.StatusInternalServerError, err.Error())
+	followed, err := a.Manager().followedJobs(r.Context(), id)
+	if err != nil {
+		webserver.Internal(w, "api", err)
 		return
 	}
-	a.manyChangedEvent(r, id, exact, "hide", "hid from Downloads", nil)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(exact), "running": running})
+	who := ""
+	if p, ok := webserver.From(r.Context()); ok {
+		who = p.Name
+	}
+	refused := ""
+	for _, k := range exact {
+		row, ok := followed[strings.ToLower(k)]
+		if !ok {
+			continue
+		}
+		if _, err := a.Manager().RemoveSaid(r.Context(), row, RemoveChoice{InClient: InClientLeave}, actor(r), who); errors.Is(err, ErrImporting) || errors.Is(err, ErrCutOff) || errors.Is(err, ErrDownloaderReadOnly) {
+			refused = err.Error() // the others are still left
+		} else if err != nil && !errors.Is(err, ErrNotActive) {
+			webserver.Internal(w, "api", err)
+			return
+		}
+	}
+	outside := make([]string, 0, len(exact))
+	for _, k := range exact {
+		if _, ok := followed[strings.ToLower(k)]; !ok {
+			outside = append(outside, k)
+		}
+	}
+	if len(outside) > 0 {
+		if err := a.Manager().HideItems(r.Context(), id, outside); err != nil {
+			webserver.Fail(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		a.manyChangedEvent(r, id, outside, "hide", "hid from Downloads", nil)
+	}
+	if refused != "" {
+		webserver.Fail(w, http.StatusConflict, refused)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "count": len(exact)})
 }

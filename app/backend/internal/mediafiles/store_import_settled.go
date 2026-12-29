@@ -82,6 +82,20 @@ func ImportRefused(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 	return ok, err
 }
 
+// NothingTaken reports whether no import of the download placed a file, was cut
+// short placing one or is still open, and no Slot waits on a card or a search
+// of its own for it. Only then may its files go because of what an import that
+// has just begun found in them. slotIDs are the download's Slots.
+func NothingTaken(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, `SELECT NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state NOT IN ('failed', 'rejected'))
+		AND NOT EXISTS (SELECT 1 FROM imports i, json_each(i.result) r WHERE i.download_id = ?1 AND json_extract(r.value, '$.outcome') IN ('placed', 'placing'))
+		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state IN ('needs_a_decision', 'searching'))
+		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.id IN (SELECT value FROM json_each(?2)) AND s.active_download_id IS NULL AND s.state IN ('importing', 'needs_a_decision'))`,
+		downloadID, slotList(slotIDs)).Scan(&ok)
+	return ok, err
+}
+
 // ImportRunning reports whether HolyArrs is placing the download's files: its
 // import Job runs, a Slot of it is importing, or an import of it was cut
 // short and a Slot still waits for this download. An import cut short that no

@@ -52,7 +52,8 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 }
 
 // openPage gives a short-lived address for one plugin page; the sandboxed
-// frame loads its files from there.
+// frame loads its files from there. While the page stays open the app
+// sends that address's token back as keep, so it goes on working.
 func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 	pl, pg := r.PathValue("plugin"), r.PathValue("page")
 	p, ok := h.Reg.page(pl, pg)
@@ -61,7 +62,18 @@ func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusNotFound, "no such plugin page")
 		return
 	}
-	tok, until := h.pageToks.add(stream{plugin: pl, ref: pg, viewer: h.Viewer(r)})
+	var in struct {
+		Keep string `json:"keep"`
+	}
+	_ = json.NewDecoder(io.LimitReader(r.Body, 1<<10)).Decode(&in) // opening sends no body
+	link := stream{plugin: pl, ref: pg, person: who.UserID, viewer: h.Viewer(r)}
+	tok, until := in.Keep, time.Time{}
+	if tok == "" {
+		tok, until = h.pageToks.add(link)
+	} else if until, ok = h.pageToks.renew(tok, link); !ok {
+		webserver.Fail(w, http.StatusNotFound, "this page has ended; open it again")
+		return
+	}
 	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"url": "/api/v1/plugin-page-files/" + tok + "/" + p.File, "expires": until})
 }
 
