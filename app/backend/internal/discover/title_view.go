@@ -301,6 +301,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		"item_id IN (SELECT id FROM items WHERE title_id = ?) ORDER BY id", t.ID); err != nil {
 		return v, err
 	}
+	var stuckNotes map[int64]string
 	for _, s := range slots {
 		var ver mediafiles.Version
 		if batch != nil {
@@ -312,8 +313,11 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		if s.LastReason != nil {
 			sv.Reason = *s.LastReason
 		}
-		if sources.StuckChoice(s, time.Now()) {
-			sv.Reason = sources.StuckReason(ctx, db, s)
+		if sources.StuckChoice(s, now) {
+			if stuckNotes == nil {
+				stuckNotes = sources.StuckReasons(ctx, db)
+			}
+			sv.Reason = sources.StuckReasonFrom(stuckNotes, s)
 		}
 		if s.ActiveDownloadID != nil {
 			var d domain.Download

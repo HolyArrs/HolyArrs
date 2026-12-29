@@ -212,6 +212,7 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 	}
 	byItem := map[int64][]EpisodeSlot{}
 	now := time.Now()
+	var stuckNotes map[int64]string
 	for _, s := range slots {
 		es := EpisodeSlot{ID: s.ID, Version: label[s.VersionID], VersionID: s.VersionID, State: string(s.State), StateLabel: h.StateLabels[s.State], FileID: s.FileID, GoodEnough: s.GoodEnough, KeepUpToDate: s.KeepUpToDate}
 		if s.FileID != nil {
@@ -232,7 +233,10 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 			es.Reason = *s.LastReason
 		}
 		if sources.StuckChoice(s, now) {
-			es.Reason = sources.StuckReason(r.Context(), db, s)
+			if stuckNotes == nil {
+				stuckNotes = sources.StuckReasons(r.Context(), db)
+			}
+			es.Reason = sources.StuckReasonFrom(stuckNotes, s)
 		}
 		byItem[s.ItemID] = append(byItem[s.ItemID], es)
 	}

@@ -377,7 +377,15 @@ func (h *handler) slotMedia(ctx context.Context, js []domain.Job) (map[int64]med
 	if err != nil || len(owners) == 0 {
 		return owners, err
 	}
-	kinds, err := mediafiles.TitleKinds(ctx, h.Store.Read())
+	seen := make(map[int64]bool, len(owners))
+	titleIDs := make([]int64, 0, len(owners))
+	for _, o := range owners {
+		if !seen[o.Title] {
+			seen[o.Title] = true
+			titleIDs = append(titleIDs, o.Title)
+		}
+	}
+	kinds, err := mediafiles.TitleKindsOf(ctx, h.Store.Read(), titleIDs)
 	if err != nil {
 		return nil, err
 	}
