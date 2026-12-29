@@ -1,6 +1,7 @@
 package arrapi
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"regexp"
@@ -61,14 +62,62 @@ type parseRow struct {
 	SourceIDs        map[string]string `db:"source_ids,json"`
 }
 
-// parseRefs lists the Library titles of this side's kind a name can be
+// cachedParseRefs returns the Library title references for this side, reusing
+// the previous read while Store.LibraryTag is unchanged. Season names are
+// loaded lazily into a cloned slice so published slices are never mutated.
+func (h *handler) cachedParseRefs(ctx context.Context, withSeasons bool) ([]mediafiles.TitleRef, []parseRow, error) {
+	tag := h.Store.LibraryTag()
+	if tag != "" {
+		h.parseMu.Lock()
+		if h.parseTag == tag && (!withSeasons || h.parseSeasons) {
+			refs, rows := h.parseRefs, h.parseRows
+			h.parseMu.Unlock()
+			return refs, rows, nil
+		}
+		if h.parseTag == tag && withSeasons && !h.parseSeasons {
+			refsCopy := slices.Clone(h.parseRefs)
+			rows := h.parseRows
+			h.parseMu.Unlock()
+			mediafiles.AddSeasonNames(ctx, h.Store.Read(), refsCopy)
+			if h.Store.LibraryTag() == tag {
+				h.parseMu.Lock()
+				if h.parseTag == tag && !h.parseSeasons {
+					h.parseRefs = refsCopy
+					h.parseSeasons = true
+				}
+				h.parseMu.Unlock()
+			}
+			return refsCopy, rows, nil
+		}
+		h.parseMu.Unlock()
+	}
+
+	refs, rows, err := h.parseRefsFor(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	if withSeasons {
+		mediafiles.AddSeasonNames(ctx, h.Store.Read(), refs)
+	}
+	if tag != "" && h.Store.LibraryTag() == tag {
+		h.parseMu.Lock()
+		h.parseTag = tag
+		h.parseRows = rows
+		h.parseRefs = refs
+		h.parseSeasons = withSeasons
+		h.parseMu.Unlock()
+	}
+	return refs, rows, nil
+}
+
+// parseRefsFor lists the Library titles of this side's kind a name can be
 // matched with, one small record each, as a feed is matched.
-func (h *handler) parseRefs(r *http.Request) ([]mediafiles.TitleRef, []parseRow, error) {
+func (h *handler) parseRefsFor(ctx context.Context) ([]mediafiles.TitleRef, []parseRow, error) {
 	kind := "movie"
 	if h.side == "sonarr" {
 		kind = "show"
 	}
-	rows, err := database.Select[parseRow](r.Context(), h.Store.Read(), "titles", "kind = ? AND state NOT IN ('removed', 'lookup_failed')", kind)
+	rows, err := database.Select[parseRow](ctx, h.Store.Read(), "titles", "kind = ? AND state NOT IN ('removed', 'lookup_failed')", kind)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -97,19 +146,13 @@ func (h *handler) parseTitle(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
-	refs, titles, err := h.parseRefs(r)
-	if err != nil {
-		internalError(w, err)
-		return
-	}
 	out := map[string]any{"title": name, "customFormatScore": 0, "languages": []language{{ID: 0, Name: "Unknown"}}, "customFormats": []any{}}
-	if h.side == "sonarr" {
-		out["episodes"] = []episode{}
-	}
+	var err error
 	if h.side == "radarr" {
-		err = h.parseMovie(r, name, refs, titles, out)
+		err = h.parseMovie(r, name, out)
 	} else {
-		err = h.parseShow(r, name, refs, titles, out)
+		out["episodes"] = []episode{}
+		err = h.parseShow(r, name, out)
 	}
 	if err != nil {
 		internalError(w, err)
@@ -207,10 +250,14 @@ func showsOfName(p releasename.Result, refs []mediafiles.TitleRef) []mediafiles.
 
 // parseMovie answers for the Radarr side. A name that reads as a show
 // episode is no movie, so it is answered with nothing but its title.
-func (h *handler) parseMovie(r *http.Request, name string, refs []mediafiles.TitleRef, titles []parseRow, out map[string]any) error {
+func (h *handler) parseMovie(r *http.Request, name string, out map[string]any) error {
 	p := releasename.Parse(name, releasename.Hints{})
 	if p.IsShow() || p.Music != nil || p.Title.Value == "" {
 		return nil
+	}
+	refs, titles, err := h.cachedParseRefs(r.Context(), false)
+	if err != nil {
+		return err
 	}
 	ids := nameIDs("radarr", name)
 	found, left := byNameIDs(ids, titles, refs)
@@ -264,7 +311,11 @@ func parsedQuality(side string, p releasename.Result) map[string]any {
 
 // parseShow answers for the Sonarr side. A name that is no show episode
 // is answered with nothing but its title.
-func (h *handler) parseShow(r *http.Request, name string, refs []mediafiles.TitleRef, titles []parseRow, out map[string]any) error {
+func (h *handler) parseShow(r *http.Request, name string, out map[string]any) error {
+	refs, titles, err := h.cachedParseRefs(r.Context(), false)
+	if err != nil {
+		return err
+	}
 	p := releasename.Parse(name, releasename.Hints{})
 	found, refs := byNameIDs(nameIDs("sonarr", name), titles, refs)
 	byID := found != nil
@@ -276,7 +327,11 @@ func (h *handler) parseShow(r *http.Request, name string, refs []mediafiles.Titl
 		// a season may go by its name ("Show Rising - 03").
 		// A film may be called like a show and its season ("Show Rising 2012").
 		film := !p.IsShow() && p.Year.Value > 0
-		mediafiles.AddSeasonNames(r.Context(), h.Store.Read(), refs)
+		seasonRefs, seasonRows, err := h.cachedParseRefs(r.Context(), true)
+		if err != nil {
+			return err
+		}
+		_, refs = byNameIDs(nameIDs("sonarr", name), seasonRows, seasonRefs)
 		if q := mediafiles.ParseForLibrary(name, releasename.Hints{Show: true}, refs); q.IsShow() && !(film && mediafiles.IsPack(q)) {
 			if !byID {
 				found = matched(q, refs)
@@ -292,7 +347,6 @@ func (h *handler) parseShow(r *http.Request, name string, refs []mediafiles.Titl
 	out["parsedEpisodeInfo"] = parsedEpisode(name, p)
 	out["languages"] = parsedLanguages("sonarr", p)
 	eps := []episode{}
-	var err error
 	if found != nil {
 		if eps, err = h.parsedEpisodes(r, found.ID, p); err != nil {
 			return err
@@ -361,15 +415,13 @@ func (h *handler) parsedEpisodes(r *http.Request, titleID int64, p releasename.R
 	if len(found) == 0 {
 		return []episode{}, nil
 	}
-	// Read whole, not only the found ones: a season's and a show's last
-	// episode are told by the others.
-	all, err := h.episodesWhere(r.Context(), "title_id = ?", titleID)
-	if err != nil {
-		return nil, err
+	// Keep the whole show's episodes for finale marking, but only look up
+	// file ids for the episodes this release actually matched.
+	wantIDs := make(map[int64]bool, len(found))
+	for _, f := range found {
+		wantIDs[f.ItemID] = true
 	}
-	return slices.DeleteFunc(all, func(e episode) bool {
-		return !slices.ContainsFunc(found, func(f mediafiles.EpisodeRef) bool { return f.ItemID == e.ID })
-	}), nil
+	return h.episodesFromRows(r.Context(), items, wantIDs)
 }
 
 // parsedEpisode is a show name read the way Sonarr's parsedEpisodeInfo shows it.

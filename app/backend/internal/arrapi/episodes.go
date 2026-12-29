@@ -48,17 +48,40 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 	if err != nil || len(its) == 0 {
 		return []episode{}, err
 	}
-	ids := make([]int64, len(its))
-	for i, it := range its {
-		ids[i] = it.ID
+	return h.episodesFromRows(ctx, its, nil)
+}
+
+// episodesFromRows turns already-loaded episode items into API episodes.
+// When only is non-nil, main file IDs are fetched only for those item IDs and
+// only those episodes are returned, while finale types are still computed
+// against all rows in its.
+func (h *handler) episodesFromRows(ctx context.Context, its []mediafiles.Item, only map[int64]bool) ([]episode, error) {
+	if len(its) == 0 {
+		return []episode{}, nil
+	}
+	var ids []int64
+	if only == nil {
+		ids = make([]int64, len(its))
+		for i, it := range its {
+			ids[i] = it.ID
+		}
+	} else {
+		ids = make([]int64, 0, len(only))
+		for id := range only {
+			ids = append(ids, id)
+		}
 	}
 	files, err := library.MainFileOfItems(ctx, h.Store.Read(), ids)
 	if err != nil {
 		return nil, err
 	}
+	seenShow := make(map[int64]bool)
 	var shows []int64
 	for _, it := range its {
-		shows = append(shows, it.TitleID)
+		if !seenShow[it.TitleID] {
+			seenShow[it.TitleID] = true
+			shows = append(shows, it.TitleID)
+		}
 	}
 	ended, err := mediafiles.EndedTitles(ctx, h.Store.Read(), shows)
 	if err != nil {
@@ -88,6 +111,9 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 		out = append(out, e)
 	}
 	markFinales(out, h.now(), func(id int64) bool { return ended[id] })
+	if only != nil {
+		out = slices.DeleteFunc(out, func(e episode) bool { return !only[e.ID] })
+	}
 	return out, nil
 }
 
