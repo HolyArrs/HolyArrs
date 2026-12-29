@@ -551,7 +551,7 @@ type ArtistTotals struct {
 func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Time) (ArtistTotals, error) {
 	var t ArtistTotals
 	var next, last sql.NullString
-	err := db.QueryRowContext(ctx, `SELECT count(*), COALESCE(sum(included), 0), min(CASE WHEN included AND release_date > ? THEN release_date END),
+	err := db.QueryRowContext(ctx, `SELECT count(*), COALESCE(sum(included AND dropped_at IS NULL), 0), min(CASE WHEN included AND release_date > ? THEN release_date END),
 		max(CASE WHEN included AND release_date <= ? THEN release_date END)
 		FROM parts WHERE title_id = ? AND kind = 'album'`, database.FormatTime(now), database.FormatTime(now), titleID).Scan(&t.Albums, &t.Included, &next, &last)
 	if err != nil {

@@ -22,7 +22,7 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import type { TrackView } from './types.ts';
-	import { albumCover, albumStateOf, betterCopies, countedAlbums, listedTracks, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
+	import { albumCover, albumStateOf, betterCopies, cardAlbums, countedAlbums, listedTracks, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
 	import { ReleaseSheet, DeleteSheet, ShowDeleteDialog, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
 	import { NoDownloaderNote, editedName, downloadTone } from '#lib/downloads/index.ts';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -143,10 +143,11 @@
 		KINDS().map(([k, label]) => ({ k, label, list: shown.filter((a) => kindOf(a) === k).sort((x, y) => (y.release_date ?? '').localeCompare(x.release_date ?? '')) })).filter((g) => g.list.length)
 	);
 	// The card's counts leave out a release MusicBrainz no longer lists, though its row stays.
-	const counted = $derived(countedAlbums(albums));
+	const counted = $derived(cardAlbums(albums));
 	const have = $derived(counted.reduce((n, a) => n + a.in_library, 0));
 	const total = $derived(counted.reduce((n, a) => n + a.tracks, 0));
-	const missing = $derived(counted.reduce((n, a) => n + a.missing + (a.file_missing_kept ?? 0), 0));
+	// Only what the artist search looks for: it skips a release no longer listed.
+	const missing = $derived(countedAlbums(albums).reduce((n, a) => n + a.missing + (a.file_missing_kept ?? 0), 0));
 	// Tracks below Good enough that the artist search looks for (included, kept up to date albums).
 	const better = $derived(betterCopies(albums));
 	const fullAlbums = $derived(counted.filter((a) => a.tracks > 0 && a.in_library >= a.tracks).length);
@@ -165,7 +166,7 @@
 	});
 	// The same four states as a movie or a show: downloading, failed, have, missing.
 	const libKind = $derived<'have' | 'downloading' | 'failed' | 'missing'>(counted.some((a) => a.state === 'downloading') ? 'downloading' : counted.some((a) => a.state === 'failed') ? 'failed' : have > 0 ? 'have' : 'missing');
-	const libSub = $derived(libKind === 'downloading' ? t('discover.titleLibrary.onItsWay') : libKind === 'failed' ? t('discover.titleLibrary.lastTryFailed') : title?.gate_reason || (libKind === 'missing' && !counted.some((a) => a.file_missing) ? (title?.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing')) : undefined));
+	const libSub = $derived(libKind === 'downloading' ? t('discover.titleLibrary.onItsWay') : libKind === 'failed' ? t('discover.titleLibrary.lastTryFailed') : counted.length && counted.every((a) => a.dropped) ? t('library.album.noLongerListed') : title?.gate_reason || (libKind === 'missing' && !counted.some((a) => a.file_missing) ? (title?.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing')) : undefined));
 
 	const year = (iso?: string) => (iso ? iso.slice(0, 4) : '');
 	const len = (ms?: number) => {

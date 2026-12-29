@@ -77,9 +77,15 @@ func syncAlbumsTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, a metadat
 			if e.DroppedAt == nil && EqStr(e.ReleaseType, str(typ)) && slices.Equal(e.SecondaryTypes, sec) {
 				continue
 			}
+			back := e.DroppedAt != nil && e.Included
 			e.DroppedAt, e.ReleaseType, e.SecondaryTypes = nil, str(typ), sec
 			if err := database.Update(tx, "parts", e, by); err != nil {
 				return out, err
+			}
+			if back {
+				if err := restoreTracksTx(ctx, tx, e.ID, now, by); err != nil {
+					return out, err
+				}
 			}
 			out.AlbumsChanged++
 		}
