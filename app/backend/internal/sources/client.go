@@ -108,6 +108,8 @@ type Client struct {
 	last time.Time
 	hits []time.Time
 	caps *Caps
+	// wordsUntil is how long caps is only the words fallback of searchCaps; zero when the Source told them.
+	wordsUntil time.Time
 	// pass is, per host, what a bot-check solver's browser got past the check with.
 	pass map[string]*clearance
 	// nyaaRecent holds Nyaa's latest search answers, by address.
@@ -465,7 +467,7 @@ func (c *Client) capsWith(ctx context.Context, observer func(string, time.Durati
 		}
 	}
 	c.mu.Lock()
-	c.caps = &caps
+	c.caps, c.wordsUntil = &caps, time.Time{}
 	c.mu.Unlock()
 	return caps, nil
 }

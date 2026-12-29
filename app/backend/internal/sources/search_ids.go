@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 )
 
 // search is Search that also says whether the Source was asked by an id,
@@ -40,6 +41,9 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 	}
 	c.mu.Lock()
 	caps := c.caps
+	if !c.wordsUntil.IsZero() && time.Now().After(c.wordsUntil) {
+		caps = nil
+	}
 	c.mu.Unlock()
 	if caps == nil {
 		got, err := c.searchCaps(ctx)
@@ -277,6 +281,10 @@ func withSubCategories(asked, offered []int) []int {
 	return out
 }
 
+// wordsFor is how long a named site is searched by words before it is asked
+// again what it can do, so one bad answer doesn't last until a restart.
+const wordsFor = time.Hour
+
 // searchCaps is what a search may ask for. A named site that answers but tells
 // no usable list of what it can do is searched by words, which every Torznab
 // and Newznab site takes. A refused key or a site that is down stays an error.
@@ -289,7 +297,7 @@ func (c *Client) searchCaps(ctx context.Context) (Caps, error) {
 	}
 	caps = Caps{Search: true, Params: map[string][]string{"search": {"q"}}}
 	c.mu.Lock()
-	c.caps = &caps
+	c.caps, c.wordsUntil = &caps, time.Now().Add(wordsFor)
 	c.mu.Unlock()
 	return caps, nil
 }

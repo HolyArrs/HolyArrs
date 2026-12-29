@@ -4,7 +4,9 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
+	"time"
 )
 
 // A named site that doesn't say what it can do is searched by words, so its
@@ -41,5 +43,43 @@ func TestNamedSiteWithoutCaps(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// One bad answer, such as a page shown during maintenance, doesn't leave a
+// good site on words alone until a restart: it is asked again after a while.
+func TestNamedSiteCapsComeBack(t *testing.T) {
+	broken, asks := true, []string{}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		asks = append(asks, q.Get("t")+q.Get("imdbid"))
+		if q.Get("t") != "caps" {
+			_, _ = w.Write([]byte(`<rss><channel><item><title>Made Up 2001</title><link>http://x.test/1</link></item></channel></rss>`))
+		} else if broken {
+			_, _ = w.Write([]byte(`<html><body>Back soon</body></html>`))
+		} else {
+			_, _ = w.Write([]byte(`<caps><searching><search available="yes"/><movie-search available="yes" supportedParams="q,imdbid"/></searching></caps>`))
+		}
+	}))
+	defer srv.Close()
+	c := New(Config{Format: "torznab", Protocol: "torrent", URL: srv.URL, APIKey: "key1", AllowLocal: true, Named: true})
+	search := func() {
+		if _, err := c.Search(context.Background(), Query{Title: "Made Up", Year: 2001, IMDb: "tt0000123"}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	search()
+	broken = false
+	search()
+	if got := strings.Join(asks, " "); got != "caps search search" {
+		t.Fatalf("asked too often: %s", got)
+	}
+	c.wordsUntil = time.Now().Add(-time.Second)
+	search()
+	c.wordsUntil = time.Time{}
+	asks = nil
+	search()
+	if got := strings.Join(asks, " "); !strings.HasPrefix(got, "movie0000123") {
+		t.Fatalf("still on words: %s", got)
 	}
 }
