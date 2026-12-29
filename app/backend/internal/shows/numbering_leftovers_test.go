@@ -206,6 +206,8 @@ func TestRescanLeavesNumberedLeftover(t *testing.T) {
 		"left alone by hand": "UPDATE files SET leftover_dismissed = 1 WHERE origin = 'found'",
 		"slot filled": `UPDATE slots SET file_id = (SELECT id FROM files WHERE relative_path LIKE '%S01E01%'), state = 'in_library'
 			WHERE item_id IN (SELECT id FROM items WHERE json_extract(numbers, '$.episode') = 15)`,
+		"slot downloading": `UPDATE slots SET state = 'downloading'
+			WHERE item_id IN (SELECT id FROM items WHERE json_extract(numbers, '$.episode') = 15)`,
 		"waiting for the seasons": "UPDATE titles SET seasons_differ = 1",
 	} {
 		t.Run(name, func(t *testing.T) {
