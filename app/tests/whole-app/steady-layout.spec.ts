@@ -119,6 +119,15 @@ test('the phone Library offers only the kinds this person has, and none before i
 	await page.evaluate(() => localStorage.setItem('holyarrs.library-last-kind', 'artist'));
 	await page.getByRole('link', { name: 'Library', exact: true }).tap();
 	await expect(page).toHaveURL(/kind=movie/);
+	// A Kid never gets Music: it carries no age rating.
+	change = (p) => p;
+	await page.route('**/api/v1/auth/me', async (r) => {
+		const res = await r.fetch();
+		await r.fulfill({ response: res, json: { ...(await res.json()), max_rating: 'PG' } });
+	});
+	await page.goto('/library?kind=movie');
+	await expect(kinds).toHaveText(['Movies', 'TV shows']);
+	await page.unroute('**/api/v1/auth/me');
 	// Only Movies on: nothing to switch, and nothing flashes while the answer is on its way.
 	change = (p) => (p.part === 'music' || p.part === 'shows' ? { ...p, on: false } : p);
 	held = new Promise<void>((done) => { answer = done; });

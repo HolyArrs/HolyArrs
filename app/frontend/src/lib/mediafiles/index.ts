@@ -273,7 +273,6 @@ export type { RemovePlan } from './organise.ts';
 export type { RenameStep } from './organise.ts';
 export type { RestoreResult } from './holding.ts';
 export type { SavedFilter } from './table.ts';
-export type { ShelfKind } from './last-kind.ts';
 export type { SortDir } from './table.ts';
 export type { SortKey } from './table.ts';
 export { createTitleSearch } from './title-search.svelte.ts';
