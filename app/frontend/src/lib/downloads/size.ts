@@ -1,5 +1,6 @@
 // Sizes in plain units with 1000-based steps: 999 KB, 1 MB, 1.7 GB, 18 GB, 1 TB.
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { protocolWord } from '../core/format.ts';
 
 export type KindKey = '' | 'movie' | 'show' | 'artist';
 
@@ -41,12 +42,6 @@ export function protocolOf(r: { protocol?: string; downloader_kind?: string }): 
 	if (k === 'sabnzbd' || k === 'nzbget') return 'usenet';
 	if (k === 'qbittorrent' || k === 'transmission' || k === 'deluge' || k === 'rtorrent' || k === 'aria2') return 'torrent';
 	return '';
-}
-
-/** A protocol's name on screen; one a plugin brings shows as its own word. */
-export function protocolWord(p: string): string {
-	if (p === 'direct') return 'HTTP / HTTPS';
-	return p.charAt(0).toUpperCase() + p.slice(1);
 }
 
 /** The networks to filter by: Usenet and Torrent always, then each other one in use, by name. */

@@ -38,6 +38,7 @@ export default defineConfig({
 	projects: [
 		// setup is the first app.spec test alone (first run: the owner, the parts, the Movies folder); every project builds on it.
 		{ name: 'setup', testMatch: '**/whole-app/app.spec.ts', grep: firstRun, use: { ...devices['Desktop Chrome'] } },
+		{ name: 'pluginnetworks', testMatch: '**/downloads/plugin-networks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'desktop', testMatch: '**/whole-app/app.spec.ts', grepInvert: firstRun, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A Library title opens from its stored record while the metadata server is down.
 		{ name: 'metadatadown', testMatch: '**/discover/title-metadata-down.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

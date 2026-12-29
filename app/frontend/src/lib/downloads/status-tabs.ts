@@ -1,7 +1,7 @@
 // The status tabs on the Downloads table: All, Waiting, In progress, Problems, Done, with sub-statuses under Waiting, In progress and Problems (All and Done have none). Pure, so it can be tested.
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { protocolWord } from '../core/format.ts';
 import type { DownloadRow } from '../core/types.ts';
-import { protocolWord } from './size.ts';
 
 export type Stage = 'checking' | 'queued' | 'paused' | 'downloading' | 'stalled' | 'importing' | 'done' | 'seeding' | 'failed' | 'decide';
 

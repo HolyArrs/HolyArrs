@@ -161,11 +161,11 @@
 	});
 	const rows = $derived(labelled ? byTrack.filter((r) => byLabels(r, labelKey)) : byTrack);
 	const kindCount = (k: string) => everyRow.filter((r) => kindOf(r) === k).length;
-	// A picked network stays listed after its last row goes, so it can be seen and cleared.
-	const sources = $derived(networksOf([srcOn, ...everyRow.map(protocolOf), ...Object.values(outside.rest).map((e) => e.protocol)]));
 	const srcCount = (k: string) => everyRow.filter((r) => protocolOf(r) === k).length;
 	// The picked tab and sub-tab live in the address as show=tab or tab.sub.
 	const dls = new Downloaders(() => watch);
+	// Every Downloader's network is listed, idle or not. A picked network stays listed after its last row goes, so it can be seen and cleared.
+	const sources = $derived(networksOf([srcOn, ...dls.clients.map((c) => c.protocol), ...everyRow.map(protocolOf), ...Object.values(outside.rest).map((e) => e.protocol)]));
 	const tabNow = (r: DownloadRow): PaneTab => (tabsOf(r).includes(tabOf(r.id)) ? tabOf(r.id) : 'Info');
 	let xtabOn = $state<Record<number, PaneTab>>({});
 	const tabOf = (id: number) => xtabOn[id] ?? 'Info';

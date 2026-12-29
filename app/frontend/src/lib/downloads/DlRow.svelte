@@ -12,7 +12,7 @@
 	import { trackerLine } from './groups.ts';
 	import { tip } from './tip.ts';
 	import { clientMark, swarmTotal } from './panel-words.ts';
-	import { size as bytes, categoryWords, protocolOf, protocolWord, KIND_WORD } from './size.ts';
+	import { size as bytes, categoryWords, protocolOf, KIND_WORD } from './size.ts';
 	import { kindOf, kindWords, manyWords, rowName } from './downloaders.ts';
 	import type { ImportRecord } from './types.ts';
 	import { packLine, shortReason, stageOf, statusHint, statusWord, stepLine } from './status-tabs.ts';
@@ -23,7 +23,7 @@
 	import { barTone, historyStatus, moving } from './sections.ts';
 	import type { Columns } from './columns-grid.svelte.ts';
 	import { to } from '../core/paths.ts';
-	import { ago, duration, percent } from '../core/format.ts';
+	import { ago, duration, percent, protocolWord } from '../core/format.ts';
 	import { session } from '../core/session.svelte.ts';
 	import type { DownloadRow } from '../core/types.ts';
 
