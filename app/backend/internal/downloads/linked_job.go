@@ -26,6 +26,8 @@ func (m *Manager) linkedJob(ctx context.Context, e Engine, dr domain.Downloader,
 
 // engineToRemove is the engine to remove d from its Downloader with. A job
 // that must stay there gives no engine: left then says why, and History too.
+// While that can't be told, the engine fails the removal, so it is tried later
+// where a failed one is.
 func (m *Manager) engineToRemove(ctx context.Context, dr domain.Downloader, d *domain.Download) (e Engine, left string, err error) {
 	if e, err = m.engine(ctx, dr); err != nil {
 		return nil, "", err
@@ -34,7 +36,9 @@ func (m *Manager) engineToRemove(ctx context.Context, dr domain.Downloader, d *d
 	case "":
 		return e, "", nil
 	case cantReach(dr):
-		return notReached{e}, "", nil
+		return cantTell{e, errDownloaderUnavailable}, "", nil
+	case cantReadFolders:
+		return cantTell{e, errors.New(why)}, "", nil
 	default:
 		left = "Left in " + dr.Name + " with its files: " + why
 		m.event(ctx, d, "download_changed", left)
@@ -42,11 +46,14 @@ func (m *Manager) engineToRemove(ctx context.Context, dr domain.Downloader, d *d
 	}
 }
 
-// notReached is the engine of a Downloader that could not say where a job's
-// files are: the removal fails, as for any other that does not answer.
-type notReached struct{ Engine }
+// cantTell is the engine for a job that may or may not be linked: the
+// Downloader or the Library's drive is away. It fails the removal with why.
+type cantTell struct {
+	Engine
+	why error
+}
 
-func (notReached) Remove(context.Context, string, bool) error { return errDownloaderUnavailable }
+func (c cantTell) Remove(context.Context, string, bool) error { return c.why }
 
 // linkedJobByID is linkedJob as an error, for a Downloader known by its id.
 func (m *Manager) linkedJobByID(ctx context.Context, e Engine, downloaderID int64, id string) error {

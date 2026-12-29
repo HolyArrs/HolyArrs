@@ -65,6 +65,16 @@ func removalWaits(t *testing.T, w *world, id int64) bool {
 	return pending.Valid
 }
 
+// asksAgain says a removal or a clear is still to be tried.
+func asksAgain(t *testing.T, w *world, id int64) bool {
+	t.Helper()
+	var clear sql.NullString
+	if err := w.s.Read().QueryRow("SELECT clear_retry_at FROM downloads WHERE id = ?", id).Scan(&clear); err != nil {
+		t.Fatal(err)
+	}
+	return clear.Valid || removalWaits(t, w, id)
+}
+
 type wayOut struct {
 	name string
 	do   func(t *testing.T, w *world, m *Manager, id int64)
@@ -106,7 +116,7 @@ func waysOut() []wayOut {
 			w.exec(t, `INSERT INTO imports (state, plan, result, from_path, kind, mode, created_at, created_by, updated_at, updated_by)
 				SELECT 'done', plan, result, from_path, kind, mode, created_at, created_by, updated_at, updated_by FROM imports`)
 			w.exec(t, `UPDATE imports SET state = 'rejected', result = '[]' WHERE download_id = ?`, id)
-			if err := m.Discard(ctx, id); err != nil {
+			if err := m.Discard(ctx, id); err != nil && err.Error() != cantReadFolders {
 				t.Fatal(err)
 			}
 		}},
@@ -184,6 +194,7 @@ func TestUsenetWithoutLinksIsRemovedAsBefore(t *testing.T) {
 }
 
 // While the Library's drive is away the link can't be seen, so the job stays.
+// A removal by hand and a clear wait for the drive, and then find the link.
 func TestLinkedUsenetJobStaysWhileTheLibraryIsAway(t *testing.T) {
 	for _, way := range waysOut() {
 		t.Run(way.name, func(t *testing.T) {
@@ -197,8 +208,18 @@ func TestLinkedUsenetJobStaysWhileTheLibraryIsAway(t *testing.T) {
 				t.Fatal(err)
 			}
 			stillThere(t, libFile, way.name)
-			if len(c.removed) != 0 || removalWaits(t, w, id) {
-				t.Fatalf("removed %v, or still asked again", c.removed)
+			if len(c.removed) != 0 {
+				t.Fatalf("removed %v", c.removed)
+			}
+			if once := way.name == "marked failed" || way.name == "refused import"; asksAgain(t, w, id) == once {
+				t.Fatalf("asked again: %v", !once)
+			}
+			w.exec(t, `UPDATE downloads SET removal_retry_at = NULL, clear_retry_at = CASE WHEN clear_retry_at IS NULL THEN NULL ELSE '2026-01-01T00:00:00Z' END`)
+			m.retryRemovals(context.Background())
+			m.retryClears(context.Background())
+			stillThere(t, libFile, "the drive is back")
+			if len(c.removed) != 0 || asksAgain(t, w, id) {
+				t.Fatalf("drive back: removed %v, or still asked again", c.removed)
 			}
 		})
 	}
@@ -272,5 +293,36 @@ func TestRemoveItemLinkedUsenetJob(t *testing.T) {
 	do(t, "POST", url, `{"delete_files":true}`, 200)
 	if len(c.removed) != 1 {
 		t.Fatalf("removed %v", c.removed)
+	}
+}
+
+// A failed download whose Downloader or Library drive is away is not said to be
+// removed: History says it could not be.
+func TestFailedUsenetJobIsNotSaidRemovedWhileAway(t *testing.T) {
+	for _, drive := range []bool{true, false} {
+		w, m, id, c, libFile := linkedUsenet(t, false, true)
+		lib := filepath.Dir(filepath.Dir(libFile))
+		if c.down = !drive; drive {
+			if err := os.Rename(lib, lib+"-away"); err != nil {
+				t.Fatal(err)
+			}
+		}
+		w.exec(t, `UPDATE downloads SET state = 'downloading'`)
+		if err := m.MarkFailed(context.Background(), id, luis, "luis"); err != nil {
+			t.Fatal(err)
+		}
+		if drive {
+			if err := os.Rename(lib+"-away", lib); err != nil {
+				t.Fatal(err)
+			}
+		}
+		stillThere(t, libFile, "failed")
+		if got := lastSummary(t, w, "download_not_removed", id); !strings.HasPrefix(got, "Could not remove the failed download from ") {
+			t.Fatalf("drive away %v: History %q", drive, got)
+		}
+		var said int
+		if err := w.s.ReadEvents().QueryRow("SELECT COUNT(*) FROM events WHERE download_id = ? AND summary LIKE 'Download removed%'", id).Scan(&said); err != nil || said != 0 {
+			t.Fatalf("drive away %v: History also says it was removed (%v)", drive, err)
+		}
 	}
 }

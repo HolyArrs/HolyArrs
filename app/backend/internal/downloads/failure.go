@@ -600,10 +600,6 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 					deleteFiles = false
 				}
 			}
-			if kept != "" {
-				why := kept
-				m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
-			}
 			err := e.Remove(ctx, next.ExternalID, deleteFiles)
 			if deleteFiles && errors.Is(err, ErrNotSupported) {
 				// A Downloader that cannot delete files still drops the failed job.
@@ -612,6 +608,10 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			if err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
 			} else {
+				if kept != "" {
+					why := kept
+					m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
+				}
 				m.letGo(ctx, dr.ID, next.ExternalID)
 			}
 		}
