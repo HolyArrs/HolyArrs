@@ -23,6 +23,23 @@ describe('A save and the form it was pressed in', () => {
 		expect([first.latest(), first.shown()]).toEqual([false, false]);
 		expect([second.latest(), second.shown()]).toEqual([true, true]);
 	});
+	it('knows a form opened since that nobody changed', async () => {
+		let open = true;
+		let box = 'old';
+		const forms = formOpenings(() => open, () => ({ box }));
+		forms.opened();
+		const sent = forms.sent();
+		await Promise.resolve();
+		expect(sent.reopened()).toBe(false);
+		forms.opened();
+		await Promise.resolve();
+		expect(sent.reopened()).toBe(true);
+		box = 'typed';
+		expect(sent.reopened()).toBe(false);
+		box = 'old';
+		open = false;
+		expect(sent.reopened()).toBe(false);
+	});
 	it('is not on screen once the page is left', () => {
 		const forms = formOpenings(() => true);
 		const sent = forms.sent();

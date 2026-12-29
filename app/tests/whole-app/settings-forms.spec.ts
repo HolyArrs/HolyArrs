@@ -385,6 +385,25 @@ for (const [path, row, api] of [
 		await press('Leave without saving');
 	});
 
+	test(`${path}: the same item opened again before the answer shows what was saved`, async () => {
+		await page.goto(`/settings/${path}`);
+		const slow = await hold(url, 'PUT');
+		await changeItem();
+		await nameBox().fill(`${item} new`);
+		await press('Save');
+		await page.keyboard.press('Escape');
+		await press('Leave without saving');
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+		await changeItem();
+		await expect(nameBox()).toHaveValue(item);
+		await slow.go();
+		await slow.off();
+		await expect.soft(nameBox()).toHaveValue(`${item} new`);
+		await nameBox().fill(item);
+		await saveButton().click();
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+	});
+
 	test(`${path}: a save that fails after Cancel is told in a message`, async () => {
 		await page.goto(`/settings/${path}`);
 		const slow = await hold(url, 'PUT', refused);

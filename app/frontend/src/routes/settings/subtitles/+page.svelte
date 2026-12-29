@@ -78,7 +78,7 @@
 
 	let editing = $state<SiteView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
-	const forms = formOpenings(() => formOpen);
+	const forms = formOpenings(() => formOpen, () => form);
 	let isNew = $state(false);
 	let form = $state<SiteForm | null>(null);
 	let formError = $state('');
@@ -240,6 +240,9 @@
 			toasts.push(t('settings.subtitles.siteSaved', { name: saved.name }), 'ok');
 			if (sent.shown()) formOpen = false;
 			await loadSites();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = sites.find((s) => s.ID === saved.ID);
+			if (now && !busy && editing?.ID === now.ID && sent.reopened()) startChange(now);
 			await test(saved);
 		} catch (err) {
 			if (sent.shown()) formError = message(err);

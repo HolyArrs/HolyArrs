@@ -40,7 +40,7 @@
 
 	let editing = $state<SourceView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
-	const forms = formOpenings(() => formOpen);
+	const forms = formOpenings(() => formOpen, () => form);
 	let isNew = $state(false);
 	let form = $state<SourceForm>(emptyForm());
 	let busy = $state(false);
@@ -214,6 +214,9 @@
 			forgetTags();
 			if (sent.shown()) formOpen = false;
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = sources.find((s) => s.id === saved.id);
+			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 			// A changed Source is tested again, so its state never rests on an old test.
 			await test(saved);
 		} catch (err) {

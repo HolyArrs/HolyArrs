@@ -41,7 +41,7 @@
 	let error = $state('');
 	let editing = $state<MediaServerView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
-	const forms = formOpenings(() => formOpen);
+	const forms = formOpenings(() => formOpen, () => [form, paths]);
 	// Counts saved changes: the library lists on the cards close, so they are read again from the server as it is now.
 	let changes = $state(0);
 	let isNew = $state(false);
@@ -354,6 +354,9 @@
 			toasts.push(t('settings.mediaServers.saved', { name }), 'ok');
 			if (sent.shown()) formOpen = false;
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = servers.find((m) => m.id === saved);
+			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 			// The error on the card is from before this change: look again.
 			const failing = servers.find((m) => m.id === saved && m.enabled && m.last_error);
 			if (failing) void test(failing);

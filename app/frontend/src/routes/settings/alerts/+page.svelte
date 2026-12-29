@@ -43,7 +43,7 @@
 	// The add or change form.
 	let editing = $state<AlertView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
-	const forms = formOpenings(() => formOpen);
+	const forms = formOpenings(() => formOpen, () => form);
 	let isNew = $state(false);
 	let form = $state({
 		name: '',
@@ -174,6 +174,7 @@
 		formError = '';
 		const sent = forms.sent();
 		const name = form.name;
+		const id = editing?.id;
 		try {
 			const body = { ...form, smtp_port: Number(form.smtp_port) };
 			if (isNew) await api.post('/alerts', body);
@@ -181,6 +182,9 @@
 			toasts.push(t('settings.alerts.saved', { name }), 'ok');
 			if (sent.shown()) formOpen = false;
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = all.find((a) => a.id === id);
+			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 		} catch (err) {
 			if (sent.shown()) formError = message(err);
 			else toasts.push(t('ui.form.saveFailed', { name }), 'fail', { body: message(err) });

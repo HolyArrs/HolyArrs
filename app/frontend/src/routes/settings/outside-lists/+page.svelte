@@ -39,7 +39,7 @@
 
 	// The list form, for a new list (editId null) or a change.
 	let formOpen = $state(false);
-	const forms = formOpenings(() => formOpen);
+	const forms = formOpenings(() => formOpen, () => [name, kind, titleKind, ref, folderId, rulesId, keep, searchOnAdd, makeRequests, fourK, fourKFolder, fourKRules, seasons, newSeasons, enabled, hours]);
 	// The form keeps its words while the sheet closes.
 	let shown = $state(false);
 	const savedName = $derived(lists.find((l) => l.id === editId)?.name ?? '');
@@ -183,6 +183,7 @@
 		formError = '';
 		saving = true;
 		const sent = forms.sent();
+		const id = editId;
 		const body = {
 			name: name.trim(),
 			kind,
@@ -207,6 +208,9 @@
 			toasts.push(t('settings.outsideLists.saved'), 'ok', { body: enabled ? t('settings.outsideLists.readingNow') : t('settings.outsideLists.listOff') });
 			// The list is saved by now, so a failed read of the lists is not a failed save.
 			await loadLists().catch((err) => (error = message(err)));
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = lists.find((l) => l.id === id);
+			if (now && !saving && editId === now.id && sent.reopened()) openForm(now);
 		} catch (err) {
 			if (sent.shown()) formError = message(err);
 			else toasts.push(t('ui.form.saveFailed', { name: body.name }), 'fail', { body: message(err) });

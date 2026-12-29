@@ -13,15 +13,21 @@ export function changed(el: EventTarget | null | undefined) {
 
 /**
  * Keeps a slow save to the form it was pressed in: its answer may come after Cancel, after another form was opened or
- * after the page was left. Call while the page is set up.
+ * after the page was left. Call while the page is set up. `values` reads the form's boxes, for `reopened`.
  */
-export function formOpenings(isOpen: () => boolean) {
+export function formOpenings(isOpen: () => boolean, values?: () => unknown) {
 	let opening = 0;
 	let left = false;
+	let start = '';
+	const now = () => JSON.stringify(values?.()) ?? '';
 	onDestroy(() => (left = true));
 	return {
 		/** Call each time the form is opened. */
-		opened: () => void opening++,
+		opened() {
+			opening++;
+			// The page fills the boxes right after this call.
+			queueMicrotask(() => (start = now()));
+		},
 		/** Call when Save is pressed, before the first wait. */
 		sent() {
 			const mine = opening;
@@ -29,7 +35,9 @@ export function formOpenings(isOpen: () => boolean) {
 				/** No form was opened since: the fields and the busy state are still this save's. */
 				latest: () => mine === opening,
 				/** The form Save was pressed in is still on screen. */
-				shown: () => mine === opening && !left && isOpen()
+				shown: () => mine === opening && !left && isOpen(),
+				/** A form opened since is on screen with nothing changed in it: opened on the saved item, it may take the new values. */
+				reopened: () => mine !== opening && !left && isOpen() && start === now()
 			};
 		}
 	};
