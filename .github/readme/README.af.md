@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: 'n kommentaarbaan tel nie meer as jou taal nie.** As jy met die hand invoer, word die reeks gevind selfs al noem net die vouer bo die seisoen dit, Noorse en Deense name pas by hul fliek, en 'n bediener sonder musiek laai nie meer musiekomslae af nie. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: reekse met dieselfde naam word uit mekaar gehou.** 'n Fliek wat in twee lêers kom, wag nou in Hersien in plaas daarvan om half in te gaan, aflaaie van inproppe word ná invoer verwyder, en elke Instellings-bladsy lyk nou dieselfde. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >

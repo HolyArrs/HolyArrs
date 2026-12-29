@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: eit kommentarspor tel ikkje lenger som språket ditt.** Når du importerer for hand, blir serien funnen sjølv om berre mappa over sesongmappa har namnet. Norske og danske namn treffer rett film, og ein tenar utan musikk lastar ikkje lenger ned musikkomslag. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: seriar med same namn blir no haldne frå kvarandre.** Ein film som kjem i to filer, ventar under Sjå over i staden for å gå inn halv, nedlastingar frå programtillegg blir fjerna etter import, og alle sidene i Innstillingar ser like ut. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
 
 > Alle plakatane, trailerane og vurderingane du ser i HolyArrs, kjem frå ein tenar eg driv og betaler for sjølv, så det blir verande gratis for alle. Har HolyArrs gjort filmkvelden litt betre, bli gjerne sponsor og hjelp til med å halde hjula i gang for oss alle 💛
 >

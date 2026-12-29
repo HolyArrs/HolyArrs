@@ -41,6 +41,7 @@ func repeatedTitleYear(before, inner string, vals map[string]string, wrapped boo
 	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" && pt.word != "sort_title_year" {
 		return false
 	}
+	pt.clean = pt.clean && vals[keyOldWords] != "" // a Clean name shows its year without the brackets
 	return endsWithBracketedYear(tokValue(pt, vals), vals["year"])
 }
 
@@ -49,9 +50,9 @@ func repeatedTitleYear(before, inner string, vals map[string]string, wrapped boo
 var (
 	reTitleTail    = regexp.MustCompile(`(?: *\([^()]+\))+$`)
 	reTitleOwnYear = regexp.MustCompile(` *\(\d{4}\)$`)
-	reCleanMark    = regexp.MustCompile("['’‘`:?,](\\s|$|(?:s|m|t|ve|ll|d|re)\\s)")
+	reSortMark     = regexp.MustCompile("['’‘`:?,](\\s|$|(?:s|m|t|ve|ll|d|re)\\s)")
 	reAccent       = regexp.MustCompile(`[\x{0300}-\x{036F}]`)
-	cleanSigns     = strings.NewReplacer("(", "", ")", "", "[", "", "]", "", "{", "", "}", "", "&", "and", "/", " ")
+	sortSigns      = strings.NewReplacer("(", "", ")", "", "[", "", "]", "", "{", "", "}", "", "&", "and", "/", " ")
 )
 
 // sortTitleYear is the sort title with the year behind it, as Sonarr writes
@@ -82,7 +83,7 @@ func cleanSortTitleYear(v string) string {
 }
 
 func cleanSigned(v string) string {
-	v = reCleanMark.ReplaceAllString(cleanSigns.Replace(v), "$1")
+	v = reSortMark.ReplaceAllString(sortSigns.Replace(v), "$1")
 	v = norm.NFC.String(reAccent.ReplaceAllString(norm.NFD.String(v), ""))
 	parts := strings.Fields(v)
 	kept := parts[:0]

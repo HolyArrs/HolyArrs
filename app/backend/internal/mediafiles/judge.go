@@ -53,15 +53,15 @@ type TitleRef struct {
 	Runtime          int    // minutes
 	Kind             string // "show" for a show, "artist" for an artist; "" or "movie" for a movie
 	// Tags are the title's, with those of its copies' Library folders that ask only tagged Sources; a feed matches a tagged Source's releases only to titles sharing one.
-	Tags []string
-	// TagsOnly says an untagged Source serves no copy of the title (already checked against the Sources there are).
-	TagsOnly bool
+	Tags     []string
+	TagsOnly bool // an untagged Source serves no copy of the title (already checked against the Sources there are)
+	Ended    bool // the show is over: its list of episodes is whole
 	// RuleTags are the tags of the Pick rules its looking Slots use; a tagged Source sharing one also serves the title.
-	RuleTags []string
-	// SeasonNames are the names of the show's seasons that are real names
-	// ("Rising"), by season number; "Season 2" and "Specials" are left out.
-	// Releases may name a season this way instead of "S02".
+	RuleTags  []string
+	SourceIDs map[string]string // as in Title
+	// SeasonNames are the seasons' real names ("Rising", not "Season 2"), by number, that Releases may use for "S02"; SeasonWords those a person gave.
 	SeasonNames map[int]string
+	SeasonWords map[int][]SeasonWord
 }
 
 // Match is the result of matching a parse to the library.
@@ -396,9 +396,8 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 		return strings.HasPrefix(p.Audio.Format, "dts"), "audio is DTS"
 	case "truehd_audio":
 		return p.Audio.Format == "truehd", "audio is TrueHD"
-	case "sdr_4k":
-		// 2160p with no HDR word in the name: often worse than a good 1080p.
-		return p.Resolution.Value >= 2160 && len(p.HDR.Value) == 0, "is 4K without HDR (SDR)"
+	case "sdr_4k", "h264_4k":
+		return fourKTrait(trait, p)
 	case "dv_no_fallback":
 		// Dolby Vision with no HDR10 layer named: players without Dolby
 		// Vision show wrong colours.

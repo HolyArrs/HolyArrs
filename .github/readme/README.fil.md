@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: hindi na binibilang na wika mo ang isang commentary track.** Nahahanap na ng mano-manong pag-import ang palabas kahit ang folder sa itaas ng season lang ang may pangalan nito. Tumutugma na sa pelikula nila ang mga pangalang Norwegian at Danish, at hindi na nagda-download ng mga music cover ang server na walang musika. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: napag-iiba na ang mga palabas na magkapareho ang pangalan.** Naghihintay sa Suriin ang pelikulang nasa dalawang file sa halip na pumasok nang kalahati, inaalis pagkatapos ma-import ang mga download mula sa mga plugin, at pare-pareho na ang itsura ng bawat page ng Mga Setting. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
 
 > Ang bawat poster, trailer at score sa HolyArrs mo ay galing sa server na ako mismo ang nagpapatakbo at nagbabayad, kaya nananatili itong libre para sa lahat. Kung napaganda nang kaunti ng HolyArrs ang movie night mo, ang sponsor ang nagpapanatiling bukas ang ilaw para sa ating lahat 💛
 >

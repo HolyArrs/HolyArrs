@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"context"
+	"database/sql"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -20,19 +21,18 @@ func AddSeasonNames(ctx context.Context, q database.Lister, refs []TitleRef) {
 	}
 	for i := range refs {
 		if refs[i].Kind == "show" {
-			refs[i].SeasonNames = SeasonNamesOf(byTitle[refs[i].ID])
+			refs[i].NameSeasons(byTitle[refs[i].ID])
 		}
 	}
 }
 
-// SeasonNamesOfTitle is the real names of one show's seasons; a failed read
+// WithSeasonNames is the show with the names of its seasons; a failed read
 // gives none.
-func SeasonNamesOfTitle(ctx context.Context, q database.Lister, titleID int64) map[int]string {
-	parts, err := PartsOfTitle(ctx, q, titleID)
-	if err != nil {
-		return nil
+func WithSeasonNames(ctx context.Context, q database.Lister, show TitleRef) TitleRef {
+	if parts, err := PartsOfTitle(ctx, q, show.ID); err == nil {
+		show.NameSeasons(parts)
 	}
-	return SeasonNamesOf(parts)
+	return show
 }
 
 // ShowOfVersion is the show a Version is of, with its other names and the
@@ -52,5 +52,13 @@ func showWhere(ctx context.Context, q database.Lister, where string, id int64) T
 	if err != nil || len(ts) == 0 {
 		return TitleRef{Kind: "show"}
 	}
-	return TitleRef{ID: ts[0].ID, Name: ts[0].SearchName(), Aliases: ts[0].SearchAliases(), Kind: "show", SeasonNames: SeasonNamesOfTitle(ctx, q, ts[0].ID)}
+	return WithSeasonNames(ctx, q, TitleRef{ID: ts[0].ID, Name: ts[0].SearchName(), Aliases: ts[0].SearchAliases(), Kind: "show"})
+}
+
+// ForgetSeasonWordsTx drops the names a person gave a show's seasons. It runs
+// when the details come from another source or in another episode order, which
+// may count the seasons another way: a name left on the wrong season would bring wrong episodes.
+func ForgetSeasonWordsTx(tx *sql.Tx, titleID int64) error {
+	_, err := tx.Exec("UPDATE parts SET other_names = '[]' WHERE title_id = ? AND kind = 'season' AND other_names != '[]'", titleID)
+	return err
 }

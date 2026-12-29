@@ -82,11 +82,12 @@ func (im *Importer) nothingWaits(ctx context.Context, id int64) (bool, error) {
 			}
 		}
 	}
+	names := im.downloadNames(ctx, d)
 	var left []string
 	for _, imp := range imps {
 		for _, st := range imp.Plan {
 			ext := candidateExt(st.SourceFile)
-			if !videoExt[ext] && !audioExt[ext] || isSample(st.SourceFile, releasename.Parse(filepath.Base(st.SourceFile), releasename.Hints{})) ||
+			if !videoExt[ext] && !audioExt[ext] || isSample(st.SourceFile, releasename.Parse(filepath.Base(st.SourceFile), releasename.Hints{}), names...) ||
 				slices.ContainsFunc(st.Why, func(w string) bool { return strings.HasSuffix(w, notFilledWhy) }) ||
 				slices.ContainsFunc(st.TargetSlotIDs, func(s int64) bool { return filled[s] }) {
 				continue
@@ -99,4 +100,23 @@ func (im *Importer) nothingWaits(ctx context.Context, id int64) (bool, error) {
 		return false, err
 	}
 	return !slices.ContainsFunc(left, func(p string) bool { return !got[p] }), nil
+}
+
+// downloadNames are the names of a download's title and of its episodes, whose
+// "sample" does not make a left file a sample clip.
+func (im *Importer) downloadNames(ctx context.Context, d domain.Download) []string {
+	if len(d.SlotIDs) == 0 {
+		return nil
+	}
+	db := im.Store.Read()
+	title := mediafiles.ShowOfSlot(ctx, db, d.SlotIDs[0])
+	names := title.Names()
+	its, err := mediafiles.EpisodesOfTitle(ctx, db, title.ID)
+	if err != nil {
+		return names
+	}
+	for _, it := range its {
+		names = append(names, mediafiles.RefOf(it).Name)
+	}
+	return names
 }

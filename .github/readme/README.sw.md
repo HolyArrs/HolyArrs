@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Wafadhili"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: sauti ya maelezo ya filamu haihesabiwi tena kama lugha yako.** Kuingiza kwa mkono kunapata tamthilia hata wakati folda iliyo juu ya msimu pekee ndiyo yenye jina lake, majina ya Kinorwe na Kidenmaki yanalingana na filamu zake, na seva isiyo na muziki haipakui tena majalada ya muziki. [Tazama mapya](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: vipindi vyenye jina moja sasa vinatofautishwa.** Filamu inayokuja katika faili mbili inasubiri kwenye Kagua badala ya kuingia nusu, vipakuliwa kutoka programu-jalizi huondolewa baada ya kuingizwa, na kila ukurasa wa Mipangilio una mwonekano mmoja. [Tazama mapya](https://holyarrs.com/whats-new/)
 
 > Kila posta, trela na alama katika HolyArrs yako hutoka kwenye seva ninayoiendesha na kuilipia mwenyewe, ili ibaki bure kwa kila mtu. Kama HolyArrs imefanya usiku wako wa filamu kuwa bora kidogo, ufadhili unaweka taa zikiwaka kwa ajili yetu sote 💛
 >

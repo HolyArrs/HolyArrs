@@ -110,7 +110,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
 	showNaming := ns.ForShow(ti)
-	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show", SeasonNames: mediafiles.SeasonNamesOfTitle(ctx, db, ti.ID)},
+	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.WithSeasonNames(ctx, db, mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"}),
 		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
@@ -141,7 +141,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, t.names()...)
 	defer cleanup()
 	cands = append(cands, unpacked...)
 	if unpackWhy != "" {
@@ -158,8 +158,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if err := im.joinWanted(ctx, showJoin{d: &d, dr: dr, t: &t, root: root, cands: cands, ver: ver, ti: ti, items: items, slotOf: slotOf, slots: slots, early: early, dryRun: dryRun, by: by}); err != nil {
 			return nil, err
 		}
-		t.videosComing, t.seen, t.placed = videosComing(d, cands, early), seenCands(d), placedBefore(ctx, db, d.ID)
-		t.oneVideo = videoFiles(cands)+t.videosComing == 1
+		t.videosComing, t.seen, t.placed = videosComing(d, cands, early, t.names()...), seenCands(d), placedBefore(ctx, db, d.ID)
+		t.oneVideo = videoFiles(cands, t.names()...)+t.videosComing == 1
 		t.spares = map[string][]int64{}
 		plan = PlanEpisodes(cands, t)
 	}
@@ -185,8 +185,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	claimedSet := claimSet(d, dr, cands, early)
-	mismatch := fakes.claimMismatch(claimed, claimedSet)
-	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
+	mismatch := anotherAlbum(ctx, db, fakes.claimMismatch(claimed, claimedSet), cands, items, ns.MusicReadTags)
+	pack := !music && relName != "" && videoFiles(claimedSet, t.names()...) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
 	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {
@@ -517,7 +517,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.SavePath, relName, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}

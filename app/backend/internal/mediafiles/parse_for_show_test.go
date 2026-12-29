@@ -55,9 +55,9 @@ func TestParseForShow(t *testing.T) {
 		// 15 is episode 15 of the season and the running number of its third.
 		{"Some Show Rising - 15 1080p", nil, nil, "run [15]", "S2 [15] v1"},
 		{"Some Show Rising - 15 1080p", alias, nil, "run [15]", "S2 [15] v1"},
-		// The season has no episode 30: only a running number.
-		{"Some Show Rising - 30 1080p", nil, nil, "run [30]", ""},
-		{"Some Show Rising - 30 1080p", alias, nil, "run [30]", ""},
+		// The season has no episode 30: a running number, or past its end when files count by season.
+		{"Some Show Rising - 30 1080p", nil, nil, "run [30]", "S2 [30] v1"},
+		{"Some Show Rising - 30 1080p", alias, nil, "run [30]", "S2 [30] v1"},
 		// A season number with that episode in it stands; S00 always does.
 		{"Some Show Rising S01E05 1080p", nil, nil, "S1 [5] v1", ""},
 		{"Some Show Rising S01E05 1080p", alias, nil, "S1 [5] v1", ""},
@@ -119,11 +119,11 @@ func TestFindNamedSeasonIsTheSameEachTime(t *testing.T) {
 	for range 50 {
 		show := TitleRef{ID: 1, Name: "Some Show", Aliases: []string{"Some Show Rising"}, Kind: "show", SeasonNames: map[int]string{1: "Rising", 2: "Rising", 3: "Fallen"}}
 		if ns, ok := findNamedSeason("Some Show Rising - 05", []TitleRef{show}); ok {
-			t.Fatalf("season %d", ns.season)
+			t.Fatalf("seasons %v", ns.counts)
 		}
 		delete(show.SeasonNames, 1)
-		if ns, ok := findNamedSeason("Some Show Rising Fallen - 05", []TitleRef{show}); !ok || ns.season != 2 {
-			t.Fatalf("season %d %v", ns.season, ok)
+		if ns, ok := findNamedSeason("Some Show Rising Fallen - 05", []TitleRef{show}); !ok || ns.counts[0].season != 2 {
+			t.Fatalf("seasons %v %v", ns.counts, ok)
 		}
 	}
 }

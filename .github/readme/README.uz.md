@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Homiylar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: sharh ovoz yo‘lagi endi sizning tilingiz hisoblanmaydi.** Qo‘lda import qilish nom faqat mavsum ustidagi jildda bo‘lsa ham serialni topadi, norvegcha va daniyacha nomlar o‘z filmiga mos keladi, musiqasi yo‘q server esa endi musiqa muqovalarini yuklab olmaydi. [Yangiliklarni ko‘ring](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: bir xil nomli seriallar endi bir-biridan ajratiladi.** Ikki faylda keladigan film yarmi qo‘shilish o‘rniga Ko'rib chiqish sahifasida kutadi, plaginlardagi yuklab olishlar importdan keyin olib tashlanadi va barcha Sozlamalar sahifalari bir xil ko‘rinishda. [Yangiliklarni ko‘ring](https://holyarrs.com/whats-new/)
 
 > HolyArrs’dagi har bir poster, treyler va reyting men o‘zim yuritadigan va o‘zim pul to‘laydigan serverdan keladi, shuning uchun u hamma uchun bepul qoladi. Agar HolyArrs kino kechangizni biroz yaxshiroq qilgan bo‘lsa, homiylik hammamiz uchun chiroqni yoqib turadi 💛
 >
