@@ -189,20 +189,20 @@ func (e *Engine) promotePending(id string) error {
 	if err != nil {
 		return err
 	}
-	_ = e.stopProc(id)
 	dir := e.store.pendingDir(id)
 	acc := &Accepted{Manifest: m, FilePath: filepath.Join(dir, programName), ListCounter: st.ListCounter, BlockCounter: st.BlockCounter}
 	if in.Pending.Test {
 		acc.Kind, acc.ListCounter = KindTest, st.TestCounter
 	}
-	if err := e.store.Install(acc); err != nil {
-		return err
-	}
 	raw, err := os.ReadFile(filepath.Join(dir, "manifest.json"))
 	if err != nil {
 		return err
 	}
+	if err := e.store.Install(acc); err != nil {
+		return err
+	}
 	e.saveManifest(id, raw)
+	_ = e.stopProc(id) // only now: a failed install leaves the old version running
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	base := FileBase(id, m.Version, e.platform())

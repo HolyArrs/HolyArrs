@@ -274,23 +274,24 @@ func (e *Engine) Approve(id string, in ApproveInput) error {
 	return e.start(id)
 }
 
-// approve checks and stores the approval; withHosts also approves the
-// installed version's hosts. Called with opMu held.
+// approve checks and stores the approval of the waiting update, else of the
+// installed version; withHosts also approves its hosts. Called with opMu held.
 func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
-	// First, so a refused number leaves a waiting update and the running version alone.
 	if err := checkOwnerLimits(in.Limits, readHostTotals()); err != nil {
-		return err
-	}
-	if err := e.promotePending(id); err != nil {
 		return err
 	}
 	p, err := e.installed(id)
 	if err != nil {
 		return err
 	}
-	m := e.readManifest(id)
-	if m == nil || m.Version != p.Version {
-		return fmt.Errorf("%w: no manifest for %s", ErrNotInstalled, id)
+	m := e.pendingManifest(id, p)
+	if m == nil {
+		if err := e.promotePending(id); err != nil {
+			return err // the waiting update is unreadable
+		}
+		if m = e.readManifest(id); m == nil || m.Version != p.Version {
+			return fmt.Errorf("%w: no manifest for %s", ErrNotInstalled, id)
+		}
 	}
 	a := approvalFor(p, m)
 	if withHosts {
@@ -333,11 +334,7 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 		grants[f.Name] = g
 	}
 	for name := range in.Folders {
-		found := false
-		for _, f := range m.Access.Folders {
-			found = found || f.Name == name
-		}
-		if !found {
+		if !slices.ContainsFunc(m.Access.Folders, func(f FolderReq) bool { return f.Name == name }) {
 			return fmt.Errorf("%w: %s does not ask for a folder named %q", ErrFolderRefused, id, name)
 		}
 	}
@@ -356,6 +353,13 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 		if f.Required && a.Grants[f.Name].Path == "" {
 			return fmt.Errorf("%w: choose a folder for %s", ErrFolderRefused, f.Name)
 		}
+	}
+	// Last, so a refused answer leaves a waiting update and the running version alone.
+	if err := e.promotePending(id); err != nil {
+		return err
+	}
+	if now := e.readManifest(id); now == nil || now.Version != m.Version {
+		return fmt.Errorf("%w: no manifest for %s", ErrNotInstalled, id)
 	}
 	return e.store.SetApproval(id, &a)
 }

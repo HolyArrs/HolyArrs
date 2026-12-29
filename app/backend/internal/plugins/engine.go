@@ -577,9 +577,6 @@ func (e *Engine) install(ctx context.Context, id string, ap *ApproveInput) (*Ins
 	if held, err := e.holdUpdate(id, acc, manRaw); held {
 		return nil, err // the running version keeps running until the owner approves
 	}
-	if err := e.stopProc(id); err != nil {
-		return nil, fmt.Errorf("stopping plugin: %w", err)
-	}
 	fresh, err := e.keepApproval(id)
 	if err != nil {
 		return nil, err
@@ -587,12 +584,16 @@ func (e *Engine) install(ctx context.Context, id string, ap *ApproveInput) (*Ins
 	if err := e.store.Install(acc); err != nil {
 		return nil, err
 	}
+	e.saveManifest(id, manRaw)
+	// Only now: a failed install leaves the old version running, from its own copy.
+	if err := e.stopProc(id); err != nil {
+		return nil, fmt.Errorf("stopping plugin: %w", err)
+	}
 	_ = e.store.SetPending(id, nil)
 	_ = os.RemoveAll(e.store.pendingDir(id))
 	if err := e.store.SetKey(id, keyHex(key)); err != nil {
 		return nil, err
 	}
-	e.saveManifest(id, manRaw)
 	e.saveThemes(ctx, id, acc.Manifest, func(rel string) ([]byte, error) { return e.fetch(ctx, base+rel) })
 	if fresh {
 		if err := e.firstApproval(id, ap); err != nil {
