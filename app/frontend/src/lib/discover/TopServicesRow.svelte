@@ -64,6 +64,12 @@
 	const source = $derived(!row ? '' : genre ? t('discover.topServicesRow.popularInGenre', { genre: genre.name.toLowerCase(), name: row.name }) : serviceLabel(row));
 	const title = $derived(genre ? t('discover.topServicesRow.trendingGenre', { genre: genre.name.toLowerCase() }) : type === 'movies' ? t('discover.topServicesRow.trendingMovies') : type === 'shows' ? t('discover.topServicesRow.trendingShows') : t('discover.topServicesRow.trending'));
 
+	// A picked chip that was cut off at the edge comes fully into view, clear of the side margin.
+	let strip = $state<HTMLElement>();
+	$effect(() => {
+		if (picked !== null) strip?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+	});
+
 	let gone: AbortController | undefined;
 	async function load() {
 		gone?.abort();
@@ -125,7 +131,7 @@
 
 {#snippet tools()}
 	<div class="top-tools">
-		<div class="chips" role="group" aria-label={t('discover.topServicesRow.services')} use:edgeFade>
+		<div class="chips" bind:this={strip} role="group" aria-label={t('discover.topServicesRow.services')} use:edgeFade>
 			{#each chips as c (c.service)}
 				<Chip label={c.name} selected={row?.service === c.service} onclick={() => (picked = c.service)} />
 			{/each}
@@ -162,7 +168,7 @@
 	.top { position: relative; }
 	.top-tools { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 	.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 2px var(--gutter); }
-	.chips { min-height: 36px; }
+	.chips { min-height: 36px; scroll-padding-inline: var(--gutter); }
 	@media (pointer: coarse) { .chips { min-height: 48px; } }
 	.chips::-webkit-scrollbar { display: none; }
 	.chips :global(.ui-chip) { flex: none; }
