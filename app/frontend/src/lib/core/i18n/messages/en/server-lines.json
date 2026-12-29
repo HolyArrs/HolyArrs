@@ -3168,5 +3168,7 @@
 	"server.sources.iptorrents-signed-in-with-your-browser": "IPTorrents, signed in with your browser cookie.",
 	"server.sources.needs-only-your-passkey-not-a": "{name} needs only your passkey, not a whole link or cookie; paste just that",
 	"server.sources.takes-no-browser-cookie-remove-this": "{name} takes no browser cookie: remove this Source and add {name2} instead",
-	"server.sources.paste-only-the-key-itself-not": "paste only the key itself, not a whole link or cookie"
+	"server.sources.paste-only-the-key-itself-not": "paste only the key itself, not a whole link or cookie",
+	"server.sources.needs-your-browser-cookie": "{name} needs your browser cookie",
+	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey"
 }

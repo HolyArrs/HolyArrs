@@ -337,7 +337,7 @@ func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.
 		dial := probeDialOf(x)
 		cause := CauseAt(err, siteAddress(x), dial)
 		out["text"], out["cause"] = explainWith(siteAddress(x), err, cause, dial), cause
-		if se := (*Error)(nil); cfg.Login != nil && loginRefused(err) && errors.As(err, &se) {
+		if se := (*Error)(nil); loginRefused(err) && errors.As(err, &se) && (cfg.Login != nil || se.Plain) {
 			out["text"] = se.Msg
 		}
 		if repause && x.State == "enabled" && h.search() != nil {

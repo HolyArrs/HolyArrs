@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -239,6 +240,13 @@ func TestSiteUserIsKept(t *testing.T) {
 		if got := string(do(t, "POST", srv.URL+"/api/v1/sources", body, 400)); !strings.Contains(got, want) || strings.Contains(got, "topsecret") {
 			t.Fatalf("want %q in %s", want, got)
 		}
+	}
+	// The Test button says what is missing, not only that it was refused.
+	raw = string(do(t, "POST", srv.URL+"/api/v1/sources", `{"name":"L","format":"site","site":"iptorrents","api_key":"barekey"}`, 201))
+	x = SourceView{}
+	_ = json.Unmarshal([]byte(raw), &x)
+	if got := string(do(t, "POST", srv.URL+"/api/v1/sources/"+strconv.FormatInt(x.ID, 10)+"/test", "", 200)); !strings.Contains(got, "IPTorrents needs your user id and your passkey") {
+		t.Fatalf("test %s", got)
 	}
 	do(t, "POST", srv.URL+"/api/v1/sources", `{"name":"K","format":"site","site":"knaben","site_login":"cookie"}`, 400)
 }

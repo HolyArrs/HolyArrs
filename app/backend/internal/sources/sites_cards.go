@@ -191,14 +191,14 @@ func (c *Client) cardAsk(ctx context.Context, card *cards.Card, base string, q Q
 		if by := cookieTwin(card.ID); by != nil {
 			msg = card.Name + " takes no browser cookie: remove this Source and add " + by.Name + " instead"
 		}
-		return nil, &Error{Kind: KindLoginRefused, Msg: msg}
+		return nil, &Error{Kind: KindLoginRefused, Msg: msg, Plain: true}
 	}
 	if wholeLine(card, secret) {
-		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " needs only your " + keyName(card) + ", not a whole link or cookie; paste just that"}
+		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " needs only your " + keyName(card) + ", not a whole link or cookie; paste just that", Plain: true}
 	}
 	missing, refused := cardSignIn(card, c.cfg.Login == nil)
 	if cookieSite && siteCookie(secret) == "" || missing != "" && strings.TrimSpace(secret) == "" || card.SignIn.User != "" && strings.TrimSpace(c.cfg.SiteUser) == "" {
-		return nil, &Error{Kind: KindLoginRefused, Msg: missing}
+		return nil, &Error{Kind: KindLoginRefused, Msg: missing, Plain: true}
 	}
 	b, ok, err := cardRequest(card, base, q, secret, c.cfg.SiteUser)
 	if !ok {
