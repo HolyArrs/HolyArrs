@@ -23,7 +23,7 @@
 	import { partOff } from '#lib/mediafiles/index.ts';
 	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -158,6 +158,9 @@
 			fetchError = message(e);
 		} finally {
 			fetching = false;
+			// The busy button lost the focus; with the list here it is gone.
+			await tick();
+			document.querySelector<HTMLElement>(noSiteList() ? '[data-testid=so-no-list] button' : '#so-site')?.focus();
 		}
 	}
 	// The site a link from Add-ons asked for.

@@ -164,7 +164,7 @@
 {/snippet}
 
 {#if have}
-	{#if noSiteList()}<p class="notice warn" role="status" data-testid="indexers-no-list">{t('sources.sites.noList')} <Button size="sm" variant="secondary" type="button" busy={refreshing} onclick={refresh}>{t('sources.sites.noListRefresh')}</Button></p>{/if}
+	{#if noSiteList()}<p class="notice warn no-list" role="status" data-testid="indexers-no-list">{t('sources.sites.noList')} <Button size="sm" variant="secondary" type="button" busy={refreshing} onclick={refresh}>{t('sources.sites.noListRefresh')}</Button></p>{/if}
 	<Hub
 		{items}
 		{action}
@@ -193,6 +193,7 @@
 {/if}
 
 <style>
+	.no-list { margin-bottom: var(--s-3); }
 	.sites { border: 1px solid var(--line); border-radius: var(--r-card, 12px); background: var(--surface-1); overflow: hidden; }
 	ul { margin: 0; padding: 0; list-style: none; }
 	.cols { display: grid; grid-template-columns: minmax(0, 1fr) 128px 128px 72px 60px 56px 96px; align-items: center; gap: var(--s-3); padding: 10px 16px; }

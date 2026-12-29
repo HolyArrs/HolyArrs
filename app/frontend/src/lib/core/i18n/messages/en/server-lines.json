@@ -3170,5 +3170,6 @@
 	"server.sources.takes-no-browser-cookie-remove-this": "{name} takes no browser cookie: remove this Source and add {name2} instead",
 	"server.sources.paste-only-the-key-itself-not": "paste only the key itself, not a whole link or cookie",
 	"server.sources.needs-your-browser-cookie": "{name} needs your browser cookie",
-	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey"
+	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey",
+	"server.sources.couldn-t-get-the-list-of": "couldn't get the list of sites; check that HolyArrs can reach the internet"
 }
