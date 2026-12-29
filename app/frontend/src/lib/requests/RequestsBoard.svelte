@@ -445,11 +445,11 @@
 					{/if}
 				</li>
 			{:else}
-					<!-- Not "nothing here" while the server counts more in this tab than was read. -->
-					{#if !ctx.listCap}<li class="calm">
-						<span class="calm-ic"><Icon name="check" size={24} /></span>
+					<!-- Not "nothing here" while the server counts more in this tab than was read; the way out of a filter stays. -->
+					{#if !ctx.listCap || filterCount}<li class="calm">
+						{#if !ctx.listCap}<span class="calm-ic"><Icon name="check" size={24} /></span>{/if}
 						{#if filterCount}
-							<h2>{status ? t('requests.board.nothingStatus', { status: status.toLowerCase() }) : t('requests.board.noKind', { kind: (types.find((ty) => ty.k === ctx.kind)?.label ?? '').toLowerCase() })}</h2>
+							{#if !ctx.listCap}<h2>{status ? t('requests.board.nothingStatus', { status: status.toLowerCase() }) : t('requests.board.noKind', { kind: (types.find((ty) => ty.k === ctx.kind)?.label ?? '').toLowerCase() })}</h2>{/if}
 							<p>{t('requests.board.hidden')}</p>
 							<button type="button" class="calm-all" onclick={showAll}>{t('requests.board.showAll')}</button>
 						{:else}

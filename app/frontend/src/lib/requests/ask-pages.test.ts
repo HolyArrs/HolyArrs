@@ -24,7 +24,7 @@ const ids = (list: Ask[]) => list.map((a) => a.id);
 describe('Reading the requests list', () => {
 	it('reads one page when that covers what is shown', async () => {
 		const s = server(['asked', 251]);
-		const r = await readList(s.get, []);
+		const r = await readList(s.get, [], 'pending');
 		expect(r.asks).toHaveLength(200);
 		expect(r.total).toBe(251);
 		expect(s.calls).toEqual(['/asks?limit=200']);
@@ -32,13 +32,19 @@ describe('Reading the requests list', () => {
 	it('reads again as far as the page had loaded each kind, with nothing repeated', async () => {
 		const s = server(['asked', 900], ['approved', 30], ['available', 300]);
 		const had = [...s.all.slice(0, 750), ...s.all.slice(900, 930)];
-		const r = await readList(s.get, had);
+		const r = await readList(s.get, had, 'pending');
 		expect(ids(r.asks).sort((a, b) => a - b)).toEqual(ids(had));
 		expect(s.calls).toEqual(['/asks?limit=200', '/asks?state=asked&limit=500&offset=200', '/asks?state=approved&limit=30&offset=0', '/asks?state=asked&limit=50&offset=700']);
 	});
+	it('keeps one page of the tabs that are not open, so a refresh stays small', async () => {
+		const s = server(['asked', 900], ['available', 900]);
+		const r = await readList(s.get, s.all, 'done');
+		expect(r.asks.filter((a) => a.state === 'asked')).toHaveLength(200);
+		expect(r.asks.filter((a) => a.state === 'available')).toHaveLength(900);
+	});
 	it('does not read past what the server still holds', async () => {
 		const s = server(['asked', 100], ['approved', 5]);
-		await readList(s.get, Array.from({ length: 300 }, (_, i) => ask(i + 1)));
+		await readList(s.get, Array.from({ length: 300 }, (_, i) => ask(i + 1)), 'pending');
 		expect(s.calls).toEqual(['/asks?limit=200']);
 	});
 });

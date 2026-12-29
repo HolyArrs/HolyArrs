@@ -6,7 +6,7 @@
 	import { personText, shownPerson } from '#lib/core/plain.ts';
 	import { createDeclineDialog } from '#lib/requests/index.ts';
 	import { createAskLive } from '#lib/requests/index.ts';
-	import { createTakeBack, createRemoveFlow, anyShared, createApproveAll, joinAsks, movedCounts, readList, readTab, tabCap, type Counts, type ListPage } from '#lib/requests/index.ts';
+	import { createTakeBack, createRemoveFlow, anyShared, createApproveAll, createTabReader, movedCounts, readList, tabCap, type Counts, type ListPage } from '#lib/requests/index.ts';
 	import { createAskCards } from '#lib/requests/index.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -203,12 +203,12 @@
 		const gen = ++loadGen;
 		try {
 			// As far as the list had scrolled, so a re-read keeps the cards already loaded.
-			const r = await readList((p) => api.get<ListPage>(p), asks);
+			const r = await readList((p) => api.get<ListPage>(p), asks, apTab);
 			if (gen !== loadGen) return;
 			asks = r.asks;
 			// An older server sends no totals: the tabs then count what is listed.
 			served = r.counts ?? null;
-			void readOpenTab(false);
+			void tabReader.read(false);
 			error = '';
 		} catch (e) {
 			// A background refresh that fails keeps the list on screen and says so once; a poll says nothing and tries again on its next turn.
@@ -302,22 +302,17 @@
 	};
 	const takeBackFlow = createTakeBack(takeBackFlowCtx);
 	const removeFlow = createRemoveFlow({ load });
-	// The list read holds the newest 200 of every state; the open tab reads its own on from there: up to a first page when it opens, the next page (`more`) as it scrolls.
-	let readingTab: ApproverTab | '' = '';
-	async function readOpenTab(more: boolean) {
-		const tab = apTab;
-		if (!approver || !served || !cap || readingTab === tab) return;
-		readingTab = tab;
-		const gen = loadGen;
-		try {
-			const next = await readTab((p) => api.get<ListPage>(p), tab, asks, served, more);
-			if (gen === loadGen && next.length) asks = joinAsks(asks, next);
-		} catch {
-			// The next scroll near the end, or the next read of the list, tries again.
-		} finally {
-			if (readingTab === tab) readingTab = '';
-		}
-	}
+	// The list read holds the newest 200 of every state; the open tab reads its own on from there.
+	const tabReader = createTabReader({
+		get tab() { return apTab; },
+		get list() { return asks; },
+		set list(v) { asks = v; },
+		get counts() { return approver ? served : null; },
+		get gen() { return loadGen; },
+		reload: () => void load(true),
+		get: (p) => api.get<ListPage>(p),
+	});
+	onDestroy(tabReader.stop);
 	const approveAll = createApproveAll({ capped: () => !!cap, approve: (list) => act(list, 'approve') });
 	let fresh = $state(new Set<number>());
 	let reading = false;
@@ -378,7 +373,7 @@
 		get approverCounts() { return apCounts; },
 		get totalsKnown() { return totalsKnown; },
 		get listCap() { return cap; },
-		setApproverTab: (t) => ((apTab = t), (chosen = new Set()), void readOpenTab(false)),
+		setApproverTab: (t) => ((apTab = t), (chosen = new Set()), void tabReader.read(false)),
 		get approver() { return approver; },
 		get choosable() { return choosable; },
 		isChosen: (id) => chosen.has(id),
@@ -395,7 +390,7 @@
 		isPending: (id) => !!pending[id],
 		approve: (list) => act(list, 'approve'),
 		approveAll: (shown, match) => void approveAll.ask(shown, (a) => match(a) && (kind === 'all' || a.kind === kind) && (!person || askedByOne(a, person))),
-		loadMore: () => void readOpenTab(true),
+		loadMore: () => void tabReader.read(true),
 		approveWith: (a, opt) => act([a], 'approve', opt.note ?? '', opt),
 		decide,
 		siblings: (a) => siblings(a, asks).filter((x) => !pending[x.id]),

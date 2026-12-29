@@ -33,12 +33,12 @@ async function readOn(get: Get, list: Ask[], states: State[], want: (s: State) =
 /** Two reads as one list, each request once; the later read is the fresher one. */
 export const joinAsks = (list: Ask[], later: Ask[]): Ask[] => (later.length ? [...new Map([...list, ...later].map((a) => [a.id, a])).values()] : list);
 
-/** The list from the top, and of each state as many as `had` (what the page had loaded), so a re-read keeps the cards already shown. */
-export async function readList(get: Get, had: Ask[]): Promise<ListPage> {
+/** The list from the top, and of the open tab as many as `had` (what the page had loaded), so a re-read keeps the cards already shown; of the other tabs up to one page. */
+export async function readList(get: Get, had: Ask[], open: ApproverTab): Promise<ListPage> {
 	const first = await get(`/asks?limit=${PAGE}`);
 	const c = first.counts;
 	if (!c) return first;
-	const rest = await readOn(get, first.asks, ['asked', 'approved', 'available', 'turned_down'], (s) => Math.min(held(had, s), total(c, s)));
+	const rest = await readOn(get, first.asks, ['asked', 'approved', 'available', 'turned_down'], (s) => Math.min(held(had, s), total(c, s), TAB_STATES[open].includes(s) ? Infinity : PAGE));
 	return { ...first, asks: joinAsks(first.asks, rest) };
 }
 
