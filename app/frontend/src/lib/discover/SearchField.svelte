@@ -27,7 +27,12 @@
 	const shown = $derived(settings ? settingsFind.term : scoped ? scope.term : searchField.term);
 	function settingsTyped(v: string) {
 		settingsFind.term = v;
-		if (appPath(page.url.pathname) !== '/settings' && v.trim()) void goto(to('/settings')).then(() => el?.focus());
+		if (appPath(page.url.pathname) !== '/settings' && v.trim()) {
+			settingsFind.focus = true;
+			void goto(to('/settings')).then(() => {
+				if (el?.isConnected) el.focus();
+			});
+		}
 	}
 	// In Settings, "/" anywhere outside a field jumps to this search field.
 	function slash(e: KeyboardEvent) {
