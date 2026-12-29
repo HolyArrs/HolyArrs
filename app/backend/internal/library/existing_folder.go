@@ -139,17 +139,44 @@ func (l FolderList) FindForAdd(ctx context.Context, q database.Lister, lfID int6
 // ArtistFolderList is a FolderList for an artist, known by either of mbids.
 type ArtistFolderList struct {
 	FolderList
-	name   string
-	mbids  [2]string
-	there  bool            // the folder wanted is on disk, as a folder or a link
-	theirs map[string]bool // folders with a similar name whose files are another artist's
+	name    string
+	mbids   [2]string
+	there   bool               // the folder wanted is on disk, as a folder or a link
+	theirs  map[string]bool    // folders with a similar name whose files are another artist's
+	targets []artistNameTarget // normalized artist and folder targets for similar()
+}
+
+type artistNameTarget struct {
+	nfc      string
+	whole    string
+	canFuzzy bool
+}
+
+func isUnicodeMark(r rune) bool { return unicode.Is(unicode.M, r) }
+
+func newArtistTargets(name, base string) []artistNameTarget {
+	var out []artistNameTarget
+	for _, raw := range [2]string{name, base} {
+		n := norm.NFC.String(LeadingArticle(raw))
+		if len(out) > 0 && out[0].nfc == n {
+			continue
+		}
+		w := releasename.WholeName(n)
+		out = append(out, artistNameTarget{
+			nfc:      n,
+			whole:    w,
+			canFuzzy: len([]rune(w)) > 2 && !strings.ContainsFunc(n, isUnicodeMark),
+		})
+	}
+	return out
 }
 
 // listForArtist is ListFolders for an artist. With readTags, the few folders
 // with a similar name have some files' tags read, so this too comes before the
 // database write.
 func listForArtist(ctx context.Context, root, want, name string, mbids [2]string, readTags bool) ArtistFolderList {
-	l := ArtistFolderList{FolderList: listForAdd(root, want), name: name, mbids: mbids, theirs: map[string]bool{}}
+	base := listForAdd(root, want)
+	l := ArtistFolderList{FolderList: base, name: name, mbids: mbids, theirs: map[string]bool{}, targets: newArtistTargets(name, base.base)}
 	_, err := os.Lstat(filepath.Join(root, want))
 	l.there = err == nil
 	for _, d := range l.names {
@@ -161,38 +188,121 @@ func listForArtist(ctx context.Context, root, want, name string, mbids [2]string
 }
 
 func (l ArtistFolderList) similar(dir string) bool {
-	return !strings.HasPrefix(dir, ".") && !NasSystemDir(dir) && (sameArtistFolder(dir, l.name) || sameArtistFolder(dir, l.base))
+	if strings.HasPrefix(dir, ".") || NasSystemDir(dir) {
+		return false
+	}
+	targets := l.targets
+	if len(targets) == 0 {
+		targets = newArtistTargets(l.name, l.base)
+	}
+	dirNFC := norm.NFC.String(LeadingArticle(dir))
+	anyFuzzy := false
+	for _, tgt := range targets {
+		if strings.EqualFold(dirNFC, tgt.nfc) {
+			return true
+		}
+		if tgt.canFuzzy {
+			anyFuzzy = true
+		}
+	}
+	if !anyFuzzy || strings.ContainsFunc(dirNFC, isUnicodeMark) {
+		return false
+	}
+	dirWhole := releasename.WholeName(dirNFC)
+	for _, tgt := range targets {
+		if tgt.canFuzzy && dirWhole == tgt.whole {
+			return true
+		}
+	}
+	return false
 }
+
+var (
+	removedArtistIDsSQL = `SELECT id FROM titles WHERE kind = 'artist' AND state = 'removed'
+		AND (COALESCE(json_extract(source_ids, '$.musicbrainz'), '') IN (?1, ?2) OR ` + wasHas("?1") + ` OR ` + wasHas("?2") + `)`
+	folderVersionNamesSQL  = `SELECT folder_name FROM versions WHERE library_folder_id = ?`
+	folderVersionOwnersSQL = `SELECT folder_name, title_id, is_main, shared_folder FROM versions WHERE library_folder_id = ?`
+)
 
 // FindForArtist is FindForAdd for an artist. It is stricter: no year tells
 // artists apart, so "Beat" is not "The Beat", nor is "Nirvana (UK)" "Nirvana".
 // Only a folder that a deleted copy of the artist had, and nobody else has, may
 // differ as much as a movie's.
 func (l ArtistFolderList) FindForArtist(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title) (string, error) {
-	rows, err := q.QueryContext(ctx, `SELECT v.folder_name, t.kind = 'artist' AND t.state = 'removed' AND v.is_main = 1 AND v.shared_folder = 0
-		AND (COALESCE(json_extract(t.source_ids, '$.musicbrainz'), '') IN (?2, ?3) OR `+wasHas("?2")+` OR `+wasHas("?3")+`)
-		FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ?1`, lfID, l.mbids[0], l.mbids[1])
+	idRows, err := q.QueryContext(ctx, removedArtistIDsSQL, l.mbids[0], l.mbids[1])
 	if err != nil {
 		return "", err
 	}
-	defer rows.Close()
-	had := map[string]bool{} // each folder a Version has, and whether only deleted copies of this artist do
-	for rows.Next() {
-		var name string
-		var own bool
-		if err := rows.Scan(&name, &own); err != nil {
+	var removedOwn map[int64]bool
+	for idRows.Next() {
+		var tid int64
+		if err := idRows.Scan(&tid); err != nil {
+			_ = idRows.Close()
 			return "", err
 		}
-		k := FolderKey(name, l.fold)
-		before, seen := had[k]
-		had[k] = own && (before || !seen)
-		// A folder that holds a title's folder is no artist's own.
-		for up := path.Dir(name); up != "." && up != "/"; up = path.Dir(up) {
-			had[FolderKey(up, l.fold)] = false
+		if removedOwn == nil {
+			removedOwn = make(map[int64]bool)
 		}
+		removedOwn[tid] = true
 	}
-	if err := rows.Err(); err != nil {
+	if err := idRows.Close(); err != nil {
 		return "", err
+	}
+	if err := idRows.Err(); err != nil {
+		return "", err
+	}
+
+	had := map[string]bool{} // each folder a Version has, and whether only deleted copies of this artist do
+	if len(removedOwn) == 0 {
+		rows, err := q.QueryContext(ctx, folderVersionNamesSQL, lfID)
+		if err != nil {
+			return "", err
+		}
+		for rows.Next() {
+			var name string
+			if err := rows.Scan(&name); err != nil {
+				_ = rows.Close()
+				return "", err
+			}
+			had[FolderKey(name, l.fold)] = false
+			for up := path.Dir(name); up != "." && up != "/"; up = path.Dir(up) {
+				had[FolderKey(up, l.fold)] = false
+			}
+		}
+		if err := rows.Close(); err != nil {
+			return "", err
+		}
+		if err := rows.Err(); err != nil {
+			return "", err
+		}
+	} else {
+		rows, err := q.QueryContext(ctx, folderVersionOwnersSQL, lfID)
+		if err != nil {
+			return "", err
+		}
+		for rows.Next() {
+			var name string
+			var titleID int64
+			var isMain, sharedFolder bool
+			if err := rows.Scan(&name, &titleID, &isMain, &sharedFolder); err != nil {
+				_ = rows.Close()
+				return "", err
+			}
+			own := removedOwn[titleID] && isMain && !sharedFolder
+			k := FolderKey(name, l.fold)
+			before, seen := had[k]
+			had[k] = own && (before || !seen)
+			// A folder that holds a title's folder is no artist's own.
+			for up := path.Dir(name); up != "." && up != "/"; up = path.Dir(up) {
+				had[FolderKey(up, l.fold)] = false
+			}
+		}
+		if err := rows.Close(); err != nil {
+			return "", err
+		}
+		if err := rows.Err(); err != nil {
+			return "", err
+		}
 	}
 	if own, seen := had[FolderKey(l.base, l.fold)]; l.there && (own || !seen) {
 		return l.parent + l.base, nil
@@ -217,20 +327,6 @@ func (l ArtistFolderList) FindForArtist(ctx context.Context, q database.Lister, 
 		}
 	}
 	return l.parent + pickFolder(old, l.base, TitleFacts(t, 0)), nil
-}
-
-// sameArtistFolder says a folder is named like an artist but for letter case,
-// accents, punctuation and a "The" moved to the end. Only the case may differ
-// in a name of one or two letters, too short for more ("Mø" and "Mo"), and in
-// one written with marks of their own, which are its vowels in Hindi or Thai.
-func sameArtistFolder(dir, name string) bool {
-	dir, name = norm.NFC.String(LeadingArticle(dir)), norm.NFC.String(LeadingArticle(name))
-	if strings.EqualFold(dir, name) {
-		return true
-	}
-	mark := func(r rune) bool { return unicode.Is(unicode.M, r) }
-	c := releasename.WholeName(name)
-	return len([]rune(c)) > 2 && !strings.ContainsFunc(dir+name, mark) && releasename.WholeName(dir) == c
 }
 
 // existingParent returns parent ("M/" or "") with each folder replaced by
