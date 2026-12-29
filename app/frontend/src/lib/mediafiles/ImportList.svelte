@@ -255,7 +255,7 @@
 
 	/* Rows: the Library's ledger, 54px a folder. */
 	.v-rows .row { display: grid; grid-template-columns: 28px 36px minmax(140px, 1.1fr) minmax(120px, 1fr) 128px minmax(200px, 260px); gap: 0 12px; align-items: center; padding-inline: 14px 12px; }
-	.v-rows .item { min-height: 54px; padding-block: 8px; box-sizing: border-box; }
+	.v-rows .item { min-height: 54px; padding-block: 8px; box-sizing: border-box; content-visibility: auto; contain-intrinsic-size: auto 54px; }
 	.v-rows .more { grid-column: 3 / -1; }
 	.v-rows .c-sub, .il:not(.v-rows) .c-sub { display: none; }
 	@container (max-width: 820px) {
@@ -266,7 +266,7 @@
 
 	/* Banners: the title's wide art set into the sheet, as in the Library. */
 	.v-banners .row { display: grid; grid-template-columns: 28px var(--bw) minmax(160px, 1fr) 128px minmax(200px, 250px); gap: 0 16px; align-items: center; padding-inline: 14px 16px; }
-	.v-banners .item { min-height: calc(var(--bw) / var(--bratio) + 16px); padding-block: 8px; box-sizing: border-box; }
+	.v-banners .item { min-height: calc(var(--bw) / var(--bratio) + 16px); padding-block: 8px; box-sizing: border-box; content-visibility: auto; contain-intrinsic-size: auto 120px; }
 	.v-banners .item + .item::before { inset-inline-start: calc(var(--bw) + 58px); inset-inline-end: 16px; }
 	.c-st2 { display: none; }
 	.ban { display: block; min-width: 0; --banner-r: calc(12px * var(--radius-scale, 1)); border-radius: var(--r-card); box-shadow: 0 1px 2px rgb(20 24 40 / 12%), 0 10px 18px -12px rgb(20 24 40 / 50%); aspect-ratio: var(--bratio); background: var(--surface-2); overflow: hidden; }

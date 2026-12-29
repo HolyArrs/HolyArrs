@@ -434,18 +434,18 @@
 /* A pixel font is never set tight: the tracking is forced here, not by a theme. */
 [data-font-pixel], [data-font-pixel] * { letter-spacing: var(--pixel-tracking) !important; word-spacing: .2em; }
 
-/* Silhouette (lib/ui/sk): every placeholder shares one sweep. The gradient is
-   fixed to the viewport, so all tiles light up together as one band. It is in
-   the layout from the first frame (so nothing moves) and fades in at 150 ms. */
+/* Silhouette (lib/ui/sk): every placeholder shares one sweep without
+   background-attachment: fixed (which forces full-viewport repaints while
+   scrolling). It is in the layout from the first frame and fades in at 150 ms. */
 .sk {
   display: block; border-radius: var(--r-card);
   background-color: var(--sk-base);
   background-image: linear-gradient(100deg, transparent 30%, var(--sk-hi) 50%, transparent 70%);
-  background-size: 200vw 100%; background-repeat: no-repeat; background-attachment: fixed;
+  background-size: 200% 100%; background-repeat: no-repeat;
   animation: sk-sweep 1.6s ease-in-out infinite, sk-in var(--dur-fast, 160ms) ease-out 150ms both;
 }
 .sk-line { height: 12px; border-radius: calc(6px * var(--radius-scale, 1)); }
-@keyframes sk-sweep { from { background-position: -200vw 0; } to { background-position: 200vw 0; } }
+@keyframes sk-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @keyframes sk-in { from { opacity: 0; } }
 
 @media (max-width: 767px) {

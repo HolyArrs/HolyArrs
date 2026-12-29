@@ -729,7 +729,7 @@
 
 	.member { min-width: 0; }
 	.cards { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px color-mix(in srgb, var(--shade, #000) 60%, transparent); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); }
+	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px color-mix(in srgb, var(--shade, #000) 60%, transparent); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); content-visibility: auto; contain-intrinsic-size: auto 340px; }
 	.mc.waiting { opacity: 0.7; }
 	/* Opened from History's "Go to Requests": the card wears a ring. */
 	.mc.hl { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }

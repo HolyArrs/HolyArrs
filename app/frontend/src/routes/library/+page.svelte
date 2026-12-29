@@ -210,7 +210,7 @@
 	const ctx = $derived<FilterContext>({ askers: (t) => linkedPeople(t).map((p) => p.id), me: myId, seriesOf: (t) => seriesOfTitle.get(t.id), subsMissing: (t) => !!subsTitles?.has(t.id), mine: marks.mine, watchedAnyone: marks.anyone ? (t) => marks.anyone!.has(t.id) : undefined });
 	const indexed = libraryIndexedSearch(() => ({ query, kind, mounted, revision: loadRevision }));
 	const searchError = $derived(kind === 'movie' ? movies.facetError : indexed.error);
-	const ofThisKind = $derived(kind === 'movie' ? [] : titles.filter((t) => ofKind(t, kind) && matchesTitleQuery(t, query, indexed.ids)));
+	const ofThisKind = $derived(kind === 'movie' ? [] : titles.filter((t) => ofKind(t, kind) && matchesTitleQuery(t, movieSearch.words, indexed.ids)));
 	const counts = $derived(kind === 'movie' && movies.facets ? movies.facets.counts : filterCounts(ofThisKind, filter, ctx));
 	const shown = $derived(kind === 'movie' ? movies.titles : sortTitles(ofThisKind.filter((t) => passes(t, filter, ctx)), sort.key, sort.dir));
 	const matched = $derived(kind === 'movie' ? movies.page?.matched_titles ?? 0 : shown.length);
