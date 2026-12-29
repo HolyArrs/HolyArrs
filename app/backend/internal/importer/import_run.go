@@ -589,7 +589,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		ge := false
 		if fileID > 0 {
 			var holdsAudio bool
-			ge, holdsAudio = mediafiles.ImportedFile(newFile, *newFile.ReleaseName, ver, ti, up.rules)
+			ge, holdsAudio = mediafiles.PlacedFile(newFile, *newFile.ReleaseName, ver, ti, up.rules)
 			if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", fileID, ge, sl.ID); err != nil {
 				return err
 			}

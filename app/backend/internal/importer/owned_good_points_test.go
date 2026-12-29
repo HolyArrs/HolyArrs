@@ -167,3 +167,42 @@ func TestShowImportCountsThePointsOfTheTracks(t *testing.T) {
 	}
 	goodByPoints(t, w.s, w.slots[1])
 }
+
+// The name says H264 and earns the points with it; the file says AV1.
+func TestPlacedFileKeepsThePointsOfItsName(t *testing.T) {
+	for _, byHand := range []bool{false, true} {
+		w := setup(t)
+		path := filepath.Join(w.dl, relName+".mkv")
+		sizedMKV(t, path, 1920, 1080)
+		fi, err := os.Stat(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		japanesePoints(t, w.s)
+		mediafiles.SetOwnTraits([]mediafiles.OwnTrait{{Meta: database.Meta{ID: 1}, Name: "H264", Source: "import",
+			Specs: []mediafiles.OwnSpec{{Name: "H264", Kind: "name", Value: `\bH264\b`, Required: true}}}})
+		state := "downloading"
+		if byHand {
+			state = "wanted"
+		}
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+			if _, err := tx.Exec("UPDATE downloads SET files_seen = json_array(json_object('name', ?, 'size', ?))", relName+".mkv", fi.Size()); err != nil {
+				return err
+			}
+			_, err := tx.Exec("UPDATE slots SET state = ?", state)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		im := &Importer{Store: w.s, SavePath: w.dl}
+		if byHand {
+			_, err = im.ImportByHand(context.Background(), []ByHandItem{{Path: path, SlotID: w.slotID}}, domain.System)
+		} else {
+			_, err = im.Import(context.Background(), w.dlID, false, domain.System)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		goodByPoints(t, w.s, w.slotID)
+	}
+}

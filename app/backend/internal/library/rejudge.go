@@ -129,7 +129,8 @@ func (s *Service) RecheckTrackPoints(ctx context.Context) (int, error) {
 		}
 		ids = append(ids, vs...)
 	}
-	return s.repairVersions(ctx, ids, key, func(tx *sql.Tx, id int64) (int, error) {
+	// Scoring every trait takes a while, so few Versions share a write.
+	return s.repairVersionsBy(ctx, ids, 5, key, func(tx *sql.Tx, id int64) (int, error) {
 		var v mediafiles.Version
 		if err := database.Get(ctx, tx, "versions", id, &v); errors.Is(err, database.ErrNotFound) {
 			return 0, nil
@@ -148,18 +149,26 @@ func (s *Service) RecheckTrackPoints(ctx context.Context) (int, error) {
 		if err != nil {
 			return 0, err
 		}
-		changed := 0
-		for _, sl := range slots {
-			// Only a Slot that looks already may keep looking.
-			keep := t.KeepUpToDate && sl.State == mediafiles.SlotBetterWanted
-			changes, err := goodEnoughSlotsTx(ctx, tx, v, t, pr, []mediafiles.Slot{sl}, keep, domain.System)
-			if err != nil {
-				return 0, err
-			}
-			changed += len(changes)
-		}
-		return changed, nil
+		return clearMarksTx(ctx, tx, v, t, pr, slots, domain.System)
 	})
+}
+
+// clearMarksTx judges the Slots whose File is not marked good enough. It never
+// starts a search: only a Slot that looks already may keep looking.
+func clearMarksTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, t mediafiles.Title, pr mediafiles.PickRules, slots []mediafiles.Slot, by domain.Actor) (int, error) {
+	changed := 0
+	for _, sl := range slots {
+		if sl.GoodEnough || sl.FileID == nil {
+			continue
+		}
+		keep := t.KeepUpToDate && sl.State == mediafiles.SlotBetterWanted
+		changes, err := goodEnoughSlotsTx(ctx, tx, v, t, pr, []mediafiles.Slot{sl}, keep, by)
+		if err != nil {
+			return 0, err
+		}
+		changed += len(changes)
+	}
+	return changed, nil
 }
 
 // rejudgeVersions reads the quality of each Version's files again (adopted
@@ -171,10 +180,15 @@ func (s *Service) rejudgeVersions(ctx context.Context, versionIDs []int64, all b
 }
 
 func (s *Service) repairVersions(ctx context.Context, versionIDs []int64, setting string, repair func(*sql.Tx, int64) (int, error)) (int, error) {
+	return s.repairVersionsBy(ctx, versionIDs, 50, setting, repair)
+}
+
+// repairVersionsBy is repairVersions with size Versions in each write.
+func (s *Service) repairVersionsBy(ctx context.Context, versionIDs []int64, size int, setting string, repair func(*sql.Tx, int64) (int, error)) (int, error) {
 	changed := 0
 	// Small writes, so the app stays responsive on a large Library.
-	for start := 0; start < len(versionIDs); start += 50 {
-		batch := versionIDs[start:min(start+50, len(versionIDs))]
+	for start := 0; start < len(versionIDs); start += size {
+		batch := versionIDs[start:min(start+size, len(versionIDs))]
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 			for _, id := range batch {
 				n, err := repair(tx, id)

@@ -631,7 +631,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	var pr mediafiles.PickRules
 	ge := false
 	if database.Get(ctx, im.Store.Read(), "pick_rules", ver.PickRulesID, &pr) == nil {
-		ge, _ = mediafiles.ImportedFile(*f, release, ver, ti, pr.Body)
+		ge, _ = mediafiles.PlacedFile(*f, release, ver, ti, pr.Body)
 	}
 	state, why := mediafiles.SlotInLibrary, "imported by hand"
 	if !ge && mediafiles.SlotKept(sl, item.KeepUpToDate, ver.KeepUpToDate) {

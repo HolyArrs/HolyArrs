@@ -130,6 +130,14 @@ func ImportedFile(f File, name string, v Version, t Title, rules PickRulesBody) 
 	return holdsAudio && fileReaches(name, f, v, t, rules), holdsAudio
 }
 
+// PlacedFile is ImportedFile for a movie or a file placed by hand. It is also
+// good enough by the name as recorded, which the facts read from the file don't
+// rewrite, so its tracks and size never take that away.
+func PlacedFile(f File, name string, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
+	goodEnough, holdsAudio = ImportedFile(f, name, v, t, rules)
+	return goodEnough || holdsAudio && reachesGoodEnough(RecordedName(name, f.MediaInfo), f.ReleaseGroup(), SourceFlags(f.MediaInfo), t, rules), holdsAudio
+}
+
 // fileMeetsLanguage is meetsLanguage for a file with this name and inspected
 // facts (mediaInfo).
 func fileMeetsLanguage(name string, mediaInfo map[string]any, v Version, t Title, rules PickRulesBody) bool {
