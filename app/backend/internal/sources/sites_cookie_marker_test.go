@@ -19,7 +19,6 @@ import (
 // never sent as the key; and a kept secret never moves to a site that signs in
 // another way.
 func TestOldCookieStaysACookieUntilAKeyIsSaved(t *testing.T) {
-	t.Parallel()
 	ctx := context.Background()
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { calls.Add(1) }))

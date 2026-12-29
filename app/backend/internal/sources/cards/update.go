@@ -63,6 +63,13 @@ func Current() map[string]*Card {
 	return nil
 }
 
+// fresh says a look worked since the start; until then the saved list may be
+// older than this version, and lack sites.
+var fresh atomic.Bool
+
+// Fresh says whether the list was looked up since HolyArrs started.
+func Fresh() bool { return fresh.Load() }
+
 // Updater fetches the signed card list and swaps it in when it checks out.
 type Updater struct {
 	URL  string
@@ -246,10 +253,12 @@ func (u *Updater) Check(ctx context.Context) error {
 		return err
 	}
 	if err := u.apply(raw); errors.Is(err, errNotNewer) {
+		fresh.Store(true)
 		return nil
 	} else if err != nil {
 		return err
 	}
+	fresh.Store(true)
 	if err := os.MkdirAll(u.Dir, 0o750); err != nil {
 		return err
 	}

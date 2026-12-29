@@ -3164,7 +3164,7 @@
 	"server.sources.the-way-to-sign-in-changed": "the way to sign in changed; type the password or the cookie again",
 	"server.sources.type-a-user-name-of-up": "type a user name of up to 200 characters, on one line",
 	"server.sources.needs-your-pid": "{name} needs your PID",
-	"server.sources.holyarrs-has-not-got-the-site": "HolyArrs has not got the site list yet. Press Refresh in Indexers, or check that HolyArrs can reach the internet.",
+	"server.sources.holyarrs-has-not-got-the-site": "HolyArrs has not got the newest site list yet. Press Refresh in Indexers, or check that HolyArrs can reach the internet.",
 	"server.sources.iptorrents-signed-in-with-your-browser": "IPTorrents, signed in with your browser cookie.",
 	"server.sources.needs-only-your-passkey-not-a": "{name} needs only your passkey, not a whole link or cookie; paste just that",
 	"server.sources.takes-no-browser-cookie-remove-this": "{name} takes no browser cookie: remove this Source and add {name2} instead",

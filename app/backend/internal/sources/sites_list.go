@@ -127,9 +127,10 @@ func cardSite(c *cards.Card) (Site, bool) {
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 
-// noCard says why a site has no card: the list hasn't arrived, or it lacks it.
+// noCard says why a site has no card: the list hasn't arrived (or only an old
+// saved one is there), or it lacks it.
 func noCard() string {
-	if len(cards.Current()) == 0 {
+	if len(cards.Current()) == 0 || !cards.Fresh() {
 		return BlockNoList
 	}
 	return BlockSiteGone
@@ -138,7 +139,7 @@ func noCard() string {
 // errSiteGone answers a call to a Source whose site has no usable card now.
 func errSiteGone() *Error {
 	if noCard() == BlockNoList {
-		return &Error{Kind: KindBlocked, Detail: BlockNoList, Msg: "HolyArrs has not got the site list yet"}
+		return &Error{Kind: KindBlocked, Detail: BlockNoList, Msg: "HolyArrs has not got the newest site list yet"}
 	}
 	return &Error{Kind: KindBlocked, Detail: BlockSiteGone, Msg: "the site is not on the list of sites HolyArrs can read"}
 }

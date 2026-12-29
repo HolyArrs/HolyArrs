@@ -129,7 +129,7 @@ func TestConfigFileWaitsForTheSiteList(t *testing.T) {
 				t.Errorf("setup was marked done: %s", got)
 			}
 		})
-		if !strings.Contains(out, "has not got the site list yet") || strings.Contains(out, "taken off the list") || time.Since(start) > siteListLimit {
+		if !strings.Contains(out, "has not got the newest site list yet") || strings.Contains(out, "taken off the list") || time.Since(start) > siteListLimit {
 			t.Errorf("%v: %s", time.Since(start), out)
 		}
 	})

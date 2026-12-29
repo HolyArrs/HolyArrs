@@ -53,14 +53,18 @@ func UseForTest(m map[string]*Card) (restore func()) {
 	for id, c := range m {
 		all[id] = c
 	}
-	old := current.Swap(&all)
-	return func() { current.Store(old) }
+	old, was := current.Swap(&all), fresh.Swap(true)
+	return func() {
+		current.Store(old)
+		fresh.Store(was)
+	}
 }
 
 // EmptyForTest is a new install with no list, until the returned func is called.
 func EmptyForTest() (restore func()) {
-	old, n := current.Swap(nil), currentCounter.Swap(0)
+	old, n, was := current.Swap(nil), currentCounter.Swap(0), fresh.Swap(false)
 	return func() {
+		fresh.Store(was)
 		current.Store(old)
 		currentCounter.Store(n)
 	}

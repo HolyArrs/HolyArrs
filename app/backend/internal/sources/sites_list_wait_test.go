@@ -96,6 +96,10 @@ func TestSourceWaitsForTheSiteList(t *testing.T) {
 		t.Fatal(err)
 	}
 	waits(BlockSiteGone)
+	// Started again on that saved list, with no look yet, it may just be old.
+	cards.EmptyForTest()
+	(&cards.Updater{Dir: u.Dir, Keys: u.Keys}).Load()
+	waits(BlockNoList)
 	r.put("")
 	if err := u.Check(ctx); err != nil {
 		t.Fatal(err)

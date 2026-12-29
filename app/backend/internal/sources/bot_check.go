@@ -28,7 +28,7 @@ var blockText = map[string]string{
 	BlockBotCheck: "Blocked by the site's bot check. Reach this site through Jackett or Prowlarr.",
 	BlockSiteBan:  "The site's protection refuses HolyArrs's address. Changing anything in HolyArrs does not help; the site has to allow it.",
 	BlockSiteGone: "HolyArrs can't read this site right now. It was taken off the list of built-in sites, or it needs a newer HolyArrs.",
-	BlockNoList:   "HolyArrs has not got the site list yet. Press Refresh in Indexers, or check that HolyArrs can reach the internet.",
+	BlockNoList:   "HolyArrs has not got the newest site list yet. Press Refresh in Indexers, or check that HolyArrs can reach the internet.",
 }
 
 var (
