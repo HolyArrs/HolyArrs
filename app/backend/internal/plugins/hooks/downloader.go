@@ -48,18 +48,36 @@ var (
 	_ downloads.AllLister = (*PluginEngine)(nil)
 )
 
+// errUnreadable is an answer that came but is not what the job asks for.
+var errUnreadable = errors.New("the plugin's answer could not be read")
+
 func (e *PluginEngine) call(ctx context.Context, op string, in, out any) error {
+	return e.callFor(ctx, "", op, in, out)
+}
+
+// callFor is call for one download. A served Downloader's job then also names
+// the category HolyArrs sent it with, as the built-in code looks there too.
+func (e *PluginEngine) callFor(ctx context.Context, id, op string, in, out any) error {
 	w := e.Wait
 	if w <= 0 {
 		w = 30 * time.Second
 	}
 	if e.Conn != nil {
+		c := *e.Conn
+		if id != "" && c.SentWith != nil {
+			if sent := c.SentWith(ctx, id); sent != "" && !slices.Contains(c.Categories, sent) {
+				c.Categories = append(slices.Clone(c.Categories), sent)
+			}
+		}
 		var err error
-		if in, err = withDownloader(in, *e.Conn); err != nil {
+		if in, err = withDownloader(in, c); err != nil {
 			return err
 		}
 	}
 	raw, err := e.Broker.Call(ctx, e.Plugin, Downloader, op, in, w)
+	if err != nil && e.Conn != nil {
+		return servedErr(err)
+	}
 	if err != nil {
 		return err
 	}
@@ -67,7 +85,7 @@ func (e *PluginEngine) call(ctx context.Context, op string, in, out any) error {
 		return nil
 	}
 	if err := json.Unmarshal(raw, out); err != nil {
-		return errors.New("the plugin's answer could not be read")
+		return errUnreadable
 	}
 	return nil
 }
@@ -116,7 +134,11 @@ func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string,
 		return "", nil // not found: the caller treats it as not known yet
 	}
 	if v.ID == "" {
-		return "", errors.New("the plugin took the release but gave no id")
+		err := errors.New("the plugin took the release but gave no id")
+		if e.Conn != nil {
+			return "", errors.Join(downloads.ErrUncertain, err)
+		}
+		return "", err
 	}
 	return clip(v.ID, 200), nil
 }
@@ -144,33 +166,54 @@ func (e *PluginEngine) ListAll(ctx context.Context) ([]downloads.Job, error) {
 // Get is one download.
 func (e *PluginEngine) Get(ctx context.Context, id string) (downloads.Job, error) {
 	var out downloads.Job
-	if err := e.call(ctx, "get", map[string]string{"id": id}, &out); err != nil {
+	if err := e.callFor(ctx, id, "get", map[string]string{"id": id}, &out); err != nil {
 		if e.Conn != nil {
-			return downloads.Job{}, servedGetErr(err)
+			return downloads.Job{}, err
 		}
 		return downloads.Job{}, downloads.ErrNotFound
+	}
+	if e.Conn != nil {
+		fillPriorities(&out)
 	}
 	return out, nil
 }
 
-// servedGetErr reads a served Downloader's get error the way the built-in
-// code's errors are read. Only "not found" says the download is gone; an
-// outage or a sign-in problem must leave the download as it is.
-func servedGetErr(err error) error {
-	switch err.Error() {
-	case downloads.ErrNotFound.Error():
-		return downloads.ErrNotFound
-	case downloads.ErrOtherCategory.Error():
-		return downloads.ErrOtherCategory
+// fillPriorities works out which files of a finished torrent were switched on
+// when the plugin does not say. The client finished, so an incomplete file is
+// one the owner switched off. It can lie on disk at its full size with holes in
+// it, and the import leaves it out only when the others are known to be on.
+func fillPriorities(j *downloads.Job) {
+	if j.State != downloads.StateFinished || slices.ContainsFunc(j.Files, func(f downloads.File) bool { return f.Priority != 0 }) {
+		return
 	}
-	return err
+	if !slices.ContainsFunc(j.Files, func(f downloads.File) bool { return f.Progress < 1 && f.Size > 0 }) {
+		return // every file is there
+	}
+	for i, f := range j.Files {
+		if f.Progress >= 1 || f.Size == 0 {
+			j.Files[i].Priority = 1
+		}
+	}
+}
+
+// servedErr reads a served Downloader's error as the built-in code's own. A
+// plugin that is stopped, or does not answer in time, is a Downloader that is down.
+func servedErr(err error) error {
+	for _, down := range []error{ErrNoProvider, ErrTimeout, ErrDropped, ErrBusy} {
+		if errors.Is(err, down) {
+			return downloads.ServedDown(err)
+		}
+	}
+	return downloads.ServedError(err)
 }
 
 // servedAddErr marks an add whose outcome is unknown, so HolyArrs looks the
 // torrent up again rather than send the Release somewhere else: the plugin
-// said so, or its answer never came back.
+// said so, its answer never came back or was no answer, or HolyArrs itself
+// stopped waiting while the plugin went on.
 func servedAddErr(err error) error {
-	if strings.HasPrefix(err.Error(), downloads.ErrUncertain.Error()) || errors.Is(err, ErrTimeout) || errors.Is(err, ErrDropped) {
+	if strings.HasPrefix(err.Error(), downloads.ErrUncertain.Error()) || errors.Is(err, ErrTimeout) || errors.Is(err, ErrDropped) ||
+		errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) || errors.Is(err, errUnreadable) {
 		return errors.Join(downloads.ErrUncertain, err)
 	}
 	return err
@@ -180,7 +223,7 @@ func servedAddErr(err error) error {
 // answers it does not support that (deleting the files, say) is marked as
 // not offering it, so HolyArrs stops asking the same again.
 func (e *PluginEngine) Remove(ctx context.Context, id string, deleteFiles bool) error {
-	err := e.call(ctx, "remove", map[string]any{"id": id, "delete_files": deleteFiles}, nil)
+	err := e.callFor(ctx, id, "remove", map[string]any{"id": id, "delete_files": deleteFiles}, nil)
 	if err == nil {
 		return nil
 	}
@@ -198,12 +241,12 @@ func (notOffered) Is(target error) bool { return target == downloads.ErrNotSuppo
 
 // PauseItem pauses one download.
 func (e *PluginEngine) PauseItem(ctx context.Context, id string) error {
-	return e.call(ctx, "pause", map[string]string{"id": id}, nil)
+	return e.callFor(ctx, id, "pause", map[string]string{"id": id}, nil)
 }
 
 // ResumeItem resumes one download.
 func (e *PluginEngine) ResumeItem(ctx context.Context, id string) error {
-	return e.call(ctx, "resume", map[string]string{"id": id}, nil)
+	return e.callFor(ctx, id, "resume", map[string]string{"id": id}, nil)
 }
 
 // SetSeedGoal hands a served Downloader's torrent the seed goal of its Source,
@@ -220,7 +263,7 @@ func (e *PluginEngine) SetSeedGoal(ctx context.Context, id string, g domain.Seed
 		Ratio   *float64 `json:"ratio,omitempty"`
 		Minutes *int     `json:"minutes,omitempty"`
 	}{id, g.Ratio, g.Minutes}
-	return e.call(ctx, "seed_goal", in, nil)
+	return e.callFor(ctx, id, "seed_goal", in, nil)
 }
 
 // withDownloader adds the Downloader to a job's fields. Jobs stay one flat

@@ -3,6 +3,9 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"fmt"
+	"net"
+	"net/url"
 	"regexp"
 	"strings"
 	"unicode"
@@ -39,6 +42,9 @@ type PluginConn struct {
 	// Categories are every category HolyArrs follows on the Downloader, the
 	// main one first, as the built-in code takes them.
 	Categories []string `json:"categories,omitempty"`
+	// SentWith names the category HolyArrs sent one torrent with (see sentWith).
+	// The plugin gets it among Categories, only in jobs for that torrent.
+	SentWith func(ctx context.Context, id string) string `json:"-"`
 }
 
 // ErrOtherCategory is the answer for a download that now sits in a category
@@ -53,6 +59,18 @@ var pluginServable = map[string]bool{"transmission": true}
 // pluginServed says a plugin serves d in place of the built-in code.
 func (m *Manager) pluginServed(d domain.Downloader) bool {
 	return d.Plugin != "" && pluginServable[d.Adapter] && m.PluginServe != nil
+}
+
+// pluginReaches says a plugin may be let to the host of raw: a name, as the
+// Plugins page takes no IP address and not this computer itself.
+func pluginReaches(raw string) bool {
+	u, err := url.Parse(raw)
+	if err != nil || net.ParseIP(u.Hostname()) != nil {
+		return false
+	}
+	labels := strings.Split(strings.ToLower(strings.TrimSuffix(u.Hostname(), ".")), ".")
+	last := labels[len(labels)-1]
+	return last != "localhost" && (last == "" || strings.Trim(last, "0123456789") != "") // 127.1 is an address too
 }
 
 // newPlugin says plugin would be handed a sign-in it does not have yet. Going
@@ -122,3 +140,45 @@ func clientItemKey(dr domain.Downloader, id string) (string, error) {
 	}
 	return "", ErrNotFound
 }
+
+// servedError keeps a plugin's words and adds the kind of error they stand for.
+type servedError struct {
+	error
+	kind error
+}
+
+func (e servedError) Unwrap() []error { return []error{e.kind, e.error} }
+
+// ServedError reads the error of a plugin that serves a Downloader the way the
+// built-in code's errors are read. A plugin can only send words, and HolyArrs
+// acts on the kind: a Downloader that is down rests and the Release waits, a
+// refused sign-in is not tried again and again, a torrent that is gone is gone.
+// Any other words stay a plain error, which leaves the download as it is.
+func ServedError(err error) error {
+	switch err.Error() {
+	case ErrNotFound.Error():
+		return ErrNotFound
+	case ErrOtherCategory.Error():
+		return ErrOtherCategory
+	}
+	// An unknown add outcome carries its cause on a line of its own.
+	for line := range strings.Lines(err.Error()) {
+		line = strings.TrimSpace(line)
+		var status adapterHTTPError
+		switch {
+		case line == ErrAuth.Error():
+			return servedError{err, ErrAuth}
+		case line == errDownloaderUnavailable.Error(), line == context.DeadlineExceeded.Error():
+			return ServedDown(err)
+		default:
+			if n, _ := fmt.Sscanf(line, "the Downloader answered HTTP %d", &status.status); n == 1 {
+				return servedError{err, status}
+			}
+		}
+	}
+	return err
+}
+
+// ServedDown marks err as the Downloader not answering: the plugin that serves
+// it is stopped or too slow.
+func ServedDown(err error) error { return servedError{err, errDownloaderUnavailable} }

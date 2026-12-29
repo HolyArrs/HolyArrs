@@ -168,7 +168,7 @@ func downloaderError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusNotFound, "no such Downloader")
 	case errors.Is(err, ErrName), errors.Is(err, ErrAdapter), errors.Is(err, ErrURL), errors.Is(err, ErrCategory), errors.Is(err, ErrDelugeLabel), errors.Is(err, ErrAria2Folder), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSeedTorrent),
 		errors.Is(err, ErrPriority), errors.Is(err, ErrPathMap), errors.Is(err, ErrUsername), errors.Is(err, ErrKeyNeed),
-		errors.Is(err, ErrQbitKey), errors.Is(err, ErrQbitPass), errors.Is(err, ErrBuiltInKey), errors.Is(err, ErrAfterImportCategory), errors.Is(err, ErrAfterImportSame), errors.Is(err, ErrPluginServe):
+		errors.Is(err, ErrQbitKey), errors.Is(err, ErrQbitPass), errors.Is(err, ErrBuiltInKey), errors.Is(err, ErrAfterImportCategory), errors.Is(err, ErrAfterImportSame), errors.Is(err, ErrPluginServe), errors.Is(err, ErrPluginHost):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:
 		webserver.Internal(w, "api", err)
@@ -188,9 +188,16 @@ func readDownloader(w http.ResponseWriter, r *http.Request) (Input, bool) {
 
 // keepPluginHeld drops the plugin field while the downloader_plugins switch
 // is off, so a hidden feature cannot be set through the API. Clearing it still
-// works, so a name saved while the switch was on can go.
+// works, so a name saved while the switch was on can go. A password typed now
+// clears it: it was typed for HolyArrs, not for that plugin. So does an address
+// no plugin may reach.
 func (a *Web) keepPluginHeld(in *Input) {
-	if a.Manager().PluginServe == nil && in.Plugin != nil && strings.TrimSpace(*in.Plugin) != "" {
+	if a.Manager().PluginServe != nil {
+		return
+	}
+	if in.Secret != "" && in.Secret != secrets.Masked || in.URL != "" && !pluginReaches(in.URL) {
+		in.Plugin = new(string)
+	} else if in.Plugin != nil && strings.TrimSpace(*in.Plugin) != "" {
 		in.Plugin = nil
 	}
 }

@@ -45,6 +45,8 @@ var (
 	ErrAfterImportSame = errors.New("the category after import must differ from the Downloader's own categories")
 	// ErrPluginServe means the plugin named to serve a Downloader cannot.
 	ErrPluginServe = errors.New("only a Transmission Downloader can be served by a plugin for now, named by the plugin's id (lowercase letters, digits and dashes)")
+	// ErrPluginHost: plugins are never let to an IP address or this computer itself.
+	ErrPluginHost = errors.New("a plugin reaches a Downloader by name only, not by IP address: use its container or computer name, such as http://transmission:9091, or leave the plugin empty")
 	// ErrPluginKey keeps a stored password from going to a plugin the owner
 	// did not type it for.
 	ErrPluginKey = errors.New("type the password again to let a plugin serve this Downloader, so the saved one is never given to it by itself")
@@ -404,6 +406,9 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 			return err
 		}
 		d.URL = strings.TrimRight(raw, "/")
+	}
+	if d.Plugin != "" && !pluginReaches(d.URL) {
+		return ErrPluginHost
 	}
 	if in.Username != nil {
 		if len(*in.Username) > 100 {

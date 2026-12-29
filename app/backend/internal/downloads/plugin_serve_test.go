@@ -38,6 +38,10 @@ func TestPluginServesTransmission(t *testing.T) {
 	if e, err = m.engineWith(d, "pw"); err != nil || e != client {
 		t.Fatalf("engine %T %v", e, err)
 	}
+	if conn.SentWith == nil {
+		t.Fatal("the plugin's engine cannot look up the category a torrent was sent with")
+	}
+	conn.SentWith = nil
 	want := PluginConn{ID: 7, URL: "http://transmission:9091", Username: "me", Secret: "pw", Category: "holyarrs", Categories: []string{"holyarrs", "tv"}}
 	if plugin != "transmission" || !reflect.DeepEqual(conn, want) {
 		t.Fatalf("plugin %q conn %+v", plugin, conn)
@@ -65,7 +69,7 @@ func TestPluginServeSetting(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			var d domain.Downloader
-			err := fill(Input{Name: "T", Adapter: c.adapter, URL: "http://10.0.0.2:9091", Plugin: c.plugin}, &d, true)
+			err := fill(Input{Name: "T", Adapter: c.adapter, URL: "http://transmission:9091", Plugin: c.plugin}, &d, true)
 			if (err == nil) != c.ok || c.ok && d.Plugin != c.want {
 				t.Fatalf("err %v plugin %q", err, d.Plugin)
 			}
