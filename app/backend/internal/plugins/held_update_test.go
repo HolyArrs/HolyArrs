@@ -84,14 +84,18 @@ func TestOldInstallLearnsItsKey(t *testing.T) {
 }
 
 // Approving with every limit box empty sends limits {}; that means no
-// limits of the owner's own, not an error.
+// limits of the owner's own, and clears saved ones. Leaving limits out keeps them.
 func TestApproveWithEmptyLimits(t *testing.T) {
 	ls, pub := newListServer(t)
 	e, _ := newEngine(t, ls, pub)
 	m := mux(e)
 	call(t, m, "POST", "/api/v1/plugins/tailscale/install", http.StatusOK)
-	for _, body := range []string{`{"folders":{},"limits":{}}`, `{"folders":{},"limits":null}`, `{"folders":{}}`} {
+	for body, kept := range map[string]bool{`{"folders":{},"limits":{}}`: false, `{"folders":{},"limits":null}`: false, `{"folders":{}}`: true} {
+		callBody(t, m, "POST", "/api/v1/plugins/tailscale/approve", `{"folders":{},"limits":{"processes":64}}`, http.StatusOK)
 		callBody(t, m, "POST", "/api/v1/plugins/tailscale/approve", body, http.StatusOK)
+		if p := row(t, call(t, m, "GET", "/api/v1/plugins", http.StatusOK), "tailscale"); (p["owner_limits"] != nil) != kept {
+			t.Fatalf("%s: owner limits %v, want kept %v", body, p["owner_limits"], kept)
+		}
 	}
 	callBody(t, m, "POST", "/api/v1/plugins/tailscale/approve", `{"folders":{},"limits":{"cpus":0}}`, http.StatusBadRequest)
 }

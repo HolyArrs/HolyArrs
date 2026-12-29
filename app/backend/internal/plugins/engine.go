@@ -200,6 +200,9 @@ type Plugin struct {
 	// OwnerLimits are the owner's own.
 	Resources   *Resources `json:"resources,omitempty"`
 	OwnerLimits *Resources `json:"owner_limits,omitempty"`
+	// DefaultLimits are what an installed one gets for each limit the owner
+	// leaves empty: what it asks for, lowered to what the server has.
+	DefaultLimits *Resources `json:"default_limits,omitempty"`
 	// Dev is a plugin in the developer folder (installed from it, or
 	// ready to be); DevError says why its files can't be read.
 	Dev      bool   `json:"dev,omitempty"`

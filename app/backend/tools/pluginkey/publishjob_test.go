@@ -341,13 +341,13 @@ func TestPublishResources(t *testing.T) {
 		want      *plugins.Resources
 		refused   string
 	}{
-		{"every limit", "1.3.0", all, &plugins.Resources{MemoryMiB: 2048, CPUs: 4, Processes: 512, OpenFiles: 4096}, ""},
-		{"one limit", "1.3.1", map[string]any{"memory_mib": 1024}, &plugins.Resources{MemoryMiB: 1024}, ""},
+		{"every limit", "1.4.25", all, &plugins.Resources{MemoryMiB: 2048, CPUs: 4, Processes: 512, OpenFiles: 4096}, ""},
+		{"one limit", "1.5.0", map[string]any{"memory_mib": 1024}, &plugins.Resources{MemoryMiB: 1024}, ""},
 		{"no limits of its own", "1.2.1", nil, nil, ""},
-		{"a minimum too old to read them", "1.2.9", all, nil, "resources needs min_app_version 1.3.0 or newer"},
-		{"a test build of the first version to read them", "1.3.0-test.1", all, nil, `needs min_app_version 1.3.0 or newer`},
-		{"more than the app allows", "1.3.1", map[string]any{"cpus": 65}, nil, `resources "cpus" must be 1 to 64`},
-		{"a limit the app doesn't know", "1.3.1", map[string]any{"disk_mib": 100}, nil, `unknown resources key "disk_mib"`},
+		{"a minimum that turns the plugin off", "1.4.24", all, nil, "resources needs min_app_version 1.4.25 or newer"},
+		{"a minimum too old to read them", "1.2.9", all, nil, "resources needs min_app_version 1.4.25 or newer"},
+		{"more than the app allows", "1.4.25", map[string]any{"cpus": 65}, nil, `resources "cpus" must be 1 to 64`},
+		{"a limit the app doesn't know", "1.4.25", map[string]any{"disk_mib": 100}, nil, `unknown resources key "disk_mib"`},
 		{"no limit named", "1.3.0", map[string]any{}, nil, "resources must name at least one limit"},
 		{"zero", "1.3.0", 0, nil, "resources must name at least one limit"},
 		{"false", "1.3.0", false, nil, "resources must name at least one limit"},

@@ -236,7 +236,8 @@ func (e *Engine) protectedPaths() (protected, inside []string) {
 type ApproveInput struct {
 	Folders    map[string]string `json:"folders"`
 	OwnerHosts *[]string         `json:"owner_hosts,omitempty"`
-	// Limits are the owner's caps for this plugin; nil keeps the saved ones.
+	// Limits are the owner's caps for this plugin; nil keeps the saved ones,
+	// empty ones clear them.
 	Limits *Resources `json:"limits,omitempty"`
 	// ImportCheckHold sets Approval.ImportCheckHold; nil keeps it.
 	ImportCheckHold *bool `json:"import_check_hold,omitempty"`
@@ -276,6 +277,10 @@ func (e *Engine) Approve(id string, in ApproveInput) error {
 // approve checks and stores the approval; withHosts also approves the
 // installed version's hosts. Called with opMu held.
 func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
+	// First, so a refused number leaves a waiting update and the running version alone.
+	if err := checkOwnerLimits(in.Limits, readHostTotals()); err != nil {
+		return err
+	}
 	if err := e.promotePending(id); err != nil {
 		return err
 	}
@@ -296,10 +301,10 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 	a.Scopes = append([]string(nil), m.Access.Actions...)
 	a.Resources = m.Resources
 	if in.Limits != nil {
-		if _, err := limitsFor(m.Resources, in.Limits, readHostTotals()); err != nil {
-			return err
-		}
 		a.OwnerLimits = in.Limits
+		if *in.Limits == (Resources{}) {
+			a.OwnerLimits = nil
+		}
 	}
 	sort.Strings(a.Scopes)
 	grants := map[string]FolderGrant{}
@@ -541,9 +546,7 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 	if m != nil {
 		asked = m.Resources
 	}
-	if acc.Limits, err = limitsFor(asked, a.OwnerLimits, readHostTotals()); err != nil {
-		return StartAccess{}, err
-	}
+	acc.Limits = startLimits(id, asked, a.OwnerLimits)
 	folders, err := openGrants(grantsFor(m, a), a)
 	if err != nil {
 		slog.Warn("plugins: not started", "plugin", id, "err", err)
@@ -595,6 +598,7 @@ func (e *Engine) showAccess(p *Plugin, in *Installed, m *Manifest) {
 		p.ImportCheckHold = a.ImportCheckHold
 		p.Resources, p.OwnerLimits = m.Resources, a.OwnerLimits
 	}
+	p.DefaultLimits = limitsWithout(p.Resources)
 	p.BlockedCount, p.BlockedRecent = e.proxy().Blocked(p.ID)
 }
 

@@ -431,8 +431,8 @@ def cmd_publish(a):
     if events and min_app < (1, 3, 1):
         raise Fail("access.events needs min_app_version 1.3.1 or newer: older apps refuse the manifest")
     # Refused, not raised or left out: the author chooses which of the two to give up.
-    if resources and min_app < (1, 3, 0):
-        raise Fail("resources needs min_app_version 1.3.0 or newer: older apps don't read it")
+    if resources and min_app < (1, 4, 25):
+        raise Fail("resources needs min_app_version 1.4.25 or newer: older apps turn the plugin off when it asks for more than the server has")
     # The picture robot's copy of the logo, when it made one for this run.
     logo = f"images/{pid}/icon-256.webp"
     if not all(os.path.isfile(os.path.join(a.out, "images", pid, f"icon-{s}.webp")) for s in (128, 256)):
