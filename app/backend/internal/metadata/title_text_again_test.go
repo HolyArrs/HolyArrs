@@ -175,6 +175,7 @@ func TestOldKeptNamesOneAtATime(t *testing.T) {
 	ctx := context.Background()
 	const n, bad = 40, 1
 	var hits, now, most atomic.Int32
+	var fixed atomic.Bool
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		hits.Add(1)
 		most.Store(max(most.Load(), now.Add(1)))
@@ -182,8 +183,10 @@ func TestOldKeptNamesOneAtATime(t *testing.T) {
 		time.Sleep(2 * time.Millisecond)
 		id := strings.TrimPrefix(r.URL.Path, "/3/movie/")
 		if id == strconv.Itoa(bad) {
-			w.WriteHeader(http.StatusInternalServerError)
-			return
+			if !fixed.Load() {
+				w.WriteHeader(http.StatusInternalServerError)
+				return
+			}
 		}
 		_, _ = fmt.Fprintf(w, `{"id":%s,"title":"Split","original_language":"en","translations":{"translations":[
 			{"iso_639_1":"fr","iso_3166_1":"CA","data":{"title":"Divisé"}},{"iso_639_1":"fr","iso_3166_1":"FR","data":{"title":""}}]}}`, id)
@@ -215,5 +218,44 @@ func TestOldKeptNamesOneAtATime(t *testing.T) {
 		if ref[1] != strconv.Itoa(bad) && x.Name != "" {
 			t.Errorf("%v still %q", ref, x.Name)
 		}
+	}
+	// The one that failed is asked again after the pause, without a restart.
+	fixed.Store(true)
+	hits.Store(0)
+	p.KeptTexts(ctx, refs, "fr")
+	waitIdle(t, p)
+	if hits.Load() != 0 {
+		t.Error("asked again during the pause")
+	}
+	p.mu.Lock()
+	p.againAfter = time.Time{}
+	p.mu.Unlock()
+	p.KeptTexts(ctx, refs, "fr")
+	waitIdle(t, p)
+	if x, _ := p.KeptText(ctx, "movie", strconv.Itoa(bad), "fr"); x.Name != "" || hits.Load() != 1 {
+		t.Errorf("the failed one after the pause: %q, %d reads", x.Name, hits.Load())
+	}
+}
+
+// An answer without translations keeps the old name and is asked for once.
+func TestOldKeptNameNoTranslations(t *testing.T) {
+	ctx := context.Background()
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		_, _ = w.Write([]byte(`{"id":5,"title":"Split","original_language":"en"}`))
+	}))
+	t.Cleanup(srv.Close)
+	p, disk := newTMDB(srv, fakeCred), &memCache{}
+	p.Disk = disk
+	keepOld(t, disk, "movie", "5", oldSplit)
+	for range 5 {
+		if x, _ := p.KeptText(ctx, "movie", "5", "fr"); x.Name != "Divisé" {
+			t.Errorf("name lost: %q", x.Name)
+		}
+		waitIdle(t, p)
+	}
+	if hits.Load() != 1 {
+		t.Errorf("%d reads, want 1", hits.Load())
 	}
 }

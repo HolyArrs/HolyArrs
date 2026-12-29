@@ -74,7 +74,7 @@ type TMDB struct {
 	texts map[string]map[string]TitleText
 	// again are titles whose old texts are read again (title_text_again.go).
 	again      map[[2]string]bool // waiting
-	againDone  map[[2]string]bool // asked in this run: gone, or failed once
+	againDone  map[[2]string]bool // asked already, texts still old: gone, or failing
 	againOn    bool
 	againAfter time.Time
 }

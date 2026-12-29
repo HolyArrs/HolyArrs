@@ -61,17 +61,20 @@ func (t *TMDB) pickAgain(refs ...[2]string) {
 
 // readAgain reads the waiting titles one by one, in no fixed order, until
 // none is left. A title that fails is passed over; when several fail in a
-// row (the server is down or asks us to wait) the rest are dropped. They are
-// queued again when they are next shown, after a pause.
+// row (the server is down or asks us to wait) the rest are dropped. After a
+// pause, both are queued again when they are next shown.
 func (t *TMDB) readAgain() {
-	failed := 0
+	var bad [][2]string // failed in this run
+	failed := 0         // in a row
 	for {
 		t.mu.Lock()
-		if failed >= againFails || failed > 0 && len(t.again) == 0 {
-			t.again, t.againDone = nil, nil
-			t.againAfter = time.Now().Add(againPause)
-		}
-		if len(t.again) == 0 {
+		if len(t.again) == 0 || failed >= againFails {
+			for _, ref := range bad {
+				delete(t.againDone, ref)
+			}
+			if len(bad) > 0 {
+				t.againAfter = time.Now().Add(againPause)
+			}
 			t.again, t.againOn = nil, false
 			t.mu.Unlock()
 			return
@@ -101,12 +104,15 @@ func (t *TMDB) readAgain() {
 		case err == nil:
 			failed = 0
 			t.mu.Lock()
-			delete(t.againDone, ref) // its texts are marked now
+			if _, ok := t.texts[ref[0]+"|"+ref[1]][pickedKey]; ok {
+				delete(t.againDone, ref)
+			}
 			t.mu.Unlock()
 		case errors.Is(err, ErrNotFound), errors.Is(err, ErrShowNotFound):
 			failed = 0
 		default:
 			failed++
+			bad = append(bad, ref)
 		}
 	}
 }
