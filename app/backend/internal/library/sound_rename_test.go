@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"os"
 	"path/filepath"
@@ -187,13 +188,19 @@ func TestMoveFromASharedFolderTakesTheSoundFiles(t *testing.T) {
 }
 
 // The usual endings of a sound file: a language, the kind of track, or both.
-// Anything else may be another file, and stays.
+// Anything else may be another title's in a shared folder, and stays.
 func TestRenameTakesOnlyKnownSoundEndings(t *testing.T) {
 	svc, s, lf, id := renameWorld(t)
 	ctx := context.Background()
 	putFile(t, s, lf, id, subDir+"x.mkv", duneRelease, "adopted")
-	goes := []string{"x.mka", "X.GER.AC3", "x.eng.commentary.mka", "x - Commentary.mp3", "x (German).ac3", "x.fre_forced.dts", "x.pt-BR.eac3", "x - German.flac", "x [ita].m4a", "x.es-419.forced.ac3", "x.vi.mka", "x.zh-Hans.mka"}
-	stays := []string{"x soundtrack.mp3", "x 2.mka", "x.2.0.mka", "x.1.mka", "x-trailer.mka", "x It Follows.mka", "x.ger.eng.mka", "x - theme song.mp3", "x.sample.mka", "x German.mka", "x_fre.dts", "x.it-follows.mka", "x.German.DTS.mka", "x.VI.mka", "x - VI.mka", "x.No-Way.mka", "x.It-2017.mka"}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE versions SET shared_folder = 1 WHERE title_id = ?", id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	goes := []string{"x.mka", "X.GER.AC3", "x.eng.commentary.mka", "x - Commentary.mp3", "x (German).ac3", "x.fre_forced.dts", "x.pt-BR.eac3", "x - German.flac", "x [ita].m4a", "x.es-419.forced.ac3", "x.vi.mka", "x.zh-Hans.mka", "x.German.DTS.mka"}
+	stays := []string{"x soundtrack.mp3", "x 2.mka", "x.2.0.mka", "x.1.mka", "x-trailer.mka", "x It Follows.mka", "x.ger.eng.mka", "x - theme song.mp3", "x.sample.mka", "x German.mka", "x_fre.dts", "x.it-follows.mka", "x.VI.mka", "x - VI.mka", "x.No-Way.mka", "x.It-2017.mka"}
 	for _, n := range append(append([]string{}, goes...), stays...) {
 		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(subDir+n)), n)
 	}

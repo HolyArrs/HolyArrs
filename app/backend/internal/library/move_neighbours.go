@@ -156,7 +156,7 @@ func (n neighbours) ownRest(p MovePlan) func(string) bool {
 		}
 		if video {
 			ents, _ := os.ReadDir(dir)
-			for _, name := range besideSound(base, ents) {
+			for _, name := range besideSound(base, ents, false) {
 				own[filepath.Join(dir, name)] = true
 			}
 		}

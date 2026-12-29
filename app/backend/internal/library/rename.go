@@ -166,21 +166,22 @@ func textSub(p string) bool {
 
 // planSubtitles works out where each subtitle and sound file beside a
 // renamed video goes: the video's new name, then the same language and tags.
-// The files of a pair are skipped together when either cannot move.
-func planSubtitles(root, from, to string, taken map[string]bool, rows *planRows) []SubtitleMove {
+// The files of a pair are skipped together when either cannot move. own says no
+// other title uses the folder.
+func planSubtitles(root, from, to string, taken map[string]bool, rows *planRows, own bool) []SubtitleMove {
 	oldBase := strings.TrimSuffix(path.Base(from), path.Ext(from))
 	newBase := strings.TrimSuffix(path.Base(to), path.Ext(to))
 	var out []SubtitleMove
 	groups := besideSubtitlesWith(root, from, rows.readDir)
 	if d := rows.index(filepath.Join(root, filepath.FromSlash(path.Dir(from)))); d != nil {
-		for _, n := range besideSound(oldBase, d.startingWith(oldBase)) {
+		for _, n := range besideSound(oldBase, d.startingWith(oldBase), own) {
 			groups = append(groups, []string{path.Join(path.Dir(from), n)})
 		}
 	}
 	for _, group := range groups {
 		// Two copies of one name see the same sound file; it moves once. The
 		// NUL keeps the note apart from the target names in taken.
-		source := "\x00" + strings.ToLower(group[0])
+		source := "\x00" + strings.ToLower(filepath.Join(root, group[0]))
 		if isSoundFile(group[0]) && taken[source] {
 			continue
 		}
@@ -648,7 +649,15 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 				st.To = to
 				taken[strings.ToLower(to)] = true
 				if t.Kind != "artist" { // music has no subtitles or sound files
-					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken, rows)
+					own := !v.SharedFolder && v.FolderName != "" && strings.HasPrefix(f.RelativePath, v.FolderName+"/")
+					if own {
+						used, err := rows.folderUsedByOther(ctx, db, lf.ID, v.ID, v.FolderName)
+						if err != nil {
+							return nil, err
+						}
+						own = !used
+					}
+					st.Subtitles = planSubtitles(lf.Path, f.RelativePath, to, taken, rows, own)
 				}
 			}
 			out = append(out, st)
@@ -661,9 +670,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 // keepSharedSound leaves a sound file where a video of the same old name is
 // not renamed: it may be that video's sound.
 func keepSharedSound(steps []RenameStep, rows *planRows) {
-	full := func(st RenameStep, rel string) string {
-		return filepath.Join(rows.folders[st.LibraryFolderID].Path, filepath.FromSlash(rel))
-	}
+	full := func(st RenameStep, rel string) string { return filepath.Join(st.root, filepath.FromSlash(rel)) }
 	going := map[string]bool{}
 	for _, st := range steps {
 		if st.To != "" {
@@ -674,8 +681,11 @@ func keepSharedSound(steps []RenameStep, rows *planRows) {
 		video := full(st, st.From)
 		stem := strings.TrimSuffix(filepath.Base(video), filepath.Ext(video))
 		for i, m := range st.Subtitles {
+			if !m.Sound || m.To == "" {
+				continue
+			}
 			d := rows.index(filepath.Dir(video))
-			if !m.Sound || m.To == "" || d == nil {
+			if d == nil {
 				continue
 			}
 			for _, e := range d.startingWith(stem) {

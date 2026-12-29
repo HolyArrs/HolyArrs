@@ -384,7 +384,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	}
 	unchanged := videoFactsUnchanged(old, fi)
 	old, tagged := withTagEdition(relative, old) // needs no read
-	old, beside := withSoundBeside(full, old)
+	old, beside := withSoundBeside(root, full, old)
 	tagged = tagged || beside
 	if unchanged && !backfill {
 		return old, tagged
@@ -407,7 +407,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}
 	}
-	merged, _ = withSoundBeside(full, merged)
+	merged, _ = withSoundBeside(root, full, merged)
 	return merged, true
 }
 
