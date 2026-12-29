@@ -11,7 +11,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -23,9 +22,7 @@ import (
 
 func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain.Downloader, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
 	if !dryRun {
-		mu, _ := im.runs.LoadOrStore(d.ID, &sync.Mutex{})
-		mu.(*sync.Mutex).Lock()
-		defer mu.(*sync.Mutex).Unlock()
+		defer im.lockRun(d.ID)()
 		if showImportEntered != nil {
 			showImportEntered(d.ID)
 		}

@@ -720,7 +720,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		PlexTV: env(accounts.EnvPlexURL, requests.DefaultPlexTV), Community: env("HOLYARRS_PLEX_COMMUNITY_URL", requests.DefaultPlexCommunity)}
 	watchlists.Store(plexWatch)
 	wetrakr := startWetrakr(requestsSvc, vault, version, plexWatch.Push, wetrakrs)
-	go requestsSvc.BackfillParts(context.Background())
+	requestsSvc.StartBackfillParts(ctx)
 	requestsSvc.WatchEpisodes()
 	requestsSvc.WatchTMDBFollows()
 	reg.Set(jobs.StageKey("alerts"), "stage", "Alerts", jobs.Running, "")

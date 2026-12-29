@@ -5,6 +5,7 @@ import (
 	"slices"
 	"sort"
 	"sync"
+	"time"
 )
 
 // Registry is everything plugins provide right now: the Broker's work
@@ -18,7 +19,8 @@ type Registry struct {
 
 	// detailsMissed is when the plugins last had no details for a title
 	// (kind|tmdb id); it is not asked again within detailsRetry.
-	detailsMissed sync.Map
+	detailsMissedMu sync.Mutex
+	detailsMissed   map[string]time.Time
 
 	mu      sync.Mutex
 	tools   map[string][]Tool

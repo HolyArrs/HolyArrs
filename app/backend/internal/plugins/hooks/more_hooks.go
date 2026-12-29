@@ -183,6 +183,47 @@ const (
 	detailsRetry = time.Minute
 )
 
+const detailsMissedCap = 4096
+
+func (r *Registry) detailsMissRecent(key string, now time.Time) bool {
+	r.detailsMissedMu.Lock()
+	defer r.detailsMissedMu.Unlock()
+	at, ok := r.detailsMissed[key]
+	if !ok {
+		return false
+	}
+	if now.Sub(at) < detailsRetry {
+		return true
+	}
+	delete(r.detailsMissed, key)
+	return false
+}
+
+func (r *Registry) clearDetailsMiss(key string) {
+	r.detailsMissedMu.Lock()
+	delete(r.detailsMissed, key)
+	r.detailsMissedMu.Unlock()
+}
+
+func (r *Registry) recordDetailsMiss(key string, now time.Time) {
+	r.detailsMissedMu.Lock()
+	defer r.detailsMissedMu.Unlock()
+	if r.detailsMissed == nil {
+		r.detailsMissed = map[string]time.Time{}
+	}
+	if len(r.detailsMissed) >= detailsMissedCap {
+		for k, at := range r.detailsMissed {
+			if now.Sub(at) >= detailsRetry {
+				delete(r.detailsMissed, k)
+			}
+		}
+		if len(r.detailsMissed) >= detailsMissedCap {
+			clear(r.detailsMissed)
+		}
+	}
+	r.detailsMissed[key] = now
+}
+
 // PluginDetails asks each metadata plugin for a title's texts from the
 // owner's media server. It is for a title with no saved copy whose lookup
 // failed. ids are the Library's own ids for the title; an answer is used
@@ -194,7 +235,7 @@ func (r *Registry) PluginDetails(ctx context.Context, kind string, ids map[strin
 	if len(providers) == 0 {
 		return metadata.DetailsFallback{}, false
 	}
-	if at, ok := r.detailsMissed.Load(missKey); ok && time.Since(at.(time.Time)) < detailsRetry {
+	if r.detailsMissRecent(missKey, time.Now()) {
 		return metadata.DetailsFallback{}, false
 	}
 	// One wait for all plugins together: the page is already waiting on a
@@ -211,11 +252,11 @@ func (r *Registry) PluginDetails(ctx context.Context, kind string, ids map[strin
 			continue
 		}
 		if d, ok := cleanDetails(got); ok {
-			r.detailsMissed.Delete(missKey)
+			r.clearDetailsMiss(missKey)
 			return d, true
 		}
 	}
-	r.detailsMissed.Store(missKey, time.Now())
+	r.recordDetailsMiss(missKey, time.Now())
 	return metadata.DetailsFallback{}, false
 }
 

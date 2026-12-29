@@ -401,15 +401,28 @@ func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bo
 
 // sourceForms keeps each episode name's form once worked out: a search
 // sets every Release against the whole episode list, and a long show has
-// thousands of names. It holds one entry per distinct name seen.
-var sourceForms sync.Map
+// thousands of names. Capped so long-running processes stay bounded.
+const sourceFormsCap = 20000
+
+var (
+	sourceFormsMu sync.RWMutex
+	sourceForms   = map[string]releasename.NameForm{}
+)
 
 func sourceForm(name string) releasename.NameForm {
-	if f, ok := sourceForms.Load(name); ok {
-		return f.(releasename.NameForm)
+	sourceFormsMu.RLock()
+	f, ok := sourceForms[name]
+	sourceFormsMu.RUnlock()
+	if ok {
+		return f
 	}
-	f := releasename.SourceForm(name)
-	sourceForms.Store(name, f)
+	f = releasename.SourceForm(name)
+	sourceFormsMu.Lock()
+	if len(sourceForms) >= sourceFormsCap {
+		clear(sourceForms)
+	}
+	sourceForms[name] = f
+	sourceFormsMu.Unlock()
 	return f
 }
 

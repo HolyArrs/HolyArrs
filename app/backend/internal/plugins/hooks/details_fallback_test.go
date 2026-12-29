@@ -86,7 +86,7 @@ func TestPluginDetailsMissIsRememberedBriefly(t *testing.T) {
 	if asked != 1 {
 		t.Errorf("a miss is asked again within a minute: %d asks", asked)
 	}
-	r.detailsMissed.Store("movie|7", time.Now().Add(-detailsRetry))
+	r.recordDetailsMiss("movie|7", time.Now().Add(-detailsRetry))
 	r.PluginDetails(context.Background(), "movie", ids)
 	if asked != 2 {
 		t.Errorf("after the minute it is asked again: %d asks", asked)

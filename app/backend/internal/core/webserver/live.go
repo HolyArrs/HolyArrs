@@ -75,7 +75,13 @@ const tapQueue = 256
 // finds the queue full is dropped. Set it once, before the hub is used.
 func (h *LiveHub) Tap(f func(topic string, data json.RawMessage)) {
 	ch := make(chan LiveEvent, tapQueue)
+	h.mu.Lock()
+	if h.closed {
+		h.mu.Unlock()
+		return
+	}
 	h.tap = ch
+	h.mu.Unlock()
 	go func() {
 		for e := range ch {
 			f(e.Topic, e.Data)
@@ -251,6 +257,10 @@ func (h *LiveHub) Close() {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.closed = true
+	if h.tap != nil {
+		close(h.tap)
+		h.tap = nil
+	}
 	for c := range h.clients {
 		c.drop()
 	}
@@ -308,7 +318,7 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 	defer h.mu.Unlock()
 	h.next++
 	e := LiveEvent{ID: h.next, Topic: topic, Data: b, Key: key, aud: aud, only: only}
-	if h.tap != nil {
+	if !h.closed && h.tap != nil {
 		select {
 		case h.tap <- LiveEvent{Topic: topic, Data: b}:
 		default:
