@@ -5,6 +5,10 @@ import (
 	"database/sql"
 	"errors"
 	"log"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -192,6 +196,10 @@ func (m *Manager) ImportAgain(ctx context.Context, id int64, by domain.Actor) er
 // that is still too full.
 var errStillFull = errors.New("the Library disk is still too full")
 
+// errNoAnswer says the Downloader did not answer when Import again asked it
+// about the job.
+var errNoAnswer = errors.New("the download server did not answer")
+
 // importAgainWith is Import again for the Slots whose reason retry accepts;
 // the other Slots of the download keep their cards.
 func (m *Manager) importAgainWith(ctx context.Context, id int64, by domain.Actor, retry func(reason string) bool) error {
@@ -294,7 +302,7 @@ func (m *Manager) importAgain(ctx context.Context, id int64, by domain.Actor, re
 	// A walk still stuck from an earlier press is not joined by a second one:
 	// the press goes straight to the slow-read card.
 	rctx, cancel := context.WithTimeout(ctx, rereadTimeout)
-	var gaveUp atomic.Bool
+	var gaveUp, unanswered atomic.Bool
 	m.mu.Lock()
 	stuck := m.walking[id]
 	if !stuck {
@@ -315,7 +323,9 @@ func (m *Manager) importAgain(ctx context.Context, id int64, by domain.Actor, re
 				delete(m.walking, id)
 				m.mu.Unlock()
 			}()
-			m.readFilesAgain(rctx, d, &gaveUp)
+			if m.readFilesAgain(rctx, d, &gaveUp) {
+				unanswered.Store(true)
+			}
 		}()
 		timer := time.NewTimer(rereadTimeout)
 		select {
@@ -327,6 +337,10 @@ func (m *Manager) importAgain(ctx context.Context, id int64, by domain.Actor, re
 	}
 	slow := rctx.Err() != nil || gaveUp.Load()
 	cancel()
+	// Nothing was read, so no file can be said not to match: the card stays.
+	if unanswered.Load() {
+		return errNoAnswer
+	}
 	var again map[int64]string
 	var others int
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -390,27 +404,49 @@ func (m *Manager) backToCards(ctx context.Context, again map[int64]string, by do
 // list, the way the first read did, and stores them: the folder may be there
 // now that a path pair, a mount or a permission was fixed. A list with a file
 // switched off before it was finished is read again too: it may be on and
-// complete by now. With nothing to read it changes nothing.
-func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp *atomic.Bool) {
+// complete by now. With nothing to read it keeps only the folder the read
+// found, and drops a list that names a folder as one file. It reports whether
+// it needed the Downloader and got no answer.
+func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp *atomic.Bool) (unanswered bool) {
 	var dr domain.Downloader
-	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed || len(d.FilesSeen) > 0 && !importer.SwitchedOff(d, dr) {
-		return
+	if err := database.Get(ctx, m.Store.Read(), "downloaders", d.DownloaderID, &dr); err != nil || dr.Removed {
+		return false
+	}
+	stale := folderAsFile(d, dr)
+	if len(d.FilesSeen) > 0 && !stale && !importer.SwitchedOff(d, dr) {
+		return false
 	}
 	e, err := m.engine(ctx, dr)
 	if err != nil {
-		return
+		return false
 	}
 	j, err := e.Get(ctx, d.ExternalID)
+	if errors.Is(err, ErrNotFound) && d.State == "finished" {
+		// The Downloader no longer has the job: the stored row says where the
+		// finished folder is. One that only does not answer may be filling it.
+		folder := m.ownFolder(ctx, d, dr)
+		if stale {
+			folder = strings.TrimRight(d.SavePath, `/\`) + "/" + d.FilesSeen[0].Name
+		}
+		if folder != "" {
+			j, err = Job{State: StateFinished, SavePath: folder, ContentPath: folder}, nil
+		}
+	}
+	if err != nil && !errors.Is(err, ErrNotFound) {
+		return true
+	}
 	// A job the Downloader has not finished may hold half-written files.
 	if err != nil || j.State != StateFinished {
-		return
+		return false
 	}
 	if len(j.Files) == 0 {
 		j.SavePath, j.Files = rereadFolder(ctx, j, dr.PathMap, mapLocal(m.SavePath, dr.PathMap))
 	}
 	// A read its time limit cut short may hold half the files: none are stored.
-	if len(j.Files) == 0 || ctx.Err() != nil {
-		return
+	// A folder above the stored one is what a drive that is away leaves.
+	moved := j.SavePath != "" && !strings.HasPrefix(d.SavePath, j.SavePath)
+	if len(j.Files) == 0 && !stale && (!moved || len(d.FilesSeen) > 0) || ctx.Err() != nil {
+		return false
 	}
 	seen := make([]domain.SeenFile, len(j.Files))
 	for i, f := range j.Files {
@@ -424,7 +460,8 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 			return nil
 		}
 		var now domain.Download
-		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) != len(d.FilesSeen) {
+		// No disk is read here: a hung mount would hold the write lock.
+		if err := database.Get(ctx, tx, "downloads", d.ID, &now); err != nil || len(now.FilesSeen) > 0 && !slices.Equal(now.FilesSeen, d.FilesSeen) {
 			return err
 		}
 		if j.SavePath != "" {
@@ -433,6 +470,43 @@ func (m *Manager) readFilesAgain(ctx context.Context, d domain.Download, gaveUp 
 		now.FilesSeen = seen
 		return database.Update(tx, "downloads", &now, domain.System)
 	})
+	return false
+}
+
+// ownFolder is the folder of d's own job: the stored one, or the one in it,
+// when it is there and named like d's Release. It is "" for any other folder,
+// which may be the one all jobs share.
+func (m *Manager) ownFolder(ctx context.Context, d domain.Download, dr domain.Downloader) string {
+	var rel domain.Release
+	if d.ReleaseID == nil || database.Get(ctx, m.Store.Read(), "releases", *d.ReleaseID, &rel) != nil {
+		return ""
+	}
+	for _, p := range []string{d.SavePath, strings.TrimRight(d.SavePath, `/\`) + "/" + rel.Name} {
+		if importer.JobsFolder(p, rel.Name) == p {
+			continue
+		}
+		if local, ok := domain.MapPath(p, dr.PathMap); ok && filepath.IsAbs(local) {
+			if fi, err := os.Lstat(local); err == nil && fi.IsDir() {
+				return p
+			}
+		}
+	}
+	return ""
+}
+
+// folderAsFile reports whether d's list is one file that is a folder. A folder
+// outside the roots whose name ends like a file extension
+// ("Artist-Album.FLAC") used to be listed so, and no import of it could work.
+func folderAsFile(d domain.Download, dr domain.Downloader) bool {
+	if len(d.FilesSeen) != 1 || strings.ContainsAny(d.FilesSeen[0].Name, "/\\") {
+		return false
+	}
+	root, ok := domain.MapPath(d.SavePath, dr.PathMap)
+	if !ok || !filepath.IsAbs(root) {
+		return false
+	}
+	fi, err := os.Stat(filepath.Join(root, d.FilesSeen[0].Name))
+	return err == nil && fi.IsDir()
 }
 
 // downloaderGone reports whether a download's Downloader was removed.

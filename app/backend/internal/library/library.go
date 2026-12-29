@@ -35,6 +35,7 @@ var (
 	ErrNoMetadataIDs   = errors.New("the movie has no TMDB id")
 	ErrUnknownWhyAdded = errors.New("unknown why_added")
 	ErrBadCustomName   = errors.New("custom_name must be at most 200 characters without control characters, for a movie or show")
+	ErrBadSeasonWords  = errors.New("a season takes up to 3 search names of up to 6 words each, and none may be just a number like Season 2, the show's own name or another season's name, unless the later season starts at a later number")
 	ErrBadSearchWords  = errors.New("search_words must be at most 3 entries of 3 to 120 characters, for a movie or show")
 )
 

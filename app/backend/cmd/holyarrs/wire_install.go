@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"flag"
 	"fmt"
@@ -80,8 +79,11 @@ func wireInstaller(c config, s *database.Store, uc *updates.Checker, bm *backups
 			if _, err := os.Stat(filepath.Join(c.ConfigDir, database.MainFile)); err != nil {
 				return nil
 			}
-			_, _, err := s.Snapshot(dir)
-			return err
+			if _, _, err := s.Snapshot(dir); err != nil {
+				return err
+			}
+			// Jobs go on until the restart, so the copy may lack something.
+			return s.MarkWork(context.Background())
 		},
 		BackupFor: func(main, events int) (*updates.Backup, error) {
 			b, err := bm.PreUpdateFor(main, events)
@@ -139,30 +141,12 @@ func updateCheckCmd(args []string, errOut io.Writer) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
-	mainV, eventsV := database.SchemaVersions()
-	for _, x := range []struct {
-		name string
-		know int
-	}{{database.MainFile, mainV}, {database.EventsFile, eventsV}} {
-		p := filepath.Join(*dir, x.name)
-		if _, err := os.Stat(p); err != nil {
-			continue
-		}
-		db, err := sql.Open("sqlite", database.FileURI(p)+"?mode=ro")
-		if err != nil {
-			fmt.Fprintf(errOut, "%s: %v\n", x.name, err)
-			return 1
-		}
-		have, err := database.SchemaVersion(db)
-		db.Close()
-		if err != nil {
-			fmt.Fprintf(errOut, "%s: %v\n", x.name, err)
-			return 1
-		}
-		if have > x.know {
-			fmt.Fprintln(errOut, updates.TooNewLine(x.name, have, x.know))
+	if tooNew, err := readable(*dir); err != nil {
+		fmt.Fprintln(errOut, err)
+		if tooNew {
 			return updates.ExitDataTooNew
 		}
+		return 1
 	}
 	return 0
 }

@@ -42,7 +42,7 @@ func lastTryQueries(ctx context.Context, ti mediafiles.Title, q Query, ep *epSlo
 		return out
 	}
 	name := strings.TrimSuffix(rq.Title, fmt.Sprintf(" %02d", rq.running))
-	if own := ti.SearchName(); plainName(own) != "" {
+	if own := shortShowName(ti); plainName(own) != "" {
 		name, rq.Title = own, fmt.Sprintf("%s %02d", own, rq.running)
 	}
 	if q.other.shared != nil {

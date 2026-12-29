@@ -5569,6 +5569,25 @@
           },
           "number": {
             "type": "integer"
+          },
+          "other_names": {
+            "description": "Names a person says releases give the season.",
+            "items": {
+              "properties": {
+                "first": {
+                  "description": "The number the season's first episode has after the name, when not 1.",
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -41608,7 +41627,7 @@
     },
     "/api/v1/titles/{id}/seasons/{number}": {
       "put": {
-        "description": "Switches Keep up to date for the season and every episode in it.",
+        "description": "Switches Keep up to date for the season and every episode in it, sets the other names releases give the season, or both.",
         "operationId": "setSeason",
         "parameters": [
           {
@@ -41638,11 +41657,29 @@
                 "properties": {
                   "keep_up_to_date": {
                     "type": "boolean"
+                  },
+                  "other_names": {
+                    "description": "Up to 3 names releases give the season, such as an arc; an empty list removes them.",
+                    "items": {
+                      "properties": {
+                        "first": {
+                          "description": "The number the season's first episode has after the name, when not 1.",
+                          "maximum": 999,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
                   }
                 },
-                "required": [
-                  "keep_up_to_date"
-                ],
                 "type": "object"
               }
             }
@@ -41668,7 +41705,7 @@
                 }
               }
             },
-            "description": "No keep_up_to_date."
+            "description": "Neither keep_up_to_date nor other_names, or a name that can't be used."
           },
           "404": {
             "content": {

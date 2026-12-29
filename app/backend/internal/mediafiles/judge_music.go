@@ -150,6 +150,11 @@ type AlbumRef struct {
 	// The Last Of The Bugs" under "The Great Divide"), tried when no album
 	// is called what the name says.
 	Editions []string
+	// LeftOut: not in the library and not the album being searched. It only
+	// counts when no namesake that is in the library fits.
+	LeftOut bool
+	// Live: a live album. A left-out one still counts when the name says live.
+	Live bool
 }
 
 // AlbumName is the album a music name holds for a matched artist: the
@@ -176,7 +181,7 @@ func albumNames(p releasename.Result, artist string) []string {
 }
 
 // MatchAlbum finds the album of the matched artist a music name holds. A
-// year tells same-named albums apart, then whether the name says single or EP;
+// year tells same-named albums apart, then whether the name says single or EP, then what is left out of the library;
 // of the same album listed twice, the first in albums is taken. A different
 // year alone (a later remaster) only warns. It returns the album, a warning and, when none
 // matches, why.
@@ -213,9 +218,9 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		}
 		edition = true
 	}
-	y := p.Year.Value
+	y, live := p.Year.Value, slices.Contains(p.Music.Editions, "live")
 	if y == 0 || !slices.ContainsFunc(cands, func(a *AlbumRef) bool { return a.Year-y <= 1 && y-a.Year <= 1 }) {
-		cands = firstTwin(ofNamedType(cands, p.Original)) // no year to go by
+		cands = firstTwin(notLeftOut(ofNamedType(cands, p.Original), live)) // no year to go by
 	}
 	switch {
 	case len(cands) == 0 && p.Music.Album == "":
@@ -233,7 +238,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		}
 		return a, note, ""
 	}
-	// Same-named albums: the year must leave exactly one; two that share it
+	// Same-named albums: the year must leave exactly one in the library; two that share it
 	// (a studio album and a live one released the same year) are refused.
 	pick := func(ok func(a *AlbumRef) bool) ([]*AlbumRef, bool) {
 		var out []*AlbumRef
@@ -242,7 +247,7 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 				out = append(out, a)
 			}
 		}
-		out = firstTwin(ofNamedType(out, p.Original))
+		out = firstTwin(notLeftOut(ofNamedType(out, p.Original), live))
 		return out, len(out) > 0
 	}
 	if same, ok := pick(func(a *AlbumRef) bool { return a.Year == y }); ok {
@@ -259,6 +264,16 @@ func MatchAlbum(p releasename.Result, artist string, albums []AlbumRef) (*AlbumR
 		return a, fmt.Sprintf("the name says %d; %s came out in %d", y, a.Name, a.Year), ""
 	}
 	return nil, "", fmt.Sprintf("%d albums are called %q and the name gives no year that tells them apart", len(cands), cands[0].Name)
+}
+
+// notLeftOut drops the albums left out of the library from a set of namesakes,
+// unless that would leave none. A live one stays when the name says live.
+func notLeftOut(albums []*AlbumRef, live bool) []*AlbumRef {
+	out := slices.DeleteFunc(slices.Clone(albums), func(a *AlbumRef) bool { return a.LeftOut && !(live && a.Live) })
+	if len(out) == 0 {
+		return albums
+	}
+	return out
 }
 
 // joinNotes joins the warnings that are not empty.

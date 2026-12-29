@@ -641,7 +641,12 @@ func (m *Manager) failDead(ctx context.Context, dr domain.Downloader, d domain.D
 	m.failed(ctx, dr, d, next, st, domain.System)
 }
 
-// readFinished finds the final files of a finished job. It reads the disk through the path maps and never leaves the save root or the mapped roots, so a client cannot point HolyArrs at other files. If the path is not visible here, it falls back to the name and size the client gave.
+// readFinished finds the final files of a finished job. It reads the disk
+// through the path maps and only walks folders inside the save root or the
+// mapped roots, so a client cannot point HolyArrs at a folder of other files.
+// Outside them it never walks a folder; it lists at most the one file or link
+// the job is, which a same-path mount holds there. If the path is not visible here, it falls back
+// to the name and size the client gave.
 func readFinished(j Job, pm []domain.PathMap, saveRoot string) (string, []File) {
 	return readFinishedIn(context.Background(), j, pm, saveRoot)
 }
@@ -661,16 +666,25 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 	// Lstat so a symlink is not followed out of the roots.
 	fi, err := os.Lstat(local)
 	// Only inside the save root or a path pair the owner set up: a Downloader
-	// never decides which folders HolyArrs reads.
-	if !underAny(local, roots) {
-		err = fs.ErrPermission
+	// never decides which folders HolyArrs reads. Outside them a folder lists
+	// nothing but a file of its own name. The job's own folder is kept, so
+	// the import can name the one above it and Import again can find it.
+	inside := underAny(local, roots)
+	if err == nil && fi.IsDir() && !inside {
+		// Decypharr and zurg keep a one-file job in a folder named like the file.
+		if in, err := os.Lstat(filepath.Join(local, filepath.Base(local))); err == nil && !in.IsDir() {
+			return save, []File{{Name: base, Size: j.Size, Progress: 1}}
+		}
+		return content, nil
 	}
 	switch {
 	case err == nil && fi.Mode().IsRegular():
 		return save, []File{{Name: base, Size: fi.Size(), Progress: 1}}
-	case err == nil && fi.Mode()&os.ModeSymlink != 0:
+	case err == nil && fi.Mode()&os.ModeSymlink != 0 && inside:
 		// A job that is one link to a file counts as that file when links are
-		// followed (HOLYARRS_FOLLOW_LINKS or a link pair).
+		// followed (HOLYARRS_FOLLOW_LINKS or a link pair). Outside the roots a
+		// link keeps the name and size the client gave, so the import can say
+		// that it leads nowhere.
 		if size, ok := linkSize(local); ok {
 			return save, []File{{Name: base, Size: size, Progress: 1}}
 		}
@@ -713,6 +727,11 @@ func readFinishedIn(ctx context.Context, j Job, pm []domain.PathMap, saveRoot st
 			out = append(out, File{Name: base + "/" + filepath.ToSlash(rel), Size: info.Size(), Progress: 1})
 			return nil
 		})
+		// An empty folder that is a root itself was read: its parent, which may
+		// not be one, would say it was not.
+		if len(out) == 0 && !underAny(filepath.Clean(mapLocal(save, pm)), roots) {
+			return content, nil
+		}
 		return save, out
 	}
 	// A short extension suggests a single file, not a folder.
@@ -738,23 +757,8 @@ func linkSize(p string) (int64, bool) {
 	return 0, false
 }
 
-// underAny reports whether p is inside any of the roots. Comparing relative paths avoids the prefix trap where /data2 would match /data.
-func underAny(p string, roots []string) bool {
-	for _, r := range roots {
-		r = strings.TrimSpace(r)
-		if r == "" {
-			continue
-		}
-		r = filepath.Clean(r)
-		if p == r {
-			return true
-		}
-		if rel, err := filepath.Rel(r, p); err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && !filepath.IsAbs(rel) {
-			return true
-		}
-	}
-	return false
-}
+// underAny reports whether p is inside any of the roots.
+var underAny = importer.UnderAny
 
 // mapLocal turns the client's path into ours.
 func mapLocal(p string, maps []domain.PathMap) string {

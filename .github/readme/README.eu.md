@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: iruzkinen audio-pista bat jada ez da zure hizkuntzatzat hartzen.** Eskuz inportatzean saila aurkitzen da, denboraldiaren gaineko karpetak bakarrik izendatzen duenean ere. Norvegierazko eta danierazko izenak beren filmarekin bat datoz, eta musikarik gabeko zerbitzari batek ez du jada musika-azalik deskargatzen. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: izen bereko telesailak bereizten dira orain.** Bi fitxategitan datorren filma Berrikusi orrian geratzen da zain, erdizka sartu beharrean. Pluginen deskargak inportatu ondoren kentzen dira, eta Ezarpenak ataleko orri guztiek itxura bera dute. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >

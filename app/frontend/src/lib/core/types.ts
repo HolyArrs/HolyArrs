@@ -139,9 +139,12 @@ export interface AskAlbum {
 	songs?: string[];
 }
 
+// A name releases give a season; first is its first episode's number after it, when not 1.
+export type SeasonName = { name: string; first?: number };
 export interface SeasonSummary {
 	number: number;
 	name: string;
+	other_names?: SeasonName[]; // given by a person
 	keep_up_to_date: boolean;
 	episodes: number;
 	aired: number;
@@ -517,14 +520,6 @@ export interface ReleasePage {
 	last_search?: LastSearch;
 }
 
-export interface LastSearch {
-	at?: string;
-	failed: boolean;
-	found: number;
-	dropped: number;
-	dropped_sources?: string[];
-}
-
 export interface Choice {
 	release_id: number;
 	slot_id: number;
@@ -798,3 +793,6 @@ export interface LookupShow extends ServerOwned {
 export type { ApiKey, UpdateInfo, OutsideState, Hide, HealthCheck } from './types-system.ts';
 // Calendar answers live in types-system.ts too.
 export type { CalendarEntry, CalendarFollower } from './types-system.ts';
+// What the last search of a Slot found lives there as well.
+import type { LastSearch } from './types-system.ts';
+export type { LastSearch };

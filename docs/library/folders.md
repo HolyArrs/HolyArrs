@@ -16,11 +16,13 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 ## Add a folder
 
 1. Open **Settings > Libraries > Folders**.
-2. Select **Add a folder**. The **Add a Library folder** card opens.
+2. Select **Add a folder**, above the folder groups. The **Add a Library folder** window opens.
 3. Under **Holds**, pick **Movies**, **Shows** or **Music**.
 4. Enter the full path as HolyArrs sees it under **Folder path**.
 5. Enter a **Name**, or leave it empty to use the last part of the path, such as `movies`.
-6. Select **Add**. You should see the folder in its group with free space and a health state.
+6. Select **Add**. You should see the folder's card in its group, with its free space, full path and health state. Select **Cancel**, or press Escape, to close the window without adding.
+
+Each folder is a card under **Movies**, **Shows** or **Music**. Select a card to open the folder's settings: its quality, tags and audio for new titles, the check, rename, change path and remove buttons, and **Look only**.
 
 To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
 
@@ -46,7 +48,7 @@ For instant moves, keep downloads and media under one shared parent folder on on
 
 ## What the check tells you
 
-The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. The refresh button on a row runs it again.
+The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. **Check again** in a folder's settings runs it again.
 
 A hardlink is a second name for the same file on the same disk. It is instant and uses no extra space.
 
@@ -67,16 +69,16 @@ So HolyArrs puts a small hidden file, named `.holyarrs-folder-` and some letters
 
 A folder you added before this was there gets the file once HolyArrs sees its own files in it, or sees that it is on a network share. HolyArrs looks every 6 hours and when it starts. An empty one on another drive is not protected until then. If no title uses it yet, you can remove it and add it again while the drive is mounted. Look-only folders never get one.
 
-**It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders** and select **Use this drive** on the folder. Then use **Check files against disk** on it to mark the files of the old drive as missing.
+**It is the right drive, or a new and empty one?** Open **Settings > Libraries > Folders**, select the folder's card, then **Use this drive**. Then use **Check files against disk** there to mark the files of the old drive as missing.
 
 ## Give a folder its own quality
 
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.
 
-1. On the folder's card in **Settings > Libraries > Folders**, select the **Quality** row.
+1. In **Settings > Libraries > Folders**, select the folder's card, then select the **Quality** row.
 2. Pick a quality, or **Default (name)** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Libraries > Defaults for new titles**.
 
-The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
+The row, and the folder's card, show the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
 ## Give a quality its own folder
 
@@ -90,7 +92,7 @@ New titles and second copies on that quality go there, whether you add them by h
 
 ## Look-only folders
 
-Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it.
+Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it. A movie kept as one `.iso` disc image in its own folder there counts as that movie's copy. If a video is there too when HolyArrs first looks, the video is the copy. With more than one image, the title page lists them so you can pick. HolyArrs never mounts or unpacks the image, so a version that asks for an audio language can't take one.
 
 To keep just one file from being replaced, use **Protect this copy** instead. HolyArrs can still rename and move that file.
 
@@ -109,7 +111,7 @@ New in 1.1.0. Use it when the files already sit somewhere else: a new mount poin
 
 1. Move the folder on disk yourself, with everything inside it as it is.
 2. Make sure HolyArrs sees the new place. In Docker, mount it and recreate the container.
-3. On the folder's row in **Settings > Libraries > Folders**, select **Change path**.
+3. In **Settings > Libraries > Folders**, select the folder's card, then select **Change path**.
 4. Type the new path as HolyArrs sees it, such as `/data/media/movies`, and save.
 
 HolyArrs checks that every file it knows in this folder is at the new path, with the same size. If one is not, nothing changes and the message names the first file that is missing or different. When all are there, HolyArrs saves the new path and runs the folder check again. It moves and renames nothing on disk.
@@ -245,7 +247,7 @@ Only the owner, or an admin signed in with a password, can change the list. An A
 
 <details class="ha-more"><summary>Check files against disk</summary>
 
-If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Libraries > Folders**, press **Check files against disk** on the folder.
+If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Libraries > Folders**, select the folder's card, then **Check files against disk**.
 
 The check only looks. It lists files that are gone, files that are back, files marked missing earlier that are still gone, and titles with no file left on the disk. You choose what to fix, and confirm each step:
 

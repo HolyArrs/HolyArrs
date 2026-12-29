@@ -25,7 +25,7 @@ To keep only one copy, in your language, set the languages on the main Version i
 
 - **One title:** on the title page, open the main Version, choose **Change** and enter its audio languages, such as `it`. A movie shows its Versions once it has a file or a second Version; before that, use one of the next two ways.
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
-- **New titles:** in **Settings > Libraries > Folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
+- **New titles:** in **Settings > Libraries > Folders**, select a movie or show folder's card and fill **Audio for new titles**. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
 
 A copy you already have in another language stays until a release in yours turns up at the same or a better quality. That release then replaces it. To keep the old copy, [protect it](protected-copies.md).
 
@@ -33,7 +33,7 @@ A copy you already have in another language stays until a release in yours turns
 
 This is a held-back feature: add `process_files` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features). It also needs a plugin that changes files, with write access to the Library folder.
 
-In **Settings > Libraries > Folders**, on a movie or show folder:
+In **Settings > Libraries > Folders**, select a movie or show folder's card:
 
 - **Default audio after import:** a language code, such as `fr`. Each new movie or episode gets a copy with that audio track marked default, so players start with it.
 - **Also drop audio tracks outside "Audio for new titles":** the copy keeps only the tracks in those languages. A track with no language is kept, and so is every track when none would be left.

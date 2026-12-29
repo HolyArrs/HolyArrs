@@ -110,18 +110,6 @@ func aliasQuery(q Query, ti mediafiles.Title, ep *epSlot) (Query, bool) {
 	return q, true
 }
 
-// seasonNameQuery is the extra search for a season that has a name of its
-// own: the show's name and the season's ("Some Show Rising"), as releases of
-// such seasons are named instead of "S02". ok is false for a season with only
-// a number.
-func seasonNameQuery(set showSet, season int) (q Query, ok bool) {
-	name := set.seasonNames[season]
-	if name == "" {
-		return Query{}, false
-	}
-	return Query{TV: true, Title: set.ti.Name + " " + name}, true
-}
-
 // handlesTV says whether a Source is set up for shows; no kinds means every kind.
 func handlesTV(src domain.Source) bool {
 	return len(src.Kinds) == 0 || slices.Contains(src.Kinds, "tv")
@@ -370,9 +358,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 				return a, err
 			}
 		}
-		if nq, ok := seasonNameQuery(set, season); ok && !keptApart(a.note) {
-			if err := also(nq); err != nil {
-				return a, err
+		if !keptApart(a.note) {
+			for _, nq := range seasonNameQueries(set, season) {
+				if err := also(nq); err != nil {
+					return a, err
+				}
 			}
 		}
 		if keptApart(a.note) && len(targets) > 0 {
@@ -393,7 +383,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			if err := also(oq); err != nil {
 				return a, err
 			}
-			if nq, ok := seasonNameQuery(set, named); ok {
+			for _, nq := range seasonNameQueries(set, named) {
 				if err := also(nq); err != nil {
 					return a, err
 				}
