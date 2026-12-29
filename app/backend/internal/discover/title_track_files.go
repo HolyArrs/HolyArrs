@@ -22,7 +22,7 @@ type FoldersOf = func(plugin string) FolderOf
 // episode Slot: PluginFile (folder and path, as for the subtitle hook) and
 // File without its Library path (size, quality, languages). Only for a plugin
 // caller and only for files inside a folder the owner gave it; links out of
-// that folder don't count. A file whose disk does not answer in time is marked
+// that folder don't count. A file whose disk does not answer (in time) is marked
 // PluginFileUnknown. Everyone else's Slots stay as they were, and for a plugin
 // without a folder the disk is not looked at.
 func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.EpisodeSlot, foldersOf FoldersOf) {

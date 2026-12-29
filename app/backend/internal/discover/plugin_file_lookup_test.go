@@ -28,7 +28,7 @@ func lookLibrary(t *testing.T, titles int) (root string, files [][]mediafiles.Fi
 			if err := os.WriteFile(p, nil, 0o644); err != nil {
 				t.Fatal(err)
 			}
-			fs = append(fs, mediafiles.File{ID: int64(10*i + j), RelativePath: rel})
+			fs = append(fs, mediafiles.File{ID: int64(10*i + j), VersionID: int64(i), RelativePath: rel})
 		}
 		files = append(files, fs)
 	}
@@ -110,6 +110,20 @@ func TestLookFilesHanging(t *testing.T) {
 		if time.Now().After(end) {
 			t.Fatal("still no files after the share is back")
 		}
+	}
+}
+
+// A look that fails is not the same as a file that is gone.
+func TestLookFilesError(t *testing.T) {
+	t.Parallel()
+	root, titles := lookLibrary(t, 1)
+	if err := os.Symlink("loop", filepath.Join(root, "loop")); err != nil {
+		t.Skip("symlinks unavailable here")
+	}
+	files := append(titles[0], mediafiles.File{ID: 7, RelativePath: "gone.mkv"}, mediafiles.File{ID: 8, RelativePath: "loop"})
+	got := lookFiles(context.Background(), root, files, func(string) (string, string, bool) { return "TV", "a", true })
+	if len(got) != 3 || got[0].pf == nil || got[1].pf == nil || got[2].id != 7 || got[2].pf != nil {
+		t.Fatalf("got %+v; want two files, one gone, and nothing for the one that failed", got)
 	}
 }
 
