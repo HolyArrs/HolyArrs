@@ -3,6 +3,7 @@ package sources
 import (
 	"cmp"
 	"context"
+	"errors"
 	"net/url"
 	"slices"
 	"sort"
@@ -41,7 +42,7 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 	caps := c.caps
 	c.mu.Unlock()
 	if caps == nil {
-		got, err := c.Caps(ctx)
+		got, err := c.searchCaps(ctx)
 		if err != nil {
 			return nil, false, err
 		}
@@ -274,4 +275,21 @@ func withSubCategories(asked, offered []int) []int {
 		}
 	}
 	return out
+}
+
+// searchCaps is what a search may ask for. A named site that answers but tells
+// no usable list of what it can do is searched by words, which every Torznab
+// and Newznab site takes. A refused key or a site that is down stays an error.
+func (c *Client) searchCaps(ctx context.Context) (Caps, error) {
+	caps, err := c.Caps(ctx)
+	var se *Error
+	if !c.cfg.Named || err != nil && !(errors.As(err, &se) && se.Kind == KindBroken) ||
+		err == nil && (caps.Search || caps.MovieSearch || caps.TVSearch || caps.MusicSearch) {
+		return caps, err
+	}
+	caps = Caps{Search: true, Params: map[string][]string{"search": {"q"}}}
+	c.mu.Lock()
+	c.caps = &caps
+	c.mu.Unlock()
+	return caps, nil
 }
