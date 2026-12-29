@@ -32,7 +32,9 @@ func ExploreMoment(r *http.Request, now time.Time) (engine.Moment, string) {
 }
 
 // TitleExplore gives the page's rows their titles from the member's
-// title memory, and remembers the templates it showed today.
+// title memory, and remembers the templates it showed today in the background.
+// Until those are kept, or when they are dropped, the next page picks the same
+// ones for the same moment and keeps them then.
 func TitleExplore(ctx context.Context, store *database.Store, member int64, pg engine.Page, m engine.Moment) (engine.Page, error) {
 	day := m.Local.Format("2006-01-02")
 	from := m.Local.AddDate(0, 0, -(engine.NoRepeatDays - 1)).Format("2006-01-02")
@@ -67,9 +69,9 @@ func TitleExplore(ctx context.Context, store *database.Store, member int64, pg e
 		}
 	}
 	if len(fresh) > 0 {
-		err = store.Write(ctx, func(tx *sql.Tx) error {
+		writeBehind(ctx, store, func(ctx context.Context, tx *sql.Tx) error {
 			for _, s := range fresh {
-				if _, err := tx.Exec(`INSERT INTO explore_titles (member_id, day, row_id, template_id) VALUES (?, ?, ?, ?)
+				if _, err := tx.ExecContext(ctx, `INSERT INTO explore_titles (member_id, day, row_id, template_id) VALUES (?, ?, ?, ?)
 					ON CONFLICT (member_id, day, row_id) DO UPDATE SET template_id = excluded.template_id`, member, day, s.RowID, s.TemplateID); err != nil {
 					return err
 				}
@@ -77,7 +79,7 @@ func TitleExplore(ctx context.Context, store *database.Store, member int64, pg e
 			return nil
 		})
 	}
-	return out, err
+	return out, nil
 }
 
 func validTitleLayers(layers []string) []string {

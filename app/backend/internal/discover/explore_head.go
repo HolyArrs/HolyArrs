@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	engine "github.com/HolyArrs/holyarrs/app/backend/internal/suggest"
@@ -266,8 +267,7 @@ func (h *Handlers) exploreCount(ctx context.Context, member int64, field string,
 }
 
 // exploreShown counts the rows and title layers an answer shows in one
-// background write, so the page never waits for another write. A count still
-// waiting after 5 seconds is dropped.
+// background write.
 func (h *Handlers) exploreShown(ctx context.Context, member int64, types, layers []string) {
 	var keep []string
 	if startup.FeatureOn(startup.RowTitleStats) {
@@ -277,20 +277,27 @@ func (h *Handlers) exploreShown(ctx context.Context, member int64, types, layers
 		return
 	}
 	day := engine.Day(h.Explore.Now())
+	writeBehind(ctx, h.Store, func(ctx context.Context, tx *sql.Tx) error {
+		if len(types) > 0 {
+			if err := accounts.AddRowCounts(ctx, tx, member, day, "shown", types); err != nil {
+				return err
+			}
+		}
+		if len(keep) > 0 {
+			return accounts.AddLayerCounts(ctx, tx, member, day, "shown", keep)
+		}
+		return nil
+	})
+}
+
+// writeBehind writes what a page can do without in the background, so the
+// page never waits for another write or fails with it. A write still waiting
+// after 5 seconds is dropped.
+func writeBehind(ctx context.Context, store *database.Store, fn func(context.Context, *sql.Tx) error) {
 	go func() {
 		bg, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
 		defer cancel()
-		_ = h.Store.Write(bg, func(tx *sql.Tx) error {
-			if len(types) > 0 {
-				if err := accounts.AddRowCounts(bg, tx, member, day, "shown", types); err != nil {
-					return err
-				}
-			}
-			if len(keep) > 0 {
-				return accounts.AddLayerCounts(bg, tx, member, day, "shown", keep)
-			}
-			return nil
-		})
+		_ = store.Write(bg, func(tx *sql.Tx) error { return fn(bg, tx) })
 	}()
 }
 
