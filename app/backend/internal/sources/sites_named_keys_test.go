@@ -93,3 +93,20 @@ func TestNewKeyWhenTheFeedMoved(t *testing.T) {
 		t.Fatalf("key %q, %v", key, err)
 	}
 }
+
+// An rss site added with its whole feed address, as HolyArrs shows it, gets its feed once.
+func TestNamedFeedAddedWithItsWholeAddress(t *testing.T) {
+	card := namedCard(t, "rss", `,"feed":"/feed.xml?cat=1&pass={key}"`)
+	defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+	for address, want := range map[string]string{
+		"https://named.test":                   "cat=1&pass=k",
+		"https://named.test/feed.xml/":         "cat=1&pass=k",
+		"https://named.test/feed.xml?pass=own": "pass=own",
+	} {
+		var src domain.Source
+		key, _, err := fill(Input{Name: "x", Format: "site", Site: card.ID, URL: address, APIKey: "k"}, &src, true)
+		if err != nil || key != want || src.URL != "https://named.test/feed.xml" {
+			t.Errorf("%s: %s, key %q, %v", address, src.URL, key, err)
+		}
+	}
+}

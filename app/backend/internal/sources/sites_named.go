@@ -55,9 +55,7 @@ func sameNamed(in *Input, src *domain.Source) {
 		in.URL = ""
 		return
 	}
-	if path, _ := splitRSS(namedFeed(id, "", "")); !strings.HasSuffix(u, path) {
-		in.URL = u + path
-	}
+	in.URL, _ = splitRSS(namedFeed(id, u, ""))
 }
 
 // namedProtocol is what a site's Releases are downloaded by.
@@ -75,7 +73,13 @@ func namedFeed(id, address, key string) string {
 	if c == nil {
 		return address
 	}
-	return strings.TrimRight(strings.TrimSpace(address), "/") + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
+	address = strings.TrimRight(strings.TrimSpace(address), "/")
+	if strings.Contains(address, "?") {
+		// The whole address with its own query, as pasted from the site.
+		return address
+	}
+	path, _ := splitRSS(c.Feed)
+	return strings.TrimSuffix(address, path) + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
 }
 
 // namedKey is what a new key typed for src is stored as: for a named rss site
