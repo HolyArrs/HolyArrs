@@ -7,11 +7,13 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
@@ -473,6 +475,24 @@ func (t *TMDB) SeasonText(ctx context.Context, tmdbID string, season int, lang s
 // and its name in an app language ("" when it has none).
 type SeasonName struct{ AirDay, English, Name string }
 
+var reNameNumber = regexp.MustCompile(`\d+`)
+
+// untranslated says a translated episode name is TMDB's filler for one it
+// has no name for: a count, or one word (or lone characters) beside the
+// episode's own number ("Episodio 2").
+func untranslated(name string, number int) bool {
+	if releasename.CountsOnly(name) {
+		return true
+	}
+	clean := releasename.CleanName(name)
+	digits := reNameNumber.FindAllString(clean, -1)
+	if len(digits) != 1 || digits[0] != strconv.Itoa(number) {
+		return false
+	}
+	words := strings.Fields(reNameNumber.ReplaceAllString(clean, " "))
+	return len(words) <= 1 || !slices.ContainsFunc(words, func(w string) bool { return len([]rune(w)) > 1 })
+}
+
 // SeasonNames pairs a season's English episodes with their names in lang,
 // by TMDB episode id: the two answers are kept apart and may differ in age.
 func (t *TMDB) SeasonNames(ctx context.Context, tmdbID string, season int, lang string) ([]SeasonName, error) {
@@ -499,7 +519,9 @@ func (t *TMDB) SeasonNames(ctx context.Context, tmdbID string, season int, lang 
 	}
 	names := map[int64]string{}
 	for _, e := range res.Episodes {
-		names[e.ID] = strings.TrimSpace(e.Name)
+		if x := strings.TrimSpace(e.Name); !untranslated(x, e.Number) {
+			names[e.ID] = x
+		}
 	}
 	out := make([]SeasonName, 0, len(english.Episodes))
 	for _, e := range english.Episodes {

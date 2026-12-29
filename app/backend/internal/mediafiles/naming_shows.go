@@ -29,6 +29,9 @@ type EpisodeFacts struct {
 	AirDate       string   // YYYY-MM-DD of the first episode
 	AirDays       []string // YYYY-MM-DD of each episode, "" when unknown
 	Titles        []string // episode names
+	// OrderSeasons is each episode's TMDB aired season when Season and
+	// Episodes count by a chosen episode order; nil otherwise.
+	OrderSeasons []int
 }
 
 // episodeCode is S01E02; a file holding several episodes is written in
@@ -130,7 +133,7 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 		return f
 	}
 	var name func(i int) string
-	if f.DetailsSource == "tmdb" {
+	if f.DetailsSource == "tmdb" && f.OrderSeasons == nil {
 		if EpisodeNamer == nil {
 			return f
 		}
@@ -145,8 +148,19 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 		if EpisodeDater == nil {
 			return f
 		}
-		season := EpisodeDater(f.TMDB, f.Season, s.TitleLanguage)
-		name = func(i int) string { return sameEpisodeName(season, f, i) }
+		seasons := map[int][]DatedName{}
+		name = func(i int) string {
+			n := f.Season
+			if i < len(f.OrderSeasons) {
+				n = f.OrderSeasons[i]
+			}
+			season, ok := seasons[n]
+			if !ok {
+				season = EpisodeDater(f.TMDB, n, s.TitleLanguage)
+				seasons[n] = season
+			}
+			return sameEpisodeName(season, f, i)
+		}
 	}
 	titles := append([]string(nil), f.Titles...)
 	for i := range titles {
@@ -159,25 +173,25 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 }
 
 // sameEpisodeName is the translated name of the TMDB episode that is surely
-// f's i-th one, or "". Other sources count episodes their own way (a two-part
-// episode as two where TMDB has one), so a number proves nothing: it must be
-// the only episode TMDB has on that air day, under the same English name.
+// f's i-th one, or "". Other sources and episode orders count their own way
+// (a two-part episode as two where TMDB has one), so a number proves nothing:
+// TMDB must have exactly one episode with that air day and English name, and
+// the name must say more than a count.
 func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
-	if i >= len(f.AirDays) || f.AirDays[i] == "" {
+	if i >= len(f.AirDays) || f.AirDays[i] == "" || releasename.CountsOnly(f.Titles[i]) {
 		return ""
-	}
-	var found DatedName
-	n := 0
-	for _, e := range season {
-		if e.AirDay == f.AirDays[i] {
-			found, n = e, n+1
-		}
 	}
 	want := releasename.CleanName(f.Titles[i])
-	if n != 1 || want == "" || releasename.CleanName(found.English) != want {
+	found, n := "", 0
+	for _, e := range season {
+		if e.AirDay == f.AirDays[i] && releasename.CleanName(e.English) == want {
+			found, n = e.Name, n+1
+		}
+	}
+	if n != 1 || want == "" {
 		return ""
 	}
-	return found.Name
+	return found
 }
 
 // EpisodeFile renders an episode file name (with its extension) from the
