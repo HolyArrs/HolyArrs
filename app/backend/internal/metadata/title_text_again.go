@@ -89,5 +89,10 @@ func (t *TMDB) readAgain() {
 			t.mu.Unlock()
 			return
 		}
+		if err == nil { // the kept texts are marked now; a title that is gone is not asked again
+			t.mu.Lock()
+			delete(t.againSeen, ref)
+			t.mu.Unlock()
+		}
 	}
 }
