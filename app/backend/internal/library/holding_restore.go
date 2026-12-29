@@ -353,6 +353,30 @@ func (s *Service) setAside(ctx context.Context, h *heldRow, id int64, at string,
 	return rel, nil
 }
 
+// dropGoneSlots leaves h only its Slots that still exist: an episode that left
+// the show and came back has a new one.
+func (s *Service) dropGoneSlots(ctx context.Context, h *heldRow) error {
+	there, err := database.Select[mediafiles.Slot](ctx, s.Store.Read(), "slots", "id IN "+idTuple(h.slots))
+	if err != nil {
+		return err
+	}
+	h.slots = slices.DeleteFunc(h.slots, func(id int64) bool {
+		return !slices.ContainsFunc(there, func(sl mediafiles.Slot) bool { return sl.ID == id })
+	})
+	return nil
+}
+
+// fillsMore says whether the File id also fills a Slot that is not one of
+// slots, those of an older copy. An older copy that names none counts for all.
+func (s *Service) fillsMore(ctx context.Context, id int64, slots []int64) (more bool, err error) {
+	if len(slots) == 0 {
+		return false, nil
+	}
+	err = s.Store.Read().QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots WHERE file_id = ? AND id NOT IN "+idTuple(slots)+")",
+		id).Scan(&more)
+	return more, err
+}
+
 // putBack undoes setAside when the restore after it failed.
 func (s *Service) putBack(ctx context.Context, h *heldRow, id int64, rel, at string) {
 	if moveFile(filepath.Join(h.root, filepath.FromSlash(rel)), filepath.Join(h.root, filepath.FromSlash(at))) == nil {
@@ -380,6 +404,7 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 		return "its place is outside the Library folder", nil, nil
 	}
 	var swapped int64 // the copy sent to Recently deleted in its place
+	var shared int64  // the copy that stays, for the episodes h does not hold
 	swappedTo, swappedAt := "", ""
 	_, lerr := os.Lstat(to)
 	if lerr != nil && !errors.Is(lerr, os.ErrNotExist) {
@@ -408,6 +433,19 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 				to = filepath.Join(h.root, filepath.FromSlash(h.Path))
 			}
 		case how == RestoreSwap && inWay != 0 && inWay != h.ID:
+			if err := s.dropGoneSlots(ctx, h); err != nil {
+				return "", nil, err
+			}
+			if !occupied {
+				more, err := s.fillsMore(ctx, inWay, h.slots)
+				if err != nil {
+					return "", nil, err
+				}
+				if more {
+					shared = inWay
+					break
+				}
+			}
 			rel, err := s.setAside(ctx, h, inWay, inWayAt, by)
 			if err != nil {
 				return err.Error(), nil, nil
@@ -483,16 +521,30 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 				return err
 			}
 		}
-		if swapped != 0 {
-			// The swapped-out copy's Slots point at this one again.
+		if newer := swapped + shared; newer != 0 { // one of the two at most
+			// The newer copy's Slots that this one holds point at it again.
 			if _, err := tx.Exec(`UPDATE slots SET state = 'in_library', file_id = ?, last_reason = 'its earlier copy was restored', updated_at = ?, updated_by = ?
-				WHERE file_id = ?`, h.ID, ts, who, swapped); err != nil {
+				WHERE file_id = ? AND (? OR id IN `+idTuple(h.slots)+`)`, h.ID, ts, who, newer, len(h.slots) == 0); err != nil {
+				return err
+			}
+		}
+		if swapped != 0 {
+			// Its other episodes have no copy now. One on its way stays so.
+			if err := mediafiles.EmptySlotsOfFileTx(ctx, tx, swapped, "its file was deleted", s.now(), by); err != nil {
+				return err
+			}
+			if _, err := tx.Exec("UPDATE slots SET file_id = NULL, good_enough = 0 WHERE file_id = ?", swapped); err != nil {
+				return err
+			}
+		}
+		if shared != 0 {
+			if _, err := tx.Exec("UPDATE files SET slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id), updated_at = ?, updated_by = ? WHERE id = ?", ts, who, shared); err != nil {
 				return err
 			}
 		}
 		for _, sid := range h.slots {
 			if _, err := tx.Exec(`UPDATE slots SET state = 'in_library', file_id = ?, last_reason = 'its file was restored', updated_at = ?, updated_by = ?
-				WHERE id = ? AND (state IN ('wanted', 'removed') OR state = 'needs_a_decision' AND file_id IS NULL)`, h.ID, ts, who, sid); err != nil {
+				WHERE id = ? AND (state IN ('wanted', 'removed') OR state IN ('needs_a_decision', 'rejected') AND file_id IS NULL)`, h.ID, ts, who, sid); err != nil {
 				return err
 			}
 			if episode {

@@ -1,7 +1,10 @@
 package mediafiles
 
 import (
+	"maps"
+	"path"
 	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -17,13 +20,77 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time, audio tracks and stored group).
 func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) Current {
-	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
+	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), f.ReleaseGroup(), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
 	withAudio(cur.parse, f.MediaInfo, v)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-	cur.Edition, _ = f.MediaInfo["edition"].(string)
+	cur.Edition = CopyCut(f.RelativePath, f.MediaInfo)
 	return cur
+}
+
+// EditionRead is the edition_source of a file whose edition is settled, also
+// when it has none: a tag in its name may be HolyArrs' own and isn't read.
+const EditionRead = "read"
+
+// EditionOf is the edition of a Library file: the one a person confirmed or
+// that was read before, else the text of the "{edition-…}" tag in its name,
+// else the stored one, else its movie folder's tag, as Plex reads them. Files
+// added before 1.4.18 were stored without their tag (#3007).
+func EditionOf(relative string, info map[string]any) string {
+	stored, _ := info["edition"].(string)
+	name := path.Base(relative)
+	_, tags := releasename.CutEditionTags(name)
+	if info["edition_source"] == "confirmed" || info["edition_source"] == EditionRead || len(tags) > 1 || len(tags) == 0 && stored != "" {
+		return stored
+	}
+	if len(tags) == 1 {
+		p := releasename.Parse(name, releasename.Hints{})
+		// A naming pattern may put the quality in the tag: a known edition stays.
+		if known := releasename.KnownEdition(stored); known != "" && releasename.Parse("M 2000 "+tags[0], releasename.Hints{}).Resolution.Value != 0 ||
+			releasename.NamesCut(known) && !releasename.NamesCut(releasename.KnownEdition(p.Edition[0])) {
+			return stored
+		}
+		return p.Edition[0]
+	}
+	folder := path.Base(path.Dir(relative))
+	if _, tags = releasename.CutEditionTags(folder); len(tags) != 1 {
+		return ""
+	}
+	p := releasename.Parse(name, releasename.Hints{})
+	// Only a movie's file, which has the folder's year, takes its tag.
+	if p.Show != nil || len(p.Edition) > 0 || p.Year.Value == 0 || p.Year.Value != releasename.Parse(folder, releasename.Hints{}).Year.Value {
+		return ""
+	}
+	return tags[0]
+}
+
+// WithEdition returns a file's facts with its edition (see EditionOf) marked
+// as read, unless a person confirmed it.
+func WithEdition(relative string, info map[string]any) map[string]any {
+	out := maps.Clone(info)
+	if out == nil {
+		out = map[string]any{}
+	}
+	if out["edition_source"] != "confirmed" {
+		out["edition"], out["edition_source"] = EditionOf(relative, info), EditionRead
+	}
+	return out
+}
+
+// CopyCut is the edition the upgrade checks go by: the one a person confirmed,
+// else the known ones in it. A copy tagged "4K" or "Remastered" keeps getting
+// better files.
+func CopyCut(relative string, info map[string]any) string {
+	edition := EditionOf(relative, info)
+	if info["edition_source"] == "confirmed" {
+		return edition
+	}
+	known := releasename.KnownEditions(edition)
+	if !slices.ContainsFunc(known, releasename.NamesCut) {
+		return ""
+	}
+	return strings.Join(known, " ")
 }
 
 // ScoreOwnedFile is ScoreTitleFile for File f.
@@ -33,7 +100,7 @@ func ScoreOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody
 
 // OwnedFileReachesGoodEnough is OwnedReachesGoodEnoughFor for File f.
 func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules PickRulesBody) bool {
-	return ownedReachesGoodEnough(name, f.MediaInfo, storedGroup(f), v, t, rules)
+	return ownedReachesGoodEnough(name, f.MediaInfo, f.ReleaseGroup(), v, t, rules)
 }
 
 // ImportedFile judges a file just placed: whether it is good enough, and
@@ -66,17 +133,46 @@ func withAudio(p *releasename.Result, mediaInfo map[string]any, v Version) {
 	said := languagesOf(*p)
 	p.AudioLanguages, p.VersionLanguages = FileLanguages(mediaInfo, v.AudioLanguages), v.AudioLanguages
 	p.AudioUnlabelled, _ = mediaInfo["audio_unknown"].(bool)
+	p.NoAudio = NoAudioTrack(mediaInfo)
 	if mediaInfo["first_audio_language"] == nil && slices.Contains(p.AudioLanguages, "en") {
 		p.AudioUnlabelled = p.AudioUnlabelled || slices.ContainsFunc(said, func(l string) bool { return l != "en" })
 	}
 }
 
-// storedGroup is the release group stored on f ("" when none).
-func storedGroup(f File) string {
+// SoundBeside is the stored fact that a video in the Library without any audio
+// track has its sound in a file of its own beside it.
+const SoundBeside = "sound_beside"
+
+// NoAudioTrack reports that the stored facts show a file without any audio
+// track. Only a complete read of Matroska or MP4 says so: the AVI and TS
+// readers can miss a track and still call the read complete. A video in the
+// Library with its sound beside it is not without sound.
+func NoAudioTrack(mediaInfo map[string]any) bool {
+	switch mediaInfo["container"] {
+	case "matroska", "webm", "mp4":
+	default:
+		return false
+	}
+	// An int fresh from the read, a float64 back from the database.
+	n := mediaInfo["audio_tracks"]
+	return mediaInfo["inspection_status"] == "complete" && (n == 0 || n == float64(0)) && mediaInfo[SoundBeside] != true
+}
+
+// ReleaseGroup is the release group stored on f ("" when none). What versions
+// before 1.4.18 took for one, the rest of an ID tag ("78}") or the end of a
+// title ("Man" of "Spider-Man"), gives way to the group f's release name has.
+func (f File) ReleaseGroup() string {
 	if f.Group == nil {
 		return ""
 	}
-	return *f.Group
+	name := ""
+	if f.ReleaseName != nil {
+		name = *f.ReleaseName
+	}
+	if !releasename.IsIDTagGroup(*f.Group) && !releasename.IsTitleEnd(name, *f.Group) {
+		return *f.Group
+	}
+	return releasename.Parse(name, releasename.Hints{}).Group.Value
 }
 
 // withGroup gives a file's parse the group stored on its File when the

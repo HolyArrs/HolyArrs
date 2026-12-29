@@ -114,6 +114,13 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	s.applyEpisodeGroup(metadata.NoCache(ctx), t, &sh)
 	out.AltStale = sh.AltStale
 	was := t.MetadataSource
+	if was != source { // files may move between episodes
+		unlock, err := s.Store.LockFilesCtx(ctx)
+		if err != nil {
+			return out, err
+		}
+		defer unlock()
+	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
@@ -129,14 +136,27 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
 		}
+		if was != source {
+			if err := mediafiles.ForgetSeasonWordsTx(tx, titleID); err != nil {
+				return err
+			}
+		}
 		if t.Original() != original {
 			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
 				return err
 			}
 		}
+		var plan *switchPlan
 		var err error
-		out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by)
-		return err
+		if was != source {
+			if plan, err = planSwitchTx(ctx, tx, titleID, sh, by); err != nil {
+				return err
+			}
+		}
+		if out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by); err != nil {
+			return err
+		}
+		return plan.finishTx(ctx, tx, titleID, by)
 	})
 	if err != nil {
 		return out, err
@@ -226,6 +246,10 @@ func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by d
 		if rerr := library.SetEpisodeGroup(ctx, s.Store, titleID, prev, by); rerr != nil {
 			return out, errors.Join(err, rerr)
 		}
+		return out, err
+	}
+	// The seasons are counted another way now.
+	if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.ForgetSeasonWordsTx(tx, titleID) }); err != nil {
 		return out, err
 	}
 	// Files that matched no episode by the old numbers may match by the

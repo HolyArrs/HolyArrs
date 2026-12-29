@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -49,7 +50,7 @@ func leftoverHeldSlots(ctx context.Context, db *sql.DB, f missingFilter) ([]int6
 	if f.Only != "" && f.Only != "show" {
 		return nil, nil
 	}
-	shows, err := mediafiles.ShowsWithLeftovers(ctx, db, f.States, f.TitleID, f.Folder)
+	shows, err := mediafiles.ShowsWithLeftovers(ctx, db, append(slices.Clone(f.States), string(mediafiles.SlotHeld)), f.TitleID, f.Folder)
 	if err != nil {
 		return nil, err
 	}

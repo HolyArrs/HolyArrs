@@ -174,6 +174,7 @@ func (a *Web) TestDownloader(w http.ResponseWriter, r *http.Request) {
 		if len(d.PathMap) == 0 && mayKeepSaveRoot(r) {
 			if _, kept := m.LearnSaveRoot(ctx, d, actor(r)); len(kept) > 0 {
 				out["text"] = out["text"].(string) + " HolyArrs reads its finished downloads from " + strings.Join(kept, ", ") + "."
+				m.importUnreadAgain(ctx, id, actor(r))
 			}
 		}
 	}

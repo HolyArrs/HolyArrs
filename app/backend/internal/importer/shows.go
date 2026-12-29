@@ -29,6 +29,9 @@ type Episode struct {
 
 // ShowTarget describes the show a download is placed into.
 type ShowTarget struct {
+	// spares lists, by file, the episodes its name lists that the download was
+	// not grabbed for. They can take the file too once it is placed.
+	spares      map[string][]int64
 	LibraryPath string
 	FolderName  string
 	Show        mediafiles.TitleRef
@@ -48,10 +51,21 @@ type ShowTarget struct {
 	seen []Candidate
 	// numbering is how its files count episodes after a season's name.
 	numbering mediafiles.Numbering
+	// placed is the files of the download that an import before placed.
+	placed []string
 	// videosComing counts the videos of the download that are not here yet.
 	videosComing int
 	// Others are the library's other shows (see Target.Others).
 	Others []mediafiles.TitleRef
+}
+
+// names are the show's own names and its episodes'.
+func (t ShowTarget) names() []string {
+	out := t.Show.Names()
+	for _, e := range t.Episodes {
+		out = append(out, e.Name)
+	}
+	return out
 }
 
 func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episode) string {
@@ -299,20 +313,33 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		refs[i] = e.Ref
 		byItem[e.Ref.ItemID] = e
 	}
-	videos := videoFiles(cands) + t.videosComing
+	names := t.names()
+	videos := videoFiles(cands, names...) + t.videosComing
 	t.oneVideo = videos == 1
-	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands), names...), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
 	var steps []mediafiles.PlanStep
+	aliased := map[int]bool{}       // steps whose episode only an older app's number names
+	byOldNumber := map[int64]bool{} // episodes an import before filled by such a number
+	for _, f := range t.placed {
+		p := t.parse(filepath.Base(f), 0, refs)
+		if found, _, _ := mediafiles.MatchRun(p, t.Order, refs); mediafiles.ByAlias(p, found) {
+			for _, e := range found {
+				byOldNumber[e.ItemID] = true
+			}
+		}
+	}
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
-		p := t.parse(filepath.Base(c.Path), c.Size, refs)
-		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {
+		named := filepath.Base(c.Path)
+		p := t.parse(named, c.Size, refs)
+		sample := isSample(c.Path, p, names...)
+		if videos == 1 && videoExt[ext] && !p.IsShow() && !sample && !extraName(c.Path) {
 			// Usenet posts often hide the file name; the job folder or the
 			// grabbed release still names the episode, so read it from there.
 			for _, alt := range []string{t.ReleaseName, filepath.Base(filepath.Dir(c.Path))} {
 				if ap := t.parse(alt, c.Size, refs); alt != "" && ap.IsShow() && !mediafiles.IsPack(ap) {
-					p = ap
+					p, named, sample = ap, alt, isSample(alt+ext, ap, names...)
 					break
 				}
 			}
@@ -322,7 +349,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
 		case !videoExt[ext]:
 			s.Method, s.Why = "skip", []string{"not a video file (" + ext + ")"}
-		case isSample(c.Path, p):
+		case sample:
 			s.Method, s.Why = "refuse", []string{"a sample, not the full video"}
 		case !p.IsShow():
 			s.Method, s.Why = "skip", []string{"the file name gives no episode numbers; left alone"}
@@ -346,7 +373,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 					p, m = gp, gm
 				}
 			}
-			if m.Title == nil && t.ReleaseName != "" && !namesOther(c.Path, p, t.Others) && (shortNameOf(p.Title.Value, t) ||
+			if m.Title == nil && t.ReleaseName != "" && !namesOther(c.Path, p, t.Show, t.Others) && (shortNameOf(p.Title.Value, t) ||
 				bracketedName(c.Path, p.Title.Value, append([]string{t.Show.Name}, t.Show.Aliases...))) {
 				// Grabbed for this show, and the group shortens its name on
 				// the files ("[Judas] Beerus - S01E05"): take the show
@@ -360,6 +387,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				break
 			}
 			found, _, why := mediafiles.MatchRun(p, t.Order, refs)
+			aliased[len(steps)] = mediafiles.ByAlias(p, found)
 			var eps, want []Episode
 			for _, f := range found {
 				e := byItem[f.ItemID]
@@ -369,7 +397,8 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				}
 			}
 			grabbedAs := ""
-			if len(want) == 0 {
+			// A file whose own name says another episode is not the one grabbed.
+			if len(want) == 0 && !t.namesAnother(p, found) {
 				if g := t.grabbed(p, refs); len(g) > 0 {
 					// Search took this release for these episodes (scene or
 					// running numbers); the import keeps that choice.
@@ -382,7 +411,12 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				break
 			}
 			if len(want) == 0 {
-				s.Method, s.Why = "skip", []string{labels(eps) + " is not filled by this download; left alone"}
+				s.Method, s.Why = "skip", []string{labels(eps) + notFilledWhy}
+				// Our number and the older app's may mean two episodes, so a
+				// file beside one placed by the other number may be the only
+				// copy: a person decides, unless this very file was placed.
+				s.Unmatched = !slices.Contains(t.placed, c.Path) && (aliased[len(steps)] ||
+					slices.ContainsFunc(eps, func(e Episode) bool { return byOldNumber[e.Ref.ItemID] }))
 				break
 			}
 			if c := t.orderClash(eps); c != "" {
@@ -392,6 +426,13 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method = "hardlink"
 			for _, e := range want {
 				s.TargetSlotIDs = append(s.TargetSlotIDs, e.SlotID)
+			}
+			if t.spares != nil && ListsEpisodes(named, p) {
+				for _, e := range eps {
+					if !e.Wanted && e.SlotID > 0 {
+						t.spares[c.Path] = append(t.spares[c.Path], e.SlotID)
+					}
+				}
 			}
 			s.TargetPath = filepath.Join(t.LibraryPath, filepath.FromSlash(t.episodePath(p, c.Path, eps)))
 			s.Confidence = confidence(m.Conf)
@@ -415,11 +456,15 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	sort.SliceStable(order, func(a, b int) bool {
 		return sizeOf(cands, steps[order[a]].SourceFile) > sizeOf(cands, steps[order[b]].SourceFile)
 	})
-	taken := map[int64]bool{}
+	taken := map[int64]int{} // the step that fills each Slot
 	for _, i := range order {
 		clash := false
 		for _, id := range steps[i].TargetSlotIDs {
-			clash = clash || taken[id]
+			by, ok := taken[id]
+			clash = clash || ok
+			// Our number and the older app's may mean two episodes: neither
+			// file is a mere second copy.
+			steps[i].Unmatched = steps[i].Unmatched || ok && aliased[i] != aliased[by]
 		}
 		if clash {
 			steps[i].Method, steps[i].TargetPath = "skip", ""
@@ -427,7 +472,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			continue
 		}
 		for _, id := range steps[i].TargetSlotIDs {
-			taken[id] = true
+			taken[id] = i
 		}
 	}
 	return steps

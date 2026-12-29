@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
@@ -32,13 +33,19 @@ var codedSites = []Site{
 	{ID: "unit3d", Name: "UNIT3D", Private: true, SignIn: "key", Kinds: []string{"movie", "tv"}, GapMS: 2500, PerHour: 100, TimeoutMS: 30000},
 	{ID: "iptorrents", Name: "IPTorrents", URL: "https://iptorrents.com", Private: true, SignIn: "user_key", Kinds: []string{"movie", "tv", "music"}, GapMS: 3000, PerHour: 60, TimeoutMS: 30000},
 	{ID: "thepiratebay", Name: "The Pirate Bay", URL: "https://apibay.org", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
-	{ID: "limetorrents", Name: "LimeTorrents", URL: "https://www.limetorrents.lol", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
+	{ID: "limetorrents", Name: "LimeTorrents", URL: "https://www.limetorrents.fun", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "tokyotoshokan", Name: "Tokyo Toshokan", URL: "https://www.tokyotosho.info", SignIn: "none", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "bangumimoe", Name: "Bangumi Moe", URL: "https://bangumi.moe", SignIn: "none", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "torrentdownload", Name: "TorrentDownload", URL: "https://www.torrentdownload.info", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "1337x", Name: "1337x", URL: "https://1337x.to", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "torrent9", Name: "Torrent9", URL: "https://www7.torrent9.to", SignIn: "none", Kinds: []string{"movie", "tv"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "bigfangroup", Name: "BigFANGroup", URL: "https://bigfangroup.org", SignIn: "none", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
+}
+
+// oldAddresses are where a site was before it moved for good. A Source saved
+// with one is called at the site's address of today.
+var oldAddresses = map[string][]string{
+	"limetorrents": {"https://www.limetorrents.lol"},
 }
 
 func isCoded(id string) bool {
@@ -91,6 +98,23 @@ func SiteByID(id string) (Site, bool) {
 		}
 	}
 	return cardSite(cards.Current()[id])
+}
+
+// siteAddress is the address src is called and shown at: its own, or the
+// site's address of today when the saved one is where the site was before.
+func siteAddress(src domain.Source) string {
+	id := src.Extra[extraSiteKind]
+	if src.Format != "site" || !slices.ContainsFunc(oldAddresses[id], func(old string) bool { return sameSiteURL(old, src.URL) }) {
+		return src.URL
+	}
+	if s, ok := SiteByID(id); ok {
+		return s.URL
+	}
+	return src.URL
+}
+
+func sameSiteURL(a, b string) bool {
+	return strings.EqualFold(strings.TrimRight(a, "/"), strings.TrimRight(b, "/"))
 }
 
 // cardSite is the add form's entry for a card. A card with no kind of media

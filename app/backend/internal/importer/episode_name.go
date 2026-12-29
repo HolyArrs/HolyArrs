@@ -101,11 +101,12 @@ func withInspectedResolution(p releasename.Result, facts map[string]any) release
 	return p
 }
 
-// videoFiles counts the videos among cands that are not samples.
-func videoFiles(cands []Candidate) int {
+// videoFiles counts the videos among cands that are not samples; names are
+// those of the title they are for (see isSample).
+func videoFiles(cands []Candidate, names ...string) int {
 	n := 0
 	for _, c := range cands {
-		if videoExt[candidateExt(c.Path)] && !isSample(c.Path, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size, Show: true})) {
+		if videoExt[candidateExt(c.Path)] && !isSample(c.Path, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size, Show: true}), names...) {
 			n++
 		}
 	}

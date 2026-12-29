@@ -28,6 +28,19 @@ func TestWhyCountsUnpackReasonsAsAStuckImport(t *testing.T) {
 	}
 }
 
+// Half a movie, or a file of another length, arrived and waits for a person.
+func TestWhyCountsAMovieInPartsAsAStuckImport(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		"the movie came in 2 files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
+		"it plays 49 min but the title runs 98 min; check it is the right one",
+	} {
+		if got := why(r); got != "conflict" {
+			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
 // A file that matched but could not be placed waits for a person with its own
 // plain line, never as "ran out of Releases".
 func TestWhyCountsPlacingReasonsAsAStuckImport(t *testing.T) {

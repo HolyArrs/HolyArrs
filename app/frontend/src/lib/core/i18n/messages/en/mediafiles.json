@@ -459,6 +459,7 @@
 	"mediafiles.releaseList.turnedHint": "Releases you turn down and wrong downloads land here.",
 	"mediafiles.releaseList.undoOf": "{word} {name}",
 	"mediafiles.releaseList.sent": "sent {date}",
+	"mediafiles.releaseList.triedAgain": "tried again {date}",
 	"mediafiles.releaseList.since": "since {date}",
 	"mediafiles.releaseList.pages": "Pages",
 	"mediafiles.releaseList.back": "Back",

@@ -188,7 +188,8 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			// An unchanged file with nothing to put right needs no second look.
 			// The rest go through InspectLibraryVideo, which leaves alone what
 			// is not a Library file (a link while links are not followed).
-			if backfill || !videoFactsUnchanged(f.MediaInfo, fi) || namesOtherResolution(f, f.MediaInfo) {
+			_, tagged := withTagEdition(f.RelativePath, f.MediaInfo)
+			if backfill || tagged || noSoundOfItsOwn(f.MediaInfo) || !videoFactsUnchanged(f.MediaInfo, fi) || namesOtherResolution(f, f.MediaInfo) {
 				info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill, originals[f.VersionID])
 				replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 				if changed || replaced {
@@ -366,7 +367,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 		// Movie version: walk the folder unlocked and only acquire the locks
 		// when unknown videos or unlinked found files need DB work.
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		var unknown []AdoptVideo
 		for _, vid := range vids {
 			if !known[strings.ToLower(vid.Path)] {
@@ -437,10 +438,10 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 // movieFolderVideos lists videos in a movie folder, only running the second
 // feature-only walk when the first walk hit maxScanVideos (many extras).
-func movieFolderVideos(root, folder string) []AdoptVideo {
-	vids := listVideos(root, folder)
+func movieFolderVideos(root, folder string, names ...string) []AdoptVideo {
+	vids := ListVideosN(root, folder, maxScanVideos, names...)
 	if len(vids) >= maxScanVideos {
-		for _, feature := range listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }) {
+		for _, feature := range listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }, names...) {
 			if !slices.ContainsFunc(vids, func(x AdoptVideo) bool { return x.Path == feature.Path }) {
 				vids = append(vids, feature)
 			}

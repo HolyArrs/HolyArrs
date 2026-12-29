@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"path/filepath"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -34,8 +35,18 @@ func scanFolders(rows *sql.Rows) ([]string, error) {
 // FlatRoots returns the cleaned paths of the flat movie Library folders. On a
 // read error it returns what it has, so callers fall back to title folders.
 func FlatRoots(ctx context.Context, db database.Lister) map[string]bool {
+	return folderRoots(ctx, db, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+}
+
+// LibraryRoots returns the cleaned paths of every Library folder, as
+// FlatRoots does. A movie can lie loose in one that is not flat, too.
+func LibraryRoots(ctx context.Context, db database.Lister) map[string]bool {
+	return folderRoots(ctx, db, "SELECT path FROM library_folders WHERE stand_in = 0")
+}
+
+func folderRoots(ctx context.Context, db database.Lister, query string) map[string]bool {
 	out := map[string]bool{}
-	rows, err := db.QueryContext(ctx, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+	rows, err := db.QueryContext(ctx, query)
 	if err != nil {
 		return out
 	}
@@ -191,4 +202,25 @@ func TitleImageLinks(ctx context.Context, q database.Querier, titleID int64) (ba
 func SetTitleBackdrop(ctx context.Context, tx *sql.Tx, titleID int64, link, now, actor string) error {
 	_, err := tx.ExecContext(ctx, "UPDATE titles SET backdrop = ?, updated_at = ?, updated_by = ? WHERE id = ?", link, now, actor, titleID)
 	return err
+}
+
+// ShownPicture is a stored picture and the title showing it.
+type ShownPicture struct {
+	Kind        string // the title's kind
+	Slot        string // poster, backdrop or logo
+	PosterURL   string
+	MusicBrainz string
+}
+
+// TitleShowingPicture finds a title that shows a stored picture: name is its
+// cache name (a poster), link its local address (a backdrop or logo).
+func TitleShowingPicture(ctx context.Context, q database.Querier, name, link string) (p ShownPicture, ok bool, err error) {
+	err = q.QueryRowContext(ctx, `SELECT kind, poster_url, COALESCE(json_extract(source_ids, '$.musicbrainz'), ''),
+		CASE ?2 WHEN backdrop THEN 'backdrop' WHEN logo THEN 'logo' ELSE 'poster' END
+		FROM titles WHERE state != 'removed' AND (instr(artwork, ?1) > 0 OR backdrop = ?2 OR logo = ?2) LIMIT 1`,
+		`"poster:`+name+`"`, link).Scan(&p.Kind, &p.PosterURL, &p.MusicBrainz, &p.Slot)
+	if errors.Is(err, sql.ErrNoRows) {
+		return p, false, nil
+	}
+	return p, err == nil, err
 }

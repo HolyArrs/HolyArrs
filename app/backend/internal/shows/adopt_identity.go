@@ -206,7 +206,7 @@ func (x *episodeIndex) matchFile(p releasename.Result, base, order string) fileM
 		if plain := releasename.Parse(base, releasename.Hints{Show: true}).Show; plain != nil && len(plain.Seasons) == 0 {
 			abs = nil // "Show Rising - 03": the season's third, not a running number beside it
 		}
-		m := x.bySeasonEpisode(n.Seasons[0], n.Episodes, abs, names, why)
+		m := x.bySeasonEpisode(n.Seasons[0], n.Episodes, abs, names, why, n.SeasonByName)
 		m.season, m.numbered = n.Seasons[0], true
 		return m
 	}
@@ -230,7 +230,9 @@ func (x *episodeIndex) every(nums []int, ok func(i, n int) bool) []int {
 	return out
 }
 
-func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNames, why string) fileMatch {
+// bySeasonEpisode places a file by its season and episode numbers; own says
+// the season was given by its name, so they are the show's own numbers.
+func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNames, why string, own bool) fileMatch {
 	label := fmt.Sprintf("S%02dE%02d", season, nums[0])
 	if len(nums) > 1 {
 		label += fmt.Sprintf("-E%02d", nums[len(nums)-1])
@@ -243,6 +245,9 @@ func (x *episodeIndex) bySeasonEpisode(season int, nums, abs []int, names fileNa
 	sets := [][]int{named, stored}
 	if x.tvdb {
 		sets = [][]int{stored, named}
+	}
+	if own {
+		sets = [][]int{stored}
 	}
 	sets = slices.CompactFunc(slices.DeleteFunc(sets, func(s []int) bool { return s == nil }), slices.Equal[[]int])
 	m := x.settle(sets, names, abs, len(nums), true, "number says "+label)
@@ -323,6 +328,9 @@ func (x *episodeIndex) byAirDay(found, picked []mediafiles.EpisodeRef, day strin
 		return fileMatch{idx: same, check: checkAgree}
 	}
 	if !names.any() || x.tvdb && len(picked) == 1 && x.names[picked[0].ItemID-1].Plain == "" {
+		return byDay(checkNumber)
+	}
+	if x.noNames(set, names) {
 		return byDay(checkNumber)
 	}
 	if slices.ContainsFunc(set, func(i int) bool { return x.names[i].Plain == "" }) {
@@ -470,6 +478,9 @@ func (x *episodeIndex) settle(sets [][]int, names fileNames, abs []int, k int, t
 		// no name to check the file's against: only the name may place it.
 		if byName, _ := x.byTitle(names, k); byName != nil {
 			return fileMatch{idx: byName, check: checkByName}
+		}
+		if trusted && len(sets) == 1 && x.noNames(sets[0], names) {
+			return fileMatch{idx: sets[0], check: checkNumber}
 		}
 		return fileMatch{why: fmt.Sprintf("%s, name says %q, but the details source gives that episode no name to check it by, and numbers episodes its own way; place it by hand", says, names.text)}
 	}

@@ -1,3 +1,4 @@
+import { fileHere } from '#lib/mediafiles/index.ts';
 import { type SheetEpisode } from '#lib/shows/index.ts';
 import { editedName } from '#lib/downloads/index.ts';
 import type { PickRulesView, SeasonSummary, ShowInfo, TitleView } from '#lib/core/types.ts';
@@ -41,7 +42,7 @@ const epSources: Record<string, string> = { web_dl: 'WEB', webrip: 'WEB', bluray
 
 // The quality of the file you have, as the status: "1080p WEB".
 export function epQuality(e: SheetEpisode): string {
-	const q = (e.slots[0]?.file?.Quality ?? null) as { resolution?: number; source?: string } | null;
+	const q = (fileHere(e.slots[0]) ? e.slots[0]?.file?.Quality : null) as { resolution?: number; source?: string } | null;
 	return q ? [q.resolution ? `${q.resolution}p` : '', epSources[q.source ?? ''] ?? ''].filter(Boolean).join(' ') : '';
 }
 
@@ -97,7 +98,7 @@ export const qHints = (): Record<string, string> => ({ Lite: t('discover.titleLi
 export const subsCodes = (ws: { language: string }[]) => [...new Set(ws.map((w) => w.language.toUpperCase()))].join(', ');
 
 // Get the missing episodes looks for every Version, so it stays on while any of them misses one.
-export const anyMissing = (se: SeasonSummary) => se.missing > 0 || Object.values(se.by_version ?? {}).some((c) => c.missing > 0);
+export const anyMissing = (se: SeasonSummary, showKept = true) => [se, ...Object.values(se.by_version ?? {})].some((c) => c.missing > 0 || (showKept && !!c.file_missing_kept));
 
 // What the status card says about the files, once: size, quality set, when it was added. Keep lives in Settings; year, runtime, network and language are in the hero.
 export function titleFacts(o: TitleView, set?: PickRulesView) {

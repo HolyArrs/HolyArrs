@@ -1,14 +1,17 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -175,7 +178,7 @@ func (f missingFilter) from() string {
 	ph := strings.TrimSuffix(strings.Repeat("?, ", len(f.States)), ", ")
 	return ` FROM slots s JOIN items i ON i.id = s.item_id JOIN versions v ON v.id = s.version_id
 		JOIN titles t ON t.id = i.title_id
-		WHERE s.state IN (` + ph + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active'
+		WHERE (s.state IN (` + ph + `)` + f.limitHeld() + `) AND (? = '' OR t.kind = ?) AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?) AND ` + mediafiles.SlotKeptSQL("i.keep_up_to_date = 1") + ` AND t.state = 'active'
 		AND ` + free + `
 		AND NOT ` + mediafiles.LookOnlySQL + `
 		AND NOT (t.kind = 'artist' AND t.id IN (SELECT json_extract(j.subject, '$.id') FROM jobs j WHERE j.kind = 'refresh_title' AND j.state IN ('queued', 'running') AND j.dedupe_key LIKE '%:match'))
@@ -183,6 +186,21 @@ func (f missingFilter) from() string {
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
 			OR (? AND t.kind = 'artist' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL)))`
+}
+
+// limitHeld adds the Slots of the states asked for that wait only for a Source's
+// picks limit, since another Source may have what they want.
+func (f missingFilter) limitHeld() string {
+	file := ""
+	switch missing, better := slices.Contains(f.States, "wanted"), slices.Contains(f.States, "better_wanted"); {
+	case missing && !better:
+		file = " AND s.file_id IS NULL"
+	case better && !missing:
+		file = " AND s.file_id IS NOT NULL"
+	case !missing:
+		return ""
+	}
+	return " OR " + mediafiles.LimitWaitSQL + file
 }
 
 func (f missingFilter) args(shows, music bool) []any {
@@ -249,7 +267,8 @@ type packWindowSlot struct {
 // packWindowSlots lists the Slots of such shows that a missing search with f
 // can list, in episode order.
 func packWindowSlots(ctx context.Context, db *sql.DB, f missingFilter, shows bool, held []int64) ([]packWindowSlot, error) {
-	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id, s.state`+f.from()+notHeld(held)+`
+	rows, err := db.QueryContext(ctx, `SELECT s.id, COALESCE(i.part_id, 0), s.version_id, t.id,
+		CASE WHEN s.state <> 'held' THEN s.state WHEN s.file_id IS NULL THEN 'wanted' ELSE 'better_wanted' END`+f.from()+notHeld(held)+`
 		AND t.kind = 'show' AND t.pack_window > 0 ORDER BY t.id, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id`, f.args(shows, false)...)
 	if err != nil {
 		return nil, err
@@ -295,38 +314,139 @@ func packComingSlots(ctx context.Context, db *sql.DB) (map[int64]bool, error) {
 type missingSlot struct {
 	id, part, ver int64
 	kind          string
+	held          bool // it waits only for a Source's picks limit
 }
 
-// missingSlots lists the Slots to search, least recently searched first, up
-// to limit (a negative limit lists all), leaving out the Titles in skipTitles
-// (given as id text) because their own search covers them, and the Slots in
-// held, which their own search would skip.
-func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, held []int64, limit int) ([]missingSlot, error) {
-	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id` + f.from()
-	if len(skipTitles) > 0 {
-
-		// Their own search covers them, so the cap goes to the rest.
-		q += ` AND t.id NOT IN (` + strings.Join(skipTitles, ", ") + `)`
-	}
-	q += notHeld(held)
-	q += ` ORDER BY i.last_searched_at IS NOT NULL, i.last_searched_at, s.id`
-	if limit >= 0 {
-		q += " LIMIT " + strconv.Itoa(limit)
-	}
-	rows, err := db.QueryContext(ctx, q, f.args(shows, music)...)
+// limitWaitsOf lists the Slots of a season or album in one Version that wait
+// only for a Source's picks limit.
+func limitWaitsOf(ctx context.Context, q database.Lister, partID, versionID int64) ([]missingSlot, error) {
+	rows, err := q.QueryContext(ctx, "SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.part_id = ? AND s.version_id = ? AND "+mediafiles.LimitWaitSQL, partID, versionID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	var out []missingSlot
 	for rows.Next() {
-		var s missingSlot
-		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver); err != nil {
+		sl := missingSlot{part: partID, ver: versionID, held: true}
+		if err := rows.Scan(&sl.id); err != nil {
 			return nil, err
+		}
+		out = append(out, sl)
+	}
+	return out, rows.Err()
+}
+
+// slotPartTx is the season or album a Slot belongs to, 0 for a movie.
+func slotPartTx(tx *sql.Tx, slotID int64) (part int64, err error) {
+	err = tx.QueryRow("SELECT COALESCE(i.part_id, 0) FROM slots s JOIN items i ON i.id = s.item_id WHERE s.id = ?", slotID).Scan(&part)
+	return part, err
+}
+
+// seasonKey is one season or album in one Version.
+type seasonKey struct{ part, ver int64 }
+
+// searchedTogether says which season or album search covers s, and false when
+// s is counted and searched by itself: a movie, or one of the next few
+// episodes of a show that takes a few at a time.
+func (s missingSlot) searchedTogether(few map[int64]bool) (seasonKey, bool) {
+	return seasonKey{s.part, s.ver}, s.part > 0 && (s.kind == "artist" || s.kind == "show" && !few[s.ver])
+}
+
+// missingSlots lists the Slots to search, least recently searched first,
+// leaving out the Titles in skipTitles (given as id text) because their own
+// search covers them, and the Slots in held, which their own search would
+// skip. limit counts searches, not Slots (a negative limit lists all): a season
+// or album in one Version counts once, and all its Slots are listed. The
+// Versions of an Item share the day it was searched, so they stand together and
+// the one left longest goes first: a limit that ends between them leaves out
+// the other one next time.
+func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, held []int64, few map[int64]bool, limit int) ([]missingSlot, error) {
+	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id, s.state = 'held'` + f.from()
+	if len(skipTitles) > 0 {
+
+		// Their own search covers them, so the cap goes to the rest.
+		q += ` AND t.id NOT IN (` + strings.Join(skipTitles, ", ") + `)`
+	}
+	q += notHeld(held)
+	q += ` ORDER BY i.last_searched_at IS NOT NULL, i.last_searched_at, i.id, s.updated_at, s.id`
+	rows, err := db.QueryContext(ctx, q, f.args(shows, music)...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []missingSlot
+	counted := map[seasonKey]bool{}
+	searches := 0
+	for rows.Next() {
+		var s missingSlot
+		if err := rows.Scan(&s.id, &s.kind, &s.part, &s.ver, &s.held); err != nil {
+			return nil, err
+		}
+		key, together := s.searchedTogether(few)
+		if !together || !counted[key] {
+			if limit >= 0 && searches >= limit {
+				continue
+			}
+			searches++
+			if together {
+				counted[key] = true
+			}
 		}
 		out = append(out, s)
 	}
 	return out, rows.Err()
+}
+
+// dealPlaces deals limit places out to the seasons that miss several episodes,
+// one each in turn, until the places are gone or every missing episode has one.
+// Each season gets at least one: a run lists no more seasons than its limit.
+func dealPlaces(missing map[seasonKey]int, limit int) map[seasonKey]int {
+	out := map[seasonKey]int{}
+	for left, dealt := limit, true; dealt && left > 0; {
+		dealt = false
+		for k, n := range missing {
+			if n > 1 && out[k] < n && left > 0 {
+				out[k]++
+				left--
+				dealt = true
+			}
+		}
+	}
+	return out
+}
+
+// aloneNow splits the episodes a season search goes on with one by one into
+// those searched now and those left for a later time. The Job's alone param is
+// the most it searches now; without it, all are. Those that went longest
+// without a search of their own go first, and episodes with a copy wait for the
+// missing ones unless the Job looks for better copies too.
+func (s *Searcher) aloneNow(ctx context.Context, r *jobs.Run, eps []*epSlot) (now, later []*epSlot, err error) {
+	most, ok := r.Job.Params["alone"].(float64)
+	if !ok || len(eps) <= int(most) {
+		return eps, nil, nil
+	}
+	better, _ := r.Job.Params["better"].(bool)
+	type turn struct {
+		waits int
+		last  int64
+	}
+	turns := map[*epSlot]turn{}
+	for _, e := range eps {
+		var t turn
+		if !better && e.sl.State == mediafiles.SlotBetterWanted {
+			t.waits = 1
+		}
+		if err := s.Store.Read().QueryRowContext(ctx, "SELECT COALESCE(MAX(id), 0) FROM jobs WHERE kind = ? AND json_extract(subject, '$.id') = ?",
+			jobs.KindSearchSlot, e.sl.ID).Scan(&t.last); err != nil {
+			return nil, nil, err
+		}
+		turns[e] = t
+	}
+	eps = slices.Clone(eps)
+	slices.SortStableFunc(eps, func(a, b *epSlot) int {
+		return cmp.Or(cmp.Compare(turns[a].waits, turns[b].waits), cmp.Compare(turns[a].last, turns[b].last))
+	})
+	return eps[:int(most)], eps[int(most):], nil
 }
 
 // refuseHeldDangerousTx refuses a Release that was still held when its files

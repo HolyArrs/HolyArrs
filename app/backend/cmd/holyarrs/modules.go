@@ -10,6 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -138,19 +139,17 @@ func (a *handlers) oldAppPicture(w http.ResponseWriter, r *http.Request, src str
 		http.NotFound(w, r)
 		return
 	}
-	c := a.s.Library.Artwork
 	name, ok := strings.CutPrefix(src, "poster:")
 	if !ok {
 		a.serveRemoteArtwork(w, r, src, serveCover)
 		return
 	}
-	p, ok := c.Path(name)
+	name, p, ok := discover.StoredPicture(w, r, a.s.Library, &a.artMisses, name)
 	if !ok {
-		http.NotFound(w, r)
 		return
 	}
 	if px > 0 {
-		if n, sp, err := c.Smaller(name, px); err == nil && n != name {
+		if n, sp, err := a.s.Library.Artwork.Smaller(name, px); err == nil && n != name {
 			library.ServeArtworkCached(w, r, n, sp, "private, max-age=86400")
 			return
 		}

@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"context"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -24,7 +25,15 @@ import (
 // title, unless every release carries an id and none is the asked one: then
 // the site plainly ignored the id, and its answer is dropped and counted.
 func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
+	// The last try is an extra search: it leaves the Source's limit alone. A
+	// built-in site searches by words as it is; only the running number is new to it.
+	if q.byName && !c.hasRoom() {
+		return nil, false, errNotAsked
+	}
 	if c.cfg.Format == "site" {
+		if q.byName && q.running == 0 {
+			return nil, false, errNotAsked
+		}
 		items, err := c.siteSearch(ctx, q, c.cfg.Observe)
 		return items, false, err
 	}
@@ -37,6 +46,10 @@ func (c *Client) search(ctx context.Context, q Query) ([]Item, bool, error) {
 			return nil, false, err
 		}
 		caps = &got
+	}
+	// A Source with no show search was already asked for the number in words.
+	if q.byName && q.running == 0 && !(caps.TVSearch && caps.Search) {
+		return nil, false, errNotAsked
 	}
 	v, ids, err := searchValues(q, *caps, true)
 	if err != nil {
@@ -241,4 +254,24 @@ func (d *dropTally) total() (int, []string) {
 	}
 	sort.Strings(names)
 	return n, names
+}
+
+// withSubCategories adds to each parent category asked (2000, 5000: a whole
+// thousand) the sub-categories the Source lists under it. Some sites match
+// categories exactly, so asking only for Movies misses a release filed under
+// Movies/SD; the older apps send the whole range for the same reason.
+// Sub-categories a person chose stay as chosen.
+func withSubCategories(asked, offered []int) []int {
+	out := slices.Clone(asked)
+	for _, p := range asked {
+		if p <= 0 || p%1000 != 0 || p >= 100000 {
+			continue
+		}
+		for _, c := range offered {
+			if c > p && c < p+1000 && !slices.Contains(out, c) {
+				out = append(out, c)
+			}
+		}
+	}
+	return out
 }
