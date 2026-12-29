@@ -29,7 +29,7 @@ You should see the movies in **Library** with their files present.
 
 A folder name with a TMDB number, such as `Heat (1995) {tmdb-949}`, always matches that movie. The biggest video in each folder becomes the movie's file. Samples are left out.
 
-A movie in two or more files, such as `cd1` and `cd2`, comes in without a file: HolyArrs keeps one file for a movie, and half of it is not the movie. The files stay where they are, and the movie waits under **Review** on [Movie downloads](downloads.md#settle-a-movie-in-review). Choose another release there, or join the files yourself and bring the joined file in with **Import files by hand**. To drop the search, press **Stop looking**.
+A movie in two or more files, such as `cd1` and `cd2`, comes in without a file: HolyArrs keeps one file for a movie, and half of it is not the movie. The files stay where they are, and the movie waits under **Review** on [Movie downloads](downloads.md#settle-a-movie-in-review). Choose another release there, or join the files yourself and bring the joined file in with **Import files by hand**. A [look-only Library folder](../library/folders.md#look-only-folders) takes neither: put the joined file in the movie's folder yourself, in place of the parts, and the next Library scan links it. To drop the search, press **Stop looking**.
 
 This tree adopts cleanly:
 

@@ -22,7 +22,7 @@ import (
 // files it came in and the parts, main first; 0 when it is not. folder is
 // the movie's folder, or main itself for a movie that is a single video in
 // the Library folder or a collection; its parts then lie beside it.
-func splitOnDisk(root, folder, main string, minutes int, names ...string) (int, []AdoptVideo) {
+func splitOnDisk(ctx context.Context, md metadata.Provider, root, folder, main string, minutes int, names ...string) (int, []AdoptVideo) {
 	var vids []AdoptVideo
 	if folder == main {
 		dir := path.Dir(main)
@@ -42,17 +42,20 @@ func splitOnDisk(root, folder, main string, minutes int, names ...string) (int, 
 	} else {
 		vids = listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }, names...)
 	}
-	return splitAmong(root, main, vids, minutes, names...)
+	return splitAmong(ctx, md, root, main, vids, minutes, names...)
 }
 
 // splitAmong is splitOnDisk among the videos vids.
-func splitAmong(root, main string, vids []AdoptVideo, minutes int, names ...string) (int, []AdoptVideo) {
+func splitAmong(ctx context.Context, md metadata.Provider, root, main string, vids []AdoptVideo, minutes int, names ...string) (int, []AdoptVideo) {
 	full := func(rel string) string { return filepath.Join(root, filepath.FromSlash(rel)) }
 	paths := make([]string, len(vids))
 	for i, v := range vids {
 		paths[i] = full(v.Path)
 	}
-	n, found := importer.SplitMovie(full(main), paths, minutes, names...)
+	n, found, films := importer.SplitMovie(full(main), paths, minutes, names...)
+	if n > 0 && filmInSeries(ctx, md, films, names) {
+		return 0, nil
+	}
 	var parts []AdoptVideo
 	for _, p := range found {
 		if i := slices.Index(paths, p); i >= 0 {
@@ -60,6 +63,45 @@ func splitAmong(root, main string, vids []AdoptVideo, minutes int, names ...stri
 		}
 	}
 	return n, parts
+}
+
+// filmInSeries says whether the part numbers nums, in the names of files that
+// look like parts of the movie called names[0], are those of films: "Dune
+// Part 1" and "Dune Part 2" are two when there is a film "Dune: Part Two".
+// Without an answer it says so too, so a doubt takes no movie's File away.
+func filmInSeries(ctx context.Context, md metadata.Provider, nums []int, names []string) bool {
+	if md == nil || len(nums) == 0 || len(names) == 0 {
+		return false
+	}
+	found, err := md.Search(ctx, names[0]+" part", 0)
+	if err != nil {
+		return true
+	}
+	return slices.ContainsFunc(found, func(m metadata.Movie) bool {
+		base, n := importer.NamePart(m.Name)
+		return slices.Contains(nums, n) && sameMovieName(base, names[0])
+	})
+}
+
+// adoptedBefore answers a choice of one file that is on record already: the
+// movie it was brought in as, also when it is a part of a split one, which
+// has no File.
+func (s *Service) adoptedBefore(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, owner mediafiles.AdoptedFileOwner) (int64, string, error) {
+	if !owner.Assigned {
+		id, err := TitleByTMDB(ctx, s.Store.Read(), c.TMDB)
+		if err != nil {
+			return 0, "", err
+		}
+		if id == owner.TitleID {
+			if n, _ := splitOnDisk(ctx, nil, lf.Path, c.Folder, c.Folder, 0, s.namesOf(ctx, id)...); n > 0 {
+				return id, "", nil
+			}
+		}
+	}
+	if err := checkAdoptedOwner(ctx, s.Store.Read(), owner, c.TMDB); err != nil {
+		return 0, "", err
+	}
+	return owner.TitleID, c.Folder, nil
 }
 
 // SplitCopy says whether the video at rel (in the Library folder), found
@@ -74,18 +116,18 @@ func (s *Service) SplitCopy(ctx context.Context, titleID, versionID int64, rel s
 	if database.Get(ctx, s.Store.Read(), "library_folders", v.LibraryFolderID, &lf) != nil {
 		return false
 	}
-	n, _ := splitOnDisk(lf.Path, v.FolderName, rel, s.runtimeOf(ctx, titleID), s.namesOf(ctx, titleID)...)
+	n, _ := splitOnDisk(ctx, s.Metadata, lf.Path, v.FolderName, rel, s.runtimeOf(ctx, titleID), s.namesOf(ctx, titleID)...)
 	return n > 0
 }
 
 // holdIfSplit takes the biggest video out of a new movie's File when it is
 // one part of the movie: the movie comes in without a File and waits for a
 // person.
-func holdIfSplit(root, folder string, a *Adoption, minutes int, names ...string) {
+func (s *Service) holdIfSplit(ctx context.Context, root, folder string, a *Adoption, minutes int, names ...string) {
 	if a.File == "" {
 		return
 	}
-	n, parts := splitOnDisk(root, folder, a.File, minutes, names...)
+	n, parts := splitOnDisk(ctx, s.Metadata, root, folder, a.File, minutes, names...)
 	if n == 0 {
 		return
 	}
@@ -140,7 +182,7 @@ func (s *Service) holdSplitMovie(ctx context.Context, lf mediafiles.LibraryFolde
 		vids[i] = AdoptVideo{Path: f.RelativePath, Size: f.Size}
 	}
 	biggest := slices.MaxFunc(vids, func(a, b AdoptVideo) int { return cmp.Compare(a.Size, b.Size) })
-	n, _ := splitAmong(lf.Path, biggest.Path, vids, s.runtimeOf(ctx, v.TitleID), s.namesOf(ctx, v.TitleID)...)
+	n, _ := splitAmong(ctx, s.Metadata, lf.Path, biggest.Path, vids, s.runtimeOf(ctx, v.TitleID), s.namesOf(ctx, v.TitleID)...)
 	if n == 0 {
 		return nil
 	}
@@ -168,12 +210,12 @@ func noteSplitPlan(ctx context.Context, md metadata.Provider, root string, c *Ad
 	if c.Loose {
 		folder = c.Main // the group goes by its first name, not always the biggest
 	}
-	n, _ := splitOnDisk(root, folder, c.Main, 0, c.Match.Name)
+	n, _ := splitOnDisk(ctx, nil, root, folder, c.Main, 0, c.Match.Name)
 	if n == 0 {
 		return
 	}
 	if m, err := md.Movie(ctx, "tmdb:"+c.Match.TMDB); err == nil {
-		n, _ = splitOnDisk(root, folder, c.Main, m.Runtime, c.Match.Name)
+		n, _ = splitOnDisk(ctx, md, root, folder, c.Main, m.Runtime, append([]string{m.Name}, m.OtherNames...)...)
 	}
 	if n > 0 {
 		c.Why = importer.SplitNote(n)

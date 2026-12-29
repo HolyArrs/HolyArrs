@@ -642,10 +642,7 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 			return 0, "", err
 		}
 		if owner := owners[FolderKey(c.Folder, fold)]; owner.TitleID != 0 {
-			if err := checkAdoptedOwner(ctx, s.Store.Read(), owner, c.TMDB); err != nil {
-				return 0, "", err
-			}
-			return owner.TitleID, c.Folder, nil
+			return s.adoptedBefore(ctx, lf, c, owner)
 		}
 	} else if len(collectionFiles(filepath.Join(lf.Path, c.Folder))) > 0 {
 		return 0, "", errors.New("this folder holds several movies; scan again and choose the individual files")
@@ -677,7 +674,7 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	if v, ok := RecordedMovieVideo(lf.Path, c.Folder, c.File, names...); ok && !fileOnly {
 		a.File, a.Size = v.Path, v.Size
 	}
-	holdIfSplit(lf.Path, c.Folder, a, m.Runtime, names...)
+	s.holdIfSplit(ctx, lf.Path, c.Folder, a, m.Runtime, names...)
 	return s.adoptAs(ctx, lf, c, m, a, by)
 }
 
@@ -714,7 +711,7 @@ func (s *Service) adoptLoose(ctx context.Context, lf mediafiles.LibraryFolder, c
 		return 0, "", fmt.Errorf("TMDB %s: %w", c.TMDB, err)
 	}
 	a := &Adoption{FolderName: "", File: vids[0].Path, Size: vids[0].Size}
-	holdIfSplit(lf.Path, vids[0].Path, a, m.Runtime, append([]string{m.Name}, m.OtherNames...)...)
+	s.holdIfSplit(ctx, lf.Path, vids[0].Path, a, m.Runtime, append([]string{m.Name}, m.OtherNames...)...)
 	return s.adoptAs(ctx, lf, c, m, a, by)
 }
 
