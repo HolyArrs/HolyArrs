@@ -62,11 +62,11 @@ func TestWebPageIsNoFeed(t *testing.T) {
 
 func TestHTMLCodesInSiteFeedsAndSolverPages(t *testing.T) {
 	const hash = "0123456789abcdef0123456789abcdef01234567"
-	lime, err := parseLimeTorrents([]byte(`<rss><channel><item><title>Tom &agrave; la ferme 2013</title><enclosure url="http://x/` + hash + `.torrent"/></item></channel></rss>`))
+	lime, err := parseLimeTorrents([]byte(`<rss><channel><item><title>Tom &agrave; la ferme 2013</title><size>1000</size><enclosure url="http://x/` + hash + `.torrent"/></item></channel></rss>`))
 	if err != nil || len(lime) != 1 || lime[0].Title != "Tom à la ferme 2013" {
 		t.Errorf("LimeTorrents: %+v, %v", lime, err)
 	}
-	tokyo, err := parseTokyoToshokan([]byte(`<rss><channel><item><title>Caf&eacute; - 01</title><description>magnet:?xt=urn:btih:` + hash + `</description></item></channel></rss>`))
+	tokyo, err := parseTokyoToshokan([]byte(`<rss><channel><item><title>Caf&eacute; - 01</title><description>Size: 1 GB magnet:?xt=urn:btih:` + hash + `</description></item></channel></rss>`))
 	if err != nil || len(tokyo) != 1 || tokyo[0].Title != "Café - 01" {
 		t.Errorf("Tokyo Toshokan: %+v, %v", tokyo, err)
 	}
