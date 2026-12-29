@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"encoding/json"
@@ -154,6 +155,10 @@ func (c *Client) unit3dFilter(ctx context.Context, base string, v url.Values) ([
 func parseUnit3D(body []byte) ([]Item, error) {
 	var a unit3dAnswer
 	if err := json.Unmarshal(body, &a); err != nil || a.Data == nil {
+		if bytes.Contains(body, []byte(`type="password"`)) {
+			// Some trackers send a refused or expired token to their sign-in page.
+			return nil, &Error{Kind: KindLoginRefused, Msg: "the tracker sent its sign-in page; the API token may be wrong or expired"}
+		}
 		return nil, &Error{Kind: KindBroken, Msg: "the answer is not a UNIT3D torrent list"}
 	}
 	out := make([]Item, 0, len(a.Data))

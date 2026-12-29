@@ -109,6 +109,21 @@ func TestUnit3DRefusals(t *testing.T) {
 	}
 }
 
+// Some trackers answer a refused or expired token with their sign-in page.
+func TestUnit3DSignInPageIsARefusedToken(t *testing.T) {
+	for body, kind := range map[string]string{
+		`<html><form><input name="password" type="password"></form></html>`: KindLoginRefused,
+		`<html>Down for maintenance</html>`:                                 KindBroken,
+	} {
+		c, _ := unit3dServer(t, func(*http.Request) string { return body })
+		_, err := c.Search(context.Background(), Query{Title: "x"})
+		var se *Error
+		if !errors.As(err, &se) || se.Kind != kind {
+			t.Errorf("%s: %v, want %s", body, err, kind)
+		}
+	}
+}
+
 func TestUnit3DSourceNeedsItsAddress(t *testing.T) {
 	_, err := Add(context.Background(), nil, nil, Input{Name: "UTP", Format: "site", Site: siteUnit3D, APIKey: "tok"}, domain.Actor{})
 	if !errors.Is(err, ErrURL) {
