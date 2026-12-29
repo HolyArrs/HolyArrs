@@ -288,9 +288,9 @@ var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\
 // if it aired the same day, or a day apart when nothing here aired on the
 // old day (a show dated a day off by time zone, not a daily show numbered
 // one off). The same holds when the name is that count itself and the episode
-// with that season and number has it. When no episode here has the name,the one that day with the
-// same name but for a part number is it, and part is which part of it o is
-// ("(2)": 2), 0 for all of it. An id of 0 means unknown.
+// with that season and number has it. When no episode here has the name, the
+// one that day with the same name but for a part number is it, and part is
+// which part of it o is ("(2)": 2), 0 for all of it. An id of 0 means unknown.
 func sameEpisode(o OldEpisode, eps episodeIndex, names map[string]int) (id int64, part int) {
 	name := plainName(o.Title)
 	if o.AirDate == "" || name == "" {

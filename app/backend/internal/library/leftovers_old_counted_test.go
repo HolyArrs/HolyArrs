@@ -43,6 +43,15 @@ func TestSameEpisodeCountedInEverySeason(t *testing.T) {
 	if ids, starts := sameEpisodes(double, eps, names); !slices.Equal(ids, []int64{3, 4}) || !starts {
 		t.Errorf("one file of two episodes: %v %v", ids, starts)
 	}
+	// A show of one season has each name once, and the number says it too.
+	one := indexEpisodes([]mediafiles.Item{numbered(1, 1, 7, "2020-01-13", "Episode 7"), numbered(2, 1, 8, "2020-01-20", "Episode 8")})
+	once := map[string]int{"episode7": 1, "episode8": 1}
+	if got, _ := sameEpisode(old(1, 7, "2020-01-12", "Episode 7"), one, once); got != 1 {
+		t.Errorf("one season, a day earlier: got %d, want 1", got)
+	}
+	if got, _ := sameEpisode(old(1, 8, "2020-01-12", "Episode 7"), one, once); got != 0 {
+		t.Errorf("one season, another number: got %d, want 0", got)
+	}
 }
 
 func countedSeasons() []mediafiles.Item {
