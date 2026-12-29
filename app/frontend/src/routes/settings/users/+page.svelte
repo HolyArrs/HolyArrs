@@ -190,9 +190,7 @@
 				limits = Object.fromEntries(r.limits.map((l) => [l.user_id, l]));
 				qualityLines = r.lines ?? null;
 			})
-			.catch(() => {
-				limits = {};
-			});
+			.catch(() => {}); // what was read before stays: an open sheet saves from it
 	}
 
 	function pickRole(r: 'admin' | 'member') {
@@ -341,6 +339,7 @@
 		try {
 			// The person first: a wrong email is refused before anything is saved.
 			await api.put(`/users/${u.id}`, body);
+			if (u.email !== undefined) u.email = editEmail.trim(); // stored now, also when the next line fails
 			if (own) await api.put(`/ask-limits/${u.id}`, own);
 			toasts.push(t('settings.users.saved', { name: u.name }), 'ok');
 			await load();
