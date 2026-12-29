@@ -26,6 +26,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
+	import { lookupShowOf } from '#lib/ui/trusted-ids.ts';
 	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, fileGone, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
@@ -224,16 +225,7 @@
 	}
 
 	function askMore() {
-		const s: LookupShow = {
-			source: title.ids?.tmdb ? 'tmdb' : Object.keys(title.ids ?? {})[0] ?? 'tmdb',
-			name: title.name,
-			year: title.year || undefined,
-			status: title.show?.status ?? '',
-			ids: title.ids ?? {},
-			seasons: (title.show?.seasons ?? []).map((x) => ({ number: x.number, name: x.name })),
-			title_id: title.id
-		};
-		asker?.open(s);
+		asker?.open(lookupShowOf(title));
 	}
 	function asked(_s: LookupShow, r: { ask: Ask; joined: boolean }) {
 		if (r.ask.state === 'approved') toasts.push(t('shows.page.approved', { name: title.name }), 'ok', { body: t('shows.page.searchingRelease') });
