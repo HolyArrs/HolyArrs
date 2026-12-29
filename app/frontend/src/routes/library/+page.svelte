@@ -305,6 +305,10 @@
 		saved = saved.filter((s) => s.name !== name);
 		saveSaved(myId, kind, saved);
 	}
+	// Movies and shows have subtitles; music has none.
+	const subsHref = $derived(
+		kind === 'artist' || partOff('subtitles') ? null : to('/library/missing-subtitles' + (kind === 'movie' ? '?kind=movie' : kind === 'show' ? '?kind=episode' : ''))
+	);
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);
 	// Add only adds. Everything that looks after the Library is in Tools (people are found by the search, movie series by Group by series, and held files are on Downloads).
@@ -726,7 +730,7 @@
 
 <div class="library" class:selecting>
 	<h1 class="sr-only">{kindTitle}</h1>
-	<LibraryToolbar phone={phoneBar} wide={!phone} {kind} {loaded} {error} {countText} {kinds} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q={() => q, (v) => { movieSearch.typed(); q = v; }} {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
+	<LibraryToolbar phone={phoneBar} wide={!phone} {kind} {loaded} {error} {countText} {kinds} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q={() => q, (v) => { movieSearch.typed(); q = v; }} {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} {subsHref} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
 		{#snippet sidebarButton()}<IconButton icon="sidebar" label={tr('library.page.showSidebar')} onclick={() => dlTop.toggle()} data-testid="library-side-btn" />{/snippet}
 		{#snippet find()}<DlFind bind:term={() => q, setQ} shown={matched} total={kindTotal} searchKey={dlTop.searchKey} placeholder={findWords} note={loaded && !error ? countText : ''} testid="library-find" />{/snippet}
 	</LibraryToolbar>

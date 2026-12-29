@@ -58,8 +58,10 @@
 		/** Files in Recently deleted; null: not counted (or not allowed). */
 		deletedCount?: number | null;
 		leavingCount?: number;
+		/** The Missing subtitles page; null: Subtitles is off here, or not allowed. */
+		subsHref?: string | null;
 	};
-	let { phone, wide, kind, loaded, error, countText, kinds, sidebarCollapsed, sidebarButton, find, sortFilter, view, setView, sizeItems, posterSize, density, listWidth, filtersOn, sortOpen = $bindable(), findOpen = $bindable(), findWords, q = $bindable(), syncUrl, columns, cutIds = [], libKind, setColumns, canManage, shownCount, selecting, startSelecting, stopSelecting, addItems, musicFix, deletedCount = null, leavingCount = 0 }: Props = $props();
+	let { phone, wide, kind, loaded, error, countText, kinds, sidebarCollapsed, sidebarButton, find, sortFilter, view, setView, sizeItems, posterSize, density, listWidth, filtersOn, sortOpen = $bindable(), findOpen = $bindable(), findWords, q = $bindable(), syncUrl, columns, cutIds = [], libKind, setColumns, canManage, shownCount, selecting, startSelecting, stopSelecting, addItems, musicFix, deletedCount = null, leavingCount = 0, subsHref = null }: Props = $props();
 
 	const viewOptions = $derived([{ value: 'rows', label: t('mediafiles.toolbar.rows'), icon: 'menu' }, { value: 'table', label: t('mediafiles.toolbar.banners'), icon: 'image' }, { value: 'posters', label: t('mediafiles.toolbar.posters'), icon: 'grid' }, { value: 'overview', label: t('mediafiles.toolbar.overview'), icon: 'info' }] as { value: View; label: string; icon: 'menu' | 'image' | 'grid' | 'info' }[]);
 	// Phones: the views, Columns, Leaving soon, Recently deleted and Add sit behind one ⋯, and the search is an icon that opens over the row, so the toolbar keeps to one row.
@@ -71,7 +73,8 @@
 		...(kind !== 'all' ? [{ kind: 'separator' } as const, { label: t('mediafiles.columns.title'), icon: 'eye' as const, disabled: view === 'posters', onselect: () => (columnsOpen = true) }] : []),
 		...(canManage && addItems.length ? [{ kind: 'separator' } as const, { kind: 'heading', label: t('mediafiles.toolbar.addTo') } as const] : []),
 		...(canManage ? addItems : []),
-		...(canManage && (leavingCount || deletedCount !== null) ? [{ kind: 'separator' } as const] : []),
+		...(canManage && (subsHref || leavingCount || deletedCount !== null) ? [{ kind: 'separator' } as const] : []),
+		...(canManage && subsHref ? [{ label: t('library.missingSubs.title'), icon: 'subtitle' as const, href: subsHref }] : []),
 		...(leavingCount ? [{ label: t('mediafiles.cleanup.leavingN', { n: leavingCount }), icon: 'clock' as const, href: to('/library/leaving-soon') }] : []),
 		...(canManage && deletedCount !== null ? [{ label: deletedCount ? t('mediafiles.toolbar.deletedN', { n: deletedCount }) : t('mediafiles.sortFilter.recentlyDeleted'), icon: 'trash' as const, href: to('/library/deleted') }] : [])
 	]);
@@ -114,6 +117,9 @@
 	{#if phone}
 		{#if phoneMore.length}<span class="t-add"><Menu label={t('discover.titlePage.moreActions')} variant="icon" icon="more" items={phoneMore} width={220} align="end" /></span>{/if}
 	{:else}
+	{#if canManage && subsHref}
+		<span class="t-del"><IconButton icon="subtitle" href={subsHref} label={t('library.missingSubs.title')} tipSide="below-end" data-testid="library-missing-subs-top" /></span>
+	{/if}
 	{#if leavingCount}
 		<span class="t-del"><IconButton icon="clock" href={to('/library/leaving-soon')} badge={leavingCount} label={t('mediafiles.cleanup.leavingN', { n: leavingCount })} tipSide="below-end" data-testid="library-leaving-top" /></span>
 	{/if}
