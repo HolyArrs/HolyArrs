@@ -133,7 +133,7 @@
 			</div>
 			<div class="srow">
 				<div class="txt"><label for="key-scope">{t('arrapi.keys.scope')}</label></div>
-				<div class="ctl">
+				<div class="ctl pick">
 					<select id="key-scope" class="input" bind:value={scope}>
 						{#each scopeChoices as c (c.label)}<option value={c.value}>{t(c.label)}</option>{/each}
 					</select>
@@ -194,6 +194,9 @@
 		background: var(--ha-red-soft);
 		border-radius: var(--r-btn);
 	}
+	/* On a phone the button goes under the menu, whose words would be cut off beside it. */
+	.pick { flex-wrap: wrap; }
+	.pick select { flex: 1 1 14rem; }
 	.key { word-break: break-all; font-size: 14px; }
 	.acts { gap: var(--s-2); }
 </style>

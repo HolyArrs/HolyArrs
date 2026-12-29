@@ -18,7 +18,7 @@ import (
 // reaches every key. Scopes stay fixed. The key's next call reads the new
 // tick boxes, since every call reads them afresh.
 func (a *Auth) editKey(w http.ResponseWriter, r *http.Request) {
-	if !webserver.RequireStrong(w, r) {
+	if !keysHere(w, r) {
 		return
 	}
 	who, _ := webserver.From(r.Context())

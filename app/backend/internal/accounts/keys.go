@@ -159,8 +159,21 @@ func canManageKeys(who webserver.Caller) bool {
 	return who.Via != "api_key" || who.Has(webserver.NeedUsers)
 }
 
-func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
+// keysHere lets a signed-in person manage keys. A key holds its person's full
+// rights on the main address, so whoever has fewer here must go there.
+func keysHere(w http.ResponseWriter, r *http.Request) bool {
 	if !webserver.RequireStrong(w, r) {
+		return false
+	}
+	if who, _ := webserver.From(r.Context()); who.LessHere {
+		fail(w, http.StatusForbidden, "manage your API keys on the main HolyArrs address; you may do less on this one")
+		return false
+	}
+	return true
+}
+
+func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
+	if !keysHere(w, r) {
 		return
 	}
 	var body struct {
@@ -230,7 +243,23 @@ func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
 	now := database.FormatTime(a.now())
 	actor, _ := json.Marshal(webserver.Actor(r.Context()))
 	var id int64
+	hash, family := "", a.currentFamily(r)
+	if ck, err := sessionCookie(r); err == nil {
+		hash = sum(ck.Value)
+	}
 	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
+		// A password change ends every key: a request held open meanwhile
+		// must not store a new one.
+		if who.Via == "session" {
+			var now webserver.Caller
+			if _, _, _, err := sessionStill(r.Context(), tx, hash, family, &now); err != nil {
+				return err
+			}
+		} else if there, err := keyHashUsed(r.Context(), tx, sum(requestKey(r))); err != nil {
+			return err
+		} else if !there {
+			return sql.ErrNoRows
+		}
 		if err := a.atKeyCap(r.Context(), tx, who.UserID); err != nil {
 			return err
 		}
@@ -238,6 +267,10 @@ func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
 		id, err = insertKey(r.Context(), tx, now, string(actor), who.UserID, body.Label, string(scopeJSON), groups, sum(k), k[len(k)-4:])
 		return err
 	})
+	if errors.Is(err, sql.ErrNoRows) {
+		fail(w, http.StatusUnauthorized, "sign in first")
+		return
+	}
 	if errors.Is(err, errTooManyKeys) {
 		fail(w, http.StatusConflict, "you hold as many API keys as a person may; revoke one first")
 		return
@@ -273,7 +306,7 @@ func parseScopes(s string) []string {
 }
 
 func (a *Auth) listKeys(w http.ResponseWriter, r *http.Request) {
-	if !webserver.RequireStrong(w, r) {
+	if !keysHere(w, r) {
 		return
 	}
 	// The owner sees every key; others see their own. ?mine=1 asks for only
@@ -312,7 +345,7 @@ func (a *Auth) listKeys(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *Auth) deleteKey(w http.ResponseWriter, r *http.Request) {
-	if !webserver.RequireStrong(w, r) {
+	if !keysHere(w, r) {
 		return
 	}
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
