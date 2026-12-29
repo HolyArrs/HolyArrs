@@ -223,7 +223,7 @@ func (h *Handlers) discoverRow(w http.ResponseWriter, r *http.Request) {
 			webserver.Fail(w, http.StatusNotFound, "no such Title")
 			return
 		}
-		ref = t.SourceIDs["tmdb"]
+		ref = t.TrustedTMDB()
 		kinds = h.KindsOn(t.Kind)
 		if (t.Kind != "movie" && t.Kind != "show") || (kind != "" && kind != t.Kind) || ref == "" {
 			kinds = nil

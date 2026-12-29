@@ -1,5 +1,7 @@
 package mediafiles
 
+import "maps"
+
 // TrustedTMDB is the Title's TMDB id for asking TMDB about it. For a show
 // whose TMDB id is the same number as its own TVDB or TVmaze id it is "":
 // that number was copied into the wrong field and on TMDB names another
@@ -11,6 +13,17 @@ func (t Title) TrustedTMDB() string {
 		return ""
 	}
 	return v
+}
+
+// TrustedIDs is the Title's ids without a copied TMDB id, for matching it to a
+// folder on disk or a title on a media server.
+func (t Title) TrustedIDs() map[string]string {
+	if t.TrustedTMDB() == t.SourceIDs["tmdb"] {
+		return t.SourceIDs
+	}
+	ids := maps.Clone(t.SourceIDs)
+	delete(ids, "tmdb")
+	return ids
 }
 
 // TrustedTMDB is Title.TrustedTMDB for callers that hold only the ids.

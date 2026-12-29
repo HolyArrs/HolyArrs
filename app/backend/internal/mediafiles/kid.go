@@ -36,11 +36,13 @@ func (h *Handlers) TitleAllowed(r *http.Request, t Title) bool {
 }
 
 // LibraryRating is the rating of the Library movie or show with that TMDB
-// id; false when it is not in the Library.
+// id; false when it is not in the Library. A show with a copied TMDB id is not
+// that show, so its rating is not used.
 func (h *Handlers) LibraryRating(ctx context.Context, kind, tmdbID string) (string, bool) {
 	var rating string
 	err := h.Store.Read().QueryRowContext(ctx, `SELECT rating FROM titles WHERE kind = ? AND state != 'removed'
-		AND json_extract(source_ids, '$.tmdb') = ? ORDER BY id LIMIT 1`, kind, tmdbID).Scan(&rating)
+		AND json_extract(source_ids, '$.tmdb') = ? AND NOT (kind = 'show' AND json_extract(source_ids, '$.tmdb')
+		IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), ''))) ORDER BY id LIMIT 1`, kind, tmdbID).Scan(&rating)
 	return rating, err == nil
 }
 

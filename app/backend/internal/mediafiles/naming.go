@@ -326,14 +326,14 @@ type NameFacts struct {
 var TitleNamer func(kind, tmdbID, lang string) string
 
 // inLanguage swaps f's title for its name in s's title language, when set
-// and kept; kind is "movie" or "show". A show with a copied TMDB id keeps its
-// name: that id is another show's (TrustedTMDB).
+// and kept; kind is "movie" or "show". A copied TMDB id is another show's
+// (TrustedTMDB): the show keeps its name and {tmdb} is left empty.
 func inLanguage(s NamingSettings, kind string, f NameFacts) NameFacts {
-	id := TrustedTMDB(kind, f.TMDB, f.TVDB, f.TVmaze)
-	if s.TitleLanguage == "" || s.TitleLanguage == "en" || id == "" || TitleNamer == nil {
+	f.TMDB = TrustedTMDB(kind, f.TMDB, f.TVDB, f.TVmaze)
+	if s.TitleLanguage == "" || s.TitleLanguage == "en" || f.TMDB == "" || TitleNamer == nil {
 		return f
 	}
-	if n := strings.TrimSpace(TitleNamer(kind, id, s.TitleLanguage)); n != "" {
+	if n := strings.TrimSpace(TitleNamer(kind, f.TMDB, s.TitleLanguage)); n != "" {
 		f.Title, f.lang = n, s.TitleLanguage
 	}
 	return f
