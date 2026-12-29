@@ -306,6 +306,7 @@ func unwrapPre(b []byte) []byte {
 func wellFormedXML(b []byte) bool {
 	d := xml.NewDecoder(bytes.NewReader(b))
 	d.Strict = true
+	d.Entity = xml.HTMLEntity // as the feed reader does
 	roots := 0
 	depth := 0
 	for {

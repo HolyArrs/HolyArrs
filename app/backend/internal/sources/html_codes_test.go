@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"errors"
 	"strings"
 	"testing"
 
@@ -9,7 +10,7 @@ import (
 )
 
 // HTML codes in a feed's names, written any way a site writes them, match the
-// title and never hide the other releases of the answer (#3312).
+// title and never hide the other releases of the answer.
 func TestHTMLCodesInFeedNames(t *testing.T) {
 	lib := []mediafiles.TitleRef{
 		{ID: 1, Kind: "movie", Name: "Tom at the Farm", Aliases: []string{"Tom à la ferme"}, Year: 2013},
@@ -25,20 +26,52 @@ func TestHTMLCodesInFeedNames(t *testing.T) {
 		{"Tom &amp;agrave; la ferme 2013 1080p WEB-DL H264-GRP", releasename.Hints{}, 1},
 		{"Tom &amp;#224; la ferme 2013 1080p WEB-DL H264-GRP", releasename.Hints{}, 1},
 		{"<![CDATA[Tom &agrave; la ferme 2013 1080p WEB-DL H264-GRP]]>", releasename.Hints{}, 1},
+		{"Tom&nbsp;&agrave;&nbsp;la&nbsp;ferme&nbsp;2013&nbsp;1080p&nbsp;WEB-DL&nbsp;H264-GRP", releasename.Hints{}, 1},
+		{"Tom&amp;nbsp;&amp;agrave;&amp;nbsp;la&amp;nbsp;ferme&amp;nbsp;2013&amp;nbsp;1080p&amp;nbsp;WEB-DL", releasename.Hints{}, 1},
 		{"Ang&egrave;le S01E02 1080p WEB H264-GRP", releasename.Hints{Show: true}, 2},
 		{"Ang&egrave;le - Brol (2018) [FLAC]", releasename.Hints{Music: true}, 3},
+		{"Ang&egrave;le&nbsp;-&nbsp;Brol&nbsp;(2018)&nbsp;[FLAC]", releasename.Hints{Music: true}, 3},
 	} {
 		items, err := parseItems([]byte(strings.Replace(tvRSS("CODED", "Dune.Part.Two.2024.1080p.WEB.H264-GRP"), "CODED", c.title, 1)), "torrent")
 		if err != nil || len(items) != 2 {
 			t.Errorf("%s: %d releases, %v", c.title, len(items), err)
 			continue
 		}
-		if m := mediafiles.MatchRelease(parseItem(items[0], c.h, lib...), lib); m.Title == nil || m.Title.ID != c.want {
+		if m := mediafiles.MatchRelease(parseItem(items[0], c.h, lib...), lib); m.Title == nil || m.Title.ID != c.want || m.Conf != releasename.Sure {
 			t.Errorf("%s: read as %q, %+v", c.title, items[0].Title, m)
 		}
 	}
 	// A code nobody knows is still a broken answer, not a guess.
 	if _, err := parseItems([]byte(tvRSS("Tom &nosuchcode; 2013")), "torrent"); err == nil {
 		t.Error("an unknown code was accepted")
+	}
+}
+
+// A web page in place of a feed is never read as "no results", so a refused
+// sign-in is still told.
+func TestWebPageIsNoFeed(t *testing.T) {
+	page := []byte(`<html><body><form action="login.php"><input name="password"/>Sign&nbsp;in</form></body></html>`)
+	if items, err := parseItems(page, "torrent"); err == nil {
+		t.Errorf("read as a feed with %d releases", len(items))
+	}
+	var e *Error
+	if _, err := parseIPTorrentsFeed(page); !errors.As(err, &e) || e.Kind != KindLoginRefused {
+		t.Errorf("sign-in page: %v", err)
+	}
+}
+
+func TestHTMLCodesInSiteFeedsAndSolverPages(t *testing.T) {
+	const hash = "0123456789abcdef0123456789abcdef01234567"
+	lime, err := parseLimeTorrents([]byte(`<rss><channel><item><title>Tom &agrave; la ferme 2013</title><enclosure url="http://x/` + hash + `.torrent"/></item></channel></rss>`))
+	if err != nil || len(lime) != 1 || lime[0].Title != "Tom à la ferme 2013" {
+		t.Errorf("LimeTorrents: %+v, %v", lime, err)
+	}
+	tokyo, err := parseTokyoToshokan([]byte(`<rss><channel><item><title>Caf&eacute; - 01</title><description>magnet:?xt=urn:btih:` + hash + `</description></item></channel></rss>`))
+	if err != nil || len(tokyo) != 1 || tokyo[0].Title != "Café - 01" {
+		t.Errorf("Tokyo Toshokan: %+v, %v", tokyo, err)
+	}
+	feed := `<rss><channel><item><title>Tom &agrave; la ferme</title></item></channel></rss>`
+	if got := string(unwrapPre([]byte("<html><body><pre>" + strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;").Replace(feed) + "</pre></body></html>"))); got != feed {
+		t.Errorf("solver page: %s", got)
 	}
 }

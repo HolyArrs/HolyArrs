@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -60,7 +61,7 @@ type ttRSS struct {
 
 func parseTokyoToshokan(raw []byte) ([]Item, error) {
 	var feed ttRSS
-	if err := xml.Unmarshal(raw, &feed); err != nil {
+	if err := outbound.UnmarshalNamesXML(raw, &feed); err != nil {
 		return nil, &Error{Kind: KindBroken, Msg: "Tokyo Toshokan answered with something that is not its RSS feed"}
 	}
 	var out []Item

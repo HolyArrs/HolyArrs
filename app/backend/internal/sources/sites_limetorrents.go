@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -62,7 +63,7 @@ type limeRSS struct {
 
 func parseLimeTorrents(raw []byte) ([]Item, error) {
 	var feed limeRSS
-	if err := xml.Unmarshal(raw, &feed); err != nil {
+	if err := outbound.UnmarshalNamesXML(raw, &feed); err != nil {
 		return nil, &Error{Kind: KindBroken, Msg: "LimeTorrents answered with something that is not its RSS feed"}
 	}
 	var out []Item
