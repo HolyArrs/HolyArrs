@@ -365,21 +365,32 @@ func parseMusic(name string, h Hints) Result {
 		if k == 1 && len(segs) >= 3 && reNumber(segs[1]) && (!isYearWord(segs[1]) || slices.ContainsFunc(segs[2:], hasYearWord)) {
 			k = 2
 		}
+		// "Adele-19[FLAC]": a number with tags in brackets on it is the album too.
+		if k == 1 {
+			if n, inBrackets := cutTagBrackets(segs[1]); len(inBrackets) > 0 && reNumber(n) {
+				k = 2
+			}
+		}
 		artist = segs[0]
 		if k > 1 {
 			album = strings.Join(segs[1:k], " - ")
 		}
 		// An artist that ends in a number ("Blink-182-Album-WEB-...").
-		if k == 2 && len(segs) >= 4 && reNumber(segs[1]) && !musicAllTags(segs[2]) {
-			m.Alts = append(m.Alts, MusicAlt{Artist: segs[0] + "-" + segs[1], Album: segs[2]})
+		if k == 2 && len(segs) >= 3 && reNumber(segs[1]) && !musicAllTags(segs[2]) {
+			// "Blink-182-Album[1999/FLAC]" has its tags on the album.
+			if bare, inBrackets := cutTagBrackets(segs[2]); len(segs) >= 4 || len(inBrackets) > 0 {
+				m.Alts = append(m.Alts, MusicAlt{segs[0] + "-" + segs[1], segs[2]}, MusicAlt{segs[0] + "-" + segs[1], bare})
+			}
 		}
 		if k >= 3 {
 			m.Alts = append(m.Alts, MusicAlt{Artist: segs[0] + "-" + segs[1], Album: strings.Join(segs[2:k], " - ")})
 		}
 		// "Artist-Album[2010/FLAC]": tags in brackets at the end of the album
 		// are not its title. The title as written stays another reading.
+		var inBrackets []string
 		if k > 1 {
-			if bare, inBrackets := cutTagBrackets(segs[k-1]); len(inBrackets) > 0 {
+			var bare string
+			if bare, inBrackets = cutTagBrackets(segs[k-1]); len(inBrackets) > 0 {
 				end := segs[k-1][len(bare):]
 				written := append(slices.Clone(m.Alts), MusicAlt{artist, album})
 				album = strings.TrimSpace(strings.TrimSuffix(album, end))
@@ -387,7 +398,7 @@ func parseMusic(name string, h Hints) Result {
 					m.Alts[i].Album = strings.TrimSpace(strings.TrimSuffix(m.Alts[i].Album, end))
 				}
 				m.Alts = append(m.Alts, written...)
-				tags = append(tags, inBrackets...)
+				inBrackets = dropTitleYears(inBrackets, segs[k:])
 			}
 		}
 		for _, seg := range segs[k:] {
@@ -396,6 +407,7 @@ func parseMusic(name string, h Hints) Result {
 			}
 			tags = append(tags, seg)
 		}
+		tags = append(tags, inBrackets...) // last: the year of a later segment is the release's
 		m.Conf = Likely
 	} else {
 		// No clear split: the words before the tags, read as artist and
@@ -429,6 +441,16 @@ func parseMusic(name string, h Hints) Result {
 	// "Album 2003 2003": the first year may be the end of the album's name.
 	if t := strings.Fields(strings.Join(slices.Concat(tags, lead), " ")); m.Conf == Sure && album != "" && len(t) > 1 && isYearWord(t[0]) && hasYearWord(strings.Join(t[1:], " ")) {
 		m.Alts = append(m.Alts, MusicAlt{Artist: artist, Album: album + " " + t[0]})
+	}
+	// "Album (Live 2010) [FLAC]" may be an album of its own, not the studio one.
+	if i := slices.IndexFunc(tags, func(t string) bool { return slices.Contains(musicTagWords(t), "live") }); i >= 0 && album != "" {
+		live := slices.ContainsFunc(tags, musicSaysLive)
+		for _, alt := range append(slices.Clone(m.Alts), MusicAlt{artist, album}) {
+			m.Alts = append(m.Alts, MusicAlt{alt.Artist, alt.Album + " " + tags[i]})
+			if live {
+				m.Alts = append(m.Alts, MusicAlt{alt.Artist, alt.Album + " Live"})
+			}
+		}
 	}
 	// "Album Wave" may be the album and its format.
 	if k := strings.LastIndexByte(album, ' '); k > 0 && nameWord(album[k+1:], "", false) {
@@ -617,25 +639,6 @@ func musicAlbumRegion(s string) (string, []string) {
 		}
 	}
 	return strings.Join(name, " "), tags
-}
-
-// cutTagBrackets takes the brackets of tags off the end of s and gives their
-// insides; one that starts s stays.
-func cutTagBrackets(s string) (rest string, tags []string) {
-	open := map[byte]byte{')': '(', ']': '[', '}': '{'}
-	for s != "" {
-		o, ok := open[s[len(s)-1]]
-		if !ok {
-			break
-		}
-		i := strings.LastIndexByte(s, o)
-		if i <= 0 || !musicTagText(s[i+1:len(s)-1]) {
-			break
-		}
-		tags = append([]string{s[i+1 : len(s)-1]}, tags...)
-		s = strings.TrimSpace(s[:i])
-	}
-	return s, tags
 }
 
 // readMusicTags reads format, bit rate, bit depth, sample rate, source,
