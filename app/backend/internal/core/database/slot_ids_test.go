@@ -98,7 +98,8 @@ func TestSlotIDsNeverReused(t *testing.T) {
 	}
 }
 
-// The step keeps every column, key and index of the table.
+// The step keeps every column, key and index of the table. It compares the
+// table just before and just after 0286, so later steps may change it.
 func TestSlotIDsStepKeepsTheTable(t *testing.T) {
 	dir := t.TempDir()
 	shape := func(opt Options) (out []string) {
@@ -131,7 +132,8 @@ func TestSlotIDsStepKeepsTheTable(t *testing.T) {
 		}
 		return out
 	}
-	before, after := shape(Options{MainMigrations: upTo(t, 285)}), shape(Options{})
+	before := shape(Options{MainMigrations: upTo(t, 285)})
+	after := shape(Options{MainMigrations: upTo(t, 286)})
 	if len(before) < 25 || !slices.Equal(before, after) {
 		t.Errorf("slots changed:\nbefore %q\nafter  %q", before, after)
 	}
