@@ -500,6 +500,10 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 ]
 ```
 
+### Who is looking
+
+With `requests.users.read` (also covered by `requests.read`), every page file HolyArrs asks you for says who opened the page: `{"path": "index.html", "viewer": {"id": 7, "owner": false}}`. The id is the one `GET /api/v1/plugin-hooks/users` gives. It comes from that person's sign-in, not from the page, so trust it over anything the page sends. Older HolyArrs sends no `viewer`.
+
 ### An action on a title
 
 Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
