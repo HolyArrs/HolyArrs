@@ -117,8 +117,8 @@ func applyConfigFile(ctx context.Context, a *handlers, au *accounts.Auth, s *dat
 		report(res, failed+len(waiting))
 		list.Want(len(waiting) > 0)
 	}
-	list.OnArrive(arrived)
 	list.Want(true)
+	list.OnArrive(arrived)
 	arrived() // it may have come since the check above
 }
 
