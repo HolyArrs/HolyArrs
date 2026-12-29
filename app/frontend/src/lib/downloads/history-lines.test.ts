@@ -54,9 +54,26 @@ describe('line 2', () => {
 		expect(eventText(ev('import_failed', { Data: { reason: 'no video file found' } }), ctx).line).toBe('No video file found');
 		expect(eventText(ev('import_rejected'), ctx).line).toBe('Nothing could be placed');
 		expect(plainWhy('no Release passed the Pick rules')).toBe('nothing good enough was found');
+		// A smaller picture than the name said stays as sent, the Pick rules name too.
+		for (const line of [
+			'file is 1440p (2560x1440), the Release name said 2160p',
+			'file is 1440p (2560x1440), its file name said 2160p',
+			'file is 576p (720x436, shown as 1018x436), the Release name said 1080p',
+			'file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules "4K"',
+			'file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules "Release Pick rules"'
+		])
+			expect(plainWhy(line)).toBe(line);
+		// Other lines are still reworded.
+		expect(plainWhy('file is 720p, name said 1080p; no Release passed the Pick rules')).not.toContain('Pick rules');
 		expect(plainWhy('not sent: no Usenet Downloader is set up')).toBe('not sent: no Usenet Downloader is set up');
 		expect(resolutionOf('Se7en.1995.1080p.BluRay')).toBe('1080p');
 		expect(resolutionOf('Dune.2160p.WEB')).toBe('4K');
+	});
+	it('calls a torrent removed only when the Downloader had it', () => {
+		const gone = eventText(ev('download_vanished', { Data: { reason: 'removed outside HolyArrs: qBittorrent no longer has it' } }), ctx);
+		expect([gone.tag.word, gone.line]).toEqual(['Removed', 'Removed outside HolyArrs']);
+		const unseen = eventText(ev('download_vanished', { Data: { reason: 'never seen in qBittorrent after it was sent; its own log may say why' } }), ctx);
+		expect([unseen.tag.word, unseen.line]).toEqual(['Failed', 'Never seen in qBittorrent after it was sent; its own log may say why']);
 	});
 	it('never says what comes next or repeats the step', () => {
 		for (const [k, d] of [['title_added', { search_on_add: true }], ['search_done', {}], ['download_vanished', {}], ['file_missing', {}], ['release_chosen', { release: 'Dune.1080p' }], ['download_sent', { release: 'Dune.1080p' }], ['download_finished', { release: 'Dune.1080p' }]] as const)
@@ -177,6 +194,7 @@ describe('system rows', () => {
 		expect(eventText(ev('download_removed'), ctx).line).toBe('Removed from downloader');
 	});
 	it('a remove says whether the files went, why they stayed, and a retry that worked later', () => {
+		expect(eventText(ev('download_removed', { Data: { delete_files: false, left: true } }), ctx).line).toBe('Left in the download app');
 		expect(eventText(ev('download_removed', { Data: { delete_files: true } }), ctx).line).toBe('Removed from downloader · files deleted');
 		expect(eventText(ev('download_removed', { Data: { delete_files: false, kept: '/data/media is a whole save folder' } }), ctx).line).toBe('Removed from downloader · files kept: /data/media is a whole save folder');
 		expect(eventText(ev('download_removed', { Data: { retried: true, delete_files: false } }), ctx).line).toBe('Removed from downloader on a later try');

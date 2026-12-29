@@ -24,7 +24,7 @@
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
-	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
@@ -169,7 +169,7 @@
 	function seasonActions(o: TitleView, se: SeasonSummary): RowAction[] {
 		const name = se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number });
 		return [
-			{ key: 'search', icon: 'search', title: t('discover.titleLibrary.getTheMissingEpisodes'), label: t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number }), disabled: !anyMissing(se) || busyAction === `s${se.number}`, onclick: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) },
+			{ key: 'search', icon: 'search', title: t('discover.titleLibrary.getTheMissingEpisodes'), label: t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number }), disabled: !anyMissing(se, !!o.keep_up_to_date) || busyAction === `s${se.number}`, onclick: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) },
 			{ key: 'pick', icon: 'grid', title: t('discover.titleLibrary.chooseAReleaseFor'), label: t('discover.titleLibrary.chooseAReleaseFor2', { number: se.number }), onclick: () => own.openPick({ label: [name, verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) }) },
 			{ key: 'tools', icon: 'more', title: t('discover.titleLibrary.seasonTools'), label: t('discover.titleLibrary.seasonTools2', { number: se.number }), onclick: () => openTools(o.id, se.number) }
 		];
@@ -293,12 +293,13 @@
 		const sub =
 			leftThere ? t('discover.titleLibrary.leftInDownloader')
 			: k === 'downloading' && handsOff ? t('discover.titleLibrary.onItsWayDownloader')
-			: k === 'have' && o.show ? ''
+			: (k === 'have' && o.show) || ownState.gone || (k === 'missing' && o.show?.file_missing && !o.show.missing) ? ''
 			: k === 'have' ? ownBadges.join(' · ')
 			: k === 'downloading' ? t('discover.titleLibrary.onItsWay')
 			: k === 'failed' ? (ownState.reason ?? t('discover.titleLibrary.lastTryFailed'))
+			: ownState.reason ? ownState.reason
 			: o.keep_up_to_date ? t('discover.titleLibrary.downloadsWhenGood') : t('discover.titleLibrary.notKeptNothing');
-		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : null;
+		const action = !manage ? null : k === 'failed' ? { label: t('discover.titleLibrary.tryAgain'), icon: 'refresh' as const } : ownState.gone && !ownState.guarded ? { label: t('discover.titleLibrary.lookForItNow'), icon: 'search' as const } : null;
 		return { kind: k, title: k === 'have' ? (o.show || leftThere ? ownState.label : t('discover.titleLibrary.inYourLibrary')) : ownState.label, sub, pct, action };
 	});
 
@@ -310,7 +311,7 @@
 		const f = x.file as Record<string, any>;
 		const m = (f?.MediaInfo ?? {}) as Record<string, any>;
 		const name = String(f?.RelativePath ?? '').split(/[\\/]/).pop() ?? '';
-		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : '')), addedOn: addedOn(f?.AddedAt), id: x.id, save: saveHref(owned?.id, f?.ID), versionId: x.version_id, has: !!x.file, left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
+		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : (readTags({ read: { source: f?.Quality?.source } })[0] ?? ''))), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
 	}));
 
 	let subsOpen = $state(false);
@@ -420,6 +421,7 @@
 							{/snippet}
 							{#snippet notes()}
 								{#if se.downloading}<span class="note dl">{t('discover.titleLibrary.downloading', { downloading: se.downloading })}</span>{/if}
+								{#if se.file_missing}<span class="note fail gone">{t('mediafiles.state.missingFile')}: {se.file_missing}</span>{/if}
 								{#if se.failed}<span class="note fail">{t('discover.titleLibrary.failed', { failed: se.failed })}</span>{/if}
 								{#if se.next_air_date}<span class="note">{t('discover.titleLibrary.next', { v: airWords(se.next_air_day, se.next_air_date) })}</span>{/if}
 							{/snippet}
@@ -428,7 +430,8 @@
 									{#each versionRows(splitOutside(sl.eps[se.number] ?? []).inside, ver, belowOnly) as e (e.id)}
 										{@const st = e.slots[0]}
 										{@const pts = manage ? pointsOf(e) : null}
-										{@const tone = epTone(st?.state ?? '', !!st?.file)}
+										{@const gone = fileGone(st)}
+										{@const tone = gone ? 'missing' : epTone(st?.state ?? '', fileHere(st))}
 										{@const aired = !e.air_date || Date.parse(e.air_date) <= Date.now() || !!st?.file}
 										<!-- The row is not a button itself, since it holds buttons: the title button opens the episode and stretches over the row. -->
 										<div class="epr {tone}" class:future={!aired}>
@@ -440,7 +443,7 @@
 												{#if manage && chosenWhy(st)}<small class="epr-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(st))}</small>{/if}
 											</button>
 											{#if pts}<span class="epr-pts" data-testid="episode-points" title={pts.label}>{#if pts.text}<small>{t('shows.list.points')}</small>{pts.text}{/if}</span>{/if}
-											<StatusLabel tone={aired ? tone : 'future'}>{aired ? epQuality(e) || (st?.state === 'not_out_yet' ? t('discover.titleLibrary.waitingAfterAir') : '') || serverWords(st?.state_label) || t('discover.titleLibrary.missing') : t('discover.titleLibrary.notOutYet')}</StatusLabel>
+											<StatusLabel tone={aired ? tone : 'future'}>{gone ? t('mediafiles.state.missingFile') : aired ? epQuality(e) || (st?.state === 'not_out_yet' ? t('discover.titleLibrary.waitingAfterAir') : '') || serverWords(st?.state_label) || t('discover.titleLibrary.missing') : t('discover.titleLibrary.notOutYet')}</StatusLabel>
 											{#if manage && st}
 												<span class="epr-acts">
 													<RowIcon icon="search" title={t('discover.titleLibrary.lookForItNow')} label={t('discover.titleLibrary.lookForEpisode', { episode: e.episode })} disabled={tone === 'downloading' || busyAction === `e${e.id}`} onclick={(ev) => { ev.stopPropagation(); void epSearch({ slot_id: st.id }, `e${e.id}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: episodeWords(se.number, e.episode, e.name), season: se.number }); }} />
@@ -459,8 +462,9 @@
 							{#snippet notes()}<span class="note">{t('discover.titleLibrary.notInThisOrderHint')}</span>{/snippet}
 							<div class="epr-list">
 								{#each eo.outside.map((x) => onlyVersion(x, ver)) as e (e.id)}
-									{@const tone = epTone(e.slots[0]?.state ?? '')}
-										<div class="epr {tone}"><span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="epr-n">{e.episode}</span></span><button type="button" class="epr-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = rawEp(e); epOpen = true; }}><b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}</b><small>{[t('discover.titleLibrary.seasonN', { n: e.season ?? 0 }), epFile(e)].filter(Boolean).join(' · ')}</small></button><StatusLabel {tone}>{epQuality(e) || serverWords(e.slots[0]?.state_label) || t('discover.titleLibrary.missing')}</StatusLabel></div>
+									{@const gone = fileGone(e.slots[0])}
+									{@const tone = gone ? 'missing' : epTone(e.slots[0]?.state ?? '')}
+										<div class="epr {tone}"><span class="epr-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="epr-n">{e.episode}</span></span><button type="button" class="epr-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = rawEp(e); epOpen = true; }}><b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}</b><small>{[t('discover.titleLibrary.seasonN', { n: e.season ?? 0 }), epFile(e)].filter(Boolean).join(' · ')}</small></button><StatusLabel {tone}>{gone ? t('mediafiles.state.missingFile') : epQuality(e) || serverWords(e.slots[0]?.state_label) || t('discover.titleLibrary.missing')}</StatusLabel></div>
 								{/each}
 							</div>
 						</LibraryRow>
@@ -473,7 +477,7 @@
 				<div class="vfiles">
 					{#each libFiles as f (f.id)}
 						<article class="vfile" data-testid="version-card">
-							{#if libFiles.length > 1 || f.badges.length}<p class="vfile-top">{#if libFiles.length > 1}<b>{f.label}</b>{/if}{#each f.badges as b (b)}<span class="vbadge">{b}</span>{/each}</p>{/if}
+							{#if libFiles.length > 1 || f.badges.length || f.gone}<p class="vfile-top">{#if libFiles.length > 1}<b>{f.label}</b>{/if}{#if f.gone}<span class="vbadge">{t('mediafiles.state.missingFile')}</span>{/if}{#each f.badges as b (b)}<span class="vbadge">{b}</span>{/each}</p>{/if}
 							{#if f.has}
 								<div class="vtiles"><div><span>{t('discover.titleLibrary.quality')}</span><b>{f.res || '—'}</b></div><div><span>{t('discover.titleLibrary.size')}</span><b>{f.size || '—'}</b></div><div><span>{t('discover.titleLibrary.added')}</span><b>{f.addedOn || '—'}</b></div></div>
 								{#if f.details}<p class="vfile-meta" data-testid="file-details">{f.details}</p>{/if}
@@ -507,7 +511,7 @@
 						</TitleSection>
 					{/if}
 					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
-					{:else}<MovieVersions bind:this={own.movieVersions} list={libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
+					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}
 		</div>
@@ -580,7 +584,7 @@
 				<PillButton primary disabled={busyAction === 'move'} onclick={moveFolder}>{t('discover.titleLibrary.moveFiles')}</PillButton>
 			</div>
 		</Sheet>
-		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
+		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} names={manage && !o.show.episode_group ? (o.show.seasons?.find((s) => s.number === toolsSeason)?.other_names ?? []) : undefined} onnames={() => own.loadOwned(o.id)} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
 		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
 		<!-- One season or one episode (and its files) goes through the show's delete dialog. -->
 		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { sl.eps = {}; sl.open.clear(); void own.loadOwned(o.id); }} />{/if}
@@ -594,7 +598,7 @@
 	.sect-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; }
 	.sect-head .section-head { flex: none; white-space: nowrap; }
 	.sect-head :global(.chips) { margin-top: 16px; }
-	.order-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: calc(8px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); white-space: nowrap; }
+	.order-chip { display: inline-flex; align-items: center; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
 	.off-hint { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--text-muted); font: var(--t-footnote); }
 	.vers { margin-bottom: 10px; }
 	.season-rows { display: grid; gap: 8px; }
@@ -605,7 +609,7 @@
 	.val { flex: none; color: var(--text-muted); font: 500 14px/1.3 var(--font-ui); text-align: end; font-variant-numeric: tabular-nums; }
 	/* Episodes of an open season. */
 	.epr-list { display: grid; gap: 2px; margin: 0; padding: 0 6px 8px; list-style: none; }
-	.epr { position: relative; display: grid; grid-template-columns: 24px 96px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 6px; border-radius: var(--r-card); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	.epr { position: relative; display: grid; grid-template-columns: 24px 96px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 6px; border-radius: var(--r-card); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); content-visibility: auto; contain-intrinsic-size: auto 72px; }
 	.epr:has(.epr-pts) { grid-template-columns: 24px 96px minmax(0, 1fr) auto auto auto; }
 	.epr:hover, .epr:has(.epr-text:focus-visible) { background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.epr.future .epr-still img { filter: grayscale(.8) brightness(.55); }
@@ -627,9 +631,9 @@
 	.epr-pts { display: grid; justify-items: end; font: 600 13px/1.2 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.epr-pts small { color: var(--text-muted); font-weight: 400; }
 	.epr-ptm { display: none; }
-	.epr-tag { margin-inline-start: 8px; display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: calc(5px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--text); font: 700 10.5px/1 var(--font-ui); letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+	.epr-tag { margin-inline-start: 8px; display: inline-flex; align-items: center; background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--text); text-transform: uppercase; vertical-align: middle; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	@media (max-width: 600px) {
-		.note { display: none; }
+		.note:not(.gone) { display: none; }
 		.epr, .epr:has(.epr-pts) { grid-template-columns: 24px 84px minmax(0, 1fr) auto; }
 		.epr-pts { display: none; }
 		.epr-ptm { display: inline; }
@@ -639,12 +643,11 @@
 	}
 	/* The file of a movie, one card per Version. */
 	.vfiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-	.vfile { display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); min-width: 0; }
+	.vfile { display: grid; gap: 8px; align-content: start; padding: 18px 20px; border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 64px; }
 	.vfile p { margin: 0; }
 	.vfile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 700 16px/1.2 var(--font-ui); }
 	.vfile-top b { margin-inline-end: 4px; font-weight: 700; }
-	.vbadge, .vlang { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: calc(5px * var(--radius-scale, 1)); border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); font: 700 11px/1 var(--font-ui); letter-spacing: .03em; color: var(--text-muted); }
-	.vlang { border-radius: calc(99px * var(--radius-scale, 1)); }
+	.vbadge, .vlang { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.vfile-meta { color: var(--text-muted); font: 500 13px/1.4 var(--font-ui); }
 	.vlangs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font: 500 12px/1 var(--font-ui); }
 	.vlangs .muted:not(:first-child) { margin-inline-start: 8px; }

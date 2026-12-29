@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: 파일은 안전하게, 새 언어는 다섯 개 더.** 파일을 옮기거나 더 좋은 파일로 교체하다가 중간에 끊겨도 이제 파일을 잃지 않습니다. '본 적 없음' 규칙은 파일이 들어온 날부터 날짜를 세고, 앱은 이제 벨라루스어, 아일랜드어, 룩셈부르크어, 몰타어, 노르웨이어(뉘노르스크)로도 쓸 수 있습니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: 이제 누구나 자신의 API 키를 가질 수 있습니다.** 품질 규칙에서 프리리치와 기타 인덱서 플래그에 점수를 줄 수 있고, Transmission 상세 탭이 다시 작동하며, 프랑스 영화는 프랑스어 제목을 유지합니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

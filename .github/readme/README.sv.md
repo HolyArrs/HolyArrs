@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: dina filer är trygga, och fem nya språk.** En flytt eller en uppgradering till en bättre kopia som avbryts kostar dig inte längre en fil, regler med ”Aldrig sedd” räknar från dagen då en fil kom in, och appen talar nu också belarusiska, iriska, luxemburgiska, maltesiska och nynorska. [Se vad som är nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: alla kan ha egna API-nycklar.** Kvalitetsregler kan poängsätta freeleech och andra indexerflaggor, detaljflikarna för Transmission fungerar igen och franska filmer behåller sina franska titlar. [Se vad som är nytt](https://holyarrs.com/whats-new/)
 
 > Varje affisch, trailer och betyg i ditt HolyArrs kommer från en server som jag driver och betalar själv, så att det förblir gratis för alla. Om HolyArrs har gjort filmkvällen lite bättre håller en sponsor lamporna tända för oss alla 💛
 >

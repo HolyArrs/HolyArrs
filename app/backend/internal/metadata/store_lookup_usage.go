@@ -3,6 +3,8 @@ package metadata
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -88,46 +90,41 @@ func (c LookupCache) CapTo(ctx context.Context, max int64) (int64, error) {
 		return 0, err
 	}
 	excess := total - max + max/10
-	var removed int64
-	for excess > 0 {
-		var n, freed int64
-		err := c.Store.Write(ctx, func(tx *sql.Tx) error {
-			rows, err := tx.Query("SELECT key, length(body)+length(key) FROM lookup_cache ORDER BY fetched_at LIMIT ?", clearBatch)
-			if err != nil {
-				return err
-			}
-			var keys []any
-			for rows.Next() && freed < excess {
-				var k string
-				var sz int64
-				if err := rows.Scan(&k, &sz); err != nil {
-					_ = rows.Close()
-					return err
-				}
-				keys = append(keys, k)
-				freed += sz
-			}
-			if err := rows.Err(); err != nil {
-				_ = rows.Close()
-				return err
-			}
+	// The oldest keys are read once and outside the single writer, so a large
+	// cache never holds up other writes.
+	rows, err := c.Store.Read().QueryContext(ctx, "SELECT key, length(body)+length(key) FROM lookup_cache ORDER BY fetched_at")
+	if err != nil {
+		return 0, err
+	}
+	var keys []string
+	for rows.Next() && excess > 0 {
+		var k string
+		var sz int64
+		if err := rows.Scan(&k, &sz); err != nil {
 			_ = rows.Close()
-			for _, k := range keys {
-				res, err := tx.Exec("DELETE FROM lookup_cache WHERE key = ?", k)
-				if err != nil {
-					return err
-				}
-				x, _ := res.RowsAffected()
-				n += x
-			}
-			return nil
-		})
-		removed += n
-		excess -= freed
-		if err != nil || n == 0 {
+			return 0, err
+		}
+		keys = append(keys, k)
+		excess -= sz
+	}
+	_ = rows.Close()
+	if err := rows.Err(); err != nil {
+		return 0, err
+	}
+	var removed int64
+	for batch := range slices.Chunk(keys, clearBatch) {
+		raw, err := json.Marshal(batch)
+		if err != nil {
 			return removed, err
 		}
-		if err := ctx.Err(); err != nil {
+		if err := c.Store.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
+			res, err := tx.Exec("DELETE FROM lookup_cache WHERE key IN (SELECT value FROM json_each(?))", string(raw))
+			if err == nil {
+				n, _ := res.RowsAffected()
+				removed += n
+			}
+			return err
+		}); err != nil {
 			return removed, err
 		}
 	}

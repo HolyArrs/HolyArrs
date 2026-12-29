@@ -656,7 +656,7 @@ func (s *Service) recordSave(ctx context.Context, tx *sql.Tx, row *Subtitle, rep
 	// The saved file meets the wish for its own language and for its base
 	// language, as a pt-BR file meets a pt wish.
 	if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE file_id = ? AND place = 'wish' AND language IN (?, ?) AND forced = ?",
-		row.FileID, row.Language, baseOf(row.Language), row.Forced); err != nil {
+		row.FileID, row.Language, wideOf(row.Language), row.Forced); err != nil {
 		return err
 	}
 	_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_saves WHERE id = ?", saveID)

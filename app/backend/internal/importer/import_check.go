@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strconv"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -16,6 +17,7 @@ import (
 
 func guardPlanWith(plan []mediafiles.PlanStep, lib string, cands []Candidate, rules FileRules, base map[string]int64) (*SpaceError, map[string]int64) {
 	var lowSpace *SpaceError
+	var short int64 // what the refused files take
 	reserved := map[string]int64{}
 	mine := map[string]int64{}
 	for k, n := range base {
@@ -43,7 +45,11 @@ func guardPlanWith(plan []mediafiles.PlanStep, lib string, cands []Candidate, ru
 				continue // a run that was cut off already copied it there: place compares the two
 			}
 			if err := checkSpaceReserved(dir, size, reserved[key], rules.MinFreeMB); err != nil {
-				errors.As(err, &lowSpace)
+				var se *SpaceError
+				if errors.As(err, &se) && (lowSpace == nil || se.Need < lowSpace.Need) {
+					lowSpace = se // the smallest: the first that fits once there is more room
+				}
+				short += size
 				plan[i].Method, plan[i].TargetPath = "refuse", ""
 				plan[i].Why = append([]string{err.Error()}, plan[i].Why...)
 				continue
@@ -53,6 +59,12 @@ func guardPlanWith(plan []mediafiles.PlanStep, lib string, cands []Candidate, ru
 				mine[key] += size
 			}
 		}
+	}
+	if lowSpace != nil {
+		for _, n := range mine {
+			short += n
+		}
+		lowSpace.Rest = short - lowSpace.Need
 	}
 	return lowSpace, mine
 }
@@ -101,10 +113,16 @@ func PathTooLong(p string) string {
 	return ""
 }
 
+// planPaths lists an Import's files for its Event. slots names the Slots
+// each file went to, so the arr API can tell which episode a file holds.
 func planPaths(plan []mediafiles.PlanStep) []map[string]string {
 	out := []map[string]string{}
 	for _, st := range plan {
-		out = append(out, map[string]string{"from": st.SourceFile, "to": st.TargetPath, "method": st.Method})
+		slots := make([]string, 0, len(st.TargetSlotIDs))
+		for _, id := range st.TargetSlotIDs {
+			slots = append(slots, strconv.FormatInt(id, 10))
+		}
+		out = append(out, map[string]string{"from": st.SourceFile, "to": st.TargetPath, "method": st.Method, "slots": strings.Join(slots, ",")})
 	}
 	return out
 }
@@ -129,7 +147,7 @@ func hasMain(plan []mediafiles.PlanStep) bool {
 
 func (im *Importer) lowSpace(ctx context.Context, se *SpaceError, slotID, titleID, dlID int64, by domain.Actor) {
 	e := &domain.Event{Actor: by, Kind: domain.EventFreeSpaceLow, TitleID: &titleID, SlotID: &slotID, DownloadID: &dlID, Summary: "Import refused: " + se.Error(),
-		Data: map[string]any{"folder": se.Dir, "free": se.Free, "need": se.Need, "keep": se.Keep}, GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
+		Data: map[string]any{"folder": se.Dir, "free": se.Free, "need": se.Need, "keep": se.Keep, "rest": se.Rest}, GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
 	if im.Store.AddEvent(ctx, e) == nil {
 		im.publish("event", e)
 	}

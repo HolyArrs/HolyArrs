@@ -183,6 +183,9 @@ func (m *Manager) buildPack(ctx context.Context, d domain.Download, files []Torr
 	whole := make([]mediafiles.EpisodeRef, len(its))
 	for i, it := range its {
 		whole[i] = mediafiles.RefOf(it)
+		if k := slices.IndexFunc(refs, func(r mediafiles.EpisodeRef) bool { return r.ItemID == it.ID }); k >= 0 {
+			refs[k].Alias = whole[i].Alias
+		}
 	}
 	by := mediafiles.NumberingOf(importer.EpisodeFileNames(all), show, nil, order, whole, func(id int64) bool { return slices.Contains(d.SlotIDs, byItem[id].slotID) })
 	var out []domain.PackFile

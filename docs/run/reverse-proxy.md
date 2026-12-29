@@ -10,7 +10,7 @@ Let family and friends ask for titles over the internet, without Tailscale. You 
 Only want your own devices? Use [Remote access](remote-access.md) instead. It opens nothing to the internet.
 
 :::caution
-This puts your sign-in page on the internet, and with it every page of HolyArrs. The rules below close the addresses that other apps use. They do not hide **Settings**: an admin who signs in at the public address can still open it.
+This puts your sign-in page on the internet, and with it every page of HolyArrs. The rules below close the addresses that other apps use. They do not hide **Settings**: an admin who signs in at the public address can still open it. To close that too, use [an address for requests only](#an-address-for-requests-only).
 :::
 
 ## Before you open it
@@ -19,7 +19,7 @@ This puts your sign-in page on the internet, and with it every page of HolyArrs.
 2. **Turn on two-factor sign-in for yourself**, under **My account**. Then turn on two-factor for admins under **Settings > Sign-in**. That switch covers admins, not the owner. An admin without two-factor can open only **My account** until they set it up.
 3. **Use long passwords.** See [Set the shortest password](../users/sign-in.md#set-the-shortest-password).
 4. **Tell HolyArrs the public name and the proxy's address**, as below, and restart it.
-5. **Forward only port 443 on your router**, and port 80 if your proxy uses it for certificates. Never forward 6262. Cloudflare Tunnel needs no open port.
+5. **Forward only port 443 on your router**, and port 80 if your proxy uses it for certificates. Never forward 6262, or the port of [an address for requests only](#an-address-for-requests-only). Cloudflare Tunnel needs no open port.
 
 | Variable | What to put in | If it is missing or wrong |
 | --- | --- | --- |
@@ -69,6 +69,36 @@ List the proxy's address only, not a whole network. HolyArrs believes what a tru
 At home nothing changes: use `http://<server address>:6262` for those apps. To leave an address open, take it out of the sample.
 
 `/ping`, `/healthz` and `/readyz` stay open. They show nothing private, and uptime monitors need them. See [Health probes](probes.md).
+
+## An address for requests only
+
+HolyArrs can listen on a second port for the people who only ask for titles. Send your public name to that port, and keep 6262 at home.
+
+```yaml
+services:
+  holyarrs:
+    environment:
+      - HOLYARRS_REQUESTS_ADDR=:6263
+    ports:
+      - 6262:6262
+      - 6263:6263
+```
+
+Then use `6263` instead of `6262` in the samples below. With the proxy in Docker on the same network, `6263` needs no line under `ports`.
+
+On this address:
+
+- Everyone counts as a member, you and your admins too, also for the weekly request limits. People sign in, join by invite, look around, ask for titles, follow them, see their own downloads and change their own account.
+- **Settings**, people, managing downloads, and approving or turning down requests are only at `http://<server address>:6262`.
+- First-run setup, **Forgot password?** for the owner, `/sonarr/`, `/radarr/`, `/lidarr/`, AI apps and `/metrics` answer `404`. The rules in the samples do no harm there, but you don't need them.
+- [API keys](../users/sessions.md#your-own-api-keys): members make and revoke theirs here too. You, your admins and anyone with extra permissions manage theirs at 6262.
+- Everyone signs in, also at home with [Skip sign-in on my local network](../users/sign-in.md#skip-sign-in-on-my-local-network) on.
+
+**Invites** are made at 6262, so the link you copy starts with your home address. Change that part before you send it: `https://requests.example.com/invite/...`.
+
+**Single sign-on** ends at the address in its callback. If that is your public name, admins need a HolyArrs password to sign in at 6262.
+
+It is still a sign-in page on the internet, so the steps under [Before you open it](#before-you-open-it) stay the same. The address opens once HolyArrs has started. If the port is taken, the log says so and only 6262 works.
 
 ## Change in every sample
 
@@ -223,7 +253,7 @@ curl -i https://requests.example.com/mcp
 
 The first answers `200`. The other three answer `404`, or `403` with Traefik or a Cloudflare rule. A `401` means the address is still open.
 
-Then sign in at `https://requests.example.com`.
+Then sign in at `https://requests.example.com`. With [an address for requests only](#an-address-for-requests-only), open **Account** there as yourself: your role says **Member** and there is no **Settings** in the menu. If you still see it, the proxy points at 6262.
 
 ## If it does not work
 

@@ -130,17 +130,23 @@ export function resolutionOf(release: string): string {
 	return r === '2160p' || r === '4k' || r === 'uhd' ? '4K' : r;
 }
 
-/** A remove from the Downloader: whether its files went, or why they stayed, and a retry that worked later. */
+/** A remove from the Downloader: that it was left there, or whether its files went, or why they stayed, and a retry that worked later. */
 export function removedLine(d: Record<string, unknown>): string {
+	if (d.left === true) return say('downloads.hl.leftThere');
 	const kept = typeof d.kept === 'string' && d.kept ? say('downloads.hl.filesKeptWhy', { why: plainWhy(d.kept) }) : '';
 	return join(say(d.retried === true ? 'downloads.hl.removedLater' : 'downloads.hl.removedDl'), kept || (d.delete_files === true && say('downloads.hp.filesDeletedLow')));
 }
+// A file refused for a smaller picture than its name said (importer smallerWhy and notAllowedAs): shown as sent,
+// so its Release and Pick rules words and the quoted name of the person's Pick rules are not reworded.
+const smallerPicture = /^[Ff]ile is \d+p \(\d+x\d+(?:, shown as \d+x\d+)?\), (?:the Release name|its file name) said \d+p(?:; as .+? it is not allowed by the Pick rules ".*")?$/s;
+
 export function plainWhy(reason: string): string {
 	const whole = serverWords(reason.trim());
 	if (whole !== reason.trim()) return whole;
 	let s = reason.trim().replace(/[.;]\s*$/, '');
 	const known = serverWords(s);
 	if (known !== s) return known;
+	if (smallerPicture.test(s)) return s;
 	const dl = /^the downloader says (.+)$/i.exec(s);
 	if (dl) s = dl[1].toLowerCase() === 'error' ? say('downloads.hl.dlError') : say('downloads.hl.dlSays', { says: dl[1] });
 	s = s.replace(/[;,]?\s*(look at the import plan|match the files by hand)$/i, '');
@@ -186,16 +192,21 @@ const connectionErrors = new Set([
 	serverLines['server.mediaservers.the-server-is-on-the-local'],
 	serverLines['server.migrate.the-address-is-a-cloud-metadata']
 ]);
-const mediaErrors = new Set(Object.entries(serverLines)
-	.filter(([key, line]) => /^server\.(core|mediaservers)\./.test(key) && !line.includes('{'))
-	.map(([, line]) => line));
+let mediaErrors: Set<string> | null = null;
+function getMediaErrors(): Set<string> {
+	return (mediaErrors ??= new Set(
+		Object.entries(serverLines)
+			.filter(([key, line]) => /^server\.(core|mediaservers)\./.test(key) && !line.includes('{'))
+			.map(([, line]) => line)
+	));
+}
 
 function mediaFailure(d: Record<string, unknown>): string {
 	const error = str(d.reason) || str(d.error);
 	const status = num(d.http_status) || Number(/^the server answered (\d{3})$/.exec(error)?.[1]);
 	// Other words (a plugin's, or ours with no fixed line) stay readable unless
 	// they could carry an address, a page or Kodi's own message.
-	const known = mediaErrors.has(error) || connectionErrors.has(error);
+	const known = getMediaErrors().has(error) || connectionErrors.has(error);
 	const plain = !status && !/:\/\/|<|^Kodi refused/.test(error);
 	const reason = known || plain ? plainWhy(error) : '';
 	if (Number.isInteger(status) && status >= 300 && status < 600) {
@@ -306,7 +317,8 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 		case 'download_removed': return d.moved_out === true ? t(TAG.changed, say('downloads.hl.movedOut')) : d.outside === true ? t(TAG.removed, say('downloads.hl.removedOutside')) : t(TAG.changed, removedLine(d));
 		case 'download_changed': return t(TAG.changed, e.Summary || say('downloads.hl.changedDl'));
 		case 'download_failed': return t(TAG.failed, join(plainWhy(str(d.reason)) || say('downloads.hl.dlFailed'), fromApp(d)));
-		case 'download_vanished': return t(TAG.removed, say('downloads.hl.removedOutside'));
+		// Nobody is known to have removed a torrent HolyArrs never saw in the Downloader.
+		case 'download_vanished': return /^never seen in /.test(str(d.reason)) ? t(TAG.failed, plainWhy(str(d.reason))) : t(TAG.removed, say('downloads.hl.removedOutside'));
 		case 'download_not_removed': return t(TAG.failed, (e.Summary && serverWords(e.Summary.trim())) || say('downloads.hl.notRemoved'));
 		case 'download_not_moved': return t(TAG.failed, say('downloads.hl.notMoved'));
 		case 'import_done': return t(TAG.came, join(resolutionOf(releaseOf([e])), sizeOf(d), fromApp(d)));

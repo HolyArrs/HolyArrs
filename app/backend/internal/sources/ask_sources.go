@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -82,6 +83,9 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: why})
 			continue
 		}
+		if !q.due(src.ID) {
+			continue
+		}
 		_ = r.Progress(ctx, float64(i)/float64(len(srcs)+1), "searching "+src.Name)
 		if s.onAsk != nil {
 			s.onAsk(src.Name)
@@ -113,12 +117,24 @@ func (s *Searcher) askAll(ctx context.Context, r *jobs.Run, q Query, hand, tv bo
 				skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: "nothing to search for"})
 				continue
 			}
+			if errors.Is(err, errNotAsked) {
+				continue
+			}
+			if q.byName && !slowsDown(err) {
+				// An extra search it can't do is no fault. One that was only out
+				// of reach is asked again next time.
+				if failWhy(err) != KindDown {
+					q.made(src.ID)
+				}
+				continue
+			}
 			failures = append(failures, src.Name+": "+err.Error())
 			skipped = append(skipped, skippedSource{ID: src.ID, Name: src.Name, Why: failWhy(err)})
 			s.pause(ctx, src, err)
 			continue
 		}
 		answered++
+		q.made(src.ID)
 		// The title search worked, so earlier failures are over; a slow-down
 		// on an other name then pauses the Source from a fresh count.
 		s.recovered(ctx, src)
@@ -182,18 +198,46 @@ func noAnswer(failures []string, answered int, skipped []skippedSource) (reason 
 // nightly search runs as soon as the computer is on, before its VPN or
 // Prowlarr is up, and would otherwise wait for the next night. Its later
 // tries add nothing to History.
-func (s *Searcher) endNoAnswer(ctx context.Context, r *jobs.Run, by domain.Actor, titleID, slotID int64, reason string, data map[string]any, skipped []skippedSource, failed, person bool) error {
+// Once it stops trying, its items count as searched when some Source works, so
+// the nightly search moves on to titles that Source may have: tags or a refused
+// login can last for months. After a short outage of their only Source this
+// costs them one round. With no Source working they stay first in line.
+func (s *Searcher) endNoAnswer(ctx context.Context, r *jobs.Run, by domain.Actor, titleID, slotID int64, reason string, data map[string]any, skipped []skippedSource, failed, person bool, items ...int64) error {
 	down := !person && slices.ContainsFunc(skipped, func(k skippedSource) bool { return k.Why == KindDown })
 	if !down || r.Job.Attempt <= 1 {
 		s.addEvent(ctx, by, &r.Job.ID, titleID, slotID, EventSearchFailed, reason, data)
 	}
-	switch {
-	case down && r.Job.Attempt < r.Job.MaxAttempts:
+	if down && r.Job.Attempt < r.Job.MaxAttempts {
 		return r.Later(errors.New(reason))
-	case failed:
+	}
+	if !person && sourceWorks(ctx, s.Store.Read()) {
+		s.touchSearched(ctx, items...)
+	}
+	if failed {
 		return errors.New(reason)
 	}
 	return nil
+}
+
+// givesTurn wraps a search so that one HolyArrs runs on its own gives up its
+// turn when it ends in an error, such as a title or leftover file that cannot
+// be read: what it looked for counts as searched, or it would be first in line
+// every night. A search that is tried again later, or that found no working
+// Source, keeps its turn (see endNoAnswer).
+func (s *Searcher) givesTurn(search jobs.Handler) jobs.Handler {
+	return func(ctx context.Context, r *jobs.Run) error {
+		err := search(ctx, r)
+		var later interface{ RetryAt() time.Time }
+		hand, _ := r.Job.Params["by_hand"].(bool)
+		if err == nil || ctx.Err() != nil || errors.As(err, &later) || hand || r.Job.Params["choose"] == false || r.Job.Subject == nil || !sourceWorks(ctx, s.Store.Read()) {
+			return err
+		}
+		version, _ := r.Job.Params["version_id"].(float64)
+		if items, readErr := searchedItems(ctx, s.Store.Read(), *r.Job.Subject, int64(version)); readErr == nil {
+			s.touchSearched(ctx, items...)
+		}
+		return err
+	}
 }
 
 // folderTagsNote is what a search says when its Library folder asks only tagged
@@ -242,8 +286,10 @@ func pauseWords(why string) string {
 		return "not reachable"
 	case KindLoginRefused:
 		return "login refused"
-	case KindBroken:
+	case KindBroken, BlockSiteGone:
 		return "setup broken"
+	case BlockNoList:
+		return "waiting for the site list"
 	case KindBlocked:
 		return "blocked"
 	case BlockBotCheck:
@@ -252,4 +298,24 @@ func pauseWords(why string) string {
 		return "the site refuses HolyArrs's address"
 	}
 	return "paused"
+}
+
+// droppedLine says how many id answers were left out as not the title, and
+// from which Sources.
+func droppedLine(n int, sources []string) string {
+	what := "releases"
+	if n == 1 {
+		what = "release"
+	}
+	return fmt.Sprintf("Left out %d %s from %s: the Source ignored the id and sent other titles", n, what, strings.Join(sources, ", "))
+}
+
+// refusedData records how many Releases the Pick rules turned down, so the
+// requester can be told why nothing came. A missing download client is
+// staff business and is left out.
+func refusedData(found int, blocked string) map[string]any {
+	if blocked != "" {
+		return nil
+	}
+	return map[string]any{"found": found}
 }

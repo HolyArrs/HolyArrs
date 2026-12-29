@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // Handlers serves the Source, search and bridge routes.
@@ -33,8 +34,11 @@ type Handlers struct {
 	Metadata metadata.Provider
 	// PartOn says whether a part of the app (Shows, Movies) is switched on.
 	PartOn func(parts.Part) bool
+	// Cards fetches the signed list of site cards; nil keeps the list in use.
+	Cards *cards.Updater
 
 	handoff     handoffCodes
+	signIns     signInSteps
 	bridgeOnce  sync.Once
 	bridgeSvc   *BridgeService
 	bridgeLimit bridgeLimiter

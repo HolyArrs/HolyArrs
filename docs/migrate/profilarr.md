@@ -52,8 +52,8 @@ Profilarr reads back exactly what it sent, so it sees no changes to push again.
 
 ## What is kept and what changes
 
-- **Quality Rules you made in HolyArrs**, and the ready-made ones, are never changed or removed by Profilarr. Profilarr can see them, but trying to change one is refused.
-- **Quality Rules brought in by Import** can be changed and removed by Profilarr or Recyclarr on the side they came from. Only what the app really changes is changed: qualities, cutoff, score settings, language (Radarr) and scores. A format that came with the import and is sent again counts once, with the score that was sent. Everything else stays, such as Never and Must have traits, blocked groups and formats the app never sent. After the first profile update they also take a size table, default delay profile or repack choice, but only the parts that differ from what was there before. A Sonarr profile is listed only on the `/sonarr` address and a Radarr profile only on `/radarr`, unless you use its Quality Rules for both movies and shows. A copy you make of imported Quality Rules is your own and is never changed.
+- **Quality Rules you made in HolyArrs**, and the ready-made ones, can't be edited or removed by Profilarr. Profilarr can see them, but trying to change one is refused. If they use a format an app sent, they do follow when the app changes or removes that format.
+- **Quality Rules brought in by Import** can be changed and removed by Profilarr or Recyclarr on the side they came from. Only what the app really changes is changed: qualities, cutoff, score settings, language (Radarr) and scores. A format that came with the import and is sent again counts once, with the score that was sent. Everything else stays, such as Never and Must have traits, blocked groups and formats the app never sent. After the first profile update they also take a size table, default delay profile or repack choice, but only the parts that differ from what was there before. A Sonarr profile is listed only on the `/sonarr` address and a Radarr profile only on `/radarr`, unless you use its Quality Rules for both movies and shows. A copy you make of imported Quality Rules is your own: an app can't edit or remove it.
 - **Pushed Quality Rules** take the profile's name. If that name is taken, HolyArrs adds the side or a number.
 - **Removing a profile** in Profilarr removes its Quality Rules, unless titles, Library folders, lists or settings still use them. Then they stay.
 - **Only formats sent through Profilarr** are listed or removed. Traits you made in HolyArrs stay.
@@ -78,6 +78,7 @@ No Profilarr? Bring the formats and profiles over once.
 | Limit | What happens |
 | --- | --- |
 | A format tests something HolyArrs cannot check | It is kept but becomes no trait. |
+| A release group pattern over 2,000 bytes, or a release title or edition pattern over 1,000 bytes | The format is kept but becomes no trait. The reason gives the pattern's length and the limit. |
 | More than 256 scored formats in one profile | Quality Rules hold at most 256 traits. The strongest scores are kept and the weakest are left out. |
 | Very large scores | Kept exactly, over the same range Sonarr and Radarr allow. |
 | Extra delay profiles | Kept and listed back, but they change nothing. Only the default one is used. |

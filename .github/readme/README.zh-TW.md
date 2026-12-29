@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: 你的檔案安全無虞，還新增五種語言。** 移動檔案或換成更好的版本時，即使中途中斷也不會再遺失檔案。「從未觀看」規則從檔案入庫那天開始計算天數，應用程式現在還支援白俄羅斯語、愛爾蘭語、盧森堡語、馬爾他語和新挪威語。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: 現在每個人都能擁有自己的 API 金鑰。** 品質規則可以為免費下載及其他索引器標記評分，Transmission 詳細資訊分頁恢復正常，法國電影保留法文片名。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >

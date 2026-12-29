@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { noSidewaysScroll, signIn, setUpFresh } from '../helpers/helpers.ts';
 import { dataDir } from '../helpers/data-folder.ts';
@@ -1219,7 +1219,7 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 }
 
 // The Languages tab: every language with its button, and the search narrows them.
-const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca', 'be', 'ga', 'lb', 'mt', 'nn'];
+const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca', 'be', 'ga', 'lb', 'mt', 'nn', 'eo', 'ku', 'ky', 'lo', 'tg', 'as', 'ceb', 'jv', 'or', 'su', 'ht', 'ckb', 'mg', 'gd', 'sd', 'ha', 'ig', 'so', 'xh', 'yo'];
 for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 	test(`add-ons: the Languages tab at ${width}x${height}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
@@ -1235,6 +1235,8 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 		const rows = page.getByTestId('language-row');
 		await expect(rows).toHaveCount(langCodes.length);
 		await expect(page.getByTestId('language-install').first()).toBeVisible();
+		// Kurdish and Esperanto belong to no country.
+		for (const [id, country] of [['ku', ''], ['eo', ''], ['lo', 'Laos'], ['tg', 'Tajikistan']]) await expect(page.locator(`[data-testid=language-row][data-id=${id}] .local`)).toHaveText(country);
 		await page.waitForTimeout(400);
 		await page.screenshot({ path: test.info().outputPath(`languages-tab-${width}.png`) });
 		// No language name or sub-line is ever cut short.
@@ -1272,6 +1274,11 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 			sent.push(route.request().postDataJSON());
 			return route.fulfill({ status: 201, json: { id: 9, name: 'Knaben', site: 'knaben' } });
 		});
+		// No site ships with HolyArrs, so the list comes from the sample cards.
+		const dir = join(import.meta.dirname, '../../backend/internal/sources/testdata/cards');
+		const cards = readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+		const sites = cards.map((c) => ({ id: c.id, name: c.name, url: c.addresses[0], private: c.private, sign_in: c.sign_in.type, user: c.sign_in.user, kinds: c.kinds, ...c.pacing }));
+		await page.route('**/api/v1/sources/sites*', (route) => route.fulfill({ json: { sites, facts: Object.fromEntries(cards.map((c) => [c.id, { about: c.about, languages: c.languages }])), status: {} } }));
 		await page.route('**/api/v1/sources/9/test', (route) => route.fulfill({ json: { ok: true, text: 'ok' } }));
 		await page.goto('/add-ons');
 		await page.getByTestId('addons-tabs').getByRole('link', { name: 'Indexers' }).click();

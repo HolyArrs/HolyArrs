@@ -1,10 +1,12 @@
 package library
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
+	"log"
 	"os"
 	"path/filepath"
 	"slices"
@@ -50,8 +52,9 @@ type twoPlaces struct {
 	made bool   // the Job made the new file, so undo removes it
 }
 
-// put puts one file at its new place.
-func (d *placed) put(st MoveStep) error {
+// put puts one file at its new place. there says whether the new drive is still
+// there: a file that landed under it is noticed while it can be taken back.
+func (d *placed) put(st MoveStep, there func() error) error {
 	f := twoPlaces{made: d.mine(st)}
 	if src, err := os.Stat(st.From); err == nil {
 		st.size, f.was = src.Size(), statProof(src)
@@ -67,13 +70,17 @@ func (d *placed) put(st MoveStep) error {
 	}
 	if !kept {
 		d.gone = append(d.gone, st)
-		return nil
+		return there()
 	}
 	if dst, err := os.Lstat(st.To); err != nil || !dst.Mode().IsRegular() || dst.Size() != st.size {
 		if f.made {
 			_ = os.Remove(st.To)
 		}
 		return fmt.Errorf("the copy %s is not complete", st.To)
+	}
+	if err := there(); err != nil {
+		d.both = append(d.both, f)
+		return err
 	}
 	if d.tight && f.ready() == nil {
 		_ = files.SyncDir(filepath.Dir(st.To))
@@ -196,14 +203,14 @@ func (st MoveStep) twice() bool {
 // (artwork, notes, files no rescan knows) follows, so nothing is left behind.
 // stay are old files that would not go. again is a try after one that was cut
 // off in the middle of this: then old Files can still be there too.
-func clearOld(p MovePlan, stay []string, again bool) (others int, left []string) {
+func (s *Service) clearOld(ctx context.Context, p MovePlan, stay []string, again bool, there func() error) (others int, left []string) {
 	left = stay
 	if again {
 		for _, st := range p.Steps {
 			if st.twice() {
 				_ = os.Remove(st.From)
 			} else {
-				_ = moveFile(st.From, st.To)
+				_ = moveOver(st.From, st.To, there)
 			}
 			if _, err := os.Lstat(st.From); !errors.Is(err, fs.ErrNotExist) {
 				left = append(left, st.From)
@@ -213,18 +220,42 @@ func clearOld(p MovePlan, stay []string, again bool) (others int, left []string)
 	if p.FromDir == p.fromRoot {
 		return 0, left
 	}
+	near, err := s.clearNeighbours(ctx, p)
+	if err != nil {
+		log.Printf("move: what is left in %s stays: %v", p.FromDir, err)
+		if _, err := os.Lstat(p.FromDir); err == nil {
+			left = append(left, p.FromDir) // whose it is cannot be told
+		}
+		return 0, left
+	}
 	if p.ToFolderName != "" {
-		others, left = moveRest(p, left)
+		others, left = moveRest(p, left, near, there)
 	}
 	// A show's season folders and an artist's album folders are left empty
 	// too; the old folder goes only when nothing is in it.
-	removeIDFiles(p.FromDir) // written again in the new folder
+	if !near.beside {
+		removeIDFiles(p.FromDir) // written again in the new folder
+	}
 	removeEmptyTree(p.FromDir)
 	left = slices.DeleteFunc(left, func(f string) bool { // an ID file went after all
 		_, err := os.Lstat(f)
 		return errors.Is(err, fs.ErrNotExist)
 	})
 	return others, left
+}
+
+// moveOver is moveFile while there says the new drive is still there: the old
+// file never goes for one that landed under it.
+func moveOver(from, to string, there func() error) error {
+	if err := there(); err != nil {
+		return err
+	}
+	return moveFileWithProof(from, to, "", func(old string) error {
+		if err := there(); err != nil {
+			return err
+		}
+		return os.Remove(old)
+	})
 }
 
 // moveNotes is what a move writes down in its Job before it places a file, and
@@ -238,8 +269,9 @@ type moveNotes struct {
 	// Held are the Recently deleted copies that go along, HeldThere is as in placed.
 	Held      []MoveStep `json:"held,omitempty"`
 	HeldThere []string   `json:"held_already,omitempty"`
-	Made      string     `json:"made,omitempty"` // the folder made first, when only held copies go
-	Over      bool       `json:"over,omitempty"` // every file is over, the held ones too
+	Made      string     `json:"made,omitempty"`   // the folder made first, when only held copies go
+	Over      bool       `json:"over,omitempty"`   // every file is over, the held ones too
+	Shared    bool       `json:"shared,omitempty"` // the old folder was marked as shared
 }
 
 func (n moveNotes) result() map[string]any { return map[string]any{"notes": n} }
@@ -253,8 +285,25 @@ func readNotes(saved map[string]any) *moveNotes {
 		return nil
 	}
 	r.Notes.Plan.fromRoot, r.Notes.Plan.toRoot = r.Notes.FromRoot, r.Notes.ToRoot
+	r.Notes.Plan.near.flagged = r.Notes.Shared
 	for i := range r.Notes.Held {
 		r.Notes.Held[i].held = true
 	}
 	return r.Notes
+}
+
+// movedData is what the event of a finished move carries. With files moved it
+// names the folder they left, which nothing in the Library points at any more:
+// media servers are told of it from here. After a cut-off the plans can be
+// empty, and the notes still know it.
+func movedData(plans []MovePlan, before *moveNotes, moved int) map[string]any {
+	data := map[string]any{"plans": plans}
+	switch {
+	case moved == 0:
+	case len(plans) > 0:
+		data["old_folder"] = plans[0].FromDir
+	case before != nil:
+		data["old_folder"] = before.Plan.FromDir
+	}
+	return data
 }

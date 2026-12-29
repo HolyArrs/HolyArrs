@@ -37,6 +37,8 @@ type Searcher struct {
 	NoDownloadWaited func(col string) string
 	// LiveTorrents lists the info hashes a send would refuse as another Download's, each with its Release. Nil means none.
 	LiveTorrents func(ctx context.Context) (map[string]int64, error)
+	// SharesTorrent says these Slots can join the running Download of a torrent. Nil means never.
+	SharesTorrent func(ctx context.Context, slotIDs []int64, hash string) bool
 	// DownloadLive says a Download is still in its Downloader. Nil means never.
 	DownloadLive func(ctx context.Context, downloadID int64) bool
 	// Secrets opens a Source's secret_ref, its API key. Nil means no keys.
@@ -82,6 +84,7 @@ type Searcher struct {
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
 
+	lastTries lastTries
 	// discographyMu: see lockDiscography.
 	discographyMu sync.Mutex
 
@@ -117,11 +120,7 @@ func (s *Searcher) client(ctx context.Context, src domain.Source) (*Client, erro
 	if c := s.clients[src.ID]; c != nil && sameConfig(c.cfg, cfg) {
 		return c, nil
 	}
-	id := src.ID
-	cfg.Observe = func(op string, took time.Duration, err error) {
-		Record(context.Background(), s.Store, id, op, took, err)
-	}
-	c := New(cfg)
+	c := s.newClient(src.ID, cfg, s.clients[src.ID])
 	if s.clients == nil {
 		s.clients = map[int64]*Client{}
 	}
@@ -145,7 +144,15 @@ func sameConfig(a, b Config) bool {
 	}
 	return a.URL == b.URL && a.APIKey == b.APIKey && a.AllowLocal == b.AllowLocal && a.Format == b.Format && a.Protocol == b.Protocol &&
 		a.GapMS == b.GapMS && a.PerWindow == b.PerWindow && a.Window == b.Window && a.Timeout == b.Timeout &&
-		proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+		a.SiteUser == b.SiteUser && sameLogin(a.Login, b.Login) && proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+}
+
+func sameLogin(a, b *siteLogin) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	// The marks too: the same password saved again is a new secret.
+	return a.address == b.address && a.user == b.user && a.passMark == b.passMark && a.hasSecond == b.hasSecond && a.secondMark == b.secondMark
 }
 
 // hidden marks where a Source key was taken out of a stored link. The number
@@ -161,15 +168,16 @@ func secretValues(cfg Config) []string {
 		return nil
 	}
 	var out []string
-	if cfg.Format != "rss" && cfg.Format != "site" {
+	if cfg.Login != nil {
+		// Whole: a password may hold & or ;, which part a key's values below.
+		for _, v := range []string{cfg.Login.pass, cfg.Login.second} {
+			if len(v) >= 4 && !slices.Contains(out, v) {
+				out = append(out, v)
+			}
+		}
+	} else if cfg.Format != "rss" && cfg.Format != "site" {
 		if cfg.APIKey != "" {
 			out = append(out, cfg.APIKey)
-		}
-	} else if cfg.Site == "iptorrents" && strings.Contains(cfg.APIKey, "://") {
-		// A pasted IPTorrents link: only its passkey is secret, not its
-		// path words, categories or search text.
-		if v := iptKeys(cfg.APIKey, cfg.SiteUser).passkey; len(v) >= 4 {
-			out = append(out, v)
 		}
 	} else {
 		for _, part := range strings.FieldsFunc(cfg.APIKey, func(r rune) bool { return r == '&' || r == ';' }) {
@@ -279,14 +287,13 @@ type found struct {
 	keys  []string
 	relID int64
 	// byID: a stored Release that was matched by the id its Source gave.
-	byID bool
+	byID    bool
+	otherID string // why it was refused when that id was another show's; the id is not stored
 	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
 	taken bool
+	// sameHash: the names of the listings of this torrent that dedupe left out.
+	sameHash []string
 }
-
-// searchingGone is the reason a Slot carries while a hand search for a copy
-// gone from disk runs; SweepSearching reads it after a restart.
-const searchingGone = "searching by hand: its file is gone from disk"
 
 // Handle searches every enabled Source for the job's Slot, judges each
 // release with the Version's pick rules, stores them with their verdicts and
@@ -367,7 +374,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
-	case from == mediafiles.SlotSearching, from == mediafiles.SlotHeld && handSearch:
+	case from == mediafiles.SlotSearching, from == mediafiles.SlotHeld && (handSearch || mediafiles.WaitsForLimit(c.sl)):
 	default:
 		r.SetResult(map[string]any{"skipped": "slot is " + string(from)})
 		return nil
@@ -376,16 +383,11 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if !show {
 		defer func() {
 			ctx := context.WithoutCancel(ctx)
-			if s.slotState(ctx, slotID) != mediafiles.SlotSearching {
-				return
-			}
 			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 			if from == mediafiles.SlotNeedsADecision {
 				to = from
 			}
-			if mediafiles.MoveSlot(ctx, s.Store, slotID, to, "the search stopped before it finished", by) == nil {
-				s.publish("slot", map[string]any{"id": slotID, "state": to})
-			}
+			_ = s.endSearch(ctx, slotID, to, "the search stopped before it finished", false, by)
 		}()
 	}
 
@@ -448,7 +450,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err := judge(prev); err != nil {
 				return err
 			}
-			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
+			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && limitWhy(vs[w]) == "" && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
 				all, winner, answered = prev, w, 0
 				note = "picked from the last search's results"
 			}
@@ -472,12 +474,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				return err
 			}
 			also := func(x Query) error { return alsoAs(x, true) }
-			// Absolute order also searches by title and running number; a Source
-			// that failed or was skipped is said once.
-			if aq, ok := absoluteQuery(ti, ep); isShow && ok && words == "" {
-				aq.drops = q.drops
-				if err := also(aq); err != nil {
-					return a, err
+			// An episode's other numbers are asked for too; a Source that failed
+			// or was skipped is said once.
+			if isShow && words == "" {
+				for _, nq := range otherNumbers(q, ti, ep) {
+					if err := also(nq); err != nil {
+						return a, err
+					}
 				}
 			}
 			if err := askSaved(ti, q, words, func(x Query) error { return alsoAs(x, isShow) }); err != nil {
@@ -491,7 +494,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			}
 			// A season with a name of its own is also asked for by it ("Some Show Rising").
 			if isShow {
-				if nq, ok := seasonNameQuery(shows, ep.ref.Season); ok {
+				for _, nq := range seasonNameQueries(shows, ep.ref.Season) {
 					nq.drops = q.drops
 					if err := also(nq); err != nil {
 						return a, err
@@ -512,8 +515,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		if keptApart(got.note) {
 			note = got.note
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": note})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, false, by)
 			}
 			s.touchSearched(ctx, c.it.ID)
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
@@ -525,7 +527,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				return err
 			}
 			if !show {
-				winner = s.pickWinner(ctx, all, vs, now)
+				winner = s.unlessFollowed(ctx, slotID, vs, s.pickWinner(ctx, all, vs, now))
 			}
 			return nil
 		}
@@ -535,7 +537,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		// Nothing to take: now the kept-back Sources are asked too.
-		if !show && (winner < 0 || vs[winner].Outcome != "chosen" && vs[winner].Outcome != "held") {
+		if !show && (winner < 0 || limitWhy(vs[winner]) != "" || vs[winner].Outcome != "chosen" && vs[winner].Outcome != "held") {
 			kept, err := ask(askKept)
 			if err != nil {
 				return err
@@ -549,14 +551,32 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 		}
+		// Still nothing for an episode with no file, or a person's list: the last try.
+		if isShow && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
+			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, now: now, all: handSearch || show || needsAnother(from), list: show}
+			done := func() bool {
+				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
+			}
+			ask := func(x Query) ([]found, error) {
+				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				return more, err
+			}
+			take := func(more []found) error {
+				s.realSeeders(ctx, more, judged)
+				all = dedupe(append(all, more...))
+				return weigh()
+			}
+			if err := lastTry(lastTryQueries(ctx, ti, q, ep), show, done, ask, take); err != nil {
+				return err
+			}
+		}
 		answered, note = got.answered, got.note
 
 		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && winner < 0 {
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
+				_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, false, by)
 			}
-			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show)
+			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show, c.it.ID)
 		}
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {
@@ -600,7 +620,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			r.SetResult(result)
 			return nil
 		} else if err != nil {
-			return err
+			return s.holdFull(ctx, err, pickSlots, ids[winner], name, by)
 		}
 		result["chosen_release_id"] = ids[winner]
 		data := map[string]any{"release_id": ids[winner]}
@@ -621,8 +641,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return err
 		}
 		result["held_release_id"] = ids[winner]
-		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventReleaseHeld, "Holding "+name, noted(map[string]any{"release_id": ids[winner]}, note))
-		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotHeld, "reason": "holding " + name})
+		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventReleaseHeld, "Holding "+name, noted(heldData(ids[winner], vs[winner]), note))
+		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[winner])})
 		r.SetResult(result)
 	default:
 		reason := fmt.Sprintf("no Release passed the Pick rules (%d found, %d refused)", len(all), refused)
@@ -653,15 +673,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			// it go, so the clean-up of Review rows whose download ended (#1070)
 			// does not take this decision away again on the next sync.
 			untie := from == mediafiles.SlotFailed && to == mediafiles.SlotNeedsADecision
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-				if err := mediafiles.MoveSlotTx(tx, slotID, to, reason, by); err != nil || !untie {
-					return err
-				}
-				return mediafiles.ClearSlotDownloadTx(tx, slotID)
-			}); err != nil {
+			if err := s.endSearch(ctx, slotID, to, reason, untie, by); err != nil {
 				return err
 			}
-			s.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason})
 		}
 		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
 		r.SetResult(result)
@@ -669,24 +683,12 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
-// copyGone reports whether the Slot's File is marked missing from disk, and
-// whether that copy is protected.
-func (s *Searcher) copyGone(ctx context.Context, sl mediafiles.Slot) (gone, protected bool) {
-	if sl.FileID == nil {
-		return false, false
-	}
-	var f mediafiles.File
-	if err := mediafiles.LoadFile(ctx, s.Store.Read(), *sl.FileID, &f); err != nil {
-		return false, false
-	}
-	return f.State == "missing", f.Protected
-}
-
 func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r.Job.ID} }
 
 // turnedDown lists names and info hashes turned down for the Slot.
 func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, error) {
-	return turnedDownNames(ctx, s.Store.Read(), slotID)
+	names, err := turnedDownNames(ctx, s.Store.Read(), slotID)
+	return mediafiles.TurnedDownKeys(names), err
 }
 
 // pauseQuietly puts the Source on its back-off pause without a History line.
@@ -696,6 +698,9 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	var se *Error
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
+	}
+	if NoCard(cause) {
+		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error
@@ -775,24 +780,4 @@ func (s *Searcher) SweepSearching(ctx context.Context, olderThan time.Duration) 
 		}
 	}
 	return n, nil
-}
-
-// droppedLine says how many id answers were left out as not the title, and
-// from which Sources.
-func droppedLine(n int, sources []string) string {
-	what := "releases"
-	if n == 1 {
-		what = "release"
-	}
-	return fmt.Sprintf("Left out %d %s from %s: the Source ignored the id and sent other titles", n, what, strings.Join(sources, ", "))
-}
-
-// refusedData records how many Releases the Pick rules turned down, so the
-// requester can be told why nothing came. A missing download client is
-// staff business and is left out.
-func refusedData(found int, blocked string) map[string]any {
-	if blocked != "" {
-		return nil
-	}
-	return map[string]any{"found": found}
 }

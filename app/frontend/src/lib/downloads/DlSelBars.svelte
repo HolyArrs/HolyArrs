@@ -23,7 +23,8 @@
 		onretry,
 		onremovemany,
 		onall,
-		onclear
+		onclear,
+		barH = $bindable(0)
 	}: {
 		pickedRows: DownloadRow[];
 		/** Ticked torrents a torrent Downloader can steer by hash. */
@@ -41,6 +42,8 @@
 		onremovemany?: (rows: DownloadRow[], withFiles?: boolean) => void;
 		onall: () => void;
 		onclear: () => void;
+		/** The wide-screen toolbar's height, so the column headers can stick below it. */
+		barH?: number;
 	} = $props();
 
 	const PHONE_BULK = $derived<{ action: BulkAction; label: string; icon: 'play' | 'pause' | 'refresh' }[]>([{ action: 'start', label: t('downloads.act.start'), icon: 'play' }, { action: 'pause', label: t('downloads.act.pause'), icon: 'pause' }, { action: 'recheck', label: t('downloads.act.checkAgain'), icon: 'refresh' }]);
@@ -50,7 +53,7 @@
 	]);
 </script>
 
-	<div class="selbar" role="toolbar" aria-label={t('downloads.sel.label')} data-testid="dl-selbar">
+	<div class="selbar" role="toolbar" aria-label={t('downloads.sel.label')} bind:offsetHeight={barH} data-testid="dl-selbar">
 		<span class="sn" aria-live="polite"><Words key="downloads.sel.selectedCount" vars={{ n: pickedRows.length }} /></span>
 		{#if bulkRows.length}{#each BULK as b (b.action)}<button type="button" class="xbn" disabled={batchBusy} onclick={() => onbulk?.(bulkRows, b.action)} data-testid="dl-bulk-{b.action}">{b.label}</button>{/each}{/if}
 		{#if pickedRows.some(steerable)}{#each steer as m (m.mode)}<button type="button" class="xbn" onclick={() => onsteer?.(pickedRows.filter(steerable), m.mode)} data-testid="dl-bulk-steer-{m.mode}">{m.short}</button>{/each}{/if}

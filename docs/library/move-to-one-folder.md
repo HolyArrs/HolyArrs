@@ -62,7 +62,7 @@ This guide uses `/srv/movies`, `/srv/tv`, `/srv/music` and `/srv/downloads` as t
 ## Point HolyArrs at the new paths
 
 1. Open **Settings > Libraries > Folders**.
-2. On each folder's row, select **Change path** and type the new path:
+2. Select each folder's card, then **Change path**, and type the new path:
 
    | Old path | New path |
    |---|---|

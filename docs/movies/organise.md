@@ -78,7 +78,7 @@ With **Settings > Naming > Delete files at once** on, deleted and replaced files
 
 1. Open the movie and press **Delete**.
 2. Read **What will happen**. It updates as you change the options:
-   - **Also delete its files** (off). Off, every file stays on disk. On, files HolyArrs imported or adopted move to `.holyarrs-replaced` inside their Library folder. HolyArrs never touches files it only found.
+   - **Also delete its files** (off). Off, every file stays on disk. A copy that an interrupted import had moved aside goes back to its place too; if it can't, **Recently deleted** lists it. On, files HolyArrs imported or adopted move to `.holyarrs-replaced` inside their Library folder. HolyArrs never touches files it only found.
    - **Add it to the Never-add list** (off). Outside lists can then never add the movie again. You can still add it yourself.
 3. Confirm.
 
@@ -159,6 +159,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | Word | Gives | Example |
 | --- | --- | --- |
 | `{title}`, `{sort_title}`, `{year}` | The title, the title with "The" moved to the end, the year | `Heat`, `Matrix, The`, `1995` |
+| `{sort_title_year}` | The title with "The" moved to the end, and the year once. Sonarr's own word for this comes over on import | `Matrix, The (1999)` |
 | `{title_first}` | The first letter of the sorted title. `0-9` for a digit, `#` for anything else. Use it for A to Z folders, like `{title_first}/{title} ({year})` | `M` for The Matrix |
 | `{quality}`, `{resolution}`, `{source}` | Resolution and source, or one of them | `2160p WEB`, `2160p`, `WEB` |
 | `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. The file's main audio track counts, not always the first: commentaries and audio descriptions are left out, a track in the title's original language comes first, then the best codec and the most channels. An Atmos or DDPA release label adds Atmos when it agrees with the audio codec. | `EAC3 Atmos`, `DTS-HD`, `TrueHD` |

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.15: tavi faili paliek drošībā, un piecas jaunas valodas.** Ja pārvietošana vai aizstāšana ar labāku kopiju pārtrūkst pusceļā, tu vairs nezaudē failu. Noteikumi „Nekad nav skatīts” skaita no dienas, kad fails nonāca bibliotēkā, un lietotne tagad runā arī baltkrievu, īru, luksemburgiešu, maltiešu un jaunnorvēģu valodā. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: tagad katram var būt savas API atslēgas.** Kvalitātes noteikumi var piešķirt punktus par freeleech un citām indeksētāja atzīmēm, Transmission detaļu cilnes atkal darbojas, un franču filmas saglabā nosaukumus franču valodā. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >

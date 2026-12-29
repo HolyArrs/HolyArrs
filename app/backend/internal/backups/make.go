@@ -195,6 +195,7 @@ func (m *Manager) Create(ctx context.Context, kind string) (Info, error) {
 	if err != nil {
 		return Info{}, err
 	}
+	leaveOutAnswers(ctx, mainCopy)
 	return m.write(ctx, kind, m.now(), map[string]string{database.MainFile: mainCopy, database.EventsFile: evCopy}, nil)
 }
 

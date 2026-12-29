@@ -67,7 +67,7 @@ type File struct {
 	// Progress runs from 0 to 1.
 	// Speed is bytes per second and ETA is seconds, 0 when unknown.
 	Progress float64 `json:"progress"`
-	// Priority is the client's file priority, 0 when skipped (qBittorrent; other clients leave it 0).
+	// Priority is the client's file priority, 0 when skipped (qBittorrent; Transmission, Deluge and rTorrent say only 0 or 1; other clients leave it 0).
 	Priority int `json:"priority"`
 }
 
