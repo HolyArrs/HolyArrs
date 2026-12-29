@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { devices, expect, test, type Page } from '@playwright/test';
 import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
-import { qbitPort } from '../fakes/index.mjs';
+import { qbitPort, sabPort } from '../fakes/index.mjs';
 
 // The Downloads screen and Needs a decision. Runs after
 // downloaders.spec.ts: Iron Lullaby's 720p copy is downloading at 40% in
@@ -410,6 +410,8 @@ test('a read-only Downloader: Select all + Remove hides its finished jobs and le
 		await page.goto('/downloads');
 		const old = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Old.Outside.Job' });
 		await expect(old).toHaveCount(3, { timeout: 30_000 });
+		await openRow(old.first());
+		await expect(pane().getByTestId('dl-panel-remove')).toBeEnabled();
 		for (const box of await old.getByTestId('dl-pick').all()) await box.click();
 		await page.getByTestId('tb-remove-btn').click();
 		const dialog = page.getByRole('dialog');
@@ -426,6 +428,44 @@ test('a read-only Downloader: Select all + Remove hides its finished jobs and le
 		// The Downloader keeps them: nothing was deleted there.
 		expect((await (await fetch(`${qbit}/state`)).json()).deleted.length).toBe(before);
 	} finally {
+		await put(true);
+	}
+});
+
+test('torrents that can go and jobs of a read-only SABnzbd leave in one Remove, each counted right (#2547)', async () => {
+	const { downloaders } = (await (await page.request.get('/api/v1/downloaders')).json()) as { downloaders: Record<string, unknown>[] };
+	const dl = downloaders.find((d) => d.name === 'Lab SABnzbd')!;
+	const { csrf } = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const put = (writable: boolean) => page.request.put(`/api/v1/downloaders/${dl.id}`, { headers: { 'X-CSRF-Token': csrf }, data: { name: dl.name, kind: dl.kind, url: dl.url, category: dl.category, priority: dl.priority, allow_local_network: dl.allow_local_network, writable } });
+	const sab = `http://127.0.0.1:${sabPort}`;
+	const qbitDeleted = async () => (await (await fetch(`${qbit}/state`)).json()).deleted.length;
+	// Jobs 1 to 3 were hidden above; 4 and 5 are new.
+	await fetch(`${qbit}/set?outside=5`);
+	await fetch(`${sab}/set?history=3`);
+	const saved = await put(false);
+	expect(saved.ok(), await saved.text()).toBe(true);
+	try {
+		await page.goto('/downloads');
+		const torrents = page.locator('[data-testid="dl-table-row"]').filter({ hasText: /Old\.Outside\.Job\.[45]/ });
+		const usenet = page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Old.Usenet.Job' });
+		await expect(torrents).toHaveCount(2, { timeout: 30_000 });
+		await expect(usenet).toHaveCount(3, { timeout: 60_000 });
+		for (const box of [...(await torrents.getByTestId('dl-pick').all()), ...(await usenet.getByTestId('dl-pick').all())]) await box.click();
+		await expect(page.getByTestId('tb-remove-btn')).toContainText('5');
+		await page.getByTestId('tb-remove-btn').click();
+		const dialog = page.getByRole('dialog');
+		await expect(dialog.getByTestId('dl-remove-hide-only')).toContainText('Lab SABnzbd');
+		const before = await qbitDeleted();
+		await dialog.getByTestId('dl-remove-confirm').click();
+		await expect(page.getByText('2 downloads removed')).toBeVisible();
+		await expect(page.getByText('3 downloads hidden')).toBeVisible();
+		await expect(torrents).toHaveCount(0);
+		await expect(usenet).toHaveCount(0);
+		// The torrents left qBittorrent; SABnzbd was never asked to delete anything.
+		expect(await qbitDeleted()).toBe(before + 2);
+		expect((await (await fetch(`${sab}/state`)).json()).deletes).toBe(0);
+	} finally {
+		await fetch(`${sab}/set?history=0`);
 		await put(true);
 	}
 });

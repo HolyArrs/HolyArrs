@@ -850,6 +850,7 @@
 	"downloads.page.removeSkipped": "{count} left out of Remove",
 	"downloads.page.removeLocked": "They are still running on a read-only Downloader. HolyArrs can hide them once they end, or turn on \"HolyArrs can change this Downloader\" in its settings.",
 	"downloads.rm.hideOnly": "{name} is read-only, so it keeps these jobs and their files. HolyArrs only hides them here.",
+	"downloads.rm.hideNotImported": "What isn't in your Library yet won't be imported from here, and HolyArrs may download it again.",
 	"downloads.rm.hideOnlyMany": "These Downloaders are read-only, so they keep these jobs and their files. HolyArrs only hides them here.",
 	"downloads.rm.hideOnlyOne": "{name} is read-only, so it keeps this job and its files. HolyArrs only hides it here.",
 	"downloads.page.removeNotFromHere": "These can't be removed from here.",
