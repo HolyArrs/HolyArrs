@@ -78,7 +78,7 @@ func TestGazelleCardShowsTheSitesReason(t *testing.T) {
 	for answer, want := range map[string]string{
 		`{"status":"failure","error":"Rate limit exceeded"}`:             "MadeUpMusic says: Rate limit exceeded",
 		`{"status":"failure","error":"no such secretkey","response":{}}`: "MadeUpMusic says: no such [hidden]",
-		`{"status":"failure","error":"bad credentials"}`:                 "MadeUpMusic asks to sign in again",
+		`{"status":"failure","error":"bad credentials"}`:                 "MadeUpMusic refused your API key; check it on the site and paste it again",
 		`{"status":"failure"}`:                                           "MadeUpMusic answered with something that is not its result list",
 	} {
 		var se *Error

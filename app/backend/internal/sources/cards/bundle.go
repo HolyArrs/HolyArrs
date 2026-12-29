@@ -50,13 +50,16 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 		var head struct {
 			ID     string `json:"id"`
 			Format int    `json:"format"`
+			Uses   string `json:"uses"`
 		}
 		if json.Unmarshal(one, &head) == nil && head.Format > Version {
 			continue
 		}
-		// A key this version doesn't know is left out, not the whole site: a
-		// later version can add one to a card that works here.
-		c, err := parse(one, false)
+		// On a card that only names a type, a key this version doesn't know is
+		// left out, not the whole site: a later version can add one. On a card
+		// with its own reader it could change what a value means, so that card
+		// is skipped.
+		c, err := parse(one, head.Uses == "")
 		if err != nil {
 			log.Printf("site cards: %s: %v", head.ID, err)
 			continue

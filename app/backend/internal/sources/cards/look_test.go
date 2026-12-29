@@ -6,6 +6,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -158,7 +159,8 @@ func TestOneBadCardOnlyLosesItself(t *testing.T) {
 		"a field key it doesn't":   strings.Replace(good, `"title":"t"`, `"title":{"from":"t","upper":true}`, 1),
 		"a slot it doesn't know":   strings.Replace(good, `{text}`, `{text}&y={year}`, 1),
 		"a sign-in it doesn't":     strings.Replace(good, `"type":"none"`, `"type":"oauth"`, 1),
-		"a newer format":           strings.Replace(good, `"format":1`, `"format":2`, 1),
+		"a newer format":           strings.Replace(good, `"format":1`, fmt.Sprintf(`"format":%d`, Version+1), 1),
+		"format 2, a reader key":   strings.Replace(strings.Replace(good, `"format":1`, `"format":2`, 1), `"type":"json"`, `"type":"json","am_pm":true`, 1),
 		"an id that is a number":   strings.Replace(good, `"id":"demo"`, `"id":7`, 1),
 		"no object at all":         `"demo"`,
 		"an address with no https": strings.Replace(good, `https://demo`, `http://demo`, 1),
