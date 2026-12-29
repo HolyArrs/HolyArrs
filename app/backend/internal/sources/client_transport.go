@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/http/httptrace"
 	"net/url"
+	"regexp"
 	"strings"
 	"sync/atomic"
 
@@ -207,6 +208,14 @@ func sameHostRedirect(req *http.Request, via []*http.Request) error {
 	return nil
 }
 
+var (
+	keyWords    = regexp.MustCompile(`(?i)\b(api[ _-]?key|passkey|credentials)\b`)
+	refuseWords = regexp.MustCompile(`(?i)\b(invalid|wrong|incorrect|missing|unknown|bad|expired|not (valid|found|recogni[sz]ed))\b`)
+)
+
+// saysKeyRefused reads the words of an error that came without a code.
+func saysKeyRefused(s string) bool { return keyWords.MatchString(s) && refuseWords.MatchString(s) }
+
 // feedError reads a Newznab error answer, an error root with a code and a
 // description.
 func feedError(body []byte) error {
@@ -220,7 +229,7 @@ func feedError(body []byte) error {
 	}
 	kind := KindBroken
 	switch {
-	case e.Code >= 100 && e.Code < 200:
+	case e.Code >= 100 && e.Code < 200, e.Code == 0 && saysKeyRefused(e.Description):
 		kind = KindLoginRefused
 	case e.Code == 429 || e.Code == 500 || e.Code == 501:
 		kind = KindRateLimited
