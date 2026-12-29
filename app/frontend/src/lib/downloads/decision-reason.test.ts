@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { lang } from '../core/i18n/i18n.svelte.ts';
 import en from '../core/i18n/messages/en/server-lines.json';
-import { inReview, reasonLine, reviewReason } from './decision-reason.ts';
+import { decisionsFor, inReview, reasonLine, reviewReason } from './decision-reason.ts';
+import { groupRows } from './groups.ts';
 import { problem } from './problem.ts';
 import type { Decision, DownloadRow } from '../core/types.ts';
 
@@ -69,4 +70,24 @@ it('a refused Release link is said in the picked language', () => {
 		lang.value = start.value;
 		lang.words = start.words;
 	}
+});
+
+describe('the decisions of a joined row', () => {
+	const torrent = (id: number) => row({ id, phase: 'done', state: 'seeding', group: 'g', protocol: 'torrent', downloader_id: 1 });
+	const [joined] = groupRows([torrent(1), torrent(2)]);
+	it('are those of any of its torrents, not only the one it is built from', () => {
+		for (const id of [1, 2]) {
+			const ds = decisionsFor(joined, new Map([[id, [decision({ download_id: id })]]]));
+			expect(ds.map((d) => d.download_id)).toEqual([id]);
+			expect(inReview(joined, ds).phase).toBe('needs_a_decision');
+		}
+	});
+	it('are all shown when more than one waits', () => {
+		const by = new Map([[1, [decision({ slot_id: 1, download_id: 1 })]], [2, [decision({ slot_id: 2, download_id: 2 })]]]);
+		expect(decisionsFor(joined, by).map((d) => d.slot_id)).toEqual([1, 2]);
+	});
+	it('are none when nothing waits, and a single row keeps its own', () => {
+		expect(decisionsFor(joined, new Map())).toEqual([]);
+		expect(decisionsFor(row({ id: 7 }), new Map([[7, [decision()]], [8, [decision()]]]))).toHaveLength(1);
+	});
 });

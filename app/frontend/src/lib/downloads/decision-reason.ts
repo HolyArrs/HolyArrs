@@ -39,6 +39,11 @@ export function reviewReason(ds: Decision[]): string {
 	return (lines.length > 1 && packWaits(ds)) || (lines[0] ?? '');
 }
 
+/** The open decisions of a row: a joined row has those of each of its torrents. */
+export function decisionsFor(r: DownloadRow, byDownload: Map<number, Decision[]>): Decision[] {
+	return (r.members ?? [r]).flatMap((m) => byDownload.get(m.id) ?? []);
+}
+
 /** The row with its open decisions: it reads as Review and says why. */
 export function inReview(r: DownloadRow, ds: Decision[] | undefined): DownloadRow {
 	if (!ds?.length) return r;
