@@ -422,6 +422,7 @@ func TestAvistazLeavesOutEpisodeRanges(t *testing.T) {
 	g, s := avistazRig(t)
 	for name, kept := range map[string]bool{"Some.Drama.E01-E16.1080p.WEB-DL-X": false, "Some Drama E01-16.END 1080p-X": false, "Some.Drama.E01~E16.1080p-X": false,
 		"Some.Drama.EP01-EP16.1080p-X": false, "Some.Drama.EP01-16.1080p-X": false, "Some.Drama.E01-EP16.1080p-X": false, "Some.Drama.E01.to.E16.1080p-X": false,
+		"Some.Drama.E01-E16END.1080p-X": false, "Some.Drama.E01v2-E16v2.1080p-X": false, "Some.Drama.E01–E16.1080p-X": false,
 		"Some.Drama.S01E01-E02.1080p-X": true, "Some.Drama.S01.E01-E02.1080p-X": true, "Some.Drama.E01.1080p.WEB-DL-X": true, "Some.Drama.E01-NEXT.1080p-X": true,
 		"Some.Drama.E01-1080p-X": true, "Some.Drama.E12 - 3 Days-X": true} {
 		s.set(func() { s.list = func(url.Values) string { return avistazAnswer(name) } })
