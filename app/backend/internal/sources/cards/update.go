@@ -71,6 +71,9 @@ type Updater struct {
 	// On, when set, says whether Run may fetch ("Add-on updates"); off,
 	// the saved list stays in use and nothing is fetched.
 	On func() bool
+	// Needed, when set, says whether a saved Source is on a site the cards
+	// in use don't have. It is fetched then, also while On says no.
+	Needed func() bool
 	// Changed, when set, is called after a look brought a newer list.
 	Changed func()
 
@@ -82,8 +85,17 @@ type Updater struct {
 	busy chan struct{}
 }
 
-// firstCheckAfter is how long after start Run first fetches.
+// firstCheckAfter is how long after start Run first fetches when nothing is
+// missing.
 var firstCheckAfter = time.Minute
+
+// retryAfter are the waits after failed looks while a site is missing; the
+// last one repeats.
+var retryAfter = []time.Duration{time.Minute, 5 * time.Minute, 15 * time.Minute, time.Hour}
+
+// missing says whether there is no list at all, or a saved Source needs a
+// site the one in use lacks.
+func (u *Updater) missing() bool { return len(Current()) == 0 || u.Needed != nil && u.Needed() }
 
 // Load puts the saved list in use. It runs before anything searches, so a
 // Source on a site that came with a later list is known from the start.
@@ -97,33 +109,48 @@ func (u *Updater) Load() {
 	}
 }
 
-// Run checks the site now and every CheckEvery until ctx ends. Failures only
-// log; the cards in use stay.
+// Run looks for a newer list every CheckEvery until ctx ends. While a site is
+// missing it looks at once, also with On off, and tries a failed look again
+// after a short wait. Failures only log; the cards in use stay.
 func (u *Updater) Run(ctx context.Context) {
 	if len(u.keys()) == 0 {
 		return
 	}
-	t := time.NewTimer(firstCheckAfter)
+	first := firstCheckAfter
+	if u.missing() {
+		first = 0
+	}
+	t := time.NewTimer(first)
 	defer t.Stop()
-	for {
+	for failed := 0; ; {
 		select {
 		case <-ctx.Done():
 			return
 		case <-t.C:
 		}
-		if u.On != nil && !u.On() {
+		if outbound.Offline() || u.On != nil && !u.On() && !u.missing() {
 			t.Reset(CheckEvery)
 			continue
 		}
 		<-u.look(ctx, 0)
-		t.Reset(CheckEvery)
+		u.mu.Lock()
+		err := u.lookErr
+		u.mu.Unlock()
+		if err == nil || !u.missing() {
+			failed = 0
+			t.Reset(CheckEvery)
+			continue
+		}
+		t.Reset(retryAfter[min(failed, len(retryAfter)-1)])
+		failed++
 	}
 }
 
 // Opened looks for a newer list in the background when the last look is a few
-// minutes old. It never waits, and does nothing while add-on updates are off or HolyArrs is offline.
+// minutes old. It never waits, and does nothing while HolyArrs is offline, or
+// while add-on updates are off and there is a list.
 func (u *Updater) Opened(ctx context.Context) {
-	if outbound.Offline() || u.On != nil && !u.On() {
+	if outbound.Offline() || u.On != nil && !u.On() && len(Current()) > 0 {
 		return
 	}
 	// The list is for everyone, so leaving the page does not stop the look.

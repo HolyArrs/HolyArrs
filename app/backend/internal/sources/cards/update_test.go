@@ -63,7 +63,7 @@ func TestUpdaterSwapsSavesAndRefuses(t *testing.T) {
 	if err := u.Check(ctx); err == nil || !strings.Contains(err.Error(), "signature") {
 		t.Fatalf("other key: %v", err)
 	}
-	if Current()[id].Name == "Wrong key" {
+	if Current()[id] != nil {
 		t.Fatal("unsigned list used")
 	}
 

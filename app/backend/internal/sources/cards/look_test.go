@@ -123,7 +123,7 @@ func TestFailedLook(t *testing.T) {
 		}
 		u.Opened(context.Background())
 	}
-	if hits.Load() != 1 || Current()["demo"] != nil || Current()["knaben"] == nil {
+	if hits.Load() != 1 || len(Current()) != 0 {
 		t.Fatalf("%d looks", hits.Load())
 	}
 }
@@ -146,8 +146,8 @@ func TestLoadUsesTheSavedList(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(u.Dir, savedName), []byte("{"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if u.Load(); Current()["knaben"] == nil {
-		t.Fatal("a damaged saved list took the built-in sites away")
+	if u.Load(); len(Current()) != 0 {
+		t.Fatal("a damaged saved list was used")
 	}
 }
 

@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"errors"
 	"slices"
 	"strings"
 
@@ -126,7 +127,31 @@ func cardSite(c *cards.Card) (Site, bool) {
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 
+// noCard says why a site has no card: the list hasn't arrived, or it lacks it.
+func noCard() string {
+	if len(cards.Current()) == 0 {
+		return BlockNoList
+	}
+	return BlockSiteGone
+}
+
 // errSiteGone answers a call to a Source whose site has no usable card now.
 func errSiteGone() *Error {
-	return &Error{Kind: KindBlocked, Detail: BlockSiteGone, Msg: "the site is not on the list of built-in sites HolyArrs can read"}
+	if noCard() == BlockNoList {
+		return &Error{Kind: KindBlocked, Detail: BlockNoList, Msg: "HolyArrs has not got the site list yet"}
+	}
+	return &Error{Kind: KindBlocked, Detail: BlockSiteGone, Msg: "the site is not on the list of sites HolyArrs can read"}
+}
+
+// siteMissing says whether src is on a site there is no card for now.
+func siteMissing(src domain.Source) bool {
+	id := src.Extra[extraSiteKind]
+	return src.Format == "site" && id != "" && !isGeneric(id) && siteCard(id) == nil
+}
+
+// noRequest says whether err is a missing card: nothing was sent to the site,
+// so it is not held against the Source.
+func noRequest(err error) bool {
+	var se *Error
+	return errors.As(err, &se) && (se.Detail == BlockNoList || se.Detail == BlockSiteGone)
 }

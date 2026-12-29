@@ -176,6 +176,9 @@ func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.
 	case "cookie":
 		return cookieFileHeader(ctx, src, sec)
 	case "key":
+		if notThisKey(card, src.Extra[extraSiteLogin], "") {
+			return nil, nil // the saved secret is a cookie, not this key
+		}
 		return keyFileHeader(ctx, card, src, sec)
 	}
 	return nil, nil

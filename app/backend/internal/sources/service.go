@@ -353,6 +353,9 @@ func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config
 			// The site's card asks for something else now; the password is not that.
 			cfg.APIKey = ""
 		}
+		if src.Format == "site" && notThisKey(siteCard(cfg.Site), cfg.SiteLogin, cfg.APIKey) {
+			cfg.APIKey = ""
+		}
 	}
 	if strings.Contains(src.URL, pathMark) {
 		plain, err := open(src.PathSecretRef)

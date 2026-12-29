@@ -422,6 +422,9 @@ func (r *Reader) item(rw row) (Item, bool) {
 	if it.InfoHash == "" && strings.HasPrefix(it.Link, "magnet:") {
 		it.InfoHash = magnetHash(it.Link)
 	}
+	if strings.Contains(it.Link, "btih:"+strings.Repeat("0", 40)) {
+		it.Link = "" // all zeros is "no hash"
+	}
 	// With trackers the card asks for a magnet; the link is the fallback.
 	if (it.Link == "" || len(r.spec.Trackers) > 0 && !strings.HasPrefix(it.Link, "magnet:")) && it.InfoHash != "" {
 		it.Link = "magnet:?xt=urn:btih:" + it.InfoHash + "&dn=" + url.QueryEscape(it.Title)

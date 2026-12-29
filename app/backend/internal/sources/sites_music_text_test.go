@@ -68,7 +68,7 @@ func askedOf(t *testing.T, site string, q Query) (string, error) {
 		defer mu.Unlock()
 		asked = append(asked, r.URL.Path+" "+query+" "+string(body))
 	}))
-	client := New(Config{URL: srv.URL, Format: "site", Site: site, Protocol: "torrent", AllowLocal: true, APIKey: "uid=1; pass=abc"})
+	client := New(Config{URL: srv.URL, Format: "site", Site: site, Protocol: "torrent", AllowLocal: true, APIKey: "uid=1; pass=abc", SiteUser: "5"})
 	// The stand-in's empty answer is not a result list, so only the request matters.
 	_, err := client.Search(context.Background(), q)
 	srv.Close()
@@ -113,7 +113,7 @@ func TestBuiltInSitesMusicSearchText(t *testing.T) {
 			{Query{Music: true, Artist: "!!!"}, "!!!", ""},
 		} {
 			all, err := askedOf(t, id, c.q)
-			if id == "internetarchive" && musicText(c.q.Artist+" "+c.q.Album) == "" {
+			if slices.Contains(titleSites, id) && musicText(c.q.Artist+" "+c.q.Album) == "" {
 				if all != "" || err != nil {
 					t.Errorf("%s, %q %q: asked %q (err %v), want nothing", id, c.q.Artist, c.q.Album, all, err)
 				}

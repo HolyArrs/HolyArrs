@@ -354,6 +354,9 @@ func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.
 				kind, detail = se.Kind, se.Detail
 			}
 			if h.Store.Write(r.Context(), func(tx *sql.Tx) error {
+				if detail == BlockNoList || detail == BlockSiteGone {
+					return nil
+				}
 				if err := markTestFailedTx(tx, r.Context(), x.ID, kind, detail); err != nil {
 					return err
 				}

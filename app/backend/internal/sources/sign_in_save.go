@@ -134,6 +134,9 @@ func siteSecret(in Input, src domain.Source) string {
 // saveSignInTx saves the second secret, and drops the session when anything it
 // was made with changed: the next search or Test signs in anew.
 func saveSignInTx(ctx context.Context, tx *sql.Tx, v *secrets.Vault, in Input, old domain.Source, src *domain.Source, key string, by domain.Actor) error {
+	if card := siteCard(src.Extra[extraSiteKind]); key != "" && card != nil && card.SignIn.Type == "key" {
+		delete(src.Extra, extraSiteLogin) // a key was typed now
+	}
 	if (key != "" || in.ClearKey) && !takesPassword(*src) && src.Extra[extraSiteLogin] == "password" {
 		delete(src.Extra, extraSiteLogin) // what is saved now is a key or a cookie
 	}

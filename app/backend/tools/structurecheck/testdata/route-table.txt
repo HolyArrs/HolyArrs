@@ -441,6 +441,7 @@ GET /moviefile/{id} auth=unlisted scope=admin assurance=false part=-
 GET /notification auth=unlisted scope=admin assurance=false part=-
 GET /notification/schema auth=unlisted scope=admin assurance=false part=-
 GET /oauth/authorize auth=public scope=admin assurance=false part=core
+GET /parse auth=unlisted scope=admin assurance=false part=-
 GET /ping auth=unlisted scope=admin assurance=false part=core
 GET /plex-done auth=self scope=read assurance=false part=core
 GET /qualitydefinition auth=unlisted scope=admin assurance=false part=-
@@ -448,7 +449,6 @@ GET /qualitydefinition/{id} auth=unlisted scope=admin assurance=false part=-
 GET /qualityprofile auth=unlisted scope=admin assurance=false part=-
 GET /qualityprofile/schema auth=unlisted scope=admin assurance=false part=-
 GET /qualityprofile/{id} auth=unlisted scope=admin assurance=false part=-
-GET /parse auth=unlisted scope=admin assurance=false part=-
 GET /queue auth=unlisted scope=admin assurance=false part=-
 GET /queue/details auth=unlisted scope=admin assurance=false part=-
 GET /queue/status auth=unlisted scope=admin assurance=false part=-

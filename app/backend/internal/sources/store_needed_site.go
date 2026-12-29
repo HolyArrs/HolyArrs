@@ -1,0 +1,23 @@
+package sources
+
+import (
+	"context"
+	"database/sql"
+)
+
+// NeedsSite says whether a saved Source is on a site there is no card for.
+func NeedsSite(ctx context.Context, q *sql.DB) bool {
+	rows, err := q.QueryContext(ctx, `SELECT DISTINCT json_extract(extra, '$.site') FROM sources WHERE format = 'site'`)
+	if err != nil {
+		return false
+	}
+	defer rows.Close()
+	need := false
+	for rows.Next() {
+		var id sql.NullString
+		if rows.Scan(&id) == nil && id.String != "" && !isGeneric(id.String) && siteCard(id.String) == nil {
+			need = true
+		}
+	}
+	return need
+}

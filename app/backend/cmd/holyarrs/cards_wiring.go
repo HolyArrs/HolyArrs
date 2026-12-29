@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"path/filepath"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -20,8 +21,9 @@ func siteCards(c config) *cards.Updater {
 
 // runSiteCards keeps the list current until ctx ends: on its own only while
 // "Add-on updates" is on. Open pages hear when a newer one came.
-func runSiteCards(ctx context.Context, u *cards.Updater, pe *plugins.Engine, hub *webserver.LiveHub) {
+func runSiteCards(ctx context.Context, u *cards.Updater, pe *plugins.Engine, db *sql.DB, hub *webserver.LiveHub) {
 	u.On = pe.AutoUpdatesOn
+	u.Needed = func() bool { return sources.NeedsSite(ctx, db) }
 	u.Changed = func() { hub.Publish(sources.TopicSites, map[string]any{}) }
 	go u.Run(ctx)
 }

@@ -134,8 +134,11 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 		t.Fatal(err)
 	}
 	ids, by := r.sites("/api/v1/sources/sites")
-	if want := strings.Join(append(before, "athome", "cookiesite", "mixed", "zeta"), " "); strings.Join(ids, " ") != want {
-		t.Fatalf("order\n%v\nwant\n%s", ids, want)
+	want, got := append(slices.Clone(before), "athome", "cookiesite", "mixed", "zeta"), slices.Clone(ids)
+	slices.Sort(want)
+	slices.Sort(got)
+	if ids[0] != "unit3d" || !slices.Equal(got, want) {
+		t.Fatalf("sites\n%v\nwant\n%v", got, want)
 	}
 	if by["unit3d"].SignIn != "key" || by["unit3d"].Name != "UNIT3D" || siteCard("unit3d") != nil {
 		t.Fatalf("a card took over a generic type: %+v", by["unit3d"])

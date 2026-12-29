@@ -47,7 +47,7 @@ func TestHandoffSavesCookieOnce(t *testing.T) {
 	var all struct{ Sources []SourceView }
 	_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/sources", "", 200), &all)
 	list := all.Sources
-	if len(list) != 1 || list[0].ID != n || list[0].SiteLogin != "cookie" || list[0].SiteAgent != "Mozilla/5.0 Test" {
+	if len(list) != 1 || list[0].ID != n || list[0].SiteLogin != "" || list[0].SiteAgent != "Mozilla/5.0 Test" {
 		t.Fatalf("list %+v", list)
 	}
 	secretsSeen := false
