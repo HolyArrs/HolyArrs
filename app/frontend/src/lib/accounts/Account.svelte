@@ -23,7 +23,7 @@
 	import { displayNameError, roleWord, shownName } from './profile.ts';
 	import { showFavouritesCard, showWatchlistCard, watchlistStateWord, type PlexWatchlist } from './watchlist.ts';
 	import { detailPath } from '../metadata/index.ts';
-	import { onMount, type Snippet } from 'svelte';
+	import { onDestroy, onMount, type Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { personName } from '#lib/core/plain.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
@@ -287,6 +287,7 @@
 		preview = '';
 		if (avatarInput) avatarInput.value = '';
 	}
+	onDestroy(clearPick);
 	function pickAvatar(e: Event) {
 		const f = (e.currentTarget as HTMLInputElement).files?.[0];
 		if (!f) return;

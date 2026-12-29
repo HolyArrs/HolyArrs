@@ -10,6 +10,7 @@ export interface PrefetchQueueOptions {
 	gatherMs?: number;
 	max?: number;
 	retryMs?: number;
+	askedMax?: number;
 	timers?: PrefetchTimers;
 }
 
@@ -20,6 +21,7 @@ export function prefetchQueue(o: PrefetchQueueOptions) {
 	const gather = o.gatherMs ?? 150;
 	const max = o.max ?? 40;
 	const retry = o.retryMs ?? 8000;
+	const askedMax = o.askedMax ?? 1000;
 	const timers = o.timers ?? realTimers;
 	const asked = new Map<string, number>(); // times sent per id
 	let waiting: string[] = [];
@@ -45,6 +47,10 @@ export function prefetchQueue(o: PrefetchQueueOptions) {
 	function queue(id: string, isRetry = false) {
 		const n = asked.get(id) ?? 0;
 		if (isRetry ? n >= 2 : n >= 1) return;
+		if (!asked.has(id) && asked.size >= askedMax) {
+			const first = asked.keys().next().value;
+			if (first !== undefined) asked.delete(first);
+		}
 		asked.set(id, n + 1);
 		waiting.push(id);
 		if (waiting.length >= max) flush();

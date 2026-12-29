@@ -49,6 +49,8 @@
 	let via = $state<'password' | 'jellyfin' | 'emby'>('password');
 	let plexWaiting = $state(false);
 	let plexTimer: ReturnType<typeof setInterval> | undefined;
+	let destroyed = false;
+	let plexRun = 0;
 
 	onMount(async () => {
 		// /auth/state gives both the shortest password and the ways that are on.
@@ -60,7 +62,10 @@
 			gone = e instanceof ApiError && (e.status === 404 || e.status === 410) ? 'gone' : message(e) || t('accounts.invite.openFailed');
 		}
 	});
-	onDestroy(() => clearInterval(plexTimer));
+	onDestroy(() => {
+		destroyed = true;
+		cancelPlex();
+	});
 
 	const invitedAs = $derived(invite?.role === 'admin' ? t('accounts.invite.asAdmin') : invite?.max_rating ? t('accounts.invite.asKid', { max: invite.max_rating }) : t('accounts.invite.asMember'));
 
@@ -134,22 +139,35 @@
 
 	let win: Window | null = null;
 	function cancelPlex() {
+		plexRun++;
 		clearInterval(plexTimer);
+		plexTimer = undefined;
 		closePlexWindow(win);
 		plexWaiting = false;
 	}
 
 	// The sign-in page's PIN steps, bound to this invite.
 	async function plex() {
+		cancelPlex();
+		const run = ++plexRun;
 		// Open the window while the click still counts, then point it at Plex.
 		win = openPlexWindow('plex-sign-in');
 		try {
 			const p = await session.invitePlexStart(linkPart);
+			if (destroyed || run !== plexRun) {
+				closePlexWindow(win);
+				return;
+			}
 			sendToPlex(win, p.auth_url);
 			plexWaiting = true;
 			const started = Date.now();
 			clearInterval(plexTimer);
 			plexTimer = setInterval(async () => {
+				if (destroyed || run !== plexRun) {
+					clearInterval(plexTimer);
+					plexTimer = undefined;
+					return;
+				}
 				if (Date.now() - started > 9 * 60 * 1000) {
 					cancelPlex();
 					error = t('accounts.invite.plexTimeout');
@@ -157,15 +175,21 @@
 				}
 				try {
 					const r = await session.invitePlexFinish(linkPart, p.id);
+					if (destroyed || run !== plexRun) return;
 					if (r === 'waiting') return;
 					cancelPlex();
 					await done(r);
 				} catch (err) {
+					if (destroyed || run !== plexRun) return;
 					cancelPlex();
 					failed(err);
 				}
 			}, 2000);
 		} catch (err) {
+			if (destroyed || run !== plexRun) {
+				closePlexWindow(win);
+				return;
+			}
 			closePlexWindow(win);
 			failed(err);
 		}

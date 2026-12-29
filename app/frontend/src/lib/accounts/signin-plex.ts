@@ -17,8 +17,11 @@ const TIMEOUT_MS = 9 * 60 * 1000;
 export function plexSignIn(h: PlexHooks): { stop: () => void } {
 	let timer: ReturnType<typeof setInterval> | undefined;
 	let win: Window | null = null;
+	let stopped = false;
 	const stop = () => {
+		stopped = true;
 		clearInterval(timer);
+		timer = undefined;
 		closePlexWindow(win);
 	};
 	void run();
@@ -30,11 +33,20 @@ export function plexSignIn(h: PlexHooks): { stop: () => void } {
 		win = openPlexWindow('plex-sign-in');
 		try {
 			const p = await (setup ? session.setupPlexStart() : session.plexStart());
+			if (stopped) {
+				closePlexWindow(win);
+				return;
+			}
 			sendToPlex(win, p.auth_url);
 			h.waiting(true);
 			const started = Date.now();
 			clearInterval(timer);
 			timer = setInterval(async () => {
+				if (stopped) {
+					clearInterval(timer);
+					timer = undefined;
+					return;
+				}
 				if (Date.now() - started > TIMEOUT_MS) {
 					stop();
 					h.waiting(false);
@@ -43,13 +55,19 @@ export function plexSignIn(h: PlexHooks): { stop: () => void } {
 				}
 				try {
 					const r = await (setup ? session.setupPlexFinish(p.id) : session.plexFinish(p.id));
+					if (stopped) return;
 					if (r === 'waiting') return;
+					stopped = true;
 					clearInterval(timer);
+					timer = undefined;
 					h.waiting(false);
 					closePlexWindow(win);
 					h.done(r);
 				} catch (err) {
+					if (stopped) return;
+					stopped = true;
 					clearInterval(timer);
+					timer = undefined;
 					h.waiting(false);
 					closePlexWindow(win);
 					if (setup && err instanceof ApiError && err.status === 409) void session.load();
@@ -57,6 +75,11 @@ export function plexSignIn(h: PlexHooks): { stop: () => void } {
 				}
 			}, 2000);
 		} catch (err) {
+			if (stopped) {
+				closePlexWindow(win);
+				return;
+			}
+			stopped = true;
 			closePlexWindow(win);
 			if (setup && err instanceof ApiError && err.status === 409) void session.load();
 			h.failed(err);

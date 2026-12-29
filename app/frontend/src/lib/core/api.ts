@@ -61,6 +61,9 @@ const quiet401 = [
 export const KEEP_MOMENT = 1500;
 export const KEEP_MAX = 60_000;
 
+// Maximum number of GET entries held in the per-client shared cache.
+export const SHARED_MAX = 200;
+
 // Boot asks older than this are stale and are ignored.
 export const EARLY_MAX = 30_000;
 
@@ -204,6 +207,23 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 
 	const shared = new Map<string, { p: Promise<unknown>; done: number; keep: number; uses: number }>();
 
+	function pruneShared(now: number) {
+		for (const [k, e] of shared) {
+			if (e.done > 0 && (!e.keep || now - e.done > e.keep)) shared.delete(k);
+		}
+		while (shared.size >= SHARED_MAX) {
+			let victim: string | undefined;
+			for (const [k, e] of shared) {
+				if (e.done > 0) {
+					victim = k;
+					break;
+				}
+			}
+			if (victim === undefined) break;
+			shared.delete(victim);
+		}
+	}
+
 	function start(path: string, entry: { keep: number }): Promise<unknown> {
 		return Promise.resolve().then(() => request<unknown>(path, {}, (res) => (entry.keep = keepFor(res.headers.get('Cache-Control')))));
 	}
@@ -221,6 +241,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 				},
 				() => shared.get(path) === entry && shared.delete(path)
 			);
+			pruneShared(now);
 			shared.set(path, entry);
 			hit = entry;
 		}
@@ -271,6 +292,7 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 		/** Clears the shared answers; addresses starting with one of `keep` stay. */
 		forget: (keep: readonly string[] = []) => {
 			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
+			pruneShared(Date.now());
 			dropEarly();
 		},
 		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */

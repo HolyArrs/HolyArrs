@@ -72,4 +72,19 @@ describe('prefetchQueue', () => {
 		await tick();
 		expect(q.waiting).toBe(0);
 	});
+	it('evicts oldest tracked ids once askedMax is reached', () => {
+		const sent: string[][] = [];
+		const { timers, advance } = fakeTimers();
+		const q = prefetchQueue({ send: async (ids) => (sent.push(ids), []), timers, gatherMs: 10, max: 10, askedMax: 2 });
+		q.add('movie:1');
+		q.add('movie:2');
+		q.add('movie:3');
+		advance(10);
+		expect(sent).toEqual([['movie:1', 'movie:2', 'movie:3']]);
+		// movie:1 was evicted when movie:3 arrived, so it can be queued again; movie:3 is still tracked.
+		q.add('movie:3');
+		q.add('movie:1');
+		advance(10);
+		expect(sent).toEqual([['movie:1', 'movie:2', 'movie:3'], ['movie:1']]);
+	});
 });

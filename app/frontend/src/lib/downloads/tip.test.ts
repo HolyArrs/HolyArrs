@@ -1,4 +1,4 @@
-import { place } from './tip.ts';
+import { place, tip } from './tip.ts';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 const box = (left: number, top: number, width: number, height: number) => ({ left, top, width, height, right: left + width, bottom: top + height }) as DOMRect;
@@ -31,5 +31,22 @@ describe('place', () => {
 		expect(t.style.left).toBe('58px');
 		place(t, box(950, 200, 40, 36), 'right');
 		expect(parseInt(t.style.left)).toBeLessThan(950);
+	});
+});
+
+describe('tip action cleanup', () => {
+	it('removes the keydown Escape listener on destroy', () => {
+		const added: Array<[string, EventListener]> = [];
+		const removed: Array<[string, EventListener]> = [];
+		const node = {
+			addEventListener: (type: string, fn: EventListener) => added.push([type, fn]),
+			removeEventListener: (type: string, fn: EventListener) => removed.push([type, fn])
+		} as unknown as HTMLElement;
+		const handle = tip(node, 'hello');
+		handle.destroy();
+		const addKey = added.find(([type]) => type === 'keydown');
+		const removeKey = removed.find(([type]) => type === 'keydown');
+		expect(addKey).toBeDefined();
+		expect(removeKey?.[1]).toBe(addKey?.[1]);
 	});
 });

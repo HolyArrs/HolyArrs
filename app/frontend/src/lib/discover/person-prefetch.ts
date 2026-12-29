@@ -3,6 +3,7 @@ import { api } from '../core/api.ts';
 
 // A person page opens filled in when the pointer has rested on that person's face: the first page of their filmography is fetched on hover and handed to the page.
 const TTL = 60_000;
+export const PREFETCH_MAX = 50;
 const DWELL = 120;
 const SORT_KEY = 'holyarrs.people.sort';
 const SORTS: FilmSort[] = ['oldest', 'newest', 'popular'];
@@ -28,8 +29,18 @@ export function prefetchPerson(id: string, sort: FilmSort = peopleSort(), now = 
 	const url = firstPageURL(id, sort);
 	const hit = cache.get(url);
 	if (hit && now - hit.at < TTL) return;
+	for (const [k, v] of cache) {
+		if (now - v.at >= TTL) cache.delete(k);
+	}
+	while (cache.size >= PREFETCH_MAX) {
+		const first = cache.keys().next().value;
+		if (first === undefined) break;
+		cache.delete(first);
+	}
 	const answer = api.get<FilmographyPage>(url);
-	answer.catch(() => cache.delete(url));
+	answer.catch(() => {
+		if (cache.get(url)?.answer === answer) cache.delete(url);
+	});
 	cache.set(url, { at: now, answer });
 }
 

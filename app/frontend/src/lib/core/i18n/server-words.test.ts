@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import en from './messages/en/server-lines.json';
 import { lang } from './i18n.svelte.ts';
-import { serverWords } from './server-words.ts';
+import { LINE_CACHE_MAX, serverWords, serverWordsCacheSize } from './server-words.ts';
 
 const start = { value: lang.value, words: lang.words };
 afterEach(() => {
@@ -376,5 +376,13 @@ describe('lazy server-words compilation', () => {
 		freshLang.words = { ...(en as Record<string, string>), 'server.mediaservers.sign-in-as-the-owner-to': 'connectez-vous' };
 		expect(fresh.serverWords('sign in as the owner to manage playback')).toBe('connectez-vous');
 		expect(fresh.isServerWordsBuilt()).toBe(true);
+	});
+
+	it('caps cached translated lines at LINE_CACHE_MAX', () => {
+		speak({});
+		for (let i = 0; i < LINE_CACHE_MAX + 25; i++) {
+			serverWords(`unmatched line ${i}`);
+		}
+		expect(serverWordsCacheSize()).toBe(LINE_CACHE_MAX);
 	});
 });

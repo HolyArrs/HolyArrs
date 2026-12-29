@@ -49,4 +49,43 @@ describe('trailer lookups', () => {
 		await trailerSources('movie', '202', undefined);
 		expect(get.mock.calls.filter((c) => String(c[0]).startsWith('/trailer/movie/202'))).toHaveLength(2);
 	});
+	it('refreshes an expired cached stream instead of reusing the stale URL', async () => {
+		const soon = new Date(Date.now() + 120_000).toISOString();
+		const later = new Date(Date.now() + 600_000).toISOString();
+		let calls = 0;
+		get.mockImplementation((p: string) => {
+			if (!String(p).startsWith('/trailer/movie/505')) return Promise.resolve({});
+			calls++;
+			return Promise.resolve({ type: 'mp4', url: `https://example.invalid/v${calls}.mp4`, expires_at: calls === 1 ? soon : later, key: 'key50500001', audio: true });
+		});
+		const { trailerSources } = await import('./autoplay.svelte.ts');
+		const first = await trailerSources('movie', '505', undefined);
+		expect(first[0]).toMatchObject({ kind: 'direct', url: 'https://example.invalid/v1.mp4' });
+		const realNow = Date.now;
+		Date.now = () => realNow() + 90_000;
+		try {
+			const second = await trailerSources('movie', '505', undefined);
+			expect(second[0]).toMatchObject({ kind: 'direct', url: 'https://example.invalid/v2.mp4' });
+			expect(calls).toBe(2);
+		} finally {
+			Date.now = realNow;
+		}
+	});
+	it('caps cached streams at STREAMS_MAX', async () => {
+		const future = new Date(Date.now() + 600_000).toISOString();
+		get.mockImplementation((p: string) => {
+			const m = String(p).match(/^\/trailer\/movie\/(\d+)/);
+			if (!m) return Promise.resolve({});
+			return Promise.resolve({ type: 'mp4', url: `https://example.invalid/s${m[1]}.mp4`, expires_at: future, key: `key${m[1]}`, audio: true });
+		});
+		const { STREAMS_MAX, trailerSources } = await import('./autoplay.svelte.ts');
+		await trailerSources('movie', '900000', undefined);
+		for (let i = 1; i <= STREAMS_MAX; i++) {
+			await trailerSources('movie', String(900000 + i), undefined);
+		}
+		const before = get.mock.calls.filter((c) => String(c[0]).startsWith('/trailer/movie/900000?')).length;
+		await trailerSources('movie', '900000', undefined);
+		const after = get.mock.calls.filter((c) => String(c[0]).startsWith('/trailer/movie/900000?')).length;
+		expect(after).toBe(before + 1);
+	});
 });

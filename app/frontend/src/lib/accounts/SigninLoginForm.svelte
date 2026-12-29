@@ -5,7 +5,7 @@
 	import { pixelTrail } from './pixel-trail.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import AvatarCrop from './AvatarCrop.svelte';
-	import { tick, untrack } from 'svelte';
+	import { onDestroy, tick, untrack } from 'svelte';
 
 	type Props = {
 		mode: 'setup' | 'code' | 'login';
@@ -89,6 +89,9 @@
 		avatar = null;
 		if (currentPic) avatarGone = true;
 	}
+	onDestroy(() => {
+		if (preview && preview !== currentPic) URL.revokeObjectURL(preview);
+	});
 	function cropped(b: Blob, url: string) {
 		if (preview && preview !== currentPic) URL.revokeObjectURL(preview);
 		avatarGone = false;
