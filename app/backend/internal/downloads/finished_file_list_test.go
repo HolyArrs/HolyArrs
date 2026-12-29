@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -27,7 +28,7 @@ func TestFinishedTorrentForgetsItsEarlierFileList(t *testing.T) {
 		w.exec(t, "UPDATE library_folders SET path = ?", library)
 		w.exec(t, `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('what_to_pick', 'import_size_floors', 'false', '2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}')
 			ON CONFLICT (grp, key) DO UPDATE SET value = excluded.value`)
-		m.SavePath = t.TempDir()
+		m.SavePath, m.Now = t.TempDir(), time.Now // the import reads the real clock
 		im := &importer.Importer{Store: w.s, SavePath: m.SavePath}
 		m.OnFinished = func(ctx context.Context, id int64) {
 			if _, err := im.Import(ctx, id, false, domain.System); err != nil {
@@ -39,7 +40,7 @@ func TestFinishedTorrentForgetsItsEarlierFileList(t *testing.T) {
 			u.addPair(t, save)
 		}
 		eng := &seedEngine{jobs: []Job{{ID: hash, Category: "holyarrs", State: StateDownloading, Detail: "downloading", Progress: 0.5, SavePath: save,
-			ContentPath: filepath.Join(save, "Dune.Part.Tw"), Files: []File{{Name: "Dune.Part.Tw/" + name + ".mkv", Size: 2048}}}}}
+			ContentPath: filepath.Join(save, "Dune.Part.Tw"), Files: []File{{Name: "Dune.Part.Tw/dune.mkv", Size: 2048}}}}}
 		useEngine(m, eng)
 		if _, err := m.SyncOnce(context.Background()); err != nil {
 			t.Fatal(err)
@@ -62,6 +63,10 @@ func TestFinishedTorrentForgetsItsEarlierFileList(t *testing.T) {
 			t.Fatal(err)
 		}
 		if !paired {
+			// The folder may still be filling: only a later try gives the names up.
+			u.wantReason(t, importer.NotPresentYetWhy)
+			m.Now = func() time.Time { return time.Now().Add(lostWait + time.Minute) }
+			u.retry(t)
 			if d := w.download(t, id); len(d.FilesSeen) != 0 {
 				t.Fatalf("kept the earlier names: %+v", d.FilesSeen)
 			}
