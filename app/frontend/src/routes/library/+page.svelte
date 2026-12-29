@@ -254,7 +254,7 @@
 	// A plain /library link opens the kind used last (+page.ts).
 	$effect(() => rememberLibraryKind(kind));
 	// Phones have no side menu: the Movies / TV shows / Music switch sits in the page, as on Explore (#3182).
-	const kindOptions = $derived(shelfKinds((part) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false, !!session.kid).map((k) => ({ value: k as Kind, label: tr(`mediafiles.kinds.${k}`) })));
+	const kindOptions = $derived(shelfKinds((part) => !partOff(part), !!session.kid).map((k) => ({ value: k as Kind, label: tr(`mediafiles.kinds.${k}`) })));
 	let findOpen = $state(false);
 	let sortOpen = $state(false);
 	function setFilter(patch: Partial<FilterState>) {
@@ -730,7 +730,7 @@
 		{#snippet find()}<DlFind bind:term={() => q, setQ} shown={matched} total={kindTotal} searchKey={dlTop.searchKey} placeholder={findWords} note={loaded && !error ? countText : ''} testid="library-find" />{/snippet}
 	</LibraryToolbar>
 	{#if kindOptions.length > 1}
-		<div class="kinds"><SegmentedControl fit options={kindOptions} value={kind} label={tr('mediafiles.toolbar.shelf', { now: kindTitle })} testid="library-kind" onchange={(k) => void goto(to(`/library?kind=${k}`), { reset: false })} /></div>
+		<div class="kinds" class:wait={!partsNow.answer && !partsNow.failed}><SegmentedControl fit options={kindOptions} value={kind} label={tr('mediafiles.libraryCards.types')} testid="library-kind" onchange={(k) => void goto(to(`/library?kind=${k}`), { reset: false })} /></div>
 	{/if}
 	{#if phone}
 		<Sheet bind:open={sortOpen} title={tr('library.page.sortAndFilter')} placement="bottom">{@render sortFilter()}{#snippet footer()}{@render savedFilters(true)}{/snippet}</Sheet>
@@ -792,6 +792,8 @@
 	.library.selecting { padding-bottom: 112px; }
 	/* Only where the side menu gives way to the tab bar. Long names scroll sideways inside the row, never the page. */
 	.kinds { display: none; }
+	/* Until the app knows which parts are on, the row only holds its place: no choice shows that may not be there. */
+	.kinds.wait { visibility: hidden; }
 	@media (max-width: 767px) {
 		.kinds { display: block; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-btn); }
 		.kinds :global(.ui-seg) { display: flex; width: max-content; min-width: 100%; max-width: none; }

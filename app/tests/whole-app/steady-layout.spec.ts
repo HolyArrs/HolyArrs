@@ -96,3 +96,36 @@ test('the phone Library names Movies, TV shows and Music and switches in one tap
 	await expect(kinds).toHaveCount(0);
 	await ctx.close();
 });
+
+test('the phone Library offers only the kinds this person has, and none before it knows', async ({ browser }) => {
+	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+	const page = await ctx.newPage();
+	await signIn(page, owner());
+	type Part = { part: string; on: boolean; hidden_for_you?: boolean };
+	let change: (p: Part) => Part = (p) => p;
+	let answer = () => {};
+	let held = Promise.resolve();
+	await page.route('**/api/v1/parts', async (r) => {
+		const res = await r.fetch();
+		const body = (await res.json()) as { parts: Part[] };
+		await held;
+		await r.fulfill({ response: res, json: { ...body, parts: body.parts.map((p) => change(p)) } });
+	});
+	const kinds = page.getByTestId('library-kind').getByRole('radio');
+	// Music hidden from this person: no Music, and a plain Library link does not open it either.
+	change = (p) => (p.part === 'music' ? { ...p, hidden_for_you: true } : p);
+	await page.goto('/library?kind=movie');
+	await expect(kinds).toHaveText(['Movies', 'TV shows']);
+	await page.evaluate(() => localStorage.setItem('holyarrs.library-last-kind', 'artist'));
+	await page.getByRole('link', { name: 'Library', exact: true }).tap();
+	await expect(page).toHaveURL(/kind=movie/);
+	// Only Movies on: nothing to switch, and nothing flashes while the answer is on its way.
+	change = (p) => (p.part === 'music' || p.part === 'shows' ? { ...p, on: false } : p);
+	held = new Promise<void>((done) => { answer = done; });
+	await page.goto('/library?kind=movie');
+	await expect(page.getByTestId('library-kind')).toBeAttached();
+	await expect(kinds).toHaveCount(0);
+	answer();
+	await expect(page.getByTestId('library-kind')).not.toBeAttached();
+	await ctx.close();
+});
