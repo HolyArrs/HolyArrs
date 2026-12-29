@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -24,6 +25,12 @@ import (
 
 // Import places one download into the library, or only plans it when dryRun is set.
 func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, by domain.Actor) (made *mediafiles.Import, importErr error) {
+	if !dryRun {
+		// Serialize same-download runs before LockFiles so importShow can unlock while unpacking.
+		mu, _ := im.runs.LoadOrStore(downloadID, &sync.Mutex{})
+		mu.(*sync.Mutex).Lock()
+		defer mu.(*sync.Mutex).Unlock()
+	}
 	unlock := im.Store.LockFiles()
 	defer func() { unlock() }()
 	if !dryRun {
@@ -134,13 +141,13 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		if !canImportAlbums {
 			return nil, ErrAlbumImport
 		}
-		return im.importShow(ctx, d, dr, dryRun, by)
+		return im.importShow(ctx, d, dr, dryRun, by, &unlock)
 	}
 	if kind == "show" {
 		if !canImportEpisodes {
 			return nil, ErrEpisodeImport
 		}
-		return im.importShow(ctx, d, dr, dryRun, by)
+		return im.importShow(ctx, d, dr, dryRun, by, &unlock)
 	}
 	if !dryRun && sl.State != mediafiles.SlotDownloading && sl.State != mediafiles.SlotImporting {
 		return nil, fmt.Errorf("slot %d is %s; nothing to import", sl.ID, sl.State)

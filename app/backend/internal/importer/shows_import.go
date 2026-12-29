@@ -11,7 +11,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -21,11 +20,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain.Downloader, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
+func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain.Downloader, dryRun bool, by domain.Actor, unlock *func()) (*mediafiles.Import, error) {
 	if !dryRun {
-		mu, _ := im.runs.LoadOrStore(d.ID, &sync.Mutex{})
-		mu.(*sync.Mutex).Lock()
-		defer mu.(*sync.Mutex).Unlock()
 		if showImportEntered != nil {
 			showImportEntered(d.ID)
 		}
@@ -142,8 +138,11 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, t.names()...)
+	unpacked, cleanup, unpackWhy, err := im.unpackShowRars(ctx, unlock, showUnpackState{d: &d, dr: &dr, slots: &slots, ver: &ver, ti: &ti, lf: &lf, items: &items, verSlots: &verSlots, slotOf: &slotOf, t: &t, itemWhere: itemWhere, args: args, root: root, cands: cands, rules: rules, prior: prior, early: early, dryRun: dryRun})
 	defer cleanup()
+	if err != nil {
+		return nil, err
+	}
 	if !dryRun && !early && len(waiting) == 0 && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
 		return nil, ErrProgramsOnly
 	}
