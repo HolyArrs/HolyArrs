@@ -115,6 +115,8 @@ Show Alerts name the show and episodes, like "In the Library: Copper Valley S01E
 
 **Rescan folder** on a title's **Library** tab looks for new or moved files. Files that fill no episode, or are not the movie's file, show under **Leftover files**. **Match** one by hand, or choose **Leave alone**. Matching keeps the file where it is.
 
+A file left out because of how its season is numbered is linked by a later rescan only when its name has the title of the episode its number points to, for example after you change the show details source.
+
 ## If it does not work
 
 **The scan finds nothing in a folder that has shows.**

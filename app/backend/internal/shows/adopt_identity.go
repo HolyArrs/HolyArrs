@@ -213,6 +213,47 @@ func (x *episodeIndex) matchFile(p releasename.Result, base, order string) fileM
 	return fileMatch{why: why}
 }
 
+// namedAsNumbered says a file name carries, for every episode its own season
+// and episode numbers give, that episode's name and no other's, and that
+// these are the episodes keys. A part number must be there: "Pilot" is not
+// taken for "Pilot (1)".
+func (x *episodeIndex) namedAsNumbered(base string, keys [][2]int) bool {
+	p := releasename.Parse(base, releasename.Hints{Show: true}).Show
+	if p == nil || len(p.Seasons) != 1 || len(keys) == 0 || len(p.Episodes) != len(keys) {
+		return false
+	}
+	names := namesOf(fileTitle(strings.TrimSuffix(base, path.Ext(base))))
+	titles := []nameForm{names.Whole}
+	if len(keys) > 1 {
+		titles = names.parts
+	}
+	if !names.any() || len(titles) != len(keys) {
+		return false
+	}
+	for j, n := range p.Episodes {
+		key := [2]int{p.Seasons[0], n}
+		if !slices.Contains(keys, key) {
+			return false
+		}
+		f, own, others := titles[j], false, false
+		for i, e := range x.names {
+			// The part may be a bare number at the end ("Pilot 1").
+			if !f.Same(e) && (e.Part == 0 || e.Base == "" || f.Plain != e.Base+strconv.Itoa(e.Part)) {
+				continue
+			}
+			if x.key(i) == key && !x.cutFromOther(f, i) {
+				own = true
+			} else {
+				others = true
+			}
+		}
+		if !own || others {
+			return false
+		}
+	}
+	return true
+}
+
 // every is, for each number, the first episode ok takes; nil when any
 // number has none.
 func (x *episodeIndex) every(nums []int, ok func(i, n int) bool) []int {

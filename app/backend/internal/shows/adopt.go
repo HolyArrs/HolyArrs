@@ -604,7 +604,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// While a show's files wait to be placed because the old app numbers
 	// its seasons differently, none is linked by the numbers in its name;
 	// a file noted for that reason never is.
-	notes, oldNumbers, otherwise := map[string]int64{}, map[int64]bool{}, map[int64]bool{}
+	notes, oldNumbers, otherwise, dismissed := map[string]int64{}, map[int64]bool{}, map[int64]bool{}, map[int64]bool{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
 	if err != nil {
@@ -614,8 +614,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		notes[strings.ToLower(f.Path)] = f.ID
 		oldNumbers[f.ID] = f.Reason == seasonsDiffer
 		// Its season is numbered another way: the numbers in its name
-		// never link it.
+		// alone never link it.
 		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
+		dismissed[f.ID] = f.Dismissed
 	}
 	var unknown []library.AdoptVideo
 	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos, showFileNames(sh)...) {
@@ -624,9 +625,12 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		}
 	}
 	n := 0
+	index := newEpisodeIndex(sh)
 	for _, af := range mapEpisodeFiles(unknown, sh, order) {
 		note := notes[strings.ToLower(af.Path)]
-		if otherwise[note] {
+		// The episode list may have changed since, so such a file is tried
+		// again when its episode names say the numbers fit it.
+		if otherwise[note] && (waiting || dismissed[note] || !index.namedAsNumbered(path.Base(af.Path), af.Keys)) {
 			continue
 		}
 		if note == 0 {
@@ -717,6 +721,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 				known[strings.ToLower(af.Path)] = true
 				continue
 			}
+		}
+		if otherwise[note] {
+			continue // not linked, so it keeps its reason
 		}
 		reason := leftoverReason(af, len(slotIDs))
 		if differ {
