@@ -70,7 +70,6 @@ func TestCalendarMissingFileStateParity(t *testing.T) {
 	ctx := context.Background()
 
 	var presentMovie, missingMovie, wantedMovie int64
-	var presentAlbum, missingAlbum int64
 	var lfID, prID int64
 
 	day := time.Date(2026, 6, 15, 0, 0, 0, 0, time.UTC)
@@ -124,7 +123,7 @@ func TestCalendarMissingFileStateParity(t *testing.T) {
 		missingMovie = seedMovie("Missing", "in_library", "missing")
 		wantedMovie = seedMovie("Wanted", "failed", "missing")
 
-		seedArtistAlbum := func(name, fileState string) int64 {
+		seedArtistAlbum := func(name, fileState string) {
 			tid, err := database.Insert(tx, "titles", &mediafiles.Title{
 				Kind: "artist", GateDriver: "none", Name: name, SortName: strings.ToLower(name),
 				Aliases: []string{}, SourceIDs: map[string]string{}, MetadataSource: "musicbrainz",
@@ -160,10 +159,9 @@ func TestCalendarMissingFileStateParity(t *testing.T) {
 			if _, err := database.Insert(tx, "slots", &mediafiles.Slot{ItemID: iid, VersionID: vid, State: "in_library", FileID: fid}, domain.System); err != nil {
 				t.Fatal(err)
 			}
-			return pid
 		}
-		presentAlbum = seedArtistAlbum("Present Album", "present")
-		missingAlbum = seedArtistAlbum("Missing Album", "missing")
+		seedArtistAlbum("Present Album", "present")
+		seedArtistAlbum("Missing Album", "missing")
 		return nil
 	}); err != nil {
 		t.Fatal(err)
@@ -191,8 +189,9 @@ func TestCalendarMissingFileStateParity(t *testing.T) {
 	for _, e := range albEntries {
 		byName[e.Name] = e
 	}
-	_ = presentAlbum
-	_ = missingAlbum
+	if len(byName) != 2 {
+		t.Fatalf("albums on the calendar: %+v, want both", albEntries)
+	}
 	if got := byName["Present Album"].Have; got != 1 {
 		t.Fatalf("Present Album Have = %d, want 1", got)
 	}
