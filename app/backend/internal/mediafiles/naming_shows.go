@@ -131,7 +131,8 @@ var EpisodeDater func(tmdbID string, season int, lang string) []DatedName
 // language, where it has them. Only aired order: the other orders number
 // episodes differently than TMDB's seasons.
 func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
-	if s.TitleLanguage == "" || s.TitleLanguage == "en" || f.TMDB == "" ||
+	id := TrustedTMDB("show", f.TMDB, f.TVDB, f.TVmaze)
+	if s.TitleLanguage == "" || s.TitleLanguage == "en" || id == "" ||
 		(f.Order != OrderAired && f.Order != "") || len(f.Titles) == 0 {
 		return f
 	}
@@ -140,7 +141,7 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 		if EpisodeNamer == nil {
 			return f
 		}
-		names := EpisodeNamer(f.TMDB, f.Season, s.TitleLanguage)
+		names := EpisodeNamer(id, f.Season, s.TitleLanguage)
 		name = func(i int) string {
 			if i < len(f.Episodes) {
 				return names[f.Episodes[i]]
@@ -159,7 +160,7 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 			}
 			season, ok := seasons[n]
 			if !ok {
-				season = EpisodeDater(f.TMDB, n, s.TitleLanguage)
+				season = EpisodeDater(id, n, s.TitleLanguage)
 				seasons[n] = season
 			}
 			return sameEpisodeName(season, f, i)
