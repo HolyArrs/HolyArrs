@@ -47,6 +47,7 @@ func TestHTMLCodesInFeedNames(t *testing.T) {
 func TestPlainAmpersandsInFeeds(t *testing.T) {
 	for in, want := range map[string]string{
 		"Fast & Furious 2009":                   "Fast & Furious 2009",
+		"Tom &#1f; 2013":                        "Tom &#1f; 2013",
 		"Fast &amp; Furious 2009":               "Fast & Furious 2009",
 		"<![CDATA[Fast & Furious &amp; 2009]]>": "Fast & Furious &amp; 2009",
 		"Tom &nosuchcode; 2013":                 "Tom &nosuchcode; 2013",

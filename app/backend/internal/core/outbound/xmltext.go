@@ -63,7 +63,7 @@ func UnmarshalNamesXML(b []byte, v any) error { return NamesXML(b).Decode(v) }
 
 // xmlAmp is a "&" with the code it starts, if any; a CDATA part is matched
 // whole, as "&" is plain text in there.
-var xmlAmp = regexp.MustCompile(`(?s)<!\[CDATA\[.*?\]\]>|&(?:#x?[0-9a-fA-F]+;|[a-zA-Z][a-zA-Z0-9]*;)?`)
+var xmlAmp = regexp.MustCompile(`(?s)<!\[CDATA\[.*?\]\]>|&(?:#[0-9]+;|#x[0-9a-fA-F]+;|[a-zA-Z][a-zA-Z0-9]*;)?`)
 
 // NamesXML reads a list of release names. HTML codes XML does not know
 // ("&agrave;") are read, and a "&" that starts no code ("Fast & Furious") is
