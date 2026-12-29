@@ -250,7 +250,7 @@ func TestAvistazOddRows(t *testing.T) {
 	if got, err := parseAvistaz("TokenSite", []byte(`{"data":[]}`)); err != nil || len(got) != 0 {
 		t.Fatal(got, err)
 	}
-	for body, want := range map[string]string{`{"message":"Site closed"}`: "TokenSite says: Site closed", `<html>hi</html>`: "not its result list", ``: "not its result list", `{"data":{}}`: "not its result list", `{"data":[1,2]}`: "not its result list"} {
+	for body, want := range map[string]string{`{"message":"Site closed"}`: "TokenSite says: Site closed", `<html>hi</html>`: "not its result list", ``: "not its result list", `{"data":{}}`: "not its result list", `{"data":[{"name":"Renamed","link":"x"}]}`: "not its result list", `{"data":[1,2]}`: "not its result list"} {
 		if _, err := parseAvistaz("TokenSite", []byte(body)); !isKind(err, KindBroken) || !strings.Contains(err.Error(), want) {
 			t.Fatalf("%s: %v", body, err)
 		}
@@ -270,24 +270,25 @@ func TestAvistazAsks(t *testing.T) {
 		q    Query
 		want []string
 	}{
-		"newest":          {Query{feed: true}, []string{"type=0"}},
-		"newest shows":    {Query{feed: true, Categories: []int{5000, 5040}}, []string{"type=2"}},
-		"newest two":      {Query{feed: true, Categories: []int{2000, 5000}}, []string{"type=0"}},
-		"movie":           {Query{Title: "Film", Year: 2001, IMDb: "tt0012345", TMDb: 5}, []string{"imdb=tt0012345&type=1", "search=Film+2001&type=1"}},
-		"movie by tmdb":   {Query{Title: "Film", TMDb: 5}, []string{"tmdb=5&type=1", "search=Film&type=1"}},
-		"no title":        {Query{TMDb: 5}, []string{"tmdb=5&type=1"}},
-		"album":           {Query{Music: true, Artist: "AC/DC", Album: "Back"}, []string{"search=AC+DC+Back&type=3"}},
-		"later season":    {show(2, "3"), []string{"imdb=tt0012345&search=S02E03&type=2", "search=Some+Drama+S02E03&type=2"}},
-		"first season":    {show(1, "323"), []string{"imdb=tt0012345&search=S01E323&type=2", "imdb=tt0012345&search=E323&type=2", "search=Some+Drama+E323&type=2"}},
-		"first, by name":  {named(show(1, "5")), []string{"search=Some+Drama+S01E05&type=2", "search=Some+Drama+E05&type=2"}},
-		"first, a pack":   {show(1, ""), []string{"imdb=tt0012345&search=S01&type=2", "search=Some+Drama+S01&type=2"}},
-		"later pack":      {show(2, ""), []string{"imdb=tt0012345&search=S02&type=2", "search=Some+Drama+S02&type=2"}},
-		"special":         {show(0, "2"), []string{"imdb=tt0012345&search=S00E02&type=2", "imdb=tt0012345&type=2", "search=Some+Drama&type=2"}},
-		"nameless":        {Query{Title: "", TV: true, Season: 1, Episode: "2"}, nil},
-		"daily":           {show(2024, "05/12"), []string{"search=Some+Drama+2024+05+12&type=2"}},
-		"by other number": {Query{Title: "Some Drama", TV: true, TVDB: 6, Season: 3, Episode: "4", Words: "88"}, []string{"search=Some+Drama+88&type=2"}},
-		"last try":        {Query{Title: "Some Drama 88", TV: true, TVDB: 6, byName: true, running: 88}, []string{"search=Some+Drama+88&type=2"}},
-		"tvdb only":       {Query{Title: "Some Drama", TV: true, TVDB: 6, Season: 2}, []string{"search=S02&tvdb=6&type=2", "search=Some+Drama+S02&type=2"}},
+		"newest":           {Query{feed: true}, []string{"type=0"}},
+		"newest shows":     {Query{feed: true, Categories: []int{5000, 5040}}, []string{"type=2"}},
+		"newest two":       {Query{feed: true, Categories: []int{2000, 5000}}, []string{"type=0"}},
+		"movie":            {Query{Title: "Film", Year: 2001, IMDb: "tt0012345", TMDb: 5}, []string{"imdb=tt0012345&type=1", "search=Film+2001&type=1"}},
+		"movie by tmdb":    {Query{Title: "Film", TMDb: 5}, []string{"tmdb=5&type=1", "search=Film&type=1"}},
+		"no title":         {Query{TMDb: 5}, []string{"tmdb=5&type=1"}},
+		"album":            {Query{Music: true, Artist: "AC/DC", Album: "Back"}, []string{"search=AC+DC+Back&type=3"}},
+		"later season":     {show(2, "3"), []string{"imdb=tt0012345&search=S02E03&type=2", "search=Some+Drama+S02E03&type=2"}},
+		"first season":     {show(1, "323"), []string{"imdb=tt0012345&search=S01E323&type=2", "imdb=tt0012345&search=E323&type=2", "search=Some+Drama+E323&type=2"}},
+		"special, by name": {named(show(0, "2")), []string{"search=Some+Drama+S00E02&type=2", "search=Some+Drama&type=2"}},
+		"first, by name":   {named(show(1, "5")), []string{"search=Some+Drama+S01E05&type=2", "search=Some+Drama+E05&type=2"}},
+		"first, a pack":    {show(1, ""), []string{"imdb=tt0012345&search=S01&type=2", "search=Some+Drama+S01&type=2"}},
+		"later pack":       {show(2, ""), []string{"imdb=tt0012345&search=S02&type=2", "search=Some+Drama+S02&type=2"}},
+		"special":          {show(0, "2"), []string{"imdb=tt0012345&search=S00E02&type=2", "imdb=tt0012345&type=2", "search=Some+Drama+S00E02&type=2"}},
+		"nameless":         {Query{Title: "", TV: true, Season: 1, Episode: "2"}, nil},
+		"daily":            {show(2024, "05/12"), []string{"search=Some+Drama+2024+05+12&type=2"}},
+		"by other number":  {Query{Title: "Some Drama", TV: true, TVDB: 6, Season: 3, Episode: "4", Words: "88"}, []string{"search=Some+Drama+88&type=2"}},
+		"last try":         {Query{Title: "Some Drama 88", TV: true, TVDB: 6, byName: true, running: 88}, []string{"search=Some+Drama+88&type=2"}},
+		"tvdb only":        {Query{Title: "Some Drama", TV: true, TVDB: 6, Season: 2}, []string{"search=S02&tvdb=6&type=2", "search=Some+Drama+S02&type=2"}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			g, s := avistazRig(t)
@@ -300,7 +301,7 @@ func TestAvistazAsks(t *testing.T) {
 				return
 			}
 			// A site whose whole newest list is not there is at another address.
-			if whole := c.want[0] == "type=0"; len(items) != 0 || whole != isKind(err, KindBroken) || !whole && err != nil {
+			if whole := c.q.feed; len(items) != 0 || whole != isKind(err, KindBroken) || !whole && err != nil {
 				t.Fatal(items, err)
 			}
 			var got []string
@@ -399,18 +400,40 @@ func TestAvistazAnswerNamingItsPath(t *testing.T) {
 
 // A search refused right after a good sign-in says the site's reason too.
 func TestAvistazSearchRefusedSaysWhy(t *testing.T) {
-	g, s := avistazRig(t)
-	s.set(func() {
-		s.answer = func(w http.ResponseWriter) {
-			w.WriteHeader(http.StatusForbidden)
-			fmt.Fprintf(w, `{"message":"Your rank is too low %s made-up-session-1"}`, madeUpPin)
+	for _, status := range []int{http.StatusForbidden, http.StatusPreconditionFailed} {
+		g, s := avistazRig(t)
+		s.set(func() {
+			s.answer = func(w http.ResponseWriter) {
+				w.WriteHeader(status)
+				fmt.Fprintf(w, `{"message":"Your rank is too low %s made-up-session-1"}`, madeUpPin)
+			}
+		})
+		err := g.search()
+		if !loginRefused(err) || !strings.Contains(err.Error(), "TokenSite refused the sign-in: Your rank is too low") {
+			t.Fatal(status, err)
 		}
-	})
-	err := g.search()
-	if !loginRefused(err) || !strings.Contains(err.Error(), "TokenSite refused the sign-in: Your rank is too low") {
-		t.Fatal(err)
+		g.clean(err.Error())
 	}
-	g.clean(err.Error())
+}
+
+// "E01-E16" holds a whole season but reads as episode 1, so only a person who
+// sees the name gets it.
+func TestAvistazEpisodeRangeIsForAPerson(t *testing.T) {
+	g, s := avistazRig(t)
+	q := Query{Title: "Some Drama", TV: true, Season: 1, Episode: "1"}
+	for name, kept := range map[string]bool{"Some.Drama.E01-E16.1080p.WEB-DL-X": false, "Some Drama E01-16.END 1080p-X": false, "Some.Drama.E01~E16.1080p-X": false,
+		"Some.Drama.S01E01-E02.1080p-X": true, "Some.Drama.E01.1080p.WEB-DL-X": true, "Some.Drama.E01-NEXT.1080p-X": true, "Some.Drama.E01-1080p-X": true} {
+		s.set(func() { s.list = func(url.Values) string { return avistazAnswer(name) } })
+		q.hand = false
+		got, err := g.client(false).Search(context.Background(), q)
+		if err != nil || (len(got) > 0) != kept {
+			t.Errorf("%s: %d kept, %v", name, len(got), err)
+		}
+		q.hand = true
+		if got, err := g.client(false).Search(context.Background(), q); err != nil || len(got) != 1 {
+			t.Errorf("%s by hand: %d kept, %v", name, len(got), err)
+		}
+	}
 }
 
 // A cookie can't sign in to a token API, so it is neither offered nor taken.

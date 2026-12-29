@@ -580,7 +580,7 @@ func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.
 		switch card.SignIn.Type {
 		case "password":
 			if card.Uses == siteAvistaz {
-				return nil, nil // these sites hand out files by the link alone
+				return nil, nil // Prowlarr and Jackett fetch these files by the link alone; not yet confirmed with an account
 			}
 			if passwordLogin(src) {
 				return passwordFileHeader(ctx, card, src, sec)

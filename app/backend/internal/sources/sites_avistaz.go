@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -100,6 +102,10 @@ func jsonReason(body []byte) string {
 	return string(r[:min(len(r), 1000)])
 }
 
+// episodeRange is a season named by its episodes alone ("E01-E16"). It reads
+// as its first episode, so an automatic search would take a whole season for one.
+var episodeRange = regexp.MustCompile(`(?i)\bE\d{1,4}[ ._]?[-~][ ._]?E?\d{1,3}\b`)
+
 // avistazAsk searches with the token, one ask after the other until one finds
 // something.
 func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, q Query, session string) ([]Item, error) {
@@ -118,18 +124,21 @@ func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, 
 		v.Set("limit", "50")
 		raw, err := c.send(ctx, http.MethodGet, base+avistazAPI+"torrents?"+v.Encode(), nil, head)
 		switch se := (*Error)(nil); {
-		case avistazStatus(err, http.StatusNotFound) && errors.As(err, &se) && !se.page && v.Get("type") != "0":
-			// How these sites say that nothing was found. A web page or a site
-			// with nothing at all means the API isn't at this address.
+		case avistazStatus(err, http.StatusNotFound) && errors.As(err, &se) && !se.page && !q.feed:
+			// How these sites say that nothing was found. A web page or no
+			// newest list at all means the API isn't at this address.
 			continue
 		case avistazStatus(err, http.StatusPreconditionFailed):
-			return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " asks to sign in again"}
+			return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " asks to sign in again", reason: siteReason(err)}
 		case err != nil:
 			return nil, err
 		}
 		items, err := parseAvistaz(card.Name, raw)
 		if se := (*Error)(nil); errors.As(err, &se) {
 			se.Msg = c.siteWords(withoutSession(se.Msg, session))
+		}
+		if !q.hand {
+			items = slices.DeleteFunc(items, func(it Item) bool { return episodeRange.MatchString(it.Title) })
 		}
 		if err != nil || len(items) > 0 {
 			return items, err
@@ -198,11 +207,17 @@ func avistazAsks(q Query) []url.Values {
 		}
 	}
 	name := siteText(q)
+	if special != "" {
+		name += " " + special
+	}
 	if !q.Music && textQuery(Query{Title: q.Title}) == "" {
 		name = "" // a number or a year alone names nothing
 	}
 	if name != "" && (!byID || noSeason == "") {
 		add(name, false)
+	}
+	if name != "" && special != "" && !byID {
+		add(strings.TrimSuffix(name, " "+special), false)
 	}
 	if name != "" && noSeason != "" {
 		add(strings.TrimSuffix(name, number)+noSeason, false)
@@ -258,13 +273,11 @@ func parseAvistaz(name string, body []byte) ([]Item, error) {
 		return nil, unread
 	}
 	out := make([]Item, 0, len(a.Data))
-	read := len(a.Data) == 0
 	for _, raw := range a.Data {
 		var x avistazRow
 		if json.Unmarshal(raw, &x) != nil {
 			continue
 		}
-		read = true
 		it := Item{Title: strings.TrimSpace(x.FileName), Link: x.Download, InfoURL: webLink(x.URL), GUID: x.URL, Protocol: "torrent",
 			Size: x.Size.num(), Files: int(x.Files.num()), Seeders: x.Seeders.count(), DoubleUpload: x.UpCount.num() >= 2}
 		if it.Title == "" {
@@ -309,7 +322,7 @@ func parseAvistaz(name string, body []byte) ([]Item, error) {
 		}
 		out = append(out, it)
 	}
-	if !read {
+	if len(out) == 0 && len(a.Data) > 0 {
 		return nil, unread
 	}
 	return out, nil
