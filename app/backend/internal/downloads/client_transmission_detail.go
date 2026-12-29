@@ -89,6 +89,8 @@ func (tr *Transmission) TorrentFiles(ctx context.Context, id string) ([]TorrentF
 				row.Priority = 0
 			case s.Priority > 0:
 				row.Priority = 6
+			case s.Priority < 0:
+				row.Priority = -1
 			}
 		}
 		out = append(out, row)
@@ -111,8 +113,8 @@ func (tr *Transmission) Peers(ctx context.Context, id string) ([]Peer, error) {
 	return out, nil
 }
 
-// Trackers lists a torrent's trackers. They carry no Ref: nothing here can
-// edit them.
+// Trackers lists a torrent's trackers. Ref tells two trackers of one site
+// apart; nothing here can edit them.
 func (tr *Transmission) Trackers(ctx context.Context, id string) ([]Tracker, error) {
 	t, err := tr.detail(ctx, id, "trackerStats")
 	if err != nil {
@@ -121,7 +123,7 @@ func (tr *Transmission) Trackers(ctx context.Context, id string) ([]Tracker, err
 	now := time.Now().Unix()
 	out := make([]Tracker, 0, len(t.Trackers))
 	for _, s := range t.Trackers {
-		row := Tracker{URL: trackerHost(s.Announce), Tier: s.Tier, Status: s.status(), Seeds: max(0, s.Seeds), Peers: max(0, s.Peers)}
+		row := Tracker{URL: trackerHost(s.Announce), Tier: s.Tier, Status: s.status(), Seeds: max(-1, s.Seeds), Peers: max(-1, s.Peers), Ref: trackerRef(s.Announce)}
 		if !s.Succeeded {
 			row.Message = redactURLs(s.Result)
 		}

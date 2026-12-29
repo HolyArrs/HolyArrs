@@ -276,6 +276,35 @@ test('Seeding rules: the sheet opens from the details, sets a ratio and saves it
 	await expect(pane()).toBeHidden();
 });
 
+// A padded torrent has two files of one name, and a torrent can have two trackers of one site in one tier (#3348).
+test('two files, trackers or peers that read the same are all shown', async () => {
+	const file = (index: number, name: string) => ({ index, name, size: 100, progress: 0.5, priority: 1 });
+	const tracker = (ref: string, message: string) => ({ url: 'https://one.example', tier: 0, status: 'not_working', message, seeds: -1, peers: -1, next_check: 60, ref });
+	const peer = { address: '192.0.2.9:51413', client: 'Test', progress: 1, speed: 0, up_speed: 0, country: '' };
+	await page.route('**/api/v1/**/files', (r) => r.fulfill({ json: { files: [file(0, 'Pack/a.mkv'), file(1, 'Pack/.pad/6384'), file(2, 'Pack/b.mkv'), file(3, 'Pack/.pad/6384')] } }));
+	await page.route('**/api/v1/**/swarm', (r) => r.fulfill({ json: { trackers: [tracker('t1', 'Not registered'), tracker('t2', 'Too many requests')], peers: [peer, peer] } }));
+	const r = iron();
+	await openRow(r);
+	await pane().getByRole('tab', { name: 'Files' }).click();
+	await expect(pane().getByTestId('dl-filerow').filter({ hasText: '6384' })).toHaveCount(2);
+	await pane().getByRole('tab', { name: 'Peers' }).click();
+	await expect(pane().getByTestId('dl-peerrow')).toHaveCount(2);
+	await pane().getByRole('tab', { name: 'Trackers' }).click();
+	const trackers = pane().getByTestId('dl-trackerrow');
+	await expect(trackers).toHaveCount(2);
+	await trackers.first().click();
+	await expect(pane().locator('[data-testid="dl-trackerrow"].sel')).toHaveCount(1);
+	// A phone scrolls the table sideways, and the name is still readable.
+	await page.setViewportSize({ width: 375, height: 812 });
+	await expect.poll(() => trackers.first().locator('.c-name .fn').evaluate((el) => el.clientWidth)).toBeGreaterThan(120);
+	await page.setViewportSize({ width: 1280, height: 720 });
+	await page.unroute('**/api/v1/**/files');
+	await page.unroute('**/api/v1/**/swarm');
+	await r.getByTestId('dl-line').focus();
+	await page.keyboard.press('Escape');
+	await expect(pane()).toBeHidden();
+});
+
 test('Remove asks first, starts from the settings and can block the release and search again', async () => {
 	const r = iron();
 	await removeFromMenu(r);

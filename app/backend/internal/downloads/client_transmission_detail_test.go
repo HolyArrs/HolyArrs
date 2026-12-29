@@ -77,7 +77,7 @@ func TestTransmissionReadsFilesPeersAndTrackers(t *testing.T) {
 				{Index: 0, Name: "Show.S01/a.mkv", Size: 200, Progress: 0.25, Priority: 1},
 				{Index: 1, Name: "Show.S01/b.mkv", Size: 100, Progress: 1, Priority: 6},
 				{Index: 2, Name: "Show.S01/c.mkv", Size: 100, Progress: 0, Priority: 0},
-				{Index: 3, Name: "Show.S01/empty.txt", Size: 0, Progress: 1, Priority: 1},
+				{Index: 3, Name: "Show.S01/empty.txt", Size: 0, Progress: 1, Priority: -1},
 			}
 			if !reflect.DeepEqual(files, wantFiles) {
 				t.Errorf("files %+v", files)
@@ -111,7 +111,7 @@ func TestTransmissionReadsFilesPeersAndTrackers(t *testing.T) {
 					t.Errorf("tracker %d asks again in %d seconds", i, got.NextCheck)
 				}
 			}
-			if trackers[0].Seeds != 12 || trackers[0].Peers != 3 || trackers[0].Message != "" || trackers[1].Seeds != 0 || trackers[1].Peers != 0 {
+			if trackers[0].Seeds != 12 || trackers[0].Peers != 3 || trackers[0].Message != "" || trackers[1].Seeds != -1 || trackers[1].Peers != -1 {
 				t.Errorf("counts %+v", trackers[:2])
 			}
 			if !strings.HasPrefix(trackers[2].Message, "Unregistered torrent") {
@@ -130,6 +130,39 @@ func TestTransmissionReadsFilesPeersAndTrackers(t *testing.T) {
 				t.Errorf("an unknown torrent: %v", err)
 			}
 		})
+	}
+}
+
+// Two trackers of one site in one tier are told apart, and the log keeps a
+// line only when one of them says something new.
+func TestTransmissionTrackersOfOneSite(t *testing.T) {
+	c, f := newTransmissionHarness(t, true)
+	stat := func(announce, said string) map[string]any {
+		return map[string]any{"tier": 0, "announce": announce, "announce_state": 1, "has_announced": true, "last_announce_result": said, "seeder_count": -1, "leecher_count": -1}
+	}
+	first := stat("https://one.example/s3cretkey/announce", "Not registered")
+	second := stat("https://one.example/other/announce", "Too many requests")
+	f.items[transmissionDetailHash] = map[string]any{"hash_string": transmissionDetailHash, "labels": []string{"holyarrs"}, "tracker_stats": []any{first, second}}
+	read := func() []Tracker {
+		t.Helper()
+		ts, err := c.engine.(TorrentReader).Trackers(context.Background(), transmissionDetailHash)
+		if err != nil || len(ts) != 2 {
+			t.Fatalf("trackers %+v %v", ts, err)
+		}
+		return ts
+	}
+	ts := read()
+	if ts[0].Ref == "" || ts[0].Ref == ts[1].Ref || strings.Contains(ts[0].Ref, "s3cretkey") {
+		t.Errorf("the two trackers cannot be told apart: %+v", ts)
+	}
+	_, seen := trackerLines(nil, ts)
+	lines, seen := trackerLines(seen, read())
+	if len(lines) != 0 {
+		t.Errorf("nothing changed, but the log got %+v", lines)
+	}
+	second["last_announce_result"] = "Banned"
+	if lines, _ = trackerLines(seen, read()); len(lines) != 1 || lines[0].Summary != "one.example: Banned" {
+		t.Errorf("one tracker changed, but the log got %+v", lines)
 	}
 }
 
