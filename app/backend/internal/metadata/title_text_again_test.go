@@ -145,6 +145,9 @@ func TestOldKeptNameServerDown(t *testing.T) {
 	p.mu.Lock()
 	p.againAfter = time.Time{}
 	p.mu.Unlock()
+	p.hold.mu.Lock()
+	p.hold.until = time.Time{} // the server's own "wait" is over too
+	p.hold.mu.Unlock()
 	p.KeptTexts(ctx, refs, "fr")
 	waitIdle(t, p)
 	got := p.KeptTexts(ctx, refs, "fr")
