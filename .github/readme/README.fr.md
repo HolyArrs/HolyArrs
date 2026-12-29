@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: les séries qui portent le même nom sont maintenant distinguées.** Un film en deux fichiers attend dans « À examiner » au lieu d'être importé à moitié, les téléchargements des plugins sont retirés après l'import, et toutes les pages des Paramètres ont le même style. [Quoi de neuf](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: chacun peut avoir ses propres clés API.** Les Règles de qualité peuvent noter le freeleech et les autres marqueurs d'indexeur, les onglets de détails de Transmission fonctionnent de nouveau et les films français gardent leurs titres français. [Quoi de neuf](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note de ton HolyArrs vient d'un serveur que je fais tourner et que je paie moi-même, pour qu'il reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée film un peu meilleure, un sponsor garde la lumière allumée pour nous tous 💛
 >

@@ -502,12 +502,13 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 
 ### An action on a title
 
-Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
+Add `on_titles` (any of `movie`, `show` and `episode`) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
 
 - Only people who may open the page see the entry: the owner, plus whoever the owner chose for that page.
 - The same page can still be opened without a title, so handle a missing `title_id`.
 - Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
-- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
+- With `episode`, the page is also in the menu of each episode on a show's page, which only people who manage the library have. Its address then has the show's `title_id`, `kind=episode`, the `episode_id`, and one `file_id` for each file of that episode (none when it has no file, 20 at most): `title_id=123&kind=episode&episode_id=4567&file_id=890`. `title_id` is the show's there, so check `kind`. One file can hold several episodes, and an episode with several Versions can have a file for each. HolyArrs may have marked a file as missing: `GET /api/v1/titles/{id}/episodes` (`library.read`) says so with `file_missing` in the episode's `slots`.
+- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it. HolyArrs before 1.4.24 also refuses a list with `episode` in it, so send it again without that word first.
 
 ### A place in the sidebar
 
@@ -535,7 +536,7 @@ HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` 
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
-- The page's address lasts 10 minutes. Its files load only while the person who opened the page is signed in and may still open it.
+- The page's files keep loading for as long as the page stays open in HolyArrs. After the device slept or HolyArrs restarted, they load again within about a minute, so try a failed file again. A tab hidden for more than a day pauses until it is shown again. The address ends 10 minutes after the page is closed. Its files load only while the person who opened the page is signed in and may still open it.
 - All your pages share their files, except that the `file` of a page loads only for people who may open that page. If your page links to another of your pages, expect that some people can't open it.
 
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.

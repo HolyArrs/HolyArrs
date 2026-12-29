@@ -279,7 +279,7 @@ func (r *RTorrent) Add(ctx context.Context, req AddRequest) (string, error) {
 		expected, method, payload = h, "load.raw_start", b
 	}
 	if req.Skip[expected] {
-		return "", errors.New("the torrent belongs to another download")
+		return "", torrentTaken{expected}
 	}
 	if j, err := r.Get(ctx, expected); err == nil {
 		if !labelIs(j.Category, req.Category) {

@@ -496,6 +496,7 @@
 	"library.tidy.whyExists": "{path} is already there",
 	"library.tidy.whyTwo": "Two files would get the name {path}",
 	"library.tidy.whyHasMovie": "The folder {path} already has a movie in it",
+	"library.tidy.whyNoMovie": "Looks like a trailer, sample or extra, and its movie is not a loose file here",
 	"library.tidy.unmatched": "No year in the file name, left as they are: {n}",
 	"library.tidy.move": "Move files",
 	"library.tidy.cancel": "Cancel",

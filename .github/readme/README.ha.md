@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Masu ba da tallafi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: ana bambance shirye-shirye masu suna iri ɗaya.** Fim ɗin da ya zo a fayiloli biyu yana jira a shafin A duba maimakon ya shiga rabi, ana cire saukewar plugins bayan an shigo da su, kuma kowane shafin Saituna yana da kamanni iri ɗaya. [Ku ga abin da ke sabo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: kowa zai iya samun mabuɗan API nasa.** Ƙa'idojin inganci na iya ba freeleech da sauran alamomin indexer maki, shafukan cikakken bayani na Transmission sun sake aiki, kuma fina-finan Faransanci suna riƙe sunayensu na Faransanci. [Ku ga abin da ke sabo](https://holyarrs.com/whats-new/)
 
 > Kowace fosta, kowane trailer da kowane maki a HolyArrs ɗinku na zuwa ne daga sabar da nake gudanarwa kuma nake biyan kuɗinta da kaina, don kowa ya ci gaba da amfani da ita kyauta. Idan HolyArrs ta ƙara wa daren kallon fim ɗinku daɗi, tallafinku zai taimaka sabar ta ci gaba da aiki domin mu duka 💛
 >

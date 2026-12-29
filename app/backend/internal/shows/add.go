@@ -276,7 +276,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	}
 	var copies map[[2]int]mediafiles.ServerCopy
 	if opt.UpgradeOverServer {
-		if copies, err = mediafiles.ServerCopies(ctx, db, "show", sh.IDs); err != nil {
+		if copies, err = mediafiles.ServerCopies(ctx, db, "show", mediafiles.Title{Kind: "show", SourceIDs: sh.IDs}.TrustedIDs()); err != nil {
 			return 0, 0, err
 		}
 	}

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: Serien mit gleichem Namen werden unterschieden.** Ein Film in zwei Dateien wartet jetzt unter Prüfen, statt nur zur Hälfte zu landen, Downloads von Plugins werden nach dem Import entfernt, und alle Seiten der Einstellungen sehen gleich aus. [Was ist neu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: Alle können eigene API-Schlüssel haben.** Qualitätsregeln können Freeleech und andere Indexer-Flags bewerten, die Detail-Tabs für Transmission funktionieren wieder, und französische Filme behalten ihre französischen Titel. [Was ist neu](https://holyarrs.com/whats-new/)
 
 > Jedes Poster, jeder Trailer und jede Bewertung in deinem HolyArrs kommt von einem Server, den ich selbst betreibe und bezahle, damit es für alle kostenlos bleibt. Wenn HolyArrs deinen Filmabend ein bisschen schöner gemacht hat, hält ein Sponsoring für uns alle das Licht an 💛
 >

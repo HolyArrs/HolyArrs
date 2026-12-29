@@ -94,12 +94,13 @@
 		{:else}
 			{@const detail = statusDetail(r, importOf.get(r.id))}
 			{@const tn = detail === t('downloads.detail.filesGone') ? 'held' : barTone(r)}
-			{@const more = detail || statusHint(r)}
 			{@const why = problem(r)}
+			<!-- A Review row's reason says it all; the tooltip adds only what the Downloader said went wrong. -->
+			{@const more = why?.said ? (why.text === 'import blocked' ? '' : t(PROBLEM_KEY[why.text])) : detail || statusHint(r)}
 			<!-- The line shows the problem, else the queue place, else the current step. -->
 			{@const line = why ? '' : stageOf(r) === 'queued' && r.queue_pos ? (r.queue_pos === 1 ? t('downloads.row.nextInLine') : t('downloads.row.inLine', { ordinal: cols.ordinal(r.queue_pos) })) : stepLine(r, detail)}
-			{@const under = why?.text || line}
-			<span class="st {tn}" class:ph class:two={!!under} data-col="status" title={[statusWord(r), under, more.toLowerCase() === under.toLowerCase() ? '' : more].filter(Boolean).join(' · ')}><span class="dot" aria-hidden="true"></span><span class="tx"><span class="sw">{statusWord(r)}</span>{#if why}<span class="why" data-testid="dl-why">{PROBLEM_KEY[why.text] ? t(PROBLEM_KEY[why.text]) : why.text.charAt(0).toUpperCase() + why.text.slice(1)}</span>{:else if line}<span class="why" data-testid={stageOf(r) === 'queued' ? 'dl-in-line' : 'dl-step'}>{line}</span>{/if}</span></span>
+			{@const under = why?.said || why?.text || line}
+			<span class="st {tn}" class:ph class:two={!!under} data-col="status" title={[statusWord(r), under, more.toLowerCase() === under.toLowerCase() ? '' : more].filter(Boolean).join(' · ')}><span class="dot" aria-hidden="true"></span><span class="tx"><span class="sw">{statusWord(r)}</span>{#if why}<span class="why" data-testid="dl-why">{why.said ? why.said : PROBLEM_KEY[why.text] ? t(PROBLEM_KEY[why.text]) : why.text.charAt(0).toUpperCase() + why.text.slice(1)}</span>{:else if line}<span class="why" data-testid={stageOf(r) === 'queued' ? 'dl-in-line' : 'dl-step'}>{line}</span>{/if}</span></span>
 		{/if}
 	{:else if id === 'size'}
 		<span class="num" class:ph data-col="size">{r.size ? bytes(r.size) : dash}</span>
@@ -194,7 +195,7 @@
 	.prg.bad i { background: var(--text-muted); opacity: 0.3; }
 	.bl { position: relative; overflow: hidden; text-overflow: ellipsis; }
 	.bl { font-weight: 600; text-shadow: 0 0 3px var(--surface-1); }
-	.st { display: flex; align-items: center; gap: 6px; min-width: 0; max-height: 100%; overflow: hidden; font: var(--t-footnote); } /* Never taller than its row: the list draws rows at one fixed height. */
+	.st { display: flex; align-items: center; gap: 6px; min-width: 0; max-height: 100%; overflow: hidden; font: var(--t-footnote); } /* Never taller than its row, so a status does not change how high the row is. */
 	.st .tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 	.st .sw { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.st .why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; white-space: normal; } /* A long reason stays in its row: two lines, the full text in the cell's title. */
@@ -249,6 +250,8 @@
 	.drow.sel > .dline:hover { background: var(--surface-1); }
 	.drow { animation: rowin var(--dur) var(--ease-out) backwards; }
 	:global(.dlrows):global(.vw) .drow { animation: none; }
+	/* The windowed list keeps its own place when a row above turns out higher than counted. */
+	:global(.dlrows):global(.vw) { overflow-anchor: none; }
 	.st { gap: 8px; }
 	.prg { height: 16px; padding: 0 8px; border-radius: var(--r-pill); font-size: 10px; line-height: 16px; }
 	.bin { border-radius: var(--r-sm); }

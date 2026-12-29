@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsoroj"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: serioj kun la sama nomo nun estas distingataj.** Filmo en du dosieroj atendas en Kontrolenda anstataŭ eniri duona, elŝutoj de kromprogramoj estas forigataj post importado, kaj ĉiu paĝo de Agordoj aspektas same. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: ĉiu povas havi siajn proprajn API-ŝlosilojn.** Kvalitreguloj povas poentadi freeleech kaj aliajn markojn de indeksiloj, la detalaj langetoj de Transmission denove funkcias, kaj francaj filmoj konservas siajn francajn titolojn. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
 
 > Ĉiu afiŝo, filmanonco kaj takso en via HolyArrs venas el servilo, kiun mi mem prizorgas kaj pagas, por ke ĝi restu senpaga por ĉiuj. Se HolyArrs iom plibeligis vian filmvesperon, via sponsorado helpas, ke la lumoj ne estingiĝu por ni ĉiuj 💛
 >

@@ -451,6 +451,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
+	s.refuseFake(ctx, set.ti, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	mediafiles.Rank(rels, vs, set.pr.Body)
 	return rels, vs
@@ -630,6 +631,9 @@ func joinInts(ns []int) string {
 // albumQuery builds the Source query for an album.
 func albumQuery(ti mediafiles.Title, part mediafiles.Part) Query {
 	q := Query{Music: true, Artist: ti.Name, Album: part.Name, Title: ti.Name + " " + part.Name}
+	if byAlbumAlone(ti.Name, part.Name) {
+		q.Artist, q.Title = "", part.Name
+	}
 	if part.ReleaseDate != nil {
 		q.Year = part.ReleaseDate.Year()
 	}

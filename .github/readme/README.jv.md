@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: sérial sing jenengé padha saiki dibédakaké.** Film sing teka awujud loro file ngentèni ing Priksa, ora mlebu separo, undhuhan saka plugin dicopot sawisé diimpor, lan kabèh kaca Setèlan tampilané padha. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: saben wong bisa duwé kunci API dhéwé.** Aturan kualitas bisa mènèhi skor kanggo freeleech lan tandha indexer liyané, tab rincian Transmission bisa mlaku manèh, lan film Prancis tetep nganggo judhul Prancisé. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
 
 > Saben poster, trailer lan skor ing HolyArrs sampéyan asalé saka server sing daklakokaké lan dakbayar dhéwé, supaya tetep gratis kanggo kabèh wong. Yèn HolyArrs gawé acara nonton film ing omah dadi luwih nyenengaké, sponsor njaga supaya serveré tetep urip kanggo kita kabèh 💛
 >

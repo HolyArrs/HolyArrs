@@ -67,6 +67,11 @@ func SwitchedOff(d domain.Download, dr domain.Downloader) bool {
 	return slices.ContainsFunc(d.FilesSeen, switchedOff(d, dr))
 }
 
+// FileSwitchedOff says this file of the download's list is one.
+func FileSwitchedOff(d domain.Download, dr domain.Downloader, f domain.SeenFile) bool {
+	return switchedOff(d, dr)(f)
+}
+
 // switchedOffAt says file is one of them.
 func switchedOffAt(d domain.Download, dr domain.Downloader, root, file string) bool {
 	d.FilesSeen = slices.DeleteFunc(slices.Clone(d.FilesSeen), not(switchedOff(d, dr)))

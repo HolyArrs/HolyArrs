@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: imidlalo yeTV enegama elifanayo ngoku iyahlulwa.** Imuvi efika iziifayile ezimbini ilinda ku-Jonga endaweni yokungena isisiqingatha, iidawunlowudi ezivela kwiiplagini ziyasuswa emva kokungeniswa, yaye onke amaphepha e-Iisethingi abonakala ngokufanayo. [Bona okutsha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: wonke umntu angaba nezakhe izitshixo ze-API.** Imithetho yoMgangatho inokunika amanqaku i-freeleech nezinye iimpawu ze-indexer, iithebhu zeenkcukacha ze-Transmission ziyasebenza kwakhona, yaye iimuvi zesiFrentshi zigcina izihloko zazo zesiFrentshi. [Bona okutsha](https://holyarrs.com/whats-new/)
 
 > Zonke iiposta, iitreyila nemilinganiselo ekwi-HolyArrs yakho zivela kwiseva endiyiqhubayo nendiyihlawulela ngokwam, ukuze ihlale isimahla kuye wonke umntu. Ukuba i-HolyArrs yenze ubusuku bakho beemuvi bamnandi nangakumbi, inkxaso yakho igcina izibane zikhanya kuthi sonke 💛
 >

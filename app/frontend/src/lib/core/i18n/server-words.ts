@@ -225,8 +225,8 @@ function look(text: string, depth: number, tb: Tables): string {
 		tp.slots.forEach((s, i) => {
 			const v = m[i + 1];
 			const step = /^step\d?$/.test(s) ? tb.steps.get(v) : undefined;
-			// A {d} gap is a whole earlier line ("{d}; ..." notes added to it), so it is read like a line of its own: it is always shorter, so this ends. A {names} gap holds names (albums), shown as written.
-			vars[s] = step ? t(step) : s === 'names' ? v : s === 'time' && utcTime.test(v) ? utcWords(v) : isPath(v) ? ltr(v) : dotted(v, s === 'd' ? depth : depth + 1, tb);
+			// A {d} gap is a whole earlier line ("{d}; ..." notes added to it), so it is read like a line of its own: it is always shorter, so this ends. A {names} gap holds names (albums) and a {rules} gap the name a person gave their Pick rules, shown as written.
+			vars[s] = step ? t(step) : s === 'names' || s === 'rules' ? v : s === 'time' && utcTime.test(v) ? utcWords(v) : isPath(v) ? ltr(v) : s === 'd' ? cappedGap(v, depth, tb) : dotted(v, depth + 1, tb);
 		});
 		return t(tp.key, vars);
 	}
@@ -237,6 +237,15 @@ function look(text: string, depth: number, tb: Tables): string {
 		if (said.every((s, i) => s !== parts[i])) return said.join('; ');
 	}
 	return text;
+}
+
+// A {d} gap at the start of a line the API capitalized ("File is ...; as ..."): read as the stored line in lower case, then capitalized again.
+function cappedGap(v: string, depth: number, tb: Tables): string {
+	const line = dotted(v, depth, tb);
+	if (line !== v || !/^\p{Lu}/u.test(v)) return line;
+	const low = v[0].toLowerCase() + v.slice(1);
+	const said = dotted(low, depth, tb);
+	return said === low ? v : said[0].toUpperCase() + said.slice(1);
 }
 
 // One gap of a shaped line in the app's language, or undefined when it does not hold what its name says.

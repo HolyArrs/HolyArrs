@@ -1,6 +1,10 @@
 package mediafiles
 
-import "github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+import (
+	"maps"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
 
 // TrustedTMDB is the Title's TMDB id for asking TMDB about it. For a show
 // whose TMDB id is the same number as its own TVDB or TVmaze id it is "":
@@ -15,11 +19,26 @@ func (t Title) TrustedTMDB() string {
 	return v
 }
 
+// TrustedIDs is the Title's ids without a copied TMDB id, for matching it to a
+// folder on disk or a title on a media server.
+func (t Title) TrustedIDs() map[string]string {
+	if t.TrustedTMDB() == t.SourceIDs["tmdb"] {
+		return t.SourceIDs
+	}
+	ids := maps.Clone(t.SourceIDs)
+	delete(ids, "tmdb")
+	return ids
+}
+
 // TrustedTMDB is Title.TrustedTMDB for callers that hold only the ids.
 func TrustedTMDB(kind, tmdb, tvdb, tvmaze string) string {
 	return Title{Kind: kind, SourceIDs: map[string]string{"tmdb": tmdb, "tvdb": tvdb, "tvmaze": tvmaze}}.TrustedTMDB()
 }
 
+// TrustedTMDBSQL is TrustedTMDB as a where clause on titles, for finding the
+// Library title that is the one with a TMDB id.
+const TrustedTMDBSQL = `NOT (kind = 'show' AND json_extract(source_ids, '$.tmdb')
+	IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), '')))`
 // CopiedTMDB is the SQL condition for a show whose TMDB id is copied
 // (TrustedTMDB). table is "" or the table's alias with its dot.
 func CopiedTMDB(table string) string {

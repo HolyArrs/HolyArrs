@@ -23,7 +23,7 @@ export interface RenameStep {
 	to?: string;
 	skip?: string;
 	album_id?: number;
-	subtitles?: { from: string; to?: string; skip?: string }[];
+	subtitles?: { from: string; to?: string; skip?: string; sound?: boolean }[];
 	// Why a movie folder keeps its old name while its file is renamed (#1502).
 	folder_kept?: string;
 	// The show folder this file's show moves from and to (show folders on).
@@ -143,8 +143,8 @@ export interface TidyMove extends TidyFile {
 	year: number;
 	files: TidyFile[];
 	problem?: string;
-	/** exists, two or has_movie, and the file or folder it is about. */
-	why?: 'exists' | 'two' | 'has_movie';
+	/** exists, two, has_movie or no_movie (an extra whose movie is not a loose file there), and the file or folder it is about. */
+	why?: 'exists' | 'two' | 'has_movie' | 'no_movie';
 	path?: string;
 }
 export interface TidyPlan {
