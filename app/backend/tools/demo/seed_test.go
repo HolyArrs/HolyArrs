@@ -202,6 +202,18 @@ func TestSeedAddsThroughTheAppAndResets(t *testing.T) {
 	if newest == "" || newest > database.FormatTime(time.Now().Add(-12*time.Hour)) {
 		t.Fatalf("imports are not spread back in time: newest %q", newest)
 	}
+	// Each Slot's first arrival moved back with the file times, and the
+	// upgraded film keeps the earlier of its two copies.
+	if n := count(t, w, `SELECT count(*) FROM slots s JOIN files f ON f.id = s.file_id
+		WHERE f.role = 'main' AND (s.first_file_at IS NULL OR s.first_file_at > f.added_at)`); n != 0 {
+		t.Fatalf("%d Slots arrived after their own file", n)
+	}
+	var first, oldest string
+	if err := w.s.Read().QueryRow(`SELECT s.first_file_at, (SELECT min(f.added_at) FROM files f WHERE f.version_id = v.id AND f.role = 'main')
+		FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+		JOIN versions v ON v.id = s.version_id WHERE v.is_main = 1 AND json_extract(t.source_ids, '$.tmdb') = '550'`).Scan(&first, &oldest); err != nil || first != oldest {
+		t.Fatalf("the upgraded film arrived %q, its first copy %q (%v)", first, oldest, err)
+	}
 	// The app's own checks agree: a rescan finds nothing missing, the
 	// health checks have no error.
 	res, err := w.lib.Rescan(ctx, w.by)
