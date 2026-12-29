@@ -275,7 +275,7 @@ func mapTrackFiles(lib, artist string, files []AdoptVideo, tracks []importer.Tra
 func pressingTracks(p domain.AlbumPressing) []importer.Track {
 	out := make([]importer.Track, len(p.Tracks))
 	for i, tr := range p.Tracks {
-		out[i] = importer.Track{ItemID: int64(i + 1), Disc: max(1, tr.Disc), Number: tr.Number, Name: tr.Name, SlotID: int64(i + 1), Wanted: true}
+		out[i] = importer.Track{ItemID: int64(i + 1), Disc: max(1, tr.Disc), Number: tr.Number, Name: tr.Name, SlotID: int64(i + 1), Wanted: true, RecordingID: tr.RecordingID}
 	}
 	return out
 }
@@ -692,26 +692,9 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 				return err
 			}
 		}
-		items, err := database.Select[mediafiles.Item](ctx, db, "items", "part_id = ? AND kind = 'track' AND dropped_at IS NULL ORDER BY id", r.PartID)
+		tracks, err := albumFolderTracks(ctx, db, r.PartID, v.ID)
 		if err != nil {
 			return err
-		}
-		var tracks []importer.Track
-		for _, it := range items {
-			tr := importer.Track{ItemID: it.ID, Disc: 1, Wanted: true}
-			if it.Numbers.Disc != nil && *it.Numbers.Disc > 0 {
-				tr.Disc = *it.Numbers.Disc
-			}
-			if it.Numbers.Track != nil {
-				tr.Number = *it.Numbers.Track
-			}
-			if it.Name != nil {
-				tr.Name = *it.Name
-			}
-			if db.QueryRowContext(ctx, "SELECT id FROM slots WHERE item_id = ? AND version_id = ?", it.ID, v.ID).Scan(&tr.SlotID) != nil {
-				continue
-			}
-			tracks = append(tracks, tr)
 		}
 		files, _ := mapTrackFiles(lf.Path, t.Name, d.files, tracks, ns)
 		existing, _ := mediafiles.KnownPaths(ctx, s.Store.Read(), v.ID) // on an error every format is read

@@ -260,6 +260,9 @@ func albumFolderTracks(ctx context.Context, db Reader, partID, versionID int64) 
 		if it.Name != nil {
 			tr.Name = *it.Name
 		}
+		if it.RecordingID != nil {
+			tr.RecordingID = *it.RecordingID
+		}
 		slotID, err := mediafiles.SlotIDOfItem(ctx, db, it.ID, versionID)
 		if err != nil {
 			if errors.Is(err, sql.ErrNoRows) {

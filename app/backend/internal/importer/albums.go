@@ -29,6 +29,8 @@ type Track struct {
 	Name   string
 	SlotID int64
 	Wanted bool
+	// RecordingID is the song's MusicBrainz recording, "" when not known.
+	RecordingID string
 }
 
 // AlbumTarget describes the album a download is placed into.
@@ -242,14 +244,15 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 			if num > 0 {
 				tr = find(disc, num)
 				i, moved := noTrack, false
-				if tr == nil || fold(tr.Name) != "" && !strings.Contains(fold(base), fold(tr.Name)) {
+				longer, _ := byName(base, disc) // "Love Song" also holds "Love"
+				if tr == nil || fold(tr.Name) != "" && (longer != nil && longer != tr || !strings.Contains(fold(base), fold(tr.Name))) {
 					i, moved = numbers.of(c.Path)
 				}
 				switch {
 				case i != noTrack:
-					tr, why = &t.Tracks[i], "it has the name of this track; its number moved up behind a song the chosen pressing lacks"
+					tr, why = &t.Tracks[i], numbers.why(c.Path)
 				case moved:
-					tr, why = nil, "a song the chosen pressing lacks; another file has the name of the track with this number"
+					tr, why = nil, "not the track of its number; another file in the folder is that track"
 				case tr != nil:
 					why = "track number " + strconv.Itoa(num)
 					if disc > 0 {
@@ -440,6 +443,9 @@ func albumTarget(ctx context.Context, db database.Querier, lf mediafiles.Library
 		}
 		if it.Name != nil {
 			tr.Name = *it.Name
+		}
+		if it.RecordingID != nil {
+			tr.RecordingID = *it.RecordingID
 		}
 		if ss := slots[tr.SlotID]; ss != nil && (ss.live || dryRun) {
 			tr.Wanted = true

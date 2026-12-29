@@ -551,6 +551,9 @@ func (al *musicAlbum) movedTracks() *movedUp {
 		ts := make([]Track, len(al.tracks))
 		for i, tr := range al.tracks {
 			ts[i] = Track{ItemID: tr.item.ID, Disc: tr.disc, Number: tr.number, Name: tr.name, SlotID: int64(i + 1), Wanted: true}
+			if id := tr.item.RecordingID; id != nil {
+				ts[i].RecordingID = *id
+			}
 		}
 		if al.names == nil {
 			al.names = filesOnDisk(false)

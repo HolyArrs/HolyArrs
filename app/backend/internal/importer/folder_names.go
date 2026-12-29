@@ -42,8 +42,8 @@ type readTags func(path string) (tags.Tags, error)
 type namedFile struct {
 	path      string
 	disc, num int
-	text      string // what follows the number, or the title tag when the name has no title
-	tag       string // the title tag, once tagged is set
+	text      string    // what follows the number, or the title tag when the name has no title
+	tags      tags.Tags // once tagged is set
 	tagged    bool
 }
 
@@ -198,15 +198,16 @@ func filesOnDisk(useTags bool) *folderNames {
 	}, read)
 }
 
-// titleTag is the file's title tag; "" when it has none or tags are not used.
-func (n *folderNames) titleTag(f *namedFile) string {
+// tagsOf are the file's tags, empty when it has none or tags are not used.
+func (n *folderNames) tagsOf(f *namedFile) tags.Tags {
 	if !f.tagged && n.tags != nil {
-		tg, _ := n.tags(f.path)
-		f.tag = tg.Title
+		f.tags, _ = n.tags(f.path)
 	}
 	f.tagged = true
-	return f.tag
+	return f.tags
 }
+
+func (n *folderNames) titleTag(f *namedFile) string { return n.tagsOf(f).Title }
 
 func (n *folderNames) folder(dir string, discs int) *folderFiles {
 	key := dir

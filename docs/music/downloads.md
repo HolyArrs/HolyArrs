@@ -90,23 +90,24 @@ The file name comes first:
 | `CD2/01 - Night Train.flac`, `2-01 Night Train.flac`, `201 Night Train.flac` | disc 2, track 1 |
 | `Night Train.flac` | the track with that name |
 
-When the name is not enough, HolyArrs reads the file's tags, see [Reading a track's own tags](naming-reference.md#reading-a-tracks-own-tags). When the number points to one track and the title to another, the file is left alone. HolyArrs never guesses.
+When the name is not enough, HolyArrs reads the file's tags, see [Reading a track's own tags](naming-reference.md#reading-a-tracks-own-tags). When the number points to one track and the title to another, the file is left alone, except in the two cases below. HolyArrs never guesses.
 
-There is one exception, and it needs an exact match. A folder may hold a song in the middle that the chosen pressing does not have, so every later number is too high:
+Two things count for more than the number when a file's title is not that of the track with its number. The first is the MusicBrainz recording id in its tags, as Picard and beets write it. It counts when no file with another number has the same id and the track has no file of its own in the folder. The second is an exact title. A folder may hold a song in the middle that the chosen pressing does not have, so every later number is too high:
 
 | File | Track |
 |---|---|
 | `03 - Hidden Tune.flac` | none: the pressing has no such song, and the next file has the title of track 3 |
 | `04 - Night Train.flac` | track 3, "Night Train" |
 
-The later files then go by their title, but only when all of this is true:
+A file goes by its title when all of this is true:
 
 - The title is exactly the title of a track. The artist's name, a "feat." and a remaster note beside it don't count. A radio edit, a mono mix or a clean version is not the same title.
-- No file with another number has that title too.
-- Enough songs the pressing does not have stand in front of the file to explain its number: one for a number that is one too high, two for two.
-- The file whose place it takes has a clearly different title. `04 - Harbor.flac` stays track 4, "Harbour", also next to `05 - Harbour.flac`.
+- No file with another number has that title too, no two tracks of the disc share it, and the file's title tag does not say something else.
+- At least as many files in the folder have the title of a track as have an unknown one. In an album with translated titles the number decides.
+- The file whose place it takes, if there is one, has a clearly different title. `04 - Harbor.flac` stays track 4, "Harbour", also next to `05 - Harbour.flac`.
+- When that file has the title of no track, enough such songs stand in front to explain the numbers: one for a number that is one too high, two for two.
 
-In every other case the number decides, as it always does.
+In every other case, and in a folder with two titles on one number, the rules above decide.
 
 </details>
 
