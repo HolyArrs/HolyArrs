@@ -39,6 +39,7 @@ func TrustedTMDB(kind, tmdb, tvdb, tvmaze string) string {
 // Library title that is the one with a TMDB id.
 const TrustedTMDBSQL = `NOT (kind = 'show' AND json_extract(source_ids, '$.tmdb')
 	IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), '')))`
+
 // CopiedTMDB is the SQL condition for a show whose TMDB id is copied
 // (TrustedTMDB). table is "" or the table's alias with its dot.
 func CopiedTMDB(table string) string {

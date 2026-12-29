@@ -12,7 +12,7 @@ export function trustedIds(kind: string, ids: Record<string, string> | null | un
 export function lookupShowOf(title: TitleView): LookupShow {
 	const ids = trustedIds('show', title.ids);
 	return {
-		source: ids.tmdb ? 'tmdb' : Object.keys(ids)[0] ?? 'tmdb',
+		source: ['tmdb', 'tvdb', 'tvmaze', 'imdb'].find((k) => ids[k]) ?? 'tmdb',
 		name: title.name,
 		year: title.year || undefined,
 		status: title.show?.status ?? '',

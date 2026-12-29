@@ -35,6 +35,8 @@ describe('a show with a copied TMDB id', () => {
 		const copied = lookupShowOf(title('show', { tmdb: '501', tvdb: '501' }));
 		expect(copied).toMatchObject({ source: 'tvdb', title_id: 7 });
 		expect(copied.ids).toEqual({ tvdb: '501' });
+		// The server lists ids by name, so IMDb comes first; TVDB is the id every show source knows.
+		expect(lookupShowOf(title('show', { imdb: 'tt1', tmdb: '501', tvdb: '501' })).source).toBe('tvdb');
 		expect(lookupShowOf(title('show', { tmdb: '503', tvdb: '9503' }))).toMatchObject({ source: 'tmdb', ids: { tmdb: '503', tvdb: '9503' } });
 	});
 });
