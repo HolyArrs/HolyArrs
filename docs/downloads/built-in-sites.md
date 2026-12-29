@@ -162,6 +162,7 @@ An Indexer you added earlier with a cookie keeps working. To switch it, open it,
 |---|---|
 | IPTorrents says it needs your user ID and your passkey | Fill in both **User ID** and **Passkey** |
 | A private site needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
+| A site needs your key, or refused it | Copy the key from your account on the site, edit the Indexer and paste it |
 | IPTorrents refused the user ID or the passkey | Check both against your profile page. The user ID is digits only |
 | TorrentsCSV or Internet Archive never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
 | HolyArrs can't read this site right now | The site was taken off the list, or it needs a newer HolyArrs. Update HolyArrs. Your Indexer and its settings stay, and it works again by itself if the site comes back |

@@ -348,7 +348,7 @@
 					</Field>
 				{/if}
 				{#if siteNeedsKey && !siteCookie}
-					<Field id="so-key" label={keySite?.key_name || (siteToken ? t('settings.sources.tokenLabel') : siteByID(form.site)?.uses ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={keySite?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
+					<Field id="so-key" label={keySite?.key_name || (siteToken ? t('settings.sources.tokenLabel') : keySite?.sign_in === 'key' ? t('settings.sources.apiKeyLabel') : t('settings.sources.siteKeyLabel'))} hint={keySite?.key_where || (siteToken ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint'))}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
