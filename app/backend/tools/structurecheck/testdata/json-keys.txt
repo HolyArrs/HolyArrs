@@ -1809,6 +1809,7 @@ plex_watchlists
 plex_watchlists_everyone
 plugin
 plugin_file
+plugin_file_unknown
 plugin_name
 plugins
 points

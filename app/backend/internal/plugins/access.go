@@ -746,40 +746,6 @@ func (e *Engine) DownloadTypes(id string) []string {
 	return m.DownloadTypes
 }
 
-// folderOf is FolderOf, or WritableFolderOf when writable is set.
-func (e *Engine) folderOf(id, file string, writable bool) (name, rel string, ok bool) {
-	if len(e.GrantedScopes(id)) == 0 {
-		return "", "", false
-	}
-	p, err := e.installed(id)
-	if err != nil {
-		return "", "", false
-	}
-	m := e.readManifest(id)
-	grants := grantsFor(m, approvalFor(p, m))
-	// The paths as written first: following the links of a granted folder
-	// whose network share is away hangs, also for a file in another one.
-	for _, follow := range []bool{false, true} {
-		for _, g := range grants {
-			if writable && g.Mode != FolderReadWrite {
-				continue
-			}
-			root := filepath.Clean(g.Path)
-			if follow {
-				real, err := filepath.EvalSymlinks(g.Path)
-				if err != nil || real == root {
-					continue
-				}
-				root = real
-			}
-			if r, err := filepath.Rel(root, file); err == nil && filepath.IsLocal(r) {
-				return g.Name, filepath.ToSlash(r), true
-			}
-		}
-	}
-	return "", "", false
-}
-
 // GrantedFolders are the real folders the owner gave id, when its current
 // approval covers what it asks for; none otherwise.
 func (e *Engine) GrantedFolders(id string) []string {

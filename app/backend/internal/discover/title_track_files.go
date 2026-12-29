@@ -10,19 +10,28 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
-// FolderOf names the folder plugin was given that holds file (a real path)
-// and the path inside it; ok is false when none does (plugins.Engine.FolderOf).
-type FolderOf func(plugin, file string) (name, rel string, ok bool)
+// FolderOf names the folder a plugin was given that holds file (a real path)
+// and the path inside it; ok is false when none does.
+type FolderOf = func(file string) (name, rel string, ok bool)
+
+// FoldersOf is a plugin's FolderOf, nil when it was given no folder
+// (plugins.Engine.FoldersOf).
+type FoldersOf = func(plugin string) FolderOf
 
 // AddPluginFiles tells a plugin where it finds the file of each track or
 // episode Slot: PluginFile (folder and path, as for the subtitle hook) and
 // File without its Library path (size, quality, languages). Only for a plugin
 // caller and only for files inside a folder the owner gave it; links out of
-// that folder don't count. A file that can't be looked up in time is left out
-// (see lookFiles). Everyone else's Slots stay as they were.
-func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.EpisodeSlot, folderOf FolderOf) {
+// that folder don't count. A file whose disk does not answer in time is marked
+// PluginFileUnknown. Everyone else's Slots stay as they were, and for a plugin
+// without a folder the disk is not looked at.
+func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.EpisodeSlot, foldersOf FoldersOf) {
 	who, ok := webserver.From(ctx)
-	if !ok || !who.IsPlugin() || who.PluginID == "" || folderOf == nil {
+	if !ok || !who.IsPlugin() || who.PluginID == "" || foldersOf == nil {
+		return
+	}
+	folderOf := foldersOf(who.PluginID)
+	if folderOf == nil {
 		return
 	}
 	var ids []int64
@@ -36,35 +45,29 @@ func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.Epi
 	if len(ids) == 0 {
 		return
 	}
-	type found struct {
-		file mediafiles.File
-		pf   *shows.PluginFile
-	}
-	got := map[int64]found{}
 	fs, roots, err := mediafiles.PresentFilesWithRoots(ctx, db, ids)
 	if err != nil {
 		return
 	}
 	byRoot := map[string][]mediafiles.File{}
-	byID := map[int64]mediafiles.File{}
-	for _, f := range fs {
+	files := map[int64]*mediafiles.File{}
+	for i, f := range fs {
 		if root, ok := roots[f.VersionID]; ok {
 			byRoot[root] = append(byRoot[root], f)
-			byID[f.ID] = f
+			files[f.ID] = &fs[i]
 		}
 	}
 	// Each Library folder on its own, so one that is away holds up no other.
 	var wg sync.WaitGroup
 	var mu sync.Mutex
+	looked := map[int64]*shows.PluginFile{}
 	for root, files := range byRoot {
 		wg.Go(func() {
-			res := lookFiles(ctx, root, who.PluginID, files, folderOf)
+			found := lookFiles(ctx, root, files, folderOf)
 			mu.Lock()
 			defer mu.Unlock()
-			for _, r := range res {
-				if r.pf != nil {
-					got[r.id] = found{byID[r.id], r.pf}
-				}
+			for _, r := range found {
+				looked[r.id] = r.pf
 			}
 		})
 	}
@@ -74,10 +77,16 @@ func AddPluginFiles(ctx context.Context, db *sql.DB, slots map[int64][]shows.Epi
 			if sl[i].FileID == nil {
 				continue
 			}
-			if g, ok := got[*sl[i].FileID]; ok {
-				sl[i].PluginFile = g.pf
+			f := files[*sl[i].FileID]
+			if f == nil {
+				continue
+			}
+			if pf, ok := looked[f.ID]; !ok {
+				sl[i].PluginFileUnknown = true
+			} else if pf != nil {
+				sl[i].PluginFile = pf
 				if sl[i].File == nil {
-					sl[i].File = TrimFile(&g.file)
+					sl[i].File = TrimFile(f)
 				}
 			}
 		}

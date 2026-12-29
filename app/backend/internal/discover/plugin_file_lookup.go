@@ -4,8 +4,8 @@ import (
 	"context"
 	"log"
 	"path/filepath"
+	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -13,78 +13,73 @@ import (
 )
 
 // A look at a file on a network share that is away can hang, and Go can't
-// call it off. So the looks run beside the request, at most lookersPerFolder
-// at once for each Library folder: a share that is away holds that many at
-// most, however often it is asked for. The request stops waiting when it is
-// cancelled, or when its folder has not answered for lookStall.
-const lookersPerFolder = 8
+// call it off. So looks run beside the request, at most maxLooks at once for
+// each Library folder. A look that hangs keeps its place until the share is
+// back; until then its title is not looked at again, and once every place
+// hangs nor is the rest of the folder: those requests are answered at once.
+const maxLooks = 8
 
-var (
-	lookStall   = 10 * time.Second // a sleeping disk takes about that to spin up
-	folderLooks sync.Map // Library folder path -> *folderLook
-)
+// lookStall is how long one file may take. A sleeping disk needs about ten
+// seconds to spin up.
+var lookStall = 10 * time.Second
 
-type folderLook struct {
-	slots    chan struct{}
-	answered atomic.Int64 // when a look in this folder last came back
-	away     atomic.Bool  // logged as not answering
+var libraryLooks sync.Map // Library folder path -> *folderLooks
+
+type folderLooks struct {
+	mu      sync.Mutex
+	running map[*look]bool
+	away    bool // logged as not answering
 }
 
-type lookResult struct {
+// look is one request's look at its files, one after the other.
+type look struct {
+	title string    // the title's folder of the file it is at
+	since time.Time // when it came to that file
+}
+
+type lookedFile struct {
 	id int64
 	pf *shows.PluginFile // nil: not there, or in none of the plugin's folders
 }
 
-// lookFiles says where plugin finds files, all of the Library folder root.
-// Files that can't be looked up in time are left out.
-func lookFiles(ctx context.Context, root, plugin string, files []mediafiles.File, folderOf FolderOf) []lookResult {
-	v, _ := folderLooks.LoadOrStore(root, &folderLook{slots: make(chan struct{}, lookersPerFolder)})
-	l := v.(*folderLook)
-	late := time.NewTimer(lookStall)
-	defer late.Stop()
-	// Wait for a place as long as the folder still answers others.
-	for waiting := true; waiting; {
-		select {
-		case l.slots <- struct{}{}:
-			waiting = false
-		case <-ctx.Done():
-			return nil
-		case <-late.C:
-			idle := time.Since(time.Unix(0, l.answered.Load()))
-			if idle >= lookStall {
-				l.notAnswering(root)
-				return nil
-			}
-			late.Reset(lookStall - idle)
-		}
+// lookFiles says where a plugin finds files, all of the Library folder root.
+// The ones whose disk did not answer in time are missing from the result.
+func lookFiles(ctx context.Context, root string, files []mediafiles.File, folderOf FolderOf) []lookedFile {
+	v, _ := libraryLooks.LoadOrStore(root, &folderLooks{running: map[*look]bool{}})
+	l := v.(*folderLooks)
+	me, files := l.enter(ctx, files)
+	if me == nil {
+		return nil
 	}
-	stop, cancel := context.WithCancel(ctx)
+	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
-	results := make(chan lookResult, len(files))
+	found := make(chan lookedFile, len(files))
 	go func() {
-		defer func() { <-l.slots; close(results) }()
+		defer close(found)
+		defer l.leave(me)
 		for _, f := range files {
-			if stop.Err() != nil {
+			if ctx.Err() != nil {
 				return
 			}
-			r := lookResult{id: f.ID}
-			real, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(f.RelativePath)))
-			if err == nil { // else gone from disk, or a broken link
-				if name, rel, ok := folderOf(plugin, real); ok {
+			l.at(me, f)
+			r := lookedFile{id: f.ID}
+			// An error: gone from disk, or a broken link.
+			if real, err := filepath.EvalSymlinks(filepath.Join(root, filepath.FromSlash(f.RelativePath))); err == nil {
+				if name, rel, ok := folderOf(real); ok {
 					r.pf = &shows.PluginFile{Folder: name, Path: rel}
 				}
 			}
-			l.answered.Store(time.Now().UnixNano())
-			l.away.Store(false)
-			results <- r
+			found <- r
 		}
 	}()
-	out := make([]lookResult, 0, len(files))
-	late.Reset(lookStall)
+	out := make([]lookedFile, 0, len(files))
+	late := time.NewTimer(lookStall)
+	defer late.Stop()
 	for {
 		select {
-		case r, ok := <-results:
+		case r, ok := <-found:
 			if !ok {
+				l.answers()
 				return out
 			}
 			out = append(out, r)
@@ -98,8 +93,72 @@ func lookFiles(ctx context.Context, root, plugin string, files []mediafiles.File
 	}
 }
 
-func (l *folderLook) notAnswering(root string) {
-	if !l.away.Swap(true) {
-		log.Printf("plugins: the Library folder %q is not answering; its files are left out of plugin answers", root)
+// enter takes a place for a look at files, without those of a title whose
+// look hangs. It is nil when none are left, every place hangs, or ctx ends.
+func (l *folderLooks) enter(ctx context.Context, files []mediafiles.File) (*look, []mediafiles.File) {
+	for {
+		l.mu.Lock()
+		hung := map[string]bool{}
+		n := 0
+		for k := range l.running {
+			if time.Since(k.since) >= lookStall {
+				hung[k.title] = true
+				n++
+			}
+		}
+		var left []mediafiles.File
+		for _, f := range files {
+			if !hung[titleFolder(f)] {
+				left = append(left, f)
+			}
+		}
+		if len(left) == 0 || n >= maxLooks {
+			l.mu.Unlock()
+			return nil, nil
+		}
+		if len(l.running) < maxLooks {
+			me := &look{title: titleFolder(left[0]), since: time.Now()}
+			l.running[me] = true
+			l.mu.Unlock()
+			return me, left
+		}
+		l.mu.Unlock()
+		select { // all places are taken and at least one still moves
+		case <-ctx.Done():
+			return nil, nil
+		case <-time.After(50 * time.Millisecond):
+		}
 	}
+}
+
+func (l *folderLooks) at(me *look, f mediafiles.File) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	me.title, me.since = titleFolder(f), time.Now()
+}
+
+func (l *folderLooks) leave(me *look) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	delete(l.running, me)
+}
+
+func (l *folderLooks) answers() {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.away = false
+}
+
+func (l *folderLooks) notAnswering(root string) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if !l.away {
+		l.away = true
+		log.Printf("plugins: files in the Library folder %q do not answer; plugins are told their place is unknown", root)
+	}
+}
+
+func titleFolder(f mediafiles.File) string {
+	title, _, _ := strings.Cut(f.RelativePath, "/")
+	return title
 }
