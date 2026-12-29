@@ -194,9 +194,9 @@ type tmdbTranslation struct {
 // titleTexts picks each app language's text from TMDB's translations: the
 // language's first country, then its others, field by field. English is
 // the record itself and is left out, as are languages with no text. A first
-// country that is listed without a name uses the original title there (TMDB
-// leaves it empty then), so no other country's name is borrowed, only the
-// second country's (#3346: France got Canada's).
+// country that is listed without a name gets no other country's, only the
+// second country's: as on TMDB's own page, the title's English or original
+// name is shown (#3346: France got Canada's).
 func titleTexts(list []tmdbTranslation) map[string]TitleText {
 	out := map[string]TitleText{}
 	for _, lang := range textLanguages {
@@ -254,8 +254,12 @@ func withOriginal(texts map[string]TitleText, origLang, origName string) map[str
 	if !strings.EqualFold(origLang, "en") {
 		texts["original"] = TitleText{Name: origName}
 	}
+	own := strings.ToLower(origLang)
+	if own == "cn" {
+		own = "zh" // TMDB's code for Cantonese: its name is written in Chinese
+	}
 	for _, lang := range textLanguages {
-		if code, _ := tmdbParts(lang); lang == "en" || code != strings.ToLower(origLang) {
+		if code, _ := tmdbParts(lang); lang == "en" || code != own {
 			continue
 		}
 		if x := texts[lang]; x.Name == "" {

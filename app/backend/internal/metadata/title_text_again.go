@@ -22,7 +22,8 @@ var severalCountries = []string{"ar", "de", "es", "fr", "nl", "pt", "zh"}
 
 const (
 	againMax   = 20000            // titles waiting at most
-	againPause = 10 * time.Minute // after a failed read, before asking again
+	againFails = 3                // failed reads in a row before stopping
+	againPause = 10 * time.Minute // then, before asking again
 )
 
 // oldPick says whether texts' name in lang may be another country's.
@@ -44,13 +45,12 @@ func (t *TMDB) pickAgain(refs ...[2]string) {
 	if time.Now().Before(t.againAfter) {
 		return
 	}
-	if t.againSeen == nil {
-		t.againSeen = map[[2]string]bool{}
+	if t.again == nil {
+		t.again = map[[2]string]bool{}
 	}
 	for _, ref := range refs {
-		if !t.againSeen[ref] && len(t.again) < againMax {
-			t.againSeen[ref] = true
-			t.again = append(t.again, ref)
+		if !t.againDone[ref] && len(t.again) < againMax {
+			t.again[ref] = true
 		}
 	}
 	if !t.againOn && len(t.again) > 0 {
@@ -59,22 +59,37 @@ func (t *TMDB) pickAgain(refs ...[2]string) {
 	}
 }
 
-// readAgain reads the waiting titles until none is left. The first failure
-// (the server is down or asks us to wait) drops the rest: they are queued
-// again when they are next shown, after a pause.
+// readAgain reads the waiting titles one by one, in no fixed order, until
+// none is left. A title that fails is passed over; when several fail in a
+// row (the server is down or asks us to wait) the rest are dropped. They are
+// queued again when they are next shown, after a pause.
 func (t *TMDB) readAgain() {
+	failed := 0
 	for {
 		t.mu.Lock()
+		if failed >= againFails || failed > 0 && len(t.again) == 0 {
+			t.again, t.againDone = nil, nil
+			t.againAfter = time.Now().Add(againPause)
+		}
 		if len(t.again) == 0 {
 			t.again, t.againOn = nil, false
 			t.mu.Unlock()
 			return
 		}
-		ref := t.again[0]
-		t.again = t.again[1:]
+		var ref [2]string
+		for ref = range t.again {
+			break
+		}
+		delete(t.again, ref)
+		if t.againDone == nil {
+			t.againDone = map[[2]string]bool{}
+		}
+		t.againDone[ref] = true
 		t.mu.Unlock()
 
-		ctx, cancel := context.WithTimeout(Ahead(context.Background()), tmdbRefreshWait)
+		// NoCache: an old answer would be served now and read again on its own,
+		// thousands of titles at the same time.
+		ctx, cancel := context.WithTimeout(NoCache(Ahead(context.Background())), tmdbRefreshWait)
 		var err error
 		if ref[0] == "show" {
 			_, err = t.ShowSummary(ctx, "tmdb:"+ref[1])
@@ -82,17 +97,16 @@ func (t *TMDB) readAgain() {
 			_, err = t.Movie(ctx, "tmdb:"+ref[1])
 		}
 		cancel()
-		if err != nil && !errors.Is(err, ErrNotFound) && !errors.Is(err, ErrShowNotFound) {
+		switch {
+		case err == nil:
+			failed = 0
 			t.mu.Lock()
-			t.again, t.againSeen, t.againOn = nil, nil, false
-			t.againAfter = time.Now().Add(againPause)
+			delete(t.againDone, ref) // its texts are marked now
 			t.mu.Unlock()
-			return
-		}
-		if err == nil { // the kept texts are marked now; a title that is gone is not asked again
-			t.mu.Lock()
-			delete(t.againSeen, ref)
-			t.mu.Unlock()
+		case errors.Is(err, ErrNotFound), errors.Is(err, ErrShowNotFound):
+			failed = 0
+		default:
+			failed++
 		}
 	}
 }

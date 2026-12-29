@@ -2,8 +2,11 @@ package metadata
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -138,7 +141,7 @@ func TestOldKeptNameServerDown(t *testing.T) {
 		waitIdle(t, p)
 	}
 	asked := hits.Load()
-	if asked > 3 { // one title, with its retries
+	if asked > 9 { // a few titles with their retries, then nothing
 		t.Errorf("%d reads while down", asked)
 	}
 	down.Store(false)
@@ -163,5 +166,54 @@ func TestOldKeptNameServerDown(t *testing.T) {
 	waitIdle(t, p)
 	if hits.Load() != n {
 		t.Error("a gone title is asked again on every read")
+	}
+}
+
+// Titles whose details are kept but old are read one at a time, not all at
+// once, and one title that always fails holds up none of the others.
+func TestOldKeptNamesOneAtATime(t *testing.T) {
+	ctx := context.Background()
+	const n, bad = 40, 1
+	var hits, now, most atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		most.Store(max(most.Load(), now.Add(1)))
+		defer now.Add(-1)
+		time.Sleep(2 * time.Millisecond)
+		id := strings.TrimPrefix(r.URL.Path, "/3/movie/")
+		if id == strconv.Itoa(bad) {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		_, _ = fmt.Fprintf(w, `{"id":%s,"title":"Split","original_language":"en","translations":{"translations":[
+			{"iso_639_1":"fr","iso_3166_1":"CA","data":{"title":"Divisé"}},{"iso_639_1":"fr","iso_3166_1":"FR","data":{"title":""}}]}}`, id)
+	}))
+	t.Cleanup(srv.Close)
+	disk := &memCache{}
+	first := newTMDB(srv, fakeCred)
+	first.Disk = disk
+	var refs [][2]string
+	for i := 1; i <= n; i++ {
+		id := strconv.Itoa(i)
+		_, _ = first.Movie(ctx, "tmdb:"+id) // its details are on disk
+		keepOld(t, disk, "movie", id, oldSplit)
+		refs = append(refs, [2]string{"movie", id})
+	}
+	p := newTMDB(srv, fakeCred)
+	p.Disk, p.TTL, p.AheadGap = disk, time.Nanosecond, time.Millisecond // all of them old
+	most.Store(0)
+	hits.Store(0)
+	p.KeptTexts(ctx, refs, "fr")
+	waitIdle(t, p)
+	if most.Load() != 1 {
+		t.Errorf("%d reads at the same time, want 1", most.Load())
+	}
+	if h := hits.Load(); h < n || h > n+3 { // the bad one may be retried
+		t.Errorf("%d reads for %d titles", h, n)
+	}
+	for ref, x := range p.KeptTexts(ctx, refs, "fr") {
+		if ref[1] != strconv.Itoa(bad) && x.Name != "" {
+			t.Errorf("%v still %q", ref, x.Name)
+		}
 	}
 }
