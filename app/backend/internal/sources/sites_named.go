@@ -22,6 +22,10 @@ func useNamed(in *Input, src *domain.Source, site *Site) (id string, err error) 
 	if site.SignIn == "key" && key == "" {
 		return "", ErrSiteKey
 	}
+	if site.SignIn != "key" {
+		// The site asks for none, so one typed for another site stays out.
+		in.APIKey = ""
+	}
 	id, in.Protocol = site.ID, namedProtocol(*site)
 	if site.Uses == siteUnit3D {
 		site.ID = siteUnit3D
@@ -61,7 +65,7 @@ func namedKey(src *domain.Source, key, address string) (string, error) {
 		return key, nil
 	}
 	site, ok := SiteByID(id)
-	if !ok {
+	if !ok || site.Uses != "rss" {
 		return "", ErrFeedKey
 	}
 	if site.SignIn != "key" {

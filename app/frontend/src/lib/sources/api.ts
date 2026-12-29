@@ -231,6 +231,8 @@ export function pickSite(f: SourceForm, id: string): void {
 	const s = siteByID(id);
 	if (!s) return;
 	const before = siteByID(f.site);
+	// A key belongs to the site it was typed for.
+	if (f.site !== s.id) f.api_key = '';
 	f.site = s.id;
 	f.protocol = siteProtocol(s.id);
 	f.url = s.url;

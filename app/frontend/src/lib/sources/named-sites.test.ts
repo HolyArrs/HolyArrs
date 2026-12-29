@@ -30,4 +30,17 @@ describe('named sites', () => {
 		expect(seen).toEqual(['usenet', 'torrent', 'usenet']);
 		siteList.sites = null;
 	});
+
+	it('a key typed for one site is not carried to another one', () => {
+		siteList.sites = [named('newznab'), { ...named('unit3d'), sign_in: 'none' }];
+		const f = emptyForm();
+		f.format = 'site';
+		pickSite(f, 'n-newznab');
+		f.api_key = 'mine';
+		pickSite(f, 'n-newznab');
+		expect(f.api_key).toBe('mine');
+		pickSite(f, 'n-unit3d');
+		expect(formBody(f).api_key).toBe('');
+		siteList.sites = null;
+	});
 });
