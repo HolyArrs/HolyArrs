@@ -3,7 +3,6 @@ package downloads
 import (
 	"context"
 	"errors"
-	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -26,23 +25,14 @@ func (m *Manager) ClientCategories(ctx context.Context, d domain.Downloader) ([]
 	return l.ListCategories(ctx)
 }
 
-// oldAppCategories are the categories Sonarr, Radarr and Lidarr name after
-// themselves.
-var oldAppCategories = []string{"tv-sonarr", "sonarr", "radarr", "lidarr"}
-
-// pickable are the client's categories d may be given on its own. With OwnOnly
-// the client is shared with other apps, so the ones the old apps named after
-// themselves are left to them: d would count their torrents as HolyArrs's own.
-func pickable(d domain.Downloader, have []string) []string {
-	if !d.OwnOnly {
-		return have
-	}
-	return slices.DeleteFunc(slices.Clone(have), func(c string) bool { return slices.Contains(oldAppCategories, foldCategory(c)) })
-}
-
-// CategoryPicks are the client's categories that fit each kind, by kind.
-func CategoryPicks(have []string) map[string]string {
+// CategoryPicks are the client's categories that fit each kind, by kind. With
+// OwnOnly the client is shared and any of them may be another app's, so there
+// are none: d would count that app's items as HolyArrs's own.
+func CategoryPicks(d domain.Downloader, have []string) map[string]string {
 	out := map[string]string{}
+	if d.OwnOnly {
+		return out
+	}
 	for kind := range fitNames {
 		if c := PickCategory(kind, have); c != "" {
 			out[kind] = c
@@ -57,9 +47,9 @@ func kindFields(d *domain.Downloader) map[string]*string {
 }
 
 // SettleCategories fits d to its client, as Sonarr does on first grab:
-// when pick is set, each empty per-kind category takes the client's one
-// that fits; then each category d uses that the client lacks is made there,
-// when HolyArrs can and may. It returns the picks it made. Failures are
+// when pick is set and d is not OwnOnly, each empty per-kind category takes the
+// client's one that fits; then each category d uses that the client lacks is
+// made there, when HolyArrs can and may. It returns the picks it made. Failures are
 // quiet: saving never waits on categories, and the user's own are never
 // renamed or removed.
 func (m *Manager) SettleCategories(ctx context.Context, d domain.Downloader, pick bool) map[string]string {
@@ -68,7 +58,7 @@ func (m *Manager) SettleCategories(ctx context.Context, d domain.Downloader, pic
 		return nil
 	}
 	picked := map[string]string{}
-	if pick {
+	if pick && !d.OwnOnly {
 		// A category another Downloader on the same client already lists is
 		// not free: two that share one show its jobs twice, and the health
 		// check says so with a line the person cannot clear without editing a
@@ -79,7 +69,7 @@ func (m *Manager) SettleCategories(ctx context.Context, d domain.Downloader, pic
 			if *f != "" {
 				continue
 			}
-			if c := PickFreeCategory(kind, pickable(d, have), taken); c != "" {
+			if c := PickFreeCategory(kind, have, taken); c != "" {
 				*f, picked[kind] = c, c
 			}
 		}
