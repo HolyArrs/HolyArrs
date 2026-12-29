@@ -226,6 +226,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		if !keyNeedsPerson(err) {
 			return err
 		}
+		waitIsNoFailedStart()
 		return hold(err)
 	}
 	named := os.Getenv(secrets.EnvKeyFile)
