@@ -133,7 +133,7 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 		if m.Title == nil {
 			m = mediafiles.Match{Title: &ref, Conf: releasename.Guess}
 		}
-		_ = sr.nameShared(ctx, c.ti.ID, p, m, load)
+		_ = nameShared(p, m, load)
 	}
 	if calls != 0 || loads != 0 {
 		t.Fatalf("loader called %d times (%d DB loads) for early-rejected candidates, want 0", calls, loads)
@@ -150,7 +150,7 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 		if m.Title == nil {
 			t.Fatalf("candidate %q did not match title ref", name)
 		}
-		got := sr.nameShared(ctx, c.ti.ID, p, m, load)
+		got := nameShared(p, m, load)
 		if got.Conf != releasename.Likely {
 			t.Fatalf("candidate %q conf = %v, want Likely", name, got.Conf)
 		}
@@ -248,4 +248,28 @@ func BenchmarkOtherTitleRefs(b *testing.B) {
 			}
 		}
 	})
+}
+
+// A read that failed says nothing about who else has the name, so the Release
+// stays for a person and the next one reads again.
+func TestNameSharedWhenTheReadFails(t *testing.T) {
+	f := seed(t, "http://127.0.0.1:1/api")
+	sr := &Searcher{Store: f.s}
+	c, err := sr.loadSlot(context.Background(), f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := parseItem(Item{Title: "[G1] Dune Part Two [BD][1080p][x264]", Protocol: "torrent", Size: 8 << 30}, releasename.Hints{})
+	guess := mediafiles.MatchRelease(p, []mediafiles.TitleRef{c.ref()})
+	stopped, stop := context.WithCancel(context.Background())
+	stop()
+	for _, step := range []struct {
+		ctx  context.Context
+		want releasename.Conf
+	}{{stopped, releasename.Guess}, {context.Background(), releasename.Likely}} {
+		got := nameShared(p, guess, func() []mediafiles.TitleRef { return sr.otherTitleRefs(step.ctx, c.ti.ID) })
+		if got.Conf != step.want {
+			t.Errorf("read error %v: conf %v, want %v", step.ctx.Err(), got.Conf, step.want)
+		}
+	}
 }

@@ -230,7 +230,7 @@ type otherTitleRefRow struct {
 }
 
 // otherTitleRefs are the other active Titles of the library, so a loose name
-// is not read as one of them. A failed read returns none.
+// is not read as one of them. A failed read returns nil, no others an empty list.
 func (s *Searcher) otherTitleRefs(ctx context.Context, id int64) []mediafiles.TitleRef {
 	rows, err := database.Select[otherTitleRefRow](ctx, s.Store.Read(), "titles", "state = 'active' AND id != ?", id)
 	if err != nil {

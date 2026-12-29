@@ -205,11 +205,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	films := map[string]filmLookup{}
 	var library []mediafiles.TitleRef
 	var otherTitles []mediafiles.TitleRef
-	otherTitlesLoaded := false
 	loadOthers := func() []mediafiles.TitleRef {
-		if !otherTitlesLoaded {
+		if otherTitles == nil { // not read yet, or the read failed
 			otherTitles = s.otherTitleRefs(ctx, c.ti.ID)
-			otherTitlesLoaded = true
 		}
 		return otherTitles
 	}
@@ -219,7 +217,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
-			m = s.nameShared(ctx, c.ti.ID, p, m, loadOthers)
+			m = nameShared(p, m, loadOthers)
 		}
 		if m.Title != nil && outSince != nil && !f.byID {
 			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
