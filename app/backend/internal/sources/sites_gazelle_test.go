@@ -143,3 +143,12 @@ func TestGazelleSignInPage(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Only whole escapes are read: a name such as Salt&section stays as written.
+func TestGazelleNamesKeepABareAmpersand(t *testing.T) {
+	t.Parallel()
+	items, err := gazelleSearch(t, `{"response":{"results":[{"artist":"Salt&section","groupName":"Hide&copy &amp; Seek","torrents":[{"torrentId":1}]}]}}`)
+	if err != nil || len(items) != 1 || !strings.HasPrefix(items[0].Title, "Salt&section - Hide&copy & Seek") {
+		t.Fatal(items, err)
+	}
+}

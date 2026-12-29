@@ -45,6 +45,10 @@ var (
 	ErrTooBig    = errors.New("the site's answer is larger than 8 MB")
 )
 
+// htmlEntity is a whole escape such as &amp; or &quot;. Go also reads some
+// with no ";", which would turn "Salt&section" into "Salt§ion".
+var htmlEntity = regexp.MustCompile(`&#?[0-9A-Za-z]+;`)
+
 // Spec is the "reader" part of a card.
 type Spec struct {
 	Type        string           `json:"type"`
@@ -375,7 +379,7 @@ func (r *Reader) item(rw row) (Item, bool) {
 	title := r.get("title", rw)
 	if r.spec.Type == "json" {
 		// Some sites escape names as HTML inside their JSON.
-		title = htmlesc.UnescapeString(title)
+		title = htmlEntity.ReplaceAllStringFunc(title, htmlesc.UnescapeString)
 	}
 	it := Item{Title: strings.Join(strings.Fields(title), " ")}
 	it.Link = r.abs(r.get("link", rw))
