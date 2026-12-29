@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Noddwyr"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: nid yw trac sylwebaeth yn cyfrif fel eich iaith mwyach.** Wrth fewnforio â llaw, ceir hyd i'r gyfres hyd yn oed pan mai dim ond y ffolder uwchben y tymor sy'n ei henwi, mae enwau Norwyeg a Daneg yn cyfateb i'w ffilm, ac nid yw gweinydd heb gerddoriaeth yn lawrlwytho cloriau cerddoriaeth mwyach. [Gweld beth sy'n newydd](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: gall pawb gael eu hallweddi API eu hunain.** Gall Rheolau Ansawdd sgorio freeleech a baneri mynegeiwr eraill, mae tabiau manylion Transmission yn gweithio eto, ac mae ffilmiau Ffrangeg yn cadw eu teitlau Ffrangeg. [Gweld beth sy'n newydd](https://holyarrs.com/whats-new/)
 
 > Daw pob poster, trelar a sgôr yn eich HolyArrs o weinydd rwy'n ei redeg ac yn talu amdano fy hun, felly mae'n aros yn rhad ac am ddim i bawb. Os gwnaeth HolyArrs noson ffilm ychydig yn well, mae nawdd yn cadw'r goleuadau ymlaen i ni i gyd 💛
 >

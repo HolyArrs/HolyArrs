@@ -67,6 +67,8 @@ type settings struct {
 	removeStalled bool
 	// deadRule marks a failure from the dead or crawling torrent rule (set by failDead).
 	deadRule bool
+	// unpacked marks a failure from what a finished download's archives held (set by FailUnpacked).
+	unpacked bool
 	// downloaderStuck is set per Downloader for one sync (see downloaderStuck).
 	downloaderStuck bool
 	// The dead or crawling torrent rule; zero is off.

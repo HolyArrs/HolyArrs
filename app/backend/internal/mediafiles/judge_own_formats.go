@@ -119,6 +119,10 @@ func compileSpecs(specs []OwnSpec) ([]ownSpec, bool) {
 			if !slices.Contains(ReleaseTypes, s.Value) {
 				return nil, false
 			}
+		case "indexer_flag":
+			if !slices.Contains(IndexerFlags, s.Value) {
+				return nil, false
+			}
 		case "year":
 			lo, hi, found := strings.Cut(s.Value, "-")
 			a, err1 := strconv.Atoi(strings.TrimSpace(lo))
@@ -251,6 +255,8 @@ func (s ownSpec) test(trait string, p releasename.Result) bool {
 		}
 	case "release_type":
 		hit = releaseType(p) == s.Value
+	case "indexer_flag":
+		hit = slices.Contains(p.SourceFlags, s.Value)
 	case "year":
 		// The name's year, else the title's.
 		y := p.Year.Value
@@ -261,7 +267,8 @@ func (s ownSpec) test(trait string, p releasename.Result) bool {
 	case "source", "modifier":
 		hit = p.Source.Conf != releasename.Unknown && slices.Contains(s.sources, p.Source.Value)
 	case "resolution":
-		hit = p.Resolution.Conf != releasename.Unknown && p.Resolution.Value == s.res
+		// A stored 1440p file is judged as 1080p, so its Release counts as 1080p too: else two of them could take turns.
+		hit = p.Resolution.Conf != releasename.Unknown && (p.Resolution.Value == s.res || ResolutionClass(p.Resolution.Value) == s.res)
 	case "size":
 		hit = s.size.fits(p.Size)
 	}

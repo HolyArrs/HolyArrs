@@ -514,10 +514,7 @@ func (m *Mover) run(ctx context.Context, moveID int64, p *Plan, dry bool, by dom
 				r.bringPast(id, it.Title)
 			}
 		}
-		needs := ""
-		if res == ResCreated || res == ResCreate {
-			needs = it.Needs
-		}
+		needs := r.needsAfter(it, res)
 		if at >= 0 {
 			r.rep.Counts[r.rep.Lines[at].Result]--
 		}
@@ -745,6 +742,9 @@ func (r *run) one(group string, it Item) (string, string) {
 			if it.Person.SignIn != "" {
 				return r.keepSignIn(it, id)
 			}
+		}
+		if res, d, ok := r.takeFolder(id, it.Title, true); ok {
+			return res, d
 		}
 		// A title moved before still takes the quality the old app recorded
 		// for each file, so moving again after reading the old app updates it.

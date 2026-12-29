@@ -271,6 +271,7 @@ func (s *services) fill() {
 			s.Search.OnTurnedDown = s.Downloads.OnTurnedDown
 			s.Search.HasDownloader = s.Downloads.HasDownloader
 			s.Search.LiveTorrents, s.Search.DownloadLive = s.Downloads.LiveTorrents, s.Downloads.IsLive
+			s.Search.SharesTorrent = s.Downloads.SharesTorrent
 			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
 		if s.Metadata != nil {

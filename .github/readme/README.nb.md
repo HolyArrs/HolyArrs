@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: et kommentarspor teller ikke lenger som språket ditt.** Når du importerer for hånd, blir serien funnet selv om bare mappen over sesongmappen har navnet. Norske og danske navn treffer riktig film, og en server uten musikk laster ikke lenger ned musikkomslag. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: alle kan ha sine egne API-nøkler.** Kvalitetsregler kan gi poeng for freeleech og andre indekserflagg, detaljfanene for Transmission virker igjen, og franske filmer beholder de franske titlene sine. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Luchd-taice"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: cha chunntar trac aithris mar do chànan tuilleadh.** Lorgaidh an t-ion-phortadh de làimh an t-sreath fiù ’s mura h-eil ach am pasgan os cionn an t-seusain ga h-ainmeachadh. Freagraidh ainmean Nirribheach is Danmhairgeach ris an fhilm aca, agus cha luchdaich frithealaiche gun cheòl còmhdaichean ciùil a-nuas tuilleadh. [Faic na tha ùr](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: faodaidh na h-iuchraichean API aca fhèin a bhith aig a h-uile duine.** Bheir Riaghailtean càileachd sgòr do freeleech is brataichean inneacsair eile, tha tabaichean mion-fhiosrachaidh Transmission ag obair a-rithist, agus cumaidh filmichean Frangach na tiotalan Frangach aca. [Faic na tha ùr](https://holyarrs.com/whats-new/)
 
 > Thig gach postair, trèilear is rangachadh san HolyArrs agad o fhrithealaiche a ruitheas mi is a phàigheas mi fhìn, gus am fuirich e an-asgaidh dhan a h-uile duine. Ma rinn HolyArrs oidhche nam filmichean beagan na b’ fheàrr dhut, cumaidh an taic agad an solas air dhuinn uile 💛
 >

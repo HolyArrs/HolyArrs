@@ -78,6 +78,25 @@ func TestFinishedOutsideTheRootsListsNoFolder(t *testing.T) {
 	}
 }
 
+// Decypharr and zurg keep a one-file job in a folder named like the file. That
+// one file is listed without a save folder or a path pair, as before; a folder
+// that only looks like a file, or holds other files, still lists nothing.
+func TestFinishedOutsideTheRootsFindsASameNamedFile(t *testing.T) {
+	done := t.TempDir()
+	writeJobFile(t, filepath.Join(done, "Movie.2019.mkv", "Movie.2019.mkv"))
+	writeJobFile(t, filepath.Join(done, "Other.2019.mkv", "else.mkv"))
+	if err := os.MkdirAll(filepath.Join(done, "Deep.mkv", "Deep.mkv"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string]int{"Movie.2019.mkv": 1, "Other.2019.mkv": 0, "Deep.mkv": 0} {
+		content := filepath.ToSlash(filepath.Join(done, name))
+		save, files := readFinished(Job{ContentPath: content, Size: 2048}, nil, "")
+		if len(files) != want || want == 1 && (files[0].Name != name || save != filepath.ToSlash(done)) || want == 0 && save != content {
+			t.Errorf("%s: save %q files %+v", name, save, files)
+		}
+	}
+}
+
 // A link outside the roots keeps the name and size the client gave, whether it
 // leads to a file, a folder or nothing, and whether links are followed.
 func TestFinishedOutsideTheRootsKeepsALink(t *testing.T) {

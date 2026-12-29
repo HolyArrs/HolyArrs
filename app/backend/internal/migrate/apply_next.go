@@ -40,7 +40,7 @@ func next(rep *Report) []string {
 		}
 	}
 	if links {
-		out = append(out, "Imported Indexers and Downloaders are always added paused and cannot reach your home network. Check each one under Settings › Indexers and Settings › Downloaders, turn on \"May reach the local network\" only for one that lives on your network, then resume it.")
+		out = append(out, "Imported Indexers and Downloaders are always added paused. Check each one under Settings › Indexers and Settings › Downloaders, then resume it. An Indexer on your home network also needs \"May reach the local network\" turned on.")
 	}
 	if outside {
 		out = append(out, "Outside lists come over paused; turn each on under Settings › Lists & Tracking after checking its folder and quality set.")

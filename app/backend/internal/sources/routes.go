@@ -38,6 +38,7 @@ type Handlers struct {
 	Cards *cards.Updater
 
 	handoff     handoffCodes
+	signIns     signInSteps
 	bridgeOnce  sync.Once
 	bridgeSvc   *BridgeService
 	bridgeLimit bridgeLimiter

@@ -6113,23 +6113,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
-            "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
-            ],
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
             "type": "string"
           },
           "state": {
@@ -6393,23 +6377,28 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
+            "type": "string"
+          },
+          "site_agent": {
+            "description": "The browser user agent the cookie was made with.",
+            "type": "string"
+          },
+          "site_login": {
+            "description": "cookie signs in with the browser cookie sent as api_key.",
             "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
+              "passkey",
+              "password",
+              "cookie"
             ],
+            "type": "string"
+          },
+          "site_secret": {
+            "description": "The second secret some sites ask beside the password. Empty keeps the saved one.",
+            "type": "string"
+          },
+          "site_user": {
+            "description": "Your user id on the site, or your user name on a site that signs in with a password (api_key is then the password).",
             "type": "string"
           },
           "tags": {
@@ -10369,6 +10358,16 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Allow an AI app that is signing in",
@@ -10446,6 +10445,16 @@
         "responses": {
           "204": {
             "description": "Removed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A key of someone who is not the owner or an admin cannot remove an app sign-in."
           },
           "404": {
             "description": "No such app sign-in."
@@ -11108,8 +11117,18 @@
     },
     "/api/v1/auth/keys": {
       "get": {
-        "description": "Your API keys (the owner sees all), shown by label, last four characters and scopes.",
+        "description": "Your API keys (the owner sees all), shown by label, last four characters and scopes. In the owner's list, owner names the person who holds each key that is not the owner's own. App sign-ins and the caller's own calendar link are not listed; the owner sees everyone else's.",
         "operationId": "listKeys",
+        "parameters": [
+          {
+            "description": "1: only the caller's own keys, also for the owner (My account).",
+            "in": "query",
+            "name": "mine",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -11127,11 +11146,11 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403.",
+        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403. The per-person limit defaults to 50 keys (HOLYARRS_API_KEY_LIMIT). App sign-ins and the calendar link do not count. A key makes no key unless its person is the owner or an admin.",
         "operationId": "makeKey",
         "requestBody": {
           "content": {
@@ -11141,18 +11160,45 @@
                   "label": {
                     "type": "string"
                   },
-                  "scopes": {
-                    "description": "What the key may call: all (every route but the controls; the default) and control (the controls). A key cannot make a key with a scope it does not hold; only the owner and admins may give control.",
+                  "mcp_groups": {
+                    "description": "AI keys only. Omit to use the default groups or send an empty list to select none.",
                     "items": {
                       "enum": [
+                        "see",
+                        "add",
+                        "control",
+                        "settings",
+                        "delete",
+                        "admin",
+                        "approve",
+                        "plugins"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "scopes": {
+                    "description": "Defaults to all (read, write and admin). Only the owner and admins may give control. AI keys require settings permission and use mcp alone. A key cannot grant a scope it does not hold.",
+                    "items": {
+                      "enum": [
+                        "health_read",
+                        "metrics_read",
+                        "calendar_read",
+                        "read",
+                        "write",
+                        "admin",
+                        "control",
                         "all",
-                        "control"
+                        "mcp"
                       ],
                       "type": "string"
                     },
                     "type": "array"
                   }
                 },
+                "required": [
+                  "label"
+                ],
                 "type": "object"
               }
             }
@@ -11188,7 +11234,17 @@
                 }
               }
             },
-            "description": "A scope the caller may not give."
+            "description": "A scope the caller may not give, a key of someone who is not the owner or an admin, an AI key (mcp) without the settings permission, or not a password sign-in."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Make an API key",
@@ -11196,13 +11252,13 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/auth/keys/{id}": {
       "delete": {
-        "description": "Remove an API key.",
+        "description": "Remove an API key. Each person reaches only their own keys; the owner reaches every key. A key revokes no key unless its person is the owner or an admin.",
         "operationId": "deleteKey",
         "parameters": [
           {
@@ -11220,6 +11276,16 @@
           "204": {
             "description": "Done, no body."
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A key of someone who is not the owner or an admin, or not a password sign-in."
+          },
           "404": {
             "content": {
               "application/json": {
@@ -11236,11 +11302,11 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       },
       "put": {
-        "description": "Owner or admin, signed in: set an AI (mcp) key's mcp_groups. Admins reach only their own keys. Scopes stay fixed.",
+        "description": "Signed in, not with a key, and with the settings permission: set an AI (mcp) key's mcp_groups. Each person reaches only their own keys; the owner reaches every key. Scopes stay fixed.",
         "operationId": "editKey",
         "parameters": [
           {
@@ -11269,7 +11335,8 @@
                         "settings",
                         "delete",
                         "admin",
-                        "approve"
+                        "approve",
+                        "plugins"
                       ],
                       "type": "string"
                     },
@@ -11293,7 +11360,7 @@
             "description": "Unknown group, or not an AI key."
           },
           "403": {
-            "description": "Not the owner or an admin, or called with a key."
+            "description": "Called with a key, without the settings permission, or not a password sign-in."
           },
           "404": {
             "description": "No such key."
@@ -11304,7 +11371,7 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       }
     },
@@ -15489,7 +15556,7 @@
     },
     "/api/v1/downloaders/{id}/bulk": {
       "post": {
-        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). On a read-only Downloader of any kind, \"hide\" takes ended jobs off the Downloads screen and leaves them in the Downloader. Removing or hiding items HolyArrs did not send needs the settings permission.",
+        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). \"hide\" takes jobs of a Downloader of any kind off the Downloads screen and leaves them in it (on a read-only Downloader only ended ones); it ends the download HolyArrs had for one, and skips jobs the Downloader no longer lists. Removing or hiding items HolyArrs did not send needs the settings permission.",
         "parameters": [
           {
             "in": "path",
@@ -17931,6 +17998,10 @@
                         "client_note": {
                           "description": "Set when the Downloader refused to remove it: what it said. HolyArrs asks again on the next sync.",
                           "type": "string"
+                        },
+                        "left": {
+                          "description": "True when the job stays in the Downloader (in_client \"leave\").",
+                          "type": "boolean"
                         }
                       },
                       "type": "object"
@@ -36361,7 +36432,7 @@
     },
     "/api/v1/sources/{id}/handoff": {
       "post": {
-        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only IPTorrents and built-in sites that sign in with a browser cookie.",
+        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only sites that sign in with a browser cookie, or can.",
         "parameters": [
           {
             "in": "path",
@@ -36577,7 +36648,7 @@
     },
     "/api/v1/sources/{id}/test": {
       "post": {
-        "description": "Reads its caps (or its rss feed) and says the result in plain words. A working answer ends a back-off pause.",
+        "description": "Reads its caps (or its rss feed) and says the result in plain words. A working answer ends a back-off pause. On a site with a password sign-in it also signs in; when the site asks for a picture check or a two-step code, the answer has sign_in, and the next call sends back its step with the answer.",
         "operationId": "testSource",
         "parameters": [
           {
@@ -36589,6 +36660,32 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sign_in": {
+                    "properties": {
+                      "answer": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "step": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
         "responses": {
           "200": {
             "content": {
@@ -36606,6 +36703,22 @@
                     },
                     "ok": {
                       "type": "boolean"
+                    },
+                    "sign_in": {
+                      "description": "What the site asks of you before it signs in: the picture to read and whether it takes a two-step code.",
+                      "properties": {
+                        "code": {
+                          "type": "boolean"
+                        },
+                        "picture": {
+                          "description": "A data: address.",
+                          "type": "string"
+                        },
+                        "step": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
                     },
                     "text": {
                       "type": "string"

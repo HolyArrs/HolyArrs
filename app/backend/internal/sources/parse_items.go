@@ -36,8 +36,11 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		} else if t, err := time.Parse(time.RFC1123, pd); err == nil {
 			i.Published = t.UTC()
 		}
+		leechers := -1
 		for _, a := range it.Attrs {
-			switch strings.ToLower(a.Name) {
+			name := strings.ToLower(a.Name)
+			i.readFlag(name, a.Value)
+			switch name {
 			case "seeders":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Seeders = &n
@@ -46,14 +49,9 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
 				}
-			case "tag":
-				// Prowlarr also names its flags as tags.
-				if strings.EqualFold(strings.TrimSpace(a.Value), "freeleech") {
-					i.Freeleech = true
-				}
-			case "downloadvolumefactor":
-				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
-					i.Freeleech = true
+			case "leechers":
+				if n, err := strconv.Atoi(a.Value); err == nil && n >= 0 {
+					leechers = n
 				}
 			case "infohash":
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {
@@ -64,6 +62,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if h := MagnetHash(strings.TrimSpace(a.Value)); h != "" && i.InfoHash == "" {
 					i.InfoHash = h
 				}
+				i.MagnetName = magnetName(strings.TrimSpace(a.Value))
 			case "files":
 				if n, err := strconv.Atoi(a.Value); err == nil && n > 0 {
 					i.Files = n
@@ -82,8 +81,16 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				}
 			}
 		}
+		// Some sites give leechers alone; peers counts the seeders too.
+		if i.Peers == nil && i.Seeders != nil && leechers >= 0 {
+			n := *i.Seeders + leechers
+			i.Peers = &n
+		}
 		if len(i.Languages) == 0 {
 			i.Languages = addLanguages(nil, it.Language)
+		}
+		if i.InfoHash == "" {
+			i.InfoHash = MagnetHash(i.Link)
 		}
 		if i.Title == "" || i.Link == "" {
 			continue

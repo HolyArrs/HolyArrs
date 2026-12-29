@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: jalur audio koméntar geus teu diitung deui salaku basa anjeun.** Impor sacara manual bisa manggihan serial sanajan ngaranna ngan aya dina folder di luhureun musim, ngaran Norwégia jeung Dénmark cocog jeung pilemna, sarta server tanpa musik geus teu ngundeur deui sampul musik. [Tingali naon nu anyar](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: unggal jalma bisa boga konci API sorangan.** Aturan Kualitas bisa méré peunteun freeleech jeung tanda indexer séjénna, tab detil Transmission jalan deui, sarta pilem Prancis tetep maké judul Prancisna. [Tingali naon nu anyar](https://holyarrs.com/whats-new/)
 
 > Unggal poster, trailer jeung peunteun di HolyArrs anjeun asalna ti server nu dijalankeun jeung dibayar ku kuring sorangan, sangkan tetep gratis pikeun kabéh jalma. Mun peuting lalajo pilem di imah anjeun jadi leuwih pikaresepeun ku ayana HolyArrs, sponsor mantuan sangkan serverna tetep hurung pikeun urang kabéh 💛
 >

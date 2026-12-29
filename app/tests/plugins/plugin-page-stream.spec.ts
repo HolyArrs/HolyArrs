@@ -165,3 +165,56 @@ for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) 
 		}
 	});
 }
+
+// The address a page loads its files from ends ten minutes after its last renewal, so the app renews it while the page
+// is open: the same address every time, since a new one would reload the page and lose what the person did in it.
+test('an open plugin page has its address renewed and loads files without reloading', async ({ page }) => {
+	test.setTimeout(300_000);
+	await signedIn(page);
+	await page.clock.install();
+	await page.goto('/add-ons/player/late');
+	const frame = page.frameLocator('iframe');
+	await frame.getByRole('button', { name: 'Load' }).click();
+	await expect(frame.locator('#out')).toHaveText('+');
+	const src = await page.locator('iframe').getAttribute('src');
+	for (let i = 0; i < 2; i++) {
+		const renewed = page.waitForResponse((r) => r.url().endsWith('/plugin-pages/player/late/open'));
+		await page.clock.fastForward(61_000);
+		const r = await renewed;
+		expect(r.status()).toBe(200);
+		expect(r.request().postDataJSON()).toEqual({ keep: src!.split('/')[4] });
+	}
+	expect(await page.locator('iframe').getAttribute('src')).toBe(src);
+	await frame.getByRole('button', { name: 'Load' }).click();
+	await expect(frame.locator('#out')).toHaveText('++');
+
+	// Leaving for another page of the app, without a full load, ends the renewals.
+	await page.locator('a[href="/"]').first().click();
+	await expect(page.locator('iframe')).toHaveCount(0);
+	let late = 0;
+	page.on('request', (q) => void (q.url().endsWith('/player/late/open') && late++));
+	await page.clock.fastForward(121_000);
+	expect(late).toBe(0);
+});
+
+test('a slow answer for a plugin page already left does not replace the one now open', async ({ page }) => {
+	test.setTimeout(300_000);
+	await signedIn(page);
+	let answer = () => {};
+	const held = new Promise<void>((done) => (answer = done));
+	await page.route('**/plugin-pages/player/late/open', async (route) => (await held, await route.continue()));
+	const asked = page.waitForRequest('**/plugin-pages/player/late/open');
+	await page.goto('/add-ons/player/late');
+	await asked;
+	await page.evaluate(() => {
+		const a = Object.assign(document.createElement('a'), { href: '/add-ons/player/paper', id: 'go' });
+		document.body.append(a);
+		a.click();
+	});
+	await expect(page.locator('iframe')).toHaveAttribute('src', /paper\.html/);
+	const came = page.waitForResponse('**/plugin-pages/player/late/open');
+	answer();
+	await came;
+	await page.waitForTimeout(300);
+	await expect(page.locator('iframe')).toHaveAttribute('src', /paper\.html/);
+});

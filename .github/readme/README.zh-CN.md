@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: 评论音轨不再算作你的语言。** 手动导入时，即使只有季上一层的文件夹带有剧名，也能找到这部剧；挪威语和丹麦语名称能匹配到对应的电影；没有音乐的服务器不再下载音乐封面。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: 现在每个人都能拥有自己的 API 密钥。** 质量规则可以为免费下载及其他索引器标记打分，Transmission 详情标签页恢复正常，法国电影保留法语片名。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >
