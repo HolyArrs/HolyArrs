@@ -30,3 +30,8 @@ func (t Title) TrustedIDs() map[string]string {
 func TrustedTMDB(kind, tmdb, tvdb, tvmaze string) string {
 	return Title{Kind: kind, SourceIDs: map[string]string{"tmdb": tmdb, "tvdb": tvdb, "tvmaze": tvmaze}}.TrustedTMDB()
 }
+
+// TrustedTMDBSQL is TrustedTMDB as a where clause on titles, for finding the
+// Library title that is the one with a TMDB id.
+const TrustedTMDBSQL = `NOT (kind = 'show' AND json_extract(source_ids, '$.tmdb')
+	IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), '')))`

@@ -41,8 +41,7 @@ func (h *Handlers) TitleAllowed(r *http.Request, t Title) bool {
 func (h *Handlers) LibraryRating(ctx context.Context, kind, tmdbID string) (string, bool) {
 	var rating string
 	err := h.Store.Read().QueryRowContext(ctx, `SELECT rating FROM titles WHERE kind = ? AND state != 'removed'
-		AND json_extract(source_ids, '$.tmdb') = ? AND NOT (kind = 'show' AND json_extract(source_ids, '$.tmdb')
-		IN (COALESCE(json_extract(source_ids, '$.tvdb'), ''), COALESCE(json_extract(source_ids, '$.tvmaze'), ''))) ORDER BY id LIMIT 1`, kind, tmdbID).Scan(&rating)
+		AND json_extract(source_ids, '$.tmdb') = ? AND `+TrustedTMDBSQL+` ORDER BY id LIMIT 1`, kind, tmdbID).Scan(&rating)
 	return rating, err == nil
 }
 
@@ -278,14 +277,15 @@ func (h *Handlers) KidMovies(ctx context.Context, v metadata.View, ms []metadata
 	return out
 }
 
-// KidShows keeps the looked-up shows v allows.
+// KidShows keeps the looked-up shows v allows. A copied TMDB id is not asked
+// for a rating, as that is another show's: without one of its own it is left out.
 func (h *Handlers) KidShows(ctx context.Context, v metadata.View, shows []metadata.Show) []metadata.Show {
 	if !v.Limited() {
 		return shows
 	}
 	refs := make([]RatingRef, len(shows))
 	for i, sh := range shows {
-		refs[i] = RatingRef{Kind: "show", TMDBID: sh.IDs["tmdb"], Rating: sh.Rating}
+		refs[i] = RatingRef{Kind: "show", TMDBID: TrustedTMDB("show", sh.IDs["tmdb"], sh.IDs["tvdb"], sh.IDs["tvmaze"]), Rating: sh.Rating}
 	}
 	ok := h.KidAllowed(ctx, v, refs, 0)
 	out := []metadata.Show{}
