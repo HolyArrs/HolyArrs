@@ -292,6 +292,10 @@ func (t *TMDB) rememberTexts(kind, tmdbID string, texts map[string]TitleText) {
 	if t.texts == nil || len(t.texts) >= startup.LowMemoryPick(maxCache, 200) {
 		t.texts = map[string]map[string]TitleText{}
 	}
+	_, have := t.texts[kind+"|"+tmdbID][pickedKey]
+	if _, fresh := texts[pickedKey]; have && !fresh {
+		return // old texts read from Disk just before the new ones were kept
+	}
 	t.texts[kind+"|"+tmdbID] = texts
 }
 

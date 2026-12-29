@@ -259,3 +259,13 @@ func TestOldKeptNameNoTranslations(t *testing.T) {
 		t.Errorf("%d reads, want 1", hits.Load())
 	}
 }
+
+// Old texts read from Disk late never replace the new ones in memory.
+func TestOldKeptNameNeverReplacesNew(t *testing.T) {
+	ctx, p := context.Background(), &TMDB{}
+	p.keepTexts(ctx, "movie", "5", map[string]TitleText{"fr": {Overview: "new"}})
+	p.rememberTexts("movie", "5", map[string]TitleText{"fr": {Name: "Divisé"}})
+	if x, _ := p.KeptText(ctx, "movie", "5", "fr"); x.Name != "" || x.Overview != "new" {
+		t.Errorf("old text came back: %+v", x)
+	}
+}
