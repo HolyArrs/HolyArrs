@@ -190,10 +190,16 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 				}
 			}
 			if ok && j.State == StateFinished {
-				if full, err := e.Get(ctx, d.ExternalID); err == nil {
+				full, err := e.Get(ctx, d.ExternalID)
+				switch {
+				case m.listWaits(dr, d.ID, err):
+					// Done but not taken yet, as while a client still moves the files. If
+					// it is removed now, the look on disk finds it.
+					j.State, j.Progress = StateQueued, 1
+				case err == nil:
 					j = full
 				}
-				if len(j.Files) == 0 {
+				if j.State == StateFinished && len(j.Files) == 0 {
 					j.SavePath, j.Files = readFinished(j, dr.PathMap, mapLocal(m.SavePath, dr.PathMap))
 				}
 			} else if ok && dr.Protocol == "torrent" && len(d.FilesSeen) == 0 && j.State != StateFailed && st.failDangerous {

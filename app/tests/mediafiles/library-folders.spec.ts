@@ -186,7 +186,8 @@ test('Look again for an episode file marked missing before the setting was chang
 	expect(await slot(2), 'a rescan leaves a file marked missing earlier').toBe(start);
 
 	await page.getByTestId('deleted-earlier-episodes').getByRole('link').click();
-	await page.getByRole('button', { name: `Check files against disk in ${shelf}` }).click();
+	await page.locator('#main .folder').filter({ hasText: shelf }).getByTestId('folder-open').click();
+	await page.getByRole('button', { name: 'Check files against disk' }).click();
 	const still = page.getByTestId('disk-still');
 	await expect(still).toContainText('Marked missing earlier: 1');
 	await expect(still).toContainText('Pewter.Lagoon.S01E02');
@@ -203,7 +204,7 @@ test('Look again for an episode file marked missing before the setting was chang
 
 	// The other files go too, as when the drive is away, and are marked missing: removing the show still asks about the drive first.
 	for (const n of [1, 3]) rmSync(join(shelf, name, file(n)));
-	const again = page.getByRole('button', { name: 'Check again' });
+	const again = page.getByRole('dialog', { name: 'Check files against disk' }).getByRole('button', { name: 'Check again' });
 	await expect(async () => {
 		await again.click();
 		await expect(page.getByTestId('disk-fix-gone')).toBeVisible({ timeout: 2_000 });

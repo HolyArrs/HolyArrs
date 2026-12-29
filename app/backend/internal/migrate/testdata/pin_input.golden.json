@@ -16,6 +16,7 @@
         "ids": {
           "s": "s"
         },
+        "collection": 7,
         "path": "s",
         "folder": "s",
         "monitored": true,
@@ -35,6 +36,14 @@
           {
             "season": 7,
             "episode": 7
+          }
+        ],
+        "numbering": [
+          {
+            "season": 7,
+            "number": 7,
+            "air_date": "s",
+            "title": "s"
           }
         ],
         "music_albums": [
@@ -321,6 +330,12 @@
         "needs_reentry": [
           "s"
         ]
+      }
+    ],
+    "collections": [
+      {
+        "tmdb": 7,
+        "name": "s"
       }
     ],
     "notifications": [

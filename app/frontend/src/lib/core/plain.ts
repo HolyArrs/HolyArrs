@@ -118,10 +118,14 @@ export function peopleNames(list: (string | null | undefined)[]): string {
 	return t('core.plain.nameList', { names: real.slice(0, -1).join(', '), last: real[real.length - 1] });
 }
 
+// The download is saved in a folder HolyArrs does not read (importer unreadFolderLead).
+export const unreadFolder = (r: string) => /^\s*HolyArrs doesn't read the folder this download is saved in: /i.test(r);
+
 // Splits a failure into a readable lead and the raw text kept as detail.
 export function plainReason(text: string): { text: string; detail?: string } {
 	const raw = text.trim();
-	if (!technical.test(raw)) return { text: raw };
+	// HolyArrs's own line about a folder it does not read names that folder: it is shown whole.
+	if (!technical.test(raw) || unreadFolder(raw)) return { text: raw };
 	let cut = raw.indexOf(': ');
 	while (cut > 0 && !technical.test(raw.slice(cut + 2))) cut = raw.indexOf(': ', cut + 2);
 	const head = cut > 0 ? raw.slice(0, cut).trim() : '';

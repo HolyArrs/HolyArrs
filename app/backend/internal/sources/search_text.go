@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -24,15 +25,27 @@ func textQuery(q Query) string {
 }
 
 // musicText is the search text for an artist and album: as the older music
-// app sends it, a dot is a gap (R.E.M. -> R E M).
-func musicText(s string) string { return strings.Join(splitWords(s), " ") }
+// app sends it, a dot is a gap (R.E.M. -> R E M). Vowel signs and tone marks
+// stay on their letters, so Thai and Hindi names stay whole.
+func musicText(s string) string {
+	words := strings.FieldsFunc(apostrophes.Replace(s), func(r rune) bool {
+		return !isWordRune(r) && !unicode.IsMark(r)
+	})
+	// An emoji's variation selector is a mark with no letter to stay on.
+	for i, w := range words {
+		words[i] = strings.TrimLeftFunc(w, unicode.IsMark)
+	}
+	words = slices.DeleteFunc(words, func(w string) bool { return w == "" })
+	return strings.Join(words, " ")
+}
+
+var apostrophes = strings.NewReplacer("'", "", "’", "", "‘", "", "`", "")
+
+func isWordRune(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
 
 // splitWords drops apostrophes and splits on every other mark.
 func splitWords(s string) []string {
-	s = strings.NewReplacer("'", "", "’", "", "‘", "", "`", "").Replace(s)
-	return strings.FieldsFunc(s, func(r rune) bool {
-		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
-	})
+	return strings.FieldsFunc(apostrophes.Replace(s), func(r rune) bool { return !isWordRune(r) })
 }
 
 // nameWords are a title's or a release name's words for the id-answer

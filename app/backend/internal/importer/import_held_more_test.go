@@ -44,13 +44,14 @@ func TestRefusedMovieRetryWithASizeTheLibraryDoesNotKnow(t *testing.T) {
 }
 
 // A link counts with the size of the film it leads to. A file at the place
-// with the old copy's size, as recorded or as it waits, may be the old copy.
+// with the size and content of the held copy may be the old copy. The size in the
+// Library does not count: a rescan may have read it from the new file.
 func TestPutBackHeldAtATakenPlace(t *testing.T) {
 	for _, c := range []struct {
 		name             string
 		held, at, record int
 		link, stuck      bool
-	}{{"links", 100, 2048, 100, true, true}, {"same film by link", 100, 100, 100, true, false}, {"size as recorded", 50, 100, 100, false, false}, {"size as it waits", 100, 100, 7, false, false}} {
+	}{{"links", 100, 2048, 100, true, true}, {"same film by link", 100, 100, 100, true, false}, {"size as recorded", 50, 100, 100, false, true}, {"size as it waits", 100, 100, 7, false, false}} {
 		t.Run(c.name, func(t *testing.T) {
 			dir := t.TempDir()
 			spot, held := filepath.Join(dir, "Dune", "Dune.mkv"), filepath.Join(dir, HoldingDir, "2026-12-24", "Dune", "Dune.mkv")

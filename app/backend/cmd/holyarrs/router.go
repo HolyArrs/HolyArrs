@@ -41,7 +41,7 @@ func (a *handlers) byHandRoutes(m *http.ServeMux) {
 			return nil
 		}
 		return a.s.Plugins.GrantedFolders(id)
-	}}}
+	}, OnImported: a.dl.Manager().ClearFinished}}
 	if h.SavePath == "" && a.s.Library != nil {
 		h.SavePath = a.s.Library.SavePath
 	}

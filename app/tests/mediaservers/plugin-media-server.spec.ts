@@ -32,7 +32,7 @@ test('a plugin serves a media server: add, test, watch history, owner-only link,
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/settings/media-servers');
 	await page.getByRole('button', { name: 'Add a media server' }).first().click();
-	await page.getByLabel('Kind').selectOption('plugin');
+	await page.getByRole('radio', { name: 'From a plugin' }).check();
 	await page.getByTestId('ms-plugin').selectOption('fake-ms');
 	await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Tofa');
 	await noSidewaysScroll(page);

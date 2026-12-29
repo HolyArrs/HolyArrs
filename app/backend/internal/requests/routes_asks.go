@@ -2,6 +2,7 @@ package requests
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"log"
 	"net/http"
@@ -665,6 +666,20 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		webserver.Fail(w, http.StatusNotFound, "no such user")
 		return
+	}
+	// An admin's own and another admin's or the owner's values are the
+	// owner's to change, as on the People page.
+	if who, ok := webserver.From(r.Context()); ok && who.Role != webserver.RoleOwner {
+		var role string
+		err := h.Store.Read().QueryRowContext(r.Context(), userRoleSQL, id).Scan(&role)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		if err == nil && role != webserver.RoleMember {
+			webserver.Fail(w, http.StatusForbidden, "only the owner can change an admin")
+			return
+		}
 	}
 	var body struct {
 		PersonLimit

@@ -99,6 +99,10 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		refused[d.ID] = err == nil && !ok && refused[d.ID]
 		if refused[d.ID] {
 			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+		} else if err == nil && ok {
+			var owed bool
+			owed, err = mediafiles.SlotsOwed(ctx, m.Store.Read(), d.ID, d.SlotIDs)
+			ok = !owed
 		}
 		if err == nil && ok {
 			list = append(list, d)
@@ -322,7 +326,7 @@ func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Download
 	local := filepath.Clean(mapLocal(content, dr.PathMap))
 	keep, err := m.libraryFolders(ctx)
 	if err != nil {
-		return "HolyArrs could not read its Library folders"
+		return cantReadFolders
 	}
 	if inLibrary(local, keep) {
 		return local + " is a Library folder or is in or around one"

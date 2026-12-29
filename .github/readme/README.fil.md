@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: may 100 wika na, mas ligtas ang mga panuntunan sa paglilinis, at mas mabilis ang malalaking Library.** Habang hindi nakakonekta ang drive o hindi maabot ang media server, naghihintay lang ang mga panuntunan sa paglilinis at walang binubura. Mas mabilis nang buksan at i-scroll ang malalaking Library, at kusa nang lumalabas ang mga bagong indexer site. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: napag-iiba na ang mga palabas na magkapareho ang pangalan.** Naghihintay sa Suriin ang pelikulang nasa dalawang file sa halip na pumasok nang kalahati, inaalis pagkatapos ma-import ang mga download mula sa mga plugin, at pare-pareho na ang itsura ng bawat page ng Mga Setting. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
 
 > Ang bawat poster, trailer at score sa HolyArrs mo ay galing sa server na ako mismo ang nagpapatakbo at nagbabayad, kaya nananatili itong libre para sa lahat. Kung napaganda nang kaunti ng HolyArrs ang movie night mo, ang sponsor ang nagpapanatiling bukas ang ilaw para sa ating lahat 💛
 >
