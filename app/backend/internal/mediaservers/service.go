@@ -193,7 +193,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			}
 			m.TokenSecretID = &nid
 		}
-		if err := updateServer(tx, &m, by); err != nil {
+		if err := errors.Join(updateServer(tx, &m, by), forgetWatchIfMoved(ctx, tx, old, m)); err != nil {
 			return err
 		}
 		if old.MonitorPlayback != m.MonitorPlayback || (old.MonitorPlayback && (m.URL != old.URL || m.AllowLocal != old.AllowLocal || in.Token != "")) {
@@ -225,7 +225,7 @@ func Remove(ctx context.Context, s *database.Store, v *secrets.Vault, id int64) 
 			}
 		}
 		// A new server may get this id: it starts with a whole history read.
-		if err := database.PutSetting(tx, watchGroup, watchMarkKey+strconv.FormatInt(id, 10), "", domain.System, time.Now().UTC()); err != nil {
+		if err := forgetWatchRead(ctx, tx, id); err != nil {
 			return err
 		}
 		return deleteServer(tx, id)
@@ -345,6 +345,7 @@ type Linker struct {
 	// kodiMu keeps Kodi batches one at a time (see kodiTell).
 	kodiMu  sync.Mutex
 	pending map[string]string // folder -> change
+	left    map[string]bool   // folder a title left -> still on disk, known once sent
 	kinds   map[string]string // folder -> title kind (movie, show, artist)
 	timer   *time.Timer
 	wg      sync.WaitGroup
@@ -482,26 +483,19 @@ func (l *Linker) queue(ctx context.Context, folder, change, kind string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	if l.pending == nil {
-		l.pending, l.kinds = map[string]string{}, map[string]string{}
+		l.pending = map[string]string{}
+	}
+	if l.kinds == nil {
+		l.kinds = map[string]string{}
 	}
 	if kind != "" {
 		l.kinds[folder] = kind
 	}
 	if was, ok := l.pending[folder]; ok && was != change {
-		change = Modified // several kinds piled up
+		change = piledUp(was, change)
 	}
 	l.pending[folder] = change
-	if l.timer == nil {
-		d := l.Delay
-		if d <= 0 {
-			d = 10 * time.Second
-		}
-		l.wg.Add(1)
-		l.timer = time.AfterFunc(d, func() {
-			defer l.wg.Done()
-			jobs.Guard("media_servers", func() { l.Flush(context.WithoutCancel(ctx)) })
-		})
-	}
+	l.flushLater(ctx)
 }
 
 // Wait waits for a gathered batch to be sent.
@@ -545,10 +539,10 @@ func (l *Linker) Stop() {
 // wants them.
 func (l *Linker) Flush(ctx context.Context) {
 	l.mu.Lock()
-	batch, kinds := l.pending, l.kinds
-	l.pending, l.kinds, l.timer = nil, nil, nil
+	batch, kinds, left := l.pending, l.kinds, l.left
+	l.pending, l.kinds, l.left, l.timer = nil, nil, nil, nil
 	l.mu.Unlock()
-	if len(batch) == 0 {
+	if len(batch) == 0 && len(left) == 0 {
 		return
 	}
 	ms, err := enabledServers(ctx, l.Store.Read())
@@ -560,12 +554,19 @@ func (l *Linker) Flush(ctx context.Context) {
 	for f := range batch {
 		folders = append(folders, f)
 	}
+	folders = l.lookAtLeft(ctx, folders, batch, left, flatRoots)
 	sort.Strings(folders)
 	for _, m := range ms {
 		var send []Update
+		imported := false
 		for _, f := range folders {
 			ch := batch[f]
-			if ((ch == Created || ch == subtitleWritten) && !m.OnImport) || (ch == Modified && !m.OnRename) || (ch == Deleted && !m.OnDelete) {
+			there, wasLeft := left[f]
+			if wasLeft {
+				if ch = leftChange(m, ch, there); ch == "" {
+					continue
+				}
+			} else if !wants(m, ch) {
 				continue
 			}
 			if isMusicOnly(m) && kinds[f] != "artist" {
@@ -574,20 +575,16 @@ func (l *Linker) Flush(ctx context.Context) {
 			if isVideoOnly(m) && kinds[f] == "artist" {
 				continue // Silo holds no music libraries
 			}
-			send = append(send, Update{Path: MapPath(m, f), Change: sentChange(ch), Kind: kinds[f], Flat: flatRoots[f]})
+			send = append(send, Update{Path: MapPath(m, f), Change: sentChange(ch), Kind: kinds[f], Flat: flatRoots[f], Left: wasLeft})
+			imported = imported || batch[f] == Created || batch[f] == importedToo
 		}
 		if len(send) == 0 {
 			continue
 		}
 		err := l.Tell(ctx, m, send)
 		l.record(ctx, m, send, err)
-		if err == nil && m.Kind == "plex" {
-			for _, u := range send {
-				if u.Change == sentChange(Created) {
-					l.LabelAfterScan() // new in the Library: label it once Plex has it
-					break
-				}
-			}
+		if err == nil && m.Kind == "plex" && imported {
+			l.LabelAfterScan() // new in the Library: label it once Plex has it
 		}
 	}
 }
@@ -596,9 +593,11 @@ func (l *Linker) Flush(ctx context.Context) {
 type Update struct {
 	Path   string `json:"path"`
 	Change string `json:"change"`
-	// Kind is the title kind (empty = movie); Flat: Path is a flat movie Library folder root.
+	// Kind is the title kind (empty = movie); Flat: Path is a Library folder root that
+	// titles lie in; Left: a title went away from it, and it may be cleared any moment.
 	Kind string `json:"-"`
 	Flat bool   `json:"-"`
+	Left bool   `json:"-"`
 }
 
 func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update, sendErr error) {

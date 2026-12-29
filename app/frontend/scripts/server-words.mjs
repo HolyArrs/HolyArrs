@@ -58,10 +58,42 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 const handLines = { 'Because you have {name}': 'suggest', 
 	// sources health.go HealthOf and health.go: why a Source rests ({d} is a line of its own), with its name in front in Alerts.
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
+	// sources service.go ErrSiteKey and ErrFeedKey: a person adding a site, or giving it a new key, reads these.
+	'this site needs your key: paste it from your account on the site': 'sources', 'this site left the list: paste the whole feed address with your new key in it': 'sources',
+	// sources sites_password.go and sign_in_save.go: signing in to a site with a password, with the site's name in front.
+	...Object.fromEntries([
+		'{name} needs you to sign in again: press Test',
+		'{name} needs you to finish signing in: press Test',
+		'{name} needs your user name and password',
+		'{name} needs your PID',
+		'paste only the key itself, not a whole link or cookie',
+		'{name} needs your browser cookie',
+		'{name} needs your user id and your passkey',
+		'{name} takes no browser cookie: remove this Source and add {name2} instead',
+		'{name} needs only your passkey, not a whole link or cookie; paste just that',
+		'{name} asks to sign in again',
+		'{name} signed HolyArrs in but still asks to sign in',
+		'{name} shows a check that only works in a browser; sign in with the browser cookie instead',
+		'{name} refused the sign-in',
+		'{name} refused the sign-in: {d}',
+		'{name} did not take the user name and password',
+		'that sign-in ran out; press Test to start again',
+		'the sign-in was changed meanwhile; press Test again',
+		'type a user name of up to 200 characters, on one line',
+		'the address must start with https://, so your password is never sent in the open',
+		'the way to sign in changed; type the password or the cookie again',
+	].map((l) => [l, 'sources'])),
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// sources pick_limit.go: why a Release waits.
+	'Indexer {name} is at its pick limit: {n} of {limit} in the last {window}': 'sources',
+	"waiting for an indexer's pick limit; asking the other indexers too": 'sources',
+	// sources settle.go: a Slot whose Release waits out a delay.
+	'holding {name}': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
+		"HolyArrs can't tell whether {name} got 1 download. Look in {name2}, then press Give up on it in Settings > Downloaders. A download already there stays",
+		"HolyArrs can't tell whether {name} got {n} downloads. Look in {name2}, then press Give up on it for each in Settings > Downloaders. Downloads already there stay",
 		'Downloader {name} does not answer',
 		'Downloader {name} does not answer: {d}',
 		'Downloader {name} turned down the sign-in',
@@ -107,14 +139,26 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// library delete.go and deleteshows.go: why a file stays on disk.
 	...Object.fromEntries(['kept: files stay on disk unless you choose to delete them', 'kept: the Library folder is look-only; HolyArrs never deletes files there',
 		'kept: found on disk, not imported or adopted; HolyArrs never deletes it', 'kept: the file is not on disk', 'kept: it also holds {names}, which stays', 'not in the Library'].map((l) => [l, 'library'])),
+	// library formats_convert.go longPattern: why a format with a too long pattern is left out.
+	...Object.fromEntries(['a {n}-byte release group pattern (the limit is {limit})', 'a {n}-byte release title pattern (the limit is {limit})',
+		'a {n}-byte edition pattern (the limit is {limit})'].map((l) => [l, 'library'])),
 	// library adoptmusic.go: why an album folder or a track was left alone.
 	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
 		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
 		'not in an album folder; left alone'].map((l) => [l, 'library'])),
+	// downloads attempts.go ErrPendingAttempt: kept in a var, so the scan cannot see it.
+	"HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it": 'downloads',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
-	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	'this Version still has files; remove them first': 'library', "this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
+	// library library.go: errAdoptMoved, kept in a var.
+	'this file moved since the scan; scan again to see where it is now': 'library',
+	// library tidy.go: why Undo last tidy leaves a file where it is, kept in consts.
+	'this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this': 'library',
+	'this file belongs to a movie that is in the Library now, so it stays with it': 'library',
+	'this file is no longer where the tidy put it, so there is nothing to put back': 'library',
+	'the folder the tidy made for this file is not there; if you renamed or deleted it, there is nothing to put back; if its drive is off, connect it and undo again': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,
 	// put together from a genre (lower case), a decade or a name. server-words.ts only fills a {genre} with a known genre.
 	...Object.fromEntries(['Top picks for you', 'Trending this week everywhere', 'Because you asked for {name}', 'More from {name}', '{genre} picks for you',
@@ -149,6 +193,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'Download removed by {name}; its files were kept: {why}': 'downloads', 'Download removed; its files were kept: {why}': 'downloads',
 	// Why the files stayed (seed_cleanup.go keepFilesWhy, remove_done.go doneKeepWhy), said inside the line above.
 	'{path} is a Library folder or is in or around one': 'downloads', '{path} is a whole save folder': 'downloads',
+	"{path} is in or around HolyArrs's own data": 'downloads',
 	'{name} did not say where they are': 'downloads', 'HolyArrs could not read its Library folders': 'downloads',
 	'HolyArrs could not check whether another torrent uses them': 'downloads', 'another torrent in {name} uses {path}': 'downloads',
 	'HolyArrs could not reach {name}': 'downloads',
@@ -158,6 +203,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"Not downloaded: it's on {name}. Approve it again to download it anyway.": 'requests',
 	"It's on {name}, one of the streaming services set in Requests settings, so it was not downloaded. Approve it again to download it anyway.": 'requests',
 	"HolyArrs is putting this download's files in the library; remove it once that is done": 'downloads',
+	'the import of this download was cut short; import it from its card first, or choose Stop looking there if that fails, then remove it': 'downloads',
 	'this Downloader is read-only: turn on "HolyArrs can change this Downloader" in its settings to remove it from here': 'downloads',
 	// migrate seasonsNote: a show found only by the old app's TMDB number, with and without files to place.
 	"{d}; found only by the old app's TMDB number, as {other}: check that it is the same show. If it is, its seasons are numbered differently here, so its files wait in Leftover files for you to place; if it is not, remove it. Keep up to date is off and the old app's season choices were not used, so nothing is downloaded until you turn it on": 'migrate',
@@ -177,8 +223,11 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// importer.PlaceError, the refusal of a folder Import by hand may not read.
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
+	// importer upgrade.go notAllowedAs: a pack file's smaller picture ({d}) and the step it really is, which the Pick rules
+	// named {rules} leave out. The name is a person's own and stays as typed (server-words.ts).
+	'{d}; as {step} it is not allowed by the Pick rules "{rules}"': 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
-	'the file holds no video track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
+	'the file holds no video track': 'importer', 'the file holds no audio track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
 	// importer refusedMedia: the file name and its refusal, put together at run time.
 	'HolyArrs refused {name}: the Downloader reported a file outside the download folder': 'importer',
@@ -328,6 +377,8 @@ for (const line of [
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
 // downloads Covers: the short line naming what a season or album download holds.
 for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
+// downloads store_unseen.go: why a torrent that never showed up in qBittorrent ended, with the Downloader's name.
+handLines['never seen in {name} after it was sent; its own log may say why'] = 'downloads';
 // suggest fresh.go: a card's strip whose words are put together at run time.
 for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
 // mediafiles judge_steps.go and sources copy_choices.go: a Release's audio language reasons; {language} is the English
@@ -337,7 +388,9 @@ for (const line of ['{language} is wanted', '{language} is the original language
 	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
 	'dual or multi audio with no language named; no wanted language confirmed',
 	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
-	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
+	'the name has no {language} audio, which this Version needs',
+	'dubbed, with no language named, so not the original language, {language}',
+	"the Source's id says it is {name}, but the release name does not; pick the Title by hand"]) handLines[line] = 'mediafiles';
 // health routes_schedules.go (what each Job does), the background loops' names (cmd main.go and the module Loops) and why a stage is off or stopped (core parts, jobs supervisor): shown on Schedules and Health (#2053).
 for (const line of [
 	'Reads names, dates and artwork of every movie again from TMDB.', 'Reads seasons, episodes and air dates of every show again.', 'Reads albums and Pressings of every artist again from MusicBrainz.',
@@ -357,9 +410,14 @@ for (const line of [
 ]) handLines[line] = 'health';
 // backups restore.go: what a backup was made before.
 for (const line of ['before updating from {prev} to {version}', 'before updating the data ({parts})']) handLines[line] = 'backups';
+// library holding_restore.go: why an episode is back in the Library.
+for (const line of ['its file was restored', 'its file was restored after a clean-up rule deleted it']) handLines[line] = 'library';
 // importer and mediafiles judge: why a file was or was not imported.
 for (const line of ['{name} by clean name', '{name} ({year}) by clean name', '{name} ({year}) by clean name and year', '{name} ({year}) by clean name; the name says {year2}', 'holds {names}',
-	'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
+	'the files are another album with the same name', 'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
+// importer unreadFolderWhy: the folder's path is joined into the line.
+for (const line of ["HolyArrs doesn't read the folder this download is saved in: {path}; add a path pair for it or for a folder above it in Settings › Downloaders, then import again",
+	"HolyArrs doesn't read the folder this download is saved in: {path}; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again"]) handLines[line] = 'importer';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 
@@ -636,15 +694,17 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 		const kind = k.slice(1, k.indexOf('"', 1));
 		if (!new RegExp(`"${kind}":\\s+\\{Label`).test(schedules)) say(kind.replace(/_/g, ' '), 'health');
 	}
-	// The Indexers tab: each built-in site's line.
-	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
-	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
+	// The Indexers tab: each built-in site's line, as sites_facts.go cardAbout sends it.
+	say(read('sources/sites_facts.go').match(/SiteFacts\{About: "([^"]+)"/)[1], 'sources');
+	// The words of the sites' cards (the list itself is the indexers site's), from the tests' copies.
+	for (const f of readdirSync(join(root, 'sources/testdata/cards')))
+		say(JSON.parse(read(`sources/testdata/cards/${f}`)).about.replace(/^Experimental\. | Needs your browser cookie\.$/g, ''), 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
 	for (const m of read('sources/bot_check.go').matchAll(/^\tBlock\w+:\s+"([^"]+)",/gm)) say(m[1], 'sources');
 	// Why a Source or a subtitle site rests (reasonText and siteReason).
 	for (const m of read('sources/health.go').matchAll(/^\tKind\w+:\s+"([^"]+\.)",/gm)) say(m[1], 'sources');
 	for (const m of read('health/states.go').matchAll(/^\t"\w+":\s+"([^"]+\.)",/gm)) say(m[1], 'health');
-	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go'])
+	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go', 'importer/split_movie.go'])
 		for (const m of read(f).matchAll(/return (?=(?:fmt\.Sprintf\()?"(?:file |the ))/g)) {
 			const t = template(expr(read(f), m.index + m[0].length));
 			// The ladder steps are shown by their Pick rules page names (server-words.ts {step} gaps).

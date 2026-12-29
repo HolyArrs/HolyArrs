@@ -96,12 +96,12 @@
 	<!-- Sources and Downloads: one row per app in the same look; a ticked row says where an import brought it from. -->
 	<div class="apps" class:tiles={view === 'tiles'} role="group" data-testid="tool-rows">
 		{#each rows as r (r.key)}
-			<div class="app" class:on={r.done}>
-				<button class="app-hit" type="button" disabled={busy} onclick={r.open} data-testid="tool-{r.key}" aria-label={r.done ? `${r.name}, ${t('welcome.choose.imported')}` : r.name}></button>
-				<span class="app-tick" class:todo={!r.done} aria-hidden="true">{#if r.done}<Icon name="check" size={14} stroke={2.5} />{/if}</span>
+			<div class="app" class:on={r.done} class:look={r.look}>
+				<button class="app-hit" type="button" disabled={busy} onclick={r.open} data-testid="tool-{r.key}" aria-label={r.done ? `${r.name}, ${t('welcome.choose.imported')}` : r.look ? `${r.name}, ${t('settings.downloaders.state.paused')}` : r.name}></button>
+				<span class="app-tick" class:todo={!r.done && !r.look} aria-hidden="true">{#if r.done}<Icon name="check" size={14} stroke={2.5} />{:else if r.look}<Icon name="alert" size={14} stroke={2.5} />{/if}</span>
 				<span class="app-logos">{#if r.logo}<img class="app-logo" src={r.logo} alt="" width="48" height="48" />{:else}<span class="app-logo icon"><Icon name={r.icon ?? 'search'} size={26} /></span>{/if}</span>
-				<span class="app-name">{r.name}{#each r.from as f (f)}<span class="from-tag" data-testid="tool-{r.key}-from">{t('downloads.hl.fromApp', { app: f })}</span>{/each}{#if r.done && r.line}<span class="app-count">{r.line}</span>{/if}</span>
-				{#if r.done && r.manage && r.another}
+				<span class="app-name">{r.name}{#each r.from as f (f)}<span class="from-tag" data-testid="tool-{r.key}-from">{t('downloads.hl.fromApp', { app: f })}</span>{/each}{#if (r.done || r.look) && r.line}<span class="app-count">{r.line}</span>{/if}</span>
+				{#if (r.done || r.look) && r.manage && r.another}
 					<span class="acts pills">
 						<button class="pb" type="button" disabled={busy} onclick={r.manage} data-testid="tool-{r.key}-manage">{t('welcome.choose.manage')}</button>
 						<button class="pb" type="button" disabled={busy} onclick={r.another} data-testid="tool-{r.key}-another">{t('welcome.addAnother')}</button>
@@ -148,7 +148,7 @@
 	.copy-addr { font: 600 15px/1.3 var(--font-ui); color: var(--ink, var(--text)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.copy .app-count { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	@media (max-width: 520px) { .copy { flex-wrap: wrap; } .copy-words { flex-basis: 100%; } }
-	.from-tag { display: inline-flex; align-items: center; margin-inline-start: 8px; padding: 1px 8px; border-radius: var(--r-pill); vertical-align: middle; font: 600 12px/1.4 var(--font-ui); color: rgb(var(--ink-rgb, 255 255 255) / 0.85); background: rgb(var(--ink-rgb, 255 255 255) / 0.12); }
+	.from-tag { display: inline-flex; align-items: center; margin-inline-start: 8px; vertical-align: middle; color: rgb(var(--ink-rgb, 255 255 255) / 0.85); background: rgb(var(--ink-rgb, 255 255 255) / 0.12); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.app-count { overflow-wrap: anywhere; display: block; margin-top: 2px; font: 400 13px/1.3 var(--font-ui); color: rgb(var(--ink-rgb, 255 255 255) / 0.72); }
 	@media (max-width: 1099px) { :global(.card.bring) .app-name { text-align: start; } }
 	@media (max-width: 520px) {
@@ -235,7 +235,7 @@
 	@media (hover: hover) { .pb:hover:not(:disabled) { background: rgb(var(--ink-rgb, 255 255 255) / 0.12); } }
 	.pills { display: flex; gap: 6px; }
 	/* Sources and Downloads rows: the Parts row height, never stretched to fill the card (two apps stay two short rows). */
-	:global(.card.bring) > .apps[data-testid='tool-rows']:not(.tiles), :global(.sheet.glass > .card.bring) > .apps[data-testid='tool-rows']:not(.tiles) { flex: 0 0 auto; grid-auto-rows: 82px; align-content: start; }
+	:global(.card.bring) > .apps[data-testid='tool-rows']:not(.tiles), :global(.sheet.glass > .card.bring) > .apps[data-testid='tool-rows']:not(.tiles) { flex: 0 0 auto; grid-auto-rows: minmax(82px, auto); align-content: start; }
 	/* Manage and Add another: one fixed look on every step (Parts, Sources, Downloads), whatever size the row's own text is. */
 	.pills .pb, :global(.card.bring) .pills .pb { min-height: 40px; height: 40px; padding: 0 16px; border-radius: var(--r-btn); border: 1px solid var(--g-line-hover, var(--line-strong)); background: none; color: var(--ink, var(--text)); font: 600 14px/1 var(--font-ui); letter-spacing: 0; white-space: nowrap; }
 	/* Tiles (Sources): the apps side by side like the media servers, logo and name centred, tick in the corner. */

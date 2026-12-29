@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -92,6 +93,8 @@ func TestAIRegisterLimited(t *testing.T) {
 // signInAIApp runs the sign-in an AI app does (MCP authorization): learn
 // where to sign in, register, open the browser, allow, swap the code.
 func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
+	const limit = 3
+	t.Setenv(EnvAPIKeyLimit, itoa(limit))
 	f := setup(t, Options{})
 	turnAIOn(t, f)
 	m := http.NewServeMux()
@@ -272,6 +275,48 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 	if resp, _ := call(t, bare, "GET", f.srv.URL+"/api/v1/titles", "", map[string]string{"Authorization": "Bearer " + out.Access}); resp.StatusCode != 401 {
 		t.Fatalf("bearer off the AI route: %d", resp.StatusCode)
 	}
+
+	// 7. The key cap: a code allowed before the person filled it gets no key,
+	// and the allow page then says so to the person.
+	previous := back.Query().Get("code")
+	resp, body = call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf})
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("allow before filling the limit: %d %s", resp.StatusCode, body)
+	}
+	allow.Redirect = ""
+	jsonOf(t, body, &allow)
+	back, err = url.Parse(allow.Redirect)
+	if err != nil || back.Query().Get("code") == "" || back.Query().Get("code") == previous {
+		t.Fatal("expected a fresh code before filling the limit")
+	}
+	var uid int64
+	_ = f.s.Read().QueryRow("SELECT owner_user_id FROM api_keys WHERE scope = '[\"mcp\"]' LIMIT 1").Scan(&uid)
+	held := 0
+	if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
+		n, err := countKeys(context.Background(), tx, uid)
+		for i := n; err == nil && i < limit; i++ {
+			_, err = insertKey(context.Background(), tx, database.FormatTime(time.Now()), `"test"`, uid, "filler", `["read"]`, "", "filler-hash-"+itoa(int64(i)), "abcd")
+		}
+		held = limit
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	resp, body = tok(form(back.Query().Get("code"), verifier))
+	var failure struct {
+		Error       string `json:"error"`
+		Description string `json:"error_description"`
+	}
+	jsonOf(t, body, &failure)
+	if resp.StatusCode != http.StatusBadRequest || failure.Error != "invalid_grant" || !strings.Contains(failure.Description, "revoke one") {
+		t.Fatalf("token at the cap: %d %s", resp.StatusCode, body)
+	}
+	if n, _ := countKeys(context.Background(), f.s.Read(), uid); n != held {
+		t.Fatalf("keys after a refused token: %d, want %d", n, held)
+	}
+	if resp, body := call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf}); resp.StatusCode != 409 || !strings.Contains(body, "revoke one first") {
+		t.Fatalf("allow at the cap: %d %s", resp.StatusCode, body)
+	}
 	// A revoked or wrong key is told to sign in again.
 	resp, _ = call(t, bare, "POST", f.srv.URL+"/api/v1/mcp", `{}`, map[string]string{"Authorization": "Bearer " + out.Access + "x"})
 	if resp.StatusCode != 401 || !strings.Contains(resp.Header.Get("WWW-Authenticate"), `error="invalid_token"`) {
@@ -376,7 +421,9 @@ func TestAIAppSignsInWithAMetadataDocument(t *testing.T) {
 	c := client(t)
 	csrf := setupOwner(t, f, c)
 	var docURL string
+	var fetched atomic.Int32
 	docs := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fetched.Add(1)
 		switch r.URL.Path {
 		case "/client.json":
 			_, _ = w.Write([]byte(`{"client_id":"` + docURL + `","client_name":"Claude","redirect_uris":["https://claude.ai/api/mcp/auth_callback"],"token_endpoint_auth_method":"none"}`))
@@ -397,6 +444,13 @@ func TestAIAppSignsInWithAMetadataDocument(t *testing.T) {
 	h := sha256.Sum256([]byte("a-verifier-that-is-long-enough-for-pkce-0123456789"))
 	q := url.Values{"response_type": {"code"}, "client_id": {docURL}, "redirect_uri": {"https://claude.ai/api/mcp/auth_callback"},
 		"code_challenge": {base64.RawURLEncoding.EncodeToString(h[:])}, "code_challenge_method": {"S256"}, "state": {"s"}}
+	// Signed out: on to the sign-in page, which leads back to the request, and
+	// nothing is fetched yet.
+	bare := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	resp0, _ := call(t, bare, "GET", f.srv.URL+"/oauth/authorize?"+q.Encode(), "", nil)
+	if want := "/login?next=" + url.QueryEscape("/ai?"+q.Encode()); resp0.StatusCode != 302 || resp0.Header.Get("Location") != want || fetched.Load() != 0 {
+		t.Fatalf("signed out: %d %q, %d fetches", resp0.StatusCode, resp0.Header.Get("Location"), fetched.Load())
+	}
 	_, body = call(t, c, "GET", f.srv.URL+"/api/v1/auth/ai-connect?"+q.Encode(), "", nil)
 	if !strings.Contains(body, `"client_name":"Claude"`) || !strings.Contains(body, `"returns_to":"claude.ai"`) {
 		t.Fatalf("info: %s", body)
@@ -436,5 +490,15 @@ func TestAIMetadataDocumentsOnlyFromPublicAddresses(t *testing.T) {
 		if _, ok := c.client(context.Background(), id); ok {
 			t.Errorf("%s accepted", id)
 		}
+	}
+}
+
+// A page closed while its app is looked up does not mark the app as bad.
+func TestAIMetadataLookupCutOffIsNotKept(t *testing.T) {
+	var c aiCIMD
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, ok := c.client(ctx, "https://app.invalid/client.json"); ok || len(c.m) != 0 {
+		t.Fatalf("kept %d answers", len(c.m))
 	}
 }

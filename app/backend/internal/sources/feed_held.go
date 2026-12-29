@@ -17,16 +17,21 @@ import (
 // Releases a Slot waits on: grabbing them, and freeing Slots whose wait failed.
 
 // freeFailedHeld sends Slots back to looking when the Release they wait
-// on was judged again and no longer passes. held maps each waiting Slot to
+// on was judged again and no longer passes, or lost to its Source's picks limit. held maps each waiting Slot to
 // its Release; cands and vs are what was just judged. Another Version or
 // album waiting on the same Release keeps its wait.
 func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map[int64]int64, cands []found, vs []mediafiles.Verdict) error {
 	for slotID, relID := range held {
 		for k := range cands {
-			if cands[k].relID != relID || vs[k].Passed {
+			lost := lostToLimit(vs[k])
+			if cands[k].relID != relID || vs[k].Passed && !lost {
 				continue
 			}
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdJudgedTx(tx, relID, slotID, "Held Release no longer passes", by) }); err != nil {
+			why := "Held Release no longer passes"
+			if lost {
+				why = "Held Release is no longer waiting"
+			}
+			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdJudgedTx(tx, relID, slotID, why, by) }); err != nil {
 				return err
 			}
 			break
@@ -47,6 +52,9 @@ func unholdJudgedTx(tx *sql.Tx, releaseID, slotID int64, reason string, by domai
 // grabHeld chooses the Held Releases whose wait is over and returns how many Slots were settled.
 func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, now time.Time) (int, error) {
 	if err := s.freeStallHeld(ctx, by, now); err != nil {
+		return 0, err
+	}
+	if err := s.endLimitWaits(ctx, now); err != nil {
 		return 0, err
 	}
 	slots, err := mediafiles.HeldSlotsDue(ctx, s.Store.Read(), now)
@@ -101,7 +109,8 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		}
 
 		// The show's year or names changed during the wait, or the Release waited from before the year was checked.
-		if s.heldShowMiss(ctx, sl, rel) {
+		// Or its torrent turned up under unrelated names.
+		if s.heldShowMiss(ctx, sl, rel) || s.heldFake(ctx, sl.ID, rel.ID) {
 			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 				if err := passOverHeldReleaseTx(tx, rel.ID, by); err != nil {
 					return err
@@ -173,6 +182,13 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		if err := s.settleChosenMany(withDue(ctx, rel.ID, now), pick, rel.ID, rel.Name, by); err != nil {
 			unlock()
 			if errors.Is(err, ErrBusy) {
+				continue
+			}
+			// The Source's picks are used up: the wait moves to when there is room.
+			if sourceFull(err) != nil {
+				if err := s.holdFull(ctx, err, pick, rel.ID, rel.Name, by); err != nil {
+					return n, err
+				}
 				continue
 			}
 			return n, err

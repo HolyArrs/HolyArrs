@@ -2,7 +2,6 @@ package sources
 
 import (
 	"context"
-	"errors"
 	"hash/fnv"
 	"regexp"
 	"slices"
@@ -29,7 +28,8 @@ var romanised = map[string]bool{
 	"ml": true, "kn": true, "bn": true, "mr": true, "pa": true, "gu": true, "ur": true, "ar": true,
 	"fa": true, "he": true, "ru": true, "uk": true, "be": true, "bg": true, "sr": true, "mk": true,
 	"el": true, "ka": true, "hy": true, "km": true, "lo": true, "my": true, "ne": true, "si": true,
-	"am": true, "mn": true, "kk": true,
+	"am": true, "mn": true, "kk": true, "ky": true, "tg": true, "as": true, "or": true,
+	"ku": true, "ps": true, "sd": true,
 }
 
 // nameSearches is how many other names a search of the title asks a
@@ -302,6 +302,11 @@ func newSharedNames(shows []mediafiles.ShowName) *sharedNames {
 		for _, f := range releasename.NameForms(sh.Name) {
 			add(nameKey(f, false), o)
 		}
+		if short := yearEnd.ReplaceAllString(sh.Name, ""); short != sh.Name {
+			for _, f := range releasename.NameForms(short) {
+				add(nameKey(f, false), o)
+			}
+		}
 		if strings.ToUpper(sh.Name) == sh.Name && strings.ToLower(sh.Name) != sh.Name {
 			add(nameKey(releasename.CleanName(sh.Name), true), o)
 		}
@@ -409,6 +414,7 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 	}
 	for _, text := range otherNameTextsScript(q.Title, names, max, q.other.script) {
 		if ctx.Err() != nil || !c.hasRoom() {
+			q.cutShort()
 			break
 		}
 		by := q
@@ -416,8 +422,10 @@ func searchOtherNames(ctx context.Context, c *Client, q Query, items []Item, max
 		by.IMDb, by.TMDb, by.TVDB, by.TVMaze = "", 0, 0, 0
 		more, err := c.Search(ctx, by)
 		if err != nil {
-			var se *Error
-			if errors.As(err, &se) && (se.Kind == KindRateLimited || se.Kind == KindBlocked) {
+			if slowsDown(err) || failWhy(err) == KindDown {
+				q.cutShort()
+			}
+			if slowsDown(err) {
 				return items, err
 			}
 			break

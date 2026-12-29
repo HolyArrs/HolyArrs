@@ -57,6 +57,10 @@ type matchWrite struct {
 	recat          bool
 }
 
+// hideKeeps is how long a hidden job may be missing from a client that gives
+// no added time and still come back hidden, as after the client's restart.
+const hideKeeps = time.Hour
+
 // persister batches what the reader saw into dl_items, torrent_log and
 // dl_match_queue, so the database is hit in one transaction and only when
 // something changed.
@@ -170,6 +174,7 @@ func (p *persister) flush(ctx context.Context) error {
 	p.dirty, p.logs, p.matches, p.urgent, p.flushed = map[itemKey]itemWrite{}, nil, nil, false, now
 	p.mu.Unlock()
 	at := now.UTC().Format(database.TimeLayout)
+	back := now.Add(-hideKeeps).UTC().Format(database.TimeLayout)
 	err := p.db.Write(ctx, func(tx *sql.Tx) error {
 		for k, w := range dirty {
 			if w.gone {
@@ -180,12 +185,18 @@ func (p *persister) flush(ctx context.Context) error {
 			}
 			j := w.job
 			data, _ := json.Marshal(j)
+			// A job added again after it was hidden is a new one, so it shows.
+			// Not every client says when it was added: one that was gone for
+			// longer than hideKeeps counts as added again there.
 			if _, err := tx.Exec(`INSERT INTO dl_items (downloader_id, key, name, state, phase, size, done_bytes, uploaded, ratio, category, save_path, added_at, completed_at, last_change_at, gone_at, data)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)
 				ON CONFLICT (downloader_id, key) DO UPDATE SET name = excluded.name, state = excluded.state, phase = excluded.phase, size = excluded.size,
 				done_bytes = excluded.done_bytes, uploaded = excluded.uploaded, ratio = excluded.ratio, category = excluded.category, save_path = excluded.save_path,
-				added_at = excluded.added_at, completed_at = excluded.completed_at, last_change_at = excluded.last_change_at, gone_at = NULL, data = excluded.data`,
-				k.id, k.key, j.Name, j.State, j.Detail, j.Size, int64(float64(j.Size)*j.Progress), j.Uploaded, j.Ratio, j.Category, j.SavePath, j.AddedAt, j.DoneAt, at, string(data)); err != nil {
+				added_at = excluded.added_at, completed_at = excluded.completed_at, last_change_at = excluded.last_change_at, gone_at = NULL, data = excluded.data,
+				hidden_at = CASE WHEN dl_items.added_at > 0 AND excluded.added_at > dl_items.added_at THEN NULL
+					WHEN dl_items.added_at = 0 AND excluded.added_at > CAST(strftime('%s', dl_items.hidden_at) AS INTEGER) THEN NULL
+					WHEN excluded.added_at = 0 AND dl_items.gone_at < ? THEN NULL ELSE dl_items.hidden_at END`,
+				k.id, k.key, j.Name, j.State, j.Detail, j.Size, int64(float64(j.Size)*j.Progress), j.Uploaded, j.Ratio, j.Category, j.SavePath, j.AddedAt, j.DoneAt, at, string(data), back); err != nil {
 				return err
 			}
 		}
@@ -260,7 +271,11 @@ func (p *persister) flush(ctx context.Context) error {
 	if sweep {
 		p.swept = now
 	}
-	for k := range dirty {
+	for k, w := range dirty {
+		if w.gone {
+			delete(p.written, k)
+			continue
+		}
 		p.written[k] = now
 	}
 	return nil

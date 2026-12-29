@@ -51,6 +51,10 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 			id, err = m.Grab(ctx, rest[0], int64(relID), by)
 		}
 	}
+	if errors.Is(err, errSending) && time.Since(r.Job.CreatedAt) < notArrivedGrace { // later it counts as a failed try
+		r.RunAgain(15 * time.Second)
+		return nil
+	}
 	var wait *spaceNotice
 	if errors.As(err, &wait) {
 		r.SetResult(map[string]any{"space_wait": wait})
@@ -102,7 +106,10 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
-	if m.endNotNZB(ctx, r, int64(relID), err) {
+	if waitsForSite(r, err) || m.endNotNZB(ctx, r, int64(relID), err) {
+		return nil
+	}
+	if m.handleTaken(ctx, r, int64(relID), err) {
 		return nil
 	}
 	var fe interface{ Final() bool }
@@ -306,7 +313,8 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			tryNext = false
 		}
 		var fails []error
-		var failed []int64 // the Downloaders that did not answer
+		var failed []int64         // the Downloaders that did not answer
+		defer m.endSending(slotID) // once the Download is written, or the send failed or panicked
 		for i := 0; dl == nil && i < len(dls); i++ {
 			if i > 0 && !tryNext {
 				break
@@ -326,10 +334,13 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				if release != nil {
 					release()
 				}
-				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) || errors.As(err, new(staleGrab)) {
+				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) || errors.Is(err, errSending) || sources.NoCard(err) || errors.As(err, new(staleGrab)) {
 					return 0, err
 				}
 				fails = append(fails, err)
+				if h, ok := takenHash(err); ok && hash == "" {
+					hash = h // read from the file, so the next Downloader need not read it again
+				}
 				if unreachable(err) {
 					failed = append(failed, d.ID)
 				} else if errors.As(err, new(notAnNZB)) {
@@ -359,6 +370,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	// Commit the Download and the Slot move together so a crash cannot leave the Slot chosen.
 	moved := []int64{slotID}
 	adopted := false
+	var taken error
 	var current mediafiles.Slot
 	// The send's Log line is stamped before the row is written, so a state line the poller
 	// writes in between still falls inside this life (the Log starts at the latest send).
@@ -468,6 +480,13 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if err != nil {
 				return err
 			}
+			if inUse && d.Protocol == "torrent" {
+				// Another grab of the same torrent was first. Nothing else is written, but
+				// the send ends in this same write: left open after a stop, it would keep
+				// the Slot chosen for as long as the other Download runs.
+				taken = torrentTaken{dl.ExternalID}
+				return nil
+			}
 			if inUse {
 				return fmt.Errorf("%s gave the id of Download %d, which is still in use", d.Name, old)
 			}
@@ -477,6 +496,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 					return err
 				}
 			} else if _, err := database.Insert(tx, "downloads", dl, by); err != nil {
+				return err
+			}
+			// Followed from now on, also when it was once left in the Downloader.
+			if err := showItem(tx, dl.DownloaderID, dl.ExternalID); err != nil {
 				return err
 			}
 		}
@@ -490,7 +513,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		}
 		return nil
 	})
-	if err != nil {
+	if err = cmp.Or(err, taken); err != nil {
 		return 0, err
 	}
 	if adopted {
@@ -540,12 +563,7 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 		if turnDown {
 			return sources.TurnDownWholeTx(tx, releaseID, "could not be sent: "+reason, by)
 		}
-		_, err = tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
-			WHERE id = ? AND state = 'chosen'
-			AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id)
-			AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)`,
-			database.FormatTime(m.now()), actorJSONText(by), releaseID)
-		return err
+		return m.passOverTx(ctx, tx, releaseID, by)
 	})
 	if err != nil || !freed {
 		return
@@ -603,7 +621,7 @@ func packEpisodes(ctx context.Context, db *sql.DB, slotID int64) ([]packEp, stri
 		order = mediafiles.OrderAired
 	}
 	rows, err := db.QueryContext(ctx, `SELECT i.id, COALESCE(json_extract(i.numbers, '$.episode'), 0), COALESCE(json_extract(i.numbers, '$.absolute'), 0),
-		COALESCE(i.air_day, ''), COALESCE(s.id, 0) FROM items i LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
+		COALESCE(i.air_day, ''), COALESCE(i.name, ''), COALESCE(s.id, 0) FROM items i LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
 		WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND json_extract(i.numbers, '$.season') IS ?`, versionID, titleID, season)
 	if err != nil {
 		return nil, "", err
@@ -612,7 +630,7 @@ func packEpisodes(ctx context.Context, db *sql.DB, slotID int64) ([]packEp, stri
 	var out []packEp
 	for rows.Next() {
 		e := packEp{ref: mediafiles.EpisodeRef{Season: int(season.Int64)}}
-		if err := rows.Scan(&e.ref.ItemID, &e.ref.Episode, &e.ref.Absolute, &e.ref.AirDay, &e.slotID); err != nil {
+		if err := rows.Scan(&e.ref.ItemID, &e.ref.Episode, &e.ref.Absolute, &e.ref.AirDay, &e.ref.Name, &e.slotID); err != nil {
 			return nil, "", err
 		}
 		out = append(out, e)

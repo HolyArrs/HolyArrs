@@ -480,7 +480,7 @@ func (s *Service) addArtistForAsk(ctx context.Context, a domain.Ask, set Setting
 		if ed := askedEdition(p.SourceIDs["musicbrainz"], a.Albums); ed != "" {
 			// The edition picked on the album page; an edition the source no
 			// longer lists leaves the usual choice.
-			if _, err := s.Library.ChooseEdition(ctx, p.ID, ed, by.actor()); err != nil {
+			if _, err := s.Library.ChooseEditionKeepingFiles(ctx, p.ID, ed, by.actor()); err != nil {
 				log.Printf("asks: edition %s of %s: %v", ed, p.Name, err)
 			}
 		}

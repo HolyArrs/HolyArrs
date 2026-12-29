@@ -26,7 +26,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
-	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
+	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, fileGone, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
 	import ShowVersions from './ShowVersions.svelte';
@@ -66,7 +66,7 @@
 	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import type { Ask, EpisodeView, EventPage, EventRecord, PickRulesView, TitleView } from '../core/types.ts';
+	import type { EpisodeSlot, Ask, EpisodeView, EventPage, EventRecord, PickRulesView, TitleView } from '../core/types.ts';
 	import type { LookupShow } from '../core/types.ts';
 
 	let {
@@ -353,7 +353,7 @@
 
 	function episodeItems(ep: EpisodeView): MenuItem[] {
 		const code = episodeLabel(ep, order);
-		const word = searchWord(mainSlot(ep)?.state);
+		const word = searchWord(fileGone(mainSlot(ep)) ? 'wanted' : mainSlot(ep)?.state);
 		const items: MenuItem[] = [];
 		if (word) items.push({ label: word, icon: 'search', onselect: () => searchEpisode(ep), disabled: searching === `e${ep.id}` });
 		if (mainSlot(ep)) items.push({ label: t('shows.page.chooseRelease'), icon: 'list', onselect: () => searchEpisode(ep, true), disabled: searching === `e${ep.id}l` });
@@ -482,6 +482,7 @@
 	}
 
 	const still = (ep: EpisodeView) => ep.still;
+	const slotWords = (s: EpisodeSlot) => (fileGone(s) ? t('mediafiles.state.missingFile') : serverWords(s.state_label));
 	// Members only see a mark on episodes already in the Library.
 	// The saved flag, not a fresh score, so the filter matches what keeps searching.
 	const belowGoodEnough = (ep: EpisodeView) => ep.slots.some((x) => x.file_id && !x.good_enough);
@@ -505,7 +506,7 @@
 			runtime: ep.runtime_minutes ?? ep.runtime,
 			when: ep.air_date ? date(ep.air_date) : t('shows.why.noAirDateShort'),
 			overview: synopses[n]?.[ep.episode],
-			here: !staff && ep.slots.some((x) => x.file_id)
+			here: !staff && ep.slots.some((x) => x.file_id && !x.file_missing)
 		}));
 	const seasonMenu = (n: number, keep: boolean): MenuItem[] => [
 		{ label: t('shows.page.searchSeason'), icon: 'search', onselect: () => searchSeason(n), disabled: searching === `s${n}` },
@@ -532,8 +533,8 @@
 	certification={title.rating ?? rich?.certification}
 	score={rich?.score}
 	badges={heroBadges}
-	status={heroWords.kind}
-	statusLabel={staff && show?.missing ? `${show.missing} missing` : heroWords.label}
+	status={staff && show?.file_missing ? 'missing' : heroWords.kind}
+	statusLabel={staff && show?.file_missing ? t('mediafiles.state.missingFile') : staff && show?.missing ? `${show.missing} missing` : heroWords.label}
 	description={title.overview || rich?.overview}
 	vtName={artName(title.id)}
 >
@@ -582,10 +583,10 @@
 				<EpisodeList rows={rowsOf(s.number)} fallback={title.backdrop ?? rich?.backdrop}>
 					{#snippet status(i: number)}
 						{@const main = mainSlot(eps[i])}
-						{#if staff && main}<StatusPill kind={slotKind(main.state)} label={eps[i].slots.length > 1 ? eps[i].slots.map((x) => `${x.version}: ${serverWords(x.state_label)}`).join(' · ') : serverWords(main.state_label)} testid="episode-state" />{/if}
+						{#if staff && main}<StatusPill kind={eps[i].slots.some(fileGone) ? 'missing' : slotKind(main.state)} label={eps[i].slots.length > 1 ? eps[i].slots.map((x) => `${x.version}: ${slotWords(x)}`).join(' · ') : slotWords(main)} testid="episode-state" />{/if}
 					{/snippet}
 					{#snippet action(i: number)}
-						{@const save = saveHref(title.id, eps[i].slots.find((x) => x.file_id)?.file_id)}
+						{@const save = saveHref(title.id, eps[i].slots.find((x) => x.file_id && !x.file_missing)?.file_id)}
 						{#if save}<IconButton icon="download" size="sm" label={t('shows.page.saveToDevice')} href={save} data-testid="episode-save" />{/if}
 						{#if staff}<Menu label={t('shows.page.episodeActions', { name: episodeLabel(eps[i], order) })} items={episodeItems(eps[i])} width={250} />{/if}
 					{/snippet}

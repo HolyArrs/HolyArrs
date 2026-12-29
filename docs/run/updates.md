@@ -5,7 +5,7 @@ level: Start
 sidebar: { order: 1 }
 ---
 
-HolyArrs tells you when a new version is out. By default it only tells you, and you pull the new image when it suits you. To install from the app, set **Install updates** on the **Status** page to **Ask me** (downloads and checks, you pick when) or **Automatic** (installs releases marked safe when nothing is importing).
+HolyArrs tells you when a new version is out. By default it only tells you: you press **Update** in the app or pull the new image, when it suits you. To have new versions got ready for you, set **Install updates** on the **Status** page to **Ask me** (downloads and checks, you pick when) or **Automatic** (installs releases marked safe when nothing is importing).
 
 ## See if a new version is out
 
@@ -25,6 +25,20 @@ HolyArrs tells you when a new version is out. By default it only tells you, and 
 A newer version also shows as a health warning. A failed check shows only under **Updates**.
 
 ## Update
+
+### From the app
+
+1. Select **Update** on the **Status** page, in the alerts behind the bell, or under **Updates**. HolyArrs asks once.
+2. The update screen shows each step: downloading, checking, waiting for an import that still runs, copying the database when the new version changes it, and restarting. You can close it until the restart; the update goes on.
+3. The page reloads by itself on the new version. Other open pages do too, once nobody has something open, filled in or playing there.
+
+If something goes wrong, the screen says what, and HolyArrs stays on the version you have. A new version that does not start is left again by itself, which can take a few minutes. If it had already changed your data but stopped before it did anything with it, the older version puts the data from before the update back too. The newer data stays in the backups folder. Otherwise the older version asks first, on [the page for an older image](#if-you-updated-the-image). With **Settings > Backups > How often** on **Off**, there may be no backup left to offer, and a copy made for the update can go back without asking.
+
+A version you went back from never installs by itself again, not on **Automatic** either. **Update** stays there for when you want it after all.
+
+There is no **Update** button with `HOLYARRS_UPDATES=off` on the container, or with **Tell me about new versions** off. Then update the image.
+
+### By pulling the image
 
 1. Pull the new image and restart: `docker compose pull`, then `docker compose up -d`.
 2. HolyArrs starts. If the new version changes how data is stored, it makes a backup first, then updates the data. You should see the app open on the new version.
@@ -54,9 +68,10 @@ HolyArrs cannot change its own image, so you run the older one.
 1. Change the image tag in your compose file (or `docker run`) to the older one, for example `holyarrs/holyarrs:<older version>`.
 2. Run `docker compose up -d`.
 3. If the update did not change the data, the older version starts. You are done.
-4. Otherwise the older version shows a page instead of the app. Select **Put back the data from before the update**.
-5. Type the one-time code. Find it with `docker logs <container>`; look for "one-time code".
-6. HolyArrs checks the backup, puts it in place and stops. You should see the container start again on that data through its restart policy. Without one, start it yourself.
+4. If the newer version never got to work on your data, the older version puts the data from before the update back by itself. You are done.
+5. Otherwise the older version shows a page instead of the app. Select **Put back the data from before the update**.
+6. Type the one-time code. Find it with `docker logs <container>`; look for "one-time code".
+7. HolyArrs checks the backup, puts it in place and stops. You should see the container start again on that data through its restart policy. Without one, start it yourself.
 
 Without the page: `docker exec <container> /holyarrs restore --pre-update`, then `docker restart <container>`. Without Docker: stop HolyArrs, run `holyarrs restore --pre-update`, start it.
 

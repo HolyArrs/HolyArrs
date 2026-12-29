@@ -55,10 +55,12 @@ type Publisher interface {
 // Manager sends Releases to Downloaders and keeps Download records in step.
 type Manager struct {
 	diskSpace spaceManager
-	Store     *database.Store
-	Live      Publisher                                 // may be nil
-	Engine    func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
-	SavePath  string                                    // where the Downloader saves, as it sees it
+	// settleAfter is the last send record settleAttempts looked at (poll loop only).
+	settleAfter int64
+	Store       *database.Store
+	Live        Publisher                                 // may be nil
+	Engine      func(d domain.Downloader) (Engine, error) // nil means the built-in adapters
+	SavePath    string                                    // where the Downloader saves, as it sees it
 	// ConfigDir is HolyArrs's own config folder. A Downloader's save root is
 	// never kept inside it or around it.
 	ConfigDir string
@@ -108,19 +110,23 @@ type Manager struct {
 	Sync SyncSource
 	// ClockGuard pauses a download's stall clock while its Downloader is down, for
 	// a grace after it comes back or HolyArrs starts, and across a gap between
-	// reads (sleep, a clock jump). Tests that jump the clock leave it off.
+	// reads (sleep, a clock jump). The speed window of the crawling torrent rule
+	// skips such a gap too. Tests that jump the clock leave it off.
 	ClockGuard bool
 
 	mu               sync.Mutex
 	engines          map[int64]Engine
+	builtWith        map[int64][]string // the categories each cached engine was made with
 	engineGeneration map[int64]uint64
 	settled          map[int64]bool // imported Downloaders settleImported has fitted this run
 	wake             chan struct{}
 	rr               map[string]int           // round robin turn per protocol and priority
 	hosts            map[string]chan struct{} // one send at a time per host (a slot of one)
 	lastSend         map[string]time.Time
+	sending          map[int64]sending       // episodes' torrents being added now, by Slot id
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
 	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
+	noList           map[int64]time.Time     // finished torrents whose file list could not be read, since when, by download id
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
 	takenFromDisk    map[int64]bool          // finished downloads imported from disk after the Downloader dropped them
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id
@@ -138,6 +144,7 @@ type Manager struct {
 	early            map[int64]earlyMark     // the last look at each multi-episode torrent, by download id
 	recovery         map[int64]*recoveryMark // re-send passes after a Downloader answers again, by Downloader id
 	recoverySeen     map[int64]bool          // Downloaders the first look after a start has counted
+	unconfirmed      map[warnKey]time.Time   // when each unconfirmed send was last logged
 }
 
 // missCount is how many syncs in a row a download was missing, the snapshot
@@ -196,6 +203,7 @@ type TagsError struct {
 func (m *Manager) Forget(id int64) {
 	m.mu.Lock()
 	delete(m.engines, id)
+	delete(m.builtWith, id)
 	delete(m.sessions, id) // a new address may be another client, so its run id says nothing
 	delete(m.restarts, id)
 	if m.engineGeneration == nil {
@@ -300,7 +308,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 			return e, nil
 		case "direct":
 			e := NewBuiltInDirect(d.URL, secret, h)
-			e.Category, e.Others = d.Category, otherCategories(d)
+			e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 			e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 			e.Keep = m.libraryFolders
 			return e, nil
@@ -318,7 +326,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return NewSabnzbd(d.URL, secret, h), nil
 	case "transmission":
 		e := NewTransmission(d.URL, d.Username, secret, h)
-		e.category, e.others = d.Category, otherCategories(d)
+		e.category, e.others, e.sentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		return e, nil
 	case "nzbget":
 		e := NewNZBGet(d.URL, d.Username, secret, h)
@@ -326,11 +334,11 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return e, nil
 	case "deluge":
 		e := NewDeluge(d.URL, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		return e, nil
 	case "rtorrent":
 		e := NewRTorrent(d.URL, d.Username, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 		e.Keep = m.libraryFolders
 		return e, nil
@@ -342,7 +350,7 @@ func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error)
 		return m.PluginEngine(id), nil
 	case "aria2":
 		e := NewAria2(d.URL, secret, h)
-		e.Category, e.Others = d.Category, otherCategories(d)
+		e.Category, e.Others, e.SentWith = d.Category, otherCategories(d), m.sentWith(d.ID)
 		e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
 		e.Keep = m.libraryFolders
 		e.LimitDown, e.LimitUp = caps.down, caps.up // a cap set on this Downloader goes on what it takes
@@ -497,14 +505,19 @@ func (m *Manager) publish(topic string, data any) {
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {
 	m.mu.Lock()
-	if e := m.engines[d.ID]; e != nil {
+	generation := m.engineGeneration[d.ID] // before the read, so an edit after it is seen
+	m.mu.Unlock()
+	d, err := m.savedCategories(ctx, d)
+	if err != nil {
+		return nil, err
+	}
+	m.mu.Lock()
+	if e := m.engines[d.ID]; e != nil && m.madeFor(d) {
 		m.mu.Unlock()
 		return e, nil
 	}
-	generation := m.engineGeneration[d.ID]
 	m.mu.Unlock()
 	var e Engine
-	var err error
 	if m.Engine != nil {
 		e, err = m.Engine(d)
 	} else {
@@ -536,11 +549,14 @@ func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, erro
 	if m.engines == nil {
 		m.engines = map[int64]Engine{}
 	}
-	if existing := m.engines[d.ID]; existing != nil {
+	if existing := m.engines[d.ID]; existing != nil && m.madeFor(d) {
 		m.mu.Unlock()
 		return existing, nil
 	}
-	m.engines[d.ID] = e
+	if m.builtWith == nil {
+		m.builtWith = map[int64][]string{}
+	}
+	m.engines[d.ID], m.builtWith[d.ID] = e, d.Categories()
 	m.mu.Unlock()
 	return e, nil
 }

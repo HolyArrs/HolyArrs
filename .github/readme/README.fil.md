@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.14: mas mabilis sa malalaking library, mas maraming bahagi ng app sa wika mo.** Mas kaunting oras na ang kailangan ng mga rescan, import at Mga Setting, napupunta sa tamang episode ang mga file na tumutukoy sa season gamit ang pangalan nito, at mapapalitan mo kung sa aling pelikula, show o artist naka-match ang isang pamagat. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: puwede nang magkaroon ang bawat isa ng sariling mga API key.** Kayang bigyan ng score ng Mga Rule sa Kalidad ang freeleech at iba pang flag ng indexer, gumagana ulit ang mga detail tab ng Transmission, at nananatili ang French na pamagat ng mga French na pelikula. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
 
 > Ang bawat poster, trailer at score sa HolyArrs mo ay galing sa server na ako mismo ang nagpapatakbo at nagbabayad, kaya nananatili itong libre para sa lahat. Kung napaganda nang kaunti ng HolyArrs ang movie night mo, ang sponsor ang nagpapanatiling bukas ang ilaw para sa ating lahat 💛
 >

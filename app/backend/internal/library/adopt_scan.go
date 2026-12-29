@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -211,7 +212,11 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err != nil {
 		return err
 	}
-	if why := unreachable(lf.Path, len(files)); why != "" {
+	why, err := folderAway(ctx, s.Store.Read(), lf, len(files))
+	if err != nil {
+		return err
+	}
+	if why != "" {
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: "Library folder " + lf.Label + " cannot be reached (" + why + "); no file was marked missing",
@@ -231,9 +236,10 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		to string
 	}
 	var changes []change
-	present, gone := 0, 0
+	present, gone, seen := 0, 0, ""
 	var goneFiles []mediafiles.File
 	for _, f := range files {
+		s.lockFree("looking")
 		knownPaths[strings.ToLower(f.RelativePath)] = true
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
@@ -250,6 +256,8 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			present++
 		}
 		switch {
+		case f.State == "present" && statErr == nil:
+			seen = f.RelativePath
 		case f.State == "present" && errors.Is(statErr, os.ErrNotExist):
 			gone++
 			goneFiles = append(goneFiles, f)
@@ -258,13 +266,14 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			changes = append(changes, change{f, "present"})
 		}
 	}
+	s.lockFree("looked")
 	// A mount that dropped while leaving something in the folder, or a
 	// pool that lost a disk: every known file, or most of many, gone at
 	// once. None becomes missing; the person looks first. A file whose
 	// title folder now holds a video we do not know was renamed or
 	// replaced there: the disk is plainly mounted, so it does not
 	// count toward the guard.
-	if gone >= 2 {
+	if gone >= 2 || titleID != 0 && gone > 0 {
 		gone -= replacedInPlace(lf, goneFiles, knownPaths)
 	}
 	known := present
@@ -272,20 +281,21 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	// A rescan of one title sees only that title's files, so all of them
 	// gone may just be a delete. The drive is plainly there when another
 	// title's file in this Library folder is still on disk, or when there
-	// is no other title to check (the folder itself was not empty above).
-	if massGone && titleID != 0 {
+	// is no other title to check (the folder itself was not empty above). Most
+	// movies have one file, so one gone file is enough to look here.
+	if titleID != 0 && (massGone || gone > 0 && gone == known) {
 		if massGone, err = s.othersGone(ctx, lf, titleID); err != nil {
 			return err
 		}
 	}
-	if massGone {
+	if massGone = massGone || len(goneFiles) > 0 && droppedSince(lf.Path, seen); massGone {
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, known),
 			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
 	}
 	for _, c := range changes {
-		if c.to == "missing" && massGone {
+		if c.to == "missing" && (massGone || !offDisk(lf.Path, c.f.RelativePath)) {
 			continue
 		}
 		if c.to == "missing" {
@@ -304,6 +314,9 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 				return err
 			}
 		}
+	}
+	if knownPaths, err = knownBesides(ctx, db, lf, titleID, knownPaths); err != nil {
+		return err
 	}
 	n, err := s.recordFound(ctx, lf, titleID, knownPaths, by)
 	if err != nil {
@@ -370,17 +383,18 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 		return nil, false
 	}
 	unchanged := videoFactsUnchanged(old, fi)
+	old, tagged := withTagEdition(relative, old) // needs no read
+	old, beside := withSoundBeside(full, old)
+	tagged = tagged || beside
 	if unchanged && !backfill {
-		return old, false
+		return old, tagged
 	}
 	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
-		return old, false
+		return old, tagged
 	}
 	merged := make(map[string]any, len(old)+10)
-	for k, v := range old {
-		merged[k] = v
-	}
+	maps.Copy(merged, old)
 	// Header facts a new read may not give again must not linger.
 	for _, k := range importer.HeaderFactKeys {
 		delete(merged, k)
@@ -388,11 +402,12 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	for k, v := range fresh {
 		merged[k] = v
 	}
-	if _, set := merged["edition"]; !set {
+	if _, set := merged["edition"]; !set && merged["edition_source"] != mediafiles.EditionRead {
 		if edition := importer.ParsedEdition(path.Base(relative)); edition != "" {
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}
 	}
+	merged, _ = withSoundBeside(full, merged)
 	return merged, true
 }
 
@@ -470,7 +485,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh {
+		if fresh || importer.IsDiscImage(f.RelativePath) && newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}
@@ -484,7 +499,7 @@ func unreachable(dir string, known int) string {
 	if err != nil {
 		return "the folder is not there"
 	}
-	if len(ents) == 0 && known > 0 {
+	if known > 0 && !slices.ContainsFunc(ents, func(e os.DirEntry) bool { return !importer.IsMarker(e.Name()) }) {
 		return "the folder is empty"
 	}
 	return ""
@@ -613,7 +628,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -681,7 +696,7 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	if err := s.markLeftovers(ctx, parts, ""); err != nil {
 		return err
 	}
-	if len(only) > 1 {
+	if only = videoOverImage(only); len(only) > 1 {
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {
@@ -722,23 +737,6 @@ func (s *Service) handleRescan(ctx context.Context, r *jobs.Run) error {
 	res, err := s.Rescan(ctx, JobActor(r))
 	r.SetResult(map[string]any{"folders": res.Folders, "unreachable": res.Unreachable, "missing": res.Missing, "back": res.Back, "found": res.Found})
 	return err
-}
-
-// adoptTally counts the folders that went in cleanly and the ones that did
-// not, with the first reason a folder failed.
-func adoptTally(res []AdoptResult) (adopted, failed int, firstWhy string) {
-	for _, x := range res {
-		switch {
-		case x.Error != "":
-			failed++
-			if firstWhy == "" {
-				firstWhy = x.Error
-			}
-		case x.TitleID != 0:
-			adopted++
-		}
-	}
-	return adopted, failed, firstWhy
 }
 
 // ScanWants says whether a scan reads the Library folder entry e: a

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.14: mais rápido com bibliotecas grandes, mais partes da app no seu idioma.** As novas análises, as importações e as Definições demoram muito menos, os ficheiros que indicam a temporada pelo nome vão parar ao episódio certo, e pode mudar a que filme, série ou artista um título corresponde. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: cada pessoa pode ter as suas próprias chaves de API.** As Regras de qualidade podem pontuar freeleech e outros marcadores de indexador, os separadores de detalhes do Transmission voltaram a funcionar e os filmes franceses mantêm os títulos em francês. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

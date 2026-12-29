@@ -83,8 +83,13 @@ type Engine struct {
 	Proxy         *Proxy
 	// HTTP fetches lists and files; nil uses a client with a timeout.
 	HTTP *http.Client
+	// agent, when set, is the User-Agent of this engine's fetches.
+	agent string
 	// BlockEvery is the blocklist check interval; 0 means DefaultBlockEvery.
 	BlockEvery time.Duration
+	// FolderEvery is how often a missing folder is looked for again; 0 means
+	// DefaultFolderEvery.
+	FolderEvery time.Duration
 	// Replay lists the history events of the given plugin event names with
 	// an id above after, oldest first, at most limit (catch-up after a
 	// stop); LastEventID is the newest history id. Either may be nil.

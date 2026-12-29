@@ -98,8 +98,10 @@ var checkTarget = map[string]statusTarget{
 	"disk_space":     {"/settings/library-folders", "library", ""},
 	"source":         {"/settings/sources", "copies", ""},
 	"downloader":     {"/settings/downloaders", "copies", ""},
-	"backups":        {"/settings/backups", "maintenance", ""},
-	"update":         {"/settings/this-app", "general", ""},
+	// A send still unconfirmed, so the page does not read All set above it.
+	"unconfirmed_send": {"/settings/downloaders", "copies", ""},
+	"backups":          {"/settings/backups", "maintenance", ""},
+	"update":           {"/settings/this-app", "general", ""},
 }
 
 var stateTarget = map[string]statusTarget{
@@ -181,7 +183,7 @@ func SettingsStatus(in StatusInput) StatusAnswer {
 		known("/settings/sources")
 		for _, s := range in.Sources {
 			switch s.State {
-			case sources.StateUnreachable, sources.StateAuthFailed:
+			case sources.StateUnreachable, sources.StateAuthFailed, sources.BlockSiteGone:
 				add(StatusItem{"copies", "/settings/sources", "The Source " + s.Name + " is not answering", "error"}, "source:"+s.Name)
 			case sources.KindRateLimited:
 				add(StatusItem{"copies", "/settings/sources", "The Source " + s.Name + " asked HolyArrs to slow down, so it waits a while", "warning"}, "source:"+s.Name)
@@ -413,41 +415,37 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 	}
 	in.Folders = &folders
 	in.HandsOff = parts.HandsOff(ctx, db)
-	srcs, err := database.Select[domain.Source](ctx, db, "sources", "1=1 ORDER BY priority, name")
-	if err != nil {
-		return in, err
-	}
-	in.Sources = []NamedState{}
-	for _, s := range srcs {
-		state := sources.HealthOf(s).State
-		// Its own backoff for slowing down or a blocked address is a warning,
-		// not a Source that stopped answering.
-		if s.State == "paused" && s.PauseReason != nil && (*s.PauseReason == sources.KindRateLimited || *s.PauseReason == sources.KindBlocked) {
-			state = *s.PauseReason
+	if a.Engine.SourcesOn != nil && !a.Engine.SourcesOn() {
+		// The Sources part is off: no Source needs a fix, and none is missing,
+		// so skip reading sources, caps, and stranded counts altogether.
+		in.Checks = slices.DeleteFunc(in.Checks, func(c domain.HealthCheck) bool { return c.Kind == "source" })
+	} else {
+		srcs, err := database.Select[domain.Source](ctx, db, "sources", "1=1 ORDER BY priority, name")
+		if err != nil {
+			return in, err
 		}
-		if b := sources.BlockOf(s); b != "" {
-			state = b // a site's bot check or ban, not the local network
-		}
-		in.Sources = append(in.Sources, NamedState{s.Name, state})
-		if s.State != "disabled" {
-			if near, text := sources.NearCap(ctx, a.Store, s, now); near {
-				in.SourcesNear = append(in.SourcesNear, text)
+		in.Sources = []NamedState{}
+		for _, s := range srcs {
+			state := sources.HealthOf(s).State
+			// Its own backoff for slowing down or a blocked address is a warning,
+			// not a Source that stopped answering.
+			if s.State == "paused" && s.PauseReason != nil && (*s.PauseReason == sources.KindRateLimited || *s.PauseReason == sources.KindBlocked) {
+				state = *s.PauseReason
+			}
+			if b := sources.BlockOf(s); b != "" {
+				state = b // a site's bot check or ban, not the local network
+			}
+			in.Sources = append(in.Sources, NamedState{s.Name, state})
+			if s.State != "disabled" {
+				if near, text := sources.NearCap(ctx, a.Store, s, now); near {
+					in.SourcesNear = append(in.SourcesNear, text)
+				}
 			}
 		}
-	}
-	// A failed count says nothing rather than failing the whole status.
-	// With the Sources part off the answer is thrown away below, so the
-	// count (every active keep-up-to-date title) is not read at all.
-	if a.Engine.SourcesOn == nil || a.Engine.SourcesOn() {
+		// A failed count says nothing rather than failing the whole status.
 		if _, text, err := sources.Stranded(ctx, a.Store); err == nil {
 			in.SourcesStranded = text
 		}
-	}
-	if a.Engine.SourcesOn != nil && !a.Engine.SourcesOn() {
-		// The Sources part is off: no Source needs a fix, and none is missing.
-		in.Sources, in.SourcesNear, in.SourcesStranded = nil, nil, ""
-		in.Checks = slices.DeleteFunc(in.Checks, func(c domain.HealthCheck) bool { return c.Kind == "source" })
-	} else {
 		in.Checks = slices.DeleteFunc(in.Checks, func(c domain.HealthCheck) bool {
 			return c.Key == "sources:feed" || c.Key == "sources:auto"
 		})

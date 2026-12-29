@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.14: raskere med store biblioteker, mer av appen på ditt språk.** Nye skanninger, importer og Innstillinger tar langt mindre tid, filer som nevner en sesong med navnet dens, havner på riktig episode, og du kan endre hvilken film, serie eller artist en tittel er matchet til. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: alle kan ha sine egne API-nøkler.** Kvalitetsregler kan gi poeng for freeleech og andre indekserflagg, detaljfanene for Transmission virker igjen, og franske filmer beholder de franske titlene sine. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

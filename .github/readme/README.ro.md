@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.14: mai rapid cu biblioteci mari, mai mult din aplicație în limba ta.** Rescanările, importurile și Setările durează mult mai puțin, fișierele care numesc un sezon după numele lui ajung la episodul corect, și poți schimba filmul, serialul sau artistul cu care este potrivit un titlu. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: fiecare poate avea propriile chei API.** Regulile de calitate pot puncta freeleech și alte marcaje de indexer, filele de detalii Transmission funcționează din nou, iar filmele franceze își păstrează titlurile în franceză. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

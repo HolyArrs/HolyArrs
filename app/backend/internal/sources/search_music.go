@@ -102,6 +102,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"skipped": mediafiles.ErrLookOnly.Error(), "version_id": ver.ID})
 		return nil
 	}
+	if !show {
+		if err := s.lookPastPart(ctx, part.ID, ver.ID, by); err != nil {
+			return err
+		}
+	}
 	set, err := s.loadAlbum(ctx, ti, ver, part)
 	if err != nil {
 		return err
@@ -114,7 +119,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		notOut := t.sl.State == mediafiles.SlotNotOutYet
-		if show || slices.Contains(albumLooking, t.sl.State) || hand && t.sl.State == mediafiles.SlotStalled || notOut && (hand && !keptOnly || skipGate) {
+		if show || slices.Contains(albumLooking, t.sl.State) || hand && t.sl.State == mediafiles.SlotStalled || notOut && (hand && !keptOnly || skipGate) || hand && t.kept && s.goneToFill(ctx, *t.sl) {
 			looking = append(looking, t)
 		}
 	}
@@ -150,7 +155,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			set.notOut[t.sl.ID] = true
 		}
 		if !show {
-			if err := mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, mediafiles.SlotSearching, "searching "+part.Name, by); err != nil {
+			if err := mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, mediafiles.SlotSearching, searchingWhy(*t.sl, "searching "+part.Name), by); err != nil {
 				continue
 			}
 			s.publish("slot", map[string]any{"id": t.sl.ID, "state": mediafiles.SlotSearching})
@@ -199,7 +204,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	if !show {
 		picks = s.pickShow(ctx, all, vs, now)
 	}
-	if !show && len(picks) == 0 {
+	if !show && onlyWaiting(picks, vs) {
 		aq.pass = askKept
 		more, f2, n2, s2, _, err := s.askAll(ctx, r, aq, hand, false, ti, ver.ID, set.pr.Body.Tags)
 		if err != nil {
@@ -215,7 +220,11 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	}
 	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok && len(picks) == 0 {
 		rest(reason)
-		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), skipped, failed, hand || show)
+		ids := make([]int64, 0, len(looking))
+		for _, t := range looking {
+			ids = append(ids, t.it.ID)
+		}
+		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), skipped, failed, hand || show, ids...)
 	}
 	foundBy := "auto_search"
 	if hand {
@@ -355,9 +364,20 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 		return set, err
 	}
 	for _, p := range parts {
-		a := mediafiles.AlbumRef{PartID: p.ID, Name: p.Name, Editions: editions[p.ID]}
+		a := mediafiles.AlbumRef{PartID: p.ID, Name: p.Name, Editions: editions[p.ID], LeftOut: !p.Included && p.ID != part.ID, Live: slices.Contains(p.SecondaryTypes, "live")}
 		if p.ReleaseDate != nil {
 			a.Year = p.ReleaseDate.Year()
+		}
+		if p.ReleaseType != nil {
+			a.Type = *p.ReleaseType
+		}
+		a.Variant = strings.Join(p.SecondaryTypes, " ")
+		if p.Disambiguation != nil {
+			a.Variant = strings.TrimSpace(a.Variant + " " + *p.Disambiguation)
+		}
+		if p.ID == part.ID { // the album searched for goes before a twin of it
+			set.albums = slices.Insert(set.albums, 0, a)
+			continue
 		}
 		set.albums = append(set.albums, a)
 	}
@@ -431,6 +451,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
+	s.refuseFake(ctx, set.ti, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	mediafiles.Rank(rels, vs, set.pr.Body)
 	return rels, vs
@@ -610,6 +631,9 @@ func joinInts(ns []int) string {
 // albumQuery builds the Source query for an album.
 func albumQuery(ti mediafiles.Title, part mediafiles.Part) Query {
 	q := Query{Music: true, Artist: ti.Name, Album: part.Name, Title: ti.Name + " " + part.Name}
+	if byAlbumAlone(ti.Name, part.Name) {
+		q.Artist, q.Title = "", part.Name
+	}
 	if part.ReleaseDate != nil {
 		q.Year = part.ReleaseDate.Year()
 	}

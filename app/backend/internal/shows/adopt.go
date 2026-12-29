@@ -113,7 +113,7 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 			err = metadata.ErrShowNotFound
 		}
 		if err == nil {
-			return sh.Name, sh.Year, []library.AdoptMatch{{ID: showID(sh), TMDB: sh.IDs["tmdb"], Name: sh.Name, Year: sh.Year, Score: 1, Poster: sh.Poster}}, nil
+			return sh.Name, sh.Year, []library.AdoptMatch{{ID: showID(sh), TMDB: sh.IDs["tmdb"], Name: sh.Name, Year: sh.Year, Score: 1, Poster: sh.Poster, ByID: true}}, nil
 		}
 		if !errors.Is(err, metadata.ErrShowNotFound) {
 			return "", 0, nil, err
@@ -214,10 +214,14 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		return p, err
 	}
 	fold := library.FoldsCase(lf.Path)
+	copies, err := mediafiles.CopyFileOwners(ctx, db, lf.ID, fold)
+	if err != nil {
+		return p, err
+	}
 	for _, v := range vs {
 		known[library.FolderKey(v.FolderName, fold)] = v.TitleID
 	}
-	p.Warning = library.MountWarning(ctx, db, lf, len(ents))
+	p.Warning = library.MountWarning(ctx, db, lf, ents)
 	// Show folders may sit in letter, genre or language folders.
 	all := library.ShowFolders(lf.Path, ents)
 	todo := library.AfterIn(all, after)
@@ -240,6 +244,10 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		}
 		parsed, year, ms, err := matchShowFolder(ctx, src, path.Base(name))
 		c.ParsedName, c.ParsedYear = parsed, year
+		library.LibraryFirst(ms, func(m library.AdoptMatch) (int64, error) {
+			source, id, _ := strings.Cut(m.ID, ":")
+			return library.ShowByIDs(ctx, db, map[string]string{"tmdb": m.TMDB, source: id})
+		})
 		if err != nil {
 			if ctx.Err() != nil {
 				return p, ctx.Err()
@@ -248,6 +256,12 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			if library.MetadataDown(err) {
 				c.Status, c.Why, p.Warning = library.NotLookedUp, library.MetadataNotAnswering, cmp.Or(p.Warning, library.MetadataNotAnsweringScan)
 			}
+			p.Folders = append(p.Folders, c)
+			p.Counts[c.Status]++
+			continue
+		}
+		if said := library.RecordedOwner(copies, fold, vids); said != 0 && (len(ms) == 0 || !ms[0].ByID) {
+			library.AnotherVersion(ctx, db, &c, lf, said, "show")
 			p.Folders = append(p.Folders, c)
 			p.Counts[c.Status]++
 			continue
@@ -288,6 +302,11 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 		never, err := library.ShowOnNeverAdd(ctx, db, ids)
 		if err != nil {
 			return p, err
+		}
+		// An episode with "sample" in its own name is known only now.
+		if names := showFileNames(sh); strings.Contains(strings.ToLower(strings.Join(names, " ")), "sample") {
+			vids = library.ListVideosN(lf.Path, name, maxShowVideos, names...)
+			c.Videos = vids
 		}
 		c.Files = mapEpisodeFiles(vids, sh, defs.EpisodeOrder)
 		for _, f := range c.Files {
@@ -342,8 +361,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 // the folder is kept as it is and its videos become adopted Files of the
 // episodes their names give.
 type ShowAdoption struct {
-	FolderName  string
-	LibraryPath string
+	FolderName string
 	// SeasonsDiffer leaves every file for the person to place (leftover
 	// reason seasons_differ): the old app numbers the seasons differently.
 	SeasonsDiffer bool
@@ -355,33 +373,6 @@ type ShowAdoption struct {
 	Adopted  int
 	Episodes int
 	Unknown  []string
-}
-
-// adoptFileInfo is the media info of one mapped file: the quality step its
-// name gives, and with read its header facts. It reads the disk, so it runs
-// before the write.
-func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool, original string) map[string]any {
-	release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
-	p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
-	info := map[string]any{"step": mediafiles.StepFor(p)}
-	if read {
-		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false, original); ok {
-			info = inspected
-		}
-	}
-	return info
-}
-
-// inspectAdoptFiles reads the header facts of every mapped file with
-// episodes, outside the write.
-func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile, original string) map[string]map[string]any {
-	out := make(map[string]map[string]any, len(files))
-	for _, af := range files {
-		if len(af.Keys) > 0 {
-			out[af.Path] = adoptFileInfo(root, af, true, original)
-		}
-	}
-	return out
 }
 
 // adoptEpisodesTx records the mapped files of a show folder as adopted
@@ -434,7 +425,7 @@ func adoptEpisodesTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep
 		p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
 		info, ok := a.inspected[af.Path]
 		if !ok {
-			info = adoptFileInfo(a.LibraryPath, af, false, "")
+			info = adoptFileInfo("", af, false, "") // what the name says, no file is read
 		}
 		judge := mediafiles.JudgeName(release, info)
 		if judge != release {
@@ -495,17 +486,17 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err != nil {
 		return r, err
 	}
-	a := &ShowAdoption{FolderName: c.Folder, LibraryPath: lf.Path}
+	a := &ShowAdoption{FolderName: c.Folder}
 	seasons, keepHave := c.Seasons, c.Seasons == library.SeasonsHave
 	if keepHave {
 		seasons = library.SeasonsFuture
 	}
-	id, _, err := s.AddShow(ctx, c.ID, ShowAddOptions{MoreVersions: c.MoreVersions(), LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
+	id, _, err := s.AddShow(ctx, c.ID, ShowAddOptions{MoreVersions: c.MoreVersions(), LibraryFolderID: lf.ID, WhyAdded: "import", Source: c.Source, Adopt: a, KeepUpToDate: keep, SeasonsDiffer: c.SeasonsDiffer,
 		EpisodeOrder: c.EpisodeOrder, NewSeasons: c.NewSeasons, SeasonFolders: c.SeasonFolders, Seasons: seasons, KeepHave: keepHave}, by)
 	if dup := (*ShowAlreadyAddedError)(nil); errors.As(err, &dup) {
 		// In the Library from another Library folder: this one is another Version.
 		r.TitleID = dup.TitleID
-		return r, s.AdoptVersion(ctx, lf, dup.TitleID, c.Folder, by)
+		return r, s.AdoptVersion(ctx, lf, dup.TitleID, c.Folder, c.FromMove, by)
 	}
 	if err != nil {
 		return r, err
@@ -627,7 +618,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
 	}
 	var unknown []library.AdoptVideo
-	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos) {
+	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos, showFileNames(sh)...) {
 		if !known[strings.ToLower(vid.Path)] || notes[strings.ToLower(vid.Path)] != 0 {
 			unknown = append(unknown, vid)
 		}
@@ -658,7 +649,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		}
 		if len(slotIDs) > 0 && len(slotIDs) == len(af.Keys) {
 			linked := false
-			a := &ShowAdoption{FolderName: v.FolderName, LibraryPath: lf.Path,
+			a := &ShowAdoption{FolderName: v.FolderName,
 				inspected: map[string]map[string]any{af.Path: adoptFileInfo(lf.Path, af, true, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))}}
 			err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 				var stale []int64

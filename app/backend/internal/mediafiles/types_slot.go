@@ -57,7 +57,9 @@ var slotMoves = map[SlotState][]SlotState{
 	SlotFailed: {SlotSearching, SlotNeedsADecision, SlotWanted, SlotBetterWanted},
 	// importing -> wanted / better_wanted: a pack did not hold this episode
 	// (stage 4.2.1), so it looks again.
-	SlotImporting: {SlotNeedsADecision, SlotRejected, SlotInLibrary, SlotWanted, SlotBetterWanted},
+	// importing -> failed: an import asked for again found only programs in
+	// the download's archives.
+	SlotImporting: {SlotFailed, SlotNeedsADecision, SlotRejected, SlotInLibrary, SlotWanted, SlotBetterWanted},
 	// needs_a_decision -> searching / chosen / better_wanted: a person
 	// searches again, chooses a Release by hand or stops looking with a
 	// copy in place (stage 4.1.2). needs_a_decision -> in_library: the

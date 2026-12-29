@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzorji"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.14: hitrejše velike knjižnice, več aplikacije v tvojem jeziku.** Ponovni pregledi, uvozi in Nastavitve potrebujejo veliko manj časa, datoteke, ki sezono imenujejo z njenim imenom, pristanejo na pravi epizodi, in lahko spremeniš, s katerim filmom, serijo ali izvajalcem se naslov ujema. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: vsak ima lahko svoje ključe API.** Pravila kakovosti lahko točkujejo freeleech in druge oznake indeksirnikov, zavihki s podrobnostmi za Transmission spet delujejo, francoski filmi pa ohranijo francoske naslove. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
 
 > Vsak plakat, napovednik in ocena v tvojem HolyArrsu prihaja s strežnika, ki ga sam vzdržujem in plačujem, da ostane brezplačen za vse. Če ti je HolyArrs vsaj malo polepšal filmski večer, sponzorstvo vsem nam prižge luči 💛
 >

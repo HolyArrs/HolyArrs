@@ -275,7 +275,14 @@ func (s *Searcher) settleHeldFor(ctx context.Context, slotIDs []int64, releaseID
 	if stallHeld(v, time.Now()) {
 		return s.keepLooking(ctx, slotIDs, releaseID, name, *v.HoldUntil, by)
 	}
-	return s.settleHeldMany(ctx, slotIDs, releaseID, name, *v.HoldUntil, by)
+	if err := s.settleHeldMany(ctx, slotIDs, releaseID, name, *v.HoldUntil, by); err != nil {
+		return err
+	}
+	if why := limitWhy(v); why != "" {
+		_, err := s.sayLimit(ctx, slotIDs, releaseID, why, by)
+		return err
+	}
+	return nil
 }
 
 // settlePolicyHeld holds a Release for the Slots with no end time and records

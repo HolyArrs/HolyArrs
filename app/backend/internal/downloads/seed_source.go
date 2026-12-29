@@ -17,7 +17,7 @@ import (
 
 // sourceSeedGoal is the goal d gets from its Source, or nil when the Source
 // sets none or is gone. Whole-season and discography packs use the pack
-// minutes when the Source has them.
+// minutes and ratio when the Source has them.
 func sourceSeedGoal(ctx context.Context, db database.Querier, d domain.Download) *domain.SeedGoal {
 	if d.ReleaseID == nil {
 		return nil
@@ -31,12 +31,18 @@ func sourceSeedGoal(ctx context.Context, db database.Querier, d domain.Download)
 }
 
 func goalOf(g *domain.SourceSeedGoal, pack bool) *domain.SeedGoal {
-	if g == nil || g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil {
+	if g == nil {
 		return nil
 	}
 	out := domain.SeedGoal{Ratio: g.Ratio, Minutes: g.Minutes}
 	if pack && g.PackMinutes != nil {
 		out.Minutes = g.PackMinutes
+	}
+	if pack && g.PackRatio != nil {
+		out.Ratio = g.PackRatio
+	}
+	if out.Ratio == nil && out.Minutes == nil {
+		return nil // a goal for packs alone leaves the rest the Downloader's
 	}
 	return &out
 }

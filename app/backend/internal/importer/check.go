@@ -26,6 +26,9 @@ const (
 
 var errChangedDuringCheck = errors.New("the download changed while a plugin checked it; importing it again")
 
+// errChangedDuringUnpack is the same for the time an archive is unpacked.
+var errChangedDuringUnpack = errors.New("the movie or its Library folder changed while the archive was unpacked; importing it again")
+
 // ReviewHeldPrefix starts the reason of a Slot a check held in Review. Import
 // again on its card is the person deciding: that import skips the check.
 const ReviewHeldPrefix = "held for review by a plugin"
@@ -129,7 +132,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	}
 	// HolyArrs judges the download first, so a plugin only works on files
 	// that would be imported and is never blamed for a download's faults.
-	importing, all := im.importable(ctx, d.ID, live, by)
+	importing, left, all := im.importable(ctx, d.ID, live, by)
 	for _, f := range d.FilesSeen {
 		seen.take([]string{inSameNamedFolder(filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/"))))})
 	}
@@ -148,7 +151,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	if (ans.Answer == CheckPass || ans.Answer == CheckReplace) && len(seen) > 0 {
 		var now []string
 		if ReadSideFiles(ctx, im.Store.Read()).On { // only those can join a download's files
-			now, _ = im.importable(ctx, d.ID, live, by)
+			now, _, _ = im.importable(ctx, d.ID, live, by)
 		}
 		if !seen.same(now) {
 			return nil, false, nil, errChangedDuringCheck
@@ -176,8 +179,8 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			log.Printf("importer: download %d: the files a plugin handed back cannot be read, so the originals are imported: %v", d.ID, err)
 			return nil, false, nil, nil
 		}
-		r := &replacement{dir: ans.Dir, files: files}
-		if _, fills := im.importable(withReplacement(ctx, r), d.ID, live, by); !fills {
+		r := &replacement{dir: ans.Dir, files: files, left: left}
+		if _, _, fills := im.importable(withReplacement(ctx, r), d.ID, live, by); !fills {
 			log.Printf("importer: download %d: the files a plugin handed back would not import, so the originals are imported", d.ID)
 			return nil, false, nil, nil
 		}
