@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -11,6 +12,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 )
 
 // Handlers serves the movie collection routes.
@@ -20,6 +23,32 @@ type Handlers struct {
 	KidMax func(r *http.Request) metadata.View
 	// AllowedTitleIDs says which of ids a Kid with the age limit max may see.
 	AllowedTitleIDs func(ctx context.Context, max metadata.View, ids []int64) (map[int64]bool, error)
+	// Names are collections' names in the asking page's language, by source
+	// id; one left out keeps its English name. Nil leaves all in English.
+	Names func(r *http.Request, sourceIDs []string) map[string]string
+}
+
+// localNames puts the asking page's language on the collections' names and
+// orders them by the names shown. The stored names stay English.
+func (h *Handlers) localNames(r *http.Request, cs []MovieCollection) {
+	if h.Names == nil {
+		return
+	}
+	ids := make([]string, len(cs))
+	for i, c := range cs {
+		ids[i] = c.SourceID
+	}
+	local := h.Names(r, ids)
+	if len(local) == 0 {
+		return
+	}
+	for i := range cs {
+		if n := local[cs[i].SourceID]; n != "" {
+			cs[i].Name = n
+		}
+	}
+	order := collate.New(language.Make(metadata.TextLanguage(r)))
+	slices.SortStableFunc(cs, func(a, b MovieCollection) int { return order.CompareString(a.Name, b.Name) })
 }
 
 // Routes adds the movie collection routes.
@@ -73,6 +102,7 @@ func (h *Handlers) listCollections(w http.ResponseWriter, r *http.Request) {
 		}
 		cs = kept
 	}
+	h.localNames(r, cs)
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"collections": cs})
 }
 
@@ -116,6 +146,9 @@ func (h *Handlers) getCollection(w http.ResponseWriter, r *http.Request) {
 		collectionError(w, err)
 		return
 	}
+	one := []MovieCollection{c.MovieCollection}
+	h.localNames(r, one)
+	c.MovieCollection = one[0]
 	webserver.WriteJSON(w, http.StatusOK, c)
 }
 

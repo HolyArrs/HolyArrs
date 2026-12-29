@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"net/http"
 	"net/url"
 	"slices"
@@ -16,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/movies"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 	"golang.org/x/text/cases"
@@ -233,11 +235,16 @@ func (a *handlers) movieFacts(r *http.Request, q url.Values, records []movieReco
 		if err != nil {
 			return nil, err
 		}
+		sources := make([]string, len(sets))
+		for i, c := range sets {
+			sources[i] = c.SourceID
+		}
+		local := a.collectionNames(r, sources)
 		for _, c := range sets {
 			for _, id := range c.TitleIDs {
 				if m := ids[id]; m != nil {
 					m.collection = c.ID
-					names[c.ID] = c.Name
+					names[c.ID] = cmp.Or(local[c.SourceID], c.Name)
 				}
 			}
 		}
@@ -408,4 +415,24 @@ func (a *handlers) movieFacts(r *http.Request, q url.Values, records []movieReco
 		}
 	}
 	return names, nil
+}
+
+// collectionNames gives movie collections' names in the asking page's
+// language by source id ("tmdb:119"), from what is kept.
+func (a *handlers) collectionNames(r *http.Request, sources []string) map[string]string {
+	lang := metadata.TextLanguage(r)
+	if lang == "en" || a.s.Metadata == nil {
+		return nil
+	}
+	ids := make([]string, 0, len(sources))
+	for _, source := range sources {
+		if id, ok := strings.CutPrefix(source, "tmdb:"); ok {
+			ids = append(ids, id)
+		}
+	}
+	out := map[string]string{}
+	for id, name := range metadata.CollectionNames(r.Context(), a.s.Metadata, ids, lang) {
+		out["tmdb:"+id] = name
+	}
+	return out
 }

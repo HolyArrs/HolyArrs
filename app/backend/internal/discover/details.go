@@ -1,6 +1,7 @@
 package discover
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -396,7 +397,8 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if len(parts) > 1 {
-			coll = &collectionView{ID: c.ID, Name: c.Name, Parts: parts}
+			local := metadata.CollectionNames(r.Context(), h.Metadata, []string{c.ID}, lang)
+			coll = &collectionView{ID: c.ID, Name: cmp.Or(local[c.ID], c.Name), Parts: parts}
 		}
 	}
 	h.rowCardArt(r, similar)

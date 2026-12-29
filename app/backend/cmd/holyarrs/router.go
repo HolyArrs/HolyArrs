@@ -90,7 +90,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	m.HandleFunc("GET /api/v1/jobs", a.listJobs)
 	a.disc.PeopleRoutes(m)
 	a.dlh.CopyRoutes(m)
-	(&movies.Handlers{Lib: a.s.Library, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs}).Routes(m)
+	(&movies.Handlers{Lib: a.s.Library, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs, Names: a.collectionNames}).Routes(m)
 	a.mf.Routes(m)
 	mediafiles.TrailerRoutes{Store: a.s.Store, Queue: a.s.Queue}.Routes(m)
 	a.dl.Routes(m)
