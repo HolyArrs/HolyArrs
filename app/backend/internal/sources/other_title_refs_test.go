@@ -194,60 +194,49 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 	}
 }
 
-func BenchmarkOtherTitleRefs(b *testing.B) {
-	f := seed(&testing.T{}, "http://127.0.0.1:1/api")
+// One more Release must not read the Library, or its own name, again for
+// every Title: that made one search of a large Library take over a minute.
+func TestSearchCostPerRelease(t *testing.T) {
+	const titles = 500
+	f := seed(t, "http://127.0.0.1:1/api")
 	sr := &Searcher{Store: f.s}
 	ctx := context.Background()
-
-	overview := strings.Repeat("Overview paragraph describing plot and cast. ", 30)
-	artwork := []string{"/img/poster-1.jpg", "/img/poster-2.jpg", "/img/poster-3.jpg"}
-	genres := []string{"Action", "Adventure", "Sci-Fi", "Drama"}
-	directors := []string{"Director One", "Director Two"}
-	err := f.s.Write(ctx, func(tx *sql.Tx) error {
-		for i := range 500 {
-			y := 1980 + (i % 45)
-			lang := "en"
-			ti := &mediafiles.Title{
-				Kind: "movie", GateDriver: "none",
-				Name: fmt.Sprintf("Benchmark Title %d", i), SortName: fmt.Sprintf("benchmark title %d", i),
-				Year: &y, OriginalLanguage: &lang, Overview: &overview,
-				Aliases: []string{fmt.Sprintf("Alt %d", i)}, Tags: []string{"hd"},
-				SourceIDs:      map[string]string{"tmdb": fmt.Sprintf("%d", 1000+i), "imdb": fmt.Sprintf("tt%07d", i)},
-				MetadataSource: "tmdb", NewPartsPolicy: "all", ReleaseGate: "released",
-				MusicTypes: []string{}, WhyAdded: "by_hand", Artwork: artwork,
-				Genres: genres, Directors: directors, Status: "released", State: "active",
-			}
-			if _, err := database.Insert(tx, "titles", ti, domain.System); err != nil {
+	if err := f.s.Write(ctx, func(tx *sql.Tx) error {
+		for i := range titles {
+			if _, err := database.Insert(tx, "titles", &mediafiles.Title{
+				Kind: "movie", GateDriver: "none", Name: fmt.Sprintf("Made Up Title %d", i), SortName: fmt.Sprintf("made up title %d", i),
+				Aliases: []string{fmt.Sprintf("Other Name %d", i)}, Tags: []string{}, SourceIDs: map[string]string{}, MetadataSource: "local",
+				NewPartsPolicy: "all", ReleaseGate: "released", MusicTypes: []string{},
+				WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active",
+			}, domain.System); err != nil {
 				return err
 			}
 		}
 		return nil
-	})
-	if err != nil {
-		b.Fatal(err)
+	}); err != nil {
+		t.Fatal(err)
 	}
-
-	b.Run("FullSelect", func(b *testing.B) {
-		b.ReportAllocs()
-		for b.Loop() {
-			ts, err := database.Select[mediafiles.Title](ctx, f.s.Read(), "titles", "state = 'active' AND id != ?", 1)
-			if err != nil {
-				b.Fatal(err)
-			}
-			if len(titleRefs(ts)) == 0 {
-				b.Fatal("empty refs")
-			}
+	c, err := sr.loadSlot(ctx, f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.searched = true
+	cost := func(releases int) float64 {
+		var all []found
+		for i := range releases {
+			all = append(all, found{src: domain.Source{ID: f.srcID}, item: Item{Title: fmt.Sprintf("[G%d] Dune Part Two [BD][1080p][x264]", i), Protocol: "torrent", Size: 8 << 30}})
 		}
-	})
-
-	b.Run("SlimProjection", func(b *testing.B) {
-		b.ReportAllocs()
-		for b.Loop() {
-			if len(sr.otherTitleRefs(ctx, 1)) == 0 {
-				b.Fatal("empty refs")
+		return testing.AllocsPerRun(1, func() {
+			if _, _, err := sr.judgeAll(ctx, c, all, true, false, false); err != nil {
+				t.Fatal(err)
 			}
-		}
-	})
+		})
+	}
+	per := (cost(21) - cost(1)) / 20
+	t.Logf("%.0f allocations for one more Release beside %d Titles", per, titles)
+	if per > 10*titles {
+		t.Errorf("one more Release costs %.0f allocations beside %d Titles: the Library or the name is read again", per, titles)
+	}
 }
 
 // A read that failed says nothing about who else has the name, so the Release

@@ -23,7 +23,8 @@ func nameShared(p releasename.Result, m mediafiles.Match, loadOthers func() []me
 	}
 	others := loadOthers()
 	if others == nil {
-		return m // the read failed, so nobody knows if the name is shared
+		m.Detail += "; the Library could not be read to see if another Title has that name"
+		return m
 	}
 	fits := mediafiles.NameFits(p)
 	for _, o := range others {
