@@ -20,7 +20,12 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time, audio tracks and stored group).
 func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) Current {
-	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), f.ReleaseGroup(), SourceFlags(f.MediaInfo), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
+	return currentOfJudged(JudgeName(name, f.MediaInfo), f, name, v, t, rules)
+}
+
+// currentOfJudged is CurrentOfOwnedFile with the name's JudgeName worked out.
+func currentOfJudged(judge string, f File, name string, v Version, t Title, rules PickRulesBody) Current {
+	cur := currentOfTitleFile(judge, f.ReleaseGroup(), SourceFlags(f.MediaInfo), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
 	withAudio(cur.parse, f.MediaInfo, v)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
@@ -116,9 +121,10 @@ func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules P
 // also count its audio tracks and size. Those only ever add: by the shown
 // points alone, every dub a "not original" trait takes points from would be
 // searched again.
-func fileReaches(name string, f File, v Version, t Title, rules PickRulesBody) bool {
-	return reachesGoodEnough(JudgeName(name, f.MediaInfo), f.ReleaseGroup(), SourceFlags(f.MediaInfo), t, rules) ||
-		currentReaches(CurrentOfOwnedFile(f, name, v, t, rules), rules)
+// judge is the JudgeName of name.
+func fileReaches(judge, name string, f File, v Version, t Title, rules PickRulesBody) bool {
+	return reachesGoodEnough(judge, f.ReleaseGroup(), SourceFlags(f.MediaInfo), t, rules) ||
+		currentReaches(currentOfJudged(judge, f, name, v, t, rules), rules)
 }
 
 // ImportedFile judges a file just placed: whether it is good enough, and
@@ -126,8 +132,9 @@ func fileReaches(name string, f File, v Version, t Title, rules PickRulesBody) b
 // the File as it is stored, and its tracks say the latter, not the languages
 // name claims.
 func ImportedFile(f File, name string, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
-	holdsAudio = fileMeetsLanguage(JudgeName(name, f.MediaInfo), f.MediaInfo, v, t, rules)
-	return holdsAudio && fileReaches(name, f, v, t, rules), holdsAudio
+	judge := JudgeName(name, f.MediaInfo)
+	holdsAudio = fileMeetsLanguage(judge, f.MediaInfo, v, t, rules)
+	return holdsAudio && fileReaches(judge, name, f, v, t, rules), holdsAudio
 }
 
 // PlacedFile is ImportedFile for a movie or a file placed by hand. It is also

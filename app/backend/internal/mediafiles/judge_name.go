@@ -185,7 +185,7 @@ func ownedReachesGoodEnough(name string, f File, v Version, t Title, rules PickR
 	if !fileMeetsLanguage(judge, mediaInfo, v, t, rules) {
 		return false
 	}
-	if fileReaches(name, f, v, t, rules) {
+	if fileReaches(judge, name, f, v, t, rules) {
 		return true
 	}
 	p := releasename.Parse(judge, hintsFor(rules))

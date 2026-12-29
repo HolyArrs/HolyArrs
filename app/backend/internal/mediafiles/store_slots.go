@@ -219,8 +219,19 @@ func ChosenForRelease(ctx context.Context, q database.Querier, slotID, releaseID
 		slotID, releaseID, createdAt).Scan(&n) == nil && n > 0
 }
 
-// MarkedSlots are a Version's Slots whose File is not marked good enough,
-// including those on hold or downloading a better one.
-func MarkedSlots(ctx context.Context, q database.Lister, versionID int64) ([]Slot, error) {
-	return database.Select[Slot](ctx, q, "slots", "version_id = ? AND good_enough = 0 AND file_id IS NOT NULL", versionID)
+// MarkedSlotIDs are the Slots of a Version whose File is not marked good enough,
+// including those on hold or downloading a better one, or that look for one.
+func MarkedSlotIDs(ctx context.Context, q database.Lister, versionID int64) ([]int64, error) {
+	slots, err := database.Select[Slot](ctx, q, "slots", "version_id = ? AND file_id IS NOT NULL AND (good_enough = 0 OR state = 'better_wanted') ORDER BY id", versionID)
+	ids := make([]int64, len(slots))
+	for i, sl := range slots {
+		ids[i] = sl.ID
+	}
+	return ids, err
+}
+
+// MarkSlotGoodTx marks the File of a Slot good enough.
+func MarkSlotGoodTx(tx *sql.Tx, slotID int64) error {
+	_, err := tx.Exec("UPDATE slots SET good_enough = 1 WHERE id = ?", slotID)
+	return err
 }

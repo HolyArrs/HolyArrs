@@ -127,14 +127,25 @@ func (s *Service) RecheckTrackPoints(ctx context.Context) (int, error) {
 		if err != nil {
 			return 0, err
 		}
-		ids = append(ids, vs...)
+		for _, v := range vs {
+			marked, err := mediafiles.MarkedSlotIDs(ctx, s.Store.Read(), v)
+			if err != nil {
+				return 0, err
+			}
+			ids = append(ids, marked...)
+		}
 	}
-	// Scoring every trait takes a while, so few Versions share a write.
-	return s.repairVersionsBy(ctx, ids, 5, key, func(tx *sql.Tx, id int64) (int, error) {
-		var v mediafiles.Version
-		if err := database.Get(ctx, tx, "versions", id, &v); errors.Is(err, database.ErrNotFound) {
+	// By Slot, not by Version: a show can have thousands of marked episodes,
+	// too many for one write.
+	return s.repairVersions(ctx, ids, key, func(tx *sql.Tx, id int64) (int, error) {
+		var sl mediafiles.Slot
+		if err := database.Get(ctx, tx, "slots", id, &sl); errors.Is(err, database.ErrNotFound) {
 			return 0, nil
 		} else if err != nil {
+			return 0, err
+		}
+		var v mediafiles.Version
+		if err := database.Get(ctx, tx, "versions", sl.VersionID, &v); err != nil {
 			return 0, err
 		}
 		var t mediafiles.Title
@@ -145,28 +156,37 @@ func (s *Service) RecheckTrackPoints(ctx context.Context) (int, error) {
 		if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
 			return 0, err
 		}
-		slots, err := mediafiles.MarkedSlots(ctx, tx, v.ID)
-		if err != nil {
-			return 0, err
-		}
-		return clearMarksTx(ctx, tx, v, t, pr, slots, domain.System)
+		return clearMarksTx(ctx, tx, v, t, pr, []mediafiles.Slot{sl}, domain.System)
 	})
 }
 
-// clearMarksTx judges the Slots whose File is not marked good enough. It never
-// starts a search: only a Slot that looks already may keep looking.
+// clearMarksTx clears the mark of the Slots whose File is good enough after all,
+// and does nothing else: no search starts, and a File still short stays as it
+// is. A Slot that looks for a copy of a File gone from disk keeps looking.
 func clearMarksTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, t mediafiles.Title, pr mediafiles.PickRules, slots []mediafiles.Slot, by domain.Actor) (int, error) {
 	changed := 0
 	for _, sl := range slots {
-		if sl.GoodEnough || sl.FileID == nil {
+		looks := sl.State == mediafiles.SlotBetterWanted
+		if sl.FileID == nil || sl.GoodEnough && !looks {
 			continue
 		}
-		keep := t.KeepUpToDate && sl.State == mediafiles.SlotBetterWanted
-		changes, err := goodEnoughSlotsTx(ctx, tx, v, t, pr, []mediafiles.Slot{sl}, keep, by)
-		if err != nil {
+		var f mediafiles.File
+		if err := database.Get(ctx, tx, "files", *sl.FileID, &f); err != nil || !slotGoodTx(ctx, tx, v, t, pr, sl, f) {
+			continue
+		}
+		rests := looks && f.State == "present"
+		if sl.GoodEnough && !rests {
+			continue
+		}
+		if rests {
+			if err := mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotInLibrary, "the points of its file were counted again", by); err != nil {
+				return 0, err
+			}
+		}
+		if err := mediafiles.MarkSlotGoodTx(tx, sl.ID); err != nil {
 			return 0, err
 		}
-		changed += len(changes)
+		changed++
 	}
 	return changed, nil
 }
@@ -179,16 +199,13 @@ func (s *Service) rejudgeVersions(ctx context.Context, versionIDs []int64, all b
 	})
 }
 
+// repairVersions runs repair on each Version (or Slot) id, 50 in a write, then
+// marks the setting done.
 func (s *Service) repairVersions(ctx context.Context, versionIDs []int64, setting string, repair func(*sql.Tx, int64) (int, error)) (int, error) {
-	return s.repairVersionsBy(ctx, versionIDs, 50, setting, repair)
-}
-
-// repairVersionsBy is repairVersions with size Versions in each write.
-func (s *Service) repairVersionsBy(ctx context.Context, versionIDs []int64, size int, setting string, repair func(*sql.Tx, int64) (int, error)) (int, error) {
 	changed := 0
 	// Small writes, so the app stays responsive on a large Library.
-	for start := 0; start < len(versionIDs); start += size {
-		batch := versionIDs[start:min(start+size, len(versionIDs))]
+	for start := 0; start < len(versionIDs); start += 50 {
+		batch := versionIDs[start:min(start+50, len(versionIDs))]
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 			for _, id := range batch {
 				n, err := repair(tx, id)
