@@ -238,9 +238,9 @@ func eventsWith(t *testing.T, extra map[string]string) fstest.MapFS {
 	return out
 }
 
-// trialStart is the first start of a downloaded version in dir, checked for
-// limit. ended gets the exit status when the check stops it; starts reads the
-// record of its starts.
+// trialStart is the second start of a downloaded version in dir, checked for
+// limit; a wait takes exactly this one off the count. ended gets the exit
+// status when the check stops it; starts reads the record of its starts.
 func trialStart(t *testing.T, dir string, limit time.Duration) (ended chan int, starts func() string) {
 	t.Helper()
 	t.Setenv("HOLYARRS_FROM_VOLUME", "1")
@@ -248,7 +248,7 @@ func trialStart(t *testing.T, dir string, limit time.Duration) (ended chan int, 
 	if err := os.MkdirAll(filepath.Dir(pending), 0o750); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(pending, []byte(`{"version":"1.2.0","starts":1}`), 0o600); err != nil {
+	if err := os.WriteFile(pending, []byte(`{"version":"1.2.0","starts":2}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	ended = make(chan int, 1)
@@ -270,7 +270,7 @@ func TestWaitingForAPersonIsNoFailedStart(t *testing.T) {
 		t.Fatal("the watchdog ended the wait")
 	case <-time.After(600 * time.Millisecond):
 	}
-	if s := starts(); !strings.Contains(s, `"starts":0`) {
+	if s := starts(); !strings.Contains(s, `"starts":1`) {
 		t.Fatalf("counted as a failed start: %s", s)
 	}
 }

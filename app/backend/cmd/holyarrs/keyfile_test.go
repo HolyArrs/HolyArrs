@@ -137,7 +137,7 @@ func TestWaitingForTheKeyIsNoFailedStart(t *testing.T) {
 				t.Fatalf("the wait ended without a key file: %v", got)
 			case <-time.After(900 * time.Millisecond):
 			}
-			if s := starts(); !strings.Contains(s, `"starts":0`) {
+			if s := starts(); !strings.Contains(s, `"starts":1`) {
 				t.Fatalf("counted as a failed start: %s", s)
 			}
 			if werr := os.WriteFile(filepath.Join(dir, secrets.KeyFile), []byte(strings.Repeat("ab", 32)+"\n"), 0o600); werr != nil {
@@ -151,7 +151,7 @@ func TestWaitingForTheKeyIsNoFailedStart(t *testing.T) {
 			case <-time.After(keyStartWait):
 				t.Fatal("still waiting after the key file appeared")
 			}
-			if s := starts(); !strings.Contains(s, `"starts":0`) {
+			if s := starts(); !strings.Contains(s, `"starts":1`) {
 				t.Fatalf("counted as a failed start after the wait: %s", s)
 			}
 		})
