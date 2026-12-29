@@ -54,6 +54,18 @@ func diskFull(err error) bool {
 	return en == syscall.ENOSPC || (runtime.GOOS == "windows" && (en == 112 || en == 39))
 }
 
+// fullMedia says whether c is a video or music file that is not a sample.
+func fullMedia(root string, c Candidate, names ...string) bool {
+	if !IsMedia(candidateExt(c.Path)) {
+		return false
+	}
+	rel, err := filepath.Rel(root, c.Path)
+	if err != nil {
+		rel = filepath.Base(c.Path)
+	}
+	return !isSample(rel, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size}), names...)
+}
+
 func unpackRars(ctx context.Context, downloadID int64, root string, cands []Candidate, rules FileRules, dryRun bool, names ...string) (extra []Candidate, cleanup func(), why string) {
 	noop := func() {}
 	keep := checkPlanFrom(ctx)
@@ -62,14 +74,8 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 	}
 	var firsts, others []string
 	for _, c := range cands {
-		if IsMedia(candidateExt(c.Path)) {
-			rel, err := filepath.Rel(root, c.Path)
-			if err != nil {
-				rel = filepath.Base(c.Path)
-			}
-			if !isSample(rel, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size}), names...) {
-				return nil, noop, ""
-			}
+		if fullMedia(root, c, names...) {
+			return nil, noop, ""
 		}
 		if unrar.IsVolume(c.Path) && unrar.IsFirstVolume(c.Path) {
 			firsts = append(firsts, c.Path)
@@ -277,6 +283,14 @@ func checkTree(root string) error {
 
 func unpackStep(root, why string) mediafiles.PlanStep {
 	return mediafiles.PlanStep{SourceFile: root, TargetSlotIDs: []int64{}, Method: "refuse", Why: []string{why}}
+}
+
+// unpackSteps is the refusal of an unpack that failed, none when why is "".
+func unpackSteps(root, why string) []mediafiles.PlanStep {
+	if why == "" {
+		return nil
+	}
+	return []mediafiles.PlanStep{unpackStep(root, why)}
 }
 
 func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []string, rules FileRules, dryRun bool) ([]Candidate, func(), string) {

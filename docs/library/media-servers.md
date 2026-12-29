@@ -18,8 +18,8 @@ HolyArrs tells the server to look at a folder again after it imports, renames, m
 
 1. Open **Settings > Media servers**.
 2. Select **Add a media server**.
-3. Enter a **Name**. Each server needs its own, up to 80 characters.
-4. Pick the **Kind**: Plex, Jellyfin, Emby, Silo, Kodi or Navidrome / Subsonic. You cannot change it later.
+3. Pick the **Kind**: Plex, Jellyfin, Emby, Silo, Kodi or Navidrome / Subsonic. You cannot change it later.
+4. Enter a **Name**. Each server needs its own, up to 80 characters.
 5. Enter the **Address** with `http` or `https`, such as `http://192.168.1.10:32400` for Plex, `http://192.168.1.10:8096` for Jellyfin and Emby, `http://192.168.1.10:8090` for Silo, or `http://192.168.1.10:4533` for Navidrome.
 6. Paste the **Plex token**, or the **API key** for Jellyfin, Emby and Silo.
 7. Select **Save**, then **Test** on the new card. You should see the library names (Plex), the server name and version (Jellyfin, Emby), or Silo and its version.

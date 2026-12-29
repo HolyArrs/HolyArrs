@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: una pista de comentaris ja no compta com el teu idioma.** En importar a mà es troba la sèrie encara que només la carpeta de sobre de la temporada en porti el nom, els noms noruecs i danesos coincideixen amb la seva pel·lícula, i un servidor sense música ja no baixa caràtules de música. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: ara cadascú pot tenir les seves pròpies claus d'API.** Les Regles de qualitat poden puntuar el freeleech i altres marques de l'indexador, les pestanyes de detalls de Transmission tornen a funcionar i les pel·lícules franceses conserven els títols en francès. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
 
 > Cada pòster, tràiler i puntuació del teu HolyArrs ve d'un servidor que porto i pago jo mateix, perquè segueixi sent gratuït per a tothom. Si HolyArrs t'ha fet la nit de pel·lícula una mica millor, un patrocini ens manté els llums encesos a tots 💛
 >

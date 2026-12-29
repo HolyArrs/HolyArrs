@@ -75,7 +75,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 | Feed check | Reads the TV categories of your Indexers. A new release that fits a missing episode, or is a better copy, is judged by the show's Quality Rules. |
 | Each night | Several missing episodes of one season get one season search. If it finds nothing, or the season is still airing, its episodes are searched one by one: in one night, all seasons together add at most as many of these as **Titles to search each night**, and the rest get their turn on later nights. A single missing episode gets its own search. Unaired episodes are never searched. |
 | Nothing found for a missing episode | HolyArrs asks once more by words only (`Copper Valley S01E02`), and by running number when the episode has one (`Copper Valley 02`). This finds episodes an Indexer lists under another season or number. By itself it does this on the first search, then about once a week. **Search now** does it every time. An Indexer close to its search limit is left out, and the running number is not asked for a daily show or when another show in your library has the same name. |
-| Always | A copy below **Good enough** keeps looking. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
+| Always | A copy below **Good enough** keeps looking. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. A copy you have also reaches the good enough points when its audio tracks and size give it them, not only its name. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
 
 ## Choices
 
@@ -85,6 +85,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 - By default a pack is taken only when every episode in it would be new or better. Otherwise the missing episodes are searched one by one. Those episode searches wait behind other work, so a new request or a release ready to download is not held up by a long show.
 - When a pack and single episodes are equally good, the pack wins.
 - A release with more than one season is turned away unless you allow it.
+- Some Indexers list one pack once for each episode. While one episode downloads it, the other missing episodes whose search picks the same pack join that download when it has their files, so the pack is downloaded once. When it has no file for an episode, is stalled or paused, or lists no files within 5 minutes, HolyArrs looks for another release. A release you picked yourself is not replaced at once then: the episode goes back to wanted and shows why, and a later search may choose another.
 
 Change these on **Settings > Searching**, see the settings reference below.
 

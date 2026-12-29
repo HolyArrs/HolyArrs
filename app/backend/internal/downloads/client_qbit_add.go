@@ -46,6 +46,8 @@ type AddOutcome struct {
 	Duplicates int      `json:"duplicates"`
 	Bad        []string `json:"bad,omitempty"`
 	Dropped    int      `json:"dropped,omitempty"`
+	// Hashes are the torrents of the batch, those already there included.
+	Hashes []string `json:"-"`
 }
 
 // TorrentAdder is the optional part of an engine that takes manual adds.
@@ -104,6 +106,7 @@ func (q *Qbittorrent) AddTorrents(ctx context.Context, b AddBatch) (AddOutcome, 
 		}
 		// Dedupe inside the batch too.
 		if h := linkHash(l); h != "" {
+			out.Hashes = append(out.Hashes, h)
 			if have[h] || seen[h] {
 				out.Duplicates++
 				continue
@@ -120,6 +123,7 @@ func (q *Qbittorrent) AddTorrents(ctx context.Context, b AddBatch) (AddOutcome, 
 			out.Failed++
 			continue
 		}
+		out.Hashes = append(out.Hashes, h)
 		if have[h] || seen[h] {
 			out.Duplicates++
 			continue

@@ -37,6 +37,8 @@ type Searcher struct {
 	NoDownloadWaited func(col string) string
 	// LiveTorrents lists the info hashes a send would refuse as another Download's, each with its Release. Nil means none.
 	LiveTorrents func(ctx context.Context) (map[string]int64, error)
+	// SharesTorrent says these Slots can join the running Download of a torrent. Nil means never.
+	SharesTorrent func(ctx context.Context, slotIDs []int64, hash string) bool
 	// DownloadLive says a Download is still in its Downloader. Nil means never.
 	DownloadLive func(ctx context.Context, downloadID int64) bool
 	// Secrets opens a Source's secret_ref, its API key. Nil means no keys.
@@ -142,7 +144,15 @@ func sameConfig(a, b Config) bool {
 	}
 	return a.URL == b.URL && a.APIKey == b.APIKey && a.AllowLocal == b.AllowLocal && a.Format == b.Format && a.Protocol == b.Protocol &&
 		a.GapMS == b.GapMS && a.PerWindow == b.PerWindow && a.Window == b.Window && a.Timeout == b.Timeout &&
-		proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+		a.SiteUser == b.SiteUser && sameLogin(a.Login, b.Login) && proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+}
+
+func sameLogin(a, b *siteLogin) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	// The marks too: the same password saved again is a new secret.
+	return a.address == b.address && a.user == b.user && a.passMark == b.passMark && a.hasSecond == b.hasSecond && a.secondMark == b.secondMark
 }
 
 // hidden marks where a Source key was taken out of a stored link. The number
@@ -158,15 +168,16 @@ func secretValues(cfg Config) []string {
 		return nil
 	}
 	var out []string
-	if cfg.Format != "rss" && cfg.Format != "site" {
+	if cfg.Login != nil {
+		// Whole: a password may hold & or ;, which part a key's values below.
+		for _, v := range []string{cfg.Login.pass, cfg.Login.second} {
+			if len(v) >= 4 && !slices.Contains(out, v) {
+				out = append(out, v)
+			}
+		}
+	} else if cfg.Format != "rss" && cfg.Format != "site" {
 		if cfg.APIKey != "" {
 			out = append(out, cfg.APIKey)
-		}
-	} else if cfg.Site == "iptorrents" && strings.Contains(cfg.APIKey, "://") {
-		// A pasted IPTorrents link: only its passkey is secret, not its
-		// path words, categories or search text.
-		if v := iptKeys(cfg.APIKey, cfg.SiteUser).passkey; len(v) >= 4 {
-			out = append(out, v)
 		}
 	} else {
 		for _, part := range strings.FieldsFunc(cfg.APIKey, func(r rune) bool { return r == '&' || r == ';' }) {
@@ -280,6 +291,8 @@ type found struct {
 	otherID string // why it was refused when that id was another show's; the id is not stored
 	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
 	taken bool
+	// sameHash: the names of the listings of this torrent that dedupe left out.
+	sameHash []string
 }
 
 // Handle searches every enabled Source for the job's Slot, judges each
@@ -685,6 +698,9 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	var se *Error
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
+	}
+	if NoCard(cause) {
+		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error

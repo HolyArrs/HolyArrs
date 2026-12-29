@@ -98,8 +98,10 @@ var checkTarget = map[string]statusTarget{
 	"disk_space":     {"/settings/library-folders", "library", ""},
 	"source":         {"/settings/sources", "copies", ""},
 	"downloader":     {"/settings/downloaders", "copies", ""},
-	"backups":        {"/settings/backups", "maintenance", ""},
-	"update":         {"/settings/this-app", "general", ""},
+	// A send still unconfirmed, so the page does not read All set above it.
+	"unconfirmed_send": {"/settings/downloaders", "copies", ""},
+	"backups":          {"/settings/backups", "maintenance", ""},
+	"update":           {"/settings/this-app", "general", ""},
 }
 
 var stateTarget = map[string]statusTarget{

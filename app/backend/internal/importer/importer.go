@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -620,6 +621,12 @@ type Importer struct {
 	// already cleared the Slot's active download.
 	OnDownloadRejected func(ctx context.Context, downloadID int64)
 	OnImported         func(ctx context.Context, downloadID int64)
+	// OnUnpacked is shown what the archives of a download held when neither
+	// they nor the download hold a video or music. beside is the size of the
+	// other files that lie beside the archives. It answers true when it
+	// ended the download, for programs; it calls drop before it removes the
+	// files, so the unpacked ones do not keep their folder in place.
+	OnUnpacked func(ctx context.Context, downloadID int64, held []domain.SeenFile, beside int64, drop func()) bool
 	// Check asks the plugins that check finished downloads before an
 	// import places anything; nil asks none.
 	Check func(ctx context.Context, ask CheckAsk) CheckAnswer
@@ -732,5 +739,21 @@ func byHandInfo(ctx context.Context, db *sql.DB, p releasename.Result, download 
 	if download > 0 && db.QueryRowContext(ctx, "SELECT dr.protocol FROM downloads d JOIN downloaders dr ON dr.id = d.downloader_id WHERE d.id = ?", download).Scan(&proto) == nil {
 		info["protocol"] = proto
 	}
+	keepGrabFlags(ctx, db, download, info)
 	return info
+}
+
+// keepGrabFlags puts the indexer flags of the Release a download came from
+// in the File's media info, so indexer flag traits score the File as they
+// scored the Release and the same quality is not grabbed again for them.
+func keepGrabFlags(ctx context.Context, q database.Querier, download int64, info map[string]any) {
+	var raw string
+	var parsed map[string]any
+	if q.QueryRowContext(ctx, "SELECT r.parsed FROM downloads d JOIN releases r ON r.id = d.release_id WHERE d.id = ?", download).Scan(&raw) != nil ||
+		json.Unmarshal([]byte(raw), &parsed) != nil {
+		return
+	}
+	if flags := mediafiles.SourceFlags(parsed); len(flags) > 0 {
+		info[mediafiles.SourceFlagsKey] = flags
+	}
 }

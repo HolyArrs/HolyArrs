@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: une piste de commentaires ne compte plus comme votre langue.** L'importation à la main trouve la série même quand seul le dossier au-dessus de la saison porte son nom. Les noms norvégiens et danois sont associés au bon film, et un serveur sans musique ne télécharge plus de pochettes d'albums. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: chacun peut avoir ses propres clés d'API.** Les Règles de qualité peuvent noter le freeleech et les autres indicateurs d'indexeur, les onglets de détails de Transmission fonctionnent de nouveau et les films français gardent leurs titres français. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >

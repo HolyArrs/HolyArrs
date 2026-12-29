@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: trek ulasan tidak lagi dikira sebagai bahasa anda.** Import dengan tangan kini menemui rancangan walaupun hanya folder di atas folder musim yang menyebut namanya. Nama Norway dan Denmark dipadankan dengan filemnya, dan pelayan tanpa muzik tidak lagi memuat turun kulit album muzik. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.22: setiap orang boleh mempunyai kunci API sendiri.** Peraturan Kualiti boleh memberi mata kepada freeleech dan bendera pengindeks lain, tab butiran Transmission berfungsi semula, dan filem Perancis mengekalkan tajuk Perancisnya. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
 
 > Setiap poster, treler dan skor dalam HolyArrs anda datang daripada pelayan yang saya jalankan dan bayar sendiri, supaya ia kekal percuma untuk semua orang. Jika HolyArrs menjadikan malam menonton filem anda sedikit lebih baik, seorang penaja membantu menghidupkan lampu untuk kita semua 💛
 >

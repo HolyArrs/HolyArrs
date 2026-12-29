@@ -88,6 +88,7 @@ const checkFix: Record<string, string> = {
 	save_folder: '/settings/downloaders',
 	no_downloader: '/settings/downloaders',
 	same_downloader: '/settings/downloaders',
+	unconfirmed_send: '/settings/downloaders',
 	people_check: '/settings/media-servers',
 	plugin_import_check: '/add-ons'
 };
@@ -102,6 +103,7 @@ const checkName: Record<string, string> = {
 	get clear_waiting() { return t('health.check.clearWaiting'); },
 	get save_folder() { return t('health.check.saveFolder'); },
 	get same_downloader() { return t('health.check.sameDownloader'); },
+	get unconfirmed_send() { return t('health.check.unconfirmedSend'); },
 	get people_check() { return t('health.check.peopleCheck'); },
 	get plugin_import_check() { return t('health.check.pluginImportCheck'); }
 };
@@ -195,7 +197,7 @@ function sameDownloaderWhy(c: HealthCheck): string {
 	return shared ? t('health.check.sameDownloaderShared', { app: c.subject, category: shared[1] }) : t('health.check.sameDownloaderWhy', { app: c.subject });
 }
 
-const downloaderChecks = new Set(['save_folder', 'no_downloader', 'same_downloader']);
+const downloaderChecks = new Set(['save_folder', 'no_downloader', 'same_downloader', 'unconfirmed_send']);
 
 // One pass per kind of input, so group order is set later by groupRows.
 
@@ -219,7 +221,7 @@ export function buildRows(i: StatusInput): StatusRow[] {
 		if (c.state === 'ok' && downloaderChecks.has(c.kind)) continue;
 		const tone: Tone = c.state === 'ok' ? 'ok' : c.state === 'warning' ? 'wait' : 'fail';
 		rows.push({
-			group: c.kind === 'update' ? 'app' : c.kind === 'save_folder' || c.kind === 'no_downloader' || c.kind === 'same_downloader' ? 'downloaders' : 'library',
+			group: c.kind === 'update' ? 'app' : c.kind === 'save_folder' || c.kind === 'no_downloader' || c.kind === 'same_downloader' || c.kind === 'unconfirmed_send' ? 'downloaders' : 'library',
 			key: c.key,
 			name: checkTitle(c),
 			tone,

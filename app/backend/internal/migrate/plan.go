@@ -331,8 +331,9 @@ func (b *builder) snapshot(s *Snapshot) {
 	var needs []string
 	for _, n := range s.NeedsReentry {
 		// A notification's keys are asked for by its own Alert line in
-		// plain words, so the raw field names are not listed too.
-		if !strings.HasPrefix(n, `import list "`) && !strings.HasPrefix(n, `notification "`) {
+		// plain words, so the raw field names are not listed too. The same
+		// goes for a Downloader's, which asks only when its key is not kept.
+		if !strings.HasPrefix(n, `import list "`) && !strings.HasPrefix(n, `notification "`) && !strings.HasPrefix(n, `download client "`) && !strings.HasPrefix(n, "downloader: ") {
 			needs = append(needs, n)
 		}
 	}
