@@ -770,7 +770,7 @@ func (r *run) alert(item string, in alerts.Input, same func(domain.Alert) bool) 
 		return
 	}
 	on := a.Enabled
-	in.Enabled, in.Moments = &on, a.Moments
+	in.Enabled, in.Moments, in.StaffTo = &on, a.Moments, a.StaffTo
 	if _, err := alerts.Change(r.ctx, r.d.Store, r.d.Vault, a.ID, in, r.d.By); err != nil {
 		r.fail(item, err)
 		return
