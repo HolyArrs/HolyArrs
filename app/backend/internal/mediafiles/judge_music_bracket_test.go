@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -31,8 +32,12 @@ func TestMusicBracketTagOnHyphenatedName(t *testing.T) {
 		if got := readMusic(c.name, artist, album); got != album {
 			t.Errorf("%q: album %q, want a match", c.name, got)
 		}
-		if m := releasename.Parse(c.name, releasename.Hints{Music: true}).Music; m.Format != c.format {
-			t.Errorf("%q: format %q, want %q", c.name, m.Format, c.format)
+		p := releasename.Parse(c.name, releasename.Hints{Music: true})
+		if p.Music.Format != c.format {
+			t.Errorf("%q: format %q, want %q", c.name, p.Music.Format, c.format)
+		}
+		if y := p.Year.Value; strings.Contains(c.name, "2010") && y != 2010 {
+			t.Errorf("%q: year %d, want 2010", c.name, y)
 		}
 	}
 	for _, c := range []struct{ name, artist, album string }{
