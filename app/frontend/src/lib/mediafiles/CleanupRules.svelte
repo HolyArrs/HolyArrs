@@ -25,6 +25,7 @@
 	let preview = $state<CleanupPreview | null>(null);
 	let previewOf = $state('');
 	let previewOpen = $state(false);
+	const previews = formOpenings(() => previewOpen);
 	const kindFolders = $derived(folders.filter((f) => f.kind === draft.kind));
 
 	onMount(() => {
@@ -97,11 +98,15 @@
 		preview = null;
 		previewOf = r?.name ?? draft.name;
 		previewOpen = true;
+		previews.opened();
+		// A slow preview must not fill or close the window of a rule previewed since: its titles would show under the wrong name.
+		const sent = previews.sent();
 		try {
-			preview = r ? await api.get<CleanupPreview>(`/library/cleanup-rules/${r.id}/preview`) : await api.post<CleanupPreview>('/library/cleanup-rules/preview', ruleBody(draft));
+			const found = r ? await api.get<CleanupPreview>(`/library/cleanup-rules/${r.id}/preview`) : await api.post<CleanupPreview>('/library/cleanup-rules/preview', ruleBody(draft));
+			if (sent.shown()) preview = found;
 			if (r) await load();
 		} catch (e) {
-			previewOpen = false;
+			if (sent.shown()) previewOpen = false;
 			toasts.push(t('mediafiles.cleanup.previewFailed'), 'fail', { body: message(e) });
 		}
 	}

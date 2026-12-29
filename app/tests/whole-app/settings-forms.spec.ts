@@ -712,3 +712,99 @@ for (const [what, item, path, method, toast] of [
 		await page.unrouteAll({ behavior: 'ignoreErrors' });
 	});
 }
+
+const cleanupRules = ['First', 'Second'].map((n, i) => ({ id: 900 + i, name: `${n} rule`, kind: 'movie', library_folder_id: null, conditions: {}, grace_days: 7, never_add: false, plex_label: false, state: 'preview', previewed_at: null }));
+const picks = (name: string) => ({ matches: [{ title_id: 1, name, year: 2000, why: [], bytes: 1 }], skipped: [], bytes: 1, folder_titles: 9, too_wide: false, watch_history: false });
+for (const [what, answer] of [
+	['answer', { json: picks('Only in the first') }],
+	['failure', { status: 500, json: { error: 'no' } }]
+] as const) {
+	test(`clean-up preview: a late ${what} leaves the next rule's preview as it is`, async () => {
+		await page.route(/\/library\/cleanup-rules$/, (r) => r.fulfill({ json: { rules: cleanupRules, watch_history: false, people: [] } }));
+		await page.route(/\/cleanup-rules\/901\/preview$/, (r) => r.fulfill({ json: picks('Only in the second') }));
+		const slow = await hold(/\/cleanup-rules\/900\/preview$/, 'GET', answer);
+		await page.goto('/settings/cleanup');
+		const show = (i: number) => page.getByTestId('cleanup-rule').nth(i).getByRole('button', { name: 'Preview' }).click();
+		await show(0);
+		await expect.poll(() => slow.sent.length).toBe(1);
+		await page.keyboard.press('Escape');
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+		await show(1);
+		await slow.go();
+		await expect(page.getByRole('dialog')).toContainText('Second rule');
+		await expect(page.getByTestId('cleanup-match')).toContainText('Only in the second');
+		await page.unrouteAll();
+	});
+}
+
+test('media servers: a late Plex search leaves the next server as it is', async () => {
+	const slow = await hold(/\/auth\/plex\/servers$/, 'GET', { json: { servers: [{ id: 'x', name: 'Plex box', address: '10.99.99.7', port: 32400, local: true, url: 'http://10.99.99.7:32400' }] } });
+	await page.goto('/settings/media-servers');
+	await page.getByRole('button', { name: 'Add a media server' }).click();
+	await page.getByRole('radio', { name: 'Plex' }).focus();
+	await page.keyboard.press('Space');
+	await page.getByTestId('plex-pick-find').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.getByRole('button', { name: 'Change', exact: true }).first().click();
+	const box = page.locator('#ms-url');
+	await expect(box).toHaveValue('http://10.99.99.1:8096');
+	await slow.go();
+	await expect(box).toHaveValue('http://10.99.99.1:8096');
+	await slow.off();
+});
+
+test('Downloaders: late categories stay out of the next Downloader', async () => {
+	const back = await sabnzbd();
+	const found = { json: { listed: true, categories: ['films'], picks: { movie: 'films' } } };
+	const cards = page.getByTestId('downloader');
+	const slow = await hold(/\/downloaders\/\d+\/categories$/, 'GET', found);
+	await cards.filter({ hasText: 'Slow one' }).getByRole('button', { name: 'Change', exact: true }).click();
+	await expect.poll(() => slow.sent.length).toBeGreaterThan(0);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.getByRole('button', { name: /^Add a/ }).first().click();
+	await page.getByRole('radio', { name: 'SABnzbd' }).focus();
+	await page.keyboard.press('Space');
+	await nameBox().fill('Third');
+	await slow.go();
+	await slow.off();
+	let body: Record<string, unknown> = {};
+	await page.route(/\/api\/v1\/downloaders$/, (r) => {
+		if (r.request().method() !== 'POST') return r.fallback();
+		body = r.request().postDataJSON();
+		return r.fulfill({ status: 400, json: { error: 'no' } });
+	});
+	await page.locator('#dl-url').fill('http://10.99.99.3:8080');
+	await page.locator('#dl-secret').fill('abc');
+	await saveButton().click();
+	await expect.poll(() => body.name).toBe('Third');
+	expect(body.category_movies ?? '').toBe('');
+	await page.unrouteAll();
+	await leaveForm();
+	await back();
+});
+
+test('pick rules: a late removal answer leaves the next question as it is', async () => {
+	const { pick_rules: all } = await (await page.request.get('/api/v1/pick-rules')).json();
+	const own = ['First', 'Second'].map((n, i) => ({ ...all[0], id: 900 + i, name: `${n} pick`, preset: '' }));
+	await page.route(/\/api\/v1\/pick-rules$/, (r) => r.fulfill({ json: { pick_rules: own } }));
+	const slow = await hold(/\/pick-rules\/900$/, 'DELETE', { status: 409, json: { error: 'still used', in_use: 3 } });
+	await page.goto('/settings/pick-rules');
+	const askRemoval = async (i: number) => {
+		await page.getByTestId('pick-rule').nth(i).getByRole('button', { name: /^More/ }).click();
+		await page.getByRole('menuitem', { name: 'Remove' }).click();
+	};
+	await askRemoval(0);
+	await press('Remove');
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await askRemoval(1);
+	await slow.go();
+	await expect(page.getByRole('dialog')).toContainText('Second pick');
+	await expect(page.getByTestId('remove-error')).toHaveCount(0);
+	await expect(page.getByText("Couldn't remove First pick")).toBeVisible();
+	await page.unrouteAll();
+});
