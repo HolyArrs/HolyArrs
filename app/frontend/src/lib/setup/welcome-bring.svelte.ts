@@ -271,11 +271,9 @@ export function createWelcomeBring(ctx: any) {
 	}
 	// Continue setup while an import runs: it keeps going on the server, and the later steps say so until it ends.
 	let importBusy = $state(false);
-	let importHeld = $state(false); // it waits until hands-off mode is turned off
 	async function checkImport() {
-		const ms = await api.get<{ moves: { undo_state?: unknown; held?: boolean }[] }>('/migrate/moves').then((r) => r.moves ?? [], () => []);
+		const ms = await api.get<{ moves: { undo_state?: unknown }[] }>('/migrate/moves').then((r) => r.moves ?? [], () => []);
 		importBusy = ms.some((m) => ctx.moveRunning(m) && !m.undo_state);
-		importHeld = ms.some((m) => m.held);
 	}
 	// Folders step: once the import has started, setup goes on to the next step; the import keeps going on the server and the later steps say so until it ends.
 	function folderAway() {
@@ -323,7 +321,6 @@ export function createWelcomeBring(ctx: any) {
 		get doneWords() { return doneWords; },
 		get moving() { return moving; },
 		get importBusy() { return importBusy; },
-		get importHeld() { return importHeld; },
 		// Reads still waiting to move: Skip for now must move them too, like Continue.
 		get pending() { return pending; },
 		get pendingIds() { return pendingIds; },

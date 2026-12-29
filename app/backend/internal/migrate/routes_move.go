@@ -8,7 +8,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -139,16 +138,7 @@ func (h *Handlers) listMoves(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "migrate", err)
 		return
 	}
-	for i := range ms {
-		ms[i].Held = h.heldByHandsOff(r, ms[i])
-	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"moves": ms})
-}
-
-// heldByHandsOff says whether hands-off mode is what an unfinished import
-// waits for. Safe mode keeps every import waiting, whatever the mode.
-func (h *Handlers) heldByHandsOff(r *http.Request, mv Move) bool {
-	return (mv.State == "queued" || mv.State == "running") && !h.safeMode() && parts.ImportHeld(r.Context(), h.Store.Read(), mv.ID)
 }
 
 func (h *Handlers) oneMove(w http.ResponseWriter, r *http.Request) (Move, bool) {
@@ -192,7 +182,6 @@ func (h *Handlers) getMove(w http.ResponseWriter, r *http.Request) {
 	if job != 0 {
 		progress, note, _ = jobs.ProgressOf(r.Context(), h.Store.Read(), job)
 	}
-	mv.Held = h.heldByHandsOff(r, mv)
 	if mv.State == "done" || mv.State == "undone" {
 		progress = 1
 	}

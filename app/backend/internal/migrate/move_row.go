@@ -18,7 +18,4 @@ type Move struct {
 	// there is none or it finished, which makes the move undone).
 	UndoState string `json:"undo_state,omitempty"`
 	UndoJobID int64  `json:"undo_job_id,omitempty"`
-	// Held says the import waits in the queue until hands-off mode is turned
-	// off. It is not saved: the routes that read a move set it.
-	Held bool `json:"held,omitempty"`
 }

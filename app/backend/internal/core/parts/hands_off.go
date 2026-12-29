@@ -25,10 +25,14 @@ const HandsOffFilesText = "Hands-off mode is on, so HolyArrs leaves the download
 
 // HandsOffKinds are the Job kinds that read or change files in a Library
 // folder. While hands-off mode is on they are not queued, and ones already
-// queued wait until it is turned off.
+// queued wait until it is turned off. migrate_move is not one of them: an
+// import can only be started with the mode off, and one that runs goes on when
+// the mode is turned on, so it also goes on after a restart. Held, it kept
+// every search and list sync waiting (ImportPauseKinds) for as long as the
+// mode was on (#3265).
 var HandsOffKinds = map[string]bool{
 	"check_library_folders": true, "scan_title": true, "rescan_title": true, "write_id_files": true, "move_title": true, "rename_files": true,
-	"clean_holding": true, "scan_library_folder": true, "adopt_library": true, "rescan_library": true, "migrate_move": true,
+	"clean_holding": true, "scan_library_folder": true, "adopt_library": true, "rescan_library": true,
 	"cleanup_rules": true,
 }
 
@@ -76,7 +80,6 @@ func SetHandsOff(ctx context.Context, s *database.Store, c *Control, on bool, by
 		c.mu.Lock()
 		c.init()
 		c.handsOff = on
-		c.imp.at.Store(0) // a waiting import may have started since: ask again
 		c.flag()
 		c.mu.Unlock()
 		c.apply()

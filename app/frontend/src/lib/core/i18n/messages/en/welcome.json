@@ -197,7 +197,6 @@
 	"welcome.account.removePhoto": "Remove",
 	"welcome.server.connectedTo": "Connected to {name}",
 	"welcome.importRunning": "Your import is still running. You can keep going.",
-	"welcome.importHeld": "Your import waits until hands-off mode is turned off. You can keep going.",
 	"welcome.choose.apps": "Import from my apps",
 	"welcome.choose.appsDesc": "Import from Sonarr, Radarr, Lidarr and more",
 	"welcome.choose.appsLead": "Pick the app to import from. Your media files stay where they are.",

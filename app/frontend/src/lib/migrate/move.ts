@@ -178,8 +178,6 @@ export interface Move {
 	undone_at?: string;
 	undo_state?: '' | 'queued' | 'running' | 'failed';
 	undo_job_id?: number;
-	/** The import waits until hands-off mode is turned off. */
-	held?: boolean;
 }
 
 export interface Bucket {
@@ -520,10 +518,9 @@ export function countWords(kind: string, counts: Record<string, number>, max = 3
 	return shown.join(', ');
 }
 
-export function moveStateWord(m: Pick<Move, 'state' | 'undo_state' | 'held'>): { word: string; tone: 'ok' | 'info' | 'wait' | 'fail' | 'idle' } {
+export function moveStateWord(m: Pick<Move, 'state' | 'undo_state'>): { word: string; tone: 'ok' | 'info' | 'wait' | 'fail' | 'idle' } {
 	if (m.undo_state === 'queued' || m.undo_state === 'running') return { word: t('migrate.undoing'), tone: 'info' };
 	if (m.undo_state === 'failed' && m.state !== 'undone') return { word: t('migrate.undoFailed'), tone: 'fail' };
-	if (m.held) return { word: t('migrate.waiting'), tone: 'wait' };
 	switch (m.state) {
 		case 'queued':
 			return { word: t('migrate.waiting'), tone: 'wait' };

@@ -429,6 +429,9 @@ func (r *run) title(it Item) (string, string) {
 // addNoFiles adds a title whose folder is not on disk the way a request
 // adds one: its ids, its folder name from the old app, and no files.
 func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, error) {
+	if err := r.folderThere(lfID); err != nil {
+		return 0, err
+	}
 	// The move brings its own 4K copy; no default one beside it.
 	var more []library.VersionInput
 	if t.FourK != nil {

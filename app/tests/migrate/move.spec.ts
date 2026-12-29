@@ -740,41 +740,6 @@ test("?move=N: a running move shows Move and follows it; a done move shows Done"
   await ctx.close();
 });
 
-for (const width of [390, 1280])
-  test(`${width}: an import held by hands-off mode says Waiting, in one sentence with a link`, async ({ browser }) => {
-    const { ctx, p } = await phone(browser, width);
-    const { done } = await fixture(p);
-    const held = { ...done, state: "running", report: undefined, held: true };
-    await p.route(/\/api\/v1\/migrate\/moves(\/7)?$/, (r) =>
-      r.fulfill({ json: r.request().url().endsWith("/7") ? { move: held, progress: 0.4, progress_note: "restarted after a stop" } : { moves: [held] } }),
-    );
-    await p.goto("/settings/move");
-    await expect(p.getByTestId("earlier-move")).toContainText("Waiting");
-    await expect(p.getByTestId("earlier-move")).not.toContainText("Importing");
-    await p.goto("/settings/move?move=7");
-    await expect(p.getByTestId("move-progress")).toContainText("Waiting");
-    const said = p.locator("#move-step").getByRole("status");
-    await expect(said).toHaveText("Hands-off mode is on, so this import waits. Searches and lists go on meanwhile. To finish the import, turn the mode off in Folders.");
-    const link = said.getByRole("link", { name: "Folders" });
-    // The words around the link stay on its line: a link laid out as a block of its own would split the sentence.
-    const gaps = await link.evaluate((el) => {
-      const rest = document.createRange();
-      rest.setStartAfter(el);
-      rest.setEndAfter(el.closest("[role=status]")!.lastChild!);
-      const after = [...rest.getClientRects()].find((r) => r.width > 0)!;
-      const box = el.getBoundingClientRect();
-      return { top: Math.abs(after.top - box.top), left: Math.abs(after.left - box.right), line: getComputedStyle(el).textDecorationLine };
-    });
-    expect(gaps.top).toBeLessThan(3);
-    expect(gaps.left).toBeLessThan(3);
-    expect(gaps.line).toBe("underline");
-    await noSidewaysScroll(p);
-    await link.click();
-    await expect(p).toHaveURL(/\/settings\/library-folders#hands-off$/);
-    await expect(p.locator("#hands-off")).toBeInViewport();
-    await ctx.close();
-  });
-
 test("a 2,000-title list opens 100 at a time and searches", async ({ browser }) => {
   const { ctx, p } = await phone(browser, 390);
   await fixture(p, { titles: 2000 });

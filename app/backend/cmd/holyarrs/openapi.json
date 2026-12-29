@@ -3513,10 +3513,6 @@
             "format": "date-time",
             "type": "string"
           },
-          "held": {
-            "description": "The import waits in the queue until hands-off mode is turned off (absent when it does not).",
-            "type": "boolean"
-          },
           "id": {
             "type": "integer"
           },

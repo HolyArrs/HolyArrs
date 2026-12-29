@@ -406,7 +406,7 @@
 	</header>
 	{#if firstRun}<p class="sr-only" aria-live="polite">{announce}</p>{/if}
 	{#if firstRun && session.s.setupOpen && step !== 'done'}<button class="skip-setup" type="button" disabled={busy} onclick={skipRest} data-testid="skip-setup">{t('welcome.skipSetup')}</button>{/if}
-	{#if firstRun && bring.importBusy && !(step === 'parts' && bring.importing)}<p class="import-note" role="status" data-testid="import-running">{t(bring.importHeld ? 'welcome.importHeld' : 'welcome.importRunning')}</p>{/if}
+	{#if firstRun && bring.importBusy && !(step === 'parts' && bring.importing)}<p class="import-note" role="status" data-testid="import-running">{t('welcome.importRunning')}</p>{/if}
 
 	{#if !session.can('users') || (firstRun && !session.can('settings'))}
 		<p class="notice warn">{t('welcome.onlyTheOwnerOr')}</p>

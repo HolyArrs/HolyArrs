@@ -80,6 +80,5 @@
   "finished_at": "2026-10-13T12:00:00Z",
   "undone_at": "2026-10-13T12:00:00Z",
   "undo_state": "s",
-  "undo_job_id": 7,
-  "held": true
+  "undo_job_id": 7
 }

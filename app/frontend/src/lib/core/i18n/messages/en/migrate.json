@@ -196,7 +196,6 @@
 	"migrate.tryingAgain": "trying again",
 	"migrate.moveProgress": "Import progress",
 	"migrate.youCanLeaveThis": "You can leave this page. The import keeps going.",
-	"migrate.waitsForHandsOff": "Hands-off mode is on, so this import waits. Searches and lists go on meanwhile. To finish the import, turn the mode off in <a>Folders</a>.",
 	"migrate.holyarrsStartedInSafe2": "HolyArrs started in safe mode. Restart it normally to import or undo. <a>Restart & Shut Down</a>",
 	"migrate.sourcesAndDownloadersArrive": "Indexers and Downloaders arrive paused. They can't reach your home network until you turn on May reach the local network.",
 	"migrate.keyOrPasswordTo": "{n} key or password to type again afterwards",

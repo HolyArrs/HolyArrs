@@ -17,7 +17,6 @@
 		running = false,
 		progress = 0,
 		note = '',
-		held = false,
 		lost = false,
 		safeMode = false,
 		onshow
@@ -26,8 +25,6 @@
 		running?: boolean;
 		progress?: number;
 		note?: string;
-		/** The import waits until hands-off mode is turned off. */
-		held?: boolean;
 		lost?: boolean;
 		safeMode?: boolean;
 		onshow: ShowList;
@@ -51,19 +48,13 @@
 				{#if lost}
 					<StepCapsule tone="soft" fill={progress} status="pending" word={t('migrate.canTReachHolyarrs2')} detail={t('migrate.tryingAgain')} testid="move-progress" />
 					<p class="sr-only" role="status">{t('migrate.canTReachHolyarrs')}</p>
-				{:else if held}
-					<StepCapsule tone="wait" progress fill={progress} status="pending" word={t('migrate.waiting')} label={t('migrate.moveProgress')} testid="move-progress" />
 				{:else}
 					<StepCapsule tone="go" live progress fill={progress} status="processing" word={t('migrate.moving')} detail={detail || undefined} label={t('migrate.moveProgress')} testid="move-progress" />
 				{/if}
 			</div>
 		</div>
 		<div class="srow">
-			{#if held && !lost}
-				<p class="txt hint" role="status"><span><Words key="migrate.waitsForHandsOff" links={{ a: to('/settings/library-folders#hands-off') }} linkClass="ul" /></span></p>
-			{:else}
-				<p class="txt hint">{t('migrate.youCanLeaveThis')}</p>
-			{/if}
+			<p class="txt hint">{t('migrate.youCanLeaveThis')}</p>
 		</div>
 	{:else}
 		{#if safeMode}
@@ -103,6 +94,5 @@
 	.cap { grid-column: 1 / -1; min-width: 0; }
 	p.txt { margin: 0; grid-column: 1 / -1; font: var(--t-callout); }
 	p.txt.hint { color: var(--text-muted); }
-	p.txt :global(.ul) { text-decoration: underline; color: var(--text); }
 	.notice { margin: 4px 0 8px; }
 </style>

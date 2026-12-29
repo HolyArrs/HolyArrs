@@ -2,10 +2,14 @@ package migrate
 
 import (
 	"context"
-	"encoding/json"
+	"crypto/sha256"
 	"errors"
-	"net/http"
-	"net/http/httptest"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -14,12 +18,16 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// heldLab is a move lab whose queue asks the real part switches, with
-// stand-ins for the searches, feed checks and list syncs an import pauses.
-type heldLab struct {
+// waitKinds stand in for the searches, feed checks and list syncs an import
+// pauses.
+var waitKinds = []string{"search_missing", "feed_check", "sync_outside_lists"}
+
+// restartLab is a move lab whose queue asks the real part switches.
+type restartLab struct {
 	*moveLab
 	t    *testing.T
 	c    *parts.Control
@@ -27,20 +35,18 @@ type heldLab struct {
 	stop context.CancelFunc
 }
 
-var heldKinds = []string{"search_missing", "feed_check", "sync_outside_lists"}
-
-func newHeldLab(t *testing.T) *heldLab {
+func newRestartLab(t *testing.T, ml *moveLab) *restartLab {
 	parts.Register()
-	l := &heldLab{moveLab: newMoveLab(t), t: t}
-	for _, k := range heldKinds {
+	l := &restartLab{moveLab: ml, t: t}
+	for _, k := range waitKinds {
 		l.q.Handle(k, func(context.Context, *jobs.Run) error { l.runs.Add(1); return nil })
 	}
 	return l
 }
 
-// start is an app start: the part switches are read again, moves are
-// recovered and the queue picks up what waits.
-func (l *heldLab) start() {
+// start is an app start: the switches are read again, moves are recovered and
+// the queue picks up what waits.
+func (l *restartLab) start() {
 	l.t.Helper()
 	ctx := context.Background()
 	l.c = &parts.Control{Store: l.st, Reg: jobs.NewRegistry()}
@@ -59,16 +65,14 @@ func (l *heldLab) start() {
 	l.t.Cleanup(func() { stop(); l.q.Stop() })
 }
 
-func (l *heldLab) shutDown() { l.stop(); l.q.Stop() }
-
-func (l *heldLab) handsOff(on bool) {
+func (l *restartLab) handsOff(on bool) {
 	l.t.Helper()
 	if err := parts.SetHandsOff(context.Background(), l.st, l.c, on, domain.System); err != nil {
 		l.t.Fatal(err)
 	}
 }
 
-func (l *heldLab) begin() int64 {
+func (l *restartLab) begin() int64 {
 	l.t.Helper()
 	mv, err := l.mv.Start(context.Background(), l.snaps, Choices{PathRules: l.rules, People: l.people}, PlanHash(l.plan(l.t)), domain.Actor{Kind: "user", ID: 1})
 	if err != nil {
@@ -77,9 +81,9 @@ func (l *heldLab) begin() int64 {
 	return mv.ID
 }
 
-func (l *heldLab) until(what string, ok func() bool) {
+func (l *restartLab) until(what string, ok func() bool) {
 	l.t.Helper()
-	for end := time.Now().Add(10 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+	for end := time.Now().Add(20 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
 		if ok() {
 			return
 		}
@@ -87,24 +91,7 @@ func (l *heldLab) until(what string, ok func() bool) {
 	l.t.Fatal("never happened: " + what)
 }
 
-// othersRun queues one of each paused kind and waits until all have run.
-func (l *heldLab) othersRun(when string) {
-	l.t.Helper()
-	want := l.runs.Load() + int32(len(heldKinds))
-	l.queueOthers()
-	l.until("searches, feed checks and list syncs run "+when, func() bool { return l.runs.Load() == want })
-}
-
-func (l *heldLab) queueOthers() {
-	l.t.Helper()
-	for _, k := range heldKinds {
-		if _, _, err := l.q.Enqueue(context.Background(), k, nil, nil, "", domain.System); err != nil {
-			l.t.Fatal(err)
-		}
-	}
-}
-
-func (l *heldLab) state(id int64) Move {
+func (l *restartLab) state(id int64) Move {
 	l.t.Helper()
 	mv, err := GetMove(context.Background(), l.st, id)
 	if err != nil {
@@ -113,141 +100,244 @@ func (l *heldLab) state(id int64) Move {
 	return mv
 }
 
-// held is what the import page and the list of earlier imports are told.
-func (l *heldLab) held() bool {
+func (l *restartLab) queueOthers() {
 	l.t.Helper()
-	one, all := l.heldAnswers(false)
-	if one != all {
-		l.t.Fatalf("held: %v on the import, %v in the list", one, all)
-	}
-	return one
-}
-
-func (l *heldLab) heldAnswers(safeMode bool) (one, all bool) {
-	l.t.Helper()
-	r := webserver.NewRouter()
-	(&Handlers{Store: l.st, Mover: func() *Mover { return l.mv }, SafeMode: func() bool { return safeMode }}).Routes(r)
-	get := func(path string, out any) {
-		l.t.Helper()
-		req := httptest.NewRequest("GET", path, nil)
-		req = req.WithContext(webserver.ContextWith(req.Context(), webserver.Caller{UserID: 1, Name: "owner", Role: webserver.RoleOwner, Via: "session"}))
-		rec := httptest.NewRecorder()
-		r.ServeHTTP(rec, req)
-		if err := json.Unmarshal(rec.Body.Bytes(), out); err != nil || rec.Code != http.StatusOK {
-			l.t.Fatalf("GET %s: %d %s", path, rec.Code, rec.Body)
+	for _, k := range waitKinds {
+		if _, _, err := l.q.Enqueue(context.Background(), k, nil, nil, "", domain.System); err != nil {
+			l.t.Fatal(err)
 		}
 	}
-	var page struct{ Move Move }
-	var list struct{ Moves []Move }
-	get("/api/v1/migrate/moves/1", &page)
-	get("/api/v1/migrate/moves", &list)
-	if len(list.Moves) != 1 {
-		l.t.Fatalf("%d imports listed, want 1", len(list.Moves))
-	}
-	return page.Move.Held, list.Moves[0].Held
 }
 
-// finishes turns the mode off and checks the import then ends whole.
-func (l *heldLab) finishes(id int64) {
+// brought is what an import left in the Library: each title, its Slots and
+// its files.
+func (l *restartLab) brought(id int64) []string {
 	l.t.Helper()
-	l.handsOff(false)
-	l.until("the import ends", func() bool { s := l.state(id).State; return s == "done" || s == "failed" })
-	mv := l.state(id)
-	if mv.State != "done" || mv.Report == nil || mv.Report.Counts[ResFailed] != 0 {
-		l.t.Fatalf("the import ended %s: %+v", mv.State, mv.Report)
+	out := []string{fmt.Sprint(l.state(id).Report.Counts)}
+	for _, q := range []string{
+		"SELECT 'title ' || kind || ' ' || name || ' ' || keep_up_to_date FROM titles",
+		"SELECT 'slot ' || state || ' ' || good_enough FROM slots",
+		"SELECT 'file ' || role || ' ' || state || ' ' || size FROM files",
+	} {
+		rows, err := l.st.Read().Query(q)
+		if err != nil {
+			l.t.Fatal(err)
+		}
+		for rows.Next() {
+			var s string
+			if err := rows.Scan(&s); err != nil {
+				l.t.Fatal(err)
+			}
+			out = append(out, s)
+		}
+		if err := errors.Join(rows.Err(), rows.Close()); err != nil {
+			l.t.Fatal(err)
+		}
 	}
-	if n := l.count(l.t, "SELECT count(*) FROM files"); n != 1 {
-		l.t.Fatalf("%d files in the Library, want the one the import brings", n)
+	slices.Sort(out)
+	return out
+}
+
+// onDisk is every file under the import's folders, with its bytes and time.
+func (l *restartLab) onDisk() (out []string) {
+	l.t.Helper()
+	for _, r := range l.rules {
+		if err := filepath.WalkDir(filepath.FromSlash(r.To), func(p string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() || strings.HasPrefix(d.Name(), ".holyarrs-folder-") { // the mark every added Library folder gets
+				return err
+			}
+			b, err := os.ReadFile(p)
+			if err != nil {
+				return err
+			}
+			fi, err := d.Info()
+			out = append(out, fmt.Sprintf("%s %x %s", p, sha256.Sum256(b), fi.ModTime()))
+			return err
+		}); err != nil {
+			l.t.Fatal(err)
+		}
 	}
-	if l.held() {
-		l.t.Fatal("a finished import still says it waits")
+	return out
+}
+
+func musicLab(t *testing.T) *moveLab {
+	const id = "a0000000-0000-0000-0000-000000000001"
+	l := newMoveLab(t)
+	dir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(dir, "Artist", "Album (2001)"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "Artist", "Album (2001)", "01 - Song.flac"), []byte("not really a song"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	mbid := id
+	l.mv.Library.Artists = mergingArtist{mbid: &mbid}
+	lidarr := &Snapshot{Kind: Lidarr, Version: "2.9.6", Via: ViaAPI, Folders: []Folder{{Path: "/music"}},
+		Titles: []Title{{SourceID: 1, Kind: "artist", Name: "Artist", IDs: map[string]string{"mbid": id}, Path: "/music/Artist", Monitored: true}}}
+	lidarr.finish()
+	saved, err := Save(context.Background(), l.st, 1, lidarr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l.snaps, l.rules = append(l.snaps, saved.ID), append(l.rules, PathRule{From: "/music", To: filepath.ToSlash(dir)})
+	return l
+}
+
+// #3265: hands-off mode goes on while an import runs, or before a queued one
+// starts, and the app restarts. The import finishes with the mode on, brings
+// what it brings with the mode off, leaves every file as it was, and what it
+// paused runs after it.
+func TestImportFinishesInHandsOffModeAfterARestart(t *testing.T) {
+	labs := map[string]func(t *testing.T) *moveLab{
+		"movies": newMoveLab,
+		"shows":  func(t *testing.T) *moveLab { return officeLab(t, nil, []string{"tmdb", "tvdb"}, 1, 9, 15) },
+		"music":  musicLab,
+	}
+	for name, lab := range labs {
+		for _, when := range []string{"at the first item", "with a title in", "before it starts"} {
+			if when != "at the first item" && name != "movies" {
+				continue // the kinds share one Job, so one of them is enough here
+			}
+			t.Run(name+" "+when, func(t *testing.T) {
+				var want []string
+				for _, on := range []bool{false, true} {
+					l := newRestartLab(t, lab(t))
+					before := l.onDisk()
+					id := l.begin()
+					switch when {
+					case "at the first item":
+						l.cutOff(on, func() bool { return true })
+					case "with a title in":
+						l.cutOff(on, func() bool { return l.count(t, "SELECT count(*) FROM titles") > 0 })
+					default:
+						l.handsOff(on)
+					}
+					l.queueOthers()
+					l.start()
+					l.until(fmt.Sprintf("the import ends with the mode on %v", on), func() bool { s := l.state(id).State; return s == "done" || s == "failed" })
+					mv := l.state(id)
+					if mv.State != "done" || mv.Report.Counts[ResFailed] != 0 {
+						t.Fatalf("mode on %v: the import ended %s: %+v", on, mv.State, mv.Report)
+					}
+					l.until("the searches, feed checks and list syncs run", func() bool { return l.runs.Load() == int32(len(waitKinds)) })
+					if after := l.onDisk(); !slices.Equal(before, after) {
+						t.Fatalf("mode on %v: files changed:\n%v\n%v", on, before, after)
+					}
+					got := l.brought(id)
+					if want == nil {
+						want = got
+					}
+					if !slices.Equal(got, want) {
+						t.Fatalf("mode on brought\n%v\nmode off\n%v", got, want)
+					}
+					if n := l.count(t, "SELECT count(*) FROM titles"); n < 1 {
+						t.Fatal("nothing came over")
+					}
+				}
+			})
+		}
 	}
 }
 
-// Hands-off mode goes on while an import runs and the app restarts: the import
-// waits for the mode, says so, and holds nothing else up, also after another
-// restart. It ends once the mode is off.
-func TestImportCutOffInHandsOffModeHoldsNothingUp(t *testing.T) {
-	l := newHeldLab(t)
+// A Library folder that is not there after the restart (a share that comes up
+// late) fails its titles with the mode on too: added as wanted, they would be
+// downloaded again.
+func TestImportInHandsOffModeAddsNothingToAMissingFolder(t *testing.T) {
+	for kind, lab := range map[string]func(t *testing.T) *moveLab{
+		"movie": newMoveLab,
+		"show":  func(t *testing.T) *moveLab { return officeLab(t, nil, []string{"tmdb", "tvdb"}, 1, 9, 15) },
+		"music": musicLab,
+	} {
+		t.Run(kind, func(t *testing.T) {
+			for _, on := range []bool{false, true} {
+				l := newRestartLab(t, lab(t))
+				for _, r := range l.rules {
+					k := kind
+					if r.To == filepath.ToSlash(l.movies) {
+						k = "movie"
+					}
+					if _, err := library.AddFolder(context.Background(), l.st, library.FolderInput{Path: filepath.FromSlash(r.To), Kind: k}, nil, domain.System); err != nil {
+						t.Fatal(err)
+					}
+				}
+				id := l.begin()
+				l.handsOff(on)
+				for _, r := range l.rules {
+					if err := os.Rename(filepath.FromSlash(r.To), filepath.FromSlash(r.To)+" away"); err != nil {
+						t.Fatal(err)
+					}
+				}
+				l.start()
+				l.until("the import ends", func() bool { s := l.state(id).State; return s == "done" || s == "failed" })
+				if n := l.count(t, "SELECT count(*) FROM titles"); n != 0 {
+					t.Fatalf("mode on %v: %d titles added with no files", on, n)
+				}
+				if rep := l.state(id).Report; rep == nil || rep.Counts[ResFailed] == 0 {
+					t.Fatalf("mode on %v: nothing says it failed: %+v", on, rep)
+				}
+			}
+		})
+	}
+}
+
+// cutOff starts the import, turns the mode on (or not) once it is at the
+// point to stop, and stops the app there.
+func (l *restartLab) cutOff(on bool, at func() bool) {
+	l.t.Helper()
 	entered, release := make(chan struct{}), make(chan struct{})
 	var once sync.Once
-	l.mv.PartOn = func(string) bool {
-		once.Do(func() { close(entered) })
-		<-release
-		return true
+	was := l.mv.PartOn
+	l.mv.PartOn = func(p string) bool {
+		if at() {
+			once.Do(func() { close(entered) })
+			<-release
+		}
+		return was(p)
 	}
-	id := l.begin()
 	l.start()
 	select {
 	case <-entered:
-	case <-time.After(10 * time.Second):
-		t.Fatal("the import never started")
+	case <-time.After(20 * time.Second):
+		l.t.Fatal("the import never started")
 	}
-	l.handsOff(true)
-	if l.held() {
-		t.Fatal("an import that runs says it waits")
-	}
+	l.handsOff(on)
 	l.stop()
 	close(release)
 	l.q.Stop()
-
-	l.start()
-	l.othersRun("after the restart")
-	if !l.held() {
-		t.Fatal("the pages are not told that the import waits for hands-off mode")
-	}
-	if one, all := l.heldAnswers(true); one || all {
-		t.Fatal("safe mode blames hands-off mode")
-	}
-	l.shutDown()
-	l.start()
-	l.othersRun("after a second restart")
-	if s := l.state(id).State; s != "running" {
-		t.Fatalf("the import is %s in hands-off mode", s)
-	}
-	// It is still unfinished, so no other import or undo may start.
-	if _, err := l.mv.Start(context.Background(), l.snaps, Choices{PathRules: l.rules, People: l.people}, PlanHash(l.plan(t)), domain.System); !errors.Is(err, ErrMoveBusy) {
-		t.Fatalf("a second import: %v, want %v", err, ErrMoveBusy)
-	}
-	if _, err := l.mv.StartUndo(context.Background(), id, domain.System); !errors.Is(err, ErrMoveBusy) {
-		t.Fatalf("an undo: %v, want %v", err, ErrMoveBusy)
-	}
-	l.finishes(id)
-	l.othersRun("after the import")
 }
 
-// Hands-off mode goes on before a queued import starts.
-func TestImportQueuedInHandsOffModeHoldsNothingUp(t *testing.T) {
-	l := newHeldLab(t)
-	id := l.begin()
+// With the mode on, a folder that can take a title takes one: a look-only
+// one too, and the stand-in for no Library folder, which is not on disk.
+func TestHandsOffImportFolderThere(t *testing.T) {
+	l := newRestartLab(t, newMoveLab(t))
 	l.handsOff(true)
-	l.start()
-	l.othersRun("while the import waits")
-	if s := l.state(id).State; s != "queued" {
-		t.Fatalf("the import is %s in hands-off mode", s)
+	ctx := context.Background()
+	add := func(look bool) (string, int64) {
+		t.Helper()
+		dir := t.TempDir()
+		lf, err := library.AddFolder(ctx, l.st, library.FolderInput{Path: dir, Kind: "movie", LookOnly: look}, nil, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return dir, lf.ID
 	}
-	if !l.held() {
-		t.Fatal("the pages are not told that the import waits for hands-off mode")
-	}
-	l.finishes(id)
-}
-
-// Hands-off mode does not hold an undo: it ends, and what it paused runs.
-func TestUndoEndsInHandsOffMode(t *testing.T) {
-	l := newHeldLab(t)
-	id := l.begin()
-	l.start()
-	l.until("the import ends", func() bool { return l.state(id).State == "done" })
-	l.shutDown()
-	if _, err := l.mv.StartUndo(context.Background(), id, domain.Actor{Kind: "user", ID: 1}); err != nil {
+	_, fine := add(false)
+	_, look := add(true)
+	away, gone := add(false)
+	if err := os.RemoveAll(away); err != nil {
 		t.Fatal(err)
 	}
-	l.handsOff(true)
-	if l.held() {
-		t.Fatal("an undo says it waits for hands-off mode")
+	stand, err := mediafiles.StandInFolder(ctx, l.st, "movie", domain.System)
+	if err != nil {
+		t.Fatal(err)
 	}
-	l.queueOthers()
-	l.start()
-	l.until("the undo ends", func() bool { return l.state(id).State == "undone" })
-	l.until("the paused work runs", func() bool { return l.runs.Load() == int32(len(heldKinds)) })
+	r := &run{m: l.mv, ctx: ctx}
+	for name, tc := range map[string]struct {
+		id int64
+		ok bool
+	}{"fine": {fine, true}, "look-only": {look, true}, "stand-in": {stand.ID, true}, "gone": {gone, false}} {
+		if err := r.folderThere(tc.id); (err == nil) != tc.ok {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
 }

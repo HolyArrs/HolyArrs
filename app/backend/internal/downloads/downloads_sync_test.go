@@ -155,19 +155,6 @@ func TestMatchAutoAdd(t *testing.T) {
 // item is matched again and added.
 func TestMatchAutoAddWaitsForImport(t *testing.T) {
 	t.Parallel()
-	autoAddAfterImport(t, `UPDATE moves SET state = 'done' WHERE id = 1`)
-}
-
-// An import that hands-off mode holds does not keep auto-add waiting.
-func TestMatchAutoAddDoesNotWaitForHeldImport(t *testing.T) {
-	t.Parallel()
-	autoAddAfterImport(t, `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('this_app', 'hands_off', '1', '', '{}', '', '{}')`)
-}
-
-// autoAddAfterImport checks that auto-add waits for an import and adds the
-// title once the change ends that wait.
-func autoAddAfterImport(t *testing.T, change string) {
-	t.Helper()
 	x := seed41(t, mediafiles.SlotDownloading, "downloading")
 	ctx := context.Background()
 	exec41(t, x.s, `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('links', 'downloads_auto_add', 'true', '', '{}', '', '{}')`)
@@ -192,7 +179,7 @@ func autoAddAfterImport(t *testing.T, change string) {
 	if out, _, err := x.dl.MatchLinkOnly(ctx, 1, hash, "Arrival.2016.1080p.BluRay.x264-GRP", "holyarrs"); err != nil || out != "suggested" || adds != 0 {
 		t.Fatalf("during the import: %q %v adds %d", out, err, adds)
 	}
-	exec41(t, x.s, change)
+	exec41(t, x.s, `UPDATE moves SET state = 'done' WHERE id = 1`)
 	if out, tid, err := x.dl.MatchLinkOnly(ctx, 1, hash, "Arrival.2016.1080p.BluRay.x264-GRP", "holyarrs"); err != nil || out != LinkLinked || tid != newID || adds != 1 {
 		t.Fatalf("after the import: %q %d %v adds %d", out, tid, err, adds)
 	}
