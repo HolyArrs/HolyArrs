@@ -130,6 +130,11 @@ describe('status rows', () => {
 		]);
 	});
 
+	it('names the network of a plugin that has no Downloader (#3567)', () => {
+		const [r] = buildRows({ checks: [{ key: 'no_downloader:soulseek', kind: 'no_downloader', subject: 'soulseek', state: 'warning', message: 'x' } as never] });
+		expect([r.name, r.reason]).toEqual(['soulseek Downloader', 'Your Indexers find soulseek downloads, but no soulseek Downloader is set up, so none can be sent. Add one in Settings › Downloaders.']);
+	});
+
 	it('shows no Downloader-group check row when it passes, so it never looks like a Downloader (#413)', () => {
 		const rows = buildRows({
 			states: [link('downloader', 1, 'running')],

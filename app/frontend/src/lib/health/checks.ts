@@ -40,10 +40,14 @@ export function checkLabel(kind: string): string {
 	return kinds[kind as HealthCheck['kind']] ?? kind;
 }
 
+/** The Downloader a network needs: Usenet, torrent or a plugin's own, such as soulseek. */
+export const downloaderFor = (network: string): string =>
+	network === 'usenet' ? t('health.check.usenetDl') : network === 'torrent' ? t('health.check.torrentDl') : t('health.check.otherDl', { network });
+
 // Avoids reading "Backups Backups" when subject and label overlap.
 export function checkName(kind: string, subject: string): { label: string; subject: string } {
 	// The subject is only the protocol: the row is that protocol's Downloader.
-	if (kind === 'no_downloader') return { label: t(subject === 'usenet' ? 'health.check.usenetDl' : 'health.check.torrentDl'), subject: '' };
+	if (kind === 'no_downloader') return { label: downloaderFor(subject), subject: '' };
 	const label = checkLabel(kind);
 	// These subjects are fixed words that only repeat the label.
 	if (kind === 'backups' || kind === 'config_folder' || kind === 'config_disk' || kind === 'waiting_downloads' || kind === 'clear_waiting') return { label, subject: '' };

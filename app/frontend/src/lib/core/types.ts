@@ -43,8 +43,8 @@ export interface TitleView {
 	stage: string;
 	gate_open: boolean;
 	gate_reason: string;
-	/** The protocol wanted copies could not be sent for: no Downloader takes it. */
-	no_downloader?: 'usenet' | 'torrent';
+	/** The network a wanted copy has no Downloader for: 'usenet', 'torrent' or a plugin's own. */
+	no_downloader?: string;
 	library_folder_id?: number;
 	folder_path?: string;
 	pick_rules_id?: number;

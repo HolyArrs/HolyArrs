@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -230,22 +229,21 @@ func factsOf(ctx context.Context) *titleFacts {
 	return f
 }
 
-// titleNoDownloader returns the protocol ("usenet", "torrent") a wanted Slot
-// of the title could not be sent for because no Downloader takes it, while
-// that is still so; "" when none.
+// titleNoDownloader returns the network ("usenet", "torrent" or a plugin's
+// own) a wanted Slot of the title could not be sent for because no Downloader
+// takes it, while that is still so; "" when none. The reason names it: "no
+// Usenet Downloader is set up" (sources.NoDownloader).
 func titleNoDownloader(ctx context.Context, q database.Querier, titleID int64) string {
-	var reason string
-	err := q.QueryRowContext(ctx, `SELECT s.last_reason FROM slots s JOIN items i ON i.id = s.item_id
-		WHERE i.title_id = ? AND s.state = 'wanted' AND s.last_reason LIKE '%Downloader is set up'
-		AND NOT EXISTS (SELECT 1 FROM downloaders d WHERE d.removed = 0
-			AND d.protocol = CASE WHEN s.last_reason LIKE '%Usenet Downloader%' THEN 'usenet' ELSE 'torrent' END) LIMIT 1`, titleID).Scan(&reason)
-	if err != nil {
+	var network string
+	if q.QueryRowContext(ctx, `SELECT network FROM (
+			SELECT lower(replace(substr(s.last_reason, instr(s.last_reason, 'no ') + 3), ' Downloader is set up', '')) AS network
+			FROM slots s JOIN items i ON i.id = s.item_id
+			WHERE i.title_id = ? AND s.state = 'wanted' AND s.last_reason LIKE '%no % Downloader is set up')
+		WHERE NOT EXISTS (SELECT 1 FROM downloaders d WHERE d.removed = 0 AND d.protocol = network)
+		ORDER BY network LIMIT 1`, titleID).Scan(&network) != nil {
 		return ""
 	}
-	if strings.Contains(reason, "Usenet Downloader") {
-		return "usenet"
-	}
-	return "torrent"
+	return network
 }
 
 // MovieExtraCopies reads the same on-disk extra-copy counts for the Movies filter.

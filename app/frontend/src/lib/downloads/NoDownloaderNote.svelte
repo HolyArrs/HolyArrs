@@ -6,10 +6,10 @@
 	let { kind, manage = true }: { kind?: string; manage?: boolean } = $props();
 </script>
 
-{#if kind === 'usenet' || kind === 'torrent'}
+{#if kind}
 	<p class="nodl" role="status" data-testid="no-downloader">
 		<Icon name="alert" size={15} />
-		<span>{kind === 'usenet' ? t('downloads.noDl.usenet') : t('downloads.noDl.torrent')}{#if manage}{' '}<a href={to('/settings/downloaders')}>{t('downloads.noDl.add')}</a>{/if}</span>
+		<span>{kind === 'usenet' ? t('downloads.noDl.usenet') : kind === 'torrent' ? t('downloads.noDl.torrent') : t('downloads.noDl.other', { network: kind })}{#if manage}{' '}<a href={to('/settings/downloaders')}>{t('downloads.noDl.add')}</a>{/if}</span>
 	</p>
 {/if}
 
