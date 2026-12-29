@@ -3142,5 +3142,8 @@
 	"server.accounts.sign-in-to-revoke-an-api": "sign in to revoke an API key; a key cannot revoke one",
 	"server.accounts.that-label-is-kept-for-the": "that label is kept for the calendar link",
 	"server.accounts.sign-in-to-remove-an-app": "sign in to remove an app sign-in; a key cannot remove one",
-	"server.accounts.manage-your-api-keys-on-the": "manage your API keys on the main HolyArrs address; you may do less on this one"
+	"server.accounts.manage-your-api-keys-on-the": "manage your API keys on the main HolyArrs address; you may do less on this one",
+	"server.downloads.only-finished-or-failed-jobs-can-2": "only finished or failed jobs can be hidden; these are still running",
+	"server.migrate.no-file-is-moved-or-renamed": "{d}; no file is moved or renamed",
+	"server.migrate.its-library-folder-is-not-on-2": "its Library folder {library} is not on this server, and there is no {folderkind} Library folder here to add it to; add one and import again"
 }
