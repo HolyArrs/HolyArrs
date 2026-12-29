@@ -4,10 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
@@ -88,20 +91,14 @@ func (m *Manager) spaceWaits(ctx context.Context) []spaceNotice {
 
 // siteWaits are the Releases whose grab waits for their site's card.
 func (m *Manager) siteWaits(ctx context.Context) []spaceNotice {
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT DISTINCT r.name, json_extract(j.result, '$.site_wait') FROM jobs j
-		JOIN releases r ON r.id = json_extract(j.params, '$.release_id')
-		WHERE j.kind = ? AND j.state IN ('queued', 'running') AND json_extract(j.result, '$.site_wait') IS NOT NULL`, KindGrab)
-	if err != nil {
-		return nil
-	}
-	defer rows.Close()
 	var out []spaceNotice
-	for rows.Next() {
-		var n spaceNotice
-		if rows.Scan(&n.Name, &n.Why) == nil {
-			out = append(out, n)
+	for id, why := range jobs.LiveNotes(ctx, m.Store.Read(), KindGrab, "release_id", "site_wait") {
+		var rel domain.Release
+		if database.Get(ctx, m.Store.Read(), "releases", id, &rel) == nil {
+			out = append(out, spaceNotice{Name: rel.Name, Why: why})
 		}
 	}
+	slices.SortFunc(out, func(a, b spaceNotice) int { return strings.Compare(a.Name, b.Name) })
 	return out
 }
 

@@ -6,6 +6,7 @@ import (
 	"database/sql"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -29,10 +30,9 @@ func NeedsSite(ctx context.Context, q *sql.DB) bool {
 // StuckReason is what a Slot that StuckChoice reports shows: that its Release
 // waits for the site list, or that no Downloader has confirmed it.
 func StuckReason(ctx context.Context, q database.Querier, sl mediafiles.Slot) string {
-	var why sql.NullString
+	why := ""
 	if sl.ChosenReleaseID != nil {
-		_ = q.QueryRowContext(ctx, `SELECT json_extract(result, '$.site_wait') FROM jobs WHERE kind = 'grab' AND state IN ('queued', 'running')
-			AND json_extract(params, '$.release_id') = ? AND json_extract(result, '$.site_wait') IS NOT NULL LIMIT 1`, *sl.ChosenReleaseID).Scan(&why)
+		why = jobs.LiveNote(ctx, q, "grab", "release_id", *sl.ChosenReleaseID, "site_wait")
 	}
-	return cmp.Or(why.String, StuckChoiceReason)
+	return cmp.Or(why, StuckChoiceReason)
 }
