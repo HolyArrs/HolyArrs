@@ -6,7 +6,7 @@
 	import { personText, shownPerson } from '#lib/core/plain.ts';
 	import { createDeclineDialog } from '#lib/requests/index.ts';
 	import { createAskLive } from '#lib/requests/index.ts';
-	import { createTakeBack, createRemoveFlow, anyShared, createApproveAll, readList, readMore, type ListPage } from '#lib/requests/index.ts';
+	import { createTakeBack, createRemoveFlow, anyShared, createApproveAll, joinAsks, movedCounts, readList, readTab, tabCap, type Counts, type ListPage } from '#lib/requests/index.ts';
 	import { createAskCards } from '#lib/requests/index.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -16,7 +16,7 @@
 	import Menu from '#lib/ui/Menu.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, statesToFill, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitSummary, limitKinds, tabCounts, type ApproverTab, type AskTab, type Decision, siblings, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
+	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitSummary, limitKinds, tabCounts, type ApproverTab, type AskTab, type Decision, siblings, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
 	import { loadProfile, kidLabel, watchlistLine } from '#lib/accounts/index.ts';
 	import { partsNow } from '#lib/mediafiles/index.ts';
 	import type { AskLimit } from '#lib/requests/index.ts';
@@ -36,13 +36,6 @@
 
 	const approver = $derived(session.can('approve'));
 	let asks = $state<Ask[]>([]);
-	// Requests of the open tab that the list (cut to its newest) does not carry, read by their own state.
-	let more = $state<Ask[]>([]);
-	const allAsks = $derived.by(() => {
-		if (!more.length) return asks;
-		const have = new Set(asks.map((a) => a.id));
-		return [...asks, ...more.filter((m) => !have.has(m.id))];
-	});
 	let loaded = $state(false);
 	let error = $state('');
 	let tab = $state<AskTab>('waiting');
@@ -55,7 +48,7 @@
 
 	// Asked by: one person's asks (0 is everyone's), for the Inbox filter.
 	let person = $state(0);
-	const ofKind = $derived((kind === 'all' ? allAsks : allAsks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
+	const ofKind = $derived((kind === 'all' ? asks : asks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
 	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
 	let pending = $state<Record<number, Pending>>({});
@@ -66,14 +59,16 @@
 	};
 	const viewed = $derived(ofKind.map(viewOf));
 	const shown = $derived(approver ? approverSort(apTab, viewed.filter((a) => approverTabOf(a) === apTab)) : viewed.filter((a) => askTab(a) === tab));
-	// The list holds only the newest requests; the server also sends the totals of every one the person may see. With no type or person filter on, the tab counts are those totals, moved by what is changing on this page right now (viewed against the list as read).
-	let served = $state<{ counts: { pending: number; processing: number; done: number; failed: number }; total: number } | null>(null);
+	// The list holds the newest requests and what the opened tabs read on; the server also sends the totals of every one the person may see. With no type or person filter on, the tab counts are those totals, moved by what is changing on this page right now (viewed against the list as read).
+	let served = $state<Counts | null>(null);
+	// Set while the open tab has fewer cards than the server counts in it.
+	const cap = $derived(served && tabCap(apTab, asks, served));
 	const totalsKnown = $derived(!!served && approver && kind === 'all' && !person);
-	const apCounts = $derived(totalsKnown && served ? totalCounts(served.counts, approverCountsOf(viewed), approverCountsOf(allAsks)) : approverCountsOf(viewed));
+	const apCounts = $derived(totalsKnown && served ? totalCounts(served, approverCountsOf(viewed), approverCountsOf(asks)) : approverCountsOf(viewed));
 	// Members see Failed only when one of their asks failed (else it would hide there unseen).
 	const tabs = $derived(askTabs.filter((t) => approver || t.tab !== 'failed' || counts.failed > 0));
 	// The kind chips show once asks of more than one kind are listed.
-	const bothKinds = $derived(new Set(allAsks.map((a) => a.kind)).size > 1);
+	const bothKinds = $derived(new Set(asks.map((a) => a.kind)).size > 1);
 	const counts = $derived(tabCounts(viewed));
 	// Bulk choice: waiting asks only.
 	let chosen = $state<Set<number>>(new Set());
@@ -87,12 +82,13 @@
 	}
 	const UNDO_MS = 6000;
 
-	/** Puts the server's answer on its card, whether the list read it or the tab's own read did. */
-	function replace(x: Ask) {
-		for (const list of [asks, more]) {
-			const i = list.findIndex((a) => a.id === x.id);
-			if (i >= 0) list[i] = x;
-		}
+	/** Puts the server's answer on its card and moves the totals with it, so the tabs agree until the list is read again. */
+	function answered(x: Ask) {
+		const i = asks.findIndex((a) => a.id === x.id);
+		if (i < 0) return;
+		const before = asks.slice();
+		asks[i] = x;
+		if (served) served = movedCounts(served, before, asks);
 	}
 
 	/** Sends one waiting decision; false when the server refused it. */
@@ -108,18 +104,18 @@
 			const r = await api.post<{ ask: Ask; notice?: string }>(path, body);
 			// A list load that started before this answer is older than it; drop that load.
 			loadGen++;
-			replace(r.ask);
+			answered(r.ask);
 			// The quality picked could not be used (that copy was there): say so.
 			if (r.notice) toasts.push(t('requests.page.approvedToast', { one: r.ask.name }), 'info', { body: serverWords(r.notice) });
 			void refreshInbox();
 			return true;
 		} catch (err) {
-			const a = allAsks.find((x) => x.id === id);
+			const a = asks.find((x) => x.id === id);
 			const name = a?.name ?? t('requests.page.theRequest');
 			if (err instanceof ApiError && err.status === 409 && /already decided/.test(String(err.body.error ?? ''))) {
 				// Someone else answered it first (two approvers at once): show their answer, not "Try again". The one ask is read on its own, so a list load started meanwhile cannot drop it.
 				const now = await api.get<Ask>(`/asks/${id}`).catch(() => undefined);
-				if (now) replace(now);
+				if (now) answered(now);
 				const declined = now?.state === 'turned_down';
 				const by = now && (declined || !now.auto_approved) ? askCards.decidedBy(now) : '';
 				toasts.push(by ? t(declined ? 'requests.page.alreadyDeclined' : 'requests.page.alreadyApproved', { name }) : t('requests.page.alreadyAnswered', { name }), 'info', by ? { body: personText(t('requests.board.by', { name: by })) } : {});
@@ -201,35 +197,18 @@
 	let folders = $state<LibraryFolder[]>([]);
 	let rules = $state<PickRulesView[]>([]);
 
-	let fillGen = 0;
-	/** A tab the server counts more requests in than the cut list carries: read that tab's own requests, so each one counted has its card. */
-	async function fillTab() {
-		const gen = ++fillGen;
-		const states = approver && served ? statesToFill(apTab, served.counts[apTab], asks) : [];
-		if (!states.length) {
-			more = [];
-			return;
-		}
-		try {
-			const rs = await Promise.all(states.map((s) => api.get<{ asks: Ask[] }>(`/asks?state=${s}&limit=500`)));
-			if (gen === fillGen) more = rs.flatMap((r) => r.asks);
-		} catch {
-			if (gen === fillGen) more = [];
-		}
-	}
-
 	let loadGen = 0;
 	/** Reads the list; quiet (a poll) keeps a failed read to itself. */
 	async function load(quiet = false) {
 		const gen = ++loadGen;
 		try {
 			// As far as the list had scrolled, so a re-read keeps the cards already loaded.
-			const r = await readList((p) => api.get<ListPage>(p), asks.length);
+			const r = await readList((p) => api.get<ListPage>(p), asks);
 			if (gen !== loadGen) return;
 			asks = r.asks;
 			// An older server sends no totals: the tabs then count what is listed.
-			served = r.counts && typeof r.total === 'number' ? { counts: r.counts, total: r.total } : null;
-			void fillTab();
+			served = r.counts ?? null;
+			void readOpenTab(false);
 			error = '';
 		} catch (e) {
 			// A background refresh that fails keeps the list on screen and says so once; a poll says nothing and tries again on its next turn.
@@ -323,30 +302,23 @@
 	};
 	const takeBackFlow = createTakeBack(takeBackFlowCtx);
 	const removeFlow = createRemoveFlow({ load });
-	// The list holds the newest 200; the next ones load as it scrolls.
-	let moreBusy = false;
-	async function loadMore() {
-		if (moreBusy || !served || asks.length >= served.total) return;
-		moreBusy = true;
+	// The list read holds the newest 200 of every state; the open tab reads its own on from there: up to a first page when it opens, the next page (`more`) as it scrolls.
+	let readingTab: ApproverTab | '' = '';
+	async function readOpenTab(more: boolean) {
+		const tab = apTab;
+		if (!approver || !served || !cap || readingTab === tab) return;
+		readingTab = tab;
 		const gen = loadGen;
-		const cards = allAsks.length;
 		try {
-			// A page the tab's own read already carries adds no card, and the scroll would not ask again: read on.
-			do {
-				const r = await readMore((p) => api.get<ListPage>(p), asks.length);
-				if (gen !== loadGen || !r.asks.length) return;
-				const have = new Set(asks.map((a) => a.id));
-				const fresh = r.asks.filter((a) => !have.has(a.id));
-				if (!fresh.length) return;
-				asks = [...asks, ...fresh];
-			} while (allAsks.length === cards && asks.length < served.total);
+			const next = await readTab((p) => api.get<ListPage>(p), tab, asks, served, more);
+			if (gen === loadGen && next.length) asks = joinAsks(asks, next);
 		} catch {
-			// The next scroll near the end tries again.
+			// The next scroll near the end, or the next read of the list, tries again.
 		} finally {
-			moreBusy = false;
+			if (readingTab === tab) readingTab = '';
 		}
 	}
-	const approveAll = createApproveAll({ capped: () => !!served && served.total > asks.length, approve: (list) => act(list, 'approve') });
+	const approveAll = createApproveAll({ capped: () => !!cap, approve: (list) => act(list, 'approve') });
 	let fresh = $state(new Set<number>());
 	let reading = false;
 	$effect(() => {
@@ -368,7 +340,7 @@
 	const askCardsCtx = {
 		get approver() { return approver; },
 		get titleLive() { return askLive.titleLive; },
-		get asks() { return allAsks; },
+		get asks() { return asks; },
 		load,
 		loadLive: askLive.loadLive,
 	};
@@ -389,7 +361,7 @@
 	});
 	// The member the poster size and the panel are remembered for.
 	let myId = $state<number | undefined>();
-	const people = $derived(askers(allAsks));
+	const people = $derived(askers(asks));
 	const ctx: BoardCtx = {
 		get shown() { return shown; },
 		live: (a) => {
@@ -405,8 +377,8 @@
 		get approverTab() { return apTab; },
 		get approverCounts() { return apCounts; },
 		get totalsKnown() { return totalsKnown; },
-		get listCap() { return served && served.total > allAsks.length ? { shown: allAsks.length, total: served.total } : null; },
-		setApproverTab: (t) => ((apTab = t), (chosen = new Set()), void fillTab()),
+		get listCap() { return cap; },
+		setApproverTab: (t) => ((apTab = t), (chosen = new Set()), void readOpenTab(false)),
 		get approver() { return approver; },
 		get choosable() { return choosable; },
 		isChosen: (id) => chosen.has(id),
@@ -423,10 +395,10 @@
 		isPending: (id) => !!pending[id],
 		approve: (list) => act(list, 'approve'),
 		approveAll: (shown, match) => void approveAll.ask(shown, (a) => match(a) && (kind === 'all' || a.kind === kind) && (!person || askedByOne(a, person))),
-		loadMore: () => void loadMore(),
+		loadMore: () => void readOpenTab(true),
 		approveWith: (a, opt) => act([a], 'approve', opt.note ?? '', opt),
 		decide,
-		siblings: (a) => siblings(a, allAsks).filter((x) => !pending[x.id]),
+		siblings: (a) => siblings(a, asks).filter((x) => !pending[x.id]),
 		turnDown: (list) => declineFlow.askDecline(list),
 		turnDownWith: (a, note) => act([a], 'turn_down', note),
 		review: () => {},

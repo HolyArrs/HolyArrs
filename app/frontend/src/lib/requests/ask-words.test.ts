@@ -1,4 +1,4 @@
-import { statesToFill, totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
+import { totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
 import type { AskKindLimit, AskLimit } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import type { AskState } from '../core/types.ts';
@@ -131,22 +131,5 @@ describe('totalCounts', () => {
 		// one waiting request is being approved right now: it counts in Processing already
 		expect(totalCounts(c(5, 254, 250, 250), c(4, 196, 0, 195), c(5, 195, 0, 195))).toEqual(c(4, 255, 250, 250));
 		expect(totalCounts(c(0, 0, 0, 0), c(0, 0, 0, 0), c(1, 1, 1, 1))).toEqual(c(0, 0, 0, 0));
-	});
-});
-
-describe('statesToFill', () => {
-	it('reads a tab the server counts requests in when the list has none of them', () => {
-		const listed = [{ state: 'approved' as const }, { state: 'asked' as const }];
-		expect(statesToFill('done', 250, listed)).toEqual(['available', 'turned_down']);
-		expect(statesToFill('done', 0, listed)).toEqual([]);
-		expect(statesToFill('processing', 1, listed)).toEqual([]);
-	});
-	it('reads Waiting and Processing when the list has only some of them (#3390)', () => {
-		const listed = [{ state: 'approved' as const }, { state: 'approved' as const }, { state: 'approved' as const }, { state: 'asked' as const }];
-		expect(statesToFill('processing', 6, listed)).toEqual(['approved']);
-		expect(statesToFill('pending', 140, listed)).toEqual(['asked']);
-		expect(statesToFill('processing', 3, listed)).toEqual([]);
-		// Done is the long history: it loads as it scrolls, not all over again on every read.
-		expect(statesToFill('done', 335, [{ state: 'available' as const }])).toEqual([]);
 	});
 });

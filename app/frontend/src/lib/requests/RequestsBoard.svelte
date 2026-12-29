@@ -171,7 +171,8 @@
 	// The next requests load as the end of the list scrolls near.
 	let moreAt = $state<HTMLElement>();
 	$effect(() => {
-		if (!moreAt || typeof IntersectionObserver === 'undefined') return;
+		// Looked at again after each read: a page that adds few cards leaves the end in view, and it would not say so twice.
+		if (!moreAt || !ctx.listCap || typeof IntersectionObserver === 'undefined') return;
 		const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) ctx.loadMore(); }, { rootMargin: '0px 0px 800px 0px' });
 		io.observe(moreAt);
 		return () => io.disconnect();
@@ -444,7 +445,8 @@
 					{/if}
 				</li>
 			{:else}
-					<li class="calm">
+					<!-- Not "nothing here" while the server counts more in this tab than was read. -->
+					{#if !ctx.listCap}<li class="calm">
 						<span class="calm-ic"><Icon name="check" size={24} /></span>
 						{#if filterCount}
 							<h2>{status ? t('requests.board.nothingStatus', { status: status.toLowerCase() }) : t('requests.board.noKind', { kind: (types.find((ty) => ty.k === ctx.kind)?.label ?? '').toLowerCase() })}</h2>
@@ -454,7 +456,7 @@
 							<h2>{calm(ctx.approverTab)?.title ?? t('requests.board.nothingNow')}</h2>
 							<p>{calm(ctx.approverTab)?.text ?? ''}</p>
 						{/if}
-					</li>
+					</li>{/if}
 			{/each}
 		</ul>
 		{/key}
