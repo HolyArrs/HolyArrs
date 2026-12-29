@@ -180,16 +180,23 @@ func fourKOwnFolder(t *TitlePlan) bool {
 // mode is on, when an add does not look at it: with the share away, a title
 // that has its files would come over as wanted and be downloaded again.
 func (r *run) folderThere(lfID int64) error {
+	now := r.m.now()
+	if e, ok := r.mountChecks.folderThere[lfID]; ok && now.Sub(e.checkedAt) < folderCheckTTL {
+		return e.err
+	}
 	db := r.m.Store.Read()
-	if !parts.HandsOff(r.ctx, db) {
-		return nil // the add checks it
+	var err error
+	if parts.HandsOff(r.ctx, db) {
+		var lf mediafiles.LibraryFolder
+		if getErr := database.Get(r.ctx, db, "library_folders", lfID, &lf); getErr != nil {
+			err = getErr
+		} else if h := library.CheckUse(lf, nil); !lf.StandIn && !h.Usable() {
+			err = &library.FolderError{Health: h}
+		}
 	}
-	var lf mediafiles.LibraryFolder
-	if err := database.Get(r.ctx, db, "library_folders", lfID, &lf); err != nil {
-		return err
+	if r.mountChecks.folderThere == nil {
+		r.mountChecks.folderThere = make(map[int64]folderThereEntry)
 	}
-	if h := library.CheckUse(lf, nil); !lf.StandIn && !h.Usable() {
-		return &library.FolderError{Health: h}
-	}
-	return nil
+	r.mountChecks.folderThere[lfID] = folderThereEntry{err: err, checkedAt: now}
+	return err
 }

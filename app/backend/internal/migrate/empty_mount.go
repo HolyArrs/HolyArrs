@@ -3,11 +3,29 @@ package migrate
 import (
 	"errors"
 	"path/filepath"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
+
+const folderCheckTTL = 2 * time.Second
+
+type otherDriveEntry struct {
+	at        string
+	checkedAt time.Time
+}
+
+type folderThereEntry struct {
+	err       error
+	checkedAt time.Time
+}
+
+type folderCheckCache struct {
+	otherDrive  map[int64]otherDriveEntry
+	folderThere map[int64]folderThereEntry
+}
 
 // While a share is not mounted, its mount point can still be there: empty and
 // writable. A title added with no files then would be downloaded again although
@@ -29,16 +47,27 @@ func (r *run) leaveOut(folder string) (string, string) {
 // HolyArrs used before (importer.FolderThere), else "". A folder that is not
 // there at all is told by adding to it.
 func (r *run) otherDrive(lfID int64) string {
-	var lf mediafiles.LibraryFolder
-	db := r.m.Store.Read()
-	if lfID <= 0 || database.Get(r.ctx, db, "library_folders", lfID, &lf) != nil {
+	if lfID <= 0 {
 		return ""
 	}
-	var nt *importer.NotThereError
-	if errors.As(importer.FolderThere(r.ctx, db, lf), &nt) && nt.OtherDrive {
-		return filepath.ToSlash(lf.Path)
+	now := r.m.now()
+	if e, ok := r.mountChecks.otherDrive[lfID]; ok && now.Sub(e.checkedAt) < folderCheckTTL {
+		return e.at
 	}
-	return ""
+	var lf mediafiles.LibraryFolder
+	db := r.m.Store.Read()
+	at := ""
+	if database.Get(r.ctx, db, "library_folders", lfID, &lf) == nil {
+		var nt *importer.NotThereError
+		if errors.As(importer.FolderThere(r.ctx, db, lf), &nt) && nt.OtherDrive {
+			at = filepath.ToSlash(lf.Path)
+		}
+	}
+	if r.mountChecks.otherDrive == nil {
+		r.mountChecks.otherDrive = make(map[int64]otherDriveEntry)
+	}
+	r.mountChecks.otherDrive[lfID] = otherDriveEntry{at: at, checkedAt: now}
+	return at
 }
 
 // fourKAway is notMounted for a merged title's 4K copy: importing again does
