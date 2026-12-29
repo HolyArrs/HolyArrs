@@ -171,6 +171,7 @@ albums_dropped
 albums_failed
 albums_removed
 alert
+alias
 aliases
 all_time_down
 all_time_up
@@ -205,6 +206,8 @@ anime_four_k_pick_rules_id
 anime_library_folder_id
 anime_pattern
 anime_pick_rules_id
+announce
+announce_state
 answer
 answered
 answers
@@ -218,6 +221,7 @@ app_links
 app_profiles
 app_token
 app_version
+applicationUrl
 applied
 applies_to
 apply
@@ -277,7 +281,10 @@ attr
 attributes
 attribution
 audio
+audioChannels
+audioCodec
 audioIsDefault
+audioLanguages
 audioTrack
 audio_channels
 audio_decision
@@ -307,6 +314,7 @@ available
 available_at
 avatar
 averageRuntime
+averageSpeed
 avg_age
 avg_ms
 avg_ms_24h
@@ -327,6 +335,7 @@ barcode
 batch
 bazarr
 bd_info
+behind
 belongs_to_collection
 better
 better_days
@@ -379,6 +388,7 @@ bypass_if_above_score
 bypass_if_highest_quality
 bypass_local
 bytes
+bytesTransferred
 bytes_completed
 c
 cache_hours
@@ -468,6 +478,7 @@ cold
 collection
 collection_id
 collection_known
+collections
 colon
 color
 colour_blind
@@ -535,6 +546,7 @@ css
 current
 current_name
 cursor
+customFormatInfo
 customFormatScore
 customFormats
 custom_formats
@@ -578,6 +590,7 @@ deleteFiles
 delete_at_once
 delete_files
 deleted
+deletedFiles
 deleted_at
 delivery
 deluge
@@ -603,7 +616,9 @@ digital
 digitalRelease
 digital_date
 dir
+directories
 directors
+directory
 disabled_reason
 disagree
 disambiguation
@@ -641,6 +656,7 @@ download
 downloadAllowed
 downloadClient
 downloadClientHasPostImportCategory
+downloadClientType
 downloadCount
 downloadId
 downloadSpeed
@@ -762,6 +778,7 @@ exclusions
 exec_error
 exists
 expected
+experimental
 expires
 expires_at
 expires_in
@@ -775,6 +792,7 @@ externals
 extra
 extra_copies
 extra_folders
+extra_path_mappings
 extract
 extras
 f
@@ -807,9 +825,12 @@ file
 file_id
 file_ids
 file_lock_reason
+file_missing
+file_missing_kept
 file_name
 file_path
 file_pattern
+file_stats
 file_rules
 file_url
 file_versions
@@ -925,6 +946,7 @@ genre_ids
 genre_name
 genres
 gid
+github
 glass
 glow
 go
@@ -936,6 +958,7 @@ good_enough_changes
 good_enough_from
 good_enough_points
 good_enough_to
+got
 gpu
 grab_spacing_seconds
 grabs
@@ -944,6 +967,7 @@ grabs_per_window
 grace_days
 grandparent_rating_key
 grandparent_title
+grant
 grant_types
 grants
 group
@@ -959,11 +983,13 @@ guess
 guid
 h
 hand_search
+hands_main_to
 hands_off
 hardware
 hasFile
 has_4k
 has_account
+has_announced
 has_copy
 has_file
 has_key
@@ -990,6 +1016,7 @@ hearingImpaired
 hearing_impaired
 height
 held
+held_already
 held_aside
 held_aside_more
 held_path
@@ -1000,10 +1027,10 @@ hero
 hh
 hi
 hi_suffix
-hide_only
 hidden
 hidden_for_you
 hidden_parts
+hide_only
 hides
 hint
 hints
@@ -1089,12 +1116,14 @@ install_step
 installed
 installed_access
 installed_version
+installing
 instanceName
 interval
 ip
 ips
 isAlias
 isAvailable
+isConnected
 isDrc
 isUpgrade
 is_finished
@@ -1164,6 +1193,9 @@ lastStartTime
 last_activity
 last_air
 last_air_date
+last_announce_result
+last_announce_succeeded
+last_announce_timed_out
 last_check
 last_checked
 last_error
@@ -1208,6 +1240,7 @@ layer
 leans
 leave_folders
 leaves_at
+leecher_count
 leechers
 left
 left_out
@@ -1239,6 +1272,7 @@ likes
 limit
 limit_down
 limit_up
+limited
 limits
 line
 line_asks
@@ -1345,6 +1379,7 @@ media_server
 media_server_name
 media_type
 mediatype
+meets_language
 meets_version
 member
 members
@@ -1521,6 +1556,7 @@ nextExecution
 next_air_date
 next_air_day
 next_announce
+next_announce_time
 next_check
 next_cursor
 next_episode
@@ -1570,6 +1606,7 @@ num_seeds
 number
 number_of_episodes
 number_of_seasons
+numbering
 nzb_key
 nzbget
 nzo_id
@@ -1620,6 +1657,7 @@ original_ok
 original_title
 os
 other_days
+other_drive
 other_names
 others
 ours
@@ -1635,6 +1673,7 @@ outside_list
 outside_lists
 outside_order
 outside_recent
+over
 overlap
 overridable
 overrides
@@ -1666,6 +1705,7 @@ pack_digest
 pack_episodes
 pack_id
 pack_minutes
+pack_ratio
 pack_slot_ids
 pack_window
 packages
@@ -1723,6 +1763,7 @@ per_minute
 per_week
 per_window
 percent
+percentComplete
 percentOfEpisodes
 percent_done
 percentage
@@ -1881,6 +1922,8 @@ rank
 rank_7d_ago
 ranked
 rate_download
+rate_to_client
+rate_to_peer
 rate_upload
 rated
 rating
@@ -1912,6 +1955,7 @@ recording
 recording_id
 recordings
 recordsFiltered
+recycleBinPath
 redirect_from_env
 redirect_uris
 redirect_url
@@ -1963,6 +2007,7 @@ released_at
 releases
 remaining
 remoteIds
+remoteMovie
 remotePoster
 remoteUrl
 remote_path
@@ -1984,11 +2029,13 @@ replace_vanished
 replaced
 replaced_by
 replaces_file_id
+replaces_more
 reply
 repo
 report
 report_id
 requested
+requestedAt
 requested_by
 requests
 require_two_factor_admins
@@ -2114,6 +2161,7 @@ seed_goal
 seed_name
 seed_weight
 seeder
+seeder_count
 seeders
 seeding
 seeding_minutes
@@ -2164,7 +2212,9 @@ shape
 share_limit_action
 share_limits_mode
 share_ratio
+shared
 shelf
+short
 show
 show_anime_four_k
 show_anime_four_k_library_folder_id
@@ -2268,6 +2318,7 @@ sort_name
 sound
 source
 sourceName
+sourcePath
 sourceTitle
 sourceType
 source_audio
@@ -2279,6 +2330,7 @@ source_name
 source_resolution
 source_video
 sources
+space_wait
 spacing
 spanish_versions
 spec
@@ -2322,6 +2374,10 @@ step_s
 steps
 steps_edited
 still
+still_left
+still_missing
+still_missing_total
+still_mostly_gone
 still_path
 stopped
 stops_at
@@ -2398,6 +2454,7 @@ theme
 theme_warnings
 themes
 thetvdb
+this_drive
 thread_id
 through
 thumb
@@ -2491,6 +2548,7 @@ trackedDownloadState
 trackedDownloadStatus
 tracker
 tracker_problem
+tracker_stats
 trackers
 trackers_count
 tracking
@@ -2562,11 +2620,14 @@ unkeep_deleted_tracks
 unknown
 unmarked
 unmatched
+unpack
+unpack_space
 unreachable
 unread
 unresolved
 unseen
 unset
+unsupported
 until
 untrusted_plugin_output
 unverifiedSceneNumbering
@@ -2648,7 +2709,10 @@ version_label
 versions
 via
 via_plugin
+videoCodec
 videoDetails
+videoDynamicRange
+videoDynamicRangeType
 video_decision
 videoname
 videos
@@ -2668,6 +2732,7 @@ wait_since
 waiting
 waiting_on
 waiting_reason
+waits_until
 want
 wanted
 warmed

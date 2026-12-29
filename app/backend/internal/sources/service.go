@@ -32,7 +32,7 @@ var (
 	ErrName     = errors.New("give the Source a name of 1 to 80 characters")
 	ErrNameUsed = errors.New("another Source has that name")
 	ErrFormat   = errors.New("format must be torznab, newznab, rss or site")
-	ErrSite     = errors.New("site must be one of the built-in sites: knaben, torrentscsv, subsplease, nyaa, yts, unit3d, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup")
+	ErrSite     = errors.New(blockText[BlockSiteGone])
 	ErrProtocol = errors.New("protocol must be torrent, usenet or a download type the Source's plugin brings")
 	ErrURL      = errors.New("the address must start with http:// or https:// and name a host")
 	// ErrQuery matches ErrURL under errors.Is, so callers that check ErrURL treat it the same.
@@ -311,7 +311,7 @@ func SetPaused(ctx context.Context, s *database.Store, id int64, paused bool, by
 
 // ConfigFor builds the Client settings for a Source and opens its key, passkey and proxy password.
 func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config, error) {
-	cfg := Config{Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: src.URL, AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
+	cfg := Config{Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
 		GapMS: src.Limits.GapMS, PerWindow: src.Limits.SearchesPerWindow, ProxyAllowLocal: src.ProxyAllowLocal,
 		Window: time.Duration(src.Limits.WindowSeconds) * time.Second, Timeout: time.Duration(src.Limits.TimeoutMS) * time.Millisecond}
 	open := func(ref *int64) (string, error) {
@@ -397,10 +397,12 @@ func CauseAt(err error, rawURL string, dial doctor.Dial) doctor.Cause {
 	if err == nil {
 		return doctor.Unknown
 	}
-	// A slow-down answer came over the scheme that was used: the address is
-	// right, so there is nothing for a second look to find.
-	if se := (*Error)(nil); errors.As(err, &se) && se.Kind == KindRateLimited {
-		return doctor.Unknown
+	// A slow-down answer, an answer HolyArrs could not read, or any failure
+	// after a TLS connection came over the scheme that was used: the address is
+	// right, so a second look has nothing to find.
+	if se := (*Error)(nil); errors.As(err, &se) && (se.Kind == KindRateLimited ||
+		(se.Kind == KindBroken || errors.Is(err, errOverTLS)) && strings.HasPrefix(strings.ToLower(rawURL), "https://")) {
+		return CauseOf(err)
 	}
 	return doctor.At(CauseOf(err), err.Error(), rawURL, dial)
 }
@@ -506,7 +508,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		var ok bool
 		if site, ok = SiteByID(id); !ok {
-			return "", "", ErrSite
+			// A Source whose site left the list can still be renamed or changed.
+			if isNew || id == "" || id != src.Extra[extraSiteKind] {
+				return "", "", ErrSite
+			}
+			site.ID = id
 		}
 		if in.Protocol != "" && in.Protocol != "torrent" {
 			return "", "", ErrProtocol
@@ -744,7 +750,10 @@ func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
 	if g.PackMinutes != nil && *g.PackMinutes <= 0 {
 		g.PackMinutes = nil
 	}
-	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil {
+	if g.PackRatio != nil && *g.PackRatio <= 0 {
+		g.PackRatio = nil
+	}
+	if g.Ratio == nil && g.Minutes == nil && g.PackMinutes == nil && g.PackRatio == nil {
 		return nil
 	}
 	return &g
@@ -752,7 +761,8 @@ func CleanSeedGoal(g domain.SourceSeedGoal) *domain.SourceSeedGoal {
 
 func validSeedGoal(g domain.SourceSeedGoal) bool {
 	okMin := func(m *int) bool { return m == nil || *m <= 525600 }
-	return (g.Ratio == nil || *g.Ratio <= 1000) && okMin(g.Minutes) && okMin(g.PackMinutes)
+	okRatio := func(r *float64) bool { return r == nil || *r <= 1000 }
+	return okRatio(g.Ratio) && okRatio(g.PackRatio) && okMin(g.Minutes) && okMin(g.PackMinutes)
 }
 
 // slowLine is the test line for a slow-down answer: the Source's own reason

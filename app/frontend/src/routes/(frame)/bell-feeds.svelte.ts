@@ -7,8 +7,10 @@ import { goto } from '$app/navigation';
 import { api } from '#lib/core/api.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { to } from '#lib/core/paths.ts';
+import { pollVisible } from '#lib/core/loader.ts';
 import { inbox } from '#lib/core/inbox.svelte.ts';
-import { toasts } from '#lib/core/toasts.svelte.ts';
+import { alertsPanel, toasts } from '#lib/core/toasts.svelte.ts';
+import { startUpdate } from '#lib/updates/index.ts';
 import type { UpdateInfo } from '#lib/core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -32,6 +34,13 @@ export function decisionPins(): PinnedAlert[] {
 const known = new Set<number>();
 
 const TOLD = 'holyarrs.bell.told';
+const UPDATES = '/health?tab=updates';
+
+// The bell's Update asks and starts it like every other Update button.
+async function update(latest?: string) {
+	alertsPanel.open = false;
+	await startUpdate(latest);
+}
 
 /** Runs while someone is signed in. `canManage` turns on the parts only staff see (failed downloads, a new version). Returns the stop function. */
 export function startBellFeeds(canManage: boolean): () => void {
@@ -78,12 +87,11 @@ export function startBellFeeds(canManage: boolean): () => void {
 			api
 				.get<UpdateInfo>('/app/update')
 				.then((u) => {
-					feedPins.update = u.on && u.newer && u.latest ? { key: 'update', title: t('frame.feeds.update'), body: t('frame.feeds.updateReady', { version: u.latest }), tone: 'info', href: '/health?tab=updates', label: t('frame.feeds.updateLabel') } : null;
+					feedPins.update = u.on && u.newer && u.latest ? { key: 'update', title: t('frame.feeds.update'), body: t('frame.feeds.updateReady', { version: u.latest }), tone: 'info', href: UPDATES, label: t('frame.feeds.updateLabel'), run: { label: t('frame.feeds.updateLabel'), go: () => update(u.latest) } } : null;
 				})
 				.catch(() => {});
 		void check();
-		const timer = setInterval(check, 6 * 3600_000);
-		stops.push(() => clearInterval(timer));
+		stops.push(pollVisible(check, 6 * 3600_000));
 
 		// Imported downloads the Downloader has not cleared yet: one pinned row with Clear now. Read from the Health checks every few minutes and soon after a download changes.
 		const readClear = () =>
@@ -102,17 +110,14 @@ export function startBellFeeds(canManage: boolean): () => void {
 			await readClear();
 		};
 		void readClear();
-		const clearTimer = setInterval(readClear, 5 * 60_000);
+		stops.push(pollVisible(readClear, 5 * 60_000));
 		let soon: ReturnType<typeof setTimeout> | undefined;
 		stops.push(
 			live.on('download', () => {
 				clearTimeout(soon);
 				soon = setTimeout(readClear, 5_000);
 			}),
-			() => {
-				clearInterval(clearTimer);
-				clearTimeout(soon);
-			}
+			() => clearTimeout(soon)
 		);
 	}
 

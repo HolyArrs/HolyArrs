@@ -27,7 +27,7 @@ func (s *Searcher) nameShared(ctx context.Context, id int64, p releasename.Resul
 			continue
 		}
 		o.Kind = "" // a show of the same name counts as well
-		if mediafiles.MatchTitle(p, []mediafiles.TitleRef{o}).Title != nil {
+		if mediafiles.MatchTitle(p, []mediafiles.TitleRef{o}).Title != nil && !mediafiles.SpelledCloser(p, *m.Title, o) {
 			m.Detail = fmt.Sprintf("%s; %q is also called that", m.Detail, o.Name)
 			return m
 		}

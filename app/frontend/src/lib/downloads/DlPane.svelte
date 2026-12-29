@@ -22,7 +22,7 @@
 	import { to } from '../core/paths.ts';
 	import { percent } from '../core/format.ts';
 	import { sheetIn, sheetOut } from '../core/transitions.ts';
-	import type { Decision, DownloadRow, TitleView } from '../core/types.ts';
+	import type { Decision, DownloadRow } from '../core/types.ts';
 
 	const isPaused = (r: DownloadRow | undefined) => r?.state === 'paused';
 	type ClientAction = 'pause' | 'resume' | 'top' | 'recheck' | 'reannounce' | 'retry';
@@ -34,7 +34,7 @@
 		ontab: (id: number, tab: PaneTab) => void;
 		pane: PaneDetail;
 		importOf: Map<number, ImportRecord>;
-		titles: Map<number, TitleView>;
+		titles: Map<number, string>;
 		titlesReady: boolean;
 		watch: boolean;
 		busy: number;
@@ -63,8 +63,10 @@
 	let grabY: number | null = null;
 	let paneEl = $state<HTMLElement>();
 	// On a phone the whole sheet scrolls: another download opens at its top, not where the last one was left.
+	// A live update hands over the same download as a new object: only another id counts.
+	const rowId = $derived(r.id);
 	$effect(() => {
-		void r.id;
+		void rowId;
 		if (paneEl) paneEl.scrollTop = 0;
 	});
 	// The X closes the pane fully; clicking a row opens it again. Focus goes back to that row.
@@ -150,7 +152,7 @@
 			{#if retryable(r) && mayEdit(r)}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} onclick={() => (onretry ? onretry([r]) : onact?.(r, 'retry'))} data-testid="dl-panel-retry-job">{t('downloads.act.again')}</button>
 			{:else if pausable(r) && r.client_locked && !r.downloader_gone}<button type="button" class="xbn" disabled title={t('downloads.act.withWhy', { label: isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause'), why: t('downloads.target.readOnly') })} data-testid="dl-panel-pause-locked">{isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause')}</button>
 			{:else if pausable(r) && !r.client_locked}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} onclick={() => onact?.(r, isPaused(r) ? 'resume' : 'pause')} data-testid="dl-panel-pause">{isPaused(r) ? t('downloads.act.start') : t('downloads.act.pause')}</button>{/if}
-			{#if mayRemove(r) || !r.client_locked}<button type="button" class="xbn" disabled={!r.can_act || busy === r.id} title={r.can_act ? t('downloads.act.remove') : t('downloads.pane.cannotRemove')} onclick={() => onremove(r)} data-testid="dl-panel-remove">{t('downloads.act.remove')}</button>{/if}
+			{#if mayRemove(r) || !r.client_locked}<button type="button" class="xbn" disabled={!mayRemove(r) || busy === r.id} title={mayRemove(r) ? t('downloads.act.remove') : t('downloads.pane.cannotRemove')} onclick={() => onremove(r)} data-testid="dl-panel-remove">{t('downloads.act.remove')}</button>{/if}
 		{/if}
 		{#if !watch && opensDownloaders(r, settings)}<a class="xbn" href={to('/settings/downloaders')} data-testid="dl-open-downloaders">{t('downloads.dp.openDownloaders')}</a>{/if}
 		{#if r.import_folder && !watch}<a class="xbn" href={to(byHandPath(r.import_folder))} data-testid="dl-import-by-hand">{t('downloads.dp.importByHand')}</a>{/if}
@@ -343,11 +345,11 @@
 		.pb { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
 		.pb .big { width: 56px; height: 84px; border-radius: var(--r-poster); }
 		.pb .big.square { height: 56px; }
-		.pt { flex-basis: 100%; }
+		.pt { flex-basis: calc(100% - 48px); }
 		.phd .pt { order: 0; }
 		.phd .xtabs { order: 1; }
 		.phd .pcl { order: 2; margin-left: auto; }
-		.phd .pcx { order: 2; width: 32px; height: 32px; }
+		.phd .pcx { order: 0; width: 32px; height: 32px; }
 		.pact { order: 3; flex: 1 0 100%; margin-left: 0; flex-wrap: wrap; padding-bottom: 4px; }
 		.pact .xbt { flex-wrap: wrap; }
 		.dpane { height: min(60dvh, calc(100dvh - var(--tabbar, 56px) - env(safe-area-inset-bottom) - 340px), 520px) !important; }

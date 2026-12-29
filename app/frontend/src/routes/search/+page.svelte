@@ -479,7 +479,7 @@
 	{#if searchField.term.trim()}
 		<div class="results-head" data-testid="search-results-head">
 			<p class="muted count" style:visibility={waiting || !searched ? 'hidden' : null}>{t(total === 1 ? 'discover.search.resultCount.one' : 'discover.search.resultCount.other', { n: total })}</p>
-			<SegmentedControl size="sm" options={whereOptions} value={onlyLib ? 'library' : 'everywhere'} label={t('discover.search.showResultsFrom')} testid="search-only-library" onchange={(v) => setOnlyLib(v === 'library')} />
+			<SegmentedControl size="sm" fit options={whereOptions} value={onlyLib ? 'library' : 'everywhere'} label={t('discover.search.showResultsFrom')} testid="search-only-library" onchange={(v) => setOnlyLib(v === 'library')} />
 		</div>
 	{/if}
 
@@ -492,7 +492,7 @@
 				{#if plainAns.titles.length}
 					<Shelf title={t('discover.search.inYourLibrary')} item="var(--title-item)" placeholder="wide" lines={1}>
 						{#each plainAns.titles as t (t.id)}
-							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
+							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} logo={t.kind === 'artist' ? undefined : t.logo} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
 						{/each}
 					</Shelf>
 				{/if}

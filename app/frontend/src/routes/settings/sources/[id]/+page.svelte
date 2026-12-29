@@ -85,7 +85,7 @@
 <PageHeader
 	back={{ href: to('/settings/sources'), label: t('settings.sourceDetail.sources') }}
 	title={src?.name ?? t('settings.sourceDetail.source')}
-	subtitle={src ? t('settings.sourceDetail.subtitle', { format: src.format === 'rss' ? 'RSS' : words(src.format), protocol: words(src.protocol), priority: src.priority, uses: uses(src) }) : undefined}
+	subtitle={src ? t('settings.sourceDetail.subtitle', { format: src.format === 'rss' ? 'RSS' : src.format === 'site' ? t('settings.sources.badgeBuiltIn') : words(src.format), protocol: words(src.protocol), priority: src.priority, uses: uses(src) }) : undefined}
 >
 	{#snippet actions()}
 		{#if src}
@@ -303,7 +303,7 @@
 	}
 	.calls-table th,
 	.calls-table td {
-		text-align: left;
+		text-align: start;
 		padding: var(--s-2) var(--s-2);
 		overflow-wrap: anywhere;
 		border-bottom: 1px solid var(--line);

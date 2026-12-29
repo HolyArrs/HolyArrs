@@ -106,3 +106,11 @@ export interface CalendarFollower {
 	avatar?: string;
 	me?: boolean;
 }
+
+export interface LastSearch {
+	at?: string;
+	failed: boolean;
+	found: number;
+	dropped: number;
+	dropped_sources?: string[];
+}

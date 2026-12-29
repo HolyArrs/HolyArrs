@@ -83,6 +83,7 @@ To type many keys at once, see [Import keys from a file](import-secrets.md).
 - titles leave the Library; their files stay where they are,
 - Indexers, Downloaders, Alerts, subtitle sites, people, requests and Never-add entries it added are removed,
 - Outside lists it added are removed while still paused,
+- **Keep complete** goes off again for the movie collections it turned on; movies it added in the meantime stay,
 - naming, default subtitle languages and waits on Quality Rules go back to what they were.
 
 What you set up or changed after the import stays, and the undo report lists it: a secret you typed, a person or Outside list you turned on, naming, languages or waits you changed. Library folders that held titles stay, because the removed titles keep their History.
@@ -118,7 +119,7 @@ Body of plan, dry-run and moves (moves also take `"plan_hash"`):
 }
 ```
 
-A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
+A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `collections`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
 
 </details>
 
@@ -128,7 +129,7 @@ A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. G
 | --- | --- |
 | [Sonarr and Radarr](sonarr-radarr.md) | Bring over folders, shows, movies and their rules. Do this first. |
 | [Lidarr, Bazarr and Prowlarr](lidarr-bazarr-prowlarr.md) | Bring over music, subtitle languages and Indexers. |
-| [Seerr and Overseerr](requests-apps.md) | Bring over people and open requests. |
+| [Seerr and Overseerr](requests-apps.md) | Bring over people and requests. |
 | [Profilarr](profilarr.md) | Keep Profilarr or Recyclarr, or bring formats over. |
 | [Read your old apps](what-is-read.md) | See exactly what HolyArrs reads and keeps. |
 | [Import keys from a file](import-secrets.md) | Type many keys at once. |

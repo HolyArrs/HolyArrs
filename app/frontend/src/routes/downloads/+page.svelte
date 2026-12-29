@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
-	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows } from '#lib/downloads/index.ts';
+	import { titleArtOf } from '#lib/mediafiles/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, hideDropsImport, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hideJobs, hidesOnly, removedWords, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -13,13 +13,13 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { type Decision, type DownloadRow } from '#lib/core/types.ts';
 	type ClientHealth = { id: number; name: string; health: 'ok' | 'slow' | 'offline' | 'waiting' | 'checking' | 'degraded' | (string & {}); stale?: boolean; seen_at?: string };
-	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
+	let spaceWaits = $state<SpaceWait[]>([]);
+	type ViewAnswer = { space_waits?: SpaceWait[]; downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import type { TitleView } from '#lib/core/types.ts';
 	import type { ImportRecord, Rest, SteerMode } from '#lib/downloads/index.ts';
 	
 	// Someone who may not manage the Library only watches the downloads for what they asked for.
@@ -27,11 +27,11 @@
 	// Raw: rows are only ever replaced (patches and reads build new arrays), so 2,000 rows are not wrapped in proxies on every patch.
 	let rows = $state.raw<DownloadRow[]>([]);
 	let imports = $state<ImportRecord[]>([]);
-	let titles = $state<TitleView[]>([]);
 	let loaded = $state(false);
 	// Counts the list reads, so the Confirm match banner reads again with them.
 	let reads = $state(0);
-	// The poster pictures come from the Library titles; until they arrive the rows show plain poster tiles (no initials).
+	// Posters by title id, for the rows here only, never the whole Library; until they arrive the rows show plain poster tiles (no initials).
+	let art = $state.raw<Map<number, string>>(new Map());
 	let titlesReady = $state(false);
 	let error = $state('');
 	// Calm notes for side reads that failed (posters, remove defaults, the Downloader list) and for torrent clients that are slow or down.
@@ -52,17 +52,7 @@
 	let ownRest = $state<Rest>({});
 	const ownLeft = $derived(Object.values(ownRest).some((e) => Object.values(e.stages ?? {}).some((n) => (n ?? 0) > 0)));
 	const viewQuery = (client = 0) => `/downloads/view?limit=${ownLimit}${client ? `&client=${client}` : ''}${outsideLimit > 200 ? `&outside_limit=${outsideLimit}` : ''}`;
-	const clientNotes = $derived(
-		clientHealth
-			.filter((c) => c.health !== 'ok')
-			.map((c) =>
-				c.health === 'waiting'
-					? t('downloads.page.waiting', { name: c.name })
-					: c.stale
-						? t('downloads.page.stale', { name: c.name })
-						: t('downloads.page.notAnswering', { name: c.name })
-			)
-	);
+	const clientNotes = $derived(clientHealth.filter((c) => c.health !== 'ok').map((c) => t(c.health === 'waiting' ? 'downloads.page.waiting' : c.stale ? 'downloads.page.stale' : 'downloads.page.notAnswering', { name: c.name })));
 	const notes = $derived([...Object.values(sideNotes), ...clientNotes]);
 	function note(key: string, text: string) {
 		sideNotes = { ...sideNotes, [key]: text };
@@ -79,7 +69,6 @@
 	// The torrent Downloaders a manager can add torrents to by hand.
 	let torrentClients = $state<{ id: number; name: string; category: string }[]>([]);
 	let addOpen = $state(false);
-	const titleById = $derived(new Map(titles.map((title) => [title.id, title])));
 	// Imports belong to their download's row.
 	const importOf = $derived(byDownload(imports));
 
@@ -134,11 +123,28 @@
 		clearTimeout(heldTimer);
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
+	const pendingSpace = $derived(spaceWaits.filter((w) => !w.download_id || !rowIds.has(w.download_id)));
+	// Desktop shows these in the status popover, once each: two waits can read the same.
+	const popNotes = $derived([...notes, ...(watch ? [] : new Set(pendingSpace.map((w) => `${w.name} · ${spaceLine(w)}`)))]);
+	const spaceById = $derived(new Map(spaceWaits.map((w) => [w.download_id, w])));
 	const baseRows = $derived([
-		...groupRows(rows).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
+		...groupRows(rows).map((r) => (spaceById.has(r.id) ? { ...r, spaceNote: spaceLine(spaceById.get(r.id)!) } : r)).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
+	// Text, so a row that only moves on (progress, speed) does not ask again.
+	const artIds = $derived([...new Set(allRows.flatMap((r) => (!r.artwork && r.title_id ? [r.title_id] : [])))].sort((a, b) => a - b).join(','));
+	let artAsk = 0;
+	$effect(() => {
+		if (!loaded) return;
+		const ask = ++artAsk;
+		let failed = false;
+		void titleArtOf(artIds.split(',').map(Number), () => (failed = true)).then((m) => {
+			if (ask !== artAsk) return;
+			[art, titlesReady] = [m, true];
+			if (failed) note('titles', t('downloads.page.noPosters')); else clearNote('titles');
+		});
+	});
 	// The decision left and came back, or the details closed: the held row is done.
 	let heldLeft = false;
 	$effect(() => {
@@ -243,6 +249,7 @@
 			if (seq !== loadSeq) return;
 			rows = d.downloads.map(withId);
 			clientHealth = d.clients ?? [];
+			spaceWaits = d.space_waits ?? [];
 			upTotal = d.totals?.up_speed;
 			moreOutside = !!d.next_cursor;
 			outsideRest = d.outside_rest ?? {};
@@ -296,13 +303,6 @@
 
 	onMount(() => {
 		void load();
-		void libraryBrief()
-			.then((r) => {
-				titles = r;
-				clearNote('titles');
-			})
-			.catch(() => note('titles', t('downloads.page.noPosters')))
-			.finally(() => (titlesReady = true));
 		// The remove defaults are a settings read; without that permission the server's own defaults stand (no 403 in the console).
 		if (session.can('settings')) api
 				.get<DownloaderSettings>('/settings/downloaders')
@@ -440,25 +440,9 @@
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
 			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r));
-			// Ended jobs of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
-			const hideRows = new Map<number, DownloadRow[]>();
-			for (const r of list) {
-				if (!r.client_item || !hidesOnly(r) || !r.downloader_id || !r.hash) continue;
-				const rows = hideRows.get(r.downloader_id);
-				if (rows) rows.push(r);
-				else hideRows.set(r.downloader_id, [r]);
-			}
-			for (const [id, rows] of hideRows) {
-				for (let i = 0; i < rows.length; i += 1000) {
-					const part = rows.slice(i, i + 1000);
-					try {
-						await api.post(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) });
-					} catch (err) {
-						bad.push(message(err));
-						part.forEach((r) => failed.add(r));
-					}
-				}
-			}
+			const hide = await hideJobs(list, (id, hashes) => api.post(`/downloaders/${id}/bulk`, { action: 'hide', hashes }));
+			bad.push(...hide.errors.map(message));
+			hide.failed.forEach((r) => failed.add(r));
 			for (const [id, rows] of byClient(outsideRows)) {
 				try {
 					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
@@ -495,8 +479,8 @@
 				const one = list.length === 1 && !list[0].client_item;
 				const searching = one && choice.turn_down && choice.search_again;
 				const hid = list.filter(hidesOnly).length;
-				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
-				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
+				for (const said of removedWords(list.length - hid, hid - hide.skipped)) toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
+				if (hide.running) toasts.push(t('downloads.page.removeSkipped', { count: hide.running }), 'info', { body: t('downloads.page.removeLocked', { count: hide.running }) });
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
 				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}
@@ -673,9 +657,10 @@
 <!-- One heading in every state (loading, error, empty, list), for screen readers and the menu check. -->
 <h1 class="sr">{t('downloads.page.heading')}</h1>
 <!-- While the first read is on its way the bar and tabs stay drawn and only the list waits (the page loader inside DlSections). -->
+{#if !watch && pendingSpace.length}<SpaceWaits waits={pendingSpace} />{/if}
 {#if loaded && error && allRows.length === 0}
 	<div class="pad"><LoadError hasData={false} message={t('downloads.page.couldNotLoad')} onretry={load} /></div>
-{:else if loaded && allRows.length === 0}
+{:else if loaded && allRows.length === 0 && !spaceWaits.length}
 	<div class="pad">
 	{#if watch}
 	<EmptyState icon="download" title={t('downloads.page.nothingOnWay')} text={t('downloads.page.watchText')} />
@@ -688,7 +673,7 @@
 	{#if error}<div class="pad"><LoadError hasData message={t('downloads.page.couldNotLoad')} onretry={load} /></div>{/if}
 	{#if notes.length}<ul class="notes" aria-live="polite" data-testid="dl-notes">{#each notes as n (n)}<li>{n}</li>{/each}</ul>{/if}
 	{#if !watch && loaded}<div class="matchpad"><ConfirmMatch refresh={reads} onchange={() => void load()} /></div>{/if}
-	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
+	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={art} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} notes={popNotes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
 {/if}
 
 <SteerSheet bind:open={steerOpen} mode={steerMode} rows={steerRows} ondone={() => void load()} />
@@ -700,13 +685,14 @@
 			{#if target}
 				<p class="who">{who(target)}</p>
 				<details class="raw"><summary>{t('downloads.page.details')}</summary><p>{target.name}</p></details>
-				{#if doneLine(target)}<p class="hint done-line" data-testid="dl-remove-done">{doneLine(target)}</p>{/if}
+				{#if doneLine(target) && !hidesOnly(target)}<p class="hint done-line" data-testid="dl-remove-done">{doneLine(target)}</p>{/if}
 			{:else}
 				<ul class="many" data-testid="dl-remove-list">{#each targets.slice(0, 6) as r (r.id)}<li>{who(r)}</li>{/each}{#if targets.length > 6}<li class="hint">{t('downloads.page.andMore', { count: targets.length - 6 })}</li>{/if}</ul>
 			{/if}
 			{#if targets.some(hidesOnly)}
 			{@const names = [...new Set(targets.filter(hidesOnly).map((r) => r.downloader).filter(Boolean))]}
 			<p class="hint" data-testid="dl-remove-hide-only">{t(names.length > 1 ? 'downloads.rm.hideOnlyMany' : targets.filter(hidesOnly).length === 1 ? 'downloads.rm.hideOnlyOne' : 'downloads.rm.hideOnly', { name: names[0] ?? '' })}</p>
+			{#if targets.some(hideDropsImport)}<p class="hint" data-testid="dl-remove-hide-not-imported">{t('downloads.rm.hideNotImported')}</p>{/if}
 			{/if}
 			{#if !targets.every((r) => r.downloader_gone || hidesOnly(r))}
 			{#if choice.in_client}
@@ -777,8 +763,8 @@
 	.pad { padding: var(--s-6) var(--gutter); }
 	.matchpad { padding: 0 var(--gutter); }
 	.notes { list-style: none; margin: 0; padding: var(--s-2) var(--gutter) 0; display: grid; gap: 2px; color: var(--text-muted); font: var(--t-footnote); }
-	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for phones. */
-	@media (min-width: 641px) { .notes { display: none; } }
+	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for narrower screens. */
+	@media (min-width: 768px) { .notes { display: none; } }
 	.matchpad:empty { display: none; }
 	.aside-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: -20px; }
 	/* Phones: one column at one width, so an odd count never leaves a short last row. */

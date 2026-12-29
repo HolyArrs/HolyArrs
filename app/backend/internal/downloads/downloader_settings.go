@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -34,6 +35,7 @@ var (
 	ErrKeyNeed     = errors.New("SABnzbd needs its API key (SABnzbd: Config > General)")
 	ErrQbitKey     = errors.New("switching qBittorrent between an API key and a user name needs the new key or password typed, so a password is never sent as a key")
 	ErrQbitPass    = errors.New("a qBittorrent user name needs its password; leave both empty when qBittorrent lets HolyArrs in without signing in")
+	ErrBuiltInKey  = errors.New("HolyArrs Built-in needs the engine token (HOLYARRS_ENGINE_TOKEN)")
 	ErrKeyAgain    = errors.New("the address changed to another host; type the key or password again so it is never sent to a new host by itself")
 	ErrNoVault     = errors.New("keys cannot be stored: the secrets vault is not open")
 	// ErrAfterImportCategory means a category after import was asked of a
@@ -108,6 +110,9 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 	if d.Adapter == "qbittorrent" && d.Username != "" && in.Secret == "" {
 		return d, ErrQbitPass
 	}
+	if isBuiltInAdapter(d.Adapter) && in.Secret == "" {
+		return d, ErrBuiltInKey
+	}
 	err := s.Write(ctx, func(tx *sql.Tx) error {
 		if err := nameUsed(tx, d.Name, 0); err != nil {
 			return err
@@ -126,6 +131,9 @@ func Add(ctx context.Context, s *database.Store, v *secrets.Vault, in Input, by 
 		}
 		return nil
 	})
+	if err == nil {
+		importer.NoteLinkPairs([]domain.Downloader{d})
+	}
 	return d, err
 }
 
@@ -168,6 +176,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 			if d.Adapter == "sabnzbd" && in.Secret == "" {
 				return ErrKeyNeed
 			}
+			if isBuiltInAdapter(d.Adapter) && in.Secret == "" {
+				return ErrBuiltInKey
+			}
 			if err := dropSecret(tx, &d); err != nil {
 				return err
 			}
@@ -193,6 +204,9 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 		}
 		return database.Update(tx, "downloaders", &d, by)
 	})
+	if err == nil {
+		importer.NoteLinkPairs([]domain.Downloader{d})
+	}
 	return d, err
 }
 
@@ -330,21 +344,25 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 	}
 	d.Name = name
 	if isNew || in.Adapter != "" {
-		switch in.Adapter {
-		case "qbittorrent", "transmission", "deluge", "rtorrent", "aria2":
-			d.Protocol = "torrent"
-		case "sabnzbd", "nzbget", "plugin-usenet":
-			d.Protocol = "usenet"
-		case "plugin-torrent":
-			d.Protocol = "torrent"
-		case "plugin":
-			if isNew {
-				d.Protocol = in.Protocol
-			} else if in.Protocol != "" && in.Protocol != d.Protocol {
+		if protocol, ok := builtInProtocol(in.Adapter); ok {
+			d.Protocol = protocol
+		} else {
+			switch in.Adapter {
+			case "qbittorrent", "transmission", "deluge", "rtorrent", "aria2":
+				d.Protocol = "torrent"
+			case "sabnzbd", "nzbget", "plugin-usenet":
+				d.Protocol = "usenet"
+			case "plugin-torrent":
+				d.Protocol = "torrent"
+			case "plugin":
+				if isNew {
+					d.Protocol = in.Protocol
+				} else if in.Protocol != "" && in.Protocol != d.Protocol {
+					return ErrAdapter
+				}
+			default:
 				return ErrAdapter
 			}
-		default:
-			return ErrAdapter
 		}
 		if !isNew && in.Adapter != d.Adapter {
 			return ErrAdapter
