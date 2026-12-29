@@ -16,6 +16,9 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode/utf8"
+
+	"golang.org/x/text/encoding/charmap"
 )
 
 // Item is one release found on a site.
@@ -70,6 +73,13 @@ type Spec struct {
 	UTCOffset int `json:"utc_offset,omitempty"`
 	// ErrorFrom is where a json answer says why the site refused, such as "error".
 	ErrorFrom string `json:"error_from,omitempty"`
+	// Charset "windows-1251" reads a page that is not UTF-8 as that.
+	Charset string `json:"charset,omitempty"`
+	// PageLink says link is the release's page on the site: the magnet link is
+	// looked up there when it is grabbed.
+	PageLink bool `json:"page_link,omitempty"`
+	// NeedSize leaves out a row with no size.
+	NeedSize bool `json:"need_size,omitempty"`
 }
 
 // Field says where one value sits. In a card it is either a short string
@@ -82,6 +92,8 @@ type Field struct {
 	Template string            `json:"template,omitempty"`
 	Re       string            `json:"re,omitempty"`
 	Map      map[string]string `json:"map,omitempty"`
+	// Prefix goes before a value that was found (after re and map).
+	Prefix string `json:"prefix,omitempty"`
 }
 
 func (f *Field) UnmarshalJSON(b []byte) error {
@@ -122,6 +134,7 @@ type field struct {
 	tmpl       []part
 	re         *regexp.Regexp
 	mapping    map[string]string
+	prefix     string
 }
 
 type part struct {
@@ -171,6 +184,9 @@ func Compile(s Spec, base string) (*Reader, error) {
 	if s.UTCOffset < -12 || s.UTCOffset > 14 {
 		return nil, errors.New(`reader: "utc_offset" is -12 to 14 hours`)
 	}
+	if s.Charset != "" && (s.Charset != "windows-1251" || s.Type != "html") {
+		return nil, errors.New(`reader: "charset" is "windows-1251", for html`)
+	}
 	if s.ErrorFrom != "" && s.Type != "json" {
 		return nil, errors.New(`reader: "error_from" is for json`)
 	}
@@ -197,7 +213,7 @@ func Compile(s Spec, base string) (*Reader, error) {
 }
 
 func compileField(f Field) (*field, error) {
-	cf := &field{path: f.From, attr: f.Attr, other: f.Else, mapping: f.Map}
+	cf := &field{path: f.From, attr: f.Attr, other: f.Else, mapping: f.Map, prefix: f.Prefix}
 	if f.Template != "" {
 		if f.From != "" {
 			return nil, errors.New(`use "from" or "template", not both`)
@@ -294,7 +310,10 @@ func (f *field) value(rw row) string {
 			v = m
 		}
 	}
-	return strings.TrimSpace(v)
+	if v = strings.TrimSpace(v); v != "" {
+		v = f.prefix + v
+	}
+	return v
 }
 
 // Read turns an answer into items.
@@ -316,6 +335,11 @@ func (r *Reader) Read(raw []byte) ([]Item, error) {
 	case "rss":
 		rows, err = xmlRows(raw)
 	case "html":
+		if r.spec.Charset == "windows-1251" && !utf8.Valid(raw) {
+			if decoded, err := charmap.Windows1251.NewDecoder().Bytes(raw); err == nil {
+				raw = decoded
+			}
+		}
 		rows, err = r.html.rows(raw)
 	}
 	if err != nil {
@@ -410,6 +434,9 @@ func (r *Reader) item(rw row) (Item, bool) {
 	}
 	it.InfoURL = r.abs(r.get("info", rw))
 	it.Size = Size(r.get("size", rw))
+	if r.spec.NeedSize && it.Size <= 0 {
+		return it, false
+	}
 	it.Seeders = Count(r.get("seeders", rw))
 	it.Leechers = Count(r.get("leechers", rw))
 	it.Grabs = Count(r.get("grabs", rw))

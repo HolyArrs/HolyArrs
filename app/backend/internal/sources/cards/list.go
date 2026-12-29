@@ -1,44 +1,14 @@
 package cards
 
 import (
-	"crypto/sha256"
-	_ "embed"
-	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"log"
-	"strings"
-	"sync"
 )
 
-// cards.json and its sum are copied from dist/ of the HolyArrs-Indexers
-// repo, which writes them; change a card there, not here.
-var (
-	//go:embed cards.json
-	bundle []byte
-	//go:embed cards.json.sha256
-	bundleSum string
-)
-
-// Builtin gives the cards that ship with HolyArrs, by id. A damaged list
-// gives none, and a card this version cannot use is left out.
-var Builtin = sync.OnceValue(func() map[string]*Card {
-	got, err := open(bundle, bundleSum)
-	if err != nil {
-		log.Printf("site cards: %v", err)
-	}
-	return got
-})
-
-// open checks the list against its SHA-256 and loads each card it can.
-// A card of a newer format is skipped, so one list serves older installs.
-func open(raw []byte, sum string) (map[string]*Card, error) {
-	want, _, _ := strings.Cut(strings.TrimSpace(sum), " ")
-	got := sha256.Sum256(raw)
-	if hex.EncodeToString(got[:]) != want {
-		return nil, errors.New("the list does not match its SHA-256")
-	}
+// open loads each card of a list it can. A card of a newer format is skipped,
+// so one list serves older installs.
+func open(raw []byte) (map[string]*Card, error) {
 	var x struct {
 		Cards []json.RawMessage `json:"cards"`
 	}
@@ -73,10 +43,10 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 	return out, nil
 }
 
-// UseForTest puts m over the built-in cards until the returned func is called.
+// UseForTest puts m over the cards in use until the returned func is called.
 func UseForTest(m map[string]*Card) (restore func()) {
 	all := map[string]*Card{}
-	for id, c := range Builtin() {
+	for id, c := range Current() {
 		all[id] = c
 	}
 	for id, c := range m {

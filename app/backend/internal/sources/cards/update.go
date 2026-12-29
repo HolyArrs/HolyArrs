@@ -4,9 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/ed25519"
-	"crypto/sha256"
 	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -23,10 +21,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
-// The card list can also come from the indexers site, signed, so a fixed or
-// new card reaches installs without a new release. The built-in list stays
-// the floor: a downloaded list is used only when it is newer than it, and a
-// site the list names but cannot use here keeps its built-in one.
+// The card list comes from the indexers site, signed, and no card ships with
+// HolyArrs: until a list was fetched or loaded there is no site. A list is
+// used only when it is newer than the one in use.
 
 const (
 	// DefaultListURL serves the signed card list.
@@ -57,13 +54,12 @@ type signed struct {
 
 var current atomic.Pointer[map[string]*Card]
 
-// Current gives the cards in use: the newest verified downloaded list over
-// the built-in one.
+// Current gives the cards in use: those of the newest verified list.
 func Current() map[string]*Card {
 	if m := current.Load(); m != nil {
 		return *m
 	}
-	return Builtin()
+	return nil
 }
 
 // Updater fetches the signed card list and swaps it in when it checks out.
@@ -216,52 +212,22 @@ func (u *Updater) apply(raw []byte) error {
 	if counterOf(payload) <= inUse() {
 		return errNotNewer
 	}
-	sum := sha256.Sum256(payload)
-	got, err := open(payload, hex.EncodeToString(sum[:]))
+	got, err := open(payload)
 	if err != nil {
 		return err
 	}
 	if len(got) == 0 {
 		return errors.New("the list has no cards this version can use")
 	}
-	// A site the list names but whose card is unusable here keeps its
-	// built-in card; a site the list leaves out is turned off.
-	builtin := Builtin()
-	for _, id := range listedIDs(payload) {
-		if got[id] == nil && builtin[id] != nil {
-			got[id] = builtin[id]
-		}
-	}
 	current.Store(&got)
 	currentCounter.Store(counterOf(payload))
 	return nil
 }
 
-// listedIDs is every site id the list names, usable here or not.
-func listedIDs(list []byte) []string {
-	var x struct {
-		Cards []struct {
-			ID string `json:"id"`
-		} `json:"cards"`
-	}
-	_ = json.Unmarshal(list, &x)
-	ids := make([]string, 0, len(x.Cards))
-	for _, c := range x.Cards {
-		ids = append(ids, c.ID)
-	}
-	return ids
-}
-
 var currentCounter atomic.Uint64
 
-// inUse is the counter of the list in use; the built-in one when none was
-// downloaded.
-func inUse() uint64 {
-	if c := currentCounter.Load(); c > 0 {
-		return c
-	}
-	return counterOf(bundle)
-}
+// inUse is the counter of the list in use; 0 when there is none.
+func inUse() uint64 { return currentCounter.Load() }
 
 func counterOf(list []byte) uint64 {
 	var x struct {

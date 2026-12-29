@@ -172,8 +172,8 @@ func TestOneBadCardOnlyLosesItself(t *testing.T) {
 			if err := u.Check(context.Background()); err != nil {
 				t.Fatal(err)
 			}
-			if got := Current(); got["demo"] != nil || got["other"] == nil || len(got) != len(Builtin())+1 {
-				t.Fatalf("%d sites, want %d", len(got), len(Builtin())+1)
+			if got := Current(); got["demo"] != nil || got["other"] == nil || len(got) != len(shipped(t))+1 {
+				t.Fatalf("%d sites, want %d", len(got), len(shipped(t))+1)
 			}
 		})
 	}

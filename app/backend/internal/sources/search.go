@@ -179,12 +179,6 @@ func secretValues(cfg Config) []string {
 		if cfg.APIKey != "" {
 			out = append(out, cfg.APIKey)
 		}
-	} else if cfg.Site == "iptorrents" && strings.Contains(cfg.APIKey, "://") {
-		// A pasted IPTorrents link: only its passkey is secret, not its
-		// path words, categories or search text.
-		if v := iptKeys(cfg.APIKey, cfg.SiteUser).passkey; len(v) >= 4 {
-			out = append(out, v)
-		}
 	} else {
 		for _, part := range strings.FieldsFunc(cfg.APIKey, func(r rune) bool { return r == '&' || r == ';' }) {
 			_, v, named := strings.Cut(part, "=")
