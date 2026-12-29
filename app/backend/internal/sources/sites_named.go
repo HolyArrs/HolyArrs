@@ -46,7 +46,7 @@ func sameNamed(in *Input, src *domain.Source) {
 		return
 	}
 	in.Format, in.Site, in.Protocol = src.Format, src.Extra[extraSiteKind], ""
-	u := strings.TrimRight(strings.TrimSpace(in.URL), "/")
+	u := strings.TrimRight(strings.TrimSpace(in.URL), "/?")
 	if src.Format != "rss" || u == "" || strings.Contains(u, "?") {
 		return
 	}
@@ -73,13 +73,13 @@ func namedFeed(id, address, key string) string {
 	if c == nil {
 		return address
 	}
-	address = strings.TrimRight(strings.TrimSpace(address), "/")
+	address = strings.TrimRight(strings.TrimSpace(address), "/?")
 	if strings.Contains(address, "?") {
 		// The whole address with its own query, as pasted from the site.
 		return address
 	}
 	path, _ := splitRSS(c.Feed)
-	return strings.TrimSuffix(address, path) + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
+	return strings.TrimSuffix(address, strings.TrimRight(path, "/")) + strings.ReplaceAll(c.Feed, "{key}", url.QueryEscape(key))
 }
 
 // namedKey is what a new key typed for src is stored as: for a named rss site
@@ -87,7 +87,7 @@ func namedFeed(id, address, key string) string {
 // key alone doesn't say where it goes, so the whole address is asked for.
 func namedKey(src *domain.Source, key, address string) (string, error) {
 	id := src.Extra[extraNamedSite]
-	if key == "" || id == "" || src.Format != "rss" || strings.Contains(address, "?") {
+	if key == "" || id == "" || src.Format != "rss" || strings.Contains(strings.TrimRight(strings.TrimSpace(address), "?"), "?") {
 		return key, nil
 	}
 	site, ok := SiteByID(id)

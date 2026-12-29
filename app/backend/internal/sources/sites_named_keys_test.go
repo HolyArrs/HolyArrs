@@ -102,11 +102,30 @@ func TestNamedFeedAddedWithItsWholeAddress(t *testing.T) {
 		"https://named.test":                   "cat=1&pass=k",
 		"https://named.test/feed.xml/":         "cat=1&pass=k",
 		"https://named.test/feed.xml?pass=own": "pass=own",
+		"https://named.test/feed.xml?":         "cat=1&pass=k",
+		"https://named.test/?":                 "cat=1&pass=k",
 	} {
 		var src domain.Source
 		key, _, err := fill(Input{Name: "x", Format: "site", Site: card.ID, URL: address, APIKey: "k"}, &src, true)
 		if err != nil || key != want || src.URL != "https://named.test/feed.xml" {
 			t.Errorf("%s: %s, key %q, %v", address, src.URL, key, err)
+		}
+	}
+}
+
+// A bare ? at the end of the address says nothing about the key, and a feed path may end in a slash.
+func TestNamedFeedOddAddresses(t *testing.T) {
+	card := namedCard(t, "rss", `,"feed":"/rss/?cat=1&pass={key}"`)
+	defer cards.UseForTest(map[string]*cards.Card{card.ID: card})()
+	var src domain.Source
+	if _, _, err := fill(Input{Name: "x", Format: "site", Site: card.ID, URL: "https://named.test/rss/", APIKey: "k"}, &src, true); err != nil || src.URL != "https://named.test/rss/" {
+		t.Fatalf("%s %v", src.URL, err)
+	}
+	for _, in := range []Input{{Format: "rss"}, {Format: "site", Site: card.ID}} {
+		in.Name, in.URL, in.APIKey = "x", "https://named.test/rss/?", "new"
+		saved := src
+		if key, _, err := fill(in, &saved, false); err != nil || key != "cat=1&pass=new" || saved.URL != src.URL {
+			t.Errorf("%s: %s, key %q, %v", in.Format, saved.URL, key, err)
 		}
 	}
 }
