@@ -93,9 +93,9 @@ func TestSeasonWords_ListWithoutAPack(t *testing.T) {
 	}
 }
 
-// A season is asked by words to fill an episode that has no file, never to
-// swap files that are there for better ones: a name alone fits an older show
-// of the same name too.
+// A season is asked by words only while an episode without a file has no pick,
+// not to look for better copies. A pack found for a missing one is judged for
+// the others like any pack.
 func TestSeasonWords_OnlyForMissing(t *testing.T) {
 	const pack = "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
 	list := map[string]any{"by_hand": true, "choose": false}
@@ -138,10 +138,14 @@ func TestSeasonWords_OnlyForMissing(t *testing.T) {
 			if n := seasonWordAsks(ts); n != c.words {
 				t.Errorf("want %d asks by words, got %d: %v", c.words, n, ts.queries)
 			}
+			st := func(l string) mediafiles.SlotState { return f.state(t, l) }
 			for _, l := range all {
 				had := !c.gone && slices.Contains(c.files, l)
-				if st := f.state(t, l); !had && (st == mediafiles.SlotChosen) != c.missing || had && c.words == 0 && st != mediafiles.SlotBetterWanted {
-					t.Errorf("%s is %s: %v", l, st, j.Result)
+				if had && c.missing && st(l) != mediafiles.SlotChosen {
+					t.Errorf("%s is %s, the pack is better", l, st(l))
+				}
+				if !had && (st(l) == mediafiles.SlotChosen) != c.missing || had && c.words == 0 && st(l) != mediafiles.SlotBetterWanted {
+					t.Errorf("%s is %s: %v", l, st(l), j.Result)
 				}
 			}
 		})
@@ -196,8 +200,43 @@ func TestSeasonWords_AutoOffAndAfterAFail(t *testing.T) {
 		t.Fatalf("S01E01 is %s with automatic downloads off", st)
 	}
 	search(0)
+	exec(t, f.fixture, "DELETE FROM jobs") // no episode search may run in between
 	exec(t, f.fixture, "UPDATE slots SET state = 'failed' WHERE id = ?", f.slots["S01E02"])
 	search(1)
+}
+
+// A single episode found by the normal search does not hide the pack the
+// others need; once every missing episode has a pick, nothing more is asked.
+func TestSeasonWords_SomeEpisodesFound(t *testing.T) {
+	const pack = "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
+	one := func(n string) string { return "Copper.Valley.S01E0" + n + ".720p.HDTV.x264-OXBOW" }
+	for _, c := range []struct {
+		name   string
+		normal []string
+		words  int
+	}{
+		{"one of three", []string{one("1")}, 1},
+		{"all three", []string{one("1"), one("2"), one("3")}, 0},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			ts := &tvServer{answer: func(q url.Values) []string {
+				if q.Get("t") == "search" {
+					return []string{pack}
+				}
+				return c.normal
+			}}
+			f := seedShow(t, ts.start(t), nil)
+			j := searchSeasonOne(t, f, false)
+			if n := seasonWordAsks(ts); n != c.words {
+				t.Errorf("want %d asks by words, got %d: %v", c.words, n, ts.queries)
+			}
+			for _, l := range []string{"S01E01", "S01E02", "S01E03"} {
+				if st := f.state(t, l); st != mediafiles.SlotChosen {
+					t.Errorf("%s is %s: %v", l, st, j.Result)
+				}
+			}
+		})
+	}
 }
 
 func seasonWordAsks(ts *tvServer) int {
