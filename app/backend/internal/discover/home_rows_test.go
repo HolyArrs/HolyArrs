@@ -289,6 +289,55 @@ func TestHomeArrivalsBetterCopyIsNotNew(t *testing.T) {
 	}
 }
 
+// A wave of better copies larger than one read (homeArrivalsLimit) does not
+// push a first copy from before it off Just arrived, also when the upgraded
+// shows are themselves from the last two weeks and would fill the row.
+func TestHomeArrivalsUpgradeWaveKeepsFirstCopies(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		name  string
+		shows int
+		had   int // days since the shows first arrived
+		line  string
+	}{{"one old show", 1, 90, "Show"}, {"a row of recent shows", homeCardsMax, 10, "Season 1 added"}} {
+		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
+			s := homeStore(t)
+			f := homeFixture{t, s}
+			now := time.Now()
+			fresh, days, had := now.Add(-time.Hour), now.AddDate(0, 0, -3), now.AddDate(0, 0, -c.had)
+			for n := range c.shows {
+				show, v := f.title("show", fmt.Sprintf("Upgraded Show %d", n))
+				season := f.part(show, "season", homeNum(1), "Season 1")
+				f.item(mediafiles.Item{TitleID: show.ID, PartID: &season, Kind: "episode", Numbers: mediafiles.Numbers{Season: homeNum(1), Episode: homeNum(1)}}, v, &fresh, "in_library")
+			}
+			f.exec(`WITH RECURSIVE n(x) AS (SELECT 2 UNION ALL SELECT x + 1 FROM n WHERE x < ?)
+				INSERT INTO items (created_at, created_by, updated_at, updated_by, title_id, part_id, kind, numbers)
+				SELECT i.created_at, i.created_by, i.updated_at, i.updated_by, i.title_id, i.part_id, i.kind, json_object('season', 1, 'episode', x)
+				FROM items i, n`, (2*homeArrivalsLimit+100)/c.shows)
+			f.exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, added_at, origin, placed_by, role, state)
+				SELECT i.created_at, i.created_by, i.updated_at, i.updated_by, '[]', v.id, 'new-' || i.id, ?, 'imported', 'move', 'main', 'present'
+				FROM items i JOIN versions v ON v.title_id = i.title_id WHERE i.id NOT IN (SELECT item_id FROM slots)`, database.FormatTime(fresh))
+			f.exec(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state, file_id)
+				SELECT i.created_at, i.created_by, i.updated_at, i.updated_by, i.id, f.version_id, 'in_library', f.id
+				FROM items i JOIN files f ON f.relative_path = 'new-' || i.id`)
+			f.exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, added_at, origin, placed_by, role, state)
+				SELECT created_at, created_by, updated_at, updated_by, json_array(id), version_id, 'old-' || id, ?, 'imported', 'move', 'main', 'replaced'
+				FROM slots`, database.FormatTime(had))
+			first, fv := f.title("movie", "First Copy")
+			f.item(mediafiles.Item{TitleID: first.ID, Kind: "movie"}, fv, &days, "in_library")
+
+			cards, err := homeArrivals(context.Background(), s.Read(), "t.state != 'removed'", nil, now)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(cards) < 2 || cards[0].TitleID != first.ID || cards[0].Line != "New movie" || cards[1].Line != c.line {
+				t.Errorf("%d cards, want the first copy and then an upgraded show (%q): %+v", len(cards), c.line, cards)
+			}
+		})
+	}
+}
+
 // Coming soon and New season show the day an episode really airs. A
 // day-only episode is stored as the next midnight UTC and must not read one
 // day late; a timed one is shown on the server's local day. A movie already

@@ -36,6 +36,11 @@ func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 		t.Fatal(err)
 	}
 	all := strings.Join(plan, " / ")
+	// Each older copy must look its own Slot up. The other way round (every
+	// Slot searching all older copies) took 7 s for a show of 2,000 episodes.
+	if strings.Contains(all, "AUTOMATIC") || !strings.Contains(all, "SEARCH s USING INTEGER PRIMARY KEY (rowid=?)") {
+		t.Errorf("searches the older copies once for each Slot: %s", all)
+	}
 	for _, d := range plan {
 		for _, table := range []string{"SCAN v", "SCAN f", "SCAN s", "SCAN versions", "SCAN files", "SCAN slots"} {
 			if d == table || strings.HasPrefix(d, table+" ") {

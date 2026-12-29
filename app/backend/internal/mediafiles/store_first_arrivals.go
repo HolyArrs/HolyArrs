@@ -12,15 +12,17 @@ import (
 // deleted Slot's id can be given out again, so an older copy counts only for
 // a Slot of its own Version that already existed when the copy was last
 // written. That catches most reuse, not all: a later write to the old row,
-// such as a clean-up of the holding folder, moves its time on.
+// such as a clean-up of the holding folder, moves its time on. The CROSS JOIN
+// and the + make each older copy look its own Slot up: left to choose, SQLite
+// searched every older copy once for each Slot (7 s for 2,000 episodes).
 const firstArrivalsSQL = `WITH held(slot_id, version_id, written, at) AS (
 		SELECT j.value, f.version_id, f.updated_at, f.added_at FROM versions v JOIN files f ON f.version_id = v.id, json_each(f.slot_ids) j
 		WHERE v.title_id IN (SELECT value FROM json_each(?1)) AND f.role = 'main' AND f.state != 'present'
 		UNION ALL
 		SELECT s.id, s.version_id, s.created_at, f.added_at FROM slots s JOIN files f ON f.id = s.file_id
 		WHERE s.item_id IN (SELECT value FROM json_each(?2)) AND f.role = 'main')
-	SELECT s.item_id, min(h.at) FROM held h JOIN slots s ON s.id = h.slot_id
-	WHERE s.item_id IN (SELECT value FROM json_each(?2)) AND s.version_id = h.version_id AND h.written >= s.created_at
+	SELECT s.item_id, min(h.at) FROM held h CROSS JOIN slots s ON s.id = h.slot_id
+	WHERE +s.item_id IN (SELECT value FROM json_each(?2)) AND s.version_id = h.version_id AND h.written >= s.created_at
 	GROUP BY s.item_id`
 
 // FirstArrivals says when each of these Items (of these Titles) got its first

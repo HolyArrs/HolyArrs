@@ -288,15 +288,11 @@ func homeLibraryCountsWithNextAir(ctx context.Context, db *sql.DB, where string,
 // by when its first file came, which a better copy keeps
 // (homeRedateBetterCopies), and only those from the last two weeks count as
 // new; an older title still fills the row with a plain line (Movie, Show,
-// Music). The row reads the newest 2000 files, so after a larger batch of
-// upgrades a first copy from before them can be left off.
+// Music).
 func homeArrivals(ctx context.Context, db *sql.DB, where string, args []any, now time.Time) ([]HomeCard, error) {
 	cut := database.FormatTime(now.AddDate(0, 0, -homeArrivedDays))
-	arrivalRows, err := homeArrivalsRows(ctx, db, where, args)
+	arrivalRows, err := homeFirstArrivals(ctx, db, where, args, cut)
 	if err != nil {
-		return nil, err
-	}
-	if arrivalRows, err = homeRedateBetterCopies(ctx, db, arrivalRows); err != nil {
 		return nil, err
 	}
 	type part struct {
