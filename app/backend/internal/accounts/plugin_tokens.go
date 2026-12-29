@@ -30,12 +30,12 @@ func pluginBearer(r *http.Request) string {
 	return v
 }
 
-// pluginRate is how many write or costed calls one plugin may make per minute.
+// pluginRate is how many calls outside pluginLocalReads one plugin may make
+// per minute.
 const pluginRate = 600
 
-// pluginReadRate is how many plain GET/HEAD calls (with no pluginCost entry)
-// one plugin may make per minute. Local reads cannot trigger external indexer
-// bans, and concurrent open calls are already bounded by pluginInflightMax.
+// pluginReadRate is how many calls to pluginLocalReads one plugin may make
+// per minute, on top of pluginRate.
 const pluginReadRate = 2400
 
 type pluginToken struct {
@@ -159,24 +159,31 @@ var pluginCost = map[string]int{
 	"POST /api/v1/subtitles/missing/search": 60,
 }
 
+// pluginLocalReads are the reads a plugin makes once per title or album to
+// walk the whole Library. Each one is answered from the database alone. Every
+// other GET stays on pluginRate, because many can reach an indexer, the
+// metadata server or a download app. Read a handler to its end before adding
+// its route here.
+var pluginLocalReads = map[string]bool{
+	"GET /api/v1/titles/{id}/copies":    true,
+	"GET /api/v1/titles/{id}/seasons":   true,
+	"GET /api/v1/titles/{id}/subtitles": true,
+	"GET /api/v1/titles/{id}/albums":    true,
+	"GET /api/v1/albums/{id}":           true,
+}
+
 const (
 	callOK = iota
 	callTooMany
 	callRevoked
 )
 
-// pluginAllowCall counts a write/costed call of the given cost (1 when 0)
-// against the plugin's per-minute budget.
-func pluginAllowCall(id string, cost int, now time.Time) int {
-	status, _ := pluginAllowCallAt(id, false, cost, now)
-	return status
-}
-
-// pluginAllowCallAt counts a call against the plugin's per-minute budget.
-// Plain GET/HEAD calls (isRead=true, cost=0) use pluginReadRate so local
-// library scans do not compete with writes or external fan-out routes.
-// When limited, the returned duration is the wait until the window resets.
-func pluginAllowCallAt(id string, isRead bool, cost int, now time.Time) (int, time.Duration) {
+// pluginAllowCall counts a call of the given cost (1 when 0) against the
+// plugin's per-minute budget. Local reads without a cost have a budget of
+// their own, so a Library scan does not use up the one for changes and outside
+// calls. When limited, the returned duration is the wait until the window
+// resets.
+func pluginAllowCall(id string, isRead bool, cost int, now time.Time) (int, time.Duration) {
 	if cost < 1 {
 		cost = 1
 	}
@@ -194,11 +201,7 @@ func pluginAllowCallAt(id string, isRead bool, cost int, now time.Time) (int, ti
 		*window, *calls = now, 0
 	}
 	if *calls+cost > limit {
-		wait := time.Minute - now.Sub(*window)
-		if wait < time.Second {
-			wait = time.Second
-		}
-		return callTooMany, wait
+		return callTooMany, time.Minute - now.Sub(*window)
 	}
 	*calls += cost
 	return callOK, 0
@@ -266,9 +269,7 @@ func gatePlugin(w http.ResponseWriter, r *http.Request, who webserver.Caller, pa
 		fail(w, http.StatusForbidden, "hands-off mode is on, so plugins can't change media files")
 		return
 	}
-	cost := pluginCost[pattern]
-	isRead := cost == 0 && (r.Method == http.MethodGet || r.Method == http.MethodHead)
-	switch status, wait := pluginAllowCallAt(who.PluginID, isRead, cost, time.Now()); status {
+	switch status, wait := pluginAllowCall(who.PluginID, pluginLocalReads[pattern], pluginCost[pattern], time.Now()); status {
 	case callRevoked:
 		fail(w, http.StatusUnauthorized, "plugin token not accepted")
 		return

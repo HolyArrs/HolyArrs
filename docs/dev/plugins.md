@@ -50,6 +50,14 @@ Good themes show under **From plugins** on the Add-ons page, Themes tab, and in 
 - `HOLYARRS_PLUGIN_FOLDER_<NAME>` for each approved folder (the name in capitals, other characters as `_`), and `HOLYARRS_PLUGIN_FOLDERS` as a JSON map of name to path.
 - `HOLYARRS_PLUGIN_NO_UDP=1`: UDP is not available. Only TCP to the listed websites on ports 443 and 80 works.
 
+### Call limits
+
+- 2400 calls a minute to these five Library reads together: `/api/v1/titles/{id}/copies`, `/seasons`, `/subtitles` and `/albums`, and `/api/v1/albums/{id}`.
+- 600 calls a minute to everything else, also `/api/v1/titles/{id}/episodes` and `/api/v1/albums/{id}/tracks`. A few calls that start many searches or refreshes count as 60 or 120.
+- 8 calls open at once.
+
+Over a limit, HolyArrs answers 429 with `Retry-After`: the number of seconds to wait before you try again. A [plugin page](#plugin-pages) gets the 429 without that number.
+
 ### Own download types
 
 A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a download type of its own, for downloads that are neither torrent nor usenet:
