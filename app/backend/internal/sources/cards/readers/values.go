@@ -72,10 +72,16 @@ func plainNumber(num string) string {
 	return strings.ReplaceAll(num, ",", "")
 }
 
+// dotted is a whole number with dots between its thousands, such as "1.234".
+var dotted = regexp.MustCompile(`^\d{1,3}(\.\d{3})+$`)
+
 // Count reads a whole number such as "1,204" or "12"; nil when there is none.
 func Count(s string) *int {
 	// "1,234" and "1 234" are both a thousand and more.
 	s = strings.Join(strings.Fields(strings.ReplaceAll(htmlesc.UnescapeString(s), ",", "")), "")
+	if dotted.MatchString(s) {
+		s = strings.ReplaceAll(s, ".", "")
+	}
 	if s == "" {
 		return nil
 	}

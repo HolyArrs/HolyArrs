@@ -9,6 +9,8 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"slices"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
@@ -16,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	setupmod "github.com/HolyArrs/holyarrs/app/backend/internal/setup"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // configApplyLimit bounds applying the file, so a download app that never
@@ -63,13 +66,55 @@ func applyConfigFile(ctx context.Context, a *handlers, au *accounts.Auth, s *dat
 	api := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		a.configAPI.ServeHTTP(w, r.WithContext(webserver.ContextWith(r.Context(), who)))
 	})
-	res := file.Apply(limit, api, configMemory{a.s.Secrets})
-	log.Printf("config file: %d added, %d changed, %d already right, %d failed", res.Added, res.Changed, res.Unchanged, res.Failed)
-	if file.FinishSetup && res.Failed == 0 {
-		if err := au.FinishSetup(ctx, owner); err != nil {
-			log.Printf("config file: could not mark setup done: %v", err)
+	report := func(res setupmod.ConfigResult, failed int) {
+		log.Printf("config file: %d added, %d changed, %d already right, %d failed", res.Added, res.Changed, res.Unchanged, res.Failed)
+		if file.FinishSetup && failed == 0 {
+			if err := au.FinishSetup(ctx, owner); err != nil {
+				log.Printf("config file: could not mark setup done: %v", err)
+			}
 		}
 	}
+	list := a.s.SiteCards
+	if list != nil && lacksSites(file) > 0 {
+		// A fresh start has no site list yet: give the first look a moment.
+		look, stop := context.WithTimeout(ctx, siteListLimit)
+		if err := list.Refresh(look); err != nil {
+			log.Printf("config file: the site list is not here yet: %v", err)
+		}
+		stop()
+	}
+	lacking := lacksSites(file)
+	res := file.Apply(limit, api, configMemory{a.s.Secrets})
+	report(res, res.Failed)
+	if list == nil || lacking == 0 {
+		return
+	}
+	// The Sources are applied again when a list brings their sites.
+	others := res.Failed - res.Sources
+	var mu sync.Mutex
+	again := func() {
+		mu.Lock()
+		defer mu.Unlock()
+		now := lacksSites(file)
+		if ctx.Err() != nil || now >= lacking {
+			return
+		}
+		lacking = now
+		limit, cancel := context.WithTimeout(ctx, configApplyLimit)
+		defer cancel()
+		res := file.ApplySources(limit, api, configMemory{a.s.Secrets})
+		report(res, others+res.Failed)
+	}
+	list.OnArrive(again)
+	again() // it may have come since the check above
+}
+
+// siteListLimit is how long a start waits for the site list the file needs.
+var siteListLimit = 20 * time.Second
+
+// lacksSites counts the file's Sources on a site there is no card for now.
+func lacksSites(file *setupmod.ConfigFile) int {
+	return len(slices.DeleteFunc(file.Sites(), sources.HasSite))
 }
 
 // configMemory keeps the file's fingerprints sealed in the vault.

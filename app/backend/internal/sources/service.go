@@ -69,14 +69,14 @@ var DefaultCategories = map[string][]int{"movie": {2000}, "tv": {5000}, "music":
 type Input struct {
 	Name   string `json:"name"`
 	Format string `json:"format"`
-	// Site names the built-in site a site-format Source reads (knaben,
-	// torrentscsv, subsplease, nyaa, yts, unit3d, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9, bigfangroup). It is set when the Source is added.
+	// Site is the id of the site a site-format Source reads, from the site
+	// list (GET /api/v1/sources/sites). It is set when the Source is added.
 	Site string `json:"site,omitempty"`
-	// SiteUser is the person's user id on a built-in site that asks for one
-	// beside its key (IPTorrents: the passkey goes in APIKey). Nil keeps it.
+	// SiteUser is the person's user id on a site that asks for one beside its
+	// key, or the user name of a password sign-in. Nil keeps it.
 	SiteUser *string `json:"site_user,omitempty"`
-	// SiteLogin is how a Source signs in to IPTorrents: "passkey" (user id +
-	// passkey, the default) or "cookie" (a browser cookie, kept as the key).
+	// SiteLogin is how a Source signs in to a password site: "password" (the
+	// default) or "cookie" (a browser cookie, kept as the key).
 	SiteLogin *string `json:"site_login,omitempty"`
 	// SiteAgent is the browser user agent sent with that cookie; optional.
 	SiteAgent *string `json:"site_agent,omitempty"`
@@ -545,7 +545,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if site, ok = SiteByID(id); !ok {
 			// A Source whose site left the list can still be renamed or changed.
 			if isNew || id == "" || id != src.Extra[extraSiteKind] {
-				return "", "", ErrSite
+				return "", "", errNoSite()
 			}
 			site.ID = id
 		}

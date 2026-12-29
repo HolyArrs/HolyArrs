@@ -13,6 +13,8 @@ Each one becomes an ordinary Indexer. Priority, use and limits work as on any ot
 
 ## The sites
 
+The table shows the sites at the time of writing. **Add an Indexer** and **Add-ons** > **Indexers** always have the current list.
+
 | Site | For | Needs | Newest list |
 |---|---|---|---|
 | Knaben | Movies, shows, music | Nothing | Yes |
@@ -193,7 +195,7 @@ HolyArrs keeps the passkey encrypted. The passkey does not run out, so you set t
 
 Treat the passkey like a password. Anyone who has it can download as you.
 
-An Indexer you added earlier with a cookie is now **IPTorrents (cookie)** and keeps working. To use a passkey, add **IPTorrents** as a new Indexer.
+An Indexer you added earlier with **Browser cookie** chosen under **Sign in with** is now **IPTorrents (cookie)** and keeps working. If you pasted a cookie, an RSS link or a line such as `u=...;tp=...` as the key instead, add it again: choose **IPTorrents** and fill in **User ID** and only the passkey, or choose **IPTorrents (cookie)** and paste the cookie.
 
 ## If it does not work
 

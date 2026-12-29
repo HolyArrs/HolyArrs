@@ -145,7 +145,7 @@ func HealthOf(src domain.Source) Health {
 // Record keeps one call to a Source for its stats.
 // It drops calls older than the keep time and the oldest ones past maxCallsPerSource.
 func Record(ctx context.Context, s *database.Store, sourceID int64, op string, took time.Duration, err error) {
-	if noRequest(err) {
+	if NoCard(err) {
 		return
 	}
 	kind := ""

@@ -143,15 +143,32 @@ func errSiteGone() *Error {
 	return &Error{Kind: KindBlocked, Detail: BlockSiteGone, Msg: "the site is not on the list of sites HolyArrs can read"}
 }
 
+// ErrNoList refuses to save a site while there is no site list.
+var ErrNoList = errors.New(blockText[BlockNoList])
+
+// errNoSite refuses to save a site there is no card for.
+func errNoSite() error {
+	if noCard() == BlockNoList {
+		return ErrNoList
+	}
+	return ErrSite
+}
+
+// HasSite says whether a Source can be added on the site now.
+func HasSite(id string) bool {
+	_, ok := SiteByID(id)
+	return ok
+}
+
 // siteMissing says whether src is on a site there is no card for now.
 func siteMissing(src domain.Source) bool {
 	id := src.Extra[extraSiteKind]
 	return src.Format == "site" && id != "" && !isGeneric(id) && siteCard(id) == nil
 }
 
-// noRequest says whether err is a missing card: nothing was sent to the site,
+// NoCard says whether err is a missing card: nothing was sent to the site,
 // so it is not held against the Source.
-func noRequest(err error) bool {
+func NoCard(err error) bool {
 	var se *Error
 	return errors.As(err, &se) && (se.Detail == BlockNoList || se.Detail == BlockSiteGone)
 }

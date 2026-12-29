@@ -67,6 +67,10 @@ func detailPageOnSource(base, detailURL string) (string, error) {
 // Source's key back into a hidden link and, for sites whose list holds only a
 // page link, looks the magnet up on that page.
 func grabWithSource(ctx context.Context, src domain.Source, sec SecretReader, linkRef string, hasHidden bool) (string, error) {
+	if siteMissing(src) && !strings.HasPrefix(linkRef, "magnet:") {
+		// Whether the link is a page, or needs a sign-in, only the card tells.
+		return "", errSiteGone()
+	}
 	siteID := src.Extra[extraSiteKind]
 	unit3d := src.Format == "site" && siteID == siteUnit3D
 	pageLink := false

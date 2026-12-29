@@ -25,7 +25,7 @@ const extraSiteUser = "site_user"
 // in: "password", or "cookie" for a browser cookie.
 const extraSiteLogin = "site_login"
 
-// extraSiteAgent is the Extra key of the browser user agent sent with an
+// extraSiteAgent is the Extra key of the browser user agent sent with a
 // site cookie. A cookie made behind the site's bot check only works
 // with the browser that made it. It is not a secret.
 const extraSiteAgent = "site_agent"
@@ -160,6 +160,9 @@ func (c *Client) siteTest(ctx context.Context) (int, error) {
 // file, such as the sign-in cookie of a cookie site. Nil for every other
 // Source, and the cookie is never put in a link.
 func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
+	if siteMissing(src) {
+		return nil, errSiteGone() // it may need a sign-in only the card tells
+	}
 	card := siteCard(src.Extra[extraSiteKind])
 	if card == nil {
 		return nil, nil
@@ -201,7 +204,7 @@ func cookieFileHeader(ctx context.Context, src domain.Source, sec SecretReader) 
 // such a site also asks for on the file. Nil when the key goes in the address.
 func keyFileHeader(ctx context.Context, card *cards.Card, src domain.Source, sec SecretReader) (http.Header, error) {
 	cfg, err := ConfigFor(ctx, src, sec)
-	if err != nil || cfg.APIKey == "" {
+	if err != nil || cfg.APIKey == "" || wholeLine(card, cfg.APIKey) {
 		return nil, err
 	}
 	var head http.Header

@@ -131,6 +131,15 @@ describe('a built-in site that asks for a user id', async () => {
 		expect(formBody(f)).not.toHaveProperty('site_user');
 		expect(siteList.sites!.filter((s) => s.user).map((s) => s.id)).toEqual(['iptorrents']);
 	});
+	it('names the user id field as the site does', async () => {
+		const { userLabel } = await import('./api.ts');
+		expect(userLabel('iptorrents')).toBe('User ID');
+		const site = siteList.sites!.find((s) => s.id === 'iptorrents')!;
+		const was = site.user;
+		site.user = 'member number';
+		expect(userLabel('iptorrents')).toBe('Member number');
+		site.user = was;
+	});
 	it('signs in to TorrentDay with the browser cookie and its user agent only', async () => {
 		const { cookieSite } = await import('./api.ts');
 		expect(siteList.sites!.filter((s) => cookieSite(s.id)).map((s) => s.id)).toEqual(['hd-space', 'immortalseed', 'iptorrents-cookie', 'torrentday', 'torrentleech']);

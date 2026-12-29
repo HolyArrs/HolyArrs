@@ -345,6 +345,9 @@ func (r *Reader) Read(raw []byte) ([]Item, error) {
 	if err != nil {
 		return nil, err
 	}
+	if r.spec.Type == "html" && r.unnamed(rows) {
+		return nil, ErrNotList
+	}
 	out := make([]Item, 0, len(rows))
 	for _, rw := range rows {
 		if it, ok := r.item(rw); ok {
@@ -352,6 +355,23 @@ func (r *Reader) Read(raw []byte) ([]Item, error) {
 		}
 	}
 	return out, nil
+}
+
+// unnamed says whether rows hold links but not one name: the page changed
+// shape, which is not the same as finding nothing.
+func (r *Reader) unnamed(rows []row) bool {
+	links := false
+	for _, rw := range rows {
+		link := r.get("link", rw)
+		if link == "" && r.get("hash", rw) == "" {
+			continue // a heading, or "nothing found"
+		}
+		if r.get("title", rw) != "" || r.spec.MagnetName && strings.HasPrefix(link, "magnet:") {
+			return false
+		}
+		links = true
+	}
+	return links
 }
 
 // refusal says why an answer is not results: a block or sign-in page, or the
@@ -437,6 +457,12 @@ func (r *Reader) item(rw row) (Item, bool) {
 	}
 	it.InfoURL = r.abs(r.get("info", rw))
 	it.Size = Size(r.get("size", rw))
+	if f := r.fields["size"]; it.Size == 0 && f != nil && f.other != "" {
+		// "0" where the site doesn't fill the first place in.
+		o := *f
+		o.path, o.other = f.other, ""
+		it.Size = Size(o.value(rw))
+	}
 	if r.spec.NeedSize && it.Size <= 0 {
 		return it, false
 	}

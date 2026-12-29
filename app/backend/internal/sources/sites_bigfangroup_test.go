@@ -67,6 +67,13 @@ func TestBigFANGroupParseEdges(t *testing.T) {
 		it.Link != "https://bigfangroup.org/download.php?id=1&hit=1" {
 		t.Fatalf("item %+v seeders %d peers %d", it, *it.Seeders, *it.Peers)
 	}
+	if _, err := readPage(t, "bigfangroup", "https://bigfangroup.org", `{"error":"x"}`); err == nil {
+		t.Fatal("a non-list answer gave no error")
+	}
+	// The ajax answer may be rows alone.
+	if items, err := readPage(t, "bigfangroup", "https://bigfangroup.org", row("details.php?id=4", "1 GB", "1.234", "0")); err != nil || len(items) != 1 || *items[0].Seeders != 1234 {
+		t.Fatalf("bare rows: %+v %v", items, err)
+	}
 }
 
 func TestBigFANGroupMusicAndEmpty(t *testing.T) {

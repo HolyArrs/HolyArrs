@@ -127,7 +127,7 @@ func cardSignIn(card *cards.Card, byCookie bool) (missing, refused string) {
 	case card.SignIn.Type == "cookie", card.SignIn.Type == "password":
 		return card.Name + " needs your browser cookie", card.Name + " no longer takes the cookie; copy a fresh one"
 	case card.SignIn.Type == "key":
-		key := cmp.Or(card.SignIn.Name, "API key")
+		key := keyName(card)
 		if u := card.SignIn.User; u != "" {
 			return card.Name + " needs your " + u + " and your " + key, card.Name + " refused your " + u + " or your " + key + "; check both on the site"
 		}
@@ -163,6 +163,23 @@ func notThisKey(card *cards.Card, login string) bool {
 	return card != nil && card.SignIn.Type == "key" && login == "cookie"
 }
 
+// wholeLine says whether secret is a cookie, a link or a "u=..;tp=.." line
+// where a site that takes a user id wants the bare key beside it.
+func wholeLine(card *cards.Card, secret string) bool {
+	return card.SignIn.User != "" && (strings.ContainsAny(secret, "=;") || strings.Contains(secret, "://"))
+}
+
+func keyName(card *cards.Card) string { return cmp.Or(card.SignIn.Name, "API key") }
+
+// cookieTwin is the site that reads the same place with a browser cookie, by
+// the list's naming: "<id>-cookie".
+func cookieTwin(id string) *cards.Card {
+	if c := siteCard(id + "-cookie"); c != nil && c.SignIn.Type == "cookie" {
+		return c
+	}
+	return nil
+}
+
 // cardAsk asks the site once, signed in with secret: its key or its cookie.
 func (c *Client) cardAsk(ctx context.Context, card *cards.Card, base string, q Query, secret string) ([]Item, error) {
 	if card.Uses == siteAvistaz {
@@ -170,7 +187,14 @@ func (c *Client) cardAsk(ctx context.Context, card *cards.Card, base string, q Q
 	}
 	cookieSite := card.SignIn.Type == "cookie" || card.SignIn.Type == "password"
 	if notThisKey(card, c.cfg.SiteLogin) {
-		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " now signs in with your " + cmp.Or(card.SignIn.Name, "API key") + ": remove this Source and add the site again"}
+		msg := card.Name + " now signs in with your " + keyName(card) + ": remove this Source and add the site again"
+		if by := cookieTwin(card.ID); by != nil {
+			msg = card.Name + " takes no browser cookie: remove this Source and add " + by.Name + " instead"
+		}
+		return nil, &Error{Kind: KindLoginRefused, Msg: msg}
+	}
+	if wholeLine(card, secret) {
+		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " needs only your " + keyName(card) + ", not a whole link or cookie; paste just that"}
 	}
 	missing, refused := cardSignIn(card, c.cfg.Login == nil)
 	if cookieSite && siteCookie(secret) == "" || missing != "" && strings.TrimSpace(secret) == "" || card.SignIn.User != "" && strings.TrimSpace(c.cfg.SiteUser) == "" {

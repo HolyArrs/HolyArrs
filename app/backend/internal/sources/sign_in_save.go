@@ -22,6 +22,16 @@ var (
 	ErrLoginAgain    = errors.New("the way to sign in changed; type the password or the cookie again")
 )
 
+// ErrNotKey refuses a whole line where a site wants the bare key.
+var ErrNotKey = errors.New("paste only the key itself, not a whole link or cookie")
+
+// takesOther is ErrSiteLogin with the site to choose instead.
+type takesOther string
+
+func (e takesOther) Error() string { return string(e) }
+
+func (takesOther) Is(target error) bool { return target == ErrSiteLogin }
+
 // cleanSiteUser checks who the person is on the site: a number, or on a site
 // with a password sign-in the user name.
 func cleanSiteUser(site Site, raw string) (string, error) {
@@ -69,6 +79,9 @@ func fillSite(in Input, src *domain.Source, site Site, isNew bool) error {
 			}
 		case "cookie":
 			if site.SignIn != "password" || site.Uses == siteAvistaz {
+				if by := cookieTwin(site.ID); by != nil {
+					return takesOther(site.Name + " takes no browser cookie: choose the site " + by.Name + " (" + by.ID + ") for that")
+				}
 				return ErrSiteLogin
 			}
 			src.Extra[extraSiteLogin] = "cookie"
@@ -105,9 +118,12 @@ func signsInWithPassword(site Site, in Input, src *domain.Source, isNew bool) bo
 	return isNew || src.Extra[extraSiteLogin] == "password"
 }
 
-// checkPasswordSource refuses a password with no user name, and one that
-// would be sent in the open.
+// checkPasswordSource refuses a password with no user name, one that would be
+// sent in the open, and a whole line where the bare key goes.
 func checkPasswordSource(src *domain.Source, key string) error {
+	if card := siteCard(src.Extra[extraSiteKind]); src.Format == "site" && card != nil && wholeLine(card, key) {
+		return ErrNotKey
+	}
 	if !passwordLogin(*src) {
 		return nil
 	}
@@ -157,8 +173,10 @@ func otherSecretWay(old, src domain.Source) bool {
 // saveSignInTx saves the second secret, and drops the session when anything it
 // was made with changed: the next search or Test signs in anew.
 func saveSignInTx(ctx context.Context, tx *sql.Tx, v *secrets.Vault, in Input, old domain.Source, src *domain.Source, key string, by domain.Actor) error {
-	if card := siteCard(src.Extra[extraSiteKind]); (key != "" || in.ClearKey) && card != nil && card.SignIn.Type == "key" {
-		delete(src.Extra, extraSiteLogin) // a key was typed now, or none is kept
+	if card := siteCard(src.Extra[extraSiteKind]); (key != "" || in.ClearKey) && src.Extra[extraSiteLogin] == "cookie" && (card == nil || card.SignIn.Type == "key") {
+		// A new secret was typed, or none is kept. With no card yet the mark
+		// goes too: a password site takes one with no mark as a cookie.
+		delete(src.Extra, extraSiteLogin)
 	}
 	if (key != "" || in.ClearKey) && !takesPassword(*src) && src.Extra[extraSiteLogin] == "password" {
 		delete(src.Extra, extraSiteLogin) // what is saved now is a key or a cookie

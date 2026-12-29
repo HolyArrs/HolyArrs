@@ -156,13 +156,13 @@ func sourceError(w http.ResponseWriter, err error) {
 	case errors.Is(err, ErrNameUsed), errors.Is(err, ErrKeyAgain), errors.Is(err, ErrLoginAgain), errors.Is(err, ErrKeyAgainProxy), errors.Is(err, ErrProxyAgain),
 		errors.Is(err, ErrPathKey), errors.Is(err, ErrPathKeyNone), errors.Is(err, ErrPathKeyRSS):
 		webserver.Fail(w, http.StatusConflict, err.Error())
-	case errors.Is(err, ErrNoVault):
+	case errors.Is(err, ErrNoVault), errors.Is(err, ErrNoList):
 		webserver.Fail(w, http.StatusServiceUnavailable, err.Error())
 	case errors.Is(err, database.ErrNotFound):
 		webserver.Fail(w, http.StatusNotFound, "no such Source")
 	case errors.Is(err, ErrName), errors.Is(err, ErrFormat), errors.Is(err, ErrSite), errors.Is(err, ErrProtocol), errors.Is(err, ErrURL),
 		errors.Is(err, ErrPriority), errors.Is(err, ErrLimits), errors.Is(err, ErrLanguages), errors.Is(err, ErrKinds), errors.Is(err, ErrUse),
-		errors.Is(err, ErrProxy), errors.Is(err, ErrSeeders), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSiteKey), errors.Is(err, ErrFeedKey), errors.Is(err, ErrSiteUser), errors.Is(err, ErrSiteName), errors.Is(err, ErrPasswordPlain), errors.Is(err, ErrSiteLogin):
+		errors.Is(err, ErrProxy), errors.Is(err, ErrSeeders), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSiteKey), errors.Is(err, ErrFeedKey), errors.Is(err, ErrSiteUser), errors.Is(err, ErrSiteName), errors.Is(err, ErrPasswordPlain), errors.Is(err, ErrSiteLogin), errors.Is(err, ErrNotKey):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:
 		webserver.Internal(w, "sources", err)

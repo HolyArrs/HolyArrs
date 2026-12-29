@@ -55,11 +55,14 @@ func TestLooksWhileSomethingIsMissing(t *testing.T) {
 	if n := hits.Load(); n != 3 {
 		t.Fatalf("updates off with a list: %d looks", n)
 	}
-	// A Source needs a site the list lacks: one good look, then the daily wait.
+	// A Source needs a site the list lacks: some more looks, then the daily wait.
+	oldEvery, oldTries := lackingEvery, lackingTries
+	lackingEvery, lackingTries = 5*time.Millisecond, 2
+	t.Cleanup(func() { lackingEvery, lackingTries = oldEvery, oldTries })
 	u := updater()
 	u.Needed = func() bool { return true }
 	run(u)
-	if n := hits.Load(); n != 4 {
+	if n := hits.Load(); n != 6 {
 		t.Fatalf("a site the list lacks: %d looks", n)
 	}
 }

@@ -56,14 +56,17 @@
     "else": "td.al a",
     "attr": "href"
    },
-   "size": "td:nth-child(6)",
+   "size": {
+    "from": "&",
+    "re": "(?i)^.*\\s([\\d.,]+\\s*[KMGT]i?B)\\b"
+   },
    "seeders": {
     "from": "td.t_seeders",
-    "else": "td:nth-child(9)"
+    "else": "td:nth-last-child(2)"
    },
    "leechers": {
     "from": "td.t_leechers",
-    "else": "td:last-child"
+    "else": "td:nth-last-child(1)"
    }
   }
  },

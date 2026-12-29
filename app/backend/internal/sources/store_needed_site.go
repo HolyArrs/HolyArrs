@@ -7,7 +7,7 @@ import (
 
 // NeedsSite says whether a saved Source is on a site there is no card for.
 func NeedsSite(ctx context.Context, q *sql.DB) bool {
-	rows, err := q.QueryContext(ctx, `SELECT DISTINCT json_extract(extra, '$.site') FROM sources WHERE format = 'site'`)
+	rows, err := q.QueryContext(ctx, `SELECT DISTINCT CASE WHEN json_valid(extra) THEN json_extract(extra, '$.site') END FROM sources WHERE format = 'site'`)
 	if err != nil {
 		return false
 	}

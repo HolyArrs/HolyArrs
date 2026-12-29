@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -153,7 +153,7 @@
 		try {
 			await loadSites(true);
 			// The form stood on the only type there was; go to a site now.
-			if (!noSiteList() && form.site === 'unit3d' && !form.url && !form.api_key) pickSite(form, siteList.sites![0].id);
+			if (!noSiteList() && form.site === 'unit3d' && !form.url && !form.api_key) pickSite(form, allSites()[0].id);
 		} catch (e) {
 			fetchError = message(e);
 		} finally {
@@ -164,7 +164,7 @@
 	let wanted = '';
 	function firstSite() {
 		if (!isNew || !editing || form.format !== 'site' || form.site || !siteList.sites?.length) return;
-		pickSite(form, siteByID(wanted)?.id ?? siteList.sites[0].id);
+		pickSite(form, siteByID(wanted)?.id ?? allSites()[0].id); // a suggested site first
 		wanted = '';
 	}
 
@@ -392,7 +392,7 @@
 						</Field>
 					{/if}
 				{:else if siteNeedsUser}
-					<Field id="so-user" label={t('settings.sources.siteUserLabel')} hint={t('settings.sources.siteUserHint')}>
+					<Field id="so-user" label={userLabel(form.site)} hint={t('settings.sources.siteUserHint')}>
 						<input id="so-user" class="input mono" bind:value={form.site_user} inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" />
 					</Field>
 				{/if}

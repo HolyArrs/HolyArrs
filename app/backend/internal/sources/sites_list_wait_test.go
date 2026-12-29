@@ -32,6 +32,7 @@ func TestSecretIsNeverSentTheWrongWay(t *testing.T) {
 		login, user, secret string
 	}{
 		{"cookie", "5", "uid=1; pass=topsecret"},
+		{"", "5", "uid=1; pass=topsecret"},
 		{"cookie", "5", "topsecretbare"},
 		{"", "", "u=5;tp=topsecret"},
 		{"", "", "topsecretbare"},
@@ -81,7 +82,7 @@ func TestSourceWaitsForTheSiteList(t *testing.T) {
 	waits := func(block string) {
 		t.Helper()
 		err := search()
-		if h := HealthOf(src); h.State != StateUnreachable || h.Block != block || h.Text != blockText[block] || !noRequest(err) || calls.Load() != 0 {
+		if h := HealthOf(src); h.State != StateUnreachable || h.Block != block || h.Text != blockText[block] || !NoCard(err) || calls.Load() != 0 {
 			t.Fatalf("want %s: %+v, %v, %d requests", block, h, err, calls.Load())
 		}
 	}

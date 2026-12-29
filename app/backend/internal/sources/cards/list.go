@@ -1,6 +1,7 @@
 package cards
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -64,3 +65,6 @@ func EmptyForTest() (restore func()) {
 		currentCounter.Store(n)
 	}
 }
+
+// LookForTest looks at the address now, however new the last look is.
+func (u *Updater) LookForTest() <-chan struct{} { return u.look(context.Background(), 0) }

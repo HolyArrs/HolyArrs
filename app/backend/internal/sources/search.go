@@ -699,7 +699,7 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
 	}
-	if noRequest(cause) {
+	if NoCard(cause) {
 		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {

@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // A change that saves no new key leaves an old cookie known as one, so it is
@@ -35,7 +36,7 @@ func TestOldCookieStaysACookieUntilAKeyIsSaved(t *testing.T) {
 	by := domain.System
 	ptr := func(x string) *string { return &x }
 	local := true
-	src, err := Add(ctx, s, v, Input{Name: "IPT", Format: "site", Site: "iptorrents", URL: srv.URL, AllowLocal: &local, APIKey: "uid=1; pass=oldcookie", SiteUser: ptr("5")}, by)
+	src, err := Add(ctx, s, v, Input{Name: "IPT", Format: "site", Site: "iptorrents", URL: srv.URL, AllowLocal: &local, APIKey: "oldcookie", SiteUser: ptr("5")}, by)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,6 +76,22 @@ func TestOldCookieStaysACookieUntilAKeyIsSaved(t *testing.T) {
 	_ = search(x) // the stand-in's empty answer is not a result list
 	if calls.Load() == 0 {
 		t.Fatal("a new key is not used")
+	}
+	// A key typed while the card is missing is a key when the card comes.
+	mark := func() {
+		if err := s.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.Exec(`UPDATE sources SET extra = json_set(extra, '$.site_login', 'cookie') WHERE id = ?`, src.ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mark()
+	restore := cards.EmptyForTest()
+	x, err = Change(ctx, s, v, src.ID, Input{Name: "IPT", APIKey: "laterkey"}, by)
+	restore()
+	if err != nil || x.Extra[extraSiteLogin] != "" {
+		t.Fatalf("typed with no card: %v %v", x.Extra, err)
 	}
 	// The other direction: a kept key never moves to a cookie site.
 	if _, err := Change(ctx, s, v, src.ID, Input{Name: "IPT", Site: "iptorrents-cookie"}, by); !errors.Is(err, ErrLoginAgain) {

@@ -6113,23 +6113,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
-            "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
-            ],
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
             "type": "string"
           },
           "state": {
@@ -6393,23 +6377,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
-            "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
-            ],
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
             "type": "string"
           },
           "site_agent": {
@@ -36386,7 +36354,7 @@
     },
     "/api/v1/sources/{id}/handoff": {
       "post": {
-        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only IPTorrents and built-in sites that sign in with a browser cookie.",
+        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only sites that sign in with a browser cookie, or can.",
         "parameters": [
           {
             "in": "path",

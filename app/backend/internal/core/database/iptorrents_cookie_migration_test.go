@@ -29,6 +29,18 @@ func TestIPTorrentsCookieSourceMoves(t *testing.T) {
 		}
 		return nil
 	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// One damaged row must not stop the start.
+	err = old.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`PRAGMA ignore_check_constraints = ON`)
+		if err == nil {
+			_, err = tx.Exec(`INSERT INTO sources(id,created_at,created_by,updated_at,updated_by,name,protocol,format,url,secret_ref,extra) VALUES
+				(4,'t','{}','t','{}','Damaged','torrent','site','https://damaged',81,'{"site":')`)
+		}
+		return err
+	})
 	_ = old.Close()
 	if err != nil {
 		t.Fatal(err)
@@ -42,6 +54,7 @@ func TestIPTorrentsCookieSourceMoves(t *testing.T) {
 		1: `{"site":"iptorrents-cookie","site_agent":"A","site_user":"5"}`,
 		2: `{"site":"iptorrents","site_user":"5"}`,
 		3: `{"site":"immortalseed","site_login":"cookie"}`,
+		4: `{"site":`,
 	} {
 		var extra, url string
 		var ref int

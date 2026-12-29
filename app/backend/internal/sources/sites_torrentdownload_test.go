@@ -70,6 +70,9 @@ func TestTorrentDownloadParseEdges(t *testing.T) {
 	if age := time.Since(it.Published); age < 71*time.Hour || age > 73*time.Hour {
 		t.Fatalf("published %v", it.Published)
 	}
+	if _, err := readPage(t, "torrentdownload", "https://x", `{"error":"x"}`); err == nil {
+		t.Fatal("a non-HTML answer must be an error")
+	}
 	if items, err := readPage(t, "torrentdownload", "https://x", `<html><body>No results</body></html>`); err != nil || len(items) != 0 {
 		t.Fatalf("empty page err=%v items=%d", err, len(items))
 	}

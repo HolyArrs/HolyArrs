@@ -192,6 +192,12 @@ export const tokenSite = (id: string) => siteByID(id)?.uses === 'avistaz';
 // asksUser says whether a site takes a user id beside the key.
 export const asksUser = (id: string) => !!siteByID(id)?.user;
 
+// userLabel is the field's name in the site's own words; the usual one is translated.
+export function userLabel(id: string): string {
+	const own = siteByID(id)?.user ?? '';
+	return !own || own.toLowerCase() === 'user id' ? t('settings.sources.siteUserLabel') : own[0].toUpperCase() + own.slice(1);
+}
+
 // noSiteList says the list of sites hasn't arrived: only the type a person adds by address is there.
 export const noSiteList = () => !!siteList.sites && siteList.sites.every((s) => s.id === 'unit3d');
 

@@ -14,6 +14,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -83,6 +84,8 @@ type Updater struct {
 	lookErr error
 	// busy is open while a look runs, else nil.
 	busy chan struct{}
+	// arrived are called, apart from Changed, after each newer list.
+	arrived []func()
 }
 
 // firstCheckAfter is how long after start Run first fetches when nothing is
@@ -92,6 +95,13 @@ var firstCheckAfter = time.Minute
 // retryAfter are the waits after failed looks while a site is missing; the
 // last one repeats.
 var retryAfter = []time.Duration{time.Minute, 5 * time.Minute, 15 * time.Minute, time.Hour}
+
+// A good list that lacks a saved Source's site may get it soon, so it is
+// fetched again every lackingEvery, lackingTries times, and daily after that.
+var (
+	lackingEvery = time.Hour
+	lackingTries = 6
+)
 
 // missing says whether there is no list at all, or a saved Source needs a
 // site the one in use lacks.
@@ -122,7 +132,7 @@ func (u *Updater) Run(ctx context.Context) {
 	}
 	t := time.NewTimer(first)
 	defer t.Stop()
-	for failed := 0; ; {
+	for failed, lacking := 0, 0; ; {
 		select {
 		case <-ctx.Done():
 			return
@@ -136,9 +146,18 @@ func (u *Updater) Run(ctx context.Context) {
 		u.mu.Lock()
 		err := u.lookErr
 		u.mu.Unlock()
-		if err == nil || !u.missing() {
-			failed = 0
+		if !u.missing() {
+			failed, lacking = 0, 0
 			t.Reset(CheckEvery)
+			continue
+		}
+		if err == nil {
+			failed = 0
+			if lacking++; lacking <= lackingTries {
+				t.Reset(lackingEvery)
+			} else {
+				t.Reset(CheckEvery)
+			}
 			continue
 		}
 		t.Reset(retryAfter[min(failed, len(retryAfter)-1)])
@@ -174,6 +193,13 @@ func (u *Updater) Refresh(ctx context.Context) error {
 	return u.lookErr
 }
 
+// OnArrive has f called after each newer list from now on.
+func (u *Updater) OnArrive(f func()) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	u.arrived = append(u.arrived, f)
+}
+
 // look starts one look at the address unless the last began less than age
 // ago, and gives a channel that closes when it is done. While one runs,
 // everybody shares it.
@@ -197,9 +223,15 @@ func (u *Updater) look(ctx context.Context, age time.Duration) <-chan struct{} {
 		}
 		u.mu.Lock()
 		u.lookErr, u.busy = err, nil
+		arrived := slices.Clone(u.arrived)
 		u.mu.Unlock()
 		if u.Changed != nil && inUse() != before {
 			u.Changed()
+		}
+		if inUse() != before {
+			for _, f := range arrived {
+				go f()
+			}
 		}
 		close(done)
 	}()

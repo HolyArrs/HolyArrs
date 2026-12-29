@@ -20,7 +20,11 @@ import (
 )
 
 // ConfigResult counts what applying a setup file did.
-type ConfigResult struct{ Added, Changed, Unchanged, Failed int }
+type ConfigResult struct {
+	Added, Changed, Unchanged, Failed int
+	// Sources is how many of Failed are Sources.
+	Sources int
+}
 
 // applier sends the file to the app's own API, so each value passes the same
 // checks as one typed on a page.
@@ -63,6 +67,28 @@ func (c *ConfigFile) Apply(ctx context.Context, api http.Handler, mem Memory) Co
 	}
 	for _, s := range sections {
 		if s.name == "outside_lists" {
+			a.section(ctx, s)
+		}
+	}
+	return a.res
+}
+
+// Sites lists the ids of the sites the file's Sources are on.
+func (c *ConfigFile) Sites() []string {
+	var out []string
+	for _, item := range c.lists["sources"] {
+		if id, ok := item["site"].(string); ok && id != "" {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+// ApplySources is Apply for the file's Sources alone.
+func (c *ConfigFile) ApplySources(ctx context.Context, api http.Handler, mem Memory) ConfigResult {
+	a := &applier{file: c, api: api, mem: mem}
+	for _, s := range sections {
+		if s.name == "sources" {
 			a.section(ctx, s)
 		}
 	}
@@ -119,6 +145,9 @@ func (a *applier) section(ctx context.Context, s section) {
 		what := fmt.Sprintf("%s %q", s.name, item[s.match])
 		if err := a.item(ctx, s, what, item, a.file.secretItems[itemKey(s.name, n)]); err != nil {
 			a.fail(what, err)
+			if s.name == "sources" {
+				a.res.Sources++
+			}
 		}
 	}
 }

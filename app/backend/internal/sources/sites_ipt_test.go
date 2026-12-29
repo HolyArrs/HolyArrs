@@ -93,8 +93,8 @@ func TestIPTorrentsRefused(t *testing.T) {
 	}
 	// A key with no user id, such as an old one-line "u=..;tp=..", is never sent.
 	calls = 0
-	for _, c := range [][2]string{{"rsskey1", ""}, {"u=77; tp=rsskey1", ""}, {"", "77"}} {
-		if _, err := iptClient(srv.URL, c[0], c[1]).Search(context.Background(), Query{Title: "x"}); !errors.As(err, &se) || se.Kind != KindLoginRefused {
+	for _, c := range [][2]string{{"rsskey1", ""}, {"u=77; tp=rsskey1", ""}, {"", "77"}, {"uid=1; pass=topsecret", "77"}, {"u=77;tp=topsecret", "77"}, {"https://x/t.rss?topsecret", "77"}} {
+		if _, err := iptClient(srv.URL, c[0], c[1]).Search(context.Background(), Query{Title: "x"}); !errors.As(err, &se) || se.Kind != KindLoginRefused || strings.Contains(err.Error(), "topsecret") {
 			t.Fatalf("%q: err %v", c, err)
 		}
 	}
@@ -152,6 +152,23 @@ func TestIPTorrentsCookieRealPages(t *testing.T) {
 	items, err := readPage(t, "iptorrents-cookie", "https://example.com", string(net))
 	if err != nil || len(items) != 2 {
 		t.Fatalf("network response: %+v, %v", items, err)
+	}
+	// Rows with files but no readable name are a changed page, not an empty search.
+	odd := `<table id="torrents"><tr><td><a href="/x/9">Name</a></td><td><a href="/download.php/9/n.torrent"></a></td></tr></table>`
+	var se *Error
+	if _, err := readPage(t, "iptorrents-cookie", "https://example.com", odd); !errors.As(err, &se) || se.Kind != KindBroken {
+		t.Fatalf("odd page err %v", err)
+	}
+	if got, err := readPage(t, "iptorrents-cookie", "https://example.com", `<table id="torrents"><tr><td>No Torrents Found!</td></tr></table>`); err != nil || len(got) != 0 {
+		t.Fatalf("empty page %v %v", got, err)
+	}
+	for _, size := range []string{"1.5 GB", "1.5&nbsp;GB", "1.5\u00a0GB", "1.5\u202fGB", "1.5<br>GB"} {
+		// No files column, and a size in the name that is not the torrent's.
+		page := `<table id="torrents"><tr><td></td><td class="al"><a class="hv" href="/t/9">Sample 2GB x264</a></td><td></td><td><a href="/download.php/9/s.torrent"></a></td><td>0</td><td>` + size + `</td><td>102</td><td>38</td><td>1</td></tr></table>`
+		got, err := readPage(t, "iptorrents-cookie", "https://example.com", page)
+		if err != nil || len(got) != 1 || got[0].Size != 3<<29 || *got[0].Seeders != 38 || *got[0].Peers != 39 {
+			t.Fatalf("no files column, %q: %+v, %v", size, got, err)
+		}
 	}
 	for i, want := range []struct {
 		id             string
@@ -213,6 +230,15 @@ func TestSiteUserIsKept(t *testing.T) {
 	var x SourceView
 	if _ = json.Unmarshal([]byte(raw), &x); strings.Contains(raw, "secretcookie") || x.SiteAgent != "Mozilla/5.0 Test" || x.APIKey == "" {
 		t.Fatalf("added %s", raw)
+	}
+	// The whole line is refused at the save too, and the old pair names the site to choose.
+	for body, want := range map[string]string{
+		`{"name":"P","format":"site","site":"iptorrents","site_user":"5","api_key":"u=5;tp=topsecret"}`:    "paste only the key",
+		`{"name":"P","format":"site","site":"iptorrents","site_login":"cookie","api_key":"uid=1; pass=x"}`: "IPTorrents (cookie) (iptorrents-cookie)",
+	} {
+		if got := string(do(t, "POST", srv.URL+"/api/v1/sources", body, 400)); !strings.Contains(got, want) || strings.Contains(got, "topsecret") {
+			t.Fatalf("want %q in %s", want, got)
+		}
 	}
 	do(t, "POST", srv.URL+"/api/v1/sources", `{"name":"K","format":"site","site":"knaben","site_login":"cookie"}`, 400)
 }
