@@ -58,5 +58,10 @@ func CleanXML(b []byte, with string) []byte {
 func UnmarshalXML(b []byte, v any) error { return xml.Unmarshal(CleanXML(b, "\uFFFD"), v) }
 
 // UnmarshalNamesXML is UnmarshalXML for lists of release names: such text is
-// dropped, as Prowlarr does, so "2160p" next to it still reads as 2160p.
-func UnmarshalNamesXML(b []byte, v any) error { return xml.Unmarshal(CleanXML(b, ""), v) }
+// dropped, as Prowlarr does, so "2160p" next to it still reads as 2160p. HTML codes
+// that XML does not know ("&agrave;") are read, so one name never hides the list.
+func UnmarshalNamesXML(b []byte, v any) error {
+	d := xml.NewDecoder(bytes.NewReader(CleanXML(b, "")))
+	d.Entity = xml.HTMLEntity
+	return d.Decode(v)
+}
