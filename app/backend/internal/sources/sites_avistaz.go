@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -18,6 +19,9 @@ import (
 // user name, a password and a PID; the site trades them for a token, and its
 // search API takes that token.
 const siteAvistaz = "avistaz"
+
+// avistazAPI starts the paths of the API these sites made for such programs.
+const avistazAPI = "/api/v1/jackett/"
 
 // avistazPID is what these sites call the secret they ask beside the password.
 const avistazPID = "PID"
@@ -36,7 +40,7 @@ func (c *Client) avistazSignIn(ctx context.Context, card *cards.Card, base strin
 		return "", err
 	}
 	form := url.Values{"username": {l.user}, "password": {l.pass}, "pid": {l.second}}
-	raw, err := c.send(ctx, http.MethodPost, base+"/api/v1/jackett/auth", []byte(form.Encode()),
+	raw, err := c.send(ctx, http.MethodPost, base+avistazAPI+"auth", []byte(form.Encode()),
 		http.Header{"Content-Type": {"application/x-www-form-urlencoded"}, "Accept": {"application/json"}})
 	if err != nil {
 		if avistazStatus(err, http.StatusUnprocessableEntity) {
@@ -66,7 +70,7 @@ func (c *Client) avistazSignIn(ctx context.Context, card *cards.Card, base strin
 // avistazStatus says whether err is an answer with this status.
 func avistazStatus(err error, status int) bool {
 	var se *Error
-	return errors.As(err, &se) && strings.HasPrefix(se.Msg, strconv.Itoa(status)+" ")
+	return errors.As(err, &se) && strings.HasPrefix(se.Msg+" ", strconv.Itoa(status)+" ")
 }
 
 // siteReason is the site's own words in a refusal, "" for none.
@@ -97,7 +101,7 @@ func jsonReason(body []byte) string {
 }
 
 // avistazAsk searches with the token, one ask after the other until one finds
-// something. An extra ask leaves the Source's limit alone.
+// something.
 func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, q Query, session string) ([]Item, error) {
 	asks := avistazAsks(q)
 	if len(asks) == 0 {
@@ -106,19 +110,18 @@ func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, 
 	head := http.Header{"Authorization": {"Bearer " + strings.TrimPrefix(session, avistazToken)}, "Accept": {"application/json"}}
 	for i, v := range asks {
 		if i > 0 {
-			if !c.hasRoom() {
-				break
-			}
 			if err := c.wait(ctx); err != nil {
 				return nil, err
 			}
 		}
 		v.Set("in", "1")
 		v.Set("limit", "50")
-		raw, err := c.send(ctx, http.MethodGet, base+"/api/v1/jackett/torrents?"+v.Encode(), nil, head)
-		switch {
-		case avistazStatus(err, http.StatusNotFound):
-			continue // how these sites say that nothing was found
+		raw, err := c.send(ctx, http.MethodGet, base+avistazAPI+"torrents?"+v.Encode(), nil, head)
+		switch se := (*Error)(nil); {
+		case avistazStatus(err, http.StatusNotFound) && errors.As(err, &se) && !se.page && v.Get("type") != "0":
+			// How these sites say that nothing was found. A web page or a site
+			// with nothing at all means the API isn't at this address.
+			continue
 		case avistazStatus(err, http.StatusPreconditionFailed):
 			return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " asks to sign in again"}
 		case err != nil:
@@ -163,6 +166,10 @@ func avistazAsks(q Query) []url.Values {
 	bare := q
 	bare.Title, bare.Year = "", 0
 	number := strings.TrimSpace(siteText(bare)) // S01E05, S01 or nothing
+	special := ""
+	if n, err := strconv.Atoi(q.Episode); err == nil && q.TV && q.Season == 0 {
+		special = fmt.Sprintf("S00E%02d", n)
+	}
 	noSeason := ""
 	if q.TV && strings.HasPrefix(number, "S01E") {
 		noSeason = strings.TrimPrefix(number, "S01")
@@ -182,6 +189,9 @@ func avistazAsks(q Query) []url.Values {
 	}
 	byID := len(id) > 0
 	if byID {
+		if special != "" {
+			add(special, true)
+		}
 		add(number, true)
 		if noSeason != "" {
 			add(noSeason, true)
@@ -231,12 +241,13 @@ type avistazRow struct {
 	IDs       json.RawMessage `json:"movie_tv"`
 }
 
-// parseAvistaz reads a result list. The ids and languages are read apart, so
-// one of another shape never loses the list.
+// parseAvistaz reads a result list. Each row, and its ids and languages, are
+// read apart, so one of another shape never loses the list.
 func parseAvistaz(name string, body []byte) ([]Item, error) {
 	var a struct {
-		Data []avistazRow `json:"data"`
+		Data []json.RawMessage `json:"data"`
 	}
+	unread := &Error{Kind: KindBroken, Msg: name + " answered with something that is not its result list"}
 	if err := json.Unmarshal(body, &a); err != nil || a.Data == nil {
 		if passwordField.Match(body) {
 			return nil, &Error{Kind: KindLoginRefused, Msg: name + " asks to sign in again"}
@@ -244,10 +255,16 @@ func parseAvistaz(name string, body []byte) ([]Item, error) {
 		if why := jsonReason(body); why != "" {
 			return nil, &Error{Kind: KindBroken, Msg: name + " says: " + why}
 		}
-		return nil, &Error{Kind: KindBroken, Msg: name + " answered with something that is not its result list"}
+		return nil, unread
 	}
 	out := make([]Item, 0, len(a.Data))
-	for _, x := range a.Data {
+	read := len(a.Data) == 0
+	for _, raw := range a.Data {
+		var x avistazRow
+		if json.Unmarshal(raw, &x) != nil {
+			continue
+		}
+		read = true
 		it := Item{Title: strings.TrimSpace(x.FileName), Link: x.Download, InfoURL: webLink(x.URL), GUID: x.URL, Protocol: "torrent",
 			Size: x.Size.num(), Files: int(x.Files.num()), Seeders: x.Seeders.count(), DoubleUpload: x.UpCount.num() >= 2}
 		if it.Title == "" {
@@ -291,6 +308,9 @@ func parseAvistaz(name string, body []byte) ([]Item, error) {
 			}
 		}
 		out = append(out, it)
+	}
+	if !read {
+		return nil, unread
 	}
 	return out, nil
 }

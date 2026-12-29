@@ -303,8 +303,8 @@ func (c *Card) checkUses(bad func(string, ...any)) {
 		bad(`feed: only for a card that uses "rss"`)
 	}
 	if c.Uses == "avistaz" {
-		if c.SignIn.Type != "password" || c.SignIn.Login != nil {
-			bad(`sign_in: "password" with no login; HolyArrs knows how an avistaz site signs in`)
+		if c.SignIn.Type != "password" || c.SignIn.Login != nil || c.SignIn.Name != "" {
+			bad(`sign_in: "password" with no login and no name; HolyArrs knows how an avistaz site signs in, and where says where to find the PID`)
 		}
 	} else if c.SignIn.Type != "key" && (c.SignIn.Type != "none" || c.Uses == "unit3d") {
 		bad("sign_in.type: a %s site takes a key", c.Uses)

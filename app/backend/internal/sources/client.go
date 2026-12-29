@@ -45,6 +45,7 @@ type Error struct {
 	// whether it named the wait (Retry-After); the test line shows both.
 	reason   string
 	waitSaid bool
+	page     bool // a web page was the answer
 }
 
 // Error describes the failure without the URL.
@@ -325,7 +326,7 @@ func (c *Client) sendOnce(ctx context.Context, method, raw string, payload []byt
 	}
 	out, err := c.judge(req, resp, body)
 	app := ""
-	if !siteFeedPath(req.URL.Path) {
+	if !siteFeedPath(req.URL.Path) && !strings.Contains(req.URL.Path, avistazAPI) {
 		app = map[string]string{"prowlarr": "Prowlarr", "jackett": "Jackett"}[doctor.Who(resp.Header, body)]
 	}
 	if app == "" {
@@ -366,7 +367,7 @@ func (c *Client) judge(req *http.Request, resp *http.Response, body []byte) ([]b
 	case resp.StatusCode == http.StatusBadRequest && doctor.Answer(resp.StatusCode, body) != nil:
 		return nil, &Error{Kind: KindDown, Msg: resp.Status, cause: doctor.Answer(resp.StatusCode, body)}
 	case resp.StatusCode != http.StatusOK:
-		return nil, &Error{Kind: KindBroken, Msg: resp.Status, reason: jsonReason(body)}
+		return nil, &Error{Kind: KindBroken, Msg: resp.Status, reason: jsonReason(body), page: strings.Contains(strings.ToLower(string(body[:min(len(body), 4096)])), "<html")}
 	}
 	if err := feedError(body); err != nil {
 		var se *Error

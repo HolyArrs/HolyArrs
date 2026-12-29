@@ -263,7 +263,7 @@ export function switchFormat(f: SourceForm, to: SourceForm['format']): void {
 	f.format = to;
 }
 
-// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed a UNIT3D tracker or an AvistaZ site, also one picked by name.
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed, a UNIT3D tracker or an AvistaZ site, also one picked by name.
 export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
 	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab', 'avistaz'].includes(siteByID(f.site)?.uses ?? '')));
 }

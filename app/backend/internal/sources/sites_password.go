@@ -182,6 +182,9 @@ func (c *Client) passwordSearch(ctx context.Context, card *cards.Card, base stri
 	switch {
 	case loginRefused(err):
 		l.stop(ctx)
+		if why := c.siteWords(withoutSession(siteReason(err), cookie)); why != "" {
+			return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " refused the sign-in: " + why}
+		}
 		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " signed HolyArrs in but still asks to sign in"}
 	case err == nil:
 		state.mark(false)

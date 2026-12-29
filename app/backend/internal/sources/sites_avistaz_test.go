@@ -37,6 +37,8 @@ type tokenSite struct {
 	forget  bool
 	said    string
 	cookies int
+	// answer, when set, is a whole answer of its own to a search.
+	answer func(w http.ResponseWriter)
 }
 
 func (s *tokenSite) set(f func()) { s.mu.Lock(); f(); s.mu.Unlock() }
@@ -66,6 +68,10 @@ func (s *tokenSite) serve(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		s.asked = append(s.asked, r.URL.Query())
+		if s.answer != nil {
+			s.answer(w)
+			return
+		}
 		out := s.list(r.URL.Query())
 		if out == "" {
 			w.WriteHeader(http.StatusNotFound)
@@ -229,6 +235,8 @@ func TestAvistazOddRows(t *testing.T) {
 	got, err := parseAvistaz("TokenSite", []byte(`{"data":[
 		{"file_name":"","release_title":"By Title 2020","download":"https://x.test/1","movie_tv":[],"audio":null,"seed":null,"download_multiply":null,"created_at_iso":"soon","info_hash":"zz"},
 		{"file_name":"No link"},
+		{"file_name":2020,"download":["x"]},
+		"no row",
 		{"file_name":"Half 2020","download":"https://x.test/2","movie_tv":{"imdb":null},"audio":{"a":1},"seed":"5","download_multiply":"0.5","file_size":1.5e9}]}`))
 	if err != nil || len(got) != 2 {
 		t.Fatal(got, err)
@@ -242,7 +250,7 @@ func TestAvistazOddRows(t *testing.T) {
 	if got, err := parseAvistaz("TokenSite", []byte(`{"data":[]}`)); err != nil || len(got) != 0 {
 		t.Fatal(got, err)
 	}
-	for body, want := range map[string]string{`{"message":"Site closed"}`: "TokenSite says: Site closed", `<html>hi</html>`: "not its result list", ``: "not its result list", `{"data":{}}`: "not its result list"} {
+	for body, want := range map[string]string{`{"message":"Site closed"}`: "TokenSite says: Site closed", `<html>hi</html>`: "not its result list", ``: "not its result list", `{"data":{}}`: "not its result list", `{"data":[1,2]}`: "not its result list"} {
 		if _, err := parseAvistaz("TokenSite", []byte(body)); !isKind(err, KindBroken) || !strings.Contains(err.Error(), want) {
 			t.Fatalf("%s: %v", body, err)
 		}
@@ -274,7 +282,7 @@ func TestAvistazAsks(t *testing.T) {
 		"first, by name":  {named(show(1, "5")), []string{"search=Some+Drama+S01E05&type=2", "search=Some+Drama+E05&type=2"}},
 		"first, a pack":   {show(1, ""), []string{"imdb=tt0012345&search=S01&type=2", "search=Some+Drama+S01&type=2"}},
 		"later pack":      {show(2, ""), []string{"imdb=tt0012345&search=S02&type=2", "search=Some+Drama+S02&type=2"}},
-		"special":         {show(0, "2"), []string{"imdb=tt0012345&type=2", "search=Some+Drama&type=2"}},
+		"special":         {show(0, "2"), []string{"imdb=tt0012345&search=S00E02&type=2", "imdb=tt0012345&type=2", "search=Some+Drama&type=2"}},
 		"nameless":        {Query{Title: "", TV: true, Season: 1, Episode: "2"}, nil},
 		"daily":           {show(2024, "05/12"), []string{"search=Some+Drama+2024+05+12&type=2"}},
 		"by other number": {Query{Title: "Some Drama", TV: true, TVDB: 6, Season: 3, Episode: "4", Words: "88"}, []string{"search=Some+Drama+88&type=2"}},
@@ -291,7 +299,8 @@ func TestAvistazAsks(t *testing.T) {
 				}
 				return
 			}
-			if err != nil || len(items) != 0 {
+			// A site whose whole newest list is not there is at another address.
+			if whole := c.want[0] == "type=0"; len(items) != 0 || whole != isKind(err, KindBroken) || !whole && err != nil {
 				t.Fatal(items, err)
 			}
 			var got []string
@@ -331,18 +340,77 @@ func TestAvistazStopsWhenFound(t *testing.T) {
 	}
 }
 
-// The extra asks leave most of the hourly limit to other searches.
-func TestAvistazExtraAsksKeepTheLimit(t *testing.T) {
+// Every way to ask belongs to the search, also late in a busy hour. A search
+// the limit cuts short says so and never "nothing found".
+func TestAvistazBusyHour(t *testing.T) {
 	g, s := avistazRig(t)
 	if err := g.search(); err != nil {
 		t.Fatal(err)
 	}
 	s.set(func() { s.asked = nil; s.list = func(url.Values) string { return "" } })
 	c := g.client(false)
-	c.cfg.PerWindow = 7
-	if _, err := c.Search(context.Background(), Query{Title: "Some Drama", TV: true, IMDb: "12345", Season: 1, Episode: "5"}); err != nil || len(s.asked) != 2 {
-		t.Fatal(err, s.asked)
+	c.cfg.PerWindow = 100
+	q := Query{Title: "Some Drama", TV: true, IMDb: "12345", Season: 1, Episode: "5"}
+	for range 33 {
+		if _, err := c.Search(context.Background(), q); err != nil {
+			t.Fatal(err)
+		}
 	}
+	if len(s.asked) != 99 {
+		t.Fatalf("%d asks for 33 searches", len(s.asked))
+	}
+	if _, err := c.Search(context.Background(), q); !isKind(err, KindRateLimited) {
+		t.Fatalf("cut short: %v", err)
+	}
+}
+
+// Only the site's own "nothing found" is an empty answer. A moved search
+// address is a fault, on a web page or for the whole newest list.
+func TestAvistazWrongAddressIsNoEmptyAnswer(t *testing.T) {
+	g, s := avistazRig(t)
+	page := func(w http.ResponseWriter) {
+		w.WriteHeader(http.StatusNotFound)
+		fmt.Fprint(w, "<!DOCTYPE html>\n<html><title>Page not found</title></html>")
+	}
+	s.set(func() { s.answer = page })
+	if err := g.search(); !isKind(err, KindBroken) {
+		t.Fatalf("a web page: %v", err)
+	}
+	s.set(func() { s.answer = func(w http.ResponseWriter) { w.WriteHeader(http.StatusNotFound) } })
+	if err := g.search(); err != nil {
+		t.Fatalf("an empty 404: %v", err)
+	}
+	if a := g.test(""); a.OK {
+		t.Fatalf("Test says a site without a newest list works: %+v", a)
+	}
+}
+
+// The site's API paths hold the word "jackett"; an answer that repeats one is
+// not taken for that app.
+func TestAvistazAnswerNamingItsPath(t *testing.T) {
+	for _, status := range []int{http.StatusNotFound, http.StatusInternalServerError} {
+		g, s := avistazRig(t)
+		s.set(func() { s.status = status; s.said = "The route api/v1/jackett/auth could not be found." })
+		if a := g.test(""); a.OK || strings.Contains(a.Text, "Jackett") {
+			t.Fatalf("%d: %+v", status, a)
+		}
+	}
+}
+
+// A search refused right after a good sign-in says the site's reason too.
+func TestAvistazSearchRefusedSaysWhy(t *testing.T) {
+	g, s := avistazRig(t)
+	s.set(func() {
+		s.answer = func(w http.ResponseWriter) {
+			w.WriteHeader(http.StatusForbidden)
+			fmt.Fprintf(w, `{"message":"Your rank is too low %s made-up-session-1"}`, madeUpPin)
+		}
+	})
+	err := g.search()
+	if !loginRefused(err) || !strings.Contains(err.Error(), "TokenSite refused the sign-in: Your rank is too low") {
+		t.Fatal(err)
+	}
+	g.clean(err.Error())
 }
 
 // A cookie can't sign in to a token API, so it is neither offered nor taken.
