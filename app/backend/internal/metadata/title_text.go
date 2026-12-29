@@ -585,6 +585,10 @@ func KeptNames(ctx context.Context, p Provider, refs [][2]string, lang string) m
 // SeasonTexter reads a season's episode texts in an app language.
 type SeasonTexter interface {
 	SeasonText(ctx context.Context, tmdbID string, season int, lang string) (map[int]TitleText, error)
+}
+
+// SeasonNamer reads a season's episode names with their air days.
+type SeasonNamer interface {
 	SeasonNames(ctx context.Context, tmdbID string, season int, lang string) ([]SeasonName, error)
 }
 

@@ -173,7 +173,11 @@ func buildHandlers(s services) *handlers {
 	}
 	mediafiles.EpisodeDater = func(tmdbID string, season int, lang string) (out []mediafiles.DatedName) {
 		askSeason(fmt.Sprint(tmdbID, "|", season, "|", lang, "|dated"), func(ctx context.Context, st metadata.SeasonTexter) error {
-			names, err := st.SeasonNames(ctx, tmdbID, season, lang)
+			sn, ok := st.(metadata.SeasonNamer)
+			if !ok {
+				return nil
+			}
+			names, err := sn.SeasonNames(ctx, tmdbID, season, lang)
 			for _, x := range names {
 				out = append(out, mediafiles.DatedName(x))
 			}
