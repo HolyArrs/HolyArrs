@@ -56,7 +56,7 @@ func siteCard(id string) *cards.Card {
 }
 
 // Sites lists the sites that can be added now, in the order the add form
-// shows them: the generic ones, then the card list by name.
+// shows them: by name.
 func Sites() []Site {
 	all := cards.Current()
 	out := make([]Site, 0, len(all)+len(genericSites))
@@ -69,7 +69,7 @@ func Sites() []Site {
 			out = append(out, s)
 		}
 	}
-	slices.SortFunc(out[len(genericSites):], func(a, b Site) int {
+	slices.SortFunc(out, func(a, b Site) int {
 		if n := strings.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)); n != 0 {
 			return n
 		}

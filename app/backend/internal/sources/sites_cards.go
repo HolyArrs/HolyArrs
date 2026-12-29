@@ -157,12 +157,10 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 	return slices.DeleteFunc(items, func(it Item) bool { return it.IMDb != "" && it.IMDb != wanted }), err
 }
 
-// notThisKey says whether the saved secret is something other than the key
-// the site's card asks for now, so it must not be sent as one: a Source saved
-// to use a browser cookie, or, where a user id goes beside the key, a whole
-// cookie or "u=..;tp=.." line.
-func notThisKey(card *cards.Card, login, secret string) bool {
-	return card != nil && card.SignIn.Type == "key" && (login == "cookie" || card.SignIn.User != "" && strings.ContainsAny(secret, "=;"))
+// notThisKey says whether the saved secret is a browser cookie where the
+// site's card asks for a key now, so it must not be sent as one.
+func notThisKey(card *cards.Card, login string) bool {
+	return card != nil && card.SignIn.Type == "key" && login == "cookie"
 }
 
 // cardAsk asks the site once, signed in with secret: its key or its cookie.
@@ -171,8 +169,7 @@ func (c *Client) cardAsk(ctx context.Context, card *cards.Card, base string, q Q
 		return c.avistazAsk(ctx, card, base, q, secret)
 	}
 	cookieSite := card.SignIn.Type == "cookie" || card.SignIn.Type == "password"
-	if c.cfg.SiteLogin == "cookie" && card.SignIn.Type == "key" {
-		// Saved with a browser cookie, which must not go where a key goes.
+	if notThisKey(card, c.cfg.SiteLogin) {
 		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " now signs in with your " + cmp.Or(card.SignIn.Name, "API key") + ": remove this Source and add the site again"}
 	}
 	missing, refused := cardSignIn(card, c.cfg.Login == nil)

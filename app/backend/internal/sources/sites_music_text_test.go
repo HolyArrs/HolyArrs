@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -114,7 +115,7 @@ func TestBuiltInSitesMusicSearchText(t *testing.T) {
 		} {
 			all, err := askedOf(t, id, c.q)
 			if slices.Contains(titleSites, id) && musicText(c.q.Artist+" "+c.q.Album) == "" {
-				if all != "" || err != nil {
+				if all != "" || err != nil && !errors.Is(err, ErrNothingToSearch) {
 					t.Errorf("%s, %q %q: asked %q (err %v), want nothing", id, c.q.Artist, c.q.Album, all, err)
 				}
 				continue

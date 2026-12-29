@@ -201,7 +201,7 @@ func Change(ctx context.Context, s *database.Store, v *secrets.Vault, id int64, 
 	if src.SecretRef != nil && key == "" && !in.ClearKey && hostOf(src.URL) != hostOf(old.URL) {
 		return old, ErrKeyAgain
 	}
-	if src.SecretRef != nil && key == "" && !in.ClearKey && passwordLogin(src) != passwordLogin(old) {
+	if src.SecretRef != nil && key == "" && !in.ClearKey && (passwordLogin(src) != passwordLogin(old) || otherSecretWay(old, src)) {
 		return old, ErrLoginAgain
 	}
 	// The stored proxy address has no password, so a changed scheme, name or host needs it typed again.
@@ -353,7 +353,7 @@ func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config
 			// The site's card asks for something else now; the password is not that.
 			cfg.APIKey = ""
 		}
-		if src.Format == "site" && notThisKey(siteCard(cfg.Site), cfg.SiteLogin, cfg.APIKey) {
+		if src.Format == "site" && notThisKey(siteCard(cfg.Site), cfg.SiteLogin) {
 			cfg.APIKey = ""
 		}
 	}

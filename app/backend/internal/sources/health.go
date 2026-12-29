@@ -118,7 +118,7 @@ func HealthOf(src domain.Source) Health {
 	case src.State == "disabled":
 		return Health{State: StateDisabled, Text: "Paused by you. HolyArrs does not use it until you resume it."}
 	case siteMissing(src):
-		return Health{State: StateUnreachable, Text: blockText[noCard()], Reason: "down", Block: noCard()}
+		return Health{State: StateUnreachable, Text: blockText[noCard()], Reason: reasonWord[KindDown], Block: noCard()}
 	case src.State == "paused" && src.PauseReason != nil && *src.PauseReason == KindLoginRefused:
 		return Health{State: StateAuthFailed, Text: doctor.Line(doctor.Auth), Until: src.PausedUntil, Reason: "key", Cause: string(doctor.Auth)}
 	case src.State == "paused":

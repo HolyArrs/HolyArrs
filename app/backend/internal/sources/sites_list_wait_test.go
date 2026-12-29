@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -15,7 +16,7 @@ import (
 
 // A secret saved for another way of signing in is never sent as a key: a
 // browser cookie (also after a backup restore or an import brought the old
-// pair back), or a whole cookie line where a user id goes beside the key.
+// pair back), or a whole line where a user id is missing beside the key.
 func TestSecretIsNeverSentTheWrongWay(t *testing.T) {
 	t.Parallel()
 	var mu sync.Mutex
@@ -32,7 +33,6 @@ func TestSecretIsNeverSentTheWrongWay(t *testing.T) {
 	}{
 		{"cookie", "5", "uid=1; pass=topsecret"},
 		{"cookie", "5", "topsecretbare"},
-		{"", "5", "uid=1; pass=topsecret"},
 		{"", "", "u=5;tp=topsecret"},
 		{"", "", "topsecretbare"},
 	} {
@@ -62,22 +62,49 @@ func TestSecretIsNeverSentTheWrongWay(t *testing.T) {
 	}
 }
 
-// Until the site list arrives a saved Source says so and nothing is held
-// against it; when it arrives the Source is as before.
+// A saved Source says why while there is no list (a new install) or the saved
+// one lacks its site (an upgrade from 1.4.20), and nothing is held against it.
+// When the list arrives it searches, and still does after a restart offline.
 func TestSourceWaitsForTheSiteList(t *testing.T) {
-	src := domain.Source{Format: "site", State: "enabled", Extra: map[string]string{extraSiteKind: "not-there-yet"}}
-	h := HealthOf(src)
-	if h.State != StateUnreachable || h.Block != BlockSiteGone {
-		t.Fatalf("%+v", h)
+	ctx := context.Background()
+	var calls atomic.Int32
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		_, _ = w.Write([]byte(`[]`))
+	}))
+	t.Cleanup(site.Close)
+	src := domain.Source{URL: site.URL, Format: "site", State: "enabled", Extra: map[string]string{extraSiteKind: "thepiratebay"}}
+	search := func() error {
+		_, err := New(Config{URL: site.URL, Format: "site", Site: "thepiratebay", Protocol: "torrent", AllowLocal: true}).Search(ctx, Query{Title: "x"})
+		return err
 	}
-	_, err := New(Config{Format: "site", Site: "not-there-yet", Protocol: "torrent"}).Search(context.Background(), Query{Title: "x"})
-	if !noRequest(err) {
-		t.Fatalf("%v", err)
+	waits := func(block string) {
+		t.Helper()
+		err := search()
+		if h := HealthOf(src); h.State != StateUnreachable || h.Block != block || h.Text != blockText[block] || !noRequest(err) || calls.Load() != 0 {
+			t.Fatalf("want %s: %+v, %v, %d requests", block, h, err, calls.Load())
+		}
 	}
-	card := *testCard(t, "knaben")
-	card.ID = "not-there-yet"
-	defer cards.UseForTest(map[string]*cards.Card{card.ID: &card})()
-	if h := HealthOf(src); h.State != StateWorking {
-		t.Fatalf("after the list: %+v", h)
+	r, u := newListRig(t)
+	restart := cards.EmptyForTest()
+	defer restart()
+	waits(BlockNoList)
+	// The list saved by 1.4.20 lacks the sites that were written into the app.
+	r.put("thepiratebay limetorrents tokyotoshokan bangumimoe torrentdownload 1337x torrent9 bigfangroup iptorrents iptorrents-cookie")
+	if err := u.Check(ctx); err != nil {
+		t.Fatal(err)
+	}
+	waits(BlockSiteGone)
+	r.put("")
+	if err := u.Check(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := search(); err != nil || calls.Load() == 0 || HealthOf(src).State != StateWorking {
+		t.Fatalf("with the list: %v", err)
+	}
+	cards.EmptyForTest()
+	(&cards.Updater{Dir: u.Dir, Keys: u.Keys}).Load()
+	if err := search(); err != nil || HealthOf(src).State != StateWorking {
+		t.Fatalf("after a restart with no network: %v", err)
 	}
 }

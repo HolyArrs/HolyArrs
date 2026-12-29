@@ -126,7 +126,7 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 	}
 	r.put("immortalseed hd-space iptorrents",
 		reCard("zeta", "zeta"), strings.Replace(reCard("cookiesite", "CookieSite"), `"languages":["en"]`, `"languages":["pl","en","pl"]`, 1),
-		reCard("iptorrents", "Not IPTorrents"), reCard("unit3d", "Not UNIT3D"),
+		reCard("iptorrents", "New IPTorrents"), reCard("unit3d", "Not UNIT3D"),
 		strings.Replace(reCard("readsonly", "Books"), `"kinds":["movie","tv","music"]`, `"kinds":["book"]`, 1),
 		strings.Replace(reCard("mixed", "Mixed"), `"kinds":["movie","tv","music"]`, `"kinds":["movie","book"]`, 1),
 		strings.Replace(reCard("athome", "At Home"), `https://cookiesite.test`, `https://192.168.1.10`, 1))
@@ -134,10 +134,10 @@ func TestNewSiteComesAndGoes(t *testing.T) {
 		t.Fatal(err)
 	}
 	ids, by := r.sites("/api/v1/sources/sites")
-	want, got := append(slices.Clone(before), "athome", "cookiesite", "mixed", "zeta"), slices.Clone(ids)
+	want, got := append(slices.Clone(before), "athome", "cookiesite", "iptorrents", "mixed", "zeta"), slices.Clone(ids)
 	slices.Sort(want)
 	slices.Sort(got)
-	if ids[0] != "unit3d" || !slices.Equal(got, want) {
+	if !slices.Equal(got, want) {
 		t.Fatalf("sites\n%v\nwant\n%v", got, want)
 	}
 	if by["unit3d"].SignIn != "key" || by["unit3d"].Name != "UNIT3D" || siteCard("unit3d") != nil {

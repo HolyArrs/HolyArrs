@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -144,6 +144,22 @@
 		}
 		firstSite();
 	}
+	// Refresh while the list is missing.
+	let fetching = $state(false);
+	let fetchError = $state('');
+	async function fetchSites() {
+		fetching = true;
+		fetchError = '';
+		try {
+			await loadSites(true);
+			// The form stood on the only type there was; go to a site now.
+			if (!noSiteList() && form.site === 'unit3d' && !form.url && !form.api_key) pickSite(form, siteList.sites![0].id);
+		} catch (e) {
+			fetchError = message(e);
+		} finally {
+			fetching = false;
+		}
+	}
 	// The site a link from Add-ons asked for.
 	let wanted = '';
 	function firstSite() {
@@ -186,10 +202,10 @@
 	// keySite is the list's entry for this Source: its own words for the key.
 	const keySite = $derived(keySiteOf(form));
 	const siteNeedsUser = $derived(asksUser(form.site));
-	// A cookie site signs in only with the browser cookie, as IPTorrents can.
+	// A cookie site signs in only with the browser cookie, as a password site also can.
 	const sitePassword = $derived(passwordSite(form.site));
 	const siteTrades = $derived(tokenSite(form.site));
-	const siteCookie = $derived(cookieSite(form.site) || ((siteNeedsUser || sitePassword) && form.site_login === 'cookie'));
+	const siteCookie = $derived(cookieSite(form.site) || (sitePassword && form.site_login === 'cookie'));
 	// The other way to sign in needs its own secret, so the saved one doesn't stand in for it.
 	function changeLogin(v: string) {
 		form.site_login = v === 'cookie' ? 'cookie' : 'passkey';
@@ -326,6 +342,11 @@
 							{#if form.site && !siteByID(form.site)}<option value={form.site}>{form.site}</option>{/if}
 						</select>
 						{#if siteList.facts[form.site]?.experimental}<span class="hint" id="so-site-hint" data-testid="so-experimental">{t('sources.sites.experimentalTip')}</span>{/if}
+						{#if isNew && noSiteList()}
+							<!-- No list yet: say so, and let the person ask for it now. -->
+							<p class="hint" role="status" data-testid="so-no-list">{t('sources.sites.noList')} <Button size="sm" variant="secondary" type="button" busy={fetching} onclick={fetchSites}>{t('sources.sites.noListRefresh')}</Button></p>
+							{#if fetchError}<p class="form-error" role="alert">{fetchError}</p>{/if}
+						{/if}
 						{#if sitesError && !siteList.sites}<p class="form-error" role="alert">{sitesError} <Button size="sm" variant="secondary" type="button" onclick={readSites}>{t('ui.loadError.tryAgain')}</Button></p>{/if}
 					</Field>
 				{:else}
@@ -343,14 +364,6 @@
 				</span>
 			</Field>
 			{#if form.format === 'site'}
-				{#if siteNeedsUser && isNew}
-					<Field id="so-login" label={t('settings.sources.siteLoginLabel')}>
-						<select id="so-login" class="input" bind:value={form.site_login} data-testid="so-login">
-							<option value="passkey">{t('settings.sources.siteLoginPasskey')}</option>
-							<option value="cookie">{t('settings.sources.siteLoginCookie')}</option>
-						</select>
-					</Field>
-				{/if}
 				{#if sitePassword && !siteTrades}
 					<Field id="so-login" label={t('settings.sources.siteLoginLabel')}>
 						<select id="so-login" class="input" value={form.site_login} onchange={(e) => changeLogin(e.currentTarget.value)} data-testid="so-login">

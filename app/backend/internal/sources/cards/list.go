@@ -55,3 +55,12 @@ func UseForTest(m map[string]*Card) (restore func()) {
 	old := current.Swap(&all)
 	return func() { current.Store(old) }
 }
+
+// EmptyForTest is a new install with no list, until the returned func is called.
+func EmptyForTest() (restore func()) {
+	old, n := current.Swap(nil), currentCounter.Swap(0)
+	return func() {
+		current.Store(old)
+		currentCounter.Store(n)
+	}
+}

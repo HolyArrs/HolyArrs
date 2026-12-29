@@ -59,7 +59,11 @@ func fillSite(in Input, src *domain.Source, site Site, isNew bool) error {
 	if in.SiteLogin != nil {
 		switch strings.TrimSpace(*in.SiteLogin) {
 		case "", "passkey", "password":
-			delete(src.Extra, extraSiteLogin)
+			// On a key site "cookie" says what the saved secret is, so it
+			// stays until a key replaces it (saveSignInTx).
+			if site.SignIn != "key" || src.Extra[extraSiteLogin] != "cookie" {
+				delete(src.Extra, extraSiteLogin)
+			}
 			if site.SignIn == "password" {
 				src.Extra[extraSiteLogin] = "password"
 			}
@@ -131,11 +135,30 @@ func siteSecret(in Input, src domain.Source) string {
 	return in.SiteSecret
 }
 
+// secretWay is what a Source's saved secret is: a key, a password or a
+// browser cookie; "" when its site has no card to tell.
+func secretWay(src domain.Source) string {
+	if src.Format != "site" {
+		return "key"
+	}
+	if src.Extra[extraSiteLogin] == "cookie" {
+		return "cookie"
+	}
+	site, _ := SiteByID(src.Extra[extraSiteKind])
+	return site.SignIn
+}
+
+// otherSecretWay says whether a save moves a Source to another kind of feed or
+// site that takes a different secret.
+func otherSecretWay(old, src domain.Source) bool {
+	return (old.Format != src.Format || old.Extra[extraSiteKind] != src.Extra[extraSiteKind]) && secretWay(old) != secretWay(src)
+}
+
 // saveSignInTx saves the second secret, and drops the session when anything it
 // was made with changed: the next search or Test signs in anew.
 func saveSignInTx(ctx context.Context, tx *sql.Tx, v *secrets.Vault, in Input, old domain.Source, src *domain.Source, key string, by domain.Actor) error {
-	if card := siteCard(src.Extra[extraSiteKind]); key != "" && card != nil && card.SignIn.Type == "key" {
-		delete(src.Extra, extraSiteLogin) // a key was typed now
+	if card := siteCard(src.Extra[extraSiteKind]); (key != "" || in.ClearKey) && card != nil && card.SignIn.Type == "key" {
+		delete(src.Extra, extraSiteLogin) // a key was typed now, or none is kept
 	}
 	if (key != "" || in.ClearKey) && !takesPassword(*src) && src.Extra[extraSiteLogin] == "password" {
 		delete(src.Extra, extraSiteLogin) // what is saved now is a key or a cookie

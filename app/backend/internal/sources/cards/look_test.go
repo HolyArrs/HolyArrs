@@ -96,6 +96,8 @@ func TestOpenedLooksOnceAndNeverWaits(t *testing.T) {
 func TestOpenedStaysQuietWhenItMay(t *testing.T) {
 	u, hits := lookRig(t, withCards(t, counterOf(bundle)+1, good), 0)
 	u.On = func() bool { return false }
+	// With no list, opening the page looks also with updates off.
+	defer UseForTest(shipped(t))()
 	u.Opened(context.Background())
 	t.Setenv(outbound.EnvOffline, "on")
 	u.Opened(context.Background())
