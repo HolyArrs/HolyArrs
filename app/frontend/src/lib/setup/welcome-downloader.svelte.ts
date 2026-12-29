@@ -10,7 +10,7 @@ export function createWelcomeDownloader(ctx: any) {
 	let dl = $state<DownloaderForm>(emptyForm());
 	// Every connected downloader, each with its last test answer; the form shows when there is none yet or the owner adds another.
 	let dlList = $state<DownloaderView[]>([]);
-	let dlTests = $state<Record<number, { ok: boolean; text: string }>>({});
+	let dlTests = $state<Record<number, { ok: boolean; text: string; paused?: boolean }>>({});
 	let dlAdding = $state(false);
 	// The old app each Downloader came from ("sonarr"), by id, when an import brought it.
 	// Kept for this tab, so a reload of the step still says where each came from.
@@ -41,8 +41,17 @@ export function createWelcomeDownloader(ctx: any) {
 		keep(HIDDEN_KEY, hidden);
 	}
 	// A key pasted on a brought row: the row shows the new test answer.
-	function keySaved(id: number, r: { ok: boolean; text: string }) {
+	function keySaved(id: number, r: { ok: boolean; text: string; paused?: boolean }) {
 		dlTests = { ...dlTests, [id]: r };
+	}
+	async function resumeDl(id: number) {
+		ctx.error = '';
+		try {
+			await api.post(`/downloaders/${id}/resume`);
+			dlTests = { ...dlTests, [id]: { ...dlTests[id], paused: false } };
+		} catch (err) {
+			ctx.error = message(err);
+		}
 	}
 	// The downloader being edited (its form is open), or null when adding a new one.
 	let dlEditing = $state<number | null>(null);
@@ -100,9 +109,8 @@ export function createWelcomeDownloader(ctx: any) {
 	async function testDl(id: number) {
 		try {
 			const t = await api.post<{ ok: boolean; text: string; health?: { state: string } }>(`/downloaders/${id}/test`);
-			dlTests = { ...dlTests, [id]: { ok: t.ok, text: t.ok ? t.text : reachWords(t.text) } };
-			// One the old apps used comes over paused; it answers, so it is connected.
-			if (t.ok && found[id] && t.health?.state === 'paused') await api.post(`/downloaders/${id}/resume`).catch(() => {});
+			// One the old apps used comes over paused and stays so until Resume.
+			dlTests = { ...dlTests, [id]: { ok: t.ok, text: t.ok ? t.text : reachWords(t.text), paused: t.health?.state === 'paused' } };
 		} catch (err) {
 			dlTests = { ...dlTests, [id]: { ok: false, text: reachWords(message(err)) } };
 		}
@@ -146,7 +154,7 @@ export function createWelcomeDownloader(ctx: any) {
 			const v = editing != null ? await api.put<DownloaderView>(`/downloaders/${editing}`, body) : await api.post<DownloaderView>('/downloaders', body);
 			if (editing != null) dlList = dlList.map((x) => (x.id === v.id ? v : x));
 			// Only a downloader that answers becomes a row; a new one that does not is taken back and the form stays.
-			const t = await api.post<{ ok: boolean; text: string }>(`/downloaders/${v.id}/test`).catch((err) => ({ ok: false, text: message(err) }));
+			const t = await api.post<{ ok: boolean; text: string; health?: { state: string } }>(`/downloaders/${v.id}/test`).catch((err) => ({ ok: false, text: message(err), health: undefined }));
 			if (!t.ok) {
 				if (editing == null) await api.del(`/downloaders/${v.id}`).catch(() => {});
 				else dlEditing = v.id;
@@ -154,7 +162,7 @@ export function createWelcomeDownloader(ctx: any) {
 				if (!askSignIn(words)) dlError = words;
 				return;
 			}
-			dlTests = { ...dlTests, [v.id]: { ok: t.ok, text: t.text } };
+			dlTests = { ...dlTests, [v.id]: { ok: t.ok, text: t.text, paused: t.health?.state === 'paused' } };
 			if (editing == null) dlList = [...dlList, v];
 			resetForm();
 		} catch (err) {
@@ -230,6 +238,7 @@ export function createWelcomeDownloader(ctx: any) {
 		get typed() { return typed; },
 		connectTyped,
 		editDl,
+		resumeDl,
 		removeDl,
 		get found() { return found; },
 		get hidden() { return hidden; },

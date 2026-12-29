@@ -758,6 +758,7 @@ errorCode
 errorDescription
 errorMessage
 error_code
+error_from
 error_kind
 error_string
 errors
@@ -828,8 +829,8 @@ file_missing_kept
 file_name
 file_path
 file_pattern
-file_stats
 file_rules
+file_stats
 file_url
 file_versions
 filelist
@@ -899,6 +900,7 @@ four_k
 four_k_library_folder_id
 four_k_pick_rules_id
 fps
+free
 free_bytes
 free_space
 free_space_on_disk
@@ -1159,7 +1161,9 @@ keep_up_to_date
 kept
 kept_roots
 key
+key_name
 key_set
+key_where
 keys
 keywords
 kicker
@@ -1505,6 +1509,7 @@ nameMax
 nameTranslations
 name_en
 name_shows_audio
+named_site
 names
 naming
 naming_id
@@ -2679,6 +2684,7 @@ userinfo_endpoint
 username
 users
 uses
+utc_offset
 uuid
 v
 value
@@ -2727,7 +2733,9 @@ warmed
 warning
 warnings
 was_admin
+was_local
 was_owner
+was_user
 wasted
 watch_folders
 watch_history

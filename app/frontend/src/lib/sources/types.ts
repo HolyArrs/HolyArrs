@@ -65,6 +65,8 @@ export interface SourceView {
 	format: 'torznab' | 'newznab' | 'rss' | 'bridge' | 'site';
 	site?: string;
 	// site_user is the person's user id on a built-in site that asks for one beside the key.
+	// named_site is the site from the list this Source was added as.
+	named_site?: string;
 	site_user?: string;
 	// site_login is 'cookie' when the Source signs in with a browser cookie.
 	site_login?: string;

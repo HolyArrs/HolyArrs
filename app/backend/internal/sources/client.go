@@ -86,6 +86,8 @@ type Config struct {
 	PathKeys []string
 	// Site names the built-in site a site-format Source reads (see sites.go).
 	Site string
+	// Named is set for a site whose card only names a reader.
+	Named bool
 	// SiteUser is the person's user id on that site, for a site that asks for one beside the key.
 	SiteUser string
 	// SiteLogin is how the Source signs in to that site: "cookie", or empty for user id + passkey.
@@ -106,6 +108,8 @@ type Client struct {
 	last time.Time
 	hits []time.Time
 	caps *Caps
+	// wordsUntil is how long caps is only the words fallback of searchCaps; zero when the Source told them.
+	wordsUntil time.Time
 	// pass is, per host, what a bot-check solver's browser got past the check with.
 	pass map[string]*clearance
 	// nyaaRecent holds Nyaa's latest search answers, by address.
@@ -463,7 +467,7 @@ func (c *Client) capsWith(ctx context.Context, observer func(string, time.Durati
 		}
 	}
 	c.mu.Lock()
-	c.caps = &caps
+	c.caps, c.wordsUntil = &caps, time.Time{}
 	c.mu.Unlock()
 	return caps, nil
 }
@@ -529,6 +533,10 @@ type Item struct {
 	Published    time.Time
 	InfoHash     string
 	Files        int
+	// Fake says why the listing cannot be true, once that is known; see refuseFake.
+	Fake string
+	// MagnetName is the name in the magnet of a Source that links to a download address.
+	MagnetName string
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -593,7 +601,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 		}
 		named := false
 		if caps.Supports("music", "artist") {
-			v.Set("artist", q.Artist)
+			if q.Artist != "" {
+				v.Set("artist", q.Artist)
+			}
 			named = true
 		}
 		if q.Album != "" && caps.Supports("music", "album") {
@@ -699,7 +709,7 @@ func (c *Client) items(body []byte) ([]Item, error) {
 	for n := range items {
 		items[n].Link = fullLink(c.cfg.URL, c.cfg.Format, items[n].Link)
 	}
-	return items, nil
+	return markSameSize(items), nil
 }
 
 // fullLink completes a link that names no server from its Source's address.
@@ -773,7 +783,8 @@ func (c *Client) Test(ctx context.Context) (int, error) {
 	if c.cfg.Format == "site" {
 		return c.siteTest(ctx)
 	}
-	if c.cfg.Format == "rss" {
+	// A named site's caps answer without a key, so its Test reads the newest list.
+	if c.cfg.Format == "rss" || c.cfg.Named {
 		items, err := c.Feed(ctx, nil)
 		return len(items), err
 	}

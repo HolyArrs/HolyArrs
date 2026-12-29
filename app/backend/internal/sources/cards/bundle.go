@@ -50,11 +50,16 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 		var head struct {
 			ID     string `json:"id"`
 			Format int    `json:"format"`
+			Uses   string `json:"uses"`
 		}
 		if json.Unmarshal(one, &head) == nil && head.Format > Version {
 			continue
 		}
-		c, err := Parse(one)
+		// On a card that only names a type, a key this version doesn't know is
+		// left out, not the whole site: a later version can add one. On a card
+		// with its own reader it could change what a value means, so that card
+		// is skipped.
+		c, err := parse(one, head.Uses == "")
 		if err != nil {
 			log.Printf("site cards: %s: %v", head.ID, err)
 			continue
@@ -66,4 +71,17 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 		out[c.ID] = c
 	}
 	return out, nil
+}
+
+// UseForTest puts m over the built-in cards until the returned func is called.
+func UseForTest(m map[string]*Card) (restore func()) {
+	all := map[string]*Card{}
+	for id, c := range Builtin() {
+		all[id] = c
+	}
+	for id, c := range m {
+		all[id] = c
+	}
+	old := current.Swap(&all)
+	return func() { current.Store(old) }
 }

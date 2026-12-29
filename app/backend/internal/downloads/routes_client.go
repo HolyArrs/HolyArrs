@@ -256,7 +256,9 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 	for _, d := range ds {
 		h := strings.ToLower(d.ExternalID)
 		if d.State == "cleaned" || d.State == "vanished" {
-			if hidesClientCopy(d, now) {
+			// A job the client took after the removal is one added again.
+			again := d.RemovalPending == nil && rows[at[h]].StartedAt != nil && rows[at[h]].StartedAt.After(cleanedAt(d))
+			if hidesClientCopy(d, now) && !again {
 				hiding[h] = true
 			}
 		} else {

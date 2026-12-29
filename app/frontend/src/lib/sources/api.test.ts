@@ -273,6 +273,28 @@ describe('a site that comes with a newer list', () => {
 });
 
 describe('freeleech only', () => {
+	it('adds a site its card names as a type HolyArrs reads (#3373)', async () => {
+		const { feedOnly, freeleechKnown, pickSite } = await import('./api.ts');
+		const answer = shippedSites();
+		const named = (uses: 'torznab' | 'newznab' | 'unit3d' | 'rss') => ({ id: `n-${uses}`, name: uses, url: 'https://n.test', private: true, sign_in: 'key' as const, uses, kinds: ['movie', 'music'], gap_ms: 5000, per_hour: 60, timeout_ms: 30000 });
+		takeSites({ ...answer, sites: [...answer.sites, named('torznab'), named('newznab'), named('unit3d'), named('rss')] });
+		const body = (id: string) => {
+			const f = emptyForm();
+			f.format = 'site';
+			pickSite(f, id);
+			return { f, b: formBody(f) };
+		};
+		expect(body('n-newznab').b).toMatchObject({ format: 'site', site: 'n-newznab', protocol: 'usenet', url: 'https://n.test', kinds: ['movie', 'music'] });
+		expect(body('n-torznab').b).toMatchObject({ protocol: 'torrent', use_for: { feed: true, auto_search: true, hand_search: true } });
+		expect(body('n-rss').b.use_for).toEqual({ feed: true, auto_search: false, hand_search: false });
+		expect(['n-torznab', 'n-newznab', 'n-unit3d', 'n-rss'].map((id) => freeleechKnown(body(id).f))).toEqual([true, false, true, false]);
+		expect(['n-torznab', 'n-rss', 'knaben'].map((id) => feedOnly(body(id).f))).toEqual([false, true, false]);
+		const { siteTaken } = await import('./api.ts');
+		expect(siteTaken({ id: 'n-unit3d', name: 'Lat' }, [{ site: 'unit3d', named_site: 'n-unit3d', name: 'Mine' }])).toBeTruthy();
+		expect(formFrom({ ...saved, format: 'rss', named_site: 'n-rss' }).named_site).toBe('n-rss');
+		takeSites(answer);
+	});
+
 	it('is offered for torrent Torznab feeds and UNIT3D trackers', async () => {
 		const { freeleechKnown } = await import('./api.ts');
 		expect(freeleechKnown({ format: 'site', protocol: 'torrent', site: 'unit3d' })).toBe(true);

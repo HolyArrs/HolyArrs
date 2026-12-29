@@ -9,6 +9,10 @@ export interface BuiltInSite {
 	private: boolean;
 	// sign_in is what the site asks for; user_key is a user id beside the key, or a cookie (IPTorrents).
 	sign_in: 'none' | 'key' | 'cookie' | 'user_key';
+	// uses is the type a named site is read as; key_name and key_where are its own words for the key.
+	uses?: 'torznab' | 'newznab' | 'unit3d' | 'rss';
+	key_name?: string;
+	key_where?: string;
 	kinds: string[];
 	gap_ms: number;
 	per_hour: number;

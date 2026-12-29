@@ -50,6 +50,8 @@ var (
 	ErrNoVault       = errors.New("keys cannot be stored: the secrets vault is not open")
 	ErrSeeders       = errors.New("min_seeders must be 0 or more")
 	ErrSeedGoal      = errors.New("seed_goal is a torrent Source's ratio above 0 and up to 1000, and minutes from 1 to 1 year")
+	ErrSiteKey       = errors.New("this site needs your key: paste it from your account on the site")
+	ErrFeedKey       = errors.New("this site left the list: paste the whole feed address with your new key in it")
 	ErrSiteUser      = errors.New("site_user is your user id on the site: digits only")
 	ErrSiteLogin     = errors.New("site_login is passkey or cookie, and site_agent is one line of up to 500 characters")
 )
@@ -311,7 +313,7 @@ func SetPaused(ctx context.Context, s *database.Store, id int64, paused bool, by
 
 // ConfigFor builds the Client settings for a Source and opens its key, passkey and proxy password.
 func ConfigFor(ctx context.Context, src domain.Source, sec SecretReader) (Config, error) {
-	cfg := Config{Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
+	cfg := Config{Named: src.Extra[extraNamedSite] != "", Site: src.Extra[extraSiteKind], SiteUser: src.Extra[extraSiteUser], SiteLogin: src.Extra[extraSiteLogin], SiteAgent: src.Extra[extraSiteAgent], BotCheckPin: src.Extra[extraBotCheckPin], URL: siteAddress(src), AllowLocal: src.AllowLocal, Protocol: src.Protocol, Format: src.Format,
 		GapMS: src.Limits.GapMS, PerWindow: src.Limits.SearchesPerWindow, ProxyAllowLocal: src.ProxyAllowLocal,
 		Window: time.Duration(src.Limits.WindowSeconds) * time.Second, Timeout: time.Duration(src.Limits.TimeoutMS) * time.Millisecond}
 	open := func(ref *int64) (string, error) {
@@ -494,6 +496,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		return "", "", ErrName
 	}
 	src.Name = name
+	if !isNew {
+		sameNamed(&in, src)
+	}
 	if isNew || in.Format != "" {
 		if !slices.Contains([]string{"torznab", "newznab", "rss", "site"}, in.Format) {
 			return "", "", ErrFormat
@@ -501,6 +506,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		src.Format = in.Format
 	}
 	var site Site
+	var named string
 	if src.Format == "site" {
 		id := in.Site
 		if id == "" {
@@ -514,7 +520,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 			}
 			site.ID = id
 		}
-		if in.Protocol != "" && in.Protocol != "torrent" {
+		if !isNew && site.Uses != "" && id != src.Extra[extraSiteKind] {
+			// A named site is saved as a type of its own, so it is only picked when adding.
+			return "", "", ErrSite
+		}
+		if in.Protocol != "" && in.Protocol != namedProtocol(site) {
 			return "", "", ErrProtocol
 		}
 		if isNew && strings.TrimSpace(in.URL) == "" {
@@ -525,6 +535,11 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		}
 		if isNew && in.Kinds == nil {
 			in.Kinds = site.Kinds
+		}
+		if isNew && site.Uses != "" {
+			if named, err = useNamed(&in, src, &site); err != nil {
+				return "", "", err
+			}
 		}
 	}
 	proto := cmp.Or(in.Protocol, addressProto(in, src))
@@ -541,7 +556,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		src.Protocol = proto
 	}
 	// A key pasted with a space around it can come back in an indexer's download links, so a grab would send r=KEY%20 and fail.
-	key = strings.TrimSpace(in.APIKey)
+	if key, err = namedKey(src, strings.TrimSpace(in.APIKey), in.URL); err != nil {
+		return "", "", err
+	}
 	if raw := strings.TrimSpace(in.URL); raw != "" || isNew {
 		// A typed address must never hold a real path marker, or a stored passkey would be filled into it.
 		raw = strings.ReplaceAll(raw, pathMark, "HOLYARRS-PATHKEY")
@@ -667,6 +684,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 	if isNew {
 		src.State = "enabled"
 		src.Extra = newSourceExtra()
+		if named != "" {
+			src.Extra[extraNamedSite] = named
+		}
 	}
 	if site.ID != "" {
 		if src.Extra == nil {

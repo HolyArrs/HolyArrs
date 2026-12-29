@@ -58,6 +58,8 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 const handLines = { 'Because you have {name}': 'suggest', 
 	// sources health.go HealthOf and health.go: why a Source rests ({d} is a line of its own), with its name in front in Alerts.
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
+	// sources service.go ErrSiteKey and ErrFeedKey: a person adding a site, or giving it a new key, reads these.
+	'this site needs your key: paste it from your account on the site': 'sources', 'this site left the list: paste the whole feed address with your new key in it': 'sources',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
 	// sources pick_limit.go: why a Release waits.
@@ -67,6 +69,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'holding {name}': 'sources',
 	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
 	...Object.fromEntries([
+		"HolyArrs can't tell whether {name} got 1 download. Look in {name2}, then press Give up on it in Settings > Downloaders. A download already there stays",
+		"HolyArrs can't tell whether {name} got {n} downloads. Look in {name2}, then press Give up on it for each in Settings > Downloaders. Downloads already there stay",
 		'Downloader {name} does not answer',
 		'Downloader {name} does not answer: {d}',
 		'Downloader {name} turned down the sign-in',
@@ -119,6 +123,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
 		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
 		'not in an album folder; left alone'].map((l) => [l, 'library'])),
+	// downloads attempts.go ErrPendingAttempt: kept in a var, so the scan cannot see it.
+	"HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it": 'downloads',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
@@ -194,6 +200,9 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// importer.PlaceError, the refusal of a folder Import by hand may not read.
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
 	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
+	// importer upgrade.go notAllowedAs: a pack file's smaller picture ({d}) and the step it really is, which the Pick rules
+	// named {rules} leave out. The name is a person's own and stays as typed (server-words.ts).
+	'{d}; as {step} it is not allowed by the Pick rules "{rules}"': 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
 	'the file holds no video track': 'importer', 'the file holds no audio track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
@@ -345,6 +354,8 @@ for (const line of [
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
 // downloads Covers: the short line naming what a season or album download holds.
 for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
+// downloads store_unseen.go: why a torrent that never showed up in qBittorrent ended, with the Downloader's name.
+handLines['never seen in {name} after it was sent; its own log may say why'] = 'downloads';
 // suggest fresh.go: a card's strip whose words are put together at run time.
 for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
 // mediafiles judge_steps.go and sources copy_choices.go: a Release's audio language reasons; {language} is the English

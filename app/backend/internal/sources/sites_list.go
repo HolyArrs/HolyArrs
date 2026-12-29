@@ -19,6 +19,11 @@ type Site struct {
 	SignIn string `json:"sign_in"`
 	// Kinds are the media types the site serves.
 	Kinds []string `json:"kinds"`
+	// Uses is the type a named site is read as: torznab, newznab, unit3d or rss.
+	Uses string `json:"uses,omitempty"`
+	// KeyName is what the site calls its key or cookie, KeyWhere how to find it.
+	KeyName  string `json:"key_name,omitempty"`
+	KeyWhere string `json:"key_where,omitempty"`
 	// Limits are polite defaults: one call at a time with a gap, a cap per hour.
 	GapMS     int `json:"gap_ms"`
 	PerHour   int `json:"per_hour"`
@@ -53,12 +58,15 @@ func isCoded(id string) bool {
 }
 
 // siteCard is the card a site is read with now; nil for a site read by code
-// and for one the list doesn't have.
+// or saved as a type of its own (see sites_named.go) and for one the list doesn't have.
 func siteCard(id string) *cards.Card {
 	if isCoded(id) {
 		return nil
 	}
-	return cards.Current()[id]
+	if c := cards.Current()[id]; c != nil && c.Uses == "" {
+		return c
+	}
+	return nil
 }
 
 // Sites lists the sites that can be added now, in the order the add form
@@ -132,7 +140,7 @@ func cardSite(c *cards.Card) (Site, bool) {
 	if len(kinds) == 0 {
 		return Site{}, false
 	}
-	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Kinds: kinds,
+	return Site{ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, KeyName: c.SignIn.Name, KeyWhere: c.SignIn.Where, Kinds: kinds,
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 

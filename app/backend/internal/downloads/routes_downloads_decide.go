@@ -86,7 +86,9 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 		webserver.WriteJSON(w, http.StatusOK, struct {
 			DownloadView
 			ClientNote string `json:"client_note,omitempty"`
-		}{v, note})
+			// Left is true when the job stays in the Downloader.
+			Left bool `json:"left,omitempty"`
+		}{v, note, hiddenKeys(r.Context(), a.read())[clientKey{d.DownloaderID, strings.ToLower(d.ExternalID)}]})
 	}
 }
 
@@ -166,6 +168,8 @@ type DecisionCopy struct {
 
 // why sorts a Slot's last reason into the ways it ends up waiting.
 func why(reason string) string {
+	// A Pick rules name at the end of a reason is a person's own words, never a sign of why.
+	reason = importer.WithoutRulesName(reason)
 	switch {
 	case strings.Contains(reason, "not replaced (setting)"):
 		return "not_replaced"

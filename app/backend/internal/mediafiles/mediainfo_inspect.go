@@ -188,6 +188,20 @@ func (i Info) Resolution() int {
 	}
 }
 
+// ResolutionClass is the class Resolution gives a file whose name honestly says
+// height: 1440p counts as 1080p, 4320p as 2160p and 540p as 480p.
+func ResolutionClass(height int) int {
+	switch height {
+	case 4320:
+		return 2160
+	case 1440:
+		return 1080
+	case 540:
+		return 480
+	}
+	return height
+}
+
 // Inspect reads media headers from a regular file. It does not decode samples.
 func Inspect(path string) (Info, error) {
 	f, err := os.Open(path)

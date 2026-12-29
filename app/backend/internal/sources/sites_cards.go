@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"net/http"
@@ -111,15 +112,25 @@ func cardRequest(card *cards.Card, base string, q Query, secret string) (b cards
 	return b, err == nil, err
 }
 
-// cardCookieGone is what the person sees when a cookie site no longer takes the cookie.
-func cardCookieGone(card *cards.Card) string {
-	return card.Name + " no longer takes the cookie; copy a fresh one"
+// cardSignIn is what the person sees when a site that signs in with a cookie
+// or a key has none saved, or no longer takes it. Both are empty for a site
+// that asks for nothing.
+func cardSignIn(card *cards.Card) (missing, refused string) {
+	switch card.SignIn.Type {
+	case "cookie":
+		return card.Name + " needs your browser cookie", card.Name + " no longer takes the cookie; copy a fresh one"
+	case "key":
+		key := cmp.Or(card.SignIn.Name, "API key")
+		return card.Name + " needs your " + key, card.Name + " refused your " + key + "; check it on the site and paste it again"
+	}
+	return "", ""
 }
 
 func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, q Query) ([]Item, error) {
 	cookieSite := card.SignIn.Type == "cookie"
-	if cookieSite && iptCookie(c.cfg.APIKey) == "" {
-		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " needs your browser cookie"}
+	missing, refused := cardSignIn(card)
+	if cookieSite && iptCookie(c.cfg.APIKey) == "" || missing != "" && strings.TrimSpace(c.cfg.APIKey) == "" {
+		return nil, &Error{Kind: KindLoginRefused, Msg: missing}
 	}
 	b, ok, err := cardRequest(card, base, q, c.cfg.APIKey)
 	if !ok {
@@ -135,15 +146,21 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 	}
 	raw, err := c.send(ctx, b.Method, b.URL, b.Body, head)
 	var se *Error
-	if cookieSite && errors.As(err, &se) && se.Kind == KindLoginRefused {
-		return nil, &Error{Kind: KindLoginRefused, Msg: cardCookieGone(card)}
+	if refused != "" && errors.As(err, &se) && se.Kind == KindLoginRefused {
+		return nil, &Error{Kind: KindLoginRefused, Msg: refused}
 	}
 	if err != nil {
 		return nil, err
 	}
 	items, err := parseCard(card, base, raw)
-	if cookieSite && errors.As(err, &se) && se.Kind == KindLoginRefused {
-		return nil, &Error{Kind: KindLoginRefused, Msg: cardCookieGone(card)}
+	if errors.As(err, &se) {
+		// The site's own words could repeat what it was sent, and run long.
+		// The key goes first, so a cut never leaves part of it.
+		msg := []rune(c.scrub(se.Msg))
+		se.Msg = string(msg[:min(len(msg), 200)])
+	}
+	if refused != "" && errors.As(err, &se) && se.Kind == KindLoginRefused {
+		return nil, &Error{Kind: KindLoginRefused, Msg: refused}
 	}
 	if err != nil {
 		return nil, err
@@ -165,7 +182,10 @@ func parseCard(card *cards.Card, base string, raw []byte) ([]Item, error) {
 		return nil, &Error{Kind: KindBroken, Msg: card.Name + " has a site card HolyArrs cannot use"}
 	}
 	got, err := r.Read(raw)
+	var said *readers.SiteError
 	switch {
+	case errors.As(err, &said):
+		return nil, &Error{Kind: KindBroken, Msg: card.Name + " says: " + said.Reason}
 	case errors.Is(err, readers.ErrBlocked):
 		return nil, &Error{Kind: KindBlocked, Msg: card.Name + " showed a bot check or a block page"}
 	case errors.Is(err, readers.ErrSignedOut):
@@ -176,7 +196,7 @@ func parseCard(card *cards.Card, base string, raw []byte) ([]Item, error) {
 	out := make([]Item, 0, len(got))
 	for _, g := range got {
 		it := Item{Title: g.Title, Link: g.Link, InfoHash: g.InfoHash, InfoURL: webLink(g.InfoURL), Size: g.Size,
-			Published: g.Published, IMDb: g.IMDb, Protocol: "torrent", Languages: addLanguages(nil, g.Language)}
+			Published: g.Published, IMDb: g.IMDb, Freeleech: g.Free, Protocol: "torrent", Languages: addLanguages(nil, g.Language)}
 		it.GUID = g.ID
 		if h := strings.ToLower(g.ID); releasename.ValidInfoHash(h) {
 			it.GUID = h

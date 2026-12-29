@@ -366,6 +366,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		}
 	}
 	s.refuseLive(ctx, all, vs)
+	s.refuseFake(ctx, set.ti, all, vs)
 	if set.window > 0 {
 		packWindow(rels, vs)
 	}

@@ -28,6 +28,12 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearDone(ctx, downloadID)
 		return
 	}
+	// A person who removed the download decided about its job and files; an
+	// import by hand afterwards never clears them.
+	if d.State == "cleaned" {
+		m.clearDone(ctx, downloadID)
+		return
+	}
 	// A video no episode fits is the only copy: the job stays (#2571).
 	if left, err := mediafiles.UnmatchedWaiting(ctx, m.Store.Read(), []int64{d.ID}); err != nil || len(left[d.ID]) > 0 {
 		m.clearDone(ctx, downloadID)

@@ -26,6 +26,8 @@ type SourceView struct {
 	Site string `json:"site,omitempty"`
 	// SiteUser is the person's user id on that site, when it asks for one beside the key.
 	SiteUser string `json:"site_user,omitempty"`
+	// NamedSite is the site from the list this Source was added as, when it is read as an ordinary feed or tracker.
+	NamedSite string `json:"named_site,omitempty"`
 	// SiteLogin is "cookie" when the Source signs in with a browser cookie.
 	SiteLogin string `json:"site_login,omitempty"`
 	// SiteAgent is the browser user agent sent with that cookie.
@@ -76,7 +78,7 @@ func viaOf(x domain.Source) string {
 
 // SourceViewOf is x as the API shows it, with its summary.
 func SourceViewOf(x domain.Source, sum Summary) SourceView {
-	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(siteAddress(x)), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
+	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], NamedSite: x.Extra[extraNamedSite], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(siteAddress(x)), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
 		Categories: x.Categories, MinSeeders: x.MinSeeders, Limits: x.Limits, Priority: x.Priority, State: x.State, Health: HealthOf(x),
 		AllowLocal: x.AllowLocal, Proxy: x.ProxyURL, ProxyAllowLocal: x.ProxyAllowLocal, Summary: sum, Tags: x.Tags, MultiLanguages: x.MultiLanguages, NoLanguageLanguages: x.NoLanguageLanguages, Via: viaOf(x)}
 	if v.NoLanguageLanguages == nil {
@@ -149,7 +151,7 @@ func sourceError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusNotFound, "no such Source")
 	case errors.Is(err, ErrName), errors.Is(err, ErrFormat), errors.Is(err, ErrSite), errors.Is(err, ErrProtocol), errors.Is(err, ErrURL),
 		errors.Is(err, ErrPriority), errors.Is(err, ErrLimits), errors.Is(err, ErrLanguages), errors.Is(err, ErrKinds), errors.Is(err, ErrUse),
-		errors.Is(err, ErrProxy), errors.Is(err, ErrSeeders), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSiteUser), errors.Is(err, ErrSiteLogin):
+		errors.Is(err, ErrProxy), errors.Is(err, ErrSeeders), errors.Is(err, ErrSeedGoal), errors.Is(err, ErrSiteKey), errors.Is(err, ErrFeedKey), errors.Is(err, ErrSiteUser), errors.Is(err, ErrSiteLogin):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:
 		webserver.Internal(w, "sources", err)
