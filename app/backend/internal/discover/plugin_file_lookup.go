@@ -14,9 +14,10 @@ import (
 
 // A look at a file on a network share that is away can hang, and Go can't
 // call it off. So looks run beside the request, at most maxLooks at once for
-// each Library folder. A look that hangs keeps its place until the share is
-// back; until then its title is not looked at again, and once every place
-// hangs nor is the rest of the folder: those requests are answered at once.
+// each Library folder and one for each title. A look that hangs keeps its place
+// until the share is back; until then its title is not looked at again, and
+// once every place hangs nor is the rest of the folder: those requests are
+// answered at once.
 const maxLooks = 8
 
 // lookStall is how long one file may take. A sleeping disk needs about ten
@@ -116,19 +117,29 @@ func (l *folderLooks) enter(ctx context.Context, files []mediafiles.File) (*look
 			l.mu.Unlock()
 			return nil, nil
 		}
-		if len(l.running) < maxLooks {
+		if len(l.running) < maxLooks && !l.busy(titleFolder(left[0])) {
 			me := &look{title: titleFolder(left[0]), since: time.Now()}
 			l.running[me] = true
 			l.mu.Unlock()
 			return me, left
 		}
 		l.mu.Unlock()
-		select { // all places are taken and at least one still moves
+		select { // the title or every place is taken, and still moves
 		case <-ctx.Done():
 			return nil, nil
-		case <-time.After(50 * time.Millisecond):
+		case <-time.After(10 * time.Millisecond):
 		}
 	}
+}
+
+// busy says whether a look is at title; l.mu is held.
+func (l *folderLooks) busy(title string) bool {
+	for k := range l.running {
+		if k.title == title {
+			return true
+		}
+	}
+	return false
 }
 
 func (l *folderLooks) at(me *look, f mediafiles.File) {

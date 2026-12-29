@@ -63,8 +63,14 @@ func TestLookFilesHanging(t *testing.T) {
 	}
 
 	// One title hangs (a show linked onto a dead mount): the others answer.
-	if n, d := timed(ctx, 0); n != 0 || d < lookStall {
-		t.Fatalf("hanging title: %d files after %s", n, d)
+	answers := make(chan int)
+	for range 2 * maxLooks {
+		go func() { n, _ := timed(ctx, 0); answers <- n }()
+	}
+	for range 2 * maxLooks {
+		if n := <-answers; n != 0 {
+			t.Fatalf("hanging title: %d files", n)
+		}
 	}
 	for range 3 * maxLooks {
 		if n, d := timed(ctx, 0); n != 0 || d >= lookStall {
