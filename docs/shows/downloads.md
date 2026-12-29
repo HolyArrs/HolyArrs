@@ -103,7 +103,8 @@ HolyArrs settles each episode on its own:
 - Episodes the pack holds go into the Library. A release you picked yourself, even from a single episode, also fills the other episodes of that Version that you keep up to date, that HolyArrs is still looking for or that wait in Review, and that its files name. This happens once the whole download is finished. Episodes that have a file, are held for a release or are already downloading are left alone, and so is a file the Downloader did not finish.
 - Episodes it should have held but does not go back to looking. The release is turned down for those episodes only.
 - Files for episodes this download was not meant to fill, and extras like samples or text files, are left alone and listed. A file that holds more than one episode also fills the others that have no copy and that nothing else is about to fill.
-- A file worse than its release name said, or worse than your copy, is refused for that episode.
+- A file worse than its release name said, or worse than your copy, is refused for that episode. The size check works as for [movies](../movies/search.md#fake-and-early-releases).
+- A file in the pack with a smaller picture than the pack's name says goes in as what it really is when your Quality Rules allow that step and it is better than your copy. A 2560x1440 file in a 2160p pack goes in as 1080p, with the reason `imported as 1080p, the pack's name says more`. When your Quality Rules leave that step out, the reason says so, for example `file is 1440p (2560x1440), the Release name said 2160p; as 1080p web it is not allowed by the Pick rules "4K"`.
 
 The row sums it up, for example "2 of 3 episodes in the library; S01E03 looks for another copy."
 

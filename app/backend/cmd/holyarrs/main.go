@@ -326,7 +326,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
 	siteList := siteCards(c)
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, OnTurnedDown: dm.OnTurnedDown, NoDownloadWaited: downloads.NoDownloadWaitedSQL, LiveTorrents: dm.LiveTorrents, DownloadLive: dm.IsLive, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, OnTurnedDown: dm.OnTurnedDown, NoDownloadWaited: downloads.NoDownloadWaitedSQL, LiveTorrents: dm.LiveTorrents, SharesTorrent: dm.SharesTorrent, DownloadLive: dm.IsLive, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
 	// Check releases reads a checked torrent's files the way the stored ones are read.
@@ -340,6 +340,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			log.Printf("remove rejected download %d: %v", downloadID, err)
 		}
 	}
+	// Archives that held only programs: the download fails as one with the
+	// programs loose in it does.
+	im.OnUnpacked = dm.FailUnpacked
 	im.OnRejected = func(ctx context.Context, slotID int64) {
 		enqueue(ctx, jobs.KindSearchSlot, domain.Subject{Type: "slot", ID: slotID}, nil, fmt.Sprintf("search_slot:%d", slotID))
 	}
@@ -737,7 +740,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	pluginEvents.Store(pe)
 	uc.MetadataOn, uc.AddonUpdatesOn = hosted.Modes.Server, pe.AutoUpdatesOn
 	defer pe.StopAll()
-	runSiteCards(ctx, siteList, pe, hub)
+	runSiteCards(ctx, siteList, pe, s.Read(), hub)
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })

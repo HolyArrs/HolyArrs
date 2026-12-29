@@ -359,6 +359,13 @@ func (s *Store) HasEventFor(ctx context.Context, kind string, releaseID int64) (
 	return seen, err
 }
 
+// HasSlotEventFor is HasEventFor for the Events of one Slot.
+func (s *Store) HasSlotEventFor(ctx context.Context, kind string, releaseID, slotID int64) (bool, error) {
+	var seen bool
+	err := s.readEv.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM events WHERE kind = ? AND slot_id = ? AND json_extract(data, '$.release_id') = ?)", kind, slotID, releaseID).Scan(&seen)
+	return seen, err
+}
+
 // EventFlagSince says whether an Event of kind since the given time names the
 // Release (data.release_id) and carries flag set to true in its data.
 func (s *Store) EventFlagSince(ctx context.Context, kind, flag string, releaseID int64, since time.Time) (bool, error) {

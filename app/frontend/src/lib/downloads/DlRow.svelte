@@ -194,7 +194,7 @@
 	.prg.bad i { background: var(--text-muted); opacity: 0.3; }
 	.bl { position: relative; overflow: hidden; text-overflow: ellipsis; }
 	.bl { font-weight: 600; text-shadow: 0 0 3px var(--surface-1); }
-	.st { display: flex; align-items: center; gap: 6px; min-width: 0; max-height: 100%; overflow: hidden; font: var(--t-footnote); } /* Never taller than its row: the list draws rows at one fixed height. */
+	.st { display: flex; align-items: center; gap: 6px; min-width: 0; max-height: 100%; overflow: hidden; font: var(--t-footnote); } /* Never taller than its row, so a status does not change how high the row is. */
 	.st .tx { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 	.st .sw { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.st .why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; white-space: normal; } /* A long reason stays in its row: two lines, the full text in the cell's title. */
@@ -249,6 +249,8 @@
 	.drow.sel > .dline:hover { background: var(--surface-1); }
 	.drow { animation: rowin var(--dur) var(--ease-out) backwards; }
 	:global(.dlrows):global(.vw) .drow { animation: none; }
+	/* The windowed list keeps its own place when a row above turns out higher than counted. */
+	:global(.dlrows):global(.vw) { overflow-anchor: none; }
 	.st { gap: 8px; }
 	.prg { height: 16px; padding: 0 8px; border-radius: var(--r-pill); font-size: 10px; line-height: 16px; }
 	.bin { border-radius: var(--r-sm); }

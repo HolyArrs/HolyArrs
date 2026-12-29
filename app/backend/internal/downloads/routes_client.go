@@ -256,7 +256,9 @@ func (a *Web) knownTitles(ctx context.Context, downloaderID int64, rows []Downlo
 	for _, d := range ds {
 		h := strings.ToLower(d.ExternalID)
 		if d.State == "cleaned" || d.State == "vanished" {
-			if hidesClientCopy(d, now) {
+			// A job the client took after the removal is one added again.
+			again := d.RemovalPending == nil && rows[at[h]].StartedAt != nil && rows[at[h]].StartedAt.After(cleanedAt(d))
+			if hidesClientCopy(d, now) && !again {
 				hiding[h] = true
 			}
 		} else {
@@ -418,6 +420,11 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 	kept := []FilesKept{}
 	err := a.onItem(r, true, func(e Engine, id string) error {
 		did, perr := strconv.ParseInt(r.PathValue("id"), 10, 64)
+		if perr == nil {
+			if err := a.Manager().linkedJobByID(r.Context(), e, did, id); err != nil {
+				return err
+			}
+		}
 		files, why := in.DeleteFiles, ""
 		if files && perr == nil {
 			if why = a.Manager().sharedKeepByID(r.Context(), e, did, []string{id})[id]; why != "" {

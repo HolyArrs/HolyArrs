@@ -147,7 +147,7 @@ func namesOtherResolution(f mediafiles.File, info map[string]any) bool {
 // resolutionClass puts the SD sizes (480p, 576p) together: an old app's
 // "DVD" and a PAL header are the same copy.
 func resolutionClass(r int) int {
-	return max(r, 576)
+	return max(mediafiles.ResolutionClass(r), 576)
 }
 
 // ownName is a file's name without its extension, the release name
