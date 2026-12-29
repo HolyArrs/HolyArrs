@@ -533,7 +533,7 @@
 	async function showDone() {
 		await tick();
 		const h = document.getElementById('h-done');
-		h?.scrollIntoView({ block: 'nearest' });
+		h?.scrollIntoView({ block: 'start' });
 		if (document.activeElement === document.body) h?.focus({ preventScroll: true });
 	}
 
