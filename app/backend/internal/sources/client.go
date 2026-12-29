@@ -96,6 +96,8 @@ type Config struct {
 	SiteAgent string
 	// BotCheckPin is the bot-check solver this Source's key was typed for (see bot_check_solver.go).
 	BotCheckPin string
+	// Login is set for a Source that signs in with a user name and a password.
+	Login *siteLogin
 }
 
 // Client is a Torznab/Newznab client for one Source. It is safe for
@@ -157,6 +159,9 @@ func (c *Client) scrub(msg string) string {
 		}
 	}
 	hide(c.cfg.APIKey)
+	for _, v := range c.cfg.Login.hide() {
+		hide(v)
+	}
 	if c.cfg.Format == "site" {
 		for _, v := range secretValues(c.cfg) {
 			hide(v)

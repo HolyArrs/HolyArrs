@@ -62,11 +62,14 @@ type Card struct {
 // SignIn says what a person gives HolyArrs for this site. The values go
 // into HolyArrs' secret store, never into the card.
 type SignIn struct {
-	Type string `json:"type"` // none, key, cookie
-	// Name is what the site calls its key or cookie, and Where says how to
-	// find it there. Both are optional and need format 2.
+	Type string `json:"type"` // none, key, cookie, password
+	// Name is what the site calls its key or cookie (or, for a password, the
+	// user name), and Where says how to find it there. Both are optional and
+	// need format 2.
 	Name  string `json:"name,omitempty"`
 	Where string `json:"where,omitempty"`
+	// Login is the site's sign-in page, for type "password" (see login.go).
+	Login *Login `json:"login,omitempty"`
 }
 
 // Pacing keeps HolyArrs gentle with the site.
@@ -173,8 +176,13 @@ func (c *Card) Check() error {
 			bad("sign_in: a private site needs a sign-in type")
 		}
 	case "key", "cookie":
+	case "password":
+		c.checkLogin(bad)
 	default:
-		bad(`sign_in.type: "none", "key" or "cookie"`)
+		bad(`sign_in.type: "none", "key", "cookie" or "password"`)
+	}
+	if c.SignIn.Type != "password" && c.SignIn.Login != nil {
+		bad(`sign_in.login: only with type "password"`)
 	}
 	if len(c.SignIn.Name) > 40 || len(c.SignIn.Where) > 160 {
 		bad("sign_in: name up to 40 characters, where up to 160")
@@ -241,14 +249,16 @@ func (c *Card) Check() error {
 	if need["key"] && c.SignIn.Type != "key" {
 		bad(`{key} needs sign_in.type "key"`)
 	}
-	if need["cookie"] && c.SignIn.Type != "cookie" {
-		bad(`{cookie} needs sign_in.type "cookie"`)
+	// A password is traded for the cookie the site then asks for.
+	byCookie := c.SignIn.Type == "cookie" || c.SignIn.Type == "password"
+	if need["cookie"] && !byCookie {
+		bad(`{cookie} needs sign_in.type "cookie" or "password"`)
 	}
 	if c.SignIn.Type == "key" && !need["key"] {
 		bad(`sign_in.type "key" but no request uses {key}`)
 	}
-	if c.SignIn.Type == "cookie" && !need["cookie"] {
-		bad(`sign_in.type "cookie" but no request uses {cookie}`)
+	if byCookie && !need["cookie"] {
+		bad(`sign_in.type %q but no request uses {cookie}`, c.SignIn.Type)
 	}
 	for k := range c.Categories {
 		if !has(c.Kinds, k) {

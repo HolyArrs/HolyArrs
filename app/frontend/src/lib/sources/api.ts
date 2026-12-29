@@ -12,7 +12,10 @@ export interface SourceForm {
 	named_site: string;
 	site_user: string;
 	// site_login is how an IPTorrents Source signs in: user id + passkey, or a browser cookie.
+	// 'passkey' also stands for the password of a site that signs in with one.
 	site_login: 'passkey' | 'cookie';
+	// site_secret is the second secret some sites ask beside the password.
+	site_secret: string;
 	// site_agent is the browser user agent sent with the cookie.
 	site_agent: string;
 	protocol: 'torrent' | 'usenet';
@@ -93,6 +96,7 @@ export function emptyForm(): SourceForm {
 		named_site: '',
 		site_user: '',
 		site_login: 'passkey',
+		site_secret: '',
 		site_agent: '',
 		protocol: 'torrent',
 		url: '',
@@ -135,6 +139,7 @@ export function formFrom(s: SourceView): SourceForm {
 		named_site: s.named_site ?? '',
 		site_user: s.site_user ?? '',
 		site_login: s.site_login === 'cookie' ? 'cookie' : 'passkey',
+		site_secret: s.site_secret ?? '',
 		site_agent: s.site_agent ?? '',
 		protocol: s.protocol,
 		url: s.url,
@@ -177,6 +182,9 @@ const animeSites = ['subsplease', 'nyaa', 'acgrip', 'mikan', 'tokyotoshokan', 'b
 export function siteByID(id: string): BuiltInSite | undefined {
 	return siteList.sites?.find((x) => x.id === id);
 }
+
+// passwordSite says whether a site signs in with a user name and a password.
+export const passwordSite = (id: string) => siteByID(id)?.sign_in === 'password';
 
 // asksUser says whether a site takes a user id beside the key (IPTorrents).
 export const asksUser = (id: string) => siteByID(id)?.sign_in === 'user_key';
@@ -278,10 +286,10 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		name: f.name.trim(),
 		format: f.format,
 		...(f.format === 'site' ? { site: f.site } : {}),
-		...(f.format === 'site' && asksUser(f.site)
+		...(f.format === 'site' && (asksUser(f.site) || passwordSite(f.site))
 			? f.site_login === 'cookie'
 				? { site_login: 'cookie', site_agent: f.site_agent.trim() }
-				: { site_login: 'passkey', site_user: f.site_user.trim() }
+				: { site_login: 'passkey', site_user: f.site_user.trim(), ...(passwordSite(f.site) && f.site_secret ? { site_secret: f.site_secret } : {}) }
 			: f.format === 'site' && cookieSite(f.site)
 				? { site_agent: f.site_agent.trim() }
 				: {}),

@@ -56,3 +56,19 @@ describe('named sites', () => {
 		siteList.sites = null;
 	});
 });
+
+describe('a site with a password', () => {
+	const site: BuiltInSite = { ...named('unit3d'), id: 'pw', uses: undefined, sign_in: 'password', second_name: 'PIN' };
+	it('sends user name, password and second secret, or only the cookie', () => {
+		siteList.sites = [site];
+		const f = emptyForm();
+		switchFormat(f, 'site');
+		pickSite(f, 'pw');
+		Object.assign(f, { site_user: ' me ', api_key: ' made up ', site_secret: '1' });
+		expect(formBody(f)).toMatchObject({ site_login: 'passkey', site_user: 'me', api_key: ' made up ', site_secret: '1' });
+		f.site_login = 'cookie';
+		expect(formBody(f)).toMatchObject({ site_login: 'cookie', site_agent: '' });
+		expect(Object.keys(formBody(f)).filter((k) => ['site_user', 'site_secret'].includes(k))).toEqual([]);
+		siteList.sites = null;
+	});
+});

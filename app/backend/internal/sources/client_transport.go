@@ -195,14 +195,19 @@ func (c *Client) send(ctx context.Context, method, raw string, payload []byte, h
 	return body, err
 }
 
+var (
+	errRedirectAway = errors.New("the Source redirected to another host or scheme; refused")
+	errRedirectLoop = errors.New("too many redirects")
+)
+
 // sameHostRedirect follows a redirect only to the same host, so the key in
 // the query never goes to another server.
 func sameHostRedirect(req *http.Request, via []*http.Request) error {
 	if len(via) >= 5 {
-		return errors.New("too many redirects")
+		return errRedirectLoop
 	}
 	if req.URL.Host != via[0].URL.Host || req.URL.Scheme != via[0].URL.Scheme {
-		return errors.New("the Source redirected to another host or scheme; refused")
+		return errRedirectAway
 	}
 	return nil
 }

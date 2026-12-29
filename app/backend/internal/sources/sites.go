@@ -578,6 +578,11 @@ func (c *Client) siteTest(ctx context.Context) (int, error) {
 func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
 	if card := siteCard(src.Extra[extraSiteKind]); card != nil {
 		switch card.SignIn.Type {
+		case "password":
+			if passwordLogin(src) {
+				return passwordFileHeader(ctx, card, src, sec)
+			}
+			return cookieFileHeader(ctx, src, sec)
 		case "cookie":
 			return cookieFileHeader(ctx, src, sec)
 		case "key":

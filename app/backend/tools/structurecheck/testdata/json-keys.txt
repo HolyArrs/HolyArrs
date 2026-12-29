@@ -890,6 +890,7 @@ foreignAlbumId
 foreignArtistId
 foreign_parts_only
 forgotten
+form
 format
 formatItems
 formats
@@ -1298,6 +1299,7 @@ locked
 locked_note
 log
 log_level
+login
 login_expiry
 login_qr
 login_url
@@ -1784,6 +1786,7 @@ pick_rules_name
 picked
 picture
 picture_big
+picture_field
 picture_xl
 pictures
 pin
@@ -2139,6 +2142,8 @@ season_words
 seasons
 seasons_added
 seasons_off
+second
+second_name
 secondary-types
 secondaryYearSourceId
 secondary_types
@@ -2263,6 +2268,7 @@ site_language
 site_link
 site_login
 site_score
+site_secret
 site_url
 site_user
 sites
@@ -2391,6 +2397,7 @@ studios
 sub
 subdl
 subject
+submit
 subs
 subsonic-response
 subtitle
