@@ -420,6 +420,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 				if f.lost && state == "refused" {
 					continue // what refuses it now may pass, so it stays a loser (feedLosers)
 				}
+				if couldNotTell(v) {
+					continue // it stays as it was, so one that waits keeps waiting
+				}
 				// A judgement made again drops an earlier release-policy refusal for these Slots; a refusal still advised comes back as a failed reason.
 				fresh := map[string]any{}
 				for k, m := range bySlot {
