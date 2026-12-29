@@ -58,10 +58,34 @@ func CleanXML(b []byte, with string) []byte {
 func UnmarshalXML(b []byte, v any) error { return xml.Unmarshal(CleanXML(b, "\uFFFD"), v) }
 
 // UnmarshalNamesXML is UnmarshalXML for lists of release names: such text is
-// dropped, as Prowlarr does, so "2160p" next to it still reads as 2160p. HTML codes
-// that XML does not know ("&agrave;") are read, so one name never hides the list.
-func UnmarshalNamesXML(b []byte, v any) error {
-	d := xml.NewDecoder(bytes.NewReader(CleanXML(b, "")))
+// dropped, as Prowlarr does, so "2160p" next to it still reads as 2160p.
+func UnmarshalNamesXML(b []byte, v any) error { return NamesXML(b).Decode(v) }
+
+// xmlAmp is a "&" with the code it starts, if any; a CDATA part is matched
+// whole, as "&" is plain text in there.
+var xmlAmp = regexp.MustCompile(`(?s)<!\[CDATA\[.*?\]\]>|&(?:#x?[0-9a-fA-F]+;|[a-zA-Z][a-zA-Z0-9]*;)?`)
+
+// NamesXML reads a list of release names. HTML codes XML does not know
+// ("&agrave;") are read, and a "&" that starts no code ("Fast & Furious") is
+// plain text.
+func NamesXML(b []byte) *xml.Decoder {
+	b = xmlAmp.ReplaceAllFunc(CleanXML(b, ""), func(m []byte) []byte {
+		if m[0] == '<' || len(m) > 1 && m[1] == '#' {
+			return m
+		}
+		if len(m) > 1 {
+			name := string(m[1 : len(m)-1])
+			switch name {
+			case "amp", "lt", "gt", "quot", "apos":
+				return m
+			}
+			if xml.HTMLEntity[name] != "" {
+				return m
+			}
+		}
+		return append([]byte("&amp;"), m[1:]...)
+	})
+	d := xml.NewDecoder(bytes.NewReader(b))
 	d.Entity = xml.HTMLEntity
-	return d.Decode(v)
+	return d
 }

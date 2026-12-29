@@ -41,9 +41,25 @@ func TestHTMLCodesInFeedNames(t *testing.T) {
 			t.Errorf("%s: read as %q, %+v", c.title, items[0].Title, m)
 		}
 	}
-	// A code nobody knows is still a broken answer, not a guess.
-	if _, err := parseItems([]byte(tvRSS("Tom &nosuchcode; 2013")), "torrent"); err == nil {
-		t.Error("an unknown code was accepted")
+}
+
+// A "&" that starts no code is plain text, in names and links alike.
+func TestPlainAmpersandsInFeeds(t *testing.T) {
+	for in, want := range map[string]string{
+		"Fast & Furious 2009":                   "Fast & Furious 2009",
+		"Fast &amp; Furious 2009":               "Fast & Furious 2009",
+		"<![CDATA[Fast & Furious &amp; 2009]]>": "Fast & Furious &amp; 2009",
+		"Tom &nosuchcode; 2013":                 "Tom &nosuchcode; 2013",
+		"R&B; AT&T &#38; &lt;b&gt;":             "R&B; AT&T & <b>",
+	} {
+		items, err := parseItems([]byte(`<rss><channel><item><title>`+in+`</title><enclosure url="http://x/get?id=1&copy=2&amp;key=3" length="5"/></item></channel></rss>`), "torrent")
+		if err != nil || len(items) != 1 || items[0].Title != want || items[0].Link != "http://x/get?id=1&copy=2&key=3" {
+			t.Errorf("%s: %+v, %v", in, items, err)
+		}
+	}
+	// A feed cut short is still a broken answer.
+	if _, err := parseItems([]byte(`<rss><channel><item><title>Fast & Furious</title>`), "torrent"); err == nil {
+		t.Error("half a feed was accepted")
 	}
 }
 
