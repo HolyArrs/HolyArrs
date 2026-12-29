@@ -4,7 +4,6 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import Confirm from '#lib/ui/Confirm.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
@@ -36,8 +35,6 @@
 		get runFlow() { return runFlow; }, get step() { return step; },
 	};
 	const passwordFlow = createMovePassword(passwordFlowCtx);
-	// Move wants the password again: Settings asks in a pop-up where Move was pressed (first-run setup has its own box).
-	let checkPw = $state(false);
 	onMount(() => {
 		const onReauth = (e: Event) => {
 			const path = (e as CustomEvent<{ path?: string }>).detail?.path ?? '';
@@ -49,14 +46,22 @@
 					confirmMove = false;
 					passwordFlow.resumeMove = true;
 					passwordFlow.pwSheet = true;
-				}
-			} else if (path === '/migrate/moves') {
-				passwordFlow.waitForCheck();
-				checkPw = !embedded;
-			}
+				} else if (readOpen && !embedded) passwordFlow.pwSheet = true; // Asked from Add an app: on top of it, not on the page behind.
+			} else if (path === '/migrate/moves') passwordFlow.waitForCheck();
+		};
+		// The password pop-up closed without an answer: a later check must not start this import. The confirm that was pressed is gone, so the cursor goes to Import, or to the step that started.
+		const onClosed = () => {
+			if (!session.s.localRecent) passwordFlow.resumeMove = false;
+			if (document.activeElement !== document.body || readOpen) return;
+			if (step === 'choose') document.getElementById('move-primary')?.focus();
+			else focusStep();
 		};
 		window.addEventListener('holyarrs:reauth', onReauth);
-		return () => window.removeEventListener('holyarrs:reauth', onReauth);
+		window.addEventListener('holyarrs:reauth-closed', onClosed);
+		return () => {
+			window.removeEventListener('holyarrs:reauth', onReauth);
+			window.removeEventListener('holyarrs:reauth-closed', onClosed);
+		};
 	});
 	$effect(() => {
 		passwordFlow.settle();
@@ -761,14 +766,8 @@
 	{/snippet}
 </Sheet>
 
-<Sheet bind:open={passwordFlow.pwSheet} title={passwordFlow.pwStale ? t('ui.confirm.confirmItSYou') : t('settings.move.setPasswordFirst')} size="sm">
-	<PasswordCheck flow={passwordFlow} submit={t('settings.move.setPasswordMove')} oneCol />
-</Sheet>
-
-<!-- Closed without confirming: the import no longer waits, so a later check elsewhere can't start it. -->
-<Sheet open={checkPw && !session.s.localRecent} title={t('settings.layout.confirmPasswordLabel')} description={t('settings.layout.confirmPasswordDesc')} size="sm" onclose={() => { checkPw = false; if (!session.s.localRecent) passwordFlow.resumeMove = false; }}>
-	<!-- Built as the pop-up opens, so the cursor lands in the password field and nothing typed before is kept. -->
-	{#if checkPw}<Confirm action="password">{#snippet children()}{/snippet}</Confirm>{/if}
+<Sheet bind:open={passwordFlow.pwSheet} onclose={() => (passwordFlow.resumeMove = false)} title={passwordFlow.pwStale ? t('ui.confirm.confirmItSYou') : t('settings.move.setPasswordFirst')} size="sm">
+	<PasswordCheck flow={passwordFlow} submit={passwordFlow.resumeMove ? t('settings.move.setPasswordMove') : t('settings.move.setPasswordLabel')} oneCol />
 </Sheet>
 
 <BeforeSheet
