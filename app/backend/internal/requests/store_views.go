@@ -16,4 +16,16 @@ const (
 	messagesSQL2        = "SELECT id, created_at, kind, text, ask_id, title_id, read_at, report_id FROM messages WHERE user_id = ? ORDER BY id DESC LIMIT ?"
 	markReadSQL         = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL"
 	markTheseReadSQL    = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL AND id IN (SELECT value FROM json_each(?))"
+	askOrderSQL         = "ORDER BY CASE a.state WHEN 'asked' THEN 0 ELSE 1 END, a.asked_at DESC, a.id DESC"
+	askCountsSelectSQL  = `SELECT COUNT(*),
+		COALESCE(SUM(CASE WHEN a.state = 'asked' THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state = 'approved' THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state NOT IN ('asked', 'approved') THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state = 'turned_down' THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state = 'approved' AND a.title_id IS NOT NULL AND t.state = 'removed' THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state = 'approved' AND a.title_id IS NULL AND a.decided_at IS NULL THEN 1 ELSE 0 END), 0),
+		COALESCE(SUM(CASE WHEN a.state = 'approved' AND a.title_id IS NULL AND a.decided_at IS NOT NULL THEN 1 ELSE 0 END), 0)
+		FROM asks a LEFT JOIN titles t ON t.id = a.title_id WHERE `
+	askPendingDecidedPrefixSQL = "SELECT a.decided_at FROM asks a WHERE ("
+	askPendingDecidedSuffixSQL = ") AND a.state = 'approved' AND a.title_id IS NULL AND a.decided_at IS NOT NULL"
 )
