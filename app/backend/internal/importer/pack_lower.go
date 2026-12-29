@@ -20,13 +20,15 @@ import (
 // file's real size over its name. It replaces a copy in place only when it
 // is better than that copy, and single releases keep the refusal.
 
-// packActual returns the class a pack's file is judged by when it is below the
-// size p claims, else 0, and the step that class is. p is the file's parse
-// with the release's quality filled in; a file named 1440p keeps that size, so
-// the claim is compared with the class (1080p), as it always was.
+// packActual returns the class a pack's file is judged by when its picture is
+// no larger than the size p claims, else 0, and the step that class is. p is
+// the file's parse with the release's quality filled in; a file named 1440p
+// keeps that size, so the claim is compared with the class (1080p), as it
+// always was. A file named with its own lower size still counts when the
+// release named more: its picture matches its name, not the pack's.
 func packActual(p releasename.Result, facts map[string]any) (int, string) {
 	real := pictureOf(facts).class()
-	if real <= 0 || p.Resolution.Value <= real {
+	if real <= 0 || p.Resolution.Value < real {
 		return 0, ""
 	}
 	p.Resolution = releasename.Field[int]{Value: real, Conf: releasename.Sure}

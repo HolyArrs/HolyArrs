@@ -29,9 +29,14 @@ func sizedMKV(t *testing.T, path string, w, h int) {
 
 func mixedPack(t *testing.T, allowSD bool) showWorld {
 	t.Helper()
-	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
-	sizedMKV(t, filepath.Join(w.dl, packName, ep(1)), 640, 480)
-	sizedMKV(t, filepath.Join(w.dl, packName, ep(2)), 1920, 1080)
+	return mixedPackNamed(t, allowSD, ep(1), ep(2), 640, 480)
+}
+
+func mixedPackNamed(t *testing.T, allowSD bool, first, second string, firstW, firstH int) showWorld {
+	t.Helper()
+	w := showSetup(t, []int{1, 2}, first, second)
+	sizedMKV(t, filepath.Join(w.dl, packName, first), firstW, firstH)
+	sizedMKV(t, filepath.Join(w.dl, packName, second), 1920, 1080)
 	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
 		var pr mediafiles.PickRules
 		if err := database.Get(context.Background(), tx, "pick_rules", 1, &pr); err != nil {
@@ -52,12 +57,16 @@ func mixedPack(t *testing.T, allowSD bool) showWorld {
 		if _, err := tx.Exec("UPDATE versions SET pick_rules_id = 1"); err != nil {
 			return err
 		}
-		fi, err := os.Stat(filepath.Join(w.dl, packName, ep(1)))
+		fi, err := os.Stat(filepath.Join(w.dl, packName, first))
+		if err != nil {
+			return err
+		}
+		fj, err := os.Stat(filepath.Join(w.dl, packName, second))
 		if err != nil {
 			return err
 		}
 		_, err = tx.Exec(`UPDATE downloads SET files_seen = json_array(json_object('name', ?, 'size', ?), json_object('name', ?, 'size', ?))`,
-			packName+"/"+ep(1), fi.Size(), packName+"/"+ep(2), fi.Size())
+			packName+"/"+first, fi.Size(), packName+"/"+second, fj.Size())
 		return err
 	}); err != nil {
 		t.Fatal(err)
@@ -91,6 +100,31 @@ func TestImportMixedPackTakesTheLowerFileAsWhatItIs(t *testing.T) {
 	ids, _ := rel.Verdict["turned_down_slot_ids"].([]any)
 	if rel.State == "turned_down" || !slices.Equal(ids, []any{float64(w.slots[1])}) {
 		t.Fatalf("release %s %v", rel.State, rel.Verdict)
+	}
+}
+
+// A pack file named with its own lower size is still imported as what it is
+// when the rules allow it.
+func TestImportMixedPackFileNamedWithItsOwnSize(t *testing.T) {
+	w := mixedPackNamed(t, true, "Copper.Valley.S01E01.720p.WEB.H264-HOLYARRS.mkv", ep(2), 1280, 720)
+	im := &Importer{Store: w.s}
+	imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	sl := w.slot(t, 1)
+	if sl.State != mediafiles.SlotBetterWanted || sl.GoodEnough || sl.FileID == nil {
+		t.Fatalf("E1 slot %+v", sl)
+	}
+	var f mediafiles.File
+	if err := database.Get(context.Background(), w.s.Read(), "files", *sl.FileID, &f); err != nil {
+		t.Fatal(err)
+	}
+	if f.Quality.Resolution != 720 || f.ReleaseName == nil || strings.Contains(*f.ReleaseName, "1080p") || !strings.Contains(f.RelativePath, "720p") || strings.Contains(f.RelativePath, "1080p") {
+		t.Fatalf("E1 file %+v %v", f.Quality, f.RelativePath)
+	}
+	if sl := w.slot(t, 2); sl.State != mediafiles.SlotInLibrary || !sl.GoodEnough {
+		t.Fatalf("E2 slot %+v", sl)
 	}
 }
 
