@@ -159,7 +159,8 @@ func rejudgeVersionTx(ctx context.Context, tx *sql.Tx, versionID int64, all bool
 			continue
 		}
 		p := releasename.Parse(mediafiles.JudgeName(*f.ReleaseName, f.MediaInfo), releasename.Hints{Size: f.Size, Show: t.Kind == "show"})
-		q := mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value, Audio: f.Quality.Audio}
+		q := mediafiles.QualityOf(p, f.MediaInfo)
+		q.Audio = f.Quality.Audio
 		if q.Resolution == f.Quality.Resolution && q.Source == f.Quality.Source && q.Codec == f.Quality.Codec {
 			continue
 		}

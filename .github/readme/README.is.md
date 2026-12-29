@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: hljóðrás með athugasemdum telst ekki lengur sem tungumálið þitt.** Innflutningur í höndunum finnur sjónvarpsþáttinn þótt aðeins mappan fyrir ofan þáttaröðina beri nafn hans, norsk og dönsk heiti passa við sína kvikmynd og þjónn án tónlistar sækir ekki lengur plötuumslög. [Sjáðu hvað er nýtt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: þættir með sama nafni eru nú aðgreindir.** Kvikmynd sem kemur í tveimur skrám bíður í Yfirfara í stað þess að fara hálf inn, niðurhöl frá tengiforritum eru fjarlægð eftir innflutning og allar síður í Stillingum líta eins út. [Sjáðu hvað er nýtt](https://holyarrs.com/whats-new/)
 
 > Hvert veggspjald, hver stikla og hver einkunn í HolyArrs kemur frá server sem ég rek og borga sjálfur, svo að það haldist ókeypis fyrir alla. Ef HolyArrs gerði bíókvöldið aðeins betra heldur styrktaraðili ljósunum kveiktum fyrir okkur öll 💛
 >

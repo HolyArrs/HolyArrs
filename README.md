@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: a commentary track no longer counts as your language.** Importing by hand finds the show when only the folder above the season names it, Norwegian and Danish names match their movie, and a server without music no longer downloads music covers. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: shows with the same name are told apart.** A movie that comes in two files waits in Review instead of going in half, downloads from plugins are removed after import, and every Settings page has the same look. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

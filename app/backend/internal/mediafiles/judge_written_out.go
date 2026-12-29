@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -84,6 +85,11 @@ func spelledFirst(p releasename.Result, names []string, cands []*TitleRef) []*Ti
 	}
 	if len(first) == 0 {
 		return cands
+	}
+	// Two shows of one name and year stay open, but not for one that is only
+	// written that way: the spelled one of that year has it.
+	if y := p.Year.Value; y > 0 && slices.ContainsFunc(first, func(t *TitleRef) bool { return t.Year == y }) {
+		written = slices.DeleteFunc(written, func(t *TitleRef) bool { return t.Year == y })
 	}
 	return append(first, written...)
 }

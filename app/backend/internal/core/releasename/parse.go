@@ -35,6 +35,7 @@ var (
 	reLangCount  = regexp.MustCompile(`^\d+[xX]([A-Za-z]+)$`)
 	reSeparators = regexp.MustCompile(`[\s._()\[\]]+`)
 	reLastBrack  = regexp.MustCompile(`\[([^\[\]]+)\]\s*$`)
+	reBitDepth   = regexp.MustCompile(`(?i)^(8|10|12)-bit,?$`)
 	reCRC        = regexp.MustCompile(`\s*\[[0-9A-Fa-f]{8}\]\s*$`)
 	reNumNext    = regexp.MustCompile(`(?i)^[EXS]?\d{1,4}(?:E\d{1,4})?$`)
 	reLeadBrack  = regexp.MustCompile(`^\[([^\[\]]+)\]\s*`) // a group name may hold spaces: [Lab Fansub]
@@ -232,6 +233,13 @@ type ShowNumbers struct {
 	// Name is the episode name a single-episode or daily name gives after its
 	// numbers ("Show.S07E13.Ultimatum.1080p": "Ultimatum"); "" when none.
 	Name string `json:"name,omitempty"`
+	// SeasonByName says the season was given by its name ("Show Rising 05"),
+	// so it is the show's own season, however releases number it.
+	SeasonByName bool `json:"-"`
+	// SeasonGiven is another season number beside that name ("Show Rising
+	// S05"): it must be the one releases use for the season named. Beside
+	// running numbers it is the season named, which must have all of them.
+	SeasonGiven int `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
@@ -257,6 +265,11 @@ func (r *Result) MoreAudio() bool {
 func Parse(name string, h Hints) Result {
 	if h.Music {
 		return parseMusic(name, h)
+	}
+	if file, ok := QuotedFile(name); ok {
+		r := Parse(file, h)
+		r.Original = name
+		return r
 	}
 	// An "{edition-…}" tag is the edition, and its words and those of a media
 	// ID tag are no part of the title or the other facts. A cut in the rest of
@@ -412,7 +425,8 @@ func Parse(name string, h Hints) Result {
 		}
 		// A name whose marker was cut may have a hyphen inside its title
 		// (Spider-Man); the words after it are then not a group.
-		compound := tagWords[strings.ToLower(before+"-"+after[0])] || (repost && len(after) > 1)
+		compound := tagWords[strings.ToLower(before+"-"+after[0])] || (repost && len(after) > 1) ||
+			reBitDepth.MatchString(before+"-"+after[0]) // "[4K, SDR, 10-bit]"
 		// "S01E01-02", "1x01-02", a date: a number after the hyphen
 		// that the episode reader takes as part of the episode numbers is
 		// not a group. One reader decides, so a new episode form needs no
@@ -451,10 +465,10 @@ func Parse(name string, h Hints) Result {
 	if r.Group.Value == "" {
 		if m := reLastBrack.FindStringSubmatchIndex(s); m != nil {
 			inner := s[m[2]:m[3]]
-			// "[Thai]" at the end is a language, not the group, and
-			// "[Bluray-1080p]" the quality.
+			// "[Thai]" at the end is a language, not the group, "[Bluray-1080p]"
+			// the quality, and "[H265/2160p]" or "[10-bit]" neither.
 			allTags := !slices.ContainsFunc(strings.Split(inner, "-"), func(w string) bool { return !isTag(w) })
-			if !strings.ContainsAny(inner, " .") && !isTag(inner) && !allTags && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
+			if specList(inner) == nil && !reBitDepth.MatchString(inner) && !strings.ContainsAny(inner, " .") && !isTag(inner) && !allTags && !strings.EqualFold(inner, "ad") && !allLangWords(inner) {
 				r.Group = sure(inner)
 				bracketGroup = true
 				s = s[:m[0]]
@@ -487,7 +501,8 @@ func Parse(name string, h Hints) Result {
 	body = strings.ReplaceAll(body, "_", " ")
 	// "[Group].Title.-.05.[1080p]": a dotted anime name reads like a
 	// spaced one (same length, so the places found stay right).
-	if lead != "" && !strings.Contains(strings.TrimSpace(body), " ") {
+	dotted := lead != "" && !strings.Contains(strings.TrimSpace(body), " ")
+	if dotted {
 		body = strings.ReplaceAll(body, ".", " ")
 	}
 	sh, pre, kana, post, isShow, backwards := bracketTitleShow(body, lead != "", h.Show)
@@ -495,6 +510,10 @@ func Parse(name string, h Hints) Result {
 		var start, end int
 		if sh, start, end, isShow = findShow(body, lead != "", h.Show); isShow {
 			pre, post = body[:start], body[end:]
+		} else if glued := spaceGluedNumber(body); dotted && h.Show && glued != body {
+			if sh, start, end, isShow = findShow(glued, true, true); isShow {
+				pre, post = glued[:start], glued[end:]
+			}
 		}
 	}
 	if isShow {
@@ -568,7 +587,7 @@ func Parse(name string, h Hints) Result {
 		r.Year.Conf = Unknown
 	}
 	r.KanaTitle = kanaReading(toks[:end])
-	title := strings.Join(latinRun(toks[:end]), " ")
+	title := strings.TrimRight(strings.Join(latinRun(toks[:end]), " "), " /") // "RU / EN / (2026)"
 	if m := reArticle.FindStringSubmatch(title); m != nil {
 		title = m[2] + " " + m[1]
 	}

@@ -4,6 +4,32 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.20] - 2026-12-28
+### Added
+- Two shows with the same name are told apart by the year, the posting day, the episode's name and the Indexer's id. A season can have its own search names, also for an arc that runs over two seasons. ([#3235](https://github.com/HolyArrs/HolyArrs/pull/3235), [#3078](https://github.com/HolyArrs/HolyArrs/issues/3078)) [@atrotter01] [@zeezey]
+- Quality Rules can refuse 4K releases in H.264, which are often upscaled 1080p. Add "4K in H.264 (often upscaled)" under Never. ([#2745](https://github.com/HolyArrs/HolyArrs/pull/2745), [#3191](https://github.com/HolyArrs/HolyArrs/issues/3191)) [@AplAddict]
+### Changed
+- Settings: every page has the same card look. Forms to add or change something open in a window, and most ask before they close on words you typed. ([#2556](https://github.com/HolyArrs/HolyArrs/pull/2556), [#3190](https://github.com/HolyArrs/HolyArrs/issues/3190)) [@grtn91]
+- Settings > Libraries: each folder is a card with its own window, and drive problems show at the top with their fix. ([#2527](https://github.com/HolyArrs/HolyArrs/pull/2527), [#3188](https://github.com/HolyArrs/HolyArrs/issues/3188)) [@grtn91]
+- Sidebar: the settings menu matches the main menu, and every section folds and stays the way you left it. ([#2543](https://github.com/HolyArrs/HolyArrs/pull/2543), [#3189](https://github.com/HolyArrs/HolyArrs/issues/3189)) [@grtn91]
+- Remove after import now works for plugin Downloaders such as Soulseek (slskd), and an album's download stays while it may hold a missing track. It is on by default, and turning it off for a plugin was never saved before, so check the switch. slskd needs remote_file_management on. ([#3215](https://github.com/HolyArrs/HolyArrs/pull/3215), [#3331](https://github.com/HolyArrs/HolyArrs/pull/3331), [#3062](https://github.com/HolyArrs/HolyArrs/issues/3062)) [@patillacode] [@baptiste-gislot]
+- Importing from Radarr and Sonarr keeps naming patterns with words like {Custom Formats}, and Clean title words give the same names as in those apps (Law and Order, Pokemon). If you already use Clean words, new files and your next Rename get the new form. The update itself renames nothing. ([#3241](https://github.com/HolyArrs/HolyArrs/pull/3241), [#3327](https://github.com/HolyArrs/HolyArrs/pull/3327), [#2872](https://github.com/HolyArrs/HolyArrs/issues/2872)) [@zeezey]
+### Fixed
+- Import: a movie that comes in two files (CD1 and CD2) waits in Review and says so. Before, half of it could go into the Library as the whole movie. ([#3230](https://github.com/HolyArrs/HolyArrs/pull/3230), [#2970](https://github.com/HolyArrs/HolyArrs/issues/2970)) [Wideground]
+- Import: movies, shows and episodes with "Sample" in their own name are no longer taken for sample clips. ([#2888](https://github.com/HolyArrs/HolyArrs/pull/2888), [#2887](https://github.com/HolyArrs/HolyArrs/issues/2887)) [@zeezey]
+- Import: a download saved in a folder HolyArrs does not read says so and names the folder. Saving a path pair imports everything that waited for it. ([#3217](https://github.com/HolyArrs/HolyArrs/pull/3217), [#3330](https://github.com/HolyArrs/HolyArrs/pull/3330), [#3103](https://github.com/HolyArrs/HolyArrs/issues/3103)) [@zeezey] [cjannarbor]
+- Shows: episode files named "Episode 1", "100" or "TBA" no longer stay in Leftovers, and a Rescan places the ones already there. Stories in parts go to the right part. ([#3232](https://github.com/HolyArrs/HolyArrs/pull/3232), [#2967](https://github.com/HolyArrs/HolyArrs/issues/2967)) [@padsiwono] [Wideground]
+- Updates: when a new version never gets to work, the older one puts back the data from before the update by itself and opens. ([#3231](https://github.com/HolyArrs/HolyArrs/pull/3231), [#2785](https://github.com/HolyArrs/HolyArrs/issues/2785))
+- Music search no longer turns down every result when an artist has several albums with the same name and you keep only one. ([#3227](https://github.com/HolyArrs/HolyArrs/pull/3227), [#2773](https://github.com/HolyArrs/HolyArrs/issues/2773)) [rkon88]
+- Search finds a Library title by its name in your language, and shows it with that name and logo. ([#2792](https://github.com/HolyArrs/HolyArrs/pull/2792), [#3326](https://github.com/HolyArrs/HolyArrs/pull/3326), [#2791](https://github.com/HolyArrs/HolyArrs/issues/2791)) [@NiftyMule]
+- Plex, Jellyfin and the other media servers drop the old place right away when a title moves or its folder gets a new name. ([#3213](https://github.com/HolyArrs/HolyArrs/pull/3213), [#3328](https://github.com/HolyArrs/HolyArrs/pull/3328), [#2959](https://github.com/HolyArrs/HolyArrs/issues/2959)) [@baptiste-gislot]
+- Artist pictures and movie and show posters come back by themselves when the picture cache dropped them, also in Bazarr and phone apps. ([#2810](https://github.com/HolyArrs/HolyArrs/pull/2810), [#3329](https://github.com/HolyArrs/HolyArrs/pull/3329), [#2809](https://github.com/HolyArrs/HolyArrs/issues/2809)) [@mbartsch]
+- Indexers: releases from Russian trackers named like [H.265/2160p] are read with their real size, and no longer refused as SD. ([#3233](https://github.com/HolyArrs/HolyArrs/pull/3233), [#3184](https://github.com/HolyArrs/HolyArrs/issues/3184)) [@OleksiyPenkov]
+- A movie kept only as an ISO in a Look only folder counts as that movie's copy. ([#3236](https://github.com/HolyArrs/HolyArrs/pull/3236), [#2441](https://github.com/HolyArrs/HolyArrs/issues/2441)) [@iNeXcf]
+- Lists: a title from a Simkl list that could not be added is tried again at the next syncs. ([#3252](https://github.com/HolyArrs/HolyArrs/pull/3252), [#2896](https://github.com/HolyArrs/HolyArrs/issues/2896)) [@zeezey]
+### Plugins
+- Hymnarr 0.1.6 is new in the plugins list: it downloads the music from your Spotify and YouTube links. ([HolyArrs-Plugins#21](https://github.com/HolyArrs/HolyArrs-Plugins/pull/21)) [@Y4JS0N]
+
 ## [1.4.19] - 2026-12-28
 ### Changed
 - A commentary track no longer counts as one of a movie's or episode's languages. A file that has your language only as commentary counts as missing it, so HolyArrs looks for a better copy. Files in your Library are read again bit by bit after updating. ([#2936](https://github.com/HolyArrs/HolyArrs/pull/2936), [#2933](https://github.com/HolyArrs/HolyArrs/issues/2933)) [@jcharette]

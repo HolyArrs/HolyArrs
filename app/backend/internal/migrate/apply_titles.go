@@ -486,7 +486,7 @@ func (r *run) movieFolderHere(lfID int64, here, folder string) bool {
 	}
 	// A movie video directly in the folder, never an extra, as the fallback
 	// adopts it.
-	return len(library.MovieFeatures(lib, folder, 1)) > 0
+	return len(library.MovieFeatures(lib, folder, 1)) > 0 || r.m.Library.HoldsLookOnlyImage(r.ctx, lfID, folder)
 }
 
 // folderAt is the id of the Library folder at path here (0: none).

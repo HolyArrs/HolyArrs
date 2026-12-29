@@ -15,6 +15,7 @@ type ShowSeasonRow struct {
 	TitleID      int64
 	Number       int
 	Name         string
+	OtherNames   []SeasonWord
 	KeepUpToDate bool
 	Dropped      bool
 }
@@ -40,7 +41,7 @@ func ShowSeasonRows(ctx context.Context, db database.Lister, titleIDs []int64) (
 	if err != nil {
 		return nil, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT id, title_id, number, name, keep_up_to_date, dropped_at
+	rows, err := db.QueryContext(ctx, `SELECT id, title_id, number, name, other_names, keep_up_to_date, dropped_at
 		FROM parts WHERE kind = 'season' AND title_id IN (SELECT value FROM json_each(?)) ORDER BY title_id, number`, string(idsJSON))
 	if err != nil {
 		return nil, err
@@ -51,13 +52,15 @@ func ShowSeasonRows(ctx context.Context, db database.Lister, titleIDs []int64) (
 		var r ShowSeasonRow
 		var num sql.NullInt64
 		var dropped sql.NullString
-		if err := rows.Scan(&r.ID, &r.TitleID, &num, &r.Name, &r.KeepUpToDate, &dropped); err != nil {
+		var others string
+		if err := rows.Scan(&r.ID, &r.TitleID, &num, &r.Name, &others, &r.KeepUpToDate, &dropped); err != nil {
 			return nil, err
 		}
 		if num.Valid {
 			r.Number = int(num.Int64)
 		}
 		r.Dropped = dropped.Valid
+		_ = json.Unmarshal([]byte(others), &r.OtherNames)
 		out = append(out, r)
 	}
 	return out, rows.Err()

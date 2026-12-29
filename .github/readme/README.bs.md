@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzori"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: traka s komentarom više se ne računa kao tvoj jezik.** Ručni uvoz pronalazi seriju i kad je njeno ime samo na folderu iznad sezone, norveški i danski nazivi poklapaju se sa svojim filmom, a server bez muzike više ne preuzima muzičke omote. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: serije s istim imenom sada se razlikuju.** Film koji dođe u dvije datoteke čeka u Pregledu umjesto da uđe napola, preuzimanja iz dodataka uklanjaju se nakon uvoza, a sve stranice u Postavkama sada izgledaju isto. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sam vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsko veče, sponzorstvo drži svjetla upaljena za sve nas 💛
 >

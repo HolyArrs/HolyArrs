@@ -172,6 +172,9 @@ func parseTok(raw string) tok {
 // the word has no value.
 func tokValue(t tok, vals map[string]string) string {
 	v := vals[t.word]
+	if t.word == "title" && vals[keyOldWords] == "" && strings.HasSuffix(wordKey(t.name), "withoutyear") {
+		v = reEndYear.ReplaceAllString(v, "")
+	}
 	switch {
 	case t.word == "episode" && t.pad > 0 && vals[keyEpisodes] != "":
 		v = vals[keyEpisodes] // {episode:00} is the number, as in S{season:00}E{episode:00}
@@ -186,7 +189,7 @@ func tokValue(t tok, vals map[string]string) string {
 		return ""
 	}
 	if t.clean {
-		v = cleanTitle(v)
+		v = cleanWord(t, v, vals)
 	}
 	if t.pad > 0 {
 		v = padNumbers(v, t.pad)

@@ -102,8 +102,8 @@ func (im *Importer) join(ctx context.Context, j showJoin) error {
 // found by its file's own numbers, not only as what the release was grabbed as.
 func joining(j showJoin, open map[int64]bool) []int64 {
 	probe := *j.t
-	probe.seen, probe.oneVideo = seenCands(*j.d), videoFiles(j.cands) == 1
 	probe.Episodes = wantedToo(j, slices.Collect(maps.Keys(open)))
+	probe.seen, probe.oneVideo = seenCands(*j.d), videoFiles(j.cands, probe.names()...) == 1
 	sure, picked := false, map[string]bool{}
 	var more []int64
 	for _, st := range PlanEpisodes(j.cands, probe) {
