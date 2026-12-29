@@ -57,13 +57,12 @@ func (s *Searcher) otherYearQueries(ti mediafiles.Title, q Query, now time.Time)
 	return out
 }
 
-// siteAsksYear says a built-in site is sent the movie's year. One that is
-// asked by name alone has nothing new to say about another year.
+// siteAsksYear says a site is sent the movie's year when it is searched by
+// name (cardText). One that is asked by name alone has nothing new to say
+// about another year.
 func siteAsksYear(site string) bool {
-	if card := siteCard(site); card != nil {
-		return card.SearchText == ""
-	}
-	return !slices.Contains([]string{"tokyotoshokan", "bangumimoe", "bigfangroup"}, site)
+	card := siteCard(site)
+	return card == nil || card.SearchText == "" || card.SearchText == "imdb_then_title"
 }
 
 // nearYear keeps what a search under another year found whose name carries a
