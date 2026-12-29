@@ -50,3 +50,20 @@ func TestTakeOldReleaseFlags(t *testing.T) {
 		}
 	}
 }
+
+// A file never renamed after its import that is swapped for one of another
+// resolution does not keep the indexer flags of the file before it.
+func TestSwappedFileLosesFlags(t *testing.T) {
+	for header, kept := range map[string]bool{"2160p": false, "1080p": true, "": true} {
+		name := "Film.2020.1080p.WEB-DL.H264-GRP"
+		f := mediafiles.File{RelativePath: "Film (2020)/" + name + ".mkv", ReleaseName: &name}
+		info := map[string]any{mediafiles.SourceFlagsKey: []any{"internal"}, "resolution": header}
+		if namesOtherResolution(f, info) == kept {
+			t.Errorf("%s: seen as swapped %v", header, kept)
+		}
+		dropStaleRelease(&f, info)
+		if got := len(mediafiles.SourceFlags(info)) > 0; got != kept || *f.ReleaseName != name {
+			t.Errorf("%s: flags kept %v, release %s", header, got, *f.ReleaseName)
+		}
+	}
+}
