@@ -423,15 +423,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 			slotIDs = append(slotIDs, set.tracks[i].sl.ID)
 		}
 	}
-	turned, _ := s.turnedDownBatch(ctx, slotIDs)
-	turnedFor := func(slotID int64) []string {
-		if l, ok := turned[slotID]; ok {
-			return l
-		}
-		l, _ := s.turnedDown(ctx, slotID)
-		turned[slotID] = l
-		return l
-	}
+	turnedFor := s.turnedDownFor(ctx, slotIDs)
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
 	var outSince *time.Time

@@ -699,26 +699,6 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 
 func jobActor(r *jobs.Run) domain.Actor { return domain.Actor{Kind: "job", ID: r.Job.ID} }
 
-// turnedDown lists names and info hashes turned down for the Slot.
-func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, error) {
-	names, err := turnedDownNames(ctx, s.Store.Read(), slotID)
-	return mediafiles.TurnedDownKeys(names), err
-}
-
-// turnedDownBatch preloads turned-down keys for the requested Slots in one query.
-// Every requested ID is populated so misses never fall back to per-slot queries.
-func (s *Searcher) turnedDownBatch(ctx context.Context, slotIDs []int64) (map[int64][]string, error) {
-	raw, err := turnedDownNamesForSlots(ctx, s.Store.Read(), slotIDs)
-	out := make(map[int64][]string, len(slotIDs))
-	if err != nil {
-		return out, err
-	}
-	for _, id := range slotIDs {
-		out[id] = mediafiles.TurnedDownKeys(raw[id])
-	}
-	return out, nil
-}
-
 // pauseQuietly puts the Source on its back-off pause without a History line.
 func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause error) (kind, detail string, n int, until time.Time, paused bool) {
 	kind = KindDown

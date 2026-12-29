@@ -21,67 +21,27 @@ func refusedContent(why string) bool {
 	return strings.Contains(strings.ToLower(why), "unwanted ext")
 }
 
-// turnedDownNamesSQL prefixes the partial-index predicate (releases_turned_down)
-// so SQLite reads only turned-down rows instead of scanning every Release.
-const turnedDownNamesSQL = `SELECT name, COALESCE(info_hash, ''), protocol, COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases
-	WHERE ` + turnedDownList + `
-	AND ((state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
-		WHERE value = ?))
-	OR (json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?)))`
-
-// turnedDownNamesBatchSQL fetches turned-down release rows for many Slots in
-// one scan of the releases_turned_down partial index. Deduplication happens in
-// Go because SELECT DISTINCT pushes SQLite 3.46 off the partial index.
-const turnedDownNamesBatchSQL = `SELECT CAST(j.value AS INTEGER), r.id, r.name, COALESCE(r.info_hash, ''), r.protocol, COALESCE(json_extract(r.verdict, '$.turned_down_reason'), '')
+// turnedDownNamesSQL reads the turned-down Releases of the given Slots in one
+// scan of the releases_turned_down partial index, which only the exact index
+// condition reaches. A list of Slots in the verdict narrows the Release to
+// those. No DISTINCT: it makes SQLite leave the index.
+const turnedDownNamesSQL = `SELECT j.value, r.id, r.name, COALESCE(r.info_hash, ''), r.protocol, COALESCE(json_extract(r.verdict, '$.turned_down_reason'), '')
 	FROM releases r
-	JOIN json_each(COALESCE(json_extract(r.verdict, '$.turned_down_slot_ids'), r.matched_slot_ids, '[]')) j
+	JOIN json_each(COALESCE(json_extract(r.verdict, '$.turned_down_slot_ids'), r.matched_slot_ids)) j
 	WHERE (r.state = 'turned_down' OR json_extract(r.verdict, '$.turned_down_slot_ids') IS NOT NULL)
-	AND CAST(j.value AS INTEGER) IN (SELECT value FROM json_each(?))`
+	AND j.value IN (SELECT value FROM json_each(?))`
 
-func appendTurnedDownKey(out []string, name, hash, protocol, why string) []string {
-	if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !refusedContent(why) {
-		name = mediafiles.FailedOn(protocol, name)
-	}
-	out = append(out, name)
-	if hash != "" {
-		out = append(out, hash)
-	}
-	return out
-}
-
-// turnedDownNames lists the names and info hashes of Releases turned down
-// for the Slot, whole or for it alone. One whose download failed counts for
-// its own protocol only, unless what it held was refused (refusedContent).
-func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
-	rows, err := db.QueryContext(ctx, turnedDownNamesSQL, slotID, slotID)
+// turnedDownNames lists, for each Slot, the names and info hashes of Releases
+// turned down for it, whole or for it alone. One whose download failed counts
+// for its own protocol only, unless what it held was refused (refusedContent).
+func turnedDownNames(ctx context.Context, db *sql.DB, slotIDs []int64) (map[int64][]string, error) {
+	rows, err := db.QueryContext(ctx, turnedDownNamesSQL, jsonText(slotIDs))
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var out []string
-	for rows.Next() {
-		var n, h, protocol, why string
-		if err := rows.Scan(&n, &h, &protocol, &why); err != nil {
-			return nil, err
-		}
-		out = appendTurnedDownKey(out, n, h, protocol, why)
-	}
-	return out, rows.Err()
-}
-
-// turnedDownNamesForSlots lists the names and info hashes turned down for each
-// requested Slot in a single query.
-func turnedDownNamesForSlots(ctx context.Context, db *sql.DB, slotIDs []int64) (map[int64][]string, error) {
 	out := make(map[int64][]string, len(slotIDs))
-	if len(slotIDs) == 0 {
-		return out, nil
-	}
-	rows, err := db.QueryContext(ctx, turnedDownNamesBatchSQL, jsonText(slotIDs))
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	seen := make(map[[2]int64]bool)
+	seen := map[[2]int64]bool{}
 	for rows.Next() {
 		var slotID, releaseID int64
 		var n, h, protocol, why string
@@ -90,10 +50,45 @@ func turnedDownNamesForSlots(ctx context.Context, db *sql.DB, slotIDs []int64) (
 		}
 		k := [2]int64{slotID, releaseID}
 		if seen[k] {
-			continue
+			continue // the Release lists the Slot twice
 		}
 		seen[k] = true
-		out[slotID] = appendTurnedDownKey(out[slotID], n, h, protocol, why)
+		if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !refusedContent(why) {
+			n = mediafiles.FailedOn(protocol, n)
+		}
+		out[slotID] = append(out[slotID], n)
+		if h != "" {
+			out[slotID] = append(out[slotID], h)
+		}
 	}
 	return out, rows.Err()
+}
+
+// turnedDown lists names and info hashes turned down for the Slot.
+func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, error) {
+	names, err := turnedDownNames(ctx, s.Store.Read(), []int64{slotID})
+	return mediafiles.TurnedDownKeys(names[slotID]), err
+}
+
+// turnedDownFor answers turnedDown for the Slots of one search. All of them
+// are read together the first time one is asked for, so a search that matches
+// nothing reads nothing. A Slot not named, or a failed read, is asked alone.
+func (s *Searcher) turnedDownFor(ctx context.Context, slotIDs []int64) func(int64) []string {
+	var turned map[int64][]string
+	return func(slotID int64) []string {
+		if turned == nil {
+			turned = make(map[int64][]string, len(slotIDs))
+			if names, err := turnedDownNames(ctx, s.Store.Read(), slotIDs); err == nil {
+				for _, id := range slotIDs {
+					turned[id] = mediafiles.TurnedDownKeys(names[id])
+				}
+			}
+		}
+		l, ok := turned[slotID]
+		if !ok {
+			l, _ = s.turnedDown(ctx, slotID)
+			turned[slotID] = l
+		}
+		return l
+	}
 }
