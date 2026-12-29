@@ -625,7 +625,7 @@ const (
 	homeArrivalsProbeFiles  = 4000
 	homeArrivalsSampleFiles = 200
 	homeArrivalsSelect      = `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, t.created_at,
-		i.id, COALESCE(p.id, 0), COALESCE(p.number, 0), COALESCE(p.name, ''), f.added_at`
+		i.id, COALESCE(p.id, 0), COALESCE(p.number, 0), COALESCE(p.name, ''), f.added_at, s.id`
 	homeArrivalsCutoffSQL = `SELECT added_at FROM files WHERE state = 'present' AND role = 'main' ORDER BY added_at DESC LIMIT 1 OFFSET ?`
 )
 
@@ -643,6 +643,7 @@ type homeArrivalRow struct {
 	Number   int
 	PartName string
 	At       string
+	SlotID   int64
 }
 
 // homeArrivalsSampleSQL counts the view's rows among the newest files
@@ -674,6 +675,17 @@ func homeArrivalsFilesSQL(where string, bounded bool) string {
 		ORDER BY f.added_at DESC, s.id DESC LIMIT 2000`
 }
 
+func homeArrivalsFilesAfterSQL(where string) string {
+	return homeArrivalsSelect + `
+		FROM files f
+		CROSS JOIN slots s ON s.file_id = f.id
+		CROSS JOIN items i ON i.id = s.item_id
+		CROSS JOIN titles t ON t.id = i.title_id
+		LEFT JOIN parts p ON p.id = i.part_id
+		WHERE f.added_at > ? AND f.added_at <= ? AND (f.added_at < ? OR s.id < ?) AND f.state = 'present' AND f.role = 'main' AND ` + where + `
+		ORDER BY f.added_at DESC, s.id DESC LIMIT 2000`
+}
+
 func homeArrivalsTitlesSQL(where string) string {
 	return homeArrivalsSelect + `
 		FROM slots s JOIN files f ON f.id = s.file_id JOIN items i ON i.id = s.item_id
@@ -682,27 +694,41 @@ func homeArrivalsTitlesSQL(where string) string {
 		ORDER BY f.added_at DESC, s.id DESC LIMIT 2000`
 }
 
+func homeArrivalsTitlesAfterSQL(where string) string {
+	return homeArrivalsSelect + `
+		FROM slots s JOIN files f ON f.id = s.file_id JOIN items i ON i.id = s.item_id
+		JOIN titles t ON t.id = i.title_id LEFT JOIN parts p ON p.id = i.part_id
+		WHERE f.added_at > ? AND f.added_at <= ? AND (f.added_at < ? OR s.id < ?) AND f.state = 'present' AND f.role = 'main' AND ` + where + `
+		ORDER BY f.added_at DESC, s.id DESC LIMIT 2000`
+}
+
 // homeArrivalsRows loads up to homeArrivalsLimit newest present main-file
 // slot rows matching where, preferring a bounded files-first probe over the
 // covering files_added_at index and falling back to titles-first when the
 // filter is too narrow to fill 2000 rows from the newest 4000 files.
 func homeArrivalsRows(ctx context.Context, db *sql.DB, where string, args []any) ([]homeArrivalRow, error) {
+	rows, _, err := homeArrivalsFirstBatch(ctx, db, where, args)
+	return rows, err
+}
+
+func homeArrivalsFirstBatch(ctx context.Context, db *sql.DB, where string, args []any) ([]homeArrivalRow, bool, error) {
 	var one int
 	err := db.QueryRowContext(ctx, homeArrivalsExistsSQL(where), args...).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
-		return nil, nil
+		return nil, false, nil
 	}
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
 	var cutAt string
 	err = db.QueryRowContext(ctx, homeArrivalsCutoffSQL, homeArrivalsProbeFiles).Scan(&cutAt)
 	if errors.Is(err, sql.ErrNoRows) {
-		return scanHomeArrivalRows(ctx, db, homeArrivalsFilesSQL(where, false), args...)
+		rows, err := scanHomeArrivalRows(ctx, db, homeArrivalsFilesSQL(where, false), args...)
+		return rows, false, err
 	}
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 
 	// A view that matches few of the newest files (a Kid rating, Movies
@@ -710,14 +736,15 @@ func homeArrivalsRows(ctx context.Context, db *sql.DB, where string, args []any)
 	// nothing; a small sample of the newest files says so first.
 	var sampleAt string
 	if err := db.QueryRowContext(ctx, homeArrivalsCutoffSQL, homeArrivalsSampleFiles).Scan(&sampleAt); err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	var hits int
 	if err := db.QueryRowContext(ctx, homeArrivalsSampleSQL(where), append([]any{sampleAt}, args...)...).Scan(&hits); err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	if hits*homeArrivalsProbeFiles < homeArrivalsLimit*homeArrivalsSampleFiles {
-		return scanHomeArrivalRows(ctx, db, homeArrivalsTitlesSQL(where), args...)
+		rows, err := scanHomeArrivalRows(ctx, db, homeArrivalsTitlesSQL(where), args...)
+		return rows, true, err
 	}
 
 	boundedArgs := make([]any, 0, 1+len(args))
@@ -725,12 +752,13 @@ func homeArrivalsRows(ctx context.Context, db *sql.DB, where string, args []any)
 	boundedArgs = append(boundedArgs, args...)
 	rows, err := scanHomeArrivalRows(ctx, db, homeArrivalsFilesSQL(where, true), boundedArgs...)
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
 	if len(rows) == homeArrivalsLimit {
-		return rows, nil
+		return rows, false, nil
 	}
-	return scanHomeArrivalRows(ctx, db, homeArrivalsTitlesSQL(where), args...)
+	rows, err = scanHomeArrivalRows(ctx, db, homeArrivalsTitlesSQL(where), args...)
+	return rows, true, err
 }
 
 func scanHomeArrivalRows(ctx context.Context, db *sql.DB, query string, args ...any) ([]homeArrivalRow, error) {
@@ -741,7 +769,7 @@ func scanHomeArrivalRows(ctx context.Context, db *sql.DB, query string, args ...
 	var out []homeArrivalRow
 	for rows.Next() {
 		var r homeArrivalRow
-		if err := rows.Scan(&r.TitleID, &r.Kind, &r.Name, &r.Year, &r.Backdrop, &r.Logo, &r.Art, &r.Created, &r.ItemID, &r.PartID, &r.Number, &r.PartName, &r.At); err != nil {
+		if err := rows.Scan(&r.TitleID, &r.Kind, &r.Name, &r.Year, &r.Backdrop, &r.Logo, &r.Art, &r.Created, &r.ItemID, &r.PartID, &r.Number, &r.PartName, &r.At, &r.SlotID); err != nil {
 			_ = rows.Close()
 			return nil, err
 		}
