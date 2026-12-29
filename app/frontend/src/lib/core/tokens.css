@@ -271,6 +271,10 @@
 /* Aliases that point at themed values. Declared on every themed element so a
    nested data-theme wrapper resolves them against its own colours. */
 :root, [data-theme] {
+  /* See-through surfaces as they show over the page (theme-apply.ts), for places that must not stack them. */
+  --surface-1-solid: var(--surface-1);
+  --surface-2-solid: var(--surface-2);
+  --surface-3-solid: var(--surface-3);
   --ha-red: var(--accent);
   --ha-red-hover: var(--accent-soft);
   --ha-red-press: var(--accent-fill);

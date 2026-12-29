@@ -622,7 +622,7 @@
 	.dlgrid { --gap: 6px; min-width: 0; }
 	.tw { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
 	/* Muted text is mixed from the text colour to stay readable (4.5:1) on tinted rows. */
-	.tin { min-width: var(--c-in); --text-muted: color-mix(in srgb, var(--text) 66%, var(--surface-2)); }
+	.tin { min-width: var(--c-in); --text-muted: color-mix(in srgb, var(--text) 69%, var(--surface-2)); }
 	.dlrows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 	.qline { display: none; }
 	:global(.chead) + .dlrows { border-top: 0; }
@@ -725,7 +725,8 @@
 	.hdr { position: relative; z-index: 6; min-height: var(--topbar); box-sizing: border-box; padding-block: 0; border-bottom: 1px solid var(--line); }
 	.hdr::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 	.col { overflow: clip; border-radius: var(--r-card); }
-		.col > .listbox { background: var(--surface-2); border-radius: var(--r-card) var(--r-card) 0 0; }
+		/* The table stacks surfaces (list, table, row, chip): see-through ones are painted solid here, or they pile up into grey. */
+		.col > .listbox { --surface-1: var(--surface-1-solid); --surface-2: var(--surface-2-solid); --surface-3: var(--surface-3-solid); background: var(--surface-2); border-radius: var(--r-card) var(--r-card) 0 0; }
 	.col .tin { border-color: transparent; box-shadow: none; }
 	}
 	.tw::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text) 40%, transparent) padding-box; }

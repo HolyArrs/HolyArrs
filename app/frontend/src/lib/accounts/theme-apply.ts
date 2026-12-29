@@ -153,14 +153,30 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	const solid = (k: string) => formatColour(over(parseColour(pal[k]) ?? page, [page[0], page[1], page[2], 1]));
 	const soft = mode === 'dark' ? 16 : 10;
 	out['--accent-soft'] = `color-mix(in srgb, ${pal.accent} ${soft}%, transparent)`;
-	// Buttons put white words on the accent fill: darken it just enough that those words pass 4.5:1 (88% for most accents).
+	// Filled buttons carry the theme's words on the accent. The fill moves away from those words until they pass 4.5:1: darker under light
+	// words, lighter under dark ones (from 88% of the accent for most). An accent that cannot carry the words at all takes white ones.
 	const ac = parseColour(pal.accent) ?? [0, 0, 0, 1];
-	let fill = Number(sectionValue(t, mode, 'decor', 'accentFill') ?? 88);
-	while (fill > 40 && contrast([255, 255, 255, 1], [ac[0] * fill / 100, ac[1] * fill / 100, ac[2] * fill / 100, 1]) < 4.5) fill -= 2;
+	const filled = (p: number): [number, number, number, number] => [ac[0] * p / 100, ac[1] * p / 100, ac[2] * p / 100, 1];
+	const start = Number(sectionValue(t, mode, 'decor', 'accentFill') ?? 88);
+	const said = over(parseColour(pal['on-accent']) ?? [255, 255, 255, 1], filled(100));
+	const reads = (words: typeof said, p: number) => contrast(words, filled(p)) >= 4.5;
+	const darkWords = contrast(said, [0, 0, 0, 1]) < contrast(said, [255, 255, 255, 1]);
+	let words = said, fill = start;
+	if (darkWords) while (fill < 100 && !reads(words, fill)) fill = Math.min(100, fill + 2);
+	else while (fill > 40 && !reads(words, fill)) fill -= 2;
+	const carried = reads(words, fill);
+	if (!carried) {
+		words = [255, 255, 255, 1];
+		fill = start;
+		while (fill > 40 && !reads(words, fill)) fill -= 2;
+	}
+	// Under the pointer the fill goes darker, or lighter where darker would lose dark words.
+	const hover = darkWords && carried && !reads(words, fill - 6) ? Math.min(100, fill + 6) : fill - 6;
 	out['--accent-fill'] = `color-mix(in srgb, ${pal.accent} ${fill}%, #000)`;
-	out['--accent-fill-hover'] = `color-mix(in srgb, ${pal.accent} ${fill - 6}%, #000)`;
+	out['--accent-fill-hover'] = `color-mix(in srgb, ${pal.accent} ${hover}%, #000)`;
+	if (!carried) out['--on-accent'] = '#ffffff';
 	out['--sidebar-solid'] = solid(mode === 'dark' ? 'surface-1' : 'surface-2');
-	out['--surface-1-solid'] = solid('surface-1');
+	for (const k of ['surface-1', 'surface-2', 'surface-3']) out[`--${k}-solid`] = solid(k);
 	// Sheets (the library list and tool pages, History's filter menu, the Requests glass) keep their own grey gradient only with the
 	// HolyArrs surfaces; any other palette paints them from its own surface, so a theme never leaves a neutral grey panel behind.
 	const own = BUILT_IN[0][mode] as Record<string, string> | undefined;
