@@ -68,29 +68,49 @@ test('the phone Library toolbar stays on the screen, with the amber music button
 });
 
 // #3182: on a phone the Library tab opens the kind used last, so the way to the other kinds must be in plain sight.
-test('the phone Library names Movies, TV shows and Music and switches in one tap', async ({ browser }) => {
+test('the phone Library switches between Movies, TV shows and Music in its top row, in one tap', async ({ browser }) => {
 	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 	const page = await ctx.newPage();
 	await signIn(page, owner());
 	const kinds = page.getByRole('main').getByRole('radio', { name: /^(Movies|TV shows|Music)$/ });
-	for (const width of [320, 390, 700, 767]) {
+	const kind = (name: string) => page.getByRole('main').getByRole('radio', { name, exact: true });
+	for (const width of [320, 390, 640, 700, 767]) {
 		await page.setViewportSize({ width, height: 844 });
-		// A filter on takes room in the row above, and never the names.
 		await page.goto('/library?kind=show&show=missing');
 		await expect(kinds, `kinds at ${width}`).toHaveCount(3);
-		for (const kind of await kinds.all()) await expect(kind, `kind at ${width}`).toBeInViewport({ ratio: 1 });
+		for (const one of await kinds.all()) await expect(one, `kind at ${width}`).toBeInViewport({ ratio: 1 });
+		// In the row with the tools: no row of its own.
+		await expect(page.getByRole('toolbar').getByTestId('library-kind')).toBeVisible();
+		const tops = await page.locator('.toolbar button:visible').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
+		expect(Math.max(...tops) - Math.min(...tops), `one row at ${width}`).toBeLessThan(4);
 		await noSidewaysScroll(page);
 	}
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/library?kind=show');
-	await kinds.filter({ hasText: 'Movies' }).tap();
+	await kind('Movies').tap();
 	await expect(page).toHaveURL(/kind=movie/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Movies' })).toBeAttached();
-	await expect(kinds.filter({ hasText: 'Movies' })).toBeChecked();
+	await expect(kind('Movies')).toBeChecked();
 	// Arrow keys keep working after a switch: the focus stays on the switch.
 	await page.keyboard.press('ArrowRight');
 	await expect(page).toHaveURL(/kind=show/);
-	await expect(kinds.filter({ hasText: 'TV shows' })).toBeFocused();
+	await expect(kind('TV shows')).toBeFocused();
+	// The views and Columns moved into the ⋯ menu to make room.
+	await page.getByRole('button', { name: 'More actions' }).tap();
+	await page.getByRole('menuitemradio', { name: 'Banners' }).tap();
+	// A wide phone list has banner sizes, and keeps the way to them.
+	await page.setViewportSize({ width: 740, height: 900 });
+	await page.getByTestId('library-sort-filter').tap();
+	await expect(page.getByRole('region', { name: 'Banners' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.getByRole('button', { name: 'More actions' }).tap();
+	await page.getByRole('menuitemradio', { name: 'Rows' }).tap();
+	await page.getByRole('button', { name: 'More actions' }).tap();
+	await expect(page.getByRole('menuitemradio', { name: 'Rows' })).toBeChecked();
+	await page.getByRole('menuitem', { name: 'Columns' }).tap();
+	await expect(page.getByRole('dialog', { name: 'Columns' }).getByRole('checkbox').first()).toBeVisible();
+	await page.keyboard.press('Escape');
 	// The side menu has the three from 768 px up.
 	await page.setViewportSize({ width: 768, height: 844 });
 	await expect(kinds).toHaveCount(0);
@@ -112,10 +132,11 @@ test('the phone Library offers only the kinds this person has, and none before i
 		await r.fulfill({ response: res, json: { ...body, parts: body.parts.map((p) => change(p)) } });
 	});
 	const kinds = page.getByTestId('library-kind').getByRole('radio');
+	const names = async () => { await expect(kinds).toHaveCount(2); return kinds.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label'))); };
 	// Music hidden from this person: no Music, and a plain Library link does not open it either.
 	change = (p) => (p.part === 'music' ? { ...p, hidden_for_you: true } : p);
 	await page.goto('/library?kind=movie');
-	await expect(kinds).toHaveText(['Movies', 'TV shows']);
+	expect(await names()).toEqual(['Movies', 'TV shows']);
 	await page.evaluate(() => localStorage.setItem('holyarrs.library-last-kind', 'artist'));
 	await page.getByRole('link', { name: 'Library', exact: true }).tap();
 	await expect(page).toHaveURL(/kind=movie/);
@@ -126,7 +147,7 @@ test('the phone Library offers only the kinds this person has, and none before i
 		await r.fulfill({ response: res, json: { ...(await res.json()), max_rating: 'PG' } });
 	});
 	await page.goto('/library?kind=movie');
-	await expect(kinds).toHaveText(['Movies', 'TV shows']);
+	expect(await names()).toEqual(['Movies', 'TV shows']);
 	await page.unroute('**/api/v1/auth/me');
 	// Only Movies on: nothing to switch, and nothing flashes while the answer is on its way.
 	change = (p) => (p.part === 'music' || p.part === 'shows' ? { ...p, on: false } : p);

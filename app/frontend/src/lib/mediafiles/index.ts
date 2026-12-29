@@ -80,7 +80,6 @@ export { default as LibraryRemoveDialog } from './LibraryRemoveDialog.svelte';
 export { default as LibraryRelinkDialog } from './LibraryRelinkDialog.svelte';
 export { default as LibraryTagsDialog } from './LibraryTagsDialog.svelte';
 export { default as LibraryFolderRow } from './LibraryFolderRow.svelte';
-export { default as LibraryKindSwitch } from './LibraryKindSwitch.svelte';
 export { folderChoicesFor } from './folder-choices.ts';
 export { default as LibrarySortFilter } from './LibrarySortFilter.svelte';
 export { default as LibraryToolPage } from './LibraryToolPage.svelte';
