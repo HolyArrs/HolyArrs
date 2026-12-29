@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"os"
-	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -293,21 +292,6 @@ type FolderInput struct {
 	LookOnly bool `json:"look_only"`
 	// Flat: movies sit as files directly in the folder (movie folders only).
 	Flat bool `json:"flat"`
-}
-
-// FullPath reports whether p is a full folder path HolyArrs can use: a
-// Linux container path (/data/media/movies, on any host) or a full path of
-// the host it runs on. A path Git Bash mangled ("C:/Program Files/Git/data/...",
-// made when a container is set up without MSYS_NO_PATHCONV=1) never is.
-func FullPath(p string) bool {
-	slash := strings.ToLower(filepath.ToSlash(p))
-	if len(slash) > 2 && slash[1] == ':' && strings.HasPrefix(slash[2:], "/program files/git/") {
-		return false
-	}
-	if path.IsAbs(filepath.ToSlash(p)) && filepath.VolumeName(p) == "" {
-		return true
-	}
-	return filepath.IsAbs(p)
 }
 
 // UnsafeFolder reports whether p, symlinks followed, is a filesystem or
