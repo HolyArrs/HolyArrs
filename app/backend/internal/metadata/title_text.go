@@ -271,6 +271,7 @@ func textKey(kind, tmdbID string) string { return "title_text|" + kind + "|" + t
 // keepTexts keeps a title's texts in memory and on Disk, as long as other
 // kept details.
 func (t *TMDB) keepTexts(ctx context.Context, kind, tmdbID string, texts map[string]TitleText) {
+	texts[pickedKey] = TitleText{}
 	t.rememberTexts(kind, tmdbID, texts)
 	if t.Disk == nil {
 		return
@@ -304,7 +305,7 @@ func textIn(texts map[string]TitleText, lang string) TitleText {
 }
 
 // KeptText is a title's text in an app language, from what its details
-// left (memory, then Disk); it never asks outside. ok is false when no
+// left (memory, then Disk); it never waits for an outside answer. ok is false when no
 // details were read for the title yet; an empty text means English.
 func (t *TMDB) KeptText(ctx context.Context, kind, tmdbID, lang string) (TitleText, bool) {
 	t.mu.Lock()
@@ -316,6 +317,9 @@ func (t *TMDB) KeptText(ctx context.Context, kind, tmdbID, lang string) (TitleTe
 			ok = true
 			t.rememberTexts(kind, tmdbID, texts)
 		}
+	}
+	if oldPick(texts, lang) {
+		t.pickAgain([2]string{kind, tmdbID})
 	}
 	return textIn(texts, lang), ok
 }
@@ -334,7 +338,8 @@ func (t *TMDB) KeptTexts(ctx context.Context, refs [][2]string, lang string) map
 	}
 	out := make(map[[2]string]TitleText)
 	seen := make(map[[2]string]struct{}, len(refs))
-	var missing [][2]string
+	var missing, old [][2]string
+	defer func() { t.pickAgain(old...) }()
 	t.mu.Lock()
 	for _, ref := range refs {
 		if ref[0] == "" || ref[1] == "" {
@@ -347,6 +352,9 @@ func (t *TMDB) KeptTexts(ctx context.Context, refs [][2]string, lang string) map
 		if texts, ok := t.texts[ref[0]+"|"+ref[1]]; ok {
 			if x := textIn(texts, lang); x != (TitleText{}) {
 				out[ref] = x
+			}
+			if oldPick(texts, lang) {
+				old = append(old, ref)
 			}
 			continue
 		}
@@ -374,6 +382,9 @@ func (t *TMDB) KeptTexts(ctx context.Context, refs [][2]string, lang string) map
 				}
 				ref := byKey[k]
 				loaded[ref[0]+"|"+ref[1]] = texts
+				if oldPick(texts, lang) {
+					old = append(old, ref)
+				}
 				if x := textIn(texts, lang); x != (TitleText{}) {
 					out[ref] = x
 				}
@@ -385,6 +396,9 @@ func (t *TMDB) KeptTexts(ctx context.Context, refs [][2]string, lang string) map
 			var texts map[string]TitleText
 			if err == nil && found && json.Unmarshal(b, &texts) == nil {
 				loaded[ref[0]+"|"+ref[1]] = texts
+				if oldPick(texts, lang) {
+					old = append(old, ref)
+				}
 				if x := textIn(texts, lang); x != (TitleText{}) {
 					out[ref] = x
 				}
