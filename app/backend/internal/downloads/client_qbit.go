@@ -48,6 +48,7 @@ type Qbittorrent struct {
 	key        string
 	user, pass string
 	signInMu   sync.Mutex
+	signInCall *qbitSignIn
 	refusedAt  time.Time
 	refusedErr error
 	verMu      sync.Mutex
@@ -252,7 +253,7 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		_, _ = w.Write(r.File)
 		_ = mw.Close()
-		code, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes(), http.StatusConflict)
+		code, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes(), http.StatusConflict, http.StatusUnsupportedMediaType)
 	} else {
 		f := url.Values{"urls": {r.URL}}
 		if r.Category != "" {
@@ -281,9 +282,11 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 	if err == nil && (code == http.StatusConflict || strings.TrimSpace(string(b)) == "Fails.") {
 		return q.addRefused(ctx, hash, r)
 	}
+	if err == nil && code == http.StatusUnsupportedMediaType {
+		return "", releaseRefused{"qbittorrent refused the torrent"}
+	}
 	if err != nil {
-		// A 4xx answer (400 bad arguments, 415 unreadable torrent file) is a clear no.
-		// 408 and 429 are not: the client may still take the torrent.
+		// A 4xx answer (400 bad arguments) is a clear no; after a 408 or 429 the client may still take the torrent.
 		refused := code >= 400 && code < 500 && code != http.StatusRequestTimeout && code != http.StatusTooManyRequests
 		// A failed connect never reached qBittorrent, so another Downloader can take over.
 		var op *net.OpError
@@ -474,18 +477,58 @@ func (q *Qbittorrent) Remove(ctx context.Context, id string, deleteFiles bool) e
 	return err
 }
 
+type qbitSignIn struct {
+	done   chan struct{}
+	err    error
+	gaveUp bool // the caller that sent it left or ran out of time
+}
+
 // signIn logs in with the user and password. A refused sign-in is remembered for a while and returned at once, to protect the address from a ban.
 // A 403 means banned; a 200 with the word Fails. or a 401 means wrong credentials.
 func (q *Qbittorrent) signIn(ctx context.Context) error {
 	q.signInMu.Lock()
-	defer q.signInMu.Unlock()
 	if !q.refusedAt.IsZero() && time.Since(q.refusedAt) < qbitSignInPause {
-		return q.refusedErr
+		err := q.refusedErr
+		q.signInMu.Unlock()
+		return err
 	}
+	if call := q.signInCall; call != nil {
+		q.signInMu.Unlock()
+		select {
+		case <-call.done:
+			if call.gaveUp {
+				return q.signIn(ctx) // that says nothing about qBittorrent
+			}
+			return call.err
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	call := &qbitSignIn{done: make(chan struct{})}
+	q.signInCall = call
+	q.signInMu.Unlock()
+
+	err, pause := q.doSignIn(ctx)
+
+	q.signInMu.Lock()
+	switch pause {
+	case 1:
+		q.refusedAt, q.refusedErr = time.Time{}, nil
+	case 2:
+		q.refusedAt, q.refusedErr = time.Now(), err
+	}
+	call.err, call.gaveUp = err, err != nil && ctx.Err() != nil
+	q.signInCall = nil
+	close(call.done)
+	q.signInMu.Unlock()
+	return err
+}
+
+func (q *Qbittorrent) doSignIn(ctx context.Context) (error, int) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, q.base+"/api/v2/auth/login",
 		strings.NewReader(url.Values{"username": {q.user}, "password": {q.pass}}.Encode()))
 	if err != nil {
-		return err
+		return err, 0
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("Referer", q.base)
@@ -495,23 +538,21 @@ func (q *Qbittorrent) signIn(ctx context.Context) error {
 		if errors.As(err, &ue) {
 			err = ue.Err
 		}
-		return fmt.Errorf("qbittorrent auth/login: %w", err)
+		return fmt.Errorf("qbittorrent auth/login: %w", err), 0
 	}
 	defer resp.Body.Close()
 	b, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
 	text := strings.TrimSpace(string(b))
 	switch {
 	case resp.StatusCode == http.StatusNoContent, resp.StatusCode == http.StatusOK && text != "Fails.":
-		q.refusedAt, q.refusedErr = time.Time{}, nil
-		return nil
+		return nil, 1
 	case resp.StatusCode == http.StatusForbidden:
-		q.refusedAt, q.refusedErr = time.Now(), ErrQbitBanned
+		return ErrQbitBanned, 2
 	case resp.StatusCode == http.StatusUnauthorized, resp.StatusCode == http.StatusOK:
-		q.refusedAt, q.refusedErr = time.Now(), ErrAuth
+		return ErrAuth, 2
 	default:
-		return fmt.Errorf("qbittorrent auth/login: %s", resp.Status)
+		return fmt.Errorf("qbittorrent auth/login: %s", resp.Status), 0
 	}
-	return q.refusedErr
 }
 
 // call runs an API request and signs in again once if the session ended. A key that is refused is final.

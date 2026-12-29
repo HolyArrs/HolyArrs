@@ -11,7 +11,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // A browser add-on hands a signed-in site's cookie to one Source. It holds no
@@ -117,7 +116,7 @@ func takesCookie(site string) bool {
 	if site == "iptorrents" {
 		return true
 	}
-	card := cards.Current()[site]
+	card := siteCard(site)
 	return card != nil && card.SignIn.Type == "cookie"
 }
 

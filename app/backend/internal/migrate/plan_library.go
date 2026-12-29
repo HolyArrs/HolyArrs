@@ -132,7 +132,7 @@ func (b *builder) profiles(s *Snapshot) {
 	}
 	for i, q := range s.QualitySizes {
 		switch {
-		case !slices.Contains(mediafiles.Ladder, library.QualityStep(q.Quality)):
+		case !slices.Contains(mediafiles.Ladder, library.SizeStep(q.Quality)):
 			b.not(GroupRules, b.from("quality_sizes", i), q.Quality+" size", "no quality step here for it")
 		case ownRules:
 			b.p.Mapped = append(b.p.Mapped, b.from("quality_sizes", i))
@@ -657,6 +657,7 @@ func (b *builder) titleList(s *Snapshot) {
 			}
 		}
 		tp.EpisodesOff = t.EpisodesOff
+		tp.numbering = t.Numbering
 		gateNote := ""
 		if kind == "movie" {
 			if v := str(anyKey(t.Extra, "minimum_availability")); v != "" {

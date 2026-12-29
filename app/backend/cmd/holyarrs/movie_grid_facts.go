@@ -46,10 +46,7 @@ type movieStatuses map[string]bool
 
 func (s movieStatuses) mark(slot mediafiles.MovieGridSlot) {
 	switch slot.State {
-	case "in_library":
-		s["have"] = true
 	case "better_wanted":
-		s["have"] = true
 		s["better"] = true
 	case "not_out_yet":
 		s["not_out_yet"] = true
@@ -58,6 +55,10 @@ func (s movieStatuses) mark(slot mediafiles.MovieGridSlot) {
 	}
 	if slot.FileState == "missing" {
 		s["file_missing"] = true
+		return
+	}
+	if slot.State == "in_library" || slot.State == "better_wanted" {
+		s["have"] = true
 	}
 }
 func (s movieStatuses) matches(key string) bool { return key == "" || key == "all" || s[key] }

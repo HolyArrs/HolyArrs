@@ -58,12 +58,21 @@ func (r *run) neverAdd(it Item) (string, string) {
 func (r *run) source(it Item) (string, string) {
 	s := it.Source
 	if r.id("SELECT id FROM sources WHERE name = ? COLLATE NOCASE", it.Name) != 0 {
+		if r.otherSeedGoal(it, "name = ? COLLATE NOCASE", it.Name) {
+			return ResAlready, "a Source with this name is here; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "a Source with this name is here"
 	}
-	if r.sameSource(s) != "" {
+	if name := r.sameSource(s); name != "" {
+		if r.otherSeedGoal(it, "name = ?", name) {
+			return ResAlready, "a Source at this address is already there, kept; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "a Source at this address is already there, kept"
 	}
 	if name := r.sameIndexerHere(it); name != "" {
+		if r.otherSeedGoal(it, "name = ?", name) {
+			return ResAlready, "the same as " + name + ", a Source that is here; the old app's seeding goal is not brought over"
+		}
 		return ResAlready, "the same as " + name + ", a Source that is here"
 	}
 	what := s.Format + " at " + s.URL + ", paused until you check and resume it"
@@ -73,7 +82,16 @@ func (r *run) source(it Item) (string, string) {
 	local := false
 	prio := s.Priority
 	in := sources.Input{Name: it.Name, Format: s.Format, Protocol: s.Protocol, URL: s.URL, Kinds: s.Kinds, Categories: s.Categories,
-		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local}
+		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Limits: s.Limits, Priority: &prio, AllowLocal: &local}
+	if s.SeedGoal != nil {
+		// Added to any limits already set, not put in their place.
+		limits := domain.SourceLimits{}
+		if in.Limits != nil {
+			limits = *in.Limits
+		}
+		limits.SeedGoal = s.SeedGoal
+		in.Limits = &limits
+	}
 	if key := r.prowlarrKey(s.URL); key != "" {
 		in.APIKey = key
 		what += "; uses the key of the Prowlarr you imported from"
@@ -496,7 +514,7 @@ func (r *run) createAsk(it Item, row *domain.Ask, by int64, asked time.Time, exp
 		if _, err = tx.Exec("INSERT INTO ask_people (ask_id, user_id, asked_at, counted) VALUES (?, ?, ?, 0)", id, by, database.FormatTime(asked)); err != nil {
 			return err
 		}
-		baseline, _ := json.Marshal(askBaseline{UserID: by, AskedAt: database.FormatTime(asked), UserFingerprint: askerFP})
+		baseline, _ := json.Marshal(askBaseline{UserID: by, AskedAt: database.FormatTime(asked), UserFingerprint: askerFP, State: row.State})
 		return r.markTx(tx, it.Key, "ask", id, "", string(baseline))
 	})
 	return id, err
@@ -508,10 +526,9 @@ func (r *run) ask(it Item) (string, string) {
 		return ResSkipped, "its part is off"
 	}
 	tmdb := a.IDs["tmdb"]
-	existing := r.id(`SELECT id FROM asks WHERE kind = ? AND four_k = ? AND state IN ('asked', 'approved') AND (ref = ? OR (tmdb_id != '' AND tmdb_id = ?))`, a.Kind, a.FourK, a.Ref, tmdb)
 	var titleID int64
 	if a.Kind == "movie" {
-		titleID, _ = library.TitleByTMDB(r.ctx, r.m.Store.Read(), tmdb)
+		titleID, tmdb = r.askedMovie(tmdb)
 	} else {
 		titleID, _ = library.ShowByIDs(r.ctx, r.m.Store.Read(), a.IDs)
 	}
@@ -526,6 +543,7 @@ func (r *run) ask(it Item) (string, string) {
 			note = strings.TrimSpace(note + "; asked by " + a.ByName + " in " + a.App)
 		}
 	}
+	existing := r.askHere(it.Key, a, by, tmdb)
 	if existing != 0 {
 		expectedAskFP, askIdentityErr := askIdentity(r.ctx, r.m.Store.Read(), existing)
 		expectedUserFP, userIdentityErr := r.expectedUserIdentity(a.By, by)
@@ -602,6 +620,27 @@ func (r *run) ask(it Item) (string, string) {
 	}
 	note = strings.Trim(note, "; ")
 	what := map[string]string{"asked": "waiting", "approved": "approved", "available": "done"}[state]
+	row := domain.Ask{Kind: a.Kind, TMDBID: tmdb, Name: it.Name, State: state, Note: clip(note, 300),
+		Ref: a.Ref, SourceIDs: a.IDs, Seasons: append([]int{}, a.Seasons...), Albums: []domain.AskAlbum{}, FourK: a.FourK}
+	if a.Kind == "movie" {
+		row.Seasons = []int{}
+	}
+	requests.ImportedQuality(&row)
+	if titleID != 0 {
+		row.TitleID = &titleID
+	}
+	if a.Kind == "show" && state == "approved" {
+		// Everything it asked for is on file: finished here too, with no
+		// "Ready to watch" for something that came with the move.
+		ready, err := requests.ShowIn(r.ctx, r.m.Store.Read(), row)
+		if err != nil {
+			return ResFailed, err.Error()
+		}
+		if ready {
+			state, row.State = "available", "available"
+			what = "done"
+		}
+	}
 	if r.dry {
 		if by < 0 {
 			return ResCreate, what + ", by the new person"
@@ -619,15 +658,7 @@ func (r *run) ask(it Item) (string, string) {
 	if timeErr != nil {
 		return ResFailed, "the import's stable request time was not found: " + timeErr.Error()
 	}
-	row := domain.Ask{Kind: a.Kind, TMDBID: tmdb, Name: it.Name, State: state, AskedBy: by, AskedAt: asked, Note: clip(note, 300),
-		Ref: a.Ref, SourceIDs: a.IDs, Seasons: append([]int{}, a.Seasons...), Albums: []domain.AskAlbum{}, FourK: a.FourK}
-	if a.Kind == "movie" {
-		row.Seasons = []int{}
-	}
-	requests.ImportedQuality(&row)
-	if titleID != 0 {
-		row.TitleID = &titleID
-	}
+	row.AskedBy, row.AskedAt = by, asked
 	r.askDetails(&row)
 	var decidedBy int64
 	var expectedDeciderFP string

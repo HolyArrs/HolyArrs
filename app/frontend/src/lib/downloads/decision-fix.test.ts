@@ -1,7 +1,7 @@
 import { canImportAgain, importAgainBeside, retryMinutes, mayImportAgain, decisionFix, noMatchKind, packImportAgain, reasonKind, reasonWords, refusedLine } from './decision-fix.ts';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import en from '../core/i18n/messages/en/server-lines.json';
-import { plainReason } from '../core/plain.ts';
+import { plainReason, unreadFolder } from '../core/plain.ts';
 import { describe, expect, it } from 'vitest';
 
 const dec = (o: Record<string, unknown>) => ({ kind: 'movie', why: 'conflict', download_id: 7, reason: '', ...o }) as Parameters<typeof decisionFix>[0];
@@ -268,5 +268,30 @@ describe('minutes until the import is tried again', () => {
 	];
 	it.each(cases)('%s', (_name, at, want) => {
 		expect(retryMinutes(at, now)).toBe(want);
+	});
+});
+
+describe('a folder HolyArrs does not read', () => {
+	const reason = "HolyArrs doesn't read the folder this download is saved in: /data/completed/Music; add a path pair for it or for a folder above it in Settings › Downloaders, or press Test there, then import again.";
+	const d = dec({ kind: 'artist', reason });
+	it('leads to the Downloaders, with Import again beside it, and keeps the folder in the line', () => {
+		expect(unreadFolder(reason)).toBe(true);
+		expect(decisionFix(d)).toBe('folder');
+		expect(importAgainBeside(d, 'folder')).toBe(true);
+		expect(packImportAgain([d, d])).toBe(true);
+		expect(canImportAgain(d)).toBe(true);
+		expect(reasonKind(d)).toBe('plain');
+		expect(reasonWords(reason)).toBe(reason);
+		expect(plainReason(reason)).toEqual({ text: reason });
+	});
+});
+
+describe('a folder an old version listed as a file', () => {
+	it('offers Import again for a movie, an episode and a track', () => {
+		for (const lead of ['the file could not be placed', 'the file for S01E01 could not be placed']) {
+			const d = dec({ reason: lead + ': the source is not a plain file (a symlink or something else).' });
+			expect(canImportAgain(d)).toBe(true);
+			expect(decisionFix(d)).toBe('again');
+		}
 	});
 });

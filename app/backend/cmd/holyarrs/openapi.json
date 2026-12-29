@@ -3182,6 +3182,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. Left out when there are none.",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "id": {
             "type": "integer"
           },
@@ -3245,6 +3252,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. On edit, omit this array to keep the extra pairs or send [] to clear them. Omit both primary fields to keep the first pair. To clear all mappings, send two empty strings and [].",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "kind": {
             "description": "Set when adding only.",
             "enum": [
@@ -3297,6 +3311,23 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "MediaServerPath": {
+        "properties": {
+          "path_from": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path_to": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path_from",
+          "path_to"
+        ],
         "type": "object"
       },
       "Message": {
@@ -5451,7 +5482,7 @@
             "type": "boolean"
           },
           "missing_search_count": {
-            "description": "Slots looked for in the daily missing search, oldest searched first; 0 is off, at most 500 (default 20).",
+            "description": "Searches the daily missing search queues, oldest searched first; an album or season counts once. 0 is off, at most 500 (default 20).",
             "type": "integer"
           },
           "missing_search_music": {
@@ -5538,6 +5569,25 @@
           },
           "number": {
             "type": "integer"
+          },
+          "other_names": {
+            "description": "Names a person says releases give the season.",
+            "items": {
+              "properties": {
+                "first": {
+                  "description": "The number the season's first episode has after the name, when not 1.",
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -6000,6 +6050,12 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
+                  },
                   "ratio": {
                     "exclusiveMinimum": 0,
                     "maximum": 1000,
@@ -6268,6 +6324,12 @@
                     "maximum": 525600,
                     "minimum": 1,
                     "type": "integer"
+                  },
+                  "pack_ratio": {
+                    "description": "Whole seasons and discographies; missing uses ratio.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000,
+                    "type": "number"
                   },
                   "ratio": {
                     "exclusiveMinimum": 0,
@@ -7694,6 +7756,11 @@
           "folder_path": {
             "type": "string"
           },
+          "hands_main_to": {
+            "description": "On the main Version of one title: the Version that becomes main when this one is removed. Left out while the main Version can't be removed, and in lists.",
+            "format": "int64",
+            "type": "integer"
+          },
           "id": {
             "format": "int64",
             "type": "integer"
@@ -8750,7 +8817,23 @@
     },
     "/api/v1/app/update/go-back": {
       "post": {
-        "description": "Puts back the version that ran before the last update.",
+        "description": "Puts back the version that ran before the last update and restarts. When that version cannot read the data because the update changed how it is stored, the answer is 409 with data_from: send data=true to put back the backup from before the update too. Changes made since then are left behind, in backups/before-restore-<time>. That part needs the owner and a password sign-in from the last few minutes, or an API key.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "description": "Put back the data from before the update too, when the older version needs it.",
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
         "responses": {
           "202": {
             "content": {
@@ -8761,6 +8844,46 @@
               }
             },
             "description": "The updater's state"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad input."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The data from before the update has to go back too, and this is not the owner, or not a password sign-in from the last few minutes or an API key."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data_from": {
+                      "description": "When the backup was made that has to go back too; send data=true to agree.",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Nothing changed: the data has to go back too (data_from), or there is nothing to go back to, with the reason."
           }
         },
         "summary": "Go back to the previous version",
@@ -19157,6 +19280,9 @@
                 "properties": {
                   "downloader_id": {
                     "type": "integer"
+                  },
+                  "force": {
+                    "type": "boolean"
                   }
                 },
                 "type": "object"
@@ -19171,6 +19297,9 @@
           },
           "404": {
             "description": "No such release."
+          },
+          "409": {
+            "description": "Its indexer is at its pick limit: needs_force is true and reasons says so. Send force to download it anyway."
           },
           "502": {
             "description": "The Downloader or Source refused it."
@@ -20569,7 +20698,7 @@
     },
     "/api/v1/library-folders/{id}/disk-check": {
       "get": {
-        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. empty and mostly_gone say the folder may be a drive or share that is not mounted (the rescan rule for a dropped mount). Nothing changes.",
+        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, still_missing lists files marked missing earlier that are still gone and can be looked for again (kept up to date, not protected, nothing downloading), still_left counts the other files marked missing that are still gone, still_mostly_gone says most files are gone when those marked missing earlier count too, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. empty and mostly_gone say the folder may be a drive or share that is not mounted (the rescan rule for a dropped mount). Nothing changes.",
         "operationId": "checkDisk",
         "parameters": [
           {
@@ -20595,7 +20724,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Brings the named records in line with the disk, looking at each again first: missing and present mark files as a rescan does; remove takes titles out of the Library (files stay on disk, nothing joins the Never-add list) when none of their files is on disk and they use this folder. Anything that changed since the check is counted in skipped; titles kept whole (a protected copy) are named in not_removed. No file is touched.",
+        "description": "Brings the named records in line with the disk, looking at each again first: missing and present mark files as a rescan does; look_again makes the movie, episode or track of a file marked missing wanted again; remove takes titles out of the Library (files stay on disk, nothing joins the Never-add list) when none of their files is on disk and they use this folder. Anything that changed since the check is counted in skipped; titles kept whole (a protected copy) are named in not_removed. No file is touched.",
         "operationId": "fixDisk",
         "parameters": [
           {
@@ -20612,6 +20741,14 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "look_again": {
+                    "description": "Ids of files marked missing whose movie, episode or track is wanted again. A protected or changed file is skipped.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
                   "missing": {
                     "description": "File ids to mark missing.",
                     "items": {
@@ -20621,7 +20758,7 @@
                     "type": "array"
                   },
                   "mounted": {
-                    "description": "The owner checked the drive or share is mounted. Needed to mark files missing or remove titles when the folder is empty or most of its files are gone.",
+                    "description": "The owner checked the drive or share is mounted. Needed to mark files missing, look for them again or remove titles when the folder is empty or most of its files are gone.",
                     "type": "boolean"
                   },
                   "present": {
@@ -20932,7 +21069,7 @@
     },
     "/api/v1/library-folders/{id}/tidy/undo": {
       "post": {
-        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed; undo can be tried again for it. 409 when there is nothing to undo.",
+        "description": "Puts the files of the last tidy of this Library folder back where they were and removes the folders it made once empty. A file whose old place is taken again stays and is listed under failed, and so does one that is in the Library now, with its subtitles, .nfo and pictures; undo can be tried again for them. A file that is no longer where the tidy put it is listed once. 409 when there is nothing to undo.",
         "operationId": "undoTidy",
         "parameters": [
           {
@@ -24374,7 +24511,7 @@
                 }
               }
             },
-            "description": "Not the owner or not a password sign-in."
+            "description": "Not the owner or not a password sign-in; with use_plex, code reauth asks for the password again."
           }
         },
         "summary": "Find an old app's API key",
@@ -25020,7 +25157,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {
@@ -25120,7 +25257,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {
@@ -25256,7 +25393,7 @@
                 }
               }
             },
-            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope."
+            "description": "Not the owner or an admin, not a password sign-in, or a key without the admin scope; when a key kept by Seerr would go to another address, code reauth asks for the password again."
           },
           "413": {
             "content": {
@@ -31221,6 +31358,48 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/releases/check/{id}/files/{rid}": {
+      "get": {
+        "description": "Lists the files of one release a check found, read from that release's own .torrent the same way as /release-files/{id}: files (at most 500, each path and size), total, or reason when there is no list. Nothing is sent to a Downloader or stored. 410 while the check runs or when its results are no longer kept.",
+        "parameters": [
+          {
+            "description": "The release check id (its Job id).",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The release's id in the check's list.",
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The files, or the reason there is no list."
+          },
+          "404": {
+            "description": "No release check with that id, or the check has no such release."
+          },
+          "410": {
+            "description": "The check is still running, or its results are no longer kept."
+          }
+        },
+        "summary": "The files inside a checked torrent release",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/releases/check/{id}/pick": {
       "post": {
         "description": "Body {release_id, title_id, force}. Once the movie is added, the release is judged again for its Slot, stored and chosen like a pick by hand. A failed one needs force. 410 when the check is no longer kept.",
@@ -32218,7 +32397,7 @@
     },
     "/api/v1/search/better": {
       "post": {
-        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchBetter",
         "requestBody": {
           "content": {
@@ -32292,7 +32471,7 @@
     },
     "/api/v1/search/missing": {
       "post": {
-        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchMissing",
         "requestBody": {
           "content": {
@@ -32341,7 +32520,7 @@
     },
     "/api/v1/search/suggest": {
       "get": {
-        "description": "The search field's live dropdown. Answers from the Library, the metadata server's suggest index (charted artists, albums and songs) and TMDB movies, shows and people; MusicBrainz is never asked. Each outside source has 700 ms; a slower one loses its rows. Ranked by 0.6 text match + 0.25 popularity + 0.15 have or asked, at most 3 of a kind and 8 in all. Kid limits apply: a Kid gets only Library titles they may see and no music. The words are not logged.",
+        "description": "The search field's live dropdown. Answers from the Library, the metadata server's suggest index (charted artists, albums and songs) and TMDB movies, shows and people; MusicBrainz is never asked. Each outside source has 700 ms; a slower one loses its rows. After 120 answers in a minute a person gets Library rows only for the rest of it, one answer at a time. Ranked by 0.6 text match + 0.25 popularity + 0.15 have or asked, at most 3 of a kind and 8 in all. Kid limits apply: a Kid gets only Library titles they may see and no music. The words are not logged.",
         "operationId": "searchSuggest",
         "parameters": [
           {
@@ -33877,7 +34056,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Owner only. Takes effect at once; open connections are closed so new ones use the change. The blocked and home-network rules still apply to each real destination.",
+        "description": "Owner only, with a recent password check in a browser. Takes effect at once; open connections are closed so new ones use the change. The blocked and home-network rules still apply to each real destination.",
         "operationId": "putProxy",
         "requestBody": {
           "content": {
@@ -33896,7 +34075,7 @@
                     "type": "string"
                   },
                   "password": {
-                    "description": "Send the mask (or leave it out) to keep the saved password; empty clears it.",
+                    "description": "Send the mask (or leave it out) to keep the saved password; empty clears it. With a saved password, a new type, host or port needs the password in the same request.",
                     "type": "string"
                   },
                   "port": {
@@ -33979,10 +34158,10 @@
             "description": "The proxy setting."
           },
           "400": {
-            "description": "Not a valid proxy."
+            "description": "Not a valid proxy, or the type, host or port changed and the saved password was not sent again."
           },
           "403": {
-            "description": "Only the owner may change the proxy."
+            "description": "Only the owner may change the proxy, with a recent password check, the first-run setup session or an API key with the admin scope; code reauth asks for the password again."
           }
         },
         "summary": "Save the app proxy",
@@ -33991,7 +34170,7 @@
         ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
-        "x-holyarrs-scope": "write"
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/settings/release-gate": {
@@ -34087,7 +34266,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 Slots a day; the show choices. Fields left out keep their value.",
+        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 searches a day; the show choices. Fields left out keep their value.",
         "operationId": "putSearchSettings",
         "requestBody": {
           "content": {
@@ -37855,7 +38034,7 @@
     },
     "/api/v1/subtitles/missing": {
       "get": {
-        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
+        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter); titles=0 leaves it out and titles_only=1 answers only it. With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
         "operationId": "missingSubtitles",
         "parameters": [
           {
@@ -37908,6 +38087,28 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "0 leaves titles out of the reply.",
+            "in": "query",
+            "name": "titles",
+            "schema": {
+              "enum": [
+                "0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "1 answers only titles (no rows or total); the other filters are still checked but not applied, and limit and offset are ignored. ids_only=1 takes priority over it.",
+            "in": "query",
+            "name": "titles_only",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -37939,6 +38140,9 @@
                               },
                               "name": {
                                 "type": "string"
+                              },
+                              "year": {
+                                "type": "integer"
                               }
                             },
                             "type": "object"
@@ -37951,8 +38155,7 @@
                       },
                       "required": [
                         "missing",
-                        "total",
-                        "titles"
+                        "total"
                       ],
                       "type": "object"
                     },
@@ -37970,12 +38173,45 @@
                         "title_ids"
                       ],
                       "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "titles": {
+                          "items": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "year": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "titles"
+                      ],
+                      "type": "object"
                     }
                   ]
                 }
               }
             },
-            "description": "The list and its total, or only title_ids with ids_only=1."
+            "description": "The list and its total, only title_ids with ids_only=1, or only titles with titles_only=1."
           },
           "400": {
             "content": {
@@ -38740,6 +38976,32 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "Optional: with brief=1, each title comes as a short entry (id, kind, name, artwork, dates, slot states) in place of its full Versions and Slots.",
+            "in": "query",
+            "name": "brief",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional, with brief=1 only: lists the brief entries (id, kind, name, artwork, dates, slot states) of these titles alone, up to 500 title ids joined by commas, so a page can read its own rows' posters without the whole Library. The same filters apply; ids that are unknown or hidden are left out. Cannot be combined with q.",
+            "in": "query",
+            "name": "ids",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Lists only this many of the last movies and shows added that have a picture, newest first, each with just its id, kind and first picture. The other filters are not used with it.",
+            "in": "query",
+            "name": "newest",
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -38769,7 +39031,7 @@
                 }
               }
             },
-            "description": "The search has more than 256 characters or 16 words."
+            "description": "The search has more than 256 characters or 16 words, ids is not a list of up to 500 title ids with brief=1 and no q, or newest is not a number from 1 to 50."
           }
         },
         "summary": "List the Library",
@@ -40497,6 +40759,96 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/match": {
+      "post": {
+        "description": "Makes the title another movie, show or artist. Its files, Versions and choices stay, no file moves, and what belonged to the old match (names, scores, requests, watched marks, found Releases) goes. An artist's files are placed on the new albums by Jobs that follow.",
+        "operationId": "changeTitleMatch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id": {
+                    "description": "The right one: tmdb:<number> or imdb:<id> for a movie, tmdb:, tvdb:, tvmaze: or imdb: for a show, mbid:<id> for an artist.",
+                    "example": "tmdb:603",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "title": {
+                      "$ref": "#/components/schemas/TitleView"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The title as it is now."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body or id."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title, or nothing has that id."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The title is already matched to it, another title in the Library is (title_id says which), it is on the Never-add list, or a search, download or import is under way."
+          }
+        },
+        "summary": "Change which movie, show or artist a title is",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/{id}/move": {
       "post": {
         "description": "Plans (apply false) or carries out (apply true) moving the main Version to another Library folder.",
@@ -41275,7 +41627,7 @@
     },
     "/api/v1/titles/{id}/seasons/{number}": {
       "put": {
-        "description": "Switches Keep up to date for the season and every episode in it.",
+        "description": "Switches Keep up to date for the season and every episode in it, sets the other names releases give the season, or both.",
         "operationId": "setSeason",
         "parameters": [
           {
@@ -41305,11 +41657,29 @@
                 "properties": {
                   "keep_up_to_date": {
                     "type": "boolean"
+                  },
+                  "other_names": {
+                    "description": "Up to 3 names releases give the season, such as an arc; an empty list removes them.",
+                    "items": {
+                      "properties": {
+                        "first": {
+                          "description": "The number the season's first episode has after the name, when not 1.",
+                          "maximum": 999,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
                   }
                 },
-                "required": [
-                  "keep_up_to_date"
-                ],
                 "type": "object"
               }
             }
@@ -41335,7 +41705,7 @@
                 }
               }
             },
-            "description": "No keep_up_to_date."
+            "description": "Neither keep_up_to_date nor other_names, or a name that can't be used."
           },
           "404": {
             "content": {
@@ -41826,7 +42196,7 @@
     },
     "/api/v1/titles/{id}/versions/{vid}": {
       "delete": {
-        "description": "Removes a Version that has no file present or missing, no download or import under way and no finished download still waiting to be imported. A missing file that is really gone from a readable Library folder goes with it. Nothing on disk changes. The main Version goes only when the title has another Version and its missing files are really gone, or when it never held a file and another Version holds a file present; the oldest Version holding a file, else the oldest, becomes main.",
+        "description": "Removes a Version that has no file present or missing (an extra a scan noted, such as a trailer, doesn't count), no download or import under way and no finished download still waiting to be imported. A missing file that is really gone from a readable Library folder goes with it. Nothing on disk changes. The main Version goes the same way when the title has another Version, unless an old copy of it that could not be put back still waits in the holding folder; the oldest Version holding a file, else the oldest, becomes main (hands_main_to on the title's main Version).",
         "operationId": "deleteVersion",
         "parameters": [
           {
@@ -41872,7 +42242,7 @@
                 }
               }
             },
-            "description": "The main Version when neither case lets it go, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
+            "description": "The main Version when it can't go, a file still present or missing, a download or import under way, or a finished download still waiting to be imported."
           }
         },
         "summary": "Remove a Version",
@@ -43784,7 +44154,7 @@
     }
   ],
   "x-holyarrs-scopes": {
-    "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
+    "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore), the app proxy and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
     "all": "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
     "app": "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
     "calendar_read": "The calendar feed at /api/v1/calendar.ics only, for calendar apps. A key with only this scope may also be sent in the address as ?key=.",

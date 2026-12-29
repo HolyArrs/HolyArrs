@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: 手机页面更整洁，解压更安全。** 插件按钮、排序按钮、音乐列表和探索里的预告片在手机上更合适，下载会先等有足够空间再解压。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: 同名剧集现在能区分开了。** 分成两个文件的电影会在待审核中等待，而不是只导入一半；插件的下载在导入后会被移除；所有设置页面的外观也统一了。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >

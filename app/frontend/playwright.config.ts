@@ -41,6 +41,8 @@ export default defineConfig({
 		{ name: 'desktop', testMatch: '**/whole-app/app.spec.ts', grepInvert: firstRun, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A Library title opens from its stored record while the metadata server is down.
 		{ name: 'metadatadown', testMatch: '**/discover/title-metadata-down.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Controls stay where they are when one is pressed, and phone pages do not jump as they load.
+		{ name: 'steadylayout', testMatch: '**/whole-app/steady-layout.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'musicplaceholder', testMatch: '**/music/music-placeholder.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'phone', testMatch: '**/whole-app/phone.spec.ts', use: { ...devices['Pixel 7'] }, dependencies: ['desktop'] },
 		{ name: 'accounts', testMatch: '**/accounts/accounts.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -76,10 +78,14 @@ export default defineConfig({
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'organise', testMatch: '**/mediafiles/organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Change match: a wrong movie, show and artist become the right one with their files.
+		{ name: 'changematch', testMatch: '**/mediafiles/change-match.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderextras', testMatch: '**/mediafiles/folder-extras.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A plugin changes new files after import: the folder's default audio settings.
 		{ name: 'folderprocess', testMatch: '**/mediafiles/folder-process.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderrestyle', testMatch: '**/mediafiles/folder-restyle.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Settings > Folders: the Add a folder sheet, centred on a desktop and a phone, and the folder cards.
+		{ name: 'folderadd', testMatch: '**/mediafiles/folder-add-sheet.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #1733: the storage group editor's folder tabs, per-kind order and a drag across its edge.
 		{ name: 'storagetabs', testMatch: '**/mediafiles/storage-groups-editor.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// History, health, the calendar and its phone feed, webhook Alerts and media servers; phone width and accessibility.
@@ -108,6 +114,8 @@ export default defineConfig({
 		{ name: 'subtitles', testMatch: '**/subtitles/subtitles.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['shows'] },
 		// Several Versions per show: add a show with a 4K Version, both Versions searched with their own pack, History names the Version, change, add and remove Versions, a busy Version stays, a phone.
 		{ name: 'showversions', testMatch: '**/shows/show-versions.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['shows', 'downloaders'] },
+		// Main's files deleted, then Main removed: the 4K Version takes over, for a movie and for a show on a phone.
+		{ name: 'removemain', testMatch: '**/mediafiles/remove-main-version.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Parts: Requests and Music turned off hide their menu entries and Settings tiles, a direct link says the part is off, its routes answer 409, and on again everything is back.
 		{ name: 'parts', testMatch: '**/whole-app/parts.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Move from other apps: read a fake old Radarr and Seerr, the plan with a suggested path rule, a dry run, the move and its report, a second try adds nothing, undo, a phone and accessibility.
@@ -117,11 +125,14 @@ export default defineConfig({
 		// The rest of the app frame: signed-in devices, This app, Schedules, the log viewer, the API page and the update notice; a phone and accessibility.
 		// The whole app under a URL base behind a reverse proxy: its own HolyArrs, no other project needed.
 		{ name: 'urlbase', testMatch: '**/whole-app/urlbase.spec.ts', use: { ...devices['Desktop Chrome'] } },
+		// Live news replaces the open record with a fresh copy: scroll, ticks, open panels and questions stay.
+		{ name: 'liverefresh', testMatch: '**/whole-app/live-refresh.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'schedules', testMatch: '**/health/schedules.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'copychoices', testMatch: '**/whole-app/copy-choices.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore memory: heap, DOM nodes and listeners back to the start after 20 Home, Explore and title rounds.
 		{ name: 'home', testMatch: '**/whole-app/home.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['desktop'] },
 		{ name: 'exploremem', testMatch: '**/discover/explore-memory.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['desktop'] },
+		{ name: 'catalogback', testMatch: '**/discover/catalog-back.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'rowarrows', testMatch: '**/discover/row-arrows.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'communitybrowse', testMatch: '**/discover/community-browse.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore's hero on the first visit: a placeholder, then the hero without a reload.
@@ -131,6 +142,8 @@ export default defineConfig({
 		{ name: 'settings', testMatch: '**/whole-app/settings.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Settings layout: button fills, help lines, long choices, frosted Glass (#2224).
 		{ name: 'settingslayout', testMatch: '**/whole-app/settings-layout.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Settings pop-up forms: focus in and back, typed words kept until you say so, one frame on frosted Glass, a phone.
+		{ name: 'settingsforms', testMatch: '**/whole-app/settings-forms.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules: copy Standard, change a step and a trait, save and reload, a mistake named on its field, remove the copy (asked first), a ready-made set cannot be removed, the music steps, a phone and accessibility.
 		{ name: 'pickrules', testMatch: '**/downloads/pick-rules.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules tags: the Sources card saves tags and fits at every width in en, de and ar.

@@ -59,6 +59,10 @@ func open(raw []byte, sum string) (map[string]*Card, error) {
 			log.Printf("site cards: %s: %v", head.ID, err)
 			continue
 		}
+		if out[c.ID] != nil {
+			log.Printf("site cards: %s is on the list twice; the first one is used", c.ID)
+			continue
+		}
 		out[c.ID] = c
 	}
 	return out, nil

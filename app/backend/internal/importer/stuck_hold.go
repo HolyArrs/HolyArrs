@@ -54,8 +54,8 @@ type stuckHold struct {
 	why      error
 }
 
-// recordStuckHolds records the old copies of a show import that could not be
-// put back, after the import's own write.
+// recordStuckHolds records old copies that could not be put back outside an
+// import's own write (writeWithStuck is for inside it).
 func (im *Importer) recordStuckHolds(ctx context.Context, libPath string, titleID, slotID int64, stuck []stuckHold, by domain.Actor) {
 	for _, h := range stuck {
 		rel := ""

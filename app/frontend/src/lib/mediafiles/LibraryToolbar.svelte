@@ -88,7 +88,7 @@
 		{#if sidebarCollapsed}<span class="cap">{@render sidebarButton()}</span>{/if}
 		{@render find()}
 	{/if}
-	<span class="t-view cap">{#if phone}<Menu label={t('mediafiles.view.label')} variant="icon" icon={viewOptions.find((o) => o.value === view)?.icon ?? 'menu'} items={viewItems} width={190} align="start" />{:else}<LibraryViewSwitch value={view} options={viewOptions} onchange={(v) => setView(v)} sizeItems={(view === 'table' || view === 'posters') ? sizeItems : null} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} compact={listWidth < 1100} />{/if}</span>
+	<span class="t-view cap">{#if phone}<Menu label={t('mediafiles.view.label')} variant="icon" icon={viewOptions.find((o) => o.value === view)?.icon ?? 'menu'} items={viewItems} width={190} align="start" />{:else}<LibraryViewSwitch value={view} options={viewOptions} onchange={(v) => setView(v)} sizeItems={(view === 'table' || view === 'posters') ? sizeItems : null} sizeLabel={view === 'posters' ? posterLabels[posterSize] : densityLabels[density]} />{/if}</span>
 	<span class="filter-btn cap" class:on={filtersOn > 0}>
 		{#if phone}
 			<IconButton icon="sliders" variant="tinted" label={filtersOn ? t('mediafiles.toolbar.sortFilterN', { n: filtersOn }) : t('mediafiles.toolbar.sortFilter')} aria-haspopup="dialog" onclick={() => (sortOpen = true)} data-testid="library-sort-filter" />{#if filtersOn}<b class="fn" aria-hidden="true">{filtersOn}</b>{/if}
@@ -103,7 +103,7 @@
 	{/if}
 	<span class="tool-gap"></span>
 	<span class="t-tools cap">
-	{#if view !== 'posters' && kind !== 'all'}<span class="t-cols"><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
+	{#if kind !== 'all'}<span class="t-cols" class:off={view === 'posters'} inert={view === 'posters'}><ColumnChooser {columns} cut={cutIds} {phone} onchange={setColumns} onreset={() => setColumns(columnsFor(libKind))} /></span>{/if}
 	{#if canManage && shownCount}<span class="t-sel">{#if phone}<IconButton icon="check" variant={selecting ? 'filled' : 'tinted'} label={selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')} onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select" />{:else}<Button variant={selecting ? 'primary' : 'secondary'} size="md" icon="check" onclick={() => (selecting ? stopSelecting() : startSelecting())} data-testid="library-select">{selecting ? t('mediafiles.toolbar.done') : t('mediafiles.toolbar.select')}</Button>{/if}</span>{/if}
 	{#if phone}
 		{#if phoneMore.length}<span class="t-add"><Menu label={t('discover.titlePage.moreActions')} variant="icon" icon="more" items={phoneMore} width={220} align="end" /></span>{/if}
@@ -136,7 +136,7 @@
 	/* One row, and the page has no top bar above it (as on Downloads): search, view and size, sort and filter, columns, select, add. Each group sits in the same glass capsule the Downloads row uses. Pinned, it is one solid band. */
 	.toolbar { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: calc(-1 * var(--s-6, 24px)) calc(-1 * var(--gutter, 0px)) 0; padding: 10px var(--gutter, 0px); background: var(--sidebar-bg); border-bottom: 1px solid var(--line); }
 	/* Same glass as the app top bar: the blur sits on a layer behind, so the capsules' own glass still sees the page. */
-	.toolbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+	.toolbar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 	/* On the desktop the pinned band is the sidebar's colour, flush at the top, and its row centres on the logo row (32px). */
 	.toolbar.topbar { padding-block: 4px; min-height: var(--topbar); box-sizing: border-box; }
 	.toolbar.topbar .cap { display: flex; flex: none; align-items: center; gap: 2px; height: var(--topbar-ctl); box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
@@ -155,6 +155,8 @@
 	.toolbar.topbar .t-view :global(.vs .seg) { border-radius: var(--r-btn); }
 	.toolbar.topbar .filter-btn.on :global(.trigger.button) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); color: var(--text); }
 	.t-tools, .t-sel, .t-add, .t-cols, .t-del, .t-fix { display: contents; }
+	/* Posters have no columns: the button dims in place, so the row keeps its layout in every view. */
+	.t-cols.off > :global(*) { opacity: .35; }
 	.toolbar.topbar .t-tools { display: flex; margin-left: auto; }
 	/* A narrower page keeps the one row: first Columns and Select fold to their icons, then Tools and Add too. A folded name is only hidden from the eye, so the button keeps its name for screen readers. */
 	.toolbar.topbar { container-type: inline-size; }
@@ -167,6 +169,8 @@
 	@container (max-width: 780px) {
 		.toolbar.topbar :global(.dlfind) { flex-basis: 150px; min-width: 150px; }
 		.toolbar.topbar :global(.dlfind .kb) { display: none; }
+		/* No room to hold the place of a control this view does not have: it would push the row onto two lines. */
+		.t-view :global(.size.off), .t-cols.off { display: none; }
 	}
 	@container (max-width: 1000px) {
 		.toolbar.topbar .t-tools :global(.trigger.button > span), .toolbar.topbar .t-tools :global(.trigger.button > svg:last-child), .toolbar.topbar .filter-btn :global(.trigger.button > span), .toolbar.topbar .filter-btn :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -192,7 +196,10 @@
 	.toolbar.topbar .t-tools { order: 5; }
 	/* Phone: the whole toolbar is one row. Count (shelf) as an icon, view, sort and filter, search, columns, select, add and the amber pair, each a 36px square; the search opens over the row. */
 	@media (max-width: 639px) {
-		.toolbar { position: relative; flex-wrap: nowrap; justify-content: space-between; gap: 2px; margin: 0 -8px; padding: 8px; }
+		/* Buttons are a full tap wide; where the row would run off the screen (very narrow, or with the amber pair) they get narrower, never lower. */
+		.toolbar { --tb: min(var(--tap), calc((100vw - 48px) / 7)); position: relative; flex-wrap: nowrap; justify-content: space-between; gap: 2px; margin: 0 -8px; padding: 8px; }
+		.toolbar:has(.t-fix > :global(*)) { --tb: min(var(--tap), calc((100vw - 136px) / 7)); }
+		.toolbar:has(.t-fix > :global(*)):has(.fn) { --tb: min(var(--tap), calc((100vw - 164px) / 7)); }
 		.t-sel, .t-add, .t-view, .filter-btn, .t-fix { display: inline-flex; }
 		.t-del { display: inline-flex; }
 		.toolbar .count { order: 0; flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -206,7 +213,7 @@
 		.t-add { order: 7; }
 		.t-fix { order: 8; }
 		.tool-gap { display: none; }
-		.toolbar :global(.ui-ibtn), .toolbar :global(.trigger.icon), .toolbar :global(.trigger.button) { flex: none; width: 36px; height: 36px; min-height: 36px; padding: 0; justify-content: center; border-radius: var(--r-btn); background: var(--surface-2); }
+		.toolbar :global(.ui-ibtn), .toolbar :global(.trigger.icon), .toolbar :global(.trigger.button) { flex: none; width: var(--tb); height: var(--tap); min-height: var(--tap); padding: 0; justify-content: center; border-radius: var(--r-btn); background: var(--surface-2); }
 		.fn { margin: 0 6px 0 5px; }
 		.toolbar :global(.ui-ibtn.filled) { background: var(--accent-fill); }
 		.toolbar :global(.trigger.button > span), .toolbar :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

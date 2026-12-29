@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: kārtīgākas tālruņa lapas, drošāka izpakošana.** Spraudņu pogas, kārtošanas pogas, mūzikas saraksts un Izpētes treileris labāk der tālrunī, un lejupielādes pirms izpakošanas gaida brīvu vietu. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: seriāli ar vienādu nosaukumu tagad tiek atšķirti.** Filma, kas atnāk divos failos, gaida sadaļā Pārskatīt, nevis nonāk bibliotēkā tikai pa pusei, spraudņu lejupielādes pēc importēšanas tiek noņemtas, un visas Iestatījumu lapas izskatās vienādi. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >

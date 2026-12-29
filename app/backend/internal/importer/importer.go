@@ -45,35 +45,20 @@ type Target struct {
 	Naming      *mediafiles.NamingSettings
 	ReleaseName string // the grabbed release's name, when the download is a grab
 	Protocol    string // the Downloader's protocol, stored on the File
-	oneVideo    bool   // the download holds a single video (movieName)
+	// OriginalLanguage is the title's original language; the file's audio
+	// is named from a track in it.
+	OriginalLanguage string
+	oneVideo         bool // the download holds a single video (movieName)
 	// Others are the library's other movies: a grabbed file that names one
 	// of them is never placed on this movie.
 	Others []mediafiles.TitleRef
+	// byID says the Source's own id put the grabbed release on this movie, and
+	// byHand that a person chose it.
+	byID, byHand bool
 }
 
-func (t Target) fileName(p releasename.Result, source string) string {
-	ns := mediafiles.NamingDefaults()
-	if t.Naming != nil {
-		ns = *t.Naming
-	}
-	base, ext := libraryExt(source)
-	if !ns.RenameOnImport {
-		return EditionFileName(mediafiles.CleanWith(ns, base)+strings.ToLower(ext), mediafiles.CleanWith(ns, t.Edition))
-	}
-	release, p := t.movieName(source, p)
-	facts := mediafiles.FactsFrom(t.TitleName, t.Year, t.IDs, p, release, ext).WithTorrent(t.ReleaseName)
-	if facts.FrenchVersion == "" && mediafiles.UsesWord(ns.FilePattern, "french_version") {
-		facts.AddFrenchVersion(FrenchVersionOf(source))
-	}
-	if t.Edition != "" {
-		facts.Edition = t.Edition
-	}
-	if facts.NeedsMedia(ns.FilePattern) {
-		facts.AddMedia(InspectFacts(source)) // as Rename files does later, so both agree
-	}
-	name := mediafiles.FileName(ns, facts)
-	return NameWithEdition(ns, name, t.Edition)
-}
+// names are the movie's own names.
+func (t Target) names() []string { return append([]string{t.TitleName}, t.Aliases...) }
 
 // candidateExt is a file's extension, read from its container when the name
 // says nothing: no extension, or a scrambled one longer than any media
@@ -274,10 +259,12 @@ const MinConfidence = 0.7
 
 // Plan turns candidate files into copy steps for a movie.
 func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
+	t.Aliases = withSwappedName(t)
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
-	videos := videoFiles(cands)
+	names := t.names()
+	videos := videoFiles(cands, names...)
 	t.oneVideo = videos == 1
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
@@ -291,7 +278,7 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
 		case !videoExt[ext]:
 			s.Method, s.Why = "skip", []string{"not a video file (" + ext + ")"}
-		case isSample(c.Path, p):
+		case isSample(c.Path, p, names...):
 			s.Method, s.Why = "refuse", []string{"a sample, not the full video"}
 		default:
 			m := mediafiles.MatchTitle(p, []mediafiles.TitleRef{ref})
@@ -418,10 +405,12 @@ func copyDirect(src, dst string) (err error) {
 
 // Execute runs the steps with ops and returns one result per step.
 func Execute(steps []mediafiles.PlanStep, ops Ops) []mediafiles.PlaceResult {
-	return execute(steps, ops, nil)
+	out, _ := execute(steps, ops, nil, func(string) error { return nil })
+	return out
 }
 
-func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time) []mediafiles.PlaceResult {
+// execute ends at the first file that landed does not find where it was put.
+func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Time, landed func(target string) error) ([]mediafiles.PlaceResult, error) {
 	if ops.Link == nil {
 		ops.Link = os.Link
 	}
@@ -444,8 +433,13 @@ func execute(steps []mediafiles.PlanStep, ops Ops, resumable map[string]time.Tim
 			r.Error = strings.Join(s.Why, "; ")
 		}
 		out = append(out, r)
+		if r.Outcome == "placed" {
+			if err := landed(s.TargetPath); err != nil {
+				return out, err
+			}
+		}
 	}
-	return out
+	return out, nil
 }
 
 func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.PlaceResult {
@@ -463,7 +457,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		return res
 	}
 	if !sfi.Mode().IsRegular() && !isLink {
-		r.Outcome, r.Error = "refused", "the source is not a plain file (a symlink or something else)"
+		r.Outcome, r.Error = "refused", notPlainWhy
 		return r
 	}
 	if tfi, err := os.Lstat(s.TargetPath); err == nil {
@@ -526,6 +520,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		r.Outcome, r.Error = "refused", "a file appeared at the target"
 		return r
 	}
+	sweepStaleParts(filepath.Dir(s.TargetPath)) // a by-hand import cut off here left no note of it
 	if err := CheckSpace(filepath.Dir(s.TargetPath), sfi.Size()); err != nil {
 		r.Outcome, r.Error = "refused", err.Error()
 		return r
@@ -651,6 +646,8 @@ type Importer struct {
 	MayMove func(d domain.Downloader) bool
 
 	runs sync.Map
+
+	cutOff *[]string // see SweepCutOff
 
 	spaceMu sync.Mutex
 	booked  map[string]int64

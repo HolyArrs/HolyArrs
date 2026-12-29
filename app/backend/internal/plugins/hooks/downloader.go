@@ -109,7 +109,8 @@ func (e *PluginEngine) Remove(ctx context.Context, id string, deleteFiles bool) 
 	if err == nil {
 		return nil
 	}
-	if low := strings.ToLower(err.Error()); strings.Contains(low, "not supported") || strings.Contains(low, "unsupported") {
+	if low := strings.ToLower(err.Error()); strings.Contains(low, "not supported") || strings.Contains(low, "unsupported") ||
+		deleteFiles && strings.Contains(low, "use keep files") { // Internet Archive Music's words
 		return notOffered{err}
 	}
 	return err

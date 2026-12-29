@@ -76,7 +76,7 @@ func viaOf(x domain.Source) string {
 
 // SourceViewOf is x as the API shows it, with its summary.
 func SourceViewOf(x domain.Source, sum Summary) SourceView {
-	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(x.URL), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
+	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(siteAddress(x)), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
 		Categories: x.Categories, MinSeeders: x.MinSeeders, Limits: x.Limits, Priority: x.Priority, State: x.State, Health: HealthOf(x),
 		AllowLocal: x.AllowLocal, Proxy: x.ProxyURL, ProxyAllowLocal: x.ProxyAllowLocal, Summary: sum, Tags: x.Tags, MultiLanguages: x.MultiLanguages, NoLanguageLanguages: x.NoLanguageLanguages, Via: viaOf(x)}
 	if v.NoLanguageLanguages == nil {
@@ -121,12 +121,7 @@ func (h *Handlers) listSources(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"sources": out})
 }
 
-// listSites lists the built-in sites a Source can read directly.
-func (h *Handlers) listSites(w http.ResponseWriter, r *http.Request) {
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"sites": Sites, "facts": siteFacts(), "status": siteStatuses(r.Context())})
-}
-
-const sourceHelp = `send name, format (torznab, newznab, rss or site; a site Source also sends site: knaben, torrentscsv, subsplease, nyaa, yts, unit3d (any UNIT3D tracker: url is its address, api_key your API token there), iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup), url, and if needed api_key (for iptorrents the passkey, with site_user: your user id there; or site_login: cookie with the browser cookie as api_key and an optional site_agent), protocol, use_for {feed, auto_search, hand_search}, only_if_empty (ask it only when the other Sources find nothing), kinds, categories, min_seeders, limits, priority (1 to 50), allow_local_network, proxy, proxy_password, proxy_allow_local_network, multi_languages (language codes a MULTi release carries here), no_language_languages (language codes a release here carries when its name shows none)`
+const sourceHelp = `send name, format (torznab, newznab, rss or site; a site Source also sends site: an id from GET /api/v1/sources/sites; for unit3d, any UNIT3D tracker, url is its address and api_key your API token there), url, and if needed api_key (for iptorrents the passkey, with site_user: your user id there; or site_login: cookie with the browser cookie as api_key and an optional site_agent), protocol, use_for {feed, auto_search, hand_search}, only_if_empty (ask it only when the other Sources find nothing), kinds, categories, min_seeders, limits, priority (1 to 50), allow_local_network, proxy, proxy_password, proxy_allow_local_network, multi_languages (language codes a MULTi release carries here), no_language_languages (language codes a release here carries when its name shows none)`
 
 // readSource reads a Source body; the masked placeholder keeps the stored secret.
 func readSource(w http.ResponseWriter, r *http.Request) (Input, bool) {
@@ -319,8 +314,8 @@ func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.
 	if err != nil {
 		// Worked out once, outside the database write: it may look at the address.
 		dial := probeDialOf(x)
-		cause := CauseAt(err, x.URL, dial)
-		out["text"], out["cause"] = explainWith(x.URL, err, cause, dial), cause
+		cause := CauseAt(err, siteAddress(x), dial)
+		out["text"], out["cause"] = explainWith(siteAddress(x), err, cause, dial), cause
 		if repause && x.State == "enabled" && h.search() != nil {
 			h.search().TryFailed(context.WithoutCancel(r.Context()), x, err)
 			if database.Get(r.Context(), h.Store.Read(), "sources", x.ID, &x) == nil {

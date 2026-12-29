@@ -33,6 +33,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -76,6 +77,8 @@ type services struct {
 	Secrets *secrets.Vault
 	// Bridges keeps the connected Jackett and Prowlarr; nil makes one.
 	Bridges *sources.BridgeService
+	// SiteCards fetches the signed list of built-in sites; nil never looks.
+	SiteCards *cards.Updater
 	// TraktBase is the Trakt API address for reviews; empty is the real one.
 	TraktBase string
 	// MetadataUp reports whether the metadata server answers (cached
@@ -265,7 +268,9 @@ func (s *services) fill() {
 			}}
 		if s.Downloads != nil {
 			s.Search.PackReady = s.Downloads.PackReady
+			s.Search.OnTurnedDown = s.Downloads.OnTurnedDown
 			s.Search.HasDownloader = s.Downloads.HasDownloader
+			s.Search.LiveTorrents, s.Search.DownloadLive = s.Downloads.LiveTorrents, s.Downloads.IsLive
 			s.Search.SendOutside = sendOutside(s.Downloads)
 		}
 		if s.Metadata != nil {
