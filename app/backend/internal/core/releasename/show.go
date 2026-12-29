@@ -453,9 +453,8 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 				}
 			}
 		}
-		if m := reBareEp.FindStringSubmatchIndex(s); m != nil {
-			h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}
-			return h.version(s, m[4:6]), m[0], m[1], true
+		if eps, fix, start, end, ok := bareEpisodeMatch(s); ok {
+			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: eps}, fix: fix}, start, end, true
 		}
 		if m := reAnimeBare.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !tagNumbers[atoi(s[m[2]:m[3]])] {
 			h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}
@@ -486,8 +485,10 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 	// A mini-series episode with no season, only when a show is expected
 	// and a title comes first (a file named just "E05" needs its folder).
 	if show {
-		if m := reBareEp.FindStringSubmatchIndex(s); m != nil && strings.TrimSpace(s[:m[0]]) != "" {
-			return episodeHit(1, []int{atoi(s[m[2]:m[3]])}).version(s, m[4:6]), m[0], m[1], true
+		if eps, fix, start, end, ok := bareEpisodeMatch(s); ok && strings.TrimSpace(s[:start]) != "" {
+			h := episodeHit(1, eps)
+			h.fix = fix
+			return h, start, end, true
 		}
 		if m := reOf.FindStringSubmatchIndex(s); m != nil && atoi(s[m[2]:m[3]]) <= atoi(s[m[4]:m[5]]) {
 			return episodeHit(1, []int{atoi(s[m[2]:m[3]])}), m[0], m[1], true

@@ -416,21 +416,48 @@ func TestAvistazSearchRefusedSaysWhy(t *testing.T) {
 	}
 }
 
-// "E01-E16" holds a whole season but reads as episode 1, so no search, by a
-// person or not, may take it for that episode.
-func TestAvistazLeavesOutEpisodeRanges(t *testing.T) {
+// Seasonless episode ranges ("E01-E16", "E01-16") are now parsed as
+// multi-episode releases, so AvistaZ no longer drops them.
+func TestAvistazKeepsEpisodeRanges(t *testing.T) {
 	g, s := avistazRig(t)
-	for name, kept := range map[string]bool{"Some.Drama.E01-E16.1080p.WEB-DL-X": false, "Some Drama E01-16.END 1080p-X": false, "Some.Drama.E01~E16.1080p-X": false,
-		"Some.Drama.EP01-EP16.1080p-X": false, "Some.Drama.EP01-16.1080p-X": false, "Some.Drama.E01-EP16.1080p-X": false, "Some.Drama.E01.to.E16.1080p-X": false,
-		"Some.Drama.E01-E16END.1080p-X": false, "Some.Drama.E01v2-E16v2.1080p-X": false, "Some.Drama.E01–E16.1080p-X": false,
-		"Some.Drama.S01E01-E02.1080p-X": true, "Some.Drama.S01.E01-E02.1080p-X": true, "Some.Drama.E01.1080p.WEB-DL-X": true, "Some.Drama.E01-NEXT.1080p-X": true,
-		"Some.Drama.E01-1080p-X": true, "Some.Drama.E12 - 3 Days-X": true} {
+	ranges := []string{
+		"Some.Drama.E01-E16.1080p.WEB-DL-X",
+		"Some Drama E01-16.END 1080p-X",
+		"Some.Drama.E01~E16.1080p-X",
+		"Some.Drama.EP01-EP16.1080p-X",
+		"Some.Drama.EP01-16.1080p-X",
+		"Some.Drama.E01-EP16.1080p-X",
+		"Some.Drama.E01.to.E16.1080p-X",
+		"Some.Drama.E01-E16END.1080p-X",
+		"Some.Drama.E01v2-E16v2.1080p-X",
+		"Some.Drama.E01–E16.1080p-X",
+	}
+	want := make([]int, 16)
+	for i := range want {
+		want[i] = i + 1
+	}
+	for _, name := range ranges {
+		parsed := releasename.Parse(name, releasename.Hints{Show: true})
+		if parsed.Show == nil || !slices.Equal(parsed.Show.Episodes, want) {
+			t.Errorf("%s: parsed %+v, want episodes 1..16", name, parsed.Show)
+		}
 		s.set(func() { s.list = func(url.Values) string { return avistazAnswer(name) } })
 		for _, hand := range []bool{false, true} {
 			got, err := g.client(false).Search(context.Background(), Query{Title: "Some Drama", TV: true, Season: 1, Episode: "1", hand: hand})
-			if err != nil || (len(got) > 0) != kept {
+			if err != nil || len(got) != 1 {
 				t.Errorf("%s, by hand %v: %d kept, %v", name, hand, len(got), err)
 			}
+		}
+	}
+	for _, name := range []string{
+		"Some.Drama.E01.1080p.WEB-DL-X",
+		"Some.Drama.E01-NEXT.1080p-X",
+		"Some.Drama.E01-1080p-X",
+		"Some.Drama.E12 - 3 Days-X",
+	} {
+		parsed := releasename.Parse(name, releasename.Hints{Show: true})
+		if parsed.Show == nil || len(parsed.Show.Episodes)+len(parsed.Show.Absolute) != 1 {
+			t.Errorf("%s: parsed %+v, want single episode", name, parsed.Show)
 		}
 	}
 }

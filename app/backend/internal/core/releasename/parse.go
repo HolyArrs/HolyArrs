@@ -37,7 +37,7 @@ var (
 	reLastBrack  = regexp.MustCompile(`\[([^\[\]]+)\]\s*$`)
 	reBitDepth   = regexp.MustCompile(`(?i)^(8|10|12)-bit,?$`)
 	reCRC        = regexp.MustCompile(`\s*\[[0-9A-Fa-f]{8}\]\s*$`)
-	reNumNext    = regexp.MustCompile(`(?i)^[EXS]?\d{1,4}(?:E\d{1,4})?$`)
+	reNumNext    = regexp.MustCompile(`(?i)^(?:EP?|[XS])?\d{1,4}(?:E\d{1,4}|v\d|END)?$`)
 	reLeadBrack  = regexp.MustCompile(`^\[([^\[\]]+)\]\s*`) // a group name may hold spaces: [Lab Fansub]
 	reResWord    = regexp.MustCompile(`^(480|576|720|1080|2160)[pi]$`)
 	reYear       = regexp.MustCompile(`^(19|20)\d\d$`)
@@ -435,7 +435,7 @@ func Parse(name string, h Hints) Result {
 		// not a group. One reader decides, so a new episode form needs no
 		// second pattern here.
 		if !compound && reNumNext.MatchString(after[0]) {
-			if _, _, end, ok := findShow(strings.ReplaceAll(s, "_", " "), false, false); ok && end > i {
+			if _, _, end, ok := findShow(strings.ReplaceAll(s, "_", " "), false, h.Show); ok && end > i {
 				compound = true
 			}
 		}
