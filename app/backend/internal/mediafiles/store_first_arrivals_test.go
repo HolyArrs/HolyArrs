@@ -36,9 +36,8 @@ func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 		t.Fatal(err)
 	}
 	all := strings.Join(plan, " / ")
-	// Joining the older copies took 7 s for a show of 2,000 episodes when
-	// SQLite picked the wrong order. The Slots keep the time now, so no other
-	// table is searched and no index is built for the query.
+	// Only slots is searched, by its item index, and no index is built for
+	// the query.
 	if strings.Contains(all, "AUTOMATIC") {
 		t.Errorf("builds an index for the query: %s", all)
 	}
@@ -46,8 +45,6 @@ func TestFirstArrivalsPlanUsesIndexes(t *testing.T) {
 		if strings.HasPrefix(d, "SEARCH ") && !strings.HasPrefix(d, "SEARCH slots ") {
 			t.Errorf("searches another table (%s): %s", d, all)
 		}
-	}
-	for _, d := range plan {
 		if d == "SCAN slots" || strings.HasPrefix(d, "SCAN slots ") {
 			t.Errorf("reads every Slot (%s): %s", d, all)
 		}
