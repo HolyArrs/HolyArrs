@@ -74,7 +74,7 @@ When a download finishes, HolyArrs puts each file in your Library in one of thre
 
 ### Downloader in another container with other paths
 
-If the downloader sees the folder under another name, add a path pair under **Path mapping** on the downloader in **Settings > Downloaders** (under **More options** for qBittorrent), such as `/data/torrents` under **What qBittorrent sees** (the form puts your downloader's name there) and `/downloads` under **What HolyArrs sees**. Matching paths need no mapping.
+If the downloader sees the folder under another name, add a path pair under **Path mapping** on the downloader in **Settings > Downloaders** (under **More options** for qBittorrent), such as `/data/torrents` under **What qBittorrent sees** (the form puts your downloader app's name there) and `/downloads` under **What HolyArrs sees**. Matching paths need no mapping.
 
 ## If it does not work
 

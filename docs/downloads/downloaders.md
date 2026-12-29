@@ -132,7 +132,7 @@ HolyArrs moves a torrent once its import is complete. This needs **HolyArrs can 
 
 ### Paths
 
-Open **Path mapping** and add a pair only when the two apps see the download folder under different names. The first column is named after the Downloader's app, such as **What qBittorrent sees**, and the second is **What HolyArrs sees**. Example: the Downloader saves to `/data/torrents` and HolyArrs sees it as `/downloads`. **Add a path pair** adds a row.
+Open **Path mapping** and add a pair when the two apps see the download folder under different names. A pair with the same path on both sides renames nothing, but tells HolyArrs where this Downloader's files are. The first column is named after the Downloader's app, such as **What qBittorrent sees**, and the second is **What HolyArrs sees**. Example: the Downloader saves to `/data/torrents` and HolyArrs sees it as `/downloads`. **Add a path pair** adds a row.
 
 The better fix is one shared parent folder mounted at the same path in both containers. See [Folders](../../start/folders/).
 
