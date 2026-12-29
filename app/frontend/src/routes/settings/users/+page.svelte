@@ -15,7 +15,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, type NewPeople, type Invite, type User, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
+	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, type User, kidLabel, ratingChoices } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitValue } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -120,7 +120,6 @@
 	let editPersonal = $state(false);
 	let editEmail = $state('');
 	let emailError = $state('');
-	let emailReady = $state(true); // stays true for admins who may not read Alerts
 	let saving = $state(false);
 	let editOpen = $state(false);
 
@@ -173,10 +172,6 @@
 	onMount(() => {
 		if (location.hash === '#inv-note') openInviteAtNote();
 		void load();
-		if (session.can('settings')) api
-			.get<{ alerts: { kind: string; enabled?: boolean }[] }>('/alerts')
-			.then((r) => (emailReady = r.alerts.some((a) => a.kind === 'email' && a.enabled !== false)))
-			.catch(() => {});
 	});
 
 	function loadLimits() {
@@ -305,10 +300,8 @@
 			await api.put(`/users/${u.id}`, body);
 			toasts.push(done, 'ok');
 			await load();
-			return true;
 		} catch (e) {
 			toasts.push(t('settings.users.couldntSave'), 'fail', { body: message(e) });
-			return false;
 		} finally {
 			saving = false;
 		}
@@ -621,9 +614,7 @@
 				</fieldset>
 			{/if}
 			{#if editing.email !== undefined}
-				<Field id="edit-email" label={t('settings.users.email')} hint={emailReady ? t('settings.users.emailHint') : t('settings.users.emailNotReady')} error={emailError || undefined}>
-					<input id="edit-email" class="input" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="person@example.com" bind:value={editEmail} oninput={() => (emailError = '')} aria-invalid={emailError ? 'true' : undefined} aria-describedby={emailError ? 'edit-email-hint edit-email-error' : 'edit-email-hint'} />
-				</Field>
+				<PersonEmail bind:value={editEmail} bind:error={emailError} />
 			{/if}
 			{#if !requestsOff && limits[editing.id] && !limits[editing.id].no_limit}
 				<fieldset class="field" aria-describedby="limits-hint">
