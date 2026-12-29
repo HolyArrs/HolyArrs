@@ -179,7 +179,7 @@ An Indexer you added earlier with a cookie keeps working. To switch it, open it,
 
 Each site starts with polite limits: one call at a time with a gap, and a cap per hour. Knaben, TorrentsCSV and SubsPlease wait 2 seconds between calls and allow 100 searches an hour. YTS waits 2.5 seconds and allows 100 an hour. Nyaa waits 5 seconds and allows 200 an hour, as a show in absolute order asks one search per episode. The same Nyaa search made again within 2 minutes uses the answer it already has, and does not count. IPTorrents waits 3 seconds and allows 60 an hour. Change them under the Indexer's limits like any other Indexer.
 
-Searches use the title plus `S01E02` or `S01` for shows, the year for movies (except YTS, which uses IMDb ID or title), and artist and album for music, with punctuation as spaces and apostrophes dropped (`AC/DC` as `AC DC`); Internet Archive and BigFANGroup search by the title, without accents and with dotted letters joined (`M.I.A.` as `MIA`). Nyaa uses the title plus the episode number (`12`) for an episode, both ways for 1 to 9 (`05` or `5`, in one search), and the title alone for a season or a movie.
+Searches use the title plus `S01E02` or `S01` for shows, the year for movies (except YTS, which uses IMDb ID or title), and artist and album for music, with punctuation as spaces and apostrophes dropped (`AC/DC` as `AC DC`); a Various Artists album is searched by its name alone, unless that is three letters or fewer; Internet Archive and BigFANGroup search by the title, without accents and with dotted letters joined (`M.I.A.` as `MIA`). Nyaa uses the title plus the episode number (`12`) for an episode, both ways for 1 to 9 (`05` or `5`, in one search), and the title alone for a season or a movie.
 
 </details>
 

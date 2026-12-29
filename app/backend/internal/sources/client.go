@@ -599,7 +599,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 		}
 		named := false
 		if caps.Supports("music", "artist") {
-			v.Set("artist", q.Artist)
+			if q.Artist != "" {
+				v.Set("artist", q.Artist)
+			}
 			named = true
 		}
 		if q.Album != "" && caps.Supports("music", "album") {
