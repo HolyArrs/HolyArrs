@@ -142,6 +142,12 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 		return nil, err
 	}
 	items, err := parseCard(card, base, raw)
+	if errors.As(err, &se) {
+		// The site's own words could repeat what it was sent, and run long.
+		// The key goes first, so a cut never leaves part of it.
+		msg := []rune(c.scrub(se.Msg))
+		se.Msg = string(msg[:min(len(msg), 200)])
+	}
 	if cookieSite && errors.As(err, &se) && se.Kind == KindLoginRefused {
 		return nil, &Error{Kind: KindLoginRefused, Msg: cardCookieGone(card)}
 	}
@@ -165,7 +171,10 @@ func parseCard(card *cards.Card, base string, raw []byte) ([]Item, error) {
 		return nil, &Error{Kind: KindBroken, Msg: card.Name + " has a site card HolyArrs cannot use"}
 	}
 	got, err := r.Read(raw)
+	var said *readers.SiteError
 	switch {
+	case errors.As(err, &said):
+		return nil, &Error{Kind: KindBroken, Msg: card.Name + " says: " + said.Reason}
 	case errors.Is(err, readers.ErrBlocked):
 		return nil, &Error{Kind: KindBlocked, Msg: card.Name + " showed a bot check or a block page"}
 	case errors.Is(err, readers.ErrSignedOut):
@@ -176,7 +185,7 @@ func parseCard(card *cards.Card, base string, raw []byte) ([]Item, error) {
 	out := make([]Item, 0, len(got))
 	for _, g := range got {
 		it := Item{Title: g.Title, Link: g.Link, InfoHash: g.InfoHash, InfoURL: webLink(g.InfoURL), Size: g.Size,
-			Published: g.Published, IMDb: g.IMDb, Protocol: "torrent", Languages: addLanguages(nil, g.Language)}
+			Published: g.Published, IMDb: g.IMDb, Freeleech: g.Free, Protocol: "torrent", Languages: addLanguages(nil, g.Language)}
 		it.GUID = g.ID
 		if h := strings.ToLower(g.ID); releasename.ValidInfoHash(h) {
 			it.GUID = h

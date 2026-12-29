@@ -135,6 +135,9 @@ func (c *Card) Check() error {
 	if c.Format == 1 && (c.Uses != "" || c.Feed != "" || c.SignIn.Name != "" || c.SignIn.Where != "") {
 		bad("uses, feed, sign_in.name and sign_in.where need format 2")
 	}
+	if _, free := c.Reader.Fields["free"]; c.Format == 1 && (free || c.Reader.UTCOffset != 0 || c.Reader.ErrorFrom != "") {
+		bad("reader: free, utc_offset and error_from need format 2")
+	}
 	if !idRe.MatchString(c.ID) {
 		bad("id %q: use 1-40 lowercase letters, numbers and dashes", c.ID)
 	}

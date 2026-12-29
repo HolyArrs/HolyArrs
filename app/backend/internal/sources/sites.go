@@ -16,6 +16,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources/cards"
 )
 
 // Built-in sites: a Source with format "site" reads one of these sites
@@ -575,8 +576,13 @@ func (c *Client) siteTest(ctx context.Context) (int, error) {
 // fetches the file with this cookie and sends the file instead. Nil for
 // every other Source, and the cookie is never put in a link.
 func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
-	if card := siteCard(src.Extra[extraSiteKind]); card != nil && card.SignIn.Type == "cookie" {
-		return cookieFileHeader(ctx, src, sec)
+	if card := siteCard(src.Extra[extraSiteKind]); card != nil {
+		switch card.SignIn.Type {
+		case "cookie":
+			return cookieFileHeader(ctx, src, sec)
+		case "key":
+			return keyFileHeader(ctx, card, src, sec)
+		}
 	}
 	if src.Extra[extraSiteKind] != "iptorrents" {
 		return nil, nil
@@ -613,6 +619,25 @@ func cookieFileHeader(ctx context.Context, src domain.Source, sec SecretReader) 
 		return iptCookieHeader(c, cfg.SiteAgent), nil
 	}
 	return nil, nil
+}
+
+// keyFileHeader is the headers of a card's search that hold its key, which
+// such a site also asks for on the file. Nil when the key goes in the address.
+func keyFileHeader(ctx context.Context, card *cards.Card, src domain.Source, sec SecretReader) (http.Header, error) {
+	cfg, err := ConfigFor(ctx, src, sec)
+	if err != nil || cfg.APIKey == "" {
+		return nil, err
+	}
+	var head http.Header
+	for name, v := range card.Search.Headers {
+		if strings.Contains(v, "{key}") {
+			if head == nil {
+				head = http.Header{}
+			}
+			head.Set(name, strings.ReplaceAll(v, "{key}", cfg.APIKey))
+		}
+	}
+	return head, nil
 }
 
 // FileHeaders is FileHeader reading keys from sec, as the grab step asks.

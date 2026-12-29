@@ -81,6 +81,9 @@ func Count(s string) *int {
 	return nil
 }
 
+// zonedLayouts is how many of dateLayouts, from the first, name a zone.
+const zonedLayouts = 4
+
 var dateLayouts = []string{
 	time.RFC3339Nano, time.RFC1123Z, time.RFC1123, "Mon, 2 Jan 2006 15:04:05 -0700",
 	"2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006-01-02 15:04", "2006-01-02",
@@ -129,6 +132,35 @@ func slashedDate(s, order string) time.Time {
 		return time.Time{}
 	}
 	return t
+}
+
+// siteDate is Date for a site whose written times are offset hours ahead of
+// UTC. Unix seconds and times that name their zone are left as they are.
+func siteDate(s, order string, offset int) time.Time {
+	t := Date(s, order)
+	s = strings.TrimSpace(s)
+	if offset == 0 || t.IsZero() {
+		return t
+	}
+	if _, err := strconv.ParseInt(s, 10, 64); err == nil {
+		return t
+	}
+	for _, l := range dateLayouts[:zonedLayouts] {
+		if _, err := time.Parse(l, s); err == nil {
+			return t
+		}
+	}
+	return t.Add(-time.Duration(offset) * time.Hour)
+}
+
+// yes reads a free mark. Only a plain yes counts: several marks joined up
+// ("false false") are not one.
+func yes(s string) bool {
+	switch strings.ToLower(s) {
+	case "1", "true", "yes":
+		return true
+	}
+	return false
 }
 
 // InfoHash returns a lowercase 40-character hex hash, or "".
