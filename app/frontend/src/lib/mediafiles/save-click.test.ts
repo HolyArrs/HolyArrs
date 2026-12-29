@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { toasts } from '#lib/core/toasts.svelte.ts';
 import { saveClick } from './save-click.ts';
@@ -116,5 +117,23 @@ describe('save click', () => {
 		await saveClick(e);
 		expect(e.preventDefault).not.toHaveBeenCalled();
 		expect(ask).not.toHaveBeenCalled();
+	});
+});
+
+describe('save buttons', () => {
+	const src = new URL('../../', import.meta.url);
+	const pages = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.svelte'));
+	const text = (f: string) => readFileSync(new URL(f.replaceAll('\\', '/'), src), 'utf8');
+
+	it('every Save to device link asks first', () => {
+		const links = pages.flatMap((f) => [...text(f).matchAll(/<(?:a|PillButton|IconButton)\b[^\n]*?data-testid="(?:save-to-device|episode-save)"/g)].map((m) => m[0]));
+		expect(links.length).toBeGreaterThanOrEqual(3);
+		for (const link of links) expect(link).toContain('onclick={saveClick}');
+		// A page that builds the link has to use the check too.
+		for (const f of pages.filter((x) => text(x).includes('saveHref('))) expect(text(f), f).toContain('onclick={saveClick}');
+	});
+
+	it('a pill button that is a link passes the click on', () => {
+		expect(text('lib/ui/PillButton.svelte')).toMatch(/<a class="pill"[^\n]*onclick=\{rest\.onclick/);
 	});
 });
