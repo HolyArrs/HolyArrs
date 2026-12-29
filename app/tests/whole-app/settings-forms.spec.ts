@@ -827,3 +827,67 @@ test('pick rules: a late removal answer leaves the next question as it is', asyn
 	await expect(page.getByText("Couldn't remove First pick")).toBeVisible();
 	await page.unrouteAll();
 });
+
+test('connections: a late save never removes or changes the next connection', async () => {
+	const bridges = [900, 901].map((id) => ({ id, kind: 'prowlarr', url: `http://10.99.99.${id - 890}:9696`, callback_url: 'http://10.99.99.1:6262', sources: 2, enabled: true, state: 'working', text: '' }));
+	const removed: string[] = [];
+	await page.route(/\/api\/v1\/bridges\/\d+/, (r) => {
+		if (r.request().method() === 'DELETE') removed.push(new URL(r.request().url()).pathname.split('/').pop()!);
+		return r.fulfill({ json: {} });
+	});
+	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { bridges } }) : r.fallback()));
+	const slow = await hold(/\/api\/v1\/bridges$/, 'POST', { json: { ...bridges[0], id: 905 } });
+	await page.goto('/settings/sources');
+	const changeBridge = (i: number) => page.getByTestId('bridge-edit').nth(i).click();
+	await changeBridge(0);
+	await page.locator('#br-url').fill('http://10.99.99.50:9696');
+	await page.locator('#br-key').fill('abc');
+	await page.getByTestId('bridge-connect').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await changeBridge(1);
+	await page.locator('#br-key').fill('half typed');
+	await slow.go();
+	expect(removed).toEqual(['900']);
+	await expect(page.locator('#br-url')).toHaveValue(bridges[1].url);
+	await expect(page.locator('#br-key')).toHaveValue('half typed');
+	await page.unrouteAll();
+});
+
+test('users: the same person opened again before the answer shows what was saved', async () => {
+	await fakePeople();
+	const slow = await hold(/\/api\/v1\/users\/900$/, 'PUT', { json: {} });
+	await page.getByRole('button', { name: 'Change Ann' }).click();
+	await press('Save');
+	await press('Cancel');
+	await page.getByRole('button', { name: 'Change Ann' }).click();
+	const [ann] = people;
+	const was = ann.perms;
+	ann.perms = ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'approve', 'manage_library'];
+	const ticked = () => page.getByRole('dialog').locator('input[type=checkbox]:checked').count();
+	const before = await ticked();
+	await slow.go();
+	await expect.poll(ticked).toBeGreaterThan(before);
+	ann.perms = was;
+	await slow.off();
+	await page.keyboard.press('Escape');
+	await page.unrouteAll();
+});
+
+test('Downloaders: a SABnzbd sign-in typed in the form opened again is kept', async () => {
+	const back = await sabnzbd();
+	const cards = page.getByTestId('downloader');
+	const open = () => cards.filter({ hasText: 'Slow one' }).getByRole('button', { name: 'Change', exact: true }).click();
+	await page.route(/\/migrate\/key-lookup$/, (r) => r.fulfill({ json: { need_login: true } }));
+	const slow = await hold(/\/api\/v1\/downloaders\/\d+$/, 'PUT');
+	await open();
+	await press('Save');
+	await press('Cancel');
+	await open();
+	await page.getByTestId('dl-key-fetch').click();
+	await page.getByTestId('dl-sab-user').fill('me');
+	await slow.go();
+	await expect(page.getByTestId('dl-sab-user')).toHaveValue('me');
+	await page.unrouteAll();
+	await page.keyboard.press('Escape');
+	await back();
+});

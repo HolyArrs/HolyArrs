@@ -8,6 +8,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
 	import { onMount, tick, untrack } from 'svelte';
@@ -50,6 +51,7 @@
 	let bridges = $state<Bridge[] | null>(null);
 	let loadError = $state('');
 	let open = $state(false);
+	const forms = formOpenings(() => open);
 	// First run names Prowlarr first, so it starts picked there.
 	let kind = $state<Kind>(untrack(() => first ?? (compact ? 'prowlarr' : 'jackett')));
 	let address = $state('');
@@ -141,15 +143,17 @@
 		finding = true;
 		errors = {};
 		result = null;
+		const sent = forms.sent();
 		try {
 			const r = await api.post<{ found: { kind: string; address: string }[] }>('/migrate/find', { host: location.hostname, addresses: [address].filter(Boolean), kinds: [kind] });
+			if (!sent.shown()) return;
 			found = (r.found ?? []).filter((f) => f.kind === kind);
 			if (found.length) pickFound('0');
 			else result = { ok: false, text: t('sources.bridge.noneFound', { name: names[kind] }) };
 		} catch (e) {
-			result = { ok: false, text: reachWords(message(e)) };
+			if (sent.shown()) result = { ok: false, text: reachWords(message(e)) };
 		} finally {
-			finding = false;
+			if (sent.latest()) finding = false;
 		}
 	}
 	// Fetch key: the app hands out its key only while it has no sign-in (Prowlarr) or no admin password (Jackett).
@@ -157,16 +161,19 @@
 		if (fetching || !host.trim()) return;
 		fetching = true;
 		keyNote = '';
+		const sent = forms.sent();
 		try {
 			const r = await api.post<{ key?: string; problem?: string }>('/migrate/key-lookup', { kind, url: address, allow_local_network: true });
+			// The key belongs to the app that was asked, not to a form opened since.
+			if (!sent.shown()) return;
 			if (r.key) {
 				key = r.key;
 				keyNote = 'found';
 			} else keyNote = r.problem === 'unreachable' ? 'unreachable' : 'kept';
 		} catch {
-			keyNote = 'unreachable';
+			if (sent.shown()) keyNote = 'unreachable';
 		} finally {
-			fetching = false;
+			if (sent.latest()) fetching = false;
 		}
 	}
 
@@ -207,6 +214,8 @@
 	}
 
 	function startConnect() {
+		forms.opened();
+		testing = connecting = finding = fetching = false;
 		if (compact) {
 			({ ssl, host, port, basePath } = { ssl: false, host: '', port: BRIDGE_PORTS[kind], basePath: '' });
 			address = '';
@@ -251,8 +260,10 @@
 		errors = {};
 		result = null;
 		testing = true;
+		const sent = forms.sent();
 		try {
 			const r = await api.post<{ text: string; sites?: string[]; keys?: Record<string, string> }>('/bridges/test', body());
+			if (!sent.shown()) return;
 			let text = r.text;
 			if (r.sites?.length) text += ` ${r.sites.slice(0, 8).join(', ')}${r.sites.length > 8 ? '…' : ''}.`;
 			const extra = r.sites?.length ? t(r.sites.length === 1 ? 'sources.bridge.indexers.one' : 'sources.bridge.indexers.other', { count: r.sites.length }) : '';
@@ -260,10 +271,11 @@
 			keysNeeded = have;
 			result = { ok: true, text, tested: true, extra };
 		} catch (e) {
+			if (!sent.shown()) return;
 			if (isReauth(e)) askPassword('test');
 			else if (!fieldError(e)) result = { ok: false, text: compact ? reachWords(message(e)) : message(e), tested: true };
 		} finally {
-			testing = false;
+			if (sent.latest()) testing = false;
 		}
 		await focusError();
 	}
@@ -272,30 +284,39 @@
 		errors = {};
 		result = null;
 		connecting = true;
+		// Read now: after the wait the form can be another connection's, and its id must never be the one removed below.
+		const sent = forms.sent();
+		const was = editingId;
+		const name = names[kind];
 		try {
 			const b = await api.post<Bridge & { keys?: Record<string, string> }>('/bridges', body());
 			// Edited to a new address: the old connection goes, its Sources with it.
-			if (editingId != null && b.id !== editingId) await api.del(`/bridges/${editingId}`).catch(() => {});
-			editingId = null;
+			if (was != null && b.id !== was) await api.del(`/bridges/${was}`).catch(() => {});
 			toasts.push(t('sources.bridge.connected', { name: names[b.kind] }), 'ok', { body: b.kind === 'jackett' ? t(b.sources === 1 ? 'sources.bridge.added.one' : 'sources.bridge.added.other', { count: b.sources }) : t('sources.bridge.arrive') });
-			open = false;
-			key = '';
-			typedKeys = { sonarr: '', radarr: '', lidarr: '' };
-			newKeys = false;
-			keysNeeded = [];
+			const mine = sent.shown();
+			if (mine) {
+				editingId = null;
+				open = false;
+				key = '';
+				typedKeys = { sonarr: '', radarr: '', lidarr: '' };
+				newKeys = false;
+				keysNeeded = [];
+			}
 			await load();
 			onchange?.();
+			if (!mine) return;
 			// The focused Link button is gone with the form: keep focus on the step.
 			await tick();
 			(document.querySelector<HTMLElement>('[data-testid="bridge-edit"]') ?? document.querySelector<HTMLElement>('[data-testid="bridge-start"]'))?.focus();
 		} catch (e) {
+			if (!sent.shown()) return void toasts.push(t('ui.form.saveFailed', { name }), 'fail', { body: message(e) });
 			if (isReauth(e)) askPassword('connect');
 			else if (e instanceof ApiError && e.status === 409 && e.body.need === 'keys' && Array.isArray(e.body.sides)) {
 				keysNeeded = e.body.sides as string[];
 				result = { ok: false, text: message(e) };
 			} else if (!fieldError(e)) result = { ok: false, text: compact ? reachWords(message(e)) : message(e) };
 		} finally {
-			connecting = false;
+			if (sent.latest()) connecting = false;
 		}
 		await focusError();
 	}

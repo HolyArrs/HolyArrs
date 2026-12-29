@@ -117,7 +117,7 @@
 	let editPersonal = $state(false);
 	let saving = $state(false);
 	let editOpen = $state(false);
-	const edits = formOpenings(() => editOpen);
+	const edits = formOpenings(() => editOpen, () => [editRole, editPerms, editMax, editHidden, editPersonal, editLimits, editQualities, editFolders]);
 
 	const isOwner = $derived(session.s.role === 'owner');
 	// Only the owner may invite another admin.
@@ -341,7 +341,11 @@
 				return;
 			}
 		}
-		if ((await put(u, body, t('settings.users.saved', { name: u.name }), sent.latest)) && sent.shown()) editOpen = false;
+		if (!(await put(u, body, t('settings.users.saved', { name: u.name }), sent.latest))) return;
+		if (sent.shown()) editOpen = false;
+		// The same person opened again before the answer: show what was saved, not what was there before.
+		const now = users.find((x) => x.id === u.id);
+		if (now && !saving && editing?.id === now.id && sent.reopened()) openEdit(now);
 	}
 
 	async function setState(u: User, state: 'active' | 'disabled') {

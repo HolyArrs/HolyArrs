@@ -41,7 +41,7 @@
 
 	let editing = $state<DownloaderView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
-	const forms = formOpenings(() => formOpen, () => [form, outsideTouched]);
+	const forms = formOpenings(() => formOpen, () => [form, outsideTouched, qbitWay, sabUser, sabPass, fetching]);
 	let isNew = $state(false);
 	let form = $state<DownloaderForm>(emptyForm());
 	// A new Downloader shows only the app tiles until one is picked.
@@ -228,7 +228,7 @@
 			if (sent.shown()) formOpen = false;
 			await load();
 			// The same one opened again before the answer: show what was saved, not what was there before.
-			const now = downloaders.find((d) => d.id === saved.id);
+			const now = list.find((d) => d.id === saved.id);
 			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 			await test(saved);
 		} catch (err) {
