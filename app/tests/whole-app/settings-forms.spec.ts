@@ -966,11 +966,33 @@ test('AI keys: the same key opened again before the answer shows what was saved'
 	await page.unrouteAll();
 });
 
+test('own traits: the same trait renamed again before the answer shows the new name', async () => {
+	await fakeTraits([{ ...madeTraits[0], source: 'import', match: 'specs', specs: [] }]);
+	await page.getByTestId('imported-traits').locator('summary').click();
+	const slow = await hold(/\/own-traits\/900\/name$/, 'PUT', { json: { ...madeTraits[0], source: 'import', match: 'specs', specs: [], name: 'Trait new' } });
+	const open = async () => {
+		await page.getByRole('button', { name: 'More for First trait' }).click();
+		await page.getByRole('menuitem', { name: 'Rename' }).click();
+	};
+	const box = page.getByRole('dialog').locator('input');
+	await open();
+	await box.fill('Trait new');
+	await page.getByRole('dialog').locator('form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await open();
+	await expect(box).toHaveValue('First trait');
+	await slow.go();
+	await expect(box).toHaveValue('Trait new');
+	await page.unrouteAll();
+});
+
 // Two made-up connections; what is sent for them never leaves the test.
 async function fakeBridges() {
 	const bridges = [900, 901].map((id) => ({ id, kind: 'prowlarr', url: `http://10.99.99.${id - 890}:9696`, callback_url: 'http://10.99.99.1:6262', sources: 2, sites: 2 }));
 	await page.route(/\/api\/v1\/bridges\/\d+/, (r) => r.fulfill({ json: {} }));
-	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { bridges } }) : r.fallback()));
+	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { bridges, home_ip: '10.99.99.3' } }) : r.fallback()));
 	return bridges;
 }
 const changeBridge = (i: number) => page.getByTestId('bridge-edit').nth(i).click();

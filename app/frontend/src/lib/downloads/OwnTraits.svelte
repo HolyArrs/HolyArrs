@@ -151,7 +151,7 @@
 	// An old app's trait keeps its tests; only its name is yours to change.
 	let renaming = $state<OwnTrait | null>(null);
 	let renameOpen = $state(false);
-	const renames = formOpenings(() => renameOpen);
+	const renames = formOpenings(() => renameOpen, () => name);
 	let renameBusy = $state(false);
 	let renameError = $state('');
 
@@ -176,6 +176,7 @@
 			const saved = await api.put<OwnTrait>(`/own-traits/${renaming.id}/name`, { name: name.trim() });
 			list = [...(list ?? []).filter((x) => x.id !== saved.id), saved].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 			if (sent.shown()) renameOpen = false;
+			else if (!renameBusy && renaming?.id === saved.id && sent.reopened()) openRename(saved);
 			toasts.push(t('downloads.ot.saved', { name: saved.name }), 'ok');
 		} catch (err) {
 			if (sent.shown()) renameError = message(err);
