@@ -82,7 +82,7 @@
 	// The sheet that makes or changes one trait.
 	let editing = $state<OwnTrait | null>(null);
 	let open = $state(false);
-	const forms = formOpenings(() => open);
+	const forms = formOpenings(() => open, () => [name, match, termsText, over, upTo, rows]);
 	let name = $state('');
 	let match = $state<OwnTrait['match']>('name');
 	let termsText = $state('');
@@ -135,6 +135,8 @@
 			const rest = (list ?? []).filter((x) => x.id !== saved.id);
 			list = [...rest, saved].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 			if (sent.shown()) open = false;
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			else if (was && !busy && editing?.id === saved.id && sent.reopened()) openSheet(saved);
 			toasts.push(was ? t('downloads.ot.saved', { name: saved.name }) : t('downloads.ot.made', { name: saved.name }), 'ok', was ? undefined : { body: t('downloads.ot.ready') });
 		} catch (err) {
 			const field = err instanceof ApiError && typeof err.body.field === 'string' ? err.body.field : '';

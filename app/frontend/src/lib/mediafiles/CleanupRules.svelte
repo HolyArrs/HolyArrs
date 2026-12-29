@@ -21,7 +21,7 @@
 	let draft = $state<RuleDraft>(emptyDraft());
 	let editOpen = $state(false);
 	let saving = $state(false);
-	const forms = formOpenings(() => editOpen);
+	const forms = formOpenings(() => editOpen, () => draft);
 	let preview = $state<CleanupPreview | null>(null);
 	let previewOf = $state('');
 	let previewOpen = $state(false);
@@ -62,12 +62,16 @@
 	async function save() {
 		saving = true;
 		const sent = forms.sent();
+		const id = editing?.id;
 		try {
 			if (editing) await api.put(`/library/cleanup-rules/${editing.id}`, ruleBody(draft));
 			else await api.post('/library/cleanup-rules', ruleBody(draft));
 			if (sent.shown()) editOpen = false;
 			toasts.push(t('mediafiles.cleanup.saved'), 'ok');
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = list?.rules.find((r) => r.id === id);
+			if (now && !saving && editing?.id === now.id && sent.reopened()) openEdit(now);
 		} catch (e) {
 			toasts.push(t('mediafiles.cleanup.saveFailed'), 'fail', { body: message(e) });
 		} finally {

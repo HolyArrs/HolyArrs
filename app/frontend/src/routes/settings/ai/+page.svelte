@@ -38,7 +38,7 @@
 	let revokeBusy = $state(false);
 	let editing = $state<ApiKey | null>(null);
 	let editOpen = $state(false);
-	const edits = formOpenings(() => editOpen);
+	const edits = formOpenings(() => editOpen, () => editGroups);
 	let editGroups = $state<string[]>([]);
 	let editBusy = $state(false);
 
@@ -150,6 +150,8 @@
 			const r = await api.put<{ mcp_groups: string[] }>(`/auth/keys/${k.id}`, aiKeyGroupsBody(editGroups));
 			keys = keys.map((x) => (x.id === k.id ? { ...x, mcp_groups: r.mcp_groups } : x));
 			if (sent.shown()) editOpen = false;
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			else if (!editBusy && editing?.id === k.id && sent.reopened()) askEdit({ ...k, mcp_groups: r.mcp_groups });
 			toasts.push(t('settings.ai.groupsSaved', { name: k.label }), 'ok');
 		} catch (err) {
 			toasts.push(t('settings.ai.groupsSaveFailed', { name: k.label }), 'fail', { body: keyNote(err) });

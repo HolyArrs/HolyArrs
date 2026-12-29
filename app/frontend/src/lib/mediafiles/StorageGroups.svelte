@@ -31,7 +31,7 @@
 	let draft = $state<GroupDraft>(emptyGroup());
 	let open = $state(false);
 	let saving = $state(false);
-	const forms = formOpenings(() => open);
+	const forms = formOpenings(() => open, () => draft);
 	// The kind whose folders the editor shows; each kind gets its own tab so a long list of drives stays short.
 	let picked = $state('movie');
 
@@ -130,12 +130,16 @@
 	async function save() {
 		saving = true;
 		const sent = forms.sent();
+		const id = editing?.id;
 		try {
 			if (editing) await api.put(`/storage-groups/${editing.id}`, groupBody(draft));
 			else await api.post('/storage-groups', groupBody(draft));
 			if (sent.shown()) open = false;
 			toasts.push(t('mediafiles.storage.saved'), 'ok');
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = groups?.find((g) => g.id === id);
+			if (now && !saving && editing?.id === now.id && sent.reopened()) openEdit(now);
 		} catch (e) {
 			toasts.push(t('mediafiles.storage.saveFailed'), 'fail', { body: message(e) });
 		} finally {

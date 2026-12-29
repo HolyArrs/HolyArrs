@@ -51,7 +51,7 @@
 	let bridges = $state<Bridge[] | null>(null);
 	let loadError = $state('');
 	let open = $state(false);
-	const forms = formOpenings(() => open);
+	const forms = formOpenings(() => open, () => [kind, address, key, callback, newKeys, typedKeys]);
 	// First run names Prowlarr first, so it starts picked there.
 	let kind = $state<Kind>(untrack(() => first ?? (compact ? 'prowlarr' : 'jackett')));
 	let address = $state('');
@@ -179,6 +179,7 @@
 
 	let removing = $state<Bridge | null>(null);
 	let removeOpen = $state(false);
+	const removals = formOpenings(() => removeOpen);
 	let keepSources = $state(false);
 	let removeBusy = $state(false);
 	let removeError = $state('');
@@ -228,6 +229,9 @@
 		result = null;
 		errors = {};
 		keysNeeded = [];
+		// Never carried into the next connection: a ticked "replace keys" would be sent with its box out of sight.
+		newKeys = false;
+		typedKeys = { sonarr: '', radarr: '', lidarr: '' };
 		reauthFor = null;
 	}
 
@@ -302,9 +306,16 @@
 				newKeys = false;
 				keysNeeded = [];
 			}
+			// Opened again before the answer: its next save changes the connection just made, not the one it replaced.
+			const again = !mine && was != null && editingId === was;
+			if (again) editingId = b.id;
 			await load();
 			onchange?.();
-			if (!mine) return;
+			if (!mine) {
+				const now = bridges?.find((x) => x.id === b.id);
+				if (again && now && !connecting && editingId === now.id && sent.reopened()) editBridge(now);
+				return;
+			}
 			// The focused Link button is gone with the form: keep focus on the step.
 			await tick();
 			(document.querySelector<HTMLElement>('[data-testid="bridge-edit"]') ?? document.querySelector<HTMLElement>('[data-testid="bridge-start"]'))?.focus();
@@ -354,6 +365,8 @@
 	}
 
 	function askRemove(b: Bridge) {
+		removals.opened();
+		removeBusy = false;
 		removing = b;
 		keepSources = false;
 		removeError = '';
@@ -363,21 +376,26 @@
 	async function remove(e: SubmitEvent) {
 		e.preventDefault();
 		if (!removing) return;
+		const gone = removing;
+		const sent = removals.sent();
 		removeBusy = true;
 		removeError = '';
 		try {
-			await api.del(`/bridges/${removing.id}${keepSources ? '?keep_sources=true' : ''}`);
-			toasts.push(t('sources.bridge.disconnected', { name: names[removing.kind] }), 'ok');
-			removeOpen = false;
+			await api.del(`/bridges/${gone.id}${keepSources ? '?keep_sources=true' : ''}`);
+			toasts.push(t('sources.bridge.disconnected', { name: names[gone.kind] }), 'ok');
+			const mine = sent.shown();
+			if (mine) removeOpen = false;
 			await load();
 			onchange?.();
+			if (!mine) return;
 			// The Remove that opened the sheet is gone: focus the form that opened, or what is left.
 			await tick();
 			(document.getElementById(compact ? 'br-host' : 'br-url') ?? document.querySelector<HTMLElement>('[data-testid="bridge-edit"], [data-testid="bridge-start"]'))?.focus();
 		} catch (err) {
-			removeError = message(err);
+			if (sent.shown()) removeError = message(err);
+			else toasts.push(t('ui.form.removeFailed', { name: names[gone.kind] }), 'fail', { body: message(err) });
 		} finally {
-			removeBusy = false;
+			if (sent.latest()) removeBusy = false;
 		}
 	}
 

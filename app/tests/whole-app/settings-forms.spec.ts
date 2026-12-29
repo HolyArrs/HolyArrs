@@ -891,3 +891,155 @@ test('Downloaders: a SABnzbd sign-in typed in the form opened again is kept', as
 	await page.keyboard.press('Escape');
 	await back();
 });
+
+test('clean-up rules: the same rule opened again before the answer shows what was saved', async () => {
+	let name = cleanupRules[0].name;
+	await page.route(/\/library\/cleanup-rules$/, (r) => r.fulfill({ json: { rules: [{ ...cleanupRules[0], name, conditions: { in_collection: 'x' } }], watch_history: false, people: [] } }));
+	const slow = await hold(/\/cleanup-rules\/900$/, 'PUT', { json: {} });
+	await page.goto('/settings/cleanup');
+	const open = () => page.getByTestId('cleanup-rule').getByRole('button', { name: 'Edit' }).click();
+	await open();
+	await page.getByTestId('cleanup-name').fill('Rule new');
+	await press('Save');
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await leaveForm();
+	await open();
+	await expect(page.getByTestId('cleanup-name')).toHaveValue('First rule');
+	name = 'Rule new';
+	await slow.go();
+	await expect(page.getByTestId('cleanup-name')).toHaveValue('Rule new');
+	await page.unrouteAll();
+});
+
+test('storage groups: the same group opened again before the answer shows what was saved', async () => {
+	const group = { id: 900, name: 'First group', priority: 1, strategy: 'most_free', min_free_space: 0, enabled: true, library_folder_ids: [] };
+	await page.route(/\/api\/v1\/storage-groups$/, (r) => r.fulfill({ json: { on: true, storage_groups: [group] } }));
+	const slow = await hold(/\/storage-groups\/900$/, 'PUT', { json: {} });
+	await page.goto('/settings/library-folders');
+	const open = () => page.getByTestId('storage-group').getByRole('button', { name: 'Edit' }).click();
+	await open();
+	await page.getByTestId('storage-name').fill('Group new');
+	await page.getByTestId('storage-save').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await open();
+	await expect(page.getByTestId('storage-name')).toHaveValue('First group');
+	group.name = 'Group new';
+	await slow.go();
+	await expect(page.getByTestId('storage-name')).toHaveValue('Group new');
+	await page.unrouteAll();
+});
+
+test('own traits: the same trait opened again before the answer shows what was saved', async () => {
+	await fakeTraits([madeTraits[0]]);
+	const slow = await hold(/\/own-traits\/900$/, 'PUT', { json: { ...madeTraits[0], name: 'Trait new' } });
+	const open = () => page.getByTestId('own-trait').getByRole('button', { name: 'Change', exact: true }).click();
+	await open();
+	await page.locator('#ot-name').fill('Trait new');
+	await page.locator('#own-trait-form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await open();
+	await expect(page.locator('#ot-name')).toHaveValue('First trait');
+	await slow.go();
+	await expect(page.locator('#ot-name')).toHaveValue('Trait new');
+	await page.unrouteAll();
+});
+
+test('AI keys: the same key opened again before the answer shows what was saved', async () => {
+	await page.route(/\/api\/v1\/auth\/keys$/, (r) => r.fulfill({ json: { keys: [{ id: 900, label: 'First key', hint: 'ab', scopes: ['mcp'], mcp_groups: ['see'], created_at: '2026-01-01T00:00:00Z' }] } }));
+	await page.goto('/settings/ai');
+	const slow = await hold(/\/auth\/keys\/900$/, 'PUT', { json: { mcp_groups: ['see', 'add'] } });
+	const open = () => page.getByTestId('ai-key-edit').click();
+	const add = page.getByRole('dialog').locator('input[value=add]');
+	await open();
+	await press('Save');
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await open();
+	await expect(add).not.toBeChecked();
+	await slow.go();
+	await expect(add).toBeChecked();
+	await page.unrouteAll();
+});
+
+// Two made-up connections; what is sent for them never leaves the test.
+async function fakeBridges() {
+	const bridges = [900, 901].map((id) => ({ id, kind: 'prowlarr', url: `http://10.99.99.${id - 890}:9696`, callback_url: 'http://10.99.99.1:6262', sources: 2, sites: 2 }));
+	await page.route(/\/api\/v1\/bridges\/\d+/, (r) => r.fulfill({ json: {} }));
+	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { bridges } }) : r.fallback()));
+	return bridges;
+}
+const changeBridge = (i: number) => page.getByTestId('bridge-edit').nth(i).click();
+
+test('connections: the same one opened again before the answer shows and changes what was saved', async () => {
+	const bridges = await fakeBridges();
+	const made = { ...bridges[0], id: 905, url: 'http://10.99.99.50:9696' };
+	const slow = await hold(/\/api\/v1\/bridges$/, 'POST', { json: made });
+	await page.goto('/settings/sources');
+	await changeBridge(0);
+	await page.locator('#br-url').fill(made.url);
+	await page.locator('#br-key').fill('abc');
+	await page.getByTestId('bridge-connect').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await changeBridge(0);
+	await expect(page.locator('#br-url')).toHaveValue(bridges[0].url);
+	bridges[0] = made;
+	await slow.go();
+	await expect(page.locator('#br-url')).toHaveValue(made.url);
+	const removed = page.waitForRequest((q) => q.method() === 'DELETE' && /\/bridges\//.test(q.url()));
+	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'POST' ? r.fulfill({ json: { ...made, id: 906 } }) : r.fallback()));
+	await page.locator('#br-key').fill('abc');
+	await page.getByTestId('bridge-connect').click();
+	expect((await removed).url()).toMatch(/\/bridges\/905$/);
+	await page.unrouteAll();
+});
+
+test('connections: a late failure is told in a message and "replace keys" stays with its own form', async () => {
+	await fakeBridges();
+	await page.route(/\/api\/v1\/bridges$/, (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 409, json: { error: 'Keys needed', need: 'keys', sides: ['sonarr'] } }) : r.fallback()));
+	await page.goto('/settings/sources');
+	await changeBridge(0);
+	await page.locator('#br-key').fill('abc');
+	await page.getByTestId('bridge-connect').click();
+	await page.getByTestId('bridge-new-keys').check();
+	const slow = await hold(/\/api\/v1\/bridges$/, 'POST', refused);
+	await page.getByTestId('bridge-connect').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	expect(slow.sent[0].body.new_keys).toBe(true);
+	await changeBridge(1);
+	await page.locator('#br-key').fill('half typed');
+	await slow.go();
+	await expect(page.getByText("Couldn't save Prowlarr", { exact: true })).toBeVisible();
+	await expect(page.getByTestId('bridge-result')).toHaveCount(0);
+	await expect(page.locator('#br-key')).toHaveValue('half typed');
+	await page.getByTestId('bridge-connect').click();
+	await expect.poll(() => slow.sent.length).toBe(2);
+	expect(slow.sent[1].body.new_keys).toBe(false);
+	await page.unrouteAll();
+});
+
+for (const [what, answer, toast] of [
+	['answer', { json: {} }, ''],
+	['failure', refused, "Couldn't remove Prowlarr"]
+] as const) {
+	test(`connections: a late unlink ${what} leaves the next question as it is`, async () => {
+		const bridges = await fakeBridges();
+		const slow = await hold(/\/bridges\/900$/, 'DELETE', answer);
+		await page.goto('/settings/sources');
+		await page.getByTestId('bridge-remove').nth(0).click();
+		await press('Unlink');
+		await expect.poll(() => slow.sent.length).toBe(1);
+		await press('Cancel');
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+		await page.getByTestId('bridge-remove').nth(1).click();
+		await slow.go();
+		await expect(page.getByRole('dialog')).toContainText(bridges[1].url);
+		await expect(page.getByRole('dialog').locator('.form-error')).toHaveCount(0);
+		if (toast) await expect(page.getByText(toast, { exact: true })).toBeVisible();
+		await page.unrouteAll();
+	});
+}
