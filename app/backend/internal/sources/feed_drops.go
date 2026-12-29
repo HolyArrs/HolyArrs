@@ -80,6 +80,7 @@ func matchFeedItem(it Item, refs []mediafiles.TitleRef, hasShow, hasArtist bool)
 }
 
 // titleRef turns one Title into the small record a feed or search is matched with.
+// A Title field added here goes into otherTitleRefRow too.
 func titleRef(title mediafiles.Title) mediafiles.TitleRef {
 	ref := mediafiles.TitleRef{ID: title.ID, Name: title.SearchName(), Aliases: title.SearchAliases(), Tags: title.Tags, SourceIDs: title.SourceIDs, Ended: title.Status == "ended"}
 	if title.Year != nil {

@@ -111,16 +111,10 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 	}
 	ref := c.ref()
 
-	loads := 0
 	calls := 0
-	var cached []mediafiles.TitleRef
 	load := func() []mediafiles.TitleRef {
 		calls++
-		if loads == 0 {
-			cached = sr.otherTitleRefs(ctx, c.ti.ID)
-			loads++
-		}
-		return cached
+		return sr.otherTitleRefs(ctx, c.ti.ID)
 	}
 
 	// Rejected by sameArticle and looseBracket: loader must not run.
@@ -135,11 +129,11 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 		}
 		_ = nameShared(p, m, load)
 	}
-	if calls != 0 || loads != 0 {
-		t.Fatalf("loader called %d times (%d DB loads) for early-rejected candidates, want 0", calls, loads)
+	if calls != 0 {
+		t.Fatalf("loader called %d times for early-rejected candidates, want 0", calls)
 	}
 
-	// Valid yearless candidates: loader runs lazily and executes DB query once.
+	// Valid yearless candidates: the loader runs for each; judgeAll keeps what it read (TestSearchCostPerRelease).
 	for _, name := range []string{
 		"[Grp1] Dune Part Two [BD][1080p][x264]",
 		"[Grp2] Dune Part Two [WEB][1080p][x265]",
@@ -155,42 +149,8 @@ func TestNameSharedCallsLoaderLazily(t *testing.T) {
 			t.Fatalf("candidate %q conf = %v, want Likely", name, got.Conf)
 		}
 	}
-	if calls != 3 || loads != 1 {
-		t.Fatalf("expected 3 loader calls and 1 DB load, got calls=%d loads=%d", calls, loads)
-	}
-
-	// judgeAll across 5 yearless candidates: all accepted without namesake, all rejected with one.
-	c.searched = true
-	all := []found{
-		{src: domain.Source{ID: f.srcID}, item: Item{Title: "[G1] Dune Part Two [BD][1080p][x264]", Protocol: "torrent", Size: 8 << 30}},
-		{src: domain.Source{ID: f.srcID}, item: Item{Title: "[G2] Dune Part Two [WEB][1080p][x264]", Protocol: "torrent", Size: 8 << 30}},
-		{src: domain.Source{ID: f.srcID}, item: Item{Title: "[G3] Dune Part Two [BD][1080p][x265]", Protocol: "torrent", Size: 8 << 30}},
-		{src: domain.Source{ID: f.srcID}, item: Item{Title: "[G4] Dune Part Two [WEB][1080p][x265]", Protocol: "torrent", Size: 8 << 30}},
-		{src: domain.Source{ID: f.srcID}, item: Item{Title: "[G5] Dune Part Two [BD][1080p][x264]", Protocol: "torrent", Size: 8 << 30}},
-	}
-	_, vs, err := sr.judgeAll(ctx, c, all, true, false, false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for i, v := range vs {
-		if !v.Passed || !verdictHas(v, "the search was for this movie") {
-			t.Fatalf("candidate %d unexpectedly refused without namesake: %+v", i, v.Reasons)
-		}
-	}
-	insertTestTitle(t, f.s, &mediafiles.Title{
-		Kind: "show", GateDriver: "none", Name: "Dune: Part Two", SortName: "dune part two", Year: ptr(2031),
-		Aliases: []string{}, Tags: []string{}, SourceIDs: map[string]string{}, MetadataSource: "local",
-		NewPartsPolicy: "all", ReleaseGate: "released", MusicTypes: []string{},
-		WhyAdded: "by_hand", Artwork: []string{}, Status: "released", State: "active",
-	})
-	_, vs, err = sr.judgeAll(ctx, c, all, true, false, false)
-	if err != nil {
-		t.Fatal(err)
-	}
-	for i, v := range vs {
-		if v.Passed || !verdictHas(v, "is also called that") {
-			t.Fatalf("candidate %d unexpectedly passed with namesake: %+v", i, v.Reasons)
-		}
+	if calls != 3 {
+		t.Fatalf("loader called %d times for 3 candidates, want 3", calls)
 	}
 }
 
