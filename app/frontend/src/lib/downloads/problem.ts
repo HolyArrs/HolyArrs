@@ -29,8 +29,13 @@ export function waitingForFiles(r: Pick<DownloadRow, 'phase' | 'text'>): boolean
 	return r.phase === 'waiting_to_import' && !!r.text?.startsWith('Waiting for the files to arrive;');
 }
 
-/** The row's visible reason, or null when nothing is wrong. */
+/** The row's visible reason, or null when nothing is wrong. A row in Review says why it waits, before what the Downloader last wrote; `text` keeps that for the tooltip. */
 export function problem(r: Bits): Problem | null {
+	const p = found(r);
+	return r.reviewWhy && stageOf(r) === 'decide' ? { text: p?.text ?? 'import blocked', tone: 'fail', said: r.reviewWhy } : p;
+}
+
+function found(r: Bits): Problem | null {
 	const stage = stageOf(r);
 	if (stage === 'done' || stage === 'paused') return null;
 	// The importer retries automatically while a finished download's files arrive.
@@ -44,8 +49,6 @@ export function problem(r: Bits): Problem | null {
 		if ((failed || /fail|error|need|unable|cannot/i.test(t)) && /repair|par2?\b|verif/i.test(t)) return { text: 'repair needed', tone: failed ? 'fail' : 'wait' };
 		if (r.client_hint === 'repairing') return { text: 'repairing', tone: 'wait' };
 	}
-	// Not every decision is a stuck import: the row says its own reason when it has one.
-	if (stage === 'decide' && r.reviewWhy) return { text: 'import blocked', tone: 'fail', said: r.reviewWhy };
 	if (r.phase === 'import_refused' || stage === 'decide') return { text: 'import blocked', tone: 'fail' };
 	if (r.tracker_problem === 'error') return { text: 'tracker error', tone: 'fail' };
 	if (r.tracker_problem === 'announce') return { text: 'no tracker reply', tone: 'wait' };

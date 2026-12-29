@@ -6,7 +6,7 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { decisionName, groupDecisions, manyWords, whyWords, type DecisionGroup } from './downloaders.ts';
 	import { importAgainBeside, retryMinutes, decisionFix, packImportAgain, reasonKind, reasonWords, type Fix } from './decision-fix.ts';
-	import { pausedRetry, reasonLine } from './decision-reason.ts';
+	import { packWaits, pausedRetry, reasonLine } from './decision-reason.ts';
 	import { refreshDecisions } from './decisions.svelte.ts';
 	import { editionDecisionBody, readTags } from '../mediafiles/index.ts';
 		import { to } from '../core/paths.ts';
@@ -179,12 +179,6 @@
 			busy = '';
 		}
 	}
-
-	function packLine(g: DecisionGroup): string {
-		const all = g.lead.pack ?? [];
-		const w = manyWords(g.lead.kind);
-		return t('downloads.dp.packLine', { n: g.items.length, total: all.length, many: w ? w.many : t('downloads.many.episodes') });
-	}
 </script>
 
 {#snippet whyBtn(key: string)}
@@ -278,7 +272,7 @@
 			{@const again = packImportAgain(g.items)}
 			{@const pair = again && decisionFix(d) === 'folder'}
 			<div class="dec" data-testid="decision-pack">
-				<p class="line"><span class="why">{packLine(g)}.</span> <span class="sub">· {d.kind === 'artist' ? t('downloads.hp.album') : t('downloads.dp.seasonPack')} · {ago(d.since)}</span></p>
+				<p class="line"><span class="why">{packWaits(g.items)}.</span> <span class="sub">· {d.kind === 'artist' ? t('downloads.hp.album') : t('downloads.dp.seasonPack')} · {ago(d.since)}</span></p>
 				<div class="acts">
 					{#if pair}<Button size="sm" variant="primary" href={to('/settings/downloaders')}>{t('downloads.dp.openDownloaders')}</Button>{/if}
 					{#if again}
