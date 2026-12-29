@@ -3,13 +3,13 @@ package sources
 import (
 	"cmp"
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"path"
 	"slices"
 	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -148,27 +148,70 @@ func markSameSize(items []Item) []Item {
 	return items
 }
 
+const knownFakesSQL = `SELECT id, COALESCE(info_hash, ''), size, COALESCE(verdict, '') FROM releases WHERE id IN (SELECT value FROM json_each(?))`
+
 // knownFakes looks at the feed items whose name was refused before as a fake
 // listing. The same torrent stays refused, though the others that gave it away
 // may have left the feed. Another torrent of that name is a new Release: judged
 // as the stored one it would be sent with the fake's link.
 func (s *Searcher) knownFakes(ctx context.Context, all []found) {
+	seen := make(map[int64]bool, len(all))
+	ids := make([]int64, 0, len(all))
+	for _, f := range all {
+		if f.relID == 0 || seen[f.relID] {
+			continue
+		}
+		seen[f.relID] = true
+		ids = append(ids, f.relID)
+	}
+	if len(ids) == 0 {
+		return
+	}
+	in, err := json.Marshal(ids)
+	if err != nil {
+		return
+	}
+	rows, err := s.Store.Read().QueryContext(ctx, knownFakesSQL, string(in))
+	if err != nil {
+		return
+	}
+	defer rows.Close()
+	type storedRelease struct {
+		hash string
+		size int64
+		why  string
+	}
+	byID := make(map[int64]storedRelease, len(ids))
+	for rows.Next() {
+		var id, size int64
+		var hash, verdictText string
+		if rows.Scan(&id, &hash, &size, &verdictText) != nil {
+			continue
+		}
+		var why string
+		if strings.Contains(verdictText, fakeRule) {
+			var v map[string]any
+			if json.Unmarshal([]byte(verdictText), &v) == nil {
+				why = fakeBeforeVerdict(v)
+			}
+		}
+		byID[id] = storedRelease{hash: hash, size: size, why: why}
+	}
+	if rows.Err() != nil {
+		return
+	}
 	for i, f := range all {
 		if f.relID == 0 {
 			continue
 		}
-		var rel domain.Release
-		if err := database.Get(ctx, s.Store.Read(), "releases", f.relID, &rel); err != nil {
+		rec, ok := byID[f.relID]
+		if !ok {
 			continue
 		}
-		why, hash := fakeBefore(rel), ""
-		if rel.InfoHash != nil {
-			hash = *rel.InfoHash
-		}
 		switch {
-		case why == "":
-		case f.item.InfoHash == hash && f.item.Size == rel.Size:
-			all[i].item.Fake = cmp.Or(f.item.Fake, why)
+		case rec.why == "":
+		case f.item.InfoHash == rec.hash && f.item.Size == rec.size:
+			all[i].item.Fake = cmp.Or(f.item.Fake, rec.why)
 		default:
 			all[i].relID = 0
 		}
@@ -178,7 +221,11 @@ func (s *Searcher) knownFakes(ctx context.Context, all []found) {
 // fakeBefore is why a stored Release was refused as a fake listing, "" when it
 // was not. Judged again from the store, there is no answer to compare it with.
 func fakeBefore(rel domain.Release) string {
-	reasons, _ := rel.Verdict["reasons"].([]any)
+	return fakeBeforeVerdict(rel.Verdict)
+}
+
+func fakeBeforeVerdict(verdict map[string]any) string {
+	reasons, _ := verdict["reasons"].([]any)
 	for _, x := range reasons {
 		if r, _ := x.(map[string]any); r["rule"] == fakeRule {
 			why, _ := r["detail"].(string)
