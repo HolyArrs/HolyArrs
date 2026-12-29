@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 )
 
@@ -235,5 +236,71 @@ func TestMoveToNewMachineDocs(t *testing.T) {
 		if !strings.Contains(sec, want) {
 			t.Errorf("section does not say %q", want)
 		}
+	}
+}
+
+// A key file that is readable but belongs to other data waits for a person
+// too: the check of a new version's start does not stop the page, and the
+// start is not counted as failed.
+func TestWaitingForTheRightKeyIsNoFailedStart(t *testing.T) {
+	t.Setenv(secrets.EnvKeyFile, "")
+	dir := t.TempDir()
+	s, err := database.Open(dir, database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := secrets.LoadKey(dir, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	v, err := secrets.Open(t.Context(), s, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := v.Put(t.Context(), "source_api_key", "lab-value"); err != nil {
+		t.Fatal(err)
+	}
+	_ = s.Close()
+	if err := os.WriteFile(filepath.Join(dir, secrets.KeyFile), []byte(strings.Repeat("ab", 32)+"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	l, _ := net.Listen("tcp", "127.0.0.1:0")
+	addr := l.Addr().String()
+	_ = l.Close()
+	c, err := parseFlags([]string{"-config", dir, "-addr", addr}, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const limit = 5 * time.Second
+	ended, starts := trialStart(t, dir, limit)
+	began := time.Now()
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	done := make(chan error, 1)
+	go func() { done <- serve(ctx, c, runOpts{}) }()
+	page := ""
+	for time.Since(began) < limit+2*time.Second {
+		select {
+		case <-ended:
+			t.Fatalf("the check of a new version ended the wait; page %q", page)
+		case err := <-done:
+			t.Fatalf("serve exited instead of keeping a page: %v", err)
+		case <-time.After(50 * time.Millisecond):
+		}
+		if resp, err := http.Get("http://" + addr + "/"); err == nil {
+			b, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			page = string(b)
+		}
+	}
+	if !strings.Contains(page, "does not match this database") {
+		t.Fatalf("page %q", page)
+	}
+	if s := starts(); !strings.Contains(s, `"starts":1`) {
+		t.Fatalf("counted as a failed start: %s", s)
+	}
+	cancel()
+	if err := <-done; !errors.Is(err, secrets.ErrWrongKey) {
+		t.Fatalf("serve ended with %v", err)
 	}
 }
