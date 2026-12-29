@@ -38,6 +38,7 @@ test("Import asks for the password in a pop-up", async ({ page }) => {
     return r.fulfill({ status: 403, json: { error: "confirm your local password again", code: "reauth" } });
   });
   const start = async () => {
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.locator("#move-primary").click();
     await page.getByRole("dialog", { name: "Import 1 item?" }).getByRole("button", { name: "Import", exact: true }).click();
   };
@@ -45,6 +46,9 @@ test("Import asks for the password in a pop-up", async ({ page }) => {
   const box = page.getByRole("dialog", { name: "Confirm your password" });
   await expect(box.locator("input[type=password]:visible")).toBeFocused();
   await expect(page.locator("#settings-reauth")).toHaveCount(0);
+
+  // The page behind stays where Import was pressed.
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1000);
 
   // Closed without an answer: nothing starts, not even after a password check for something else.
   await page.keyboard.press("Escape");

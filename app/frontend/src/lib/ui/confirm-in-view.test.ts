@@ -247,7 +247,7 @@ describe('Settings password-again box', () => {
 
 	it('comes into view in every form it takes, Set a password first included', () => {
 		const proof = markup.slice(markup.indexOf('{#snippet proof()}'), markup.indexOf('{#snippet pill()}'));
-		const forms = proof.slice(0, proof.indexOf('<Sheet ')).split(/\{:else[^}]*\}/);
+		const forms = proof.split(/\{:else[^}]*\}/);
 		expect(forms.length).toBe(3);
 		// Confirm brings itself into view; a form without it does so on its own.
 		for (const form of forms) expect(form, form.slice(0, 120)).toMatch(/<Confirm |use:inView/);

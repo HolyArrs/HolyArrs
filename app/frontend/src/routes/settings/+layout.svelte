@@ -191,11 +191,6 @@
 	{/if}
 {/snippet}
 
-<!-- A pressed button that needs it asks in a pop-up, over the page or the sheet it was pressed in (#3433). Built as it opens, so the cursor lands in the password field. -->
-<Sheet open={reauth === 'save'} title={askWords.title} description={askWords.description} size="sm" onclose={askClosed}>
-	{#if reauth === 'save'}{@render proof()}{/if}
-</Sheet>
-
 {#snippet pill()}
 	<!-- Sources switched off in Parts: the page says Off, not Not set up. -->
 	{#if currentSection?.href === '/settings/sources' && partOff('sources')}<span class="page-status" data-testid="page-status"><StatusPill kind="missing" label={t('settings.sources.offState')} /></span>
@@ -250,6 +245,11 @@
 		</div>
 	</div>
 </div>
+
+<!-- A pressed button that needs it asks in a pop-up, over the page or the sheet it was pressed in (#3433). Built as it opens, so the cursor lands in the password field. Last on the page, so a message goes on top of it, not into a sheet below. -->
+<Sheet open={reauth === 'save'} title={askWords.title} description={askWords.description} size="sm" onclose={askClosed}>
+	{#if reauth === 'save'}{@render proof()}{/if}
+</Sheet>
 
 <style>
 	/* Settings reads in one font: paths, keys, addresses and field values use the app font with even-width digits (the log viewer keeps its fixed-width lines). */
