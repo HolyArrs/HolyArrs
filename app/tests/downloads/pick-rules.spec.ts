@@ -203,6 +203,9 @@ test('a trait is made from an indexer flag condition', async () => {
 		const sheet = page.getByRole('dialog', { name: 'Make a trait' });
 		await sheet.getByLabel('Name').fill('From inside');
 		await sheet.getByTestId('ot-match').getByText('Conditions', { exact: true }).click();
+		// The four choices don't fit on one line here: they wrap, and nothing slides sideways (#3444).
+		const sideways = await sheet.locator('form').evaluate((f) => f.parentElement!.scrollWidth - f.parentElement!.clientWidth);
+		expect(sideways).toBeLessThanOrEqual(0);
 		const cond = sheet.getByTestId('ot-condition');
 		await cond.getByLabel('What condition 1 tests').selectOption({ label: 'Indexer flag' });
 		await expect(cond.getByLabel('Value')).toHaveValue('freeleech');

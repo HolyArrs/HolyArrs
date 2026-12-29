@@ -271,7 +271,7 @@
 		</Field>
 		<div class="field">
 			<span class="label" id="ot-match-label">{t('downloads.ot.lookAt')}</span>
-			<SegmentedControl options={matchChoices} bind:value={match} label={t('downloads.ot.lookAt')} testid="ot-match" />
+			<SegmentedControl options={matchChoices} bind:value={match} label={t('downloads.ot.lookAt')} wrap testid="ot-match" />
 			<span class="hint">{match === 'specs' ? t('downloads.ot.hintSpecs') : match === 'size' ? t('downloads.ot.hintSize') : match === 'group' ? t('downloads.ot.hintGroup') : t('downloads.ot.hintName')}</span>
 		</div>
 		{#if match === 'specs'}
@@ -284,7 +284,7 @@
 							<select id="ot-c{i}-kind" class="input" value={r.kind} onchange={(e) => (rows[i] = { ...blankSpec(e.currentTarget.value as SpecKind), negate: r.negate, required: r.required })}>
 								{#each specKinds as k (k)}<option value={k}>{kindWord(k)}</option>{/each}
 							</select>
-							<IconButton icon="trash" size="sm" label={t('downloads.ot.removeCondition', { n: i + 1 })} disabled={rows.length === 1} onclick={() => rows.splice(i, 1)} />
+							<IconButton icon="trash" size="sm" tipSide="below-end" label={t('downloads.ot.removeCondition', { n: i + 1 })} disabled={rows.length === 1} onclick={() => rows.splice(i, 1)} />
 						</div>
 						{#if r.kind === 'language'}
 							<select class="input" aria-label={t('downloads.ot.value')} bind:value={rows[i].value}>
