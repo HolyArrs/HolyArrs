@@ -81,19 +81,19 @@ const setPasswordFor = async (page: Page) => {
   await page.route("**/api/v1/users", async (r) => {
     const response = await r.fetch();
     const body = await response.json();
-    body.users.push({ ...body.users[0], id: 990, name: "ana", role: "member", perms: ["ask"], links: [] });
+    body.users.push({ ...body.users[0], id: 99033, name: "pat3433", role: "member", perms: ["ask"], links: [] });
     await r.fulfill({ response, json: body });
   });
   const sent: unknown[] = [];
-  await page.route("**/api/v1/users/990/password", (r) => {
+  await page.route("**/api/v1/users/99033/password", (r) => {
     sent.push(r.request().postDataJSON());
     return sent.length === 1
       ? r.fulfill({ status: 403, json: { error: "confirm your local password again", code: "reauth" } })
       : r.fulfill({ status: 204 });
   });
   await page.goto("/settings/users");
-  await page.getByRole("button", { name: "Set a new password for ana" }).click();
-  const sheet = page.getByRole("dialog", { name: "New password for ana" });
+  await page.getByRole("button", { name: "Set a new password for pat3433" }).click();
+  const sheet = page.getByRole("dialog", { name: "New password for pat3433" });
   await sheet.locator("#pw-new").fill("a-made-up-word");
   await sheet.getByRole("button", { name: "Set password" }).click();
   return { sheet, sent };
