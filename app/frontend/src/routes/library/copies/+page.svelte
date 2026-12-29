@@ -22,7 +22,6 @@
 	let q = $state('');
 	let codec = $state<CopyCodec>('all');
 	let sort = $state<CopySort>('title');
-	let offset = $state(0);
 	let loaded = $state(false);
 	let busy = $state(false);
 	let error = $state('');
@@ -30,21 +29,27 @@
 	const selectedKeys = $derived(new Set(selected.map(copyKey)));
 	const last = $derived(Math.min(page.total, page.offset + page.copies.length));
 
-	// The newest request, and the words of the list on screen. An older answer may arrive last and is dropped.
+	// The newest request: an older answer may arrive last and is dropped. `wanted` is the words, codec and sorting it asked for (empty once it failed), `asked` those of the list on screen.
 	let asks = 0;
+	let wanted = '';
 	let asked = '';
-	async function load() {
+	const asking = () => [q.trim(), codec, sort].join('\n');
+	// Any load stops a search still waiting, as it already carries its words.
+	async function load(offset = 0) {
+		clearTimeout(typing);
 		const ask = ++asks;
-		const words = q.trim();
+		const list = (wanted = asking());
 		busy = true;
 		try {
 			const got = await api.get<LibraryCopyPage>(copiesQuery({ q, codec, sort, limit: pageSize, offset }));
 			if (ask !== asks) return;
 			page = got;
-			asked = words;
+			asked = list;
 			error = '';
 		} catch (e) {
-			if (ask === asks) error = message(e);
+			if (ask !== asks) return;
+			wanted = '';
+			error = message(e);
 		} finally {
 			if (ask === asks) {
 				busy = false;
@@ -53,18 +58,15 @@
 		}
 	}
 
-	// Anything that loads the list now stops a search still waiting, as this load already carries its words.
-	function applyFilters() {
-		clearTimeout(typing);
-		offset = 0;
-		void load();
-	}
 	// The search field filters as you type, after a short pause so each letter is not its own request.
 	let typing: ReturnType<typeof setTimeout> | undefined;
 	function setQ(v: string) {
 		q = v.slice(0, 256);
 		clearTimeout(typing);
-		typing = setTimeout(applyFilters, 250);
+		// Words that end up as they were (a space, a letter typed and taken back) leave the page where it is.
+		typing = setTimeout(() => {
+			if (asking() !== wanted) void load();
+		}, 250);
 	}
 	const sortWord = (v: string) => t(`library.copies.sort.${v}`);
 	// The second lines say only what is worth a word: the container by its usual name, and a read that is not complete.
@@ -107,11 +109,8 @@
 	}
 
 	function move(by: number) {
-		// New words make a new list, so it starts at its first page, not beside a page of the old one.
-		if (q.trim() !== asked) return applyFilters();
-		clearTimeout(typing);
-		offset = Math.max(0, offset + by);
-		void load();
+		// Counted from the page on screen, so a page that failed is asked for again. A list that is not on screen yet starts at its first page.
+		void load(asking() === asked ? Math.max(0, page.offset + by) : 0);
 	}
 
 	// Posters for the rows on screen, read for those titles only.
@@ -133,13 +132,13 @@
 		{#if session.can('manage_library')}
 			<DlFind bind:term={() => q, setQ} shown={page.copies.length} total={page.total} searchKey="" placeholder={t('library.copies.search')} testid="copies-find" />
 			<span class="tp-cap">
-				<select aria-label={t('mediafiles.col.codec')} bind:value={codec} onchange={applyFilters}>
+				<select aria-label={t('mediafiles.col.codec')} bind:value={codec} onchange={() => load()}>
 					{#each copyCodecs as value}<option {value}>{value === 'all' ? t('library.copies.allCodecs') : `${codecLabel(value)} (${page.codecs[value] ?? 0})`}</option>{/each}
 				</select>
 			</span>
 			<span class="tp-cap">
 				<span class="tp-lab">{t('library.copies.sort.label')}</span>
-				<select aria-label={t('library.copies.sort.label')} bind:value={sort} onchange={applyFilters}>
+				<select aria-label={t('library.copies.sort.label')} bind:value={sort} onchange={() => load()}>
 					{#each copySorts as value}<option {value}>{sortWord(value)}</option>{/each}
 				</select>
 			</span>
