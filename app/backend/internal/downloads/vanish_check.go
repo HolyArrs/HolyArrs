@@ -120,7 +120,7 @@ func (m *Manager) movedOut(ctx context.Context, dr domain.Downloader, d domain.D
 			return err
 		}
 		for _, sid := range next.SlotIDs {
-			state, active, file, err := mediafiles.SlotDownloadTx(tx, sid)
+			state, active, _, err := mediafiles.SlotDownloadTx(tx, sid)
 			if err != nil {
 				continue
 			}
@@ -130,11 +130,8 @@ func (m *Manager) movedOut(ctx context.Context, dr domain.Downloader, d domain.D
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, domain.System); err != nil {
 				return err
 			}
-			to := mediafiles.SlotWanted
-			if file.Valid {
-				to = mediafiles.SlotBetterWanted
-			}
-			if err := mediafiles.MoveSlotTx(tx, sid, to, reason, domain.System); err != nil {
+			to, err := mediafiles.RestSlotTx(tx, sid, reason, domain.System)
+			if err != nil {
 				return err
 			}
 			rest[sid] = to

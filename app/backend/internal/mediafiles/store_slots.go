@@ -136,6 +136,42 @@ func SlotFileGoodTx(tx *sql.Tx, slotID int64) (hasFile, goodEnough bool, err err
 	return hasFile, goodEnough, err
 }
 
+// RestStateTx is where a Slot goes when it stops waiting on a Release: wanted
+// without a File, in_library with a good-enough one that is there, and
+// better_wanted otherwise.
+func RestStateTx(tx *sql.Tx, slotID int64) (SlotState, error) {
+	has, err := SlotHasFileTx(tx, slotID)
+	if err != nil || !has {
+		return SlotWanted, err
+	}
+	present, goodEnough, err := SlotFileGoodTx(tx, slotID)
+	if err != nil || !present || !goodEnough {
+		return SlotBetterWanted, err
+	}
+	return SlotInLibrary, nil
+}
+
+// RestSlotTx moves a Slot to RestStateTx and returns where it went. A held or
+// failed Slot cannot go straight to in_library, so it passes better_wanted.
+func RestSlotTx(tx *sql.Tx, slotID int64, reason string, by database.Actor) (SlotState, error) {
+	to, err := RestStateTx(tx, slotID)
+	if err != nil {
+		return "", err
+	}
+	if to == SlotInLibrary {
+		var from string
+		if err := tx.QueryRow("SELECT state FROM slots WHERE id = ?", slotID).Scan(&from); err != nil {
+			return "", err
+		}
+		if Transition(SlotState(from), to) != nil {
+			if err := MoveSlotTx(tx, slotID, SlotBetterWanted, reason, by); err != nil {
+				return "", err
+			}
+		}
+	}
+	return to, MoveSlotTx(tx, slotID, to, reason, by)
+}
+
 // SlotsOnDownload lists the Slots in a state that still wait on a download,
 // as Slot id to download id.
 func SlotsOnDownload(ctx context.Context, db *sql.DB, state SlotState) (map[int64]int64, error) {

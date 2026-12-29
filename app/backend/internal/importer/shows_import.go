@@ -505,7 +505,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			ss.outcome = "placed"
 		case gone:
 			// Another app imported the files and removed them: let the
-			// download go, as Sonarr does, and keep the episode wanted.
+			// download go, as Sonarr does.
 			ss.outcome, ss.reason = "gone", FilesGoneReason
 		case ss.lie != "":
 			ss.outcome, ss.reason = "lied", ss.lie
@@ -693,11 +693,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				if err := mediafiles.ClearSlotDownloadTx(tx, id); err != nil {
 					return err
 				}
-				ss.to = mediafiles.SlotWanted
-				if hasFile {
-					ss.to = mediafiles.SlotBetterWanted
-				}
-				if err := mediafiles.MoveSlotTx(tx, id, ss.to, ss.reason, by); err != nil {
+				var err error
+				if ss.to, err = mediafiles.RestSlotTx(tx, id, ss.reason, by); err != nil {
 					return err
 				}
 			default:

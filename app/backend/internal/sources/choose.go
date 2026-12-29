@@ -534,7 +534,7 @@ func busySlot(st mediafiles.SlotState) bool {
 	return st == mediafiles.SlotChosen || st == mediafiles.SlotDownloading || st == mediafiles.SlotImporting || st == mediafiles.SlotSearching
 }
 
-// unholdTx sends every Slot that was holding the Release back to looking, or just the Slots in only when some are given. A Slot with a file goes to better wanted so the file is kept.
+// unholdTx ends the wait of every Slot holding the Release, or just the Slots in only when some are given. Each rests where RestSlotTx puts it, so a file is kept.
 func unholdTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor, only ...int64) error {
 	list, err := mediafiles.SlotsHeldBy(tx, releaseID)
 	if err != nil {
@@ -544,14 +544,10 @@ func unholdTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor, only 
 		if len(only) > 0 && !slices.Contains(only, h.ID) {
 			continue
 		}
-		to := mediafiles.SlotWanted
-		if h.HasFile {
-			to = mediafiles.SlotBetterWanted
-		}
 		if err := mediafiles.ClearSlotHeldTx(tx, h.ID); err != nil {
 			return err
 		}
-		if err := mediafiles.MoveSlotTx(tx, h.ID, to, reason, by); err != nil {
+		if _, err := mediafiles.RestSlotTx(tx, h.ID, reason, by); err != nil {
 			return err
 		}
 	}

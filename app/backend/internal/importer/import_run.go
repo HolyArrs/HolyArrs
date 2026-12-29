@@ -495,12 +495,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	}
 	if gone {
 		// Another app imported the file and removed it: let the download
-		// go, as Radarr does, and keep the movie wanted.
+		// go, as Radarr does. Where the Slot rests is read in the write.
 		markGone(imp.Result)
 		slotTo, reason = mediafiles.SlotWanted, FilesGoneReason
-		if sl.FileID != nil && stuckErr == nil {
-			slotTo = mediafiles.SlotBetterWanted
-		}
 	}
 	placed, failed := 0, 0
 	var fileID int64
@@ -606,11 +603,17 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			if err := mediafiles.ClearSlotDownloadTx(tx, sl.ID); err != nil {
 				return err
 			}
+			if stuckErr == nil {
+				var err error
+				if slotTo, err = mediafiles.RestStateTx(tx, sl.ID); err != nil {
+					return err
+				}
+			}
 		}
 		if err := mediafiles.MoveSlotTx(tx, sl.ID, slotTo, reason, by); err != nil {
 			return err
 		}
-		if slotTo == mediafiles.SlotInLibrary && !ge && mediafiles.SlotKept(sl, it.KeepUpToDate, ver.KeepUpToDate) {
+		if fileID > 0 && slotTo == mediafiles.SlotInLibrary && !ge && mediafiles.SlotKept(sl, it.KeepUpToDate, ver.KeepUpToDate) {
 			slotTo = mediafiles.SlotBetterWanted
 			return mediafiles.MoveSlotTx(tx, sl.ID, slotTo, reason+"; below good enough, so a better copy is sought", by)
 		}

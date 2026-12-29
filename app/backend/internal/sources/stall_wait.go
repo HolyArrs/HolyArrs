@@ -85,11 +85,9 @@ func (s *Searcher) keepLooking(ctx context.Context, slotIDs []int64, releaseID i
 			if err := passOverHeldTx(tx, id, releaseID, by); err != nil {
 				return err
 			}
-			to := mediafiles.SlotWanted
-			if has, err := mediafiles.SlotHasFileTx(tx, id); err != nil {
+			to, err := mediafiles.RestStateTx(tx, id)
+			if err != nil {
 				return err
-			} else if has {
-				to = mediafiles.SlotBetterWanted
 			}
 			if err := moveSlotTx(tx, id, to, reason, by, releaseID); err != nil {
 				return err

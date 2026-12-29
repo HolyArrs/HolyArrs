@@ -269,8 +269,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		}
 		for _, sid := range next.SlotIDs {
 			var state string
-			var active, file sql.NullInt64
-			if err := tx.QueryRow("SELECT state, active_download_id, file_id FROM slots WHERE id = ?", sid).Scan(&state, &active, &file); err != nil {
+			var active sql.NullInt64
+			if err := tx.QueryRow("SELECT state, active_download_id FROM slots WHERE id = ?", sid).Scan(&state, &active); err != nil {
 				continue
 			}
 			if !active.Valid || active.Int64 != d.ID {
@@ -307,11 +307,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				return err
 			}
 			if !search {
-				to := mediafiles.SlotWanted
-				if file.Valid {
-					to = mediafiles.SlotBetterWanted
-				}
-				if err := mediafiles.MoveSlotTx(tx, sid, to, reason, by); err != nil {
+				to, err := mediafiles.RestSlotTx(tx, sid, reason, by)
+				if err != nil {
 					return err
 				}
 				rest[sid] = to

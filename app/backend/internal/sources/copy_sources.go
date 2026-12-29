@@ -160,9 +160,9 @@ func (s *Searcher) heldStillTaken(ctx context.Context, slotID int64, rel domain.
 // heldNotTakenWhy is the reason on a Slot whose Held Release was let go.
 const heldNotTakenWhy = "not sent: its Source is not one this folder's tags allow"
 
-// dropHeldNotTaken sends one Slot holding a Release back to looking when the
-// Release's Source no longer serves its copy. Other copies holding the same
-// Release keep it. A Slot with a file goes to better wanted so the file is kept.
+// dropHeldNotTaken ends one Slot's wait on a Release whose Source no longer
+// serves its copy. Other copies holding the same Release keep it. The Slot
+// rests where RestSlotTx puts it, so a file is kept.
 func (s *Searcher) dropHeldNotTaken(ctx context.Context, slotID int64, rel domain.Release, by domain.Actor) {
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		list, err := mediafiles.SlotsHeldBy(tx, rel.ID)
@@ -173,14 +173,11 @@ func (s *Searcher) dropHeldNotTaken(ctx context.Context, slotID int64, rel domai
 			if h.ID != slotID {
 				continue
 			}
-			to := mediafiles.SlotWanted
-			if h.HasFile {
-				to = mediafiles.SlotBetterWanted
-			}
 			if err := mediafiles.ClearSlotHeldTx(tx, h.ID); err != nil {
 				return err
 			}
-			return mediafiles.MoveSlotTx(tx, h.ID, to, heldNotTakenWhy, by)
+			_, err := mediafiles.RestSlotTx(tx, h.ID, heldNotTakenWhy, by)
+			return err
 		}
 		return nil
 	})
