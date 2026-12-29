@@ -117,6 +117,23 @@ test('the notes under the SABnzbd key never share a line', async () => {
 	await page.setViewportSize({ width: 1920, height: 1080 });
 });
 
+test('a unit stays inside its box, with the help under both', async () => {
+	for (const width of [320, 390, 1280]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto('/settings/health');
+		await expect(page.locator('#hs-low-unit')).toBeVisible();
+		const [box, unit] = [await page.locator('#hs-low').boundingBox(), await page.locator('#hs-low-unit').boundingBox()];
+		expect(unit!.y).toBeGreaterThanOrEqual(box!.y);
+		expect(unit!.y + unit!.height).toBeLessThanOrEqual(box!.y + box!.height);
+		await after('#hs-low', '#hs-low-hint');
+		await page.goto('/settings/naming');
+		// The example sits in a folded group.
+		await page.locator('#multi-style').evaluate((el) => { for (let d = el.closest('details'); d; d = d.parentElement!.closest('details')) d.open = true; });
+		await after('[data-testid="multi-style-example"]', '#multi-style-hint');
+	}
+	await page.setViewportSize({ width: 1920, height: 1080 });
+});
+
 test('frosted Glass pads each section', async () => {
 	await page.goto('/settings/api');
 	const section = page.locator('section.ui-settings').first();
