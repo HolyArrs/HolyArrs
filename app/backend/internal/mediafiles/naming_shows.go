@@ -178,7 +178,7 @@ func episodesInLanguage(s NamingSettings, f EpisodeFacts) EpisodeFacts {
 // TMDB must have exactly one episode with that air day and English name, and
 // the name must say more than a count.
 func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
-	if i >= len(f.AirDays) || f.AirDays[i] == "" || releasename.CountsOnly(f.Titles[i]) {
+	if i >= len(f.AirDays) || i >= len(f.Episodes) || f.AirDays[i] == "" || releasename.CountsOnly(f.Titles[i], f.Episodes[i]) {
 		return ""
 	}
 	want := releasename.CleanName(f.Titles[i])

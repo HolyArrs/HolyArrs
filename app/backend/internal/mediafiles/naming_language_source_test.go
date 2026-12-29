@@ -27,6 +27,9 @@ func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
 				{"2009-11-19", "Episode 7", "Septieme"},
 				{"2009-11-19", "Episode 8", "Huitieme"},
 				{"2009-11-26", "Chapter 3", "Troisieme"},
+				{"2009-12-03", "The 9-8", "Le neuf-huit"},
+				{"2009-12-10", "99", "Quatre-vingt-dix-neuf"},
+				{"2009-12-17", "15", "Quinze"},
 			}
 		case tmdbID == "1" && season == 0:
 			return []DatedName{{"2008-07-10", "Kevin's Loan", "Le pret de Kevin"}}
@@ -59,6 +62,9 @@ func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
 		{"one name twice that day", one(11, "2009-11-12", "Finale"), "S06E11 - Finale"},
 		{"a name that only counts, on a full drop", one(9, "2009-11-19", "Episode 7"), "S06E09 - Episode 7"},
 		{"a chapter number only counts too", one(12, "2009-11-26", "Chapter 3"), "S06E12 - Chapter 3"},
+		{"a name in digits that is not its number", one(13, "2009-12-03", "The 9-8"), "S06E13 - Le neuf-huit"},
+		{"two digits that are not its number", one(14, "2009-12-10", "99"), "S06E14 - Quatre-vingt-dix-neuf"},
+		{"its own number as the name", one(15, "2009-12-17", "15"), "S06E15 - 15"},
 		{"no translation", one(8, "2009-10-29", "Koi Pond"), "S06E08 - Koi Pond"},
 		{"no air day", one(10, "", "Undated"), "S06E10 - Undated"},
 		{"in another season at TMDB", ep("tvdb", 7, []int{1}, []string{"2009-10-15"}, []string{"Mafia"}), "S07E01 - Mafia"},

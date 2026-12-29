@@ -481,7 +481,7 @@ var reNameNumber = regexp.MustCompile(`\d+`)
 // has no name for: a count, or one word (or lone characters) beside the
 // episode's own number ("Episodio 2").
 func untranslated(name string, number int) bool {
-	if releasename.CountsOnly(name) {
+	if releasename.CountsOnly(name, number) {
 		return true
 	}
 	clean := releasename.CleanName(name)
