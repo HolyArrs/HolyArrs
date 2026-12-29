@@ -128,7 +128,7 @@ func (s *Service) CleanOne(ctx context.Context, id int64, found bool, by domain.
 	if err != nil {
 		return false, err
 	}
-	text, err := subtext.Clean(b, subtext.SRT)
+	text, err := subtext.CleanFor(b, subtext.SRT, row.Language)
 	if err != nil {
 		return false, err
 	}
