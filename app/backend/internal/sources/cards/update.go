@@ -140,7 +140,9 @@ var (
 
 // missing says whether there is no list at all, or a saved Source or the
 // config file needs a site the one in use lacks.
-func (u *Updater) missing() bool { return len(Current()) == 0 || u.wanted.Load() || u.Needed != nil && u.Needed() }
+func (u *Updater) missing() bool {
+	return len(Current()) == 0 || u.wanted.Load() || u.Needed != nil && u.Needed()
+}
 
 // Load puts the saved list in use. It runs before anything searches, so a
 // Source on a site that came with a later list is known from the start.
