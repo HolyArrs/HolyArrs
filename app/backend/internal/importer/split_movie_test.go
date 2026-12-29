@@ -348,3 +348,15 @@ func TestNamePart(t *testing.T) {
 		}
 	}
 }
+
+// Only a video that NamedAsPart lets through can be found to be a part.
+func TestNamedAsPart(t *testing.T) {
+	for video, want := range map[string]bool{
+		"/m/Heat (1995)/Heat.cd1.avi": true, "/m/Heat (1995)/CD2/heat.avi": true, "/m/Heat pt 1.mkv": true, "/m/Heat part b.mkv": true, "/m/Heat p2.mkv": true,
+		"/m/Heat (1995)/Heat.1080p.mkv": false, "/m/Heat (1995).mkv": false, "/m/Party (1996)/Party.mkv": false, "/cd1/Heat (1995)/Heat.mkv": false,
+	} {
+		if got := NamedAsPart(video); got != want {
+			t.Errorf("NamedAsPart(%q) = %v, want %v", video, got, want)
+		}
+	}
+}

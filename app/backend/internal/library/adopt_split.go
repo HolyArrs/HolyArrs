@@ -23,6 +23,11 @@ import (
 // the movie's folder, or main itself for a movie that is a single video in
 // the Library folder or a collection; its parts then lie beside it.
 func splitOnDisk(ctx context.Context, md metadata.Provider, root, folder, main string, minutes int, names ...string) (int, []AdoptVideo) {
+	// Most names have no part number: then nothing is read. A Library folder
+	// full of loose movies would else be read once for each of them.
+	if !importer.NamedAsPart(filepath.FromSlash(main)) {
+		return 0, nil
+	}
 	var vids []AdoptVideo
 	if folder == main {
 		vids = videosBeside(root, path.Dir(main))

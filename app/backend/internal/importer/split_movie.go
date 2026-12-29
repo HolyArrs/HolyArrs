@@ -153,6 +153,24 @@ func otherParts(main partFile, files []partFile) (int, []string) {
 	return len(parts) + 1, paths
 }
 
+// NamedAsPart says whether a video's name, or its folder's, has a part number.
+// Without one it is no part of a split movie, whatever lies beside it.
+func NamedAsPart(video string) bool {
+	return partMark.MatchString(strings.ToLower(strings.TrimSuffix(filepath.Base(video), filepath.Ext(video)))) ||
+		partMark.MatchString(strings.ToLower(filepath.Base(filepath.Dir(video))))
+}
+
+// PartOfAny says whether the video file name is named as another part of the
+// movie one of the files beside is a part of.
+func PartOfAny(name string, beside []string) bool {
+	stem := func(f string) string { return strings.TrimSuffix(f, filepath.Ext(f)) }
+	own := readPartName(stem(name))
+	return len(own.nums) > 0 && slices.ContainsFunc(beside, func(b string) bool {
+		_, ok := own.otherPart(readPartName(stem(b)))
+		return ok
+	})
+}
+
 // SplitMovie says whether the video at main, about to be taken over as a
 // movie's file, is one part of the movie among videos (full paths): the
 // number of files it came in and the paths of the parts, main first; 0 when
