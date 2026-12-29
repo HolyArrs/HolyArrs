@@ -116,14 +116,16 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 		byID[e.ID] = e
 	}
 	named := indexEpisodes(eps)
+	onDays := onDaysHere(files, old, named)
 	found := map[int64][]int64{}
 	matched := 0
 	claims := map[int64]int{} // how many files the old list puts on each episode
 	for _, f := range files {
-		ids, starts := sameEpisodes(old[path.Base(f.RelativePath)], named, names)
-		if ids != nil {
+		base := path.Base(f.RelativePath)
+		if ids, _ := sameEpisodes(old[base], named, names); ids != nil && !onlyCounted(ids, old[base], named) {
 			matched++
 		}
+		ids, starts := sameEpisodes(onDays[base], named, names)
 		// A file with only a later part of an episode ("(2)") is not the
 		// episode: it waits, and the file with the first part takes it.
 		if starts {
