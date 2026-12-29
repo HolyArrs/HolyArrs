@@ -1,9 +1,13 @@
 package downloads
 
 import (
+	"context"
+	"path/filepath"
 	"testing"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -116,7 +120,7 @@ func TestWhyCountsCopyRefusalsAsAStuckImport(t *testing.T) {
 	}
 }
 
-// Every reason a Slot can wait in Review with, and the way it is sorted. Add a new one here: a reason why does not know counts as ran_out.
+// The reasons a Slot can wait in Review with, and the way each is sorted. A reason why does not know counts as other, and the Why box shows it as it is.
 func TestWhyOfEveryReviewReason(t *testing.T) {
 	t.Parallel()
 	for want, reasons := range map[string][]string{
@@ -124,6 +128,9 @@ func TestWhyOfEveryReviewReason(t *testing.T) {
 			// A plugin or a check held the files (importer/check.go, unread_reason.go, copyfacts.go, file_checks.go).
 			importer.ReviewHeldPrefix,
 			importer.ReviewHeldPrefix + ": the picture is upside down",
+			// A plugin's own words never sort the hold.
+			importer.ReviewHeldPrefix + ": checker: not replaced (setting)",
+			importer.ReviewHeldPrefix + ": checker: no other Release passed the Pick rules",
 			"HolyArrs refused movie.mkv: the Downloader reported a file outside the download folder",
 			"inspected audio does not establish every language required by this Version; choose a suitable copy or review the requirement",
 			"edition is ambiguous; confirm it explicitly",
@@ -134,6 +141,7 @@ func TestWhyOfEveryReviewReason(t *testing.T) {
 			"the new edition differs from the copy in place; choose another Version",
 			"the file holds no video track",
 			"the file holds no audio track",
+			unreadLine("/data/downloads"),
 			"it plays 12 min but the title runs 116 min; check it is the right one",
 			"the first audio track is FR, not the title's EN",
 			// The files could not be read, matched or placed (importer/place_why.go, files_pending.go, unread_reason.go).
@@ -174,9 +182,16 @@ func TestWhyOfEveryReviewReason(t *testing.T) {
 		"ran_out": {
 			"the download failed and no other Release passed the Pick rules (3 found, 3 refused)",
 			"searched again and no Release passed the Pick rules (0 found, 0 refused)",
-			// These two have no way of their own; the Why box shows the reason instead.
+			"",
+		},
+		"other": {
 			"send abandoned; inspect the Downloader before choosing another Release",
 			"the search stopped before it finished",
+			"a reason no one sorted yet",
+			// An Indexer's name or error never sorts the search.
+			"no Source answered: Important Indexer: could not import the answer",
+			"no Source takes this title's tags: Important Indexer: its tags are not on this title",
+			"Indexer Important" + mediafiles.LimitWords + "5 of 5 in the last day",
 		},
 	} {
 		for _, r := range reasons {
@@ -184,5 +199,38 @@ func TestWhyOfEveryReviewReason(t *testing.T) {
 				t.Errorf("%q: %s, want %s", r, got, want)
 			}
 		}
+	}
+}
+
+// A movie, an episode or a track a plugin held is a stuck import on its card,
+// and Import again places it without asking the plugin once more.
+func TestImportAgainPlacesAHeldDownload(t *testing.T) {
+	for _, k := range unreadKinds {
+		t.Run(k.name, func(t *testing.T) {
+			done := completed(t)
+			src := filepath.Join(done, k.folder, k.file)
+			writeJobFile(t, src)
+			u := unreadJob(t, k, t.TempDir(), "sabnzbd", sabDone(filepath.Dir(src), k.folder))
+			u.addPair(t, done)
+			asks := 0
+			im := &importer.Importer{Store: u.w.s, SavePath: u.m.SavePath, Check: func(context.Context, importer.CheckAsk) importer.CheckAnswer {
+				asks++
+				return importer.CheckAnswer{Answer: importer.CheckReview, Reason: "checker: look at this"}
+			}}
+			u.m.OnFinished = func(ctx context.Context, id int64) {
+				if _, err := im.Import(ctx, id, false, domain.System); err != nil {
+					t.Errorf("import: %v", err)
+				}
+			}
+			u.importAgain(t)
+			if got := u.reason(t); why(got) != "conflict" || asks != 1 {
+				t.Fatalf("held as %q (%s), asked %d times", got, why(got), asks)
+			}
+			u.importAgain(t)
+			u.wantImported(t, src)
+			if asks != 1 {
+				t.Fatalf("asked %d times", asks)
+			}
+		})
 	}
 }

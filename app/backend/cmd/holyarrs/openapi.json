@@ -1869,7 +1869,10 @@
               "ran_out",
               "conflict",
               "not_replaced",
-              "not_sent"
+              "not_sent",
+              "link_refused",
+              "taken",
+              "other"
             ],
             "type": "string"
           },
@@ -28017,7 +28020,7 @@
     },
     "/api/v1/needs-decision": {
       "get": {
-        "description": "Movies where HolyArrs ran out of Releases or hit a conflict, newest first, with the reason in plain words. count feeds the badge in the menu.",
+        "description": "Movies, episodes and tracks that wait for a person, newest first, with the reason in plain words. count feeds the badge in the menu.",
         "operationId": "needsDecision",
         "responses": {
           "200": {

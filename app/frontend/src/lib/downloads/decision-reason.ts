@@ -1,15 +1,11 @@
 // Why a download waits for a decision, in one line: its details and its row on the Downloads page say the same.
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
-import serverLines from '#lib/core/i18n/messages/en/server-lines.json';
 import { plainReason } from '../core/plain.ts';
 import type { Decision, DownloadRow } from '../core/types.ts';
 import { noMatchKind, reasonKind, reasonWords, refusedLine } from './decision-fix.ts';
 import { manyWords, whyWords } from './downloaders.ts';
 import { cap } from './history-lines.ts';
 import { showsReview } from './sections.ts';
-
-// The decision API capitalizes the stored line and adds a full stop. Only this refusal replaces the tag advice.
-export const pausedRetry = cap(serverLines['server.downloads.this-earlier-torrent-is-still-paused']) + '.';
 
 // Set edition only for an edition refusal; a file refused in place of the copy points to another Version.
 export function reasonLine(d: Decision): string {
