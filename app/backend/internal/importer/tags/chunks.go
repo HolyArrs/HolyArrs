@@ -1,0 +1,141 @@
+package tags
+
+import (
+	"encoding/binary"
+	"io"
+	"math"
+)
+
+// maxChunks is how many chunks of a WAV or AIFF file are looked at.
+const maxChunks = 256
+
+// chunkLength is the play length of the WAV or AIFF file that starts at start;
+// 0 for any other file, and for sound that is packed.
+func chunkLength(r io.ReadSeeker, start, size int64) int {
+	var h [12]byte
+	if _, err := r.Seek(start, io.SeekStart); err != nil {
+		return 0
+	}
+	if _, err := io.ReadFull(r, h[:]); err != nil {
+		return 0
+	}
+	switch id, kind := string(h[:4]), string(h[8:]); {
+	case id == "FORM" && (kind == "AIFF" || kind == "AIFC"):
+		return aiffLength(r, start+12, size, kind == "AIFC")
+	case (id == "RIFF" || id == "RF64") && kind == "WAVE":
+		return wavLength(r, start+12, size)
+	}
+	return 0
+}
+
+// eachChunk calls f with the name and size of every chunk from at on, with r
+// at the chunk's data, until f says stop or the file ends.
+func eachChunk(r io.ReadSeeker, at, size int64, order binary.ByteOrder, f func(name string, at, n int64) (stop bool)) {
+	for i := 0; i < maxChunks && at+8 <= size; i++ {
+		var h [8]byte
+		if _, err := r.Seek(at, io.SeekStart); err != nil {
+			return
+		}
+		if _, err := io.ReadFull(r, h[:]); err != nil {
+			return
+		}
+		n := int64(order.Uint32(h[4:]))
+		if f(string(h[:4]), at+8, n) {
+			return
+		}
+		at += 8 + n + n&1 // chunks start on even bytes
+	}
+}
+
+// aiffLength reads the COMM chunk: the number of sample frames and the sample
+// rate. A packed AIFC codec counts packets there, so its length is not told.
+func aiffLength(r io.ReadSeeker, at, size int64, packed bool) int {
+	ms := 0
+	eachChunk(r, at, size, binary.BigEndian, func(name string, _, n int64) bool {
+		if name != "COMM" {
+			return false
+		}
+		var c [22]byte
+		want := 18
+		if packed {
+			want = 22
+		}
+		if n < int64(want) {
+			return true
+		}
+		if _, err := io.ReadFull(r, c[:want]); err != nil {
+			return true
+		}
+		if packed {
+			switch string(c[18:22]) {
+			case "NONE", "twos", "sowt", "in24", "in32", "fl32", "FL32", "fl64", "FL64", "alaw", "ALAW", "ulaw", "ULAW":
+			default:
+				return true
+			}
+		}
+		// A program that wrote to a pipe puts a stand-in here, more frames than
+		// the file can hold. AIFC may tell the bits of the sound before packing.
+		frame := int64(1)
+		if !packed {
+			frame = int64(binary.BigEndian.Uint16(c[:2])) * ((int64(binary.BigEndian.Uint16(c[6:8])) + 7) / 8)
+		}
+		if frames := int64(binary.BigEndian.Uint32(c[2:6])); frames*frame <= size {
+			ms = playMS(frames, extended(c[8:18]))
+		}
+		return true
+	})
+	return ms
+}
+
+// extended reads the whole part of an 80-bit float, as AIFF writes its sample
+// rate; 0 for one that is negative or no sample rate.
+func extended(b []byte) int64 {
+	exp := int(binary.BigEndian.Uint16(b)) - 16383
+	if exp < 0 || exp > 31 {
+		return 0
+	}
+	return int64(binary.BigEndian.Uint64(b[2:]) >> (63 - exp))
+}
+
+// wavLength divides the size of the data chunk by the bytes a second the fmt
+// chunk tells. For a packed codec that number is often made up, so its length
+// is not told.
+func wavLength(r io.ReadSeeker, at, size int64) int {
+	ms, perSecond := 0, int64(0)
+	eachChunk(r, at, size, binary.LittleEndian, func(name string, at, n int64) bool {
+		switch name {
+		case "fmt ":
+			var c [16]byte
+			if n < int64(len(c)) {
+				return true
+			}
+			if _, err := io.ReadFull(r, c[:]); err != nil {
+				return true
+			}
+			switch binary.LittleEndian.Uint16(c[:2]) {
+			case 1, 3, 6, 7, 0xFFFE: // whole numbers, floats, A-law, mu-law, and the longer form of these
+				perSecond = int64(binary.LittleEndian.Uint32(c[8:12]))
+			default:
+				return true
+			}
+		case "data":
+			// A program that wrote to a pipe, and one that wrote over 4 GB, put
+			// a stand-in here: the data then runs to the end of the file.
+			if n == 0 || n >= math.MaxUint32-1 || at+n > size {
+				n = size - at
+			}
+			ms = playMS(n, perSecond)
+			return true
+		}
+		return false
+	})
+	return ms
+}
+
+// playMS is n things at so many a second in milliseconds; 0 when it cannot be.
+func playMS(n, perSecond int64) int {
+	if n <= 0 || perSecond <= 0 {
+		return 0
+	}
+	return int(n * 1000 / perSecond)
+}
