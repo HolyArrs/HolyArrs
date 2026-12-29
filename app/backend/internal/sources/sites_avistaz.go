@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -101,6 +103,22 @@ func jsonReason(body []byte) string {
 	return string(r[:min(len(r), 1000)])
 }
 
+// episodeRange is a run of episodes with no season before it ("E05-24").
+var episodeRange = regexp.MustCompile(`(?i)\bEP?(\d{1,4})(?:v\d)?[ ._]?(?:[-~–—～]|to)[ ._]?(?:EP?)?(\d{1,3})(?:END|v\d)?\b`)
+
+// rangeAsOne says whether a name holds a run of episodes but reads as only its
+// first: a search for that one episode would take a whole season.
+func rangeAsOne(name string) bool {
+	m := episodeRange.FindStringSubmatch(name)
+	if m == nil {
+		return false
+	}
+	first, _ := strconv.Atoi(m[1])
+	last, _ := strconv.Atoi(m[2])
+	show := releasename.Parse(name, releasename.Hints{Show: true}).Show
+	return last > first && show != nil && len(show.Episodes) == 1
+}
+
 // avistazAsk searches with the token, one ask after the other until one finds
 // something.
 func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, q Query, session string) ([]Item, error) {
@@ -132,6 +150,7 @@ func (c *Client) avistazAsk(ctx context.Context, card *cards.Card, base string, 
 		if se := (*Error)(nil); errors.As(err, &se) {
 			se.Msg = c.siteWords(withoutSession(se.Msg, session))
 		}
+		items = slices.DeleteFunc(items, func(it Item) bool { return rangeAsOne(it.Title) })
 		if err != nil || len(items) > 0 {
 			return items, err
 		}

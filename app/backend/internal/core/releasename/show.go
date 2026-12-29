@@ -264,9 +264,10 @@ func knownNext(rest string) bool {
 
 // findShow looks for episode numbers in a name (group and extensions
 // already taken off). It returns where the numbers start and end. anime
-// says the name began with a [group]; show says it is judged for a show.
-func findShow(s string, anime, show bool) (showHit, int, int, bool) {
-	h, start, end, ok := findNumbers(s, anime, show)
+// says the name began with a [group]; show says it is judged for a show;
+// file says it is a video file's.
+func findShow(s string, anime, show, file bool) (showHit, int, int, bool) {
+	h, start, end, ok := findNumbers(s, anime, show, file)
 	// "2. série S02E05": the title ends before the Czech season.
 	if _, from, _, cz := czechSeason(s); ok && cz && from < start {
 		start = from
@@ -292,7 +293,7 @@ func bareRange(s string) (numbers []int, start, end int) {
 	return span(a, b), m[0], m[5]
 }
 
-func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
+func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 	if anime {
 		if sp, start, end := bareRange(s); sp != nil {
 			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: sp}}, start, end, true
@@ -453,7 +454,7 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 				}
 			}
 		}
-		if eps, fix, start, end, ok := bareEpisodeMatch(s); ok {
+		if eps, fix, start, end, ok := bareEpisodes(s, file); ok {
 			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: eps}, fix: fix}, start, end, true
 		}
 		if m := reAnimeBare.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !tagNumbers[atoi(s[m[2]:m[3]])] {
@@ -485,7 +486,7 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 	// A mini-series episode with no season, only when a show is expected
 	// and a title comes first (a file named just "E05" needs its folder).
 	if show {
-		if eps, fix, start, end, ok := bareEpisodeMatch(s); ok && strings.TrimSpace(s[:start]) != "" {
+		if eps, fix, start, end, ok := bareEpisodes(s, file); ok && strings.TrimSpace(s[:start]) != "" {
 			h := episodeHit(1, eps)
 			h.fix = fix
 			return h, start, end, true
