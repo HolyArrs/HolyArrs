@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -253,12 +254,14 @@ func samePartName(season []DatedName, f EpisodeFacts, i int) string {
 }
 
 // namesPart says a translated episode name may give a part number itself: it
-// has a digit, a part number, or a word for a part.
+// has a digit, ends in a Roman numeral, or has a word for a part.
 func namesPart(name string) bool {
-	return strings.ContainsAny(name, "0123456789") || releasename.FormOf(name).Part > 0 ||
-		slices.ContainsFunc(strings.Fields(strings.ToLower(name)), func(w string) bool {
-			return slices.Contains([]string{"partie", "parte", "teil", "deel", "часть"}, strings.Trim(w, "(),.:;-"))
-		})
+	words := strings.FieldsFunc(strings.ToLower(name), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+	return strings.ContainsFunc(name, unicode.IsDigit) || len(words) > 0 && strings.Trim(words[len(words)-1], "ivx") == "" ||
+		slices.ContainsFunc(words, func(w string) bool {
+			return slices.Contains([]string{"partie", "parte", "teil", "deel", "часть"}, w)
+		}) ||
+		slices.ContainsFunc([]string{"前編", "後編", "前篇", "後篇"}, func(w string) bool { return strings.Contains(name, w) })
 }
 
 // EpisodeFile renders an episode file name (with its extension) from the
