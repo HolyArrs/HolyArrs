@@ -537,6 +537,7 @@ crawl_hours
 crawl_kbps
 created
 created_at
+created_at_iso
 created_by
 credits
 crew
@@ -664,6 +665,7 @@ download_count
 download_dir
 download_id
 download_link
+download_multiply
 download_path
 download_payload_rate
 download_types
@@ -821,6 +823,7 @@ fell_back
 fetched_at
 fields
 file
+file_count
 file_id
 file_ids
 file_lock_reason
@@ -830,6 +833,7 @@ file_name
 file_path
 file_pattern
 file_rules
+file_size
 file_stats
 file_url
 file_versions
@@ -1239,6 +1243,7 @@ layer
 leans
 leave_folders
 leaves_at
+leech
 leechers
 left
 left_out
@@ -1474,6 +1479,7 @@ movie_folder_id
 movie_limit
 movie_limit_set
 movie_results
+movie_tv
 moviebackground
 moviebanner
 moviehash_match
@@ -2000,6 +2006,7 @@ release_policy
 release_profiles
 release_statuses
 release_tests
+release_title
 released
 released_at
 releases
@@ -2656,6 +2663,7 @@ upgrade_over_server
 upgrades
 uploadLength
 uploadSpeed
+upload_multiply
 upload_payload_rate
 uploaded
 uploader
