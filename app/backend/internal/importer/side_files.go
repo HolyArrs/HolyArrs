@@ -159,7 +159,8 @@ func sideFilesFor(video, target string, candidates []string, onlyVideo, show boo
 // with what may follow it when it does name a language ("ha-NG", "ht_HT").
 var titleWords = map[string]string{
 	"as": "in", "be": "by", "eo": "", "gd": "gb", "ha": "ng ne gh", "hat": "", "hau": "", "hausa": "", "haitian": "creole", "ht": "ht",
-	"ibo": "", "ig": "ng", "igbo": "", "jav": "", "kir": "", "ky": "kg", "lao": "", "lo": "la", "mg": "mg", "mt": "mt", "or": "in", "ori": "",
+	"ibo": "", "ig": "ng", "igbo": "", "jav": "", "kir": "", "ky": "kg", "lao": "", "lo": "la", "mg": "mg",
+	"mo": "md", "mol": "", "moldavian": "", "moldovan": "", "mt": "mt", "or": "in", "ori": "",
 	"sd": "pk in", "so": "so et ke dj", "som": "", "somali": "", "su": "id", "sun": "", "tg": "tj", "xhosa": "", "yo": "ng bj", "yor": "", "yoruba": "",
 }
 
