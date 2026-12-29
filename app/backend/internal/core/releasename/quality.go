@@ -3,6 +3,7 @@ package releasename
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -115,6 +116,7 @@ var audioGlued = map[string]string{"ddpa": "eac3", "ddp": "eac3", "dd+": "eac3",
 
 // readQuality reads source, resolution, codec and audio from the tags.
 func readQuality(r *Result, low []string, flags map[string]bool) {
+	low = splitSources(low)
 	// Source: the best-ranked word wins.
 	best := len(sourceRules)
 	complete := false
@@ -163,6 +165,10 @@ func readQuality(r *Result, low []string, flags map[string]bool) {
 		case reResBare.MatchString(t) && (i > 0 && sourceOrRes(low[i-1]) || i+1 < len(low) && sourceOrRes(low[i+1])):
 			seen = append(seen, atoi(t)) // "UHDBD.2160", a number next to a source word
 		default:
+			// "WEB-DL [4K, SDR]" is 4K. On a rip "4K," may be its master ("BDRip [4K, Remaster]").
+			if t == "4k," && slices.Contains([]string{"web_dl", "web_rip", "tv"}, r.Source.Value) && !hasAny(low, "hdrip") {
+				t = "4k"
+			}
 			if v := resWords[t]; v > word && (t != "hd" || word == 0) {
 				word = v
 			}

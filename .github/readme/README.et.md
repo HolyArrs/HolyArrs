@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: kommentaarirada ei lähe enam sinu keelena arvesse.** Käsitsi importimine leiab sarja üles ka siis, kui selle nime kannab ainult hooaja kohal olev kaust. Norra- ja taanikeelsed nimed sobivad nüüd oma filmiga ning muusikata server ei laadi enam muusika kaanepilte alla. [Mis uut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: samanimelised sarjad hoitakse nüüd lahus.** Kahes failis film ootab Ülevaatuses, mitte ei lähe kogusse poolikuna, pluginate allalaadimised eemaldatakse pärast importi ja kõik Seadete lehed näevad välja ühtmoodi. [Mis uut](https://holyarrs.com/whats-new/)
 
 > Iga poster, treiler ja hinnang sinu HolyArrsis tuleb serverist, mida ma ise pean ja mille eest ise maksan, et see jääks kõigile tasuta. Kui HolyArrs tegi sinu filmiõhtu veidi paremaks, hoiab sponsor tuled meil kõigil põlemas 💛
 >

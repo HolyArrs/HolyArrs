@@ -64,6 +64,16 @@ func (g *guardedEngine) Remove(ctx context.Context, id string, files bool) error
 	if files && g.keep != nil && g.keep(ctx, id) != "" {
 		files = false
 	}
+	return g.removeChecked(ctx, id, files)
+}
+
+// removeChecked removes id exactly as asked, for a caller that has just run
+// keepFilesWhy: a second look at the shared files could change its mind and
+// keep them without telling the caller.
+func (g *guardedEngine) removeChecked(ctx context.Context, id string, files bool) error {
+	if isReadOnly(g.Engine) {
+		return ErrReadOnly
+	}
 	return g.run(ctx, func() error { return g.Engine.Remove(ctx, id, files) })
 }
 

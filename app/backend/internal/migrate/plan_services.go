@@ -557,7 +557,7 @@ func (b *builder) naming(s *Snapshot) {
 	}
 	sort.Strings(keys)
 	out := map[string]string{}
-	var froms []string
+	var froms, differ []string
 	for _, k := range keys {
 		v := s.Naming[k]
 		from := b.from("naming", -1) + "." + k
@@ -606,6 +606,18 @@ func (b *builder) naming(s *Snapshot) {
 				words = musicOurWords
 			}
 			pat, why, ok := translatePattern(str(v), words)
+			// A Clean word is kept too: {title} would write another name.
+			if s.Kind != Lidarr && (!ok || strings.Contains(str(v), "CleanTitle")) {
+				kept, apart, keptWhy, keptOK := keepAsWritten(ours, str(v), words)
+				if keptOK || !ok {
+					pat, why, ok = kept, keptWhy, keptOK
+				}
+				for _, w := range apart {
+					if !slices.ContainsFunc(differ, func(have string) bool { return strings.EqualFold(have, w) }) {
+						differ = append(differ, w)
+					}
+				}
+			}
 			if !ok || pat == "" || strings.ContainsAny(pat, `/\`) {
 				if why == "" {
 					why = "it names more than one folder"
@@ -613,11 +625,9 @@ func (b *builder) naming(s *Snapshot) {
 				b.not(GroupNaming, from, k, why)
 				continue
 			}
-			// Checked on its own: one pattern HolyArrs can't take would
+			// Checked on its own: one pattern Settings > Naming refuses would
 			// otherwise fail every naming setting of this app.
-			alone := mediafiles.NamingDefaults()
-			setNaming(&alone, ours, pat)
-			if err := alone.Validate(); err != nil {
+			if err := checkPattern(ours, pat); err != nil {
 				b.not(GroupNaming, from, k, err.Error())
 				continue
 			}
@@ -629,8 +639,12 @@ func (b *builder) naming(s *Snapshot) {
 		return
 	}
 	detail := fmt.Sprintf("%d settings: %s", len(out), strings.Join(froms, ", "))
+	why := "only settings with a HolyArrs match; nothing on disk is renamed"
+	if len(differ) > 0 {
+		why = fmt.Sprintf("only settings with a HolyArrs match; nothing on disk is renamed; these words stay empty or read differently here: %s", strings.Join(differ, ", "))
+	}
 	b.add(GroupNaming, Item{Key: fmt.Sprintf("naming:%s", s.Kind), Name: GroupLabels[GroupNaming] + " from " + string(s.Kind), From: b.from("naming", -1),
-		Detail: detail, Why: "only settings with a HolyArrs match; nothing on disk is renamed", Naming: out})
+		Detail: detail, Why: why, Naming: out})
 }
 
 // names adds the owner's names choice for an app with files as its own

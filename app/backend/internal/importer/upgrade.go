@@ -39,7 +39,7 @@ type upgrade struct {
 	copyWhy string
 }
 
-func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
+func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, dr domain.Downloader, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string, names ...string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, db, "pick_rules", ver.PickRulesID, &pr); err != nil {
@@ -136,6 +136,13 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 		why = lieOf(name, u.relName, u.old != nil, u.oldName, u.rules, facts)
 		if why != "" {
 			u.lie = why
+			plan[i].Method, plan[i].TargetPath = "refuse", ""
+			plan[i].Why = append(plan[i].Why, why)
+			continue
+		}
+		// Not a fake check, so it also counts with those turned off.
+		if why := splitMovieWhy(plan[i].SourceFile, cands, factInt(facts, "runtime_seconds"), minutes, names...); why != "" {
+			u.copyWhy = why
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
 			plan[i].Why = append(plan[i].Why, why)
 			continue

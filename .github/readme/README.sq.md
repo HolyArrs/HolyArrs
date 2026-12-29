@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: një pistë audio me komente nuk llogaritet më si gjuha jote.** Importimi me dorë e gjen serialin edhe kur emrin e tij e ka vetëm dosja mbi sezonin, emrat norvegjezë dhe danezë përputhen me filmin e tyre, dhe një server pa muzikë nuk shkarkon më kopertina muzike. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: serialet me të njëjtin emër tani dallohen nga njëri-tjetri.** Një film që vjen në dy skedarë pret te Rishiko në vend që të hyjë përgjysmë, shkarkimet nga shtojcat hiqen pas importimit dhe çdo faqe e Cilësimeve ka të njëjtën pamje. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >

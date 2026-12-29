@@ -77,6 +77,8 @@ export default defineConfig({
 		// Watched by anyone: the owner's Library filter.
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Clean-up rules: a rule previewed right after saving can be turned on.
+		{ name: 'cleanuppreview', testMatch: '**/mediafiles/cleanup-preview.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'organise', testMatch: '**/mediafiles/organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Change match: a wrong movie, show and artist become the right one with their files.
 		{ name: 'changematch', testMatch: '**/mediafiles/change-match.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -84,6 +86,8 @@ export default defineConfig({
 		// A plugin changes new files after import: the folder's default audio settings.
 		{ name: 'folderprocess', testMatch: '**/mediafiles/folder-process.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderrestyle', testMatch: '**/mediafiles/folder-restyle.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Settings > Folders: the Add a folder sheet, centred on a desktop and a phone, and the folder cards.
+		{ name: 'folderadd', testMatch: '**/mediafiles/folder-add-sheet.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #1733: the storage group editor's folder tabs, per-kind order and a drag across its edge.
 		{ name: 'storagetabs', testMatch: '**/mediafiles/storage-groups-editor.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// History, health, the calendar and its phone feed, webhook Alerts and media servers; phone width and accessibility.
@@ -140,6 +144,8 @@ export default defineConfig({
 		{ name: 'settings', testMatch: '**/whole-app/settings.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Settings layout: button fills, help lines, long choices, frosted Glass (#2224).
 		{ name: 'settingslayout', testMatch: '**/whole-app/settings-layout.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Settings pop-up forms: focus in and back, typed words kept until you say so, one frame on frosted Glass, a phone.
+		{ name: 'settingsforms', testMatch: '**/whole-app/settings-forms.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules: copy Standard, change a step and a trait, save and reload, a mistake named on its field, remove the copy (asked first), a ready-made set cannot be removed, the music steps, a phone and accessibility.
 		{ name: 'pickrules', testMatch: '**/downloads/pick-rules.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Pick rules tags: the Sources card saves tags and fits at every width in en, de and ar.

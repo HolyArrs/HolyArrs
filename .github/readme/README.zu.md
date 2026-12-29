@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: ithrekhi yomsindo yamazwana ayisabalwa njengolimi lwakho.** Ukungenisa ngesandla kuyawuthola umdlalo we-TV ngisho noma igama lawo likufolda engaphezu kwesizini kuphela, amagama esi-Norway nawesi-Danish ayahambisana nama-movie awo, futhi iseva engenawo umculo ayisawadawunilodi amakhava omculo. [Bona okusha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: imidlalo ye-TV enegama elifanayo manje iyahlukaniswa.** I-movie efika ingamafayela amabili ilinda ku-Buyekeza esikhundleni sokungena iyingxenye, okulandiwe okuvela kuma-plugin kuyasuswa ngemva kokungeniswa, futhi wonke amakhasi e-Izilungiselelo abukeka ngokufanayo. [Bona okusha](https://holyarrs.com/whats-new/)
 
 > Wonke ama-poster, ama-trailer nezikolo ku-HolyArrs yakho kuvela kuseva engiyiqhuba futhi ngiyikhokhele ngokwami, ngakho ihlala imahhala kuwo wonke umuntu. Uma i-HolyArrs yenze ubusuku bakho be-movie baba ngcono kancane, umxhasi ugcina izibani zikhanya kithi sonke 💛
 >

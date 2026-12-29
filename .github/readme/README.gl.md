@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Patrocinadores"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: unha pista de comentarios xa non conta como o teu idioma.** A importación a man atopa a serie aínda que só a nomee o cartafol que está por riba da tempada. Os nomes en noruegués e dinamarqués coinciden coa súa película, e un servidor sen música xa non descarga carátulas de música. [Mira as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: as series co mesmo nome xa se distinguen.** Unha película que vén en dous ficheiros agarda en Revisar en vez de entrar a medias, as descargas dos complementos quítanse despois de importalas, e todas as páxinas de Axustes teñen o mesmo aspecto. [Mira as novidades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler e puntuación do teu HolyArrs vén dun servidor que manteño e pago eu mesmo, así segue sendo de balde para todo o mundo. Se HolyArrs fixo a túa noite de cine un pouco mellor, un patrocinio mantén as luces acesas para todos nós 💛
 >

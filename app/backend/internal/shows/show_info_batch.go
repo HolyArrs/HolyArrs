@@ -46,7 +46,7 @@ func InfosOf(ctx context.Context, db database.Lister, ts []mediafiles.Title) (ma
 				titleID int64
 				idx     int
 			}{titleID: r.TitleID, idx: len(ss)}
-			seasonsByTitle[r.TitleID] = append(ss, SeasonSummary{Number: r.Number, Name: r.Name, KeepUpToDate: r.KeepUpToDate, Dropped: r.Dropped})
+			seasonsByTitle[r.TitleID] = append(ss, SeasonSummary{Number: r.Number, Name: r.Name, OtherNames: r.OtherNames, KeepUpToDate: r.KeepUpToDate, Dropped: r.Dropped})
 		}
 		if len(partIdx) > 0 {
 			epRows, err := mediafiles.ShowEpisodeRows(ctx, db, plainIDs)

@@ -190,6 +190,8 @@ type Part struct {
 	UserRemoved    bool     `db:"user_removed"`
 	UserIncluded   bool     `db:"user_included"` // a person asked for it, past the album kinds and statuses
 	Disambiguation *string  `db:"disambiguation"`
+	// OtherNames are the names a person says Releases give this season.
+	OtherNames []SeasonWord `db:"other_names,json"`
 }
 
 // EpisodeAlias is what another provider numbers one episode here. When it
@@ -350,6 +352,8 @@ type PlanStep struct {
 	// episodes than the show lists): the download stays until a person
 	// decides, as nothing else holds it (#2571).
 	Unmatched bool `json:"unmatched,omitempty"`
+	// Unread marks a music file whose track HolyArrs could not tell.
+	Unread bool `json:"unread,omitempty"`
 }
 
 // PlaceResult is the outcome for one file of an Import.

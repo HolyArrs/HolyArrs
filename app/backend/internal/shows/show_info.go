@@ -143,6 +143,8 @@ type SeasonSummary struct {
 	Dropped         bool       `json:"dropped,omitempty"`
 	// ByVersion has each Version's own counts, keyed by Version id; only for a show with more than one.
 	ByVersion map[int64]VersionCounts `json:"by_version,omitempty"`
+
+	OtherNames []mediafiles.SeasonWord `json:"other_names,omitempty"` // names a person says Releases give it
 }
 
 // VersionCounts are one Version's counts for a season, as the main Version's are above.
@@ -235,7 +237,7 @@ func mainSeasons(ctx context.Context, db database.Lister, titleID int64, now tim
 	out := make([]SeasonSummary, 0, len(parts))
 	index := map[int64]int{}
 	for i, p := range parts {
-		out = append(out, SeasonSummary{Number: library.Deref(p.Number), Name: p.Name, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil})
+		out = append(out, SeasonSummary{Number: library.Deref(p.Number), Name: p.Name, OtherNames: p.OtherNames, KeepUpToDate: p.KeepUpToDate, Dropped: p.DroppedAt != nil})
 		index[p.ID] = i
 	}
 	if len(parts) == 0 {

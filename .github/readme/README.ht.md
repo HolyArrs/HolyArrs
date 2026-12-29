@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Esponsò"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: yon pis kòmantè pa konte kòm lang ou ankò.** Lè w enpòte alamen, li jwenn seri a menm si se sèlman dosye ki anwo sezon an ki gen non li. Non nòvejyen ak danwa yo koresponn ak fim yo, epi yon sèvè ki pa gen mizik pa telechaje kouvèti mizik ankò. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: li rive distenge seri ki gen menm non.** Yon fim ki vini an de fichye ap tann nan Pou egzamine olye li antre mwatye, li retire telechajman plugin yo apre li fin enpòte yo, epi tout paj Paramèt yo gen menm aparans. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
 
 > Chak afich, chak bann anons ak chak evalyasyon nan HolyArrs ou soti sou yon sèvè mwen jere epi mwen peye ak pwòp lajan mwen, konsa li rete gratis pou tout moun. Si HolyArrs fè sware fim ou yo yon ti jan pi bèl, yon esponsò ede kenbe limyè a limen pou nou tout 💛
 >

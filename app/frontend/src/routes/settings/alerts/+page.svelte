@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
+	import { changed, firstField } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -8,6 +8,8 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
+	import { AppTiles } from '#lib/downloads/index.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -40,6 +42,7 @@
 
 	// The add or change form.
 	let editing = $state<AlertView | null>(null);
+	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
 	let isNew = $state(false);
 	let form = $state({
 		name: '',
@@ -117,9 +120,27 @@
 		void loadPack();
 	});
 
+	let kindChosen = $state(false);
+	const kindGroups = $derived([
+		{ id: 'apps', title: t('settings.alerts.kind'), tiles: [
+			{ value: 'discord' as const, name: 'Discord', badge: 'Dc', hue: 235 },
+			{ value: 'telegram' as const, name: 'Telegram', badge: 'Tg', hue: 200 },
+			{ value: 'ntfy' as const, name: 'ntfy', badge: 'nt', hue: 150 },
+			{ value: 'gotify' as const, name: 'Gotify', badge: 'Go', hue: 190 },
+			{ value: 'pushover' as const, name: 'Pushover', badge: 'Po', hue: 210 },
+			{ value: 'email' as const, name: t('settings.alerts.email'), badge: '@', hue: 25 },
+			{ value: 'webhook' as const, name: t('settings.alerts.webhookJson'), badge: '{}', hue: 280 }
+		] }
+	]);
+	function pickKind(k: Kind) {
+		form = switchKind(form, k);
+		kindChosen = true;
+	}
+
 	function startAdd() {
-		isNew = true;
+		isNew = formOpen = true;
 		const kind: Kind = emailOnly ? 'email' : 'discord';
+		kindChosen = emailOnly;
 		editing = { id: 0, name: '', kind, enabled: true, moments: [...startMoments] };
 		form = { name: '', kind, enabled: true, moments: [...startMoments], url: '', smtp_host: '', smtp_port: 587, smtp_security: 'starttls', smtp_from: '', smtp_user: '', smtp_pass: '', staff_to: '', secret: '', webhook_auth: 'sign', bot_token: '', chat_id: '', thread_id: '', server_url: '', topic: '', user_key: '', app_token: '', clear_app_token: false, allow_local_network: false };
 		formError = '';
@@ -130,6 +151,7 @@
 		editing = a;
 		form = alertForm(a);
 		formError = '';
+		formOpen = true;
 	}
 
 	function toggle(m: Moment, on: boolean) {
@@ -142,6 +164,7 @@
 
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
+		if (!formOpen) return;
 		busy = true;
 		formError = '';
 		try {
@@ -149,7 +172,7 @@
 			if (isNew) await api.post('/alerts', body);
 			else await api.put(`/alerts/${editing!.id}`, body);
 			toasts.push(t('settings.alerts.saved', { name: form.name }), 'ok');
-			editing = null;
+			formOpen = false;
 			await load();
 		} catch (err) {
 			formError = message(err);
@@ -191,7 +214,7 @@
 
 <PageHeader title={emailOnly ? t('core.settings.email.label') : t('core.settings.alerts.label')}>
 	{#snippet actions()}
-		{#if !editing && alerts.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.alerts.add')}</Button>{/if}
+		{#if alerts.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.alerts.add')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 
@@ -199,25 +222,18 @@
 	{emailOnly ? t('settings.alerts.emailLead') : t('settings.alerts.lead')}
 </p>
 
+<Sheet bind:open={formOpen} keepTyped title={isNew || !editing ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
 {#if editing}
-	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })}>
+	<form class="sc-form" use:firstField onsubmit={save} aria-label={isNew ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })}>
-			<Field id="al-name" label={t('settings.alerts.name')} style="margin-top: var(--s-4)">
+			{#if isNew}
+				<!-- Picked from tiles, as a media server is: the rest of the form follows the kind chosen. -->
+				<AppTiles name="al-kind" groups={kindGroups} value={kindChosen ? form.kind : undefined} onpick={pickKind} />
+			{/if}
+			{#if !isNew || kindChosen}
+			<Field id="al-name" label={t('settings.alerts.name')}>
 				<input id="al-name" class="input" bind:value={form.name} maxlength="80" required />
 			</Field>
-			{#if isNew}
-				<Field id="al-kind" label={t('settings.alerts.kind')}>
-					<select id="al-kind" class="input" bind:value={() => form.kind, (k) => (form = switchKind(form, k))}>
-						<option value="discord">Discord</option>
-						<option value="telegram">Telegram</option>
-						<option value="ntfy">ntfy</option>
-						<option value="gotify">Gotify</option>
-						<option value="pushover">Pushover</option>
-						<option value="email">{t('settings.alerts.email')}</option>
-						<option value="webhook">{t('settings.alerts.webhookJson')}</option>
-					</select>
-				</Field>
-			{/if}
 			{#if form.kind === 'webhook'}
 				<Field id="al-hook" label={t('settings.alerts.hookLink')} hint={t('settings.alerts.hookLinkHint')}>
 					<input id="al-hook" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" placeholder="https://example.com/holyarrs" />
@@ -310,7 +326,7 @@
 				<fieldset class="moments" data-testid="moments-{g.id}">
 					<legend class="label">{t('settings.alerts.whenToSend', { group: g.label })}</legend>
 					<p class="hint">{g.hint}</p>
-					<Button variant="plain" type="button" onclick={() => toggleGroup(g.moments, !all)}>{all ? t('settings.alerts.none') : t('settings.alerts.all')}</Button>
+					<Button variant="plain" type="button" onclick={(e: MouseEvent) => (toggleGroup(g.moments, !all), changed(e.target))}>{all ? t('settings.alerts.none') : t('settings.alerts.all')}</Button>
 					{#each g.moments as m (m)}
 						<label class="checkline">
 							<input type="checkbox" checked={form.moments.includes(m)} onchange={(e) => toggle(m, e.currentTarget.checked)} />
@@ -327,25 +343,27 @@
 				<input type="checkbox" bind:checked={form.enabled} />
 				<span><b>{t('settings.alerts.send')}</b></span>
 			</label>
+			{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<FormActions save={t('settings.alerts.save')} disabled={!form.name.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.alerts.cancel')} />
+			<FormActions save={t('settings.alerts.save')} disabled={!form.name.trim()} {busy} oncancel={() => (formOpen = false)} cancelLabel={t('settings.alerts.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}
+</Sheet>
 
 {#if !loaded}
 	<SkSettings rows={4} />
 {:else if !hasData}
 	<LoadError hasData={false} message={error} onretry={() => { load(); if (packError) loadPack(); }} />
-{:else if alerts.length === 0 && !editing}
+{:else if alerts.length === 0}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
 	<EmptyState icon="bell" title={t('settings.alerts.none2')} text={t('settings.alerts.noneText')} action={{ label: t('settings.alerts.add'), onclick: startAdd, icon: 'plus' }} />
 {:else}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
 	<ul class="list">
-		{#each withoutEditing(alerts, editing?.id) as a (a.id)}
+		{#each alerts as a (a.id)}
 			{@const missing = alertMissing(a)}
-			<li class="card" data-testid="alert" data-edit-row={a.id}>
+			<li class="card" data-testid="alert">
 				<div class="head">
 					<h2 class="h3">{a.name}</h2>
 					<span class="chip">{kindWord[a.kind] ?? a.kind}</span>
@@ -363,7 +381,7 @@
 				{/if}
 				<div class="row actions">
 					<Button type="button" disabled={testing === a.id} aria-busy={testing === a.id} onclick={() => test(a)}>{t('settings.alerts.sendTest')}</Button>
-					<Button variant="secondary" type="button" data-edit-change onclick={() => startChange(a)}>{t('settings.alerts.changeButton')}</Button>
+					<Button variant="secondary" type="button" onclick={() => startChange(a)}>{t('settings.alerts.changeButton')}</Button>
 					<Button variant="secondary" type="button" onclick={() => remove(a)} aria-label={t('settings.alerts.removeName', { name: a.name })}>{t('settings.alerts.remove')}</Button>
 				</div>
 			</li>
