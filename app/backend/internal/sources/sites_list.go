@@ -24,6 +24,8 @@ type Site struct {
 	Kinds []string `json:"kinds"`
 	// Uses is the type a named site is read as: torznab, newznab, unit3d, rss or avistaz.
 	Uses string `json:"uses,omitempty"`
+	// Freeleech says the site's card reads a freeleech mark.
+	Freeleech bool `json:"freeleech,omitempty"`
 	// KeyName is what the site calls its key or cookie, KeyWhere how to find it.
 	KeyName  string `json:"key_name,omitempty"`
 	KeyWhere string `json:"key_where,omitempty"`
@@ -123,7 +125,8 @@ func cardSite(c *cards.Card) (Site, bool) {
 	} else if c.Uses == siteAvistaz {
 		second = avistazPID
 	}
-	return Site{User: c.SignIn.User, SecondName: second, ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, KeyName: c.SignIn.Name, KeyWhere: c.SignIn.Where, Kinds: kinds,
+	_, free := c.Reader.Fields["free"]
+	return Site{Freeleech: free, User: c.SignIn.User, SecondName: second, ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, KeyName: c.SignIn.Name, KeyWhere: c.SignIn.Where, Kinds: kinds,
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true
 }
 

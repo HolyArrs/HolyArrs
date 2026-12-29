@@ -252,7 +252,10 @@ export function pickSite(f: SourceForm, id: string): void {
 	if (!s) return;
 	const before = siteByID(f.site);
 	// A key belongs to the site it was typed for.
-	if (f.site !== s.id) f.api_key = '';
+	if (f.site !== s.id) {
+		f.api_key = '';
+		f.freeleech_only = false;
+	}
 	f.site = s.id;
 	f.protocol = siteProtocol(s.id);
 	f.url = s.url;
@@ -272,9 +275,9 @@ export function switchFormat(f: SourceForm, to: SourceForm['format']): void {
 	f.format = to;
 }
 
-// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed, a UNIT3D tracker or an AvistaZ site, also one picked by name.
-export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
-	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab', 'avistaz'].includes(siteByID(f.site)?.uses ?? '')));
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed, a UNIT3D tracker, an AvistaZ site, also one picked by name, or a site whose card reads the mark. A site saved with the setting keeps it in sight.
+export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'> & { freeleech_only?: boolean }): boolean {
+	return (f.format === 'site' && !!f.freeleech_only) || (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab', 'avistaz'].includes(siteByID(f.site)?.uses ?? '') || !!siteByID(f.site)?.freeleech));
 }
 
 // An rss Source only feeds.

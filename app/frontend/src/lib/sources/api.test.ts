@@ -298,6 +298,32 @@ describe('freeleech only', () => {
 		takeSites(answer);
 	});
 
+	it('is offered for a card site that marks freeleech releases', async () => {
+		const { freeleechKnown, formBody, pickSite } = await import('./api.ts');
+		const answer = shippedSites();
+		const card = (id: string, freeleech?: boolean) => ({ id, name: id, url: 'https://c.test', private: true, sign_in: 'cookie' as const, freeleech, kinds: ['movie'], gap_ms: 5000, per_hour: 60, timeout_ms: 30000 });
+		takeSites({ ...answer, sites: [...answer.sites, card('marks', true), card('plain')] });
+		const form = (id: string) => {
+			const f = emptyForm();
+			f.format = 'site';
+			pickSite(f, id);
+			f.freeleech_only = id === 'marks';
+			return f;
+		};
+		expect([freeleechKnown(form('marks')), freeleechKnown(form('plain'))]).toEqual([true, false]);
+		expect(formBody(form('marks')).limits).toMatchObject({ freeleech_only: true });
+		expect(formBody(form('plain')).limits).not.toHaveProperty('freeleech_only');
+		// A saved setting stays in sight when the card stops reading the mark, so it can be turned off.
+		const kept = { ...form('plain'), freeleech_only: true };
+		expect(freeleechKnown(kept)).toBe(true);
+		expect(formBody(kept).limits).toMatchObject({ freeleech_only: true });
+		// Picking another site does not carry it over.
+		const moved = form('marks');
+		pickSite(moved, 'plain');
+		expect([moved.freeleech_only, freeleechKnown(moved)]).toEqual([false, false]);
+		takeSites(answer);
+	});
+
 	it('is offered for torrent Torznab feeds and UNIT3D trackers', async () => {
 		const { freeleechKnown } = await import('./api.ts');
 		expect(freeleechKnown({ format: 'site', protocol: 'torrent', site: 'unit3d' })).toBe(true);
