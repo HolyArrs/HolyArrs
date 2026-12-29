@@ -77,7 +77,7 @@ AvistaZ and the sites built like it (CinemaZ and PrivateHD) can be added by name
 
 Nobody with an account has tried these sites yet, so they say **Experimental**. HolyArrs trades the three for a token and searches with that. It signs in again by itself when the token ends. If the site refuses, HolyArrs shows the reason the site gave and doesn't try again until you press **Test**. A new account is often refused: these sites let only members of a certain rank search this way.
 
-HolyArrs asks by the title's ID, then by name. Many Asian shows leave the season out of the name, so an episode of season 1 is also looked for as `E05`. Releases show **Freeleech** and **Double upload** as the site marks them, and **Freeleech only** works. These sites want you to seed for some days, so check their rules and set the Indexer's seed goal to match.
+HolyArrs asks by the title's ID, then by name. Many Asian shows leave the season out of the name, so an episode of season 1 is also looked for as `E05`. A whole season named only by its episodes, such as `E01-E16`, is left out. Releases show **Freeleech** and **Double upload** as the site marks them, and **Freeleech only** works. These sites want you to seed for some days, so check their rules and set the Indexer's seed goal to match.
 
 ## Suggested sites
 

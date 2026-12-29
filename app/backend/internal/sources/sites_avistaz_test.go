@@ -416,22 +416,20 @@ func TestAvistazSearchRefusedSaysWhy(t *testing.T) {
 	}
 }
 
-// "E01-E16" holds a whole season but reads as episode 1, so only a person who
-// sees the name gets it.
-func TestAvistazEpisodeRangeIsForAPerson(t *testing.T) {
+// "E01-E16" holds a whole season but reads as episode 1, so no search, by a
+// person or not, may take it for that episode.
+func TestAvistazLeavesOutEpisodeRanges(t *testing.T) {
 	g, s := avistazRig(t)
-	q := Query{Title: "Some Drama", TV: true, Season: 1, Episode: "1"}
 	for name, kept := range map[string]bool{"Some.Drama.E01-E16.1080p.WEB-DL-X": false, "Some Drama E01-16.END 1080p-X": false, "Some.Drama.E01~E16.1080p-X": false,
-		"Some.Drama.S01E01-E02.1080p-X": true, "Some.Drama.E01.1080p.WEB-DL-X": true, "Some.Drama.E01-NEXT.1080p-X": true, "Some.Drama.E01-1080p-X": true} {
+		"Some.Drama.EP01-EP16.1080p-X": false, "Some.Drama.EP01-16.1080p-X": false, "Some.Drama.E01-EP16.1080p-X": false, "Some.Drama.E01.to.E16.1080p-X": false,
+		"Some.Drama.S01E01-E02.1080p-X": true, "Some.Drama.S01.E01-E02.1080p-X": true, "Some.Drama.E01.1080p.WEB-DL-X": true, "Some.Drama.E01-NEXT.1080p-X": true,
+		"Some.Drama.E01-1080p-X": true, "Some.Drama.E12 - 3 Days-X": true} {
 		s.set(func() { s.list = func(url.Values) string { return avistazAnswer(name) } })
-		q.hand = false
-		got, err := g.client(false).Search(context.Background(), q)
-		if err != nil || (len(got) > 0) != kept {
-			t.Errorf("%s: %d kept, %v", name, len(got), err)
-		}
-		q.hand = true
-		if got, err := g.client(false).Search(context.Background(), q); err != nil || len(got) != 1 {
-			t.Errorf("%s by hand: %d kept, %v", name, len(got), err)
+		for _, hand := range []bool{false, true} {
+			got, err := g.client(false).Search(context.Background(), Query{Title: "Some Drama", TV: true, Season: 1, Episode: "1", hand: hand})
+			if err != nil || (len(got) > 0) != kept {
+				t.Errorf("%s, by hand %v: %d kept, %v", name, hand, len(got), err)
+			}
 		}
 	}
 }
