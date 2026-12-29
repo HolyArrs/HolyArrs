@@ -305,14 +305,18 @@ func Parse(name string, h Hints) Result {
 	}
 
 	// Known extensions at the end. A program extension after a video one hides a program.
-	sawExe, tsOver, file := false, false, false
+	// ".com" right before the video one is a site's address (#3571).
+	sawExe, tsOver, file, media := false, false, false, false
 	for {
 		i := strings.LastIndexByte(s, '.')
 		if i < 0 {
 			break
 		}
 		ext := strings.ToLower(s[i+1:])
+		site := media && ext == "com"
+		media = videoExt[ext] || ext == "ts" || ext == "m2ts"
 		switch {
+		case site:
 		case exeExt[ext]:
 			sawExe = true
 		case (ext == "ts" || ext == "m2ts") && (videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])] || s[i+1:] == ext):
