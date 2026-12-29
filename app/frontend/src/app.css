@@ -517,6 +517,8 @@ html[data-tint] .ui-tabbar {
 	transition: background-color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out), color var(--dur-slow) var(--ease-out);
 }
 html[data-tint='album'] { color-scheme: dark; scrollbar-color: rgb(255 255 255 / 28%) var(--tint-bg); }
+/* The page scrollbar's thumb takes its colour from the theme, which a light theme makes dark on the dark album page. */
+html[data-tint='album'][data-topbar]:not([data-controls='classic'])::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 28%); }
 html[data-tint='album'] body { background: var(--tint-bg); }
 html[data-tint='album'] .ui-sidebar,
 html[data-tint='album'] .ui-topbar,
