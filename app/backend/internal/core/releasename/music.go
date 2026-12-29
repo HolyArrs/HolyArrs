@@ -376,6 +376,20 @@ func parseMusic(name string, h Hints) Result {
 		if k >= 3 {
 			m.Alts = append(m.Alts, MusicAlt{Artist: segs[0] + "-" + segs[1], Album: strings.Join(segs[2:k], " - ")})
 		}
+		// "Artist-Album[2010/FLAC]": tags in brackets at the end of the album
+		// are not its title. The title as written stays another reading.
+		if k > 1 {
+			if bare, inBrackets := cutTagBrackets(segs[k-1]); len(inBrackets) > 0 {
+				end := segs[k-1][len(bare):]
+				written := append(slices.Clone(m.Alts), MusicAlt{artist, album})
+				album = strings.TrimSpace(strings.TrimSuffix(album, end))
+				for i := range m.Alts {
+					m.Alts[i].Album = strings.TrimSpace(strings.TrimSuffix(m.Alts[i].Album, end))
+				}
+				m.Alts = append(m.Alts, written...)
+				tags = append(tags, inBrackets...)
+			}
+		}
 		for _, seg := range segs[k:] {
 			if strings.HasPrefix(seg, "(") && strings.HasSuffix(seg, ")") && !musicAllTags(seg) {
 				continue // a catalogue number
@@ -603,6 +617,25 @@ func musicAlbumRegion(s string) (string, []string) {
 		}
 	}
 	return strings.Join(name, " "), tags
+}
+
+// cutTagBrackets takes the brackets of tags off the end of s and gives their
+// insides; one that starts s stays.
+func cutTagBrackets(s string) (rest string, tags []string) {
+	open := map[byte]byte{')': '(', ']': '[', '}': '{'}
+	for s != "" {
+		o, ok := open[s[len(s)-1]]
+		if !ok {
+			break
+		}
+		i := strings.LastIndexByte(s, o)
+		if i <= 0 || !musicTagText(s[i+1:len(s)-1]) {
+			break
+		}
+		tags = append([]string{s[i+1 : len(s)-1]}, tags...)
+		s = strings.TrimSpace(s[:i])
+	}
+	return s, tags
 }
 
 // readMusicTags reads format, bit rate, bit depth, sample rate, source,
