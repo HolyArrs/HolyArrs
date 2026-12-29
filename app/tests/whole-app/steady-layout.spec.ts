@@ -1,5 +1,5 @@
 import { devices, expect, test, type Page } from '@playwright/test';
-import { owner, signIn } from '../helpers/helpers.ts';
+import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
 
 // Pressing a control must not move the controls around it, and a page must not jump as it loads.
 const places = (page: Page, sel: string) => page.locator(sel).evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.width)]; }));
@@ -56,7 +56,7 @@ test('the phone Library toolbar stays on the screen, with the amber music button
 	await page.route('**/api/v1/library/unmatched-music', (r) => r.fulfill({ json: { total: 3, artists: [{ title_id: 1, name: 'Someone', files: 3 }] } }));
 	for (const width of [320, 360, 390]) {
 		await page.setViewportSize({ width, height: 800 });
-		for (const kind of ['movie', 'artist', 'artist&status=wanted']) {
+		for (const kind of ['movie', 'artist', 'artist&show=missing']) {
 			await page.goto(`/library?kind=${kind}`);
 			if (kind !== 'movie') await expect(page.getByTestId('unmatched-music')).toBeVisible();
 			else await expect(page.locator('.toolbar button').last()).toBeVisible();
@@ -64,5 +64,35 @@ test('the phone Library toolbar stays on the screen, with the amber music button
 			expect(Math.max(...ends), `${kind} at ${width}`).toBeLessThanOrEqual(width);
 		}
 	}
+	await ctx.close();
+});
+
+// #3182: on a phone the Library tab opens the kind used last, so the way to the other kinds must be in plain sight.
+test('the phone Library names Movies, TV shows and Music and switches in one tap', async ({ browser }) => {
+	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+	const page = await ctx.newPage();
+	await signIn(page, owner());
+	const kinds = page.getByRole('main').getByRole('radio', { name: /^(Movies|TV shows|Music)$/ });
+	for (const width of [320, 390, 700, 767]) {
+		await page.setViewportSize({ width, height: 844 });
+		// A filter on takes room in the row above, and never the names.
+		await page.goto('/library?kind=show&show=missing');
+		await expect(kinds, `kinds at ${width}`).toHaveCount(3);
+		for (const kind of await kinds.all()) await expect(kind, `kind at ${width}`).toBeInViewport({ ratio: 1 });
+		await noSidewaysScroll(page);
+	}
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/library?kind=show');
+	await kinds.filter({ hasText: 'Movies' }).tap();
+	await expect(page).toHaveURL(/kind=movie/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Movies' })).toBeAttached();
+	await expect(kinds.filter({ hasText: 'Movies' })).toBeChecked();
+	// Arrow keys keep working after a switch: the focus stays on the switch.
+	await page.keyboard.press('ArrowRight');
+	await expect(page).toHaveURL(/kind=show/);
+	await expect(kinds.filter({ hasText: 'TV shows' })).toBeFocused();
+	// The side menu has the three from 768 px up.
+	await page.setViewportSize({ width: 768, height: 844 });
+	await expect(kinds).toHaveCount(0);
 	await ctx.close();
 });

@@ -8,6 +8,7 @@
 	import { type ExploreCard } from '#lib/ui/title-cards.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
+	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
@@ -31,7 +32,7 @@
 	import type { TitleView } from '#lib/core/types.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { appLocale, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
-	import { shelfEntries, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
+	import { shelfKinds, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
 	const movies = new MoviePages(id => list?.topOf(id));
 	let otherTitles = $state.raw<TitleView[]>([]);
 	let loaded = $state(false);
@@ -252,12 +253,8 @@
 	});
 	// A plain /library link opens the kind used last (+page.ts).
 	$effect(() => rememberLibraryKind(kind));
-	// Phones have no side menu: the count is also the Movies / TV shows / Music switch, plus Stats for managers.
-	const shelfItems = $derived<MenuItem[]>(
-		shelfEntries({ on: (part) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false, kid: !!session.kid, manage: canManage }).map(
-			(e): MenuItem => ({ label: e.key === 'stats' ? tr('frame.nav.stats') : tr(`mediafiles.kinds.${e.key}`), checked: e.key === 'stats' ? false : kind === e.key, onselect: () => void goto(to(e.href)) })
-		)
-	);
+	// Phones have no side menu: the Movies / TV shows / Music switch sits in the page, as on Explore (#3182).
+	const kindOptions = $derived(shelfKinds((part) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false, !!session.kid).map((k) => ({ value: k as Kind, label: tr(`mediafiles.kinds.${k}`) })));
 	let findOpen = $state(false);
 	let sortOpen = $state(false);
 	function setFilter(patch: Partial<FilterState>) {
@@ -728,10 +725,13 @@
 
 <div class="library" class:selecting>
 	<h1 class="sr-only">{kindTitle}</h1>
-	<LibraryToolbar {phone} {kind} {kindTitle} {loaded} {error} {countText} {shelfItems} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q={() => q, (v) => { movieSearch.typed(); q = v; }} {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
+	<LibraryToolbar {phone} {kind} {loaded} {error} {countText} kindSwitch={kindOptions.length > 1} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q={() => q, (v) => { movieSearch.typed(); q = v; }} {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
 		{#snippet sidebarButton()}<IconButton icon="sidebar" label={tr('library.page.showSidebar')} onclick={() => dlTop.toggle()} data-testid="library-side-btn" />{/snippet}
 		{#snippet find()}<DlFind bind:term={() => q, setQ} shown={matched} total={kindTotal} searchKey={dlTop.searchKey} placeholder={findWords} note={loaded && !error ? countText : ''} testid="library-find" />{/snippet}
 	</LibraryToolbar>
+	{#if kindOptions.length > 1}
+		<div class="kinds"><SegmentedControl fit options={kindOptions} value={kind} label={tr('mediafiles.toolbar.shelf', { now: kindTitle })} testid="library-kind" onchange={(k) => void goto(to(`/library?kind=${k}`), { reset: false })} /></div>
+	{/if}
 	{#if phone}
 		<Sheet bind:open={sortOpen} title={tr('library.page.sortAndFilter')} placement="bottom">{@render sortFilter()}{#snippet footer()}{@render savedFilters(true)}{/snippet}</Sheet>
 	{/if}
@@ -790,6 +790,13 @@
 		--edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 95%), rgb(255 255 255 / 10%)), inset 0 0 0 1px light-dark(rgb(30 36 58 / 9%), rgb(255 255 255 / 6%));
 		--drop: 0 1px 2px light-dark(rgb(20 24 40 / 5%), rgb(0 0 0 / 40%)), 0 18px 32px -20px light-dark(rgb(20 24 40 / 30%), rgb(0 0 0 / 85%)); }
 	.library.selecting { padding-bottom: 112px; }
+	/* Only where the side menu gives way to the tab bar. Long names scroll sideways inside the row, never the page. */
+	.kinds { display: none; }
+	@media (max-width: 767px) {
+		.kinds { display: block; overflow-x: auto; scrollbar-width: none; border-radius: var(--r-btn); }
+		.kinds :global(.ui-seg) { display: flex; width: max-content; min-width: 100%; max-width: none; }
+	}
+	@media (max-width: 479px) { .kinds :global(.ui-seg button) { padding-inline: 6px; } }
 	.chips .t-miss { display: inline-flex; margin-left: auto; }
 	.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 	.search-error { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: var(--r-btn); background: var(--surface-2); color: var(--fail); font: var(--t-callout); }

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { innerWidth } from 'svelte/reactivity/window';
 	import { tick, type Snippet } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -19,11 +18,11 @@
 	type Props = {
 		phone: boolean;
 		kind: Kind;
-		kindTitle: string;
 		loaded: boolean;
 		error: string;
 		countText: string;
-		shelfItems: MenuItem[];
+		/** The page shows the Movies / TV shows / Music switch under this row. */
+		kindSwitch: boolean;
 		sidebarCollapsed: boolean;
 		sidebarButton: Snippet;
 		find: Snippet;
@@ -56,7 +55,7 @@
 		deletedCount?: number | null;
 		leavingCount?: number;
 	};
-	let { phone, kind, kindTitle, loaded, error, countText, shelfItems, sidebarCollapsed, sidebarButton, find, sortFilter, view, setView, sizeItems, posterSize, density, listWidth, filtersOn, sortOpen = $bindable(), findOpen = $bindable(), findWords, q = $bindable(), syncUrl, columns, cutIds = [], libKind, setColumns, canManage, shownCount, selecting, startSelecting, stopSelecting, addItems, musicFix, deletedCount = null, leavingCount = 0 }: Props = $props();
+	let { phone, kind, loaded, error, countText, kindSwitch, sidebarCollapsed, sidebarButton, find, sortFilter, view, setView, sizeItems, posterSize, density, listWidth, filtersOn, sortOpen = $bindable(), findOpen = $bindable(), findWords, q = $bindable(), syncUrl, columns, cutIds = [], libKind, setColumns, canManage, shownCount, selecting, startSelecting, stopSelecting, addItems, musicFix, deletedCount = null, leavingCount = 0 }: Props = $props();
 
 	// Phones: Leaving soon, Recently deleted and Add sit behind one ⋯, the four views behind one button, and the search is an icon that opens over the row, so the toolbar keeps to one row.
 	const phoneMore = $derived<MenuItem[]>([
@@ -80,11 +79,7 @@
 
 <div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
 	{#if phone}
-		{#if shelfItems.length > 1}
-			<span class="count shelf"><Menu label={t('mediafiles.toolbar.shelf', { now: kindTitle })} variant="button" icon={kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film'} text={(innerWidth.current ?? 0) < 640 || !loaded || error ? kindTitle : countText} items={shelfItems} width={200} align="start" /></span>
-		{:else}
-			<p class="count" aria-live="polite">{#if loaded && !error}{countText}{/if}</p>
-		{/if}
+		<p class="count" class:quiet={kindSwitch} aria-live="polite">{#if loaded && !error}{countText}{/if}</p>
 	{:else}
 		{#if sidebarCollapsed}<span class="cap">{@render sidebarButton()}</span>{/if}
 		{@render find()}
@@ -179,9 +174,6 @@
 	}
 	.toolbar .count { margin: 0 8px 0 0; min-width: 0; font: var(--t-headline); font-weight: 650; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.toolbar .count:empty { display: none; }
-	.toolbar .count.shelf { display: inline-flex; min-width: 0; }
-	.count.shelf :global(button[aria-haspopup]) { min-width: 0; max-width: 100%; padding-inline: 0 8px; background: none; box-shadow: none; font: var(--t-headline); font-weight: 650; color: var(--text); }
-	.count.shelf :global(button[aria-haspopup] span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.find-box { position: relative; flex: 1 1 220px; max-width: 360px; min-width: 0; }
 	.find-ic { position: absolute; left: 11px; top: 50%; translate: 0 -50%; color: var(--text-muted); display: grid; pointer-events: none; }
 	.find { width: 100%; min-height: 40px; padding-left: 34px; border-radius: var(--r-btn); background: var(--surface-2); border-color: transparent; }
@@ -195,7 +187,7 @@
 	.toolbar.topbar .filter-btn { order: 3; }
 	.toolbar.topbar .tool-gap { order: 4; }
 	.toolbar.topbar .t-tools { order: 5; }
-	/* Phone: the whole toolbar is one row. Count (shelf) as an icon, view, sort and filter, search, columns, select, add and the amber pair, each a 36px square; the search opens over the row. */
+	/* Phone: the whole toolbar is one row. View, sort and filter, search, columns, select, add and the amber pair, each a 36px square; the search opens over the row. */
 	@media (max-width: 639px) {
 		/* Buttons are a full tap wide; where the row would run off the screen (very narrow, or with the amber pair) they get narrower, never lower. */
 		.toolbar { --tb: min(var(--tap), calc((100vw - 48px) / 7)); position: relative; flex-wrap: nowrap; justify-content: space-between; gap: 2px; margin: 0 -8px; padding: 8px; }
@@ -203,12 +195,14 @@
 		.toolbar:has(.t-fix > :global(*)):has(.fn) { --tb: min(var(--tap), calc((100vw - 164px) / 7)); }
 		.t-sel, .t-add, .t-view, .filter-btn, .t-fix { display: inline-flex; }
 		.t-del { display: inline-flex; }
+		/* Nothing amber to show: no empty slot, so the last button sits at the edge. */
+		.t-fix:not(:has(> :global(*))) { display: none; }
 		.toolbar .count { order: 0; flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; }
-		.toolbar .count.shelf { flex: 1 1 0; min-width: 76px; }
-		/* The Movies / TV shows / Music switch keeps its name and arrow, or nobody finds it (#3182); the other buttons make room. */
-		.toolbar:has(.count.shelf) { --tb: min(var(--tap), calc((100vw - 124px) / 6)); }
-		.toolbar:has(.count.shelf):has(.t-fix > :global(*)) { --tb: min(var(--tap), calc((100vw - 188px) / 6)); }
-		.toolbar:has(.count.shelf):has(.t-fix > :global(*)):has(.fn) { --tb: min(var(--tap), calc((100vw - 216px) / 6)); }
+		/* The switch under the row names the kind, so the count (which would be cut) is only read out and the buttons share its room. */
+		.toolbar .count.quiet { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+		.toolbar:has(.count.quiet) { --tb: min(var(--tap), calc((100vw - 48px) / 6)); }
+		.toolbar:has(.count.quiet):has(.t-fix > :global(*)) { --tb: min(var(--tap), calc((100vw - 136px) / 6)); }
+		.toolbar:has(.count.quiet):has(.t-fix > :global(*)):has(.fn) { --tb: min(var(--tap), calc((100vw - 164px) / 6)); }
 		.t-view { order: 1; }
 		.filter-btn { order: 2; }
 		.t-find { order: 3; }
@@ -222,17 +216,6 @@
 		.fn { margin: 0 6px 0 5px; }
 		.toolbar :global(.ui-ibtn.filled) { background: var(--accent-fill); }
 		.toolbar :global(.trigger.button > span), .toolbar :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-		.toolbar .count.shelf :global(.trigger.button) { width: auto; max-width: 100%; padding: 0 8px; gap: 4px; }
-		.toolbar .count.shelf :global(.trigger.button > span), .toolbar .count.shelf :global(.trigger.button > svg:last-child) { position: static; width: auto; height: auto; clip-path: none; }
-		.toolbar .count.shelf :global(.trigger.button > svg:last-child) { flex: none; width: 14px; }
-		/* A long name is cut with "…" and keeps its arrow. */
-		.toolbar .count.shelf :global(*) { min-width: 0; max-width: 100%; }
-		.toolbar .count.shelf :global(.trigger.button > span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-		.toolbar .count.shelf :global(.trigger.button > svg:first-child) { display: none; }
-		/* A filter count or the amber pair leaves no room for the name: the kind's icon and the arrow then. */
-		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf { min-width: 52px; }
-		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf :global(.trigger.button > span) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
-		.toolbar:has(.fn, .t-fix > :global(*)) .count.shelf :global(.trigger.button > svg:first-child) { display: block; flex: none; }
 		.toolbar .find-box :global(.ui-ibtn) { background: none; }
 		.find-box { position: absolute; inset: 6px 8px; z-index: 2; flex: none; max-width: none; display: flex; align-items: center; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
 		.find-box .find { height: 100%; min-height: 0; padding-right: 40px; }

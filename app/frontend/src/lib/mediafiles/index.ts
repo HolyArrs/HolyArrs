@@ -281,7 +281,7 @@ export { createTitleEdit } from './title-edit.svelte.ts';
 export { default as TitleEmpty } from './TitleEmpty.svelte';
 export { unit } from './organise.ts';
 export { factOrder as statFacts, valueLabel as statValue, unitWord as statUnit, type KindStats, type Watched } from './library-stats.ts';
-export { shelfEntries, type ShelfEntry } from './shelf.ts';
+export { shelfKinds } from './shelf.ts';
 export { folderMissing } from './folder-missing.ts';
 export { qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice } from './folder-quality.ts';
 export { heldOfReason, soonestExpiry, type RestoreHow } from './holding.ts';
