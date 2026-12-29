@@ -29,17 +29,17 @@ Pick the module your change belongs in, and know which modules it may call.
 | `importer` | File import: unpacking, tags, matching (backend only) |
 | `library` | Library folders, adopting and renaming (backend only) |
 | `metadata` | The outside data client, music lookups, rating ladders, trailers |
-| `mediaservers` | Telling Plex, Jellyfin and Emby to look again |
+| `mediaservers` | Plex, Jellyfin and Emby: telling them to look again, what people watched, labels and clean-up rules |
 | `accounts` | Users, sign-in, single sign-on, AI app sign-in, kid limits, viewing choices |
 | `alerts` | Alert channels and when they speak |
 | `migrate` | Bringing data over from older apps |
-| `arrapi` | The Sonarr and Radarr style API |
+| `arrapi` | The Sonarr and Radarr style API that request apps, subtitle apps and Prowlarr use |
 | `ai` | AI app connections (held back) |
 | `backups` | Making, keeping and restoring backups |
 | `storage` | What the config folder holds, limits and clearing |
-| `plugins` | The Plugin Engine: manifests, signed lists, install checks |
 | `health` | Health checks, the doctor, the support bundle |
-| `updates` | The update check and the signed update list |
+| `updates` | The update check, the signed update list and installing an update |
+| `plugins` | The Plugin Engine: manifests, signed plugin lists, install checks and the sandbox. See [Plugins](plugins.md) |
 | `setup` | The first-run wizard |
 
 ## Layer order
@@ -68,11 +68,19 @@ If your module needs something from a higher layer, do not import it. Have the h
 
 ### New route
 
-Register it in the module's `routes.go` with its permission. `openapi.json` comes from the routes, and a test fails on drift. Released paths and field names stay. Add fields, never rename them. Then rewrite [API routes](api-routes.md) with `go run ./app/backend/tools/apidoc`.
+Register it in the module's `routes.go` with its permission. `openapi.json` comes from the routes, and a test fails on drift. Released paths and field names stay. Add fields, never rename them. Then write the 3 generated files again, in this order, and send them with your change:
+
+```sh
+go test ./app/backend/cmd/holyarrs -run TestOpenAPIGenerated -update
+go test ./app/backend/tools/structurecheck -run TestRouteTableUnchanged -update
+go run ./app/backend/tools/apidoc
+```
+
+They update `openapi.json`, the route list the checks compare with, and `docs/dev/api-routes.md`.
 
 ### New module
 
-Fit your change into the existing modules first, and open an issue before you add one. A new module needs its backend folder (plus `lib/<module>/` and `app/tests/<module>/` if it has screens), a place in the layer order in `tools/structurecheck`, and a line in `wiring.go`.
+Fit your change into the existing modules first, and open an issue before you add one. A new module needs its backend folder (plus `lib/<module>/` and `app/tests/<module>/` if it has screens), a line in `wiring.go`, and its name in 3 places the checks read: `Modules` in `tools/structurecheck/structure_test.go`, `layers` in `allow.go`, and both tables in `docs/dev/modules.md`.
 
 ## If it does not work
 
@@ -90,9 +98,10 @@ Fit your change into the existing modules first, and open an issue before you ad
 
 - A module imports only the root package of another module.
 - Store functions take a `database.Querier`. Read another module's rows through its service by ID, and pass long ID lists as one JSON array with `json_each(?)`.
+- A database change is a new numbered SQL file in `app/backend/internal/core/database/migrations/main/`, or in `events/` for History. Take the next free number and never edit a released file. Name the owner of a new table in `tableOwner` in `allow.go`.
 - `settings`, `schedules`, `secrets`, `jobs` and `events` belong to core. Each settings group has one owner module. To change another module's group, call its owner.
 - Every outside call goes through `core/outbound`.
-- Core packages sit in rows, top to bottom: `parts`, `webserver` and `startup`, `logs`, `jobs` and `model`, `outbound` and `secrets`, then `database`, `files` and `releasename`. A core package imports only its own row or lower.
+- Core packages sit in rows, top to bottom: `parts`, then `webserver` and `startup`, then `logs`, `jobs`, `model` and `doctor`, then `outbound` and `secrets`, then `database`, `files`, `releasename` and `releasepolicy`. A core package imports only its own row or lower.
 - Names: Go files are lowercase with underscores, Svelte parts are PascalCase, and TypeScript, docs, tests and deploy files are kebab-case. Python files use underscores so they can be imported. Folders in `app/` are lowercase, one word.
 - Rename code freely, but anything stored or sent keeps its name: tables and columns, settings keys, JSON fields, job names and switch names.
 - Comments carry no roadmap numbers, dates, names or em dashes.
@@ -115,7 +124,11 @@ Fit your change into the existing modules first, and open an issue before you ad
 
 <details class="ha-more"><summary id="the-checks">The checks</summary>
 
-The checks live in `app/backend/tools/structurecheck`. Most need `-tags structure`.
+The checks live in `app/backend/tools/structurecheck` and are part of `go test ./...`. To run only them, which takes about a minute:
+
+```sh
+go test ./app/backend/tools/structurecheck
+```
 
 | Check | Holds |
 |---|---|
@@ -126,8 +139,10 @@ The checks live in `app/backend/tools/structurecheck`. Most need `-tags structur
 | `TestCoreImportsNoModule`, `TestCoreRowOrder`, `TestCoreNamesNoModuleTable` | Core imports, row order and names |
 | `TestSQLOnlyInStore`, `TestTableOwnership`, `TestSQLAllowlistShrinks`, `TestSeedSQLAllowlist` | SQL placement and table owners |
 | `TestGoFileNames`, `TestNoBannedPackageNames` | File and package names |
-| `TestFileSizeCap`, `TestCorePackageSize` | File and core package size |
+| `TestFileSizeCap`, `TestCorePackageSize` | At most 800 lines in a file and 25 files in a core package, tests not counted |
 | `TestCommentHygiene` | Comment rules above |
+| `TestModulesDocListsEveryModule` | `docs/dev/modules.md` lists every module on its right layer |
+| `TestNoDoubleEncodedText` | No garbled letters in text |
 | `TestRouteTableUnchanged`, `TestMigrationsUnchanged`, `TestHeaderAndJSONLiteralsUnchanged` | A move changes no route, migration, HTTP header name or JSON key |
 | `TestNoOldPageAddresses`, `TestNoOldPagesInTestsOrDocs` | Old page addresses stay gone from code, tests and docs |
 
@@ -137,4 +152,4 @@ The checks live in `app/backend/tools/structurecheck`. Most need `-tags structur
 
 - [Architecture](architecture.md)
 - [Testing](testing.md)
-- [API routes](api-routes.md)
+- [Full API route list](api-routes.md)

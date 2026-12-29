@@ -39,13 +39,9 @@ Check your change on your machine before you send it.
    npm --prefix app/frontend run test
    ```
 
-4. Run the layer and file-layout rules:
+You should see no failure. Step 2 includes the layer and file-layout rules. To check only those, which takes about a minute, run `go test ./app/backend/tools/structurecheck`.
 
-   ```sh
-   go test -tags structure ./app/backend/tools/structurecheck
-   ```
-
-You should see no failure. CI does not run these tests: it builds and scans the image and compiles for arm64 and arm/v7, so run them yourself.
+GitHub does not run these tests: it builds and scans the image and compiles for arm64 and arm/v7, so run them yourself. See [Contributing](contributing.md#for-experts). Before a release, also run the race detector: `go test -race ./...`. It needs a C compiler and `CGO_ENABLED=1`.
 
 :::note
 The full `go test ./...` runs long. Use `make test`, which sets a 25 min timeout. Go's default is 10 min.
@@ -59,7 +55,7 @@ End-to-end tests drive a real browser against a real program. Run the project fo
 npm --prefix app/frontend run e2e -- --project=movies
 ```
 
-The run starts its own HolyArrs on a fresh config folder. The `setup` project makes the owner first, and most other projects wait for it. Run the full suite with no `--project` before a release.
+Build the web app first. The run starts its own HolyArrs on a fresh config folder. The `setup` project makes the owner first, and most other projects wait for it. Run the full suite with no `--project` before a release.
 
 ## Choices
 
@@ -68,14 +64,24 @@ The run starts its own HolyArrs on a fresh config folder. The `setup` project ma
 | You changed | Run |
 |---|---|
 | Movies | `movies` |
-| Shows | `shows` |
+| Shows | `shows`, `showsearch`, `showdownloads`, `showorganise` |
+| Music | `music`, `musicsearch`, `musicdownloads`, `musicorganise` |
+| Explore and Calendar | `rowarrows`, `ownedmarks`, `calendartoday` |
+| Library | `librarysort`, `librarytools`, `organise` |
+| Subtitles | `subtitles` |
 | Requests | `requests`, `lists`, `reports` |
-| Downloads | `sources`, `downloaders`, `downloads` |
+| Indexers and downloads | `sources`, `downloaders`, `downloads`, `search` |
+| Quality Rules | `pickrules`, `pickrulestags` |
+| Import from another app | `move`, `importpaused` |
 | Sign-in and users | `accounts`, `kid` |
+| Settings | `settings`, `settingslayout`, `settingsforms` |
 | Health and schedules | `schedules`, `controls` |
+| Themes | `themes` |
 | Page layout | `desktop`, `phone`, `a11y` |
 
-Projects are named in `app/frontend/playwright.config.ts`. A project that depends on another runs it first.
+These are the main ones. All projects are in `app/frontend/playwright.config.ts`. A project that depends on another runs it first.
+
+Plugins have a run of their own: `npm --prefix app/frontend run test:e2e:plugins`.
 
 After a page layout change, also run the phone audit. It opens every page at 360 and 390 wide on a fresh HolyArrs of its own, and fails on sideways scroll, a bottom menu that is missing or too small to tap, or a Manage sheet that does not fit:
 
@@ -117,7 +123,6 @@ A test with a tag skips in a plain `go test ./...`. Pass `-tags <tag>` to run it
 
 | Tag | Holds |
 |---|---|
-| `structure` | The layer, file-layout, SQL-placement and comment rules in `tools/structurecheck` |
 | `measure` | Download timing checks |
 | `lab` | Tests against real apps in a test lab. They read `HOLYARRS_LAB_*` and skip when those are unset |
 | `labms`, `livesubs` | Lab runs for media servers and live subtitle sites |
@@ -126,7 +131,7 @@ A test with a tag skips in a plain `go test ./...`. Pass `-tags <tag>` to run it
 
 <details class="ha-more"><summary>Long and fault runs</summary>
 
-Run these before a release.
+Run these on top of the plain tests before a release. CI does not run them.
 
 ```sh
 go test -count=1 -run '^TestFault|^TestCrashInEveryLoopIsContained$' ./app/backend/cmd/holyarrs
@@ -146,9 +151,9 @@ go test -count=1 -run '^TestDownloaderConformance$' ./app/backend/internal/downl
 
 <details class="ha-more"><summary>Stand-in servers and variables</summary>
 
-End-to-end tests start stand-in servers for Downloaders, Indexers and the metadata server, so no test reaches a real service. The tests set variables such as `HOLYARRS_TMDB_URL`, `HOLYARRS_MUSICBRAINZ_URL`, `HOLYARRS_PLEX_URL` and `HOLYARRS_QBITTORRENT_URL` to point the program at them. A real install never needs them, except `HOLYARRS_MUSICBRAINZ_URL` for a MusicBrainz server of your own.
+End-to-end tests start stand-in servers for Downloaders, Indexers and the metadata server, so no test reaches a real service. The tests set variables such as `HOLYARRS_TMDB_URL`, `HOLYARRS_MUSICBRAINZ_URL`, `HOLYARRS_PLEX_URL` and `HOLYARRS_QBITTORRENT_URL` to point the program at them. A real install never needs them.
 
-The API contract has its own tests. `TestOpenAPIGenerated` fails when `openapi.json` drifts from the routes, and the route-table snapshot in `tools/structurecheck/testdata` fails on any added, removed or moved route.
+The API contract has its own tests. `TestOpenAPIGenerated` fails when `openapi.json` drifts from the routes, and the route-table snapshot in `tools/structurecheck/testdata` fails on any added, removed or moved route. [Modules](modules.md#new-route) shows how to write both again.
 
 </details>
 
