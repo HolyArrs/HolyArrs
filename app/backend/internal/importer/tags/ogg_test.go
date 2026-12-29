@@ -3,6 +3,7 @@ package tags
 import (
 	"bytes"
 	"encoding/binary"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -126,6 +127,8 @@ func TestOggLength(t *testing.T) {
 		"other stream last": {append(opusFile(255, 48000), oggPages(8, 96000, 255, opusHead(0))...), 0},
 		"starts late":       {late(10), 0},
 		"late after cover":  {late(200000), 0},
+		"late, big cover":   {late(6 << 20), 0},
+		"big cover":         {opusFile(16, 215*48000+312, "COVER="+strings.Repeat("A", 6<<20)), 215000},
 		"no rate":           {vorbisFile(0, 44100), 0},
 		"over a day":        {opusFile(255, 1<<62), 0},
 		"other codec":       {oggPages(7, 48000, 255, []byte("Speex   is not one that is read")), 0},
@@ -173,5 +176,22 @@ func TestOggHostile(t *testing.T) {
 	far := opusFile(255, 0, "COVER="+strings.Repeat("A", maxOggHead), "TITLE=x")
 	if got, err := Read(bytes.NewReader(far)); err == nil {
 		t.Errorf("limit: %+v", got)
+	}
+}
+
+// Files written by ffmpeg with libopus and libvorbis: five seconds each.
+func TestOggFromEncoder(t *testing.T) {
+	want := Tags{Title: "Tide", Artist: "Lanterns", Album: "Hours", AlbumArtist: "Lab", Track: 4, Disc: 1}
+	for _, name := range []string{"ffmpeg.opus", "ffmpeg.ogg"} {
+		p, err := filepath.Abs(filepath.Join("testdata", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := ReadFile(p); err != nil || got != want {
+			t.Errorf("%s: %+v %v", name, got, err)
+		}
+		if ms := LengthFile(p); ms != 5000 {
+			t.Errorf("%s: %d ms, want 5000", name, ms)
+		}
 	}
 }

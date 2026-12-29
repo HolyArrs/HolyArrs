@@ -9,9 +9,8 @@ import (
 )
 
 const (
-	maxOggHead = 32 << 20                 // the most bytes of an Ogg file gone through for its comments
+	maxOggHead = 32 << 20                 // the most bytes of an Ogg file gone through for its comments or its first music
 	maxOggTail = 2 * (27 + 255 + 255*255) // the last two pages at their biggest
-	maxOggGap  = 1 << 20                  // the most bytes gone through for the first page of music
 	maxPacket  = 8192                     // more samples than a packet of either codec plays
 )
 
@@ -196,8 +195,8 @@ func readOgg(r io.Reader) (Tags, error) {
 
 // startsLate says whether the music does not start at zero, as in a piece cut
 // out of a longer stream: its first page of music is further on than its
-// packets can play. When a big cover hides that page, it is taken to start at
-// zero.
+// packets can play. Without a page of music in reach that is not known, and
+// the length is not told.
 func startsLate(o *oggStream) bool {
 	for o.page() {
 		size, packets := 0, int64(0)
@@ -210,16 +209,16 @@ func startsLate(o *oggStream) bool {
 			return o.pos > packets*maxPacket
 		}
 		if _, err := o.r.Discard(size); err != nil {
-			return false
+			break
 		}
 	}
-	return false
+	return true
 }
 
 // oggLength is the position of the last page, which counts the samples
 // played up to its end.
 func oggLength(r io.ReadSeeker, size int64) int {
-	o := newOgg(r, maxOggGap)
+	o := newOgg(r, maxOggHead)
 	_, rate, before := oggHead(o)
 	// The first packet has a page of its own; what is left of it is passed.
 	if rate == 0 || o.more || !o.skip(int64(o.left)) || len(o.segs) > 0 || startsLate(o) {
