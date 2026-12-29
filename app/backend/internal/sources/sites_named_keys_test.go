@@ -2,6 +2,7 @@ package sources
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -42,20 +43,53 @@ func TestNewKeyWhenTheCardIsNoFeedNow(t *testing.T) {
 	}
 }
 
-// Sending the add form's body again as a change is refused, not saved as a
-// Source nothing can read.
-func TestChangeToANamedSiteIsRefused(t *testing.T) {
-	for _, uses := range []string{"torznab", "newznab", "unit3d"} {
-		card := namedCard(t, uses, "")
+// A key changed in the config file sends the entry it was added with again: the
+// Source keeps its type and address and gets the new key. Another named site is refused.
+func TestSameNamedSiteAgainChangesItsKey(t *testing.T) {
+	for uses, want := range map[string]string{"torznab": "new", "newznab": "new", "unit3d": "new", "rss": "cat=1&pass=new"} {
+		extra := ""
+		if uses == "rss" {
+			extra = `,"feed":"/feed.xml?cat=1&pass={key}"`
+		}
+		card := namedCard(t, uses, extra)
 		restore := cards.UseForTest(map[string]*cards.Card{card.ID: card})
 		var src domain.Source
 		in := Input{Name: "x", Format: "site", Site: card.ID, APIKey: "k"}
 		if _, _, err := fill(in, &src, true); err != nil {
 			t.Fatal(err)
 		}
+		format, address, kind := src.Format, src.URL, src.Extra[extraSiteKind]
+		in.APIKey = "new"
+		for _, in.URL = range []string{"", "https://named.test", "https://named.test/", address, "https://other.test"} {
+			address := address
+			if in.URL == "https://other.test" {
+				address = strings.Replace(address, "named.test", "other.test", 1)
+			}
+			src := src
+			key, _, err := fill(in, &src, false)
+			if err != nil || key != want || src.Format != format || strings.TrimRight(src.URL, "/") != address || src.Extra[extraSiteKind] != kind {
+				t.Errorf("%s %q: key %q %v, saved %s %s %v", uses, in.URL, key, err, src.Format, src.URL, src.Extra)
+			}
+		}
+		src.Extra[extraNamedSite] = "another"
 		if _, _, err := fill(in, &src, false); !errors.Is(err, ErrSite) {
-			t.Errorf("%s: %v, saved as %s %v", uses, err, src.Format, src.Extra)
+			t.Errorf("%s as another site: %v", uses, err)
 		}
 		restore()
+	}
+}
+
+// A card whose feed moved doesn't put a new key on the old path.
+func TestNewKeyWhenTheFeedMoved(t *testing.T) {
+	was := namedCard(t, "rss", `,"feed":"/feed.xml?pass={key}"`)
+	restore := cards.UseForTest(map[string]*cards.Card{was.ID: was})
+	var src domain.Source
+	if _, _, err := fill(Input{Name: "x", Format: "site", Site: was.ID, APIKey: "k"}, &src, true); err != nil {
+		t.Fatal(err)
+	}
+	restore()
+	defer cards.UseForTest(map[string]*cards.Card{was.ID: namedCard(t, "rss", `,"feed":"/rss?token={key}"`)})()
+	if key, _, err := fill(Input{Name: "x", Format: "rss", APIKey: "new"}, &src, false); !errors.Is(err, ErrFeedKey) {
+		t.Fatalf("key %q, %v", key, err)
 	}
 }

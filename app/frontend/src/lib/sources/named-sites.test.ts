@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyForm, formBody, freeleechKnown, pickSite, switchFormat } from './api.ts';
+import { emptyForm, formBody, freeleechKnown, keySiteOf, pickSite, switchFormat } from './api.ts';
 import { siteList, type BuiltInSite } from './site-list.svelte.ts';
 
 const named = (uses: 'newznab' | 'unit3d'): BuiltInSite => ({ id: `n-${uses}`, name: uses, url: 'https://named.test', private: true, sign_in: 'key', uses, kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 });
@@ -41,6 +41,18 @@ describe('named sites', () => {
 		expect(f.api_key).toBe('mine');
 		pickSite(f, 'n-unit3d');
 		expect(formBody(f).api_key).toBe('');
+		siteList.sites = null;
+	});
+
+	it('a feed typed by hand after picking a site has none of that site\'s words', () => {
+		siteList.sites = [named('unit3d')];
+		const f = emptyForm();
+		switchFormat(f, 'site');
+		pickSite(f, 'n-unit3d');
+		expect(keySiteOf(f)?.id).toBe('n-unit3d');
+		switchFormat(f, 'rss');
+		expect(keySiteOf(f)).toBeUndefined();
+		expect(keySiteOf({ ...f, named_site: 'n-unit3d' })?.id).toBe('n-unit3d');
 		siteList.sites = null;
 	});
 });

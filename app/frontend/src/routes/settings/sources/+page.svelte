@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -184,7 +184,7 @@
 	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
 	const siteToken = $derived(form.site === 'unit3d' || siteByID(form.site)?.uses === 'unit3d');
 	// keySite is the list's entry for this Source: its own words for the key.
-	const keySite = $derived(siteByID(form.named_site || form.site));
+	const keySite = $derived(keySiteOf(form));
 	const siteNeedsUser = $derived(asksUser(form.site));
 	// A cookie site signs in only with the browser cookie, as IPTorrents can.
 	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));

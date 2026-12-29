@@ -3,7 +3,7 @@ export { barHeight } from './api.ts';
 export { default as ConnectBridge } from './ConnectBridge.svelte';
 export { default as SourceCheck } from './SourceCheck.svelte';
 export { emptyForm } from './api.ts';
-export { asksUser, cookieSite, feedOnly, freeleechKnown, pickSite, siteProtocol, switchFormat, siteByID, siteChoices, siteFits } from './api.ts';
+export { asksUser, cookieSite, feedOnly, freeleechKnown, keySiteOf, pickSite, siteProtocol, switchFormat, siteByID, siteChoices, siteFits } from './api.ts';
 export { followSites, loadSites, siteList } from './site-list.svelte.ts';
 export type { SiteChoice, SiteFilter } from './api.ts';
 export { default as SitesSection } from './SitesSection.svelte';

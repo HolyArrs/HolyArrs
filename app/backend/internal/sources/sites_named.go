@@ -38,6 +38,28 @@ func useNamed(in *Input, src *domain.Source, site *Site) (id string, err error) 
 	return id, nil
 }
 
+// sameNamed reads a change that names the site src was added as, as the config
+// file sends it, as a change to the type it was saved as.
+func sameNamed(in *Input, src *domain.Source) {
+	id := src.Extra[extraNamedSite]
+	if in.Format != "site" || id == "" || in.Site != id {
+		return
+	}
+	in.Format, in.Site, in.Protocol = src.Format, src.Extra[extraSiteKind], ""
+	u := strings.TrimRight(strings.TrimSpace(in.URL), "/")
+	if src.Format != "rss" || u == "" || strings.Contains(u, "?") {
+		return
+	}
+	if strings.HasPrefix(src.URL+"/", u+"/") {
+		// The site's own address, or the saved one: the feed stays where it is.
+		in.URL = ""
+		return
+	}
+	if path, _ := splitRSS(namedFeed(id, "", "")); !strings.HasSuffix(u, path) {
+		in.URL = u + path
+	}
+}
+
 // namedProtocol is what a site's Releases are downloaded by.
 func namedProtocol(s Site) string {
 	if s.Uses == "newznab" {
@@ -72,6 +94,10 @@ func namedKey(src *domain.Source, key, address string) (string, error) {
 		// The feed asks for none, so there is nothing to store.
 		return "", nil
 	}
-	_, q := splitRSS(namedFeed(id, "", key))
+	path, q := splitRSS(namedFeed(id, "", key))
+	if !strings.HasSuffix(src.URL, path) {
+		// The site's feed moved, so the key doesn't fit the saved address.
+		return "", ErrFeedKey
+	}
 	return q, nil
 }

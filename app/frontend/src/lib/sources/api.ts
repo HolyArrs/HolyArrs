@@ -266,6 +266,9 @@ function codeList(v: string): string[] {
 		.filter(Boolean);
 }
 
+// keySiteOf is the list's entry whose words for the key the form shows: the site picked now, or the one a saved Source was added as.
+export const keySiteOf = (f: Pick<SourceForm, 'format' | 'site' | 'named_site'>) => siteByID(f.named_site || (f.format === 'site' ? f.site : ''));
+
 // feedOnly says the Source can't be searched: an rss feed, also one picked by name.
 export const feedOnly = (f: Pick<SourceForm, 'format' | 'site'>) => f.format === 'rss' || (f.format === 'site' && siteByID(f.site)?.uses === 'rss');
 
