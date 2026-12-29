@@ -292,7 +292,7 @@ func TestSeasonNames(t *testing.T) {
 
 // TMDB fills an untranslated episode's name with its number: that is no translation.
 func TestSeasonNamesPlaceholders(t *testing.T) {
-	translated := []string{"Épisode 1", "Episodio 2", "Folge 3", "Episode 4", "Odcinek 5", "第 6 集", "7. bölüm", "Station 19", "La casa 9"}
+	translated := []string{"Épisode 1", "Episodio 2", "Folge 3", "Episode 4", "Odcinek 5", "第 6 集", "7. bölüm", "Station 19", "La casa 9", "एपिसोड 10"}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var eps []string
 		for i, name := range translated {
@@ -312,7 +312,7 @@ func TestSeasonNamesPlaceholders(t *testing.T) {
 	for _, x := range got {
 		names = append(names, x.Name)
 	}
-	if want := []string{"", "", "", "", "", "", "", "Station 19", "La casa 9"}; !slices.Equal(names, want) {
+	if want := []string{"", "", "", "", "", "", "", "Station 19", "La casa 9", ""}; !slices.Equal(names, want) {
 		t.Fatalf("names %q, want %q", names, want)
 	}
 }

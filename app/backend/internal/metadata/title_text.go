@@ -489,6 +489,10 @@ func untranslated(name string, number int) bool {
 	if len(digits) != 1 || digits[0] != strconv.Itoa(number) {
 		return false
 	}
+	// CleanName splits words of some scripts, such as Hindi, at their vowel signs.
+	if len(strings.Fields(reNameNumber.ReplaceAllString(name, " "))) <= 1 {
+		return true
+	}
 	words := strings.Fields(reNameNumber.ReplaceAllString(clean, " "))
 	return len(words) <= 1 || !slices.ContainsFunc(words, func(w string) bool { return len([]rune(w)) > 1 })
 }
