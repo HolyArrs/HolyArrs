@@ -51,11 +51,11 @@ var errKeptLooking = errors.New("the only passing Release is held for stalling")
 
 // stallKeptReason is a Slot's reason while its only candidate waits out a stall hold.
 func stallKeptReason(name string, until time.Time) string {
-	return fmt.Sprintf("the only candidate, %s, is held for stalling until %s; still looking for another", name, until.UTC().Format(time.RFC3339))
+	return fmt.Sprintf("the only candidate, %s, is held for stalling until %s", name, until.UTC().Format(time.RFC3339))
 }
 
-// keepLooking leaves the Slots wanted (better wanted with a file) when their
-// only winner waits out a stall hold. Holding the Slot would keep the missing
+// keepLooking leaves the Slots wanted (better wanted with a file, in the
+// Library with a good enough one) when their only winner waits out a stall hold. Holding the Slot would keep the missing
 // search off it for the whole wait, and the same dead Release would win again
 // when the wait ends. The Release keeps its own hold, so it is not sent
 // before then. It returns errKeptLooking once the Slots are settled.

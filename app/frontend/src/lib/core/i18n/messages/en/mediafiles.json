@@ -446,7 +446,7 @@
 	"mediafiles.releaseList.stopHolding": "Stop holding",
 	"mediafiles.releaseList.takeOff": "Take off",
 	"mediafiles.releaseList.takeOffFailed": "Couldn't take off list",
-	"mediafiles.releaseList.stopAll": "Stop holding all {n} Releases? Their movies and episodes go back to looking.",
+	"mediafiles.releaseList.stopAll": "Stop holding all {n} Releases? Their movies and episodes go back to looking, unless their file is good enough.",
 	"mediafiles.releaseList.takeAll": "Take all {n} Releases off the Turned down list? HolyArrs may pick them again.",
 	"mediafiles.releaseList.countOne": "{n} Release",
 	"mediafiles.releaseList.countOther": "{n} Releases",
