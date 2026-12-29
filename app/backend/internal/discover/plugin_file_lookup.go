@@ -14,10 +14,10 @@ import (
 
 // A look at a file on a network share that is away can hang, and Go can't
 // call it off. So looks run beside the request, at most maxLooks at once for
-// each Library folder and one for each Version of a title. A look that hangs keeps its place
-// until the share is back; until then its Version is not looked at again, and
-// once every place hangs nor is the rest of the folder: those requests are
-// answered at once.
+// each Library folder and one for each Version of a title. A look that hangs
+// keeps its place until the share is back; until then its Version is not
+// looked at again, and once every place hangs nor is the rest of the folder:
+// those requests are answered at once.
 const maxLooks = 8
 
 // lookStall is how long one file may take. A sleeping disk needs about ten
