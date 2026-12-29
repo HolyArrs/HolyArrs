@@ -344,7 +344,7 @@ func (a *Auth) editUser(w http.ResponseWriter, r *http.Request) {
 		return nil
 	})
 	if errors.Is(err, ErrEmail) {
-		fail(w, http.StatusBadRequest, err.Error())
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error(), "code": "email"})
 		return
 	}
 	if err != nil {

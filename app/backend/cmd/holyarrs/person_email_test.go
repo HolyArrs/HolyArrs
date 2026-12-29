@@ -91,7 +91,7 @@ func TestOwnerSavesPersonEmail(t *testing.T) {
 	before := personRow(t, r.owner, r.ana.id)
 	for _, bad := range []string{"no", "a@example.test, b@example.test", "Ana <ana@example.test>"} {
 		b, _ := json.Marshal(map[string]any{"email": bad, "personal_view": true, "perms": []string{}})
-		if out := set(string(b), 400); !strings.Contains(out, "does not look right") {
+		if out := set(string(b), 400); !strings.Contains(out, "does not look right") || !strings.Contains(out, `"code":"email"`) {
 			t.Errorf("%q: %s", bad, out)
 		}
 	}

@@ -119,6 +119,8 @@
 	let editHidden = $state<string[]>([]);
 	let editPersonal = $state(false);
 	let editEmail = $state('');
+	let emailError = $state('');
+	let emailReady = $state(true); // stays true for admins who may not read Alerts
 	let saving = $state(false);
 	let editOpen = $state(false);
 
@@ -171,6 +173,10 @@
 	onMount(() => {
 		if (location.hash === '#inv-note') openInviteAtNote();
 		void load();
+		if (session.can('settings')) api
+			.get<{ alerts: { kind: string; enabled?: boolean }[] }>('/alerts')
+			.then((r) => (emailReady = r.alerts.some((a) => a.kind === 'email' && a.enabled !== false)))
+			.catch(() => {});
 	});
 
 	function loadLimits() {
@@ -282,6 +288,7 @@
 		editHidden = [...(u.hidden_parts ?? [])];
 		editPersonal = !!u.personal_view;
 		editEmail = u.email ?? '';
+		emailError = '';
 		const l = limits[u.id];
 		editLimits = {
 			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
@@ -318,24 +325,37 @@
 		// Only when it was changed here: they may have saved another one meanwhile.
 		if (editEmail.trim() !== (u.email ?? '')) body.email = editEmail.trim();
 		const row = limits[u.id];
+		let own: Record<string, unknown> | null = null;
 		if (row) {
 			// People who approve have no weekly limit to edit: their stored values go back as they are, beside the qualities.
-			const own = row.no_limit
+			own = row.no_limit
 				? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities: editQualities, folders: editFolders }
 				: { movies_per_week: limitValue(editLimits.movies), shows_per_week: limitValue(editLimits.shows), music_per_week: limitValue(editLimits.music), qualities: editQualities, folders: editFolders };
 			if (Object.values(own).includes(undefined)) {
 				toasts.push(t('settings.users.limitInvalid'), 'fail', { body: t('settings.users.limitInvalidBody') });
 				return;
 			}
-			try {
-				await api.put(`/ask-limits/${u.id}`, own);
-			} catch (err) {
-				toasts.push(t('settings.users.couldntSave'), 'fail', { body: message(err) });
+		}
+		saving = true;
+		emailError = '';
+		try {
+			// The person first: a wrong email is refused before anything is saved.
+			await api.put(`/users/${u.id}`, body);
+			if (own) await api.put(`/ask-limits/${u.id}`, own);
+			toasts.push(t('settings.users.saved', { name: u.name }), 'ok');
+			await load();
+			editOpen = false;
+		} catch (err) {
+			if (err instanceof ApiError && err.body.code === 'email') {
+				emailError = message(err);
+				document.getElementById('edit-email')?.focus();
 				return;
 			}
+			toasts.push(t('settings.users.couldntSave'), 'fail', { body: message(err) });
+			void load(); // the person may be saved already
+		} finally {
+			saving = false;
 		}
-		if (await put(u, body, t('settings.users.saved', { name: u.name }))) editOpen = false;
-		else loadLimits(); // those were saved already
 	}
 
 	async function setState(u: User, state: 'active' | 'disabled') {
@@ -602,8 +622,8 @@
 				</fieldset>
 			{/if}
 			{#if editing.email !== undefined}
-				<Field id="edit-email" label={t('settings.users.email')} hint={t('settings.users.emailHint')}>
-					<input id="edit-email" class="input" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="person@example.com" bind:value={editEmail} />
+				<Field id="edit-email" label={t('settings.users.email')} hint={emailReady ? t('settings.users.emailHint') : t('settings.users.emailNotReady')} error={emailError || undefined}>
+					<input id="edit-email" class="input" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="person@example.com" bind:value={editEmail} oninput={() => (emailError = '')} aria-invalid={emailError ? 'true' : undefined} aria-describedby={emailError ? 'edit-email-hint edit-email-error' : 'edit-email-hint'} />
 				</Field>
 			{/if}
 			{#if !requestsOff && limits[editing.id] && !limits[editing.id].no_limit}
