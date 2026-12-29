@@ -697,6 +697,11 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 		return err
 	}
 	if only = videoOverImage(only); len(only) > 1 {
+		if linked == 0 {
+			if err := s.holdSplitMovie(ctx, lf, v, only, by); err != nil {
+				return err
+			}
+		}
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {
