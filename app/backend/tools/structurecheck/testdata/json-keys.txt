@@ -50,6 +50,7 @@ ParentIndexNumber
 Path
 PlayCount
 Policy
+PrimaryImageTag
 ProductName
 Progress
 ProviderIds

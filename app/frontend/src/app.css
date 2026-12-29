@@ -20,7 +20,7 @@ html {
 	scrollbar-gutter: stable;
 	-webkit-text-size-adjust: 100%;
 	/* A field scrolled to (by focus, a link or a search jump) never lands
-	   under the sticky top bar, nor under the save bar while it shows. */
+	   under the sticky top bar, nor under the save bar or an import's progress while it shows. */
 	scroll-padding-top: calc(var(--topbar) + 8px);
 }
 /* The scrollbar's strip lies outside the top bar, so its track carries the bar's colour and line on to the screen edge. */
@@ -33,7 +33,7 @@ html {
 	html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page'])::-webkit-scrollbar-track { background: linear-gradient(var(--sidebar-bg) calc(var(--topbar) - 1px), var(--line) 0 var(--topbar), transparent 0); }
 	html:not([data-controls='classic']):is([data-topbar='bar'], [data-topbar='page'])::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 99px; background: color-mix(in srgb, var(--text) 26%, transparent) padding-box; }
 }
-html:has(.savebar) {
+html:has(.savebar, .import-progress) {
 	scroll-padding-bottom: 96px;
 }
 @media (max-width: 767px) {
@@ -41,7 +41,7 @@ html:has(.savebar) {
 	html {
 		scroll-padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 8px);
 	}
-	html:has(.savebar) {
+	html:has(.savebar, .import-progress) {
 		scroll-padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom, 0px) + 104px);
 	}
 }

@@ -38,6 +38,7 @@ export default defineConfig({
 	projects: [
 		// setup is the first app.spec test alone (first run: the owner, the parts, the Movies folder); every project builds on it.
 		{ name: 'setup', testMatch: '**/whole-app/app.spec.ts', grep: firstRun, use: { ...devices['Desktop Chrome'] } },
+		{ name: 'pluginnetworks', testMatch: '**/downloads/plugin-networks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'desktop', testMatch: '**/whole-app/app.spec.ts', grepInvert: firstRun, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A Library title opens from its stored record while the metadata server is down.
 		{ name: 'metadatadown', testMatch: '**/discover/title-metadata-down.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -79,6 +80,8 @@ export default defineConfig({
 		// Watched by anyone: the owner's Library filter.
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// #2853: the progress of a long import stays on screen, and its end opens at the results; desktop and phone.
+		{ name: 'importprogress', testMatch: '**/mediafiles/import-progress.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'organise', testMatch: '**/mediafiles/organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Change match: a wrong movie, show and artist become the right one with their files.
 		{ name: 'changematch', testMatch: '**/mediafiles/change-match.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

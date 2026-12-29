@@ -1,4 +1,4 @@
-import { albumKind, albumState, albumStateOf, albumWords, albumYear, artistProgress, pressingLabel, toggle, trackLength, extraKinds, word, albumChoices, discography, discographyRow, betterCopies } from './labels.ts';
+import { albumKind, albumState, albumStateOf, albumWords, albumYear, artistProgress, pressingLabel, toggle, trackLength, extraKinds, word, albumChoices, discography, discographyRow, betterCopies, countedAlbums, listedTracks } from './labels.ts';
 import { describe, expect, it } from 'vitest';
 import type { ArtistInfo } from '../core/types.ts';
 
@@ -64,5 +64,23 @@ describe('betterCopies', () => {
 		expect(betterCopies([a(false, true, 4)])).toBe(0);
 		expect(betterCopies([a(true, true, 0)])).toBe(0);
 		expect(betterCopies([])).toBe(0);
+	});
+
+	it('leaves a release MusicBrainz no longer lists out of the counts', () => {
+		const listed = a(true, true, 2);
+		const gone = { ...a(true, true, 3), dropped: true };
+		expect(betterCopies([listed, gone])).toBe(2);
+		expect(countedAlbums([listed, gone, a(false, true, 1)])).toEqual([listed]);
+	});
+});
+
+describe('listedTracks', () => {
+	const rows = [{ id: 1 }, { id: 2, dropped: true }];
+	it('leaves a dropped track out of a release that counts its tracks', () => {
+		expect(listedTracks({ included: true, tracks: 1 }, rows)).toEqual([rows[0]]);
+	});
+	it('shows what a left out release holds, and never empties a row', () => {
+		expect(listedTracks({ included: false, tracks: 2 }, rows)).toEqual(rows);
+		expect(listedTracks({ included: true, tracks: 0 }, rows)).toEqual(rows);
 	});
 });
