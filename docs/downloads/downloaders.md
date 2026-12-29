@@ -104,7 +104,7 @@ For qBittorrent these sit under **More options**.
 
 HolyArrs files its downloads under this category and only follows that category.
 
-Movies, shows and music can each have their own category. Leave one empty and HolyArrs takes a category your client already has that fits, such as `tv` or `radarr`. If Sonarr, Radarr or Lidarr still use that client, turn on **Show only HolyArrs items**: HolyArrs then never takes `tv-sonarr`, `sonarr`, `radarr` or `lidarr` by itself. If those apps use another name there, such as `tv`, choose a category for each kind yourself.
+Movies, shows and music can each have their own category. Leave one empty and HolyArrs takes a category your client already has that fits, such as `tv` or `radarr`. If Sonarr, Radarr or Lidarr still use that client, turn on **Show only HolyArrs items**: HolyArrs then never takes `tv-sonarr`, `sonarr`, `radarr` or `lidarr` by itself. It can still take a plain name such as `tv`, `movies` or `music`. If those apps use one of these, as they do by default with SABnzbd, choose a category for each kind yourself. SABnzbd and NZBGet do not have the switch.
 
 | App | How the category works |
 |---|---|
