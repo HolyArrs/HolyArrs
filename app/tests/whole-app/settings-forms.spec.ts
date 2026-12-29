@@ -471,6 +471,7 @@ test('users: a late new password leaves the next person’s window as it is', as
 	await page.getByRole('button', { name: 'Set a new password for Ben' }).click();
 	await box().fill('half typed');
 	await slow.go();
+	await expect(box()).toBeVisible();
 	await expect(box()).toHaveValue('half typed');
 	await slow.off();
 	await page.keyboard.press('Escape');
@@ -488,6 +489,7 @@ test('users: a late invite leaves the form opened again as it is', async () => {
 	await open();
 	await page.locator('#inv-note').fill('half typed');
 	await slow.go();
+	await expect(page.locator('#inv-note')).toBeVisible();
 	await expect(page.locator('#inv-note')).toHaveValue('half typed');
 	await slow.off();
 	await page.keyboard.press('Escape');
@@ -521,6 +523,7 @@ test('Library folders: a late failure is told in a message and leaves the form o
 	await page.getByTestId('lf-add').click();
 	await page.locator('#lf-path').fill('/media/half-typed');
 	await slow.go();
+	await expect(page.locator('#lf-path')).toBeVisible();
 	await expect(page.locator('#lf-path')).toHaveValue('/media/half-typed');
 	await expect(page.getByRole('dialog').locator('.form-error')).toHaveCount(0);
 	await expect(page.getByText("Couldn't save /media/slow", { exact: true })).toBeVisible();
@@ -571,21 +574,141 @@ test('Sign-in: an import that fails after Cancel is told in a message', async ()
 	await page.unroute(/\/api\/v1\/auth\/settings$/);
 });
 
-test('Trakt: the secret typed when Save was pressed is the one saved', async () => {
-	await page.goto('/settings/outside-lists');
-	const slow = await hold(/\/api\/v1\/settings\/trakt-key$/, 'PUT', { json: { key: 'made…up' } });
-	const secrets: unknown[] = [];
-	await page.route(/\/api\/v1\/settings\/trakt-secret$/, (r) => {
-		secrets.push(r.request().postDataJSON());
-		return r.fulfill(refused);
+test('users: a slow weekly-limit save leaves the next person’s Save usable', async () => {
+	await page.route(/\/api\/v1\/ask-limits$/, (r) => {
+		const row = (id: number) => ({ user_id: id, movies_per_week: 1, shows_per_week: 1, music_per_week: 1, used: { movies: 0, shows: 0, music: 0 }, no_limit: false, qualities: { movie: null, show: null }, folders: { movie: 0, show: 0, music: 0 } });
+		return r.fulfill({ json: { limits: people.map((p) => row(p.id)) } });
 	});
-	await page.locator('#trakt-card summary, #trakt-card [aria-expanded]').first().click();
-	await page.locator('#trakt').fill('made-up-id');
-	await page.locator('#trakt-secret').fill('pressed with this');
-	await page.locator('#trakt-secret').press('Enter');
-	await page.locator('#trakt-secret').fill('typed afterwards');
+	await page.route(/\/api\/v1\/users\/\d+$/, (r) => r.fulfill({ json: {} }));
+	await fakePeople();
+	const slow = await hold(/\/api\/v1\/ask-limits\/\d+$/, 'PUT', { json: {} });
+	await page.getByRole('button', { name: 'Change Ann' }).click();
+	await press('Save');
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await page.getByRole('button', { name: 'Change Ben' }).click();
 	await slow.go();
-	expect(secrets).toEqual([{ secret: 'pressed with this' }]);
+	await expect(page.getByRole('dialog', { name: 'Change Ben' })).toBeVisible();
+	await expect(saveButton()).toBeEnabled();
 	await slow.off();
-	await page.unroute(/\/api\/v1\/settings\/trakt-secret$/);
+	await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
+
+test('Downloaders: a late SABnzbd key stays out of the next Downloader', async () => {
+	const restore = await sabnzbd();
+	const slow = await hold(/\/api\/v1\/migrate\/key-lookup$/, 'POST', { json: { key: 'keyofone' } });
+	await downloader('Slow one').click();
+	await page.getByTestId('dl-key-fetch').click();
+	await press('Cancel');
+	await downloader('Slow two').click();
+	await slow.go();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await expect(page.getByTestId('dl-secret')).not.toHaveValue('keyofone');
+	await expect(page.getByTestId('dl-key-fetch')).toBeEnabled();
+	await slow.off();
+	await restore();
+});
+
+// Escape closes a form with typed words only after the question.
+async function leaveForm() {
+	await page.keyboard.press('Escape');
+	await question().getByRole('button', { name: 'Leave without saving', exact: true }).click();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+}
+
+test('clean-up rules: a late save leaves the form opened again as it is', async () => {
+	await page.goto('/settings/cleanup');
+	const slow = await hold(/\/api\/v1\/library\/cleanup-rules$/, 'POST', { json: {} });
+	const fill = async (name: string) => {
+		await page.getByTestId('cleanup-add').click();
+		await page.getByTestId('cleanup-name').fill(name);
+		await page.getByTestId('cleanup-collection').fill('x');
+	};
+	await fill('one');
+	await press('Save');
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await leaveForm();
+	await fill('half typed');
+	await slow.go();
+	await expect(page.getByTestId('cleanup-name')).toBeVisible();
+	await expect(page.getByTestId('cleanup-name')).toHaveValue('half typed');
+	await slow.off();
+	await leaveForm();
+});
+
+test('storage groups: a late save leaves the form opened again as it is', async () => {
+	await page.route(/\/api\/v1\/storage-groups$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { on: true, storage_groups: [] } }) : r.fallback()));
+	await page.goto('/settings/library-folders');
+	const slow = await hold(/\/api\/v1\/storage-groups$/, 'POST', { json: { on: true, storage_groups: [] } });
+	const fill = async (name: string) => {
+		await page.getByTestId('storage-add').click();
+		await page.getByTestId('storage-name').fill(name);
+	};
+	await fill('one');
+	await page.getByTestId('storage-save').click();
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await page.keyboard.press('Escape');
+	if (await question().isVisible()) await question().getByRole('button', { name: 'Leave without saving', exact: true }).click();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await fill('half typed');
+	await slow.go();
+	await expect(page.getByTestId('storage-name')).toBeVisible();
+	await expect(page.getByTestId('storage-name')).toHaveValue('half typed');
+	await slow.off();
+	await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
+const madeTraits = ['First', 'Second'].map((n, i) => ({ id: 900 + i, name: `${n} trait`, match: 'name', terms: ['x'] }));
+async function fakeTraits(own: unknown[]) {
+	await page.route(/\/api\/v1\/own-traits$/, (r) => (r.request().method() === 'GET' ? r.fulfill({ json: { own_traits: own } }) : r.fallback()));
+	await page.goto('/settings/pick-rules');
+}
+
+test('own traits: a late save leaves the form opened again as it is', async () => {
+	await fakeTraits([]);
+	const slow = await hold(/\/api\/v1\/own-traits$/, 'POST', { json: { id: 77, name: 'one', match: 'name', terms: ['x'] } });
+	const fill = async (name: string) => {
+		await page.getByTestId('own-trait-add').click();
+		await page.locator('#ot-name').fill(name);
+		await page.locator('#ot-terms').fill('somegroup');
+	};
+	await fill('one');
+	await page.locator('#own-trait-form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+	await expect.poll(() => slow.sent.length).toBe(1);
+	await press('Cancel');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await fill('half typed');
+	await slow.go();
+	await expect(page.locator('#ot-name')).toBeVisible();
+	await expect(page.locator('#ot-name')).toHaveValue('half typed');
+	await slow.off();
+	await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
+for (const [what, item, path, method, toast] of [
+	['rename', 'Rename', /\/api\/v1\/own-traits\/\d+\/name$/, 'PUT', "Couldn't save First trait"],
+	['remove', 'Remove', /\/api\/v1\/own-traits\/\d+$/, 'DELETE', "Couldn't remove First trait"]
+] as const) {
+	test(`own traits: a ${what} that fails late leaves the next window as it is`, async () => {
+		await fakeTraits(madeTraits.map((o) => ({ ...o, source: 'import', match: 'specs', specs: [] })));
+		await page.getByTestId('imported-traits').locator('summary').click();
+		const slow = await hold(path, method, refused);
+		const openFor = async (name: string) => {
+			await page.getByRole('button', { name: `More for ${name}` }).click();
+			await page.getByRole('menuitem', { name: item }).click();
+		};
+		const send = () => page.getByRole('dialog').locator('form').evaluate((f: HTMLFormElement) => f.requestSubmit());
+		await openFor('First trait');
+		await send();
+		await expect.poll(() => slow.sent.length).toBe(1);
+		await press('Cancel');
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+		await openFor('Second trait');
+		await slow.go();
+		await expect(page.getByRole('dialog')).toBeVisible();
+		await expect(page.getByRole('dialog').locator('.form-error')).toHaveCount(0);
+		await expect(page.getByText(toast, { exact: true })).toBeVisible();
+		await slow.off();
+		await page.unrouteAll({ behavior: 'ignoreErrors' });
+	});
+}

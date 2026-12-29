@@ -327,7 +327,7 @@
 	}
 
 	async function put(u: User, body: Record<string, unknown>, done: string, latest = () => true) {
-		saving = true;
+		if (latest()) saving = true;
 		try {
 			await api.put(`/users/${u.id}`, body);
 			toasts.push(done, 'ok');

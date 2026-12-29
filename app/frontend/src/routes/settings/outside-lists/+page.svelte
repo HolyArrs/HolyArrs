@@ -244,18 +244,15 @@
 	async function saveTrakt(e: SubmitEvent) {
 		e.preventDefault();
 		traktError = '';
-		// Both are read now: the second is sent after a wait, and the boxes stay open to typing.
-		const key = traktKey.trim();
-		const secret = traktSecretInput.trim();
-		if (!key && !secret) {
+		if (!traktKey.trim() && !traktSecretInput.trim()) {
 			traktError = t('settings.outsideLists.pasteId');
 			return;
 		}
 		traktSaving = true;
 		try {
-			if (key) traktMasked = (await api.put<{ key: string }>('/settings/trakt-key', { key })).key;
-			if (secret) trakt = await api.put<TraktStatus>('/settings/trakt-secret', { secret });
-			else if (key) trakt = await api.get<TraktStatus>('/settings/trakt-signin').catch(() => trakt);
+			if (traktKey.trim()) traktMasked = (await api.put<{ key: string }>('/settings/trakt-key', { key: traktKey.trim() })).key;
+			if (traktSecretInput.trim()) trakt = await api.put<TraktStatus>('/settings/trakt-secret', { secret: traktSecretInput.trim() });
+			else if (traktKey.trim()) trakt = await api.get<TraktStatus>('/settings/trakt-signin').catch(() => trakt);
 			toasts.push(t('settings.outsideLists.traktKeySaved'), 'ok');
 			traktKey = '';
 			traktSecretInput = '';

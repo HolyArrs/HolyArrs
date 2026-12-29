@@ -143,6 +143,7 @@
 	function startAdd() {
 		forms.opened();
 		busy = false;
+		resetKeyFetch();
 		seedOutsideJobs();
 		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as DownloaderView;
@@ -155,6 +156,7 @@
 	function startChange(d: DownloaderView) {
 		forms.opened();
 		busy = false;
+		resetKeyFetch();
 		seedOutsideJobs();
 		isNew = false;
 		editing = d;
@@ -345,9 +347,17 @@
 	// SABnzbd: Fetch key reads it from SABnzbd's General settings page (works when SABnzbd has no login).
 	let fetching = $state(false), keyNote = $state(''), sabPass = $state('');
 	let sabUser = $state<string | null>(null);
+	function resetKeyFetch() {
+		fetching = false;
+		sabUser = null;
+		sabPass = keyNote = '';
+	}
 	async function sabFetch() {
 		fetching = true;
+		const sent = forms.sent();
 		const r = await fetchSabKey(form.url, form.allow_local_network, sabUser, sabPass);
+		// The key belongs to the address that was asked, not to a form opened since.
+		if (!sent.shown()) return;
 		if (r.key) (form.secret = r.key), (sabUser = null), (sabPass = '');
 		else if (r.needLogin) sabUser ??= '';
 		keyNote = { keyFetched: t('settings.downloaders.keyFetched'), keyNeedsLogin: t('settings.downloaders.keyNeedsLogin'), keyWrongLogin: t('settings.downloaders.keyWrongLogin'), keyNotFound: t('settings.downloaders.keyNotFound') }[r.note];

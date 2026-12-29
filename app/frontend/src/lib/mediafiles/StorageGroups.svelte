@@ -12,6 +12,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { kindIcon, kindWord } from './folder-card.ts';
 	import { draftOfGroup, emptyGroup, groupBody, moveId, moveWithin, openTab, kindTabs, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
@@ -30,6 +31,7 @@
 	let draft = $state<GroupDraft>(emptyGroup());
 	let open = $state(false);
 	let saving = $state(false);
+	const forms = formOpenings(() => open);
 	// The kind whose folders the editor shows; each kind gets its own tab so a long list of drives stays short.
 	let picked = $state('movie');
 
@@ -104,6 +106,8 @@
 	}
 
 	function openNew() {
+		forms.opened();
+		saving = false;
 		editing = null;
 		draft = emptyGroup();
 		picked = openTab(kinds, [], kindOf);
@@ -111,6 +115,8 @@
 	}
 
 	function openEdit(g: StorageGroup) {
+		forms.opened();
+		saving = false;
 		editing = g;
 		draft = draftOfGroup(g);
 		picked = openTab(kinds, draft.folders, kindOf);
@@ -123,16 +129,17 @@
 
 	async function save() {
 		saving = true;
+		const sent = forms.sent();
 		try {
 			if (editing) await api.put(`/storage-groups/${editing.id}`, groupBody(draft));
 			else await api.post('/storage-groups', groupBody(draft));
-			open = false;
+			if (sent.shown()) open = false;
 			toasts.push(t('mediafiles.storage.saved'), 'ok');
 			await load();
 		} catch (e) {
 			toasts.push(t('mediafiles.storage.saveFailed'), 'fail', { body: message(e) });
 		} finally {
-			saving = false;
+			if (sent.latest()) saving = false;
 		}
 	}
 
