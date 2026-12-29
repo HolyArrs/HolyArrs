@@ -57,6 +57,9 @@ type Manager struct {
 	diskSpace spaceManager
 	// settleAfter is the last send record settleAttempts looked at (poll loop only).
 	settleAfter int64
+	linksMu     sync.Mutex
+	linksTag    string
+	linksHas    bool
 	Store       *database.Store
 	Live        Publisher                                 // may be nil
 	Engine      func(d domain.Downloader) (Engine, error) // nil means the built-in adapters

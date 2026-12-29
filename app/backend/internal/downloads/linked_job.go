@@ -18,10 +18,19 @@ var ErrLinkedJob = errors.New("this stays in its Downloader with its files")
 // to keep them. It is cantReach when the Downloader could not say where the
 // files are. A torrent client keeps files when told, so a torrent may go.
 func (m *Manager) linkedJob(ctx context.Context, e Engine, dr domain.Downloader, id string) string {
+	why, _ := m.linkedJobWithJob(ctx, e, dr, id)
+	return why
+}
+
+func (m *Manager) linkedJobWithJob(ctx context.Context, e Engine, dr domain.Downloader, id string) (string, *Job) {
 	if dr.Protocol != "usenet" || id == "" {
-		return ""
+		return "", nil
 	}
-	return m.sharedKeep(ctx, e, dr, []string{id})[id]
+	keep, fetched := m.sharedKeepJobs(ctx, e, dr, []string{id})
+	if j, ok := fetched[id]; ok {
+		return keep[id], &j
+	}
+	return keep[id], nil
 }
 
 // engineToRemove is the engine to remove d from its Downloader with. A job
@@ -29,20 +38,26 @@ func (m *Manager) linkedJob(ctx context.Context, e Engine, dr domain.Downloader,
 // While that can't be told, the engine fails the removal, so it is tried later
 // where a failed one is.
 func (m *Manager) engineToRemove(ctx context.Context, dr domain.Downloader, d *domain.Download) (e Engine, left string, err error) {
+	e, _, left, err = m.engineToRemoveWithJob(ctx, dr, d)
+	return e, left, err
+}
+
+func (m *Manager) engineToRemoveWithJob(ctx context.Context, dr domain.Downloader, d *domain.Download) (e Engine, job *Job, left string, err error) {
 	if e, err = m.engine(ctx, dr); err != nil {
-		return nil, "", err
+		return nil, nil, "", err
 	}
-	switch why := m.linkedJob(ctx, e, dr, d.ExternalID); why {
+	why, j := m.linkedJobWithJob(ctx, e, dr, d.ExternalID)
+	switch why {
 	case "":
-		return e, "", nil
+		return e, j, "", nil
 	case cantReach(dr):
-		return cantTell{e, errDownloaderUnavailable}, "", nil
+		return cantTell{e, errDownloaderUnavailable}, j, "", nil
 	case cantReadFolders:
-		return cantTell{e, errors.New(why)}, "", nil
+		return cantTell{e, errors.New(why)}, j, "", nil
 	default:
 		left = "Left in " + dr.Name + " with its files: " + why
 		m.event(ctx, d, "download_changed", left)
-		return nil, left, nil
+		return nil, j, left, nil
 	}
 }
 
