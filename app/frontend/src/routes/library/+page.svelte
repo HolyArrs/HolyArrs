@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { emptySearchKey } from '#lib/discover/index.ts';
+	import { emptySearchKey } from '#lib/discover/index.ts'; import { startWidth } from '#lib/ui/box-width.ts';
+	import { innerWidth } from 'svelte/reactivity/window';
 	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibraryFolderRow, LibrarySortFilter, LibraryToolbar, folderChoicesFor, anchorOf, grow, lander, linkedPeople, listWaits, createLibraryMarks, rememberMine, remembersMine, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
@@ -11,7 +12,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { audienceOf } from '#lib/ui/title-status.ts';
 	import { densityLabels, loadDensity, loadPosterSize, posterLabels, saveDensity, savePosterSize, type Density, type PosterSize } from '#lib/ui/library-art.ts';
-	import { MoviePages, movieGridQuery, LibrarySelection, libraryIndexedSearch, gridWho, keptGrid, libraryGrid, libraryGridPath, createReloader, filters, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts } from '#lib/mediafiles/index.ts';
+	import { MoviePages, movieGridQuery, LibrarySelection, libraryIndexedSearch, settledSearch, gridWho, keptGrid, libraryGrid, libraryGridPath, createReloader, filters, matchesTitleQuery, ofKind, titleQuery, type Kind, readFilter, activeCount, filterCounts, loadColumns, loadSaved, saveSort, passes, saveColumns, saveSaved, sortTitles, sortsFor, startDir, chosenColumns, columnsFor, defaultSort, type Column, type FilterContext, type FilterState, type LibKind, type SavedFilter, type SortDir, type SortKey, detailLabels, loadPosterDetail, savePosterDetail, loadPosterDates, savePosterDates, type PosterDetail, rememberLibraryKind, partsNow, codecLabel, resolutionLabel, type CopySearchPreview, type CopySearchResult, statusCount, bulkSearchBody, folderFor, type BulkRemove, type RelinkResult, collectionTmdb, loadMissing, type MissingParts } from '#lib/mediafiles/index.ts';
 	import { episodeLabel, showProgress } from '#lib/shows/index.ts';
 	import { artistProgress, artistHref, UnmatchedMusicNote } from '#lib/music/index.ts';
 	import { DlFind, searchShortcut, dlTop } from '#lib/downloads/index.ts';
@@ -31,7 +32,7 @@
 	import type { TitleView } from '#lib/core/types.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { appLocale, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
-	import { shelfEntries, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
+	import { shelfKinds, readKind, readLibrarySort, readLibraryView, readMissing, libraryAddress, glidePosters, readCollections, missingToAdd, eachTitle, bulkReport as report, refreshTitle, relinkReport } from '#lib/mediafiles/index.ts';
 	const movies = new MoviePages(id => list?.topOf(id));
 	let otherTitles = $state.raw<TitleView[]>([]);
 	let loaded = $state(false);
@@ -96,7 +97,8 @@
 		for (const k of kind === 'artist' ? (['artist'] as const) : (['all', 'movie', 'show'] as const)) savedViews.set(`library.view.${k}`, v);
 	}
 
-	let listWidth = $state(1000);
+	// Sorted by name, the letter rail takes its strip beside the list from the first frame.
+	let listWidth = $state(startWidth(dlTop.collapsed) - untrack(() => (sort.key === 'name' && !groupSets ? 38 : 0)));
 	let columns = $state<Column[]>(columnsFor('movie'));
 	let cutIds = $state<string[]>([]);
 	$effect(() => {
@@ -135,6 +137,8 @@
 		savePosterDates(myId, posterDates);
 	}
 	const phone = $derived(listWidth < 640);
+	// With the tab bar at the bottom (up to 767 px) the top row is the phone one, so it stays one row.
+	const phoneBar = $derived(phone || (innerWidth.current ?? 1024) < 768);
 	let listEl = $state<HTMLElement | null>(null);
 	const sizeItems = $derived<MenuItem[]>(
 		view === 'posters'
@@ -180,13 +184,14 @@
 		const c = series.find((s) => s.id === id);
 		return c ? missingByTmdb.get(collectionTmdb(c)) : undefined;
 	};
+	const movieSearch = settledSearch(() => query);
 	const movieQuery = $derived.by(() => {
 		const grouped = groupSets && view !== 'posters';
 		const complete = grouped && missingMode === 'only' ? series.filter(c => {
 			const info = missingOfSet(c.id);
 			return info && !info.unread && info.parts.length === 0;
 		}).map(c => c.id) : [];
-		return movieGridQuery({ kind: 'movie', filter, q: query, sort, groupSets: grouped, missingMode }, complete);
+		return movieGridQuery({ kind: 'movie', filter, q: movieSearch.words, sort, groupSets: grouped, missingMode }, complete);
 	});
 	const keepOf = (id: number) => series.find((s) => s.id === id)?.keep_complete ?? false;
 	async function setKeepSet(id: number, on: boolean) {
@@ -223,6 +228,7 @@
 	// The Library has no top bar: its own row carries the search (as on Downloads). Ctrl K and "/" focus it.
 	const findWords = $derived(kind === 'movie' ? tr('library.page.findMovies') : kind === 'show' ? tr('library.page.findShows') : kind === 'artist' ? tr('library.page.findMusic') : tr('library.page.findLibrary'));
 	function setQ(v: string) {
+		movieSearch.typed();
 		q = v.slice(0, 256);
 		syncUrl();
 	}
@@ -249,12 +255,7 @@
 	});
 	// A plain /library link opens the kind used last (+page.ts).
 	$effect(() => rememberLibraryKind(kind));
-	// Phones have no side menu: the count is also the Movies / TV shows / Music switch, plus Stats for managers.
-	const shelfItems = $derived<MenuItem[]>(
-		shelfEntries({ on: (part) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false, kid: !!session.kid, manage: canManage }).map(
-			(e): MenuItem => ({ label: e.key === 'stats' ? tr('frame.nav.stats') : tr(`mediafiles.kinds.${e.key}`), checked: e.key === 'stats' ? false : kind === e.key, onselect: () => void goto(to(e.href)) })
-		)
-	);
+	const kinds = $derived(shelfKinds((part) => !partOff(part), !!session.kid));
 	let findOpen = $state(false);
 	let sortOpen = $state(false);
 	function setFilter(patch: Partial<FilterState>) {
@@ -725,11 +726,11 @@
 
 <div class="library" class:selecting>
 	<h1 class="sr-only">{kindTitle}</h1>
-	<LibraryToolbar {phone} {kind} {kindTitle} {loaded} {error} {countText} {shelfItems} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
+	<LibraryToolbar phone={phoneBar} wide={!phone} {kind} {loaded} {error} {countText} {kinds} sidebarCollapsed={dlTop.collapsed} {sortFilter} {view} {setView} {sizeItems} {posterSize} {density} {listWidth} {filtersOn} bind:sortOpen bind:findOpen {findWords} bind:q={() => q, (v) => { movieSearch.typed(); q = v; }} {syncUrl} {columns} {cutIds} {libKind} {setColumns} {canManage} shownCount={matched} {selecting} {startSelecting} {stopSelecting} {addItems} {musicFix} {leavingCount} deletedCount={!partOff('movies') || !partOff('shows') || !partOff('music') ? deletedCount : null}>
 		{#snippet sidebarButton()}<IconButton icon="sidebar" label={tr('library.page.showSidebar')} onclick={() => dlTop.toggle()} data-testid="library-side-btn" />{/snippet}
 		{#snippet find()}<DlFind bind:term={() => q, setQ} shown={matched} total={kindTotal} searchKey={dlTop.searchKey} placeholder={findWords} note={loaded && !error ? countText : ''} testid="library-find" />{/snippet}
 	</LibraryToolbar>
-	{#if phone}
+	{#if phoneBar}
 		<Sheet bind:open={sortOpen} title={tr('library.page.sortAndFilter')} placement="bottom">{@render sortFilter()}{#snippet footer()}{@render savedFilters(true)}{/snippet}</Sheet>
 	{/if}
 
@@ -771,7 +772,7 @@
 {#snippet musicFix()}{#if canManage && (kind === 'artist' || kind === 'all') && !partOff('music')}<UnmatchedMusicNote unmatched betterCount={kind === 'artist' ? betterCount : 0} searching={searchingAll} onfind={() => (setFilter({ status: 'better' }), missingDialog?.showModal())} />{/if}{/snippet}
 
 {#snippet sortFilter()}
-	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} subsTitles={kind==='movie'?canManage && !partOff('subtitles'):!!subsTitles} anyoneWatched={!!marks.anyone} loaded={loaded && (kind!=='movie' || !!movies.facets)} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
+	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} subsTitles={kind==='movie'?canManage && !partOff('subtitles'):!!subsTitles} anyoneWatched={!!marks.anyone} loaded={loaded && (kind!=='movie' || !!movies.facets)} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode phone={phoneBar} wide={!phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
 {/snippet}
 
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}

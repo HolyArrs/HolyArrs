@@ -61,7 +61,7 @@ type Approval struct {
 
 // FolderGrant is one approved folder: its real path and the device and
 // inode it had, checked again at every start, and what was mounted there
-// for a folder whose inode may change (see mountOf).
+// for a folder whose inode or device may change (see mountOf).
 type FolderGrant struct {
 	Path       string    `json:"path"`
 	Mode       string    `json:"mode"`
@@ -320,11 +320,12 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 		if err != nil {
 			return err
 		}
-		dev, ino, err := folderID(real)
+		g, err := chosenFolder(real)
 		if err != nil {
 			return fmt.Errorf("%w: %v", ErrFolderRefused, err)
 		}
-		grants[f.Name] = FolderGrant{Path: real, Mode: f.Mode, Dev: dev, Ino: ino, ApprovedAt: time.Now().UTC()}
+		g.Mode, g.ApprovedAt = f.Mode, time.Now().UTC()
+		grants[f.Name] = g
 	}
 	for name := range in.Folders {
 		found := false
@@ -459,16 +460,23 @@ func (e *Engine) writableFolders() ([]string, error) {
 	return out, nil
 }
 
+// onShare reports whether a recorded mount is an NFS or SMB share. The folder's
+// inode is still checked there, so a folder swapped for another is refused.
+func onShare(mount string) bool {
+	fstype, _, _ := strings.Cut(mount, " ")
+	return fstype == "nfs" || fstype == "nfs4" || fstype == "cifs" || fstype == "smb3"
+}
+
 // forgetMounts drops, before any plugin starts, the recorded mount of every
-// folder a plugin could swap. It stays dropped when that plugin is removed:
-// the swap may already have happened.
+// folder a plugin could swap, except on a share (see onShare). It stays
+// dropped when that plugin is removed: the swap may already have happened.
 func (e *Engine) forgetMounts() error {
 	writers, err := e.writableFolders()
 	if err != nil {
 		return err
 	}
 	return e.store.EditMounts(func(_, _ string, g FolderGrant) string {
-		if g.Mount != "" && othersWrite(g.Path, writers) {
+		if g.Mount != "" && !onShare(g.Mount) && othersWrite(g.Path, writers) {
 			return ""
 		}
 		return g.Mount
@@ -484,11 +492,15 @@ func (e *Engine) recordMounts(id string, fs []GrantedFolder) error {
 	}
 	return e.store.EditMounts(func(plugin, name string, g FolderGrant) string {
 		for _, f := range fs {
-			if plugin != id || name != f.Name || g.Mount != "" || othersWrite(g.Path, writers) {
+			if plugin != id || name != f.Name || g.Mount != "" {
+				continue
+			}
+			mount := mountOf(f.File, g.Path)
+			if !onShare(mount) && othersWrite(g.Path, writers) {
 				continue
 			}
 			if dev, ino, err := folderID(g.Path); err == nil && dev == g.Dev && ino == g.Ino {
-				return mountOf(f.File, g.Path)
+				return mount
 			}
 		}
 		return g.Mount
@@ -550,6 +562,9 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
+	for _, f := range folders {
+		logKept(f.File, a.Grants[f.Name])
+	}
 	if err := e.recordMounts(id, folders); err != nil {
 		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
 	}
@@ -729,33 +744,6 @@ func (e *Engine) DownloadTypes(id string) []string {
 		return nil
 	}
 	return m.DownloadTypes
-}
-
-// folderOf is FolderOf, or WritableFolderOf when writable is set.
-func (e *Engine) folderOf(id, file string, writable bool) (name, rel string, ok bool) {
-	if len(e.GrantedScopes(id)) == 0 {
-		return "", "", false
-	}
-	p, err := e.installed(id)
-	if err != nil {
-		return "", "", false
-	}
-	m := e.readManifest(id)
-	for _, g := range grantsFor(m, approvalFor(p, m)) {
-		if writable && g.Mode != FolderReadWrite {
-			continue
-		}
-		roots := []string{filepath.Clean(g.Path)}
-		if real, err := filepath.EvalSymlinks(g.Path); err == nil && real != roots[0] {
-			roots = append(roots, real)
-		}
-		for _, root := range roots {
-			if r, err := filepath.Rel(root, file); err == nil && filepath.IsLocal(r) {
-				return g.Name, filepath.ToSlash(r), true
-			}
-		}
-	}
-	return "", "", false
 }
 
 // GrantedFolders are the real folders the owner gave id, when its current

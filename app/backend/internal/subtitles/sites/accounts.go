@@ -418,6 +418,13 @@ type sdSub struct {
 	FullSeason  bool   `json:"full_season"`
 }
 
+// sdLink is the part of a link that names the subtitle. What follows a "?" can
+// change while the subtitle stays the same; Download adds what the site needs.
+func sdLink(link string) string {
+	link, _, _ = strings.Cut(link, "?")
+	return link
+}
+
 func (s *subdl) Search(ctx context.Context, q Query) ([]Candidate, error) {
 	var langs, codes []string
 	for _, l := range q.Languages {
@@ -520,6 +527,7 @@ func (s *subdl) Search(ctx context.Context, q Query) ([]Candidate, error) {
 	out := make([]Candidate, 0, len(subs))
 	seen := map[string]bool{}
 	for _, x := range subs {
+		x.URL = sdLink(x.URL)
 		if seen[x.URL] {
 			continue
 		}
@@ -551,16 +559,18 @@ func (s *subdl) Search(ctx context.Context, q Query) ([]Candidate, error) {
 }
 
 func (s *subdl) Download(ctx context.Context, c Candidate) ([]byte, error) {
-	if !strings.HasPrefix(c.Link, "/") || strings.HasPrefix(c.Link, "//") {
+	link := sdLink(c.Link)
+	if !strings.HasPrefix(link, "/") || strings.HasPrefix(link, "//") {
 		return nil, &Error{Kind: KindUnreadable, Msg: "the site sent a link HolyArrs cannot follow"}
 	}
+	account := url.Values{"api_key": {s.c.cfg.Key}}.Encode()
 	if strings.EqualFold(s.c.base.Host, "api.subdl.com") {
-		return s.c.fetch(ctx, subdlDownloadHost+c.Link, maxDownloadBody)
+		return s.c.fetch(ctx, subdlDownloadHost+link+"?"+account, maxDownloadBody)
 	}
 	// On our own server, as in tests and the lab, the zip sits on the same host
 	// beside the API path.
 	u := *s.c.base
-	u.Path, u.RawQuery = strings.TrimSuffix(strings.TrimRight(u.Path, "/"), "/api/v1")+c.Link, ""
+	u.Path, u.RawQuery = strings.TrimSuffix(strings.TrimRight(u.Path, "/"), "/api/v1")+link, account
 	return s.c.do(ctx, http.MethodGet, u.String(), nil, nil, "", maxDownloadBody, false)
 }
 

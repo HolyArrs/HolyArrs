@@ -1,4 +1,4 @@
-import { statesToFill, totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
+import { totalCounts, alsoDeclined, approverCounts, approverSort, approverTab, askMoments, askTab, askTabs, askedBy, firstTab, libraryMoments, momentWords, tabCounts, limitLine, limitLines, limitSummary, names, waitWords } from './ask-words.ts';
 import type { AskKindLimit, AskLimit } from './types.ts';
 import { describe, expect, it } from 'vitest';
 import type { AskState } from '../core/types.ts';
@@ -147,19 +147,5 @@ describe('totalCounts', () => {
 	it('reads an older server without upcoming as none', () => {
 		const { upcoming: _, ...old } = c(1, 2, 3, 0);
 		expect(totalCounts(old, c(1, 2, 3, 0), c(1, 2, 3, 0))).toEqual(c(1, 2, 3, 0));
-	});
-});
-
-describe('statesToFill', () => {
-	it('reads a tab the server counts requests in when the list has none of them', () => {
-		const listed = [{ state: 'approved' as const }, { state: 'asked' as const }];
-		expect(statesToFill('done', 250, listed)).toEqual(['available', 'turned_down']);
-		expect(statesToFill('done', 0, listed)).toEqual([]);
-		expect(statesToFill('processing', 254, listed)).toEqual([]);
-	});
-	it('reads approved requests for Upcoming when none listed is upcoming', () => {
-		const listed = [{ state: 'approved' as const, step: { kind: 'waiting' as const } }];
-		expect(statesToFill('upcoming', 3, listed)).toEqual(['approved']);
-		expect(statesToFill('upcoming', 3, [{ state: 'approved' as const, step: { kind: 'not_out' as const } }])).toEqual([]);
 	});
 });

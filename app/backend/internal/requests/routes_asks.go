@@ -2,6 +2,7 @@ package requests
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"log"
 	"net/http"
@@ -35,7 +36,14 @@ type AskHandlers struct {
 	Progress func(ctx context.Context, downloadIDs []int64) (*domain.DownloadProgress, error)
 	// MusicError and ShowError answer the music and show refusals.
 	MusicError, ShowError func(w http.ResponseWriter, err error)
+
+	askBurstLimit webserver.MinuteLimit // each person's asks (asksPerMinute)
 }
+
+// asksPerMinute is how many asks one person may send in a minute. Requesting
+// everything on a page sends one ask per title, one after the other, so it is
+// far above what a page sends; it only slows a script gone wrong.
+const asksPerMinute = 120
 
 // Routes registers the ask routes.
 func (h *AskHandlers) Routes(m *http.ServeMux) {
@@ -185,10 +193,8 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	// Upcoming is counted over every approved ask, so each needs its step,
-	// not only the ones on the page sent.
+	// The totals of everything the person may see, whatever the list cuts to. Upcoming needs every approved ask's step.
 	h.Svc.AddSteps(r.Context(), vs, mayApprove(r))
-	// The totals of everything the person may see, whatever the list cuts to.
 	counts := map[string]int{"pending": 0, "upcoming": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
 	for _, v := range vs {
 		switch {
@@ -261,6 +267,12 @@ func (h *AskHandlers) answerAsk(w http.ResponseWriter, r *http.Request, code int
 }
 
 func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
+	// People who approve have no limit, as they have no weekly one.
+	if p := h.Person(r); !p.NoLimit && !h.askBurstLimit.Allow(strconv.FormatInt(p.UserID, 10), asksPerMinute, time.Now()) {
+		w.Header().Set("Retry-After", "60")
+		webserver.Fail(w, http.StatusTooManyRequests, "too many tries; wait a minute and try again")
+		return
+	}
 	var body struct {
 		ID      string `json:"id"`      // "tmdb:693134"; for a show also tvdb:, tvmaze:, imdb:; for an artist mbid:
 		Kind    string `json:"kind"`    // movie (default), show or artist
@@ -657,6 +669,20 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		webserver.Fail(w, http.StatusNotFound, "no such user")
 		return
+	}
+	// An admin's own and another admin's or the owner's values are the
+	// owner's to change, as on the People page.
+	if who, ok := webserver.From(r.Context()); ok && who.Role != webserver.RoleOwner {
+		var role string
+		err := h.Store.Read().QueryRowContext(r.Context(), userRoleSQL, id).Scan(&role)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		if err == nil && role != webserver.RoleMember {
+			webserver.Fail(w, http.StatusForbidden, "only the owner can change an admin")
+			return
+		}
 	}
 	var body struct {
 		PersonLimit

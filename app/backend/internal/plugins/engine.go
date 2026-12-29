@@ -83,8 +83,13 @@ type Engine struct {
 	Proxy         *Proxy
 	// HTTP fetches lists and files; nil uses a client with a timeout.
 	HTTP *http.Client
+	// agent, when set, is the User-Agent of this engine's fetches.
+	agent string
 	// BlockEvery is the blocklist check interval; 0 means DefaultBlockEvery.
 	BlockEvery time.Duration
+	// FolderEvery is how often a missing folder is looked for again; 0 means
+	// DefaultFolderEvery.
+	FolderEvery time.Duration
 	// Replay lists the history events of the given plugin event names with
 	// an id above after, oldest first, at most limit (catch-up after a
 	// stop); LastEventID is the newest history id. Either may be nil.
@@ -96,6 +101,8 @@ type Engine struct {
 	Forwards func(id string) bool
 	// Revoke ends what a start was handed (its API token); may be nil.
 	Revoke func(id string)
+	// Removed is told once id is deleted, so nothing keeps naming it; may be nil.
+	Removed func(id string)
 	// Token hands a start its API token and the app address, for its scopes.
 	Token func(id string, scopes []string) []string
 	// AppVersion is this app's version; a plugin whose min_app_version is

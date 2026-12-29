@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: kārtīgākas tālruņa lapas, drošāka izpakošana.** Spraudņu pogas, kārtošanas pogas, mūzikas saraksts un Izpētes treileris labāk der tālrunī, un lejupielādes pirms izpakošanas gaida brīvu vietu. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.23: AI lietotnes labāk lasa jūsu kalendāru.** Importējot tiek izlaisti nosaukumi, kuru disks nav pievienots, pievienots izpildītājs izmanto jau esošo mapi, un viens dīvains nosaukums vairs nepaslēpj indeksētāja rezultātus. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >

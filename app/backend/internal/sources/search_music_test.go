@@ -408,10 +408,10 @@ func TestAlbumSearch_HeldThenChosenAndPicksLimit(t *testing.T) {
 	exec(t, g.fixture, `INSERT INTO releases (created_at, created_by, updated_at, updated_by, source_id, name, link_ref, protocol, size, flags, parsed, matched_slot_ids, verdict, found_by, state)
 		VALUES (strftime('%Y-%m-%dT%H:%M:%fZ','now'), '{}', strftime('%Y-%m-%dT%H:%M:%fZ','now'), '{}', ?, 'x', 'http://x', 'torrent', 1, '[]', '{}', '[]', '{}', 'auto_search', 'chosen')`, g.srcID)
 	g.albumJob(t, &Searcher{Store: g.s}, lta, nil)
-	if st := g.state(t, ltaTracks[0]); st != mediafiles.SlotWanted {
+	if st := g.state(t, ltaTracks[0]); st != mediafiles.SlotHeld {
 		t.Fatalf("picked past the Source limit: %s", st)
 	}
-	if r := relByName(t, g.fixture, flac); !hasCode(r, "rank.source_limit") {
+	if r := relByName(t, g.fixture, flac); !hasCode(r, "wait.source_limit") {
 		t.Fatalf("limit not said: %v", reasonCodes(r))
 	}
 }

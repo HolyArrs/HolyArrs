@@ -28,6 +28,9 @@ func (r *run) fourKDryWords(kind string, fk *FourKPlan) string {
 	if r.left[lib] {
 		return "; its 4K copy is left out: " + filepath.ToSlash(lib) + " is set to \"Don't bring them\""
 	}
+	if why := r.fourKAway(lfID, lib, fk); why != "" {
+		return "; its 4K copy will not be brought: " + why
+	}
 	if lfID == 0 && !slices.Contains(r.coming[kind], lib) {
 		return "; its 4K copy will not be brought: its Library folder " + fk.Library + " is not on this server"
 	}
@@ -228,6 +231,9 @@ func (r *run) recordQualities(id int64, t *TitlePlan) int {
 	}
 	n := 0
 	main, fourK := r.copyVersions(id, t)
+	if r.idChanged(t) && r.versionIn(id, t.FourK.Library, t.FourK.Folder) == 0 {
+		fourK = 0 // the 4K copy here is the other entry's
+	}
 	if main != 0 {
 		m, _ := r.m.Library.SetVersionRecordedFiles(r.ctx, id, main, t.Qualities, t.Releases, r.by)
 		n += m
@@ -278,6 +284,9 @@ func (r *run) addFourK(titleID int64, fk *FourKPlan) string {
 		return "; its 4K copy was left out: " + filepath.ToSlash(lib) + " is set to \"Don't bring them\""
 	}
 	lfID := r.folderAt(lib)
+	if why := r.fourKAway(lfID, lib, fk); why != "" {
+		return "; its 4K copy was not brought: " + why
+	}
 	if lfID == 0 {
 		return "; its 4K copy was not brought: its Library folder " + fk.Library + " is not on this server"
 	}
@@ -462,9 +471,13 @@ func recordedFile(lib, folder string, names []string) string {
 func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	d := ""
 	if !r.dry {
+		// Files are placed before their quality is written: writing it
+		// marks a file as touched, and a touched file is not corrected.
+		placed := r.placeWaiting(id, t)
 		if n := r.recordQualities(id, t); n > 0 {
 			d = "; the quality or release of " + strconv.Itoa(n) + " files was updated"
 		}
+		d += placed
 	}
 	if t.FourK == nil {
 		return d
@@ -508,7 +521,8 @@ func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	}
 	note, kept := r.keepForFourK(id, t, fk, other)
 	if t.Kind == "show" && other == "" {
-		_ = r.applyFourKShowKeep(id, fk)
+		off, _ := r.offHere(id, fk.numbering, fk.EpisodesOff)
+		_ = r.applyFourKShowKeep(id, fk, off)
 	}
 	if kept {
 		note = fourKOnlyKept

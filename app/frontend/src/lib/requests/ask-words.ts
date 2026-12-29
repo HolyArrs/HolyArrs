@@ -182,13 +182,6 @@ export function totalCounts(server: ServerCounts, viewed: Counts, listed: Counts
 	return { pending: at('pending'), upcoming: at('upcoming'), processing: at('processing'), done: at('done'), failed: at('failed') };
 }
 
-const TAB_STATES: Record<ApproverTab, Ask['state'][]> = { pending: ['asked'], upcoming: ['approved'], processing: ['approved'], done: ['available', 'turned_down'] };
-
-/** The request states to read for a tab that the server says holds requests (`total`) but none of which the list read carries; none when the tab already shows some. */
-export function statesToFill(tab: ApproverTab, total: number, listed: Pick<Ask, 'state' | 'step'>[]): Ask['state'][] {
-	return total > 0 && !listed.some((a) => approverTab(a) === tab) ? TAB_STATES[tab] : [];
-}
-
 const when = (iso?: string) => (iso ? Date.parse(iso) || 0 : 0);
 
 /** Orders one approver tab: Pending newest ask first; Upcoming soonest out first, those with no date last; Processing failed first, then newest approved; Done newest decision first. */

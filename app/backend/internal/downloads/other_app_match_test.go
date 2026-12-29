@@ -96,6 +96,13 @@ func TestUsenetOtherCategoriesNotMatched(t *testing.T) {
 		t.Fatalf("brief: matches %v counts %v", got.Matches, got.Counts)
 	}
 
+	// One the person left in its app is not asked about (#3360).
+	exec41(t, x.s, `INSERT INTO dl_items (downloader_id, key, category, last_change_at, hidden_at) SELECT downloader_id, key, category, 't', 't' FROM dl_match_queue WHERE name = 'sabnzbd_nzo_b'`)
+	if err := json.Unmarshal(do(t, "GET", x.srv.URL+"/api/v1/downloads/matches", "", 200), &got); err != nil || len(got.Matches) != 0 || got.Counts[LinkUnsure] != 0 {
+		t.Fatalf("left there: matches %v counts %v %v", got.Matches, got.Counts, err)
+	}
+	exec41(t, x.s, `DELETE FROM dl_items WHERE hidden_at = 't'`)
+
 	// Match now looks at them again (the categories may have changed).
 	exec41(t, x.s, `INSERT INTO dl_match_queue (downloader_id, key, name, category, priority, next_try_at, outcome) VALUES (?, 'x', 'x', 'tv', 0, '', ?)`, sab, matchOtherApp)
 	if n := x.dl.Rematch(ctx); n != 1 {

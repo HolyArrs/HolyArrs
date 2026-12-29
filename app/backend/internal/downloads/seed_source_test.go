@@ -60,6 +60,14 @@ func TestGoalOfPicksPackMinutes(t *testing.T) {
 	if got := goalOf(&domain.SourceSeedGoal{Minutes: &one}, true); *got.Minutes != 60 {
 		t.Fatalf("pack without pack minutes uses minutes: %+v", got)
 	}
+	pr := 3.0
+	packs := &domain.SourceSeedGoal{Ratio: &r, PackRatio: &pr}
+	if *goalOf(packs, false).Ratio != 1.5 || *goalOf(packs, true).Ratio != 3 {
+		t.Fatal("a pack must use the pack ratio, and only a pack")
+	}
+	if goalOf(&domain.SourceSeedGoal{PackRatio: &pr}, false) != nil {
+		t.Fatal("a goal for packs alone must leave single files the Downloader's goal")
+	}
 	if goalOf(nil, true) != nil || goalOf(&domain.SourceSeedGoal{}, false) != nil {
 		t.Fatal("empty goal must be nil")
 	}
@@ -155,7 +163,7 @@ type transmissionGoalEngine struct {
 	err   error
 }
 
-func (e *transmissionGoalEngine) setSeedGoal(_ context.Context, id string, g domain.SeedGoal) error {
+func (e *transmissionGoalEngine) SetSeedGoal(_ context.Context, id string, g domain.SeedGoal) error {
 	e.calls = append(e.calls, transmissionGoalCall{id: id, g: g})
 	return e.err
 }
@@ -202,7 +210,7 @@ func (c *captureAddEngine) Add(_ context.Context, r AddRequest) (string, error) 
 func TestSendPassesSourceSeedGoal(t *testing.T) {
 	w, m, id, eng := seededDownload(t, "qbittorrent", `{}`, Job{Detail: "uploading"})
 	d := w.download(t, id)
-	sourceGoal(t, w, `{"ratio":2.5,"minutes":120,"pack_minutes":720}`)
+	sourceGoal(t, w, `{"ratio":1,"minutes":120,"pack_minutes":720,"pack_ratio":2.5}`)
 	if err := execSQL(w, fmt.Sprintf(`UPDATE releases SET name = 'Show.Name.S01.1080p.WEB-DL-GRP', link_ref = 'magnet:?xt=urn:btih:%s' WHERE id = %d`, strings.Repeat("b", 40), *d.ReleaseID)); err != nil {
 		t.Fatal(err)
 	}
