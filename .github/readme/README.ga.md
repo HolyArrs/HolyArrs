@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Urraitheoirí"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: fágann iompórtáil fillteáin ealaíontóra do chomhaid cheoil mar atá.** Taispeántar comhaid a scrios tú de láimh mar chomhaid atá ar iarraidh agus is féidir iad a lorg arís, aimsíonn an cuardach níos mó eipeasóidí anime, agus fanann an dara cóip de scannán leis an teideal ceart. [Féach cad atá nua](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: aithnítear cláir a bhfuil an t-ainm céanna orthu óna chéile.** Fanann scannán a thagann ina dhá chomhad ar an leathanach Le scrúdú seachas dul isteach ina leath, baintear íoslódálacha ó fhorlíontáin tar éis iompórtála, agus tá an chuma chéanna ar gach leathanach Socruithe. [Féach cad atá nua](https://holyarrs.com/whats-new/)
 
 > Gach póstaer, tréiléar agus scór i do HolyArrs, tagann sé ó fhreastalaí atá á rith agam féin agus a n-íocaim féin as, ionas go bhfanfaidh sé saor in aisce do chách. Má chuir HolyArrs beagán feabhais ar an oíche scannán agat, is iad na hurraitheoirí a choinníonn na soilse ar lasadh dúinn uile 💛
 >

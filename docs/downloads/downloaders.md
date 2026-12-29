@@ -104,6 +104,10 @@ For qBittorrent these sit under **More options**.
 
 HolyArrs files its downloads under this category and only follows that category.
 
+Movies, shows and music can each have their own category. Leave one empty and HolyArrs takes a category your client already has that fits, such as `tv` or `radarr`.
+
+If Sonarr, Radarr or Lidarr still use that torrent client, turn on **Show only HolyArrs items**. HolyArrs then takes none by itself: an empty one uses the main category, and you can still choose others. Categories already filled in stay when you turn it on, so check that none of them belongs to another app. SABnzbd and NZBGet do not have this switch: there, choose categories those apps do not use.
+
 | App | How the category works |
 |---|---|
 | qBittorrent | Made for you if missing |
@@ -132,6 +136,8 @@ Fill **Downloader's path** and **HolyArrs' path** under **Different folder names
 
 The better fix is one shared parent folder mounted at the same path in both containers. See [Folders](../../start/folders/).
 
+HolyArrs reads a finished download's folder only inside its save folder (`HOLYARRS_SAVE_PATH`) or a path pair. A download that is one single file can also be imported from elsewhere when both apps see it at the same path. When a download's folder is saved anywhere else that HolyArrs can see, its card in Needs a decision names a folder: add a path pair for it or for a folder above it, with the same path on both sides when both apps see it there. For a SABnzbd or NZBGet without path pairs, **Test** can add it for you. HolyArrs then imports the downloads that waited for it; **Import again** on the card tries one yourself.
+
 ### Reach the local network
 
 On by default, since Downloaders usually run at home. Turn it off for a Downloader on the internet.
@@ -139,6 +145,14 @@ On by default, since Downloaders usually run at home. Turn it off for a Download
 ### HolyArrs can change this Downloader
 
 Off means new downloads still go there, but HolyArrs never pauses, changes or removes anything already in it. Use it for a Downloader you share with other apps.
+
+### Remove after import
+
+For SABnzbd, NZBGet and plugins with their own download type, such as Soulseek, and on by default. Once a download HolyArrs sent is fully imported, HolyArrs removes the job and its files from the Downloader. Your Library copy stays. Files the import left out, such as a bonus track or a cover, go too. If an album still misses a track and HolyArrs could not tell what one of the music files is, the download stays and History says so: match the file by hand, then remove the download yourself.
+
+A plugin's files stay when your Library folder is inside the download (or the download is inside your Library), when the download is a whole save folder, or when another download in the same plugin uses them. Nothing is removed while a path pair has **Place a link instead of copying** ticked. A plugin that cannot delete files keeps the job, and History shows its reason.
+
+This choice needs **HolyArrs can change this Downloader** on.
 
 ### Remove after seeding
 

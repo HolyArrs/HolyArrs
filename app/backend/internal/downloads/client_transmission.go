@@ -30,6 +30,9 @@ var transmissionNames = map[string]string{
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
 	"isFinished": "is_finished", "fileStats": "file_stats", "errorString": "error_string", "recheckProgress": "recheck_progress",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
+	"clientName": "client_name", "rateToClient": "rate_to_client", "rateToPeer": "rate_to_peer", "trackerStats": "tracker_stats",
+	"announceState": "announce_state", "hasAnnounced": "has_announced", "lastAnnounceSucceeded": "last_announce_succeeded", "lastAnnounceTimedOut": "last_announce_timed_out",
+	"lastAnnounceResult": "last_announce_result", "nextAnnounceTime": "next_announce_time", "seederCount": "seeder_count", "leecherCount": "leecher_count",
 	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 }
 
@@ -41,7 +44,8 @@ type Transmission struct {
 	session          string
 	modern           bool
 	category         string
-	others           []string // more categories that are also ours
+	others           []string                                    // more categories that are also ours
+	sentWith         func(ctx context.Context, id string) string // the category HolyArrs sent one torrent with
 }
 
 type transmissionRefusedError struct{ error }
@@ -141,7 +145,10 @@ func (tr *Transmission) ListAll(ctx context.Context) ([]Job, error) {
 // Get returns the torrent with the given id.
 func (tr *Transmission) Get(ctx context.Context, id string) (Job, error) {
 	j, err := tr.get(ctx, id, tr.category)
-	for _, c := range tr.others {
+	if !errors.Is(err, errTransmissionForeign) {
+		return j, err
+	}
+	for _, c := range oursFor(ctx, tr.sentWith, id, tr.category, tr.others)[1:] {
 		if !errors.Is(err, errTransmissionForeign) {
 			break
 		}
@@ -169,6 +176,10 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		return job.ID, nil
 	}
+	// A Release without a hash takes the magnet's own, as Deluge does.
+	if id == "" {
+		id, _ = magnetHash(r.URL)
+	}
 	if r.Skip[id] {
 		return "", errors.New("the torrent belongs to another download")
 	}
@@ -193,7 +204,9 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", errors.New("invalid torrent address")
 	}
 	if u.Scheme == "magnet" {
-		if id == "" || !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
+		// A magnet may spell the same hash in base32, so the decoded hash counts too.
+		h, _ := magnetHash(r.URL)
+		if id == "" || h != id && !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
 			return "", errors.New("the magnet needs its matching info hash")
 		}
 		a["filename"] = r.URL

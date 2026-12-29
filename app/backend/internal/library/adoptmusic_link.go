@@ -133,7 +133,7 @@ func (s *Service) linkAlbumFolder(ctx context.Context, partID int64, folder stri
 	if len(files) == 0 {
 		return out, nil
 	}
-	mapped, _ := mapTrackFiles(lf.Path, files, tracks, ns)
+	mapped, _ := mapTrackFiles(lf.Path, t.Name, files, tracks, ns)
 	if dry {
 		for _, f := range mapped {
 			if f.slot != 0 {
@@ -259,6 +259,9 @@ func albumFolderTracks(ctx context.Context, db Reader, partID, versionID int64) 
 		}
 		if it.Name != nil {
 			tr.Name = *it.Name
+		}
+		if it.RecordingID != nil {
+			tr.RecordingID = *it.RecordingID
 		}
 		slotID, err := mediafiles.SlotIDOfItem(ctx, db, it.ID, versionID)
 		if err != nil {

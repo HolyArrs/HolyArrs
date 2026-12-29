@@ -133,7 +133,7 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 
 | Setting | What it does | Default | Change it when |
 | --- | --- | --- | --- |
-| Titles to search each night | Longest unsearched first, 0 to 500. 0 turns it off. | 20 | Your Indexers limit searches, or you have a large backlog. |
+| Titles to search each night | Longest unsearched first, 0 to 500. 0 turns it off. An album or season counts once, however much of it is missing. | 20 | Your Indexers limit searches, or you have a large backlog. |
 | Also find better copies each night | The nightly search also covers titles below Good enough. | Off | You want upgrades without waiting for feeds. |
 | Check Indexer feeds every (minutes) | 10 to 120. 0 turns them off. | 15 | An Indexer limits requests. |
 | Turn down Releases posted before release | The early check. | On | Rarely. |

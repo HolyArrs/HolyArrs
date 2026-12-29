@@ -5482,7 +5482,7 @@
             "type": "boolean"
           },
           "missing_search_count": {
-            "description": "Slots looked for in the daily missing search, oldest searched first; 0 is off, at most 500 (default 20).",
+            "description": "Searches the daily missing search queues, oldest searched first; an album or season counts once. 0 is off, at most 500 (default 20).",
             "type": "integer"
           },
           "missing_search_music": {
@@ -5569,6 +5569,25 @@
           },
           "number": {
             "type": "integer"
+          },
+          "other_names": {
+            "description": "Names a person says releases give the season.",
+            "items": {
+              "properties": {
+                "first": {
+                  "description": "The number the season's first episode has after the name, when not 1.",
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -10350,6 +10369,16 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Allow an AI app that is signing in",
@@ -10427,6 +10456,16 @@
         "responses": {
           "204": {
             "description": "Removed."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A key of someone who is not the owner or an admin cannot remove an app sign-in."
           },
           "404": {
             "description": "No such app sign-in."
@@ -11089,8 +11128,18 @@
     },
     "/api/v1/auth/keys": {
       "get": {
-        "description": "Your API keys (the owner sees all), shown by label, last four characters and scopes.",
+        "description": "Your API keys (the owner sees all), shown by label, last four characters and scopes. In the owner's list, owner names the person who holds each key that is not the owner's own. App sign-ins and the caller's own calendar link are not listed; the owner sees everyone else's.",
         "operationId": "listKeys",
+        "parameters": [
+          {
+            "description": "1: only the caller's own keys, also for the owner (My account).",
+            "in": "query",
+            "name": "mine",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -11108,11 +11157,11 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403.",
+        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403. The per-person limit defaults to 50 keys (HOLYARRS_API_KEY_LIMIT). App sign-ins and the calendar link do not count. A key makes no key unless its person is the owner or an admin.",
         "operationId": "makeKey",
         "requestBody": {
           "content": {
@@ -11122,18 +11171,45 @@
                   "label": {
                     "type": "string"
                   },
-                  "scopes": {
-                    "description": "What the key may call: all (every route but the controls; the default) and control (the controls). A key cannot make a key with a scope it does not hold; only the owner and admins may give control.",
+                  "mcp_groups": {
+                    "description": "AI keys only. Omit to use the default groups or send an empty list to select none.",
                     "items": {
                       "enum": [
+                        "see",
+                        "add",
+                        "control",
+                        "settings",
+                        "delete",
+                        "admin",
+                        "approve",
+                        "plugins"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "scopes": {
+                    "description": "Defaults to all (read, write and admin). Only the owner and admins may give control. AI keys require settings permission and use mcp alone. A key cannot grant a scope it does not hold.",
+                    "items": {
+                      "enum": [
+                        "health_read",
+                        "metrics_read",
+                        "calendar_read",
+                        "read",
+                        "write",
+                        "admin",
+                        "control",
                         "all",
-                        "control"
+                        "mcp"
                       ],
                       "type": "string"
                     },
                     "type": "array"
                   }
                 },
+                "required": [
+                  "label"
+                ],
                 "type": "object"
               }
             }
@@ -11169,7 +11245,17 @@
                 }
               }
             },
-            "description": "A scope the caller may not give."
+            "description": "A scope the caller may not give, a key of someone who is not the owner or an admin, an AI key (mcp) without the settings permission, or not a password sign-in."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Make an API key",
@@ -11177,13 +11263,13 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/auth/keys/{id}": {
       "delete": {
-        "description": "Remove an API key.",
+        "description": "Remove an API key. Each person reaches only their own keys; the owner reaches every key. A key revokes no key unless its person is the owner or an admin.",
         "operationId": "deleteKey",
         "parameters": [
           {
@@ -11201,6 +11287,16 @@
           "204": {
             "description": "Done, no body."
           },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A key of someone who is not the owner or an admin, or not a password sign-in."
+          },
           "404": {
             "content": {
               "application/json": {
@@ -11217,11 +11313,11 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       },
       "put": {
-        "description": "Owner or admin, signed in: set an AI (mcp) key's mcp_groups. Admins reach only their own keys. Scopes stay fixed.",
+        "description": "Signed in, not with a key, and with the settings permission: set an AI (mcp) key's mcp_groups. Each person reaches only their own keys; the owner reaches every key. Scopes stay fixed.",
         "operationId": "editKey",
         "parameters": [
           {
@@ -11250,7 +11346,8 @@
                         "settings",
                         "delete",
                         "admin",
-                        "approve"
+                        "approve",
+                        "plugins"
                       ],
                       "type": "string"
                     },
@@ -11274,7 +11371,7 @@
             "description": "Unknown group, or not an AI key."
           },
           "403": {
-            "description": "Not the owner or an admin, or called with a key."
+            "description": "Called with a key, without the settings permission, or not a password sign-in."
           },
           "404": {
             "description": "No such key."
@@ -11285,7 +11382,7 @@
           "API keys"
         ],
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "settings",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "admin"
       }
     },
@@ -32378,7 +32475,7 @@
     },
     "/api/v1/search/better": {
       "post": {
-        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot whose copy is below Good enough, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchBetter",
         "requestBody": {
           "content": {
@@ -32452,7 +32549,7 @@
     },
     "/api/v1/search/missing": {
       "post": {
-        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) a run, spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
+        "description": "Queues one Job that searches every Slot still missing, oldest searched first, up to bulk_search_cap (default 500) searches a run (an album or season counts once), spaced a little apart. Slots not out yet and busy Slots are skipped while bulk searches respect the Release gate. Send {\"kind\": \"movie\", \"show\" or \"artist\"} to search only that kind; it is its own Job. Add {\"library_folder_id\": <id>} to search only the Versions in that Library folder.",
         "operationId": "searchMissing",
         "requestBody": {
           "content": {
@@ -34247,7 +34344,7 @@
         "x-holyarrs-scope": "read"
       },
       "put": {
-        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 Slots a day; the show choices. Fields left out keep their value.",
+        "description": "Feed check 0 (off) or 10 to 120 minutes; missing search 0 (off) to 500 searches a day; the show choices. Fields left out keep their value.",
         "operationId": "putSearchSettings",
         "requestBody": {
           "content": {
@@ -41608,7 +41705,7 @@
     },
     "/api/v1/titles/{id}/seasons/{number}": {
       "put": {
-        "description": "Switches Keep up to date for the season and every episode in it.",
+        "description": "Switches Keep up to date for the season and every episode in it, sets the other names releases give the season, or both.",
         "operationId": "setSeason",
         "parameters": [
           {
@@ -41638,11 +41735,29 @@
                 "properties": {
                   "keep_up_to_date": {
                     "type": "boolean"
+                  },
+                  "other_names": {
+                    "description": "Up to 3 names releases give the season, such as an arc; an empty list removes them.",
+                    "items": {
+                      "properties": {
+                        "first": {
+                          "description": "The number the season's first episode has after the name, when not 1.",
+                          "maximum": 999,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
                   }
                 },
-                "required": [
-                  "keep_up_to_date"
-                ],
                 "type": "object"
               }
             }
@@ -41668,7 +41783,7 @@
                 }
               }
             },
-            "description": "No keep_up_to_date."
+            "description": "Neither keep_up_to_date nor other_names, or a name that can't be used."
           },
           "404": {
             "content": {

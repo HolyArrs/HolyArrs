@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzorji"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: uvoz mape izvajalca pusti tvoje glasbene datoteke pri miru.** Datoteke, ki si jih izbrisal ročno, so prikazane kot manjkajoče in jih lahko spet poiščeš, iskanje najde več epizod animejev, druga kopija filma pa ostane pri pravem naslovu. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: serije z enakim imenom se zdaj ločijo med sabo.** Film v dveh datotekah počaka na strani Pregled, namesto da bi se uvozil le na pol, prenosi iz vtičnikov se po uvozu odstranijo, vse strani v Nastavitvah pa imajo enak videz. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
 
 > Vsak plakat, napovednik in ocena v tvojem HolyArrsu prihaja s strežnika, ki ga sam vzdržujem in plačujem, da ostane brezplačen za vse. Če ti je HolyArrs vsaj malo polepšal filmski večer, sponzorstvo vsem nam prižge luči 💛
 >

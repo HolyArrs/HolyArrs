@@ -12,7 +12,7 @@ import (
 
 // artwork serves a stored Library picture (discover.LibraryArtwork).
 func (a *handlers) artwork(w http.ResponseWriter, r *http.Request) {
-	discover.LibraryArtwork(w, r, a.s.Library.Artwork)
+	discover.LibraryArtwork(w, r, a.s.Library, &a.artMisses)
 }
 
 // tmdbArtwork serves a TMDB picture through the artwork cache (discover.TMDBArtwork).

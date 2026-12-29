@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: sanatçı klasörü içe aktarınca müzik dosyalarınıza dokunulmuyor.** Elle sildiğiniz dosyalar eksik görünüyor ve yeniden aratılabiliyor, arama daha fazla anime bölümü buluyor, bir filmin ikinci kopyası da doğru başlıkta kalıyor. [Yenilikler](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: aynı adlı diziler artık birbirinden ayrılıyor.** İki dosya halinde gelen film yarım eklenmek yerine Gözden geçir sayfasında bekliyor, pluginlerin indirmeleri içe aktarmadan sonra kaldırılıyor ve tüm Ayarlar sayfaları aynı görünümde. [Yenilikler](https://holyarrs.com/whats-new/)
 
 > HolyArrs'ındaki her afiş, fragman ve puan, kendim çalıştırıp ödediğim bir sunucudan geliyor; böylece herkes için ücretsiz kalıyor. HolyArrs film gecene biraz güzellik kattıysa, sponsor olmak hepimiz için ışıkları açık tutar 💛
 >

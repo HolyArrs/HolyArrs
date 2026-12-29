@@ -33,7 +33,7 @@ func NameImports(release string, size int64, ti mediafiles.Title, others []media
 // FRENCH"). A name in no other language may be another work ("RiffTrax ...").
 // The file has to be named like the release or name nothing, and neither it,
 // its folder nor the release may name another movie of the library.
-func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool {
+func (t Target) vouched(c Candidate, p releasename.Result, ref mediafiles.TitleRef, names []string) bool {
 	if !t.byHand && !t.byID || p.IsShow() {
 		return false
 	}
@@ -47,10 +47,14 @@ func (t Target) vouched(c Candidate, p releasename.Result, names []string) bool 
 	}
 	folder := filepath.Base(filepath.Dir(c.Path))
 	if releasename.CleanName(p.Title.Value) != releasename.CleanName(rp.Title.Value) &&
-		(!namesNothing(p.Title.Value, t.ReleaseName) || namesOther(folder, releasename.Parse(folder, releasename.Hints{}), t.Others)) {
+		(!namesNothing(p.Title.Value, t.ReleaseName) || namesOther(folder, releasename.Parse(folder, releasename.Hints{}), ref, t.Others)) {
 		return false
 	}
-	return !namesOther(c.Path, p, t.Others) && mediafiles.MatchTitle(rp, t.Others).Title == nil
+	if namesOther(c.Path, p, ref, t.Others) {
+		return false
+	}
+	other := mediafiles.MatchTitle(rp, t.Others).Title
+	return other == nil || mediafiles.SpelledCloser(rp, ref, *other)
 }
 
 // localName reports a release named in another language than the movie's own:

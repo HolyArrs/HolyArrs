@@ -35,6 +35,7 @@ var (
 	ErrNoMetadataIDs   = errors.New("the movie has no TMDB id")
 	ErrUnknownWhyAdded = errors.New("unknown why_added")
 	ErrBadCustomName   = errors.New("custom_name must be at most 200 characters without control characters, for a movie or show")
+	ErrBadSeasonWords  = errors.New("a season takes up to 3 search names of up to 6 words each, and none may be just a number like Season 2, the show's own name or another season's name, unless the later season starts at a later number")
 	ErrBadSearchWords  = errors.New("search_words must be at most 3 entries of 3 to 120 characters, for a movie or show")
 )
 
@@ -434,17 +435,10 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		} else if !lf.Flat {
 			// Reuse a folder already there under a slightly different name
 			// (case, accents, dots), like shows do, so no second folder is made.
-			taken := map[string]bool{}
-			if rows, err := tx.QueryContext(ctx, "SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID); err == nil {
-				for rows.Next() {
-					var n string
-					if rows.Scan(&n) == nil {
-						taken[FolderKey(n, fold)] = true
-					}
-				}
-				rows.Close()
+			var err error
+			if folderName, err = onDisk.FindForAdd(ctx, tx, lf.ID, t, year, MainLabelFor(opt.MainFourK, opt.MainLabel), opt.MainFourK); err != nil {
+				return err
 			}
-			folderName = onDisk.Find(TitleFacts(t, year), func(d string) bool { return taken[FolderKey(d, fold)] })
 		}
 		v := &mediafiles.Version{TitleID: t.ID, Label: MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID,
 			FolderName: folderName, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: NewTitleAudio(&lf, opt.Adopt != nil)}

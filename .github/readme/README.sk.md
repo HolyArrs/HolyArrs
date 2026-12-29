@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: import priečinka interpreta nechá vaše hudobné súbory na pokoji.** Súbory, ktoré ste zmazali ručne, sa zobrazia ako chýbajúce a dajú sa znova vyhľadať, vyhľadávanie nájde viac epizód anime a druhá kópia filmu zostane pri správnom titule. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: seriály s rovnakým názvom sa už rozlišujú.** Film v dvoch súboroch čaká na stránke Na kontrolu a nepridá sa len spolovice, sťahovania z pluginov sa po importe odstránia a všetky stránky v Nastaveniach vyzerajú rovnako. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >

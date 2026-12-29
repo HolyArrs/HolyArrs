@@ -16,9 +16,11 @@ import (
 
 // night runs the scheduled missing search and every search it leads to, on
 // one queue and without the waits between them and between retries.
-func night(t *testing.T, f fixture, sr *Searcher) {
+func night(t *testing.T, f fixture, sr *Searcher, keepJobs ...bool) {
 	t.Helper()
-	exec(t, f, "DELETE FROM jobs")
+	if len(keepJobs) == 0 {
+		exec(t, f, "DELETE FROM jobs")
+	}
 	q := jobs.New(f.s, jobs.Options{Workers: 1, BaseBackoff: time.Hour, PollInterval: 5 * time.Millisecond})
 	sr.Queue = q
 	sr.Register(q)

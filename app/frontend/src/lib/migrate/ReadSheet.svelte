@@ -747,7 +747,7 @@ import ReadWay from './ReadWay.svelte';
 		<section class="setup-read" aria-label={appName(named)} data-testid="read-inline">{@render setupForm()}</section>
 	{/if}
 {:else}
-	<Sheet bind:open {title} size="md" placement="auto">
+	<Sheet bind:open {title} size="lg" placement="center">
 		{@render readForm()}
 		{#snippet footer()}{@render actions()}{/snippet}
 	</Sheet>

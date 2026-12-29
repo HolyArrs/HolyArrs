@@ -2,6 +2,7 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { DownloadRow, Decision } from '../core/types.ts';
 import type { Tone } from '../core/format.ts';
+import { hidesOnly } from './rowmenu.ts';
 
 export interface DownloaderHealth {
 	state: 'working' | 'paused' | 'resting' | 'stalled' | 'not_answering' | 'sign_in_refused';
@@ -362,7 +363,8 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 			category_after_import_music: f.after_import_mode === 'off' ? '' : f.category_after_import_music.trim(),
 			category_after_replace: f.category_after_replace.trim()
 		} : {}),
-		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? { clear_finished: f.clear_finished } : { own_only: f.own_only }),
+		...(f.kind === 'sabnzbd' || f.kind === 'nzbget' ? {} : { own_only: f.own_only }),
+		...(clearsAfterImport(f.kind) ? { clear_finished: f.clear_finished } : {}),
 		...(seedingFields(f.kind) === 'none' ? {} : { after_seeding: seedingBody(f) })
 	};
 }
@@ -370,6 +372,11 @@ export function formBody(f: DownloaderForm): Record<string, unknown> {
 function goal(v: number | '' | null): number | null {
 	const n = Number(v);
 	return v === '' || v === null || !Number.isFinite(n) || n <= 0 ? null : n;
+}
+
+/** Whether Remove after import does anything: for Usenet, and plugins with their own download type. */
+export function clearsAfterImport(kind: DownloaderView['kind']): boolean {
+	return kind === 'sabnzbd' || kind === 'nzbget' || kind === 'plugin' || kind === 'holyarrs-usenet';
 }
 
 /** Which After seeding fields a Downloader gets: none for Usenet, goals only where ratio and time are reported. */
@@ -607,6 +614,9 @@ export const finishedOwn = (r: Pick<DownloadRow, 'state' | 'client_item'>) => !r
 
 /** doneInLibrary is a finished download HolyArrs sent whose import is done: its files are in the library. */
 export const doneInLibrary = (r: DoneBits) => finishedOwn(r) && r.phase === 'done';
+
+/** Whether hiding this row also ends an import that hasn't happened: HolyArrs' own finished download, not in the Library yet. */
+export const hideDropsImport = (r: DoneBits & { hide_only?: boolean; downloader_gone?: boolean }) => hidesOnly(r) && finishedOwn(r) && !doneInLibrary(r);
 
 /** doneLine is what the Remove dialog says about a finished, imported
  * download: removing stops its seeding (or clears it from a Usenet

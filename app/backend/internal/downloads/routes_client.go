@@ -74,7 +74,7 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		LimitDown: j.LimitDown, LimitUp: j.LimitUp, LiveKey: LiveKey(d.ID, j.ID),
 	}
 	row.Seeding = st == "seeding"
-	row.HideOnly = hideOnly(row.ClientLocked, st)
+	row.HideOnly = hideOnly(row.ClientLocked, j)
 	row.Path = j.ContentPath
 	if row.Path == "" {
 		row.Path = j.SavePath
@@ -428,6 +428,7 @@ func (a *Web) removeItem(w http.ResponseWriter, r *http.Request) {
 		err := e.Remove(r.Context(), id, files)
 		if err == nil && perr == nil {
 			a.forgetTorrents(r.Context(), did, []string{r.PathValue("hash")})
+			a.Manager().letGo(r.Context(), did, id)
 			a.itemRemovedEvent(r, did, id, files, why)
 		}
 		return err
@@ -642,7 +643,7 @@ func (a *Web) itemSwarm(w http.ResponseWriter, r *http.Request) {
 		Peers    []Peer    `json:"peers"`
 	}{}
 	err := a.onItem(r, false, func(e Engine, id string) error {
-		return asTorrent(e, func(t TorrentController) error {
+		return asReader(e, func(t TorrentReader) error {
 			var err error
 			if out.Trackers, err = t.Trackers(r.Context(), id); err != nil {
 				return err
@@ -665,7 +666,7 @@ func (a *Web) itemSwarm(w http.ResponseWriter, r *http.Request) {
 func (a *Web) itemFiles(w http.ResponseWriter, r *http.Request) {
 	var files []TorrentFile
 	err := a.onItem(r, false, func(e Engine, id string) error {
-		return asInspector(e, func(t TorrentInspector) error {
+		return asReader(e, func(t TorrentReader) error {
 			var err error
 			files, err = t.TorrentFiles(r.Context(), id)
 			return err

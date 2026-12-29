@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: når du importerer ei artistmappe, får musikkfilene dine liggje i fred.** Filer du har sletta for hand, blir viste som manglande og kan leitast etter på nytt, søket finn fleire anime-episodar, og ein ekstra kopi av ein film hamnar under rett tittel. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: seriar med same namn blir no haldne frå kvarandre.** Ein film som kjem i to filer, ventar under Sjå over i staden for å gå inn halv, nedlastingar frå programtillegg blir fjerna etter import, og alle sidene i Innstillingar ser like ut. [Sjå kva som er nytt](https://holyarrs.com/whats-new/)
 
 > Alle plakatane, trailerane og vurderingane du ser i HolyArrs, kjem frå ein tenar eg driv og betaler for sjølv, så det blir verande gratis for alle. Har HolyArrs gjort filmkvelden litt betre, bli gjerne sponsor og hjelp til med å halde hjula i gang for oss alle 💛
 >

@@ -144,10 +144,16 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if _, err := backups.ApplyStaged(c.ConfigDir); err != nil {
 		return fmt.Errorf("restore: %w", err)
 	}
-	release := func() {}
-	s, err := database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
-		WriteCap: startup.WriteCap()})
-	release()
+	open := func() (*database.Store, error) {
+		release := func() {}
+		defer func() { release() }()
+		return database.Open(c.ConfigDir, database.Options{OnUpdating: func() { updating.Store(true); release = updateRun.Hold() }, CacheKiB: startup.LowMemoryPick(0, 4000), ReaderCacheKiB: startup.LowMemoryPick(0, 2000),
+			WriteCap: startup.WriteCap()})
+	}
+	s, err := open()
+	if err != nil && putBackUnrun(c.ConfigDir, err, func() func() { updating.Store(true); return updateRun.Hold() }) {
+		s, err = open()
+	}
 	if err != nil {
 		if !needsPerson(err) {
 			return err
@@ -160,6 +166,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		log.Printf("holyarrs: not started: %v", err)
 		// Older than the data: the page may offer to put back the data
 		// from before the update; once it has, stop so the app starts on it.
+		waitForPerson(err)
 		putBackDone := make(chan struct{})
 		swap.set(webserver.UnderURLBase(c.URLBase, refusedHandler(c.ConfigDir, err, putBackDone)))
 		select {
@@ -336,9 +343,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	im.OnRejected = func(ctx context.Context, slotID int64) {
 		enqueue(ctx, jobs.KindSearchSlot, domain.Subject{Type: "slot", ID: slotID}, nil, fmt.Sprintf("search_slot:%d", slotID))
 	}
-	// A finished Import: clear a Usenet download out of its Downloader, and
-	// move a torrent to its category after import. ClearFinished acts only on
-	// Usenet, so the two never meet.
+	// A finished Import: clear a Usenet or plugin download out of its
+	// Downloader, and move a torrent to its category after import.
+	// ClearFinished never acts on torrents, so the two never meet.
 	im.OnImported = func(ctx context.Context, downloadID int64) {
 		dm.ClearFinished(ctx, downloadID)
 		dm.MoveAfterImport(ctx, downloadID)
@@ -481,11 +488,16 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	mover := &migrate.Mover{Store: s, Library: lib, Queue: q, Secrets: vault, PartOn: func(p string) bool { return !c.SafeMode && pc.On(parts.Part(p)) }}
 	mover.Register(q)
 	go migrate.SweepTemp(os.TempDir(), time.Now()) // backup copies a stop cut off are removed
+	// From here on this start may change files.
+	if err := s.MarkWork(ctx); err != nil {
+		return err
+	}
 	// A move or undo whose Job a crash left behind is failed, so it never
 	// blocks the next one; one whose Job is still there resumes.
 	if err := mover.Recover(ctx); err != nil {
 		log.Printf("moves cut off by a stop: %v", err)
 	}
+	recovering := time.Now() // media servers are told of these renames once they are watched
 	if c.SafeMode {
 		log.Printf("safe mode: renames cut off by a stop are finished on the next normal start")
 	} else if n, err := lib.RecoverRenames(ctx, domain.System); err != nil || n > 0 {
@@ -658,6 +670,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
+		media.CatchUp(ctx, recovering)
 		lib.WatchIDFiles()
 	}
 	optional(jobs.Loop{Name: "pack_watched", Label: "Season packs watched check", Every: 15 * time.Minute, Run: func(ctx context.Context) error {

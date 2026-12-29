@@ -44,6 +44,24 @@ If the release failed the rules, **Pick** shows the reasons in the row. Press **
 
 On a season's list, **Choose anyway** also takes a release named for the show with only a site word before it (such as `Watch`), a release tag after it (such as `Uncut`) or its own group beside it. The release must still name a season or episode. A show with a one-word name is never loosened, and a name that belongs to another show in your library is refused.
 
+When two shows in your library have the same name, such as a series and its remake, a release with no year in its name could be either. HolyArrs works out which one it is from the day it was posted, the episode's name, the id the Indexer gives and whether the other show has ended without such an episode. A release with the other show's episode name or id is refused, and one that nothing tells apart is not picked by itself. A feed check with both shows wanted goes by the year and the id only. Use **Choose anyway** when you know which show it is.
+
+## Add names for a season
+
+Some releases name an arc and count from 1, such as `Big Bang Mission 05`, where your show has season 3.
+
+1. Open the show and press the three dots (**Season tools**) next to the season.
+2. Next to **Search names**, press **Change**.
+3. Type up to 3 names, without the show's name.
+4. If the season doesn't start at 1 after that name, type the number it starts at under **First number**.
+5. Press **Save**.
+
+HolyArrs then searches for the show's name with each of them, and reads `Big Bang Mission 05` as episode 5 of that season.
+
+An arc can run over two seasons. If numbers 1 to 11 are season 3 and 12 to 19 are season 4, add the name to both seasons and give season 4 the first number 12. `Big Bang Mission 12` is then episode 1 of season 4. A number past the end of the arc is never taken for another episode. A release that names the arc and no number holds several seasons, so it is taken only with **Take Releases with several seasons** on in Settings.
+
+The names go when you change the show's match, its details source or its TMDB episode order, because its seasons may be counted another way. A show with a TMDB episode order chosen can't have them.
+
 :::tip
 **Turn down** on an episode's list turns the release down for that episode only. On a season's list it covers every episode the release holds.
 :::
@@ -55,7 +73,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 | When | What happens |
 | --- | --- |
 | Feed check | Reads the TV categories of your Indexers. A new release that fits a missing episode, or is a better copy, is judged by the show's Quality Rules. |
-| Each night | Several missing episodes of one season get one season search. A single missing episode gets its own search. Unaired episodes are never searched. |
+| Each night | Several missing episodes of one season get one season search. If it finds nothing, or the season is still airing, its episodes are searched one by one: in one night, all seasons together add at most as many of these as **Titles to search each night**, and the rest get their turn on later nights. A single missing episode gets its own search. Unaired episodes are never searched. |
 | Nothing found for a missing episode | HolyArrs asks once more by words only (`Copper Valley S01E02`), and by running number when the episode has one (`Copper Valley 02`). This finds episodes an Indexer lists under another season or number. By itself it does this on the first search, then about once a week. **Search now** does it every time. An Indexer close to its search limit is left out, and the running number is not asked for a daily show or when another show in your library has the same name. |
 | Always | A copy below **Good enough** keeps looking. A copy in none of the audio languages its Quality Rules want is never good enough, whatever its points. A release in one of them replaces it at the same or a better quality. The release your copy came from, found again on another Indexer or over Usenet instead of torrent, never counts as better. |
 

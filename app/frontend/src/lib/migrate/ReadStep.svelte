@@ -102,12 +102,14 @@
 				</li>
 			{/each}
 		</ul>
-		<button type="button" class="add-row" onclick={onadd} disabled={!!reading}><Icon name="plus" size={16} />{t('migrate.addAnApp')}</button>
+		{#if !countSteps}<button type="button" class="add-row" onclick={onadd} disabled={!!reading}><Icon name="plus" size={16} />{t('migrate.addAnApp')}</button>{/if}
 	{/if}
 {/snippet}
 
 {#if countSteps}
-	<SettingsCard id="move-step" title={t('migrate.step1Of4')}>{@render reads()}</SettingsCard>
+	<!-- In Settings the add button sits in the card's title row, red, where every other Settings page puts its add button. -->
+	<SettingsCard id="move-step" title={t('migrate.step1Of4')} actions={snapshots.length || reading ? addAction : undefined}>{@render reads()}</SettingsCard>
+	{#snippet addAction()}<Button variant="primary" icon="plus" type="button" onclick={onadd} disabled={!!reading}>{t('migrate.addAnApp')}</Button>{/snippet}
 {:else}
 	<div id="move-step" tabindex="-1" aria-label={t('migrate.yourApps')}>{@render reads()}</div>
 {/if}

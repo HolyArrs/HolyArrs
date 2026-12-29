@@ -1,6 +1,7 @@
 package library
 
 import (
+	"fmt"
 	"sort"
 	"strconv"
 	"strings"
@@ -31,6 +32,7 @@ type FormatSpec struct {
 func ConvertFormat(app string, in []FormatSpec) (specs []mediafiles.OwnSpec, skipped []string) {
 	var out []mediafiles.OwnSpec
 	bad := map[string]bool{}
+	long := map[string]int{} // by kind, the longest pattern over its limit
 	if len(in) > mediafiles.SpecMaxTests {
 		return nil, []string{"more than " + strconv.Itoa(mediafiles.SpecMaxTests) + " tests"}
 	}
@@ -51,7 +53,11 @@ func ConvertFormat(app string, in []FormatSpec) (specs []mediafiles.OwnSpec, ski
 				}
 				o.Kind = "edition"
 			}
-			if _, err := mediafiles.CompileSpecPattern(str); err != nil || str == "" {
+			if len(str) > mediafiles.SpecPatternLimit(o.Kind) {
+				long[o.Kind] = max(long[o.Kind], len(str))
+				continue
+			}
+			if _, err := mediafiles.CompileSpecPattern(o.Kind, str); err != nil || str == "" {
 				bad["unreadable pattern"] = true
 				continue
 			}
@@ -133,10 +139,26 @@ func ConvertFormat(app string, in []FormatSpec) (specs []mediafiles.OwnSpec, ski
 		}
 		out = append(out, o)
 	}
+	for kind, n := range long {
+		bad[longPattern(kind, n)] = true
+	}
 	kinds := make([]string, 0, len(bad))
 	for k := range bad {
 		kinds = append(kinds, k)
 	}
 	sort.Strings(kinds)
 	return out, kinds
+}
+
+// longPattern says why a format with a pattern of n bytes is left out. It
+// holds no comma: the reasons are listed with commas between them.
+func longPattern(kind string, n int) string {
+	limit := mediafiles.SpecPatternLimit(kind)
+	switch kind {
+	case "group":
+		return fmt.Sprintf("a %d-byte release group pattern (the limit is %d)", n, limit)
+	case "edition":
+		return fmt.Sprintf("a %d-byte edition pattern (the limit is %d)", n, limit)
+	}
+	return fmt.Sprintf("a %d-byte release title pattern (the limit is %d)", n, limit)
 }

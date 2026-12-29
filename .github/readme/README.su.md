@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.18: ngimpor folder artis teu ngaganggu berkas musik anjeun.** Berkas nu dihapus sorangan ayeuna katembong leungit tur bisa ditéangan deui, panéangan manggihan leuwih loba episode anime, sarta salinan kadua hiji pilem tetep aya dina judul nu bener. [Tingali naon nu anyar](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.20: séri nu ngaranna sarua ayeuna dibédakeun.** Pilem nu datang dina dua berkas ngadagoan di Perlu ditilik, lain asup satengah, undeuran ti plugin dipiceun sanggeus diimpor, sarta unggal kaca Setélan tampilanana sarua. [Tingali naon nu anyar](https://holyarrs.com/whats-new/)
 
 > Unggal poster, trailer jeung peunteun di HolyArrs anjeun asalna ti server nu dijalankeun jeung dibayar ku kuring sorangan, sangkan tetep gratis pikeun kabéh jalma. Mun peuting lalajo pilem di imah anjeun jadi leuwih pikaresepeun ku ayana HolyArrs, sponsor mantuan sangkan serverna tetep hurung pikeun urang kabéh 💛
 >
