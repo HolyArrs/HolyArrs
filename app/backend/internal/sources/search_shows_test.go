@@ -368,6 +368,44 @@ func TestFeedShow_PackRules(t *testing.T) {
 	}
 }
 
+func TestFeedShow_MissingOnlyPackRefusesHeldEpisode(t *testing.T) {
+	name := "Copper.Valley.S01.1080p.WEB-DL.H.265-LARKSPUR"
+	ts := &tvServer{answer: func(url.Values) []string { return []string{name} }}
+	f := seedShow(t, ts.start(t), func(label string, sl *mediafiles.Slot) {
+		if label == "S01E01" {
+			sl.State = mediafiles.SlotInLibrary
+		}
+	})
+	addFile(t, f, f.slots["S01E01"], "Copper.Valley.S01E01.720p.HDTV.x264-OLD")
+	setSetting(t, f.fixture, SettingPackUpgrade, "none")
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+	pack := relByName(t, f.fixture, name)
+	if pack.State != "refused" || !hasCode(pack, "match.pack_share") || !strings.Contains(fmt.Sprint(pack.Verdict), "only a wholly missing season") {
+		t.Fatalf("pack over a held file with none: %s %v (%v)", pack.State, reasonCodes(pack), pack.Verdict)
+	}
+	for _, label := range []string{"S01E01", "S01E02", "S01E03"} {
+		want := mediafiles.SlotWanted
+		if label == "S01E01" {
+			want = mediafiles.SlotInLibrary
+		}
+		if got := f.state(t, label); got != want {
+			t.Errorf("%s became %s, want %s", label, got, want)
+		}
+	}
+}
+
+func TestFeedShow_MissingOnlyPackFillsMissingSeason(t *testing.T) {
+	name := "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
+	ts := &tvServer{answer: func(url.Values) []string { return []string{name} }}
+	f := seedShow(t, ts.start(t), nil)
+	setSetting(t, f.fixture, SettingPackUpgrade, "none")
+	runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindFeedCheck, nil, nil)
+	pack := relByName(t, f.fixture, name)
+	if pack.State != "chosen" || len(PickSlots(pack)) != 3 {
+		t.Fatalf("missing season pack: %s %v (%v)", pack.State, reasonCodes(pack), PickSlots(pack))
+	}
+}
+
 func addFile(t *testing.T, f showFix, slotID int64, name string) {
 	t.Helper()
 	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {

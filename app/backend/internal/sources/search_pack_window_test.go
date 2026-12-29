@@ -81,6 +81,25 @@ func TestSearch_PackWindowTakesThePackForTheWindow(t *testing.T) {
 	}
 }
 
+func TestSearch_MissingOnlyRefusesPackWindowOverExistingFile(t *testing.T) {
+	name := "Copper.Valley.S01.1080p.WEB-DL.H.265-LARKSPUR"
+	ts := &tvServer{answer: func(url.Values) []string { return []string{name} }}
+	f := seedShow(t, ts.start(t), func(label string, sl *mediafiles.Slot) {
+		if label == "S01E01" {
+			sl.State = mediafiles.SlotInLibrary
+		}
+	})
+	addFile(t, f, f.slots["S01E01"], "Copper.Valley.S01E01.720p.HDTV.x264-OLD")
+	packWindowShow(t, f)
+	setSetting(t, f.fixture, SettingPackUpgrade, "none")
+	sr := &Searcher{Store: f.s, PackReady: ready(true)}
+	runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E02"]}, nil)
+	pack := relByName(t, f.fixture, name)
+	if pack.State != "refused" || !hasCode(pack, "match.pack_share") {
+		t.Fatalf("missing-only pack window over existing file: %s %v", pack.State, reasonCodes(pack))
+	}
+}
+
 func TestSearch_PackWindowPrefersTheSingle(t *testing.T) {
 	ts := &tvServer{answer: func(url.Values) []string {
 		return []string{"Copper.Valley.S01.2160p.WEB-DL.H.265-QUILL|9000", "Copper.Valley.S01E01.720p.HDTV.x264-OXBOW"}

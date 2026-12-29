@@ -5518,10 +5518,11 @@
             "type": "string"
           },
           "season_pack_upgrade": {
-            "description": "all: every episode a season pack holds must gain (missing ones count); any: it fills only those that gain (default all).",
+            "description": "all: every episode a season pack holds must gain (missing ones count); any: it fills only those that gain; none: every episode it holds must be missing (default all).",
             "enum": [
               "all",
-              "any"
+              "any",
+              "none"
             ],
             "type": "string"
           },

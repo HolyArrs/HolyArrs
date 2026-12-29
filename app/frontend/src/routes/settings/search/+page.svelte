@@ -216,6 +216,7 @@
 					<select id="pack-upgrade" class="input" bind:value={settings.season_pack_upgrade}>
 						<option value="all">{t('settings.search.packAll')}</option>
 						<option value="any">{t('settings.search.packAny')}</option>
+						<option value="none">{t('settings.search.packNone')}</option>
 					</select>
 				</Field>
 				<Field id="pack-prefer" label={t('settings.search.packPrefer')} hint={t('settings.search.packPreferHint')}>
