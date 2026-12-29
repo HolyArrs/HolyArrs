@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, passwordSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -188,6 +188,7 @@
 	const siteNeedsUser = $derived(asksUser(form.site));
 	// A cookie site signs in only with the browser cookie, as IPTorrents can.
 	const sitePassword = $derived(passwordSite(form.site));
+	const siteTrades = $derived(tokenSite(form.site));
 	const siteCookie = $derived(cookieSite(form.site) || ((siteNeedsUser || sitePassword) && form.site_login === 'cookie'));
 	// The other way to sign in needs its own secret, so the saved one doesn't stand in for it.
 	function changeLogin(v: string) {
@@ -350,7 +351,7 @@
 						</select>
 					</Field>
 				{/if}
-				{#if sitePassword}
+				{#if sitePassword && !siteTrades}
 					<Field id="so-login" label={t('settings.sources.siteLoginLabel')}>
 						<select id="so-login" class="input" value={form.site_login} onchange={(e) => changeLogin(e.currentTarget.value)} data-testid="so-login">
 							<option value="passkey">{t('settings.sources.siteLoginPassword')}</option>
@@ -366,14 +367,14 @@
 						<input id="so-agent" class="input mono" bind:value={form.site_agent} maxlength="500" autocomplete="off" spellcheck="false" />
 					</Field>
 				{:else if sitePassword}
-					<Field id="so-user" label={keySite?.key_name || t('settings.sources.siteNameLabel')} hint={keySite?.key_where}>
+					<Field id="so-user" label={keySite?.key_name || t('settings.sources.siteNameLabel')} hint={siteTrades ? undefined : keySite?.key_where}>
 						<input id="so-user" class="input" bind:value={form.site_user} maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
 					</Field>
 					<Field id="so-key" label={t('settings.sources.sitePasswordLabel')} hint={t('settings.sources.sitePasswordHint')}>
 						<input id="so-key" class="input" type="password" bind:value={form.api_key} autocomplete="new-password" aria-describedby="so-key-hint" />
 					</Field>
 					{#if keySite?.second_name}
-						<Field id="so-second" label={keySite.second_name} hint={t('settings.sources.siteSecondHint')}>
+						<Field id="so-second" label={keySite.second_name} hint={(siteTrades && keySite.key_where) || t('settings.sources.siteSecondHint')}>
 							<input id="so-second" class="input" type="password" bind:value={form.site_secret} autocomplete="new-password" aria-describedby="so-second-hint" />
 						</Field>
 					{/if}

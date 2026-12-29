@@ -172,6 +172,12 @@ func (c *Client) passwordSearch(ctx context.Context, card *cards.Card, base stri
 	if cookie, err = c.signIn(ctx, card, base, cookie); err != nil {
 		return nil, err
 	}
+	if card.Uses == siteAvistaz {
+		// Its sign-in is a call to the same API, so the site's gap counts here too.
+		if err := c.wait(ctx); err != nil {
+			return nil, err
+		}
+	}
 	items, err := c.sessionAsk(ctx, card, base, q, cookie)
 	switch {
 	case loginRefused(err):
@@ -215,6 +221,14 @@ func (c *Client) signIn(ctx context.Context, card *cards.Card, base, old string)
 			l.stop(ctx)
 			return "", again
 		}
+	}
+	if card.Uses == siteAvistaz {
+		if old != "" {
+			if err := c.wait(ctx); err != nil {
+				return "", err
+			}
+		}
+		return c.avistazSignIn(ctx, card, base)
 	}
 	ask, err := c.openSignIn(ctx, card, base)
 	if err != nil {

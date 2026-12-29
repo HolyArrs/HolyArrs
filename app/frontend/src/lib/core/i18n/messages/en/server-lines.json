@@ -3162,5 +3162,6 @@
 	"server.sources.the-sign-in-was-changed-meanwhile": "the sign-in was changed meanwhile; press Test again",
 	"server.sources.the-site-needs-you-to-sign": "The site needs you to sign in again. Press Test.",
 	"server.sources.the-way-to-sign-in-changed": "the way to sign in changed; type the password or the cookie again",
-	"server.sources.type-a-user-name-of-up": "type a user name of up to 200 characters, on one line"
+	"server.sources.type-a-user-name-of-up": "type a user name of up to 200 characters, on one line",
+	"server.sources.needs-your-pid": "{name} needs your PID"
 }

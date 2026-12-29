@@ -23,7 +23,7 @@ const Version = 2
 
 // Uses are the types HolyArrs reads itself. A format 2 card names one with
 // "uses" in place of its own search and reader.
-var Uses = []string{"torznab", "newznab", "unit3d", "rss"}
+var Uses = []string{"torznab", "newznab", "unit3d", "rss", "avistaz"}
 
 // MaxBytes is the largest card file.
 const MaxBytes = 32 << 10
@@ -177,7 +177,9 @@ func (c *Card) Check() error {
 		}
 	case "key", "cookie":
 	case "password":
-		c.checkLogin(bad)
+		if c.Uses == "" {
+			c.checkLogin(bad)
+		}
 	default:
 		bad(`sign_in.type: "none", "key", "cookie" or "password"`)
 	}
@@ -300,7 +302,11 @@ func (c *Card) checkUses(bad func(string, ...any)) {
 	} else if c.Feed != "" {
 		bad(`feed: only for a card that uses "rss"`)
 	}
-	if c.SignIn.Type != "key" && (c.SignIn.Type != "none" || c.Uses == "unit3d") {
+	if c.Uses == "avistaz" {
+		if c.SignIn.Type != "password" || c.SignIn.Login != nil {
+			bad(`sign_in: "password" with no login; HolyArrs knows how an avistaz site signs in`)
+		}
+	} else if c.SignIn.Type != "key" && (c.SignIn.Type != "none" || c.Uses == "unit3d") {
 		bad("sign_in.type: a %s site takes a key", c.Uses)
 	}
 	if c.Search.Path != "" || c.Search.Method != "" || len(c.Search.Body) > 0 || len(c.Search.Headers) > 0 ||

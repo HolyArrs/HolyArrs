@@ -186,6 +186,9 @@ export function siteByID(id: string): BuiltInSite | undefined {
 // passwordSite says whether a site signs in with a user name and a password.
 export const passwordSite = (id: string) => siteByID(id)?.sign_in === 'password';
 
+// tokenSite says whether a password site trades the password for a token, so a browser cookie is no use there.
+export const tokenSite = (id: string) => siteByID(id)?.uses === 'avistaz';
+
 // asksUser says whether a site takes a user id beside the key (IPTorrents).
 export const asksUser = (id: string) => siteByID(id)?.sign_in === 'user_key';
 
@@ -260,9 +263,9 @@ export function switchFormat(f: SourceForm, to: SourceForm['format']): void {
 	f.format = to;
 }
 
-// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker, also one picked by name.
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed a UNIT3D tracker or an AvistaZ site, also one picked by name.
 export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
-	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab'].includes(siteByID(f.site)?.uses ?? '')));
+	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab', 'avistaz'].includes(siteByID(f.site)?.uses ?? '')));
 }
 
 // An rss Source only feeds.

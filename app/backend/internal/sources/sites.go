@@ -563,7 +563,7 @@ func iptTitleLink(row string) (href, title string) {
 // siteTest reads the site's newest list; a site with none runs one small search.
 func (c *Client) siteTest(ctx context.Context) (int, error) {
 	q := Query{feed: true}
-	if card := siteCard(c.cfg.Site); card != nil && card.Latest == nil {
+	if card := siteCard(c.cfg.Site); card != nil && card.Latest == nil && card.Uses == "" {
 		q = Query{Title: "linux"}
 	}
 	items, err := c.siteSearch(ctx, q, c.cfg.Observe)
@@ -579,6 +579,9 @@ func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.
 	if card := siteCard(src.Extra[extraSiteKind]); card != nil {
 		switch card.SignIn.Type {
 		case "password":
+			if card.Uses == siteAvistaz {
+				return nil, nil // the link holds its own key
+			}
 			if passwordLogin(src) {
 				return passwordFileHeader(ctx, card, src, sec)
 			}

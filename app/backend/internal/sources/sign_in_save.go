@@ -64,7 +64,7 @@ func fillSite(in Input, src *domain.Source, site Site, isNew bool) error {
 				src.Extra[extraSiteLogin] = "password"
 			}
 		case "cookie":
-			if site.ID != "iptorrents" && site.SignIn != "password" {
+			if site.ID != "iptorrents" && site.SignIn != "password" || site.Uses == siteAvistaz {
 				return ErrSiteLogin
 			}
 			src.Extra[extraSiteLogin] = "cookie"

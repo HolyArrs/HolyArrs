@@ -562,7 +562,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if isNew && in.Kinds == nil {
 			in.Kinds = site.Kinds
 		}
-		if isNew && site.Uses != "" {
+		if isNew && site.Uses != "" && site.Uses != siteAvistaz {
 			if named, err = useNamed(&in, src, &site); err != nil {
 				return "", "", err
 			}

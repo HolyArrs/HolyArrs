@@ -19,7 +19,7 @@ type Site struct {
 	SignIn string `json:"sign_in"`
 	// Kinds are the media types the site serves.
 	Kinds []string `json:"kinds"`
-	// Uses is the type a named site is read as: torznab, newznab, unit3d or rss.
+	// Uses is the type a named site is read as: torznab, newznab, unit3d, rss or avistaz.
 	Uses string `json:"uses,omitempty"`
 	// KeyName is what the site calls its key or cookie, KeyWhere how to find it.
 	KeyName  string `json:"key_name,omitempty"`
@@ -65,7 +65,7 @@ func siteCard(id string) *cards.Card {
 	if isCoded(id) {
 		return nil
 	}
-	if c := cards.Current()[id]; c != nil && c.Uses == "" {
+	if c := cards.Current()[id]; c != nil && (c.Uses == "" || c.Uses == siteAvistaz) {
 		return c
 	}
 	return nil
@@ -145,6 +145,8 @@ func cardSite(c *cards.Card) (Site, bool) {
 	second := ""
 	if c.SignIn.Login != nil {
 		second = c.SignIn.Login.SecondName
+	} else if c.Uses == siteAvistaz {
+		second = avistazPID
 	}
 	return Site{SecondName: second, ID: c.ID, Name: c.Name, URL: c.Addresses[0], Private: c.Private, SignIn: c.SignIn.Type, Uses: c.Uses, KeyName: c.SignIn.Name, KeyWhere: c.SignIn.Where, Kinds: kinds,
 		GapMS: c.Pacing.GapMS, PerHour: c.Pacing.PerHour, TimeoutMS: c.Pacing.TimeoutMS}, true

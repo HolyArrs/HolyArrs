@@ -71,6 +71,14 @@ You can always choose **Browser cookie** under **Sign in with** instead. Do that
 
 HolyArrs keeps the password encrypted, never shows it again, and sends it only to the site's own address. That address must start with `https://`, unless you turn on **Reach the local network** for the Indexer.
 
+## AvistaZ sites
+
+AvistaZ and the sites built like it (CinemaZ and PrivateHD) can be added by name once the list has them. Give your **User name**, your **Password** and your **PID**, which is on your profile page on the site. A browser cookie doesn't work for these sites.
+
+HolyArrs trades the three for a token and searches with that. It signs in again by itself when the token ends. If the site refuses, HolyArrs shows the reason the site gave and doesn't try again until you press **Test**. A new account is often refused: these sites let only members of a certain rank search this way.
+
+HolyArrs asks by the title's ID, then by name. Many Asian shows leave the season out of the name, so an episode of season 1 is also looked for as `E05`. Releases show **Freeleech** and **Double upload** as the site marks them, and **Freeleech only** works. These sites want you to seed for some days, so check their rules and set the Indexer's seed goal to match.
+
 ## Suggested sites
 
 With no Indexers yet, **Settings > Indexers** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
@@ -180,6 +188,7 @@ An Indexer you added earlier with a cookie keeps working. To switch it, open it,
 |---|---|
 | IPTorrents says it needs your user ID and your passkey | Fill in both **User ID** and **Passkey** |
 | A private site needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
+| A site needs your PID | Copy the PID from your profile page on the site, edit the Indexer and paste it |
 | The site needs you to sign in again | Press **Test**. HolyArrs shows the picture or asks for the code if the site wants one |
 | A site shows a check that only works in a browser | Edit the Indexer, set **Sign in with** to **Browser cookie** and paste your cookie |
 | A site needs your key, or refused it | Copy the key from your account on the site, edit the Indexer and paste it |

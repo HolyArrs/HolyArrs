@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyForm, formBody, freeleechKnown, keySiteOf, pickSite, switchFormat } from './api.ts';
+import { emptyForm, formBody, freeleechKnown, keySiteOf, pickSite, switchFormat, tokenSite } from './api.ts';
 import { siteList, type BuiltInSite } from './site-list.svelte.ts';
 
 const named = (uses: 'newznab' | 'unit3d'): BuiltInSite => ({ id: `n-${uses}`, name: uses, url: 'https://named.test', private: true, sign_in: 'key', uses, kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 });
@@ -69,6 +69,17 @@ describe('a site with a password', () => {
 		f.site_login = 'cookie';
 		expect(formBody(f)).toMatchObject({ site_login: 'cookie', site_agent: '' });
 		expect(Object.keys(formBody(f)).filter((k) => ['site_user', 'site_secret'].includes(k))).toEqual([]);
+		siteList.sites = null;
+	});
+
+	it('an AvistaZ site is a torrent site that knows freeleech and takes no cookie', () => {
+		siteList.sites = [{ ...site, id: 'az', uses: 'avistaz', second_name: 'PID' }, site];
+		const f = emptyForm();
+		switchFormat(f, 'site');
+		pickSite(f, 'az');
+		Object.assign(f, { site_user: 'me', api_key: 'made up', site_secret: 'p' });
+		expect(formBody(f)).toMatchObject({ protocol: 'torrent', site: 'az', site_login: 'passkey', site_user: 'me', site_secret: 'p' });
+		expect([freeleechKnown(f), tokenSite('az'), tokenSite('pw')]).toEqual([true, true, false]);
 		siteList.sites = null;
 	});
 });

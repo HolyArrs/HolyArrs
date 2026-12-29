@@ -139,6 +139,9 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 
 // cardAsk asks the site once, signed in with secret: its key or its cookie.
 func (c *Client) cardAsk(ctx context.Context, card *cards.Card, base string, q Query, secret string) ([]Item, error) {
+	if card.Uses == siteAvistaz {
+		return c.avistazAsk(ctx, card, base, q, secret)
+	}
 	cookieSite := card.SignIn.Type == "cookie" || card.SignIn.Type == "password"
 	missing, refused := cardSignIn(card, c.cfg.Login == nil)
 	if cookieSite && iptCookie(secret) == "" || missing != "" && strings.TrimSpace(secret) == "" {

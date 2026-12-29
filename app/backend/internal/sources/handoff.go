@@ -117,7 +117,7 @@ func takesCookie(site string) bool {
 		return true
 	}
 	card := siteCard(site)
-	return card != nil && (card.SignIn.Type == "cookie" || card.SignIn.Type == "password")
+	return card != nil && card.Uses == "" && (card.SignIn.Type == "cookie" || card.SignIn.Type == "password")
 }
 
 func (h *Handlers) makeHandoff(w http.ResponseWriter, r *http.Request) {
