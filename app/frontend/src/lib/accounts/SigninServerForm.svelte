@@ -143,7 +143,7 @@
 	</div>
 	</div>
 	{#if error}
-		<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true"> ({waiting}s)</span>{/if}</p>
+		<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true">{' '}({waiting}s)</span>{/if}</p>
 	{/if}
 	{#if done}<div class="submit">{@render done()}</div>{:else}
 	<div class="submit" use:pixelTrail={{ selector: '.ui-btn', busy, fail: failN }}>

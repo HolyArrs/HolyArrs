@@ -73,7 +73,7 @@
 			<input id="relink-folder" class="input" dir="ltr" bind:value={folder} maxlength="300" required />
 		</div>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
-		<div class="row modal-actions">
+		<div class="modal-actions">
 			<Button variant="plain" onclick={() => dialog?.close()}>{t('movies.versions.cancel')}</Button>
 			<Button variant="primary" type="submit" disabled={busy || !folder.trim()} {busy}>{t('mediafiles.copy.relinkGo')}</Button>
 		</div>
@@ -81,6 +81,9 @@
 </dialog>
 
 <style>
+	.modal { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: var(--s-6); border: 0; border-radius: var(--r-modal); background: var(--surface-1); color: var(--text); box-shadow: var(--shadow-modal); }
+	.modal::backdrop { background: var(--scrim); }
+	.modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: var(--s-6); }
 	.found {
 		border: 0;
 		padding: 0;

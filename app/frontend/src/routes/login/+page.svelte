@@ -489,7 +489,7 @@
 						{#if mode === 'setup' && setup.setupWay === 'choose'}
 							<SigninTiles setup setupTiles={setup.setupTiles} setupName={setup.setupName} setupDesc={setup.setupDesc} {lastWay} {failN} {busy} onsetup={setup.setupPress} />
 							{#if error}
-								<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true"> ({waiting}s)</span>{/if}</p>
+								<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true">{' '}({waiting}s)</span>{/if}</p>
 							{/if}
 						{:else if mode === 'setup' && setup.setupWay === 'plex'}
 							<SigninTiles setup setupTiles={['plex']} setupName={setup.setupName} {lastWay} {failN} {busy} onsetup={() => ((lastWay = 'plex'), ways.plex())} />
@@ -508,7 +508,7 @@
 								{#if editAcct && needProof}<Confirm action="password" reveal={false} onCancel={() => (needProof = false)}>{#snippet children()}{/snippet}</Confirm>{/if}
 								{#if !editAcct || editReady}<SigninLoginForm {mode} {via} setupLook={setupSignin && mode === 'login' && via === 'password'} edit={editAcct} currentPic={editAcct ? session.s.avatar : null} bind:avatarGone bind:name bind:display={displayName} bind:avatar={avatarFile} bind:pw bind:pwAgain bind:showPw {error} {waiting} {busy} {tileWay} {failN} minLength={MIN_LENGTH} {wayWord} {submit} {pick} />{/if}
 							{:else if error}
-								<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true"> ({waiting}s)</span>{/if}</p>
+								<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true">{' '}({waiting}s)</span>{/if}</p>
 							{/if}
 
 							{#if mode === 'login' && via === 'password' && !setupSignin}<SigninHelp {calm} onforgot={openForgot} />{/if}

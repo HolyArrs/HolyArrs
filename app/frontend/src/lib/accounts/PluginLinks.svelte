@@ -7,6 +7,7 @@
 	import { replaceState } from '$app/navigation';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
@@ -91,12 +92,13 @@
 			</div>
 		</div>
 	{/if}
-	<form class="code" onsubmit={add}>
-		<label class="small" for="plugin-link-code">{t('accounts.pluginLinks.codeLabel')}</label>
-		<div class="row">
-			<input id="plugin-link-code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234-5678" bind:value={code} />
-			<Button variant="primary" type="submit" disabled={busy || code.trim().length < 8}>{t('accounts.pluginLinks.link')}</Button>
-		</div>
+	<form onsubmit={add}>
+		<Field id="plugin-link-code" label={t('accounts.pluginLinks.codeLabel')}>
+			<div class="pair">
+				<input id="plugin-link-code" class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234-5678" bind:value={code} />
+				<Button variant="primary" type="submit" disabled={busy || code.trim().length < 8}>{t('accounts.pluginLinks.link')}</Button>
+			</div>
+		</Field>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</form>
 	{#if links && links.length}
@@ -114,9 +116,9 @@
 <style>
 	.offer { display: flex; flex-direction: column; gap: 8px; padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-card); overflow-wrap: anywhere; }
 	.offer .row :global(button) { min-height: 44px; }
-	.code { display: flex; flex-direction: column; gap: 6px; }
 	.row { display: flex; flex-wrap: wrap; gap: 8px; }
-	.row input { flex: 1 1 140px; min-width: 0; min-height: 44px; }
+	.pair { display: flex; align-items: center; gap: 8px; }
+	.pair .input { flex: 1; min-width: 0; }
 	.links li { display: flex; align-items: center; gap: var(--s-3); min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); }
 	.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 	ul { list-style: none; margin: 8px 0 0; padding: 0; }

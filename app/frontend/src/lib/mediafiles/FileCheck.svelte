@@ -126,7 +126,7 @@
 			<p class="notice bad" role="alert" data-testid="disk-unreadable">{t('library.disk.unreadable')}</p>
 		{:else}
 			{#if atRisk(report)}<p class="notice warn" role="alert" data-testid="disk-mount">{mountWarning(report)}</p>{/if}
-			<p class="small muted">{t('library.disk.checked', { n: n(report.checked) })}{#if report.unread} {t('library.disk.unread', { n: n(report.unread) })}{/if}</p>
+			<p class="small muted">{t('library.disk.checked', { n: n(report.checked) })}{#if report.unread}{' '}{t('library.disk.unread', { n: n(report.unread) })}{/if}</p>
 			{#if matches(report)}<p class="notice" data-testid="disk-ok">{t('library.disk.ok')}</p>{/if}
 			{#each [{ key: 'gone', rows: report.gone, total: report.gone_total, head: t('library.disk.gone', { n: n(report.gone_total) }), label: t('library.disk.markMissing'), act: markMissing }, { key: 'back', rows: report.back, total: report.back_total, head: t('library.disk.back', { n: n(report.back_total) }), label: t('library.disk.markFound'), act: markFound }, { key: 'still', rows: report.still_missing, total: report.still_missing_total, head: t('library.disk.still', { n: n(report.still_missing_total) }), label: t('library.disk.lookAgain'), act: lookAgain }] as s (s.key)}
 				{#if s.total}

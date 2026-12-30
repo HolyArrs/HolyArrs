@@ -92,7 +92,7 @@
 					<small>{t('health.sx.youHave', { version: upd?.version ? plainVersion(upd.version) : '\u2026' })}</small>
 				{:else}
 					<b>{upd?.version ? plainVersion(upd.version) : '\u2026'}</b>
-					<small class:am={standing === 'problem'}>{upd?.offline ? t('updates.offline') : said[standing]}{#if standing === 'problem' && upd?.problem} {upd.problem}{/if}</small>
+					<small class:am={standing === 'problem'}>{upd?.offline ? t('updates.offline') : said[standing]}{#if standing === 'problem' && upd?.problem}{' '}{upd.problem}{/if}</small>
 				{/if}
 			</div>
 			<div class="sx-ac">

@@ -318,6 +318,9 @@ select.input {
 	font-size: var(--text-sm);
 	margin-top: var(--s-3);
 }
+.bad-text {
+	color: var(--fail-text);
+}
 .checkline {
 	display: flex;
 	align-items: flex-start;
