@@ -22,7 +22,7 @@ func (h *handler) episodeFile(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), id)
+	show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), h.which, id)
 	if err != nil || len(items) == 0 {
 		internalError(w, notFoundIfNil(err))
 		return
@@ -64,7 +64,7 @@ func (h *handler) deleteEpisodeFile(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), id)
+	show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), h.which, id)
 	if err != nil || len(items) == 0 {
 		internalError(w, notFoundIfNil(err))
 		return

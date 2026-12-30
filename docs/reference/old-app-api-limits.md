@@ -30,7 +30,7 @@ Seerr, Overseerr, Bazarr, Unpackerr, Prowlarr, Helmarr and the Homepage Sonarr w
 
 | Area | Behaviour |
 |---|---|
-| Versions | Apps see one copy per title, the main Version. A 4K Version beside it is invisible. |
+| Versions | On `/sonarr` and `/radarr` apps see one copy per title, the main Version. `/sonarr4k` and `/radarr4k` show the 4K Version instead, for titles that have one, and only read: see [the 4K addresses](../reference/old-app-api-clients/#the-4k-addresses). |
 | Library folder | Choosing another folder for a title is ignored. Move titles in HolyArrs. |
 | Quality | Choosing other Quality Rules switches the main Version's Quality Rules, which can start a search for a better copy. |
 | Show type | Changing the series type of a show already in the Library is ignored. |

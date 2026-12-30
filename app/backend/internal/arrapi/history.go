@@ -164,6 +164,9 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 			slots = append(slots, f.slots...)
 		}
 	}
+	if slots, err = h.slotsHere(ctx, slots); err != nil {
+		return nil, err
+	}
 	items, err := mediafiles.SlotItems(ctx, db, slots)
 	if err != nil {
 		return nil, err
@@ -172,6 +175,9 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 	for _, e := range evs {
 		if kinds[*e.TitleID] != kind {
 			continue
+		}
+		if h.which == mediafiles.FourKCopy && (e.SlotID == nil || items[*e.SlotID] == 0) {
+			continue // another copy's, or not said which
 		}
 		row := historyRow{ID: e.ID, Date: utc(e.At), EventType: historyType(h.side, e.Kind), Languages: []language{}, CustomFormats: []any{},
 			Data: map[string]any{}, event: e}
@@ -202,6 +208,9 @@ func (h *handler) historyRows(ctx context.Context) ([]historyRow, error) {
 			if kind == "show" && len(f.slots) > 0 {
 				eps = eps[:0]
 				for _, s := range f.slots {
+					if h.which == mediafiles.FourKCopy && items[s] == 0 {
+						continue // another copy's
+					}
 					eps = append(eps, items[s])
 				}
 			}
@@ -468,7 +477,7 @@ func (h *handler) customFilters(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, []any{})
 }
 
-// episodeFiles lists the main-Version files of a show's episodes. It
+// episodeFiles lists the files of a show's episodes in this address's copy. It
 // needs seriesId.
 func (h *handler) episodeFiles(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()

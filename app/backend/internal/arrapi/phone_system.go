@@ -192,6 +192,9 @@ func (h *handler) blockRows(ctx context.Context) ([]blockRow, error) {
 	for _, x := range list {
 		slots = append(slots, x.MatchedSlotIDs...)
 	}
+	if slots, err = h.slotsHere(ctx, slots); err != nil {
+		return nil, err
+	}
 	items, err := mediafiles.SlotItems(ctx, db, slots)
 	if err != nil {
 		return nil, err
@@ -199,6 +202,9 @@ func (h *handler) blockRows(ctx context.Context) ([]blockRow, error) {
 	for _, x := range list {
 		if x.TitleID == 0 || kinds[x.TitleID] != kind {
 			continue
+		}
+		if h.which == mediafiles.FourKCopy && !slices.ContainsFunc(x.MatchedSlotIDs, func(sl int64) bool { return items[sl] > 0 }) {
+			continue // turned down for another copy
 		}
 		why, _ := x.Verdict["turned_down_reason"].(string)
 		row := blockRow{ID: x.ID, SourceTitle: x.Name, Languages: []language{}, Quality: qualityOfRelease(h.side, x.Name), CustomFormats: []any{},

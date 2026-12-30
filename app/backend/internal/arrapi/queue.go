@@ -239,6 +239,9 @@ func (h *handler) queueRows(ctx context.Context, withEpisode bool) ([]queueRow, 
 		allSlots = append(allSlots, d.slots...)
 		dls = append(dls, d)
 	}
+	if allSlots, err = h.slotsHere(ctx, allSlots); err != nil {
+		return nil, err
+	}
 	out := []queueRow{}
 	if len(allSlots) == 0 {
 		return out, nil

@@ -279,11 +279,11 @@ func qualityName(source string, resolution int) string {
 }
 
 // loadMovies reads the Library movies that match where, each with the
-// file of its main Version, in a fixed number of queries. With lookup set
+// file of the copy this address tells of, in a fixed number of queries. With lookup set
 // it leaves out what a lookup answer leaves out.
 func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, args ...any) ([]movie, error) {
 	db := h.Store.Read()
-	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = 'movie' AND state != 'removed' AND "+where+" ORDER BY sort_name, id", args...)
+	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = 'movie' AND state != 'removed' AND "+where+h.which.TitlesWhere()+" ORDER BY sort_name, id", args...)
 	if err != nil || len(ts) == 0 {
 		return []movie{}, err
 	}
@@ -291,7 +291,7 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 	for i, t := range ts {
 		ids[i] = t.ID
 	}
-	mains, err := h.mainVersions(ctx, ids)
+	copies, err := h.versionsHere(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -299,7 +299,7 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 	if err != nil {
 		return nil, err
 	}
-	fs, err := library.MovieFileRecords(ctx, db, ids)
+	fs, err := library.MovieFileRecords(ctx, db, h.which, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -311,13 +311,17 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 	if err != nil {
 		return nil, err
 	}
+	kept, err := h.keptHere(ctx, true, ids)
+	if err != nil {
+		return nil, err
+	}
 	now := h.now()
 	out := make([]movie, 0, len(ts))
 	for _, t := range ts {
-		v := mains[t.ID]
+		v := copies[t.ID]
 		m := movie{ID: t.ID, Title: t.Name, SortTitle: t.SortName, Status: movieStatus(t.CinemaDate, t.DigitalDate, t.PhysicalDate, now),
 			InCinemas: utcPtr(t.CinemaDate), PhysicalRelease: utcPtr(t.PhysicalDate), DigitalRelease: utcPtr(t.DigitalDate),
-			QualityProfileID: v.PickRulesID, Monitored: t.KeepUpToDate, MinimumAvailability: availability(t.ReleaseGate),
+			QualityProfileID: v.PickRulesID, Monitored: kept(t.ID, t.KeepUpToDate), MinimumAvailability: availability(t.ReleaseGate),
 			IsAvailable: library.GateOpen(t.GateDriver, t.GateOpensAt, now), Runtime: t.RuntimeMinutes, TmdbID: sourceID(t.SourceIDs, "tmdb"),
 			ImdbID: t.SourceIDs["imdb"], TitleSlug: t.SourceIDs["tmdb"], Genres: nonNil(t.Genres), Tags: []int64{}, Added: utc(t.CreatedAt),
 			Images: h.libraryImages(ctx, t), AlternateTitles: ptr(alternateTitles(h.side, t.ID, t.Aliases)), OriginalLanguage: ptr(originalLanguage(h.side, t.OriginalLanguage))}
@@ -678,7 +682,7 @@ func (h *handler) putMovieOne(ctx context.Context, t mediafiles.Title, in movieI
 	if g := gateOf(in.MinimumAvailability); g != "" && g != t.ReleaseGate {
 		c.ReleaseGate = &g
 	}
-	mains, err := h.mainVersions(ctx, []int64{t.ID})
+	mains, err := h.versionsHere(ctx, []int64{t.ID})
 	if err != nil {
 		return nil, err
 	}

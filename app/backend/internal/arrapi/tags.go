@@ -263,7 +263,7 @@ func (h *handler) tagDetail(w http.ResponseWriter, r *http.Request) {
 	live := map[int64]bool{}
 	if len(ids) > 0 {
 		slices.Sort(ids)
-		ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = ? AND state != 'removed' AND id IN "+idList(slices.Compact(ids)), h.folderKind())
+		ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = ? AND state != 'removed' AND id IN "+idList(slices.Compact(ids))+h.which.TitlesWhere(), h.folderKind())
 		if err != nil {
 			internalError(w, err)
 			return

@@ -70,6 +70,14 @@ Through a reverse proxy or Cloudflare, use port `443` with **Use SSL** on.
 
 The calls Agregarr's test makes have been checked against HolyArrs, and `monitorType` (`all`, `firstSeason`, `lastSeason`, `future`, `recent`, `existing`, `pilot`, `none`) and `searchOnAdd` map to HolyArrs season choices (`searchOnAdd` stays off when `monitorType` is `none`). Agregarr itself has not been tried end to end.
 
+## The 4K addresses
+
+`/sonarr4k` and `/radarr4k` answer like `/sonarr` and `/radarr`, but about each title's 4K Version: its file, its folder, and whether it is missing. Titles without a 4K Version are not listed. A movie or an episode counts as monitored there while HolyArrs keeps its 4K copy up to date. A show and its seasons count as monitored while both they and the 4K Version are kept up to date, so an episode you turned on by hand can be monitored in a show that is not. The history there leaves out renames and what was imported from the old apps' own history, and episodes have no last search time. Use the same key as on the normal address.
+
+They only read. Adding, changing, deleting and searching there answer 405, and nothing in HolyArrs changes. The refresh and rescan commands work, on the whole title. Sent without a title, they cover the whole Library, as on the normal address.
+
+Use them for a second Bazarr that finds subtitles for the 4K files. Don't set one up as Seerr's 4K server yet: Seerr could see the 4K copies there, but its requests and removals would be refused.
+
 ## Bazarr
 
 1. In Bazarr, open **Settings > Sonarr**.

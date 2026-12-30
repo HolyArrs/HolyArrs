@@ -177,7 +177,7 @@ func parseTime(s *string) *time.Time {
 // seasonCountsOf reads the counts of every season of the shows in ids,
 // keyed by show and season. One grouped query avoids a query per show.
 func (h *handler) seasonCountsOf(ctx context.Context, ids []int64) (map[int64]map[int]*seasonCounts, error) {
-	counts, err := library.SeasonCounts(ctx, h.Store.Read(), ids, h.now())
+	counts, err := library.SeasonCounts(ctx, h.Store.Read(), h.which, ids, h.now())
 	if err != nil {
 		return nil, err
 	}
@@ -208,7 +208,7 @@ func (h *handler) seasonCountsOf(ctx context.Context, ids []int64) (map[int64]ma
 // seasons and counts, in a fixed number of queries.
 func (h *handler) loadSeries(ctx context.Context, where string, args ...any) ([]series, error) {
 	db := h.Store.Read()
-	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = 'show' AND state != 'removed' AND "+where+" ORDER BY sort_name, id", args...)
+	ts, err := database.Select[mediafiles.Title](ctx, db, "titles", "kind = 'show' AND state != 'removed' AND "+where+h.which.TitlesWhere()+" ORDER BY sort_name, id", args...)
 	if err != nil || len(ts) == 0 {
 		return []series{}, err
 	}
@@ -224,7 +224,7 @@ func (h *handler) loadSeries(ctx context.Context, where string, args ...any) ([]
 	for _, p := range parts {
 		seasonsOf[p.TitleID] = append(seasonsOf[p.TitleID], p)
 	}
-	mains, err := h.mainVersions(ctx, ids)
+	copies, err := h.versionsHere(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -246,7 +246,7 @@ func (h *handler) loadSeries(ctx context.Context, where string, args ...any) ([]
 	}
 	out := make([]series, 0, len(ts))
 	for _, t := range ts {
-		s := h.librarySeries(ctx, t, seasonsOf[t.ID], mains[t.ID], folders, counts[t.ID])
+		s := h.librarySeries(ctx, t, seasonsOf[t.ID], copies[t.ID], folders, counts[t.ID])
 		s.SeasonFolder = ns.ForShow(t).SeasonFolders
 		if l := tags[t.ID]; l != nil {
 			s.Tags = l
@@ -256,9 +256,10 @@ func (h *handler) loadSeries(ctx context.Context, where string, args ...any) ([]
 	return out, nil
 }
 
-// mainVersions reads the main Version of each title in ids.
-func (h *handler) mainVersions(ctx context.Context, ids []int64) (map[int64]mediafiles.Version, error) {
-	vs, err := database.Select[mediafiles.Version](ctx, h.Store.Read(), "versions", "is_main = 1 AND title_id IN "+idList(ids))
+// versionsHere reads the Version of each title in ids that this address
+// tells of: the main one, or on a 4K address the 4K one.
+func (h *handler) versionsHere(ctx context.Context, ids []int64) (map[int64]mediafiles.Version, error) {
+	vs, err := database.Select[mediafiles.Version](ctx, h.Store.Read(), "versions", h.which.Column()+" = 1 AND title_id IN "+idList(ids))
 	out := map[int64]mediafiles.Version{}
 	for _, v := range vs {
 		out[v.TitleID] = v
@@ -317,10 +318,12 @@ func (h *handler) folderByPath(ctx context.Context, p string, rules int64) (int6
 func sourceID(ids map[string]string, k string) int64 { return atoi64(ids[k]) }
 
 func (h *handler) librarySeries(ctx context.Context, t mediafiles.Title, parts []mediafiles.Part, v mediafiles.Version, folders map[int64]mediafiles.LibraryFolder, counts map[int]*seasonCounts) series {
+	// On the 4K address a show and its seasons are kept only while the 4K copy is.
+	copyKept := h.which == mediafiles.MainCopy || v.KeepUpToDate
 	s := series{ID: t.ID, Title: t.Name, SortTitle: t.SortName, Status: showStatus(t.Status), Ended: t.Status == "ended",
 		AlternateTitles: ptr(alternateTitles(h.side, t.ID, t.Aliases)), OriginalLanguage: ptr(originalLanguage(h.side, t.OriginalLanguage)),
 		Images: h.libraryImages(ctx, t), Seasons: []season{}, QualityProfileID: v.PickRulesID, LanguageProfileID: 1,
-		Monitored: t.KeepUpToDate, MonitorNewItems: "all", Runtime: t.RuntimeMinutes, TvdbID: sourceID(t.SourceIDs, "tvdb"),
+		Monitored: t.KeepUpToDate && copyKept, MonitorNewItems: "all", Runtime: t.RuntimeMinutes, TvdbID: sourceID(t.SourceIDs, "tvdb"),
 		TvMazeID: sourceID(t.SourceIDs, "tvmaze"), TmdbID: sourceID(t.SourceIDs, "tmdb"), ImdbID: t.SourceIDs["imdb"],
 		SeriesType: seriesType(t.EpisodeOrder), TitleSlug: itoa(t.ID), Genres: nonNil(t.Genres), Tags: []int64{}, Added: utc(t.CreatedAt)}
 	if t.NewPartsPolicy == "none" {
@@ -354,7 +357,7 @@ func (h *handler) librarySeries(ctx context.Context, t mediafiles.Title, parts [
 		if p.Number != nil {
 			n = *p.Number
 		}
-		se := season{SeasonNumber: n, Monitored: p.KeepUpToDate}
+		se := season{SeasonNumber: n, Monitored: p.KeepUpToDate && copyKept}
 		if n > 0 {
 			all.SeasonCount++
 		}
@@ -516,7 +519,7 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusOK, out) // a malformed id finds nothing
 			return
 		}
-		if id, err := library.ShowByIDs(ctx, h.Store.Read(), map[string]string{kind: v}); err != nil {
+		if id, err := h.showHere(ctx, map[string]string{kind: v}); err != nil {
 			internalError(w, err)
 			return
 		} else if id != 0 {
@@ -549,7 +552,7 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 	if !byID {
 		var unknown []int
 		for i, sh := range list {
-			if id, err := library.ShowByIDs(ctx, h.Store.Read(), sh.IDs); err != nil {
+			if id, err := h.showHere(ctx, sh.IDs); err != nil {
 				internalError(w, err)
 				return
 			} else if id == 0 {
@@ -559,7 +562,7 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 		h.fillShows(ctx, list, unknown)
 	}
 	for _, sh := range list {
-		id, err := library.ShowByIDs(ctx, h.Store.Read(), sh.IDs)
+		id, err := h.showHere(ctx, sh.IDs)
 		if err != nil {
 			internalError(w, err)
 			return
@@ -586,6 +589,19 @@ func (h *handler) lookupSeries(w http.ResponseWriter, r *http.Request) {
 		slices.SortStableFunc(out, func(a, b series) int { return noTVDBID(a) - noTVDBID(b) })
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+// showHere finds the Library show with one of the ids, or 0. On the 4K address a
+// show without a 4K copy is not there, so a lookup answers it as a new one.
+func (h *handler) showHere(ctx context.Context, ids map[string]string) (int64, error) {
+	id, err := library.ShowByIDs(ctx, h.Store.Read(), ids)
+	if err != nil || id == 0 {
+		return 0, err
+	}
+	if has, err := mediafiles.TitleHasCopy(ctx, h.Store.Read(), h.which, id); err != nil || !has {
+		return 0, err
+	}
+	return id, nil
 }
 
 func noTVDBID(s series) int {

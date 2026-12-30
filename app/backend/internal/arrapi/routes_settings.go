@@ -112,11 +112,17 @@ func (h *Handlers) deleteFilesOn(ctx context.Context) bool {
 	return h.switchOn(ctx, settingDeleteFile)
 }
 
-// Gate answers 404 for both prefixes while the arr API is off.
+// Gate answers 404 for every prefix while the arr API is off, and sends the
+// 4K addresses on to their side.
 func (h *Handlers) Gate(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		r, clean := fourKAddress(r)
 		if accounts.ArrSide(r.URL.Path) != "" && !h.On(r.Context()) {
 			http.NotFound(w, r)
+			return
+		}
+		if !clean {
+			message(w, http.StatusBadRequest, "the address has a doubled slash or a dot part; check the URL base")
 			return
 		}
 		next.ServeHTTP(w, r)
