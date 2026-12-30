@@ -192,23 +192,20 @@ const videoReplaced = `CASE WHEN l.looked_at <= f.updated_at
 				OR l.video_modified IS NOT CAST(json_extract(f.media_info, '$.inspection_modified') AS INTEGER))
 			THEN 1 ELSE 0 END`
 
-// staleUnlookedSQL reads present main movie/episode Files with no subtitle_looks
-// row in f.id order using files PK, subtitle_looks_file covering index, and
-// slots_file index (no SCAN slots, no temp B-trees).
-const staleUnlookedSQL = `SELECT f.id, i.title_id, f.version_id, i.id, NULL,
-	json_extract(f.media_info, '$.audio_languages'), json_extract(f.media_info, '$.audio_unknown'), 0
+// staleUnlookedSQL reads the Files with no look yet, in id order without a sort,
+// so the reader can stop as soon as it has enough. staleLookedSQL reads the
+// others, the longest ago first.
+const (
+	staleUnlookedSQL = `SELECT f.id, t.id, t.kind, f.version_id, i.id, NULL, NULL, NULL, 0
 	FROM files f
 	LEFT JOIN subtitle_looks l ON l.file_id = f.id
 	CROSS JOIN slots s ON s.file_id = f.id
 	JOIN items i ON i.id = s.item_id
 	JOIN titles t ON t.id = i.title_id
 	WHERE l.file_id IS NULL AND f.role = 'main' AND f.state = 'present'
-		AND t.state != 'removed' AND i.kind IN ('movie', 'episode') AND f.id > ?
-	ORDER BY f.id LIMIT ?`
-
-// staleLookedSQL reads already-looked present main movie/episode Files driven
-// from subtitle_looks so unlooked Files stop early without touching this pass.
-const staleLookedSQL = `SELECT l.file_id, i.title_id, f.version_id, i.id, l.wish,
+		AND t.state != 'removed' AND i.kind IN ('movie', 'episode')
+	ORDER BY f.id`
+	staleLookedSQL = `SELECT f.id, t.id, t.kind, f.version_id, i.id, l.wish,
 	json_extract(f.media_info, '$.audio_languages'), json_extract(f.media_info, '$.audio_unknown'),
 	` + videoReplaced + `
 	FROM subtitle_looks l
@@ -219,121 +216,76 @@ const staleLookedSQL = `SELECT l.file_id, i.title_id, f.version_id, i.id, l.wish
 	WHERE f.role = 'main' AND f.state = 'present'
 		AND t.state != 'removed' AND i.kind IN ('movie', 'episode')
 	ORDER BY l.looked_at, l.file_id`
-
-type staleCand struct {
-	file, title, version, item int64
-	wish, audio                sql.NullString
-	unknown                    sql.NullBool
-	replaced                   bool
-}
-
-func appendStale(ctx context.Context, db *sql.DB, res **wishResolver, cs []staleCand, limit int, out []int64, seen map[int64]bool) []int64 {
-	for _, c := range cs {
-		if len(out) >= limit {
-			break
-		}
-		if seen[c.file] {
-			continue
-		}
-		if c.replaced {
-			seen[c.file] = true
-			out = append(out, c.file)
-			continue
-		}
-		if *res == nil {
-			*res = newWishResolver(ctx, db)
-		}
-		w, err := (*res).For(ctx, c.title, c.version, c.item)
-		if err != nil || len(w.Wants) == 0 {
-			continue
-		}
-		var list []any
-		_ = json.Unmarshal([]byte(c.audio.String), &list)
-		info := map[string]any{"audio_languages": list}
-		if c.unknown.Valid {
-			info["audio_unknown"] = c.unknown.Bool
-		}
-		if c.wish.Valid && c.wish.String == lookKey(w.Wants, audioOf(info)) {
-			continue
-		}
-		seen[c.file] = true
-		out = append(out, c.file)
-	}
-	return out
-}
+)
 
 // staleFiles appends to out, up to limit, Files that were never looked at,
 // were looked at under a different wish than they have now, or whose video
 // was replaced in place since. Those are looked at also without a wish, so a
 // track that is gone is no longer listed. One look settles each.
 func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen map[int64]bool) ([]int64, error) {
-	if limit <= len(out) {
-		return out, nil
-	}
 	db := s.Store.Read()
-	var res *wishResolver
-
-	// Pass 1: unlooked files in bounded keyset chunks driven from files PK.
-	chunk := min(max(limit*2, 100), 2000)
-	afterID := int64(0)
-	for len(out) < limit {
-		rows, err := db.QueryContext(ctx, staleUnlookedSQL, afterID, chunk)
-		if err != nil {
-			return nil, err
-		}
-		cs := make([]staleCand, 0, chunk)
-		for rows.Next() {
-			var c staleCand
-			if err := rows.Scan(&c.file, &c.title, &c.version, &c.item, &c.wish, &c.audio, &c.unknown, &c.replaced); err != nil {
-				rows.Close()
-				return nil, err
-			}
-			cs = append(cs, c)
-		}
-		rows.Close()
-		if err := rows.Err(); err != nil {
-			return nil, err
-		}
-		if len(cs) == 0 {
-			break
-		}
-		full := len(cs) == chunk
-		lastID := cs[len(cs)-1].file
-		if full && cs[0].file != lastID {
-			// Do not split a multi-episode file across chunk boundaries.
-			for len(cs) > 0 && cs[len(cs)-1].file == lastID {
-				cs = cs[:len(cs)-1]
-			}
-		}
-		afterID = cs[len(cs)-1].file
-		out = appendStale(ctx, db, &res, cs, limit, out, seen)
-		if !full {
-			break
-		}
-	}
-	if len(out) >= limit {
-		return out, nil
-	}
-
-	// Pass 2: looked files driven from subtitle_looks.
-	rows, err := db.QueryContext(ctx, staleLookedSQL)
+	res := newWishResolver(ctx, db)
+	// Every wish is read up front: a query per title costs more than the pass,
+	// and none may run while the rows below are open.
+	own, err := wishesByTitle(ctx, db)
 	if err != nil {
 		return nil, err
 	}
-	var cs []staleCand
-	for rows.Next() {
-		var c staleCand
-		if err := rows.Scan(&c.file, &c.title, &c.version, &c.item, &c.wish, &c.audio, &c.unknown, &c.replaced); err != nil {
-			rows.Close()
+	wants := func(kind string, title, version, item int64) []Want {
+		if kind == "artist" || res.off(kind) {
+			return nil
+		}
+		return pickWish(own[title], kind, res.st, version, item).Wants
+	}
+	queries := []string{staleUnlookedSQL, staleLookedSQL}
+	if len(own) == 0 && len(wants("movie", 0, 0, 0)) == 0 && len(wants("show", 0, 0, 0)) == 0 {
+		queries = queries[1:] // nothing is wanted anywhere, so no File waits for its first look
+	}
+	for _, q := range queries {
+		if len(out) >= limit {
+			break
+		}
+		if out, err = appendStale(ctx, db, q, wants, limit, out, seen); err != nil {
 			return nil, err
 		}
-		cs = append(cs, c)
 	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
+	return out, nil
+}
+
+func appendStale(ctx context.Context, db reader, query string, wants func(kind string, title, version, item int64) []Want, limit int, out []int64, seen map[int64]bool) ([]int64, error) {
+	rows, err := db.QueryContext(ctx, query)
+	if err != nil {
 		return nil, err
 	}
-	return appendStale(ctx, db, &res, cs, limit, out, seen), nil
+	defer rows.Close()
+	for len(out) < limit && rows.Next() {
+		var file, title, version, item int64
+		var kind string
+		var wish, audio sql.NullString
+		var unknown sql.NullBool
+		var replaced bool
+		if rows.Scan(&file, &title, &kind, &version, &item, &wish, &audio, &unknown, &replaced) != nil || seen[file] {
+			continue
+		}
+		if !replaced {
+			ws := wants(kind, title, version, item)
+			if len(ws) == 0 {
+				continue
+			}
+			var list []any
+			_ = json.Unmarshal([]byte(audio.String), &list)
+			info := map[string]any{"audio_languages": list}
+			if unknown.Valid {
+				info["audio_unknown"] = unknown.Bool
+			}
+			if wish.Valid && wish.String == lookKey(ws, audioOf(info)) {
+				continue
+			}
+		}
+		seen[file] = true
+		out = append(out, file)
+	}
+	return out, rows.Err()
 }
 
 // QueueLook asks for a look at every File staleFiles names. A look reads what
