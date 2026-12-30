@@ -2,8 +2,12 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { bytes } from '#lib/core/format.ts';
 
-export const kindWord = (k: string) => (k === 'show' ? t('settings.libraryFolders.shows') : k === 'music' ? t('settings.libraryFolders.music') : t('settings.libraryFolders.movies'));
-export const kindIcon = (k: string) => (k === 'show' ? 'tv' : k === 'music' ? 'music' : 'film') as 'tv' | 'music' | 'film';
+export const kindWord = (k: string) => (k === 'show' ? t('settings.libraryFolders.shows') : k === 'music' ? t('settings.libraryFolders.music') : k === 'book' ? t('settings.libraryFolders.books') : t('settings.libraryFolders.movies'));
+// The line on a folder's card and at the top of its settings.
+export const forKind = (k: string) => (k === 'show' ? t('settings.libraryFolders.forShows') : k === 'music' ? t('settings.libraryFolders.forMusic') : k === 'book' ? t('settings.libraryFolders.forBooks') : t('settings.libraryFolders.forMovies'));
+// Audio languages, a protected file and the plugin step after import are for video only.
+export const isVideo = (k: string) => k !== 'music' && k !== 'book';
+export const kindIcon = (k: string) => (k === 'show' ? 'tv' : k === 'music' ? 'music' : k === 'book' ? 'book' : 'film') as 'tv' | 'music' | 'book' | 'film';
 // The number and its unit apart, so the number can stand out as on the Home storage tile.
 export const sizeParts = (n: number) => {
 	const [num, unit = ''] = bytes(n).split(' ');
