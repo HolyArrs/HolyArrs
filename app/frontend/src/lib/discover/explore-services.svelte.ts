@@ -1,11 +1,12 @@
 // Explore's streaming service picker: the person's services and the choice kept for later.
 import { defaultRegion } from '#lib/ui/region.ts';
-import { pickerServices, readServices, serviceRegion, SERVICES_KEY, SERVICES_SHOWN, type WatchService } from './explore-services.ts';
+import { pickerServices, readServices, serviceRegion, writeServices, SERVICES_KEY, SERVICES_SHOWN, type WatchService } from './explore-services.ts';
 import { api } from '#lib/core/api.ts';
 
 export function createExploreServices(ctx: any) {
 	const region = serviceRegion(defaultRegion());
 	let services = $state<WatchService[]>([]);
+	let listState = $state<'loading' | 'ready' | 'failed'>('loading');
 	/** null until the person picks once (the row then asks them to). */
 	let picked = $state<number[] | null>(null);
 	const shownServices = $derived(pickerServices(services, picked ?? []));
@@ -20,11 +21,24 @@ export function createExploreServices(ctx: any) {
 		}
 	}
 
+	/** Keeps the services this person has, on this device. */
+	function savePicked(ids: number[]) {
+		picked = ids;
+		try {
+			localStorage.setItem(SERVICES_KEY, writeServices(region, ids, localStorage.getItem(SERVICES_KEY)));
+		} catch {
+			/* Kept until the page closes. */
+		}
+	}
+
 	async function loadServices() {
+		listState = 'loading';
 		try {
 			services = (await api.get<{ services: WatchService[] }>(`/watch-services?region=${region}`, ctx.gone.signal)).services ?? [];
+			listState = 'ready';
 		} catch {
 			services = [];
+			listState = 'failed';
 		}
 	}
 
@@ -41,6 +55,10 @@ export function createExploreServices(ctx: any) {
 			return region;
 		},
 		readPicked,
+		savePicked,
+		get state() {
+			return listState;
+		},
 		loadServices,
 		get services() {
 			return services;

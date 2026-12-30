@@ -213,7 +213,7 @@
 	const genreView = createExploreGenre(genreViewCtx);
 	const catalog = createCatalog({
 		get type() { return type; },
-		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region }; },
+		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region, all: servicesView.services, state: servicesView.state, load: () => void servicesView.loadServices(), save: saveServices }; },
 		here,
 		changed: () => { settleCancel?.(); back = null; scrollTo({ top: 0, behavior: 'instant' }); }
 	});
@@ -281,13 +281,13 @@
 	const taken = $derived([...heroCards.map(cardIdentity), ...servicesShown]);
 	// New on your services: one row from New & Popular's kept lists, right after Trending on streaming, leaving out what the hero and that row show (hidden under 6).
 	let newServices = $state<(ExploreRow & { wide: boolean; type: string }) | null>(null);
-	let newFor = '';
+	let newFor = $state('');
 	$effect(() => {
 		const t = type;
 		if (!headLoaded || t === 'music' || newFor === t) return;
 		newFor = t;
 		newServices = null;
-		api.get<NewServicesAnswer>(newServicesPath(t), gone.signal).then(
+		api.get<NewServicesAnswer>(newServicesPath(t, servicesView.picked ?? []), gone.signal).then(
 			(a) => newFor === t && (newServices = serverRow(a.row)),
 			() => {}
 		);
@@ -469,6 +469,11 @@
 		},
 	};
 	const servicesView = createExploreServices(servicesViewCtx);
+	/** The rows under the filter are built from the services too: read them again. */
+	function saveServices(ids: number[]) {
+		servicesView.savePicked(ids);
+		void loadHead().then(() => (newFor = ''));
+	}
 	const gone = new AbortController();
 	onMount(() => {
 		const current = here();

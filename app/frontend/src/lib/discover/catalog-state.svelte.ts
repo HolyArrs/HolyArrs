@@ -5,6 +5,7 @@ import { GENRES } from './genres.ts';
 import { emptyFilter, filtering, parseFilter, writeFilter, type CatalogFilter } from './catalog.ts';
 import type { ExploreType } from './explore-type.ts';
 import type { Genre } from './genres.ts';
+import type { ServicePicks } from './explore-services.ts';
 
 export interface CatalogCtx {
 	readonly type: ExploreType;
@@ -12,8 +13,8 @@ export interface CatalogCtx {
 	here: () => Pick<URL, 'href'> & { searchParams: Pick<URLSearchParams, 'get'> };
 	/** The genre page that is open, if any: filtering from it starts from its genre. */
 	readonly genre: Genre | null;
-	/** The streaming services this person picked, and their region. */
-	readonly services: { ids: number[]; region: string };
+	/** The streaming services this person picked, and their region. A page where they can be picked gives the rest of ServicePicks. */
+	readonly services: Pick<ServicePicks, 'ids' | 'region'> & Partial<ServicePicks>;
 	/** Called once a filter change is in the address, to start at the top. */
 	changed: () => void;
 }
