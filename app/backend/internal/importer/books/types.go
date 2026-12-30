@@ -156,6 +156,10 @@ const (
 	// SeveralBooks: the form may hold more than one book, such as a trilogy in
 	// one file. It is never cut.
 	SeveralBooks DoubtKind = "several_books"
+	// TitlesDiffer: the title of this form and that of another form of the book
+	// share only a piece. The rest can be a subtitle, or the title of another
+	// book of the series.
+	TitlesDiffer DoubtKind = "titles_differ"
 	// NarratorsDiffer: the parts name different narrators.
 	NarratorsDiffer DoubtKind = "narrators_differ"
 	// AlbumsDiffer: the parts name different books, but their names run on.

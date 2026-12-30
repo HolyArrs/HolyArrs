@@ -18,6 +18,8 @@ const banned = ['Monitored', 'Activity', 'Wanted', 'Cutoff', 'Quality Profile', 
 // Codes and names the scan picks up that no one reads as words (setting values,
 // ids, kinds); they stay out of the file and the check.
 const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 'key', 'movie', 'show', 'artist',
+	// File kinds of importer/books, never shown.
+	'book', 'unread', 'partial',
 	// The audio codec and HDR labels a file name carries (mediafiles/naming_media.go): names, not words to translate.
 	'AAC', 'AC3', 'EAC3', 'DTS', 'DTS-HD', 'TrueHD', 'FLAC', 'ALAC', 'MP3', 'Opus', 'Vorbis', 'PCM', 'DolbyVision', 'HDR10', 'HDR10+', 'HLG',
 	// Device families in a Pick rules points line (mediafiles/device_play.go): product names.
