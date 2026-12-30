@@ -2,7 +2,9 @@ package downloads
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"io"
 	"strconv"
 	"strings"
 )
@@ -33,6 +35,91 @@ type nzbgetStatus struct {
 // nzbgetHeld reports a job a paused download queue holds: one waiting or
 // downloading. Repair and unpack go on while downloads are paused.
 func nzbgetHeld(j Job) bool { return j.Detail == "QUEUED" || j.Detail == "DOWNLOADING" }
+
+// readErrTracker remembers the first non-EOF read error from an HTTP body so
+// streaming JSON decoding can distinguish a broken connection from bad JSON.
+type readErrTracker struct {
+	r   io.Reader
+	err error
+}
+
+func (t *readErrTracker) Read(p []byte) (int, error) {
+	n, err := t.r.Read(p)
+	if err != nil && !errors.Is(err, io.EOF) && t.err == nil {
+		t.err = err
+	}
+	return n, err
+}
+
+func nzbgetDecodeRPC(method string, r io.Reader, out any) (rpcErr *nzbgetRPCError, rawResult json.RawMessage, hasResult, nullResult bool, err error) {
+	dec := json.NewDecoder(r)
+	tok, err := dec.Token()
+	if err != nil || tok != json.Delim('{') {
+		return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+	}
+	for dec.More() {
+		kt, err := dec.Token()
+		if err != nil {
+			return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+		}
+		key, ok := kt.(string)
+		if !ok {
+			return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+		}
+		switch key {
+		case "error":
+			if err := dec.Decode(&rpcErr); err != nil {
+				return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+			}
+		case "result":
+			if rows, isRows := out.(*[]nzbgetRow); isRows {
+				rt, err := dec.Token()
+				if err != nil {
+					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+				}
+				if rt == nil {
+					hasResult, nullResult = true, true
+					continue
+				}
+				if rt != json.Delim('[') {
+					return nil, nil, false, false, nzbgetReply{method, "invalid result"}
+				}
+				list := []nzbgetRow{}
+				for dec.More() {
+					var row nzbgetRow
+					if err := dec.Decode(&row); err != nil {
+						return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+					}
+					list = append(list, row)
+				}
+				if end, err := dec.Token(); err != nil || end != json.Delim(']') {
+					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+				}
+				*rows = list
+				hasResult = true
+			} else {
+				var raw json.RawMessage
+				if err := dec.Decode(&raw); err != nil {
+					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+				}
+				if string(raw) == "null" {
+					hasResult, nullResult = true, true
+				} else {
+					rawResult, hasResult = raw, true
+				}
+			}
+		default:
+			var discard json.RawMessage
+			if err := dec.Decode(&discard); err != nil {
+				return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+			}
+		}
+	}
+	if tok, err := dec.Token(); err != nil || tok != json.Delim('}') {
+		return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+	}
+	return rpcErr, rawResult, hasResult, nullResult, nil
+}
 
 // Queue returns the current queue snapshot.
 func (n *NZBGet) Queue(ctx context.Context) (QueuePage, error) {

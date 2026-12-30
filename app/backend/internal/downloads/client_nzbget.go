@@ -23,8 +23,10 @@ import (
 )
 
 const (
-	nzbgetMarker = "HolyArrsID"
-	nzbgetMaxNZB = 16 << 20
+	nzbgetMarker       = "HolyArrsID"
+	nzbgetMaxNZB       = 16 << 20
+	nzbgetMaxReply     = 8 << 20
+	nzbgetMaxListReply = 128 << 20
 	// nzbgetAppendTimeout gives NZBGet time to read a large NZB before it answers;
 	// a season pack on a Raspberry Pi can take longer than the usual 30 seconds.
 	nzbgetAppendTimeout = 3 * time.Minute
@@ -366,7 +368,9 @@ func (n *NZBGet) rpc(ctx context.Context, method string, params []any, out any) 
 		return fmt.Errorf("nzbget %s: bad address", method)
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.SetBasicAuth(n.user, n.pass)
+	if n.user != "" || n.pass != "" {
+		req.SetBasicAuth(n.user, n.pass)
+	}
 	resp, err := n.http.Do(req)
 	if err != nil {
 		if ctx.Err() != nil {
@@ -378,31 +382,49 @@ func (n *NZBGet) rpc(ctx context.Context, method string, params []any, out any) 
 		return errDownloaderUnavailable
 	}
 	defer resp.Body.Close()
-	body, _ := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
 	if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
 		return ErrAuth
 	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
 		return adapterHTTPError{resp.StatusCode}
 	}
-	var answer struct {
-		Result json.RawMessage `json:"result"`
-		Error  *nzbgetRPCError `json:"error"`
+	limit := int64(nzbgetMaxReply)
+	if _, isRows := out.(*[]nzbgetRow); isRows {
+		limit = nzbgetMaxListReply
 	}
-	if err := json.Unmarshal(body, &answer); err != nil {
-		return nzbgetReply{method, "the address did not answer like NZBGet"}
+	tracker := &readErrTracker{r: resp.Body}
+	lr := &io.LimitedReader{R: tracker, N: limit}
+	rpcErr, rawResult, hasResult, nullResult, err := nzbgetDecodeRPC(method, lr, out)
+	if err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		if tracker.err != nil {
+			if errors.Is(tracker.err, outbound.ErrAddressRefused) {
+				return outbound.Refusal(tracker.err)
+			}
+			return errDownloaderUnavailable
+		}
+		if lr.N == 0 {
+			return nzbgetReply{method, "the reply was too large"}
+		}
+		return err
 	}
-	if answer.Error != nil {
-		if answer.Error.Code == http.StatusUnauthorized {
+	if rpcErr != nil {
+		if rpcErr.Code == http.StatusUnauthorized {
 			return ErrAuth
 		}
-		return nzbgetReply{method, fmt.Sprintf("NZBGet answered %q (code %d)", nzbgetMessage(answer.Error.Message, n.pass), answer.Error.Code)}
+		return nzbgetReply{method, fmt.Sprintf("NZBGet answered %q (code %d)", nzbgetMessage(rpcErr.Message, n.pass), rpcErr.Code)}
 	}
-	if len(answer.Result) == 0 || string(answer.Result) == "null" {
+	if !hasResult || nullResult {
 		return nzbgetReply{method, "empty result"}
 	}
-	if err := json.Unmarshal(answer.Result, out); err != nil {
-		return nzbgetReply{method, "invalid result " + nzbgetMessage(string(answer.Result), n.pass)}
+	if rawResult != nil {
+		if err := json.Unmarshal(rawResult, out); err != nil {
+			return nzbgetReply{method, "invalid result " + nzbgetMessage(string(rawResult), n.pass)}
+		}
 	}
 	return nil
 }
