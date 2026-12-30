@@ -280,7 +280,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			slotIDs = append(slotIDs, set.eps[i].sl.ID)
 		}
 	}
-	turnedFor := s.turnedDownFor(ctx, slotIDs)
+	turned := s.turnedDownFor(ctx, slotIDs)
 	if set.window > 0 {
 		rules.packAny = false // every episode of the window must gain
 	}
@@ -349,7 +349,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			ss.MatchReasons = append(ss.MatchReasons, mediafiles.Reason{Step: "match", Rule: mediafiles.SourceIDRule, Effect: "pass", Detail: "the Source's id for it is this show's"})
 		}
 		if ss.Match.Title != nil {
-			set.lines(&ss, rels[i], refs, byItem, rules, turnedFor)
+			set.lines(&ss, rels[i], refs, byItem, rules, turned.of)
 		}
 		if len(ss.SlotIDs) == 1 && ss.Current != nil {
 			// Judge compares one Slot's copy: the advice for that Slot.
@@ -378,7 +378,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	} else {
 		mediafiles.Rank(rels, vs, body)
 	}
-	return rels, vs, nil
+	return rels, vs, turned.err
 }
 
 func matchFail(rule, detail string) mediafiles.Reason {
