@@ -120,3 +120,53 @@ func TestMatchEpisodesOfAWholeShow(t *testing.T) {
 		t.Errorf("complete series: %+v %q", found, why)
 	}
 }
+
+// What stands after the tags counts too: another season, a part or some
+// episodes are never the whole show, however the name is read.
+func TestWholeShowLooksPastTheTags(t *testing.T) {
+	for _, name := range []string{
+		"[G] Dungeon People [1080p] [2nd Season]",
+		"[G] Dungeon People [1080p] [Second Season]",
+		"[G] Dungeon People [1080p] [Season Two]",
+		"[G] Dungeon People [1080p] [II]",
+		"[G] Dungeon People [1080p] [2nd Cour]",
+		"[G] Dungeon People [1080p] [Part II]",
+		"[G] Dungeon People (Second Season 1080p)",
+		"[G] Dungeon People (1080p) [Episodes 01-06] [Batch]",
+		"[G] Dungeon People [1080p] [01-06]",
+		"[G] Dungeon People [1080p] [01 ~ 06]",
+		"[G] Dungeon People [1080p] [05]",
+		"[G] Dungeon People [1 to 6 1080p]",
+	} {
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, dungeonLib()); p.Kind.Value == releasename.KindComplete {
+			t.Errorf("%s: read as the whole of %q", name, p.Title.Value)
+		}
+	}
+	// Bit depth, sound channels and a checksum are no episode numbers.
+	const name = "[G] Dungeon People [BD 1080p x265-10-bit AAC 2.0][10-bit][5.1][A1B2C3D4]"
+	if p := ParseForLibrary(name, releasename.Hints{Show: true}, dungeonLib()); p.Kind.Value != releasename.KindComplete {
+		t.Errorf("%s: read as %s %q", name, p.Kind.Value, p.Title.Value)
+	}
+}
+
+func TestWholeShowIsNeverAnAlbum(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		taken bool
+	}{
+		{"[Nipponsei] Dungeon People [FLAC]", false},
+		{"[Nipponsei] Dungeon People [MP3 320]", false},
+		{"[Nipponsei] Dungeon People [320kbps]", false},
+		{"[GRP] Dungeon People (Complete) [FLAC]", false},
+		{"Dungeon People (Complete) (MP3)", false},
+		{"[GRP] Dungeon People [WEB FLAC]", false},
+		{"[GRP] Dungeon People [BD FLAC]", true},
+		{"[GRP] Dungeon People [WEB x264 FLAC]", true},
+	} {
+		h := releasename.Hints{Show: true}
+		p := ParseForLibrary(c.name, h, dungeonLib())
+		if taken := p.Kind.Value == releasename.KindComplete; taken != c.taken || !taken && !reflect.DeepEqual(p, releasename.Parse(c.name, h)) {
+			t.Errorf("%s: read as %s %q", c.name, p.Kind.Value, p.Title.Value)
+		}
+	}
+}

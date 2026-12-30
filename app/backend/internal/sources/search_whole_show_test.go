@@ -1,12 +1,16 @@
 package sources
 
 import (
+	"context"
 	"net/url"
+	"reflect"
 	"slices"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -79,5 +83,64 @@ func TestFeedMatchesAWholeShow(t *testing.T) {
 	}
 	if m := matchFeedItem(Item{Title: groupPack}, []mediafiles.TitleRef{show, movie}, true, false); m.Title != nil && m.Title.ID == 1 {
 		t.Errorf("a movie has the name too: %+v", m)
+	}
+}
+
+// An album named like a show goes on to the album step.
+func TestFeedLeavesAnAlbumToTheArtist(t *testing.T) {
+	refs := []mediafiles.TitleRef{{ID: 1, Name: "Nana", Kind: "show"}, {ID: 2, Name: "Nana", Kind: "artist"}}
+	for _, name := range []string{"[GRP] Nana (Complete) [FLAC]", "Nana (Complete) [FLAC]", "[Nipponsei] Nana [FLAC]", "[Nipponsei] Nana [MP3 320]", "Nana - Discography (Complete) [FLAC]"} {
+		want := mediafiles.MatchRelease(releasename.Parse(name, releasename.Hints{Music: true}), refs)
+		got := matchFeedItem(Item{Title: name}, refs, true, true)
+		t.Logf("%s: album step gives %+v", name, want)
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: %+v, the album step gives %+v", name, got, want)
+		}
+	}
+}
+
+// An episode search takes no season pack, so no whole show either.
+func TestEpisodeSearchRefusesAWholeShow(t *testing.T) {
+	for _, name := range []string{groupPack, completePack} {
+		ts := &tvServer{answer: func(url.Values) []string { return []string{name + "|3600"} }}
+		f := seedShow(t, ts.start(t), nil)
+		oneSeason(t, f)
+		runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: f.slots["S01E01"]}, nil)
+		if rel := relByName(t, f.fixture, name); rel.State != "refused" || !hasCode(rel, "match.season_pack") {
+			t.Errorf("%s: %s %v", name, rel.State, reasonCodes(rel))
+		}
+	}
+}
+
+// Good copies stay: a whole show no better than them is not taken, also with
+// one episode missing.
+func TestWholeShowLeavesGoodFiles(t *testing.T) {
+	for _, have := range [][]string{{"S01E01", "S01E02", "S01E03"}, {"S01E01", "S01E02"}} {
+		ts := &tvServer{answer: func(url.Values) []string { return []string{completePack + "|3600"} }}
+		f := seedShow(t, ts.start(t), nil)
+		oneSeason(t, f)
+		for _, e := range have {
+			addFile(t, f, f.slots[e], "Copper.Valley."+e+".1080p.BluRay.x264-GRP")
+			exec(t, f.fixture, "UPDATE slots SET state = 'better_wanted' WHERE id = ?", f.slots[e])
+		}
+		runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, map[string]any{"version_id": f.verID, "by_hand": true})
+		// The season search and the episode searches after it each store a row.
+		rels, err := database.Select[domain.Release](context.Background(), f.s.Read(), "releases", "name = ? ORDER BY id", completePack)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.ContainsFunc(rels, func(r domain.Release) bool { return hasCode(r, "match.pack_share") }) {
+			t.Errorf("with %v: not judged as a season pack: %d rows", have, len(rels))
+		}
+		for _, rel := range rels {
+			if rel.State != "refused" || hasCode(rel, "match.several_seasons") {
+				t.Errorf("with %v: %s %v", have, rel.State, reasonCodes(rel))
+			}
+		}
+		for _, e := range have {
+			if st := f.state(t, e); st != mediafiles.SlotBetterWanted {
+				t.Errorf("with %v: %s is %s", have, e, st)
+			}
+		}
 	}
 }
