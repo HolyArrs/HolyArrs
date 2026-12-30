@@ -10,22 +10,23 @@ import (
 const maxChunks = 256
 
 // chunkLength is the play length of the WAV or AIFF file that starts at start;
-// 0 for any other file, and for sound that is packed.
-func chunkLength(r io.ReadSeeker, start, size int64) int {
+// 0 for any other file, and for sound that is packed. mp3 tells whether the file
+// may hold MP3 frames: a WAV file that says so, and any other file.
+func chunkLength(r io.ReadSeeker, start, size int64) (ms int, mp3 bool) {
 	var h [12]byte
 	if _, err := r.Seek(start, io.SeekStart); err != nil {
-		return 0
+		return 0, true
 	}
 	if _, err := io.ReadFull(r, h[:]); err != nil {
-		return 0
+		return 0, true
 	}
 	switch id, kind := string(h[:4]), string(h[8:]); {
 	case id == "FORM" && (kind == "AIFF" || kind == "AIFC"):
-		return aiffLength(r, start+12, size, kind == "AIFC")
+		return aiffLength(r, start+12, size, kind == "AIFC"), false
 	case (id == "RIFF" || id == "RF64") && kind == "WAVE":
 		return wavLength(r, start+12, size)
 	}
-	return 0
+	return 0, true
 }
 
 // eachChunk calls f with the name and size of every chunk from at on, with r
@@ -71,7 +72,7 @@ func aiffLength(r io.ReadSeeker, at, size int64, packed bool) int {
 			// Some codecs tell the bits of the sound before packing.
 			switch string(c[18:22]) {
 			case "NONE", "twos", "sowt":
-			case "alaw", "ALAW", "ulaw", "ULAW":
+			case "raw ", "alaw", "ALAW", "ulaw", "ULAW":
 				width = 1
 			case "in24":
 				width = 3
@@ -86,7 +87,7 @@ func aiffLength(r io.ReadSeeker, at, size int64, packed bool) int {
 		// A program that wrote to a pipe puts a stand-in here, more frames than
 		// the file can hold.
 		frame := int64(binary.BigEndian.Uint16(c[:2])) * width
-		if frames := int64(binary.BigEndian.Uint32(c[2:6])); frame > 0 && frames <= size/frame {
+		if frames := int64(binary.BigEndian.Uint32(c[2:6])); frame > 0 && frames <= (size-at)/frame {
 			ms = playMS(frames, extended(c[8:18]))
 		}
 		return true
@@ -104,14 +105,15 @@ func extended(b []byte) int64 {
 	return int64(binary.BigEndian.Uint64(b[2:]) >> (63 - exp))
 }
 
-// longerForm is what follows the codec in the longer form of a fmt chunk.
+// longerForm is what follows the codec in the sub-format GUID of a fmt chunk in
+// its longer form, WAVE_FORMAT_EXTENSIBLE.
 const longerForm = "\x00\x00\x00\x00\x10\x00\x80\x00\x00\xaa\x00\x38\x9b\x71"
 
 // wavLength divides the size of the data chunk by the bytes a second the fmt
 // chunk tells. For a packed codec that number is often made up, so its length
-// is not told.
-func wavLength(r io.ReadSeeker, at, size int64) int {
-	ms, perSecond, long := 0, int64(0), int64(0)
+// is not told; mp3 is set when that codec is MPEG audio.
+func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
+	perSecond, long := int64(0), int64(0)
 	eachChunk(r, at, size, binary.LittleEndian, func(name string, at, n int64) bool {
 		switch name {
 		case "ds64": // the size of data over 4 GB
@@ -137,6 +139,9 @@ func wavLength(r io.ReadSeeker, at, size int64) int {
 			}
 			switch codec {
 			case 1, 3, 6, 7: // whole numbers, floats, A-law, mu-law
+			case 0x50, 0x55: // MPEG audio, MP3
+				mp3 = true
+				return true
 			default:
 				return true
 			}
@@ -158,11 +163,11 @@ func wavLength(r io.ReadSeeker, at, size int64) int {
 		}
 		return false
 	})
-	return ms
+	return ms, mp3
 }
 
-// maxPlayMS is 12 days: no sound plays longer, and twice as much still fits an
-// int on a 32-bit system.
+// maxPlayMS is 12 days: no sound plays longer, and twice as much, which the
+// importer's check for a whole album in one file takes, still fits a 32-bit int.
 const maxPlayMS = math.MaxInt32 / 2
 
 // playMS is n things at so many a second in milliseconds; 0 when it cannot be.

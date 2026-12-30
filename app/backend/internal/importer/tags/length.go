@@ -72,7 +72,7 @@ func length(r io.ReadSeeker, size int64, mp3 bool) int {
 			return mp4Length(r)
 		}
 	}
-	if ms := chunkLength(r, start, size); ms > 0 || !mp3 {
+	if ms, may := chunkLength(r, start, size); !may || !mp3 {
 		return ms
 	}
 	if _, err := r.Seek(start, io.SeekStart); err != nil {
