@@ -178,7 +178,7 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		id, _ = magnetHash(r.URL)
 	}
 	if r.Skip[id] {
-		return "", errors.New("the torrent belongs to another download")
+		return "", torrentTaken{id}
 	}
 	if id != "" {
 		j, err := tr.get(ctx, id, r.Category)
@@ -229,7 +229,7 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		id = h
 		if r.Skip[id] {
-			return "", errors.New("the torrent belongs to another download")
+			return "", torrentTaken{id}
 		}
 		a["metainfo"] = base64.StdEncoding.EncodeToString(b)
 	}

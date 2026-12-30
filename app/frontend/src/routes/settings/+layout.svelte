@@ -6,12 +6,14 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { outsideWay } from '#lib/ui/sensitive.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import { homeArt, startArt } from './(home)/art.svelte.ts';
 	import { wall } from './(home)/pick.ts';
 	import { arrive, coverPage, push, settingsNav, swap } from './(home)/zoom.ts';
-	import { askInView, inView, reducedMotion } from '#lib/core/motion.ts';
+	import { inView, reducedMotion } from '#lib/core/motion.ts';
 	import { backdrop } from '#lib/accounts/index.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import { partsNow, offPartName, partOff } from '#lib/mediafiles/index.ts';
@@ -102,7 +104,7 @@
 		void goto(to(back.href));
 	}
 
-	// Risky actions (keys, passwords, roles, backups, single sign-on) want the password typed again. The server answers 403 "reauth"; instead of leaving that bare error on the page, ask here, then load the page again. A failed save keeps the page (and its edits) under the box.
+	// Risky actions (keys, passwords, roles, backups, single sign-on) want the password typed again. The server answers 403 "reauth"; instead of leaving that bare error on the page, ask here. A page that could not load shows the box in its place and loads again after; a pressed button asks in a pop-up and keeps the page and its edits.
 	let reauth = $state<'load' | 'save' | null>(null);
 	let pageKey = $state(0);
 	$effect(() => {
@@ -111,6 +113,16 @@
 			reauth = null;
 		}
 	});
+	const askWords = $derived(
+		outsideWay(session.s) ? { title: t('settings.layout.signInAgainTitle') }
+		: !session.s.hasPassword ? { title: t('settings.layout.setPasswordFirst'), description: t('settings.layout.setPasswordDesc') }
+		: { title: t('settings.layout.confirmPasswordLabel'), description: t('settings.layout.confirmPasswordDesc') }
+	);
+	// The pop-up is gone, confirmed or not: whatever waited for the password hears it.
+	function askClosed() {
+		if (reauth === 'save') reauth = null;
+		window.dispatchEvent(new CustomEvent('holyarrs:reauth-closed'));
+	}
 
 	onMount(() => {
 		void refreshSettingsStatus();
@@ -123,10 +135,9 @@
 			if (currentSection?.group === 'profile' || detail?.path?.startsWith('/bridges')) return;
 			// Move from other apps shows its own set-a-password card in the step.
 			if (!session.s.hasPassword && detail?.path?.startsWith('/migrate')) return;
-			const open = reauth !== null;
 			if (reauth !== 'load') reauth = method === 'GET' ? 'load' : 'save';
-			// The box opens in view by itself; asked again while it is already open (the button pressed again further down), bring it back.
-			if (open) askInView(document.getElementById('settings-reauth'));
+			// The pop-up is the answer: the page's own "couldn't save" for the same press stays quiet.
+			if (reauth === 'save') toasts.hush(200);
 		};
 		window.addEventListener('holyarrs:reauth', onReauth);
 		return () => window.removeEventListener('holyarrs:reauth', onReauth);
@@ -171,6 +182,17 @@
 </script>
 
 <svelte:window onhashchange={() => location.hash && highlight(decodeURIComponent(location.hash.slice(1)))} onkeydown={escape} />
+
+{#snippet proof()}
+	{#if outsideWay(session.s)}
+		<!-- No password to confirm: Confirm offers signing in again with Plex, Jellyfin or Emby ("link" asks whenever the proof is stale). -->
+		<Confirm action="link">{#snippet children()}{/snippet}</Confirm>
+	{:else if !session.s.hasPassword}
+		<div use:inView><Button variant="primary" href={to('/account')}>{t('settings.layout.setPasswordLabel')}</Button></div>
+	{:else}
+		<Confirm action="password">{#snippet children()}{/snippet}</Confirm>
+	{/if}
+{/snippet}
 
 {#snippet pill()}
 	<!-- Sources switched off in Parts: the page says Off, not Not set up. -->
@@ -217,19 +239,8 @@
 				<SettingsCard id="settings-blocked" title={t('settings.layout.blocked')} icon="shield">
 					<div><Button href={to('/settings')}>{t('settings.layout.backToSettings')}</Button></div>
 				</SettingsCard>
-			{:else if reauth && outsideWay(session.s)}
-				<!-- No password to confirm: Confirm offers signing in again with Plex, Jellyfin or Emby ("link" asks whenever the proof is stale). -->
-				<SettingsCard id="settings-reauth" title={t('settings.layout.signInAgainTitle')} icon="shield">
-					<Confirm action="link">{#snippet children()}{/snippet}</Confirm>
-				</SettingsCard>
-			{:else if reauth && !session.s.hasPassword}
-				<SettingsCard id="settings-reauth" title={t('settings.layout.setPasswordFirst')} description={t('settings.layout.setPasswordDesc')} icon="shield">
-					<div use:inView><Button variant="primary" href={to('/account')}>{t('settings.layout.setPasswordLabel')}</Button></div>
-				</SettingsCard>
-			{:else if reauth}
-				<SettingsCard id="settings-reauth" title={t('settings.layout.confirmPasswordLabel')} description={t('settings.layout.confirmPasswordDesc')} icon="shield">
-					<Confirm action="password">{#snippet children()}{/snippet}</Confirm>
-				</SettingsCard>
+			{:else if reauth === 'load'}
+				<SettingsCard id="settings-reauth" title={askWords.title} description={askWords.description} icon="shield">{@render proof()}</SettingsCard>
 			{/if}
 			{#if !blocked && reauth !== 'load'}
 				{#key pageKey}{@render children()}{/key}
@@ -237,6 +248,11 @@
 		</div>
 	</div>
 </div>
+
+<!-- A pressed button that needs it asks in a pop-up, over the page or the sheet it was pressed in (#3433). Built as it opens, so the cursor lands in the password field. Last on the page, so a message goes on top of it, not into a sheet below. -->
+<Sheet open={reauth === 'save'} title={askWords.title} description={askWords.description} size="sm" onclose={askClosed}>
+	{#if reauth === 'save'}{@render proof()}{/if}
+</Sheet>
 
 <style>
 	/* Settings reads in one font: paths, keys, addresses and field values use the app font with even-width digits (the log viewer keeps its fixed-width lines). */

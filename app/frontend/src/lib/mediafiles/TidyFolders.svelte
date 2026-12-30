@@ -64,6 +64,7 @@
 		if (m.why === 'exists') return t('library.tidy.whyExists', { path });
 		if (m.why === 'two') return t('library.tidy.whyTwo', { path });
 		if (m.why === 'has_movie') return t('library.tidy.whyHasMovie', { path });
+		if (m.why === 'no_movie') return t('library.tidy.whyNoMovie');
 		return serverWords(m.problem ?? '') ?? m.problem ?? '';
 	}
 

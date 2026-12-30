@@ -41,10 +41,12 @@ type Error struct {
 	// mainApp names Prowlarr or Jackett when its own main page answered an
 	// address with no site in it.
 	mainApp string
-	// reason is the Source's own words for a slow-down answer, and waitSaid
+	// reason is the Source's own words for a slow-down or a refusal, and waitSaid
 	// whether it named the wait (Retry-After); the test line shows both.
 	reason   string
 	waitSaid bool
+	page     bool // a web page was the answer
+	Plain    bool // Msg tells the person what to do, in HolyArrs's own words
 }
 
 // Error describes the failure without the URL.
@@ -86,6 +88,8 @@ type Config struct {
 	PathKeys []string
 	// Site names the built-in site a site-format Source reads (see sites.go).
 	Site string
+	// Named is set for a site whose card only names a reader.
+	Named bool
 	// SiteUser is the person's user id on that site, for a site that asks for one beside the key.
 	SiteUser string
 	// SiteLogin is how the Source signs in to that site: "cookie", or empty for user id + passkey.
@@ -94,6 +98,8 @@ type Config struct {
 	SiteAgent string
 	// BotCheckPin is the bot-check solver this Source's key was typed for (see bot_check_solver.go).
 	BotCheckPin string
+	// Login is set for a Source that signs in with a user name and a password.
+	Login *siteLogin
 }
 
 // Client is a Torznab/Newznab client for one Source. It is safe for
@@ -106,6 +112,8 @@ type Client struct {
 	last time.Time
 	hits []time.Time
 	caps *Caps
+	// wordsUntil is how long caps is only the words fallback of searchCaps; zero when the Source told them.
+	wordsUntil time.Time
 	// pass is, per host, what a bot-check solver's browser got past the check with.
 	pass map[string]*clearance
 	// nyaaRecent holds Nyaa's latest search answers, by address.
@@ -153,6 +161,9 @@ func (c *Client) scrub(msg string) string {
 		}
 	}
 	hide(c.cfg.APIKey)
+	for _, v := range c.cfg.Login.hide() {
+		hide(v)
+	}
 	if c.cfg.Format == "site" {
 		for _, v := range secretValues(c.cfg) {
 			hide(v)
@@ -316,7 +327,7 @@ func (c *Client) sendOnce(ctx context.Context, method, raw string, payload []byt
 	}
 	out, err := c.judge(req, resp, body)
 	app := ""
-	if !siteFeedPath(req.URL.Path) {
+	if !siteFeedPath(req.URL.Path) && !strings.Contains(req.URL.Path, avistazAPI) {
 		app = map[string]string{"prowlarr": "Prowlarr", "jackett": "Jackett"}[doctor.Who(resp.Header, body)]
 	}
 	if app == "" {
@@ -351,13 +362,13 @@ func (c *Client) judge(req *http.Request, resp *http.Response, body []byte) ([]b
 	case (resp.StatusCode == 401 || resp.StatusCode == 403 || resp.StatusCode == 404) && doctor.Other(resp.Header, body, "prowlarr", "jackett", "nzbhydra") != nil:
 		return nil, &Error{Kind: KindBroken, Msg: resp.Status, cause: doctor.Mark(doctor.WrongApp, nil)}
 	case resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden:
-		return nil, &Error{Kind: KindLoginRefused, Msg: resp.Status}
+		return nil, &Error{Kind: KindLoginRefused, Msg: resp.Status, reason: jsonReason(body)}
 	case resp.StatusCode >= 500:
 		return nil, &Error{Kind: KindDown, Msg: resp.Status}
 	case resp.StatusCode == http.StatusBadRequest && doctor.Answer(resp.StatusCode, body) != nil:
 		return nil, &Error{Kind: KindDown, Msg: resp.Status, cause: doctor.Answer(resp.StatusCode, body)}
 	case resp.StatusCode != http.StatusOK:
-		return nil, &Error{Kind: KindBroken, Msg: resp.Status}
+		return nil, &Error{Kind: KindBroken, Msg: resp.Status, reason: jsonReason(body), page: strings.Contains(strings.ToLower(string(body[:min(len(body), 4096)])), "<html")}
 	}
 	if err := feedError(body); err != nil {
 		var se *Error
@@ -463,7 +474,7 @@ func (c *Client) capsWith(ctx context.Context, observer func(string, time.Durati
 		}
 	}
 	c.mu.Lock()
-	c.caps = &caps
+	c.caps, c.wordsUntil = &caps, time.Time{}
 	c.mu.Unlock()
 	return caps, nil
 }
@@ -498,7 +509,8 @@ type Query struct {
 	feed bool
 	// running is the running number the title ends in, for the second search of an episode in absolute order and the last try in others.
 	running int
-	// byName is the last try for an episode: words only, no season or ep.
+	// byName is the last try: words only, with no season or ep for an episode
+	// and another year for a movie.
 	byName bool
 	try    *lastTryRun // of the last try; nil for any other search
 	// hand is a person's search: an id answer is topped up by a search by
@@ -529,6 +541,10 @@ type Item struct {
 	Published    time.Time
 	InfoHash     string
 	Files        int
+	// Fake says why the listing cannot be true, once that is known; see refuseFake.
+	Fake string
+	// MagnetName is the name in the magnet of a Source that links to a download address.
+	MagnetName string
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's
@@ -543,6 +559,9 @@ type Item struct {
 	AudioListed bool
 	// Audio is the main track the Source's report names (UNIT3D); zero if none.
 	Audio releasename.Audio
+	// OtherYear: found by asking for another year than the movie's, which the
+	// name carries (see otherYearFilm).
+	OtherYear bool
 }
 
 type rssXML struct {
@@ -593,7 +612,9 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 		}
 		named := false
 		if caps.Supports("music", "artist") {
-			v.Set("artist", q.Artist)
+			if q.Artist != "" {
+				v.Set("artist", q.Artist)
+			}
 			named = true
 		}
 		if q.Album != "" && caps.Supports("music", "album") {
@@ -699,23 +720,7 @@ func (c *Client) items(body []byte) ([]Item, error) {
 	for n := range items {
 		items[n].Link = fullLink(c.cfg.URL, c.cfg.Format, items[n].Link)
 	}
-	return items, nil
-}
-
-// fullLink completes a link that names no server from its Source's address.
-func fullLink(source, format, link string) string {
-	ref, err := url.Parse(link)
-	if err != nil || ref.Scheme != "" || link == "" || format == "site" {
-		return link
-	}
-	if format != "rss" {
-		source = feedAddress(source)
-	}
-	base, err := url.Parse(source)
-	if err != nil || base.Host == "" {
-		return link
-	}
-	return base.ResolveReference(ref).String()
+	return markSameSize(items), nil
 }
 
 // Feed reads the newest releases: an rss Source's feed as it is, or a
@@ -773,7 +778,8 @@ func (c *Client) Test(ctx context.Context) (int, error) {
 	if c.cfg.Format == "site" {
 		return c.siteTest(ctx)
 	}
-	if c.cfg.Format == "rss" {
+	// A named site's caps answer without a key, so its Test reads the newest list.
+	if c.cfg.Format == "rss" || c.cfg.Named {
 		items, err := c.Feed(ctx, nil)
 		return len(items), err
 	}

@@ -652,3 +652,6 @@ func trackTarget(ctx context.Context, db database.Querier, ns mediafiles.NamingS
 // SameSong compares two track titles the way found files are matched:
 // leaving out case, marks, featured artists and remaster tails.
 func SameSong(a, b string) bool { return sameSong(a, b) }
+
+// SongKey is what the titles SameSong finds equal have in common; "" is none.
+func SongKey(title string) string { return fold(songName(title)) }

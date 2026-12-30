@@ -261,7 +261,8 @@ func (s ownSpec) test(trait string, p releasename.Result) bool {
 	case "source", "modifier":
 		hit = p.Source.Conf != releasename.Unknown && slices.Contains(s.sources, p.Source.Value)
 	case "resolution":
-		hit = p.Resolution.Conf != releasename.Unknown && p.Resolution.Value == s.res
+		// A stored 1440p file is judged as 1080p, so its Release counts as 1080p too: else two of them could take turns.
+		hit = p.Resolution.Conf != releasename.Unknown && (p.Resolution.Value == s.res || ResolutionClass(p.Resolution.Value) == s.res)
 	case "size":
 		hit = s.size.fits(p.Size)
 	}

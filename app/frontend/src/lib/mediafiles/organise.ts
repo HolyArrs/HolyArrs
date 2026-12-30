@@ -143,8 +143,8 @@ export interface TidyMove extends TidyFile {
 	year: number;
 	files: TidyFile[];
 	problem?: string;
-	/** exists, two or has_movie, and the file or folder it is about. */
-	why?: 'exists' | 'two' | 'has_movie';
+	/** exists, two, has_movie or no_movie (an extra whose movie is not a loose file there), and the file or folder it is about. */
+	why?: 'exists' | 'two' | 'has_movie' | 'no_movie';
 	path?: string;
 }
 export interface TidyPlan {

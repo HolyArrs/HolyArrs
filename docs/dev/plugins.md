@@ -50,6 +50,14 @@ Good themes show under **From plugins** on the Add-ons page, Themes tab, and in 
 - `HOLYARRS_PLUGIN_FOLDER_<NAME>` for each approved folder (the name in capitals, other characters as `_`), and `HOLYARRS_PLUGIN_FOLDERS` as a JSON map of name to path.
 - `HOLYARRS_PLUGIN_NO_UDP=1`: UDP is not available. Only TCP to the listed websites on ports 443 and 80 works.
 
+### Call limits
+
+- 2400 calls a minute to these five Library reads together: `/api/v1/titles/{id}/copies`, `/seasons`, `/subtitles` and `/albums`, and `/api/v1/albums/{id}`.
+- 600 calls a minute to everything else, also `/api/v1/titles/{id}/episodes` and `/api/v1/albums/{id}/tracks`. A few calls that start many searches or refreshes count as 60 or 120.
+- 8 calls open at once.
+
+Over a limit, HolyArrs answers 429 with `Retry-After`: the number of seconds to wait before you try again. A [plugin page](#plugin-pages) gets the 429 without that number.
+
 ### Own download types
 
 A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a download type of its own, for downloads that are neither torrent nor usenet:
@@ -500,6 +508,10 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 ]
 ```
 
+### Who is looking
+
+With `requests.users.read` (also covered by `requests.read`), every page file HolyArrs asks you for says who opened the page: `{"path": "index.html", "viewer": {"id": 7, "owner": false}}`. The id is the one `GET /api/v1/plugin-hooks/users` gives. It comes from that person's sign-in, not from the page, so trust it over anything the page sends. `owner` says who the person is: it is also true on the requests-only address, where HolyArrs gives the owner only a member's rights, so don't unlock admin actions on it there. Older HolyArrs sends no `viewer`.
+
 ### An action on a title
 
 Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
@@ -535,7 +547,7 @@ HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` 
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
-- The page's address lasts 10 minutes. Its files load only while the person who opened the page is signed in and may still open it.
+- The page's files keep loading for as long as the page stays open in HolyArrs. After the device slept or HolyArrs restarted, they load again within about a minute, so try a failed file again. A tab hidden for more than a day pauses until it is shown again. The address ends 10 minutes after the page is closed. Its files load only while the person who opened the page is signed in and may still open it.
 - All your pages share their files, except that the `file` of a page loads only for people who may open that page. If your page links to another of your pages, expect that some people can't open it.
 
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.

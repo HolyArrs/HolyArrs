@@ -37,6 +37,8 @@ type Searcher struct {
 	NoDownloadWaited func(col string) string
 	// LiveTorrents lists the info hashes a send would refuse as another Download's, each with its Release. Nil means none.
 	LiveTorrents func(ctx context.Context) (map[string]int64, error)
+	// SharesTorrent says these Slots can join the running Download of a torrent. Nil means never.
+	SharesTorrent func(ctx context.Context, slotIDs []int64, hash string) bool
 	// DownloadLive says a Download is still in its Downloader. Nil means never.
 	DownloadLive func(ctx context.Context, downloadID int64) bool
 	// Secrets opens a Source's secret_ref, its API key. Nil means no keys.
@@ -142,7 +144,15 @@ func sameConfig(a, b Config) bool {
 	}
 	return a.URL == b.URL && a.APIKey == b.APIKey && a.AllowLocal == b.AllowLocal && a.Format == b.Format && a.Protocol == b.Protocol &&
 		a.GapMS == b.GapMS && a.PerWindow == b.PerWindow && a.Window == b.Window && a.Timeout == b.Timeout &&
-		proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+		a.SiteUser == b.SiteUser && sameLogin(a.Login, b.Login) && proxy(a) == proxy(b) && a.ProxyAllowLocal == b.ProxyAllowLocal && a.Site == b.Site && a.BotCheckPin == b.BotCheckPin
+}
+
+func sameLogin(a, b *siteLogin) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	// The marks too: the same password saved again is a new secret.
+	return a.address == b.address && a.user == b.user && a.passMark == b.passMark && a.hasSecond == b.hasSecond && a.secondMark == b.secondMark
 }
 
 // hidden marks where a Source key was taken out of a stored link. The number
@@ -158,15 +168,16 @@ func secretValues(cfg Config) []string {
 		return nil
 	}
 	var out []string
-	if cfg.Format != "rss" && cfg.Format != "site" {
+	if cfg.Login != nil {
+		// Whole: a password may hold & or ;, which part a key's values below.
+		for _, v := range []string{cfg.Login.pass, cfg.Login.second} {
+			if len(v) >= 4 && !slices.Contains(out, v) {
+				out = append(out, v)
+			}
+		}
+	} else if cfg.Format != "rss" && cfg.Format != "site" {
 		if cfg.APIKey != "" {
 			out = append(out, cfg.APIKey)
-		}
-	} else if cfg.Site == "iptorrents" && strings.Contains(cfg.APIKey, "://") {
-		// A pasted IPTorrents link: only its passkey is secret, not its
-		// path words, categories or search text.
-		if v := iptKeys(cfg.APIKey, cfg.SiteUser).passkey; len(v) >= 4 {
-			out = append(out, v)
 		}
 	} else {
 		for _, part := range strings.FieldsFunc(cfg.APIKey, func(r rune) bool { return r == '&' || r == ';' }) {
@@ -280,6 +291,8 @@ type found struct {
 	otherID string // why it was refused when that id was another show's; the id is not stored
 	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
 	taken bool
+	// sameHash: the names of the listings of this torrent that dedupe left out.
+	sameHash []string
 }
 
 // Handle searches every enabled Source for the job's Slot, judges each
@@ -415,7 +428,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
 	c.listing, shows.listing = show, show
-	c.searched = true
+	c.searched, c.films = true, map[string]filmLookup{}
 	judge := func(all []found) error {
 		var err error
 		if isShow {
@@ -538,14 +551,18 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				}
 			}
 		}
-		// Still nothing for an episode with no file, or a person's list: the last try.
-		if isShow && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
-			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, now: now, all: handSearch || show || needsAnother(from), list: show}
+		// Still nothing for a movie or episode with no file, or a person's list:
+		// the last try. A movie not out yet has no other year to be found under.
+		if (isShow || out) && words == "" && got.answered > 0 && (show || gone || !c.hasFile) {
+			q.try = &lastTryRun{lastTries: &s.lastTries, slotID: slotID, year: q.Year, now: now, all: handSearch || show || needsAnother(from), list: show}
 			done := func() bool {
 				return (show || s.autoOff(ctx)) && anyPassed(vs) || winner >= 0 && (vs[winner].Outcome == "chosen" || vs[winner].Outcome == "held")
 			}
 			ask := func(x Query) ([]found, error) {
-				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				more, _, _, _, _, err := s.askAll(ctx, r, x, handSearch, isShow, ti, c.ver.ID, c.pr.Body.Tags)
+				if !isShow {
+					more = nearYear(more, q.Year)
+				}
 				return more, err
 			}
 			take := func(more []found) error {
@@ -553,8 +570,18 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				all = dedupe(append(all, more...))
 				return weigh()
 			}
-			if err := lastTry(lastTryQueries(ctx, ti, q, ep), show, done, ask, take); err != nil {
+			var queries []Query
+			if isShow {
+				queries = lastTryQueries(ctx, ti, q, ep)
+			} else {
+				queries = s.otherYearQueries(ti, q, now)
+			}
+			if err := lastTry(queries, show, done, ask, take); err != nil {
 				return err
+			}
+			// What could not be checked is asked again next time, not in a week.
+			if !show && !isShow && filmsMissed(all, c.films) {
+				s.lastTries.forget(slotID)
 			}
 		}
 		answered, note = got.answered, got.note
@@ -699,6 +726,9 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	var se *Error
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
+	}
+	if NoCard(cause) {
+		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error

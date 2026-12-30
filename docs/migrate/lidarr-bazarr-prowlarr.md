@@ -60,13 +60,13 @@ To keep Prowlarr running and let it push Indexers into HolyArrs instead, see [Ol
 
 | From | In HolyArrs |
 | --- | --- |
-| qBittorrent, SABnzbd | A **Downloader**, added paused, using the `holyarrs` category so it never picks up the old apps' downloads. |
+| qBittorrent, SABnzbd | A **Downloader**, added paused. The password or key you typed here is saved with it. |
 
 Stays behind: download categories and SABnzbd's usenet servers.
 
 ## Before you turn things on
 
-Type each key again and resume each item. See [After the import](index.md#after-the-import).
+Type each key the report lists and resume each item. See [After the import](index.md#after-the-import).
 
 ## If it does not work
 

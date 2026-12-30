@@ -109,7 +109,7 @@ export type { SizeFields } from './pick-rules.ts';
 export type { StepSizeRow } from './pick-rules.ts';
 export type { SteerMode } from './manage.ts';
 export type { Sync } from './dl-store.ts';
-export { checkBrought, type BroughtInfo } from './brought.ts';
+export { checkBrought, pausedDownloaders, resumeBrought, type BroughtInfo } from './brought.ts';
 export { default as BroughtKey } from './BroughtKey.svelte';
 export { fetchSabKey, type SabKeyResult } from './sab-key.ts';
 export { default as ImportedCategories } from './ImportedCategories.svelte';

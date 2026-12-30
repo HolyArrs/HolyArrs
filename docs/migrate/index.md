@@ -43,14 +43,14 @@ Each item below comes over paused or off. Type its secret, check it, then turn i
 | Item | Where | What to do |
 | --- | --- | --- |
 | Indexers | **Settings > Indexers** | Type the key, then resume. |
-| Downloaders | **Settings > Downloaders** | Type the password or key, then resume. |
+| Downloaders | **Settings > Downloaders** | Type the password or key, then resume. One you typed to read qBittorrent or SABnzbd is already saved. |
 | Alerts | **Settings > Where to Send** | Type the link or mail password, then turn on. |
 | Outside lists | **Settings > Lists & Tracking** | Check folder and Quality Rules, then turn on. A Trakt list needs your Trakt key first. |
 | People | **Settings > People** | Send invites. |
 
 An Indexer, Downloader or Alert that had tags in the old app now serves every title of its kind. Check it before you turn it on.
 
-Indexers and Downloaders arrive with **May reach the local network** off. Turn it on only for one on your home network. Cloud metadata addresses stay blocked either way.
+Indexers arrive with **May reach the local network** off. Turn it on only for one on your home network. For a Downloader at a home address it is already on. Cloud metadata addresses stay blocked either way.
 
 To type many keys at once, see [Import keys from a file](import-secrets.md).
 
