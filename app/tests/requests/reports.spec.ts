@@ -194,12 +194,35 @@ test('Clear all keeps request news away after signing in again', async () => {
 	await member.getByRole('button', { name: /^More/ }).click();
 	await member.getByRole('button', { name: 'Sign out', exact: true }).click();
 	await expect(member).toHaveURL(/\/login/);
+	// As on another device: nothing kept in this browser.
+	await member.evaluate(() => localStorage.clear());
 	const news = member.waitForResponse((r) => new URL(r.url()).pathname.endsWith('/api/v1/messages') && r.ok());
 	await signIn(member, { name: memberName, password: memberPw });
 	// Clearing it read it on the server, so every device knows.
 	expect(((await (await news).json()) as { unread: number }).unread).toBe(0);
 	await openAlerts();
 	await expect(recent).not.toContainText('Problem fixed');
+});
+
+test('Requests reads news older than the 30 the page loads', async () => {
+	const mine = await api(member);
+	const staff = await api(own);
+	for (let i = 0; i < 32; i++) {
+		const made = await mine('POST', '/reports', { title_id: titleId, kind: 'picture', note: `Take ${i}` }); // External API path
+		expect(made.status(), await made.text()).toBe(201);
+		const { report } = (await made.json()) as { report: { id: number } };
+		expect((await staff('POST', `/reports/${report.id}/fix`, { reply: 'New copy' })).ok()).toBe(true); // External API path
+	}
+	const unread = async () => ((await (await mine('GET', '/messages')).json()) as { unread: number }).unread;
+	await member.goto('/');
+	await member.getByRole('button', { name: /^More/ }).click();
+	await member.getByRole('link', { name: /^Recent alerts/ }).click();
+	const recent = member.getByRole('dialog', { name: 'Recent alerts' });
+	await expect(recent).toContainText('Problem fixed');
+	await recent.getByRole('button', { name: 'Clear all' }).click();
+	await expect.poll(unread).toBe(2);
+	await member.goto('/requests');
+	await expect.poll(unread).toBe(0);
 });
 
 test.afterAll(async () => {
