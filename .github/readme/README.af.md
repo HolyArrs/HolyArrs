@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: reekse met dieselfde naam word uit mekaar gehou.** 'n Fliek wat in twee lêers kom, wag nou in Hersien in plaas daarvan om half in te gaan, aflaaie van inproppe word ná invoer verwyder, en elke Instellings-bladsy lyk nou dieselfde. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: ontbrekende flieks en seisoenpakke word meer dikwels gevind.** Die soektog probeer die jare rondom ’n fliek, enkelaanmelding vul jou e-pos in, en groot biblioteke bly vinnig. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >

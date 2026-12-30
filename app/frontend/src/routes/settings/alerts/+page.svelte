@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { changed, firstField } from '#lib/ui/sheet-form.ts';
+	import { changed, firstField, formOpenings } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -43,6 +43,7 @@
 	// The add or change form.
 	let editing = $state<AlertView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
+	const forms = formOpenings(() => formOpen, () => form);
 	let isNew = $state(false);
 	let form = $state({
 		name: '',
@@ -117,7 +118,7 @@
 	}
 	onMount(() => {
 		void load();
-		void loadPack();
+		if (!emailOnly) void loadPack();
 	});
 
 	let kindChosen = $state(false);
@@ -138,6 +139,8 @@
 	}
 
 	function startAdd() {
+		forms.opened();
+		busy = false;
 		isNew = formOpen = true;
 		const kind: Kind = emailOnly ? 'email' : 'discord';
 		kindChosen = emailOnly;
@@ -147,6 +150,8 @@
 	}
 
 	function startChange(a: AlertView) {
+		forms.opened();
+		busy = false;
 		isNew = false;
 		editing = a;
 		form = alertForm(a);
@@ -167,17 +172,24 @@
 		if (!formOpen) return;
 		busy = true;
 		formError = '';
+		const sent = forms.sent();
+		const name = form.name;
+		const id = editing?.id;
 		try {
 			const body = { ...form, smtp_port: Number(form.smtp_port) };
 			if (isNew) await api.post('/alerts', body);
 			else await api.put(`/alerts/${editing!.id}`, body);
-			toasts.push(t('settings.alerts.saved', { name: form.name }), 'ok');
-			formOpen = false;
+			toasts.push(t('settings.alerts.saved', { name }), 'ok');
+			if (sent.shown()) formOpen = false;
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = all.find((a) => a.id === id);
+			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 		} catch (err) {
-			formError = message(err);
+			if (sent.shown()) formError = message(err);
+			else toasts.push(t('ui.form.saveFailed', { name }), 'fail', { body: message(err) });
 		} finally {
-			busy = false;
+			if (sent.latest()) busy = false;
 		}
 	}
 
@@ -203,6 +215,7 @@
 		if (!(await ask(t('settings.alerts.confirmRemove', { name: a.name }), { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
 			await api.del(`/alerts/${a.id}`);
+			toasts.push(t('settings.alerts.removed', { name: a.name }), 'ok');
 			await load();
 		} catch (err) {
 			toasts.push(t('settings.alerts.removeFailed'), 'fail', { body: message(err) });
@@ -326,7 +339,7 @@
 				<fieldset class="moments" data-testid="moments-{g.id}">
 					<legend class="label">{t('settings.alerts.whenToSend', { group: g.label })}</legend>
 					<p class="hint">{g.hint}</p>
-					<Button variant="plain" type="button" onclick={(e: MouseEvent) => (toggleGroup(g.moments, !all), changed(e.target))}>{all ? t('settings.alerts.none') : t('settings.alerts.all')}</Button>
+					<div class="moment-toggle"><Button variant="secondary" size="sm" type="button" onclick={(e: MouseEvent) => (toggleGroup(g.moments, !all), changed(e.target))}>{all ? t('settings.alerts.none') : t('settings.alerts.all')}</Button></div>
 					{#each g.moments as m (m)}
 						<label class="checkline">
 							<input type="checkbox" checked={form.moments.includes(m)} onchange={(e) => toggle(m, e.currentTarget.checked)} />
@@ -463,6 +476,9 @@
 		border: 0;
 		padding: 0;
 		margin: var(--s-5) 0 0;
+	}
+	.moment-toggle {
+		margin: var(--s-2) 0;
 	}
 	.bad-text {
 		color: var(--fail-text);

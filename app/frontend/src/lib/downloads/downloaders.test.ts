@@ -2,6 +2,7 @@ import { decisionName, doneInLibrary, doneLine, groupDecisions, manyWords, phase
 import { completedOf, withCompleted, removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, handlingKinds, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
 import { describe, expect, it } from 'vitest';
 import { type Decision, type DownloadRow } from '../core/types.ts';
+import { lang } from '../core/i18n/i18n.svelte.ts';
 
 const saved: DownloaderView = {
 	id: 2,
@@ -171,6 +172,19 @@ describe('the Downloads screen', () => {
 		expect(whyWords({ why: 'ran_out', has_copy: false })).toContain('ran out of Releases');
 		expect(whyWords({ why: 'conflict', has_copy: false })).toContain('import');
 		expect(whyWords({ why: 'not_replaced', has_copy: false })).toContain('removed outside HolyArrs');
+		expect(whyWords({ why: 'not_replaced', has_copy: false, reason: 'Removed outside HolyArrs: qBittorrent no longer has it; not replaced (setting).' })).toContain('removed outside HolyArrs');
+		expect(whyWords({ why: 'not_replaced', has_copy: false, reason: 'Never seen in qBittorrent after it was sent; its own log may say why; not replaced (setting).' })).toBe('Never seen in qBittorrent after it was sent; its own log may say why.');
+	});
+	it('says a torrent was never seen in the picked language', () => {
+		const was = { value: lang.value, words: lang.words };
+		lang.value = 'fr';
+		lang.words = { ...lang.words, 'server.downloads.never-seen-in-after-it-was': 'jamais vu dans {name} après son envoi ; son propre journal peut dire pourquoi' };
+		try {
+			expect(whyWords({ why: 'not_replaced', has_copy: false, reason: 'Never seen in Lab qBittorrent after it was sent; its own log may say why; not replaced (setting).' })).toMatch(/^Jamais vu dans Lab qBittorrent après son envoi ; son propre journal peut dire pourquoi/);
+		} finally {
+			lang.value = was.value;
+			lang.words = was.words;
+		}
 	});
 });
 

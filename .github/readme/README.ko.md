@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: 이름이 같은 TV 시리즈를 이제 구분합니다.** 파일 두 개로 나뉜 영화는 반쪽만 들어가지 않고 검토에서 기다리며, 플러그인의 다운로드는 가져온 뒤에 삭제되고, 모든 설정 페이지의 모양이 같아졌습니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: 없는 영화와 시즌 팩을 더 자주 찾아냅니다.** 검색은 영화 연도의 앞뒤 연도도 시도하고, 싱글 사인온은 이메일을 채워 주며, 큰 라이브러리도 빠르게 유지됩니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

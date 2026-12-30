@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: seriály se stejným názvem se už rozlišují.** Film ve dvou souborech čeká v sekci Zkontrolovat, místo aby se přidal jen z poloviny, stahování z pluginů se po importu odstraní a všechny stránky Nastavení teď vypadají stejně. [Co je nového](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: chybějící filmy a balíky řad se nacházejí častěji.** Hledání zkouší i roky okolo roku filmu, jednotné přihlášení vyplní váš e-mail a velké knihovny zůstávají rychlé. [Co je nového](https://holyarrs.com/whats-new/)
 
 > Každý plakát, trailer i hodnocení ve tvém HolyArrs pochází ze serveru, který sám provozuji a platím, aby zůstal zdarma pro všechny. Pokud ti HolyArrs udělal filmový večer o něco lepší, sponzorství nám všem udrží světla zapnutá 💛
 >

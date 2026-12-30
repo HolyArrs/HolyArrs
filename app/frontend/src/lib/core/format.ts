@@ -120,7 +120,14 @@ export function folderHealth(health: string): string {
 			return t('core.format.cannotWrite');
 		case 'no_hardlink':
 			return t('core.format.copiedNoHardlinks');
+		case 'unknown':
+			return t('core.format.hardlinksNotChecked');
 		default:
 			return t('core.format.notChecked');
 	}
+}
+
+/** A protocol's name on screen; one a plugin brings shows as its own word. */
+export function protocolWord(p: string): string {
+	return p === 'direct' ? 'HTTP / HTTPS' : words(p);
 }

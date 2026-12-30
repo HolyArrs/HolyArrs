@@ -417,15 +417,13 @@ func (set albumSet) ref() mediafiles.TitleRef {
 // judgeAlbum judges and ranks every candidate as an album. A Release date with only a month or year does not gate, since the day is unknown.
 func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, hand, skipGate bool, rules musicRules) ([]mediafiles.ReleaseFacts, []mediafiles.Verdict) {
 	bad := s.dangerousSeen(ctx)
-	turned := map[int64][]string{}
-	turnedFor := func(slotID int64) []string {
-		if l, ok := turned[slotID]; ok {
-			return l
+	slotIDs := make([]int64, 0, len(set.tracks))
+	for i := range set.tracks {
+		if set.tracks[i].sl != nil {
+			slotIDs = append(slotIDs, set.tracks[i].sl.ID)
 		}
-		l, _ := s.turnedDown(ctx, slotID)
-		turned[slotID] = l
-		return l
 	}
+	turnedFor := s.turnedDownFor(ctx, slotIDs)
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
 	var outSince *time.Time
@@ -451,6 +449,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
+	s.refuseFake(ctx, set.ti, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	mediafiles.Rank(rels, vs, set.pr.Body)
 	return rels, vs
@@ -630,6 +629,9 @@ func joinInts(ns []int) string {
 // albumQuery builds the Source query for an album.
 func albumQuery(ti mediafiles.Title, part mediafiles.Part) Query {
 	q := Query{Music: true, Artist: ti.Name, Album: part.Name, Title: ti.Name + " " + part.Name}
+	if byAlbumAlone(ti.Name, part.Name) {
+		q.Artist, q.Title = "", part.Name
+	}
 	if part.ReleaseDate != nil {
 		q.Year = part.ReleaseDate.Year()
 	}

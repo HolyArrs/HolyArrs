@@ -217,7 +217,7 @@ func (e *Engine) update(ctx context.Context) ([]Result, error) {
 // Check runs every check once and returns the results, without storing.
 func (e *Engine) Check(ctx context.Context) ([]Result, error) {
 	var out []Result
-	for _, f := range []func(context.Context) ([]Result, error){e.configFolder, e.folders, e.sources, e.downloaders, e.downloaderKinds, e.sameDownloaders, e.saveFolders, e.waiting, e.clearing, e.backups, e.trailers, e.peopleChecks, e.pluginChecks, e.ipCheck, e.update} {
+	for _, f := range []func(context.Context) ([]Result, error){e.configFolder, e.folders, e.sources, e.downloaders, e.downloaderKinds, e.sameDownloaders, e.unconfirmedSends, e.saveFolders, e.waiting, e.clearing, e.backups, e.trailers, e.peopleChecks, e.pluginChecks, e.ipCheck, e.update} {
 		rs, err := f(ctx)
 		if err != nil {
 			return nil, err
@@ -243,7 +243,7 @@ func (e *Engine) Probe(ctx context.Context, now time.Time) (bool, any, error) {
 		return true, nil, nil
 	}
 	var rs []Result
-	for _, f := range []func(context.Context) ([]Result, error){e.configFolder, e.folders, e.sources, e.downloaders, e.sameDownloaders, e.saveFolders, e.waiting, e.clearing, e.backups, e.trailers, e.peopleChecks, e.ipCheck} {
+	for _, f := range []func(context.Context) ([]Result, error){e.configFolder, e.folders, e.sources, e.downloaders, e.sameDownloaders, e.unconfirmedSends, e.saveFolders, e.waiting, e.clearing, e.backups, e.trailers, e.peopleChecks, e.ipCheck} {
 		got, err := f(ctx)
 		if err != nil {
 			return true, nil, err
@@ -465,6 +465,9 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			r.State, r.Message = Error, "HolyArrs cannot write to the Library folder "+name
 		case lf.Health == "no_hardlink" && !lf.CopiesExpected:
 			r.State, r.Message = Warning, "Library folder "+name+" is on another disk or mount than the downloads, so imports are copied, not hardlinked (each file takes its space twice while it seeds); to hardlink, put the downloads and this folder on one disk and one mount"
+		case lf.Health == "unknown" && lf.HealthCheckedAt != nil && !lf.CopiesExpected:
+			// The test could not run, so the downloads may well be on another disk.
+			r.State, r.Message = Warning, "Library folder "+name+": hardlinks from downloads could not be tested, so imports may be copied ("+lf.HealthReason+")"
 		}
 		out = append(out, r)
 		if err != nil || lf.LookOnly {

@@ -108,8 +108,8 @@ func (m *Manager) Discard(ctx context.Context, downloadID int64) error {
 	if dr.Protocol == "torrent" {
 		return m.seedThenRemove(ctx, dr, d)
 	}
-	e, err := m.engine(ctx, dr)
-	if err != nil {
+	e, _, err := m.engineToRemove(ctx, dr, &d)
+	if e == nil {
 		return err
 	}
 	if err := e.Remove(ctx, d.ExternalID, true); err != nil && !errors.Is(err, ErrNotFound) {
@@ -199,8 +199,12 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	case InClientRemove:
 		c.DeleteFiles = true
 	case InClientLeave:
-		c.DeleteFiles = false
+		// The job is the person's now: it stays off Downloads as well, or it
+		// would come back there as a job from outside.
+		c.DeleteFiles, hide = false, hide || !gone && d.ExternalID != ""
 	}
+	// Nothing is left there when the Downloader no longer has it.
+	hide = hide && !m.jobGone(ctx, d)
 	kept, later := "", false
 	if finishedState(d.State) && !gone {
 		if err := m.doneRemovable(ctx, dr, d, &c); err != nil {
@@ -215,7 +219,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		// A cross-seed twin still in the client keeps the files.
 		if e, err := m.engine(ctx, dr); err == nil {
 			// A client that cannot list now is asked again when the removal is retried.
-			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared {
+			if kept = m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID]; kept == cantCheckShared || kept == cantReach(dr) {
 				kept = ""
 			} else if kept != "" {
 				c.DeleteFiles = false
@@ -240,8 +244,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
 		moved, freed = nil, nil
 		// Read the state again inside the write so an earlier sync that ended the download wins.
-		var cur string
-		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", d.ID).Scan(&cur); err != nil {
+		cur, err := asStoredTx(tx, &next)
+		if err != nil {
 			return err
 		}
 		if !removable(cur) {
@@ -255,16 +259,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 				return err
 			}
 		}
-		if !gone {
-			pending := 0
-			if later {
-				pending = removalCheckLater
-			} else if c.DeleteFiles {
-				pending = 1
-			}
-			if _, err := tx.Exec("UPDATE downloads SET removal_pending = ?, removal_retry_at = NULL, removal_tries = 0, removal_refused = '' WHERE id = ?", pending, d.ID); err != nil {
-				return err
-			}
+		if err := settleRemovalTx(tx, d.ID, c, gone, later); err != nil {
+			return err
 		}
 		if c.TurnDown && next.ReleaseID != nil {
 			if err := sources.TurnDownWholeTx(tx, *next.ReleaseID, "the download was "+reason, by); err != nil {
@@ -329,7 +325,7 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	}
 	m.publish("download", next)
 	said := "Download " + reason
-	extra := map[string]any{"delete_files": c.DeleteFiles}
+	extra := map[string]any{"delete_files": c.DeleteFiles, "left": hide}
 	if kept != "" {
 		said += "; its files were kept: " + kept
 		extra["kept"] = kept
@@ -372,10 +368,10 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 // removeFromClient asks the Downloader to drop a removed download; a failure
 // stays in removal_pending and is asked again later, unless the Downloader
 // refused it outright (see removalRefused).
-// It returns that refusal in words, or "".
+// It returns that refusal, or why the job stays there, in words, or "".
 func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id int64, next *domain.Download, deleteFiles bool) string {
-	e, err := m.engine(ctx, dr)
-	if err == nil {
+	e, left, err := m.engineToRemove(ctx, dr, next)
+	if e != nil {
 		err = e.Remove(ctx, next.ExternalID, deleteFiles)
 	}
 	if err != nil && !errors.Is(err, ErrNotFound) {
@@ -391,7 +387,7 @@ func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id
 		return summary
 	}
 	m.removalDone(ctx, id)
-	return ""
+	return left
 }
 
 // dangerous returns names of files that run code or hide their type. The bidi control characters reverse text, so a name can look like a harmless extension.
@@ -493,7 +489,7 @@ func isRarPart(ext string) bool {
 // fakeReason words the failure reason for a fake or dangerous Release.
 func fakeReason(files []File, protocol string) string {
 	if d := dangerous(files); len(d) > 0 {
-		return "dangerous files: " + strings.Join(d, ", ")
+		return "dangerous files: " + firstNames(d)
 	}
 	return "fake files instead of the media: " + strings.Join(fakeFiles(files, protocol), ", ")
 }
@@ -512,11 +508,11 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 	var moved []int64
 	stalls := 0
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
-		var cur string
-		if err := tx.QueryRow("SELECT state FROM downloads WHERE id = ?", old.ID).Scan(&cur); err != nil {
+		cur, err := asStoredTx(tx, &next)
+		if err != nil {
 			return err
 		}
-		if !isActive(cur) {
+		if !isActive(cur) && !(st.unpacked && finishedState(cur)) {
 			return ErrNotActive
 		}
 		if err := database.Update(tx, "downloads", &next, by); err != nil {
@@ -526,7 +522,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			// The next send of this Release waits longer for each stall in a row.
 			var rel domain.Release
 			if err := database.Get(ctx, tx, "releases", *next.ReleaseID, &rel); err == nil {
-				if stalls, err = mediafiles.AddStallTx(tx, rel.Name, m.now()); err != nil {
+				if stalls, err = m.addStallsTx(tx, rel, next); err != nil {
 					return err
 				}
 			}
@@ -547,14 +543,15 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			if err := tx.QueryRow("SELECT state, active_download_id FROM slots WHERE id = ?", sid).Scan(&state, &active); err != nil {
 				continue
 			}
-			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled)) {
+			if !active.Valid || active.Int64 != old.ID || (state != string(mediafiles.SlotDownloading) && state != string(mediafiles.SlotStalled) &&
+				!(st.unpacked && state == string(mediafiles.SlotImporting))) {
 				continue
 			}
 			if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotFailed, reason, by); err != nil {
 				return err
 			}
 			if !replace {
-				if err := mediafiles.MoveSlotTx(tx, sid, mediafiles.SlotNeedsADecision, reason+"; not replaced (setting)", by); err != nil {
+				if err := waitNotReplacedTx(tx, sid, reason, by); err != nil {
 					return err
 				}
 			}
@@ -592,7 +589,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		m.event(ctx, &next, "download_changed", "Left in "+dr.Name+" to keep seeding (Remove stalled and dead torrents is off)")
 	}
 	if next.State == "failed" && st.removeFailed && !leave {
-		if e, err := m.engine(ctx, dr); err == nil {
+		if e, _, _ := m.engineToRemove(ctx, dr, &next); e != nil {
 			// Keep the files when a torrent client itself reported the failure, so the user can look at them.
 			// Usenet failures leave broken chunks in the client's incomplete folder once the history entry is removed.
 			// A stall keeps them too: the download may only have paused.
@@ -603,10 +600,6 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 					deleteFiles = false
 				}
 			}
-			if kept != "" {
-				why := kept
-				m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
-			}
 			err := e.Remove(ctx, next.ExternalID, deleteFiles)
 			if deleteFiles && errors.Is(err, ErrNotSupported) {
 				// A Downloader that cannot delete files still drops the failed job.
@@ -615,6 +608,10 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			if err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
 			} else {
+				if kept != "" {
+					why := kept
+					m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
+				}
 				m.letGo(ctx, dr.ID, next.ExternalID)
 			}
 		}

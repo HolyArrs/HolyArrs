@@ -109,6 +109,38 @@ func TestUnit3DRefusals(t *testing.T) {
 	}
 }
 
+// Some trackers send a refused or expired token to their sign-in page, when
+// searching and when asked for a download link.
+func TestUnit3DSignInPageIsARefusedToken(t *testing.T) {
+	page := ""
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/login" {
+			http.Redirect(w, r, "/login", http.StatusFound)
+			return
+		}
+		_, _ = w.Write([]byte(page))
+	}))
+	t.Cleanup(srv.Close)
+	c := New(Config{URL: srv.URL, APIKey: "old", Protocol: "torrent", Format: "site", Site: siteUnit3D, AllowLocal: true})
+	for body, kind := range map[string]string{
+		`<html><form><input id="password" type="password" name="password"></form></html>`: KindLoginRefused,
+		`<HTML><INPUT NAME=pw TYPE=password></HTML>`:                                      KindLoginRefused,
+		`<html>Down for maintenance. Your password is safe.</html>`:                       KindBroken,
+		`<html><input type="text" name="password_hint"></html>`:                           KindBroken,
+		``: KindBroken,
+	} {
+		page = body
+		_, search := c.Search(context.Background(), Query{Title: "x"})
+		_, grab := c.unit3dGrabLink(context.Background(), srv.URL+"/torrent/download/123")
+		for _, err := range []error{search, grab} {
+			var se *Error
+			if !errors.As(err, &se) || se.Kind != kind {
+				t.Errorf("%s: %v, want %s", body, err, kind)
+			}
+		}
+	}
+}
+
 func TestUnit3DSourceNeedsItsAddress(t *testing.T) {
 	_, err := Add(context.Background(), nil, nil, Input{Name: "UTP", Format: "site", Site: siteUnit3D, APIKey: "tok"}, domain.Actor{})
 	if !errors.Is(err, ErrURL) {
@@ -177,11 +209,12 @@ func TestUnit3DGrabAsksForTheLink(t *testing.T) {
 }
 
 func TestUnit3DFreeleechSpellings(t *testing.T) {
-	for raw, want := range map[string]bool{`"100%"`: true, `100`: true, `true`: true, `1`: true, `"50%"`: false, `50`: false, `0`: false, `false`: false, `null`: false, `"0%"`: false} {
+	for raw, want := range map[string]string{`"100%"`: "freeleech", `100`: "freeleech", `true`: "freeleech", `1`: "freeleech", `"75%"`: "freeleech_75", `"50%"`: "halfleech", `50`: "halfleech",
+		`"25%"`: "freeleech_25", `"30%"`: "", `"1%"`: "", `0`: "", `false`: "", `null`: "", `"0%"`: ""} {
 		var v looseValue
 		_ = v.UnmarshalJSON([]byte(raw))
-		if v.full() != want {
-			t.Errorf("%s: full %v, want %v", raw, v.full(), want)
+		if v.discount() != want {
+			t.Errorf("%s: discount %q, want %q", raw, v.discount(), want)
 		}
 	}
 	if got := bdInfoLanguages("AUDIO:\n\nCodec  Language  Bitrate\nDolby Digital Audio  French  192 kbps  2.0 / Commentary\n"); len(got) != 0 {
