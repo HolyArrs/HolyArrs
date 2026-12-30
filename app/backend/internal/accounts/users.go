@@ -192,7 +192,7 @@ func readPerms(raw []string) ([]webserver.Perm, error) {
 // control scope included, so an API key may invite or promote an admin
 // only when it holds the control scope itself. The admin scope does not
 // imply control. It writes 403 and returns false otherwise.
-func mayMakeAdmin(w http.ResponseWriter, by webserver.Caller) bool {
+func MayMakeAdmin(w http.ResponseWriter, by webserver.Caller) bool {
 	if by.Via == "api_key" && !webserver.ScopesCover(by.Scopes, webserver.ScopeControl) {
 		fail(w, http.StatusForbidden, "making an admin with an API key needs the control scope")
 		return false
@@ -281,7 +281,7 @@ func (a *Auth) editUser(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	if newRole == webserver.RoleAdmin && role != webserver.RoleAdmin && !mayMakeAdmin(w, by) {
+	if newRole == webserver.RoleAdmin && role != webserver.RoleAdmin && !MayMakeAdmin(w, by) {
 		return
 	}
 	if err := mayGrant(by, newRole, perms); err != nil {

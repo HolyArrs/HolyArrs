@@ -53,6 +53,13 @@ export function startQbittorrentFake() {
 				}
 				return send(res, 200, { ok: true });
 			}
+			// What an import reads: the sign-in, the settings and the categories.
+			case '/api/v2/auth/login':
+				return send(res, 200, 'Ok.', 'text/plain');
+			case '/api/v2/app/preferences':
+				return send(res, 200, { web_ui_username: 'admin', save_path: '/downloads' });
+			case '/api/v2/torrents/categories':
+				return send(res, 200, { tv: { name: 'tv', savePath: '' }, movies: { name: 'movies', savePath: '' } });
 			case '/api/v2/app/version':
 				return send(res, 200, 'v5.2.4', 'text/plain');
 			case '/api/v2/app/webapiVersion':

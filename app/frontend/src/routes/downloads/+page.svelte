@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
-	import { libraryBrief } from '#lib/mediafiles/index.ts';
+	import { titleArtOf } from '#lib/mediafiles/index.ts';
 	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -20,7 +20,6 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import type { TitleView } from '#lib/core/types.ts';
 	import type { ImportRecord, Rest, SteerMode } from '#lib/downloads/index.ts';
 	
 	// Someone who may not manage the Library only watches the downloads for what they asked for.
@@ -28,11 +27,11 @@
 	// Raw: rows are only ever replaced (patches and reads build new arrays), so 2,000 rows are not wrapped in proxies on every patch.
 	let rows = $state.raw<DownloadRow[]>([]);
 	let imports = $state<ImportRecord[]>([]);
-	let titles = $state<TitleView[]>([]);
 	let loaded = $state(false);
 	// Counts the list reads, so the Confirm match banner reads again with them.
 	let reads = $state(0);
-	// The poster pictures come from the Library titles; until they arrive the rows show plain poster tiles (no initials).
+	// Posters by title id, for the rows here only, never the whole Library; until they arrive the rows show plain poster tiles (no initials).
+	let art = $state.raw<Map<number, string>>(new Map());
 	let titlesReady = $state(false);
 	let error = $state('');
 	// Calm notes for side reads that failed (posters, remove defaults, the Downloader list) and for torrent clients that are slow or down.
@@ -70,7 +69,6 @@
 	// The torrent Downloaders a manager can add torrents to by hand.
 	let torrentClients = $state<{ id: number; name: string; category: string }[]>([]);
 	let addOpen = $state(false);
-	const titleById = $derived(new Map(titles.map((title) => [title.id, title])));
 	// Imports belong to their download's row.
 	const importOf = $derived(byDownload(imports));
 
@@ -126,12 +124,27 @@
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
 	const pendingSpace = $derived(spaceWaits.filter((w) => !w.download_id || !rowIds.has(w.download_id)));
+	// Desktop shows these in the status popover, once each: two waits can read the same.
+	const popNotes = $derived([...notes, ...(watch ? [] : new Set(pendingSpace.map((w) => `${w.name} · ${spaceLine(w)}`)))]);
 	const spaceById = $derived(new Map(spaceWaits.map((w) => [w.download_id, w])));
 	const baseRows = $derived([
 		...groupRows(rows).map((r) => (spaceById.has(r.id) ? { ...r, spaceNote: spaceLine(spaceById.get(r.id)!) } : r)).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
+	// Text, so a row that only moves on (progress, speed) does not ask again.
+	const artIds = $derived([...new Set(allRows.flatMap((r) => (!r.artwork && r.title_id ? [r.title_id] : [])))].sort((a, b) => a - b).join(','));
+	let artAsk = 0;
+	$effect(() => {
+		if (!loaded) return;
+		const ask = ++artAsk;
+		let failed = false;
+		void titleArtOf(artIds.split(',').map(Number), () => (failed = true)).then((m) => {
+			if (ask !== artAsk) return;
+			[art, titlesReady] = [m, true];
+			if (failed) note('titles', t('downloads.page.noPosters')); else clearNote('titles');
+		});
+	});
 	// The decision left and came back, or the details closed: the held row is done.
 	let heldLeft = false;
 	$effect(() => {
@@ -290,13 +303,6 @@
 
 	onMount(() => {
 		void load();
-		void libraryBrief()
-			.then((r) => {
-				titles = r;
-				clearNote('titles');
-			})
-			.catch(() => note('titles', t('downloads.page.noPosters')))
-			.finally(() => (titlesReady = true));
 		// The remove defaults are a settings read; without that permission the server's own defaults stand (no 403 in the console).
 		if (session.can('settings')) api
 				.get<DownloaderSettings>('/settings/downloaders')
@@ -430,14 +436,14 @@
 		// Removed in HolyArrs, but the Downloader refused: said at once, and HolyArrs asks it again.
 		const notes: string[] = [];
 		const left = (choice.in_client ? choice.in_client === 'remove' : choice.delete_files) ? twinsLeft.length : 0;
-		let kept = 0;
+		let kept = 0, stay = 0;
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
-			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r));
-			// Ended jobs of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
+			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r) && choice.in_client !== 'leave');
+			// Jobs left in the Downloader, or ended ones of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
 			const hideRows = new Map<number, DownloadRow[]>();
 			for (const r of list) {
-				if (!r.client_item || !hidesOnly(r) || !r.downloader_id || !r.hash) continue;
+				if (!r.client_item || !(choice.in_client === 'leave' || hidesOnly(r)) || !r.downloader_id || !r.hash) continue;
 				const rows = hideRows.get(r.downloader_id);
 				if (rows) rows.push(r);
 				else hideRows.set(r.downloader_id, [r]);
@@ -446,7 +452,7 @@
 				for (let i = 0; i < rows.length; i += 1000) {
 					const part = rows.slice(i, i + 1000);
 					try {
-						await api.post(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) });
+						stay += (await api.post<{ count: number }>(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) })).count;
 					} catch (err) {
 						bad.push(message(err));
 						part.forEach((r) => failed.add(r));
@@ -474,8 +480,8 @@
 			}
 			for (const r of list.filter((x) => !x.client_item)) {
 				try {
-					const res = await api.post<{ client_note?: string }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false, in_client: choice.in_client }));
-					if (res?.client_note) notes.push(`${who(r)}: ${serverWords(res.client_note)}`);
+					const res = await api.post<{ client_note?: string; left?: boolean }>(`/downloads/${r.id}/remove`, removeBody(list.length === 1 && !doneInLibrary(r) ? choice : { delete_files: choice.delete_files, turn_down: false, search_again: false, in_client: choice.in_client }));
+					if (res?.left) stay++; if (res?.client_note) notes.push(`${who(r)}: ${serverWords(res.client_note)}`);
 				} catch (err) {
 					bad.push(`${who(r)}: ${message(err)}`);
 					failed.add(r);
@@ -487,10 +493,10 @@
 			} else {
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
-				const searching = one && choice.turn_down && choice.search_again;
-				const hid = list.filter(hidesOnly).length;
+				const searching = one && !doneInLibrary(list[0]) && choice.turn_down && choice.search_again;
+				const hid = stay;
 				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
-				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
+				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : choice.in_client === 'leave' && hid === list.length ? { body: t('downloads.hl.leftThere') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
 				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}
@@ -683,7 +689,7 @@
 	{#if error}<div class="pad"><LoadError hasData message={t('downloads.page.couldNotLoad')} onretry={load} /></div>{/if}
 	{#if notes.length}<ul class="notes" aria-live="polite" data-testid="dl-notes">{#each notes as n (n)}<li>{n}</li>{/each}</ul>{/if}
 	{#if !watch && loaded}<div class="matchpad"><ConfirmMatch refresh={reads} onchange={() => void load()} /></div>{/if}
-	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={titleById} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} {notes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
+	<DlSections loading={!loaded} changeOutside={session.can('settings')} rows={allRows} {importOf} titles={art} {titlesReady} {busy} {torrent} {decisionsOf} onsearch={holdSearch} bind:openId onfail={markFailed} onremove={askRemove} ondone={() => void load()} onact={act} onall={(p) => batch(() => all(p))} onlimit={openLimit} onrefresh={refreshNow} {refreshing} onadd={torrentClients.length ? () => (addOpen = true) : undefined} onbulk={(l, a) => batch(() => bulk(l, a))} onsteer={steer} onremovemany={askRemoveMany} onretry={(l) => batch(() => retryMany(l))} {batchBusy} {watch} {upTotal} notes={popNotes} outside={{ rest: mergeRest(outsideRest, ownRest), canMore: (moreOutside && outsideLimit < outsideMax) || (ownLeft && ownLimit < ownMax), capMax: outsideMax, onmore: showMore }} />
 {/if}
 
 <SteerSheet bind:open={steerOpen} mode={steerMode} rows={steerRows} ondone={() => void load()} />
@@ -711,7 +717,7 @@
 				<label class="checkline"><input type="radio" name="in-client" value="leave" bind:group={choice.in_client} /><span><b>{t('downloads.rm.leaveIt')}</b><br /><span class="hint">{t('downloads.rm.leaveItHint', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span></label>
 			</fieldset>
 			{/if}
-			{#if targets.some((r) => r.client_item)}
+			{#if targets.some((r) => r.client_item) && choice.in_client !== 'leave'}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={choice.delete_files} data-testid="dl-remove-files" />
 				<span><b>{t('downloads.page.alsoDelete')}</b><br /><span class="hint" data-testid="dl-remove-files-hint">{choice.delete_files ? (shared ? '' : removeFilesWords(targets)) : t('downloads.page.offKeeps', { name: target?.downloader || t('downloads.rm.theDownloader') })}</span></span>
@@ -772,8 +778,8 @@
 	.pad { padding: var(--s-6) var(--gutter); }
 	.matchpad { padding: 0 var(--gutter); }
 	.notes { list-style: none; margin: 0; padding: var(--s-2) var(--gutter) 0; display: grid; gap: 2px; color: var(--text-muted); font: var(--t-footnote); }
-	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for phones. */
-	@media (min-width: 641px) { .notes { display: none; } }
+	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for narrower screens. */
+	@media (min-width: 768px) { .notes { display: none; } }
 	.matchpad:empty { display: none; }
 	.aside-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: -20px; }
 	/* Phones: one column at one width, so an odd count never leaves a short last row. */

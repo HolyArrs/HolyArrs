@@ -1,6 +1,7 @@
 package library
 
 import (
+	"context"
 	"os"
 	"path"
 	"path/filepath"
@@ -9,10 +10,9 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
-
-var reIDTag = regexp.MustCompile(`(?i)[\[{(]\s*(?:tmdb|tvdb|imdb|tvmaze)(?:id)?[-_=: ]?[a-z]*\d+\s*[\]})]`)
 
 // reIDTagParts reads the source and id out of one id tag.
 var reIDTagParts = regexp.MustCompile(`(?i)[\[{(]\s*(tmdb|tvdb|imdb|tvmaze)(?:id)?[-_=: ]?([a-z]*\d+)\s*[\]})]`)
@@ -51,16 +51,32 @@ func FindFolder(root, want string, f FolderFacts, taken func(string) bool) strin
 // checking many titles lists each folder once; folds, when given, keeps
 // what FoldsCase said per folder.
 func findFolder(root, want string, f FolderFacts, taken func(string) bool, readDir func(string) ([]os.DirEntry, error), folds map[string]bool) string {
+	return listFolders(root, want, readDir, folds).Find(f, taken)
+}
+
+// FolderList is what is on disk where a title's folder would go, read once
+// so Find can pick from it without touching the disk again.
+type FolderList struct {
+	parent, base string
+	fold         bool
+	names        []string
+}
+
+// ListFolders reads the folders beside want for a later Find. A large
+// Library folder can take a minute to list on a busy disk, so an add calls
+// this before it takes the database writer, never while holding it.
+func ListFolders(root, want string) FolderList {
+	return listFolders(root, want, os.ReadDir, nil)
+}
+
+func listFolders(root, want string, readDir func(string) ([]os.DirEntry, error), folds map[string]bool) FolderList {
 	parent, base := path.Split(want)
 	parent = existingParent(root, parent)
-	under := taken
-	if parent != "" && taken != nil {
-		under = func(d string) bool { return taken(parent + d) }
-	}
+	l := FolderList{parent: parent, base: base}
 	dir := filepath.Join(root, filepath.FromSlash(parent))
 	ents, err := readDir(dir)
 	if err != nil {
-		return parent + base
+		return l
 	}
 	fold, ok := folds[dir]
 	if !ok {
@@ -69,19 +85,52 @@ func findFolder(root, want string, f FolderFacts, taken func(string) bool, readD
 			folds[dir] = fold
 		}
 	}
-	var dirs []string
+	l.fold = fold
 	for _, e := range ents {
-		if !e.IsDir() {
-			continue
-		}
-		if sameFolderName(e.Name(), base, fold) {
-			return parent + base
-		}
-		if under == nil || !under(e.Name()) {
-			dirs = append(dirs, e.Name())
+		if e.IsDir() {
+			l.names = append(l.names, e.Name())
 		}
 	}
-	return parent + pickFolder(dirs, base, f)
+	return l
+}
+
+// Find picks the title's folder from the list, by the rules of FindFolder.
+func (l FolderList) Find(f FolderFacts, taken func(string) bool) string {
+	var dirs []string
+	for _, n := range l.names {
+		if sameFolderName(n, l.base, l.fold) {
+			return l.parent + l.base
+		}
+		if taken == nil || !taken(l.parent+n) {
+			dirs = append(dirs, n)
+		}
+	}
+	return l.parent + pickFolder(dirs, l.base, f)
+}
+
+// FindForAdd is Find for title t, being added to Library folder lfID with a main
+// copy of this label. No folder of another title is taken, also not of a deleted
+// one: its files may still be there. Only when nothing is found does the title
+// get the folder back that a deleted copy of itself had, if the name still fits.
+func (l FolderList) FindForAdd(ctx context.Context, q database.Lister, lfID int64, t *mediafiles.Title, year int, label string, fourK bool) (string, error) {
+	find := func(names []string) string {
+		taken := map[string]bool{}
+		for _, n := range names {
+			taken[FolderKey(n, l.fold)] = true
+		}
+		return l.Find(TitleFacts(t, year), func(d string) bool { return taken[FolderKey(d, l.fold)] })
+	}
+	names, err := mediafiles.VersionFolderNames(ctx, q, lfID)
+	if err != nil {
+		return "", err
+	}
+	if got := find(names); got != l.parent+l.base {
+		return got, nil
+	}
+	if names, err = mediafiles.VersionFoldersNotFor(ctx, q, lfID, t.ID, label, fourK); err != nil {
+		return "", err
+	}
+	return find(names), nil
 }
 
 // existingParent returns parent ("M/" or "") with each folder replaced by
@@ -160,7 +209,7 @@ func pickFolder(dirs []string, want string, f FolderFacts) string {
 	}
 
 	names := []string{f.Name}
-	if local, _ := FolderName(strings.TrimSpace(reIDTag.ReplaceAllString(want, ""))); local != "" {
+	if local, _ := FolderName(strings.TrimSpace(releasename.CutIDTags(want))); local != "" {
 		names = append(names, local)
 	}
 	names = append(names, f.Other...)
@@ -201,7 +250,7 @@ func orWant(got, want string) string {
 func matchName(dirs []string, name, clean string, year int, offByOne bool) (string, bool) {
 	var exact, loose, nearExact, nearLoose []string
 	for _, dir := range dirs {
-		n, y := FolderName(strings.TrimSpace(reIDTag.ReplaceAllString(dir, "")))
+		n, y := FolderName(strings.TrimSpace(releasename.CutIDTags(dir)))
 		ex, lo := &exact, &loose
 		if c := releasename.CleanName(n); c != clean {
 			if !releasename.SameName(name, c) {

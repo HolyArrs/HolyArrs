@@ -254,7 +254,9 @@
 			if (!a) return;
 			tab = askTab(a);
 			selectedId = a.id;
-			void tick().then(() => document.querySelector(`[data-ask-id="${a.id}"]`)?.scrollIntoView({ block: 'center' }));
+			// Twice: cards never drawn yet stand at a guessed height, and the ones drawn by the first go move this one.
+			const show = () => document.querySelector(`[data-ask-id="${a.id}"]`)?.scrollIntoView({ block: 'center' });
+			void tick().then(() => (show(), requestAnimationFrame(() => requestAnimationFrame(show))));
 		});
 		void refreshInbox();
 		// People who do not manage the Library get a way back to the reports they sent, once they have sent one.
@@ -280,7 +282,7 @@
 		void askLive.loadLive();
 		const readAgain = coalesce(() => void load(), 400);
 		const offs = [
-			live.on('ask', () => void load()),
+			live.on('ask', readAgain),
 			// A slot moving (a search found nothing, an import waits on a person) changes an ask's step.
 			live.on('slot', () => {
 				if (askLive.slotSoon) return;
@@ -298,6 +300,8 @@
 		return () => {
 			offs.forEach((off) => off());
 			readAgain.cancel();
+			clearTimeout(askLive.slotSoon);
+			askLive.slotSoon = undefined;
 		};
 	});
 
@@ -553,7 +557,7 @@
 				{@const photo = a.kind === 'artist' ? proxied(artistPhoto(a)) || null : null}
 				<li class="mc rise" animate:glide class:hl={selectedId === a.id} class:waiting={!!pending[a.id]} class:answered={a.state === 'turned_down'} style="--i: {i}" data-testid="ask" data-ask-id={a.id}>
 					<div class="ban" class:noart={!wide && !photo && !a.poster}>
-						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" />{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
+						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
 					</div>
 					<div class="top">
 						<div class="ban-cap">
@@ -710,7 +714,7 @@
 	.tb.ask-one { display: none; }
 	.limit { margin: 0; }
 	.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 	.tabs::-webkit-scrollbar { display: none; }
 	.pw { position: relative; display: flex; align-items: center; flex: none; height: 32px; }
 	.pw.on .tab { background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
@@ -727,7 +731,7 @@
 
 	.member { min-width: 0; }
 	.cards { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px color-mix(in srgb, var(--shade, #000) 60%, transparent); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); }
+	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px color-mix(in srgb, var(--shade, #000) 60%, transparent); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); content-visibility: auto; contain-intrinsic-size: auto 289px; }
 	.mc.waiting { opacity: 0.7; }
 	/* Opened from History's "Go to Requests": the card wears a ring. */
 	.mc.hl { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
@@ -742,7 +746,7 @@
 	.answered .ban-img:not(.soft) { filter: saturate(0.6); }
 	.top { flex: none; height: var(--top); display: flex; align-items: flex-end; box-sizing: border-box; padding: 0 14px 10px; }
 	.ban-cap { min-width: 0; display: flex; flex-direction: column; gap: 3px; color: #fff; }
-	.new-mark { align-self: flex-start; margin-bottom: 4px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent-fill); color: var(--text-on-red); font: 600 11px/16px var(--font-ui); }
+	.new-mark { display: inline-flex; align-items: center; align-self: flex-start; margin-bottom: 4px; background: var(--accent-fill); color: var(--text-on-red); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.ban-t { margin: 0; font: 800 22px/1.05 var(--font-display, var(--font-ui)); letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.ban-t a { color: inherit; text-decoration: none; }
 	/* The whole art opens the title's page once it is in the Library. */
@@ -750,7 +754,7 @@
 	.ban-t a:focus-visible { outline: none; }
 	.mc:has(.ban-t a:focus-visible) { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
 	.ban-f { font: 600 12px/1.3 var(--font-ui); color: rgb(255 255 255 / 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.ap4k-tag { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid rgb(255 255 255 / 0.7); border-radius: calc(4px * var(--radius-scale, 1)); background: rgb(0 0 0 / 0.35); color: #fff; font: 800 10.5px/1.5 var(--font-ui); letter-spacing: 0.04em; vertical-align: 1px; }
+	.ap4k-tag { display: inline-flex; align-items: center; margin-right: 6px; border: 1px solid rgb(255 255 255 / 0.7); background: rgb(0 0 0 / 0.35); color: #fff; vertical-align: 1px; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	/* The glass panel redefines --text, --text-muted and --bg so the ink reads on the blurred art. */
 	.sheet-b { --blur: blur(22px) saturate(1.3); --text: light-dark(#14161c, #f5f5f7); --text-muted: light-dark(#1c2029, rgb(235 235 245 / 0.8)); --bg: light-dark(#eef0f5, #17171b); --gl-fail: light-dark(#86160b, #ff8f8a); --g1: var(--theme-glass-a, light-dark(rgb(255 255 255 / 0.72), rgb(34 34 40 / 0.7))); --g2: var(--theme-glass-b, light-dark(rgb(246 248 252 / 0.7), rgb(10 10 13 / 0.8))); --g3: light-dark(rgb(255 255 255 / 0.06), transparent); --edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.16)), inset 0 0 0 1px light-dark(rgb(30 36 58 / 0.07), rgb(255 255 255 / 0.05)); --st-wait: light-dark(#8a5a00, #ffb340); --st-wait-ink: light-dark(#5c3b00, #ffd699); --st-ok: light-dark(#18843f, #34c26a); --st-ok-ink: light-dark(#073d1b, #a6efc0); --st-go: light-dark(#1d5fd6, #4b8dff); --st-go-ink: light-dark(#072a6b, #b5d1ff); --st-bad: light-dark(#a3170c, #ff6b63); --st-bad-ink: light-dark(#5e0e06, #ffb3ae); --st-soft: light-dark(#5a6070, #9aa0ad); --st-soft-ink: var(--text); position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; flex: 1; margin: 0 var(--gap) var(--gap); padding: 12px; border-radius: calc(20px - var(--gap)); background: linear-gradient(180deg, var(--g1), var(--g2)), linear-gradient(var(--g3), var(--g3)); color: var(--text); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: var(--edge); }
 	:global(:root[data-theme='light']) .sheet-b { --blur: blur(30px) saturate(1.3) brightness(1.14); }
@@ -786,7 +790,7 @@
 		.ask-rp { flex: none; margin-left: 0; }
 		.toolbar { flex-direction: column; align-items: stretch; }
 		.cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-		.mc { --top: 132px; }
+		.mc { --top: 132px; contain-intrinsic-height: auto 230px; }
 	}
 	@media (min-width: 560px) and (max-width: 767px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (max-width: 767px) and (pointer: coarse) { .tabs { height: 46px; padding-block: 6px; border-radius: calc(15px * var(--radius-scale, 1)); } }

@@ -46,6 +46,7 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		out.sets["filequalities"] = rows
 	case Sonarr:
 		var rows, off []map[string]any
+		var numbering numberingKeeper
 		skipped := 0
 		var ids []int64
 		out.eachTitle(func(m map[string]any) { ids = append(ids, num(m["id"])) })
@@ -61,10 +62,15 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 			}
 			// The episode list is read once here: a show whose seasons differ
 			// places a file only where its episode's day and name agree.
-			epRows, _ := c.getList(ctx, r.apiBase()+"/episode", q, keepEpisode)
-			eps := make([]any, len(epRows))
-			for i, e := range epRows {
-				eps[i] = e
+			epRows, epErr := c.getList(ctx, r.apiBase()+"/episode", q, keepEpisodeRow)
+			var eps []any
+			for _, e := range epRows {
+				if keepEpisode(e) != nil {
+					eps = append(eps, e)
+				}
+			}
+			if epErr == nil { // half a list would clear the numbers an earlier move kept
+				numbering.add(numberingRows(epRows, id))
 			}
 			byFile := oldEpisodesByFile(eps)
 			off = append(off, episodesOffRows(eps, id)...)
@@ -75,8 +81,12 @@ func (r arrReader) fileQualitiesAPI(ctx context.Context, c *apiClient, out *arrR
 		if skipped > 0 {
 			out.notes = append(out.notes, "file qualities of "+strconv.Itoa(skipped)+" series could not be read; skipped")
 		}
+		if n := numbering.note(); n != "" {
+			out.notes = append(out.notes, n)
+		}
 		out.sets["filequalities"] = rows
 		out.sets["episodesoff"] = off
+		out.sets["episodenumbers"] = numbering.rows
 	}
 }
 
@@ -96,6 +106,12 @@ func (r arrReader) fileQualitiesBackup(ctx context.Context, t table, out *arrRow
 			}
 			byFile = oldEpisodesByFile(list)
 			out.sets["episodesoff"] = episodesOffRows(list, 0)
+			var numbering numberingKeeper
+			numbering.addBySeries(eps)
+			out.sets["episodenumbers"] = numbering.rows
+			if n := numbering.note(); n != "" {
+				out.notes = append(out.notes, n)
+			}
 		}
 	}
 	if name == "" || !t.exists(ctx, name) {

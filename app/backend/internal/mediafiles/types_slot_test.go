@@ -12,7 +12,7 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 		{SlotHeld, SlotChosen},
 		{SlotChosen, SlotDownloading}, {SlotChosen, SlotWanted}, {SlotChosen, SlotNeedsADecision},
 		{SlotDownloading, SlotStalled}, {SlotDownloading, SlotFailed}, {SlotDownloading, SlotImporting},
-		{SlotStalled, SlotDownloading}, {SlotStalled, SlotSearching}, {SlotStalled, SlotFailed}, {SlotSearching, SlotNeedsADecision},
+		{SlotStalled, SlotDownloading}, {SlotStalled, SlotSearching}, {SlotStalled, SlotFailed}, {SlotSearching, SlotNeedsADecision}, {SlotSearching, SlotStalled}, {SlotChosen, SlotStalled},
 		{SlotFailed, SlotSearching}, {SlotFailed, SlotNeedsADecision},
 		{SlotImporting, SlotNeedsADecision}, {SlotImporting, SlotRejected}, {SlotImporting, SlotInLibrary},
 		{SlotNeedsADecision, SlotImporting}, {SlotNeedsADecision, SlotWanted},
@@ -30,6 +30,8 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 		{SlotNeedsADecision, SlotSearching}, {SlotNeedsADecision, SlotChosen}, {SlotNeedsADecision, SlotBetterWanted}, {SlotNeedsADecision, SlotInLibrary},
 		// Stage 4.2.1: a pack that did not hold an episode.
 		{SlotImporting, SlotWanted}, {SlotImporting, SlotBetterWanted},
+		// An import asked for again that found only programs.
+		{SlotImporting, SlotFailed},
 		// A hand search for a copy gone from disk that found nothing.
 		{SlotSearching, SlotInLibrary},
 	}

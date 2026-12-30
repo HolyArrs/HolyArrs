@@ -159,7 +159,8 @@ func rejudgeVersionTx(ctx context.Context, tx *sql.Tx, versionID int64, all bool
 			continue
 		}
 		p := releasename.Parse(mediafiles.JudgeName(*f.ReleaseName, f.MediaInfo), releasename.Hints{Size: f.Size, Show: t.Kind == "show"})
-		q := mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value, Audio: f.Quality.Audio}
+		q := mediafiles.QualityOf(p, f.MediaInfo)
+		q.Audio = f.Quality.Audio
 		if q.Resolution == f.Quality.Resolution && q.Source == f.Quality.Source && q.Codec == f.Quality.Codec {
 			continue
 		}
@@ -253,7 +254,8 @@ func (s *Service) setRecordedFiles(ctx context.Context, titleID, versionID int64
 // becomes the release name only while the File's release name is its own
 // file name (as adoption sets it) or empty: a name HolyArrs took from a
 // Release it downloaded is kept. The group is set only when the File has
-// none: the old app's, else the one its new release name names.
+// none or the rest of an ID tag: the old app's, else the one its new release
+// name names.
 func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
 	if f.Origin != "adopted" || r == (OldRelease{}) {
 		return false
@@ -265,8 +267,11 @@ func takeOldRelease(f *mediafiles.File, r OldRelease) bool {
 		f.ReleaseName = &name
 		changed = true
 	}
-	if f.Group == nil || *f.Group == "" {
+	if f.Group == nil || *f.Group == "" || releasename.IsIDTagGroup(*f.Group) {
 		g := r.Group
+		if releasename.IsIDTagGroup(g) {
+			g = ""
+		}
 		if g == "" && f.ReleaseName != nil {
 			g = releasename.Parse(*f.ReleaseName, releasename.Hints{}).Group.Value
 		}

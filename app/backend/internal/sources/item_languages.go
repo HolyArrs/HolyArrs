@@ -82,7 +82,8 @@ func withSourceAudio(p releasename.Result, it Item) releasename.Result {
 	return p
 }
 
-// readStored takes back the languages src sent for a stored Release.
+// readStored takes back the languages src sent for a stored Release, the ids it
+// gave for a movie's, and whether a search under another year found it.
 func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	raw, _ := parsed["source_languages"].([]any)
 	for _, v := range raw {
@@ -92,6 +93,25 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	}
 	it.AudioListed = src.Extra[extraSiteKind] == siteUnit3D
 	it.Audio = storedAudio(parsed)
+	it.OtherYear = parsed[otherYearKey] == true
+	it.readMovieIDs(parsed)
+}
+
+// asJudged gives a stored Release's name the audio track and languages it was
+// judged with, which its Source may have sent beside the name.
+func asJudged(p releasename.Result, parsed map[string]any) releasename.Result {
+	p = withSourceAudio(p, Item{Audio: storedAudio(parsed)})
+	var langs []string
+	raw, _ := parsed["languages"].([]any)
+	for _, v := range raw {
+		if s, ok := v.(string); ok && s != "" {
+			langs = append(langs, s)
+		}
+	}
+	if len(langs) > 0 {
+		p.Languages = langs
+	}
+	return p
 }
 
 // storedAudio takes back the audio track a Source's report named for a

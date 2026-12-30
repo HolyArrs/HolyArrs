@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: 手機頁面更整齊，解壓縮更安全。** 外掛按鈕、排序按鈕、音樂列表和探索裡的預告片在手機上更合適，下載會先等有足夠空間再解壓縮。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.21: 索引網站現在來自線上清單。** 不需推出新版本就能修正或新增網站，假的種子項目也不會再被自動選取。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >
