@@ -150,37 +150,35 @@ func ac3Channels(kind string, b []byte) int {
 	return 0
 }
 
-// aacChannels reads the channel count from an esds box (MPEG-4 Systems
-// descriptors) holding an AAC AudioSpecificConfig; 0 when it cannot tell.
-// The mp4a sample entry often just says 2 whatever the real count is.
-func aacChannels(b []byte) int {
+// esdsDescriptor reads one MPEG-4 Systems descriptor: its tag, its 1-4 byte
+// size (7 bits per byte) and its body.
+func esdsDescriptor(b []byte) (byte, []byte) {
+	if len(b) < 2 {
+		return 0, nil
+	}
+	size, i := 0, 1
+	for more := true; more; i++ {
+		if i > 4 || i >= len(b) {
+			return 0, nil
+		}
+		size = size<<7 | int(b[i]&0x7f)
+		more = b[i]&0x80 != 0
+	}
+	if size > len(b)-i {
+		return 0, nil
+	}
+	return b[0], b[i : i+size]
+}
+
+// esdsConfig is the decoder configuration of an esds box, at least 13 bytes;
+// nil when it has none.
+func esdsConfig(b []byte) []byte {
 	if len(b) < 4 {
-		return 0
+		return nil
 	}
-	b = b[4:] // version and flags
-	// descriptor reads one tag and its 1-4 byte size (7 bits per byte).
-	descriptor := func() (byte, []byte) {
-		if len(b) < 2 {
-			return 0, nil
-		}
-		tag, size, i := b[0], 0, 1
-		for more := true; more; i++ {
-			if i > 4 || i >= len(b) {
-				return 0, nil
-			}
-			size = size<<7 | int(b[i]&0x7f)
-			more = b[i]&0x80 != 0
-		}
-		if size > len(b)-i {
-			return 0, nil
-		}
-		body := b[i : i+size]
-		b = b[i+size:]
-		return tag, body
-	}
-	tag, body := descriptor()
+	tag, body := esdsDescriptor(b[4:]) // after version and flags
 	if tag != 0x03 || len(body) < 3 {
-		return 0
+		return nil
 	}
 	flags := body[2]
 	skip := 3
@@ -194,14 +192,24 @@ func aacChannels(b []byte) int {
 		skip += 2
 	}
 	if skip > len(body) {
+		return nil
+	}
+	if tag, body = esdsDescriptor(body[skip:]); tag != 0x04 || len(body) < 13 {
+		return nil
+	}
+	return body
+}
+
+// aacChannels reads the channel count from an esds box holding an AAC
+// AudioSpecificConfig; 0 when it cannot tell.
+// The mp4a sample entry often just says 2 whatever the real count is.
+func aacChannels(b []byte) int {
+	config := esdsConfig(b)
+	if config == nil {
 		return 0
 	}
-	b = body[skip:]
-	if tag, body = descriptor(); tag != 0x04 || len(body) < 13 {
-		return 0
-	}
-	b = body[13:]
-	if tag, body = descriptor(); tag != 0x05 {
+	tag, body := esdsDescriptor(config[13:])
+	if tag != 0x05 {
 		return 0
 	}
 	r := &bitReader{b: body}
@@ -211,16 +219,16 @@ func aacChannels(b []byte) int {
 	if r.u(4) == 15 {
 		r.skip(24)
 	}
-	config := r.u(4)
+	layout := r.u(4)
 	if r.bad {
 		return 0
 	}
 	switch {
-	case config >= 1 && config <= 6:
-		return config
-	case config == 7, config == 12:
+	case layout >= 1 && layout <= 6:
+		return layout
+	case layout == 7, layout == 12:
 		return 8
-	case config == 11:
+	case layout == 11:
 		return 7
 	}
 	return 0

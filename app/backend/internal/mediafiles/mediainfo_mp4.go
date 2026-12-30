@@ -471,6 +471,9 @@ func (t *mp4TrackState) readAudioEntry(out *Track) {
 		if n > 0 {
 			out.Channels = n
 		}
+		if rate := mp4AudioBitrate(kind, b); rate > 0 {
+			out.Bitrate = rate
+		}
 	})
 }
 

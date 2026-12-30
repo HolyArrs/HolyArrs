@@ -98,6 +98,8 @@ func inspectMatroska(r io.ReaderAt, size int64) (headers, error) {
 			if err := p.readSegment(element.start, element.end, &h); err != nil {
 				return headers{}, err
 			}
+			rates := matroskaParser{r: r, size: size} // its own element budget
+			rates.readAudioBitrates(element.start, element.end, h.tracks)
 			return h, nil
 		}
 		position = following
@@ -174,21 +176,7 @@ func (p *matroskaParser) readSegment(start, end int64, h *headers) error {
 				if seek.id != ebmlSeekID {
 					return nil
 				}
-				var id uint64
-				at := int64(-1)
-				err := p.each(seek.start, seek.end, 3, func(child ebmlElement) error {
-					var err error
-					var v uint64
-					switch child.id {
-					case ebmlSeekIDID:
-						id, err = p.readUint(child)
-					case ebmlSeekPosition:
-						if v, err = p.readUint(child); err == nil && v < uint64(end) {
-							at = start + int64(v)
-						}
-					}
-					return err
-				})
+				id, at, err := p.readSeek(seek, start, end)
 				switch {
 				case id == ebmlTracksID && seekTracks < 0:
 					seekTracks = at
@@ -221,6 +209,25 @@ func (p *matroskaParser) readSegment(start, end int64, h *headers) error {
 		position = next
 	}
 	return nil
+}
+
+// readSeek reads one SeekHead entry: an element's id and where it is, -1 when not said.
+func (p *matroskaParser) readSeek(seek ebmlElement, start, end int64) (id uint64, at int64, err error) {
+	at = -1
+	err = p.each(seek.start, seek.end, 3, func(child ebmlElement) error {
+		var err error
+		var v uint64
+		switch child.id {
+		case ebmlSeekIDID:
+			id, err = p.readUint(child)
+		case ebmlSeekPosition:
+			if v, err = p.readUint(child); err == nil && v < uint64(end) {
+				at = start + int64(v)
+			}
+		}
+		return err
+	})
+	return id, at, err
 }
 
 func (p *matroskaParser) readTracks(start, end int64, depth int) ([]Track, error) {
@@ -258,6 +265,8 @@ func (p *matroskaParser) readTrack(start, end int64, depth int) (Track, error) {
 		case ebmlTrackNumberID:
 			v, err = p.readUint(element)
 			track.Number = int(v & 0x7fffffff)
+		case ebmlTrackUID:
+			track.uid, err = p.readUint(element)
 		case ebmlTrackTypeID:
 			kind, err = p.readUint(element)
 		case ebmlCodecID:

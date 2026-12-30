@@ -8,6 +8,7 @@
 package mediafiles
 
 import (
+	"bytes"
 	"encoding/binary"
 	"io"
 )
@@ -387,6 +388,9 @@ func (p *tsParser) readFrame(s *tsStream) {
 	if t.Kind == "audio" {
 		if ch := audioFrameChannels(t.Format, s.pes); ch > 0 {
 			t.Channels = ch
+			if i := bytes.Index(s.pes, []byte{0x0b, 0x77}); t.Format == "ac3" && i >= 0 {
+				t.Bitrate = ac3FrameBitrate(s.pes[i:], 0)
+			}
 			s.done = true
 		}
 		if len(s.pes) >= maxTSAudioPES {

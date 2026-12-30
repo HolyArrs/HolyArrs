@@ -99,13 +99,14 @@ func InspectFacts(file, original string) map[string]any {
 // learns a new container (4: AVI and MPEG-TS/M2TS; 5: untagged Matroska
 // tracks read as eng; 6: a cover stored as a video track is skipped; 7: the Dolby
 // Vision profile; 8: the audio track list, and the codec and channels of the main track;
-// 9: a commentary gives a video no language, French version or main track), so
+// 9: a commentary gives a video no language, French version or main track;
+// 10: the bitrate of each audio track), so
 // old facts get read again.
-const FactsVersion = 9
+const FactsVersion = 10
 
 // HeaderFactKeys lists the fact keys a read of the file may leave out; a new
 // read clears the old ones.
-var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec",
+var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec", "audio_bitrate",
 	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate", "audio_track_list",
 	"first_audio_language", "french_version", "name_languages"}
 
@@ -179,8 +180,8 @@ func factsOf(i mediafiles.Info) map[string]any {
 	return facts
 }
 
-// audioTrackList is each audio track's codec, channels and language, in file
-// order, and whether it is extra (a commentary or a description), so the
+// audioTrackList is each audio track's codec, channels, language and, when
+// known, bitrate, in file order, and whether it is extra (a commentary or a description), so the
 // main track can be picked when another one comes first (SetMainAudio). A language the
 // file does not name, or names only by the container's default, is "".
 func audioTrackList(tracks []mediafiles.Track) []map[string]any {
@@ -196,7 +197,11 @@ func audioTrackList(tracks []mediafiles.Track) []map[string]any {
 		if l, ok := mediafiles.NormalizeLanguage(t.Language); ok && !t.Untagged {
 			language = l
 		}
-		list = append(list, map[string]any{"codec": t.Format, "channels": channels, "language": language, "extra": mediafiles.ExtraAudio(t)})
+		entry := map[string]any{"codec": t.Format, "channels": channels, "language": language, "extra": mediafiles.ExtraAudio(t)}
+		if t.Bitrate > 0 {
+			entry["bitrate"] = t.Bitrate
+		}
+		list = append(list, entry)
 	}
 	return list
 }

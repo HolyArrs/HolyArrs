@@ -47,9 +47,9 @@ func RepickMainAudioTx(ctx context.Context, tx *sql.Tx, t Title, now time.Time, 
 		return err
 	}
 	for _, f := range files {
-		codec, channels := f.MediaInfo["audio_codec"], f.MediaInfo["audio_channels"]
+		codec, channels, bitrate := f.MediaInfo["audio_codec"], f.MediaInfo["audio_channels"], f.MediaInfo["audio_bitrate"]
 		SetMainAudio(f.MediaInfo, t.Original())
-		if f.MediaInfo["audio_codec"] == codec && f.MediaInfo["audio_channels"] == channels {
+		if f.MediaInfo["audio_codec"] == codec && f.MediaInfo["audio_channels"] == channels && f.MediaInfo["audio_bitrate"] == bitrate {
 			continue
 		}
 		raw, err := json.Marshal(f.MediaInfo)

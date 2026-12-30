@@ -15,7 +15,7 @@ const audioWords: Record<string, string> = { truehd: 'TrueHD', eac3: 'E-AC-3', a
 
 export const bitrateWords = (bps: number): string => (bps >= 1e6 ? `${localDecimal((bps / 1e6).toFixed(bps < 1e7 ? 1 : 0))} Mbps` : `${Math.round(bps / 1000)} kbps`);
 
-// What the file itself holds: video codec, average bitrate, HDR format, audio and channels, runtime.
+// What the file itself holds: video codec, average bitrate, HDR format, audio and channels, audio bitrate, runtime.
 export function fileDetails(f: FileLike): string[] {
 	const q = f?.Quality ?? {};
 	const m = f?.MediaInfo ?? {};
@@ -30,6 +30,7 @@ export function fileDetails(f: FileLike): string[] {
 	const codec = text(m.audio_codec);
 	const extra = text(q.audio);
 	const dtsx = extra.includes('dts:x');
+	const audioBitrate = Number(m.audio_bitrate ?? 0);
 	const audio = [dtsx ? 'DTS:X' : (audioWords[codec] ?? codec.toUpperCase()), extra.includes('atmos') ? 'Atmos' : '', text(m.audio_channels)];
 	const bitrate = Number(m.bitrate ?? 0);
 	const runtime = Number(m.runtime_seconds ?? 0);
@@ -38,6 +39,7 @@ export function fileDetails(f: FileLike): string[] {
 		bitrate > 0 ? bitrateWords(bitrate) : '',
 		range.filter(Boolean).join(' + '),
 		audio.filter(Boolean).join(' '),
+		audioBitrate > 0 ? bitrateWords(audioBitrate) : '',
 		runtime > 0 ? duration(runtime) : ''
 	].filter(Boolean);
 }

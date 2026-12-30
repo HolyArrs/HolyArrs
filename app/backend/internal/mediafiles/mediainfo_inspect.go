@@ -1,7 +1,7 @@
 // Media header reading: a bounded subset of media container headers.
 //
-// One reader serves Matroska/WebM, MP4/MOV, AVI and MPEG-TS/M2TS. It reads only headers (never
-// samples), and hard limits on elements, nesting, tracks and bytes per read
+// One reader serves Matroska/WebM, MP4/MOV, AVI and MPEG-TS/M2TS. It reads only headers (container
+// and first frame, never decoding samples), and hard limits on elements, nesting, tracks and bytes per read
 // keep a hostile file from hanging it or making it allocate much.
 
 package mediafiles
@@ -75,6 +75,9 @@ type Track struct {
 
 	// Audio.
 	Channels int
+	Bitrate  int64 // bits per second; 0 when not known
+
+	uid uint64 // Matroska's TrackUID, which its tags name
 }
 
 // SubtitleTrack is one subtitle track inside a video.
