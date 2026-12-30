@@ -66,20 +66,27 @@ func aiffLength(r io.ReadSeeker, at, size int64, packed bool) int {
 		if _, err := io.ReadFull(r, c[:want]); err != nil {
 			return true
 		}
+		width := (int64(binary.BigEndian.Uint16(c[6:8])) + 7) / 8 // bytes a sample
 		if packed {
+			// Some codecs tell the bits of the sound before packing.
 			switch string(c[18:22]) {
-			case "NONE", "twos", "sowt", "in24", "in32", "fl32", "FL32", "fl64", "FL64", "alaw", "ALAW", "ulaw", "ULAW":
+			case "NONE", "twos", "sowt":
+			case "alaw", "ALAW", "ulaw", "ULAW":
+				width = 1
+			case "in24":
+				width = 3
+			case "in32", "fl32", "FL32":
+				width = 4
+			case "fl64", "FL64":
+				width = 8
 			default:
 				return true
 			}
 		}
 		// A program that wrote to a pipe puts a stand-in here, more frames than
-		// the file can hold. AIFC may tell the bits of the sound before packing.
-		frame := int64(1)
-		if !packed {
-			frame = int64(binary.BigEndian.Uint16(c[:2])) * ((int64(binary.BigEndian.Uint16(c[6:8])) + 7) / 8)
-		}
-		if frames := int64(binary.BigEndian.Uint32(c[2:6])); frames*frame <= size {
+		// the file can hold.
+		frame := int64(binary.BigEndian.Uint16(c[:2])) * width
+		if frames := int64(binary.BigEndian.Uint32(c[2:6])); frame > 0 && frames <= size/frame {
 			ms = playMS(frames, extended(c[8:18]))
 		}
 		return true
@@ -97,34 +104,56 @@ func extended(b []byte) int64 {
 	return int64(binary.BigEndian.Uint64(b[2:]) >> (63 - exp))
 }
 
+// longerForm is what follows the codec in the longer form of a fmt chunk.
+const longerForm = "\x00\x00\x00\x00\x10\x00\x80\x00\x00\xaa\x00\x38\x9b\x71"
+
 // wavLength divides the size of the data chunk by the bytes a second the fmt
 // chunk tells. For a packed codec that number is often made up, so its length
 // is not told.
 func wavLength(r io.ReadSeeker, at, size int64) int {
-	ms, perSecond := 0, int64(0)
+	ms, perSecond, long := 0, int64(0), int64(0)
 	eachChunk(r, at, size, binary.LittleEndian, func(name string, at, n int64) bool {
 		switch name {
-		case "fmt ":
+		case "ds64": // the size of data over 4 GB
 			var c [16]byte
-			if n < int64(len(c)) {
+			if n < 16 {
 				return true
 			}
 			if _, err := io.ReadFull(r, c[:]); err != nil {
 				return true
 			}
-			switch binary.LittleEndian.Uint16(c[:2]) {
-			case 1, 3, 6, 7, 0xFFFE: // whole numbers, floats, A-law, mu-law, and the longer form of these
-				perSecond = int64(binary.LittleEndian.Uint32(c[8:12]))
+			long = int64(binary.LittleEndian.Uint64(c[8:]))
+		case "fmt ":
+			var c [40]byte
+			if n < 16 {
+				return true
+			}
+			if _, err := io.ReadFull(r, c[:min(n, 40)]); err != nil {
+				return true
+			}
+			codec := binary.LittleEndian.Uint16(c[:2])
+			if codec == 0xFFFE && string(c[26:]) == longerForm {
+				codec = binary.LittleEndian.Uint16(c[24:26])
+			}
+			switch codec {
+			case 1, 3, 6, 7: // whole numbers, floats, A-law, mu-law
 			default:
+				return true
+			}
+			perSecond = int64(binary.LittleEndian.Uint32(c[8:12]))
+			if rate, frame := binary.LittleEndian.Uint32(c[4:8]), binary.LittleEndian.Uint16(c[12:14]); int64(rate)*int64(frame) != perSecond {
 				return true
 			}
 		case "data":
 			// A program that wrote to a pipe, and one that wrote over 4 GB, put
-			// a stand-in here: the data then runs to the end of the file.
-			if n == 0 || n >= math.MaxUint32-1 || at+n > size {
-				n = size - at
+			// a stand-in here: ds64 tells the size, or the data runs to the end
+			// of the file.
+			if standIn := n >= math.MaxUint32-1; standIn && long > 0 {
+				n = long
+			} else if standIn || n == 0 {
+				n = size
 			}
-			ms = playMS(n, perSecond)
+			ms = playMS(min(n, size-at), perSecond)
 			return true
 		}
 		return false
@@ -132,10 +161,18 @@ func wavLength(r io.ReadSeeker, at, size int64) int {
 	return ms
 }
 
+// maxPlayMS is 12 days: no sound plays longer, and twice as much still fits an
+// int on a 32-bit system.
+const maxPlayMS = math.MaxInt32 / 2
+
 // playMS is n things at so many a second in milliseconds; 0 when it cannot be.
 func playMS(n, perSecond int64) int {
-	if n <= 0 || perSecond <= 0 {
+	if n <= 0 || n > math.MaxInt64/1000 || perSecond <= 0 {
 		return 0
 	}
-	return int(n * 1000 / perSecond)
+	ms := n * 1000 / perSecond
+	if ms > maxPlayMS {
+		return 0
+	}
+	return int(ms)
 }

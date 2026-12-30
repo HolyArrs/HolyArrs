@@ -184,7 +184,8 @@ func FuzzRead(f *testing.F) {
 	f.Add(m4aKeys([]string{"title", "track"}, "a", "3/9"))
 	f.Add(opusFile(1, 48000, "TITLE=a", "TRACKNUMBER=2"))
 	f.Add(vorbisFile(44100, 44100, "TITLE=a"))
-	f.Add(aiff(44100, 44100, "sowt", nil, false))
+	f.Add(aiff(44100, 1, "sowt", []byte{1, 2, 3, 4, 5, 6}, false))
+	f.Add(aiff(44100, 1, "", []byte{1, 2, 3, 4, 5, 6}, false))
 	f.Add(wav(44100, []byte{1, 2, 3, 4, 5, 6}))
 	f.Fuzz(func(t *testing.T, b []byte) {
 		_ = Length(bytes.NewReader(b), int64(len(b)))
