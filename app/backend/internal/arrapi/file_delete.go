@@ -59,22 +59,52 @@ func (h *handler) episodeFile(w http.ResponseWriter, r *http.Request) {
 // episodes stays. The episodes stop being kept up to date only when the
 // owner chose that for deleted files. The show stays.
 func (h *handler) deleteEpisodeFile(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
 	id, ok := pathID(w, r)
 	if !ok {
 		return
 	}
-	show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), id)
-	if err != nil || len(items) == 0 {
-		internalError(w, notFoundIfNil(err))
+	h.deleteEpisodeFileIDs(w, r, []int64{id})
+}
+
+// deleteEpisodeFilesBulk deletes several episode files in one call, as
+// Ruddarr's multi-select delete asks. Each file takes the single delete's
+// path; a refusal on one answers the whole call.
+func (h *handler) deleteEpisodeFilesBulk(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		EpisodeFileIDs []int64 `json:"episodeFileIds"`
+	}
+	if !decode(w, r, &in) || !checkIDs(w, "EpisodeFileIds", len(in.EpisodeFileIDs)) {
 		return
 	}
-	if h.DeleteFiles == nil || !h.DeleteFiles(ctx) {
-		message(w, http.StatusConflict, filesOff)
-		return
+	h.deleteEpisodeFileIDs(w, r, in.EpisodeFileIDs)
+}
+
+// deleteEpisodeFileIDs deletes episode files one by one. A repeated id is
+// deleted once, and the first refusal answers the whole call.
+func (h *handler) deleteEpisodeFileIDs(w http.ResponseWriter, r *http.Request, ids []int64) {
+	ctx := r.Context()
+	by := actor(r)
+	seen := map[int64]bool{}
+	for _, id := range ids {
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		show, items, err := mediafiles.ShowEpisodesOfFile(ctx, h.Store.Read(), id)
+		if err != nil || len(items) == 0 {
+			internalError(w, notFoundIfNil(err))
+			return
+		}
+		if h.DeleteFiles == nil || !h.DeleteFiles(ctx) {
+			message(w, http.StatusConflict, filesOff)
+			return
+		}
+		_, err = h.Library.RemoveEpisodeFile(ctx, show, id, by)
+		if fileDeleteFailure(w, id, err) {
+			return
+		}
 	}
-	_, err = h.Library.RemoveEpisodeFile(ctx, show, id, actor(r))
-	h.answerFileDelete(w, id, err)
+	writeJSON(w, http.StatusOK, map[string]any{})
 }
 
 // deleteMovieFile deletes one movie file. It goes to the holding folder
@@ -115,10 +145,18 @@ func (h *handler) movieOfFile(r *http.Request, fileID int64) (int64, error) {
 // answerFileDelete answers a file delete the way the old apps do: an
 // empty object once the file is gone.
 func (h *handler) answerFileDelete(w http.ResponseWriter, id int64, err error) {
+	if !fileDeleteFailure(w, id, err) {
+		writeJSON(w, http.StatusOK, map[string]any{})
+	}
+}
+
+// fileDeleteFailure answers a failed file delete and reports whether it
+// did. A nil error leaves the success answer to the caller.
+func fileDeleteFailure(w http.ResponseWriter, id int64, err error) bool {
 	var kept library.ErrFileKept
 	switch {
 	case err == nil:
-		writeJSON(w, http.StatusOK, map[string]any{})
+		return false
 	case errors.Is(err, library.ErrAlreadyRemoved), errors.Is(err, library.ErrNoSuchFile), errors.Is(err, library.ErrNotShow), errors.Is(err, library.ErrNotMovieFile):
 		notFound(w)
 	case errors.As(err, &kept):
@@ -129,6 +167,7 @@ func (h *handler) answerFileDelete(w http.ResponseWriter, id int64, err error) {
 		log.Printf("arrapi: delete file %d: %v", id, err)
 		message(w, http.StatusConflict, removeReason(err))
 	}
+	return true
 }
 
 // notFoundIfNil turns "nothing found" into the not-found error that
