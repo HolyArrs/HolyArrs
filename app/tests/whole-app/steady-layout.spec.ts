@@ -30,6 +30,29 @@ test('the Search tabs stay put when the type changes', async ({ page }) => {
 	}
 });
 
+test('Search opens and closes without its sweep when motion is reduced', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await signIn(page, owner());
+	await page.goto('/explore');
+	// Counts every frame that shows the sweep, so a short one is seen too.
+	await page.evaluate(() => {
+		const w = window as unknown as { sweeps: number };
+		w.sweeps = 0;
+		const look = () => {
+			if (document.querySelector('.ui-mosaic')) w.sweeps++;
+			requestAnimationFrame(look);
+		};
+		look();
+	});
+	const sweeps = () => page.evaluate(() => (window as unknown as { sweeps: number }).sweeps);
+	await page.getByTestId('search-box').click();
+	await expect(page).toHaveURL(/\/search/);
+	await expect(page.getByTestId('search-page')).toBeVisible();
+	await page.getByTestId('search-close').click();
+	await expect(page).toHaveURL(/\/explore/);
+	expect(await sweeps()).toBe(0);
+});
+
 test('the page stays put when the top bar hides and comes back', async ({ page }) => {
 	await signIn(page, owner());
 	await page.goto('/settings');

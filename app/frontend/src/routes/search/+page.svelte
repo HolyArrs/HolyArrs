@@ -58,7 +58,7 @@
 	/** What was on screen when the current search started: kept up until the new answers arrive. */
 	let stale = $state.raw<{ groups: Record<Card['type'], Card[] | null>; lib: LibraryAnswer | null } | null>(null);
 	const browse = createSearchBrowse({ get scope() { return scope; }, get cols() { return cols; } });
-	// The entry: a mosaic dissolve down the whole visible page, the tiles rising row by row behind it; under reduced motion the band alone. Timing: a 120 ms hold, the band builds to about 900 ms, the last visible row lands by about 1.1 s, the field's glow settles by about 1.4 s. Only transform and opacity move.
+	// The entry: a mosaic dissolve down the whole visible page, the tiles rising row by row behind it; none of it under reduced motion. Timing: a 120 ms hold, the band builds to about 900 ms, the last visible row lands by about 1.1 s, the field's glow settles by about 1.4 s. Only transform and opacity move.
 	const calm = reducedMotion();
 	let revealing = $state(true);
 	const entryCtx = {
