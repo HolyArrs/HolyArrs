@@ -4,7 +4,8 @@ package requests
 const (
 	// relinkAsksSQL lists the approved or ready asks with the
 	// ids a Library title can match on.
-	relinkAsksSQL = `SELECT id, kind, tmdb_id, COALESCE(CAST(json_extract(source_ids, '$.tvdb') AS TEXT), ''), COALESCE(json_extract(source_ids, '$.musicbrainz'), ''), title_id
+	relinkAsksSQL = `SELECT id, kind, tmdb_id, COALESCE(CAST(json_extract(source_ids, '$.tvdb') AS TEXT), ''),
+		COALESCE(CAST(json_extract(source_ids, '$.tvmaze') AS TEXT), ''), COALESCE(json_extract(source_ids, '$.musicbrainz'), ''), title_id
 		FROM asks WHERE state IN ('approved', 'available') ORDER BY id`
 	// relinkSetSQL moves an ask only while it still points where it did
 	// when it was read.
