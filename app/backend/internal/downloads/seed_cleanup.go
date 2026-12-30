@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"path"
 	"path/filepath"
-	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -143,7 +142,9 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			if sg != nil {
 				g = *sg
 			}
-			indexer := sg != nil
+			// An app or plugin that reports neither number cannot be held to the
+			// goal, so its stop decides.
+			indexer := sg != nil && !(indexerGoalAdapters[dr.Adapter] && j.Ratio <= 0 && j.SeedingTime <= 0)
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
 			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
@@ -167,13 +168,11 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 // saySeedGoalWaits says once in History why a stopped torrent is still there.
 func (m *Manager) saySeedGoalWaits(ctx context.Context, dr domain.Downloader, d domain.Download) {
 	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand"
-	evs, _, err := m.Store.Events(ctx, database.EventFilter{Kinds: []string{"download_seed_goal"}, Limit: 500})
-	if err != nil || slices.ContainsFunc(evs, func(e database.Event) bool {
-		return e.DownloadID != nil && *e.DownloadID == d.ID && e.Summary == said
-	}) {
+	last, err := m.Store.LastDownloadEvent(ctx, d.ID, "download_seed_goal")
+	if err != nil || strings.Contains(last, `"seed_waits"`) {
 		return
 	}
-	m.event(ctx, &d, "download_seed_goal", said)
+	m.eventWith(ctx, &d, "download_seed_goal", said, map[string]any{"seed_waits": true})
 }
 
 func byDownloader(list []domain.Download) map[int64][]domain.Download {
@@ -258,13 +257,13 @@ func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, indexer bool, j Jo
 	if !checksGoal(dr.Adapter, indexer) {
 		return ""
 	}
-	// Transmission stops at the goal itself but can report it a hair short: the
-	// ratio cut to four decimals, and its idle limit (our time goal) can end a
-	// moment before the seeding time gets there.
+	// Transmission stops at the goal itself but can report it a hair short:
+	// Transmission 3 cuts the ratio to four decimals, and the idle limit (our
+	// time goal) counts from the last data moved, just before seeding began.
 	var ratioShort float64
 	var timeShort int64
 	if dr.Adapter == "transmission" && clientStopped(dr.Adapter, j) {
-		ratioShort, timeShort = 0.00011, 60
+		ratioShort, timeShort = 0.00011, 5
 	}
 	// A ratio or time of 0 is unknown and never meets a goal.
 	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio-ratioShort {

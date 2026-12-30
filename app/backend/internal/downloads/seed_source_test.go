@@ -285,17 +285,21 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 		removed, said       bool
 	}{
 		{"transmission ratio short", "transmission", ratio, Job{Detail: "0", Ratio: 1}, false, true},
-		{"transmission ratio unknown", "transmission", ratio, Job{Detail: "0"}, false, true},
-		{"transmission time short", "transmission", days, Job{Detail: "0", SeedingTime: full - 61}, false, true},
-		{"transmission time unknown", "transmission", days, Job{Detail: "0"}, false, true},
+		{"transmission reports neither", "transmission", ratio, Job{Detail: "0"}, true, false},
+		{"transmission ratio unknown, time known", "transmission", ratio, Job{Detail: "0", SeedingTime: 600}, false, true},
+		{"transmission paused by hand short", "transmission", ratio, Job{Detail: "0", Ratio: 0.3, SeedingTime: 600}, false, true},
+		{"deluge paused by hand short", "deluge", days, Job{Detail: "Paused", Ratio: 0.3, SeedingTime: 600}, false, true},
+		{"transmission ratio past the allowance", "transmission", ratio, Job{Detail: "0", Ratio: 1.9998}, false, true},
+		{"transmission time short", "transmission", days, Job{Detail: "0", SeedingTime: full - 6}, false, true},
+		{"transmission reports neither, time goal", "transmission", days, Job{Detail: "0"}, true, false},
 		{"transmission ratio met", "transmission", ratio, Job{Detail: "0", Ratio: 2}, true, false},
 		{"transmission ratio cut to four decimals", "transmission", ratio, Job{Detail: "0", Ratio: 1.9999}, true, false},
 		{"transmission ratio a hair short, still seeding", "transmission", ratio, Job{Detail: "6", Ratio: 1.9999}, false, false},
-		{"transmission idle limit ends a moment early", "transmission", days, Job{Detail: "0", SeedingTime: full - 2}, true, false},
+		{"transmission idle limit ends a moment early", "transmission", days, Job{Detail: "0", SeedingTime: full - 5}, true, false},
 		{"transmission time met while seeding", "transmission", days, Job{Detail: "6", SeedingTime: full}, true, false},
 		{"transmission seeding short of the goal", "transmission", ratio, Job{Detail: "6", Ratio: 1}, false, false},
 		{"deluge ratio short", "deluge", ratio, Job{Detail: "Paused", Ratio: 1.9999}, false, true},
-		{"deluge ratio unknown", "deluge", ratio, Job{Detail: "Paused"}, false, true},
+		{"deluge reports neither", "deluge", ratio, Job{Detail: "Paused"}, true, false},
 		{"deluge time short", "deluge", days, Job{Detail: "Paused", SeedingTime: full - 2}, false, true},
 		{"deluge ratio met", "deluge", ratio, Job{Detail: "Paused", Ratio: 2}, true, false},
 		{"deluge time met while seeding", "deluge", days, Job{Detail: "Seeding", SeedingTime: full}, true, false},
@@ -337,6 +341,30 @@ func TestSeedCleanupIndexerPackGoalOnDeluge(t *testing.T) {
 		m.cleanSeeded(context.Background())
 		if (len(eng.removed) == 1) != c.removed {
 			t.Fatalf("ratio %v: removed %v", c.ratio, eng.removed)
+		}
+	}
+}
+
+// A refused torrent waits for the Indexer's goal and goes with its files.
+func TestRefusedTorrentWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
+	for _, c := range []struct{ adapter, stopped string }{{"transmission", "0"}, {"deluge", "Paused"}} {
+		w, m, id, eng := seededDownload(t, c.adapter, `{}`, Job{Detail: c.stopped, Ratio: 0.5})
+		w.exec(t, "DELETE FROM imports")
+		addImport(t, w, id, "rejected", "[]")
+		w.exec(t, "UPDATE slots SET state = 'rejected', active_download_id = NULL")
+		sourceGoal(t, w, `{"ratio":2}`)
+		ctx := context.Background()
+		if err := m.Discard(ctx, id); err != nil {
+			t.Fatal(err)
+		}
+		m.cleanSeeded(ctx)
+		if len(eng.removed) != 0 {
+			t.Fatalf("%s: removed before the goal: %v", c.adapter, eng.removed)
+		}
+		eng.jobs[0].Ratio = 2
+		m.cleanSeeded(ctx)
+		if len(eng.removed) != 1 || eng.removed[0] != hash+"|files" {
+			t.Fatalf("%s: removed %v once seeded", c.adapter, eng.removed)
 		}
 	}
 }
