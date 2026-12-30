@@ -3,6 +3,7 @@
   "short_name": "HolyArrs",
   "start_url": "../",
   "scope": "../",
+  "display": "standalone",
   "background_color": "#16171B",
   "theme_color": "#16171B",
   "icons": [

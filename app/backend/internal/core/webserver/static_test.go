@@ -187,9 +187,10 @@ func TestOldPluginsAddressForwards(t *testing.T) {
 	}
 }
 
-// An installed app takes its name from the manifest, not the page title. Its
-// addresses are relative, so they stay under the URL base (#1859).
-func TestInstalledAppNameUnderAURLBase(t *testing.T) {
+// An installed app takes its name from the manifest, not the page title, and
+// opens in its own window without the browser's address bar. Its addresses are
+// relative, so they stay under the URL base (#1859).
+func TestInstalledAppUnderAURLBase(t *testing.T) {
 	h := UnderURLBase("/holyarrs", Handler())
 	get := func(p string) *httptest.ResponseRecorder {
 		w := httptest.NewRecorder()
@@ -203,11 +204,12 @@ func TestInstalledAppNameUnderAURLBase(t *testing.T) {
 		}
 	}
 	var m struct {
-		Name  string `json:"name"`
-		Short string `json:"short_name"`
-		Start string `json:"start_url"`
-		Scope string `json:"scope"`
-		Icons []struct {
+		Name    string `json:"name"`
+		Short   string `json:"short_name"`
+		Start   string `json:"start_url"`
+		Scope   string `json:"scope"`
+		Display string `json:"display"`
+		Icons   []struct {
 			Src string `json:"src"`
 		} `json:"icons"`
 	}
@@ -224,6 +226,10 @@ func TestInstalledAppNameUnderAURLBase(t *testing.T) {
 	}
 	if m.Name != "HolyArrs" || m.Short != "HolyArrs" || under(m.Start) != "/holyarrs/" || under(m.Scope) != "/holyarrs/" || len(m.Icons) == 0 {
 		t.Fatalf("manifest: %+v", m)
+	}
+	// Browsers offer to install an app only with a display mode of its own.
+	if m.Display != "standalone" {
+		t.Errorf("display %q, want standalone", m.Display)
 	}
 	for _, i := range m.Icons {
 		if w := get(under(i.Src)); w.Code != 200 || w.Header().Get("Content-Type") != "image/png" {
