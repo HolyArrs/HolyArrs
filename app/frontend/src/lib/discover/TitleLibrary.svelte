@@ -25,7 +25,7 @@
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
-	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, titleImportItems, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, titleImportItems, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
@@ -314,7 +314,7 @@
 		const f = x.file as Record<string, any>;
 		const m = (f?.MediaInfo ?? {}) as Record<string, any>;
 		const name = String(f?.RelativePath ?? '').split(/[\\/]/).pop() ?? '';
-		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : '')), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
+		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : (readTags({ read: { source: f?.Quality?.source } })[0] ?? ''))), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
 	}));
 
 	let subsOpen = $state(false);
@@ -490,7 +490,7 @@
 							{#if f.audio.length || f.subs.length}
 								<p class="vlangs">{#if f.audio.length}<span class="muted">{t('discover.titleLibrary.audio')}</span>{#each f.audio as l (l)}<span class="vlang">{l}</span>{/each}{/if}{#if f.subs.length}<span class="muted">{t('discover.titleLibrary.subtitles')}</span><SubtitleChips chips={f.subs} />{/if}</p>
 							{/if}
-							{#if f.name}<p class="vfile-name" title={f.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{f.name}</span></p>{/if}{#if f.save}<p class="vacts"><PillButton small icon="download" href={f.save} download data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
+							{#if f.name}<p class="vfile-name" title={f.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{f.name}</span></p>{/if}{#if f.save}<p class="vacts"><PillButton small icon="download" href={f.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
 						</article>
 					{:else}
 						<p class="muted">{t('discover.titleLibrary.noFileYet2')}</p>
@@ -588,7 +588,7 @@
 				<PillButton primary disabled={busyAction === 'move'} onclick={moveFolder}>{t('discover.titleLibrary.moveFiles')}</PillButton>
 			</div>
 		</Sheet>
-		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
+		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} names={manage && !o.show.episode_group ? (o.show.seasons?.find((s) => s.number === toolsSeason)?.other_names ?? []) : undefined} onnames={() => own.loadOwned(o.id)} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
 		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
 		<!-- One season or one episode (and its files) goes through the show's delete dialog. -->
 		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { sl.eps = {}; sl.open.clear(); void own.loadOwned(o.id); }} />{/if}

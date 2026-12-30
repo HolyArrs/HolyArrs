@@ -117,6 +117,8 @@ type Source struct {
 	// PathSecretRef holds the passkeys an rss address keeps in its path;
 	// the stored URL has a marker in their place.
 	PathSecretRef *int64 `db:"path_secret_ref"`
+	// SiteSecretRef holds the second secret a site asks beside the password.
+	SiteSecretRef *int64 `db:"site_secret_ref"`
 	// Tags: with any, this Source serves only titles that share one of them.
 	Tags []string `db:"tags,json"`
 	// MultiLanguages are the languages a release named MULTi carries on this
@@ -200,8 +202,8 @@ type Downloader struct {
 	Removed      bool       `db:"removed"` // removed by a person but kept for its Download history
 	// Writable is "HolyArrs can change this Downloader"; off, HolyArrs only reads it.
 	Writable bool `db:"writable"`
-	// ClearFinished removes a Usenet job and its files from the client once
-	// its Import fully succeeded.
+	// ClearFinished removes a job and its files from the client once its
+	// Import fully succeeded: Usenet, and plugins with their own download type.
 	ClearFinished bool `db:"clear_finished"`
 	// Tags: titles with one of these go only to Downloaders that have it.
 	Tags []string `db:"tags,json"`
@@ -223,6 +225,9 @@ type Downloader struct {
 	// VersionCategories are the categories Versions have used; the database
 	// fills them in.
 	VersionCategories []string `db:"version_categories,json"`
+	// Plugin is the id of the plugin that serves this Downloader in place of
+	// the built-in code for its kind; empty uses the built-in.
+	Plugin string `db:"plugin"`
 }
 
 // CategoryFor returns the category for a title kind (movie, show, artist).

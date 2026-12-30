@@ -82,6 +82,17 @@ func sameRelease(a, b string) bool {
 // 64 bits so the difference of two large totals cannot wrap around.
 func gainOver(points, cur, step int) bool { return int64(points)-int64(cur) >= int64(step) }
 
+// titleSaysSample says the word "sample" in a Release's name is only part of
+// the names of its title and episodes, as in "S01E02.The.Free.Sample".
+func titleSaysSample(rel ReleaseFacts, set SlotSet) bool {
+	names := set.EpisodeTitles
+	if t := set.Match.Title; t != nil {
+		names = append(t.Names(), names...)
+	}
+	inTitle, outside := releasename.SampleWord(rel.Name, names...)
+	return inTitle && !outside
+}
+
 func (v *Verdict) safety(rel ReleaseFacts, rules PickRulesBody, step string, set SlotSet) {
 	p := rel.Parse
 	runtime := set.RuntimeMinutes
@@ -113,7 +124,7 @@ func (v *Verdict) safety(rel ReleaseFacts, rules PickRulesBody, step string, set
 	if p.Has("password_hint") {
 		v.add("hard", "safety:password_protected", "fail", "archive needs a password", 0)
 	}
-	if p.Has("sample") && (rel.Size == 0 || rel.Size < 150<<20) {
+	if p.Has("sample") && (rel.Size == 0 || rel.Size < SampleBelow) && !titleSaysSample(rel, set) {
 		v.add("hard", "safety:sample", "fail", "is a sample", 0)
 	}
 	if p.Has("extras") {
@@ -248,10 +259,10 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 
 // SameLanguage says whether two language codes name one language. TMDB writes Cantonese as "cn",
 // release names read Chinese, Mandarin and Cantonese as "zh", and audio tracks say "yue" or "cmn".
-// Norwegian tracks say "nb" or "nn", Filipino ones "fil".
+// Norwegian tracks say "nb" or "nn", Filipino ones "fil". "mo" is the old code of Moldavian, which is Romanian.
 func SameLanguage(a, b string) bool {
 	in := func(codes ...string) bool { return slices.Contains(codes, a) && slices.Contains(codes, b) }
-	return strings.EqualFold(a, b) || in("zh", "cn", "yue", "cmn") || in("no", "nb", "nn") || in("tl", "fil")
+	return strings.EqualFold(a, b) || in("zh", "cn", "yue", "cmn") || in("no", "nb", "nn") || in("tl", "fil") || in("ro", "mo")
 }
 
 // containsLanguage says whether list holds code, folding Chinese codes the way SameLanguage does.

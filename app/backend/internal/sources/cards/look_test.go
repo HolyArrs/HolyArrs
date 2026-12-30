@@ -6,6 +6,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -95,6 +96,8 @@ func TestOpenedLooksOnceAndNeverWaits(t *testing.T) {
 func TestOpenedStaysQuietWhenItMay(t *testing.T) {
 	u, hits := lookRig(t, withCards(t, counterOf(bundle)+1, good), 0)
 	u.On = func() bool { return false }
+	// With no list, opening the page looks also with updates off.
+	defer UseForTest(shipped(t))()
 	u.Opened(context.Background())
 	t.Setenv(outbound.EnvOffline, "on")
 	u.Opened(context.Background())
@@ -122,7 +125,7 @@ func TestFailedLook(t *testing.T) {
 		}
 		u.Opened(context.Background())
 	}
-	if hits.Load() != 1 || Current()["demo"] != nil || Current()["knaben"] == nil {
+	if hits.Load() != 1 || len(Current()) != 0 {
 		t.Fatalf("%d looks", hits.Load())
 	}
 }
@@ -145,8 +148,8 @@ func TestLoadUsesTheSavedList(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(u.Dir, savedName), []byte("{"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if u.Load(); Current()["knaben"] == nil {
-		t.Fatal("a damaged saved list took the built-in sites away")
+	if u.Load(); len(Current()) != 0 {
+		t.Fatal("a damaged saved list was used")
 	}
 }
 
@@ -158,7 +161,8 @@ func TestOneBadCardOnlyLosesItself(t *testing.T) {
 		"a field key it doesn't":   strings.Replace(good, `"title":"t"`, `"title":{"from":"t","upper":true}`, 1),
 		"a slot it doesn't know":   strings.Replace(good, `{text}`, `{text}&y={year}`, 1),
 		"a sign-in it doesn't":     strings.Replace(good, `"type":"none"`, `"type":"oauth"`, 1),
-		"a newer format":           strings.Replace(good, `"format":1`, `"format":2`, 1),
+		"a newer format":           strings.Replace(good, `"format":1`, fmt.Sprintf(`"format":%d`, Version+1), 1),
+		"format 2, a reader key":   strings.Replace(strings.Replace(good, `"format":1`, `"format":2`, 1), `"type":"json"`, `"type":"json","am_pm":true`, 1),
 		"an id that is a number":   strings.Replace(good, `"id":"demo"`, `"id":7`, 1),
 		"no object at all":         `"demo"`,
 		"an address with no https": strings.Replace(good, `https://demo`, `http://demo`, 1),
@@ -170,8 +174,8 @@ func TestOneBadCardOnlyLosesItself(t *testing.T) {
 			if err := u.Check(context.Background()); err != nil {
 				t.Fatal(err)
 			}
-			if got := Current(); got["demo"] != nil || got["other"] == nil || len(got) != len(Builtin())+1 {
-				t.Fatalf("%d sites, want %d", len(got), len(Builtin())+1)
+			if got := Current(); got["demo"] != nil || got["other"] == nil || len(got) != len(shipped(t))+1 {
+				t.Fatalf("%d sites, want %d", len(got), len(shipped(t))+1)
 			}
 		})
 	}

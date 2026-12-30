@@ -103,6 +103,12 @@ func TestPauseSupersededTorrent(t *testing.T) {
 		}},
 		{name: "keep stalled torrents", setup: func(t *testing.T, w *world, _ int64) { w.exec(t, setRule(SettingRemoveStalled, "false")) }},
 		{name: "read only", setup: func(t *testing.T, w *world, _ int64) { w.exec(t, "UPDATE downloaders SET writable = 0") }},
+		{name: "private site read as Torznab", setup: func(t *testing.T, w *world, _ int64) {
+			w.exec(t, `UPDATE sources SET format = 'torznab', extra = '{"named_site":"hd-space"}'`)
+		}},
+		{name: "site read as Torznab that left the list", setup: func(t *testing.T, w *world, _ int64) {
+			w.exec(t, `UPDATE sources SET format = 'torznab', extra = '{"named_site":"gone"}'`)
+		}},
 		{name: "private site", setup: func(t *testing.T, w *world, _ int64) {
 			w.exec(t, `UPDATE sources SET format = 'site', extra = '{"site":"unit3d"}'`)
 		}},

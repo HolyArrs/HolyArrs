@@ -100,13 +100,14 @@ func (g *titleGuesser) holds(e mediafiles.EpisodeRef) bool {
 }
 
 func (g *titleGuesser) guess(f *ByHandFile) {
-	readByHand(f)
+	noteByHand(f, readByHand(f), g.bt.names)
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = g.bt.t.ID, g.bt.t.Name, g.bt.t.Kind, g.ref.Year
 	f.Guess.VersionID = g.bt.main
 	if g.bt.t.Kind == "movie" {
 		g.noteExtra(f, true)
+		noteSplit(f, g.bt)
 		f.Guess.Confidence = 1
-		g.fill(f, g.bt.movie)
+		g.fill(f, g.bt.movie.ID)
 		return
 	}
 	if g.differ {
@@ -179,19 +180,23 @@ func (g *titleGuesser) noteExtra(f *ByHandFile, byName bool) {
 	}
 }
 
-// readByHand reads the quality in a file's name, or its folder's, and notes a
-// sample or a file the Library has.
+// readByHand reads a file's name, or its folder's, and the quality in it.
 func readByHand(f *ByHandFile) releasename.Result {
 	p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
 	if p.Title.Value == "" {
 		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
 	}
 	f.Quality = mediafiles.StepFor(p)
-	if isSample(f.Path, p) {
+	return p
+}
+
+// noteByHand notes a sample or a file the Library has. names are those of the
+// title the file is matched to.
+func noteByHand(f *ByHandFile, p releasename.Result, names []string) {
+	if isSample(f.Path, p, names...) {
 		f.Note = "a sample, not the full video"
 	}
 	if f.InLibrary {
 		f.Note = "already a file in the Library"
 	}
-	return p
 }

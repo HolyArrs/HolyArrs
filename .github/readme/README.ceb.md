@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Mga sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: ang commentary track dili na isipon nga imong pinulongan.** Sa mano-manong pag-import, makit-an ang show bisan kon ang folder lang sa ibabaw sa season ang may ngalan niini, ang mga ngalan nga Norwegian ug Danish motakdo sa ilang pelikula, ug ang server nga walay musika dili na mag-download og mga cover sa musika. [Tan-awa kon unsay bag-o](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: mas kanunay nang makit-an ang kulang nga mga salida ug season pack.** Sulayan sa pagpangita ang mga tuig palibot sa usa ka salida, pun-on sa single sign-on ang imong email, ug paspas gihapon ang dagkong mga librarya. [Tan-awa kon unsay bag-o](https://holyarrs.com/whats-new/)
 
 > Ang matag poster, trailer ug score sa imong HolyArrs gikan sa server nga ako mismo ang nagpadagan ug nagbayad, aron magpabilin kining libre para sa tanan. Kon mas nalingaw ka sa imong pagtan-aw ug pelikula tungod sa HolyArrs, ang usa ka sponsor makatabang nga magpadayon kini para natong tanan 💛
 >

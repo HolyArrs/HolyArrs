@@ -154,11 +154,12 @@
 		const inProfile = settingsSectionFor(open, path)?.group === 'profile' || path === settingsGroupPath('profile');
 		return settingsGrouped(open)
 			.filter((g) => (g.group.id === 'profile') === inProfile)
-			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: isBroken(settingsNow.answer, [s.href]) ? 'bad' as const : true } : {}) })) }));
+			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, href: settingsGroupPath(g.group.id), items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: isBroken(settingsNow.answer, [s.href]) ? 'bad' as const : true } : {}) })) }));
 	});
 	const menu = $derived(inSettings ? settingsMenu : sections);
 	const allItems = $derived(sections.flatMap((s) => s.items));
-	const here = $derived(inSettings ? (settingsMenu.flatMap((s) => s.items).find((i) => path === i.href || path.startsWith(i.href + '/'))?.href ?? null) : currentHref(allItems, path, (page.shallow?.url ?? page.url).searchParams));
+	// A section's own page lights up its heading in the Settings menu.
+	const here = $derived(inSettings ? (settingsMenu.flatMap((s) => s.items).find((i) => path === i.href || path.startsWith(i.href + '/'))?.href ?? settingsMenu.find((s) => s.href === path)?.href ?? null) : currentHref(allItems, path, (page.shallow?.url ?? page.url).searchParams));
 	const brandHref = $derived(to(homeHref()));
 
 	// The Library remembers the last view per kind for this tab.
@@ -598,8 +599,8 @@
 
 <svelte:window onkeydown={keys} />
 
-<!-- An admin's custom CSS: its own stylesheet, loaded last and only when one is set. -->
-<svelte:head>{#if session.s.customCss}<link rel="stylesheet" data-custom-css href={to('/api/v1/public/custom.css')} />{/if}</svelte:head>
+<!-- An admin's custom CSS: its own stylesheet, only when one is set. It sits in the body because the styles of pages opened later are added at the end of the head, and would win over it there. -->
+{#if session.s.customCss}<link rel="stylesheet" data-custom-css href={to('/api/v1/public/custom.css')} />{/if}
 
 {#snippet dotPanel(close: () => void)}<DotList reasons={settingsReasons} {link} lead onpick={() => { close(); void closeOverlay(false); }} />{/snippet}
 
@@ -752,7 +753,7 @@
 	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: var(--r-btn); color: var(--text-muted); }
 	.alerts-bell:hover, .alerts-bell[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
 	.alerts-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.alerts-count { position: absolute; top: 2px; right: 0; display: grid; place-items: center;  color: var(--bg); background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); font-variant-numeric: tabular-nums; }
+	.alerts-count { position: absolute; top: -2px; inset-inline-end: -3px; display: grid; place-items: center; color: var(--bg); background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); font-variant-numeric: tabular-nums; pointer-events: none; }
 	.alerts-count.bad { background: var(--fail, #d70015); }
 	.more { display: flex; flex-direction: column; gap: 16px; }
 	.more h3 { padding: 0 12px 4px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }

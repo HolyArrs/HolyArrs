@@ -251,7 +251,7 @@ func (a *Aria2) Add(ctx context.Context, req AddRequest) (string, error) {
 		expected, torrent = h, b
 	}
 	if req.Skip[expected] {
-		return "", errors.New("the torrent belongs to another download")
+		return "", torrentTaken{expected}
 	}
 	folder, err := a.folder(ctx, req.SavePath, req.Category)
 	if err != nil {

@@ -63,7 +63,7 @@ func TestNamingPlanLeavesOutOnlyWhatDoesNotFit(t *testing.T) {
 	}}}}, Choices{})
 	got := item(t, p, GroupNaming, "naming:sonarr").Naming
 	want := map[string]string{
-		"show_folder_pattern":   "{Series CleanTitleWithoutYear} ({year})",
+		"show_folder_pattern":   "{Series CleanTitleWithoutYear} {(Series Year)}", // a Clean word stays as written
 		"season_folder_pattern": "{sort_title_year} - Season {season}",
 		"daily_pattern":         "{title} - {air_date} - {episode_title}",
 	}

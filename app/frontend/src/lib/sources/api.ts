@@ -9,9 +9,13 @@ export interface SourceForm {
 	// site is the built-in site a site Source reads.
 	site: string;
 	// site_user is the person's user id on a built-in site that asks for one beside the key.
+	named_site: string;
 	site_user: string;
-	// site_login is how an IPTorrents Source signs in: user id + passkey, or a browser cookie.
+	// site_login is how a password site signs in: the password ("passkey" here), or a browser cookie.
+	// 'passkey' also stands for the password of a site that signs in with one.
 	site_login: 'passkey' | 'cookie';
+	// site_secret is the second secret some sites ask beside the password.
+	site_secret: string;
 	// site_agent is the browser user agent sent with the cookie.
 	site_agent: string;
 	protocol: 'torrent' | 'usenet';
@@ -89,8 +93,10 @@ export function emptyForm(): SourceForm {
 		name: '',
 		format: 'torznab',
 		site: '',
+		named_site: '',
 		site_user: '',
 		site_login: 'passkey',
+		site_secret: '',
 		site_agent: '',
 		protocol: 'torrent',
 		url: '',
@@ -130,8 +136,10 @@ export function formFrom(s: SourceView): SourceForm {
 		name: s.name,
 		format: s.format === 'bridge' ? 'torznab' : s.format,
 		site: s.site ?? '',
+		named_site: s.named_site ?? '',
 		site_user: s.site_user ?? '',
 		site_login: s.site_login === 'cookie' ? 'cookie' : 'passkey',
+		site_secret: s.site_secret ?? '',
 		site_agent: s.site_agent ?? '',
 		protocol: s.protocol,
 		url: s.url,
@@ -175,8 +183,23 @@ export function siteByID(id: string): BuiltInSite | undefined {
 	return siteList.sites?.find((x) => x.id === id);
 }
 
-// asksUser says whether a site takes a user id beside the key (IPTorrents).
-export const asksUser = (id: string) => siteByID(id)?.sign_in === 'user_key';
+// passwordSite says whether a site signs in with a user name and a password.
+export const passwordSite = (id: string) => siteByID(id)?.sign_in === 'password';
+
+// tokenSite says whether a password site trades the password for a token, so a browser cookie is no use there.
+export const tokenSite = (id: string) => siteByID(id)?.uses === 'avistaz';
+
+// asksUser says whether a site takes a user id beside the key.
+export const asksUser = (id: string) => !!siteByID(id)?.user;
+
+// userLabel is the field's name in the site's own words; the usual one is translated.
+export function userLabel(id: string): string {
+	const own = siteByID(id)?.user ?? '';
+	return !own || own.toLowerCase() === 'user id' ? t('settings.sources.siteUserLabel') : own[0].toUpperCase() + own.slice(1);
+}
+
+// noSiteList says the list of sites hasn't arrived: only the type a person adds by address is there.
+export const noSiteList = () => !!siteList.sites && siteList.sites.every((s) => s.id === 'unit3d');
 
 // cookieSite says whether a built-in site signs in only with the browser cookie.
 export const cookieSite = (id: string) => siteByID(id)?.sign_in === 'cookie';
@@ -204,12 +227,12 @@ export function allSites(): SiteChoice[] {
 // siteTaken finds the Source a built-in site was already added as.
 // A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
 // also known by its name. Any number of UNIT3D trackers can be added.
-export function siteTaken<T extends { site?: string; name: string }>(s: Pick<SiteChoice, 'id' | 'name'>, have: readonly T[]): T | undefined {
-	return s.id === 'unit3d' ? undefined : have.find((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+export function siteTaken<T extends { site?: string; named_site?: string; name: string }>(s: Pick<SiteChoice, 'id' | 'name'>, have: readonly T[]): T | undefined {
+	return s.id === 'unit3d' ? undefined : have.find((h) => h.site === s.id || h.named_site === s.id || fold(h.name).startsWith(fold(s.name)));
 }
 
 // siteChoices is every built-in site not added yet.
-export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
+export function siteChoices(have: readonly { site?: string; named_site?: string; name: string }[]): SiteChoice[] {
 	return allSites().filter((s) => !siteTaken(s, have));
 }
 
@@ -220,13 +243,18 @@ export function siteFits(s: Pick<SiteChoice, 'kinds' | 'anime'>, f: SiteFilter):
 	return !s.anime && s.kinds.includes(f);
 }
 
+// siteProtocol is what a built-in site's releases are downloaded by.
+export const siteProtocol = (id: string) => (siteByID(id)?.uses === 'newznab' ? 'usenet' : 'torrent');
+
 // pickSite fills a new form with a built-in site's address and limits.
 export function pickSite(f: SourceForm, id: string): void {
 	const s = siteByID(id);
 	if (!s) return;
 	const before = siteByID(f.site);
+	// A key belongs to the site it was typed for.
+	if (f.site !== s.id) f.api_key = '';
 	f.site = s.id;
-	f.protocol = 'torrent';
+	f.protocol = siteProtocol(s.id);
 	f.url = s.url;
 	if (!f.name.trim() || f.name === before?.name) f.name = s.name;
 	f.kinds = [...s.kinds];
@@ -236,9 +264,17 @@ export function pickSite(f: SourceForm, id: string): void {
 	f.timeout_s = s.timeout_ms / 1000;
 }
 
-// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker.
+// switchFormat changes a form's kind of feed. A picked site says what it
+// downloads by; a feed typed by hand after one starts as a torrent feed.
+export function switchFormat(f: SourceForm, to: SourceForm['format']): void {
+	if (to === 'site' && f.site) f.protocol = siteProtocol(f.site);
+	else if (f.format === 'site' && to !== 'site') f.protocol = 'torrent';
+	f.format = to;
+}
+
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed, a UNIT3D tracker or an AvistaZ site, also one picked by name.
 export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
-	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && f.site === 'unit3d');
+	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && (f.site === 'unit3d' || ['unit3d', 'torznab', 'avistaz'].includes(siteByID(f.site)?.uses ?? '')));
 }
 
 // An rss Source only feeds.
@@ -250,20 +286,27 @@ function codeList(v: string): string[] {
 		.filter(Boolean);
 }
 
+// keySiteOf is the list's entry whose words for the key the form shows: the site picked now, or the one a saved Source was added as.
+export const keySiteOf = (f: Pick<SourceForm, 'format' | 'site' | 'named_site'>) => siteByID(f.named_site || (f.format === 'site' ? f.site : ''));
+
+// feedOnly says the Source can't be searched: an rss feed, also one picked by name.
+export const feedOnly = (f: Pick<SourceForm, 'format' | 'site'>) => f.format === 'rss' || (f.format === 'site' && siteByID(f.site)?.uses === 'rss');
+
 export function formBody(f: SourceForm): Record<string, unknown> {
-	const rss = f.format === 'rss';
+	const rss = feedOnly(f);
 	return {
 		name: f.name.trim(),
 		format: f.format,
 		...(f.format === 'site' ? { site: f.site } : {}),
-		...(f.format === 'site' && asksUser(f.site)
+		...(f.format === 'site' && asksUser(f.site) ? { site_user: f.site_user.trim() } : {}),
+		...(f.format === 'site' && passwordSite(f.site)
 			? f.site_login === 'cookie'
 				? { site_login: 'cookie', site_agent: f.site_agent.trim() }
-				: { site_login: 'passkey', site_user: f.site_user.trim() }
+				: { site_login: 'passkey', site_user: f.site_user.trim(), ...(passwordSite(f.site) && f.site_secret ? { site_secret: f.site_secret } : {}) }
 			: f.format === 'site' && cookieSite(f.site)
 				? { site_agent: f.site_agent.trim() }
 				: {}),
-		protocol: f.format === 'site' ? 'torrent' : f.protocol,
+		protocol: f.format === 'site' ? siteProtocol(f.site) : f.protocol,
 		url: f.url.trim(),
 		api_key: f.api_key,
 		use_for: { feed: f.feed, auto_search: rss ? false : f.auto_search, hand_search: rss ? false : f.hand_search },
@@ -278,7 +321,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
 			...(freeleechKnown(f) && f.freeleech_only ? { freeleech_only: true } : {}),
-			seed_goal: f.protocol === 'torrent' || f.format === 'site' ? seedGoalOf(f) : {}
+			seed_goal: (f.format === 'site' ? siteProtocol(f.site) : f.protocol) === 'torrent' ? seedGoalOf(f) : {}
 		},
 		allow_local_network: f.allow_local_network,
 		proxy: f.proxy.trim(),

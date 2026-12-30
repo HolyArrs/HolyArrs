@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Àwọn alátìlẹ́yìn"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: a kò ka ohùn àlàyé orí fíìmù sí èdè rẹ mọ́.** Kíkó wọlé pẹ̀lú ọwọ́ máa rí eré náà bí ó bá tiẹ̀ jẹ́ pé fódà tó wà lókè sísìnì nìkan ló ní orúkọ rẹ̀, àwọn orúkọ èdè Norway àti Denmark ń bá fíìmù wọn mu, sáfà tí kò ní orin kò sì gba àwọn àwòrán èèpo orin mọ́. [Wo àwọn nǹkan tuntun](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: a ti ń rí àwọn fíìmù tó sọnù àti àkójọ sáà lọ́pọ̀ ìgbà sí i.** Ìṣàwárí ń gbìyànjú àwọn ọdún tó yí ọdún fíìmù ká, ìwọlé ẹ̀ẹ̀kan ń kọ ímeèlì rẹ sínú rẹ̀, àwọn ibi ìkówèésí ńlá sì ṣì yára. [Wo àwọn nǹkan tuntun](https://holyarrs.com/whats-new/)
 
 > Gbogbo pósítà, fídíò ìpolówó àti máàkì inú HolyArrs rẹ ń wá láti orí sáfà kan tí èmi fúnra mi ń bójú tó, tí mo sì ń sanwó rẹ̀, kí ó lè máa jẹ́ ọ̀fẹ́ fún gbogbo èèyàn. Tí HolyArrs bá ti mú kí alẹ́ fíìmù rẹ dùn sí i, àtìlẹ́yìn rẹ ló ń jẹ́ kí iná máa tàn fún gbogbo wa 💛
 >

@@ -7,6 +7,8 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 	moves := [][2]SlotState{
 		{SlotNone, SlotNotOutYet}, {SlotNone, SlotWanted},
 		{SlotNotOutYet, SlotWanted},
+		// A take-over that found the movie in parts.
+		{SlotWanted, SlotNeedsADecision}, {SlotNotOutYet, SlotNeedsADecision},
 		{SlotWanted, SlotSearching}, {SlotWanted, SlotNotOutYet},
 		{SlotSearching, SlotChosen}, {SlotSearching, SlotHeld}, {SlotSearching, SlotWanted},
 		{SlotHeld, SlotChosen},
@@ -30,6 +32,8 @@ func TestSlotTransitionsAllowed(t *testing.T) {
 		{SlotNeedsADecision, SlotSearching}, {SlotNeedsADecision, SlotChosen}, {SlotNeedsADecision, SlotBetterWanted}, {SlotNeedsADecision, SlotInLibrary},
 		// Stage 4.2.1: a pack that did not hold an episode.
 		{SlotImporting, SlotWanted}, {SlotImporting, SlotBetterWanted},
+		// An import asked for again that found only programs.
+		{SlotImporting, SlotFailed},
 		// A hand search for a copy gone from disk that found nothing.
 		{SlotSearching, SlotInLibrary},
 	}

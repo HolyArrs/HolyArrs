@@ -59,6 +59,15 @@ type ShowTarget struct {
 	Others []mediafiles.TitleRef
 }
 
+// names are the show's own names and its episodes'.
+func (t ShowTarget) names() []string {
+	out := t.Show.Names()
+	for _, e := range t.Episodes {
+		out = append(out, e.Name)
+	}
+	return out
+}
+
 func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episode) string {
 	ns := mediafiles.NamingDefaults()
 	if t.Naming != nil {
@@ -95,9 +104,9 @@ var titledSeasonRe = regexp.MustCompile(`(?i)^[ ._-]+season[ ._-]*0*(\d+)$`)
 var showTagRe = regexp.MustCompile(` *[(\[{].*$`)
 
 // ExistingSeasonFolder returns the folder already in showDir that holds this
-// season ("Season 1", "Season 01", "season 001", "Specials" for 0, or the
-// configured name in any case), so an import never splits one season into two
-// folders. With none found, or season folders off, it returns named.
+// season ("Season 1", "Season 01", "season 001", with or without an id tag,
+// "Specials" for 0, or the configured name in any case), so an import never
+// splits one season into two folders. With none found, or season folders off, it returns named.
 func ExistingSeasonFolder(showDir string, season int, named string) string {
 	if named == "" || showDir == "" {
 		return named
@@ -110,6 +119,8 @@ func ExistingSeasonFolder(showDir string, season int, named string) string {
 	// The show folder keeps its name when the show is renamed or the
 	// pattern changes, so a season folder starting with it is still found.
 	show := showTagRe.ReplaceAllString(filepath.Base(showDir), "")
+	// With an id tag in named, one with another tag can be another show's.
+	untagged := releasename.CutIDTags(named) == named
 	for _, e := range ents {
 		if !e.IsDir() {
 			continue
@@ -118,12 +129,16 @@ func ExistingSeasonFolder(showDir string, season int, named string) string {
 		if n == named {
 			return named
 		}
+		plain := n
+		if untagged {
+			plain = releasename.CutIDTags(n)
+		}
 		if match != "" {
 			continue
 		}
 		if strings.EqualFold(n, named) || (season == 0 && strings.EqualFold(n, "specials")) {
 			match = n
-		} else if m := seasonDirRe.FindStringSubmatch(n); m != nil && m[1] == strconv.Itoa(season) {
+		} else if m := seasonDirRe.FindStringSubmatch(strings.TrimSpace(plain)); m != nil && m[1] == strconv.Itoa(season) {
 			match = n
 		} else if show != "" && len(n) > len(show) && strings.EqualFold(n[:len(show)], show) {
 			if m := titledSeasonRe.FindStringSubmatch(n[len(show):]); m != nil && m[1] == strconv.Itoa(season) {
@@ -211,9 +226,13 @@ func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) 
 	rel := releasename.Parse(t.ReleaseName, releasename.Hints{Show: true})
 	differs := !same(rel) && !same(t.parse(t.ReleaseName, 0, refs))
 	var want []Episode
+	held := 0
 	for _, e := range t.Episodes {
 		if e.Wanted {
 			want = append(want, e)
+		}
+		if e.Wanted || e.asked {
+			held++ // one placed already counts: the file may be its own, not the one still wanted
 		}
 	}
 	if differs {
@@ -222,7 +241,7 @@ func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) 
 		}
 		return want
 	}
-	if len(want) == 0 || len(want) > max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
+	if len(want) == 0 || held > max(len(p.Show.Episodes), len(p.Show.Absolute), 1) {
 		return nil
 	}
 	return want
@@ -304,9 +323,10 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		refs[i] = e.Ref
 		byItem[e.Ref.ItemID] = e
 	}
-	videos := videoFiles(cands) + t.videosComing
+	names := t.names()
+	videos := videoFiles(cands, names...) + t.videosComing
 	t.oneVideo = videos == 1
-	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands), names...), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
 	var steps []mediafiles.PlanStep
 	aliased := map[int]bool{}       // steps whose episode only an older app's number names
 	byOldNumber := map[int64]bool{} // episodes an import before filled by such a number
@@ -323,12 +343,13 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
 		named := filepath.Base(c.Path)
 		p := t.parse(named, c.Size, refs)
-		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {
+		sample := isSample(c.Path, p, names...)
+		if videos == 1 && videoExt[ext] && !p.IsShow() && !sample && !extraName(c.Path) {
 			// Usenet posts often hide the file name; the job folder or the
 			// grabbed release still names the episode, so read it from there.
 			for _, alt := range []string{t.ReleaseName, filepath.Base(filepath.Dir(c.Path))} {
 				if ap := t.parse(alt, c.Size, refs); alt != "" && ap.IsShow() && !mediafiles.IsPack(ap) {
-					p, named = ap, alt
+					p, named, sample = ap, alt, isSample(alt+ext, ap, names...)
 					break
 				}
 			}
@@ -338,7 +359,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
 		case !videoExt[ext]:
 			s.Method, s.Why = "skip", []string{"not a video file (" + ext + ")"}
-		case isSample(c.Path, p):
+		case sample:
 			s.Method, s.Why = "refuse", []string{"a sample, not the full video"}
 		case !p.IsShow():
 			s.Method, s.Why = "skip", []string{"the file name gives no episode numbers; left alone"}
@@ -386,7 +407,8 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				}
 			}
 			grabbedAs := ""
-			if len(want) == 0 {
+			// A file whose own name says another episode is not the one grabbed.
+			if len(want) == 0 && !t.namesAnother(p, found) {
 				if g := t.grabbed(p, refs); len(g) > 0 {
 					// Search took this release for these episodes (scene or
 					// running numbers); the import keeps that choice.

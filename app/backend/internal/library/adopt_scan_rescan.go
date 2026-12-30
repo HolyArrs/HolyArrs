@@ -202,6 +202,13 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 				}
 			}
 		}
+		if lf.Kind == "music" && statErr == nil {
+			if info := changedMusicFacts(lf.Path, f, fi); info != nil {
+				seen := f
+				seen.State = "present" // a missing file found again is marked present first
+				inspected = append(inspected, fileInspect{f: seen, info: info})
+			}
+		}
 		if f.State == "present" {
 			present++
 		}
@@ -292,6 +299,9 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 				if ins.replaced {
 					update = s.updateReplacedFile
 				}
+				if lf.Kind == "music" {
+					update = s.updateMusicFile
+				}
 				if err := update(ctx, cur.ID, ins.info, by); err != nil {
 					return err
 				}
@@ -367,7 +377,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 		// Movie version: walk the folder unlocked and only acquire the locks
 		// when unknown videos or unlinked found files need DB work.
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		var unknown []AdoptVideo
 		for _, vid := range vids {
 			if !known[strings.ToLower(vid.Path)] {
@@ -438,10 +448,10 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 
 // movieFolderVideos lists videos in a movie folder, only running the second
 // feature-only walk when the first walk hit maxScanVideos (many extras).
-func movieFolderVideos(root, folder string) []AdoptVideo {
-	vids := listVideos(root, folder)
+func movieFolderVideos(root, folder string, names ...string) []AdoptVideo {
+	vids := ListVideosN(root, folder, maxScanVideos, names...)
 	if len(vids) >= maxScanVideos {
-		for _, feature := range listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }) {
+		for _, feature := range listVideosWhere(root, folder, maxScanVideos, func(rel string) bool { return !movieExtraIn(folder, rel) }, names...) {
 			if !slices.ContainsFunc(vids, func(x AdoptVideo) bool { return x.Path == feature.Path }) {
 				vids = append(vids, feature)
 			}

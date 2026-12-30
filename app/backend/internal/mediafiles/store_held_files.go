@@ -40,10 +40,20 @@ func HeldPathsIn(ctx context.Context, db database.Querier, libraryFolderID int64
 // folder: a present one, or one a rescan marked missing, of a title still in
 // the Library, and no other present File fills its Slots.
 func FileMissedAt(ctx context.Context, db database.Lister, libraryFolderID int64, rel string) (File, bool, error) {
+	return fileMissedAt(ctx, db, libraryFolderID, rel, false)
+}
+
+// RemovedFileMissedAt is FileMissedAt for a title that was removed with its
+// files kept: its File still names the place.
+func RemovedFileMissedAt(ctx context.Context, db database.Lister, libraryFolderID int64, rel string) (File, bool, error) {
+	return fileMissedAt(ctx, db, libraryFolderID, rel, true)
+}
+
+func fileMissedAt(ctx context.Context, db database.Lister, libraryFolderID int64, rel string, removed bool) (File, bool, error) {
 	fs, err := database.Select[File](ctx, db, "files", `lower(relative_path) = lower(?) AND relative_path = ? AND state IN ('present', 'missing')
-		AND version_id IN (SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state != 'removed')
+		AND version_id IN (SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND (t.state = 'removed') = ?)
 		AND NOT EXISTS (SELECT 1 FROM json_each(files.slot_ids) j JOIN slots s ON s.id = j.value JOIN files o ON o.id = s.file_id
-			WHERE o.id != files.id AND o.state = 'present') ORDER BY id DESC LIMIT 1`, rel, rel, libraryFolderID)
+			WHERE o.id != files.id AND o.state = 'present') ORDER BY id DESC LIMIT 1`, rel, rel, libraryFolderID, removed)
 	if err != nil || len(fs) == 0 {
 		return File{}, false, err
 	}
@@ -61,6 +71,12 @@ func MarkStuckHoldTx(tx *sql.Tx, fileID int64, rel, now, who string) error {
 	}
 	_, err := tx.Exec(`UPDATE slots SET file_id = NULL, state = CASE WHEN state IN ('in_library', 'better_wanted') THEN 'wanted' ELSE state END,
 		last_reason = CASE WHEN state IN ('in_library', 'better_wanted') THEN NULL ELSE last_reason END, good_enough = 0, updated_at = ?, updated_by = ? WHERE file_id = ?`, now, who, fileID)
+	return err
+}
+
+// SetFileSizeTx records how big a File really is.
+func SetFileSizeTx(tx *sql.Tx, fileID, size int64) error {
+	_, err := tx.Exec("UPDATE files SET size = ? WHERE id = ?", size, fileID)
 	return err
 }
 

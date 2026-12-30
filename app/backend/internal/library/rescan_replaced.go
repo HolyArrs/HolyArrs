@@ -81,7 +81,9 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 			name = *f.ReleaseName
 		}
 		p := releasename.Parse(mediafiles.JudgeName(name, info), releasename.Hints{Size: f.Size, Show: t.Kind == "show"})
-		f.Quality = mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value, Audio: f.Quality.Audio}
+		audio := f.Quality.Audio
+		f.Quality = mediafiles.QualityOf(p, info)
+		f.Quality.Audio = audio
 		info["step"] = mediafiles.StepFor(p)
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, s.now(), by); err != nil {
 			return err
@@ -123,6 +125,10 @@ func dropStaleRelease(f *mediafiles.File, info map[string]any) {
 		f.ReleaseName = &own
 		dropped = true
 	}
+	// A file never renamed says it by its own name.
+	if dropped || stale(own) {
+		delete(info, mediafiles.SourceFlagsKey)
+	}
 	if dropped {
 		f.Group = nil
 		if g := releasename.Parse(own, releasename.Hints{}).Group.Value; g != "" {
@@ -145,7 +151,7 @@ func namesOtherResolution(f mediafiles.File, info map[string]any) bool {
 // resolutionClass puts the SD sizes (480p, 576p) together: an old app's
 // "DVD" and a PAL header are the same copy.
 func resolutionClass(r int) int {
-	return max(r, 576)
+	return max(mediafiles.ResolutionClass(r), 576)
 }
 
 // ownName is a file's name without its extension, the release name

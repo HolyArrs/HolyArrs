@@ -35,6 +35,7 @@ var (
 	ErrNoMetadataIDs   = errors.New("the movie has no TMDB id")
 	ErrUnknownWhyAdded = errors.New("unknown why_added")
 	ErrBadCustomName   = errors.New("custom_name must be at most 200 characters without control characters, for a movie or show")
+	ErrBadSeasonWords  = errors.New("a season takes up to 3 search names of up to 6 words each, and none may be just a number like Season 2, the show's own name or another season's name, unless the later season starts at a later number")
 	ErrBadSearchWords  = errors.New("search_words must be at most 3 entries of 3 to 120 characters, for a movie or show")
 )
 
@@ -99,6 +100,10 @@ type Adoption struct {
 	File         string // relative to the Library folder; "" when there is none
 	Size         int64
 	MediaInfo    map[string]any
+	// Split says why the movie waits in Review without a File: the videos
+	// there are its Parts.
+	Split string
+	Parts []AdoptVideo
 }
 
 // errAdoptMoved says a tidy, an undo or a person moved the file after the scan.
@@ -462,6 +467,11 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 				return err
 			}
 		}
+		if opt.Adopt != nil && opt.Adopt.Split != "" {
+			if err := mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotNeedsADecision, opt.Adopt.Split, by); err != nil {
+				return err
+			}
+		}
 		for _, mv := range opt.MoreVersions {
 			if _, err := AddVersionTx(ctx, tx, *t, mv, now, by); err != nil {
 				return err
@@ -573,7 +583,11 @@ func adoptFile(ctx context.Context, tx *sql.Tx, a Adoption, t mediafiles.Title, 
 	if err := database.Get(ctx, tx, "pick_rules", pickRulesID, &pr); err != nil {
 		return err
 	}
-	ge := mediafiles.OwnedReachesGoodEnoughFor(release, a.MediaInfo, t, pr.Body)
+	var v mediafiles.Version
+	if err := database.Get(ctx, tx, "versions", versionID, &v); err != nil {
+		return err
+	}
+	ge := mediafiles.OwnedFileReachesGoodEnough(*f, release, v, t, pr.Body)
 	if _, err := tx.Exec("UPDATE slots SET file_id = ?, good_enough = ? WHERE id = ?", fileID, ge, slotID); err != nil {
 		return err
 	}

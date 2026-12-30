@@ -50,6 +50,34 @@ func sendSkip(ctx context.Context, db database.Lister, downloaderID, releaseID, 
 	return skip, rows.Err()
 }
 
+// liveElsewhere says whether one of these other episodes has the torrent in
+// another Downloader and it is not over yet. The Slot's own old Download does
+// not count.
+func liveElsewhere(ctx context.Context, db database.Lister, downloaderID, slotID int64, episodes []int64, hash string) (bool, error) {
+	followed, err := mediafiles.FollowedDownloads(ctx, db)
+	if err != nil {
+		return false, err
+	}
+	rows, err := db.QueryContext(ctx, `SELECT id, `+rowBusy+` FROM downloads WHERE external_id = ? COLLATE NOCASE AND downloader_id <> ?
+		AND downloader_id IN (SELECT id FROM downloaders WHERE protocol = 'torrent' AND removed = 0 AND state != 'disabled')
+		AND NOT EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)
+		AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`, hash, downloaderID, slotID, jsonIDs(episodes))
+	if err != nil {
+		return false, err
+	}
+	defer rows.Close()
+	live := false
+	for rows.Next() {
+		var id int64
+		var inUse bool
+		if err := rows.Scan(&id, &inUse); err != nil {
+			return false, err
+		}
+		live = live || inUse || followed[id]
+	}
+	return live, rows.Err()
+}
+
 // heldBy finds the Download row that already holds an id on a Downloader (0
 // when none does) and whether it is still in use, so it may not start afresh.
 func heldBy(ctx context.Context, tx *sql.Tx, downloaderID int64, externalID string) (id int64, inUse bool, err error) {

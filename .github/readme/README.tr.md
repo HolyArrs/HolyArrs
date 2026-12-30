@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: yorum ses kanalı artık diliniz sayılmıyor.** Elle içe aktarma, adı yalnızca sezonun üstündeki klasörde geçen diziyi de buluyor, Norveççe ve Danca adlar filmleriyle eşleşiyor, müziği olmayan bir sunucu da artık müzik kapağı indirmiyor. [Yenilikler](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: eksik filmler ve sezon paketleri daha sık bulunuyor.** Arama, filmin yılının çevresindeki yılları da deniyor, tek oturum açma e-posta adresini dolduruyor ve büyük kitaplıklar hızlı kalıyor. [Yenilikler](https://holyarrs.com/whats-new/)
 
 > HolyArrs'ındaki her afiş, fragman ve puan, kendim çalıştırıp ödediğim bir sunucudan geliyor; böylece herkes için ücretsiz kalıyor. HolyArrs film gecene biraz güzellik kattıysa, sponsor olmak hepimiz için ışıkları açık tutar 💛
 >

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -110,7 +111,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
 	showNaming := ns.ForShow(ti)
-	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show", SeasonNames: mediafiles.SeasonNamesOfTitle(ctx, db, ti.ID)},
+	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.WithSeasonNames(ctx, db, mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"}),
 		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
@@ -141,12 +142,13 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, t.names()...)
 	defer cleanup()
-	cands = append(cands, unpacked...)
-	if unpackWhy != "" {
-		bad = append(bad, unpackStep(root, unpackWhy))
+	if !dryRun && !early && len(waiting) == 0 && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
+		return nil, ErrProgramsOnly
 	}
+	cands = append(cands, unpacked...)
+	bad = append(bad, unpackSteps(root, unpackWhy)...)
 	var plan []mediafiles.PlanStep
 	if music {
 		at, err := albumTarget(ctx, db, lf, ver, ti, items, slotOf, slots, dryRun, ns)
@@ -158,8 +160,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if err := im.joinWanted(ctx, showJoin{d: &d, dr: dr, t: &t, root: root, cands: cands, ver: ver, ti: ti, items: items, slotOf: slotOf, slots: slots, early: early, dryRun: dryRun, by: by}); err != nil {
 			return nil, err
 		}
-		t.videosComing, t.seen, t.placed = videosComing(d, cands, early), seenCands(d), placedBefore(ctx, db, d.ID)
-		t.oneVideo = videoFiles(cands)+t.videosComing == 1
+		t.videosComing, t.seen, t.placed = videosComing(d, cands, early, t.names()...), seenCands(d), placedBefore(ctx, db, d.ID)
+		t.oneVideo = videoFiles(cands, t.names()...)+t.videosComing == 1
 		t.spares = map[string][]int64{}
 		plan = PlanEpisodes(cands, t)
 	}
@@ -185,8 +187,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	claimedSet := claimSet(d, dr, cands, early)
-	mismatch := fakes.claimMismatch(claimed, claimedSet)
-	pack := !music && relName != "" && videoFiles(claimedSet) > 1 &&
+	mismatch := anotherAlbum(ctx, db, fakes.claimMismatch(claimed, claimedSet), cands, items, ns.MusicReadTags)
+	pack := !music && relName != "" && videoFiles(claimedSet, t.names()...) > 1 &&
 		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
 	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {
@@ -277,13 +279,12 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if len(olds[i]) > 0 {
 			oldName = fileName(olds[i][0])
 		}
-		why = lieOf(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
+		why, smaller := lieWhy(name, relName, len(olds[i]) > 0, oldName, pr.Body, inspected[plan[i].SourceFile])
 		if why != "" && pack && !fakes.silent(inspected[plan[i].SourceFile]) {
 			_, p := t.episodeName(plan[i].SourceFile, releasename.Parse(filepath.Base(plan[i].SourceFile), releasename.Hints{Show: true}))
-			if real, step := packLower(p, pr.Body, inspected[plan[i].SourceFile]); real > 0 && beatsCopies(pr.Body, step, olds[i]) {
-				why, lower[i] = "", real
-				plan[i].TargetPath = sizedPath(plan[i].TargetPath, real)
-				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", real))
+			if lower[i], why = packSmaller(why, smaller, p, pr, inspected[plan[i].SourceFile], olds[i]); lower[i] > 0 {
+				plan[i].TargetPath = sizedPath(plan[i].TargetPath, lower[i])
+				plan[i].Why = append(plan[i].Why, fmt.Sprintf("imported as %dp, the pack's name says more", lower[i]))
 			}
 		}
 		if why == "" && music && len(olds[i]) > 0 {
@@ -517,7 +518,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				ss.outcome, ss.reason = "stuck", why
 			}
 		default:
-			ss.outcome, ss.reason = "stuck", waitForFiles(d, im.nothingMatchedIn(dr, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
+			ss.outcome, ss.reason = "stuck", waitForFiles(d, root, im.nothingMatchedIn(dr, d.SavePath, relName, d.FilesSeen, music, root, rootOK, plan, len(cands) == 0), time.Now())
 			if unpackWhy != "" {
 				ss.reason = unpackWhy
 			}
@@ -611,9 +612,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName, "protocol": t.Protocol}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
-			for k, value := range inspected[step.SourceFile] {
-				f.MediaInfo[k] = value
-			}
+			maps.Copy(f.MediaInfo, inspected[step.SourceFile])
+			keepGrabFlags(ctx, tx, d.ID, f.MediaInfo)
 			if !music {
 				f.Languages = InspectedLanguages(inspected[step.SourceFile])
 				mediafiles.RecordReleaseQuality(f.MediaInfo, name, p)
@@ -639,7 +639,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 					newFiles[o.ID] = id
 				}
 			}
-			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), p.Group.Value, f.MediaInfo, ver, ti, pr.Body)
+			ge, holdsAudio := mediafiles.ImportedFile(*f, name, ver, ti, pr.Body)
 			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
 				short, shortWhy = append(short, f.SlotIDs...), why
 			}

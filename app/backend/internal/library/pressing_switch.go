@@ -50,15 +50,22 @@ func (s *Service) unlinkDroppedFiles(versionID int64) letGoFiles {
 
 // dropLeftTracks deals with the tracks of an album that its new Pressing
 // lacks and a file or download still holds: letGo takes the files off, then
-// the tracks nothing holds any more go.
-func (s *Service) dropLeftTracks(ctx context.Context, titleID int64, p mediafiles.Part, tracks []domain.PressingTrack, letGo letGoFiles, by domain.Actor) error {
+// the tracks nothing holds any more go. A track in byNumber was left out by
+// the titles alone: its file stays where it is, as after a refresh.
+func (s *Service) dropLeftTracks(ctx context.Context, titleID int64, p mediafiles.Part, tracks []domain.PressingTrack, byNumber map[int64]bool,
+	letGo letGoFiles, by domain.Actor) error {
 	dropped, err := database.Select[mediafiles.Item](ctx, s.Store.Read(), "items", "part_id = ? AND kind = 'track' AND dropped_at IS NOT NULL", p.ID)
-	if err != nil || len(dropped) == 0 {
+	if err != nil {
 		return err
 	}
 	ids := make([]int64, 0, len(dropped))
 	for _, it := range dropped {
-		ids = append(ids, it.ID)
+		if !byNumber[it.ID] {
+			ids = append(ids, it.ID)
+		}
+	}
+	if len(ids) == 0 {
+		return nil
 	}
 	if err := letGo(ctx, titleID, ids, by); err != nil {
 		return err

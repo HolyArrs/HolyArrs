@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.19: Eine Kommentarspur zählt nicht mehr als deine Sprache.** Der Import von Hand findet die Serie auch dann, wenn nur der Ordner über der Staffel ihren Namen trägt, norwegische und dänische Namen passen zu ihrem Film, und ein Server ohne Musik lädt keine Musikcover mehr herunter. [Was ist neu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: Fehlende Filme und Staffelpakete werden öfter gefunden.** Die Suche probiert die Jahre rund um einen Film, Single Sign-on trägt deine E-Mail-Adresse ein, und große Bibliotheken bleiben schnell. [Was ist neu](https://holyarrs.com/whats-new/)
 
 > Jedes Poster, jeder Trailer und jede Bewertung in deinem HolyArrs kommt von einem Server, den ich selbst betreibe und bezahle, damit es für alle kostenlos bleibt. Wenn HolyArrs deinen Filmabend ein bisschen schöner gemacht hat, hält ein Sponsoring für uns alle das Licht an 💛
 >

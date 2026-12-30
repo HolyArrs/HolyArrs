@@ -241,7 +241,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	for _, f := range files {
 		s.lockFree("looking")
 		knownPaths[strings.ToLower(f.RelativePath)] = true
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		fi, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			_, stored, err := s.inspectFile(ctx, lf, f, backfill, originals[f.VersionID], by)
@@ -250,6 +250,13 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			}
 			if stored && backfill {
 				(*backfillLeft)--
+			}
+		}
+		if lf.Kind == "music" && statErr == nil {
+			if info := changedMusicFacts(lf.Path, f, fi); info != nil {
+				if err := s.updateMusicFile(ctx, f.ID, info, by); err != nil {
+					return err
+				}
 			}
 		}
 		if f.State == "present" {
@@ -384,7 +391,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	}
 	unchanged := videoFactsUnchanged(old, fi)
 	old, tagged := withTagEdition(relative, old) // needs no read
-	old, beside := withSoundBeside(full, old)
+	old, beside := withSoundBeside(root, full, old)
 	tagged = tagged || beside
 	if unchanged && !backfill {
 		return old, tagged
@@ -407,7 +414,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 			merged["edition"], merged["edition_source"] = edition, "name"
 		}
 	}
-	merged, _ = withSoundBeside(full, merged)
+	merged, _ = withSoundBeside(root, full, merged)
 	return merged, true
 }
 
@@ -485,7 +492,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 			fresh = slices.ContainsFunc(listVideos(lf.Path, top), func(v AdoptVideo) bool { return !known[strings.ToLower(v.Path)] })
 			hasNew[top] = fresh
 		}
-		if fresh {
+		if fresh || importer.IsDiscImage(f.RelativePath) && newImageBeside(lf, f.RelativePath, known) {
 			n++
 		}
 	}
@@ -628,7 +635,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 			}
 			continue
 		}
-		vids := movieFolderVideos(lf.Path, v.FolderName)
+		vids := withLookOnlyImages(lf, v, movieFolderVideos(lf.Path, v.FolderName, s.namesOf(ctx, v.TitleID)...))
 		for _, vid := range vids {
 			if known[strings.ToLower(vid.Path)] {
 				continue
@@ -696,7 +703,12 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 	if err := s.markLeftovers(ctx, parts, ""); err != nil {
 		return err
 	}
-	if len(only) > 1 {
+	if only = videoOverImage(only); len(only) > 1 {
+		if linked == 0 {
+			if err := s.holdSplitMovie(ctx, lf, v, only, by); err != nil {
+				return err
+			}
+		}
 		return s.markLeftovers(ctx, only, "movie_more_than_one")
 	}
 	if len(only) != 1 {
