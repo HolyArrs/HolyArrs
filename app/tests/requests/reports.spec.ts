@@ -196,8 +196,8 @@ test('Clear all keeps request news away after signing in again', async () => {
 	await expect(member).toHaveURL(/\/login/);
 	const news = member.waitForResponse((r) => new URL(r.url()).pathname.endsWith('/api/v1/messages') && r.ok());
 	await signIn(member, { name: memberName, password: memberPw });
-	// Clearing the alert does not mark the news read on Requests.
-	expect(((await (await news).json()) as { unread: number }).unread).toBe(1);
+	// Clearing it read it on the server, so every device knows.
+	expect(((await (await news).json()) as { unread: number }).unread).toBe(0);
 	await openAlerts();
 	await expect(recent).not.toContainText('Problem fixed');
 });

@@ -6,6 +6,14 @@ import type { AppMessage } from './types.ts';
 // Reactive so every badge updates from one place.
 export const inbox = $state<{ unread: number; waiting: number; reports: number; messages: AppMessage[] }>({ unread: 0, waiting: 0, reports: 0, messages: [] });
 
+/** Marks messages read on the server, so every device knows: the ones named, or all of them. */
+export async function markRead(ids?: number[]): Promise<void> {
+	await api.post('/messages/read', ids && { ids });
+	const hit = (m: AppMessage) => !m.read_at && (!ids || ids.includes(m.id));
+	inbox.unread = ids ? Math.max(0, inbox.unread - inbox.messages.filter(hit).length) : 0;
+	inbox.messages = inbox.messages.map((m) => (hit(m) ? { ...m, read_at: new Date().toISOString() } : m));
+}
+
 export async function refreshInbox(): Promise<void> {
 	try {
 		const r = await api.get<{ messages: AppMessage[]; unread: number; waiting?: number; reports_open?: number }>('/messages');

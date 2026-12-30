@@ -8,7 +8,7 @@ import { api } from '#lib/core/api.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { to } from '#lib/core/paths.ts';
 import { pollVisible } from '#lib/core/loader.ts';
-import { inbox } from '#lib/core/inbox.svelte.ts';
+import { inbox, markRead } from '#lib/core/inbox.svelte.ts';
 import { alertsPanel, toasts } from '#lib/core/toasts.svelte.ts';
 import { startUpdate } from '#lib/updates/index.ts';
 import type { AppMessage, UpdateInfo } from '#lib/core/types.ts';
@@ -35,27 +35,37 @@ const known = new Set<number>();
 
 const TOLD = 'holyarrs.bell.told';
 const UPDATES = '/health?tab=updates';
-// Messages cleared from the list. They stay unread on Requests, so without this the next sign-in would list them again.
-const CLEARED = 'holyarrs.bell.cleared';
 
-/** Request updates pop up once each, wherever you are, and stay in the list. Ones this browser already showed (kept in local storage) only go into the list after a reload, and ones cleared from the list stay out of it. */
+// Clearing a message reads it on the server, so it stays away after signing in again and on every device. Clear all sends one call for all of them.
+let clearing: number[] = [];
+function readLater(id: number) {
+	if (!clearing.length)
+		queueMicrotask(() => {
+			const ids = clearing;
+			clearing = [];
+			// Not saved: it is listed again at the next sign-in, and can be cleared then.
+			void markRead(ids).catch(() => {});
+		});
+	clearing.push(id);
+}
+
+/** Request updates pop up once each, wherever you are, and stay in the list. Ones this browser already showed (kept in local storage) only go into the list after a reload, and ones cleared from the list are read, so they stay out of it. */
 export function tellMessages(messages: AppMessage[]): void {
-	const told = readIds(TOLD);
-	const gone = readIds(CLEARED);
-	const unread = messages.filter((m) => !m.read_at && !known.has(m.id) && !gone.has(m.id));
+	const told = readTold();
+	const unread = messages.filter((m) => !m.read_at && !known.has(m.id));
 	for (const m of unread) {
 		known.add(m.id);
 		const w = messageWords(m);
-		const cleared = () => saveIds(CLEARED, readIds(CLEARED).add(m.id));
-		if (told.has(m.id)) toasts.record(w.title, w.tone, { body: w.body, cleared });
+		const more = { body: w.body, cleared: () => readLater(m.id), at: Date.parse(m.created_at) };
+		if (told.has(m.id)) toasts.record(w.title, w.tone, more);
 		else {
 			// Ready: open the title. Anything else: the request itself on Requests.
 			const open = m.kind === 'ready' && m.title_id ? { label: t('frame.feeds.open'), path: `/library/${m.title_id}` } : { label: t('frame.feeds.requests'), path: m.ask_id ? `/requests?ask=${m.ask_id}` : '/requests' };
-			toasts.push(w.title, w.tone, { body: w.body, cleared, action: { label: open.label, run: () => void goto(to(open.path)) } });
+			toasts.push(w.title, w.tone, { ...more, action: { label: open.label, run: () => void goto(to(open.path)) } });
 		}
 		told.add(m.id);
 	}
-	if (unread.length) saveIds(TOLD, told);
+	if (unread.length) saveTold(told);
 }
 
 // The bell's Update asks and starts it like every other Update button.
@@ -139,17 +149,17 @@ export function forgetFeeds(): void {
 	known.clear();
 }
 
-function readIds(key: string): Set<number> {
+function readTold(): Set<number> {
 	try {
-		return new Set((JSON.parse(localStorage.getItem(key) ?? '[]') as number[]).slice(-200));
+		return new Set((JSON.parse(localStorage.getItem(TOLD) ?? '[]') as number[]).slice(-200));
 	} catch {
 		return new Set();
 	}
 }
 
-function saveIds(key: string, ids: Set<number>) {
+function saveTold(ids: Set<number>) {
 	try {
-		localStorage.setItem(key, JSON.stringify([...ids].slice(-200)));
+		localStorage.setItem(TOLD, JSON.stringify([...ids].slice(-200)));
 	} catch {
 		// Private window: the next reload may show one again.
 	}
