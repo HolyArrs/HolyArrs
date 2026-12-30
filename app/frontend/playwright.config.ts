@@ -66,6 +66,7 @@ export default defineConfig({
 		// The Requests page at phone width: a member asks, the owner approves from a phone.
 		{ name: 'requests', testMatch: ['**/requests/asking.spec.ts', '**/requests/decisions.spec.ts'], use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },
 		// A long Downloads list with rows of different heights stays usable; desktop and phone.
+		{ name: 'downloaderplugin', testMatch: '**/downloads/downloader-plugin.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'longlist', testMatch: '**/downloads/long-list.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Sources: add, test, a wrong key, pause, the health page, an rss feed.
 		{ name: 'sources', testMatch: '**/sources/sources.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

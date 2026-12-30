@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromPluginBody, servesAs } from './from-plugin.ts';
+import { addsAs, fromPluginBody, servesAs } from './from-plugin.ts';
 
 const p = (installed: boolean, actions: string[] | null) => ({ installed, access: { hosts: [], folders: [], actions } }) as never;
 
@@ -15,6 +15,11 @@ describe('from a plugin', () => {
 		[p(false, ['media-servers.provider']), 'mediaserver', false]
 	] as const)('%#', (plugin, kind, want) => {
 		expect(servesAs(plugin, kind)).toBe(want);
+	});
+	it('does not offer a plugin that serves a built-in kind as a Downloader of its own', () => {
+		const own = { hosts: [], folders: [], actions: ['sources.downloader'] };
+		expect(addsAs({ id: 'transmission', installed: true, access: own }, 'downloader')).toBe(false);
+		expect(addsAs({ id: 'slskd', installed: true, access: own }, 'downloader')).toBe(true);
 	});
 	it('sends only the plugin address', () => {
 		expect(fromPluginBody({ id: 'dl', name: 'My client' }, 'downloader')).toEqual({ name: 'My client', kind: 'plugin-torrent', url: 'plugin://dl' });

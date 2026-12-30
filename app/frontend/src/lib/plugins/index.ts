@@ -17,6 +17,8 @@ export { default as RefreshButton } from './RefreshButton.svelte';
 export { wheelSideways, fitChips, tagRoom, arrowKeys } from './actions.ts';
 export { default as FromPlugin } from './FromPlugin.svelte';
 export { servesAs, fromPluginBody } from './from-plugin.ts';
+export { default as PluginSwitch } from './PluginSwitch.svelte';
+export { servedLine } from './plugin-serve.ts';
 export { default as ThemeHub } from './ThemeHub.svelte';
 export { default as ScrollRow } from './ScrollRow.svelte';
 export { default as SegBar } from './SegBar.svelte';

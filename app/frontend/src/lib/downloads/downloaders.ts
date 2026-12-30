@@ -69,6 +69,8 @@ export interface DownloaderView {
 	clear_finished?: boolean;
 	/** Shows and changes only items in this Downloader's own categories. */
 	own_only?: boolean;
+	/** The plugin that serves it in place of the built-in code. */
+	plugin?: string;
 	health: DownloaderHealth;
 	checked_at?: string;
 	active_downloads: number;

@@ -208,5 +208,19 @@
 	"settings.downloaders.folderPaths": "Path mapping",
 	"settings.downloaders.colTheirs": "What {app} sees",
 	"settings.downloaders.colOurs": "What HolyArrs sees",
-	"settings.downloaders.builtInHead": "HolyArrs Built-in"
+	"settings.downloaders.builtInHead": "HolyArrs Built-in",
+	"settings.downloaders.usePlugin": "Use the plugin",
+	"settings.downloaders.useBuiltIn": "Use the built-in",
+	"settings.downloaders.servedBy": "Served by the {plugin} plugin.",
+	"settings.downloaders.servedStopped": "Served by the {plugin} plugin, which is not running. Start it in Add-ons, or use the built-in.",
+	"settings.downloaders.servedNoHost": "Served by the {plugin} plugin, which may not reach {host} yet.",
+	"settings.downloaders.letReach": "Let it reach {host}",
+	"settings.downloaders.pluginTitle": "Use the {plugin} plugin",
+	"settings.downloaders.pluginAbout": "The {plugin} plugin talks to {name} in place of HolyArrs. HolyArrs gives it the sign-in and lets it reach {host}. Your downloads stay as they are, and you can go back at any time.",
+	"settings.downloaders.pluginPassword": "Type it again, so the saved one is never given to a plugin by itself.",
+	"settings.downloaders.pluginNeedsName": "A plugin reaches a Downloader by name only. Change the address to its container or computer name, such as http://transmission:9091, then try again.",
+	"settings.downloaders.pluginStopped": "The {plugin} plugin is not running. Start it in Add-ons, then try again.",
+	"settings.downloaders.pluginOn": "{name} now uses the {plugin} plugin",
+	"settings.downloaders.pluginOff": "{name} now uses the built-in",
+	"settings.downloaders.pluginFailed": "Couldn't switch {name}"
 }
