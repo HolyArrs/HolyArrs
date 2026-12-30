@@ -74,6 +74,14 @@ type SourceLimits struct {
 	FreeleechOnly bool `json:"freeleech_only,omitempty"`
 	// SeedGoal is when a torrent from this Source has seeded enough; nil uses the Downloader's goal.
 	SeedGoal *SourceSeedGoal `json:"seed_goal,omitempty"`
+	// MoreCategories are category numbers asked for on top of the site's own.
+	MoreCategories *SourceMoreCategories `json:"more_categories,omitempty"`
+}
+
+// SourceMoreCategories are the category numbers a person added to a Source, by kind.
+type SourceMoreCategories struct {
+	Movie []int `json:"movie,omitempty"`
+	TV    []int `json:"tv,omitempty"`
 }
 
 // SourceSeedGoal is a Source's seeding goal: a ratio and/or minutes, and the

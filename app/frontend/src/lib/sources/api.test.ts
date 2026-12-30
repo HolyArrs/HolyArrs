@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barHeight, emptyForm, formBody, formFrom, ms, seedGoalOf, sendToChoices, sourceTone, uses } from './api.ts';
+import { barHeight, categoriesFit, emptyForm, formBody, formFrom, ms, seedGoalOf, sendToChoices, sourceTone, uses } from './api.ts';
 import { siteList, takeSites } from './site-list.svelte.ts';
 import { shippedSites } from './sites-for-tests.ts';
 import type { SourceView } from './types.ts';
@@ -50,7 +50,7 @@ describe('sources', () => {
 	it('round-trips a saved Source through the form', () => {
 		const b = formBody(formFrom(saved));
 		expect(b.api_key).toBe('••••••••');
-		expect(b.limits).toEqual({ searches_per_window: 100, window_seconds: 7200, gap_ms: 0, timeout_ms: 15000, seed_goal: {} });
+		expect(b.limits).toEqual({ searches_per_window: 100, window_seconds: 7200, gap_ms: 0, timeout_ms: 15000, seed_goal: {}, more_categories: {} });
 		expect(b.use_for).toEqual({ feed: true, auto_search: false, hand_search: true });
 		expect(b.priority).toBe(10);
 		expect(b.proxy).toBe('socks5://me@10.0.0.2:1080');
@@ -181,6 +181,27 @@ describe('a built-in site that asks for a user id', async () => {
 		expect(body).toMatchObject({ site_agent: 'Mozilla/5.0', api_key: 'uid=1; pass=x' });
 		expect(body).not.toHaveProperty('site_user');
 		expect(body).not.toHaveProperty('site_login');
+	});
+});
+
+describe('more categories', () => {
+	it('reads stored numbers back and sends typed ones by kind', () => {
+		const f = formFrom({ ...saved, limits: { more_categories: { movie: [5070, 100012] } } });
+		expect([f.more_movie, f.more_tv]).toEqual(['5070, 100012', '']);
+		expect(formBody({ ...f, more_tv: ' 2000;2040 ' }).limits).toMatchObject({ more_categories: { movie: [5070, 100012], tv: [2000, 2040] } });
+		expect(formBody({ ...f, more_movie: '' }).limits).toMatchObject({ more_categories: {} });
+	});
+	it('takes only numbers the server takes', () => {
+		const fits = (more_movie: string) => categoriesFit({ ...emptyForm(), more_movie });
+		expect(['', '5070', '5070, 100012', '999999'].map(fits)).toEqual([true, true, true, true]);
+		expect(['Anime', '0', '1000000', '50.7', '-1', Array(51).fill('5070').join(' ')].map(fits)).toEqual([false, false, false, false, false, false]);
+	});
+	it('sends none for a feed or a built-in site', () => {
+		for (const format of ['rss', 'site'] as const) {
+			const f = { ...emptyForm(), format, more_movie: 'left over' };
+			expect(formBody(f).limits).not.toHaveProperty('more_categories');
+			expect(categoriesFit(f)).toBe(true);
+		}
 	});
 });
 

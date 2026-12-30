@@ -122,10 +122,7 @@ func handlesMovies(src domain.Source) bool {
 
 // movieCategories are the categories a Source uses for movies.
 func movieCategories(src domain.Source) []int {
-	if c := src.Categories["movie"]; len(c) > 0 {
-		return c
-	}
-	return DefaultCategories["movie"]
+	return categoriesOf(src, "movie")
 }
 
 // movieFeedCategories are the movie categories a feed read asks for: none
@@ -139,10 +136,7 @@ func movieFeedCategories(src domain.Source) []int {
 
 // tvCategories are the categories a Source uses for shows.
 func tvCategories(src domain.Source) []int {
-	if c := src.Categories["tv"]; len(c) > 0 {
-		return c
-	}
-	return DefaultCategories["tv"]
+	return categoriesOf(src, "tv")
 }
 
 // HandleSeason searches one season of a show for one Version.

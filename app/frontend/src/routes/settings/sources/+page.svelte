@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, takesCategories, categoriesFit, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
@@ -232,6 +232,7 @@
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
 		if (!formOpen) return;
+		if (!categoriesFit(form)) return void (formError = t('settings.sources.moreCategoriesBad'));
 		busy = true;
 		formError = '';
 		const sent = forms.sent();
@@ -465,6 +466,18 @@
 			<Field id="so-nolang" label={t('settings.sources.noLanguage')} hint={t('settings.sources.noLanguageHint')}>
 				<input id="so-nolang" class="input mono" bind:value={form.no_language_languages} placeholder="uk" aria-describedby="so-nolang-hint" spellcheck="false" data-testid="so-nolang" />
 			</Field>
+			{#if takesCategories(form)}
+				<details class="more" open={!!(form.more_movie || form.more_tv)} data-testid="so-more-categories">
+					<summary>{t('settings.sources.moreCategories')}</summary>
+					<p class="hint">{t('settings.sources.moreCategoriesHint')}</p>
+						<Field id="so-more-movie" label={t('settings.sources.moreForMovies')}>
+							<input id="so-more-movie" class="input mono" bind:value={form.more_movie} placeholder="5070, 100012" autocomplete="off" spellcheck="false" data-testid="so-more-movie" />
+						</Field>
+						<Field id="so-more-tv" label={t('settings.sources.moreForShows')}>
+							<input id="so-more-tv" class="input mono" bind:value={form.more_tv} placeholder="2000" autocomplete="off" spellcheck="false" data-testid="so-more-tv" />
+						</Field>
+				</details>
+			{/if}
 			<details class="more">
 				<summary>{t('settings.sources.limits')}</summary>
 					<Field id="so-cap" label={t('settings.sources.cap')} hint={t('settings.sources.capHint')}>

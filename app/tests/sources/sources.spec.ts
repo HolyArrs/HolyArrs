@@ -300,3 +300,57 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		await page.request.delete(path, { headers });
 	}
 });
+
+test('categories added to an Indexer find a movie the site files under TV/Anime', async () => {
+	const asked: string[] = [];
+	const site = createServer((req, res) => {
+		const q = new URL(req.url ?? '/', 'http://lab').searchParams;
+		res.setHeader('Content-Type', 'application/xml');
+		if (q.get('t') === 'caps') return res.end('<caps><searching><search available="yes" supportedParams="q"/></searching><categories><category id="2000" name="Movies"/><category id="5000" name="TV"><subcat id="5070" name="TV/Anime"/></category></categories></caps>');
+		const cat = q.get('cat') ?? '';
+		asked.push(cat);
+		const found = cat.split(',').includes('5070') && q.get('q') ? '<item><title>Copper.Valley.2020.1080p.WEB-DL.H264-LAB</title><guid>1</guid><category>5070</category><enclosure url="http://127.0.0.1/1.torrent" length="1000000000" type="application/x-bittorrent"/></item>' : '';
+		res.end(`<rss version="2.0"><channel><title>Lab</title>${found}</channel></rss>`);
+	});
+	await new Promise<void>((resolve) => site.listen(0, '127.0.0.1', resolve));
+	const addr = site.address();
+	if (!addr || typeof addr === 'string') throw new Error('Missing site port');
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const headers = { 'X-CSRF-Token': csrf };
+	const found = async () => {
+		const r = await (await page.request.post('/api/v1/sources/check', { headers, data: { query: 'Copper Valley', kind: 'movie' } })).json();
+		return r.sources.find((x: { name: string }) => x.name === 'Anime lab').count;
+	};
+	const row = page.getByTestId('source').filter({ hasText: 'Anime lab' });
+	try {
+		await page.goto('/settings/sources');
+		await addSource('Anime lab', 'torznab', `http://127.0.0.1:${addr.port}/api`);
+		await expect(row.getByTestId('source-test')).toHaveText('Connected');
+		expect(await found()).toBe(0);
+
+		await row.getByRole('button', { name: 'Change' }).click();
+		await page.getByText('More categories', { exact: true }).click();
+		await page.getByLabel('For movies', { exact: true }).fill('Anime');
+		await page.getByRole('button', { name: 'Save', exact: true }).click();
+		await expect(page.getByRole('alert').filter({ hasText: 'More categories takes up to 50 numbers' })).toBeVisible();
+		await page.getByLabel('For movies', { exact: true }).fill('5070, 100012');
+		await page.getByTestId('so-more-categories').screenshot({ path: test.info().outputPath('more-1280.png') });
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.getByTestId('so-more-categories').screenshot({ path: test.info().outputPath('more-390.png') });
+		await page.setViewportSize({ width: 1280, height: 720 });
+		await page.getByRole('button', { name: 'Save', exact: true }).click();
+		await expect(row.getByRole('button', { name: 'Change' })).toBeVisible();
+
+		expect(await found()).toBe(1);
+		expect(asked.at(-1)).toBe('2000,5070,100012');
+		// Saved ones show at once when the form opens again.
+		await row.getByRole('button', { name: 'Change' }).click();
+		await expect(page.getByLabel('For movies', { exact: true })).toHaveValue('5070, 100012');
+		await expect(page.getByLabel('For TV shows', { exact: true })).toHaveValue('');
+		await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+	} finally {
+		const id = (await (await page.request.get('/api/v1/sources')).json()).sources.find((x: { name: string }) => x.name === 'Anime lab')?.id;
+		if (id) await page.request.delete(`/api/v1/sources/${id}`, { headers });
+		site.close();
+	}
+});

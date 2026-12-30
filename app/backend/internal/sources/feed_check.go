@@ -103,13 +103,7 @@ func (s *Searcher) ProbeFeed(ctx context.Context, now time.Time) (bool, any, err
 				answers[i] = feedProbeAnswer{src: src, err: err}
 				return
 			}
-			cats := movieFeedCategories(src)
-			if handlesTV(src) && showsWanted {
-				cats = append(slices.Clone(cats), tvCategories(src)...)
-			}
-			if handlesMusic(src) && musicWanted {
-				cats = append(slices.Clone(cats), musicCategories(src)...)
-			}
+			cats := feedCategories(src, showsWanted, musicWanted)
 			answer := feedProbeAnswer{src: src, keys: secretValues(cl.cfg), recovery: src.State == "paused"}
 			answer.items, answer.err = cl.feedProbe(probeCtx, cats, func(_ string, took time.Duration, err error) {
 				answer.observed, answer.observedAt, answer.callTook, answer.callErr = true, time.Now().UTC(), took, err

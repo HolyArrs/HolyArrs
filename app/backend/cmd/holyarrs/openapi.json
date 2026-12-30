@@ -6034,6 +6034,31 @@
                 "minimum": 0,
                 "type": "integer"
               },
+              "more_categories": {
+                "description": "Torznab and Newznab only: category numbers asked for on top of the site's own. Missing keeps the stored ones; an empty object clears them.",
+                "nullable": true,
+                "properties": {
+                  "movie": {
+                    "items": {
+                      "maximum": 999999,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  },
+                  "tv": {
+                    "items": {
+                      "maximum": 999999,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              },
               "searches_per_window": {
                 "minimum": 0,
                 "type": "integer"
@@ -6292,6 +6317,31 @@
               "grabs_per_window": {
                 "minimum": 0,
                 "type": "integer"
+              },
+              "more_categories": {
+                "description": "Torznab and Newznab only: category numbers asked for on top of the site's own. Missing keeps the stored ones; an empty object clears them.",
+                "nullable": true,
+                "properties": {
+                  "movie": {
+                    "items": {
+                      "maximum": 999999,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  },
+                  "tv": {
+                    "items": {
+                      "maximum": 999999,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "maxItems": 50,
+                    "type": "array"
+                  }
+                },
+                "type": "object"
               },
               "searches_per_window": {
                 "minimum": 0,

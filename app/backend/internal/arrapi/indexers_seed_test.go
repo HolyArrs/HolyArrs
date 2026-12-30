@@ -1,6 +1,7 @@
 package arrapi
 
 import (
+	"slices"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -60,5 +61,19 @@ func TestSeedFieldsReadBack(t *testing.T) {
 	}
 	if !sameSeedGoal(nil, nil) || sameSeedGoal(g, nil) || !sameSeedGoal(g, &domain.SourceSeedGoal{Ratio: &r, Minutes: &m}) {
 		t.Fatal("sameSeedGoal")
+	}
+}
+
+// Prowlarr's push carries its own categories and seed goal; the categories a
+// person added to the Source stay.
+func TestPushKeepsMoreCategories(t *testing.T) {
+	more := &domain.SourceMoreCategories{Movie: []int{5070}}
+	src := domain.Source{Format: "torznab", Categories: map[string][]int{"movie": {2000}}, Limits: domain.SourceLimits{MoreCategories: more}}
+	in := (&handler{side: "radarr"}).shared(src, push{format: "torznab", protocol: "torrent", url: "http://prowlarr:9696/1/api", cats: []int{2000, 2040}}, "Lab")
+	if in.Limits == nil || in.Limits.MoreCategories != more {
+		t.Fatalf("limits %+v", in.Limits)
+	}
+	if !slices.Equal(in.Categories["movie"], []int{2000, 2040}) {
+		t.Fatalf("categories %v", in.Categories)
 	}
 }

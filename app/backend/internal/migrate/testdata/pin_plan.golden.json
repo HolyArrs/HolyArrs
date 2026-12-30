@@ -316,7 +316,8 @@
               "gap_ms": 7,
               "timeout_ms": 7,
               "freeleech_only": true,
-              "seed_goal": {}
+              "seed_goal": {},
+              "more_categories": {}
             },
             "needs_key": true,
             "on": true,

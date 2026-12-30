@@ -45,6 +45,8 @@ export interface SourceLimits {
 	freeleech_only?: boolean;
 	// seed_goal: when a torrent from this Source has seeded enough; missing uses the Downloader's goal.
 	seed_goal?: { ratio?: number; minutes?: number; pack_minutes?: number; pack_ratio?: number };
+	// more_categories: category numbers asked for on top of the site's own.
+	more_categories?: { movie?: number[]; tv?: number[] };
 }
 
 export interface SourceSummary {
