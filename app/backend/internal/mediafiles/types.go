@@ -11,7 +11,7 @@ import (
 type LibraryFolder struct {
 	database.Meta
 	Path              string     `db:"path"`
-	Kind              string     `db:"kind"` // movie, show, music
+	Kind              string     `db:"kind"` // movie, show, music, book
 	Label             string     `db:"label"`
 	DefaultPickRules  *int64     `db:"default_pick_rules_id"`
 	FreeSpace         int64      `db:"free_space"`
@@ -51,10 +51,10 @@ type ProcessRecipe struct {
 // Empty says whether the recipe changes nothing.
 func (r ProcessRecipe) Empty() bool { return r.DefaultAudio == "" && !r.KeepAudio }
 
-// Title is one movie, show or artist in the Library.
+// Title is one movie, show, artist or book in the Library.
 type Title struct {
 	database.Meta
-	Kind     string `db:"kind"` // movie, show, artist
+	Kind     string `db:"kind"` // movie, show, artist, book
 	Name     string `db:"name"`
 	SortName string `db:"sort_name"`
 	// CustomName is the user's own title; Name is then CustomName
@@ -245,12 +245,13 @@ func (n Numbers) OtherNumber() EpisodeAlias {
 	return *n.Alias
 }
 
-// Item is the smallest wanted unit. A movie is its own single Item.
+// Item is the smallest wanted unit. A movie is its own single Item, and so is
+// a book.
 type Item struct {
 	database.Meta
 	TitleID        int64      `db:"title_id"`
 	PartID         *int64     `db:"part_id"`
-	Kind           string     `db:"kind"` // movie, episode, track
+	Kind           string     `db:"kind"` // movie, episode, track, book
 	Numbers        Numbers    `db:"numbers,json"`
 	Name           *string    `db:"name"`
 	AirDate        *time.Time `db:"air_date"`
