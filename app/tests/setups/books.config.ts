@@ -23,6 +23,8 @@ export default defineConfig({
 	},
 	projects: [
 		{ name: 'setup', testMatch: '**/whole-app/app.spec.ts', grep: /first run makes the owner, adds the key and folder, then returns Home/, use: { ...devices['Desktop Chrome'] } },
-		{ name: 'books', testMatch: ['**/mediafiles/books-folder.spec.ts', '**/mediafiles/books-import.spec.ts', '**/mediafiles/books-library.spec.ts', '**/mediafiles/books-page.spec.ts', '**/mediafiles/books-set.spec.ts', '**/mediafiles/books-naming.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] }
+		{ name: 'books', testMatch: ['**/mediafiles/books-folder.spec.ts', '**/mediafiles/books-import.spec.ts', '**/mediafiles/books-library.spec.ts', '**/mediafiles/books-page.spec.ts', '**/mediafiles/books-set.spec.ts', '**/mediafiles/books-naming.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// The stand-ins for a book's way in, each used through this app once.
+		{ name: 'standins', testMatch: '**/books/stand-in-*.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] }
 	]
 });
