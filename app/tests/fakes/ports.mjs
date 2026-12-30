@@ -23,6 +23,8 @@ export const sabPort = Number(process.env.HOLYARRS_E2E_SAB_PORT ?? 18749);
 export const sabKey = ['stand', 'in', 'sab', 'key'].join('-');
 // The lab's fake Subtitle site (cmd/holyarrs-fakesubs), started by server.mjs.
 export const subsPort = Number(process.env.HOLYARRS_E2E_SUBS_PORT ?? 18738);
+/** The control port of the books walk's server (setups/books-walk-server.mjs). */
+export const walkPort = Number(process.env.HOLYARRS_E2E_WALK_PORT ?? 18751);
 export const mediaUser = { name: 'mum', password: ['e2e', 'media', 'pw'].join('-') };
 /** The fake Emby lives under /emby on the fake Jellyfin's port, with its own person. */
 export const embyUser = { name: 'gran', password: ['e2e', 'emby', 'pw'].join('-') };

@@ -19,7 +19,7 @@ import { startTvmazeFake } from './tvmaze.mjs';
 export {
 	discordPort, embyUser, fakeInstallToken, indexerKey, indexerPort, jellyKey, jellyfinPort, mbPort, mdblistKey, mdblistPort, mediaUser,
 	oldKey, oldRadarrPort, oldSeerrPort, plexPort, plexServerToken, qbitPort, sabKey, sabPort, subsPort,
-	tmdbPort, traktKey, traktPort, tvmazePort
+	tmdbPort, traktKey, traktPort, tvmazePort, walkPort
 } from './ports.mjs';
 export { fakeArtists } from './artists.mjs';
 export { fakeShows } from './shows.mjs';
