@@ -533,10 +533,13 @@
 	$effect(() => {
 		if (!decisionsOn) return;
 		void refreshDecisions();
-		const offs = ['slot', 'title'].map((t) => live.on(t, () => void refreshDecisions()));
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const soon = () => (clearTimeout(timer), (timer = setTimeout(() => void refreshDecisions(), 400)));
+		const offs = ['slot', 'title'].map((t) => live.on(t, soon));
 		const stop = pollVisible(refreshDecisions, 60_000);
 		return () => {
 			offs.forEach((off) => off());
+			clearTimeout(timer);
 			stop();
 		};
 	});

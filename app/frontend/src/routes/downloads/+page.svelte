@@ -320,7 +320,9 @@
 		if (!watch) void refreshDecisions();
 		// Library and download news on /live is for managers; a watcher receives only dl patches (push mode).
 		const offs = watch ? [] : ['download', 'slot', 'import', 'resync'].map((t) => live.on(t, soon));
-		const decOffs = watch ? [] : ['slot', 'releases', 'resync'].map((t) => live.on(t, () => void refreshDecisions()));
+		let decTimer: ReturnType<typeof setTimeout> | undefined;
+		const decSoon = () => (clearTimeout(decTimer), (decTimer = setTimeout(() => void refreshDecisions(), 400)));
+		const decOffs = watch ? [] : ['slot', 'releases', 'resync'].map((t) => live.on(t, decSoon));
 		const offDl = live.on('dl', onDl);
 		// Without a healthy stream (no reader, or the stream failed) the page reads again every 10 s while visible.
 		const watchPoll = setInterval(() => {
@@ -340,6 +342,7 @@
 			document.removeEventListener('visibilitychange', back);
 			offs.forEach((off) => off());
 			decOffs.forEach((off) => off());
+			clearTimeout(decTimer);
 			offDl();
 			dlPush.on = false;
 			clearTimeout(timer);
