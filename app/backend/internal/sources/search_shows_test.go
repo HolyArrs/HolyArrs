@@ -725,6 +725,9 @@ func TestHandleSeason_AsksReleaseSeasons(t *testing.T) {
 			if q.Has("ep") {
 				t.Fatalf("an episode query in a season search: %v", q)
 			}
+			if q.Get("t") == "search" {
+				continue // the last try, by words: see TestSeasonWords
+			}
 			seasons = append(seasons, q.Get("season"))
 		}
 		if !mapped {
@@ -851,7 +854,7 @@ func TestHandleSeason_UndatedStillBlocks(t *testing.T) {
 		addUndated(t, f, dated...)
 		j := runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchSeason, &domain.Subject{Type: "part", ID: f.parts[1]}, map[string]any{"version_id": f.verID})
 		_, queued := j.Result["episodes_queued"]
-		if _, skipped := j.Result["skipped"]; !queued && !skipped || slices.ContainsFunc(ts.queries, func(q url.Values) bool { return !q.Has("ep") }) {
+		if _, skipped := j.Result["skipped"]; !queued && !skipped || slices.ContainsFunc(ts.queries, func(q url.Values) bool { return q.Get("t") == "tvsearch" && !q.Has("ep") }) {
 			t.Fatalf("%s: searched as a whole: %+v %v", name, j.Result, ts.queries)
 		}
 	}

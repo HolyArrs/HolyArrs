@@ -297,7 +297,7 @@ import type { ApiKey } from '#lib/core/types.ts';
 		gap: var(--s-2);
 		align-items: baseline;
 		width: 100%;
-		text-align: left;
+		text-align: start;
 		background: none;
 		border: 0;
 		color: var(--text);

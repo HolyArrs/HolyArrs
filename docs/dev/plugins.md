@@ -50,6 +50,14 @@ Good themes show under **From plugins** on the Add-ons page, Themes tab, and in 
 - `HOLYARRS_PLUGIN_FOLDER_<NAME>` for each approved folder (the name in capitals, other characters as `_`), and `HOLYARRS_PLUGIN_FOLDERS` as a JSON map of name to path.
 - `HOLYARRS_PLUGIN_NO_UDP=1`: UDP is not available. Only TCP to the listed websites on ports 443 and 80 works.
 
+### Call limits
+
+- 2400 calls a minute to these five Library reads together: `/api/v1/titles/{id}/copies`, `/seasons`, `/subtitles` and `/albums`, and `/api/v1/albums/{id}`.
+- 600 calls a minute to everything else, also `/api/v1/titles/{id}/episodes` and `/api/v1/albums/{id}/tracks`. A few calls that start many searches or refreshes count as 60 or 120.
+- 8 calls open at once.
+
+Over a limit, HolyArrs answers 429 with `Retry-After`: the number of seconds to wait before you try again. A [plugin page](#plugin-pages) gets the 429 without that number.
+
 ### Own download types
 
 A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a download type of its own, for downloads that are neither torrent nor usenet:
@@ -169,7 +177,7 @@ A plugin can change what is imported, for example by re-encoding the video. The 
 
 The job's `files` are everything in the download. `import_files` are the ones HolyArrs would import as it stands: the videos and the side files that go with them. Work on those only. It is empty when HolyArrs would not import every part the download was taken for, such as a fake, a sample or a file still being copied, so answer `pass`.
 
-`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual. It is enough to hand back what `import_files` listed. If HolyArrs would not import what you hand back for everything the download was taken for, it imports the originals. A plugin that is turned off or removed while waiting is no longer waited for.
+`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual. It is enough to hand back what `import_files` listed. A plugin that also runs on HolyArrs 1.4.8 to 1.4.16 should copy over the download's other videos too: those versions forget a video no episode fits. If HolyArrs would not import what you hand back for everything the download was taken for, it imports the originals. A plugin that is turned off or removed while waiting is no longer waited for.
 
 ## File change hook
 
@@ -375,6 +383,8 @@ A download's fields are written as `ID`, `Name`, `Category`, `SavePath`, `Conten
 
 If you can't remove something, such as the files, answer `remove` with an `error` containing `not supported` or `unsupported`.
 
+For kind `plugin`, HolyArrs calls `remove` with `delete_files` once a download is imported, while **Remove after import** is on. It first finds the download in `list` and reads its `ContentPath`, or `SavePath` and `Name` when that is empty. When none of them says where the files are, or the files are still needed, `delete_files` is `false`. After any other `error`, HolyArrs asks again later.
+
 ### Releases
 
 `sources.releases`, hook `releases`. The plugin is an Indexer with the address `plugin://<id>`, in Torznab or Newznab format. Op `"fetch"` hands you each request HolyArrs would send it:
@@ -498,6 +508,10 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 ]
 ```
 
+### Who is looking
+
+With `requests.users.read` (also covered by `requests.read`), every page file HolyArrs asks you for says who opened the page: `{"path": "index.html", "viewer": {"id": 7, "owner": false}}`. The id is the one `GET /api/v1/plugin-hooks/users` gives. It comes from that person's sign-in, not from the page, so trust it over anything the page sends. `owner` says who the person is: it is also true on the requests-only address, where HolyArrs gives the owner only a member's rights, so don't unlock admin actions on it there. Older HolyArrs sends no `viewer`.
+
 ### An action on a title
 
 Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
@@ -533,7 +547,7 @@ HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` 
 
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
-- The page's address lasts 10 minutes. Its files load only while the person who opened the page is signed in and may still open it.
+- The page's files keep loading for as long as the page stays open in HolyArrs. After the device slept or HolyArrs restarted, they load again within about a minute, so try a failed file again. A tab hidden for more than a day pauses until it is shown again. The address ends 10 minutes after the page is closed. Its files load only while the person who opened the page is signed in and may still open it.
 - All your pages share their files, except that the `file` of a page loads only for people who may open that page. If your page links to another of your pages, expect that some people can't open it.
 
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
@@ -614,7 +628,7 @@ HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reache
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 
-In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The image has no system libraries: a plugin brings its own glibc.
+In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The image has no system libraries: a plugin brings its own glibc, and that goes by the rules for [compiled programs](https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/making-plugins.md#compiled-programs).
 
 ## Developer mode
 
@@ -653,7 +667,7 @@ Plugins are served from `https://api.holyarrs.com/addons/plugins/`, backed by th
 - `blocklist.json`: the signed list of blocked versions, shared by every CPU type.
 - `plugins-test.json`, `plugins-test-linux-arm64.json` and `plugins-test-linux-arm-v7.json`: the signed lists of test versions, with their own counter. Only there after a `--test` publish.
 - `plugins/<id>/<version>/manifest.json` and `plugins/<id>/<version>/plugin` (linux/amd64), and `plugins/<id>/<version>/<platform>/...` for `linux-arm64` and `linux-arm-v7`.
-- `source/<id>/<version>.tar.xz`: the exact source each version was built from.
+- `source/<id>/<version>.tar.xz`: the source of the plugin's own repo that each version was built from. It holds what is committed there, not programs or source the build pulls in from elsewhere.
 
 Every version is built for the same CPU types as the app image. HolyArrs reads the list for the machine it runs on and installs that build. The amd64 files keep the first layout, so older apps still find them.
 

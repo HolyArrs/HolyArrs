@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Mga sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: naay 100 ka pinulongan, mas luwas nga mga lagda sa paghinlo, ug mas paspas nga dagkong Library.** Samtang dili konektado ang drive o dili ma-access ang media server, maghulat ang mga lagda sa paghinlo ug walay ma-delete. Mas paspas nang maablihan ug ma-scroll ang dagkong Library, ug awtomatiko nang mogawas ang mga bag-ong indexer site. [Tan-awa kon unsay bag-o](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.21: ang mga site sa indexer gikan na karon sa online nga listahan.** Ang usa ka site mahimong ayohon o idugang bisan walay bag-ong bersyon, ug ang peke nga mga listahan sa torrent dili na pilion nga kusa. [Tan-awa kon unsay bag-o](https://holyarrs.com/whats-new/)
 
 > Ang matag poster, trailer ug score sa imong HolyArrs gikan sa server nga ako mismo ang nagpadagan ug nagbayad, aron magpabilin kining libre para sa tanan. Kon mas nalingaw ka sa imong pagtan-aw ug pelikula tungod sa HolyArrs, ang usa ka sponsor makatabang nga magpadayon kini para natong tanan 💛
 >

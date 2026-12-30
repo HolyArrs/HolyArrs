@@ -28,6 +28,19 @@ func TestWhyCountsUnpackReasonsAsAStuckImport(t *testing.T) {
 	}
 }
 
+// Half a movie, or a file of another length, arrived and waits for a person.
+func TestWhyCountsAMovieInPartsAsAStuckImport(t *testing.T) {
+	t.Parallel()
+	for _, r := range []string{
+		"the movie came in 2 files, and HolyArrs keeps one file for a movie; pick another release, or join them yourself and use Import files by hand",
+		"it plays 49 min but the title runs 98 min; check it is the right one",
+	} {
+		if got := why(r); got != "conflict" {
+			t.Errorf("%q: %s, want conflict", r, got)
+		}
+	}
+}
+
 // A file that matched but could not be placed waits for a person with its own
 // plain line, never as "ran out of Releases".
 func TestWhyCountsPlacingReasonsAsAStuckImport(t *testing.T) {
@@ -95,5 +108,23 @@ func TestWhyCountsCopyRefusalsAsAStuckImport(t *testing.T) {
 		if got := why(r); got != "conflict" {
 			t.Errorf("%q: %s, want conflict", r, got)
 		}
+	}
+}
+
+// A Pick rules name in a reason is a person's own words: rules named for an
+// import or for the copy in place do not make a size refusal a stuck import.
+func TestWhyLeavesTheRulesNameOut(t *testing.T) {
+	plain := "file is 1440p (2560x1440), the Release name said 2160p"
+	for _, name := range []string{"4K", "Import 4K", "import 4K", "copy in place"} {
+		line := plain + `; as 1080p web it is not allowed by the Pick rules "` + name + `"`
+		if got := why(line); got != "ran_out" {
+			t.Errorf("%q: %s", line, got)
+		}
+	}
+	if got := why(plain); got != "ran_out" {
+		t.Errorf("%q: %s", plain, got)
+	}
+	if got := why("file is 1080p web, lower than the copy in place (4K web (2160p))"); got != "conflict" {
+		t.Errorf("copy in place: %s", got)
 	}
 }

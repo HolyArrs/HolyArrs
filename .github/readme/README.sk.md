@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 jazykov, bezpečnejšie pravidlá upratovania a rýchlejšia práca s veľkými knižnicami.** Kým je disk alebo mediálny server nedostupný, pravidlá upratovania nič nezmažú. Veľké knižnice sa rýchlejšie otvárajú aj posúvajú a nové indexery sa teraz objavujú samy. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.21: stránky indexerov sa už berú z online zoznamu.** Stránku možno opraviť alebo pridať bez novej verzie a falošné ponuky torrentov sa už samy nevyberajú. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >

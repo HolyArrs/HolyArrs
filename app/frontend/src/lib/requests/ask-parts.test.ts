@@ -76,6 +76,34 @@ describe('episode ticks', () => {
 		expect(picksHead([drop, add])).toBe('13 episodes from 2 seasons');
 		expect(picksHead([seasonPick(rows[0], null, []), seasonPick(rows[1], null, [])]).startsWith('0 of 2')).toBe(true);
 	});
+	it('ticks what was asked since the approver ticked, and leaves out what they left out', () => {
+		const asked = (over: Parameters<typeof askSeasons>[0]) => askSeasons(over, [{ number: 1, episode_count: 6 }])[0];
+		const now = asked({ seasons: [], episodes: [{ season: 1, episodes: [1, 2, 5] }] });
+		// Episode 2 was left out while 1 and 2 were asked for; then 5 was asked for too.
+		expect(seasonPick(now, null, [1], [1, 2]).ticked).toEqual([1, 5]);
+		// The whole season was asked for since.
+		expect(seasonPick(asked({ seasons: [1] }), null, [1], [1, 2]).ticked).toEqual([1, 3, 4, 5, 6]);
+		// All of it was left out: only what came since is ticked.
+		expect(seasonPick(now, null, [], [1, 2]).ticked).toEqual([5]);
+		// Nothing asked since, or the whole season was asked from the start: the ticks stay as they are.
+		expect(seasonPick(now, null, [1, 3], [1, 2, 5]).ticked).toEqual([1, 3]);
+		expect(seasonPick(asked({ seasons: [1] }), null, [1]).ticked).toEqual([1]);
+	});
+	it('keeps the ticks of a season whose episodes are not listed yet', () => {
+		const asked = (over: Parameters<typeof askSeasons>[0]) => askSeasons(over, [{ number: 1, episode_count: 0 }])[0];
+		const singles = asked({ seasons: [], episodes: [{ season: 1, episodes: [1, 2, 3] }] });
+		// Single episodes never turn into the whole season.
+		expect(seasonPick(singles, null)).toMatchObject({ tick: 'some', ticked: [1, 2, 3] });
+		expect(seasonPick(singles, null, [], [1, 2])).toMatchObject({ tick: 'some', ticked: [3] });
+		expect(seasonPick(singles, null, [], [1, 2, 3]).tick).toBe('none');
+		// The whole season was asked for since single episodes were left out.
+		expect(seasonPick(asked({ seasons: [1] }), null, [], [1, 2]).tick).toBe('all');
+		// A whole season left out counts as a change, so Approve sends it.
+		const out = seasonPick(asked({ seasons: [1] }), null, []);
+		expect(out.tick).toBe('none');
+		expect(picksChanged([out])).toBe(true);
+		expect(picksChanged([seasonPick(asked({ seasons: [1] }), null)])).toBe(false);
+	});
 });
 describe('song ticks', () => {
 	it('adds song totals', () => {

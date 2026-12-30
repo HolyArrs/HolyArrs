@@ -42,13 +42,17 @@ parent.postMessage({ id: 1, player: 'play', file_id: 7 }, '*');
 </script>`
 
 // Pages with colours of their own: light text, light text that says it is dark
-// in CSS or a meta tag, dark text, and dark text that fades to light in dark mode.
+// in CSS or a meta tag, dark text, and dark text that fades to light in dark mode;
+// and one that loads a file long after it opened.
 var colourPages = map[string]string{
 	"night.html": `<!doctype html><style>body{background:#15161c;color:#eceef4}input{background:#fff}</style><p>Night <input value="x">`,
 	"own.html":   `<!doctype html><style>:root{color-scheme:dark}body{color:#eceef4}</style><p>Own <input value="x">`,
 	"meta.html":  `<!doctype html><meta name="color-scheme" content="dark"><style>body{color:#eceef4}</style><p>Meta <input value="x">`,
 	"paper.html": `<!doctype html><style>body{background:#f6f7fb;color:#161a24}</style><p>Paper`,
-	"fade.html":  `<!doctype html><style>body{color:#161a24;transition:color .3s}[data-ha-mode=dark] body{color:#eceef4}</style><p>Fade`,
+	// Loads a picture of its own on every click and writes down how it went.
+	"late.html": `<!doctype html><button onclick="var i=new Image;i.onload=function(){out.textContent+='+'};i.onerror=function(){out.textContent+='-'};i.src='dot.svg?'+Math.random()">Load</button><p id="out"></p>`,
+	"dot.svg":   `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>`,
+	"fade.html": `<!doctype html><style>body{color:#161a24;transition:color .3s}[data-ha-mode=dark] body{color:#eceef4}</style><p>Fade`,
 }
 
 // pageApp is a real HolyArrs router with a stub "player" plugin that has one
@@ -113,7 +117,7 @@ func startPageApp(t *testing.T, ln net.Listener) *pageApp {
 	t.Cleanup(func() { accounts.RevokePluginToken("player"); reg.Drop("player") })
 	p := stubPlugin{t: t, base: srv.URL, tok: tok}
 	if code, b := p.do("PUT", "/api/v1/plugin-hooks/pages", []hooks.Page{{ID: "player", Title: "Player", File: "index.html", OnTitles: []string{"movie", "show"}},
-		{ID: "night", Title: "Night", File: "night.html"}, {ID: "own", Title: "Own", File: "own.html"}, {ID: "meta", Title: "Meta", File: "meta.html"}, {ID: "paper", Title: "Paper", File: "paper.html"}, {ID: "fade", Title: "Fade", File: "fade.html"}}); code != http.StatusNoContent {
+		{ID: "night", Title: "Night", File: "night.html"}, {ID: "own", Title: "Own", File: "own.html"}, {ID: "meta", Title: "Meta", File: "meta.html"}, {ID: "paper", Title: "Paper", File: "paper.html"}, {ID: "fade", Title: "Fade", File: "fade.html"}, {ID: "late", Title: "Late", File: "late.html"}}); code != http.StatusNoContent {
 		t.Fatalf("pages: %d %s", code, b)
 	}
 	p.serve(ctx, "pages", func(j hooks.Job) any {

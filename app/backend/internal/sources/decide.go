@@ -15,6 +15,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 )
 
 const (
@@ -45,7 +46,7 @@ type slotCtx struct {
 	pr      mediafiles.PickRules
 	cur     *mediafiles.Current
 	hasFile bool
-	// copyEdition is the edition recorded on the copy in place ("": none), read even when its name gives no step.
+	// copyEdition is the cut of the copy in place ("": none), read even when its name gives no step.
 	copyEdition string
 	// listing is a search that only lists Releases for a person to pick from.
 	listing bool
@@ -53,6 +54,8 @@ type slotCtx struct {
 	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
+	// films are the films looked up while judging, kept for a whole search or feed check.
+	films map[string]filmLookup
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
 }
@@ -110,6 +113,7 @@ func dedupeEach(all []found, dropped func(found)) []found {
 	seen := map[string]bool{}
 	names := map[string]int64{} // protocol and name -> Source of the first copy kept; -1 once two Sources kept it
 	drop := make([]bool, len(all))
+	kept := map[string]int{} // hash key -> index in all of the listing kept
 	nameOf := func(f found) string {
 		return f.item.Protocol + "\x00" + strings.ToLower(strings.TrimSpace(f.item.Title))
 	}
@@ -144,6 +148,15 @@ func dedupeEach(all []found, dropped func(found)) []found {
 				h := "h:" + strings.ToLower(f.item.InfoHash)
 				dup = seen[h]
 				seen[h] = true
+				if !dup {
+					kept[h] = i
+				} else {
+					k := kept[h]
+					all[k].item.alsoFake(f.item)
+					if len(all[k].sameHash) < 50 && f.item.Title != all[k].item.Title {
+						all[k].sameHash = append(append(all[k].sameHash, f.item.Title), f.sameHash...)
+					}
+				}
 			} else if s, ok := names[nameOf(f)]; seen[item] || ok && s != f.src.ID {
 				dup = true // the same item of this Source, or the same release from another Source
 			}
@@ -175,6 +188,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	if err != nil {
 		return nil, nil, err
 	}
+	if c.films == nil {
+		c.films = map[string]filmLookup{}
+	}
 	ref := c.ref()
 	checks := Checks(ctx, s.Store.Read())
 	var outSince *time.Time
@@ -191,7 +207,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
 	var asks []policyAsk
-	films := map[string]filmLookup{}
+	var library []mediafiles.TitleRef
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
@@ -201,13 +217,33 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			m = s.nameShared(ctx, c.ti.ID, p, m)
 		}
 		if m.Title != nil && outSince != nil && !f.byID {
-			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
+			m = s.sameNameFilm(ctx, c.films, c.ti, f.item, p, m)
+		}
+		if !f.byID && s.yearOff(c.ti, p, m) {
+			if library == nil {
+				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
+					return nil, nil, err
+				}
+			}
+			// A Release already held passed this check before: only another
+			// film undoes that, not a lookup that fails now.
+			held := c.sl.HeldReleaseID != nil && f.relID == *c.sl.HeldReleaseID
+			// A feed may bring again what such a search left for a person.
+			if !f.item.OtherYear && foundByOtherYear(ctx, s.Store.Read(), f.src.ID, f.item.Title) {
+				f.item.OtherYear, all[i].item.OtherYear = true, true
+			}
+			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library, f.item.OtherYear && !held)
 		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
 		if byID {
-			m = mediafiles.Match{Title: &ref, Conf: releasename.Sure, Detail: ref.Name + " by the id the Source gives"}
+			if library == nil { // read once, and only when a release needs it
+				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
+					return nil, nil, err
+				}
+			}
+			m = idMatch(c.ti, &ref, f.item, library)
 		}
 		ms[i], byIDs[i] = m, byID
 		if m.Title != nil && body.ReleasePolicy != "" {
@@ -227,7 +263,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, TurnedDown: turned,
 			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, OtherCopy: others[c.it.ID], Checks: checks}
 		if byID {
-			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
+			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: mediafiles.SourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
 		}
 		if m.Title != nil {
 			set.SlotIDs = []int64{c.sl.ID}
@@ -238,6 +274,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.refuseLive(ctx, all, vs)
+	s.refuseFake(ctx, c.ti, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])
@@ -266,27 +303,6 @@ func otherMovieID(ti mediafiles.Title, it Item) bool {
 	tmdb, _ := strconv.Atoi(ti.SourceIDs["tmdb"])
 	imdb := strings.TrimLeft(strings.TrimPrefix(ti.SourceIDs["imdb"], "tt"), "0")
 	return !sameMovieID(ti, it) && (it.TMDb > 0 && tmdb > 0 || it.IMDb != "" && imdb != "")
-}
-
-// overGrabLimit reports whether the Source has already given its picks for the current window, and says why in plain words. Picks not yet sent to a downloader count too, and so do the picked ones this pass chose and has not saved yet.
-func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now time.Time, picked int) (bool, string) {
-	l := src.Limits
-	if l.GrabsPerWindow <= 0 {
-		return false, ""
-	}
-	// A limit without a window counts a day.
-	window := time.Duration(l.WindowSeconds) * time.Second
-	if window <= 0 {
-		window = 24 * time.Hour
-	}
-
-	since := database.FormatTime(now.Add(-window))
-	n, err := picksSince(ctx, s.Store.Read(), src.ID, since)
-	n += picked
-	if err != nil || n < l.GrabsPerWindow {
-		return false, ""
-	}
-	return true, fmt.Sprintf("Source %s already gave %d picks in the last %s (its limit)", src.Name, n, window)
 }
 
 // stallHeld reports whether the Release waits out a hold for stalled downloads.
@@ -321,7 +337,7 @@ func cmpBool(a, b bool) int {
 	return -1
 }
 
-// pickWinner returns the index of the best Release whose Source is within its limit, or -1. Releases ranked above it that were skipped for a limit are marked passed over, and the winner is marked chosen or held when it was not the top rank.
+// pickWinner returns the index of the best Release whose Source is within its limit, or -1. Releases ranked above it that were skipped for a limit are marked passed over, and the winner is marked chosen or held when it was not the top rank. When every passing Release is over its limit, the best one is held until there is room.
 func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.Verdict, now time.Time) int {
 	byRank := make([]int, len(vs)+1)
 	for r := range byRank {
@@ -346,16 +362,24 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 	slices.SortStableFunc(order, func(a, b int) int {
 		return cmpBool(givesWay(vs[a], now), givesWay(vs[b], now))
 	})
+	waits, room := -1, (*sourceFullError)(nil)
 	for _, i := range order {
+		if waits >= 0 && sentLater(vs[i], room.until, now) {
+			continue
+		}
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		over, why := s.overGrabLimit(ctx, all[i].src, now, 0)
-		if over {
-			vs[i].Outcome = "passed_over"
-			vs[i].HoldUntil = nil
-			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: "source_limit", Effect: "rank", Detail: why})
+		if full := limitReached(ctx, s.Store.Read(), all[i].src, now, 0); full != nil && !counted(ctx, s.Store.Read(), all[i].src, all[i].relID, now) {
+			if waits < 0 {
+				waits, room = i, full
+				continue
+			}
+			passOverForLimit(&vs[i], full.why)
 			continue
+		}
+		if waits >= 0 {
+			passOverForLimit(&vs[waits], room.why)
 		}
 		if i != top {
 			vs[i].Outcome = "chosen"
@@ -371,7 +395,10 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 		}
 		return i
 	}
-	return -1
+	if waits >= 0 {
+		holdForLimit(&vs[waits], room, now)
+	}
+	return waits
 }
 
 // storeAll saves every judged candidate in one write and returns the Release IDs in the same order. A candidate already stored is updated, never copied. A show Release held for a person to choose stays judged here, so each Slot keeps its own say.
@@ -379,6 +406,7 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 	vs []mediafiles.Verdict, show bool) ([]int64, error) {
 	ids := make([]int64, len(all))
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		kind, _ := mediafiles.SlotKind(ctx, tx, slotID)
 		for i, f := range all {
 			v := vs[i]
 			state := v.Outcome
@@ -440,6 +468,12 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
+			}
+			if f.item.OtherYear {
+				rel.Parsed[otherYearKey] = true
+			}
+			if kind == "movie" && (f.item.TMDb > 0 || f.item.IMDb != "") {
+				rel.Parsed[movieIDsKey] = map[string]any{"tmdb": f.item.TMDb, "imdb": f.item.IMDb}
 			}
 			if f.item.DoubleUpload {
 				rel.Parsed[doubleUploadKey] = true
@@ -527,6 +561,9 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 		}
 		if from != mediafiles.SlotChosen && !slices.Contains(pickStates, from) {
 			return busyErr(from)
+		}
+		if err := grabRoomTx(ctx, tx, releaseID); err != nil {
+			return err
 		}
 		if err := moveSlotTx(tx, slotID, mediafiles.SlotChosen, "chose "+name, by, releaseID); err != nil {
 			return err

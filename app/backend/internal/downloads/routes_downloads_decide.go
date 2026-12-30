@@ -86,7 +86,9 @@ func (a *Web) removeDownload(w http.ResponseWriter, r *http.Request) {
 		webserver.WriteJSON(w, http.StatusOK, struct {
 			DownloadView
 			ClientNote string `json:"client_note,omitempty"`
-		}{v, note})
+			// Left is true when the job stays in the Downloader.
+			Left bool `json:"left,omitempty"`
+		}{v, note, hiddenKeys(r.Context(), a.read())[clientKey{d.DownloaderID, strings.ToLower(d.ExternalID)}]})
 	}
 }
 
@@ -99,6 +101,8 @@ func (a *Web) importDownload(w http.ResponseWriter, r *http.Request) {
 	}
 	err := a.Manager().ImportAgain(r.Context(), id, actor(r))
 	switch {
+	case errors.Is(err, errNoAnswer):
+		webserver.Fail(w, http.StatusBadGateway, err.Error())
 	case errors.Is(err, database.ErrNotFound), errors.Is(err, sql.ErrNoRows):
 		webserver.Fail(w, http.StatusNotFound, "no such download")
 	case errors.Is(err, ErrNotWaiting):
@@ -164,6 +168,8 @@ type DecisionCopy struct {
 
 // why sorts a Slot's last reason into the ways it ends up waiting.
 func why(reason string) string {
+	// A Pick rules name at the end of a reason is a person's own words, never a sign of why.
+	reason = importer.WithoutRulesName(reason)
 	switch {
 	case strings.Contains(reason, "not replaced (setting)"):
 		return "not_replaced"
@@ -178,7 +184,9 @@ func why(reason string) string {
 		// The unpack reasons (importer/unpack.go): the import could not finish, Releases did not run out.
 		strings.Contains(reason, "RAR file"), strings.Contains(reason, "archive file"), strings.HasPrefix(reason, "Packed in "), strings.HasPrefix(reason, "Not enough free space to unpack"),
 		// The file was refused in place of the copy, or its edition was not settled (importer/upgrade.go, copyfacts.go).
-		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "):
+		strings.Contains(reason, "copy in place"), strings.HasPrefix(reason, "edition "),
+		// The file is not the whole movie, or may be another one (importer/split_movie.go, file_checks.go).
+		strings.HasPrefix(reason, "the movie came in "), strings.HasPrefix(reason, "it plays "):
 		return "conflict"
 	}
 	return "ran_out"
@@ -284,7 +292,7 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 					if name == "" {
 						name = filepath.Base(relPath)
 					}
-					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, grp)
+					c := buildFileDecisionCopy(name, size, qualJSON, infoJSON, mediafiles.File{ReleaseName: &relName, Group: &grp}.ReleaseGroup())
 					out[i].Copy = &c
 				}
 			}

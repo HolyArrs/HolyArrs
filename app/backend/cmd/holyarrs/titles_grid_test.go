@@ -83,6 +83,9 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 		}
 		checkGrid(t, srv, 1)
 		// The grid says in how many Versions the show has files, for "More than one copy" (#2358).
+		var got struct {
+			Titles []TitleView `json:"titles"`
+		}
 		var copies struct {
 			Titles []struct {
 				FileVersions int `json:"file_versions"`
@@ -105,6 +108,17 @@ func TestTitlesGridKeepsWhatTheLibraryReads(t *testing.T) {
 		}
 		if full.Titles[0].Resolutions != nil {
 			t.Fatalf("full list carries resolutions %v", full.Titles[0].Resolutions)
+		}
+		// A file the disk check found gone is counted, for the Library's "Missing file".
+		if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE files SET state = 'missing' WHERE id = (SELECT max(file_id) FROM slots WHERE version_id = ?)", add.Title.Versions[0].ID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/titles?grid=1", "", 200), &got)
+		if sh := got.Titles[0].Show; sh == nil || sh.FileMissing != 1 {
+			t.Fatalf("grid: want one missing file, got %+v", sh)
 		}
 	})
 }

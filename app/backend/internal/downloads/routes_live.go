@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"maps"
 	"reflect"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -212,6 +213,10 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 			row.LiveKey = k
 			added = append(added, row)
 		}
+	}
+	if len(added) > 0 {
+		hidden := hiddenKeys(ctx, a.read())
+		added = slices.DeleteFunc(added, func(r DownloadRow) bool { return hidden[clientKey{id, strings.ToLower(r.Hash)}] })
 	}
 	if len(added) > 0 {
 		added = goneRows(added, a.knownTitles(ctx, id, added))

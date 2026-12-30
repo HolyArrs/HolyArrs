@@ -43,14 +43,14 @@ Each item below comes over paused or off. Type its secret, check it, then turn i
 | Item | Where | What to do |
 | --- | --- | --- |
 | Indexers | **Settings > Indexers** | Type the key, then resume. |
-| Downloaders | **Settings > Downloaders** | Type the password or key, then resume. |
+| Downloaders | **Settings > Downloaders** | Type the password or key, then resume. One you typed to read qBittorrent or SABnzbd is already saved. |
 | Alerts | **Settings > Where to Send** | Type the link or mail password, then turn on. |
 | Outside lists | **Settings > Lists & Tracking** | Check folder and Quality Rules, then turn on. A Trakt list needs your Trakt key first. |
 | People | **Settings > People** | Send invites. |
 
 An Indexer, Downloader or Alert that had tags in the old app now serves every title of its kind. Check it before you turn it on.
 
-Indexers and Downloaders arrive with **May reach the local network** off. Turn it on only for one on your home network. Cloud metadata addresses stay blocked either way.
+Indexers arrive with **May reach the local network** off. Turn it on only for one on your home network. For a Downloader at a home address it is already on. Cloud metadata addresses stay blocked either way.
 
 To type many keys at once, see [Import keys from a file](import-secrets.md).
 
@@ -83,6 +83,7 @@ To type many keys at once, see [Import keys from a file](import-secrets.md).
 - titles leave the Library; their files stay where they are,
 - Indexers, Downloaders, Alerts, subtitle sites, people, requests and Never-add entries it added are removed,
 - Outside lists it added are removed while still paused,
+- **Keep complete** goes off again for the movie collections it turned on; movies it added in the meantime stay,
 - naming, default subtitle languages and waits on Quality Rules go back to what they were.
 
 What you set up or changed after the import stays, and the undo report lists it: a secret you typed, a person or Outside list you turned on, naming, languages or waits you changed. Library folders that held titles stay, because the removed titles keep their History.
@@ -118,7 +119,7 @@ Body of plan, dry-run and moves (moves also take `"plan_hash"`):
 }
 ```
 
-A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
+A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `collections`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
 
 </details>
 

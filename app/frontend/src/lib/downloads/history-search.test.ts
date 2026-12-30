@@ -68,6 +68,10 @@ describe('search look rows', () => {
 		expect(rowStep(one(ev('ask_made'))).label).toBe('Asked');
 		expect(rowStep(one(ev('media_server_told'))).label).toBe('In media server');
 		expect(rowStep(one(ev('file_replaced'))).label).toBe('Upgraded');
+		// Left in the download app is never shown as Deleted, in the row or its details (#3360).
+		expect(rowStep(one(ev('download_removed', { Data: { delete_files: false, left: true } }))).label).toBe('Left in the download app');
+		expect(filterVerb(one(ev('download_removed', { Data: { delete_files: false, left: true } })), { word: 'x', icon: 'info', tone: 'ok' }).word).toBe('Left in the download app');
+		expect(rowStep(one(ev('download_removed'))).label).toBe('Deleted');
 		expect(rowStep(one(ev('title_added')), 'Added').label).toBe('Added');
 		expect(rowStep(dl(ev('import_done'), ev('download_finished'), ev('download_sent'))).label).toBe('Imported');
 		expect(rowStep(dl(ev('download_downloading'), ev('download_sent'))).label).toBe('Downloading');

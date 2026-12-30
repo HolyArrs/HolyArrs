@@ -10,7 +10,8 @@ import (
 )
 
 // TextRefs gives the kind and TMDB id of the movies and shows among ids
-// whose name the user has not set.
+// whose name the user has not set. A show whose TMDB id is a copy of its TVDB
+// or TVmaze id is left out (TrustedTMDB): it would get another show's name.
 func TextRefs(ctx context.Context, q database.Lister, ids []int64) (map[int64][2]string, error) {
 	out := map[int64][2]string{}
 	for len(ids) > 0 {
@@ -20,16 +21,21 @@ func TextRefs(ctx context.Context, q database.Lister, ids []int64) (map[int64][2
 		for i, id := range chunk {
 			args[i] = id
 		}
-		rows, err := q.QueryContext(ctx, `SELECT id, kind, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), '') FROM titles
+		rows, err := q.QueryContext(ctx, `SELECT id, kind, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), ''),
+			COALESCE(CAST(json_extract(source_ids, '$.tvdb') AS TEXT), ''), COALESCE(CAST(json_extract(source_ids, '$.tvmaze') AS TEXT), '') FROM titles
 			WHERE custom_name IS NULL AND kind IN ('movie', 'show') AND id IN (?`+strings.Repeat(", ?", len(chunk)-1)+`)`, args...)
 		if err != nil {
 			return nil, err
 		}
 		for rows.Next() {
 			var id int64
-			var kind, tmdb string
-			if rows.Scan(&id, &kind, &tmdb) == nil && tmdb != "" {
-				out[id] = [2]string{kind, tmdb}
+			var kind, tmdb, tvdb, tvmaze string
+			if rows.Scan(&id, &kind, &tmdb, &tvdb, &tvmaze) != nil {
+				continue
+			}
+			t := Title{Kind: kind, SourceIDs: map[string]string{"tmdb": tmdb, "tvdb": tvdb, "tvmaze": tvmaze}}
+			if ref := t.TrustedTMDB(); ref != "" {
+				out[id] = [2]string{kind, ref}
 			}
 		}
 		_ = rows.Close()

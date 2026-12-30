@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Taageerayaasha"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: 100 luqadood, xeerar nadiifineed oo ka ammaan badan, iyo Maktabado waaweyn oo ka dhaqso badan.** Xeerarka nadiifintu way sugaan, waxbana ma tirtiraan, marka diski aanu ku xirnayn ama server-ka warbaahinta la gaari waayo. Maktabadaha waaweyn si ka dhaqso badan ayay u furmaan, kor iyo hoos u rogiddooduna way ka dhaqso badan tahay, bogagga cusub ee indexer-raduna hadda iskood ayay u soo muuqdaan. [Eeg waxa cusub](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.21: bogagga indexer-ka hadda waxay ka yimaadaan liis internetka ku jira.** Bog waa la hagaajin karaa ama waa lagu dari karaa iyadoo aan la sugin nooc cusub, liisaska torrent-ka ee beenta ahna iskood dambe looma doorto. [Eeg waxa cusub](https://holyarrs.com/whats-new/)
 
 > Boostar, trailer iyo buundo kasta oo HolyArrs kaaga muuqda waxay ka yimaadaan server aan anigu maamulo oo aan kharashkiisa jeebkayga ka bixiyo, si uu qof kasta bilaash ugu ahaado. Haddii HolyArrs habeenka filimka wax yar kuu wanaajiyay, taageeradaadu dhammaanteen ayay noo sii shaqaysiisaa 💛
 >

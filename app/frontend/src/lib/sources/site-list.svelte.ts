@@ -7,8 +7,16 @@ export interface BuiltInSite {
 	name: string;
 	url: string;
 	private: boolean;
-	// sign_in is what the site asks for; user_key is a user id beside the key, or a cookie (IPTorrents).
-	sign_in: 'none' | 'key' | 'cookie' | 'user_key';
+	// sign_in is what the site asks for; password is a user name and a password, or a cookie.
+	sign_in: 'none' | 'key' | 'cookie' | 'password';
+	// user is what the site calls the user id it asks beside the key.
+	user?: string;
+	// uses is the type a named site is read as; key_name and key_where are its own words for the key.
+	uses?: 'torznab' | 'newznab' | 'unit3d' | 'rss' | 'avistaz';
+	key_name?: string;
+	key_where?: string;
+	// second_name is what the site calls the secret it asks beside a password.
+	second_name?: string;
 	kinds: string[];
 	gap_ms: number;
 	per_hour: number;

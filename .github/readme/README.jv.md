@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsor"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.16: ana 100 basa, aturan reresik luwih aman, lan Pustaka gedhé luwih cepet.** Yèn disk lagi ora kasambung utawa server média ora bisa dihubungi, aturan reresik ngentèni dhisik lan ora mbusak apa-apa. Pustaka gedhé saiki luwih cepet dibukak lan digeser, déné situs indexer anyar saiki katon dhéwé. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.21: situs indexer saiki asalé saka dhaptar online.** Situs bisa didandani utawa ditambahaké tanpa versi anyar, lan entri torrent palsu ora manèh kapilih dhéwé. [Deleng apa sing anyar](https://holyarrs.com/whats-new/)
 
 > Saben poster, trailer lan skor ing HolyArrs sampéyan asalé saka server sing daklakokaké lan dakbayar dhéwé, supaya tetep gratis kanggo kabèh wong. Yèn HolyArrs gawé acara nonton film ing omah dadi luwih nyenengaké, sponsor njaga supaya serveré tetep urip kanggo kita kabèh 💛
 >
