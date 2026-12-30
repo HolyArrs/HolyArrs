@@ -32,9 +32,10 @@ func EmptySlotIDs(ctx context.Context, db *sql.DB, versionID int64) (map[int64]b
 	return empty, rows.Err()
 }
 
-// KnownPaths returns the paths a Version already has a File row for, other than gone ones.
+// KnownPaths returns the paths a Version already has a File row for, other than
+// gone ones and those that may still fill a track.
 func KnownPaths(ctx context.Context, db *sql.DB, versionID int64) (map[string]bool, error) {
-	rows, err := db.QueryContext(ctx, "SELECT relative_path FROM files WHERE version_id = ? AND state != 'gone'", versionID)
+	rows, err := db.QueryContext(ctx, "SELECT relative_path FROM files WHERE version_id = ? AND state != 'gone' AND NOT ("+OpenTrackFile+")", versionID)
 	if err != nil {
 		return nil, err
 	}
