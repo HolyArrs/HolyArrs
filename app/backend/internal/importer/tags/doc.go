@@ -5,4 +5,7 @@
 // writes. Every size read from the file is checked against hard limits, so a
 // broken or hostile file costs at most a few hundred kilobytes of reading (32 MB
 // for an Ogg file, whose cover may come before its title) and gives no tags.
+//
+// ReadBook reads everything the tags of an audiobook file say, with its cover
+// and chapters, from at most maxBookTag bytes of tags.
 package tags

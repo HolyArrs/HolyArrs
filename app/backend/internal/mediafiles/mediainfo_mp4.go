@@ -466,7 +466,7 @@ func (t *mp4TrackState) readAudioEntry(out *Track) {
 	childBoxes(e[children:], func(kind string, b []byte) {
 		n := ac3Channels(kind, b)
 		if kind == "esds" {
-			n = aacChannels(b)
+			n, out.Profile = aacConfig(b)
 		}
 		if n > 0 {
 			out.Channels = n
