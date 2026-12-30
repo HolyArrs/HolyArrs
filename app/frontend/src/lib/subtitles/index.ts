@@ -3,6 +3,7 @@ export { accountWords } from './api.ts';
 export { default as LanguageWants } from './LanguageWants.svelte';
 export { default as SubtitlePanel } from './SubtitlePanel.svelte';
 export { jobsDone } from './api.ts';
+export { missingSubSearch, MissingSubtitleSearch } from './missing-search.svelte.ts';
 export { kindCovers } from './api.ts';
 export { langChoices, langName } from './api.ts';
 export { default as TitleFilter } from './TitleFilter.svelte';
