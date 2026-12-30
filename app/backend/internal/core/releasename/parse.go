@@ -243,6 +243,10 @@ type ShowNumbers struct {
 	// S05"): it must be the one releases use for the season named. Beside
 	// running numbers it is the season named, which must have all of them.
 	SeasonGiven int `json:"-"`
+	// NoSeason says a whole show was read from a name that gives no season
+	// ("[Group] Show [1080p]"), so it says which episodes it holds only for a
+	// show of one season.
+	NoSeason bool `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
