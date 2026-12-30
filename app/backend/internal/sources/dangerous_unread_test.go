@@ -14,7 +14,7 @@ import (
 )
 
 // A Release whose files were a program before is not picked again, and a search
-// that cannot read which ones were fails and picks nothing.
+// or feed check that cannot read which ones were fails and picks nothing.
 func TestSearchStopsWhenDangerousCannotBeRead(t *testing.T) {
 	const episode, pack = "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
 	const album = "Velvet Cartography - Low Tide Atlas (2019) [FLAC]"
@@ -51,8 +51,12 @@ func TestSearchStopsWhenDangerousCannotBeRead(t *testing.T) {
 			dangerous, unread   bool
 			wantPicked, wantEnd bool
 		}{{"never downloaded", false, false, true, true}, {"dangerous", true, false, false, true}, {"dangerous, unreadable", true, true, false, false}} {
-			t.Run(name+" "+c.name, func(t *testing.T) {
+			check := func(t *testing.T, feed bool) {
 				f, release, run := seeded(t)
+				if feed {
+					feedOn(t, f)
+					run = func(t *testing.T, sr *Searcher) domain.Job { return runKind(t, f, sr, jobs.KindFeedCheck, nil, nil) }
+				}
 				if c.dangerous {
 					// Its turned-down mark is gone; only the failed Download still tells.
 					id := addRelease(t, f, release, "refused")
@@ -71,7 +75,13 @@ func TestSearchStopsWhenDangerousCannotBeRead(t *testing.T) {
 				if (picked > 0) != c.wantPicked || (j.State == "done") != c.wantEnd {
 					t.Errorf("job %s, picked %d", j.State, picked)
 				}
-			})
+				var searching int
+				if err := f.s.Read().QueryRow("SELECT count(*) FROM slots WHERE state = 'searching'").Scan(&searching); err != nil || searching != 0 {
+					t.Errorf("%d Slots left searching, %v", searching, err)
+				}
+			}
+			t.Run(name+" "+c.name, func(t *testing.T) { check(t, false) })
+			t.Run(name+" feed "+c.name, func(t *testing.T) { check(t, true) })
 		}
 	}
 }
@@ -93,9 +103,11 @@ func TestHeldAndPickedWaitWhenDangerousCannotBeRead(t *testing.T) {
 	if r, sl := relByName(t, f, web1080), slotState(t, f); chosen != 0 || r.State != "held" || sl.State != mediafiles.SlotHeld {
 		t.Fatalf("unreadable: sent %d, Release %s, Slot %s", chosen, r.State, sl.State)
 	}
-	var nf *NeedsForceError
-	if _, err := sr.Choose(context.Background(), held, f.slotID, false, domain.System); err == nil || errors.As(err, &nf) || chosen != 0 {
-		t.Fatalf("picked by hand while unreadable: %v, sent %d", err, chosen)
+	for _, force := range []bool{false, true} {
+		var nf *NeedsForceError
+		if _, err := sr.Choose(context.Background(), held, f.slotID, force, domain.System); err == nil || errors.As(err, &nf) || chosen != 0 {
+			t.Fatalf("picked by hand while unreadable, force %v: %v, sent %d", force, err, chosen)
+		}
 	}
 	exec(t, f, "ALTER TABLE downloads RENAME COLUMN external_id_gone TO external_id")
 	runKind(t, f, sr, jobs.KindGrabHeld, nil, nil)
