@@ -6,7 +6,6 @@ import (
 	"database/sql"
 	"errors"
 	"log"
-	"maps"
 	"net"
 	"slices"
 	"strings"
@@ -186,10 +185,8 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			case "artist":
 				q, args = decideSQL2, []any{cur.SourceIDs["musicbrainz"], id}
 			case "show":
-				ids := maps.Clone(cur.SourceIDs)
-				ids["tmdb"] = mediafiles.TrustedTMDB("show", ids["tmdb"], ids["tvdb"], ids["tvmaze"])
 				q, args = "", nil
-				if same, more := sameShowIDs(ids, mediafiles.TrustedTMDBSQL); same != "" {
+				if same, more := sameShowIDs(cur.SourceIDs); same != "" {
 					q, args = decideShowSQL+same, append([]any{quality, id}, more...)
 				}
 			}

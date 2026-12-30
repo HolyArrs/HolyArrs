@@ -441,16 +441,9 @@ func (s *Service) askEntry(ctx context.Context, p Person, e watchEntry, from str
 	if ref == "" {
 		return WatchNoMatch, "", nil, from + " gave no TVDB, TMDB or IMDb id for it."
 	}
-	var or []string
-	args := []any{p.UserID}
-	for _, k := range []string{"tmdb", "tvdb", "imdb"} {
-		if e.ids[k] != "" {
-			or = append(or, "json_extract(a.source_ids, '$."+k+"') = ?")
-			args = append(args, e.ids[k])
-		}
-	}
+	same, args := sameShowIDs(e.ids)
 	var before int64
-	_ = db.QueryRowContext(ctx, actSQL2+strings.Join(or, " OR ")+`) ORDER BY a.id DESC LIMIT 1`, args...).Scan(&before)
+	_ = db.QueryRowContext(ctx, actSQL2+same+" ORDER BY a.id DESC LIMIT 1", append([]any{p.UserID}, args...)...).Scan(&before)
 	if before != 0 {
 		return WatchAlready, ref, &before, ""
 	}

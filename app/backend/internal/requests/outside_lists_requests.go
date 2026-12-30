@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
@@ -75,6 +76,10 @@ func (s *OutsideLists) request(ctx context.Context, p Person, l domain.OutsideLi
 	if l.TitleKind == "show" {
 		kind = "show"
 	}
+	// A copied TMDB id is another show's number.
+	if kind == "show" && mediafiles.TrustedTMDB(kind, ids["tmdb"], ids["tvdb"], "") == "" {
+		delete(ids, "tmdb")
+	}
 	db := s.Store.Read()
 	for k, v := range ids {
 		var n int
@@ -95,12 +100,16 @@ func (s *OutsideLists) request(ctx context.Context, p Person, l domain.OutsideLi
 	var or []string
 	args := []any{kind}
 	for k, v := range ids {
-		or = append(or, "json_extract(source_ids, '$."+k+"') = ?")
+		c := "json_extract(source_ids, '$." + k + "') = ?"
+		if k == "tmdb" {
+			c = "(" + c + " AND " + mediafiles.TrustedTMDBSQL + ")"
+		}
+		or = append(or, c)
 		args = append(args, v)
 	}
 	// Older rows may hold the TMDB number only in their own column.
 	if ids["tmdb"] != "" {
-		or = append(or, "tmdb_id = ?")
+		or = append(or, "(tmdb_id = ? AND NOT COALESCE("+mediafiles.CopiedTMDB("")+", 0))")
 		args = append(args, ids["tmdb"])
 	}
 	var n int

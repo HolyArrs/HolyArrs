@@ -369,28 +369,32 @@ func widen(a, b []int) []int {
 // line of what people can ask for stands for (the lines on the main copy
 // share it), for a show with any of ids, oldest first.
 func openShowAsks(ctx context.Context, q database.Lister, ids map[string]string, line QualityLine) ([]domain.Ask, error) {
-	same, args := sameShowIDs(ids, "")
+	same, args := sameShowIDs(ids)
 	if same == "" {
 		return nil, nil
 	}
 	return database.Select[domain.Ask](ctx, q, "asks", "kind = 'show' AND (quality = ? OR (? = 0 AND quality_extra = 0)) AND state IN ('asked', 'approved') AND "+same+" ORDER BY id", append([]any{line.ID, line.Extra}, args...)...)
 }
 
-// sameShowIDs is the SQL condition for an ask with any of ids, "" when ids
-// has none; tmdbAlso narrows the match by TMDB id.
-func sameShowIDs(ids map[string]string, tmdbAlso string) (string, []any) {
+// sameShowIDs is the SQL condition for a show ask with any of ids, "" when
+// ids has none. A copied TMDB id (mediafiles.TrustedTMDB) counts on neither side.
+func sameShowIDs(ids map[string]string) (string, []any) {
 	var or []string
 	var args []any
 	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb"} {
-		if ids[k] == "" {
+		v := ids[k]
+		if k == "tmdb" {
+			v = mediafiles.TrustedTMDB("show", v, ids["tvdb"], ids["tvmaze"])
+		}
+		if v == "" {
 			continue
 		}
 		c := "json_extract(source_ids, '$." + k + "') = ?"
-		if k == "tmdb" && tmdbAlso != "" {
-			c = "(" + c + " AND " + tmdbAlso + ")"
+		if k == "tmdb" {
+			c = "(" + c + " AND " + mediafiles.TrustedTMDBSQL + ")"
 		}
 		or = append(or, c)
-		args = append(args, ids[k])
+		args = append(args, v)
 	}
 	if len(or) == 0 {
 		return "", nil
