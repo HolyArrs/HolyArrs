@@ -9,6 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -225,4 +226,30 @@ func (b *titleBatch) asksFor(id int64) []requests.View {
 		return v
 	}
 	return []requests.View{}
+}
+
+type artistBatchKey struct{}
+
+func artistBatchOf(ctx context.Context) map[int64]library.ArtistTotals {
+	m, _ := ctx.Value(artistBatchKey{}).(map[int64]library.ArtistTotals)
+	return m
+}
+
+// WithArtistBatch reads artist album and track counts for every artist in ts
+// in two aggregate queries and keeps them on ctx so View avoids per-artist queries.
+func WithArtistBatch(ctx context.Context, db database.Lister, ts []mediafiles.Title) (context.Context, error) {
+	var ids []int64
+	for _, t := range ts {
+		if t.Kind == "artist" {
+			ids = append(ids, t.ID)
+		}
+	}
+	if len(ids) == 0 {
+		return ctx, nil
+	}
+	totals, err := library.TotalsBatch(ctx, db, ids, time.Now())
+	if err != nil {
+		return ctx, err
+	}
+	return context.WithValue(ctx, artistBatchKey{}, totals), nil
 }

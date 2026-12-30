@@ -38,9 +38,16 @@ type ArtistInfo struct {
 }
 
 func (h *ViewHandlers) artistInfo(ctx context.Context, t mediafiles.Title) (*ArtistInfo, error) {
-	n, err := library.Totals(ctx, h.Store.Read(), t.ID, time.Now())
-	if err != nil {
-		return nil, err
+	var n library.ArtistTotals
+	var hit bool
+	if ab := artistBatchOf(ctx); ab != nil {
+		n, hit = ab[t.ID]
+	}
+	if !hit {
+		var err error
+		if n, err = library.Totals(ctx, h.Store.Read(), t.ID, time.Now()); err != nil {
+			return nil, err
+		}
 	}
 	return &ArtistInfo{MBID: t.SourceIDs["musicbrainz"], Type: strOr(t.ArtistType), Disambiguation: strOr(t.Disambiguation), Status: t.Status,
 		AlbumChoice: strOr(t.AlbumChoice), NewAlbums: library.NewAlbumsOf(t.NewPartsPolicy), AlbumTypes: music.ListOr(t.MusicTypes),

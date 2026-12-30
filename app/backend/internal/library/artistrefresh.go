@@ -581,6 +581,20 @@ func Totals(ctx context.Context, db database.Querier, titleID int64, now time.Ti
 	return t, err
 }
 
+// TotalsBatch counts albums and tracks for every artist in titleIDs in two
+// aggregate queries, so loading the Library does not query per artist.
+func TotalsBatch(ctx context.Context, db database.Lister, titleIDs []int64, now time.Time) (map[int64]ArtistTotals, error) {
+	rows, err := mediafiles.ReadArtistTotalsBatch(ctx, db, titleIDs, now)
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[int64]ArtistTotals, len(rows))
+	for id, r := range rows {
+		out[id] = ArtistTotals(r)
+	}
+	return out, nil
+}
+
 // ChooseEdition makes the album's chosen Pressing the edition with this
 // MusicBrainz release id (a person's choice, kept by later refreshes). When
 // the album's Pressings are not read yet they are read first. It reports
