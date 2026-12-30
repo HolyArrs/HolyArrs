@@ -267,7 +267,10 @@ var lookingNow = []mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBe
 
 // judgeShow judges every release for a show search and ranks them.
 func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand, skipGate bool, rules showRules) ([]mediafiles.ReleaseFacts, []mediafiles.Verdict, error) {
-	bad := s.dangerousSeen(ctx)
+	bad, err := s.dangerousSeen(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
 	refs := make([]mediafiles.EpisodeRef, len(set.eps))
 	byItem := map[int64]*epSlot{}
 	for i := range set.eps {
@@ -287,7 +290,6 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
 	body := withVersionAudio(set.pr.Body, set.ver.AudioLanguages)
-	var err error
 	if set.otherCopy, err = mediafiles.OtherCopies(ctx, s.Store.Read(), set.ver); err != nil {
 		return nil, nil, err
 	}

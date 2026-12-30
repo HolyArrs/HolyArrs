@@ -93,7 +93,11 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 			continue
 		}
 		// The files turned out to be a program during the wait: refuse the Release and send its Slots back to looking.
-		if s.dangerousRel(ctx, rel) {
+		bad, err := s.dangerousRel(ctx, rel)
+		if err != nil {
+			continue // it keeps waiting until this can be read
+		}
+		if bad {
 
 			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 

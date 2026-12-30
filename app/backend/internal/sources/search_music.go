@@ -421,7 +421,10 @@ func (set albumSet) ref() mediafiles.TitleRef {
 
 // judgeAlbum judges and ranks every candidate as an album; after an error nothing may be picked. A Release date with only a month or year does not gate, since the day is unknown.
 func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, hand, skipGate bool, rules musicRules) ([]mediafiles.ReleaseFacts, []mediafiles.Verdict, error) {
-	bad := s.dangerousSeen(ctx)
+	bad, err := s.dangerousSeen(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
 	turned := s.turnedDownFor(ctx, set.slotIDs())
 	tref := set.ref()
 	checks := Checks(ctx, s.Store.Read())
