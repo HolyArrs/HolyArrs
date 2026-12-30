@@ -30,6 +30,8 @@ type BookEdition struct {
 	Production string     `db:"production"`
 	LengthMS   *int       `db:"length_ms"`
 	DroppedAt  *time.Time `db:"dropped_at"` // the details source no longer lists the edition
+	// Preferred marks the edition the details source shows for its format.
+	Preferred bool `db:"preferred"`
 }
 
 // BookAuthor is a writer of books in the Library.

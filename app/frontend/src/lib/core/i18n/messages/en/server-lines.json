@@ -3193,6 +3193,7 @@
 	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey",
 	"server.sources.couldn-t-get-the-list-of": "couldn't get the list of sites; check that HolyArrs can reach the internet",
 	"server.importer.the-movie-is-in-files-and-2": "the movie is in {n} files, and HolyArrs keeps one file for a movie",
+	"server.discover.no-book-with-that-id": "no book with that id",
 	"server.health.reads-editions-and-release-dates-of": "Reads editions and release dates of the books again from the HolyArrs metadata server.",
 	"server.health.refresh-book-details": "Refresh book details"
 }

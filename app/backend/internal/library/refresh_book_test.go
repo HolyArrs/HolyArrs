@@ -24,7 +24,7 @@ func TestRefreshDoesNotReadABookAsAMovie(t *testing.T) {
 	}
 	before := titleBy(t, s, book.ID)
 	svc := &Service{Store: s, Metadata: &metadata.Static{Movies: []metadata.Movie{dune}}}
-	if _, err := svc.RefreshTitle(ctx, book.ID, domain.System, nil); !errors.Is(err, errBookRefresh) {
+	if _, err := svc.RefreshTitle(ctx, book.ID, domain.System, nil); !errors.Is(err, ErrNoBookSource) {
 		t.Fatalf("err %v", err)
 	}
 	if after := titleBy(t, s, book.ID); !reflect.DeepEqual(after, before) {

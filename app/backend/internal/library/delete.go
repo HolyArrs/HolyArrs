@@ -125,6 +125,9 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 	if t.State == "removed" {
 		return RemovePlan{}, t, ErrAlreadyRemoved
 	}
+	if t.Kind == "book" {
+		c.NeverAdd = false // the Never-add list holds no books, and the plan says so
+	}
 	rules, err := importer.ReadFileRules(ctx, db)
 	if err != nil {
 		return RemovePlan{}, t, err
@@ -259,6 +262,7 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 	if p, err = s.planWithAside(ctx, p, c, by); err != nil {
 		return p, err
 	}
+	c = p.Choice
 	holdErr := s.holdFiles(ctx, &p, t.ID, by)
 	ctx = context.WithoutCancel(ctx) // files may have gone by now
 	if holdErr != nil {
@@ -270,6 +274,8 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		what = "show"
 	case "artist":
 		what = "artist"
+	case "book":
+		what = "book"
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		ts, who := database.FormatTime(s.now()), ActorText(by)

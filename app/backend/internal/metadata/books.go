@@ -46,6 +46,12 @@ func (b Books) BookBy(ctx context.Context, site, value, lang string) (Book, erro
 	return out, err
 }
 
+// Cover is the address of the book's own cover for the artwork cache, "" when
+// it has none.
+func (b Books) Cover(book Book) string {
+	return b.Service.BookPicture(BookCoverPicture, book.ID, book.Cover, 500)
+}
+
 // Author reads one author with one page of the books, from page 1.
 func (b Books) Author(ctx context.Context, id string, page int) (BookAuthor, error) {
 	key := "book_author|" + id + "|" + strconv.Itoa(max(page, 1))

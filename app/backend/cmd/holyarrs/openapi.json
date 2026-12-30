@@ -14176,6 +14176,169 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/books": {
+      "post": {
+        "description": "Adds a book by the metadata server's id, an ISBN, an ASIN or its id on Open Library or Goodreads, with the forms wanted: the ebook, the audiobook or both, each as a Version with its own release day. Books are a held-back feature: while the books switch is off this answers 404.",
+        "operationId": "addBook",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "forms": {
+                    "items": {
+                      "properties": {
+                        "edition_id": {
+                          "description": "The edition wanted, by the metadata server's id; empty takes any in the format.",
+                          "type": "string"
+                        },
+                        "format": {
+                          "enum": [
+                            "ebook",
+                            "audiobook"
+                          ],
+                          "type": "string"
+                        },
+                        "keep_up_to_date": {
+                          "type": "boolean"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "library_folder_id": {
+                          "format": "int64",
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "format"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 6,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "gate_delay_days": {
+                    "maximum": 365,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "id": {
+                    "description": "holyarrs:<id>, isbn:<number>, asin:<code>, openlibrary:<id> or goodreads:<id>",
+                    "type": "string"
+                  },
+                  "keep_up_to_date": {
+                    "type": "boolean"
+                  },
+                  "library_folder_id": {
+                    "format": "int64",
+                    "type": "integer"
+                  },
+                  "release_gate": {
+                    "enum": [
+                      "announced",
+                      "released"
+                    ],
+                    "type": "string"
+                  },
+                  "tags": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "id",
+                  "forms"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "job_id": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "title": {
+                      "$ref": "#/components/schemas/TitleView"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Added."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The id cannot be read, no form is chosen, an edition is not one of the book in that form, or the folder is not for books."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such book, or the books switch is off."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Already in the Library, no books Library folder, or the folder is not usable."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The metadata server's answer cannot be read."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The metadata server cannot be reached."
+          }
+        },
+        "summary": "Add a book",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/bridges": {
       "get": {
         "description": "Every connected Jackett and Prowlarr with its state.",

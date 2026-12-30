@@ -55,7 +55,9 @@ type Service struct {
 	Shows metadata.ShowSources
 	// Artists is MusicBrainz (or a mirror); nil has no music details.
 	Artists metadata.ArtistProvider
-	Live    *webserver.LiveHub
+	// Books gives book details; nil has none.
+	Books BookSource
+	Live  *webserver.LiveHub
 	// Artwork caches posters; nil keeps no pictures.
 	Artwork *ArtworkCache
 	// ArtistImages reads Deezer's artist profiles (top songs, explicit
@@ -138,6 +140,7 @@ func (s *Service) Register(q *jobs.Queue) {
 	q.Handle(KindRefreshTitles, s.handleRefreshTitles)
 	s.showParts().RegisterJobs(q)
 	q.Handle(KindRefreshArtists, s.handleRefreshArtists)
+	q.Handle(KindRefreshBooks, s.handleRefreshBooks)
 	q.Handle(KindArtistPictures, s.handleArtistPictures)
 	q.Handle(KindScanTitle, s.handleScan)
 	q.Handle(KindMoveTitle, s.handleMove)

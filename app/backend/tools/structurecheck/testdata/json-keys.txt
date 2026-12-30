@@ -368,6 +368,8 @@ blocklist_stale
 blocks
 body
 book_count
+book_edition_id
+book_format
 books
 books_complete
 boot
@@ -713,6 +715,7 @@ echoed
 edge
 edition
 edition_count
+edition_id
 editions
 editions_complete
 effect
@@ -912,6 +915,7 @@ form
 format
 formatItems
 formats
+forms
 forward
 found
 found_by

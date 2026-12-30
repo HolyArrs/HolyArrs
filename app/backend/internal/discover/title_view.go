@@ -225,6 +225,12 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		if !t.KeepUpToDate {
 			v.GateReason += " Keep up to date is off for the artist, so HolyArrs does not look for it on its own."
 		}
+	} else if t.Kind == "book" {
+		v.Stage, v.GateOpen = t.Status, true
+		v.GateReason = "Each form is wanted once it is out (its own release date has passed)."
+		if !t.KeepUpToDate {
+			v.GateReason += " Keep up to date is off for the book, so HolyArrs does not look for it on its own."
+		}
 	} else if t.Kind == "show" {
 		v.Stage, v.GateOpen = t.Status, true
 		v.GateReason = "Each episode is wanted once it has aired."
