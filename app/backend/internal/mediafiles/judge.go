@@ -51,7 +51,7 @@ type TitleRef struct {
 	Year             int
 	OriginalLanguage string
 	Runtime          int    // minutes
-	Kind             string // "show" for a show, "artist" for an artist; "" or "movie" for a movie
+	Kind             string // "show" for a show, "artist" for an artist, "book" for a book; "" or "movie" for a movie
 	// Tags are the title's, with those of its copies' Library folders that ask only tagged Sources; a feed matches a tagged Source's releases only to titles sharing one.
 	Tags     []string
 	TagsOnly bool // an untagged Source serves no copy of the title (already checked against the Sources there are)
@@ -215,8 +215,8 @@ func MatchTitle(p releasename.Result, lib []TitleRef) Match {
 	var cands []*TitleRef
 	for i := range lib {
 		t := &lib[i]
-		if (t.Kind == "show") != p.IsShow() || t.Kind == "artist" {
-			continue // an episode name never matches a movie, nor a movie name a show; artists only music names
+		if (t.Kind == "show") != p.IsShow() || t.Kind == "artist" || t.Kind == "book" {
+			continue // an episode name never matches a movie, nor a movie name a show; artists only music names; books none of these
 		}
 		if yearInName(p, t) {
 			return Match{Title: t, Conf: releasename.Sure, Detail: t.Name + " by clean name"}

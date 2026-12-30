@@ -15,7 +15,7 @@ func NameFits(p releasename.Result) func(TitleRef) bool {
 	}
 	names, again := titleReadings(p), secondReading(p)
 	return func(t TitleRef) bool {
-		if t.Kind == "show" || t.Kind == "artist" {
+		if t.Kind == "show" || t.Kind == "artist" || t.Kind == "book" {
 			return false
 		}
 		if d := t.Year - p.Year.Value; p.Year.Value != 0 && (d < -1 || d > 1) {
@@ -36,6 +36,6 @@ func secondReading(p releasename.Result) func(*TitleRef) bool {
 	r, bracketed := readAgain(p.Original)
 	head, native := nativeHead(p.Original)
 	return func(t *TitleRef) bool {
-		return t.Kind != "show" && t.Kind != "artist" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, head))
+		return t.Kind != "show" && t.Kind != "artist" && t.Kind != "book" && (bracketed && r.names(t) || native && nativeThenSubtitle(t, head))
 	}
 }
