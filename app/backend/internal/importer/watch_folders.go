@@ -8,11 +8,15 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 const watchFoldersKey = "watch_folders"
@@ -78,7 +82,7 @@ var watchSeen = struct {
 
 // WatchPass imports the files in the watched folders that match a wanted
 // Slot with no file yet, moving them into the Library. Anything unsure
-// (no match, a weak match, a sample, a file without sound, a Slot that already has a file) stays
+// (no match, a weak match, a sample, a trailer or other bonus video, a file without sound, a Slot that already has a file) stays
 // where it is for Import files by hand.
 func (im *Importer) WatchPass(ctx context.Context) error {
 	folders, err := ReadWatchFolders(ctx, im.Store.Read())
@@ -127,17 +131,33 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			}
 			g := f.Guess
 			if !watchTakes(f) {
+				if f.Note == bonusNote {
+					log.Printf("watched folder: left %s: %s", f.Path, f.Note)
+				}
 				watchSeen.Lock()
 				watchSeen.m[f.Path] = mark
 				watchSeen.Unlock()
 				continue
 			}
-			if fakes.silent(InspectFacts(f.Path, "")) {
+			facts, why := InspectFacts(f.Path, ""), ""
+			if f.Kind == "video" {
+				minutes, err := watchMinutes(ctx, im.Store.Read(), g.SlotID)
+				if err != nil {
+					return err
+				}
+				if sampleByLength(facts, fakes.lengthMinutes(minutes)) {
+					why = "a sample, not the full video (it plays " + lengthWords(factInt(facts, "runtime_seconds")) + ")"
+				}
+			}
+			if fakes.silent(facts) {
+				why = noAudioWhy
+			}
+			if why != "" {
 				// Looked at again every pass: turning the checks off lets it in.
 				watchSeen.Lock()
-				if held := mark + "|" + noAudioWhy; watchSeen.m[f.Path] != held {
+				if held := mark + "|" + why; watchSeen.m[f.Path] != held {
 					watchSeen.m[f.Path] = held
-					log.Printf("watched folder: left %s: %s", f.Path, noAudioWhy)
+					log.Printf("watched folder: left %s: %s", f.Path, why)
 				}
 				watchSeen.Unlock()
 				continue
@@ -169,6 +189,48 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+// watchMinutes is the runtime of the movie or episode a Slot is for, 0 when
+// it is not known.
+func watchMinutes(ctx context.Context, db *sql.DB, slotID int64) (int, error) {
+	var sl mediafiles.Slot
+	var item mediafiles.Item
+	if err := database.Get(ctx, db, "slots", slotID, &sl); err != nil {
+		return 0, err
+	}
+	if err := database.Get(ctx, db, "items", sl.ItemID, &item); err != nil || item.Runtime == nil {
+		return 0, err
+	}
+	return *item.Runtime, nil
+}
+
+// bonusNote marks a file a person has to choose: watched folders leave it.
+const bonusNote = "named as a bonus video, such as a trailer"
+
+// noteBonus sets the Note of a video named as a bonus one, see bonusName.
+func noteBonus(f *ByHandFile, names []string) {
+	if f.Note == "" && bonusName(f.Path, slices.Clone(names)) {
+		f.Note = bonusNote
+	}
+}
+
+// bonusName is extraName for a file matched to a title: a word inside one of
+// the title's own or its episodes' names ("Trailer Park Boys", "The
+// Interview") is no mark. A trailer of it says the word once more.
+func bonusName(path string, names []string) bool {
+	words := func(s string) string {
+		return " " + releasename.WholeName(strings.NewReplacer("'", "", "’", "").Replace(s)) + " "
+	}
+	// The longest first, so a short name does not break up a longer one.
+	slices.SortStableFunc(names, func(a, b string) int { return len(b) - len(a) })
+	rest := words(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)))
+	for _, n := range names {
+		if w := words(n); strings.TrimSpace(w) != "" {
+			rest = strings.Replace(rest, w, " ", 1)
+		}
+	}
+	return extraName(rest)
 }
 
 // watchTakes reports whether a scanned file is sure enough to import

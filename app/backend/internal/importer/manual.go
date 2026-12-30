@@ -94,13 +94,15 @@ type byHandTitle struct {
 	movie mediafiles.Item
 	names []string              // the title's and its episodes'
 	near  map[string][]partFile // by folder, see noteSplit
+	// unnamed is the episodes with no name of their own in the Library.
+	unnamed map[int64]bool
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
+	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache), unnamed: map[int64]bool{}}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -118,6 +120,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.refs = append(bt.refs, mediafiles.RefOf(it)); it.Name != nil {
 			bt.names = append(bt.names, *it.Name)
 		}
+		bt.unnamed[it.ID] = it.Name == nil || releasename.SourceForm(*it.Name).Plain == ""
 	}
 	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", bt.main)
 	if err != nil {
@@ -260,8 +263,11 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	}
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = bt.t.ID, bt.t.Name, bt.t.Kind, m.Title.Year
 	f.Guess.VersionID, f.Guess.Confidence = bt.main, confidence(m.Conf)
-	noteSplit(f, bt)
 	item := bt.movie.ID
+	if bt.t.Kind == "movie" {
+		noteBonus(f, bt.names) // before noteSplit, which opens the file
+	}
+	noteSplit(f, bt)
 	if bt.t.Kind == "show" {
 		item = 0
 		if mediafiles.SeasonsDiffer(ctx, db, bt.t.ID) != 0 {
@@ -281,6 +287,9 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if len(found) == 0 {
 			f.Guess.Detail = why
 			return nil
+		}
+		if !bt.unnamed[found[0].ItemID] {
+			noteBonus(f, bt.names)
 		}
 		season, episode := found[0].Season, found[0].Episode
 		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID

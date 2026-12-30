@@ -242,6 +242,8 @@ An episode file with no show in its name, like `s01e04_Pilot.avi`, takes the sho
 
 A video without a file extension can be imported when its Matroska, WebM or MP4 header identifies a video track. For an episode with a scrambled file name, automatic import can use the release or folder name when there is a single video and the name identifies one episode.
 
+A watched folder leaves some videos for you to import by hand. One is a bonus video by its name: `trailer`, `featurette`, `featurettes`, `extra`, `extras`, `bonus`, `interview`, `deleted` or `behindthescenes`, outside the names of the title and its episodes. **Import files by hand** notes it, and you can still pick it. An episode with no name in the Library is not judged by these words. A watched folder also leaves a clip too short to be the full video.
+
 Files are placed like automatic imports: a link when the file and the Library folder are on the same drive (no extra space used), otherwise a real copy. The original stays where it was.
 
 Type one full path per line, such as `/imports` or `D:\Imports`. Up to 32. A whole disk such as `/` or `C:\` is refused.
