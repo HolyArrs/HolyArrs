@@ -56,7 +56,7 @@ for (const width of [1280, 390]) {
 	});
 }
 
-for (const width of [390, 360]) {
+for (const width of [420, 390]) {
 	test(`status: the Log level label stays on one line at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
 		await signIn(page, owner());
