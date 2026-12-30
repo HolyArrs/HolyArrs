@@ -121,14 +121,8 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 		// The year fits this show; only another show of the same year is left.
 		dated := byName && p.Year.Value > 0 && t.Year > 0
 		if !read {
-			others := s.otherTitleRefs(ctx, t.ID)
-			shows = nil
-			for _, o := range others {
-				if o.Kind == "show" {
-					shows = append(shows, o)
-				}
-			}
-			if others == nil || t.HasSeasonNames() && !mediafiles.AddSeasonNames(ctx, s.Store.Read(), shows) {
+			shows = s.otherShowRefs(ctx, t.ID)
+			if shows == nil || t.HasSeasonNames() && !mediafiles.AddSeasonNames(ctx, s.Store.Read(), shows) {
 				failed = true
 				return doubt{}
 			}
