@@ -541,7 +541,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 		created = errors.Is(terr, os.ErrNotExist)
 		placedBy, fellBack = res.PlacedBy, res.FellBack
-		if item.Kind != "track" {
+		if item.Kind != "track" && old == nil { // a replacement brings them once recorded
 			im.placeSideFiles(ctx, "", []mediafiles.PlanStep{{SourceFile: src, TargetPath: target}}, []mediafiles.PlaceResult{res}, item.Kind == "episode", nil)
 		}
 		// The source goes only when this import made the target: a target
@@ -731,6 +731,9 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		dropReplaced(ctx, im.Store, rec.old.ID, replaced.Data, by)
 		if im.Store.AddEvent(ctx, replaced) == nil {
 			im.publish("event", replaced)
+		}
+		if item.Kind != "track" && filepath.Clean(target) != src { // the old video's subtitles are held now
+			im.placeSideFiles(ctx, "", []mediafiles.PlanStep{{SourceFile: src, TargetPath: target}}, []mediafiles.PlaceResult{{Outcome: "placed"}}, item.Kind == "episode", nil)
 		}
 		im.notifyReplaced(ctx, []ReplacedFile{{Root: lf.Path, Rel: rec.old.RelativePath, TitleID: titleID, Size: oldSize, Info: oldInfo}})
 		if rec.held != "" {

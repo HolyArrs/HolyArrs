@@ -664,6 +664,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			im.publish("event", e)
 		}
 		if !dryRun {
+			im.placeFreedSides(ctx, imp.FromPath, plan, imp.Result, false, nil) // the old video's subtitles are held now
 			im.notifyReplaced(ctx, []ReplacedFile{{Root: lf.Path, Rel: oldRel, TitleID: titleID, Size: oldSize, Info: oldInfo}})
 		}
 	}
