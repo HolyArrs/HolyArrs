@@ -95,6 +95,12 @@ func makeAvatar(raw []byte) ([]byte, error) {
 	return out.Bytes(), nil
 }
 
+// avatarHash is the short hash of a picture's bytes, for caching.
+func avatarHash(jpg []byte) string {
+	sum := sha256.Sum256(jpg)
+	return hex.EncodeToString(sum[:6])
+}
+
 func (a *Auth) putAvatar(w http.ResponseWriter, r *http.Request) {
 	who, _ := webserver.From(r.Context())
 	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, avatarMaxUpload))
@@ -116,8 +122,7 @@ func (a *Auth) putAvatar(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	sum := sha256.Sum256(jpg)
-	etag := hex.EncodeToString(sum[:6])
+	etag := avatarHash(jpg)
 	err = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
 		return putAvatar(r.Context(), tx, who.UserID, jpg, etag, database.FormatTime(a.now()))
 	})

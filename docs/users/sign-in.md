@@ -106,6 +106,15 @@ When someone signs in and the provider sends their email, HolyArrs fills it in u
 
 Many providers send the email only when HolyArrs asks for it. Allow the `email` scope for the HolyArrs client at your provider, then turn on **Ask for the email too**. Some providers, such as Authelia, turn down every single sign-on while that scope isn't allowed. People without a password can't sign in then: sign in with yours and turn the switch off again.
 
+### Profile pictures from single sign-on
+
+When someone signs in and the provider sends their picture (the `picture` claim), HolyArrs shows it as their profile picture. Each later sign-in brings the newest one.
+
+- A picture uploaded in **My account** is never replaced. **Remove** it to get the provider's at the next sign-in.
+- When you **Remove** the provider's picture, it stays out.
+- JPEG, PNG and WebP work, up to 5 MB. HolyArrs keeps its own copy.
+- HolyArrs reads the picture from where the provider says it is, such as Gravatar. A picture on your local network is read only when it is on the provider's own address, over the same port.
+
 ### Change the issuer or client id
 
 You type the secret again. Old links are removed and everyone who used single sign-on is signed out. They link again from **My account**. Turning single sign-on off also signs them out.

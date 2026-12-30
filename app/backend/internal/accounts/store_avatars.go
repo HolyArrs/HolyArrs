@@ -37,16 +37,43 @@ func AvatarURLs(ctx context.Context, q database.Lister) (map[int64]*string, erro
 	return out, rows.Err()
 }
 
-// putAvatar stores a person's picture, or replaces it.
+// putAvatar stores the picture a person uploaded, or replaces theirs.
 func putAvatar(ctx context.Context, q conn, userID int64, jpg []byte, etag, at string) error {
-	_, err := q.ExecContext(ctx, `INSERT INTO user_avatars(user_id, jpeg, etag, updated_at) VALUES (?, ?, ?, ?)
-			ON CONFLICT(user_id) DO UPDATE SET jpeg = excluded.jpeg, etag = excluded.etag, updated_at = excluded.updated_at`,
-		userID, jpg, etag, at)
+	if err := storeAvatar(ctx, q, userID, jpg, etag, at, false); err != nil {
+		return err
+	}
+	_, err := q.ExecContext(ctx, "UPDATE users SET avatar_cleared = 0 WHERE id = ?", userID)
 	return err
 }
 
-// deleteAvatarOf removes a person's picture.
+// putSSOAvatar stores the picture single sign-on brought.
+func putSSOAvatar(ctx context.Context, q conn, userID int64, jpg []byte, etag, at string) error {
+	return storeAvatar(ctx, q, userID, jpg, etag, at, true)
+}
+
+func storeAvatar(ctx context.Context, q conn, userID int64, jpg []byte, etag, at string, fromSSO bool) error {
+	_, err := q.ExecContext(ctx, `INSERT INTO user_avatars(user_id, jpeg, etag, updated_at, from_sso) VALUES (?, ?, ?, ?, ?)
+			ON CONFLICT(user_id) DO UPDATE SET jpeg = excluded.jpeg, etag = excluded.etag, updated_at = excluded.updated_at, from_sso = excluded.from_sso`,
+		userID, jpg, etag, at, fromSSO)
+	return err
+}
+
+// takesSSOAvatar says whether single sign-on may set a person's picture: not
+// over one they uploaded, and not after they took the provider's out.
+func takesSSOAvatar(ctx context.Context, q conn, userID int64) (bool, error) {
+	var ok bool
+	err := q.QueryRowContext(ctx, `SELECT avatar_cleared = 0 AND NOT EXISTS (SELECT 1 FROM user_avatars WHERE user_id = users.id AND from_sso = 0)
+		FROM users WHERE id = ?`, userID).Scan(&ok)
+	return ok, err
+}
+
+// deleteAvatarOf removes a person's picture. One from single sign-on stays
+// out; after an uploaded one, the provider's may come.
 func deleteAvatarOf(ctx context.Context, q conn, userID int64) error {
+	if _, err := q.ExecContext(ctx, `UPDATE users SET avatar_cleared = 1
+		WHERE id = ? AND EXISTS (SELECT 1 FROM user_avatars WHERE user_id = users.id AND from_sso = 1)`, userID); err != nil {
+		return err
+	}
 	_, err := q.ExecContext(ctx, "DELETE FROM user_avatars WHERE user_id = ?", userID)
 	return err
 }

@@ -158,7 +158,7 @@ The owner turns this on under **Settings > Sign-in**. An admin without two-facto
 
 ### Profile picture
 
-Anyone can set one in **My account > Profile picture**: JPEG, PNG or WebP, up to 5 MB. HolyArrs crops the middle square to 256 by 256 pixels. **Remove** goes back to coloured initials.
+Anyone can set one in **My account > Profile picture**: JPEG, PNG or WebP, up to 5 MB. HolyArrs crops the middle square to 256 by 256 pixels. **Remove** goes back to coloured initials. People who use single sign-on can [get theirs from the provider](sign-in.md#profile-pictures-from-single-sign-on).
 
 ## If it does not work
 

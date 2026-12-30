@@ -1,6 +1,7 @@
 package accounts
 
 import (
+	"cmp"
 	"context"
 	"crypto/sha256"
 	"crypto/subtle"
@@ -57,6 +58,7 @@ type oidcRuntime struct {
 	issuer   *url.URL
 	redirect *url.URL
 	client   *http.Client
+	pictures *http.Client // people's pictures, which may be on other hosts
 	oauth    *oauth2.Config
 	verifier *oidc.IDTokenVerifier
 	userinfo string // same-origin userinfo endpoint, asked only when the ID token has no name
@@ -90,6 +92,7 @@ type oidcClaims struct {
 	authTime time.Time // the provider's auth_time; zero when it sent none
 	role     string    // role from groups; "" leaves the role alone
 	email    string    // for messages, never to find an account; "" for none that counts
+	picture  string    // address of their picture; "" for none
 }
 
 type oidcResult struct {
@@ -109,7 +112,7 @@ func newOIDCRuntime(opt OIDCOptions) (*oidcRuntime, error) {
 	client := newOIDCHTTPClient(opt, issuer)
 	ctx, cancel := context.WithCancel(oidc.ClientContext(context.Background(), client))
 	r := &oidcRuntime{
-		opt: opt, issuer: issuer, redirect: redirect, client: client, ctx: ctx, cancel: cancel,
+		opt: opt, issuer: issuer, redirect: redirect, client: client, pictures: newSSOPictureClient(opt, issuer), ctx: ctx, cancel: cancel,
 		provider: make(chan struct{}, 4), flows: map[string]oidcTransaction{}, results: map[string]oidcResult{},
 	}
 	return r, nil
@@ -308,6 +311,7 @@ func (r *oidcRuntime) close() {
 	}
 	r.cancel()
 	r.client.CloseIdleConnections()
+	r.pictures.CloseIdleConnections()
 }
 
 func (r *oidcRuntime) begin(ctx context.Context, now time.Time, ip string, userID int64, family string, fresh bool) (string, string, error) {
@@ -433,6 +437,7 @@ func (r *oidcRuntime) exchange(ctx context.Context, code string, tx oidcTransact
 	if !hasEmail {
 		email = ssoEmail(info)
 	}
+	picture := cmp.Or(ssoPicture(r.issuer, all), ssoPicture(r.issuer, info))
 	if !ssoText(display, 200) {
 		display = userInfoName(info)
 	}
@@ -451,7 +456,7 @@ func (r *oidcRuntime) exchange(ctx context.Context, code string, tx oidcTransact
 	if extra.AuthTime > 0 {
 		at = time.Unix(extra.AuthTime, 0)
 	}
-	return oidcClaims{subject: id.Subject, display: display, authTime: at, role: role, email: email}, nil
+	return oidcClaims{subject: id.Subject, display: display, authTime: at, role: role, email: email, picture: picture}, nil
 }
 
 // userInfo asks the userinfo endpoint for what the ID token lacks: a name or
@@ -746,6 +751,7 @@ func (a *Auth) oidcFinish(w http.ResponseWriter, r *http.Request, linking bool) 
 			return
 		}
 		a.keepSSOEmail(r.Context(), result.userID, result.email)
+		a.keepSSOPicture(r.Context(), o, result.userID, result.picture)
 		writeJSON(w, http.StatusOK, map[string]bool{"linked": true})
 		a.ssoPassed(r)
 		return
@@ -757,6 +763,7 @@ func (a *Auth) oidcFinish(w http.ResponseWriter, r *http.Request, linking bool) 
 		return
 	}
 	a.keepSSOEmail(r.Context(), id, result.email)
+	a.keepSSOPicture(r.Context(), o, id, result.picture)
 	a.ssoPassed(r)
 	if !result.freshAt.IsZero() {
 		r = r.WithContext(withOutsideProof(r.Context(), result.freshAt))
