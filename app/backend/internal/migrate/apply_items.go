@@ -125,6 +125,9 @@ func (r *run) downloader(it Item) (string, string) {
 		if added := r.fillKey(it.Key, have.ID); added != "" {
 			unseen += "; " + added
 		}
+		if kept := r.keepFinished(d, have.ID); kept != "" {
+			unseen += "; " + kept
+		}
 		if filled := r.fillEmptyMaps(it.Key, d, maps); filled != "" {
 			return ResAlready, "a Downloader at this address is here; " + filled + unseen
 		}
@@ -154,6 +157,9 @@ func (r *run) downloader(it Item) (string, string) {
 	if secret != "" {
 		what += "; keeps the " + keptSecretWord(c) + " you typed to read it"
 	}
+	if d.KeepFinished {
+		what += "; finished downloads stay in it after import"
+	}
 	what += unseen
 	if r.dry {
 		return ResCreate, what
@@ -166,7 +172,7 @@ func (r *run) downloader(it Item) (string, string) {
 	// category, remove what it imported), as a Downloader added here may.
 	row := domain.Downloader{Name: name, Adapter: d.Adapter, Protocol: proto, URL: d.URL, Category: mainCat, Priority: d.Priority,
 		CategoryShows: d.CategoryShows, CategoryMovies: d.CategoryMovies, CategoryMusic: d.CategoryMusic, CategoriesImported: cats,
-		PathMap: maps, AfterImport: "leave", State: "disabled", Username: d.Username, ClearFinished: true, Writable: true}
+		PathMap: maps, AfterImport: "leave", State: "disabled", Username: d.Username, ClearFinished: !d.KeepFinished, Writable: true}
 	// an address on this machine or the local network is where the old
 	// app reached it, so it may be reached there once resumed.
 	local, _ := sources.BridgeIsLocal(r.ctx, d.URL)

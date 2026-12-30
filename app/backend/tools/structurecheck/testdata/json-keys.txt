@@ -1169,6 +1169,7 @@ keep
 keep_audio
 keep_complete
 keep_edition
+keep_finished
 keep_newest
 keep_specials
 keep_up_to_date

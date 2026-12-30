@@ -341,6 +341,7 @@
             "category_music": "s",
             "priority": 7,
             "needs_input": true,
+            "keep_finished": true,
             "path_map": [
               {
                 "theirs": "s",

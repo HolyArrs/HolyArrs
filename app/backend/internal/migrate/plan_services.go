@@ -329,6 +329,10 @@ func (b *builder) downloaders(s *Snapshot) {
 		case Lidarr:
 			dp.CategoryMusic = clean64(setStr(d.Settings, "musicCategory"))
 		}
+		// Only Usenet: a torrent stays after its import either way.
+		if v := d.Settings["link.removecompleteddownloads"]; v != nil && (adapter == "sabnzbd" || adapter == "nzbget") {
+			dp.KeepFinished = !boolean(v)
+		}
 		b.mergeDownloader(dp) // a client another app brought keeps this app's category too
 		b.addDownloader(s.Kind, from, d.Name, dp, d.Tags)
 		if adapter == "aria2" && setStr(d.Settings, "directory") != "" {
@@ -358,7 +362,7 @@ func (b *builder) downloaders(s *Snapshot) {
 }
 
 // mergeDownloader adds d's kind categories to the same client already in the
-// plan from another app.
+// plan from another app. When one app left finished jobs there, they stay.
 func (b *builder) mergeDownloader(d *DownloaderPlan) {
 	g := b.items[GroupDownloaders]
 	if g == nil {
@@ -375,6 +379,7 @@ func (b *builder) mergeDownloader(d *DownloaderPlan) {
 				*f[0] = *f[1]
 			}
 		}
+		have.KeepFinished = have.KeepFinished || d.KeepFinished
 		return
 	}
 }
