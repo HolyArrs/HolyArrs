@@ -80,7 +80,7 @@ func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, g domain.See
 
 // pushSeedGoal hands a new torrent its Source's goal, so the client stops
 // seeding there. qBittorrent and Transmission take it here (qBittorrent also on
-// add); Deluge takes the ratio on add.
+// add); Deluge takes the ratio on add, aria2 both.
 func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d domain.Download) {
 	if (dr.Adapter != "qbittorrent" && dr.Adapter != "transmission") || d.ExternalID == "" || readOnlyFor(dr) {
 		return
