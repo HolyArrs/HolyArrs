@@ -73,8 +73,8 @@ func (s *Searcher) shareDiscography(ctx context.Context, by domain.Actor, jobID 
 		}
 		f.taken = true
 		all := []found{f}
-		_, vs := s.judgeAlbum(ctx, set, all, false, false, rules)
-		if !vs[0].Passed || vs[0].PolicyHold {
+		_, vs, err := s.judgeAlbum(ctx, set, all, false, false, rules)
+		if err != nil || !vs[0].Passed || vs[0].PolicyHold {
 			continue
 		}
 		// It is being sent now, so no wait applies.
