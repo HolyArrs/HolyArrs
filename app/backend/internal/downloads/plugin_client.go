@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"fmt"
@@ -182,3 +183,22 @@ func ServedError(err error) error {
 // ServedDown marks err as the Downloader not answering: the plugin that serves
 // it is stopped or too slow.
 func ServedDown(err error) error { return servedError{err, errDownloaderUnavailable} }
+
+// ServedTrackers are a plugin's trackers as the Trackers tab may show them.
+// Every field that is free text is read as if it held the owner's passkey: the
+// plugin should have left it out, and HolyArrs does not count on that.
+func ServedTrackers(ts []Tracker) []Tracker {
+	out := make([]Tracker, 0, len(ts))
+	for _, t := range ts {
+		row := Tracker{URL: trackerHost(t.URL), Tier: t.Tier, Message: redactURLs(t.Message), Seeds: max(-1, t.Seeds), Peers: max(-1, t.Peers),
+			NextCheck: max(0, t.NextCheck), Ref: trackerRef(cmp.Or(t.Ref, t.URL))}
+		switch t.Status {
+		case "working", "not_contacted", "not_working", "error", "unreachable", "disabled":
+			row.Status = t.Status
+		default:
+			row.Status = "not_contacted"
+		}
+		out = append(out, row)
+	}
+	return out
+}
