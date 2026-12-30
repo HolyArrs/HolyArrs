@@ -642,7 +642,7 @@
 			<ul class="never" aria-label={t('settings.outsideLists.never')}>
 				{#each never as n (n.id)}
 					<li data-testid="never-add">
-						<span class="grow never-name"><b>{n.name}</b> <span class="xs muted mono">{n.kind === 'show' ? t('settings.outsideLists.showDot') + ' ' : ''}tmdb:{n.ids.tmdb}</span>{#if n.reason}<span class="xs muted"> · {n.reason}</span>{/if}</span>
+						<span class="grow never-name"><b>{n.name}</b> <span class="xs muted mono">{n.kind === 'show' ? t('settings.outsideLists.showDot') + ' ' : ''}tmdb:{n.ids.tmdb}</span>{#if n.reason}<span class="xs muted">{' '}· {n.reason}</span>{/if}</span>
 						<Button type="button" aria-label={t('settings.outsideLists.takeOff', { name: n.name })} onclick={() => removeNever(n)}>{t('settings.outsideLists.remove')}</Button>
 					</li>
 				{/each}

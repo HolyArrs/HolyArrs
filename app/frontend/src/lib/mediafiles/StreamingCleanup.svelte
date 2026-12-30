@@ -67,7 +67,7 @@
 		<ul>
 			{#each check.found as x (x.id)}
 				<li data-testid="streaming-found">
-					<span class="what"><a href={to(`/library/${x.id}`)}><b>{x.name}</b></a>{#if x.year}<span class="muted"> ({x.year})</span>{/if}<br /><span class="xs muted">{t('settings.requests.cleanupOn', { service: x.service, size: bytes(x.bytes) })}</span></span>
+					<span class="what"><a href={to(`/library/${x.id}`)}><b>{x.name}</b></a>{#if x.year}<span class="muted">{' '}({x.year})</span>{/if}<br /><span class="xs muted">{t('settings.requests.cleanupOn', { service: x.service, size: bytes(x.bytes) })}</span></span>
 					<Button variant="destructive" type="button" onclick={() => remove(x)}>{t('settings.requests.cleanupRemove')}</Button>
 				</li>
 			{/each}
