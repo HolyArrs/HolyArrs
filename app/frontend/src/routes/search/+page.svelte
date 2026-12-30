@@ -752,6 +752,7 @@
 	.grid-sk { min-width: 0; }
 	.grid.plain-grid { margin-top: 16px; }
 	.results-sk { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+	@media (max-width: 767px) { .results:has(> :global(.ui-shelf)), .results-sk { gap: 12px; } }
 	.mood-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px; } .mood-head p { margin: 0; }
 	.mood { display: flex; flex-direction: column; gap: 16px; }
 	.muted { color: var(--text-muted); }
