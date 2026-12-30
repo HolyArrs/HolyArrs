@@ -194,7 +194,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	all := dedupe(fs)
 	rules := s.musicRules(ctx)
 	judged := func(l []found) []mediafiles.Verdict {
-		_, v, _ := s.judgeAlbum(ctx, set, l, hand, skipGate, rules) // only for the seeder check; an error ends the search below
+		_, v, _ := s.judgeAlbum(ctx, set, l, hand, skipGate, rules) // only for the seeder check; the list is read again below
 		return v
 	}
 	s.realSeeders(ctx, all, judged)
