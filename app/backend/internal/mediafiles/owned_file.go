@@ -20,7 +20,62 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time, audio tracks and stored group).
 func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) Current {
+	name = withMusicFileFormat(f, name, rules)
 	return currentOfJudged(JudgeName(name, f.MediaInfo), f, name, v, t, rules)
+}
+
+// musicFileFormat returns an unambiguous audio format tag from f's extension
+// or inspected audio_codec. Ambiguous containers (.m4a, .mka, .mp4) return ""
+// unless audio_codec identifies the codec.
+func musicFileFormat(f File) string {
+	switch strings.ToLower(path.Ext(f.RelativePath)) {
+	case ".flac":
+		return "FLAC"
+	case ".alac":
+		return "ALAC"
+	case ".wav":
+		return "WAV"
+	case ".aiff", ".aif":
+		return "AIFF"
+	case ".ape":
+		return "APE"
+	case ".wv":
+		return "WV"
+	case ".dsf", ".dff":
+		return "DSD"
+	case ".tak":
+		return "LOSSLESS"
+	case ".mp3":
+		return "MP3"
+	case ".opus":
+		return "OPUS"
+	case ".ogg":
+		return "OGG"
+	case ".aac":
+		return "AAC"
+	}
+	if ac, _ := f.MediaInfo["audio_codec"].(string); ac != "" {
+		switch strings.ToLower(ac) {
+		case "flac", "alac", "aac", "opus", "mp3", "vorbis":
+			return strings.ToUpper(ac)
+		}
+	}
+	return ""
+}
+
+// withMusicFileFormat appends a format tag from f when music rules apply and
+// name itself carries no recognizable music format.
+func withMusicFileFormat(f File, name string, rules PickRulesBody) string {
+	if !IsMusicRules(rules) {
+		return name
+	}
+	if StepFor(releasename.Parse(JudgeName(name, f.MediaInfo), releasename.Hints{Music: true})) != "" {
+		return name
+	}
+	if word := musicFileFormat(f); word != "" {
+		return name + " [" + word + "]"
+	}
+	return name
 }
 
 // currentOfJudged is CurrentOfOwnedFile with the name's JudgeName worked out.

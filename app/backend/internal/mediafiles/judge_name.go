@@ -180,6 +180,7 @@ func OwnedReachesGoodEnoughFor(name string, mediaInfo map[string]any, t Title, r
 // v. A file without the audio it is wanted for never is good enough
 // (meetsLanguage).
 func ownedReachesGoodEnough(name string, f File, v Version, t Title, rules PickRulesBody) bool {
+	name = withMusicFileFormat(f, name, rules)
 	mediaInfo := f.MediaInfo
 	judge := JudgeName(name, mediaInfo)
 	if !fileMeetsLanguage(judge, mediaInfo, v, t, rules) {
