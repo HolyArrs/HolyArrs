@@ -712,7 +712,15 @@ func linePlace(ctx context.Context, db querier, a domain.Ask, set Settings, opt 
 	return nil
 }
 
-// TurnDown says no to an ask, with a note for the people who asked.
+// adding says the ask was approved a moment ago and its title is still on
+// its way into the Library. An approval gives up about approveAddLimit after
+// it began, so a later ask is not held back.
+func (s *Service) adding(a domain.Ask) bool {
+	return a.State == domain.AskApproved && a.TitleID == nil && a.DecidedAt != nil && s.now().Sub(*a.DecidedAt) < approveAddLimit
+}
+
+// TurnDown says no to an ask, with a note for the people who asked. An ask
+// whose title is being added is left alone: the title would arrive anyway.
 func (s *Service) TurnDown(ctx context.Context, id int64, by Person, note string) (domain.Ask, error) {
 	note = strings.TrimSpace(note)
 	if len(note) > 500 {
@@ -721,6 +729,13 @@ func (s *Service) TurnDown(ctx context.Context, id int64, by Person, note string
 	now := s.now()
 	var a domain.Ask
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		cur, err := get(ctx, tx, id)
+		if err != nil {
+			return err
+		}
+		if s.adding(cur) {
+			return ErrAdding
+		}
 		// An approved ask whose title failed to add can still be turned down.
 		res, err := tx.Exec(turnDownSQL, id)
 		if err != nil {
