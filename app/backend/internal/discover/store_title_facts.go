@@ -229,18 +229,23 @@ func factsOf(ctx context.Context) *titleFacts {
 	return f
 }
 
-// titleNoDownloader returns the network ("usenet", "torrent" or a plugin's
-// own) a wanted Slot of the title could not be sent for because no Downloader
-// takes it, while that is still so; "" when none. The reason names it: "no
-// Usenet Downloader is set up" (sources.NoDownloader).
-func titleNoDownloader(ctx context.Context, q database.Querier, titleID int64) string {
-	var network string
-	if q.QueryRowContext(ctx, `SELECT network FROM (
+// noDownloaderSQL reads the network a title's wanted Slot has no Downloader
+// for, out of its reason: "no Usenet Downloader is set up"
+// (sources.NoDownloader). The + keeps SQLite off the state index, which would
+// walk every wanted Slot in the Library each time a title page opens.
+const noDownloaderSQL = `SELECT network FROM (
 			SELECT lower(replace(substr(s.last_reason, instr(s.last_reason, 'no ') + 3), ' Downloader is set up', '')) AS network
 			FROM slots s JOIN items i ON i.id = s.item_id
-			WHERE i.title_id = ? AND s.state = 'wanted' AND s.last_reason LIKE '%no % Downloader is set up')
+			WHERE i.title_id = ? AND +s.state = 'wanted' AND s.last_reason LIKE '%no % Downloader is set up')
 		WHERE NOT EXISTS (SELECT 1 FROM downloaders d WHERE d.removed = 0 AND d.protocol = network)
-		ORDER BY network LIMIT 1`, titleID).Scan(&network) != nil {
+		ORDER BY network LIMIT 1`
+
+// titleNoDownloader returns the network ("usenet", "torrent" or a plugin's
+// own) a wanted Slot of the title could not be sent for because no Downloader
+// takes it, while that is still so; "" when none.
+func titleNoDownloader(ctx context.Context, q database.Querier, titleID int64) string {
+	var network string
+	if q.QueryRowContext(ctx, noDownloaderSQL, titleID).Scan(&network) != nil {
 		return ""
 	}
 	return network

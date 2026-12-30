@@ -4,8 +4,8 @@ import { serverWords } from '#lib/core/i18n/server-words.ts';
 import type { AlertView, HealthCheck } from '../core/types.ts';
 import type { OutsideList } from '../requests/index.ts';
 import type { StageState } from './types.ts';
+import { checkName as checkParts } from './checks.ts';
 import { lastSeen, skipWords, type ScheduleRow } from './schedules.ts';
-import { downloaderFor } from './checks.ts';
 
 export type Tone = 'ok' | 'wait' | 'fail' | 'idle';
 export type GroupId = 'sources' | 'downloaders' | 'library' | 'media' | 'subtitles' | 'lists' | 'alerts' | 'metadata' | 'app' | 'jobs';
@@ -227,7 +227,7 @@ export function buildRows(i: StatusInput): StatusRow[] {
 			name: checkTitle(c),
 			tone,
 			word: tone === 'ok' ? t('health.word.working') : tone === 'wait' ? t('health.state.warning') : t('health.word.broken'),
-			reason: c.kind === 'config_folder' && c.state !== 'ok' ? t('health.check.configSteps') : c.kind === 'save_folder' && c.state !== 'ok' ? t('health.check.saveFolderWhy', { app: c.subject }) : c.kind === 'no_downloader' && c.state !== 'ok' ? noDownloaderWhy(c.subject) : c.kind === 'same_downloader' && c.state !== 'ok' ? sameDownloaderWhy(c) : c.key === 'backups:key' && c.state === 'ok' && c.message ? keyKitNote(c.message) : serverWords(c.message),
+			reason: c.kind === 'config_folder' && c.state !== 'ok' ? t('health.check.configSteps') : c.kind === 'save_folder' && c.state !== 'ok' ? t('health.check.saveFolderWhy', { app: c.subject }) : c.kind === 'no_downloader' && c.state !== 'ok' && (c.subject === 'usenet' || c.subject === 'torrent') ? t(c.subject === 'usenet' ? 'health.check.noUsenetDl' : 'health.check.noTorrentDl') : c.kind === 'same_downloader' && c.state !== 'ok' ? sameDownloaderWhy(c) : c.key === 'backups:key' && c.state === 'ok' && c.message ? keyKitNote(c.message) : serverWords(c.message),
 			at: c.checked_at || c.since,
 			fix: checkFix[c.kind] || undefined,
 			check: { kind: 'checks' },
@@ -319,13 +319,13 @@ export function stopped(r: Pick<StatusRow, 'word'>): boolean {
 	return r.word === t('health.job.turnedOff') || r.word === t('health.job.partOff') || r.word === t('health.job.safeMode');
 }
 
-const noDownloaderWhy = (network: string): string =>
-	network === 'usenet' ? t('health.check.noUsenetDl') : network === 'torrent' ? t('health.check.noTorrentDl') : t('health.check.noOtherDl', { network });
-
 // Avoids saying the same word twice, like "Backups Backups".
 function checkTitle(c: Pick<HealthCheck, 'kind' | 'subject'>): string {
 	const n = checkName[c.kind];
-	if (c.kind === 'no_downloader') return downloaderFor(c.subject);
+	if (c.kind === 'no_downloader') {
+		const d = checkParts(c.kind, c.subject);
+		return `${d.label} ${d.subject}`.trim();
+	}
 	if (!c.subject || c.subject === n || (c.kind === 'backups' && c.subject === 'Backups') || c.kind === 'waiting_downloads' || c.kind === 'clear_waiting' || c.kind.startsWith('config_')) return n;
 	return c.kind === 'update' ? c.subject : `${n} ${c.subject}`;
 }

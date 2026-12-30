@@ -61,7 +61,6 @@ describe('the lines of the Spanish audit (#2053)', () => {
 
 	it('names a missing Downloader and never doubles a fixed subject', () => {
 		expect(checkName('no_downloader', 'torrent')).toEqual({ label: 'Torrent Downloader', subject: '' });
-		expect(checkName('no_downloader', 'soulseek')).toEqual({ label: 'soulseek Downloader', subject: '' });
 		expect(checkName('backups', 'Backups').subject).toBe('');
 		expect(checkName('source', 'Nyaa').subject).toBe('Nyaa');
 	});

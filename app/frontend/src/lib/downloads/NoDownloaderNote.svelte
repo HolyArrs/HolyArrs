@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { protocolWord } from '#lib/core/format.ts';
 	import { to } from '#lib/core/paths.ts';
 	// Why a title's wanted copies are not sent: what the Sources find needs a kind of Downloader that is not set up.
 	let { kind, manage = true }: { kind?: string; manage?: boolean } = $props();
@@ -9,7 +10,7 @@
 {#if kind}
 	<p class="nodl" role="status" data-testid="no-downloader">
 		<Icon name="alert" size={15} />
-		<span>{kind === 'usenet' ? t('downloads.noDl.usenet') : kind === 'torrent' ? t('downloads.noDl.torrent') : t('downloads.noDl.other', { network: kind })}{#if manage}{' '}<a href={to('/settings/downloaders')}>{t('downloads.noDl.add')}</a>{/if}</span>
+		<span>{kind === 'usenet' ? t('downloads.noDl.usenet') : kind === 'torrent' ? t('downloads.noDl.torrent') : t('downloads.noDl.other', { network: protocolWord(kind) })}{#if manage}{' '}<a href={to('/settings/downloaders')}>{t('downloads.noDl.add')}</a>{/if}</span>
 	</p>
 {/if}
 

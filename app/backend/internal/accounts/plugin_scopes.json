@@ -508,6 +508,7 @@
   "GET /api/v1/data-packs/{id}/preview",
   "GET /api/v1/followed-groups",
   "GET /api/v1/followed-groups/releases",
+  "GET /api/v1/library/stats/watched/{server}/{account}/picture",
   "GET /api/v1/logs/download",
   "GET /api/v1/mcp",
   "GET /api/v1/media-servers/playback-sources",
