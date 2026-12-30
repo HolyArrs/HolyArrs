@@ -3,7 +3,10 @@
 // field names are the ones service_books.go reads; both change together.
 // Everything in it is made up.
 import { fakeInstallToken } from './ports.mjs';
-import { send, squash } from './http.mjs';
+import { send } from './http.mjs';
+
+/** Letters and digits of any script, without accents. @param {string} s */
+const squash = (s) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 
 /** A day counted from today, for books that are not out yet. @param {number} days */
 export const bookDay = (days) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
@@ -22,6 +25,7 @@ function isbn(n) {
  * @property {string} title
  * @property {string} [subtitle]
  * @property {Record<string, string>} [titles] the title in other languages
+ * @property {string} [language] en when left out
  * @property {string} overview
  * @property {string} [published]
  * @property {string[]} authors
@@ -42,7 +46,13 @@ const hour = 3_600_000;
 export const fakeAuthors = [
 	{ id: 'au-mara-ellwood', name: 'Mara Ellwood', sort_name: 'Ellwood, Mara', other_names: ['M. J. Ellwood'], born: '1971-04-12', color: '#7a5c48', ids: { openlibrary: 'OL900001A', goodreads: '900001' }, overview: 'Mara Ellwood grew up in a lighthouse keeper\'s cottage and writes about islands, tides and the people who stay.' },
 	{ id: 'au-tobias-renn', name: 'Tobias Renn', sort_name: 'Renn, Tobias', other_names: [], born: '1984', color: '#48617a', ids: { openlibrary: 'OL900002A' }, overview: 'Tobias Renn writes for the ear first. Several of his stories exist only as audiobooks.' },
-	{ id: 'au-ines-calloway', name: 'Ines Calloway', sort_name: 'Calloway, Ines', other_names: [], born: '1920', died: '1986-02', color: '#5a7a48', ids: {}, overview: '' }
+	{ id: 'au-ines-calloway', name: 'Ines Calloway', sort_name: 'Calloway, Ines', other_names: [], born: '1920', died: '1986-02', color: '#5a7a48', ids: {}, overview: '' },
+	// One word, a name in another script, and nine names on one cover.
+	{ id: 'au-quillon', name: 'Quillon', sort_name: 'Quillon', other_names: [], color: '#4a4a6a', ids: {}, overview: '' },
+	{ id: 'au-akari', name: '灯村 汐音', sort_name: '灯村 汐音', other_names: ['Akarimura Shione'], color: '#2f5a6b', ids: {}, overview: '' },
+	{ id: 'au-salma', name: 'سلمى المنارية', sort_name: 'سلمى المنارية', other_names: ['Salma al-Manariya'], color: '#6b5a2f', ids: {}, overview: '' },
+	...['Maximiliana Featherstonehaugh-Achterberg', 'Þórdís Ægisdóttir Brimnes', 'Ødger Søndervang', 'Zoë Lanternière-Dubosquet', 'Ezequiel Farolero Ibáñez', 'Wojciech Świetlikowski', 'Nnenna Tidebrook', 'Ann Oar']
+		.map((name, i) => ({ id: `au-crew-${i + 1}`, name, sort_name: name, other_names: [], color: '#5a5a5a', ids: {}, overview: '' }))
 ];
 
 export const fakeBookSeries = [
@@ -119,6 +129,34 @@ export const fakeBooks = [
 		id: 'bk-slow-orchard', title: 'The Slow Orchard', published: '1974-09', authors: ['au-ines-calloway'], genres: ['Classics'], color: '#4f6b2b', ids: {}, overview: 'Forty years of one family and one row of pear trees.', slow: 3,
 		editions: [{ id: 'ed-slow-orchard-ebook', format: 'ebook', published: '2011-09', publisher: 'Longshore', isbns: [isbn(190001)], pages: 344 }]
 	},
+	// A title longer than a file name may be, by nine authors.
+	{
+		id: 'bk-long-watch', title: `The Long Watch: Being a Full and Faithful Account of ${'the Lamps, the Tides, the Ferries and '.repeat(6)}the People of Harrow Point`, published: '2012-04-03',
+		authors: ['au-mara-ellwood', ...Array.from({ length: 8 }, (_, i) => `au-crew-${i + 1}`)], genres: ['Anthologies'], color: '#3a4f5f', ids: {}, overview: 'Everyone who ever kept the lamp writes one chapter.',
+		editions: [
+			{ id: 'ed-long-watch-ebook', format: 'ebook', published: '2012-04-03', publisher: 'Harrow & Finch', isbns: [isbn(200001)], pages: 1204 },
+			{ id: 'ed-long-watch-audio', format: 'audiobook', published: '2013-05-07', publisher: 'Finch Audio', asins: ['B0FAKE0020'], narrators: ['Imogen Vale', 'Oren Pike', 'Lucia Marsh'], length_ms: 41 * hour, production: 'full_cast' }
+		]
+	},
+	// Signs a folder name cannot hold, and an author of one word.
+	{
+		id: 'bk-either-or', title: 'Either/Or: Who Lit the Lamp?', published: '2010-10-10', authors: ['au-quillon'], genres: ['Mystery'], color: '#5f2b2b', ids: {}, overview: 'Two keepers, one match.',
+		editions: [{ id: 'ed-either-or-ebook', format: 'ebook', published: '2010-10-10', publisher: 'Longshore', isbns: [isbn(210001)], pages: 280 }]
+	},
+	// One book, not a collection.
+	{
+		id: 'bk-small-storms', title: 'A Small Collection of Storms', published: '2013-06-04', authors: ['au-quillon'], genres: ['Fiction'], color: '#3b4b6b', ids: {}, overview: 'She keeps them in jars.',
+		editions: [{ id: 'ed-small-storms-audio', format: 'audiobook', published: '2013-06-04', publisher: 'Longshore Audio', asins: ['B0FAKE0024'], narrators: ['Sefa Holt'], length_ms: 7.5 * hour, abridged: false }]
+	},
+	// Written in other scripts, one of them from right to left.
+	{
+		id: 'bk-night-market', title: '夜市の灯台守', titles: { en: 'The Lighthouse Keeper of the Night Market' }, language: 'ja', published: '2019-07-07', authors: ['au-akari'], genres: ['Fantasy'], color: '#6b2f5a', ids: {}, overview: '市場が閉まると、灯りがともる。',
+		editions: [{ id: 'ed-night-market-ebook', format: 'ebook', language: 'ja', published: '2019-07-07', publisher: '潮騒書房', isbns: [isbn(230001)], pages: 256 }]
+	},
+	{
+		id: 'bk-moon-well', title: 'بئر القمر: أين ذهب الماء؟', language: 'ar', published: '2017-01-15', authors: ['au-salma'], genres: ['Fantasy'], color: '#2f6b4a', ids: {}, overview: 'في كل ليلة ينزل القمر إلى البئر.',
+		editions: [{ id: 'ed-moon-well-ebook', format: 'ebook', language: 'ar', published: '2017-01-15', publisher: 'دار المنارة', isbns: [isbn(240001)], pages: 198 }]
+	},
 	// Listed, but the server has no details of it.
 	{ id: 'bk-lost-letters', title: 'The Lost Letters', published: '1979', authors: ['au-ines-calloway'], genres: [], color: '#777777', ids: {}, overview: '', missing: true, editions: [] }
 ];
@@ -138,7 +176,7 @@ const has = (b, format) => b.editions.some((e) => e.format === format);
 /** @param {FakeBook} b @param {string} [matched] */
 function row(b, matched) {
 	return {
-		id: b.id, title: b.title, ...(b.subtitle ? { subtitle: b.subtitle } : {}), authors: authorsOf(b), series: seriesOf(b), language: 'en', first_published: b.published,
+		id: b.id, title: b.title, ...(b.subtitle ? { subtitle: b.subtitle } : {}), authors: authorsOf(b), series: seriesOf(b), language: b.language ?? 'en', first_published: b.published,
 		cover: cover(b), ...(b.adult ? { adult: true } : {}), has_ebook: has(b, 'ebook'), has_audiobook: has(b, 'audiobook'), ...(matched ? { matched_edition: matched } : {})
 	};
 }
@@ -149,7 +187,7 @@ function details(b, lang) {
 	const preferred = (format) => (b.editions.find((e) => e.format === format && (e.language ?? 'en') === lang) ?? b.editions.find((e) => e.format === format))?.id;
 	return {
 		schema_version: 1, id: b.id, ...(b.mergedFrom ? { merged_from: b.mergedFrom } : {}), title: b.titles?.[lang] ?? b.title, ...(b.subtitle ? { subtitle: b.subtitle } : {}),
-		other_names: [b.title, ...Object.values(b.titles ?? {})], overview: b.overview, language: 'en', first_published: b.published, authors: authorsOf(b), series: seriesOf(b), genres: b.genres,
+		other_names: [b.title, ...Object.values(b.titles ?? {})], overview: b.overview, language: b.language ?? 'en', first_published: b.published, authors: authorsOf(b), series: seriesOf(b), genres: b.genres,
 		adult: b.adult ?? false, ids: b.ids, cover: cover(b), ...(b.rating ? { rating: { value: b.rating[0], max: 5, votes: b.rating[1] } } : {}),
 		preferred_ebook: preferred('ebook'), preferred_audiobook: preferred('audiobook'),
 		editions: b.editions.map((e) => ({ ...e, title: e.title ?? b.title, language: e.language ?? 'en', cover: cover(b, e.format === 'audiobook') })), editions_complete: true
@@ -203,6 +241,28 @@ function servePicture(res, kind, id, width) {
 	res.end(webp(width, square ? width : width * 1.5, found.color));
 }
 
+/** The book questions since the last clear, as path and query. @type {string[]} */
+let asked = [];
+
+/**
+ * bookControls answers the tests' own calls under /lab/ on the fake metadata server:
+ * /lab/books/date?id=ID&published=DATE moves the date of an edition or of a book (left out: no date is known);
+ * /lab/books/asked lists the book questions, and with ?clear=1 forgets them after.
+ * @param {import('node:http').ServerResponse} res @param {URL} url
+ */
+export function bookControls(res, url) {
+	if (url.pathname === '/lab/books/asked') {
+		const all = asked;
+		if (url.searchParams.has('clear')) asked = [];
+		return send(res, 200, all);
+	}
+	const id = url.searchParams.get('id');
+	const found = url.pathname === '/lab/books/date' && (fakeBooks.find((b) => b.id === id) ?? fakeBooks.flatMap((b) => b.editions).find((e) => e.id === id));
+	if (!found) return send(res, 404, { error: 'no such book or edition' });
+	found.published = url.searchParams.get('published') || undefined;
+	send(res, 200, { id, published: found.published });
+}
+
 /** How often each slow book was asked for. @type {Map<string, number>} */
 const slowAsks = new Map();
 
@@ -227,6 +287,7 @@ export function fakeBooksServe(req, res, url) {
 	const img = url.pathname.match(/^\/v1\/img\/([a-z-]+)\/([A-Za-z0-9-]+)\/(250|500|1000)\.webp$/);
 	if (img) return servePicture(res, img[1], img[2], Number(img[3]));
 	if (req.headers.authorization !== `Bearer ${fakeInstallToken}`) return send(res, 401, { error: { code: 'unauthorized', retry_after_seconds: 0 } });
+	asked.push(url.pathname + url.search);
 	const lang = (q.get('lang') ?? 'en').split('-')[0];
 	const path = url.pathname.slice('/v1/books/'.length).split('/').map(decodeURIComponent);
 	const words = squash(q.get('q') ?? '');
