@@ -652,6 +652,8 @@ type Importer struct {
 	// its folder. Nil never moves.
 	MayMove func(d domain.Downloader) bool
 
+	byHandRun string // the page's name for this import by hand, see tellByHand
+
 	runs sync.Map
 
 	cutOff *[]string // see SweepCutOff

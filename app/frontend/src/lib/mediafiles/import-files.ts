@@ -1,6 +1,6 @@
 // Types and rules for importing files by hand into the Library.
 import { episodeCode as code } from '../core/episodes.ts';
-import { t } from '../core/i18n/i18n.svelte.ts';
+import { appLocale, t } from '../core/i18n/i18n.svelte.ts';
 import { serverWords } from '../core/i18n/server-words.ts';
 
 export interface ByHandGuess {
@@ -53,6 +53,14 @@ export interface ByHandResult {
 	slot_id?: number;
 	file_id?: number;
 	error?: string;
+}
+
+/** One live message about a running import: `done` files of the request are through, `path` is the one it works on. */
+export interface ByHandProgress {
+	run: string;
+	done: number;
+	path?: string;
+	result?: ByHandResult;
 }
 
 export interface Pick {
@@ -227,6 +235,27 @@ export function resultLine(r: ByHandResult): string {
 		return r.error ? `${how}. ${serverWords(r.error)}` : how;
 	}
 	return t('mediafiles.byHand.outcome', { outcome: r.outcome === 'failed' ? t('mediafiles.byHand.failed') : t('mediafiles.byHand.notImported'), why: r.error ? serverWords(r.error) : t('mediafiles.byHand.noReason') });
+}
+
+// A name for one import, so a page follows its own and no other tab's.
+export function byHandRun(): string {
+	return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+// How far an import is: `done` of `total` files are through, `path` is the one being worked on.
+export type Through = { done: number; total: number; path: string };
+
+// Moves on with a message about a part that has `before` files ahead of it. Messages can come late
+// (a hidden tab gets them when it is shown again): one from behind changes nothing.
+export function stepThrough(now: Through | null, m: ByHandProgress, before: number): Through | null {
+	if (!now || before + m.done < now.done) return now;
+	return { ...now, done: before + m.done, path: m.path ?? '' };
+}
+
+// "Importing 12 of 105": the file being worked on counts, and the last one stays at the total.
+export function throughLine(done: number, total: number): string {
+	const n = (v: number) => v.toLocaleString(appLocale());
+	return t('library.byHand.through', { n: n(Math.min(done + 1, total)), total: n(total) });
 }
 
 // How Import places the files: copy keeps the original (a link when the

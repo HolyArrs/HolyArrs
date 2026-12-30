@@ -244,6 +244,8 @@ A video without a file extension can be imported when its Matroska, WebM or MP4 
 
 Files are placed like automatic imports: a link when the file and the Library folder are on the same drive (no extra space used), otherwise a real copy. The original stays where it was.
 
+While an import runs, the page shows how many files are through and which one it is working on. Each file's result appears as soon as that file is done, so you can see what was imported if the import stops partway.
+
 Type one full path per line, such as `/imports` or `D:\Imports`. Up to 32. A whole disk such as `/` or `C:\` is refused.
 
 Only the owner, or an admin signed in with a password, can change the list. An API key also needs the admin scope (**Everything you may do** when you make it). Others see **Owner and admins only**.

@@ -100,6 +100,8 @@
 	"library.byHand.ticked": "{n} ticked",
 	"library.byHand.importOne": "Import 1 file",
 	"library.byHand.importMany": "Import {n} files",
+	"library.byHand.through": "Importing {n} of {total}",
+	"library.byHand.importingNow": "Importing this file",
 	"library.byHand.nothingMoves": "Nothing moves until you press Import.",
 	"library.missingSubs.title": "Missing subtitles",
 	"library.missingSubs.count": "{n} missing",

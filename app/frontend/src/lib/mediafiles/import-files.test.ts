@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import en from '../core/i18n/messages/en/server-lines.json';
 import { lang } from '../core/i18n/i18n.svelte.ts';
-import { blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, type ByHandFile } from './import-files.ts';
+import { blocker, byHandRun, stepThrough, throughLine, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, type ByHandFile } from './import-files.ts';
 
 const show = (over: Partial<ByHandFile> = {}): ByHandFile => ({
 	path: '/dl/a/Copper.Valley.S01E02.mkv',
@@ -19,6 +19,26 @@ afterEach(() => {
 });
 
 describe('import files by hand', () => {
+	it('counts the file being worked on, and never past the total', () => {
+		expect(throughLine(0, 105)).toBe('Importing 1 of 105');
+		expect(throughLine(11, 105)).toBe('Importing 12 of 105');
+		expect(throughLine(105, 105)).toBe('Importing 105 of 105');
+	});
+	it('moves on with each message, over parts, and never back for a late one', () => {
+		const start = { done: 249, total: 300, path: '/a/249' };
+		expect(stepThrough(start, { run: 'one', done: 250 }, 0)).toEqual({ done: 250, total: 300, path: '' });
+		const second = stepThrough({ done: 250, total: 300, path: '' }, { run: 'two', done: 3, path: '/a/253' }, 250);
+		expect(second).toEqual({ done: 253, total: 300, path: '/a/253' });
+		// The first part's messages, sent again once a hidden tab is shown.
+		expect(stepThrough(second, { run: 'one', done: 12, path: '/a/12' }, 0)).toBe(second);
+		expect(stepThrough(second, { run: 'one', done: 250 }, 0)).toBe(second);
+		expect(stepThrough(null, { run: 'two', done: 4 }, 250)).toBeNull();
+	});
+	it('names each import apart, short enough for the server', () => {
+		const names = new Set(Array.from({ length: 200 }, byHandRun));
+		expect(names.size).toBe(200);
+		for (const n of names) expect(n.length).toBeLessThanOrEqual(64);
+	});
 	it('starts from the guess', () => {
 		const p = startPick(show());
 		expect(pickLine(p)).toBe('Copper Valley (2025) · S01E02');

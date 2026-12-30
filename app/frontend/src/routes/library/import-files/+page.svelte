@@ -5,10 +5,12 @@
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
+	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
-	import { FolderPicker, LibraryToolPage, adoptParts, blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
+	import { FolderPicker, LibraryToolPage, adoptParts, blocker, byHandRun, stepThrough, throughLine, type ByHandProgress, type Through, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
+	import { live } from '#lib/core/live.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { bytes } from '#lib/core/format.ts';
 	import { stepLabel } from '#lib/downloads/index.ts';
@@ -18,7 +20,7 @@
 	import { appLocale, ltr, t as tr } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 
 	let path = $state('');
 	let scanning = $state(false);
@@ -28,6 +30,11 @@
 	let held = $state<Record<string, boolean>>({});
 	let results = $state<Record<string, ByHandResult>>({});
 	let importing = $state(false);
+	// How far the running import is, and the file it works on.
+	let through = $state<Through | null>(null);
+	// Stops following an import. After a failed request it goes on, since the server may still tell of files it placed.
+	let unfollow = () => {};
+	onDestroy(() => unfollow());
 	let error = $state('');
 	let picking = $state(false);
 	let mode = $state<ImportMode>('copy');
@@ -55,6 +62,7 @@
 
 	const files = $derived(scan?.files ?? []);
 	const items = $derived(itemsFor(files, picks, ticked, mode));
+	const asked = $derived(through?.total ?? items.length); // stays put while files get done
 	const seasons = $derived([...new Set(episodes.map((e) => e.season))].sort((a, b) => a - b));
 	const seasonEps = $derived(episodes.filter((e) => e.season === season));
 	const pickedTrack = $derived(tracks.find((x) => x.id === trackId));
@@ -74,6 +82,7 @@
 		if (!path.trim()) return;
 		scanning = true;
 		error = '';
+		unfollow();
 		results = {};
 		editFor = null;
 		try {
@@ -262,26 +271,46 @@
 		}
 		importing = true;
 		error = '';
-		const next = { ...results };
-		let n = 0;
+		const parts = adoptParts(items);
+		const total = items.length;
+		for (const x of items) delete results[x.path]; // a second try starts clean
+		const placed = new Set<string>();
+		const show = (x: ByHandResult) => {
+			results[x.path] = x;
+			if (x.outcome !== 'placed' || placed.has(x.path)) return;
+			placed.add(x.path);
+			ticked[x.path] = false;
+			const p = picks[x.path];
+			if (p) picks[x.path] = { ...p, has_file: true, replace: false };
+		};
+		const runs = new Map<string, number>(); // each part's name, and the files before it
+		let before = 0;
+		through = { done: 0, total, path: '' };
+		unfollow();
+		// The server tells of each file as it goes. The answer holds every result too, so a missed message loses nothing.
+		unfollow = live.on('manual_import', (d) => {
+			const m = d as ByHandProgress | null;
+			const first = m ? runs.get(m.run) : undefined;
+			if (!m || first === undefined) return;
+			if (m.result) show(m.result);
+			through = stepThrough(through, m, first);
+		});
 		try {
 			// Many files go in parts, so no request comes near the server's size limit.
-			for (const part of adoptParts(items)) {
-				const r = await api.post<{ results: ByHandResult[]; placed: number }>('/manual-import', { items: part });
-				for (const x of r.results) {
-					next[x.path] = x;
-					if (x.outcome === 'placed') {
-						ticked[x.path] = false;
-						const p = picks[x.path];
-						if (p) picks[x.path] = { ...p, has_file: true, replace: false };
-					}
-				}
-				n += r.placed;
+			for (const part of parts) {
+				const run = byHandRun();
+				runs.set(run, before);
+				const r = await api.post<{ results: ByHandResult[] }>('/manual-import', { items: part, run });
+				r.results.forEach(show);
+				before += part.length;
+				through = { done: before, total, path: '' };
 			}
+			unfollow();
 		} catch (err) {
 			error = message(err);
 		} finally {
-			results = next;
+			through = null;
+			const n = placed.size;
 			if (n || !error) toasts.push(tr(n === 1 ? 'library.byHand.importedOne' : 'library.byHand.importedMany', { n }), n ? 'ok' : 'info');
 			importing = false;
 		}
@@ -346,6 +375,7 @@
 								</label>
 							{/if}
 							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr('mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
+							{#if through?.path === f.path}<p class="xs muted" data-testid="importing-now">{tr('library.byHand.importingNow')}</p>{/if}
 							{#if done}
 								<p class="xs" class:ok-text={done.outcome === 'placed'} class:bad-text={done.outcome !== 'placed'} role="status">
 									{resultLine(done)}{#if done.title_id && done.outcome === 'placed'}{' · '}<a href={to(`/library/${done.title_id}`)}>{tr('mediafiles.poster.open')}</a>{/if}
@@ -434,10 +464,16 @@
 					<SegmentedControl label={tr('library.byHand.modeLabel')} bind:value={mode} testid="import-mode" options={[{ value: 'copy', label: tr('library.byHand.modeCopy') }, { value: 'move', label: tr('library.byHand.modeMove') }]} />
 				</div>
 				<p class="xs muted" data-testid="where-placed">{tr(mode === 'move' ? 'library.byHand.wherePlacedMove' : 'library.byHand.wherePlaced')}</p>
+				{#if through}
+					<div class="through" data-testid="import-through">
+						<ProgressBar value={(through.done / through.total) * 100} label={tr('library.import.progress')} />
+						<p class="xs muted">{throughLine(through.done, through.total)}</p>
+					</div>
+				{/if}
 				<div class="row end">
-					<span class="small muted">{tr('library.byHand.ticked', { n: items.length.toLocaleString(appLocale()) })}</span>
+					<span class="small muted">{tr('library.byHand.ticked', { n: asked.toLocaleString(appLocale()) })}</span>
 					<Button variant="primary" icon="download" onclick={doImport} disabled={!items.length || switching} busy={importing}>
-						{tr(items.length === 1 ? 'library.byHand.importOne' : 'library.byHand.importMany', { n: items.length.toLocaleString(appLocale()) })}
+						{tr(asked === 1 ? 'library.byHand.importOne' : 'library.byHand.importMany', { n: asked.toLocaleString(appLocale()) })}
 					</Button>
 				</div>
 			{/if}
@@ -478,6 +514,8 @@
 	.end { justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
 	.end.tight { margin-top: 0; }
 	.mode { margin-top: var(--s-4); max-width: 100%; }
+	.through { margin-top: var(--s-4); }
+	.through p { margin: var(--s-2) 0 0; font-variant-numeric: tabular-nums; }
 	.ok-text { color: var(--ok); }
 	.bad-text { color: var(--fail); }
 	@media (max-width: 600px) {
