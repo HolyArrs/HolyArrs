@@ -1,20 +1,27 @@
-// The quality part of a playback headline: the file's resolution and, unless the
-// video is known to be copied, the height it is sent at.
+// How a play's picture is written, the same in the headline and in Details.
 
-export type PlayQuality = { source_resolution?: string; output_height?: number; video_decision?: string };
+export type PlayQuality = { source_resolution?: string; output_height?: number; video_decision?: string; audio_decision?: string };
 
 /** Whether the video is sent as it is in the file. */
 function videoCopied(d: PlayQuality | undefined): boolean {
 	return ['copy', 'directplay', 'directstream'].includes(d?.video_decision?.toLowerCase() ?? '');
 }
 
-/** The sent height to show: none when the video is copied and the file's resolution is known. */
-export function sentHeight(d: PlayQuality | undefined): string {
-	if (!d?.output_height || (videoCopied(d) && d.source_resolution)) return '';
-	return d.output_height + 'p';
+/** Whether only the sound is re-encoded. */
+export function audioOnly(d: PlayQuality | undefined): boolean {
+	return videoCopied(d) && d?.audio_decision?.toLowerCase() === 'transcode';
 }
 
-/** "1080P → 720p" unless the video is known to be copied; then just "1080P". */
+/** The file's resolution: "1080p" (Plex may leave out the p), "4K", "SD". */
+function fileResolution(d: PlayQuality | undefined): string {
+	const res = d?.source_resolution ?? '';
+	return /^\d+p?$/i.test(res) ? parseInt(res) + 'p' : res.toUpperCase();
+}
+
+/** "1080p → 720p", or just the file's resolution when the video is copied or sent at the same size. */
 export function qualityLine(d: PlayQuality | undefined): string {
-	return [d?.source_resolution?.toUpperCase() ?? '', sentHeight(d)].filter(Boolean).join(' → ');
+	const file = fileResolution(d);
+	const sent = d?.output_height ? d.output_height + 'p' : '';
+	if (file && (videoCopied(d) || sent === (file === '4K' ? '2160p' : file))) return file;
+	return [file, sent].filter(Boolean).join(' → ');
 }
