@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // sourceGoal puts a seed goal on the Source of every Release.
@@ -271,5 +272,71 @@ func TestSeedCleanupHandPauseStays(t *testing.T) {
 				t.Fatalf("removed %v, want removed=%v", eng.removed, c.removed)
 			}
 		})
+	}
+}
+
+// Transmission and Deluge wait for the Indexer's goal too.
+func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
+	const ratio, days = `{"ratio":2}`, `{"minutes":4320}`
+	const full = 4320 * 60
+	cases := []struct {
+		name, adapter, goal string
+		job                 Job
+		removed, said       bool
+	}{
+		{"transmission ratio short", "transmission", ratio, Job{Detail: "0", Ratio: 1}, false, true},
+		{"transmission ratio unknown", "transmission", ratio, Job{Detail: "0"}, false, true},
+		{"transmission time short", "transmission", days, Job{Detail: "0", SeedingTime: full - 61}, false, true},
+		{"transmission time unknown", "transmission", days, Job{Detail: "0"}, false, true},
+		{"transmission ratio met", "transmission", ratio, Job{Detail: "0", Ratio: 2}, true, false},
+		{"transmission ratio cut to four decimals", "transmission", ratio, Job{Detail: "0", Ratio: 1.9999}, true, false},
+		{"transmission ratio a hair short, still seeding", "transmission", ratio, Job{Detail: "6", Ratio: 1.9999}, false, false},
+		{"transmission idle limit ends a moment early", "transmission", days, Job{Detail: "0", SeedingTime: full - 2}, true, false},
+		{"transmission time met while seeding", "transmission", days, Job{Detail: "6", SeedingTime: full}, true, false},
+		{"transmission seeding short of the goal", "transmission", ratio, Job{Detail: "6", Ratio: 1}, false, false},
+		{"deluge ratio short", "deluge", ratio, Job{Detail: "Paused", Ratio: 1.9999}, false, true},
+		{"deluge ratio unknown", "deluge", ratio, Job{Detail: "Paused"}, false, true},
+		{"deluge time short", "deluge", days, Job{Detail: "Paused", SeedingTime: full - 2}, false, true},
+		{"deluge ratio met", "deluge", ratio, Job{Detail: "Paused", Ratio: 2}, true, false},
+		{"deluge time met while seeding", "deluge", days, Job{Detail: "Seeding", SeedingTime: full}, true, false},
+		{"qbittorrent keeps quiet", "qbittorrent", ratio, Job{Detail: "stoppedUP", Ratio: 1}, false, false},
+		{"transmission, no goal on the Indexer", "transmission", `{}`, Job{Detail: "0"}, true, false},
+		{"deluge, no goal on the Indexer", "deluge", `{}`, Job{Detail: "Paused"}, true, false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			w, m, id, eng := seededDownload(t, c.adapter, `{}`, c.job)
+			sourceGoal(t, w, c.goal)
+			m.cleanSeeded(context.Background())
+			m.cleanSeeded(context.Background())
+			if (len(eng.removed) > 0) != c.removed {
+				t.Fatalf("removed %v, want removed=%v", eng.removed, c.removed)
+			}
+			want := 0
+			if c.said {
+				want = 1
+			}
+			if n := countEvents(t, w, "download_seed_goal", id); n != want {
+				t.Fatalf("%d History lines, want %d", n, want)
+			}
+		})
+	}
+}
+
+// A season pack waits for the Indexer's pack goal.
+func TestSeedCleanupIndexerPackGoalOnDeluge(t *testing.T) {
+	for _, c := range []struct {
+		ratio   float64
+		removed bool
+	}{{1.5, false}, {3, true}} {
+		w, m, _, eng := seededDownload(t, "deluge", `{}`, Job{Detail: "Paused", Ratio: c.ratio})
+		if err := execSQL(w, `UPDATE releases SET parsed = '{"kind":{"value":"`+releasename.KindSeasonPack+`"}}'`); err != nil {
+			t.Fatal(err)
+		}
+		sourceGoal(t, w, `{"ratio":1,"pack_ratio":3}`)
+		m.cleanSeeded(context.Background())
+		if (len(eng.removed) == 1) != c.removed {
+			t.Fatalf("ratio %v: removed %v", c.ratio, eng.removed)
+		}
 	}
 }

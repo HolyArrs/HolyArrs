@@ -158,7 +158,7 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 Torrent Downloaders only, and off by default. When it is on, HolyArrs removes a torrent it sent once the import is done and seeding is over. Seeding is over when the torrent app stops seeding it on its own. With qBittorrent and rTorrent you can also set a ratio goal or a seeding time goal; whichever comes first counts. An unknown ratio or seeding time never counts.
 
-An Indexer can have its own seeding goal (see [Indexers](sources.md)). A torrent from that Indexer uses the Indexer's goal instead of the Downloader's, and qBittorrent gets it when HolyArrs sends the torrent.
+An Indexer can have its own seeding goal (see [Indexers](sources.md)). A torrent from that Indexer uses the Indexer's goal instead of the Downloader's, and qBittorrent gets it when HolyArrs sends the torrent. With Transmission and Deluge, HolyArrs also waits for the Indexer's goal: a torrent they stop before it stays, and History says so.
 
 With no goal on the Indexer or the Downloader, a stopped qBittorrent torrent counts as seeded only once it reached one of its share limits in qBittorrent (its own, or qBittorrent's for all torrents). A torrent you pause yourself stays.
 

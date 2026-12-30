@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -19,6 +20,7 @@ import (
 // Downloader once seeding is done, when the Downloader is set to do that (off
 // by default). Seeding is done when the client stopped the torrent itself, or
 // when the Downloader's ratio or time goal is met (qBittorrent and rTorrent).
+// An Indexer's goal is waited for on Transmission and Deluge too.
 // The download files go too only when asked and only when that is safe.
 
 var (
@@ -39,6 +41,11 @@ type SeedingChoice struct {
 
 // seedGoalAdapters can report a torrent's ratio and seeding time reliably.
 var seedGoalAdapters = map[string]bool{"qbittorrent": true, "rtorrent": true}
+
+// indexerGoalAdapters report them too, but are only held to an Indexer's goal,
+// which they also get when the torrent is sent. A Downloader's own goal is
+// refused for them.
+var indexerGoalAdapters = map[string]bool{"transmission": true, "deluge": true}
 
 // applySeeding checks c and stores it on d.
 func applySeeding(c SeedingChoice, d *domain.Downloader) error {
@@ -132,12 +139,14 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				continue
 			}
 			g := dr.SeedGoal
-			if sg := sourceSeedGoal(ctx, m.Store.Read(), d); sg != nil {
+			sg := sourceSeedGoal(ctx, m.Store.Read(), d)
+			if sg != nil {
 				g = *sg
 			}
+			indexer := sg != nil
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
-			if !hasSeedGoal(dr, g) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
+			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
 				if !globalRead {
 					globalRead = true
 					global = m.globalLimitsOf(ctx, dr)
@@ -146,11 +155,25 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 					continue
 				}
 			}
-			if why := seedingDoneGoal(dr, g, j); why != "" {
+			if why := seedingDoneGoal(dr, g, indexer, j); why != "" {
 				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
+			} else if indexerGoalAdapters[dr.Adapter] && hasSeedGoal(dr, g, indexer) && clientStopped(dr.Adapter, j) {
+				m.saySeedGoalWaits(ctx, dr, d)
 			}
 		}
 	}
+}
+
+// saySeedGoalWaits says once in History why a stopped torrent is still there.
+func (m *Manager) saySeedGoalWaits(ctx context.Context, dr domain.Downloader, d domain.Download) {
+	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand"
+	evs, _, err := m.Store.Events(ctx, database.EventFilter{Kinds: []string{"download_seed_goal"}, Limit: 500})
+	if err != nil || slices.ContainsFunc(evs, func(e database.Event) bool {
+		return e.DownloadID != nil && *e.DownloadID == d.ID && e.Summary == said
+	}) {
+		return
+	}
+	m.event(ctx, &d, "download_seed_goal", said)
 }
 
 func byDownloader(list []domain.Download) map[int64][]domain.Download {
@@ -207,33 +230,47 @@ func packStillOpen(d domain.Download) bool {
 // seedingDone says why seeding of j is done, or "" while it is not. An errored
 // torrent is never done.
 func seedingDone(dr domain.Downloader, j Job) string {
-	return seedingDoneGoal(dr, dr.SeedGoal, j)
+	return seedingDoneGoal(dr, dr.SeedGoal, false, j)
+}
+
+// checksGoal says a goal can be checked on adapter; indexer says the goal is
+// the Indexer's.
+func checksGoal(adapter string, indexer bool) bool {
+	return seedGoalAdapters[adapter] || indexer && indexerGoalAdapters[adapter]
 }
 
 // hasSeedGoal says g is a goal dr can check.
-func hasSeedGoal(dr domain.Downloader, g domain.SeedGoal) bool {
-	return seedGoalAdapters[dr.Adapter] && ((g.Ratio != nil && *g.Ratio > 0) || (g.Minutes != nil && *g.Minutes > 0))
+func hasSeedGoal(dr domain.Downloader, g domain.SeedGoal, indexer bool) bool {
+	return checksGoal(dr.Adapter, indexer) && ((g.Ratio != nil && *g.Ratio > 0) || (g.Minutes != nil && *g.Minutes > 0))
 }
 
 // seedingDoneGoal is seedingDone with goal g: the Source's when it has one,
-// else the Downloader's.
-func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, j Job) string {
+// else the Downloader's. indexer says which.
+func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, indexer bool, j Job) string {
 	if j.State != StateFinished || j.Progress < 1 || clientError(j.Detail) {
 		return ""
 	}
 	// With a goal set, a pause (by hand or by a lower client limit) is not
 	// enough: the goal must be met too.
-	if !hasSeedGoal(dr, g) && clientStopped(dr.Adapter, j) {
+	if !hasSeedGoal(dr, g, indexer) && clientStopped(dr.Adapter, j) {
 		return dr.Name + " stopped seeding it"
 	}
-	if !seedGoalAdapters[dr.Adapter] {
+	if !checksGoal(dr.Adapter, indexer) {
 		return ""
 	}
+	// Transmission stops at the goal itself but can report it a hair short: the
+	// ratio cut to four decimals, and its idle limit (our time goal) can end a
+	// moment before the seeding time gets there.
+	var ratioShort float64
+	var timeShort int64
+	if dr.Adapter == "transmission" && clientStopped(dr.Adapter, j) {
+		ratioShort, timeShort = 0.00011, 60
+	}
 	// A ratio or time of 0 is unknown and never meets a goal.
-	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio {
+	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio-ratioShort {
 		return fmt.Sprintf("it reached the ratio goal of %s", trimFloat(*g.Ratio))
 	}
-	if g.Minutes != nil && *g.Minutes > 0 && j.SeedingTime > 0 && j.SeedingTime >= int64(*g.Minutes)*60 {
+	if g.Minutes != nil && *g.Minutes > 0 && j.SeedingTime > 0 && j.SeedingTime >= int64(*g.Minutes)*60-timeShort {
 		return fmt.Sprintf("it seeded for the %d minute goal", *g.Minutes)
 	}
 	return ""
