@@ -9,6 +9,6 @@ import (
 // AnyKept reports whether the Library holds any title that is not removed.
 func AnyKept(ctx context.Context, q database.Querier) (bool, error) {
 	var ok bool
-	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM titles WHERE state != 'removed')").Scan(&ok)
+	err := q.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM titles t WHERE t.state != 'removed' AND "+ShownTitlesSQL("t")+")").Scan(&ok)
 	return ok, err
 }

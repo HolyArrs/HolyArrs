@@ -60,3 +60,9 @@ func downloaderGaps(ctx context.Context, q database.Lister) ([]kindGap, error) {
 	}
 	return out, rows.Err()
 }
+
+// folderKind is what a Library folder holds, or the newest one's when id is 0.
+func folderKind(ctx context.Context, q database.Querier, id int64) (kind string) {
+	_ = q.QueryRowContext(ctx, "SELECT kind FROM library_folders WHERE id = ?1 OR ?1 = 0 ORDER BY id DESC LIMIT 1", id).Scan(&kind)
+	return kind
+}

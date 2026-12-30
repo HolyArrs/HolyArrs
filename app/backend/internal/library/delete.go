@@ -606,7 +606,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 	now := s.now()
 	cutoff := now.AddDate(0, 0, -rules.HoldingDays)
 	dayCutoff := now.Truncate(24*time.Hour).AddDate(0, 0, -rules.HoldingDays)
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1=1 ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return 0, err
 	}

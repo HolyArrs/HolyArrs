@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 )
@@ -291,6 +292,9 @@ func (h *OrganiseHandlers) getJob(w http.ResponseWriter, r *http.Request) {
 	}
 	var j jobs.Job
 	if err := database.Get(r.Context(), h.Store.Read(), "jobs", id, &j); errors.Is(err, database.ErrNotFound) {
+		webserver.Fail(w, http.StatusNotFound, "no such job")
+		return
+	} else if err == nil && parts.JobHeldBack(r.Context(), h.Store.Read(), j) {
 		webserver.Fail(w, http.StatusNotFound, "no such job")
 		return
 	} else if err != nil {

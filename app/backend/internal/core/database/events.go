@@ -74,6 +74,13 @@ type EventFilter struct {
 	SourceReleaseIDs []int64
 	// SourceOldIDs are ids folded into the Source, which older Events name.
 	SourceOldIDs []int64
+	// HideTitles drops the Events of these Titles.
+	HideTitles []int64
+	// HideFolders drops the Events about these Library folders themselves,
+	// which name no Title (data.library_folder_id).
+	HideFolders []int64
+	// HideKind drops the Events whose data names this kind.
+	HideKind string
 	// HideFeed drops the routine feed checks.
 	HideFeed bool
 	// HideKinds drops Events of these exact kinds (from the list and the
@@ -250,6 +257,24 @@ func (s *Store) Events(ctx context.Context, f EventFilter) ([]Event, int, error)
 		for _, k := range f.HideKinds {
 			args = append(args, k)
 		}
+	}
+	if len(f.HideTitles) > 0 {
+		ids, err := json.Marshal(f.HideTitles)
+		if err != nil {
+			return nil, 0, err
+		}
+		where, args = append(where, "(title_id IS NULL OR title_id NOT IN (SELECT value FROM json_each(?)))"), append(args, string(ids))
+	}
+	if len(f.HideFolders) > 0 {
+		ids, err := json.Marshal(f.HideFolders)
+		if err != nil {
+			return nil, 0, err
+		}
+		where = append(where, "(title_id IS NOT NULL OR COALESCE(json_extract(data, '$.library_folder_id'), 0) NOT IN (SELECT value FROM json_each(?)))")
+		args = append(args, string(ids))
+	}
+	if f.HideKind != "" {
+		where, args = append(where, "json_extract(data, '$.kind') IS NOT ?"), append(args, f.HideKind)
 	}
 	if f.HideFeed {
 		where = append(where, "kind <> 'feed_checked'")

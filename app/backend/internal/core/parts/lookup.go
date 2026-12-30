@@ -33,6 +33,10 @@ func Of(p Part) Owner { return Owner(p) }
 // screen offers to turn it off.
 const Books Part = "books"
 
+// HeldBack says o is behind a held-back switch that is off: nothing of it is
+// shown anywhere, not even as a part that is off.
+func HeldBack(o Owner) bool { return o == Of(Books) && !startup.FeatureOn(startup.Books) }
+
 // ForTitleKind maps a title kind (movie, show, artist, book) or a Library
 // folder kind (music, book) to its part.
 func ForTitleKind(kind string) (Part, bool) {

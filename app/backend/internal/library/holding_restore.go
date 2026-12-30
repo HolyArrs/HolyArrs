@@ -76,7 +76,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 	prefix := importer.HoldingDir + "/"
 	rows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.relative_path, f.size, f.updated_at, f.slot_ids, f.hold_unresolved, lf.path, lf.label, lf.id, t.id, t.name, t.kind, t.state
 		FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id JOIN titles t ON t.id = v.title_id
-		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND (? = 0 OR f.id = ?) AND (? = 0 OR t.id = ?) ORDER BY f.updated_at DESC, f.id DESC`,
+		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND (? = 0 OR f.id = ?) AND (? = 0 OR t.id = ?) AND `+mediafiles.ShownTitlesSQL("t")+` ORDER BY f.updated_at DESC, f.id DESC`,
 		len(prefix), prefix, id, id, titleID, titleID)
 	if err != nil {
 		return nil, err
@@ -228,7 +228,7 @@ func (s *Service) HeldCount(ctx context.Context, titleID int64) (int, error) {
 	rows, err := db.QueryContext(ctx, `SELECT lf.path, substr(f.relative_path, ?, 10), count(*) FROM files f JOIN versions v ON v.id = f.version_id
 		JOIN library_folders lf ON lf.id = v.library_folder_id
 		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND substr(f.relative_path, ?, 10) >= ?
-		AND (? = 0 OR v.title_id = ?) GROUP BY lf.path, substr(f.relative_path, ?, 10)`,
+		AND (? = 0 OR v.title_id = ?) AND `+mediafiles.ShownVersionsSQL("v")+` GROUP BY lf.path, substr(f.relative_path, ?, 10)`,
 		len(prefix)+1, len(prefix), prefix, len(prefix)+1, cutoff, titleID, titleID, len(prefix)+1)
 	if err != nil {
 		return 0, err
