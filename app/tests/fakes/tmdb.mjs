@@ -3,6 +3,7 @@ import { discordPort, fakeInstallToken, tmdbPort } from './ports.mjs';
 import { body, send, squash } from './http.mjs';
 import { fakeArtistVideos, fakeVideoAddress, fakeYouTube, tmdbMovies } from './movies.mjs';
 import { fakeShows, seasonsOf } from './shows.mjs';
+import { fakeBooksServe } from './books.mjs';
 
 /** The videos the fake YouTube's player call was asked for, in order (GET /youtube/lab/calls reads them). */
 const youtubeCalls = /** @type {string[]} */ ([]);
@@ -94,6 +95,8 @@ export function startTmdbFake() {
 			return send(res, 201, { schema_version: 1, token: fakeInstallToken });
 		}
 		if (url.pathname.startsWith('/youtube/')) return fakeYouTubeServe(req, res, url);
+		// Books, authors and series, and their pictures.
+		if (/^\/v1\/(books|img\/(book|book-edition|author))\//.test(url.pathname)) return fakeBooksServe(req, res, url);
 		// An artist's music videos (the hosted MusicBrainz artist, videos only).
 		const artistVids = url.pathname.match(/^\/v1\/music\/musicbrainz\/artist\/([0-9a-f-]{36})$/);
 		if (artistVids) {
