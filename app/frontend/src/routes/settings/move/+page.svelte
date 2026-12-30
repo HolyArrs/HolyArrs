@@ -52,7 +52,9 @@
 		// The password pop-up closed without an answer: a later check must not start this import. The confirm that was pressed is gone, so the cursor goes to Import, or to the step that started.
 		const onClosed = () => {
 			if (!session.s.localRecent) passwordFlow.resumeMove = false;
-			if (document.activeElement !== document.body || readOpen) return;
+			// Right at the close the browser can still name the field in the closed pop-up.
+			const at = document.activeElement;
+			if (readOpen || (at && at !== document.body && !at.closest('dialog:not([open])'))) return;
 			if (step === 'choose') document.getElementById('move-primary')?.focus();
 			else focusStep();
 		};
