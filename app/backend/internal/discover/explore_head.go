@@ -161,22 +161,44 @@ func (h *Handlers) ExploreViews(ctx context.Context, r *http.Request, rows []eng
 	}
 	me := h.UserID(r)
 	seeds := h.seedNames(r, rows)
-	out := []ExploreRowView{}
-	for _, row := range rows {
+	rules, err := hideRulesFor(ctx, h.Store)
+	if err != nil {
+		return nil, err
+	}
+	rowItems := make([][]metadata.DiscoverItem, len(rows))
+	var allItems []metadata.DiscoverItem
+	for i, row := range rows {
 		items := make([]metadata.DiscoverItem, 0, len(row.Items))
 		for _, it := range row.Items {
 			g := it.Genres
 			if g == nil {
 				g = []string{}
 			}
-			items = append(items, metadata.DiscoverItem{TMDBID: it.TMDBID, Kind: it.Kind, Name: it.Name, Year: it.Year, Poster: it.Poster,
-				Backdrop: it.Backdrop, Overview: it.Overview, Genres: g, Released: it.Released})
+			d := metadata.DiscoverItem{TMDBID: it.TMDBID, Kind: it.Kind, Name: it.Name, Year: it.Year, Poster: it.Poster,
+				Backdrop: it.Backdrop, Overview: it.Overview, Genres: g, Released: it.Released}
+			if rules.empty() || !rules.hides(d.Kind, d.TMDBID, d.Genres) {
+				items = append(items, d)
+			}
 		}
-		items, err := h.DropNeverAdd(ctx, items)
-		if err != nil {
-			return nil, err
+		rowItems[i] = items
+		allItems = append(allItems, items...)
+	}
+	ctx, err = WithJoinBatch(ctx, h.Store.Read(), allItems, me, time.Now())
+	if err != nil {
+		return nil, err
+	}
+	jb := joinBatchOf(ctx, me)
+	jb.hiddenDone = true
+	out := []ExploreRowView{}
+	for i, row := range rows {
+		items := rowItems[i]
+		filtered := make([]metadata.DiscoverItem, 0, len(items))
+		for _, it := range items {
+			if !jb.neverAdd[[2]string{it.Kind, it.TMDBID}] {
+				filtered = append(filtered, it)
+			}
 		}
-		joined, err := h.JoinItems(WithFreshRow(ctx, row.Type), items, me, engine.RowMax)
+		joined, err := h.JoinItems(WithFreshRow(ctx, row.Type), filtered, me, engine.RowMax)
 		if err != nil {
 			return nil, err
 		}
@@ -361,6 +383,23 @@ func (h *Handlers) exploreHead(w http.ResponseWriter, r *http.Request) {
 	st.Mark("page")
 	// The hero is up to 6 titles not in the Library from Trending, with Ask
 	// as its action.
+	var regular []engine.Row
+	for _, row := range pg.Head {
+		if row.Type != engine.TypeTopServices {
+			regular = append(regular, row)
+		}
+	}
+	rendered := map[string]ExploreRowView{}
+	if len(regular) > 0 {
+		views, err := h.ExploreViews(r.Context(), r, regular)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		for _, v := range views {
+			rendered[v.ID] = v
+		}
+	}
 	head := []ExploreRowView{}
 	for _, row := range pg.Head {
 		if row.Type == engine.TypeTopServices {
@@ -368,12 +407,9 @@ func (h *Handlers) exploreHead(w http.ResponseWriter, r *http.Request) {
 			head = append(head, ExploreRowView{ID: row.ID, Type: row.Type, Title: row.Title, Subtitle: row.Subtitle, TitleLayer: row.Layer, Items: []ItemView{}})
 			continue
 		}
-		views, err := h.ExploreViews(r.Context(), r, []engine.Row{row})
-		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+		if v, ok := rendered[row.ID]; ok {
+			head = append(head, v)
 		}
-		head = append(head, views...)
 	}
 	hero, err := h.ExploreHero(r, pg, sw == "all", me)
 	if err != nil {
