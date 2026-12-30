@@ -18,6 +18,7 @@
 	import { ago, bytes, date, dateTime } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
 	import { session } from '../core/session.svelte.ts';
+	import { toasts } from '../core/toasts.svelte.ts';
 	import type { HealthCheck, UpdateInfo } from '../core/types.ts';
 	import { onMount, untrack } from 'svelte';
 	import type { Snippet } from 'svelte';
@@ -82,6 +83,7 @@
 	let allJobs = $state(false);
 	let disks = $state<Disk[] | null>(null);
 	let disksFailed = $state(false);
+	let disksBusy = $state(false);
 	let upd = $state<Update | null>(null);
 	let updFailed = $state(false);
 	let srv = $state<Health | null>(null);
@@ -166,15 +168,21 @@
 	}
 
 	// Free space hardly changes: reload on entering Storage and after a check, at most once a minute on live pushes.
-	function loadDisks(why: string) {
+	function loadDisks(why: string, pressed = false) {
 		if (why === disksFor && Date.now() - disksAt < 60_000) return;
 		disksFor = why;
 		disksAt = Date.now();
-		disksFailed = false;
+		disksBusy = true;
 		api.get<{ disks: Disk[] }>('/health/disks').then(
 			(d) => { disks = d.disks; disksFailed = false; },
-			() => { disksFailed = true; disks ??= []; }
-		);
+			() => { disksFailed = true; disks ??= []; if (pressed) toasts.push(t('health.sections.disksFailed'), 'fail'); }
+		).finally(() => (disksBusy = false));
+	}
+	// A press always asks again; the failed line stays until there is an answer, so it never reads "no folders" meanwhile.
+	function retryDisks() {
+		if (disksBusy) return;
+		disksAt = 0;
+		loadDisks(disksFor, true);
 	}
 	function loadUpdate() {
 		updFailed = false;
@@ -302,7 +310,7 @@
 				{#if disks === null}
 					<div class="sx-row" role="status"><span class="sx-sr">{t('health.sections.loadingStorage')}</span><Skeleton lines={2} /></div>
 				{:else if disksFailed && !disks.length}
-					<div class="sx-row"><div class="sx-tx"><small>{t('health.sections.disksFailed')}</small></div><span class="sx-ac"><button type="button" class="sx-b" onclick={() => loadDisks(`${tab}:${checkRuns}:retry`)}>{t('health.sections.tryAgain')}</button></span></div>
+					<div class="sx-row"><div class="sx-tx"><small>{t('health.sections.disksFailed')}</small></div><span class="sx-ac"><button type="button" class="sx-b" aria-busy={disksBusy} onclick={retryDisks}>{t('health.sections.tryAgain')}</button></span></div>
 				{:else if !disks.length}
 					<div class="sx-row"><div class="sx-tx"><small>{t('health.sections.noFolders')}</small></div></div>
 				{:else}

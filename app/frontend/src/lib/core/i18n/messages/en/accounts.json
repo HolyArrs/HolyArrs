@@ -236,6 +236,7 @@
 	"accounts.account.kind.show": "Show",
 	"accounts.account.unfollowed": "Unfollowed {what}",
 	"accounts.account.searchFollows": "Filter followed titles",
+	"accounts.account.noFollowMatch": "Nothing matches.",
 	"accounts.account.showAllFollows": "Show all ({count})",
 	"accounts.account.showFewerFollows": "Show fewer",
 	"accounts.account.unfollowFailed": "Couldn't unfollow",

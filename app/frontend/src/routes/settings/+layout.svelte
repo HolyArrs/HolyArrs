@@ -91,9 +91,12 @@
 			push(workspace, false);
 		} else if (m === 'swap') swap(workspace);
 	}
+	// The warning dots load later and widen the capsules.
+	const dots = $derived(currentGroup?.items.filter((s) => flagged(s.href)).length ?? 0);
 	// Keep the current capsule in view on narrow screens (direct load and navigation).
 	$effect(() => {
 		void currentSection?.href;
+		void dots;
 		const row = capsRow;
 		if (!row) return;
 		const cur = row.querySelector<HTMLElement>('[aria-current="page"]');
@@ -208,7 +211,7 @@
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
 {#if tiles.length && home && backdrop.value === 'posters' && !minimalLook()}
 	<div class="sx-wall" aria-hidden="true" data-poster-wall>
-		<div class="tiles">{#each tiles as src, i (i)}<img {src} alt="" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />{/each}</div>
+		<div class="tiles">{#each tiles as src, i (`${i}:${src}`)}<img {src} alt="" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).style.visibility = 'hidden')} />{/each}</div>
 		<div class="veil"></div>
 	</div>
 {/if}

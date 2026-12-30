@@ -19,6 +19,7 @@
 	import LanguageRetry from './LanguageRetry.svelte';
 	import AccountSecurity from './AccountSecurity.svelte';
 	import { strong } from './strong-error.ts';
+	import { fold } from './language-list.ts';
 	import { profile, loadProfile, saveDisplayName, saveOpensOn } from './profile.svelte.ts';
 	import { displayNameError, roleWord, shownName } from './profile.ts';
 	import { showFavouritesCard, showWatchlistCard, watchlistStateWord, type PlexWatchlist } from './watchlist.ts';
@@ -96,8 +97,8 @@
 	let followsAll = $state(false);
 	const FOLLOWS_CAP = 10;
 	const filteredFollows = $derived.by(() => {
-		const q = followsQuery.trim().toLowerCase();
-		return q ? follows.filter((f) => `${f.name} ${f.artist ?? ''} ${f.year ?? ''}`.toLowerCase().includes(q)) : follows;
+		const q = fold(followsQuery.trim());
+		return q ? follows.filter((f) => fold(`${f.name} ${f.artist ?? ''} ${f.year ?? ''}`).includes(q)) : follows;
 	});
 	const shownFollows = $derived(followsAll || followsQuery.trim() ? filteredFollows : filteredFollows.slice(0, FOLLOWS_CAP));
 	let unfollowing = $state('');
@@ -496,7 +497,7 @@
 		<div class="txt"><span class="label">{t('accounts.account.following')}</span><span class="hint">{t('accounts.account.followingHint')}</span></div>
 		<div class="ctl"><span class="chip">{follows.length ? follows.length : t('accounts.account.none')}</span></div>
 		{#if follows.length}
-			{#if follows.length > 8}
+			{#if follows.length > 8 || followsQuery}
 				<div class="follows-find below"><input class="input" type="search" bind:value={followsQuery} placeholder={t('accounts.account.searchFollows')} aria-label={t('accounts.account.searchFollows')} /></div>
 			{/if}
 			<ul class="follows below" data-testid="follows">
@@ -508,6 +509,7 @@
 					</li>
 				{/each}
 			</ul>
+			{#if followsQuery}<p class="hint below" role="status">{filteredFollows.length ? '' : t('accounts.account.noFollowMatch')}</p>{/if}
 			{#if !followsQuery.trim() && filteredFollows.length > FOLLOWS_CAP}
 				<div class="follows-more below"><Button variant="secondary" size="sm" type="button" onclick={() => (followsAll = !followsAll)}>{followsAll ? t('accounts.account.showFewerFollows') : t('accounts.account.showAllFollows', { count: filteredFollows.length })}</Button></div>
 			{/if}
