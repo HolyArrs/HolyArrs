@@ -95,6 +95,8 @@ export default defineConfig({
 		{ name: 'folderrestyle', testMatch: '**/mediafiles/folder-restyle.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Settings > Folders: the Add a folder sheet, centred on a desktop and a phone, and the folder cards.
 		{ name: 'folderadd', testMatch: '**/mediafiles/folder-add-sheet.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Books are held back: nothing of them shows on the folder screens. With the switch on: tests/setups/books.config.ts.
+		{ name: 'booksoff', testMatch: '**/mediafiles/books-off.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #1733: the storage group editor's folder tabs, per-kind order and a drag across its edge.
 		{ name: 'storagetabs', testMatch: '**/mediafiles/storage-groups-editor.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// History, health, the calendar and its phone feed, webhook Alerts and media servers; phone width and accessibility.
