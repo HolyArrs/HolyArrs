@@ -25,6 +25,7 @@ type plexLabelServer struct {
 	labels map[string][]string // ratingKey -> labels
 	hidden map[string]bool     // ratingKey not scanned yet
 	fourK  bool                // a second movie section holds the movie too (key 51)
+	show   string              // the show's guid
 	puts   []url.Values
 	lists  []string // "full" or "changed" for each read of the TV library
 	// scanning, when set, gets a value as a scan reaches Plex, which then
@@ -34,7 +35,7 @@ type plexLabelServer struct {
 }
 
 func newPlexLabelServer(t *testing.T) *plexLabelServer {
-	p := &plexLabelServer{labels: map[string][]string{"50": {"Favs"}}, hidden: map[string]bool{}}
+	p := &plexLabelServer{labels: map[string][]string{"50": {"Favs"}}, hidden: map[string]bool{}, show: "tvdb://100"}
 	p.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("X-Plex-Token") != tok {
 			w.WriteHeader(http.StatusUnauthorized)
@@ -65,7 +66,7 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 			_, _ = w.Write([]byte(`<MediaContainer>` + item("Video", "50", "tmdb://603") + `</MediaContainer>`))
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections/2/all":
 			// Another show is always there, so a later read can ask for changes.
-			shows := `<Directory ratingKey="8" updatedAt="50"/>` + item("Directory", "7", "tvdb://100")
+			shows := `<Directory ratingKey="8" updatedAt="50"/>` + item("Directory", "7", p.show)
 			if r.URL.Query().Get("X-Plex-Container-Size") != "0" {
 				how := "full"
 				if r.URL.Query().Has("updatedAt>") {
