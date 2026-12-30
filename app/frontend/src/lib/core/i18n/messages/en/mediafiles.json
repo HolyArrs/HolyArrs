@@ -418,7 +418,6 @@
 	"mediafiles.poster.notKept": "Not kept up to date",
 	"mediafiles.poster.open": "Open",
 	"mediafiles.toolbar.label": "Library view",
-	"mediafiles.toolbar.shelf": "Show Movies, TV shows or Music. Now: {now}",
 	"mediafiles.toolbar.rows": "Rows",
 	"mediafiles.toolbar.banners": "Banners",
 	"mediafiles.toolbar.posters": "Posters",
@@ -547,6 +546,9 @@
 	"mediafiles.rename.subMoves": "Subtitle {from}: → {to}",
 	"mediafiles.rename.subStays": "Subtitle {from}: stays, {why}",
 	"mediafiles.rename.subFollows": "Subtitle {from}: follows as {to}",
+	"mediafiles.rename.soundMoves": "Sound file {from}: → {to}",
+	"mediafiles.rename.soundStays": "Sound file {from}: stays, {why}",
+	"mediafiles.rename.soundFollows": "Sound file {from}: follows as {to}",
 	"mediafiles.rename.skipped": "{n} skipped",
 	"mediafiles.rename.skippedWhy": "Skipped: {why}",
 	"mediafiles.rename.alreadyRight": "{n} already right.",
@@ -883,5 +885,7 @@
 	"mediafiles.trailer.present": "A trailer file is already there",
 	"mediafiles.trailer.none": "No trailer found for this title",
 	"mediafiles.trailer.failed": "Couldn't download it. Try again later.",
-	"mediafiles.trailer.couldNot": "Couldn't start the download"
+	"mediafiles.trailer.couldNot": "Couldn't start the download",
+	"mediafiles.save.failed": "Couldn't save the file",
+	"mediafiles.save.missing": "Couldn't save the file. It may have been moved or deleted, or its drive isn't connected."
 }

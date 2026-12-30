@@ -2,6 +2,8 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { DownloadRow, Decision } from '../core/types.ts';
 import type { Tone } from '../core/format.ts';
+import { hidesOnly } from './rowmenu.ts';
+import { reasonWords } from './decision-fix.ts';
 
 export interface DownloaderHealth {
 	state: 'working' | 'paused' | 'resting' | 'stalled' | 'not_answering' | 'sign_in_refused';
@@ -132,6 +134,8 @@ export interface DownloaderAttempt {
 	state: 'pending' | 'resolved' | 'abandoned';
 	created_at: string;
 	updated_at: string;
+	/** Empty when the Release is gone. */
+	release_name?: string;
 }
 
 export interface DownloaderForm {
@@ -548,11 +552,13 @@ export function groupDecisions(items: Decision[]): DecisionGroup[] {
 }
 
 /** whyWords says in one line why a movie or an episode waits for a person. */
-export function whyWords(d: Pick<Decision, 'why' | 'has_copy'>): string {
+export function whyWords(d: Pick<Decision, 'why' | 'has_copy'> & Partial<Pick<Decision, 'reason'>>): string {
 	switch (d.why) {
 		case 'conflict':
 			return t('downloads.why.conflict');
 		case 'not_replaced':
+			// Nobody is known to have removed a torrent the Downloader never listed.
+			if (/^never seen in /i.test(d.reason ?? '')) return reasonWords(d.reason!.replace(/; not replaced \(setting\)\.?$/, '.'));
 			return t('downloads.why.notReplaced');
 		case 'not_sent':
 			return t('downloads.why.notSent');
@@ -613,6 +619,9 @@ export const finishedOwn = (r: Pick<DownloadRow, 'state' | 'client_item'>) => !r
 
 /** doneInLibrary is a finished download HolyArrs sent whose import is done: its files are in the library. */
 export const doneInLibrary = (r: DoneBits) => finishedOwn(r) && r.phase === 'done';
+
+/** Whether hiding this row also ends an import that hasn't happened: HolyArrs' own finished download, not in the Library yet. */
+export const hideDropsImport = (r: DoneBits & { hide_only?: boolean; downloader_gone?: boolean }) => hidesOnly(r) && finishedOwn(r) && !doneInLibrary(r);
 
 /** doneLine is what the Remove dialog says about a finished, imported
  * download: removing stops its seeding (or clears it from a Usenet

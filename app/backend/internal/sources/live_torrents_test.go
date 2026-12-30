@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"net/url"
 	"testing"
 	"time"
@@ -85,6 +86,66 @@ func TestRefuseLive(t *testing.T) {
 				t.Fatalf("passed %v, want refused %v: %+v", vs[0].Passed, tc.refused, vs[0].Reasons)
 			}
 		})
+	}
+}
+
+// One season pack listed once per episode: while another episode downloads it,
+// the search takes the next torrent. A listing without a hash is known by the
+// hash an earlier send read from its file. Once the download is over, the same
+// torrent may be picked again.
+func TestSearchAfterASharedTorrentWasRefused(t *testing.T) {
+	const same, other = "Copper.Valley.S01E02.1080p.WEB-DL.H.264-QUILL", "Copper.Valley.S01E02.720p.HDTV.x264-OXBOW"
+	for _, tc := range []struct {
+		what, state string
+		found       []string
+		want        string
+	}{
+		{"another torrent is next", "downloading", []string{same, other}, other},
+		{"nothing else", "downloading", []string{same}, ""},
+		{"the download is over", "finished", []string{same, other}, same},
+	} {
+		for _, recent := range []bool{true, false} {
+			t.Run(fmt.Sprintf("%s, last results %v", tc.what, recent), func(t *testing.T) {
+				ts := &tvServer{answer: func(url.Values) []string { return tc.found }}
+				f := seedShow(t, ts.start(t), nil)
+				follow(t, f.fixture, liveHash, tc.state, "Copper.Valley.S01E01.1080p.WEB-DL.H.264-QUILL", 1, f.slots["S01E01"])
+				if tc.state == "finished" {
+					exec(t, f.fixture, "UPDATE slots SET state = 'in_library' WHERE id = ?", f.slots["S01E01"])
+				}
+				id := f.slots["S01E02"]
+				var sent []int64
+				sr := withDownloads(&Searcher{Store: f.s, OnChosen: func(_ context.Context, _, rel int64) { sent = append(sent, rel) }})
+				runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: id}, nil)
+				if len(sent) != 1 || relByName(t, f.fixture, same).ID != sent[0] {
+					t.Fatalf("first search sent %v, want the shared torrent", sent)
+				}
+				// The send was refused: the file named the hash, and the episode is wanted.
+				if err := f.s.Write(context.Background(), func(tx *sql.Tx) error { return LearnInfoHashTx(tx, sent[0], liveHash) }); err != nil {
+					t.Fatal(err)
+				}
+				exec(t, f.fixture, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL WHERE id = ?", id)
+				exec(t, f.fixture, "UPDATE releases SET state = 'passed_over' WHERE id = ?", sent[0])
+				sent = nil
+				params := map[string]any{}
+				if recent {
+					params[reuseParam] = true
+				}
+				// A second round must not start the same send over again.
+				for range 2 {
+					runKind(t, f.fixture, sr, jobs.KindSearchSlot, &domain.Subject{Type: "slot", ID: id}, params)
+				}
+				got := ""
+				if len(sent) > 0 {
+					_ = f.s.Read().QueryRow("SELECT name FROM releases WHERE id = ?", sent[0]).Scan(&got)
+				}
+				if got != tc.want || len(sent) > 1 {
+					t.Fatalf("sent %v %q, want %q", sent, got, tc.want)
+				}
+				if st := f.state(t, "S01E02"); tc.want == "" && st != mediafiles.SlotWanted {
+					t.Fatalf("with nothing else the episode is %s, want wanted", st)
+				}
+			})
+		}
 	}
 }
 

@@ -26,7 +26,8 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
-	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, fileGone, qualityBadges, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
+	import { lookupShowOf } from '#lib/ui/trusted-ids.ts';
+	import { RenamePreview, ShowDeleteDialog, ChangeMatchSheet, ShowReleases, CopyControls, artName, crumbFor, fileGone, qualityBadges, saveClick, saveHref, slotKind, staleWhileImporting, type ReleaseScope } from '../mediafiles/index.ts';
 	import { SubtitlePanel } from '../subtitles/index.ts';
 	import { groupDownloads, HistoryLine as CompactRow, isRoutine, NoDownloaderNote } from '../downloads/index.ts';
 	import ShowVersions from './ShowVersions.svelte';
@@ -224,16 +225,7 @@
 	}
 
 	function askMore() {
-		const s: LookupShow = {
-			source: title.ids?.tmdb ? 'tmdb' : Object.keys(title.ids ?? {})[0] ?? 'tmdb',
-			name: title.name,
-			year: title.year || undefined,
-			status: title.show?.status ?? '',
-			ids: title.ids ?? {},
-			seasons: (title.show?.seasons ?? []).map((x) => ({ number: x.number, name: x.name })),
-			title_id: title.id
-		};
-		asker?.open(s);
+		asker?.open(lookupShowOf(title));
 	}
 	function asked(_s: LookupShow, r: { ask: Ask; joined: boolean }) {
 		if (r.ask.state === 'approved') toasts.push(t('shows.page.approved', { name: title.name }), 'ok', { body: t('shows.page.searchingRelease') });
@@ -324,7 +316,7 @@
 			return;
 		}
 		loadErr = '';
-		for (const n of Object.keys(open).map(Number)) if (open[n]) await loadSeason(n);
+		await Promise.all(Object.keys(open).map(Number).filter((n) => open[n]).map((n) => loadSeason(n)));
 	}
 
 	async function loadHistory() {
@@ -367,7 +359,7 @@
 				items.push({ label: t('shows.page.keepNamed', { name: `${code} (${sl.version})` }), checked: on, disabled: busy === `e${ep.id}`, onselect: () => setEpisodeIn(ep, sl.version_id, !on) });
 			}
 		items.push({ kind: 'separator' }, { label: t('shows.tools.delete', { season: code }), icon: 'trash', destructive: true, onselect: () => deleter?.open({ episodeIds: [ep.id], label: code }) });
-		return items;
+		return withPluginActions(items, actionPages, 'episode', title.id, { id: ep.id, files: ep.slots.flatMap((x) => (x.file_id ? [x.file_id] : [])) });
 	}
 
 	function toLibrary() {
@@ -587,7 +579,7 @@
 					{/snippet}
 					{#snippet action(i: number)}
 						{@const save = saveHref(title.id, eps[i].slots.find((x) => x.file_id && !x.file_missing)?.file_id)}
-						{#if save}<IconButton icon="download" size="sm" label={t('shows.page.saveToDevice')} href={save} data-testid="episode-save" />{/if}
+						{#if save}<IconButton icon="download" size="sm" label={t('shows.page.saveToDevice')} href={save} onclick={saveClick} data-testid="episode-save" />{/if}
 						{#if staff}<Menu label={t('shows.page.episodeActions', { name: episodeLabel(eps[i], order) })} items={episodeItems(eps[i])} width={250} />{/if}
 					{/snippet}
 					{#snippet after(i: number)}

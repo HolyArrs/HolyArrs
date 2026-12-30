@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Mpanohana"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.20: avahana ankehitriny ny andian-tantara mitovy anarana.** Miandry ao amin'ny Mila dinihina ny sarimihetsika tonga ho rakitra roa fa tsy antsasany no miditra, esorina rehefa vita ny fampidirana ny fisintonana avy amin'ny plugin, ary mitovy endrika ny pejin'ny Fikirana rehetra. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: hita matetika kokoa ny sarimihetsika tsy ampy sy ny fonosana vanim-potoana.** Manandrana ny taona manodidina ny taonan'ny sarimihetsika ny fikarohana, mameno ny mailakao ny fidirana tokana, ary mijanona ho haingana ny tranomboky lehibe. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
 
 > Avy amin'ny lohamilina ampandehaniko sy aloako ny afisy, santionany ary naoty rehetra ao amin'ny HolyArrs-nao, ka maimaim-poana ho an'ny rehetra foana izany. Raha nataon'ny HolyArrs nahafinaritra kokoa ny fotoana fijerenao sarimihetsika, dia ny mpanohana no mitazona azy handeha ho an'ny rehetra 💛
 >

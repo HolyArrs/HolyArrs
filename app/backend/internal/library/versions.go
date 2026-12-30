@@ -557,14 +557,54 @@ func (e *HeldFilesError) Error() string {
 	return fmt.Sprintf("%d of this Version's files wait in Recently deleted; once it is removed they can no longer be put back", e.N)
 }
 
+// versionMayGo refuses a Version that cannot be removed (RemoveVersion), and
+// says which one becomes the main one when it can. Nothing changes.
+func versionMayGo(ctx context.Context, q Reader, titleID, versionID int64, byHand bool) (v mediafiles.Version, next int64, err error) {
+	if v, err = versionOf(ctx, q, titleID, versionID); err != nil {
+		return v, 0, err
+	}
+	holds, err := versionHolds(ctx, q, titleID)
+	if err != nil {
+		return v, 0, err
+	}
+	next = handover(holds)
+	if v.IsMain && (!byHand || len(holds) < 2) {
+		return v, 0, ErrMainVersion
+	}
+	if v.IsMain && next == 0 {
+		return v, 0, ErrVersionHasFiles
+	}
+	if err := versionIdle(ctx, q, v.ID); err != nil {
+		return v, 0, err
+	}
+	var n int
+	if err := q.QueryRowContext(ctx, "SELECT count(*) FROM files WHERE version_id = ? AND state IN ('present', 'missing') AND NOT ?", v.ID, byHand).Scan(&n); err != nil {
+		return v, 0, err
+	}
+	if n > 0 || byHand && slices.ContainsFunc(holds, func(h mediafiles.VersionHold) bool { return h.ID == v.ID && holdsFiles(h) }) {
+		return v, 0, ErrVersionHasFiles
+	}
+	return v, next, nil
+}
+
 func removeVersion(ctx context.Context, s *database.Store, titleID, versionID int64, byHand, guardHeld bool, by domain.Actor) error {
 	unlock, err := s.LockFilesCtx(ctx)
 	if err != nil {
 		return err
 	}
 	defer unlock()
+	if byHand {
+		// First everything that refuses: a refused Version changes nothing.
+		if _, _, err := versionMayGo(ctx, s.Read(), titleID, versionID, true); err != nil {
+			return err
+		}
+		// Its rows go with it, and with them the only trace of a copy set aside.
+		if _, err := (&Service{Store: s}).putBackAside(ctx, titleID, versionID, true, by); err != nil {
+			return err
+		}
+	}
 	return s.Write(ctx, func(tx *sql.Tx) error {
-		v, err := versionOf(ctx, tx, titleID, versionID)
+		v, next, err := versionMayGo(ctx, tx, titleID, versionID, byHand)
 		if err != nil {
 			return err
 		}
@@ -574,28 +614,8 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				return err
 			}
 		}
-		holds, err := versionHolds(ctx, tx, titleID)
-		if err != nil {
-			return err
-		}
-		next := handover(holds)
-		if v.IsMain && (!byHand || len(holds) < 2) {
-			return ErrMainVersion
-		}
-		if v.IsMain && next == 0 {
-			return ErrVersionHasFiles
-		}
-		if err := versionIdle(ctx, tx, v.ID); err != nil {
-			return err
-		}
-		var n int
-		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('present', 'missing') AND NOT ?", v.ID, byHand).Scan(&n); err != nil {
-			return err
-		}
-		if n > 0 || byHand && slices.ContainsFunc(holds, func(h mediafiles.VersionHold) bool { return h.ID == v.ID && holdsFiles(h) }) {
-			return ErrVersionHasFiles
-		}
 		if guardHeld {
+			var n int
 			prefix := importer.HoldingDir + "/"
 			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?", v.ID, len(prefix), prefix).Scan(&n); err != nil {
 				return err
@@ -628,13 +648,17 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 	})
 }
 
-// versionIdle refuses a Version with a download or import under way.
+// versionIdle refuses a Version with a download or import under way. A
+// finished download still counts while a Slot waits for a person, also when it
+// is searched again meanwhile, or an import of it began and did not end. Any
+// other does not: hands-off mode lets go of its download and records no import.
 func versionIdle(ctx context.Context, q database.Querier, versionID int64) error {
 	var busy int
 	err := q.QueryRowContext(ctx, `SELECT count(*) FROM slots sl WHERE sl.version_id = ? AND (sl.state IN ('chosen', 'downloading', 'stalled', 'importing')
 		OR EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = sl.id
 			AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-				OR d.state IN ('finished', 'seeding') AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
+				OR d.state IN ('finished', 'seeding') AND (sl.state = 'needs_a_decision' OR sl.state = 'searching' AND sl.active_download_id = d.id OR EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id))
+				AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
 	if err == nil && busy > 0 {
 		return ErrVersionBusy
 	}

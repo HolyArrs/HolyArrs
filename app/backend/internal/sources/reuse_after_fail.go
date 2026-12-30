@@ -75,6 +75,7 @@ func foundAgain(rel domain.Release, src domain.Source) found {
 	}
 	it.readStored(rel.Parsed, src)
 	why, _ := idReason(rel, "fail")
+	it.Fake = fakeBefore(rel)
 	return found{src: src, item: it, relID: rel.ID, byID: mediafiles.MatchedByID(rel), otherID: why}
 }
 
