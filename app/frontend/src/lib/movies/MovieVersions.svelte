@@ -161,7 +161,7 @@
 	type DeletePlan = { delete_at_once?: boolean; held: unknown[]; kept: { why: string }[] };
 
 	// Deletes one copy's file: the server plans it first, then, once confirmed, moves it to Recently deleted.
-	async function deleteFile(file: SlotFile) {
+	export async function deleteFile(file: SlotFile) {
 		if (!file.ID) return;
 		const name = file.RelativePath.split('/').pop() ?? file.RelativePath;
 		const body = { file_id: file.ID, delete_files: true };

@@ -56,6 +56,8 @@ export default defineConfig({
 		{ name: 'serverquality', testMatch: '**/mediaservers/server-quality.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'a11y', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'movies', testMatch: '**/movies/movies.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// A movie's File card on a phone: a long file name in full on tap, and Delete file with its question.
+		{ name: 'filecard', testMatch: '**/movies/file-card.spec.ts', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } }, dependencies: ['setup'] },
 		// Explore owned marks: a movie with its file reads In your library by genre and on the main page, desktop and phone.
 		{ name: 'ownedmarks', testMatch: '**/discover/explore-owned-marks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore's streaming row: picking a service leaves the chips scrolled where they were, at phone width.

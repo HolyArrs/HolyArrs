@@ -93,7 +93,7 @@ You should see the movie gone from **Library**. Its history stays. Downloads sti
 To delete a single copy and keep the movie:
 
 1. Open the movie and go to its **Library** tab.
-2. On the file's card, open the **...** menu and press **Delete file**.
+2. Under **File**, press **Delete file** on the copy. It is also in the **...** menu under **Versions**.
 3. Confirm.
 
 The file and the subtitles beside it move to `.holyarrs-replaced`, so **Recently deleted** can restore them until the holding days run out. The movie and its other files stay, and the movie wants a copy again. With **Deleted movies** set to **Stop looking for them**, its **Keep up to date** turns off instead.
