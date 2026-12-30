@@ -369,18 +369,33 @@ func widen(a, b []int) []int {
 // line of what people can ask for stands for (the lines on the main copy
 // share it), for a show with any of ids, oldest first.
 func openShowAsks(ctx context.Context, q database.Lister, ids map[string]string, line QualityLine) ([]domain.Ask, error) {
-	var or []string
-	args := []any{line.ID, line.Extra}
-	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb"} {
-		if ids[k] != "" {
-			or = append(or, "json_extract(source_ids, '$."+k+"') = ?")
-			args = append(args, ids[k])
-		}
-	}
-	if len(or) == 0 {
+	same, args := sameShowIDs(ids, "")
+	if same == "" {
 		return nil, nil
 	}
-	return database.Select[domain.Ask](ctx, q, "asks", "kind = 'show' AND (quality = ? OR (? = 0 AND quality_extra = 0)) AND state IN ('asked', 'approved') AND ("+strings.Join(or, " OR ")+") ORDER BY id", args...)
+	return database.Select[domain.Ask](ctx, q, "asks", "kind = 'show' AND (quality = ? OR (? = 0 AND quality_extra = 0)) AND state IN ('asked', 'approved') AND "+same+" ORDER BY id", append([]any{line.ID, line.Extra}, args...)...)
+}
+
+// sameShowIDs is the SQL condition for an ask with any of ids, "" when ids
+// has none; tmdbAlso narrows the match by TMDB id.
+func sameShowIDs(ids map[string]string, tmdbAlso string) (string, []any) {
+	var or []string
+	var args []any
+	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb"} {
+		if ids[k] == "" {
+			continue
+		}
+		c := "json_extract(source_ids, '$." + k + "') = ?"
+		if k == "tmdb" && tmdbAlso != "" {
+			c = "(" + c + " AND " + tmdbAlso + ")"
+		}
+		or = append(or, c)
+		args = append(args, ids[k])
+	}
+	if len(or) == 0 {
+		return "", nil
+	}
+	return "(" + strings.Join(or, " OR ") + ")", args
 }
 
 // joinWider adds p to a waiting show ask that asks for fewer seasons, and

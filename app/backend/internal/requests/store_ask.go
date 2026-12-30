@@ -19,6 +19,7 @@ const (
 	joinSQL2       = "INSERT OR IGNORE INTO ask_people (ask_id, user_id, asked_at, counted) VALUES (?, ?, ?, 0)"
 	joinFolderSQL  = "UPDATE asks SET library_folder_id = ? WHERE id = ? AND library_folder_id IS NULL AND state = 'asked'"
 	decideSQL      = "SELECT count(*) FROM asks WHERE kind = ? AND tmdb_id = ? AND quality = ? AND state IN ('asked', 'approved') AND id != ?"
+	decideShowSQL  = "SELECT count(*) FROM asks WHERE kind = 'show' AND quality = ? AND state IN ('asked', 'approved') AND id != ? AND "
 	decideSQL2     = "SELECT count(*) FROM asks WHERE kind = 'artist' AND json_extract(source_ids, '$.musicbrainz') = ? AND state IN ('asked', 'approved') AND id != ?"
 	decideSQL3     = "UPDATE asks SET state = 'approved' WHERE id = ? AND state IN ('asked', 'turned_down')"
 	decideSQL4     = "UPDATE asks SET title_id = ? WHERE id = ?"
