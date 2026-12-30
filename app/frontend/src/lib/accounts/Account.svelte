@@ -614,10 +614,10 @@
 {#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
 {#if shows('security')}<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />{/if}
 
-<!-- Each person's own API keys, folded for everyone: most people never need one. -->
+<!-- Each person's own API keys sit beside the other security cards. -->
 {#if keys && shows('security')}
 	<SettingsCard id="keys-me" title={t('arrapi.keys.title')} description={t('arrapi.keys.desc')} icon="key">
-		{#snippet advanced()}{#key keyRevision}{@render keys()}{/key}{/snippet}
+		{#key keyRevision}{@render keys()}{/key}
 	</SettingsCard>
 {/if}
 

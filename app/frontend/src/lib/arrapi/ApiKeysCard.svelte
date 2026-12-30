@@ -127,9 +127,12 @@
 		<div class="srow"><p class="notice warn below">{keysNote}</p></div>
 	{:else}
 		<form onsubmit={makeKey}>
-			<div class="srow">
+			<div class="srow key-create">
 				<div class="txt"><label for="key-label">{t('arrapi.keys.name')}</label><span class="hint">{t('settings.api.nameHint')}</span></div>
-				<div class="ctl"><input id="key-label" class="input" bind:value={label} placeholder={t('arrapi.keys.placeholder')} maxlength="64" autocomplete="off" /></div>
+				<div class="ctl">
+					<input id="key-label" class="input" bind:value={label} placeholder={t('arrapi.keys.placeholder')} maxlength="64" autocomplete="off" />
+					<Button icon="key" variant="primary" type="submit" disabled={making || !label.trim()} aria-busy={making}>{t('arrapi.keys.make')}</Button>
+				</div>
 			</div>
 			<div class="srow">
 				<div class="txt"><label for="key-scope">{t('arrapi.keys.scope')}</label></div>
@@ -137,7 +140,6 @@
 					<select id="key-scope" class="input" bind:value={scope}>
 						{#each scopeChoices as c (c.label)}<option value={c.value}>{t(c.label)}</option>{/each}
 					</select>
-					<Button icon="key" variant="primary" type="submit" disabled={making || !label.trim()} aria-busy={making}>{t('arrapi.keys.make')}</Button>
 				</div>
 			</div>
 		</form>
@@ -194,9 +196,10 @@
 		background: var(--ha-red-soft);
 		border-radius: var(--r-btn);
 	}
-	/* On a phone the button goes under the menu, whose words would be cut off beside it. */
 	.pick { flex-wrap: wrap; }
 	.pick select { flex: 1 1 14rem; }
+	.key-create .ctl { width: min(100%, 360px); }
+	.key-create .ctl input { flex: 1 1 10rem; width: auto; min-width: 0; }
 	.key { word-break: break-all; font-size: 14px; }
 	.acts { gap: var(--s-2); }
 </style>
