@@ -22,9 +22,8 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 	var out []RestoreResult
 	// One activity line per day folder, like the daily clean, not one per File.
 	type dayKey struct {
-		lf     int64
-		day    string
-		folder string
+		lf                int64
+		kind, day, folder string
 	}
 	gone := map[dayKey]int{}
 	var order []dayKey
@@ -32,7 +31,7 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 		for _, k := range order {
 			s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 				Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", gone[k], k.day, k.folder),
-				Data:    map[string]any{"library_folder_id": k.lf, "day": k.day, "files": gone[k], "by_hand": true}})
+				Data:    map[string]any{"library_folder_id": k.lf, "kind": k.kind, "day": k.day, "files": gone[k], "by_hand": true}})
 		}
 	}()
 	for _, id := range ids {
@@ -51,7 +50,7 @@ func (s *Service) DeleteHeld(ctx context.Context, ids []int64, by domain.Actor) 
 		}
 		if why == "" {
 			why = "deleted"
-			k := dayKey{h.lfID, day, h.Folder}
+			k := dayKey{h.lfID, h.lfKind, day, h.Folder}
 			if gone[k] == 0 {
 				order = append(order, k)
 			}

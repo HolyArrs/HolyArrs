@@ -668,7 +668,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 				}
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %s from the holding folder of %s", e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "kept_days": rules.HoldingDays}})
 				continue
 			}
 			// Part of the day may be old enough: each File by its own time.
@@ -680,7 +680,7 @@ func (s *Service) CleanHolding(ctx context.Context, by domain.Actor) (int, error
 			if removed > 0 {
 				s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventHoldingCleaned,
 					Summary: fmt.Sprintf("Emptied %d from %s in the holding folder of %s", removed, e.Name(), lf.Label),
-					Data:    map[string]any{"library_folder_id": lf.ID, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
+					Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "day": e.Name(), "files": removed, "kept_days": rules.HoldingDays}})
 			}
 		}
 	}

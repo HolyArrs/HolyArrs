@@ -137,6 +137,9 @@ func (h *Handlers) bookIn(ctx context.Context, path, key string, v any) (bool, e
 	switch x := v.(type) {
 	case map[string]any:
 		for k, val := range x {
+			// The routes' JSON decoder takes a key in any case. Upper case
+			// first, so the letters that only fold to s or k are met too.
+			k = strings.ToLower(strings.ToUpper(k))
 			if of, err := h.bookIn(ctx, path, k, val); err != nil || of {
 				return of, err
 			}

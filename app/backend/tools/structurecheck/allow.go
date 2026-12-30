@@ -134,6 +134,7 @@ var tableOwner = map[string]string{
 	"book_author_titles":      "mediafiles",
 	"book_series":             "mediafiles",
 	"book_series_titles":      "mediafiles",
+	"gone_book_slots":         "mediafiles",
 	"pressings":               "mediafiles",
 	"imports":                 "mediafiles",
 	"rename_steps":            "mediafiles",

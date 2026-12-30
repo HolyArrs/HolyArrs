@@ -389,7 +389,7 @@ func (s *Service) handleCheckFolders(ctx context.Context, r *jobs.Run) error {
 		if changed {
 			s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventFolderHealth, JobID: &r.Job.ID,
 				Summary: fmt.Sprintf("Library folder %s: %s", lf.Label, lf.Health),
-				Data:    map[string]any{"library_folder_id": lf.ID, "health": lf.Health, "reason": lf.HealthReason, "was": f.Health}})
+				Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "health": lf.Health, "reason": lf.HealthReason, "was": f.Health}})
 			s.Publish("library_folder", lf)
 		}
 	}

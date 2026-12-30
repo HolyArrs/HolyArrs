@@ -37,9 +37,12 @@ func ShownSlotListSQL(col string) string {
 	return "NOT " + BookSlotListSQL(col)
 }
 
-// BookSlotListSQL is true for a row whose list of Slots has one of a book.
+// BookSlotListSQL is true for a row whose list of Slots has one of a book,
+// also when that Slot went away with its Version or Library folder: the
+// database keeps the ids of those in gone_book_slots.
 func BookSlotListSQL(col string) string {
-	return "EXISTS (SELECT 1 FROM json_each(" + col + ") bj JOIN slots bs ON bs.id = bj.value JOIN versions bv ON bv.id = bs.version_id WHERE bv.book_format != '')"
+	return "EXISTS (SELECT 1 FROM json_each(" + col + ") bj WHERE EXISTS (SELECT 1 FROM gone_book_slots WHERE slot_id = bj.value)" +
+		" OR EXISTS (SELECT 1 FROM slots bs JOIN versions bv ON bv.id = bs.version_id WHERE bs.id = bj.value AND bv.book_format != ''))"
 }
 
 // ShownTitleIDSQL is the same for a row that may name a Title by id.
@@ -61,17 +64,15 @@ func BookFileIDSQL(col string) string {
 }
 
 // HideBookEvents has f leave out the Events of books and of their Library
-// folders while the switch is off.
+// folders while the switch is off. An Event about a Library folder says its
+// kind, because the folder may be gone by now.
 func HideBookEvents(ctx context.Context, q database.Lister, f *database.EventFilter) error {
 	if startup.FeatureOn(startup.Books) {
 		return nil
 	}
 	f.HideKind = "book"
 	var err error
-	if f.HideTitles, err = idList(ctx, q, "SELECT id FROM titles WHERE kind = 'book'"); err != nil {
-		return err
-	}
-	f.HideFolders, err = idList(ctx, q, "SELECT id FROM library_folders WHERE NOT ("+ShownFoldersSQL()+")")
+	f.HideTitles, err = idList(ctx, q, "SELECT id FROM titles WHERE kind = 'book'")
 	return err
 }
 

@@ -66,7 +66,7 @@ func (s *Service) handleScanLibrary(ctx context.Context, r *jobs.Run) error {
 	r.SetResult(map[string]any{"dry_run": true, "plan": p})
 	s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventLibraryScanned, JobID: &r.Job.ID,
 		Summary: fmt.Sprintf("Scanned %s: %d matched, %d unsure, %d unmatched", p.Path, p.Counts["matched"], p.Counts["unsure"], p.Counts["unmatched"]),
-		Data:    map[string]any{"library_folder_id": p.LibraryFolderID, "counts": p.Counts}})
+		Data:    map[string]any{"library_folder_id": p.LibraryFolderID, "kind": lf.Kind, "counts": p.Counts}})
 	return nil
 }
 
@@ -220,7 +220,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: "Library folder " + lf.Label + " cannot be reached (" + why + "); no file was marked missing",
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": why}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": why}})
 		return nil
 	}
 	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return fn() }, by); err != nil {
@@ -299,7 +299,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, known),
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
 	}
 	for _, c := range changes {
 		if c.to == "missing" && (massGone || !offDisk(lf.Path, c.f.RelativePath)) {

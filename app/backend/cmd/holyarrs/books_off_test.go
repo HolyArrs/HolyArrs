@@ -28,11 +28,11 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
-// lampShelf is a metadata server that knows four made-up books.
+// lampShelf is a metadata server that knows five made-up books.
 type lampShelf struct{}
 
 func (lampShelf) Book(_ context.Context, id, _ string) (metadata.Book, error) {
-	names := map[string]string{"bk-1": "Zephyrine Lamp", "bk-2": "Zephyrine Harbour", "bk-3": "Zephyrine Quay", "bk-4": "Zephyrine Pier"}
+	names := map[string]string{"bk-1": "Zephyrine Lamp", "bk-2": "Zephyrine Harbour", "bk-3": "Zephyrine Quay", "bk-4": "Zephyrine Pier", "bk-5": "Zephyrine Mole"}
 	if names[id] == "" {
 		return metadata.Book{}, metadata.ErrNotFound
 	}
@@ -268,6 +268,85 @@ func (e *booksEnv) writeBooks() (id int64) {
 	return ids[0]
 }
 
+// leaveTraces adds a book in a folder of its own, takes one of its two copies
+// away and then the rest with the folder. What is left names Slots and a
+// Library folder that are gone; it returns the ids of the two Downloads and
+// of the two turned down Releases.
+func (e *booksEnv) leaveTraces() (downloads, releases []int64) {
+	e.t.Helper()
+	do := func(want int, method, path, body string) []byte {
+		e.t.Helper()
+		st, b := e.call(e.owner, method, path, body)
+		if st != want {
+			e.t.Fatalf("%s %s answered %d %s", method, path, st, b)
+		}
+		return b
+	}
+	var folder struct{ ID int64 }
+	root := e.t.TempDir()
+	if err := json.Unmarshal(do(201, "POST", "/api/v1/library-folders", fmt.Sprintf(`{"path":%q,"kind":"book","label":"Zephyrine attic"}`, root)), &folder); err != nil || folder.ID == 0 {
+		e.t.Fatal("folder", folder, err)
+	}
+	var got struct{ Title struct{ ID int64 } }
+	if err := json.Unmarshal(do(201, "POST", "/api/v1/books", fmt.Sprintf(`{"id":"holyarrs:bk-5","library_folder_id":%[1]d,"forms":[{"format":"ebook","library_folder_id":%[1]d},{"format":"audiobook","library_folder_id":%[1]d}]}`, folder.ID)), &got); err != nil {
+		e.t.Fatal(err)
+	}
+	var audiobook, file int64
+	err := e.store.Write(e.t.Context(), func(tx *sql.Tx) error {
+		for _, format := range []string{"ebook", "audiobook"} {
+			var version, slot, in int64
+			var dir string
+			if err := tx.QueryRow("SELECT v.id, s.id, v.library_folder_id, v.folder_name FROM versions v JOIN slots s ON s.version_id = v.id WHERE v.title_id = ? AND v.book_format = ?", got.Title.ID, format).Scan(&version, &slot, &in, &dir); err != nil {
+				return err
+			}
+			if in != folder.ID {
+				return fmt.Errorf("the %s is in folder %d", format, in)
+			}
+			res, err := tx.Exec("INSERT INTO downloads"+meta+"downloader_id, slot_ids, external_id, state, started_by, save_path) "+vals+"(SELECT max(id) FROM downloaders), ?, ?, 'failed', '{}', '/data/zephyrine')",
+				fmt.Sprintf("[%d]", slot), fmt.Sprintf("gone%d", slot))
+			if err != nil {
+				return err
+			}
+			id, _ := res.LastInsertId()
+			downloads = append(downloads, id)
+			if res, err = tx.Exec("INSERT INTO releases"+meta+"name, matched_slot_ids, source_id, link_ref, protocol, found_by, state) "+vals+"'Zephyrine.Pell.Mole', ?, (SELECT max(id) FROM sources), ?, 'torrent', 'feed', 'turned_down')",
+				fmt.Sprintf("[%d]", slot), fmt.Sprintf("gone%d", slot)); err != nil {
+				return err
+			}
+			id, _ = res.LastInsertId()
+			releases = append(releases, id)
+			if format == "audiobook" {
+				audiobook = version
+				continue
+			}
+			rel := dir + "/Zephyrine mole.bin"
+			if err := os.MkdirAll(filepath.Join(root, dir), 0o755); err != nil {
+				return err
+			}
+			if err := os.WriteFile(filepath.Join(root, rel), []byte(rel), 0o644); err != nil {
+				return err
+			}
+			if res, err = tx.Exec("INSERT INTO files"+meta+"slot_ids, version_id, relative_path, size, added_at, origin, placed_by) "+vals+"?, ?, ?, 777, '2026-01-01T00:00:00Z', 'imported', 'hardlink')",
+				fmt.Sprintf("[%d]", slot), version, rel); err != nil {
+				return err
+			}
+			file, _ = res.LastInsertId()
+			if _, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", file, slot); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		e.t.Fatal(err)
+	}
+	do(204, "DELETE", fmt.Sprintf("/api/v1/titles/%d/versions/%d", got.Title.ID, audiobook), "")
+	do(200, "POST", fmt.Sprintf("/api/v1/titles/%d/delete", got.Title.ID), `{"delete_files":true,"apply":true}`)
+	do(200, "POST", "/api/v1/holding/delete", fmt.Sprintf(`{"ids":[%d]}`, file))
+	do(204, "DELETE", fmt.Sprintf("/api/v1/library-folders/%d", folder.ID), "")
+	return downloads, releases
+}
+
 // rowsOfBooks is every row of the made-up books and every file on disk.
 func (e *booksEnv) rowsOfBooks() string {
 	e.t.Helper()
@@ -374,7 +453,7 @@ func (e *booksEnv) asOff(book int64) {
 		"releases":        "SELECT min(id) FROM releases",
 		"release-files":   "SELECT min(id) FROM releases",
 		"held":            "SELECT min(id) FROM releases",
-		"turned-down":     "SELECT max(id) FROM releases",
+		"turned-down":     "SELECT min(id) FROM releases WHERE state = 'turned_down'",
 		"files":           "SELECT min(id) FROM files",
 		"subtitles":       "SELECT min(id) FROM subtitles",
 		"reports":         "SELECT min(id) FROM reports",
@@ -433,9 +512,15 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 	before := e.getAll(1)
 	e.books(true)
 	book := e.writeBooks()
+	goneDownloads, goneReleases := e.leaveTraces()
 	shown := e.getAll(book)
-	if !strings.Contains(shown["/api/v1/events?limit=200"], "holding folder of Zephyrine books") {
-		t.Fatalf("History does not name the books folder: %s", shown["/api/v1/events?limit=200"])
+	for _, folder := range []string{"books", "attic"} {
+		if !strings.Contains(shown["/api/v1/events?limit=200"], "holding folder of Zephyrine "+folder) {
+			t.Fatalf("History does not name the %s folder: %s", folder, shown["/api/v1/events?limit=200"])
+		}
+	}
+	if !strings.Contains(shown["/api/v1/turned-down"], "Zephyrine.Pell.Mole") {
+		t.Fatalf("the Release of a removed copy is not listed: %s", shown["/api/v1/turned-down"])
 	}
 	var version int64
 	if err := e.store.Read().QueryRow("SELECT min(id) FROM versions WHERE book_format != ''").Scan(&version); err != nil {
@@ -472,6 +557,22 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 		t.Errorf("off, other requests answer\n%s\nand while on\n%s", now, others)
 	}
 	e.asOff(book)
+	for _, id := range goneDownloads {
+		if st, b := e.call(e.owner, "GET", fmt.Sprintf("/api/v1/downloads/%d/detail", id), ""); st != 404 {
+			t.Errorf("off, the Download %d of a removed copy answered %d %s", id, st, b)
+		}
+	}
+	for _, id := range goneReleases {
+		if st, b := e.call(e.owner, "DELETE", fmt.Sprintf("/api/v1/turned-down/%d", id), ""); st != 404 {
+			t.Errorf("off, the Release %d of a removed copy answered %d %s", id, st, b)
+		}
+	}
+	// The routes take a key in any case, and the long s as an s.
+	for _, key := range []string{"IDS", "Ids", "id\u017f"} {
+		if st, b := e.call(e.owner, "POST", "/api/v1/titles/delete", fmt.Sprintf(`{%q:[%d],"delete_files":true,"apply":true}`, key, book)); st != 404 {
+			t.Errorf("off, deleting a book as %s answered %d %s", key, st, b)
+		}
+	}
 	if st, b := e.call(e.owner, "POST", "/api/v1/books", `{"id":"holyarrs:bk-1","forms":[{"format":"ebook"}]}`); st != 404 {
 		t.Errorf("adding a book while off answered %d %s", st, b)
 	}
