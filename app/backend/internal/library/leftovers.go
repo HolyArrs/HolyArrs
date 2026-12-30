@@ -459,6 +459,9 @@ func (s *Service) handleRescanTitle(ctx context.Context, r *jobs.Run) error {
 			return fmt.Errorf("refresh: %w", err)
 		}
 	}
+	if err := s.waitTakeover(ctx, id); err != nil {
+		return err
+	}
 	res, err := s.RescanTitle(ctx, id, JobActor(r))
 	left := 0
 	if ls, lerr := s.Leftovers(ctx, id); lerr == nil {

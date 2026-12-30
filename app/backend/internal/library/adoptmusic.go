@@ -731,11 +731,11 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 					a.Unknown = append(a.Unknown, f.Path+": "+f.Why)
 					continue
 				}
-				var exists int
-				if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND relative_path = ? AND state != 'gone'", v.ID, f.Path).Scan(&exists); err != nil {
+				var exists, linked int // linked: the track has it already, as a deleted artist's kept files do
+				if err := tx.QueryRow("SELECT count(*), COALESCE(sum(id = (SELECT file_id FROM slots WHERE id = ?)), 0) FROM files WHERE version_id = ? AND relative_path = ? AND state != 'gone'", f.slot, v.ID, f.Path).Scan(&exists, &linked); err != nil {
 					return err
 				}
-				if exists > 0 {
+				if adopted += linked; exists > 0 {
 					continue
 				}
 				ext := strings.ToLower(path.Ext(f.Path))
