@@ -114,6 +114,29 @@ test('a plugin page is told the theme picked in HolyArrs, not the device', async
 	await ctx.close();
 });
 
+test('a plugin page is told the language picked in HolyArrs, and none while HolyArrs follows the browser', async ({ browser }) => {
+	test.setTimeout(300_000);
+	const ctx = await browser.newContext({ locale: 'en-US' });
+	const page = await ctx.newPage();
+	await signedIn(page);
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const keep = async (language: string) => expect((await page.request.put('/api/v1/my/language', { headers: { 'X-CSRF-Token': csrf }, data: { language } })).ok()).toBe(true);
+	const told = () => page.frameLocator('iframe').locator('html').evaluate(() => new URLSearchParams(location.search).get('lang'));
+
+	await page.goto('/add-ons/player/night');
+	expect(await told()).toBeNull();
+
+	// Kept on the account only: this browser hears of it after the app has started.
+	await keep('pl');
+	try {
+		await page.goto('/add-ons/player/night');
+		expect(await told()).toBe('pl');
+	} finally {
+		await keep('');
+	}
+	await ctx.close();
+});
+
 // Browsers paint a page that doesn't say it is dark solid white inside the dark app. In the default theme only a page
 // with light text is marked dark; one with dark text, or none of its own, needs that white.
 test('a plugin page with light text is marked dark in the default dark theme, other pages are left alone', async ({ browser }) => {

@@ -571,7 +571,7 @@ A page can load its own files (scripts, module scripts, style sheets, pictures a
 
 Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Use it rather than `prefers-color-scheme`: inside the sandboxed frame that always follows the device, so it is wrong for anyone who picked a theme in HolyArrs that differs from their device's.
 
-- The page's address ends in `?theme=light` or `?theme=dark`, so you can draw in the right theme from the first paint.
+- The page's address has `?theme=light` or `?theme=dark`, so you can draw in the right theme from the first paint.
 - The page gets a `{"theme": "dark"}` message when it has loaded and each time the person switches theme. The page is not reloaded.
 
 ```html
@@ -585,6 +585,16 @@ Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Us
 ```
 
 Then style both with `:root[data-theme='dark'] { ... }`.
+
+### The language
+
+After HolyArrs 1.4.26, your page's address also has the language the person picked in HolyArrs, such as `?theme=dark&lang=pl`. The codes are the ones HolyArrs uses, in lowercase: `pl`, `pt-br`, `zh-cn`, `es-419`. There is no `lang` when the person lets HolyArrs follow their browser, or on older versions, so use the browser's language then:
+
+```js
+const lang = new URLSearchParams(location.search).get('lang') ?? navigator.language;
+```
+
+`lang` is the person's pick, even while HolyArrs has no language pack for it and shows English. If your plugin does not have that language, fall back to one it has.
 
 ### Theme colours and fonts
 

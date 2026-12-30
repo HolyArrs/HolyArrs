@@ -1,6 +1,7 @@
 // Home cards, title page sections and pages that running plugins add. A plugin sends plain data;
 // HolyArrs draws it, so no plugin markup or script ever runs in the app's own page.
 import { api } from '#lib/core/api.ts';
+import type { LocaleChoice } from '#lib/core/i18n/i18n.svelte.ts';
 import { to } from '#lib/core/paths.ts';
 import type { MenuItem } from './Menu.svelte';
 
@@ -213,11 +214,12 @@ export function openCall(e: { source: unknown; origin: string; data: unknown }, 
 
 // A plugin page's address with the theme picked in HolyArrs. A sandboxed page's prefers-color-scheme always
 // follows the device, and browsers don't pass the frame's color-scheme in, so the page is told the theme instead:
-// here for its first paint, and by a { theme } message when it changes.
-export function themedPage(url: string, theme: 'light' | 'dark'): string {
+// here for its first paint, and by a { theme } message when it changes. The language picked in HolyArrs goes along;
+// 'auto' is left out, because the page can follow the browser by itself.
+export function themedPage(url: string, theme: 'light' | 'dark', lang: LocaleChoice): string {
 	const at = url.includes('#') ? url.indexOf('#') : url.length;
 	const path = url.slice(0, at);
-	return `${path}${path.includes('?') ? '&' : '?'}theme=${theme}${url.slice(at)}`;
+	return `${path}${path.includes('?') ? '&' : '?'}theme=${theme}${lang === 'auto' ? '' : `&lang=${lang}`}${url.slice(at)}`;
 }
 
 /**
