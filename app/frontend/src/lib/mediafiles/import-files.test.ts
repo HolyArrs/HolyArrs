@@ -137,6 +137,47 @@ describe('import files by hand', () => {
 		expect(t2).toEqual({ [flac.path]: false, [sure.path]: true });
 	});
 
+	it('ticks only the best of two video files going to the same episode or movie', () => {
+		const ep1080: ByHandFile = {
+			path: '/in/Copper.Valley.S01E01.1080p.WEB-DL.mkv',
+			name: 'Copper.Valley.S01E01.1080p.WEB-DL.mkv',
+			size: 5000,
+			kind: 'video',
+			quality: '1080p_web',
+			guess: { title_id: 1, title_name: 'Copper Valley', title_kind: 'show', version_id: 10, season: 1, episode: 1, confidence: 0.9 }
+		};
+		const ep2160: ByHandFile = {
+			...ep1080,
+			path: '/in/Copper.Valley.S01E01.2160p.WEB-DL.mkv',
+			name: 'Copper.Valley.S01E01.2160p.WEB-DL.mkv',
+			size: 2000,
+			quality: '2160p_web'
+		};
+		const epOtherVer: ByHandFile = { ...ep1080, path: '/in/v2/Copper.Valley.S01E01.1080p.WEB-DL.mkv', guess: { ...ep1080.guess, version_id: 11 } };
+		const ep2: ByHandFile = { ...ep1080, path: '/in/Copper.Valley.S01E02.1080p.WEB-DL.mkv', guess: { ...ep1080.guess, episode: 2 } };
+		const files = [ep1080, ep2160, epOtherVer, ep2];
+		const picks = Object.fromEntries(files.map((f) => [f.path, startPick(f)]));
+		const ticked = Object.fromEntries(files.map((f) => [f.path, startTicked(f, picks[f.path])]));
+		const held = oneTickPerTrack(files, picks, ticked);
+		expect(ticked).toEqual({ [ep1080.path]: false, [ep2160.path]: true, [epOtherVer.path]: true, [ep2.path]: true });
+		expect(held).toEqual({ [ep1080.path]: true });
+
+		// Equal quality breaks ties by size; movies deduplicate per version too.
+		const movSmall: ByHandFile = {
+			path: '/in/Film.1080p.WEB-DL.mkv',
+			name: 'Film.1080p.WEB-DL.mkv',
+			size: 1000,
+			kind: 'video',
+			quality: '1080p_web',
+			guess: { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 20, confidence: 0.9 }
+		};
+		const movBig: ByHandFile = { ...movSmall, path: '/in/Film.1080p.WEB-DL.big.mkv', size: 3000 };
+		const movPicks = { [movSmall.path]: startPick(movSmall), [movBig.path]: startPick(movBig) };
+		const movTicked = { [movSmall.path]: true, [movBig.path]: true };
+		expect(oneTickPerTrack([movSmall, movBig], movPicks, movTicked)).toEqual({ [movSmall.path]: true });
+		expect(movTicked).toEqual({ [movSmall.path]: false, [movBig.path]: true });
+	});
+
 	it('says why a file failed in the picked language', () => {
 		lang.value = 'fr';
 		lang.words = { ...(en as Record<string, string>), 'server.importer.the-file-could-not-be-placed-2': 'le fichier ne peut pas être placé' };

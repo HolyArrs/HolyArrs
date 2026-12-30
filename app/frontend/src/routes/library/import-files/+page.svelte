@@ -241,7 +241,7 @@
 		};
 		const f = files.find((x) => x.path === editFor);
 		ticked[editFor] = !!f && !blocker(f, picks[editFor]);
-		held[editFor] = false;
+		held = oneTickPerTrack(files, picks, ticked);
 		editFor = null;
 	}
 
@@ -250,6 +250,7 @@
 		if (!p) return;
 		picks[f.path] = { ...p, replace: on };
 		ticked[f.path] = !blocker(f, picks[f.path]);
+		held = oneTickPerTrack(files, picks, ticked);
 	}
 
 	async function doImport() {
@@ -345,7 +346,7 @@
 									<span class="small">{tr('mediafiles.byHand.replace')}</span>
 								</label>
 							{/if}
-							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr('mediafiles.byHand.music.sameTrack')}</p>{/if}{/if}
+							{#if done?.outcome !== 'placed'}{#if why}<p class="xs muted">{why}</p>{:else if f.note}<p class="xs muted">{serverWords(f.note)}</p>{:else if held[f.path] && !ticked[f.path] && !done}<p class="xs muted">{tr(p?.title_kind === 'artist' ? 'mediafiles.byHand.music.sameTrack' : p?.title_kind === 'show' ? 'mediafiles.byHand.sameEpisode' : 'mediafiles.byHand.sameMovie')}</p>{/if}{/if}
 							{#if done}
 								<p class="xs" class:ok-text={done.outcome === 'placed'} class:bad-text={done.outcome !== 'placed'} role="status">
 									{resultLine(done)}{#if done.title_id && done.outcome === 'placed'}{' · '}<a href={to(`/library/${done.title_id}`)}>{tr('mediafiles.poster.open')}</a>{/if}
