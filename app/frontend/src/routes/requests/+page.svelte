@@ -343,8 +343,8 @@
 	let reading = false;
 	$effect(() => {
 		if (!inbox.unread || reading) return;
+		// The unread ones can all be older than the messages loaded here (the newest 30): read them too, or the badge stays.
 		const unread = inbox.messages.filter((m) => !m.read_at);
-		if (!unread.length) return;
 		reading = true;
 		untrack(() => (fresh = new Set([...fresh, ...unread.flatMap((m) => (m.ask_id ? [m.ask_id] : []))])));
 		// Their alerts come from the bell (bell-feeds), on every page.

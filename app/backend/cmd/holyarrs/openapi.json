@@ -23310,7 +23310,7 @@
     },
     "/api/v1/messages/read": {
       "post": {
-        "description": "The messages named in ids, or every unread message when no body is sent.",
+        "description": "The messages named in ids, or every unread message when there is no ids.",
         "operationId": "readMessages",
         "requestBody": {
           "content": {

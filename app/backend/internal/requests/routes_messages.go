@@ -7,7 +7,7 @@ import (
 )
 
 // readMessages marks the person's messages read: the ones named, or all of
-// them when the call names none (no body, as before).
+// them when the call names none (no body or no ids).
 func (h *AskHandlers) readMessages(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		IDs *[]int64 `json:"ids"`
