@@ -57,6 +57,7 @@
 	const items = $derived(itemsFor(files, picks, ticked, mode));
 	const seasons = $derived([...new Set(episodes.map((e) => e.season))].sort((a, b) => a - b));
 	const seasonEps = $derived(episodes.filter((e) => e.season === season));
+	const pickedEp = $derived(chosen?.kind === 'show' ? episodes.find((e) => e.season === season && e.episode === episode) : undefined);
 	const pickedTrack = $derived(tracks.find((x) => x.id === trackId));
 	const discs = $derived(Math.max(1, ...tracks.map((x) => x.disc)));
 
@@ -237,6 +238,7 @@
 			version_id: versionId || undefined,
 			season: show ? season : undefined,
 			episode: show ? episode : undefined,
+			episode_name: show ? pickedEp?.name || undefined : undefined,
 			has_file: hasFile()
 		};
 		const f = files.find((x) => x.path === editFor);
@@ -421,7 +423,7 @@
 											{/if}
 										</div>
 										<div class="row end tight">
-											<span class="small muted">{chosen.name}{chosen.kind === 'show' && episode !== undefined ? ` · ${episodeCode(season, episode)}` : ''}{chosen.kind === 'artist' && pickedTrack ? ` · ${String(pickedTrack.number).padStart(2, '0')}${pickedTrack.name ? ` ${pickedTrack.name}` : ''}` : ''}</span>
+											<span class="small muted">{chosen.name}{chosen.kind === 'show' && episode !== undefined ? ` · ${episodeCode(season, episode)}${pickedEp?.name ? ` · ${pickedEp.name}` : ''}` : ''}{chosen.kind === 'artist' && pickedTrack ? ` · ${String(pickedTrack.number).padStart(2, '0')}${pickedTrack.name ? ` ${pickedTrack.name}` : ''}` : ''}</span>
 											<Button variant="primary" size="sm" onclick={useMatch} disabled={switching || (chosen.kind === 'show' && (season === undefined || episode === undefined)) || (chosen.kind === 'artist' && !trackSlot(pickedTrack))}>{tr('library.byHand.useThis')}</Button>
 										</div>
 									{/if}

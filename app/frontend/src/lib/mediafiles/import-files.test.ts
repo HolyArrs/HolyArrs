@@ -22,6 +22,10 @@ describe('import files by hand', () => {
 	it('starts from the guess', () => {
 		const p = startPick(show());
 		expect(pickLine(p)).toBe('Copper Valley (2025) · S01E02');
+		const named = startPick(show({ guess: { ...show().guess, episode_name: 'Part 2: Subtle Beast' } }));
+		expect(named?.episode_name).toBe('Part 2: Subtle Beast');
+		expect(pickLine(named)).toBe('Copper Valley (2025) · S01E02 · Part 2: Subtle Beast');
+		expect(pickLine({ ...named!, episode: undefined })).toBe('Copper Valley (2025) · pick the episode');
 		expect(startPick(show({ guess: { confidence: 0 } }))).toBeNull();
 		expect(pickLine(null)).toBe('No match yet');
 	});
