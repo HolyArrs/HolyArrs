@@ -4,10 +4,12 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // otherYearKey marks a stored Release that only a search under another year
@@ -81,54 +83,93 @@ func nearYear(all []found, year int) []found {
 	return out
 }
 
-// otherYearFilm checks a Release found under another year than the movie's. A
-// film of the same name that is as near to that year as the movie is may be
-// the one released, so the Release waits for a person to pick. So it does when
-// the films of that name could not all be looked up, or the movie itself is not
-// among them. library is the other movies.
-func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup, ti mediafiles.Title, it Item, p releasename.Result, m mediafiles.Match, library []mediafiles.TitleRef) mediafiles.Match {
-	if m.Conf == releasename.Guess || sameMovieID(ti, it) {
+// yearOff says a movie's Release was matched with a year one off the movie's
+// own, and films of that name can be looked up.
+func (s *Searcher) yearOff(ti mediafiles.Title, p releasename.Result, m mediafiles.Match) bool {
+	return m.Title != nil && m.Conf != releasename.Guess && (ti.Kind == "" || ti.Kind == "movie") &&
+		p.Year.Value != 0 && ti.Year != nil && p.Year.Value != *ti.Year &&
+		s.SearchMovies != nil && ti.SourceIDs["tmdb"] != ""
+}
+
+// otherYearFilm checks a Release whose year is one off the movie's. When
+// another film that is as near to that year may be the one released, it waits
+// for a person to pick, whichever way it came in. strict is for one that only a
+// search under another year found: it also waits when the films could not all be
+// looked up or the movie is not among them. library is the other movies.
+func (s *Searcher) otherYearFilm(ctx context.Context, seen map[string]filmLookup, ti mediafiles.Title, it Item, p releasename.Result, m mediafiles.Match, library []mediafiles.TitleRef, strict bool) mediafiles.Match {
+	if sameMovieID(ti, it) {
 		return m
 	}
 	if otherMovieID(ti, it) {
 		return mediafiles.Match{Conf: releasename.Unknown, Detail: "the Source's id for it is another movie's"}
 	}
-	doubt := func(why string) mediafiles.Match {
+	wait := func(why string) mediafiles.Match {
 		m.Conf, m.Detail = releasename.Guess, m.Detail+"; "+why
 		return m
 	}
 	if o := mediafiles.MatchTitle(p, library).Title; o != nil {
-		return doubt(fmt.Sprintf("%q (%d) is also called that", o.Name, o.Year))
+		return wait(fmt.Sprintf("%q (%d) is also called that", o.Name, o.Year))
 	}
-	got := s.filmsCalled(ctx, seen, p)
-	if got.err != nil {
-		return doubt("other films of that name could not be looked up")
-	}
-	name, own := releasename.CleanName(p.Title.Value), releasename.CleanName(ti.SearchName())
+	// Two names in one ("Local AKA Original") or words a person searched by are
+	// no film's name to look up; the movie's own name is then asked too.
 	known := false
-	for _, f := range got.films {
-		id := f.IDs["tmdb"]
-		if id != "" && id == ti.SourceIDs["tmdb"] {
-			known = true
-			continue
+	for _, name := range []string{p.Title.Value, ti.SearchName()} {
+		got := s.filmsCalled(ctx, seen, name)
+		if got.err != nil {
+			if strict {
+				return wait("other films of that name could not be looked up")
+			}
+			return m
 		}
-		// A film with no year yet may be of any year.
-		if id == "" || f.Year != 0 && (f.Year < p.Year.Value-1 || f.Year > p.Year.Value+1) {
-			continue
-		}
-		for _, n := range append([]string{f.Name}, f.OtherNames...) {
-			if releasename.SameName(n, name) || releasename.SameName(n, own) {
-				return doubt(fmt.Sprintf("another film is called %q (%d)", n, f.Year))
+		for _, f := range got.films {
+			id := f.IDs["tmdb"]
+			if id != "" && id == ti.SourceIDs["tmdb"] {
+				known = true
+				continue
+			}
+			// A film with no year yet may be of any year.
+			if id == "" || f.Year != 0 && (f.Year < p.Year.Value-1 || f.Year > p.Year.Value+1) {
+				continue
+			}
+			if mayBeCalled(f, name) {
+				return wait(fmt.Sprintf("%q (%d) may be the film it is", f.Name, f.Year))
 			}
 		}
+		if strict && len(got.films) >= filmsPage {
+			return wait("too many films have a name like that to check them all")
+		}
+		if known {
+			return m
+		}
 	}
-	if !known {
-		return doubt("the films looked up by that name do not hold this one")
-	}
-	if len(got.films) >= filmsPage {
-		return doubt("too many films have a name like that to check them all")
+	if strict {
+		return wait("the films looked up by that name do not hold this one")
 	}
 	return m
+}
+
+// mayBeCalled says a film that a lookup of name gave may be released under it:
+// it has that name, with or without a subtitle, or it shows no name with those
+// words. A lookup knows translated names too and shows only the English and the
+// original one, so such a film came up by a name that is not shown.
+func mayBeCalled(f metadata.Movie, name string) bool {
+	want := releasename.CleanName(name)
+	words, shown := strings.Fields(want), false
+	for _, n := range append([]string{f.Name}, f.OtherNames...) {
+		if releasename.SameName(n, want) {
+			return true
+		}
+		for _, sep := range []string{":", "(", " - ", " \u2013 ", " \u2014 ", " or ", " or:"} {
+			if head, _, ok := strings.Cut(n, sep); ok && releasename.SameName(head, want) {
+				return true
+			}
+		}
+		shown = shown || slices.ContainsFunc(releasename.NameForms(n), func(form string) bool {
+			has := strings.Fields(form)
+			return !slices.ContainsFunc(words, func(w string) bool { return !slices.Contains(has, w) })
+		})
+	}
+	return !shown
 }
 
 // filmsMissed says a Release found under another year was judged while films

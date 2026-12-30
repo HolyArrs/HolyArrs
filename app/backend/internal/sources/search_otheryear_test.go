@@ -349,7 +349,7 @@ func judgedAgainKeepsID(t *testing.T, at, wrong string, marked bool) {
 	}
 }
 
-// While films cannot be looked up, each name and year is tried once in a
+// While films cannot be looked up, each name is tried once in a
 // search, and the next automatic search asks the Sources again.
 func TestOtherYear_LookupDown(t *testing.T) {
 	x := newOtherYear(t)
@@ -358,8 +358,8 @@ func TestOtherYear_LookupDown(t *testing.T) {
 	tries := 0
 	x.s.SearchMovies = func(context.Context, string, int) ([]metadata.Movie, error) { tries++; return x.films, x.err }
 	x.err = errors.New("down")
-	if x.search(t, nil); tries != 2 || x.slot(t) == mediafiles.SlotChosen {
-		t.Fatalf("%d lookups, want 2; the Slot is %s", tries, x.slot(t))
+	if x.search(t, nil); tries != 1 || x.slot(t) == mediafiles.SlotChosen {
+		t.Fatalf("%d lookups, want 1; the Slot is %s", tries, x.slot(t))
 	}
 	x.err = nil
 	if got := x.search(t, nil); !slices.Equal(got, []string{askOwn, askBefore}) || x.slot(t) != mediafiles.SlotChosen {
@@ -377,7 +377,7 @@ func TestOtherYearFilm_SourceID(t *testing.T) {
 		return []metadata.Movie{film("900", "Glass Orchard", 1970)}, nil
 	}}
 	for id, want := range map[int]releasename.Conf{0: releasename.Guess, 500: releasename.Likely, 900: releasename.Unknown} {
-		got := s.otherYearFilm(context.Background(), map[string]filmLookup{}, ti, Item{TMDb: id, OtherYear: true}, p, m, nil)
+		got := s.otherYearFilm(context.Background(), map[string]filmLookup{}, ti, Item{TMDb: id, OtherYear: true}, p, m, nil, true)
 		if got.Conf != want || (got.Title == nil) != (id == 900) {
 			t.Errorf("id %d: %v %s", id, got.Conf, got.Detail)
 		}

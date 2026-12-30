@@ -54,7 +54,7 @@ type slotCtx struct {
 	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
-	// films are the films looked up while judging, kept for a whole search.
+	// films are the films looked up while judging, kept for a whole search or feed check.
 	films map[string]filmLookup
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
@@ -219,13 +219,20 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		if m.Title != nil && outSince != nil && !f.byID {
 			m = s.sameNameFilm(ctx, c.films, c.ti, f.item, p, m)
 		}
-		if m.Title != nil && f.item.OtherYear {
+		if !f.byID && s.yearOff(c.ti, p, m) {
 			if library == nil {
 				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
 					return nil, nil, err
 				}
 			}
-			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library)
+			// A Release already held passed this check before: only another
+			// film undoes that, not a lookup that fails now.
+			held := c.sl.HeldReleaseID != nil && f.relID == *c.sl.HeldReleaseID
+			// A feed may bring again what such a search left for a person.
+			if !f.item.OtherYear && foundByOtherYear(ctx, s.Store.Read(), f.src.ID, f.item.Title) {
+				f.item.OtherYear, all[i].item.OtherYear = true, true
+			}
+			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library, f.item.OtherYear && !held)
 		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
