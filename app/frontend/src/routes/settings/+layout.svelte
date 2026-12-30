@@ -7,6 +7,7 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { outsideWay } from '#lib/ui/sensitive.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import { homeArt, startArt } from './(home)/art.svelte.ts';
@@ -135,6 +136,8 @@
 			// Move from other apps shows its own set-a-password card in the step.
 			if (!session.s.hasPassword && detail?.path?.startsWith('/migrate')) return;
 			if (reauth !== 'load') reauth = method === 'GET' ? 'load' : 'save';
+			// The pop-up is the answer: the page's own "couldn't save" for the same press stays quiet.
+			if (reauth === 'save') toasts.hush(200);
 		};
 		window.addEventListener('holyarrs:reauth', onReauth);
 		return () => window.removeEventListener('holyarrs:reauth', onReauth);

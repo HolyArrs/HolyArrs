@@ -107,6 +107,9 @@ test("A button in a sheet asks on top of the sheet, which keeps what was typed",
   await box.locator("input[type=password]:visible").fill(owner().password);
   await box.getByRole("button", { name: "Confirm", exact: true }).click();
   await expect(box).toBeHidden();
+  // The question was the only answer: no failure message, and the cursor is back where it was pressed.
+  await expect(page.getByText("Couldn't set password")).toHaveCount(0);
+  await expect(sheet.getByRole("button", { name: "Set password" })).toBeFocused();
   await expect(sheet.locator("#pw-new")).toHaveValue("a-made-up-word");
   await sheet.getByRole("button", { name: "Set password" }).click();
   await expect(sheet).toBeHidden();
