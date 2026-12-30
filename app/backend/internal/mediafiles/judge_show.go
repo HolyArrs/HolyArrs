@@ -216,14 +216,19 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 			out = append(out, eps[i])
 		}
 	}
-	if p.Kind.Value == releasename.KindEpisode && sh.Name != "" {
+	if (p.Kind.Value == releasename.KindEpisode || p.Kind.Value == releasename.KindSpecial) && sh.Name != "" {
+		among := eps
+		if p.Kind.Value == releasename.KindSpecial {
+			// An unaired "Pilot" is not the first episode of that name.
+			among = slices.DeleteFunc(slices.Clone(eps), func(e EpisodeRef) bool { return e.Season > 0 })
+		}
 		var numbered *EpisodeRef
 		if len(out) == 1 {
 			numbered = &out[0]
 		}
 		// "Goodbye Toby Part 2" is not "Goodbye Toby" when its number is known
 		// to be one part of it.
-		if e, ok := byName(sh.Name, numbered, eps); ok && (numbered != nil || !e.Alias.Has(sh.Seasons[0], sh.Episodes[0]) || e.Alias.heldBy(sh.Seasons[0], sh.Episodes)) {
+		if e, ok := byName(sh.Name, numbered, among); ok && (numbered != nil || !e.Alias.Has(sh.Seasons[0], sh.Episodes[0]) || e.Alias.heldBy(sh.Seasons[0], sh.Episodes)) {
 			return []EpisodeRef{e}, ""
 		}
 	}
@@ -365,7 +370,7 @@ func NamesOneOfDay(p releasename.Result, eps []EpisodeRef) bool {
 // short with "..." moves nothing.
 // In another season, when the numbers name an episode, it needs the whole name, leading article kept. The numbers win when the
 // numbered episode's name is unknown or a stand-in ("TBA"), and when two
-// episodes share the name.
+// episodes share the name. A special's name is looked for among specials only.
 func byName(name string, numbered *EpisodeRef, eps []EpisodeRef) (EpisodeRef, bool) {
 	f := releasename.FormOf(name)
 	if f.Plain == "" || f.Cut {
@@ -417,7 +422,7 @@ func sourceForm(name string) releasename.NameForm {
 // rather than its numbers (see byName).
 func ByName(p releasename.Result, e EpisodeRef) bool {
 	sh := p.Show
-	if sh == nil || sh.Name == "" || p.Kind.Value != releasename.KindEpisode || len(sh.Seasons) == 0 || len(sh.Episodes) != 1 {
+	if sh == nil || sh.Name == "" || p.Kind.Value != releasename.KindEpisode && p.Kind.Value != releasename.KindSpecial || len(sh.Seasons) == 0 || len(sh.Episodes) != 1 {
 		return false
 	}
 	return !e.ownNumber(sh.Seasons[0], sh.Episodes[0]) && !e.Alias.heldBy(sh.Seasons[0], sh.Episodes)
