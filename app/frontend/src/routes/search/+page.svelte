@@ -39,7 +39,7 @@
 	import { focusOnOpen, forgetReturn, playFieldEntry, searchField, searchHooks } from '#lib/core/search-field.svelte.ts';
 	import { api, message, ApiError, isSourceOff } from '#lib/core/api.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { reducedMotion } from '#lib/core/motion.ts';
+	import { phone, reducedMotion } from '#lib/core/motion.ts';
 	import { plainReason } from '#lib/core/plain.ts';
 	import type { Ask, LibraryFolder, LookupMovie, LookupShow, PickRulesView, TitleView } from '#lib/core/types.ts';
 
@@ -58,9 +58,9 @@
 	/** What was on screen when the current search started: kept up until the new answers arrive. */
 	let stale = $state.raw<{ groups: Record<Card['type'], Card[] | null>; lib: LibraryAnswer | null } | null>(null);
 	const browse = createSearchBrowse({ get scope() { return scope; }, get cols() { return cols; } });
-	// The entry: a mosaic dissolve down the whole visible page, the tiles rising row by row behind it; under reduced motion the band alone. Timing: a 120 ms hold, the band builds to about 900 ms, the last visible row lands by about 1.1 s, the field's glow settles by about 1.4 s. Only transform and opacity move.
+	// The entry: a mosaic dissolve down the whole visible page, the tiles rising row by row behind it; under reduced motion the band alone. Timing: a 120 ms hold, the band builds to about 900 ms, the last visible row lands by about 1.1 s, the field's glow settles by about 1.4 s. Only transform and opacity move. Phones skip the mosaic: it covered the field they are about to type in.
 	const calm = reducedMotion();
-	let revealing = $state(true);
+	let revealing = $state(!phone());
 	const entryCtx = {
 		get revealing() {
 			return revealing;
@@ -348,7 +348,7 @@
 		searchHooks.submit = () => void run(new SubmitEvent('submit'));
 		searchHooks.blur = blurred;
 		searchHooks.exit = entry.exit;
-		if (!(document.activeElement instanceof HTMLInputElement)) focusOnOpen();
+		focusOnOpen();
 		playFieldEntry(calm || restored);
 		return () => {
 			searchHooks.submit = searchHooks.blur = searchHooks.exit = undefined;
@@ -471,8 +471,7 @@
 
 <section class="search" class:calm data-testid="search-page">
 	<h1 class="sr-only">{t('discover.search.search')}</h1>
-	<div class="close-row"><Button variant="secondary" icon="x" onclick={entry.exit} data-testid="search-page-close">{t('discover.search.close')}</Button></div>
-	<div class="phone-field"><SearchField searchKey="" testid="search-box-phone" id="q-phone" closable={false} /></div>
+	<div class="phone-field"><SearchField searchKey="" testid="search-box-phone" id="q-phone" back /></div>
 	<MetadataNotice />
 
 	<SearchTypes options={scopeOptions} {scope} onscope={setScope} filtersApply={sf.applies(scope)} filters={sf.filters} onfilters={(f) => sf.set(f)} />
@@ -725,14 +724,13 @@
 <style>
 	.search { --title-item: max(200px, calc((100vw - 96px) / 5.16)); display: flex; flex-direction: column; gap: 24px; padding-bottom: 48px; min-width: 0; }
 	@media (max-width: 1279px) { .search { --title-item: max(180px, calc((100vw - 64px) / 4.2)); } }
-	@media (max-width: 767px) { .search { --title-item: calc((100vw - 40px) / 2.3); } }
-	/* Desktop closes from the × in the top-bar field; phones (no top bar) keep this one. */
-	.close-row { display: none; }
-	@media (max-width: 767px) { .close-row { display: flex; justify-content: flex-end; } }
+	/* Phones: tight rows, so the first results show above the keyboard. */
+	@media (max-width: 767px) { .search { --title-item: calc((100vw - 40px) / 2.3); gap: 12px; } }
 	/* Phones only: the top bar (and its field) is hidden under 768 px. */
 	.phone-field { display: none; }
 	@media (max-width: 767px) { .phone-field { position: sticky; top: 8px; z-index: 22; display: flex; justify-content: center; } .phone-field :global(.ui-search) { width: 100%; } }
 	.results-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; margin-bottom: -12px; }
+	@media (max-width: 767px) { .results-head { margin-bottom: 0; } }
 	.results-head .count { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.results-head :global(.ui-seg) { flex: none; }
 	.results { display: flex; flex-direction: column; gap: 32px; min-width: 0; transition: opacity var(--dur-fast) var(--ease-out); } .results.holding { opacity: 0.6; }
@@ -762,7 +760,7 @@
 	.more { min-height: 40px; display: grid; place-items: center; padding: 16px 0; }
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--title-item), 1fr)); gap: 16px 5px; margin: -16px 0 0; padding: 0; list-style: none; }
 	.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 640px; }
-	.tips { margin: 0; padding-left: 1.2em; list-style: disc; color: var(--text-muted); font: var(--t-body); display: grid; gap: 4px; }
+	.tips { margin: 0; padding-inline-start: 1.2em; list-style: disc; color: var(--text-muted); font: var(--t-body); display: grid; gap: 4px; }
 	.tips li::marker { color: var(--text-faint, var(--text-muted)); }
 	.notice { margin: 0; padding: 10px 12px; border-radius: var(--r-btn); background: var(--surface-2); font: var(--t-callout); }
 	.notice.bad { color: var(--fail); }

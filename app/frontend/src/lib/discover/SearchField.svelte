@@ -11,7 +11,7 @@
 	import { inSettings, settingsFind } from '../core/settings-find.svelte.ts';
 
 	// The one search field in the top bar. Typing or Enter opens the Search page with the words; clicking an empty field opens it on Browse. Focus alone never moves the page (WCAG 3.2.1), so Tab passes through. Escape clears the words; a second Escape closes Search.
-	let { searchKey, testid = 'search-box', id = 'q', closable = true }: { searchKey: string; testid?: string; id?: string; closable?: boolean } = $props();
+	let { searchKey, testid = 'search-box', id = 'q', back = false }: { searchKey: string; testid?: string; id?: string; back?: boolean } = $props();
 
 	let el = $state<HTMLInputElement>();
 	$effect(() => (el ? registerField(el) : undefined));
@@ -158,8 +158,8 @@
 		return answer ? suggestHref(answer.items[j]) : '';
 	}
 	const here = $derived(appPath(page.url.pathname).startsWith('/search'));
-	// On Search one × does both jobs, as Escape does: it clears the words, then closes Search.
-	const one = $derived(here && closable);
+	// On Search one × does both jobs, as Escape does: it clears the words, then closes Search. With `back` (phones) an arrow closes Search and the × only clears.
+	const one = $derived(here && !back);
 	function clearOrClose() {
 		close();
 		if (searchField.term) {
@@ -173,7 +173,8 @@
 
 <form class="ui-search" role="search" onsubmit={submitted}>
 	<span class="glow" aria-hidden="true"></span>
-	<span class="ic" aria-hidden="true"><Icon name="search" size={16} /></span>
+	{#if back}<button type="button" class="back" aria-label={t('discover.searchField.close')} data-testid="search-page-close" onclick={() => searchHooks.exit?.()}><Icon name="back" size={20} /></button>
+	{:else}<span class="ic" aria-hidden="true"><Icon name="search" size={16} /></span>{/if}
 	<label class="sr-only" for={id}>{settings ? t('discover.searchField.searchSettings') : t('discover.searchField.searchForATitle')}</label>
 	{#if settings}
 	<input {id} bind:this={el} type="search" value={shown} oninput={(e) => settingsTyped(e.currentTarget.value)} onkeydown={settingsKey} placeholder={t('discover.searchField.searchSettings')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
@@ -211,6 +212,9 @@
 	.hint { position: absolute; inset-inline-end: 11px; padding: 2px 7px; border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); pointer-events: none; }
 	.close { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; }
 	.close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	.back { position: absolute; z-index: 1; inset-inline-start: 2px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-btn); background: none; color: var(--text); cursor: pointer; }
+	.back:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	form:has(.back) input { padding-inline: 44px; }
 	form:has(.close) .clear { inset-inline-end: 42px; }
 	form:has(.close) input { padding-inline-end: 84px; }
 	.clear { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-btn); background: none; color: var(--text-muted); cursor: pointer; }
