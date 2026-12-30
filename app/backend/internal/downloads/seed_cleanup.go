@@ -128,7 +128,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		globalRead := false
 		for _, d := range dls {
 			j, ok := jobs[strings.ToLower(d.ExternalID)]
-			if !ok || packStillOpen(d) {
+			if !ok || packStillOpen(ctx, m.Store.Read(), d) {
 				continue
 			}
 			g := dr.SeedGoal
@@ -191,13 +191,25 @@ func readByHash(ctx context.Context, e Engine, dr domain.Downloader, dls []domai
 }
 
 // packStillOpen reports a season pack fetched a few episodes at a time that
-// still has files switched off: more of it may be fetched later.
-func packStillOpen(d domain.Download) bool {
+// still has episodes after the cursor that Widen can switch on. Earlier
+// skipped episodes, already-owned episodes, and non-episode files (samples,
+// .nfo) never keep a pack open forever.
+func packStillOpen(ctx context.Context, db *sql.DB, d domain.Download) bool {
 	if d.PackFiles == nil {
 		return false
 	}
-	for _, f := range d.FilesSeen {
-		if f.Priority == 0 {
+	if len(d.PackFiles) == 0 {
+		return true
+	}
+	cursor := -1
+	for i, f := range d.PackFiles {
+		if f.On {
+			cursor = i
+		}
+	}
+	for i := cursor + 1; i < len(d.PackFiles); i++ {
+		ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots)
+		if err != nil || ok {
 			return true
 		}
 	}
