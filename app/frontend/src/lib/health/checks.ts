@@ -19,6 +19,7 @@ const kinds: Record<string, string> = {
 	get clear_waiting() { return t('health.kind.clearWaiting'); },
 	get save_folder() { return t('health.kind.saveFolder'); },
 	get same_downloader() { return t('health.kind.sameDownloader'); },
+	get unconfirmed_send() { return t('health.kind.unconfirmedSend'); },
 	get trailers() { return t('health.kind.trailers'); },
 	get people_check() { return t('health.kind.peopleCheck'); },
 	get plugin_import_check() { return t('health.kind.pluginImportCheck'); }

@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -36,6 +37,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		} else if t, err := time.Parse(time.RFC1123, pd); err == nil {
 			i.Published = t.UTC()
 		}
+		leechers := -1
 		for _, a := range it.Attrs {
 			switch strings.ToLower(a.Name) {
 			case "seeders":
@@ -45,6 +47,10 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			case "peers":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
+				}
+			case "leechers":
+				if n, err := strconv.Atoi(a.Value); err == nil && n >= 0 {
+					leechers = n
 				}
 			case "tag":
 				// Prowlarr also names its flags as tags.
@@ -64,6 +70,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				if h := MagnetHash(strings.TrimSpace(a.Value)); h != "" && i.InfoHash == "" {
 					i.InfoHash = h
 				}
+				i.MagnetName = magnetName(strings.TrimSpace(a.Value))
 			case "files":
 				if n, err := strconv.Atoi(a.Value); err == nil && n > 0 {
 					i.Files = n
@@ -82,8 +89,16 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 				}
 			}
 		}
+		// Some sites give leechers alone; peers counts the seeders too.
+		if i.Peers == nil && i.Seeders != nil && leechers >= 0 {
+			n := *i.Seeders + leechers
+			i.Peers = &n
+		}
 		if len(i.Languages) == 0 {
 			i.Languages = addLanguages(nil, it.Language)
+		}
+		if i.InfoHash == "" {
+			i.InfoHash = MagnetHash(i.Link)
 		}
 		if i.Title == "" || i.Link == "" {
 			continue
@@ -91,4 +106,20 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 		out = append(out, i)
 	}
 	return out, nil
+}
+
+// fullLink completes a link that names no server from its Source's address.
+func fullLink(source, format, link string) string {
+	ref, err := url.Parse(link)
+	if err != nil || ref.Scheme != "" || link == "" || format == "site" {
+		return link
+	}
+	if format != "rss" {
+		source = feedAddress(source)
+	}
+	base, err := url.Parse(source)
+	if err != nil || base.Host == "" {
+		return link
+	}
+	return base.ResolveReference(ref).String()
 }

@@ -109,7 +109,8 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		}
 
 		// The show's year or names changed during the wait, or the Release waited from before the year was checked.
-		if s.heldShowMiss(ctx, sl, rel) {
+		// Or its torrent turned up under unrelated names.
+		if s.heldShowMiss(ctx, sl, rel) || s.heldFake(ctx, sl.ID, rel.ID) {
 			_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 				if err := passOverHeldReleaseTx(tx, rel.ID, by); err != nil {
 					return err

@@ -51,10 +51,10 @@ func (r *run) neverAdd(it Item) (string, string) {
 	return result(err, ResCreated, "added to the Never-add list")
 }
 
-// A moved Source or Downloader is always created paused and without
-// local-network reach, whatever its keys: the owner checks each one, turns
-// on "reach the local network" where it belongs, and resumes it. The
-// link-local and metadata refusal of the dial policies stays either way.
+// A moved Source or Downloader is always created paused, whatever its keys:
+// the owner checks each one and resumes it. A Source gets no local-network
+// reach; a Downloader at a local address does. The link-local and metadata
+// refusal of the dial policies stays either way.
 func (r *run) source(it Item) (string, string) {
 	s := it.Source
 	if r.id("SELECT id FROM sources WHERE name = ? COLLATE NOCASE", it.Name) != 0 {
@@ -122,6 +122,9 @@ func (r *run) downloader(it Item) (string, string) {
 		if added := r.addKindCategoriesTo(d, have.ID); added != "" {
 			unseen += "; " + added
 		}
+		if added := r.fillKey(it.Key, have.ID); added != "" {
+			unseen += "; " + added
+		}
 		if filled := r.fillEmptyMaps(it.Key, d, maps); filled != "" {
 			return ResAlready, "a Downloader at this address is here; " + filled + unseen
 		}
@@ -145,6 +148,12 @@ func (r *run) downloader(it Item) (string, string) {
 	if len(dropped) > 0 {
 		what += "; not imported (they lead into the HolyArrs config folder): " + clip(strings.Join(dropped, ", "), 500)
 	}
+	// The key typed for reading this same app is carried over, so Resume is all
+	// that is left.
+	c, secret := r.downloaderKey(d)
+	if secret != "" {
+		what += "; keeps the " + keptSecretWord(c) + " you typed to read it"
+	}
 	what += unseen
 	if r.dry {
 		return ResCreate, what
@@ -159,17 +168,11 @@ func (r *run) downloader(it Item) (string, string) {
 		CategoryShows: d.CategoryShows, CategoryMovies: d.CategoryMovies, CategoryMusic: d.CategoryMusic, CategoriesImported: cats,
 		PathMap: maps, AfterImport: "leave", State: "disabled", Username: d.Username, ClearFinished: true, Writable: true}
 	// an address on this machine or the local network is where the old
-	// app reached it, so it may be reached there from the start; the key typed
-	// for reading this same app is carried over and it is not paused.
+	// app reached it, so it may be reached there once resumed.
 	local, _ := sources.BridgeIsLocal(r.ctx, d.URL)
-	c, secret := r.downloaderKey(d)
 	row.AllowLocal = local || (secret != "" && c.AllowLocalNetwork)
 	if secret != "" {
-		row.State = "ok"
-		if row.Username == "" {
-			row.Username = clip(c.Username, 100)
-		}
-		what = strings.Replace(what, "paused until you check and resume it", "uses the key you typed to read it", 1)
+		row.Username = keptUser(d.Adapter, row.Username, c)
 	}
 	err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
 		if secret != "" {
@@ -758,27 +761,4 @@ func (r *run) prowlarrKey(addr string) string {
 		return ""
 	}
 	return c.APIKey
-}
-
-// downloaderKey is the kept read credential of the SABnzbd or qBittorrent
-// at d's address (same scheme, host and port) and its secret: the API key
-// for SABnzbd, the password for qBittorrent. "" when none matches.
-func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, string) {
-	kind := map[string]Kind{"sabnzbd": SABnzbd, "qbittorrent": QBittorrent}[d.Adapter]
-	if r.m.Secrets == nil || kind == "" || originOf(d.URL) == "" {
-		return secretsfile.MoveCredential{}, ""
-	}
-	c, _, ok, err := secretsfile.ReadMoveCredentialAt(r.ctx, r.m.Store, r.m.Secrets, string(kind), d.URL)
-	if err != nil || !ok {
-		if c, ok, err = secretsfile.ReadMoveCredential(r.ctx, r.m.Store, r.m.Secrets, string(kind)); err != nil || !ok {
-			return secretsfile.MoveCredential{}, ""
-		}
-	}
-	if originOf(c.Address) != originOf(d.URL) {
-		return secretsfile.MoveCredential{}, ""
-	}
-	if kind == QBittorrent {
-		return c, c.Password
-	}
-	return c, strings.TrimSpace(c.APIKey)
 }

@@ -6113,23 +6113,7 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
-            "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
-            ],
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
             "type": "string"
           },
           "state": {
@@ -6393,23 +6377,28 @@
             "type": "string"
           },
           "site": {
-            "description": "Built-in site for format site: knaben, torrentscsv, subsplease, nyaa, yts, iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup. Nyaa searches its anime categories through its RSS. YTS searches movies from yts.pw through its JSON API.",
+            "description": "Site for format site: an id from GET /api/v1/sources/sites, which lists the sites HolyArrs can read now.",
+            "type": "string"
+          },
+          "site_agent": {
+            "description": "The browser user agent the cookie was made with.",
+            "type": "string"
+          },
+          "site_login": {
+            "description": "cookie signs in with the browser cookie sent as api_key.",
             "enum": [
-              "knaben",
-              "torrentscsv",
-              "subsplease",
-              "nyaa",
-              "yts",
-              "iptorrents",
-              "thepiratebay",
-              "limetorrents",
-              "tokyotoshokan",
-              "bangumimoe",
-              "torrentdownload",
-              "1337x",
-              "torrent9",
-              "bigfangroup"
+              "passkey",
+              "password",
+              "cookie"
             ],
+            "type": "string"
+          },
+          "site_secret": {
+            "description": "The second secret some sites ask beside the password. Empty keeps the saved one.",
+            "type": "string"
+          },
+          "site_user": {
+            "description": "Your user id on the site, or your user name on a site that signs in with a password (api_key is then the password).",
             "type": "string"
           },
           "tags": {
@@ -15489,7 +15478,7 @@
     },
     "/api/v1/downloaders/{id}/bulk": {
       "post": {
-        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). On a read-only Downloader of any kind, \"hide\" takes ended jobs off the Downloads screen and leaves them in the Downloader. Removing or hiding items HolyArrs did not send needs the settings permission.",
+        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). \"hide\" takes jobs of a Downloader of any kind off the Downloads screen and leaves them in it (on a read-only Downloader only ended ones); it ends the download HolyArrs had for one, and skips jobs the Downloader no longer lists. Removing or hiding items HolyArrs did not send needs the settings permission.",
         "parameters": [
           {
             "in": "path",
@@ -17931,6 +17920,10 @@
                         "client_note": {
                           "description": "Set when the Downloader refused to remove it: what it said. HolyArrs asks again on the next sync.",
                           "type": "string"
+                        },
+                        "left": {
+                          "description": "True when the job stays in the Downloader (in_client \"leave\").",
+                          "type": "boolean"
                         }
                       },
                       "type": "object"
@@ -36361,7 +36354,7 @@
     },
     "/api/v1/sources/{id}/handoff": {
       "post": {
-        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only IPTorrents and built-in sites that sign in with a browser cookie.",
+        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only sites that sign in with a browser cookie, or can.",
         "parameters": [
           {
             "in": "path",
@@ -36577,7 +36570,7 @@
     },
     "/api/v1/sources/{id}/test": {
       "post": {
-        "description": "Reads its caps (or its rss feed) and says the result in plain words. A working answer ends a back-off pause.",
+        "description": "Reads its caps (or its rss feed) and says the result in plain words. A working answer ends a back-off pause. On a site with a password sign-in it also signs in; when the site asks for a picture check or a two-step code, the answer has sign_in, and the next call sends back its step with the answer.",
         "operationId": "testSource",
         "parameters": [
           {
@@ -36589,6 +36582,32 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sign_in": {
+                    "properties": {
+                      "answer": {
+                        "type": "string"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "step": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
         "responses": {
           "200": {
             "content": {
@@ -36606,6 +36625,22 @@
                     },
                     "ok": {
                       "type": "boolean"
+                    },
+                    "sign_in": {
+                      "description": "What the site asks of you before it signs in: the picture to read and whether it takes a two-step code.",
+                      "properties": {
+                        "code": {
+                          "type": "boolean"
+                        },
+                        "picture": {
+                          "description": "A data: address.",
+                          "type": "string"
+                        },
+                        "step": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
                     },
                     "text": {
                       "type": "string"

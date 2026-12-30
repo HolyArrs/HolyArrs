@@ -411,7 +411,7 @@ func (b *builder) addDownloader(app Kind, from, name string, d *DownloaderPlan, 
 		d.Priority = 1
 	}
 	it := Item{Key: "downloader:" + d.URL, Name: clip(name, 80), From: from, Downloader: d, Detail: d.Adapter + " at " + d.URL}
-	it.Detail += "; added paused: check it and resume it yourself"
+	it.Detail += addedPaused
 	if d.NeedsInput {
 		it.Needs = "your password"
 		switch d.Adapter {

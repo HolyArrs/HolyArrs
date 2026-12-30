@@ -77,12 +77,14 @@ const sentences = (): Record<HealthCheck['kind'], [error: string, warning: strin
 	save_folder: [t('core.plain.saveFolder'), t('core.plain.saveFolder')],
 	no_downloader: [t('core.plain.noDownloader'), t('core.plain.noDownloader')],
 	same_downloader: [t('core.plain.sameDownloader'), t('core.plain.sameDownloader')],
+	unconfirmed_send: [t('core.plain.unconfirmedSend'), t('core.plain.unconfirmedSend')],
 	people_check: [t('core.plain.peopleCheck'), t('core.plain.peopleCheck')],
 	plugin_import_check: [t('core.plain.pluginImportCheck'), t('core.plain.pluginImportCheck')]
 });
 
 // Signs of raw system text that people should not see as the main message.
-const technical = /([A-Za-z]:\\|(^|\s)\/[\w.-]+|GetFile\w+|CreateFile|errno|syscall|dial tcp|EACCES|ENOENT|ENOSPC|0x[0-9a-f]{4,}|\bno such file\b|\bpermission denied\b|\bi\/o timeout\b|\bconnection refused\b|\bx509\b)/i;
+// A hex code stands on its own ("0xc0000005"); a frame size ("2560x1440") is not one.
+const technical = /([A-Za-z]:\\|(^|\s)\/[\w.-]+|GetFile\w+|CreateFile|errno|syscall|dial tcp|EACCES|ENOENT|ENOSPC|\b0x[0-9a-f]{4,}|\bno such file\b|\bpermission denied\b|\bi\/o timeout\b|\bconnection refused\b|\bx509\b)/i;
 
 // Names that are empty, test accounts or raw ids are not worth showing.
 export function looksLikeId(name: string | null | undefined): boolean {
