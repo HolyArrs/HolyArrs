@@ -56,6 +56,22 @@ for (const width of [1280, 390]) {
 	});
 }
 
+for (const width of [390, 360]) {
+	test(`status: the Log level label stays on one line at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		await page.goto('/health?tab=logs');
+		const label = page.locator('#lg-write-l');
+		const levels = page.getByTestId('log-level');
+		await expect(levels).toBeVisible();
+		expect(await label.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((c) => c.top)).size; }), 'lines the label takes').toBe(1);
+		const [l, b] = [(await label.boundingBox())!, (await levels.boundingBox())!];
+		expect(b.y, 'the buttons sit under the label').toBeGreaterThanOrEqual(l.y + l.height);
+		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}
+
 for (const width of [1280, 390]) {
 	test(`status: About downloads the support bundle at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height: 844 }, acceptDownloads: true })).newPage();

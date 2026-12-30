@@ -89,5 +89,7 @@ a.sx-tile:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb
 	.sx-notes, .sx-notes-ft { padding-inline-start: 44px; }
 	.sx-kv { flex-wrap: wrap; }
 	.sx-row.wrap { flex-wrap: wrap; }
+	/* Below this much room for the text, the control moves under it instead of squeezing it. */
+	.sx-row.wrap > .sx-tx { flex-basis: 120px; }
 }
 @media (max-width: 480px) { .sx-tiles { grid-template-columns: minmax(0, 1fr); } }
