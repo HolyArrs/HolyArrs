@@ -8,7 +8,11 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path"
 	"path/filepath"
+	"slices"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -373,7 +377,7 @@ func (s *Service) handleBetter(ctx context.Context, r *jobs.Run) error {
 
 // OnEvent starts a search when an Import places a File or a better copy
 // replaces one; in the second case the old subtitles are held aside with the
-// old video. Wire it to database.OnEvent.
+// old video, and come back when it is restored. Wire it to database.OnEvent.
 func (s *Service) OnEvent(e domain.Event) {
 	ctx := context.Background()
 	switch e.Kind {
@@ -385,9 +389,24 @@ func (s *Service) OnEvent(e domain.Event) {
 			// already have queued a search for the new File.
 			s.holdWithVideo(ctx, oldID, newID, domain.System)
 		}
-		if newID > 0 {
+		// A swap back searches once its subtitles are beside it again.
+		if newID > 0 && e.Data["swapped"] != true {
 			if err := s.Queue(ctx, newID, nil); err != nil {
 				log.Printf("subtitles: queue search for file %d: %v", newID, err)
+			}
+		}
+	case domain.EventFileBack:
+		// A swap back says file_replaced first, so the newer copy's subtitles
+		// have left their names by now.
+		id, _ := num(e.Data["file_id"])
+		held, _ := e.Data["from"].(string)
+		video, _ := e.Data["to"].(string)
+		if id > 0 && held != "" && video != "" {
+			s.bringBack(ctx, id, held, video)
+			if e.Data["swapped"] == true {
+				if err := s.Queue(ctx, id, nil); err != nil {
+					log.Printf("subtitles: queue search for file %d: %v", id, err)
+				}
 			}
 		}
 	case "adopted", domain.EventLibraryRescanned:
@@ -486,15 +505,104 @@ func (s *Service) holdWithVideo(ctx context.Context, oldFileID, newFileID int64,
 			log.Printf("subtitles: hold %s: %v", *r.RelativePath, err)
 			continue
 		}
+		moved := err == nil
 		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 			_, err := tx.ExecContext(ctx, "UPDATE subtitles SET state = 'replaced', updated_at = ? WHERE id = ?", database.FormatTime(now()), r.ID)
 			return err
 		})
+		if !moved {
+			continue // no file was held, so no Event names a place for it
+		}
 		var titleID int64
 		_ = s.Store.Read().QueryRowContext(ctx, "SELECT v.title_id FROM files f JOIN versions v ON v.id = f.version_id WHERE f.id = ?", newFileID).Scan(&titleID)
 		s.event(ctx, &domain.Event{Actor: by, Kind: EventHeldWithVideo, TitleID: &titleID, Summary: "Held " + filepath.Base(*r.RelativePath) + " aside with the replaced video",
-			Data: map[string]any{"file_id": oldFileID, "new_file_id": newFileID, "moved_to": libRel(lib, to)}, GroupKey: "subtitles:" + itoa(newFileID)})
+			Data: map[string]any{"file_id": oldFileID, "subtitle_id": r.ID, "new_file_id": newFileID, "moved_to": libRel(lib, to)}, GroupKey: "subtitles:" + itoa(newFileID)})
 	}
+}
+
+// bringBack moves the subtitles held with a replaced video beside it again,
+// now that it was restored from held to video, under the video's name. A file
+// already at a name is left alone, and that subtitle stays held.
+func (s *Service) bringBack(ctx context.Context, fileID int64, held, video string) {
+	rows, err := database.Select[Subtitle](ctx, s.Store.Read(), "subtitles",
+		"file_id = ? AND place = 'beside' AND state = 'replaced' ORDER BY updated_at DESC, id DESC", fileID)
+	if err != nil || len(rows) == 0 {
+		return
+	}
+	var lib string
+	if s.Store.Read().QueryRowContext(ctx, `SELECT lf.path FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id
+		WHERE f.id = ?`, fileID).Scan(&lib) != nil {
+		return
+	}
+	// Only what was held since the video last came back: a subtitle turned down
+	// or replaced after that stays away.
+	events, err := s.Store.ReadEvents().QueryContext(ctx, `SELECT COALESCE(json_extract(data, '$.subtitle_id'), 0), COALESCE(json_extract(data, '$.moved_to'), '') FROM events
+		WHERE kind = ? AND json_extract(data, '$.file_id') = ? AND id > COALESCE((SELECT id FROM events
+			WHERE kind = ? AND json_extract(data, '$.file_id') = ? ORDER BY id DESC LIMIT 1 OFFSET 1), 0)
+		ORDER BY id DESC`, EventHeldWithVideo, fileID, domain.EventFileBack, fileID)
+	if err != nil {
+		log.Printf("subtitles: bring back for file %d: %v", fileID, err)
+		return
+	}
+	type heldAt struct {
+		id   int64
+		path string
+	}
+	var holds []heldAt
+	for events.Next() {
+		var h heldAt
+		if events.Scan(&h.id, &h.path) == nil {
+			holds = append(holds, h)
+		}
+	}
+	events.Close()
+	stem := func(p string) string { return strings.TrimSuffix(path.Base(p), path.Ext(p)) }
+	for _, h := range holds {
+		// Events of an older version name no row: match the place it had.
+		i := slices.IndexFunc(rows, func(r Subtitle) bool {
+			return r.RelativePath != nil && (r.ID == h.id || h.id == 0 && *r.RelativePath == unheld(h.path))
+		})
+		if i < 0 {
+			continue
+		}
+		r := rows[i]
+		rows = slices.Delete(rows, i, i+1) // only the last time it was held counts
+		name := path.Base(*r.RelativePath)
+		if tags, ok := strings.CutPrefix(name, stem(unheld(held))+"."); ok {
+			name = stem(video) + "." + tags // the video may have come back under another name
+		}
+		to := path.Join(path.Dir(video), name)
+		from, dst := filepath.Join(lib, filepath.FromSlash(h.path)), filepath.Join(lib, filepath.FromSlash(to))
+		if !strings.HasPrefix(h.path, importer.HoldingDir+"/") || !filepath.IsLocal(filepath.FromSlash(h.path)) ||
+			!importer.InsideReal(lib, filepath.Dir(from)) || !importer.InsideReal(lib, filepath.Dir(dst)) {
+			continue
+		}
+		if err := importer.RenameNoReplace(from, dst); err != nil {
+			if !errors.Is(err, os.ErrNotExist) {
+				log.Printf("subtitles: bring back %s: %v", to, err)
+			}
+			continue
+		}
+		if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, "UPDATE subtitles SET state = 'present', relative_path = ?, updated_at = ? WHERE id = ?", to, database.FormatTime(now()), r.ID)
+			return err
+		}); err != nil {
+			log.Printf("subtitles: bring back %s: %v", to, err)
+			_ = importer.RenameNoReplace(dst, from)
+		}
+	}
+}
+
+// unheld is the place a held path had in its Library folder: without the
+// holding folder, its day and the number added when the name was taken there.
+func unheld(p string) string {
+	_, p, _ = strings.Cut(strings.TrimPrefix(p, importer.HoldingDir+"/"), "/")
+	if ext := path.Ext(p); ext != "" {
+		if _, err := strconv.Atoi(ext[1:]); err == nil {
+			return strings.TrimSuffix(p, ext)
+		}
+	}
+	return p
 }
 
 // MissingRow is one entry in the missing subtitles list.

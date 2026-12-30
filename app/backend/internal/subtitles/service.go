@@ -36,7 +36,7 @@ const (
 	EventSynced        = "subtitle_synced"
 	EventSyncUndone    = "subtitle_sync_undone"
 	EventTurnedDown    = "subtitle_turned_down"
-	EventHeldWithVideo = "subtitle_held"
+	EventHeldWithVideo = domain.EventSubtitleHeld
 )
 
 // Publisher sends live events. live.Hub satisfies it.
