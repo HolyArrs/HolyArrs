@@ -28,43 +28,6 @@ const ByHandMax = 2000
 // ErrByHandPath is returned when a by-hand path is not usable.
 var ErrByHandPath = errors.New("give the full path of a folder or file the server can read")
 
-var byHandStat = os.Stat
-
-// CleanByHandPath validates a by-hand path against the allowed places.
-func CleanByHandPath(p string, places ByHandPlaces) (string, error) {
-	p = strings.TrimSpace(p)
-	if p == "" || strings.ContainsRune(p, 0) || !filepath.IsAbs(p) {
-		return "", ErrByHandPath
-	}
-	if strings.HasPrefix(filepath.VolumeName(p), `\\`) {
-		return "", ErrByHandPath
-	}
-	for _, part := range strings.Split(filepath.ToSlash(p), "/") {
-		if part == ".." {
-			return "", ErrByHandPath
-		}
-	}
-	p = filepath.Clean(p)
-	root := places.within(p)
-	if root == "" {
-		return "", places.Refusal()
-	}
-	// Rebuilt from the allowed place and a local remainder, so every later
-	// stat, link check or copy works on a path that cannot leave it.
-	rel, err := filepath.Rel(root, p)
-	if err != nil || !filepath.IsLocal(rel) {
-		return "", places.Refusal()
-	}
-	p = filepath.Join(root, rel)
-	if _, err := byHandStat(p); err != nil {
-		return "", ErrByHandPath
-	}
-	if !places.Holds(p) {
-		return "", places.Refusal()
-	}
-	return p, nil
-}
-
 func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFolder, p string) bool {
 	for _, lf := range folders {
 		if !under(lf.Path, p) {
@@ -309,8 +272,16 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 	if err != nil {
 		return nil, err
 	}
+	// An episode picked for one file is not filled by another that names it too.
+	picked := map[int64]bool{}
+	for _, it := range items {
+		if id, _ := byHandSlot(ctx, db, it); id > 0 {
+			picked[id] = true
+		}
+	}
 	out := make([]ByHandResult, 0, len(items))
 	for _, it := range items {
+		it.picked = picked
 		src, err := CleanByHandPath(it.Path, places)
 		if err != nil {
 			out = append(out, ByHandResult{Path: it.Path, Outcome: "refused", Error: err.Error()})
@@ -466,6 +437,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	}
 	release := releaseStem(src)
 	var target string
+	var also byHandAlso // other episodes the file's name lists
 	switch item.Kind {
 	case "track":
 		if target, err = trackTarget(ctx, db, ns, lf, ver, ti, item, src); err != nil {
@@ -488,7 +460,11 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		if item.Name != nil {
 			e.Name = *item.Name
 		}
-		target = filepath.Join(lf.Path, filepath.FromSlash(t.episodePath(p, src, []Episode{e})))
+		eps, err := also.read(ctx, db, t, ti, ver, src, size, e, it.picked)
+		if err != nil {
+			return r, err
+		}
+		target = filepath.Join(lf.Path, filepath.FromSlash(t.episodePath(p, src, eps)))
 		release, p = t.episodeName(src, p)
 	}
 	if !under(lf.Path, target) || !insideReal(lf.Path, target) {
@@ -498,6 +474,10 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		return refuse(long)
 	}
 	r.Target = target
+	if why, err := also.taken(ctx, db, src, target, ver.ID, sl.ID, old); err != nil || why != "" {
+		r.Error = why
+		return r, err
+	}
 	// The current file goes to the holding folder first, so the new one may take its name.
 	held, oldRel := "", ""
 	if old != nil {
@@ -556,7 +536,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	}
 	r.Outcome, r.PlacedBy, r.FellBack = "placed", placedBy, fellBack
-	rec := byHandRecord{old: old, held: held, download: it.fromDownload, release: release}
+	rec := byHandRecord{old: old, held: held, download: it.fromDownload, release: release, also: also}
 	if err := im.recordByHand(ctx, &r, src, target, lf, ver, item, ti, sl, p, rec, by); err != nil {
 		// The source is still there, so the new file this import made can
 		// go before the old one returns to its place.
@@ -585,6 +565,7 @@ type byHandRecord struct {
 	held     string
 	download int64
 	release  string // the name the file is recorded and judged by
+	also     byHandAlso
 }
 
 func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, target string, lf mediafiles.LibraryFolder, ver mediafiles.Version, item mediafiles.Item,
@@ -657,6 +638,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	if rec.download > 0 {
 		imp.DownloadID = &rec.download
 	}
+	var shared map[int64]*showSlot
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
 		// The replaced file is deleted the usual way: it waits in the holding folder (Recently deleted).
 		if rec.old != nil {
@@ -692,11 +674,21 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		if err := mediafiles.EndSeasonsWaitTx(ctx, tx, ti.ID); err != nil {
 			return err
 		}
+		// The other episodes are read here, as in the automatic import.
+		spares, err := rec.also.show.sparesTx(ctx, tx, step, ver.ID, map[int64]*showSlot{sl.ID: {}}, nil, nil)
+		if err != nil {
+			return err
+		}
+		f.SlotIDs = append([]int64{sl.ID}, spares...)
+		imp.Plan[0].TargetSlotIDs = f.SlotIDs
 		id, err := database.Insert(tx, "files", f, by)
 		if err != nil {
 			return err
 		}
 		r.FileID = id
+		if shared, err = rec.also.shareTx(ctx, tx, spares, ver, id, ge, *r); err != nil {
+			return err
+		}
 		if _, err := tx.Exec(`UPDATE slots SET file_id = ?, good_enough = ?, state = ?, last_reason = ?, held_release_id = NULL, active_download_id = NULL,
 			updated_at = ?, updated_by = ? WHERE id = ?`, id, ge, string(state), why, database.FormatTime(time.Now()), actorText(by), sl.ID); err != nil {
 			return err
@@ -708,9 +700,12 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 		return err
 	}
 	im.publish("slot", map[string]any{"id": sl.ID, "state": state, "reason": why})
+	for _, id := range f.SlotIDs[1:] {
+		im.publish("slot", map[string]any{"id": id, "state": shared[id].to, "reason": shared[id].reason})
+	}
 	slotID, titleID := sl.ID, ti.ID
 	e := &domain.Event{Actor: by, Kind: "import_done", TitleID: &titleID, SlotID: &slotID, Summary: "Imported by hand: " + filepath.Base(target),
-		Data:     map[string]any{"import_id": imp.ID, "by_hand": true, "from": src, "slot_ids": []int64{slotID}, "placed_by": r.PlacedBy, "fell_back": r.FellBack, "paths": planPaths(imp.Plan)},
+		Data:     map[string]any{"import_id": imp.ID, "by_hand": true, "from": src, "slot_ids": f.SlotIDs, "placed_by": r.PlacedBy, "fell_back": r.FellBack, "paths": planPaths(imp.Plan)},
 		GroupKey: "slot:" + strconv.FormatInt(slotID, 10)}
 	if rec.old != nil {
 		im.markUpgrade(ctx, e.Data, map[int64]int64{rec.old.ID: r.FileID})
