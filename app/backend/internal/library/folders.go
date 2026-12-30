@@ -245,7 +245,7 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 			continue
 		}
 		for _, p := range own {
-			if ok, _, _ := canLink(p, path); ok {
+			if ok, _, _ := canLink(testFolders(ctx, db, p, path)[0], path); ok {
 				for _, q := range own {
 					drop[q] = true
 				}
@@ -256,7 +256,7 @@ func LinkPaths(ctx context.Context, db database.Lister, path string, paths, tags
 	var out []string
 	for _, p := range paths {
 		if !drop[p] || alone[p] && !usenet[p] {
-			out = append(out, p)
+			out = append(out, testFolders(ctx, db, p, path)...)
 		}
 	}
 	return out
