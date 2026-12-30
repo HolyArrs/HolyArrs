@@ -72,7 +72,7 @@ type Title struct {
 	SearchWords    []string          `db:"search_words,json"`
 	SearchAdded    []string          `db:"search_added,json"`
 	SourceIDs      map[string]string `db:"source_ids,json"`
-	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz
+	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz, local, or a books source
 	EpisodeOrder   *string           `db:"episode_order"`
 	EpisodeGroupID *string           `db:"episode_group_id"` // the TMDB episode order followed; nil: TMDB's own
 	KeepUpToDate   bool              `db:"keep_up_to_date"`
@@ -303,6 +303,12 @@ type Version struct {
 	// later: nil follows the episode and its season, "want" wants it here
 	// and "skip" leaves it out here, whatever the other Versions do.
 	NewEpisodes *string `db:"new_episodes"`
+	// BookFormat is what a book's Version holds: ebook or audiobook, empty
+	// for every other kind.
+	BookFormat string `db:"book_format"`
+	// BookEditionID is the edition picked for this Version; nil takes any
+	// edition in its format.
+	BookEditionID *int64 `db:"book_edition_id"`
 }
 
 // Slot is one Item in one Version; the core loop state lives here.

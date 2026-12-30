@@ -2,9 +2,7 @@ package database
 
 import (
 	"database/sql"
-	"maps"
 	"reflect"
-	"slices"
 	"strings"
 	"testing"
 )
@@ -110,6 +108,8 @@ func TestBooksStepKeepsTheLibrary(t *testing.T) {
 		"'series_follow','author_follow'", "'series_follow'",
 		"length(metadata_source)BETWEEN2AND31ANDmetadata_sourceGLOB'[a-z]*'ANDmetadata_sourceNOTGLOB'*[^a-z0-9-]*'",
 		"metadata_sourceIN('tmdb','tvmaze','tvdb','musicbrainz','local')",
+		",book_formatTEXTNOTNULLDEFAULT''CHECK(book_formatIN('','ebook','audiobook'))", "",
+		",book_edition_idINTEGERREFERENCESbook_editions(id)ONDELETESETNULL", "",
 	)
 	for name, was := range schema {
 		if now := wider.Replace(after[name]); now != was {
@@ -117,8 +117,10 @@ func TestBooksStepKeepsTheLibrary(t *testing.T) {
 		}
 		delete(after, name)
 	}
-	if added := slices.Sorted(maps.Keys(after)); !slices.Equal(added, []string{"items_book"}) {
-		t.Errorf("the step added %v", added)
+	for name, now := range after {
+		if name != "items_book" && name != "versions_book_edition" && !strings.HasPrefix(now, "book_") {
+			t.Errorf("the step also added %s: %s", name, now)
+		}
 	}
 }
 

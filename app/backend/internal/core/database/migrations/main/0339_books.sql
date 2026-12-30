@@ -213,3 +213,78 @@ SELECT
 FROM library_folders ORDER BY id;
 DROP TABLE library_folders;
 ALTER TABLE library_folders_new RENAME TO library_folders;
+
+-- One published edition of a book in one format; for an audiobook that is
+-- one narration. source_id is the metadata source's name and its own id, as
+-- on movie_collections, and NULL when only the files are known. The release
+-- date is kept as on parts. One recording can have several ASINs. abridged is
+-- NULL when it is not stated, which does not mean unabridged. production says
+-- how an audiobook was made, such as full_cast, and is empty when not stated;
+-- it is a pattern like metadata_source, with an underscore between words.
+CREATE TABLE book_editions (
+    id                     INTEGER PRIMARY KEY,
+    created_at TEXT NOT NULL, created_by TEXT NOT NULL,
+    updated_at TEXT NOT NULL, updated_by TEXT NOT NULL,
+    title_id               INTEGER NOT NULL REFERENCES titles(id) ON DELETE CASCADE,
+    format                 TEXT NOT NULL CHECK (format IN ('ebook', 'audiobook')),
+    source_id              TEXT,
+    name                   TEXT NOT NULL,
+    language               TEXT NOT NULL DEFAULT '',
+    release_date           TEXT,
+    release_date_precision TEXT CHECK (release_date_precision IN ('day', 'month', 'year')),
+    isbns                  TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(isbns)),
+    asins                  TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(asins)),
+    narrators              TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(narrators)),
+    abridged               INTEGER CHECK (abridged IN (0, 1)),
+    production             TEXT NOT NULL DEFAULT '' CHECK (production = '' OR (length(production) BETWEEN 2 AND 31 AND production GLOB '[a-z]*' AND production NOT GLOB '*[^a-z0-9_-]*')),
+    length_ms              INTEGER,
+    dropped_at             TEXT,
+    UNIQUE (title_id, source_id)
+);
+
+-- What a book's Version holds, and the edition picked for it (NULL: any
+-- edition in that format).
+ALTER TABLE versions ADD COLUMN book_format TEXT NOT NULL DEFAULT '' CHECK (book_format IN ('', 'ebook', 'audiobook'));
+ALTER TABLE versions ADD COLUMN book_edition_id INTEGER REFERENCES book_editions(id) ON DELETE SET NULL;
+CREATE INDEX versions_book_edition ON versions(book_edition_id) WHERE book_edition_id IS NOT NULL;
+
+CREATE TABLE book_authors (
+    id        INTEGER PRIMARY KEY,
+    created_at TEXT NOT NULL, created_by TEXT NOT NULL,
+    updated_at TEXT NOT NULL, updated_by TEXT NOT NULL,
+    source_id TEXT UNIQUE,
+    name      TEXT NOT NULL,
+    sort_name TEXT NOT NULL
+);
+CREATE INDEX book_authors_name ON book_authors(sort_name);
+
+-- position is the order of the names on the cover.
+CREATE TABLE book_author_titles (
+    author_id INTEGER NOT NULL REFERENCES book_authors(id) ON DELETE CASCADE,
+    title_id  INTEGER NOT NULL REFERENCES titles(id) ON DELETE CASCADE,
+    position  INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (author_id, title_id)
+);
+CREATE INDEX book_author_titles_title ON book_author_titles(title_id);
+
+CREATE TABLE book_series (
+    id        INTEGER PRIMARY KEY,
+    created_at TEXT NOT NULL, created_by TEXT NOT NULL,
+    updated_at TEXT NOT NULL, updated_by TEXT NOT NULL,
+    source_id TEXT UNIQUE,
+    name      TEXT NOT NULL
+);
+
+-- position is shown as written (1.5, 1-3) and sort_position orders it, NULL
+-- when the book has no number in the series. is_main marks the one series
+-- used in folder and file names.
+CREATE TABLE book_series_titles (
+    series_id     INTEGER NOT NULL REFERENCES book_series(id) ON DELETE CASCADE,
+    title_id      INTEGER NOT NULL REFERENCES titles(id) ON DELETE CASCADE,
+    position      TEXT NOT NULL DEFAULT '',
+    sort_position REAL,
+    is_main       INTEGER NOT NULL DEFAULT 0 CHECK (is_main IN (0, 1)),
+    PRIMARY KEY (series_id, title_id)
+);
+CREATE INDEX book_series_titles_title ON book_series_titles(title_id);
+CREATE UNIQUE INDEX book_series_titles_main ON book_series_titles(title_id) WHERE is_main = 1;
