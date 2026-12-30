@@ -36,10 +36,13 @@
 
 	let {
 		onasked,
-		onrefused
+		onrefused,
+		onclose
 	}: {
 		onasked: (movie: AskMovie, r: { ask: Ask; joined: boolean; already: boolean }) => void;
 		onrefused?: (movie: AskMovie, body: Record<string, unknown>) => void;
+		/** The window closed, after a request or without one. */
+		onclose?: () => void;
 	} = $props();
 
 	let sheetOpen = $state(false);
@@ -119,7 +122,7 @@
 	}
 </script>
 
-<Sheet bind:open={sheetOpen} size="sm" title={picked ? t('requests.ask.title', { name: `${picked.name}${picked.year ? ` (${picked.year})` : ''}` }) : t('requests.askMovie.titleBare')}>
+<Sheet bind:open={sheetOpen} {onclose} size="sm" title={picked ? t('requests.ask.title', { name: `${picked.name}${picked.year ? ` (${picked.year})` : ''}` }) : t('requests.askMovie.titleBare')}>
 	{#if picked}
 		<form id="ask-movie-title" class="sheet-form" onsubmit={ask}>
 			<p class="small muted">{theirs ? t('requests.askMovie.already', { state: serverWords(theirs.state_label) }) : t('requests.askMovie.hear')}</p>

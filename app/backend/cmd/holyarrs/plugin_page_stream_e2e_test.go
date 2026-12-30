@@ -52,6 +52,12 @@ var colourPages = map[string]string{
 	// Loads a picture of its own on every click and writes down how it went.
 	"late.html": `<!doctype html><button onclick="var i=new Image;i.onload=function(){out.textContent+='+'};i.onerror=function(){out.textContent+='-'};i.src='dot.svg?'+Math.random()">Load</button><p id="out"></p>`,
 	"dot.svg":   `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>`,
+	// Asks for HolyArrs' request window from its buttons and writes down each answer.
+	"ask.html": `<!doctype html><button onclick="ask(2,'show','tmdb:1396')">Show</button><button onclick="ask(3,'movie','tmdb:603')">Movie</button><button onclick="ask(4,'movie','603')">Wrong</button><pre id="out"></pre>
+<script>
+function ask(id, kind, title) { parent.postMessage({ id: id, request: { kind: kind, id: title } }, '*'); }
+addEventListener('message', function (e) { if (e.data && e.data.id) out.textContent += JSON.stringify(e.data) + '\n'; });
+</script>`,
 	"fade.html": `<!doctype html><style>body{color:#161a24;transition:color .3s}[data-ha-mode=dark] body{color:#eceef4}</style><p>Fade`,
 }
 
@@ -130,7 +136,7 @@ func startPageApp(t *testing.T, ln net.Listener) *pageApp {
 	t.Cleanup(func() { accounts.RevokePluginToken("player"); reg.Drop("player") })
 	p := stubPlugin{t: t, base: srv.URL, tok: tok}
 	if code, b := p.do("PUT", "/api/v1/plugin-hooks/pages", []hooks.Page{{ID: "player", Title: "Player", File: "index.html", OnTitles: []string{"movie", "show", "episode"}},
-		{ID: "night", Title: "Night", File: "night.html"}, {ID: "own", Title: "Own", File: "own.html"}, {ID: "meta", Title: "Meta", File: "meta.html"}, {ID: "paper", Title: "Paper", File: "paper.html"}, {ID: "fade", Title: "Fade", File: "fade.html"}, {ID: "late", Title: "Late", File: "late.html"}}); code != http.StatusNoContent {
+		{ID: "night", Title: "Night", File: "night.html"}, {ID: "own", Title: "Own", File: "own.html"}, {ID: "meta", Title: "Meta", File: "meta.html"}, {ID: "paper", Title: "Paper", File: "paper.html"}, {ID: "fade", Title: "Fade", File: "fade.html"}, {ID: "late", Title: "Late", File: "late.html"}, {ID: "ask", Title: "Ask", File: "ask.html"}}); code != http.StatusNoContent {
 		t.Fatalf("pages: %d %s", code, b)
 	}
 	p.serve(ctx, "pages", func(j hooks.Job) any {

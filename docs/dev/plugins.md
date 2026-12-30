@@ -564,6 +564,25 @@ window.parent.postMessage({id: 7, open: "/library/412/albums/61208"}, "*");
 
 HolyArrs answers `{id, status: 200}` and opens the page, or `{id, status: 400}` and does nothing. It opens `/library`, `/downloads`, `/requests`, `/calendar`, `/explore`, `/popular`, `/search` and the pages under them, plus pages under `/title/`, `/music/`, `/people/` and `/plugins/`. Settings, account and sign-in pages are refused, and so are query strings, `#`, dots and outside addresses. Send it from a click or key press: a page can't move you on its own.
 
+A page can also open the window behind the **+** on a title card, for one movie or show:
+
+```js
+window.parent.postMessage({id: 8, request: {kind: "show", id: "tmdb:1396"}}, "*");
+```
+
+`kind` is `movie` or `show`, and `id` is its TMDB id. The person picks the seasons and quality and confirms; people who manage the Library get the window that adds it. Your page stays open under it, requests nothing itself and needs no permission for it. HolyArrs answers once, with `{id, status, requested}`:
+
+| `status` | What happened |
+|---|---|
+| 200 | The window opened and is closed again. `requested` is `true` if the person requested or added the title, `false` if they closed it without |
+| 400 | The message is wrong, it was not sent from a click or key press, or a window is already open |
+| 403 | This person may not request titles |
+| 404 | There is no such title |
+| 409 | The title is already in the Library |
+| 502 | The title's details could not be loaded |
+
+`requested` is `false` for everything but 200. HolyArrs 1.4.26 and older ignore this message and never answer it.
+
 A page can load its own files (scripts, module scripts, style sheets, pictures and fonts) by relative path, such as `app.js` or `fonts/body.woff2`; HolyArrs fetches each from your plugin. Nothing outside your plugin's files loads, and the page reaches HolyArrs only through the bridge.
 
 - The page's files keep loading for as long as the page stays open in HolyArrs. After the device slept or HolyArrs restarted, they load again within about a minute, so try a failed file again. A tab hidden for more than a day pauses until it is shown again. The address ends 10 minutes after the page is closed. Its files load only while the person who opened the page is signed in and may still open it.

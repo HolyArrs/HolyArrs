@@ -16,10 +16,13 @@
 
 	let {
 		onasked,
-		onrefused
+		onrefused,
+		onclose
 	}: {
 		onasked: (show: LookupShow, r: { ask: Ask; joined: boolean; already: boolean }) => void;
 		onrefused?: (show: LookupShow, body: Record<string, unknown>) => void;
+		/** The window closed, after a request or without one. */
+		onclose?: () => void;
 	} = $props();
 
 	let sheetOpen = $state(false);
@@ -147,7 +150,7 @@
 	}
 </script>
 
-<Sheet bind:open={sheetOpen} title={picked ? t('requests.ask.title', { name: picked.name }) : t('requests.ask.titleBare')}>
+<Sheet bind:open={sheetOpen} {onclose} title={picked ? t('requests.ask.title', { name: picked.name }) : t('requests.ask.titleBare')}>
 	{#if picked}
 		<form id="ask-show-title" class="sheet-form" onsubmit={ask}>
 			{#if picked.ask}
