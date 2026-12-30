@@ -174,7 +174,7 @@
 	.shut { align-self: flex-start; margin-inline-start: auto; flex: none; }
 	.who { min-width: 0; display: grid; gap: var(--s-1); }
 	.dname:focus { outline: none; }
-	.dname { margin: 0; font: var(--t-headline); font-size: 22px; font-weight: 650; letter-spacing: normal; overflow-wrap: anywhere; }
+	.dname { margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); overflow-wrap: anywhere; }
 	.pic { flex: none; width: var(--pic); height: var(--pic); border-radius: calc(var(--pic) * 0.23); object-fit: contain; box-shadow: 0 0 0 1px var(--line); }
 	.pic.none { display: grid; place-items: center; background: var(--surface-2); font-weight: var(--weight-semibold); font-size: calc(var(--pic) * 0.4); color: var(--text-muted); }
 	.devs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); }
@@ -190,6 +190,8 @@
 	.nolock p { margin: 4px 0; color: var(--text); }
 	.nolock a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
 	.about { margin: 0; overflow-wrap: anywhere; }
+	/* A whole line, so ClampText still cuts between lines. */
+	.about + .about { margin-top: 1lh; }
 	.can { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
 	.can li { display: flex; gap: var(--s-2); align-items: flex-start; min-width: 0; }
 	.can li > span { min-width: 0; overflow-wrap: anywhere; }
@@ -305,10 +307,10 @@
 	.ptag { flex: none; margin-inline-start: auto; padding-inline-start: 8px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
 	.also { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
 	.also :global(svg) { flex: none; margin-top: 2px; }
-	.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
-	.tabs button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; min-height: 40px; border: 0; background: none; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color 150ms ease; }
+	.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+	.tabs button { font: 600 14px/1 var(--font-ui); padding: 0 14px; min-height: 40px; border: 0; background: none; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color 150ms ease; }
 	.tabs button.on { color: var(--text); border-bottom-color: var(--text); }
-	.tabs button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; border-radius: 6px; }
+	.tabs button:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
 	/* Every pane sits in one grid cell, so the window keeps the height of its tallest pane and never jumps between tabs. */
 	.panes { display: grid; min-width: 0; }
 	.pane { grid-area: 1 / 1; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
