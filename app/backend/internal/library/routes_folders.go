@@ -94,7 +94,7 @@ func neverAddView(n mf.NeverAdd) NeverAddView {
 }
 
 func (h *FolderHandlers) listFolders(w http.ResponseWriter, r *http.Request) {
-	fs, err := database.Select[mf.LibraryFolder](r.Context(), h.Store.Read(), "library_folders", "stand_in = 0 ORDER BY id")
+	fs, err := database.Select[mf.LibraryFolder](r.Context(), h.Store.Read(), "library_folders", "stand_in = 0 AND "+mf.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -138,7 +138,7 @@ func (h *FolderHandlers) addFolder(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *FolderHandlers) editFolder(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -155,7 +155,7 @@ func (h *FolderHandlers) editFolder(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *FolderHandlers) changeFolderPath(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -174,7 +174,7 @@ func (h *FolderHandlers) changeFolderPath(w http.ResponseWriter, r *http.Request
 }
 
 func (h *FolderHandlers) deleteFolder(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -186,7 +186,7 @@ func (h *FolderHandlers) deleteFolder(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *FolderHandlers) checkFolder(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}

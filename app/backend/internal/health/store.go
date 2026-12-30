@@ -4,13 +4,14 @@ import (
 	"context"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // libraryFolders reads every Library folder's path, kind and label, by kind
 // and path. The folders belong to mediafiles; this read moves to its service
 // when that module has one.
 func libraryFolders(ctx context.Context, q database.Lister) ([]DiskView, error) {
-	rows, err := q.QueryContext(ctx, "SELECT path, kind, label FROM library_folders WHERE stand_in = 0 ORDER BY kind, path")
+	rows, err := q.QueryContext(ctx, "SELECT path, kind, label FROM library_folders WHERE stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY kind, path")
 	if err != nil {
 		return nil, err
 	}
