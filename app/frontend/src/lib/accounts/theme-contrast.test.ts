@@ -203,6 +203,18 @@ describe('words stay readable', () => {
 		expect(bad).toEqual([]);
 	});
 
+	it.each(each)('white knobs and icons on the accent, $name', ({ t, mode }) => {
+		for (const o of [{}, { colourBlind: true }, { accent: '#2bd4c8' }, { accent: '#ffee88' }]) {
+			const v = rootVars(t, mode, o);
+			expect(low([['--ha-red-press', ratio('#ffffff', [['var(--ha-red-press)', v]], v)]]), JSON.stringify(o)).toEqual([]);
+		}
+	});
+
+	it.each(each.filter(({ t }) => isFrosted(t)))('the bar between table and details shows nothing behind it, $name', ({ t, mode }) => {
+		const v = rootVars(t, mode);
+		expect(colour(css(PANE, '.dv', true).background, v)[3]).toBe(1);
+	});
+
 	it("filled buttons with a custom theme's own words on the accent", () => {
 		const bad: string[] = [];
 		for (const words of ['#000000', '#1a1a2e', '#777777', '#dddddd', '#ffffff', '#ffee88']) {

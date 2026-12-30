@@ -165,15 +165,19 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	if (darkWords) while (fill < 100 && !reads(words, fill)) fill = Math.min(100, fill + 2);
 	else while (fill > 40 && !reads(words, fill)) fill -= 2;
 	const carried = reads(words, fill);
+	// White marks (a switch's knob, an icon on a tile) need a fill that carries white, whatever the words are.
+	const white: typeof said = [255, 255, 255, 1];
+	let mark = start;
+	while (mark > 40 && !reads(white, mark)) mark -= 2;
 	if (!carried) {
-		words = [255, 255, 255, 1];
-		fill = start;
-		while (fill > 40 && !reads(words, fill)) fill -= 2;
+		words = white;
+		fill = mark;
 	}
 	// Under the pointer the fill goes darker, or lighter where darker would lose dark words.
 	const hover = darkWords && carried && !reads(words, fill - 6) ? Math.min(100, fill + 6) : fill - 6;
 	out['--accent-fill'] = `color-mix(in srgb, ${pal.accent} ${fill}%, #000)`;
 	out['--accent-fill-hover'] = `color-mix(in srgb, ${pal.accent} ${hover}%, #000)`;
+	out['--accent-mark'] = `color-mix(in srgb, ${pal.accent} ${mark}%, #000)`;
 	if (!carried) out['--on-accent'] = '#ffffff';
 	out['--sidebar-solid'] = solid(mode === 'dark' ? 'surface-1' : 'surface-2');
 	for (const k of ['surface-1', 'surface-2', 'surface-3']) out[`--${k}-solid`] = solid(k);

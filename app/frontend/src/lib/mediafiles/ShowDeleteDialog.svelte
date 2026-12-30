@@ -145,7 +145,7 @@
 	.sd-row small { color: color-mix(in srgb, var(--text) 40%, var(--text-muted)); font: 500 13px/1.3 var(--font-ui); }
 	.sd-switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: calc(99px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--dur-fast) var(--ease-out); }
 	.sd-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); transition: transform var(--dur-fast) var(--ease-out); }
-	.sd-switch.on { background: var(--accent-fill); }
+	.sd-switch.on { background: var(--accent-mark); }
 	.sd-switch.on::after { transform: translateX(18px); }
 	.sd-plan { display: grid; gap: 8px; padding: 14px 20px; border-radius: var(--r-panel); background: var(--surface-2); }
 	.sd-h { margin: 0; color: var(--text-muted); font: 600 13px/1 var(--font-ui); }
