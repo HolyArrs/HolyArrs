@@ -252,7 +252,7 @@
 					<input id="al-hook" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" placeholder="https://example.com/holyarrs" />
 				</Field>
 				<Field id="al-secret" label={t('settings.alerts.secretLabel')} hint={t('settings.alerts.secretHint')}>
-					<input id="al-secret" class="input mono" type="password" bind:value={form.secret} autocomplete="new-password" />
+					<input id="al-secret" class="input mono" type="password" bind:value={form.secret} autocomplete="new-password" placeholder={!isNew && editing?.secret ? '••••••••' : undefined} />
 				</Field>
 				<Field id="al-auth" label={t('settings.alerts.secretDoes')}>
 					<select id="al-auth" class="input" bind:value={form.webhook_auth}>
@@ -328,7 +328,7 @@
 					<input id="al-user" class="input" bind:value={form.smtp_user} autocomplete="off" />
 				</Field>
 				<Field id="al-pw" label={t('settings.alerts.mailPass')}>
-					<input id="al-pw" class="input" type="password" bind:value={form.smtp_pass} autocomplete="new-password" />
+					<input id="al-pw" class="input" type="password" bind:value={form.smtp_pass} autocomplete="new-password" placeholder={!isNew && editing?.smtp_pass ? '••••••••' : undefined} />
 				</Field>
 				<Field id="al-staff" label={t('settings.alerts.staff')} hint={t('settings.alerts.staffHint')}>
 					<input id="al-staff" class="input" bind:value={form.staff_to} placeholder="you@example.com, other@example.com" autocomplete="off" />

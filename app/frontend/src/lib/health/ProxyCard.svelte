@@ -98,7 +98,7 @@
 						<input id="proxy-user" class="input mono" bind:value={form.username} autocomplete="off" spellcheck="false" maxlength="255" />
 					</Field>
 					<Field id="proxy-pass" label={t('settings.thisApp.proxyPasswordLabel')} hint={passwordHint}>
-						<input id="proxy-pass" class="input mono" type="password" bind:value={form.password} autocomplete="new-password" spellcheck="false" maxlength="255" />
+						<input id="proxy-pass" class="input mono" type="password" bind:value={form.password} autocomplete="new-password" spellcheck="false" maxlength="255" placeholder={passwordSaved ? '••••••••' : undefined} />
 					</Field>
 				</div>
 				<Field id="proxy-bypass" label={t('settings.thisApp.proxyBypass')} hint={t('settings.thisApp.proxyBypassHint')}>

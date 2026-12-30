@@ -52,7 +52,7 @@
 				<input id="wetrakr-id" class="input mono" bind:value={id} autocomplete="off" spellcheck="false" maxlength="512" />
 			</Field>
 			<Field id="wetrakr-secret" label={t('settings.requests.wetrakrSecret')}>
-				<input id="wetrakr-secret" class="input mono" type="password" bind:value={typed} autocomplete="off" spellcheck="false" maxlength="512" />
+				<input id="wetrakr-secret" class="input mono" type="password" bind:value={typed} autocomplete="off" spellcheck="false" maxlength="512" placeholder={app.has_secret ? '••••••••' : undefined} />
 			</Field>
 			{#if app.has_secret}<p class="small muted">{t('settings.requests.wetrakrSecretKept')}</p>{/if}
 			{#if error}<p class="form-error" role="alert">{error}</p>{/if}

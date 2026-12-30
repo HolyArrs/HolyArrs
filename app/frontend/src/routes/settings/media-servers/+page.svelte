@@ -456,7 +456,7 @@
 				id="ms-token"
 				label={form.kind === 'plex' ? t('settings.mediaServers.plexTokenLabel') : form.kind === 'subsonic' || form.kind === 'kodi' ? t('settings.mediaServers.passwordLabel') : t('settings.mediaServers.apiKeyLabel')}
 			>
-				<input id="ms-token" class="input mono" type="password" bind:value={form.token} autocomplete="new-password" />
+				<input id="ms-token" class="input mono" type="password" bind:value={form.token} autocomplete="new-password" placeholder={!isNew && editing.token ? '••••••••' : undefined} />
 				<span class="hint">
 					{form.kind === 'plex'
 						? t('settings.mediaServers.plexTokenHint')

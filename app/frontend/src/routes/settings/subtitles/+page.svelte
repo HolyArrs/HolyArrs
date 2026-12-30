@@ -447,11 +447,11 @@
 						{#each formKind.account ?? [] as a (a)}
 							<Field id="st-acct-{a}" label={accountWords[a]}>
 								{#if a === 'username'}
-									<input id="st-acct-{a}" class="input" bind:value={form.username} autocomplete="off" />
+									<input id="st-acct-{a}" class="input" bind:value={form.username} autocomplete="off" placeholder={!isNew && editing.has_account ? '••••••••' : undefined} />
 								{:else if a === 'password'}
-									<input id="st-acct-{a}" class="input" type="password" bind:value={form.password} autocomplete="new-password" />
+									<input id="st-acct-{a}" class="input" type="password" bind:value={form.password} autocomplete="new-password" placeholder={!isNew && editing.has_account ? '••••••••' : undefined} />
 								{:else}
-									<input id="st-acct-{a}" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
+									<input id="st-acct-{a}" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" placeholder={!isNew && editing.has_account ? '••••••••' : undefined} />
 								{/if}
 							</Field>
 						{/each}

@@ -199,7 +199,7 @@
 						id="sso-secret"
 						label={t('accounts.sso.secretLabel')}
 						hint={view.secret_set && !moving ? t('accounts.sso.secretSaved') : t('accounts.sso.secretNew')}>
-						<input id="sso-secret" class="input mono" type="password" bind:value={typedCred} disabled={publicClient} maxlength="4096" autocomplete="off" spellcheck="false" />
+						<input id="sso-secret" class="input mono" type="password" bind:value={typedCred} disabled={publicClient} maxlength="4096" autocomplete="off" spellcheck="false" placeholder={view.secret_set && !moving && !publicClient ? '••••••••' : undefined} />
 					</Field>
 					<label class="switch">
 						<input type="checkbox" bind:checked={publicClient} />
