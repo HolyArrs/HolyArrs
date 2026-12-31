@@ -1,15 +1,65 @@
 package requests
 
 import (
+	"bufio"
 	"context"
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
+
+// approverLines puts a live hub on s and reads what an approver is sent.
+func approverLines(t *testing.T, s *Service) <-chan string {
+	t.Helper()
+	hub := webserver.NewLiveHub(webserver.LiveOptions{})
+	srv := httptest.NewServer(hub.Handler(func(*http.Request) webserver.LiveViewer {
+		return webserver.LiveViewer{UserID: 1, Approve: true}
+	}))
+	t.Cleanup(srv.Close)
+	ctx, cancel := context.WithCancel(context.Background())
+	t.Cleanup(cancel)
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, srv.URL, nil)
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out := make(chan string, 256)
+	go func() {
+		defer resp.Body.Close()
+		sc := bufio.NewScanner(resp.Body)
+		sc.Buffer(nil, 1<<20)
+		for sc.Scan() {
+			out <- sc.Text()
+		}
+	}()
+	for hub.Clients() != 1 {
+		time.Sleep(5 * time.Millisecond)
+	}
+	s.Live = hub
+	return out
+}
+
+// sawApproved waits a moment for the approved ask to reach the stream.
+func sawApproved(lines <-chan string) bool {
+	end := time.After(2 * time.Second)
+	for {
+		select {
+		case l := <-lines:
+			if strings.Contains(l, `"state":"approved"`) {
+				return true
+			}
+		case <-end:
+			return false
+		}
+	}
+}
 
 // onShow and onArtist run a hook as the add looks the title up.
 type onShow struct {
@@ -62,7 +112,8 @@ func TestTurnDownWhileAnApprovalAddsAShowOrArtist(t *testing.T) {
 		t.Run(kind, func(t *testing.T) {
 			ctx := context.Background()
 			r, id, watch := make(t)
-			tried := false
+			live := approverLines(t, r.svc)
+			tried, told := false, false
 			var downErr error
 			var left time.Duration
 			watch(func(add context.Context) {
@@ -71,6 +122,7 @@ func TestTurnDownWhileAnApprovalAddsAShowOrArtist(t *testing.T) {
 					return
 				}
 				tried = true
+				told = sawApproved(live)
 				if end, ok := add.Deadline(); ok {
 					left = time.Until(end)
 				}
@@ -84,7 +136,11 @@ func TestTurnDownWhileAnApprovalAddsAShowOrArtist(t *testing.T) {
 			if !tried || !errors.Is(downErr, ErrAdding) {
 				t.Fatalf("turned down while adding (tried %v): %v", tried, downErr)
 			}
-			if left <= 0 || left > addTimeout {
+			if !told {
+				t.Error("open pages were not told of the approval before the add")
+			}
+			// Well before a decline is let through, not just at the same moment.
+			if left <= 0 || left > approveAddLimit-10*time.Second {
 				t.Errorf("the add gives up in %v, a decline waits %v", left, approveAddLimit)
 			}
 		})
