@@ -1,6 +1,6 @@
 ---
 title: Old-app API clients
-description: Connect Seerr, Overseerr, Agregarr, Bazarr, Prowlarr, Unpackerr, Homepage and Helmarr to HolyArrs step by step.
+description: Connect Seerr, Overseerr, Agregarr, Bazarr, Prowlarr, Unpackerr, Tdarr, Homepage and Helmarr to HolyArrs step by step.
 level: Expert
 sidebar: { order: 2 }
 ---
@@ -154,6 +154,95 @@ When InfiniDysk removes a dead link, it asks HolyArrs to clear the file record b
 You don't need it. HolyArrs unpacks RAR sets itself during import, and imports only the files the download listed, so files Unpackerr unpacks beside them are never imported.
 
 If you run it anyway, point its Sonarr and Radarr entries at `/sonarr` and `/radarr` with the keys. It reads the download list: a finished download waiting for import shows as completed with its folder; after import it leaves the list. Unpackerr changes nothing in HolyArrs.
+
+## Tdarr
+
+Send each new movie and episode to Tdarr as soon as HolyArrs imports it. If Tdarr's own folder watch already works for you, you don't need this.
+
+HolyArrs calls a web address after each import, with the full path of the new file. Tdarr can't read that call itself, so a small script passes it on. The script needs Node.js 24 or later, and a Tdarr server without sign-in.
+
+1. Give HolyArrs and Tdarr the same path for your media. If HolyArrs sees `/media/tv/Show/episode.mkv`, Tdarr must too.
+2. In Tdarr, make a library for each folder you want processed. The script picks the library whose **Source** folder holds the file.
+3. Save this as `tdarr-hook.mjs`:
+
+    ```js
+    import { createServer } from 'node:http';
+
+    const tdarr = process.env.TDARR_URL;
+
+    async function call(path, data) {
+      const res = await fetch(`${tdarr}/api/v2/${path}`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ data }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!res.ok) throw new Error(`Tdarr answered ${res.status}`);
+      return res.text();
+    }
+
+    async function queue(event) {
+      const file = event.episodeFile?.path ?? event.movieFile?.path;
+      if (event.eventType !== 'Download' || !file) return `Skipped: ${event.eventType}`;
+      const libraries = JSON.parse(await call('cruddb', { collection: 'LibrarySettingsJSONDB', mode: 'getAll' }));
+      const library = libraries
+        .filter((l) => l.folder && file.startsWith(l.folder.replace(/\/*$/, '/')))
+        .sort((a, b) => b.folder.length - a.folder.length)[0];
+      if (!library) return `No Tdarr library holds ${file}`;
+      // Tdarr skips a path it already knows, so forget the file an upgrade replaced.
+      await call('cruddb', { collection: 'FileJSONDB', mode: 'removeOne', docID: file });
+      await call('scan-files', { scanConfig: { dbID: library._id, arrayOrPath: [file], mode: 'scanFolderWatcher' } });
+      return `Sent to ${library.name}: ${file}`;
+    }
+
+    createServer(async (req, res) => {
+      try {
+        let body = '';
+        for await (const chunk of req) body += chunk;
+        const result = await queue(JSON.parse(body));
+        console.log(result);
+        res.end(result);
+      } catch (err) {
+        console.error(err);
+        res.writeHead(500).end();
+      }
+    }).listen(8267);
+    ```
+
+4. Start it where it can reach Tdarr:
+
+    ```sh
+    docker run -d --name tdarr-hook --init --restart unless-stopped -p 8267:8267 \
+      -e TDARR_URL=http://your-server:8265 \
+      -v ./tdarr-hook.mjs:/tdarr-hook.mjs:ro node:24-alpine node /tdarr-hook.mjs
+    ```
+
+5. Tell HolyArrs to call it for shows. `KEY` is the Sonarr-side key, and its maker must be allowed to change settings.
+
+    ```sh
+    curl -X POST http://your-server:6262/sonarr/api/v3/notification \
+      -H "X-Api-Key: KEY" -H "Content-Type: application/json" \
+      -d '{"name":"Tdarr","implementation":"Webhook","configContract":"WebhookSettings","onDownload":true,"onUpgrade":true,"fields":[{"name":"url","value":"http://your-server:8267"},{"name":"method","value":1}]}'
+    ```
+
+6. For movies, do the same with `/radarr` and the Radarr-side key.
+
+HolyArrs makes a test call before it saves. You should get the saved webhook back, and `Skipped: Test` in the script's log (`docker logs tdarr-hook`). After the next import the log says `Sent to`, and the file shows in Tdarr. A season pack makes one call per episode.
+
+:::caution
+The script has no password. Keep its port on your home network.
+:::
+
+HolyArrs sees the converted file at its next Library rescan, as a file replaced at the same path. See [Where the codec comes from](../library/codecs-inspection/#where-the-codec-comes-from).
+
+| Symptom | Fix |
+|---|---|
+| Saving says HolyArrs could not reach this address | The script isn't running, or `localhost` was used from inside a container. Use the server's address. |
+| Saving fails with 403 | The key's maker may not change settings. Make the key as the owner or an admin. |
+| The log says `No Tdarr library holds` | HolyArrs and Tdarr see the file under different paths. |
+| Nothing arrives after an import | The file went to a Version that isn't the title's main one. Only the main Version is sent. |
+
+To stop the calls, list the webhooks with `GET /sonarr/api/v3/notification`, then send `DELETE /sonarr/api/v3/notification/ID`.
 
 ## Helmarr
 
