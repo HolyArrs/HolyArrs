@@ -157,6 +157,9 @@ type TitleView struct {
 	// Artist holds an artist's choices and counts (artists only; albums,
 	// Pressings and tracks come from /titles/{id}/albums and /albums/{id}).
 	Artist *ArtistInfo `json:"artist,omitempty"`
+	// Book holds a book's authors, its place in a series and its narrators
+	// (books only).
+	Book *mediafiles.BookInfo `json:"book,omitempty"`
 }
 
 // ArtworkLinks turns stored artwork ("poster:<cache name>") into links the
@@ -260,6 +263,11 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 	if len(v.Versions) > 0 {
 		m := v.Versions[0]
 		v.LibraryFolderID, v.PickRulesID, v.FolderPath, v.PickRulesName = m.LibraryFolderID, m.PickRulesID, m.FolderPath, m.PickRulesName
+	}
+	if t.Kind == "book" {
+		if v.Book, err = bookInfo(ctx, db, t.ID, vs); err != nil {
+			return v, err
+		}
 	}
 	batch := batchOf(ctx)
 	titleAsks := func() ([]requests.View, error) {

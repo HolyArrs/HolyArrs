@@ -86,7 +86,12 @@ func (h *PartHandlers) listParts(w http.ResponseWriter, r *http.Request) {
 		}
 		stages = h.Parts.Stages()
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"parts": out, "screens": parts.Screens(), "safe_mode": h.SafeMode, "safe_screens": safeScreens, "stages": stages})
+	body := map[string]any{"parts": out, "screens": parts.Screens(), "safe_mode": h.SafeMode, "safe_screens": safeScreens, "stages": stages}
+	// Books are no part one can switch yet: the word is there while they are on.
+	if h.Parts != nil && h.Parts.On(parts.Books) {
+		body["books"] = true
+	}
+	webserver.WriteJSON(w, http.StatusOK, body)
 }
 
 func (h *PartHandlers) partFrom(w http.ResponseWriter, r *http.Request) (parts.Part, bool) {

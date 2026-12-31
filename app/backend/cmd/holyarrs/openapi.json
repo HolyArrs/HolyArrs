@@ -1488,6 +1488,62 @@
         },
         "type": "object"
       },
+      "BookInfo": {
+        "properties": {
+          "authors": {
+            "description": "In the order of the names on the cover.",
+            "items": {
+              "properties": {
+                "id": {
+                  "format": "int64",
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "sort_name": {
+                  "description": "The name to sort by, such as the last name first.",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "length_ms": {
+            "description": "The length of the audiobook in milliseconds; left out when not known.",
+            "type": "integer"
+          },
+          "narrators": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "series": {
+            "description": "The one used in names and lists; left out when the book is in none.",
+            "properties": {
+              "id": {
+                "format": "int64",
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "order": {
+                "description": "The number to sort by; left out when the place has none.",
+                "type": "number"
+              },
+              "position": {
+                "description": "The place as written, such as 1.5 or 1-3.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
       "Bridge": {
         "description": "A connected Jackett or Prowlarr. Jackett: HolyArrs keeps one Torznab Source per site set up there. Prowlarr: HolyArrs is an app in Prowlarr, which writes its sites in through the arr API.",
         "properties": {
@@ -4388,6 +4444,10 @@
       },
       "Parts": {
         "properties": {
+          "books": {
+            "description": "Set while the held-back books feature is on; left out while it is off.",
+            "type": "boolean"
+          },
           "parts": {
             "items": {
               "$ref": "#/components/schemas/PartView"
@@ -7421,6 +7481,14 @@
             },
             "type": "array"
           },
+          "book": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BookInfo"
+              }
+            ],
+            "description": "Books only: the authors, the place in a series, and the narrators and length of the audiobook the Library keeps."
+          },
           "cinema_date": {
             "format": "date-time",
             "type": "string"
@@ -7745,6 +7813,14 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "book_format": {
+            "description": "Books only: what this Version holds.",
+            "enum": [
+              "ebook",
+              "audiobook"
+            ],
+            "type": "string"
           },
           "edition": {
             "type": "string"
@@ -39438,14 +39514,15 @@
             }
           },
           {
-            "description": "Optional kind filter: movie, show or artist.",
+            "description": "Optional kind filter: movie, show or artist, and book while the held-back books feature is on.",
             "in": "query",
             "name": "kind",
             "schema": {
               "enum": [
                 "movie",
                 "show",
-                "artist"
+                "artist",
+                "book"
               ],
               "type": "string"
             }
