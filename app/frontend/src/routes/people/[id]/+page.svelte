@@ -57,7 +57,7 @@
 	const bio = $derived(wiki.bio?.extract || data?.person.biography || '');
 	// Follow state of the Coming soon movies not in the Library, by TMDB id.
 	let loadRevision = 0;
-	const action = $derived(session.can('manage_library') ? 'add' : session.can('ask') ? 'ask' : null);
+	const action = $derived(session.can('manage_library') ? 'add' : session.can('ask_movies') ? 'ask' : null);
 
 	/** Coming soon movies: their hover card's bell follows them (GrowCard's own bell, after the state). */
 	const coming = $derived(new Set((data?.coming_soon ?? []).map((m) => m.ids.tmdb)));
@@ -198,7 +198,7 @@
 		void load();
 		void loadWikiFacts(api.get, 'person', id).then((f) => (wiki = f)).finally(() => (wikiDone = true));
 		const waited = setTimeout(() => (wikiWaited = true), WIKI_WAIT_MS);
-		if (session.can('ask') && !session.can('manage_library')) void api.get<AskLimit>('/asks/limit').then((r) => (limit = r)).catch(() => {});
+		if (session.can('ask_movies') && !session.can('manage_library')) void api.get<AskLimit>('/asks/limit').then((r) => (limit = r)).catch(() => {});
 		return () => clearTimeout(waited);
 	});
 	// Page layouts picked with ?look=1|2|3 (0 is the plain page). All three follow the music artist page (short banner fading into a tinted page, photo line, slim bar, figures, numbered list, About card), made for movies: 1 the Known-for still, 2 the Known-for trailers playing muted, 3 a slow reel of Known-for stills.

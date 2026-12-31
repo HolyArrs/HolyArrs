@@ -435,7 +435,7 @@
 				{:else}<Button variant="primary" icon="wish" onclick={() => askArtist?.open(a)}>{a.ask ? t('discover.search.askToo') : t('discover.search.ask')}</Button>{/if}
 			{/snippet}
 		</WideCard>
-	{:else if c.show && !c.show.title_id && !c.show.never_add && (manage || (session.can('ask') && !c.show.ask?.mine))}
+	{:else if c.show && !c.show.title_id && !c.show.never_add && (manage || (session.can('ask_shows') && !c.show.ask?.mine))}
 		<SearchShowCard {c} show={c.show} list={groups.show} {manage} typed={scope === 'all'} open={(act, done) => flow?.openShow(c.show!, act, done)} />
 	{:else}
 		{@const e = c.ec && flow ? flow.live(c.ec) : c.ec}

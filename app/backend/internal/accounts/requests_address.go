@@ -42,7 +42,7 @@ func offRequestsAddress(r *http.Request) bool {
 
 // ownAsks are the permissions about a person's own requests, the only ones
 // that count on the requests address.
-var ownAsks = []webserver.Perm{webserver.PermAsk, webserver.PermAskFourK, webserver.PermAutoApprove, webserver.PermAutoApproveShows, webserver.PermAutoApproveFourK}
+var ownAsks = []webserver.Perm{webserver.PermAsk, webserver.PermAskMovies, webserver.PermAskShows, webserver.PermAskFourK, webserver.PermAutoApprove, webserver.PermAutoApproveShows, webserver.PermAutoApproveFourK}
 
 // hereAs is who the signed-in person is at the address they came in by: on
 // the requests address a member who keeps only their own requests' permissions.

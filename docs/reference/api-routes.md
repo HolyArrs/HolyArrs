@@ -85,7 +85,7 @@ Routes live in each module's `routes.go`, registered with method, path and permi
 
 520 routes. Regenerate with `go run ./app/backend/tools/apidoc`.
 
-The Auth column is the permission a caller needs, as pinned in the snapshot. The Purpose column is filled only where the route registration has a comment.
+The Auth column is the permission a caller needs, as pinned in the snapshot. `ask_any` is any of **Request titles** (`ask`), **Request movies** (`ask_movies`) and **Request shows** (`ask_shows`). The Purpose column is filled only where the route registration has a comment.
 
 ### account
 
@@ -158,10 +158,10 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
 | GET | `/api/v1/asks` | signed_in |  |
-| POST | `/api/v1/asks` | ask |  |
-| GET | `/api/v1/asks/limit` | ask |  |
+| POST | `/api/v1/asks` | ask_any |  |
+| GET | `/api/v1/asks/limit` | ask_any |  |
 | GET | `/api/v1/asks/{id}` | signed_in |  |
-| DELETE | `/api/v1/asks/{id}` | ask |  |
+| DELETE | `/api/v1/asks/{id}` | ask_any |  |
 | POST | `/api/v1/asks/remove` | approve |  |
 | POST | `/api/v1/asks/{id}/approve` | approve |  |
 | GET | `/api/v1/asks/{id}/parts` | signed_in |  |

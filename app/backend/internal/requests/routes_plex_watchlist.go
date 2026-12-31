@@ -92,7 +92,7 @@ type watchlistView struct {
 
 func mayAsk(r *http.Request) bool {
 	who, ok := webserver.From(r.Context())
-	return !ok || who.Has(webserver.PermAsk)
+	return !ok || who.Has(webserver.NeedAsk)
 }
 
 func (h *WatchlistHandlers) watchlistView(r *http.Request) (watchlistView, error) {

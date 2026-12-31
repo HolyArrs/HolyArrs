@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { permNeeds, tickPerm } from './perm-ticks.ts';
+import { permCovered, permNeeds, tickPerm } from './perm-ticks.ts';
 
 describe('tickPerm', () => {
 	it('ticks a plain permission on its own', () => {
@@ -13,6 +13,23 @@ describe('tickPerm', () => {
 		const all = ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k'] as const;
 		expect(tickPerm([...all], 'ask_four_k', false)).toEqual(['ask', 'auto_approve']);
 		expect(tickPerm([...all], 'auto_approve', false)).toEqual(['ask', 'ask_four_k']);
+	});
+});
+
+describe('the parts of Request titles', () => {
+	it('ticking Request titles drops the parts it covers', () => {
+		expect(tickPerm(['ask_movies', 'ask_four_k'], 'ask', true)).toEqual(['ask_four_k', 'ask']);
+	});
+	it('a part ticks and unticks on its own', () => {
+		expect(tickPerm(['ask_movies'], 'ask_shows', true)).toEqual(['ask_movies', 'ask_shows']);
+		expect(tickPerm(['ask_movies', 'ask_shows'], 'ask_movies', false)).toEqual(['ask_shows']);
+	});
+	it('only the parts are covered, and only by Request titles', () => {
+		expect(permCovered(['ask'], 'ask_movies')).toBe(true);
+		expect(permCovered(['ask'], 'ask_shows')).toBe(true);
+		expect(permCovered(['ask'], 'ask_four_k')).toBe(false);
+		expect(permCovered(['ask_movies'], 'ask_shows')).toBe(false);
+		expect(permCovered(['ask_movies'], 'ask_movies')).toBe(false);
 	});
 });
 

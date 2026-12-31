@@ -87,7 +87,7 @@
 
 	function allowed(need: Need): boolean {
 		if (need === null) return true;
-		if (need === 'wishlist') return session.can('ask') || session.can('approve');
+		if (need === 'wishlist') return session.asks || session.can('approve');
 		if (need === 'staff') return session.can('settings') || session.can('users');
 		if (need === 'manage') return session.can('manage_library') || session.can('approve') || session.can('settings');
 		if (need === 'settings') return session.can('settings');

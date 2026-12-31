@@ -327,7 +327,7 @@
 				<a class="tile stat {cls}" href={to('/explore')}>
 					{@render head('compass', 'green', t('home.explore'))}
 					<span class="word">{t('home.findSomethingNew')}</span>
-					{#if session.can('ask')}<span class="sm">{t('home.pickWhatToAsk')}</span>{/if}
+					{#if session.asks}<span class="sm">{t('home.pickWhatToAsk')}</span>{/if}
 				</a>
 			{:else if key === 'popular'}
 				<a class="tile stat {cls}" class:art={!!popArt} href={to('/popular')}>

@@ -135,7 +135,7 @@ func TestMemberIsRefusedEveryStaffRoute(t *testing.T) {
 	for pattern, need := range accounts.RoutePerms {
 		method, path, _ := strings.Cut(pattern, " ")
 		// Members may ask for titles (Requests), so those routes are theirs.
-		if need == "signed_in" || need == "self" || need == webserver.NeedPublic || need == webserver.PermAsk || path == "/" || path == "/login" {
+		if need == "signed_in" || need == "self" || need == webserver.NeedPublic || need == webserver.NeedAsk || path == "/" || path == "/login" {
 			continue
 		}
 		// The arr API takes no session at all, only its own keys;

@@ -276,7 +276,7 @@
 
 {#snippet wideCard(raw: ExploreCard, rowType: string, rowTitle: string)}
 	{@const c = live(raw)}
-	{@const act = cardAction(c, { manage, ask: mayAsk })}
+	{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 	{@const mark = ownedMark(c, ownedTitle(c, owned), who)}
 	{@const preview = cardTmdb(c) && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}
 	<div class="logo-wrap">
@@ -312,7 +312,7 @@
 	{#if type === 'music'}
 		<MusicNewTab sheets={artistSheets} {manage} {mayAsk} folders={flow?.addChoices().folders ?? []} rules={flow?.addChoices().rules ?? []} />
 	{:else if catalog.on}
-		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
+		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} page={{ live, href: cardHref, may: { manage, ask: session.mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
 	{:else if failed && rows.length === 0}
 		<LoadError hasData={false} message={t('discover.popular.couldNotLoadNew')} onretry={() => void loadFirst()} busy={false} />
 	{:else}
@@ -324,7 +324,7 @@
 		{#if hero.length}
 			{@const h = live(hero[heroAt % hero.length])}
 			<ExploreHero kind={h.kind === 'show' ? 'show' : 'movie'} tmdb={cardTmdb(h)} title={h.name} href={cardHref(h)} backdrop={h.wide ?? h.image} poster={h.image} vtName={h.vtName} subtitle={h.year ? (h.kind === 'show' ? t('discover.popular.yearShow', { year: h.year }) : t('discover.popular.yearMovie', { year: h.year })) : h.subtitle} settled={loaded}>
-				{#snippet action()}{@render hoverAction(h, cardAction(h, { manage, ask: mayAsk }), null)}{/snippet}
+				{#snippet action()}{@render hoverAction(h, cardAction(h, { manage, ask: session.mayAsk }), null)}{/snippet}
 				{#snippet badge()}
 					{@const why = heroWhy(h)}
 					<div class="why-line">{#if why.length}<ul class="why" aria-label={t('discover.popular.whyItIsFeatured')}>{#each why as w (w.text)}<li class="why-{w.kind}">{w.text}</li>{/each}</ul>{/if}</div>
@@ -357,7 +357,7 @@
 							<div class="ghost" class:pc-ghost={isRanked(row.type)}><Skeleton shape={wide ? 'wide' : 'poster'} /><Skeleton width="70%" /></div>
 						{:else}
 						{@const c = live(raw)}
-						{@const act = cardAction(c, { manage, ask: mayAsk })}
+						{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 						{@const mark = ownedMark(c, ownedTitle(c, owned), who)}
 						{@const preview = cardTmdb(c) && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}
 						{#if isRanked(row.type)}

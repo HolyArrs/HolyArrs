@@ -295,6 +295,11 @@ func (w *Watchlists) Pass(ctx context.Context, userID int64) (PassResult, error)
 		}
 		return res, w.checked(ctx, userID, "Your account may not ask for titles, so your Plex watchlist is not read.")
 	}
+	// A kind they may not ask for stays unread, for when they may.
+	movies, shows = movies && p.mayAsk("movie"), shows && p.mayAsk("show")
+	if !movies && !shows {
+		return res, nil
+	}
 	tok := ""
 	if w.Token != nil {
 		if tok, err = w.Token(ctx, userID); err != nil {
@@ -400,10 +405,12 @@ func hidesPart(role, hidden, kind string) bool {
 // personOf builds the asker from a users row; nil when they may not ask.
 func personOf(id int64, name, role, perms, maxRating string) *Person {
 	has := func(p string) bool { return role == "owner" || strings.Contains(perms, `"`+p+`"`) }
-	if !has("ask") {
+	movies, shows := has("ask") || has("ask_movies"), has("ask") || has("ask_shows")
+	if !movies && !shows {
 		return nil
 	}
-	p := &Person{UserID: id, Name: name, AutoApprove: has("auto_approve"), AutoApproveShows: has("auto_approve_shows"), AutoApproveFourK: has("auto_approve_four_k"), NoFourK: !has("ask_four_k"), NoLimit: has("approve"), Owner: role == "owner"}
+	p := &Person{UserID: id, Name: name, AutoApprove: has("auto_approve"), AutoApproveShows: has("auto_approve_shows"), AutoApproveFourK: has("auto_approve_four_k"), NoFourK: !has("ask_four_k"),
+		NoMovies: !movies, NoShows: !shows, NoMusic: !has("ask"), NoLimit: has("approve"), Owner: role == "owner"}
 	if role == "member" {
 		p.MaxRating = maxRating
 	}

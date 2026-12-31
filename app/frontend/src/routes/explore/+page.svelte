@@ -501,7 +501,7 @@
 		<Shelf title={serverWords(row.title)} href={to(newHref(type))} item="var(--title-item)" items={cards} key={(c) => c.key} placeholder="wide" lines={1}>
 			{#snippet card(raw: ExploreCard)}
 				{@const c = live(raw)}
-				{@const act = cardAction(c, { manage, ask: mayAsk })}
+				{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 				{@const mark = ownedMark(c, ownedTitle(c, owned), who)}
 				<WideCard cover title={c.name} href={cardHref(c)} image={c.wide} poster={c.image} art={c.art} kind={c.kind} badges={c.badges} badgesAt="bottom" vtName={c.vtName} fresh={c.fresh} owned={mark} typed row={row.type} preview={cardTmdb(c) ? { kind: c.kind as 'movie' | 'show', tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}
 					growService={c.streaming ? { name: c.streaming.name, logo: servicesView.services.find((s) => s.id === c.streaming?.service)?.logo } : null}
@@ -522,7 +522,7 @@
 {#snippet rowAsk(c: ExploreCard)}{@render heroAction(live(c), 'top_services')}{/snippet}
 
 {#snippet heroAction(c: ExploreCard, rowType = 'hero')}
-	{@const act = cardAction(c, { manage, ask: mayAsk })}
+	{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 	{#if act && cardTmdb(c)}
 		<IconButton icon="plus" label={act === 'add' ? t('discover.explore.add', { name: c.name }) : t('discover.explore.askFor', { name: c.name })} variant="glass" size="lg" aria-haspopup="dialog" aria-busy={flow?.busy(c) || undefined} onclick={() => { count(rowType, 'ask'); void quick(c, act); }} />
 	{/if}
@@ -568,7 +568,7 @@
 	{#if type === 'music'}
 		<!-- Music: the music rows above only. -->
 	{:else if catalog.on}
-		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
+		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: session.mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
 	{:else if failed && !okOnce}
 		<LoadError hasData={false} message={t('discover.explore.couldNotLoadExplore')} onretry={load} {busy} />
 	{:else}
@@ -613,7 +613,7 @@
 					{#snippet picks()}
 						{#if waiting}{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}<div><SkCard /></div>{/each}{/if}
 						{#each bannerView.bannerPicks as c (c.key)}
-							{@const act = cardAction(c, { manage, ask: mayAsk })}
+							{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 							<PosterCard title={c.name} href={cardHref(c)} image={c.image} kind={c.kind} subtitle={c.subtitle} badges={c.badges} typed row="banner" fresh={c.fresh} actionOnHover vtName={undefined}
 								preview={cardTmdb(c) ? { kind: c.kind as 'movie' | 'show', tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined} followTmdb={followsByTmdb(c)}>
 								{#snippet action()}
@@ -642,7 +642,7 @@
 					items={row.cards} key={(c) => c.key} defer={ri >= EAGER_ROWS && !back} placeholder={row.wide || row.cards.some((c) => wideKind(c.kind)) ? 'wide' : 'poster'} lines={row.cards.some((c) => c.subtitle) ? 2 : 1}>
 					{#snippet card(raw: ExploreCard)}
 						{@const c = live(raw)}
-						{@const act = cardAction(c, { manage, ask: mayAsk })}
+						{@const act = cardAction(c, { manage, ask: session.mayAsk })}
 						{@const mark = ownedMark(c, ownedTitle(c, owned), who)}
 						{#if row.wide || wideKind(c.kind)}
 							<WideCard cover title={c.name} href={cardHref(c)} image={c.wide} poster={c.image} art={c.art} kind={c.kind} subtitle={c.subtitle} badges={c.badges} badgesAt="bottom" vtName={c.vtName} fresh={c.fresh} owned={mark} typed row={row.type} preview={cardTmdb(c) && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined}

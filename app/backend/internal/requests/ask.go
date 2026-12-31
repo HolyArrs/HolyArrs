@@ -202,6 +202,9 @@ type Person struct {
 	// line is not offered to them and a 4K ask is refused. Kept as a "no"
 	// so a Person with nothing set (the owner, tests) may still ask.
 	NoFourK bool
+	// NoMovies, NoShows and NoMusic: they may not ask for that kind. Kept as
+	// a "no" for the same reason.
+	NoMovies, NoShows, NoMusic bool
 	// Owner marks the owner, whose asks also follow the owner switch in
 	// the Request settings.
 	Owner   bool
@@ -241,9 +244,21 @@ func overLimit(p Person, kind, rating string) error {
 	return limitRefusal("This account can ask only for titles rated " + metadata.RatingUp(p.MaxRating) + ".")
 }
 
-// partHidden refuses a kind whose part is hidden from p; nil when it is not.
-func partHidden(p Person, kind string) error {
-	if !(metadata.View{Hidden: p.Hidden}).Hides(kind) {
+// mayAsk says p's permissions cover a kind (movie, show or artist).
+func (p Person) mayAsk(kind string) bool {
+	switch kind {
+	case "movie":
+		return !p.NoMovies
+	case "show":
+		return !p.NoShows
+	}
+	return !p.NoMusic
+}
+
+// kindRefused refuses a kind p has no permission to ask for, or whose part is
+// hidden from them; nil when they may ask for it.
+func kindRefused(p Person, kind string) error {
+	if p.mayAsk(kind) && !(metadata.View{Hidden: p.Hidden}).Hides(kind) {
 		return nil
 	}
 	what := map[string]string{"movie": "movies", "show": "TV shows", "artist": "music"}[kind]
@@ -534,7 +549,7 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 		return Result{}, ErrQualityNotOffered
 	}
 	tmdbID = strings.TrimSpace(tmdbID)
-	if err := partHidden(p, "movie"); err != nil {
+	if err := kindRefused(p, "movie"); err != nil {
 		return Result{}, err
 	}
 	if p.MaxRating != "" {

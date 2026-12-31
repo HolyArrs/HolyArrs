@@ -267,6 +267,11 @@ func (w *Wetrakr) Pass(ctx context.Context, userID int64) (PassResult, error) {
 	if p == nil {
 		return res, w.checked(ctx, userID, "Your account may not ask for titles, so your WeTrakr watchlist is not read.")
 	}
+	// A kind they may not ask for stays unread, for when they may.
+	movies, shows = movies && p.mayAsk("movie"), shows && p.mayAsk("show")
+	if !movies && !shows {
+		return res, nil
+	}
 	token, err := w.access(ctx, userID)
 	if err != nil {
 		_ = w.checked(ctx, userID, err.Error())

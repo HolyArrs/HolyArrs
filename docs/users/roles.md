@@ -77,7 +77,9 @@ When the owner deletes a person, or revokes or removes a link that made accounts
 
 | Permission | What it allows | New admin | New member |
 | --- | --- | --- | --- |
-| Request titles | Make requests | Yes | Yes |
+| Request titles | Make requests for movies, shows and music | Yes | Yes |
+| Request movies | Make requests for movies only. Included in Request titles | Yes | Yes |
+| Request shows | Make requests for shows only. Included in Request titles | Yes | Yes |
 | Request 4K | Pick the 4K quality when asking | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Movie requests approved without waiting | Movie and music requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Show requests approved without waiting | Show requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
@@ -87,6 +89,8 @@ When the owner deletes a person, or revokes or removes a link that made accounts
 | Change settings | Open and change ordinary settings | No | No |
 | Save files to their device | Save a movie or episode file to the device they use. Never for a Kid. See [Save to device](../library/save-to-device.md) | No | No |
 
+To let someone request only movies or only shows, turn off **Request titles**, then turn on **Request movies** or **Request shows**. Music needs **Request titles**.
+
 Who can grant what:
 
 - Only the owner invites an admin or makes someone one.
@@ -95,7 +99,7 @@ Who can grant what:
 
 ## Choose what new people start with
 
-By default a new member can only ask. The owner can change that under **Settings > People > New people**. Tick any of **Request titles**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
+By default a new member can only ask. The owner can change that under **Settings > People > New people**. Tick any of **Request titles**, **Request movies**, **Request shows**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
 
 The list applies to everyone made from then on:
 

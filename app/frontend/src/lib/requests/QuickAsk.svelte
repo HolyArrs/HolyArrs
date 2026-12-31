@@ -27,7 +27,6 @@
 	let { onadded }: { onadded?: (title: TitleView) => void } = $props();
 
 	const manage = $derived(session.can('manage_library'));
-	const mayAsk = $derived(session.can('ask'));
 
 	let folders = $state<LibraryFolder[]>([]);
 	let rules = $state<PickRulesView[]>([]);
@@ -57,7 +56,7 @@
 
 	/** Add, Ask or nothing for this card and this person. */
 	export function action(c: ExploreCard): 'add' | 'ask' | null {
-		return cardTmdb(c) ? cardAction(live(c), { manage, ask: mayAsk }) : null;
+		return cardTmdb(c) ? cardAction(live(c), { manage, ask: session.mayAsk }) : null;
 	}
 
 	/** The Library folders and Pick rules the add sheets offer, for other add sheets on the page (music). */
@@ -196,7 +195,7 @@
 	<AddMovieDialog bind:this={addMovie} {folders} {rules} {gateDefault} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_m, title) => added(title)} />
 	<AddShowDialog bind:this={addShow} {folders} {rules} defaults={showDefaults} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_s, title) => added(title)} />
 	<AskAllSheet bind:this={askAllSheet} online={allLine} {folders} {rules} {gateDefault} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} />
-{:else if mayAsk}
+{:else if session.asks}
 	<AskAllSheet bind:this={askAllSheet} online={allLine} />
 	<AskMovieDialog bind:this={askMovie} onasked={(_m, r) => asked(r, r.ask.name)} onrefused={(_m, body) => refused(body)} />
 	<AskShowDialog bind:this={askShow} onasked={(_s: LookupShow, r) => asked(r, `${r.ask.name} (${seasonWords(r.ask.seasons)})`)} onrefused={(_s: LookupShow, body: Record<string, unknown>) => refused(body)} />

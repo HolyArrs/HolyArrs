@@ -17,7 +17,11 @@ type Perm string
 
 // Permissions a person can be given.
 const (
-	PermAsk Perm = "ask" // ask for titles
+	PermAsk Perm = "ask" // ask for titles of every kind
+	// PermAskMovies and PermAskShows: they may ask for that kind only. PermAsk
+	// covers both, so they are for someone who holds just a part of it.
+	PermAskMovies Perm = "ask_movies"
+	PermAskShows  Perm = "ask_shows"
 	// PermAskFourK: they may ask for 4K copies. New members start without
 	// it; the owner grants it per person, on an invite or in the New people
 	// defaults.
@@ -39,6 +43,9 @@ const (
 // Needs a route can declare besides the permissions above.
 const (
 	NeedSignedIn Perm = "signed_in" // anyone signed in
+	// NeedAsk is anyone who may ask for some kind of title; the request itself
+	// is refused for a kind they may not ask for.
+	NeedAsk Perm = "ask_any"
 	// NeedPublic marks a route that needs no sign-in because it checks a key
 	// of its own, so the sign-in middleware lets it through.
 	NeedPublic Perm = "public"
@@ -50,7 +57,7 @@ const (
 )
 
 // AllPerms lists the permissions in the order screens show them.
-var AllPerms = []Perm{PermAsk, PermAskFourK, PermAutoApprove, PermAutoApproveShows, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings, PermSaveFiles}
+var AllPerms = []Perm{PermAsk, PermAskMovies, PermAskShows, PermAskFourK, PermAutoApprove, PermAutoApproveShows, PermAutoApproveFourK, PermApprove, PermManageLibrary, PermSettings, PermSaveFiles}
 
 // Authenticator turns a request into its Caller. Accounts implements it, so
 // no module has to import accounts to ask who is calling.
@@ -82,6 +89,10 @@ func (c Caller) Has(p Perm) bool {
 		return false
 	case p == PermSaveFiles && c.MaxRating != "":
 		return false // a Kid never takes files out
+	case p == NeedAsk:
+		return c.Has(PermAskMovies) || c.Has(PermAskShows)
+	case p == PermAskMovies || p == PermAskShows:
+		return slices.Contains(c.Perms, PermAsk) || slices.Contains(c.Perms, p)
 	}
 	return slices.Contains(c.Perms, p)
 }
@@ -90,6 +101,9 @@ func (c Caller) Has(p Perm) bool {
 func (c Caller) Effective() []Perm {
 	out := []Perm{}
 	for _, p := range AllPerms {
+		if (p == PermAskMovies || p == PermAskShows) && c.Has(PermAsk) {
+			continue // said by PermAsk
+		}
 		if c.Has(p) {
 			out = append(out, p)
 		}

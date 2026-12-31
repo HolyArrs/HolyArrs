@@ -25,7 +25,7 @@ func TestCompatibilityPlanKeepsLeastPrivilegeStableIdentityAndPerKindLimits(t *t
 	seerr := &Snapshot{Kind: Seerr, ReadAt: time.Date(2026, 10, 15, 0, 0, 0, 0, time.UTC),
 		Users: []User{
 			{SourceID: 11, ExternalID: "plex-9", Kind: "plex", Name: "Ana", Permissions: []string{"REQUEST", "AUTO_APPROVE_MOVIE", "REQUEST_4K"}, MovieLimit: 3, MovieDays: 7, ShowLimit: 2, ShowDays: 14},
-			{SourceID: 12, Name: "Bo", Permissions: []string{"REQUEST_MOVIE", "AUTO_APPROVE_TV"}},
+			{SourceID: 12, Name: "Bo", Permissions: []string{"REQUEST_MOVIE", "AUTO_APPROVE_TV", "REQUEST_4K_MOVIE"}},
 		},
 		Requests: []Request{{SourceID: 21, Kind: "movie", IDs: map[string]string{"tmdb": "603"}, State: "approved", By: 11, DecidedBy: 12,
 			Created: "2026-09-01T10:00:00Z", Updated: "2026-09-02T11:00:00Z"}},
@@ -42,7 +42,7 @@ func TestCompatibilityPlanKeepsLeastPrivilegeStableIdentityAndPerKindLimits(t *t
 		t.Fatalf("per-kind limits not retained: %+v", ana.Person)
 	}
 	bo := item(t, p, GroupPeople, "person:seerr:12")
-	if !slices.Equal(bo.Person.Perms, []string{"auto_approve_shows"}) {
+	if !slices.Equal(bo.Person.Perms, []string{"ask_movies", "auto_approve_shows"}) {
 		t.Fatalf("kind-specific permission widened: %+v", bo.Person.Perms)
 	}
 	if _, ok := notMoved(p, "seerr users[1].permissions"); !ok {

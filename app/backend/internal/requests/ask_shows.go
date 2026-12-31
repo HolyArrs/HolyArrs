@@ -84,7 +84,7 @@ func fits(o domain.Ask, want []int, wantEps []domain.AskEpisodes, futureOnly boo
 }
 
 func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []int, asked []domain.AskEpisodes, futureOnly bool, q QualityLine, retried bool) (Result, error) {
-	if err := partHidden(p, "show"); err != nil {
+	if err := kindRefused(p, "show"); err != nil {
 		return Result{}, err
 	}
 	db := s.Store.Read()

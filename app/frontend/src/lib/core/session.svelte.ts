@@ -15,7 +15,7 @@ export function onSignedOut(fn: () => void): () => void {
 
 export type SessionState = 'unknown' | 'signed_out' | 'needs_setup' | 'signed_in';
 export type Role = 'owner' | 'admin' | 'member';
-export type Perm = 'ask' | 'ask_four_k' | 'auto_approve' | 'auto_approve_shows' | 'auto_approve_four_k' | 'approve' | 'manage_library' | 'settings' | 'save_files';
+export type Perm = 'ask' | 'ask_movies' | 'ask_shows' | 'ask_four_k' | 'auto_approve' | 'auto_approve_shows' | 'auto_approve_four_k' | 'approve' | 'manage_library' | 'settings' | 'save_files';
 export type Way = 'password' | 'plex' | 'jellyfin' | 'emby' | 'silo' | 'oidc' | 'forward_auth';
 export type AuthMethod = string;
 import { asOpensOn, type OpensOn } from './opens-on.ts';
@@ -434,6 +434,7 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		if (s.role === 'owner') return true;
 		if (p === 'owner') return false;
 		if (p === 'users') return s.role === 'admin';
+		if (p === 'ask_movies' || p === 'ask_shows') return s.perms.includes('ask') || s.perms.includes(p);
 		return s.perms.includes(p);
 	}
 
@@ -472,6 +473,18 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		logout,
 		lost,
 		can,
+		/** The kinds of title they may ask for. */
+		get mayAsk(): Record<'movie' | 'show' | 'artist', boolean> {
+			return { movie: can('ask_movies'), show: can('ask_shows'), artist: can('ask') };
+		},
+		/** The same by app part, as limits and the welcome count them. */
+		mayAskPart(part: 'movies' | 'shows' | 'music'): boolean {
+			return can(part === 'movies' ? 'ask_movies' : part === 'shows' ? 'ask_shows' : 'ask');
+		},
+		/** Whether they may ask for any kind at all. */
+		get asks() {
+			return can('ask_movies') || can('ask_shows');
+		},
 		get kid() {
 			return !!s.maxRating;
 		},

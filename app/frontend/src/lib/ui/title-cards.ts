@@ -149,10 +149,10 @@ export function titleCard(tv: TitleView, subtitle?: string, key = `t${tv.id}`): 
 
 export const tmdbArtName = (kind: 'movie' | 'show', tmdb: string) => `tmdb-art-${kind}-${tmdb}`;
 
-export function cardAction(c: ExploreCard, can: { manage: boolean; ask: boolean }): 'add' | 'ask' | null {
+export function cardAction(c: ExploreCard, can: { manage: boolean; ask: Record<CardKind, boolean> }): 'add' | 'ask' | null {
 	if (c.titleId !== undefined || c.status === 'in_library') return null;
 	if (can.manage) return 'add';
-	if (can.ask && !c.mine && c.ref && !c.ownedOn) return 'ask';
+	if (can.ask[c.kind] && !c.mine && c.ref && !c.ownedOn) return 'ask';
 	return null;
 }
 

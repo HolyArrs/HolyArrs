@@ -54,6 +54,7 @@ export { choosePreset, presetOf } from './presets.ts';
 export { presetPerms } from './presets.ts';
 export { presetOptions, presetsFor } from './presets.ts';
 export { permNeeds, tickPerm } from './perm-ticks.ts';
+export { permWords } from './perm-word.ts';
 export { default as PermLine } from './PermLine.svelte';
 export { default as PersonEmail } from './PersonEmail.svelte';
 export { profile } from './profile.svelte.ts';

@@ -69,9 +69,7 @@ func moveInput(w http.ResponseWriter, r *http.Request) (MoveInput, bool) {
 	}
 	if signedIn && by.Role != webserver.RoleOwner {
 		in.Limited = true
-		for _, p := range by.Effective() {
-			in.Grant = append(in.Grant, string(p))
-		}
+		in.Grant = grantOf(by)
 	}
 	if !validNames(in.Names) {
 		webserver.Fail(w, http.StatusBadRequest, "names: choose keep or rename")
@@ -248,4 +246,16 @@ func (h *Handlers) bringDownloaders(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"downloaders": out})
+}
+
+// grantOf is every permission by may give someone. It names the parts of a
+// permission they hold whole, which Effective leaves out.
+func grantOf(by webserver.Caller) []string {
+	var out []string
+	for _, p := range webserver.AllPerms {
+		if by.Has(p) {
+			out = append(out, string(p))
+		}
+	}
+	return out
 }

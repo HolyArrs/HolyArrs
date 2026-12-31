@@ -34,7 +34,7 @@ var (
 // takes the new albums too); an artist already in the Library is asked only
 // for the albums it does not keep up to date yet.
 func (s *Service) AskArtist(ctx context.Context, p Person, id string, albums []string) (Result, error) {
-	if err := partHidden(p, "artist"); err != nil {
+	if err := kindRefused(p, "artist"); err != nil {
 		return Result{}, err
 	}
 	if p.MaxRating != "" {
@@ -51,7 +51,7 @@ func (s *Service) AskArtist(ctx context.Context, p Person, id string, albums []s
 // (a MusicBrainz release id) per album where the person picked one; the
 // approval chooses that edition for the album.
 func (s *Service) AskArtistEditions(ctx context.Context, p Person, id string, albums []string, editions map[string]string) (Result, error) {
-	if err := partHidden(p, "artist"); err != nil {
+	if err := kindRefused(p, "artist"); err != nil {
 		return Result{}, err
 	}
 	if p.MaxRating != "" {

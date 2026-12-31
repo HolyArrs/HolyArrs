@@ -679,7 +679,7 @@ func TestKidCannotReachBlockedTitleAnywhere(t *testing.T) {
 		if method != "GET" || !strings.HasPrefix(path, "/api/v1/") {
 			continue
 		}
-		if need != webserver.PermAsk && string(need) != "signed_in" && string(need) != "self" {
+		if need != webserver.NeedAsk && string(need) != "signed_in" && string(need) != "self" {
 			continue
 		}
 		var urls []string

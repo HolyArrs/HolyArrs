@@ -538,14 +538,14 @@
 		{#if staff}
 			<ActionButton icon="library" label={t('shows.page.goLibrary')} caption={t('shows.page.inLibraryCaption')} primary onclick={toLibrary} data-testid="hero-library" />
 			<TitleInfoMenu titleId={title.id} {askers} items={moreItems} label={t('shows.page.moreActions')} caption={t('shows.page.more')} />
-		{:else if session.can('ask')}
+		{:else if session.can('ask_shows')}
 			<ActionButton icon="wish" label={t('shows.page.askSeasons')} primary onclick={askMore} data-testid="ask-seasons-more" />
 		{/if}
 		{#if !staff}<TitleInfoMenu titleId={title.id} {askers} items={moreItems} label={t('shows.page.moreActions')} caption={t('shows.page.more')} />{/if}
 		<FollowButton titleId={title.id} kind="show" />
 	{/snippet}
 </TitleHero>
-{#if !staff && session.can('ask')}<AskDialog bind:this={asker} onasked={asked} />{/if}
+{#if !staff && session.can('ask_shows')}<AskDialog bind:this={asker} onasked={asked} />{/if}
 
 {#if loadErr || error}<LoadError hasData message={loadErr || error} onretry={() => void retry()} busy={retrying} />{/if}
 

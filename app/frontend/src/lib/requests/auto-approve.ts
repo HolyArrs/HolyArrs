@@ -12,7 +12,7 @@ export function approveRows(users: ApproveUser[], ownerOn: { movies: boolean; sh
 			rows.unshift({ id: u.id, name: u.name, owner: true, ...ownerOn, locked: false });
 			continue;
 		}
-		if (u.role !== 'admin' && !u.perms.includes('ask')) continue;
+		if (u.role !== 'admin' && !u.perms.some((p) => p === 'ask' || p === 'ask_movies' || p === 'ask_shows')) continue;
 		// Only the owner changes an admin, and nobody changes their own permissions.
 		const locked = u.id === me.id || (me.role !== 'owner' && u.role !== 'member');
 		rows.push({ id: u.id, name: u.name, owner: false, movies: u.perms.includes('auto_approve'), shows: u.perms.includes('auto_approve_shows'), locked });

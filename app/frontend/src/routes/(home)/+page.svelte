@@ -120,10 +120,10 @@
 		get waitingTotal() { return waitingTotal; },
 	};
 	const attentionView = createHomeAttention(attentionCtx);
-	const canAsk = $derived((session.can('ask') || approver) && !partOff('wishlist'));
+	const canAsk = $derived((session.asks || approver) && !partOff('wishlist'));
 	// A person who joined sees how to find and ask until they close it; the owner has the setup steps instead.
 	const joinedOn = $derived(loaded && session.s.id !== undefined && showJoinedWelcome({ role: session.s.role, setupOpen: session.s.setupOpen, seen: views.get('welcome.seen') }));
-	const joinedKinds = $derived(askKinds(canAsk, (p) => partOff(p)));
+	const joinedKinds = $derived(askKinds(canAsk, (p) => partOff(p) || !session.mayAskPart(p)));
 	const progress = $derived(home?.ask_progress ?? {});
 	// While one of this person's own asks is downloading, Home re-reads, so it sees the title arrive.
 	const busy = $derived(attentionView.mineShown.some((a) => !!a.title_id && !!progress[a.title_id]));

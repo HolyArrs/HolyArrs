@@ -137,7 +137,7 @@ func TestHiddenPartLeavesMixedLists(t *testing.T) {
 		if owner, _ := parts.RouteOwner(pattern); owner == parts.Of(parts.Movies) {
 			continue // the route sweep covers these
 		}
-		if need != webserver.PermAsk && string(need) != "signed_in" && string(need) != "self" && need != webserver.PermApprove {
+		if need != webserver.NeedAsk && string(need) != "signed_in" && string(need) != "self" && need != webserver.PermApprove {
 			continue
 		}
 		qs := queries[path]

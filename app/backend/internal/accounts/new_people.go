@@ -26,7 +26,7 @@ const (
 // newPeopleOptions are the permissions the list may hold, in screen order:
 // the request permissions. Approving, the Library and settings are powers
 // the owner gives person by person, never to everyone who joins.
-var newPeopleOptions = []webserver.Perm{webserver.PermAsk, webserver.PermAskFourK, webserver.PermAutoApprove, webserver.PermAutoApproveShows, webserver.PermAutoApproveFourK}
+var newPeopleOptions = []webserver.Perm{webserver.PermAsk, webserver.PermAskMovies, webserver.PermAskShows, webserver.PermAskFourK, webserver.PermAutoApprove, webserver.PermAutoApproveShows, webserver.PermAutoApproveFourK}
 
 // newPeoplePerms is what a new member starts with: the saved list, or
 // today's default (ask only) when none was saved.

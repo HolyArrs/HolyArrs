@@ -154,7 +154,7 @@
 		loadAskedBy(api.get, [id]).then((x) => (askedBy = x), () => {});
 	});
 	const askers = $derived(owned ? (askedBy.titles[String(owned.id)]?.askers ?? []) : []);
-	const mayAsk = $derived(session.can('ask') && !manage);
+	const mayAsk = $derived(session.mayAsk[kind === 'show' ? 'show' : 'movie'] && !manage);
 	// A media server holds it in a library counted as owned, though the Library does not.
 	const ownedOn = $derived(!owned && details?.ownedOn?.length ? details.ownedOn[0] : undefined);
 	const serverCopy = $derived(ownedOn ? details?.serverCopy : undefined);
