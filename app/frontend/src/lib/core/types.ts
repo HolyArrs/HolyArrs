@@ -502,6 +502,7 @@ export interface ReleaseView {
 	read?: ReleaseRead;
 	created_at: string;
 	episode?: string;
+	holds?: 'single' | 'multi' | 'season_pack' | 'multi_season';
 	slot_ids?: number[];
 	turned_down_for?: string;
 	album?: string;

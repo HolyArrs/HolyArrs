@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allChosen, chooseWarnings, facts, feedMinutesOk, keyReasons, languagesOf, listedName, pager, releaseAge, sortReleases, sourcesOf, verdict, verdictTone, withForced } from './releases.ts';
+import { allChosen, chooseWarnings, facts, feedMinutesOk, holdsIn, holdsOf, holdsWord, keyReasons, languagesOf, listedName, pager, releaseAge, sortReleases, sourcesOf, verdict, verdictTone, withForced } from './releases.ts';
 import type { ReleaseView } from '../core/types.ts';
 import type { SearchView } from '../core/types.ts';
 
@@ -137,6 +137,21 @@ describe('Choose a release filters and points sort (#539)', () => {
 	it('lists read languages, most common first', () => {
 		expect(languagesOf(list)).toEqual(['fr', 'en']);
 		expect(languagesOf([rel()])).toEqual([]);
+	});
+});
+
+describe('Choose a release type filter', () => {
+	it('offers only what the list holds, smallest first', () => {
+		expect(holdsIn([rel({ holds: 'multi_season' }), rel(), rel({ holds: 'single' }), rel({ holds: 'single' })])).toEqual(['single', 'multi_season', 'other']);
+		expect(holdsIn([rel({ holds: 'season_pack' }), rel({ holds: 'multi' })])).toEqual(['multi', 'season_pack']);
+		expect(holdsIn([])).toEqual([]);
+	});
+	it('counts a name that gives no episodes as Other', () => {
+		expect(holdsOf(rel())).toBe('other');
+		expect(holdsOf(rel({ holds: 'multi' }))).toBe('multi');
+	});
+	it('has a word for each type', () => {
+		expect((['single', 'multi', 'season_pack', 'multi_season', 'other'] as const).map(holdsWord)).toEqual(['One episode', 'Several episodes', 'Whole season', 'Several seasons', 'Other']);
 	});
 });
 

@@ -53,6 +53,7 @@ type ReleaseView struct {
 	// "S01 (10 episodes)"), their Slots, and the episodes it was turned
 	// down for one by one.
 	Episode       string  `json:"episode,omitempty"`
+	Holds         string  `json:"holds,omitempty"` // shows: single, multi, season_pack or multi_season, as the name says
 	Album         string  `json:"album,omitempty"` // artists: the album the Release is for
 	SlotIDs       []int64 `json:"slot_ids,omitempty"`
 	TurnedDownFor string  `json:"turned_down_for,omitempty"`
@@ -95,7 +96,7 @@ func releaseView(x domain.Release) ReleaseView {
 			v.SlotID = &id
 		}
 	}
-	v.Read = ReadOf(x.Parsed)
+	v.Read, v.Holds = ReadOf(x.Parsed), holdsOf(x.Parsed)
 	v.Outcome, _ = x.Verdict["outcome"].(string)
 	v.Passed, _ = x.Verdict["passed"].(bool)
 	v.GoodEnough, _ = x.Verdict["good_enough"].(bool)

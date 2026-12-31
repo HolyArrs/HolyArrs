@@ -3,7 +3,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { bitrateWords } from './title-page.ts';
-	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, releaseAge, type ReleaseSort, withForced, overLimit } from './releases.ts';
+	import { allChosen, keyReasons, verdict, verdictTone, sortReleases, releaseSorts, resolutionsOf, resolutionWord, nameMatches, sourcesOf, languagesOf, holdsIn, holdsOf, holdsWord, releaseAge, type ReleaseHolds, type ReleaseSort, withForced, overLimit } from './releases.ts';
 	import ReleaseTags from './ReleaseTags.svelte';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { api, message, ApiError } from '#lib/core/api.ts';
@@ -41,6 +41,7 @@
 	// Every Source with a release, also those past the rows loaded so far.
 	let sources = $state<ReleaseSource[]>([]);
 	let lang = $state('');
+	let holds = $state<ReleaseHolds | ''>('');
 	let whyId = $state(0);
 	let limit = $state(100);
 	// A torrent's file list is read from its .torrent only when its row asks, once per sheet.
@@ -86,16 +87,18 @@
 	}
 
 	// Count only the hidden rows that switching to All would reveal.
-	const matching = $derived(releases.filter((r) => (!res || r.read?.resolution === res) && (!src || r.source_id === src) && (!lang || !!r.read?.languages?.includes(lang)) && (!q.trim() || nameMatches(r.name, q))));
+	const matching = $derived(releases.filter((r) => (!res || r.read?.resolution === res) && (!src || r.source_id === src) && (!lang || !!r.read?.languages?.includes(lang)) && (!holds || holdsOf(r) === holds) && (!q.trim() || nameMatches(r.name, q))));
 	const good = $derived(matching.filter((r) => r.passed && r.state !== 'turned_down'));
 	const sorted = $derived(sortReleases(filter === 'all' ? matching : good, sortBy));
 	const resolutions = $derived(resolutionsOf(releases));
 	const languages = $derived(languagesOf(releases));
-	// A filter for a resolution, Source or language the list no longer has would hide every row with no chip left to clear it: drop it.
+	const types = $derived(show ? holdsIn(releases) : []);
+	// A filter for a resolution, Source, language or type the list no longer has would hide every row with no chip left to clear it: drop it.
 	$effect(() => {
 		if (res && !resolutions.includes(res)) res = 0;
 		if (src && !sources.some((s) => s.id === src)) src = 0;
 		if (lang && !languages.includes(lang)) lang = '';
+		if (holds && !types.includes(holds)) holds = '';
 	});
 	const hidden = $derived(matching.length - good.length);
 
@@ -296,6 +299,14 @@
 						<select bind:value={lang} data-testid="release-language">
 							<option value="">{t('mediafiles.releaseSheet.anyLanguage')}</option>
 							{#each languages as l (l)}<option value={l}>{l.toUpperCase()}</option>{/each}
+						</select>
+					</label>
+				{/if}
+				{#if types.length > 1}
+					<label class="rs-sort"><span class="sr-only">{t('mediafiles.releaseSheet.typeLabel')}</span>
+						<select bind:value={holds} data-testid="release-type">
+							<option value="">{t('mediafiles.releaseSheet.anyType')}</option>
+							{#each types as h (h)}<option value={h}>{holdsWord(h)}</option>{/each}
 						</select>
 					</label>
 				{/if}

@@ -4842,6 +4842,16 @@
             "format": "date-time",
             "type": "string"
           },
+          "holds": {
+            "description": "Shows: what its name says it holds. Missing when the name gives no episodes.",
+            "enum": [
+              "single",
+              "multi",
+              "season_pack",
+              "multi_season"
+            ],
+            "type": "string"
+          },
           "id": {
             "format": "int64",
             "type": "integer"
