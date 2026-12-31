@@ -187,7 +187,7 @@ func sortOut(ctx context.Context, units map[string]*unit, root string) (Folder, 
 	for _, u := range units {
 		list = append(list, u)
 	}
-	slices.SortFunc(list, func(a, b *unit) int { return naturalLess(a.home, b.home) })
+	slices.SortFunc(list, func(a, b *unit) int { return NaturalOrder(a.home, b.home) })
 	joinNested(list)
 	var out Folder
 	for _, u := range list {

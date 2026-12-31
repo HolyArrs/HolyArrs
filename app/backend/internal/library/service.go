@@ -46,6 +46,7 @@ type Service struct {
 	adoptGate     chan struct{}
 	bookRead      bookReads                   // used with the gate held
 	takeover      atomic.Pointer[takenFolder] // set while the gate is held for an artist folder
+	booksSeen     sync.Map                    // by folder, what a rescan last read in it
 	// rescanPaused is set by tests only.
 	rescanPaused func(stage string)
 

@@ -135,6 +135,9 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		return nil
 	}
 	res.Folders++
+	if lf.Kind == "book" {
+		return s.rescanBooks(ctx, lf, 0, res, func(fn func() error) error { return s.withRescanLocks(ctx, fn) }, by)
+	}
 
 	// Phase 2: unlocked disk reachability, stat, and header inspection.
 	why, err := folderAway(ctx, s.Store.Read(), lf, len(files))

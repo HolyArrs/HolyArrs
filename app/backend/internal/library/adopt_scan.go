@@ -181,7 +181,7 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 	var res RescanResult
 	backfillLeft := backfillPerRescan
 	db := s.Store.Read()
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "kind IN ('movie', 'show', 'music') ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "kind IN ('movie', 'show', 'music', 'book') AND "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return res, err
 	}
@@ -200,6 +200,9 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 // files in it when titleID is set. The unreachable and mass-gone guards
 // hold the same way either way.
 func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder, titleID int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
+	if lf.Kind == "book" {
+		return s.rescanBooks(ctx, lf, titleID, res, func(fn func() error) error { return fn() }, by)
+	}
 	if err := s.adoptFilledNotes(ctx, lf.ID, titleID, by); err != nil {
 		return err
 	}

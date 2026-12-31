@@ -132,7 +132,7 @@ func placesByTag(files []*found, names []Place) (at []Place, ok bool) {
 // inOrder sorts the parts of one recording: by part, disc and track from the
 // names, else from the tags, then by name with numbers by value.
 func inOrder(files []*found) ([]Part, []Doubt) {
-	slices.SortFunc(files, func(a, b *found) int { return naturalLess(a.Path, b.Path) })
+	slices.SortFunc(files, func(a, b *found) int { return NaturalOrder(a.Path, b.Path) })
 	names, byName := placesByName(files)
 	tagged, byTag := placesByTag(files, names)
 	sorted := func(at []Place) []int {

@@ -124,8 +124,8 @@ func home(dir string) (name string, at Place, marked string) {
 	return dir, at, ""
 }
 
-// naturalLess sorts numbers in names by their value: 2 before 10.
-func naturalLess(a, b string) int {
+// NaturalOrder sorts numbers in names by their value: 2 before 10.
+func NaturalOrder(a, b string) int {
 	x, y := strings.ToLower(a), strings.ToLower(b)
 	for x != "" && y != "" {
 		if isDigit(x[0]) && isDigit(y[0]) {

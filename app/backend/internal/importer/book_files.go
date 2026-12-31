@@ -65,6 +65,7 @@ var (
 	BookNameParts  = books.NameParts
 	LeadBookPlace  = books.LeadPlace
 	BookVolumes    = books.Volumes
+	NaturalOrder   = books.NaturalOrder
 )
 
 // ReadBookFolder reads the ebooks and audiobooks in a folder, or one file, and
