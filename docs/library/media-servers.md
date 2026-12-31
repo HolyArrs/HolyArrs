@@ -91,6 +91,8 @@ If the card shows an error, saving a change tests the server again. HolyArrs doe
 
 Jellyfin, Emby and Silo only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**, **Open in Silo**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. Leave it empty for no button. Plex has no button.
 
+The link fits the version of Jellyfin the server runs, 10.8 included. After you update Jellyfin, it can take up to ten minutes for the button to use the new link.
+
 ### Plex labels
 
 Plex only. Turn on **Label requested titles** and HolyArrs adds a label to every requested movie or show once it is in Plex. Use the label in Plex to filter, build a collection or share with someone.
