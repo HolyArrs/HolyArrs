@@ -286,9 +286,7 @@ func TestSwitchShowSource(t *testing.T) {
 
 	// A TMDB episode order was chosen: it means nothing to another source.
 	group := "g1"
-	if err := library.SetEpisodeGroup(ctx, s, ti.ID, &group, domain.System); err != nil {
-		t.Fatal(err)
-	}
+	execT(t, s, "UPDATE titles SET episode_group_id = ? WHERE id = ?", group, ti.ID)
 
 	out, err := svc.SwitchSource(ctx, ti.ID, "tvmaze", domain.System)
 	if err != nil || out.Source != "tvmaze" || out.EpisodesAdded != 1 {

@@ -131,7 +131,7 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 			return library.ErrNotShow
 		}
 		ts, who := database.FormatTime(s.Clock()), library.ActorText(by)
-		if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" {
+		if t.FollowsOrder() {
 			return tickOrderSeasonTx(tx, &t, number, keep, ts, who)
 		}
 		var partID int64

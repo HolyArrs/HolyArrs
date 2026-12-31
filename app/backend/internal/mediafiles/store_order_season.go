@@ -6,14 +6,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// TitleHasEpisodeGroup reports whether a show follows a chosen TMDB episode
-// order. The page then numbers seasons by that order, not by TMDB's own.
-func TitleHasEpisodeGroup(ctx context.Context, q database.Querier, titleID int64) (bool, error) {
-	var grouped bool
-	err := q.QueryRowContext(ctx, `SELECT COALESCE(episode_group_id, '') != '' FROM titles WHERE id = ?`, titleID).Scan(&grouped)
-	return grouped, err
-}
-
 // OrderSeasonSQL is the condition for an episode of one season as the show
 // page numbers it. With a chosen episode order that is the order's season
 // (alt_season); specials stay season 0. Episodes the order leaves out are

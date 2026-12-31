@@ -110,7 +110,7 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 			return RemovePlan{}, t, nil, ErrNoSuchTrack
 		}
 	case sc.Season != nil:
-		grouped := t.EpisodeGroupID != nil && *t.EpisodeGroupID != ""
+		grouped := t.FollowsOrder()
 		if !grouped {
 			var n int
 			if err := db.QueryRowContext(ctx, "SELECT count(*) FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?", t.ID, *sc.Season).Scan(&n); err != nil {
@@ -143,10 +143,13 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 	if err != nil {
 		return RemovePlan{}, t, nil, err
 	}
+	byOrder := t.FollowsOrder()
 	sort.Slice(items, func(i, j int) bool {
 		a, b := items[i].Numbers, items[j].Numbers
-		if Deref(a.Season) != Deref(b.Season) {
-			return Deref(a.Season) < Deref(b.Season)
+		aSeason, aEpisode := items[i].PageNumbers(byOrder)
+		bSeason, bEpisode := items[j].PageNumbers(byOrder)
+		if aSeason != bSeason {
+			return aSeason < bSeason
 		}
 		if Deref(a.Disc) != Deref(b.Disc) {
 			return Deref(a.Disc) < Deref(b.Disc)
@@ -154,7 +157,7 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 		if Deref(a.Track) != Deref(b.Track) {
 			return Deref(a.Track) < Deref(b.Track)
 		}
-		return Deref(a.Episode) < Deref(b.Episode)
+		return aEpisode < bEpisode
 	})
 	scope := "episodes"
 	switch {
@@ -167,7 +170,7 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 	}
 	p := RemovePlan{TitleID: t.ID, Name: t.Name, Scope: scope, Season: sc.Season, Episodes: []string{}, Choice: c, Held: []RemoveFile{}, Kept: []RemoveFile{},
 		HoldingDays: rules.HoldingDays, DeleteAtOnce: rules.DeleteAtOnce, AlbumID: sc.AlbumID, Album: albumName, Waits: map[int64]error{}}
-	label := func(sid int64) string { return EpisodeLabel(ctx, db, sid) }
+	label := func(sid int64) string { return pageEpisodeLabel(ctx, db, sid, byOrder) }
 	if sc.music() {
 		p.Tracks = []string{}
 		label = func(sid int64) string { return trackLabelOf(ctx, db, sid) }
@@ -181,7 +184,7 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 			p.Tracks = append(p.Tracks, trackItemLabel(ctx, db, it))
 			continue
 		}
-		p.Episodes = append(p.Episodes, fmt.Sprintf("S%02dE%02d", Deref(it.Numbers.Season), Deref(it.Numbers.Episode)))
+		p.Episodes = append(p.Episodes, pageLabel(it, byOrder))
 	}
 	files, err := database.Select[mediafiles.File](ctx, db, "files",
 		"state IN ('present', 'missing') AND version_id IN (SELECT id FROM versions WHERE title_id = ?) ORDER BY id", t.ID)
@@ -280,40 +283,37 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 	if err := addLeftovers(ctx, db, &p, t, sc.Season, false, now); err != nil {
 		return p, t, nil, err
 	}
+	ids, args := idList(p.itemIDs)
 	_ = db.QueryRowContext(ctx, `SELECT count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-		AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.item_id IN (SELECT id FROM items WHERE title_id = ? AND `+
-		itemFilter(sc)+`))`, append([]any{t.ID}, itemArgs(sc)...)...).Scan(&p.ActiveDownloads)
+		AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.item_id IN (`+ids+`))`, args...).Scan(&p.ActiveDownloads)
 	return p, t, set, nil
 }
 
-func itemFilter(sc RemoveScope) string {
-	switch {
-	case sc.Season != nil:
-		return "json_extract(numbers, '$.season') = ?"
-	case sc.AlbumID != nil:
-		return "part_id = ?"
-	case len(sc.TrackIDs) > 0:
-		return "id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(sc.TrackIDs)), ",") + ")"
+// idList is the placeholders and arguments of an IN list.
+func idList(ids []int64) (string, []any) {
+	args := make([]any, len(ids))
+	for i, id := range ids {
+		args[i] = id
 	}
-	return "id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(sc.EpisodeIDs)), ",") + ")"
+	return strings.TrimSuffix(strings.Repeat("?,", len(ids)), ","), args
 }
 
-func itemArgs(sc RemoveScope) []any {
-	switch {
-	case sc.Season != nil:
-		return []any{*sc.Season}
-	case sc.AlbumID != nil:
-		return []any{*sc.AlbumID}
+// pageLabel names an episode as the show page numbers it ("S17E01").
+func pageLabel(it mediafiles.Item, byOrder bool) string {
+	season, episode := it.PageNumbers(byOrder)
+	return fmt.Sprintf("S%02dE%02d", season, episode)
+}
+
+// pageEpisodeLabel is pageLabel for a Slot's episode.
+func pageEpisodeLabel(ctx context.Context, db Reader, slotID int64, byOrder bool) string {
+	if !byOrder {
+		return EpisodeLabel(ctx, db, slotID)
 	}
-	ids := sc.EpisodeIDs
-	if len(sc.TrackIDs) > 0 {
-		ids = sc.TrackIDs
+	its, err := database.Select[mediafiles.Item](ctx, db, "items", "id = (SELECT item_id FROM slots WHERE id = ?)", slotID)
+	if err != nil || len(its) == 0 {
+		return EpisodeLabel(ctx, db, slotID)
 	}
-	out := make([]any, len(ids))
-	for i, id := range ids {
-		out[i] = id
-	}
-	return out
+	return pageLabel(its[0], byOrder)
 }
 
 // trackLabelOf names the track a Slot is for: "Old Days: track 03 Song",
@@ -406,13 +406,14 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 			}
 		}
 		if sc.Season != nil {
-			grouped := t.EpisodeGroupID != nil && *t.EpisodeGroupID != ""
-			if grouped {
-				// One stored season can hold many order seasons: turn a
-				// stored season off only when none of its episodes stay kept.
+			if t.FollowsOrder() {
+				// A stored season can hold other seasons of the order too: it goes
+				// off only when it held a deleted episode and none of its own stay kept.
+				ids, args := idList(p.itemIDs)
 				if _, err := tx.Exec(`UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND keep_up_to_date = 1
+					AND id IN (SELECT part_id FROM items WHERE id IN (`+ids+`))
 					AND NOT EXISTS (SELECT 1 FROM items WHERE part_id = parts.id AND kind = 'episode' AND keep_up_to_date = 1)`,
-					ts, who, t.ID); err != nil {
+					append([]any{ts, who, t.ID}, args...)...); err != nil {
 					return err
 				}
 			} else if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND number = ?",

@@ -2,7 +2,6 @@ package shows
 
 import (
 	"database/sql"
-	"errors"
 
 	"net/http"
 	"slices"
@@ -14,6 +13,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
@@ -122,10 +122,8 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 			webserver.Fail(w, http.StatusBadRequest, "season must be a number")
 			return
 		}
-		grouped, err := mediafiles.TitleHasEpisodeGroup(r.Context(), store.Read(), f.TitleID)
-		if errors.Is(err, sql.ErrNoRows) {
-			grouped = false
-		} else if err != nil {
+		grouped, err := library.HasEpisodeGroup(r.Context(), store.Read(), f.TitleID)
+		if err != nil {
 			webserver.Internal(w, "api", err)
 			return
 		}

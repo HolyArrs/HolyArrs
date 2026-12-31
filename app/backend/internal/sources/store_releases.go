@@ -391,11 +391,17 @@ func markPickedTx(tx *sql.Tx, releaseID int64, state string, until *time.Time, s
 	return err
 }
 
-// slotFilter narrows a Title's Slots by one column: cond is the SQL (using
-// the aliases s for the Slot and i for the Item) and id its argument.
+// slotFilter narrows a Title's Slots by one condition: cond is the SQL (using
+// the aliases s for the Slot and i for the Item) and args its arguments.
 type slotFilter struct {
 	cond string
-	id   int64
+	args []any
+}
+
+// jobCoversSQL keeps a season or album search (alias jb) to the Slots it was
+// for: all of the season's, or those its slot_ids name.
+func jobCoversSQL(slot string) string {
+	return " AND (json_extract(jb.params, '$.slot_ids') IS NULL OR " + slot + " IN (SELECT value FROM json_each(jb.params, '$.slot_ids')))"
 }
 
 // latestSearchJobsSQL is the query of latestSearchJobs; slotFilterSQL narrows
@@ -423,7 +429,7 @@ func latestSearchJobsSQL(slotFilterSQL string) string {
 		UNION ALL
 		SELECT ts.id, jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.part_id
 			AND ts.version_id = json_extract(jb.params, '$.version_id')
-			WHERE jb.kind IN (?, ?) AND json_extract(jb.subject, '$.type') = 'part'
+			WHERE jb.kind IN (?, ?) AND json_extract(jb.subject, '$.type') = 'part'` + jobCoversSQL("ts.id") + `
 			AND EXISTS (SELECT 1 FROM releases r WHERE r.job_id = jb.id)
 	) GROUP BY slot`
 }
@@ -436,7 +442,7 @@ func latestSearchJobs(ctx context.Context, db *sql.DB, titleID int64, filters []
 	var slotArg []any
 	for _, f := range filters {
 		slotFilterSQL += f.cond
-		slotArg = append(slotArg, f.id)
+		slotArg = append(slotArg, f.args...)
 	}
 	args := append(append([]any{titleID}, slotArg...), jobs.KindSearchSlot, jobs.KindSearchSeason, jobs.KindSearchAlbum)
 	rows, err := db.QueryContext(ctx, latestSearchJobsSQL(slotFilterSQL), args...)
@@ -463,7 +469,7 @@ func filteredSlots(ctx context.Context, db *sql.DB, titleID int64, filters []slo
 	q, args := "SELECT s.id FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ?", []any{titleID}
 	for _, f := range filters {
 		q += f.cond
-		args = append(args, f.id)
+		args = append(args, f.args...)
 	}
 	rows, err := db.QueryContext(ctx, q, args...)
 	if err != nil {
@@ -661,7 +667,7 @@ func lastSearchWhere(slotFilterSQL string) string {
 				WHERE jb.kind = ? AND jb.state IN ('done', 'failed') AND json_extract(jb.subject, '$.type') = 'slot'
 			UNION ALL
 			SELECT jb.id FROM ts CROSS JOIN jobs jb ON json_extract(jb.subject, '$.id') = +ts.part_id
-				WHERE jb.kind IN (?, ?) AND jb.state IN ('done', 'failed') AND json_extract(jb.subject, '$.type') = 'part'))`
+				WHERE jb.kind IN (?, ?) AND jb.state IN ('done', 'failed') AND json_extract(jb.subject, '$.type') = 'part'` + jobCoversSQL("ts.id") + `))`
 }
 
 // lastSearch reads the newest finished search Job of the Title's Slots or
@@ -671,7 +677,7 @@ func lastSearch(ctx context.Context, db *sql.DB, titleID int64, filters []slotFi
 	var slotArg []any
 	for _, f := range filters {
 		slotFilterSQL += f.cond
-		slotArg = append(slotArg, f.id)
+		slotArg = append(slotArg, f.args...)
 	}
 	args := append(append([]any{titleID}, slotArg...), jobs.KindSearchSlot, jobs.KindSearchSeason, jobs.KindSearchAlbum)
 	js, err := database.Select[domain.Job](ctx, db, "jobs", lastSearchWhere(slotFilterSQL), args...)

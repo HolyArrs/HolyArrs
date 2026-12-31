@@ -103,7 +103,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	if !show {
-		if err := s.lookPastPart(ctx, part.ID, ver.ID, by); err != nil {
+		if err := s.lookPastPart(ctx, part.ID, ver.ID, nil, by); err != nil {
 			return err
 		}
 	}

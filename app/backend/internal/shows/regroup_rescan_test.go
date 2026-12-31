@@ -32,10 +32,10 @@ func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 	rel := filepath.ToSlash(filepath.Join("Lab Show", "Season 3", "Trapped.S03E03.1080p.WEB.H264-GRP.mkv"))
 	writeFile(t, filepath.Join(root, filepath.FromSlash(rel)), "the group's third episode")
 	cut := trappedCut
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil {
+	if _, err := svc.Regroup(ctx, ti.ID, cut, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	var queued int
@@ -60,7 +60,7 @@ func TestRegroupLinksFilesNamedByTheOrder(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil {
+	if _, err := svc.Regroup(ctx, ti.ID, cut, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	if err := s.Read().QueryRow("SELECT count(*) FROM jobs WHERE dedupe_key = ? AND state = 'queued'", key+":again").Scan(&queued); err != nil || queued != 1 {
