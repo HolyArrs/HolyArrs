@@ -55,8 +55,8 @@ The movie, show or artist page has a Requests card: who asked, for which seasons
 **Symptom:** "Tick at least one to approve."
 **Cause:** every season or album is unticked. **Fix:** tick one, or decline.
 
-**Symptom:** "this ask was just approved and is still being added; try again in a few minutes" when you decline.
-**Cause:** the approval is still adding the title, which can take up to 5 minutes. **Fix:** wait. Decline again if nothing was added.
+**Symptom:** **Decline** answers "... already approved" and the request leaves **Waiting**.
+**Cause:** someone approved it and the title is still being added, which can take up to 5 minutes. **Fix:** wait. If the title could not be added, the request comes back to **Waiting** or shows **Failed**, and you can decline it then.
 
 **Symptom:** the approved title is not searched.
 **Cause:** **Search when approved** is off, or a show waits for the next feed check. **Fix:** turn it on in [Request rules](settings.md#where-approved-titles-go).
