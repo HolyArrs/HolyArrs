@@ -167,6 +167,25 @@ func TestHeldFilesShowTheSizeOfTheBetterCopy(t *testing.T) {
 			}
 		}
 	}
+
+	// A double episode whose better copies came as two files: one of them alone
+	// would look like a smaller copy.
+	double := fs[1].ID
+	set("UPDATE files SET state = 'present', size = 9000 WHERE id = ?", newer.ID)
+	set("UPDATE files SET slot_ids = json_insert(slot_ids, '$[#]', 99999) WHERE id = ?", double)
+	list, err := svc.HeldFiles(ctx, 0)
+	if err != nil || len(list) != 2 {
+		t.Fatalf("held %+v %v", list, err)
+	}
+	for _, h := range list {
+		want := int64(9000)
+		if h.ID == double {
+			want = 0
+		}
+		if h.ReplacedBySize != want || h.ReplacedBy != newer.RelativePath {
+			t.Errorf("%+v, want better copy size %d", h, want)
+		}
+	}
 }
 
 // The upgrade renamed the file (new quality in the name); Swap back
