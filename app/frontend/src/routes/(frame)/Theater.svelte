@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import YouTubeLink from '#lib/ui/YouTubeLink.svelte';
 	import { onDestroy } from 'svelte';
 	import { closeTheater, holdScroll, runExit, scrimFrames, theater, waitForResume } from '#lib/core/trailer/theater.svelte.ts';
 	import { embedUrl, playingWord, setSoundOn } from '#lib/core/trailer/trailer.ts';
@@ -249,6 +250,11 @@
 			paused = !paused;
 		}
 	}
+	// Opened on YouTube: this one stops, so the two never sound together.
+	function toYouTube() {
+		if (video) video.pause();
+		else post('pauseVideo');
+	}
 	function toggleSound() {
 		wake();
 		muted = !muted;
@@ -354,12 +360,16 @@
 			{#if unavailable}
 				<div class="gone" role="status">
 					<p>{missLine(why, word)}</p>
+					<!-- A removed video is gone from YouTube too. -->
+					{#if why !== 'unavailable'}<YouTubeLink videoKey={src.key} name={t('frame.theater.label', { title: now.title, word })} glass />{/if}
 					<button type="button" class="gone-close" onclick={() => void close()}>{t('frame.theater.close')}</button>
 				</div>
 			{/if}
 			<div class="top">
 				<p class="name">{now.title}</p>
-				<IconButton icon="x" label={t('frame.theater.closeWord', { word })} variant="glass" size="lg" tipSide="below-end" onclick={() => void close()} />
+				{#if !unavailable}<YouTubeLink videoKey={src.key} name={t('frame.theater.label', { title: now.title, word })} glass onclick={toYouTube} />{/if}
+				<!-- Focus starts on Close, not on the link that leaves the app. -->
+				<IconButton icon="x" autofocus={src.kind !== 'embed'} label={t('frame.theater.closeWord', { word })} variant="glass" size="lg" tipSide="below-end" onclick={() => void close()} />
 			</div>
 			<div class="bar">
 				<IconButton icon={paused ? 'play' : 'pause'} label={paused ? t('frame.theater.play') : t('frame.theater.pause')} variant="glass" size="lg" tipSide="above" onclick={togglePlay} />
@@ -399,7 +409,7 @@
 	.idle .top { opacity: 0; transform: translateY(-8px); }
 	.idle .bar { opacity: 0; transform: translateY(8px); }
 	.idle { cursor: none; }
-	.name { margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); text-shadow: 0 1px 8px var(--on-art-scrim-mid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.name { flex: 1; min-width: 0; margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); text-shadow: 0 1px 8px var(--on-art-scrim-mid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.t { font: var(--t-subhead); font-variant-numeric: tabular-nums; color: var(--on-art-soft); min-width: 40px; text-align: center; }
 	.seek { flex: 1; min-width: 0; height: 28px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
 	.seek::-webkit-slider-runnable-track { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: linear-gradient(to right, var(--on-art) var(--p), var(--on-art-fill-hover) var(--p)); }

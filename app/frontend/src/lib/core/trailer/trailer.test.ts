@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { claimPlayer, dwell, embedUrl, heroPictures, mayAutoplay, pickTrailer, placeCard, playingWord, type Video } from './trailer.ts';
+import { claimPlayer, dwell, embedUrl, heroPictures, mayAutoplay, pickTrailer, placeCard, playingWord, watchUrl, type Video } from './trailer.ts';
 
 const vs: Video[] = [
 	{ key: 'teaserEN01', type: 'Teaser', official: true, language: 'en' },
@@ -18,6 +18,16 @@ describe('pickTrailer', () => {
 		expect(pickTrailer(vs.slice(0, 1))?.key).toBe('teaserEN01');
 		expect(pickTrailer([{ key: 'clip123456', type: 'Clip' }, { key: 'bad key!', type: 'Trailer' }])).toBeNull();
 		expect(pickTrailer(undefined)).toBeNull();
+	});
+});
+
+describe('watchUrl', () => {
+	it("is the video's own page on YouTube", () => {
+		expect(watchUrl('dQw4w9WgXcQ')).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+		expect(watchUrl('a-b_c-d_e-f')).toBe('https://www.youtube.com/watch?v=a-b_c-d_e-f');
+	});
+	it('is empty for anything that is not a video id', () => {
+		for (const key of [undefined, null, '', 'short', 'bad key!!!!', 'abcdefgh&list=x', '../evil/path', 'https://evil.example', 'x'.repeat(21)]) expect(watchUrl(key)).toBe('');
 	});
 });
 

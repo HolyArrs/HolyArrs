@@ -44,6 +44,10 @@ Deleting a title with its files also deletes the trailer HolyArrs saved. Trailer
 
 One video plays at a time, muted. The sound button at the bottom right turns sound on until you close the browser. If the browser blocks sound without a recent click, it stays muted.
 
+## Watch a trailer on YouTube
+
+Press **YouTube** under a card in a title page's **Trailers** row to open that trailer on YouTube in a new window. The full-screen player has the same link at the top, for the video it is playing. Kid accounts do not see it.
+
 ## If it does not work
 
 **Symptom:** nothing plays anywhere.
@@ -53,7 +57,7 @@ One video plays at a time, muted. The sound button at the bottom right turns sou
 **Cause:** the video needs a sign-in or age check, is removed, private, blocked in your country, an unstarted premiere or behind a content warning. HolyArrs does not get around these. **Fix:** none needed. HolyArrs skips the video for 7 days and tries up to 4 more trailers for the title. Blocked videos and premieres are retried within the hour. With none left, the moving backdrop shows.
 
 **Symptom:** the full-screen player says it can't play.
-**Cause:** it shows the reason when known, for example that YouTube plays it only for signed-in adults.
+**Cause:** it shows the reason when known, for example that YouTube plays it only for signed-in adults. **Fix:** press **YouTube** to watch it there. The link is not shown when the video was removed.
 
 **Symptom:** trailers stopped after working.
 **Fix:** open **Health**. If it says YouTube changed how its videos are reached, update HolyArrs.
@@ -103,6 +107,7 @@ Music videos start at the most replayed moment, ignoring the opening. If the pic
 
 - Lookups go from your server to YouTube. The browser loads video from YouTube's servers, so YouTube sees the viewer's address.
 - The embed uses `youtube-nocookie.com`.
+- The **YouTube** link opens `www.youtube.com` in your browser, and only when you press it.
 - HolyArrs sends no names, requests or Library data to YouTube, and keeps only the video address.
 
 </details>
