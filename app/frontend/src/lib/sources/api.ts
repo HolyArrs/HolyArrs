@@ -292,7 +292,14 @@ export const keySiteOf = (f: Pick<SourceForm, 'format' | 'site' | 'named_site'>)
 // feedOnly says the Source can't be searched: an rss feed, also one picked by name.
 export const feedOnly = (f: Pick<SourceForm, 'format' | 'site'>) => f.format === 'rss' || (f.format === 'site' && siteByID(f.site)?.uses === 'rss');
 
-export function formBody(f: SourceForm): Record<string, unknown> {
+// secondSecret is the second secret to send. An emptied box takes the saved one away: left out, it would stay.
+function secondSecret(f: SourceForm, saved?: Pick<SourceView, 'site_secret'> | null): Record<string, unknown> {
+	if (f.site_secret) return { site_secret: f.site_secret };
+	return saved?.site_secret ? { clear_site_secret: true } : {};
+}
+
+// formBody is what a form saves; saved is the Source it changes.
+export function formBody(f: SourceForm, saved?: Pick<SourceView, 'site_secret'> | null): Record<string, unknown> {
 	const rss = feedOnly(f);
 	return {
 		name: f.name.trim(),
@@ -302,7 +309,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		...(f.format === 'site' && passwordSite(f.site)
 			? f.site_login === 'cookie'
 				? { site_login: 'cookie', site_agent: f.site_agent.trim() }
-				: { site_login: 'passkey', site_user: f.site_user.trim(), ...(passwordSite(f.site) && f.site_secret ? { site_secret: f.site_secret } : {}) }
+				: { site_login: 'passkey', site_user: f.site_user.trim(), ...secondSecret(f, saved) }
 			: f.format === 'site' && cookieSite(f.site)
 				? { site_agent: f.site_agent.trim() }
 				: {}),

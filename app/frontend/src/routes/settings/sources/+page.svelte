@@ -237,7 +237,7 @@
 		const sent = forms.sent();
 		const name = form.name.trim();
 		try {
-			const body = formBody(form);
+			const body = formBody(form, editing);
 			const saved = isNew ? await api.post<SourceView>('/sources', body) : await api.put<SourceView>(`/sources/${editing!.id}`, body);
 			toasts.push(t('settings.sources.saved', { name: saved.name }), 'ok');
 			forgetTags();
