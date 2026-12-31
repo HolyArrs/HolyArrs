@@ -140,6 +140,7 @@ func compileSpecs(specs []OwnSpec) ([]ownSpec, bool) {
 }
 
 // timedOut names the traits whose pattern ran out of time, logged once each.
+// SetOwnTraits empties it, so a changed or saved trait gets a new chance.
 var timedOut sync.Map
 
 // specTries is how often a pattern may run out of time on one text before it
@@ -147,16 +148,6 @@ var timedOut sync.Map
 // (a container at its CPU limit, a busy machine) can run a quick pattern out
 // of time; only a slow pattern does so on every try.
 const specTries = 3
-
-// runSpec runs a pattern until it answers, at most specTries times.
-func runSpec(run func() (bool, error)) (hit bool, err error) {
-	for range specTries {
-		if hit, err = run(); err == nil {
-			return hit, nil
-		}
-	}
-	return false, err
-}
 
 // match runs a pattern; a pattern out of time counts as no match.
 func (s ownSpec) match(trait, text string) bool {
@@ -166,14 +157,15 @@ func (s ownSpec) match(trait, text string) bool {
 	if _, slow := timedOut.Load(key); slow {
 		return false
 	}
-	hit, err := runSpec(func() (bool, error) { return s.re.MatchString(text) })
-	if err != nil {
-		if _, seen := timedOut.LoadOrStore(key, true); !seen {
-			slog.Warn("a trait test ran out of time and counts as not fitting", "trait", trait, "test", s.Name)
+	for range specTries {
+		if hit, err := s.re.MatchString(text); err == nil {
+			return hit
 		}
-		return false
 	}
-	return hit
+	if _, seen := timedOut.LoadOrStore(key, true); !seen {
+		slog.Warn("a trait test ran out of time and counts as not fitting", "trait", trait, "test", s.Name)
+	}
+	return false
 }
 
 // languagesOf is the language list a language test reads: a library
