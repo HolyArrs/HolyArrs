@@ -129,6 +129,10 @@ type VersionInput struct {
 	// shares (#1790): two cuts in one folder. Both then own only their own
 	// file. Only a leftover made its own Version sets it.
 	SharedWith int64 `json:"-"`
+	// inPlace is for a book's files that are on disk already: FolderName is
+	// the folder they are in, "" for the Library folder itself, and other
+	// books can have files there too.
+	inPlace bool
 	// BookFormat is what a book's Version holds: ebook or audiobook.
 	BookFormat string `json:"book_format"`
 	// BookEditionID is the edition a book's Version wants; 0 takes any in

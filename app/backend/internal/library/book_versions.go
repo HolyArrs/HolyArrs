@@ -57,12 +57,14 @@ func addBookVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Ve
 			}
 		}
 	}
-	if !(NewVersionFolderOK(folder) || (in.ExistingFolder || len(have) > 0 && in.FolderName == "") && ExistingVersionFolderOK(folder)) {
+	if in.inPlace {
+		folder = in.FolderName
+	} else if !(NewVersionFolderOK(folder) || (in.ExistingFolder || len(have) > 0 && in.FolderName == "") && ExistingVersionFolderOK(folder)) {
 		return v, ErrVersionFolder
 	}
 	if taken, err := mediafiles.FolderTaken(ctx, tx, folderID, folder); err != nil {
 		return v, err
-	} else if taken {
+	} else if taken && !in.inPlace {
 		return v, ErrVersionFolder
 	}
 	downloaderID, err := checkedVersionDownloader(tx, in.DownloaderID)

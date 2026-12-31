@@ -3,6 +3,7 @@ package discover
 import (
 	"errors"
 	"net/http"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -45,4 +46,23 @@ func (h *TitleHandlers) addBook(w http.ResponseWriter, r *http.Request) {
 		h.PublishTitleView(v)
 	}
 	webserver.WriteJSON(w, http.StatusCreated, map[string]any{"title": v, "job_id": jobID})
+}
+
+// lookupBooks finds books to add, bring in or match by title and author, or
+// one by its id, which also lists its editions.
+func (h *TitleHandlers) lookupBooks(w http.ResponseWriter, r *http.Request) {
+	term := strings.TrimSpace(r.URL.Query().Get("term"))
+	if term == "" || len(term) > 200 {
+		webserver.Fail(w, http.StatusBadRequest, "send ?term=<title and author>, an ISBN, or an id such as holyarrs:<id>")
+		return
+	}
+	found, err := h.Library.LookupBooks(r.Context(), term)
+	if errors.Is(err, metadata.ErrNotFound) {
+		found, err = []library.BookFound{}, nil
+	}
+	if err != nil {
+		h.Fail(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"books": found})
 }

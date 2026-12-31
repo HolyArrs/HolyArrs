@@ -74,7 +74,8 @@ type BookAddOptions struct {
 	GateDelayDays   int        `json:"gate_delay_days"`
 	Tags            []string   `json:"tags"`
 	// WhyAdded records why the book was added (by_hand when empty).
-	WhyAdded string `json:"-"`
+	WhyAdded string     `json:"-"`
+	place    *bookPlace // the files are on disk already, one place for each form
 }
 
 func (o *BookAddOptions) check() error {
@@ -164,13 +165,19 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 	if first.LibraryFolderID == 0 {
 		first.LibraryFolderID = opt.LibraryFolderID
 	}
-	lf, hands, turn, err := TitleFolder(ctx, s.Store, first.LibraryFolderID, "book", 0, downloads, opt.WhyAdded != "by_hand", by)
-	if err != nil {
-		return 0, 0, err
-	}
-	defer DropTurn(turn)
-	if h := CheckUse(lf, downloads); !hands && !h.Usable() {
-		return 0, 0, &FolderError{Health: h}
+	var lf mediafiles.LibraryFolder
+	var turn *Turn
+	if opt.place != nil {
+		lf = opt.place.lf // nothing is written there
+	} else {
+		var hands bool
+		if lf, hands, turn, err = TitleFolder(ctx, s.Store, first.LibraryFolderID, "book", 0, downloads, opt.WhyAdded != "by_hand", by); err != nil {
+			return 0, 0, err
+		}
+		defer DropTurn(turn)
+		if h := CheckUse(lf, downloads); !hands && !h.Usable() {
+			return 0, 0, &FolderError{Health: h}
+		}
 	}
 	for _, f := range opt.Forms[1:] {
 		if f.LibraryFolderID != 0 && f.LibraryFolderID != lf.ID {
@@ -199,7 +206,10 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 		Artwork: []string{}, State: "active", Tags: TitleTags(lf, opt.Tags)}
 	applyBook(&t, b, true, now)
 	want := bookFolder(ns, t, authorNames(b))
-	onDisk := listForAdd(lf.Path, want)
+	var onDisk FolderList
+	if opt.place == nil {
+		onDisk = listForAdd(lf.Path, want)
+	}
 	unlock, err := s.Store.LockFilesCtx(ctx)
 	if err != nil {
 		return 0, 0, err
@@ -228,6 +238,18 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 		if err != nil {
 			return err
 		}
+		if opt.place != nil {
+			for _, f := range opt.place.forms {
+				in := VersionInput{BookFormat: f.format, LibraryFolderID: lf.ID, FolderName: f.folder, inPlace: true}
+				if in.BookEditionID, err = editionRow(editions, f.edition); err != nil {
+					return err
+				}
+				if err := s.placeFormTx(ctx, tx, t, in, f, by); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
 		year := 0
 		if t.Year != nil {
 			year = *t.Year
@@ -252,14 +274,8 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 			if i == 0 {
 				in.FolderName, in.ExistingFolder = folder, true
 			}
-			if f.EditionID != "" {
-				at := slices.IndexFunc(editions, func(e mediafiles.BookEdition) bool {
-					return e.SourceID != nil && *e.SourceID == bookSourceID(f.EditionID)
-				})
-				if at < 0 {
-					return mediafiles.ErrBookEdition
-				}
-				in.BookEditionID = editions[at].ID
+			if in.BookEditionID, err = editionRow(editions, f.EditionID); err != nil {
+				return err
 			}
 			if _, err := addBookVersionTx(ctx, tx, t, in, now, by); err != nil {
 				return err

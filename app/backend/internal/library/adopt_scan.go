@@ -41,26 +41,23 @@ func (s *Service) handleScanLibrary(ctx context.Context, r *jobs.Run) error {
 	switch lf.Kind {
 	case "show":
 		p, err = s.showParts().PlanAdopt(ctx, lf.ID, after)
-	case "music":
-		// A restarted scan goes on from the part it saved; each artist
-		// folder's result is saved as it is done.
-		var seed *AdoptPlan
-		if old, ok := r.Job.Result["plan"]; ok {
-			var sp AdoptPlan
-			if raw, jerr := json.Marshal(old); jerr == nil && json.Unmarshal(raw, &sp) == nil && sp.Partial {
-				seed = &sp
-			}
+	case "music", "book":
+		// A restarted scan goes on from the part it saved; each folder's
+		// result is saved as it is done.
+		seed := savedPlan(r)
+		save := func(part AdoptPlan) error { return r.SaveResult(ctx, map[string]any{"dry_run": true, "plan": part}) }
+		if lf.Kind == "book" {
+			p, err = s.planBookAdopt(ctx, lf, after, seed, everySoOften(save))
+		} else {
+			p, err = planMusicAdopt(ctx, s.Store.Read(), s.Artists, lf.ID, after, seed, save)
 		}
-		p, err = planMusicAdopt(ctx, s.Store.Read(), s.Artists, lf.ID, after, seed, func(part AdoptPlan) error {
-			return r.SaveResult(ctx, map[string]any{"dry_run": true, "plan": part})
-		})
 	default:
 		p, err = PlanAdoptFrom(ctx, s.Store.Read(), s.Metadata, lf.ID, after)
 	}
 	if err != nil {
 		return err
 	}
-	if lf.Kind != "music" {
+	if lf.Kind != "music" && lf.Kind != "book" {
 		s.recordPlanCopies(ctx, lf, &p, JobActor(r))
 	}
 	r.SetResult(map[string]any{"dry_run": true, "plan": p})
@@ -111,7 +108,7 @@ func (s *Service) handleAdopt(ctx context.Context, r *jobs.Run) error {
 		t, _ := m["tmdb_id"].(string)
 		id, _ := m["id"].(string)
 		seasons, _ := m["seasons"].(string)
-		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id, Seasons: seasons})
+		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id, Seasons: seasons, Forms: bookChoicesOf(m["forms"])})
 	}
 	// The page shows how many folders of this part are done, as a scan's.
 	// While the metadata server keeps folders out, the part waits and tries

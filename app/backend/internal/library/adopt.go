@@ -95,6 +95,7 @@ type AdoptCandidate struct {
 	// many files hold a track.
 	Albums []AdoptAlbum `json:"albums,omitempty"`
 	Tracks int          `json:"tracks,omitempty"`
+	Book   *AdoptBook   `json:"book,omitempty"` // a books folder
 	// extraOf is the Version, in this same Library folder, whose title this
 	// second folder is too: the scan records its videos as extra copies.
 	extraOf mediafiles.Version
@@ -104,7 +105,7 @@ type AdoptCandidate struct {
 
 // AdoptPlan is the dry run of adopting a Library folder.
 type AdoptPlan struct {
-	Kind            string           `json:"kind"` // movie, show or music
+	Kind            string           `json:"kind"` // movie, show, music or book
 	LibraryFolderID int64            `json:"library_folder_id"`
 	Path            string           `json:"path"`
 	Folders         []AdoptCandidate `json:"folders"`
@@ -514,10 +515,11 @@ type AdoptChoice struct {
 	// the show settings' choice). The import page sends future by default:
 	// a show brought in from disk wants what airs from now on, not every
 	// past episode it lacks.
-	Seasons string `json:"seasons,omitempty"`
+	Seasons string            `json:"seasons,omitempty"`
+	Forms   []AdoptBookChoice `json:"forms,omitempty"` // a book's; none is all the Library does not have
 	// SeasonsDiffer leaves every file of a show folder for the person to
 	// place: the old app numbers the show's seasons differently.
-	SeasonsDiffer bool `json:"-"`
+	SeasonsDiffer bool   `json:"-"`
 	Source        string `json:"-"` // a show's details source, from the move ("": this server's default)
 	// FromMove marks a folder the move from Sonarr or Radarr brings in: it
 	// sets Keep up to date itself, so the saved default is left out.
@@ -553,12 +555,10 @@ type AdoptResult struct {
 // written. One bad choice does not stop the others.
 func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoice, by domain.Actor) ([]AdoptResult, error) {
 	var lf mediafiles.LibraryFolder
-	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
+	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil || lf.HeldBack() {
 		return nil, ErrNoFolder
 	}
-	if lf.Kind == "book" {
-		return nil, ErrBookImport
-	}
+	ctx = context.WithValue(ctx, bookJobKey{}, &lf)
 	// One show can carry hundreds of episodes in one save.
 	ctx = database.WithLongWrite(ctx)
 	out := make([]AdoptResult, len(choices))
@@ -598,6 +598,8 @@ func (s *Service) adoptChoice(ctx context.Context, lf mediafiles.LibraryFolder, 
 	}
 	defer open()
 	switch lf.Kind {
+	case "book":
+		return s.adoptBook(ctx, lf, c, by)
 	case "music":
 		defer s.takingOver(lf, c.Folder)()
 		return s.adoptArtistOne(ctx, lf, c, by)
@@ -749,11 +751,8 @@ func (s *Service) adoptAs(ctx context.Context, lf mediafiles.LibraryFolder, c Ad
 // that reached the limit).
 func (s *Service) ScanFolder(ctx context.Context, folderID int64, after string, by domain.Actor) (int64, error) {
 	var lf mediafiles.LibraryFolder
-	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
+	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil || lf.HeldBack() {
 		return 0, ErrNoFolder
-	}
-	if lf.Kind == "book" {
-		return 0, ErrBookImport
 	}
 	id, _, err := s.Queue.Enqueue(ctx, KindScanLibrary, &domain.Subject{Type: "library_folder", ID: folderID}, map[string]any{"after": after},
 		KindScanLibrary+":"+strconv.FormatInt(folderID, 10)+":"+after, by)
@@ -764,15 +763,16 @@ func (s *Service) ScanFolder(ctx context.Context, folderID int64, after string, 
 // With follow, the person who started it follows every title brought in.
 func (s *Service) AdoptLater(ctx context.Context, folderID int64, choices []AdoptChoice, follow bool, by domain.Actor) (int64, error) {
 	var lf mediafiles.LibraryFolder
-	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
+	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil || lf.HeldBack() {
 		return 0, ErrNoFolder
-	}
-	if lf.Kind == "book" {
-		return 0, ErrBookImport
 	}
 	raw := make([]any, 0, len(choices))
 	for _, c := range choices {
-		raw = append(raw, map[string]any{"folder": c.Folder, "tmdb_id": c.TMDB, "id": c.ID, "seasons": c.Seasons})
+		m := map[string]any{"folder": c.Folder, "tmdb_id": c.TMDB, "id": c.ID, "seasons": c.Seasons}
+		if len(c.Forms) > 0 {
+			m["forms"] = bookChoiceParams(c.Forms)
+		}
+		raw = append(raw, m)
 	}
 	id, _, err := s.Queue.Enqueue(ctx, KindAdopt, &domain.Subject{Type: "library_folder", ID: folderID}, map[string]any{"choices": raw, "follow": follow}, "", by)
 	return id, err

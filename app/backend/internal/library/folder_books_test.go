@@ -34,7 +34,6 @@ func TestBooksFolder(t *testing.T) {
 	t.Setenv("HOLYARRS_FLAGS", "books")
 	s := open(t)
 	ctx := context.Background()
-	svc := &Service{Store: s}
 	dir, video := filepath.Join(t.TempDir(), "books"), anyRules(t, s)
 	if err := os.Mkdir(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -66,17 +65,6 @@ func TestBooksFolder(t *testing.T) {
 		t.Fatalf("audio tracks dropped after import: %v", err)
 	}
 
-	// Nothing reads books yet, so their folder is never read as movies.
-	if _, err := svc.ScanFolder(ctx, lf.ID, "", domain.System); !errors.Is(err, ErrBookImport) {
-		t.Fatalf("scan: %v", err)
-	}
-	choice := []AdoptChoice{{Folder: "Some Author", TMDB: "1"}}
-	if _, err := svc.AdoptLater(ctx, lf.ID, choice, false, domain.System); !errors.Is(err, ErrBookImport) {
-		t.Fatalf("bring in: %v", err)
-	}
-	if _, err := svc.Adopt(ctx, lf.ID, choice, domain.System); !errors.Is(err, ErrBookImport) {
-		t.Fatalf("bring in now: %v", err)
-	}
 	name, ids := "All", []int64{lf.ID}
 	if _, err := AddStorageGroup(ctx, s, StorageGroupInput{Name: &name, FolderIDs: &ids}, domain.System); !errors.Is(err, ErrGroupFolder) {
 		t.Fatalf("storage group: %v", err)

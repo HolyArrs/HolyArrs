@@ -14339,6 +14339,124 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/books/lookup": {
+      "get": {
+        "description": "Finds books to add, bring in or match on the metadata server: by title and author, by an ISBN, or one by its id, which also lists its editions. Each answer says whether the book is already in the Library. Books are a held-back feature: while the books switch is off this answers 404.",
+        "operationId": "lookupBooks",
+        "parameters": [
+          {
+            "description": "Words of the title and the author, an ISBN, or holyarrs:<id>, isbn:<number>, asin:<code>, openlibrary:<id> or goodreads:<id>.",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "books": {
+                      "items": {
+                        "properties": {
+                          "disambiguation": {
+                            "description": "The authors.",
+                            "type": "string"
+                          },
+                          "editions": {
+                            "items": {
+                              "properties": {
+                                "abridged": {
+                                  "type": "boolean"
+                                },
+                                "format": {
+                                  "enum": [
+                                    "ebook",
+                                    "audiobook"
+                                  ],
+                                  "type": "string"
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "language": {
+                                  "type": "string"
+                                },
+                                "length_ms": {
+                                  "type": "integer"
+                                },
+                                "narrators": {
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "type": "array"
+                                },
+                                "published": {
+                                  "type": "string"
+                                },
+                                "publisher": {
+                                  "type": "string"
+                                },
+                                "title": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "poster": {
+                            "type": "string"
+                          },
+                          "subtitle": {
+                            "type": "string"
+                          },
+                          "title_id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "year": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Books, the best fit first."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No term, or one over 200 letters."
+          }
+        },
+        "summary": "Look up books",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/bridges": {
       "get": {
         "description": "Every connected Jackett and Prowlarr with its state.",
@@ -20803,13 +20921,32 @@
                 "properties": {
                   "folders": {
                     "items": {
-                      "description": "A movie folder needs tmdb_id; a show or artist folder needs id.",
+                      "description": "A movie folder needs tmdb_id; a show folder, an artist folder or a book needs id.",
                       "properties": {
                         "folder": {
                           "type": "string"
                         },
+                        "forms": {
+                          "description": "Of a book: the ebooks and audiobooks to bring in, by their key in the plan. Left out, all the Library does not have.",
+                          "items": {
+                            "properties": {
+                              "edition": {
+                                "description": "The edition picked by hand, by the metadata server's id; empty takes any. Left out, the one the files surely are.",
+                                "type": "string"
+                              },
+                              "key": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "id": {
-                          "description": "A show folder: the show to adopt it as, such as tvdb:81189. An artist folder: the artist, such as mbid:<MusicBrainz id>.",
+                          "description": "A show folder: the show to adopt it as, such as tvdb:81189. An artist folder: the artist, such as mbid:<MusicBrainz id>. A book: holyarrs:<id>.",
                           "type": "string"
                         },
                         "tmdb_id": {

@@ -599,11 +599,24 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 	if st, b := e.call(e.owner, "POST", "/api/v1/books", `{"id":"holyarrs:bk-1","forms":[{"format":"ebook"}]}`); st != 404 {
 		t.Errorf("adding a book while off answered %d %s", st, b)
 	}
+	if st, b := e.call(e.owner, "GET", "/api/v1/books/lookup?term=lamp", ""); st != 404 {
+		t.Errorf("looking a book up while off answered %d %s", st, b)
+	}
+	var folder int64
+	if err := e.store.Read().QueryRow("SELECT id FROM library_folders WHERE kind = 'book'").Scan(&folder); err != nil {
+		t.Fatal(err)
+	}
+	for route, body := range map[string]string{"scan": "{}", "adopt": `{"folders":[{"folder":"Mara Ellwood","id":"holyarrs:bk-1"}]}`} {
+		if st, b := e.call(e.owner, "POST", fmt.Sprintf("/api/v1/library-folders/%d/%s", folder, route), body); st != 404 {
+			t.Errorf("%s of a books folder while off answered %d %s", route, st, b)
+		}
+	}
 	e.lib.Now = func() time.Time { return time.Now().AddDate(1, 0, 0) }
 	for name, run := range map[string]func() error{
 		"gates":      func() error { return e.lib.GatesPass(t.Context()) },
 		"book gates": func() error { return e.lib.BookGatesPass(t.Context()) },
 		"holding":    func() error { _, err := e.lib.CleanHolding(t.Context(), domain.System); return err },
+		"rescan":     func() error { _, err := e.lib.Rescan(t.Context(), domain.System); return err },
 		"schedules":  func() error { _, err := e.q.RunSchedules(t.Context(), time.Now()); return err },
 	} {
 		if err := run(); err != nil {
@@ -619,6 +632,9 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 	e.serve(false)
 
 	e.books(true)
+	if st, b := e.call(e.owner, "GET", "/api/v1/books/lookup?term=holyarrs:bk-1", ""); st != 200 || !strings.Contains(string(b), `"id":"holyarrs:bk-1"`) || !strings.Contains(string(b), `"editions"`) {
+		t.Errorf("looking a book up answered %d %s", st, b)
+	}
 	for p, now := range e.getAll(book) {
 		if was := shown[p]; strings.Contains(strings.ToLower(was), bookMark) != strings.Contains(strings.ToLower(now), bookMark) {
 			t.Errorf("on again: %s answers\n%.400s\nand before\n%.400s", p, now, was)

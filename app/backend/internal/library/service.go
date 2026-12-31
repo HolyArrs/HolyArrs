@@ -44,6 +44,7 @@ type Service struct {
 	// half adopted records its files as found before adoption takes them.
 	adoptGateOnce sync.Once
 	adoptGate     chan struct{}
+	bookRead      bookReads                   // used with the gate held
 	takeover      atomic.Pointer[takenFolder] // set while the gate is held for an artist folder
 	// rescanPaused is set by tests only.
 	rescanPaused func(stage string)

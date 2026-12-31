@@ -57,6 +57,7 @@ type TitleHandlers struct {
 func (h *TitleHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles", h.addTitle)
 	m.HandleFunc("POST /api/v1/books", h.addBook)
+	m.HandleFunc("GET /api/v1/books/lookup", h.lookupBooks)
 	m.HandleFunc("GET /api/v1/titles/lookup", h.lookupTitles)
 	m.HandleFunc("GET /api/v1/titles/{id}", h.getTitle)
 	m.HandleFunc("PUT /api/v1/titles/{id}", h.editTitle)
