@@ -46,7 +46,7 @@ func Error(w http.ResponseWriter, err error, fallback func(http.ResponseWriter, 
 	case errors.As(err, &dup):
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "title_id": dup.TitleID})
 	case errors.Is(err, library.ErrNoMusicFolder), errors.Is(err, library.ErrArtistNeverAdd), errors.Is(err, library.ErrAlbumNotIncluded),
-		errors.Is(err, library.ErrEditionIsAlbum), errors.Is(err, library.ErrEditionKept), errors.Is(err, library.ErrEditionSameName),
+		errors.Is(err, library.ErrEditionIsAlbum), errors.Is(err, library.ErrEditionKept),
 		errors.Is(err, library.ErrEditionPinned), errors.Is(err, library.ErrEditionOfEdition):
 		webserver.Fail(w, http.StatusConflict, err.Error())
 	case errors.Is(err, library.ErrBadAlbumChoice), errors.Is(err, library.ErrBadNewAlbums), errors.Is(err, library.ErrBadAlbumKinds),

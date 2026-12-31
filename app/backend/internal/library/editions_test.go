@@ -8,6 +8,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -102,10 +103,7 @@ func TestKeepEditionRefused(t *testing.T) {
 	id := addLabArtist(t, svc, AlbumsAll)
 	al := albumsOf(t, s, id)
 	main := al[rgOld].ID
-	own, twin := chosenOf(t, s, main).MBID, relOldUS
-	if own == relOldUS {
-		twin = relOldXW
-	}
+	own := chosenOf(t, s, main).MBID
 	dx := pressingOf(t, s, main, relOldDx)
 	e, err := svc.KeepEdition(ctx, main, dx.ID, domain.System)
 	if err != nil {
@@ -118,7 +116,6 @@ func TestKeepEditionRefused(t *testing.T) {
 		want     error
 	}{
 		{"the album's own edition", main, pressingOf(t, s, main, own).ID, ErrEditionIsAlbum},
-		{"same name, no difference", main, pressingOf(t, s, main, twin).ID, ErrEditionSameName},
 		{"kept twice", main, dx.ID, ErrEditionKept},
 		{"from an extra edition", e.ID, pressingOf(t, s, e.ID, relOldUS).ID, ErrEditionOfEdition},
 		{"another album's edition", main, mid[0].ID, ErrNoSuchPressing},
@@ -201,5 +198,103 @@ func TestDeleteKeptEdition(t *testing.T) {
 	}
 	if a := albumsOf(t, s, id)[rgOld]; a.ID != main || a.Keep {
 		t.Fatalf("the album after its delete %+v", a)
+	}
+}
+
+// TestKeepEditionTwins: editions with the album's own name, down to year,
+// country and format (two releases of one record), are each kept as their
+// own row with their own folder, which a scan reads back to that row, and a
+// refresh leaves the names alone.
+func TestKeepEditionTwins(t *testing.T) {
+	svc, s, fm, _ := musicService(t)
+	ctx := context.Background()
+	const twinA, twinB = "c6d6955f-12af-442e-a8b9-65e7f61e8402", "e1df5ee0-7466-40d7-97f2-3e785b4e75e9"
+	fm.mu.Lock()
+	for _, mbid := range []string{twinA, twinB} {
+		pr := fm.pressings[rgOld][1] // the XW Digital Media one
+		pr.MBID, pr.Tracks = mbid, tracks(mbid[:4], "1", "2", "3")
+		fm.pressings[rgOld] = append(fm.pressings[rgOld], pr)
+	}
+	fm.mu.Unlock()
+	id := addLabArtist(t, svc, AlbumsAll)
+	main := albumsOf(t, s, id)[rgOld].ID
+	if _, err := svc.SetAlbum(ctx, main, nil, pressingOf(t, s, main, relOldXW).ID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	want := map[int64]string{main: "Old Days"}
+	for _, c := range []struct{ mbid, name string }{
+		{twinA, "Old Days (2010 XW Digital Media)"},
+		{twinB, "Old Days (2010 XW Digital Media e1df5ee0)"},
+		{relOldUS, "Old Days (2010 US CD)"},
+	} {
+		e, err := svc.KeepEdition(ctx, main, pressingOf(t, s, main, c.mbid).ID, domain.System)
+		if err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if e.Name != c.name {
+			t.Fatalf("name %q, want %q", e.Name, c.name)
+		}
+		want[e.ID] = c.name
+	}
+	ns, err := mediafiles.ReadNaming(ctx, s.Read())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var dirs []albumDir
+	var refs []albumRef
+	var ids []int64
+	seen := map[string]bool{}
+	for part, name := range want {
+		facts, _, err := importer.AlbumFacts(ctx, s.Read(), "Lab Band", part)
+		if err != nil {
+			t.Fatal(err)
+		}
+		folder := mediafiles.AlbumFolder(ns, facts)
+		if seen[folder] {
+			t.Fatalf("two rows share the folder %q", folder)
+		}
+		seen[folder] = true
+		dirs, ids = append(dirs, albumDir{name: folder}), append(ids, part)
+		refs = append(refs, albumRef{Name: name, Year: facts.Year, PartID: part})
+	}
+	got, _, _ := matchAlbums(dirs, "Lab Band", refs)
+	for i, d := range dirs {
+		if got[i] == nil || got[i].PartID != ids[i] {
+			t.Errorf("folder %q read as %+v, want part %d", d.name, got[i], ids[i])
+		}
+	}
+	if _, err := svc.RefreshArtist(ctx, id, domain.System, nil); err != nil {
+		t.Fatal(err)
+	}
+	rows := editionsOf(t, s, id, rgOld)
+	if len(rows) != 3 {
+		t.Fatalf("%d extra rows after a refresh", len(rows))
+	}
+	for _, r := range rows {
+		if r.Name != want[r.ID] {
+			t.Errorf("after a refresh %q, want %q", r.Name, want[r.ID])
+		}
+	}
+}
+
+// TestEditionName: an edition's own name is used only while no other row has
+// it; with nothing else to tell it apart, its MusicBrainz id does.
+func TestEditionName(t *testing.T) {
+	pr := func(name, note string) domain.AlbumPressing {
+		return domain.AlbumPressing{MBID: "c6d6955f-12af-442e-a8b9-65e7f61e8402", Name: name, Disambiguation: note}
+	}
+	for _, c := range []struct {
+		pr    domain.AlbumPressing
+		taken []string
+		want  string
+	}{
+		{pr("Old Days Redux", ""), []string{"Old Days"}, "Old Days Redux"},
+		{pr("Old Days Redux", "remix"), []string{"Old Days", "old days redux"}, "Old Days Redux (remix)"},
+		{pr("Old Days", ""), []string{"Old Days"}, "Old Days (c6d6955f)"},
+		{pr("Old Days", "deluxe"), []string{"Old Days", "Old Days [Deluxe]"}, "Old Days (deluxe c6d6955f)"},
+	} {
+		if got := editionName(c.pr, "Old Days", c.taken); got != c.want {
+			t.Errorf("%s %q: %q, want %q", c.pr.Name, c.taken, got, c.want)
+		}
 	}
 }
