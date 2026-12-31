@@ -355,9 +355,10 @@
 
 	let moreOpen = $state(false);
 	const manager = $derived(allowed('manage'));
+	const inboxOn = $derived(session.s.state === 'signed_in' && allowed('wishlist') && !offPartName(partsNow.answer, '/requests'));
 	// What lights the red dot, from one list: the phone Manage tab counts everything, the Settings row only its own items. Tapping the dot shows the same lines.
 	const settingsItems = $derived(settingsOn ? (settingsNow.answer?.items ?? []) : []);
-	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inbox.waiting, reports: inbox.reports, unseen: toasts.unseen(), manager }));
+	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inboxOn ? inbox.waiting : 0, reports: inboxOn ? inbox.reports : 0, unseen: toasts.unseen(), manager }));
 	const settingsReasons = $derived(dotReasons({ settings: settingsItems, decisions: 0, waiting: 0, reports: 0, unseen: 0, manager: true }));
 	const tabs = $derived.by<Tab[]>(() => {
 		const list: Tab[] = [];
@@ -517,7 +518,6 @@
 	});
 
 	// Requests counts: asks waiting for people who approve, else unread messages, and open reports for people who answer them. A derived flag, so the Parts answer arriving does not ask a second time.
-	const inboxOn = $derived(session.s.state === 'signed_in' && allowed('wishlist') && !offPartName(partsNow.answer, '/requests'));
 	$effect(() => {
 		if (!inboxOn) return;
 		void refreshInbox();
