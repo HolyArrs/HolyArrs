@@ -356,6 +356,8 @@ GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see
 GET /api/v1/titles/{id} see
 GET /api/v1/titles/{id}/albums see
+GET /api/v1/titles/{id}/book see
+GET /api/v1/titles/{id}/book/shelves see
 GET /api/v1/titles/{id}/copies see
 GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see

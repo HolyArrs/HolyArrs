@@ -36,7 +36,7 @@ func addBookVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Ve
 		editionID = &in.BookEditionID
 	}
 	for _, o := range have {
-		if o.BookFormat == in.BookFormat && (editionID == nil && o.BookEditionID == nil || editionID != nil && o.BookEditionID != nil && *editionID == *o.BookEditionID) {
+		if o.BookFormat == in.BookFormat && sameEdition(o.BookEditionID, editionID) {
 			return v, ErrBookFormTwice
 		}
 	}
@@ -117,6 +117,42 @@ func addBookVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Ve
 	}
 	return v, nil
 }
+
+// EditVersion is the package's EditVersion, with the Events of a book's form
+// that may be searched for, or no longer, since another edition was picked.
+func (s *Service) EditVersion(ctx context.Context, titleID, versionID int64, c VersionChange, by domain.Actor) (mediafiles.Version, error) {
+	v, t, moves, err := editVersion(ctx, s.Store, titleID, versionID, c, s.now(), by)
+	if err == nil {
+		s.bookGateEvents(ctx, t, moves, by, nil)
+	}
+	return v, err
+}
+
+// pickEditionTx picks another edition for a book's Version, 0 for any, and
+// moves the Slots whose release day that changes. Two Versions never want the
+// same one. A file that is there stays.
+func pickEditionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, v *mediafiles.Version, edition int64, now time.Time, by domain.Actor) ([]bookSlotGate, error) {
+	var id *int64
+	if edition != 0 {
+		id = &edition
+	}
+	have, err := database.Select[mediafiles.Version](ctx, tx, "versions", "title_id = ? AND id != ?", t.ID, v.ID)
+	if err != nil {
+		return nil, err
+	}
+	if slices.ContainsFunc(have, func(o mediafiles.Version) bool {
+		return o.BookFormat == v.BookFormat && sameEdition(o.BookEditionID, id)
+	}) {
+		return nil, ErrBookFormTwice
+	}
+	if err := mediafiles.SetVersionBookTx(ctx, tx, v.ID, v.BookFormat, id, now, by); err != nil {
+		return nil, err
+	}
+	v.BookEditionID = id
+	return bookGatesTx(ctx, tx, t, now, by)
+}
+
+func sameEdition(a, b *int64) bool { return a == nil && b == nil || a != nil && b != nil && *a == *b }
 
 // bookLabel is the label asked for, else Ebook or Audiobook, with a number
 // when the book already has one of that name.

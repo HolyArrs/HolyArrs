@@ -1294,6 +1294,7 @@ library_folder_id
 library_folder_ids
 library_folders
 library_id
+library_only
 libs
 licence
 license
@@ -1703,6 +1704,7 @@ other_names
 others
 ours
 out_at
+out_precision
 outcome
 outcomes
 outputPath
@@ -1827,6 +1829,7 @@ pick_rules
 pick_rules_id
 pick_rules_name
 picked
+picked_id
 picture
 picture_big
 picture_field
@@ -2294,6 +2297,7 @@ show_pick_rules_id
 show_rename_on_import
 show_type
 shown
+shown_id
 shows
 shows_per_week
 side

@@ -40324,6 +40324,349 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/book": {
+      "get": {
+        "description": "Gives each copy of a book with its files, the parts of an audiobook in order, and the editions and narrations there are to pick from. File names are left out for who may not manage the Library. A title that is no book answers 404, and so does every book while the books switch is off.",
+        "operationId": "getBookPage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "copies": {
+                      "items": {
+                        "properties": {
+                          "files": {
+                            "items": {
+                              "properties": {
+                                "id": {
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "length_ms": {
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "part": {
+                                  "type": "integer"
+                                },
+                                "size": {
+                                  "format": "int64",
+                                  "type": "integer"
+                                },
+                                "state": {
+                                  "enum": [
+                                    "present",
+                                    "missing"
+                                  ],
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "description": "The kind of file, such as epub or mp3.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "format": {
+                            "enum": [
+                              "ebook",
+                              "audiobook"
+                            ],
+                            "type": "string"
+                          },
+                          "out_at": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "out_precision": {
+                            "enum": [
+                              "day",
+                              "month",
+                              "year"
+                            ],
+                            "type": "string"
+                          },
+                          "picked_id": {
+                            "description": "The edition picked for this copy; left out when any will do.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "shown_id": {
+                            "description": "The edition whose narrators and length stand for this copy.",
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "version_id": {
+                            "format": "int64",
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "editions": {
+                      "items": {
+                        "properties": {
+                          "abridged": {
+                            "description": "Left out when it is not stated.",
+                            "type": "boolean"
+                          },
+                          "dropped": {
+                            "description": "The metadata server no longer lists it.",
+                            "type": "boolean"
+                          },
+                          "format": {
+                            "enum": [
+                              "ebook",
+                              "audiobook"
+                            ],
+                            "type": "string"
+                          },
+                          "id": {
+                            "format": "int64",
+                            "type": "integer"
+                          },
+                          "isbns": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "language": {
+                            "type": "string"
+                          },
+                          "length_ms": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "narrators": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "out_at": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "out_precision": {
+                            "enum": [
+                              "day",
+                              "month",
+                              "year"
+                            ],
+                            "type": "string"
+                          },
+                          "production": {
+                            "description": "How an audiobook was made: one_reader, full_cast or dramatized.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The copies and the editions."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such book."
+          }
+        },
+        "summary": "Show a book's copies and editions",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/titles/{id}/book/shelves": {
+      "get": {
+        "description": "Gives the other books of a book's main series and by its first author, up to 30 each, and what of them is in the Library. When the metadata server does not answer, library_only is true and only books in the Library are listed. A title that is no book answers 404, and so does every book while the books switch is off.",
+        "operationId": "getBookShelves",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "author": {
+                      "properties": {
+                        "books": {
+                          "items": {
+                            "properties": {
+                              "forms": {
+                                "items": {
+                                  "properties": {
+                                    "format": {
+                                      "enum": [
+                                        "ebook",
+                                        "audiobook"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "here": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "id": {
+                                "description": "holyarrs:<id>",
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "position": {
+                                "type": "string"
+                              },
+                              "poster": {
+                                "type": "string"
+                              },
+                              "title_id": {
+                                "description": "Set when the book is in the Library.",
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "year": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "library_only": {
+                      "type": "boolean"
+                    },
+                    "series": {
+                      "properties": {
+                        "books": {
+                          "items": {
+                            "properties": {
+                              "forms": {
+                                "items": {
+                                  "properties": {
+                                    "format": {
+                                      "enum": [
+                                        "ebook",
+                                        "audiobook"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "here": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "id": {
+                                "description": "holyarrs:<id>",
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "position": {
+                                "type": "string"
+                              },
+                              "poster": {
+                                "type": "string"
+                              },
+                              "title_id": {
+                                "description": "Set when the book is in the Library.",
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "year": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The shelves; one with no other book is left out."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such book."
+          }
+        },
+        "summary": "Show the other books of a book's series and author",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/titles/{id}/copies": {
       "get": {
         "description": "Returns a movie's active main Files and Versions, including edition, audio languages and protection choices.",
@@ -42804,7 +43147,7 @@
         "x-holyarrs-scope": "write"
       },
       "put": {
-        "description": "Changes the label, Pick rules or Keep up to date of one Version.",
+        "description": "Changes the label, Pick rules or Keep up to date of one Version, or the edition of a book's copy.",
         "operationId": "editVersion",
         "parameters": [
           {
@@ -42833,6 +43176,11 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "book_edition_id": {
+                    "description": "For a book: the edition or narration this copy is for, 0 for any. A file that is already there stays. Another copy that wants the same one answers 409.",
+                    "format": "int64",
+                    "type": "integer"
+                  },
                   "keep_up_to_date": {
                     "type": "boolean"
                   },

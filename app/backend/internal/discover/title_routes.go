@@ -61,6 +61,8 @@ func (h *TitleHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/titles/lookup", h.lookupTitles)
 	m.HandleFunc("GET /api/v1/titles/{id}", h.getTitle)
 	m.HandleFunc("PUT /api/v1/titles/{id}", h.editTitle)
+	m.HandleFunc("GET /api/v1/titles/{id}/book", h.getBookPage)
+	m.HandleFunc("GET /api/v1/titles/{id}/book/shelves", h.getBookShelves)
 	m.HandleFunc("POST /api/v1/titles/{id}/move", h.moveTitle)
 }
 

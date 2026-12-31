@@ -3,8 +3,11 @@ package accounts
 import "github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 
 // Adding a book manages the Library, as adding a movie does. So does looking
-// one up, which is there for adding, importing and matching.
+// one up, which is there for adding, importing and matching. A book's page is
+// for everyone who sees the Library.
 func init() {
 	RoutePerms["POST /api/v1/books"] = webserver.PermManageLibrary
 	RoutePerms["GET /api/v1/books/lookup"] = webserver.PermManageLibrary
+	RoutePerms["GET /api/v1/titles/{id}/book"] = webserver.NeedSignedIn
+	RoutePerms["GET /api/v1/titles/{id}/book/shelves"] = webserver.NeedSignedIn
 }

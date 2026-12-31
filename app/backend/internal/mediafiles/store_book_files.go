@@ -113,6 +113,31 @@ func BookFilesOf(ctx context.Context, q database.Lister, versionID int64) (BookF
 // BookPart is the place of an audiobook's file, 0 for an ebook's.
 func (f File) BookPart() int { return int(f.infoNumber(BookPartKey)) }
 
+// BookDoubt is something unsure about an audiobook's parts, such as one that is
+// not there. Detail can name a file.
+type BookDoubt struct {
+	Kind   string `json:"kind"`
+	Detail string `json:"detail,omitempty"`
+}
+
+// partDoubts are the doubts a copy's page shows. The others are about which
+// book the files are, and that was settled when they were brought in.
+var partDoubts = []string{"part_missing", "part_refused", "order_differs", "order_unsure"}
+
+// PartDoubts are the doubts about its parts stored with the file.
+func (f File) PartDoubts() []BookDoubt {
+	var out []BookDoubt
+	list, _ := f.MediaInfo[BookDoubtsKey].([]any)
+	for _, x := range list {
+		m, _ := x.(map[string]any)
+		kind, _ := m["kind"].(string)
+		if detail, _ := m["detail"].(string); slices.Contains(partDoubts, kind) {
+			out = append(out, BookDoubt{kind, detail})
+		}
+	}
+	return out
+}
+
 // BookLength is how long an audiobook's file plays in milliseconds, 0 when it
 // is not known.
 func (f File) BookLength() int64 { return int64(f.infoNumber(BookLengthKey)) }

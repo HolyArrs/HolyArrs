@@ -153,6 +153,9 @@ type VersionChange struct {
 	Category *string `json:"category"`
 	// NewEpisodes is "follow", "want" or "skip": see mediafiles.Version.
 	NewEpisodes *string `json:"new_episodes"`
+	// BookEditionID picks another edition or narration for a book's copy; 0
+	// takes any.
+	BookEditionID *int64 `json:"book_edition_id"`
 }
 
 // labelTaken reports whether the title has another Version with this label (any case).
@@ -429,13 +432,18 @@ func versionOf(ctx context.Context, q database.Querier, titleID, versionID int64
 // It changes no folder or file, so it does not wait for the file lock a
 // rescan holds.
 func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int64, c VersionChange, by domain.Actor) (mediafiles.Version, error) {
-	var v mediafiles.Version
-	err := s.Write(ctx, func(tx *sql.Tx) error {
+	v, _, _, err := editVersion(ctx, s, titleID, versionID, c, time.Now().UTC(), by)
+	return v, err
+}
+
+// editVersion is EditVersion; moves are the forms of a book that crossed
+// their gate because another edition was picked.
+func editVersion(ctx context.Context, s *database.Store, titleID, versionID int64, c VersionChange, now time.Time, by domain.Actor) (v mediafiles.Version, t mediafiles.Title, moves []bookSlotGate, err error) {
+	err = s.Write(ctx, func(tx *sql.Tx) error {
 		var err error
 		if v, err = versionOf(ctx, tx, titleID, versionID); err != nil {
 			return err
 		}
-		var t mediafiles.Title
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -502,10 +510,16 @@ func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int6
 		if err := database.Update(tx, "versions", &v, by); err != nil {
 			return err
 		}
+		// 0 is any edition, which every other title has anyway.
+		if c.BookEditionID != nil && (t.Kind == "book" || *c.BookEditionID != 0) {
+			if moves, err = pickEditionTx(ctx, tx, t, &v, *c.BookEditionID, now, by); err != nil {
+				return err
+			}
+		}
 		_, err = goodEnoughTx(ctx, tx, v, t.KeepUpToDate, by)
 		return err
 	})
-	return v, err
+	return v, t, moves, err
 }
 
 // RemoveVersion drops a Version that is not the main one, holds no file

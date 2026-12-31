@@ -36,6 +36,10 @@ type BookSource interface {
 	Search(ctx context.Context, q metadata.BookQuery) (metadata.BookPage, error)
 	// Cover is the address of the book's cover, "" when it has none.
 	Cover(b metadata.Book) string
+	// Author is an author with one page of the books, Series a series with its
+	// books in order.
+	Author(ctx context.Context, id string, page int) (metadata.BookAuthor, error)
+	Series(ctx context.Context, id string) (metadata.BookSeries, error)
 }
 
 // bookLanguage is the language details are kept in, as a movie's are.
