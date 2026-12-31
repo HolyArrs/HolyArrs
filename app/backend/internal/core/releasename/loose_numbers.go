@@ -140,3 +140,16 @@ func tagsNext(rest string) bool {
 		rest = rest[len(w):]
 	}
 }
+
+// episodeSpan is the episode at first, or every one up to the episode at last.
+// last is negative when the name gives one number, as is a range written
+// backwards or wider than span reads.
+func episodeSpan(s string, first, last []int) []int {
+	a := atoi(s[first[0]:first[1]])
+	if last[0] >= 0 {
+		if sp := span(a, atoi(s[last[0]:last[1]])); sp != nil {
+			return sp
+		}
+	}
+	return []int{a}
+}
