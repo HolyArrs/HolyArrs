@@ -103,8 +103,7 @@ func TestImportMixedPackTakesTheLowerFileAsWhatItIs(t *testing.T) {
 	}
 }
 
-// A pack file named with its own lower size is still imported as what it is
-// when the rules allow it.
+// The reported case (#3525): the file name already says the picture's size.
 func TestImportMixedPackFileNamedWithItsOwnSize(t *testing.T) {
 	w := mixedPackNamed(t, true, "Copper.Valley.S01E01.720p.WEB.H264-HOLYARRS.mkv", ep(2), 1280, 720)
 	im := &Importer{Store: w.s}
@@ -125,6 +124,57 @@ func TestImportMixedPackFileNamedWithItsOwnSize(t *testing.T) {
 	}
 	if sl := w.slot(t, 2); sl.State != mediafiles.SlotInLibrary || !sl.GoodEnough {
 		t.Fatalf("E2 slot %+v", sl)
+	}
+}
+
+// SD sizes are one step, so an SD name may say less than the picture; from
+// 720p up it may not.
+func TestImportMixedPackFileSDSizes(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		w, h int
+		step string // "" is refused
+	}{
+		{"480p.DVDRip.x264", 720, 576, "sd_dvd"},
+		{"540p.WEB.H264", 1024, 576, "sd_tv"},
+		{"480p.WEB.H264", 1280, 720, ""},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			w := mixedPackNamed(t, true, "Copper.Valley.S01E01."+c.name+"-HOLYARRS.mkv", ep(2), c.w, c.h)
+			if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			sl := w.slot(t, 1)
+			if c.step == "" {
+				if sl.FileID != nil || sl.State != mediafiles.SlotRejected {
+					t.Fatalf("E1 slot %+v", sl)
+				}
+				return
+			}
+			if sl.FileID == nil {
+				t.Fatalf("E1 slot %+v", sl)
+			}
+			var f mediafiles.File
+			if err := database.Get(context.Background(), w.s.Read(), "files", *sl.FileID, &f); err != nil {
+				t.Fatal(err)
+			}
+			named, _ := mediafiles.StepOf(mediafiles.JudgeName(fileName(f), f.MediaInfo), mediafiles.GoodEveryday())
+			if f.MediaInfo["step"] != c.step || named != c.step {
+				t.Fatalf("E1 step %v, named %q, path %s", f.MediaInfo["step"], named, f.RelativePath)
+			}
+		})
+	}
+}
+
+func TestImportUHDPackFileNamedWithItsOwnSize(t *testing.T) {
+	files := []string{"Copper.Valley.S01E01.1080p.WEB-DL.H264-GRP.mkv", "Copper.Valley.S01E02.1080p.WEB-DL.H264-GRP.mkv"}
+	w := showFrames(t, uhdPack, files, 1920, 1080, "4K", "1080p_web", "2160p_web", "2160p_remux")
+	imp, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	if sl := w.slot(t, 1); sl.FileID == nil || w.file(t, *sl.FileID).Quality.Resolution != 1080 {
+		t.Fatalf("E1 slot %+v", sl)
 	}
 }
 
@@ -179,12 +229,20 @@ func putOld(t *testing.T, w showWorld, old string) int64 {
 // Like Sonarr, the lower file replaces a copy in place only when it is better
 // than that copy; an equal or better copy stays.
 func TestImportMixedPackReplacesOnlyAWorseCopy(t *testing.T) {
+	own := "Copper.Valley.S01E01.720p.WEB.H264-HOLYARRS.mkv" // named at its own size (#3525)
 	for _, c := range []struct {
-		old     string
-		replace bool
-	}{{"Copper.Valley.S01E01.TELESYNC-OLD", true}, {"Copper.Valley.S01E01.DVDRip-OLD", false}} {
-		t.Run(c.old, func(t *testing.T) {
-			w := mixedPack(t, true)
+		first, old string
+		w, h       int
+		replace    bool
+	}{
+		{ep(1), "Copper.Valley.S01E01.TELESYNC-OLD", 640, 480, true},
+		{ep(1), "Copper.Valley.S01E01.DVDRip-OLD", 640, 480, false},
+		{own, "Copper.Valley.S01E01.DVDRip-OLD", 1280, 720, true},
+		{own, "Copper.Valley.S01E01.720p.WEB-OLD", 1280, 720, false},
+		{own, "Copper.Valley.S01E01.1080p.WEB-OLD", 1280, 720, false},
+	} {
+		t.Run(c.first+" over "+c.old, func(t *testing.T) {
+			w := mixedPackNamed(t, true, c.first, ep(2), c.w, c.h)
 			setFake(t, w.s, "import_size_floors", "false")
 			oldID := putOld(t, w, c.old)
 			if _, err := (&Importer{Store: w.s}).Import(context.Background(), w.dlID, false, domain.System); err != nil {
