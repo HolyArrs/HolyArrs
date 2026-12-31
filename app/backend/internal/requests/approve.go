@@ -347,8 +347,8 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 // Library folder on a busy disk minutes to list.
 const approveAddLimit = 5 * time.Minute
 
-// addTimeout is when the add gives up: a little before approveAddLimit, so
-// it has ended before a decline is let through.
+// addTimeout is when the add gives up: a little before approveAddLimit, when
+// a decline is let through. A hung disk can hold it longer (see notAdded).
 const addTimeout = approveAddLimit - 15*time.Second
 
 // ErrNotAddedSlow answers an approval whose title could not be added because
@@ -358,12 +358,25 @@ var ErrNotAddedSlow = errors.New("The metadata server did not answer in time. It
 // notAdded puts an ask whose title could not be added back as it was, so it
 // can be decided again, and says so: a log line, a History line with the
 // reason and a live change, so the Requests page shows it waiting at once.
-// It answers the error for the approver.
+// It answers the error for the approver. An ask declined or removed since
+// (a hung disk outlasts the limits) keeps that newer answer.
 func (s *Service) notAdded(ctx context.Context, before domain.Ask, by Person, err error) error {
 	ctx = context.WithoutCancel(ctx)
-	if rerr := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	rerr := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		cur, err := get(ctx, tx, before.ID)
+		if err != nil {
+			return err
+		}
+		if cur.State != domain.AskApproved || cur.TitleID != nil {
+			return ErrNotOpen
+		}
 		return database.Update(tx, "asks", &before, by.actor())
-	}); rerr != nil {
+	})
+	if errors.Is(rerr, ErrNotOpen) || errors.Is(rerr, database.ErrNotFound) {
+		log.Printf("asks: %s was approved by %s but could not be added, and has been answered since: %v", label(before), by.Name, err)
+		return ErrNotOpen
+	}
+	if rerr != nil {
 		log.Printf("asks: put back ask %d: %v", before.ID, rerr)
 	}
 	slow := errors.Is(err, metadata.ErrServiceSlow) || errors.Is(err, context.DeadlineExceeded)
@@ -720,8 +733,7 @@ func linePlace(ctx context.Context, db querier, a domain.Ask, set Settings, opt 
 }
 
 // adding says the ask was approved a moment ago and its title is still on
-// its way into the Library. An approval gives up before approveAddLimit has
-// passed (addTimeout), so a later ask is not held back.
+// its way into the Library. Past approveAddLimit the add has given up.
 func (s *Service) adding(a domain.Ask) bool {
 	return a.State == domain.AskApproved && a.TitleID == nil && a.DecidedAt != nil && s.now().Sub(*a.DecidedAt) < approveAddLimit
 }
