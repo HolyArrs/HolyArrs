@@ -34,7 +34,7 @@ Open **Library > Missing subtitles**. Each row is a movie or episode that lacks 
 
 ## Fix one movie or episode
 
-A movie page has a **Subtitles** card. A show page has one for the whole show. Each episode with a file has a **Subtitles** button on its row.
+A movie page has a **Subtitles** card. A show has a **Subtitles** row on its **Settings** tab for the whole show, and one for each episode when you select it on the **Library** tab.
 
 | Control | What it does |
 |---|---|

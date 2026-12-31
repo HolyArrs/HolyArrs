@@ -1,5 +1,5 @@
 // Labels, choices and status text for shows, seasons and episodes.
-import type { EpisodeSlot, EpisodeView, SeasonSummary, ShowInfo, VersionView } from '../core/types.ts';
+import type { EpisodeView, SeasonSummary, ShowInfo, VersionView } from '../core/types.ts';
 import { date } from '../core/format.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
 import { episodeCode } from '../core/episodes.ts';
@@ -100,9 +100,9 @@ export function episodeWhy(e: EpisodeView, seasonKept: boolean, showKept: boolea
 }
 
 // Whether one Version wants the episode: its own choice when it made one, else the episode's and the Version's switches (SlotKept on the server).
-export function slotKept(e: EpisodeView, s: EpisodeSlot, versions: VersionView[]): boolean {
+export function slotKept(e: { keep_up_to_date?: boolean }, s: { version_id?: number; keep_up_to_date?: boolean }, versions: VersionView[]): boolean {
 	if (s.keep_up_to_date !== undefined) return s.keep_up_to_date;
-	return e.keep_up_to_date && (versions.find((v) => v.id === s.version_id)?.keep_up_to_date ?? true);
+	return e.keep_up_to_date !== false && (versions.find((v) => v.id === s.version_id)?.keep_up_to_date ?? true);
 }
 
 export function searchWord(state: string | undefined): string {

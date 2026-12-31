@@ -56,18 +56,19 @@
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import HideSheet from './HideSheet.svelte';
 	import CheckReleasesSheet from './CheckReleasesSheet.svelte';
-	import { chosenToast, overLimit } from '#lib/mediafiles/index.ts';
+	import { artName, chosenToast, overLimit } from '#lib/mediafiles/index.ts';
 	import TitleInfoMenu from '#lib/ui/TitleInfoMenu.svelte';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
 	import { neverAddEntries } from './never-add.ts';
 	import OneRowChips from './OneRowChips.svelte';
 	import { createLibraryLanding } from '#lib/ui/library-landing.ts';
+	import { storedDetails, storedInfo, storedSchedule } from './title-stored.ts';
 	const land = createLibraryLanding(() => own.landOnOpen);
 
-
 	// The one title page for a movie or show, wherever it is opened from (/title/<kind>/<tmdb> and /library/<id> both render it). Not in the Library: Add (people who manage it) or Ask (members). In the Library: the same page with its Library tab.
-	let { kind, tmdb, libraryId, backHref }: { kind: string; tmdb: string; libraryId?: number; backHref?: string } = $props();
+	// A show no TMDB id names has an empty tmdb and is drawn from its record.
+	let { kind, tmdb, libraryId, backHref, record }: { kind: string; tmdb: string; libraryId?: number; backHref?: string; record?: TitleView } = $props();
 	let details = $state<TitleDetails | null>(null);
 	// Back from a person (or any page opened here) lands where the page was. Rows below the hero load late, so the scroll is restored as they arrive.
 	snapshot<number>({
@@ -93,6 +94,8 @@
 	const own = createOwnedTitle();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
+	const stored = $derived(tmdb ? undefined : (owned ?? record));
+	$effect(() => void (stored && (details = storedDetails(stored, session.s.id, untrack(() => details?.ask)))));
 	// "Accent from the poster": this title's poster colours the buttons and links while the page is open.
 	$effect(() => {
 		const src = look.posterAccent && details?.poster ? sized(details.poster, 'poster', 92) : '';
@@ -115,8 +118,8 @@
 	const ownedFailed = $derived(own.ownedFailed);
 	const moreMenu = $derived(own.moreMenu);
 	const mayReport = $derived(own.mayReport);
-	// Hidden from browsing: owners and admins hide a title or its genre, and see the hides that cover it.
-	const mayHide = $derived(session.can('users'));
+	// Hidden from browsing: owners and admins hide a title (by its TMDB id) or its genre, and see the hides that cover it.
+	const mayHide = $derived(session.can('users') && !!tmdb);
 	let hideOpen = $state(false);
 	let people = $state<ReadonlyMap<number, string>>(new Map());
 	let peopleAsked = false;
@@ -201,8 +204,9 @@
 	let loadedSettings = false;
 	async function load(k: string, id: string, quiet = false) {
 		if (!isDetailKind(k) || !id) {
-			missing = true;
+			missing = !record;
 			loading = false;
+			if (record) void own.loadOwned((own.owned = record).id);
 			return;
 		}
 		const first = remembered(k, id);
@@ -401,7 +405,8 @@
 	const scoreOf = (r?: string) => (r && /\/\s*10$/.test(r) ? Number.parseFloat(r) : undefined);
 	const certOf = (r?: string) => (r && !/\/\s*10$/.test(r) ? r : undefined);
 	// The details answer read by the rows (seasons for a show).
-	let info = $state<InfoDetails | null>(null);
+	let read = $state<InfoDetails | null>(null);
+	const info = $derived(stored ? storedInfo(stored) : read);
 	const seasons = $derived(info?.seasons ?? []);
 	const regular = $derived(seasons.filter((s) => s.number > 0).length);
 	const networkOf = (d: TitleDetails) => d.network ?? d.show?.network ?? '';
@@ -487,7 +492,7 @@
 		const release = [
 			...row(t('discover.titlePage.digital'), i?.dates.digital ? fmtDay(i.dates.digital) : ''),
 			...row(t('discover.titlePage.onDisc'), i?.dates.physical ? fmtDay(i.dates.physical) : ''),
-			...row(t('discover.titlePage.nextEpisode'), i?.nextEpisode ? `${fmtDay(i.nextEpisode.airDate)} · S${i.nextEpisode.season} E${i.nextEpisode.episode}` : ''),
+			...(stored ? storedSchedule(stored) : []), ...row(t('discover.titlePage.nextEpisode'), i?.nextEpisode ? `${fmtDay(i.nextEpisode.airDate)} · S${i.nextEpisode.season} E${i.nextEpisode.episode}` : ''),
 			...row(t('discover.titlePage.budget'), money(i?.budget)),
 			...row(t('discover.titlePage.boxOffice'), money(i?.revenue))
 		];
@@ -502,14 +507,14 @@
 		const d = details;
 		const ids = (d.kind === 'movie' ? d.movie?.ids : d.show?.ids) as Record<string, string | undefined> | undefined;
 		return [
-			{ name: 'TMDB', href: `https://www.themoviedb.org/${d.kind === 'show' ? 'tv' : 'movie'}/${d.tmdb}` },
-			{ name: 'Trakt', href: `https://trakt.tv/search/tmdb/${d.tmdb}?id_type=${d.kind}` },
+			d.tmdb ? { name: 'TMDB', href: `https://www.themoviedb.org/${d.kind === 'show' ? 'tv' : 'movie'}/${d.tmdb}` } : null,
+			d.tmdb ? { name: 'Trakt', href: `https://trakt.tv/search/tmdb/${d.tmdb}?id_type=${d.kind}` } : null,
 			d.kind === 'movie' ? { name: 'Letterboxd', href: `https://letterboxd.com/tmdb/${d.tmdb}/` } : null,
 			// Its id arrives after the others: last, so its link never pushes them.
 			ids?.imdb ? { name: 'IMDb', href: `https://www.imdb.com/title/${ids.imdb}/` } : null
 		].filter((x): x is { name: string; href: string } => !!x);
 	});
-	const crumbs = $derived(details ? [{ href: to('/explore'), label: t('discover.titlePage.explore') }, { href: to(detailPath(details.kind, details.tmdb)), label: details.year ? `${details.name} (${details.year})` : details.name }] : []);
+	const crumbs = $derived(details ? [{ href: to('/explore'), label: t('discover.titlePage.explore') }, { href: to(stored ? `/library/${stored.id}` : detailPath(details.kind, details.tmdb)), label: details.year ? `${details.name} (${details.year})` : details.name }] : []);
 	// The breadcrumb's parent for a page opened fresh is the title's section (Movies or TV shows). From the Library grid it goes back to the grid with its filters (backHref).
 	const sectionCrumb = $derived(details?.kind === 'show' ? { label: t('discover.titlePage.tvShows'), href: backHref ?? to('/library?kind=show') } : { label: t('discover.titlePage.movies'), href: backHref ?? to('/library?kind=movie') });
 	// Title page sections from running plugins, for titles in the Library: plain data drawn here.
@@ -548,7 +553,7 @@
 			poster={d.poster}
 			backdrop={d.backdrop}
 			backdrops={rich?.backdrops}
-			logo={rich?.logo}
+			logo={rich?.logo ?? stored?.logo}
 			crumbIcon={d.kind === 'show' ? 'tv' : 'compass'}
 			breadcrumb={isDetailKind(kind) ? [sectionCrumb, ...crumbs.slice(1)] : []}
 			meta={heroFacts(d)}
@@ -559,7 +564,7 @@
 			score={rich?.score ?? scoreOf(d.rating)}
 			status={hiddenShown(d) ? 'turned_down' : ownedOn ? 'in_library' : d.neverAdd || d.ask ? heroPill(d).kind : undefined}
 			statusLabel={hiddenShown(d) ? hiddenPill(d.hides ?? [], people) : ownedOn ? ownedOnWords(ownedOn) : d.neverAdd || d.ask ? heroPill(d).label : undefined}
-			vtName={tmdbArtName(d.kind, d.tmdb)}
+			vtName={stored ? artName(stored.id) : tmdbArtName(d.kind, d.tmdb)}
 		>
 			{#snippet byline()}{#if ownedOn && serverCopy}<span data-testid="server-copy">{t('discover.titlePage.serverQuality', { server: ownedOn, quality: serverCopy.quality })}</span>{/if}{/snippet}
 			{#snippet actions()}
@@ -647,7 +652,7 @@
 		{#if owned}
 			<TitleTabs tabs={ownTabs} value={ownTab} onchange={(v) => own.setTab(v)} fallback={own.defaultTab} landing={land} />
 			<NoDownloaderNote kind={owned.no_downloader} {manage} />
-			<TitleLibrary {own} {folders} {rules} />
+			<TitleLibrary {own} {folders} {rules} pages={actionPages} />
 			<TitleOwnedSheets {own} />
 		{/if}
 		{#if !(owned && ownTab !== 'overview')}
@@ -663,10 +668,10 @@
 			</dl>
 		</div>
 		{@render trailers()}
-		{#if d.kind === 'show'}<SeasonFolds tmdb={d.tmdb} {seasons} fallback={d.backdrop} />{/if}
+		{#if d.kind === 'show'}<SeasonFolds tmdb={d.tmdb} titleId={stored?.id} {seasons} fallback={d.backdrop} />{/if}
 		{@render castRow()}
 		<PluginCards cards={pluginSections} testid="title-plugin-sections" />
-		<TitleRows kind={d.kind} tmdb={d.tmdb} complete={!d.partial} bind:info band={false} quickAsk={QuickAsk} ownAsk={d.kind === 'movie' && d.ask?.mine ? d.ask.state : undefined} onasked={(a) => { if (details && !a.four_k) details = { ...details, ask: { id: a.id, state: a.state, state_label: a.state_label, mine: true, people: a.people.length } }; }} onadded={ownAdded} />
+		<TitleRows kind={d.kind} tmdb={d.tmdb} complete={!d.partial} bind:info={read} band={false} quickAsk={QuickAsk} ownAsk={d.kind === 'movie' && d.ask?.mine ? d.ask.state : undefined} onasked={(a) => { if (details && !a.four_k) details = { ...details, ask: { id: a.id, state: a.state, state_label: a.state_label, mine: true, people: a.people.length } }; }} onadded={ownAdded} />
 			<!-- About band: a lighter strip to the page edges, a row of cards (the title, every score, awards), three columns of label and value facts, then links out. -->
 			<section class="atv" data-testid="title-ledger">
 				<h2 class="atv-h">{t('discover.titlePage.about')}</h2>

@@ -1,6 +1,7 @@
 // Artist and album pages open filled in: the data a music page asks first is fetched ahead when a mouse rests on a link to it (80 ms), when a finger touches one, and for the first cards on screen after a page opens.
 import { appPicture, coverFor } from './music-pages.ts';
 import { api } from '../core/api.ts';
+import { extrasIdOf } from '#lib/ui/library-art.ts';
 import { DWELL_MS, fastEnough, mainPicture, preloadPicture } from '../core/smart-preload.ts';
 
 type Get = (path: string) => Promise<unknown>;
@@ -189,14 +190,15 @@ export function installMusicPrefetch(): () => void {
 
 /** Fetches one address ahead; a Library title then fetches its metadata too, as its page will. */
 function warmPage(path: string): Promise<unknown> {
-	const answer = api.warm<{ kind?: string; ids?: { tmdb?: string } }>(path, KEEP);
+	const answer = api.warm<{ kind?: string; ids?: Record<string, string> }>(path, KEEP);
 	// The page's main picture too, when it is one of ours.
 	answer.then((a) => void preloadPicture(pagePicture(path, a)), () => {});
 	if (/^\/titles\/[0-9]+$/.test(path))
 		answer.then(
 			(t) => {
-				const id = t?.ids?.tmdb;
-				if ((t?.kind === 'movie' || t?.kind === 'show') && id) api.warm(`/metadata/${t.kind}/${encodeURIComponent(id)}`, KEEP).catch(() => {});
+				if (t?.kind !== 'movie' && t?.kind !== 'show') return;
+				const id = extrasIdOf({ kind: t.kind, ids: t.ids });
+				if (id) api.warm(`/metadata/${t.kind}/${encodeURIComponent(id)}`, KEEP).catch(() => {});
 			},
 			() => {}
 		);

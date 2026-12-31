@@ -4,6 +4,7 @@ export { default as MetadataNotice } from './MetadataNotice.svelte';
 export { detailPath } from './title-details.ts';
 export { dismissMetadataDown } from './health.svelte.ts';
 export { fourKOffer } from './title-details.ts';
+export { fromLibrary } from './title-details.ts';
 export { fromMetadata } from './title-details.ts';
 export { installHeroPrefetch } from './title-details.ts';
 export { isDetailKind } from './title-details.ts';

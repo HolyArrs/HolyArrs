@@ -12,10 +12,13 @@
 	import { date } from '../core/format.ts';
 	import { sized } from '../core/tmdb-image.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import type { EpisodeView } from '../core/types.ts';
 
-	type Ep = { number: number; name?: string; overview?: string; runtime?: number; still?: string; air_day?: string };
+	type Ep = { id?: number; number: number; name?: string; overview?: string; runtime?: number; still?: string; air_day?: string };
+	// An episode as the Library lists it.
+	type OwnEp = Pick<EpisodeView, 'id' | 'episode' | 'name' | 'runtime_minutes' | 'still' | 'air_day'> & { outside_order?: boolean };
 
-	let { tmdb, seasons, fallback }: { tmdb: string; seasons: { number: number; episodes: number; year?: number }[]; fallback?: string | null } = $props();
+	let { tmdb, titleId, seasons, fallback }: { tmdb: string; /** The Library show to list instead, when no TMDB id names it. */ titleId?: number; seasons: { number: number; episodes: number; year?: number }[]; fallback?: string | null } = $props();
 
 	let picked = $state<number | null>(null);
 	let eps = $state<Record<number, Ep[] | 'error'>>({});
@@ -31,7 +34,7 @@
 	const cur = $derived(shown === null ? undefined : seasons.find((s) => s.number === shown));
 
 	// A new show drops the old pick and cached episodes. The page also hands over fresh copies of the same show: only another id counts.
-	const show = $derived(tmdb);
+	const show = $derived(tmdb || `library:${titleId}`);
 	$effect(() => {
 		void show;
 		picked = null;
@@ -48,6 +51,7 @@
 		const ctl = new AbortController();
 		if (id !== animeFor) anime = null;
 		animeFor = id;
+		if (!id) return;
 		api.get<AnimeView>(animePath('show', id), ctl.signal)
 			.then((v) => (anime = v.anime ? v : null))
 			.catch(() => {});
@@ -57,14 +61,17 @@
 	const asked = new Set<string>();
 	// The set stops the effect from refetching a season while its request is in flight.
 	function read(n: number) {
-		const id = tmdb;
+		const id = show;
 		if (asked.has(`${id}:${n}`)) return;
 		asked.add(`${id}:${n}`);
-		api.get<{ episodes?: Ep[] }>(`/metadata/show/${encodeURIComponent(id)}/seasons/${n}`)
-			.then((r) => id === tmdb && (eps[n] = r.episodes ?? []))
+		const list = tmdb
+			? api.get<{ episodes?: Ep[] }>(`/metadata/show/${encodeURIComponent(tmdb)}/seasons/${n}`).then((r) => r.episodes ?? [])
+			: api.get<{ episodes?: OwnEp[] }>(`/titles/${titleId}/episodes?season=${n}`).then((r) => (r.episodes ?? []).filter((e) => !e.outside_order).map((e): Ep => ({ id: e.id, number: e.episode, name: e.name, runtime: e.runtime_minutes, still: e.still, air_day: e.air_day })));
+		list
+			.then((found) => id === show && (eps[n] = found))
 			.catch(() => {
 				asked.delete(`${id}:${n}`);
-				if (id === tmdb) eps[n] = 'error';
+				if (id === show) eps[n] = 'error';
 			});
 	}
 
@@ -74,7 +81,7 @@
 		return list.map((e) => {
 			const abs = anime ? animeEpisode(anime, n, e.number).absolute : undefined;
 			const when = e.air_day ? date(e.air_day) : t('shows.why.noAirDateShort');
-			return { key: e.number, name: `${e.number}. ${e.name || t('shows.list.episodeFallback', { n: e.number })}`, still: e.still || fallback, line: [e.runtime ? runtimeWords(e.runtime) : '', abs ? `${when} · ${t('shows.list.absolute', { n: abs })}` : when].filter(Boolean).join(' · '), overview: e.overview };
+			return { key: e.id ?? e.number, name: `${e.number}. ${e.name || t('shows.list.episodeFallback', { n: e.number })}`, still: e.still || fallback, line: [e.runtime ? runtimeWords(e.runtime) : '', abs ? `${when} · ${t('shows.list.absolute', { n: abs })}` : when].filter(Boolean).join(' · '), overview: e.overview };
 		});
 	}
 </script>

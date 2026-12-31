@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import { chosenWhy } from './labels.ts';
+	import { chosenWhy, slotKept } from './labels.ts';
 	// Side sheet for one episode: status, file facts, subtitles and history.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -16,7 +16,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { ago, bytes } from '#lib/core/format.ts';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
-	import type { EventRecord, TitleView } from '#lib/core/types.ts';
+	import type { EpisodeView, EventRecord, TitleView } from '#lib/core/types.ts';
 
 	export type SheetEpisode = {
 		id: number;
@@ -30,7 +30,7 @@
 		keep_up_to_date?: boolean;
 		outside_order?: boolean;
 		dropped?: boolean;
-		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; file_missing?: boolean; good_enough?: boolean; points?: number; good_enough_points?: number }[];
+		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; keep_up_to_date?: boolean; file_id?: number; file?: Record<string, any> | null; file_missing?: boolean; good_enough?: boolean; points?: number; good_enough_points?: number }[];
 	};
 
 	let {
@@ -42,13 +42,18 @@
 		show = null,
 		onchange,
 		ondelete,
-		version = ''
-	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void; version?: string } = $props();
+		version = '',
+		versionId = 0,
+		actions = []
+	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void; version?: string; /** The Version shown, when the show has more than one. */ versionId?: number; /** Plugin pages offered for the episode. */ actions?: { plugin: string; label: string; path: string }[] } = $props();
 
 	let story = $state('');
 	let events = $state<EventRecord[]>([]);
 	let busy = $state('');
 	let keep = $state(true);
+	// The shown Version's own choice; unset while it follows the episode and the Version.
+	let keepOwn = $state<boolean | undefined>();
+	const keepHere = $derived(slotKept({ keep_up_to_date: keep }, { version_id: versionId, keep_up_to_date: keepOwn }, show?.versions ?? []));
 	let subs = $state<TitleSubtitles | null>(null);
 	// Custom opens the full subtitle list.
 	let subsMore = $state(false);
@@ -110,6 +115,7 @@
 	$effect(() => {
 		if (!open || !ep) return;
 		keep = ep.keep_up_to_date !== false;
+		keepOwn = ep.slots[0]?.keep_up_to_date;
 		story = '';
 		events = [];
 		subs = null;
@@ -184,6 +190,20 @@
 		}
 	}
 
+	async function flipKeepHere() {
+		if (!ep) return;
+		busy = 'keep';
+		try {
+			const r = await api.put<EpisodeView>(`/episodes/${ep.id}`, { keep_up_to_date: !keepHere, version_id: versionId });
+			keepOwn = r.slots.find((x) => x.version_id === versionId)?.keep_up_to_date;
+			onchange?.();
+		} catch (e) {
+			toasts.push(t('shows.sheet.updateFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
+
 	const codes = (ws: { language: string }[]) => [...new Set(ws.map((w) => w.language.toUpperCase()))].join(', ');
 	// Eight tags is all the file card has room for.
 	const langs = (v: unknown) => (Array.isArray(v) ? v : []).map((s) => String(s).toUpperCase()).filter(Boolean).slice(0, 8);
@@ -232,6 +252,12 @@
 						<span><b>{t('shows.sheet.keep')}</b><small>{t('shows.sheet.keepHint')}</small></span>
 						<span class="es-switch" class:on={keep} aria-hidden="true"></span>
 					</button>
+					{#if versionId && slot}
+						<button type="button" class="es-row" role="switch" aria-checked={keepHere} disabled={busy === 'keep'} onclick={flipKeepHere} data-testid="episode-keep-version">
+							<span><b>{t('shows.page.keepNamed', { name: version })}</b></span>
+							<span class="es-switch" class:on={keepHere} aria-hidden="true"></span>
+						</button>
+					{/if}
 					{#if ep.season != null}
 						<div class="es-row static es-subq" data-testid="episode-subtitles-row">
 							<span><b>{t('shows.sheet.subtitles')}</b><small>{subs ? subsHint : ' '}</small></span>
@@ -242,6 +268,7 @@
 							</div>
 						</div>
 					{/if}
+					{#each actions as a (a.path)}<a class="es-row" href={to(a.path)} data-testid="episode-action"><span><b>{a.label}</b><small>{a.plugin}</small></span><Icon name="plug" size={16} /></a>{/each}
 					{#if ondelete}<button type="button" class="es-row danger" onclick={ondelete}><span><b>{t('shows.sheet.delete')}</b></span><Icon name="trash" size={16} /></button>{/if}
 				</div>
 				{#if subsMore && ep.season != null}
@@ -318,6 +345,7 @@
 	.es-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.es-name { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
 	.es-rows { display: grid; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); overflow: hidden; }
+	a.es-row { text-decoration: none; }
 	.es-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
 	.es-row span:first-child { display: grid; gap: 3px; }
 	.es-row b { font: 600 15px/1.2 var(--font-ui); }

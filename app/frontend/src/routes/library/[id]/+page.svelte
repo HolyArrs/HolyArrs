@@ -31,12 +31,11 @@
 	import { audienceOf, factsOf, titleStatus } from '#lib/ui/title-status.ts';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
-	import { artistSheets, askShowSheet, quickAskSheet } from '#lib/requests/index.ts';
+	import { artistSheets, quickAskSheet } from '#lib/requests/index.ts';
 	import { allChosen, slotNotes, facts, keyReasons, pager, verdict, verdictTone, RenamePreview, CopyControls, deleteSummary, artName, crumbFor, qualityBadges } from '#lib/mediafiles/index.ts';
 	import { ReportSheet } from '#lib/requests/index.ts';
 	import { percent, timeLeft, groupLabel, kindTone, FilePoints } from '#lib/downloads/index.ts';
 	import { SubtitlePanel } from '#lib/subtitles/index.ts';
-	import { ShowPage } from '#lib/shows/index.ts';
 	import { ArtistPage } from '#lib/music/index.ts';
 	import { TitlePage } from '#lib/discover/index.ts';
 	import { page } from '$app/state';
@@ -63,8 +62,8 @@
 		return target && (target === library || target.startsWith(`${library}?`)) ? target : own;
 	});
 	let title = $state<TitleView | null>(null);
-	// A movie or show with a TMDB id opens the one title page (lib/discover TitlePage), the same page New & Popular, Explore and search open; its Library tab and More menu hold the manager tools. The page below stays only for the cases that page does not cover.
-	const shared = (t: TitleView | null): t is TitleView & { ids: { tmdb: string } } => !!t && (t.kind === 'movie' || t.kind === 'show') && !!t.ids?.tmdb && extrasIdOf(t) !== '';
+	// A show, or a movie with a TMDB id, opens the one title page (lib/discover TitlePage), the same page New & Popular, Explore and search open; its Library tab and More menu hold the manager tools. The page below stays only for the cases that page does not cover.
+	const shared = (t: TitleView | null): t is TitleView & { kind: 'movie' | 'show' } => !!t && (t.kind === 'show' || (t.kind === 'movie' && extrasIdOf(t) !== ''));
 
 	// Who asked.
 	let askedBy = $state<AskedByAnswer>({ titles: {} });
@@ -139,8 +138,8 @@
 	async function load(which: 'all' | 'title' | 'releases' = 'all') {
 		try {
 			if (which !== 'releases') title = await api.get<TitleView>(`/titles/${id}`);
-			// The shared title page, a show's or an artist's page reads its own parts and history.
-			if (shared(title) || title?.kind === 'show' || title?.kind === 'artist') {
+			// The shared title page and an artist's page read their own parts and history.
+			if (shared(title) || title?.kind === 'artist') {
 				error = '';
 				return;
 			}
@@ -242,7 +241,7 @@
 	// Richer art and facts from the metadata endpoint, when the backend has it.
 	let rich = $state<RichMeta | null>(null);
 	$effect(() => {
-		const tmdb = title?.ids?.tmdb;
+		const tmdb = title?.kind === 'movie' ? extrasIdOf(title) : '';
 		rich = null;
 		if (!tmdb || (title?.backdrop && title?.genres?.length)) return;
 		let live = true;
@@ -315,9 +314,7 @@
 <PageLoader loading={!title} label={tr('library.title.loading')} onretry={() => load()}>
 {#if title}
 {#if shared(title)}
-	{#key title.id}<TitlePage kind={title.kind} tmdb={extrasIdOf(title)} libraryId={title.id} backHref={page.url.searchParams.has('returnTo') ? libraryBack : undefined} />{/key}
-{:else if title.kind === 'show'}
-	<ShowPage askSheet={askShowSheet} quickAsk={quickAskSheet} {title} onchange={(t) => (title = t)} {error} onretry={() => load('title')} />
+	{#key title.id}<TitlePage kind={title.kind} tmdb={extrasIdOf(title)} libraryId={title.id} record={title} backHref={page.url.searchParams.has('returnTo') ? libraryBack : undefined} />{/key}
 {:else if title.kind === 'artist'}
 	<ArtistPage sheets={artistSheets} {title} onchange={(t) => (title = t)} {error} onretry={() => load('title')} />
 {:else}

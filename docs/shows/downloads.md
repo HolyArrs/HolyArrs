@@ -57,11 +57,8 @@ You should see finished episodes in your Library while the others still say down
 
 When the only release for a season is a whole-season pack, HolyArrs can take a few episodes from it at a time instead of the whole season. You keep the disk space for what you are about to watch.
 
-1. Open the show and press **Edit**.
-2. Under **Season packs**, choose **Get a few episodes at a time**.
-3. Set **Episodes ahead**, for example 2, and save.
-
-You can also change it in the **Season packs** row on the show's Library tab.
+1. Open the show and go to its **Settings** tab.
+2. Under **Season packs**, choose how many episodes to get at a time, for example 2.
 
 You should see the pack on **Downloads** with a line like "Season pack: episodes 1–2 (2 of 9 taken)". When those episodes are in your Library, the row says **Waiting for next episodes**.
 
