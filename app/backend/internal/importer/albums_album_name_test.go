@@ -3,6 +3,8 @@ package importer
 import (
 	"fmt"
 	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func TestPlanTracksAlbumNamedLikeATrack(t *testing.T) {
@@ -83,6 +85,9 @@ func TestPlanTracksAlbumNameEdges(t *testing.T) {
 		{"Love", "Harbor Lights", "Harbor Lights - Love.flac", two("Harbor Lights", "Love"), 1},
 		{"Love", "Harbor Lights", "Love - Harbor Lights.flac", two("Harbor Lights", "Love"), 1},
 		{"Lab Band", "Salt & Sea", "Lab Band - Salt & Sea - 11 - Unlisted Demo.flac", discs("Salt and Sea", "Tide"), 0},
+		{"Lovebirds", "Signals", "Night Train - 03 - Lovebirds.flac", discs("Night Train", "Love"), 1},
+		{"Lab Band", "Harbor Lights", "Harbor Lights - 01 - Lab Band.flac", discs("Harbor Lights", "Love"), 1},
+		{"Love", "Harbor Lights", "Love - Harbor Lights - 02 - Love.flac", discs("Harbor Lights", "Love"), 2},
 	} {
 		at := AlbumTarget{LibraryPath: "/lib", ArtistFolder: "A", Artist: c.artist, Album: c.album, Tracks: c.tracks}
 		s := PlanTracks([]Candidate{{Path: "/dl/" + c.file, Size: 1}}, at)[0]
@@ -93,5 +98,16 @@ func TestPlanTracksAlbumNameEdges(t *testing.T) {
 		if got != c.slot {
 			t.Errorf("%s: slot %d, want %d (%v)", c.file, got, c.slot, s.Why)
 		}
+	}
+}
+
+func TestByFileNameKnowsTheArtist(t *testing.T) {
+	al := &musicAlbum{part: mediafiles.Part{Name: "Harbor Lights"}, artist: "Love", tracks: []musicTrack{
+		{disc: 1, number: 1, name: "Harbor Lights", slot: 1},
+		{disc: 1, number: 2, name: "Love", slot: 2},
+	}}
+	tr, ok := al.byFileName(&ByHandFile{Path: "/dl/Harbor Lights - Love.flac", Size: 1})
+	if !ok || tr.name != "Harbor Lights" {
+		t.Fatalf("%v %+v", ok, tr)
 	}
 }

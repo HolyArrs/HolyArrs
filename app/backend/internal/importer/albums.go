@@ -213,7 +213,12 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		}
 		// A name that stands before the number is not the title when one follows.
 		if m := midNum.FindStringIndex(base); m != nil && holds(base[:m[0]], first.Name) {
-			if h, s := named(base[m[1]:], disc); h != nil || s != nil {
+			after := base[m[1]:]
+			// The artist may stand last, as in "Title - 03 - Artist".
+			if t.Artist != "" && foldAnd(after) == foldAnd(t.Artist) && !holds(base[:m[0]], t.Artist) {
+				return hit, same
+			}
+			if h, s := named(after, disc); h != nil || s != nil {
 				return h, s
 			}
 			if albumNamed(first.Name) {
