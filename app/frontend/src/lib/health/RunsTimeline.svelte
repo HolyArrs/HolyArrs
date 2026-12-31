@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Coming up and Recent as two lists of rows, then today's runs as a day column.
+	// Today's runs as a day column first, so what is running shows without scrolling, then Coming up and Recent as two lists of rows.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import LiveViews from './LiveViews.svelte';
 	import { pastResult, type StatusRow } from './rows.ts';
@@ -20,6 +20,11 @@
 {/snippet}
 
 <div class="sx" data-testid="status-timeline">
+	<section class="sx-sec" aria-labelledby="s-day">
+		<div class="sx-h"><h2 id="s-day">{t('health.sx.today')}</h2></div>
+		<div class="sx-card day"><LiveViews {upcoming} {recent} /></div>
+	</section>
+
 	<section class="sx-sec" aria-labelledby="s-up">
 		<div class="sx-h"><h2 id="s-up">{t('health.sx.comingUp')}</h2></div>
 		<div class="sx-card">
@@ -47,11 +52,6 @@
 				<div class="sx-row"><div class="sx-tx"><small>{t('health.sx.noneRecent')}</small></div></div>
 			{/each}
 		</div>
-	</section>
-
-	<section class="sx-sec" aria-labelledby="s-day">
-		<div class="sx-h"><h2 id="s-day">{t('health.sx.today')}</h2></div>
-		<div class="sx-card day"><LiveViews {upcoming} {recent} /></div>
 	</section>
 </div>
 

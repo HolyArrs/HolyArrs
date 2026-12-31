@@ -205,8 +205,8 @@
 		.fi { border-radius: inherit; }
 		.hit::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 	}
+	/* Keeps its line while empty, so the Run now buttons under the column stay put when a name shows or goes. */
 	.pick { flex: none; min-height: 1.3em; margin: 6px 0 0; font: 500 12px/1.3 var(--font-ui); color: var(--text); overflow-wrap: anywhere; }
-	.pick:empty { display: none; }
 	/* Planned: outlined in the row's tone. */
 	.ev.next { background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); color: var(--text); }
 	.ev.next .et { color: var(--text-muted); }
