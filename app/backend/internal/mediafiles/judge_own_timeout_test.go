@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -31,9 +32,37 @@ func TestRunSpecTriesAgain(t *testing.T) {
 	}
 }
 
-// TestSpecTimeoutRunsOnce: a pattern that ran out of time is not run again,
-// so an imported trait with a slow pattern costs its timeout once, not on
-// every Release judged.
+// latePattern runs out of time for its first `late` runs, then fits.
+type latePattern struct{ late, runs int }
+
+func (p *latePattern) MatchString(string) (bool, error) {
+	if p.runs++; p.runs <= p.late {
+		return false, errors.New("match timeout")
+	}
+	return true, nil
+}
+
+// TestSpecMatchTriesAgain: match itself tries again, and lists a pattern
+// only when every try ran out of time.
+func TestSpecMatchTriesAgain(t *testing.T) {
+	for _, c := range []struct {
+		late   int
+		listed bool
+	}{{1, false}, {specTries, true}} {
+		s := ownSpec{OwnSpec: OwnSpec{Name: "late", Value: "late"}, re: &latePattern{late: c.late}}
+		trait := fmt.Sprintf("late-%d", c.late)
+		t.Cleanup(func() { timedOut.Delete(trait + "|late") })
+		hit := s.match(trait, "name")
+		_, listed := timedOut.Load(trait + "|late")
+		if hit == c.listed || listed != c.listed {
+			t.Errorf("%d timeouts: hit %v, listed %v", c.late, hit, listed)
+		}
+	}
+}
+
+// TestSpecTimeoutRunsOnce: a pattern that ran out of time on every try is
+// not run again, so an imported trait with a slow pattern pays for its
+// tries once, not on every Release judged.
 func TestSpecTimeoutRunsOnce(t *testing.T) {
 	re, err := CompileSpecPattern("name", `^(a+)+$`)
 	if err != nil {

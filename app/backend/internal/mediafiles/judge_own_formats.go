@@ -20,7 +20,7 @@ import (
 
 type ownSpec struct {
 	OwnSpec
-	re      *regexp2.Regexp
+	re      interface{ MatchString(string) (bool, error) } // a *regexp2.Regexp; tests stand in
 	sources []string
 	res     int
 	size    sizeRange
