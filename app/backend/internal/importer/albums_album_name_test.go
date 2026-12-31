@@ -48,7 +48,43 @@ func TestPlanTracksAlbumNameBeforeTheTitle(t *testing.T) {
 		{"Lab Band - Harbor Lights - 07 - Harbor Lights (Reprise).flac", 4},
 		{"3 Lab Men - Harbor Lights - 07 - Love Song.flac", 3},
 		{"Lab Band - Harbor Lights - 11 - Unlisted Demo.flac", 0},
+		{"Lab Band - Harbor Lights - 1-10 - Love.flac", 2},
+		{"Lab Band - Harbor Lights - Love Song.flac", 3},
+		{"01 - Lab Band - Harbor Lights - Love.flac", 2},
 	} {
+		s := PlanTracks([]Candidate{{Path: "/dl/" + c.file, Size: 1}}, at)[0]
+		var got int64
+		if s.Method == "hardlink" {
+			got = s.TargetSlotIDs[0]
+		}
+		if got != c.slot {
+			t.Errorf("%s: slot %d, want %d (%v)", c.file, got, c.slot, s.Why)
+		}
+	}
+}
+
+func TestPlanTracksAlbumNameEdges(t *testing.T) {
+	two := func(a, b string) []Track {
+		return []Track{{ItemID: 1, Disc: 1, Number: 1, Name: a, SlotID: 1, Wanted: true},
+			{ItemID: 2, Disc: 1, Number: 2, Name: b, SlotID: 2, Wanted: true}}
+	}
+	discs := func(a, b string) []Track {
+		ts := two(a, b)
+		ts[1].Disc, ts[1].Number = 2, 1
+		return ts
+	}
+	for _, c := range []struct {
+		artist, album, file string
+		tracks              []Track
+		slot                int64 // 0: left alone
+	}{
+		{"Lab Band", "Harbor Lights", "03 - Suite - 1. Love.flac", discs("Suite - 1. Love", "Love"), 1},
+		{"Lab Band", "Harbor Lights", "Lab Band - Harbor Lights - 02 - Unlisted Demo.flac", two("Harbor Lights", "Open Water"), 0},
+		{"Love", "Harbor Lights", "Harbor Lights - Love.flac", two("Harbor Lights", "Love"), 1},
+		{"Love", "Harbor Lights", "Love - Harbor Lights.flac", two("Harbor Lights", "Love"), 1},
+		{"Lab Band", "Salt & Sea", "Lab Band - Salt & Sea - 11 - Unlisted Demo.flac", discs("Salt and Sea", "Tide"), 0},
+	} {
+		at := AlbumTarget{LibraryPath: "/lib", ArtistFolder: "A", Artist: c.artist, Album: c.album, Tracks: c.tracks}
 		s := PlanTracks([]Candidate{{Path: "/dl/" + c.file, Size: 1}}, at)[0]
 		var got int64
 		if s.Method == "hardlink" {
