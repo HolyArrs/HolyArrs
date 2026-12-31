@@ -1,6 +1,9 @@
 package books
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 // What comes with a title says nothing against it only when it is known.
 func TestFitTitle(t *testing.T) {
@@ -52,5 +55,27 @@ func TestNamesOfFolders(t *testing.T) {
 	}
 	if got := ShortTitle("The Salt Lantern: A Novel (Unabridged)"); got != "The Salt Lantern" {
 		t.Errorf("the short title is %q", got)
+	}
+}
+
+// Only a number that counts the whole book is its place.
+func TestVolumes(t *testing.T) {
+	for _, x := range []struct {
+		names []string
+		want  string
+	}{
+		{[]string{"Rivergate, Vol. 2", "Mara Ellwood - Rivergate Vol 2"}, "[rivergate 2]"},
+		{[]string{"The Salt Lantern (The Tidewater Lamps, Book 1)"}, "[tidewater lamps 1]"},
+		{[]string{"Vol. 2", "Volume 2 (Unabridged)"}, "[ 2]"},
+		{[]string{"Book 2 - Night Ferry", "Rivergate", "Rivergate, Part 2"}, "[]"},
+		{[]string{"Rivergate, Book 1, Chapter 1", "Rivergate, Book 1, Chapter 2", "Rivergate, Book 2, Chapter 1"}, "[]"},
+	} {
+		got := []string{}
+		for _, v := range Volumes(x.names) {
+			got = append(got, v.Value+" "+v.Place)
+		}
+		if fmt.Sprint(got) != x.want {
+			t.Errorf("%q: %q, want %s", x.names, got, x.want)
+		}
 	}
 }

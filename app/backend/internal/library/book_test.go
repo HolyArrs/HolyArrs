@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -31,6 +32,34 @@ func (b bookShelf) Book(_ context.Context, id, _ string) (metadata.Book, error) 
 
 func (b bookShelf) BookBy(ctx context.Context, site, value, lang string) (metadata.Book, error) {
 	return b.Book(ctx, site+":"+value, lang)
+}
+
+// Search finds the books whose title, authors and series hold every word asked for.
+func (b bookShelf) Search(_ context.Context, q metadata.BookQuery) (metadata.BookPage, error) {
+	var out metadata.BookPage
+	for _, id := range slices.Sorted(maps.Keys(b)) {
+		x := b[id]
+		if x.ID != id {
+			continue
+		}
+		all := x.Title + " " + strings.Join(x.OtherNames, " ")
+		for _, a := range x.Authors {
+			all += " " + a.Name
+		}
+		for _, s := range x.Series {
+			all += " " + s.Name
+		}
+		hit := q.Text != "" || slices.ContainsFunc(x.Editions, func(e metadata.BookEdition) bool {
+			return q.ISBN != "" && slices.Contains(e.ISBNs, q.ISBN) || q.ASIN != "" && slices.Contains(e.ASINs, q.ASIN)
+		})
+		for _, w := range strings.Fields(strings.ToLower(q.Text + " " + q.Author)) {
+			hit = hit && strings.Contains(strings.ToLower(all), w)
+		}
+		if hit {
+			out.Books = append(out.Books, metadata.BookRow{ID: x.ID, Title: x.Title, Subtitle: x.Subtitle, Authors: x.Authors, Series: x.Series, Language: x.Language, FirstPublished: x.FirstPublished})
+		}
+	}
+	return out, nil
 }
 
 func (b bookShelf) Cover(metadata.Book) string { return "" }

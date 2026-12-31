@@ -33,6 +33,7 @@ var (
 type BookSource interface {
 	Book(ctx context.Context, id, lang string) (metadata.Book, error)
 	BookBy(ctx context.Context, site, value, lang string) (metadata.Book, error)
+	Search(ctx context.Context, q metadata.BookQuery) (metadata.BookPage, error)
 	// Cover is the address of the book's cover, "" when it has none.
 	Cover(b metadata.Book) string
 }

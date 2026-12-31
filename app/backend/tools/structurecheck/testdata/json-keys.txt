@@ -367,6 +367,7 @@ blocklist_checked_at
 blocklist_stale
 blocks
 body
+book
 book_count
 book_edition_id
 book_format

@@ -46,6 +46,9 @@ func (lampShelf) Book(_ context.Context, id, _ string) (metadata.Book, error) {
 func (s lampShelf) BookBy(ctx context.Context, _, value, lang string) (metadata.Book, error) {
 	return s.Book(ctx, value, lang)
 }
+func (lampShelf) Search(context.Context, metadata.BookQuery) (metadata.BookPage, error) {
+	return metadata.BookPage{}, nil
+}
 func (lampShelf) Cover(metadata.Book) string { return "" }
 
 // meta and vals start an INSERT of a row with the usual who and when.

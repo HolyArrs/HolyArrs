@@ -69,6 +69,30 @@ func volumeIn(name string) (series, place string) {
 	return series, strconv.Itoa(markNumber(place))
 }
 
+// Volumes are the places in a series the names of one book's files give, each
+// with the key of its series, "" when the name has none. A number before the
+// title counts a series the name leaves out, and names that count up to more
+// than one place count parts, so neither says anything of the book.
+func Volumes(names []string) []SeriesHint {
+	var out []SeriesHint
+	for _, name := range names {
+		series, place := volumeIn(name)
+		if place == "" {
+			continue
+		}
+		if after := volumeMark.FindStringIndex(spaced(name))[1]; series == "" && stemKey(spaced(name)[after:]) != "" {
+			continue
+		}
+		at := slices.IndexFunc(out, func(h SeriesHint) bool { return h.Value == series })
+		if at < 0 {
+			out = append(out, SeriesHint{Hint: Hint{Value: series}, Place: place})
+		} else if out[at].Place != place {
+			out[at].Place = ""
+		}
+	}
+	return slices.DeleteFunc(out, func(h SeriesHint) bool { return h.Place == "" })
+}
+
 // seriesOf are the places all the files share.
 func seriesOf(files []*found) inSeries {
 	out := files[0].inSeries(files[0].allNames()...)
