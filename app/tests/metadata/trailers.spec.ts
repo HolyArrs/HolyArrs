@@ -176,14 +176,14 @@ test('every trailer removed: the player says why in plain words', async () => {
 	const theater = page.getByTestId('theater');
 	// HolyArrs already knows both were removed: the line shows at once, with no YouTube player behind it.
 	const line = theater.getByRole('status').filter({ hasText: /\S/ });
-	await expect(line).toHaveText(/^This trailer was removed from YouTube\.\s*Close$/);
+	await expect(line).toHaveText(/^This trailer was removed from YouTube\.\s*YouTube\s*Close$/);
 	await expect(theater.locator('iframe')).toHaveCount(0);
 	expect(embedAsks.some((k) => k.startsWith('weirGone'))).toBe(false);
 	expect(videoAsks.some((u) => u.includes('id=weirGone'))).toBe(false);
 	// The line is plain words: no reason code reaches the screen.
 	await expect(line).not.toContainText('unavailable');
-	// Removed from YouTube, so no link to it either.
-	await expect(theater.getByRole('link')).toHaveCount(0);
+	// The reason is the last trailer tried, so the link to this one stays.
+	await expect(line.getByRole('link', { name: /on YouTube in a new window$/ })).toHaveAttribute('href', /watch\?v=weirGone00[12]$/);
 });
 
 test("every trailer removed: the title page's Trailer button says why at once", async () => {
@@ -195,7 +195,7 @@ test("every trailer removed: the title page's Trailer button says why at once", 
 	const theater = page.getByTestId('theater');
 	// HolyArrs already knows none plays here: the line shows with no YouTube player behind it.
 	const line = theater.getByRole('status').filter({ hasText: /\S/ });
-	await expect(line).toHaveText(/^This trailer was removed from YouTube\.\s*Close$/);
+	await expect(line).toHaveText(/^This trailer was removed from YouTube\.\s*YouTube\s*Close$/);
 	await expect(theater.locator('iframe')).toHaveCount(0);
 	expect(embedAsks.slice(embedsBefore).some((k) => k.startsWith('weirGone'))).toBe(false);
 	await line.getByRole('button', { name: 'Close' }).click();
@@ -207,6 +207,7 @@ test('every trailer opens on YouTube in a new window, from its card and from the
 	await page.goto(`/title/movie/${aster}`);
 	const row = page.getByTestId('title-trailers');
 	const links = row.getByRole('link', { name: /on YouTube in a new window$/ });
+	await expect(links).not.toHaveCount(0);
 	await expect(links).toHaveCount(await row.getByRole('button', { name: /^Play / }).count());
 	const link = row.getByRole('link', { name: 'Open Aster Funicular red band trailer on YouTube in a new window' });
 	const [opened] = await Promise.all([ctx.waitForEvent('page'), link.click()]);
@@ -225,6 +226,15 @@ test('every trailer opens on YouTube in a new window, from its card and from the
 	const [again] = await Promise.all([ctx.waitForEvent('page'), inPlayer.click()]);
 	await expect(again).toHaveURL('https://www.youtube.com/watch?v=asterPlay02');
 	await again.close();
+	// Pressed before the video was ready: it waits for Play, so the two never sound together.
+	await expect(theater.getByRole('button', { name: 'Play', exact: true })).toBeAttached();
+
+	// Once the controls have faded out, a tap where the link was only brings them back.
+	const at = (await inPlayer.boundingBox())!;
+	const linkUnder = () => page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('a'), [at.x + at.width / 2, at.y + at.height / 2]);
+	expect(await linkUnder()).toBe(true);
+	await theater.getByRole('button', { name: 'Play', exact: true }).click();
+	await expect.poll(linkUnder, { timeout: 10_000 }).toBe(false);
 });
 
 test('on a phone the YouTube links are big enough to touch and never cover the card or the Close button', async () => {

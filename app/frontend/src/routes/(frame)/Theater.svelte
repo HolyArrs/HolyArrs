@@ -30,6 +30,8 @@
 	// Every source refused (removed, private or not allowed outside YouTube).
 	let unavailable = $state(false);
 	let leaving = false;
+	// Opened on YouTube: nothing here starts by itself until Play is pressed.
+	let onYouTube = false;
 	// The scrim's opacity once its running fade ends.
 	let scrim = 0;
 	let release: (() => void) | null = null;
@@ -118,6 +120,7 @@
 	$effect(() => {
 		if (!now || !dialog || dialog.open) return;
 		leaving = false;
+		onYouTube = false;
 		// The server already said this will not play here: say why at once.
 		unavailable = now.source.kind === 'embed' && !!now.source.told && !now.fallbacks?.length;
 		tried = 0;
@@ -201,7 +204,7 @@
 		if (now && now.time > 1) post('seekTo', [now.time, true]);
 		post(muted ? 'mute' : 'unMute');
 		post('setVolume', [100]);
-		post('playVideo');
+		if (!onYouTube) post('playVideo');
 	}
 	function onMessage(e: MessageEvent) {
 		if (e.origin !== 'https://www.youtube-nocookie.com' || !frame || e.source !== frame.contentWindow) return;
@@ -220,7 +223,9 @@
 		if (typeof info.duration === 'number' && info.duration > 0) duration = info.duration;
 		if (typeof info.muted === 'boolean') muted = info.muted;
 		const state = d.event === 'onStateChange' ? d.info : info.playerState;
-		if (state === 1) {
+		// The embed starts by itself once it is ready, which can be after the link was pressed.
+		if (state === 1 && onYouTube) post('pauseVideo');
+		else if (state === 1) {
 			paused = false;
 			stillUp = false;
 		}
@@ -232,6 +237,7 @@
 		if (!video || !now) return;
 		if (now.time > 0.5 && now.time < (video.duration || Infinity)) video.currentTime = now.time;
 		video.muted = muted;
+		if (onYouTube) return;
 		void video.play().catch(() => {
 			// Sound refused without a fresh click: play muted; the sound button turns it on.
 			if (!video) return;
@@ -242,6 +248,7 @@
 
 	function togglePlay() {
 		wake();
+		onYouTube = false;
 		if (video) {
 			if (video.paused) void video.play();
 			else video.pause();
@@ -252,6 +259,8 @@
 	}
 	// Opened on YouTube: this one stops, so the two never sound together.
 	function toYouTube() {
+		onYouTube = true;
+		paused = true;
 		if (video) video.pause();
 		else post('pauseVideo');
 	}
@@ -360,8 +369,8 @@
 			{#if unavailable}
 				<div class="gone" role="status">
 					<p>{missLine(why, word)}</p>
-					<!-- A removed video is gone from YouTube too. -->
-					{#if why !== 'unavailable'}<YouTubeLink videoKey={src.key} name={t('frame.theater.label', { title: now.title, word })} glass />{/if}
+					<!-- Shown whatever the reason: it is the last trailer tried, which may not be this one. -->
+					<YouTubeLink videoKey={src.key} name={t('frame.theater.label', { title: now.title, word })} glass />
 					<button type="button" class="gone-close" onclick={() => void close()}>{t('frame.theater.close')}</button>
 				</div>
 			{/if}
@@ -408,6 +417,8 @@
 	.ui-theater:not(.chrome) .top, .ui-theater:not(.chrome) .bar { opacity: 0; pointer-events: none; transition-duration: 150ms; }
 	.idle .top { opacity: 0; transform: translateY(-8px); }
 	.idle .bar { opacity: 0; transform: translateY(8px); }
+	/* A tap to bring the controls back must not press one that cannot be seen. */
+	.idle .top, .idle .bar { pointer-events: none; }
 	.idle { cursor: none; }
 	.name { flex: 1; min-width: 0; margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); text-shadow: 0 1px 8px var(--on-art-scrim-mid); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.t { font: var(--t-subhead); font-variant-numeric: tabular-nums; color: var(--on-art-soft); min-width: 40px; text-align: center; }
