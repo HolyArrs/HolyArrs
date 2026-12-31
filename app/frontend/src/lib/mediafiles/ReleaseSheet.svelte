@@ -109,6 +109,14 @@
 		if (open) void load(list === listFor);
 		listFor = list;
 	});
+	// The sheet stays loaded between two openings. A type picked for a season would hide what an episode's list is opened for, so it goes with what the list is about.
+	let typeFor = '';
+	$effect(() => {
+		const about = `${titleId} ${scope?.query ?? ''}`;
+		if (!open || about === typeFor) return;
+		typeFor = about;
+		holds = '';
+	});
 	// Poll while a search runs so results show as they arrive.
 	$effect(() => {
 		if (!open || !running.length) return;

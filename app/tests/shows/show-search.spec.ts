@@ -156,6 +156,19 @@ test('the type filter joins the other filters, on a phone too', async () => {
 		await expect(names).toHaveText(['Moss.Parade.S01-S02.1080p']);
 		await axe(page, 'choose a release with the type filter');
 
+		// Opened again for the season it keeps the type; for one episode it starts with every type.
+		await type.selectOption('Whole season');
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+		await page.setViewportSize({ width: 1280, height: 720 });
+		await season.getByRole('button', { name: 'Choose a release for season 1' }).click();
+		await expect(type).toHaveValue('season_pack');
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+		await season.getByRole('button', { name: 'Choose a release for episode 1', exact: true }).click();
+		await expect(type).toHaveValue('');
+		await expect(names.filter({ hasText: 'S01E01.1080p' })).toBeVisible();
+
 		// A later search without that type drops the choice; with one type left there is nothing to pick.
 		releases = releases.slice(0, 1);
 		// The scan above works in a tab of its own, so this page can still count as hidden for a moment: come back until the list is read again.
