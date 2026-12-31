@@ -134,3 +134,52 @@ export interface BookVersion {
 	/** What a book's Version holds. */
 	book_format?: BookForm;
 }
+
+/** GET /titles/{id}/book: a book's copies with their files, and the editions there are to pick from. */
+export interface BookPageView {
+	copies: BookCopy[];
+	editions: BookEdition[];
+}
+
+export interface BookCopy {
+	version_id: number;
+	format: BookForm;
+	/** The edition picked for this copy; missing takes any. */
+	picked_id?: number;
+	/** The edition whose narrators and length stand for this copy. */
+	shown_id?: number;
+	out_at?: string;
+	out_precision?: 'day' | 'month' | 'year';
+	/** The parts of an audiobook in order. name is missing for who may not see where files are. */
+	files: { id: number; name?: string; type: string; part?: number; length_ms?: number; size: number; state: string }[];
+	/** What is unsure about the parts, such as part_missing. detail is missing for who may not see where files are. */
+	doubts?: { kind: string; detail?: string }[];
+}
+
+export interface BookEdition {
+	id: number;
+	format: BookForm;
+	name: string;
+	language?: string;
+	out_at?: string;
+	out_precision?: 'day' | 'month' | 'year';
+	narrators: string[];
+	length_ms?: number;
+	abridged?: boolean;
+	production?: string;
+	isbns: string[];
+	/** The metadata server no longer lists it. */
+	dropped?: boolean;
+}
+
+/** GET /titles/{id}/book/shelves: other books of its book series and by its first author. */
+export interface BookShelvesView {
+	series?: BookShelf;
+	author?: BookShelf;
+	library_only?: boolean;
+}
+
+export interface BookShelf {
+	name: string;
+	books: { id: string; name: string; year?: number; position?: string; poster?: string; title_id?: number; forms: { format: BookForm; here: boolean }[] }[];
+}

@@ -50,6 +50,7 @@
 	"mediafiles.kind.movie": "movie",
 	"mediafiles.kind.show": "show",
 	"mediafiles.kind.artist": "artist",
+	"mediafiles.kind.book": "book",
 	"mediafiles.dialogs.remove": "Remove {word}?",
 	"mediafiles.dialogs.leavesOne": "It leaves the Library. Files stay on disk unless you tick Also delete files.",
 	"mediafiles.dialogs.leavesMany": "All {n} leave the Library. Files stay on disk unless you tick Also delete files.",

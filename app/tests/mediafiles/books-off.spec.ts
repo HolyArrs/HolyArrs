@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { owner, signIn } from '../helpers/helpers.ts';
+import { ensureInLibrary, openLibraryTab, openOwnTab, owner, signIn } from '../helpers/helpers.ts';
 import { api } from '../helpers/api.ts';
 import { tmp } from '../helpers/data-folder.ts';
 
@@ -53,3 +53,33 @@ for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
 		await page.context().close();
 	});
 }
+
+// The page of a movie shares its parts with the page of a book, and shows none of a book's.
+test('without the books switch a movie page is as before and the routes of books answer nothing', async ({ browser }) => {
+	test.setTimeout(120_000);
+	await ensureInLibrary(browser, 'imdb:tt9000030', 'Quiet Orchard');
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+	await signIn(page, owner());
+	const call = await api(page);
+	const { titles } = (await (await call('GET', '/titles?grid=1&kind=movie')).json()) as { titles: { id: number; name: string }[] };
+	const id = titles.find((t) => t.name === 'Quiet Orchard')!.id;
+	const asked: string[] = [];
+	page.on('request', (r) => { if (/\/api\/.*\/book/.test(r.url())) asked.push(r.url()); });
+	await page.goto(`/library/${id}`);
+	await expect(page.getByTestId('own-tabs').getByRole('tab')).toHaveCount(4);
+	await openLibraryTab(page);
+	await expect(page.getByTestId('lib-pane').getByRole('button', { name: 'Pick a copy' })).toBeVisible();
+	await openOwnTab(page, 'Settings');
+	const settings = page.getByTestId('settings-pane');
+	for (const row of ['quality-row', 'subtitles-row']) await expect(settings.getByTestId(row)).toBeVisible();
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook|narrat/i);
+	await settings.getByRole('button', { name: 'Delete movie' }).click();
+	await expect(page.getByTestId('delete-sheet').getByRole('switch')).toHaveCount(2);
+	expect(asked).toEqual([]);
+	for (const path of [`/titles/${id}/book`, `/titles/${id}/book/shelves`, '/books/lookup?term=lamp']) {
+		const r = await call('GET', path);
+		expect(r.status(), path).toBe(404);
+		expect(await r.text()).not.toMatch(/book/i);
+	}
+	await page.context().close();
+});

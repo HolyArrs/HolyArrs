@@ -302,6 +302,7 @@ export type { BulkRemove, RelinkCopy, RelinkResult } from './bulk.ts';
 export { eachTitle, bulkReport, refreshTitle, relinkReport, applyMusicDefaults } from './library-actions.ts';
 export { default as LibraryBookChips } from './LibraryBookChips.svelte';
 export { default as LibraryCards } from './LibraryCards.svelte';
+export { authorNames, bookForms, bookLength, booksetText } from './book-shelf.ts';
 export { canRemove, removeCopy, removeQuestion, stopItems } from './version-stop.ts';
 export { createLibraryMarks, rememberMine, remembersMine } from './my-stuff.svelte.ts';
 export { MoviePages, movieGridQuery, type MovieSelection } from './movie-pages.svelte.ts';

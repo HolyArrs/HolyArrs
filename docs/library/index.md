@@ -53,6 +53,22 @@ In **Sort and filter**:
 
 The search box on the page finds titles, authors and series, with or without accents.
 
+### A book's page
+
+Pick a book to open its page. It has the same tabs as a movie's page.
+
+- **Overview** shows who wrote the book, which series it is part of, who reads the audiobook, and the other books of that series and by that author. A check means every form you keep is in your Library, a dash means one of them is. Open a book from there.
+- **Library** shows the ebook and the audiobook side by side: the length or format, the size, who reads it, and its files. An audiobook in many files lists its parts in order, and says when one is missing or when their order is not certain.
+- **History** and **Settings** are for people who manage the Library.
+
+Under **Versions** on the **Library** tab you choose which copies the book has:
+
+- **Add** adds the form that is missing, or one more edition or narration, such as a full cast recording beside the one you have.
+- **Change** picks another edition or narration, or takes any. A file that is already there stays.
+- The menu of a copy stops it, deletes its files, or removes it from the book. The other copies stay. A book's only copy can't be removed: delete the book instead.
+
+To delete the whole book, open **Settings** and click **Delete book**. If HolyArrs took it for the wrong book, click **More**, then **Change match**, and look the right one up by title and author or by ISBN.
+
 HolyArrs can't search for books, rename them or add them from **Search** yet. Kids do not see books, because books have no age rating.
 
 ## Opening a title

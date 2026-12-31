@@ -59,6 +59,7 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import Icon, { type IconName } from './Icon.svelte';
+	import ArtPlaceholder from './ArtPlaceholder.svelte';
 	import StatusPill, { type StatusKind } from './StatusPill.svelte';
 	import Billboard from './Billboard.svelte';
 	import ActionButton from './ActionButton.svelte';
@@ -96,6 +97,8 @@
 		crumbIcon = 'film',
 		vtName,
 		square = false,
+		tall = false,
+		authors = '',
 		cover,
 		settled = true,
 		byline,
@@ -126,6 +129,10 @@
 		crumbIcon?: IconName;
 		vtName?: string;
 		square?: boolean;
+		/** The cover is a book's, upright beside the name. */
+		tall?: boolean;
+		/** A book's authors, under its name. */
+		authors?: string;
 		cover?: string | null;
 		settled?: boolean;
 		byline?: Snippet;
@@ -144,6 +151,7 @@
 	let darkLogo = $state(false);
 	let wideLogo = $state(false);
 	let posterFailed = $state(false);
+	let coverFailed = $state('');
 	let wiki = $state<WikiFacts>({ badges: [], awards: [], bio: null });
 	let extras = $state<Extras>({ backgrounds: [], scores: [] });
 	let fanartLogoFailed = $state(false);
@@ -274,18 +282,21 @@
 </script>
 
 <!-- description and byline sit under the banner, outside the art -->
-<div class="ui-thero" class:square>
+<div class="ui-thero" class:square class:tall={tall && !minimalLook()}>
 	<Billboard label={title} testid="title-hero" {kind} {tmdb} {title} {videos} {pictures} {vtName} {settled} once position="70% 30%" onpictureerror={() => (backdropFailed = true)} art={stand ? standArt : undefined} {thumb} thumbSquare={square || !!cover}>
 		{#snippet heading()}
-			{#if cover && !minimalLook()}
+			{#if tall && !minimalLook()}
+				<span class="cover tall" use:viewTransitionName={vtName}>{#if cover && coverFailed !== cover}<img src={cover} alt="" decoding="async" onerror={() => (coverFailed = cover ?? '')} />{:else}<ArtPlaceholder name={title} shape="poster" />{/if}</span>
+			{:else if cover && !minimalLook()}
 				<img class="cover" src={cover} alt="" decoding="async" use:viewTransitionName={vtName} />
 			{/if}
 			{#if shownLogo}
 				<h1 class="bb-logo" class:wide={wideLogo} class:dark={darkLogo}><img src={shownLogo} alt={title} onload={(e) => { const i = e.currentTarget as HTMLImageElement; wideLogo = i.naturalHeight > 0 && i.naturalWidth / i.naturalHeight > 6; checkLogo(i.src); }} onerror={() => (logo && shownLogo === proxied(logo) ? (logoFailed = true) : (fanartLogoFailed = true))} /></h1>
 			{:else}
-				<h1 class="bb-name" class:short={!!cover}>{title}</h1>
+				<h1 class="bb-name" class:short={!!cover || tall} class:long={tall && title.length > 80}>{#if tall}<bdi>{title}</bdi>{:else}{title}{/if}</h1>
 			{/if}
 			{#if originalName}<p class="hero-original" data-testid="hero-original" dir="auto">{t('mediafiles.ownTitle.original', { name: originalName })}</p>{/if}
+			{#if authors}<p class="hero-by" data-testid="hero-authors"><bdi>{authors}</bdi></p>{/if}
 			{#if tagline}<p class="hero-tagline" data-testid="hero-tagline" dir="auto">{tagline}</p>{/if}
 		{/snippet}
 		{#snippet meta()}
@@ -323,6 +334,25 @@
 	.bd.square { object-position: center 35%; }
 	.bd.blur { filter: blur(40px) saturate(1.3) brightness(.6); transform: scale(1.2); }
 	.cover { display: block; width: clamp(120px, 14vw, 220px); aspect-ratio: 1; object-fit: cover; border-radius: var(--r-card); box-shadow: 0 12px 40px color-mix(in srgb, var(--shade, #000) 50%, transparent); margin-bottom: 12px; }
+	/* A book: its upright cover stands beside the name, and the banner is only as tall as the cover. */
+	.cover.tall { --pad: clamp(20px, 2.4vw, 36px); position: absolute; inset-inline-start: var(--pad); bottom: var(--pad); width: 176px; aspect-ratio: 2 / 3; margin: 0; overflow: hidden; background: var(--surface-2); }
+	.cover.tall img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.ui-thero.tall :global(.ui-billboard) { min-height: 0; }
+	.ui-thero.tall :global(.ui-billboard .content) { --title-h: 0px; --pad: clamp(20px, 2.4vw, 36px); width: auto; max-width: 980px; min-height: calc(264px + 2 * var(--pad)); box-sizing: border-box; justify-content: flex-end; padding: var(--pad); padding-inline-start: calc(var(--pad) + 204px); gap: 16px; }
+	.ui-thero.tall :global(.heading .bb-name) { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.06; }
+	/* A right-to-left title starts where the authors under it do. */
+	.ui-thero.tall bdi { text-align: -webkit-match-parent; text-align: match-parent; }
+	/* A title of several lines stays readable without filling the screen; the authors in full are under Written by. */
+	.ui-thero.tall :global(.heading .bb-name.long) { font-size: clamp(20px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; }
+	.hero-by { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 8px 0 0; font: 600 17px/1.3 var(--font-ui); color: rgb(255 255 255 / 85%); overflow-wrap: anywhere; text-shadow: 0 1px 3px rgb(0 0 0 / 55%); }
+	@media (max-width: 767px) {
+		.cover.tall { inset-inline-start: 0; bottom: 0; width: 104px; }
+		.ui-thero.tall :global(.ui-billboard .content) { min-height: 0; padding: 20px var(--gutter); }
+		.ui-thero.tall :global(.heading) { position: relative; min-height: 156px; box-sizing: border-box; padding-inline-start: 120px; display: flex; flex-direction: column; justify-content: flex-end; }
+		.ui-thero.tall :global(.heading .bb-name) { font-size: clamp(22px, 6.4vw, 28px); }
+		.ui-thero.tall :global(.heading .bb-name.long) { font-size: 17px; }
+		.hero-by { font-size: 15px; }
+	}
 	.ui-thero :global(.bb-name.short) { min-height: 0; }
 	/* lifts the hero above later sections while a popover is open */
 	.ui-thero:has(:global(.ui-pop > .panel)) { position: relative; z-index: 10; }

@@ -528,7 +528,7 @@ export function deletedFilesNote(p: RemovePlan): string {
 }
 
 // Lists, in plain words, what a delete will do.
-export function deleteSummary(p: RemovePlan, kind: 'movie' | 'show' | 'artist' = 'movie'): string[] {
+export function deleteSummary(p: RemovePlan, kind: 'movie' | 'show' | 'artist' | 'book' = 'movie'): string[] {
 	const out: string[] = [];
 	if (p.scope === 'album' || p.scope === 'tracks') {
 		const n = p.tracks?.length ?? 0;
