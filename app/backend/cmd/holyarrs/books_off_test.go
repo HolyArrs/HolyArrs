@@ -150,6 +150,19 @@ func (e *booksEnv) others(version int64) (out []string) {
 	return out
 }
 
+// addPart writes one more part of a copy whose first File is there.
+func (e *booksEnv) addPart(tx *sql.Tx, slot, version, first int64, rel, root string) (int64, error) {
+	if err := os.WriteFile(filepath.Join(root, rel), []byte(rel), 0o644); err != nil {
+		return 0, err
+	}
+	res, err := tx.Exec("INSERT INTO files"+meta+"slot_ids, version_id, parent_file_id, relative_path, size, added_at, origin, placed_by) "+vals+"?, ?, ?, ?, 777, '2026-01-01T00:00:00Z', 'imported', 'hardlink')",
+		fmt.Sprintf("[%d]", slot), version, first, rel)
+	if err != nil {
+		return 0, err
+	}
+	return res.LastInsertId()
+}
+
 // writeBooks adds books with files, a download, jobs and history, and deletes
 // two of them, one so long ago that its files are gone for good, as a person
 // with the switch on would.
@@ -209,6 +222,9 @@ func (e *booksEnv) writeBooks() (id int64) {
 			}
 			file, _ := res.LastInsertId()
 			if _, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", file, c.slot); err != nil {
+				return err
+			}
+			if _, err := e.addPart(tx, c.slot, c.version, file, c.folder+"/Zephyrine part 2.bin", e.root); err != nil {
 				return err
 			}
 			if _, err := tx.Exec("INSERT INTO files"+meta+"slot_ids, version_id, relative_path, size, added_at, origin, placed_by, leftover_reason) "+vals+"'[]', ?, ?, 777, '2026-01-01T00:00:00Z', 'found', 'none', 'not_matched')", c.version, c.folder+"/Zephyrine extra.bin"); err != nil {
@@ -291,7 +307,7 @@ func (e *booksEnv) leaveTraces() (downloads, releases []int64) {
 	if err := json.Unmarshal(do(201, "POST", "/api/v1/books", fmt.Sprintf(`{"id":"holyarrs:bk-5","library_folder_id":%[1]d,"forms":[{"format":"ebook","library_folder_id":%[1]d},{"format":"audiobook","library_folder_id":%[1]d}]}`, folder.ID)), &got); err != nil {
 		e.t.Fatal(err)
 	}
-	var audiobook, file int64
+	var audiobook, file, part int64
 	err := e.store.Write(e.t.Context(), func(tx *sql.Tx) error {
 		for _, format := range []string{"ebook", "audiobook"} {
 			var version, slot, in int64
@@ -331,6 +347,9 @@ func (e *booksEnv) leaveTraces() (downloads, releases []int64) {
 				return err
 			}
 			file, _ = res.LastInsertId()
+			if part, err = e.addPart(tx, slot, version, file, dir+"/Zephyrine mole 2.bin", root); err != nil {
+				return err
+			}
 			if _, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", file, slot); err != nil {
 				return err
 			}
@@ -342,7 +361,7 @@ func (e *booksEnv) leaveTraces() (downloads, releases []int64) {
 	}
 	do(204, "DELETE", fmt.Sprintf("/api/v1/titles/%d/versions/%d", got.Title.ID, audiobook), "")
 	do(200, "POST", fmt.Sprintf("/api/v1/titles/%d/delete", got.Title.ID), `{"delete_files":true,"apply":true}`)
-	do(200, "POST", "/api/v1/holding/delete", fmt.Sprintf(`{"ids":[%d]}`, file))
+	do(200, "POST", "/api/v1/holding/delete", fmt.Sprintf(`{"ids":[%d,%d]}`, file, part))
 	do(204, "DELETE", fmt.Sprintf("/api/v1/library-folders/%d", folder.ID), "")
 	return downloads, releases
 }
@@ -495,10 +514,11 @@ func (e *booksEnv) asOff(book int64) {
 	}
 }
 
+// heldIDs names a held file that is a part, not the first of its copy.
 func (e *booksEnv) heldIDs() string {
 	e.t.Helper()
 	var id int64
-	if err := e.store.Read().QueryRow("SELECT id FROM files WHERE state = 'gone' LIMIT 1").Scan(&id); err != nil {
+	if err := e.store.Read().QueryRow("SELECT id FROM files WHERE state = 'gone' AND parent_file_id IS NOT NULL LIMIT 1").Scan(&id); err != nil {
 		e.t.Fatal("held files", err)
 	}
 	return fmt.Sprintf(`{"ids":[%d]}`, id)

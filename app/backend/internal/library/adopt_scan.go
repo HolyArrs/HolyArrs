@@ -516,7 +516,7 @@ func (s *Service) setFileState(ctx context.Context, f mediafiles.File, to string
 	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE files SET state = ?, checked_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
 			to, database.FormatTime(s.now()), database.FormatTime(s.now()), ActorText(by), f.ID)
-		return err
+		return errors.Join(err, mediafiles.SetBookFirstFileTx(ctx, tx, f.VersionID))
 	}); err != nil {
 		return err
 	}

@@ -33,6 +33,9 @@ type HeldFile struct {
 	ExpiresAt    *time.Time `json:"expires_at,omitempty"`  // nil: kept until emptied by hand
 	Replaced     bool       `json:"replaced,omitempty"`    // an upgrade put a better copy in its place
 	ReplacedBy   string     `json:"replaced_by,omitempty"` // the better copy's path, when known
+	// Copy is the same for the files of one copy of a book that were deleted
+	// on one day; empty for the other kinds, where each file is a copy.
+	Copy string `json:"copy,omitempty"`
 }
 
 // RestoreResult says what a restore did with one File.
@@ -61,6 +64,7 @@ type heldRow struct {
 	root, state string
 	lfID        int64 // the Library folder it waits in
 	lfKind      string
+	versionID   int64
 	slots       []int64
 	kept        bool  // HolyArrs deleted it on its own, and its title has Keep
 	newID       int64 // the copy an upgrade put in its place (0: none known)
@@ -75,7 +79,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		return nil, err
 	}
 	prefix := importer.HoldingDir + "/"
-	rows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.relative_path, f.size, f.updated_at, f.slot_ids, f.hold_unresolved, lf.path, lf.label, lf.id, lf.kind, t.id, t.name, t.kind, t.state
+	rows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.relative_path, f.size, f.updated_at, f.slot_ids, f.hold_unresolved, lf.path, lf.label, lf.id, lf.kind, t.id, t.name, t.kind, t.state, v.id
 		FROM files f JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id JOIN titles t ON t.id = v.title_id
 		WHERE f.state IN ('gone', 'replaced') AND substr(f.relative_path, 1, ?) = ? AND (? = 0 OR f.id = ?) AND (? = 0 OR t.id = ?) AND `+mediafiles.ShownTitlesSQL("t")+` ORDER BY f.updated_at DESC, f.id DESC`,
 		len(prefix), prefix, id, id, titleID, titleID)
@@ -91,7 +95,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 		var h heldRow
 		var at, slots, fstate string
 		var unresolved bool
-		if err := rows.Scan(&h.ID, &fstate, &h.HeldPath, &h.Size, &at, &slots, &unresolved, &h.root, &h.Folder, &h.lfID, &h.lfKind, &h.TitleID, &h.Title, &h.Kind, &h.state); err != nil {
+		if err := rows.Scan(&h.ID, &fstate, &h.HeldPath, &h.Size, &at, &slots, &unresolved, &h.root, &h.Folder, &h.lfID, &h.lfKind, &h.TitleID, &h.Title, &h.Kind, &h.state, &h.versionID); err != nil {
 			return nil, err
 		}
 		day, rest, ok := strings.Cut(strings.TrimPrefix(h.HeldPath, prefix), "/")
@@ -110,6 +114,9 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			continue // emptied already, or a folder
 		}
 		h.Path = rest
+		if h.Kind == "book" {
+			h.Copy = strconv.FormatInt(h.versionID, 10) + " " + day
+		}
 		h.Replaced = fstate == "replaced"
 		h.TitleDeleted = h.state == "removed"
 		h.DeletedAt, _ = time.Parse(database.TimeLayout, at)
@@ -553,6 +560,10 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 					return err
 				}
 			}
+		}
+		// One part of an audiobook is back: the Slot goes by the first there is.
+		if err := mediafiles.SetBookFirstFileTx(ctx, tx, h.versionID); err != nil {
+			return err
 		}
 		// A found file that fills a Slot now is no leftover any more.
 		return mediafiles.AdoptFilledNotesTx(ctx, tx, h.lfID, h.TitleID, s.now(), by)

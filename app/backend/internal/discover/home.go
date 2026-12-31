@@ -252,7 +252,9 @@ func homeLibraryCountsWithNextAir(ctx context.Context, db *sql.DB, where string,
 			COALESCE(sum((s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND (i.kind != 'episode' OR i.air_date <= ?)) OR s.state IN ('searching', 'held', 'failed', 'needs_a_decision', 'rejected')), 0),
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
 			-- A file that covers several episodes is one file: its size is added once, on its first slot.
-			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN gi i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND s2.state IN ('in_library', 'better_wanted')) THEN f.size END), 0),
+			-- A book's Slot names one of its files; the sizes of the others go with it.
+			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN gi i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND s2.state IN ('in_library', 'better_wanted'))
+				THEN f.size + CASE WHEN i.kind = 'book' THEN `+mediafiles.ChildrenSizeSQL("f")+` ELSE 0 END END), 0),
 			COALESCE(sum(s.state = 'better_wanted'), 0),
 			COALESCE(min(CASE WHEN s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND i.kind = 'episode' AND i.air_date > ? THEN i.air_date END), '')
 		FROM titles t
