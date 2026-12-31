@@ -649,9 +649,9 @@
 	.body { overflow-anchor: none; }
 	.row.head { min-height: 40px; border-bottom: 1px solid var(--line); }
 	/* The headings stay under the toolbar while the list scrolls. A theme's sheet can be see-through, so the page colour lies under it and no row shows through. */
-	.lh, .row.head { position: sticky; top: var(--topbar); z-index: 4; background: linear-gradient(var(--head-bg), var(--head-bg)), var(--bg); --head-bg: color-mix(in srgb, var(--text) 3%, var(--sheet-a)); }
+	.lh, .row.head { position: sticky; top: var(--library-bar, var(--topbar)); z-index: 4; background: linear-gradient(var(--head-bg), var(--head-bg)), var(--bg); --head-bg: color-mix(in srgb, var(--text) 3%, var(--sheet-a)); }
 	@media (max-width: 767px) { .lh, .row.head { top: 0; } } /* The phone toolbar scrolls away. */
-	.rows.headed::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: var(--edge); pointer-events: none; } /* The sheet's edge, over the solid headings. */
+	.rows.headed { box-shadow: var(--drop); } .rows.headed::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: var(--edge); pointer-events: none; } /* The sheet's edge, over the solid headings. */
 	/* Sentence case, like Downloads' column headings. A long translated heading wraps inside its column and hyphenates a too-long word. */
 	.h { color: color-mix(in srgb, var(--text) 78%, transparent); font: 600 12px/1.1 var(--font-ui); text-align: left; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
 	.h.more { position: absolute; right: 6px; top: 50%; translate: 0 -50%; padding: 3px 5px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 8%, transparent); letter-spacing: 0; cursor: help; }
@@ -662,7 +662,7 @@
 	.sort[aria-pressed='true'], .sort:hover { color: var(--text); }
 	.sort:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
 	.dir { color: var(--accent); }
-	.rows > .body :global(:is(a, button, input)) { scroll-margin-top: 48px; } /* A control reached by keyboard stops below the headings. */
+	.rows > .body :global(:is(a, button, input)) { scroll-margin-top: calc(48px + var(--library-bar, var(--topbar)) - var(--topbar)); } /* A control reached by keyboard stops below the headings. */
 	.entry { position: relative; outline: none; cursor: pointer; scroll-margin-top: 84px; transition: background var(--dur-fast) var(--ease-out); }
 	:global(.library.selecting) .entry, :global(.library.selecting) .grid > li { scroll-margin-bottom: 120px; }
 	/* Every row carries its top line, so a row's height never changes when the virtual window drops the row above it (that would nudge the list 1px). */

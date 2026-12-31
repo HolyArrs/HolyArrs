@@ -51,6 +51,21 @@ test('the column headings stay under the toolbar while a list scrolls, and still
 	await expect(page).toHaveURL(/dir=desc/);
 });
 
+test('the headings stay below a toolbar that takes two rows', async ({ page }) => {
+	await signIn(page, owner());
+	await serve(page);
+	await page.route('**/api/v1/library/leaving-soon', (route) => route.fulfill({ json: { titles: [{ id: 1 }] } }));
+	for (const [width, view] of [[820, 'table'], [1194, 'rows'], [1194, 'table']] as const) {
+		await page.setViewportSize({ width, height: 800 });
+		await page.goto(`/library?kind=movie&layout=${view}&sort=name`);
+		await expect(page.getByTestId('library-leaving-top')).toBeVisible();
+		await expect(page.locator('.library .entry').first()).toBeVisible();
+		if (width === 820) expect((await page.locator('.library [role="toolbar"]').first().boundingBox())!.height).toBeGreaterThan(100);
+		await page.evaluate(() => window.scrollTo(0, 2500));
+		await expect.poll(() => headings(page), { message: `${view} at ${width}` }).toEqual(inPlace);
+	}
+});
+
 test('a row or a control reached by keyboard is not left behind the headings', async ({ page }) => {
 	await signIn(page, owner());
 	await serve(page);
