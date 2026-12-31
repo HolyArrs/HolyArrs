@@ -12,8 +12,9 @@ import (
 
 // groupSeasons summarises a show's seasons by its chosen episode order.
 // Episodes the order leaves out are not counted in any season; specials
-// keep their own season. A season keeps the name and Keep up to date
-// switch of the stored season with the same number, when there is one.
+// keep their own season. A season keeps the name of the stored season
+// with the same number, when there is one. Keep up to date follows this
+// order season's own episodes: one stored season can hold many of them.
 func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now time.Time, parts []mediafiles.Part) ([]SeasonSummary, error) {
 	rows, err := library.OrderEpisodeRows(ctx, db, titleID)
 	if err != nil {
@@ -36,7 +37,7 @@ func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now ti
 		}
 		ss := SeasonSummary{Number: n, Name: "Season " + strconv.Itoa(n), KeepUpToDate: keep}
 		if p, ok := byNumber[n]; ok {
-			ss.Name, ss.OtherNames, ss.KeepUpToDate, ss.Dropped = p.Name, p.OtherNames, p.KeepUpToDate, p.DroppedAt != nil
+			ss.Name, ss.OtherNames, ss.Dropped = p.Name, p.OtherNames, p.DroppedAt != nil
 		}
 		index[n] = len(out)
 		out = append(out, ss)
@@ -58,6 +59,9 @@ func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now ti
 		out[idx].tally(r.AirDate, r.AirDay, r.Keep, r.State, r.HasFile, now)
 		out[idx].countGone(r.FileGone, r.Keep, r.State)
 		out[idx].Issues = addStatusIssue(out[idx].Issues, r.State, r.Reason)
+		if r.Keep {
+			out[idx].KeepUpToDate = true
+		}
 	}
 	return out, nil
 }

@@ -137,6 +137,37 @@ func (h *SearchHandlers) Search(w http.ResponseWriter, r *http.Request, t mediaf
 			}
 		}
 	case in.Season != nil:
+		grouped := t.EpisodeGroupID != nil && *t.EpisodeGroupID != ""
+		if grouped {
+			// The page's season is the order's, which may be only some of
+			// a stored TMDB season. Search those episodes, not the stored season.
+			its, err := mediafiles.OrderSeasonItems(ctx, db, t.ID, *in.Season, true)
+			if err != nil {
+				webserver.Internal(w, "shows", err)
+				return
+			}
+			if len(its) == 0 {
+				webserver.Fail(w, http.StatusNotFound, "no such season")
+				return
+			}
+			for _, it := range its {
+				slots, err := mediafiles.SlotsOfItem(ctx, db, it.ID)
+				if err != nil {
+					webserver.Internal(w, "shows", err)
+					return
+				}
+				for _, sl := range slots {
+					if !verOK(sl.VersionID) || retried[sl.ID] {
+						continue
+					}
+					if err := episode(sl.ID); err != nil {
+						webserver.Internal(w, "shows", err)
+						return
+					}
+				}
+			}
+			break
+		}
 		partID, err := mediafiles.SeasonPartID(ctx, db, t.ID, *in.Season)
 		if err != nil {
 			webserver.Fail(w, http.StatusNotFound, "no such season")

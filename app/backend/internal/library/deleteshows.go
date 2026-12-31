@@ -110,14 +110,20 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 			return RemovePlan{}, t, nil, ErrNoSuchTrack
 		}
 	case sc.Season != nil:
-		var n int
-		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?", t.ID, *sc.Season).Scan(&n); err != nil {
-			return RemovePlan{}, t, nil, err
+		grouped := t.EpisodeGroupID != nil && *t.EpisodeGroupID != ""
+		if !grouped {
+			var n int
+			if err := db.QueryRowContext(ctx, "SELECT count(*) FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?", t.ID, *sc.Season).Scan(&n); err != nil {
+				return RemovePlan{}, t, nil, err
+			}
+			if n == 0 {
+				return RemovePlan{}, t, nil, ErrNoSuchSeason
+			}
 		}
-		if n == 0 {
+		items, err = mediafiles.OrderSeasonItems(ctx, db, t.ID, *sc.Season, grouped)
+		if err == nil && grouped && len(items) == 0 {
 			return RemovePlan{}, t, nil, ErrNoSuchSeason
 		}
-		items, err = database.Select[mediafiles.Item](ctx, db, "items", "title_id = ? AND kind = 'episode' AND json_extract(numbers, '$.season') = ? ORDER BY id", t.ID, *sc.Season)
 	case len(sc.EpisodeIDs) > 0:
 		args := []any{t.ID}
 		for _, id := range sc.EpisodeIDs {
@@ -400,7 +406,16 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 			}
 		}
 		if sc.Season != nil {
-			if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND number = ?",
+			grouped := t.EpisodeGroupID != nil && *t.EpisodeGroupID != ""
+			if grouped {
+				// One stored season can hold many order seasons: turn a
+				// stored season off only when none of its episodes stay kept.
+				if _, err := tx.Exec(`UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND keep_up_to_date = 1
+					AND NOT EXISTS (SELECT 1 FROM items WHERE part_id = parts.id AND kind = 'episode' AND keep_up_to_date = 1)`,
+					ts, who, t.ID); err != nil {
+					return err
+				}
+			} else if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND number = ?",
 				ts, who, t.ID, *sc.Season); err != nil {
 				return err
 			}
