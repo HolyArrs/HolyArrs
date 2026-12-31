@@ -48,6 +48,10 @@ export interface ActiveJob {
 	queued_at: string;
 	started_at?: string;
 	by_person: boolean;
+	// What the job works on; left out for other jobs and once the title is gone.
+	title_name?: string;
+	episode?: string;
+	album?: string;
 }
 
 export interface Health {

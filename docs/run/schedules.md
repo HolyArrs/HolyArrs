@@ -32,6 +32,12 @@ If the network, VPN or Prowlarr is not up yet, searches and the movie, show and 
 - Its state: Waiting, Queued, Running, Turned off, Part is off or Safe mode.
 - A link to another settings page that also sets it.
 
+## See what is running
+
+**Status > Jobs** draws the running jobs under **Today**. Select one to read its name and how far it is. A search starts with the title it looks for, with the season, episode or album. The next five jobs in line are listed under **Waiting**.
+
+The log names the title too, on the lines of a job that took 20 seconds or more. Set **Log level** to **Verbose** on **Status > Logs** to see a line for every job.
+
 ## Choices
 
 ### Default ranges

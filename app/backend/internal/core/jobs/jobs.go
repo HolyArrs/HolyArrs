@@ -54,6 +54,9 @@ type Options struct {
 	PollInterval time.Duration // default 1s; a read, never a write
 	// OnChange is told about every state or progress change (for the live stream).
 	OnChange func(Job)
+	// About names what a Job works on, for its log lines; "" when it has no
+	// name. This package knows no Titles, so the app fills it in.
+	About func(context.Context, Job) string
 }
 
 // Gate holds Jobs back while the part they belong to is off (see
@@ -574,7 +577,8 @@ func (q *Queue) run(ctx context.Context, j Job) {
 	}()
 
 	r := &Run{Job: j, q: q, prepared: prepared, app: ctx, ctx: runCtx}
-	logs.Verbosef("job %s #%d: started (try %d)", j.Kind, j.ID, j.Attempt)
+	about := q.about(runCtx, j)
+	logs.Verbosef("job %s #%d%s: started (try %d)", j.Kind, j.ID, about, j.Attempt)
 	began := time.Now()
 	var err error
 	code := "failed"
@@ -592,10 +596,23 @@ func (q *Queue) run(ctx context.Context, j Job) {
 	}
 	cancelled := runCtx.Err() != nil && err != nil
 	if took := time.Since(began); took >= slowPass {
-		slowJobLog("job %s #%d took %s", j.Kind, j.ID, took.Round(time.Second))
+		slowJobLog("job %s #%d%s took %s", j.Kind, j.ID, about, took.Round(time.Second))
 	}
-	logs.Verbosef("job %s #%d: finished (ok %t, cancelled %t)", j.Kind, j.ID, err == nil, cancelled)
+	logs.Verbosef("job %s #%d%s: finished (ok %t, cancelled %t)", j.Kind, j.ID, about, err == nil, cancelled)
 	q.end(r, j, err, code, cancelled)
+}
+
+// about is what a Job works on as its log lines show it, read once before the
+// run so a Title deleted meanwhile is still named.
+func (q *Queue) about(ctx context.Context, j Job) string {
+	if q.opt.About == nil || j.Subject == nil {
+		return ""
+	}
+	name := q.opt.About(ctx, j)
+	if name == "" {
+		return ""
+	}
+	return fmt.Sprintf(" (%q)", name)
 }
 
 // slowJobLog writes the line for a Job that ran past slowPass, the same

@@ -22,6 +22,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -182,7 +183,18 @@ func (a *handlers) settingsLog() *health.SettingsLog {
 
 // scheduleHandlers build the health module's Schedules routes.
 func (a *handlers) scheduleHandlers() *health.ScheduleHandlers {
-	return &health.ScheduleHandlers{Store: a.s.Store, Queue: a.s.Queue, States: a.s.States, Parts: a.s.Parts, SafeMode: a.s.SafeMode}
+	return &health.ScheduleHandlers{Store: a.s.Store, Queue: a.s.Queue, States: a.s.States, Parts: a.s.Parts, SafeMode: a.s.SafeMode, Metadata: a.s.Metadata}
+}
+
+// jobAbout names what a Job works on, for the queue's log lines.
+func jobAbout(s *database.Store) func(context.Context, domain.Job) string {
+	return func(ctx context.Context, j domain.Job) string {
+		names, err := mediafiles.SubjectNames(ctx, s.Read(), []domain.Subject{*j.Subject})
+		if err != nil {
+			return ""
+		}
+		return names[*j.Subject].String()
+	}
 }
 
 // appHandlers build the storage, About, log and support bundle routes (health).

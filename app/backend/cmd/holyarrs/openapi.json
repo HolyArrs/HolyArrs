@@ -20198,7 +20198,7 @@
     },
     "/api/v1/jobs/active": {
       "get": {
-        "description": "The Jobs running or waiting right now, running first, then by place in line: id, kind, label, state (running or queued), progress 0 to 1, a short note on what the Job is doing, queued_at, started_at and by_person (a Run now rather than the clock). For the Status page's live board.",
+        "description": "The Jobs running or waiting right now, running first, then by place in line: id, kind, label, state (running or queued), progress 0 to 1, a short note on what the Job is doing, queued_at, started_at and by_person (a Run now rather than the clock). A Job that works on one title, such as a search, also has title_name, with episode (S02E03, or S02 for a season) or album. At most 50 are listed; waiting counts every Job that waits. For the Status page's live board.",
         "operationId": "listActiveJobs",
         "responses": {
           "200": {

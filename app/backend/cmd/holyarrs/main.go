@@ -287,7 +287,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	q := jobs.New(s, jobs.Options{Pools: pools, OnChange: func(j domain.Job) {
 		hub.Publish("job", map[string]any{"id": j.ID, "kind": j.Kind, "state": j.State, "progress": j.Progress})
-	}})
+	}, About: jobAbout(s)})
 	// Jobs of a part that is off wait in the queue.
 	q.SetGate(pc)
 	pc.Jobs = q

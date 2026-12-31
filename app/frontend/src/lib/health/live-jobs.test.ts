@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LiveJobs } from './live-jobs.svelte.ts';
+import type { ActiveJob } from './types.ts';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 
 const start = { value: lang.value, words: lang.words };
@@ -28,5 +29,14 @@ describe('job names', () => {
 		expect(lj.nameOf('feed_check')).toBe(de['server.health.feed-check']);
 		expect(lj.nameOf('migrate_move')).toBe(de['core.settings.move.label']);
 		expect(lj.nameOf('feed_check')).not.toBe('Feed check');
+	});
+
+	it('puts the title of a search first, with its season, episode or album', () => {
+		const lj = new LiveJobs();
+		const job: ActiveJob = { id: 1, kind: 'search_slot', label: 'search slot', state: 'running', progress: 0, queued_at: '', by_person: false };
+		expect(lj.jobName({ ...job, title_name: 'Copper Valley' })).toBe('Copper Valley \u00b7 search slot');
+		expect(lj.jobName({ ...job, title_name: 'Low Tide', episode: 'S02E03' })).toBe('Low Tide S02E03 \u00b7 search slot');
+		expect(lj.jobName({ ...job, kind: 'search_album', title_name: 'The Harbours', album: 'Atlas' })).toBe('The Harbours \u00b7 Atlas \u00b7 search album');
+		expect(lj.jobName(job)).toBe('search slot');
 	});
 });

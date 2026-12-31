@@ -350,7 +350,9 @@ func TestSlowJobNamedInLog(t *testing.T) {
 	t.Cleanup(func() { slowPass, slowJobLog = old, oldLog })
 	s := newStore(t, t.TempDir())
 	defer s.Close()
-	q := New(s, fastOpts())
+	opts := fastOpts()
+	opts.About = func(_ context.Context, j Job) string { return fmt.Sprintf("Title %d S02E03", j.Subject.ID) }
+	q := New(s, opts)
 	ctx := context.Background()
 	q.Handle("quick_check", func(context.Context, *Run) error { return nil })
 	q.Handle("slow_check", func(context.Context, *Run) error { time.Sleep(60 * time.Millisecond); return nil })
@@ -362,9 +364,12 @@ func TestSlowJobNamedInLog(t *testing.T) {
 	defer q.Stop()
 	waitState(t, s, quick, "done")
 	waitState(t, s, slow, "done")
+	named, _, _ := q.Enqueue(ctx, "slow_check", &database.Subject{Type: "slot", ID: 7}, nil, "", me)
+	waitState(t, s, named, "done")
 	mu.Lock()
 	defer mu.Unlock()
-	if len(lines) != 1 || !strings.Contains(lines[0], fmt.Sprintf("job slow_check #%d took", slow)) {
+	if len(lines) != 2 || !strings.Contains(lines[0], fmt.Sprintf("job slow_check #%d took", slow)) ||
+		!strings.Contains(lines[1], fmt.Sprintf(`job slow_check #%d ("Title 7 S02E03") took`, named)) {
 		t.Fatalf("log %q", lines)
 	}
 }
