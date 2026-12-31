@@ -37,6 +37,7 @@ describe('job names', () => {
 		expect(lj.jobName({ ...job, title_name: 'Copper Valley' })).toBe('Copper Valley \u00b7 search slot');
 		expect(lj.jobName({ ...job, title_name: 'Low Tide', episode: 'S02E03' })).toBe('Low Tide S02E03 \u00b7 search slot');
 		expect(lj.jobName({ ...job, kind: 'search_album', title_name: 'The Harbours', album: 'Atlas' })).toBe('The Harbours \u00b7 Atlas \u00b7 search album');
+		expect(lj.jobName({ ...job, title_name: 'Copper Valley', version: '4K' })).toBe('Copper Valley \u00b7 4K \u00b7 search slot');
 		expect(lj.jobName(job)).toBe('search slot');
 	});
 });

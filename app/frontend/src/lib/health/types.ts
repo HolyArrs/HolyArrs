@@ -52,6 +52,8 @@ export interface ActiveJob {
 	title_name?: string;
 	episode?: string;
 	album?: string;
+	// The copy it works on, on a title with more than one.
+	version?: string;
 }
 
 export interface Health {

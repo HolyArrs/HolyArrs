@@ -307,13 +307,19 @@ type ActiveJob struct {
 	TitleName string `json:"title_name,omitempty"`
 	Episode   string `json:"episode,omitempty"`
 	Album     string `json:"album,omitempty"`
+	// Version is the copy it works on, on a Title that has more than one.
+	Version string `json:"version,omitempty"`
 }
 
 // activeJobs lists the Jobs running or waiting right now, running first,
-// then by their place in line, and counts all that wait: the list is cut short.
+// then in the order the queue takes them, and counts all that wait: the list is
+// cut short.
 func (h *ScheduleHandlers) activeJobs(w http.ResponseWriter, r *http.Request) {
+	now := database.FormatTime(time.Now())
 	js, err := database.Select[domain.Job](r.Context(), h.Store.Read(), "jobs",
-		"state IN ('running', 'queued') ORDER BY CASE state WHEN 'running' THEN 0 ELSE 1 END, run_after, id LIMIT 50")
+		`state IN ('running', 'queued') ORDER BY CASE WHEN state = 'running' THEN 0 WHEN run_after <= ? THEN 1 ELSE 2 END,
+			CASE WHEN state = 'queued' AND run_after > ? THEN 0 WHEN priority = 'now' THEN 1 WHEN priority = 'normal' THEN 2 ELSE 3 END, run_after, id LIMIT 50`,
+		now, now)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -345,6 +351,13 @@ func (h *ScheduleHandlers) activeJobs(w http.ResponseWriter, r *http.Request) {
 		if j.Subject != nil {
 			n := names[*j.Subject]
 			v.TitleName, v.Episode, v.Album = n.Title, n.Episode, n.Album
+			if n.Versions > 1 {
+				v.Version = n.Version
+				// A search for a whole Title, season or album keeps its Version in its params.
+				if id, ok := j.Params["version_id"].(float64); ok && v.Version == "" {
+					v.Version = mediafiles.VersionLabel(r.Context(), h.Store.Read(), int64(id))
+				}
+			}
 		}
 		out = append(out, v)
 	}

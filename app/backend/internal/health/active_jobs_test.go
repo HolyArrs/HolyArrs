@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"testing"
 	"time"
 
@@ -77,5 +78,38 @@ func TestActiveJobsNameTheirTitle(t *testing.T) {
 	}
 	if j := got.Jobs[0]; j.ID != running || j.TitleName != "" || j.Episode != "" || j.Label != "search season" {
 		t.Errorf("after the show is deleted: %+v", j)
+	}
+}
+
+// The list follows the queue: what may run now by priority, then what waits for
+// its time.
+func TestActiveJobsInTheOrderTheyRun(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+	srv, s, q := setup(t)
+	var want []int64
+	for i, j := range []struct {
+		priority string
+		in       time.Duration
+	}{{"now", -time.Minute}, {"normal", -time.Hour}, {"idle", -3 * time.Hour}, {"idle", -2 * time.Hour}, {"idle", time.Hour}, {"now", 2 * time.Hour}} {
+		id, _, err := q.EnqueueAt(ctx, "feed_check", &database.Subject{Type: "test", ID: int64(i)}, nil, "", database.System, time.Now().Add(24*time.Hour))
+		if err != nil {
+			t.Fatal(err)
+		}
+		execSQL(t, s, "UPDATE jobs SET priority = ?, run_after = ? WHERE id = ?", j.priority, database.FormatTime(time.Now().Add(j.in)), id)
+		want = append(want, id)
+	}
+	var got struct {
+		Jobs []ActiveJob `json:"jobs"`
+	}
+	if err := json.Unmarshal(do(t, "GET", srv.URL+"/api/v1/jobs/active", "", 200), &got); err != nil {
+		t.Fatal(err)
+	}
+	ids := []int64{}
+	for _, j := range got.Jobs {
+		ids = append(ids, j.ID)
+	}
+	if !slices.Equal(ids, want) {
+		t.Errorf("listed %v, want %v", ids, want)
 	}
 }

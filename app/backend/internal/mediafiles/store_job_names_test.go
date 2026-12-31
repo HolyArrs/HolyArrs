@@ -8,8 +8,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// A Title, a Slot or a Part is named by its Title, with the season, episode or
-// album; one that is gone, and any other subject, is left out.
+// Each subject is named by its Title, with the season, episode or album, and by
+// its Version when the Title has two; one that is gone, and any other subject, is
+// left out.
 func TestSubjectNames(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
@@ -36,13 +37,31 @@ func TestSubjectNames(t *testing.T) {
 		if err := part(&album, artist, "album", "Atlas", nil); err != nil {
 			return err
 		}
+		if _, err := tx.Exec(`INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name)
+			SELECT created_at, created_by, updated_at, updated_by, title_id, '4K', pick_rules_id, library_folder_id, folder_name FROM versions WHERE title_id = ?`, movie); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE files SET slot_ids = (SELECT json_group_array(s.id) FROM slots s WHERE s.version_id = files.version_id)"); err != nil {
+			return err
+		}
 		_, err := tx.Exec(`UPDATE items SET part_id = ?, numbers = '{"season": 2, "episode": 3}' WHERE title_id = ?`, season.ID, show)
 		return err
 	}); err != nil {
 		t.Fatal(err)
 	}
-	want := map[database.Subject]string{slotOf(movie): "Copper Valley", slotOf(show): "Low Tide S02E03", {Type: "title", ID: show}: "Low Tide", season: "Low Tide S02", album: "The Harbours · Atlas"}
-	ask := []database.Subject{{Type: "slot", ID: 9999}, {Type: "part", ID: 9999}, {Type: "title", ID: 9999}, {Type: "file", ID: movie}, slotOf(movie)}
+	fileOf := func(titleID int64) database.Subject {
+		sub := database.Subject{Type: "file"}
+		if err := s.Read().QueryRow("SELECT f.id FROM files f JOIN versions v ON v.id = f.version_id WHERE v.title_id = ?", titleID).Scan(&sub.ID); err != nil {
+			t.Fatal(err)
+		}
+		return sub
+	}
+	var label string
+	if err := s.Read().QueryRow("SELECT v.label FROM slots s JOIN versions v ON v.id = s.version_id WHERE s.id = ?", slotOf(movie).ID).Scan(&label); err != nil {
+		t.Fatal(err)
+	}
+	want := map[database.Subject]string{slotOf(movie): "Copper Valley · " + label, fileOf(movie): "Copper Valley · " + label, fileOf(show): "Low Tide S02E03", slotOf(show): "Low Tide S02E03", {Type: "title", ID: show}: "Low Tide", season: "Low Tide S02", album: "The Harbours · Atlas"}
+	ask := []database.Subject{{Type: "slot", ID: 9999}, {Type: "part", ID: 9999}, {Type: "title", ID: 9999}, {Type: "file", ID: 9999}, {Type: "download", ID: 9999}, {Type: "user", ID: movie}, slotOf(movie)}
 	for sub := range want {
 		ask = append(ask, sub)
 	}

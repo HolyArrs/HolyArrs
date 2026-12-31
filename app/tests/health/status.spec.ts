@@ -68,10 +68,12 @@ for (const width of [1280, 375]) {
 		const chip = page.getByTestId('status-live').getByRole('button', { name: 'Copper Valley \u00b7 search slot, running, 40% done' });
 		await chip.click();
 		await expect(page.getByTestId('status-live').getByText('Copper Valley \u00b7 search slot, running, 40% done')).toBeVisible();
-		const list = page.getByTestId('status-waiting');
-		await expect(list.getByRole('list', { name: 'Waiting' }).getByRole('listitem')).toHaveCount(5);
+		const list = page.getByTestId('status-queued');
+		await expect(list.getByRole('list', { name: 'Queued' }).getByRole('listitem')).toHaveCount(6);
 		await expect(list.getByText('Low Tide S02E04 \u00b7 search slot')).toBeVisible();
 		await expect(list.getByText('+75 not shown')).toBeVisible();
+		await list.scrollIntoViewIfNeeded();
+		await page.screenshot({ path: test.info().outputPath('queued.png') });
 		await noSidewaysScroll(page);
 		await page.context().close();
 	});

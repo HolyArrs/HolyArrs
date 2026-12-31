@@ -70,7 +70,7 @@ export class LiveJobs {
 	// The title comes first, so a chip too narrow for the whole line still shows it.
 	jobName(j: ActiveJob): string {
 		const title = [j.title_name, j.episode].filter(Boolean).join(' ');
-		return [title, j.album, this.nameOf(j.kind)].filter(Boolean).join(' \u00b7 ');
+		return [title, j.album, j.version, this.nameOf(j.kind)].filter(Boolean).join(' \u00b7 ');
 	}
 	learn(rows: StatusRow[]) {
 		for (const r of rows) {
