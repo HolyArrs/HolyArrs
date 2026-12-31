@@ -217,7 +217,7 @@ func (h *Handlers) titleReleases(w http.ResponseWriter, r *http.Request) {
 		}
 		args := []any{id}
 		if f.param == "season" {
-			args = mediafiles.OrderSeasonArgs(t.FollowsOrder(), int(id))
+			args = mediafiles.OrderSeasonArgs(t.FollowsOrder(), id)
 		}
 		filters = append(filters, slotFilter{cond: f.cond, args: args})
 		oneEpisode = oneEpisode || f.param == "slot_id" || f.param == "item_id"

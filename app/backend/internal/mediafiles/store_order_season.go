@@ -26,7 +26,7 @@ func OrderSeasonSQL(grouped bool, alias string) string {
 }
 
 // OrderSeasonArgs are the bind values for OrderSeasonSQL.
-func OrderSeasonArgs(grouped bool, season int) []any {
+func OrderSeasonArgs[N int | int64](grouped bool, season N) []any {
 	if !grouped {
 		return []any{season}
 	}
