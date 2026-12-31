@@ -69,7 +69,10 @@ func TestSetsAsBooks(t *testing.T) {
 		"trilogy":         ": m4b×1!several_books",
 		"collection":      ": m4b×1",
 		"odd-files":       "abridged: mp3×1\nchanging: mp3×1\npacked: pdf×1\nxhe: m4b×1",
-		"refused":         "",
+		"shelf": "Mara Ellwood/The Drowned Observatory: mp3×12\nMara Ellwood/The Ferryman's Ledger: epub×1\nMara Ellwood/The Salt Lantern: mp3×38 epub×1\n" +
+			"The Lighthouse Keeper of the Night Market: epub×1\nTobias Renn/Cartographers of the Quiet Sea: epub×1\nTobias Renn/Night Trains, Short Nights: m4b×1",
+		"unsure-parts": "Mara Ellwood/The Long Watch: mp3×5!order_differs!part_missing",
+		"refused":      "",
 	} {
 		t.Run(name, func(t *testing.T) {
 			if got := shape(readFiles(t, bookfiles.Set(name))); got != want {
@@ -77,7 +80,7 @@ func TestSetsAsBooks(t *testing.T) {
 			}
 		})
 	}
-	if len(bookfiles.Sets()) != 16 {
+	if len(bookfiles.Sets()) != 18 {
 		t.Error("a set is not tested here")
 	}
 }

@@ -4,6 +4,7 @@ import type { audienceOf } from '#lib/ui/title-status.ts';
 import type { Density, PosterSize } from '#lib/ui/library-art.ts';
 import type { EpisodeView, TitleView } from '../core/types.ts';
 import type CollectionMissing from './CollectionMissing.svelte';
+import type { BookGroup } from './book-shelf.ts';
 import type { MissingParts } from './collections.ts';
 import type { Kind } from './library.ts';
 import type { View } from './library-view.ts';
@@ -25,6 +26,8 @@ export type LibraryListProps = {
 	filter: FilterState;
 	sort: { key: SortKey; dir: SortDir };
 	grouped: boolean;
+	/** Books: what they are grouped by. */
+	bookGroup?: BookGroup | null;
 	/** Show missing (#1203): off, on (under each heading) or only (headings and their missing movies). */
 	missing?: 'off' | 'on' | 'only';
 	missingOfSet?: (seriesId: number) => MissingParts | undefined;

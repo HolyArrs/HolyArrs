@@ -97,6 +97,8 @@ Never call a real outside service. Add a stand-in under `app/tests/fakes`. A tes
 
 A test that needs ebooks or audiobooks makes them when it runs: `bookfiles.Set` in Go, `writeBookFiles` from `app/tests/helpers/book-files.ts` in a browser test. To look at the files yourself, run `go run ./app/backend/tools/bookfiles <folder>`.
 
+Books are a held-back feature, so their browser tests start their own app with the switch on. Build the web app, then in `app/frontend` run `npx playwright test -c ../tests/setups/books.config.ts`. The phone audit runs without the switch: check a new state of a books page there with `noSidewaysScroll` and `axe`.
+
 ## If it does not work
 
 **Symptom.** A structure check fails.

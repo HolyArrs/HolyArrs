@@ -28,6 +28,33 @@ New install: start with [Library folders](folders.md). The shared-folder layout 
 
 Movies loads more titles as you scroll. Search, sorting, filter counts and **Select all** cover every matching movie you can see, including movies further down the list.
 
+## Browse books
+
+This is a held-back feature: add `books` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
+
+**Books** in the side panel lists every book, with ebooks and audiobooks together. On a phone, pick it in the switch at the top of the Library. It has the same views, **Sort and filter** and **Columns** as Movies.
+
+On a cover, a book icon stands for the ebook and headphones for the audiobook:
+
+| Icon | Meaning |
+|---|---|
+| White | In your Library |
+| Amber | Missing |
+| Faint | Not out yet |
+| None | You do not keep this form up to date |
+
+A book with one form in your Library and the other missing shows **Ebook missing** or **Audiobook missing**. It counts under both **Missing** and **In library**.
+
+In **Sort and filter**:
+
+- **In library as** keeps the books you have as an ebook, as an audiobook, or as both.
+- **Author** keeps one author's books, including those written with someone else.
+- **Group by series** puts books under their series, in order. **Group by author** puts a book under each of its authors. Headings show in every view except **Posters**.
+
+The search box on the page finds titles, authors and series, with or without accents.
+
+HolyArrs can't search for books, rename them or add them from **Search** yet. Kids do not see books, because books have no age rating.
+
 ## Opening a title
 
 A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.

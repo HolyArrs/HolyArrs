@@ -16,9 +16,12 @@ export async function refreshParts(): Promise<void> {
 }
 
 // Counts as on until the answer says otherwise, so the UI does not flicker. A part hidden from this person counts as off for them.
-export const partOn = (name: string): boolean => !!partsNow.answer && find(name)?.on !== false && !find(name)?.hidden_for_you;
+export const partOn = (name: string): boolean => name === 'books' ? booksOn() : !!partsNow.answer && find(name)?.on !== false && !find(name)?.hidden_for_you;
 
-export const partOff = (name: string): boolean => find(name)?.on === false || !!find(name)?.hidden_for_you;
+export const partOff = (name: string): boolean => name === 'books' ? !booksOn() : find(name)?.on === false || !!find(name)?.hidden_for_you;
+
+// Books count as off until the answer names them.
+const booksOn = () => !!partsNow.answer?.books;
 
 // Looks up one part in the current answer.
 const find = (name: string) => partsNow.answer?.parts.find((p) => p.part === name);

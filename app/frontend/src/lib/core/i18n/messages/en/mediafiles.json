@@ -888,5 +888,15 @@
 	"mediafiles.trailer.failed": "Couldn't download it. Try again later.",
 	"mediafiles.trailer.couldNot": "Couldn't start the download",
 	"mediafiles.save.failed": "Couldn't save the file",
-	"mediafiles.save.missing": "Couldn't save the file. It may have been moved or deleted, or its drive isn't connected."
+	"mediafiles.save.missing": "Couldn't save the file. It may have been moved or deleted, or its drive isn't connected.",
+	"mediafiles.kinds.book": "Books",
+	"mediafiles.kindCap.book": "Book",
+	"mediafiles.col.author": "Author",
+	"mediafiles.col.forms": "Forms",
+	"mediafiles.col.bookset": "Book series",
+	"mediafiles.col.narrator": "Narrator",
+	"mediafiles.col.length": "Length",
+	"mediafiles.sort.author": "Author",
+	"mediafiles.sort.bookset": "Book series",
+	"mediafiles.sort.length": "Length"
 }

@@ -1,26 +1,18 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
-import { api, type Call } from '../helpers/api.ts';
+import { api } from '../helpers/api.ts';
 import { axe } from '../helpers/axe.ts';
-import { writeBookFiles } from '../helpers/book-files.ts';
+import { filesIn, jobDone, settle, writeBookFiles } from '../helpers/book-files.ts';
 import { tmp } from '../helpers/data-folder.ts';
 
 // Import a library for a books folder: real made-up files in the layouts people have, matched against the fake
 // metadata server, put right by hand and brought in without a byte changed on disk; then the folder changes.
 // Run with tests/setups/books.config.ts.
 
-/** The files in a folder, without the mark HolyArrs keeps to know a drive again. */
-const files = (dir: string) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && !e.name.startsWith('.holyarrs-folder-')).map((e) => join(e.parentPath, e.name)).sort();
-const sums = (dir: string) => files(dir).map((f) => `${relative(dir, f)} ${createHash('sha256').update(readFileSync(f)).digest('hex')}`);
-
-/** settle dates the files an hour back, as files that are done being copied. */
-function settle(dir: string) {
-	const then = new Date(Date.now() - 3_600_000);
-	for (const f of files(dir)) utimesSync(f, then, then);
-}
+const sums = (dir: string) => filesIn(dir).map((f) => `${relative(dir, f)} ${createHash('sha256').update(readFileSync(f)).digest('hex')}`);
 
 /** shelve writes the folder a person already has. */
 function shelve(dir: string) {
@@ -30,7 +22,7 @@ function shelve(dir: string) {
 	mkdirSync(dir, { recursive: true });
 	for (const set of ['both-forms', 'eighty-parts']) cpSync(join(made, set), dir, { recursive: true });
 	mkdirSync(join(dir, 'Old recordings/tape 9'), { recursive: true });
-	const loose = files(join(made, 'no-tags'));
+	const loose = filesIn(join(made, 'no-tags'));
 	loose.forEach((f, i) => cpSync(f, join(dir, `Old recordings/tape 9/0${i + 1}.mp3`)));
 	mkdirSync(join(dir, 'Locked'), { recursive: true });
 	cpSync(join(made, 'refused/locked/a.epub'), join(dir, 'Locked/a.epub'));
@@ -42,16 +34,6 @@ function shelve(dir: string) {
 async function shot(page: Page, info: TestInfo, name: string) {
 	await page.evaluate(() => scrollTo(0, 0));
 	await page.screenshot({ path: info.outputPath(`${name}.png`), fullPage: true });
-}
-
-/** untilJob waits for a Job to end and returns it. */
-async function untilJob(call: Call, id: number) {
-	let job: { state: string; result?: unknown } = { state: '' };
-	await expect(async () => {
-		job = ((await (await call('GET', `/jobs/${id}`)).json()) as { job?: typeof job }).job ?? ((await (await call('GET', `/jobs/${id}`)).json()) as typeof job);
-		expect(['done', 'failed']).toContain((job as { State?: string }).State ?? job.state);
-	}).toPass({ timeout: 60_000 });
-	return job;
 }
 
 for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
@@ -151,7 +133,7 @@ for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
 		};
 		const mine = await opened();
 		const [lanternID, observatoryID, tapeID] = ['Mara Ellwood/The Salt Lantern', 'Mara Ellwood/The Tidewater Lamps/2 - The Drowned Observatory', 'Old recordings/tape 9'].map((f) => mine[f] ?? 0);
-		const size = (re: RegExp) => files(dir).filter((f) => re.test(f)).reduce((n, f) => n + statSync(f).size, 0);
+		const size = (re: RegExp) => filesIn(dir).filter((f) => re.test(f)).reduce((n, f) => n + statSync(f).size, 0);
 		expect(await seen(lanternID)).toEqual({ name: 'The Salt Lantern', size: size(/Salt Lantern\.(epub|mobi)$/), copies: ['Ebook in_library'] });
 		expect(await seen(observatoryID)).toEqual({ name: 'The Drowned Observatory', size: size(/Drowned Observatory - \d+\.mp3$|\.cue$/), copies: ['Audiobook in_library'] });
 		expect((await seen(tapeID)).name).toBe('Cartographers of the Quiet Sea');
@@ -194,7 +176,7 @@ for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
 		await shot(page, info, '7-check-files');
 		const run = await call('POST', '/schedules/rescan_library/run');
 		expect(run.ok(), await run.text()).toBe(true);
-		await untilJob(call, ((await run.json()) as { job_id: number }).job_id);
+		await jobDone(call, ((await run.json()) as { job_id: number }).job_id);
 		expect(await seen(observatoryID), 'part 7 is found under its new name, part 80 is gone').toMatchObject({ size: size(/Drowned Observatory - \d+\.mp3$|seventh\.mp3$|\.cue$/), copies: ['Audiobook in_library'] });
 		await scan();
 		await shot(page, info, '8-after-changes');

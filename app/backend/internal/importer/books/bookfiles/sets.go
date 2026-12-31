@@ -123,6 +123,31 @@ var sets = map[string]func() []File{
 		new.Profile, changing.Changing, maps.Packed = "xHE-AAC", true, true
 		return []File{made("abridged/The Salt Lantern.mp3", short), made("xhe/Night Trains.m4b", new), made("changing/Night Trains.mp3", changing), made("packed/The Ferryman's Ledger.pdf", maps)}
 	},
+	// A small Library: books in one form or both, audiobooks in parts, and one
+	// chapter whose name is longer than any card.
+	"shelf": func() []File {
+		quiet := Book{Title: "Cartographers of the Quiet Sea", Authors: []string{"Tobias Renn", "Mara Ellwood"}, ISBN: ISBN(150001), Language: "en", Publisher: "Longshore"}
+		market := Book{Title: "The Lighthouse Keeper of the Night Market", ISBN: ISBN(230001), Language: "ja"}
+		out := parts(SaltLanternAudio, 38, func(i int) string {
+			chapter := fmt.Sprintf("Chapter %d", i)
+			if i == 2 {
+				chapter = "A chapter whose name is so long that no card has room for all of it, whatever the size of the window"
+			}
+			return fmt.Sprintf("Mara Ellwood/The Salt Lantern/The Salt Lantern - %02d - %s.mp3", i, chapter)
+		}, nil)
+		out = append(out, parts(DrownedObservatoryAudio, 12, func(i int) string {
+			return fmt.Sprintf("Mara Ellwood/The Drowned Observatory/The Drowned Observatory - %02d.mp3", i)
+		}, nil)...)
+		return append(out, made("Mara Ellwood/The Salt Lantern/The Salt Lantern - Mara Ellwood (2015).epub", SaltLantern),
+			made("Mara Ellwood/The Ferryman's Ledger/The Ferryman's Ledger.epub", FerrymansLedger), made("Tobias Renn/Cartographers of the Quiet Sea/Cartographers of the Quiet Sea.epub", quiet),
+			made("Tobias Renn/Night Trains, Short Nights/Night Trains, Short Nights.m4b", NightTrains), made("The Lighthouse Keeper of the Night Market/The Lighthouse Keeper of the Night Market.epub", market))
+	},
+	// Part 3 of 6 is not there, and the tags count the parts the other way.
+	"unsure-parts": func() []File {
+		b := SaltLanternAudio
+		b.Title, b.Series, b.Place, b.ASIN = "The Long Watch", "", "", ""
+		return slices.Delete(parts(b, 6, func(i int) string { return fmt.Sprintf("Mara Ellwood/The Long Watch/%02d.mp3", i) }, func(i int, b *Book) { b.Track = 7 - i }), 2, 3)
+	},
 	// Files that must be refused, each for its own reason.
 	"refused": func() []File {
 		locked := SaltLantern

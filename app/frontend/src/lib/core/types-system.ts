@@ -1,4 +1,4 @@
-// API keys, the update check, hides and health checks (split from types.ts for its size cap).
+// API keys, the update check, hides, health checks and books (split from types.ts for its size cap).
 
 export interface ApiKey {
 	id: number;
@@ -113,4 +113,24 @@ export interface LastSearch {
 	found: number;
 	dropped: number;
 	dropped_sources?: string[];
+}
+
+// What a title and a Version of it say more when it is a book.
+export type BookForm = 'ebook' | 'audiobook';
+
+export interface BookInfo {
+	authors: { id: number; name: string; sort_name: string }[];
+	/** The main book series: position is the number as written, order sorts by it. */
+	series?: { id: number; name: string; position: string; order?: number };
+	narrators: string[];
+	length_ms?: number;
+}
+
+export interface BookTitle {
+	book?: BookInfo;
+}
+
+export interface BookVersion {
+	/** What a book's Version holds. */
+	book_format?: BookForm;
 }

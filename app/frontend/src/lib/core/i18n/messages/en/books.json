@@ -1,0 +1,22 @@
+{
+	"books.form.ebook": "Ebook",
+	"books.form.audiobook": "Audiobook",
+	"books.form.both": "Ebook and audiobook",
+	"books.form.ebookHere": "Ebook in library",
+	"books.form.ebookMissing": "Ebook missing",
+	"books.form.ebookSoon": "Ebook upcoming",
+	"books.form.audiobookHere": "Audiobook in library",
+	"books.form.audiobookMissing": "Audiobook missing",
+	"books.form.audiobookSoon": "Audiobook upcoming",
+	"books.group.series": "Group by series",
+	"books.group.author": "Group by author",
+	"books.grouped.series": "Grouped by series",
+	"books.grouped.author": "Grouped by author",
+	"books.filter.forms": "In library as",
+	"books.filter.everyAuthor": "Every author",
+	"books.filter.authorId": "Author {id}",
+	"books.list.none": "No books yet",
+	"books.list.noneHint": "Set up the folder for your books",
+	"books.inSet": "{name}, book {n}",
+	"books.noAuthor": "No author known"
+}

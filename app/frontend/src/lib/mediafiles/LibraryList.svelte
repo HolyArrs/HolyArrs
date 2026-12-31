@@ -36,6 +36,7 @@
 	import { keepLook, keepWords, libraryState } from './library-state.ts';
 	import KeepBell from './KeepBell.svelte';
 	import { partOff } from './parts.svelte.ts';
+	import { authorNames, bookForms, buildBookEntries } from './book-shelf.ts';
 	import { buildEntries, buildEntryIndexes, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry } from './library-view.ts';
 	import { needsAttention, barOf, flipFrom, posterNote, posterYear } from './poster.ts';
 	import { columnSort, columnsFor, fitColumns, rowTitleFloor, progressOf, sortName, sortsFor, tableMinWidth, type Column } from './table.ts';
@@ -46,7 +47,7 @@
 
 	// The empty Library's add buttons, named for the kind each one adds.
 	const addWords = $derived<Record<AddKind, string>>({ movie: tr('mediafiles.list.addMovie'), show: tr('mediafiles.list.addShow'), artist: tr('mediafiles.list.addArtist') });
-	let { pages, loadMovieOffset, titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, missing = 'off', missingOfSet = () => undefined, keepOf = () => undefined, setKeepSet, flow, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
+	let { pages, loadMovieOffset, titles, shown, loaded, error, view, kind, libKind, filter, sort, grouped, bookGroup, missing = 'off', missingOfSet = () => undefined, keepOf = () => undefined, setKeepSet, flow, kindTitle, q, filtersOn, who, canManage, selecting, picked, lastOpenedId, chosenCols, density, posterSize, posterDetail, posterDates = false, seriesOfTitle, seriesName, phone, listWidth = $bindable(), cutIds = $bindable([]), gridEl = $bindable(), listEl = $bindable(), progressText, artistHref, episodeLabel, retryLoad, clearFilters, togglePick, startSelecting, setSort, searchTitles, setKeep, refreshTitle }: Props = $props();
 	const kindLabel = (k: string) => tr(`mediafiles.kindCap.${k}`);
 
 	// The banner sits inset in the sheet (8px from its edge, 6px above and below).
@@ -98,7 +99,7 @@
 	// One width for every row (header included), so columns line up.
 	const tableMin = $derived(tableMinWidth(colWidths));
 
-	const entries = $derived(pages ? pages.entries.filter(e => {
+	const entries = $derived(bookGroup ? buildBookEntries(shown, bookGroup) : pages ? pages.entries.filter(e => {
 		if (e.type !== 'head' || missing !== 'only') return true;
 		const m = missingOfSet(e.id); return !m || m.unread || m.parts.length > 0;
 	}).map(e => e.type === 'head' && !e.id ? { ...e, name: tr('mediafiles.view.noCollection') } : e) : buildEntries(shown, grouped, seriesOfTitle, seriesName, missing === 'only', (id) => { const m = missingOfSet(id); return !m || m.unread || m.parts.length > 0; }));
@@ -116,7 +117,7 @@
 	const gapX = $derived(narrow ? 12 : 18);
 	const gapY = $derived(narrow ? 18 : 26);
 	const cols = $derived(posterCols(listWidth, narrow ? (kind === 'artist' ? squarePhoneMin[posterSize] : gridMin * 0.66) : gridMin, gapX));
-	const lines = (t: TitleView) => (posterDetail !== 'title' && who === 'staff' && needsAttention(libraryState(t)) ? 1 : 0) + (posterDetail === 'full' && posterExtra(t) ? 1 : 0) + (posterNote(t, posterDates) ? 1 : 0);
+	const lines = (t: TitleView) => (t.book?.authors.length ? 1 : posterDetail !== 'title' && who === 'staff' && needsAttention(libraryState(t)) ? 1 : 0) + (posterDetail === 'full' && posterExtra(t) ? 1 : 0) + (posterNote(t, posterDates) ? 1 : 0);
 	// The grid's own width, to the fraction of a pixel (the list's width is rounded), so a guess matches the drawn row.
 	let gridW = $state(0);
 	const cardRows = $derived.by(() => {
@@ -265,9 +266,8 @@
 		await focusRow(end ? rowEntries.length - 1 : 0);
 		positioning = false;
 	}
-	function rowKey(e: KeyboardEvent, t: TitleView) {
+	function rowKey(e: KeyboardEvent, t: TitleView, i: number) {
 		if (e.target !== e.currentTarget) return;
-		const i = idx.rowById.get(t.id) ?? -1;
 		if (e.key === 'ArrowDown') { e.preventDefault(); void focusRow(i + 1); }
 		else if (e.key === 'ArrowUp') { e.preventDefault(); void focusRow(i - 1); }
 		else if (e.key === 'Home') { e.preventDefault(); void focusEnd(false); }
@@ -362,7 +362,7 @@
 			<LoadError hasData={false} message={plainReason(error).text} onretry={retryLoad} />
 		{:else if (pages?.page?.kind_total ?? titles.length) === 0 || (!pages && shown.length === 0 && !q && !filtersOn)}
 			{@const [firstAdd, ...moreAdds] = emptyAdds(kind, partOff)}
-			<EmptyState icon="library" title={tr(kind === 'movie' ? 'mediafiles.list.noMovies' : kind === 'show' ? 'mediafiles.list.noShows' : kind === 'artist' ? 'mediafiles.list.noMusic' : 'mediafiles.list.nothingYet')} text={session.can('settings') ? tr('mediafiles.list.emptyHint') : undefined} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
+			<EmptyState icon="library" title={tr(kind === 'movie' ? 'mediafiles.list.noMovies' : kind === 'show' ? 'mediafiles.list.noShows' : kind === 'artist' ? 'mediafiles.list.noMusic' : kind === 'book' ? 'books.list.none' : 'mediafiles.list.nothingYet')} text={session.can('settings') ? tr(kind === 'book' ? 'books.list.noneHint' : 'mediafiles.list.emptyHint') : undefined} action={firstAdd ? { label: addWords[firstAdd.kind], href: to(firstAdd.href), icon: 'search' } : undefined}>
 				{#each moreAdds as a (a.kind)}<Button href={to(a.href)}>{addWords[a.kind]}</Button>{/each}
 				{#if session.can('settings')}<Button href={to('/settings/library-folders')}>{tr('mediafiles.list.folders')}</Button>{/if}
 			</EmptyState>
@@ -375,7 +375,7 @@
 					{@const p = progressOf(t)}
 					{@const ls = who === 'staff' ? libraryState(t) : null}
 					<li class="item" style:--poster-ratio={posterRatio(t.kind)} aria-setsize={pages?.page?.matched_titles ?? shown.length} aria-posinset={(pages?.start ?? 0) + range.start * cols + i + 1} data-testid="library-card" data-title-id={t.id} data-letter={letterOf(sortName(t.name))} class:selected={picked.has(t.id)} class:last-opened={lastOpenedId === t.id}>
-						<LibraryPoster title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} keep={keepLook(t)} keepLabel={keepWords(t)} {canManage} {selecting} selected={picked.has(t.id)} onsearch={() => searchTitles([t.id])} onkeep={(k) => (t.kind === 'show' ? goto(keepHref(t) ?? openLink(t)) : setKeep([t.id], k))} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
+						<LibraryPoster title={t.name} year={posterYear(t, posterDates)} note={posterNote(t, posterDates)} href={openLink(t)} image={posterSrc(t.artwork[0], gridMin)} forms={bookForms(t)} byline={authorNames(t)} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : t.kind === 'book' ? 'book' : 'movie'} vtName={artName(t.id)} status={ls} attention={needsAttention(ls)} bar={barOf(ls, p.have, p.total)} detail={posterDetail} extra={posterExtra(t)} facts={posterFacts(t)} score={sort.key === 'score' ? scoreText(t) : ''} kept={t.keep_up_to_date} keep={keepLook(t)} keepLabel={keepWords(t)} {canManage} {selecting} selected={picked.has(t.id)} onsearch={t.kind === 'book' ? undefined : () => searchTitles([t.id])} onkeep={(k) => (t.kind === 'show' ? goto(keepHref(t) ?? openLink(t)) : setKeep([t.id], k))} seen={seenIds.has(t.id)} onseen={() => seenIds.add(t.id)} watched={titleWatched(t, watchedNow.ix)} />
 						{#if selecting}
 							<button type="button" class="pick" aria-pressed={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} onclick={() => togglePick(t.id)} data-testid="library-pick"><span class="pick-dot" aria-hidden="true">{#if picked.has(t.id)}<Icon name="check" size={14} stroke={3} />{/if}</span></button>
 						{/if}
@@ -426,13 +426,13 @@
 					<div style:padding-top={virtual ? `${beforePage+offsets[range.start]}px` : undefined} role="list" aria-label={tr('mediafiles.list.titlesOf', { kind: kindTitle })}>
 						{#each slice as e (e.key)}
 							{#if e.type === 'head'}
-								<div use:measure={e.key} data-key={e.key}>
+								<div role="listitem" use:measure={e.key} data-key={e.key}>
 								<div class="series-head">
 									<h2>{e.name}</h2>
 									<span>{tr('mediafiles.list.inLibraryCount', { n: e.count })}</span>
-									{#if e.id}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
+									{#if e.id && !bookGroup}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
 								</div>
-								{#if e.id && missing !== 'off'}<CollectionMissing name={e.name} info={missingOfSet(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSet ? (on) => setKeepSet(e.id, on) : undefined} />{/if}
+								{#if e.id && !bookGroup && missing !== 'off'}<CollectionMissing name={e.name} info={missingOfSet(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSet ? (on) => setKeepSet(e.id, on) : undefined} />{/if}
 								</div>
 							{:else}
 								{@const t = e.t}
@@ -443,14 +443,14 @@
 								{@const gaps = filter.status === 'gaps'}
 								{@const foldN = (gaps ? t.show?.gaps : t.show?.missing) ?? 0}
 								{@const fold = (gaps || filter.status === 'missing') && t.kind === 'show' && foldN > 0}
-								{@const ri = idx.rowById.get(t.id) ?? -1}
+								{@const ri = idx.rowByKey.get(e.key) ?? -1}
 								{@const wm = titleWatched(t, watchedNow.ix)}
 								<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 								<div
 									class="entry"
 									role="listitem"
 									tabindex={ri === active ? 0 : -1}
-									aria-label="{t.name}{t.year ? `, ${t.year}` : ''}{wm ? `, ${watchedWords(wm, tr)}` : ''}{picked.has(t.id) ? `, ${tr('mediafiles.list.selectedWord')}` : ''}"
+									aria-label="{t.name}{t.book ? `, ${authorNames(t)}` : ''}{t.year ? `, ${t.year}` : ''}{wm ? `, ${watchedWords(wm, tr)}` : ''}{picked.has(t.id) ? `, ${tr('mediafiles.list.selectedWord')}` : ''}"
 									data-key={e.key}
 									data-testid="library-row"
 									data-title-id={t.id}
@@ -459,7 +459,7 @@
 									class:last-opened={lastOpenedId === t.id}
 									class:first={e.key === entries[0]?.key}
 									use:measure={e.key}
-									onkeydown={(ev) => rowKey(ev, t)}
+									onkeydown={(ev) => rowKey(ev, t, ri)}
 									onfocus={() => (active = ri)}
 									onclick={(ev) => rowClick(ev, t)}
 								>
@@ -483,7 +483,7 @@
 												{#if rowCut}<span></span>{/if}
 												<span class="acts">
 													{#if canManage && !selecting}
-														<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
+														{#if t.kind !== 'book'}<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />{/if}
 														<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 														<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 													{/if}
@@ -530,7 +530,7 @@
 											{/if}
 											<span class="acts">
 												{#if canManage && !selecting}
-													<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
+													{#if t.kind !== 'book'}<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />{/if}
 													<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 													<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 												{/if}
@@ -547,7 +547,7 @@
 												{:else}
 													<p class="ov-text" dir="auto">{t.overview || tr('mediafiles.list.noDescription')}</p>
 												{/if}
-												{#if t.kind !== 'movie'}
+												{#if t.kind === 'show' || t.kind === 'artist'}
 													<span class="ov-prog">
 														<span class="meter {tone(t)}" aria-hidden="true"><i style="width: {p.total ? (p.have / p.total) * 100 : 0}%"></i></span>
 														{#if p.all ?? p.total}<span class="ov-count" aria-hidden="true">{p.have}/{p.all ?? p.total}</span>{/if}
