@@ -29,6 +29,39 @@ type reportList struct {
 	Open    *int                  `json:"open"`
 }
 
+// Each count reaches only the people who can act on it: open reports those who
+// manage the Library, waiting asks those who approve.
+func TestMessagesCountsFollowPermissions(t *testing.T) {
+	t.Parallel()
+	r := rqNewAskRig(t)
+	_, v := rqMovieCopy(t, r.st)
+	made := reportOf(t, r.owner.call("POST", "/api/v1/reports", `{"title_id":`+rqItoa(v.TitleID)+`,"kind":"sound"}`, 201))
+	r.owner.call("PUT", "/api/v1/users/"+rqItoa(r.ana.id), `{"perms":["ask","manage_library"]}`, 200)
+	r.owner.call("PUT", "/api/v1/users/"+rqItoa(r.bo.id), `{"perms":["ask","approve"]}`, 200)
+	counts := func(b *rqBrowser) (waiting, reports any) {
+		t.Helper()
+		var m map[string]any
+		if err := json.Unmarshal(b.call("GET", "/api/v1/messages", "", 200), &m); err != nil {
+			t.Fatal(err)
+		}
+		return m["waiting"], m["reports_open"]
+	}
+	if w, n := counts(r.ana); w != nil || n != float64(1) {
+		t.Fatalf("answers reports only: waiting %v, reports %v", w, n)
+	}
+	if w, n := counts(r.bo); w != float64(0) || n != nil {
+		t.Fatalf("approves only: waiting %v, reports %v", w, n)
+	}
+	r.ana.call("POST", "/api/v1/reports/"+rqItoa(made.ID)+"/fix", `{}`, 200)
+	if _, n := counts(r.ana); n != float64(0) {
+		t.Fatalf("after the fix: reports %v", n)
+	}
+	r.ana.call("POST", "/api/v1/reports/"+rqItoa(made.ID)+"/reopen", ``, 200)
+	if _, n := counts(r.ana); n != float64(1) {
+		t.Fatalf("after reopening: reports %v", n)
+	}
+}
+
 func TestReportsOverHTTP(t *testing.T) {
 	t.Parallel()
 	r := rqNewAskRig(t)

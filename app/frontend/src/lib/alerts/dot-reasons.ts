@@ -18,6 +18,8 @@ export interface DotInput {
 	settings: Attention[];
 	decisions: number;
 	waiting: number;
+	/** Problem reports still open (the server counts them only for people who answer them). */
+	reports: number;
 	unseen: number;
 	/** Decisions, requests and Settings only light the dot for people who manage. */
 	manager: boolean;
@@ -33,6 +35,7 @@ export function dotReasons(input: DotInput): DotReason[] {
 		for (const p of items) out.push({ key: p.key, title: p.title, body: p.body, tone: p.tone, href: p.href });
 		if (input.decisions > 0) out.push({ key: 'decisions', title: t('alerts.dot.decide', { n: input.decisions }), tone: 'warn', href: '/downloads/decide' });
 		if (input.waiting > 0) out.push({ key: 'waiting', title: t('alerts.dot.waiting', { n: input.waiting }), tone: 'info', href: '/requests' });
+		if (input.reports > 0) out.push({ key: 'reports', title: t('alerts.dot.reports', { n: input.reports }), tone: 'info', href: '/requests/reports' });
 	}
 	if (input.unseen > 0) out.push({ key: 'alerts', title: t('alerts.dot.unseen', { n: input.unseen }), tone: 'info' });
 	return out;

@@ -2,7 +2,7 @@
 
 import type { IconName } from '#lib/ui/Icon.svelte';
 import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
-import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | 'owner_or_admin' | null;
 
@@ -39,6 +39,8 @@ export interface NavInput {
 	/** Library kinds whose part is on: movie, show, artist. */
 	kinds: ('movie' | 'show' | 'artist')[];
 	waitingAsks: number;
+	/** Problem reports still open (only counted for people who answer them). */
+	openReports: number;
 	decisions: number;
 	/** Downloads moving now and their average percent (staff only). */
 	active?: { count: number; percent: number };
@@ -72,7 +74,6 @@ const kindItem = (k: 'movie' | 'show' | 'artist'): NavItem => {
 /** The sections this person may see, empty ones left out. */
 export function buildNav(input: NavInput): NavSection[] {
 	const ok = (i: NavItem) => (i.need === null || input.allowed(i.need)) && !input.off(i.href.split('?')[0]);
-	const approver = input.allowed('approve');
 	const sections: NavSection[] = [
 		{
 			id: 'top',
@@ -100,8 +101,8 @@ export function buildNav(input: NavInput): NavSection[] {
 				// Everyone else watches the downloads for what they asked for.
 				...(!input.allowed('manage_library') ? [{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: null } as NavItem] : []),
 				{ href: '/calendar', label: t('frame.nav.calendar'), icon: 'calendar', need: null },
-				// Everyone finds Requests here; people who approve see how many are waiting.
-				{ href: '/requests', label: t('frame.nav.requests'), icon: 'requests', need: 'wishlist', ...(approver ? { badge: input.waitingAsks, badgeLabel: t('frame.nav.waiting', { n: input.waitingAsks }) } : { badge: input.unread, badgeLabel: t('frame.nav.new', { n: input.unread }) }) }
+				// Everyone finds Requests here; people who approve or answer reports see how many wait for them.
+				{ href: '/requests', label: t('frame.nav.requests'), icon: 'requests', need: 'wishlist', ...requestsBadge(input) }
 			]
 		},
 		{
@@ -285,6 +286,15 @@ export function shellMode(width: number): ShellMode {
 /** Where the logo goes: Home, which every signed-in person may use (members see their own shelves). */
 export function homeHref(): string {
 	return '/';
+}
+
+/** One number for all of Requests, with each part named: asks waiting (or your own news, for people who do not approve), then open reports. */
+function requestsBadge(input: NavInput): Pick<NavItem, 'badge' | 'badgeLabel'> {
+	const approver = input.allowed('approve');
+	const asks = approver ? input.waitingAsks : input.unread;
+	const reports = input.allowed('manage_library') ? input.openReports : 0;
+	const words = [asks > 0 && t(approver ? 'frame.nav.waiting' : 'frame.nav.new', { n: asks }), reports > 0 && tn('frame.nav.openReports', reports)];
+	return { badge: asks + reports, badgeLabel: words.filter(Boolean).join(', ') };
 }
 
 function downloadsBadge(input: NavInput): Pick<NavItem, 'badge' | 'badgeLabel' | 'ring'> {

@@ -8,7 +8,7 @@ Decide on requests as the owner or an admin.
 
 ## Approve a request
 
-1. Open **Requests**. The menu badge shows how many wait.
+1. Open **Requests**. The menu badge counts the requests that wait. If you answer [reports](reports.md), it adds the open ones.
 2. Open a request. You see what was asked and who asked.
 3. Under **Copies**, tick what to add: the main copy, **4K**, or both. What was asked is ticked, also when it was asked in two requests. A request whose copy you untick is declined. A request for other seasons of the show is not touched: open it to decide on it.
 4. The **Quality** row is for the main copy. Pick another line to approve it with that instead.

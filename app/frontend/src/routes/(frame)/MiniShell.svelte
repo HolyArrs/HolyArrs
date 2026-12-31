@@ -7,7 +7,7 @@
 	import DemoHome from '../(home)/DemoHome.svelte';
 
 	let { id, k, small, topbar }: MiniShellProps = $props();
-	const sections = buildNav({ allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, decisions: 0, unread: 0 });
+	const sections = buildNav({ allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, openReports: 0, decisions: 0, unread: 0 });
 </script>
 
 <AppShell collapsed={false} {topbar}>

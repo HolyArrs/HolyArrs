@@ -3,7 +3,7 @@ import { dotReasons } from './dot-reasons.ts';
 import type { Attention } from './settings-status.ts';
 
 const kit: Attention = { text: "Backups: Download your key kit: Backups don't include the master key", href: '/settings/backups', group: 'maintenance', severity: 'warning' };
-const none = { settings: [] as Attention[], decisions: 0, waiting: 0, unseen: 0, manager: true };
+const none = { settings: [] as Attention[], decisions: 0, waiting: 0, reports: 0, unseen: 0, manager: true };
 
 describe('dotReasons', () => {
 	it('has no line when nothing lights the dot', () => {
@@ -19,22 +19,23 @@ describe('dotReasons', () => {
 		]);
 	});
 
-	it('adds decisions, waiting requests and new alerts, each once', () => {
-		const got = dotReasons({ ...none, decisions: 2, waiting: 3, unseen: 1 });
-		expect(got.map((r) => r.key)).toEqual(['decisions', 'waiting', 'alerts']);
+	it('adds decisions, waiting requests, open reports and new alerts, each once', () => {
+		const got = dotReasons({ ...none, decisions: 2, waiting: 3, reports: 4, unseen: 1 });
+		expect(got.map((r) => r.key)).toEqual(['decisions', 'waiting', 'reports', 'alerts']);
 		expect(got[0].href).toBe('/downloads/decide');
 		expect(got[1].href).toBe('/requests');
-		expect(got[2].href).toBeUndefined();
+		expect([got[2].title, got[2].href]).toEqual(['Open reports: 4', '/requests/reports']);
+		expect(got[3].href).toBeUndefined();
 	});
 
 	it('shows only new alerts to someone who does not manage', () => {
-		const got = dotReasons({ settings: [kit], decisions: 2, waiting: 3, unseen: 1, manager: false });
+		const got = dotReasons({ settings: [kit], decisions: 2, waiting: 3, reports: 4, unseen: 1, manager: false });
 		expect(got.map((r) => r.key)).toEqual(['alerts']);
 	});
 });
 
 describe('dotReasons notes (#1192)', () => {
-	const base = { decisions: 0, waiting: 0, unseen: 0, manager: true };
+	const base = { decisions: 0, waiting: 0, reports: 0, unseen: 0, manager: true };
 	const note = { group: 'library', href: '/settings/tmdb', text: 'Details come from your own keys; some rows are off on this install', severity: 'info' as const };
 	it('an info note alone lights nothing', () => {
 		expect(dotReasons({ ...base, settings: [note] })).toEqual([]);

@@ -1,7 +1,7 @@
 import { buildNav, currentHref, destinations, filterDestinations, homeHref, isCurrent, readShutSections, readSidebarPref, sectionNews, shellMode, writeShutSections, writeSidebarPref, SIDEBAR_SHUT_KEY, type NavInput, type NavItem } from './nav.ts';
 import { describe, expect, it } from 'vitest';
 
-const owner: NavInput = { allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, decisions: 1, unread: 0 };
+const owner: NavInput = { allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, openReports: 0, decisions: 1, unread: 0 };
 const memberPerms = new Set(['wishlist']);
 const member: NavInput = { ...owner, allowed: (n) => memberPerms.has(n) };
 
@@ -65,6 +65,26 @@ describe('buildNav', () => {
 		expect(playback({ ...owner, allowed: (n) => adminOnly.has(n) })).toBe(true);
 		expect(playback(member)).toBe(false);
 		expect(buildNav({ ...owner, playbackEnabled: false }).flatMap((s) => s.items).some((x) => x.href === '/activity/playback')).toBe(false);
+	});
+	it('counts waiting requests and open reports together on Requests, and names both', () => {
+		const badge = (i: Partial<NavInput>) => {
+			const row = buildNav({ ...owner, ...i }).flatMap((s) => s.items).find((x) => x.href === '/requests');
+			return [row?.badge, row?.badgeLabel];
+		};
+		expect(badge({ openReports: 2 })).toEqual([5, '3 waiting, 2 open reports']);
+		expect(badge({ openReports: 1 })).toEqual([4, '3 waiting, 1 open report']);
+		expect(badge({ waitingAsks: 0, openReports: 2 })).toEqual([2, '2 open reports']);
+		expect(badge({})).toEqual([3, '3 waiting']);
+		expect(badge({ waitingAsks: 0 })[0]).toBe(0);
+	});
+	it('counts reports only for people who can answer them, requests only for people who approve', () => {
+		const badge = (...perms: string[]) => {
+			const row = buildNav({ ...owner, openReports: 2, unread: 1, allowed: (n) => ['wishlist', ...perms].includes(n) }).flatMap((s) => s.items).find((x) => x.href === '/requests');
+			return [row?.badge, row?.badgeLabel];
+		};
+		expect(badge('approve')).toEqual([3, '3 waiting']);
+		expect(badge('manage_library')).toEqual([3, '1 new, 2 open reports']);
+		expect(badge()).toEqual([1, '1 new']);
 	});
 	it('carries the badge counts', () => {
 		const nav = buildNav(owner);

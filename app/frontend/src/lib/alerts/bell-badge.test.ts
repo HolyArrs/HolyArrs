@@ -65,7 +65,7 @@ describe('bell and dot agree on notes (#1536)', () => {
 		it(`same Settings rows on the bell and the dot: ${items.map((i) => i.severity).join(',') || 'none'}`, () => {
 			// The new-version note is the one bell-only row (see alertItems).
 			const bell = alertItems(answer(items), true).filter((i) => i !== updateNote).map((i) => `${i.href}|${i.text}`).sort();
-			const dot = dotReasons({ settings: items, decisions: 0, waiting: 0, unseen: 0, manager: true }).map((r) => r.key).sort();
+			const dot = dotReasons({ settings: items, decisions: 0, waiting: 0, reports: 0, unseen: 0, manager: true }).map((r) => r.key).sort();
 			expect(bell).toEqual(dot);
 		});
 	}
