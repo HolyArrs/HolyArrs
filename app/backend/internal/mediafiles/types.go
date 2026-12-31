@@ -354,6 +354,9 @@ type PlanStep struct {
 	Unmatched bool `json:"unmatched,omitempty"`
 	// Unread marks a music file whose track HolyArrs could not tell.
 	Unread bool `json:"unread,omitempty"`
+	// Holds are the episodes in the file, also those TargetSlotIDs leaves out
+	// because the download was not taken for them. Known only while planning.
+	Holds []EpisodeRef `json:"-"`
 }
 
 // PlaceResult is the outcome for one file of an Import.

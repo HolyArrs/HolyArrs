@@ -125,7 +125,7 @@ func TestAlsoWantedLeavesABusySlot(t *testing.T) {
 // The plugin that checks a download's files sees the joining ones too.
 func TestAlsoWantedIsCheckedBeforeImport(t *testing.T) {
 	w := pickedByHand(t, ep(1), ep(2), ep(3))
-	files, _, _ := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
+	files, _, _, _ := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
 	if len(files) != 3 || w.slot(t, 2).State != mediafiles.SlotWanted {
 		t.Fatalf("files %v", files)
 	}
@@ -327,7 +327,7 @@ func TestAlsoWantedNotAfterTheDownloadIsCleaned(t *testing.T) {
 func TestAlsoWantedCheckLeavesItsOwnSettledSlot(t *testing.T) {
 	w := showSetup(t, []int{1, 2}, ep(1), ep(2))
 	alsoExec(t, w, "UPDATE slots SET state = 'wanted', active_download_id = NULL WHERE id = ?", w.slots[2])
-	files, _, all := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
+	files, _, _, all := (&Importer{Store: w.s}).importable(context.Background(), w.dlID, []int64{w.slots[1]}, domain.System)
 	if !all || len(files) != 1 {
 		t.Fatalf("files %v", files)
 	}

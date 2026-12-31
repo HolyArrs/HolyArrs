@@ -211,24 +211,33 @@ func importCheckJob(ask importer.CheckAsk, e *plugins.Engine, plugin string) hoo
 	for _, t := range ask.Tracks {
 		j.Tracks = append(j.Tracks, hooks.ImportCheckTrack{Disc: t.Disc, Number: t.Number, Title: t.Title, Seconds: t.Seconds})
 	}
-	j.Files = checkFiles(e, plugin, ask.Files)
-	j.ImportFiles = checkFiles(e, plugin, ask.Import)
+	var folderOf func(file string) (name, rel string, ok bool)
+	if e != nil {
+		folderOf = e.FoldersOf(plugin)
+	}
+	j.Files = checkFiles(folderOf, ask.Files, nil)
+	j.ImportFiles = checkFiles(folderOf, ask.Import, ask.Episodes)
 	return j
 }
 
-// checkFiles names the files that sit in a folder the owner gave the plugin.
-func checkFiles(e *plugins.Engine, plugin string, paths []string) []hooks.ImportCheckFile {
+// checkFiles names the files that sit in a folder the owner gave the plugin,
+// each with its episodes. folderOf is nil when it was given none.
+func checkFiles(folderOf func(file string) (name, rel string, ok bool), paths []string, episodes map[string][]importer.CheckEpisode) []hooks.ImportCheckFile {
 	out := []hooks.ImportCheckFile{}
+	if folderOf == nil {
+		return out
+	}
 	for _, p := range paths {
-		if e == nil {
-			continue
-		}
 		real, err := filepath.EvalSymlinks(p)
 		if err != nil {
 			continue
 		}
-		if name, rel, ok := e.FolderOf(plugin, real); ok {
-			out = append(out, hooks.ImportCheckFile{Folder: name, Path: rel})
+		if name, rel, ok := folderOf(real); ok {
+			f := hooks.ImportCheckFile{Folder: name, Path: rel}
+			for _, ep := range episodes[p] {
+				f.Episodes = append(f.Episodes, hooks.ImportCheckEpisode{Season: ep.Season, Episode: ep.Episode})
+			}
+			out = append(out, f)
 		}
 	}
 	return out
