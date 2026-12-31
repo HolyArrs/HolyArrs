@@ -241,7 +241,7 @@
 	// Richer art and facts from the metadata endpoint, when the backend has it.
 	let rich = $state<RichMeta | null>(null);
 	$effect(() => {
-		const tmdb = title?.kind === 'movie' ? extrasIdOf(title) : '';
+		const tmdb = title?.kind === 'movie' ? title.ids?.tmdb : '';
 		rich = null;
 		if (!tmdb || (title?.backdrop && title?.genres?.length)) return;
 		let live = true;

@@ -197,7 +197,7 @@ function warmPage(path: string): Promise<unknown> {
 		answer.then(
 			(t) => {
 				if (t?.kind !== 'movie' && t?.kind !== 'show') return;
-				const id = extrasIdOf({ kind: t.kind, ids: t.ids });
+				const id = t.kind === 'movie' ? t.ids?.tmdb : extrasIdOf({ kind: t.kind, ids: t.ids });
 				if (id) api.warm(`/metadata/${t.kind}/${encodeURIComponent(id)}`, KEEP).catch(() => {});
 			},
 			() => {}

@@ -6,19 +6,21 @@
 	import { showFocused } from '#lib/ui/rove.ts';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
 	import { runtimeWords } from '#lib/ui/TitleHero.svelte';
-	import { newSeason, newestSeason, seasonName } from './labels.ts';
+	import { newSeason, newestSeason, seasonAsked, seasonName } from './labels.ts';
 	import { animeEpisode, animePath, type AnimeView } from './anime.ts';
 	import { api } from '../core/api.ts';
 	import { date } from '../core/format.ts';
 	import { sized } from '../core/tmdb-image.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import type { EpisodeView } from '../core/types.ts';
+	import type { EpisodeView, TitleView } from '../core/types.ts';
+	import { untrack } from 'svelte';
+	import { page } from '$app/state';
 
 	type Ep = { id?: number; number: number; name?: string; overview?: string; runtime?: number; still?: string; air_day?: string };
 	// An episode as the Library lists it.
 	type OwnEp = Pick<EpisodeView, 'id' | 'episode' | 'name' | 'runtime_minutes' | 'still' | 'air_day'> & { outside_order?: boolean };
 
-	let { tmdb, titleId, seasons, fallback }: { tmdb: string; /** The Library show to list instead, when no TMDB id names it. */ titleId?: number; seasons: { number: number; episodes: number; year?: number }[]; fallback?: string | null } = $props();
+	let { tmdb, record, seasons, fallback }: { tmdb: string; /** The Library show to list instead, when no TMDB id names it. */ record?: TitleView; seasons: { number: number; episodes: number; year?: number }[]; fallback?: string | null } = $props();
 
 	let picked = $state<number | null>(null);
 	let eps = $state<Record<number, Ep[] | 'error'>>({});
@@ -30,16 +32,28 @@
 	// Specials sort last, the rest newest first.
 	const ordered = $derived([...seasons].sort((a, b) => Number(a.number === 0) - Number(b.number === 0) || b.number - a.number));
 	const fresh = $derived(newSeason(seasons));
-	const shown = $derived(picked ?? newestSeason(seasons) ?? null);
+	// The season a link names (a Home card, a search's message) wins until one is picked here.
+	const asked = $derived(seasonAsked(page.url, seasons));
+	const shown = $derived(picked ?? asked ?? newestSeason(seasons) ?? null);
 	const cur = $derived(shown === null ? undefined : seasons.find((s) => s.number === shown));
 
 	// A new show drops the old pick and cached episodes. The page also hands over fresh copies of the same show: only another id counts.
-	const show = $derived(tmdb || `library:${titleId}`);
+	// Change match gives a Library show other ids, so it counts as another show too.
+	const show = $derived(tmdb || `library:${record?.id}:${JSON.stringify(record?.ids)}`);
 	$effect(() => {
 		void show;
 		picked = null;
 		eps = {};
-		asked.clear();
+		reading.clear();
+	});
+	$effect(() => {
+		void asked;
+		picked = null;
+	});
+	// Refreshed details or new episodes: what is listed is read again, and stays until the answer is in.
+	const mark = $derived(record ? [record.refreshed_at, ...seasons.map((s) => `${s.number}:${s.episodes}`)].join('|') : '');
+	$effect(() => {
+		if (mark) untrack(() => Object.keys(eps).forEach((n) => read(Number(n), true)));
 	});
 	$effect(() => {
 		if (shown !== null && !eps[shown]) read(shown);
@@ -58,20 +72,21 @@
 		return () => ctl.abort();
 	});
 
-	const asked = new Set<string>();
-	// The set stops the effect from refetching a season while its request is in flight.
-	function read(n: number) {
-		const id = show;
-		if (asked.has(`${id}:${n}`)) return;
-		asked.add(`${id}:${n}`);
+	// The last read of each season. It stops the effect from refetching a season while its request is in flight, and an older answer from replacing a newer one.
+	const reading = new Map<number, symbol>();
+	function read(n: number, again = false) {
+		if (reading.has(n) && !again) return;
+		const turn = Symbol();
+		reading.set(n, turn);
 		const list = tmdb
 			? api.get<{ episodes?: Ep[] }>(`/metadata/show/${encodeURIComponent(tmdb)}/seasons/${n}`).then((r) => r.episodes ?? [])
-			: api.get<{ episodes?: OwnEp[] }>(`/titles/${titleId}/episodes?season=${n}`).then((r) => (r.episodes ?? []).filter((e) => !e.outside_order).map((e): Ep => ({ id: e.id, number: e.episode, name: e.name, runtime: e.runtime_minutes, still: e.still, air_day: e.air_day })));
+			: api.get<{ episodes?: OwnEp[] }>(`/titles/${record?.id}/episodes?season=${n}`).then((r) => (r.episodes ?? []).filter((e) => !e.outside_order).map((e): Ep => ({ id: e.id, number: e.episode, name: e.name, runtime: e.runtime_minutes, still: e.still, air_day: e.air_day })));
 		list
-			.then((found) => id === show && (eps[n] = found))
+			.then((found) => reading.get(n) === turn && (eps[n] = found))
 			.catch(() => {
-				asked.delete(`${id}:${n}`);
-				if (id === show) eps[n] = 'error';
+				if (reading.get(n) !== turn) return;
+				reading.delete(n);
+				if (!Array.isArray(eps[n])) eps[n] = 'error';
 			});
 	}
 

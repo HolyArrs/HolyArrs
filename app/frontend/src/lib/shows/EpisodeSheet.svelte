@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import { chosenWhy, slotKept } from './labels.ts';
+	import { slotKept, slotWhy } from './labels.ts';
 	// Side sheet for one episode: status, file facts, subtitles and history.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -227,7 +227,7 @@
 
 			{#if tone !== 'have'}
 				<section class="es-status {tone}">
-					<span class="es-st-wrap"><span class="es-st"><span class="es-dot" aria-hidden="true"></span>{gone ? t('mediafiles.state.missingFile') : (serverWords(slot?.state_label) ?? t('shows.sheet.missing'))}</span>{#if manage && chosenWhy(slot)}<small class="es-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(slot))}</small>{/if}</span>
+					<span class="es-st-wrap"><span class="es-st"><span class="es-dot" aria-hidden="true"></span>{gone ? t('mediafiles.state.missingFile') : (serverWords(slot?.state_label) ?? t('shows.sheet.missing'))}</span>{#if manage && slotWhy(slot)}<small class="es-why" data-testid="episode-chosen-why">{serverWords(slotWhy(slot))}</small>{/if}</span>
 					{#if manage && slot && !(gone && file?.Protected) && tone !== 'downloading'}<button type="button" class="es-btn primary" disabled={busy === 'look'} onclick={look}><Icon name="search" size={15} />{t('shows.sheet.lookForIt')}</button>{/if}
 				</section>
 			{/if}

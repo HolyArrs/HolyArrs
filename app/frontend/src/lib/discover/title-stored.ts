@@ -5,6 +5,7 @@ import type { AskBrief, TitleView } from '#lib/core/types.ts';
 import { fromLibrary, type TitleDetails } from '#lib/metadata/index.ts';
 import { readInfo, type InfoDetails } from '#lib/ui/title-info.ts';
 import { lookupShowOf } from '#lib/ui/trusted-ids.ts';
+import type { Standing } from './title-standing.svelte.ts';
 
 /** The oldest request on it still open, as a looked-up show carries it. */
 function openAsk(o: TitleView, me?: number): AskBrief | undefined {
@@ -12,10 +13,11 @@ function openAsk(o: TitleView, me?: number): AskBrief | undefined {
 	return a && { id: a.id, state: a.state, state_label: a.state_label, mine: a.people.some((p) => p.id === me), people: a.people.length, seasons: a.seasons };
 }
 
-/** sent is the request made on this page: the record lists one only once it is approved. */
-export function storedDetails(o: TitleView, me?: number, sent?: AskBrief): TitleDetails {
+/** The waiting request gives way once the record lists it, open or closed. */
+export function storedDetails(o: TitleView, me?: number, known: Standing = {}): TitleDetails {
+	const waiting = known.ask && !(o.asks ?? []).some((x) => x.id === known.ask?.id) ? known.ask : undefined;
 	// Not partial: that is a page waiting for the metadata server, and this one has all it will get.
-	return { ...fromLibrary('show', '', o), partial: undefined, name: o.provider_name || o.name, network: o.show?.network, show: lookupShowOf(o), ask: openAsk(o, me) ?? sent };
+	return { ...fromLibrary('show', '', o), partial: undefined, name: o.provider_name || o.name, network: o.show?.network, show: lookupShowOf(o), ...known, ask: openAsk(o, me) ?? waiting };
 }
 
 // The page names a status by TMDB's words.

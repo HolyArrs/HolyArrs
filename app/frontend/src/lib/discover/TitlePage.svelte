@@ -63,7 +63,7 @@
 	import { neverAddEntries } from './never-add.ts';
 	import OneRowChips from './OneRowChips.svelte';
 	import { createLibraryLanding } from '#lib/ui/library-landing.ts';
-	import { storedDetails, storedInfo, storedSchedule } from './title-stored.ts';
+	import { storedDetails, storedInfo, storedSchedule } from './title-stored.ts'; import { ShowStanding } from './title-standing.svelte.ts';
 	const land = createLibraryLanding(() => own.landOnOpen);
 
 	// The one title page for a movie or show, wherever it is opened from (/title/<kind>/<tmdb> and /library/<id> both render it). Not in the Library: Add (people who manage it) or Ask (members). In the Library: the same page with its Library tab.
@@ -95,7 +95,8 @@
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned);
 	const stored = $derived(tmdb ? undefined : (owned ?? record));
-	$effect(() => void (stored && (details = storedDetails(stored, session.s.id, untrack(() => details?.ask)))));
+	$effect(() => void (stored && (details = storedDetails(stored, session.s.id, standing.now))));
+	const standing = new ShowStanding(() => (mayAsk ? stored : undefined));
 	// "Accent from the poster": this title's poster colours the buttons and links while the page is open.
 	$effect(() => {
 		const src = look.posterAccent && details?.poster ? sized(details.poster, 'poster', 92) : '';
@@ -371,7 +372,7 @@
 		void refreshInbox();
 	}
 	function showAsked(s: LookupShow, r: { ask: Ask; joined: boolean; already: boolean }) {
-		if (details) details = { ...details, ask: { id: r.ask.id, state: r.ask.state, state_label: r.ask.state_label, mine: true, people: r.ask.people.length, seasons: r.ask.seasons } };
+		if (details) details = { ...details, ask: standing.asked({ id: r.ask.id, state: r.ask.state, state_label: r.ask.state_label, mine: true, people: r.ask.people.length, seasons: r.ask.seasons }) };
 		const what = `${r.ask.name} (${seasonWords(r.ask.seasons)})`;
 		if (r.ask.state === 'approved') toasts.push(t('discover.titlePage.approved', { name: what }), 'ok', { body: t('discover.titlePage.searchingForRelease') });
 		else if (r.joined) toasts.push(t('discover.titlePage.alreadyRequested', { name: what }), 'ok', { body: t('discover.titlePage.onRequestToo') });
@@ -668,7 +669,7 @@
 			</dl>
 		</div>
 		{@render trailers()}
-		{#if d.kind === 'show'}<SeasonFolds tmdb={d.tmdb} titleId={stored?.id} {seasons} fallback={d.backdrop} />{/if}
+		{#if d.kind === 'show'}<SeasonFolds tmdb={d.tmdb} record={stored} {seasons} fallback={d.backdrop} />{/if}
 		{@render castRow()}
 		<PluginCards cards={pluginSections} testid="title-plugin-sections" />
 		<TitleRows kind={d.kind} tmdb={d.tmdb} complete={!d.partial} bind:info={read} band={false} quickAsk={QuickAsk} ownAsk={d.kind === 'movie' && d.ask?.mine ? d.ask.state : undefined} onasked={(a) => { if (details && !a.four_k) details = { ...details, ask: { id: a.id, state: a.state, state_label: a.state_label, mine: true, people: a.people.length } }; }} onadded={ownAdded} />

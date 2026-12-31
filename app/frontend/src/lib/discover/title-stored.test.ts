@@ -39,8 +39,13 @@ describe('storedDetails', () => {
 	});
 	it('keeps the request just sent until the record lists one', () => {
 		const sent = { id: 12, state: 'asked' as const, state_label: 'Requested', mine: true, people: 1 };
-		expect(storedDetails(show(), 2, sent).ask).toEqual(sent);
-		expect(storedDetails(show({ asks: [ask(4, 'approved', [2])] }), 2, sent).ask?.id).toBe(4);
+		expect(storedDetails(show(), 2, { ask: sent }).ask).toEqual(sent);
+		expect(storedDetails(show({ asks: [ask(4, 'approved', [2])] }), 2, { ask: sent }).ask?.id).toBe(4);
+		// Listed and closed since: it is over.
+		for (const state of ['available', 'turned_down']) expect(storedDetails(show({ asks: [ask(12, state, [2])] }), 2, { ask: sent }).ask).toBeUndefined();
+	});
+	it('says which copies are there and whether it is on the Never-add list', () => {
+		expect(storedDetails(show(), 2, { copies: ['main', '4k'], neverAdd: true })).toMatchObject({ copies: ['main', '4k'], neverAdd: true });
 	});
 });
 

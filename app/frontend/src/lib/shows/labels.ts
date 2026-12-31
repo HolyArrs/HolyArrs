@@ -94,9 +94,18 @@ export function episodeWhy(e: EpisodeView, seasonKept: boolean, showKept: boolea
 	if (!seasonKept) return t('shows.keepOff.season');
 	if (!e.keep_up_to_date) return t('shows.keepOff.episode');
 	if (s?.state === 'not_out_yet') return e.air_date ? t('shows.why.missingOnAir', { date: date(e.air_date) }) : t('shows.why.noAirDate');
-	// Notes like "aired ..." repeat the date already shown beside the episode; the card's reason is not shown while its import runs again.
-	if (s?.reason && !/^airs? |^aired /.test(s.reason) && !staleWhileImporting(s)) return s.reason;
-	return '';
+	return slotWhy(s);
+}
+
+// The server's reason for a slot. Notes like "aired ..." repeat the date already shown beside the episode; the card's reason is not shown while its import runs again.
+export function slotWhy(s: Pick<EpisodeView['slots'][number], 'state' | 'reason'> | undefined): string {
+	return s?.reason && !/^airs? |^aired /.test(s.reason) && !staleWhileImporting(s) ? s.reason : '';
+}
+
+// The season an address names (?season=2), when the show has it.
+export function seasonAsked(url: { searchParams: { get(k: string): string | null } }, seasons: { number: number }[]): number | undefined {
+	const v = url.searchParams.get('season');
+	return v ? seasons.find((s) => String(s.number) === v)?.number : undefined;
 }
 
 // Whether one Version wants the episode: its own choice when it made one, else the episode's and the Version's switches (SlotKept on the server).

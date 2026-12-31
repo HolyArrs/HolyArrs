@@ -513,3 +513,53 @@ for (const [what, tmdb] of [['only in TVDB', undefined], ['with a copied TMDB id
 		}
 	});
 }
+
+test('A member opens an episode of a show with no TMDB id, without the tools for managers', async () => {
+	const id = ids['Harbour Lights'];
+	await withIds(member, id);
+	try {
+		// A link that names a season opens on it, though a newer one exists.
+		await member.goto(`/library/${id}?season=1`);
+		await expect(member.getByTestId('season-row').getByRole('button', { name: 'Season 1' })).toHaveAttribute('aria-pressed', 'true');
+		await expect(member.getByTestId('season-row')).toContainText('First Light');
+		await openLibraryTab(member);
+		await member.getByRole('button', { name: /First Light/ }).click();
+		const sheet = member.getByTestId('episode-sheet');
+		await expect(sheet).toBeVisible();
+		await expect(sheet.getByRole('switch')).toHaveCount(0);
+		await expect(sheet.getByRole('button', { name: /Delete|Look for it/ })).toHaveCount(0);
+	} finally {
+		await member.unroute(`**/api/v1/titles/${id}`);
+	}
+});
+
+test('Change match to another show replaces the episodes listed on the page', async () => {
+	const id = ids['Harbour Lights'];
+	let matched = false;
+	await own.route(`**/api/v1/titles/${id}`, async (r) => {
+		if (r.request().method() !== 'GET') return r.continue();
+		const answer = await r.fetch();
+		const title = (await answer.json()) as { ids: Record<string, string> };
+		title.ids = { tvdb: matched ? '810009' : '810001' };
+		return r.fulfill({ response: answer, json: title });
+	});
+	await own.route(`**/api/v1/titles/${id}/episodes?season=*`, async (r) => {
+		const answer = await r.fetch();
+		const list = (await answer.json()) as { episodes: { name: string }[] };
+		if (matched) for (const e of list.episodes) e.name = `Other ${e.name}`;
+		return r.fulfill({ response: answer, json: list });
+	});
+	try {
+		await own.goto(`/library/${id}`);
+		const row = own.getByTestId('season-row');
+		await expect(row).toContainText('1. Return of the Fog');
+		matched = true;
+		// Any change to the show sends live news, and the page reads the record again.
+		expect((await call('PUT', `/titles/${id}`, { search_words: ['harbour'] })).ok()).toBe(true);
+		await expect(row).toContainText('1. Other Return of the Fog');
+	} finally {
+		await own.unroute(`**/api/v1/titles/${id}`);
+		await own.unroute(`**/api/v1/titles/${id}/episodes?season=*`);
+		await call('PUT', `/titles/${id}`, { search_words: [] });
+	}
+});

@@ -10,14 +10,14 @@ A **release** is one copy offered by an Indexer, such as `Copper.Valley.S01E02.1
 
 ## Search from the show page
 
-1. Open the show.
-2. Press **Search now** at the place that fits:
+1. Open the show and its **Library** tab.
+2. Press the button that fits:
 
-   | Where | Searches |
+   | Button | Searches |
    | --- | --- |
-   | Top of the show | Every season that still needs episodes and has **Keep up to date** on. With the show off, it starts nothing and says to turn the show on; with only off seasons missing episodes, it says to turn those seasons on. |
-   | A season | A season pack if the whole season is missing, otherwise each missing episode. |
-   | An episode | That episode. Says **Find a better copy** when your copy is below Good enough. |
+   | **Get all missing**, above the seasons | Every season that still needs episodes and has **Keep up to date** on. With the show off, it starts nothing and says to turn the show on; with only off seasons missing episodes, it says to turn those seasons on. |
+   | **Get the missing episodes**, on a season | A season pack if the whole season is missing, otherwise each missing episode. |
+   | **Look for it now**, on an episode | That episode, also for a better copy when yours is below Good enough. |
 
 You should see the episodes on **Downloads** within a minute, and in the **Searches** block on Home, for example "Searching for Copper Valley S01E02".
 
@@ -103,7 +103,7 @@ When a show's **Season packs** is set to **Get a few episodes at a time**, HolyA
 
 A show kept in HD and 4K is searched once per Version, each with its own Quality Rules. An HD pack fills only HD episodes. The 4K Version needs its own pack.
 
-**Search now** on an episode looks for every Version. **Choose a release** on an episode lists releases for the main Version. A season's list names the Version next to each release.
+Pick the Version above the seasons first. **Look for it now** and **Choose a release** on an episode are for that Version. A season's list names the Version next to each release.
 
 ### Held and Turned down
 

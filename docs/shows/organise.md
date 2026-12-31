@@ -102,7 +102,7 @@ When files are deleted, your media servers are told to rescan that show's folder
 
 ### History
 
-The show page has a **History** card with the latest rows. **All 12 rows** (the number varies) opens the full History for the show. Rows name their episodes, like "S01E02 The Mill", and their Version when the show has more than one. Each episode has a **History** button with its searches, the release sent, the import, renames, deletes and decisions.
+The show page has a **History** tab. Rows name their episodes, like "S01E02 The Mill", and their Version when the show has more than one. For one episode, press it in the **Library** tab: its sheet lists its searches, the release sent, the import, renames, deletes and decisions.
 
 ### Calendar
 
