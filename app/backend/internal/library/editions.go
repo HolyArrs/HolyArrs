@@ -5,17 +5,18 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 var (
 	ErrEditionIsAlbum   = errors.New("that edition is already the album's own edition")
 	ErrEditionKept      = errors.New("that edition is already kept as its own album")
-	ErrEditionSameName  = errors.New("that edition has the same name as the album; choose it as the album's edition instead")
 	ErrEditionPinned    = errors.New("an extra edition always keeps its own edition")
 	ErrEditionOfEdition = errors.New("add editions from the album itself, not from an extra edition")
 )
@@ -47,13 +48,10 @@ func (s *Service) KeepEdition(ctx context.Context, partID, pressingID int64, by 
 		if err != nil {
 			return err
 		}
-		var pr, main *domain.AlbumPressing
+		var pr *domain.AlbumPressing
 		for i := range ps {
 			if ps[i].ID == pressingID {
 				pr = &ps[i]
-			}
-			if ps[i].Chosen {
-				main = &ps[i]
 			}
 		}
 		switch {
@@ -61,8 +59,6 @@ func (s *Service) KeepEdition(ctx context.Context, partID, pressingID int64, by 
 			return ErrNoSuchPressing
 		case pr.Chosen:
 			return ErrEditionIsAlbum
-		case main != nil && pr.Name == main.Name && pr.Disambiguation == main.Disambiguation:
-			return ErrEditionSameName
 		}
 		kept, err := keptEditionsTx(tx, p)
 		if err != nil {
@@ -71,8 +67,17 @@ func (s *Service) KeepEdition(ctx context.Context, partID, pressingID int64, by 
 		if kept[pr.MBID] {
 			return ErrEditionKept
 		}
+		// All the artist's albums: their folders sit side by side.
+		rows, err := database.Select[mediafiles.Part](ctx, tx, "parts", "title_id = ? AND kind = 'album'", p.TitleID)
+		if err != nil {
+			return err
+		}
+		taken := make([]string, len(rows))
+		for i := range rows {
+			taken[i] = rows[i].Name
+		}
 		now := s.now()
-		e = mediafiles.Part{TitleID: p.TitleID, Kind: "album", Name: editionName(*pr, p.Name), ReleaseType: p.ReleaseType, SecondaryTypes: p.SecondaryTypes,
+		e = mediafiles.Part{TitleID: p.TitleID, Kind: "album", Name: editionName(*pr, p.Name, taken), ReleaseType: p.ReleaseType, SecondaryTypes: p.SecondaryTypes,
 			ReleaseDate: musicDate(pr.Date), ReleaseDatePrecision: musicDatePrecision(pr.Date), KeepUpToDate: true, Included: true,
 			SourceIDs: map[string]string{"musicbrainz": p.SourceIDs["musicbrainz"], "edition": pr.MBID}, Pressings: []mediafiles.Pressing{}}
 		if e.ReleaseDate == nil {
@@ -107,11 +112,18 @@ func (s *Service) KeepEdition(ctx context.Context, partID, pressingID int64, by 
 }
 
 // editionName names a kept edition's album row: the edition's own name, or,
-// when that is the album's name, the name with what sets it apart, so the
-// two never share a folder ("Harbour Songs (deluxe)", "Harbour Songs (2019
-// Digital Media)").
-func editionName(pr domain.AlbumPressing, album string) string {
-	if !strings.EqualFold(strings.TrimSpace(pr.Name), strings.TrimSpace(album)) {
+// when that is the album's name or another row's, the name with what sets it
+// apart ("Harbour Songs (deluxe)", "Harbour Songs (2019 Digital Media)"), so
+// that no two rows share a folder. Twins that differ in none of this get the
+// start of their MusicBrainz id too. taken holds the names of the other rows.
+func editionName(pr domain.AlbumPressing, album string, taken []string) string {
+	free := func(name string) bool {
+		clean := releasename.CleanName(name)
+		return !slices.ContainsFunc(taken, func(t string) bool {
+			return strings.EqualFold(strings.TrimSpace(t), strings.TrimSpace(name)) || clean != "" && releasename.CleanName(t) == clean
+		})
+	}
+	if !strings.EqualFold(strings.TrimSpace(pr.Name), strings.TrimSpace(album)) && free(pr.Name) {
 		return pr.Name
 	}
 	tag := pr.Disambiguation
@@ -128,8 +140,12 @@ func editionName(pr domain.AlbumPressing, album string) string {
 		}
 		tag = strings.Join(bits, " ")
 	}
-	if tag == "" {
-		tag = pr.MBID[:min(8, len(pr.MBID))]
+	if name := pr.Name + " (" + tag + ")"; tag != "" && free(name) {
+		return name
 	}
-	return pr.Name + " (" + tag + ")"
+	name := pr.Name + " (" + strings.TrimSpace(tag+" "+pr.MBID[:min(8, len(pr.MBID))]) + ")"
+	if !free(name) {
+		name = pr.Name + " (" + strings.TrimSpace(tag+" "+pr.MBID) + ")"
+	}
+	return name
 }

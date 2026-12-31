@@ -103,6 +103,21 @@ func TestFoundFileTagsSwitchPressing(t *testing.T) {
 	}
 }
 
+// Files tagged with an edition kept as its own album row do not move the
+// album itself to that edition.
+func TestFoundFileTagsLeaveKeptEdition(t *testing.T) {
+	svc, s, _, id := rematchWorld(t)
+	main := albumsOf(t, s, id)[rgOld].ID
+	own := chosenOf(t, s, main).MBID
+	if _, err := svc.KeepEdition(context.Background(), main, pressingOf(t, s, main, relOldDx).ID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	oldDaysFile(t, s, svc, id, relOldDx)
+	if got := chosenOf(t, s, main).MBID; got != own {
+		t.Fatalf("the album moved to the kept edition: %s, want %s", got, own)
+	}
+}
+
 // One stray file tagged with the deluxe release does not move an album
 // whose other files sit untagged in the same folder.
 func TestFoundStrayFileKeepsPressing(t *testing.T) {

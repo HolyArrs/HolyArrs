@@ -95,7 +95,8 @@ func chosenByPerson(ps []domain.AlbumPressing) bool {
 
 // followFilePressing switches an album to the Pressing its files' tags
 // name (see filePressing) and says whether they named one. A Pressing
-// picked by hand stays. The choice is stored as automatic and kept across
+// picked by hand stays, and one kept as its own album row stays that row's.
+// The choice is stored as automatic and kept across
 // refreshes like any chosen Pressing.
 func (s *Service) followFilePressing(ctx context.Context, partID int64, ps []domain.AlbumPressing, abs []string, by domain.Actor) (bool, error) {
 	i := filePressing(ps, abs)
@@ -105,6 +106,9 @@ func (s *Service) followFilePressing(ctx context.Context, partID int64, ps []dom
 	return true, s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var p mediafiles.Part
 		if err := database.Get(ctx, tx, "parts", partID, &p); err != nil {
+			return err
+		}
+		if kept, err := keptEditionsTx(tx, p); err != nil || kept[ps[i].MBID] {
 			return err
 		}
 		return s.choosePressingTx(ctx, tx, p, ps[i], "auto", by)
