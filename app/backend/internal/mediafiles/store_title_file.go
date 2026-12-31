@@ -33,6 +33,27 @@ func EmptySlotsOfFileTx(ctx context.Context, tx *sql.Tx, fileID int64, reason st
 // Unary + keeps SQLite from turning OR against s.state into a global slots_state scan.
 const GoneSlotSQL = `(+s.state = 'in_library' AND EXISTS (SELECT 1 FROM files mf WHERE mf.id = s.file_id AND mf.state = 'missing' AND mf.protected = 0))`
 
+// HeldItemSQL matches an item (i) that any of its Slots has a File on disk for.
+const HeldItemSQL = `EXISTS (SELECT 1 FROM slots hs JOIN files hf ON hf.id = hs.file_id WHERE hs.item_id = i.id AND hf.state = 'present')`
+
+// HeldItems are a title's items with a File on disk in any Version.
+func HeldItems(ctx context.Context, db database.Lister, titleID int64) (map[int64]bool, error) {
+	rows, err := db.QueryContext(ctx, "SELECT i.id FROM items i WHERE i.title_id = ? AND "+HeldItemSQL, titleID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out[id] = true
+	}
+	return out, rows.Err()
+}
+
 // NoFileSQL matches a Slot (s) with no File on disk, as far as is known.
 // Kept as IN (...) so full-library Missing lists can use MULTI-INDEX OR on slots_file.
 const NoFileSQL = `(s.file_id IS NULL OR s.file_id IN (SELECT id FROM files WHERE state = 'missing'))`

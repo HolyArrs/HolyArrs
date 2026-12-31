@@ -41637,6 +41637,10 @@
                     "format": "int64",
                     "type": "integer"
                   },
+                  "missing_everywhere": {
+                    "description": "Shows with more than one Version, a whole-show search only: look for just the episodes no Version has a file for.",
+                    "type": "boolean"
+                  },
                   "season": {
                     "description": "Shows: search this season (0 is specials).",
                     "type": "integer"

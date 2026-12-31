@@ -415,6 +415,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		if shows, ep, err = s.episodeSet(ctx, c, out); err != nil {
 			return err
 		}
+		if err = s.markElsewhere(ctx, &shows, r.Job.Params); err != nil {
+			return err
+		}
 		q = showQuery(ti, ep.ref.Season, ep)
 	}
 	q.other = s.nameAsk(ctx, ti, handSearch)

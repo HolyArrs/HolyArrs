@@ -13,7 +13,7 @@ import { toasts } from '#lib/core/toasts.svelte.ts';
 import type { EventRecord, TitleView } from '#lib/core/types.ts';
 import { live } from '#lib/core/live.svelte.ts';
 import { date } from '#lib/core/format.ts';
-import { emptySearchKey, showOwnedWords } from './title-library-words.ts';
+import { emptySearchKey, showFailed, showOwnedWords } from './title-library-words.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
 
@@ -100,7 +100,8 @@ export function createOwnedTitle() {
 			if (o.show) {
 				const sh = o.show;
 				if ((sh.downloading ?? 0) > 0) return { kind: 'downloading', label: sh.downloading === 1 ? t('discover.titleOwned.downloadingEpisodeOne') : t('discover.titleOwned.downloadingEpisodeOther', { n: sh.downloading ?? 0 }) };
-				if ((sh.failed ?? 0) > 0) return { kind: 'failed', label: t('discover.titleOwned.failedCount', { n: sh.failed ?? 0 }) };
+				const failed = showFailed(sh);
+				if (failed > 0) return { kind: 'failed', label: t('discover.titleOwned.failedCount', { n: failed }) };
 				return showOwnedWords(sh);
 			}
 			if (ownDownload) return { kind: 'downloading', label: ownDownload.download ? t('discover.titleOwned.downloadingPercent', { percent: Math.floor(Math.min(Math.max(ownDownload.download.progress, 0), 1) * 100) }) : t('discover.titleOwned.downloading') };
@@ -122,13 +123,13 @@ export function createOwnedTitle() {
 			const held = (o.slots ?? []).find((x) => x.state === 'held' && x.reason);
 			return { kind: 'missing', label: trying ? serverWords(trying.state_label) : t('discover.titleOwned.notDownloaded'), reason: held ? serverWords(held.reason) : undefined };
 		});
-		async function ownRun(what: 'search' | 'refresh' | 'keep') {
+		async function ownRun(what: 'search' | 'refresh' | 'keep', missingEverywhere = false) {
 			const o = owned;
 			if (!o) return;
 			busyAction = what;
 			try {
 				if (what === 'search') {
-					const none = emptySearchKey(await api.post(`/titles/${o.id}/search`, {}), o);
+					const none = emptySearchKey(await api.post(`/titles/${o.id}/search`, missingEverywhere ? { missing_everywhere: true } : {}), o, missingEverywhere);
 					if (none) toasts.push(t(none), 'info');
 					else toasts.push(t('discover.titleOwned.searchingFor', { name: o.name }), 'info', { href: `/library/${o.id}` });
 				} else if (what === 'refresh') {
