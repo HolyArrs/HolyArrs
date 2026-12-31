@@ -225,10 +225,13 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	if err != nil {
 		return a, false, err
 	}
+	// Open pages learn of the yes now, not when the title is in: the ask
+	// leaves Waiting before someone else answers it.
+	s.changed(context.WithoutCancel(ctx), a.ID)
 	// The add runs apart from the approver's request, with its own limit: a
 	// closed tab or a page change ends that request, and must not stop an
 	// approval halfway.
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), approveAddLimit)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), addTimeout)
 	defer cancel()
 	// The audio languages only go on a title this approval adds: changing a
 	// title already in the Library is a Library edit, not an approval.
@@ -248,7 +251,7 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	// so the title is added as it would be had both been asked for (main
 	// copy, 4K beside it). addAlso finds it there afterwards.
 	if a.FourK {
-		early, cancel := context.WithTimeout(context.WithoutCancel(ctx), approveAddLimit)
+		early, cancel := context.WithTimeout(context.WithoutCancel(ctx), addTimeout)
 		for i, c := range opt.AlsoCopies {
 			if l, ok := lineByID(lines, c.Quality); ok && c.Quality != QualityFourK {
 				if err := s.addOneCopy(early, a, set, l, c, by); err != nil {
@@ -343,6 +346,10 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 // metadata server has not kept yet can take half a minute, and a large
 // Library folder on a busy disk minutes to list.
 const approveAddLimit = 5 * time.Minute
+
+// addTimeout is when the add gives up: a little before approveAddLimit, so
+// it has ended before a decline is let through.
+const addTimeout = approveAddLimit - 15*time.Second
 
 // ErrNotAddedSlow answers an approval whose title could not be added because
 // the metadata server did not answer in time.
@@ -713,8 +720,8 @@ func linePlace(ctx context.Context, db querier, a domain.Ask, set Settings, opt 
 }
 
 // adding says the ask was approved a moment ago and its title is still on
-// its way into the Library. An approval gives up about approveAddLimit after
-// it began, so a later ask is not held back.
+// its way into the Library. An approval gives up before approveAddLimit has
+// passed (addTimeout), so a later ask is not held back.
 func (s *Service) adding(a domain.Ask) bool {
 	return a.State == domain.AskApproved && a.TitleID == nil && a.DecidedAt != nil && s.now().Sub(*a.DecidedAt) < approveAddLimit
 }
