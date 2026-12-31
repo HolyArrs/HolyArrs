@@ -552,6 +552,7 @@
 	"requests.page.title": "Requests · HolyArrs",
 	"requests.page.theRequest": "the request",
 	"requests.page.nRequests": "{n} requests",
+	"requests.page.namesMore": "{list} and {n} more",
 	"requests.page.alreadyDeclined": "{name} already declined",
 	"requests.page.alreadyApproved": "{name} already approved",
 	"requests.page.alreadyAnswered": "{name} already answered",

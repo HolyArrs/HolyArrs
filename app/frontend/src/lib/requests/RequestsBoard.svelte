@@ -249,6 +249,8 @@
 	}
 	function pickKeys(e: KeyboardEvent) {
 		if (e.key !== 'Escape' || !picks.length || e.defaultPrevented || sfMenu || document.querySelector('dialog[open]')) return;
+		// Escape in the alerts or the side menu closes those and leaves the ticks alone.
+		if (e.target !== document.body && !(e.target instanceof Element && e.target.closest('.desktop'))) return;
 		if (e.target instanceof Element && e.target.closest('input:not([type="checkbox"]), textarea, select, [role="menu"]')) return;
 		stopPicking();
 	}
@@ -572,6 +574,7 @@
 	.pick input:focus-visible { outline: none; }
 	.pick:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 	@media (hover: hover) and (pointer: fine) { .pick:not(.any) { opacity: 0; } .bc:hover .pick, .pick:focus-within { opacity: 1; } }
+	@media (any-pointer: coarse) { .pick:not(.any) { opacity: 1; } } /* A laptop with a touch screen: a finger cannot hover. */
 	@media (pointer: coarse) { .pick { top: 6px; left: 6px; width: 44px; height: 44px; } }
 	.bc.picked { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 2px; }
 	.open { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }

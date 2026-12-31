@@ -6,8 +6,8 @@ import type { Ask } from '#lib/core/types.ts';
 type Row = Pick<Ask, 'id' | 'state'>;
 export type Mode = 'approve' | 'turn_down';
 
-/** Why an answer did not count: refused with the reason, or answered by someone else first. */
-export type Outcome = { how: 'refused'; why: string } | { how: 'taken' };
+/** What there is to say about an answer: refused with the reason, answered by someone else first, or counted with a note from the server. */
+export type Outcome = { how: 'refused'; why: string } | { how: 'taken' } | { how: 'noted'; declined: boolean; why: string };
 
 export function createPicked() {
 	let ids = $state.raw(new Set<number>());
@@ -35,17 +35,41 @@ export function createPicked() {
 	};
 }
 
+/** The requests as one list per title, each title's main copy before its 4K one. */
+export function byTitle<T extends Pick<Ask, 'id' | 'kind' | 'tmdb_id' | 'ref' | 'four_k'>>(list: T[]): T[][] {
+	const out = new Map<string, T[]>();
+	for (const a of list) {
+		const key = `${a.kind}:${a.tmdb_id || a.ref || `#${a.id}`}`;
+		out.set(key, [...(out.get(key) ?? []), a]);
+	}
+	return [...out.values()].map((same) => same.sort((a, b) => Number(!!a.four_k) - Number(!!b.four_k) || a.id - b.id));
+}
+
+// A message names a few: two hundred names would fill the screen.
+const NAMED = 3;
+const named = (names: string[]) => (names.length > NAMED + 1 ? t('requests.page.namesMore', { list: names.slice(0, NAMED).join(', '), n: names.length - NAMED }) : names.join(', '));
 const words = (names: string[]) => (names.length === 1 ? names[0] : t('requests.page.nRequests', { n: names.length }));
 
-/** One message for all that were refused, by reason, and one for those someone else answered first: a message each would push the first ones off the screen. */
-export function sayOutcomes(mode: Mode, list: { name: string; end: Outcome }[]) {
-	const reasons = new Map<string, string[]>();
-	for (const { name, end } of list) if (end.how === 'refused') reasons.set(end.why, [...(reasons.get(end.why) ?? []), name]);
-	const refused = [...reasons.values()].flat();
-	if (refused.length) {
-		const body = refused.length === 1 ? [...reasons.keys()][0] : [...reasons].map(([why, names]) => `${names.join(', ')}: ${why}`).join(' ');
-		toasts.push(t(mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name: words(refused) }), 'fail', { body });
+/** One message for all that were refused, by reason, and one for each other way they ended: a message each would push the first ones off the screen. */
+export function sayOutcomes(mode: Mode, list: { id: number; name: string; end: Outcome }[], open: (id?: number) => void) {
+	const byReason = (of: (end: Outcome) => string | undefined) => {
+		const reasons = new Map<string, string[]>();
+		for (const { name, end } of list) {
+			const why = of(end);
+			if (why !== undefined) reasons.set(why, [...(reasons.get(why) ?? []), name]);
+		}
+		const names = [...reasons.values()].flat();
+		return { names, body: names.length === 1 ? [...reasons.keys()][0] : [...reasons].map(([why, some]) => `${named(some)}: ${why}`).join(' ') };
+	};
+	const refused = byReason((x) => (x.how === 'refused' ? x.why : undefined));
+	if (refused.names.length) {
+		const only = refused.names.length === 1 ? list.find((x) => x.end.how === 'refused')?.id : undefined;
+		toasts.push(t(mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name: words(refused.names) }), 'fail', { body: refused.body, action: { label: t('requests.board.requests'), run: () => open(only) } });
+	}
+	for (const declined of [false, true]) {
+		const noted = byReason((x) => (x.how === 'noted' && x.declined === declined ? x.why : undefined));
+		if (noted.names.length) toasts.push(t(declined ? 'requests.page.declinedToast' : 'requests.page.approvedToast', { one: words(noted.names) }), 'info', { body: noted.body });
 	}
 	const taken = list.filter((x) => x.end.how === 'taken').map((x) => x.name);
-	if (taken.length) toasts.push(t('requests.page.alreadyAnswered', { name: words(taken) }), 'info', taken.length > 1 ? { body: taken.join(', ') } : {});
+	if (taken.length) toasts.push(t('requests.page.alreadyAnswered', { name: words(taken) }), 'info', taken.length > 1 ? { body: named(taken) } : {});
 }

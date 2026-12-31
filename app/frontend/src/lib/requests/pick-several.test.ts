@@ -1,10 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'svelte/server';
 
-const pushed: { text: string; tone: string; body?: string }[] = [];
-vi.mock('#lib/core/toasts.svelte.ts', () => ({ toasts: { push: (text: string, tone: string, o: { body?: string } = {}) => void pushed.push({ text, tone, body: o.body }) } }));
+type Said = { text: string; tone: string; body?: string };
+const pushed: Said[] = [];
+const buttons: (() => void)[] = [];
+vi.mock('#lib/core/toasts.svelte.ts', () => ({ toasts: { push: (text: string, tone: string, o: { body?: string; action?: { run: () => void } } = {}) => {
+	pushed.push({ text, tone, body: o.body });
+	if (o.action) buttons.push(o.action.run);
+} } }));
 
-import { createPicked, sayOutcomes } from './pick-several.svelte.ts';
+import { byTitle, createPicked, sayOutcomes, type Mode, type Outcome } from './pick-several.svelte.ts';
 import RequestsSelectBar from './RequestsSelectBar.svelte';
 
 const row = (id: number, state: 'asked' | 'approved' | 'turned_down' = 'asked') => ({ id, state });
@@ -58,20 +63,27 @@ describe('requests whose answer was refused', () => {
 });
 
 describe('what is said about answers that did not count', () => {
-	beforeEach(() => void (pushed.length = 0));
+	const open = vi.fn();
+	const say = (mode: Mode, list: { name: string; end: Outcome }[]) => sayOutcomes(mode, list.map((x, i) => ({ id: i + 1, ...x })), open);
+	beforeEach(() => {
+		pushed.length = buttons.length = 0;
+		open.mockClear();
+	});
 
 	it('says nothing when all went through', () => {
-		sayOutcomes('approve', []);
+		say('approve', []);
 		expect(pushed).toEqual([]);
 	});
 
 	it('names one with its reason', () => {
-		sayOutcomes('turn_down', [{ name: 'Dune', end: { how: 'refused', why: 'Try again.' } }]);
+		say('turn_down', [{ name: 'Dune', end: { how: 'refused', why: 'Try again.' } }]);
 		expect(pushed).toEqual([{ text: "Couldn't decline Dune", tone: 'fail', body: 'Try again.' }]);
+		buttons[0]();
+		expect(open).toHaveBeenCalledWith(1);
 	});
 
 	it('names several in one message, by reason', () => {
-		sayOutcomes('approve', [
+		say('approve', [
 			{ name: 'Dune', end: { how: 'refused', why: 'No folder.' } },
 			{ name: 'Heat', end: { how: 'refused', why: 'Try again.' } },
 			{ name: 'Alien', end: { how: 'refused', why: 'No folder.' } }
@@ -80,7 +92,7 @@ describe('what is said about answers that did not count', () => {
 	});
 
 	it('says apart which ones someone else answered first', () => {
-		sayOutcomes('approve', [
+		say('approve', [
 			{ name: 'Dune', end: { how: 'taken' } },
 			{ name: 'Heat', end: { how: 'refused', why: 'Try again.' } },
 			{ name: 'Alien', end: { how: 'taken' } }
@@ -89,6 +101,34 @@ describe('what is said about answers that did not count', () => {
 			{ text: "Couldn't approve Heat", tone: 'fail', body: 'Try again.' },
 			{ text: '2 requests already answered', tone: 'info', body: 'Dune, Alien' }
 		]);
+	});
+
+	it('names only a few of many', () => {
+		say('approve', Array.from({ length: 200 }, (_, i) => ({ name: `Film ${i + 1}`, end: { how: 'refused', why: 'No folder.' } as const })));
+		expect(pushed).toEqual([{ text: "Couldn't approve 200 requests", tone: 'fail', body: 'Film 1, Film 2, Film 3 and 197 more: No folder.' }]);
+		buttons[0]();
+		expect(open).toHaveBeenCalledWith(undefined);
+	});
+
+	it('says in one message which were declined because a streaming service has them', () => {
+		const why = 'On your streaming services.';
+		say('approve', [
+			{ name: 'Dune', end: { how: 'noted', declined: true, why } },
+			{ name: 'Heat', end: { how: 'noted', declined: true, why } },
+			{ name: 'Alien', end: { how: 'noted', declined: false, why: 'That copy was there.' } }
+		]);
+		expect(pushed).toEqual([
+			{ text: 'Alien approved', tone: 'info', body: 'That copy was there.' },
+			{ text: '2 requests declined', tone: 'info', body: `Dune, Heat: ${why}` }
+		]);
+	});
+});
+
+describe('the order answers are sent in', () => {
+	it('keeps the requests of one title together, its main copy before 4K', () => {
+		const ask = (id: number, tmdb_id: string, four_k = false, kind: 'movie' | 'show' = 'movie', ref = '') => ({ id, tmdb_id, four_k, kind, ref });
+		const lists = byTitle([ask(1, '10', true), ask(2, '20'), ask(3, '10'), ask(4, '10', false, 'show'), ask(5, '', false, 'show', 'tvdb:7'), ask(6, '', true, 'show', 'tvdb:7'), ask(7, ''), ask(8, '')]);
+		expect(lists.map((same) => same.map((a) => a.id))).toEqual([[3, 1], [2], [4], [5, 6], [7], [8]]);
 	});
 });
 

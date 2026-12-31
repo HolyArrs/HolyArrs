@@ -7,7 +7,7 @@ type Waiting = Record<number, { sending?: boolean; timer: ReturnType<typeof setT
 export function createOfferUndo(pending: Waiting, ms: number) {
 	// Each waiting decision's Undo toast, so leaving the page can take the Undo away.
 	const undoToast = new Map<number, number>();
-	function offerUndo(ids: number[], words: string, body?: string) {
+	function offerUndo(ids: number[], words: string, body?: string, undone?: () => void) {
 		const toastId = toasts.push(words, 'ok', {
 			...(body ? { body } : {}),
 			ms,
@@ -20,6 +20,7 @@ export function createOfferUndo(pending: Waiting, ms: number) {
 						clearTimeout(p.timer);
 						delete pending[id];
 					}
+					undone?.();
 				}
 			}
 		});

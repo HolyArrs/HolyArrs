@@ -94,6 +94,12 @@ test('ticked requests are approved together; one that fails is named and stays t
 
 	await own.keyboard.press('Space');
 	await tick('mallow').check();
+	// Escape in the alerts closes them only.
+	await own.locator('.alerts-bell').click();
+	await expect(own.locator('.alerts-bell')).toHaveAttribute('aria-expanded', 'true');
+	await own.keyboard.press('Escape');
+	await expect(own.locator('.alerts-bell')).toHaveAttribute('aria-expanded', 'false');
+	await expect(bar()).toContainText('2 selected');
 	await own.screenshot({ path: test.info().outputPath('picked-desktop.png') });
 	await bar().getByRole('button', { name: 'Approve 2' }).click();
 	await expect(own.getByRole('status').filter({ hasText: '2 requests approved' })).toBeVisible();
@@ -111,4 +117,24 @@ test('ticked requests are approved together; one that fails is named and stays t
 	await own.getByRole('button', { name: 'Undo' }).click();
 	await expect(card(own, names.walnut)).toBeVisible();
 	expect(await stateOf('walnut')).toBe('asked');
+	await expect(tick('walnut')).toBeChecked();
+});
+
+test('an answer someone else gave during the Undo time is kept, though the list no longer holds it', async () => {
+	await own.goto('/requests');
+	await tick('walnut').check();
+	// Every later read of the list leaves it out, as a long list does with old requests.
+	const lists = (url: URL) => url.pathname.endsWith('/api/v1/asks');
+	await own.route(lists, async (r) => {
+		const answer = await r.fetch();
+		const page = (await answer.json()) as { asks: { id: number }[] };
+		page.asks = page.asks.filter((a) => a.id !== ids.walnut);
+		await r.fulfill({ response: answer, json: page });
+	});
+	await bar().getByRole('button', { name: 'Decline 1' }).click();
+	await own.getByRole('dialog').getByRole('button', { name: 'Decline', exact: true }).click();
+	expect((await call('POST', `/asks/${ids.walnut}/approve`, {})).ok()).toBe(true);
+	await expect(own.getByText(`${names.walnut} already answered`)).toBeVisible({ timeout: 20_000 });
+	expect(await stateOf('walnut')).toBe('approved');
+	await own.unroute(lists);
 });
