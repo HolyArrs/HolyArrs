@@ -2,7 +2,6 @@ package books
 
 import (
 	"fmt"
-	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -19,8 +18,6 @@ type found struct {
 	stem string // its name without the extension
 	at   Place  // what the folders say
 }
-
-func (f *found) name() string { return path.Base(f.Path) }
 
 func byPlace(a, b Place) int {
 	if a.Part != b.Part {

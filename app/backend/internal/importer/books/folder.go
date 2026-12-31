@@ -56,6 +56,15 @@ func (f *found) format() string {
 // *Refusal when dir cannot be read or holds too much, and never about a single
 // file: those are in Refused.
 func ReadFolder(ctx context.Context, dir string, linked func(string) (os.FileInfo, bool)) (Folder, error) {
+	return readFolder(ctx, dir, linked, true)
+}
+
+// ReadLoose is ReadFolder for the files directly in dir only.
+func ReadLoose(ctx context.Context, dir string, linked func(string) (os.FileInfo, bool)) (Folder, error) {
+	return readFolder(ctx, dir, linked, false)
+}
+
+func readFolder(ctx context.Context, dir string, linked func(string) (os.FileInfo, bool), deep bool) (Folder, error) {
 	root := filepath.Clean(dir)
 	fi, err := os.Stat(root)
 	if err != nil {
@@ -100,7 +109,7 @@ func ReadFolder(ctx context.Context, dir string, linked func(string) (os.FileInf
 			switch {
 			case rel == ".":
 				return nil
-			case systemName(d.Name()):
+			case !deep || systemName(d.Name()):
 				return fs.SkipDir
 			case strings.Count(rel, "/") >= maxLevels:
 				u, _ := in(rel)
@@ -124,6 +133,9 @@ func ReadFolder(ctx context.Context, dir string, linked func(string) (os.FileInf
 	}
 	return sortOut(ctx, units, filepath.Base(root))
 }
+
+// IsBook says a file name can be that of an ebook or audiobook that is read.
+func IsBook(name string) bool { return fileKinds[strings.ToLower(path.Ext(name))] == "book" }
 
 // systemName says a folder is hidden or one a disk station or a system keeps
 // for itself. Others that start with a sign can be the title of a book.

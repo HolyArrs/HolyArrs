@@ -79,7 +79,7 @@ func (e epub) read(name string, limit int64) ([]byte, error) {
 	if err != nil {
 		return nil, refuse(Damaged, "a file in it cannot be unpacked")
 	}
-	defer r.Close()
+	defer func() { _ = r.Close() }()
 	b, err := io.ReadAll(io.LimitReader(r, limit+1))
 	switch {
 	case errors.Is(err, errBudget) || int64(len(b)) > limit:

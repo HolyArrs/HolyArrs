@@ -90,7 +90,7 @@ func readFile(path string, linked func(string) (os.FileInfo, bool)) (File, []byt
 	if !fi.Mode().IsRegular() {
 		ok := false
 		if linked != nil {
-			fi, ok = linked(path)
+			_, ok = linked(path)
 		}
 		if !ok {
 			return File{}, nil, refuse(Unsupported, "not a plain file")
@@ -100,7 +100,7 @@ func readFile(path string, linked func(string) (os.FileInfo, bool)) (File, []byt
 	if err != nil {
 		return File{}, nil, unreadable(err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	if fi, err = f.Stat(); err != nil {
 		return File{}, nil, unreadable(err)
 	}

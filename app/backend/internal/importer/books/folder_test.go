@@ -195,6 +195,7 @@ func TestMoreFolders(t *testing.T) {
 			"x: m4b×1\nx/Rivergate - Ash: epub×1 pdf×1"},
 		"a subtitle or another book":        {[]bookfiles.File{file("x/Rivergate.epub", called("Rivergate")), file("x/Rivergate - Ash.m4b", called("Rivergate - Ash"))}, "x: m4b×1 epub×1!titles_differ"},
 		"a series or another book":          {[]bookfiles.File{file("x/a.epub", in("Rivergate", "")), file("x/b.m4b", in("Rivergate, Book 2", ""))}, "x: m4b×1 epub×1!titles_differ"},
+		"one number written two ways":       {[]bookfiles.File{file("x/a.epub", called("Rivergate, Book 1")), file("x/b.m4b", called("Rivergate, Vol. 1"))}, "x: m4b×1\nx: epub×1"},
 		"the same place":                    {[]bookfiles.File{file("x/a.epub", in("Rivergate", "2")), file("x/b.m4b", in("Rivergate - Ash", "2"))}, "x: m4b×1 epub×1"},
 		"a novel":                           {[]bookfiles.File{file("x/a.epub", called("Ash")), file("x/b.m4b", called("Ash: A Novel"))}, "x: m4b×1 epub×1"},
 		"the series before the title":       {[]bookfiles.File{file("x/a.epub", called("Ash")), file("x/b.m4b", called("Rivergate 2 - Ash"))}, "x: m4b×1 epub×1"},
