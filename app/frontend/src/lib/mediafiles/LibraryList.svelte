@@ -385,7 +385,7 @@
 			</ul>
 			</div>
 		{:else}
-			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} style="--row-title: {rowTitle}px; --acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
+			<div class="rows {view}" class:v-rows={view === 'rows'} class:has-select={selecting} class:headed={!phone && view !== 'overview'} style="--row-title: {rowTitle}px; --acts-w: {actsW}px; --cols: {gridCols}; --table-min: {tableMin}px; --banner-w: {bannerW}px; --row-pad: {20 + touchActs + (view === 'table' && !phone && hiddenCols > 0 ? 16 : 0)}px" bind:this={listEl}>
 				{#if view === 'rows' && !phone}
 					<div class="lh" role="presentation" style="--facts: {factsTpl}">
 						{#if selecting}<span></span>{/if}
@@ -603,17 +603,15 @@
 </div>
 
 <style>
-	.content { min-width: 0; }
-	.with-rail { min-width: 0; }
+	.content, .with-rail { min-width: 0; }
 	.with-rail.has-rail { display: grid; grid-template-columns: minmax(0, 1fr) 26px; gap: 12px; align-items: start; }
 	/* Rows: a ledger. 54 px a title, a small poster, the name and year, the kept bell, the status with its colour dot, three facts, the actions. */
 	.lh, .lr { display: grid; grid-template-columns: 52px minmax(var(--row-title, 190px), 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); align-items: center; gap: 0 12px; }
 	.rows.has-select .lh, .rows.has-select .lr { grid-template-columns: 28px 52px minmax(var(--row-title, 190px), 1fr) 26px var(--facts, 150px) var(--acts-w, 12px); }
 	.lk { display: flex; }
 	.lsel { display: grid; place-items: center; padding-inline-start: 10px; }
-	.lr { position: relative; }
-	.lh { position: relative; min-height: 40px; padding-inline-end: 10px; background: color-mix(in srgb, var(--text) 3%, transparent); border-bottom: 1px solid var(--line); }
-	.lr { height: var(--row-h, 54px); padding-inline-end: 10px; }
+	.lh { min-height: 40px; padding-inline-end: 10px; border-bottom: 1px solid var(--line); }
+	.lr { position: relative; height: var(--row-h, 54px); padding-inline-end: 10px; }
 	.rows.v-rows .entry::before { left: 0; right: 0; }
 	.lp { position: relative; display: block; width: 32px; margin-inline-start: 10px; border-radius: calc(5px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 	.lp.round { border-radius: 50%; }
@@ -649,7 +647,11 @@
 	.row { display: grid; grid-template-columns: var(--cols); align-items: center; gap: 0 16px; min-height: var(--row-h, 100px); padding: 0 var(--row-pad, 20px) 0 8px; width: 100%; box-sizing: border-box; }
 	/* The virtual list moves its own rows (a top spacer); the browser's scroll anchoring must not also correct for them, or the two chase each other. */
 	.body { overflow-anchor: none; }
-	.row.head { position: relative; min-height: 40px; background: color-mix(in srgb, var(--text) 3%, transparent); border-bottom: 1px solid var(--line); }
+	.row.head { min-height: 40px; border-bottom: 1px solid var(--line); }
+	/* The headings stay under the toolbar while the list scrolls. A theme's sheet can be see-through, so the page colour lies under it and no row shows through. */
+	.lh, .row.head { position: sticky; top: var(--topbar); z-index: 4; background: linear-gradient(var(--head-bg), var(--head-bg)), var(--bg); --head-bg: color-mix(in srgb, var(--text) 3%, var(--sheet-a)); }
+	@media (max-width: 767px) { .lh, .row.head { top: 0; } } /* The phone toolbar scrolls away. */
+	.rows.headed::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: var(--edge); pointer-events: none; } /* The sheet's edge, over the solid headings. */
 	/* Sentence case, like Downloads' column headings. A long translated heading wraps inside its column and hyphenates a too-long word. */
 	.h { color: color-mix(in srgb, var(--text) 78%, transparent); font: 600 12px/1.1 var(--font-ui); text-align: left; white-space: normal; overflow-wrap: break-word; hyphens: auto; }
 	.h.more { position: absolute; right: 6px; top: 50%; translate: 0 -50%; padding: 3px 5px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 8%, transparent); letter-spacing: 0; cursor: help; }
@@ -657,10 +659,10 @@
 	.lh .h.more { position: static; translate: none; justify-self: start; }
 	/* Numbers read from the left, as in Rows, so the last column sits beside the one before it, not against the far edge. */
 	.sort { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; }
-	.sort[aria-pressed='true'] { color: var(--text); }
-	.sort:hover { color: var(--text); }
+	.sort[aria-pressed='true'], .sort:hover { color: var(--text); }
 	.sort:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
 	.dir { color: var(--accent); }
+	.rows > .body :global(:is(a, button, input)) { scroll-margin-top: 48px; } /* A control reached by keyboard stops below the headings. */
 	.entry { position: relative; outline: none; cursor: pointer; scroll-margin-top: 84px; transition: background var(--dur-fast) var(--ease-out); }
 	:global(.library.selecting) .entry, :global(.library.selecting) .grid > li { scroll-margin-bottom: 120px; }
 	/* Every row carries its top line, so a row's height never changes when the virtual window drops the row above it (that would nudge the list 1px). */
@@ -691,7 +693,7 @@
 	.name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 	.name a { color: var(--text); font: var(--t-title3, var(--t-headline)); font-weight: 600; text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 	.sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-muted); font: var(--t-footnote); }
-	.sub:empty { display: none; }
+	.sub:empty, .acts:empty { display: none; }
 	.facts { color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.c { min-width: 0; color: var(--text); font: var(--t-callout); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.c.path { color: var(--text-muted); font: var(--t-footnote); font-family: var(--font-mono, ui-monospace, monospace); direction: rtl; text-align: left; }
@@ -710,7 +712,6 @@
 	.lstate.idle .ls-bar i { background: var(--text-faint); }
 	.num-t { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
 	.acts { position: absolute; right: 10px; top: calc(var(--row-h, 100px) / 2); translate: 0 -50%; z-index: 1; display: flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--sheet-a) 86%, transparent); box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 6%); backdrop-filter: blur(8px); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
-	.acts:empty { display: none; }
 	.entry:hover .acts, .entry:focus-within .acts { opacity: 1; }
 	@media (hover: none) { .acts { opacity: 1; } }
 
@@ -734,9 +735,7 @@
 	/* A long name wraps (up to three lines) beside the year and the bell, which never break. */
 	.ov h2 a { flex: 0 1 auto; min-width: 0; color: var(--text); text-decoration: none; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; overflow-wrap: break-word; }
 	.yr { flex: none; white-space: nowrap; color: var(--text-muted); font: var(--t-callout); font-variant-numeric: tabular-nums; }
-	.ov-text { margin: 0; color: var(--text-muted); font: var(--t-callout); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-	/* A description reads best at a book's line length; the rest of the row is the facts'. */
-	.ov-text { max-width: 68ch; }
+	.ov-text { margin: 0; color: var(--text-muted); font: var(--t-callout); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 68ch; } /* A book's line length; the rest of the row is the facts'. */
 	.ov-prog { display: flex; align-items: center; gap: 10px; margin-top: auto; }
 	.ov .meter { flex: 0 1 280px; }
 	.ov-count { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
