@@ -6,7 +6,7 @@
 	import { personText, shownPerson } from '#lib/core/plain.ts';
 	import { createDeclineDialog } from '#lib/requests/index.ts';
 	import { createAskLive } from '#lib/requests/index.ts';
-	import { createTakeBack, createRemoveFlow, anyShared, createApproveAll, createTabReader, movedCounts, readList, tabCap, type Counts, type ListPage } from '#lib/requests/index.ts';
+	import { createPicked, sayOutcomes, type Mode, type Outcome, createTakeBack, createRemoveFlow, anyShared, createApproveAll, createTabReader, movedCounts, readList, tabCap, type Counts, type ListPage } from '#lib/requests/index.ts';
 	import { createAskCards } from '#lib/requests/index.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -50,7 +50,7 @@
 	let person = $state(0);
 	const ofKind = $derived((kind === 'all' ? asks : asks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
-	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
+	type Pending = { mode: Mode; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
 	let pending = $state<Record<number, Pending>>({});
 	const viewOf = (a: Ask): Ask => {
 		const p = pending[a.id];
@@ -70,16 +70,8 @@
 	// The kind chips show once asks of more than one kind are listed.
 	const bothKinds = $derived(new Set(asks.map((a) => a.kind)).size > 1);
 	const counts = $derived(tabCounts(viewed));
-	// Bulk choice: waiting asks only.
-	let chosen = $state<Set<number>>(new Set());
-	const choosable = $derived(approver && apTab === 'pending');
-	const chosenAsks = $derived(shown.filter((a) => chosen.has(a.id)));
-	function toggleChosen(id: number) {
-		const next = new Set(chosen);
-		if (next.has(id)) next.delete(id);
-		else next.add(id);
-		chosen = next;
-	}
+	// The requests ticked to be answered together: waiting ones only.
+	const picked = createPicked();
 	const UNDO_MS = 6000;
 
 	/** Puts the server's answer on its card and moves the totals with it, so the tabs agree until the list is read again. */
@@ -91,8 +83,8 @@
 		if (served) served = movedCounts(served, before, asks);
 	}
 
-	/** Sends one waiting decision; false when the server refused it. */
-	async function commit(id: number): Promise<boolean> {
+	/** Sends one waiting decision; false when the server refused it. With `tell` the caller says how it ended. */
+	async function commit(id: number, tell?: (end: Outcome) => void): Promise<boolean> {
 		const p = pending[id];
 		// The ask keeps showing its new tab until the answer lands (no flick back to Pending).
 		if (!p || p.sending) return true;
@@ -116,20 +108,42 @@
 				// Someone else answered it first (two approvers at once): show their answer, not "Try again". The one ask is read on its own, so a list load started meanwhile cannot drop it.
 				const now = await api.get<Ask>(`/asks/${id}`).catch(() => undefined);
 				if (now) answered(now);
+				if (tell) {
+					tell({ how: 'taken' });
+					return false;
+				}
 				const declined = now?.state === 'turned_down';
 				const by = now && (declined || !now.auto_approved) ? askCards.decidedBy(now) : '';
 				toasts.push(by ? t(declined ? 'requests.page.alreadyDeclined' : 'requests.page.alreadyApproved', { name }) : t('requests.page.alreadyAnswered', { name }), 'info', by ? { body: personText(t('requests.board.by', { name: by })) } : {});
 				return false;
 			}
-			toasts.push(t(p.mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name }), 'fail', { body: message(err), action: { label: t('requests.board.requests'), run: () => void goto(to(`/requests?ask=${id}`)) } });
+			if (tell) tell({ how: 'refused', why: message(err) });
+			else toasts.push(t(p.mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name }), 'fail', { body: message(err), action: { label: t('requests.board.requests'), run: () => void goto(to(`/requests?ask=${id}`)) } });
 			return false;
 		} finally {
 			delete pending[id];
 		}
 	}
 
+	/** Sends the ticked requests' answers and says once how they ended; the refused ones are ticked again. */
+	async function commitPicked(list: Ask[], mode: Mode) {
+		const ends: { id: number; name: string; end: Outcome }[] = [];
+		await Promise.all(
+			list.map(async ({ id, name }) => {
+				const tell = (end: Outcome) => void ends.push({ id, name, end });
+				// The server lets a declined request be approved, so one declined by someone else during the Undo time is left as they answered it.
+				if (mode === 'approve' && asks.find((a) => a.id === id)?.state === 'turned_down') {
+					delete pending[id];
+					tell({ how: 'taken' });
+				} else await commit(id, tell);
+			})
+		);
+		sayOutcomes(mode, ends);
+		if (apTab === 'pending') picked.again(ends.filter((x) => x.end.how === 'refused').map((x) => x.id), shown);
+	}
+
 	/** Decides a set of asks after an Undo window; the toast's Undo cancels them all. */
-	function act(list: Ask[], mode: 'approve' | 'turn_down', why = '', opt?: DecideOptions) {
+	function act(list: Ask[], mode: Mode, why = '', opt?: DecideOptions, ticked = false) {
 		// Waiting asks, and (to decline only) approved ones whose title never got added (Failed).
 		const open = (a: Ask) => a.state === 'asked' || (mode === 'turn_down' && a.state === 'approved' && !a.title_id);
 		const ids = list.filter((a) => open(a) && !pending[a.id]).map((a) => a.id);
@@ -137,13 +151,19 @@
 			if (list.length && !list.some((a) => pending[a.id])) toasts.push(t(mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name: list.length === 1 ? list[0].name : t('requests.page.nRequests', { n: list.length }) }), 'fail', { body: t('requests.page.answeredAlready') });
 			return;
 		}
-		for (const id of ids) hold(id, mode, why, opt, () => commit(id), setTimeout(() => void commit(id), UNDO_MS));
-		chosen = new Set();
+		if (ticked) {
+			let sent: Promise<void> | undefined;
+			// The Undo time and leaving the page both call it, the latter once per request.
+			const send = () => (sent ??= commitPicked(list.filter((a) => ids.includes(a.id)), mode));
+			const timer = setTimeout(() => void send(), UNDO_MS);
+			for (const id of ids) hold(id, mode, why, opt, send, timer);
+		} else for (const id of ids) hold(id, mode, why, opt, () => commit(id), setTimeout(() => void commit(id), UNDO_MS));
+		picked.drop(ids);
 		// Words follow the asks actually decided (some in the list may be answered already).
 		const one = ids.length === 1 ? (list.find((a) => a.id === ids[0])?.name ?? t('requests.page.theRequest')) : t('requests.page.nRequests', { n: ids.length });
 		offerUndo(ids, t(mode === 'approve' ? 'requests.page.approvedToast' : 'requests.page.declinedToast', { one }));
 	}
-	function hold(id: number, mode: 'approve' | 'turn_down', note: string, opt: DecideOptions | undefined, run: () => Promise<unknown>, timer: ReturnType<typeof setTimeout>) {
+	function hold(id: number, mode: Mode, note: string, opt: DecideOptions | undefined, run: () => Promise<unknown>, timer: ReturnType<typeof setTimeout>) {
 		pending[id] = { mode, note, rulesId: opt?.rulesId ?? 0, quality: opt?.quality, langs: opt?.langs ?? [], seasons: opt?.seasons, episodes: opt?.episodes, albums: opt?.albums, songs: opt?.songs, folderId: opt?.folderId, also: opt?.also, run, timer };
 	}
 	/** The requests of one title, decided together: sent in order under one Undo, and the rest stay waiting if one is refused. */
@@ -169,7 +189,7 @@
 		};
 		const timer = setTimeout(() => void send(), UNDO_MS);
 		for (const d of open) hold(d.ask.id, d.mode, '', d.opt, send, timer);
-		chosen = new Set();
+		picked.drop(ids);
 		// Say what is declined with it, so a ticked-off copy is not a surprise.
 		const off = open.filter((d) => d.mode === 'turn_down').map((d) => d.label ?? d.ask.name);
 		offerUndo(ids, t('requests.page.approvedToast', { one: open[0].ask.name }), off.length ? t('requests.page.declinedToast', { one: off.join(' + ') }) : undefined);
@@ -186,7 +206,7 @@
 
 	// Decline asks for an optional reason the asker sees.
 	const declineFlowCtx = {
-		act,
+		act: (list: Ask[], mode: Mode, why: string) => act(list, mode, why, undefined, list.every((a) => picked.has(a.id))),
 	};
 	const declineFlow = createDeclineDialog(declineFlowCtx);
 	let selectedId = $state(0);
@@ -370,25 +390,15 @@
 		get viewed() { return viewed; },
 		get tab() { return tab; },
 		get counts() { return counts; },
-		setTab: (t) => ((tab = t), (chosen = new Set())),
+		setTab: (t) => ((tab = t), picked.clear()),
 		get approverTab() { return apTab; },
 		get approverCounts() { return apCounts; },
 		get totalsKnown() { return totalsKnown; },
 		get listCap() { return cap; },
-		setApproverTab: (t) => ((apTab = t), (chosen = new Set()), void tabReader.read(false)),
+		setApproverTab: (t) => ((apTab = t), picked.clear(), void tabReader.read(false)),
 		get approver() { return approver; },
-		get choosable() { return choosable; },
-		isChosen: (id) => chosen.has(id),
-		toggleChosen,
-		chooseAll: (list) => {
-			const all = list.length > 0 && list.every((a) => chosen.has(a.id));
-			const next = new Set(chosen);
-			for (const a of list) {
-				if (all) next.delete(a.id);
-				else if (a.state === 'asked') next.add(a.id);
-			}
-			chosen = next;
-		},
+		picked,
+		approvePicked: (list) => act(list, 'approve', '', undefined, true),
 		isPending: (id) => !!pending[id],
 		approve: (list) => act(list, 'approve'),
 		approveAll: (shown, match) => void approveAll.ask(shown, (a) => match(a) && (kind === 'all' || a.kind === kind) && (!person || askedByOne(a, person))),
@@ -427,9 +437,9 @@
 		info: askInfo,
 		episodes: seasonEpisodes,
 		get kind() { return kind; },
-		setKind: (k) => ((kind = k), (chosen = new Set())),
+		setKind: (k) => ((kind = k), picked.clear()),
 		get person() { return person; },
-		setPerson: (id) => ((person = id), (chosen = new Set())),
+		setPerson: (id) => ((person = id), picked.clear()),
 		get people() { return people; },
 		get me() { return myId; },
 		isNew: (id) => fresh.has(id),
@@ -469,7 +479,7 @@
 				{#each tabs as tb (tb.tab)}
 					{@const n = counts[tb.tab] ?? 0}
 					<div class="pw" class:on={tab === tb.tab} role="presentation">
-						<button type="button" class="tab" class:zero={!n} aria-pressed={tab === tb.tab} onclick={() => ((tab = tb.tab), (chosen = new Set()))}>{tb.label}{#if n}<span class="n" class:wait={tb.tab === 'waiting'}>{n}</span>{/if}</button>
+						<button type="button" class="tab" class:zero={!n} aria-pressed={tab === tb.tab} onclick={() => (tab = tb.tab)}>{tb.label}{#if n}<span class="n" class:wait={tb.tab === 'waiting'}>{n}</span>{/if}</button>
 					</div>
 				{/each}
 			</div>
@@ -484,26 +494,6 @@
 	</div>
 {/if}
 </div>
-
-{#snippet bulkBar()}
-			{#if choosable}
-				<div class="bulk" class:on={chosenAsks.length > 0} data-testid="ask-bulk">
-					<label class="tick-all">
-						<input
-							type="checkbox"
-							checked={chosenAsks.length === shown.length}
-							indeterminate={chosenAsks.length > 0 && chosenAsks.length < shown.length}
-							onchange={(e) => (chosen = e.currentTarget.checked ? new Set(shown.map((a) => a.id)) : new Set())}
-						/>
-						{chosenAsks.length ? t('requests.page.chosen', { n: chosenAsks.length }) : t('requests.page.chooseAll')}
-					</label>
-					{#if chosenAsks.length}
-						<Button size="sm" variant="primary" icon="check" type="button" onclick={() => act(chosenAsks, 'approve')}>{t('requests.page.approveN', { n: chosenAsks.length })}</Button>
-						<Button size="sm" icon="x" type="button" onclick={() => declineFlow.askDecline(chosenAsks)}>{t('requests.page.declineN', { n: chosenAsks.length })}</Button>
-					{/if}
-				</div>
-			{/if}
-{/snippet}
 
 {#if !approver}
 <div class="member">
@@ -527,7 +517,6 @@
 			title={tab === 'waiting' ? t('requests.board.calm.pending.title') : tab === 'failed' ? t('requests.page.nothingFailed') : t('requests.page.nothingTab', { tab: (askTabs.find((x) => x.tab === tab)?.label ?? '').toLowerCase() })}
 		/>
 	{:else}
-		{@render bulkBar()}
 		<ul class="cards" aria-label={t('requests.board.requests')}>
 			{#each shown as a, i (a.id)}
 				{@const wide = proxied(askCards.wideOf(a)) || null}
@@ -658,11 +647,6 @@
 
 <style>
 	.limit { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface-2); color: var(--text-muted); font: var(--t-callout); }
-	.tick-all input { width: 18px; height: 18px; margin-top: 4px; flex: none; accent-color: var(--accent-fill); }
-	.bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 10px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
-	.bulk.on { background: var(--surface-2); }
-	.tick-all { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font: var(--t-subhead); color: var(--text-muted); }
-	.tick-all input { margin-top: 0; }
 	.pending { font: var(--t-footnote); }
 	.decide { display: flex; flex-direction: column; gap: 14px; }
 	textarea.input { height: auto; padding-top: 10px; resize: vertical; }

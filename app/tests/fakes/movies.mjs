@@ -79,6 +79,12 @@ export const tmdbMovies = [
 	{ id: 900601, title: 'Harrow Teaspoon', release_date: '2015-04-04', imdb_id: 'tt9006010', overview: 'A teaspoon that stirs the whole village awake.', dates: [[3, '2015-04-04'], [4, '2015-06-01']] },
 	// Only decisions.spec.ts: a member's open Requests page follows its decision live.
 	{ id: 900602, title: 'Quince Lamplight', release_date: '2016-05-05', imdb_id: 'tt9006020', overview: 'A lamplighter who only lights the lamps no one walks under.', dates: [[3, '2016-05-05'], [4, '2016-07-01']] },
+	// Only pick-several.spec.ts asks for these, to answer them together.
+	{ id: 900611, title: 'Bobbin Estuary', release_date: '2011-05-05', imdb_id: 'tt9006110', overview: 'A river mouth where lost thread washes up.', dates: [[3, '2011-05-05'], [4, '2011-07-01']] },
+	{ id: 900612, title: 'Tallow Quadrant', release_date: '2012-05-05', imdb_id: 'tt9006120', overview: 'A line on the map drawn in candle wax.', dates: [[3, '2012-05-05'], [4, '2012-07-01']] },
+	{ id: 900613, title: 'Sorrel Turnstile', release_date: '2013-05-05', imdb_id: 'tt9006130', overview: 'A gate in a field that counts the wind.', dates: [[3, '2013-05-05'], [4, '2013-07-01']] },
+	{ id: 900614, title: 'Walnut Zeppelin', release_date: '2014-05-05', imdb_id: 'tt9006140', overview: 'An airship small enough to crack open.', dates: [[3, '2014-05-05'], [4, '2014-07-01']] },
+	{ id: 900615, title: 'Mallow Cartwheel', release_date: '2015-05-05', imdb_id: 'tt9006150', overview: 'A wheel that rolls uphill every spring.', dates: [[3, '2015-05-05'], [4, '2015-07-01']] },
 	// Only decisions.spec.ts: approved, nothing found for it; its steps show live.
 	{ id: 900603, title: 'Rook Lantern', release_date: '2017-02-02', imdb_id: 'tt9006030', overview: 'A lantern a rook carries across the moor each night.', dates: [[3, '2017-02-02'], [4, '2017-04-01']] },
 	// Only decisions.spec.ts: approved, found and downloaded; the member sees each step.

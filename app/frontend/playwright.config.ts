@@ -64,7 +64,7 @@ export default defineConfig({
 		{ name: 'calendartoday', testMatch: '**/discover/calendar-today.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'lists', testMatch: '**/requests/lists.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// The Requests page at phone width: a member asks, the owner approves from a phone.
-		{ name: 'requests', testMatch: ['**/requests/asking.spec.ts', '**/requests/decisions.spec.ts'], use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },
+		{ name: 'requests', testMatch: ['**/requests/asking.spec.ts', '**/requests/decisions.spec.ts', '**/requests/pick-several.spec.ts'], use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },
 		// A long Downloads list with rows of different heights stays usable; desktop and phone.
 		{ name: 'longlist', testMatch: '**/downloads/long-list.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Sources: add, test, a wrong key, pause, the health page, an rss feed.

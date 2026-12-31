@@ -9,6 +9,7 @@ import type { TitleDetails } from '../metadata/index.ts';
 import type { Ask } from '../core/types.ts';
 import type { LibraryFolder } from '../core/types.ts';
 import type { QualityPill } from './quality-row.ts';
+import type { createPicked } from './pick-several.svelte.ts';
 import { detailPath } from '../metadata/index.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -72,11 +73,10 @@ export interface BoardCtx {
 	readonly listCap: { shown: number; total: number } | null;
 	setApproverTab(t: ApproverTab): void;
 	readonly approver: boolean;
-	readonly choosable: boolean;
-	isChosen(id: number): boolean;
-	toggleChosen(id: number): void;
-	/** Choose all of these, or clear the choice when all are chosen already. */
-	chooseAll(list: Ask[]): void;
+	/** The requests ticked to be answered together; changing the tab, type or person unticks them. */
+	readonly picked: ReturnType<typeof createPicked>;
+	/** Approve the ticked requests (with the Undo toast). */
+	approvePicked(list: Ask[]): void;
 	isPending(id: number): boolean;
 	/** The other waiting requests for the same movie or show. */
 	siblings(a: Ask): Ask[];

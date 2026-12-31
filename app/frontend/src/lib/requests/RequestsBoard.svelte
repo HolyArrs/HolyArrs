@@ -9,6 +9,7 @@
 	import StatusIcon, { statusKey, type StatusKey } from '#lib/ui/StatusIcon.svelte';
 	import KidMark from './KidMark.svelte';
 	import RequestsFilter from './RequestsFilter.svelte';
+	import RequestsSelectBar from './RequestsSelectBar.svelte';
 	import RequestWindow from './RequestWindow.svelte';
 	import { askHref, type BoardCtx } from './board.ts';
 	import { artistPhoto, askArtist, storedParts } from './details.svelte.ts';
@@ -230,6 +231,28 @@
 		beats.set(t, a);
 	}
 
+	// Ticked requests are answered together. Only the ones on screen and still waiting count, so an answer never takes a request that left the list.
+	const canPick = $derived(cardsShown.filter((a) => waiting(a) && !approving.has(a.id)));
+	const picks = $derived(canPick.filter((a) => ctx.picked.has(a.id)));
+	const focusIn = (id: number | undefined, what: string) => document.querySelector<HTMLElement>(`.bc[data-ask="${id}"] ${what}`);
+	// The bar leaves with its last tick, so the keyboard goes on from the cards.
+	function approvePicked() {
+		const gone = new Set(picks.map((a) => a.id));
+		const rest = cardsShown.slice(cardsShown.findIndex((a) => gone.has(a.id))).find((a) => !gone.has(a.id)) ?? cardsShown.find((a) => !gone.has(a.id));
+		ctx.approvePicked(picks);
+		void tick().then(() => (focusIn(rest?.id, '.open') ?? sfBtn)?.focus({ preventScroll: true }));
+	}
+	function stopPicking() {
+		const first = picks[0]?.id;
+		ctx.picked.clear();
+		void tick().then(() => (focusIn(first, '.pick input') ?? sfBtn)?.focus({ preventScroll: true }));
+	}
+	function pickKeys(e: KeyboardEvent) {
+		if (e.key !== 'Escape' || !picks.length || e.defaultPrevented || sfMenu || document.querySelector('dialog[open]')) return;
+		if (e.target instanceof Element && e.target.closest('input:not([type="checkbox"]), textarea, select, [role="menu"]')) return;
+		stopPicking();
+	}
+
 	// The window: one ask on the Stage.
 	let win = $state<HTMLDialogElement>();
 	let openId = $state(0);
@@ -346,6 +369,8 @@
 	}
 </script>
 
+<svelte:window onkeydown={pickKeys} />
+
 <div class="desktop" data-testid="requests-desktop">
 	<div class="toolbar">
 		<div class="tcap">
@@ -407,9 +432,10 @@
 				{@const life = lifeOf(a)}
 				{@const photo = a.kind === 'artist' ? proxied(artistPhoto(a)) || null : null}
 				{@const wide = proxied(banner(a)) || null}
-				<li class="bc" data-ask={a.id} class:music={a.kind === 'artist'} class:answered={!waiting(a)} class:st-row={!waiting(a) && !ctx.isPending(a.id)} animate:rowGlide={{ duration: ms(340) }} in:fade={{ duration: ms(150) }} out:fade={{ duration: ms(220) }}>
+				<li class="bc" data-ask={a.id} class:music={a.kind === 'artist'} class:picked={waiting(a) && ctx.picked.has(a.id)} class:answered={!waiting(a)} class:st-row={!waiting(a) && !ctx.isPending(a.id)} animate:rowGlide={{ duration: ms(340) }} in:fade={{ duration: ms(150) }} out:fade={{ duration: ms(220) }}>
 					<!-- The whole card opens the window; the answers sit above this layer. -->
 					<button type="button" class="open" aria-label={t('requests.board.open', { name: a.name, who: personText(w.name) })} aria-haspopup="dialog" onclick={(e) => void show(a, e.currentTarget)}></button>
+					{#if waiting(a) && !approving.has(a.id)}<label class="pick" class:any={picks.length > 0}><input type="checkbox" checked={ctx.picked.has(a.id)} aria-label={t('mediafiles.list.select', { name: a.name })} onchange={() => ctx.picked.toggle(a.id)} data-testid="ask-pick" /></label>{/if}
 					{#if askHref(a)}<a class="cl-go" href={to(askHref(a))} aria-label={t(a.kind === 'artist' ? 'requests.board.pageForArtist' : a.kind === 'show' ? 'requests.board.pageForShow' : 'requests.board.pageForMovie', { name: a.name })} title={t(a.kind === 'artist' ? 'requests.window.pageArtist' : a.kind === 'show' ? 'requests.window.pageShow' : 'requests.window.pageMovie')}><Icon name="arrowUpRight" size={16} /></a>{/if}
 					<div class="ban" class:noart={!wide && !photo && !a.poster}>
 						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if photo}<span class="ban-img" aria-hidden="true" style:background-image={`url("${photo}")`}></span>{:else if a.poster}<span class="ban-img soft" aria-hidden="true" style:background-image={`url("${proxied(a.poster)}")`}></span>{/if}
@@ -461,6 +487,7 @@
 		</ul>
 		{/key}
 		{#if ctx.listCap}<div class="more" bind:this={moreAt} aria-hidden="true"></div>{/if}
+		{#if picks.length}<RequestsSelectBar n={picks.length} total={canPick.length} onall={() => ctx.picked.all(canPick)} onapprove={approvePicked} ondecline={() => ctx.turnDown(picks)} onstop={stopPicking} />{/if}
 </div>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -539,6 +566,14 @@
 	@media (hover: hover) and (pointer: fine) { .bc:hover .cl-go { opacity: 1; transform: none; } }
 	@media (hover: none), (pointer: coarse) { .cl-go { display: none; } }
 	@media (prefers-reduced-motion: reduce) { .cl-go { transition: opacity 120ms linear; transform: none; } }
+	/* The tick sits in the other corner. A mouse sees it on hover, or on every card once one is ticked; touch always. */
+	.pick { position: absolute; top: 10px; left: 10px; z-index: 5; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-btn); background: rgb(20 20 24 / 0.42); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); cursor: pointer; transition: opacity 200ms var(--ease-out); }
+	.pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: inherit; }
+	.pick input:focus-visible { outline: none; }
+	.pick:has(input:focus-visible) { box-shadow: var(--focus-ring); }
+	@media (hover: hover) and (pointer: fine) { .pick:not(.any) { opacity: 0; } .bc:hover .pick, .pick:focus-within { opacity: 1; } }
+	@media (pointer: coarse) { .pick { top: 6px; left: 6px; width: 44px; height: 44px; } }
+	.bc.picked { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 2px; }
 	.open { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 	.open:focus-visible { box-shadow: none; }
 	.bc:has(.open:focus-visible) { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }

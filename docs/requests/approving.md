@@ -20,6 +20,15 @@ You should see the title in the Library. With **Search when approved** on, movie
 
 To clear a long list, press **Approve all**.
 
+## Answer several at once
+
+1. In **Waiting**, tick the requests: the box is in the corner of each card. With a mouse, point at a card to see it. **Select all** ticks every request loaded on the page.
+2. In the bar at the bottom, press **Approve** or **Decline**. Declining opens the reason box first, and everyone whose request you decline sees that one reason.
+
+Approving this way adds each title as it was asked, in its usual folder unless the person picked one. To change the quality, folder or seasons, open the request instead.
+
+You can undo for a few seconds. If some answers do not go through, a message names them and they stay ticked. A request someone else answered first keeps their answer. Changing the tab or the filter unticks everything.
+
 ## Decline a request
 
 1. Open the request and press **Decline**.
