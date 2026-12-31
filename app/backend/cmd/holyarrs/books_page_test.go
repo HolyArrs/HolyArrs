@@ -21,6 +21,56 @@ func (lampShelf) Series(context.Context, string) (metadata.BookSeries, error) {
 	return metadata.BookSeries{}, metadata.ErrNotFound
 }
 
+// setPages checks an author's page for client c, by the author's number as the
+// Library's list gives it and by the metadata server's id, and answers its
+// address.
+func (e *booksEnv) setPages(c t10Client, book int64) string {
+	e.t.Helper()
+	_, b := e.call(c, "GET", fmt.Sprintf("/api/v1/titles/%d", book), "")
+	var title struct {
+		Book struct{ Authors []struct{ ID int64 } }
+	}
+	if err := json.Unmarshal(b, &title); err != nil || len(title.Book.Authors) != 1 {
+		e.t.Fatalf("authors %v %s", err, b)
+	}
+	author := fmt.Sprintf("/api/v1/books/authors/%d", title.Book.Authors[0].ID)
+	for _, p := range []string{author, "/api/v1/books/authors/holyarrs:au-1"} {
+		var set struct {
+			ID, Name string
+			Groups   []struct {
+				Name  string
+				Books []struct {
+					Name    string
+					TitleID int64 `json:"title_id"`
+					Copies  []struct {
+						State string
+						Parts int
+					}
+				}
+			}
+		}
+		st, b := e.call(c, "GET", p, "")
+		if err := json.Unmarshal(b, &set); err != nil || st != 200 || set.ID != "holyarrs:au-1" || set.Name != "Zephyrine Pell" || len(set.Groups) != 1 || len(set.Groups[0].Books) != 3 {
+			e.t.Fatalf("%s: %d %v %s", p, st, err, b)
+		}
+		mine := set.Groups[0].Books[0]
+		if mine.Name != "Zephyrine Lamp" || mine.TitleID != book || len(mine.Copies) != 2 || mine.Copies[0].State != "missing" || mine.Copies[1].State != "here" || mine.Copies[1].Parts != 3 {
+			e.t.Errorf("%s: %+v", p, mine)
+		}
+		if strings.Contains(string(b), ".mp3") {
+			e.t.Errorf("%s names files: %s", p, b)
+		}
+	}
+	for _, p := range []string{"/api/v1/books/series/holyarrs:se-1", "/api/v1/books/authors/99999", "/api/v1/books/authors/au-1", "/api/v1/books/authors/holyarrs:.."} {
+		if st, b := e.call(c, "GET", p, ""); st != 404 {
+			e.t.Errorf("%s: %d %s", p, st, b)
+		}
+	}
+	return author
+}
+
+// route: GET /api/v1/books/authors/{id}
+// route: GET /api/v1/books/series/{id}
 // route: GET /api/v1/titles/{id}/book
 // route: GET /api/v1/titles/{id}/book/shelves
 // route: GET /api/v1/books/lookup
@@ -41,6 +91,9 @@ func TestBookPageRoutes(t *testing.T) {
 		t.Fatalf("add %d %s", st, b)
 	}
 	book := got.Title.ID
+	if st, b := e.call(e.owner, "POST", "/api/v1/books", `{"id":"holyarrs:bk-slow","forms":[{"format":"ebook"}]}`); st != 503 || !strings.Contains(string(b), "still fetching") {
+		t.Errorf("a book the server is still fetching: %d %s", st, b)
+	}
 	// Part 10 sorts before part 2 by name, a cover is no part, and part 3 is
 	// not on disk.
 	err := e.store.Write(t.Context(), func(tx *sql.Tx) error {
@@ -122,8 +175,9 @@ func TestBookPageRoutes(t *testing.T) {
 			t.Errorf("a show has a book page: %d", st)
 		}
 	}
+	author := e.setPages(viewer, book)
 	e.books(false)
-	for _, p := range []string{path, path + "/shelves"} {
+	for _, p := range []string{path, path + "/shelves", author, "/api/v1/books/series/holyarrs:se-1"} {
 		if st, _ := e.call(e.owner, "GET", p, ""); st != 404 {
 			t.Errorf("%s while off: %d", p, st)
 		}

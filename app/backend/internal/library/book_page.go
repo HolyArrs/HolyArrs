@@ -98,18 +98,13 @@ func BookPageOf(ctx context.Context, q database.Lister, titleID int64, names boo
 		out.Editions = append(out.Editions, row)
 	}
 	for _, v := range versions {
-		c := BookPageCopy{VersionID: v.ID, Format: v.BookFormat, OutAt: mediafiles.BookOutAt(v, editions, first), Files: []BookPageFile{}}
+		c := BookPageCopy{VersionID: v.ID, Format: v.BookFormat, Files: []BookPageFile{}}
+		c.OutAt, c.OutPrecision = mediafiles.BookOutDay(v, editions, first)
 		if v.BookEditionID != nil {
 			c.PickedID = *v.BookEditionID
 		}
 		if e, ok := mediafiles.ShownBookEdition(v, editions); ok {
 			c.ShownID = e.ID
-		}
-		for _, e := range out.Editions {
-			if c.OutAt != nil && e.OutAt != nil && e.Format == c.Format && e.OutAt.Equal(*c.OutAt) {
-				c.OutPrecision = e.Precision
-				break
-			}
 		}
 		files, err := mediafiles.BookFilesOf(ctx, q, v.ID)
 		if err != nil {

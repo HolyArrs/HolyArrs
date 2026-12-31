@@ -1,11 +1,13 @@
 package discover
 
 import (
+	"errors"
 	"net/http"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // book reads the {id} Title and answers 404 when it is no book.
@@ -44,4 +46,28 @@ func (h *TitleHandlers) getBookShelves(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, shelves)
+}
+
+// getBookAuthor is an author's page, getBookSeries that of a series: the books
+// the metadata server lists with what of them is in the Library.
+func (h *TitleHandlers) getBookAuthor(w http.ResponseWriter, r *http.Request) { h.bookSet(w, r, false) }
+
+func (h *TitleHandlers) getBookSeries(w http.ResponseWriter, r *http.Request) { h.bookSet(w, r, true) }
+
+func (h *TitleHandlers) bookSet(w http.ResponseWriter, r *http.Request, series bool) {
+	// Books have no age rating, so a person with an age limit sees none.
+	if !h.KidMax(r).Allows("book", "") {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	set, err := h.Library.BookSetOf(r.Context(), series, r.PathValue("id"), ArtworkLinks)
+	if errors.Is(err, metadata.ErrNotFound) {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	if err != nil {
+		h.failBook(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, set)
 }

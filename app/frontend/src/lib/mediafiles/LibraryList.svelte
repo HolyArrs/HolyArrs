@@ -1,6 +1,5 @@
 <script lang="ts">
 	import PersonText from '#lib/ui/PersonText.svelte';
-	import { personText } from '#lib/core/plain.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { onMount, tick, untrack } from 'svelte';
 	import { page } from '$app/state';
@@ -20,7 +19,7 @@
 	import { api } from '../core/api.ts';
 	import { date } from '../core/format.ts';
 	import { reducedMotion } from '../core/motion.ts';
-	import { plainReason } from '../core/plain.ts';
+	import { personText, plainReason } from '../core/plain.ts';
 	import { to } from '../core/paths.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { views } from '../core/views.svelte.ts';
@@ -35,6 +34,7 @@
 	import { emptyAdds, exceptionChip, firstOfLetter, letterOf, letters, missingEpisodes, posterStatus, type AddKind } from './library.ts';
 	import { keepLook, keepWords, libraryState } from './library-state.ts';
 	import KeepBell from './KeepBell.svelte';
+	import ListCell from './ListCell.svelte';
 	import { partOff } from './parts.svelte.ts';
 	import { authorNames, bookForms, buildBookEntries } from './book-shelf.ts';
 	import { buildEntries, buildEntryIndexes, cell, cellTitle, colPx, drawRange, grow, heightAction, holdFocus, isProgressCol, lineTops, placeKeeper, posterCols, posterRowGuess, posterRowKey, posterExtra, posterFacts, requestedBy, RowHeights, rowCell, scoreText, shrink, tone, type Entry } from './library-view.ts';
@@ -430,7 +430,7 @@
 								<div class="series-head">
 									<h2>{e.name}</h2>
 									<span>{tr('mediafiles.list.inLibraryCount', { n: e.count })}</span>
-									{#if e.id && !bookGroup}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
+									{#if e.id && bookGroup}<a href={to(`/library/${bookGroup === 'author' ? 'authors' : 'bookseries'}/${e.id}`)}>{tr(bookGroup === 'author' ? 'books.open.author' : 'books.open.series')}</a>{:else if e.id}<a href={to(`/library/collections/${e.id}`)}>{tr('mediafiles.list.openCollection')}</a>{/if}
 								</div>
 								{#if e.id && !bookGroup && missing !== 'off'}<CollectionMissing name={e.name} info={missingOfSet(e.id)} {flow} keep={canManage ? keepOf(e.id) : undefined} onkeep={setKeepSet ? (on) => setKeepSet(e.id, on) : undefined} />{/if}
 								</div>
@@ -478,7 +478,7 @@
 												<span class="lk"><KeepBell look={keepLook(t)} label={keepWords(t)} href={keepHref(t)} /></span>{#if !rowCols.length}<span></span>{/if}
 												{#each rowCols as c (c.id)}
 													{#if c.id === 'status'}<span class="ls {ls?.tone ?? 'idle'}" class:half={ls?.half} title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}><i class="dot" aria-hidden="true"></i><span class="ls-l">{ls?.label ?? '—'}</span></span>
-													{:else}<span class="lc" title={cellTitle(t, c, seriesOf(t))}><PersonText text={rowCell(t, c, p, seriesOf(t)) || '—'} /></span>{/if}
+													{:else}<span class="lc" title={cellTitle(t, c, seriesOf(t))}><ListCell {t} column={c.id} text={rowCell(t, c, p, seriesOf(t)) || '—'} tabindex={ri === active ? 0 : -1} /></span>{/if}
 												{/each}
 												{#if rowCut}<span></span>{/if}
 												<span class="acts">
@@ -524,7 +524,7 @@
 															<span class="sr-only">{progressText(t)}</span>
 														</span>
 													{:else}
-														<span class="c" class:num={c.numeric} class:path={c.id === 'path'} title={cellTitle(t, c, seriesOf(t))}><PersonText text={cell(t, c, seriesOf(t)) || '—'} /></span>
+														<span class="c" class:num={c.numeric} class:path={c.id === 'path'} title={cellTitle(t, c, seriesOf(t))}><ListCell {t} column={c.id} text={cell(t, c, seriesOf(t)) || '—'} tabindex={ri === active ? 0 : -1} /></span>
 													{/if}
 												{/each}
 											{/if}
@@ -558,7 +558,7 @@
 											<!-- The status leads on its own line (never cut short); under it only facts that say something. -->
 											<dl class="ov-facts">
 												{#if ls && rowStatus}<dt class="sr-only">{tr('mediafiles.col.status')}</dt><dd class="ov-state"><span class="ls {ls.tone}" class:half={ls.half}><i class="dot" aria-hidden="true"></i>{ls.label}</span></dd>{/if}
-												{#each chosenCols.filter((c) => !isProgressCol(c) && c.id !== 'status') as c (c.id)}{#if cell(t, c, seriesOf(t))}<dt>{c.label}</dt><dd title={personText(cell(t, c, seriesOf(t)))}><PersonText text={cell(t, c, seriesOf(t))} /></dd>{/if}{/each}
+												{#each chosenCols.filter((c) => !isProgressCol(c) && c.id !== 'status') as c (c.id)}{#if cell(t, c, seriesOf(t))}<dt>{c.label}</dt><dd title={personText(cell(t, c, seriesOf(t)))}><ListCell {t} column={c.id} text={cell(t, c, seriesOf(t))} tabindex={ri === active ? 0 : -1} /></dd>{/if}{/each}
 											</dl>
 											{#if selecting}<input type="checkbox" class="pick-box ov-pick" checked={picked.has(t.id)} aria-label={tr('mediafiles.list.select', { name: t.name })} tabindex="-1" onchange={() => togglePick(t.id)} data-testid="library-pick" />{/if}
 										</div>

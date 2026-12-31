@@ -3276,5 +3276,6 @@
 	"server.library.this-file-cannot-be-read": "this file cannot be read",
 	"server.library.this-folder-could-not-be-read": "this folder could not be read",
 	"server.library.the-files-count-a-volume-that": "the files count a volume that nothing known of this book does; it can be another volume",
-	"server.library.title-and-author-fit": "title and author fit"
+	"server.library.title-and-author-fit": "title and author fit",
+	"server.discover.the-metadata-server-is-still-fetching": "the metadata server is still fetching this; try again in a minute"
 }

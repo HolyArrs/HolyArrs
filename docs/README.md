@@ -82,6 +82,7 @@ A changing number or token is in square brackets.
 | Needs a decision | `/downloads/decide` | Downloads for [movies](movies/downloads.md), [shows](shows/downloads.md), [music](music/downloads.md) |
 | Library | `/library` | [Find titles in the Library](downloads/library-search.md) |
 | Movie, show or artist | `/library/[id]` | Organising [movies](movies/organise.md), [shows](shows/organise.md), [music](music/organise.md) |
+| Author or book series | `/library/authors/[id]`, `/library/bookseries/[id]` | [Browse books](library/index.md#the-page-of-an-author-or-a-series) (held back) |
 | Held and turned-down releases | `/library/held`, `/library/turned-down` | Searching for [movies](movies/search.md), [shows](shows/search.md), [music](music/search.md) |
 | Import a library, Rename files | `/library/import`, `/library/rename` | Organising [movies](movies/organise.md), [shows](shows/organise.md), [music](music/organise.md) |
 | Missing subtitles | `/library/missing-subtitles` | [Subtitles](library/subtitles.md) |

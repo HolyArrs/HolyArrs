@@ -33,6 +33,9 @@ type lampShelf struct{}
 
 func (lampShelf) Book(_ context.Context, id, _ string) (metadata.Book, error) {
 	names := map[string]string{"bk-1": "Zephyrine Lamp", "bk-2": "Zephyrine Harbour", "bk-3": "Zephyrine Quay", "bk-4": "Zephyrine Pier", "bk-5": "Zephyrine Mole"}
+	if id == "bk-slow" {
+		return metadata.Book{}, metadata.ErrServicePending
+	}
 	if names[id] == "" {
 		return metadata.Book{}, metadata.ErrNotFound
 	}
@@ -49,7 +52,8 @@ func (s lampShelf) BookBy(ctx context.Context, _, value, lang string) (metadata.
 func (lampShelf) Search(context.Context, metadata.BookQuery) (metadata.BookPage, error) {
 	return metadata.BookPage{}, nil
 }
-func (lampShelf) Cover(metadata.Book) string { return "" }
+func (lampShelf) Cover(metadata.Book) string       { return "" }
+func (lampShelf) Photo(metadata.BookAuthor) string { return "" }
 
 // meta and vals start an INSERT of a row with the usual who and when.
 const (

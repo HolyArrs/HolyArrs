@@ -52,6 +52,12 @@ func (b Books) Cover(book Book) string {
 	return b.Service.BookPicture(BookCoverPicture, book.ID, book.Cover, 500)
 }
 
+// Photo is the address of the author's picture for the artwork cache, "" when
+// there is none.
+func (b Books) Photo(a BookAuthor) string {
+	return b.Service.BookPicture(AuthorPicture, a.ID, a.Photo, 500)
+}
+
 // Author reads one author with one page of the books, from page 1.
 func (b Books) Author(ctx context.Context, id string, page int) (BookAuthor, error) {
 	key := "book_author|" + id + "|" + strconv.Itoa(max(page, 1))

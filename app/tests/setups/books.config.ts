@@ -23,6 +23,6 @@ export default defineConfig({
 	},
 	projects: [
 		{ name: 'setup', testMatch: '**/whole-app/app.spec.ts', grep: /first run makes the owner, adds the key and folder, then returns Home/, use: { ...devices['Desktop Chrome'] } },
-		{ name: 'books', testMatch: ['**/mediafiles/books-folder.spec.ts', '**/mediafiles/books-import.spec.ts', '**/mediafiles/books-library.spec.ts', '**/mediafiles/books-page.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] }
+		{ name: 'books', testMatch: ['**/mediafiles/books-folder.spec.ts', '**/mediafiles/books-import.spec.ts', '**/mediafiles/books-library.spec.ts', '**/mediafiles/books-page.spec.ts', '**/mediafiles/books-set.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] }
 	]
 });

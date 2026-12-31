@@ -64,6 +64,8 @@ func (b bookShelf) Search(_ context.Context, q metadata.BookQuery) (metadata.Boo
 
 func (b bookShelf) Cover(metadata.Book) string { return "" }
 
+func (b bookShelf) Photo(metadata.BookAuthor) string { return "" }
+
 // lantern is a book whose ebook is out and whose audiobook comes in March.
 func lantern() metadata.Book {
 	place := 1.5

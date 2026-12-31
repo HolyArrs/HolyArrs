@@ -90,6 +90,8 @@
 	});
 
 	const authors = $derived(authorNames(o));
+	const writers = $derived((o.book?.authors ?? []).map((a) => ({ name: a.name, href: to(`/library/authors/${a.id}`) })));
+	const bookset = $derived(o.book?.series ? to(`/library/bookseries/${o.book.series.id}`) : '');
 	const readers = $derived(readersOf(page));
 	const audio = $derived(page?.copies.find((c) => c.format === 'audiobook'));
 	const length = $derived(bookLength(copyLength(page, audio) || o.book?.length_ms));
@@ -104,14 +106,14 @@
 		['ISBN', isbns.join(', ')]
 	] as [string, string][]).filter(([, v]) => v));
 	const head = $derived(bookHead(o));
-	const rows = $derived(shelves ? ([['books.moreIn', shelves.series], ['books.moreBy', shelves.author]] as [string, BookShelf | undefined][]).flatMap(([key, s]) => (s ? [{ key, title: t(key, { name: s.name }), books: s.books }] : [])) : []);
+	const rows = $derived(shelves ? ([['books.moreIn', shelves.series, bookset || undefined], ['books.moreBy', shelves.author, writers[0]?.href]] as [string, BookShelf | undefined, string | undefined][]).flatMap(([key, s, href]) => (s ? [{ key, href, title: t(key, { name: s.name }), books: s.books }] : [])) : []);
 	const back = $derived(backHref ?? to(crumbFor('book').path));
 </script>
 
 <article class="tp" data-testid="title-detail">
 	<TitleHero
 		title={o.name}
-		{authors}
+		authors={writers}
 		tall
 		{cover}
 		breadcrumb={[{ href: back, label: crumbFor('book').label }, { href: to(`/library/${o.id}`), label: o.year ? `${o.name} (${o.year})` : o.name }]}
@@ -143,8 +145,8 @@
 				{#if o.overview}<p class="lead" data-testid="title-story" dir="auto">{o.overview}</p>{/if}
 			</div>
 			<dl class="credits" data-testid="book-credits">
-				{#if authors}<div><dt>{t('books.writtenBy')}</dt><dd><bdi>{authors}</bdi></dd></div>{/if}
-				{#if o.book?.series}<div data-testid="title-bookset"><dt>{t('books.partOf')}</dt><dd><bdi>{booksetText(o.book)}</bdi></dd></div>{/if}
+				{#if authors}<div><dt>{t('books.writtenBy')}</dt><dd>{#each writers as a, i (a.href)}{i ? ', ' : ''}<a href={a.href}><bdi>{a.name}</bdi></a>{/each}</dd></div>{/if}
+				{#if bookset}<div data-testid="title-bookset"><dt>{t('books.partOf')}</dt><dd><a href={bookset}><bdi>{booksetText(o.book)}</bdi></a></dd></div>{/if}
 				{#if readers.length}<div><dt>{t('books.readBy')}</dt><dd><bdi>{readers.join(', ')}</bdi></dd></div>{/if}
 				{#if o.genres?.length}<div><dt>{t('discover.titlePage.genres')}</dt><dd>{o.genres.slice(0, 3).map((g) => serverWords(g)).join(', ')}</dd></div>{/if}
 			</dl>
@@ -156,7 +158,7 @@
 		{/if}
 		{#if shelves?.library_only}<p class="note" role="status" data-testid="shelves-library-only">{t('books.shelf.libraryOnly')}</p>{/if}
 		{#each rows as r (r.key)}
-			<Shelf title={r.title} item="clamp(128px, 12vw, 168px)" items={r.books} key={(b) => b.id}>
+			<Shelf title={r.title} href={r.href} item="clamp(128px, 12vw, 168px)" items={r.books} key={(b) => b.id}>
 				{#snippet card(b)}
 					<PosterCard title={b.name} href={b.title_id ? to(`/library/${b.title_id}`) : undefined} image={b.poster} subtitle={shelfLine(b)} owned={shelfMark(b)} />
 				{/snippet}
@@ -189,6 +191,8 @@
 	.credits div { display: flex; flex-wrap: wrap; gap: 0 6px; }
 	.credits dt { color: var(--text-muted); }
 	.credits dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+	.credits a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+	.credits a:hover { text-decoration-color: currentColor; }
 	.note { margin: 16px 0 0; color: var(--text-muted); font: 500 14px/1.45 var(--font-ui); }
 	.again { min-height: 32px; padding: 0 4px; border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; }
 	/* The About band, as on a movie's page. */

@@ -29,7 +29,7 @@ func (h *TitleHandlers) addBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err != nil {
-		h.Fail(w, err)
+		h.failBook(w, err)
 		return
 	}
 	var t mediafiles.Title
@@ -46,6 +46,16 @@ func (h *TitleHandlers) addBook(w http.ResponseWriter, r *http.Request) {
 		h.PublishTitleView(v)
 	}
 	webserver.WriteJSON(w, http.StatusCreated, map[string]any{"title": v, "job_id": jobID})
+}
+
+// failBook answers a refusal about books. A book nobody asked for yet takes the
+// metadata server a moment.
+func (h *TitleHandlers) failBook(w http.ResponseWriter, err error) {
+	if errors.Is(err, metadata.ErrServicePending) {
+		webserver.Fail(w, http.StatusServiceUnavailable, "the metadata server is still fetching this; try again in a minute")
+		return
+	}
+	h.Fail(w, err)
 }
 
 // lookupBooks finds books to add, bring in or match by title and author, or

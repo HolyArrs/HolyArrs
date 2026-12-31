@@ -206,7 +206,7 @@ test('filter, sort, group, search and columns', async ({ browser }) => {
 	await expect(page).toHaveURL(/group=series/);
 	await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Tales of the Northern Shores', 'The Tidewater Lamps', 'Not in a series']);
 	await expect.poll(async () => (await names(page)).slice(0, 5)).toEqual(['The Orchard Wall', 'The Salt Lantern', "The Ferryman's Ledger", 'The Drowned Observatory', 'The Glass Harbour']);
-	await expect(page.getByRole('link', { name: /Open (series|collection)/ })).toHaveCount(0);
+	await expect(page.getByRole('link', { name: 'Open series' })).toHaveCount(2);
 
 	// By author, a book by two people is under both, and the arrow keys go through every row.
 	await sortFilter(page).click();

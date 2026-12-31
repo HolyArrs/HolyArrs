@@ -183,3 +183,48 @@ export interface BookShelf {
 	name: string;
 	books: { id: string; name: string; year?: number; position?: string; poster?: string; title_id?: number; forms: { format: BookForm; here: boolean }[] }[];
 }
+
+/** GET /books/authors/{id} and /books/series/{id}: an author or a book series with its books in order. */
+export interface BookSetView {
+	/** holyarrs:<id>, or a number of one only the Library knows. */
+	id: string;
+	name: string;
+	overview?: string;
+	picture?: string;
+	/** Who wrote a book series. */
+	authors?: { id?: string; name: string }[];
+	/** An author's book series, the books in none last and without a name. */
+	groups: { id?: string; name: string; books: BookSetBook[] }[];
+	/** Books the metadata server lists beside these. */
+	more?: number;
+	library_only?: boolean;
+}
+
+export interface BookSetBook {
+	id: string;
+	name: string;
+	year?: number;
+	position?: string;
+	poster?: string;
+	/** Only while the book is not out yet. */
+	out_at?: string;
+	out_precision?: BookCopy['out_precision'];
+	/** The forms the metadata server knows. */
+	forms: BookForm[];
+	title_id?: number;
+	keep_up_to_date?: boolean;
+	copies: BookSetCopy[];
+}
+
+export interface BookSetCopy {
+	format: BookForm;
+	label: string;
+	state: 'here' | 'missing' | 'soon';
+	out_at?: string;
+	out_precision?: BookCopy['out_precision'];
+	type?: string;
+	parts?: number;
+	size?: number;
+	length_ms?: number;
+	narrators: string[];
+}

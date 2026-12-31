@@ -69,6 +69,17 @@ Under **Versions** on the **Library** tab you choose which copies the book has:
 
 To delete the whole book, open **Settings** and click **Delete book**. If HolyArrs took it for the wrong book, click **More**, then **Change match**, and look the right one up by title and author or by ISBN.
 
+### The page of an author or a series
+
+Every author has a page, and so does every series of books. Open one from a book's page, from **Open author** or **Open series** beside a heading when you group the Library, or from the **Author** and **Book series** columns in the list.
+
+- **Overview** shows the books as covers: an author's by series, and a series in reading order, with books between two others in their place, such as 1.5. A check means every copy is in your Library, a dash means some are.
+- **Library** counts the books that are out and says what is missing. `1 / 2` on a book means one of its two copies is there. Open a row to see each copy.
+
+Books you don't have are listed too. Click the plus on one, choose **Ebook**, **Audiobook** or both, then **Add to library**. **Add missing books** adds every book that is out and not in your Library.
+
+If the metadata server doesn't answer, the page shows only the books in your Library.
+
 HolyArrs can't search for books, rename them or add them from **Search** yet. Kids do not see books, because books have no age rating.
 
 ## Opening a title

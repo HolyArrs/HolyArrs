@@ -36,6 +36,8 @@ type BookSource interface {
 	Search(ctx context.Context, q metadata.BookQuery) (metadata.BookPage, error)
 	// Cover is the address of the book's cover, "" when it has none.
 	Cover(b metadata.Book) string
+	// Photo is the address of an author's picture, "" when there is none.
+	Photo(a metadata.BookAuthor) string
 	// Author is an author with one page of the books, Series a series with its
 	// books in order.
 	Author(ctx context.Context, id string, page int) (metadata.BookAuthor, error)

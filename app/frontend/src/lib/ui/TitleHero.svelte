@@ -98,7 +98,7 @@
 		vtName,
 		square = false,
 		tall = false,
-		authors = '',
+		authors = [],
 		cover,
 		settled = true,
 		byline,
@@ -132,7 +132,7 @@
 		/** The cover is a book's, upright beside the name. */
 		tall?: boolean;
 		/** A book's authors, under its name. */
-		authors?: string;
+		authors?: { name: string; href: string }[];
 		cover?: string | null;
 		settled?: boolean;
 		byline?: Snippet;
@@ -296,7 +296,7 @@
 				<h1 class="bb-name" class:short={!!cover || tall} class:long={tall && title.length > 80}>{#if tall}<bdi>{title}</bdi>{:else}{title}{/if}</h1>
 			{/if}
 			{#if originalName}<p class="hero-original" data-testid="hero-original" dir="auto">{t('mediafiles.ownTitle.original', { name: originalName })}</p>{/if}
-			{#if authors}<p class="hero-by" data-testid="hero-authors"><bdi>{authors}</bdi></p>{/if}
+			{#if authors.length}<p class="hero-by" data-testid="hero-authors">{#each authors as a, i (a.href)}{i ? ', ' : ''}<a href={a.href}><bdi>{a.name}</bdi></a>{/each}</p>{/if}
 			{#if tagline}<p class="hero-tagline" data-testid="hero-tagline" dir="auto">{tagline}</p>{/if}
 		{/snippet}
 		{#snippet meta()}
@@ -344,6 +344,8 @@
 	.ui-thero.tall bdi { text-align: -webkit-match-parent; text-align: match-parent; }
 	/* A title of several lines stays readable without filling the screen; the authors in full are under Written by. */
 	.ui-thero.tall :global(.heading .bb-name.long) { font-size: clamp(20px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; }
+	.hero-by a { color: inherit; }
+	.hero-by a:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.hero-by { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 8px 0 0; font: 600 17px/1.3 var(--font-ui); color: rgb(255 255 255 / 85%); overflow-wrap: anywhere; text-shadow: 0 1px 3px rgb(0 0 0 / 55%); }
 	@media (max-width: 767px) {
 		.cover.tall { inset-inline-start: 0; bottom: 0; width: 104px; }
