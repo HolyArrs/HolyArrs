@@ -122,7 +122,7 @@ Then `seed -config ./config` adds the demo library and `seed -config ./config -r
 | `process_files` | A plugin changes new files after import (`process` hook) |
 | `plugin_lists` | Outside lists read by a plugin ([Outside list hook](plugins.md#outside-list-hook)) |
 | `downloader_plugins` | A plugin serves a built-in Downloader kind (Transmission for now) |
-| `books` | Ebooks and audiobooks in one Books library (still being built: a book can be added through the API with its forms, refreshed and deleted; there are no pages for books yet) |
+| `books` | Ebooks and audiobooks in one Books library (still being built: books in a books folder can be brought in; a book has no page yet) |
 
 To add one, register its name with `startup.RegisterFeature` and check `startup.FeatureOn` before you register its routes. The names live in `app/backend/internal/core/startup` (`feature.go`).
 

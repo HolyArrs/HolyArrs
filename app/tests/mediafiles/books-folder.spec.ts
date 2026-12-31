@@ -50,7 +50,7 @@ for (const [name, width] of [['desktop', 1280], ['phone', 390]] as const) {
 		await expect(settings.getByTestId('folder-tags')).toBeVisible();
 		await expect(settings.getByTestId('folder-look-only')).toBeVisible();
 		for (const id of ['folder-quality', 'folder-audio', 'folder-process', 'folder-flat']) await expect(settings.getByTestId(id)).toHaveCount(0);
-		await expect(settings.getByRole('button', { name: 'Check files against disk' })).toHaveCount(0);
+		await expect(settings.getByRole('button', { name: 'Check files against disk' })).toBeVisible();
 		await settings.getByRole('button', { name: 'Check again' }).click();
 		await expect(page.getByText('Folder checked')).toBeVisible();
 		await axe(page, `a books folder's settings, ${name}`, { include: 'dialog[open]' });

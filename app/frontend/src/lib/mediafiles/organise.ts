@@ -1,6 +1,7 @@
 // Types and helpers for naming, adopting and removing files in the Library.
 import { appLocale, t } from '../core/i18n/i18n.svelte.ts';
 import { serverWords } from '../core/i18n/server-words.ts';
+import type { AdoptBook } from './import-books.ts';
 
 /** A counted noun in the person's language, like "3 files". */
 export function unit(name: 'track' | 'album' | 'file' | 'episode' | 'download' | 'day', n: number): string {
@@ -55,8 +56,11 @@ export interface AdoptMatch {
 	disambiguation?: string;
 }
 
-// not_looked_up: the metadata server did not answer for this folder, so it is not known whether it matches.
-export type AdoptStatus = 'matched' | 'unsure' | 'unmatched' | 'not_looked_up' | 'no_video' | 'in_library' | 'version' | 'never_add';
+/** What a Library folder that is brought in holds. */
+export type ImportKind = 'movie' | 'show' | 'music' | 'book';
+
+// arriving: a book whose files are still being copied. not_looked_up: the metadata server did not answer for this folder, so it is not known whether it matches.
+export type AdoptStatus = 'matched' | 'unsure' | 'unmatched' | 'not_looked_up' | 'no_video' | 'in_library' | 'version' | 'never_add' | 'arriving';
 
 export interface AdoptCandidate {
 	folder: string;
@@ -78,6 +82,7 @@ export interface AdoptCandidate {
 	albums?: AdoptAlbum[];
 	tracks?: number;
 	cut?: boolean;
+	book?: AdoptBook;
 }
 
 export interface AdoptTrackFile {
@@ -110,7 +115,7 @@ export interface AdoptEpisodeFile {
 }
 
 export interface AdoptPlan {
-	kind?: 'movie' | 'show' | 'music';
+	kind?: ImportKind;
 	warning?: string;
 	library_folder_id: number;
 	path: string;
@@ -479,7 +484,7 @@ export function startPicks(folders: AdoptCandidate[]): Record<string, string> {
 
 export function choices(
 	picks: Record<string, string>,
-	kind: 'movie' | 'show' | 'music' = 'movie'
+	kind: ImportKind = 'movie'
 ): ({ folder: string; tmdb_id: string } | { folder: string; id: string })[] {
 	return Object.entries(picks)
 		.filter(([, id]) => !!id)

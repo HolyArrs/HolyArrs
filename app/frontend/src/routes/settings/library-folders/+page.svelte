@@ -568,7 +568,7 @@
 					</div>
 				{/if}
 				<div class="acts">
-					{#if canEdit && f.kind !== 'book'}<Button icon="tools" size="sm" variant="plain" title={t('settings.libraryFolders.checkFiles', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => (checking = f)}>{t('library.disk.title')}</Button>{/if}
+					{#if canEdit}<Button icon="tools" size="sm" variant="plain" title={t('settings.libraryFolders.checkFiles', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => (checking = f)}>{t('library.disk.title')}</Button>{/if}
 					<Button icon="refresh" size="sm" variant="plain" title={t('settings.libraryFolders.checkAgain', { path: f.path })} disabled={busyIds.includes(f.id)} onclick={() => recheck(f)}>{t('settings.health.checkAgain')}</Button>
 					<Button icon="pencil" size="sm" variant="plain" title={t('settings.libraryFolders.renameOf', { path: f.path })} disabled={busyIds.includes(f.id)} aria-expanded={editing === f.id} onclick={() => ((editing = f.id), (editLabel = f.label))}>{t('shows.tools.rename')}</Button>
 					<Button icon="folderMove" size="sm" variant="plain" title={t('settings.libraryFolders.changePathOf', { path: f.path })} disabled={busyIds.includes(f.id)} aria-expanded={moving === f.id} onclick={() => openMove(f)}>{t('settings.libraryFolders.changePath')}</Button>
