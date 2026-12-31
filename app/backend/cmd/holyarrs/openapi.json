@@ -6009,6 +6009,13 @@
           "categories": {
             "type": "object"
           },
+          "feed_categories": {
+            "description": "Category numbers in the address of a Usenet rss Source. The rest of what follows the ? stays hidden",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
           "format": {
             "type": "string"
           },

@@ -20,6 +20,7 @@
 	"settings.sources.usenet": "Usenet",
 	"settings.sources.address": "Address",
 	"settings.sources.addressRss": "Anything after the ? (such as a passkey) is kept encrypted and shown masked.",
+	"settings.sources.feedCategories": "Categories in the saved address: {list}",
 	"settings.sources.addressFeed": "The feed address, with or without /api.",
 	"settings.sources.apiKeyLabel": "API key",
 	"settings.sources.apiKeyHint": "Retype it if the address moves host",

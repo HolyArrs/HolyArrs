@@ -152,7 +152,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 | Proxy may be on the local network | The same, for the proxy | Off | Your proxy runs at home |
 | Freeleech only | Takes only releases the site marks as freeleech. You can still pick others by hand | Off | Your tracker counts downloads against your ratio |
 
-Keys and proxy passwords are stored encrypted and shown hidden. Moving an Indexer to another host asks for the key again. Local network access never opens cloud metadata addresses.
+Keys and proxy passwords are stored encrypted and shown hidden. In an RSS feed's address, so is everything after the `?`. For a Usenet RSS feed, **Change** still shows the category numbers in the saved address, with their names for movies, audio and TV, such as `5040 TV/HD`. Moving an Indexer to another host asks for the key again. Local network access never opens cloud metadata addresses.
 
 </details>
 

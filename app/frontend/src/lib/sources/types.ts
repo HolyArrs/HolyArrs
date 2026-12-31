@@ -90,6 +90,8 @@ export interface SourceView {
 	downloader_id?: number;
 	// via: the app that made this Source (a Jackett bridge or Prowlarr's sync); absent when added here.
 	via?: 'jackett' | 'prowlarr';
+	// feed_categories: the category numbers in a Usenet rss address, whose query is hidden otherwise.
+	feed_categories?: number[];
 	state: string;
 	health: SourceHealth;
 	priority: number;

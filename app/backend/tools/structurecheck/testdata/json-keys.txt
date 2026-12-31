@@ -825,6 +825,7 @@ favourites_on
 fd
 feature_details
 feed
+feed_categories
 feed_check_minutes
 fell_back
 fetched_at
