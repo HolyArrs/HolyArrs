@@ -128,6 +128,47 @@ func TestRestoreHeldListsReplacedCopies(t *testing.T) {
 	_ = id
 }
 
+// Copies one file replaced all show that file's size, and only while it is
+// in the Library: one that went since is not there to compare with.
+func TestHeldFilesShowTheSizeOfTheBetterCopy(t *testing.T) {
+	svc, s, lf, _, fs := deleteWorld(t)
+	ctx := context.Background()
+	newer := fs[0]
+	set := func(q string, args ...any) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, old := range fs[1:] {
+		held := importer.HoldingDir + "/" + svc.now().Format("2006-01-02") + "/" + old.RelativePath
+		writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(held)), "old")
+		set("UPDATE files SET state = 'replaced', relative_path = ? WHERE id = ?", held, old.ID)
+		_ = s.AddEvent(ctx, &database.Event{Kind: "file_replaced", Data: map[string]any{"old_file_id": old.ID, "new_file_id": newer.ID, "from": old.RelativePath}})
+	}
+	for _, c := range []struct {
+		state      string
+		size, want int64
+	}{
+		{"present", 9000, 9000},
+		{"present", 0, 0},
+		{"missing", 9000, 0},
+		{"replaced", 9000, 0},
+		{"gone", 9000, 0},
+	} {
+		set("UPDATE files SET state = ?, size = ? WHERE id = ?", c.state, c.size, newer.ID)
+		list, err := svc.HeldFiles(ctx, 0)
+		if err != nil || len(list) != 2 {
+			t.Fatalf("%s: held %+v %v", c.state, list, err)
+		}
+		for _, h := range list {
+			if h.ReplacedBySize != c.want || h.ReplacedBy != newer.RelativePath || h.Size != 10 {
+				t.Errorf("%s, %d bytes: %+v, want better copy size %d", c.state, c.size, h, c.want)
+			}
+		}
+	}
+}
+
 // The upgrade renamed the file (new quality in the name); Swap back
 // sends the better copy to Recently deleted and the old copy returns under
 // its own name. Upgraded twice: each copy comes back the same way.

@@ -100,6 +100,8 @@ The file and the subtitles beside it move to `.holyarrs-replaced`, so **Recently
 
 **Delete file** is not offered for a file in a look-only Library folder, a protected copy, a file HolyArrs only found, or a file that is missing.
 
+**Recently deleted** also lists files a better copy replaced. Each shows its own size and, while the better copy is in the Library, that copy's size after its name. Compare the two before you restore the old one.
+
 ## Choices
 
 ### Missing files

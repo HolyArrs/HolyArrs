@@ -2055,6 +2055,7 @@ replace_under_min
 replace_vanished
 replaced
 replaced_by
+replaced_by_size
 replaces_file_id
 replaces_more
 reply

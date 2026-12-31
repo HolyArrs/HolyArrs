@@ -112,6 +112,8 @@ The row sums it up, for example "2 of 3 episodes in the library; S01E03 looks fo
 
 A better copy takes the old one's place. The old file moves to `.holyarrs-replaced` inside its Library folder and is removed after the holding days. If the new file cannot be placed, the old one comes back. A file holding two episodes stays until both have a better copy.
 
+While the old file waits there, **Recently deleted** lists it with its size and, while the better copy is in the Library, that copy's size after its name. Compare the two before you restore the old one.
+
 ## If it does not work
 
 **A download makes no progress.**

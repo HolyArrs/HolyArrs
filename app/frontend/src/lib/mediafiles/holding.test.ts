@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daysLeft, daysLeftWords, fileName } from './holding.ts';
+import { daysLeft, daysLeftWords, fileName, replacedByName } from './holding.ts';
 
 describe('holding', () => {
 	const now = Date.parse('2026-11-03T12:00:00Z');
@@ -19,6 +19,12 @@ describe('holding', () => {
 	it('takes the file name off a path', () => {
 		expect(fileName('Dune (2024)/Dune.mkv')).toBe('Dune.mkv');
 		expect(fileName('Dune.mkv')).toBe('Dune.mkv');
+	});
+	it('names the better copy with its size, when known', () => {
+		expect(replacedByName({ replaced_by: 'Dune (2024)/Dune.mkv', replaced_by_size: 12 * 1024 ** 3 })).toBe('Dune.mkv (12 GB)');
+		expect(replacedByName({ replaced_by: 'Dune (2024)/Dune.mkv' })).toBe('Dune.mkv');
+		expect(replacedByName({ replaced_by: 'Dune (2024)/Dune.mkv', replaced_by_size: 0 })).toBe('Dune.mkv');
+		expect(replacedByName({})).toBe('');
 	});
 });
 

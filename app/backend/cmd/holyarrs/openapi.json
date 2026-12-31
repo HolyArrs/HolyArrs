@@ -19864,7 +19864,7 @@
     },
     "/api/v1/holding": {
       "get": {
-        "description": "Lists the deleted files still waiting in the holding folders, newest first. path is where each file was in its Library folder; title_deleted says the movie, show or artist was deleted with it; expires_at is when the daily clean-up empties it (left out when holding_days is 0).",
+        "description": "Lists the deleted files still waiting in the holding folders, newest first. path is where each file was in its Library folder; title_deleted says the movie, show or artist was deleted with it; expires_at is when the daily clean-up empties it (left out when holding_days is 0). replaced says a better copy took its place; replaced_by is that copy's path, when known, and replaced_by_size its size in bytes, left out when that copy is no longer in the Library.",
         "responses": {
           "200": {
             "content": {
@@ -19897,6 +19897,16 @@
                           },
                           "path": {
                             "type": "string"
+                          },
+                          "replaced": {
+                            "type": "boolean"
+                          },
+                          "replaced_by": {
+                            "type": "string"
+                          },
+                          "replaced_by_size": {
+                            "format": "int64",
+                            "type": "integer"
                           },
                           "size": {
                             "format": "int64",

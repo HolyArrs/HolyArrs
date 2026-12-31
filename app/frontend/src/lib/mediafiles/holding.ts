@@ -1,5 +1,6 @@
 
 // Types and wording for files held after a delete, before they are removed for good.
+import { bytes } from '../core/format.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
 
 export interface HeldFile {
@@ -16,6 +17,8 @@ export interface HeldFile {
 	expires_at?: string;
 	replaced?: boolean;
 	replaced_by?: string;
+	/** Left out when the better copy is no longer in the Library, or its size is not known. */
+	replaced_by_size?: number;
 }
 
 export interface RestoreResult {
@@ -66,4 +69,10 @@ export function daysLeftWords(expires: string | undefined, now = Date.now()): st
 // Held paths use forward slashes.
 export function fileName(path: string): string {
 	return path.slice(path.lastIndexOf('/') + 1);
+}
+
+/** The better copy's file name, with its size when known: "Dune.mkv (12 GB)". */
+export function replacedByName(f: Pick<HeldFile, 'replaced_by' | 'replaced_by_size'>): string {
+	const name = fileName(f.replaced_by ?? '');
+	return name && f.replaced_by_size ? `${name} (${bytes(f.replaced_by_size)})` : name;
 }
