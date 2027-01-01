@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -29,41 +30,6 @@ const ByHandMax = 2000
 var ErrByHandPath = errors.New("give the full path of a folder or file the server can read")
 
 var byHandStat = os.Stat
-
-// CleanByHandPath validates a by-hand path against the allowed places.
-func CleanByHandPath(p string, places ByHandPlaces) (string, error) {
-	p = strings.TrimSpace(p)
-	if p == "" || strings.ContainsRune(p, 0) || !filepath.IsAbs(p) {
-		return "", ErrByHandPath
-	}
-	if strings.HasPrefix(filepath.VolumeName(p), `\\`) {
-		return "", ErrByHandPath
-	}
-	for _, part := range strings.Split(filepath.ToSlash(p), "/") {
-		if part == ".." {
-			return "", ErrByHandPath
-		}
-	}
-	p = filepath.Clean(p)
-	root := places.within(p)
-	if root == "" {
-		return "", places.Refusal()
-	}
-	// Rebuilt from the allowed place and a local remainder, so every later
-	// stat, link check or copy works on a path that cannot leave it.
-	rel, err := filepath.Rel(root, p)
-	if err != nil || !filepath.IsLocal(rel) {
-		return "", places.Refusal()
-	}
-	p = filepath.Join(root, rel)
-	if _, err := byHandStat(p); err != nil {
-		return "", ErrByHandPath
-	}
-	if !places.Holds(p) {
-		return "", places.Refusal()
-	}
-	return p, nil
-}
 
 func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFolder, p string) bool {
 	for _, lf := range folders {
@@ -95,13 +61,17 @@ type byHandTitle struct {
 	movie mediafiles.Item
 	names []string              // the title's and its episodes'
 	near  map[string][]partFile // by folder, see noteSplit
+	// unnamed is the episodes with no name of their own in the Library.
+	unnamed map[int64]bool
+	// minutes is each movie's or episode's running time, where known.
+	minutes map[int64]int
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
+	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache), unnamed: map[int64]bool{}, minutes: map[int64]int{}}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -112,6 +82,9 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 		return nil, err
 	}
 	for _, it := range items {
+		if it.Runtime != nil {
+			bt.minutes[it.ID] = *it.Runtime
+		}
 		if it.Kind == "movie" {
 			bt.movie = it
 			continue
@@ -119,6 +92,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.refs = append(bt.refs, mediafiles.RefOf(it)); it.Name != nil {
 			bt.names = append(bt.names, *it.Name)
 		}
+		bt.unnamed[it.ID] = it.Name == nil || releasename.SourceForm(*it.Name).Plain == ""
 	}
 	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", bt.main)
 	if err != nil {
@@ -261,8 +235,11 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	}
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = bt.t.ID, bt.t.Name, bt.t.Kind, m.Title.Year
 	f.Guess.VersionID, f.Guess.MoreVersions, f.Guess.Confidence = bt.main, bt.vers > 1, confidence(m.Conf)
-	noteSplit(f, bt)
 	item := bt.movie.ID
+	if bt.t.Kind == "movie" {
+		noteBonus(f, bt.names, cmp.Or(bt.minutes[item], bt.t.RuntimeMinutes)) // before noteSplit, which opens the file
+	}
+	noteSplit(f, bt)
 	if bt.t.Kind == "show" {
 		item = 0
 		if mediafiles.SeasonsDiffer(ctx, db, bt.t.ID) != 0 {
@@ -283,11 +260,17 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			f.Guess.Detail = why
 			return nil
 		}
+		// Specials are where such videos belong. An episode with no name may
+		// be called by such a word, so it is judged only when its length can
+		// say otherwise.
+		if id := found[0].ItemID; found[0].Season != 0 && (!bt.unnamed[id] || bt.minutes[id] > 0) {
+			noteBonus(f, bt.names, cmp.Or(bt.minutes[id], bt.t.RuntimeMinutes))
+		}
 		season, episode := found[0].Season, found[0].Episode
 		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID
 	}
 	if s, ok := bt.slots[item]; ok && item != 0 {
-		f.Guess.SlotID, f.Guess.HasFile = s.ID, s.FileID != nil
+		f.Guess.SlotID, f.Guess.HasFile, f.minutes = s.ID, s.FileID != nil, bt.minutes[item]
 	}
 	return nil
 }
