@@ -86,10 +86,14 @@ describe('plugin page open messages', () => {
 
 describe('themedPage', () => {
 	it('adds the theme picked in HolyArrs to the page address', () => {
-		expect(themedPage('/api/v1/plugin-page-files/tok/index.html', 'dark')).toBe('/api/v1/plugin-page-files/tok/index.html?theme=dark');
-		expect(themedPage('/api/v1/plugin-page-files/tok/index.html?v=2', 'light')).toBe('/api/v1/plugin-page-files/tok/index.html?v=2&theme=light');
-		expect(themedPage('/p/index.html#top', 'dark')).toBe('/p/index.html?theme=dark#top');
-		expect(themedPage('/p/index.html?v=2#a#b', 'light')).toBe('/p/index.html?v=2&theme=light#a#b');
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html', 'dark', 'auto')).toBe('/api/v1/plugin-page-files/tok/index.html?theme=dark');
+		expect(themedPage('/api/v1/plugin-page-files/tok/index.html?v=2', 'light', 'auto')).toBe('/api/v1/plugin-page-files/tok/index.html?v=2&theme=light');
+		expect(themedPage('/p/index.html#top', 'dark', 'auto')).toBe('/p/index.html?theme=dark#top');
+		expect(themedPage('/p/index.html?v=2#a#b', 'light', 'auto')).toBe('/p/index.html?v=2&theme=light#a#b');
+	});
+	it('adds the language picked in HolyArrs', () => {
+		expect(themedPage('/p/index.html', 'dark', 'pl')).toBe('/p/index.html?theme=dark&lang=pl');
+		expect(themedPage('/p/index.html?v=2#top', 'light', 'pt-br')).toBe('/p/index.html?v=2&theme=light&lang=pt-br#top');
 	});
 });
 

@@ -7,10 +7,10 @@
 	// The page learns the theme picked in HolyArrs from ?theme= in its address and a { theme } message on each change.
 	import { page } from '$app/state';
 	import { untrack } from 'svelte';
-	import { activeTheme, theme } from '#lib/accounts/index.ts';
+	import { activeTheme, loadProfile, theme } from '#lib/accounts/index.ts';
 	import { api } from '#lib/core/api.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { lang, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { bridgeCall, keepPageOpen, openCall, pageLoadFailed, playerCall, pluginPages, themedPage, withTitle, type PlayerCall } from '#lib/ui/plugin-cards.ts';
@@ -49,13 +49,14 @@
 		src = '';
 		streamUrl = '';
 		void pluginPages().then((ps) => (title = ps.find((p) => p.plugin === pl && p.id === pg)?.title ?? pg));
-		api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
-			.then((r) => {
+		// The account's language can differ from the one this browser started in.
+		Promise.all([api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`), loadProfile()])
+			.then(([r]) => {
 				if (left) return;
 				const now = look();
 				custom = now.custom;
 				firstLook = JSON.stringify({ holyarrsTheme: now });
-				src = withTitle(themedPage(r.url, theme.value), query);
+				src = withTitle(themedPage(r.url, theme.value, lang.choice), query);
 			})
 			.catch(() => (failed ||= !left));
 		return () => (left = true);
