@@ -459,6 +459,33 @@ test('Missing subtitles: the title list keeps to the kind picked beside it', asy
 	await p.context().close();
 });
 
+test('Missing subtitles: the title list keeps to the language picked beside it', async ({ browser }) => {
+	const p = await fresh(browser);
+	await signIn(p, owner());
+	await p.route(/titles_only=1/, (route) => route.fulfill({ json: { titles: [title(901, 'Alder Bay'), title(902, 'Birch Hollow'), { ...title(903, 'Cedar Point'), kind: 'show' }] } }));
+	await p.route(/ids_only=1/, (route) => route.fulfill({ json: { title_ids: new URL(route.request().url()).searchParams.get('language') === 'es' ? [902, 903] : [901] } }));
+	await p.goto('/library/missing-subtitles?language=es');
+	const box = p.getByRole('combobox', { name: 'Movie or show' });
+	const options = p.getByRole('listbox', { name: 'Movie or show' }).getByRole('option');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Birch Hollow/, /^Cedar Point/]);
+	await box.press('Escape');
+	// With a kind as well, both narrow the list.
+	await p.getByLabel('Kind').selectOption('movie');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Birch Hollow/]);
+	await box.press('Escape');
+	await p.getByLabel('Language').selectOption('en');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Alder Bay/]);
+	await box.press('Escape');
+	await p.getByLabel('Language').selectOption('');
+	await p.getByLabel('Kind').selectOption('');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Alder Bay/, /^Birch Hollow/, /^Cedar Point/]);
+	await p.context().close();
+});
+
 test('Missing subtitles: a title list that could not load is read again after the live stream may have missed news', async ({ browser }) => {
 	const p = await fresh(browser);
 	const live = await fakeLive(p);
