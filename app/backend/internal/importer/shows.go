@@ -286,6 +286,16 @@ func (t ShowTarget) parse(name string, size int64, refs []mediafiles.EpisodeRef)
 	return mediafiles.ParseForShow(name, releasename.Hints{Size: size}, t.Show, t.Others, t.Order, refs, t.numbering)
 }
 
+// fileToRead is a file's name as the name reader takes it. Release names end in
+// "DivX" for the codec, but on a file ".DIVX" is the ending in any case.
+func fileToRead(path string) string {
+	name := filepath.Base(path)
+	if ext := filepath.Ext(name); strings.EqualFold(ext, ".divx") {
+		name = strings.TrimSuffix(name, ext) + ".divx"
+	}
+	return name
+}
+
 // extraName reports a file named as a bonus video (featurette, trailer,
 // extras), which a hidden-name fallback must not take for the episode.
 func extraName(path string) bool {
@@ -340,7 +350,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	aliased := map[int]bool{}       // steps whose episode only an older app's number names
 	byOldNumber := map[int64]bool{} // episodes an import before filled by such a number
 	for _, f := range t.placed {
-		p := t.parse(filepath.Base(f), 0, refs)
+		p := t.parse(fileToRead(f), 0, refs)
 		if found, _, _ := mediafiles.MatchRun(p, t.Order, refs); mediafiles.ByAlias(p, found) {
 			for _, e := range found {
 				byOldNumber[e.ItemID] = true
@@ -350,7 +360,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
-		named := filepath.Base(c.Path)
+		named := fileToRead(c.Path)
 		p := t.parse(named, c.Size, refs)
 		sample := isSample(c.Path, p, names...)
 		if videos == 1 && videoExt[ext] && !p.IsShow() && !sample && !extraName(c.Path) {

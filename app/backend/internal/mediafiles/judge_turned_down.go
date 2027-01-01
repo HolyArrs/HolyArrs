@@ -26,6 +26,10 @@ func turnedDownKey(name string) string {
 	if key == "" {
 		return name
 	}
+	// A last "divx" does not count: a .divx file's name carries it.
+	if short := strings.TrimSuffix(key, "divx"); short != "" {
+		return short
+	}
 	return key
 }
 
