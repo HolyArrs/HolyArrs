@@ -26,7 +26,7 @@ func LengthFile(path string) int {
 	}
 	defer f.Close()
 	// Any data can hold bytes that look like an MP3 frame, so only .mp3 files are
-	// searched, and a WAV file that says it holds MP3.
+	// searched.
 	return length(f, fi.Size(), strings.EqualFold(filepath.Ext(path), ".mp3"))
 }
 
