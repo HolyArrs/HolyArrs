@@ -132,14 +132,15 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			g := f.Guess
 			if !watchTakes(f) {
 				held := mark
-				if f.Note == bonusNote {
-					// Looked at again every pass: a running time that arrives lets it in.
+				if f.Note == bonusNote && f.minutes == 0 && !g.HasFile {
+					// Looked at again only while a running time can still arrive:
+					// a file looked at again counts against what one scan lists.
 					held += "|" + f.Note
 				}
 				watchSeen.Lock()
 				if watchSeen.m[f.Path] != held {
 					watchSeen.m[f.Path] = held
-					if held != mark {
+					if f.Note == bonusNote {
 						log.Printf("watched folder: left %s: %s", f.Path, f.Note)
 					}
 				}
