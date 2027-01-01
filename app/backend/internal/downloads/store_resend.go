@@ -50,6 +50,11 @@ func sendSkip(ctx context.Context, db database.Lister, downloaderID, releaseID, 
 	return skip, rows.Err()
 }
 
+const liveElsewhereSQL = `SELECT id, ` + rowBusy + ` FROM downloads WHERE lower(external_id) = lower(?) AND downloader_id <> ?
+	AND downloader_id IN (SELECT id FROM downloaders WHERE protocol = 'torrent' AND removed = 0 AND state != 'disabled')
+	AND NOT EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)
+	AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`
+
 // liveElsewhere says whether one of these other episodes has the torrent in
 // another Downloader and it is not over yet. The Slot's own old Download does
 // not count.
@@ -58,10 +63,7 @@ func liveElsewhere(ctx context.Context, db database.Lister, downloaderID, slotID
 	if err != nil {
 		return false, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT id, `+rowBusy+` FROM downloads WHERE external_id = ? COLLATE NOCASE AND downloader_id <> ?
-		AND downloader_id IN (SELECT id FROM downloaders WHERE protocol = 'torrent' AND removed = 0 AND state != 'disabled')
-		AND NOT EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)
-		AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`, hash, downloaderID, slotID, jsonIDs(episodes))
+	rows, err := db.QueryContext(ctx, liveElsewhereSQL, hash, downloaderID, slotID, jsonIDs(episodes))
 	if err != nil {
 		return false, err
 	}

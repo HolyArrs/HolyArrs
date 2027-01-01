@@ -126,6 +126,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		}
 		var global *qbitGlobalLimits
 		globalRead := false
+		linked := m.linkedCheck(ctx, dr)
 		for _, d := range dls {
 			j, ok := jobs[strings.ToLower(d.ExternalID)]
 			if !ok || packStillOpen(d) {
@@ -147,7 +148,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				}
 			}
 			if why := seedingDoneGoal(dr, g, j); why != "" {
-				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
+				m.removeSeededWith(ctx, dr, e, d, j, why, refused[d.ID], linked)
 			}
 		}
 	}
@@ -271,9 +272,16 @@ func clientError(detail string) bool {
 // download placed nothing in the Library, so its files go with it, as
 // Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	m.removeSeededWith(ctx, dr, e, d, j, why, refused, m.linkedCheck(ctx, dr))
+}
+
+func (m *Manager) removeSeededWith(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool, linked func(Job) string) {
+	if linked == nil {
+		linked = m.linkedCheck(ctx, dr)
+	}
 	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
 	if deleteFiles {
-		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
+		if kept = m.keepFilesWhyWith(ctx, e, dr, j, linked); kept != "" {
 			deleteFiles = false
 		}
 	}
@@ -319,6 +327,10 @@ func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engi
 // whole save folder, when another torrent in the client uses them, when they
 // are in or around HolyArrs's own data, or when a Library file is a link to them.
 func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Downloader, j Job) string {
+	return m.keepFilesWhyWith(ctx, e, dr, j, m.linkedCheck(ctx, dr))
+}
+
+func (m *Manager) keepFilesWhyWith(ctx context.Context, e Engine, dr domain.Downloader, j Job, linked func(Job) string) string {
 	content := contentOf(j)
 	if content == "" {
 		return dr.Name + " did not say where they are"
@@ -354,7 +366,7 @@ func (m *Manager) keepFilesWhy(ctx context.Context, e Engine, dr domain.Download
 	if importer.OwnData(local) {
 		return local + nearOwnData
 	}
-	return m.linkedWhy(ctx, dr, j)
+	return linked(j)
 }
 
 // contentOf is where a job's data is, as the client sees it.
