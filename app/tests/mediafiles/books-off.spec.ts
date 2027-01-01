@@ -43,6 +43,14 @@ test('without the books switch nothing of books shows on the folder screens', as
 	await expect(page.locator('#pr-kinds')).toBeVisible();
 	await expect(page.locator('#pr-kinds')).not.toContainText(/ebook|audiobook/i);
 
+	await page.goto('/settings/downloaders');
+	await page.getByRole('button', { name: 'Add a Downloader' }).click();
+	await expect(page.locator('#dl-cat-books')).toHaveCount(0);
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
+	await page.goto('/downloads/history');
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });
 	const r = await (await api(page))('POST', '/library-folders', { path, kind: 'book' });
