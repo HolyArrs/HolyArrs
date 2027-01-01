@@ -803,9 +803,12 @@ test('the subtitle screens fit a phone and pass the accessibility scan', async (
 		await noSidewaysScroll(ph);
 		await axe(ph, `phone ${url}`);
 	}
-	// The three filters of Missing subtitles share one row.
-	const tops = await Promise.all(['Language', 'Kind', 'Movie or show'].map(async (name) => Math.round((await ph.getByRole('combobox', { name }).boundingBox())!.y)));
-	expect(new Set(tops).size).toBe(1);
+	// Missing subtitles: the three filters and Search all share one row, and a filter says what is picked.
+	const bar = [...['Language', 'Kind', 'Movie or show'].map((name) => ph.getByRole('combobox', { name })), ph.getByRole('button', { name: 'Search all', exact: true })];
+	const middles = await Promise.all(bar.map(async (c) => c.boundingBox().then((b) => Math.round(b!.y + b!.height / 2))));
+	expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(1);
+	await bar[1].selectOption('movie');
+	await expect(ph.getByRole('toolbar')).toContainText('Movies');
 	await ph.goto('/library');
 	await ph.getByRole('link', { name: /Quill Atlas/ }).first().click();
 	const card = await openSubtitles(ph);

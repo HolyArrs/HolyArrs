@@ -15,6 +15,7 @@
 		name,
 		kind = '',
 		language = '',
+		short = '',
 		onchoose
 	}: {
 		/** The chosen title's id; 0 for all of them. */
@@ -25,6 +26,8 @@
 		kind?: string;
 		/** The language picked beside the box; '' for every one. */
 		language?: string;
+		/** What a phone shows in the narrow box while no title is chosen. */
+		short?: string;
 		onchoose: (id: number) => void;
 	} = $props();
 
@@ -227,7 +230,8 @@
 	});
 </script>
 
-<span class="tf">
+<span class="tf" class:still={short && !editing}>
+	{#if short && !editing}<span class="short" aria-hidden="true">{chosen || (value ? placeholder : short)}</span>{/if}
 	<input
 		bind:this={input}
 		class="box"
@@ -320,5 +324,12 @@
 	.note { margin: 0; padding: 8px 10px 4px; color: var(--text-muted); font: var(--t-footnote); }
 	.more { position: sticky; bottom: -6px; padding-bottom: 8px; background: var(--panel-bg); }
 	@media (pointer: coarse) { .opt { min-height: 44px; } }
-	@media (max-width: 639px) { .tf, .box { width: 100%; } }
+	.short { display: none; }
+	@media (max-width: 639px) {
+		.tf, .box { width: 100%; }
+		/* The box needs 16px on a phone, too wide for a place in a row: until something is typed it shows smaller text. */
+		.still .box { opacity: 0; }
+		.short { position: absolute; inset-inline: 7px 20px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 min(14px, 3.7vw)/1.3 var(--font-ui); pointer-events: none; }
+		.short:has(~ .clear) { inset-inline-end: 28px; }
+	}
 </style>

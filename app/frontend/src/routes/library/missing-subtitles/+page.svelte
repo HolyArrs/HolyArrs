@@ -2,6 +2,7 @@
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import Poster from '#lib/ui/Poster.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
@@ -181,24 +182,23 @@
 
 <LibraryToolPage title={tr('library.missingSubs.title')} count={loaded && !error ? tr('library.missingSubs.count', { n: total.toLocaleString(appLocale()) }) : ''}>
 	{#snippet bar()}
-		<span class="tp-cap pick" class:unset={!language}>
-			<span class="name" aria-hidden="true">{tr('library.missingSubs.language')}</span>
+		<span class="tp-cap pick">
+			<span class="name" aria-hidden="true"><span>{language ? langName(language, langs) : tr('library.missingSubs.language')}</span><Icon name="chevronDown" size={16} stroke={3} /></span>
 			<select class="lang" aria-label={tr('library.missingSubs.language')} bind:value={language} onchange={filter}>
 				<option value="">{tr('library.missingSubs.every')}</option>
 				{#each langChoices(langs) as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
 			</select>
 		</span>
-		<span class="tp-cap pick" class:unset={!kind}>
-			<span class="name" aria-hidden="true">{tr('library.missingSubs.kind')}</span>
+		<span class="tp-cap pick">
+			<span class="name" aria-hidden="true"><span>{tr(kind === 'movie' ? 'mediafiles.kinds.movie' : kind ? 'shows.list.episodes' : 'library.missingSubs.kind')}</span><Icon name="chevronDown" size={16} stroke={3} /></span>
 			<select aria-label={tr('library.missingSubs.kind')} bind:value={kind} onchange={pickKind}>
 				<option value="">{tr('library.missingSubs.both')}</option>
 				<option value="movie">{tr('mediafiles.kinds.movie')}</option>
 				<option value="episode">{tr('shows.list.episodes')}</option>
 			</select>
 		</span>
-		<span class="tp-cap pick" class:unset={!title}>
-			<span class="name" aria-hidden="true">{tr('mediafiles.list.title')}</span>
-			<TitleFilter bind:this={titleFilter} value={title} name={chosenName} {kind} {language} onchoose={(id) => {
+		<span class="tp-cap pick title">
+			<TitleFilter bind:this={titleFilter} value={title} short={tr('mediafiles.list.title')} name={chosenName} {kind} {language} onchoose={(id) => {
 				title = id;
 				filter();
 			}} />
@@ -269,18 +269,24 @@
 	.name { display: none; }
 	@media (max-width: 639px) {
 		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
-		/* The three filters share one row, so one that is not used shows its name: "Movies and episodes" has no room. */
-		span.tp-cap.pick { position: relative; flex: 1 1 0; }
-		span.tp-cap.pick:first-of-type { flex-grow: 1.2; }
-		span.tp-cap.pick > select { width: 100%; padding-inline: 8px 2px; }
-		span.tp-cap.pick :global(.box) { padding-inline: 12px 26px; }
-		.unset > .name { position: absolute; inset-inline: 15px 26px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 min(16px, 4vw)/1.3 var(--font-ui); pointer-events: none; }
-		.unset:has(:global(.box:not(:placeholder-shown))) > .name { display: none; }
-		span.tp-cap.unset > select { -webkit-text-fill-color: transparent; }
-		span.tp-cap.unset option { -webkit-text-fill-color: var(--text); }
-		span.tp-cap.unset :global(.box::placeholder) { -webkit-text-fill-color: transparent; }
-		span.tp-cap.go { flex: 1 1 100%; }
-		span.tp-cap.go > :global(.ui-btn) { flex: 1; }
+		/* One row: the three filters and Search all as its icon. Each filter draws its own short text over the real control,
+		   which needs 16px on a phone and says "Movies and episodes" when it is not used. */
+		span.tp-cap.pick { position: relative; flex: 1.1 1 0; }
+		span.tp-cap.pick:first-of-type { flex-grow: 1.14; }
+		span.tp-cap.pick.title { flex-grow: 0.9; }
+		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); }
+		span.tp-cap.pick > select { width: 100%; opacity: 0; }
+		.name { position: absolute; inset-inline: 10px 3px; display: flex; align-items: center; font: 600 min(14px, 3.7vw)/1.3 var(--font-ui); pointer-events: none; }
+		.name > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+		span.tp-cap.go { position: relative; flex: none; }
+		:global(.tp-bar:has(> .pick)) { column-gap: 6px; }
+		span.tp-cap.go > :global(.ui-btn) { width: var(--topbar-in); padding: 0; }
+		span.tp-cap.go > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	}
+	/* On a small phone the word pushed each row's Search past the edge. */
+	@media (max-width: 379px) {
+		.act > :global(.ui-btn) { position: relative; width: 44px; padding: 0; }
+		.act > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
 	/* The title link is the 44px tap target on touch phones. */
 	@media (pointer: coarse) { .missing .tp-who > a { display: inline-block; padding-block: 13px; } }
