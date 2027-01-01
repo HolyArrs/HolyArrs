@@ -549,6 +549,35 @@ test('Missing subtitles: after two quick filter changes the late answer to the f
 	await p.context().close();
 });
 
+test('Missing subtitles on a phone: filters and Search all in one row, and every row equally high however long a name is', async ({ browser }) => {
+	const ph = await fresh(browser, 390);
+	await signIn(ph, owner());
+	const row = { file_id: 1, language: 'es', forced: false, hearing_impaired: false, title_id: 902, title: 'Birch Hollow', kind: 'episode', season: 1, episode: 1, state: 'wanted' };
+	const long = { ...row, file_id: 2, title: 'The Extraordinarily Long and Winding Adventures of the Northern Lighthouse Keepers', language: 'es-419', hearing_impaired: true };
+	const movie = { ...row, file_id: 3, title: 'The Lord of the Rings: The Fellowship of the Ring', kind: 'movie', season: undefined, episode: undefined };
+	await ph.route(/missing\?.*titles=0/, (route) => route.fulfill({ json: { missing: [row, long, movie], total: 3 } }));
+	await ph.goto('/library/missing-subtitles');
+	const rows = ph.getByTestId('missing-subtitle');
+	await expect(rows).toHaveCount(3);
+	const heights = await rows.evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height));
+	expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
+	// The episode of a cut name is still there, and the search icons keep their names.
+	await expect(rows.nth(1).getByText('S01E01')).toBeInViewport({ ratio: 1 });
+	await expect(rows.nth(2).getByRole('button', { name: /The Lord of the Rings/ })).toBeVisible();
+	const bar = ph.getByRole('toolbar', { name: 'Missing subtitles' });
+	const boxes = await bar.locator('.tp-cap').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((b) => ({ top: Math.round(b.top), width: Math.round(b.width) })));
+	expect(boxes).toHaveLength(4);
+	expect(new Set(boxes.map((b) => b.top)).size).toBe(1);
+	expect(Math.max(...boxes.slice(0, 3).map((b) => b.width)) - Math.min(...boxes.slice(0, 3).map((b) => b.width))).toBeLessThanOrEqual(1);
+	await expect(bar.getByRole('button', { name: 'Search all' })).toBeEnabled();
+	// A filter says what is picked.
+	await ph.getByLabel('Kind').selectOption('movie');
+	await expect(bar.locator('.name').nth(1)).toHaveText('Movies');
+	await noSidewaysScroll(ph);
+	await axe(ph, 'phone missing subtitles');
+	await ph.context().close();
+});
+
 test('Missing subtitles: a title list that could not load is read again after the live stream may have missed news', async ({ browser }) => {
 	const p = await fresh(browser);
 	const live = await fakeLive(p);
@@ -805,20 +834,6 @@ test('the subtitle screens fit a phone and pass the accessibility scan', async (
 		await noSidewaysScroll(ph);
 		await axe(ph, `phone ${url}`);
 	}
-	// Missing subtitles: the three filters and Search all share one row, and a filter says what is picked.
-	const bar = [...['Language', 'Kind', 'Movie or show'].map((name) => ph.getByRole('combobox', { name })), ph.getByRole('button', { name: 'Search all', exact: true })];
-	const middles = await Promise.all(bar.map(async (c) => c.boundingBox().then((b) => Math.round(b!.y + b!.height / 2))));
-	expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(1);
-	await bar[1].selectOption('movie');
-	await expect(ph.getByRole('toolbar')).toContainText('Movies');
-	// The filters are equally wide and every row is equally high, however long a name is.
-	const widths = await ph.locator('[role=toolbar] .pick').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().width)));
-	expect(new Set(widths).size).toBe(1);
-	await bar[1].selectOption('');
-	await expect(ph.getByTestId('missing-subtitle').nth(1)).toBeVisible();
-	await ph.locator('.nm').first().evaluate((e) => (e.textContent = 'The Extraordinarily Long and Winding Adventures of the Northern Lighthouse Keepers'));
-	const heights = await ph.getByTestId('missing-subtitle').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
-	expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
 	await ph.goto('/library');
 	await ph.getByRole('link', { name: /Quill Atlas/ }).first().click();
 	const card = await openSubtitles(ph);
