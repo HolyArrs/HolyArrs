@@ -155,8 +155,9 @@ func waitsForSite(r *jobs.Run, err error) bool {
 // A grab waits for a Source that asks it to: the time the Source names, but at
 // least a minute the first time, then two, four, eight minutes and so on, so a
 // Source that keeps saying no is read a few times in the hour, not every
-// minute. It waits until at most sourceWaitMost after the send was first
-// tried; after that it fails like any other, so another Release can be tried.
+// minute. Each send waits until at most sourceWaitMost after its first wait. A
+// wait that would end later ends the grab at once, with the Release not turned
+// down, so the Slot is wanted again and the search can choose.
 const sourceWaitMost = time.Hour
 
 // waitsForSource puts a grab off for as long as its Source asked, when every
@@ -167,9 +168,15 @@ func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, 
 		return false
 	}
 	n, _ := r.Job.Result["source_waits"].(float64)
+	first := time.Now()
+	if since, ok := r.Job.Result["source_wait_since"].(float64); ok && n > 0 {
+		first = time.Unix(int64(since), 0)
+	}
 	after := max(wait.after, sources.Backoff(int(n)+1))
-	if time.Since(r.Job.CreatedAt)+after > sourceWaitMost {
-		return false
+	if time.Since(first)+after > sourceWaitMost {
+		m.giveUp(ctx, r.Job.Subject.ID, relID, err.Error(), false, domain.Actor{Kind: "job", ID: r.Job.ID})
+		r.SetResult(map[string]any{"not_sent": err.Error()})
+		return true
 	}
 	note := wait.msg
 	var rel domain.Release
@@ -178,7 +185,7 @@ func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, 
 	if database.Get(ctx, db, "releases", relID, &rel) == nil && database.Get(ctx, db, "sources", rel.SourceID, &src) == nil {
 		note = "The Source " + src.Name + " asked HolyArrs to slow down, so it waits a while"
 	}
-	r.SetResult(map[string]any{"site_wait": note, "source_waits": n + 1})
+	r.SetResult(map[string]any{"site_wait": note, "source_waits": n + 1, "source_wait_since": float64(first.Unix())})
 	r.RunAgain(after)
 	return true
 }

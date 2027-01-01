@@ -2,6 +2,8 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -77,46 +79,57 @@ func TestGrabWaitsWhenTheSourceAsks(t *testing.T) {
 // Each wait in a row is at least twice the last, from a minute, so a Source
 // that keeps saying no is read a few times in the hour. The last wait ends by
 // the hour after the send was first tried; a wait that would end later is not
-// started, and the send fails like any other.
+// The waits grow, and end at most an hour after the first one: then the grab
+// ends at once with the Slot wanted again, the Release not turned down and no
+// try left to read the link again. An old grab still waits the first time.
 func TestSourceWaitsGrowAndEndByTheHour(t *testing.T) {
-	w, m := setup(t)
-	ctx := context.Background()
-	askingToWait(t, w, 5)
 	for _, c := range []struct {
-		name  string
-		age   time.Duration
-		waits int
-		want  time.Duration
+		name       string
+		retryAfter int
+		since      time.Duration // how long ago the first wait was; 0: none yet
+		waits      int
+		want       time.Duration
 	}{
-		{"first", 0, 0, time.Minute},
-		{"second", 0, 1, 2 * time.Minute},
-		{"fifth", 0, 4, 16 * time.Minute},
-		{"just fits", 43 * time.Minute, 4, 16 * time.Minute},
-		{"ends past the hour", 45 * time.Minute, 4, 0},
-		{"older than the hour", sourceWaitMost + time.Minute, 0, 0},
+		{"first", 5, 0, 0, time.Minute},
+		{"second", 5, time.Minute, 1, 2 * time.Minute},
+		{"fifth", 5, 20 * time.Minute, 4, 16 * time.Minute},
+		{"just fits", 5, 43 * time.Minute, 4, 16 * time.Minute},
+		{"ends past the hour", 5, 45 * time.Minute, 4, 0},
+		{"the hour is up", 5, sourceWaitMost + time.Minute, 3, 0},
+		{"asks for longer than the hour", 7200, 0, 0, 0},
 	} {
-		run := grabRun(w, 1)
-		run.Job.CreatedAt = time.Now().Add(-c.age)
-		if c.waits > 0 {
-			run.Job.Result = map[string]any{"source_waits": float64(c.waits)}
-		}
-		err := m.HandleGrab(ctx, run)
-		if got := run.Again(); got != c.want || (err == nil) != (c.want > 0) {
-			t.Errorf("%s: waits %v (error %v), want %v", c.name, got, err, c.want)
-		}
-		if n, _ := run.Result()["source_waits"].(float64); c.want > 0 && int(n) != c.waits+1 {
-			t.Errorf("%s: %v waits counted", c.name, n)
-		}
-	}
-	if len(w.fake.added) != 0 {
-		t.Fatalf("added %v", w.fake.added)
-	}
-	// A Source that asks for longer than the hour is not waited for at all.
-	askingToWait(t, w, 7200)
-	run := grabRun(w, 1)
-	run.Job.CreatedAt = time.Now()
-	if err := m.HandleGrab(ctx, run); err == nil || run.Again() != 0 || len(w.fake.added) != 0 {
-		t.Fatalf("waits %v for two hours (error %v), added %v", run.Again(), err, w.fake.added)
+		t.Run(c.name, func(t *testing.T) {
+			w, m := setup(t)
+			ctx := context.Background()
+			calls := askingToWait(t, w, c.retryAfter)
+			run := grabRun(w, 1)
+			run.Job.CreatedAt = time.Now().Add(-2 * time.Hour) // an old grab: its other waits do not count
+			if c.waits > 0 {
+				run.Job.Result = map[string]any{"source_waits": float64(c.waits), "source_wait_since": float64(time.Now().Add(-c.since).Unix())}
+			}
+			if err := m.HandleGrab(ctx, run); err != nil {
+				t.Fatalf("a try was used up: %v", err)
+			}
+			if got := run.Again(); got != c.want {
+				t.Fatalf("waits %v, want %v", got, c.want)
+			}
+			state, _ := w.releaseState(t)
+			if c.want > 0 {
+				n, _ := run.Result()["source_waits"].(float64)
+				since, _ := run.Result()["source_wait_since"].(float64)
+				if d := time.Since(time.Unix(int64(since), 0)); int(n) != c.waits+1 || d < c.since-2*time.Second || d > c.since+2*time.Second {
+					t.Fatalf("%v waits counted since %v", n, since)
+				}
+				if s := w.slot(t); s.State != mediafiles.SlotChosen {
+					t.Fatalf("slot %s while it waits", s.State)
+				}
+			} else if s := w.slot(t); s.State != mediafiles.SlotWanted || state == "turned_down" || run.Result()["not_sent"] == nil {
+				t.Fatalf("at the end: slot %s, release %s, result %v", s.State, state, run.Result())
+			}
+			if calls.Load() != 1 || len(w.fake.added) != 0 {
+				t.Fatalf("%d reads, added %v", calls.Load(), w.fake.added)
+			}
+		})
 	}
 }
 
@@ -176,5 +189,30 @@ func TestSourceWaitReadsRetryAfter(t *testing.T) {
 		if ok != c.ok || wait.after != c.want {
 			t.Errorf("%d %q: wait %v (%v), want %v (%v)", c.code, c.header, wait.after, ok, c.want, c.ok)
 		}
+	}
+}
+
+// A grab that waits for its Source shows on the Downloads page, also with the
+// held-back disk-space feature off.
+func TestDownloadsViewShowsASourceWait(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "")
+	x := seed41(t, mediafiles.SlotDownloading, "downloading")
+	why := "The Source Indexer asked HolyArrs to slow down, so it waits a while"
+	if err := x.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO jobs(kind, state, subject, params, run_after, asked_by, result, created_at, created_by, updated_at, updated_by)
+			VALUES ('grab', 'queued', json_object('type', 'slot', 'id', ?), json_object('release_id', ?), 't', '{}', json_object('site_wait', ?), 't', '{}', 't', '{}')`,
+			x.slotID, x.relID, why)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var v struct {
+		Waits []spaceNotice `json:"space_waits"`
+	}
+	if err := json.Unmarshal(do(t, "GET", x.srv.URL+"/api/v1/downloads/view", "", 200), &v); err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Waits) != 1 || v.Waits[0].Why != why {
+		t.Fatalf("waits %+v", v.Waits)
 	}
 }
