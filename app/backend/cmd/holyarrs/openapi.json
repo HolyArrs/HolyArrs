@@ -38311,6 +38311,12 @@
                               "kind": {
                                 "type": "string"
                               },
+                              "languages": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
                               "name": {
                                 "type": "string"
                               },
@@ -38362,6 +38368,12 @@
                               },
                               "kind": {
                                 "type": "string"
+                              },
+                              "languages": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
                               },
                               "name": {
                                 "type": "string"
