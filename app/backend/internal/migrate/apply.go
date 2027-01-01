@@ -349,6 +349,7 @@ type run struct {
 	tvdbTries        map[string]int // waits for TheTVDB by show id (sourceWithFiles)
 	tvdbOver         bool           // no more waits for it
 	ids              movieIDs
+	mountChecks      folderCheckCache
 }
 
 // referenceTime returns the persisted start of this move. Source timestamps

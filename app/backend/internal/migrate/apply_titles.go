@@ -171,8 +171,10 @@ func (r *run) title(it Item) (string, string) {
 			fallback = filepath.ToSlash(here)
 		}
 	}
-	if at := r.otherDrive(lfID); at != "" && noFiles {
-		return r.leaveOut(at)
+	if noFiles {
+		if at := r.otherDrive(lfID); at != "" {
+			return r.leaveOut(at)
+		}
 	}
 	// Brought into a folder here that holds none of the titles of an old
 	// folder this server cannot see: wanted, and it needs attention too.
