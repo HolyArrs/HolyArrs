@@ -278,3 +278,65 @@ func TestNamedAsNumbered(t *testing.T) {
 		}
 	}
 }
+
+// A story kept as one episode and listed as two after a switch: a file named
+// as its first part alone stays on that part, so the second part's file is
+// linked. A file naming no part fills both, as a double-length one does.
+func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
+	const part2 = "Lab Show - S01E16 - What Might Have Been (2).mkv"
+	for name, c := range map[string]struct {
+		title         string
+		first, second string
+	}{
+		"named part 1":     {"What Might Have Been (1)", "15", "16"},
+		"part as a number": {"What Might Have Been 1", "15", "16"},
+		"no part":          {"What Might Have Been", "15 16", ""},
+	} {
+		t.Run(name, func(t *testing.T) {
+			split, joined := seasonList("tvmaze", "300", "m", splitNames(" (1)", " (2)")), seasonList("tmdb", "100", "t", joinedNames())
+			// Both halves aired on the day the one episode did.
+			for i := 15; i < len(split.Episodes); i++ {
+				j := i - 1
+				if i > 23 {
+					j = 22
+				}
+				split.Episodes[i].AirDay, split.Episodes[i].AirDate = joined.Episodes[j].AirDay, joined.Episodes[j].AirDate
+			}
+			svc, s, tmdb, maze := addShowService(t)
+			ctx := context.Background()
+			tmdb.set(joined, "tmdb:100", "tvdb:200", "imdb:tt0100")
+			maze.set(split, "tvmaze:300", "tvdb:200", "imdb:tt0100")
+			lf := addShowFolder(t, s)
+			season := filepath.Join(lf.Path, "Lab Show (2025)", "Season 1")
+			writeFile(t, filepath.Join(season, "Lab Show - S01E15 - "+c.title+".mkv"), "first part")
+			res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Lab Show (2025)", ID: "tmdb:100"}}, domain.System)
+			if err != nil || res[0].Error != "" {
+				t.Fatalf("adopt: %+v %v", res, err)
+			}
+			writeFile(t, filepath.Join(season, part2), "second")
+			if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.SwitchSource(ctx, res[0].TitleID, "tvmaze", domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			on := func(file string) (out string) {
+				t.Helper()
+				if err := s.Read().QueryRow(`SELECT coalesce(group_concat(n, ' '), '') FROM (SELECT json_extract(i.numbers, '$.episode') AS n FROM files f
+					JOIN slots s ON s.file_id = f.id JOIN items i ON i.id = s.item_id WHERE f.relative_path LIKE ? ORDER BY n)`, "%"+file).Scan(&out); err != nil {
+					t.Fatal(err)
+				}
+				return out
+			}
+			if got := on(c.title + ".mkv"); got != c.first {
+				t.Errorf("first file fills %q, want %q", got, c.first)
+			}
+			if got := on(part2); got != c.second {
+				t.Errorf("second file fills %q, want %q", got, c.second)
+			}
+		})
+	}
+}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"maps"
+	"path"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -44,6 +45,7 @@ func ListedEpisodes(sh metadata.Show) []mediafiles.Item {
 // its number.
 type switchPlan struct {
 	source string
+	index  *episodeIndex       // the new source's list
 	parts  map[string][]string // an episode kept as one that is several there: its first id to the others
 	keep   map[string]bool     // whether any row of an episode was kept up to date
 	files  map[int64]bool      // Files whose Slots changed
@@ -79,7 +81,7 @@ func planSwitchTx(ctx context.Context, tx *sql.Tx, titleID int64, sh metadata.Sh
 		}
 	}
 	pairs := library.PairEpisodes(items, listed, known)
-	p := &switchPlan{source: sh.Source, parts: map[string][]string{}, keep: map[string]bool{}, files: map[int64]bool{}}
+	p := &switchPlan{source: sh.Source, index: newEpisodeIndex(sh), parts: map[string][]string{}, keep: map[string]bool{}, files: map[int64]bool{}}
 	owner := map[string]int64{} // the row each episode there is
 	for i := range items {
 		it := &items[i]
@@ -157,7 +159,9 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, by
 			if it.ID == from.ID {
 				continue
 			}
-			files, err := mediafiles.ShareSlotsTx(ctx, tx, from.ID, it.ID)
+			files, err := mediafiles.ShareSlotsTx(ctx, tx, from.ID, it.ID, func(fileID int64) bool {
+				return p.onePart(ctx, tx, fileID, from.Numbers)
+			})
 			if err != nil {
 				return err
 			}
@@ -172,4 +176,20 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, by
 		}
 	}
 	return nil
+}
+
+// onePart says a File's name is that of the episode n alone, a part of a story
+// ("... (1)"): it does not fill the other parts.
+func (p *switchPlan) onePart(ctx context.Context, tx *sql.Tx, fileID int64, n mediafiles.Numbers) bool {
+	var file string
+	if n.Season == nil || n.Episode == nil || tx.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", fileID).Scan(&file) != nil {
+		return false
+	}
+	key := [2]int{*n.Season, *n.Episode}
+	for i, f := range p.index.names {
+		if p.index.key(i) == key && f.Part == 0 {
+			return false // a name with no part can stand for the whole story
+		}
+	}
+	return p.index.namedAsNumbered(path.Base(file), [][2]int{key})
 }
