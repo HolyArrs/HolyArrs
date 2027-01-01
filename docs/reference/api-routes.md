@@ -766,6 +766,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | PUT | `/api/v1/settings/ui` | settings |  |
 | GET | `/api/v1/settings/trailers` | settings |  |
 | PUT | `/api/v1/settings/trailers` | settings |  |
+| GET | `/api/v1/settings/theme-songs` | settings |  |
+| PUT | `/api/v1/settings/theme-songs` | settings |  |
 | GET | `/api/v1/settings/url-base` | settings |  |
 | PUT | `/api/v1/settings/url-base` | settings |  |
 
@@ -839,6 +841,12 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 |---|---|---|---|
 | GET | `/api/v1/tags` | manage_library |  |
 
+### theme-songs
+
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| POST | `/api/v1/theme-songs/fill` | manage_library |  |
+
 ### titles
 
 | Method | Path | Auth | Purpose |
@@ -878,6 +886,11 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/titles/{id}/versions/{vid}/adopt` | manage_library |  |
 | GET | `/api/v1/titles/{id}/trailer` | manage_library |  |
 | POST | `/api/v1/titles/{id}/trailer` | manage_library |  |
+| GET | `/api/v1/titles/{id}/theme-song` | manage_library |  |
+| POST | `/api/v1/titles/{id}/theme-song` | manage_library |  |
+| POST | `/api/v1/titles/{id}/theme-song/choose` | manage_library |  |
+| GET | `/api/v1/titles/{id}/theme-song/candidates/{candidate}/preview` | manage_library |  |
+| PUT | `/api/v1/titles/{id}/theme-song/file` | manage_library |  |
 
 ### trailer
 

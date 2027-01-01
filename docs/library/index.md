@@ -23,6 +23,7 @@ Set up the folders, subtitles, audio and media server links that decide how your
 | [Data packs](data-packs.md) | Copy Quality Rules and naming patterns between installs with a JSON pack |
 | [TRaSH Guides scores](trash-guides.md) | Use a TRaSH Guides profile's scores as Quality Rules points, and sync again later |
 | [Trailers](trailers.md) | Turn trailers on or off and fix trailers that do not play |
+| [Theme songs](theme-songs.md) | Save each movie's and TV show's theme song in its folder (held back) |
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
 
