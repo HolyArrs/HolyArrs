@@ -252,7 +252,7 @@ func (dv DecisionView) checkTurnDown(tx *sql.Tx) error {
 
 func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, error) {
 	q := `SELECT s.id, t.id, t.name, t.year, v.label, (SELECT count(*) FROM versions v2 WHERE v2.title_id = t.id),
-		s.file_id, ` + decisionFields
+		s.file_id, ` + decisionFields + " AND " + mediafiles.ShownTitlesSQL("t")
 	args := []any{}
 	if slotID > 0 {
 		q += " AND s.id = ?"

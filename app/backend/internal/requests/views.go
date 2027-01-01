@@ -11,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 )
 
@@ -437,10 +438,10 @@ type Message struct {
 func Messages(ctx context.Context, db *sql.DB, userID int64, limit int) ([]Message, int, error) {
 	out := []Message{}
 	var unread int
-	if err := db.QueryRowContext(ctx, messagesSQL, userID).Scan(&unread); err != nil {
+	if err := db.QueryRowContext(ctx, messagesSQL+mediafiles.ShownTitleIDSQL("messages.title_id"), userID).Scan(&unread); err != nil {
 		return out, 0, err
 	}
-	rows, err := db.QueryContext(ctx, messagesSQL2, userID, limit)
+	rows, err := db.QueryContext(ctx, messagesSQL2+mediafiles.ShownTitleIDSQL("messages.title_id")+" ORDER BY id DESC LIMIT ?", userID, limit)
 	if err != nil {
 		return out, 0, err
 	}
@@ -465,7 +466,7 @@ func Messages(ctx context.Context, db *sql.DB, userID int64, limit int) ([]Messa
 // MarkRead marks all of a person's messages as read.
 func MarkRead(ctx context.Context, st *database.Store, userID int64) error {
 	return st.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(markReadSQL, database.FormatTime(time.Now()), userID)
+		_, err := tx.Exec(markReadSQL+mediafiles.ShownTitleIDSQL("messages.title_id"), database.FormatTime(time.Now()), userID)
 		return err
 	})
 }

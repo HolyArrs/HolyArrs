@@ -1,0 +1,166 @@
+{
+	"schema_version": 1,
+	"id": "bk-salt-lantern",
+	"merged_from": [
+		"bk-salt-lantern-old"
+	],
+	"title": "The Salt Lantern",
+	"subtitle": "A Novel",
+	"other_names": [
+		"The Salt Lantern",
+		"Die Salzlaterne"
+	],
+	"overview": "When the lamp on Harrow Point goes out for the first time in a century, Wren Adair rows out to light it and finds the keeper gone.\n\nThe tide does not wait for her to come back.",
+	"language": "en",
+	"first_published": "2015-03-10",
+	"authors": [
+		{
+			"id": "au-mara-ellwood",
+			"name": "Mara Ellwood"
+		}
+	],
+	"series": [
+		{
+			"id": "se-tidewater-lamps",
+			"name": "The Tidewater Lamps",
+			"position": "1",
+			"position_sort": 1,
+			"main": true
+		},
+		{
+			"id": "se-northern-shores",
+			"name": "Tales of the Northern Shores",
+			"position": "2",
+			"position_sort": 2
+		}
+	],
+	"genres": [
+		"Fantasy",
+		"Adventure"
+	],
+	"adult": false,
+	"ids": {
+		"openlibrary": "OL900011W",
+		"goodreads": "900011"
+	},
+	"cover": {
+		"v": "c1",
+		"w": 1000,
+		"h": 1500,
+		"color": "#1f4e5f"
+	},
+	"rating": {
+		"value": 4.2,
+		"max": 5,
+		"votes": 1830
+	},
+	"preferred_ebook": "ed-salt-lantern-ebook",
+	"preferred_audiobook": "ed-salt-lantern-audio",
+	"editions": [
+		{
+			"id": "ed-salt-lantern-ebook",
+			"format": "ebook",
+			"published": "2015-03-10",
+			"publisher": "Harrow & Finch",
+			"isbns": [
+				"9780001100015"
+			],
+			"asins": [
+				"B0FAKE0001"
+			],
+			"pages": 412,
+			"title": "The Salt Lantern",
+			"language": "en",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1f4e5f"
+			}
+		},
+		{
+			"id": "ed-salt-lantern-audio",
+			"format": "audiobook",
+			"published": "2015-09-01",
+			"publisher": "Finch Audio",
+			"asins": [
+				"B0FAKE0002",
+				"B0FAKE0022"
+			],
+			"narrators": [
+				"Imogen Vale"
+			],
+			"length_ms": 48060000,
+			"abridged": false,
+			"production": "one_reader",
+			"title": "The Salt Lantern",
+			"language": "en",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1000,
+				"color": "#1f4e5f"
+			}
+		},
+		{
+			"id": "ed-salt-lantern-audio-cast",
+			"format": "audiobook",
+			"published": "2021-11",
+			"publisher": "Finch Audio",
+			"asins": [
+				"B0FAKE0003"
+			],
+			"narrators": [
+				"Oren Pike",
+				"Lucia Marsh"
+			],
+			"length_ms": 50400000,
+			"production": "full_cast",
+			"title": "The Salt Lantern (Full Cast)",
+			"language": "en",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1000,
+				"color": "#1f4e5f"
+			}
+		},
+		{
+			"id": "ed-salt-lantern-ebook-de",
+			"format": "ebook",
+			"language": "de",
+			"title": "Die Salzlaterne",
+			"published": "2017",
+			"publisher": "Verlag Nordlicht",
+			"isbns": [
+				"9780001100022"
+			],
+			"pages": 448,
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1f4e5f"
+			}
+		},
+		{
+			"id": "ed-salt-lantern-print",
+			"format": "print",
+			"published": "2015-03-10",
+			"publisher": "Harrow & Finch",
+			"isbns": [
+				"9780001100039"
+			],
+			"pages": 420,
+			"title": "The Salt Lantern",
+			"language": "en",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1f4e5f"
+			}
+		}
+	],
+	"editions_complete": true
+}

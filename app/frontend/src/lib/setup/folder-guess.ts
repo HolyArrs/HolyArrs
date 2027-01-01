@@ -4,7 +4,7 @@
 export type GuessKind = 'movie' | 'show' | 'music';
 
 // The example shown in an empty box: the layout with one shared data folder that the Folders guide uses.
-export const folderExample: Record<GuessKind, string> = { movie: '/data/media/movies', show: '/data/media/tv', music: '/data/media/music' };
+export const folderExample: Record<GuessKind | 'book', string> = { movie: '/data/media/movies', show: '/data/media/tv', music: '/data/media/music', book: '/data/media/books' };
 
 const names: Record<GuessKind, string[]> = {
 	movie: ['movies', 'movie', 'films', 'film'],

@@ -122,7 +122,7 @@ func (im *Importer) folderThere(ctx context.Context, lf mediafiles.LibraryFolder
 	log.Printf("importer: download %d waits: %v", downloadID, err)
 	if first {
 		e := &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable, Summary: "Library folder " + lf.Label + " cannot be reached (" + nt.Reason + "); the import waits until it is back",
-			Data: map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": nt.Reason, "download_id": downloadID}, GroupKey: "download:" + strconv.FormatInt(downloadID, 10)}
+			Data: map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": nt.Reason, "download_id": downloadID}, GroupKey: "download:" + strconv.FormatInt(downloadID, 10)}
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}

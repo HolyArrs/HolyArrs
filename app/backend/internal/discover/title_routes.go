@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -55,9 +56,15 @@ type TitleHandlers struct {
 // Routes registers the title routes.
 func (h *TitleHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/titles", h.addTitle)
+	m.HandleFunc("POST /api/v1/books", h.addBook)
+	m.HandleFunc("GET /api/v1/books/lookup", h.lookupBooks)
+	m.HandleFunc("GET /api/v1/books/authors/{id}", h.getBookAuthor)
+	m.HandleFunc("GET /api/v1/books/series/{id}", h.getBookSeries)
 	m.HandleFunc("GET /api/v1/titles/lookup", h.lookupTitles)
 	m.HandleFunc("GET /api/v1/titles/{id}", h.getTitle)
 	m.HandleFunc("PUT /api/v1/titles/{id}", h.editTitle)
+	m.HandleFunc("GET /api/v1/titles/{id}/book", h.getBookPage)
+	m.HandleFunc("GET /api/v1/titles/{id}/book/shelves", h.getBookShelves)
 	m.HandleFunc("POST /api/v1/titles/{id}/move", h.moveTitle)
 }
 
@@ -371,7 +378,7 @@ func (h *TitleHandlers) refreshTitle(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusAccepted, map[string]any{"job_ids": []int64{id}})
 }
 
-// refreshTitles refreshes every movie, show and artist, or only title_ids
+// refreshTitles refreshes every movie, show, artist and book, or only title_ids
 // when given.
 func (h *TitleHandlers) refreshTitles(w http.ResponseWriter, r *http.Request) {
 	var body struct {
@@ -382,7 +389,11 @@ func (h *TitleHandlers) refreshTitles(w http.ResponseWriter, r *http.Request) {
 	}
 	ids := []int64{}
 	if len(body.TitleIDs) == 0 {
-		for _, kind := range []string{library.KindRefreshTitles, shows.KindRefreshShows, library.KindRefreshArtists} {
+		kinds := []string{library.KindRefreshTitles, shows.KindRefreshShows, library.KindRefreshArtists}
+		if startup.FeatureOn(startup.Books) {
+			kinds = append(kinds, library.KindRefreshBooks)
+		}
+		for _, kind := range kinds {
 			id, _, err := h.Queue.Enqueue(r.Context(), kind, nil, map[string]any{"by_hand": true}, kind+":by_hand", h.Actor(r))
 			if err != nil {
 				webserver.Internal(w, "api", err)

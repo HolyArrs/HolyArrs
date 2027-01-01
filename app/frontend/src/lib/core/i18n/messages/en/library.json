@@ -559,5 +559,10 @@
 	"library.report.seasonFolders.one": "Season folders set on {n} title",
 	"library.report.seasonFolders.many": "Season folders set on {n} titles",
 	"library.report.seasonFolders.partOne": "Season folders set on {ok} of {total} title",
-	"library.report.seasonFolders.partMany": "Season folders set on {ok} of {total} titles"
+	"library.report.seasonFolders.partMany": "Season folders set on {ok} of {total} titles",
+	"library.count.book.one": "{n} book",
+	"library.count.book.other": "{n} books",
+	"library.count.book.ofOne": "{n} of {total} book",
+	"library.count.book.ofOther": "{n} of {total} books",
+	"library.page.findBooks": "Search books"
 }

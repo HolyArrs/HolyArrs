@@ -157,6 +157,9 @@ type TitleView struct {
 	// Artist holds an artist's choices and counts (artists only; albums,
 	// Pressings and tracks come from /titles/{id}/albums and /albums/{id}).
 	Artist *ArtistInfo `json:"artist,omitempty"`
+	// Book holds a book's authors, its place in a series and its narrators
+	// (books only).
+	Book *mediafiles.BookInfo `json:"book,omitempty"`
 }
 
 // ArtworkLinks turns stored artwork ("poster:<cache name>") into links the
@@ -225,6 +228,12 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		if !t.KeepUpToDate {
 			v.GateReason += " Keep up to date is off for the artist, so HolyArrs does not look for it on its own."
 		}
+	} else if t.Kind == "book" {
+		v.Stage, v.GateOpen = t.Status, true
+		v.GateReason = "Each form is wanted once it is out (its own release date has passed)."
+		if !t.KeepUpToDate {
+			v.GateReason += " Keep up to date is off for the book, so HolyArrs does not look for it on its own."
+		}
 	} else if t.Kind == "show" {
 		v.Stage, v.GateOpen = t.Status, true
 		v.GateReason = "Each episode is wanted once it has aired."
@@ -254,6 +263,11 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 	if len(v.Versions) > 0 {
 		m := v.Versions[0]
 		v.LibraryFolderID, v.PickRulesID, v.FolderPath, v.PickRulesName = m.LibraryFolderID, m.PickRulesID, m.FolderPath, m.PickRulesName
+	}
+	if t.Kind == "book" {
+		if v.Book, err = bookInfo(ctx, db, t.ID, vs); err != nil {
+			return v, err
+		}
 	}
 	batch := batchOf(ctx)
 	titleAsks := func() ([]requests.View, error) {

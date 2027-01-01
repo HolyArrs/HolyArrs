@@ -41,32 +41,29 @@ func (s *Service) handleScanLibrary(ctx context.Context, r *jobs.Run) error {
 	switch lf.Kind {
 	case "show":
 		p, err = s.showParts().PlanAdopt(ctx, lf.ID, after)
-	case "music":
-		// A restarted scan goes on from the part it saved; each artist
-		// folder's result is saved as it is done.
-		var seed *AdoptPlan
-		if old, ok := r.Job.Result["plan"]; ok {
-			var sp AdoptPlan
-			if raw, jerr := json.Marshal(old); jerr == nil && json.Unmarshal(raw, &sp) == nil && sp.Partial {
-				seed = &sp
-			}
+	case "music", "book":
+		// A restarted scan goes on from the part it saved; each folder's
+		// result is saved as it is done.
+		seed := savedPlan(r)
+		save := func(part AdoptPlan) error { return r.SaveResult(ctx, map[string]any{"dry_run": true, "plan": part}) }
+		if lf.Kind == "book" {
+			p, err = s.planBookAdopt(ctx, lf, after, seed, everySoOften(save))
+		} else {
+			p, err = planMusicAdopt(ctx, s.Store.Read(), s.Artists, lf.ID, after, seed, save)
 		}
-		p, err = planMusicAdopt(ctx, s.Store.Read(), s.Artists, lf.ID, after, seed, func(part AdoptPlan) error {
-			return r.SaveResult(ctx, map[string]any{"dry_run": true, "plan": part})
-		})
 	default:
 		p, err = PlanAdoptFrom(ctx, s.Store.Read(), s.Metadata, lf.ID, after)
 	}
 	if err != nil {
 		return err
 	}
-	if lf.Kind != "music" {
+	if lf.Kind != "music" && lf.Kind != "book" {
 		s.recordPlanCopies(ctx, lf, &p, JobActor(r))
 	}
 	r.SetResult(map[string]any{"dry_run": true, "plan": p})
 	s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventLibraryScanned, JobID: &r.Job.ID,
 		Summary: fmt.Sprintf("Scanned %s: %d matched, %d unsure, %d unmatched", p.Path, p.Counts["matched"], p.Counts["unsure"], p.Counts["unmatched"]),
-		Data:    map[string]any{"library_folder_id": p.LibraryFolderID, "counts": p.Counts}})
+		Data:    map[string]any{"library_folder_id": p.LibraryFolderID, "kind": lf.Kind, "counts": p.Counts}})
 	return nil
 }
 
@@ -111,7 +108,7 @@ func (s *Service) handleAdopt(ctx context.Context, r *jobs.Run) error {
 		t, _ := m["tmdb_id"].(string)
 		id, _ := m["id"].(string)
 		seasons, _ := m["seasons"].(string)
-		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id, Seasons: seasons})
+		cs = append(cs, AdoptChoice{Folder: f, TMDB: t, ID: id, Seasons: seasons, Forms: bookChoicesOf(m["forms"])})
 	}
 	// The page shows how many folders of this part are done, as a scan's.
 	// While the metadata server keeps folders out, the part waits and tries
@@ -184,7 +181,7 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 	var res RescanResult
 	backfillLeft := backfillPerRescan
 	db := s.Store.Read()
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "kind IN ('movie', 'show', 'music') ORDER BY id")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "kind IN ('movie', 'show', 'music', 'book') AND "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return res, err
 	}
@@ -203,6 +200,9 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 // files in it when titleID is set. The unreachable and mass-gone guards
 // hold the same way either way.
 func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder, titleID int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
+	if lf.Kind == "book" {
+		return s.rescanBooks(ctx, lf, titleID, res, func(fn func() error) error { return fn() }, by)
+	}
 	if err := s.adoptFilledNotes(ctx, lf.ID, titleID, by); err != nil {
 		return err
 	}
@@ -220,7 +220,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: "Library folder " + lf.Label + " cannot be reached (" + why + "); no file was marked missing",
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": why}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": why}})
 		return nil
 	}
 	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return fn() }, by); err != nil {
@@ -299,7 +299,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, known),
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": known}})
 	}
 	for _, c := range changes {
 		if c.to == "missing" && (massGone || !offDisk(lf.Path, c.f.RelativePath)) {
@@ -516,7 +516,7 @@ func (s *Service) setFileState(ctx context.Context, f mediafiles.File, to string
 	if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE files SET state = ?, checked_at = ?, updated_at = ?, updated_by = ? WHERE id = ?",
 			to, database.FormatTime(s.now()), database.FormatTime(s.now()), ActorText(by), f.ID)
-		return err
+		return errors.Join(err, mediafiles.SetBookFirstFileTx(ctx, tx, f.VersionID))
 	}); err != nil {
 		return err
 	}

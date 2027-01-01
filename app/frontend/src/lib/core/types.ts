@@ -1,5 +1,6 @@
 // Shapes of the API answers the frontend reads.
 
+import type { BookTitle, BookVersion } from './types-system.ts';
 export interface CopyFile {
 	ID: number; VersionID: number; RelativePath: string; Size: number; AddedAt: string; State?: string; Origin?: string; Protected?: boolean; MediaInfo?: Record<string, unknown> | null; ReleaseName?: string | null; Quality?: Record<string, unknown> | null;
 }
@@ -18,7 +19,7 @@ export interface SlotView {
 	file?: Omit<CopyFile, "ID" | "VersionID"> & Partial<Pick<CopyFile, "ID" | "VersionID">> | null;
 }
 
-export interface TitleView {
+export interface TitleView extends BookTitle {
 	id: number;
 	kind: string;
 	name: string;
@@ -229,7 +230,7 @@ export interface EpisodeView {
 	slots: EpisodeSlot[];
 }
 
-export interface VersionView {
+export interface VersionView extends BookVersion {
 	edition?: string;
 	audio_languages?: string[];
 	id: number;

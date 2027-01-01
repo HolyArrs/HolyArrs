@@ -3,6 +3,7 @@ package tags
 import (
 	"bytes"
 	"encoding/binary"
+	"slices"
 	"testing"
 )
 
@@ -213,5 +214,17 @@ func TestMP4LengthFragmentedAndOverflow(t *testing.T) {
 		if got := Length(bytes.NewReader(b), int64(len(b))); got != c.want {
 			t.Errorf("%s: got %d, want %d", name, got, c.want)
 		}
+	}
+}
+
+// An item can hold several values, as several authors do.
+func TestReadBookMP4KeepsEveryValue(t *testing.T) {
+	file := m4a(true, box("\xa9ART", dataBox(1, []byte("Mara Ellwood")), dataBox(1, []byte("Tobias Renn"))))
+	b, err := ReadBook(bytes.NewReader(file))
+	if want := []Item{{"©ART", "Mara Ellwood"}, {"©ART", "Tobias Renn"}}; err != nil || !slices.Equal(b.Items, want) {
+		t.Errorf("got %q, %v", b.Items, err)
+	}
+	if music, err := Read(bytes.NewReader(file)); err != nil || music.Artist != "Mara Ellwood" {
+		t.Errorf("a music read takes the first: %q, %v", music.Artist, err)
 	}
 }

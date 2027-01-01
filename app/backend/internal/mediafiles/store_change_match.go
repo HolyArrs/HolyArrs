@@ -41,7 +41,7 @@ func TitleAtWorkTx(ctx context.Context, tx *sql.Tx, titleID int64, decisions boo
 // OtherTitleWithID finds another Title of the kind, not deleted, that has
 // one of ids; 0 when there is none.
 func OtherTitleWithID(ctx context.Context, q database.Querier, kind string, titleID int64, ids map[string]string) (int64, error) {
-	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz"} {
+	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb", "musicbrainz", BookIDKey} {
 		if ids[k] == "" || kind == "movie" && k != "tmdb" {
 			continue
 		}

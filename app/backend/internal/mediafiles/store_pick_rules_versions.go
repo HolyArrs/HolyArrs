@@ -6,9 +6,10 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// VersionIDsWithPickRules lists the Versions that use the Pick rules set.
+// VersionIDsWithPickRules lists the Versions that use the Pick rules set. A
+// book's only name one: nothing judges books yet.
 func VersionIDsWithPickRules(ctx context.Context, q database.Lister, pickRulesID int64) ([]int64, error) {
-	rows, err := q.QueryContext(ctx, "SELECT id FROM versions WHERE pick_rules_id = ? ORDER BY id", pickRulesID)
+	rows, err := q.QueryContext(ctx, "SELECT id FROM versions WHERE pick_rules_id = ? AND book_format = '' ORDER BY id", pickRulesID)
 	if err != nil {
 		return nil, err
 	}

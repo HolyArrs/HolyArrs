@@ -34,6 +34,7 @@
 	import { releaseImg, whenLoaded } from '#lib/ui/lazy-art.ts';
 	import { boxWidth } from '#lib/ui/box-width.ts';
 	import { tiltFor, type BarTone, type PosterDetail } from './poster.ts';
+	import type { FormMark } from './book-shelf.ts';
 	import type { KeepLook, LibState } from './library-state.ts';
 	import { reducedMotion, viewTransitionName } from '../core/motion.ts';
 	import { sized } from '../core/tmdb-image.ts';
@@ -67,7 +68,9 @@
 		onkeep,
 		watched = null,
 		keep = 'off',
-		keepLabel = ''
+		keepLabel = '',
+		forms = [],
+		byline = ''
 	}: {
 		title: string;
 		year?: number | string;
@@ -75,7 +78,7 @@
 		note?: string;
 		href: string;
 		image?: string | null;
-		kind?: 'movie' | 'show' | 'artist';
+		kind?: 'movie' | 'show' | 'artist' | 'book';
 		vtName?: string;
 		status: LibState | null;
 
@@ -102,6 +105,10 @@
 		keepLabel?: string;
 		// What the signed-in person has watched of this title.
 		watched?: WatchedMarkT | null;
+		/** A book's forms, each here, missing or not out yet. */
+		forms?: FormMark[];
+		/** A book's authors, under the title. */
+		byline?: string;
 	} = $props();
 
 	let root = $state<HTMLElement>();
@@ -113,9 +120,11 @@
 	let touch = $state(false);
 	let raf = 0;
 	const pic = $derived(sized(image, 'poster', cw || 200));
-	const kindIcon = $derived<IconName>(kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : 'film');
+	const kindIcon = $derived<IconName>(kind === 'show' ? 'tv' : kind === 'artist' ? 'music' : kind === 'book' ? 'book' : 'film');
 	const words = $derived(ls?.label ?? (bar.tone === 'ok' ? t('mediafiles.poster.inLibrary') : ''));
-	const name = $derived([title, year, note, words, score && `${t('mediafiles.col.score')} ${score}`, watched && watchedWords(watched, t)].filter(Boolean).join(', '));
+	// The forms say what is there and what is missing; the status is read too only when it says something else.
+	const formWords = $derived([...(attention ? [words] : []), ...forms.map((f) => t(`books.form.${f.form}${{ here: 'Here', missing: 'Missing', soon: 'Soon' }[f.state]}`))]);
+	const name = $derived([title, byline, year, note, ...(forms.length ? formWords : [words]), score && `${t('mediafiles.col.score')} ${score}`, watched && watchedWords(watched, t)].filter(Boolean).join(', '));
 
 	$effect(() => {
 		if (!root) return;
@@ -167,6 +176,9 @@
 			{#if score && !selecting}
 				<span class="badge score" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M6 .8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z" fill="currentColor" /></svg><b>{score}</b></span>
 			{/if}
+			{#if forms.length && !selecting}
+				<span class="badge forms" aria-hidden="true" data-testid="book-forms">{#each forms as f (f.form)}<i class={f.state} data-form={f.form}><Icon name={f.form === 'ebook' ? 'book' : 'headphones'} size={14} stroke={2} /></i>{/each}</span>
+			{/if}
 			<WatchedMark mark={watched} />
 		</a>
 		{#if !touch}
@@ -175,7 +187,7 @@
 			{#each facts.filter(Boolean) as f (f)}<p class="g-fact"><PersonText text={f} /></p>{/each}
 			<div class="g-acts">
 				{#if canManage}
-					<button type="button" class="g-btn" onclick={() => onsearch?.()} aria-label={t('mediafiles.poster.searchFor', { title })} title={t('mediafiles.select.searchNow')}><Icon name="search" size={15} /></button>
+					{#if onsearch}<button type="button" class="g-btn" onclick={() => onsearch?.()} aria-label={t('mediafiles.poster.searchFor', { title })} title={t('mediafiles.select.searchNow')}><Icon name="search" size={15} /></button>{/if}
 					<button type="button" class="g-btn" class:on={keep !== 'off'} aria-pressed={kept} onclick={() => onkeep?.(!kept)} aria-label={t('mediafiles.poster.keepFor', { title })} title={keepLabel || t(kept ? 'mediafiles.poster.kept' : 'mediafiles.poster.notKept')}><KeepBell look={keep} size={15} bare /></button>
 				{/if}
 				<a class="g-open" {href} tabindex="-1">{t('mediafiles.poster.open')}<Icon name="chevronRight" size={14} /></a>
@@ -183,9 +195,10 @@
 		</div>
 		{/if}
 	</div>
-	<p class="cap">{#if ls}<i class="cap-dot {bar.tone}" class:half={ls.half} aria-hidden="true"></i>{/if}<span class="t" title={title}>{title}</span>{#if year}<span class="y">{year}</span>{/if}</p>
+	<p class="cap">{#if ls}<i class="cap-dot {bar.tone}" class:half={ls.half} aria-hidden="true"></i>{/if}<span class="t" dir="auto" title={title}>{title}</span>{#if year}<span class="y">{year}</span>{/if}</p>
+	{#if byline}<p class="sub" title={byline} dir="auto" data-testid="poster-author">{byline}</p>{/if}
 	{#if note}<p class="sub" data-testid="poster-note">{note}</p>{/if}
-	{#if detail !== 'title' && attention && ls}<p class="sub {bar.tone}" title={ls.label}>{ls.label}</p>{/if}
+	{#if detail !== 'title' && attention && ls && !byline}<p class="sub {bar.tone}" title={ls.label}>{ls.label}</p>{/if}
 	{#if detail === 'full' && extra}<p class="sub">{extra}</p>{/if}
 </div>
 
@@ -210,6 +223,11 @@
 	.badge.gap { color: var(--wait-on-art, #ffb340); }
 	.badge.idle { color: rgb(255 255 255 / 82%); }
 	.badge b { color: #fff; font-weight: 600; }
+	/* A book's forms: white is there, amber is missing, faint is not out yet. */
+	.badge.forms { top: auto; right: auto; bottom: 7px; left: 7px; gap: 7px; height: 26px; padding: 0 8px; }
+	.badge.forms i { display: grid; }
+	.badge.forms .missing { color: var(--wait-on-art, #ffb340); }
+	.badge.forms .soon { opacity: .55; }
 	.badge.score { right: auto; left: 7px; padding: 0 7px 0 6px; color: #f5c518; }
 
 
@@ -268,7 +286,7 @@
 	.cap { margin: 0; display: flex; align-items: baseline; gap: 6px; min-width: 0; font: var(--t-subhead); font-size: 14px; }
 	.t { min-width: 0; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.y { flex: none; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
-	.sub { margin: 0; color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.sub { margin: 0; text-align: match-parent; color: var(--text-muted); font: var(--t-footnote); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.sub.fail { color: var(--fail-text); }
 	.sub.busy { color: var(--info-text); }
 	.sub.gap { color: var(--wait-text); }

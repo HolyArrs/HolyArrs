@@ -1,4 +1,4 @@
-<!-- Picks which movie, show or artist a Library title really is. -->
+<!-- Picks which movie, show, artist or book a Library title really is. -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -23,7 +23,7 @@
 	// Counts lookups so a slow older answer cannot replace a newer one.
 	let ask = 0;
 
-	const placeholder = $derived(t(kind === 'show' ? 'library.import.phShow' : kind === 'artist' ? 'library.import.phMusic' : 'library.import.phMovie'));
+	const placeholder = $derived(t(kind === 'show' ? 'library.import.phShow' : kind === 'artist' ? 'library.import.phMusic' : kind === 'book' ? 'library.import.phBook' : 'library.import.phMovie'));
 	const label = (m: { name: string; year?: number }) => (m.year ? `${m.name} (${m.year})` : m.name);
 
 	// Each time the sheet opens it looks the name up at once: the right one often has the same name.

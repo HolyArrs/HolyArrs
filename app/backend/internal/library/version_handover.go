@@ -76,6 +76,9 @@ func extraNote(folder string, n mediafiles.VersionNote) bool {
 // folder again. It stays while the folder also holds other movies, or videos
 // nobody matched: those are not this movie's to take.
 func unshareLast(ctx context.Context, tx *sql.Tx, gone mediafiles.Version) error {
+	if gone.BookFormat != "" {
+		return mediafiles.ShareBookFolderTx(tx, gone.LibraryFolderID, gone.FolderName)
+	}
 	left, err := versionHolds(ctx, tx, gone.TitleID)
 	if err != nil {
 		return err

@@ -4,8 +4,9 @@
 	import { posterMinFor, posterRatio, type Density, type PosterSize } from '#lib/ui/library-art.ts';
 	import BannerArt from './BannerArt.svelte';
 	import ImportFolderFiles from './ImportFolderFiles.svelte';
+	import type { FormPicks } from './import-books.ts';
 	import { importKey } from './adopt-parts.ts';
-	import { canAdopt, fileName, score, sureName, type AdoptCandidate } from './organise.ts';
+	import { canAdopt, fileName, score, sureName, type AdoptCandidate, type ImportKind } from './organise.ts';
 	import { bannerTitle, folderParts, matchOptions, placeText, needsLook, pickOwned, pickedOf, statusLabel, type ImportView, type Named } from './import-view.ts';
 	import { bytes } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
@@ -23,6 +24,7 @@
 		sel = $bindable(),
 		ticked = $bindable(),
 		named,
+		forms = $bindable({}),
 		onlook,
 		onzoom
 	}: {
@@ -32,19 +34,21 @@
 		view: ImportView;
 		size: PosterSize;
 		density: Density;
-		kind: 'movie' | 'show' | 'music';
+		kind: ImportKind;
 		phone: boolean;
 		sel: Record<string, string>;
 		ticked: Record<string, boolean>;
 		named: Record<string, Named>;
+		/** What was changed about each book's ebook and audiobook. */
+		forms?: Record<string, FormPicks>;
 		onlook: (f: AdoptCandidate) => void;
 		onzoom: (f: AdoptCandidate) => void;
 	} = $props();
 
 	const LOOK = '\u0000look';
-	const word = $derived(kind === 'show' ? 'show' : kind === 'music' ? 'artist' : 'movie');
+	const word = $derived(kind === 'music' ? 'artist' : kind);
 	const w = $derived(t(`library.import.word.${word}`));
-	const artKind = $derived(kind === 'music' ? 'artist' : kind);
+	const artKind = $derived(kind === 'music' ? 'artist' : kind === 'book' ? 'movie' : kind);
 	const bannerW = $derived({ large: 380, comfortable: 300, compact: 220 }[density] ?? 380);
 
 	// Art and pickers mount only for folders near the screen, so a scan of thousands stays fast.
@@ -156,7 +160,7 @@
 					{@render titleLine(f)}
 					{#if size !== 's'}{@render folderLine(f)}{/if}
 					{@render pick(f)}
-					<ImportFolderFiles {f} />
+					<ImportFolderFiles {f} id={sel[f.folder]} bind:picks={forms[f.folder]} />
 				</li>
 			{/each}
 		</ul>
@@ -180,7 +184,7 @@
 						<span class="c-fd">{@render folderLine(f)}</span>
 						<span class="c-st">{@render pill(f)}</span>
 						<span class="pkw">{@render pick(f)}</span>
-						{#if f.files?.length || f.albums?.length}<span class="more"><ImportFolderFiles {f} /></span>{/if}
+						{#if f.files?.length || f.albums?.length || f.book}<span class="more"><ImportFolderFiles {f} id={sel[f.folder]} bind:picks={forms[f.folder]} /></span>{/if}
 					{:else if view === 'banners'}
 						{@render tickBox(f)}
 						<span class="ban">{#if near[f.folder]}<BannerArt title={bannerTitle(kind, sel[f.folder], p)} width={phone ? 0 : bannerW} />{/if}</span>
@@ -189,7 +193,7 @@
 							{@render folderLine(f)}
 							{#if f.main}<span class="fd">{fileName(f.main)}</span>{/if}
 							<span class="c-st2">{@render pill(f)}</span>
-							<ImportFolderFiles {f} />
+							<ImportFolderFiles {f} id={sel[f.folder]} bind:picks={forms[f.folder]} />
 						</span>
 						<span class="c-st">{@render pill(f)}</span>
 						<span class="pkw">{@render pick(f)}</span>
@@ -203,8 +207,8 @@
 								{#if f.main}<dt>{t('mediafiles.sheet.file')}</dt><dd title={fileName(f.main)}>{fileName(f.main)}</dd>{/if}
 								{#if f.videos[0]}<dt>{t('mediafiles.col.size')}</dt><dd>{bytes(f.videos[0].size)}</dd>{/if}
 							</dl>
-							{#if f.why}<span class="why">{serverWords(f.why)}</span>{/if}
-							<ImportFolderFiles {f} />
+							{#if f.why && !f.book}<span class="why">{serverWords(f.why)}</span>{/if}
+							<ImportFolderFiles {f} id={sel[f.folder]} bind:picks={forms[f.folder]} />
 						</span>
 						<span class="pkw"><span class="lab">{t('discover.leftovers.match')}</span>{@render pick(f)}</span>
 					{/if}

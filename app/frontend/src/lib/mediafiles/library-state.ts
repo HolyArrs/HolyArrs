@@ -5,6 +5,7 @@ import type { StatusKind } from '#lib/ui/StatusPill.svelte';
 import type { IconName } from '#lib/ui/Icon.svelte';
 import { serverWords } from '../core/i18n/server-words.ts';
 import { date } from '../core/format.ts';
+import { bookForms } from './book-shelf.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
 
 export type LibStateKey =
@@ -99,7 +100,8 @@ export function allEpisodes(s: ShowInfo): number {
 
 // The quality a title is kept at (its quality profile), named on the kept bell. The status leaves it out: the
 // Quality column says it.
-export const wantedQuality = (t: Pick<TitleView, 'pick_rules_name'>): string | undefined => t.pick_rules_name || undefined;
+// A book has none: no Pick rules fit it yet.
+export const wantedQuality = (t: Pick<TitleView, 'pick_rules_name'> & { kind?: string }): string | undefined => (t.kind !== 'book' && t.pick_rules_name) || undefined;
 
 // Not kept up to date and nothing there: the status says Missing, as for a kept title, but it keeps the quiet not_kept
 // state, so it is no problem to fix and sorts with the other titles that are switched off. Whether a title is kept is
@@ -173,6 +175,9 @@ function movieState(t: TitleView, now: number): LibState {
 	if (st('better_wanted')) return make('better_wanted', tr('shows.list.belowGoodEnough'));
 	const has = slots.some((s) => s.state === 'in_library' || s.state === 'no_hardlink' || !!s.file);
 	// A file there is In library, kept up to date or not; the quality is the Quality column's to show.
+	// A book with one form there and the other missing is In library with a half dot, and names the form that is missing.
+	const gone = has && bookForms(t).find((f) => f.state === 'missing');
+	if (gone) return { ...make('in_library', tr(`books.form.${gone.form}Missing`)), half: true };
 	if (has) return make('in_library', tr('mediafiles.state.inLibrary'));
 	if (!t.keep_up_to_date) return notKept();
 	const ask = askState(askOf(t));

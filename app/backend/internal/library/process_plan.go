@@ -120,8 +120,8 @@ func folderRecipe(folderKind string, r mediafiles.ProcessRecipe) (mediafiles.Pro
 	if r.Empty() {
 		return mediafiles.ProcessRecipe{}, nil
 	}
-	if folderKind == "music" {
-		return mediafiles.ProcessRecipe{}, fmt.Errorf("%w: a music folder changes nothing after import", ErrCopyChoice)
+	if folderKind != "movie" && folderKind != "show" {
+		return mediafiles.ProcessRecipe{}, fmt.Errorf("%w: a %s folder changes nothing after import", ErrCopyChoice, folderKind)
 	}
 	if r.DefaultAudio != "" {
 		l, err := folderAudio(folderKind, []string{r.DefaultAudio})

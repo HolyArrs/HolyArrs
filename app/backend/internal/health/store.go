@@ -4,13 +4,14 @@ import (
 	"context"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // libraryFolders reads every Library folder's path, kind and label, by kind
 // and path. The folders belong to mediafiles; this read moves to its service
 // when that module has one.
 func libraryFolders(ctx context.Context, q database.Lister) ([]DiskView, error) {
-	rows, err := q.QueryContext(ctx, "SELECT path, kind, label FROM library_folders WHERE stand_in = 0 ORDER BY kind, path")
+	rows, err := q.QueryContext(ctx, "SELECT path, kind, label FROM library_folders WHERE stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY kind, path")
 	if err != nil {
 		return nil, err
 	}
@@ -58,4 +59,10 @@ func downloaderGaps(ctx context.Context, q database.Lister) ([]kindGap, error) {
 		out = append(out, g)
 	}
 	return out, rows.Err()
+}
+
+// folderKind is what a Library folder holds, or the newest one's when id is 0.
+func folderKind(ctx context.Context, q database.Querier, id int64) (kind string) {
+	_ = q.QueryRowContext(ctx, "SELECT kind FROM library_folders WHERE id = ?1 OR ?1 = 0 ORDER BY id DESC LIMIT 1", id).Scan(&kind)
+	return kind
 }

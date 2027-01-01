@@ -1,0 +1,93 @@
+{
+	"schema_version": 1,
+	"id": "au-tobias-renn",
+	"name": "Tobias Renn",
+	"sort_name": "Renn, Tobias",
+	"other_names": [],
+	"born": "1984",
+	"ids": {
+		"openlibrary": "OL900002A"
+	},
+	"overview": "Tobias Renn writes for the ear first. Several of his stories exist only as audiobooks.",
+	"photo": {
+		"v": "c1",
+		"w": 1000,
+		"h": 1000,
+		"color": "#48617a"
+	},
+	"series": [],
+	"page": 1,
+	"total_pages": 1,
+	"total_results": 3,
+	"books": [
+		{
+			"id": "bk-quiet-sea",
+			"title": "Cartographers of the Quiet Sea",
+			"authors": [
+				{
+					"id": "au-tobias-renn",
+					"name": "Tobias Renn"
+				},
+				{
+					"id": "au-mara-ellwood",
+					"name": "Mara Ellwood"
+				}
+			],
+			"series": [],
+			"language": "en",
+			"first_published": "2020-06-23",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#6b2b3f"
+			},
+			"has_ebook": true,
+			"has_audiobook": true
+		},
+		{
+			"id": "bk-night-trains",
+			"title": "Night Trains, Short Nights",
+			"authors": [
+				{
+					"id": "au-tobias-renn",
+					"name": "Tobias Renn"
+				}
+			],
+			"series": [],
+			"language": "en",
+			"first_published": "2022-01-18",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1c1c3a"
+			},
+			"has_ebook": false,
+			"has_audiobook": true
+		},
+		{
+			"id": "bk-velvet-tide",
+			"title": "The Velvet Tide",
+			"authors": [
+				{
+					"id": "au-tobias-renn",
+					"name": "Tobias Renn"
+				}
+			],
+			"series": [],
+			"language": "en",
+			"first_published": "2019-02-14",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#8f2b4f"
+			},
+			"adult": true,
+			"has_ebook": true,
+			"has_audiobook": false
+		}
+	],
+	"books_complete": true
+}

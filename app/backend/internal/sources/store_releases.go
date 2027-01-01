@@ -15,6 +15,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+// ReleaseOfBookSQL asks whether the Release with an id is for a book.
+var ReleaseOfBookSQL = "SELECT EXISTS (SELECT 1 FROM releases r WHERE r.id = ? AND " + mediafiles.BookSlotListSQL("r.matched_slot_ids") + ")"
+
 // slotsOfDownloadInSeason counts the Slots a Download filled in one Part
 // (season) for one Version.
 func slotsOfDownloadInSeason(ctx context.Context, q database.Querier, downloadID, partID, versionID int64) (int, error) {
@@ -111,7 +114,7 @@ type heldRef struct {
 }
 
 func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]heldRef, error) {
-	q := "SELECT id, name FROM releases WHERE state = 'held'"
+	q := "SELECT id, name FROM releases WHERE state = 'held' AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
 	args := []any{}
 	if id > 0 {
 		q += " AND id = ?"
@@ -145,7 +148,7 @@ func markRemovedByHandTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 // or a send attempt are kept as passed over or refused so their history stays;
 // the others are deleted.
 func removeTurnedDownTx(tx *sql.Tx, id int64, by domain.Actor) (int, error) {
-	where := "state = 'turned_down'"
+	where := "state = 'turned_down' AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
 	args := []any{}
 	if id > 0 {
 		where += " AND id = ?"
@@ -188,6 +191,7 @@ func listReleasesQuery(state string) (where string, args []any, order string) {
 	if state == "turned_down" {
 		where, args = turnedDownList, nil
 	}
+	where = "(" + where + ") AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
 	order = "updated_at DESC, id DESC"
 	if state == "held" {
 		order = "hold_until, id"

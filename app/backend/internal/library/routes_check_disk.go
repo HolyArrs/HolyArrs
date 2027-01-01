@@ -9,7 +9,7 @@ import (
 
 // checkDisk answers how a Library folder's records differ from its disk.
 func (h *OrganiseHandlers) checkDisk(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -23,7 +23,7 @@ func (h *OrganiseHandlers) checkDisk(w http.ResponseWriter, r *http.Request) {
 
 // fixDisk corrects the records the owner confirmed.
 func (h *OrganiseHandlers) fixDisk(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}

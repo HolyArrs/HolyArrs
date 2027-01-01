@@ -169,6 +169,7 @@ var pluginLocalReads = map[string]bool{
 	"GET /api/v1/titles/{id}/seasons":   true,
 	"GET /api/v1/titles/{id}/subtitles": true,
 	"GET /api/v1/titles/{id}/albums":    true,
+	"GET /api/v1/titles/{id}/book":      true,
 	"GET /api/v1/albums/{id}":           true,
 }
 

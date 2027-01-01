@@ -1,12 +1,12 @@
-// Finds the movie, show or artist a title could be, by name or by id.
+// Finds the movie, show, artist or book a title could be, by name or by id.
 import { api, isFilling } from '../core/api.ts';
 import type { LookupMovie, LookupShow } from '../core/types.ts';
 import { showIdOf } from './organise.ts';
 
-export type LookupKind = 'movie' | 'show' | 'artist';
+export type LookupKind = 'movie' | 'show' | 'artist' | 'book';
 
 export interface LookupMatch {
-	/** The id to send: "tmdb:603", "tvdb:78804", "mbid:<id>". */
+	/** The id to send: "tmdb:603", "tvdb:78804", "mbid:<id>", "holyarrs:<id>". */
 	key: string;
 	name: string;
 	year?: number;
@@ -16,7 +16,7 @@ export interface LookupMatch {
 }
 
 /** An id that finds a title directly, as shown when a name finds nothing. */
-export const lookupIdHint: Record<LookupKind, string> = { movie: 'tmdb:<id>', show: 'tvdb:<id>', artist: 'mbid:<id>' };
+export const lookupIdHint: Record<LookupKind, string> = { movie: 'tmdb:<id>', show: 'tvdb:<id>', artist: 'mbid:<id>', book: 'isbn:<number>' };
 
 type Get = <T>(path: string) => Promise<T>;
 interface ArtistAnswer {
@@ -28,6 +28,7 @@ interface ArtistAnswer {
 export function lookupPath(kind: LookupKind, term: string, source = ''): string {
 	const q = term.trim();
 	if (kind === 'artist') return `/artists/lookup?term=${encodeURIComponent(q)}`;
+	if (kind === 'book') return `/books/lookup?term=${encodeURIComponent(q)}`;
 	if (kind === 'show') return `/shows/lookup?term=${encodeURIComponent(q)}${source ? `&source=${encodeURIComponent(source)}` : ''}`;
 	return `/titles/lookup?term=${encodeURIComponent(q)}`;
 }
@@ -50,6 +51,10 @@ export async function lookupMatches(kind: LookupKind, term: string, source = '',
 	if (kind === 'show') {
 		const { shows } = await get<{ shows: LookupShow[] }>(path);
 		return shows.map((s) => ({ key: showIdOf(s), name: s.name, year: s.year, poster: s.poster, title_id: s.title_id })).filter((s) => s.key);
+	}
+	if (kind === 'book') {
+		const { books } = await get<{ books: { id: string; name: string; year?: number; disambiguation?: string; poster?: string; title_id?: number }[] }>(path);
+		return books.map((b) => ({ key: b.id, name: b.disambiguation ? `${b.name} (${b.disambiguation})` : b.name, year: b.year || undefined, poster: b.poster, title_id: b.title_id }));
 	}
 	const { movies } = await get<{ movies: LookupMovie[] }>(path);
 	return movies.filter((m) => m.ids.tmdb).map((m) => ({ key: `tmdb:${m.ids.tmdb}`, name: m.name, year: m.year, poster: m.poster, title_id: m.title_id }));

@@ -167,6 +167,12 @@ func TestServerCallsAskUnderMetadataV1(t *testing.T) {
 	_, _ = s.MusicTopSongs(ctx, "d87e52c5-bb8d-4da8-b941-9f4928627dc8")
 	_, _ = s.MusicSimilar(ctx, "d87e52c5-bb8d-4da8-b941-9f4928627dc8")
 	_, _, _ = s.MusicPools(ctx, "")
+	_, _ = s.SearchBooks(ctx, BookQuery{Text: "dune"})
+	_, _ = s.Book(ctx, "b1", "en")
+	_, _ = s.BookBy(ctx, "goodreads", "1", "en")
+	_, _ = s.BookAuthor(ctx, "a1", 1)
+	_, _ = s.SearchBookAuthors(ctx, "ann")
+	_, _ = s.BookSeries(ctx, "s1")
 	mu.Lock()
 	defer mu.Unlock()
 	if len(seen) < 10 {

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // MaxSnapshot is the largest Snapshot kept (its compressed JSON, in bytes).
@@ -305,7 +306,7 @@ func madeCount(ctx context.Context, st *database.Store, id int64) (int, error) {
 // libraryFolderPaths lists the Library folder paths, oldest first; empty on a read error.
 func libraryFolderPaths(ctx context.Context, st *database.Store) []string {
 	var out []string
-	rows, err := st.Read().QueryContext(ctx, "SELECT path FROM library_folders ORDER BY id")
+	rows, err := st.Read().QueryContext(ctx, "SELECT path FROM library_folders WHERE "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return out
 	}
