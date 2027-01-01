@@ -105,11 +105,82 @@ type View struct {
 // Views reads asks matching where (SQL on asks a), newest first.
 func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View, error) {
 	db := s.Store.Reader(ctx)
-	as, err := database.Select[domain.Ask](ctx, db, "asks a", where+" ORDER BY CASE a.state WHEN 'asked' THEN 0 ELSE 1 END, a.asked_at DESC, a.id DESC", args...)
+	as, err := database.Select[domain.Ask](ctx, db, "asks a", where+" "+askOrderSQL, args...)
 	if err != nil {
 		return nil, err
 	}
-	out := []View{}
+	return s.hydrateViews(ctx, db, as)
+}
+
+// ViewsPage reads one page of asks matching where (SQL on asks a), newest first.
+func (s *Service) ViewsPage(ctx context.Context, where string, limit, offset int, args ...any) ([]View, error) {
+	offset = max(offset, 0)
+	limit = max(limit, 0)
+	if limit == 0 {
+		return []View{}, nil
+	}
+	db := s.Store.Reader(ctx)
+	pageArgs := make([]any, 0, len(args)+2)
+	pageArgs = append(pageArgs, args...)
+	pageArgs = append(pageArgs, limit, offset)
+	as, err := database.Select[domain.Ask](ctx, db, "asks a", where+" "+askOrderSQL+" LIMIT ? OFFSET ?", pageArgs...)
+	if err != nil {
+		return nil, err
+	}
+	return s.hydrateViews(ctx, db, as)
+}
+
+// AskCounts returns tab counts and total matching asks without hydrating views.
+// where must contain only static SQL predicates with bound args.
+func (s *Service) AskCounts(ctx context.Context, where string, args ...any) (map[string]int, int, error) {
+	db := s.Store.Reader(ctx)
+	var total, pending, processing, done, turnedDown int
+	var removedTitleFailed, noTitleNullDecided, noTitleWithDecided int
+	if err := db.QueryRowContext(ctx, askCountsSelectSQL+where, args...).Scan(
+		&total, &pending, &processing, &done, &turnedDown,
+		&removedTitleFailed, &noTitleNullDecided, &noTitleWithDecided,
+	); err != nil {
+		return nil, 0, err
+	}
+	failed := removedTitleFailed + noTitleNullDecided
+	if noTitleWithDecided > 0 {
+		rows, err := db.QueryContext(ctx, askPendingDecidedPrefixSQL+where+askPendingDecidedSuffixSQL, args...)
+		if err != nil {
+			return nil, 0, err
+		}
+		now := s.now()
+		for rows.Next() {
+			var raw string
+			if err := rows.Scan(&raw); err != nil {
+				_ = rows.Close()
+				return nil, 0, err
+			}
+			dt, err := time.Parse(time.RFC3339Nano, raw)
+			if err != nil || now.Sub(dt) >= approveAddLimit {
+				failed++
+			}
+		}
+		if err := rows.Close(); err != nil {
+			return nil, 0, err
+		}
+		if err := rows.Err(); err != nil {
+			return nil, 0, err
+		}
+	}
+	return map[string]int{
+		"pending":     pending,
+		"processing":  processing,
+		"done":        done,
+		"failed":      failed,
+		"turned_down": turnedDown,
+	}, total, nil
+}
+
+func (s *Service) hydrateViews(ctx context.Context, db database.Reader, as []domain.Ask) ([]View, error) {
+	if len(as) == 0 {
+		return []View{}, nil
+	}
+	out := make([]View, 0, len(as))
 	names := map[int64]string{}
 	userName := func(id int64) string {
 		if n, ok := names[id]; ok {

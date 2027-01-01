@@ -122,18 +122,16 @@ func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]Vi
 	return vs, err
 }
 
-// readAsks is askViews without addDetail, which must run on every ask sent:
-// it also hides from members who decided.
-func (h *AskHandlers) readAsks(r *http.Request, where string, args ...any) ([]View, error) {
+func (h *AskHandlers) withHiddenKinds(r *http.Request, where string, args []any) (string, []any) {
 	// Asks of a Library part hidden from the person stay out (#1346).
 	if hide := (metadata.View{Hidden: h.Person(r).Hidden}).HiddenKinds(); len(hide) > 0 {
 		where = "(" + where + ") AND a.kind NOT IN (?" + strings.Repeat(",?", len(hide)-1) + ")"
 		args = append(append([]any{}, args...), hide...)
 	}
-	vs, err := h.Svc.Views(r.Context(), where, args...)
-	if err != nil {
-		return nil, err
-	}
+	return where, args
+}
+
+func (h *AskHandlers) finishAsks(r *http.Request, vs []View) {
 	me := h.Person(r).UserID
 	// Artist asks show the picture route's artist picture; let it serve them.
 	if h.SeenArtists != nil {
@@ -144,6 +142,17 @@ func (h *AskHandlers) readAsks(r *http.Request, where string, args ...any) ([]Vi
 			vs[i].Mine = vs[i].Mine || p.ID == me
 		}
 	}
+}
+
+// readAsks is askViews without addDetail, which must run on every ask sent:
+// it also hides from members who decided.
+func (h *AskHandlers) readAsks(r *http.Request, where string, args ...any) ([]View, error) {
+	where, args = h.withHiddenKinds(r, where, args)
+	vs, err := h.Svc.Views(r.Context(), where, args...)
+	if err != nil {
+		return nil, err
+	}
+	h.finishAsks(r, vs)
 	return vs, nil
 }
 
@@ -188,35 +197,22 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		where = append(where, "a.state = ?")
 		args = append(args, st)
 	}
-	vs, err := h.readAsks(r, strings.Join(where, " AND "), args...)
+	filter, filterArgs := h.withHiddenKinds(r, strings.Join(where, " AND "), args)
+	counts, total, err := h.Svc.AskCounts(r.Context(), filter, filterArgs...)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	// The totals of everything the person may see, whatever the list cuts to.
-	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
-	for _, v := range vs {
-		switch v.State {
-		case domain.AskAsked:
-			counts["pending"]++
-		case domain.AskApproved:
-			counts["processing"]++
-		default:
-			counts["done"]++
-		}
-		if v.Failed() {
-			counts["failed"]++
-		}
-		// Counted in done too; Home says it apart.
-		if v.State == domain.AskTurnedDown {
-			counts["turned_down"]++
-		}
-	}
-	total := len(vs)
 	// ?offset= reads on past the first page, so a long list loads as it scrolls.
 	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
-	vs = vs[min(max(off, 0), len(vs)):]
-	vs = vs[:min(len(vs), askLimitParam(r, 200))]
+	off = max(off, 0)
+	limit := askLimitParam(r, 200)
+	vs, err := h.Svc.ViewsPage(r.Context(), filter, limit, off, filterArgs...)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	h.finishAsks(r, vs)
 	h.addDetail(r, vs)
 	// Only the page sent: approvers see progress on every ask, others on their own.
 	h.addDownloads(r.Context(), vs, mayApprove(r))
