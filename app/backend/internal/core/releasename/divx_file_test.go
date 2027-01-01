@@ -22,6 +22,9 @@ func TestParseDivxFile(t *testing.T) {
 			t.Errorf("%s: show %+v", name, r.Show)
 		}
 	}
+	if r := Parse("Copper.Valley.2004.x264.divx.ts", Hints{}); r.Title.Value != "Copper Valley" || r.Source.Value == "telesync" {
+		t.Errorf("divx.ts: title %q, source %q", r.Title.Value, r.Source.Value)
+	}
 	if r := Parse("Copper.Valley.2004.exe.divx", Hints{}); !r.Has("executable") {
 		t.Error("a program before the extension is not seen")
 	}
@@ -34,5 +37,8 @@ func TestParseDivxCodecStays(t *testing.T) {
 		if r.Title.Value != "Copper Valley" || r.Year.Value != 2004 || r.Source.Value != "dvd" || r.Codec.Value != "divx" {
 			t.Errorf("%s: title %q, year %d, source %q, codec %q", name, r.Title.Value, r.Year.Value, r.Source.Value, r.Codec.Value)
 		}
+	}
+	if r := Parse("Copper.Valley.2004.DivX.TS", Hints{}); r.Source.Value != "telesync" || r.Codec.Value != "divx" {
+		t.Errorf("DivX.TS: source %q, codec %q", r.Source.Value, r.Codec.Value)
 	}
 }

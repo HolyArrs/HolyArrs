@@ -59,6 +59,13 @@ var siteTags = setOf("rarbg", "eztv", "ettv", "tgx", "yts")
 
 var videoExt = map[string]bool{"mkv": true, "mp4": true, "avi": true, "m4v": true, "wmv": true, "mov": true, "webm": true, "mpg": true, "mpeg": true, "divx": true, "strm": true}
 
+// isVideoExt says ext is a video file's extension. "DivX" ends release names
+// as the codec ("DVDRip.DivX"), so only a lower-case "divx" is one.
+func isVideoExt(ext string) bool {
+	low := strings.ToLower(ext)
+	return videoExt[low] && (low != "divx" || ext == low)
+}
+
 var exeExt = setOf("exe", "scr", "bat", "cmd", "msi", "msp", "lnk", "js", "jse", "vbs", "vbe", "ps1", "psm1", "com", "pif",
 	"hta", "jar", "wsf", "wsh", "cpl", "msc", "reg", "scf", "inf", "application", "gadget", "appref-ms", "dll", "sys")
 
@@ -317,13 +324,11 @@ func Parse(name string, h Hints) Result {
 		switch {
 		case exeExt[ext]:
 			sawExe = true
-		case (ext == "ts" || ext == "m2ts") && (videoExt[strings.ToLower(s[strings.LastIndexByte(s[:i], '.')+1:i])] || s[i+1:] == ext):
+		case (ext == "ts" || ext == "m2ts") && (isVideoExt(s[strings.LastIndexByte(s[:i], '.')+1:i]) || s[i+1:] == ext):
 			// "x.mkv.ts" and a lower-case "x.ts" file (#1615): the ".ts" is an
 			// extension, not telesync; scene names write telesync as "TS".
 			tsOver = true
-		case ext == "divx" && s[i+1:] != ext:
-			i = -1 // "DVDRip.DivX": the codec; a file's extension is lower case
-		case videoExt[ext]:
+		case isVideoExt(s[i+1:]):
 			h.divxFile = h.divxFile || ext == "divx"
 			if sawExe {
 				flags["double_extension"] = true
