@@ -66,8 +66,9 @@ func (m *Manager) PackReady(ctx context.Context, titleTags []string) bool {
 // packPending chooses the files of a season pack added stopped, once the
 // Downloader lists them, and starts it. Without a file list yet it waits for
 // the next poll. Any error after that removes the torrent and fails the
-// Download, so the next Release is tried; it is never started then. Only a
-// torrent HolyArrs added gets here, never another app's of the same hash.
+// Download, so the next Release is tried; it is never started then. One a
+// person left in the Downloader stays there. Another app's of the same hash
+// never gets here.
 func (m *Manager) packPending(ctx context.Context, dr domain.Downloader, d domain.Download) {
 	var files []TorrentFile
 	err := m.ControlEngine(ctx, dr, func(e Engine) error {
@@ -96,6 +97,9 @@ func (m *Manager) packPending(ctx context.Context, dr domain.Downloader, d domai
 		return
 	}
 	_ = m.ControlEngine(ctx, dr, func(e Engine) error {
+		if m.leftThere(ctx, e, d) {
+			return nil // a person left it there: failed says so in History
+		}
 		return e.Remove(ctx, d.ExternalID, m.sharedKeep(ctx, e, dr, []string{d.ExternalID})[d.ExternalID] == "")
 	})
 	next := d
@@ -106,7 +110,8 @@ func (m *Manager) packPending(ctx context.Context, dr domain.Downloader, d domai
 }
 
 // choosePackFiles matches the torrent's files to episodes, skips every file
-// outside the Download's Slots, starts the torrent and saves pack_files.
+// outside the Download's Slots, starts the torrent and saves pack_files. In one
+// a person left in the Downloader it only switches on what is missing.
 func (m *Manager) choosePackFiles(ctx context.Context, dr domain.Downloader, d domain.Download, files []TorrentFile) error {
 	pack, err := m.buildPack(ctx, d, files)
 	if err != nil {
@@ -129,6 +134,13 @@ func (m *Manager) choosePackFiles(ctx context.Context, dr domain.Downloader, d d
 			return ErrNotSupported
 		}
 		return asInspector(e, func(t TorrentInspector) error {
+			if m.leftThere(ctx, e, d) {
+				on = slices.DeleteFunc(on, func(i int) bool { return files[i].Priority > 0 })
+				if err := t.SetFilePriority(ctx, d.ExternalID, on, 1); err != nil {
+					return err
+				}
+				return c.ResumeItem(ctx, d.ExternalID)
+			}
 			// A magnet runs until its file list arrives (see Qbittorrent.Add); a qBittorrent
 			// older than 4.5 does not stop it then, so hold it while the files are chosen.
 			_ = c.PauseItem(ctx, d.ExternalID)

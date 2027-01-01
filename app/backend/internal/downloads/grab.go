@@ -498,10 +498,6 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			} else if _, err := database.Insert(tx, "downloads", dl, by); err != nil {
 				return err
 			}
-			// Followed from now on, also when it was once left in the Downloader.
-			if err := showItem(tx, dl.DownloaderID, dl.ExternalID); err != nil {
-				return err
-			}
 		}
 		for _, id := range moved {
 			if _, err := tx.Exec("UPDATE slots SET active_download_id = ? WHERE id = ?", dl.ID, id); err != nil {
