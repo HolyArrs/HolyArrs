@@ -36,7 +36,7 @@
 						{#each d.items as it (keyOf(it))}
 							<li class="t">
 								{@render card(it)}
-								<span class="what">{whatWords(it.what)}{#if it.upcoming && it.in_library} {t('discover.popularRail.coming')}{/if}</span>
+								<span class="what">{whatWords(it.what)}{#if it.upcoming && it.in_library}{' '}{t('discover.popularRail.coming')}{/if}</span>
 							</li>
 						{/each}
 					</ul>

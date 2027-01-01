@@ -751,6 +751,5 @@
 	.card.s3 { border-radius: var(--r-modal); }
 	.chips .chip, .st .nchip { height: 20px; line-height: 20px; }
 	.tools :global(svg), .get :global(svg) { width: 16px; height: 16px; }
-	:global(.ui-sheet:has(.info.clean)) :global(.body) { padding: 20px 9px var(--s-6); scrollbar-gutter: stable both-edges; } /* 9px + the 15px gutter on each side = 24px, both sides alike */
-	@media (max-width: 560px) { :global(.ui-sheet:has(.info.clean)) :global(.body) { padding: 12px var(--s-4) var(--s-4); } }
+	:global(.ui-sheet:has(.info.clean)) :global(.body) { padding-top: 20px; }
 </style>

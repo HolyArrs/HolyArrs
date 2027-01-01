@@ -732,6 +732,7 @@
 	/* The Downloads app fills everything under the top bar, edge to edge. */
 	main.bleed { padding: 0; }
 	.part-off { max-width: 40rem; margin: var(--s-8) auto; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-card); }
+	.part-off h1 { font: var(--t-large-title); font-size: 30px; letter-spacing: var(--t-large-title-track); text-wrap: balance; }
 	.part-off p { margin-top: var(--s-3); }
 	/* The picture never shrinks or clips (mid-fold the row can be narrower than it); the name and the chevron shrink to nothing instead. */
 	.who { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; color: var(--text-muted); }

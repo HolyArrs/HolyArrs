@@ -133,7 +133,7 @@
 		</div>
 	{/if}
 	{#if error}
-		<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true"> ({waiting}s)</span>{/if}</p>
+		<p class="form-error" role="alert">{error}{#if waiting > 0}<span class="mono" aria-hidden="true">{' '}({waiting}s)</span>{/if}</p>
 	{/if}
 	<div class="submit" use:pixelTrail={{ selector: '.ui-btn', busy: busy && !tileWay, fail: tileWay ? 0 : failN }}><Button variant="primary" size="lg" full type="submit" disabled={waiting > 0} {busy}>{t('accounts.signin.signIn')}</Button></div>
 	<button class="link" type="button" onclick={toggleBackup}>{useBackup ? t('accounts.signin.useSix') : t('accounts.signin.useBackup')}</button>

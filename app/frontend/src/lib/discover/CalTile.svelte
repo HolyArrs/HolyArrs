@@ -80,7 +80,7 @@
 	</div>
 	{#snippet capLines()}
 		{#if compact}<p class="cap cname">{entryTitle(e)}</p>{/if}
-		{#each lines as l, i (i)}<p class="cap" class:when={i === 0} data-testid="cal-cap">{l}{#if have && i === lines.length - 1}<span class="have"> {t('discover.calTile.inTheLibrary')}</span>{/if}</p>{/each}
+		{#each lines as l, i (i)}<p class="cap" class:when={i === 0} data-testid="cal-cap">{l}{#if have && i === lines.length - 1}<span class="have">{' '}{t('discover.calTile.inTheLibrary')}</span>{/if}</p>{/each}
 		{#if season && compact}<p class="cap season" class:have={season.full} data-testid="cal-season">{season.words}</p>{/if}
 	{/snippet}
 	<button type="button" class="caps tap" onclick={() => (open = true)} aria-haspopup="dialog" data-testid="cal-open">{@render capLines()}</button>

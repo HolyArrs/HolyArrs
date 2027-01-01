@@ -96,7 +96,7 @@
 				<span class="ico"><Icon name="alert" size={20} /></span>
 				<span class="tx">
 					<b>{when ? t('requests.outcome.searchedAt', { when }) : line}</b>
-					<small>{#if when}{line}{/if}{#each shown as s, i (s.id)}<span>{i ? ', ' : ' '}<a href={to('/settings/sources/' + s.id)}>{s.name}</a> {whyWords(s.why)}</span>{/each}{#if note}<span data-testid="search-outcome-note"> · {note}</span>{/if}</small>
+					<small>{#if when}{line}{/if}{#each shown as s, i (s.id)}<span>{i ? ', ' : ' '}<a href={to('/settings/sources/' + s.id)}>{s.name}</a> {whyWords(s.why)}</span>{/each}{#if note}<span data-testid="search-outcome-note">{' '}· {note}</span>{/if}</small>
 				</span>
 			</div>
 		{/if}

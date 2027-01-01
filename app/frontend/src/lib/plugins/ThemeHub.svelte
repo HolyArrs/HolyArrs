@@ -736,7 +736,7 @@
 	.twin { display: grid; gap: var(--s-4); min-width: 0; }
 	.thead { display: flex; align-items: flex-start; gap: var(--s-3); min-width: 0; }
 	.thead .who { display: grid; gap: 6px; min-width: 0; flex: 1; }
-	.tname { margin: 0; font: var(--t-headline); font-size: 22px; font-weight: 650; overflow-wrap: anywhere; }
+	.tname { margin: 0; font: var(--t-title3); letter-spacing: var(--t-title3-track); overflow-wrap: anywhere; }
 	.tdevs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s-3); }
 	.dev { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
 	.dev .dn { min-width: 0; overflow-wrap: anywhere; }
@@ -766,8 +766,7 @@
 	.lrows { gap: var(--s-2); }
 	.ct { height: auto; padding: 0; background: none; box-shadow: none; color: var(--accent-text); font-weight: 600; }
 	.ct:hover { text-decoration: underline; }
-	:global(.ui-sheet:has(.twin)) :global(.body) { padding: 20px 9px var(--s-6); scrollbar-gutter: stable both-edges; } /* 9px + the 15px gutter on each side = 24px, both sides alike */ /* the hidden title row adds 4px on top */
-	@media (max-width: 560px) { :global(.ui-sheet:has(.twin)) :global(.body) { padding: 12px var(--s-4) var(--s-4); } }
+	:global(.ui-sheet:has(.twin)) :global(.body) { padding-top: 20px; }
 	.mtag { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 20px; padding: 0 6px; margin-inline-start: auto; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); }
 	/* The card's More menu: a compact, solid popover (portalled so the card's blur and clipping never touch it). */
 	.get { user-select: none; -webkit-user-select: none; }

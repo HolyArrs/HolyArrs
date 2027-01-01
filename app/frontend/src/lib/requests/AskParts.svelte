@@ -367,7 +367,7 @@
 								<div class="line rowtap" onclick={(e) => { if (!(e.target as HTMLElement).closest('input, button')) openSeason = openSeason === s.number ? 0 : s.number; }}>
 									{#if editable}<input class="tick" type="checkbox" checked={p.tick === 'all'} indeterminate={p.tick === 'some'} aria-label={s.number === 0 ? t('requests.parts.tickSpecials') : t('requests.parts.tickSeason', { n: s.number })} onchange={(e) => tickSeason(p, e.currentTarget)} />{/if}
 									<button type="button" class="season" aria-expanded={openSeason === s.number} onclick={() => (openSeason = openSeason === s.number ? 0 : s.number)}>
-										<span class="t">{t('requests.parts.season', { n: s.number })}{#if words}<span class="sub"> · {words}</span>{/if}</span>
+										<span class="t">{t('requests.parts.season', { n: s.number })}{#if words}<span class="sub">{' '}· {words}</span>{/if}</span>
 										<span class="y">{p.tick === 'none' ? t('requests.parts.leftOut') : p.ticked.length !== p.asked.length || p.tick === 'some' ? t('requests.parts.ticked', { n: p.ticked.length }) : ''}</span>
 										<span class="chev" class:up={openSeason === s.number}><Icon name="chevronDown" size={14} /></span>
 									</button>

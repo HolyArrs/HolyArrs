@@ -203,7 +203,7 @@
 									<div class="meta">
 									<div class="cell"><span class="k">{t('settings.schedules.howOften')}</span><span>{often(s.every_s)}</span></div>
 									<div class="cell"><span class="k">{t('settings.schedules.lastRun')}</span>
-										{#if seen.at}<time datetime={seen.at} title={dateTime(seen.at)}>{ago(seen.at, now)}</time>{#if seen.took != null}<span class="took" title={t('settings.schedules.took', { time: duration(seen.took) })}><span class="sr-only">{t('settings.schedules.took', { time: duration(seen.took) })}</span><span aria-hidden="true"> · {duration(seen.took)}</span></span>{/if}{:else}<span class="faint">{t('settings.schedules.notYet')}</span>{/if}
+										{#if seen.at}<time datetime={seen.at} title={dateTime(seen.at)}>{ago(seen.at, now)}</time>{#if seen.took != null}<span class="took" title={t('settings.schedules.took', { time: duration(seen.took) })}><span class="sr-only">{t('settings.schedules.took', { time: duration(seen.took) })}</span><span aria-hidden="true">{' '}· {duration(seen.took)}</span></span>{/if}{:else}<span class="faint">{t('settings.schedules.notYet')}</span>{/if}
 									</div>
 									<div class="cell" data-testid="next"><span class="k">{t('settings.schedules.nextRun')}</span>
 										{#if s.enabled && s.next_run && s.state === 'waiting'}<time datetime={s.next_run} title={dateTime(s.next_run)}>{nextWords(s)}</time>{:else}<span class:faint={!s.enabled || s.state === 'part_off' || s.state === 'safe_mode'}>{nextWords(s)}</span>{/if}
