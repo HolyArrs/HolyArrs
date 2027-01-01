@@ -141,6 +141,10 @@
 				<span><b>{t('settings.titleDefaults.search')}</b></span>
 			</label>
 			<label class="checkline">
+				<input id="td-movie-never" type="checkbox" bind:checked={form.defaults.movie.never_clean_up} />
+				<span><b>{t('settings.titleDefaults.neverCleanUp')}</b><br /><span class="hint">{t('settings.titleDefaults.neverCleanUpHint')}</span></span>
+			</label>
+			<label class="checkline">
 				<input id="td-movie-4k" type="checkbox" bind:checked={form.defaults.movie.four_k} />
 				<span><b>{t('settings.titleDefaults.fourK')}</b><br /><span class="hint">{t('settings.titleDefaults.fourKHint')}</span></span>
 			</label>
@@ -190,6 +194,10 @@
 			<label class="checkline">
 				<input id="td-show-search" type="checkbox" bind:checked={form.defaults.show.search_on_add} />
 				<span><b>{t('settings.titleDefaults.search')}</b><br /><span class="hint">{t('settings.titleDefaults.searchHint')}</span></span>
+			</label>
+			<label class="checkline">
+				<input id="td-show-never" type="checkbox" bind:checked={form.defaults.show.never_clean_up} />
+				<span><b>{t('settings.titleDefaults.neverCleanUp')}</b><br /><span class="hint">{t('settings.titleDefaults.neverCleanUpHint')}</span></span>
 			</label>
 			<label class="checkline">
 				<input id="td-show-4k" type="checkbox" bind:checked={form.defaults.show.four_k} />
