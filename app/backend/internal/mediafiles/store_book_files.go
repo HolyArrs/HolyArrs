@@ -546,3 +546,102 @@ func MoveFileRowsTx(ctx context.Context, tx *sql.Tx, moved map[int64]string) err
 	}
 	return nil
 }
+
+// PresentBookFilesOfVersion lists all live (present) Files belonging to a
+// book's Version, main files first, then companion extras.
+func PresentBookFilesOfVersion(ctx context.Context, q database.Lister, versionID int64) ([]File, error) {
+	return database.Select[File](ctx, q, "files", `version_id = ? AND state = 'present' AND slot_ids != '[]'
+		ORDER BY role != 'main', coalesce(json_extract(media_info, '$.part'), 0), id`, versionID)
+}
+
+// ReplaceBookImport describes the atomic database update after every file of a
+// book download has been placed on disk.
+type ReplaceBookImport struct {
+	VersionID       int64
+	LibraryFolderID int64
+	SlotID          int64
+	OldFolder       string
+	NewFolder       string
+	NewMain         []File
+	NewExtras       []File
+	OldReplaced     map[int64]string // old file ID -> holding relative path
+	GoodEnough      bool
+	KeepUpToDate    bool
+	Reason          string
+	Now             time.Time
+	By              database.Actor
+}
+
+// ReplaceBookImportTx marks old Files of the Version replaced, inserts all
+// newly placed main and companion Files with parent_file_id linked to part 1,
+// updates Version.folder_name and shared_folder, and moves the Slot to
+// in_library (or better_wanted when below good enough and kept up to date).
+// Returns the first inserted File ID and final SlotState.
+func ReplaceBookImportTx(ctx context.Context, tx *sql.Tx, in ReplaceBookImport) (firstID int64, slotTo SlotState, err error) {
+	nowStr := database.FormatTime(in.Now)
+	byStr := actorJSON(in.By)
+	for id, rel := range in.OldReplaced {
+		if _, err := tx.ExecContext(ctx, `UPDATE files SET state = 'replaced', relative_path = ?, slot_ids = '[]', parent_file_id = NULL, updated_at = ?, updated_by = ? WHERE id = ?`,
+			rel, nowStr, byStr, id); err != nil {
+			return 0, "", err
+		}
+	}
+	for i := range in.NewMain {
+		f := in.NewMain[i]
+		f.VersionID = in.VersionID
+		f.SlotIDs = []int64{in.SlotID}
+		if i > 0 && firstID > 0 {
+			pid := firstID
+			f.ParentFileID = &pid
+		}
+		if f.Protected, err = TakeNotesAtTx(ctx, tx, in.VersionID, f.RelativePath); err != nil {
+			return 0, "", err
+		}
+		id, err := database.Insert(tx, "files", &f, in.By)
+		if err != nil {
+			return 0, "", err
+		}
+		if i == 0 {
+			firstID = id
+		}
+	}
+	for i := range in.NewExtras {
+		f := in.NewExtras[i]
+		f.VersionID = in.VersionID
+		f.SlotIDs = []int64{in.SlotID}
+		if firstID > 0 {
+			pid := firstID
+			f.ParentFileID = &pid
+		}
+		if _, err := database.Insert(tx, "files", &f, in.By); err != nil {
+			return 0, "", err
+		}
+	}
+	if in.NewFolder != "" && in.NewFolder != in.OldFolder {
+		if err := PutBookInFolderTx(ctx, tx, in.VersionID, in.LibraryFolderID, in.NewFolder); err != nil {
+			return 0, "", err
+		}
+	}
+	for _, folder := range []string{in.OldFolder, in.NewFolder} {
+		if folder != "" {
+			if err := ShareBookFolderTx(tx, in.LibraryFolderID, folder); err != nil {
+				return 0, "", err
+			}
+		}
+	}
+	if _, err := tx.ExecContext(ctx, `UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ?, held_release_id = NULL WHERE id = ?`,
+		firstID, in.GoodEnough, in.SlotID); err != nil {
+		return 0, "", err
+	}
+	slotTo = SlotInLibrary
+	if err := MoveSlotTx(tx, in.SlotID, slotTo, in.Reason, in.By); err != nil {
+		return 0, "", err
+	}
+	if !in.GoodEnough && in.KeepUpToDate {
+		slotTo = SlotBetterWanted
+		if err := MoveSlotTx(tx, in.SlotID, slotTo, in.Reason+"; below good enough, so a better copy is sought", in.By); err != nil {
+			return 0, "", err
+		}
+	}
+	return firstID, slotTo, nil
+}

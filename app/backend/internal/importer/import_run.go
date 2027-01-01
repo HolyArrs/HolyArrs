@@ -20,6 +20,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // Import places one download into the library, or only plans it when dryRun is set.
@@ -80,7 +81,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		return nil, errors.New("the title or item was removed; import stopped")
 	}
 	if !dryRun && im.Check != nil && !early { // early: no plugin would look (see above)
-		checkKind := map[string]string{"artist": "album", "show": "show"}[kind]
+		checkKind := map[string]string{"artist": "album", "show": "show", "book": "book"}[kind]
 		if checkKind == "" {
 			checkKind = "movie"
 		}
@@ -141,6 +142,12 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			return nil, ErrEpisodeImport
 		}
 		return im.importShow(ctx, d, dr, dryRun, by)
+	}
+	if kind == "book" {
+		if !startup.FeatureOn(startup.Books) {
+			return nil, errors.New("books are switched off")
+		}
+		return im.importBook(ctx, d, dr, dryRun, by)
 	}
 	if !dryRun && sl.State != mediafiles.SlotDownloading && sl.State != mediafiles.SlotImporting {
 		return nil, fmt.Errorf("slot %d is %s; nothing to import", sl.ID, sl.State)

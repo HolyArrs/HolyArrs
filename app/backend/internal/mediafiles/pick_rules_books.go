@@ -1,6 +1,9 @@
 package mediafiles
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // EbookLadder is the ebook quality ladder, low to high.
 var EbookLadder = []string{"pdf", "mobi", "azw3", "epub"}
@@ -121,4 +124,65 @@ func RulesLadderKey(b PickRulesBody) string {
 	default:
 		return "video"
 	}
+}
+
+// BookStepForFile returns the quality step of a placed book file from its
+// format ("ebook" or "audiobook"), file type ("epub", "mp3", "m4b", "flac", ...)
+// and audio bitrate in bits per second (0 when unknown).
+func BookStepForFile(format, fileType, codec string, bitrateBps int) string {
+	ft := strings.ToLower(strings.TrimPrefix(fileType, "."))
+	c := strings.ToLower(codec)
+	if format == BookEbook {
+		switch ft {
+		case "epub", "kepub":
+			return "epub"
+		case "azw3", "azw", "kfx":
+			return "azw3"
+		case "mobi", "prc":
+			return "mobi"
+		case "pdf":
+			return "pdf"
+		default:
+			return ""
+		}
+	}
+	if ft == "flac" || c == "flac" || c == "alac" {
+		return "audio_lossless"
+	}
+	kbps := bitrateBps / 1000
+	switch {
+	case kbps >= 128:
+		return "audio_high"
+	case kbps >= 64:
+		return "audio_mid"
+	case kbps > 0:
+		return "audio_low"
+	case ft == "m4b":
+		return "audio_mid"
+	default:
+		return "audio_mid"
+	}
+}
+
+// BookStepRank returns the position of step in b.Steps (higher is better, -1 if absent).
+func BookStepRank(step string, b PickRulesBody) int {
+	for i, s := range b.Steps {
+		if s.Quality == step {
+			return i
+		}
+	}
+	return -1
+}
+
+// BookGoodEnough reports whether step meets or beats b.GoodEnoughAt.
+func BookGoodEnough(step string, b PickRulesBody) bool {
+	if b.GoodEnoughAt == "" {
+		return true
+	}
+	r := BookStepRank(step, b)
+	want := BookStepRank(b.GoodEnoughAt, b)
+	if r < 0 || want < 0 {
+		return true
+	}
+	return r >= want
 }
