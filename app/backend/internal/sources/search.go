@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasepolicy"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -712,8 +713,8 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error
-		n, until, paused, err = pauseSourceTx(tx, ctx, src.ID, kind, detail, wait)
-		if err == nil && paused {
+		n, until, paused, err = pauseSourceTx(tx, ctx, src.ID, kind, detail, wait, cause)
+		if err == nil && paused && !errors.Is(cause, outbound.ErrSuppressed) {
 			err = setCauseTx(tx, ctx, src.ID, string(CauseOf(cause)))
 		}
 		return err
@@ -725,8 +726,14 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 // change, read fresh in the same write, so a key or proxy edited meanwhile
 // stays and a Source the person turned off stays off.
 func (s *Searcher) pause(ctx context.Context, src domain.Source, cause error) {
+	before, _ := strconv.Atoi(src.Extra["failures"])
 	kind, detail, n, until, paused := s.pauseQuietly(ctx, src, cause)
 	if !paused {
+		return
+	}
+	// Tried every few minutes for as long as an outage lasts: History has the
+	// pauses that led here and needs no line for each further try.
+	if before >= unreachedMost && unreached(cause) && src.Extra["cause"] == string(CauseOf(cause)) {
 		return
 	}
 	why := kind

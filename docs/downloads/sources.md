@@ -95,7 +95,7 @@ To keep the checks away from your home address, set `HOLYARRS_SCRAPE_RELAY` to t
 | **Blocked** | The site has a bot check, such as Cloudflare. Use Jackett or Prowlarr for it, or the [FlareSolverr plugin](flaresolverr.md) |
 | **Paused** | You paused it. Press **Resume** to use it again |
 
-A failing Indexer is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. The Indexer shows the next try. **Try now** tries at once.
+A failing Indexer is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. When no connection can be made at all, such as while your network or Prowlarr is down, the wait stops at 8 minutes, and it is tried as soon as that is over. The Indexer shows the next try. **Try now** tries at once.
 
 ## Follow a release group
 
