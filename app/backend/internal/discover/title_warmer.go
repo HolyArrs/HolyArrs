@@ -30,10 +30,24 @@ type TitleWarmer struct {
 
 	once  sync.Once
 	mu    sync.Mutex
+	ctx   context.Context
+	wg    sync.WaitGroup
 	queue chan warmJob
 	// listed is when each title was last listed and warmed.
 	listed map[string]warmMark
 }
+
+// SetContext sets the shutdown context used by the warmer's workers and
+// scheduler. Call before the first Warm.
+func (w *TitleWarmer) SetContext(ctx context.Context) {
+	w.mu.Lock()
+	w.ctx = ctx
+	w.mu.Unlock()
+}
+
+// Wait waits for the warmer's workers and scheduler to exit after its context
+// is cancelled.
+func (w *TitleWarmer) Wait() { w.wg.Wait() }
 
 type warmJob struct{ kind, id, lang string }
 
@@ -50,12 +64,25 @@ const (
 // warmed within TitleWarmFresh is skipped. It never blocks.
 func (w *TitleWarmer) Warm(lang string, titles [][2]string) {
 	w.once.Do(func() {
+		w.mu.Lock()
+		ctx := w.ctx
+		if ctx == nil {
+			ctx = context.Background()
+		}
 		w.queue = make(chan warmJob, 1000)
 		w.listed = map[string]warmMark{}
+		w.wg.Add(warmWorkers + 1)
+		w.mu.Unlock()
 		for range warmWorkers {
-			go w.worker()
+			go func() {
+				defer w.wg.Done()
+				w.worker(ctx)
+			}()
 		}
-		go w.schedule()
+		go func() {
+			defer w.wg.Done()
+			w.schedule(ctx)
+		}()
 	})
 	now := time.Now()
 	for _, t := range titles {
@@ -84,37 +111,55 @@ func (w *TitleWarmer) Warm(lang string, titles [][2]string) {
 	}
 }
 
-func (w *TitleWarmer) schedule() {
+func (w *TitleWarmer) schedule(ctx context.Context) {
 	tick := time.NewTicker(warmEvery)
 	defer tick.Stop()
-	for range tick.C {
-		now := time.Now()
-		var due []warmJob
-		w.mu.Lock()
-		for k, m := range w.listed {
-			if now.Sub(m.listed) > warmListed {
-				delete(w.listed, k)
-				continue
-			}
-			if now.Sub(m.warmed) >= TitleWarmFresh {
-				parts := strings.SplitN(k, "|", 3)
-				due = append(due, warmJob{parts[0], parts[1], parts[2]})
-				m.warmed = now
-				w.listed[k] = m
-			}
-		}
-		w.mu.Unlock()
-		for _, j := range due {
-			w.queue <- j
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-tick.C:
+			w.enqueueDue(ctx, time.Now())
 		}
 	}
 }
 
-func (w *TitleWarmer) worker() {
-	for j := range w.queue {
-		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
-		w.warmOne(ctx, j)
-		cancel()
+func (w *TitleWarmer) enqueueDue(ctx context.Context, now time.Time) {
+	var due []warmJob
+	w.mu.Lock()
+	for k, m := range w.listed {
+		if now.Sub(m.listed) > warmListed {
+			delete(w.listed, k)
+			continue
+		}
+		if now.Sub(m.warmed) >= TitleWarmFresh {
+			parts := strings.SplitN(k, "|", 3)
+			due = append(due, warmJob{parts[0], parts[1], parts[2]})
+			m.warmed = now
+			w.listed[k] = m
+		}
+	}
+	w.mu.Unlock()
+	for _, j := range due {
+		select {
+		case <-ctx.Done():
+			return
+		case w.queue <- j:
+		default: // full: the next tick picks it up
+		}
+	}
+}
+
+func (w *TitleWarmer) worker(ctx context.Context) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case j := <-w.queue:
+			wctx, cancel := context.WithTimeout(ctx, 45*time.Second)
+			w.warmOne(wctx, j)
+			cancel()
+		}
 	}
 }
 

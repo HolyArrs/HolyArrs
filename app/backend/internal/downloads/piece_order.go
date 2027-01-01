@@ -54,7 +54,36 @@ func (q *Qbittorrent) PieceOrder(ctx context.Context, id string) (PieceOrder, er
 
 // pieceOrderLocks keeps two SetPieceOrder calls for the same torrent from
 // both reading the old state and both toggling, which would undo each other.
-var pieceOrderLocks sync.Map // torrent hash -> *sync.Mutex
+var (
+	pieceOrderMu    sync.Mutex
+	pieceOrderLocks = map[string]*pieceLock{}
+)
+
+type pieceLock struct {
+	mu   sync.Mutex
+	refs int
+}
+
+func lockPieceOrder(h string) func() {
+	pieceOrderMu.Lock()
+	l := pieceOrderLocks[h]
+	if l == nil {
+		l = &pieceLock{}
+		pieceOrderLocks[h] = l
+	}
+	l.refs++
+	pieceOrderMu.Unlock()
+	l.mu.Lock()
+	return func() {
+		l.mu.Unlock()
+		pieceOrderMu.Lock()
+		l.refs--
+		if l.refs == 0 {
+			delete(pieceOrderLocks, h)
+		}
+		pieceOrderMu.Unlock()
+	}
+}
 
 // SetPieceOrder sets a torrent's piece order. qBittorrent only offers
 // toggles, so the order is read first and a switch is flipped only when it
@@ -66,9 +95,7 @@ func (q *Qbittorrent) SetPieceOrder(ctx context.Context, id string, firstLast, s
 	if err != nil {
 		return PieceOrder{}, err
 	}
-	mu, _ := pieceOrderLocks.LoadOrStore(h, &sync.Mutex{})
-	mu.(*sync.Mutex).Lock()
-	defer mu.(*sync.Mutex).Unlock()
+	defer lockPieceOrder(h)()
 	now, err := q.PieceOrder(ctx, h)
 	if err != nil {
 		return PieceOrder{}, err

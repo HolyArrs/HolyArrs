@@ -652,12 +652,44 @@ type Importer struct {
 	// its folder. Nil never moves.
 	MayMove func(d domain.Downloader) bool
 
-	runs sync.Map
+	runsMu sync.Mutex
+	runs   map[int64]*runLock
 
 	cutOff *[]string // see SweepCutOff
 
 	spaceMu sync.Mutex
 	booked  map[string]int64
+}
+
+type runLock struct {
+	mu   sync.Mutex
+	refs int
+}
+
+// lockRun serializes non-dry-run imports of the same download ID and removes
+// the map entry once the last holder releases it.
+func (im *Importer) lockRun(id int64) func() {
+	im.runsMu.Lock()
+	if im.runs == nil {
+		im.runs = map[int64]*runLock{}
+	}
+	l := im.runs[id]
+	if l == nil {
+		l = &runLock{}
+		im.runs[id] = l
+	}
+	l.refs++
+	im.runsMu.Unlock()
+	l.mu.Lock()
+	return func() {
+		l.mu.Unlock()
+		im.runsMu.Lock()
+		l.refs--
+		if l.refs == 0 {
+			delete(im.runs, id)
+		}
+		im.runsMu.Unlock()
+	}
 }
 
 func (im *Importer) publish(topic string, data any) {

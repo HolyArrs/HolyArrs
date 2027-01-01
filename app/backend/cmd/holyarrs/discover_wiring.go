@@ -53,6 +53,7 @@ func (a *handlers) StartExplore(ctx context.Context) {
 	go jobs.Guard("explore-service-top-warm", func() { a.disc.WarmServiceTop(warm) })
 	go jobs.Guard("explore-genre-warm", func() { a.disc.WarmGenres(warm) })
 	discover.StartBackdropDark(ctx)
+	a.warm.SetContext(ctx)
 	a.mh().Start(ctx) // the music sync and catalog bundle warm
 	go jobs.Guard("explore-browse-warm", func() { a.disc.WarmBrowse(warm) })
 }

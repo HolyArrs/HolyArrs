@@ -85,6 +85,16 @@ func (s *Service) storePartsLater(id int64) {
 	}()
 }
 
+// StartBackfillParts runs BackfillParts in a tracked goroutine so Wait blocks
+// until it finishes or ctx is cancelled.
+func (s *Service) StartBackfillParts(ctx context.Context) {
+	s.sending.Add(1)
+	go func() {
+		defer s.sending.Done()
+		s.BackfillParts(ctx)
+	}()
+}
+
 // BackfillParts stores the lists of every waiting ask that lacks them; run
 // once at start.
 func (s *Service) BackfillParts(ctx context.Context) {
@@ -97,6 +107,9 @@ func (s *Service) BackfillParts(ctx context.Context) {
 		return
 	}
 	for _, a := range as {
+		if ctx.Err() != nil {
+			return
+		}
 		if a.Kind == "show" {
 			var n int
 			_ = s.Store.Read().QueryRowContext(ctx, backfillPartsSQL, "show:"+a.Ref+":", "show:"+a.Ref+":\xff").Scan(&n)
