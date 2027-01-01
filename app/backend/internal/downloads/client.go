@@ -57,7 +57,7 @@ type AddRequest struct {
 	// A successful new add leaves it empty, even when intentionally stopped.
 	confirmed *Job
 	wasThere  *bool // set when an add found the torrent already there
-	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent, Deluge).
+	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent, Deluge, aria2).
 	SeedGoal *domain.SeedGoal
 }
 
