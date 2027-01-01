@@ -186,11 +186,15 @@ func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
 	if i >= len(f.AirDays) || i >= len(f.Episodes) || f.AirDays[i] == "" || releasename.CountsOnly(f.Titles[i], f.Episodes[i]) {
 		return ""
 	}
-	want := releasename.CleanName(f.Titles[i])
+	// "Ross' Tan" and "Ross's Tan" are one name.
+	clean := func(x string) string {
+		return releasename.CleanName(strings.NewReplacer("s's", "s'", "s’s", "s’").Replace(x))
+	}
+	want := clean(f.Titles[i])
 	var named []DatedName
 	found, n := "", 0
 	for _, e := range season {
-		if releasename.CleanName(e.English) != want {
+		if clean(e.English) != want {
 			continue
 		}
 		named = append(named, e)

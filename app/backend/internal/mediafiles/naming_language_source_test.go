@@ -118,3 +118,14 @@ func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
 		}
 	}
 }
+
+// A possessive written with or without its last "s" is one name.
+func TestSameEpisodeNamePossessive(t *testing.T) {
+	season := []DatedName{{AirDay: "2003-10-09", English: "The One with Ross's Tan", Name: "Celui qui bronzait"}}
+	for _, ours := range []string{"The One with Ross' Tan", "The One with Ross’s Tan", "The One with Ross's Tan"} {
+		f := EpisodeFacts{Episodes: []int{3}, AirDays: []string{"2003-10-09"}, Titles: []string{ours}}
+		if got := sameEpisodeName(season, f, 0); got != "Celui qui bronzait" {
+			t.Errorf("%s: %q", ours, got)
+		}
+	}
+}
