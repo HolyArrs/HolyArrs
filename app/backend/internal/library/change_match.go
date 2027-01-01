@@ -21,11 +21,11 @@ var (
 	ErrMatchChanged = errors.New("the match was changed while the details were being read; refresh again")
 )
 
-// ChangeMatch makes a Library title another movie, show or artist: its
+// ChangeMatch makes a Library title another movie, show, artist or book: its
 // name, dates, pictures and episodes or albums become the new one's. The
 // title keeps its row, so its files, copies, choices and History stay, and
 // no file moves on disk. id is one of the new match's ids ("tmdb:603",
-// "tvdb:78804", "mbid:<id>").
+// "tvdb:78804", "mbid:<id>", "isbn:<number>").
 func (s *Service) ChangeMatch(ctx context.Context, titleID int64, id string, by domain.Actor) error {
 	var t mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &t); err != nil {
@@ -36,6 +36,8 @@ func (s *Service) ChangeMatch(ctx context.Context, titleID int64, id string, by 
 		return s.showParts().ChangeMatch(ctx, titleID, id, by)
 	case "artist":
 		return s.changeArtistMatch(ctx, titleID, id, by)
+	case "book":
+		return s.changeBookMatch(ctx, titleID, id, by)
 	}
 	return s.changeMovieMatch(ctx, titleID, id, by)
 }

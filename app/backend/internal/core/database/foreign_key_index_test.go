@@ -72,7 +72,7 @@ func TestOutsideIDLookupsUseTheirIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer s.Close()
-	for _, k := range []string{"tmdb", "tvdb", "imdb", "tvmaze", "musicbrainz"} {
+	for _, k := range []string{"tmdb", "tvdb", "imdb", "tvmaze", "musicbrainz", "holyarrs"} {
 		rows, err := s.Read().Query("EXPLAIN QUERY PLAN SELECT id FROM titles WHERE kind = 'movie' AND state != 'removed' AND json_extract(source_ids, '$."+k+"') = ?", "1")
 		if err != nil {
 			t.Fatal(err)

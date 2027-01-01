@@ -74,7 +74,10 @@ type Control struct {
 	// handsOff: hands-off mode is on, so Subtitles is off whatever the
 	// part switches say (not saved as a switch).
 	handsOff bool
-	imp      importCache
+	// booksLeft: the books switch is off, and was on before, so Jobs of books
+	// may wait in the queue.
+	booksLeft bool
+	imp       importCache
 }
 
 // entry is one stage this Control starts and stops.
@@ -117,6 +120,12 @@ func (c *Control) Load(ctx context.Context) error {
 	}
 	// Read first: an install with no saved part switches still keeps hands-off mode.
 	c.handsOff = HandsOff(ctx, c.Store.Read())
+	// The books schedule is added when the switch is first on.
+	if HeldBack(Of(Books)) {
+		if err := c.Store.Read().QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM schedules WHERE kind = 'refresh_books')").Scan(&c.booksLeft); err != nil {
+			return err
+		}
+	}
 	var raw string
 	err := c.Store.Read().QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = ? AND key = ?", settingGroup, settingKey).Scan(&raw)
 	if errors.Is(err, sql.ErrNoRows) {
@@ -139,7 +148,9 @@ func (c *Control) Load(ctx context.Context) error {
 	return nil
 }
 
-func (c *Control) flag() { c.active.Store(len(c.off) > 0 || len(c.hold) > 0 || c.handsOff) }
+func (c *Control) flag() {
+	c.active.Store(len(c.off) > 0 || len(c.hold) > 0 || c.handsOff || c.booksLeft)
+}
 
 // Add registers a background loop of owner (from Loops) for Start. An
 // optional loop is not started in safe mode.
@@ -181,7 +192,7 @@ func (c *Control) ownerOnLocked(o Owner) bool {
 }
 
 func (c *Control) onLocked(p Part) bool {
-	if p == Subtitles && c.handsOff {
+	if p == Subtitles && c.handsOff || p == Books && (c.SafeMode || HeldBack(Of(p))) {
 		return false
 	}
 	_, off := c.off[p]
@@ -471,7 +482,7 @@ func (c *Control) waitJobs(ctx context.Context, p Part) int {
 	for {
 		n := 0
 		for _, j := range c.Jobs.Running() {
-			if c.jobPart(ctx, c.Store.Read(), j.Kind, j.Subject) == Of(p) {
+			if jobPart(ctx, c.Store.Read(), j.Kind, j.Subject) == Of(p) {
 				n++
 			}
 		}
@@ -697,12 +708,18 @@ func (c *Control) Held(ctx context.Context, db database.Querier, kind string, su
 	if HandsOffKinds[kind] && c.HandsOffOn() {
 		return true
 	}
-	return !c.OwnerOn(c.jobPart(ctx, db, kind, subject))
+	return !c.OwnerOn(jobPart(ctx, db, kind, subject))
+}
+
+// JobHeldBack says the Job is about a part behind a held-back switch that is
+// off, so no list shows it.
+func JobHeldBack(ctx context.Context, db database.Querier, j domain.Job) bool {
+	return HeldBack(Of(Books)) && HeldBack(jobPart(ctx, db, j.Kind, j.Subject))
 }
 
 // jobPart resolves a Job's owner; a title-decided Job whose title cannot
 // be found counts as shared media work.
-func (c *Control) jobPart(ctx context.Context, db database.Querier, kind string, subject *domain.Subject) Owner {
+func jobPart(ctx context.Context, db database.Querier, kind string, subject *domain.Subject) Owner {
 	o, ok := startup.OwnerOf(startup.JobOwners, kind)
 	if !ok {
 		return Core

@@ -103,7 +103,7 @@ Fit your change into the existing modules first, and open an issue before you ad
 
 | Owner | Records |
 |---|---|
-| `mediafiles` | Title, Item, Version, Slot, Part, File, LibraryFolder, Quality, PickRules |
+| `mediafiles` | Title, Item, Version, Slot, Part, File, LibraryFolder, Quality, PickRules, BookEdition, BookAuthor, BookSeries |
 | `downloads` | Download, Downloader, SeenFile, PathMap |
 | `sources` | Source, Release |
 | `requests` | Ask, Report |

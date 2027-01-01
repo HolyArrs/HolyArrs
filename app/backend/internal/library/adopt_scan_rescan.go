@@ -145,7 +145,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: "Library folder " + lf.Label + " cannot be reached (" + why + "); no file was marked missing",
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": why}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": why}})
 		return nil
 	}
 
@@ -240,7 +240,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		res.Unreachable++
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFolderUnreachable,
 			Summary: fmt.Sprintf("Library folder %s: %d of %d files are gone at once; is a drive or share not mounted? No file was marked missing", lf.Label, gone, present),
-			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": present}})
+			Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "path": lf.Path, "reason": "most files gone at once", "gone": gone, "known": present}})
 		changes = slices.DeleteFunc(changes, func(c fileChange) bool { return c.to == "missing" })
 	}
 

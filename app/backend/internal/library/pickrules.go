@@ -70,11 +70,12 @@ var askRuleKeys = map[string]string{"ask_pick_rules_id": "movie", "ask_show_pick
 var defaultRuleKeys = map[string]string{"movie_pick_rules_id": "movie", "show_pick_rules_id": "show",
 	"movie_four_k_pick_rules_id": "movie", "show_four_k_pick_rules_id": "show"}
 
-// pickRulesUse counts the uses of id and the kinds they need.
+// pickRulesUse counts the uses of id and the kinds they need. A book's copy
+// only names a set, since nothing judges books yet, so it is no use.
 func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool, error) {
 	var u Use
 	kinds := map[string]bool{}
-	rows, err := q.QueryContext(ctx, `SELECT t.kind, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? AND t.state != 'removed' GROUP BY t.kind`, id)
+	rows, err := q.QueryContext(ctx, `SELECT t.kind, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? AND t.state != 'removed' AND t.kind != 'book' GROUP BY t.kind`, id)
 	if err != nil {
 		return u, nil, err
 	}
@@ -318,7 +319,7 @@ func PickRulesUses(ctx context.Context, st *database.Store) (map[int64]Use, erro
 		}
 		return rows.Err()
 	}
-	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
+	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND t.kind != 'book' GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
 		return nil, err
 	}
 	if err := count(`SELECT default_pick_rules_id, count(*) FROM library_folders WHERE default_pick_rules_id IS NOT NULL GROUP BY default_pick_rules_id`,

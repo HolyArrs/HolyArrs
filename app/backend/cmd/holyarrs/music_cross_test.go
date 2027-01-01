@@ -71,7 +71,7 @@ func TestMusicTrendingKidLimited(t *testing.T) {
 	k.ana.call("GET", "/api/v1/music-trending/art/album/"+trendGroup, "", 200)
 }
 
-// TestRefreshAllQueuesArtists: Refresh all queues the artist refresh too.
+// TestRefreshAllQueuesArtists: Refresh all queues the artist and book refresh too.
 func TestRefreshAllQueuesArtists(t *testing.T) {
 	t.Parallel()
 	srv, s, _ := setup(t)
@@ -79,12 +79,14 @@ func TestRefreshAllQueuesArtists(t *testing.T) {
 		JobIDs []int64 `json:"job_ids"`
 	}
 	_ = json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/titles/refresh", "", 202), &res)
-	if len(res.JobIDs) != 3 {
+	if len(res.JobIDs) != 4 {
 		t.Fatalf("jobs %v", res.JobIDs)
 	}
-	var n int
-	_ = s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = 'refresh_artists'").Scan(&n)
-	if n != 1 {
-		t.Fatalf("refresh_artists jobs %d", n)
+	for _, kind := range []string{"refresh_artists", "refresh_books"} {
+		var n int
+		_ = s.Read().QueryRow("SELECT count(*) FROM jobs WHERE kind = ?", kind).Scan(&n)
+		if n != 1 {
+			t.Fatalf("%s jobs %d", kind, n)
+		}
 	}
 }

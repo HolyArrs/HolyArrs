@@ -57,7 +57,8 @@ type MusicGenres struct {
 	Genres []MusicGenre `json:"genres"`
 }
 
-// musicGet reads one metadata server music answer into out.
+// musicGet reads one plain answer of the metadata server (music and books)
+// into out.
 func (s *Service) musicGet(ctx context.Context, path string, q url.Values, out any) error {
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()

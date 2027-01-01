@@ -55,7 +55,9 @@ type Service struct {
 	Shows metadata.ShowSources
 	// Artists is MusicBrainz (or a mirror); nil has no music details.
 	Artists metadata.ArtistProvider
-	Live    *webserver.LiveHub
+	// Books gives book details; nil has none.
+	Books BookSource
+	Live  *webserver.LiveHub
 	// Artwork caches posters; nil keeps no pictures.
 	Artwork *ArtworkCache
 	// ArtistImages reads Deezer's artist profiles (top songs, explicit
@@ -138,6 +140,7 @@ func (s *Service) Register(q *jobs.Queue) {
 	q.Handle(KindRefreshTitles, s.handleRefreshTitles)
 	s.showParts().RegisterJobs(q)
 	q.Handle(KindRefreshArtists, s.handleRefreshArtists)
+	q.Handle(KindRefreshBooks, s.handleRefreshBooks)
 	q.Handle(KindArtistPictures, s.handleArtistPictures)
 	q.Handle(KindScanTitle, s.handleScan)
 	q.Handle(KindMoveTitle, s.handleMove)
@@ -359,7 +362,7 @@ func (s *Service) handleScan(ctx context.Context, r *jobs.Run) error {
 
 // handleCheckFolders checks every Library folder and records changes.
 func (s *Service) handleCheckFolders(ctx context.Context, r *jobs.Run) error {
-	fs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "stand_in = 0 ORDER BY id")
+	fs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return err
 	}
@@ -386,7 +389,7 @@ func (s *Service) handleCheckFolders(ctx context.Context, r *jobs.Run) error {
 		if changed {
 			s.Emit(ctx, &domain.Event{Actor: JobActor(r), Kind: domain.EventFolderHealth, JobID: &r.Job.ID,
 				Summary: fmt.Sprintf("Library folder %s: %s", lf.Label, lf.Health),
-				Data:    map[string]any{"library_folder_id": lf.ID, "health": lf.Health, "reason": lf.HealthReason, "was": f.Health}})
+				Data:    map[string]any{"library_folder_id": lf.ID, "kind": lf.Kind, "health": lf.Health, "reason": lf.HealthReason, "was": f.Health}})
 			s.Publish("library_folder", lf)
 		}
 	}

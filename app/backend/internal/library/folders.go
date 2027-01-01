@@ -338,8 +338,8 @@ func AddFolder(ctx context.Context, s *database.Store, in FolderInput, downloadP
 	if UnsafeFolder(in.Path, s.Dir()) {
 		return lf, ErrFolderPath
 	}
-	if in.Kind != "movie" && in.Kind != "show" && in.Kind != "music" {
-		return lf, ErrFolderKind
+	if err := checkFolderKind(in.Kind); err != nil {
+		return lf, err
 	}
 	var h Health
 	if in.LookOnly {
@@ -401,8 +401,9 @@ func AddFolder(ctx context.Context, s *database.Store, in FolderInput, downloadP
 // they have no video steps, so they could never pick a copy.
 var ErrNotVideoRules = errors.New("these Pick rules are for music; choose Pick rules for movies and shows")
 
-// pickRulesFor checks that Pick rules exist and fit a title kind: music
-// rules for an artist, movie and show rules for every other title.
+// PickRulesFor checks that Pick rules exist and fit a title kind: music
+// rules for an artist, movie and show rules for a movie or a show, none for
+// any other kind.
 func PickRulesFor(tx *sql.Tx, id *int64, titleKind string) error {
 	if err := pickRulesExist(tx, id); err != nil || id == nil {
 		return err
@@ -411,13 +412,16 @@ func PickRulesFor(tx *sql.Tx, id *int64, titleKind string) error {
 	switch {
 	case titleKind == "artist" && !music:
 		return ErrNotMusicRules
-	case titleKind != "artist" && music:
+	case titleKind == "artist":
+		return nil
+	case titleKind != "movie" && titleKind != "show":
+		return ErrNoRulesForKind
+	case music:
 		return ErrNotVideoRules
 	}
 	return nil
 }
 
-// folderTitleKind is the title kind a folder's Pick rules must fit.
 // folderAudio checks a folder's audio languages for new titles with the
 // rules a Version edit uses; music folders take none.
 func folderAudio(folderKind string, audio []string) ([]string, error) {
@@ -439,13 +443,6 @@ func NewTitleAudio(lf *mediafiles.LibraryFolder, adopted bool) []string {
 		return nil
 	}
 	return slices.Clone(lf.NewTitleAudio)
-}
-
-func folderTitleKind(folderKind string) string {
-	if folderKind == "music" {
-		return "artist"
-	}
-	return folderKind
 }
 
 func pickRulesExist(tx *sql.Tx, id *int64) error {

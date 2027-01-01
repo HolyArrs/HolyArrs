@@ -34,7 +34,7 @@ func keptDrive(ctx context.Context, s *database.Store, lf mediafiles.LibraryFold
 // MarkFolders gives the Library folders from before there were markers theirs, as
 // soon as the app starts. It checks nothing else.
 func (s *Service) MarkFolders(ctx context.Context) error {
-	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "look_only = 0 AND stand_in = 0")
+	lfs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "look_only = 0 AND stand_in = 0 AND "+mediafiles.ShownFoldersSQL())
 	for _, lf := range lfs {
 		keptDrive(ctx, s.Store, lf)
 	}

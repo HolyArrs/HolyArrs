@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 )
@@ -70,7 +71,7 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 // scanFolder queues the dry-run scan of a Library folder; GET
 // /api/v1/jobs/{id} gives its plan when done.
 func (h *OrganiseHandlers) scanFolder(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -89,7 +90,7 @@ func (h *OrganiseHandlers) scanFolder(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *OrganiseHandlers) adoptFolders(w http.ResponseWriter, r *http.Request) {
-	id, ok := pathID(w, r)
+	id, ok := folderID(w, r, h.Store)
 	if !ok {
 		return
 	}
@@ -293,6 +294,9 @@ func (h *OrganiseHandlers) getJob(w http.ResponseWriter, r *http.Request) {
 	if err := database.Get(r.Context(), h.Store.Read(), "jobs", id, &j); errors.Is(err, database.ErrNotFound) {
 		webserver.Fail(w, http.StatusNotFound, "no such job")
 		return
+	} else if err == nil && parts.JobHeldBack(r.Context(), h.Store.Read(), j) {
+		webserver.Fail(w, http.StatusNotFound, "no such job")
+		return
 	} else if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -451,6 +455,24 @@ func pathID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 		return 0, false
 	}
 	return id, true
+}
+
+// folderID is pathID for a Library folder. One held back with its kind is
+// answered as one that is not there.
+func folderID(w http.ResponseWriter, r *http.Request, s *database.Store) (int64, bool) {
+	id, ok := pathID(w, r)
+	if !ok {
+		return 0, false
+	}
+	held, err := mediafiles.FolderHeldBack(r.Context(), s.Read(), id)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return 0, false
+	}
+	if held {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+	}
+	return id, !held
 }
 
 // showFoldersParam reads ?show_folders=1: the preview also renames show folders.

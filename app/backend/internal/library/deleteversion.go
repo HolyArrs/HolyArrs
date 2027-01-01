@@ -23,7 +23,7 @@ func planStopVersion(ctx context.Context, db Reader, titleID, versionID int64, c
 	if t.State == "removed" {
 		return RemovePlan{}, t, v, ErrAlreadyRemoved
 	}
-	if t.Kind != "movie" && t.Kind != "show" {
+	if t.Kind == "artist" {
 		return RemovePlan{}, t, v, ErrNotShow
 	}
 	v, err := versionOf(ctx, db, t.ID, versionID)
@@ -59,7 +59,7 @@ func planStopVersion(ctx context.Context, db Reader, titleID, versionID int64, c
 	return p, t, v, nil
 }
 
-// StopVersion stops one copy of a movie or show (apply false: only the
+// StopVersion stops one copy of a movie, show or book (apply false: only the
 // plan): the Version and its episodes are no longer kept up to date, and with
 // delete_files its imported and adopted files go to the holding folder. The
 // Version stays, so Recently deleted can put the files back into it.

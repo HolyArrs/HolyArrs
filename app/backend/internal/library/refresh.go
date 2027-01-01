@@ -56,6 +56,11 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 		out.Dropped, out.GateDriver, out.Opened, out.Closed = r.Dropped, "release_date", r.Opened, r.Closed
 		return out, err
 	}
+	if t.Kind == "book" {
+		// A book can carry an IMDb id of its film; never read that film's
+		// details over it.
+		return s.refreshBook(ctx, t, by, jobID)
+	}
 	id := lookupID(t)
 	if id == "" {
 		return out, errors.New("the Title has no metadata id")
@@ -64,26 +69,7 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 	m, err := s.Metadata.Movie(metadata.NoCache(ctx), id)
 	if errors.Is(err, metadata.ErrNotFound) {
 		out.Dropped = true
-		first := t.DroppedAt == nil
-		// The lookup came back "not found": no details were fetched, so
-		// the fetch time is left as it was. Writing it here marked the
-		// movie fetched while it still had no artwork, and kept it out of
-		// the "never fetched" rule for good, so only a delete and re-add
-		// brought the poster back. Left nil, the next scheduled refresh
-		// picks it up again.
-		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			if err := StillMatchedTx(ctx, tx, &t); err != nil {
-				return err
-			}
-			_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
-				database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
-			return err
-		})
-		if err == nil && first {
-			s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventTitleDropped, TitleID: &titleID, JobID: jobID,
-				Summary: t.Name + " is no longer known to the metadata source; kept and flagged", GroupKey: GroupKey(titleID)})
-		}
-		return out, err
+		return out, s.dropTitle(ctx, t, now, by, jobID)
 	}
 	if err != nil {
 		return out, err
@@ -138,6 +124,29 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 			"digital_date": t.DigitalDate, "physical_date": t.PhysicalDate}})
 	s.gateEvents(ctx, t, opened, closed, by, jobID)
 	return out, nil
+}
+
+// dropTitle flags a Title its metadata source no longer knows. The lookup came
+// back "not found": no details were fetched, so the fetch time is left as it
+// was. Writing it marked a movie fetched while it still had no artwork, and
+// kept it out of the "never fetched" rule for good, so only a delete and
+// re-add brought the poster back. Left nil, the next scheduled refresh picks
+// it up again.
+func (s *Service) dropTitle(ctx context.Context, t mediafiles.Title, now time.Time, by domain.Actor, jobID *int64) error {
+	titleID, first := t.ID, t.DroppedAt == nil
+	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if err := StillMatchedTx(ctx, tx, &t); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE titles SET dropped_at = COALESCE(dropped_at, ?), updated_at = ?, updated_by = ? WHERE id = ?",
+			database.FormatTime(now), database.FormatTime(now), ActorText(by), titleID)
+		return err
+	})
+	if err == nil && first {
+		s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventTitleDropped, TitleID: &titleID, JobID: jobID,
+			Summary: t.Name + " is no longer known to the metadata source; kept and flagged", GroupKey: GroupKey(titleID)})
+	}
+	return err
 }
 
 func GroupKey(titleID int64) string { return "title:" + strconv.FormatInt(titleID, 10) }

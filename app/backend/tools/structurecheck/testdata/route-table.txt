@@ -533,6 +533,7 @@ POST /api/v1/auth/two-factor/enable auth=self scope=admin assurance=true part=co
 POST /api/v1/auth/two-factor/setup auth=self scope=admin assurance=true part=core
 POST /api/v1/backups auth=settings scope=write assurance=false part=core
 POST /api/v1/backups/restore auth=owner scope=admin assurance=true part=core
+POST /api/v1/books auth=manage_library scope=write assurance=false part=books
 POST /api/v1/bridges auth=settings scope=write assurance=false part=core
 POST /api/v1/bridges/find auth=settings scope=write assurance=false part=core
 POST /api/v1/bridges/test auth=settings scope=write assurance=false part=core

@@ -8,7 +8,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
-	import { EXTRA_IDS, KEY_LINKS, checkMetadata, clearSourceOff, keyBody, keyForm, metadataHealth, metadataDownText, testWords, type ExtraId, type KeyName, type MetadataAnswer, type Mode } from '#lib/metadata/index.ts';
+	import { EXTRA_IDS, KEY_LINKS, checkMetadata, clearSourceOff, keyBody, keyForm, metadataHealth, metadataDownText, offeredExtras, testWords, type ExtraId, type KeyName, type MetadataAnswer, type Mode } from '#lib/metadata/index.ts';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -142,7 +142,8 @@
 		charts: () => t('settings.tmdb.src.charts'),
 		streaming: () => t('settings.tmdb.src.streaming'),
 		wiki: () => t('settings.tmdb.src.wiki'),
-		anime: () => t('settings.tmdb.src.anime')
+		anime: () => t('settings.tmdb.src.anime'),
+		books: () => t('settings.tmdb.src.books')
 	};
 	const sourceName = (s: { id: string; name: string }) => sourceWords[s.id]?.() ?? s.name;
 	const offRows = $derived((answer?.sources ?? []).filter((s) => s.state !== 'on'));
@@ -197,7 +198,7 @@
 			<fieldset class="extras" aria-describedby={answer.locked ? 'metadata-extras-hint metadata-locked' : 'metadata-extras-hint'}>
 				<legend><b>{t('settings.tmdb.extras')}</b></legend>
 				<p class="hint" id="metadata-extras-hint">{t('settings.tmdb.extrasHint')}</p>
-				{#each EXTRA_IDS as id (id)}
+				{#each offeredExtras(answer) as id (id)}
 					<label class="checkline">
 						<input id="metadata-extra-{id}" type="checkbox" checked={(answer.extras ?? []).includes(id)} disabled={savingMode || answer.locked} onchange={(e) => chooseExtra(id, e.currentTarget)} />
 						<span>{sourceWords[id]()}</span>

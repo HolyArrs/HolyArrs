@@ -1,0 +1,48 @@
+package discover
+
+import (
+	"errors"
+	"net/http"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
+
+// addBook adds a book with the forms wanted of it. The route is of the books
+// part, so while the books switch is off it answers like one that is not there.
+func (h *TitleHandlers) addBook(w http.ResponseWriter, r *http.Request) {
+	const help = `send {"id": "holyarrs:<id>", "forms": [{"format": "ebook"}, {"format": "audiobook"}]} with optional library_folder_id, keep_up_to_date, release_gate, gate_delay_days, tags; a form also takes edition_id, label, library_folder_id, keep_up_to_date`
+	var body struct {
+		ID string `json:"id"`
+		library.BookAddOptions
+	}
+	if !webserver.Decode(w, r, &body, help) {
+		return
+	}
+	id, jobID, err := h.Library.AddBook(r.Context(), body.ID, body.BookAddOptions, h.Actor(r))
+	if errors.Is(err, metadata.ErrNotFound) {
+		webserver.Fail(w, http.StatusNotFound, "no book with that id")
+		return
+	}
+	if err != nil {
+		h.Fail(w, err)
+		return
+	}
+	var t mediafiles.Title
+	if err := database.Get(r.Context(), h.Store.Read(), "titles", id, &t); err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	v, err := h.TitleView(r.Context(), t)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	if h.Live {
+		h.PublishTitleView(v)
+	}
+	webserver.WriteJSON(w, http.StatusCreated, map[string]any{"title": v, "job_id": jobID})
+}

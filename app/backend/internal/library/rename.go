@@ -466,9 +466,10 @@ func planHash(plan []RenameStep, ns mediafiles.NamingSettings) string {
 }
 
 func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, titleIDs []int64, showFolders bool) ([]RenameStep, error) {
-	where, args := "state != 'removed' ORDER BY sort_name, id", []any{}
+	// Books have no naming words yet, so no rename touches them.
+	where, args := "state != 'removed' AND kind != 'book' ORDER BY sort_name, id", []any{}
 	if len(titleIDs) > 0 {
-		where = "state != 'removed' AND id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(titleIDs)), ",") + ") ORDER BY sort_name, id"
+		where = "state != 'removed' AND kind != 'book' AND id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(titleIDs)), ",") + ") ORDER BY sort_name, id"
 		for _, id := range titleIDs {
 			args = append(args, id)
 		}
