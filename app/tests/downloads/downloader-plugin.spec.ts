@@ -16,8 +16,10 @@ test('a Transmission Downloader goes to its plugin and back', async ({ page }) =
 		hosts.push(plugin.owner_hosts);
 		return r.fulfill({ json: { saved: true } });
 	});
-	await page.route('**/api/v1/downloaders/*/test', (r) => {
+	let held: Promise<void> | undefined;
+	await page.route('**/api/v1/downloaders/*/test', async (r) => {
 		tested.push(r.request().postDataJSON() ?? {});
+		await held;
 		return r.fulfill({ json: { ...answer, health: { state: 'working', label: 'Working', text: '' } } });
 	});
 	const add = (name: string, url: string) => page.evaluate(async (body) => {
@@ -52,12 +54,27 @@ test('a Transmission Downloader goes to its plugin and back', async ({ page }) =
 		expect(hosts).toEqual([['transmission.test:9091'], []]);
 		await shot('refused');
 
+		// Closed during the test: the refusal is still told, and a form opened since keeps what is typed in it.
+		let release = () => {};
+		held = new Promise<void>((done) => (release = done));
+		await page.getByTestId('downloader-plugin-secret').fill('wrong');
+		await form.getByRole('button', { name: 'Use the plugin' }).click();
+		await expect.poll(() => tested.filter((x) => x.plugin).length).toBe(2);
+		await form.getByRole('button', { name: 'Cancel' }).click();
+		await expect(form).toHaveCount(0);
+		await use.click();
+		await page.getByTestId('downloader-plugin-secret').fill('typed');
+		release();
+		await expect(page.getByText('Key or password refused')).toBeVisible();
+		await expect(form.getByRole('alert')).toHaveCount(0);
+		await expect(page.getByTestId('downloader-plugin-secret')).toHaveValue('typed');
+
 		answer = { ok: true, text: 'It answered: transmission 4.1.5.', cause: '' };
 		await page.getByTestId('downloader-plugin-secret').fill('typed');
 		await form.getByRole('button', { name: 'Use the plugin' }).click();
 		await expect(row.getByTestId('downloader-served')).toHaveText('Served by the Transmission plugin.');
 		expect(plugin.owner_hosts).toEqual(['transmission.test:9091']);
-		expect(tested.filter((x) => x.plugin).map((x) => x.secret)).toEqual(['wrong', 'typed']);
+		expect(tested.filter((x) => x.plugin).map((x) => x.secret)).toEqual(['wrong', 'wrong', 'typed']);
 
 		// A stopped plugin is said on the card.
 		plugin.running = false;

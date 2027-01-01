@@ -174,7 +174,7 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 This is a held-back feature: add `downloader_plugins` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
 
-The Transmission plugin can talk to your Transmission in place of HolyArrs's own code. Only the owner can hand a Downloader to it.
+The Transmission plugin can talk to your Transmission in place of HolyArrs's own code. Only the owner can hand a Downloader to it or take it back.
 
 1. Press **Use the plugin** on the Transmission row. If the plugin is not installed yet, this opens it in **Add-ons**, where you see what it may access. Install it, then come back and press the button again.
 2. Type the Transmission password again if you saved one. HolyArrs never gives a saved password to a plugin by itself.

@@ -3,7 +3,7 @@ import { api } from '#lib/core/api.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { formBody, formFrom, kindWords, type DownloaderView } from '#lib/downloads/index.ts';
 import { builtInKindPlugins } from './from-plugin.ts';
-import type { Plugin } from './types.ts';
+import type { Plugin, PluginOverview } from './types.ts';
 import { pluginState } from './view.ts';
 
 /** The plugin for this Downloader: the one it names, else the official one for its kind. */
@@ -42,11 +42,35 @@ export function servedLine(d: DownloaderView, plugins: Plugin[] | null): { text:
 	return { text: t('settings.downloaders.servedBy', { plugin }), bad: false };
 }
 
+// The hosts are saved as one list, so they are read again right before: the page's own copy may miss some added since.
+async function ownerHosts(id: string): Promise<string[]> {
+	const all = (await api.get<PluginOverview>('/plugins')).plugins;
+	return all.find((x) => x.id === id)?.owner_hosts ?? [];
+}
+const saveHosts = (id: string, hosts: string[]) => api.put(`/plugins/${encodeURIComponent(id)}/owner-hosts`, { hosts });
+
 /** Adds host to what the owner lets p reach. Saving the hosts restarts the plugin, so nothing is sent when it is there. */
 export async function letReach(p: Plugin, host: string): Promise<boolean> {
-	if (reachesHost(p, host)) return false;
-	await api.put(`/plugins/${encodeURIComponent(p.id)}/owner-hosts`, { hosts: [...(p.owner_hosts ?? []), host] });
+	const hosts = await ownerHosts(p.id);
+	if (reachesHost({ owner_hosts: hosts }, host)) return false;
+	try {
+		await saveHosts(p.id, [...hosts, host]);
+	} catch (err) {
+		// The host is saved before the restart, which can fail.
+		await takeBack(p, host);
+		throw err;
+	}
 	return true;
+}
+
+/** Takes host out again and leaves the others. It follows a failure that is already told, so its own stays quiet. */
+async function takeBack(p: Plugin, host: string): Promise<void> {
+	try {
+		const hosts = await ownerHosts(p.id);
+		if (hosts.includes(host)) await saveHosts(p.id, hosts.filter((h) => h !== host));
+	} catch {
+		// The plugin's page in Add-ons shows what it may reach.
+	}
 }
 
 type Tested = { ok: boolean; text: string; cause?: string };
@@ -82,7 +106,7 @@ export async function usePlugin(d: DownloaderView, p: Plugin, host: string, secr
 		if (!r.ok) throw new Error(r.text);
 		return await api.put<DownloaderView>(`/downloaders/${d.id}`, typed);
 	} catch (err) {
-		if (added) await api.put(`/plugins/${encodeURIComponent(p.id)}/owner-hosts`, { hosts: p.owner_hosts ?? [] }).catch(() => {});
+		if (added) await takeBack(p, host);
 		throw err;
 	}
 }

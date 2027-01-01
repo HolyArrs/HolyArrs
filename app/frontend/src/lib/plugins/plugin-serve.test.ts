@@ -49,8 +49,14 @@ describe('a Downloader served by its plugin', () => {
 	describe('switching', () => {
 		const put = vi.spyOn(api, 'put');
 		const post = vi.spyOn(api, 'post');
+		let hosts: string[];
 		beforeEach(() => {
-			put.mockReset().mockResolvedValue({ ...d, plugin: 'transmission' });
+			hosts = ['nas.lan:9091'];
+			vi.spyOn(api, 'get').mockImplementation(async () => ({ plugins: [plugin({ owner_hosts: hosts })] }));
+			put.mockReset().mockImplementation(async (path, body) => {
+				if (path.endsWith('/owner-hosts')) hosts = (body as { hosts: string[] }).hosts;
+				return { ...d, plugin: 'transmission' };
+			});
 			post.mockReset().mockResolvedValue({ ok: true, text: '' });
 		});
 
@@ -67,6 +73,27 @@ describe('a Downloader served by its plugin', () => {
 			await expect(usePlugin(d, plugin(), 'transmission:9091', 'wrong')).rejects.toThrow('Key or password refused');
 			expect(put.mock.calls.map((c) => c[0])).toEqual(['/plugins/transmission/owner-hosts', '/plugins/transmission/owner-hosts']);
 			expect(put.mock.calls[1][1]).toEqual({ hosts: ['nas.lan:9091'] });
+		});
+
+		it('keeps the hosts added since the page was read, before and after', async () => {
+			hosts = ['nas.lan:9091', 'new.lan:80'];
+			post.mockImplementation(async () => {
+				hosts = [...hosts, 'later.lan:80'];
+				return { ok: false, text: 'no', cause: 'auth' };
+			});
+			await expect(usePlugin(d, plugin(), 'transmission:9091', 'x')).rejects.toThrow('no');
+			expect(put.mock.calls[0][1]).toEqual({ hosts: ['nas.lan:9091', 'new.lan:80', 'transmission:9091'] });
+			expect(hosts).toEqual(['nas.lan:9091', 'new.lan:80', 'later.lan:80']);
+		});
+
+		it('takes the host back when the plugin does not start again with it', async () => {
+			put.mockImplementationOnce(async (_, body) => {
+				hosts = (body as { hosts: string[] }).hosts;
+				throw new Error('did not start');
+			});
+			await expect(usePlugin(d, plugin(), 'transmission:9091', 'x')).rejects.toThrow('did not start');
+			expect(hosts).toEqual(['nas.lan:9091']);
+			expect(post).not.toHaveBeenCalled();
 		});
 
 		it('waits for the plugin to come back from the restart the new host needs', async () => {

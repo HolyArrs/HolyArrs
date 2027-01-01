@@ -7,6 +7,8 @@
 	import FormActions from '#lib/ui/FormActions.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { to } from '#lib/core/paths.ts';
+	import { session } from '#lib/core/session.svelte.ts';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import type { DownloaderView } from '#lib/downloads/index.ts';
@@ -25,29 +27,34 @@
 	let secret = $state('');
 	let busy = $state(false);
 	let error = $state('');
+	const forms = formOpenings(() => open);
 
 	function ask() {
 		secret = error = '';
 		asked = open = true;
+		forms.opened();
 	}
 	async function use(e: SubmitEvent) {
 		e.preventDefault();
 		if (busy || !p || !host) return;
 		busy = true;
 		error = '';
+		const sent = forms.sent();
 		try {
 			const saved = await usePlugin(d, p, host, secret);
 			asked = open = false;
 			toasts.push(t('settings.downloaders.pluginOn', { name: d.name, plugin: name }), 'ok');
 			onswitched(saved);
 		} catch (err) {
-			error = serverWords(message(err));
+			// The test can take a while: with its form closed, the answer goes to a toast.
+			if (sent.shown()) error = serverWords(message(err));
+			else toasts.push(t('settings.downloaders.pluginFailed', { name: d.name }), 'fail', { body: serverWords(message(err)) });
 		} finally {
 			busy = false;
-			secret = '';
+			if (sent.latest()) secret = '';
 		}
 	}
-	// Back to the built-in, or the plugin let to a changed address: no question, both can be undone here.
+	// Back to the built-in, or the plugin let to a changed address: no question, the owner can undo both here.
 	async function run(job: () => Promise<DownloaderView>, done?: string) {
 		busy = true;
 		try {
@@ -64,7 +71,8 @@
 
 {#if d.plugin}
 	{#if p && blocked}<Button variant="secondary" size="sm" type="button" disabled={busy} onclick={() => run(async () => (await letReach(p, blocked), await testOnceBack(d), d))} data-testid="downloader-let-reach">{t('settings.downloaders.letReach', { host: blocked })}</Button>{/if}
-	<Button variant="secondary" size="sm" type="button" disabled={busy} aria-busy={busy} onclick={() => run(() => useBuiltIn(d), t('settings.downloaders.pluginOff', { name: d.name }))} data-testid="downloader-use-builtin">{t('settings.downloaders.useBuiltIn')}</Button>
+	<!-- Only the owner could hand it back to the plugin. -->
+	{#if session.s.role === 'owner'}<Button variant="secondary" size="sm" type="button" disabled={busy} aria-busy={busy} onclick={() => run(() => useBuiltIn(d), t('settings.downloaders.pluginOff', { name: d.name }))} data-testid="downloader-use-builtin">{t('settings.downloaders.useBuiltIn')}</Button>{/if}
 {:else if p?.installed}
 	<Button variant="secondary" size="sm" type="button" onclick={ask} data-testid="downloader-use-plugin">{t('settings.downloaders.usePlugin')}</Button>
 	{#if asked}<Sheet bind:open title={t('settings.downloaders.pluginTitle', { plugin: name })} placement="center" size="md" onclose={() => (asked = false)}>
