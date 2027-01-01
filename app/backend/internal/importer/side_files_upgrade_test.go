@@ -298,3 +298,77 @@ func TestByHandReplaceWithSameNameKeepsTheNewSideFile(t *testing.T) {
 		t.Fatalf("held %q", got)
 	}
 }
+
+// byHandMovie brings files in by hand for one movie slot.
+func byHandMovie(t *testing.T) (st *database.Store, loose string, bring func(dir, file string, size int, replace bool) importer.ByHandResult) {
+	t.Helper()
+	st, slotID := importer.MovieWorld(t)
+	watchSubtitles(t, st)
+	loose = t.TempDir()
+	im := &importer.Importer{Store: st, SavePath: loose}
+	return st, loose, func(dir, file string, size int, replace bool) importer.ByHandResult {
+		t.Helper()
+		src := filepath.Join(loose, dir, file)
+		writeSub(t, src, strings.Repeat("v", size))
+		res, err := im.ImportByHand(context.Background(), []importer.ByHandItem{{Path: src, SlotID: slotID, Replace: replace}}, domain.System)
+		if err != nil || len(res) != 1 || res[0].Outcome != "placed" {
+			t.Fatalf("import %+v %v", res, err)
+		}
+		return res[0]
+	}
+}
+
+// With no old subtitle in the way the shipped one is there when the import is
+// announced, so the search that follows sees it.
+func TestByHandReplaceHasTheSideFileWhenAnnounced(t *testing.T) {
+	for _, c := range []struct{ name, second string }{
+		{"new name", "Dune.Part.Two.2024.2160p.WEB-DL"},
+		{"same name, no old subtitle", "Dune.Part.Two.2024.1080p.WEB-DL"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			st, loose, bring := byHandMovie(t)
+			first := bring("first", "Dune.Part.Two.2024.1080p.WEB-DL.mkv", 4096, false)
+			writeSub(t, filepath.Join(loose, "second", c.second+".en.srt"), shippedSub)
+			dir := filepath.Dir(first.Target)
+			var there []bool
+			st.OnEvent(func(e domain.Event) {
+				if e.Kind != "import_done" {
+					return
+				}
+				found := false
+				paths, _ := filepath.Glob(filepath.Join(dir, "*.srt"))
+				for _, p := range paths {
+					b, _ := os.ReadFile(p)
+					found = found || string(b) == shippedSub
+				}
+				there = append(there, found)
+			})
+			bring("second", c.second+".mkv", 8192, true)
+			if !slices.Equal(there, []bool{true}) {
+				t.Fatalf("there when announced: %v", there)
+			}
+		})
+	}
+}
+
+// The video's ending may change while its subtitle's name stays.
+func TestByHandReplaceOfAnMp4WithAnMkvKeepsTheNewSideFile(t *testing.T) {
+	const name = "Dune.Part.Two.2024.1080p.WEB-DL"
+	st, loose, bring := byHandMovie(t)
+	first := bring("first", name+".mp4", 4096, false)
+	var lib string
+	if err := st.Read().QueryRow("SELECT lf.path FROM library_folders lf JOIN versions v ON v.library_folder_id = lf.id").Scan(&lib); err != nil {
+		t.Fatal(err)
+	}
+	sub := sidePath(first.Target)
+	subBeside(t, st, lib, sub, savedSub, "fetched", first.FileID)
+	writeSub(t, filepath.Join(loose, "second", name+".en.srt"), shippedSub)
+	second := bring("second", name+".mkv", 8192, true)
+	if second.Target == first.Target || sidePath(second.Target) != sub {
+		t.Fatalf("setup: %s, %s", first.Target, second.Target)
+	}
+	wantSub(t, sub, shippedSub)
+	if got := heldSubs(t, lib); got != savedSub {
+		t.Fatalf("held %q", got)
+	}
+}
