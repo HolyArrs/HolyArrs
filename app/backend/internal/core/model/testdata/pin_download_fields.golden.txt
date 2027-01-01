@@ -69,4 +69,5 @@ Link bool db="" json="link,omitempty"
 --
 Ratio *float64 db="" json="ratio,omitempty"
 Minutes *int db="" json="minutes,omitempty"
+IdleMinutes *int db="" json="idle_minutes,omitempty"
 DeleteFiles bool db="" json="delete_files,omitempty"
