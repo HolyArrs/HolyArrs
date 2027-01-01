@@ -291,10 +291,10 @@ func sourceNames(ctx context.Context, q database.Lister, ids []int64) (map[int64
 
 // dangerousDownloadOf says whether a Download of the Release failed for dangerous files,
 // also once it was closed with its removed Downloader.
-func dangerousDownloadOf(ctx context.Context, q database.Querier, releaseID int64) bool {
+func dangerousDownloadOf(ctx context.Context, q database.Querier, releaseID int64) (bool, error) {
 	var n int
-	_ = q.QueryRowContext(ctx, "SELECT count(*) FROM downloads WHERE release_id = ? AND state IN ('failed', 'cleaned') AND state_reason LIKE 'dangerous files%'", releaseID).Scan(&n)
-	return n > 0
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM downloads WHERE release_id = ? AND state IN ('failed', 'cleaned') AND state_reason LIKE 'dangerous files%'", releaseID).Scan(&n)
+	return n > 0, err
 }
 
 // dangerousPair is the hash and Release name of a Download that failed for dangerous files.
@@ -302,7 +302,7 @@ type dangerousPair struct{ hash, name string }
 
 // dangerousDownloads lists every Download that failed for dangerous files.
 func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error) {
-	rows, err := db.QueryContext(ctx, `SELECT lower(d.external_id), COALESCE(r.name, '') FROM downloads d LEFT JOIN releases r ON r.id = d.release_id
+	rows, err := db.QueryContext(ctx, `SELECT COALESCE(lower(d.external_id), ''), COALESCE(r.name, '') FROM downloads d LEFT JOIN releases r ON r.id = d.release_id
 		WHERE d.state IN ('failed', 'cleaned') AND d.state_reason LIKE 'dangerous files%'`)
 	if err != nil {
 		return nil, err
@@ -311,11 +311,12 @@ func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error
 	var out []dangerousPair
 	for rows.Next() {
 		var p dangerousPair
-		if rows.Scan(&p.hash, &p.name) == nil {
-			out = append(out, p)
+		if err := rows.Scan(&p.hash, &p.name); err != nil {
+			return nil, err
 		}
+		out = append(out, p)
 	}
-	return out, nil
+	return out, rows.Err()
 }
 
 // updateJudgedTx records a new verdict on a Release that is already stored:

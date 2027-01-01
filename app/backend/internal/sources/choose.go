@@ -161,7 +161,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	ch := Choice{ReleaseID: rel.ID, SlotID: slotID, Warnings: []string{}}
 	refused := RefusedByRules(rel) || TurnedDownFor(rel, slotID) || len(rel.MatchedSlotIDs) > 0 && !slices.Contains(rel.MatchedSlotIDs, slotID)
 	var overridden []string
-	if s.dangerousRel(ctx, rel) {
+	if bad, err := s.dangerousRel(ctx, rel); err != nil {
+		return Choice{}, err
+	} else if bad {
 		refused = true
 		overridden = append(overridden, dangerousWhy)
 	}
@@ -626,24 +628,21 @@ func listingHash(hash, link string) string {
 }
 
 // dangerousRel reports whether the Release is known to be a program, by its hash or name or by a failed download of it.
-func (s *Searcher) dangerousRel(ctx context.Context, rel domain.Release) bool {
+func (s *Searcher) dangerousRel(ctx context.Context, rel domain.Release) (bool, error) {
 	h := ""
 	if rel.InfoHash != nil {
 		h = *rel.InfoHash
 	}
-	if d := s.dangerousSeen(ctx); d.has(listingHash(h, rel.LinkRef), rel.Name) {
-		return true
+	if d, err := s.dangerousSeen(ctx); err != nil || d.has(listingHash(h, rel.LinkRef), rel.Name) {
+		return err == nil, err
 	}
 	return dangerousDownloadOf(ctx, s.Store.Read(), rel.ID)
 }
 
-// dangerousSeen collects every hash and name whose download failed for dangerous files.
-func (s *Searcher) dangerousSeen(ctx context.Context) dangerousRels {
+// dangerousSeen collects every hash and name whose download failed for dangerous files; after an error nothing may be picked.
+func (s *Searcher) dangerousSeen(ctx context.Context) (dangerousRels, error) {
 	d := dangerousRels{hashes: map[string]bool{}, names: map[string]bool{}}
 	pairs, err := dangerousDownloads(ctx, s.Store.Read())
-	if err != nil {
-		return d
-	}
 	for _, p := range pairs {
 		if releasename.ValidInfoHash(p.hash) {
 			d.hashes[p.hash] = true
@@ -652,7 +651,7 @@ func (s *Searcher) dangerousSeen(ctx context.Context) dangerousRels {
 			d.names[p.name] = true
 		}
 	}
-	return d
+	return d, err
 }
 
 // unprotectedSlots returns the matched Slots that can take a pick and have no protected copy.
@@ -719,7 +718,9 @@ func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []i
 	if RefusedByRules(rel) {
 		overridden = failReasons(rel)
 	}
-	if s.dangerousRel(ctx, rel) {
+	if bad, err := s.dangerousRel(ctx, rel); err != nil {
+		return Choice{}, err
+	} else if bad {
 		overridden = append(overridden, dangerousWhy)
 	}
 	if why := s.handLimit(ctx, rel); why != "" {

@@ -70,25 +70,53 @@ func (s *Searcher) turnedDown(ctx context.Context, slotID int64) ([]string, erro
 	return mediafiles.TurnedDownKeys(names[slotID]), err
 }
 
-// turnedDownFor answers turnedDown for the Slots of one search. All of them
+// turnedDownLists answers turnedDown for the Slots of one search. All of them
 // are read together the first time one is asked for, so a search that matches
 // nothing reads nothing. A Slot not named, or a failed read, is asked alone.
-func (s *Searcher) turnedDownFor(ctx context.Context, slotIDs []int64) func(int64) []string {
-	var turned map[int64][]string
-	return func(slotID int64) []string {
-		if turned == nil {
-			turned = make(map[int64][]string, len(slotIDs))
-			if names, err := turnedDownNames(ctx, s.Store.Read(), slotIDs); err == nil {
-				for _, id := range slotIDs {
-					turned[id] = mediafiles.TurnedDownKeys(names[id])
-				}
+// When that fails too, err says so and the search must pick nothing.
+type turnedDownLists struct {
+	read    func(slotIDs []int64) (map[int64][]string, error)
+	slotIDs []int64
+	bySlot  map[int64][]string
+	err     error
+}
+
+func (s *Searcher) turnedDownFor(ctx context.Context, slotIDs []int64) *turnedDownLists {
+	return &turnedDownLists{slotIDs: slotIDs, read: func(ids []int64) (map[int64][]string, error) {
+		return turnedDownNames(ctx, s.Store.Read(), ids)
+	}}
+}
+
+// of lists the names and info hashes turned down for the Slot.
+func (l *turnedDownLists) of(slotID int64) []string {
+	if l.bySlot == nil {
+		l.bySlot = make(map[int64][]string, len(l.slotIDs))
+		if names, err := l.read(l.slotIDs); err == nil {
+			for _, id := range l.slotIDs {
+				l.bySlot[id] = mediafiles.TurnedDownKeys(names[id])
 			}
 		}
-		l, ok := turned[slotID]
-		if !ok {
-			l, _ = s.turnedDown(ctx, slotID)
-			turned[slotID] = l
-		}
-		return l
 	}
+	keys, ok := l.bySlot[slotID]
+	if !ok && l.err == nil {
+		names, err := l.read([]int64{slotID})
+		if err != nil {
+			l.err = err
+			return nil
+		}
+		keys = mediafiles.TurnedDownKeys(names[slotID])
+		l.bySlot[slotID] = keys
+	}
+	return keys
+}
+
+// slotIDs lists the Slots of the album's tracks.
+func (set albumSet) slotIDs() []int64 {
+	ids := make([]int64, 0, len(set.tracks))
+	for i := range set.tracks {
+		if set.tracks[i].sl != nil {
+			ids = append(ids, set.tracks[i].sl.ID)
+		}
+	}
+	return ids
 }
