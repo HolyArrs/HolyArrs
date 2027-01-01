@@ -67,6 +67,8 @@ var (
 	// sideNum is the number in front of a title that numberOf does not read,
 	// such as the vinyl side and track in "B05 Pimpf".
 	sideNum = regexp.MustCompile(`^[A-Za-z]?\d{1,3}\s*[-._]?\s*`)
+	// trackNum is a track number in a folded name, a year before it or not.
+	trackNum = regexp.MustCompile(`^(?:(?:19|20)\d\d)?\d{1,3}`)
 	// andSign reads "&" and "+" as "and": MusicBrainz writes "The Sun and the
 	// Rainfall" where the file says "The Sun & The Rainfall", or the other way.
 	andSign = strings.NewReplacer("&", " and ", "+", " and ")
@@ -156,6 +158,33 @@ func numberOf(base string, discs int) (disc, num int) {
 	return 0, num
 }
 
+// afterNumber reads a name laid out as album, number, title whatever stands
+// between them ("Album - 10 Title", "album-10-title"): the title is the
+// longest track name that starts what follows the number.
+func (t AlbumTarget) afterNumber(base string, disc int) (*Track, []*Track) {
+	_, rest, ok := strings.Cut(foldAnd(base), foldAnd(t.Album))
+	num := trackNum.FindString(rest)
+	if !ok || num == "" {
+		return nil, nil
+	}
+	var hits []*Track
+	long := 0
+	for i := range t.Tracks {
+		n := foldAnd(t.Tracks[i].Name)
+		if len(n) < 3 || len(n) < long || disc != 0 && t.Tracks[i].Disc != disc || !strings.HasPrefix(rest[len(num):], n) {
+			continue
+		}
+		if len(n) > long {
+			hits, long = nil, len(n)
+		}
+		hits = append(hits, &t.Tracks[i])
+	}
+	if len(hits) == 1 {
+		return hits[0], nil
+	}
+	return nil, hits
+}
+
 // PlanTracks turns candidate files into copy steps for an album.
 func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 	discs := 1
@@ -210,6 +239,11 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		}
 		if first == nil {
 			return nil, nil
+		}
+		if albumNamed(first.Name) {
+			if h, s := t.afterNumber(base, disc); h != nil || s != nil {
+				return h, s
+			}
 		}
 		// A name that stands before the number is not the title when one follows.
 		if m := midNum.FindStringIndex(base); m != nil && holds(base[:m[0]], first.Name) {

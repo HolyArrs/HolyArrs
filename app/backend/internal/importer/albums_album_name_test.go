@@ -111,3 +111,35 @@ func TestByFileNameKnowsTheArtist(t *testing.T) {
 		t.Fatalf("%v %+v", ok, tr)
 	}
 }
+
+// The album and the number may stand any way before the title.
+func TestPlanTracksAlbumNumberTitleForms(t *testing.T) {
+	at := AlbumTarget{LibraryPath: "/lib", ArtistFolder: "A", Artist: "Lab Band", Album: "Harbor Lights", Tracks: []Track{
+		{ItemID: 1, Disc: 1, Number: 1, Name: "Harbor Lights", SlotID: 1, Wanted: true},
+		{ItemID: 2, Disc: 1, Number: 2, Name: "Love", SlotID: 2, Wanted: true},
+		{ItemID: 3, Disc: 2, Number: 1, Name: "Love Song", SlotID: 3, Wanted: true},
+	}}
+	for _, c := range []struct {
+		file string
+		slot int64
+	}{
+		{"Lab Band - Harbor Lights - 07 Love Song", 3},
+		{"Lab_Band_-_Harbor_Lights_-_07_-_Love_Song", 3},
+		{"lab_band-harbor_lights-07-love_song", 3},
+		{"Harbor Lights 07 Love Song", 3},
+		{"Lab Band - Harbor Lights (2005) - 07 Love Song (Remastered)", 3},
+		{"Lab_Band_-_Harbor_Lights_-_01_-_Harbor_Lights", 1},
+		// A year or more words after the album name are no track number.
+		{"Lab Band - Harbor Lights (2011 Love Remaster)", 1},
+		{"Lab Band - Harbor Lights (24 Bit Love Mix)", 1},
+	} {
+		s := PlanTracks([]Candidate{{Path: "/dl/" + c.file + ".flac", Size: 1}}, at)[0]
+		var got int64
+		if s.Method == "hardlink" {
+			got = s.TargetSlotIDs[0]
+		}
+		if got != c.slot {
+			t.Errorf("%s: slot %d, want %d (%v)", c.file, got, c.slot, s.Why)
+		}
+	}
+}
