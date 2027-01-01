@@ -18,7 +18,7 @@ const homeArrivalsMoreReads = 5
 // whole read and leaves too few new titles for the row, it reads on through
 // the files since cut, so a first copy from before the batch still shows.
 func homeFirstArrivals(ctx context.Context, db *sql.DB, where string, args []any, cut string) ([]homeArrivalRow, error) {
-	batch, err := homeArrivalsRows(ctx, db, where, args)
+	batch, titlesFirst, err := homeArrivalsFirstBatch(ctx, db, where, args)
 	if err != nil {
 		return nil, err
 	}
@@ -26,10 +26,11 @@ func homeFirstArrivals(ctx context.Context, db *sql.DB, where string, args []any
 	sure := map[int64]bool{}
 	for read := 1; ; read++ {
 		// Nothing unread arrived after the last file read, so titles from after
-		// it are sure of their place.
-		last, more := cut, false
+		// it are sure of their place. Capture the keyset cursor before redating
+		// mutates batch[i].At.
+		last, lastSlotID, more := cut, int64(0), false
 		if len(batch) == homeArrivalsLimit && batch[len(batch)-1].At > cut {
-			last, more = batch[len(batch)-1].At, true
+			last, lastSlotID, more = batch[len(batch)-1].At, batch[len(batch)-1].SlotID, true
 		}
 		moved, err := homeRedateBetterCopies(ctx, db, batch)
 		if err != nil {
@@ -45,8 +46,14 @@ func homeFirstArrivals(ctx context.Context, db *sql.DB, where string, args []any
 		if !more || !moved || len(sure) >= homeCardsMax || read > homeArrivalsMoreReads {
 			break
 		}
-		next := append(append([]any{cut}, args...), read*homeArrivalsLimit)
-		if batch, err = scanHomeArrivalRows(ctx, db, homeArrivalsFilesSQL(where, true)+" OFFSET ?", next...); err != nil {
+		nextArgs := make([]any, 0, 4+len(args))
+		nextArgs = append(nextArgs, cut, last, last, lastSlotID)
+		nextArgs = append(nextArgs, args...)
+		q := homeArrivalsFilesAfterSQL(where)
+		if titlesFirst {
+			q = homeArrivalsTitlesAfterSQL(where)
+		}
+		if batch, err = scanHomeArrivalRows(ctx, db, q, nextArgs...); err != nil {
 			return nil, err
 		}
 	}

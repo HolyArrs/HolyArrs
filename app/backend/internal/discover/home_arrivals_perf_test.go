@@ -82,6 +82,21 @@ func TestHomeArrivalsQueryPlans(t *testing.T) {
 		t.Errorf("titles-first fallback plan unexpected: %s", kidPlan)
 	}
 
+	filesAfterPlan := explainPlan(t, db, homeArrivalsFilesAfterSQL(allWhere), append([]any{"2026-01-01T00:00:00Z", "2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z", int64(9999)}, allArgs...)...)
+	for _, want := range []string{"COVERING INDEX files_added_at", "INDEX slots_file (file_id=?)", "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"} {
+		if !strings.Contains(filesAfterPlan, want) {
+			t.Errorf("files-after keyset plan lacks %q: %s", want, filesAfterPlan)
+		}
+	}
+	if strings.Contains(filesAfterPlan, "USE TEMP B-TREE FOR ORDER BY") {
+		t.Errorf("files-after keyset plan did a full sort instead of using files_added_at: %s", filesAfterPlan)
+	}
+
+	titlesAfterPlan := explainPlan(t, db, homeArrivalsTitlesAfterSQL(kidWhere), append([]any{"2026-01-01T00:00:00Z", "2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z", int64(9999)}, kidArgs...)...)
+	if !strings.Contains(titlesAfterPlan, "INDEX titles_kind") || strings.Contains(titlesAfterPlan, "files_added_at") {
+		t.Errorf("titles-after keyset plan unexpected: %s", titlesAfterPlan)
+	}
+
 	statsWithKindPlan := explainPlan(t, db, `SELECT t.kind, t.id, f.size, f.media_info
 		FROM files f JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
 		WHERE f.state = 'present' AND f.role = 'main' AND t.state != 'removed' AND t.kind IN (?,?,?)`,
@@ -328,5 +343,46 @@ func TestHomeArrivalsPlanParityAndEdgeCases(t *testing.T) {
 
 		allWhere, allArgs := homeWhere([]string{"movie", "show", "artist"}, metadata.View{})
 		assertArrivalsParity(t, s.Read(), "mass_tie", allWhere, allArgs, homeArrivalsLimit)
+	})
+
+	t.Run("keyset_pagination_ties_and_narrow_view", func(t *testing.T) {
+		t.Parallel()
+		s, err := database.Open(t.TempDir(), database.Options{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = s.Close() })
+		// 2100 present files with identical added_at so page 2 splits a timestamp tie.
+		seedArrivalsBenchDB(t, s, 0, 21, 100, 0, 0, true)
+		db := s.Read()
+		allWhere, allArgs := homeWhere([]string{"movie", "show", "artist"}, metadata.View{})
+		p1, titlesFirst, err := homeArrivalsFirstBatch(ctx, db, allWhere, allArgs)
+		if err != nil || len(p1) != homeArrivalsLimit {
+			t.Fatalf("page 1: len=%d err=%v", len(p1), err)
+		}
+		if titlesFirst {
+			t.Fatalf("expected files-first on wide view")
+		}
+		last := p1[len(p1)-1]
+		cut := "2025-12-01T00:00:00Z"
+		p2Args := append([]any{cut, last.At, last.At, last.SlotID}, allArgs...)
+		p2, err := scanHomeArrivalRows(ctx, db, homeArrivalsFilesAfterSQL(allWhere), p2Args...)
+		if err != nil {
+			t.Fatalf("page 2: %v", err)
+		}
+		seen := make(map[int64]bool, len(p1)+len(p2))
+		for _, r := range p1 {
+			seen[r.SlotID] = true
+		}
+		for _, r := range p2 {
+			if seen[r.SlotID] {
+				t.Fatalf("duplicate slot %d across keyset boundary", r.SlotID)
+			}
+			seen[r.SlotID] = true
+		}
+		// seedArrivalsBenchDB marks sh=0, ep=2 as 'replaced', leaving 2099 present rows.
+		if len(p1)+len(p2) != 2099 {
+			t.Fatalf("got %d total rows across keyset pages, want 2099", len(p1)+len(p2))
+		}
 	})
 }
