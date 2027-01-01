@@ -225,6 +225,52 @@ test('Requests reads news older than the 30 the page loads', async () => {
 	await expect.poll(unread).toBe(0);
 });
 
+test('the menu counts open reports with waiting requests, and follows them live', async () => {
+	const mine = await api(member);
+	const staff = await api(own);
+	const { waiting, reports_open: before } = (await (await staff('GET', '/messages')).json()) as { waiting: number; reports_open: number };
+	const words = (reports: number) => [waiting && `${waiting} waiting`, reports && `${reports} open report${reports === 1 ? '' : 's'}`].filter(Boolean).join(', ');
+	const name = (reports: number) => ['Requests', words(reports)].filter(Boolean).join(', ');
+	await own.setViewportSize({ width: 1280, height: 900 });
+	await own.goto('/');
+	const row = own.locator('#sidebar').getByRole('link', { name: /^Requests/ });
+	await expect(row).toHaveAccessibleName(name(before));
+
+	// A new report arrives while the page is open.
+	const made = await mine('POST', '/reports', { title_id: titleId, kind: 'subtitles' }); // External API path
+	expect(made.status(), await made.text()).toBe(201);
+	const { report } = (await made.json()) as { report: { id: number } };
+	await expect(row).toHaveAccessibleName(name(before + 1));
+	await expect(row.locator('.count')).toHaveText(String(waiting + before + 1));
+	await expect(row.locator('.count')).toHaveAttribute('title', words(before + 1));
+
+	// Folded, the row's tooltip says the same.
+	await own.getByRole('button', { name: 'Hide sidebar' }).click();
+	await row.hover();
+	await expect(own.locator('.tip')).toHaveText(name(before + 1));
+	await own.getByRole('button', { name: 'Show sidebar' }).first().click();
+
+	// On a phone: the same row in Manage, and a line for what lit its dot.
+	await own.setViewportSize(phone);
+	await own.locator('nav.tabbar').getByRole('button', { name: /^Manage/ }).click();
+	const manage = own.getByRole('dialog', { name: 'Manage' });
+	await expect(manage.getByRole('link', { name: name(before + 1), exact: true })).toBeVisible();
+	const line = manage.getByRole('link', { name: `Open reports: ${before + 1}` });
+	await expect(line).toHaveAttribute('href', /\/requests\/reports$/);
+	await noSidewaysScroll(own);
+
+	// Fixed, then opened again, then fixed: the number follows each time.
+	const inSheet = manage.getByRole('link', { name: /^Requests(,|$)/ });
+	const answer = async (what: 'fix' | 'reopen') => expect((await staff('POST', `/reports/${report.id}/${what}`)).ok()).toBe(true); // External API path
+	await answer('fix');
+	await expect(inSheet).toHaveAccessibleName(name(before));
+	await answer('reopen');
+	await expect(inSheet).toHaveAccessibleName(name(before + 1));
+	await answer('fix');
+	await expect(inSheet).toHaveAccessibleName(name(before));
+	if (!before) await expect(line).toHaveCount(0);
+});
+
 test.afterAll(async () => {
 	await own?.context().close();
 	await member?.context().close();

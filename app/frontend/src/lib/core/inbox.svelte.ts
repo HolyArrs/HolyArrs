@@ -6,6 +6,9 @@ import type { AppMessage } from './types.ts';
 // Reactive so every badge updates from one place.
 export const inbox = $state<{ unread: number; waiting: number; reports: number; messages: AppMessage[] }>({ unread: 0, waiting: 0, reports: 0, messages: [] });
 
+/** A live "event" about a report: made, marked fixed or opened again. */
+export const isReportEvent = (x: unknown): boolean => /^report_/.test((x as { Kind?: string } | null)?.Kind ?? '');
+
 let reads = 0;
 
 /** Marks messages read on the server, so every device knows: the ones named, or all of them. */

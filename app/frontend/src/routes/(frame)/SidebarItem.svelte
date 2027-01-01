@@ -5,7 +5,7 @@
 	import Popover from '#lib/ui/Popover.svelte';
 	import type { Snippet } from 'svelte';
 
-	// One sidebar row. Collapsed, the label fades out but stays the accessible name, and a tooltip shows it on hover or focus.
+	// One sidebar row. Collapsed, the label fades out but stays the accessible name, and a tooltip shows it on hover or focus, with what the number counts.
 	let {
 		href,
 		label,
@@ -60,7 +60,8 @@
 		clearTimeout(timer);
 		tip = null;
 	}
-	const name = $derived((badge > 0 ? `${label}, ${badgeLabel ?? badge}` : label) + (dot ? t('frame.sidebar.needsAttentionComma') : ''));
+	const counted = $derived(badge > 0 ? `${label}, ${badgeLabel ?? badge}` : label);
+	const name = $derived(counted + (dot ? t('frame.sidebar.needsAttentionComma') : ''));
 </script>
 
 {#snippet body()}
@@ -71,7 +72,7 @@
 	<span class="label">{label}</span>
 	{#if kbd}<kbd class="label" aria-hidden="true">{kbd}</kbd>{/if}
 	{#if dot && !(badge > 0) && !dotButton}<span class="flag" class:bad={dot === 'bad'} title={t('frame.sidebar.needsAttention')} aria-hidden="true" data-testid="nav-flag"></span>{/if}
-	{#if badge > 0}<b class="count" aria-hidden="true" data-testid={badgeTestid}>{badge > 99 ? '99+' : badge}</b>{/if}
+	{#if badge > 0}<b class="count" title={collapsed ? undefined : badgeLabel} aria-hidden="true" data-testid={badgeTestid}>{badge > 99 ? '99+' : badge}</b>{/if}
 {/snippet}
 {#if href}
 	<a bind:this={rowEl} class="ui-sbi" class:current {href} aria-current={current ? 'page' : undefined} aria-label={collapsed || badge > 0 || dot ? name : undefined} data-testid={testid} {onclick} onpointerenter={show} onpointerleave={hide} onfocus={show} onblur={hide} use:press={'row'}>{@render body()}</a>
@@ -86,7 +87,7 @@
 		</Popover>
 	</span>
 {/if}
-{#if tip}<span class="tip" role="presentation" style="left: {tip.x}px; top: {tip.y}px">{label}</span>{/if}
+{#if tip}<span class="tip" role="presentation" style="left: {tip.x}px; top: {tip.y}px">{counted}</span>{/if}
 
 <style>
 	.ui-sbi {

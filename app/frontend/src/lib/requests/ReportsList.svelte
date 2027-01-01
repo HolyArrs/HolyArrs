@@ -22,7 +22,7 @@
 	import { live } from '#lib/core/live.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
-	import { refreshInbox } from '../core/inbox.svelte.ts';
+	import { isReportEvent, refreshInbox } from '../core/inbox.svelte.ts';
 	import { ago, dateTime } from '#lib/core/format.ts';
 	import type { SearchView } from '#lib/core/types.ts';
 
@@ -62,7 +62,7 @@
 		void load();
 		const offs = [
 			live.on('event', (x) => {
-				if (/^report_/.test((x as { Kind?: string })?.Kind ?? '')) void load();
+				if (isReportEvent(x)) void load();
 			}),
 			live.on('resync', () => void load())
 		];

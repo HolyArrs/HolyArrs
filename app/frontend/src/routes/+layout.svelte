@@ -31,7 +31,7 @@
 	import { alertsPanel, toasts } from '#lib/core/toasts.svelte.ts';
 	import { sections as settingsPages, grouped as settingsGrouped, visible as settingsVisible, groupPath as settingsGroupPath, sectionFor as settingsSectionFor } from '#lib/core/settings.ts';
 	import { decisionPins, feedPins, startBellFeeds } from './(frame)/bell-feeds.svelte.ts';
-	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
+	import { inbox, isReportEvent, refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { partsNow, refreshParts, offPartName } from '#lib/mediafiles/index.ts';
 	import { settingsNow, isBroken, pageState, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
 	import { playbackSources, forgetPlaybackSources, refreshPlaybackSources } from '#lib/mediaservers/index.ts';
@@ -136,6 +136,7 @@
 			off: (href) => !!offPartName(partsNow.answer, href),
 			kinds,
 			waitingAsks: inbox.waiting,
+			openReports: inbox.reports,
 			decisions: decisions.count,
 			active: activeDownloads,
 			unread: inbox.unread,
@@ -354,10 +355,11 @@
 
 	let moreOpen = $state(false);
 	const manager = $derived(allowed('manage'));
+	const inboxOn = $derived(session.s.state === 'signed_in' && allowed('wishlist') && !offPartName(partsNow.answer, '/requests'));
 	// What lights the red dot, from one list: the phone Manage tab counts everything, the Settings row only its own items. Tapping the dot shows the same lines.
 	const settingsItems = $derived(settingsOn ? (settingsNow.answer?.items ?? []) : []);
-	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inbox.waiting, unseen: toasts.unseen(), manager }));
-	const settingsReasons = $derived(dotReasons({ settings: settingsItems, decisions: 0, waiting: 0, unseen: 0, manager: true }));
+	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inboxOn ? inbox.waiting : 0, reports: inboxOn ? inbox.reports : 0, unseen: toasts.unseen(), manager }));
+	const settingsReasons = $derived(dotReasons({ settings: settingsItems, decisions: 0, waiting: 0, reports: 0, unseen: 0, manager: true }));
 	const tabs = $derived.by<Tab[]>(() => {
 		const list: Tab[] = [];
 		const add = (href: string, label: string, icon: Tab['icon']) => list.push({ href: to(href), label, icon, current: href === '/' ? path === '/' : path === href || path.startsWith(href + '/') });
@@ -515,15 +517,14 @@
 		return pollVisible(refreshParts, 60_000);
 	});
 
-	// Requests counts: asks waiting for people who approve, else unread messages. A derived flag, so the Parts answer arriving does not ask a second time.
-	const inboxOn = $derived(session.s.state === 'signed_in' && allowed('wishlist') && !offPartName(partsNow.answer, '/requests'));
+	// Requests counts: asks waiting for people who approve, else unread messages, and open reports for people who answer them. A derived flag, so the Parts answer arriving does not ask a second time.
 	$effect(() => {
 		if (!inboxOn) return;
 		void refreshInbox();
 		// Removing many sends one message each: read once when they stop.
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		const soon = () => (clearTimeout(timer), (timer = setTimeout(() => void refreshInbox(), 400)));
-		const offs = [live.on('ask', soon), live.on('ask_removed', soon)];
+		const offs = [live.on('ask', soon), live.on('ask_removed', soon), live.on('event', (x) => isReportEvent(x) && soon())];
 		const stop = pollVisible(refreshInbox, 60_000);
 		return () => (offs.forEach((off) => off()), clearTimeout(timer), stop());
 	});

@@ -22,6 +22,8 @@ You should see it under **Requests > Reports**. You can report a whole title, a 
 
 The owner and admins see every report. Members see only their own.
 
+Open reports count in the number on **Requests** in the menu, together with waiting requests. Point at the number to see how many of each. It drops when a report is marked fixed. A report on a title you deleted counts until you mark it fixed.
+
 1. Open **Requests > Reports** and open the report.
 2. Fix the file, for example by swapping in a better copy.
 3. Press **Mark fixed** and add a note. The reporter sees it.
