@@ -3,6 +3,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
+	import YouTubeLink from '#lib/ui/YouTubeLink.svelte';
 	import { sized } from '../core/tmdb-image.ts';
 	import { claimPlayer, pickTrailer, type Video } from '../core/trailer/trailer.ts';
 	import { missReason, trailerSources, videoReason, type TrailerSource } from '../core/trailer/autoplay.svelte.ts';
@@ -70,15 +71,19 @@
 </script>
 
 {#snippet card(v: Video, i: number)}
-	<button type="button" class="tcard" onclick={(e) => play(v, e)} aria-busy={busy === v.key || undefined} aria-label={t('discover.titleTrailers.play', { v: named(v) })}>
-		<span class="pic">
-			{#if !coverOf(v, i) || coverState[v.key] !== 'ok'}<ArtPlaceholder name={!coverOf(v, i) || coverState[v.key] === 'bad' ? named(v) : ''} shape="wide" loading={!!coverOf(v, i) && !coverState[v.key]} />{/if}
-			{#if coverOf(v, i) && coverState[v.key] !== 'bad'}<img src={coverOf(v, i)} alt="" loading="lazy" decoding="async" onload={() => (coverState[v.key] = 'ok')} onerror={() => (noCover[v.key] ? (coverState[v.key] = 'bad') : (noCover[v.key] = true))} />{/if}
-			<span class="glyph" aria-hidden="true"><Icon name="play" size={14} /></span>
-		</span>
-		<span class="tname">{named(v)}</span>
-		<span class="xs muted">{sub(v)}</span>
-	</button>
+	<div class="tc">
+		<button type="button" class="tcard" onclick={(e) => play(v, e)} aria-busy={busy === v.key || undefined} aria-label={t('discover.titleTrailers.play', { v: named(v) })}>
+			<span class="pic">
+				{#if !coverOf(v, i) || coverState[v.key] !== 'ok'}<ArtPlaceholder name={!coverOf(v, i) || coverState[v.key] === 'bad' ? named(v) : ''} shape="wide" loading={!!coverOf(v, i) && !coverState[v.key]} />{/if}
+				{#if coverOf(v, i) && coverState[v.key] !== 'bad'}<img src={coverOf(v, i)} alt="" loading="lazy" decoding="async" onload={() => (coverState[v.key] = 'ok')} onerror={() => (noCover[v.key] ? (coverState[v.key] = 'bad') : (noCover[v.key] = true))} />{/if}
+				<span class="glyph" aria-hidden="true"><Icon name="play" size={14} /></span>
+			</span>
+			<span class="tname">{named(v)}</span>
+			<span class="xs muted">{sub(v)}</span>
+		</button>
+		<!-- Under the card, not over its picture: on a phone it would cover the middle, where people tap to play. -->
+		<YouTubeLink videoKey={v.key} name={named(v)} />
+	</div>
 {/snippet}
 
 {#if list.length}
@@ -91,7 +96,8 @@
 
 <style>
 	.trailers { min-width: 0; }
-	.tcard { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+	.tc { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+	.tcard { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
 	.pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 5px; border-radius: calc(9px * var(--radius-scale, 1)); overflow: hidden; background: var(--surface-2); }
 	.pic img { position: relative; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
 	.tcard:hover img { transform: scale(1.04); }

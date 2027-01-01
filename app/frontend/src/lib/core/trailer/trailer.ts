@@ -64,6 +64,11 @@ export function embedUrl(key: string, origin?: string, repeat = false): string {
 	return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?${q}`;
 }
 
+// The video's own page on YouTube; empty for a key that is not a video id, so no odd address is ever linked.
+export function watchUrl(key: string | null | undefined): string {
+	return youTubeKey.test(key ?? '') ? `https://www.youtube.com/watch?v=${key}` : '';
+}
+
 export function playingWord(kind: 'movie' | 'show' | 'artist', what?: string): string {
 	if (kind === 'artist') return t('core.trailer.musicVideo');
 	return what || t('core.trailer.trailer');

@@ -54,7 +54,7 @@ HolyArrs hides titles on the server, so every screen and app gets the same answe
 | Explore and add searches | Allowed titles only; a title with no rating found stays hidden |
 | A TMDB title page above the limit | "This title is rated above what this account may see." |
 | People pages, movie series | Allowed movies only |
-| Trailers | Never play on their own |
+| Trailers | Never play on their own, and have no link to YouTube |
 | Searches and Explore loads | 240 a minute |
 
 Asking above the limit is refused with their own limit named, for example "This account can ask only for titles rated up to PG." Music asks are refused too.

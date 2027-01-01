@@ -2,6 +2,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
+	import YouTubeLink from '#lib/ui/YouTubeLink.svelte';
 	import { api } from '../core/api.ts';
 	import { claimPlayer } from '../core/trailer/trailer.ts';
 	import { openTheater } from '../core/trailer/theater.svelte.ts';
@@ -68,15 +69,18 @@
 	<div class="videos" data-testid="artist-videos">
 		<Shelf title={t('music.musicVideos')} anchor="artist-videos" item="260px" placeholder="wide" whole>
 			{#each list as v (v.id)}
-				<button type="button" class="vcard" onclick={(e) => play(v, e)} onpointerenter={() => void stream(v.id)} onfocus={() => void stream(v.id)} aria-busy={busy === v.id || undefined} aria-label={t('music.play', { name: named(v) })}>
-					<span class="pic">
-						{#if coverOf(v)}<img src={coverOf(v)} alt="" loading="lazy" decoding="async" onerror={() => (noCover[v.id] = true)} />{/if}
-						<span class="glyph" aria-hidden="true"><Icon name="play" size={14} /></span>
-						{#if v.duration}<span class="len">{length(v.duration)}</span>{/if}
-					</span>
-					<span class="vname">{named(v)}</span>
-					<span class="xs muted">{t('music.musicVideo2')}</span>
-				</button>
+				<div class="vc">
+					<button type="button" class="vcard" onclick={(e) => play(v, e)} onpointerenter={() => void stream(v.id)} onfocus={() => void stream(v.id)} aria-busy={busy === v.id || undefined} aria-label={t('music.play', { name: named(v) })}>
+						<span class="pic">
+							{#if coverOf(v)}<img src={coverOf(v)} alt="" loading="lazy" decoding="async" onerror={() => (noCover[v.id] = true)} />{/if}
+							<span class="glyph" aria-hidden="true"><Icon name="play" size={14} /></span>
+							{#if v.duration}<span class="len">{length(v.duration)}</span>{/if}
+						</span>
+						<span class="vname">{named(v)}</span>
+						<span class="xs muted">{t('music.musicVideo2')}</span>
+					</button>
+					<YouTubeLink videoKey={v.id} name={named(v)} />
+				</div>
 			{/each}
 		</Shelf>
 	</div>
@@ -84,7 +88,8 @@
 
 <style>
 	.videos { min-width: 0; }
-	.vcard { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+	.vc { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+	.vcard { display: flex; flex-direction: column; gap: 3px; width: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
 	.pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 5px; border-radius: calc(9px * var(--radius-scale, 1)); overflow: hidden; background: var(--surface-2); }
 	.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
 	.vcard:hover img { transform: scale(1.04); }
