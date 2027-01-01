@@ -714,11 +714,11 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 					a.Unknown = append(a.Unknown, f.Path+": "+f.Why)
 					continue
 				}
-				var exists, linked int // linked: the track has it already, as a deleted artist's kept files do
-				if err := tx.QueryRow("SELECT count(*), COALESCE(sum(id = (SELECT file_id FROM slots WHERE id = ?)), 0) FROM files WHERE version_id = ? AND relative_path = ? AND state != 'gone'", f.slot, v.ID, f.Path).Scan(&exists, &linked); err != nil {
+				rec, err := mediafiles.RecordedTrackTx(ctx, tx, f.slot, v.ID, f.Path)
+				if err != nil {
 					return err
 				}
-				if adopted += linked; exists > 0 {
+				if adopted += rec.Linked; rec.Known && rec.Open == 0 {
 					continue
 				}
 				ext := strings.ToLower(path.Ext(f.Path))
@@ -730,7 +730,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 				file := &mediafiles.File{SlotIDs: []int64{f.slot}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(),
 					Quality: mediafiles.Quality{Source: strings.TrimPrefix(ext, ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 					ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}
-				fileID, err := mediafiles.InsertFoundTx(ctx, tx, lf.ID, file, by)
+				fileID, err := mediafiles.RecordTrackTx(ctx, tx, lf.ID, rec.Open, file, by)
 				if err != nil {
 					return err
 				}
