@@ -51,9 +51,12 @@ func (m *mp4) walk(pos, stop int64, fn func(kind string, body, end int64) bool) 
 }
 
 // raw reads [pos, end) when it is small.
-func (m *mp4) raw(pos, end int64) ([]byte, bool) {
+func (m *mp4) raw(pos, end int64) ([]byte, bool) { return m.read(pos, end, maxValueBytes*4) }
+
+// read reads [pos, end) when it is at most limit bytes.
+func (m *mp4) read(pos, end, limit int64) ([]byte, bool) {
 	n := end - pos
-	if n < 0 || n > maxValueBytes*4 {
+	if n < 0 || n > limit {
 		return nil, false
 	}
 	if _, err := m.r.Seek(pos, io.SeekStart); err != nil {
@@ -90,8 +93,17 @@ func (m *mp4) movie(fn func(kind string, body, end int64)) {
 func readMP4(r io.ReadSeeker) (Tags, error) {
 	var t Tags
 	m := &mp4{r: r}
-	var meta func(body, end int64)
-	meta = func(body, end int64) {
+	m.lists(nil, func(keys []string, body, end int64) { m.ilst(&t, keys, body, end) })
+	if t.Empty() {
+		return t, ErrNoTags
+	}
+	return t, nil
+}
+
+// lists calls ilst for every tag list of the movie box, with the names its
+// keys box gives, and other for the boxes beside and around them.
+func (m *mp4) lists(other func(kind string, body, end int64), ilst func(keys []string, body, end int64)) {
+	meta := func(body, end int64) {
 		// A meta box is a full box (4 bytes of version and flags), but
 		// QuickTime files may leave them out: then a box header starts there.
 		if b, ok := m.raw(body, body+8); ok && string(b[4:8]) != "hdlr" {
@@ -103,7 +115,7 @@ func readMP4(r io.ReadSeeker) (Tags, error) {
 			case "keys":
 				keys = m.keys(body, end)
 			case "ilst":
-				m.ilst(&t, keys, body, end)
+				ilst(keys, body, end)
 			}
 			return false
 		})
@@ -116,15 +128,17 @@ func readMP4(r io.ReadSeeker) (Tags, error) {
 			m.walk(body, end, func(kind string, body, end int64) bool {
 				if kind == "meta" {
 					meta(body, end)
+				} else if other != nil {
+					other(kind, body, end)
 				}
 				return false
 			})
+		default:
+			if other != nil {
+				other(kind, body, end)
+			}
 		}
 	})
-	if t.Empty() {
-		return t, ErrNoTags
-	}
-	return t, nil
 }
 
 // keys reads the names of a QuickTime keys box; item n of ilst is keys[n-1].
@@ -153,15 +167,19 @@ var mp4Names = map[string]string{
 	"musicbrainz track id": "MUSICBRAINZ_TRACKID",
 }
 
-// ilst reads the items of an ilst box.
-func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
+// items calls fn for each value of an ilst box, with its item's name and where
+// it lies. more is set for the values of an item after its first.
+func (m *mp4) items(keys []string, body, end int64, fn func(name string, typ byte, body, end int64, more bool)) {
 	m.walk(body, end, func(kind string, body, end int64) bool {
 		name := kind
 		if n := binary.BigEndian.Uint32([]byte(kind)); keys != nil && n >= 1 && int(n) <= len(keys) {
 			name = keys[n-1]
 		}
-		var value []byte
-		var typ byte
+		type value struct {
+			typ      byte
+			at, stop int64
+		}
+		var values []value
 		m.walk(body, end, func(k string, b, e int64) bool {
 			switch k {
 			case "name": // a free-form item: ----, mean, name, data
@@ -169,17 +187,51 @@ func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
 					name = string(v)
 				}
 			case "data":
-				if value == nil {
-					if h, ok := m.raw(b, b+8); ok { // type and locale
-						typ = h[3]
-						value, _ = m.raw(b+8, e)
-					}
+				if h, ok := m.raw(b, b+8); ok && len(values) < maxItems { // type and locale
+					values = append(values, value{h[3], b + 8, e})
 				}
 			}
 			return false
 		})
-		if value == nil {
-			return false
+		for i, v := range values {
+			fn(name, v.typ, v.at, v.stop, i > 0)
+		}
+		return false
+	})
+}
+
+// itemText decodes an item's value: text, or a whole number as text.
+func itemText(typ byte, value []byte) (string, bool) {
+	switch typ {
+	case 0, 1: // untyped, or UTF-8 text
+		return string(value), true
+	case 2: // UTF-16 text, big-endian
+		u := make([]uint16, len(value)/2)
+		for i := range u {
+			u[i] = binary.BigEndian.Uint16(value[2*i:])
+		}
+		return string(utf16.Decode(u)), true
+	case 21, 22: // a signed or unsigned big-endian integer, as a keys-style track
+		if len(value) >= 1 && len(value) <= 4 {
+			n := 0
+			for _, c := range value {
+				n = n<<8 | int(c)
+			}
+			return strconv.Itoa(n), true
+		}
+	}
+	return "", false
+}
+
+// ilst reads the items of an ilst box.
+func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
+	m.items(keys, body, end, func(name string, typ byte, at, stop int64, more bool) {
+		if more {
+			return // a music tag holds one value
+		}
+		value, ok := m.raw(at, stop)
+		if !ok {
+			return
 		}
 		switch name {
 		case "trkn", "disk": // binary: reserved, number, total
@@ -191,7 +243,7 @@ func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
 					t.Disc = n
 				}
 			}
-			return false
+			return
 		}
 		key, ok := mp4Names[name]
 		if !ok {
@@ -200,25 +252,9 @@ func (m *mp4) ilst(t *Tags, keys []string, body, end int64) {
 		if !ok {
 			key = strings.ToUpper(name) // MusicBrainz free-form names set knows
 		}
-		switch typ {
-		case 0, 1: // untyped, or UTF-8 text
-			t.set(key, string(value))
-		case 2: // UTF-16 text, big-endian
-			u := make([]uint16, len(value)/2)
-			for i := range u {
-				u[i] = binary.BigEndian.Uint16(value[2*i:])
-			}
-			t.set(key, string(utf16.Decode(u)))
-		case 21, 22: // a signed or unsigned big-endian integer, as a keys-style track
-			if len(value) >= 1 && len(value) <= 4 {
-				n := 0
-				for _, c := range value {
-					n = n<<8 | int(c)
-				}
-				t.set(key, strconv.Itoa(n))
-			}
+		if v, ok := itemText(typ, value); ok {
+			t.set(key, v)
 		}
-		return false
 	})
 }
 

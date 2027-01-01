@@ -15,6 +15,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate/secretsfile"
 )
 
@@ -195,7 +196,7 @@ func SuggestRules(ctx context.Context, st *database.Store, p *Plan) []PathRule {
 func suggestUnseen(ctx context.Context, st *database.Store, p *Plan) []PathRule {
 	var here []string
 	kindOf := map[string]string{}
-	rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders ORDER BY id")
+	rows, err := st.Read().QueryContext(ctx, "SELECT path, kind FROM library_folders WHERE "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err == nil {
 		for rows.Next() {
 			var s, k string

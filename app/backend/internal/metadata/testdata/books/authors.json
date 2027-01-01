@@ -1,0 +1,16 @@
+{
+	"schema_version": 1,
+	"authors": [
+		{
+			"id": "au-mara-ellwood",
+			"name": "Mara Ellwood",
+			"photo": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1000,
+				"color": "#7a5c48"
+			},
+			"book_count": 5
+		}
+	]
+}

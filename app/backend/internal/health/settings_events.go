@@ -120,6 +120,12 @@ func (a *SettingsLog) Wrap(h http.Handler) http.Handler {
 		if item && action == "deleted" {
 			name = a.Name(r.Context(), area, id)
 		}
+		// The kind of a Library folder goes along, so History can leave out
+		// one of a feature that is switched off.
+		kind := ""
+		if area == "library-folders" && action == "deleted" {
+			kind = folderKind(r.Context(), a.Store.Read(), id)
+		}
 		sw := &webserver.StatusWriter{ResponseWriter: w}
 		h.ServeHTTP(sw, r)
 		if sw.Code >= 300 {
@@ -128,12 +134,18 @@ func (a *SettingsLog) Wrap(h http.Handler) http.Handler {
 		ctx := context.WithoutCancel(r.Context())
 		if item && action != "deleted" {
 			name = a.Name(ctx, area, id)
+			if area == "library-folders" {
+				kind = folderKind(ctx, a.Store.Read(), id)
+			}
 		}
 		data := map[string]any{"area": area, "action": action}
 		if id != 0 {
 			data["id"] = id
 		}
 		summary := a.Who(r) + " " + action + " " + label
+		if kind == "book" {
+			data["kind"] = kind
+		}
 		if name != "" {
 			data["name"] = name
 			summary = settingsItems[area].one + " \"" + name + "\" " + action + " by " + a.Who(r)

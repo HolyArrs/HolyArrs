@@ -16,6 +16,8 @@ export interface HeldFile {
 	expires_at?: string;
 	replaced?: boolean;
 	replaced_by?: string;
+	/** The same for the files of one copy of a book. */
+	copy?: string;
 }
 
 export interface RestoreResult {
@@ -36,6 +38,11 @@ export type RestoreHow = '' | 'swap' | 'both';
 /** Which held files a reason filter keeps. */
 export function heldOfReason(files: HeldFile[], reason: 'all' | 'deleted' | 'replaced'): HeldFile[] {
 	return reason === 'all' ? files : files.filter((f) => !!f.replaced === (reason === 'replaced'));
+}
+
+/** How many copies the held files are: the parts of an audiobook are one. */
+export function heldCopies(files: HeldFile[]): number {
+	return new Set(files.map((f) => f.copy || f.id)).size;
 }
 
 /** The soonest expiry among held files (undefined: one is kept until emptied, or none). */

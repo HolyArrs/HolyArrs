@@ -261,7 +261,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	// Its Downloader's copy is kept off the client rows below while the removal
 	// is pending or new, and after that shows as an outside row (see
 	// knownTitles).
-	where, args := "state NOT IN ('cleaned', 'vanished')", []any{}
+	where, args := "state NOT IN ('cleaned', 'vanished') AND "+mediafiles.ShownSlotListSQL("downloads.slot_ids"), []any{}
 	// People who approve read the downloads of every approved ask on the
 	// Requests page (?asked=1), as they read everyone's asks there;
 	// the rows stay the plain ones members get.

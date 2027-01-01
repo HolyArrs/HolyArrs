@@ -3,8 +3,8 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type Mode = 'full' | 'own' | 'off';
 // The server-only extras Your own keys can tick one by one; each shows under its source name.
-export type ExtraId = 'streaming' | 'charts' | 'wiki' | 'anime';
-export const EXTRA_IDS: ExtraId[] = ['streaming', 'charts', 'wiki', 'anime'];
+export type ExtraId = 'streaming' | 'charts' | 'wiki' | 'anime' | 'books';
+export const EXTRA_IDS: ExtraId[] = ['streaming', 'charts', 'wiki', 'anime', 'books'];
 export type KeyName = 'tmdb_token' | 'tvdb_key' | 'tvdb_pin' | 'mdblist_key' | 'fanart_key' | 'omdb_key';
 export const KEY_NAMES: KeyName[] = ['tmdb_token', 'tvdb_key', 'tvdb_pin', 'mdblist_key', 'fanart_key', 'omdb_key'];
 
@@ -23,6 +23,11 @@ export interface MetadataAnswer {
 	hosts: string[];
 	note?: string;
 	own_keys_note: string;
+}
+
+// The extras this install offers: only those the server lists as a source (books are held back).
+export function offeredExtras(a: Pick<MetadataAnswer, 'sources'>): ExtraId[] {
+	return EXTRA_IDS.filter((id) => a.sources.some((s) => s.id === id));
 }
 
 // A saved key shows as the mask; an empty field means none.

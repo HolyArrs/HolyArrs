@@ -20,6 +20,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -35,6 +36,9 @@ func (a *handlers) listJobs(w http.ResponseWriter, r *http.Request) {
 	}
 	out := make([]domain.Job, 0, len(js))
 	for _, j := range js {
+		if parts.JobHeldBack(r.Context(), a.s.Store.Read(), j) {
+			continue
+		}
 		out = append(out, j.Shown())
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"jobs": out})

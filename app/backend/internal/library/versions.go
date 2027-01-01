@@ -129,6 +129,15 @@ type VersionInput struct {
 	// shares (#1790): two cuts in one folder. Both then own only their own
 	// file. Only a leftover made its own Version sets it.
 	SharedWith int64 `json:"-"`
+	// inPlace is for a book's files that are on disk already: FolderName is
+	// the folder they are in, "" for the Library folder itself, and other
+	// books can have files there too.
+	inPlace bool
+	// BookFormat is what a book's Version holds: ebook or audiobook.
+	BookFormat string `json:"book_format"`
+	// BookEditionID is the edition a book's Version wants; 0 takes any in
+	// its format.
+	BookEditionID int64 `json:"book_edition_id"`
 }
 
 // VersionChange is an edit of one Version.
@@ -146,38 +155,6 @@ type VersionChange struct {
 	NewEpisodes *string `json:"new_episodes"`
 }
 
-// cleanLabel checks a Version label, which also names a folder ("<show>
-// [label]"): at most 40 bytes of plain text, no path or wildcard
-// characters, no brackets, no control, direction or zero-width
-// characters, no trailing dot, and not a name Windows keeps for devices.
-func CleanLabel(l string) (string, error) {
-	l = strings.TrimSpace(l)
-	if l == "" || len(l) > 40 || !utf8.ValidString(l) || strings.ContainsAny(l, `/\:*?"<>|[]`) || strings.HasSuffix(l, ".") {
-		return "", ErrVersionLabel
-	}
-	for _, r := range l {
-		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) || r == '\u2028' || r == '\u2029' {
-			// Cf holds the direction marks and overrides and the zero-width characters.
-			return "", ErrVersionLabel
-		}
-	}
-	if reservedName(l) {
-		return "", ErrVersionLabel
-	}
-	return l, nil
-}
-
-// reservedName is a device name Windows keeps (CON, NUL, COM1, LPT1, ...),
-// also with an extension.
-func reservedName(l string) bool {
-	base, _, _ := strings.Cut(strings.ToUpper(l), ".")
-	switch base {
-	case "CON", "PRN", "AUX", "NUL":
-		return true
-	}
-	return len(base) == 4 && (strings.HasPrefix(base, "COM") || strings.HasPrefix(base, "LPT")) && base[3] >= '0' && base[3] <= '9'
-}
-
 // labelTaken reports whether the title has another Version with this label (any case).
 func labelTaken(tx *sql.Tx, titleID, exceptID int64, label string) (bool, error) {
 	var n int
@@ -186,7 +163,8 @@ func labelTaken(tx *sql.Tx, titleID, exceptID int64, label string) (bool, error)
 }
 
 // checkVersionFolder finds and checks a Library folder for a new Version.
-// A show's Version needs a show Library folder; every other title a movie one.
+// A show's Version needs a show Library folder, a book's a book one; every
+// other title a movie one.
 func CheckVersionFolder(ctx context.Context, db database.Querier, id int64, titleKind string, downloadPaths []string) (mediafiles.LibraryFolder, error) {
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, db, "library_folders", id, &lf); errors.Is(err, database.ErrNotFound) {
@@ -194,9 +172,9 @@ func CheckVersionFolder(ctx context.Context, db database.Querier, id int64, titl
 	} else if err != nil {
 		return lf, err
 	}
-	if titleKind == "show" {
-		if lf.Kind != "show" {
-			return lf, ErrNotShowFolder
+	if titleKind == "show" || titleKind == "book" {
+		if want, wrong := folderKindOf(titleKind); lf.Kind != want {
+			return lf, wrong
 		}
 	} else if lf.Kind != "movie" {
 		return lf, ErrNotMovieFolder
@@ -213,6 +191,12 @@ func CheckVersionFolder(ctx context.Context, db database.Querier, id int64, titl
 // brackets so the copies never share a folder.
 func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in VersionInput, now time.Time, by domain.Actor) (mediafiles.Version, error) {
 	var v mediafiles.Version
+	if t.Kind == "book" {
+		return addBookVersionTx(ctx, tx, t, in, now, by)
+	}
+	if in.BookFormat != "" || in.BookEditionID != 0 {
+		return v, mediafiles.ErrBookFormat
+	}
 	label, err := CleanLabel(in.Label)
 	if err != nil {
 		return v, err
@@ -399,7 +383,7 @@ func AddVersion(ctx context.Context, s *database.Store, titleID int64, in Versio
 		return v, err
 	}
 	defer unlock()
-	if _, err := CleanLabel(in.Label); err != nil {
+	if _, err := CleanLabel(in.Label); err != nil && (in.BookFormat == "" || in.Label != "") {
 		return v, err
 	}
 	if in.LibraryFolderID != 0 {

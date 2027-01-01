@@ -84,6 +84,7 @@
 	"settings.tmdb.src.streaming": "Top 10 on streaming services",
 	"settings.tmdb.src.wiki": "Wikipedia facts and awards",
 	"settings.tmdb.src.anime": "Anime names and episode numbers",
+	"settings.tmdb.src.books": "Book and author details and covers",
 	"settings.tmdb.getKey": "Get a key",
 	"settings.tmdb.tvdbUseOwn": "Use my own TheTVDB key",
 	"settings.tmdb.testTvdbRefused": "Key refused. Use a v4 API key, not the Unique User Key. A user-supported key also needs your PIN."

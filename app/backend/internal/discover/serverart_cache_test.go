@@ -9,6 +9,7 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
 
@@ -37,7 +38,9 @@ func TestServerArtworkThroughTheCache(t *testing.T) {
 	art := &library.ArtworkCache{Dir: filepath.Join(t.TempDir(), "art"), Allowed: []string{pics.URL + "/metadata/v1/img/"}, HTTP: pics.Client()}
 	var misses ArtworkBudget
 	m := http.NewServeMux()
-	m.HandleFunc("GET /api/v1/artwork/img/{kind}/{id}/{file}", func(w http.ResponseWriter, r *http.Request) { ServerArtwork(w, r, pics.URL+"/metadata/v1/img", art, &misses) })
+	m.HandleFunc("GET /api/v1/artwork/img/{kind}/{id}/{file}", func(w http.ResponseWriter, r *http.Request) {
+		ServerArtwork(w, r, pics.URL+"/metadata/v1/img", art, &misses)
+	})
 	srv := httptest.NewServer(m)
 	defer srv.Close()
 	get := func(p string) (int, string, string) {
@@ -77,5 +80,33 @@ func TestServerArtworkThroughTheCache(t *testing.T) {
 	}
 	if asked.Load() != before {
 		t.Fatal("an odd address reached the server")
+	}
+}
+
+// A book picture cached while books were on is not served once they are off.
+func TestBookArtworkNeedsTheSwitch(t *testing.T) {
+	pics := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/webp")
+		_, _ = io.WriteString(w, "RIFF cover")
+	}))
+	defer pics.Close()
+	art := &library.ArtworkCache{Dir: filepath.Join(t.TempDir(), "art"), Allowed: []string{pics.URL + "/metadata/v1/img/"}, HTTP: pics.Client()}
+	var misses ArtworkBudget
+	m := http.NewServeMux()
+	m.HandleFunc("GET /api/v1/artwork/img/{kind}/{id}/{file}", func(w http.ResponseWriter, r *http.Request) {
+		ServerArtwork(w, r, pics.URL+"/metadata/v1/img", art, &misses)
+	})
+	for _, c := range []struct {
+		flags string
+		want  int
+	}{{startup.Books, 200}, {"", 404}} {
+		t.Setenv("HOLYARRS_FLAGS", c.flags)
+		for _, kind := range []string{"book", "book-edition", "author"} {
+			w := httptest.NewRecorder()
+			m.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/api/v1/artwork/img/"+kind+"/x-1/500.webp?v=c1", nil))
+			if w.Code != c.want {
+				t.Errorf("%s with switches %q: %d, want %d", kind, c.flags, w.Code, c.want)
+			}
+		}
 	}
 }

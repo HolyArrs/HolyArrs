@@ -8,6 +8,6 @@ const ABSENT = 'the folder does not exist';
 export function folderMissing(e: unknown, typed: string, kind: string): string | null {
 	if (!(e instanceof ApiError) || e.body?.error !== ABSENT) return null;
 	const host = typed.trim().replace(/(.)\/+$/, '$1');
-	const inside = kind === 'show' ? '/shows' : kind === 'music' ? '/music' : '/movies';
+	const inside = kind === 'show' ? '/shows' : kind === 'music' ? '/music' : kind === 'book' ? '/books' : '/movies';
 	return t('settings.libraryFolders.notMounted', { path: host, inside });
 }
