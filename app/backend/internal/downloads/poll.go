@@ -9,7 +9,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -545,9 +544,6 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	}
 	m.publish("download", next)
 	if next.State != d.State {
-		if next.State == "vanished" {
-			importer.DropUnpackFor(d.SavePath, dr.PathMap, d.ID)
-		}
 		m.stateMoved(ctx, &next)
 	}
 	return isActive(next.State)

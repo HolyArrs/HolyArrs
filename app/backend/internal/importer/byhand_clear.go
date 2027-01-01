@@ -2,7 +2,6 @@ package importer
 
 import (
 	"context"
-	"database/sql"
 	"log"
 	"path/filepath"
 	"slices"
@@ -66,49 +65,6 @@ func (im *Importer) dropKeptUnpack(ctx context.Context, id int64) {
 	}
 	if root, ok := domain.MapPath(d.SavePath, dr.PathMap); ok {
 		dropUnpack(root, id)
-	}
-}
-
-// DropSettledUnpack removes any kept unpack folder for downloadID once the
-// download is gone, ended, or no longer has slots or unmatched files waiting
-// for a person.
-func (im *Importer) DropSettledUnpack(ctx context.Context, downloadID int64) {
-	if im == nil || im.Store == nil || downloadID <= 0 {
-		return
-	}
-	db := im.Store.Read()
-	d, unneeded := downloadUnpackUnneeded(ctx, db, downloadID)
-	if !unneeded || d == nil {
-		return
-	}
-	var dr domain.Downloader
-	if database.Get(ctx, db, "downloaders", d.DownloaderID, &dr) != nil {
-		return
-	}
-	DropUnpackFor(d.SavePath, dr.PathMap, downloadID)
-}
-
-// downloadUnpackUnneeded reports whether a download no longer needs a kept
-// .holyarrs-unpack-<id> folder. Active downloads or finished downloads with
-// slots or unmatched files still waiting for a person return false.
-func downloadUnpackUnneeded(ctx context.Context, db *sql.DB, id int64) (*domain.Download, bool) {
-	var d domain.Download
-	if err := database.Get(ctx, db, "downloads", id, &d); err != nil {
-		return nil, err == database.ErrNotFound
-	}
-	switch d.State {
-	case "cleaned", "vanished", "failed":
-		return &d, true
-	case "finished", "seeding":
-		if wait, err := mediafiles.SlotsWaiting(ctx, db, id); err != nil || wait {
-			return &d, false
-		}
-		if left, err := mediafiles.UnmatchedWaiting(ctx, db, []int64{id}); err != nil || len(left[id]) > 0 {
-			return &d, false
-		}
-		return &d, true
-	default:
-		return &d, false
 	}
 }
 

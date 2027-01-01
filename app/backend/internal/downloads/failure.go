@@ -326,7 +326,6 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if err != nil {
 		return "", err
 	}
-	importer.DropUnpackFor(d.SavePath, dr.PathMap, d.ID)
 	m.publish("download", next)
 	said := "Download " + reason
 	extra := map[string]any{"delete_files": c.DeleteFiles, "left": hide}

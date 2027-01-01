@@ -20,7 +20,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/archive"
 
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer/unrar"
 )
@@ -396,34 +395,14 @@ func waitsInUnpack(imp *mediafiles.Import, downloadID int64) bool {
 	})
 }
 
-// DropUnpackFor removes any kept temporary unpack folder for downloadID under
-// its mapped download root, unless an unpack for downloadID is running.
-func DropUnpackFor(savePath string, pathMap []domain.PathMap, downloadID int64) {
-	if savePath == "" || downloadID <= 0 {
-		return
-	}
-	if root, ok := domain.MapPath(savePath, pathMap); ok {
-		dropUnpack(root, downloadID)
-	}
-}
-
 // dropUnpack removes the unpack kept for a plugin check of a download whose
 // import does not follow (held or turned down) or took a plugin's files.
 func dropUnpack(root string, downloadID int64) {
-	if root == "" || downloadID <= 0 {
-		return
-	}
-	if _, busy := unpacking.Load(downloadID); busy {
-		return
-	}
 	name := unpackName(downloadID)
 	_ = os.RemoveAll(filepath.Join(root, name))
 	// Read, not matched with a pattern: release folders have brackets in their names.
 	inside, _ := os.ReadDir(root)
 	for _, e := range inside {
-		if !e.IsDir() {
-			continue
-		}
 		_ = os.RemoveAll(filepath.Join(root, e.Name(), name))
 	}
 }

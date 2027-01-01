@@ -7,133 +7,163 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-func TestSweepOrphanUnpacksCleansEndedAndKeepsWaiting(t *testing.T) {
-	ctx := context.Background()
-	extra := "Copper.Valley.S01E05.1080p.WEB.H264-HOLYARRS.mkv"
-	w := showSetup(t, []int{1, 2})
-	zipDownload(t, w.s, w.dl, w.dlID, ep(1), ep(2), extra)
-	im := &Importer{Store: w.s, SavePath: w.dl, Check: handsBack(t)}
-	imp, err := im.Import(ctx, w.dlID, false, domain.System)
-	if err != nil || imp.State != "partly_done" {
-		t.Fatalf("import %+v err %v", imp, err)
-	}
-	unpackDir := filepath.Join(w.dl, unpackName(w.dlID))
-	if !exists(unpackDir) {
-		t.Fatalf("expected kept unpack dir %s to exist", unpackDir)
-	}
-
-	// While the unmatched extra still waits for a person, SweepCutOff keeps the unpack.
-	if err := im.SweepCutOff(ctx); err != nil {
-		t.Fatalf("SweepCutOff while waiting: %v", err)
-	}
-	if !exists(unpackDir) {
-		t.Fatalf("SweepCutOff removed unpack dir %s while unmatched file still waited", unpackDir)
-	}
-
-	// Once the download is marked cleaned (e.g., removed), SweepCutOff removes it.
-	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`UPDATE downloads SET state = 'cleaned' WHERE id = ?`, w.dlID)
+func sweepExec(t *testing.T, w showWorld, query string, args ...any) {
+	t.Helper()
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(query, args...)
 		return err
 	}); err != nil {
 		t.Fatal(err)
-	}
-	if err := im.SweepCutOff(ctx); err != nil {
-		t.Fatalf("SweepCutOff after cleaned: %v", err)
-	}
-	if exists(unpackDir) {
-		t.Fatalf("expected unpack dir %s to be removed after download cleaned", unpackDir)
 	}
 }
 
-func TestDropSettledUnpackRemovesRejectedAndRespectsActiveUnpack(t *testing.T) {
-	ctx := context.Background()
+// keptUnpack puts an unpack of the download in dir and gives its path.
+func keptUnpack(t *testing.T, dir string, id int64) string {
+	t.Helper()
+	p := filepath.Join(dir, unpackName(id))
+	if err := os.MkdirAll(filepath.Join(p, "set0"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write(t, filepath.Join(p, "set0", "a.mkv"), 512)
+	return p
+}
+
+func sweep(t *testing.T, im *Importer) {
+	t.Helper()
+	if err := im.SweepCutOff(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// ended is a finished download that no Slot waits on, in the state given.
+func ended(t *testing.T, state string) showWorld {
+	t.Helper()
 	w := showSetup(t, []int{1})
-	unpackDir := filepath.Join(w.dl, unpackName(w.dlID))
-	if err := os.MkdirAll(filepath.Join(unpackDir, "set0"), 0o755); err != nil {
+	sweepExec(t, w, `UPDATE downloads SET state = ?, save_path = ? WHERE id = ?`, state, w.dl, w.dlID)
+	sweepExec(t, w, `UPDATE slots SET state = 'wanted', active_download_id = NULL`)
+	return w
+}
+
+func TestSweepUnpacksRemovesAfterDownloadEnds(t *testing.T) {
+	for _, state := range []string{"cleaned", "vanished", "failed", "finished", "seeding"} {
+		t.Run(state, func(t *testing.T) {
+			w := ended(t, state)
+			top := keptUnpack(t, w.dl, w.dlID)
+			below := keptUnpack(t, filepath.Join(w.dl, "Show [1080p]"), w.dlID)
+			sweep(t, &Importer{Store: w.s})
+			if exists(top) || exists(below) {
+				t.Fatalf("unpack kept: top %v, below %v", exists(top), exists(below))
+			}
+		})
+	}
+}
+
+func TestSweepUnpacksKeepsWhatIsNeeded(t *testing.T) {
+	for _, state := range []string{"downloading", "importing", "needs_a_decision", "searching", "stalled"} {
+		t.Run(state, func(t *testing.T) {
+			w := ended(t, "finished")
+			sweepExec(t, w, `UPDATE slots SET state = ?, active_download_id = ?`, state, w.dlID)
+			p := keptUnpack(t, w.dl, w.dlID)
+			im := &Importer{Store: w.s}
+			sweep(t, im)
+			if !exists(p) {
+				t.Fatal("removed while a Slot waits")
+			}
+			// Turned down or stopped: the same app removes it on a later pass.
+			sweepExec(t, w, `UPDATE slots SET state = 'wanted', active_download_id = NULL`)
+			sweep(t, im)
+			if exists(p) {
+				t.Fatal("kept after the Slot let go")
+			}
+		})
+	}
+}
+
+func TestSweepUnpacksKeepsUnplacedExtraUntilTitleOrDownloadGoes(t *testing.T) {
+	for name, over := range map[string]string{
+		"title deleted":    `UPDATE slots SET state = 'removed', active_download_id = NULL`,
+		"download removed": `UPDATE downloads SET state = 'cleaned'`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			extra := "Copper.Valley.S01E05.1080p.WEB.H264-HOLYARRS.mkv"
+			w := showSetup(t, []int{1, 2})
+			zipDownload(t, w.s, w.dl, w.dlID, ep(1), ep(2), extra)
+			im := &Importer{Store: w.s, SavePath: w.dl, Check: handsBack(t)}
+			if imp, err := im.Import(context.Background(), w.dlID, false, domain.System); err != nil || imp.State != "partly_done" {
+				t.Fatalf("import %+v err %v", imp, err)
+			}
+			p := filepath.Join(w.dl, unpackName(w.dlID))
+			sweep(t, im)
+			if !exists(p) {
+				t.Fatal("removed while a file waits to be placed")
+			}
+			sweepExec(t, w, over)
+			sweep(t, im)
+			if exists(p) {
+				t.Fatal("unpack kept")
+			}
+		})
+	}
+}
+
+func TestSweepUnpacksTouchesNothingElse(t *testing.T) {
+	w := ended(t, "cleaned")
+	outside := keptUnpack(t, t.TempDir(), w.dlID)
+	if err := os.Symlink(outside, filepath.Join(w.dl, unpackName(w.dlID))); err != nil {
+		t.Skip("no links here:", err)
+	}
+	if err := os.Symlink(filepath.Dir(outside), filepath.Join(w.dl, "linked")); err != nil {
 		t.Fatal(err)
 	}
-	write(t, filepath.Join(unpackDir, "set0", ep(1)), 512)
-
-	// Mark slot waiting in Review (needs_a_decision) with active_download_id = w.dlID.
-	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		if _, err := tx.Exec(`UPDATE downloads SET state = 'finished', save_path = ? WHERE id = ?`, w.dl, w.dlID); err != nil {
-			return err
+	unknown := keptUnpack(t, w.dl, w.dlID+1000)
+	deep := keptUnpack(t, filepath.Join(w.dl, "a", "b"), w.dlID)
+	like := filepath.Join(w.dl, unpackName(w.dlID)+" (copy)")
+	if err := os.MkdirAll(like, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(w.dl, "sub", unpackName(w.dlID))
+	write(t, file, 8)
+	sweep(t, &Importer{Store: w.s})
+	for _, p := range []string{outside, unknown, deep, like, file, filepath.Join(w.dl, unpackName(w.dlID))} {
+		if !exists(p) {
+			t.Errorf("removed %s", p)
 		}
-		_, err := tx.Exec(`UPDATE slots SET state = 'needs_a_decision', active_download_id = ? WHERE id = ?`, w.dlID, w.slots[1])
-		return err
-	}); err != nil {
-		t.Fatal(err)
 	}
+}
 
-	im := &Importer{Store: w.s, SavePath: w.dl}
-	// Still waiting in Review -> must stay.
-	im.DropSettledUnpack(ctx, w.dlID)
-	if !exists(unpackDir) {
-		t.Fatalf("DropSettledUnpack removed unpack dir while slot still waited in Review")
+func TestSweepUnpacksWaitsForUnpackAndFileWork(t *testing.T) {
+	w := ended(t, "cleaned")
+	p := keptUnpack(t, w.dl, w.dlID)
+	im := &Importer{Store: w.s}
+	unpacking.Store(w.dlID, unpackWork{dir: p})
+	defer unpacking.Delete(w.dlID)
+	sweep(t, im)
+	if !exists(p) {
+		t.Fatal("removed while it is unpacked")
 	}
-
-	// Simulate user turning down / stopping: slot leaves needs_a_decision and clears active_download_id.
-	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`UPDATE slots SET state = 'wanted', active_download_id = NULL WHERE id = ?`, w.slots[1])
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-
-	// Guard active unpack in progress: must NOT delete while unpacking map has entry.
-	unpacking.Store(w.dlID, unpackWork{dir: unpackDir})
-	im.DropSettledUnpack(ctx, w.dlID)
 	unpacking.Delete(w.dlID)
-	if !exists(unpackDir) {
-		t.Fatalf("DropSettledUnpack removed unpack dir while unpack was active")
+	unlock := w.s.LockFiles()
+	sweep(t, im)
+	kept := exists(p)
+	unlock()
+	if !kept {
+		t.Fatal("removed while files are worked on")
 	}
-
-	// Now inactive and settled -> removed.
-	im.DropSettledUnpack(ctx, w.dlID)
-	if exists(unpackDir) {
-		t.Fatalf("expected unpack dir %s to be removed once slot left Review", unpackDir)
+	sweep(t, im)
+	if exists(p) {
+		t.Fatal("unpack kept")
 	}
 }
 
-func TestSweepOrphanUnpacksCleansDeletedDownloadFromPlan(t *testing.T) {
-	ctx := context.Background()
-	w := showSetup(t, []int{1})
-	unpackDir := filepath.Join(w.dl, unpackName(w.dlID))
-	src := filepath.Join(unpackDir, "set0", ep(1))
-	if err := os.MkdirAll(filepath.Dir(src), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	write(t, src, 512)
-
-	// Record an import referencing the unpack dir, then delete the download row (ON DELETE SET NULL).
-	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-		imp := &mediafiles.Import{
-			DownloadID: &w.dlID,
-			FromPath:   w.dl,
-			Kind:       "show",
-			Mode:       "auto",
-			State:      "partly_done",
-			Plan:       []mediafiles.PlanStep{{SourceFile: src, Unmatched: true}},
-		}
-		if _, err := database.Insert(tx, "imports", imp, domain.System); err != nil {
-			return err
-		}
-		_, err := tx.Exec(`DELETE FROM downloads WHERE id = ?`, w.dlID)
-		return err
-	}); err != nil {
-		t.Fatal(err)
-	}
-
-	im := &Importer{Store: w.s, SavePath: w.dl}
-	if err := im.SweepCutOff(ctx); err != nil {
-		t.Fatalf("SweepCutOff: %v", err)
-	}
-	if exists(unpackDir) {
-		t.Fatalf("expected orphan unpack dir %s to be removed when download row is gone", unpackDir)
+func TestSweepUnpacksLeavesLinkPairs(t *testing.T) {
+	w := ended(t, "cleaned")
+	sweepExec(t, w, `UPDATE downloaders SET path_map = ?`, `[{"theirs":"/x","ours":"/y","link":true}]`)
+	p := keptUnpack(t, w.dl, w.dlID)
+	sweep(t, &Importer{Store: w.s})
+	if !exists(p) {
+		t.Fatal("removed from a Downloader with a link pair")
 	}
 }

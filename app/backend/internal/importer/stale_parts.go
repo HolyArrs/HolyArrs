@@ -7,12 +7,10 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -106,9 +104,10 @@ func placesThere(ctx context.Context, db *sql.DB, dirs []string) (there, away []
 // SweepCutOff removes the half copies of the imports that were cut off before
 // this start, also when no retry comes: the download was removed, or the retry
 // goes to another folder. It works once per start; a folder that is not there
-// is looked at again on the next call. Only one goroutine may call it.
-func (im *Importer) SweepCutOff(ctx context.Context) error {
-	defer im.sweepOrphanUnpacks(ctx)
+// is looked at again on the next call. It also removes the unpacks nothing
+// needs any more (see sweepUnpacks). Only one goroutine may call it.
+func (im *Importer) SweepCutOff(ctx context.Context) (err error) {
+	defer func() { err = errors.Join(err, im.sweepUnpacks(ctx)) }()
 	db := im.Store.Read()
 	if im.cutOff == nil {
 		imps, err := database.Select[mediafiles.Import](ctx, db, "imports", "state = 'placing'")
@@ -139,127 +138,4 @@ func (im *Importer) SweepCutOff(ctx context.Context) error {
 	}
 	im.cutOff = &away
 	return nil
-}
-
-const unpackSweptCap = 10_000
-
-// sweepOrphanUnpacks removes kept .holyarrs-unpack-<id> directories recorded
-// in past imports whose downloads have ended, vanished, been deleted, or no
-// longer have slots or unmatched files waiting for a person.
-func (im *Importer) sweepOrphanUnpacks(ctx context.Context) {
-	if im == nil || im.Store == nil {
-		return
-	}
-	db := im.Store.Read()
-	imps, err := database.Select[mediafiles.Import](ctx, db, "imports", "plan LIKE '%.holyarrs-unpack-%'")
-	if err != nil || len(imps) == 0 {
-		return
-	}
-	dls, _ := database.Select[domain.Downloader](ctx, db, "downloaders", "1=1")
-	byDL := make(map[int64]domain.Downloader, len(dls))
-	var localRoots []string
-	if im.SavePath != "" {
-		localRoots = append(localRoots, filepath.Clean(im.SavePath))
-	}
-	for _, dr := range dls {
-		byDL[dr.ID] = dr
-		for _, pair := range dr.PathMap {
-			if pair.Ours != "" {
-				localRoots = append(localRoots, filepath.Clean(pair.Ours))
-			}
-		}
-	}
-	for _, imp := range imps {
-		if ctx.Err() != nil {
-			return
-		}
-		if im.wasUnpackSwept(imp.ID) {
-			continue
-		}
-		dlID := int64(0)
-		if imp.DownloadID != nil {
-			dlID = *imp.DownloadID
-		} else {
-			dlID = unpackIDFromPlan(imp.Plan)
-		}
-		if dlID <= 0 {
-			im.markUnpackSwept(imp.ID)
-			continue
-		}
-		if _, busy := unpacking.Load(dlID); busy {
-			continue
-		}
-		d, unneeded := downloadUnpackUnneeded(ctx, db, dlID)
-		if !unneeded {
-			continue
-		}
-		if d != nil {
-			if dr, ok := byDL[d.DownloaderID]; ok {
-				DropUnpackFor(d.SavePath, dr.PathMap, dlID)
-			} else if d.SavePath != "" {
-				DropUnpackFor(d.SavePath, nil, dlID)
-			}
-		}
-		// If the download row was removed or its save path changed, also clean
-		// any recorded unpack folder that sits inside a known local download root.
-		for _, dir := range unpackDirsFromPlan(imp.Plan, dlID) {
-			for _, root := range localRoots {
-				if insideReal(root, dir) {
-					_ = os.RemoveAll(dir)
-					break
-				}
-			}
-		}
-		im.markUnpackSwept(imp.ID)
-	}
-}
-
-func (im *Importer) wasUnpackSwept(importID int64) bool {
-	im.spaceMu.Lock()
-	defer im.spaceMu.Unlock()
-	return im.unpackSwept[importID]
-}
-
-func (im *Importer) markUnpackSwept(importID int64) {
-	im.spaceMu.Lock()
-	defer im.spaceMu.Unlock()
-	if im.unpackSwept == nil || len(im.unpackSwept) >= unpackSweptCap {
-		im.unpackSwept = make(map[int64]bool)
-	}
-	im.unpackSwept[importID] = true
-}
-
-func unpackIDFromPlan(plan []mediafiles.PlanStep) int64 {
-	const prefix = ".holyarrs-unpack-"
-	for _, st := range plan {
-		for _, seg := range strings.Split(filepath.ToSlash(st.SourceFile), "/") {
-			if rest, ok := strings.CutPrefix(seg, prefix); ok {
-				if id, err := strconv.ParseInt(rest, 10, 64); err == nil && id > 0 {
-					return id
-				}
-			}
-		}
-	}
-	return 0
-}
-
-func unpackDirsFromPlan(plan []mediafiles.PlanStep, downloadID int64) []string {
-	want := unpackName(downloadID)
-	var dirs []string
-	for _, st := range plan {
-		cur := filepath.Clean(st.SourceFile)
-		for {
-			if filepath.Base(cur) == want {
-				dirs = append(dirs, cur)
-				break
-			}
-			next := filepath.Dir(cur)
-			if next == cur {
-				break
-			}
-			cur = next
-		}
-	}
-	slices.Sort(dirs)
-	return slices.Compact(dirs)
 }

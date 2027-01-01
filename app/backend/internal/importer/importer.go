@@ -656,9 +656,10 @@ type Importer struct {
 
 	cutOff *[]string // see SweepCutOff
 
-	spaceMu     sync.Mutex
-	booked      map[string]int64
-	unpackSwept map[int64]bool
+	unpackGone map[int64]bool // see sweepUnpacks
+
+	spaceMu sync.Mutex
+	booked  map[string]int64
 }
 
 func (im *Importer) publish(topic string, data any) {
