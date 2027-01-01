@@ -526,3 +526,76 @@ func SeasonTexterFor(ctx context.Context, provider Provider) (SeasonTexter, bool
 	x, ok := provider.(SeasonTexter)
 	return x, ok
 }
+
+// collectionKind keys a movie collection's kept name, one per language.
+const collectionKind = "collection-"
+
+// KeptCollectionNames gives movie collections' kept names in lang by TMDB id.
+// It never waits: a name not kept yet is read in the background, so the
+// English one shows until then.
+func (t *TMDB) KeptCollectionNames(ctx context.Context, ids []string, lang string) map[string]string {
+	if lang == "" || lang == "en" || TMDBLanguage(lang) == "en-US" {
+		return nil
+	}
+	refs := make([][2]string, len(ids))
+	for i, id := range ids {
+		refs[i] = [2]string{collectionKind + lang, id}
+	}
+	texts := t.KeptTexts(ctx, refs, lang)
+	out := map[string]string{}
+	var missing [][2]string
+	for _, ref := range refs {
+		if x := texts[ref]; x.Name != "" {
+			out[ref[1]] = x.Name
+		} else if _, kept := t.KeptText(ctx, ref[0], ref[1], lang); !kept {
+			missing = append(missing, ref)
+		}
+	}
+	t.pickAgain(missing...)
+	return out
+}
+
+// readCollectionName reads and keeps one collection's name in lang. Without
+// one, TMDB answers the name in the collection's own language; that is left
+// out, so the English name stays.
+func (t *TMDB) readCollectionName(ctx context.Context, id, lang string) error {
+	if n, err := strconv.ParseInt(id, 10, 64); err != nil || n <= 0 {
+		return ErrNotFound
+	}
+	b, err := t.get(ctx, "/collection/"+id, url.Values{"language": {TMDBLanguage(lang)}})
+	if err != nil {
+		return err
+	}
+	var res struct {
+		Name             string `json:"name"`
+		OriginalName     string `json:"original_name"`
+		OriginalLanguage string `json:"original_language"`
+	}
+	if err := json.Unmarshal(b, &res); err != nil {
+		return fmt.Errorf("TMDB: odd answer: %w", err)
+	}
+	x := TitleText{Name: strings.TrimSpace(res.Name)}
+	if code, _ := tmdbParts(lang); res.OriginalLanguage != code && x.Name == strings.TrimSpace(res.OriginalName) {
+		x.Name = ""
+	}
+	t.keepTexts(ctx, collectionKind+lang, id, map[string]TitleText{lang: x})
+	return nil
+}
+
+// CollectionTexter reads movie collections' names in an app language.
+type CollectionTexter interface {
+	KeptCollectionNames(ctx context.Context, ids []string, lang string) map[string]string
+}
+
+// CollectionNames gives the names kept in lang for TMDB collection ids; one
+// without a kept name is left out.
+func CollectionNames(ctx context.Context, p Provider, ids []string, lang string) map[string]string {
+	if sw, ok := p.(*Switch); ok {
+		p = sw.pick(ctx)
+	}
+	x, ok := p.(CollectionTexter)
+	if !ok || len(ids) == 0 {
+		return nil
+	}
+	return x.KeptCollectionNames(ctx, ids, lang)
+}

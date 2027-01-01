@@ -94,7 +94,9 @@ func (t *TMDB) readAgain() {
 		// thousands of titles at the same time.
 		ctx, cancel := context.WithTimeout(NoCache(Ahead(context.Background())), tmdbRefreshWait)
 		var err error
-		if ref[0] == "show" {
+		if lang, ok := strings.CutPrefix(ref[0], collectionKind); ok {
+			err = t.readCollectionName(ctx, ref[1], lang)
+		} else if ref[0] == "show" {
 			_, err = t.ShowSummary(ctx, "tmdb:"+ref[1])
 		} else {
 			_, err = t.Movie(ctx, "tmdb:"+ref[1])
