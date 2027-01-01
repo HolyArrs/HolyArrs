@@ -14,6 +14,26 @@ test('Library tools open to their own page', async ({ page }) => {
 	}
 });
 
+test('The Library opens Missing subtitles for the kind on screen', async ({ page }) => {
+	await signIn(page, owner());
+	await page.goto('/library?kind=show');
+	await page.getByTestId('library-missing-subs-top').click();
+	await expect(page).toHaveURL(/missing-subtitles[?]kind=episode$/);
+	await expect(page.getByRole('heading', { level: 1, name: 'Missing subtitles' })).toBeVisible();
+	await page.goto('/library?kind=movie');
+	await page.getByTestId('library-missing-subs-top').click();
+	await expect(page).toHaveURL(/missing-subtitles[?]kind=movie$/);
+	await page.goto('/library?kind=artist');
+	await expect(page.getByTestId('library-deleted-top')).toBeVisible();
+	await expect(page.getByTestId('library-missing-subs-top')).toHaveCount(0);
+	// On a phone it is in the ... menu.
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/library?kind=movie');
+	await page.locator('.t-add button').first().click();
+	await page.getByRole('menuitem', { name: 'Missing subtitles' }).click();
+	await expect(page).toHaveURL(/missing-subtitles[?]kind=movie$/);
+});
+
 test('Library and title pages load TMDB pictures only through the artwork cache', async ({ page }) => {
 	const outside: string[] = [];
 	page.on('request', (r) => { if (/^https?:\/\/[^/]*tmdb\.org\//.test(r.url())) outside.push(`${new URL(page.url()).pathname}: ${r.url()}`); });
