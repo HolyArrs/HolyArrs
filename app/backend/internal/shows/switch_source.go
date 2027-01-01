@@ -159,8 +159,8 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, by
 			if it.ID == from.ID {
 				continue
 			}
-			files, err := mediafiles.ShareSlotsTx(ctx, tx, from.ID, it.ID, func(fileID int64) bool {
-				return p.onePart(ctx, tx, fileID, from.Numbers)
+			files, err := mediafiles.ShareSlotsTx(ctx, tx, from.ID, it.ID, func(file string) bool {
+				return p.onePart(file, from.Numbers)
 			})
 			if err != nil {
 				return err
@@ -180,9 +180,8 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, by
 
 // onePart says a File's name is that of the episode n alone, a part of a story
 // ("... (1)"): it does not fill the other parts.
-func (p *switchPlan) onePart(ctx context.Context, tx *sql.Tx, fileID int64, n mediafiles.Numbers) bool {
-	var file string
-	if n.Season == nil || n.Episode == nil || tx.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", fileID).Scan(&file) != nil {
+func (p *switchPlan) onePart(file string, n mediafiles.Numbers) bool {
+	if n.Season == nil || n.Episode == nil {
 		return false
 	}
 	key := [2]int{*n.Season, *n.Episode}
