@@ -27,12 +27,12 @@
 	const shown = $derived(settings ? settingsFind.term : scoped ? scope.term : searchField.term);
 	function settingsTyped(v: string) {
 		settingsFind.term = v;
-		if (appPath(page.url.pathname) !== '/settings' && v.trim()) {
-			settingsFind.focus = true;
-			void goto(to('/settings')).then(() => {
-				if (el?.isConnected) el.focus();
-			});
-		}
+		if (appPath(page.url.pathname) === '/settings' || !v.trim()) return;
+		// The Settings home has its own field, so the typing goes on there. keepFocus: a
+		// letter typed before it shows navigates again, which must not drop the focus.
+		void goto(to('/settings'), { keepFocus: true }).then(() => {
+			if (appPath(page.url.pathname) === '/settings') document.getElementById('settings-find')?.focus();
+		});
 	}
 	// In Settings, "/" anywhere outside a field jumps to this search field.
 	function slash(e: KeyboardEvent) {
