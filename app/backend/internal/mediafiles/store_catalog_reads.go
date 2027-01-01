@@ -552,7 +552,9 @@ func EpisodeFilesOfTitle(ctx context.Context, q database.Lister, titleID int64) 
 }
 
 // TitlesBySourceID maps "movie|tmdb:603" and "show|tvdb:100" (kind, then a
-// tmdb, tvdb or imdb id) to the Library's movie and show titles.
+// tmdb, tvdb, imdb or tvmaze id) to the Library's movie and show titles. A
+// show's copied TMDB id is left out (TrustedTMDB): a server's title with that
+// number is another show.
 func TitlesBySourceID(ctx context.Context, q database.Lister) (map[string]int64, error) {
 	rows, err := q.QueryContext(ctx, "SELECT id, kind, source_ids FROM titles WHERE kind IN ('movie', 'show') AND state != 'removed'")
 	if err != nil {
@@ -570,7 +572,8 @@ func TitlesBySourceID(ctx context.Context, q database.Lister) (map[string]int64,
 		if json.Unmarshal([]byte(raw), &ids) != nil {
 			continue
 		}
-		for _, k := range []string{"tmdb", "tvdb", "imdb"} {
+		ids = Title{Kind: kind, SourceIDs: ids}.TrustedIDs()
+		for _, k := range []string{"tmdb", "tvdb", "imdb", "tvmaze"} {
 			if v := ids[k]; v != "" {
 				out[kind+"|"+k+":"+v] = id
 			}

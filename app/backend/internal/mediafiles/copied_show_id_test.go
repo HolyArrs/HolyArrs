@@ -3,9 +3,11 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
+	"maps"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -64,5 +66,48 @@ func TestKidShowsCopiedID(t *testing.T) {
 	})
 	if len(got) != 2 || got[0].Name != "copy, rated" || got[1].Name != "real" {
 		t.Fatalf("%+v", got)
+	}
+}
+
+// A media server's title is matched by a movie's or show's ids, but never by a
+// show's copied TMDB id.
+func TestTitlesBySourceIDCopied(t *testing.T) {
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	ctx := context.Background()
+	var movie, tvdb, maze int64
+	err = s.Write(ctx, func(tx *sql.Tx) error {
+		for _, c := range []struct {
+			id   *int64
+			kind string
+			ids  map[string]string
+		}{
+			{&movie, "movie", map[string]string{"tmdb": "5", "tvdb": "5"}},
+			{&tvdb, "show", map[string]string{"tmdb": "7", "tvdb": "7", "imdb": "tt7"}},
+			{&maze, "show", map[string]string{"tmdb": "9", "tvmaze": "9"}},
+		} {
+			ti := &Title{Kind: c.kind, Name: "T", SortName: "t", MetadataSource: "tmdb", SourceIDs: c.ids, GateDriver: "none",
+				NewPartsPolicy: "all", ReleaseGate: "released", WhyAdded: "by_hand", Status: "released", State: "active",
+				Aliases: []string{}, MusicTypes: []string{}, Artwork: []string{}}
+			if _, err := database.Insert(tx, "titles", ti, domain.System); err != nil {
+				return err
+			}
+			*c.id = ti.ID
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := TitlesBySourceID(ctx, s.Read())
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]int64{"movie|tmdb:5": movie, "movie|tvdb:5": movie, "show|tvdb:7": tvdb, "show|imdb:tt7": tvdb, "show|tvmaze:9": maze}
+	if !maps.Equal(got, want) {
+		t.Fatalf("keys %v, want %v", got, want)
 	}
 }

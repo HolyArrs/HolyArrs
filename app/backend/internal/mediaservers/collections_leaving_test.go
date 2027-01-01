@@ -24,12 +24,13 @@ type collServer struct {
 	members []string
 	writes  int
 	down    bool
-	lose    bool   // writes happen, the answer is lost
-	only    string // the library holds only this movie
+	lose    bool              // writes happen, the answer is lost
+	only    string            // the library holds only this movie
+	series  map[string]string // the series' ids
 }
 
 func newCollServer(t *testing.T) *collServer {
-	p := &collServer{}
+	p := &collServer{series: map[string]string{"Tvdb": "100"}}
 	p.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		p.mu.Lock()
 		defer p.mu.Unlock()
@@ -69,7 +70,7 @@ func newCollServer(t *testing.T) *collServer {
 			all := []item{
 				{"Id": "m1", "Type": "Movie", "ProviderIds": map[string]string{"Tmdb": "603"}},
 				{"Id": "m2", "Type": "Movie", "ProviderIds": map[string]string{"Imdb": "tt0133093"}},
-				{"Id": "s1", "Type": "Series", "ProviderIds": map[string]string{"Tvdb": "100"}},
+				{"Id": "s1", "Type": "Series", "ProviderIds": p.series},
 			}
 			if p.only != "" {
 				all = slices.DeleteFunc(all, func(it item) bool { return it["Type"] == "Movie" && it["Id"] != p.only })
