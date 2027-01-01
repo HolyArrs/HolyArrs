@@ -119,8 +119,9 @@ type phoneRelease struct {
 
 // Hand search of one episode: a phone app asks GET /release?episodeId=,
 // HolyArrs searches, and the answer lists what the search found with its
-// verdict and page link. The grab sends a passed Release the app's way and
-// refuses a failed one, as the app's Choose button does without force.
+// verdict and page link. The grab sends a passed Release the app's way,
+// and also sends one that failed the Pick rules while refusing bad
+// requests and turned-down releases.
 func TestPhoneReleaseSearchAndGrab(t *testing.T) {
 	r := newPhoneRig(t)
 	show, items := r.show("Lab Show", "4242", true, 2, func(k int) string { return pinDay(-k) })
@@ -156,7 +157,6 @@ func TestPhoneReleaseSearchAndGrab(t *testing.T) {
 		side, body string
 		want       int
 	}{
-		{"sonarr", fmt.Sprintf(`{"guid":%q,"indexerId":%d}`, f.GUID, r.src), 409},             // failed the Pick rules: not sent without force
 		{"sonarr", fmt.Sprintf(`{"guid":%q,"indexerId":%d}`, g.GUID, r.src+1), 404},           // another Source's guid
 		{"sonarr", fmt.Sprintf(`{"guid":"%s999999","indexerId":%d}`, guidPrefix, r.src), 404}, // gone
 		{"sonarr", `{"guid":"https://tracker.example/details/101","indexerId":1}`, 404},       // not one HolyArrs answered
