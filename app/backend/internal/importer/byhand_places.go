@@ -252,9 +252,16 @@ func (im *Importer) byHandPlaces(ctx context.Context, db database.Lister, folder
 	if err != nil {
 		return ps, err
 	}
+	waits, err := im.waitingUnpacks(ctx, done)
+	if err != nil {
+		return ps, err
+	}
 	for _, d := range done {
 		if dr, ok := byID[d.DownloaderID]; ok {
 			if p := im.downloadContent(d, dr); p != "" {
+				ps.Downloads = append(ps.Downloads, p)
+			}
+			if p := im.waitingFolder(d, waits[d.ID]); p != "" {
 				ps.Downloads = append(ps.Downloads, p)
 			}
 		}

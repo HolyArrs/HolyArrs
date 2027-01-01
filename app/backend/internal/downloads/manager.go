@@ -16,6 +16,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -509,6 +510,13 @@ func (m *Manager) publish(topic string, data any) {
 	if m.Live != nil {
 		m.Live.Publish(topic, data)
 	}
+}
+
+// publishEnded tells the pages a download left the list and drops what an
+// import kept unpacked of it: nothing leads a person to those files any more.
+func (m *Manager) publishEnded(ctx context.Context, d domain.Download) {
+	m.publish("download", d)
+	importer.DropUnpacked(ctx, m.Store, d.ID)
 }
 
 func (m *Manager) engine(ctx context.Context, d domain.Downloader) (Engine, error) {

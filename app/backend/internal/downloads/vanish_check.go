@@ -145,7 +145,7 @@ func (m *Manager) movedOut(ctx context.Context, dr domain.Downloader, d domain.D
 		return
 	}
 	m.seen(d.ID)
-	m.publish("download", next)
+	m.publishEnded(ctx, next)
 	m.eventWith(ctx, &next, "download_removed", upperFirst(reason), map[string]any{"moved_out": true})
 	for sid, to := range rest {
 		m.publish("slot", map[string]any{"id": sid, "state": to, "reason": reason})
@@ -170,7 +170,7 @@ func (m *Manager) finishedGone(ctx context.Context, dr domain.Downloader, d doma
 	m.seen(d.ID)
 	off := false
 	m.fromDisk(d.ID, &off)
-	m.publish("download", next)
+	m.publishEnded(ctx, next)
 	m.eventWith(ctx, &next, "download_removed", upperFirst(reason), map[string]any{"outside": true})
 }
 

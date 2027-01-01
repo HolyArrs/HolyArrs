@@ -42,11 +42,11 @@ func (im *Importer) clearByHand(ctx context.Context, rs []ByHandResult) {
 		return
 	}
 	for _, id := range ids {
+		im.dropKeptUnpack(ctx, id)
 		over, err := im.nothingWaits(ctx, id)
 		if err != nil {
 			log.Printf("importer: by hand: reading what still waits of download %d: %v", id, err)
 		} else if over {
-			im.dropKeptUnpack(ctx, id)
 			im.OnImported(ctx, id)
 		}
 	}
@@ -55,16 +55,18 @@ func (im *Importer) clearByHand(ctx context.Context, rs []ByHandResult) {
 // dropKeptUnpack removes the unpack an import kept for the files in it that
 // waited for a person, once none does.
 func (im *Importer) dropKeptUnpack(ctx context.Context, id int64) {
-	if over, err := im.nothingWaits(ctx, id); err != nil || !over {
-		return
-	}
 	var d domain.Download
-	var dr domain.Downloader
-	if database.Get(ctx, im.Store.Read(), "downloads", id, &d) != nil || database.Get(ctx, im.Store.Read(), "downloaders", d.DownloaderID, &dr) != nil {
+	if database.Get(ctx, im.Store.Read(), "downloads", id, &d) != nil {
 		return
 	}
-	if root, ok := domain.MapPath(d.SavePath, dr.PathMap); ok {
-		dropUnpack(root, id)
+	over, err := im.nothingWaits(ctx, id)
+	if err == nil && !over {
+		over, err = im.unpackSettled(ctx, d)
+	}
+	if err != nil {
+		log.Printf("importer: download %d: its unpacked files stay, reading what waits of it: %v", id, err)
+	} else if over {
+		DropUnpacked(ctx, im.Store, id)
 	}
 }
 

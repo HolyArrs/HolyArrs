@@ -143,7 +143,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	sweepPlaces(ctx, db, placesOf(prior)) // what a run cut short left there, before any free space is counted
 	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, t.names()...)
-	defer cleanup()
+	defer im.endUnpack(ctx, d, early || len(waiting) > 0, cleanup)
 	if !dryRun && !early && len(waiting) == 0 && len(prior) == 0 && im.programsOnly(ctx, d, root, cands, unpacked, cleanup) {
 		return nil, ErrProgramsOnly
 	}

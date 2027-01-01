@@ -68,7 +68,8 @@ func (im *Importer) ReviewFile(ctx context.Context, downloadID int64) string {
 
 // ReviewFolder returns a finished download's own folder as HolyArrs sees it
 // (its one top folder, or its one file when it holds a single loose file),
-// for Review's Match files by hand; "" when it can't be read.
+// for Review's Match files by hand; "" when it can't be read. While a file
+// waits in what was unpacked of it, it is that folder, which may lie beside.
 func (im *Importer) ReviewFolder(ctx context.Context, downloadID int64) string {
 	db := im.Store.Read()
 	var d domain.Download
@@ -78,6 +79,11 @@ func (im *Importer) ReviewFolder(ctx context.Context, downloadID int64) string {
 	var dr domain.Downloader
 	if database.Get(ctx, db, "downloaders", d.DownloaderID, &dr) != nil || dr.Removed {
 		return ""
+	}
+	if waits, err := im.waitingUnpacks(ctx, []domain.Download{d}); err != nil {
+		log.Printf("importer: download %d: reading what waits in its unpacked files: %v", d.ID, err)
+	} else if dir := im.waitingFolder(d, waits[d.ID]); dir != "" {
+		return dir
 	}
 	return im.downloadContent(d, dr)
 }

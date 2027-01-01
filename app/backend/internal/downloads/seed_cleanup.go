@@ -293,7 +293,7 @@ func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engi
 	}); err != nil || !done {
 		return
 	}
-	m.publish("download", next)
+	m.publishEnded(ctx, next)
 	if err := e.Remove(ctx, d.ExternalID, deleteFiles); err != nil && !errors.Is(err, ErrNotFound) {
 		if why := refusal(err); why != "" {
 			m.removalRefused(ctx, &next, dr, why, deleteFiles)

@@ -148,7 +148,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
-	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	tmp := filepath.Join(parent, unpackName(downloadID))
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, total})
 	}
@@ -308,7 +308,7 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 	if filepath.Clean(parent) != filepath.Clean(root) {
 		parent = filepath.Dir(parent)
 	}
-	tmp := filepath.Join(parent, fmt.Sprintf(".holyarrs-unpack-%d", downloadID))
+	tmp := filepath.Join(parent, unpackName(downloadID))
 	if !dryRun {
 		unpacking.Store(downloadID, unpackWork{tmp, 0})
 	}
@@ -383,8 +383,6 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 }
 
 var extractOther = archive.Extract
-
-func unpackName(downloadID int64) string { return fmt.Sprintf(".holyarrs-unpack-%d", downloadID) }
 
 // waitsInUnpack says whether a file a person still has to place lies in the
 // download's unpack: a video no episode fits, or, where the plugin put its own
