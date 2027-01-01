@@ -343,3 +343,31 @@ func bookSlotIDs(slots []mediafiles.Slot, versionID, slotID *int64) []mediafiles
 		return false
 	})
 }
+
+// preserveHiddenBookSource keeps a Source's stored book kind and book
+// categories intact when the Source is edited while the books switch is off.
+func preserveHiddenBookSource(src *domain.Source, isNew bool, oldKinds []string, oldCats map[string][]int) {
+	if isNew || startup.FeatureOn(startup.Books) {
+		return
+	}
+	if slices.Contains(oldKinds, "book") && !slices.Contains(src.Kinds, "book") {
+		src.Kinds = append(slices.Clone(src.Kinds), "book")
+	}
+	var keep map[string][]int
+	for _, k := range []string{"ebook", "audiobook"} {
+		if ids, ok := oldCats[k]; ok {
+			if _, exists := src.Categories[k]; !exists {
+				if keep == nil {
+					keep = make(map[string][]int, len(src.Categories)+2)
+					for ck, cv := range src.Categories {
+						keep[ck] = cv
+					}
+				}
+				keep[k] = slices.Clone(ids)
+			}
+		}
+	}
+	if keep != nil {
+		src.Categories = keep
+	}
+}

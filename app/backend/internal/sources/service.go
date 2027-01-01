@@ -624,6 +624,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 	if src.Format == "rss" && (src.UseFor.AutoSearch || src.UseFor.HandSearch) {
 		return "", "", ErrUse
 	}
+	oldKinds, oldCats := src.Kinds, src.Categories
 	if in.Kinds != nil {
 		allowed := allowedSourceKinds()
 		for _, k := range in.Kinds {
@@ -640,6 +641,7 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 	} else if isNew {
 		src.Categories = defaultSourceCategories()
 	}
+	preserveHiddenBookSource(src, isNew, oldKinds, oldCats)
 	if in.MinSeeders != nil {
 		if *in.MinSeeders < 0 {
 			return "", "", ErrSeeders
