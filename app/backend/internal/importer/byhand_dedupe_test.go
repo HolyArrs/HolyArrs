@@ -53,3 +53,63 @@ func TestImportByHandRefusesSecondFileForSameSlot(t *testing.T) {
 		})
 	}
 }
+
+// With a 4K Version beside the main one, each file is guessed onto the Version
+// whose Quality Rules allow it.
+func TestScanByHandGuessesTheVersionByQuality(t *testing.T) {
+	w := showSetup(t, []int{1}, ep(1))
+	loose := t.TempDir()
+	hd := filepath.Join(loose, "Copper.Valley.S01E01.1080p.WEB-DL.H264-GRP.mkv")
+	uhd := filepath.Join(loose, "Copper.Valley.S01E01.2160p.WEB-DL.H265-GRP.mkv")
+	write(t, hd, 2048)
+	write(t, uhd, 4096)
+	im := &Importer{Store: w.s, SavePath: w.dl}
+	scan := func() (int64, int64) {
+		t.Helper()
+		sc, err := im.ScanByHand(context.Background(), loose)
+		if err != nil || len(sc.Files) != 2 {
+			t.Fatalf("scan: %+v, %v", sc, err)
+		}
+		return sc.Files[0].Guess.VersionID, sc.Files[1].Guess.VersionID
+	}
+	main, same := scan()
+	if main != same {
+		t.Fatalf("one Version: %d and %d", main, same)
+	}
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		for id, body := range map[int64]mediafiles.PickRulesBody{1: mediafiles.GoodEveryday(), 2: mediafiles.FourK()} {
+			var p mediafiles.PickRules
+			if err := database.Get(context.Background(), tx, "pick_rules", 1, &p); err != nil {
+				return err
+			}
+			p.Body = body
+			if id == 1 {
+				if err := database.Update(tx, "pick_rules", &p, domain.System); err != nil {
+					return err
+				}
+				continue
+			}
+			p.ID, p.Name = 0, "4K test"
+			if err := database.Insert(tx, "pick_rules", &p, domain.System); err != nil {
+				return err
+			}
+		}
+		for _, q := range []string{
+			`INSERT INTO versions (title_id, label, pick_rules_id, library_folder_id, folder_name, is_main, created_at, created_by, updated_at, updated_by)
+				SELECT title_id, '4K', (SELECT max(id) FROM pick_rules), library_folder_id, folder_name || ' 4K', 0, created_at, created_by, updated_at, updated_by FROM versions`,
+			`INSERT INTO slots (item_id, version_id, state, created_at, created_by, updated_at, updated_by)
+				SELECT item_id, (SELECT max(id) FROM versions), 'wanted', created_at, created_by, updated_at, updated_by FROM slots`,
+		} {
+			if _, err := tx.Exec(q); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	gotHD, got4K := scan()
+	if gotHD != main || got4K == main {
+		t.Fatalf("1080p on %d, 2160p on %d, main %d", gotHD, got4K, main)
+	}
+}

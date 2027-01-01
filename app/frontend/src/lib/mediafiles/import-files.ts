@@ -166,10 +166,9 @@ export function placeKey(p: Pick | null | undefined): string {
 
 // When several ticked files go to the same track, episode, or movie, keeps only
 // one ticked: keep, the one the person just chose, else the best one (music:
-// confidence then size; video: quality then size). Returns the paths it unticked.
-export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, keep?: string): Record<string, boolean> {
+// confidence then size; video: quality then size).
+export function oneTickPerPlace(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, keep?: string) {
 	const best = new Map<string, ByHandFile>();
-	const held: Record<string, boolean> = {};
 	for (const f of files) {
 		const p = picks[f.path];
 		const key = placeKey(p);
@@ -189,9 +188,28 @@ export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick 
 		const lose = better ? was : f;
 		if (better) best.set(key, f);
 		ticked[lose.path] = false;
-		held[lose.path] = true;
 	}
-	return held;
+}
+
+// After the person matched the file at path by hand: it keeps its new place,
+// and the place it left, if no ticked file goes there now, is ticked again as
+// after a scan.
+export function rematched(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, path: string, was: string) {
+	const there = files.filter((f) => f.path !== path && was && placeKey(picks[f.path]) === was);
+	if (!there.some((f) => ticked[f.path])) for (const f of there) ticked[f.path] = startTicked(f, picks[f.path]);
+	oneTickPerPlace(files, picks, ticked, path);
+}
+
+// After the file at path was imported, the others for its place have a file
+// there: Replace is theirs to tick.
+export function filled(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, path: string) {
+	const key = placeKey(picks[path]);
+	for (const f of files) {
+		const p = picks[f.path];
+		if (f.path === path || !p || !key || placeKey(p) !== key) continue;
+		picks[f.path] = { ...p, has_file: true, replace: false };
+		ticked[f.path] = false;
+	}
 }
 
 // After the album's Pressing changes, its tracks change: files picked for that album (or
@@ -211,7 +229,8 @@ export function rematchAlbum(files: ByHandFile[], picks: Record<string, Pick | n
 			t[f.path] = !!ticked[f.path];
 		}
 	}
-	return { picks: p, ticked: t, held: oneTickPerTrack(files, p, t) };
+	oneTickPerPlace(files, p, t);
+	return { picks: p, ticked: t };
 }
 
 // A pick on the album with its track cleared, for when the album's tracks changed.

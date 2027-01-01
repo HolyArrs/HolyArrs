@@ -6,7 +6,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
-	import { FolderPicker, LibraryToolPage, adoptParts, blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerTrack, placeKey, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
+	import { FolderPicker, LibraryToolPage, adoptParts, blocker, episodeCode, itemsFor, pickLine, resultLine, startPick, startTicked, oneTickPerPlace, placeKey, rematched, filled, rematchAlbum, dropTrack, type ByHandFile, type ByHandResult, type ByHandScan, type ImportMode, type Pick } from '#lib/mediafiles/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -85,7 +85,7 @@
 				p[f.path] = startPick(f);
 				t[f.path] = startTicked(f, p[f.path]);
 			}
-			oneTickPerTrack(s.files, p, t);
+			oneTickPerPlace(s.files, p, t);
 			picks = p;
 			ticked = t;
 			scan = s;
@@ -228,6 +228,7 @@
 						slot_id: trackSlot(pickedTrack)?.id
 					}
 				: {};
+		const was = placeKey(picks[editFor]);
 		picks[editFor] = {
 			...music,
 			title_id: chosen.id,
@@ -241,7 +242,7 @@
 		};
 		const f = files.find((x) => x.path === editFor);
 		ticked[editFor] = !!f && !blocker(f, picks[editFor]);
-		oneTickPerTrack(files, picks, ticked);
+		rematched(files, picks, ticked, editFor, was);
 		editFor = null;
 	}
 
@@ -250,7 +251,7 @@
 		if (!p) return;
 		picks[f.path] = { ...p, replace: on };
 		ticked[f.path] = !blocker(f, picks[f.path]);
-		oneTickPerTrack(files, picks, ticked);
+		oneTickPerPlace(files, picks, ticked);
 	}
 
 	async function doImport() {
@@ -275,6 +276,7 @@
 						ticked[x.path] = false;
 						const p = picks[x.path];
 						if (p) picks[x.path] = { ...p, has_file: true, replace: false };
+						filled(files, picks, ticked, x.path);
 					}
 				}
 				n += r.placed;
@@ -328,7 +330,7 @@
 						<li data-testid="import-file">
 							<div class="top">
 								<label class="tick">
-									<input type="checkbox" bind:checked={ticked[f.path]} onchange={() => oneTickPerTrack(files, picks, ticked, f.path)} disabled={!!why || importing} aria-label={tr('library.byHand.importName', { name: ltr(f.name) })} />
+									<input type="checkbox" bind:checked={ticked[f.path]} onchange={() => oneTickPerPlace(files, picks, ticked, f.path)} disabled={!!why || importing} aria-label={tr('library.byHand.importName', { name: ltr(f.name) })} />
 									<span class="mono small path">{f.name}</span>
 								</label>
 								<span class="meta xs muted">{bytes(f.size)}{#if f.quality}{' · '}{stepLabel(f.quality)}{/if}</span>
