@@ -390,19 +390,6 @@ func (m *Manager) removeFromClient(ctx context.Context, dr domain.Downloader, id
 	return left
 }
 
-// dangerous returns names of files that run code or hide their type. The bidi control characters reverse text, so a name can look like a harmless extension.
-func dangerous(files []File) []string {
-	var bad []string
-	for _, f := range files {
-		name := path.Base(strings.ReplaceAll(f.Name, `\`, "/"))
-		ext := strings.ToLower(path.Ext(strings.TrimRight(name, ". ")))
-		if dangerousExt[ext] || strings.ContainsAny(name, "‭‮⁦⁧⁨⁩") {
-			bad = append(bad, name)
-		}
-	}
-	return bad
-}
-
 // passwordNote spots the text file fake Releases ship to ask for a password.
 func passwordNote(name string) bool {
 	low := strings.ToLower(name)

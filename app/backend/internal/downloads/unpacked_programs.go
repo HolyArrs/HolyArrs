@@ -11,6 +11,25 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+// pythonExt lists Python programs. They need Python to run and people keep small
+// ones beside their media, so unlike dangerousExt they never cost a good download.
+var pythonExt = map[string]bool{".py": true, ".pyw": true, ".pyc": true, ".pyz": true}
+
+// dangerous returns names of files that run code or hide their type. The bidi control characters reverse text, so a name can look like a harmless extension.
+// Python programs only count when no media came with them and no archive is big enough to hold it.
+func dangerous(files []File) []string {
+	python := !hasMedia(files) && archiveSetSize(files) < mediafiles.MinVideo
+	var bad []string
+	for _, f := range files {
+		name := path.Base(strings.ReplaceAll(f.Name, `\`, "/"))
+		ext := strings.ToLower(path.Ext(strings.TrimRight(name, ". ")))
+		if dangerousExt[ext] || python && pythonExt[ext] || strings.ContainsAny(name, "‭‮⁦⁧⁨⁩") {
+			bad = append(bad, name)
+		}
+	}
+	return bad
+}
+
 // FailUnpacked fails a finished download whose archives held programs, given
 // what they held, and the size of the other files beside them, once the importer
 // found no media in it. Programs loose in a
@@ -52,7 +71,7 @@ func onlyPrograms(files []domain.SeenFile, other int64) bool {
 	programs := false
 	for _, f := range files {
 		name := path.Base(strings.ReplaceAll(f.Name, `\`, "/"))
-		if dangerousExt[strings.ToLower(path.Ext(strings.TrimRight(name, ". ")))] {
+		if ext := strings.ToLower(path.Ext(strings.TrimRight(name, ". "))); dangerousExt[ext] || pythonExt[ext] {
 			programs = true
 		} else {
 			other += f.Size

@@ -209,6 +209,7 @@ func TestArchivesThatAreNotOnlyProgramsKeepTheDownload(t *testing.T) {
 		state mediafiles.SlotState
 	}{
 		"media beside a stray program":       {map[string]int{packedRel + ".mkv": bigEnough, "setup.exe": 100}, mediafiles.SlotInLibrary},
+		"media beside a stray script":        {map[string]int{packedRel + ".mkv": bigEnough, "tools/rename.py": 100}, mediafiles.SlotInLibrary},
 		"small media beside a stray program": {map[string]int{packedRel + ".mkv": 4096, "pad.bin": bigEnough, "setup.exe": 100}, mediafiles.SlotInLibrary},
 		"a big archive inside":               {map[string]int{"inner.rar": bigEnough, "setup.exe": 100}, mediafiles.SlotNeedsADecision},
 		"no program":                         {map[string]int{"book.pdf": bigEnough}, mediafiles.SlotNeedsADecision},

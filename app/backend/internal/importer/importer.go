@@ -169,7 +169,8 @@ func IsMedia(ext string) bool {
 
 var programExt = map[string]bool{".exe": true, ".scr": true, ".bat": true, ".cmd": true, ".msi": true, ".lnk": true,
 	".js": true, ".vbs": true, ".ps1": true, ".com": true, ".sh": true,
-	".dll": true, ".jar": true, ".apk": true}
+	".dll": true, ".jar": true, ".apk": true,
+	".py": true, ".pyw": true, ".pyc": true, ".pyz": true}
 
 func safeName(s string) string { return mediafiles.CleanName(s) }
 
