@@ -39,8 +39,12 @@ test('the Source is asked by the app, says when to slow down, and answers for bo
 	}
 
 	const ebooks = await names('t=search&q=salt+lantern&cat=7020');
-	expect(ebooks).toHaveLength(3);
+	expect(ebooks).toHaveLength(9);
 	expect(ebooks).toContain('Hollis Grane - The Salt Lantern (2008) [EPUB]');
+	expect(ebooks).toContain('Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP');
+	expect(ebooks).toContain('The Salt Lantern by Mara Ellwood [ENG / EPUB MOBI]');
+	const allReleases = (await (await fetch(`${source}/releases`)).json()) as { id: string; hash: string }[];
+	expect(new Set(allReleases.map((r) => r.hash)).size).toBe(allReleases.length);
 	const audiobooks = await names('t=book&author=Ellwood&title=The+Salt+Lantern&cat=3030');
 	expect(audiobooks.length).toBeGreaterThan(6);
 	expect(audiobooks.filter((n) => /\[EPUB\]|1080p|Observatory/.test(n))).toEqual([]);
