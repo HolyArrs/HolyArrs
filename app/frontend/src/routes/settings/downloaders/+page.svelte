@@ -21,7 +21,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, handlingKinds, AfterDownload, downloaderKindGroups, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { UnpackSpace, AppTiles, FailedNothingField, UsenetFill, usenetFillBody, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, handlingKinds, AfterDownload, downloaderKindGroups, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount, untrack } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -302,9 +302,7 @@
 			stalled_after_hours: Number(settings.stalled_after_hours),
 			stalled_act_hours: Number(settings.stalled_act_hours),
 			grab_spacing_seconds: Number(settings.grab_spacing_seconds),
-			dead_metadata_minutes: Number(settings.dead_metadata_minutes) || 0,
-			crawl_kbps: Number(settings.crawl_kbps) || 0,
-			crawl_hours: Number(settings.crawl_hours) || 0
+			...usenetFillBody(settings)
 		};
 		if (body.stalled_act_hours < body.stalled_after_hours) {
 			await stallFields?.refuse(t('settings.downloaders.actSooner'));
@@ -655,6 +653,7 @@
 					<p class="hint">{t('settings.downloaders.crawlHint')}</p>
 			{/if}
 			{/if}
+			<UsenetFill {settings} show={kinds.torrent && kinds.usenet} />
 			<label class="checkline">
 				<input id="replace-removed" type="checkbox" bind:checked={settings.replace_vanished} />
 				<span><b>{t('settings.downloaders.replace')}</b><br /><span class="hint">{t('settings.downloaders.replaceHint')}</span></span>
