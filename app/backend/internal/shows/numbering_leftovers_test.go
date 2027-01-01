@@ -320,6 +320,10 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 			if _, err := svc.SwitchSource(ctx, res[0].TitleID, "tvmaze", domain.System); err != nil {
 				t.Fatal(err)
 			}
+			// The switch asks for the rescan itself.
+			if got := countJobs(t, s, library.KindRescanTitle); got != 1 {
+				t.Errorf("%d rescans queued, want 1", got)
+			}
 			if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
 				t.Fatal(err)
 			}
