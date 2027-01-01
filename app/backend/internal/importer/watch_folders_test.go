@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func TestWatchPass(t *testing.T) {
@@ -153,7 +154,7 @@ func TestWatchPassLeavesTrailersAndClips(t *testing.T) {
 		}
 		// The scan says why it was left, and it can still be picked.
 		scan, err := (&Importer{Store: w.s}).ScanByHand(ctx, drop)
-		if err != nil || len(scan.Files) != 1 || scan.Files[0].Note != bonusNote {
+		if err != nil || len(scan.Files) != 1 || scan.Files[0].Note != BonusNote {
 			t.Fatalf("scan: %v %+v", err, scan.Files)
 		}
 		res, err := (&Importer{Store: w.s}).ImportByHand(ctx, []ByHandItem{{Path: filepath.Join(drop, trailer), SlotID: w.slots[3]}}, domain.System)
@@ -359,6 +360,59 @@ func TestWatchPassTakesAFullLengthVideoWithSuchAWord(t *testing.T) {
 			}
 			if got := w.slot(t, 1).FileID != nil; got != c.taken {
 				t.Errorf("taken %v, want %v", got, c.taken)
+			}
+		})
+	}
+}
+
+// A big file with such a word waits for a person in a watched folder while its
+// length and a running time cannot be compared, whatever its size (#3785).
+func TestWatchPassLeavesBigVideoItCannotCompare(t *testing.T) {
+	ctx := context.Background()
+	old := time.Now().Add(-time.Hour)
+	for what, c := range map[string]struct {
+		file    string
+		secs    int // 0: no length in it
+		runtime string
+	}{
+		"no length":                  {"Copper.Valley.S01E01.Interview.1080p.WEB.wmv", 0, "45"},
+		"no length, no running time": {"Copper.Valley.S01E01.Interview.1080p.WEB.wmv", 0, "NULL"},
+		"short, no running time":     {"Copper.Valley.S01E01.Trailer.2160p.WEB-DL.mp4", 150, "NULL"},
+		"long, no running time":      {"Copper.Valley.S01E01.Interview.1080p.WEB.mp4", 2700, "NULL"},
+		"group, no running time":     {"Copper.Valley.S01E01.1080p.WEB.H264-EXTRA.mp4", 2700, "NULL"},
+	} {
+		t.Run(what, func(t *testing.T) {
+			w := showSetup(t, nil)
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE items SET runtime = " + c.runtime)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			drop := t.TempDir()
+			p := filepath.Join(drop, c.file)
+			b := []byte("w")
+			if c.secs > 0 {
+				b = append(mp4Lasting(c.secs), "\x0b\xeb\xc2\x00mdat"...) // 200 MB of pictures
+			}
+			if err := os.WriteFile(p, b, 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Truncate(p, int64(len(b))+200_000_000-8); err != nil {
+				t.Fatal(err)
+			}
+			_ = os.Chtimes(p, old, old)
+			if info, _ := mediafiles.Inspect(p); int(info.Duration.Seconds()) != c.secs {
+				t.Fatalf("the test file plays %v", info.Duration)
+			}
+			if _, err := SaveWatchFolders(ctx, w.s, []string{drop}, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if err := (&Importer{Store: w.s}).WatchPass(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if w.slot(t, 1).FileID != nil {
+				t.Error("imported without a person looking")
 			}
 		})
 	}

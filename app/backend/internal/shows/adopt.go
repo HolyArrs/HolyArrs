@@ -153,7 +153,7 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 // count, as in Sonarr. A file naming no episode, whose numbers and name
 // disagree, or naming an episode a bigger file holds too, is listed with
 // the reason and left alone.
-func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) []library.AdoptEpisodeFile {
+func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string, dir ...string) []library.AdoptEpisodeFile {
 	x, ref := newEpisodeIndex(sh), nameRef(sh)
 	by := folderNumbering(vids, ref, order, x.refs)
 	out := make([]library.AdoptEpisodeFile, 0, len(vids))
@@ -169,6 +169,7 @@ func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) 
 		default:
 			m = x.matchFile(p, path.Base(v.Path), order)
 		}
+		m = x.leaveBonus(m, sh, v.Path, dir)
 		out = append(out, library.AdoptEpisodeFile{Path: v.Path, Size: v.Size, Episodes: []string{}})
 		ms = append(ms, m)
 	}
@@ -308,7 +309,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 			vids = library.ListVideosN(lf.Path, name, maxShowVideos, names...)
 			c.Videos = vids
 		}
-		c.Files = mapEpisodeFiles(vids, sh, defs.EpisodeOrder)
+		c.Files = mapEpisodeFiles(vids, sh, defs.EpisodeOrder, lf.Path)
 		for _, f := range c.Files {
 			if len(f.Episodes) > 0 {
 				c.Episodes += len(f.Episodes)
@@ -580,6 +581,7 @@ func storedShow(ctx context.Context, db library.Reader, t mediafiles.Title) (met
 	if t.EpisodeOrder != nil && *t.EpisodeOrder != "" {
 		order = *t.EpisodeOrder
 	}
+	addRunningTimes(&sh, t, items)
 	return sh, byKey, order, nil
 }
 
@@ -626,7 +628,7 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		}
 	}
 	n := 0
-	for _, af := range mapEpisodeFiles(unknown, sh, order) {
+	for _, af := range mapEpisodeFiles(unknown, sh, order, lf.Path) {
 		note := notes[strings.ToLower(af.Path)]
 		// The episode list may have changed since, so a file numbered another
 		// way is tried again.
@@ -751,34 +753,6 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		known[strings.ToLower(af.Path)] = true
 	}
 	return n, nil
-}
-
-// seasonsDiffer is the leftover reason of a file the old app numbered by
-// other seasons than the show here.
-const seasonsDiffer = "seasons_differ"
-
-// leftoverReason is the short key the app translates for why a found file
-// fills no episode; slots is how many of its episodes have a Slot.
-func leftoverReason(af library.AdoptEpisodeFile, slots int) string {
-	switch {
-	case len(af.Keys) > 0 && slots == len(af.Keys):
-		return "episode_has_file"
-	case len(af.Keys) > 0:
-		return "episode_not_listed"
-	case strings.Contains(af.Why, whyOtherLayout) || strings.Contains(af.Why, whyNumbersAlone):
-		// Other files of its season are numbered another way (outvoted, shaky).
-		return mediafiles.ReasonNumberedOtherwise
-	case strings.Contains(af.Why, "no episode numbers"):
-		return "no_episode_numbers"
-	case strings.Contains(af.Why, "whole seasons"):
-		return "whole_season"
-	case strings.Contains(af.Why, "bigger file"):
-		return "bigger_file_same_episode"
-	case af.Check == checkDisagree && !strings.Contains(af.Why, "claims"):
-		// Its episode name is another episode's, or close to one.
-		return "name_disagrees"
-	}
-	return "episode_not_listed"
 }
 
 // showFolderOK says folder is a show folder directly in the Library
