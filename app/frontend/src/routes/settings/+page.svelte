@@ -108,6 +108,18 @@
 	}
 
 	onMount(() => {
+		if (settingsFind.focus) {
+			settingsFind.focus = false;
+			settingsNav.move = null;
+			clearFlight();
+			void tick().then(() => {
+				if (!findEl) return;
+				findEl.focus({ preventScroll: true });
+				const end = findEl.value.length;
+				findEl.setSelectionRange(end, end);
+			});
+			return;
+		}
 		const back = settingsNav.move === 'back' ? settingsNav.group : null;
 		settingsNav.move = null;
 		if (!back) {
