@@ -46,19 +46,6 @@ var seedGoalAdapters = map[string]bool{"qbittorrent": true, "rtorrent": true}
 // refused for them. aria2 reports a ratio but no seeding time.
 var indexerGoalAdapters = map[string]bool{"transmission": true, "deluge": true, "aria2": true}
 
-// holdsToGoal says whether j is held to the Indexer's goal g; plugin says a
-// plugin serves its Downloader.
-func holdsToGoal(plugin bool, adapter string, g domain.SeedGoal, j Job) bool {
-	// aria2 cannot say a seed time was met. It got the goal with the torrent,
-	// so its stop decides. A ratio it always knows, 0 too.
-	if adapter == "aria2" {
-		return g.Minutes == nil
-	}
-	// A plugin that reports neither number cannot be held to the goal, so its
-	// stop decides. The built-in apps report 0 for nothing seeded yet.
-	return !(plugin && j.Ratio <= 0 && j.SeedingTime <= 0)
-}
-
 // applySeeding checks c and stores it on d.
 func applySeeding(c SeedingChoice, d *domain.Downloader) error {
 	if c.Ratio != nil && (*c.Ratio <= 0 || *c.Ratio > 1000) || c.Minutes != nil && (*c.Minutes < 1 || *c.Minutes > 525600) {
@@ -158,11 +145,17 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			if sg != nil {
 				g = *sg
 			}
-			indexer := sg != nil && holdsToGoal(m.pluginServed(dr), dr.Adapter, *sg, j)
-			// aria2's stop meets a time goal only when its own options held the
-			// torrent to it: one sent before the goal was passed on does not.
-			if sg != nil && !indexer && dr.Adapter == "aria2" && clientStopped(dr.Adapter, j) && !aria2Held(ctx, e, d.ExternalID, *sg) {
-				indexer = true
+			// A plugin that reports neither number cannot be held to the goal, so
+			// its stop decides. The built-in apps report 0 for nothing seeded yet.
+			indexer := sg != nil && !(m.pluginServed(dr) && j.Ratio <= 0 && j.SeedingTime <= 0)
+			// aria2 reports no seeding time, so its stop meets a time goal when its
+			// own options held the torrent to it.
+			if indexer && sg.Minutes != nil && dr.Adapter == "aria2" && clientStopped(dr.Adapter, j) {
+				held, err := aria2Held(ctx, e, d.ExternalID, *sg, j.Ratio)
+				if err != nil {
+					continue
+				}
+				indexer = !held
 			}
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.

@@ -490,25 +490,47 @@ func TestAria2HeldToTheSeedGoal(t *testing.T) {
 	for name, c := range map[string]struct {
 		sent, want *domain.SeedGoal
 		held       bool
+		own        float64
+		time       string // the seed-time of aria2's own settings
 	}{
-		"sent with both": {&both, &both, true}, "sent with the time": {&days, &days, true},
-		"sent without": {nil, &days, false}, "sent without, both asked": {nil, &both, false},
-		"time raised since": {&days, &domain.SeedGoal{Minutes: ptr(10000)}, false},
+		"sent with both": {&both, &both, true, 2, ""}, "sent with the time": {&days, &days, true, 3, ""},
+		"sent without": {nil, &days, false, 0, ""}, "sent without, both asked": {nil, &both, false, 1, ""},
+		"time raised since": {&days, &domain.SeedGoal{Minutes: ptr(10000)}, false, 0, ""},
+		"its own time, reached": {nil, &days, true, 0.3, "10000"},
+		"its own time, its ratio came first": {nil, &days, false, 1, "10000"},
+		"its own time with a fraction": {nil, &days, true, 0.3, "4320.5"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := &fakeAria2{opts: map[string]string{"seed-ratio": "1.0"}}
+			if c.time != "" {
+				f.opts["seed-time"] = c.time
+			}
 			e := NewAria2(startAria2(t, f), "", nil)
 			id, err := e.Add(context.Background(), AddRequest{URL: a2Source(t, rtTorrentFile("Lab.mkv", []byte("x"))), Category: "holyarrs", AllowLocal: true, SeedGoal: c.sent})
 			if err != nil {
 				t.Fatal(err)
 			}
-			if got := aria2Held(context.Background(), e, id, *c.want); got != c.held {
+			if got, _ := aria2Held(context.Background(), e, id, *c.want, c.own); got != c.held {
 				t.Fatalf("held %v, want %v", got, c.held)
 			}
 			f.optionFault = true
-			if aria2Held(context.Background(), e, id, *c.want) {
+			if held, err := aria2Held(context.Background(), e, id, *c.want, c.own); held || err == nil {
 				t.Fatal("held while aria2 does not say")
 			}
 		})
+	}
+}
+
+// Seeding torrents take download places unless aria2 is told otherwise.
+func TestAria2HealthSaysSeedingTakesDownloadPlaces(t *testing.T) {
+	for value, want := range map[string]bool{"false": true, "true": false} {
+		f := &fakeAria2{opts: map[string]string{"bt-detach-seed-only": value}}
+		h, err := NewAria2(startAria2(t, f), "", nil).Health(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := strings.Contains(h.Note, "bt-detach-seed-only"); got != want {
+			t.Errorf("%s: note %q", value, h.Note)
+		}
 	}
 }
