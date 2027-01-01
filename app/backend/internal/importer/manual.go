@@ -65,6 +65,16 @@ func CleanByHandPath(p string, places ByHandPlaces) (string, error) {
 	return p, nil
 }
 
+// slotsByItem are a Version's Slots by what they are for.
+func slotsByItem(ctx context.Context, db *sql.DB, version int64) (map[int64]mediafiles.Slot, error) {
+	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", version)
+	out := map[int64]mediafiles.Slot{}
+	for _, s := range slots {
+		out[s.ItemID] = s
+	}
+	return out, err
+}
+
 func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFolder, p string) bool {
 	for _, lf := range folders {
 		if !under(lf.Path, p) {
@@ -86,21 +96,11 @@ func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFo
 	return false
 }
 
-type byHandTitle struct {
-	t     mediafiles.Title
-	main  int64
-	slots map[int64]mediafiles.Slot
-	refs  []mediafiles.EpisodeRef
-	movie mediafiles.Item
-	names []string              // the title's and its episodes'
-	near  map[string][]partFile // by folder, see noteSplit
-}
-
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
+	bt := &byHandTitle{near: nearOf(cache)}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -119,12 +119,8 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 			bt.names = append(bt.names, *it.Name)
 		}
 	}
-	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", bt.main)
-	if err != nil {
+	if bt.slots, err = slotsByItem(ctx, db, bt.main); err != nil {
 		return nil, err
-	}
-	for _, s := range slots {
-		bt.slots[s.ItemID] = s
 	}
 	cache[id] = bt
 	return bt, nil
