@@ -7,6 +7,7 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -47,10 +48,117 @@ func OpenMovieLineAsks(ctx context.Context, db *sql.DB, tmdbID string, me int64)
 	return out, rows.Err()
 }
 
+type openAsksBatchKey struct{}
+
+type openAsksBatch struct {
+	me       int64
+	movies   map[string]*AskBrief
+	shows    map[string]*AskBrief
+	hasMovie map[string]bool
+	hasShow  map[string]bool
+}
+
+func openAsksOf(ctx context.Context, me int64) *openAsksBatch {
+	b, _ := ctx.Value(openAsksBatchKey{}).(*openAsksBatch)
+	if b == nil || b.me != me {
+		return nil
+	}
+	return b
+}
+
+func dedupeIDs(ids []string) ([]string, map[string]bool) {
+	has := make(map[string]bool, len(ids))
+	out := make([]string, 0, len(ids))
+	for _, id := range ids {
+		if id == "" || has[id] {
+			continue
+		}
+		has[id] = true
+		out = append(out, id)
+	}
+	return out, has
+}
+
+// WithOpenAsks reads open plain movie and TMDB show asks for the requested
+// ids in two queries and stores them on ctx so OpenMovieAsk/OpenShowAsk avoid
+// per-card lookups.
+func WithOpenAsks(ctx context.Context, db database.Lister, movieTMDBIDs, showTMDBIDs []string, me int64) (context.Context, error) {
+	mIDs, hasMovie := dedupeIDs(movieTMDBIDs)
+	sIDs, hasShow := dedupeIDs(showTMDBIDs)
+	if len(mIDs) == 0 && len(sIDs) == 0 {
+		return ctx, nil
+	}
+	batch := &openAsksBatch{
+		me: me, movies: map[string]*AskBrief{}, shows: map[string]*AskBrief{},
+		hasMovie: hasMovie, hasShow: hasShow,
+	}
+	if len(mIDs) > 0 {
+		raw, err := json.Marshal(mIDs)
+		if err != nil {
+			return ctx, err
+		}
+		rows, err := db.QueryContext(ctx, openMovieAsksBatchSQL, me, string(raw))
+		if err != nil {
+			return ctx, err
+		}
+		for rows.Next() {
+			var tmdb string
+			var b AskBrief
+			if err := rows.Scan(&tmdb, &b.ID, &b.State, &b.Mine, &b.People); err != nil {
+				_ = rows.Close()
+				return ctx, err
+			}
+			b.StateLabel = StateLabels[b.State]
+			batch.movies[tmdb] = &b
+		}
+		if err := rows.Err(); err != nil {
+			_ = rows.Close()
+			return ctx, err
+		}
+		_ = rows.Close()
+	}
+	if len(sIDs) > 0 {
+		raw, err := json.Marshal(sIDs)
+		if err != nil {
+			return ctx, err
+		}
+		rows, err := db.QueryContext(ctx, openShowAsksBatchSQL, me, string(raw))
+		if err != nil {
+			return ctx, err
+		}
+		for rows.Next() {
+			var tmdb, seasons string
+			var b AskBrief
+			if err := rows.Scan(&tmdb, &b.ID, &b.State, &seasons, &b.Mine, &b.People); err != nil {
+				_ = rows.Close()
+				return ctx, err
+			}
+			if _, exists := batch.shows[tmdb]; exists {
+				continue // ORDER BY a.id keeps the oldest open ask
+			}
+			b.StateLabel = StateLabels[b.State]
+			b.Seasons = []int{}
+			_ = json.Unmarshal([]byte(seasons), &b.Seasons)
+			batch.shows[tmdb] = &b
+		}
+		if err := rows.Err(); err != nil {
+			_ = rows.Close()
+			return ctx, err
+		}
+		_ = rows.Close()
+	}
+	return context.WithValue(ctx, openAsksBatchKey{}, batch), nil
+}
+
 // OpenMovieAsk finds the open plain or 4K ask for a movie, if any. The
 // plain one is the main copy's: an ask on a line kept as its own copy is
 // told by OpenMovieLineAsks.
 func OpenMovieAsk(ctx context.Context, db *sql.DB, tmdbID string, me int64, fourK bool) (*AskBrief, error) {
+	if !fourK {
+		if b := openAsksOf(ctx, me); b != nil && b.hasMovie[tmdbID] {
+			return b.movies[tmdbID], nil
+		}
+	}
 	var b AskBrief
 	err := db.QueryRowContext(ctx, openMovieAskSQL,
 		me, tmdbID, fourK).Scan(&b.ID, &b.State, &b.Mine, &b.People)
@@ -66,6 +174,11 @@ func OpenMovieAsk(ctx context.Context, db *sql.DB, tmdbID string, me int64, four
 
 // OpenShowAsk finds the oldest open ask for a show with any of ids, if any.
 func OpenShowAsk(ctx context.Context, db *sql.DB, ids map[string]string, me int64) (*AskBrief, error) {
+	if len(ids) == 1 && ids["tmdb"] != "" {
+		if b := openAsksOf(ctx, me); b != nil && b.hasShow[ids["tmdb"]] {
+			return b.shows[ids["tmdb"]], nil
+		}
+	}
 	var or []string
 	var args []any
 	args = append(args, me)

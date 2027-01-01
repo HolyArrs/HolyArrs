@@ -87,6 +87,9 @@ func (h *Handlers) CachedRow(ctx context.Context, d metadata.Discoverer, row, ki
 // LibraryJoin finds the Library title, the Never-add entry and the open ask
 // for one item.
 func (h *Handlers) LibraryJoin(ctx context.Context, it metadata.DiscoverItem, me int64) (ItemView, bool, error) {
+	if jb := joinBatchOf(ctx, me); jb != nil {
+		return h.libraryJoinFromBatch(ctx, jb, it, me)
+	}
 	v := ItemView{DiscoverItem: it}
 	if v.Genres == nil {
 		v.Genres = []string{}
@@ -164,24 +167,7 @@ func (h *Handlers) DropNeverAdd(ctx context.Context, items []metadata.DiscoverIt
 // JoinItems joins up to n items with the Library, leaving out Never-add
 // items and the ones the person on ctx has hidden.
 func (h *Handlers) JoinItems(ctx context.Context, items []metadata.DiscoverItem, me int64, n int) ([]ItemView, error) {
-	out := []ItemView{}
-	items, err := h.dropHidden(ctx, items)
-	if err != nil {
-		return nil, err
-	}
-	for _, it := range items {
-		if len(out) == n {
-			break
-		}
-		v, never, err := h.LibraryJoin(ctx, it, me)
-		if err != nil {
-			return nil, err
-		}
-		if !never {
-			out = append(out, v)
-		}
-	}
-	return out, nil
+	return h.joinItems(ctx, items, me, n)
 }
 
 func (h *Handlers) discoverRow(w http.ResponseWriter, r *http.Request) {

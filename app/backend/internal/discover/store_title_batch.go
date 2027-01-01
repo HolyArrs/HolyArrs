@@ -10,6 +10,8 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
@@ -225,4 +227,241 @@ func (b *titleBatch) asksFor(id int64) []requests.View {
 		return v
 	}
 	return []requests.View{}
+}
+
+var (
+	joinTitlesByTMDBSQL = `SELECT id, kind, json_extract(source_ids, '$.tmdb') FROM titles
+		WHERE json_extract(source_ids, '$.tmdb') IN (SELECT value FROM json_each(?))
+		AND +kind IN ('movie', 'show') AND state != 'removed' AND ` + mediafiles.TrustedTMDBSQL
+	joinLibraryCardsSQL = `SELECT id, kind FROM titles WHERE id IN (SELECT value FROM json_each(?)) AND state != 'removed'`
+	joinNeverAddSQL     = `SELECT kind, json_extract(source_ids, '$.tmdb') FROM never_add WHERE kind IN ('movie', 'show') AND json_extract(source_ids, '$.tmdb') IS NOT NULL AND NOT ` + mediafiles.CopiedTMDB("")
+)
+
+type joinBatchKey struct{}
+
+type joinBatch struct {
+	me           int64
+	titles       map[[2]string]int64
+	libraryCards map[[2]string]bool // kind + id string
+	owned        map[[2]string][]string
+	neverAdd     map[[2]string]bool
+	hiddenDone   bool
+}
+
+func joinBatchOf(ctx context.Context, me int64) *joinBatch {
+	b, _ := ctx.Value(joinBatchKey{}).(*joinBatch)
+	if b == nil || b.me != me {
+		return nil
+	}
+	return b
+}
+
+// WithJoinBatch loads Library matches, media-server ownership, Never-add
+// entries, freshness dates, and open asks for items in a small fixed number
+// of queries so ExploreViews/JoinItems do not query once per card.
+func WithJoinBatch(ctx context.Context, db database.Lister, items []metadata.DiscoverItem, me int64, now time.Time) (context.Context, error) {
+	jb := &joinBatch{
+		me: me, titles: map[[2]string]int64{}, libraryCards: map[[2]string]bool{},
+		owned: map[[2]string][]string{}, neverAdd: map[[2]string]bool{},
+	}
+	if len(items) == 0 {
+		return context.WithValue(ctx, joinBatchKey{}, jb), nil
+	}
+	var cardIDs []int64
+	cardSeen := map[int64]bool{}
+	var tmdbIDs []string
+	tmdbSeen := map[string]bool{}
+	var movieTMDB, showTMDB []string
+	var ownedItems []mediaservers.OwnedTitle
+	ownedKeys := make([][2]string, 0, len(items))
+	ownedSeen := map[[2]string]bool{}
+	for _, it := range items {
+		if id, ok := metadata.LibraryCard(it.TMDBID); ok {
+			if !cardSeen[id] {
+				cardSeen[id] = true
+				cardIDs = append(cardIDs, id)
+			}
+			continue
+		}
+		if it.TMDBID == "" {
+			continue
+		}
+		if !tmdbSeen[it.TMDBID] {
+			tmdbSeen[it.TMDBID] = true
+			tmdbIDs = append(tmdbIDs, it.TMDBID)
+		}
+		k := [2]string{it.Kind, it.TMDBID}
+		if !ownedSeen[k] {
+			ownedSeen[k] = true
+			if it.Kind == "show" {
+				showTMDB = append(showTMDB, it.TMDBID)
+			} else {
+				movieTMDB = append(movieTMDB, it.TMDBID)
+			}
+			ownedKeys = append(ownedKeys, k)
+			ownedItems = append(ownedItems, mediaservers.OwnedTitle{Kind: it.Kind, IDs: map[string]string{"tmdb": it.TMDBID}})
+		}
+	}
+
+	var freshTargets []freshTarget
+	if len(cardIDs) > 0 {
+		raw, err := json.Marshal(cardIDs)
+		if err != nil {
+			return ctx, err
+		}
+		rows, err := db.QueryContext(ctx, joinLibraryCardsSQL, string(raw))
+		if err != nil {
+			return ctx, err
+		}
+		for rows.Next() {
+			var id int64
+			var kind string
+			if err := rows.Scan(&id, &kind); err != nil {
+				_ = rows.Close()
+				return ctx, err
+			}
+			jb.libraryCards[[2]string{kind, jsonInt(id)}] = true
+			freshTargets = append(freshTargets, freshTarget{TitleID: id, Kind: kind})
+		}
+		if err := rows.Err(); err != nil {
+			_ = rows.Close()
+			return ctx, err
+		}
+		_ = rows.Close()
+	}
+
+	if len(tmdbIDs) > 0 {
+		raw, err := json.Marshal(tmdbIDs)
+		if err != nil {
+			return ctx, err
+		}
+		rows, err := db.QueryContext(ctx, joinTitlesByTMDBSQL, string(raw))
+		if err != nil {
+			return ctx, err
+		}
+		for rows.Next() {
+			var id int64
+			var kind, tmdb string
+			if err := rows.Scan(&id, &kind, &tmdb); err != nil {
+				_ = rows.Close()
+				return ctx, err
+			}
+			k := [2]string{kind, tmdb}
+			if _, exists := jb.titles[k]; !exists {
+				jb.titles[k] = id
+				freshTargets = append(freshTargets, freshTarget{TitleID: id, Kind: kind})
+			}
+		}
+		if err := rows.Err(); err != nil {
+			_ = rows.Close()
+			return ctx, err
+		}
+		_ = rows.Close()
+	}
+
+	if len(ownedItems) > 0 {
+		owned, err := mediaservers.OwnedOnEach(ctx, db, ownedItems)
+		if err != nil {
+			return ctx, err
+		}
+		for i, k := range ownedKeys {
+			jb.owned[k] = owned[i]
+		}
+	}
+
+	nRows, err := db.QueryContext(ctx, joinNeverAddSQL)
+	if err != nil {
+		return ctx, err
+	}
+	for nRows.Next() {
+		var kind, tmdb string
+		if err := nRows.Scan(&kind, &tmdb); err != nil {
+			_ = nRows.Close()
+			return ctx, err
+		}
+		jb.neverAdd[[2]string{kind, tmdb}] = true
+	}
+	if err := nRows.Err(); err != nil {
+		_ = nRows.Close()
+		return ctx, err
+	}
+	_ = nRows.Close()
+
+	if len(freshTargets) > 0 {
+		ctx, err = WithFreshBatch(ctx, db, now, freshTargets)
+		if err != nil {
+			return ctx, err
+		}
+	}
+	if len(movieTMDB) > 0 || len(showTMDB) > 0 {
+		ctx, err = requests.WithOpenAsks(ctx, db, movieTMDB, showTMDB, me)
+		if err != nil {
+			return ctx, err
+		}
+	}
+	return context.WithValue(ctx, joinBatchKey{}, jb), nil
+}
+
+func jsonInt(id int64) string {
+	b, _ := json.Marshal(id)
+	return string(b)
+}
+
+func (h *Handlers) libraryJoinFromBatch(ctx context.Context, jb *joinBatch, it metadata.DiscoverItem, me int64) (ItemView, bool, error) {
+	v := ItemView{DiscoverItem: it}
+	if v.Genres == nil {
+		v.Genres = []string{}
+	}
+	var err error
+	if id, ok := metadata.LibraryCard(it.TMDBID); ok {
+		if !jb.libraryCards[[2]string{it.Kind, jsonInt(id)}] {
+			return v, true, nil
+		}
+		v.TitleID, v.InLibrary = id, true
+		v.Fresh, err = h.CardFresh(ctx, it, id)
+		return v, false, err
+	}
+	k := [2]string{it.Kind, it.TMDBID}
+	v.TitleID = jb.titles[k]
+	v.InLibrary = v.TitleID != 0
+	v.OwnedOn = jb.owned[k]
+	if v.Fresh, err = h.CardFresh(ctx, it, v.TitleID); err != nil {
+		return v, false, err
+	}
+	if it.Kind == "show" {
+		v.Ask, err = h.OpenShowAsk(ctx, map[string]string{"tmdb": it.TMDBID}, me)
+	} else {
+		v.Ask, err = h.OpenAsk(ctx, it.TMDBID, me)
+	}
+	return v, jb.neverAdd[k], err
+}
+
+func (h *Handlers) joinItems(ctx context.Context, items []metadata.DiscoverItem, me int64, n int) ([]ItemView, error) {
+	out := []ItemView{}
+	jb := joinBatchOf(ctx, me)
+	if jb == nil || !jb.hiddenDone {
+		var err error
+		if items, err = h.dropHidden(ctx, items); err != nil {
+			return nil, err
+		}
+	}
+	if jb == nil && len(items) > 1 {
+		var err error
+		if ctx, err = WithJoinBatch(ctx, h.Store.Read(), items, me, time.Now()); err != nil {
+			return nil, err
+		}
+	}
+	for _, it := range items {
+		if len(out) == n {
+			break
+		}
+		v, never, err := h.LibraryJoin(ctx, it, me)
+		if err != nil {
+			return nil, err
+		}
+		if !never {
+			out = append(out, v)
+		}
+	}
+	return out, nil
 }

@@ -13,4 +13,12 @@ const (
 	openArtistAsksSQL = `SELECT a.id, a.state, a.albums, EXISTS (SELECT 1 FROM ask_people p WHERE p.ask_id = a.id AND p.user_id = ?),
 		(SELECT count(*) FROM ask_people p WHERE p.ask_id = a.id) FROM asks a WHERE a.kind = 'artist' AND a.state IN ('asked', 'approved')
 		AND json_extract(a.source_ids, '$.musicbrainz') = ? ORDER BY a.id`
+	openMovieAsksBatchSQL = `SELECT a.tmdb_id, a.id, a.state, EXISTS (SELECT 1 FROM ask_people p WHERE p.ask_id = a.id AND p.user_id = ?),
+		(SELECT count(*) FROM ask_people p WHERE p.ask_id = a.id) FROM asks a
+		WHERE a.kind = 'movie' AND a.four_k = 0 AND a.quality_extra = 0 AND a.state IN ('asked', 'approved')
+		AND a.tmdb_id IN (SELECT value FROM json_each(?))`
+	openShowAsksBatchSQL = `SELECT json_extract(a.source_ids, '$.tmdb'), a.id, a.state, a.seasons, EXISTS (SELECT 1 FROM ask_people p WHERE p.ask_id = a.id AND p.user_id = ?),
+		(SELECT count(*) FROM ask_people p WHERE p.ask_id = a.id) FROM asks a
+		WHERE a.kind = 'show' AND a.state IN ('asked', 'approved')
+		AND json_extract(a.source_ids, '$.tmdb') IN (SELECT value FROM json_each(?)) ORDER BY a.id`
 )
