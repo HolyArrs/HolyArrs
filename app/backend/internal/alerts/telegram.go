@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"io"
 	"log"
@@ -18,7 +19,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Errors from checking a Telegram Alert.
@@ -126,14 +127,15 @@ var (
 
 // telegramButtons are link buttons to the title's pages, like the arr apps'
 // metadata links: TMDB and IMDb for movies and shows, MusicBrainz for
-// music. Only well-formed ids get a button, so Telegram never refuses one.
+// music. Only well-formed ids get a button, so Telegram never refuses one,
+// and a copied TMDB id gets none: it is another show's (#3585).
 func telegramButtons(m Message) []map[string]string {
 	kind, tmdb, imdb := m.titleKind, m.titleTMDB, m.titleIMDb
 	switch {
 	case m.Movie != nil:
 		kind, tmdb, imdb = "movie", m.Movie.TMDB, m.Movie.IMDb
 	case m.Show != nil:
-		kind, tmdb, imdb = "show", m.Show.TMDB, m.Show.IMDb
+		kind, tmdb, imdb = "show", mediafiles.TrustedTMDB("show", m.Show.TMDB, m.Show.TVDB, m.Show.TVMaze), m.Show.IMDb
 	}
 	var keys []map[string]string
 	add := func(label, link string) { keys = append(keys, map[string]string{"text": label, "url": link}) }

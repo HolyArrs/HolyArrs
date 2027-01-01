@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // MomentOf says which Library moment an Event is, or "" when Alerts do not
@@ -334,12 +335,13 @@ func factText(key string, v any) string {
 // message) the picture and description the Library or MusicBrainz has.
 func (s *Sender) fillTitle(ctx context.Context, m *Message) {
 	if m.TitleID != 0 {
-		var kind, poster, about, mbid, tmdb, imdb string
+		var kind, poster, about, mbid, tmdb, imdb, tvdb, tvmaze string
 		err := s.Store.Read().QueryRowContext(ctx, `SELECT coalesce(kind, ''), coalesce(poster_url, ''), coalesce(overview, ''), coalesce(json_extract(source_ids, '$.musicbrainz'), ''),
-			coalesce(json_extract(source_ids, '$.tmdb'), ''), coalesce(json_extract(source_ids, '$.imdb'), '')
-			FROM titles WHERE id = ?`, m.TitleID).Scan(&kind, &poster, &about, &mbid, &tmdb, &imdb)
+			coalesce(json_extract(source_ids, '$.tmdb'), ''), coalesce(json_extract(source_ids, '$.imdb'), ''),
+			coalesce(json_extract(source_ids, '$.tvdb'), ''), coalesce(json_extract(source_ids, '$.tvmaze'), '')
+			FROM titles WHERE id = ?`, m.TitleID).Scan(&kind, &poster, &about, &mbid, &tmdb, &imdb, &tvdb, &tvmaze)
 		if err == nil && kind != "artist" {
-			m.titleKind, m.titleTMDB, m.titleIMDb = kind, tmdb, imdb
+			m.titleKind, m.titleTMDB, m.titleIMDb = kind, mediafiles.TrustedTMDB(kind, tmdb, tvdb, tvmaze), imdb
 		}
 		switch {
 		case err != nil:
