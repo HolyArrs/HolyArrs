@@ -183,21 +183,21 @@
 <LibraryToolPage title={tr('library.missingSubs.title')} count={loaded && !error ? tr('library.missingSubs.count', { n: total.toLocaleString(appLocale()) }) : ''}>
 	{#snippet bar()}
 		<span class="tp-cap pick">
-			<span class="name" aria-hidden="true"><span>{language ? langName(language, langs) : tr('library.missingSubs.language')}</span><Icon name="chevronDown" size={16} stroke={3} /></span>
+			<span class="name" aria-hidden="true"><span>{language ? langName(language, langs) : tr('library.missingSubs.language')}</span><Icon name="chevronDown" size={14} stroke={3} /></span>
 			<select class="lang" aria-label={tr('library.missingSubs.language')} bind:value={language} onchange={filter}>
 				<option value="">{tr('library.missingSubs.every')}</option>
 				{#each langChoices(langs) as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
 			</select>
 		</span>
 		<span class="tp-cap pick">
-			<span class="name" aria-hidden="true"><span>{tr(kind === 'movie' ? 'mediafiles.kinds.movie' : kind ? 'shows.list.episodes' : 'library.missingSubs.kind')}</span><Icon name="chevronDown" size={16} stroke={3} /></span>
+			<span class="name" aria-hidden="true"><span>{tr(kind === 'movie' ? 'mediafiles.kinds.movie' : kind ? 'shows.list.episodes' : 'library.missingSubs.kind')}</span><Icon name="chevronDown" size={14} stroke={3} /></span>
 			<select aria-label={tr('library.missingSubs.kind')} bind:value={kind} onchange={pickKind}>
 				<option value="">{tr('library.missingSubs.both')}</option>
 				<option value="movie">{tr('mediafiles.kinds.movie')}</option>
 				<option value="episode">{tr('shows.list.episodes')}</option>
 			</select>
 		</span>
-		<span class="tp-cap pick title">
+		<span class="tp-cap pick">
 			<TitleFilter bind:this={titleFilter} value={title} short={tr('mediafiles.list.title')} name={chosenName} {kind} {language} onchoose={(id) => {
 				title = id;
 				filter();
@@ -229,9 +229,10 @@
 				<thead><tr><th scope="col">{tr('mediafiles.list.title')}</th><th scope="col">{tr('library.missingSubs.language')}</th><th scope="col">{tr('mediafiles.col.status')}</th><th scope="col"><span class="sr-only">{tr('mediafiles.dialogs.search')}</span></th></tr></thead>
 				<tbody>
 					{#each rows as r (r.file_id + r.language + String(r.forced))}
+						{@const code = missingName(r).slice(r.title.length + 1)}
 						<tr data-testid="missing-subtitle">
-							<td><span class="tp-who"><span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(r.title_id)} name={missingName(r)} /></span><a href={to(`/library/${r.title_id}`)}>{missingName(r)}</a></span></td>
-							<td data-testid="missing-language">{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</td>
+							<td><span class="tp-who"><span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(r.title_id)} name={missingName(r)} /></span><a href={to(`/library/${r.title_id}`)}><span class="nm">{r.title}</span>{#if code}{' '}<span class="code">{code}</span>{/if}</a></span></td>
+							<td data-testid="missing-language"><span class="lg">{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</span></td>
 							<td class="status">{missingWords(r, dateTime)}</td>
 							<td class="act">
 								<Button
@@ -269,31 +270,37 @@
 	.name { display: none; }
 	@media (max-width: 639px) {
 		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
-		/* The name gets all the width the language and the search icon leave, and goes on to a next line rather than being cut. The
-		   filters above say what the columns are, so their headings are only read out. */
+		/* Every row is 44px high whatever is in it, like the filters above. The name gets all the width that is left: one line, two
+		   for a very long one, and the episode is never cut. The filters say what the columns are, so their headings are only read out. */
 		.missing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-		table.missing.tp-table td { padding: 6px 0; }
-		table.missing.tp-table td:first-child { width: 100%; padding-inline-start: 10px; }
-		table.missing.tp-table td:nth-child(2) { padding-inline: 10px 6px; font-size: 12px; text-align: end; color: var(--text-muted); }
-		table.missing.tp-table td.act { padding-inline-end: 8px; }
-		table.missing .tp-who { position: relative; gap: 10px; }
-		table.missing .tp-art { width: 32px; }
-		.missing .tp-who > a { min-width: 0; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
-		/* A tap anywhere on the poster or the name opens the title. */
-		.missing .tp-who > a::after { content: ''; position: absolute; inset: -6px 0; }
+		table.missing.tp-table td { height: 44px; padding: 0; }
+		table.missing.tp-table td:first-child { width: 100%; padding-inline: 8px 0; }
+		table.missing.tp-table td:nth-child(2) { padding-inline: 4px; font-size: 10px; line-height: 1.2; text-align: end; color: var(--text-muted); }
+		table.missing.tp-table td.act { padding-inline: 0 4px; }
+		table.missing .tp-who { position: relative; gap: 6px; height: 44px; }
+		table.missing .tp-art { width: 22px; border-radius: calc(4px * var(--radius-scale, 1)); }
+		.missing .tp-who > a { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; line-height: 1.25; letter-spacing: -0.015em; }
+		.missing .tp-who > a::after { content: ''; position: absolute; inset: 0; }
+		.nm, .lg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-width: 0; overflow: hidden; }
+		.nm { overflow-wrap: anywhere; }
+		.lg { -webkit-line-clamp: 3; line-clamp: 3; width: max-content; max-width: 96px; margin-inline-start: auto; }
+		.code { flex: none; }
 		/* One row: the three filters and Search all, as its icon like each row's Search. Each filter draws its own short text over the real control,
 		   which needs 16px on a phone and says "Movies and episodes" when it is not used. */
-		span.tp-cap.pick { position: relative; flex: 1.1 1 0; }
-		span.tp-cap.pick:first-of-type { flex-grow: 1.14; }
-		span.tp-cap.pick.title { flex-grow: 0.9; }
-		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); }
-		span.tp-cap.pick > select { width: 100%; opacity: 0; }
-		.name { position: absolute; inset-inline: 10px 3px; display: flex; align-items: center; font: 600 min(14px, 3.7vw)/1.3 var(--font-ui); pointer-events: none; }
+		:global(.tp-bar:has(> .pick)) { --topbar-ctl: 44px; --topbar-in: 36px; column-gap: 6px; }
+		span.tp-cap.pick { position: relative; flex: 1 1 0; }
+		/* The control itself is not seen, so its frame shows the focus; as an outline too, for forced colours and the classic controls. */
+		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); outline: 2px solid transparent; outline-offset: 1px; }
+		:global(:root[data-controls='classic']) span.tp-cap.pick:has(:focus-visible) { outline-color: var(--text); }
+		span.tp-cap.pick > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+		.name { position: absolute; inset-inline: 8px 4px; display: flex; align-items: center; font: 600 min(13px, 3.45vw)/1.3 var(--font-ui); pointer-events: none; }
 		.name > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		span.tp-cap.go { position: relative; flex: none; }
-		:global(.tp-bar:has(> .pick)) { column-gap: 6px; }
 		span.tp-cap.go > :global(.ui-btn) { width: var(--topbar-in); padding: 0; }
-		.act > :global(.ui-btn) { position: relative; width: 40px; padding: 0; }
+		.act > :global(.ui-btn) { position: relative; width: 24px; padding: 0; background: none; border-color: transparent; box-shadow: none; }
+		/* Both icons take a 44px tap. */
+		span.tp-cap.go > :global(.ui-btn::after) { content: ''; position: absolute; inset: 0; }
+		.act > :global(.ui-btn::after) { content: ''; position: absolute; inset-block: 0; inset-inline: -16px -4px; }
 		span.tp-cap.go > :global(.ui-btn > span:not(.spin)), .act > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
 	/* The title link is a 44px tap target on a touch screen. */

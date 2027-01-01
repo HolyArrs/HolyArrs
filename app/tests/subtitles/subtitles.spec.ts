@@ -811,6 +811,14 @@ test('the subtitle screens fit a phone and pass the accessibility scan', async (
 	expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(1);
 	await bar[1].selectOption('movie');
 	await expect(ph.getByRole('toolbar')).toContainText('Movies');
+	// The filters are equally wide and every row is equally high, however long a name is.
+	const widths = await ph.locator('[role=toolbar] .pick').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().width)));
+	expect(new Set(widths).size).toBe(1);
+	await bar[1].selectOption('');
+	await expect(ph.getByTestId('missing-subtitle').nth(1)).toBeVisible();
+	await ph.locator('.nm').first().evaluate((e) => (e.textContent = 'The Extraordinarily Long and Winding Adventures of the Northern Lighthouse Keepers'));
+	const heights = await ph.getByTestId('missing-subtitle').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
+	expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(1);
 	await ph.goto('/library');
 	await ph.getByRole('link', { name: /Quill Atlas/ }).first().click();
 	const card = await openSubtitles(ph);

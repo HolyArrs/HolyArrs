@@ -237,7 +237,7 @@
 		class="box"
 		type="text"
 		role="combobox"
-		aria-label={t('library.missingSubs.movieOrShow')}
+		aria-label={short ? `${short}: ${t('library.missingSubs.movieOrShow')}` : t('library.missingSubs.movieOrShow')}
 		aria-expanded={open}
 		aria-controls={open ? listId : undefined}
 		aria-autocomplete="list"
@@ -329,7 +329,7 @@
 		.tf, .box { width: 100%; }
 		/* The box needs 16px on a phone, too wide for a place in a row: until something is typed it shows smaller text. */
 		.still .box { opacity: 0; }
-		.short { position: absolute; inset-inline: 7px 20px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 min(14px, 3.7vw)/1.3 var(--font-ui); pointer-events: none; }
+		.short { position: absolute; inset-inline: 5px 20px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 min(13px, 3.45vw)/1.3 var(--font-ui); pointer-events: none; }
 		.short:has(~ .clear) { inset-inline-end: 28px; }
 	}
 </style>
