@@ -3195,5 +3195,6 @@
 	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey",
 	"server.sources.couldn-t-get-the-list-of": "couldn't get the list of sites; check that HolyArrs can reach the internet",
 	"server.importer.the-movie-is-in-files-and-2": "the movie is in {n} files, and HolyArrs keeps one file for a movie",
-	"server.downloads.stopped-seeding-it-but-does": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
+	"server.downloads.stopped-seeding-it-but-does": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first",
+	"server.downloads.stopped-seeding-it-but-does-2": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. aria2 cannot resume it, so remove it by hand"
 }
