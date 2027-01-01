@@ -13,7 +13,7 @@ var (
 	// notWholeShow is a word, in a clean name, that says the Release is not the
 	// show itself, beside those of releasename.HasExtraWord: a movie, an extra,
 	// or one part of it.
-	notWholeShow = regexp.MustCompile(` (?:movies|films?|ovas|oads|gekijou?ban|劇場版|ost|soundtrack|trailers?|teasers?|samples?|(?:seasons?|cours?|parts?|pt|half|vol(?:ume)?) ?\d*|(?:dis[ck]|cd) ?\d+) `)
+	notWholeShow = regexp.MustCompile(` (?:movies|films?|ovas|oads|gekijou?ban|劇場版|ost|soundtrack|trailers?|teasers?|samples?|extras?|featurettes?|bonus|(?:seasons?|cours?|parts?|pt|half|vol(?:ume)?) ?\d*|(?:dis[ck]|cd) ?\d+) `)
 	// someEpisodes is a run of numbers or a number alone in brackets: "[01-06]",
 	// "(Episodes 1 to 6)", "[05]". It holds those, not the whole show.
 	someEpisodes = regexp.MustCompile(`(?i)[\[(\s]\d{1,4}(?:v\d)?\s*(?:[-–—~+&,/]|to|of)\s*\d{1,4}(?:v\d)?(?:END|FIN)?(?:[\])\s]|$)|[\[(]\s*\d{1,3}(?:v\d)?\s*[\])]`)
