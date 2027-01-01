@@ -75,6 +75,9 @@ type Track struct {
 
 	// Audio.
 	Channels int
+	// Profile is the kind of AAC an MP4 track holds: AAC-LC, HE-AAC,
+	// HE-AACv2 or xHE-AAC; "" for other codecs and when it is not written.
+	Profile string
 }
 
 // SubtitleTrack is one subtitle track inside a video.

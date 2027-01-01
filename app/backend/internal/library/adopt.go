@@ -556,6 +556,9 @@ func (s *Service) Adopt(ctx context.Context, folderID int64, choices []AdoptChoi
 	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
 		return nil, ErrNoFolder
 	}
+	if lf.Kind == "book" {
+		return nil, ErrBookImport
+	}
 	// One show can carry hundreds of episodes in one save.
 	ctx = database.WithLongWrite(ctx)
 	out := make([]AdoptResult, len(choices))
@@ -749,8 +752,8 @@ func (s *Service) ScanFolder(ctx context.Context, folderID int64, after string, 
 	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
 		return 0, ErrNoFolder
 	}
-	if lf.Kind != "movie" && lf.Kind != "show" && lf.Kind != "music" {
-		return 0, ErrNotMovieFolder
+	if lf.Kind == "book" {
+		return 0, ErrBookImport
 	}
 	id, _, err := s.Queue.Enqueue(ctx, KindScanLibrary, &domain.Subject{Type: "library_folder", ID: folderID}, map[string]any{"after": after},
 		KindScanLibrary+":"+strconv.FormatInt(folderID, 10)+":"+after, by)
@@ -763,6 +766,9 @@ func (s *Service) AdoptLater(ctx context.Context, folderID int64, choices []Adop
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, s.Store.Read(), "library_folders", folderID, &lf); err != nil {
 		return 0, ErrNoFolder
+	}
+	if lf.Kind == "book" {
+		return 0, ErrBookImport
 	}
 	raw := make([]any, 0, len(choices))
 	for _, c := range choices {

@@ -18,7 +18,7 @@ const (
 	unfollowSQL2   = `DELETE FROM tmdb_movie_follows WHERE user_id = ? AND tmdb_id = (SELECT json_extract(source_ids, '$.tmdb') FROM titles WHERE id = ? AND kind = 'movie')`
 	isFollowingSQL = "SELECT count(*) FROM follows WHERE user_id = ? AND title_id = ?"
 	followingSQL   = `SELECT t.id, t.kind, t.name, t.year, f.created_at FROM follows f JOIN titles t ON t.id = f.title_id
-		WHERE f.user_id = ? AND t.state != 'removed' ORDER BY t.sort_name, t.id`
+		WHERE f.user_id = ? AND t.state != 'removed' AND `
 	followingSQL2 = `SELECT 'show', tmdb_id, '', '', created_at FROM tmdb_follows tf WHERE user_id = ? AND kind = 'show'
 			AND NOT EXISTS (SELECT 1 FROM follows f JOIN titles t ON t.id = f.title_id WHERE f.user_id = tf.user_id AND t.kind = 'show' AND json_extract(t.source_ids, '$.tmdb') = tf.tmdb_id AND ` + mediafiles.TrustedTMDBSQL + `)
 		UNION ALL SELECT 'movie', tmdb_id, '', '', created_at FROM tmdb_movie_follows mf WHERE user_id = ?

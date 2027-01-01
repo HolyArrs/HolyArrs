@@ -208,8 +208,8 @@ func TestRefreshAndCalendarAPI(t *testing.T) {
 		JobIDs []int64 `json:"job_ids"`
 	}
 	_ = json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/titles/refresh", "", 202), &all)
-	if len(all.JobIDs) != 3 {
-		t.Fatalf("refresh all queues the movie, show and artist refresh: %v", all.JobIDs)
+	if len(all.JobIDs) != 4 {
+		t.Fatalf("refresh all queues the movie, show, artist and book refresh: %v", all.JobIDs)
 	}
 	if js, _ := database.Select[domain.Job](context.Background(), s.Read(), "jobs", "kind = 'refresh_shows'"); len(js) != 1 {
 		t.Fatalf("refresh all should queue one refresh_shows Job: %+v", js)

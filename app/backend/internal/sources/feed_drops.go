@@ -89,7 +89,7 @@ func titleRef(title mediafiles.Title) mediafiles.TitleRef {
 	if title.OriginalLanguage != nil {
 		ref.OriginalLanguage = *title.OriginalLanguage
 	}
-	if title.Kind == "show" || title.Kind == "artist" {
+	if title.Kind == "show" || title.Kind == "artist" || title.Kind == "book" {
 		ref.Kind = title.Kind
 	}
 	return ref

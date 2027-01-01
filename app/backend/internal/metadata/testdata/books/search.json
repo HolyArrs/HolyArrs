@@ -1,0 +1,44 @@
+{
+	"schema_version": 1,
+	"page": 1,
+	"total_pages": 1,
+	"total_results": 1,
+	"books": [
+		{
+			"id": "bk-salt-lantern",
+			"title": "The Salt Lantern",
+			"subtitle": "A Novel",
+			"authors": [
+				{
+					"id": "au-mara-ellwood",
+					"name": "Mara Ellwood"
+				}
+			],
+			"series": [
+				{
+					"id": "se-tidewater-lamps",
+					"name": "The Tidewater Lamps",
+					"position": "1",
+					"position_sort": 1,
+					"main": true
+				},
+				{
+					"id": "se-northern-shores",
+					"name": "Tales of the Northern Shores",
+					"position": "2",
+					"position_sort": 2
+				}
+			],
+			"language": "en",
+			"first_published": "2015-03-10",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1f4e5f"
+			},
+			"has_ebook": true,
+			"has_audiobook": true
+		}
+	]
+}

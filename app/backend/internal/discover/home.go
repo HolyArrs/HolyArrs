@@ -110,7 +110,7 @@ func (h *Handlers) homeAt(w http.ResponseWriter, r *http.Request, now time.Time)
 		}()
 	}
 	run(func() error {
-		return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM titles WHERE state != 'removed')").Scan(&titles)
+		return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM titles t WHERE t.state != 'removed' AND "+mediafiles.ShownTitlesSQL("t")+")").Scan(&titles)
 	})
 	run(func() error { return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM asks)").Scan(&asked) })
 	run(func() (err error) { arrived, err = homeArrivals(ctx, db, where, args, now); return })
@@ -122,7 +122,7 @@ func (h *Handlers) homeAt(w http.ResponseWriter, r *http.Request, now time.Time)
 	run(func() (err error) { progress, err = homeAskProgress(ctx, db, me); return })
 	if v.Owner {
 		run(func() error {
-			return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM slots WHERE state = 'failed')").Scan(&failed)
+			return db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM slots s JOIN versions v ON v.id = s.version_id WHERE s.state = 'failed' AND "+mediafiles.ShownVersionsSQL("v")+")").Scan(&failed)
 		})
 		if !signed || who.Has(webserver.PermSettings) {
 			run(func() error {

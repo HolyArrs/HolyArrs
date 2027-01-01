@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // summaryHour is the server's local hour from which the daily summary goes.
@@ -64,6 +65,9 @@ func (s *Sender) Summary(ctx context.Context, now time.Time) error {
 	var in, failed tally
 	f := database.EventFilter{Kinds: []string{"import_done", "import_partly_done", "download_failed", domain.EventNeedsDecision},
 		From: since.UTC(), To: now.UTC(), Limit: 500}
+	if err := mediafiles.HideBookEvents(ctx, db, &f); err != nil {
+		return err
+	}
 	for {
 		events, _, err := s.Store.Events(ctx, f)
 		if err != nil {

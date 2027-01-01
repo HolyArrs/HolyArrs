@@ -46,6 +46,16 @@ When you restore a movie or show that a rule deleted, HolyArrs marks it **Never 
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
 
+## Add a books folder
+
+This is a held-back feature: add `books` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
+
+One folder holds ebooks and audiobooks together. In [Add a folder](#add-a-folder), pick **Books** under **Holds** and enter a path such as `/data/media/books`. The folder gets the same check as the others when you save it, and you can give it tags or tick **Look only: never change files here**.
+
+HolyArrs does not bring in books that are already in the folder yet, and a books folder has no **Quality** row and can't join a storage group.
+
+When you take `books` out of `HOLYARRS_FLAGS` again, the folder is hidden and HolyArrs leaves it and its files alone. It comes back when you turn the switch on. Until then its path counts as taken, so no other Library folder can use it.
+
 ## What the check tells you
 
 The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. When HolyArrs cannot write in the Downloader folder itself, it tries the folders in it that are not Library folders. **Check again** in a folder's settings runs it again.

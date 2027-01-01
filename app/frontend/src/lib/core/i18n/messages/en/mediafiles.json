@@ -830,6 +830,7 @@
 	"mediafiles.libraryCards.movies": "Movies",
 	"mediafiles.libraryCards.shows": "Shows",
 	"mediafiles.libraryCards.music": "Music",
+	"mediafiles.libraryCards.books": "Books",
 	"mediafiles.libraryCards.free": "{size} free",
 	"mediafiles.libraryCards.add": "Add library",
 	"mediafiles.libraryCards.turnOn": "Off. Turn it on in System › Features",

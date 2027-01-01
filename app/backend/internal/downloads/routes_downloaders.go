@@ -126,7 +126,7 @@ func (a *Web) listDownloaders(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	counts := map[int64]int{}
-	rows, err := db.QueryContext(ctx, "SELECT downloader_id, count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused') GROUP BY downloader_id")
+	rows, err := db.QueryContext(ctx, "SELECT downloader_id, count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused') AND "+mediafiles.ShownSlotListSQL("downloads.slot_ids")+" GROUP BY downloader_id")
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return

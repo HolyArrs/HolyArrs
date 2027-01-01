@@ -388,7 +388,7 @@ func (s *Service) ListReports(ctx context.Context, p Person, all bool, state str
 // OpenReports counts the reports still open.
 func OpenReports(ctx context.Context, db database.Querier) (int, error) {
 	var n int
-	err := db.QueryRowContext(ctx, openReportsSQL).Scan(&n)
+	err := db.QueryRowContext(ctx, openReportsSQL+mediafiles.ShownTitleIDSQL("reports.title_id")).Scan(&n)
 	return n, err
 }
 

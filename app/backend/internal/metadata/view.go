@@ -18,9 +18,13 @@ type View struct {
 func (v View) Limited() bool { return v.Max != "" || len(v.Hidden) > 0 }
 
 // Hides says the kind (movie, show, artist, album, music...) is in a part
-// hidden from the person.
+// hidden from the person. Nobody sees a book while the books switch is
+// off: not the owner, and not in safe mode.
 func (v View) Hides(kind string) bool {
 	p, ok := parts.ForTitleKind(kind)
+	if ok && parts.HeldBack(parts.Of(p)) {
+		return true
+	}
 	return ok && slices.Contains(v.Hidden, string(p))
 }
 
@@ -48,10 +52,11 @@ func CleanHidden(in []string) []string {
 // ratings) or Music hidden from them.
 func (v View) NoMusic() bool { return v.Max != "" || v.Hides("artist") }
 
-// HiddenKinds are the title kinds (movie, show, artist) of the hidden parts.
+// HiddenKinds are the title kinds (movie, show, artist, book) of the hidden
+// parts.
 func (v View) HiddenKinds() []any {
 	var out []any
-	for _, k := range []string{"movie", "show", "artist"} {
+	for _, k := range []string{"movie", "show", "artist", "book"} {
 		if v.Hides(k) {
 			out = append(out, k)
 		}

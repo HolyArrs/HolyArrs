@@ -95,6 +95,8 @@ The command builds the web app first. A new page goes in the list in `app/tests/
 
 Never call a real outside service. Add a stand-in under `app/tests/fakes`. A test that passes only on your machine is broken.
 
+A test that needs ebooks or audiobooks makes them when it runs: `bookfiles.Set` in Go, `writeBookFiles` from `app/tests/helpers/book-files.ts` in a browser test. To look at the files yourself, run `go run ./app/backend/tools/bookfiles <folder>`.
+
 ## If it does not work
 
 **Symptom.** A structure check fails.

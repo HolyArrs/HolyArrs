@@ -59,7 +59,7 @@ func (s *Sender) MessageFor(ctx context.Context, e domain.Event) (Message, bool)
 	}
 	m := Message{Moment: moment, Event: &e, Text: e.Summary, lang: s.lang(ctx)}
 	s.titleInto(ctx, e, &m)
-	name := ""
+	name := m.book
 	switch {
 	case m.Movie != nil:
 		name = m.Movie.Name
@@ -137,6 +137,8 @@ func (s *Sender) titleInto(ctx context.Context, e domain.Event, m *Message) {
 		}
 		switch {
 		case err != nil:
+		case kind == "book":
+			m.book = mv.Name
 		case kind == "artist":
 			m.Artist = &Artist{ID: mv.ID, Name: mv.Name, MusicBrainz: str(mb)}
 			if e.Kind != domain.EventEpisodesRemoved && e.Kind != domain.EventTitleRemoved {

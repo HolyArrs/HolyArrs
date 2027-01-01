@@ -67,6 +67,7 @@ var kindPools = map[string]Pool{
 	"refresh_titles":          PoolIO,
 	"refresh_shows":           PoolIO,
 	"refresh_artists":         PoolIO,
+	"refresh_books":           PoolIO,
 	"artist_pictures":         PoolIO,
 	// heavy disk work
 	"import_download":     PoolHeavy,

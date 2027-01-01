@@ -113,9 +113,9 @@ func Read(r io.ReadSeeker) (Tags, error) {
 	return Tags{}, ErrNoTags
 }
 
-// clean keeps a value readable: valid UTF-8, no control characters, at
+// Clean keeps a value readable: valid UTF-8, no control characters, at
 // most maxValueBytes.
-func clean(s string) string {
+func Clean(s string) string {
 	s = strings.ToValidUTF8(s, "")
 	s = strings.Map(func(r rune) rune {
 		if r < 32 || r == 127 || r == 0xFEFF {
@@ -150,15 +150,15 @@ func (t *Tags) set(key, v string) {
 	switch strings.ToUpper(key) {
 	case "TITLE", "TIT2", "TT2":
 		if t.Title == "" {
-			t.Title = clean(v)
+			t.Title = Clean(v)
 		}
 	case "ARTIST", "TPE1", "TP1":
 		if t.Artist == "" {
-			t.Artist = clean(v)
+			t.Artist = Clean(v)
 		}
 	case "ALBUM", "TALB", "TAL":
 		if t.Album == "" {
-			t.Album = clean(v)
+			t.Album = Clean(v)
 		}
 	case "TRACKNUMBER", "TRCK", "TRK":
 		if t.Track == 0 {
@@ -170,7 +170,7 @@ func (t *Tags) set(key, v string) {
 		}
 	case "ALBUMARTIST", "ALBUM ARTIST", "TPE2", "TP2":
 		if t.AlbumArtist == "" {
-			t.AlbumArtist = clean(v)
+			t.AlbumArtist = Clean(v)
 		}
 	case "MUSICBRAINZ_ARTISTID", "MUSICBRAINZ ARTIST ID":
 		addIDs(&t.ArtistID, v)
@@ -230,36 +230,63 @@ func syncsafe(b []byte) (int, bool) {
 // readID3 reads an ID3v2.2, 2.3 or 2.4 tag; the "ID3" and the version byte
 // are read.
 func readID3(r io.Reader, ver byte) (Tags, error) {
+	var t Tags
+	err := id3Frames(r, ver, MaxTagBytes, false, func(id string, body []byte) {
+		switch {
+		case (id == "TXXX" || id == "TXX") && len(body) > 1:
+			// A user text frame: a description, a NUL, then the value.
+			if desc, val, ok := userText(body); ok {
+				t.set(desc, val)
+			}
+		case id == "UFID" || id == "UFI":
+			// Picard, beets and Mp3tag keep the MusicBrainz recording id here:
+			// an owner, a NUL, then the id, with no encoding byte.
+			if owner, val, ok := bytes.Cut(body, []byte{0}); ok && string(owner) == "http://musicbrainz.org" {
+				setID(&t.RecordingID, string(val))
+			}
+		case id[0] == 'T' && len(body) > 0:
+			t.set(id, id3Text(body))
+		}
+	})
+	if err != nil || t.Empty() {
+		return t, ErrNoTags
+	}
+	return t, nil
+}
+
+// id3Frames calls fn with the frames of an ID3v2 tag, of which at most limit
+// bytes are read. Compressed and encrypted frames are left out, and unless
+// more is asked for so are v2.4 frames with a data length or their own
+// unsynchronisation.
+func id3Frames(r io.Reader, ver byte, limit int, more bool, fn func(id string, body []byte)) error {
 	var h [6]byte // revision, flags, size
 	if _, err := io.ReadFull(r, h[:]); err != nil || ver < 2 || ver > 4 {
-		return Tags{}, ErrNoTags
+		return ErrNoTags
 	}
 	flags := h[1]
 	if ver == 2 && flags&0x40 != 0 {
-		return Tags{}, ErrNoTags // ID3v2.2 compression: no scheme was ever defined
+		return ErrNoTags // ID3v2.2 compression: no scheme was ever defined
 	}
 	size, ok := syncsafe(h[2:6])
 	if !ok || size == 0 {
-		return Tags{}, ErrNoTags
+		return ErrNoTags
 	}
-	buf := make([]byte, min(size, MaxTagBytes))
-	n, _ := io.ReadFull(r, buf)
-	buf = buf[:n]
+	buf, _ := io.ReadAll(io.LimitReader(r, int64(min(size, limit))))
 	if flags&0x80 != 0 && ver < 4 {
 		buf = bytes.ReplaceAll(buf, []byte{0xFF, 0x00}, []byte{0xFF}) // unsynchronised tag
 	}
 	if flags&0x40 != 0 && ver >= 3 { // extended header
 		if len(buf) < 4 {
-			return Tags{}, ErrNoTags
+			return ErrNoTags
 		}
 		var ext int
 		if ver == 3 {
 			ext = int(binary.BigEndian.Uint32(buf[:4])) + 4
 		} else if ext, ok = syncsafe(buf[:4]); !ok {
-			return Tags{}, ErrNoTags
+			return ErrNoTags
 		}
 		if ext < 0 || ext > len(buf) {
-			return Tags{}, ErrNoTags
+			return ErrNoTags
 		}
 		buf = buf[ext:]
 	}
@@ -267,8 +294,11 @@ func readID3(r io.Reader, ver byte) (Tags, error) {
 	if ver == 2 {
 		idLen, hdrLen = 3, 6
 	}
-	var t Tags
-	for i := 0; i < maxFrames && len(buf) >= hdrLen; i++ {
+	most := maxFrames
+	if more {
+		most = maxBookFrames
+	}
+	for i := 0; i < most && len(buf) >= hdrLen; i++ {
 		id := string(buf[:idLen])
 		if buf[0] == 0 {
 			break // padding
@@ -283,7 +313,7 @@ func readID3(r io.Reader, ver byte) (Tags, error) {
 			fflags = binary.BigEndian.Uint16(buf[8:10])
 		default:
 			if fsize, ok = syncsafe(buf[4:8]); !ok {
-				return t, nil
+				return nil
 			}
 			fflags = binary.BigEndian.Uint16(buf[8:10])
 		}
@@ -292,31 +322,35 @@ func readID3(r io.Reader, ver byte) (Tags, error) {
 		}
 		body := buf[hdrLen : hdrLen+fsize]
 		buf = buf[hdrLen+fsize:]
-		// Compressed or encrypted frames (and v2.4 frames with a data
-		// length or their own unsynchronisation) are skipped.
-		if ver == 3 && fflags&0x00C0 != 0 || ver == 4 && fflags&0x000F != 0 {
+		if ver == 3 && fflags&0x00C0 != 0 || ver == 4 && fflags&0x000C != 0 {
 			continue
 		}
-		switch {
-		case (id == "TXXX" || id == "TXX") && len(body) > 1:
-			// A user text frame: a description, a NUL, then the value.
-			if desc, val, ok := userText(body); ok {
-				t.set(desc, val)
+		if ver == 4 && fflags&0x0003 != 0 {
+			if !more {
+				continue
 			}
-		case id == "UFID" || id == "UFI":
-			// Picard, beets and Mp3tag keep the MusicBrainz recording id here:
-			// an owner, a NUL, then the id, with no encoding byte (#1076).
-			if owner, val, ok := bytes.Cut(body, []byte{0}); ok && string(owner) == "http://musicbrainz.org" {
-				setID(&t.RecordingID, string(val))
-			}
-		case len(id) > 0 && id[0] == 'T' && len(body) > 0:
-			t.set(id, id3Text(body))
+			body = plainFrame(body, fflags)
 		}
+		fn(id, body)
 	}
-	if t.Empty() {
-		return t, ErrNoTags
+	return nil
+}
+
+// plainFrame takes the group byte and the data length off a v2.4 frame and
+// undoes its unsynchronisation.
+func plainFrame(b []byte, flags uint16) []byte {
+	skip := 0
+	if flags&0x0040 != 0 {
+		skip++
 	}
-	return t, nil
+	if flags&0x0001 != 0 {
+		skip += 4
+	}
+	b = b[min(skip, len(b)):]
+	if flags&0x0002 != 0 {
+		b = bytes.ReplaceAll(b, []byte{0xFF, 0x00}, []byte{0xFF})
+	}
+	return b
 }
 
 // userText splits a TXXX body into its description and value.
