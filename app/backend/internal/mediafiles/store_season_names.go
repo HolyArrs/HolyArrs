@@ -7,17 +7,33 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
+// seasonNameRow projects only the columns NameSeasons reads so large shows do
+// not deserialize overviews, artwork, or source IDs during release parsing.
+type seasonNameRow struct {
+	TitleID    int64        `db:"title_id"`
+	Kind       string       `db:"kind"`
+	Number     *int         `db:"number"`
+	Name       string       `db:"name"`
+	OtherNames []SeasonWord `db:"other_names,json"`
+}
+
 // AddSeasonNames gives the shows among refs the real names of their seasons,
 // so a name that gives a season by its name finds its show. A failed read
 // leaves the refs as they are and returns false.
 func AddSeasonNames(ctx context.Context, q database.Lister, refs []TitleRef) bool {
-	parts, err := database.Select[Part](ctx, q, "parts", "kind = 'season' AND name <> ''")
+	rows, err := database.Select[seasonNameRow](ctx, q, "parts", "kind = 'season' AND name <> ''")
 	if err != nil {
 		return false
 	}
 	byTitle := map[int64][]Part{}
-	for _, p := range parts {
-		byTitle[p.TitleID] = append(byTitle[p.TitleID], p)
+	for _, r := range rows {
+		byTitle[r.TitleID] = append(byTitle[r.TitleID], Part{
+			TitleID:    r.TitleID,
+			Kind:       r.Kind,
+			Number:     r.Number,
+			Name:       r.Name,
+			OtherNames: r.OtherNames,
+		})
 	}
 	for i := range refs {
 		if refs[i].Kind == "show" {

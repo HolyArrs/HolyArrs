@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
+	"sync"
 	"testing"
 )
 
@@ -185,5 +186,85 @@ func TestParseRadarrUnknownAndEpisodeNames(t *testing.T) {
 	}
 	if code, _ := r.parse("radarr", ""); code != 204 {
 		t.Fatalf("empty title: %d", code)
+	}
+}
+
+func TestParseCacheInvalidationAndConcurrency(t *testing.T) {
+	r := newParseRig(t)
+	// Warm the Radarr and Sonarr caches (including the season-name upgrade).
+	if code, v := r.parse("radarr", "The.Fast.and.the.Furious.Tokyo.Drift.2006.1080p.WEB-DL-GRP"); code != 200 || sub(v, "movie")["id"] != float64(r.titles["drift"]) {
+		t.Fatalf("initial movie parse: %d %v", code, v)
+	}
+	if code, v := r.parse("sonarr", "[Placebo] Fairy Tail - 125 (BD 1080p)"); code != 200 || sub(v, "series")["id"] != float64(r.titles["fairy"]) {
+		t.Fatalf("initial show parse: %d %v", code, v)
+	}
+
+	// Inserting a new title bumps LibraryTag and must be visible immediately.
+	newMovie := r.addTitle("movie", "Heat", 1995, `{"tmdb":"949","imdb":"tt0113277"}`, nil)
+	if code, v := r.parse("radarr", "Heat.1995.1080p.BluRay-GRP"); code != 200 || sub(v, "movie")["id"] != float64(newMovie) {
+		t.Fatalf("after insert movie parse: %d %v", code, v)
+	}
+
+	// Updating a season name bumps LibraryTag and must invalidate the cached season refs.
+	r.exec(`UPDATE parts SET name = 'Final Arc' WHERE title_id = ? AND kind = 'season' AND number = 1`, r.titles["fairy"])
+	newShow := r.addTitle("show", "Severance", 2022, `{"tmdb":"95396","tvdb":"371980"}`, map[int][]int{1: {1}})
+	if code, v := r.parse("sonarr", "Severance.S01E01.1080p.WEB-DL-GRP"); code != 200 || sub(v, "series")["id"] != float64(newShow) {
+		t.Fatalf("after insert show parse: %d %v", code, v)
+	}
+
+	// Concurrent reads across movie, show, and season-name fallback must stay race-free.
+	var wg sync.WaitGroup
+	for i := range 6 {
+		wg.Add(1)
+		go func(n int) {
+			defer wg.Done()
+			switch n % 3 {
+			case 0:
+				code, _ := r.parse("radarr", "Heat.1995.1080p.BluRay-GRP")
+				if code != 200 {
+					t.Errorf("radarr concurrent: %d", code)
+				}
+			case 1:
+				code, _ := r.parse("sonarr", "Severance.S01E01.1080p.WEB-DL-GRP")
+				if code != 200 {
+					t.Errorf("sonarr concurrent: %d", code)
+				}
+			default:
+				code, _ := r.parse("sonarr", "[Placebo] Fairy Tail - 125 (BD 1080p)")
+				if code != 200 {
+					t.Errorf("sonarr season fallback concurrent: %d", code)
+				}
+			}
+		}(i)
+	}
+	wg.Wait()
+}
+
+func TestParseSonarrPreservesFinaleTypeAndHasFile(t *testing.T) {
+	r := newParseRig(t)
+	// Attach a real present file to The Simpsons S37E03 (the last episode of S37).
+	var verID, itemID, lfID int64
+	lfID = r.exec(`INSERT INTO library_folders (created_at, created_by, updated_at, updated_by, label, kind, path, health) VALUES (?, '{}', ?, '{}', 'TV', 'show', '/tv', 'ok')`, pinStamp, pinStamp)
+	verID = r.exec(`INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name, is_main, keep_up_to_date) VALUES (?, '{}', ?, '{}', ?, 'Main', 1, ?, 'Simpsons', 1, 1)`, pinStamp, pinStamp, r.titles["simpsons"], lfID)
+	fileID := r.exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, version_id, relative_path, size, state, role, origin, placed_by, added_at) VALUES (?, '{}', ?, '{}', ?, 'S37E03.mkv', 1000, 'present', 'main', 'adopted', 'move', ?)`, pinStamp, pinStamp, verID, pinStamp)
+	if err := r.st.Read().QueryRow(`SELECT id FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') = 37 AND json_extract(numbers, '$.episode') = 3`, r.titles["simpsons"]).Scan(&itemID); err != nil {
+		t.Fatal(err)
+	}
+	r.exec(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, file_id, state) VALUES (?, '{}', ?, '{}', ?, ?, ?, 'in_library')`, pinStamp, pinStamp, itemID, verID, fileID)
+
+	code, v := r.parse("sonarr", "The.Simpsons.S37E03.1080p.WEB-DL-GRP")
+	if code != 200 {
+		t.Fatalf("code = %d", code)
+	}
+	eps, ok := v["episodes"].([]any)
+	if !ok || len(eps) != 1 {
+		t.Fatalf("episodes = %v", v["episodes"])
+	}
+	ep := eps[0].(map[string]any)
+	if ep["hasFile"] != true || ep["episodeFileId"] != float64(fileID) {
+		t.Fatalf("file fields lost: %v", ep)
+	}
+	if ep["finaleType"] != "season" {
+		t.Fatalf("finaleType = %v, want season", ep["finaleType"])
 	}
 }

@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -83,8 +84,13 @@ type Deps struct {
 
 type handler struct {
 	Deps
-	side    string // sonarr, radarr or lidarr
-	version string
+	side         string // sonarr, radarr or lidarr
+	version      string
+	parseMu      sync.Mutex
+	parseTag     string
+	parseRows    []parseRow
+	parseRefs    []mediafiles.TitleRef
+	parseSeasons bool
 }
 
 func (h *handler) now() time.Time {
