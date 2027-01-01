@@ -19,6 +19,7 @@ import (
 // for anything a higher module owns.
 type Deps struct {
 	Store    *database.Store
+	Asks     *requests.Service
 	Metadata metadata.Provider
 	// ShowSource gives a show source by name (the calendar reads followed shows' episodes).
 	ShowSource func(name string) (metadata.ShowProvider, error)
@@ -158,6 +159,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/explore/browse/section", h.searchBrowseSection)
 	m.HandleFunc("GET /api/v1/explore/browse/category", h.searchBrowseCategory)
 	h.HiddenRoutes(m)
+	h.AutoPicksRoutes(m)
 }
 
 // TokenRoutes registers the Trakt VIP token setting (api registers it only
