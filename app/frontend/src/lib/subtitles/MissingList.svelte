@@ -84,17 +84,16 @@
 
 <style>
 	ul { margin: 0; padding: 0; list-style: none; }
-	/* Every row has one size, whatever the name; only larger text set in the browser makes it grow. */
-	button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 10px 16px; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+	/* Every row is built the same: artwork and one line, the episode at its end. Only larger text set in the browser makes it grow. */
+	button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 	button:active { background: color-mix(in srgb, var(--text) 5%, transparent); }
 	button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; }
-	/* The line between two rows starts at the name. */
-	.tp-sheet > li + li { background: linear-gradient(var(--line), var(--line)) no-repeat top right / calc(100% - 70px) 1px; }
-	:global([dir='rtl']) .tp-sheet > li + li { background-position: top left; }
-	.art { flex: none; width: 40px; border-radius: calc(6px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
-	.tx { display: grid; gap: 2px; min-width: 0; }
-	.nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 600 15px/1.3 var(--font-ui); }
-	.code { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
+	.tp-sheet > li + li { background: linear-gradient(var(--line), var(--line)) no-repeat top / calc(100% - 28px) 1px; }
+	.art { flex: none; width: 32px; border-radius: calc(5px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+	/* The size follows the phone's width, so a name of some 48 letters fits on its line; the card shows a longer one whole. */
+	.tx { display: flex; flex: 1; align-items: baseline; gap: 10px; min-width: 0; font: 600 clamp(11px, 3.1vw, 13px)/1.3 var(--font-ui); letter-spacing: -0.01em; }
+	.nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.code { flex: none; color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 	.mc { display: flex; align-items: flex-start; gap: 18px; }
 	.big { flex: none; width: 104px; border-radius: calc(10px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }

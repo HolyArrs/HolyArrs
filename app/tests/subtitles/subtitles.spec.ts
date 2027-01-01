@@ -579,6 +579,10 @@ test('Missing subtitles on a phone: artwork and names only, all rows one size, a
 	await expect(rows.nth(2)).toHaveAccessibleName('Alder Bay');
 	const heights = await rows.evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
 	expect(new Set(heights).size).toBe(1);
+	// Each name is one line, and a cut one keeps its episode.
+	const lines = await rows.locator('.nm').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
+	expect(new Set(lines).size).toBe(1);
+	await expect(rows.nth(1).getByText('S01E01')).toBeInViewport({ ratio: 1 });
 
 	// The three filters and Search all share one row, the filters equally wide; a filter says what is picked.
 	const bar = ph.getByRole('toolbar', { name: 'Missing subtitles' });
