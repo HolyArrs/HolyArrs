@@ -2,14 +2,12 @@ package importer
 
 import (
 	"context"
-	"errors"
 	"maps"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -33,24 +31,6 @@ type showJoin struct {
 	by            domain.Actor
 }
 
-// pickedLeftOut is the one Slot a person picked the download's release for
-// although it was left out as another title, 0 otherwise.
-func (im *Importer) pickedLeftOut(ctx context.Context, d domain.Download) (int64, error) {
-	if d.ReleaseID == nil || len(d.SlotIDs) != 1 {
-		return 0, nil
-	}
-	var rel domain.Release
-	if err := database.Get(ctx, im.Store.Read(), "releases", *d.ReleaseID, &rel); errors.Is(err, database.ErrNotFound) {
-		return 0, nil
-	} else if err != nil || rel.Parsed[mediafiles.LeftOutKey] != true {
-		return 0, err
-	}
-	if ok, err := im.Store.HasSlotEventFor(ctx, "release_chosen_by_hand", rel.ID, d.SlotIDs[0]); !ok || err != nil {
-		return 0, err
-	}
-	return d.SlotIDs[0], nil
-}
-
 // mayJoin says other episodes may join this download: a person picked its
 // release, it is whole, and the show is kept up to date.
 func (im *Importer) mayJoin(ctx context.Context, d domain.Download, ti mediafiles.Title, early bool) (bool, error) {
@@ -72,12 +52,6 @@ func (im *Importer) doneEarly(ctx context.Context, d domain.Download, dr domain.
 // or in a dry run only to its plan (what a check plugin and Review see). An
 // import with no Slot waiting and none joining ends here.
 func (im *Importer) joinWanted(ctx context.Context, j showJoin) error {
-	// Read before other episodes join: a pick of a left-out release was for one alone.
-	picked, err := im.pickedLeftOut(ctx, *j.d)
-	if err != nil {
-		return err
-	}
-	j.t.picked = picked
 	may, err := im.mayJoin(ctx, *j.d, j.ti, j.early)
 	if err != nil {
 		return err

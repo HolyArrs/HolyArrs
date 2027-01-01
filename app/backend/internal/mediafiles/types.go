@@ -435,7 +435,3 @@ type Pressing struct {
 	SourceID   string `json:"source_id"`
 	Preferred  bool   `json:"preferred"`
 }
-
-// LeftOutKey marks, in what is stored as parsed from a Release, one a search
-// left out as another title.
-const LeftOutKey = "left_out"

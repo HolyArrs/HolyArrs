@@ -18,7 +18,7 @@ import (
 
 const (
 	// leftOutKey marks such a Release in what is stored as parsed from it.
-	leftOutKey  = mediafiles.LeftOutKey
+	leftOutKey  = "left_out"
 	leftOutRule = "left_out"
 
 	// A site that ignores ids answers every search with its newest releases,
