@@ -54,8 +54,8 @@ func TestPackFetchingItemsClosedFinishedDoesNotBlockEarlierEpisode(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !got[ep1] || !got[ep3] {
-		t.Fatalf("open finished pack did not block its episodes: %v", got)
+	if got[ep1] || !got[ep3] {
+		t.Fatalf("finished pack holds the episode still to come and not the one behind: %v", got)
 	}
 
 	// Verify EXPLAIN QUERY PLAN runs cleanly on the shared production constant.

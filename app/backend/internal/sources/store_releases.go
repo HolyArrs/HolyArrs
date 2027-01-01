@@ -579,29 +579,19 @@ func releaseName(ctx context.Context, q database.Querier, id int64) string {
 	return name
 }
 
-// packFetchingItemsSQL lists the episode Items of a show held by a season pack
-// still fetched a few episodes at a time. Finished/seeding packs only block
-// once more if they still have a post-cursor file that Widen can switch on.
+// packFetchingItemsSQL lists the episode Items of a show that a season pack
+// fetched a few episodes at a time holds: every one while it downloads, and
+// once it finished those Widen can still switch on (see packComingSlots; an
+// episode being searched counts as wanted). The ones behind are searched again.
 const packFetchingItemsSQL = `SELECT DISTINCT it.value FROM downloads d, json_each(d.pack_files) f, json_each(json_extract(f.value, '$.items')) it
-		JOIN items i ON i.id = it.value WHERE json_array_length(d.pack_files) > 0
-		AND i.title_id = ?
+		JOIN items i ON i.id = it.value WHERE json_array_length(d.pack_files) > 0 AND i.title_id = ?
 		AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-			OR (d.state IN ('finished', 'seeding') AND EXISTS (
-				SELECT 1 FROM json_each(d.pack_files) nf
-				WHERE nf.key > COALESCE((SELECT MAX(o.key) FROM json_each(d.pack_files) o WHERE json_extract(o.value, '$.on') = 1), -1)
-				AND json_array_length(json_extract(nf.value, '$.slots')) > 0
-				AND NOT EXISTS (
-					SELECT 1 FROM json_each(json_extract(nf.value, '$.slots')) x
-					LEFT JOIN slots s ON s.id = x.value
-					LEFT JOIN items xi ON xi.id = s.item_id
-					LEFT JOIN parts p ON p.id = xi.part_id
-					WHERE s.state IS NOT 'wanted'
-					OR COALESCE(s.keep_up_to_date, xi.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)) != 1
-				)
-			)))`
+		OR d.state IN ('finished', 'seeding')
+		AND f.key > COALESCE((SELECT MAX(o.key) FROM json_each(d.pack_files) o WHERE json_extract(o.value, '$.on') = 1), -1)
+		AND NOT EXISTS (SELECT 1 FROM json_each(json_extract(f.value, '$.slots')) x LEFT JOIN slots s ON s.id = x.value LEFT JOIN items xi ON xi.id = s.item_id LEFT JOIN parts p ON p.id = xi.part_id
+			WHERE coalesce(s.state, '') NOT IN ('wanted', 'searching') OR COALESCE(s.keep_up_to_date, xi.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)) != 1))`
 
-// packFetchingItems lists the episode Items of a show held by a season pack
-// still fetched a few episodes at a time, switched on or not.
+// packFetchingItems reads packFetchingItemsSQL.
 func packFetchingItems(ctx context.Context, db *sql.DB, titleID int64) (map[int64]bool, error) {
 	rows, err := db.QueryContext(ctx, packFetchingItemsSQL, titleID)
 	if err != nil {

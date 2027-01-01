@@ -246,7 +246,7 @@ func (m *Manager) Widen(ctx context.Context, downloadID int64, n int, by domain.
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
 		return 0, err
 	}
-	if len(d.PackFiles) == 0 || d.ReleaseID == nil {
+	if len(d.PackFiles) == 0 || d.ReleaseID == nil || !isActive(d.State) && !finishedState(d.State) {
 		return 0, ErrNoPack
 	}
 	var dr domain.Downloader

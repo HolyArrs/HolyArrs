@@ -208,7 +208,8 @@ func packStillOpen(ctx context.Context, db *sql.DB, d domain.Download) bool {
 		}
 	}
 	for i := cursor + 1; i < len(d.PackFiles); i++ {
-		ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots)
+		// One being searched right now, or to be tried again, is still to come.
+		ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots, mediafiles.SlotSearching, mediafiles.SlotFailed)
 		if err != nil || ok {
 			return true
 		}
@@ -283,6 +284,14 @@ func clientError(detail string) bool {
 // download placed nothing in the Library, so its files go with it, as
 // Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	if d.PackFiles != nil {
+		// Widen may be switching on more of this pack: wait for it, then look again.
+		m.packMu.Lock()
+		defer m.packMu.Unlock()
+		if database.Get(ctx, m.Store.Read(), "downloads", d.ID, &d) != nil || packStillOpen(ctx, m.Store.Read(), d) {
+			return
+		}
+	}
 	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
