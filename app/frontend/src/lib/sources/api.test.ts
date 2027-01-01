@@ -266,12 +266,14 @@ describe('a site that comes with a newer list', () => {
 		expect(f.site).toBe('fresh');
 	});
 	it('offers nothing, and breaks nothing, before the list is read', async () => {
-		const { pickSite, siteChoices } = await import('./api.ts');
+		const { pickSite, siteByID, siteChoices } = await import('./api.ts');
 		siteList.sites = null;
+		expect(siteByID('knaben')).toBeUndefined();
 		const f = emptyForm();
 		pickSite(f, 'knaben');
 		expect([siteChoices([]), f.site]).toEqual([[], '']);
 		takeSites(shippedSites());
+		expect(siteByID('knaben')?.id).toBe('knaben');
 	});
 });
 

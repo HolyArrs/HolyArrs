@@ -178,9 +178,18 @@ const suggested = ['knaben', 'thepiratebay', 'yts', 'eztv', 'nyaa', 'subsplease'
 // Sites mostly for anime.
 const animeSites = ['subsplease', 'nyaa', 'acgrip', 'mikan', 'tokyotoshokan', 'bangumimoe'];
 
+let cachedSites: BuiltInSite[] | null = null;
+let cachedSiteMap = new Map<string, BuiltInSite>();
+
 // siteByID finds a site on the server's list; none before the list is read, or once the site left it.
 export function siteByID(id: string): BuiltInSite | undefined {
-	return siteList.sites?.find((x) => x.id === id);
+	const list = siteList.sites;
+	if (!list) return undefined;
+	if (list !== cachedSites) {
+		cachedSites = list;
+		cachedSiteMap = new Map(list.map((s) => [s.id, s]));
+	}
+	return cachedSiteMap.get(id);
 }
 
 // passwordSite says whether a site signs in with a user name and a password.

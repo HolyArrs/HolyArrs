@@ -183,4 +183,20 @@ describe('createColumns', () => {
 		expect(c.headName('size', { desc: true })).toBe('Size, sorted high to low');
 		expect(c.headName('size', { desc: false })).toBe('Size, sorted low to high');
 	});
+
+	it('keeps row offsets stable when row IDs and order are unchanged across live updates', () => {
+		let cur = rows(120);
+		const c = createColumns({ isDone: () => false, list: () => cur });
+		c.vH = 900;
+		c.vTop = 900;
+		const spanBefore = { ...c.span };
+		const padTopBefore = c.padTop;
+		const padBottomBefore = c.padBottom;
+		cur = cur.map((r) => ({ ...r, progress: 0.5, speed: 2048 }));
+		expect(c.span).toEqual(spanBefore);
+		expect(c.padTop).toBe(padTopBefore);
+		expect(c.padBottom).toBe(padBottomBefore);
+		cur = [...cur].reverse();
+		expect(c.shownRows[0].id).toBe(cur[c.span.a].id);
+	});
 });

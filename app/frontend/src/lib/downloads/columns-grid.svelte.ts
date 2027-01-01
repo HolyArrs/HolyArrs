@@ -3,6 +3,7 @@ import { COL, COLUMNS, IDS, KEY, MAX_W, MIN_W, OLD_KEY, defaults, dump, load, mo
 import { tick } from 'svelte';
 import { KIND_WORD } from './size.ts';
 import { rowAt, rowSpan, rowTops } from './rows-window.ts';
+import { moving } from './sections.ts';
 import type { DownloadRow } from '../core/types.ts';
 
 /** What the column grid needs from the page that owns it. */
@@ -37,9 +38,28 @@ export function createColumns(ctx: ColumnsContext) {
 	let lowest = $state(0);
 	const windowed = $derived(list.length > WINDOW_FROM);
 	const rh = $derived(lowest || (phone ? 65 : 45));
+	let lastTops: number[] = [0];
+	let lastIds: number[] = [];
+	let lastRh = 0;
+	let lastMeasured = -1;
 	const tops = $derived.by(() => {
-		void measured;
-		return windowed ? rowTops(list.map((r) => r.id), heights, rh) : [0];
+		if (!windowed) return [0];
+		if (measured === lastMeasured && rh === lastRh && list.length === lastIds.length) {
+			let same = true;
+			for (let i = 0; i < list.length; i++) {
+				if (list[i].id !== lastIds[i]) {
+					same = false;
+					break;
+				}
+			}
+			if (same) return lastTops;
+		}
+		const ids = list.map((r) => r.id);
+		lastIds = ids;
+		lastRh = rh;
+		lastMeasured = measured;
+		lastTops = rowTops(ids, heights, rh);
+		return lastTops;
 	});
 	const span = $derived(windowed ? rowSpan(tops, vTop - ulTop, vH, OVERSCAN) : { a: 0, b: list.length });
 	const padTop = $derived(windowed ? tops[span.a] : 0);
@@ -82,10 +102,21 @@ export function createColumns(ctx: ColumnsContext) {
 		ro.observe(el);
 		return () => ro.disconnect();
 	});
+	// Skip DOM offsetHeight scans on live progress/speed ticks when no row's height-affecting fields changed.
+	const shownLayoutKey = $derived(
+		windowed
+			? shownRows
+					.map((r) => {
+						const hasSpeed = moving(r) && ((r.speed ?? 0) >= 1024 || (r.up_speed ?? 0) >= 1024 || (r.active && !!r.eta));
+						return `${r.id}:${r.state}:${r.slot_state ?? ''}:${r.text}:${r.spaceNote ?? ''}:${r.refused_why ?? ''}:${r.version ?? ''}:${r.members?.length ?? 0}:${r.pack ? 1 : 0}:${r.covers ?? ''}:${hasSpeed ? 1 : 0}`;
+					})
+					.join('|')
+			: ''
+	);
 	// The screen size and the poster size set the height of every row, so a change of either starts over.
 	let measuredShape = '';
 	$effect(() => {
-		void shownRows;
+		void shownLayoutKey;
 		const shape = `${phone} ${posterW}`;
 		if (!windowed || !ulEl) return;
 		tick().then(async () => {
