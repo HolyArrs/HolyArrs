@@ -434,6 +434,9 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				break
 			}
 			s.Method = "hardlink"
+			for _, e := range eps {
+				s.Holds = append(s.Holds, e.Ref)
+			}
 			for _, e := range want {
 				s.TargetSlotIDs = append(s.TargetSlotIDs, e.SlotID)
 			}

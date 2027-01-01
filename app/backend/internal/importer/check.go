@@ -51,6 +51,15 @@ type CheckAsk struct {
 	// the videos and their side files. Empty when some waiting Slot would
 	// get nothing.
 	Import []string
+	// Episodes are the episodes each file in Import holds, by its path.
+	// Only a show's files have them.
+	Episodes map[string][]CheckEpisode
+}
+
+// CheckEpisode is one episode by the season and number HolyArrs keeps, which
+// a Release name may count another way.
+type CheckEpisode struct {
+	Season, Episode int
 }
 
 // CheckTrack is one track an album download should hold.
@@ -76,7 +85,7 @@ type CheckAnswer struct {
 // answer. It lets the import go on (pass) when nothing is wired, the
 // plugin is down or its answer is unusable: that is the plugin's problem,
 // raised elsewhere, never a reason to lose the download.
-func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, decided bool, d domain.Download, dr domain.Downloader, kind, title, root string, importing []string, by domain.Actor) CheckAnswer {
+func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, decided bool, d domain.Download, dr domain.Downloader, kind, title, root string, importing []string, episodes map[string][]CheckEpisode, by domain.Actor) CheckAnswer {
 	if im.Check == nil || decided {
 		// A person pressed Import again on a held download: they have decided.
 		return CheckAnswer{Answer: CheckPass}
@@ -85,7 +94,7 @@ func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, decided bo
 	for _, f := range d.FilesSeen {
 		files = append(files, inSameNamedFolder(filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/")))))
 	}
-	ask := CheckAsk{Download: d, Protocol: dr.Protocol, Kind: kind, Title: title, Root: root, Files: files, Import: importing}
+	ask := CheckAsk{Download: d, Protocol: dr.Protocol, Kind: kind, Title: title, Root: root, Files: files, Import: importing, Episodes: episodes}
 	if kind == "album" {
 		ask.Album, ask.Tracks = albumTracks(ctx, im.Store.Read(), sl.ItemID)
 	}
@@ -134,15 +143,15 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	}
 	// HolyArrs judges the download first, so a plugin only works on files
 	// that would be imported and is never blamed for a download's faults.
-	importing, left, all := im.importable(ctx, d.ID, live, by)
+	importing, episodes, left, all := im.importable(ctx, d.ID, live, by)
 	for _, f := range d.FilesSeen {
 		seen.take([]string{inSameNamedFolder(filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/"))))})
 	}
 	seen.take(importing)
 	if !all {
-		importing = []string{}
+		importing, episodes = []string{}, nil
 	}
-	ans := im.askCheck(ctx, sl, decided, d, dr, kind, titleOf(ctx, im.Store.Read(), sl.ItemID), root, importing, by)
+	ans := im.askCheck(ctx, sl, decided, d, dr, kind, titleOf(ctx, im.Store.Read(), sl.ItemID), root, importing, episodes, by)
 	if ans.Answer == CheckReview || ans.Answer == CheckReject {
 		dropUnpack(root, d.ID) // kept for the plugin; no import follows now
 		// Hold or refuse under the files lock, so no other import of this
@@ -153,7 +162,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	if (ans.Answer == CheckPass || ans.Answer == CheckReplace) && len(seen) > 0 {
 		var now []string
 		if ReadSideFiles(ctx, im.Store.Read()).On { // only those can join a download's files
-			now, _, _ = im.importable(ctx, d.ID, live, by)
+			now, _, _, _ = im.importable(ctx, d.ID, live, by)
 		}
 		if !seen.same(now) {
 			return nil, false, nil, errChangedDuringCheck
@@ -182,7 +191,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			return nil, false, nil, nil
 		}
 		r := &replacement{dir: ans.Dir, files: files, left: left}
-		if _, _, fills := im.importable(withReplacement(ctx, r), d.ID, live, by); !fills {
+		if _, _, _, all := im.importable(withReplacement(ctx, r), d.ID, live, by); !all {
 			log.Printf("importer: download %d: the files a plugin handed back would not import, so the originals are imported", d.ID)
 			return nil, false, nil, nil
 		}

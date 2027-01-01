@@ -185,6 +185,7 @@ Confidence float64 `json:"confidence"`
 Why []string `json:"why"`
 Unmatched bool `json:"unmatched,omitempty"`
 Unread bool `json:"unread,omitempty"`
+Holds []EpisodeRef `json:"-"`
 == PlaceResult
 SourceFile string `json:"source_file"`
 Outcome string `json:"outcome"`

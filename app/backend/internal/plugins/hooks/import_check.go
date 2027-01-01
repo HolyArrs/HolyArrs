@@ -47,6 +47,16 @@ type ImportCheckTrack struct {
 type ImportCheckFile struct {
 	Folder string `json:"folder"`
 	Path   string `json:"path"`
+	// Episodes (a show's import_files) are the episodes the file would be
+	// imported as: both of a double.
+	Episodes []ImportCheckEpisode `json:"episodes,omitempty"`
+}
+
+// ImportCheckEpisode is one episode by the numbers HolyArrs keeps for it.
+// Season is 0 for a special.
+type ImportCheckEpisode struct {
+	Season  int `json:"season"`
+	Episode int `json:"episode"`
 }
 
 // ImportCheckJob is what the plugin is handed (op "check").

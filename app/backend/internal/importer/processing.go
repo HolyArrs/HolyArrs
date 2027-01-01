@@ -124,18 +124,20 @@ func (im *Importer) reload(ctx context.Context, d *domain.Download, dr *domain.D
 
 // importable plans the download without placing anything and returns what
 // an import would bring in for the waiting Slots: the videos and their side
-// files. left are the videos no episode fits. all is false when a waiting
+// files. episodes are those each of them is imported as, a side file as its
+// video. left are the videos no episode fits. all is false when a waiting
 // Slot would get nothing.
-func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []int64, by domain.Actor) (files []string, left []mediafiles.PlanStep, all bool) {
+func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []int64, by domain.Actor) (files []string, episodes map[string][]CheckEpisode, left []mediafiles.PlanStep, all bool) {
 	imp, err := im.Import(withCheckPlan(ctx), downloadID, true, by)
 	if err != nil {
-		return nil, nil, false
+		return nil, nil, nil, false
 	}
 	var d domain.Download
 	if err := database.Get(ctx, im.Store.Read(), "downloads", downloadID, &d); err != nil {
-		return nil, nil, false
+		return nil, nil, nil, false
 	}
 	side := ReadSideFiles(ctx, im.Store.Read())
+	episodes = map[string][]CheckEpisode{}
 	filled := map[int64]bool{}
 	for _, st := range imp.Plan {
 		if st.Unmatched {
@@ -156,6 +158,7 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 			continue
 		}
 		files = append(files, st.SourceFile)
+		addEpisodes(episodes, st.SourceFile, st.Holds)
 		if !side.On {
 			continue
 		}
@@ -163,9 +166,10 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 			if !slices.Contains(files, sf.src) {
 				files = append(files, sf.src)
 			}
+			addEpisodes(episodes, sf.src, st.Holds)
 		}
 	}
-	return files, left, len(filled) == len(waiting)
+	return files, episodes, left, len(filled) == len(waiting)
 }
 
 // replacementFiles lists the plain files under dir. Links are left out, so
