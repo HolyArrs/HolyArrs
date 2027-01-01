@@ -34,8 +34,8 @@ var (
 	// then more episodes: E06, -06, -E06, +E06, &E06, .S01E06, " - S01E06".
 	reEpisodes = regexp.MustCompile(`(?i)(?:\b|(?-i:[a-z]))S` + seasonNum + seGap + `Ep?\.?(\d{1,4})(?-i:[ab])?((?:(?:` + sep + `?[-+&]?` + sep + `?|\s-\s)(?:S\d{1,4})?Ep?\d{1,4}|-\d{1,4})*)(?:v(\d))?\b`)
 	reEpMore   = regexp.MustCompile(`(?i)(-)?` + sep + `?(?:S(\d{1,4}))?(?:Ep?)?(\d{1,4})`)
-	// "Season 1 Episode 5".
-	reSeasonEpisode = regexp.MustCompile(`(?i)\bSeason` + sep + `?(\d{1,3})` + sep + `?(?:-` + sep + `?)?Episode` + sep + `?(\d{1,4})(?:v(\d))?\b`)
+	// "Season 1 Episode 5", Italian "Stagione 1 Episodio 5", "Puntate 1-3".
+	reSeasonEpisode = regexp.MustCompile(`(?i)\b(?:Season|Stagione)` + sep + `?(\d{1,3})` + sep + `?(?:-` + sep + `?)?(?:Episodi[o]?|Episode|Puntat[ae])` + sep + `?(\d{1,4})(?:v(\d))?(?:-(\d{1,4}))?\b`)
 	// 1x05, 1x5, 2016x05, then -06, x06, " - 1x06".
 	// The second letter in [xх] is Cyrillic; Russian trackers write it.
 	reCross      = regexp.MustCompile(`(?i)(?:^|[\s._\-\[(])(\d{1,2}|(?:19|20)\d\d)[xх](\d{1,3})((?:-[xх]?\d{1,3}|[xх]\d{1,3}|(?:\s?-\s?|[._])\d{1,2}[xх]\d{1,3})*)\b`)
@@ -329,7 +329,7 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 		}
 	}
 	if m := reSeasonEpisode.FindStringSubmatchIndex(s); m != nil {
-		return episodeHit(atoi(s[m[2]:m[3]]), []int{atoi(s[m[4]:m[5]])}).version(s, m[6:8]), m[0], m[1], true
+		return episodeHit(atoi(s[m[2]:m[3]]), episodeSpan(s, m[4:6], m[8:10])).version(s, m[6:8]), m[0], m[1], true
 	}
 	for _, m := range reCross.FindAllStringSubmatchIndex(s, -1) {
 		season, ep := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
