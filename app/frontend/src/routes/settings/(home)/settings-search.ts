@@ -174,6 +174,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/subtitles', 'no-picture', 'Leave out picture subtitles', 'subtitles pgs vobsub image', true),
 	e('/settings/subtitles', 's-hours', 'Look for missing subtitles every', 'subtitles hours how often', true),
 	e('/settings/subtitles', 'better-subs', 'Look for better subtitles', 'subtitles upgrade better'),
+	e('/settings/subtitles', 'turn-down-found', 'Also turn down subtitles from other apps', 'subtitles wrong replace bazarr'),
 	e('/settings/subtitles', 'sy-step', 'Sync fix shift', 'subtitles sync timing offset ms', true),
 	e('/settings/subtitles', 'sites-card', 'Subtitle sites', 'subtitles opensubtitles provider site add'),
 	e('/settings/tmdb', 'metadata-mode', 'Where details come from', 'metadata mode own keys off lookups privacy server independent'),

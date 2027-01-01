@@ -89,6 +89,7 @@ A better subtitle must score higher than the one it replaces.
 
 | Setting | What it does | Default | Range |
 |---|---|---|---|
+| **Also turn down subtitles from other apps** | **Turn down**, and plugins allowed to change subtitles, may take away a subtitle HolyArrs didn't save and look for another. The file waits in the holding folder until its holding days are over. The other app may put the same one back. | Off | |
 | **Count subtitles inside the video** | A language already inside the file counts as there. | On | |
 | **Leave out picture subtitles** | Picture tracks from discs do not count, since many players can't show them. | Off | |
 | Hearing-impaired file ending | Ending on saved files. | `.hi` | `.hi`, `.cc`, `.sdh` |

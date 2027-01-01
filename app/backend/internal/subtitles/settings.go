@@ -50,6 +50,9 @@ type Settings struct {
 	Better      bool `json:"better"`
 	BetterHours int  `json:"better_hours"`
 	BetterDays  int  `json:"better_days"`
+	// TurnDownFound lets Turn down take a subtitle another app left beside the
+	// video, which is otherwise refused.
+	TurnDownFound bool `json:"turn_down_found"`
 	// Batch caps the Files one scheduled run searches, to spread site load.
 	Batch int `json:"batch"`
 	// Adaptive drops a wish that keeps finding nothing to a weekly try after
@@ -148,7 +151,7 @@ func (s *Settings) Validate() error {
 }
 
 var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "subtitle_pass_mark_episode", "subtitle_use_built_in",
-	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_adaptive",
+	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_turn_down_found", "subtitle_batch", "subtitle_adaptive",
 	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
 	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages"}
 
@@ -224,6 +227,10 @@ func ReadSettings(ctx context.Context, db reader) Settings {
 				if nerr == nil && n >= 0 && n <= 30 {
 					s.BetterDays = n
 				}
+			case "subtitle_turn_down_found":
+				if berr == nil {
+					s.TurnDownFound = b
+				}
 			case "subtitle_batch":
 				if nerr == nil && n >= 1 && n <= 1000 {
 					s.Batch = n
@@ -273,7 +280,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		"subtitle_pass_mark_episode": strconv.Itoa(s.PassMarkEpisode), "subtitle_use_built_in": strconv.FormatBool(s.UseBuiltIn),
 		"subtitle_ignore_picture_tracks": strconv.FormatBool(s.IgnorePictureTracks), "subtitle_hi_suffix": s.HISuffix,
 		"subtitle_better": strconv.FormatBool(s.Better), "subtitle_better_days": strconv.Itoa(s.BetterDays),
-		"subtitle_batch": strconv.Itoa(s.Batch), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
+		"subtitle_turn_down_found": strconv.FormatBool(s.TurnDownFound),
+		"subtitle_batch":           strconv.Itoa(s.Batch), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
 		"subtitle_sync_from_fps": strconv.FormatFloat(s.SyncFromFPS, 'f', -1, 64), "subtitle_sync_to_fps": strconv.FormatFloat(s.SyncToFPS, 'f', -1, 64),
 		"subtitle_sync_step_ms":  strconv.Itoa(s.SyncStepMS),
 		"subtitle_search_movies": strconv.FormatBool(s.SearchMovies), "subtitle_search_shows": strconv.FormatBool(s.SearchShows),

@@ -44,7 +44,7 @@ A movie page has a **Subtitles** card. A show page has one for the whole show. E
 | **Sync fix** | For subtitles HolyArrs saved. Shifts every line by up to 10 minutes, changes the frame rate (such as 25 to 23.976), or both. Through the API it can also shift by a different amount from set points on, for a cut that adds or removes scenes. The old file goes to the holding folder. **Undo sync** shows next to it after a fix and puts the old file back, while it's still in the holding folder. The synced file then goes to the holding folder, so nothing is lost, and an earlier fix can be undone in turn. History shows the undo. |
 | **Clean** | For SRT subtitles HolyArrs saved. Runs the cleanup steps again with today's settings. **Clean all** does every subtitle of the title. The text before goes to the holding folder. |
 | **Translate** | Next to a missing language, when a translator is set up. Pick a text subtitle beside the video or inside it, and your translator makes the missing one. |
-| **Turn down** | For subtitles HolyArrs saved. The file goes to the holding folder, that subtitle is never picked again for this file, and HolyArrs looks for another. |
+| **Turn down** | For subtitles HolyArrs saved. The file goes to the holding folder, that subtitle is never picked again for this file, and HolyArrs looks for another. To turn down subtitles another app saved too, such as Bazarr's, turn on **Also turn down subtitles from other apps** in **Settings > Subtitles**. |
 
 A subtitle no person made carries a label: **Translated**, **Partly translated** (some lines kept the original language), **AI-translated** or **Machine-translated** (a site's own machine-made file), or **Written from the audio** (made by a plugin site, for example by speech-to-text). Picture subtitles inside the video are marked **Picture** and can't be translated.
 
@@ -145,7 +145,16 @@ How scoring works, when HolyArrs searches, and the sites it uses are in [Subtitl
 **Fix:** use **Turn down**.
 
 **Symptom:** an existing subtitle was not replaced.
-**Cause:** HolyArrs never overwrites subtitle files it did not save.
+**Cause:** HolyArrs never overwrites subtitle files it did not save, and looks for no other while one is there.
+**Fix:** turn on **Also turn down subtitles from other apps** in **Settings > Subtitles**, then use **Turn down** on it. HolyArrs refuses when it would not look for another one: the video doesn't want that language, has another subtitle for it, or no subtitle site is on. It also refuses picture subtitles.
+
+- Two wrong files of the same language from other apps cover each other, so delete one of them by hand first.
+- HolyArrs remembers nothing against the file, so the search may bring the same subtitle. It is HolyArrs's own then, and **Turn down** blocks it.
+- To have the file back, move it out of the holding folder by hand.
+
+**Symptom:** a subtitle from another app is back after **Turn down**.
+**Cause:** the other app saw it was gone and fetched it again. HolyArrs can't stop that, and looks for no other while the file is there.
+**Fix:** block that subtitle in the other app, or turn the language off there, and use **Turn down** again.
 
 ## For experts
 
@@ -178,6 +187,7 @@ Every subtitle route is in `http://your-server:6262/api/v1/openapi.json`, under 
 - Where the shift grows, a gap opens and nothing else changes. Where it shrinks, the subtitle has a part the video does not: lines before the break that would start at or after 84 ms before the first line after it are left out, and a line that starts earlier but would run past that point is cut short, so 84 ms stay between them. The lines after a break always stay.
 - Limits: up to 50 breaks, rising `from_ms`, a shift at 0 and each jump of at most 10 minutes, and at most an hour in all. A break at 0 can't be sent with a non-zero top-level `offset_ms`. A break with the same shift as the one before is merged into it. Anything else out of range is refused with `409`.
 - The saved subtitle's `sync` keeps `offset_ms` as the shift at 0, and adds `breaks` when there is more than one: each holds `from_ms`, `offset_ms`, and `dropped` and `trimmed`, the number of lines left out and cut short there. History lists every break.
+- `POST /api/v1/subtitles/{id}/turn-down` takes a subtitle with origin `found`, saved by another app, only while **Also turn down subtitles from other apps** is on (`turn_down_found` in the settings and in `GET /api/v1/titles/{id}/subtitles`), and answers `400` otherwise. It answers `409` when the video would get no other one, or for a picture subtitle.
 - `sync` also holds `original`, where the text from before waits in the holding folder. `POST /api/v1/subtitles/{id}/sync/undo` puts that text back and answers the row from before the fix. It answers `409` when there is no fix to undo or the holding folder was emptied. Subtitles synced before Undo existed have no `original` and can't be undone.
 
 </details>

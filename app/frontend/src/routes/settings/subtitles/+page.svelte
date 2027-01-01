@@ -546,6 +546,10 @@
 				<input id="better-subs" form="subtitle-form" type="checkbox" bind:checked={settings.better} />
 				<span><b>{t('settings.subtitles.better')}</b><br /><span class="hint">{t('settings.subtitles.betterHint')}</span></span>
 			</label>
+			<label class="checkline">
+				<input id="turn-down-found" form="subtitle-form" type="checkbox" bind:checked={settings.turn_down_found} />
+				<span><b>{t('settings.subtitles.turnDownFound')}</b><br /><span class="hint">{t('settings.subtitles.turnDownFoundHint')}</span></span>
+			</label>
 			{#snippet advanced()}
 			<div class="two">
 				<Field id="s-hours" label={t('settings.subtitles.searchHours')} unit={t('health.unit.hours')}>

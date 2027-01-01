@@ -72,7 +72,7 @@ func subtitleError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusNotFound, err.Error())
 	case errors.Is(err, ErrMusic), errors.Is(err, ErrNotMain), errors.Is(err, ErrNotBeside),
 		errors.Is(err, ErrNotOurs), errors.Is(err, ErrNoUndo), errors.Is(err, subtext.ErrBadFix), errors.Is(err, subtext.ErrNotSubtitle),
-		errors.Is(err, ErrNeedsAccount):
+		errors.Is(err, ErrNeedsAccount), errors.Is(err, ErrPictureFound), errors.Is(err, ErrNotSearched):
 		webserver.Fail(w, http.StatusConflict, err.Error())
 	case errors.As(err, &fe):
 		webserver.Fail(w, http.StatusBadGateway, err.Error())
@@ -99,7 +99,7 @@ func (a *Handlers) putSubtitleSettings(w http.ResponseWriter, r *http.Request) {
 	// A sent clean map replaces the old one whole, so a removed language goes.
 	oldClean := st.Clean
 	st.Clean = nil
-	if !webserver.Decode(w, r, &st, `send any of languages, show_languages, search_movies, search_shows, pass_mark_movie, pass_mark_episode, use_built_in, ignore_picture_tracks, hi_suffix, search_hours, better, better_hours, better_days, batch, adaptive, sync_from_fps, sync_to_fps, sync_step_ms, clean`) {
+	if !webserver.Decode(w, r, &st, `send any of languages, show_languages, search_movies, search_shows, pass_mark_movie, pass_mark_episode, use_built_in, ignore_picture_tracks, hi_suffix, search_hours, better, better_hours, better_days, turn_down_found, batch, adaptive, sync_from_fps, sync_to_fps, sync_step_ms, clean`) {
 		return
 	}
 	if st.Clean == nil {
@@ -203,7 +203,8 @@ func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files,
+		"turn_down_found": ReadSettings(ctx, db).TurnDownFound}) // whether Turn down takes another app's subtitle
 }
 
 func (a *Handlers) putSubtitleWish(w http.ResponseWriter, r *http.Request) {

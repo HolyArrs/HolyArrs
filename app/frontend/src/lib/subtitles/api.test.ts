@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import {
+	foundBeside,
 	accountMissing,
 	canUndoSync,
 	fromWords,
@@ -97,6 +98,12 @@ describe('present and missing subtitles', () => {
 		const rows = [row({ ID: 1, language: 'es' }), row({ ID: 2, place: 'built_in', language: 'fr' }), row({ ID: 3, place: 'wish', state: 'wanted' }), row({ ID: 4, state: 'replaced' })];
 		expect(present(rows).map((r) => r.ID)).toEqual([2, 1]);
 		expect(missing(rows).map((r) => r.ID)).toEqual([3]);
+	});
+	it('knows any subtitle another app left beside the video, whatever its format', () => {
+		expect(foundBeside(row({ origin: 'found', relative_path: 'Movie.en.sub' }))).toBe(true);
+		expect(foundBeside(row({}))).toBe(false);
+		expect(foundBeside(row({ origin: 'found', place: 'built_in' }))).toBe(false);
+		expect(foundBeside(row({ origin: 'found', state: 'replaced' }))).toBe(false);
 	});
 	it('says why a subtitle is still missing', () => {
 		expect(missingWords({ state: 'wanted', tries: 0 }, when)).toBe('Not looked for yet');

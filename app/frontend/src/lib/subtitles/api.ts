@@ -33,6 +33,8 @@ export interface SubtitleSettings {
 	better: boolean;
 	better_hours: number;
 	better_days: number;
+	/** Turn down may take subtitles other apps saved. */
+	turn_down_found: boolean;
 	batch: number;
 	adaptive: boolean;
 	sync_from_fps: number;
@@ -166,6 +168,8 @@ export interface SubtitleFile {
 export interface TitleSubtitles {
 	wishes: WishRow[];
 	files: SubtitleFile[];
+	// Whether the owner lets Turn down take another app's subtitle.
+	turn_down_found: boolean;
 }
 
 export interface Candidate {
@@ -445,6 +449,11 @@ export function ours(s: Pick<SubtitleRow, 'place' | 'origin' | 'state'>): boolea
 // An SRT another app left beside the video, such as Bazarr's: Clean works on it only when the owner asks.
 export function foundSrt(s: Pick<SubtitleRow, 'place' | 'origin' | 'state' | 'relative_path'>): boolean {
 	return s.place === 'beside' && s.state === 'present' && s.origin === 'found' && !!s.relative_path?.toLowerCase().endsWith('.srt');
+}
+
+// Any subtitle another app left beside the video. Turn down takes it once the owner allows that.
+export function foundBeside(s: Pick<SubtitleRow, 'place' | 'origin' | 'state'>): boolean {
+	return s.place === 'beside' && s.state === 'present' && s.origin === 'found';
 }
 
 export function present(rows: SubtitleRow[]): SubtitleRow[] {

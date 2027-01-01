@@ -141,6 +141,8 @@
 	"settings.index.subtitles.s-hours.look-for-missing-subtitles-every.words": "subtitles hours how often",
 	"settings.index.subtitles.better-subs.look-for-better-subtitles.label": "Look for better subtitles",
 	"settings.index.subtitles.better-subs.look-for-better-subtitles.words": "subtitles upgrade better",
+	"settings.index.subtitles.turn-down-found.also-turn-down-subtitles-from-other-apps.label": "Also turn down subtitles from other apps",
+	"settings.index.subtitles.turn-down-found.also-turn-down-subtitles-from-other-apps.words": "subtitles wrong replace bazarr",
 	"settings.index.subtitles.sy-step.sync-fix-shift.label": "Sync fix shift",
 	"settings.index.subtitles.sy-step.sync-fix-shift.words": "subtitles sync timing offset ms",
 	"settings.index.subtitles.sites-card.subtitle-sites.label": "Subtitle sites",

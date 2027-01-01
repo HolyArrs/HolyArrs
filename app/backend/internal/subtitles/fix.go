@@ -213,17 +213,21 @@ func plural(n int, noun string) string {
 }
 
 // TurnDown moves a fetched subtitle to the holding folder and blocks that
-// site's subtitle for this File from now on. A fresh search runs next.
+// site's subtitle for this File from now on. A fresh search runs next. One
+// another app saved is taken only when the owner allows it in the settings.
 func (s *Service) TurnDown(ctx context.Context, id int64, reason string, by domain.Actor) error {
 	row, fc, err := s.besideRow(ctx, id)
 	if err != nil {
 		return err
 	}
-	if row.SiteName == nil || row.SiteKey == nil {
-		return errors.New("only a subtitle HolyArrs fetched from a site can be turned down")
-	}
 	if len(reason) > 500 {
 		reason = reason[:500]
+	}
+	if row.Origin == "found" && ReadSettings(ctx, s.Store.Read()).TurnDownFound {
+		return s.turnDownFound(ctx, row, fc, reason, by)
+	}
+	if row.SiteName == nil || row.SiteKey == nil {
+		return errors.New("only a subtitle HolyArrs fetched from a site can be turned down")
 	}
 	to, err := importer.HoldPath(fc.lib, *row.RelativePath, now())
 	if err != nil {
