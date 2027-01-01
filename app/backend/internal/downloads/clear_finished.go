@@ -83,7 +83,7 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		m.clearOwnType(ctx, d, dr)
 		return
 	}
-	e, left, err := m.engineToRemove(ctx, dr, &d)
+	e, job, left, err := m.engineToRemoveWithJob(ctx, dr, &d)
 	if left != "" {
 		m.clearDone(ctx, downloadID)
 		return
@@ -95,7 +95,10 @@ func (m *Manager) ClearFinished(ctx context.Context, downloadID int64) {
 		return err
 	}
 	if err == nil {
-		if j, gerr := e.Get(ctx, d.ExternalID); gerr == nil {
+		if job != nil {
+			folder = job.ContentPath
+			seen = folder != "" && look() == nil
+		} else if j, gerr := e.Get(ctx, d.ExternalID); gerr == nil {
 			folder = j.ContentPath
 			seen = folder != "" && look() == nil
 		}

@@ -31,14 +31,24 @@ const cantReadFolders = "HolyArrs could not read its Library folders"
 // or a Library file is a link to them.
 // Ids missing from the answer may lose their files.
 func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader, ids []string) map[string]string {
+	keep, _ := m.sharedKeepJobs(ctx, e, dr, ids)
+	return keep
+}
+
+// sharedKeepJobs is sharedKeep and also returns any Usenet jobs fetched via
+// e.Get so callers like ClearFinished do not query the client a second time.
+func (m *Manager) sharedKeepJobs(ctx context.Context, e Engine, dr domain.Downloader, ids []string) (map[string]string, map[string]Job) {
 	out := map[string]string{}
 	linked := m.linkedCheck(ctx, dr)
 	if dr.Protocol == "usenet" {
+		var fetched map[string]Job
 		// Its jobs share no files, but a Library file may be a link to them,
 		// also one placed before the path pair for it was taken away.
 		if domain.HasLinkPair(dr.PathMap) || m.linksPlaced(ctx) {
+			fetched = make(map[string]Job, len(ids))
 			for _, id := range ids {
 				if j, err := e.Get(ctx, id); err == nil {
+					fetched[id] = j
 					if why := linked(j); why != "" {
 						out[id] = why
 					}
@@ -47,23 +57,25 @@ func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader
 				}
 			}
 		}
-		return out
+		return out, fetched
 	}
 	if len(ids) == 0 {
-		return out
+		return out, nil
 	}
 	jobs, err := m.clientJobs(ctx, e, dr)
 	if err != nil {
 		for _, id := range ids {
 			out[id] = cantCheckShared
 		}
-		return out
+		return out, nil
 	}
 	asked := map[string]bool{}
 	for _, id := range ids {
 		asked[strings.ToLower(id)] = true
 	}
-	inRequest := func(j Job) bool { return asked[strings.ToLower(j.ID)] || j.AltID != "" && asked[strings.ToLower(j.AltID)] }
+	inRequest := func(j Job) bool {
+		return asked[strings.ToLower(j.ID)] || j.AltID != "" && asked[strings.ToLower(j.AltID)]
+	}
 	for _, id := range ids {
 		for _, j := range jobs {
 			if sameJob(j, id) {
@@ -78,7 +90,7 @@ func (m *Manager) sharedKeep(ctx context.Context, e Engine, dr domain.Downloader
 			}
 		}
 	}
-	return out
+	return out, nil
 }
 
 // clientJobs is every torrent the Downloader holds: the sync reader's copy
@@ -126,13 +138,34 @@ func sharedWhy(dr domain.Downloader, jobs []Job, target Job, skip func(Job) bool
 }
 
 // linksPlaced says whether any import placed a link. Without one no Usenet
-// Downloader is asked where a job's files are.
+// Downloader is asked where a job's files are. The result is cached until
+// Store.HomeTag moves (every write to imports moves it); errors are never
+// cached and keep the safe answer (true).
 func (m *Manager) linksPlaced(ctx context.Context) bool {
 	if m.Store == nil {
 		return false
 	}
+	tag := m.Store.HomeTag()
+	if tag != "" {
+		m.linksMu.Lock()
+		if m.linksTag == tag {
+			has := m.linksHas
+			m.linksMu.Unlock()
+			return has
+		}
+		m.linksMu.Unlock()
+	}
 	placed, err := mediafiles.LinksPlaced(ctx, m.Store.Read())
-	return placed || err != nil
+	if err != nil {
+		return true
+	}
+	if tag != "" && m.Store.HomeTag() == tag {
+		m.linksMu.Lock()
+		m.linksTag = tag
+		m.linksHas = placed
+		m.linksMu.Unlock()
+	}
+	return placed
 }
 
 // linkedWhy says why j's files must stay because a Library file is a link to
