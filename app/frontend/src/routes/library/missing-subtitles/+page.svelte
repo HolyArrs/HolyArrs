@@ -269,7 +269,19 @@
 	.name { display: none; }
 	@media (max-width: 639px) {
 		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
-		/* One row: the three filters and Search all as its icon. Each filter draws its own short text over the real control,
+		/* The name gets all the width the language and the search icon leave, and goes on to a next line rather than being cut. The
+		   filters above say what the columns are, so their headings are only read out. */
+		.missing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+		table.missing.tp-table td { padding: 6px 0; }
+		table.missing.tp-table td:first-child { width: 100%; padding-inline-start: 10px; }
+		table.missing.tp-table td:nth-child(2) { padding-inline: 10px 6px; font-size: 12px; text-align: end; color: var(--text-muted); }
+		table.missing.tp-table td.act { padding-inline-end: 8px; }
+		table.missing .tp-who { position: relative; gap: 10px; }
+		table.missing .tp-art { width: 32px; }
+		.missing .tp-who > a { min-width: 0; font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+		/* A tap anywhere on the poster or the name opens the title. */
+		.missing .tp-who > a::after { content: ''; position: absolute; inset: -6px 0; }
+		/* One row: the three filters and Search all, as its icon like each row's Search. Each filter draws its own short text over the real control,
 		   which needs 16px on a phone and says "Movies and episodes" when it is not used. */
 		span.tp-cap.pick { position: relative; flex: 1.1 1 0; }
 		span.tp-cap.pick:first-of-type { flex-grow: 1.14; }
@@ -281,13 +293,9 @@
 		span.tp-cap.go { position: relative; flex: none; }
 		:global(.tp-bar:has(> .pick)) { column-gap: 6px; }
 		span.tp-cap.go > :global(.ui-btn) { width: var(--topbar-in); padding: 0; }
-		span.tp-cap.go > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		.act > :global(.ui-btn) { position: relative; width: 40px; padding: 0; }
+		span.tp-cap.go > :global(.ui-btn > span:not(.spin)), .act > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
-	/* On a small phone the word pushed each row's Search past the edge. */
-	@media (max-width: 379px) {
-		.act > :global(.ui-btn) { position: relative; width: 44px; padding: 0; }
-		.act > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-	}
-	/* The title link is the 44px tap target on touch phones. */
-	@media (pointer: coarse) { .missing .tp-who > a { display: inline-block; padding-block: 13px; } }
+	/* The title link is a 44px tap target on a touch screen. */
+	@media (pointer: coarse) and (min-width: 640px) { .missing .tp-who > a { display: inline-block; padding-block: 13px; } }
 </style>
