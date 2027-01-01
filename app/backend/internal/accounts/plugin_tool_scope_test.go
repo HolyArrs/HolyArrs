@@ -24,6 +24,7 @@ func TestCallerCoversPluginScopeTable(t *testing.T) {
 		{"owner changes library", owner, "library.change", true},
 		{"no-route scope needs owner", librarian, "requests.users.read", false},
 		{"owner holds no-route scope", owner, "requests.users.read", true},
+		{"an admin who isn't the owner reads the system", webserver.Caller{Role: webserver.RoleAdmin, Perms: webserver.AllPerms}, "system.read", true},
 	} {
 		if got := CallerCoversPluginScope(c.who, c.scope); got != c.want {
 			t.Errorf("%s: %v", c.name, got)

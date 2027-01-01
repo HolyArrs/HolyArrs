@@ -64,15 +64,26 @@ func (a *Auth) themeRoutes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/v1/settings/theme/css", a.putCustomCSS)
 	// Admin custom CSS as its own stylesheet, so it never mixes with theme files.
 	m.HandleFunc("GET /api/v1/public/custom.css", a.serveCustomCSS)
+	m.HandleFunc("GET /api/v1/plugin-hooks/theme", a.pluginReadsTheme)
 }
 
 func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 	me, _ := webserver.From(r.Context())
-	v := myThemeView{Default: a.defaultTheme(r)}
-	s, err := themePickJSON(r.Context(), a.s.Read(), me.UserID)
+	v, err := a.shownTheme(r, me.UserID)
 	if err != nil {
 		webserver.Internal(w, "accounts", err)
 		return
+	}
+	writeJSON(w, http.StatusOK, v)
+}
+
+// shownTheme is the theme userID sees now: what they picked, or the server
+// default when they picked none or theirs is gone.
+func (a *Auth) shownTheme(r *http.Request, userID int64) (myThemeView, error) {
+	v := myThemeView{Default: a.defaultTheme(r)}
+	s, err := themePickJSON(r.Context(), a.s.Read(), userID)
+	if err != nil {
+		return v, err
 	}
 	v.Pick = v.Default
 	if s != "" && json.Unmarshal([]byte(s), &v.Pick) == nil {
@@ -98,7 +109,7 @@ func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if v.Pick.Mine > 0 {
-		js, err := ownThemeJSON(r.Context(), a.s.Read(), me.UserID, v.Pick.Mine)
+		js, err := ownThemeJSON(r.Context(), a.s.Read(), userID, v.Pick.Mine)
 		var t ThemeFile
 		if err == nil && json.Unmarshal([]byte(js), &t) == nil {
 			v.Theme = &t
@@ -107,7 +118,7 @@ func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 			v.Pick = v.Default
 		}
 	}
-	writeJSON(w, http.StatusOK, v)
+	return v, nil
 }
 
 func (a *Auth) putMyTheme(w http.ResponseWriter, r *http.Request) {

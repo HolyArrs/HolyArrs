@@ -773,6 +773,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/plugin-hooks/stream` | owner |  |
 | GET | `/api/v1/plugin-hooks/subtitles` | owner |  |
 | POST | `/api/v1/plugin-hooks/subtitles` | owner |  |
+| GET | `/api/v1/plugin-hooks/theme` | users |  |
 | GET | `/api/v1/plugin-hooks/tools` | owner |  |
 | POST | `/api/v1/plugin-hooks/tools` | owner |  |
 | PUT | `/api/v1/plugin-hooks/tools` | owner |  |
