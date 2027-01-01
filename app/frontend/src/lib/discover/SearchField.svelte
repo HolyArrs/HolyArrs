@@ -28,9 +28,9 @@
 	function settingsTyped(v: string) {
 		settingsFind.term = v;
 		if (appPath(page.url.pathname) === '/settings' || !v.trim()) return;
-		// The Settings home has its own field, so the typing goes on there. keepFocus: a
-		// letter typed before it shows navigates again, which must not drop the focus.
-		void goto(to('/settings'), { keepFocus: true }).then(() => {
+		// The Settings home has its own field, so the typing goes on there. Found by id: this
+		// field is gone by then, and a letter typed before that navigates once more.
+		void goto(to('/settings')).then(() => {
 			if (appPath(page.url.pathname) === '/settings') document.getElementById('settings-find')?.focus();
 		});
 	}
