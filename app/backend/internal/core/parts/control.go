@@ -181,7 +181,7 @@ func (c *Control) ownerOnLocked(o Owner) bool {
 }
 
 func (c *Control) onLocked(p Part) bool {
-	if p == Subtitles && c.handsOff {
+	if p == Subtitles && c.handsOff || p == Books && !startup.FeatureOn(startup.Books) {
 		return false
 	}
 	_, off := c.off[p]

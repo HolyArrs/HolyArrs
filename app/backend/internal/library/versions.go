@@ -186,7 +186,8 @@ func labelTaken(tx *sql.Tx, titleID, exceptID int64, label string) (bool, error)
 }
 
 // checkVersionFolder finds and checks a Library folder for a new Version.
-// A show's Version needs a show Library folder; every other title a movie one.
+// A show's Version needs a show Library folder, a book's a book one; every
+// other title a movie one.
 func CheckVersionFolder(ctx context.Context, db database.Querier, id int64, titleKind string, downloadPaths []string) (mediafiles.LibraryFolder, error) {
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, db, "library_folders", id, &lf); errors.Is(err, database.ErrNotFound) {
@@ -194,9 +195,9 @@ func CheckVersionFolder(ctx context.Context, db database.Querier, id int64, titl
 	} else if err != nil {
 		return lf, err
 	}
-	if titleKind == "show" {
-		if lf.Kind != "show" {
-			return lf, ErrNotShowFolder
+	if titleKind == "show" || titleKind == "book" {
+		if want, wrong := folderKindOf(titleKind); lf.Kind != want {
+			return lf, wrong
 		}
 	} else if lf.Kind != "movie" {
 		return lf, ErrNotMovieFolder

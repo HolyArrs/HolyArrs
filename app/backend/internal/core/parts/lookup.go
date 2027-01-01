@@ -29,8 +29,12 @@ func Valid(p Part) bool { return startup.PartKnown(p) }
 // Of is the Owner for one part.
 func Of(p Part) Owner { return Owner(p) }
 
-// ForTitleKind maps a title kind (movie, show, artist) or a Library
-// folder kind (music) to its part.
+// Books is on while its held-back switch is. It is not registered yet, so no
+// screen offers to turn it off.
+const Books Part = "books"
+
+// ForTitleKind maps a title kind (movie, show, artist, book) or a Library
+// folder kind (music, book) to its part.
 func ForTitleKind(kind string) (Part, bool) {
 	switch kind {
 	case "movie":
@@ -39,6 +43,8 @@ func ForTitleKind(kind string) (Part, bool) {
 		return Shows, true
 	case "artist", "music", "album", "track":
 		return Music, true
+	case "book":
+		return Books, true
 	}
 	return "", false
 }

@@ -17,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
@@ -410,7 +411,7 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 	}
 	in.States = append(states, links...)
 	var folders int
-	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM library_folders WHERE stand_in = 0").Scan(&folders); err != nil {
+	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM library_folders WHERE stand_in = 0 AND "+mediafiles.ShownFoldersSQL()).Scan(&folders); err != nil {
 		return in, err
 	}
 	in.Folders = &folders

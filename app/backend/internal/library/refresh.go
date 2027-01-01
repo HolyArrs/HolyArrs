@@ -30,6 +30,8 @@ func lookupID(t mediafiles.Title) string {
 	return ""
 }
 
+var errBookRefresh = errors.New("the details of a book cannot be refreshed yet")
+
 // RefreshOutcome says what one details refresh did.
 type RefreshOutcome struct {
 	Dropped     bool    `json:"dropped,omitempty"`
@@ -55,6 +57,11 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 		r, err := s.RefreshArtist(ctx, titleID, by, jobID)
 		out.Dropped, out.GateDriver, out.Opened, out.Closed = r.Dropped, "release_date", r.Opened, r.Closed
 		return out, err
+	}
+	if t.Kind == "book" {
+		// A book can carry an IMDb id of its film; never read that film's
+		// details over it.
+		return out, errBookRefresh
 	}
 	id := lookupID(t)
 	if id == "" {

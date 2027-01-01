@@ -21,6 +21,8 @@ If you saved a TMDB key in **Settings > Posters & Info**, movie and show searche
 
 If you choose **Your own keys** in **Settings > Posters & Info**, **Get these from the HolyArrs server** has a tick box for each extra, all off by default: **Top 10 on streaming services**, **Music charts and new music rows**, **Wikipedia facts and awards** and **Anime names and episode numbers**. HolyArrs asks the server only for the ones you tick, and the server then gets what is listed above for those lookups only. In Docker, `HOLYARRS_METADATA_MODE=own+extras` ticks all four and `own+wiki+anime` style lists tick just those.
 
+With the held-back `books` switch on (see [Held-back features](../run/updates.md#held-back-features)) there is a fifth box, **Book and author details and covers**. It is never ticked for you: `own+extras` and a choice of all extras leave it off, so tick it, or add `books` to the list, such as `own+extras+books`.
+
 ## IMDb, Rotten Tomatoes and Metacritic scores
 
 HolyArrs can show IMDb, Rotten Tomatoes and Metacritic scores for the movies and shows in your Library. They come from OMDb and need your own free OMDb key. Without a key nothing changes.
@@ -102,7 +104,7 @@ If the title is the wrong movie, show or artist, [change the match](../movies/or
 | Sent | Why |
 |---|---|
 | An install token | Identifies the install, not a person |
-| What you look up: search words, and TMDB and MusicBrainz ids on the page | To answer the lookup |
+| What you look up: search words, and TMDB and MusicBrainz ids on the page. With the `books` switch on also ids, ISBNs and ASINs of books | To answer the lookup |
 | Your display language and region | So posters, trailers and where-to-watch match |
 | Standard request headers | To say what answer is wanted and whether a stored copy is current |
 | Your public IP address, like any web request | Used for an install count by country, and sent back to you by Cloudflare for the **Public address** check on the **Status** page (that one carries no install token, and our server saves nothing from it) |

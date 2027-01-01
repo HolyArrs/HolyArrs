@@ -359,7 +359,7 @@ func (s *Service) handleScan(ctx context.Context, r *jobs.Run) error {
 
 // handleCheckFolders checks every Library folder and records changes.
 func (s *Service) handleCheckFolders(ctx context.Context, r *jobs.Run) error {
-	fs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "stand_in = 0 ORDER BY id")
+	fs, err := database.Select[mediafiles.LibraryFolder](ctx, s.Store.Read(), "library_folders", "stand_in = 0 AND "+mediafiles.ShownFoldersSQL()+" ORDER BY id")
 	if err != nil {
 		return err
 	}

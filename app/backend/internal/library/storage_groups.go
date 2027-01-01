@@ -95,9 +95,10 @@ func ListStorageGroups(ctx context.Context, db database.Lister) ([]StorageGroup,
 	return gs, nil
 }
 
-// realFolders reads every Library folder that is not a stand-in, by id.
+// realFolders reads every Library folder that is not a stand-in, by id. A
+// books folder stays out: no new title is placed in one yet.
 func realFolders(ctx context.Context, db database.Lister) (map[int64]mediafiles.LibraryFolder, error) {
-	fs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "stand_in = 0 ORDER BY id")
+	fs, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "stand_in = 0 AND kind != 'book' ORDER BY id")
 	if err != nil {
 		return nil, err
 	}
