@@ -321,6 +321,12 @@ const fold = (s: string) =>
 		.replace(/&/g, ' and ')
 		.replace(/[\p{P}\p{S}]/gu, '');
 
+// Titles of the kind the page is narrowed to. The kind filter counts files, so
+// its "episode" means shows here; '' keeps both.
+export function ofKind<T extends { kind: string }>(titles: T[], kind: string): T[] {
+	return kind ? titles.filter((x) => x.kind === (kind === 'episode' ? 'show' : kind)) : titles;
+}
+
 // The filter's titles in choice order, each with its folded name and year, as
 // the options show them. Built once per list or language, so a keystroke only
 // compares strings.

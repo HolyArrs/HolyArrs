@@ -8,17 +8,20 @@
 	import { popIn, popOut } from '#lib/core/transitions.ts';
 	import { placePanel } from '#lib/ui/popover-place.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { followOption, hasSearch, matchTitles, oncePer, optionTitle, titleIndex, TITLE_MATCHES, type MissingTitle } from './api.ts';
+	import { followOption, hasSearch, matchTitles, ofKind, oncePer, optionTitle, titleIndex, TITLE_MATCHES, type MissingTitle } from './api.ts';
 
 	let {
 		value,
 		name,
+		kind = '',
 		onchoose
 	}: {
 		/** The chosen title's id; 0 for all of them. */
 		value: number;
 		/** The chosen title's name from the rows: undefined until they are read, '' when they do not name it. */
 		name?: string;
+		/** The kind picked beside the box: 'movie', 'episode', or '' for both. */
+		kind?: string;
 		onchoose: (id: number) => void;
 	} = $props();
 
@@ -73,7 +76,8 @@
 	$effect.pre(() => {
 		if (value && name) named = { id: value, name };
 	});
-	const index = $derived(titleIndex(titles));
+	// Only the options keep to the picked kind; a chosen title of the other kind is still named from the whole list.
+	const index = $derived(titleIndex(ofKind(titles, kind)));
 	// Named as its option is, year included when the list has one, so same-named titles stay apart.
 	const label = (m: MissingTitle) => (m.year ? `${m.name} (${m.year})` : m.name);
 	const listed = $derived(value ? titles.find((x) => x.id === value) : undefined);

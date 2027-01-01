@@ -179,7 +179,7 @@
 			</select>
 		</span>
 		<span class="tp-cap">
-			<TitleFilter bind:this={titleFilter} value={title} name={chosenName} onchoose={(id) => {
+			<TitleFilter bind:this={titleFilter} value={title} name={chosenName} {kind} onchoose={(id) => {
 				title = id;
 				filter();
 			}} />

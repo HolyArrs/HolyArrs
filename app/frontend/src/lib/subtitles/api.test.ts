@@ -11,6 +11,7 @@ import {
 	langName,
 	titleChoices,
 	matchTitles,
+	ofKind,
 	titleIndex,
 	followOption,
 	hasSearch,
@@ -302,6 +303,13 @@ describe('langName', () => {
 		expect(first.shown).toHaveLength(50);
 		expect(first.more).toBe(true);
 		expect(matchTitles(titleIndex(many), 'film 11')).toEqual({ shown: [{ name: 'Film 11' }, ...many.slice(110, 120)], more: false });
+	});
+	it('the title filter keeps to movies or to shows', () => {
+		const movie = { name: 'Dune', kind: 'movie' };
+		const show = { name: 'Dune Prophecy', kind: 'show' };
+		expect(ofKind([movie, show], 'movie')).toEqual([movie]);
+		expect(ofKind([movie, show], 'episode')).toEqual([show]);
+		expect(ofKind([movie, show], '')).toEqual([movie, show]);
 	});
 	it('the title filter tells same-named titles apart by the year the options show', () => {
 		const titles = [

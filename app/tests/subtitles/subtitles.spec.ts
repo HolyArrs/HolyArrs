@@ -431,6 +431,34 @@ test('Missing subtitles: after the live stream may have missed news, the title l
 	await p.context().close();
 });
 
+test('Missing subtitles: the title list keeps to the kind picked beside it', async ({ browser }) => {
+	const p = await fresh(browser);
+	await signIn(p, owner());
+	let listReads = 0;
+	await p.route(/titles_only=1/, (route) => {
+		listReads++;
+		return route.fulfill({ json: { titles: [title(901, 'Alder Bay'), { ...title(902, 'Birch Hollow'), kind: 'show' }] } });
+	});
+	await p.goto('/library/missing-subtitles?kind=movie');
+	const box = p.getByRole('combobox', { name: 'Movie or show' });
+	const options = p.getByRole('listbox', { name: 'Movie or show' }).getByRole('option');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Alder Bay/]);
+	await box.fill('birch');
+	await expect(options).toHaveText(['All of them']);
+	await box.press('Escape');
+	await p.getByLabel('Kind').selectOption('episode');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Birch Hollow/]);
+	await box.press('Escape');
+	await p.getByLabel('Kind').selectOption('');
+	await box.click();
+	await expect(options).toHaveText(['All of them', /^Alder Bay/, /^Birch Hollow/]);
+	// The one list serves every kind.
+	expect(listReads).toBe(1);
+	await p.context().close();
+});
+
 test('Missing subtitles: a title list that could not load is read again after the live stream may have missed news', async ({ browser }) => {
 	const p = await fresh(browser);
 	const live = await fakeLive(p);
