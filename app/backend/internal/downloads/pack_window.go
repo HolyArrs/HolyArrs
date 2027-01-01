@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"path"
@@ -14,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 )
 
 // A show can take a season pack a few episodes at a time: the torrent is
@@ -252,6 +254,12 @@ func (m *Manager) buildPack(ctx context.Context, d domain.Download, files []Torr
 // files are switched on first; if the Downloader then refuses, that record
 // is put back.
 func (m *Manager) Widen(ctx context.Context, downloadID int64, n int, by domain.Actor) (int, error) {
+	return m.widen(ctx, downloadID, n, nil, by)
+}
+
+// widen is Widen, for one season of the show's chosen episode order when
+// season is set.
+func (m *Manager) widen(ctx context.Context, downloadID int64, n int, season *int, by domain.Actor) (int, error) {
 	m.packMu.Lock()
 	defer m.packMu.Unlock()
 	db := m.Store.Read()
@@ -276,14 +284,15 @@ func (m *Manager) Widen(ctx context.Context, downloadID int64, n int, by domain.
 	if err != nil {
 		return 0, err
 	}
-	cursor := -1
-	for i, f := range d.PackFiles {
-		if f.On {
-			cursor = i
-		}
+	seasons, err := packFileSeasons(ctx, db, d)
+	if err != nil {
+		return 0, err
 	}
 	var pick []int
-	for i := cursor + 1; i < len(d.PackFiles) && len(pick) < n; i++ {
+	for _, i := range nextPackFiles(d.PackFiles, seasons, season) {
+		if len(pick) >= n {
+			break
+		}
 		if ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots); err != nil {
 			return 0, err
 		} else if ok {
@@ -331,12 +340,77 @@ func (m *Manager) Widen(ctx context.Context, downloadID int64, n int, by domain.
 	return len(pick), nil
 }
 
+// outsideOrder is the season of the pack files whose episodes the chosen
+// episode order leaves out.
+const outsideOrder = -1
+
+// packFileSeasons is the season each pack file is in by the show's chosen
+// episode order. A show with no order has one TMDB season in a pack, so every
+// file counts as the same one.
+func packFileSeasons(ctx context.Context, db *sql.DB, d domain.Download) ([]int, error) {
+	out := make([]int, len(d.PackFiles))
+	if len(d.SlotIDs) == 0 {
+		return out, nil
+	}
+	titleID := mediafiles.ShowOfSlot(ctx, db, d.SlotIDs[0]).ID
+	byOrder, err := library.HasEpisodeGroup(ctx, db, titleID)
+	if err != nil || !byOrder {
+		return out, err
+	}
+	its, err := mediafiles.EpisodesOfTitle(ctx, db, titleID)
+	if err != nil {
+		return nil, err
+	}
+	of := map[int64]int{}
+	for _, it := range its {
+		n, ok := it.OrderSeason()
+		if !ok {
+			n = outsideOrder
+		}
+		of[it.ID] = n
+	}
+	for i, f := range d.PackFiles {
+		out[i] = outsideOrder
+		if len(f.Items) > 0 {
+			if n, ok := of[f.Items[0]]; ok {
+				out[i] = n
+			}
+		}
+	}
+	return out, nil
+}
+
+// nextPackFiles lists the pack files that may be switched on next, first one
+// first: those after the highest one on, then those of a season that was
+// passed over when a later season was asked for by itself. With season, only
+// that season's files after its own highest one on.
+func nextPackFiles(files []domain.PackFile, seasons []int, season *int) []int {
+	top, last := -1, map[int]int{}
+	for i, f := range files {
+		if f.On {
+			top, last[seasons[i]] = i, i
+		}
+	}
+	var after, passed []int
+	for i := range files {
+		on, any := last[seasons[i]]
+		switch {
+		case season != nil && seasons[i] != *season || any && i <= on:
+		case i > top || season != nil:
+			after = append(after, i)
+		default:
+			passed = append(passed, i)
+		}
+	}
+	return append(after, passed...)
+}
+
 // Advance keeps each season pack of a show that is fetched a few episodes at
 // a time that many episodes ahead: the episodes switched on that nobody
 // watched (watched holds episode Item ids). The media server watch check
 // calls it.
 func (m *Manager) Advance(ctx context.Context, titleID int64, watched map[int64]bool, by domain.Actor) error {
-	ds, window, err := partialPacks(ctx, m.Store.Read(), titleID, 0)
+	ds, window, err := partialPacks(ctx, m.Store.Read(), titleID, "")
 	if err != nil || window <= 0 {
 		return err
 	}
@@ -361,9 +435,15 @@ func (m *Manager) Advance(ctx context.Context, titleID int64, watched map[int64]
 
 // PackNext switches on the next episodes of a show's season pack (as many as
 // the show takes ahead) and returns the Download and how many were switched
-// on. ErrNoPack means that season has no pack fetched a few at a time.
+// on. The season is the one the show page shows. ErrNoPack means that season
+// has no pack fetched a few at a time.
 func (m *Manager) PackNext(ctx context.Context, titleID int64, season int, by domain.Actor) (int64, int, error) {
-	ds, window, err := partialPacks(ctx, m.Store.Read(), titleID, season)
+	byOrder, err := library.HasEpisodeGroup(ctx, m.Store.Read(), titleID)
+	if err != nil {
+		return 0, 0, err
+	}
+	ds, window, err := partialPacks(ctx, m.Store.Read(), titleID,
+		" AND "+mediafiles.OrderSeasonSQL(byOrder, "i"), mediafiles.OrderSeasonArgs(byOrder, season)...)
 	if err != nil {
 		return 0, 0, err
 	}
@@ -373,6 +453,10 @@ func (m *Manager) PackNext(ctx context.Context, titleID int64, season int, by do
 	if window <= 0 {
 		window = 2
 	}
-	n, err := m.Widen(ctx, ds[0].ID, window, by)
+	var only *int
+	if byOrder {
+		only = &season
+	}
+	n, err := m.widen(ctx, ds[0].ID, window, only, by)
 	return ds[0].ID, n, err
 }

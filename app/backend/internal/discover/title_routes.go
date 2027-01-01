@@ -171,6 +171,7 @@ func (h *TitleHandlers) editTitle(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	c.GroupLater = regroup
 	res, err := h.Library.Edit(r.Context(), t.ID, c.TitleChange, dry, h.Actor(r))
 	if err != nil {
 		h.ShowError(w, err)
@@ -184,8 +185,7 @@ func (h *TitleHandlers) editTitle(w http.ResponseWriter, r *http.Request) {
 	}
 	renamed := false
 	if regroup {
-		// A refresh that fails puts the old order back.
-		if _, err := shows.New(h.Library).Regroup(r.Context(), t.ID, t.EpisodeGroupID, h.Actor(r)); err != nil {
+		if _, err := shows.New(h.Library).Regroup(r.Context(), t.ID, *c.EpisodeGroupID, h.Actor(r)); err != nil {
 			h.ShowError(w, err)
 			return
 		}

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
@@ -118,7 +119,8 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 }
 
 // TickSeason switches one season and all its episodes on a show's page,
-// with the show following as in TickEpisode.
+// with the show following as in TickEpisode. The number is the one the
+// page shows: TMDB's season, or the chosen episode order's season.
 func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, keep bool, by domain.Actor) error {
 	var t mediafiles.Title
 	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
@@ -128,13 +130,16 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 		if t.Kind != "show" {
 			return library.ErrNotShow
 		}
+		ts, who := database.FormatTime(s.Clock()), library.ActorText(by)
+		if t.FollowsOrder() {
+			return tickOrderSeasonTx(tx, &t, number, keep, ts, who)
+		}
 		var partID int64
 		if err := tx.QueryRow("SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?", titleID, number).Scan(&partID); errors.Is(err, sql.ErrNoRows) {
 			return library.ErrNoSuchSeason
 		} else if err != nil {
 			return err
 		}
-		ts, who := database.FormatTime(s.Clock()), library.ActorText(by)
 		if keep {
 			if err := wakeShowTx(tx, &t, ts, who); err != nil {
 				return err
@@ -159,4 +164,78 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 		Summary: fmt.Sprintf("%s season %d: Keep up to date %s", t.Name, number, word), Data: map[string]any{"season": number, "keep_up_to_date": keep},
 		GroupKey: library.GroupKey(titleID)})
 	return nil
+}
+
+// tickOrderSeasonTx switches the episodes of one season of the chosen
+// order. One stored TMDB season can hold many of those seasons, so only
+// this order season's episodes change. A stored season stays on while any
+// of its episodes are kept, because a search needs the stored season on.
+func tickOrderSeasonTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, ts, who string) error {
+	rows, err := tx.Query("SELECT id, part_id FROM items WHERE title_id = ? AND kind = 'episode' AND "+mediafiles.OrderSeasonSQL(true, ""),
+		append([]any{t.ID}, mediafiles.OrderSeasonArgs(true, number)...)...)
+	if err != nil {
+		return err
+	}
+	var ids, parts []int64
+	seen := map[int64]bool{}
+	for rows.Next() {
+		var id int64
+		var part sql.NullInt64
+		if err := rows.Scan(&id, &part); err != nil {
+			rows.Close()
+			return err
+		}
+		ids = append(ids, id)
+		if part.Valid && !seen[part.Int64] {
+			seen[part.Int64] = true
+			parts = append(parts, part.Int64)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		return err
+	}
+	rows.Close()
+	if len(ids) == 0 {
+		return library.ErrNoSuchSeason
+	}
+	if keep {
+		if err := wakeShowTx(tx, t, ts, who); err != nil {
+			return err
+		}
+		for _, partID := range parts {
+			var on bool
+			if err := tx.QueryRow("SELECT keep_up_to_date FROM parts WHERE id = ?", partID).Scan(&on); err != nil {
+				return err
+			}
+			if on {
+				continue
+			}
+			// A stored season that was off may still hold leftover ticks
+			// from another order season; those must not wake with this one.
+			if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE id = ?", ts, who, partID); err != nil {
+				return err
+			}
+			if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE part_id = ? AND kind = 'episode' AND keep_up_to_date = 1", ts, who, partID); err != nil {
+				return err
+			}
+		}
+	}
+	args := []any{keep, ts, who}
+	for _, id := range ids {
+		args = append(args, id)
+	}
+	if _, err := tx.Exec("UPDATE items SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE id IN ("+
+		strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",")+")", args...); err != nil {
+		return err
+	}
+	if keep {
+		return nil
+	}
+	for _, partID := range parts {
+		if err := sleepShowTx(tx, t.ID, partID, ts, who); err != nil {
+			return err
+		}
+	}
+	return sleepShowTx(tx, t.ID, 0, ts, who)
 }

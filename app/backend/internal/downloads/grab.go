@@ -714,18 +714,16 @@ func claimPack(ctx context.Context, s *database.Store, id int64, was, next []dom
 }
 
 // partialPacks lists a show's season packs fetched a few episodes at a time
-
-// that are still in the Downloader (newest first), for one season or every
-
-// season when season is 0, with the show's pack_window.
-func partialPacks(ctx context.Context, db *sql.DB, titleID int64, season int) ([]domain.Download, int, error) {
+// that are still in the Downloader (newest first), with the show's pack_window.
+// inSeason, when set, is a condition on their episodes (alias i) with args.
+func partialPacks(ctx context.Context, db *sql.DB, titleID int64, inSeason string, args ...any) ([]domain.Download, int, error) {
 	var window int
 	if err := db.QueryRowContext(ctx, "SELECT pack_window FROM titles WHERE id = ?", titleID).Scan(&window); err != nil {
 		return nil, 0, err
 	}
 	ds, err := database.Select[domain.Download](ctx, db, "downloads", `json_array_length(pack_files) > 0 AND state IN (`+activeStates+`, 'finished', 'seeding')
 		AND EXISTS (SELECT 1 FROM json_each(pack_files) f, json_each(json_extract(f.value, '$.items')) it JOIN items i ON i.id = it.value
-		WHERE i.title_id = ? AND (? = 0 OR json_extract(i.numbers, '$.season') = ?)) ORDER BY id DESC`, titleID, season, season)
+		WHERE i.title_id = ?`+inSeason+`) ORDER BY id DESC`, append([]any{titleID}, args...)...)
 	return ds, window, err
 }
 
