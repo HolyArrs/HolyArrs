@@ -41826,7 +41826,7 @@
             }
           },
           {
-            "description": "The season number; 0 is the specials.",
+            "description": "The season number; 0 is the specials. With a TMDB episode order chosen, it is that order's season.",
             "in": "path",
             "name": "number",
             "required": true,
@@ -41924,6 +41924,7 @@
             }
           },
           {
+            "description": "The season number; with a TMDB episode order chosen, that order's season.",
             "in": "path",
             "name": "number",
             "required": true,
