@@ -185,3 +185,20 @@ func TestDeleteOrderSeason(t *testing.T) {
 		t.Fatalf("missing order season delete: %v", err)
 	}
 }
+
+// A specials season the source lists with no episodes yet keeps its switch.
+func TestTickEmptySpecialsOfAnOrderedShow(t *testing.T) {
+	svc, s, ti := seedBleachLike(t)
+	execT(t, s, "INSERT INTO parts (title_id, kind, number, name, keep_up_to_date, created_at, updated_at, created_by, updated_by) SELECT id, 'season', 0, 'Specials', 0, created_at, updated_at, created_by, updated_by FROM titles WHERE id = ?", ti.ID)
+	for _, keep := range []bool{true, false} {
+		if err := svc.TickSeason(context.Background(), ti.ID, 0, keep, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if got := orderSeason(t, s, ti.ID, 0).KeepUpToDate; got != keep {
+			t.Fatalf("specials switch %v after setting %v", got, keep)
+		}
+	}
+	if err := svc.TickSeason(context.Background(), ti.ID, 9, true, domain.System); !errors.Is(err, library.ErrNoSuchSeason) {
+		t.Fatalf("season 9: %v", err)
+	}
+}

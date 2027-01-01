@@ -197,7 +197,7 @@ func tickOrderSeasonTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, t
 	}
 	rows.Close()
 	if len(ids) == 0 {
-		return library.ErrNoSuchSeason
+		return tickEmptySpecialsTx(tx, t, number, keep, ts, who)
 	}
 	if keep {
 		if err := wakeShowTx(tx, t, ts, who); err != nil {
@@ -236,6 +236,25 @@ func tickOrderSeasonTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, t
 		if err := sleepShowTx(tx, t.ID, partID, ts, who); err != nil {
 			return err
 		}
+	}
+	return sleepShowTx(tx, t.ID, 0, ts, who)
+}
+
+// tickEmptySpecialsTx switches a specials season the source lists with no
+// episodes yet. Any other season with none is not there.
+func tickEmptySpecialsTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, ts, who string) error {
+	if number != 0 {
+		return library.ErrNoSuchSeason
+	}
+	res, err := tx.Exec("UPDATE parts SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND number = 0", keep, ts, who, t.ID)
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err != nil || n == 0 {
+		return errors.Join(err, library.ErrNoSuchSeason)
+	}
+	if keep {
+		return wakeShowTx(tx, t, ts, who)
 	}
 	return sleepShowTx(tx, t.ID, 0, ts, who)
 }

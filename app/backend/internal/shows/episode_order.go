@@ -66,5 +66,9 @@ func groupSeasons(ctx context.Context, db database.Lister, titleID int64, now ti
 			out[idx].KeepUpToDate = true
 		}
 	}
+	// Specials listed with no episodes yet show their stored switch.
+	if idx, ok := index[0]; ok && out[idx].Episodes == 0 {
+		out[idx].KeepUpToDate = storedOn[specials]
+	}
 	return out, nil
 }
