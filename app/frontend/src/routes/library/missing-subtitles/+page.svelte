@@ -271,13 +271,13 @@
 	@media (max-width: 639px) {
 		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
 		/* Every row is 44px high whatever is in it, like the filters above. The name gets all the width that is left: one line, up
-		   to three for a very long one, and the episode is never cut. The filters say what the columns are, so their headings are only read out. */
+		   to three for a very long one, and the episode is never cut. Only larger text set in the browser makes a row grow. The filters say what the columns are, so their headings are only read out. */
 		.missing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 		table.missing.tp-table td { height: 44px; padding: 0; }
 		table.missing.tp-table td:first-child { width: 100%; padding-inline: 8px 0; }
 		table.missing.tp-table td:nth-child(2) { padding-inline: 4px; font-size: 10px; line-height: 1.2; text-align: end; color: var(--text-muted); }
 		table.missing.tp-table td.act { padding-inline: 0 4px; }
-		table.missing .tp-who { position: relative; gap: 6px; height: 44px; }
+		table.missing .tp-who { position: relative; gap: 6px; min-height: 44px; }
 		table.missing .tp-art { width: 22px; border-radius: calc(4px * var(--radius-scale, 1)); }
 		.missing .tp-who > a { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; line-height: 1.25; letter-spacing: -0.015em; }
 		.missing .tp-who > a::after { content: ''; position: absolute; inset: 0; }
@@ -291,7 +291,7 @@
 		span.tp-cap.pick { position: relative; flex: 1 1 0; }
 		/* The control itself is not seen, so its frame shows the focus; as an outline too, for forced colours and the classic controls. */
 		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); outline: 2px solid var(--pick-line, transparent); outline-offset: 1px; }
-		:global(:root[data-controls='classic'] .tp-bar:has(> .pick)) { --pick-line: var(--text); }
+		:global(:root[data-controls='classic'][data-input='keyboard'] .tp-bar:has(> .pick)) { --pick-line: var(--text); }
 		span.tp-cap.pick > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 		.name { position: absolute; inset-inline: 8px 4px; display: flex; align-items: center; font: 600 min(13px, 3.45vw)/1.3 var(--font-ui); pointer-events: none; }
 		.name > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
