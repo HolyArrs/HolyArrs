@@ -207,6 +207,7 @@ type TagsError struct {
 // Forget drops the cached engine of a Downloader after an edit.
 func (m *Manager) Forget(id int64) {
 	m.mu.Lock()
+	evicted := m.engines[id]
 	delete(m.engines, id)
 	delete(m.builtWith, id)
 	delete(m.sessions, id) // a new address may be another client, so its run id says nothing
@@ -216,6 +217,7 @@ func (m *Manager) Forget(id int64) {
 	}
 	m.engineGeneration[id]++
 	m.mu.Unlock()
+	closeEngineIdle(evicted)
 	m.Kick(id) // read with the new settings now, not after a widened wait
 }
 

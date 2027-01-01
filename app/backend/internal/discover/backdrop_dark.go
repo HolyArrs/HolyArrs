@@ -28,7 +28,18 @@ var backdropLuma = NewTTLMap(7*24*time.Hour, 50000)
 // backdropSampling is the one sample worker's queue.
 var backdropSampling = make(chan string, 512)
 
-var backdropOnce sync.Once
+var (
+	backdropOnce       sync.Once
+	backdropClientOnce sync.Once
+	backdropClient     *http.Client
+)
+
+func sharedBackdropClient() *http.Client {
+	backdropClientOnce.Do(func() {
+		backdropClient = library.ArtworkClient()
+	})
+	return backdropClient
+}
 
 // backdropSample is the small w300 copy of a TMDB backdrop to sample.
 func backdropSample(b string) (string, bool) {
@@ -116,7 +127,7 @@ func decodeBackdrop(r io.Reader) (image.Image, error) {
 // one at a time in the background (cheap, low priority).
 func StartBackdropDark(ctx context.Context) {
 	backdropOnce.Do(func() {
-		cl := library.ArtworkClient()
+		cl := sharedBackdropClient()
 		go func() {
 			for {
 				select {
@@ -154,7 +165,7 @@ func queueBackdrop(b string) {
 // SampleBackdrops samples the backdrops not yet known, waiting for each
 // (the warm-up uses it so built sections pick with brightness known).
 func SampleBackdrops(ctx context.Context, items []engine.Item, n int) {
-	cl := library.ArtworkClient()
+	cl := sharedBackdropClient()
 	for _, it := range items {
 		if n == 0 || ctx.Err() != nil {
 			return

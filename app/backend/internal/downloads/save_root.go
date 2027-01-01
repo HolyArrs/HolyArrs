@@ -40,6 +40,7 @@ func (m *Manager) LearnSaveRoot(ctx context.Context, d domain.Downloader, by dom
 	if err != nil {
 		return d, nil
 	}
+	defer closeEngineIdle(e)
 	t, ok := e.(folderTeller)
 	if !ok {
 		return d, nil

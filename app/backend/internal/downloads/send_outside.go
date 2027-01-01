@@ -49,6 +49,7 @@ func (m *Manager) SendOutside(ctx context.Context, downloaderID int64, protocol,
 	if err != nil {
 		return d, fmt.Errorf("%s: %w", d.Name, err)
 	}
+	defer closeEngineIdle(e)
 	added, err := e.Add(ctx, AddRequest{URL: link, Name: name, InfoHash: infoHash, AllowLocal: src.AllowLocal, SourceURL: src.URL})
 	if err != nil {
 		return d, fmt.Errorf("%s: %w", d.Name, err)
