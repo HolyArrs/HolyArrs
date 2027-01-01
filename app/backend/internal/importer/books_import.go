@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"log"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -161,14 +160,18 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		return failCard(pendingWhy)
 	}
 
-	cands, _ := candidates(root, d.FilesSeen)
-	if len(cands) == 0 {
+	cands, bad := candidates(root, d.FilesSeen)
+	if len(d.FilesSeen) > 0 {
+		if len(cands) == 0 && len(bad) > 0 {
+			return failCard("the download's files point outside its folder")
+		}
+	} else if len(cands) == 0 {
 		cands, _ = Scan(root)
 	}
 	var unpacked []Candidate
 	cleanup := func() {}
 	unpackWhy := ""
-	if hasArchiveCandidates(cands) && !hasDirectBookFiles(cands) {
+	if hasArchiveCandidates(cands) && !hasDirectBookFiles(cands, ver.BookFormat) {
 		unpacked, cleanup, unpackWhy = unpackRars(ctx, d.ID, root, cands, rules, dryRun, ti.Name)
 	}
 	defer cleanup()
@@ -180,13 +183,42 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		return failCard(unpackWhy)
 	}
 
-	scanRoot := root
-	if len(unpacked) > 0 {
-		scanRoot = filepath.Dir(unpacked[0].Path)
+	var scanRoot, baseDir string
+	var allowedAbs map[string]bool
+	switch {
+	case len(unpacked) > 0:
+		if len(unpacked) == 1 {
+			scanRoot = unpacked[0].Path
+			baseDir = filepath.Dir(unpacked[0].Path)
+		} else {
+			scanRoot = commonCandidateDir(unpacked, root)
+			baseDir = scanRoot
+		}
+	case len(d.FilesSeen) > 0:
+		allowedAbs = make(map[string]bool, len(cands))
+		for _, c := range cands {
+			allowedAbs[filepath.Clean(c.Path)] = true
+		}
+		if len(cands) == 1 {
+			scanRoot = cands[0].Path
+			baseDir = filepath.Dir(cands[0].Path)
+		} else {
+			scanRoot = commonCandidateDir(cands, root)
+			baseDir = scanRoot
+		}
+	default:
+		scanRoot = root
+		baseDir = root
+		if fi, err := os.Stat(root); err == nil && !fi.IsDir() {
+			baseDir = filepath.Dir(root)
+		}
 	}
 	bf, readErr := ReadBookFolder(ctx, scanRoot)
 	if readErr != nil {
 		return failCard(bookReadErrWhy(readErr))
+	}
+	if allowedAbs != nil {
+		bf = filterBookFolder(bf, baseDir, allowedAbs)
 	}
 
 	picked, extras, pickWhy := selectBookForm(bf, ver.BookFormat, pr.Body)
@@ -219,9 +251,24 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		folder = mediafiles.BookFolderPath(ns, facts)
 	}
 
+	// Read all existing present files of THIS book Version before planning
+	// (leaving any other form in the same folder untouched) and refuse to
+	// overwrite protected copies.
+	oldFiles, err := mediafiles.PresentBookFilesOfVersion(ctx, db, ver.ID)
+	if err != nil {
+		return nil, err
+	}
+	oldByPath := map[string]mediafiles.File{}
+	for _, of := range oldFiles {
+		if of.Protected {
+			return failCard("the copy in place is protected; choose another Version for an upgrade")
+		}
+		oldByPath[strings.ToLower(filepath.Clean(filepath.Join(lf.Path, filepath.FromSlash(of.RelativePath))))] = of
+	}
+
 	mainSteps := make([]mediafiles.PlanStep, 0, len(picked.Parts))
 	for i, part := range picked.Parts {
-		src := filepath.Join(scanRoot, filepath.FromSlash(part.Path))
+		src := filepath.Join(baseDir, filepath.FromSlash(part.Path))
 		pf := facts
 		pf.Part = i + 1
 		pf.Ext = filepath.Ext(part.Path)
@@ -245,15 +292,18 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		extraUsed[strings.ToLower(filepath.Clean(st.TargetPath))] = true
 	}
 	for _, ex := range extras {
-		src := filepath.Join(scanRoot, filepath.FromSlash(ex.Path))
+		src := filepath.Join(baseDir, filepath.FromSlash(ex.Path))
 		dst := filepath.Join(lf.Path, filepath.FromSlash(folder), filepath.Base(ex.Path))
 		key := strings.ToLower(filepath.Clean(dst))
 		if extraUsed[key] {
 			continue
 		}
-		// Never overwrite a companion file (such as cover.jpg) that another form already placed.
+		// Never overwrite a companion file (such as cover.jpg) owned by another form
+		// in the same folder; one owned by THIS Version being upgraded is replaced via heldEarly.
 		if _, err := os.Lstat(dst); err == nil {
-			continue
+			if _, ownedHere := oldByPath[key]; !ownedHere {
+				continue
+			}
 		}
 		extraUsed[key] = true
 		extraSteps = append(extraSteps, mediafiles.PlanStep{
@@ -280,16 +330,6 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	defer release()
 	if lowSpace != nil {
 		im.lowSpace(ctx, lowSpace, sl.ID, ti.ID, d.ID, by)
-	}
-
-	// Read all existing present files of THIS book Version (leaving any other form in the same folder untouched).
-	oldFiles, err := mediafiles.PresentBookFilesOfVersion(ctx, db, ver.ID)
-	if err != nil {
-		return nil, err
-	}
-	oldByPath := map[string]mediafiles.File{}
-	for _, of := range oldFiles {
-		oldByPath[strings.ToLower(filepath.Clean(filepath.Join(lf.Path, filepath.FromSlash(of.RelativePath))))] = of
 	}
 
 	resumable := map[string]time.Time{}
@@ -336,15 +376,25 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	now := time.Now().UTC()
 	// Move aside any old files of this Version whose exact path collides with a new target.
 	heldEarly := map[int64]string{}
-	restoreHeldEarly := func() {
+	oldHeldAbs := map[int64]string{}
+	rollbackAll := func() {
+		for i, st := range plan {
+			if i < len(imp.Result) && imp.Result[i].Outcome == "placed" {
+				_ = os.Remove(st.TargetPath)
+			}
+		}
 		for _, of := range oldFiles {
-			if h, ok := heldEarly[of.ID]; ok {
+			if h, ok := oldHeldAbs[of.ID]; ok {
+				orig := filepath.Join(lf.Path, filepath.FromSlash(of.RelativePath))
+				_ = moveFile(h, orig)
+				delete(oldHeldAbs, of.ID)
+			} else if h, ok := heldEarly[of.ID]; ok {
 				orig := filepath.Join(lf.Path, filepath.FromSlash(of.RelativePath))
 				_ = moveFile(h, orig)
 			}
 		}
 	}
-	for _, st := range plan {
+	for i, st := range plan {
 		key := strings.ToLower(filepath.Clean(st.TargetPath))
 		of, collides := oldByPath[key]
 		if !collides {
@@ -359,14 +409,20 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		}
 		to, err := holdPath(lf.Path, of.RelativePath, now)
 		if err != nil {
-			restoreHeldEarly()
+			rollbackAll()
 			return failCard("moving the old copy aside: " + err.Error())
 		}
 		if err := moveFile(orig, to); err != nil {
-			restoreHeldEarly()
+			rollbackAll()
 			return failCard("moving the old copy aside: " + err.Error())
 		}
 		heldEarly[of.ID] = to
+		if i < len(imp.Result) {
+			imp.Result[i].HeldAside = to
+		}
+	}
+	if len(heldEarly) > 0 {
+		_ = im.Store.Write(ctx, func(tx *sql.Tx) error { return database.Update(tx, "imports", imp, by) })
 	}
 
 	// Place every planned file. If any main file fails (for example read-only or
@@ -386,12 +442,7 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		}
 	}
 	if placeErr != nil || mainFailed > 0 || mainPlaced < len(mainSteps) {
-		for i, st := range plan {
-			if i < len(imp.Result) && imp.Result[i].Outcome == "placed" {
-				_ = os.Remove(st.TargetPath)
-			}
-		}
-		restoreHeldEarly()
+		rollbackAll()
 		if placeErr != nil {
 			var nt *NotThereError
 			if errors.As(placeErr, &nt) {
@@ -410,13 +461,13 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		return failCard(failReason)
 	}
 	if err := im.stillThere(ctx, lf, imp, by); err != nil {
+		rollbackAll()
 		return imp, err
 	}
 
 	// All new parts landed cleanly: now move every remaining old file of THIS Version
 	// (leaving the other form's files untouched) to the holding folder.
 	oldReplaced := map[int64]string{}
-	oldHeldAbs := map[int64]string{}
 	for _, of := range oldFiles {
 		if h, ok := heldEarly[of.ID]; ok {
 			oldHeldAbs[of.ID] = h
@@ -430,15 +481,18 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		orig := filepath.Join(lf.Path, filepath.FromSlash(of.RelativePath))
 		relPath := of.RelativePath + "#replaced-" + strconv.FormatInt(of.ID, 10)
 		if _, err := os.Lstat(orig); err == nil {
-			if to, err := holdPath(lf.Path, of.RelativePath, now); err == nil {
-				if err := moveFile(orig, to); err == nil {
-					oldHeldAbs[of.ID] = to
-					if rp, err := filepath.Rel(lf.Path, to); err == nil {
-						relPath = filepath.ToSlash(rp)
-					}
-				} else {
-					log.Printf("importer: moving replaced book file %s aside: %v", of.RelativePath, err)
-				}
+			to, err := holdPath(lf.Path, of.RelativePath, now)
+			if err != nil {
+				rollbackAll()
+				return failCard("moving the old copy aside: " + err.Error())
+			}
+			if err := moveFile(orig, to); err != nil {
+				rollbackAll()
+				return failCard("moving the old copy aside: " + err.Error())
+			}
+			oldHeldAbs[of.ID] = to
+			if rp, err := filepath.Rel(lf.Path, to); err == nil {
+				relPath = filepath.ToSlash(rp)
 			}
 		}
 		oldReplaced[of.ID] = relPath
@@ -561,7 +615,17 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		return database.Update(tx, "imports", imp, by)
 	})
 	if err != nil {
+		rollbackAll()
 		return imp, err
+	}
+
+	var oldMain []mediafiles.File
+	var oldMainIDs []int64
+	for _, of := range oldFiles {
+		if of.Role == "main" {
+			oldMain = append(oldMain, of)
+			oldMainIDs = append(oldMainIDs, of.ID)
+		}
 	}
 
 	// Emit ONE import_done event (and ONE file_replaced event when upgrading),
@@ -596,10 +660,10 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		},
 		GroupKey: "slot:" + strconv.FormatInt(slotID, 10),
 	}
-	if len(oldFiles) > 0 && firstID > 0 {
-		im.markUpgrade(ctx, ev.Data, map[int64]int64{oldFiles[0].ID: firstID})
+	if len(oldMain) > 0 && firstID > 0 {
+		im.markUpgrade(ctx, ev.Data, map[int64]int64{oldMain[0].ID: firstID})
 		var oldBytes int64
-		for _, of := range oldFiles {
+		for _, of := range oldMain {
 			oldBytes += of.Size
 		}
 		if oldBytes > 0 {
@@ -613,15 +677,16 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		im.publish("event", ev)
 	}
 
-	if len(oldFiles) > 0 && firstID > 0 {
+	if len(oldMain) > 0 && firstID > 0 {
 		repData := map[string]any{
-			"old_file_id": oldFiles[0].ID,
-			"new_file_id": firstID,
-			"format":      ver.BookFormat,
-			"old_parts":   len(oldFiles),
-			"new_parts":   len(newMain),
-			"moved_to":    oldHeldAbs[oldFiles[0].ID],
-			"from":        oldFiles[0].RelativePath,
+			"old_file_id":  oldMain[0].ID,
+			"old_file_ids": oldMainIDs,
+			"new_file_id":  firstID,
+			"format":       ver.BookFormat,
+			"old_parts":    len(oldMain),
+			"new_parts":    len(newMain),
+			"moved_to":     oldHeldAbs[oldMain[0].ID],
+			"from":         oldMain[0].RelativePath,
 		}
 		var notified []ReplacedFile
 		for _, of := range oldFiles {

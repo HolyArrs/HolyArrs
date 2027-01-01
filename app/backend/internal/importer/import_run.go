@@ -80,6 +80,9 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if titleState == "removed" || sl.State == mediafiles.SlotRemoved {
 		return nil, errors.New("the title or item was removed; import stopped")
 	}
+	if kind == "book" && !startup.FeatureOn(startup.Books) {
+		return nil, errors.New("books are switched off")
+	}
 	if !dryRun && im.Check != nil && !early { // early: no plugin would look (see above)
 		checkKind := map[string]string{"artist": "album", "show": "show", "book": "book"}[kind]
 		if checkKind == "" {
@@ -144,9 +147,6 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		return im.importShow(ctx, d, dr, dryRun, by)
 	}
 	if kind == "book" {
-		if !startup.FeatureOn(startup.Books) {
-			return nil, errors.New("books are switched off")
-		}
 		return im.importBook(ctx, d, dr, dryRun, by)
 	}
 	if !dryRun && sl.State != mediafiles.SlotDownloading && sl.State != mediafiles.SlotImporting {

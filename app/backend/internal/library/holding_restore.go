@@ -182,7 +182,7 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			var by, was sql.NullString
 			var newID sql.NullInt64
 			_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.new_file_id'), json_extract(data, '$.from') FROM events
-				WHERE kind = 'file_replaced' AND json_extract(data, '$.old_file_id') = ? ORDER BY id DESC LIMIT 1`, out[i].ID).Scan(&newID, &was)
+				WHERE kind = 'file_replaced' AND (json_extract(data, '$.old_file_id') = ? OR EXISTS (SELECT 1 FROM json_each(data, '$.old_file_ids') WHERE value = ?)) ORDER BY id DESC LIMIT 1`, out[i].ID, out[i].ID).Scan(&newID, &was)
 			if newID.Valid {
 				_ = db.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", newID.Int64).Scan(&by)
 			}

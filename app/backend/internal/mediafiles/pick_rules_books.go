@@ -174,6 +174,17 @@ func BookStepRank(step string, b PickRulesBody) int {
 	return -1
 }
 
+// BookStepAllowedRank returns the position of step in b.Steps when it is
+// allowed (higher is better), or -1 if absent or disallowed.
+func BookStepAllowedRank(step string, b PickRulesBody) int {
+	for i, s := range b.Steps {
+		if s.Quality == step && s.Allowed {
+			return i
+		}
+	}
+	return -1
+}
+
 // BookGoodEnough reports whether step meets or beats b.GoodEnoughAt.
 func BookGoodEnough(step string, b PickRulesBody) bool {
 	if b.GoodEnoughAt == "" {

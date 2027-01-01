@@ -8,6 +8,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -21,6 +22,11 @@ var ErrStandInFolder = errors.New("this title has no Library folder, so its down
 // title that has only the stand-in folder then gets ErrStandInFolder.
 func (im *Importer) handsOff(ctx context.Context, d domain.Download, dryRun bool, by domain.Actor) (imp *mediafiles.Import, ok bool, err error) {
 	db := im.Store.Read()
+	if !startup.FeatureOn(startup.Books) && len(d.SlotIDs) > 0 {
+		if k, err := mediafiles.SlotKind(ctx, db, d.SlotIDs[0]); err == nil && k == "book" {
+			return nil, true, errors.New("books are switched off")
+		}
+	}
 	if !parts.HandsOff(ctx, db) {
 		for _, sid := range d.SlotIDs {
 			if mediafiles.SlotStandIn(ctx, db, sid) {

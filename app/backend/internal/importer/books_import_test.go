@@ -476,3 +476,78 @@ func TestImportBookRefusalsAndPendingPartsAndReadOnlyRecovery(t *testing.T) {
 		}
 	}
 }
+
+func TestImportBookSharedFolderSingleFileProtectedAndCoverUpgrade(t *testing.T) {
+	ctx := context.Background()
+	fx := seedBookImport(t)
+
+	// 1. Shared torrent category folder (d.SavePath) holding another seeding book AND
+	//    a half-written unrelated torrent (.!qB): FilesSeen scopes cleanly to THIS book!
+	sharedDir := filepath.Join(t.TempDir(), "dl-books")
+	bookADir := filepath.Join(sharedDir, "Other Book")
+	bookBDir := filepath.Join(sharedDir, "Salt Lantern")
+	_ = os.MkdirAll(bookADir, 0o755)
+	_ = os.MkdirAll(bookBDir, 0o755)
+	_ = os.WriteFile(filepath.Join(bookADir, "Other Book.epub"), bookfiles.Make("epub", bookfiles.Book{Title: "Other Book", Authors: []string{"Another Author"}}), 0o644)
+	_ = os.WriteFile(filepath.Join(sharedDir, "Partial.epub.!qB"), []byte("broken"), 0o644)
+	saltSrc := filepath.Join(bookBDir, "The Salt Lantern.epub")
+	saltBytes := bookfiles.Make("epub", bookfiles.SaltLantern)
+	_ = os.WriteFile(saltSrc, saltBytes, 0o644)
+	oldCoverSrc := filepath.Join(bookBDir, "cover.jpg")
+	_ = os.WriteFile(oldCoverSrc, []byte("old-cover-bytes"), 0o644)
+
+	dlShared := fx.makeDownload(t, fx.ebookSlotID, sharedDir, []domain.SeenFile{
+		{Name: "Salt Lantern/The Salt Lantern.epub", Size: int64(len(saltBytes))},
+		{Name: "Salt Lantern/cover.jpg", Size: int64(len("old-cover-bytes"))},
+	})
+	impShared, err := fx.im.Import(ctx, dlShared, false, domain.System)
+	if err != nil || impShared.State != "done" {
+		t.Fatalf("shared folder import failed: imp=%+v err=%v", impShared, err)
+	}
+	coverDst := filepath.Join(fx.libDir, "Mara Ellwood", "The Salt Lantern (2015)", "cover.jpg")
+	if got, _ := os.ReadFile(coverDst); string(got) != "old-cover-bytes" {
+		t.Fatalf("initial cover.jpg = %q, want old-cover-bytes", got)
+	}
+
+	// 2. Upgrading a book with a new cover.jpg replaces the old cover cleanly instead of losing it!
+	upgDir := filepath.Join(t.TempDir(), "salt-upg")
+	_ = os.MkdirAll(upgDir, 0o755)
+	upgSrc := filepath.Join(upgDir, "The Salt Lantern.epub")
+	_ = os.WriteFile(upgSrc, saltBytes, 0o644)
+	_ = os.WriteFile(filepath.Join(upgDir, "cover.jpg"), []byte("new-cover-bytes"), 0o644)
+	dlUpg := fx.makeDownload(t, fx.ebookSlotID, upgDir, nil)
+	impUpg, err := fx.im.Import(ctx, dlUpg, false, domain.System)
+	if err != nil || impUpg.State != "done" {
+		t.Fatalf("upgrade with cover failed: imp=%+v err=%v", impUpg, err)
+	}
+	if got, _ := os.ReadFile(coverDst); string(got) != "new-cover-bytes" {
+		t.Fatalf("upgraded cover.jpg = %q, want new-cover-bytes", got)
+	}
+
+	// 3. Protected copy must NOT be overwritten on upgrade!
+	if err := fx.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE files SET protected = 1 WHERE version_id = ? AND state = 'present'", fx.ebookVerID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dlProt := fx.makeDownload(t, fx.ebookSlotID, upgDir, nil)
+	impProt, err := fx.im.Import(ctx, dlProt, false, domain.System)
+	if err != nil || impProt.State != "failed" {
+		t.Fatalf("protected upgrade should refuse, got imp=%+v err=%v", impProt, err)
+	}
+	var sl mediafiles.Slot
+	_ = database.Get(ctx, fx.st.Read(), "slots", fx.ebookSlotID, &sl)
+	if sl.LastReason == nil || !strings.Contains(*sl.LastReason, "protected") {
+		t.Fatalf("protected refusal reason = %v", sl.LastReason)
+	}
+
+	// 4. Single-file SavePath (d.SavePath pointing directly at one .m4b file) works without ENOTDIR!
+	singleFile := filepath.Join(t.TempDir(), "The Salt Lantern.m4b")
+	_ = os.WriteFile(singleFile, bookfiles.Make("m4b", bookfiles.SaltLanternAudio), 0o644)
+	dlSingle := fx.makeDownload(t, fx.audioSlotID, singleFile, nil)
+	impSingle, err := fx.im.Import(ctx, dlSingle, false, domain.System)
+	if err != nil || impSingle.State != "done" {
+		t.Fatalf("single-file SavePath import failed: imp=%+v err=%v", impSingle, err)
+	}
+}
