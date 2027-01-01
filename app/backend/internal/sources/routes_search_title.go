@@ -10,6 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -112,18 +113,25 @@ func (h *TitleSearchHandlers) searchTitle(w http.ResponseWriter, r *http.Request
 		h.Artist(w, r, t, in)
 		return
 	}
-	if t.Kind != "movie" {
+	if t.Kind != "movie" && !(t.Kind == "book" && startup.FeatureOn(startup.Books)) {
 		webserver.Fail(w, http.StatusBadRequest, "this kind of title can't be searched")
 		return
 	}
-	if in.ItemID != nil || in.Season != nil || in.VersionID != nil || in.AlbumID != nil {
+	if t.Kind == "movie" && (in.ItemID != nil || in.Season != nil || in.VersionID != nil || in.AlbumID != nil) {
 		webserver.Fail(w, http.StatusBadRequest, "item_id, season, album_id and version_id are for shows and artists")
+		return
+	}
+	if t.Kind == "book" && (in.ItemID != nil || in.Season != nil || in.AlbumID != nil) {
+		webserver.Fail(w, http.StatusBadRequest, "item_id, season and album_id are not used for books")
 		return
 	}
 	slots, err := mediafiles.SlotsOfTitle(r.Context(), h.Store.Read(), t.ID)
 	if err != nil {
 		webserver.Internal(w, "sources", err)
 		return
+	}
+	if t.Kind == "book" {
+		slots = bookSlotIDs(slots, in.VersionID, in.SlotID)
 	}
 	params := map[string]any{"by_hand": true}
 	if in.Choose != nil && !*in.Choose {

@@ -463,10 +463,8 @@ export interface ReleaseRead {
 	edition?: string[];
 	group?: string;
 	proper?: boolean;
-	format?: string;
-	bitrate?: number;
-	bit_depth?: number;
-	lossless?: boolean;
+	format?: string; bitrate?: number; bit_depth?: number; lossless?: boolean;
+	abridged?: boolean; production?: string; dual_form?: boolean;
 }
 
 export interface ReleaseView {

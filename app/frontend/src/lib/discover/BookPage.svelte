@@ -20,7 +20,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import type { BookPageView, BookShelf, BookShelvesView } from '#lib/core/types-system.ts';
-	import type { LibraryFolder, TitleView } from '#lib/core/types.ts';
+	import type { LibraryFolder, PickRulesView, TitleView } from '#lib/core/types.ts';
 	import { bookHead, copyLength, outWords, readersOf, shelfLine, shelfMark } from './book-page.ts';
 	import { createOwnedTitle } from './title-owned.svelte.ts';
 	import { langName } from './title-words.ts';
@@ -71,8 +71,11 @@
 	});
 
 	let folders = $state<LibraryFolder[]>([]);
+	let rules = $state<PickRulesView[]>([]);
 	$effect(() => {
-		if (own.manage) void api.get<{ library_folders: LibraryFolder[] }>('/library-folders').then((r) => (folders = r.library_folders), () => {});
+		if (!own.manage) return;
+		void api.get<{ library_folders: LibraryFolder[] }>('/library-folders').then((r) => (folders = r.library_folders), () => {});
+		void api.get<{ pick_rules: PickRulesView[] }>('/pick-rules').then((r) => (rules = r.pick_rules), () => {});
 	});
 
 	const cover = $derived(o.artwork[0]);
@@ -133,7 +136,7 @@
 	{/if}
 	{#if own.owned}
 		<TitleTabs tabs={own.ownTabs} value={own.ownTab} onchange={(v) => own.setTab(v)} fallback={own.defaultTab} landing={land} />
-		<TitleLibrary {own} {folders} rules={[]} book={{ page, failed: pageFailed, reload: loadPage }} />
+		<TitleLibrary {own} {folders} {rules} book={{ page, failed: pageFailed, reload: loadPage }} />
 		<TitleOwnedSheets {own} ondeleted={() => void goto(back)} />
 	{:else if !own.ownedFailed}
 		<PageLoader loading label={t('library.title.loading')} onretry={() => void own.loadOwned(id)} />

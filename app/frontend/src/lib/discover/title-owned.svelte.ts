@@ -153,13 +153,12 @@ export function createOwnedTitle() {
 		const ownTools = $derived.by((): { group: string; items: OwnTool[] }[] => {
 			const o = owned;
 			if (!o) return [];
-			// Nothing searches for books or renames their files yet.
 			const book = o.kind === 'book';
 			return [
-				...(book ? [] : [{ group: t('discover.titleOwned.groupFind'), items: [
+				{ group: t('discover.titleOwned.groupFind'), items: [
 					{ label: t('discover.titleOwned.searchNow'), icon: 'search', run: () => ownRun('search'), busy: busyAction === 'search' },
 					{ label: t('discover.titleOwned.chooseRelease'), icon: 'list', run: () => openPick(null) }
-				] as OwnTool[] }]),
+				] as OwnTool[] },
 				{ group: t('discover.titleOwned.groupFiles'), items: [
 					{ label: t('discover.titleOwned.renameFiles'), icon: 'copy' as const, run: () => (renameOpen = true) },
 					{ label: t('discover.titleOwned.addVersion'), icon: 'plus', run: () => void addVersion() },

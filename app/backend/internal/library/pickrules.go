@@ -70,12 +70,11 @@ var askRuleKeys = map[string]string{"ask_pick_rules_id": "movie", "ask_show_pick
 var defaultRuleKeys = map[string]string{"movie_pick_rules_id": "movie", "show_pick_rules_id": "show",
 	"movie_four_k_pick_rules_id": "movie", "show_four_k_pick_rules_id": "show"}
 
-// pickRulesUse counts the uses of id and the kinds they need. A book's copy
-// only names a set, since nothing judges books yet, so it is no use.
+// pickRulesUse counts the uses of id and the kinds they need.
 func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool, error) {
 	var u Use
 	kinds := map[string]bool{}
-	rows, err := q.QueryContext(ctx, `SELECT t.kind, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? AND t.state != 'removed' AND t.kind != 'book' GROUP BY t.kind`, id)
+	rows, err := q.QueryContext(ctx, `SELECT CASE WHEN t.kind = 'book' THEN v.book_format ELSE t.kind END, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? AND t.state != 'removed' AND `+mediafiles.ShownTitlesSQL("t")+` GROUP BY 1`, id)
 	if err != nil {
 		return u, nil, err
 	}
@@ -228,7 +227,7 @@ func UpdatePickRules(ctx context.Context, st *database.Store, id int64, in PickR
 			return err
 		}
 		if u.Total() > 0 {
-			if mediafiles.IsMusicRules(p.Body) != mediafiles.IsMusicRules(in.Body) {
+			if mediafiles.RulesLadderKey(p.Body) != mediafiles.RulesLadderKey(in.Body) {
 				return ErrPickRulesInUse
 			}
 			for k := range used {
@@ -284,7 +283,7 @@ func DeletePickRules(ctx context.Context, st *database.Store, id int64, by domai
 		// own kind (presets first), or any other rule when none fits.
 		if _, err = tx.Exec(`UPDATE versions SET pick_rules_id = coalesce(
 			(SELECT r.id FROM pick_rules r, titles t WHERE t.id = versions.title_id AND r.id != ?1
-				AND EXISTS (SELECT 1 FROM json_each(r.kinds) WHERE value = CASE t.kind WHEN 'artist' THEN 'music' ELSE t.kind END)
+				AND EXISTS (SELECT 1 FROM json_each(r.kinds) WHERE value = CASE t.kind WHEN 'artist' THEN 'music' WHEN 'book' THEN versions.book_format ELSE t.kind END)
 				ORDER BY r.preset DESC, r.id LIMIT 1),
 			(SELECT id FROM pick_rules WHERE id != ?1 ORDER BY preset DESC, id LIMIT 1))
 			WHERE pick_rules_id = ?1`, id); err != nil {
@@ -319,7 +318,7 @@ func PickRulesUses(ctx context.Context, st *database.Store) (map[int64]Use, erro
 		}
 		return rows.Err()
 	}
-	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND t.kind != 'book' GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
+	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' AND `+mediafiles.ShownTitlesSQL("t")+` GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
 		return nil, err
 	}
 	if err := count(`SELECT default_pick_rules_id, count(*) FROM library_folders WHERE default_pick_rules_id IS NOT NULL GROUP BY default_pick_rules_id`,

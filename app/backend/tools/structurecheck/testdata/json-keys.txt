@@ -292,6 +292,7 @@ audioTrack
 audio_channels
 audio_decision
 audio_exclude
+audio_fmt
 audio_languages
 audio_only_include
 audio_tracks
@@ -717,11 +718,13 @@ dropped_season
 dropped_sources
 dry
 dry_run
+dual_form
 duplicates
 duration
 duration_ms
 each_limit
 early_release_grace_hours
+ebook_fmt
 echoed
 edge
 edition
@@ -2252,6 +2255,7 @@ seriesId
 seriesIds
 seriesType
 series_id
+series_num
 server
 serverAbrStreamingUrl
 serverVersion
@@ -2781,6 +2785,7 @@ version_label
 versions
 via
 via_plugin
+video
 videoCodec
 videoDetails
 videoDynamicRange

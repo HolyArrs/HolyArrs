@@ -12,6 +12,8 @@ const (
 	MinVideoPerMinute = 1 << 20  // 1 MB a minute of video, far below any real copy
 	MinVideo          = 20 << 20 // a video of unknown length
 	MinTrack          = 512 << 10
+	MinEbook          = 10 << 10 // 10 KB minimum for a believable ebook
+	MinAudiobook      = 1 << 20  // 1 MB minimum for a believable audiobook
 	// SampleBelow is the size under which "sample" in a name marks a sample
 	// clip: a title's own name can hold the word, and so can its full video.
 	SampleBelow = 150 << 20
@@ -67,6 +69,12 @@ func (v *Verdict) earlyAndTiny(rel ReleaseFacts, set SlotSet) {
 		minutes = set.FloorEpisodes * max(c.EpisodeMinutes, 1)
 	}
 	switch {
+	case rel.Parse.Book != nil:
+		if rel.Parse.Book.WantedForm == BookAudiobook {
+			least, what = MinAudiobook, "an audiobook"
+		} else {
+			least, what = MinEbook, "an ebook"
+		}
 	case rel.Parse.Music != nil:
 		least, what = int64(max(len(set.SlotIDs), 1))*MinTrack, fmt.Sprintf("%d tracks", max(len(set.SlotIDs), 1))
 	case minutes > 0:

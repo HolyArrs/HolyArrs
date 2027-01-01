@@ -12,7 +12,7 @@
 	import { addedOn } from './title-library-words.ts';
 	import { copyLabel, copyLength, editionOf, editionLine, madeAs, outWords } from './book-page.ts';
 
-	let { title, page, failed, onretry }: { title: TitleView; page: BookPageView | null; failed: boolean; onretry: () => void } = $props();
+	let { title, page, failed, manage = false, busy = '', onretry, onsearch, onpick }: { title: TitleView; page: BookPageView | null; failed: boolean; manage?: boolean; busy?: string; onretry: () => void; onsearch?: (slotId: number, label: string) => void; onpick?: (slotId: number, label: string) => void } = $props();
 
 	// Why a copy has no file, in words.
 	function noFile(v: VersionView, s: SlotView | undefined, out: string): string {
@@ -32,7 +32,7 @@
 		const size = files.reduce((n, f) => n + (f.state === 'missing' ? 0 : f.size), 0);
 		const readers = edition?.narrators.length && v.book_format === 'audiobook' ? t('books.readByLine', { names: edition.narrators.join(', ') }) : '';
 		return {
-			id: v.id, form: v.book_format, name: copyLabel(v), types, files, gone, length, readers, made: v.book_format === 'audiobook' ? madeAs(edition) : [],
+			id: v.id, slotId: slot?.id ?? 0, form: v.book_format, name: copyLabel(v), types, files, gone, length, readers, made: v.book_format === 'audiobook' ? madeAs(edition) : [],
 			// Named only when it was picked: any other one may come.
 			picked: v.book_format === 'ebook' && copy?.picked_id && edition ? editionLine(edition) : '',
 			doubts: copy?.doubts ?? [], size: size ? bytes(size) : '—', added: addedOn(slot?.file?.AddedAt) || '—', none: noFile(v, slot, outWords(copy?.out_at, copy?.out_precision)),
@@ -80,7 +80,13 @@
 							</ol>
 						</details>
 					{:else if c.files[0]?.name}<p class="file" title={c.files[0].name}><bdi>{c.files[0].name}</bdi></p>{/if}
-					{#if c.save}<p class="acts"><PillButton small icon="download" href={c.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
+					{#if c.save || (manage && c.slotId)}
+						<p class="acts">
+							{#if c.save}<PillButton small icon="download" href={c.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton>{/if}
+							{#if manage && c.slotId && onsearch}<PillButton small icon="search" disabled={busy === `b${c.slotId}`} onclick={() => onsearch(c.slotId, c.name)} data-testid="book-copy-search">{t('discover.titleOwned.searchNow')}</PillButton>{/if}
+							{#if manage && c.slotId && onpick}<PillButton small icon="grid" onclick={() => onpick(c.slotId, c.name)} data-testid="book-copy-pick">{t('discover.titleLibrary.chooseARelease')}</PillButton>{/if}
+						</p>
+					{/if}
 				{/if}
 			</li>
 		{/each}

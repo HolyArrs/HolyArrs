@@ -270,7 +270,12 @@ func (e *booksEnv) writeBooks() (id int64) {
 		if _, err := tx.Exec(`UPDATE downloads SET state = 'failed' WHERE id = (SELECT max(id) FROM downloads)`); err != nil {
 			return err
 		}
-		_, err := tx.Exec(`UPDATE releases SET state = 'turned_down' WHERE id = (SELECT max(id) FROM releases)`)
+		if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down' WHERE id = (SELECT max(id) FROM releases)`); err != nil {
+			return err
+		}
+		// A book Release whose matched_slot_ids was cleared (e.g. after Change match)
+		// must still stay hidden while books are off.
+		_, err := tx.Exec("INSERT INTO releases"+meta+"name, matched_slot_ids, source_id, link_ref, protocol, found_by, state, verdict) "+vals+"'Zephyrine.Orphan.EPUB', '[]', (SELECT max(id) FROM sources), 'orphan-book', 'torrent', 'hand_search', 'turned_down', '{\"book\":true}')")
 		return err
 	})
 	if err != nil {
@@ -549,6 +554,19 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 	if !strings.Contains(shown["/api/v1/turned-down"], "Zephyrine.Pell.Mole") {
 		t.Fatalf("the Release of a removed copy is not listed: %s", shown["/api/v1/turned-down"])
 	}
+	if !strings.Contains(shown["/api/v1/turned-down"], "Zephyrine.Orphan.EPUB") {
+		t.Fatalf("the empty-slot book Release is not listed while on: %s", shown["/api/v1/turned-down"])
+	}
+	if !strings.Contains(shown["/api/v1/pick-rules"], "Ebook (EPUB first)") || !strings.Contains(shown["/api/v1/pick-rules"], "Audiobook (standard)") {
+		t.Fatalf("book Pick rules not listed while on: %s", shown["/api/v1/pick-rules"])
+	}
+	var ebookRuleID, orphanRelID int64
+	if err := e.store.Read().QueryRow(`SELECT id FROM pick_rules WHERE name = 'Ebook (EPUB first)'`).Scan(&ebookRuleID); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.store.Read().QueryRow(`SELECT id FROM releases WHERE name = 'Zephyrine.Orphan.EPUB'`).Scan(&orphanRelID); err != nil {
+		t.Fatal(err)
+	}
 	var version int64
 	if err := e.store.Read().QueryRow("SELECT min(id) FROM versions WHERE book_format != ''").Scan(&version); err != nil {
 		t.Fatal(err)
@@ -593,6 +611,12 @@ func TestBooksStayHiddenWhileOff(t *testing.T) {
 		if st, b := e.call(e.owner, "DELETE", fmt.Sprintf("/api/v1/turned-down/%d", id), ""); st != 404 {
 			t.Errorf("off, the Release %d of a removed copy answered %d %s", id, st, b)
 		}
+	}
+	if st, b := e.call(e.owner, "DELETE", fmt.Sprintf("/api/v1/turned-down/%d", orphanRelID), ""); st != 404 {
+		t.Errorf("off, empty-slot book Release %d answered %d %s", orphanRelID, st, b)
+	}
+	if st, b := e.call(e.owner, "GET", fmt.Sprintf("/api/v1/pick-rules/%d", ebookRuleID), ""); st != 404 {
+		t.Errorf("off, book Pick rules %d answered %d %s", ebookRuleID, st, b)
 	}
 	// The routes take a key in any case, and the long s as an s.
 	for _, key := range []string{"IDS", "Ids", "id\u017f"} {

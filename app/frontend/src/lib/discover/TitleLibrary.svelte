@@ -400,7 +400,8 @@
 			<StatusCard kind={libHead.kind} title={libHead.title} sub={libHead.sub} pct={libHead.pct} facts={libFacts} warn={lengthOff ? serverWords(lengthOff) : undefined}>
 				{#snippet actions()}
 					{#if libHead.action}<PillButton primary icon={libHead.action.icon} disabled={busyAction === 'search'} onclick={() => own.ownRun('search')}>{libHead.action.label}</PillButton>{/if}
-					{#if manage && !book}<PillButton icon="grid" onclick={() => own.openPick(null)}>{t('discover.titleLibrary.chooseARelease')}</PillButton>{/if}
+					{#if manage && book}<PillButton icon="search" disabled={busyAction === 'search'} onclick={() => own.ownRun('search')}>{t('discover.titleOwned.searchNow')}</PillButton>{/if}
+					{#if manage}<PillButton icon="grid" onclick={() => own.openPick(null)}>{t('discover.titleLibrary.chooseARelease')}</PillButton>{/if}
 				{/snippet}
 			</StatusCard>
 
@@ -477,7 +478,7 @@
 					{/if}
 				</div>
 			{:else if book}
-				<BookCopies title={o} page={book.page} failed={book.failed} onretry={() => void book.reload()} />
+				<BookCopies title={o} page={book.page} failed={book.failed} {manage} busy={busyAction} onretry={() => void book.reload()} onsearch={(slotId, label) => epSearch({ slot_id: slotId }, `b${slotId}`, t('discover.titleOwned.searchingFor', { name: `${o.name} · ${label}` }))} onpick={(slotId, label) => own.openPick({ label, query: `slot_id=${slotId}`, body: { slot_id: slotId } })} />
 			{:else if libFiles.some((f) => f.has)}
 				<div class="sect-head">
 					<h3 class="section-head">{libFiles.length > 1 ? t('discover.titleLibrary.files') : t('discover.titleLibrary.file')}</h3>
@@ -519,7 +520,7 @@
 						</TitleSection>
 					{/if}
 					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
-					{:else if book}<BookVersions bind:this={own.bookVersions} title={o} page={book.page} {folders} onchange={async () => { await Promise.all([own.loadOwned(o.id, true), book.reload()]); }} />
+					{:else if book}<BookVersions bind:this={own.bookVersions} title={o} page={book.page} {folders} {rules} onchange={async () => { await Promise.all([own.loadOwned(o.id, true), book.reload()]); }} />
 					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}

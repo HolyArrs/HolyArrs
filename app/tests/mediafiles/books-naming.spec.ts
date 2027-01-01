@@ -81,7 +81,7 @@ test('book naming settings preview, save, and rename single and multipart books'
 
 		// Open The Salt Lantern, preview rename from More > Rename files, and apply to this one book.
 		await page.goto(`/library/${saltID}`);
-		await page.getByRole('button', { name: 'More actions' }).click();
+		await page.getByRole('button', { name: 'More actions' }).first().click();
 		await page.getByRole('menuitem', { name: 'Rename files' }).click();
 		const preview = page.getByTestId('rename-preview');
 		await expect(preview.getByTestId('rename-step').first()).toBeVisible();

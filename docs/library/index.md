@@ -90,7 +90,16 @@ Open **Settings → Naming** to set the folder and file patterns for books:
 
 To rename a book already in your Library, open **More → Rename files** on the book's page (or **Rename files** under its **Settings** tab), or open **Library → Rename** for the whole Library. Companion files such as `cover.jpg` move with the book when its folder changes, and files in look-only folders are never renamed.
 
-HolyArrs can't search for books or add them from **Search** yet. Kids do not see books, because books have no age rating.
+### Finding releases and Quality Rules for books
+
+Books have separate Quality Rules for ebooks and audiobooks under **Settings → Quality Rules**:
+
+- **Ebook (EPUB first)** orders formats from PDF, MOBI and AZW3 up to EPUB, with EPUB as good enough.
+- **Audiobook (standard)** orders bitrates from low bitrate up to standard (64 to 96 kbps), high bitrate (128 kbps and up) and lossless (FLAC), and prefers chaptered M4B and unabridged recordings.
+
+Each copy of a book keeps its own Quality Rules (chosen when adding a book or under **Versions** on the **Library** tab). From a book's **Library** tab or **More** menu, click **Search now** or **Choose a release** (for the whole book or for one copy) to search Indexers in the book categories (`7020` for ebooks, `3030` for audiobooks), inspect why each release passed or was refused (wrong form, wrong author, wrong volume, abridged copy, dramatized adaptation, or multi-book pack), and turn down releases you do not want. Sending a book release to a Downloader is coming next.
+
+HolyArrs can't add books from **Search** yet. Kids do not see books, because books have no age rating.
 
 ## Opening a title
 

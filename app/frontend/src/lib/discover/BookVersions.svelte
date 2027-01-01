@@ -10,21 +10,24 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { BookForm, BookPageView } from '#lib/core/types-system.ts';
-	import type { LibraryFolder, TitleView, VersionView } from '#lib/core/types.ts';
+	import type { LibraryFolder, PickRulesView, TitleView, VersionView } from '#lib/core/types.ts';
 	import { copyLabel, editionLine, editionOf, firstChoice, freeEdition, taken } from './book-page.ts';
 
-	let { title, page, folders, onchange }: { title: TitleView; page: BookPageView | null; folders: LibraryFolder[]; onchange: () => void | Promise<void> } = $props();
+	let { title, page, folders, rules = [], onchange }: { title: TitleView; page: BookPageView | null; folders: LibraryFolder[]; rules?: PickRulesView[]; onchange: () => void | Promise<void> } = $props();
 
 	let dialog: HTMLDialogElement | undefined = $state();
 	let editing = $state<VersionView | null>(null);
 	let form = $state<BookForm>('ebook');
 	let edition = $state(0);
+	let pickRulesId = $state(0);
 	let label = $state('');
 	let folder = $state(0);
 	let error = $state('');
 	let busy = $state(false);
 
 	const bookFolders = $derived(folders.filter((f) => f.kind === 'book'));
+	const formRules = $derived(rules.filter((r) => r.kinds.includes(form)));
+	const defaultRulesId = (f: BookForm) => rules.find((r) => r.kinds.includes(f))?.id ?? 0;
 	const used = $derived(taken(page, form, editing?.id));
 	const anyWords = (f?: BookForm) => t(f === 'audiobook' ? 'books.edition.anyReader' : 'books.edition.any');
 	// An edition the metadata server dropped stays only where it is picked already.
@@ -35,6 +38,7 @@
 		error = '';
 		editing = null;
 		({ form, edition } = firstChoice(page));
+		pickRulesId = defaultRulesId(form);
 		label = '';
 		folder = title.library_folder_id ?? bookFolders[0]?.id ?? 0;
 		dialog?.showModal();
@@ -45,6 +49,7 @@
 		editing = v;
 		form = v.book_format ?? 'ebook';
 		edition = page?.copies.find((c) => c.version_id === v.id)?.picked_id ?? 0;
+		pickRulesId = v.pick_rules_id || defaultRulesId(form);
 		label = v.label;
 		dialog?.showModal();
 	}
@@ -57,8 +62,8 @@
 		const name = label.trim();
 		try {
 			let saved = { label: name };
-			if (editing) await api.put(`/titles/${title.id}/versions/${editing.id}`, { ...(name === editing.label ? {} : { label: name }), book_edition_id: edition });
-			else saved = await api.post<VersionView>(`/titles/${title.id}/versions`, { label: name, book_format: form, book_edition_id: edition, library_folder_id: folder });
+			if (editing) await api.put(`/titles/${title.id}/versions/${editing.id}`, { ...(name === editing.label ? {} : { label: name }), book_edition_id: edition, ...(pickRulesId ? { pick_rules_id: pickRulesId } : {}) });
+			else saved = await api.post<VersionView>(`/titles/${title.id}/versions`, { label: name, book_format: form, book_edition_id: edition, library_folder_id: folder, ...(pickRulesId ? { pick_rules_id: pickRulesId } : {}) });
 			toasts.push(t(editing ? 'shows.versions.saved' : 'books.add.done', { label: copyLabel(saved) }), 'ok');
 			dialog?.close();
 			await onchange();
@@ -83,9 +88,11 @@
 		const picked = editionOf(page, copy?.picked_id);
 		const name = copyLabel(v);
 		const hasFiles = !!copy?.files.some((f) => f.state !== 'missing');
+		const ruleName = rules.find((r) => r.id === v.pick_rules_id)?.name ?? '';
 		const facts: [string, string][] = [
 			[t('books.add.form'), t(`books.form.${v.book_format ?? 'ebook'}`)],
 			[t(v.book_format === 'audiobook' ? 'books.edition.pickReader' : 'books.edition.pick'), picked ? editionLine(picked) : anyWords(v.book_format)],
+			...(ruleName ? [[t('discover.titleLibrary.quality'), ruleName] as [string, string]] : []),
 			[t('ui.versions.folder'), shortFolder(v.folder_path)]
 		];
 		if (!v.keep_up_to_date) facts.push([t('ui.versions.updates'), t('ui.versions.notKept')]);
@@ -115,13 +122,21 @@
 			<p class="small muted">{t('books.add.intro')}</p>
 			<div class="field first">
 				<label for="bv-form">{t('books.add.form')}</label>
-				<select id="bv-form" class="input" bind:value={form} onchange={() => { edition = freeEdition(page, form); error = ''; }}>
+				<select id="bv-form" class="input" bind:value={form} onchange={() => { edition = freeEdition(page, form); pickRulesId = defaultRulesId(form); error = ''; }}>
 					<option value="ebook">{t('books.form.ebook')}</option>
 					<option value="audiobook">{t('books.form.audiobook')}</option>
 				</select>
 			</div>
 		{/if}
-		<div class="field" class:first={editing}>
+		{#if formRules.length}
+			<div class="field" class:first={editing}>
+				<label for="bv-rules">{t('discover.titleLibrary.quality')}</label>
+				<select id="bv-rules" class="input" bind:value={pickRulesId}>
+					{#each formRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+				</select>
+			</div>
+		{/if}
+		<div class="field" class:first={editing && !formRules.length}>
 			<label for="bv-edition">{t(form === 'audiobook' ? 'books.edition.pickReader' : 'books.edition.pick')}</label>
 			<select id="bv-edition" class="input" bind:value={edition} aria-describedby="bv-edition-hint" onchange={() => (error = '')}>
 				<option value={0} disabled={used.has(0)}>{anyWords(form)}{used.has(0) ? ` (${t('books.edition.taken')})` : ''}</option>

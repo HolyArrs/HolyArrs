@@ -28,9 +28,20 @@ test('without the books switch nothing of books shows on the folder screens', as
 	expect(naming.words.narrator).toBeUndefined();
 
 	await page.goto('/settings/sources');
-	await expect(page.locator('#sc-kind')).toBeVisible();
-	await expect(page.locator('#sc-kind option')).toHaveText(['Movie', 'Show', 'Music']);
+	await expect(page.getByTestId('source-limits')).toBeVisible();
 	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+	const badSrc = await (await api(page))('POST', '/sources', { name: 'No books', format: 'torznab', url: 'https://example.invalid/api', kinds: ['book'] });
+	expect(badSrc.status()).toBe(400);
+	expect(await badSrc.text()).not.toContain('book');
+
+	await page.goto('/settings/pick-rules');
+	await expect(page.getByTestId('pick-rule').first()).toBeVisible();
+	await expect(page.locator('body')).not.toContainText(/\bebooks?\b|audiobook/i);
+	const prList = await (await (await api(page))('GET', '/pick-rules')).json() as { pick_rules: { name: string; kinds: string[] }[] };
+	expect(prList.pick_rules.some((r) => r.kinds.includes('ebook') || r.kinds.includes('audiobook'))).toBe(false);
+	await page.goto('/settings/pick-rules/new');
+	await expect(page.locator('#pr-kinds')).toBeVisible();
+	await expect(page.locator('#pr-kinds')).not.toContainText(/ebook|audiobook/i);
 
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });

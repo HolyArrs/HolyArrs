@@ -286,7 +286,7 @@ for (const l of looks)
 		await page.goto(`/library/${ids['bk-quiet-sea']}`);
 		await page.getByRole('button', { name: 'More actions' }).first().click();
 		await expect(page.getByRole('menuitem', { name: 'Delete book' })).toBeVisible();
-		for (const name of ['Search now', 'Choose a release', 'Rename files']) await expect(page.getByRole('menuitem', { name })).toHaveCount(0);
+		for (const name of ['Choose a release', 'Rename files']) await expect(page.getByRole('menuitem', { name })).toBeVisible();
 		if (process.env.SHOTS) await page.screenshot({ path: join(process.env.SHOTS, `more-menu-${l.size}-${l.scheme}.png`), animations: 'disabled' });
 		await page.getByRole('menuitem', { name: /match/i }).click();
 		const sheet = page.getByRole('dialog');

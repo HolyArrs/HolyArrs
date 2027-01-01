@@ -8,9 +8,18 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// hintsFor reads stored names as music when the Pick rules judge music.
+// hintsFor reads stored names as music or book when the Pick rules judge them.
 func hintsFor(rules PickRulesBody) releasename.Hints {
-	return releasename.Hints{Music: IsMusicRules(rules)}
+	switch {
+	case IsMusicRules(rules):
+		return releasename.Hints{Music: true}
+	case IsEbookRules(rules):
+		return releasename.Hints{Book: true, BookFormat: BookEbook}
+	case IsAudiobookRules(rules):
+		return releasename.Hints{Book: true, BookFormat: BookAudiobook}
+	default:
+		return releasename.Hints{}
+	}
 }
 
 // musicStep maps what a music name says to a music ladder step

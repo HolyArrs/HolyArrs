@@ -369,3 +369,64 @@ func EverydayRulesID(ctx context.Context, q database.Querier) (id int64, err err
 	err = q.QueryRowContext(ctx, "SELECT id FROM pick_rules WHERE name = ?", GoodEverydayName).Scan(&id)
 	return id, err
 }
+
+// DefaultBookRulesID returns the ready-made Pick rules id for a book form
+// ("ebook" or "audiobook").
+func DefaultBookRulesID(ctx context.Context, q database.Querier, format string) (id int64, err error) {
+	name := EbookFirstName
+	if format == BookAudiobook {
+		name = AudiobookStandardName
+	}
+	err = q.QueryRowContext(ctx, "SELECT id FROM pick_rules WHERE name = ? AND kinds LIKE ?", name, `%"`+format+`"%`).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = q.QueryRowContext(ctx, "SELECT id FROM pick_rules WHERE kinds LIKE ? ORDER BY preset DESC, id LIMIT 1", `%"`+format+`"%`).Scan(&id)
+	}
+	return id, err
+}
+
+// BookSearchInfo holds the authors, series and editions of a book needed for
+// searching Sources and judging Releases.
+type BookSearchInfo struct {
+	Authors  []string
+	Series   []BookSeriesRef
+	Editions []BookEdition
+}
+
+// LoadBookSearchInfo reads a book's authors, series and editions in three queries.
+func LoadBookSearchInfo(ctx context.Context, q database.Lister, titleID int64) (BookSearchInfo, error) {
+	var out BookSearchInfo
+	rows, err := q.QueryContext(ctx, `SELECT a.name FROM book_author_titles l JOIN book_authors a ON a.id = l.author_id WHERE l.title_id = ? ORDER BY l.position, a.id`, titleID)
+	if err != nil {
+		return out, err
+	}
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			rows.Close()
+			return out, err
+		}
+		out.Authors = append(out.Authors, name)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return out, err
+	}
+	srows, err := q.QueryContext(ctx, `SELECT s.name, l.position FROM book_series_titles l JOIN book_series s ON s.id = l.series_id WHERE l.title_id = ? ORDER BY l.is_main DESC, s.id`, titleID)
+	if err != nil {
+		return out, err
+	}
+	for srows.Next() {
+		var ref BookSeriesRef
+		if err := srows.Scan(&ref.Name, &ref.Position); err != nil {
+			srows.Close()
+			return out, err
+		}
+		out.Series = append(out.Series, ref)
+	}
+	srows.Close()
+	if err := srows.Err(); err != nil {
+		return out, err
+	}
+	out.Editions, err = BookEditions(ctx, q, titleID)
+	return out, err
+}

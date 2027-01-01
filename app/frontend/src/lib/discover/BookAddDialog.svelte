@@ -7,7 +7,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import type { BookForm, BookSetBook } from '#lib/core/types-system.ts';
-	import type { LibraryFolder } from '#lib/core/types.ts';
+	import type { LibraryFolder, PickRulesView } from '#lib/core/types.ts';
 	import { FORMS, formsFor } from './book-set.ts';
 
 	let { onadded }: { /** Called when the dialog closes and something was added. */ onadded: (ids: string[]) => void | Promise<void> } = $props();
@@ -18,6 +18,9 @@
 	let one = $state<BookSetBook | null>(null);
 	let picked = $state<BookForm[]>([...FORMS]);
 	let folders = $state<LibraryFolder[] | null>(null);
+	let rules = $state<PickRulesView[]>([]);
+	let ebookRule = $state(0);
+	let audioRule = $state(0);
 	let folder = $state(0);
 	let folderError = $state('');
 	let error = $state('');
@@ -28,6 +31,8 @@
 	let added: string[] = [];
 
 	const missingFolder = $derived(folders?.length === 0);
+	const ebookRules = $derived(rules.filter((r) => r.kinds.includes('ebook')));
+	const audioRules = $derived(rules.filter((r) => r.kinds.includes('audiobook')));
 
 	export async function open(list: BookSetBook[], single = false) {
 		one = single ? list[0] : null;
@@ -41,8 +46,17 @@
 	async function loadFolders() {
 		folderError = '';
 		try {
-			folders = (await api.get<{ library_folders: LibraryFolder[] }>('/library-folders')).library_folders.filter((f) => f.kind === 'book');
+			const [lfRes, prRes] = await Promise.all([
+				api.get<{ library_folders: LibraryFolder[] }>('/library-folders'),
+				api.get<{ pick_rules: PickRulesView[] }>('/pick-rules').catch(() => ({ pick_rules: [] }))
+			]);
+			folders = lfRes.library_folders.filter((f) => f.kind === 'book');
 			if (!folders.some((f) => f.id === folder)) folder = folders[0]?.id ?? 0;
+			rules = prRes.pick_rules;
+			const er = rules.filter((r) => r.kinds.includes('ebook'));
+			const ar = rules.filter((r) => r.kinds.includes('audiobook'));
+			if (!er.some((r) => r.id === ebookRule)) ebookRule = er[0]?.id ?? 0;
+			if (!ar.some((r) => r.id === audioRule)) audioRule = ar[0]?.id ?? 0;
 		} catch (e) {
 			folderError = message(e);
 		}
@@ -60,7 +74,13 @@
 			}
 			step = i + 1;
 			try {
-				await api.post('/books', { id: b.id, forms: formsFor(b, picked).map((format) => ({ format, library_folder_id: folder })) });
+				await api.post('/books', {
+					id: b.id,
+					forms: formsFor(b, picked).map((format) => {
+						const pick_rules_id = format === 'audiobook' ? audioRule : ebookRule;
+						return { format, library_folder_id: folder, ...(pick_rules_id ? { pick_rules_id } : {}) };
+					})
+				});
 				added.push(b.id);
 			} catch (err) {
 				failed.push({ name: b.name, why: message(err) });
@@ -102,6 +122,22 @@
 				{/each}
 				{#if !one}<span class="hint" id="book-ask-hint">{t('books.ask.oneForm')}</span>{/if}
 			</fieldset>
+			{#if picked.includes('ebook') && ebookRules.length}
+				<div class="field">
+					<label for="book-ask-ebook-rules">{t('books.ask.ebookRules')}</label>
+					<select id="book-ask-ebook-rules" class="input" bind:value={ebookRule} disabled={busy}>
+						{#each ebookRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</div>
+			{/if}
+			{#if picked.includes('audiobook') && audioRules.length}
+				<div class="field">
+					<label for="book-ask-audio-rules">{t('books.ask.audioRules')}</label>
+					<select id="book-ask-audio-rules" class="input" bind:value={audioRule} disabled={busy}>
+						{#each audioRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</div>
+			{/if}
 			{#if folders && folders.length > 1}
 				<div class="field">
 					<label for="book-ask-folder">{t('books.ask.folder')}</label>

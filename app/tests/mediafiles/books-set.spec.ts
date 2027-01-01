@@ -209,14 +209,14 @@ for (const l of looks)
 		await page.getByRole('button', { name: "Add The Ferryman's Ledger" }).click();
 		await expect(dialog(page).getByRole('heading')).toHaveText("Add The Ferryman's Ledger");
 		// It comes only as an ebook, so that is what is ticked.
-		await expect(dialog(page).getByLabel('Ebook')).toBeChecked();
-		await expect(dialog(page).getByLabel('Audiobook')).not.toBeChecked();
+		await expect(dialog(page).getByLabel('Ebook', { exact: true })).toBeChecked();
+		await expect(dialog(page).getByLabel('Audiobook', { exact: true })).not.toBeChecked();
 		await look(page, l, 'add-one', false);
-		await dialog(page).getByLabel('Ebook').uncheck();
+		await dialog(page).getByLabel('Ebook', { exact: true }).uncheck();
 		await dialog(page).getByRole('button', { name: 'Add to library' }).click();
 		await expect(dialog(page).getByRole('alert')).toHaveText('Pick at least one form.');
 		await look(page, l, 'add-one-none', false);
-		await dialog(page).getByLabel('Ebook').check();
+		await dialog(page).getByLabel('Ebook', { exact: true }).check();
 		await dialog(page).getByRole('button', { name: 'Add to library' }).click();
 		await expect(dialog(page)).toBeHidden();
 		const link = page.getByTestId('bookset').getByRole('link', { name: "The Ferryman's Ledger" });

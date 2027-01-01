@@ -403,12 +403,16 @@ var ErrNotVideoRules = errors.New("these Pick rules are for music; choose Pick r
 
 // PickRulesFor checks that Pick rules exist and fit a title kind: music
 // rules for an artist, movie and show rules for a movie or a show, none for
-// any other kind.
+// any other kind (books pick rules per form via PickRulesForBook).
 func PickRulesFor(tx *sql.Tx, id *int64, titleKind string) error {
 	if err := pickRulesExist(tx, id); err != nil || id == nil {
 		return err
 	}
-	music := musicRulesTx(tx, *id)
+	var pr mediafiles.PickRules
+	if err := database.Get(context.Background(), tx, "pick_rules", *id, &pr); err != nil {
+		return err
+	}
+	music, book := mediafiles.IsMusicRules(pr.Body), mediafiles.IsBookRules(pr.Body)
 	switch {
 	case titleKind == "artist" && !music:
 		return ErrNotMusicRules
@@ -416,7 +420,7 @@ func PickRulesFor(tx *sql.Tx, id *int64, titleKind string) error {
 		return nil
 	case titleKind != "movie" && titleKind != "show":
 		return ErrNoRulesForKind
-	case music:
+	case music || book:
 		return ErrNotVideoRules
 	}
 	return nil

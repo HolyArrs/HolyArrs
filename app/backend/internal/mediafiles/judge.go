@@ -346,6 +346,9 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 	if id, ok := OwnTraitID(trait); ok {
 		return ownMatches(id, p)
 	}
+	if p.Book != nil {
+		return bookTrait(trait, p)
+	}
 	if p.Music != nil {
 		return musicTrait(trait, p)
 	}
@@ -407,6 +410,9 @@ func traitMatches(trait string, p releasename.Result) (bool, string) {
 
 // StepFor maps a parse to its ladder step name, or "" when there is none.
 func StepFor(p releasename.Result) string {
+	if p.Book != nil {
+		return bookStep(p.Book)
+	}
 	if p.Music != nil {
 		return musicStep(p.Music)
 	}
@@ -604,6 +610,8 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	v.size(rel, rules, step, set.RuntimeMinutes)
 	if p.Music != nil {
 		v.add("hard", "language", "pass", "music: the language is not checked", 0)
+	} else if p.Book != nil && len(p.Languages) == 0 && len(rules.Language.Wanted) == 0 {
+		v.add("hard", "language", "pass", "book: the language is not checked", 0)
 	} else {
 		v.language(p, rules, title)
 		v.frenchVersion(p, rules)
@@ -658,6 +666,10 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	// 3. Step on the ladder.
 	idx := stepIndex(rules, step)
 	switch {
+	case step == "" && p.Book != nil:
+		v.add("step", "none", "fail", "no ladder step: the name gives no book or audiobook format", 0)
+	case idx < 0 && p.Book != nil:
+		v.add("step", "none", "fail", "these Pick rules have no steps for this book form", 0)
 	case step == "" && p.Music != nil:
 		v.add("step", "none", "fail", "no ladder step: the name gives no audio format or bit rate", 0)
 	case idx < 0 && p.Music != nil:

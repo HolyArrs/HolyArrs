@@ -148,5 +148,8 @@
 	"books.naming.addWord": "Add {word} to book pattern",
 	"books.naming.renameBooks": "Books",
 	"books.sources.books": "Books",
-	"books.sources.book": "Book"
+	"books.sources.book": "Book",
+	"books.pr.alone": "Ebook and audiobook Pick rules each stand alone.",
+	"books.ask.ebookRules": "Ebook Pick rules",
+	"books.ask.audioRules": "Audiobook Pick rules"
 }

@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"slices"
 	"strconv"
@@ -15,6 +16,25 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+// ErrWrongBookRules says Pick rules do not match the book copy's form
+// (ebook rules for an ebook, audiobook rules for an audiobook).
+var ErrWrongBookRules = errors.New("choose ebook Pick rules for an ebook, and audiobook Pick rules for an audiobook")
+
+// PickRulesForBook checks that Pick rules exist and judge the given book form.
+func PickRulesForBook(tx *sql.Tx, id int64, format string) error {
+	var pr mediafiles.PickRules
+	if err := database.Get(context.Background(), tx, "pick_rules", id, &pr); err != nil {
+		if errors.Is(err, database.ErrNotFound) {
+			return ErrNoPickRules
+		}
+		return err
+	}
+	if !mediafiles.BookRulesFit(pr.Body, format) {
+		return ErrWrongBookRules
+	}
+	return nil
+}
+
 // addBookVersionTx adds one form of a book: its ebook, its audiobook, or one
 // more narration, with its Slot. The first one is the main Version. FolderName
 // is the folder to use; without it the Version goes into the main one's, with
@@ -22,7 +42,9 @@ import (
 func addBookVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in VersionInput, now time.Time, by domain.Actor) (mediafiles.Version, error) {
 	var v mediafiles.Version
 	if in.PickRulesID != 0 {
-		return v, ErrNoRulesForKind
+		if err := PickRulesForBook(tx, in.PickRulesID, in.BookFormat); err != nil {
+			return v, err
+		}
 	}
 	if in.Edition != "" || len(in.AudioLanguages) > 0 || in.FourK || in.NewEpisodes != "" {
 		return v, fmt.Errorf("%w: a book's copy is chosen by its edition", ErrCopyChoice)
@@ -75,11 +97,12 @@ func addBookVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Ve
 	if err != nil {
 		return v, err
 	}
-	// No Pick rules judge books yet. A Version must name some, so it names
-	// the everyday ones, and nothing reads them for a book.
-	rules, err := mediafiles.EverydayRulesID(ctx, tx)
-	if err != nil {
-		return v, fmt.Errorf("pick rules: %w", err)
+	rules := in.PickRulesID
+	if rules == 0 {
+		rules, err = mediafiles.DefaultBookRulesID(ctx, tx, in.BookFormat)
+		if err != nil {
+			return v, fmt.Errorf("pick rules: %w", err)
+		}
 	}
 	keep := t.KeepUpToDate
 	if in.KeepUpToDate != nil {

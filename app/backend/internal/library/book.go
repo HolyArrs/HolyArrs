@@ -64,6 +64,7 @@ type BookForm struct {
 	// any edition in the format.
 	EditionID       string `json:"edition_id"`
 	Label           string `json:"label"`
+	PickRulesID     int64  `json:"pick_rules_id"`
 	LibraryFolderID int64  `json:"library_folder_id"` // 0: the first form's
 	KeepUpToDate    *bool  `json:"keep_up_to_date"`
 }
@@ -272,7 +273,7 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 			folder = want + " [" + b.ID + "]" // another book of this name and year
 		}
 		for i, f := range opt.Forms {
-			in := VersionInput{Label: f.Label, LibraryFolderID: f.LibraryFolderID, KeepUpToDate: f.KeepUpToDate, BookFormat: f.Format}
+			in := VersionInput{Label: f.Label, PickRulesID: f.PickRulesID, LibraryFolderID: f.LibraryFolderID, KeepUpToDate: f.KeepUpToDate, BookFormat: f.Format}
 			if in.LibraryFolderID == 0 || i == 0 {
 				in.LibraryFolderID = lf.ID
 			}

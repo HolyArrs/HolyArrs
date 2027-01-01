@@ -463,7 +463,11 @@ func editVersion(ctx context.Context, s *database.Store, titleID, versionID int6
 			v.Label = l
 		}
 		if c.PickRulesID != nil {
-			if err := PickRulesFor(tx, c.PickRulesID, t.Kind); err != nil {
+			if t.Kind == "book" {
+				if err := PickRulesForBook(tx, *c.PickRulesID, v.BookFormat); err != nil {
+					return err
+				}
+			} else if err := PickRulesFor(tx, c.PickRulesID, t.Kind); err != nil {
 				return err
 			}
 			v.PickRulesID = *c.PickRulesID
