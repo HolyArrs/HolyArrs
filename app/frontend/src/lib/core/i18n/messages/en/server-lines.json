@@ -2814,6 +2814,7 @@
 	"server.importer.by-clean-name-and-year": "{name} ({year}) by clean name and year",
 	"server.importer.by-clean-name-the-name-says": "{name} ({year}) by clean name; the name says {year2}",
 	"server.importer.by-clean-name-2": "{name} by clean name",
+	"server.importer.named-as-a-bonus-video": "named as a bonus video, such as a trailer",
 	"server.importer.a-sample-not-the-full-video": "a sample, not the full video",
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
@@ -3194,5 +3195,6 @@
 	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey",
 	"server.sources.couldn-t-get-the-list-of": "couldn't get the list of sites; check that HolyArrs can reach the internet",
 	"server.importer.the-movie-is-in-files-and-2": "the movie is in {n} files, and HolyArrs keeps one file for a movie",
-	"server.downloads.stopped-seeding-it-but-does": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
+	"server.downloads.stopped-seeding-it-but-does": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first",
+	"server.downloads.stopped-seeding-it-but-does-2": "{name} stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. aria2 cannot resume it, so remove it by hand"
 }
