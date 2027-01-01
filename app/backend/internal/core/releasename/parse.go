@@ -57,7 +57,7 @@ var (
 // siteTags are sites whose tag ends a name in brackets.
 var siteTags = setOf("rarbg", "eztv", "ettv", "tgx", "yts")
 
-var videoExt = map[string]bool{"mkv": true, "mp4": true, "avi": true, "m4v": true, "wmv": true, "mov": true, "webm": true, "mpg": true, "mpeg": true, "strm": true}
+var videoExt = map[string]bool{"mkv": true, "mp4": true, "avi": true, "m4v": true, "wmv": true, "mov": true, "webm": true, "mpg": true, "mpeg": true, "divx": true, "strm": true}
 
 var exeExt = setOf("exe", "scr", "bat", "cmd", "msi", "msp", "lnk", "js", "jse", "vbs", "vbe", "ps1", "psm1", "com", "pif",
 	"hta", "jar", "wsf", "wsh", "cpl", "msc", "reg", "scf", "inf", "application", "gadget", "appref-ms", "dll", "sys")
@@ -171,6 +171,8 @@ type Hints struct {
 	// tagCut says an edition or ID tag was taken out of the name, so a bare year
 	// may now end it. No more tags are taken out then.
 	tagCut bool
+	// divxFile says a ".divx" extension was taken off the name.
+	divxFile bool
 }
 
 // Result is a parsed Release name.
@@ -319,7 +321,10 @@ func Parse(name string, h Hints) Result {
 			// "x.mkv.ts" and a lower-case "x.ts" file (#1615): the ".ts" is an
 			// extension, not telesync; scene names write telesync as "TS".
 			tsOver = true
+		case ext == "divx" && s[i+1:] != ext:
+			i = -1 // "DVDRip.DivX": the codec; a file's extension is lower case
 		case videoExt[ext]:
+			h.divxFile = h.divxFile || ext == "divx"
 			if sawExe {
 				flags["double_extension"] = true
 			}
