@@ -204,6 +204,20 @@ test('settings: patterns show a live example, a bad word is caught, and the choi
 	await expect(page.getByText('Clearing old files')).toBeVisible();
 });
 
+test('settings: the Silo style fills in the same patterns as Plex', async () => {
+	await page.goto('/settings/naming');
+	const styles = page.getByTestId('server-styles');
+	const patterns = () => Promise.all(['file-pattern', 'folder-pattern', 'show-folder-pattern', 'episode-pattern'].map((id) => page.locator(`#${id}`).inputValue()));
+	await styles.getByRole('button', { name: 'Plex', exact: true }).click();
+	await expect(page.locator('#file-pattern')).toHaveValue(/\{edition-\{edition\}\}/);
+	const plex = await patterns();
+	await styles.getByRole('button', { name: 'Jellyfin', exact: true }).click();
+	await expect(page.locator('#folder-pattern')).toHaveValue('{title} ({year}) [tmdbid-{tmdb}]');
+	await styles.getByRole('button', { name: 'Silo', exact: true }).click();
+	await expect.poll(patterns).toEqual(plex);
+	await page.getByTestId('savebar').getByRole('button', { name: 'Discard' }).click();
+});
+
 test('the new screens fit a phone and pass the accessibility scan', async ({ browser }) => {
 	const ph = await fresh(browser, 390);
 	await signIn(ph, owner());

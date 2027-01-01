@@ -127,7 +127,7 @@ func TestReleaseFacts(t *testing.T) {
 	}
 }
 
-// The naming page's media server styles (Plex, Jellyfin, Emby) save, and
+// The naming page's media server styles (Plex and Silo, Jellyfin, Emby) save, and
 // give the TRaSH guides' names in our own words.
 func TestServerStyles(t *testing.T) {
 	tail := " [{quality_full}][{audio} {audio_channels}][{hdr_type}][{video_codec}]-{group}"

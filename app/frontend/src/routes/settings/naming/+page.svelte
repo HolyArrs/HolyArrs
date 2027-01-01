@@ -187,13 +187,14 @@
 
 	// Names each media server reads ids and editions from (the TRaSH guides' styles).
 	const tail = ' [{quality_full}][{audio} {audio_channels}][{hdr_type}][{video_codec}]-{group}';
+	const plexStyle = {
+		folder: '{title} ({year}) {tmdb-{tmdb}}',
+		file: '{title} ({year}) {tmdb-{tmdb}} - {edition-{edition}}' + tail,
+		show: '{title} ({year}) {tvdb-{tvdb}}',
+		episode: '{title} ({year}) - {episode} - {episode_title}' + tail
+	};
 	const serverStyles: Record<string, { folder: string; file: string; show: string; episode: string }> = {
-		Plex: {
-			folder: '{title} ({year}) {tmdb-{tmdb}}',
-			file: '{title} ({year}) {tmdb-{tmdb}} - {edition-{edition}}' + tail,
-			show: '{title} ({year}) {tvdb-{tvdb}}',
-			episode: '{title} ({year}) - {episode} - {episode_title}' + tail
-		},
+		Plex: plexStyle,
 		Jellyfin: {
 			folder: '{title} ({year}) [tmdbid-{tmdb}]',
 			file: '{title} ({year}) [tmdbid-{tmdb}] - {{edition}}' + tail,
@@ -205,7 +206,9 @@
 			file: '{title} ({year}) [tmdb-{tmdb}] - {edition-{edition}}' + tail,
 			show: '{title} ({year}) [tvdb-{tvdb}]',
 			episode: '{title} ({year}) - {episode} - {episode_title}' + tail
-		}
+		},
+		// Silo reads Plex's ids and edition tags.
+		Silo: plexStyle
 	};
 	function useServerStyle(name: string) {
 		const st = serverStyles[name];
