@@ -221,11 +221,12 @@ func samePath(a, b string) bool {
 }
 
 // setUpPlaces are the places the owner set up, without the own folders of the
-// downloads HolyArrs sent, and the Downloaders they were read from.
-func (im *Importer) setUpPlaces(ctx context.Context, db database.Lister, folders []mediafiles.LibraryFolder) (ByHandPlaces, map[int64]domain.Downloader, error) {
+// downloads HolyArrs sent, and the Downloaders they were read from. Those that
+// are whole disks by whole are left out.
+func (im *Importer) setUpPlaces(ctx context.Context, db database.Lister, folders []mediafiles.LibraryFolder, whole func(string) bool) (ByHandPlaces, map[int64]domain.Downloader, error) {
 	ps := ByHandPlaces{Library: []string{}, Downloaders: []string{}, Extra: []string{}, Watch: []string{}}
 	for _, lf := range folders {
-		if !wholeDisk(lf.Path) {
+		if !whole(lf.Path) {
 			ps.Library = append(ps.Library, lf.Path)
 		}
 	}
@@ -235,7 +236,7 @@ func (im *Importer) setUpPlaces(ctx context.Context, db database.Lister, folders
 	}
 	seen := map[string]bool{}
 	add := func(p string) {
-		if p = strings.TrimSpace(p); p != "" && !seen[p] && !wholeDisk(p) {
+		if p = strings.TrimSpace(p); p != "" && !seen[p] && !whole(p) {
 			seen[p] = true
 			ps.Downloaders = append(ps.Downloaders, p)
 		}
@@ -256,7 +257,7 @@ func (im *Importer) setUpPlaces(ctx context.Context, db database.Lister, folders
 }
 
 func (im *Importer) byHandPlaces(ctx context.Context, db database.Lister, folders []mediafiles.LibraryFolder) (ByHandPlaces, error) {
-	ps, byID, err := im.setUpPlaces(ctx, db, folders)
+	ps, byID, err := im.setUpPlaces(ctx, db, folders, wholeDisk)
 	if err != nil {
 		return ps, err
 	}
@@ -276,27 +277,23 @@ func (im *Importer) byHandPlaces(ctx context.Context, db database.Lister, folder
 	return ps, nil
 }
 
-// ByHandRoots are the folders the owner set up for a by-hand import, each
-// also where its links lead. A caller that checks many paths reads them once
-// and compares names, with no disk read per path.
+// ByHandRoots are the folders the owner set up for a by-hand import, by name
+// alone: a list that asks for them on every read must not wait on a drive
+// that is asleep or gone. ScanByHand checks where their links lead.
 func (im *Importer) ByHandRoots(ctx context.Context) ([]string, error) {
 	db := im.Store.Read()
 	folders, err := database.Select[mediafiles.LibraryFolder](ctx, db, "library_folders", "1 = 1")
 	if err != nil {
 		return nil, err
 	}
-	ps, _, err := im.setUpPlaces(ctx, db, folders)
+	ps, _, err := im.setUpPlaces(ctx, db, folders, wholeDiskName)
 	if err != nil {
 		return nil, err
 	}
 	var out []string
 	for _, p := range ps.all() {
-		if !filepath.IsAbs(p) {
-			continue
-		}
-		out = append(out, filepath.Clean(p))
-		if real, err := filepath.EvalSymlinks(p); err == nil && real != filepath.Clean(p) {
-			out = append(out, real)
+		if filepath.IsAbs(p) {
+			out = append(out, filepath.Clean(p))
 		}
 	}
 	return out, nil
@@ -312,13 +309,15 @@ func (im *Importer) ByHandPlaces(ctx context.Context) (ByHandPlaces, error) {
 	return im.byHandPlaces(ctx, db, folders)
 }
 
+// wholeDiskName is wholeDisk by the name alone, with no disk read.
+func wholeDiskName(p string) bool {
+	c := path.Clean(strings.ReplaceAll(strings.TrimSpace(p), `\`, "/"))
+	return c == "/" || c == "." || (len(c) == 2 && c[1] == ':') || (len(c) == 3 && c[1] == ':' && c[2] == '/')
+}
+
 func wholeDisk(p string) bool {
 	p = strings.TrimSpace(p)
-	if p == "" {
-		return true
-	}
-	c := path.Clean(strings.ReplaceAll(p, `\`, "/"))
-	if c == "/" || c == "." || (len(c) == 2 && c[1] == ':') || (len(c) == 3 && c[1] == ':' && c[2] == '/') {
+	if wholeDiskName(p) {
 		return true
 	}
 	isRoot := func(r string) bool {

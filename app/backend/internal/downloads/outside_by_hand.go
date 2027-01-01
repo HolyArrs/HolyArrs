@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"log"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -29,15 +30,67 @@ func (a *Web) markOutsideByHand(ctx context.Context, rows []DownloadRow, names m
 		log.Printf("downloads: reading the import folders: %v", err)
 		return
 	}
+	taken := map[int64]takenFolders{}
 	for i := range rows {
 		r := &rows[i]
 		if !ask(*r) {
 			continue
 		}
-		if j, ok := a.DLSync.Store.Item(r.DownloaderID, strings.ToLower(r.Hash)); ok {
+		j, ok := a.DLSync.Store.Item(r.DownloaderID, strings.ToLower(r.Hash))
+		if !ok {
+			continue
+		}
+		if _, read := taken[r.DownloaderID]; !read {
+			taken[r.DownloaderID] = takenBy(a.DLSync.Store.Current(r.DownloaderID).Items)
+		}
+		if !taken[r.DownloaderID].shared(j) {
 			r.ImportFolder = ownFolder(j, names[r.DownloaderID].PathMap, roots)
 		}
 	}
+}
+
+// takenFolders are the folders of one Downloader that hold more than one
+// download, by its own paths. A Downloader can report such a folder as a
+// torrent's own (rTorrent does, for files saved loose in it).
+type takenFolders struct {
+	around map[string]bool   // a save folder, or one with a download further in
+	name   map[string]string // the download that is the folder; "" for several
+}
+
+func takenBy(jobs map[string]Job) takenFolders {
+	f := takenFolders{around: map[string]bool{}, name: map[string]string{}}
+	for _, j := range jobs {
+		p := slashed(contentOf(j))
+		if p == "" {
+			continue
+		}
+		if was, ok := f.name[p]; ok && was != j.Name {
+			f.name[p] = ""
+		} else {
+			f.name[p] = j.Name
+		}
+		for dir := path.Dir(p); !f.around[dir]; dir = path.Dir(dir) {
+			f.around[dir] = true
+		}
+		if j.SavePath != "" && slashed(j.SavePath) != p {
+			f.around[slashed(j.SavePath)] = true
+		}
+	}
+	return f
+}
+
+// shared says j's folder holds other downloads too. The same download added
+// twice, for two trackers, is still one.
+func (f takenFolders) shared(j Job) bool {
+	p := slashed(contentOf(j))
+	return f.around[p] || f.name[p] == ""
+}
+
+func slashed(p string) string {
+	if p == "" {
+		return ""
+	}
+	return path.Clean(strings.ReplaceAll(p, `\`, "/"))
 }
 
 // filesNotReady says a finished torrent's files are on the move, being

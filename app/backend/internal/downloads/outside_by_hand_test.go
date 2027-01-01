@@ -118,3 +118,33 @@ func TestOutsideImportByHandNeedsTheSettingsPermission(t *testing.T) {
 		t.Fatal("no folder with the settings permission")
 	}
 }
+
+// A folder with other downloads in it is not this one's own, whatever the
+// Downloader says.
+func TestOutsideDownloadInASharedFolder(t *testing.T) {
+	t.Parallel()
+	const own = "/downloads/movies/Salt.Choir.2020.2160p-GRP"
+	for name, c := range map[string]struct {
+		other   Job
+		offered bool
+	}{
+		"another download beside it":            {Job{Name: "Other", SavePath: "/downloads/movies", ContentPath: "/downloads/movies/Other"}, true},
+		"the same one for a second tracker":     {Job{Name: "Salt.Choir.2020.2160p-GRP", SavePath: "/downloads/movies", ContentPath: own}, true},
+		"another download loose in the folder":  {Job{Name: "Other", SavePath: "/downloads/movies", ContentPath: own}, false},
+		"another download inside the folder":    {Job{Name: "Other", SavePath: own, ContentPath: own + "/Other"}, false},
+		"another one deeper inside the folder":  {Job{Name: "Other", SavePath: own + "/x", ContentPath: own + "/x/Other"}, false},
+		"the folder is another's save folder":   {Job{Name: "Other", SavePath: own}, false},
+		"a folder whose name only starts alike": {Job{Name: "Other", SavePath: own + "-2", ContentPath: own + "-2/Other"}, true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			x, _ := outsideFinished(t, nil)
+			j, _ := x.dl.DLSync.Store.Item(1, byHandHash)
+			c.other.ID, c.other.State = "eeee000000000000000000000000000000000002", StateFinished
+			x.dl.DLSync.Store.Update(1, 0, []Job{j, c.other}, time.Now())
+			if r := outsideRow(t, x); (r.ImportFolder != "") != c.offered {
+				t.Fatalf("offers %q", r.ImportFolder)
+			}
+		})
+	}
+}

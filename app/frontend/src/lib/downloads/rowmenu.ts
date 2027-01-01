@@ -116,7 +116,7 @@ export function rowItems(r: RowBits): RowItem[] {
 	}
 	// A finished download whose import never ran.
 	if (r.can_import) out.push('import');
-	// A refused import: the person can import its files by hand.
+	// A refused import, or a finished download HolyArrs did not send that is matched to a title: the person can import its files by hand.
 	if (r.import_folder) out.push('byhand');
 	if (lib) out.push('library');
 	if (mayRemove(r)) out.push('remove');
