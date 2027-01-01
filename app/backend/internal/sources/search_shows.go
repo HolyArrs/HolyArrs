@@ -701,12 +701,6 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 // pack, from the earliest, as many as the window. The searched episode must be
 // among them.
 func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, covered []*epSlot, turnedFor func(int64) []string) {
-	for _, e := range covered {
-		if set.packed[e.it.ID] {
-			ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", "this season pack is already being fetched a few episodes at a time"))
-			return
-		}
-	}
 	eps := slices.Clone(covered)
 	slices.SortStableFunc(eps, func(a, b *epSlot) int {
 		if a.ref.Season != b.ref.Season {
@@ -715,8 +709,11 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 		return a.ref.Episode - b.ref.Episode
 	})
 	var win []*epSlot
+	held := false // one asked for comes from a pack already here
 	for _, e := range eps {
-		if len(win) < set.window && e.sl != nil && e.soon && (set.target[e.sl.ID] || e.kept && e.sl.State == mediafiles.SlotWanted) {
+		if set.packed[e.it.ID] {
+			held = held || e.sl != nil && set.target[e.sl.ID]
+		} else if len(win) < set.window && e.sl != nil && e.soon && (set.target[e.sl.ID] || e.kept && e.sl.State == mediafiles.SlotWanted) {
 			win = append(win, e)
 		}
 	}
@@ -727,7 +724,11 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 		}
 	}
 	if target == nil {
-		ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", "a season pack; it is taken for its earliest wanted episodes, and this one is not among them"))
+		why := "a season pack; it is taken for its earliest wanted episodes, and this one is not among them"
+		if held {
+			why = "this season pack is already being fetched a few episodes at a time"
+		}
+		ss.MatchReasons = append(ss.MatchReasons, matchFail("pack_window", why))
 		return
 	}
 	ss.TurnedDown = turnedFor(target.sl.ID)
