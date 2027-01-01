@@ -15,6 +15,8 @@ export interface BuiltInSite {
 	uses?: 'torznab' | 'newznab' | 'unit3d' | 'rss' | 'avistaz';
 	key_name?: string;
 	key_where?: string;
+	// freeleech says the site's card reads a freeleech mark.
+	freeleech?: boolean;
 	// second_name is what the site calls the secret it asks beside a password.
 	second_name?: string;
 	kinds: string[];
