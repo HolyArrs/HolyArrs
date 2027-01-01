@@ -18,7 +18,7 @@ import (
 // everyone made from then on gets. It covers people who sign in with Plex,
 // Jellyfin, Emby, single sign-on or a trusted proxy, people the owner
 // imports from a media server, and invite links that do not pick their own.
-// Kids stay ask-only and admins keep the admin defaults.
+// Kids take only the asking part of it and admins keep the admin defaults.
 const (
 	keyNewPeoplePerms = "new_people_perms" // JSON list; unset means the default
 )
@@ -35,6 +35,45 @@ func (a *Auth) newPeoplePerms(ctx context.Context) []webserver.Perm {
 		return onlyOptions(parsePerms(raw))
 	}
 	return webserver.DefaultPerms(webserver.RoleMember)
+}
+
+// kidPerms is what a Kid keeps of a list: asking, for the kinds it names, or
+// for every kind when it names none.
+func kidPerms(list []webserver.Perm) []webserver.Perm {
+	out := []webserver.Perm{}
+	for _, p := range list {
+		if p == webserver.PermAsk {
+			return []webserver.Perm{p}
+		}
+		if (p == webserver.PermAskMovies || p == webserver.PermAskShows) && !slices.Contains(out, p) {
+			out = append(out, p)
+		}
+	}
+	if len(out) == 0 {
+		return []webserver.Perm{webserver.PermAsk}
+	}
+	return out
+}
+
+// heldBy keeps the permissions of a list by holds. Someone who may ask for
+// one kind hands that kind on where the list says every kind.
+func heldBy(by webserver.Caller, list []webserver.Perm) []webserver.Perm {
+	out := []webserver.Perm{}
+	for _, p := range list {
+		if by.Has(p) {
+			out = append(out, p)
+			continue
+		}
+		if p != webserver.PermAsk {
+			continue
+		}
+		for _, kind := range []webserver.Perm{webserver.PermAskMovies, webserver.PermAskShows} {
+			if by.Has(kind) {
+				out = append(out, kind)
+			}
+		}
+	}
+	return out
 }
 
 // onlyOptions keeps the request permissions of a list, in screen order.

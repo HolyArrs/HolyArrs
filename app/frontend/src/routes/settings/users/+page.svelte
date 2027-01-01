@@ -16,7 +16,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, permWords, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
+	import { choosePreset, permWords, presetOf, presetOptions, tickPerm, handOn, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitBody } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -34,7 +34,7 @@
 	const permWord = $derived(permWords());
 	// What new people start with, set in the New people card; the invite form opens with it.
 	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_movies', 'ask_shows', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
-	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
+	const memberDefaults = $derived(handOn(newPeople.perms, (p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', silo: 'Silo' };
 

@@ -541,19 +541,19 @@
 			<p class="hint" data-testid="watchlist-everyone">{t('accounts.account.watchEveryone')}</p>
 		{/if}
 		<div class="srow">
-			<div class="txt"><span class="label">{t('accounts.account.movies')}</span><span class="hint">{t('accounts.account.limitApplies')}</span></div>
+			<div class="txt"><span class="label">{t('accounts.account.movies')}</span><span class="hint">{t(session.can('ask_movies') ? 'accounts.account.limitApplies' : 'accounts.account.moviesNotAllowed')}</span></div>
 			<div class="ctl">
 				<label class="switch">
-					<input type="checkbox" checked={watch.movies} disabled={watchBusy || (!watch.can_read && !watch.movies)} onchange={(e) => setWatch('movies', e.currentTarget.checked)} data-testid="watchlist-movies" />
+					<input type="checkbox" checked={watch.movies} disabled={watchBusy || (!(watch.can_read && session.can('ask_movies')) && !watch.movies)} onchange={(e) => setWatch('movies', e.currentTarget.checked)} data-testid="watchlist-movies" />
 					<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.reqMovies')}</span>
 				</label>
 			</div>
 		</div>
 		<div class="srow">
-			<div class="txt"><span class="label">{t('accounts.account.shows')}</span><span class="hint">{t('accounts.account.wholeShow')}</span></div>
+			<div class="txt"><span class="label">{t('accounts.account.shows')}</span><span class="hint">{t(session.can('ask_shows') ? 'accounts.account.wholeShow' : 'accounts.account.showsNotAllowed')}</span></div>
 			<div class="ctl">
 				<label class="switch">
-					<input type="checkbox" checked={watch.shows} disabled={watchBusy || (!watch.can_read && !watch.shows)} onchange={(e) => setWatch('shows', e.currentTarget.checked)} data-testid="watchlist-shows" />
+					<input type="checkbox" checked={watch.shows} disabled={watchBusy || (!(watch.can_read && session.can('ask_shows')) && !watch.shows)} onchange={(e) => setWatch('shows', e.currentTarget.checked)} data-testid="watchlist-shows" />
 					<span class="sw" aria-hidden="true"></span><span class="sr-only">{t('accounts.account.reqShows')}</span>
 				</label>
 			</div>

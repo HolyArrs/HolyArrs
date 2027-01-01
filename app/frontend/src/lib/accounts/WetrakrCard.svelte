@@ -8,6 +8,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
+	import { session } from '../core/session.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { watchlistStateWord } from './watchlist.ts';
 	import { showWetrakrCard, wetrakrURL, type MyWetrakr, type WetrakrDevice } from './wetrakr.ts';
@@ -24,6 +25,9 @@
 		{ key: 'movies', label: 'accounts.wetrakr.movies', hint: 'accounts.account.limitApplies' },
 		{ key: 'shows', label: 'accounts.wetrakr.shows', hint: 'accounts.account.wholeShow' }
 	] as const;
+
+	// A kind this account may not request is never read.
+	const refused = (key: 'add' | 'movies' | 'shows') => key !== 'add' && !session.can(`ask_${key}`);
 
 	function stopPoll() {
 		if (poll) clearTimeout(poll);
@@ -142,10 +146,10 @@
 		{#if me.signed_in}
 			{#each switches as s (s.key)}
 				<div class="srow">
-					<div class="txt"><span class="label">{t(s.label)}</span><span class="hint">{t(s.hint)}</span></div>
+					<div class="txt"><span class="label">{t(s.label)}</span><span class="hint">{t(s.key !== 'add' && refused(s.key) ? `accounts.account.${s.key}NotAllowed` : s.hint)}</span></div>
 					<div class="ctl">
 						<label class="switch">
-							<input type="checkbox" checked={me[s.key]} disabled={busy || (!me.on && !me[s.key])} onchange={(e) => set(s.key, e.currentTarget.checked)} data-testid={`wetrakr-me-${s.key}`} />
+							<input type="checkbox" checked={me[s.key]} disabled={busy || ((!me.on || refused(s.key)) && !me[s.key])} onchange={(e) => set(s.key, e.currentTarget.checked)} data-testid={`wetrakr-me-${s.key}`} />
 							<span class="sw" aria-hidden="true"></span><span class="sr-only">{t(s.label)}</span>
 						</label>
 					</div>

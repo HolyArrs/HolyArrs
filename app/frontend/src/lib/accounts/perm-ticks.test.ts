@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { permCovered, permNeeds, tickPerm } from './perm-ticks.ts';
+import { handOn, permCovered, permNeeds, tickPerm } from './perm-ticks.ts';
+import type { Perm } from '../core/session.svelte.ts';
+
+describe('handOn', () => {
+	it('keeps what they hold, and the parts of Request titles they hold where the list has it whole', () => {
+		const holds = (...p: Perm[]) => (x: Perm) => p.includes(x);
+		expect(handOn(['ask', 'auto_approve'], holds('ask', 'ask_movies', 'ask_shows', 'auto_approve'))).toEqual(['ask', 'auto_approve']);
+		expect(handOn(['ask', 'auto_approve'], holds('ask_movies'))).toEqual(['ask_movies']);
+		expect(handOn(['ask_shows'], holds('ask_movies'))).toEqual([]);
+	});
+});
 
 describe('tickPerm', () => {
 	it('ticks a plain permission on its own', () => {

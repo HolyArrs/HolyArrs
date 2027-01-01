@@ -41,7 +41,7 @@ A PG limit shows movies rated G or PG and shows rated TV-Y to TV-PG. Only US rat
 
 ### Permissions
 
-A Kid account holds only request permissions: Request titles, Request movies, Request shows, Request 4K and the approved-without-waiting ones. Others open Library screens such as Downloads and History, which the limit does not cover. To give more, clear the limit in the same change. Only members can have a limit; making them an admin clears it for good.
+A Kid account holds only request permissions: Request titles, Request movies, Request shows, Request 4K and the approved-without-waiting ones. Others open Library screens such as Downloads and History, which the limit does not cover. Someone a media server marks as a child keeps **Request movies** or **Request shows** when that is all they had. To give more, clear the limit in the same change. Only members can have a limit; making them an admin clears it for good.
 
 ## What the child sees
 

@@ -515,8 +515,8 @@ func (a *Auth) importPeople(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	kidPerms := permsJSON([]webserver.Perm{webserver.PermAsk})
 	startPerms := permsJSON(a.newPeoplePerms(ctx))
+	startKid := permsJSON(kidPerms(a.newPeoplePerms(ctx)))
 	made, skipped := []string{}, 0
 	blockKids := a.skipBlocksKids(ctx)
 	err := a.s.WriteCore(ctx, func(tx *sql.Tx) error {
@@ -555,7 +555,7 @@ func (a *Auth) importPeople(w http.ResponseWriter, r *http.Request) {
 				if blockKids {
 					return errImportKidSkip
 				}
-				u.Perms, u.MaxRating = kidPerms, "PG"
+				u.Perms, u.MaxRating = startKid, "PG"
 			}
 			id, err := insertUserTx(tx, u, webserver.Actor(ctx))
 			if err != nil {

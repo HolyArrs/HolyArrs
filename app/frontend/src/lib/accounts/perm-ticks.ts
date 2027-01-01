@@ -11,6 +11,11 @@ export function permCovered(list: readonly Perm[], p: Perm): boolean {
 	return PARTS.includes(p) && list.includes('ask');
 }
 
+/** The permissions of a list someone may hand on: their own, and the parts of Request titles they hold where the list names it whole. */
+export function handOn(list: readonly Perm[], can: (p: Perm) => boolean): Perm[] {
+	return list.flatMap((p) => (can(p) ? [p] : p === 'ask' ? PARTS.filter(can) : []));
+}
+
 /**
  * Ticks or unticks one permission and keeps the ones that need each other together:
  * 4K requests approved without waiting needs Request 4K and movie or show requests

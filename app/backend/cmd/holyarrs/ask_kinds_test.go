@@ -1,9 +1,13 @@
 package main
 
 import (
+	"context"
+	"database/sql"
 	"encoding/json"
 	"strings"
 	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 )
 
 // Someone given one kind of title may ask for it, read their limit and take
@@ -65,4 +69,27 @@ func TestAdminGivesAPartOfAsking(t *testing.T) {
 	r.owner.call("PUT", "/api/v1/users/"+itoa(r.bo.id), `{"perms":["ask_shows"]}`, 200)
 	r.bo.call("PUT", "/api/v1/users/"+itoa(r.ana.id), `{"perms":["ask_movies"]}`, 403)
 	r.bo.call("PUT", "/api/v1/users/"+itoa(r.ana.id), `{"perms":["ask"]}`, 403)
+}
+
+// A watchlist the owner turned on for everyone shows on only for the kinds a
+// person may ask for, as only those are read.
+// route: GET /api/v1/my/plex-watchlist
+func TestWatchlistForEveryoneShowsTheKindsTheyMayAskFor(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	*r.wl = requests.Watchlists{Asks: r.asks, Token: func(context.Context, int64) (string, error) { return "tok", nil }}
+	if err := r.st.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("INSERT INTO user_links (user_id, provider, external_id, external_name, created_at) VALUES (?, 'plex', '9001', 'anaplex', '2026-10-01T00:00:00Z')", r.ana.id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	r.owner.call("PUT", "/api/v1/settings/asks", `{"movies_per_week":10,"shows_per_week":10,"music_per_week":10,"search_on_approve":true,"plex_watchlists":true,"plex_watchlists_everyone":true}`, 200)
+	for perms, want := range map[string][2]bool{`["ask"]`: {true, true}, `["ask_movies"]`: {true, false}, `["ask_shows"]`: {false, true}} {
+		r.owner.call("PUT", "/api/v1/users/"+itoa(r.ana.id), `{"perms":`+perms+`}`, 200)
+		var v struct{ Everyone, Movies, Shows bool }
+		if err := json.Unmarshal(r.ana.call("GET", "/api/v1/my/plex-watchlist", "", 200), &v); err != nil || !v.Everyone || [2]bool{v.Movies, v.Shows} != want {
+			t.Errorf("%s: %+v %v, want %v", perms, v, err, want)
+		}
+	}
 }
