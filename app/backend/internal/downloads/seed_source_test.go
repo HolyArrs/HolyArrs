@@ -395,7 +395,8 @@ func TestSeedCleanupIndexerPackGoalOnDelugeAndAria2(t *testing.T) {
 		{"deluge", "Paused", `{"minutes":1,"pack_minutes":4320}`, 1, 4320 * 60, true},
 		// The pack's time alone leaves aria2's stop to decide.
 		{"aria2", "complete", `{"ratio":2,"pack_minutes":4320}`, 1, 0, true},
-		{"aria2", "seeding", `{"ratio":2,"pack_minutes":4320}`, 3, 0, false},
+		// Whichever comes first, as for the other apps.
+		{"aria2", "seeding", `{"ratio":2,"pack_minutes":4320}`, 3, 0, true},
 	} {
 		w, m, _, eng := seededDownload(t, c.adapter, `{}`, Job{Detail: c.stopped, Ratio: c.ratio, SeedingTime: c.seeded})
 		if err := execSQL(w, `UPDATE releases SET parsed = '{"kind":{"value":"`+releasename.KindSeasonPack+`"}}'`); err != nil {
