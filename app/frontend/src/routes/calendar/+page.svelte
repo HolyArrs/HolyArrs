@@ -12,7 +12,7 @@
 	import Popover from '#lib/ui/Popover.svelte';
 	import { setFollow } from '#lib/ui/follow.ts';
 	import { rebaseBar, ComingSoon, MiniMonth, CalListRows, DEFAULT_LOOK, type CaptionLook, byDay, entryKey, readMonthHidden, saveMonthHidden, shows, weekStart, addDays, entryDay, weekRange, rangeChunks, titlesFromAddress, missingToSearch, searchBody, oneMovieDate, movieFactsFromEntries, followsOk, withFollow, readFollows, saveFollows, startFollows, type Follows, type MovieFacts, ymd, readView, saveView, startView, type CalendarView, type TitlesShown, MovieDatePick, nameMovieDate, startMovieDate, type MovieDate } from '#lib/discover/index.ts';
-	import { partOff, partOn } from '#lib/mediafiles/index.ts';
+	import { partOff, partOn, partsNow } from '#lib/mediafiles/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
@@ -66,10 +66,10 @@
 	// The two caption lines under every card and row (?movie=1-6, ?music=1-5, ?channels=all|known).
 	let look = $state<CaptionLook>({ ...DEFAULT_LOOK, region: 'global' });
 
-	// Music or Books turned off while picked falls back to All.
+	// Music or Books turned off while picked falls back to All (wait for parts answer for Books).
 	$effect(() => {
 		if (which === 'music' && partOff('music')) which = 'all';
-		if (which === 'books' && (session.held('books') || partOff('books'))) which = 'all';
+		if (which === 'books' && partsNow.answer && (session.held('books') || partOff('books'))) which = 'all';
 	});
 	const firstDay = $derived(ymd(start));
 	const lastDay = $derived(ymd(end));

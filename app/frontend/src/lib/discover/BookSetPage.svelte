@@ -278,7 +278,7 @@
 </div>
 {#if manage}
 	<BookAddDialog bind:this={adding} onadded={added} />
-	<Sheet open={followSheetOpen} onclose={() => (followSheetOpen = false)} title={t('books.follow.title', { name: set?.name ?? '' })}>
+	<Sheet bind:open={followSheetOpen} title={t('books.follow.title', { name: set?.name ?? '' })}>
 		<div class="follow-sheet" data-testid="bookset-follow-dialog">
 			<p class="follow-label">{t('books.follow.chooseForms')}</p>
 			<div class="follow-forms">

@@ -79,13 +79,13 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 
 	// Create 4 accounts for Walk D1-D4 & I4.
 	const suffix = String(Date.now()).slice(-6);
-	const { page: member } = await inviteAndSignIn(browser, call, `reader-${suffix}`, { perms: ['ask'] }, 'desktop', 'light');
-	const { page: kid } = await inviteAndSignIn(browser, call, `kid-${suffix}`, { perms: ['ask'], max_rating: 'PG' }, 'desktop', 'dark');
-	const { page: noBooks } = await inviteAndSignIn(browser, call, `nobooks-${suffix}`, { perms: ['ask'], hidden_parts: ['books'] }, 'desktop', 'dark');
-	const { page: noAsk } = await inviteAndSignIn(browser, call, `noask-${suffix}`, { perms: [] }, 'desktop', 'dark');
+	const { page: member } = await inviteAndSignIn(browser, call, `reader_${suffix}`, { perms: ['ask'] }, 'desktop', 'light');
+	const { page: kid } = await inviteAndSignIn(browser, call, `kid_${suffix}`, { perms: ['ask'], max_rating: 'PG' }, 'desktop', 'dark');
+	const { page: noBooks } = await inviteAndSignIn(browser, call, `nobooks_${suffix}`, { perms: ['ask'], hidden_parts: ['books'] }, 'desktop', 'dark');
+	const { page: noAsk } = await inviteAndSignIn(browser, call, `noask_${suffix}`, { perms: [] }, 'desktop', 'dark');
 
 	// Member opens Explore > Books and Search > Books: sees books, NO manager controls.
-	await member.goto('/explore?tab=books');
+	await member.goto('/explore?type=books');
 	await expect(member.getByTestId('books-explore')).toBeVisible();
 	await expect(member.locator('body')).not.toContainText('Settings');
 	await noSidewaysScroll(member);
@@ -103,17 +103,18 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	await axe(member, 'External book page for member, light');
 
 	await member.getByTestId('hero-ask-book').click();
-	await expect(member.getByTestId('ask-book-dialog')).toBeVisible();
-	await expect(member.getByTestId('ask-book-dialog')).toContainText('Get it as');
-	await expect(member.getByTestId('ask-book-dialog')).toContainText('Pick as many as you like');
+	const askForm = member.locator('#ask-book-title');
+	await expect(askForm).toBeVisible();
+	await expect(askForm).toContainText('Get it as');
+	await expect(askForm).toContainText('Pick as many as you like');
 	// Ebook is preselected; tick Audiobook as well.
-	await member.getByTestId('ask-book-form-audiobook').click();
+	await member.getByTestId('ask-book-audiobook').click();
 	await member.getByTestId('ask-book-submit').click();
-	await expect(member.getByTestId('ask-book-dialog')).toBeHidden({ timeout: 15_000 });
+	await expect(askForm).toBeHidden({ timeout: 15_000 });
 
 	// 3rd form request (The Orchard Wall ebook) hits weekly limit of 2 with retry date!
 	const memberCall = await api(member);
-	const limitRes = await memberCall('POST', '/asks', { kind: 'book', book_id: 'holyarrs:bk-orchard-wall', book_format: 'ebook' });
+	const limitRes = await memberCall('POST', '/asks', { kind: 'book', id: 'holyarrs:bk-orchard-wall', format: 'ebook' });
 	expect(limitRes.status(), await limitRes.text()).toBe(429);
 	const limitBody = (await limitRes.json()) as { error: string; retry_at?: string };
 	expect(limitBody.error).toContain('2');
@@ -130,7 +131,7 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 
 	const approveRes = await call('POST', `/asks/${audioAsk!.id}/approve`, {});
 	expect(approveRes.status(), await approveRes.text()).toBe(200);
-	const declineRes = await call('POST', `/asks/${ebookAsk!.id}/decline`, { note: 'We already have the hardcover.' });
+	const declineRes = await call('POST', `/asks/${ebookAsk!.id}/turn-down`, { note: 'We already have the hardcover.' });
 	expect(declineRes.status(), await declineRes.text()).toBe(200);
 
 	// Verify Cartographers was added with audiobook Copy ONLY!
@@ -140,9 +141,14 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	const cartoPage = (await (await call('GET', `/titles/${carto!.id}/book`)).json()) as { copies: { format: string }[] };
 	expect(cartoPage.copies.map((c) => c.format)).toEqual(['audiobook']);
 
-	// Member sees the decline note on Requests and on the Library book page sees Audiobook disabled as In library.
+	// Member sees weekly book limit, approved Audiobook form, and the decline note on Declined tab.
 	await member.goto('/requests');
+	// Declining the ebook refunded one slot, leaving 1 of 2 book requests this week.
+	await expect(member.getByTestId('ask-limit')).toContainText('1 book request left this week');
+	await expect(member.getByTestId('ask-book-form')).toContainText('Audiobook');
+	await member.getByRole('button', { name: /Declined/i }).click();
 	await expect(member.locator('body')).toContainText('We already have the hardcover.');
+	await expect(member.getByTestId('ask-book-form')).toContainText('Ebook');
 
 	// Kid account: adult book (The Velvet Tide) hidden in Search, Explore, and refused (403) on details & ask!
 	const kidCall = await api(kid);
@@ -150,7 +156,7 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	expect(kidSearch.books.some((b) => b.title === 'The Velvet Tide')).toBe(false);
 	const kidDetails = await kidCall('GET', '/books/details/bk-velvet-tide');
 	expect(kidDetails.status()).toBe(403);
-	const kidAsk = await kidCall('POST', '/asks', { kind: 'book', book_id: 'holyarrs:bk-velvet-tide', book_format: 'ebook' });
+	const kidAsk = await kidCall('POST', '/asks', { kind: 'book', id: 'holyarrs:bk-velvet-tide', format: 'ebook' });
 	expect(kidAsk.status()).toBe(403);
 
 	// User without Books: Books hidden everywhere (Search, Explore, Calendar, feed, API)!
@@ -158,7 +164,7 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	expect((await nbCall('GET', '/books/search?q=Salt')).status()).toBe(404);
 	expect((await nbCall('GET', '/explore/books')).status()).toBe(404);
 	expect((await nbCall('GET', '/books/details/bk-orchard-wall')).status()).toBe(404);
-	expect((await nbCall('POST', '/asks', { kind: 'book', book_id: 'holyarrs:bk-orchard-wall', book_format: 'ebook' })).status()).toBe(403);
+	expect((await nbCall('POST', '/asks', { kind: 'book', id: 'holyarrs:bk-orchard-wall', format: 'ebook' })).status()).toBe(403);
 	await noBooks.goto('/explore');
 	await expect(noBooks.locator('body')).not.toContainText('Books');
 
@@ -177,16 +183,8 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 	const own = await openOwner(browser, 'desktop', 'dark');
 	const call = await api(own);
 
-	// Clean up The Glass Harbour if present from an earlier run.
-	const existing = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number; name: string }[] };
-	for (const b of existing.titles) {
-		if (b.name === 'The Glass Harbour') {
-			await call('POST', `/titles/${b.id}/delete`, { delete_files: false, apply: true });
-		}
-	}
-
 	const suffix = String(Date.now()).slice(-6);
-	const { page: memberPhone } = await inviteAndSignIn(browser, call, `follower-${suffix}`, { perms: ['ask'] }, 'phone', 'dark');
+	const { page: memberPhone } = await inviteAndSignIn(browser, call, `follower_${suffix}`, { perms: ['ask'] }, 'phone', 'dark');
 
 	try {
 		// Walk F1 part 1: Member follows Tidewater Lamps series on phone (one-click, no manager dialog, adds nothing).
@@ -206,9 +204,11 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 		await expect(own.getByTestId('bookset')).toBeVisible();
 		await own.getByTestId('bookset-follow').click();
 		await expect(own.getByTestId('bookset-follow-dialog')).toBeVisible();
+		await axe(own, 'Author follow dialog, desktop', { include: 'dialog[open]' });
 		await own.getByTestId('follow-save').click();
 		await expect(own.getByTestId('bookset-follow-dialog')).toBeHidden({ timeout: 20_000 });
-		await axe(own, 'Author page after follow, desktop');
+		await expect(own.getByTestId('bookset-follow')).toHaveAttribute('aria-pressed', 'true');
+		await axe(own, 'Author page after follow, desktop', { include: '[data-testid="bookset"]' });
 
 		const booksAfterOwner = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number; name: string }[] };
 		const glass = booksAfterOwner.titles.find((t) => t.name === 'The Glass Harbour');
@@ -243,11 +243,13 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 		expect([200, 202]).toContain(refRes.status());
 
 		await expect.poll(async () => {
-			const detail = (await (await call('GET', `/titles/${glass!.id}/book`)).json()) as { copies: { format: string; state: string }[] };
-			const eb = detail.copies.find((c) => c.format === 'ebook')?.state;
-			const au = detail.copies.find((c) => c.format === 'audiobook')?.state;
+			const title = (await (await call('GET', `/titles/${glass!.id}`)).json()) as { versions: { id: number; book_format?: string }[]; slots: { version_id: number; state: string }[] };
+			const ebVer = title.versions.find((v) => v.book_format === 'ebook')?.id;
+			const auVer = title.versions.find((v) => v.book_format === 'audiobook')?.id;
+			const eb = title.slots.find((s) => s.version_id === ebVer)?.state;
+			const au = title.slots.find((s) => s.version_id === auVer)?.state;
 			return `${eb}:${au}`;
-		}, { timeout: 30_000 }).toMatch(/^(missing|here):soon$/);
+		}, { timeout: 30_000 }).toMatch(/^(wanted|searching|in_library):not_out_yet$/);
 
 		// Member receives exactly 1 message for The Glass Harbour ebook opening.
 		const memberCall = await api(memberPhone);

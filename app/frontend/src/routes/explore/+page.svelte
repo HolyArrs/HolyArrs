@@ -82,7 +82,7 @@
 	const musicOn = $derived(partOn('music'));
 	const musicKept = $derived(!partOff('music'));
 	const booksOn = $derived(!session.held('books') && partOn('books'));
-	const booksKept = $derived(!session.held('books') && !partOff('books'));
+	const booksKept = $derived(!partsNow.answer || (!session.held('books') && !partOff('books')));
 	// Back can restore a shallow address with the tab or genre picked after Explore opened.
 	const here = () => searchAddress(page.url, page.shallow?.url, typeof location === 'undefined' ? undefined : location.href);
 	let type = $state<ExploreType>(parseType(here().searchParams.get('type')));

@@ -44,7 +44,10 @@
 	let kind = $state<'all' | 'movie' | 'show' | 'artist' | 'book'>('all');
 	let limit = $state<AskLimit | null>(null);
 	// One line per kind whose part is on.
-	const onKinds = $derived(limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
+	const onKinds = $derived([
+		...limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false),
+		...(partsNow.answer?.books ? (['books'] as const) : [])
+	]);
 
 	// Asked by: one person's asks (0 is everyone's), for the Inbox filter.
 	let person = $state(0);
@@ -558,7 +561,7 @@
 							{/if}
 						</div>
 						<div class="lines">
-							{#if askCards.what(a)}<p class="line what" data-testid={a.kind === 'artist' ? 'ask-albums' : 'ask-seasons'}>{t('requests.page.askedFor', { what: askCards.what(a) })}</p>{/if}
+							{#if askCards.what(a)}<p class="line what" data-testid={a.kind === 'artist' ? 'ask-albums' : a.kind === 'book' ? 'ask-book-form' : 'ask-seasons'}>{t('requests.page.askedFor', { what: askCards.what(a) })}</p>{/if}
 							<p class="line muted" data-testid="asked-by">
 								<PersonText text={askCards.askedBy(a)} /> · <time datetime={a.asked_at} title={dateTime(a.asked_at)}>{ago(a.asked_at)}</time>
 							</p>
