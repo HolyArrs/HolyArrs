@@ -138,7 +138,10 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				continue
 			}
 			g := dr.SeedGoal
-			sg := sourceSeedGoal(ctx, m.Store.Read(), d)
+			sg, err := sourceSeedGoal(ctx, m.Store.Read(), d)
+			if err != nil {
+				continue // a goal that cannot be read is not "no goal"
+			}
 			if sg != nil {
 				g = *sg
 			}
@@ -257,16 +260,14 @@ func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, indexer bool, j Jo
 	if !checksGoal(dr.Adapter, indexer) {
 		return ""
 	}
-	// Transmission stops at the goal itself but can report it a hair short:
-	// Transmission 3 cuts the ratio to four decimals, and the idle limit (our
-	// time goal) counts from the last data moved, just before seeding began.
-	var ratioShort float64
+	// Transmission's idle limit (our time goal) counts from the last data
+	// moved, just before seeding began, so it can stop a moment short.
 	var timeShort int64
 	if dr.Adapter == "transmission" && clientStopped(dr.Adapter, j) {
-		ratioShort, timeShort = 0.00011, 5
+		timeShort = 5
 	}
 	// A ratio or time of 0 is unknown and never meets a goal.
-	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio-ratioShort {
+	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio {
 		return fmt.Sprintf("it reached the ratio goal of %s", trimFloat(*g.Ratio))
 	}
 	if g.Minutes != nil && *g.Minutes > 0 && j.SeedingTime > 0 && j.SeedingTime >= int64(*g.Minutes)*60-timeShort {

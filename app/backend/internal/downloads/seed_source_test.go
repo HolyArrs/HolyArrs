@@ -292,11 +292,10 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 		{"transmission ratio unknown, time known", "transmission", ratio, Job{Detail: "0", SeedingTime: 600}, false, true},
 		{"transmission paused by hand short", "transmission", ratio, Job{Detail: "0", Ratio: 0.3, SeedingTime: 600}, false, true},
 		{"deluge paused by hand short", "deluge", days, Job{Detail: "Paused", Ratio: 0.3, SeedingTime: 600}, false, true},
-		{"transmission ratio past the allowance", "transmission", ratio, Job{Detail: "0", Ratio: 1.9998}, false, true},
+		{"transmission ratio a hair short", "transmission", ratio, Job{Detail: "0", Ratio: 1.9998}, false, true},
 		{"transmission time short", "transmission", days, Job{Detail: "0", SeedingTime: full - 6}, false, true},
 		{"transmission, nothing seeded yet, time goal", "transmission", days, Job{Detail: "0"}, false, true},
 		{"transmission ratio met", "transmission", ratio, Job{Detail: "0", Ratio: 2}, true, false},
-		{"transmission ratio cut to four decimals", "transmission", ratio, Job{Detail: "0", Ratio: 1.9999}, true, false},
 		{"transmission ratio a hair short, still seeding", "transmission", ratio, Job{Detail: "6", Ratio: 1.9999}, false, false},
 		{"transmission idle limit ends a moment early", "transmission", days, Job{Detail: "0", SeedingTime: full - 5}, true, false},
 		{"transmission time met while seeding", "transmission", days, Job{Detail: "6", SeedingTime: full}, true, false},
@@ -376,6 +375,18 @@ func TestRefusedTorrentWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) 
 		m.cleanSeeded(ctx)
 		if len(eng.removed) != 1 || eng.removed[0] != hash+"|files" {
 			t.Fatalf("%s: removed %v once seeded", c.adapter, eng.removed)
+		}
+	}
+}
+
+// An Indexer's limits that cannot be read are not "no goal": the torrent stays.
+func TestSeedCleanupKeepsWhenTheIndexerGoalCannotBeRead(t *testing.T) {
+	for _, c := range []struct{ adapter, stopped string }{{"qbittorrent", "stoppedUP"}, {"transmission", "0"}, {"deluge", "Paused"}} {
+		w, m, _, eng := seededDownload(t, c.adapter, `{}`, Job{Detail: c.stopped, Ratio: 0.5})
+		w.exec(t, "UPDATE sources SET limits = 'not json'")
+		m.cleanSeeded(context.Background())
+		if len(eng.removed) != 0 {
+			t.Fatalf("%s: removed with the goal unread: %v", c.adapter, eng.removed)
 		}
 	}
 }
