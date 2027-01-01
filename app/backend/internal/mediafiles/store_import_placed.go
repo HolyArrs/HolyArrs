@@ -50,31 +50,9 @@ func SlotsWaiting(ctx context.Context, db *sql.DB, downloadID int64) (bool, erro
 	return ok, err
 }
 
-// SlotHolds lists the downloads a Slot waits on, as SlotsWaiting says of one,
-// and the Slots that are removed.
-func SlotHolds(ctx context.Context, db *sql.DB) (waiting, removed map[int64]bool, err error) {
-	set := func(query string) (map[int64]bool, error) {
-		rows, err := db.QueryContext(ctx, query)
-		if err != nil {
-			return nil, err
-		}
-		defer rows.Close()
-		out := map[int64]bool{}
-		for rows.Next() {
-			var id int64
-			if err := rows.Scan(&id); err != nil {
-				return nil, err
-			}
-			out[id] = true
-		}
-		return out, rows.Err()
-	}
-	if waiting, err = set("SELECT active_download_id FROM slots WHERE active_download_id IS NOT NULL AND state IN ('downloading', 'stalled', 'importing', 'needs_a_decision', 'searching')"); err != nil {
-		return nil, nil, err
-	}
-	removed, err = set("SELECT id FROM slots WHERE state = 'removed'")
-	return waiting, removed, err
-}
+// NoSlotHoldsSQL is a condition on the downloads table: no Slot waits on the
+// download, as for SlotsWaiting, or has it down as stalled.
+const NoSlotHoldsSQL = "NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = downloads.id AND s.state IN ('downloading', 'stalled', 'importing', 'needs_a_decision', 'searching'))"
 
 // SlotsOwed says whether a Slot of the download, in slotIDs, is still wanted
 // and has no file, while no import of this download placed one for it. Its

@@ -181,6 +181,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 		cleanup()
 		return nil, noop, why
 	}
+	markUnpack(ctx, tmp)
 	for i, s := range sets {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {
@@ -236,7 +237,7 @@ func scanUnpacked(tmp string) ([]Candidate, error) {
 	}
 	out := all[:0]
 	for _, c := range all {
-		if filepath.Base(c.Path) != unpackDone {
+		if name := filepath.Base(c.Path); name != unpackDone && name != unpackOwner {
 			out = append(out, c)
 		}
 	}
@@ -340,6 +341,7 @@ func unpackOthers(ctx context.Context, downloadID int64, root string, firsts []s
 		_ = os.RemoveAll(tmp)
 		return nil, noop, why
 	}
+	markUnpack(ctx, tmp)
 	for i, first := range firsts {
 		dest := filepath.Join(tmp, fmt.Sprintf("set%d", i))
 		if err := os.MkdirAll(dest, 0o777); err != nil {
