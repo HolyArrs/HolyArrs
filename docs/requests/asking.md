@@ -37,6 +37,13 @@ A request, by hand or from a Plex or WeTrakr watchlist, leaves out seasons that 
 
 Albums already in the Library cannot be ticked. For an artist already in the Library, ask for missing albums from the artist page.
 
+## Ask for a book
+
+1. Open **Search** and switch to **Books**, or open a book from **Explore**.
+2. Press **Request** and pick **Ebook**, **Audiobook**, or both.
+
+A form already in the Library shows **In library** and cannot be picked again. Each form requested counts as one toward your weekly books limit. If a book already has one form in the Library, you can request the other form from the book's page.
+
 ## From an outside list
 
 An outside list can make requests instead of adding titles to the Library: open **Settings > Lists & Tracking**, change the list and turn on **Make Requests instead**. They are made in the name of the person who last saved the list and follow that person's approval rules. A title the list has already requested, or that someone else asked for, is not requested again, so a declined or removed request stays that way.

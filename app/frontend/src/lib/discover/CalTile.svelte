@@ -34,7 +34,8 @@
 
 	const e = $derived<CalendarEntry>(g.lead);
 	const n = $derived(g.entries.length);
-	const src = $derived(e.kind === 'album' ? (e.poster ?? null) : entryArt(e));
+	const isBook = $derived(e.kind === 'ebook' || e.kind === 'audiobook');
+	const src = $derived(e.kind === 'album' || isBook ? (e.poster ?? null) : entryArt(e));
 	const badges = $derived([chip ? dayChip(g.day, today) : '', groupTag(g)].filter(Boolean));
 	// The time (or Cinema, At home, Out now) first, then each line that has real data.
 	const lines = $derived(cardLines(g, look, today).slice(0, 2));
@@ -62,7 +63,7 @@
 		{#if n > 1}<span class="layer l2" aria-hidden="true"></span><span class="layer l1" aria-hidden="true"></span>{/if}
 		<a class="art" href={page} onclick={show} aria-haspopup="dialog" aria-label={[entryTitle(e), groupTag(g), season?.words, ...lines].filter(Boolean).join(', ')}>
 			{#if src && !failed}
-				<img class="bg" src={sized(src, e.kind === 'album' ? 'poster' : 'backdrop', 400)} alt="" loading="lazy" decoding="async" onerror={() => (failed = true)} />
+				<img class="bg" src={sized(src, e.kind === 'album' || isBook ? 'poster' : 'backdrop', 400)} alt="" loading="lazy" decoding="async" onerror={() => (failed = true)} />
 			{:else}
 				<ArtPlaceholder name={entryTitle(e)} shape="wide" />
 			{/if}

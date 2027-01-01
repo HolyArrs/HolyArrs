@@ -66,9 +66,10 @@
 	// The two caption lines under every card and row (?movie=1-6, ?music=1-5, ?channels=all|known).
 	let look = $state<CaptionLook>({ ...DEFAULT_LOOK, region: 'global' });
 
-	// Music turned off while picked falls back to All.
+	// Music or Books turned off while picked falls back to All.
 	$effect(() => {
 		if (which === 'music' && partOff('music')) which = 'all';
+		if (which === 'books' && (session.held('books') || partOff('books'))) which = 'all';
 	});
 	const firstDay = $derived(ymd(start));
 	const lastDay = $derived(ymd(end));
@@ -426,7 +427,8 @@
 			{ value: 'all', label: t('discover.calendar.all') },
 			{ value: 'movies', label: t('discover.calendar.movies') },
 			{ value: 'shows', label: t('discover.calendar.tvShows') },
-			...(partOn('music') ? [{ value: 'music', label: t('discover.calendar.music') }] : [])
+			...(partOn('music') ? [{ value: 'music', label: t('discover.calendar.music') }] : []),
+			...(!session.held('books') && partOn('books') ? [{ value: 'books', label: t('discover.calendar.books') }] : [])
 		]}
 	/>
 {/snippet}

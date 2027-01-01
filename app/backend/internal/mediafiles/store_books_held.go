@@ -2,15 +2,15 @@ package mediafiles
 
 import (
 	"context"
-
 	"database/sql"
 	"errors"
+	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
-	"strings"
 )
 
 // While the books switch is off the rows of books stay as they are and
@@ -292,6 +292,128 @@ func BookAlreadyOrSkipped(ctx context.Context, db database.Querier, bookID strin
 		(SELECT count(*) FROM never_add WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?)`,
 		bookID, bookID).Scan(&n)
 	return n > 0, err
+}
+
+// BookCalendarRow is one Version of a Library book with the fields needed to
+// place its ebook or audiobook release day on the Calendar.
+type BookCalendarRow struct {
+	Title        Title
+	Version      Version
+	SlotState    string
+	ItemAirDate  *time.Time
+	Editions     []BookEdition
+	Authors      []string
+}
+
+// BookCalendarRows loads active Library books with their Versions, book item
+// dates, Slot states, editions and author names.
+func BookCalendarRows(ctx context.Context, db database.Lister) ([]BookCalendarRow, error) {
+	if !startup.FeatureOn(startup.Books) {
+		return nil, nil
+	}
+	ts, err := database.Select[Title](ctx, db, "titles", "kind = 'book' AND state != 'removed' ORDER BY sort_name, id")
+	if err != nil || len(ts) == 0 {
+		return nil, err
+	}
+	sel := SelectTitleIDs(ts)
+	verMap := map[int64][]Version{}
+	allVers, err := database.Select[Version](ctx, db, "versions", "book_format IN ('ebook', 'audiobook') AND title_id IN (SELECT id FROM titles WHERE kind = 'book' AND state != 'removed') ORDER BY title_id, is_main DESC, id")
+	if err != nil {
+		return nil, err
+	}
+	for _, v := range allVers {
+		verMap[v.TitleID] = append(verMap[v.TitleID], v)
+	}
+	infos, err := BooksOf(ctx, db, sel, verMap)
+	if err != nil {
+		return nil, err
+	}
+	var out []BookCalendarRow
+	for _, t := range ts {
+		vs := verMap[t.ID]
+		if len(vs) == 0 {
+			continue
+		}
+		editions, err := BookEditions(ctx, db, t.ID)
+		if err != nil {
+			return nil, err
+		}
+		items, err := database.Select[Item](ctx, db, "items", "title_id = ? AND kind = 'book' ORDER BY id LIMIT 1", t.ID)
+		if err != nil {
+			return nil, err
+		}
+		var air *time.Time
+		slotStates := map[int64]string{}
+		if len(items) > 0 {
+			air = items[0].AirDate
+			sRows, err := db.QueryContext(ctx, `SELECT s.version_id,
+				CASE WHEN s.state IN ('in_library', 'better_wanted') AND EXISTS (SELECT 1 FROM files mf WHERE mf.id = s.file_id AND mf.state = 'missing') THEN 'wanted' ELSE s.state END
+				FROM slots s WHERE s.item_id = ? AND s.state != 'removed'`, items[0].ID)
+			if err != nil {
+				return nil, err
+			}
+			for sRows.Next() {
+				var vid int64
+				var st string
+				if err := sRows.Scan(&vid, &st); err != nil {
+					_ = sRows.Close()
+					return nil, err
+				}
+				slotStates[vid] = st
+			}
+			if err := sRows.Close(); err != nil {
+				return nil, err
+			}
+			if err := sRows.Err(); err != nil {
+				return nil, err
+			}
+		}
+		var authors []string
+		if info := infos[t.ID]; info != nil {
+			for _, a := range info.Authors {
+				authors = append(authors, a.Name)
+			}
+		}
+		for _, v := range vs {
+			out = append(out, BookCalendarRow{
+				Title:       t,
+				Version:     v,
+				SlotState:   slotStates[v.ID],
+				ItemAirDate: air,
+				Editions:    editions,
+				Authors:     authors,
+			})
+		}
+	}
+	return out, nil
+}
+
+// BookFollowKeys are the canonical metadata ids of a Library book, its authors
+// and its series, used to match author/series follows on Calendar rows.
+type BookFollowKeys struct {
+	BookID  string
+	Authors []string
+	Series  []string
+}
+
+// BookTitleFollowKeys reads canonical book, author and series source_ids for a
+// set of Library book title ids.
+func BookTitleFollowKeys(ctx context.Context, db *sql.DB, titleIDs []int64) (map[int64]BookFollowKeys, error) {
+	out := map[int64]BookFollowKeys{}
+	for _, tid := range titleIDs {
+		if _, done := out[tid]; done || tid <= 0 {
+			continue
+		}
+		bid, _, authors, series, err := BookTitleSourceIDs(ctx, db, tid)
+		if err != nil {
+			if errors.Is(err, database.ErrNotFound) {
+				continue
+			}
+			return nil, err
+		}
+		out[tid] = BookFollowKeys{BookID: bid, Authors: authors, Series: series}
+	}
+	return out, nil
 }
 
 func containsString(list []string, v string) bool {

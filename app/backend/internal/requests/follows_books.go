@@ -528,6 +528,52 @@ func (s *Service) TellBookGateOpened(ctx context.Context, titleID int64, format 
 	s.send(ctx, m)
 }
 
+// BookFollowsForCalendar reads a viewer's unowned book follows and author/series
+// follows so Calendar can count them toward my_follows and mark matching Library
+// books as followed.
+func BookFollowsForCalendar(ctx context.Context, db database.Lister, userID int64) (count int, books, authors, series map[string]bool, err error) {
+	books = map[string]bool{}
+	authors = map[string]bool{}
+	series = map[string]bool{}
+	if !startup.FeatureOn(startup.Books) {
+		return 0, books, authors, series, nil
+	}
+	bRows, err := db.QueryContext(ctx, myBookFollowsSQL, userID)
+	if err != nil {
+		return 0, nil, nil, nil, err
+	}
+	for bRows.Next() {
+		var bid, name, at string
+		if err := bRows.Scan(&bid, &name, &at); err != nil {
+			_ = bRows.Close()
+			return 0, nil, nil, nil, err
+		}
+		if bid != "" {
+			books[bid] = true
+			count++
+		}
+	}
+	if err := bRows.Close(); err != nil {
+		return 0, nil, nil, nil, err
+	}
+	if err := bRows.Err(); err != nil {
+		return 0, nil, nil, nil, err
+	}
+	sets, err := BookSetFollowsOfUser(ctx, db, userID)
+	if err != nil {
+		return 0, nil, nil, nil, err
+	}
+	for _, sf := range sets {
+		count++
+		if sf.Kind == "author" {
+			authors[sf.SourceID] = true
+		} else if sf.Kind == "series" {
+			series[sf.SourceID] = true
+		}
+	}
+	return count, books, authors, series, nil
+}
+
 // BookSetFollowsOfUser lists a user's followed book authors and book series.
 func BookSetFollowsOfUser(ctx context.Context, db database.Lister, userID int64) ([]BookSetFollow, error) {
 	if !startup.FeatureOn(startup.Books) {

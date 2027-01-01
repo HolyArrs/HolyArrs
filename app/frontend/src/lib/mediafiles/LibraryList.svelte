@@ -483,7 +483,7 @@
 												{#if rowCut}<span></span>{/if}
 												<span class="acts">
 													{#if canManage && !selecting}
-														{#if t.kind !== 'book'}<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />{/if}
+														<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 														<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 														<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 													{/if}
@@ -530,7 +530,7 @@
 											{/if}
 											<span class="acts">
 												{#if canManage && !selecting}
-													{#if t.kind !== 'book'}<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />{/if}
+													<IconButton icon="search" size="sm" tipSide="below-end" label={tr('mediafiles.poster.searchFor', { title: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => searchTitles([t.id])} />
 													<IconButton icon="refresh" size="sm" tipSide="below-end" label={tr('mediafiles.list.refresh', { name: t.name })} tabindex={ri === active ? 0 : -1} onclick={() => refreshTitle(t)} />
 													<IconButton icon="tools" size="sm" tipSide="below-end" label={tr('mediafiles.list.edit', { name: t.name })} tabindex={ri === active ? 0 : -1} href={titleLink(t)} />
 												{/if}

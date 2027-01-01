@@ -6,19 +6,22 @@ import (
 	"strings"
 )
 
-// BetterWanted lists the episodes (kind "show", item ids) or movies (kind
-// "movie", title ids) whose main-Version Slot holds a file a better copy
-// is still wanted for, of titles kept up to date or not as kept says.
+// BetterWanted lists the episodes (kind "show", item ids), movies (kind
+// "movie", title ids) or books (kind "book", title ids) whose Slot holds a
+// file a better copy is still wanted for, of titles kept up to date or not as
+// kept says.
 func BetterWanted(ctx context.Context, db *sql.DB, kind string, kept bool) ([]int64, error) {
-	col, order := "i.id", "t.sort_name, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id"
+	col, order, mainOnly := "i.id", "t.sort_name, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id", " AND v.is_main = 1"
 	if kind == "movie" {
 		col, order = "t.id", "t.sort_name, t.id"
+	} else if kind == "book" {
+		col, order, mainOnly = "t.id", "t.sort_name, t.id", ""
 	}
 	keep := 0
 	if kept {
 		keep = 1
 	}
-	return int64s(db.QueryContext(ctx, `SELECT `+col+` FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1
+	return int64s(db.QueryContext(ctx, `SELECT `+col+` FROM slots s JOIN versions v ON v.id = s.version_id`+mainOnly+`
 		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
 		WHERE s.state = 'better_wanted' AND t.kind = ? AND t.state != 'removed' AND t.keep_up_to_date = ?
 		GROUP BY `+col+` ORDER BY `+order, kind, keep))

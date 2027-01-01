@@ -27,7 +27,7 @@
 
 	const weeks = $derived(monthGrid(year, month, entries, today));
 	const name = $derived(new Date(year, month, 1).toLocaleDateString(appLocale(), { month: 'long', year: 'numeric' }));
-	const markName = $derived<Record<DayMark, string>>({ cinema: t('discover.calendarGroups.cinemas'), digital: t('discover.calendarGroups.digital'), physical: t('discover.calendarGroups.disc'), episode: t('discover.calendar.tvShows'), album: t('discover.calendar.music') });
+	const markName = $derived<Record<DayMark, string>>({ cinema: t('discover.calendarGroups.cinemas'), digital: t('discover.calendarGroups.digital'), physical: t('discover.calendarGroups.disc'), episode: t('discover.calendar.tvShows'), album: t('discover.calendar.music'), ebook: t('discover.calendar.ebook'), audiobook: t('discover.calendar.audiobook') });
 	// The key lists only the colours on screen.
 	const key = $derived(dayMarks(weeks.flat().flatMap((d) => d.items)));
 	const heads = $derived(Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(appLocale(), { weekday: 'narrow' })));
@@ -87,7 +87,7 @@
 	.dot.digital { background: var(--wait); }
 	.dot.physical { background: var(--ok); }
 	.dot.episode { background: var(--info); }
-	.dot.album { background: var(--text-muted); }
+	.dot.album, .dot.ebook, .dot.audiobook { background: var(--text-muted); }
 	.key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font: var(--t-caption); }
 	.key li { display: flex; align-items: center; gap: 4px; }
 	.key .dot { width: 6px; height: 6px; }

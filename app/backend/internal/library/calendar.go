@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // CalendarEntry is one release date of a movie in the Library, or one
@@ -78,6 +78,11 @@ type CalendarEntry struct {
 	Nth       int `json:"nth,omitempty"`
 	// ArtistMBID lets the API add the artist's genres it already knows.
 	ArtistMBID string `json:"-"`
+	// A book: ebook or audiobook on its own release day, with its metadata id,
+	// Version id and cover author names.
+	BookID    string   `json:"book_id,omitempty"`
+	VersionID int64    `json:"version_id,omitempty"`
+	Authors   []string `json:"authors,omitempty"`
 }
 
 // maxCalendarCast is how many top-billed names a movie's date carries.
@@ -214,19 +219,20 @@ const (
 	CalendarMovies = "movies"
 	CalendarShows  = "shows"
 	CalendarMusic  = "music"
+	CalendarBooks  = "books"
 )
 
 // Calendar lists the cinema, digital and physical dates in [from, to) of
-// movies in the Library, the episodes of its shows airing then and the
-// release days of its artists' albums, by date, then cinema, digital,
-// physical, episode, album. titles narrows it to movies, shows or music
-// ("" or all: every one).
+// movies in the Library, the episodes of its shows airing then, the release
+// days of its artists' albums and (when books is on) the ebook and audiobook
+// release days of its books. titles narrows it to movies, shows, music or
+// books ("" or all: every one).
 func Calendar(ctx context.Context, db Reader, from, to time.Time, titles ...string) ([]CalendarEntry, error) {
 	which := CalendarAll
 	if len(titles) > 0 && titles[0] != "" {
 		which = titles[0]
 	}
-	order := map[string]int{"cinema": 0, "digital": 1, "physical": 2, "episode": 3, "album": 4}
+	order := map[string]int{"cinema": 0, "digital": 1, "physical": 2, "episode": 3, "album": 4, "ebook": 5, "audiobook": 6}
 	out := []CalendarEntry{}
 	if which == CalendarAll || which == CalendarShows {
 		eps, err := CalendarEpisodes(ctx, db, from, to)
@@ -242,7 +248,14 @@ func Calendar(ctx context.Context, db Reader, from, to time.Time, titles ...stri
 		}
 		out = append(out, als...)
 	}
-	if which == CalendarShows || which == CalendarMusic {
+	if (which == CalendarAll || which == CalendarBooks) && startup.FeatureOn(startup.Books) {
+		bks, err := calendarBooks(ctx, db, from, to)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, bks...)
+	}
+	if which == CalendarShows || which == CalendarMusic || which == CalendarBooks {
 		sortEntries(out, order)
 		return out, nil
 	}

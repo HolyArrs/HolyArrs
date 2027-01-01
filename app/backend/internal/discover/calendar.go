@@ -11,12 +11,14 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 )
 
 // viewer is the signed-in person's id (1, the owner, when none: as api).
@@ -112,21 +114,28 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 	}
 	es = h.calendarPartsOn(es)
 	if max := h.KidMax(r); max.Limited() {
-		ids := make([]int64, len(es))
-		for i, e := range es {
-			ids[i] = e.TitleID
+		if max.Hides("book") {
+			es = slices.DeleteFunc(es, func(e library.CalendarEntry) bool {
+				return e.Kind == "ebook" || e.Kind == "audiobook"
+			})
 		}
-		ok, err := h.AllowedTitleIDs(r.Context(), max, ids)
-		if err != nil {
-			return nil, 0, 0, err
-		}
-		kept := []library.CalendarEntry{}
-		for _, e := range es {
-			if ok[e.TitleID] {
-				kept = append(kept, e)
+		if h.AllowedTitleIDs != nil {
+			ids := make([]int64, len(es))
+			for i, e := range es {
+				ids[i] = e.TitleID
 			}
+			ok, err := h.AllowedTitleIDs(r.Context(), max, ids)
+			if err != nil {
+				return nil, 0, 0, err
+			}
+			kept := []library.CalendarEntry{}
+			for _, e := range es {
+				if ok[e.TitleID] {
+					kept = append(kept, e)
+				}
+			}
+			es = kept
 		}
-		es = kept
 	}
 	for i := range es {
 		if es[i].Poster != "" {
@@ -252,7 +261,7 @@ func (h *Handlers) calendarArt(r *http.Request, rows []calendarRow) {
 	ids := map[int64]string{}
 	var args []any
 	for _, e := range rows {
-		if e.Kind != "album" {
+		if e.Kind != "album" && e.Kind != "ebook" && e.Kind != "audiobook" {
 			if _, ok := ids[e.TitleID]; !ok {
 				ids[e.TitleID] = ""
 				args = append(args, e.TitleID)
@@ -279,20 +288,26 @@ func (h *Handlers) calendarArt(r *http.Request, rows []calendarRow) {
 		}
 		_ = q.Close()
 	}
+	for i := range rows {
+		e := &rows[i]
+		if e.Kind == "album" && e.ArtistMBID != "" {
+			e.Banner = music.ArtPrefix + "wide/" + e.ArtistMBID
+			e.Logo = music.ArtPrefix + "logo/" + e.ArtistMBID
+		}
+	}
 	var keys [][2]string
 	for _, k := range ids {
 		if kind, id, ok := strings.Cut(k, ":"); ok && id != "" && (kind == "movie" || kind == "show") {
 			keys = append(keys, [2]string{kind, id})
 		}
 	}
+	if len(keys) == 0 || h.ReadCardArt == nil {
+		return
+	}
 	got := h.ReadCardArt(r.Context(), keys, lang)
 	for i := range rows {
 		e := &rows[i]
-		if e.Kind == "album" {
-			if e.ArtistMBID != "" {
-				e.Banner = music.ArtPrefix + "wide/" + e.ArtistMBID
-				e.Logo = music.ArtPrefix + "logo/" + e.ArtistMBID
-			}
+		if e.Kind == "ebook" || e.Kind == "audiobook" || e.Kind == "album" {
 			continue
 		}
 		kind, id, _ := strings.Cut(ids[e.TitleID], ":")
@@ -334,6 +349,11 @@ func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEnt
 		return nil, 0, 0, err
 	}
 	mine += waiting
+	bfCount, bfBooks, bfAuthors, bfSeries, err := requests.BookFollowsForCalendar(ctx, db, me)
+	if err != nil {
+		return nil, 0, 0, err
+	}
+	mine += bfCount
 	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM users WHERE state = 'active'").Scan(&people); err != nil {
 		return nil, 0, 0, err
 	}
@@ -381,10 +401,35 @@ func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEnt
 			return nil, 0, 0, err
 		}
 	}
+	var bookTitleIDs []int64
+	for _, e := range es {
+		if e.TitleID > 0 && (e.Kind == "ebook" || e.Kind == "audiobook") {
+			bookTitleIDs = append(bookTitleIDs, e.TitleID)
+		}
+	}
+	bookKeys, _ := mediafiles.BookTitleFollowKeys(ctx, db, bookTitleIDs)
 	out := make([]calendarRow, len(es))
 	for i, e := range es {
 		w := by[e.TitleID]
-		out[i] = calendarRow{CalendarEntry: e, Following: w.me, Followers: w.seen}
+		following := w.me
+		if !following && (e.Kind == "ebook" || e.Kind == "audiobook") {
+			if k, ok := bookKeys[e.TitleID]; ok {
+				if bfBooks[k.BookID] {
+					following = true
+				}
+				for _, a := range k.Authors {
+					if bfAuthors[a] {
+						following = true
+					}
+				}
+				for _, s := range k.Series {
+					if bfSeries[s] {
+						following = true
+					}
+				}
+			}
+		}
+		out[i] = calendarRow{CalendarEntry: e, Following: following, Followers: w.seen}
 	}
 	return out, mine, people, nil
 }
@@ -399,6 +444,11 @@ func (h *Handlers) calendarKindOn(kind string) bool {
 		title = "show"
 	case "album":
 		title = "artist"
+	case "ebook", "audiobook":
+		if !startup.FeatureOn(startup.Books) {
+			return false
+		}
+		title = "book"
 	}
 	p, ok := parts.ForTitleKind(title)
 	if !ok || h.PartOn == nil || h.PartOn(p) {

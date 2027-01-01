@@ -59,8 +59,11 @@ export interface CalendarEntry {
 	title_id: number;
 	name: string;
 	year?: number;
-	kind: 'cinema' | 'digital' | 'physical' | 'episode' | 'album';
+	kind: 'cinema' | 'digital' | 'physical' | 'episode' | 'album' | 'ebook' | 'audiobook';
 	date: string;
+	book_id?: string;
+	version_id?: number;
+	authors?: string[];
 	part_id?: number;
 	album?: string;
 	album_type?: string;

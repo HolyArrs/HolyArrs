@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -185,7 +186,8 @@ func (f missingFilter) from() string {
 		AND (t.kind = 'movie' OR (? AND t.kind = 'show' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
 			AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND (p.keep_up_to_date = 1 OR s.keep_up_to_date = 1) AND p.dropped_at IS NULL)))
 			OR (? AND t.kind = 'artist' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet' AND i.dropped_at IS NULL
-			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL)))`
+			AND EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1 AND p.included = 1 AND p.dropped_at IS NULL))
+			OR (? AND t.kind = 'book' AND t.keep_up_to_date = 1 AND s.state != 'not_out_yet'))`
 }
 
 // limitHeld adds the Slots of the states asked for that wait only for a Source's
@@ -208,7 +210,7 @@ func (f missingFilter) args(shows, music bool) []any {
 	for _, st := range f.States {
 		a = append(a, st)
 	}
-	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, f.Folder, f.Folder, shows, music)
+	return append(a, f.Only, f.Only, f.TitleID, f.TitleID, f.Folder, f.Folder, shows, music, startup.FeatureOn(startup.Books))
 }
 
 // askedTitle is a Title with an approved ask and how many Slots a search of it can queue.
