@@ -176,7 +176,7 @@
 		busy = 'takeoff';
 		try {
 			const r = await api.post<{ unmatched: number }>(`/titles/${titleId}/leftovers/unmatch`, { file_ids: [file.ID] });
-			if (!r.unmatched) throw new Error();
+			if (!r.unmatched) throw new Error(t('shows.sheet.takeOffBusy'));
 			open = false;
 			toasts.push(t('shows.sheet.tookOff'), 'ok');
 			ontakeoff?.();

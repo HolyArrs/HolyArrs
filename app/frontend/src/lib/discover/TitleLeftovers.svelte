@@ -131,7 +131,8 @@
 		const x = o;
 		if (!x) return;
 		try {
-			await api.post(`/titles/${x.id}/leftovers/unmatch`, { file_ids: ids });
+			const r = await api.post<{ unmatched: number }>(`/titles/${x.id}/leftovers/unmatch`, { file_ids: ids });
+			if (!r.unmatched) toasts.push(t('discover.leftovers.undoFailed'), 'fail', { body: t('discover.leftovers.undoBusy') });
 			await Promise.all([load(x.id), own.loadOwned(x.id, true)]);
 			episodes = [];
 		} catch (e) {

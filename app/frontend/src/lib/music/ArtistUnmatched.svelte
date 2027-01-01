@@ -95,7 +95,8 @@
 
 	async function undo(fileId: number) {
 		try {
-			await api.post(`/titles/${titleId}/leftovers/unmatch`, { file_ids: [fileId] });
+			const r = await api.post<{ unmatched: number }>(`/titles/${titleId}/leftovers/unmatch`, { file_ids: [fileId] });
+			if (!r.unmatched) toasts.push(t('discover.leftovers.undoFailed'), 'fail', { body: t('discover.leftovers.undoBusy') });
 			await refresh();
 		} catch (e) {
 			toasts.push(t('discover.leftovers.matchFailed'), 'fail', { body: message(e) });
