@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"io/fs"
 	"log"
 	"os"
 	"path/filepath"
@@ -38,11 +39,9 @@ func (im *Importer) sweepUnpacks(ctx context.Context) error {
 	later := map[int64]bool{} // not looked at or not removed: tried again
 	for root, names := range want {
 		ents, err := os.ReadDir(root)
-		if err != nil { // a share that is away may come back
-			for _, id := range names {
-				later[id] = true
-			}
-		}
+		// A folder that is gone holds no unpack; one of a share that is away is
+		// looked at again after the next start.
+		failed := mayReadLater(err)
 		for _, e := range ents {
 			// A link is never a folder here, so nothing is reached through one.
 			if !e.IsDir() {
@@ -53,11 +52,17 @@ func (im *Importer) sweepUnpacks(ctx context.Context) error {
 				found[p] = id
 				continue
 			}
-			inside, _ := os.ReadDir(p)
+			inside, err := os.ReadDir(p)
+			failed = failed || mayReadLater(err)
 			for _, in := range inside {
 				if id, ok := names[in.Name()]; ok && in.IsDir() {
 					found[filepath.Join(p, in.Name())] = id
 				}
+			}
+		}
+		if failed {
+			for _, id := range names {
+				later[id] = true
 			}
 		}
 	}
@@ -96,6 +101,12 @@ func (im *Importer) sweepUnpacks(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+// mayReadLater says whether a folder could not be read but may be another time.
+// One HolyArrs may never open (lost+found) is not that.
+func mayReadLater(err error) bool {
+	return err != nil && !errors.Is(err, fs.ErrNotExist) && !errors.Is(err, fs.ErrPermission)
 }
 
 // unneededUnpacks lists the downloads whose unpack nothing needs, each with our

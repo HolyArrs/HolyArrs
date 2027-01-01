@@ -158,19 +158,6 @@ func TestSweepUnpacksWaitsForUnpackAndFileWork(t *testing.T) {
 	}
 }
 
-func TestSweepUnpacksLooksAgainForAFolderThatWasAway(t *testing.T) {
-	w := ended(t, "cleaned")
-	away := filepath.Join(w.dl, "share")
-	sweepExec(t, w, `UPDATE downloads SET save_path = ? WHERE id = ?`, away, w.dlID)
-	im := &Importer{Store: w.s}
-	sweep(t, im)
-	p := keptUnpack(t, away, w.dlID)
-	sweep(t, im)
-	if exists(p) {
-		t.Fatal("never looked at again")
-	}
-}
-
 func TestSweepUnpacksLeavesLinkPairs(t *testing.T) {
 	w := ended(t, "cleaned")
 	sweepExec(t, w, `UPDATE downloaders SET path_map = ?`, `[{"theirs":"/x","ours":"/y","link":true}]`)
