@@ -1,6 +1,7 @@
 package arrapi
 
 import (
+	"slices"
 	"testing"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -60,5 +61,37 @@ func TestSeedFieldsReadBack(t *testing.T) {
 	}
 	if !sameSeedGoal(nil, nil) || sameSeedGoal(g, nil) || !sameSeedGoal(g, &domain.SourceSeedGoal{Ratio: &r, Minutes: &m}) {
 		t.Fatal("sameSeedGoal")
+	}
+}
+
+// Prowlarr's push carries its own categories and seed goal; the categories a
+// person added to the Source stay.
+func TestPushKeepsMoreCategories(t *testing.T) {
+	more := &domain.SourceMoreCategories{Movie: []int{5070}}
+	src := domain.Source{Format: "torznab", Categories: map[string][]int{"movie": {2000}}, Limits: domain.SourceLimits{MoreCategories: more}}
+	in := (&handler{side: "radarr"}).shared(src, push{format: "torznab", protocol: "torrent", url: "http://prowlarr:9696/1/api", cats: []int{2000, 2040}}, "Lab")
+	if in.Limits == nil || in.Limits.MoreCategories != more {
+		t.Fatalf("limits %+v", in.Limits)
+	}
+	if !slices.Equal(in.Categories["movie"], []int{2000, 2040}) {
+		t.Fatalf("categories %v", in.Categories)
+	}
+
+	// Only Sonarr sends this site: Movies stays as long as it is ticked and has
+	// numbers of its own.
+	p := push{format: "torznab", protocol: "torrent", url: "http://prowlarr:9696/1/api", cats: []int{5000}}
+	for _, c := range []struct {
+		kinds []string
+		more  *domain.SourceMoreCategories
+		want  []string
+	}{
+		{[]string{"tv", "movie"}, more, []string{"movie", "tv"}},
+		{[]string{"tv"}, more, []string{"tv"}},
+		{[]string{"tv", "movie"}, nil, []string{"tv"}},
+	} {
+		src := domain.Source{Format: "torznab", Kinds: c.kinds, Limits: domain.SourceLimits{MoreCategories: c.more}}
+		if in := (&handler{side: "sonarr"}).shared(src, p, "Lab"); !slices.Equal(in.Kinds, c.want) {
+			t.Errorf("%v with %+v: kinds %v, want %v", c.kinds, c.more, in.Kinds, c.want)
+		}
 	}
 }

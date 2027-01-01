@@ -99,10 +99,7 @@ func checkOne(ctx context.Context, h *Handlers, sec SecretReader, src domain.Sou
 	if err == nil {
 		cfg.Timeout = 20 * time.Second
 		key := map[string]string{"movie": "movie", "show": "tv", "music": "music"}[kind]
-		cats := src.Categories[key]
-		if len(cats) == 0 {
-			cats = DefaultCategories[key]
-		}
+		cats := categoriesOf(src, key)
 		qq := Query{Title: q, Categories: cats, TV: kind == "show"}
 		if kind == "music" {
 			qq = Query{Music: true, Artist: q, Categories: cats}

@@ -331,10 +331,7 @@ func handlesMusic(src domain.Source) bool {
 
 // musicCategories returns the Source's music categories, or the standard ones.
 func musicCategories(src domain.Source) []int {
-	if c := src.Categories["music"]; len(c) > 0 {
-		return c
-	}
-	return DefaultCategories["music"]
+	return categoriesOf(src, "music")
 }
 
 // labels names the album for each Slot that is part of it, for messages.

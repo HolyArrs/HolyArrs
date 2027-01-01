@@ -39,6 +39,9 @@ export interface SourceForm {
 	seed_hours: number | '' | null;
 	pack_hours: number | '' | null;
 	pack_ratio: number | '' | null;
+	// more_movie, more_tv: category numbers asked for on top of the site's own, as typed ("5070, 100012").
+	more_movie: string;
+	more_tv: string;
 	allow_local_network: boolean;
 	proxy: string;
 	proxy_password: string;
@@ -118,6 +121,8 @@ export function emptyForm(): SourceForm {
 		seed_hours: '',
 		pack_hours: '',
 		pack_ratio: '',
+		more_movie: '',
+		more_tv: '',
 		allow_local_network: false,
 		proxy: '',
 		proxy_password: '',
@@ -161,6 +166,8 @@ export function formFrom(s: SourceView): SourceForm {
 		seed_hours: hoursOf(s.limits?.seed_goal?.minutes),
 		pack_hours: hoursOf(s.limits?.seed_goal?.pack_minutes),
 		pack_ratio: s.limits?.seed_goal?.pack_ratio ?? '',
+		more_movie: (s.limits?.more_categories?.movie ?? []).join(', '),
+		more_tv: (s.limits?.more_categories?.tv ?? []).join(', '),
 		allow_local_network: s.allow_local_network,
 		proxy: s.proxy,
 		proxy_password: s.proxy_password,
@@ -286,6 +293,22 @@ function codeList(v: string): string[] {
 		.filter(Boolean);
 }
 
+// takesCategories says the Source is asked by category number: a Torznab or Newznab feed typed by address.
+export const takesCategories = (f: Pick<SourceForm, 'format'>) => f.format === 'torznab' || f.format === 'newznab';
+
+const typedCategories = (v: string) => v.split(/[\s,;]+/).filter(Boolean);
+
+// categoriesFit says whether both typed lists are ones the server takes: up to 50 numbers from 1 to 999999.
+export function categoriesFit(f: Pick<SourceForm, 'format' | 'more_movie' | 'more_tv'>): boolean {
+	return !takesCategories(f) || [f.more_movie, f.more_tv].map(typedCategories).every((l) => l.length <= 50 && l.every((c) => /^\d{1,6}$/.test(c) && Number(c) > 0));
+}
+
+// moreCategoriesOf is the typed lists by kind; an empty one clears what is stored.
+function moreCategoriesOf(f: SourceForm): Record<string, number[]> {
+	const lists = Object.entries({ movie: f.more_movie, tv: f.more_tv }).map(([k, v]) => [k, typedCategories(v).map(Number)] as const);
+	return Object.fromEntries(lists.filter(([, l]) => l.length > 0));
+}
+
 // keySiteOf is the list's entry whose words for the key the form shows: the site picked now, or the one a saved Source was added as.
 export const keySiteOf = (f: Pick<SourceForm, 'format' | 'site' | 'named_site'>) => siteByID(f.named_site || (f.format === 'site' ? f.site : ''));
 
@@ -321,7 +344,8 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
 			...(freeleechKnown(f) && f.freeleech_only ? { freeleech_only: true } : {}),
-			seed_goal: (f.format === 'site' ? siteProtocol(f.site) : f.protocol) === 'torrent' ? seedGoalOf(f) : {}
+			seed_goal: (f.format === 'site' ? siteProtocol(f.site) : f.protocol) === 'torrent' ? seedGoalOf(f) : {},
+			...(takesCategories(f) ? { more_categories: moreCategoriesOf(f) } : {})
 		},
 		allow_local_network: f.allow_local_network,
 		proxy: f.proxy.trim(),

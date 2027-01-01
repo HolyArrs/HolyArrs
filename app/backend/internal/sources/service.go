@@ -666,6 +666,9 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		if l.SeedGoal != nil && src.Protocol != "torrent" {
 			return "", "", ErrSeedGoal
 		}
+		if err := setMoreCategories(&l, src); err != nil {
+			return "", "", err
+		}
 		l.FreeleechOnly = l.FreeleechOnly && src.Protocol == "torrent"
 		src.Limits = l
 	}
