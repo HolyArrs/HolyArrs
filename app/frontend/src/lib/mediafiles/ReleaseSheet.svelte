@@ -429,7 +429,7 @@
 	.rs-verdict { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
 	.rs-verdict.fail { color: var(--fail-text); background: color-mix(in srgb, var(--fail) 12%, transparent); }
 	.rs-verdict.wait { color: var(--wait-text); background: color-mix(in srgb, var(--wait) 14%, transparent); }
-	.rs-verdict.red { color: #fff; background: var(--accent-fill); }
+	.rs-verdict.red { color: var(--text-on-red, #fff); background: var(--accent-fill); }
 	.rs-link { color: inherit; text-decoration: none; }
 	.rs-link :global(svg) { display: inline-block; vertical-align: -1px; margin-inline-start: 4px; opacity: 0.55; }
 	.rs-link:hover { text-decoration: underline; text-underline-offset: 3px; }

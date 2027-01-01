@@ -68,7 +68,7 @@
 		display: inline-flex; align-items: center;
 		border-radius: calc(2px * var(--radius-scale, 1)) calc(2px * var(--radius-scale, 1)) 0 0;
 		background: var(--accent-fill);
-		color: var(--accent-ink, #fff);
+		color: var(--text-on-red, #fff);
 		font: 700 11px/1 var(--font-ui);
 		letter-spacing: 0.015em;
 		white-space: nowrap; overflow: hidden; text-overflow: ellipsis;

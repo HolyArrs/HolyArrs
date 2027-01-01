@@ -760,7 +760,7 @@
 	.pick[aria-pressed='true'] { background: rgb(0 0 0 / 30%); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--text) 35%, transparent); }
 	.pick:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.pick-dot { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: rgb(0 0 0 / 35%); color: #fff; }
-	.pick[aria-pressed='true'] .pick-dot { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink, #fff); animation: pick-pop var(--dur) var(--ease-spring); }
+	.pick[aria-pressed='true'] .pick-dot { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--text-on-red, #fff); animation: pick-pop var(--dur) var(--ease-spring); }
 	.grid .pick { animation: pick-in var(--dur-fast) var(--ease-out); }
 	@keyframes pick-pop { from { transform: scale(0.6); } }
 	@keyframes pick-in { from { opacity: 0; } }

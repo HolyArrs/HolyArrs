@@ -398,9 +398,9 @@
 		.pb:hover { scrollbar-color: color-mix(in srgb, var(--text) 38%, transparent) transparent; }
 	}
 	@media (min-width: 641px) {
-		.dv { background: var(--surface-2); }
+		.dv { background: var(--surface-2-solid); }
 		/* The pane shares the table's surface; the divider is the only seam. */
-	.dpane { margin: 0; border-radius: 0; background: var(--surface-2); overflow: hidden; }
+	.dpane { --surface-1: var(--surface-1-solid); --surface-2: var(--surface-2-solid); --surface-3: var(--surface-3-solid); margin: 0; border-radius: 0; background: var(--surface-2); overflow: hidden; }
 		.dpane .phd { padding: 8px var(--dl-gutter); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
 		.pb { padding: 12px var(--dl-gutter) 16px; background: transparent; }
 		/* The title takes the room it needs, up to 42% of the header. */

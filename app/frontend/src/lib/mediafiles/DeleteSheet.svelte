@@ -116,7 +116,7 @@
 	.ds-row:hover small { color: var(--text); }
 	.ds-switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: calc(99px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--dur-fast) var(--ease-out); }
 	.ds-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); transition: transform var(--dur-fast) var(--ease-out); }
-	.ds-switch.on { background: var(--accent-fill); }
+	.ds-switch.on { background: var(--accent-mark); }
 	.ds-switch.on::after { transform: translateX(18px); }
 	.ds-plan { padding: 14px 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 5%, transparent); }
 	.ds-h { margin: 0 0 8px; color: var(--text-muted); font: 700 12px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; }
