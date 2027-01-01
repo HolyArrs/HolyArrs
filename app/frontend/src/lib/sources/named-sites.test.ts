@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyForm, formBody, freeleechKnown, keySiteOf, pickSite, switchFormat, tokenSite } from './api.ts';
+import { emptyForm, formBody, freeleechKnown, keySiteOf, pickSite, switchFormat, tokenSite, type SourceForm } from './api.ts';
 import { siteList, type BuiltInSite } from './site-list.svelte.ts';
 
 const named = (uses: 'newznab' | 'unit3d'): BuiltInSite => ({ id: `n-${uses}`, name: uses, url: 'https://named.test', private: true, sign_in: 'key', uses, kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 });
@@ -69,6 +69,33 @@ describe('a site with a password', () => {
 		f.site_login = 'cookie';
 		expect(formBody(f)).toMatchObject({ site_login: 'cookie', site_agent: '' });
 		expect(Object.keys(formBody(f)).filter((k) => ['site_user', 'site_secret'].includes(k))).toEqual([]);
+		siteList.sites = null;
+	});
+
+	it('takes the saved second secret away only when its box is emptied', () => {
+		siteList.sites = [site];
+		const saved = { site_secret: 'masked' };
+		const f: SourceForm = { ...emptyForm(), format: 'site', site: 'pw', site_secret: 'masked' };
+		const sent = () => Object.entries(formBody(f, saved)).filter(([k]) => k.includes('site_secret'));
+		expect(sent()).toEqual([['site_secret', 'masked']]);
+		f.site_secret = '';
+		expect(sent()).toEqual([['clear_site_secret', true]]);
+		expect(formBody(f, {})).not.toHaveProperty('clear_site_secret');
+		expect(formBody(f)).not.toHaveProperty('clear_site_secret');
+		f.site_login = 'cookie';
+		expect(sent()).toEqual([]);
+		siteList.sites = null;
+	});
+
+	it('forgets the second secret when another site is picked', () => {
+		siteList.sites = [site, { ...site, id: 'other' }];
+		const f = emptyForm();
+		pickSite(f, 'pw');
+		f.site_secret = 'typed';
+		pickSite(f, 'pw');
+		expect(f.site_secret).toBe('typed');
+		pickSite(f, 'other');
+		expect(f.site_secret).toBe('');
 		siteList.sites = null;
 	});
 

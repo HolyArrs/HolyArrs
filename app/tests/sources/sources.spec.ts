@@ -215,6 +215,54 @@ test('a Source whose chosen Downloader is gone says so and goes back to any', as
 	expect(saved?.downloader_id).toBe(0);
 });
 
+// The saved secrets only ever come back masked, so an emptied box has to say
+// that it was emptied.
+test('emptying the extra secret of a site takes the saved one away', async () => {
+	const list = (await (await page.request.get('/api/v1/sources')).json()) as { sources: { name: string }[] };
+	const lab = list.sources.find((x) => x.name === 'Lab Torznab');
+	const site = { id: 'pinsite', name: 'PinSite', url: 'https://pinsite.test', private: true, sign_in: 'password', second_name: 'Alt 2FA Token', kinds: ['movie'], gap_ms: 1000, per_hour: 60, timeout_ms: 5000 };
+	const saved: Record<string, unknown> = { ...lab, id: 987654, name: 'Pin Site', format: 'site', site: site.id, site_user: 'me', site_login: 'password', url: site.url, api_key: 'masked', site_secret: 'masked' };
+	const sent: Record<string, unknown>[] = [];
+	await page.route('**/api/v1/sources/sites*', (route) => route.fulfill({ json: { sites: [site], facts: {} } }));
+	await page.route('**/api/v1/sources', (route) => route.fulfill({ json: { sources: [saved] } }));
+	await page.route('**/api/v1/sources/987654/test', (route) => route.fulfill({ json: { ok: true, text: 'Connected', ms: 1, health: saved.health } }));
+	await page.route('**/api/v1/sources/987654', (route) => {
+		const body = route.request().postDataJSON() as Record<string, unknown>;
+		sent.push(body);
+		if (body.clear_site_secret) delete saved.site_secret;
+		return route.fulfill({ json: saved });
+	});
+	try {
+		await page.goto('/settings/sources');
+		const row = page.getByTestId('source').filter({ hasText: 'Pin Site' });
+		const box = page.getByLabel('Alt 2FA Token');
+		const save = async () => {
+			await page.getByRole('button', { name: 'Save', exact: true }).click();
+			await expect(box).toBeHidden();
+		};
+		const open = async () => {
+			await row.hover();
+			await row.getByRole('button', { name: 'Change' }).click();
+		};
+		await open();
+		await expect(box).toHaveValue('masked');
+		await save();
+		await open();
+		await box.fill('');
+		await save();
+		await open();
+		await expect(box).toHaveValue('');
+		await save();
+		expect(sent.map((b) => [b.site_secret, b.clear_site_secret])).toEqual([
+			['masked', undefined],
+			[undefined, true],
+			[undefined, undefined]
+		]);
+	} finally {
+		await page.unrouteAll({ behavior: 'wait' });
+	}
+});
+
 test('Try now clears a recovered Indexer from Settings, its row and its Health page', async () => {
 	let up = false;
 	const feed = createServer((_, res) => {

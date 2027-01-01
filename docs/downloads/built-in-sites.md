@@ -90,11 +90,13 @@ HolyArrs keeps the session the site gives, also after a restart, and signs in ag
 
 You can always choose **Browser cookie** under **Sign in with** instead. Do that when the site shows a check that only works in a browser.
 
+When the site no longer asks the extra secret, for example after you turn two-step login off there, press **Change** on the Indexer, empty that field and save. HolyArrs removes the saved one and signs in without it. A field you leave alone keeps what was saved.
+
 HolyArrs keeps the password encrypted, never shows it again, and sends it only to the site's own address. That address must start with `https://`, unless you turn on **Reach the local network** for the Indexer.
 
 ## AvistaZ sites
 
-AvistaZ and the sites built like it (CinemaZ and PrivateHD) can be added by name once the list has them. Give your **User name**, your **Password** and your **PID**, which is on your profile page on the site. A browser cookie doesn't work for these sites.
+AvistaZ and the sites built like it (CinemaZ and PrivateHD) can be added by name once the list has them. Give your **User name**, your **Password** and your **PID**, which is on your profile page on the site. A browser cookie doesn't work for these sites. They always need the PID, so HolyArrs doesn't save the Indexer without it.
 
 Nobody with an account has tried these sites yet, so they say **Experimental**. HolyArrs trades the three for a token and searches with that. It signs in again by itself when the token ends. If the site refuses, HolyArrs shows the reason the site gave and doesn't try again until you press **Test**. A new account is often refused: these sites let only members of a certain rank search this way.
 
