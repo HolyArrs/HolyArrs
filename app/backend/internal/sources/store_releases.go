@@ -302,7 +302,7 @@ type dangerousPair struct{ hash, name string }
 
 // dangerousDownloads lists every Download that failed for dangerous files.
 func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error) {
-	rows, err := db.QueryContext(ctx, `SELECT COALESCE(lower(d.external_id), ''), COALESCE(r.name, '') FROM downloads d LEFT JOIN releases r ON r.id = d.release_id
+	rows, err := db.QueryContext(ctx, `SELECT lower(d.external_id), COALESCE(r.name, '') FROM downloads d LEFT JOIN releases r ON r.id = d.release_id
 		WHERE d.state IN ('failed', 'cleaned') AND d.state_reason LIKE 'dangerous files%'`)
 	if err != nil {
 		return nil, err

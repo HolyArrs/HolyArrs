@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"log"
 	"slices"
 	"time"
 
@@ -95,6 +96,12 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		// The files turned out to be a program during the wait: refuse the Release and send its Slots back to looking.
 		bad, err := s.dangerousRel(ctx, rel)
 		if err != nil {
+			if ctx.Err() == nil {
+				log.Printf("sources: release %d keeps waiting, dangerous downloads unread: %v", rel.ID, err)
+			}
+			for _, x := range slots {
+				done[x.ID] = done[x.ID] || *x.HeldReleaseID == rel.ID
+			}
 			continue // it keeps waiting until this can be read
 		}
 		if bad {

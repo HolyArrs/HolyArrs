@@ -36,6 +36,52 @@ const turnedDownNamesSQL = `SELECT j.value, r.id, r.name, COALESCE(r.info_hash, 
 // turned down for it, whole or for it alone. One whose download failed counts
 // for its own protocol only, unless what it held was refused (refusedContent).
 func turnedDownNames(ctx context.Context, db *sql.DB, slotIDs []int64) (map[int64][]string, error) {
+	out, err := readTurnedDownNames(ctx, db, slotIDs)
+	if at, ok := atStart(ctx, "turned-down Releases", err); ok {
+		return at.turned, nil
+	}
+	return out, err
+}
+
+// startLists are both lists as a feed check read them before it stored anything.
+// One that stopped halfway would leave a title's other copies without a Release
+// it now counts as seen, so a later failed read uses these instead.
+type startLists struct {
+	dangerous dangerousRels
+	turned    map[int64][]string
+}
+
+type startListsKey struct{}
+
+// atStart gives a feed check the lists it started with when a later read fails.
+func atStart(ctx context.Context, what string, err error) (startLists, bool) {
+	at, ok := ctx.Value(startListsKey{}).(startLists)
+	if err == nil || !ok || ctx.Err() != nil {
+		return at, false
+	}
+	log.Printf("sources: %s unread, using the list read when this feed check started: %v", what, err)
+	return at, true
+}
+
+// withStartLists reads the lists for every Slot of the titles and keeps them on ctx.
+func (s *Searcher) withStartLists(ctx context.Context, titles map[int64][]slotCtx) (context.Context, error) {
+	var ids []int64
+	for title := range titles {
+		slots, err := filteredSlots(ctx, s.Store.Read(), title, nil)
+		if err != nil {
+			return ctx, err
+		}
+		ids = append(ids, slots...)
+	}
+	dangerous, err := s.dangerousSeen(ctx)
+	if err != nil {
+		return ctx, err
+	}
+	turned, err := turnedDownNames(ctx, s.Store.Read(), ids)
+	return context.WithValue(ctx, startListsKey{}, startLists{dangerous, turned}), err
+}
+
+func readTurnedDownNames(ctx context.Context, db *sql.DB, slotIDs []int64) (map[int64][]string, error) {
 	rows, err := db.QueryContext(ctx, turnedDownNamesSQL, jsonText(slotIDs))
 	if err != nil {
 		return nil, err
@@ -102,7 +148,6 @@ func (l *turnedDownLists) of(slotID int64) []string {
 	if !ok && l.err == nil {
 		names, err := l.read([]int64{slotID})
 		if err != nil {
-			log.Printf("sources: turned-down Releases unread, so nothing is picked: %v", err)
 			l.err = err
 			return nil
 		}

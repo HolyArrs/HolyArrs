@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"log"
 	"regexp"
 	"slices"
 	"strings"
@@ -644,8 +643,8 @@ func (s *Searcher) dangerousRel(ctx context.Context, rel domain.Release) (bool, 
 func (s *Searcher) dangerousSeen(ctx context.Context) (dangerousRels, error) {
 	d := dangerousRels{hashes: map[string]bool{}, names: map[string]bool{}}
 	pairs, err := dangerousDownloads(ctx, s.Store.Read())
-	if err != nil {
-		log.Printf("sources: dangerous downloads unread, so nothing is picked: %v", err)
+	if at, ok := atStart(ctx, "dangerous downloads", err); ok {
+		return at.dangerous, nil
 	}
 	for _, p := range pairs {
 		if releasename.ValidInfoHash(p.hash) {
