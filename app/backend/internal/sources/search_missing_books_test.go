@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -117,5 +118,40 @@ func TestHandleSearchMissingBooksSkipsNotOutYetAndRespectsSwitch(t *testing.T) {
 	}
 	if len(js) != 0 {
 		t.Fatalf("with books off, expected 0 book search jobs, got %+v", js)
+	}
+
+	// 5. With books switch on and missing_search_books=false, bulk missing searches skip books;
+	// saving search settings with books off leaves missing_search_books preserved.
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	h := &Handlers{Store: f.s}
+	st, err := h.readSearchSettings(ctx)
+	if err != nil || st.MissingSearchBooks == nil || !*st.MissingSearchBooks {
+		t.Fatalf("default missing_search_books: st=%+v err=%v", st, err)
+	}
+	off := false
+	st.MissingSearchBooks = &off
+	if err := f.s.Write(ctx, func(tx *sql.Tx) error { return saveSearchSettings(tx, st, domain.System, time.Now().UTC()) }); err != nil {
+		t.Fatal(err)
+	}
+	runKind(t, f, sr, jobs.KindSearchMissing, nil, map[string]any{"which": "missing", "kind": "book"})
+	js, err = database.Select[domain.Job](ctx, f.s.Read(), "jobs", "kind = ?", jobs.KindSearchSlot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(js) != 0 {
+		t.Fatalf("with missing_search_books=false, expected 0 book search jobs, got %+v", js)
+	}
+	t.Setenv("HOLYARRS_FLAGS", "")
+	stOff, err := h.readSearchSettings(ctx)
+	if err != nil || stOff.MissingSearchBooks != nil {
+		t.Fatalf("with books off, expected nil missing_search_books, got %+v err=%v", stOff.MissingSearchBooks, err)
+	}
+	if err := f.s.Write(ctx, func(tx *sql.Tx) error { return saveSearchSettings(tx, stOff, domain.System, time.Now().UTC()) }); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	stBack, err := h.readSearchSettings(ctx)
+	if err != nil || stBack.MissingSearchBooks == nil || *stBack.MissingSearchBooks {
+		t.Fatalf("expected missing_search_books=false preserved across switch-off save, got %+v err=%v", stBack.MissingSearchBooks, err)
 	}
 }

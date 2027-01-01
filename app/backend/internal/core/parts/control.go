@@ -36,7 +36,7 @@ func (e NeedsError) Error() string { return e.Text }
 // OffError is a stage that cannot start because its part is off.
 type OffError struct{ Part Part }
 
-func (e OffError) Error() string { return e.Part.Label() + " is off; turn it on first" }
+func (e OffError) Error() string { return PartLabel(e.Part) + " is off; turn it on first" }
 
 // Running lists the Jobs the queue's workers run now (jobs.Queue does).
 type Running interface {
@@ -77,6 +77,9 @@ type Control struct {
 	// booksLeft: the books switch is off, and was on before, so Jobs of books
 	// may wait in the queue.
 	booksLeft bool
+	// hiddenOff keeps held-back parts that were saved off so saving other part
+	// switches while their switch is off never drops them.
+	hiddenOff []Part
 	imp       importCache
 }
 
@@ -139,9 +142,12 @@ func (c *Control) Load(ctx context.Context) error {
 	if err := json.Unmarshal([]byte(raw), &saved); err != nil {
 		c.logf("parts: saved part switches unreadable; every part stays on")
 	}
+	c.hiddenOff = nil
 	for _, p := range saved {
 		if Valid(p) {
 			c.off[p] = "Turned off in the part switches."
+		} else if p == Books {
+			c.hiddenOff = append(c.hiddenOff, p)
 		}
 	}
 	c.flag()
@@ -186,7 +192,7 @@ func (c *Control) ownerOnLocked(o Owner) bool {
 	case Core, ByTitle, "":
 		return true
 	case Media:
-		return c.onLocked(Movies) || c.onLocked(Shows) || c.onLocked(Music)
+		return c.onLocked(Movies) || c.onLocked(Shows) || c.onLocked(Music) || c.onLocked(Books)
 	}
 	return c.onLocked(Part(o))
 }
@@ -236,9 +242,12 @@ func (c *Control) startLocked(e *entry) error {
 
 func offReason(o Owner) string {
 	if o == Media {
+		if startup.FeatureOn(startup.Books) {
+			return "Movies, TV shows, Music and Books are all off."
+		}
 		return "Movies, TV shows and Music are all off."
 	}
-	return Part(o).Label() + " is off."
+	return PartLabel(Part(o)) + " is off."
 }
 
 // stop cancels e and waits for it to return (at most wait). It runs
@@ -306,7 +315,11 @@ func (c *Control) Off() []Part {
 
 // needsLocked says why the set of on parts in want breaks a dependency.
 func needsLocked(on map[Part]bool, changed Part, turnOn bool) error {
-	media := on[Movies] || on[Shows] || on[Music]
+	media := on[Movies] || on[Shows] || on[Music] || on[Books]
+	mediaWords := "Movies, TV shows or Music"
+	if startup.FeatureOn(startup.Books) {
+		mediaWords = "Movies, TV shows, Music or Books"
+	}
 	if turnOn {
 		switch changed {
 		case Subtitles:
@@ -315,16 +328,16 @@ func needsLocked(on map[Part]bool, changed Part, turnOn bool) error {
 			}
 		case Wishlist:
 			if !media {
-				return NeedsError{"Requests needs Movies, TV shows or Music. Turn one of them on first."}
+				return NeedsError{"Requests needs " + mediaWords + ". Turn one of them on first."}
 			}
 		}
 		return nil
 	}
 	if on[Subtitles] && !on[Movies] && !on[Shows] {
-		return NeedsError{"Subtitles need Movies or TV shows, and " + changed.Label() + " is the last of them that is on. Turn Subtitles off first."}
+		return NeedsError{"Subtitles need Movies or TV shows, and " + PartLabel(changed) + " is the last of them that is on. Turn Subtitles off first."}
 	}
 	if on[Wishlist] && !media {
-		return NeedsError{"Requests needs Movies, TV shows or Music, and " + changed.Label() + " is the last of them that is on. Turn Requests off first."}
+		return NeedsError{"Requests needs " + mediaWords + ", and " + PartLabel(changed) + " is the last of them that is on. Turn Requests off first."}
 	}
 	return nil
 }
@@ -390,6 +403,11 @@ func (c *Control) savedLocked() []Part {
 	var out []Part
 	for _, q := range All() {
 		if _, off := c.off[q]; off {
+			out = append(out, q)
+		}
+	}
+	for _, q := range c.hiddenOff {
+		if !slices.Contains(out, q) {
 			out = append(out, q)
 		}
 	}
@@ -643,7 +661,7 @@ func (c *Control) Statuses() []jobs.Status {
 	c.mu.Unlock()
 	out := make([]jobs.Status, 0, len(rows))
 	for _, r := range rows {
-		st := jobs.Status{Key: "part:" + string(r.p), Kind: "part", Name: r.p.Label(), State: jobs.Running}
+		st := jobs.Status{Key: "part:" + string(r.p), Kind: "part", Name: PartLabel(r.p), State: jobs.Running}
 		switch {
 		case r.off != "":
 			st.State, st.Reason = jobs.Off, r.off

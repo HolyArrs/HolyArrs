@@ -44,5 +44,10 @@ func saveSearchSettings(tx *sql.Tx, in SearchSettings, by domain.Actor, now time
 			return err
 		}
 	}
+	if in.MissingSearchBooks != nil {
+		if err := database.PutSetting(tx, searchSettingsGroup, SettingMissingBooks, strconv.FormatBool(*in.MissingSearchBooks), by, now); err != nil {
+			return err
+		}
+	}
 	return nil
 }

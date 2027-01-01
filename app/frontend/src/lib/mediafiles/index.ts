@@ -170,7 +170,7 @@ export { overLimit } from './releases.ts';
 export { pager } from './releases.ts';
 export { readTags } from './releases.ts';
 export { partNeeds } from './parts.ts';
-export { booksOnly, partOff } from './parts.svelte.ts';
+export { booksAvailable, booksOnly, partOff } from './parts.svelte.ts';
 export { partOn } from './parts.svelte.ts';
 export { partsNow } from './parts.svelte.ts';
 export { partStops } from './parts.ts';

@@ -491,6 +491,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 	filter := missingFilter{States: states, Only: only, TitleID: int64(titleID), Folder: int64(folder), NotWaited: s.NoDownloadWaited}
 	shows := titleID > 0 || Setting(ctx, db, SettingMissingShows) != "false"
 	music := titleID > 0 || Setting(ctx, db, SettingMissingMusic) != "false"
+	books := titleID > 0 || Setting(ctx, db, SettingMissingBooks) != "false"
 
 	// An empty episode that a leftover file in its folder may be is skipped by
 	// its own search, so it gets no place under the cap: the next ones do.
@@ -513,7 +514,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 
 		// The approved asks are few. The jobs table only grows, so it is read once for the last one-title search of each Title, and through its state index for what is still to run.
 		tids, err := approvedAskTitles(ctx, db, filter, held, approveOn || Setting(ctx, db, SettingMissingShows) != "false",
-			approveOn || Setting(ctx, db, SettingMissingMusic) != "false", min(limit, askCatchUpPerRun))
+			approveOn || Setting(ctx, db, SettingMissingMusic) != "false", approveOn || Setting(ctx, db, SettingMissingBooks) != "false", min(limit, askCatchUpPerRun))
 		if err != nil {
 			return err
 		}
@@ -537,7 +538,7 @@ func (s *Searcher) HandleSearchMissing(ctx context.Context, r *jobs.Run) error {
 		return err
 	}
 	held = append(held, later...)
-	list, err := missingSlots(ctx, db, filter, shows, music, askTitles, held, few, limit)
+	list, err := missingSlots(ctx, db, filter, shows, music, books, askTitles, held, few, limit)
 	if err != nil {
 		return err
 	}

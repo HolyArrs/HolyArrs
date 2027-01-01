@@ -29,7 +29,7 @@ export function linkTarget(key: string): { kind: string; id: string } | null {
 }
 
 export function onOff(a: PartsAnswer): Record<PartName, boolean> {
-	const out = { movies: true, shows: true, music: true, subtitles: true, wishlist: true, sources: true };
+	const out: Record<PartName, boolean> = { movies: true, shows: true, music: true, books: false, subtitles: true, wishlist: true, sources: true };
 	for (const p of a.parts) out[p.part] = p.on;
 	return out;
 }

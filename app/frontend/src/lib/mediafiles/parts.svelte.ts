@@ -24,6 +24,9 @@ export const partOff = (name: string): boolean => name === 'books' ? !booksOn() 
 // Books count as off until the answer names them.
 const booksOn = () => !!partsNow.answer?.books;
 
+// Whether the books switch is enabled on the server (even when Books is switched off in Parts).
+export const booksAvailable = (): boolean => !!partsNow.answer?.parts.some((p) => p.part === 'books');
+
 // Looks up one part in the current answer.
 const find = (name: string) => partsNow.answer?.parts.find((p) => p.part === name);
 

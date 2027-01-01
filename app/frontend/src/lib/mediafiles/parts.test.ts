@@ -12,12 +12,14 @@ const screens = {
 	'/settings/music': 'music'
 };
 
-function answer(off: PartName[]): PartsAnswer {
-	const names: Record<PartName, string> = { movies: 'Movies', shows: 'TV shows', music: 'Music', subtitles: 'Subtitles', wishlist: 'Requests', sources: 'Sources' };
+function answer(off: PartName[], withBooks = false): PartsAnswer {
+	const names: Record<PartName, string> = { movies: 'Movies', shows: 'TV shows', music: 'Music', books: 'Books', subtitles: 'Subtitles', wishlist: 'Requests', sources: 'Sources' };
+	const list = (Object.keys(names) as PartName[]).filter((p) => withBooks || p !== 'books');
 	return {
-		parts: (Object.keys(names) as PartName[]).map((p) => ({ part: p, name: names[p], on: !off.includes(p), state: off.includes(p) ? 'off' : 'running' })),
+		parts: list.map((p) => ({ part: p, name: names[p], on: !off.includes(p), state: off.includes(p) ? 'off' : 'running' })),
 		screens,
-		safe_mode: false
+		safe_mode: false,
+		...(withBooks && !off.includes('books') ? { books: true } : {})
 	};
 }
 
@@ -46,6 +48,8 @@ describe('pages of parts that are off', () => {
 	it('hides shared pages only when Movies, TV shows and Music are all off', () => {
 		expect(offPartName(answer(['movies', 'shows']), '/library')).toBeNull();
 		expect(offPartName(answer(['movies', 'shows', 'music']), '/library')).toBe('Movies, TV shows and Music');
+		expect(offPartName(answer(['movies', 'shows', 'music'], true), '/library')).toBeNull();
+		expect(offPartName(answer(['movies', 'shows', 'music', 'books'], true), '/library')).toBe('Movies, TV shows and Music');
 	});
 });
 

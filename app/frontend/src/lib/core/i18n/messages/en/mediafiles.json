@@ -306,6 +306,7 @@
 	"mediafiles.parts.stopsMovies": "Movie pages, movie searches and movie downloads stop. Movie files stay where they are.",
 	"mediafiles.parts.stopsShows": "Show pages, episode searches and show downloads stop. Episode files stay where they are.",
 	"mediafiles.parts.stopsMusic": "Artist and album pages, music searches and music downloads stop. Music files stay where they are.",
+	"mediafiles.parts.stopsBooks": "Book, author and book series pages, book searches and book downloads stop. Book files stay where they are.",
 	"mediafiles.parts.stopsSubtitles": "Subtitles are no longer looked for or fetched. Subtitle files already saved stay.",
 	"mediafiles.parts.stopsWishlist": "Family and friends can no longer request titles. Requests already made are kept.",
 	"mediafiles.parts.stopsSources": "Automatic searches stop, for when you add downloads yourself. Downloaders and imports keep working.",

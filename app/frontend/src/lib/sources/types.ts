@@ -10,6 +10,7 @@ export interface SearchSettings {
 	missing_search_music: boolean;
 	music_discography_packs: boolean;
 	album_track_tolerance: number;
+	missing_search_books?: boolean;
 	refuse_early_releases: boolean;
 	early_release_grace_hours: number;
 	refuse_tiny_releases: boolean;

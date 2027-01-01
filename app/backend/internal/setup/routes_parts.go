@@ -45,7 +45,7 @@ func PartOffBody(o parts.Owner) map[string]string {
 	if o == parts.Media {
 		name = "Movies, TV shows and Music are all off, so this"
 	} else if parts.Valid(parts.Part(o)) {
-		name = parts.Part(o).Label()
+		name = parts.PartLabel(parts.Part(o))
 	}
 	return map[string]string{"error": "this part is off", "part": string(o),
 		"text": name + " is off. The owner or an admin can turn it on again; its data is kept."}
@@ -67,7 +67,7 @@ func (h *PartHandlers) listParts(w http.ResponseWriter, r *http.Request) {
 	out := []PartView{}
 	if h.Parts == nil {
 		for _, p := range parts.All() {
-			out = append(out, PartView{Part: p, Name: p.Label(), On: true, State: "running"})
+			out = append(out, PartView{Part: p, Name: parts.PartLabel(p), On: true, State: "running"})
 		}
 	} else {
 		all := parts.All()
@@ -123,7 +123,7 @@ func (h *PartHandlers) partOn(w http.ResponseWriter, r *http.Request) {
 		accounts.ControlError(w, err)
 		return
 	}
-	h.Event(r, "part_on", string(p), "turned "+p.Label()+" on")
+	h.Event(r, "part_on", string(p), "turned "+parts.PartLabel(p)+" on")
 	h.listParts(w, r)
 }
 
@@ -132,7 +132,7 @@ func (h *PartHandlers) partOff(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p, ok := h.partFrom(w, r)
-	what := "turn " + p.Label() + " off (its screens hide, its scheduled work stops and its waiting Jobs wait; its data is kept)"
+	what := "turn " + parts.PartLabel(p) + " off (its screens hide, its scheduled work stops and its waiting Jobs wait; its data is kept)"
 	if p == parts.Sources {
 		what = "turn Sources off (HolyArrs stops searching on its own; a search you start on a title still runs, and Downloaders and imports keep working)"
 	}
@@ -143,7 +143,7 @@ func (h *PartHandlers) partOff(w http.ResponseWriter, r *http.Request) {
 		accounts.ControlError(w, err)
 		return
 	}
-	h.Event(r, "part_off", string(p), "turned "+p.Label()+" off")
+	h.Event(r, "part_off", string(p), "turned "+parts.PartLabel(p)+" off")
 	h.listParts(w, r)
 }
 
@@ -152,7 +152,7 @@ func (h *PartHandlers) partRestart(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p, ok := h.partFrom(w, r)
-	if !ok || !h.Confirm(w, r, "restart "+p.Label()+" (running Jobs finish first; nothing is cut off)") {
+	if !ok || !h.Confirm(w, r, "restart "+parts.PartLabel(p)+" (running Jobs finish first; nothing is cut off)") {
 		return
 	}
 	left, err := h.Parts.Restart(r.Context(), p)
@@ -160,8 +160,8 @@ func (h *PartHandlers) partRestart(w http.ResponseWriter, r *http.Request) {
 		accounts.ControlError(w, err)
 		return
 	}
-	h.Event(r, "part_restart", string(p), "restarted "+p.Label())
-	text := p.Label() + " restarted."
+	h.Event(r, "part_restart", string(p), "restarted "+parts.PartLabel(p))
+	text := parts.PartLabel(p) + " restarted."
 	if left > 0 {
 		text += " Some Jobs were still running after the wait; they carry on and finish, nothing was cut off."
 	}

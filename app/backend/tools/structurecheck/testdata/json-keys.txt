@@ -1484,6 +1484,7 @@ misc
 miss
 missing
 missing_search_better
+missing_search_books
 missing_search_count
 missing_search_music
 missing_search_shows

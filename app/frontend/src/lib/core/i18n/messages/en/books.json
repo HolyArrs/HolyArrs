@@ -184,5 +184,7 @@
 	"books.follow.stop": "Unfollow",
 	"books.follow.saved": "Following {name}",
 	"books.follow.stopped": "Stopped following {name}",
-	"books.follow.failed": "Could not update follow"
+	"books.follow.failed": "Could not update follow",
+	"books.search.missing": "Search for missing books too",
+	"books.search.missingHint": "Include released missing books and audiobooks in daily and bulk searches."
 }
