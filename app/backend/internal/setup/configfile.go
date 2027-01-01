@@ -134,6 +134,7 @@ type ConfigFile struct {
 	// FinishSetup marks the first-run wizard done once the file is applied.
 	FinishSetup bool
 
+	parts    map[string]bool
 	lists    map[string][]map[string]any
 	settings map[string]map[string]any
 	// secretItems holds the maps that had a secret looked up into them.
@@ -167,7 +168,7 @@ func parseConfig(data []byte) (*ConfigFile, error) {
 	if v, ok := tree["version"].(int); !ok || v != 1 {
 		return nil, errors.New("the file needs the line: version: 1")
 	}
-	c := &ConfigFile{FinishSetup: true, lists: map[string][]map[string]any{}, settings: map[string]map[string]any{}, secretItems: map[string]bool{}}
+	c := &ConfigFile{FinishSetup: true, parts: map[string]bool{}, lists: map[string][]map[string]any{}, settings: map[string]map[string]any{}, secretItems: map[string]bool{}}
 	for key, value := range tree {
 		switch {
 		case key == "version":
@@ -177,6 +178,10 @@ func parseConfig(data []byte) (*ConfigFile, error) {
 				return nil, errors.New("finish_setup is true or false")
 			}
 			c.FinishSetup = b
+		case key == "parts":
+			if err := c.readParts(value); err != nil {
+				return nil, err
+			}
 		case key == "settings":
 			if err := c.readSettings(value); err != nil {
 				return nil, err
@@ -218,6 +223,9 @@ func (c *ConfigFile) readSettings(value any) error {
 		if err := checkKeys(where, body, settingsList[i].in); err != nil {
 			return err
 		}
+		if err := checkSettingValues(name, where, body); err != nil {
+			return err
+		}
 		c.settings[name] = body
 	}
 	return nil
@@ -247,6 +255,9 @@ func (c *ConfigFile) readList(s section, value any) error {
 		}
 		seen[id] = true
 		if err := checkKeys(where, body, s.in); err != nil {
+			return err
+		}
+		if err := checkSectionValues(s.name, where, body); err != nil {
 			return err
 		}
 		c.lists[s.name] = append(c.lists[s.name], body)
@@ -322,6 +333,9 @@ func (c *ConfigFile) lookUp(where, item string, m map[string]any) error {
 // Summary counts what the file holds, for check-config.
 func (c *ConfigFile) Summary() string {
 	var parts []string
+	if n := len(c.parts); n > 0 {
+		parts = append(parts, fmt.Sprintf("%d parts", n))
+	}
 	for _, s := range sections {
 		if n := len(c.lists[s.name]); n > 0 {
 			parts = append(parts, fmt.Sprintf("%d %s", n, s.name))
