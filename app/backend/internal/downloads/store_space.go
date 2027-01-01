@@ -102,7 +102,7 @@ func (m *Manager) pageWaits(ctx context.Context) []spaceNotice {
 // siteWaits are the Releases whose grab waits for their Source or its site's
 // card.
 func (m *Manager) siteWaits(ctx context.Context) []spaceNotice {
-	var out []spaceNotice
+	out := []spaceNotice{}
 	for id, why := range jobs.LiveNotes(ctx, m.Store.Read(), KindGrab, "release_id", "site_wait") {
 		var rel domain.Release
 		if database.Get(ctx, m.Store.Read(), "releases", id, &rel) == nil {

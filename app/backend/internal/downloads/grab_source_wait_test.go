@@ -9,11 +9,13 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -76,12 +78,11 @@ func TestGrabWaitsWhenTheSourceAsks(t *testing.T) {
 	}
 }
 
-// Each wait in a row is at least twice the last, from a minute, so a Source
-// that keeps saying no is read a few times in the hour. The last wait ends by
-// the hour after the send was first tried; a wait that would end later is not
-// The waits grow, and end at most an hour after the first one: then the grab
-// ends at once with the Slot wanted again, the Release not turned down and no
-// try left to read the link again. An old grab still waits the first time.
+// Each wait in a row is at least twice the last, from a minute, and ends at
+// most an hour after the first wait began. A wait that would end later is not
+// started: the grab ends at once with the Slot wanted again, the Release not
+// turned down and no try left to read the link again. An old grab still waits
+// the first time.
 func TestSourceWaitsGrowAndEndByTheHour(t *testing.T) {
 	for _, c := range []struct {
 		name       string
@@ -193,10 +194,14 @@ func TestSourceWaitReadsRetryAfter(t *testing.T) {
 }
 
 // A grab that waits for its Source shows on the Downloads page, also with the
-// held-back disk-space feature off.
+// held-back disk-space feature off; with nothing waiting the list is empty,
+// as it is with the feature on.
 func TestDownloadsViewShowsASourceWait(t *testing.T) {
 	t.Setenv("HOLYARRS_FLAGS", "")
 	x := seed41(t, mediafiles.SlotDownloading, "downloading")
+	if got := string(do(t, "GET", x.srv.URL+"/api/v1/downloads/view", "", 200)); !strings.Contains(got, `"space_waits":[]`) {
+		t.Fatalf("no waits: %s", got)
+	}
 	why := "The Source Indexer asked HolyArrs to slow down, so it waits a while"
 	if err := x.s.Write(context.Background(), func(tx *sql.Tx) error {
 		_, err := tx.Exec(`INSERT INTO jobs(kind, state, subject, params, run_after, asked_by, result, created_at, created_by, updated_at, updated_by)
@@ -214,5 +219,27 @@ func TestDownloadsViewShowsASourceWait(t *testing.T) {
 	}
 	if len(v.Waits) != 1 || v.Waits[0].Why != why {
 		t.Fatalf("waits %+v", v.Waits)
+	}
+}
+
+// NZBGet is handed the file HolyArrs read, so a Source that asks to wait
+// stops that send too: the grab waits, NZBGet gets nothing, and the send
+// attempt is closed, not left pending.
+func TestNZBGetGrabWaitsWhenTheSourceAsks(t *testing.T) {
+	w, m, _ := journalWorld(t)
+	f, base := startNZBGet(t)
+	calls := askingToWait(t, w, 90)
+	m.Engine = func(domain.Downloader) (Engine, error) { return NewNZBGet(base, f.user, f.pass, nil), nil }
+	run := grabRun(w, 1)
+	run.Job.CreatedAt = time.Now()
+	if err := m.HandleGrab(context.Background(), run); err != nil {
+		t.Fatalf("a try was used up: %v", err)
+	}
+	var pending int
+	if err := w.s.Read().QueryRow("SELECT count(*) FROM downloader_attempts WHERE state = 'pending'").Scan(&pending); err != nil {
+		t.Fatal(err)
+	}
+	if run.Again() != 90*time.Second || calls.Load() != 1 || f.adds != 0 || pending != 0 || w.slot(t).State != mediafiles.SlotChosen {
+		t.Fatalf("waits %v, %d reads, %d adds, %d pending, slot %s", run.Again(), calls.Load(), f.adds, pending, w.slot(t).State)
 	}
 }
