@@ -338,3 +338,35 @@ func TestPluginServeClearsWhileHeld(t *testing.T) {
 		}
 	}
 }
+
+// route: PUT /api/v1/downloaders/{id}
+// Moving a Downloader to its plugin and back leaves a running download as it
+// is: same Downloader, same torrent, same state.
+func TestPluginSwitchKeepsDownloads(t *testing.T) {
+	w, m := setup(t)
+	if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	w.exec(t, "UPDATE downloaders SET adapter = 'transmission', url = 'http://transmission:9091'")
+	m.PluginServe = func(string, PluginConn) Engine { return &pluginClient{} }
+	on := webRig(t, &Web{Store: w.s, Metadata: metadata.Lab(), Downloads: m})
+	read := func() domain.Download {
+		t.Helper()
+		ds, err := database.Select[domain.Download](context.Background(), w.s.Read(), "downloads", "1 = 1")
+		if err != nil || len(ds) != 1 {
+			t.Fatalf("%d downloads, %v", len(ds), err)
+		}
+		return ds[0]
+	}
+	before := read()
+	if before.ExternalID == "" {
+		t.Fatal("the download has no torrent to keep")
+	}
+	for _, plugin := range []string{"transmission", ""} {
+		var got DownloaderView
+		_ = json.Unmarshal(do(t, "PUT", on.URL+"/api/v1/downloaders/"+itoa(before.DownloaderID), body(map[string]any{"name": "T", "plugin": plugin}), 200), &got)
+		if now := read(); got.Plugin != plugin || now.DownloaderID != before.DownloaderID || now.ExternalID != before.ExternalID || now.State != before.State {
+			t.Fatalf("plugin %q: %+v, download was %+v, now %+v", plugin, got, before, now)
+		}
+	}
+}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FromPlugin } from '#lib/plugins/index.ts';
+	import { FromPlugin, PluginSwitch, servedLine, type Plugin, type PluginOverview } from '#lib/plugins/index.ts';
 	import { changed, firstField, formOpenings } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -30,6 +30,7 @@
 	import { ago, protocolWord } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { live } from '#lib/core/live.svelte.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 
 	// The same page also serves Downloads › Download Handling, showing only the "when it finishes or fails" settings.
 	let { handling = false }: { handling?: boolean } = $props();
@@ -133,8 +134,13 @@
 			attemptErrors[d.id] = message(err);
 		}
 	}
+	// Only the owner may read the plugins; for anyone else the card still names the one that serves it.
+	const pluginsOn = !session.held('downloader_plugins');
+	let plugins = $state<Plugin[] | null>(null);
+	const loadPlugins = async () => void (plugins = (await api.get<PluginOverview>('/plugins').catch(() => null))?.plugins ?? null);
 	onMount(() => {
 		void load();
+		if (pluginsOn && !handling && session.can('owner')) void loadPlugins();
 		void loadSettings();
 		const off = live.on('downloader', () => load());
 		return off;
@@ -527,6 +533,7 @@
 					{#if d.health.state === 'working'}<span class="st"><span class="sr-only" data-testid="downloader-state">{healthLabel(d.health)}</span></span>{:else}<span class="st {healthTone(d.health.state)}"><i></i><span data-testid="downloader-state">{healthLabel(d.health)}</span></span>{/if}
 				</div>
 				{#if d.health.text && !(results[d.id] && !results[d.id].ok)}<p class="note" class:bad-text={d.health.state !== 'working' && d.health.state !== 'paused'} data-testid="downloader-text">{serverWords(d.health.text)}</p>{/if}
+				{#if pluginsOn && d.plugin}{@const s = servedLine(d, plugins)}<p class="note" class:bad-text={s.bad} data-testid="downloader-served">{s.text}</p>{/if}
 				{#if results[d.id] && !results[d.id].ok}
 					<p class="note bad-text" role="status" data-testid="downloader-test">{serverWords(results[d.id].text)}<ConnectHelp text={results[d.id].text} /></p>
 					{#if results[d.id].category}<MissingCategory id={d.id} name={results[d.id].category!} app={kindWords[d.kind]} canMake={!!results[d.id].can_make} makeOff={!!results[d.id].make_off} onmade={() => test(d)} />{/if}
@@ -553,6 +560,7 @@
 					{:else}
 						<Button variant="secondary" size="sm" type="button" onclick={() => setPaused(d, true)}>{t('settings.downloaders.pause')}</Button>
 					{/if}
+					{#if pluginsOn}<PluginSwitch {d} {plugins} onswitched={(saved) => (void loadPlugins(), test(saved))} />{/if}
 					<Button variant="secondary" size="sm" type="button" onclick={() => startChange(d)}>{t('settings.downloaders.changeButton')}</Button>
 					<Button variant="secondary" size="sm" type="button" onclick={() => remove(d)} aria-label={t('settings.downloaders.removeName', { name: d.name })}>{t('settings.downloaders.remove')}</Button>
 				</div>

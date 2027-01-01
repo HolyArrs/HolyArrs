@@ -7,7 +7,7 @@
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
-	import { fromPluginBody, servesAs, type FromPluginKind } from './from-plugin.ts';
+	import { addsAs, fromPluginBody, type FromPluginKind } from './from-plugin.ts';
 	import type { Plugin, PluginOverview } from './types.ts';
 
 	let { kind, taken = [], onadded }: { kind: FromPluginKind; taken?: string[]; onadded: () => void } = $props();
@@ -16,7 +16,7 @@
 
 	onMount(async () => {
 		const ov = await api.get<PluginOverview>('/plugins').catch(() => null);
-		plugins = (ov?.plugins ?? []).filter((p) => servesAs(p, kind));
+		plugins = (ov?.plugins ?? []).filter((p) => addsAs(p, kind));
 	});
 	const shown = $derived(plugins.filter((p) => !taken.includes(`plugin://${p.id}`)));
 

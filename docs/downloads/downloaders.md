@@ -170,6 +170,22 @@ Any removal works this way, by hand or on its own: while another torrent in the 
 
 This choice needs **HolyArrs can change this Downloader** on.
 
+### Use the Transmission plugin
+
+This is a held-back feature: add `downloader_plugins` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features).
+
+The Transmission plugin can talk to your Transmission in place of HolyArrs's own code. Only the owner can hand a Downloader to it or take it back.
+
+1. Press **Use the plugin** on the Transmission row. If the plugin is not installed yet, this opens it in **Add-ons**, where you see what it may access. Install it, then come back and press the button again.
+2. Type the Transmission password again if you saved one. HolyArrs never gives a saved password to a plugin by itself.
+3. Press **Use the plugin**. HolyArrs lets the plugin reach your Transmission's address and tests it. Nothing is saved when the test fails.
+
+   You should see **Served by the Transmission plugin** on the row.
+
+The **Address** must be a name, such as `http://transmission:9091`. A plugin never reaches an IP address or `localhost`. When you change the address later, press **Let it reach** on the row so the plugin may use the new one.
+
+Press **Use the built-in** to go back. Your downloads keep going either way. The plugin may still reach the address until you take it out under the plugin in **Add-ons**.
+
 ### Give up on dead torrents sooner
 
 Under **When downloads go wrong**, open **Advanced: stalled, dead and removed downloads**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count, and neither does time when the computer was asleep or HolyArrs or the Downloader was off. The speed check also starts over when two or more downloads that had already started all stood still for the **Stalled after** time, as with a VPN that dropped. A shorter outage counts as slow.
