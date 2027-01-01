@@ -1,9 +1,11 @@
 <script lang="ts">
 	// Missing subtitles on a phone: one row for each movie or show, artwork and name only.
 	// A tap opens a card with what it misses, by language or by episode, Search and the way to its page.
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
+	import { SvelteSet } from 'svelte/reactivity';
 	import Poster from '#lib/ui/Poster.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -14,9 +16,11 @@
 	import { dateTime } from '#lib/core/format.ts';
 	import { plainReason } from '#lib/core/plain.ts';
 	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
+	import type { MissingTitles } from './missing-titles.svelte.ts';
 	import { missingByItem, missingCode, missingName, missingQuery, missingWords, titlesFor, wantLabel, type Language, type MissingRow, type MissingTitle } from './api.ts';
 
-	let { kind, language, title, langs, onsearch, onepisode }: {
+	let { store, kind, language, title, langs, onsearch, onepisode }: {
+		store: MissingTitles;
 		/** The filters picked above the list. */
 		kind: string;
 		language: string;
@@ -28,50 +32,44 @@
 	} = $props();
 
 	const STEP = 100;
-	let titles = $state.raw<MissingTitle[]>([]);
-	let loaded = $state(false);
-	let error = $state('');
 	let most = $state(STEP);
-	const found = $derived(titlesFor(titles, kind, language).filter((x) => !title || x.id === title));
+	const found = $derived(titlesFor(store.list, kind, language).filter((x) => !title || x.id === title));
 	const shown = $derived(found.slice(0, most));
 	let list = $state<HTMLElement>();
-
-	async function read() {
-		try {
-			titles = (await api.get<{ titles: MissingTitle[] }>('/subtitles/missing?titles_only=1')).titles;
-			error = '';
-		} catch (e) {
-			if (!loaded) error = message(e);
-		} finally {
-			loaded = true;
-		}
-	}
-	onMount(read);
+	onMount(() => void (store.loaded || store.read()));
+	$effect(() => {
+		void [kind, language, title];
+		most = STEP;
+	});
 
 	let art = $state.raw<Map<number, string>>(new Map());
 	$effect(() => {
-		const ids = shown.map((x) => x.id);
 		let gone = false;
-		void titleArtOf(ids).then((m) => {
+		void titleArtOf(shown.map((x) => x.id)).then((m) => {
 			if (!gone) art = m;
 		});
 		return () => (gone = true);
 	});
 
-	// The card: its rows are read when it opens, and again with the list.
+	// The card: its rows are read when it opens, and again after a subtitle was found or a search ended.
 	let open = $state(false);
 	let card = $state.raw<MissingTitle>();
 	let rows = $state.raw<MissingRow[]>();
 	let total = $state(0);
 	let failed = $state('');
 	let place = 0;
-	let asking = $state<number>();
+	const asking = new SvelteSet<number>();
 	const unique = (l: string[]) => [...new Set(l)].join(', ');
 	const label = (r: MissingRow) => wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs);
 	const why = (r: MissingRow) => missingWords(r, dateTime);
 	// A movie's languages, each different answer once: two versions often give the same one.
 	const languages = $derived([...new Map((rows ?? []).map((r) => [label(r) + why(r), r])).values()]);
-	const episodes = $derived(missingByItem(rows ?? []));
+	// A show's episodes; languages with the same answer share a line.
+	const episodes = $derived(missingByItem(rows ?? []).map((e) => ({
+		row: e[0],
+		langs: unique(e.map(label)),
+		lines: [...new Set(e.map(why))].map((w) => `${unique(e.filter((r) => why(r) === w).map(label))} · ${w}`)
+	})));
 
 	async function readCard() {
 		const id = card?.id ?? 0;
@@ -81,8 +79,10 @@
 			rows = r.missing;
 			total = r.total;
 			failed = '';
-			// Its last subtitle was found.
-			if (!rows.length) open = false;
+			if (rows.length) return;
+			// Its last subtitle was found: the list does not wait for its turn.
+			open = false;
+			void store.read();
 		} catch (e) {
 			if (card?.id === id && !rows) failed = message(e);
 		}
@@ -90,6 +90,7 @@
 	function show(x: MissingTitle, at: number) {
 		card = x;
 		place = at;
+		shut = false;
 		rows = undefined;
 		failed = '';
 		open = true;
@@ -100,26 +101,33 @@
 		if (card) onsearch(card.id);
 	}
 	async function searchEpisode(r: MissingRow) {
-		asking = r.item_id;
+		if (asking.has(r.item_id)) return;
+		asking.add(r.item_id);
 		await onepisode(r);
-		asking = undefined;
+		asking.delete(r.item_id);
 	}
-	// The card gives the focus back to its row; when that row is gone, to the one in its place.
-	function closed() {
-		if (found.some((x) => x.id === card?.id)) return;
-		[...(list?.querySelectorAll('button') ?? [])].slice(0, place + 1).at(-1)?.focus({ preventScroll: true });
-	}
+	// The card gives the focus back to its row. When that row leaves the list, now or a moment later, it goes to the one in its place.
+	let shut = $state(false);
+	$effect(() => {
+		if (!shut || found.some((x) => x.id === card?.id)) return;
+		shut = false;
+		void tick().then(() => {
+			if (document.activeElement !== document.body) return;
+			[...(list?.querySelectorAll('button') ?? [])].slice(0, place + 1).at(-1)?.focus({ preventScroll: true });
+		});
+	});
 
-	/** Reads the list, and the open card, again after a subtitle was found or a search ended. */
+	/** Reads the open card again; the list has its own pace. */
 	export function refresh() {
-		void read();
 		if (open) void readCard();
 	}
 </script>
 
-<PageLoader loading={!loaded} label={t('library.missingSubs.loading')}>
-	{#if error}
-		<LoadError hasData={false} message={plainReason(error).text} onretry={read} />
+<PageLoader loading={!store.loaded && !store.failed} label={t('library.missingSubs.loading')}>
+	{#if !store.loaded}
+		<LoadError hasData={false} message={plainReason(store.failed).text} onretry={() => store.read()} />
+	{:else if !found.length}
+		<EmptyState compact icon="subtitle" title={t('library.copies.nothingMatches')} />
 	{:else}
 		<ul bind:this={list} class="tp-sheet" aria-label={t('library.missingSubs.title')}>
 			{#each shown as x, i (x.id)}
@@ -135,14 +143,14 @@
 	{/if}
 </PageLoader>
 
-<Sheet bind:open title={card?.name ?? ''} description={card?.year ? String(card.year) : undefined} onclose={closed}>
-	{#if card}
+<Sheet bind:open title={card?.name ?? ''} description={card?.year ? String(card.year) : undefined} onclose={() => (shut = true)}>
+	{#if failed}
+		<LoadError hasData={false} message={plainReason(failed).text} onretry={readCard} />
+	{:else if card}
 		<div class="mc" data-testid="missing-card">
 			<div class="top">
 				<span class="big" style="--poster-ratio: 2 / 3"><Poster src={art.get(card.id)} name={card.name} /></span>
-				{#if failed}
-					<p class="soft">{plainReason(failed).text}</p>
-				{:else if !rows}
+				{#if !rows}
 					<p class="soft">{t('ui.pageLoader.loading')}</p>
 				{:else if card.kind === 'movie'}
 					<ul class="langs">
@@ -154,10 +162,10 @@
 			</div>
 			{#if rows && card.kind !== 'movie'}
 				<ul class="eps">
-					{#each episodes as e (e[0].item_id)}
+					{#each episodes as e (e.row.item_id)}
 						<li>
-							<span class="ep"><b>{missingCode(e[0])}</b><span>{unique(e.map(label))} · {unique(e.map(why))}</span></span>
-							<IconButton icon="search" size="lg" tooltip={false} disabled={asking === e[0].item_id} label={t('library.missingSubs.searchFor', { language: unique(e.map(label)), name: missingName(e[0]) })} onclick={() => searchEpisode(e[0])} data-testid="missing-search-episode" />
+							<span class="ep"><b>{missingCode(e.row)}</b>{#each e.lines as l (l)}<span>{l}</span>{/each}</span>
+							<IconButton icon="search" size="lg" tooltip={false} aria-busy={asking.has(e.row.item_id)} label={t('library.missingSubs.searchFor', { language: e.langs, name: missingName(e.row) })} onclick={() => searchEpisode(e.row)} data-testid="missing-search-episode" />
 						</li>
 					{/each}
 				</ul>

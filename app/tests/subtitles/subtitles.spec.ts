@@ -558,7 +558,7 @@ test('Missing subtitles on a phone: one row for each movie or show, artwork and 
 	// The show misses two episodes, one of them in two languages. The movie has two versions: both miss Spanish, one also for the hearing impaired.
 	let missing = [
 		{ ...show, file_id: 1, item_id: 11, episode: 1, language: 'en' },
-		{ ...show, file_id: 1, item_id: 11, episode: 1, language: 'es' },
+		{ ...show, file_id: 1, item_id: 11, episode: 1, language: 'es', tries: 2 },
 		{ ...show, file_id: 2, item_id: 12, episode: 2, language: 'es' },
 		{ ...movie, file_id: 3, language: 'es' },
 		{ ...movie, file_id: 4, language: 'es' },
@@ -621,11 +621,13 @@ test('Missing subtitles on a phone: one row for each movie or show, artwork and 
 	// A show: its episodes, each with its own search, and Search for all of them.
 	await rows.nth(1).click();
 	const showCard = ph.getByRole('dialog', { name: 'Birch Hollow' });
-	await expect(showCard.locator('.eps .ep')).toHaveText([/^S01E01\s*English, Spanish · Not looked for yet$/, /^S01E02\s*Spanish · Not looked for yet$/]);
+	await expect(showCard.locator('.eps .ep')).toHaveText([/^S01E01\s*English · Not looked for yet\s*Spanish · Not found yet \(2 tries\)$/, /^S01E02\s*Spanish · Not looked for yet$/]);
 	await expect(showCard.getByRole('link', { name: 'Go to show' })).toHaveAttribute('href', /\/library\/902$/);
 	await axe(ph, 'phone missing subtitles show card');
-	await showCard.getByRole('button', { name: /Spanish.*Birch Hollow S01E02/ }).click();
+	const episode = showCard.getByRole('button', { name: /Spanish.*Birch Hollow S01E02/ });
+	await episode.click();
 	await expect.poll(() => asked).toEqual([{ title_id: 902, item_id: 12 }]);
+	await expect(episode).toBeFocused();
 	await showCard.getByRole('button', { name: 'Search', exact: true }).click();
 	await expect(showCard).toBeHidden();
 	await expect.poll(() => asked.slice(1)).toEqual([{ title_id: 902 }]);

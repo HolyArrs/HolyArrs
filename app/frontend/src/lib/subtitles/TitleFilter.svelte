@@ -2,15 +2,16 @@
 	// Missing subtitles' title filter: a search box over every movie and show
 	// with a missing subtitle. The list is read the first time the box is used
 	// and only the first matches are drawn, so the page never holds it all.
-	import { onDestroy, tick, untrack } from 'svelte';
-	import { api } from '#lib/core/api.ts';
+	import { tick, untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { popIn, popOut } from '#lib/core/transitions.ts';
 	import { placePanel } from '#lib/ui/popover-place.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { followOption, hasSearch, matchTitles, ofKind, oncePer, optionTitle, titleIndex, titlesFor, TITLE_MATCHES, type MissingTitle } from './api.ts';
+	import type { MissingTitles } from './missing-titles.svelte.ts';
+	import { followOption, hasSearch, matchTitles, ofKind, optionTitle, titleIndex, titlesFor, TITLE_MATCHES, type MissingTitle } from './api.ts';
 
 	let {
+		store,
 		value,
 		name,
 		kind = '',
@@ -18,6 +19,8 @@
 		short = '',
 		onchoose
 	}: {
+		/** The titles to choose from; read the first time the box is used. */
+		store: MissingTitles;
 		/** The chosen title's id; 0 for all of them. */
 		value: number;
 		/** The chosen title's name from the rows: undefined until they are read, '' when they do not name it. */
@@ -35,48 +38,9 @@
 	const listId = `${uid}-list`;
 	const statusId = `${uid}-status`;
 
-	let titles = $state<MissingTitle[]>([]);
-	let loaded = $state(false);
-	let failed = $state(false);
-	let reading: Promise<void> | null = null;
-	let again = false;
-	const visit = new AbortController();
-	const later = oncePer(() => (reading ? (again = true) : read()), 30_000);
-	onDestroy(() => {
-		later.stop();
-		visit.abort();
-	});
-
-	// One read at a time; a refresh asked for meanwhile runs after it.
-	function read() {
-		if (reading) return;
-		reading = api.get<{ titles: MissingTitle[] }>('/subtitles/missing?titles_only=1', visit.signal).then(
-			(r) => {
-				titles = r.titles;
-				loaded = true;
-				failed = false;
-			},
-			// A failed refresh keeps the list it had, with no note.
-			() => {
-				if (!visit.signal.aborted && !loaded) failed = true;
-			}
-		);
-		void reading.finally(() => {
-			reading = null;
-			if (again && !visit.signal.aborted) {
-				again = false;
-				read();
-			}
-		});
-	}
-	function firstUse() {
-		if (!loaded) read();
-	}
-	/** Reads the list again a while after the rows changed, if the box asked for it before; at most once per 30 seconds. */
-	export function refreshSoon() {
-		if (!loaded && !reading && !failed) return;
-		later.soon();
-	}
+	const titles = $derived(store.list);
+	const loaded = $derived(store.loaded);
+	const failed = $derived(!!store.failed);
 	// The last name the rows gave the chosen title, kept when a filter change leaves its rows out.
 	let named = $state({ id: 0, name: '' });
 	$effect.pre(() => {
@@ -91,7 +55,7 @@
 	// A chosen title the rows do not name (none of its rows match the other
 	// filters) and that the box has not named yet is looked up in the list.
 	$effect(() => {
-		if (value && name === '' && !chosen && !loaded && !failed) read();
+		if (value && name === '' && !chosen && !loaded && !failed) void store.read();
 	});
 	/** Whether the chosen title is known to be of another kind than the one picked. */
 	export function otherKind(picked: string) {
@@ -144,7 +108,7 @@
 			setTimeout(() => !editing && input?.select());
 		}
 		open = true;
-		firstUse();
+		if (!loaded) void store.read();
 	}
 	// After a pick the box keeps focus with the new name selected, so typing starts a new search.
 	$effect(() => {

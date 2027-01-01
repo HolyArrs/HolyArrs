@@ -7,7 +7,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import { titleArtOf, pager, LibraryToolPage } from '#lib/mediafiles/index.ts';
-	import { jobsDone, langChoices, langName, missingName, missingQuery, missingWords, wantLabel, MissingList, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
+	import { jobsDone, langChoices, langName, missingName, missingQuery, missingWords, wantLabel, MissingList, MissingTitles, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
 	import { onMount } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
@@ -32,6 +32,7 @@
 	let searchingRow = $state(0);
 	// A phone gets artwork and names, and a card for the rest. The width is the one in the style below.
 	const phone = new MediaQuery('(max-width: 639px)');
+	const titles = new MissingTitles();
 	let phoneList = $state<ReturnType<typeof MissingList>>();
 
 	let language = $state(page.url.searchParams.get('language') ?? '');
@@ -123,7 +124,7 @@
 				void load();
 				phoneList?.refresh();
 			}, 500);
-			titleFilter?.refreshSoon();
+			titles.soon();
 		};
 		const tick = setInterval(poll, 3000);
 		const offs = [
@@ -140,6 +141,7 @@
 			live.on('resync', soon)
 		];
 		return () => {
+			titles.stop();
 			clearTimeout(timer);
 			clearInterval(tick);
 			offs.forEach((off) => off());
@@ -210,7 +212,7 @@
 			</select>
 		</span>
 		<span class="tp-cap pick">
-			<TitleFilter bind:this={titleFilter} value={title} short={tr('mediafiles.list.title')} name={chosenName} {kind} {language} onchoose={(id) => {
+			<TitleFilter bind:this={titleFilter} store={titles} value={title} short={tr('mediafiles.list.title')} name={chosenName} {kind} {language} onchoose={(id) => {
 				title = id;
 				filter();
 			}} />
@@ -236,7 +238,7 @@
 		<EmptyState compact icon="subtitle" title={language || kind || title ? tr('library.copies.nothingMatches') : tr('mediafiles.list.nothingMissing')} />
 	{:else}
 		{#if phone.current}
-			<MissingList bind:this={phoneList} {kind} {language} {title} {langs} onsearch={searchTitle} onepisode={(r) => searchOne(r, { title_id: r.title_id, item_id: r.item_id })} />
+			<MissingList bind:this={phoneList} store={titles} {kind} {language} {title} {langs} onsearch={searchTitle} onepisode={(r) => searchOne(r, { title_id: r.title_id, item_id: r.item_id })} />
 		{:else}
 		<div class="tp-sheet table-wrap">
 			<table class="tp-table missing">
