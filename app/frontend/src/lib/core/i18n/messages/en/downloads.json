@@ -1406,6 +1406,7 @@
 	"downloads.hl.notMoved": "Not moved after import",
 	"downloads.noDl.usenet": "Not downloading: the downloads found need a Usenet Downloader, and none is set up.",
 	"downloads.noDl.torrent": "Not downloading: the downloads found need a torrent Downloader, and none is set up.",
+	"downloads.noDl.other": "Not downloading: the downloads found need a {network} Downloader, and none is set up.",
 	"downloads.noDl.add": "Add a Downloader",
 	"downloads.hl.noUsenetDl": "no Usenet Downloader is set up",
 	"downloads.hl.noTorrentDl": "no torrent Downloader is set up",

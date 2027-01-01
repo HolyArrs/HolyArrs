@@ -103,7 +103,7 @@ type TitleView struct {
 	Stage         string     `json:"stage"`       // announced, in_cinemas, released
 	GateOpen      bool       `json:"gate_open"`   // searching may start
 	GateReason    string     `json:"gate_reason"` // why it is or is not searched yet
-	// NoDownloader names the protocol ("usenet", "torrent") wanted copies could
+	// NoDownloader names the network ("usenet", "torrent" or a plugin's own) wanted copies could
 	// not be sent for, since no Downloader takes it; "" when none.
 	NoDownloader string `json:"no_downloader,omitempty"`
 	// The main Version: its folder and Pick rules.
