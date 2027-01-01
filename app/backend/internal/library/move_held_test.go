@@ -82,6 +82,33 @@ func TestMoveTakesRecentlyDeletedCopiesAlong(t *testing.T) {
 	}
 }
 
+// A subtitle held with a replaced video, which has an Event of its own,
+// follows the video to another Library folder too.
+func TestMoveTakesSubtitlesHeldWithAVideoAlong(t *testing.T) {
+	_, s, from, id := renameWorld(t)
+	ctx := context.Background()
+	putFile(t, s, from, id, "Dune - Part Two (2024)/new.mkv", "x", "imported")
+	old := putFile(t, s, from, id, heldMovie, "y", "imported")
+	holdOne(t, s, from, id, old)
+	own := importer.HoldingDir + "/" + now.Format("2006-01-02") + "/Dune - Part Two (2024)/old.fr.srt"
+	if err := os.WriteFile(filepath.Join(from.Path, filepath.FromSlash(own)), []byte("mots"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.AddEvent(ctx, &database.Event{Kind: domain.EventSubtitleHeld, TitleID: &id,
+		Data: map[string]any{"file_id": old.ID, "moved_to": own}}); err != nil {
+		t.Fatal(err)
+	}
+	to := addFolder(t, s)
+	svc, _, _ := runQueue(t, s, nil)
+	if _, err := svc.Move(ctx, id, to.ID, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	waitJobs(t, s, 1)
+	if !onDisk(to, own) || onDisk(from, own) {
+		t.Fatal("the subtitle did not move with its video")
+	}
+}
+
 // A copy marked as one to keep is still kept by the clean-up after a move.
 func TestCleanHoldingKeepsAnUnresolvedCopyAfterAMove(t *testing.T) {
 	_, s, from, id := renameWorld(t)

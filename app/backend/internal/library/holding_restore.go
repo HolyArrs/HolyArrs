@@ -569,7 +569,7 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 			Data: map[string]any{"old_file_id": swapped, "new_file_id": h.ID, "from": swappedAt, "moved_to": swappedTo, "swapped": true}, GroupKey: GroupKey(titleID)})
 	}
 	s.Emit(ctx, &domain.Event{Actor: by, Kind: domain.EventFileBack, TitleID: &titleID, Summary: "Restored " + filepath.Base(h.Path) + " from the holding folder",
-		Data: map[string]any{"file_id": h.ID, "from": h.HeldPath, "to": h.Path, "subtitles": subsBack, "title_back": h.TitleDeleted}, GroupKey: GroupKey(titleID)})
+		Data: map[string]any{"file_id": h.ID, "from": h.HeldPath, "to": h.Path, "subtitles": subsBack, "title_back": h.TitleDeleted, "swapped": swapped != 0}, GroupKey: GroupKey(titleID)})
 	return "", nil, nil
 }
 
@@ -655,6 +655,12 @@ func (s *Service) heldSteps(ctx context.Context, p MovePlan) (steps []MoveStep, 
 			_ = json.Unmarshal([]byte(raw.String), &subs)
 			rels = append(rels, subs...)
 		}
+		// Subtitles held with a replaced video have an Event each.
+		withVideo, err := s.heldWithVideo(ctx, f.ID)
+		if err != nil {
+			return nil, nil, err
+		}
+		rels = append(rels, withVideo...)
 		for _, rel := range rels {
 			local := filepath.FromSlash(rel)
 			if seen[rel] || !strings.HasPrefix(rel, prefix) || !filepath.IsLocal(local) {
@@ -666,6 +672,25 @@ func (s *Service) heldSteps(ctx context.Context, p MovePlan) (steps []MoveStep, 
 		}
 	}
 	return steps, taken, nil
+}
+
+// heldWithVideo lists where the subtitles of a replaced File wait.
+func (s *Service) heldWithVideo(ctx context.Context, fileID int64) ([]string, error) {
+	rows, err := s.Store.ReadEvents().QueryContext(ctx, `SELECT COALESCE(json_extract(data, '$.moved_to'), '') FROM events
+		WHERE kind = ? AND json_extract(data, '$.file_id') = ?`, domain.EventSubtitleHeld, fileID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var rel string
+		if err := rows.Scan(&rel); err != nil {
+			return nil, err
+		}
+		out = append(out, rel)
+	}
+	return out, rows.Err()
 }
 
 // removeEmptyHolding removes the folders a file that left a holding folder

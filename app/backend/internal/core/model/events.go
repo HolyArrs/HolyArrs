@@ -55,6 +55,7 @@ const (
 	EventTitleRemoved      = "title_removed"              // a movie was deleted from the Library
 	EventMatchChanged      = "match_changed"              // a title is matched to another movie, show or artist now
 	EventFileHeld          = "file_held"                  // a File went to the holding folder
+	EventSubtitleHeld      = "subtitle_held"              // a subtitle went there with a replaced video
 	EventMovieFileRemoved  = "movie_file_removed"         // one file of a movie was deleted; the movie stays
 	EventHoldingCleaned    = "holding_cleaned"            // old files left the holding folder
 	EventCleanupMarked     = "cleanup_marked"             // clean-up rules put titles on the Leaving soon list
