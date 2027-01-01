@@ -757,7 +757,7 @@ func (h *handler) putIndexer(w http.ResponseWriter, r *http.Request) {
 	now := h.asSent(src)
 	if name == src.Name && p.format == src.Format && p.url == now.URL && slices.Equal(p.cats, sortedInts(src.Categories[kind])) &&
 		(p.seeders == nil || now.MinSeeders != nil && *p.seeders == *now.MinSeeders) && (p.format != "torznab" || sameSeedGoal(p.seed, now.Limits.SeedGoal)) && p.priority == now.Priority && p.use == now.UseFor &&
-		src.AllowLocal && sameKinds(src.Kinds, kindsOf(sidesOf(src.Extra))) && p.keep == src.Extra[bodyKey(h.side)] && keySame {
+		src.AllowLocal && sameKinds(src.Kinds, kindsFor(src, sidesOf(src.Extra))) && p.keep == src.Extra[bodyKey(h.side)] && keySame {
 		writeJSON(w, http.StatusAccepted, h.indexerOf(src))
 		return
 	}

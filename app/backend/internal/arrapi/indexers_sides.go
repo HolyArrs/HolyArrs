@@ -54,6 +54,25 @@ func kindsOf(sides []string) []string {
 	return out
 }
 
+// kindsFor are the kinds of a Source the apps on these sides share: theirs, and
+// one a person ticked and gave categories of its own. The app that would send
+// that kind has none on this site, so no push would ever bring it back.
+func kindsFor(src domain.Source, sides []string) []string {
+	theirs := kindsOf(sides)
+	m := src.Limits.MoreCategories
+	if m == nil {
+		return theirs
+	}
+	added := map[string]bool{"movie": len(m.Movie) > 0, "tv": len(m.TV) > 0}
+	var out []string
+	for _, k := range sources.AllKinds {
+		if slices.Contains(theirs, k) || added[k] && slices.Contains(src.Kinds, k) {
+			out = append(out, k)
+		}
+	}
+	return out
+}
+
 // sameKinds compares two kind lists in any order.
 func sameKinds(a, b []string) bool {
 	a, b = slices.Clone(a), slices.Clone(b)
@@ -224,7 +243,7 @@ func (h *handler) shared(src domain.Source, p push, name string) sources.Input {
 	if mine := src.Extra[bodyKey(h.side)]; src.URL != p.url && feedPath(src.URL) == feedPath(p.url) && (mine == "" || sentBy(h.side, mine).url == p.url) {
 		in.URL = src.URL
 	}
-	in.Kinds = kindsOf(sides)
+	in.Kinds = kindsFor(src, sides)
 	cats := map[string][]int{}
 	for _, k := range in.Kinds {
 		if c, ok := src.Categories[k]; ok {

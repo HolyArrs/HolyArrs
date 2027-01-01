@@ -76,4 +76,22 @@ func TestPushKeepsMoreCategories(t *testing.T) {
 	if !slices.Equal(in.Categories["movie"], []int{2000, 2040}) {
 		t.Fatalf("categories %v", in.Categories)
 	}
+
+	// Only Sonarr sends this site: Movies stays as long as it is ticked and has
+	// numbers of its own.
+	p := push{format: "torznab", protocol: "torrent", url: "http://prowlarr:9696/1/api", cats: []int{5000}}
+	for _, c := range []struct {
+		kinds []string
+		more  *domain.SourceMoreCategories
+		want  []string
+	}{
+		{[]string{"tv", "movie"}, more, []string{"movie", "tv"}},
+		{[]string{"tv"}, more, []string{"tv"}},
+		{[]string{"tv", "movie"}, nil, []string{"tv"}},
+	} {
+		src := domain.Source{Format: "torznab", Kinds: c.kinds, Limits: domain.SourceLimits{MoreCategories: c.more}}
+		if in := (&handler{side: "sonarr"}).shared(src, p, "Lab"); !slices.Equal(in.Kinds, c.want) {
+			t.Errorf("%v with %+v: kinds %v, want %v", c.kinds, c.more, in.Kinds, c.want)
+		}
+	}
 }

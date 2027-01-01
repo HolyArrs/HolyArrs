@@ -333,7 +333,17 @@ test('categories added to an Indexer find a movie the site files under TV/Anime'
 		await page.getByLabel('For movies', { exact: true }).fill('Anime');
 		await page.getByRole('button', { name: 'Save', exact: true }).click();
 		await expect(page.getByRole('alert').filter({ hasText: 'More categories takes up to 50 numbers' })).toBeVisible();
+		// Emptying the box keeps the section open around it.
+		await page.getByLabel('For movies', { exact: true }).fill('');
+		await expect(page.getByLabel('For movies', { exact: true })).toBeFocused();
 		await page.getByLabel('For movies', { exact: true }).fill('5070, 100012');
+		const movies = page.getByRole('group', { name: 'Media' }).getByLabel('Movies', { exact: true });
+		const unused = page.getByText('Tick Movies under Media, or these numbers are not used.');
+		await expect(unused).toHaveCount(0);
+		await movies.uncheck();
+		await expect(unused).toBeVisible();
+		await movies.check();
+		await expect(unused).toHaveCount(0);
 		await page.getByTestId('so-more-categories').screenshot({ path: test.info().outputPath('more-1280.png') });
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.getByTestId('so-more-categories').screenshot({ path: test.info().outputPath('more-390.png') });

@@ -23,7 +23,7 @@
 	import { partOff } from '#lib/mediafiles/index.ts';
 	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, takesCategories, categoriesFit, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -467,15 +467,18 @@
 				<input id="so-nolang" class="input mono" bind:value={form.no_language_languages} placeholder="uk" aria-describedby="so-nolang-hint" spellcheck="false" data-testid="so-nolang" />
 			</Field>
 			{#if takesCategories(form)}
-				<details class="more" open={!!(form.more_movie || form.more_tv)} data-testid="so-more-categories">
+				<!-- Open or shut as the form opens: emptying a box to type another value must not fold the section around it. -->
+				<details class="more" open={untrack(() => !!(form.more_movie || form.more_tv))} data-testid="so-more-categories">
 					<summary>{t('settings.sources.moreCategories')}</summary>
 					<p class="hint">{t('settings.sources.moreCategoriesHint')}</p>
 						<Field id="so-more-movie" label={t('settings.sources.moreForMovies')}>
 							<input id="so-more-movie" class="input mono" bind:value={form.more_movie} placeholder="5070, 100012" autocomplete="off" spellcheck="false" data-testid="so-more-movie" />
 						</Field>
+						{#if form.more_movie.trim() && !form.kinds.includes('movie')}<p class="notice warn" role="status">{t('settings.sources.moreNeedsKind', { kind: t('settings.sources.movies') })}</p>{/if}
 						<Field id="so-more-tv" label={t('settings.sources.moreForShows')}>
 							<input id="so-more-tv" class="input mono" bind:value={form.more_tv} placeholder="2000" autocomplete="off" spellcheck="false" data-testid="so-more-tv" />
 						</Field>
+						{#if form.more_tv.trim() && !form.kinds.includes('tv')}<p class="notice warn" role="status">{t('settings.sources.moreNeedsKind', { kind: t('settings.sources.tvShows') })}</p>{/if}
 				</details>
 			{/if}
 			<details class="more">
@@ -494,7 +497,7 @@
 					</Field>
 			</details>
 			{#if form.protocol === 'torrent' || (form.format === 'site' && siteProtocol(form.site) === 'torrent')}
-				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours || form.pack_ratio)} data-testid="so-seed-goal">
+				<details class="more" open={untrack(() => !!(form.seed_ratio || form.seed_hours || form.pack_hours || form.pack_ratio))} data-testid="so-seed-goal">
 					<summary>{t('settings.sources.seedGoal')}</summary>
 					<p class="hint">{t('settings.sources.seedGoalHint')}{#if Math.max(Number(form.seed_ratio), Number(form.pack_ratio)) >= 1000 || Math.max(Number(form.seed_hours), Number(form.pack_hours)) >= 8760}{' '}{t('settings.sources.seedNoLimit')}{/if}</p>
 						<Field id="so-seed-ratio" label={t('settings.sources.seedRatio')}>
@@ -511,7 +514,7 @@
 						</Field>
 				</details>
 			{/if}
-			<details class="more" open={!!form.proxy}>
+			<details class="more" open={untrack(() => !!form.proxy)}>
 				<summary>{t('settings.sources.proxy')}</summary>
 				<Field id="so-proxy" label={t('settings.sources.proxyAddress')}>
 					<input id="so-proxy" class="input mono" bind:value={form.proxy} autocomplete="off" spellcheck="false" placeholder={t('settings.sources.proxyExample')} />
