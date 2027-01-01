@@ -35,6 +35,9 @@ const turnedDownNamesSQL = `SELECT j.value, r.id, r.name, COALESCE(r.info_hash, 
 // turned down for it, whole or for it alone. One whose download failed counts
 // for its own protocol only, unless what it held was refused (refusedContent).
 func turnedDownNames(ctx context.Context, db *sql.DB, slotIDs []int64) (map[int64][]string, error) {
+	if len(slotIDs) == 0 {
+		return nil, nil
+	}
 	rows, err := db.QueryContext(ctx, turnedDownNamesSQL, jsonText(slotIDs))
 	if err != nil {
 		return nil, err

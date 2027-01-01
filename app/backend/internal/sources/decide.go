@@ -209,6 +209,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	var asks []policyAsk
 	var library []mediafiles.TitleRef
 	var otherTitles []mediafiles.TitleRef
+	var otherYearHits map[sourceNameKey]bool
 	loadOthers := func() []mediafiles.TitleRef {
 		if otherTitles == nil { // not read yet, or the read failed
 			otherTitles = s.otherTitleRefs(ctx, c.ti.ID)
@@ -236,8 +237,13 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			// film undoes that, not a lookup that fails now.
 			held := c.sl.HeldReleaseID != nil && f.relID == *c.sl.HeldReleaseID
 			// A feed may bring again what such a search left for a person.
-			if !f.item.OtherYear && foundByOtherYear(ctx, s.Store.Read(), f.src.ID, f.item.Title) {
-				f.item.OtherYear, all[i].item.OtherYear = true, true
+			if !f.item.OtherYear {
+				if otherYearHits == nil {
+					otherYearHits = foundByOtherYearBatch(ctx, s.Store.Read(), all[i:])
+				}
+				if otherYearHits[sourceNameKey{sourceID: f.src.ID, name: f.item.Title}] {
+					f.item.OtherYear, all[i].item.OtherYear = true, true
+				}
 			}
 			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library, f.item.OtherYear && !held)
 		}

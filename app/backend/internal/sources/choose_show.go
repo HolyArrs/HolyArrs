@@ -239,13 +239,32 @@ type otherTitleRefRow struct {
 	Status           string            `db:"status"`
 }
 
+const (
+	otherTitleRefsWhere = "state = 'active' AND id != ?"
+	otherShowRefsWhere  = "state = 'active' AND kind = 'show' AND id != ?"
+)
+
 // otherTitleRefs are the other active Titles of the library, so a loose name
 // is not read as one of them. A failed read returns nil, no others an empty list.
 func (s *Searcher) otherTitleRefs(ctx context.Context, id int64) []mediafiles.TitleRef {
-	rows, err := database.Select[otherTitleRefRow](ctx, s.Store.Read(), "titles", "state = 'active' AND id != ?", id)
+	rows, err := database.Select[otherTitleRefRow](ctx, s.Store.Read(), "titles", otherTitleRefsWhere, id)
 	if err != nil {
 		return nil
 	}
+	return refsFromRows(rows)
+}
+
+// otherShowRefs are the other active shows of the library, using the
+// titles_kind index instead of scanning movies and artists.
+func (s *Searcher) otherShowRefs(ctx context.Context, id int64) []mediafiles.TitleRef {
+	rows, err := database.Select[otherTitleRefRow](ctx, s.Store.Read(), "titles", otherShowRefsWhere, id)
+	if err != nil {
+		return nil
+	}
+	return refsFromRows(rows)
+}
+
+func refsFromRows(rows []otherTitleRefRow) []mediafiles.TitleRef {
 	refs := make([]mediafiles.TitleRef, 0, len(rows))
 	for _, r := range rows {
 		refs = append(refs, titleRef(mediafiles.Title{
