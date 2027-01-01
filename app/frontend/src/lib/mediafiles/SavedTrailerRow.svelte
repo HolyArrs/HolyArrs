@@ -1,5 +1,6 @@
 <!-- A title page's saved trailer: what is beside the title, and the button to download it. -->
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { plainMessage } from '#lib/core/settings.ts';
@@ -12,6 +13,13 @@
 	type Trailer = { state: '' | 'saving' | 'saved' | 'present' | 'none' | 'failed'; height?: number; can: boolean };
 	let trailer = $state<Trailer | null>(null);
 	let asking = $state(false);
+	let watchTimer: ReturnType<typeof setTimeout> | undefined;
+	let destroyed = false;
+
+	onDestroy(() => {
+		destroyed = true;
+		clearTimeout(watchTimer);
+	});
 
 	$effect(() => {
 		const id = titleId;
@@ -32,6 +40,7 @@
 		return () => {
 			gone = true;
 			clearTimeout(timer);
+			clearTimeout(watchTimer);
 		};
 	});
 
@@ -56,24 +65,30 @@
 		asking = true;
 		const id = titleId;
 		try {
-			trailer = await api.post<Trailer>(`/titles/${id}/trailer`);
+			const got = await api.post<Trailer>(`/titles/${id}/trailer`);
+			if (destroyed || id !== titleId) return;
+			trailer = got;
 			watch(id);
 		} catch (e) {
-			toasts.push(t('mediafiles.trailer.couldNot'), 'fail', { body: plainMessage(e) });
+			if (!destroyed) toasts.push(t('mediafiles.trailer.couldNot'), 'fail', { body: plainMessage(e) });
 		} finally {
-			asking = false;
+			if (!destroyed) asking = false;
 		}
 	}
 
 	// Follows the download until it ends or the page moves on.
 	function watch(id: number) {
-		setTimeout(async () => {
-			if (id !== titleId || trailer?.state !== 'saving') return;
+		clearTimeout(watchTimer);
+		watchTimer = setTimeout(async () => {
+			if (destroyed || id !== titleId || trailer?.state !== 'saving') return;
+			let got: Trailer;
 			try {
-				trailer = await api.get<Trailer>(`/titles/${id}/trailer`);
+				got = await api.get<Trailer>(`/titles/${id}/trailer`);
 			} catch {
 				return;
 			}
+			if (destroyed || id !== titleId) return;
+			trailer = got;
 			watch(id);
 		}, 3000);
 	}

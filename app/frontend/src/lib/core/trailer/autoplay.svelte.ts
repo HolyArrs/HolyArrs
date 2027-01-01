@@ -43,13 +43,40 @@ let loading: Promise<void> | null = null;
 const warmed = new Map<string, Warm>();
 const refused = new Set<string>();
 
-const streams = new Map<string, Promise<Stream | null>>();
+// Maximum entries held in each long-session trailer cache.
+export const STREAMS_MAX = 300;
+export const MISSES_MAX = 300;
+export const ARTIST_VIDEOS_MAX = 300;
+export const REFUSED_MAX = 300;
+
+function putCapped<K, V>(m: Map<K, V>, k: K, v: V, max: number) {
+	if (m.has(k)) m.delete(k);
+	else if (m.size >= max) {
+		const first = m.keys().next().value;
+		if (first !== undefined) m.delete(first);
+	}
+	m.set(k, v);
+}
+
+function addCapped<V>(s: Set<V>, v: V, max: number) {
+	if (s.has(v)) s.delete(v);
+	else if (s.size >= max) {
+		const first = s.values().next().value;
+		if (first !== undefined) s.delete(first);
+	}
+	s.add(v);
+}
+
+type StreamEntry = { p: Promise<Stream | null>; expiresAt: number };
+
+const streams = new Map<string, StreamEntry>();
 const misses = new Map<string, TrailerMiss>();
 // A missing trailer is kept as an answer, unlike a failed ask, so nobody asks twice.
 const NONE = Symbol('no trailer') as unknown as Stream;
 
 // An address close to expiry is as good as gone.
 const fresh = (s: Stream | null | undefined) => !!s?.url && Date.parse(s.expires_at) > Date.now() + 60_000;
+const streamEntryFresh = (e: StreamEntry | undefined) => !!e && (e.expiresAt === 0 || e.expiresAt === Infinity || e.expiresAt > Date.now() + 60_000);
 
 // A card must stay on screen this long before its title is named to the server.
 export const IN_VIEW_MS = 300;
@@ -57,12 +84,12 @@ const batch = prefetchQueue({
 	send: async (ids) => {
 		const b = await api.get<{ streams: Record<string, Stream>; videos?: Record<string, HeroVideo>; pending: string[] }>(`/trailer/batch?ids=${ids.map(encodeURIComponent).join(',')}&language=${lang()}`);
 		for (const [id, s] of Object.entries(b?.streams ?? {})) {
-			if (fresh(s) && !streams.has(id)) streams.set(id, Promise.resolve(s));
+			if (fresh(s) && !streamEntryFresh(streams.get(id))) putCapped(streams, id, { p: Promise.resolve(s), expiresAt: Date.parse(s.expires_at) }, STREAMS_MAX);
 		}
 		for (const [id, v] of Object.entries(b?.videos ?? {})) {
-			if (freshVideo(v) && !artistVideos.has(id)) artistVideos.set(id, Promise.resolve(v));
+			if (freshVideo(v) && !artistVideos.has(id)) putCapped(artistVideos, id, Promise.resolve(v), ARTIST_VIDEOS_MAX);
 		}
-		return (b?.pending ?? []).filter((id) => !streams.has(id) && !artistVideos.has(id));
+		return (b?.pending ?? []).filter((id) => !streamEntryFresh(streams.get(id)) && !artistVideos.has(id));
 	}
 });
 let seen: IntersectionObserver | null = null;
@@ -243,7 +270,7 @@ export function artistVideo(mbid: string, signal?: AbortSignal): Promise<HeroVid
 	p.then((v) => {
 		if (!v && artistVideos.get(k) === mine) artistVideos.delete(k);
 	});
-	artistVideos.set(k, p);
+	putCapped(artistVideos, k, p, ARTIST_VIDEOS_MAX);
 	return p;
 }
 
@@ -291,7 +318,7 @@ function warm(urls: string[]) {
 	};
 	v.addEventListener('error', () => {
 		if (w.dead || v.getAttribute('src') !== w.url) return;
-		refused.add(w.url);
+		addCapped(refused, w.url, REFUSED_MAX);
 		warmed.delete(w.url);
 		if (++i < list.length) go();
 		else (forget(w), drop(v));
@@ -321,7 +348,7 @@ function onSeen(entries: IntersectionObserverEntry[]) {
 				target,
 				setTimeout(() => {
 					const tid = viewIds.get(target);
-					if (!tid || streams.has(tid)) return;
+					if (!tid || streamEntryFresh(streams.get(tid))) return;
 					void loadUISettings().then(() => autoplayHere() && batch.add(tid));
 				}, IN_VIEW_MS)
 			);
@@ -353,28 +380,37 @@ function lang(): string {
 
 function directStream(kind: 'movie' | 'show', tmdb: string, signal?: AbortSignal): Promise<Stream | null> {
 	const k = `${kind}:${tmdb}`;
-	let p = streams.get(k);
-	if (!p) {
-		const ctl = new AbortController();
-		const t = setTimeout(() => ctl.abort(), 9000);
-		signal?.addEventListener('abort', () => ctl.abort(), { once: true });
-		p = api
-			.get<Stream>(`/trailer/${kind}/${encodeURIComponent(tmdb)}?language=${lang()}`, ctl.signal)
-			.then((s) => (fresh(s) ? s : null))
-			// A 404 means no trailer, remembered with the server's reason and key so a second player does not ask again.
-			// A title not looked up yet comes with its key alone, for the embed. Other failures may be asked again.
-			.catch((e) => {
-				if (!(e instanceof ApiError) || e.status !== 404) return null;
-				const { reason, key } = e.body ?? {};
-				if ((typeof reason === 'string' && reason) || (typeof key === 'string' && key)) misses.set(k, { reason: typeof reason === 'string' ? reason : '', key: typeof key === 'string' ? key : '' });
-				return NONE;
-			})
-			.finally(() => clearTimeout(t));
-		p.then((s) => {
-			if (!s) streams.delete(k);
-		});
-		p = p.then((s) => (s === NONE ? null : s));
-		streams.set(k, p);
-	}
-	return p;
+	const hit = streams.get(k);
+	if (hit && streamEntryFresh(hit)) return hit.p;
+	if (hit) streams.delete(k);
+	const ctl = new AbortController();
+	const t = setTimeout(() => ctl.abort(), 9000);
+	signal?.addEventListener('abort', () => ctl.abort(), { once: true });
+	const entry: StreamEntry = { p: Promise.resolve(null), expiresAt: 0 };
+	const raw = api
+		.get<Stream>(`/trailer/${kind}/${encodeURIComponent(tmdb)}?language=${lang()}`, ctl.signal)
+		.then((s) => (fresh(s) ? s : null))
+		// A 404 means no trailer, remembered with the server's reason and key so a second player does not ask again.
+		// A title not looked up yet comes with its key alone, for the embed. Other failures may be asked again.
+		.catch((e) => {
+			if (!(e instanceof ApiError) || e.status !== 404) return null;
+			const { reason, key } = e.body ?? {};
+			if ((typeof reason === 'string' && reason) || (typeof key === 'string' && key)) putCapped(misses, k, { reason: typeof reason === 'string' ? reason : '', key: typeof key === 'string' ? key : '' }, MISSES_MAX);
+			return NONE;
+		})
+		.finally(() => clearTimeout(t));
+	entry.p = raw.then((s) => {
+		if (!s) {
+			if (streams.get(k) === entry) streams.delete(k);
+			return null;
+		}
+		if (s === NONE) {
+			entry.expiresAt = Infinity;
+			return null;
+		}
+		entry.expiresAt = Date.parse(s.expires_at);
+		return s;
+	});
+	putCapped(streams, k, entry, STREAMS_MAX);
+	return entry.p;
 }

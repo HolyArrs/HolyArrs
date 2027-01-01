@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const get = vi.fn();
 vi.mock('../core/api.ts', () => ({ api: { get: (url: string) => get(url) } }));
-const { firstPageURL, prefetchPerson, takePrefetched } = await import('./person-prefetch.ts');
+const { PREFETCH_MAX, firstPageURL, prefetchPerson, takePrefetched } = await import('./person-prefetch.ts');
 
 describe('person prefetch', () => {
 	beforeEach(() => get.mockReset().mockImplementation(async (url: string) => ({ url })));
@@ -28,5 +28,15 @@ describe('person prefetch', () => {
 		await Promise.resolve();
 		await Promise.resolve();
 		expect(takePrefetched(firstPageURL('5', 'oldest'), 10)).toBeNull();
+	});
+
+	it('sweeps expired entries and caps cached people at PREFETCH_MAX', () => {
+		prefetchPerson('old', 'oldest', 0);
+		for (let i = 0; i < PREFETCH_MAX + 5; i++) {
+			prefetchPerson(`p${i}`, 'oldest', 100_000);
+		}
+		expect(takePrefetched(firstPageURL('old', 'oldest'), 100_000)).toBeNull();
+		expect(takePrefetched(firstPageURL('p0', 'oldest'), 100_000)).toBeNull();
+		expect(takePrefetched(firstPageURL(`p${PREFETCH_MAX + 4}`, 'oldest'), 100_000)).not.toBeNull();
 	});
 });

@@ -59,12 +59,15 @@ export function tip(node: HTMLElement, opts: string | { text: string; side?: Tip
 	const focus = (e: FocusEvent) => {
 		if ((e.target as Element | null)?.matches(':focus-visible')) show();
 	};
+	const key = (e: KeyboardEvent) => {
+		if (e.key === 'Escape') hideTip();
+	};
 	node.addEventListener('pointerenter', enter);
 	node.addEventListener('pointerleave', hideTip);
 	node.addEventListener('pointerdown', hideTip);
 	node.addEventListener('focusin', focus);
 	node.addEventListener('focusout', hideTip);
-	node.addEventListener('keydown', (e) => e.key === 'Escape' && hideTip());
+	node.addEventListener('keydown', key);
 	return {
 		update(next: string | { text: string; side?: TipSide }) {
 			o = typeof next === 'string' ? { text: next, side: 'below' } : { side: 'below', ...next };
@@ -76,6 +79,7 @@ export function tip(node: HTMLElement, opts: string | { text: string; side?: Tip
 			node.removeEventListener('pointerdown', hideTip);
 			node.removeEventListener('focusin', focus);
 			node.removeEventListener('focusout', hideTip);
+			node.removeEventListener('keydown', key);
 		}
 	};
 }

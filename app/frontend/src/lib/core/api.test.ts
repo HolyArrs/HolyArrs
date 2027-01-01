@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError, READ_WAIT, createClient, isIncomplete, isSourceOff, keepFor, message } from './api.ts';
+import { ApiError, READ_WAIT, SHARED_MAX, createClient, isIncomplete, isSourceOff, keepFor, message } from './api.ts';
 import { appLanguage } from './i18n/i18n.svelte.ts';
 
 function reply(status: number, body?: unknown, headers: Record<string, string> = {}) {
@@ -362,5 +362,26 @@ describe('a read that never answers (#447)', () => {
 		await new Promise((ok) => setTimeout(ok, 0));
 		stop.abort();
 		await expect(p).rejects.toMatchObject({ name: 'AbortError' });
+	});
+
+	it('bounds shared finished GETs at SHARED_MAX without dropping in-flight GETs', async () => {
+		let releaseInflight: (r: Response) => void = () => {};
+		const f = vi.fn((u: string) => {
+			if (u.endsWith('/inflight')) return new Promise<Response>((ok) => (releaseInflight = ok));
+			return Promise.resolve(reply(200, { ok: true }, { 'Cache-Control': 'max-age=60' }));
+		});
+		const c = createClient(f, () => undefined);
+		const inflight = c.get('/inflight');
+		for (let i = 0; i < SHARED_MAX + 5; i++) {
+			await c.get(`/item/${i}`);
+		}
+		// In-flight GET is still shared while pending.
+		const inflight2 = c.get('/inflight');
+		expect(f.mock.calls.filter((x) => String((x as unknown[])[0]).endsWith('/inflight'))).toHaveLength(1);
+		// Oldest finished entry was evicted.
+		expect(c.has('/item/0')).toBe(false);
+		expect(c.has(`/item/${SHARED_MAX + 4}`)).toBe(true);
+		releaseInflight(reply(200, { done: true }));
+		await expect(Promise.all([inflight, inflight2])).resolves.toEqual([{ done: true }, { done: true }]);
 	});
 });

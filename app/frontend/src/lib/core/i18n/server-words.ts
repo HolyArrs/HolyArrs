@@ -151,10 +151,18 @@ export function serverWords(text: string | null | undefined): string | null | un
 	const tb = ensureTables();
 	if (cache.lang !== lang.words) (cache.lang = lang.words), cache.lines.clear();
 	let line = cache.lines.get(text);
-	if (line === undefined) cache.lines.set(text, (line = lookCapped(text, tb)));
+	if (line === undefined) {
+		if (cache.lines.size >= LINE_CACHE_MAX) {
+			const first = cache.lines.keys().next().value;
+			if (first !== undefined) cache.lines.delete(first);
+		}
+		cache.lines.set(text, (line = lookCapped(text, tb)));
+	}
 	return line;
 }
 
+export const LINE_CACHE_MAX = 2000;
+export const serverWordsCacheSize = (): number => cache.lines.size;
 const cache = { lang: null as Record<string, string> | null, lines: new Map<string, string>() };
 
 // Some pages get a stored line with a full stop put after it; an unknown line ending in one is read without it.
