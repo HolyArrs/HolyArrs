@@ -328,6 +328,11 @@ export function ofKind<T extends { kind: string }>(titles: T[], kind: string): T
 	return kind ? titles.filter((x) => x.kind === (kind === 'episode' ? 'show' : kind)) : titles;
 }
 
+/** The movies and shows that fit the kind and the language picked; '' is any. */
+export function titlesFor(titles: MissingTitle[], kind: string, language: string): MissingTitle[] {
+	return ofKind(titles, kind).filter((x) => !language || x.languages?.includes(language));
+}
+
 // The filter's titles in choice order, each with its folded name and year, as
 // the options show them. Built once per list or language, so a keystroke only
 // compares strings.

@@ -549,40 +549,55 @@ test('Missing subtitles: after two quick filter changes the late answer to the f
 	await p.context().close();
 });
 
-test('Missing subtitles on a phone: artwork and names only, all rows one size, and a card with the languages, Search and the way to the title', async ({ browser }) => {
+test('Missing subtitles on a phone: one row for each movie or show, artwork and name only, and a card with the rest', async ({ browser }) => {
 	const ph = await fresh(browser, 390);
 	await signIn(ph, owner());
-	const show = { file_id: 1, item_id: 1, language: 'es', forced: false, hearing_impaired: false, title_id: 902, title: 'Birch Hollow', kind: 'episode', season: 1, episode: 1, state: 'wanted', tries: 0 };
-	const long = { ...show, file_id: 2, item_id: 2, title: 'The Extraordinarily Long and Winding Adventures of the Northern Lighthouse Keepers' };
-	const movie = { ...show, file_id: 3, item_id: 3, title_id: 903, title: 'Alder Bay', kind: 'movie', season: undefined, episode: undefined };
-	const last = { ...show, file_id: 9, item_id: 9, title: 'Cedar Point' };
-	// Two versions of the movie: both miss Spanish, one of them also English and the other Spanish for the hearing impaired.
-	const other = [movie, { ...movie, file_id: 4 }, { ...movie, file_id: 4, hearing_impaired: true }];
-	let missing = [show, long, { ...movie, language: 'en' }, ...other, last];
-	await ph.route(/missing\?.*titles=0/, (route) => route.fulfill({ json: { missing, total: missing.length } }));
+	const one = { forced: false, hearing_impaired: false, state: 'wanted', tries: 0 };
+	const show = { ...one, title_id: 902, title: 'Birch Hollow', kind: 'episode', season: 1 };
+	const movie = { ...one, title_id: 903, title: 'Cedar Point', kind: 'movie', item_id: 30 };
+	// The show misses two episodes, one of them in two languages. The movie has two versions: both miss Spanish, one also for the hearing impaired.
+	let missing = [
+		{ ...show, file_id: 1, item_id: 11, episode: 1, language: 'en' },
+		{ ...show, file_id: 1, item_id: 11, episode: 1, language: 'es' },
+		{ ...show, file_id: 2, item_id: 12, episode: 2, language: 'es' },
+		{ ...movie, file_id: 3, language: 'es' },
+		{ ...movie, file_id: 4, language: 'es' },
+		{ ...movie, file_id: 4, language: 'es', hearing_impaired: true },
+		{ ...movie, file_id: 5, item_id: 50, title_id: 905, title: 'Elm Ridge', language: 'es' }
+	];
+	const long = { ...title(901, 'The Extraordinarily Long and Winding Adventures of the Northern Lighthouse Keepers'), kind: 'show', languages: ['en'] };
+	const titles = () => [long, ...[902, 903, 905].flatMap((id) => {
+		const mine = missing.filter((m) => m.title_id === id);
+		return mine.length ? [{ ...title(id, mine[0].title), kind: mine[0].kind === 'movie' ? 'movie' : 'show', count: mine.length, languages: [...new Set(mine.map((m) => m.language))] }] : [];
+	})];
+	await ph.route(/titles_only=1/, (route) => route.fulfill({ json: { titles: titles() } }));
+	await ph.route(/missing\?.*titles=0/, (route) => {
+		const id = Number(new URL(route.request().url()).searchParams.get('title'));
+		const rows = missing.filter((m) => !id || m.title_id === id);
+		return route.fulfill({ json: { missing: rows, total: rows.length } });
+	});
 	// The live stream says nothing until a subtitle is found.
 	let streams = 0;
 	const found: (() => void)[] = [];
 	const news = [0, 1].map(() => new Promise<void>((done) => found.push(done)));
 	await ph.route(/\/live(?:\?|$)/, async (route) => {
 		const n = streams++;
-		await news[n - 1];
 		if (n > 2) return route.fulfill({ status: 204 });
+		if (n) await news[n - 1];
 		return route.fulfill({ contentType: 'text/event-stream', body: `retry: 100\nid: one-${n + 1}\ndata: ${n ? '{"topic":"event","data":{"Kind":"subtitle_added"}}' : '{"topic":"ping","data":{}}'}\n\n` });
 	});
 	await ph.goto('/library/missing-subtitles');
 	const rows = ph.getByTestId('missing-title');
-	// A movie is one row, also with two versions and two languages.
 	await expect(rows).toHaveCount(4);
-	await expect(rows.nth(0)).toHaveAccessibleName('Birch Hollow S01E01');
-	await expect(rows.nth(1)).toHaveAccessibleName(/^The Extraordinarily Long .* Keepers S01E01$/);
-	await expect(rows.nth(2)).toHaveAccessibleName('Alder Bay');
-	const heights = await rows.evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
-	expect(new Set(heights).size).toBe(1);
-	// Each name is one line, and a cut one keeps its episode.
-	const lines = await rows.locator('.nm').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
-	expect(new Set(lines).size).toBe(1);
-	await expect(rows.nth(1).getByText('S01E01')).toBeInViewport({ ratio: 1 });
+	await expect(rows.nth(0)).toHaveAccessibleName(/^The Extraordinarily Long .* Keepers$/);
+	await expect(rows.nth(1)).toHaveAccessibleName('Birch Hollow');
+	await expect(rows.nth(2)).toHaveAccessibleName('Cedar Point');
+	// Nothing about episodes or languages in the list, and every row the same size with its name on one line.
+	await expect(ph.locator('main')).not.toContainText(/S\d\dE\d\d|Not looked for yet/);
+	for (const l of [rows, rows.locator('.nm')]) {
+		const heights = await l.evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().height)));
+		expect(new Set(heights).size).toBe(1);
+	}
 
 	// The three filters and Search all share one row, the filters equally wide; a filter says what is picked.
 	const bar = ph.getByRole('toolbar', { name: 'Missing subtitles' });
@@ -593,35 +608,44 @@ test('Missing subtitles on a phone: artwork and names only, all rows one size, a
 	await expect(bar.getByRole('button', { name: 'Search all' })).toBeEnabled();
 	await ph.getByLabel('Kind').selectOption('movie');
 	await expect(bar.locator('.name').nth(1)).toHaveText('Movies');
+	await expect(rows).toHaveCount(2);
+	await ph.getByLabel('Kind').selectOption('');
 	await noSidewaysScroll(ph);
 	await axe(ph, 'phone missing subtitles');
 
+	const asked: unknown[] = [];
+	await ph.route(/\/api\/v1\/subtitles\/(missing\/)?search$/, (route) => {
+		asked.push(route.request().postDataJSON());
+		return route.fulfill({ json: { queued: 1, job_ids: [] } });
+	});
+	// A show: its episodes, each with its own search, and Search for all of them.
+	await rows.nth(1).click();
+	const showCard = ph.getByRole('dialog', { name: 'Birch Hollow' });
+	await expect(showCard.locator('.eps .ep')).toHaveText([/^S01E01\s*English, Spanish · Not looked for yet$/, /^S01E02\s*Spanish · Not looked for yet$/]);
+	await expect(showCard.getByRole('link', { name: 'Go to show' })).toHaveAttribute('href', /\/library\/902$/);
+	await axe(ph, 'phone missing subtitles show card');
+	await showCard.getByRole('button', { name: /Spanish.*Birch Hollow S01E02/ }).click();
+	await expect.poll(() => asked).toEqual([{ title_id: 902, item_id: 12 }]);
+	await showCard.getByRole('button', { name: 'Search', exact: true }).click();
+	await expect(showCard).toBeHidden();
+	await expect.poll(() => asked.slice(1)).toEqual([{ title_id: 902 }]);
+	await expect(rows.nth(1)).toBeFocused();
+
+	// A movie: its languages, two versions that say the same only once.
 	await rows.nth(2).click();
-	const card = ph.getByRole('dialog', { name: 'Alder Bay' });
-	await expect(card.getByRole('listitem')).toHaveText([/^English\s*Not looked for yet$/, /^Spanish\s*Not looked for yet$/, /^Spanish, .+\s*Not looked for yet$/]);
+	const card = ph.getByRole('dialog', { name: 'Cedar Point' });
+	await expect(card.getByRole('listitem')).toHaveText([/^Spanish\s*Not looked for yet$/, /^Spanish, .+\s*Not looked for yet$/]);
 	await expect(card.getByRole('link', { name: 'Go to movie' })).toHaveAttribute('href', /\/library\/903$/);
-	await axe(ph, 'phone missing subtitles card');
-	// A language found meanwhile leaves the card.
-	missing = [show, long, movie, last];
+	await axe(ph, 'phone missing subtitles movie card');
+	// What is found meanwhile leaves the card. The last one closes it, and the focus goes to the row that took its place.
+	missing = missing.filter((m) => m.title_id !== 903 || !m.hearing_impaired);
 	found[0]();
 	await expect(card.getByRole('listitem')).toHaveText([/^Spanish\s*Not looked for yet$/]);
-	const asked: unknown[] = [];
-	await ph.route('**/api/v1/subtitles/search', (route) => {
-		asked.push(route.request().postDataJSON());
-		return route.fulfill({ json: { job_ids: [] } });
-	});
-	await card.getByRole('button', { name: 'Search', exact: true }).click();
-	await expect(card).toBeHidden();
-	expect(asked).toEqual([{ title_id: 903, item_id: 3 }]);
-	await expect(rows.nth(2)).toBeFocused();
-	// The last one found closes the card, and the focus goes to the row that took its place.
-	await rows.nth(2).click();
-	await expect(card).toBeVisible();
-	missing = [show, long, last];
+	missing = missing.filter((m) => m.title_id !== 903);
 	found[1]();
 	await expect(card).toBeHidden();
 	await expect(rows).toHaveCount(3);
-	await expect(rows.nth(2)).toHaveAccessibleName('Cedar Point S01E01');
+	await expect(rows.nth(2)).toHaveAccessibleName('Elm Ridge');
 	await expect(rows.nth(2)).toBeFocused();
 	await ph.context().close();
 });

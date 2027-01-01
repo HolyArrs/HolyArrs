@@ -13,6 +13,7 @@ import {
 	matchTitles,
 	ofKind,
 	titleIndex,
+	titlesFor,
 	followOption,
 	hasSearch,
 	oncePer,
@@ -320,6 +321,14 @@ describe('langName', () => {
 		expect(ofKind([movie, show], 'movie')).toEqual([movie]);
 		expect(ofKind([movie, show], 'episode')).toEqual([show]);
 		expect(ofKind([movie, show], '')).toEqual([movie, show]);
+	});
+	it('titles fit the kind and the language picked', () => {
+		const movie = { id: 1, name: 'Dune', kind: 'movie', count: 1, languages: ['es'] };
+		const show = { id: 2, name: 'Dune Prophecy', kind: 'show', count: 3, languages: ['en', 'es'] };
+		expect(titlesFor([movie, show], '', '')).toEqual([movie, show]);
+		expect(titlesFor([movie, show], 'movie', 'es')).toEqual([movie]);
+		expect(titlesFor([movie, show], '', 'en')).toEqual([show]);
+		expect(titlesFor([movie, show], 'movie', 'en')).toEqual([]);
 	});
 	it('the title filter tells same-named titles apart by the year the options show', () => {
 		const titles = [

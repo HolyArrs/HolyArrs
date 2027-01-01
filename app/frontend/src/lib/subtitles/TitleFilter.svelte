@@ -8,7 +8,7 @@
 	import { popIn, popOut } from '#lib/core/transitions.ts';
 	import { placePanel } from '#lib/ui/popover-place.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { followOption, hasSearch, matchTitles, ofKind, oncePer, optionTitle, titleIndex, TITLE_MATCHES, type MissingTitle } from './api.ts';
+	import { followOption, hasSearch, matchTitles, ofKind, oncePer, optionTitle, titleIndex, titlesFor, TITLE_MATCHES, type MissingTitle } from './api.ts';
 
 	let {
 		value,
@@ -83,7 +83,7 @@
 		if (value && name) named = { id: value, name };
 	});
 	// Only the options keep to the picked kind and language; a chosen title outside them is still named from the whole list.
-	const index = $derived(titleIndex(ofKind(titles, kind).filter((x) => !language || x.languages?.includes(language))));
+	const index = $derived(titleIndex(titlesFor(titles, kind, language)));
 	// Named as its option is, year included when the list has one, so same-named titles stay apart.
 	const label = (m: MissingTitle) => (m.year ? `${m.name} (${m.year})` : m.name);
 	const listed = $derived(value ? titles.find((x) => x.id === value) : undefined);

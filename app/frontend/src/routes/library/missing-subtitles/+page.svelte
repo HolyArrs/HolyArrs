@@ -32,6 +32,7 @@
 	let searchingRow = $state(0);
 	// A phone gets artwork and names, and a card for the rest. The width is the one in the style below.
 	const phone = new MediaQuery('(max-width: 639px)');
+	let phoneList = $state<ReturnType<typeof MissingList>>();
 
 	let language = $state(page.url.searchParams.get('language') ?? '');
 	let kind = $state(page.url.searchParams.get('kind') ?? '');
@@ -107,7 +108,7 @@
 	let artAsk = 0;
 	$effect(() => {
 		const ask = ++artAsk;
-		void titleArtOf(rows.map((r) => r.title_id)).then((m) => {
+		void titleArtOf(phone.current ? [] : rows.map((r) => r.title_id)).then((m) => {
 			if (ask === artAsk) art = m;
 		});
 	});
@@ -118,7 +119,10 @@
 		// The title list, once read, can change with the rows.
 		const soon = () => {
 			clearTimeout(timer);
-			timer = setTimeout(load, 500);
+			timer = setTimeout(() => {
+				void load();
+				phoneList?.refresh();
+			}, 500);
 			titleFilter?.refreshSoon();
 		};
 		const tick = setInterval(poll, 3000);
@@ -142,17 +146,22 @@
 		};
 	});
 
-	async function searchAll() {
-		if (searchAllBusy) return;
+	const searchAll = () => searchTitle(title);
+	// Everything the filters show, or one movie or show of it. The ones of a search that still runs stay counted.
+	async function searchTitle(id: number) {
+		if (searchAllPending) return;
 		searchAllPending = true;
 		try {
 			const body: Record<string, unknown> = {};
 			if (language) body.language = language;
 			if (kind) body.kind = kind;
-			if (title) body.title_id = title;
+			if (id) body.title_id = id;
 			const r = await api.post<{ queued: number; job_ids: number[] }>('/subtitles/missing/search', body);
-			jobIds = r.job_ids ?? [];
-			jobStates = {};
+			if (!running) {
+				jobIds = [];
+				jobStates = {};
+			}
+			for (const j of r.job_ids ?? []) if (!jobIds.includes(j)) jobIds.push(j);
 			toasts.push(tr('shows.sheet.searchingSubs'), 'info', { body: tr('mediafiles.unit.file.' + (r.queued === 1 ? 'one' : 'other'), { n: r.queued }) });
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: message(e) });
@@ -227,7 +236,7 @@
 		<EmptyState compact icon="subtitle" title={language || kind || title ? tr('library.copies.nothingMatches') : tr('mediafiles.list.nothingMissing')} />
 	{:else}
 		{#if phone.current}
-			<MissingList {rows} {art} {langs} onsearch={(r) => searchOne(r, { title_id: r.title_id, item_id: r.item_id })} />
+			<MissingList bind:this={phoneList} {kind} {language} {title} {langs} onsearch={searchTitle} onepisode={(r) => searchOne(r, { title_id: r.title_id, item_id: r.item_id })} />
 		{:else}
 		<div class="tp-sheet table-wrap">
 			<table class="tp-table missing">
@@ -254,7 +263,7 @@
 			</table>
 		</div>
 		{/if}
-		{#if pages.prev !== null || pages.next !== null}
+		{#if !phone.current && (pages.prev !== null || pages.next !== null)}
 			<nav class="tp-foot" aria-label={tr('mediafiles.releaseList.pages')}>
 				<Button icon="chevronLeft" disabled={pages.prev === null} onclick={() => go(pages.prev)}>{tr('mediafiles.releaseList.back')}</Button>
 				<span class="tp-note">{tr('library.copies.range', { from: pages.from, to: pages.to, total })}</span>
