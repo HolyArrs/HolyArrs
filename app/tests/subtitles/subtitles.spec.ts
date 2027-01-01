@@ -462,8 +462,7 @@ test('Missing subtitles: the title list keeps to the kind picked beside it', asy
 test('Missing subtitles: the title list keeps to the language picked beside it', async ({ browser }) => {
 	const p = await fresh(browser);
 	await signIn(p, owner());
-	await p.route(/titles_only=1/, (route) => route.fulfill({ json: { titles: [title(901, 'Alder Bay'), title(902, 'Birch Hollow'), { ...title(903, 'Cedar Point'), kind: 'show' }] } }));
-	await p.route(/ids_only=1/, (route) => route.fulfill({ json: { title_ids: new URL(route.request().url()).searchParams.get('language') === 'es' ? [902, 903] : [901] } }));
+	await p.route(/titles_only=1/, (route) => route.fulfill({ json: { titles: [{ ...title(901, 'Alder Bay'), languages: ['en'] }, { ...title(902, 'Birch Hollow'), languages: ['es'] }, { ...title(903, 'Cedar Point'), kind: 'show', languages: ['es'] }] } }));
 	await p.goto('/library/missing-subtitles?language=es');
 	const box = p.getByRole('combobox', { name: 'Movie or show' });
 	const options = p.getByRole('listbox', { name: 'Movie or show' }).getByRole('option');

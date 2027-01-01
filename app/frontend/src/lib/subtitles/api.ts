@@ -226,6 +226,7 @@ export interface MissingTitle {
 	kind: string;
 	count: number;
 	year?: number;
+	languages?: string[];
 }
 
 export interface SiteForm {

@@ -44,19 +44,12 @@
 		visit.abort();
 	});
 
-	// The titles missing the picked language. The list names every language's, so these are asked for beside it.
-	let inLanguage = $state<{ language: string; ids: Set<number> }>();
 	// One read at a time; a refresh asked for meanwhile runs after it.
 	function read() {
 		if (reading) return;
-		const asked = language;
-		reading = Promise.all([
-			api.get<{ titles: MissingTitle[] }>('/subtitles/missing?titles_only=1', visit.signal),
-			asked ? api.get<{ title_ids: number[] }>(`/subtitles/missing?ids_only=1&language=${encodeURIComponent(asked)}`, visit.signal) : undefined
-		]).then(
-			([r, only]) => {
+		reading = api.get<{ titles: MissingTitle[] }>('/subtitles/missing?titles_only=1', visit.signal).then(
+			(r) => {
 				titles = r.titles;
-				inLanguage = only && { language: asked, ids: new Set(only.title_ids) };
 				loaded = true;
 				failed = false;
 			},
@@ -73,14 +66,6 @@
 			}
 		});
 	}
-	// Another language picked after the box read its list: read the titles missing that one.
-	$effect(() => {
-		void language;
-		untrack(() => {
-			if (reading) again = true;
-			else if (loaded && language) read();
-		});
-	});
 	function firstUse() {
 		if (!loaded) read();
 	}
@@ -95,11 +80,7 @@
 		if (value && name) named = { id: value, name };
 	});
 	// Only the options keep to the picked kind and language; a chosen title outside them is still named from the whole list.
-	const index = $derived.by(() => {
-		const list = ofKind(titles, kind);
-		const only = language && inLanguage?.language === language ? inLanguage.ids : null;
-		return titleIndex(only ? list.filter((x) => only.has(x.id)) : list);
-	});
+	const index = $derived(titleIndex(ofKind(titles, kind).filter((x) => !language || x.languages?.includes(language))));
 	// Named as its option is, year included when the list has one, so same-named titles stay apart.
 	const label = (m: MissingTitle) => (m.year ? `${m.name} (${m.year})` : m.name);
 	const listed = $derived(value ? titles.find((x) => x.id === value) : undefined);
