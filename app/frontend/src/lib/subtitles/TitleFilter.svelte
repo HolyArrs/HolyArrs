@@ -103,8 +103,6 @@
 	let panel = $state<HTMLElement>();
 	let pos = $state('');
 	const PANEL_WIDTH = 440;
-	// The widest window where the box fills the bar, as in the style below.
-	const PHONE_MAX = 639;
 
 	const found = $derived(matchTitles(index, editing ? text : ''));
 	const count = $derived(found.shown.length + 1);
@@ -199,9 +197,8 @@
 		const b = input.getBoundingClientRect();
 		const vh = window.innerHeight;
 		const vw = document.documentElement.clientWidth;
-		// As wide as the box at least, room for a long name, never past the window's edges. On a phone the box fills the
-		// bar, and the panel matches it.
-		const width = window.matchMedia(`(max-width: ${PHONE_MAX}px)`).matches ? b.width : Math.min(Math.max(b.width, PANEL_WIDTH), vw - 24);
+		// As wide as the box at least, room for a long name, never past the window's edges.
+		const width = Math.min(Math.max(b.width, PANEL_WIDTH), vw - 24);
 		const rtl = getComputedStyle(input).direction === 'rtl';
 		// Lined up with the box's start edge, or with its end edge when that keeps the panel on screen.
 		const fits = rtl ? b.right - width >= 8 : b.left + width <= vw - 8;

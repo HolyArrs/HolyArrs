@@ -782,6 +782,9 @@ test('the subtitle screens fit a phone and pass the accessibility scan', async (
 		await noSidewaysScroll(ph);
 		await axe(ph, `phone ${url}`);
 	}
+	// The three filters of Missing subtitles share one row.
+	const tops = await Promise.all(['Language', 'Kind', 'Movie or show'].map(async (name) => Math.round((await ph.getByRole('combobox', { name }).boundingBox())!.y)));
+	expect(new Set(tops).size).toBe(1);
 	await ph.goto('/library');
 	await ph.getByRole('link', { name: /Quill Atlas/ }).first().click();
 	const card = await openSubtitles(ph);
