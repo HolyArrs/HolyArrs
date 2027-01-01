@@ -143,6 +143,8 @@
 	"settings.index.subtitles.better-subs.look-for-better-subtitles.words": "subtitles upgrade better",
 	"settings.index.subtitles.sy-step.sync-fix-shift.label": "Sync fix shift",
 	"settings.index.subtitles.sy-step.sync-fix-shift.words": "subtitles sync timing offset ms",
+	"settings.index.subtitles.sync-found.also-sync-subtitles-from-other-apps.label": "Also sync subtitles from other apps",
+	"settings.index.subtitles.sync-found.also-sync-subtitles-from-other-apps.words": "subtitles sync timing bazarr",
 	"settings.index.subtitles.sites-card.subtitle-sites.label": "Subtitle sites",
 	"settings.index.subtitles.sites-card.subtitle-sites.words": "subtitles opensubtitles provider site add",
 	"settings.index.tmdb.metadata-card.metadata-server.label": "Metadata server",

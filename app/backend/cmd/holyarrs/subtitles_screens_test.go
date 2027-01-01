@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -154,8 +156,84 @@ func TestSubtitleMissingFiltersAndJobs(t *testing.T) {
 	}
 	do(t, "PUT", u+"/settings/subtitles", `{"sync_to_fps": 200}`, 400)
 	do(t, "PUT", u+"/settings/subtitles", `{"sync_step_ms": 5}`, 400)
+	if set["sync_found"] != false {
+		t.Fatalf("other apps' subtitles may be synced from the start: %v", set)
+	}
 	decodeJSON(t, do(t, "PUT", u+"/settings/subtitles", `{"sync_from_fps": 23.976, "sync_to_fps": 25, "sync_step_ms": 100}`, 200), &set)
 	if set["sync_from_fps"] != 23.976 || set["sync_to_fps"] != 25.0 || set["sync_step_ms"] != 100.0 {
 		t.Fatalf("%v", set)
+	}
+}
+
+// Someone who manages the Library without the Settings permission may sync, so
+// the title's subtitles tell them whether the owner allows other apps' ones.
+func TestSubtitleSyncFoundWithoutSettings(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	r.owner.call("PUT", "/api/v1/users/"+itoa(r.ana.id), `{"perms":["ask","manage_library"]}`, 200)
+	path := "/api/v1/titles/" + itoa(addTitleFor(t, r.st, "Quiet Orchard")) + "/subtitles"
+	r.ana.call("GET", "/api/v1/settings/subtitles", "", 403)
+	r.bo.call("GET", path, "", 403)
+	for _, on := range []string{"false", "true", "false"} {
+		r.owner.call("PUT", "/api/v1/settings/subtitles", `{"sync_found": `+on+`}`, 200)
+		var got map[string]any
+		decodeJSON(t, r.ana.call("GET", path, "", 200), &got)
+		if v, ok := got["sync_found"].(bool); !ok || v != (on == "true") {
+			t.Fatalf("setting %s, answer %v", on, got)
+		}
+	}
+}
+
+// Another app's subtitle over the API: refused until the owner allows it, then
+// synced and undone, and still that app's own.
+func TestSyncOtherAppsSubtitle(t *testing.T) {
+	t.Parallel()
+	srv, s, _ := setup(t)
+	u := srv.URL + "/api/v1"
+	titleID, fileID, lib := subtitleMovie(t, s)
+	var rel string
+	if err := s.Read().QueryRow("SELECT relative_path FROM files WHERE id = ?", fileID).Scan(&rel); err != nil {
+		t.Fatal(err)
+	}
+	full := filepath.Join(lib, filepath.FromSlash(strings.TrimSuffix(rel, filepath.Ext(rel))+".en.srt"))
+	const theirs = "1\n00:00:01,000 --> 00:00:02,000\nHello there\n\n"
+	if err := os.WriteFile(full, []byte(theirs), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	do(t, "POST", u+"/files/"+itoa(fileID)+"/subtitles/choices", "", 200) // looks at the folder first
+	type row struct {
+		ID                   int64
+		Place, Origin, State string
+		Sync                 map[string]any
+	}
+	present := func() row {
+		t.Helper()
+		var tv struct {
+			Files []struct{ Subtitles []row }
+		}
+		decodeJSON(t, do(t, "GET", u+"/titles/"+itoa(titleID)+"/subtitles", "", 200), &tv)
+		for _, r := range tv.Files[0].Subtitles {
+			if r.Place == "beside" && r.State == "present" {
+				return r
+			}
+		}
+		t.Fatalf("no subtitle beside the video: %+v", tv)
+		return row{}
+	}
+	sync := func(code int) {
+		t.Helper()
+		do(t, "POST", u+"/subtitles/"+itoa(present().ID)+"/sync", `{"offset_ms": 1000}`, code)
+	}
+	sync(409)
+	do(t, "PUT", u+"/settings/subtitles", `{"sync_found": true}`, 200)
+	sync(200)
+	r := present()
+	b, err := os.ReadFile(full)
+	if err != nil || r.Origin != "found" || r.Sync["offset_ms"] != 1000.0 || !strings.Contains(string(b), "00:00:02,000 --> 00:00:03,000") {
+		t.Fatalf("%v %+v %q", err, r, b)
+	}
+	do(t, "POST", u+"/subtitles/"+itoa(r.ID)+"/sync/undo", `{}`, 200)
+	if b, err := os.ReadFile(full); err != nil || string(b) != theirs || present().Origin != "found" {
+		t.Fatalf("undo: %v %q", err, b)
 	}
 }

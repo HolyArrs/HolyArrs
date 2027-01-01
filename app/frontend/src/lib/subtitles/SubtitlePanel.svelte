@@ -6,6 +6,7 @@
 	import {
 		fileName,
 		foundSrt,
+		foundTimed,
 		fromWords,
 		kindLabel,
 		langName,
@@ -248,7 +249,9 @@
 		}
 	}
 
-	function openSync(s: SubtitleRow) {
+	// Another app's subtitle is changed only after the owner says yes.
+	async function openSync(s: SubtitleRow) {
+		if (foundTimed(s) && !(await ask(t('subtitles.panel.syncFoundAsk'), { yes: t('subtitles.panel.syncFix') }))) return;
 		closeForms();
 		syncing = s.ID;
 		offset = 0;
@@ -433,9 +436,11 @@
 												{#if s.relative_path?.endsWith('.srt')}<Button variant="plain" size="sm" onclick={() => clean(s.ID)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean">{t('subtitles.panel.clean')}</Button>{/if}
 												<Button variant="plain" size="sm" onclick={() => openTurn(s)} aria-label={t('subtitles.panel.turnDownFor', { name: langName(s.language, langs) })} data-testid="subtitle-turn-down">{t('subtitles.panel.turnDown')}</Button>
 											</span>
-										{:else if foundSrt(s)}
+										{:else if foundTimed(s)}
 											<span class="row sub-actions">
-												<Button variant="plain" size="sm" onclick={() => clean(s.ID, true)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean-found">{t('subtitles.panel.clean')}</Button>
+												{#if data?.sync_found}<Button variant="plain" size="sm" onclick={() => openSync(s)} aria-label={t('subtitles.panel.syncFor', { name: langName(s.language, langs) })} data-testid="subtitle-sync-found">{t('subtitles.panel.syncFix')}</Button>{/if}
+												{#if canUndoSync(s)}<Button variant="plain" size="sm" onclick={() => undoSync(s.ID)} disabled={undoing !== 0} busy={undoing === s.ID} aria-label={t('subtitles.panel.undoSyncFor', { name: langName(s.language, langs) })} data-testid="subtitle-undo-sync">{t('subtitles.panel.undoSync')}</Button>{/if}
+												{#if foundSrt(s)}<Button variant="plain" size="sm" onclick={() => clean(s.ID, true)} disabled={cleaning !== 0} busy={cleaning === s.ID} aria-label={t('subtitles.panel.cleanFor', { name: langName(s.language, langs) })} data-testid="subtitle-clean-found">{t('subtitles.panel.clean')}</Button>{/if}
 											</span>
 										{/if}
 									</div>

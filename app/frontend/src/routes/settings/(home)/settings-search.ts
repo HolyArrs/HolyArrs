@@ -175,6 +175,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/subtitles', 's-hours', 'Look for missing subtitles every', 'subtitles hours how often', true),
 	e('/settings/subtitles', 'better-subs', 'Look for better subtitles', 'subtitles upgrade better'),
 	e('/settings/subtitles', 'sy-step', 'Sync fix shift', 'subtitles sync timing offset ms', true),
+	e('/settings/subtitles', 'sync-found', 'Also sync subtitles from other apps', 'subtitles sync timing bazarr'),
 	e('/settings/subtitles', 'sites-card', 'Subtitle sites', 'subtitles opensubtitles provider site add'),
 	e('/settings/tmdb', 'metadata-mode', 'Where details come from', 'metadata mode own keys off lookups privacy server independent'),
 	e('/settings/tmdb', 'metadata-keys', 'Your own keys', 'tmdb token tvdb pin mdblist fanart omdb imdb rotten tomatoes metacritic key api'),

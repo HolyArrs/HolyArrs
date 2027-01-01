@@ -1,6 +1,7 @@
 package subtitles
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -11,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles/subtext"
 )
@@ -18,6 +20,28 @@ import (
 func bytesProof(b []byte) string {
 	sum := sha256.Sum256(b)
 	return fmt.Sprintf("%d:%s", len(b), hex.EncodeToString(sum[:]))
+}
+
+// replacedByOthers returns the rows of another app's subtitles that were
+// synced and whose file that app has replaced since. A file that can't be read
+// now, such as on a mount that is away, counts as unchanged.
+func (s *Service) replacedByOthers(ctx context.Context, fc *fileCtx) (map[int64]bool, error) {
+	rows, err := database.Select[Subtitle](ctx, s.Store.Read(), "subtitles", "file_id = ? AND place = 'beside' AND state = 'present' AND origin = 'found'", fc.file.ID)
+	out := map[int64]bool{}
+	for _, r := range rows {
+		proof, ok := r.Sync["written"].(string)
+		if !ok || r.RelativePath == nil {
+			continue
+		}
+		f, err := os.Open(filepath.Join(fc.lib, filepath.FromSlash(*r.RelativePath)))
+		if err != nil {
+			continue
+		}
+		b, err := io.ReadAll(io.LimitReader(f, subtext.MaxEntryText+1))
+		f.Close()
+		out[r.ID] = err == nil && bytesProof(b) != proof
+	}
+	return out, err
 }
 
 func fileMatchesProof(name, proof string) bool {

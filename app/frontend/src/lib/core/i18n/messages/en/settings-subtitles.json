@@ -93,6 +93,8 @@
 	"settings.subtitles.syncFix": "Sync fix",
 	"settings.subtitles.syncFixAdvanced": "shift and frame rate",
 	"settings.subtitles.syncFixDesc": "Starting values for fixing timing",
+	"settings.subtitles.syncFound": "Also sync subtitles from other apps",
+	"settings.subtitles.syncFoundHint": "Lets Sync fix, and plugins allowed to change subtitles, change the timing of subtitles other apps saved beside your videos, such as Bazarr's. The original goes to the holding folder.",
 	"settings.subtitles.syncNote": "A subtitle out of time is fixed by hand on its movie or episode: shift every line, or change the frame rate. HolyArrs does not listen to the sound to line subtitles up.",
 	"settings.subtitles.shift": "Shift buttons move",
 	"settings.subtitles.fpsFrom": "Frame rate from",

@@ -61,6 +61,9 @@ type Settings struct {
 	SyncFromFPS float64 `json:"sync_from_fps"`
 	SyncToFPS   float64 `json:"sync_to_fps"`
 	SyncStepMS  int     `json:"sync_step_ms"`
+	// SyncFound lets a Sync fix change subtitles another app left beside the
+	// video, which are otherwise left alone.
+	SyncFound bool `json:"sync_found"`
 	// Clean picks the cleanup steps run on each subtitle the app saves, per
 	// language. The "*" row is every other language.
 	Clean map[string]subtext.Tidy `json:"clean"`
@@ -149,7 +152,7 @@ func (s *Settings) Validate() error {
 
 var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "subtitle_pass_mark_episode", "subtitle_use_built_in",
 	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_adaptive",
-	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
+	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_sync_found", "subtitle_clean",
 	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages"}
 
 // reader is what the subtitle reads need: a pool, or a test's counter.
@@ -245,6 +248,10 @@ func ReadSettings(ctx context.Context, db reader) Settings {
 				if json.Unmarshal([]byte(v), &c) == nil && c != nil && validClean(c) == nil {
 					s.Clean = c
 				}
+			case "subtitle_sync_found":
+				if berr == nil {
+					s.SyncFound = b
+				}
 			case "subtitle_sync_step_ms":
 				if nerr == nil && n >= 10 && n <= 60000 {
 					s.SyncStepMS = n
@@ -275,7 +282,7 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		"subtitle_better": strconv.FormatBool(s.Better), "subtitle_better_days": strconv.Itoa(s.BetterDays),
 		"subtitle_batch": strconv.Itoa(s.Batch), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
 		"subtitle_sync_from_fps": strconv.FormatFloat(s.SyncFromFPS, 'f', -1, 64), "subtitle_sync_to_fps": strconv.FormatFloat(s.SyncToFPS, 'f', -1, 64),
-		"subtitle_sync_step_ms":  strconv.Itoa(s.SyncStepMS),
+		"subtitle_sync_step_ms": strconv.Itoa(s.SyncStepMS), "subtitle_sync_found": strconv.FormatBool(s.SyncFound),
 		"subtitle_search_movies": strconv.FormatBool(s.SearchMovies), "subtitle_search_shows": strconv.FormatBool(s.SearchShows),
 	}
 	showLangs, _ := json.Marshal(s.ShowLanguages)
