@@ -128,6 +128,57 @@ func (h *Handlers) SideKept(ctx context.Context, k string) (json.RawMessage, boo
 	return row.V, true
 }
 
+// SideKeptBatch reads kept values for keys from memory first, then loads any
+// remaining keys from lookup_cache in one batched call.
+func (h *Handlers) SideKeptBatch(ctx context.Context, keys []string) map[string]json.RawMessage {
+	out := map[string]json.RawMessage{}
+	if len(keys) == 0 {
+		return out
+	}
+	seen := make(map[string]bool, len(keys))
+	var missing []string
+	var prefixed []string
+	s := &h.side
+	s.mu.Lock()
+	for _, k := range keys {
+		if k == "" || seen[k] {
+			continue
+		}
+		seen[k] = true
+		if row, ok := s.rows[k]; ok {
+			if !row.Miss {
+				out[k] = row.V
+			}
+		} else {
+			missing = append(missing, k)
+			prefixed = append(prefixed, musicSidePrefix+k)
+		}
+	}
+	s.mu.Unlock()
+	if len(missing) == 0 || h.Store == nil {
+		return out
+	}
+	found, err := metadata.LookupCache{Store: h.Store}.GetMany(ctx, prefixed, time.Now())
+	if err != nil || len(found) == 0 {
+		return out
+	}
+	for _, k := range missing {
+		b, ok := found[musicSidePrefix+k]
+		if !ok {
+			continue
+		}
+		var row SideRow
+		if json.Unmarshal(b, &row) != nil || row.At.IsZero() {
+			continue
+		}
+		h.sideRemember(k, row)
+		if !row.Miss {
+			out[k] = row.V
+		}
+	}
+	return out
+}
+
 // SideRead answers the kept row of k: memory first, then lookup_cache.
 func (h *Handlers) SideRead(ctx context.Context, k string) (SideRow, bool) {
 	s := &h.side

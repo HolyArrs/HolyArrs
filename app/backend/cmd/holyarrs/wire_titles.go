@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -192,11 +193,34 @@ func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, select
 	if err == nil {
 		ctx, err = discover.WithShowBatch(ctx, a.s.Store.Reader(ctx), ts)
 	}
+	if err == nil {
+		ctx, err = discover.WithArtistBatch(ctx, a.s.Store.Reader(ctx), ts)
+	}
 	if err == nil && wantGrid && (kind == "" || kind == "show") {
 		err = discover.WithShowResolutions(ctx, a.s.Store.Reader(r.Context()), selection)
 	}
 	if err != nil {
 		return nil, nil, err
+	}
+	var bioKeys []string
+	for _, t := range ts {
+		if t.Kind != "artist" {
+			continue
+		}
+		if mbid := t.SourceIDs["musicbrainz"]; mbid != "" {
+			bioKeys = append(bioKeys, "bio2:"+strings.ToLower(mbid))
+		}
+		if n := strings.TrimSpace(t.Name); n != "" {
+			bioKeys = append(bioKeys, "bio:"+strings.ToLower(n))
+		}
+	}
+	var artistBios map[string]json.RawMessage
+	if len(bioKeys) > 0 {
+		artistBios = a.mh().SideKeptBatch(r.Context(), bioKeys)
+	}
+	bioLookup := func(_ context.Context, k string) (json.RawMessage, bool) {
+		v, ok := artistBios[k]
+		return v, ok
 	}
 	fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
 	for _, t := range ts {
@@ -215,7 +239,7 @@ func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, select
 		}
 		fillText(&v, t.TrustedTMDB())
 		if v.Artist != nil {
-			v.Artist.Bio = mediafiles.KeptArtistBio(r.Context(), v.Artist.MBID, t.Name, a.mh().SideKept)
+			v.Artist.Bio = mediafiles.KeptArtistBio(r.Context(), v.Artist.MBID, t.Name, bioLookup)
 		}
 		if !manage {
 			v.Copy = nil
