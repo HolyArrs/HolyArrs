@@ -24,8 +24,8 @@ describe('the list of titles with a missing subtitle', () => {
 		expect(store.list).toEqual([dune]);
 		// News every second for two minutes.
 		for (let s = 0; s < 120; s++) {
-			store.soon();
 			await vi.advanceTimersByTimeAsync(1_000);
+			store.soon();
 		}
 		expect(at.length).toBeGreaterThanOrEqual(4);
 		for (const [i, t] of at.slice(1).entries()) expect(t - at[i]).toBeGreaterThanOrEqual(30_000);
