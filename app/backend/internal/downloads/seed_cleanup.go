@@ -284,6 +284,9 @@ func clientError(detail string) bool {
 // download placed nothing in the Library, so its files go with it, as
 // Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	if m.leftThere(ctx, e, d) {
+		return
+	}
 	if d.PackFiles != nil {
 		// Widen may be switching on more of this pack: wait for it, then look again.
 		m.packMu.Lock()

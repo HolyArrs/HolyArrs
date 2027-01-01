@@ -94,6 +94,18 @@ func TurnDownWholeTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor
 	return err
 }
 
+// PassOverRemovedTx lets a chosen Release be picked again once a person removed
+// its Download without blocking it. One a Slot is still chosen for is about to
+// be sent, so it stays, as does any other state.
+func PassOverRemovedTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
+	var chosen bool
+	if err := tx.QueryRow(`SELECT EXISTS (SELECT 1 FROM releases WHERE id = ? AND state = 'chosen'
+		AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id AND state = 'chosen'))`, releaseID).Scan(&chosen); err != nil || !chosen {
+		return err
+	}
+	return markRemovedByHandTx(tx, releaseID, by)
+}
+
 // setTurnedDownSlotsTx replaces the Slots a Release is turned down for, and clears the list when empty.
 func setTurnedDownSlotsTx(tx *sql.Tx, releaseID int64, ids []int64) error {
 	if len(ids) == 0 {
@@ -133,7 +145,8 @@ func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]heldRef, error) {
 	return refs, rows.Err()
 }
 
-// markRemovedByHandTx passes over a Release a person removed from the Held list.
+// markRemovedByHandTx passes over a Release a person removed from the Held list
+// or from Downloads.
 func markRemovedByHandTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 	_, err := tx.Exec(`UPDATE releases SET state = 'passed_over', hold_until = NULL, verdict = json_set(COALESCE(verdict, '{}'), '$.removed_by_hand', json('true')),
 				updated_at = ?, updated_by = ? WHERE id = ?`, database.FormatTime(time.Now()), actorText(by), releaseID)
