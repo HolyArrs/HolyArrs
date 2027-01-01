@@ -44,8 +44,9 @@ type PluginEngine struct {
 }
 
 var (
-	_ downloads.Engine    = (*PluginEngine)(nil)
-	_ downloads.AllLister = (*PluginEngine)(nil)
+	_ downloads.Engine        = (*PluginEngine)(nil)
+	_ downloads.AllLister     = (*PluginEngine)(nil)
+	_ downloads.TorrentReader = (*PluginEngine)(nil)
 )
 
 // errUnreadable is an answer that came but is not what the job asks for.
@@ -227,11 +228,16 @@ func (e *PluginEngine) Remove(ctx context.Context, id string, deleteFiles bool) 
 	if err == nil {
 		return nil
 	}
-	if low := strings.ToLower(err.Error()); strings.Contains(low, "not supported") || strings.Contains(low, "unsupported") ||
-		deleteFiles && strings.Contains(low, "use keep files") { // Internet Archive Music's words
+	if saysNotSupported(err) || deleteFiles && strings.Contains(strings.ToLower(err.Error()), "use keep files") { // Internet Archive Music's words
 		return notOffered{err}
 	}
 	return err
+}
+
+// saysNotSupported says err is a plugin's answer that it has no such job.
+func saysNotSupported(err error) bool {
+	low := strings.ToLower(err.Error())
+	return strings.Contains(low, "not supported") || strings.Contains(low, "unsupported")
 }
 
 // notOffered is downloads.ErrNotSupported that reads as the plugin's own reason.

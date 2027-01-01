@@ -338,3 +338,16 @@ func TestPluginServeClearsWhileHeld(t *testing.T) {
 		}
 	}
 }
+
+// Read only, a Downloader served by its plugin keeps its tabs. The wrapper
+// knows an engine by all it can do, and the plugin's engine can do these three.
+func TestReadOnlyKeepsServedTabs(t *testing.T) {
+	served := struct {
+		Engine
+		AllLister
+		TorrentReader
+	}{}
+	if err := asReader(readOnly(served), func(TorrentReader) error { return nil }); err != nil {
+		t.Fatalf("%T: %v", readOnly(served), err)
+	}
+}
