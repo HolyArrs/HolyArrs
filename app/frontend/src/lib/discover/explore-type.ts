@@ -3,7 +3,7 @@
 import { type CardKind, type ExploreRow } from '#lib/ui/title-cards.ts';
 import { keepFull } from './explore-rows.ts';
 
-export type ExploreType = 'all' | 'movies' | 'shows' | 'music';
+export type ExploreType = 'all' | 'movies' | 'shows' | 'music' | 'books';
 
 /** One card of Browse by genre (GET /explore/genre-row). */
 export interface GenreRowCard {
@@ -16,14 +16,14 @@ export interface GenreRowCard {
 	both?: boolean;
 }
 
-const typeKind: Record<Exclude<ExploreType, 'all'>, CardKind> = { movies: 'movie', shows: 'show', music: 'artist' };
+const typeKind: Record<Exclude<ExploreType, 'all'>, CardKind> = { movies: 'movie', shows: 'show', music: 'artist', books: 'movie' };
 
 /** The shelves that hold one kind only, and the type they belong to. */
-const kindRows: Record<string, Exclude<ExploreType, 'all'>> = { movies: 'movies', shows: 'shows', music: 'music' };
+const kindRows: Record<string, Exclude<ExploreType, 'all'>> = { movies: 'movies', shows: 'shows', music: 'music', books: 'books' };
 
-/** Reads ?type=; anything unknown (or music while it is off) is All. */
-export function parseType(v: string | null | undefined, musicOn = true): ExploreType {
-	if (v === 'movies' || v === 'shows' || (v === 'music' && musicOn)) return v;
+/** Reads ?type=; anything unknown (or music/books while off) is All. */
+export function parseType(v: string | null | undefined, musicOn = true, booksOn = true): ExploreType {
+	if (v === 'movies' || v === 'shows' || (v === 'music' && musicOn) || (v === 'books' && booksOn)) return v;
 	return 'all';
 }
 
@@ -51,7 +51,7 @@ export const GENRE_ROW_MAX = 16;
 
 /** GET /explore/genre-row for a tab. */
 export function genreRowPath(t: ExploreType): string {
-	return `/explore/genre-row?${new URLSearchParams({ type: t === 'music' ? 'all' : t }).toString()}`;
+	return `/explore/genre-row?${new URLSearchParams({ type: t === 'music' || t === 'books' ? 'all' : t }).toString()}`;
 }
 
 /** Opens the same genre page as the Genres picker. */

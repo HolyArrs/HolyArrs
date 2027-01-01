@@ -10,6 +10,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
@@ -127,6 +128,7 @@ func (a *handlers) suggest() *discover.Suggest {
 		LookupShow: func(ctx context.Context, id, source string) (metadata.Show, error) {
 			return shows.New(a.shows.Library).LookupShow(ctx, id, source)
 		},
+		Library: func() *library.Service { return a.s.Library },
 	}
 }
 

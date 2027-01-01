@@ -167,5 +167,7 @@
 	"books.ask.firstBook": "First books Library folder",
 	"books.ask.ebookQuality": "Ebook Pick rules",
 	"books.ask.audioQuality": "Audiobook Pick rules",
+	"books.explore.emptyTitle": "No books to explore yet",
+	"books.explore.emptyText": "Search for a book or author to find something to add or request.",
 	"books.bookNum": "book {n}"
 }

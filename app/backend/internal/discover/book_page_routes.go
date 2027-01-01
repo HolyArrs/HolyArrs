@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -84,13 +83,8 @@ func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
 	}
 	ownedForms := []string{}
 	if tid != 0 {
-		vs, err := database.Select[mediafiles.Version](r.Context(), db, "versions", "title_id = ? ORDER BY is_main DESC, id", tid)
-		if err == nil {
-			for _, ver := range vs {
-				if ver.BookFormat != "" {
-					ownedForms = append(ownedForms, ver.BookFormat)
-				}
-			}
+		if got, err := mediafiles.BookOwnedFormats(r.Context(), db, tid); err == nil {
+			ownedForms = got
 		}
 	}
 	asks, _ := requests.OpenBookAsks(r.Context(), db, b.ID, viewer(r.Context()))

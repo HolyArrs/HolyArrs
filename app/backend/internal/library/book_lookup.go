@@ -12,9 +12,12 @@ import (
 // BookFound is a book a person looked up.
 type BookFound struct {
 	AdoptMatch
-	Subtitle string             `json:"subtitle,omitempty"`
-	Editions []AdoptBookEdition `json:"editions,omitempty"` // when it was asked for by its id
-	Adult    bool               `json:"-"`
+	Subtitle     string             `json:"subtitle,omitempty"`
+	Editions     []AdoptBookEdition `json:"editions,omitempty"` // when it was asked for by its id
+	Authors      []string           `json:"-"`
+	HasEbook     bool               `json:"-"`
+	HasAudiobook bool               `json:"-"`
+	Adult        bool               `json:"-"`
 }
 
 // LookupBooks finds books by title and author, by an ISBN, or the one with an
@@ -31,7 +34,24 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 		if err != nil {
 			return nil, err
 		}
-		f := BookFound{AdoptMatch: bookMatch(b.ID, b.Title, authorNames(b), b.FirstPublished, 1), Subtitle: b.Subtitle, Editions: bookEditions(b), Adult: b.Adult}
+		authors := authorNames(b)
+		var hasEbook, hasAudio bool
+		for _, ed := range b.Editions {
+			if ed.Format == mediafiles.BookEbook {
+				hasEbook = true
+			} else if ed.Format == mediafiles.BookAudiobook {
+				hasAudio = true
+			}
+		}
+		f := BookFound{
+			AdoptMatch:   bookMatch(b.ID, b.Title, authors, b.FirstPublished, 1),
+			Subtitle:     b.Subtitle,
+			Editions:     bookEditions(b),
+			Authors:      authors,
+			HasEbook:     hasEbook,
+			HasAudiobook: hasAudio,
+			Adult:        b.Adult,
+		}
 		f.Poster = coverLink(p.Cover(b))
 		f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, append([]string{b.ID}, b.MergedFrom...), b.IDs)
 		return append(out, f), err
@@ -45,7 +65,15 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 		return nil, err
 	}
 	for _, r := range page.Books {
-		f := BookFound{AdoptMatch: bookMatch(r.ID, r.Title, rowAuthors(r.Authors), r.FirstPublished, 0), Subtitle: r.Subtitle, Adult: r.Adult}
+		authors := rowAuthors(r.Authors)
+		f := BookFound{
+			AdoptMatch:   bookMatch(r.ID, r.Title, authors, r.FirstPublished, 0),
+			Subtitle:     r.Subtitle,
+			Authors:      authors,
+			HasEbook:     r.HasEbook,
+			HasAudiobook: r.HasAudiobook,
+			Adult:        r.Adult,
+		}
 		f.Poster = coverLink(p.Cover(metadata.Book{ID: r.ID, Cover: r.Cover}))
 		if f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, []string{r.ID}, nil); err != nil {
 			return nil, err

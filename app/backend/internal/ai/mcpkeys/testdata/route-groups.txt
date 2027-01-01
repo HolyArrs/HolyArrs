@@ -119,6 +119,7 @@ GET /api/v1/backups/{name} admin
 GET /api/v1/books/authors/{id} see
 GET /api/v1/books/details/{id} see
 GET /api/v1/books/lookup see
+GET /api/v1/books/search see
 GET /api/v1/books/series/{id} see
 GET /api/v1/bridges see
 GET /api/v1/calendar see
@@ -147,6 +148,7 @@ GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
 GET /api/v1/downloads/{id}/usenet see
 GET /api/v1/events see
+GET /api/v1/explore/books see
 GET /api/v1/explore/browse see
 GET /api/v1/explore/browse/category see
 GET /api/v1/explore/browse/section see

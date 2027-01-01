@@ -29,7 +29,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import { artistSheets } from '#lib/requests/index.ts';
 	import { libraryTitles, ownedLibrary, partOff, partOn, partsNow } from '#lib/mediafiles/index.ts';
-	import { anchorDelta, canReturn, putOffsets, readAnchor, readOffsets, type ExploreReturn, headPath, serverRow, tailPath, type HeadAnswer, type TailAnswer, markTransitions, dedupeTop, filterRows, parseType, searchAddress, typeHref, enoughCards, genreRowPath, genreCardHref, genreRowAfter, GENRE_ROW_MAX, ROW_MIN, type GenreRowCard, type ExploreType, TopServicesRow, ExploreHero, heroFallback, CategoryStrip, GenreBanner, leaveOut, newHref, newServicesPath, type NewServicesAnswer, whyShown } from '#lib/discover/index.ts';
+	import { anchorDelta, BookExploreRows, canReturn, putOffsets, readAnchor, readOffsets, type ExploreReturn, headPath, serverRow, tailPath, type HeadAnswer, type TailAnswer, markTransitions, dedupeTop, filterRows, parseType, searchAddress, typeHref, enoughCards, genreRowPath, genreCardHref, genreRowAfter, GENRE_ROW_MAX, ROW_MIN, type GenreRowCard, type ExploreType, TopServicesRow, ExploreHero, heroFallback, CategoryStrip, GenreBanner, leaveOut, newHref, newServicesPath, type NewServicesAnswer, whyShown } from '#lib/discover/index.ts';
 	import { detailPath, remember, MetadataNotice } from '#lib/metadata/index.ts';
 	import { QuickAsk } from '#lib/requests/index.ts';
 	import { MusicTrendingRows, musicCardHref } from '#lib/music/index.ts';
@@ -81,6 +81,8 @@
 	// The tab waits for the parts answer; a saved Music pick is kept until Music is known off.
 	const musicOn = $derived(partOn('music'));
 	const musicKept = $derived(!partOff('music'));
+	const booksOn = $derived(!session.held('books') && partOn('books'));
+	const booksKept = $derived(!session.held('books') && !partOff('books'));
 	// Back can restore a shallow address with the tab or genre picked after Explore opened.
 	const here = () => searchAddress(page.url, page.shallow?.url, typeof location === 'undefined' ? undefined : location.href);
 	let type = $state<ExploreType>(parseType(here().searchParams.get('type')));
@@ -89,12 +91,13 @@
 			{ value: 'all', label: t('discover.explore.all'), icon: 'grid' },
 			{ value: 'movies', label: t('discover.explore.movies'), icon: 'film' },
 			{ value: 'shows', label: t('discover.explore.tvShows'), icon: 'tv' },
-			{ value: 'music', label: t('discover.explore.music'), icon: 'music' }
-		] as { value: ExploreType; label: string; icon: IconName }[]).filter((o) => (o.value === 'music' ? musicOn : o.value === 'all' || !partOff(o.value)))
+			{ value: 'music', label: t('discover.explore.music'), icon: 'music' },
+			{ value: 'books', label: t('books.sources.books'), icon: 'book' }
+		] as { value: ExploreType; label: string; icon: IconName }[]).filter((o) => (o.value === 'music' ? musicOn : o.value === 'books' ? booksOn : o.value === 'all' || !partOff(o.value)))
 	);
 	// A part turned off while its tab is picked falls back to All.
 	$effect(() => {
-		if ((type === 'music' && !musicKept) || ((type === 'movies' || type === 'shows') && partOff(type))) setType('all');
+		if ((type === 'music' && !musicKept) || (type === 'books' && !booksKept) || ((type === 'movies' || type === 'shows') && partOff(type))) setType('all');
 	});
 
 	function setType(t: ExploreType) {
@@ -474,7 +477,7 @@
 		const current = here();
 		if (!current.searchParams.has('type') && !current.searchParams.has('genre')) {
 			try {
-				const saved = parseType(localStorage.getItem(TYPE_KEY), musicKept);
+				const saved = parseType(localStorage.getItem(TYPE_KEY), musicKept, booksKept);
 				if (saved !== 'all') setType(saved);
 			} catch {
 				/* Nothing saved. */
@@ -564,9 +567,10 @@
 		</div>
 	{/if}
 	{#if type === 'music'}<MusicTrendingRows sheets={artistSheets} bind:genres={genreView.musicGenres} bind:ready={bannerView.musicReady} {owned} {manage} {mayAsk} folders={flow?.addChoices().folders ?? []} rules={flow?.addChoices().rules ?? []} onadded={() => void load()} />{/if}
+	{#if type === 'books'}<BookExploreRows {manage} {mayAsk} onadded={() => void load()} />{/if}
 
-	{#if type === 'music'}
-		<!-- Music: the music rows above only. -->
+	{#if type === 'music' || type === 'books'}
+		<!-- Music or Books: the dedicated rows above only. -->
 	{:else if catalog.on}
 		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
 	{:else if failed && !okOnce}

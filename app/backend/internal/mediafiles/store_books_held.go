@@ -185,6 +185,39 @@ func AddBookNeverAddTx(ctx context.Context, tx *sql.Tx, t Title, by domain.Actor
 	return err
 }
 
+// BookOwnedFormats lists the distinct book forms ("ebook", "audiobook") owned
+// by titleID in Version order.
+func BookOwnedFormats(ctx context.Context, db database.Lister, titleID int64) ([]string, error) {
+	vs, err := database.Select[Version](ctx, db, "versions", "title_id = ? ORDER BY is_main DESC, id", titleID)
+	if err != nil {
+		return nil, err
+	}
+	out := []string{}
+	for _, v := range vs {
+		if v.BookFormat != "" && !containsString(out, v.BookFormat) {
+			out = append(out, v.BookFormat)
+		}
+	}
+	return out, nil
+}
+
+// RecentBookTitles returns up to limit active Library book titles, newest first.
+func RecentBookTitles(ctx context.Context, db database.Lister, limit int) ([]Title, error) {
+	if limit <= 0 {
+		limit = 20
+	}
+	return database.Select[Title](ctx, db, "titles", "kind = 'book' AND state != 'removed' ORDER BY id DESC LIMIT ?", limit)
+}
+
+func containsString(list []string, v string) bool {
+	for _, s := range list {
+		if s == v {
+			return true
+		}
+	}
+	return false
+}
+
 // ofBook says whether the row what:id is of a book.
 func (h *Handlers) ofBook(ctx context.Context, what string, id any) (yes bool, err error) {
 	q := h.rowSQL(what)

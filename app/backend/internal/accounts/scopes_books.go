@@ -8,9 +8,11 @@ import "github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 func init() {
 	RoutePerms["POST /api/v1/books"] = webserver.PermManageLibrary
 	RoutePerms["GET /api/v1/books/lookup"] = webserver.PermManageLibrary
+	RoutePerms["GET /api/v1/books/search"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/details/{id}"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/authors/{id}"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/series/{id}"] = webserver.NeedSignedIn
+	RoutePerms["GET /api/v1/explore/books"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/titles/{id}/book"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/titles/{id}/book/shelves"] = webserver.NeedSignedIn
 }

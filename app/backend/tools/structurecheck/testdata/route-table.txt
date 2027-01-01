@@ -119,6 +119,7 @@ GET /api/v1/backups/{name} auth=owner scope=admin assurance=true part=core
 GET /api/v1/books/authors/{id} auth=signed_in scope=read assurance=false part=books
 GET /api/v1/books/details/{id} auth=signed_in scope=read assurance=false part=books
 GET /api/v1/books/lookup auth=manage_library scope=read assurance=false part=books
+GET /api/v1/books/search auth=signed_in scope=read assurance=false part=books
 GET /api/v1/books/series/{id} auth=signed_in scope=read assurance=false part=books
 GET /api/v1/bridges auth=manage_library scope=read assurance=false part=core
 GET /api/v1/calendar auth=signed_in scope=read assurance=false part=media
@@ -147,6 +148,7 @@ GET /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance
 GET /api/v1/downloads/{id}/swarm auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/downloads/{id}/usenet auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/events auth=manage_library scope=read assurance=false part=core
+GET /api/v1/explore/books auth=signed_in scope=read assurance=false part=books
 GET /api/v1/explore/browse auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/category auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/section auth=signed_in scope=read assurance=false part=media

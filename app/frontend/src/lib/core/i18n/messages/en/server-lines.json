@@ -3285,5 +3285,10 @@
 	"server.downloads.the-download-has-no-book-files": "the download has no book files to import; use Import files by hand",
 	"server.downloads.this-book-copy-already-has-a": "this book copy already has a file; send replace to put this one in its place",
 	"server.discover.invalid-book-id": "invalid book id",
-	"server.discover.this-account-cannot-open-adult-books": "This account cannot open adult books."
+	"server.discover.this-account-cannot-open-adult-books": "This account cannot open adult books.",
+	"server.discover.books-already-in-your-library": "Books already in your Library",
+	"server.discover.books-not-yet-in-your-library": "Books not yet in your Library",
+	"server.discover.featured-books-and-audiobooks": "Featured books and audiobooks",
+	"server.discover.from-an-author-in-your-library": "From an author in your Library",
+	"server.discover.send-q-title-author-or-isbn": "send ?q=<title, author or ISBN>"
 }
