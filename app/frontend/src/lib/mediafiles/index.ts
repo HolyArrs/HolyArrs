@@ -184,6 +184,7 @@ export { readFilter, readKind, readLibrarySort, readMissing, readLibraryView, li
 export { resolutionLabel } from './table.ts';
 export { rememberLibraryKind } from './last-kind.ts';
 export { resultLine } from './import-files.ts';
+export { byHandRun, stepThrough, throughLine } from './import-files.ts';
 export { rulesFor } from './title-defaults.ts';
 export { saveChoices } from './library.ts';
 export { saveColumns } from './table.ts';
@@ -235,7 +236,7 @@ export type { ImportFilter } from './import-view.ts';
 export type { ImportView } from './import-view.ts';
 export type { Named } from './import-view.ts';
 export type { ByHandFile } from './import-files.ts';
-export type { ByHandResult } from './import-files.ts';
+export type { ByHandProgress, ByHandResult, Through } from './import-files.ts';
 export type { ByHandScan } from './import-files.ts';
 export type { CollectionChoice } from './collections.ts';
 export type { CollectionDetail } from './collections.ts';

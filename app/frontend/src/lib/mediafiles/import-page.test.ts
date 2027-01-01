@@ -47,6 +47,25 @@ describe('Import a library while the parts are being sent', () => {
 	});
 });
 
+describe('Import files by hand while it runs', () => {
+	it('shows each result as the server tells of it, for its own import only', () => {
+		expect(byHand).toContain("live.on('manual_import'");
+		expect(byHand).toContain('if (!m || first === undefined) return;');
+		expect(byHand).toContain('if (m.result) show(m.result);');
+		expect(byHand).toContain("api.post<{ results: ByHandResult[] }>('/manual-import', { items: part, run })");
+	});
+	it('stops following when it ends, and after a failed request only at the next import, scan or page', () => {
+		expect(byHand).toMatch(/\t\t\tunfollow\(\);\n\t\t\} catch/);
+		expect(byHand).toContain('onDestroy(() => unfollow());');
+		expect(byHand).toMatch(/unfollow\(\);\n\t\tresults = \{\};/);
+		expect(byHand).not.toContain('results = next');
+	});
+	it('says which file it works on, and how many are through', () => {
+		expect(byHand).toContain('{#if through?.path === f.path}');
+		expect(byHand).toContain('throughLine(through.done, through.total)');
+	});
+});
+
 describe('Paths inside a sentence keep their own direction', () => {
 	it('isolates paths and folder names on both import pages', () => {
 		expect(page).toContain('path: ltr(plan.path)');

@@ -311,6 +311,7 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 	}
 	out := make([]ByHandResult, 0, len(items))
 	for _, it := range items {
+		im.tellByHand(out, it.Path)
 		src, err := CleanByHandPath(it.Path, places)
 		if err != nil {
 			out = append(out, ByHandResult{Path: it.Path, Outcome: "refused", Error: err.Error()})
@@ -322,6 +323,7 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 		}
 		out = append(out, r)
 	}
+	im.tellByHand(out, "")
 	im.clearByHand(ctx, out)
 	return out, nil
 }

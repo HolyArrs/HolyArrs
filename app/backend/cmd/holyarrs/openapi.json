@@ -22337,6 +22337,10 @@
                       "type": "object"
                     },
                     "type": "array"
+                  },
+                  "run": {
+                    "description": "A name for this import, up to 64 characters. With it, live messages tell how far the import is.",
+                    "type": "string"
                   }
                 },
                 "type": "object"

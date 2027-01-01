@@ -101,6 +101,8 @@ func (h *Handlers) browseByHand(w http.ResponseWriter, r *http.Request) {
 func (h *Handlers) importByHand(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Items []ByHandItem `json:"items"`
+		// Run names the import in the live messages about it; none are sent without it.
+		Run string `json:"run"`
 	}
 	const want = `send {"items": [{"path": "<file>", "slot_id": <id>, "mode": "copy"}]}, or "title_id" with "season" and "episode" for a show in place of "slot_id"`
 	if !webserver.Decode(w, r, &body, want) {
@@ -115,7 +117,11 @@ func (h *Handlers) importByHand(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	res, err := h.byHandImporter().ImportByHand(r.Context(), body.Items, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
+	im := h.byHandImporter()
+	if len(body.Run) <= maxByHandRun {
+		im.byHandRun = body.Run
+	}
+	res, err := im.ImportByHand(r.Context(), body.Items, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
