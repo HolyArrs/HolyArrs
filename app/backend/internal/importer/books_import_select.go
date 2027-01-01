@@ -212,7 +212,7 @@ func bookReadErrWhy(err error) string {
 // selectBookForm picks the single matching form (ebook or audiobook) from a
 // scanned download folder. Any mismatch, ambiguity, missing part or damaged
 // file returns a plain refusal reason instead of guessing.
-func selectBookForm(bf BookFolder, wantFormat string, rules mediafiles.PickRulesBody) (BookForm, []BookExtra, string) {
+func selectBookForm(bf BookFolder, wantFormat string, rules mediafiles.PickRulesBody, confirmed bool) (BookForm, []BookExtra, string) {
 	for _, rf := range bf.Refused {
 		if rf.Why == books.Locked {
 			return BookForm{}, nil, fmt.Sprintf("the book file %s is locked or copy protected", path.Base(rf.Path))
@@ -288,48 +288,15 @@ func selectBookForm(bf BookFolder, wantFormat string, rules mediafiles.PickRules
 		return BookForm{}, nil, "the download holds more than one audiobook; pick which one by hand"
 	}
 
-	if wantFormat == mediafiles.BookAudiobook {
-		for _, d := range chosen.Doubts {
-			switch d.Kind {
-			case BookPartMissing:
-				if d.Detail != "" {
-					return BookForm{}, nil, "audiobook parts are missing (" + d.Detail + ")"
-				}
-				return BookForm{}, nil, "audiobook parts are missing"
-			case BookPartRefused:
-				if d.Detail != "" {
-					return BookForm{}, nil, "an audiobook part could not be read (" + d.Detail + ")"
-				}
-				return BookForm{}, nil, "an audiobook part could not be read"
-			}
+	for _, d := range chosen.Doubts {
+		if why := bookDoubtReason(d, confirmed); why != "" {
+			return BookForm{}, nil, why
 		}
 	}
 	if len(chosen.Parts) == 0 {
 		return BookForm{}, nil, "no book files found in the download"
 	}
 	return chosen, extras, ""
-}
-
-func bookNarratorFor(ver mediafiles.Version, editions []mediafiles.BookEdition, f BookForm) string {
-	if ver.BookFormat != mediafiles.BookAudiobook {
-		return ""
-	}
-	if ver.BookEditionID != nil {
-		for _, e := range editions {
-			if e.ID == *ver.BookEditionID && len(e.Narrators) > 0 {
-				return e.Narrators[0]
-			}
-		}
-	}
-	for _, e := range editions {
-		if e.Format == mediafiles.BookAudiobook && e.Preferred && len(e.Narrators) > 0 {
-			return e.Narrators[0]
-		}
-	}
-	if len(f.Hints.Narrators) > 0 {
-		return f.Hints.Narrators[0].Value
-	}
-	return ""
 }
 
 func bookPrimaryCodec(f BookForm) string {

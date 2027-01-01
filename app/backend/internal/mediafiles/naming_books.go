@@ -1,8 +1,10 @@
 package mediafiles
 
 import (
+	"cmp"
 	"fmt"
 	"path"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -258,4 +260,67 @@ func BookFile(s NamingSettings, f BookFacts) string {
 // rename does.
 func BookPath(s NamingSettings, f BookFacts) string {
 	return path.Join(BookFolderPath(s, f), BookFile(s, f))
+}
+
+// BookFactsFor fills BookFacts for one book Version and file from the Title,
+// Version and BookNamingMeta. Both importing and renaming call it so they
+// always produce the same narrators, edition name and file paths.
+func BookFactsFor(t Title, year int, v Version, meta BookNamingMeta, ext string, part, parts int) BookFacts {
+	bf := BookFacts{
+		Author:       meta.Author,
+		AuthorSort:   meta.AuthorSort,
+		Title:        t.Name,
+		Series:       meta.Series,
+		SeriesNumber: meta.SeriesNumber,
+		Year:         year,
+		Part:         part,
+		Parts:        parts,
+		Ext:          ext,
+	}
+	if ed, ok := ShownBookEdition(v, meta.Editions); ok {
+		if v.BookFormat == BookAudiobook && len(ed.Narrators) > 0 {
+			bf.Narrator = strings.Join(ed.Narrators, ", ")
+		}
+		if v.BookEditionID != nil && ed.Name != "" && !strings.EqualFold(strings.TrimSpace(ed.Name), strings.TrimSpace(t.Name)) {
+			bf.Edition = ed.Name
+		}
+	}
+	return bf
+}
+
+// BookVersionFolders resolves the destination folder (relative to the Library
+// folder) for each Version of a book Title. Two Versions of the same book form
+// whose naming pattern produces the same folder keep the second Version's label
+// in brackets so importing a second narration never collides with the first and
+// renaming right after an import has nothing to move.
+func BookVersionFolders(ns NamingSettings, t Title, year int, versions []Version, meta BookNamingMeta) map[int64]string {
+	ordered := slices.Clone(versions)
+	slices.SortFunc(ordered, func(a, b Version) int {
+		if a.IsMain != b.IsMain {
+			if a.IsMain {
+				return -1
+			}
+			return 1
+		}
+		return cmp.Compare(a.ID, b.ID)
+	})
+	out := make(map[int64]string, len(ordered))
+	seenSameFormat := map[[2]string]int64{} // [book_format, lower(folder)] -> first version id
+	for _, v := range ordered {
+		bf := BookFactsFor(t, year, v, meta, "", 0, 1)
+		folder := BookFolderPath(ns, bf)
+		key := [2]string{v.BookFormat, strings.ToLower(folder)}
+		if other, exists := seenSameFormat[key]; exists && other != v.ID {
+			lbl := strings.TrimSpace(v.Label)
+			if lbl == "" {
+				lbl = fmt.Sprintf("Copy %d", v.ID)
+			}
+			if cand := folder + " [" + CleanWith(ns.For(PartBooks), lbl) + "]"; len(cand) <= 200 {
+				folder = cand
+			}
+		}
+		seenSameFormat[[2]string{v.BookFormat, strings.ToLower(folder)}] = v.ID
+		out[v.ID] = folder
+	}
+	return out
 }

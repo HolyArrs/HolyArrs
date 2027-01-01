@@ -317,6 +317,10 @@ func (a *Web) decisions(ctx context.Context, slotID int64) ([]DecisionView, erro
 			if f := a.importer().ReviewFile(ctx, *out[i].DownloadID); f != "" {
 				out[i].ImportFile = filepath.Base(f)
 			}
+		} else if out[i].Kind == "book" && out[i].DownloadID != nil {
+			if f := a.importer().ReviewBook(ctx, *out[i].DownloadID); f != "" {
+				out[i].ImportFile = f
+			}
 		}
 		if out[i].DownloadID != nil {
 			out[i].ImportFolder = a.importer().ReviewFolder(ctx, *out[i].DownloadID)
@@ -649,6 +653,27 @@ func (a *Web) importer() *importer.Importer {
 // has a file keeps it unless replace is sent; the old file then goes to the
 // holding folder (Recently deleted).
 func (a *Web) importReviewFile(w http.ResponseWriter, r *http.Request, dv DecisionView, pack, replace bool) {
+	if dv.Kind == "book" && !pack {
+		if dv.DownloadID == nil || dv.ImportFile == "" {
+			webserver.Fail(w, http.StatusConflict, "the download has no book files to import; use Import files by hand")
+			return
+		}
+		if dv.HasCopy && !replace {
+			webserver.Fail(w, http.StatusConflict, "this book copy already has a file; send replace to put this one in its place")
+			return
+		}
+		res, err := a.importer().ImportReviewBook(r.Context(), dv.SlotID, *dv.DownloadID, replace, actor(r))
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		if res.Outcome != "placed" {
+			webserver.Fail(w, http.StatusConflict, res.Error)
+			return
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"action": "import", "result": res})
+		return
+	}
 	switch {
 	case dv.Kind != "movie" || pack:
 		webserver.Fail(w, http.StatusBadRequest, "only a movie's download is imported from here; use Import files by hand")
