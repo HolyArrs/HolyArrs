@@ -44,7 +44,7 @@
 	<p class="small muted">{t('settings.outsideLists.simklInfo')}</p>
 	<form onsubmit={save}>
 		<Field id="simkl" label={masked ? t('settings.outsideLists.replaceSimklKey') : t('settings.outsideLists.pasteSimklKey')}>
-			<input id="simkl" class="input mono" type="password" bind:value={key} autocomplete="off" spellcheck="false" />
+			<input id="simkl" class="input mono" type="password" bind:value={key} autocomplete="off" spellcheck="false" placeholder={masked ? '••••••••' : undefined} />
 		</Field>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 		<div class="row"><Button type="submit" disabled={saving} aria-busy={saving}>{t('settings.outsideLists.save')}</Button></div>

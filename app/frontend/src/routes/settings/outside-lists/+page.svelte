@@ -548,11 +548,11 @@
 		</p>
 		<form onsubmit={saveTrakt}>
 			<Field id="trakt" label={traktMasked ? t('settings.outsideLists.replaceKey') : t('settings.outsideLists.pasteKey')}>
-				<input id="trakt" class="input mono" type="password" bind:value={traktKey} autocomplete="off" spellcheck="false" />
+				<input id="trakt" class="input mono" type="password" bind:value={traktKey} autocomplete="off" spellcheck="false" placeholder={traktMasked ? '••••••••' : undefined} />
 			</Field>
 			{#if session.s.role === 'owner'}
 				<Field id="trakt-secret" label={t('settings.outsideLists.traktClientSecretLabel')}>
-					<input id="trakt-secret" class="input mono" type="password" bind:value={traktSecretInput} autocomplete="off" spellcheck="false" />
+					<input id="trakt-secret" class="input mono" type="password" bind:value={traktSecretInput} autocomplete="off" spellcheck="false" placeholder={trakt?.client_secret ? '••••••••' : undefined} />
 				</Field>
 			{/if}
 			{#if traktError}<p class="form-error" role="alert">{traktError}</p>{/if}
@@ -605,7 +605,7 @@
 		<p class="xs muted hint-block">{t('settings.outsideLists.mdblistInfo')}</p>
 		<form onsubmit={(e) => saveMDBList(e)}>
 			<Field id="mdblist" label={mdblistMasked ? t('settings.outsideLists.replaceMdblistKey') : t('settings.outsideLists.pasteMdblistKey')}>
-				<input id="mdblist" class="input mono" type="password" bind:value={mdblistKey} autocomplete="off" spellcheck="false" />
+				<input id="mdblist" class="input mono" type="password" bind:value={mdblistKey} autocomplete="off" spellcheck="false" placeholder={mdblistMasked ? '••••••••' : undefined} />
 			</Field>
 			{#if mdblistError}<p class="form-error" role="alert">{mdblistError}</p>{/if}
 			<div class="row">

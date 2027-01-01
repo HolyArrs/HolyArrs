@@ -329,7 +329,7 @@
 				<form onsubmit={check} class="keyform">
 					<div class="field">
 						<label for="cs-key">{t('settings.mediaServers.apiKeyLabel')}</label>
-						<input id="cs-key" class="input mono" type="password" bind:value={key} autocomplete="new-password" placeholder={server ? '********' : ''} />
+						<input id="cs-key" class="input mono" type="password" bind:value={key} autocomplete="new-password" placeholder={server ? '••••••••' : ''} />
 						<span class="hint">{t('welcome.server.keyHint')}</span>
 					</div>
 					<div class="checkrow"><Button type="submit" disabled={busy || !url} {busy} data-testid="connect-check">{t('welcome.server.check')}</Button></div>
