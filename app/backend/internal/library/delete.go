@@ -457,6 +457,11 @@ func (s *Service) markRemovedTx(ctx context.Context, tx *sql.Tx, fileID int64, r
 // and are listed as kept, so Held names only the files that really went.
 func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, by domain.Actor) error {
 	atOnce := p.DeleteAtOnce
+	var bookBatch []map[string]any
+	groupBook := len(p.Held) > 1 && mediafiles.IsBookTitle(ctx, s.Store.Read(), titleID)
+	if groupBook {
+		defer func() { s.emitBookHeldEvent(context.WithoutCancel(ctx), titleID, bookBatch, atOnce, by) }()
+	}
 	for i, h := range p.Held {
 		targetRel := h.To
 		if atOnce {
@@ -577,13 +582,12 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return nil
 		})
-		e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
-			Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)}
-		if atOnce {
-			e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
-			p.Held[i].Deleted = true
+		if groupBook {
+			p.Held[i].Deleted = atOnce
+			bookBatch = append(bookBatch, map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To})
+			continue
 		}
-		s.Emit(ctx, e)
+		s.emitOneHeldEvent(ctx, titleID, &p.Held[i], subs, atOnce, by)
 	}
 	return nil
 }

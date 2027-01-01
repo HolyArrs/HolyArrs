@@ -575,22 +575,39 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	if len(newMain) > 1 {
 		summary = fmt.Sprintf("Import done: %s (%d parts) placed by %s", formWord, len(newMain), how)
 	}
+	var totalBytes int64
+	for _, nf := range newMain {
+		totalBytes += nf.Size
+	}
 	slotID, dlID, titleID := sl.ID, d.ID, ti.ID
 	ev := &domain.Event{
 		Actor: by, Kind: "import_done", TitleID: &titleID, SlotID: &slotID, DownloadID: &dlID,
 		Summary: summary,
 		Data: map[string]any{
-			"import_id": imp.ID,
-			"format":    ver.BookFormat,
-			"parts":     len(newMain),
-			"from":      imp.FromPath,
-			"paths":     planPaths(imp.Plan),
-			"result":    imp.Result,
+			"import_id":   imp.ID,
+			"format":      ver.BookFormat,
+			"book_format": ver.BookFormat,
+			"version_id":  ver.ID,
+			"parts":       len(newMain),
+			"size_bytes":  totalBytes,
+			"from":        imp.FromPath,
+			"paths":       planPaths(imp.Plan),
+			"result":      imp.Result,
 		},
 		GroupKey: "slot:" + strconv.FormatInt(slotID, 10),
 	}
 	if len(oldFiles) > 0 && firstID > 0 {
 		im.markUpgrade(ctx, ev.Data, map[int64]int64{oldFiles[0].ID: firstID})
+		var oldBytes int64
+		for _, of := range oldFiles {
+			oldBytes += of.Size
+		}
+		if oldBytes > 0 {
+			ev.Data["old_size"] = oldBytes
+		}
+		if totalBytes > 0 {
+			ev.Data["new_size"] = totalBytes
+		}
 	}
 	if im.Store.AddEvent(ctx, ev) == nil {
 		im.publish("event", ev)

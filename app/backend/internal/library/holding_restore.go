@@ -196,9 +196,14 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			}
 		}
 		var from sql.NullString
-		_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.from') FROM events
+		err := s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.from') FROM events
 			WHERE kind = ? AND json_extract(data, '$.file_id') = ? AND json_extract(data, '$.to') = ? ORDER BY id DESC LIMIT 1`,
 			domain.EventFileHeld, out[i].ID, out[i].HeldPath).Scan(&from)
+		if errors.Is(err, sql.ErrNoRows) {
+			_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(j.value, '$.from') FROM events e, json_each(e.data, '$.files') j
+				WHERE e.kind = ? AND e.title_id = ? AND json_extract(j.value, '$.file_id') = ? AND json_extract(j.value, '$.to') = ? ORDER BY e.id DESC LIMIT 1`,
+				domain.EventFileHeld, out[i].TitleID, out[i].ID, out[i].HeldPath).Scan(&from)
+		}
 		if from.Valid && from.String != "" {
 			out[i].Path = from.String
 		}

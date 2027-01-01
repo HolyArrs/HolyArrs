@@ -69,7 +69,7 @@ func (s *Service) partWayEvent(ctx context.Context, t mediafiles.Title, p Remove
 	e := &domain.Event{Actor: by, Kind: domain.EventEpisodesRemoved, TitleID: &t.ID, GroupKey: GroupKey(t.ID),
 		Summary: fmt.Sprintf("Deleted %d files of %s", len(p.Held), t.Name),
 		Data:    map[string]any{"episodes": labels, "item_ids": items, "delete_files": true, "held": len(p.Held), "kept": len(p.Kept)}}
-	if t.Kind == "movie" {
+	if t.Kind == "movie" || t.Kind == "book" {
 		e.Kind = domain.EventMovieFileRemoved
 	}
 	if len(p.Held) == 1 {
@@ -78,6 +78,38 @@ func (s *Service) partWayEvent(ctx context.Context, t mediafiles.Title, p Remove
 		e.Data["file_id"], e.Data["path"], e.Data["held_path"] = h.FileID, h.Path, h.To
 	}
 	return e
+}
+
+func (s *Service) emitOneHeldEvent(ctx context.Context, titleID int64, h *RemoveFile, subs []string, atOnce bool, by domain.Actor) {
+	e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
+		Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)}
+	if atOnce {
+		e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
+		h.Deleted = true
+	}
+	s.Emit(ctx, e)
+}
+
+// emitBookHeldEvent emits one grouped file_held event for a multi-file book
+// delete (such as an 80-part audiobook), keeping every part's file_id, from
+// and to path so Recently deleted can still restore each part cleanly without
+// flooding History with dozens of Deleted rows.
+func (s *Service) emitBookHeldEvent(ctx context.Context, titleID int64, batch []map[string]any, atOnce bool, by domain.Actor) {
+	if len(batch) == 0 {
+		return
+	}
+	data := map[string]any{"count": len(batch), "files": batch, "from": batch[0]["from"], "to": batch[0]["to"]}
+	if len(batch) == 1 {
+		data["file_id"] = batch[0]["file_id"]
+	}
+	e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID,
+		Summary:  fmt.Sprintf("Moved %d files to the holding folder", len(batch)),
+		Data:     data,
+		GroupKey: GroupKey(titleID)}
+	if atOnce {
+		e.Summary, e.Data["deleted"] = fmt.Sprintf("Deleted %d files for good", len(batch)), true
+	}
+	s.Emit(ctx, e)
 }
 
 // missingForRemoval distinguishes an absent file from an unreadable Library

@@ -453,3 +453,34 @@ func BookAuthorsByTitle(ctx context.Context, q database.Lister, titleIDs []int64
 	}
 	return out
 }
+
+// BookFormatForEvent returns the book form ("ebook" or "audiobook") of the
+// first matching Slot or Version, or "" when none is a book copy.
+func BookFormatForEvent(ctx context.Context, q database.Querier, slotIDs []int64, versionID int64) string {
+	var form string
+	if versionID > 0 {
+		_ = q.QueryRowContext(ctx, `SELECT coalesce(book_format, '') FROM versions WHERE id = ?`, versionID).Scan(&form)
+		if form != "" {
+			return form
+		}
+	}
+	for _, sid := range slotIDs {
+		if sid <= 0 {
+			continue
+		}
+		_ = q.QueryRowContext(ctx, `SELECT coalesce(v.book_format, '') FROM slots s JOIN versions v ON v.id = s.version_id WHERE s.id = ?`, sid).Scan(&form)
+		if form != "" {
+			return form
+		}
+	}
+	return ""
+}
+
+// IsBookTitle reports whether the Title with id is a book.
+func IsBookTitle(ctx context.Context, q database.Querier, titleID int64) bool {
+	if titleID <= 0 {
+		return false
+	}
+	var kind string
+	return q.QueryRowContext(ctx, `SELECT kind FROM titles WHERE id = ?`, titleID).Scan(&kind) == nil && kind == "book"
+}

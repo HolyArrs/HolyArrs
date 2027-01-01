@@ -100,8 +100,8 @@ type Message struct {
 	Event *domain.Event
 	// Movie is the movie it is about, when there is one.
 	Movie *Movie
-	// book is the name of the book it is about, for the subject.
-	book string
+	// Book is the book it is about, when there is one.
+	Book *Book
 	// Show and Episodes are the show and episodes it is about.
 	Show     *Show
 	Episodes []Episode

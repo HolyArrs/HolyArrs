@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -129,6 +130,14 @@ func TestAudiobookBackFromRecentlyDeleted(t *testing.T) {
 	v := r.parts(id, "audiobook", 12)
 	if _, err := r.StopVersion(r.ctx, id, v, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
 		t.Fatal(err)
+	}
+	// Deleting a 12-part audiobook emits ONE grouped file_held event, not 12.
+	heldEvs, _, err := r.Store.Events(r.ctx, database.EventFilter{TitleID: id, Kinds: []string{domain.EventFileHeld}})
+	if err != nil || len(heldEvs) != 1 {
+		t.Fatalf("expected 1 grouped file_held event for 12-part audiobook, got %d err=%v", len(heldEvs), err)
+	}
+	if got, _ := heldEvs[0].Data["count"].(float64); int(got) != 12 {
+		t.Fatalf("grouped file_held count = %v, want 12", heldEvs[0].Data["count"])
 	}
 	held, err := r.HeldFiles(r.ctx, id)
 	if err != nil || len(held) != 12 {

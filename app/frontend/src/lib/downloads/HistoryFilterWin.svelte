@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	// The History Filter window: a rail of Event, Type, Who, When and Indexer with the current choice under each, one pane at a time on the right, and a bottom sheet with tabs on a phone. Every pick is written to the address, so the list and the chips follow it.
 	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -81,7 +82,8 @@
 		{ value: '', label: t('downloads.hpage.all'), sub: t('downloads.hf.type.all'), icon: 'library' },
 		{ value: 'movies', label: typeLabels.movies, sub: t('downloads.hf.type.movies'), icon: 'film' },
 		{ value: 'shows', label: typeLabels.shows, sub: t('downloads.hf.type.shows'), icon: 'tv' },
-		{ value: 'music', label: typeLabels.music, sub: t('downloads.hf.type.music'), icon: 'music' }
+		{ value: 'music', label: typeLabels.music, sub: t('downloads.hf.type.music'), icon: 'music' },
+		...(!session.held('books') ? [{ value: 'books' as MediaType, label: typeLabels.books, sub: t('downloads.hf.type.books'), icon: 'book' as IconName }] : [])
 	]);
 
 	// Who: a kind, then (for Members) ticked people.
