@@ -65,6 +65,8 @@ type ByHandItem struct {
 	// fromDownload is the download Review imports from: its file is read
 	// where the download is, and the import is linked to it.
 	fromDownload int64
+	// picked is every Slot a file of the same import was picked for.
+	picked map[int64]bool
 }
 
 // ByHandResult is the outcome of importing one by-hand item.
