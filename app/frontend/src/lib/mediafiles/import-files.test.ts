@@ -178,6 +178,25 @@ describe('import files by hand', () => {
 		expect(movTicked).toEqual({ [movSmall.path]: false, [movBig.path]: true });
 	});
 
+	it('keeps the file the person just chose, also when it is the worse one', () => {
+		const good: ByHandFile = {
+			path: '/in/Film.2160p.mkv',
+			name: 'Film.2160p.mkv',
+			size: 3000,
+			kind: 'video',
+			quality: '2160p_web',
+			guess: { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 20, confidence: 0.9 }
+		};
+		const worse: ByHandFile = { ...good, path: '/in/Film.1080p.mkv', quality: '1080p_web' };
+		const other: ByHandFile = { ...good, path: '/in/Film.720p.mkv', quality: '720p_web' };
+		const picks = Object.fromEntries([other, worse, good].map((f) => [f.path, startPick(f)]));
+		for (const keep of [other, worse, good]) {
+			const ticked = { [other.path]: false, [worse.path]: false, [good.path]: true, [keep.path]: true };
+			oneTickPerTrack([other, worse, good], picks, ticked, keep.path);
+			expect(Object.keys(ticked).filter((k) => ticked[k])).toEqual([keep.path]);
+		}
+	});
+
 	it('says why a file failed in the picked language', () => {
 		lang.value = 'fr';
 		lang.words = { ...(en as Record<string, string>), 'server.importer.the-file-could-not-be-placed-2': 'le fichier ne peut pas être placé' };

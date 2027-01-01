@@ -1,4 +1,5 @@
 // Types and rules for importing files by hand into the Library.
+import { videoLadder } from '#lib/downloads/index.ts';
 import { episodeCode as code } from '../core/episodes.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
 import { serverWords } from '../core/i18n/server-words.ts';
@@ -152,47 +153,39 @@ export function startTicked(f: ByHandFile, p: Pick | null): boolean {
 	return !blocker(f, p) && !f.note && f.guess.confidence >= 0.7;
 }
 
-// Video quality ladder, low to high, matching downloads/pick-rules.ts.
-const videoQuality = [
-	'cam', 'telesync', 'sd_tv', 'sd_dvd',
-	'720p_tv', '720p_web', '720p_bluray',
-	'1080p_tv', '1080p_web', '1080p_bluray', '1080p_remux',
-	'2160p_web', '2160p_bluray', '2160p_remux'
-];
-
 function videoRank(quality?: string): number {
-	return quality ? videoQuality.indexOf(quality) : -1;
+	return quality ? videoLadder.indexOf(quality) : -1;
+}
+
+// What the file fills: a track, or an episode or movie in one Version.
+export function placeKey(p: Pick | null | undefined): string {
+	if (p?.title_kind === 'artist') return p.slot_id ? `track:${p.title_id}:${p.slot_id}` : '';
+	if (p?.title_kind === 'show') return p.season !== undefined && p.episode !== undefined ? `show:${p.title_id}:${p.version_id ?? 0}:${p.season}:${p.episode}` : '';
+	return p?.title_kind === 'movie' ? `movie:${p.title_id}:${p.version_id ?? 0}` : '';
 }
 
 // When several ticked files go to the same track, episode, or movie, keeps only
-// the best one ticked (music: confidence then size; video: quality then size)
-// and returns the paths it unticked.
-export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>): Record<string, boolean> {
+// one ticked: keep, the one the person just chose, else the best one (music:
+// confidence then size; video: quality then size). Returns the paths it unticked.
+export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, keep?: string): Record<string, boolean> {
 	const best = new Map<string, ByHandFile>();
 	const held: Record<string, boolean> = {};
 	for (const f of files) {
 		const p = picks[f.path];
-		if (!ticked[f.path] || !p) continue;
-		let key = '';
-		let music = false;
-		if (p.title_kind === 'artist' && p.slot_id) {
-			key = `track:${p.title_id}:${p.slot_id}`;
-			music = true;
-		} else if (p.title_kind === 'show' && p.season !== undefined && p.episode !== undefined) {
-			key = `show:${p.title_id}:${p.version_id ?? 0}:${p.season}:${p.episode}`;
-		} else if (p.title_kind === 'movie') {
-			key = `movie:${p.title_id}:${p.version_id ?? 0}`;
-		} else {
-			continue;
-		}
+		const key = placeKey(p);
+		if (!ticked[f.path] || !key) continue;
 		const was = best.get(key);
 		if (!was) {
 			best.set(key, f);
 			continue;
 		}
-		const better = music
-			? f.guess.confidence > was.guess.confidence || (f.guess.confidence === was.guess.confidence && f.size > was.size)
-			: videoRank(f.quality) > videoRank(was.quality) || (videoRank(f.quality) === videoRank(was.quality) && f.size > was.size);
+		const music = p?.title_kind === 'artist';
+		const better =
+			f.path === keep ||
+			(was.path !== keep &&
+				(music
+					? f.guess.confidence > was.guess.confidence || (f.guess.confidence === was.guess.confidence && f.size > was.size)
+					: videoRank(f.quality) > videoRank(was.quality) || (videoRank(f.quality) === videoRank(was.quality) && f.size > was.size)));
 		const lose = better ? was : f;
 		if (better) best.set(key, f);
 		ticked[lose.path] = false;
