@@ -79,22 +79,21 @@ func TestScanByHandGuessesTheVersionByQuality(t *testing.T) {
 		t.Fatalf("one Version: %d and %d", main, same)
 	}
 	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
-		for id, body := range map[int64]mediafiles.PickRulesBody{1: mediafiles.GoodEveryday(), 2: mediafiles.FourK()} {
-			var p mediafiles.PickRules
-			if err := database.Get(context.Background(), tx, "pick_rules", 1, &p); err != nil {
-				return err
-			}
-			p.Body = body
-			if id == 1 {
-				if err := database.Update(tx, "pick_rules", &p, domain.System); err != nil {
-					return err
-				}
-				continue
-			}
-			p.ID, p.Name = 0, "4K test"
-			if _, err := database.Insert(tx, "pick_rules", &p, domain.System); err != nil {
-				return err
-			}
+		var ruleID int64
+		if err := tx.QueryRow("SELECT pick_rules_id FROM versions").Scan(&ruleID); err != nil {
+			return err
+		}
+		var p mediafiles.PickRules
+		if err := database.Get(context.Background(), tx, "pick_rules", ruleID, &p); err != nil {
+			return err
+		}
+		p.Body = mediafiles.GoodEveryday()
+		if err := database.Update(tx, "pick_rules", &p, domain.System); err != nil {
+			return err
+		}
+		p.ID, p.Name, p.Body = 0, "4K test", mediafiles.FourK()
+		if _, err := database.Insert(tx, "pick_rules", &p, domain.System); err != nil {
+			return err
 		}
 		for _, q := range []string{
 			`INSERT INTO versions (title_id, label, pick_rules_id, library_folder_id, folder_name, is_main, created_at, created_by, updated_at, updated_by)
