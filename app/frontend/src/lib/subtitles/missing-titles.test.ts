@@ -11,19 +11,24 @@ describe('the list of titles with a missing subtitle', () => {
 		vi.restoreAllMocks();
 	});
 	it('is read again at most once in 30 seconds, however much news comes, and not before anything asked for it', async () => {
-		const get = vi.spyOn(api, 'get').mockResolvedValue({ titles: [dune] });
+		const at: number[] = [];
+		const get = vi.spyOn(api, 'get').mockImplementation(async () => {
+			at.push(Date.now());
+			return { titles: [dune] };
+		});
 		const store = new MissingTitles();
 		store.soon();
 		await vi.advanceTimersByTimeAsync(60_000);
 		expect(get).not.toHaveBeenCalled();
 		await store.read();
 		expect(store.list).toEqual([dune]);
-		// News every second for a minute.
-		for (let s = 0; s < 60; s++) {
+		// News every second for two minutes.
+		for (let s = 0; s < 120; s++) {
 			store.soon();
 			await vi.advanceTimersByTimeAsync(1_000);
 		}
-		expect(get.mock.calls.length).toBeLessThanOrEqual(3);
+		expect(at.length).toBeGreaterThanOrEqual(4);
+		for (const [i, t] of at.slice(1).entries()) expect(t - at[i]).toBeGreaterThanOrEqual(30_000);
 		// After a quiet while the next news is read at once.
 		await vi.advanceTimersByTimeAsync(60_000);
 		const before = get.mock.calls.length;

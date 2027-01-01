@@ -20,6 +20,7 @@ export class MissingTitles {
 		if (this.#reading) return;
 		this.#reading = true;
 		this.#at = Date.now();
+		this.#later.stop();
 		try {
 			this.list = (await api.get<{ titles: MissingTitle[] }>('/subtitles/missing?titles_only=1', this.#visit.signal)).titles;
 			this.loaded = true;
