@@ -10,6 +10,8 @@ export interface ByHandGuess {
 	title_kind?: string;
 	year?: number;
 	version_id?: number;
+	/** The title has other Versions too; version_id is only its main one. */
+	more_versions?: boolean;
 	season?: number;
 	episode?: number;
 	slot_id?: number;
@@ -62,6 +64,7 @@ export interface Pick {
 	title_kind: string;
 	year?: number;
 	version_id?: number;
+	more_versions?: boolean;
 	season?: number;
 	episode?: number;
 	has_file?: boolean;
@@ -87,6 +90,7 @@ export function startPick(f: ByHandFile): Pick | null {
 		title_kind: g.title_kind ?? 'movie',
 		year: g.year || undefined,
 		version_id: g.version_id || undefined,
+		more_versions: g.more_versions,
 		season: g.season,
 		episode: g.episode,
 		has_file: g.has_file,
@@ -157,9 +161,12 @@ function videoRank(quality?: string): number {
 	return quality ? videoLadder.indexOf(quality) : -1;
 }
 
-// What the file fills: a track, or an episode or movie in one Version.
+// What the file fills: a track, an episode or a movie. Empty for a title with
+// more Versions: the scan only names the main one, and the other copy may be
+// meant for another, so those keep all their ticks.
 export function placeKey(p: Pick | null | undefined): string {
 	if (p?.title_kind === 'artist') return p.slot_id ? `track:${p.title_id}:${p.slot_id}` : '';
+	if (p?.more_versions) return '';
 	if (p?.title_kind === 'show') return p.season !== undefined && p.episode !== undefined ? `show:${p.title_id}:${p.version_id ?? 0}:${p.season}:${p.episode}` : '';
 	return p?.title_kind === 'movie' ? `movie:${p.title_id}:${p.version_id ?? 0}` : '';
 }

@@ -176,6 +176,18 @@ describe('import files by hand', () => {
 		expect(movTicked).toEqual({ [movSmall.path]: false, [movBig.path]: true });
 	});
 
+	it('leaves the ticks of a title with more Versions alone', () => {
+		const film = (name: string, quality: string): ByHandFile => ({ path: `/in/${name}`, name, size: 1, kind: 'video', quality, guess: { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 20, more_versions: true, confidence: 0.9 } });
+		const files = [film('hd.mkv', '1080p_web'), film('uhd.mkv', '2160p_web')];
+		const picks = Object.fromEntries(files.map((f) => [f.path, startPick(f)]));
+		const ticked = { '/in/hd.mkv': true, '/in/uhd.mkv': true };
+		oneTickPerPlace(files, picks, ticked);
+		oneTickPerPlace(files, picks, ticked, '/in/hd.mkv');
+		filled(files, picks, ticked, '/in/hd.mkv');
+		expect(ticked).toEqual({ '/in/hd.mkv': true, '/in/uhd.mkv': true });
+		expect(itemsFor(files, picks, ticked).map((x) => x.version_id)).toEqual([20, 20]);
+	});
+
 	it('keeps the file the person just chose, also when it is the worse one', () => {
 		const good: ByHandFile = {
 			path: '/in/Film.2160p.mkv',

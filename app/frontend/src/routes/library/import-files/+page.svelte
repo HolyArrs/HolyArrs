@@ -236,6 +236,7 @@
 			title_kind: chosen.kind,
 			year: chosen.year,
 			version_id: versionId || undefined,
+			more_versions: chosen.versions.length > 1,
 			season: show ? season : undefined,
 			episode: show ? episode : undefined,
 			has_file: hasFile()
