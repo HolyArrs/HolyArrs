@@ -185,6 +185,8 @@ func aviVideoCodec(fourcc string) string {
 		return "h264"
 	case "HEVC", "H265", "X265", "HVC1", "HEV1":
 		return "hevc"
+	case "VVC", "H266", "X266", "VVC1", "VVI1":
+		return "vvc"
 	case "MPG2", "MPEG", "MPG1", "MPG2V":
 		return "mpeg2"
 	case "WVC1", "WMV3", "WMVA":
