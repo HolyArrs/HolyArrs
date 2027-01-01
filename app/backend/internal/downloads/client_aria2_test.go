@@ -480,3 +480,35 @@ func TestAria2SizeRefusalIsFinal(t *testing.T) {
 		t.Errorf("got %v after %d sends, want a final size refusal", err, f.cuts)
 	}
 }
+
+// aria2 was held to a goal only when the torrent's own options say so: one
+// sent without it keeps aria2's 1.0 and no time.
+func TestAria2HeldToTheSeedGoal(t *testing.T) {
+	ratio, minutes := 2.0, 4320
+	both := domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}
+	days := domain.SeedGoal{Minutes: &minutes}
+	for name, c := range map[string]struct {
+		sent, want *domain.SeedGoal
+		held       bool
+	}{
+		"sent with both": {&both, &both, true}, "sent with the time": {&days, &days, true},
+		"sent without": {nil, &days, false}, "sent without, both asked": {nil, &both, false},
+		"time raised since": {&days, &domain.SeedGoal{Minutes: ptr(10000)}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := &fakeAria2{opts: map[string]string{"seed-ratio": "1.0"}}
+			e := NewAria2(startAria2(t, f), "", nil)
+			id, err := e.Add(context.Background(), AddRequest{URL: a2Source(t, rtTorrentFile("Lab.mkv", []byte("x"))), Category: "holyarrs", AllowLocal: true, SeedGoal: c.sent})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := aria2Held(context.Background(), e, id, *c.want); got != c.held {
+				t.Fatalf("held %v, want %v", got, c.held)
+			}
+			f.optionFault = true
+			if aria2Held(context.Background(), e, id, *c.want) {
+				t.Fatal("held while aria2 does not say")
+			}
+		})
+	}
+}

@@ -159,6 +159,11 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 				g = *sg
 			}
 			indexer := sg != nil && holdsToGoal(m.pluginServed(dr), dr.Adapter, *sg, j)
+			// aria2's stop meets a time goal only when its own options held the
+			// torrent to it: one sent before the goal was passed on does not.
+			if sg != nil && !indexer && dr.Adapter == "aria2" && clientStopped(dr.Adapter, j) && !aria2Held(ctx, e, d.ExternalID, *sg) {
+				indexer = true
+			}
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
 			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {

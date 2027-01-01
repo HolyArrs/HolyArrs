@@ -314,6 +314,29 @@ func (a *Aria2) Add(ctx context.Context, req AddRequest) (string, error) {
 	return id, err
 }
 
+// aria2Held says whether aria2 itself held the torrent id to the goal g, so
+// that its stop says g was met. An engine that is not aria2 (a plugin) is taken
+// at its stop. While aria2 does not say, it was not.
+func aria2Held(ctx context.Context, e Engine, id string, g domain.SeedGoal) bool {
+	if ge, ok := e.(*guardedEngine); ok {
+		e = ge.Engine
+	}
+	a, ok := unwrapReadOnly(e).(*Aria2)
+	if !ok {
+		return true
+	}
+	s, _, _, err := a.find(ctx, id)
+	var opts map[string]string
+	if err != nil || a.call(ctx, "aria2.getOption", &opts, s.GID) != nil {
+		return false
+	}
+	// It stops at whichever of the two comes first, so a ratio of its own that
+	// is below the goal's (1.0 unless set) ends the seed early.
+	ratio, err := strconv.ParseFloat(opts["seed-ratio"], 64)
+	early := err != nil || ratio > 0 && (g.Ratio == nil || ratio < *g.Ratio)
+	return !early && g.Minutes != nil && a2Num(opts["seed-time"]) >= int64(*g.Minutes)
+}
+
 // duplicate looks for the hash before an add, since a second add of a live
 // hash makes aria2 start an errored copy that shares the files. It reports
 // true when the torrent is already in the category's folder.
