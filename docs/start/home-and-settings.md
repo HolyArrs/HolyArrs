@@ -45,6 +45,20 @@ HolyArrs still opens on Home while something waits for you there:
 - the welcome for someone who just joined, until they close it
 - the owner's setup steps, until setup is finished
 
+## Install HolyArrs as an app
+
+HolyArrs can sit on your phone's home screen or your computer's desktop and open in its own window, without the browser's address bar.
+
+| Device | How |
+|---|---|
+| Android (Chrome) | Open the browser's menu and choose **Add to home screen**, then **Install** |
+| iPhone and iPad (Safari) | Select **Share**, then **Add to Home Screen** |
+| Computer (Chrome or Edge) | Select the install button in the address bar |
+
+Chrome and Edge install it only from an `https://` address, or from `localhost`. From a plain `http://` address you get a shortcut that opens in the browser. For an `https://` address, see [Reverse proxy](../../run/reverse-proxy/) or [Remote access](../../run/remote-access/).
+
+The app needs your server, so it does not work offline. It may ask you to sign in once more the first time. If you added HolyArrs to your home screen before and it still opens in the browser, remove it and add it again.
+
 ## The menu
 
 | Group | Pages |
