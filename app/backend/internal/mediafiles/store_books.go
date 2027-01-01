@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"slices"
 	"time"
@@ -429,4 +430,26 @@ func LoadBookSearchInfo(ctx context.Context, q database.Lister, titleID int64) (
 	}
 	out.Editions, err = BookEditions(ctx, q, titleID)
 	return out, err
+}
+
+// BookAuthorsByTitle returns each book title's author names in display order.
+func BookAuthorsByTitle(ctx context.Context, q database.Lister, titleIDs []int64) map[int64][]string {
+	out := map[int64][]string{}
+	if len(titleIDs) == 0 {
+		return out
+	}
+	raw, _ := json.Marshal(titleIDs)
+	rows, err := q.QueryContext(ctx, `SELECT l.title_id, a.name FROM book_author_titles l JOIN book_authors a ON a.id = l.author_id WHERE l.title_id IN (SELECT value FROM json_each(?)) ORDER BY l.title_id, l.position, a.id`, string(raw))
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var tid int64
+		var name string
+		if rows.Scan(&tid, &name) == nil && name != "" {
+			out[tid] = append(out[tid], name)
+		}
+	}
+	return out
 }

@@ -1,11 +1,13 @@
 package downloads
 
 import (
+	"context"
 	"database/sql"
 	"strings"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // releaseLine is a Release's name and size.
@@ -47,6 +49,7 @@ type slotInfo struct {
 	year       sql.NullInt64
 	kind       string
 	version    string
+	bookFormat string
 	full       bool // the Slot has its Version (the Title line is shown)
 	album      sql.NullString
 	albumYear  sql.NullString
@@ -82,4 +85,25 @@ func linesOf(downloadID int64, ids []int64, slots map[int64]slotInfo) []EpisodeL
 	}
 	SortLines(out)
 	return out
+}
+
+// fillBookAuthors populates Author on book rows in one batch read.
+func fillBookAuthors(ctx context.Context, db *sql.DB, rows []DownloadRow) {
+	var ids []int64
+	for i := range rows {
+		if rows[i].Kind == "book" && rows[i].TitleID > 0 {
+			ids = append(ids, rows[i].TitleID)
+		}
+	}
+	if len(ids) == 0 {
+		return
+	}
+	byTitle := mediafiles.BookAuthorsByTitle(ctx, db, ids)
+	for i := range rows {
+		if rows[i].Kind == "book" {
+			if names := byTitle[rows[i].TitleID]; len(names) > 0 {
+				rows[i].Author = strings.Join(names, ", ")
+			}
+		}
+	}
 }

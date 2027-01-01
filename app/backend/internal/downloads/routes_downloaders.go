@@ -19,6 +19,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -56,6 +57,7 @@ type DownloaderView struct {
 	CategoryMovies string           `json:"category_movies"`
 	CategoryShows  string           `json:"category_shows"`
 	CategoryMusic  string           `json:"category_music"`
+	CategoryBooks  string           `json:"category_books,omitempty"`
 	Priority       int              `json:"priority"`
 	PathMap        []domain.PathMap `json:"path_map"`
 	AllowLocal     bool             `json:"allow_local_network"`
@@ -73,6 +75,7 @@ type DownloaderView struct {
 	CategoryAfterImportMovies string `json:"category_after_import_movies"`
 	CategoryAfterImportShows  string `json:"category_after_import_shows"`
 	CategoryAfterImportMusic  string `json:"category_after_import_music"`
+	CategoryAfterImportBooks  string `json:"category_after_import_books,omitempty"`
 	// CategoryAfterReplace: a torrent moves here once its files were replaced.
 	CategoryAfterReplace string `json:"category_after_replace"`
 	// OwnOnly: other apps' items are hidden and cannot be changed.
@@ -91,6 +94,10 @@ func downloaderView(d domain.Downloader, active int) DownloaderView {
 		Priority: d.Priority, PathMap: d.PathMap, AllowLocal: d.AllowLocal, Health: HealthOf(d, time.Now()), CheckedAt: d.CheckedAt, Active: active,
 		Writable: d.Writable, WritableLocked: ReadOnlyByEnv(d), ClearFinished: d.ClearFinished, Tags: d.Tags,
 		AfterSeeding: seedingView(d), CategoryAfterImport: d.CategoryAfterImport, OwnOnly: d.OwnOnly, AfterImportPerType: d.AfterImportPerType, CategoryAfterImportMovies: d.CategoryAfterImportMovies, CategoryAfterImportShows: d.CategoryAfterImportShows, CategoryAfterImportMusic: d.CategoryAfterImportMusic, CategoryAfterReplace: d.CategoryAfterReplace, Plugin: d.Plugin}
+	if startup.FeatureOn(startup.Books) {
+		v.CategoryBooks = d.CategoryBooks
+		v.CategoryAfterImportBooks = d.CategoryAfterImportBooks
+	}
 	if v.Tags == nil {
 		v.Tags = []string{}
 	}
@@ -267,7 +274,7 @@ func (a *Web) editDownloader(w http.ResponseWriter, r *http.Request) {
 		a.Manager().importUnreadAgain(r.Context(), id, actor(r))
 	}
 	// A kind the edit left out may take the client's fitting category.
-	d = a.settleCategories(r, d, in.CategoryMovies == nil && in.CategoryShows == nil && in.CategoryMusic == nil)
+	d = a.settleCategories(r, d, in.CategoryMovies == nil && in.CategoryShows == nil && in.CategoryMusic == nil && (!startup.FeatureOn(startup.Books) || in.CategoryBooks == nil))
 	a.publishDownloader(d)
 	webserver.WriteJSON(w, http.StatusOK, downloaderView(d, 0))
 }

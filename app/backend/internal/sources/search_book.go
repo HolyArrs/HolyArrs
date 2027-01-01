@@ -6,42 +6,18 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// ErrBookSendNotReady refuses sending a book Release to a Downloader until
-// Downloaders carry a books category.
-var ErrBookSendNotReady = errors.New("sending a book to a Downloader is not ready yet")
-
-// isBookRelease reports whether a Release belongs to a book (by its stored
-// book flag or by its matched or chosen Slot).
-func (s *Searcher) isBookRelease(ctx context.Context, rel domain.Release, slotID int64) bool {
-	if rel.Verdict["book"] == true {
-		return true
-	}
-	db := s.Store.Read()
-	if slotID > 0 {
-		if kind, err := mediafiles.SlotKind(ctx, db, slotID); err == nil && kind == "book" {
-			return true
-		}
-	}
-	for _, id := range rel.MatchedSlotIDs {
-		if kind, err := mediafiles.SlotKind(ctx, db, id); err == nil && kind == "book" {
-			return true
-		}
-	}
-	return false
-}
-
 // handleBook searches Sources for one copy (ebook or audiobook) of a book,
-// judges every Release with that copy's Pick rules and edition, and stores the
-// verdicts. Sending to a Downloader waits for Downloaders with a books category.
+// judges every Release with that copy's Pick rules and edition, stores the
+// verdicts, and picks/holds the winning Release when choosing automatically.
 func (s *Searcher) handleBook(ctx context.Context, r *jobs.Run, c slotCtx) error {
 	if !startup.FeatureOn(startup.Books) {
 		r.SetResult(map[string]any{"skipped": "books are switched off"})
@@ -136,8 +112,12 @@ func (s *Searcher) handleBook(ctx context.Context, r *jobs.Run, c slotCtx) error
 	if err != nil {
 		return err
 	}
+	winner := -1
+	if !show {
+		winner = s.pickWinner(ctx, all, vs, now)
+	}
 
-	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok && len(all) == 0 {
+	if reason, data, ok, failed := noAnswer(failures, answered, skipped); ok && winner < 0 {
 		if !show && from != mediafiles.SlotHeld {
 			_ = s.endSearch(ctx, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, false, by)
 		}
@@ -156,40 +136,78 @@ func (s *Searcher) handleBook(ctx context.Context, r *jobs.Run, c slotCtx) error
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error { return mediafiles.TouchItemSearchedTx(tx, c.it.ID, now) })
 
 	refused := 0
-	bestIdx := -1
-	for i, v := range vs {
+	for _, v := range vs {
 		if v.Outcome == "refused" {
 			refused++
 		}
-		if v.Passed && (bestIdx < 0 || (v.Rank > 0 && (vs[bestIdx].Rank == 0 || v.Rank < vs[bestIdx].Rank))) {
-			bestIdx = i
-		}
 	}
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered, "version_id": c.ver.ID, "pick_rules_id": c.ver.PickRulesID}
-	if bestIdx >= 0 {
-		result["best_release_id"] = ids[bestIdx]
-	}
 	s.publish("releases", map[string]any{"slot_id": slotID, "count": len(all)})
-	if show {
+	switch {
+	case show:
 		result["shown"] = true
 		r.SetResult(result)
-		return nil
-	}
-	reason := fmt.Sprintf("no Release passed the Pick rules (%d found, %d refused)", len(all), refused)
-	if bestIdx >= 0 {
-		reason = fmt.Sprintf("found %d Releases (%s ranked first); sending books to a Downloader is not ready yet", len(all), all[bestIdx].item.Title)
-	}
-	if from != mediafiles.SlotHeld {
-		to := s.restSlot(ctx, &c.sl, from, c.hasFile)
-		if from == mediafiles.SlotNeedsADecision {
-			to = mediafiles.SlotNeedsADecision
+	case winner >= 0 && vs[winner].Outcome == "chosen":
+		name := all[winner].item.Title
+		if err := s.settleChosenMany(guarded(ctx, vs[winner]), []int64{slotID}, ids[winner], name, by); errors.Is(err, ErrBusy) {
+			result["skipped"] = err.Error()
+			r.SetResult(result)
+			return nil
+		} else if err != nil {
+			return s.holdFull(ctx, err, []int64{slotID}, ids[winner], name, by)
 		}
-		if err := s.endSearch(ctx, slotID, to, reason, false, by); err != nil {
+		result["chosen_release_id"] = ids[winner]
+		data := map[string]any{"release_id": ids[winner]}
+		if !out {
+			data["warning"] = "the Release gate was skipped"
+		}
+		s.addEvent(ctx, by, &jobID, c.ti.ID, slotID, EventReleaseChosen, fmt.Sprintf("Chose %s out of %d Releases", name, len(all)), noted(data, note))
+		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotChosen, "reason": "chose " + name})
+		r.SetResult(result)
+		if s.OnChosen != nil {
+			s.OnChosen(ctx, slotID, ids[winner])
+		}
+	case winner >= 0 && vs[winner].Outcome == "held":
+		name := all[winner].item.Title
+		if err := s.settleHeldFor(ctx, []int64{slotID}, ids[winner], name, vs[winner], by); s.heldUnsettled(ctx, r, result, err, by, c.ti.ID, slotID, ids[winner], name, vs[winner].HoldUntil, note) {
+			return nil
+		} else if err != nil {
 			return err
 		}
+		result["held_release_id"] = ids[winner]
+		s.addEvent(ctx, by, &jobID, c.ti.ID, slotID, EventReleaseHeld, "Holding "+name, noted(heldData(ids[winner], vs[winner]), note))
+		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotHeld, "reason": holdingWhy(name, vs[winner])})
+		r.SetResult(result)
+	default:
+		reason := fmt.Sprintf("no Release passed the Pick rules (%d found, %d refused)", len(all), refused)
+		blocked := blockedWhy(vs)
+		if blocked != "" {
+			reason = blocked
+		}
+		if from != mediafiles.SlotHeld {
+			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
+			if from == mediafiles.SlotFailed && !c.hasFile && blocked == "" {
+				to = mediafiles.SlotNeedsADecision
+				reason = "the download failed and no other Release passed the Pick rules (" + strconv.Itoa(len(all)) + " found, " + strconv.Itoa(refused) + " refused)"
+				if Setting(ctx, s.Store.Read(), SettingFailedNothingPasses) == "wait" {
+					to = mediafiles.SlotWanted
+					reason += "; waiting for a new one (setting)"
+				}
+			}
+			if from == mediafiles.SlotNeedsADecision {
+				to = mediafiles.SlotNeedsADecision
+			}
+			if from == mediafiles.SlotNeedsADecision && blocked == "" {
+				reason = "searched again and no Release passed the Pick rules (" + strconv.Itoa(len(all)) + " found, " + strconv.Itoa(refused) + " refused)"
+			}
+			untie := from == mediafiles.SlotFailed && to == mediafiles.SlotNeedsADecision
+			if err := s.endSearch(ctx, slotID, to, reason, untie, by); err != nil {
+				return err
+			}
+		}
+		s.addEvent(ctx, by, &jobID, c.ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
+		r.SetResult(result)
 	}
-	s.addEvent(ctx, by, &jobID, c.ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), ""), note))
-	r.SetResult(result)
 	return nil
 }
 

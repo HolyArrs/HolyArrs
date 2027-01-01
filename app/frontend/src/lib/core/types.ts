@@ -662,10 +662,10 @@ export interface DownloadRow extends DownloadView {
 	cleanup_wait?: string[];
 	import_folder?: string;
 	replaced?: boolean;
-	kind?: 'movie' | 'show' | 'artist';
+	kind?: 'movie' | 'show' | 'artist' | 'book';
 	episodes?: EpisodeLine[];
 	covers?: string;
-	album?: string;
+	album?: string; author?: string; book_format?: 'ebook' | 'audiobook';
 	artwork?: string;
 	ratio?: number;
 	queue_pos?: number;
@@ -729,7 +729,7 @@ export interface Decision {
 	since: string;
 	// When the import is tried again on its own; absent when the card waits for a person.
 	retry_at?: string;
-	kind?: 'movie' | 'show' | 'artist';
+	kind?: 'movie' | 'show' | 'artist' | 'book';
 	episode?: EpisodeLine;
 	album?: string;
 	download_id?: number;

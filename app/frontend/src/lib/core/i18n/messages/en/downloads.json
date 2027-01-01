@@ -716,6 +716,8 @@
 	"downloads.import.reflink": "Added to the Library (no extra space used)",
 	"downloads.import.symlink": "Linked into the Library",
 	"downloads.kind.all": "All",
+	"downloads.kind.book": "Book",
+	"downloads.kind.books": "Books",
 	"downloads.kind.movie": "Movie",
 	"downloads.kind.movies": "Movies",
 	"downloads.kind.music": "Music",

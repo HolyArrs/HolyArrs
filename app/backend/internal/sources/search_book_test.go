@@ -3,7 +3,6 @@ package sources
 import (
 	"context"
 	"database/sql"
-	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -108,7 +107,7 @@ func seedBook(t *testing.T, st *database.Store) (titleID, ebookSlotID, audioSlot
 	return titleID, ebookSlotID, audioSlotID
 }
 
-func TestSearchBookAndRefuseChoose(t *testing.T) {
+func TestSearchBookAndChoose(t *testing.T) {
 	t.Setenv("HOLYARRS_FLAGS", "books")
 	var queries []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -142,7 +141,10 @@ func TestSearchBookAndRefuseChoose(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, ebookSlot, audioSlot := seedBook(t, st)
-	s := &Searcher{Store: st}
+	var chosenSlot, chosenRel int64
+	s := &Searcher{Store: st, OnChosen: func(_ context.Context, slotID, releaseID int64) {
+		chosenSlot, chosenRel = slotID, releaseID
+	}}
 	q := jobs.New(st, jobs.Options{Workers: 1, BaseBackoff: time.Hour, PollInterval: 5 * time.Millisecond})
 	q.Handle(jobs.KindSearchSlot, s.Handle)
 	if err := q.Start(context.Background()); err != nil {
@@ -217,9 +219,16 @@ func TestSearchBookAndRefuseChoose(t *testing.T) {
 		}
 	}
 
-	// Sending a book Release to a Downloader must be refused in PR 6.
-	if _, err := s.Choose(context.Background(), bestAudioID, audioSlot, true, domain.System); !errors.Is(err, ErrBookSendNotReady) {
-		t.Fatalf("Choose book release: got %v, want ErrBookSendNotReady", err)
+	// Choosing a passing book Release now picks it and notifies OnChosen.
+	ch, err := s.Choose(context.Background(), bestAudioID, audioSlot, false, domain.System)
+	if err != nil {
+		t.Fatalf("Choose book release: %v", err)
+	}
+	if ch.ReleaseID != bestAudioID || ch.SlotID != audioSlot {
+		t.Fatalf("Choose got %+v, want rel=%d slot=%d", ch, bestAudioID, audioSlot)
+	}
+	if chosenSlot != audioSlot || chosenRel != bestAudioID {
+		t.Fatalf("OnChosen got slot=%d rel=%d, want %d %d", chosenSlot, chosenRel, audioSlot, bestAudioID)
 	}
 
 	// Turning down a book Release works.

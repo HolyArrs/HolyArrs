@@ -31,6 +31,7 @@
 	"settings.downloaders.categoryMovies": "Category for movies",
 	"settings.downloaders.categoryShows": "Category for shows",
 	"settings.downloaders.categoryMusic": "Category for music",
+	"settings.downloaders.categoryBooks": "Category for books",
 	"settings.downloaders.categoryKindHint": "Empty uses the category above.",
 	"settings.downloaders.onlyFollows": "HolyArrs only follows downloads in it.",
 	"settings.downloaders.priority": "Priority",

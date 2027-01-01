@@ -151,9 +151,6 @@ func (s *Searcher) ChooseFor(ctx context.Context, releaseID int64, slotIDs []int
 	if err := database.Get(ctx, s.Store.Read(), "releases", releaseID, &rel); err != nil {
 		return Choice{}, ErrNoRelease
 	}
-	if s.isBookRelease(ctx, rel, 0) {
-		return Choice{}, ErrBookSendNotReady
-	}
 	ids := slices.DeleteFunc(slices.Clone(slotIDs), func(id int64) bool { return !slices.Contains(rel.MatchedSlotIDs, id) })
 	switch len(ids) {
 	case 0:

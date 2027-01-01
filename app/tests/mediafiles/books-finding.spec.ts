@@ -114,8 +114,8 @@ test('book Pick rules, Sources with book categories, and Choose a release', asyn
 		await expect(firstRow).toBeVisible({ timeout: 30_000 });
 		await expect(firstRow).toContainText('Unabridged');
 		await expect(firstRow).toContainText('Imogen Vale');
-		// PR 6: no Send/Pick button is shown for book releases.
-		await expect(sheet.locator('.rs-choose')).toHaveCount(0);
+		// PR 7: Pick button is shown for book releases.
+		await expect(firstRow.locator('.rs-choose')).toBeVisible();
 
 		// Switch to All tab and verify refused reasons (abridged, dramatized adaptation, wrong narrator).
 		await sheet.getByRole('tab', { name: /^All/ }).click();
@@ -130,13 +130,6 @@ test('book Pick rules, Sources with book categories, and Choose a release', asyn
 		const turnDownRow = sheet.getByTestId('release').filter({ hasText: '[MP3 320kbps]' });
 		await turnDownRow.locator('.rs-x').first().click();
 		await expect(turnDownRow).toContainText(/Turned down/i);
-
-		// Server must refuse choosing/sending a book release in PR 6.
-		const relsRes = (await (await call('GET', `/titles/${salt!.id}/releases`)).json()) as { releases: { id: number; passed: boolean; state: string }[] };
-		const passing = relsRes.releases.find((r) => r.passed && r.state !== 'turned_down');
-		expect(passing).toBeTruthy();
-		const sendRes = await call('POST', `/releases/${passing!.id}/choose`, { force: true });
-		expect(sendRes.status()).toBe(409);
 
 		await axe(page, 'book choose a release desktop dark');
 		await noSidewaysScroll(page);

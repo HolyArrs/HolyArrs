@@ -9,6 +9,7 @@
 	import { matchBar } from './match-bar.svelte.ts';
 	import { actionName } from './action-name.ts';
 	import { KIND_TABS } from './size.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { NO_LABELS, flipLabel, liveKeys, type LabelKind, type LabelPick } from './manage.ts';
 
 	// Download toolbar: actions on the left, Library and Sources filters on the right. On phones one compact bar replaces it.
@@ -158,8 +159,8 @@
 		if (!fw?.contains(e.relatedTarget as Node | null)) findOpen = false;
 	};
 
-	const KIND_ICON: Record<string, IconName> = { movie: 'film', show: 'tv', artist: 'music' };
-	const kinds = $derived(KIND_TABS.filter((k) => k.key).map((k) => ({ key: k.key as string, label: k.label, icon: KIND_ICON[k.key] })));
+	const KIND_ICON: Record<string, IconName> = { movie: 'film', show: 'tv', artist: 'music', book: 'book' };
+	const kinds = $derived(KIND_TABS.filter((k) => k.key && (k.key !== 'book' || !session.held('books'))).map((k) => ({ key: k.key as string, label: k.label, icon: KIND_ICON[k.key] })));
 
 	const pickKind = (k: string) => (kindOn = kindOn === k ? '' : k);
 	const pickSrc = (k: string) => (srcOn = srcOn === k ? '' : k);

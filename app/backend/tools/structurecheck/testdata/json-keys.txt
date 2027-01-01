@@ -434,10 +434,12 @@ cat
 categories
 category
 category_after_import
+category_after_import_books
 category_after_import_movies
 category_after_import_music
 category_after_import_shows
 category_after_replace
+category_books
 category_join
 category_movies
 category_music

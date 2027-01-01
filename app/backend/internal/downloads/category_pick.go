@@ -14,11 +14,12 @@ import (
 )
 
 // fitNames are the names the old apps use for each kind, best first: what
-// Sonarr, Radarr and Lidarr fill in, then the plain words people pick.
+// Sonarr, Radarr, Lidarr and Readarr fill in, then the plain words people pick.
 var fitNames = map[string][]string{
 	"show":   {"tv", "tv-sonarr", "sonarr", "shows", "series"},
 	"movie":  {"movies", "radarr", "movie"},
 	"artist": {"music", "lidarr"},
+	"book":   {"books", "readarr", "ebooks", "audiobooks"},
 }
 
 // foldCategory is a category name for comparing: trimmed, lower case, accents dropped.

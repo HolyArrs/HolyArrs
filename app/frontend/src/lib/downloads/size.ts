@@ -2,7 +2,7 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { protocolWord } from '../core/format.ts';
 
-export type KindKey = '' | 'movie' | 'show' | 'artist';
+export type KindKey = '' | 'movie' | 'show' | 'artist' | 'book';
 
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 
@@ -54,14 +54,16 @@ export function networksOf(inUse: Iterable<string | undefined>): { key: string; 
 export const KIND_WORD: Record<Exclude<KindKey, ''>, string> = {
 	get movie() { return t('downloads.kind.movie'); },
 	get show() { return t('downloads.kind.show'); },
-	get artist() { return t('downloads.kind.music'); }
+	get artist() { return t('downloads.kind.music'); },
+	get book() { return t('downloads.kind.book'); }
 };
 
 export const KIND_TABS: { key: KindKey; label: string }[] = [
 	{ key: '', get label() { return t('downloads.kind.all'); } },
 	{ key: 'movie', get label() { return t('downloads.kind.movies'); } },
 	{ key: 'show', get label() { return t('downloads.kind.shows'); } },
-	{ key: 'artist', get label() { return t('downloads.kind.music'); } }
+	{ key: 'artist', get label() { return t('downloads.kind.music'); } },
+	{ key: 'book', get label() { return t('downloads.kind.books'); } }
 ];
 
 /** A client category in plain words: tv_shows reads TV show, movies reads Movie, anything else loses its underscores. */
@@ -71,6 +73,7 @@ export function categoryWords(c: string | undefined): string {
 	const low = v.toLowerCase();
 	if (/(^|[^a-z])(tv|shows?|series|sonarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.show');
 	if (/(^|[^a-z])(movies?|films?|radarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.movie');
+	if (/(^|[^a-z])(books?|ebooks?|audiobooks?|readarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.book');
 	const words = v.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 	return words.charAt(0).toUpperCase() + words.slice(1);
 }
