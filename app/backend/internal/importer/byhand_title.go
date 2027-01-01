@@ -5,8 +5,11 @@ import (
 	"database/sql"
 	"errors"
 	"path/filepath"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -15,7 +18,7 @@ import (
 
 // ErrByHandTitle is returned when a scan is asked for a title, season or
 // episode the Library does not have.
-var ErrByHandTitle = errors.New("give a movie or show in the Library, and for a show a season it has, or a season and an episode it has")
+var ErrByHandTitle = errors.New("give a movie or show in the Library, for a show a season it has, or a season and an episode it has, and only a Version it has")
 
 const noteExtra = "an extra, not the full video"
 
@@ -24,11 +27,12 @@ var extraFolders = map[string]bool{"extra": true, "extras": true, "bonus": true,
 	"behind the scenes": true, "deleted scenes": true, "interviews": true, "shorts": true, "trailers": true}
 
 // ByHandTitle is the title a scan was started from: a movie, a show, or one
-// season or episode of it.
+// season or episode of it. VersionID 0 is its main Version.
 type ByHandTitle struct {
-	TitleID int64
-	Season  *int
-	Episode *int
+	TitleID   int64
+	VersionID int64
+	Season    *int
+	Episode   *int
 }
 
 // ScanByHand lists the importable files under root.
@@ -37,9 +41,10 @@ func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, er
 }
 
 // ScanForTitle lists the videos under root, each matched to that one title and
-// never to another. A movie takes them whatever their names say. For a show
-// only the season and episode are read from the name, and one outside the
-// asked season or episode is listed with no episode.
+// never to another. A movie takes them whatever their names say, but one that
+// names another year or an episode is only a guess. For a show only the season
+// and episode are read from the name, and one outside the asked season or
+// episode is listed with no episode.
 func (im *Importer) ScanForTitle(ctx context.Context, root string, of ByHandTitle) (ByHandScan, error) {
 	g, err := im.titleGuesser(ctx, of)
 	if err != nil {
@@ -81,6 +86,18 @@ func (im *Importer) titleGuesser(ctx context.Context, of ByHandTitle) (*titleGue
 	if of.Season != nil && !slices.ContainsFunc(bt.refs, g.holds) {
 		return nil, ErrByHandTitle
 	}
+	if of.VersionID != 0 && of.VersionID != bt.main {
+		versions, err := mediafiles.VersionsOfTitle(ctx, db, bt.t.ID)
+		if err != nil {
+			return nil, err
+		}
+		if !slices.ContainsFunc(versions, func(v mediafiles.Version) bool { return v.ID == of.VersionID }) {
+			return nil, ErrByHandTitle
+		}
+		if err := bt.useVersion(ctx, db, of.VersionID); err != nil {
+			return nil, err
+		}
+	}
 	refs := []mediafiles.TitleRef{{ID: bt.t.ID, Name: bt.t.Name, Aliases: OtherNames(bt.t), Kind: bt.t.Kind}}
 	if bt.t.Year != nil {
 		refs[0].Year = *bt.t.Year
@@ -100,13 +117,14 @@ func (g *titleGuesser) holds(e mediafiles.EpisodeRef) bool {
 }
 
 func (g *titleGuesser) guess(f *ByHandFile) {
-	noteByHand(f, readByHand(f), g.bt.names)
+	read := readByHand(f)
+	noteByHand(f, read, g.bt.names)
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = g.bt.t.ID, g.bt.t.Name, g.bt.t.Kind, g.ref.Year
-	f.Guess.VersionID = g.bt.main
+	f.Guess.VersionID = g.bt.version
 	if g.bt.t.Kind == "movie" {
 		g.noteExtra(f, true)
 		noteSplit(f, g.bt)
-		f.Guess.Confidence = 1
+		f.Guess.Confidence = g.movieConfidence(f, read)
 		g.fill(f, g.bt.movie.ID)
 		return
 	}
@@ -120,13 +138,91 @@ func (g *titleGuesser) guess(f *ByHandFile) {
 	g.noteExtra(f, len(found) == 0)
 	if len(found) == 0 {
 		f.Guess.Detail = why
-		g.unread[f.Path] = p.Show == nil || len(p.Show.Episodes)+len(p.Show.Absolute)+len(p.Show.Seasons) == 0 && p.Show.AirDate == ""
+		none := p.Show == nil || len(p.Show.Episodes)+len(p.Show.Absolute)+len(p.Show.Seasons) == 0 && p.Show.AirDate == ""
+		g.unread[f.Path] = none && !g.numbered(f) && !g.otherSeason(f, g.of.Season)
 		return
 	}
-	if i := slices.IndexFunc(found, g.holds); i >= 0 {
+	if i := slices.IndexFunc(found, g.holds); i >= 0 && !g.otherSeason(f, &found[i].Season) {
 		f.Guess.Confidence = confidence(p.Show.Conf)
 		g.episode(f, found[i])
 	}
+}
+
+// movieConfidence is how sure a video is this movie. Whoever picked the folder
+// says so, but the folder can hold other videos too: one that carries this
+// movie's name comes first, and one that names another year or an episode does
+// not start ticked.
+func (g *titleGuesser) movieConfidence(f *ByHandFile, p releasename.Result) float64 {
+	if m, _ := matchByHand(f, p, []mediafiles.TitleRef{g.ref}, nil); m.Title != nil {
+		return 1
+	}
+	// The parser leaves a year that ends the name in it ("Heat.1995.mkv").
+	name, year := fileStem(f), p.Year.Value
+	if m := reNameYear.FindStringSubmatch(name); m != nil && year == 0 {
+		name = m[1]
+		year, _ = strconv.Atoi(m[2])
+	}
+	// Two sources can give a movie years one apart.
+	other := year != 0 && g.ref.Year != 0 && max(year-g.ref.Year, g.ref.Year-year) > 1
+	if !other && slices.Equal(nameWords(name), nameWords(g.bt.t.Name)) {
+		return 1
+	}
+	if p.IsShow() || other {
+		return MinConfidence - 0.2
+	}
+	return MinConfidence
+}
+
+func fileStem(f *ByHandFile) string {
+	return strings.TrimSuffix(filepath.Base(f.Path), filepath.Ext(f.Path))
+}
+
+func nameWords(s string) []string {
+	return strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+}
+
+var (
+	// reKnownNumber is a number in a name that is never an episode's.
+	reKnownNumber = regexp.MustCompile(`(?i)\b(?:(?:19|20)\d\d|\d{3,4}[pi]|[48]k|[xh][ .]?26[456]|(?:8|10|12)[ ._-]?bits?|hdr10|(?:ddp?a?|e?ac3|aac|dts|flac|opus)?[ .]?[1257]\.[01])\b`)
+	reNameYear    = regexp.MustCompile(`^(.+)[ ._(\[-]+((?:19|20)\d\d)(?:\D|$)`)
+	// reSeasonInName is a season said by a file's own name.
+	reSeasonInName = regexp.MustCompile(`(?i)(?:^|[^a-z0-9])(?:s\d{1,4}|\d{1,2}x\d|season|saison|staffel|temporada|stagione)`)
+)
+
+// numbered reports a number in a file's name that can be an episode the parser
+// did not read ("Episode 2", "102"): not one of the title's own name, nor of
+// the quality.
+func (g *titleGuesser) numbered(f *ByHandFile) bool {
+	name := reKnownNumber.ReplaceAllString(strings.ReplaceAll(fileStem(f), "_", " "), " ")
+	own := nameWords(g.bt.t.Name)
+	for _, w := range nameWords(name) {
+		if i := slices.Index(own, w); i >= 0 {
+			own = slices.Delete(own, i, i+1)
+		} else if strings.ContainsFunc(w, unicode.IsDigit) {
+			return true
+		}
+	}
+	return false
+}
+
+// otherSeason reports a file in the folder of another season than this one,
+// when its own name says no season: "Season 2/Episode 3" is not S01E03.
+func (g *titleGuesser) otherSeason(f *ByHandFile, season *int) bool {
+	if season == nil || reSeasonInName.MatchString(filepath.Base(f.Path)) {
+		return false
+	}
+	dir := filepath.Dir(f.Path)
+	for range strings.Split(f.Name, "/") {
+		base := filepath.Base(dir)
+		if strings.EqualFold(base, "specials") {
+			return *season != 0
+		}
+		if p := releasename.Parse(base, releasename.Hints{Show: true}); p.Show != nil && len(p.Show.Seasons) > 0 {
+			return !slices.Contains(p.Show.Seasons, *season)
+		}
+		dir = filepath.Dir(dir)
+	}
+	return false
 }
 
 // takeLone gives the asked episode the one video found, when its name holds no
@@ -173,7 +269,8 @@ func (g *titleGuesser) noteExtra(f *ByHandFile, byName bool) {
 	parts := strings.Split(f.Name, "/")
 	extra := byName && extraName(f.Path) && !extraName(g.bt.t.Name)
 	for _, dir := range parts[:len(parts)-1] {
-		extra = extra || extraFolders[strings.ToLower(strings.NewReplacer(".", " ", "_", " ").Replace(dir))]
+		dir = strings.ToLower(strings.NewReplacer(".", " ", "_", " ").Replace(dir))
+		extra = extra || extraFolders[dir] && dir != strings.ToLower(g.bt.t.Name)
 	}
 	if extra {
 		f.Note = noteExtra

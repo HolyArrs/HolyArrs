@@ -242,7 +242,7 @@
 							</div>
 						</div>
 					{/if}
-					{#if slot && ep.season != null}{#each titleImportItems(titleId, ep.season, ep.episode) as x (x.href)}<a class="es-row" href={x.href}><span><b>{x.label}</b></span><Icon name={x.icon} size={16} /></a>{/each}{/if}
+					{#if slot && ep.season != null}{#each titleImportItems(titleId, ep.season, ep.episode, version ? slot.version_id : undefined) as x (x.href)}<a class="es-row" href={x.href}><span><b>{x.label}</b></span><Icon name={x.icon} size={16} /></a>{/each}{/if}
 					{#if ondelete}<button type="button" class="es-row danger" onclick={ondelete}><span><b>{t('shows.sheet.delete')}</b></span><Icon name="trash" size={16} /></button>{/if}
 				</div>
 				{#if subsMore && ep.season != null}

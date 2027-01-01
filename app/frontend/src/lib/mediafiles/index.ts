@@ -218,7 +218,7 @@ export { startDir } from './table.ts';
 export { statusCount } from './table.ts';
 export { startPick } from './import-files.ts';
 export { startPicks } from './organise.ts';
-export { startTicked, oneTickPerTrack, rematchAlbum, dropTrack } from './import-files.ts';
+export { startTicked, oneTickPerTrack, rematchAlbum, dropTrack, samePlace } from './import-files.ts';
 export { importScope, oneTickPerPlace, titleImportItems, titleImportPath } from './title-import.ts';
 export { switchPlan } from './parts.ts';
 export { tableMinWidth } from './table.ts';

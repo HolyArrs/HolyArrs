@@ -61,6 +61,8 @@ export interface Pick {
 	title_kind: string;
 	year?: number;
 	version_id?: number;
+	/** Set when the title has several Versions. */
+	version_name?: string;
 	season?: number;
 	episode?: number;
 	has_file?: boolean;
@@ -113,8 +115,9 @@ export function pickLine(p: Pick | null): string {
 		const album = `${p.album_name ?? ''}${p.album_year ? ` (${p.album_year})` : ''}`;
 		return `${name} · ${album} · ${p.slot_id ? trackLine(p) : t('mediafiles.byHand.pickTrack')}`;
 	}
-	if (p.title_kind !== 'show') return name;
-	return `${name} · ${episodeCode(p.season, p.episode) || t('mediafiles.byHand.pickEpisode')}`;
+	const version = p.version_name ? ` · ${p.version_name}` : '';
+	if (p.title_kind !== 'show') return `${name}${version}`;
+	return `${name} · ${episodeCode(p.season, p.episode) || t('mediafiles.byHand.pickEpisode')}${version}`;
 }
 
 // Returns why a file cannot be imported, or empty when it can.
@@ -152,10 +155,24 @@ export function startTicked(f: ByHandFile, p: Pick | null): boolean {
 	return !blocker(f, p) && !f.note && f.guess.confidence >= 0.7;
 }
 
+/** The one place a pick fills, or empty while it is not fully picked. */
+export function placeOf(p: Pick): string {
+	if (p.title_kind === 'artist') return p.slot_id ? `${p.title_id}:${p.slot_id}` : '';
+	if (p.title_kind === 'show' && (p.season === undefined || p.episode === undefined)) return '';
+	return `${p.title_id}:${p.version_id ?? ''}:${p.season ?? ''}:${p.episode ?? ''}`;
+}
+
+/** The other files aimed at the same place as this one: a place holds one file. */
+export function samePlace(picks: Record<string, Pick | null>, path: string): string[] {
+	const own = picks[path];
+	const place = own ? placeOf(own) : '';
+	return place ? Object.keys(picks).filter((k) => k !== path && picks[k] && placeOf(picks[k]) === place) : [];
+}
+
 // When several ticked files go to the same track, keeps only the surest one ticked
 // (then the bigger file) and returns the paths it unticked.
 export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>): Record<string, boolean> {
-	return oneTickPer(files, picks, ticked, (p) => (p.title_kind === 'artist' && p.slot_id ? `${p.title_id}:${p.slot_id}` : ''));
+	return oneTickPer(files, picks, ticked, (p) => (p.title_kind === 'artist' ? placeOf(p) : ''));
 }
 
 // The same for any place a file can go: place names it, or is empty for a file that is left as it is.

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -163,11 +164,117 @@ func TestScanForTitleRefusals(t *testing.T) {
 	}
 }
 
+// addSeason gives the show a second season of four episodes.
+func addSeason(t *testing.T, w showWorld, id int64) {
+	t.Helper()
+	two, name := 2, "Thaw"
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		for n := 1; n <= 4; n++ {
+			it := &mediafiles.Item{TitleID: id, Kind: "episode", Numbers: mediafiles.Numbers{Season: &two, Episode: &n}, Name: &name, KeepUpToDate: true, SourceIDs: map[string]string{}}
+			if _, err := database.Insert(tx, "items", it, domain.System); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A lone file whose name still holds a number may be another episode, so
+// whoever picked it is asked.
+func TestScanForEpisodeLeavesANumberAlone(t *testing.T) {
+	w := showSetup(t, nil)
+	id, one, three := onlyTitle(t, w), 1, 3
+	for name, want := range map[string][2]int{
+		"Episode 2.mkv": {-1, -1}, "E02.mkv": {-1, -1}, "02.mkv": {-1, -1}, "102.mkv": {-1, -1}, "Copper.Valley.102.720p.mkv": {-1, -1}, "Copper Valley Folge 2.mkv": {-1, -1},
+		"Copper.Valley.2019.1080p.WEB-DL.DDP5.1.x264.mkv": {1, 3}, "holiday_10bit_4K.mkv": {1, 3},
+	} {
+		dir := t.TempDir()
+		write(t, filepath.Join(dir, name), 2048)
+		if f := titleScan(t, w, dir, ByHandTitle{TitleID: id, Season: &one, Episode: &three})[name]; guessed(f) != want {
+			t.Errorf("%s: %v, want %v", name, guessed(f), want)
+		}
+	}
+}
+
+// "Episode 3" reads as season 1, which the folder it lies in can contradict.
+func TestScanForShowReadsTheSeasonFolder(t *testing.T) {
+	w := showSetup(t, nil)
+	id := onlyTitle(t, w)
+	addSeason(t, w, id)
+	dir := filepath.Join(t.TempDir(), "Copper Valley")
+	want := map[string][2]int{"Season 2/Copper Valley Episode 3.mkv": {-1, -1}, "Specials/Copper Valley Episode 3.mkv": {-1, -1}, "Season 1/Copper Valley Episode 3.mkv": {1, 3},
+		"Copper Valley Episode 2.mkv": {1, 2}, "Season 1/Copper Valley S02E03.mkv": {2, 3}, "Season 1/2x04.mkv": {2, 4}}
+	for n := range want {
+		write(t, filepath.Join(dir, filepath.FromSlash(n)), 2048)
+	}
+	for name, f := range titleScan(t, w, dir, ByHandTitle{TitleID: id}) {
+		if guessed(f) != want[name] {
+			t.Errorf("%s: %v, want %v", name, guessed(f), want[name])
+		}
+	}
+}
+
+func TestScanForAnotherVersion(t *testing.T) {
+	w := showSetup(t, nil)
+	id := onlyTitle(t, w)
+	var second, slot int64
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		var v mediafiles.Version
+		if err := database.Get(context.Background(), tx, "versions", w.vID, &v); err != nil {
+			return err
+		}
+		v.ID, v.IsMain, v.Label = 0, false, "Second"
+		var err error
+		if second, err = database.Insert(tx, "versions", &v, domain.System); err != nil {
+			return err
+		}
+		var item int64
+		if err := tx.QueryRow("SELECT item_id FROM slots WHERE id = ?", w.slots[1]).Scan(&item); err != nil {
+			return err
+		}
+		slot, err = database.Insert(tx, "slots", &mediafiles.Slot{ItemID: item, VersionID: second, State: "wanted"}, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, ep(1)), 2048)
+	if f := titleScan(t, w, dir, ByHandTitle{TitleID: id, VersionID: second})[ep(1)]; f.Guess.VersionID != second || f.Guess.SlotID != slot {
+		t.Fatalf("the second Version: %+v", f.Guess)
+	}
+	if f := titleScan(t, w, dir, ByHandTitle{TitleID: id})[ep(1)]; f.Guess.VersionID != w.vID || f.Guess.SlotID != w.slots[1] {
+		t.Fatalf("the main Version: %+v", f.Guess)
+	}
+	im := &Importer{Store: w.s, SavePath: dir}
+	if _, err := im.ScanForTitle(context.Background(), dir, ByHandTitle{TitleID: id, VersionID: second + 9}); !errors.Is(err, ErrByHandTitle) {
+		t.Fatalf("a Version it lacks: %v", err)
+	}
+}
+
+// A show called like an extras folder is not made of extras.
+func TestScanForShowNamedExtras(t *testing.T) {
+	w := showSetup(t, nil)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE titles SET name = 'Extras'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	write(t, filepath.Join(dir, "Extras", "Season 1", "Extras.S01E01.mkv"), 2048)
+	if f := titleScan(t, w, dir, ByHandTitle{TitleID: onlyTitle(t, w)})["Extras/Season 1/Extras.S01E01.mkv"]; guessed(f) != [2]int{1, 1} || f.Note != "" {
+		t.Fatalf("%+v", f)
+	}
+}
+
 // Started from a movie, every video is that movie whatever its name says.
 func TestScanForMovieTakesAnyName(t *testing.T) {
 	w := setup(t)
 	dir := t.TempDir()
-	for _, n := range []string{"dp2.mkv", "Other.Movie.1999.1080p.BluRay.mkv", "Featurettes/dune.mkv", "dune-trailer.mkv", "sample.mkv", "theme.flac"} {
+	for _, n := range []string{"dp2.mkv", "Other.Movie.1999.1080p.BluRay.mkv", "Featurettes/dune.mkv", "dune-trailer.mkv", "sample.mkv", "theme.flac",
+		"Dune.Part.Two.2024.mkv", "Dune - Part Two.mkv", "Other.Movie.1999.mkv", "Some.Show.S01E01.mkv"} {
 		write(t, filepath.Join(dir, filepath.FromSlash(n)), 2048)
 	}
 	var id int64
@@ -176,14 +283,17 @@ func TestScanForMovieTakesAnyName(t *testing.T) {
 	}
 	im := &Importer{Store: w.s, SavePath: dir}
 	sc, err := im.ScanForTitle(context.Background(), dir, ByHandTitle{TitleID: id})
-	if err != nil || len(sc.Files) != 5 {
+	if err != nil || len(sc.Files) != 9 {
 		t.Fatalf("scan %v %+v", err, sc.Files)
 	}
 	for _, f := range sc.Files {
-		if f.Guess.TitleID != id || f.Guess.SlotID != w.slotID || f.Guess.Season != nil || f.Guess.Confidence != 1 {
+		if f.Guess.TitleID != id || f.Guess.SlotID != w.slotID || f.Guess.Season != nil {
 			t.Errorf("%s: %+v", f.Name, f.Guess)
 		}
-		if full := f.Name == "dp2.mkv" || f.Name == "Other.Movie.1999.1080p.BluRay.mkv"; full != (f.Note == "") {
+		if want := map[string]float64{"dp2.mkv": MinConfidence, "Other.Movie.1999.1080p.BluRay.mkv": MinConfidence - 0.2, "Dune.Part.Two.2024.mkv": 1, "Dune - Part Two.mkv": 1, "Other.Movie.1999.mkv": MinConfidence - 0.2, "Some.Show.S01E01.mkv": MinConfidence - 0.2}[f.Name]; want != 0 && f.Guess.Confidence != want {
+			t.Errorf("%s: confidence %v, want %v", f.Name, f.Guess.Confidence, want)
+		}
+		if extra := slices.Contains([]string{"Featurettes/dune.mkv", "dune-trailer.mkv", "sample.mkv"}, f.Name); extra == (f.Note == "") {
 			t.Errorf("%s: note %q", f.Name, f.Note)
 		}
 	}

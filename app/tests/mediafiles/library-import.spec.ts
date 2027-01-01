@@ -233,6 +233,11 @@ test("Import files by hand from a movie's own page: every video is that movie, w
 	await expect(rows.filter({ hasText: basename(big) }).getByRole('checkbox')).toBeChecked();
 	await expect(rows.filter({ hasText: 'disc-rip.mkv' }).getByRole('checkbox')).not.toBeChecked();
 	await expect(rows.filter({ hasText: 'disc-rip.mkv' })).toContainText('Another file goes to the same place.');
+	// A place holds one file: ticking the other one swaps them.
+	await rows.filter({ hasText: 'disc-rip.mkv' }).getByRole('checkbox').check();
+	await expect(rows.filter({ hasText: basename(big) }).getByRole('checkbox')).not.toBeChecked();
+	await rows.filter({ hasText: basename(big) }).getByRole('checkbox').check();
+	await expect(rows.filter({ hasText: 'disc-rip.mkv' }).getByRole('checkbox')).not.toBeChecked();
 	await expect(rows.filter({ hasText: 'ochre-trailer.mkv' }).getByRole('checkbox')).not.toBeChecked();
 	await expect(rows.filter({ hasText: 'ochre-trailer.mkv' })).toContainText('an extra, not the full video');
 

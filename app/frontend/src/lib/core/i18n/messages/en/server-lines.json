@@ -2814,6 +2814,7 @@
 	"server.importer.by-clean-name-the-name-says": "{name} ({year}) by clean name; the name says {year2}",
 	"server.importer.by-clean-name-2": "{name} by clean name",
 	"server.importer.a-sample-not-the-full-video": "a sample, not the full video",
+	"server.importer.give-a-movie-or-show-in-the": "give a movie or show in the Library, for a show a season it has, or a season and an episode it has, and only a Version it has",
 	"server.importer.an-extra-not-the-full-video": "an extra, not the full video",
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
