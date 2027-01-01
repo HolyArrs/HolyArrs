@@ -326,6 +326,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	}
 
 	sq := showQuery(ti, season, nil)
+	sq.drops = personTally(hand, show)
 	sq.other = s.nameAsk(ctx, ti, hand)
 	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
@@ -351,7 +352,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			return a, err
 		}
 		also := func(x Query) error {
-			x.pass = pass
+			x.pass, x.drops = pass, sq.drops
 			more, _, n, _, _, err := s.askAll(ctx, r, x, hand, true, ti, ver.ID, set.pr.Body.Tags)
 			a.found, a.answered = append(a.found, more...), max(a.answered, n)
 			return err
@@ -466,6 +467,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			if x.pass == askKept && !onlyWaiting(picks, vs) {
 				return nil, nil // something can be taken: the kept-back Sources are spared
 			}
+			x.drops = sq.drops
 			more, _, _, _, _, err := s.askAll(ctx, r, x, hand, true, ti, ver.ID, set.pr.Body.Tags)
 			return more, err
 		}
@@ -512,6 +514,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	result["releases"], result["refused"], result["sources_answered"] = len(all), refused, answered
+	if err := s.storeLeftOut(ctx, by, &jobID, targets[0], ti, all, sq.drops, result); err != nil {
+		return err
+	}
 	s.publish("releases", map[string]any{"slot_id": targets[0], "count": len(all)})
 	if show {
 		result["shown"] = true

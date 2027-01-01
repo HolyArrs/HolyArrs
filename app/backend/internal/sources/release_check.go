@@ -33,6 +33,9 @@ type checkResult struct {
 	rules int64
 	all   []found
 	views []ReleaseView
+	// leftOut are the views of the releases left out as another title; their
+	// releases follow the others in all.
+	leftOut []ReleaseView
 }
 
 type checkStore struct {
@@ -123,7 +126,7 @@ func (s *Searcher) HandleCheck(ctx context.Context, r *jobs.Run) error {
 	q.TMDb, _ = strconv.Atoi(ti.SourceIDs["tmdb"])
 	q.other = s.nameAsk(ctx, ti, true)
 	s.addNames(ctx, &q, ti, nil)
-	q.drops = &dropTally{}
+	q.drops = &dropTally{keep: true}
 	all, failures, answered, skipped, note, err := s.askAll(ctx, r, q, true, false, ti, 0, c.pr.Body.Tags)
 	if err != nil {
 		return err
@@ -163,10 +166,12 @@ func (s *Searcher) HandleCheck(ctx context.Context, r *jobs.Run) error {
 		views[i] = releaseView(x)
 		views[i].SourceName = f.src.Name
 	}
-	s.checks.put(r.Job.ID, &checkResult{at: time.Now(), rules: rulesID, all: all, views: views})
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered}
+	out, n := q.drops.leftOut(all)
+	kept := &checkResult{at: time.Now(), rules: rulesID, all: append(all, out...), views: views, leftOut: leftOutViews(ti, out, len(all))}
+	s.checks.put(r.Job.ID, kept)
 	if dropped, by := q.drops.total(); dropped > 0 {
-		result["dropped"], result["dropped_sources"] = dropped, by
+		result["dropped"], result["dropped_sources"], result["left_out"] = dropped, by, n
 	}
 	r.SetResult(result)
 	return nil

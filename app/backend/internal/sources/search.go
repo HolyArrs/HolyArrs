@@ -420,7 +420,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	q.other = s.nameAsk(ctx, ti, handSearch)
 	s.addNames(ctx, &q, ti, c.ver.AudioLanguages)
 	pinWords(&q, words)
-	q.drops = &dropTally{}
+	q.drops = &dropTally{keep: show}
 	if !show && !handSearch {
 		q.slots = []int64{slotID}
 	}
@@ -621,6 +621,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered, "version_id": c.ver.ID, "pick_rules_id": c.ver.PickRulesID}
 	if dropped > 0 {
 		result["dropped"], result["dropped_sources"] = dropped, droppedBy
+	}
+	if err := s.storeLeftOut(ctx, by, &jobID, slotID, ti, all, q.drops, result); err != nil {
+		return err
 	}
 	s.publish("releases", map[string]any{"slot_id": slotID, "count": len(all)})
 	switch {

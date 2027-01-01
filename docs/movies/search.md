@@ -33,6 +33,8 @@ You should see the movie on **Downloads** within a minute. If nothing passes the
 
 **Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
+Under the list, **Left out as other titles** counts the results HolyArrs took for something else, for example when an Indexer sends its newest releases instead of the ones asked for. Press **Show them** to read why each one was left out. **Pick** still takes one, after you confirm. The list is capped, and automatic searches never pick from it.
+
 You should see the movie on **Downloads**. Each release lists its Indexer, size, seeders, points and the reasons that decided it.
 
 :::tip

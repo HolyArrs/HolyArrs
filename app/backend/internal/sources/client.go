@@ -562,6 +562,9 @@ type Item struct {
 	// OtherYear: found by asking for another year than the movie's, which the
 	// name carries (see otherYearFilm).
 	OtherYear bool
+	// LeftOut: an answer taken for another title, kept only for a person to
+	// see and pick (see storeLeftOut).
+	LeftOut bool
 }
 
 type rssXML struct {

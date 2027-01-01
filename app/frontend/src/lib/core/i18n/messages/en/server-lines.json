@@ -3192,5 +3192,7 @@
 	"server.sources.needs-your-browser-cookie": "{name} needs your browser cookie",
 	"server.sources.needs-your-user-id-and-your": "{name} needs your user id and your passkey",
 	"server.sources.couldn-t-get-the-list-of": "couldn't get the list of sites; check that HolyArrs can reach the internet",
-	"server.importer.the-movie-is-in-files-and-2": "the movie is in {n} files, and HolyArrs keeps one file for a movie"
+	"server.importer.the-movie-is-in-files-and-2": "the movie is in {n} files, and HolyArrs keeps one file for a movie",
+	"server.sources.the-source-sent-it-for-this": "the Source sent it for this search, but nothing shows it is this title",
+	"server.sources.the-source-s-id-for-it": "the Source's id for it is another title's"
 }

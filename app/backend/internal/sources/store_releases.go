@@ -527,9 +527,32 @@ func sourcesOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, onlySlots []in
 	return out, rows.Err()
 }
 
+// leftOutSQL is true for a Release left out as another title that nobody has
+// picked: it is listed apart from the others (see storeLeftOut).
+const leftOutSQL = "(json_extract(parsed, '$.left_out') IS 1 AND COALESCE(json_array_length(matched_slot_ids), 0) = 0)"
+
+// leftOutOfJobs lists the left-out Releases the Jobs kept, at most maxLeftOut,
+// and counts what their searches left out, listed or not. A sourceID other
+// than 0 keeps only that Source's, and counts only those listed.
+func leftOutOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, sourceID int64) ([]domain.Release, int, error) {
+	marks := "(" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ")"
+	where, args := "job_id IN "+marks+" AND "+leftOutSQL, append([]any{}, jobIDs...)
+	if sourceID != 0 {
+		where += " AND source_id = ?"
+		args = append(args, sourceID)
+	}
+	rels, err := database.Select[domain.Release](ctx, db, "releases", where+" ORDER BY id LIMIT ?", append(args, maxLeftOut)...)
+	if err != nil || sourceID != 0 {
+		return rels, len(rels), err
+	}
+	var n int
+	err = db.QueryRowContext(ctx, "SELECT COALESCE(sum(COALESCE(json_extract(result, '$.left_out'), json_extract(result, '$.dropped'), 0)), 0) FROM jobs WHERE id IN "+marks, jobIDs...).Scan(&n)
+	return rels, n, err
+}
+
 // ofJobsSQL is the condition for the Releases the Jobs found, and its arguments.
 func ofJobsSQL(jobIDs []any, onlySlots []int64) (string, []any) {
-	in := "job_id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ")"
+	in := "job_id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ") AND NOT " + leftOutSQL
 	args := append([]any{}, jobIDs...)
 	if len(onlySlots) > 0 {
 		in += " AND (COALESCE(json_array_length(matched_slot_ids), 0) = 0 OR EXISTS (SELECT 1 FROM json_each(matched_slot_ids) WHERE value IN (" +
@@ -687,6 +710,10 @@ func lastSearch(ctx context.Context, db *sql.DB, titleID int64, filters []slotFi
 		out.Found = int(n)
 	}
 	if n, ok := j.Result["dropped"].(float64); ok {
+		out.Dropped = int(n)
+	}
+	// A search that kept what it left out counted each release once.
+	if n, ok := j.Result["left_out"].(float64); ok {
 		out.Dropped = int(n)
 	}
 	if xs, ok := j.Result["dropped_sources"].([]any); ok {

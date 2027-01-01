@@ -25,6 +25,8 @@ Only the owner and admins see music search. Movies and shows work the same way, 
 
 **Would be chosen** marks the release HolyArrs recommends. **Previously chosen** means the release was picked earlier. Check **Downloads** for its status.
 
+Under the list, **Left out as other titles** counts the results HolyArrs took for something else, for example when an Indexer sends its newest releases instead of the ones asked for. Press **Show them** to read why each one was left out. **Pick** still takes one for the album, after you confirm. The list is capped, and automatic searches never pick from it.
+
 Turn a Release down and HolyArrs never picks it again for this album.
 
 ## What HolyArrs searches by itself
