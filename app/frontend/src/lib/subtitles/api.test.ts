@@ -18,6 +18,8 @@ import {
 	oncePer,
 	optionTitle,
 	missing,
+	missingByFile,
+	missingCode,
 	missingName,
 	missingQuery,
 	missingWords,
@@ -107,8 +109,16 @@ describe('present and missing subtitles', () => {
 	it('names missing rows and builds the list query', () => {
 		expect(missingName({ title: 'Show', kind: 'episode', season: 1, episode: 2 })).toBe('Show S01E02');
 		expect(missingName({ title: 'Movie', kind: 'movie' })).toBe('Movie');
+		expect(missingCode({ kind: 'episode', season: 1, episode: 2 })).toBe('S01E02');
+		expect(missingCode({ kind: 'movie' })).toBe('');
 		expect(missingQuery({ language: 'es', kind: 'movie', title: 3 }, 100, 0)).toBe('language=es&kind=movie&title=3&limit=100');
 		expect(missingQuery({}, 50, 100)).toBe('limit=50&offset=100');
+	});
+	it('puts the languages of one file together, in the order they came', () => {
+		const one = (file_id: number, language: string) => ({ file_id, language, item_id: file_id, title_id: 1, title: 'Show', kind: 'episode' as const, forced: false, hearing_impaired: false, state: 'wanted' as const, tries: 0 });
+		const files = missingByFile([one(7, 'en'), one(3, 'en'), one(7, 'es')]);
+		expect(files.map((f) => f.map((r) => `${r.file_id} ${r.language}`))).toEqual([['7 en', '7 es'], ['3 en']]);
+		expect(missingByFile([])).toEqual([]);
 	});
 });
 

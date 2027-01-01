@@ -477,9 +477,20 @@ export function fileName(p: string | undefined): string {
 	return i < 0 ? p : p.slice(i + 1);
 }
 
+/** "S01E02" for an episode, '' for a movie. */
+export function missingCode(r: Pick<MissingRow, 'kind' | 'season' | 'episode'>): string {
+	return r.kind === 'episode' && r.season !== undefined && r.episode !== undefined ? episodeCode(r.season, r.episode) : '';
+}
+
 export function missingName(r: Pick<MissingRow, 'title' | 'kind' | 'season' | 'episode'>): string {
-	if (r.kind === 'episode' && r.season !== undefined && r.episode !== undefined) return `${r.title} ${episodeCode(r.season, r.episode)}`;
-	return r.title;
+	return [r.title, missingCode(r)].filter(Boolean).join(' ');
+}
+
+/** The rows of one movie or episode together, one for each language it misses, in the order they came. */
+export function missingByFile(rows: MissingRow[]): MissingRow[][] {
+	const files = new Map<number, MissingRow[]>();
+	for (const r of rows) files.set(r.file_id, [...(files.get(r.file_id) ?? []), r]);
+	return [...files.values()];
 }
 
 export function missingQuery(f: { language?: string; kind?: string; title?: number }, limit: number, offset: number): string {

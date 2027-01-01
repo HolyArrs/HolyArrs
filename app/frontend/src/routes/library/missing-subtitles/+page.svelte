@@ -7,8 +7,9 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import { titleArtOf, pager, LibraryToolPage } from '#lib/mediafiles/index.ts';
-	import { jobsDone, langChoices, langName, missingName, missingQuery, missingWords, wantLabel, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
+	import { jobsDone, langChoices, langName, missingName, missingQuery, missingWords, wantLabel, MissingList, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
 	import { onMount } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { to } from '#lib/core/paths.ts';
@@ -29,6 +30,8 @@
 	let loaded = $state(false);
 	let error = $state('');
 	let searchingRow = $state(0);
+	// A phone gets artwork and names, and a card for the rest. The width is the one in the style below.
+	const phone = new MediaQuery('(max-width: 639px)');
 
 	let language = $state(page.url.searchParams.get('language') ?? '');
 	let kind = $state(page.url.searchParams.get('kind') ?? '');
@@ -223,16 +226,18 @@
 	{#if total === 0}
 		<EmptyState compact icon="subtitle" title={language || kind || title ? tr('library.copies.nothingMatches') : tr('mediafiles.list.nothingMissing')} />
 	{:else}
+		{#if phone.current}
+			<MissingList {rows} {art} {langs} onsearch={searchOne} />
+		{:else}
 		<div class="tp-sheet table-wrap">
 			<table class="tp-table missing">
 				<caption class="sr-only">{tr('library.missingSubs.caption')}</caption>
 				<thead><tr><th scope="col">{tr('mediafiles.list.title')}</th><th scope="col">{tr('library.missingSubs.language')}</th><th scope="col">{tr('mediafiles.col.status')}</th><th scope="col"><span class="sr-only">{tr('mediafiles.dialogs.search')}</span></th></tr></thead>
 				<tbody>
 					{#each rows as r (r.file_id + r.language + String(r.forced))}
-						{@const code = missingName(r).slice(r.title.length + 1)}
 						<tr data-testid="missing-subtitle">
-							<td><span class="tp-who"><span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(r.title_id)} name={missingName(r)} /></span><a href={to(`/library/${r.title_id}`)}><span class="nm">{r.title}</span>{#if code}{' '}<span class="code">{code}</span>{/if}</a></span></td>
-							<td data-testid="missing-language"><span class="lg">{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</span></td>
+							<td><span class="tp-who"><span class="tp-art" style="--poster-ratio: 2 / 3"><Poster src={art.get(r.title_id)} name={missingName(r)} /></span><a href={to(`/library/${r.title_id}`)}>{missingName(r)}</a></span></td>
+							<td data-testid="missing-language">{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</td>
 							<td class="status">{missingWords(r, dateTime)}</td>
 							<td class="act">
 								<Button
@@ -248,6 +253,7 @@
 				</tbody>
 			</table>
 		</div>
+		{/if}
 		{#if pages.prev !== null || pages.next !== null}
 			<nav class="tp-foot" aria-label={tr('mediafiles.releaseList.pages')}>
 				<Button icon="chevronLeft" disabled={pages.prev === null} onclick={() => go(pages.prev)}>{tr('mediafiles.releaseList.back')}</Button>
@@ -269,23 +275,7 @@
 	.act { width: 1%; text-align: right; white-space: nowrap; }
 	.name { display: none; }
 	@media (max-width: 639px) {
-		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
-		/* Every row is 44px high whatever is in it, like the filters above. The name gets all the width that is left: one line, up
-		   to three for a very long one, and the episode is never cut. Only larger text set in the browser makes a row grow. The filters say what the columns are, so their headings are only read out. */
-		.missing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-		table.missing.tp-table td { height: 44px; padding: 0; }
-		table.missing.tp-table td:first-child { width: 100%; padding-inline: 8px 0; }
-		table.missing.tp-table td:nth-child(2) { padding-inline: 4px; font-size: 10px; line-height: 1.2; text-align: end; color: var(--text-muted); }
-		table.missing.tp-table td.act { padding-inline: 0 4px; }
-		table.missing .tp-who { position: relative; gap: 6px; min-height: 44px; }
-		table.missing .tp-art { width: 22px; border-radius: calc(4px * var(--radius-scale, 1)); }
-		.missing .tp-who > a { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; line-height: 1.25; letter-spacing: -0.015em; }
-		.missing .tp-who > a::after { content: ''; position: absolute; inset: 0; }
-		.nm, .lg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; min-width: 0; overflow: hidden; }
-		.nm { overflow-wrap: anywhere; }
-		.lg { width: max-content; max-width: 96px; margin-inline-start: auto; }
-		.code { flex: none; }
-		/* One row: the three filters and Search all, as its icon like each row's Search. Each filter draws its own short text over the real control,
+		/* One row: the three filters and Search all as its icon. Each filter draws its own short text over the real control,
 		   which needs 16px on a phone and says "Movies and episodes" when it is not used. */
 		:global(.tp-bar:has(> .pick)) { --topbar-ctl: 44px; --topbar-in: 36px; column-gap: 6px; }
 		span.tp-cap.pick { position: relative; flex: 1 1 0; }
@@ -297,13 +287,9 @@
 		.name > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		span.tp-cap.go { position: relative; flex: none; }
 		span.tp-cap.go > :global(.ui-btn) { width: var(--topbar-in); padding: 0; }
-		.act > :global(.ui-btn) { position: relative; width: 24px; padding: 0; background: none; border-color: transparent; box-shadow: none; }
-		.act > :global(.ui-btn:focus-visible) { box-shadow: var(--focus-ring); }
-		/* Both icons take a 44px tap. */
 		span.tp-cap.go > :global(.ui-btn::after) { content: ''; position: absolute; inset: 0; }
-		.act > :global(.ui-btn::after) { content: ''; position: absolute; inset-block: 0; inset-inline: -16px -4px; }
-		span.tp-cap.go > :global(.ui-btn > span:not(.spin)), .act > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+		span.tp-cap.go > :global(.ui-btn > span:not(.spin)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	}
-	/* The title link is a 44px tap target on a touch screen. */
-	@media (pointer: coarse) and (min-width: 640px) { .missing .tp-who > a { display: inline-block; padding-block: 13px; } }
+	/* The title link is the 44px tap target on touch phones. */
+	@media (pointer: coarse) { .missing .tp-who > a { display: inline-block; padding-block: 13px; } }
 </style>
