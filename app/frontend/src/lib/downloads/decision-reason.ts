@@ -30,7 +30,9 @@ export function reasonLine(d: Decision): string {
 export function packWaits(ds: Decision[]): string {
 	const total = ds[0]?.pack?.length ?? 0;
 	const w = manyWords(ds[0]?.kind);
-	return w && total ? t('downloads.dp.packLine', { n: ds.length, total, many: w.many }) : '';
+	// A joined row holds the decisions of more than one download; the count is of one.
+	const n = ds.filter((d) => d.download_id === ds[0].download_id).length;
+	return w && total ? t('downloads.dp.packLine', { n, total, many: w.many }) : '';
 }
 
 /** The one line a row shows for its decisions. A pack that waits for different reasons says how many wait, as its details do. */
@@ -47,6 +49,12 @@ export function decisionsFor(r: DownloadRow, byDownload: Map<number, Decision[]>
 /** The row with its open decisions: it reads as Review and says why. */
 export function inReview(r: DownloadRow, ds: Decision[] | undefined): DownloadRow {
 	if (!ds?.length) return r;
+	// A joined row's phase and activity are its lead's, so each torrent is asked on its own.
+	if (r.members) {
+		const waiting = new Set(r.members.filter((m) => m.phase === 'needs_a_decision' || showsReview(m, true)).map((m) => m.id));
+		const open = ds.filter((d) => waiting.has(d.download_id!));
+		return open.length ? { ...r, client_hint: undefined, phase: 'needs_a_decision', label: t('downloads.status.review'), reviewWhy: reviewReason(open) } : r;
+	}
 	if (showsReview(r, true)) return { ...r, phase: 'needs_a_decision', label: t('downloads.status.review'), reviewWhy: reviewReason(ds) };
 	return r.phase === 'needs_a_decision' ? { ...r, reviewWhy: reviewReason(ds) } : r;
 }
