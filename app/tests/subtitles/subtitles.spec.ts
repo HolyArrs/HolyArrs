@@ -238,6 +238,8 @@ test('Missing subtitles: every movie missing Spanish, by show too, and Search al
 	// Named from the list, the box carries the year as the option does; named from the rows, it has none.
 	const fennelYear = /^Fennel Clock \(\d{4}\)$/;
 	const options = page.getByRole('listbox', { name: 'Movie or show' }).getByRole('option');
+	// The address follows the filters a moment later; a reload before that brings the old ones back.
+	await expect(page).not.toHaveURL(/language=|kind=/);
 	let read = rowsRead();
 	await page.reload();
 	await read;
