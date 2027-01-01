@@ -533,3 +533,25 @@ test('Import in the first-run steps: a saved sign-in after a while asks for the 
 	await page.unroute(lookupRoute);
 	await page.unroute(reauthRoute);
 });
+
+// The dot that says a page needs attention is a button; its target must not cover the fold arrow of the section above it.
+test('the attention dot leaves the section fold arrows whole', async () => {
+	await page.goto('/settings/search');
+	const menu = page.locator('aside.ui-sidebar');
+	await expect(menu.locator('a.ui-sbi').first()).toBeVisible();
+	const pages = await menu.locator('a.ui-sbi').evaluateAll((els) => els.map((e) => new URL((e as HTMLAnchorElement).href).pathname));
+	await page.route('**/api/v1/settings/status', (r) => r.fulfill({ json: { items: pages.map((p) => ({ group: 'downloader', page: p, text: 'Needs a look', severity: 'warning' })), unset: {}, known: pages } }));
+	await page.reload();
+	// The loading screen covers everything until the app is up.
+	await expect(page.locator('#hl')).toBeHidden();
+	await expect(menu.getByTestId('nav-flag').first()).toBeVisible();
+	await page.screenshot({ path: test.info().outputPath('dots-1280.png') });
+	const covered = await menu.locator('.acc-fold').evaluateAll((els) =>
+		els.filter((e) => {
+			const r = e.getBoundingClientRect();
+			if (r.bottom > innerHeight - 120) return false; // scrolled under the account bar
+			return ![r.top + 1, r.bottom - 1].every((y) => e.contains(document.elementFromPoint(r.left + r.width / 2, y)));
+		}).map((e) => e.getAttribute('aria-label')));
+	expect(covered).toEqual([]);
+	await page.unroute('**/api/v1/settings/status');
+});
