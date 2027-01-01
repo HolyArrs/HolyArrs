@@ -10,9 +10,9 @@ import (
 const maxChunks = 256
 
 // chunkLength is the play length of the WAV or AIFF file that starts at start;
-// 0 for any other file, and for sound that is packed. may tells whether to search
-// it for MP3 frames: a WAV file that says it holds them, and any other file named
-// so.
+// 0 for any other file, and for sound that is packed other than MP3 in a WAV.
+// may tells whether to search it for MP3 frames: only a file named so, unless it
+// is plain sound.
 func chunkLength(r io.ReadSeeker, start, size int64, named bool) (ms int, may bool) {
 	var h [12]byte
 	if _, err := r.Seek(start, io.SeekStart); err != nil {
@@ -25,7 +25,8 @@ func chunkLength(r io.ReadSeeker, start, size int64, named bool) (ms int, may bo
 	case id == "FORM" && (kind == "AIFF" || kind == "AIFC"):
 		return aiffLength(r, start+12, size, kind == "AIFC"), false
 	case (id == "RIFF" || id == "RF64" || id == "BW64") && kind == "WAVE":
-		return wavLength(r, start+12, size)
+		ms, mp3 := wavLength(r, start+12, size)
+		return ms, mp3 && named
 	}
 	return 0, named
 }
@@ -111,12 +112,20 @@ func extended(b []byte) int64 {
 const longerForm = "\x00\x00\x00\x00\x10\x00\x80\x00\x00\xaa\x00\x38\x9b\x71"
 
 // wavLength divides the size of the data chunk by the bytes a second the fmt
-// chunk tells. For a packed codec that number is often made up, so its length
-// is not told; mp3 is set when that codec is MPEG audio.
+// chunk tells. For a packed codec that number is often made up. MPEG audio has
+// the number of samples in a fact chunk, right whatever its bitrate; the length
+// of other packed codecs is not told. mp3 is set when the codec is MPEG audio.
 func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
-	perSecond := int64(0)
+	var perSecond, rate, samples int64
 	eachChunk(r, at, size, binary.LittleEndian, func(name string, at, n int64) bool {
 		switch name {
+		case "fact":
+			var c [4]byte
+			if n >= 4 {
+				if _, err := io.ReadFull(r, c[:]); err == nil {
+					samples = int64(binary.LittleEndian.Uint32(c[:]))
+				}
+			}
 		case "fmt ":
 			var c [40]byte
 			if n < 16 {
@@ -132,8 +141,8 @@ func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
 			switch codec {
 			case 1, 3, 6, 7: // whole numbers, floats, A-law, mu-law
 			case 0x50, 0x55: // MPEG audio, MP3
-				mp3 = true
-				return true
+				mp3, rate = true, int64(binary.LittleEndian.Uint32(c[4:8]))
+				return false
 			default:
 				return true
 			}
@@ -147,7 +156,11 @@ func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
 			if n == 0 || size-at > math.MaxUint32 {
 				n = size
 			}
-			ms = playMS(min(n, size-at), perSecond)
+			if !mp3 {
+				ms = playMS(min(n, size-at), perSecond)
+			} else if ms = playMS(samples, rate); int64(ms) > min(n, size-at) {
+				ms = 0 // under 8 kbit/s, the lowest MP3 has: a made-up number
+			}
 			return true
 		}
 		return false

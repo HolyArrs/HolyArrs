@@ -324,8 +324,7 @@ func TestLengthChunks(t *testing.T) {
 	}
 }
 
-// An .mp3 file can carry its frames in a RIFF file, and a WAV file can say it
-// holds them; they are still found there.
+// An .mp3 file can carry its frames in a RIFF file; they are still found there.
 func TestLengthMP3InRIFF(t *testing.T) {
 	cbr := cbrMP3(200)
 	inWAV := wav(44100, cbr)
@@ -338,7 +337,30 @@ func TestLengthMP3InRIFF(t *testing.T) {
 			t.Errorf("%s: %d ms, want %d", name, got, want)
 		}
 	}
-	if got, want := lengthOf(t, "song.wav", inWAV), len(cbr)*8/128; got != want {
-		t.Errorf("song.wav: %d ms, want %d", got, want)
+}
+
+// MP3 in a WAV file is not searched: its bitrate may vary, with a quiet start
+// far under the rest. The fact chunk tells the samples.
+func TestLengthWAVHoldingMP3(t *testing.T) {
+	fact := func(samples uint32) []byte {
+		return chunk(binary.LittleEndian, "fact", binary.LittleEndian.AppendUint32(nil, samples))
+	}
+	for _, c := range []struct {
+		name  string
+		extra [][]byte
+		want  int
+	}{
+		// By the first frame's bitrate these frames would play 5212 ms.
+		{"variable bitrate, quiet start", [][]byte{fact(441000)}, 10_000},
+		{"no fact", nil, 0},
+		{"fact 0", [][]byte{fact(0)}, 0},
+		{"fact no sound has", [][]byte{fact(0xFFFFFFFF)}, 0},
+		{"fact cut short", [][]byte{chunk(binary.LittleEndian, "fact", []byte{1, 2})}, 0},
+	} {
+		b := wav(44100, cbrMP3(200), c.extra...)
+		binary.LittleEndian.PutUint16(b[bytes.Index(b, []byte("fmt "))+8:], 0x55)
+		if got := lengthOf(t, "song.wav", b); got != c.want {
+			t.Errorf("%s: %d ms, want %d", c.name, got, c.want)
+		}
 	}
 }
