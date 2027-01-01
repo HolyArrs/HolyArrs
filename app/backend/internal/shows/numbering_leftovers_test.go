@@ -274,9 +274,9 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 		// the switch, when not the first scan.
 		placed string
 	}{
-		"named part 1":     {title: "What Might Have Been (1)", first: "15", second: "16"},
-		"part as a number": {title: "What Might Have Been 1", first: "15", second: "16"},
-		"no part":          {title: "What Might Have Been", first: "15 16"},
+		"named part 1":                   {title: "What Might Have Been (1)", first: "15", second: "16"},
+		"part as a number":               {title: "What Might Have Been 1", first: "15", second: "16"},
+		"no part":                        {title: "What Might Have Been", first: "15 16"},
 		"imported from the old app":      {title: "What Might Have Been 1", first: "15", second: "16", placed: "old app"},
 		"matched by hand to the episode": {title: "What Might Have Been 1", first: "15", second: "16", placed: "hand"},
 	} {
