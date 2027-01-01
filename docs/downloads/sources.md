@@ -92,7 +92,7 @@ To keep the checks away from your home address, set `HOLYARRS_SCRAPE_RELAY` to t
 | **Unreachable** | No answer, or an answer HolyArrs could not read |
 | **Key turned down** or **Key refused** | The key was not accepted |
 | **Slowed down** | The Indexer asked HolyArrs to wait |
-| **Blocked** | The site has a bot check, such as Cloudflare. Use Jackett or Prowlarr for it, or the [FlareSolverr plugin](flaresolverr.md) |
+| **Blocked** | The site has a bot check, such as Cloudflare. Use Jackett or Prowlarr for it, or the [FlareSolverr plugin](flaresolverr.md). When HolyArrs says the site's protection refuses its address, the site bans your server's internet address: those tools are refused too if they use the same one |
 | **Paused** | You paused it. Press **Resume** to use it again |
 
 A failing Indexer is retried by itself: after 1 minute at first, then at double the wait each time, up to 6 hours. The Indexer shows the next try. **Try now** tries at once.
