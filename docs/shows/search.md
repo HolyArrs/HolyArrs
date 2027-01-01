@@ -36,6 +36,8 @@ You should see the episodes on **Downloads** within a minute, and in the **Searc
 
 3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills. If its files turn out to hold more episodes you miss, [those are imported too](downloads.md#when-a-season-pack-does-not-hold-everything).
 
+Press **Search other words** and then **Search again** to search by words you type instead of the show's name. HolyArrs asks each Indexer by your words alone, so a pack named only by its episodes (`01-161`) can be found, and then with the season or episode number. The second request counts against the Indexer's search limit too, and is left out when the limit has no room or when a built-in site would get the same request.
+
 **Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
 You should see the episodes on **Downloads**. Each release lists the episodes it holds, its Indexer, size, seeders, points, rank and the reasons that decided it.

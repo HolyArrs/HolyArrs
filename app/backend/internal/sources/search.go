@@ -421,6 +421,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	q.other = s.nameAsk(ctx, ti, handSearch)
 	s.addNames(ctx, &q, ti, c.ver.AudioLanguages)
 	pinWords(&q, words)
+	q.typed = words != ""
 	q.drops = &dropTally{}
 	if !show && !handSearch {
 		q.slots = []int64{slotID}
