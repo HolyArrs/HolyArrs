@@ -87,6 +87,18 @@ describe('a site with a password', () => {
 		siteList.sites = null;
 	});
 
+	it('forgets the second secret when another site is picked', () => {
+		siteList.sites = [site, { ...site, id: 'other' }];
+		const f = emptyForm();
+		pickSite(f, 'pw');
+		f.site_secret = 'typed';
+		pickSite(f, 'pw');
+		expect(f.site_secret).toBe('typed');
+		pickSite(f, 'other');
+		expect(f.site_secret).toBe('');
+		siteList.sites = null;
+	});
+
 	it('an AvistaZ site is a torrent site that knows freeleech and takes no cookie', () => {
 		siteList.sites = [{ ...site, id: 'az', uses: 'avistaz', second_name: 'PID' }, site];
 		const f = emptyForm();
