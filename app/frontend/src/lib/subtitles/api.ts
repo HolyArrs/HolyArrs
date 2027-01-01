@@ -486,11 +486,11 @@ export function missingName(r: Pick<MissingRow, 'title' | 'kind' | 'season' | 'e
 	return [r.title, missingCode(r)].filter(Boolean).join(' ');
 }
 
-/** The rows of one movie or episode together, one for each language it misses, in the order they came. */
-export function missingByFile(rows: MissingRow[]): MissingRow[][] {
-	const files = new Map<number, MissingRow[]>();
-	for (const r of rows) files.set(r.file_id, [...(files.get(r.file_id) ?? []), r]);
-	return [...files.values()];
+/** The rows of one movie or episode together, every language and every version of it, in the order they came. */
+export function missingByItem(rows: MissingRow[]): MissingRow[][] {
+	const items = new Map<number, MissingRow[]>();
+	for (const r of rows) items.set(r.item_id, [...(items.get(r.item_id) ?? []), r]);
+	return [...items.values()];
 }
 
 export function missingQuery(f: { language?: string; kind?: string; title?: number }, limit: number, offset: number): string {

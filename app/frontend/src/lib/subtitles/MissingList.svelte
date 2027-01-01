@@ -7,23 +7,28 @@
 	import { to } from '#lib/core/paths.ts';
 	import { dateTime } from '#lib/core/format.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { missingByFile, missingCode, missingName, missingWords, wantLabel, type Language, type MissingRow } from './api.ts';
+	import { missingByItem, missingCode, missingName, missingWords, wantLabel, type Language, type MissingRow } from './api.ts';
 
 	let { rows, art, langs, onsearch }: {
 		rows: MissingRow[];
 		/** Posters by title id. */
 		art: Map<number, string>;
 		langs: Language[];
-		onsearch: (r: MissingRow) => void;
+		/** Searches these files, one for each version of the movie or episode. */
+		onsearch: (r: MissingRow, files: number[]) => void;
 	} = $props();
 
-	const files = $derived(missingByFile(rows));
+	const items = $derived(missingByItem(rows));
 	let open = $state(false);
+	let list = $state<HTMLElement>();
 	// What the card shows follows the list; once its last language is found it closes, with its content kept for the way out.
 	let card = $state.raw<MissingRow[]>([]);
+	// Two versions that miss the same language say it once.
+	const wanted = $derived(card.filter((r, i) => card.findIndex((x) => x.language === r.language && x.forced === r.forced) === i));
+	const same = (f: MissingRow[]) => f[0].item_id === card[0]?.item_id;
 	$effect(() => {
 		if (!open) return;
-		const now = files.find((f) => f[0].file_id === card[0]?.file_id);
+		const now = items.find(same);
 		if (now) card = now;
 		else open = false;
 	});
@@ -33,12 +38,16 @@
 	}
 	function search() {
 		open = false;
-		onsearch(card[0]);
+		onsearch(card[0], [...new Set(card.map((r) => r.file_id))]);
+	}
+	// The card gives the focus back to its row; when that row is gone, to the first one.
+	function closed() {
+		if (!items.some(same)) list?.querySelector('button')?.focus();
 	}
 </script>
 
-<ul class="tp-sheet" aria-label={t('library.missingSubs.caption')}>
-	{#each files as f (f[0].file_id)}
+<ul bind:this={list} class="tp-sheet" aria-label={t('library.missingSubs.caption')}>
+	{#each items as f (f[0].item_id)}
 		<li>
 			<button type="button" aria-haspopup="dialog" onclick={() => show(f)} data-testid="missing-title">
 				<span class="art" style="--poster-ratio: 2 / 3"><Poster src={art.get(f[0].title_id)} name={missingName(f[0])} /></span>
@@ -48,12 +57,12 @@
 	{/each}
 </ul>
 
-<Sheet bind:open title={card[0]?.title ?? ''} description={card[0] && missingCode(card[0])}>
+<Sheet bind:open title={card[0]?.title ?? ''} description={card[0] && missingCode(card[0])} onclose={closed}>
 	{#if card[0]}
 		<div class="mc" data-testid="missing-card">
 			<span class="big" style="--poster-ratio: 2 / 3"><Poster src={art.get(card[0].title_id)} name={missingName(card[0])} /></span>
 			<ul>
-				{#each card as r (r.language + r.forced + r.hearing_impaired)}
+				{#each wanted as r (r.language + r.forced)}
 					<li><b>{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</b><span>{missingWords(r, dateTime)}</span></li>
 				{/each}
 			</ul>
@@ -72,7 +81,7 @@
 	/* Every row has one size, whatever the name; only larger text set in the browser makes it grow. */
 	button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 80px; padding: 10px 16px; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 	button:active { background: color-mix(in srgb, var(--text) 5%, transparent); }
-	button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
+	button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; }
 	/* The line between two rows starts at the name. */
 	.tp-sheet > li + li { background: linear-gradient(var(--line), var(--line)) no-repeat top right / calc(100% - 70px) 1px; }
 	:global([dir='rtl']) .tp-sheet > li + li { background-position: top left; }
