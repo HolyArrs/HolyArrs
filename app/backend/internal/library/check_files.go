@@ -59,10 +59,11 @@ func (s *Service) inspectFile(ctx context.Context, lf mediafiles.LibraryFolder, 
 
 // CheckFiles reads the details of Library files again now, also when they did not change.
 func (s *Service) CheckFiles(ctx context.Context, ids []int64, by domain.Actor) ([]CheckedFile, error) {
-	unlock := s.Store.LockFiles()
-	defer unlock()
 	out := []CheckedFile{}
 	for _, id := range ids {
+		if err := ctx.Err(); err != nil {
+			return out, err
+		}
 		c, err := s.checkFile(ctx, id, by)
 		if errors.Is(err, database.ErrNotFound) {
 			continue // gone since it was listed

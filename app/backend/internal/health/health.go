@@ -129,6 +129,11 @@ type Engine struct {
 	// or Downloader that cannot be reached shows on the Health page but sends
 	// no Alert (zero: no quiet).
 	StartedAt time.Time
+	// FolderTimeout bounds how long a single Library folder probe may wait on
+	// a sleeping disk or hung share (zero defaults to 10 seconds).
+	FolderTimeout time.Duration
+
+	statFolder func(string) (os.FileInfo, error) // nil defaults to os.Stat
 
 	mu      sync.Mutex
 	low     map[string]int64  // folder -> bytes an import needed but could not get
@@ -445,13 +450,23 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 		free = importer.FreeSpace
 	}
 	full := e.intSetting(ctx, settingFull, 14, 0, fullFarthest)
+	probes, err := e.probeFolders(ctx, lfs, free)
+	if err != nil {
+		return nil, err
+	}
 	warned := map[string]bool{} // disks already warned about filling up
 	var out []Result
-	for _, lf := range lfs {
+	for i, lf := range lfs {
 		id := strconv.FormatInt(lf.ID, 10)
 		name := lf.Path
+		p := probes[i]
 		r := Result{Key: "library_folder:" + id, Kind: "library_folder", Subject: name, State: OK}
-		st, err := os.Stat(lf.Path)
+		if p.timedOut {
+			r.State, r.Message = Warning, "Library folder "+name+" did not answer in time (disk waking up or slow network share)"
+			out = append(out, r)
+			continue
+		}
+		st, err := p.stat, p.statErr
 		switch {
 		case err != nil:
 			r.State, r.Message = Error, "Library folder "+name+" cannot be reached (is the disk or share mounted?)"
@@ -459,7 +474,7 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			r.State, r.Message = Error, "Library folder "+name+" is not a folder"
 		case lf.LookOnly:
 			// look-only: nothing is written there, so writes, hardlinks and room do not matter
-		case e.otherDrive(ctx, lf):
+		case p.otherDrive:
 			r.State, r.Message = Error, "Library folder "+name+" is empty or does not look like the drive used before, so nothing is put there. Check that the disk or share is mounted (in Docker, restart the container after that). If this is the right drive, say so in Settings › Libraries"
 		case lf.Health == "read_only":
 			r.State, r.Message = Error, "HolyArrs cannot write to the Library folder "+name
@@ -474,7 +489,7 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			continue
 		}
 		d := Result{Key: "disk_space:" + id, Kind: "disk_space", Subject: name, State: OK}
-		n := free(lf.Path)
+		n := p.free
 		need, refused := e.refusedIn(lf.Path)
 		if n >= 0 {
 			e.keepReading(ctx, lf.Path, n)
@@ -490,7 +505,7 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			d.State, d.Message = Warning, fmt.Sprintf("Only %s are free on %s", mb(n), name)
 		}
 		// A disk with several Library folders is warned about once.
-		disk := importer.DiskID(lf.Path)
+		disk := p.disk
 		if disk == "" {
 			disk = lf.Path
 		}
