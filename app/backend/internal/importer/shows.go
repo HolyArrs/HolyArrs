@@ -25,6 +25,8 @@ type Episode struct {
 	Wanted bool
 	// asked says the download was grabbed for it, placed already or not.
 	asked bool
+	// aired is the TMDB season and number of an episode NamedEpisodes renumbered.
+	aired *[2]int
 }
 
 // ShowTarget describes the show a download is placed into.
@@ -37,10 +39,12 @@ type ShowTarget struct {
 	Show        mediafiles.TitleRef
 	IDs         map[string]string
 	Order       string
-	Episodes    []Episode
-	ReleaseName string
-	Protocol    string // the Downloader's protocol, stored on the File
-	Naming      *mediafiles.NamingSettings
+	// DetailsSource is where the show's details come from (EpisodeFacts).
+	DetailsSource string
+	Episodes      []Episode
+	ReleaseName   string
+	Protocol      string // the Downloader's protocol, stored on the File
+	Naming        *mediafiles.NamingSettings
 	// OriginalLanguage is the show's original language (see Target).
 	OriginalLanguage string
 	// ByOrder names files by the show's chosen episode order.
@@ -80,7 +84,7 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 		eps = NamedEpisodes(eps)
 	}
 	f := EpisodeFactsFor(t.Show.Name, t.Show.Year, t.IDs, t.Order, p, release, ext, eps)
-	f.Torrent = t.ReleaseName
+	f.Torrent, f.DetailsSource = t.ReleaseName, t.DetailsSource
 	if ns.RenameOnImport && f.FrenchVersion == "" && (mediafiles.UsesWord(ns.EpisodePattern, "french_version") ||
 		mediafiles.UsesWord(ns.DailyPattern, "french_version") || mediafiles.UsesWord(ns.AnimePattern, "french_version")) {
 		f.AddFrenchVersion(FrenchVersionOf(source))
@@ -162,6 +166,10 @@ func EpisodeFactsFor(show string, year int, ids map[string]string, order string,
 		f.Episodes = append(f.Episodes, e.Ref.Episode)
 		f.Absolute = append(f.Absolute, e.Ref.Absolute)
 		f.Titles = append(f.Titles, e.Name)
+		f.AirDays = append(f.AirDays, e.Ref.AirDay)
+		if e.aired != nil {
+			f.Aired = append(f.Aired, *e.aired)
+		}
 	}
 	return f
 }
@@ -171,6 +179,7 @@ func EpisodeFactsFor(show string, year int, ids map[string]string, order string,
 func NamedEpisodes(eps []Episode) []Episode {
 	out := make([]Episode, len(eps))
 	for i, e := range eps {
+		e.aired = &[2]int{e.Ref.Season, e.Ref.Episode}
 		e.Ref.Season, e.Ref.Episode = e.Ref.Named()
 		e.Ref.AltSeason, e.Ref.AltEpisode = 0, 0
 		out[i] = e
