@@ -7,6 +7,7 @@
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TitleTags from './TitleTags.svelte';
+	import { goto } from '$app/navigation';
 	import { KeepSwitch } from '#lib/mediafiles/index.ts';
 	import StatusCard from '#lib/ui/StatusCard.svelte';
 	import StatusLabel from '#lib/ui/StatusLabel.svelte';
@@ -24,7 +25,7 @@
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
-	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, titleImportItems, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
@@ -168,9 +169,11 @@
 	// The icons of a season row (one menu on a phone): look for what is missing, choose a release, the season's tools.
 	function seasonActions(o: TitleView, se: SeasonSummary): RowAction[] {
 		const name = se.number === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: se.number });
+		const byHand = titleImportItems(o.id, se.number, undefined, ver).map((x): RowAction => ({ key: 'import', icon: x.icon, title: t('discover.titleLibrary.importSeason'), label: t('discover.titleLibrary.importSeasonN', { number: se.number }), onclick: () => void goto(x.href) }));
 		return [
 			{ key: 'search', icon: 'search', title: t('discover.titleLibrary.getTheMissingEpisodes'), label: t('discover.titleLibrary.getTheMissingEpisodes2', { number: se.number }), disabled: !anyMissing(se, !!o.keep_up_to_date) || busyAction === `s${se.number}`, onclick: () => epSearch({ season: se.number }, `s${se.number}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: t('discover.titleLibrary.seasonN', { n: se.number }), season: se.number }) },
 			{ key: 'pick', icon: 'grid', title: t('discover.titleLibrary.chooseAReleaseFor'), label: t('discover.titleLibrary.chooseAReleaseFor2', { number: se.number }), onclick: () => own.openPick({ label: [name, verLabel].filter(Boolean).join(' · '), query: `season=${se.number}${ver ? `&version_id=${ver}` : ''}`, body: versionScope({ season: se.number }, ver) }) },
+			...byHand,
 			{ key: 'tools', icon: 'more', title: t('discover.titleLibrary.seasonTools'), label: t('discover.titleLibrary.seasonTools2', { number: se.number }), onclick: () => openTools(o.id, se.number) }
 		];
 	}
@@ -448,6 +451,7 @@
 												<span class="epr-acts">
 													<RowIcon icon="search" title={t('discover.titleLibrary.lookForItNow')} label={t('discover.titleLibrary.lookForEpisode', { episode: e.episode })} disabled={tone === 'downloading' || busyAction === `e${e.id}`} onclick={(ev) => { ev.stopPropagation(); void epSearch({ slot_id: st.id }, `e${e.id}`, t('discover.titleOwned.searchingFor', { name: o.name }), { body: episodeWords(se.number, e.episode, e.name), season: se.number }); }} />
 													<RowIcon icon="grid" title={t('discover.titleLibrary.chooseAReleaseFor3')} label={t('discover.titleLibrary.chooseAReleaseFor4', { episode: e.episode })} onclick={(ev) => { ev.stopPropagation(); own.openPick({ label: [`S${se.number} E${e.episode}`, verLabel].filter(Boolean).join(' · '), query: ver ? `slot_id=${st.id}` : `item_id=${e.id}`, body: { slot_id: st.id } }); }} />
+													{#each titleImportItems(o.id, se.number, e.episode, ver) as x (x.href)}<span class="epr-import"><RowIcon icon={x.icon} title={t('discover.titleLibrary.importEpisode')} label={t('discover.titleLibrary.importEpisodeN', { episode: e.episode })} onclick={(ev) => { ev.stopPropagation(); void goto(x.href); }} /></span>{/each}
 												</span>
 											{/if}
 										</div>
@@ -635,7 +639,8 @@
 	@media (max-width: 600px) {
 		.note:not(.gone) { display: none; }
 		.epr, .epr:has(.epr-pts) { grid-template-columns: 24px 84px minmax(0, 1fr) auto; }
-		.epr-pts { display: none; }
+		/* A third button would make the row taller than its picture; the episode's sheet has it. */
+		.epr-pts, .epr-import { display: none; }
 		.epr-ptm { display: inline; }
 		.epr :global([data-testid='status-label']) { grid-column: 3; grid-row: 2; justify-self: start; height: 22px; margin-top: -6px; }
 		.epr-still { grid-row: span 2; grid-column: 2; }

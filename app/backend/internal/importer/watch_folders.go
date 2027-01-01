@@ -107,7 +107,7 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			seen := watchSeen.m[p] == mark
 			watchSeen.Unlock()
 			return seen
-		})
+		}, nil)
 		if err != nil {
 			log.Printf("watched folder %s: %v", root, err)
 			continue

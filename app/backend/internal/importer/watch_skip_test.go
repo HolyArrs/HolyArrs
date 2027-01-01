@@ -27,7 +27,7 @@ func TestScanByHandSkipCallback(t *testing.T) {
 	scan, err := im.scanByHand(ctx, drop, func(p string, _ os.FileInfo) bool {
 		seen = append(seen, p)
 		return p == skipFile
-	})
+	}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

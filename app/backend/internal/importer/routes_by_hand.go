@@ -48,17 +48,28 @@ func (h *Handlers) byHandImporter() *Importer {
 func (h *Handlers) scanByHand(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Path string `json:"path"`
+		// The title the scan starts from; 0 matches the whole Library.
+		TitleID   int64 `json:"title_id"`
+		VersionID int64 `json:"version_id"` // 0: its main Version
+		Season    *int  `json:"season"`
+		Episode   *int  `json:"episode"`
 	}
-	const want = `send {"path": "<the full path of a folder or file>"}`
+	const want = `send {"path": "<the full path of a folder or file>"}, and "title_id" (with "version_id" for one of its Versions, and "season" and "episode" for a show) to match only that title`
 	if !webserver.Decode(w, r, &body, want) {
 		return
 	}
 	if !h.pluginMay(w, r, body.Path) {
 		return
 	}
-	out, err := h.byHandImporter().ScanByHand(r.Context(), body.Path)
+	var out ByHandScan
+	var err error
+	if body.TitleID != 0 || body.VersionID != 0 || body.Season != nil || body.Episode != nil {
+		out, err = h.byHandImporter().ScanForTitle(r.Context(), body.Path, ByHandTitle{TitleID: body.TitleID, VersionID: body.VersionID, Season: body.Season, Episode: body.Episode})
+	} else {
+		out, err = h.byHandImporter().ScanByHand(r.Context(), body.Path)
+	}
 	var outside *PlaceError
-	if errors.As(err, &outside) || errors.Is(err, ErrByHandPath) {
+	if errors.As(err, &outside) || errors.Is(err, ErrByHandPath) || errors.Is(err, ErrByHandTitle) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}

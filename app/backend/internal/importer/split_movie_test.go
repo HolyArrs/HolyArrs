@@ -5,8 +5,10 @@ import (
 	"context"
 	"database/sql"
 	"encoding/binary"
+	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -312,11 +314,16 @@ func TestWatchPassLeavesASplitMovie(t *testing.T) {
 				}
 			}
 			if !c.taken {
-				scan, err := im.ScanByHand(ctx, drop)
-				if err != nil || len(scan.Files) != len(c.files) {
-					t.Fatalf("scan %+v %v", scan, err)
+				var id int64
+				if err := w.s.Read().QueryRow("SELECT id FROM titles WHERE kind = 'movie' LIMIT 1").Scan(&id); err != nil {
+					t.Fatal(err)
 				}
-				for _, f := range scan.Files {
+				whole, err := im.ScanByHand(ctx, drop)
+				fromTitle, titleErr := im.ScanForTitle(ctx, drop, ByHandTitle{TitleID: id})
+				if err = errors.Join(err, titleErr); err != nil || len(whole.Files) != len(c.files) || len(fromTitle.Files) != len(c.files) {
+					t.Fatalf("scans %+v %+v %v", whole, fromTitle, err)
+				}
+				for _, f := range slices.Concat(whole.Files, fromTitle.Files) {
 					if f.Note == "" {
 						t.Errorf("%s starts ticked in Import files by hand", f.Name)
 					}

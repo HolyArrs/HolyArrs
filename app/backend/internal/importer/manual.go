@@ -87,20 +87,22 @@ func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFo
 }
 
 type byHandTitle struct {
-	t     mediafiles.Title
-	main  int64
-	slots map[int64]mediafiles.Slot
-	refs  []mediafiles.EpisodeRef
-	movie mediafiles.Item
-	names []string              // the title's and its episodes'
-	near  map[string][]partFile // by folder, see noteSplit
+	t    mediafiles.Title
+	main int64
+	// version is the one its slots are of: the main one unless a scan asked for another.
+	version int64
+	slots   map[int64]mediafiles.Slot
+	refs    []mediafiles.EpisodeRef
+	movie   mediafiles.Item
+	names   []string              // the title's and its episodes'
+	near    map[string][]partFile // by folder, see noteSplit
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache)}
+	bt := &byHandTitle{near: nearOf(cache)}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -119,23 +121,28 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 			bt.names = append(bt.names, *it.Name)
 		}
 	}
-	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", bt.main)
-	if err != nil {
+	if err := bt.useVersion(ctx, db, bt.main); err != nil {
 		return nil, err
-	}
-	for _, s := range slots {
-		bt.slots[s.ItemID] = s
 	}
 	cache[id] = bt
 	return bt, nil
 }
 
-// ScanByHand lists the importable files under root.
-func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, error) {
-	return im.scanByHand(ctx, root, nil)
+// useVersion matches files to the places of one Version.
+func (bt *byHandTitle) useVersion(ctx context.Context, db *sql.DB, version int64) error {
+	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", version)
+	if err != nil {
+		return err
+	}
+	bt.version, bt.slots = version, map[int64]mediafiles.Slot{}
+	for _, s := range slots {
+		bt.slots[s.ItemID] = s
+	}
+	return nil
 }
 
-func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool) (ByHandScan, error) {
+// scanByHand matches every file to the whole Library, or with only to one title.
+func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool, only *titleGuesser) (ByHandScan, error) {
 	out := ByHandScan{Path: root, Files: []ByHandFile{}}
 	db := im.Store.Read()
 	out.DeleteAtOnce = DeletesAtOnce(ctx, db)
@@ -219,6 +226,13 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 			f.Name = filepath.ToSlash(rel)
 		}
 		f.InLibrary = libraryFile(ctx, db, folders, p)
+		if only != nil {
+			if kind == "video" {
+				only.guess(&f)
+				out.Files = append(out.Files, f)
+			}
+			return nil
+		}
 		if kind == "audio" {
 			if err := music.guessMusicByHand(ctx, &f); err != nil {
 				return err
@@ -236,11 +250,7 @@ func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p str
 }
 
 func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, refs []mediafiles.TitleRef, stops []string, f *ByHandFile) error {
-	p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
-	if p.Title.Value == "" {
-		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
-	}
-	f.Quality = mediafiles.StepFor(p)
+	p := readByHand(f)
 	m, named := matchByHand(f, p, refs, stops)
 	f.Guess.Detail = m.Detail
 	bt, err := &byHandTitle{}, error(nil)
@@ -249,12 +259,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			return err
 		}
 	}
-	if isSample(f.Path, p, bt.names...) {
-		f.Note = "a sample, not the full video"
-	}
-	if f.InLibrary {
-		f.Note = "already a file in the Library"
-	}
+	noteByHand(f, p, bt.names)
 	if m.Title == nil {
 		return nil
 	}
