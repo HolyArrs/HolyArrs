@@ -165,14 +165,21 @@ func TestDownloaderBooksCategoryAndSwitchOffHiding(t *testing.T) {
 	if dvOff.CategoryBooks != "" {
 		t.Fatalf("with books off, DownloaderView.CategoryBooks = %q, want empty", dvOff.CategoryBooks)
 	}
-	// Editing Downloader with books off must preserve saved category_books.
-	if _, err := Change(ctx, st, nil, drID, Input{Name: "Books qBit", Adapter: "qbittorrent", URL: "http://127.0.0.1:8080"}, domain.System); err != nil {
+	// Editing Downloader with books off must preserve saved category_books and category_after_import_books.
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE downloaders SET category_after_import_books = 'books-done' WHERE id = ?`, drID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	moviesDone := "movies-done"
+	if _, err := Change(ctx, st, nil, drID, Input{Name: "Books qBit", Adapter: "qbittorrent", URL: "http://127.0.0.1:8080", CategoryAfterImportMovies: &moviesDone}, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	if err := database.Get(ctx, st.Read(), "downloaders", drID, &savedDr); err != nil {
 		t.Fatal(err)
 	}
-	if savedDr.CategoryBooks != "books" {
-		t.Fatalf("editing Downloader with books off lost CategoryBooks: got %q, want books", savedDr.CategoryBooks)
+	if savedDr.CategoryBooks != "books" || savedDr.CategoryAfterImportBooks != "books-done" {
+		t.Fatalf("editing Downloader with books off lost book categories: got %q / %q", savedDr.CategoryBooks, savedDr.CategoryAfterImportBooks)
 	}
 }
