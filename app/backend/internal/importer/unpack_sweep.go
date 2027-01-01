@@ -100,7 +100,7 @@ func (im *Importer) sweepUnpacks(ctx context.Context) error {
 			}
 			// One that cannot be removed is tried again after the next start.
 			if ours {
-				if err := os.RemoveAll(dir); err != nil {
+				if err := removeUnpack(dir); err != nil {
 					log.Printf("importer: removing the unpack %s: %v", dir, err)
 				}
 			}
