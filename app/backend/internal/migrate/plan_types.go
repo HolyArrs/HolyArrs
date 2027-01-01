@@ -481,6 +481,8 @@ type DownloaderPlan struct {
 	CategoryMusic  string `json:"category_music,omitempty"`
 	Priority       int    `json:"priority"`
 	NeedsInput     bool   `json:"needs_input"`
+	// KeepFinished: an old app left finished Usenet jobs in this client.
+	KeepFinished bool `json:"keep_finished,omitempty"`
 	// PathMap is the old apps' path rewrites for this client's host.
 	PathMap []domain.PathMap `json:"path_map,omitempty"`
 }

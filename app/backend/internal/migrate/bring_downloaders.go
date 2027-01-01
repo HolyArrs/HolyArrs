@@ -156,6 +156,17 @@ func (m *Mover) undoDownloaderMaps(ctx context.Context, x madeRow, by domain.Act
 	return ResRemoved, "the folder maps the import filled in are gone"
 }
 
+// keepFinished says when an old app left finished jobs in the Downloader id
+// and it still removes them, or "". A Downloader that is here is never changed:
+// its owner may have chosen that, and nothing on the row says they did not.
+func (r *run) keepFinished(d *DownloaderPlan, id int64) string {
+	var have domain.Downloader
+	if !d.KeepFinished || database.Get(r.ctx, r.m.Store.Read(), "downloaders", id, &have) != nil || have.Removed || !have.ClearFinished {
+		return ""
+	}
+	return "the old app left finished downloads in it; turn off Remove after import on it if they should stay"
+}
+
 // downloaderAgain fills in what a Downloader imported before still lacks (its
 // kinds' categories, empty folder maps, then the key typed since) and says what it did, or "".
 func (r *run) downloaderAgain(it Item, id int64) string {
@@ -165,6 +176,9 @@ func (r *run) downloaderAgain(it Item, id int64) string {
 		added = strings.TrimPrefix(added+"; "+filled, "; ")
 	}
 	if kept := r.fillKey(it.Key, id); kept != "" {
+		added = strings.TrimPrefix(added+"; "+kept, "; ")
+	}
+	if kept := r.keepFinished(it.Downloader, id); kept != "" {
 		added = strings.TrimPrefix(added+"; "+kept, "; ")
 	}
 	return added
