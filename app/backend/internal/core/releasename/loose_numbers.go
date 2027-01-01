@@ -8,6 +8,12 @@ import (
 
 // Number forms read only when nothing plainer in the name gives one.
 
+// extraWords are the kinds of extra and the seasons a name may give in words.
+const extraWords = `OVA|OAD|SP|Specials?|Movie|(?:NC)?OP|(?:NC)?ED|PV|CM|Menu|II|III|IV|(?:\d(?:st|nd|rd|th)|Second|Third|Fourth|Final)[\s._]+Season`
+
+// HasExtraWord says a clean name holds one of them ("ova", "second season").
+func HasExtraWord(clean string) bool { return reExtra.MatchString(clean) }
+
 var (
 	// reAct is "- Act 2" at the end of a [group] name, right before its tags.
 	reAct = regexp.MustCompile(`(?i)\s-\s+Act\s?(\d{1,2})\s*(?:[\[(]|$)`)
@@ -20,7 +26,8 @@ var (
 	reYearNext = regexp.MustCompile(`^[\s\[(]*(?:19|20)\d\d\b`)
 	// reExtraEnd is a name that ends in a kind of extra, or in a season: the
 	// number after it is not an episode of the show's first season.
-	reExtraEnd = regexp.MustCompile(`(?i)\b(?:OVA|OAD|SP|Specials?|Movie|(?:NC)?OP|(?:NC)?ED|PV|CM|Menu|II|III|IV|(?:\d(?:st|nd|rd|th)|Second|Third|Fourth|Final)[\s._]+Season)[\s._]*$`)
+	reExtraEnd = regexp.MustCompile(`(?i)\b(?:` + extraWords + `)[\s._]*$`)
+	reExtra    = regexp.MustCompile(`(?i)\b(?:` + extraWords + `)\b`)
 	// bareJoin joins two episodes: "-", " to ", "&", or nothing. Only a space or
 	// a dot does not: "E03.E10.Protocol" is episode 3.
 	bareJoin = `(?:` + sep + `?(?:[-~–—～&+]|to)` + sep + `?)?`

@@ -169,6 +169,9 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 		}
 		return out, ""
 	case releasename.KindComplete:
+		if sh.NoSeason && severalSeasons(eps) {
+			return nil, "the name gives no season and the show has several; pick the episodes by hand"
+		}
 		find(func(e EpisodeRef) bool { return e.Season > 0 })
 		if len(out) == 0 {
 			return nil, "the show has no episodes yet"
