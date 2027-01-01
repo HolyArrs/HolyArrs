@@ -101,11 +101,28 @@ func AlsoMatchesTx(tx *sql.Tx, releaseID int64, slotIDs []int64, hash string) er
 	return LearnInfoHashTx(tx, releaseID, hash)
 }
 
+const otherListingsSQL = `SELECT DISTINCT name FROM releases WHERE info_hash IN (SELECT value FROM json_each(?)) AND name <> ?
+	AND EXISTS (SELECT 1 FROM json_each(matched_slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`
+
+func hashSpellingsJSON(hash string) string {
+	out := []string{hash}
+	if lo := strings.ToLower(hash); lo != hash {
+		out = append(out, lo)
+	}
+	if hi := strings.ToUpper(hash); hi != hash && hi != out[len(out)-1] {
+		out = append(out, hi)
+	}
+	b, _ := json.Marshal(out)
+	return string(b)
+}
+
 // OtherListingsTx names the other listings of a torrent that matched one of
 // these Slots.
 func OtherListingsTx(tx *sql.Tx, hash, name string, slotIDs []int64) ([]string, error) {
-	rows, err := tx.Query(`SELECT DISTINCT name FROM releases WHERE lower(info_hash) = lower(?) AND name <> ?
-		AND EXISTS (SELECT 1 FROM json_each(matched_slot_ids) WHERE value IN (SELECT value FROM json_each(?)))`, hash, name, jsonText(slotIDs))
+	if hash == "" || len(slotIDs) == 0 {
+		return nil, nil
+	}
+	rows, err := tx.Query(otherListingsSQL, hashSpellingsJSON(hash), name, jsonText(slotIDs))
 	if err != nil {
 		return nil, err
 	}
