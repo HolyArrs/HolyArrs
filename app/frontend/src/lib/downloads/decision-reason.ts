@@ -47,14 +47,14 @@ export function decisionsFor(r: DownloadRow, byDownload: Map<number, Decision[]>
 }
 
 /** The row with its open decisions: it reads as Review and says why. */
-export function inReview(r: DownloadRow, ds: Decision[] | undefined): DownloadRow {
-	if (!ds?.length) return r;
-	// A joined row's phase and activity are its lead's, so each torrent is asked on its own.
+export function inReview(r: DownloadRow, ds: Decision[] = []): DownloadRow {
+	// A joined row's phase and activity are its lead's, so each torrent is asked on its own. One the server marks counts without its decision, which a member is never sent.
 	if (r.members) {
-		const waiting = new Set(r.members.filter((m) => m.phase === 'needs_a_decision' || showsReview(m, true)).map((m) => m.id));
+		const waiting = new Set(r.members.filter((m) => m.phase === 'needs_a_decision' || showsReview(m, ds.some((d) => d.download_id === m.id))).map((m) => m.id));
 		const open = ds.filter((d) => waiting.has(d.download_id!));
-		return open.length ? { ...r, client_hint: undefined, phase: 'needs_a_decision', label: t('downloads.status.review'), reviewWhy: reviewReason(open) } : r;
+		return waiting.size ? { ...r, client_hint: undefined, phase: 'needs_a_decision', label: t('downloads.status.review'), reviewWhy: reviewReason(open) } : r;
 	}
+	if (!ds.length) return r;
 	if (showsReview(r, true)) return { ...r, phase: 'needs_a_decision', label: t('downloads.status.review'), reviewWhy: reviewReason(ds) };
 	return r.phase === 'needs_a_decision' ? { ...r, reviewWhy: reviewReason(ds) } : r;
 }

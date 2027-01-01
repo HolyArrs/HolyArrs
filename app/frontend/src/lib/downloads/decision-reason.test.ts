@@ -102,13 +102,19 @@ describe('a joined row judged torrent by torrent', () => {
 	};
 	const running = { phase: 'downloading', state: 'downloading', active: true, progress: 0.5 };
 	it.each([
-		['paused', { phase: 'paused', state: 'paused' }],
+		['paused', { phase: 'paused', state: 'paused', active: true }],
 		['downloading', running],
 		['waiting for files', { phase: 'waiting_to_import', text: 'Waiting for the files to arrive; HolyArrs will check again automatically.' }],
 		['checking', { client_hint: 'checking' }]
 	])('reads Review when the row is built from a torrent that is %s', (_, lead) => {
 		const out = view(lead, { phase: 'needs_a_decision' });
 		expect([stageOf(out), out.reviewWhy]).toEqual(['decide', reasonLine(decision())]);
+	});
+	it('reads Review for a member, who is never sent the decisions', () => {
+		const [joined] = groupRows([torrent(1), torrent(2, { phase: 'needs_a_decision' })]);
+		const out = inReview(joined, []);
+		expect([stageOf(out), problem(out)]).toEqual(['decide', { text: 'import blocked', tone: 'fail' }]);
+		expect(inReview(groupRows([torrent(1), torrent(2)])[0], []).phase).toBe('done');
 	});
 	it('says what it did before when the torrent with the decision is still running', () => {
 		expect(view({}, running).phase).toBe('done');

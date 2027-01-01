@@ -44,7 +44,7 @@ test('a joined row shows that its second torrent waits for free space, and a lin
 test('a joined row built from a running torrent still asks for the other one\u2019s decision', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await signIn(page, owner());
-	const rows = [{ ...row(1, 'one.example'), phase: 'downloading', state: 'downloading', active: true, progress: 0.5 }, { ...row(2, 'two.example'), phase: 'needs_a_decision' }];
+	const rows = [{ ...row(1, 'one.example'), phase: 'downloading', state: 'downloading', active: true, progress: 0.5, speed: 2_000_000 }, { ...row(2, 'two.example'), phase: 'needs_a_decision' }];
 	await page.route(/\/api\/v1\/downloads\/view\?/, (r) => r.fulfill({ json: { downloads: rows } }));
 	await page.route(/\/api\/v1\/needs-decision/, (r) =>
 		r.fulfill({ json: { count: 1, items: [{ slot_id: 9, title_id: 2, title: 'Iron Lullaby', kind: 'movie', version: 'Main', versions: 1, why: 'conflict', reason, has_copy: false, since: '2026-01-02T00:00:00Z', download_id: 2 }] } })
@@ -54,4 +54,16 @@ test('a joined row built from a running torrent still asks for the other one\u20
 	await expect(line).toHaveCount(1);
 	await expect(line).toContainText('Review');
 	await expect(page.getByTestId('dl-pane')).toContainText('could not be unpacked');
+	// The running torrent still counts in the page's speed.
+	await expect(page.getByTestId('dl-speed').first()).toContainText('2 MB/s');
+});
+
+// A member may watch but is never sent the decisions.
+test('a joined row reads Review without the decision list', async ({ page }) => {
+	await signIn(page, owner());
+	await page.route(/\/api\/v1\/downloads\/view\?/, (r) => r.fulfill({ json: { downloads: [row(1, 'one.example'), { ...row(2, 'two.example'), phase: 'needs_a_decision' }] } }));
+	await page.route(/\/api\/v1\/needs-decision/, (r) => r.fulfill({ json: { count: 0, items: [] } }));
+	await page.goto('/downloads');
+	await expect(page.getByTestId('dl-line')).toHaveCount(1);
+	await expect(page.getByTestId('dl-line')).toContainText('Review');
 });
