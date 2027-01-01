@@ -136,7 +136,7 @@ func TestWatchPassLeavesTrailersAndClips(t *testing.T) {
 		const trailer = "Copper.Valley.S01E01.Trailer.1080p.WEB.mp4"
 		const clip = "Copper.Valley.S01E02.1080p.WEB.mp4"
 		const film = "Copper.Valley.S01E01.1080p.WEB.mp4"
-		pass(t, w.s, drop, map[string]int{trailer: 2700, clip: 60, film: 2700})
+		pass(t, w.s, drop, map[string]int{trailer: 900, clip: 60, film: 2700})
 		if !there(filepath.Join(drop, trailer)) || !there(filepath.Join(drop, clip)) || there(filepath.Join(drop, film)) {
 			t.Fatalf("trailer there %v, clip there %v, episode there %v", there(filepath.Join(drop, trailer)), there(filepath.Join(drop, clip)), there(filepath.Join(drop, film)))
 		}
@@ -174,7 +174,7 @@ func TestWatchPassLeavesTrailersAndClips(t *testing.T) {
 		const trailer = "Dune.Part.Two.2024.Trailer.2160p.WEB.mp4"
 		const clip = "Dune.Part.Two.2024.720p.WEB.mp4"
 		const film = "Dune.Part.Two.2024.1080p.WEB.mp4"
-		pass(t, w.s, drop, map[string]int{trailer: 2700, clip: 90, film: 2700})
+		pass(t, w.s, drop, map[string]int{trailer: 900, clip: 90, film: 2700})
 		if !there(filepath.Join(drop, trailer)) || !there(filepath.Join(drop, clip)) || there(filepath.Join(drop, film)) {
 			t.Fatalf("trailer there %v, clip there %v, film there %v", there(filepath.Join(drop, trailer)), there(filepath.Join(drop, clip)), there(filepath.Join(drop, film)))
 		}
@@ -188,7 +188,7 @@ func TestWatchPassLeavesTrailersAndClips(t *testing.T) {
 			t.Fatal(err)
 		}
 		drop := t.TempDir()
-		pass(t, w.s, drop, map[string]int{"Trailer.Park.Boys.S01E01.1080p.WEB.mp4": 2700, "Trailer.Park.Boys.S01E02.Trailer.1080p.WEB.mp4": 2700})
+		pass(t, w.s, drop, map[string]int{"Trailer.Park.Boys.S01E01.1080p.WEB.mp4": 2700, "Trailer.Park.Boys.S01E02.Trailer.1080p.WEB.mp4": 150})
 		if w.slot(t, 1).FileID == nil || w.slot(t, 2).FileID != nil {
 			t.Error("want the episode in and its trailer left")
 		}
@@ -228,6 +228,48 @@ func TestWatchPassUnnamedEpisodeAndUnknownRuntime(t *testing.T) {
 			}
 			if w.slot(t, 1).FileID == nil || w.slot(t, 2).FileID != nil {
 				t.Error("want S01E01 filled and the 10 second clip left")
+			}
+		})
+	}
+}
+
+// A video that plays about as long as its episode or movie is taken, whatever
+// word its name carries.
+func TestWatchPassTakesAFullLengthVideoWithSuchAWord(t *testing.T) {
+	ctx := context.Background()
+	old := time.Now().Add(-time.Hour)
+	for what, c := range map[string]struct {
+		file  string
+		secs  int
+		taken bool
+	}{
+		"release group":    {"Copper.Valley.S01E01.1080p.BluRay.x264-EXTRA.mp4", 2700, true},
+		"interview":        {"Copper.Valley.S01E01.Guest.Interview.720p.WEB.mp4", 2640, true},
+		"with the adverts": {"Copper.Valley.S01E01.Guest.Interview.720p.WEB.mp4", 1800, true},
+		"long featurette":  {"Copper.Valley.S01E01.Featurette.720p.WEB.mp4", 1500, false},
+	} {
+		t.Run(what, func(t *testing.T) {
+			w := showSetup(t, nil)
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE items SET runtime = 45")
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			drop := t.TempDir()
+			p := filepath.Join(drop, c.file)
+			if err := os.WriteFile(p, mp4Lasting(c.secs), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			_ = os.Chtimes(p, old, old)
+			if _, err := SaveWatchFolders(ctx, w.s, []string{drop}, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if err := (&Importer{Store: w.s}).WatchPass(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if got := w.slot(t, 1).FileID != nil; got != c.taken {
+				t.Errorf("taken %v, want %v", got, c.taken)
 			}
 		})
 	}

@@ -208,11 +208,24 @@ func watchMinutes(ctx context.Context, db *sql.DB, slotID int64) (int, error) {
 // bonusNote marks a file a person has to choose: watched folders leave it.
 const bonusNote = "named as a bonus video, such as a trailer"
 
-// noteBonus sets the Note of a video named as a bonus one, see bonusName.
-func noteBonus(f *ByHandFile, names []string) {
-	if f.Note == "" && bonusName(f.Path, slices.Clone(names)) {
+// noteBonus sets the Note of a video named as a bonus one, see bonusName. A
+// video that plays about as long as what it was matched to is not one,
+// whatever its name says: "-EXTRA" is also a release group, and a talk show's
+// "Interview" is the episode. minutes is 0 when not known.
+func noteBonus(f *ByHandFile, names []string, minutes int) {
+	if f.Note == "" && bonusName(f.Path, slices.Clone(names)) && !playsInFull(f.Path, minutes) {
 		f.Note = bonusNote
 	}
+}
+
+// playsInFull reports a video at least two thirds as long as the listed
+// running time, which often counts the adverts.
+func playsInFull(path string, minutes int) bool {
+	if minutes <= 0 {
+		return false
+	}
+	info, err := mediafiles.Inspect(path)
+	return err == nil && info.Duration >= time.Duration(minutes)*time.Minute*2/3
 }
 
 // bonusName is extraName for a file matched to a title: a word inside one of

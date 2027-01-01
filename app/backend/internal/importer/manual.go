@@ -30,41 +30,6 @@ var ErrByHandPath = errors.New("give the full path of a folder or file the serve
 
 var byHandStat = os.Stat
 
-// CleanByHandPath validates a by-hand path against the allowed places.
-func CleanByHandPath(p string, places ByHandPlaces) (string, error) {
-	p = strings.TrimSpace(p)
-	if p == "" || strings.ContainsRune(p, 0) || !filepath.IsAbs(p) {
-		return "", ErrByHandPath
-	}
-	if strings.HasPrefix(filepath.VolumeName(p), `\\`) {
-		return "", ErrByHandPath
-	}
-	for _, part := range strings.Split(filepath.ToSlash(p), "/") {
-		if part == ".." {
-			return "", ErrByHandPath
-		}
-	}
-	p = filepath.Clean(p)
-	root := places.within(p)
-	if root == "" {
-		return "", places.Refusal()
-	}
-	// Rebuilt from the allowed place and a local remainder, so every later
-	// stat, link check or copy works on a path that cannot leave it.
-	rel, err := filepath.Rel(root, p)
-	if err != nil || !filepath.IsLocal(rel) {
-		return "", places.Refusal()
-	}
-	p = filepath.Join(root, rel)
-	if _, err := byHandStat(p); err != nil {
-		return "", ErrByHandPath
-	}
-	if !places.Holds(p) {
-		return "", places.Refusal()
-	}
-	return p, nil
-}
-
 func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFolder, p string) bool {
 	for _, lf := range folders {
 		if !under(lf.Path, p) {
@@ -97,13 +62,15 @@ type byHandTitle struct {
 	near  map[string][]partFile // by folder, see noteSplit
 	// unnamed is the episodes with no name of their own in the Library.
 	unnamed map[int64]bool
+	// minutes is each movie's or episode's running time, where known.
+	minutes map[int64]int
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
 	if bt := cache[id]; bt != nil {
 		return bt, nil
 	}
-	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache), unnamed: map[int64]bool{}}
+	bt := &byHandTitle{slots: map[int64]mediafiles.Slot{}, near: nearOf(cache), unnamed: map[int64]bool{}, minutes: map[int64]int{}}
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
@@ -114,6 +81,9 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 		return nil, err
 	}
 	for _, it := range items {
+		if it.Runtime != nil {
+			bt.minutes[it.ID] = *it.Runtime
+		}
 		if it.Kind == "movie" {
 			bt.movie = it
 			continue
@@ -266,7 +236,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	f.Guess.VersionID, f.Guess.MoreVersions, f.Guess.Confidence = bt.main, bt.vers > 1, confidence(m.Conf)
 	item := bt.movie.ID
 	if bt.t.Kind == "movie" {
-		noteBonus(f, bt.names) // before noteSplit, which opens the file
+		noteBonus(f, bt.names, bt.minutes[item]) // before noteSplit, which opens the file
 	}
 	noteSplit(f, bt)
 	if bt.t.Kind == "show" {
@@ -290,7 +260,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			return nil
 		}
 		if !bt.unnamed[found[0].ItemID] {
-			noteBonus(f, bt.names)
+			noteBonus(f, bt.names, bt.minutes[found[0].ItemID])
 		}
 		season, episode := found[0].Season, found[0].Episode
 		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID
