@@ -544,6 +544,9 @@ func (a *Web) decide(w http.ResponseWriter, r *http.Request) {
 			sources.SearchError(w, err)
 			return
 		}
+		if dv.DownloadID != nil {
+			a.importer().DropSettledUnpack(r.Context(), *dv.DownloadID)
+		}
 		fallthrough
 	case "search":
 		if a.Queue == nil {
@@ -610,6 +613,9 @@ func (a *Web) decide(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			webserver.Internal(w, "api", err)
 			return
+		}
+		if dv.DownloadID != nil {
+			a.importer().DropSettledUnpack(r.Context(), *dv.DownloadID)
 		}
 		for _, t := range stopped {
 			tid, sid := t.TitleID, t.SlotID
