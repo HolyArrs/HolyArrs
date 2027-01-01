@@ -54,6 +54,18 @@ type NamedEpisode struct {
 // numberedName is a stand-in such as "Episodio 5".
 var numberedName = regexp.MustCompile(`^\s*\p{L}+\.?\s*\d+\s*$`)
 
+// minShortName is how many letters and digits a name under minHead needs to count.
+const minShortName = 6
+
+// anyShows says a short name can be on a Release of any show: one word
+// ("The Finale"), one that ends in a number ("Round 10", "Part One") or an
+// edition ("Final Cut").
+func anyShows(name string) bool {
+	words := strings.Fields(releasename.CleanName(name)) // no leading article
+	last := words[len(words)-1]
+	return len(words) < 2 || releasename.FormOf("Part "+last).Part > 0 || unicode.IsDigit(rune(last[len(last)-1])) || releasename.KnownEdition(name) != ""
+}
+
 // EpisodeNamed sets the episode name of a single-episode Release against the
 // episodes of a show. ok is false when the Release gives none long enough to
 // tell shows apart.
@@ -62,7 +74,9 @@ func EpisodeNamed(p releasename.Result, eps []EpisodeRef) (n NamedEpisode, ok bo
 		return n, false
 	}
 	f := releasename.FormOf(p.Show.Name)
-	if f.Cut || len([]rune(f.Plain)) < minHead {
+	k := len([]rune(f.Plain))
+	short := k < minHead
+	if f.Cut || k < minShortName || short && anyShows(p.Show.Name) {
 		return n, false
 	}
 	agrees := func(e EpisodeRef) bool { return f.Agrees(sourceForm(e.Name)) || headIs(e, f) }
@@ -76,45 +90,14 @@ func EpisodeNamed(p releasename.Result, eps []EpisodeRef) (n NamedEpisode, ok bo
 		if sourceForm(e.Name).Plain == "" || numberedName.MatchString(e.Name) || hasLatin(p.Show.Name) && !hasLatin(e.Name) {
 			n.Maybe = true
 		} else {
-			n.Known = true
+			n.Known = !short // a short name that is neither show's may be about the file
 		}
 	}
 	if found, _ := MatchEpisodes(p, OrderAired, eps); len(found) == 1 {
 		n.Episode, n.Fits, n.Moved = found[0], agrees(found[0]), ByName(p, found[0])
+		n.Fits = n.Fits && !(short && n.Moved) // a short name says nothing at another number
 	}
 	return n, true
-}
-
-// minShortName is how many letters and digits a name too short for
-// EpisodeNamed needs to say anything. It also needs two words: one word, such
-// as "Pilot" or "Finale", can be any show's or say something about the file.
-const minShortName = 6
-
-// ShortEpisodeName finds the episode of another show that a single-episode
-// Release holds by a name too short for EpisodeNamed: it is exactly the name
-// of that show's episode of the same number, t's episode of that number has
-// a name, and no episode of t's has this one.
-func ShortEpisodeName(p releasename.Result, t, other []EpisodeRef) (EpisodeRef, bool) {
-	if p.Show == nil || p.Kind.Value != releasename.KindEpisode || len(p.Show.Seasons) != 1 || len(p.Show.Episodes) != 1 {
-		return EpisodeRef{}, false
-	}
-	f := releasename.FormOf(p.Show.Name)
-	if n := len([]rune(f.Plain)); f.Cut || n < minShortName || n >= minHead || len(strings.Fields(p.Show.Name)) < 2 {
-		return EpisodeRef{}, false
-	}
-	numbered := func(e EpisodeRef) bool { return e.ownNumber(p.Show.Seasons[0], p.Show.Episodes[0]) }
-	named := func(e EpisodeRef) bool {
-		return sourceForm(e.Name).Plain != "" && !numberedName.MatchString(e.Name) && hasLatin(e.Name)
-	}
-	if !slices.ContainsFunc(t, func(e EpisodeRef) bool { return numbered(e) && named(e) }) ||
-		slices.ContainsFunc(t, func(e EpisodeRef) bool { return f.Agrees(sourceForm(e.Name)) || headIs(e, f) }) {
-		return EpisodeRef{}, false
-	}
-	i := slices.IndexFunc(other, func(e EpisodeRef) bool { return numbered(e) && sourceForm(e.Name).Plain == f.Plain })
-	if i < 0 {
-		return EpisodeRef{}, false
-	}
-	return other[i], true
 }
 
 func hasLatin(s string) bool {

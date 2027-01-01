@@ -182,18 +182,12 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			if mediafiles.MatchRelease(p, []mediafiles.TitleRef{o}).Title == nil || postedBefore(posted, o) {
 				continue
 			}
-			namedFor := func(e mediafiles.EpisodeRef) doubt {
-				return doubt{"namesake", fmt.Sprintf("its episode name is that of %s of %s, and no episode of this show has it", e.Label(), showLabel(o))}
-			}
-			if e, ok := mediafiles.ShortEpisodeName(p, episodesOf(t.ID), episodesOf(o.ID)); ok {
-				return namedFor(e)
-			}
 			notOurs := false // its episode name is not that of our episode
 			if _, usable := mediafiles.EpisodeNamed(p, nil); usable {
 				theirs, _ := mediafiles.EpisodeNamed(p, episodesOf(o.ID))
 				ours, _ := mediafiles.EpisodeNamed(p, episodesOf(t.ID))
 				if theirs.Fits && !ours.Maybe {
-					return namedFor(theirs.Episode)
+					return doubt{"namesake", fmt.Sprintf("its episode name is that of %s of %s, and no episode of this show has it", theirs.Episode.Label(), showLabel(o))}
 				}
 				// An episode moved to its name's number is this show's only when
 				// the other show is known to have another one there.
