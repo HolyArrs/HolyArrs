@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 )
@@ -301,6 +302,39 @@ func TestWaitingForTheRightKeyIsNoFailedStart(t *testing.T) {
 	}
 	cancel()
 	if err := <-done; !errors.Is(err, secrets.ErrWrongKey) {
+		t.Fatalf("serve ended with %v", err)
+	}
+}
+
+// The same for the page about an owner variable a person has to fix: the older
+// version reads the same variables.
+func TestWaitingForTheOwnerVariablesIsNoFailedStart(t *testing.T) {
+	t.Setenv(secrets.EnvKeyFile, "")
+	t.Setenv(accounts.EnvOwnerName, "lab") // without its password
+	dir := t.TempDir()
+	c, err := parseFlags([]string{"-config", dir, "-addr", "127.0.0.1:0"}, io.Discard)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const limit = 5 * time.Second
+	ended, starts := trialStart(t, dir, limit)
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	done := make(chan error, 1)
+	go func() { done <- serve(ctx, c, runOpts{}) }()
+	select {
+	case <-ended:
+		t.Fatal("the check of a new version ended the wait")
+	case err := <-done:
+		t.Fatalf("serve exited instead of keeping a page: %v", err)
+	case <-time.After(limit + 2*time.Second):
+	}
+	if s := starts(); !strings.Contains(s, `"starts":1`) {
+		t.Fatalf("counted as a failed start: %s", s)
+	}
+	cancel()
+	var es *accounts.EnvSetupError
+	if err := <-done; !errors.As(err, &es) {
 		t.Fatalf("serve ended with %v", err)
 	}
 }
