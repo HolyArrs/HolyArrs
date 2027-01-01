@@ -10,6 +10,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"golang.org/x/text/unicode/norm"
 )
 
@@ -45,6 +46,9 @@ func PickCategory(kind string, have []string) string {
 // client that are kept apart by tag, disk or category must not be handed the
 // same category, or the jobs in it show on both.
 func PickFreeCategory(kind string, have, taken []string) string {
+	if kind == "book" && !startup.FeatureOn(startup.Books) {
+		return ""
+	}
 	for _, want := range fitNames[kind] {
 		for _, c := range have {
 			if foldCategory(c) == want && !hasCategory(taken, c) {
