@@ -656,6 +656,8 @@ type Importer struct {
 
 	cutOff *[]string // see SweepCutOff
 
+	unpackGone map[int64]bool // see sweepUnpacks
+
 	spaceMu sync.Mutex
 	booked  map[string]int64
 }
