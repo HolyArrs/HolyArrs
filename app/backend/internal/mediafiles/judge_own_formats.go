@@ -233,6 +233,17 @@ func releaseType(p releasename.Result) string {
 	return "single"
 }
 
+// ReleaseHolds says what a show Release holds: "single", "multi" (several
+// episodes), "season_pack" or "multi_season". It is "" for a movie or an album
+// and when the name gives no episodes. The whole show counts as several seasons,
+// as the season pack choices take it.
+func ReleaseHolds(p releasename.Result) string {
+	if k := p.Kind.Value; k == releasename.KindMultiSeason || k == releasename.KindComplete {
+		return "multi_season"
+	}
+	return releaseType(p)
+}
+
 func (s ownSpec) test(trait string, p releasename.Result) bool {
 	var hit bool
 	switch s.Kind {

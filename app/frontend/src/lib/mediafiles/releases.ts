@@ -190,6 +190,22 @@ export function languagesOf(list: ReleaseView[]): string[] {
 	return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([l]) => l);
 }
 
+export type ReleaseHolds = NonNullable<ReleaseView['holds']> | 'other';
+const holdsWords: Record<ReleaseHolds, string> = {
+	single: 'downloads.ot.rt.single',
+	multi: 'downloads.ot.rt.multi',
+	season_pack: 'downloads.ot.rt.season_pack',
+	multi_season: 'mediafiles.releaseSheet.severalSeasons',
+	other: 'mediafiles.releaseSheet.otherType'
+};
+export const holdsWord = (h: ReleaseHolds): string => t(holdsWords[h]);
+
+// What a show release holds; one whose name gives no episodes is still offered, as Other.
+export const holdsOf = (r: Pick<ReleaseView, 'holds'>): ReleaseHolds => r.holds ?? 'other';
+
+// What the releases in a list hold, smallest first, for the type filter.
+export const holdsIn = (list: Pick<ReleaseView, 'holds'>[]): ReleaseHolds[] => (Object.keys(holdsWords) as ReleaseHolds[]).filter((h) => list.some((r) => holdsOf(r) === h));
+
 /** A release list for a movie not in the Library yet: the sheet loads, searches and picks through it. */
 export interface ReleaseCheck {
 	load(): Promise<ReleasePage>;

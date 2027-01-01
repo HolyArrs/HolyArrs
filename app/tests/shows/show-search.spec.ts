@@ -114,6 +114,76 @@ test('saved choices stay visible alongside recommendations and hidden refusals',
 	}
 });
 
+test('the type filter joins the other filters, on a phone too', async () => {
+	await openShow(page, 'Moss Parade');
+	const season = await openSeason(page, 'Season 1');
+	const row = { size: 1000, protocol: 'usenet', source_name: 'Lab', reasons: [], passed: true, outcome: 'passed_over', state: 'judged' };
+	const hd = { resolution: 1080, languages: ['fr'] };
+	const uhd = { resolution: 2160, languages: ['en'] };
+	let releases: object[] = [
+		{ ...row, id: 1, name: 'Moss.Parade.S01E01.1080p', holds: 'single', read: hd },
+		{ ...row, id: 2, name: 'Moss.Parade.S01E01-E02.1080p', holds: 'multi', read: hd },
+		{ ...row, id: 3, name: 'Moss.Parade.S01.1080p', holds: 'season_pack', read: hd },
+		{ ...row, id: 4, name: 'Moss.Parade.S01.2160p', holds: 'season_pack', read: uhd },
+		{ ...row, id: 5, name: 'Moss.Parade.S01-S02.1080p', holds: 'multi_season', read: hd, passed: false, outcome: 'refused', needs_force: true },
+		{ ...row, id: 6, name: 'Moss.Parade.Complete.1080p', read: hd }
+	];
+	const path = '**/titles/*/releases?*';
+	await page.route(path, (route) => route.fulfill({ json: { releases, total: releases.length } }));
+	const size = page.viewportSize();
+	try {
+		await season.getByRole('button', { name: 'Choose a release for season 1' }).click();
+		const panel = page.getByTestId('release-sheet');
+		const type = panel.getByLabel('Release type');
+		const names = panel.locator('.rs-name');
+		await expect(type.locator('option')).toHaveText(['All types', 'One episode', 'Several episodes', 'Whole season', 'Several seasons', 'Other']);
+		await expect(names).toHaveCount(5);
+		await page.setViewportSize({ width: 375, height: 812 });
+		await noSidewaysScroll(page);
+		await type.selectOption('Whole season');
+		await expect(names).toHaveText(['Moss.Parade.S01.1080p', 'Moss.Parade.S01.2160p']);
+		await panel.getByRole('button', { name: '4K', exact: true }).click();
+		await expect(names).toHaveText(['Moss.Parade.S01.2160p']);
+		await panel.getByTestId('release-language').selectOption('fr');
+		await expect(panel.getByText('No good matches.')).toBeVisible();
+		await panel.getByTestId('release-language').selectOption('');
+		await panel.getByRole('button', { name: 'Any', exact: true }).click();
+		await type.selectOption('Other');
+		await expect(names).toHaveText(['Moss.Parade.Complete.1080p']);
+		await type.selectOption('Several seasons');
+		await expect(names).toHaveCount(0);
+		await panel.getByRole('button', { name: 'Show the 1 that did not pass' }).click();
+		await expect(names).toHaveText(['Moss.Parade.S01-S02.1080p']);
+		await axe(page, 'choose a release with the type filter');
+
+		// Opened again for the season it keeps the type; for one episode it starts with every type.
+		await type.selectOption('Whole season');
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+		await page.setViewportSize({ width: 1280, height: 720 });
+		await season.getByRole('button', { name: 'Choose a release for season 1' }).click();
+		await expect(type).toHaveValue('season_pack');
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeHidden();
+		await season.getByRole('button', { name: 'Choose a release for episode 1', exact: true }).click();
+		await expect(type).toHaveValue('');
+		await expect(names.filter({ hasText: 'S01E01.1080p' })).toBeVisible();
+
+		// A later search without that type drops the choice; with one type left there is nothing to pick.
+		releases = releases.slice(0, 1);
+		// The scan above works in a tab of its own, so this page can still count as hidden for a moment: come back until the list is read again.
+		await expect(async () => {
+			await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+			await expect(names).toHaveText(['Moss.Parade.S01E01.1080p'], { timeout: 1000 });
+		}).toPass({ timeout: 15_000 });
+		await expect(type).toHaveCount(0);
+		await page.keyboard.press('Escape');
+	} finally {
+		await page.unroute(path);
+		if (size) await page.setViewportSize(size);
+	}
+});
+
 test('Choose a release for a season: the season pack fills both episodes with one download', async () => {
 	await openShow(page, 'Moss Parade');
 	const s1 = await openSeason(page, 'Season 1');
@@ -121,6 +191,15 @@ test('Choose a release for a season: the season pack fills both episodes with on
 	const panel = await sheetReleases(page, 'Season 1');
 	await expect(panel.getByTestId('release')).toHaveCount(3, { timeout: 20_000 });
 	await expect(panel.getByText('Asking your sources')).toHaveCount(0);
+
+	// The server says what each release holds, so the list can show only the pack or only the episodes.
+	const type = panel.getByLabel('Release type');
+	await expect(type.locator('option')).toHaveText(['All types', 'One episode', 'Whole season']);
+	await type.selectOption('One episode');
+	await expect(panel.getByTestId('release')).toHaveCount(2);
+	await type.selectOption('Whole season');
+	await expect(panel.locator('.rs-name')).toHaveText([/^Moss\.Parade\.S01\.1080p/]);
+	await type.selectOption('All types');
 
 	const pack = release(panel, 'Moss.Parade.S01.1080p');
 	await expect(pack.locator('.rs-rec')).toHaveText('Recommended');

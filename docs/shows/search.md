@@ -34,7 +34,8 @@ You should see the episodes on **Downloads** within a minute, and in the **Searc
    | Turned away by the rules | Failed the Quality Rules, or matched no episode. |
    | Turned down | Someone said never to pick it. |
 
-3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills. If its files turn out to hold more episodes you miss, [those are imported too](downloads.md#when-a-season-pack-does-not-hold-everything).
+3. On a long list, narrow it by resolution, Indexer, language, type or part of the name. The filters work together and only change what you see. The type is what the name says a release holds: **One episode**, **Several episodes**, **Whole season**, **Several seasons**, or **Other** when the name doesn't say. A pack that lists its episodes, such as `S01E01-E10`, is under **Several episodes**. Only the types in the releases shown so far are offered: press **Show more** to include the rest.
+4. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills. If its files turn out to hold more episodes you miss, [those are imported too](downloads.md#when-a-season-pack-does-not-hold-everything).
 
 **Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 

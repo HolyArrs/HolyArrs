@@ -1054,6 +1054,7 @@ hold
 hold_unknown_releases
 hold_until
 holding_days
+holds
 holyarrs
 home_date
 host
