@@ -151,6 +151,14 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			}
 			return doubt{}
 		}
+		// A search reads the name against this show alone. Read against every
+		// title, a longer show's name or a movie's may take it.
+		if p.Show != nil && p.Show.AfterWords {
+			all := mediafiles.ParseForLibrary(name, releasename.Hints{Show: true}, slices.Concat(mine, shows, films))
+			if all.Show == nil || mediafiles.MatchTitle(all, mine).Title == nil {
+				return doubt{"namesake", "the words after the show's name may belong to another title of your Library"}
+			}
+		}
 		if p.Show != nil && p.Show.NoSeason && !sameID {
 			film := releasename.Result{Title: p.Title, Year: p.Year} // as a movie would be named
 			if i := slices.IndexFunc(films, func(o mediafiles.TitleRef) bool { return fits(film, o) }); i >= 0 {
