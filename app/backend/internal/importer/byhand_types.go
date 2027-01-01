@@ -39,6 +39,8 @@ type ByHandFile struct {
 	// The play length read from the file's headers, once asked for.
 	lengthMS   int
 	lengthRead bool
+	// The running time of the movie or episode the Slot is for, 0 when not known.
+	minutes int
 }
 
 // ByHandScan is the result of scanning a path by hand.

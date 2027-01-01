@@ -1,6 +1,7 @@
 package importer
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -236,7 +237,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	f.Guess.VersionID, f.Guess.MoreVersions, f.Guess.Confidence = bt.main, bt.vers > 1, confidence(m.Conf)
 	item := bt.movie.ID
 	if bt.t.Kind == "movie" {
-		noteBonus(f, bt.names, bt.minutes[item]) // before noteSplit, which opens the file
+		noteBonus(f, bt.names, cmp.Or(bt.minutes[item], bt.t.RuntimeMinutes)) // before noteSplit, which opens the file
 	}
 	noteSplit(f, bt)
 	if bt.t.Kind == "show" {
@@ -259,14 +260,17 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			f.Guess.Detail = why
 			return nil
 		}
-		if !bt.unnamed[found[0].ItemID] {
-			noteBonus(f, bt.names, bt.minutes[found[0].ItemID])
+		// Specials are where such videos belong. An episode with no name may
+		// be called by such a word, so it is judged only when its length can
+		// say otherwise.
+		if id := found[0].ItemID; found[0].Season != 0 && (!bt.unnamed[id] || bt.minutes[id] > 0) {
+			noteBonus(f, bt.names, cmp.Or(bt.minutes[id], bt.t.RuntimeMinutes))
 		}
 		season, episode := found[0].Season, found[0].Episode
 		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID
 	}
 	if s, ok := bt.slots[item]; ok && item != 0 {
-		f.Guess.SlotID, f.Guess.HasFile = s.ID, s.FileID != nil
+		f.Guess.SlotID, f.Guess.HasFile, f.minutes = s.ID, s.FileID != nil, bt.minutes[item]
 	}
 	return nil
 }

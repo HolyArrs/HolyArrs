@@ -131,21 +131,24 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			}
 			g := f.Guess
 			if !watchTakes(f) {
+				held := mark
 				if f.Note == bonusNote {
-					log.Printf("watched folder: left %s: %s", f.Path, f.Note)
+					// Looked at again every pass: a running time that arrives lets it in.
+					held += "|" + f.Note
 				}
 				watchSeen.Lock()
-				watchSeen.m[f.Path] = mark
+				if watchSeen.m[f.Path] != held {
+					watchSeen.m[f.Path] = held
+					if held != mark {
+						log.Printf("watched folder: left %s: %s", f.Path, f.Note)
+					}
+				}
 				watchSeen.Unlock()
 				continue
 			}
 			facts, why := InspectFacts(f.Path, ""), ""
 			if f.Kind == "video" {
-				minutes, err := watchMinutes(ctx, im.Store.Read(), g.SlotID)
-				if err != nil {
-					return err
-				}
-				if sampleByLength(facts, fakes.lengthMinutes(minutes)) {
+				if sampleByLength(facts, fakes.lengthMinutes(f.minutes)) {
 					why = "a sample, not the full video (it plays " + lengthWords(factInt(facts, "runtime_seconds")) + ")"
 				}
 			}
@@ -191,20 +194,6 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 	return nil
 }
 
-// watchMinutes is the runtime of the movie or episode a Slot is for, 0 when
-// it is not known.
-func watchMinutes(ctx context.Context, db *sql.DB, slotID int64) (int, error) {
-	var sl mediafiles.Slot
-	var item mediafiles.Item
-	if err := database.Get(ctx, db, "slots", slotID, &sl); err != nil {
-		return 0, err
-	}
-	if err := database.Get(ctx, db, "items", sl.ItemID, &item); err != nil || item.Runtime == nil {
-		return 0, err
-	}
-	return *item.Runtime, nil
-}
-
 // bonusNote marks a file a person has to choose: watched folders leave it.
 const bonusNote = "named as a bonus video, such as a trailer"
 
@@ -241,6 +230,12 @@ func bonusName(path string, names []string) bool {
 	for _, n := range names {
 		if w := words(n); strings.TrimSpace(w) != "" {
 			rest = strings.Replace(rest, w, " ", 1)
+		}
+	}
+	// Spellings a download's own files seldom need, a watched folder's often do.
+	for _, w := range []string{" behind the scenes ", " trailers ", " teaser "} {
+		if strings.Contains(rest, w) {
+			return true
 		}
 	}
 	return extraName(rest)

@@ -161,24 +161,31 @@ func TestWatchPassLeavesTrailersAndClips(t *testing.T) {
 			t.Fatalf("by hand: %v %+v", err, res)
 		}
 	})
-	t.Run("movie", func(t *testing.T) {
-		w := setup(t)
-		runtime(t, w.s)
-		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE slots SET state = 'wanted'")
-			return err
-		}); err != nil {
-			t.Fatal(err)
-		}
-		drop := t.TempDir()
-		const trailer = "Dune.Part.Two.2024.Trailer.2160p.WEB.mp4"
-		const clip = "Dune.Part.Two.2024.720p.WEB.mp4"
-		const film = "Dune.Part.Two.2024.1080p.WEB.mp4"
-		pass(t, w.s, drop, map[string]int{trailer: 900, clip: 90, film: 2700})
-		if !there(filepath.Join(drop, trailer)) || !there(filepath.Join(drop, clip)) || there(filepath.Join(drop, film)) {
-			t.Fatalf("trailer there %v, clip there %v, film there %v", there(filepath.Join(drop, trailer)), there(filepath.Join(drop, clip)), there(filepath.Join(drop, film)))
-		}
-	})
+	// Each alone, so the film does not fill the Slot first.
+	for what, c := range map[string]struct {
+		file string
+		secs int
+	}{
+		"movie trailer": {"Dune.Part.Two.2024.Trailer.2160p.WEB.mp4", 900},
+		"movie clip":    {"Dune.Part.Two.2024.720p.WEB.mp4", 90},
+		"movie":         {"Dune.Part.Two.2024.1080p.WEB.mp4", 2700},
+	} {
+		t.Run(what, func(t *testing.T) {
+			w := setup(t)
+			runtime(t, w.s)
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE slots SET state = 'wanted'")
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			drop := t.TempDir()
+			pass(t, w.s, drop, map[string]int{c.file: c.secs})
+			if left := there(filepath.Join(drop, c.file)); left != (what != "movie") {
+				t.Errorf("left %v", left)
+			}
+		})
+	}
 	t.Run("a title with such a word", func(t *testing.T) {
 		w := showSetup(t, nil)
 		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
@@ -230,6 +237,88 @@ func TestWatchPassUnnamedEpisodeAndUnknownRuntime(t *testing.T) {
 				t.Error("want S01E01 filled and the 10 second clip left")
 			}
 		})
+	}
+}
+
+// Which episodes the words judge, and what is still taken.
+func TestWatchPassBonusWordsByEpisode(t *testing.T) {
+	ctx := context.Background()
+	old := time.Now().Add(-time.Hour)
+	for what, c := range map[string]struct {
+		set, file string
+		secs      int
+		taken     bool
+	}{
+		"special, no running time":        {"UPDATE items SET numbers = json_set(numbers, '$.season', 0)", "Copper.Valley.S00E01.Deleted.Scenes.mp4", 400, true},
+		"unnamed, running time known":     {"UPDATE items SET name = NULL, runtime = 45", "Copper.Valley.S01E01.Trailer.mp4", 900, false},
+		"stand-in, running time known":    {"UPDATE items SET name = 'Episode 1', runtime = 45", "Copper.Valley.S01E01.Featurette.mp4", 900, false},
+		"only the show's running time":    {"UPDATE titles SET runtime_minutes = 45", "Copper.Valley.S01E01.1080p.x264-EXTRA.mp4", 2700, true},
+		"behind the scenes":               {"UPDATE items SET runtime = 45", "Copper.Valley.S01E01.Behind.the.Scenes.mp4", 900, false},
+		"teaser":                          {"UPDATE items SET runtime = 45", "Copper.Valley.S01E01.Teaser.mp4", 900, false},
+		"trailers":                        {"UPDATE items SET runtime = 45", "Copper.Valley.S01E01.Trailers.mp4", 900, false},
+		"episode named Behind the Scenes": {"UPDATE items SET name = 'Behind the Scenes'", "Copper.Valley.S01E01.Behind.the.Scenes.mp4", 900, true},
+		"episode named The Teaser":        {"UPDATE items SET name = 'The Teaser'", "Copper.Valley.S01E01.The.Teaser.mp4", 900, true},
+		"show named Trailers":             {"UPDATE titles SET name = 'Trailers', sort_name = 'trailers'", "Trailers.S01E01.mp4", 900, true},
+	} {
+		t.Run(what, func(t *testing.T) {
+			w := showSetup(t, nil)
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec(c.set)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			drop := t.TempDir()
+			p := filepath.Join(drop, c.file)
+			if err := os.WriteFile(p, mp4Lasting(c.secs), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			_ = os.Chtimes(p, old, old)
+			if _, err := SaveWatchFolders(ctx, w.s, []string{drop}, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			if err := (&Importer{Store: w.s}).WatchPass(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := os.Stat(p); os.IsNotExist(err) != c.taken {
+				t.Errorf("taken %v, want %v", !c.taken, c.taken)
+			}
+		})
+	}
+}
+
+// A file left for its name is looked at again: its running time may arrive.
+func TestWatchPassTakesItWhenTheRunningTimeArrives(t *testing.T) {
+	ctx := context.Background()
+	old := time.Now().Add(-time.Hour)
+	w := showSetup(t, nil)
+	drop := t.TempDir()
+	p := filepath.Join(drop, "Copper.Valley.S01E01.1080p.x264-EXTRA.mp4")
+	if err := os.WriteFile(p, mp4Lasting(2700), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.Chtimes(p, old, old)
+	if _, err := SaveWatchFolders(ctx, w.s, []string{drop}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	im := &Importer{Store: w.s}
+	if err := im.WatchPass(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if w.slot(t, 1).FileID != nil {
+		t.Fatal("no running time yet: want it left")
+	}
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET runtime = 45")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := im.WatchPass(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if w.slot(t, 1).FileID == nil {
+		t.Error("want it in once the running time is known")
 	}
 }
 
