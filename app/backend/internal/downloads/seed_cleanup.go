@@ -46,16 +46,17 @@ var seedGoalAdapters = map[string]bool{"qbittorrent": true, "rtorrent": true}
 // refused for them. aria2 reports a ratio but no seeding time.
 var indexerGoalAdapters = map[string]bool{"transmission": true, "deluge": true, "aria2": true}
 
-// holdsToGoal says whether j is held to the Indexer's goal g.
-func holdsToGoal(adapter string, g domain.SeedGoal, j Job) bool {
+// holdsToGoal says whether j is held to the Indexer's goal g. plugin says a
+// plugin serves the Downloader.
+func holdsToGoal(adapter string, plugin bool, g domain.SeedGoal, j Job) bool {
 	// aria2 cannot say a seed time was met. It got the goal with the torrent,
-	// so its stop decides. A ratio it always knows, 0 too.
-	if adapter == "aria2" {
-		return g.Minutes == nil
+	// so its stop decides.
+	if adapter == "aria2" && g.Minutes != nil {
+		return false
 	}
-	// An app or plugin that reports neither number cannot be held to the
-	// goal, so its stop decides.
-	return !(indexerGoalAdapters[adapter] && j.Ratio <= 0 && j.SeedingTime <= 0)
+	// A plugin that reports neither number cannot be held to the goal, so its
+	// stop decides. The built-in apps report 0 for nothing seeded yet.
+	return !(plugin && j.Ratio <= 0 && j.SeedingTime <= 0)
 }
 
 // applySeeding checks c and stores it on d.
@@ -146,15 +147,18 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		globalRead := false
 		for _, d := range dls {
 			j, ok := jobs[strings.ToLower(d.ExternalID)]
-			if !ok || packStillOpen(d) {
+			if !ok || packStillOpen(ctx, m.Store.Read(), d) {
 				continue
 			}
 			g := dr.SeedGoal
-			sg := sourceSeedGoal(ctx, m.Store.Read(), d)
+			sg, err := sourceSeedGoal(ctx, m.Store.Read(), d)
+			if err != nil {
+				continue // a goal that cannot be read is not "no goal"
+			}
 			if sg != nil {
 				g = *sg
 			}
-			indexer := sg != nil && holdsToGoal(dr.Adapter, *sg, j)
+			indexer := sg != nil && holdsToGoal(dr.Adapter, m.pluginServed(dr), *sg, j)
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
 			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
@@ -177,7 +181,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 
 // saySeedGoalWaits says once in History why a stopped torrent is still there.
 func (m *Manager) saySeedGoalWaits(ctx context.Context, dr domain.Downloader, d domain.Download) {
-	next := "Resume it, or remove it by hand"
+	next := "Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
 	if dr.Adapter == "aria2" {
 		next = "aria2 cannot resume it, so remove it by hand"
 	}
@@ -227,13 +231,26 @@ func readByHash(ctx context.Context, e Engine, dr domain.Downloader, dls []domai
 }
 
 // packStillOpen reports a season pack fetched a few episodes at a time that
-// still has files switched off: more of it may be fetched later.
-func packStillOpen(d domain.Download) bool {
+// still has episodes after the cursor that Widen can switch on. Earlier
+// skipped episodes, already-owned episodes, and non-episode files (samples,
+// .nfo) never keep a pack open forever.
+func packStillOpen(ctx context.Context, db *sql.DB, d domain.Download) bool {
 	if d.PackFiles == nil {
 		return false
 	}
-	for _, f := range d.FilesSeen {
-		if f.Priority == 0 {
+	if len(d.PackFiles) == 0 {
+		return true
+	}
+	cursor := -1
+	for i, f := range d.PackFiles {
+		if f.On {
+			cursor = i
+		}
+	}
+	for i := cursor + 1; i < len(d.PackFiles); i++ {
+		// One being searched right now, or to be tried again, is still to come.
+		ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots, mediafiles.SlotSearching, mediafiles.SlotFailed)
+		if err != nil || ok {
 			return true
 		}
 	}
@@ -271,16 +288,14 @@ func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, indexer bool, j Jo
 	if !checksGoal(dr.Adapter, indexer) {
 		return ""
 	}
-	// Transmission stops at the goal itself but can report it a hair short:
-	// Transmission 3 cuts the ratio to four decimals, and the idle limit (our
-	// time goal) counts from the last data moved, just before seeding began.
-	var ratioShort float64
+	// Transmission's idle limit (our time goal) counts from the last data
+	// moved, just before seeding began, so it can stop a moment short.
 	var timeShort int64
 	if dr.Adapter == "transmission" && clientStopped(dr.Adapter, j) {
-		ratioShort, timeShort = 0.00011, 5
+		timeShort = 5
 	}
 	// A ratio or time of 0 is unknown and never meets a goal.
-	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio-ratioShort {
+	if g.Ratio != nil && *g.Ratio > 0 && j.Ratio > 0 && j.Ratio >= *g.Ratio {
 		return fmt.Sprintf("it reached the ratio goal of %s", trimFloat(*g.Ratio))
 	}
 	if g.Minutes != nil && *g.Minutes > 0 && j.SeedingTime > 0 && j.SeedingTime >= int64(*g.Minutes)*60-timeShort {
@@ -321,6 +336,17 @@ func clientError(detail string) bool {
 // download placed nothing in the Library, so its files go with it, as
 // Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	if m.leftThere(ctx, e, d) {
+		return
+	}
+	if d.PackFiles != nil {
+		// Widen may be switching on more of this pack: wait for it, then look again.
+		m.packMu.Lock()
+		defer m.packMu.Unlock()
+		if database.Get(ctx, m.Store.Read(), "downloads", d.ID, &d) != nil || packStillOpen(ctx, m.Store.Read(), d) {
+			return
+		}
+	}
 	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {

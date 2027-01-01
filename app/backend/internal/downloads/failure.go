@@ -258,6 +258,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			if err := hideItem(tx, d.DownloaderID, d.ExternalID, database.FormatTime(cleanNow)); err != nil {
 				return err
 			}
+		} else if err := showItem(tx, d.DownloaderID, d.ExternalID); err != nil { // no longer one left there
+			return err
 		}
 		if err := settleRemovalTx(tx, d.ID, c, gone, later); err != nil {
 			return err
@@ -318,7 +320,8 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 			}
 			moved = append(moved, sid)
 		}
-		return nil
+		// A finished one with nothing left to import or fetch keeps its Release.
+		return pickAgainTx(tx, next.ReleaseID, !c.TurnDown && (!finishedState(cur) || len(rest) > 0 || packStillOpen(ctx, m.Store.Read(), d)), by)
 	})
 	if err != nil {
 		return "", err
@@ -557,7 +560,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			}
 			moved = append(moved, sid)
 		}
-		return nil
+		return pickAgainTx(tx, next.ReleaseID, !replace || stalled, by) // a person can pick it again
 	})
 	if err != nil {
 		return false

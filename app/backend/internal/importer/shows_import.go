@@ -762,6 +762,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
+		im.placeFreedSides(ctx, imp.FromPath, plan, replacing(imp.Result, olds, oldID), true, sideReady(root, d, early)) // before the next one's search can take the name
 		if !dryRun {
 			replacedBatch = append(replacedBatch, rf)
 		}
