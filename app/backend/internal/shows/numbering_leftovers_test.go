@@ -10,7 +10,6 @@ import (
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -271,12 +270,15 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 	for name, c := range map[string]struct {
 		title         string
 		first, second string
-		byHand        bool
+		// placed says who put the first file on the one episode before
+		// the switch, when not the first scan.
+		placed string
 	}{
 		"named part 1":     {title: "What Might Have Been (1)", first: "15", second: "16"},
 		"part as a number": {title: "What Might Have Been 1", first: "15", second: "16"},
 		"no part":          {title: "What Might Have Been", first: "15 16"},
-		"matched by hand":  {title: "What Might Have Been (1)", first: "15 16", byHand: true},
+		"imported from the old app":      {title: "What Might Have Been 1", first: "15", second: "16", placed: "old app"},
+		"matched by hand to the episode": {title: "What Might Have Been 1", first: "15", second: "16", placed: "hand"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			split, joined := seasonList("tvmaze", "300", "m", splitNames(" (1)", " (2)")), seasonList("tmdb", "100", "t", joinedNames())
@@ -303,12 +305,36 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 			if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
 				t.Fatal(err)
 			}
-			if c.byHand {
-				if err := s.Write(ctx, func(tx *sql.Tx) error {
-					_, err := tx.Exec("UPDATE slots SET last_reason = ? WHERE file_id IS NOT NULL", mediafiles.MatchedByHand)
-					return err
-				}); err != nil {
+			if c.placed != "" {
+				id := res[0].TitleID
+				var file, episode int64
+				if err := s.Read().QueryRow("SELECT f.id, s.item_id FROM files f JOIN slots s ON s.file_id = f.id WHERE f.relative_path LIKE ?",
+					"%"+c.title+".mkv").Scan(&file, &episode); err != nil {
 					t.Fatal(err)
+				}
+				if _, err := svc.UnmatchLeftovers(ctx, id, []int64{file}, domain.System); err != nil {
+					t.Fatal(err)
+				}
+				if c.placed == "hand" {
+					out, err := svc.MatchLeftovers(ctx, id, []library.LeftoverMatch{{FileID: file, EpisodeIDs: []int64{episode}}}, false, domain.System)
+					if err != nil || !out[0].Linked {
+						t.Fatalf("match: %+v %v", out, err)
+					}
+				} else {
+					// An import leaves alone what a person let go: this file is
+					// one the first scan could not place.
+					if err := s.Write(ctx, func(tx *sql.Tx) error {
+						_, err := tx.Exec("UPDATE files SET leftover_reason = 'season_numbered_otherwise' WHERE id = ?", file)
+						return err
+					}); err != nil {
+						t.Fatal(err)
+					}
+					e := joined.Episodes[14]
+					old := map[string][]library.OldEpisode{"Lab Show - S01E15 - " + c.title + ".mkv": {{Season: 1, Number: 15, AirDate: e.AirDay, Title: e.Name}}}
+					placed, _, err := svc.PlaceByOldEpisodes(ctx, id, lf.ID, "Lab Show (2025)", old, true, domain.System)
+					if err != nil || placed != 1 {
+						t.Fatalf("old app: placed %d, %v", placed, err)
+					}
 				}
 			}
 			if _, err := svc.SwitchSource(ctx, res[0].TitleID, "tvmaze", domain.System); err != nil {
