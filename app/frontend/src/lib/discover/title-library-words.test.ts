@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { airWords, dayWords, finaleEpisode, epTone, emptySearchKey, getAllMissingShown, nothingQueuedKey, searchQueued, showOffHint, showOwnedWords } from './title-library-words.ts';
+import { airWords, dayWords, finaleEpisode, epTone, emptySearchKey, getAllMissingShown, nothingQueuedKey, searchQueued, showFailed, showGetMissing, showLacksAired, showOffHint, showOwnedWords } from './title-library-words.ts';
 import type { ShowInfo } from '#lib/core/types.ts';
 
 describe('dayWords', () => {
@@ -171,5 +171,38 @@ describe('showOwnedWords (#2358)', () => {
 		expect(showOwnedWords(sh(0, 8, 0))).toEqual({ kind: 'missing', label: '0 of 8 episodes' });
 		expect(showOwnedWords(sh(0, 0, 0))).toEqual({ kind: 'missing', label: 'Not downloaded yet' });
 		expect(showOwnedWords(sh(1, 8, 0))).toEqual({ kind: 'have', label: '1 of 8 episodes' });
+	});
+});
+
+describe('a show with more than one Version', () => {
+	const se = (number: number, held: number, lacking: number, keep = true) => ({ number, keep_up_to_date: keep, episodes: 6, in_library: 3, not_out_yet: 0, by_version: {}, in_any_version: held, in_no_version: lacking });
+	const sh = (...seasons: ReturnType<typeof se>[]) => ({ seasons, episodes: 6, in_library: 3, not_out_yet: 0 }) as unknown as ShowInfo;
+	it('says In library when every listed episode is in one of them', () => {
+		expect(showOwnedWords(sh(se(1, 6, 0)))).toEqual({ kind: 'have', label: 'In library' });
+		expect(showLacksAired(sh(se(1, 6, 0)))).toBe(false);
+	});
+	it('counts what any of them has, with episodes still to air', () => {
+		expect(showOwnedWords(sh(se(1, 5, 0)))).toEqual({ kind: 'have', label: '5 of 6 episodes' });
+		expect(showGetMissing(true, 'have', sh(se(1, 5, 0)))).toBe(false);
+	});
+	it('offers Get missing only while an aired episode is in none', () => {
+		expect(showOwnedWords(sh(se(1, 5, 1)))).toEqual({ kind: 'have', label: '5 of 6 episodes' });
+		expect(showGetMissing(true, 'have', sh(se(1, 5, 1)))).toBe(true);
+		expect(showGetMissing(false, 'have', sh(se(1, 5, 1)))).toBe(false);
+		expect(showGetMissing(true, 'failed', sh(se(1, 5, 1)))).toBe(false);
+	});
+	it('reports a failed download only while an aired episode is in none', () => {
+		expect(showFailed({ ...sh(se(1, 6, 0)), failed: 1 })).toBe(0);
+		expect(showFailed({ ...sh(se(1, 5, 1)), failed: 1 })).toBe(1);
+	});
+	it('says what a narrowed search that queued nothing found', () => {
+		// The one missing episode is not monitored in a season that is on, then in a season that is off.
+		const none = (keep: boolean) => emptySearchKey({ job_ids: [] }, { kind: 'show', keep_up_to_date: true, show: sh(se(1, 5, 1, keep)) }, true);
+		expect(none(true)).toBe('shows.page.nothingToSearch');
+		expect(none(false)).toBe('discover.titleLibrary.turnSeasonsOnHint');
+	});
+	it('leaves out specials that are not kept', () => {
+		expect(showLacksAired(sh(se(0, 0, 2, false), se(1, 6, 0)))).toBe(false);
+		expect(showLacksAired(sh(se(0, 0, 2), se(1, 6, 0)))).toBe(true);
 	});
 });

@@ -155,8 +155,9 @@ func tvCategories(src domain.Source) []int {
 //
 // Params: version_id (required), by_hand, choose (false only judges and
 // stores, for a person to choose from), skip_gate, bulk, alone (the most
-// episodes searched one by one now; left out, all of them) and better (those
-// may be episodes that look for a better copy as well).
+// episodes searched one by one now; left out, all of them), better (those
+// may be episodes that look for a better copy as well) and missing_everywhere
+// (only episodes no Version has).
 func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	if r.Job.Subject == nil || r.Job.Subject.Type != "part" {
 		return errors.New("search_season needs a part subject")
@@ -210,6 +211,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return err
 	}
 	set.listing = show
+	if err := s.markElsewhere(ctx, &set, r.Job.Params); err != nil {
+		return err
+	}
 	var looking, kept []*epSlot
 	whole := true
 	for i := range set.eps {
@@ -227,7 +231,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		if hand && !show && e.kept && s.goneToFill(ctx, *e.sl) {
 			ok = true
 		}
-		if ok && (e.kept || anyEp || show) {
+		if ok && !e.elsewhere && (e.kept || anyEp || show) {
 			looking = append(looking, e)
 		}
 		// Episodes already in the Library do not stop the season query: a
@@ -606,6 +610,10 @@ func (s *Searcher) queueEpisodes(ctx context.Context, eps []*epSlot, hand, skipG
 		if hand {
 			params["by_hand"] = true
 			key = "hand_search_slot:" + strconv.FormatInt(e.sl.ID, 10)
+		}
+		if e.narrowed {
+			params[missingEverywhere] = true
+			key += ":missing"
 		}
 		if skipGate {
 			params["skip_gate"] = true

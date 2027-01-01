@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { showGetMissing } from './title-library-words.ts';
 	import PluginCards from '#lib/ui/PluginCards.svelte';
 	import { pluginPages, titleSections, withPluginActions, type PluginCard, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import { t, appLocale, lang as appLang } from '#lib/core/i18n/i18n.svelte.ts';
@@ -108,7 +109,7 @@
 	});
 	const ownState = $derived(own.ownState);
 	// A show with episodes still missing leads with the action, not its count.
-	const getMissing = $derived(manage && ownState.kind === 'have' && !!own.owned?.show && own.owned.show.in_library < own.owned.show.episodes - (own.owned.show.not_out_yet ?? 0));
+	const getMissing = $derived(showGetMissing(manage, ownState.kind, own.owned?.show));
 	const ownBadges = $derived(own.ownBadges);
 	const ownTab = $derived(own.ownTab);
 	const ownTabs = $derived(own.ownTabs);
@@ -564,7 +565,7 @@
 			{#snippet byline()}{#if ownedOn && serverCopy}<span data-testid="server-copy">{t('discover.titlePage.serverQuality', { server: ownedOn, quality: serverCopy.quality })}</span>{/if}{/snippet}
 			{#snippet actions()}
 				{#if owned}
-					<ActionButton icon={getMissing ? 'search' : ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={getMissing ? t('discover.titlePage.getMissing') : ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage && !ownState.guarded ? t('discover.titlePage.searchNow') : ownState.label} primary={ownState.kind !== 'have' || getMissing} onclick={() => (manage && (getMissing || ownState.kind === 'failed' || (ownState.kind === 'missing' && !ownState.guarded)) ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
+					<ActionButton icon={getMissing ? 'search' : ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={getMissing ? t('discover.titlePage.getMissing') : ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage && !ownState.guarded ? t('discover.titlePage.searchNow') : ownState.label} primary={ownState.kind !== 'have' || getMissing} onclick={() => (manage && (getMissing || ownState.kind === 'failed' || (ownState.kind === 'missing' && !ownState.guarded)) ? own.ownRun('search', getMissing) : own.setTab('library'))} data-testid="hero-library" />
 					{#if manage && ownState.kind !== 'missing'}<WatchLinks titleId={owned.id} />{/if}
 					{#if own.held.length}<ActionButton icon="star" pill label={t('mediafiles.heldBetter.title')} caption={t('mediafiles.filter.better')} onclick={() => (own.heldOpen = true)} data-testid="hero-better-copy" />{/if}
 					<TitleInfoMenu titleId={owned.id} {askers} items={titleMenu} search={ownState.kind !== 'have' && ownState.kind !== 'downloading'} label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} />

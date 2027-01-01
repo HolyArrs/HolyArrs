@@ -152,6 +152,7 @@ export interface SeasonSummary {
 	missing: number;
 	not_out_yet: number;
 	better_wanted: number;
+	in_any_version?: number; in_no_version?: number; // more than one Version: with a file in any, out with a file in none
 	// Episodes whose own Keep up to date switch is on.
 	kept?: number;
 	// Episodes without a file whose own switch is off.

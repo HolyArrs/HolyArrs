@@ -447,6 +447,14 @@ func ShowSeasonsByHand(ctx context.Context, db database.Lister, titleID int64) (
 	return seasonsToSearch(ctx, db, titleID, mediafiles.GoneSlotSQL)
 }
 
+// ShowSeasonsMissingEverywhere is ShowSeasonsByHand counting only episodes
+// that no Version has a File for.
+func ShowSeasonsMissingEverywhere(ctx context.Context, db database.Lister, titleID int64) ([]SeasonVersion, error) {
+	const live = "i.dropped_at IS NULL"
+	query := strings.Replace(seasonsToSearchSQL(mediafiles.GoneSlotSQL), live, live+" AND NOT "+mediafiles.HeldItemSQL, 1)
+	return querySeasonVersions(ctx, db, query, titleID)
+}
+
 func seasonsToSearchSQL(also string) string {
 	return `SELECT DISTINCT p.id, s.version_id FROM parts p JOIN items i ON i.part_id = p.id JOIN slots s ON s.item_id = i.id
 		JOIN titles t ON t.id = p.title_id JOIN versions v ON v.id = s.version_id
@@ -456,7 +464,11 @@ func seasonsToSearchSQL(also string) string {
 }
 
 func seasonsToSearch(ctx context.Context, db database.Lister, titleID int64, also string) ([]SeasonVersion, error) {
-	rows, err := db.QueryContext(ctx, seasonsToSearchSQL(also), titleID)
+	return querySeasonVersions(ctx, db, seasonsToSearchSQL(also), titleID)
+}
+
+func querySeasonVersions(ctx context.Context, db database.Lister, query string, titleID int64) ([]SeasonVersion, error) {
+	rows, err := db.QueryContext(ctx, query, titleID)
 	if err != nil {
 		return nil, err
 	}

@@ -152,4 +152,9 @@ func TestVersionCountsFollowEpisodeOrder(t *testing.T) {
 	if got[1] != 1 {
 		t.Fatalf("4K in library by order season: %v", got)
 	}
+	for _, x := range ss {
+		if x.Number == 1 && x.InAnyVersion != 1 {
+			t.Fatalf("in any Version by order season: %d", x.InAnyVersion)
+		}
+	}
 }

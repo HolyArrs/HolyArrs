@@ -69,16 +69,36 @@ export const searchQueued = (res: unknown) => {
 	return ids === undefined || (Array.isArray(ids) && ids.length > 0);
 };
 
-type SeasonCount = { number?: number; keep_up_to_date: boolean; in_library: number; episodes: number; not_out_yet?: number };
-const missesAired = (s: SeasonCount) => s.number !== 0 && s.in_library < s.episodes - (s.not_out_yet ?? 0);
+type SeasonCount = { number?: number; keep_up_to_date: boolean; in_library: number; episodes: number; not_out_yet?: number; by_version?: object; in_no_version?: number };
+const missesAired = (s: SeasonCount, narrowed: boolean) => s.number !== 0 && (narrowed && s.by_version ? (s.in_no_version ?? 0) > 0 : s.in_library < s.episodes - (s.not_out_yet ?? 0));
+
+/** A show with more than one Version counts each episode once, whichever Version has it; null with one Version. */
+export function anyVersionCounts(sh: ShowInfo): { held: number; lacking: number } | null {
+	if (!sh.seasons?.some((s) => s.by_version)) return null;
+	// The seasons the show's own counts take in: specials only when kept.
+	const counted = sh.seasons.filter((s) => s.number !== 0 || s.keep_up_to_date);
+	return { held: counted.reduce((n, s) => n + (s.in_any_version ?? 0), 0), lacking: counted.reduce((n, s) => n + (s.in_no_version ?? 0), 0) };
+}
+
+/** Whether an aired episode of the show still has no file: in any Version, with more than one. */
+export const showLacksAired = (sh: ShowInfo) => {
+	const every = anyVersionCounts(sh);
+	return every ? every.lacking > 0 : sh.in_library < sh.episodes - (sh.not_out_yet ?? 0);
+};
+
+/** The title page's button reads "Get missing": a manager's show that is partly there and lacks an aired episode. */
+export const showGetMissing = (manage: boolean, kind: string, sh?: ShowInfo | null) => manage && kind === 'have' && !!sh && showLacksAired(sh);
+
+/** The failed downloads the show-wide state reports: none once every aired episode is in one of several Versions. */
+export const showFailed = (sh: ShowInfo) => (anyVersionCounts(sh) && !showLacksAired(sh) ? 0 : (sh.failed ?? 0));
 
 /** The words to show when a title's search started nothing, '' when a search or an import started. Only a show gets a hint:
  * an off show needs turning on, and an on show whose missing episodes are all in off seasons needs those seasons on (specials left out). */
-export const emptySearchKey = (res: unknown, title?: { kind: string; keep_up_to_date?: boolean; show?: { seasons?: SeasonCount[] } }) => {
+export const emptySearchKey = (res: unknown, title?: { kind: string; keep_up_to_date?: boolean; show?: { seasons?: SeasonCount[] } }, narrowed = false) => {
 	if (searchQueued(res) || (res as { imports_again?: number }).imports_again) return '';
 	if (title?.kind !== 'show' || !title.keep_up_to_date) return nothingQueuedKey(title?.kind !== 'show' || !!title.keep_up_to_date);
 	const seasons = title.show?.seasons ?? [];
-	return seasons.some((s) => !s.keep_up_to_date && missesAired(s)) && !seasons.some((s) => s.keep_up_to_date && missesAired(s))
+	return seasons.some((s) => !s.keep_up_to_date && missesAired(s, narrowed)) && !seasons.some((s) => s.keep_up_to_date && missesAired(s, narrowed))
 		? 'discover.titleLibrary.turnSeasonsOnHint'
 		: 'shows.page.nothingToSearch';
 };
@@ -114,12 +134,14 @@ export function finaleEpisode(season: number, eps: Pick<SheetEpisode, 'episode' 
 	return season > 0 && nums.length > 1 ? Math.max(...nums) : 0;
 }
 
-// A show's title-page button: "In library" once every listed episode is there,
-// else how many of the listed episodes are (#2358). A show with nothing listed
-// yet and nothing there is missing, not in the library.
+// A show's title-page button: "In library" once every listed episode is there
+// (in any Version, with more than one), else how many of them are (#2358). A show
+// with nothing listed yet and nothing there is missing, not in the library.
 export function showOwnedWords(sh: ShowInfo): { kind: 'have' | 'missing'; label: string } {
 	const listed = allEpisodes(sh);
-	if (listed > 0 && sh.in_library >= listed) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
-	if (!listed && !sh.in_library) return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
-	return { kind: sh.in_library ? 'have' : 'missing', label: t('discover.titleOwned.episodesOf', { have: sh.in_library, total: listed }) };
+	const every = anyVersionCounts(sh);
+	const have = every ? every.held : sh.in_library;
+	if (listed > 0 && have >= listed) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+	if (!listed && !have) return { kind: 'missing', label: t('discover.titleOwned.notDownloaded') };
+	return { kind: have ? 'have' : 'missing', label: t('discover.titleOwned.episodesOf', { have, total: listed }) };
 }

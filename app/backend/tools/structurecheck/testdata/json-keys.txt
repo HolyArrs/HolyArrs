@@ -1095,9 +1095,11 @@ import_min_video_mb
 import_size_floors
 imports
 inCinemas
+in_any_version
 in_client
 in_collection
 in_library
+in_no_version
 in_the_way
 in_use
 inactive_minutes
@@ -1440,6 +1442,7 @@ minutes
 misc
 miss
 missing
+missing_everywhere
 missing_search_better
 missing_search_count
 missing_search_music

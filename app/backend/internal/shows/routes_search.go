@@ -47,6 +47,8 @@ func (h *SearchHandlers) Search(w http.ResponseWriter, r *http.Request, t mediaf
 		webserver.Internal(w, "shows", err)
 		return
 	}
+	// With one Version a whole-show search stays as it is, upgrades included.
+	everywhere := in.MissingEverywhere && len(vs) > 1
 	if in.VersionID != nil {
 		vs = slices.DeleteFunc(vs, func(v mediafiles.Version) bool { return v.ID != *in.VersionID })
 		if len(vs) == 0 {
@@ -82,6 +84,10 @@ func (h *SearchHandlers) Search(w http.ResponseWriter, r *http.Request, t mediaf
 		key := fmt.Sprintf("hand_search_season:%d:%d", partID, versionID)
 		if keptOnly {
 			params["kept_only"] = true
+			if everywhere {
+				params["missing_everywhere"] = true
+				key += ":missing"
+			}
 		}
 		if listOnly {
 			params["choose"] = false
@@ -154,7 +160,11 @@ func (h *SearchHandlers) Search(w http.ResponseWriter, r *http.Request, t mediaf
 	default:
 		// The whole show: every season with an episode kept up to date
 		// that is looking for a copy, in a show and Version kept up to date.
-		list, err := ShowSeasonsByHand(ctx, db, t.ID)
+		seasons := ShowSeasonsByHand
+		if everywhere {
+			seasons = ShowSeasonsMissingEverywhere
+		}
+		list, err := seasons(ctx, db, t.ID)
 		if err != nil {
 			webserver.Internal(w, "shows", err)
 			return

@@ -144,6 +144,11 @@ type SeasonSummary struct {
 	// ByVersion has each Version's own counts, keyed by Version id; only for a show with more than one.
 	ByVersion map[int64]VersionCounts `json:"by_version,omitempty"`
 
+	// With more than one Version, each episode counted once: those with a file in
+	// any of them, and those out with a file in none.
+	InAnyVersion int `json:"in_any_version,omitempty"`
+	InNoVersion  int `json:"in_no_version,omitempty"`
+
 	OtherNames []mediafiles.SeasonWord `json:"other_names,omitempty"` // names a person says Releases give it
 }
 
@@ -183,7 +188,7 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 	if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" {
 		season = "CASE WHEN json_extract(i.numbers, '$.alt_season') > 0 THEN json_extract(i.numbers, '$.alt_season') WHEN p.number = 0 THEN 0 END"
 	}
-	rows, err := db.QueryContext(ctx, `SELECT `+season+`, v.id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0),
+	rows, err := db.QueryContext(ctx, `SELECT `+season+`, i.id, v.id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date, COALESCE(s.state, ''), COALESCE((SELECT f.state = 'present' FROM files f WHERE f.id = s.file_id), 0),
 		COALESCE((SELECT f.state = 'missing' FROM files f WHERE f.id = s.file_id), 0)
 		FROM items i JOIN parts p ON p.id = i.part_id AND p.kind = 'season'
 		JOIN versions v ON v.title_id = i.title_id
@@ -198,13 +203,18 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 		index[out[i].Number] = i
 	}
 	tallies := map[[2]int64]*SeasonSummary{}
+	type episode struct {
+		season    int
+		held, out bool
+	}
+	every := map[int64]episode{}
 	for rows.Next() {
 		var n sql.NullInt64
-		var ver int64
+		var item, ver int64
 		var air sql.NullString
 		var day, state string
 		var keep, hasFile, gone bool
-		if err := rows.Scan(&n, &ver, &air, &day, &keep, &state, &hasFile, &gone); err != nil {
+		if err := rows.Scan(&n, &item, &ver, &air, &day, &keep, &state, &hasFile, &gone); err != nil {
 			return err
 		}
 		idx, ok := index[int(n.Int64)]
@@ -217,6 +227,20 @@ func AddVersionCounts(ctx context.Context, db database.Lister, t mediafiles.Titl
 		}
 		tallies[k].tally(air, day, keep, state, hasFile, now)
 		tallies[k].countGone(gone, keep, state)
+		e := every[item]
+		e.season, e.held = idx, e.held || hasFile
+		// Out by its air date alone: a Version may have no Slot to say so.
+		var one SeasonSummary
+		one.tally(air, day, keep, state, hasFile, now)
+		e.out = one.Aired > 0
+		every[item] = e
+	}
+	for _, e := range every {
+		if e.held {
+			out[e.season].InAnyVersion++
+		} else if e.out {
+			out[e.season].InNoVersion++
+		}
 	}
 	for k, t := range tallies {
 		ss := &out[k[0]]

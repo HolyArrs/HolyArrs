@@ -103,6 +103,8 @@ When a show's **Season packs** is set to **Get a few episodes at a time**, HolyA
 
 A show kept in HD and 4K is searched once per Version, each with its own Quality Rules. An HD pack fills only HD episodes. The 4K Version needs its own pack.
 
+When the Versions of a show hold different episodes, the show page counts each episode once. It says **In library** when every listed episode is in at least one Version, and **Get missing** looks only for aired episodes that no Version has. The **Library** tab is where one Version is filled: search it there.
+
 **Search now** on an episode looks for every Version. **Choose a release** on an episode lists releases for the main Version. A season's list names the Version next to each release.
 
 ### Held and Turned down

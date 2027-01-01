@@ -53,6 +53,9 @@ type epSlot struct {
 	// finished airing a while ago; it does not hold back the season's packs.
 	placeholder bool
 	runtime     int
+
+	// narrowed: the search takes only episodes no Version has; elsewhere: one does.
+	narrowed, elsewhere bool
 }
 
 // showSet is a show search: the show's episodes in one Version and the Slots asked for.
@@ -497,8 +500,10 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			continue
 		}
 		isTarget := set.target[e.sl.ID]
-		if !isTarget && !(e.kept && slices.Contains(lookingNow, e.sl.State)) {
-			if e.kept && e.sl.State != mediafiles.SlotNotOutYet {
+		if !isTarget && (e.elsewhere || !(e.kept && slices.Contains(lookingNow, e.sl.State))) {
+			if e.elsewhere && !e.hasFile {
+				noGain = append(noGain, e.ref.Label()+" is in another Version")
+			} else if e.kept && e.sl.State != mediafiles.SlotNotOutYet {
 				noGain = append(noGain, e.ref.Label()+" is "+strings.ReplaceAll(string(e.sl.State), "_", " "))
 			}
 			continue
@@ -601,7 +606,7 @@ func (set showSet) policySlots(p releasename.Result, refs []mediafiles.EpisodeRe
 			continue
 		}
 		asked = asked || set.target[e.sl.ID]
-		if len(found) == 1 || set.target[e.sl.ID] || e.kept && slices.Contains(lookingNow, e.sl.State) {
+		if len(found) == 1 || set.target[e.sl.ID] || e.kept && !e.elsewhere && slices.Contains(lookingNow, e.sl.State) {
 			out = append(out, e.sl.ID)
 		}
 	}
@@ -716,7 +721,7 @@ func (set showSet) windowLines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFac
 	})
 	var win []*epSlot
 	for _, e := range eps {
-		if len(win) < set.window && e.sl != nil && e.soon && (set.target[e.sl.ID] || e.kept && e.sl.State == mediafiles.SlotWanted) {
+		if len(win) < set.window && e.sl != nil && e.soon && (set.target[e.sl.ID] || e.kept && !e.elsewhere && e.sl.State == mediafiles.SlotWanted) {
 			win = append(win, e)
 		}
 	}
