@@ -89,6 +89,7 @@ func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFo
 type byHandTitle struct {
 	t     mediafiles.Title
 	main  int64
+	vers  int // how many Versions it has
 	slots map[int64]mediafiles.Slot
 	refs  []mediafiles.EpisodeRef
 	movie mediafiles.Item
@@ -105,7 +106,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 		return nil, err
 	}
 	bt.names = titleNames(bt.t)
-	_ = db.QueryRowContext(ctx, "SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1", id).Scan(&bt.main)
+	_ = db.QueryRowContext(ctx, "SELECT id, count(*) OVER () FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1", id).Scan(&bt.main, &bt.vers)
 	items, err := database.Select[mediafiles.Item](ctx, db, "items", "title_id = ? AND kind IN ('movie', 'episode') AND dropped_at IS NULL", id)
 	if err != nil {
 		return nil, err
@@ -259,7 +260,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		return nil
 	}
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = bt.t.ID, bt.t.Name, bt.t.Kind, m.Title.Year
-	f.Guess.VersionID, f.Guess.Confidence = bt.main, confidence(m.Conf)
+	f.Guess.VersionID, f.Guess.MoreVersions, f.Guess.Confidence = bt.main, bt.vers > 1, confidence(m.Conf)
 	noteSplit(f, bt)
 	item := bt.movie.ID
 	if bt.t.Kind == "show" {
@@ -310,16 +311,24 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 		return nil, err
 	}
 	out := make([]ByHandResult, 0, len(items))
+	placedSlots := map[int64]bool{}
 	for _, it := range items {
 		src, err := CleanByHandPath(it.Path, places)
 		if err != nil {
 			out = append(out, ByHandResult{Path: it.Path, Outcome: "refused", Error: err.Error()})
 			continue
 		}
+		if it.Replace {
+			if slotID, why := byHandSlot(ctx, db, it); why == "" && placedSlots[slotID] {
+				out = append(out, ByHandResult{Path: src, SlotID: slotID, Outcome: "refused", Error: "another file in this import already went to this item"})
+				continue
+			}
+		}
 		r, err := im.importOneByHand(ctx, db, ns, folders, src, it, by)
 		if err != nil {
 			r.Outcome, r.Error = "failed", err.Error()
 		}
+		placedSlots[r.SlotID] = placedSlots[r.SlotID] || r.Outcome == "placed"
 		out = append(out, r)
 	}
 	im.clearByHand(ctx, out)

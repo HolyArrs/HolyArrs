@@ -13,6 +13,8 @@ type ByHandGuess struct {
 	HasFile    bool    `json:"has_file,omitempty"`
 	Confidence float64 `json:"confidence"`
 	Detail     string  `json:"detail,omitempty"`
+	// MoreVersions: the title has other Versions too, and VersionID is only its main one.
+	MoreVersions bool `json:"more_versions,omitempty"`
 
 	// Music: the album and track the file is, or Reason (a Music* word) when there is none.
 	AlbumID   int64  `json:"album_id,omitempty"`
