@@ -56,6 +56,52 @@ for (const width of [1280, 390]) {
 	});
 }
 
+for (const width of [1280, 390]) {
+	test(`status: Jobs opens on Today, with the jobs to run below it, at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		await open(page, '/health?tab=jobs');
+		const timeline = page.getByTestId('status-timeline');
+		await expect(timeline.getByRole('heading', { level: 2 })).toHaveText(['Today', 'Coming up', 'Recent']);
+		// The Now line, where a running job sits, is on screen before any scrolling.
+		await expect(timeline.locator('.nw .nt')).toBeInViewport();
+		// The keyboard meets the runs of the day before the first Run now.
+		const chip = timeline.getByTestId('status-live').getByRole('button').first();
+		const runNow = timeline.getByRole('button', { name: 'Run now' }).first();
+		await expect(chip).toBeVisible();
+		await expect(runNow).toBeVisible();
+		await page.getByRole('tablist', { name: 'Status view' }).getByRole('tab', { selected: true }).focus();
+		await page.keyboard.press('Tab');
+		await expect(chip).toBeFocused();
+		// The name a pressed run shows takes no room from the buttons below.
+		const top = async () => (await runNow.boundingBox())!.y - (await timeline.locator('.col').boundingBox())!.y;
+		const before = await top();
+		await page.keyboard.press('Enter');
+		await expect(timeline.locator('.pick')).not.toBeEmpty();
+		expect(await top()).toBe(before);
+		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}
+
+test('status: a long name under Today moves no button on a small phone', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 320, height: 700 } })).newPage();
+	await signIn(page, owner());
+	const at = new Date().toISOString();
+	await page.route('**/api/v1/jobs/active', (r) => r.fulfill({ json: { jobs: [{ id: 1, kind: 'test_long', label: 'Look for missing subtitles again', state: 'running', progress: 0.4, queued_at: at, started_at: at, by_person: true }] } }));
+	await open(page, '/health?tab=jobs');
+	const timeline = page.getByTestId('status-timeline');
+	const runNow = timeline.getByRole('button', { name: 'Run now' }).first();
+	const top = async () => (await runNow.boundingBox())!.y - (await timeline.locator('.col').boundingBox())!.y;
+	const before = await top();
+	await timeline.getByRole('button', { name: 'Look for missing subtitles again, running, 40% done' }).click();
+	const name = timeline.locator('.pick');
+	await expect(name).toContainText('40% done');
+	expect(await name.evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; }), 'lines the name takes').toBe(2);
+	expect(await top()).toBe(before);
+	await page.context().close();
+});
+
 for (const width of [420, 390]) {
 	test(`status: the Log level label stays on one line at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
