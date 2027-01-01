@@ -679,7 +679,7 @@ export interface DownloadRow extends DownloadView {
 	availability?: number;
 	limit_down?: number;
 	limit_up?: number;
-	client_hint?: 'checking' | 'moving' | 'errored' | 'missing' | 'idle_seed' | 'verifying' | 'repairing' | 'unpacking' | 'finishing' | 'script';
+	client_hint?: 'checking' | 'moving' | 'errored' | 'missing' | 'idle_seed' | 'verifying' | 'repairing' | 'unpacking' | 'finishing' | 'script' | 'pp_waiting' | 'incomplete' | 'client_failed';
 	limits?: { ratio: number; seeding_minutes: number; inactive_minutes: number; action: '' | 'stop' | 'remove' | 'remove_files' | 'super_seed' };
 	client_item?: boolean;
 	/** Remove keeps this finished download's files: they are in or around a Library folder. */

@@ -153,8 +153,41 @@ func (a *Web) storeLive(r *DownloadRow) {
 // storeLabels gives one of HolyArrs' own downloads the category and tags its
 // client has it under now, from the reader's snapshot.
 func (a *Web) storeLabels(r *DownloadRow, downloaderID int64, externalID string) {
-	if a.DLSync == nil || externalID == "" {
+	if j, ok := a.storeJob(downloaderID, externalID); ok {
+		r.Category, r.Tags = j.Category, j.Tags
+	}
+}
+
+// storeStep gives one of HolyArrs' own downloads the step its Downloader is at
+// after the bytes are in, from the reader's snapshot.
+func (a *Web) storeStep(r *DownloadRow, d domain.Downloader, externalID string) {
+	if r.Phase != "downloading" {
 		return
+	}
+	j, ok := a.storeJob(d.ID, externalID)
+	if !ok {
+		return
+	}
+	r.ClientHint = ownHint(d, j)
+	if givenUp(r.ClientHint) {
+		r.Progress = 0
+		r.Text = ""
+	}
+}
+
+// ownHint is the hint one of HolyArrs' own downloads carries. Only SABnzbd
+// tells enough about the jobs it has not processed yet.
+func ownHint(d domain.Downloader, j Job) string {
+	if d.Adapter != "sabnzbd" {
+		return ""
+	}
+	return jobHint(j)
+}
+
+// storeJob is one of HolyArrs' own downloads in the reader's snapshot.
+func (a *Web) storeJob(downloaderID int64, externalID string) (Job, bool) {
+	if a.DLSync == nil || externalID == "" {
+		return Job{}, false
 	}
 	j, ok := a.DLSync.Store.Item(downloaderID, externalID)
 	if !ok {
@@ -162,9 +195,7 @@ func (a *Web) storeLabels(r *DownloadRow, downloaderID int64, externalID string)
 			j, ok = a.DLSync.Store.Item(downloaderID, low)
 		}
 	}
-	if ok {
-		r.Category, r.Tags = j.Category, j.Tags
-	}
+	return j, ok
 }
 
 func sortDownloaders(ds []domain.Downloader) {

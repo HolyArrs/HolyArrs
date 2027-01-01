@@ -1271,6 +1271,7 @@
 	"downloads.step.script": "Running script",
 	"downloads.step.unpacking": "Unpacking",
 	"downloads.step.verifying": "Verifying",
+	"downloads.step.waiting": "Waiting its turn",
 	"downloads.swarm.of": "{connected} of {total}",
 	"downloads.tab.files": "Files",
 	"downloads.tab.info": "Info",

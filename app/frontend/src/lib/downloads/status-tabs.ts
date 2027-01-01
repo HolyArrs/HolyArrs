@@ -5,7 +5,7 @@ import type { DownloadRow } from '../core/types.ts';
 
 export type Stage = 'checking' | 'queued' | 'paused' | 'downloading' | 'stalled' | 'importing' | 'done' | 'seeding' | 'failed' | 'decide';
 
-type RowBits = Pick<DownloadRow, 'phase' | 'state' | 'progress'> & { processing?: boolean; replaced?: boolean; client_hint?: DownloadRow['client_hint']; pack?: DownloadRow['pack']; seeding?: boolean };
+type RowBits = Pick<DownloadRow, 'phase' | 'state' | 'progress'> & { processing?: boolean; replaced?: boolean; client_hint?: DownloadRow['client_hint']; pack?: DownloadRow['pack']; seeding?: boolean; downloader_kind?: string };
 
 export type TabKey = 'active' | 'waiting' | 'progress' | 'done' | 'problems';
 
@@ -49,6 +49,9 @@ export interface Empty {
 /** The download itself failed or was removed, whether or not another copy has replaced it. */
 export const didFail = (r: Pick<RowBits, 'phase'>): boolean => r.phase === 'failed' || r.phase === 'vanished';
 
+/** The Downloader has given up on the job but has not called it failed yet. */
+const givenUp = (r: Pick<RowBits, 'client_hint'>): boolean => r.client_hint === 'incomplete' || r.client_hint === 'client_failed';
+
 /** Places one row on its fine-grained stage. */
 export function stageOf(r: RowBits): Stage {
 	// A torrent checking its data or moving to a new folder is busy, not waiting.
@@ -59,6 +62,7 @@ export function stageOf(r: RowBits): Stage {
 		case 'paused':
 			return 'paused';
 		case 'downloading':
+			if (givenUp(r)) return 'failed';
 			// A Usenet job at full progress is being verified, repaired or unpacked by the Downloader. The bytes are in, so it is importing.
 			return r.progress >= 1 ? 'importing' : 'downloading';
 		case 'stalled':
@@ -236,7 +240,8 @@ export function statusWord(r: RowBits): string {
 	if (didFail(r)) return t('downloads.status.failed');
 	const stage = stageOf(r);
 	if ((stage === 'done' || stage === 'seeding') && partialPack(r)) return t('downloads.status.packWaiting');
-	if (stage === 'importing' && r.processing) return t('downloads.status.processing');
+	// SABnzbd is still at work on the files: HolyArrs has not begun its import.
+	if (stage === 'importing' && (r.processing || (r.phase === 'downloading' && r.downloader_kind === 'sabnzbd'))) return t('downloads.status.processing');
 	switch (stage) {
 		case 'checking':
 			return r.client_hint === 'moving' ? t('downloads.status.moving') : t('downloads.status.checking');
@@ -275,6 +280,12 @@ export function statusHint(r: RowBits): string {
 /** The short second line under the status word when nothing is wrong and the row is not in a queue: the step an import is at, why a download failed, or a seeding torrent's ratio. Two words at most. */
 export function stepLine(r: Pick<RowBits, 'client_hint'>, detail: string): string {
 	switch (r.client_hint) {
+		case 'pp_waiting':
+			return t('downloads.step.waiting');
+		case 'incomplete':
+			return t('downloads.problem.missingArticles');
+		case 'client_failed':
+			return t('downloads.step.errored');
 		case 'verifying':
 			return t('downloads.step.verifying');
 		case 'repairing':

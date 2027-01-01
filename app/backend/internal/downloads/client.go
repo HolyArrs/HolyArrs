@@ -98,7 +98,9 @@ type Job struct {
 	// State is one of the State constants. Detail keeps the engine's own state word for showing reasons.
 	State  string
 	Detail string
-	Files  []File
+	// Step is the row's hint (see jobHint) where Detail alone is not enough to tell it.
+	Step  string `json:",omitempty"`
+	Files []File
 	// AddedAt is unix seconds when the client took it, 0 when unknown.
 	AddedAt int64
 	Ratio   float64

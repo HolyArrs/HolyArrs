@@ -66,10 +66,10 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		st = "done" // Usenet has no sharing after the bytes are in
 	}
 	row := DownloadRow{
-		DownloadView: DownloadView{State: st, Label: PhaseLabels[ph], Progress: j.Progress, Speed: j.Speed, UpSpeed: j.UpSpeed, Seeds: j.Seeds, Peers: j.Peers, SeedsTotal: j.SeedsTotal, PeersTotal: j.PeersTotal, Active: active},
+		DownloadView: DownloadView{State: st, Label: PhaseLabels[ph], Progress: shownProgress(j), Speed: j.Speed, UpSpeed: j.UpSpeed, Seeds: j.Seeds, Peers: j.Peers, SeedsTotal: j.SeedsTotal, PeersTotal: j.PeersTotal, Active: active},
 		Phase:        ph, Name: j.Name, Downloader: d.Name, DownloaderKind: d.Adapter, Protocol: d.Protocol, Size: j.Size,
 		UpdatedAt: time.Now().UTC(), CanAct: !ReadOnlyFor(d), ClientLocked: ReadOnlyFor(d), ClientItem: true, Outside: true, DownloaderID: d.ID, Hash: j.ID,
-		Category: j.Category, Tags: j.Tags, Ratio: &j.Ratio, Limits: j.Limits, ClientHint: clientHint(j.Detail),
+		Category: j.Category, Tags: j.Tags, Ratio: &j.Ratio, Limits: j.Limits, ClientHint: jobHint(j),
 		QueuePos: j.QueuePos, Tracker: j.Tracker, TrackerProblem: j.TrackerProblem,
 		LimitDown: j.LimitDown, LimitUp: j.LimitUp, LiveKey: LiveKey(d.ID, j.ID),
 	}
@@ -105,6 +105,34 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		row.Text = j.Detail // the Downloader's own reason (SABnzbd's fail message)
 	}
 	return row
+}
+
+// Hints for a job in SABnzbd's finished list that it has not processed yet.
+const (
+	hintWaiting      = "pp_waiting"    // waits for its turn
+	hintIncomplete   = "incomplete"    // given up on, articles are missing
+	hintClientFailed = "client_failed" // given up on for another reason
+)
+
+// givenUp says the Downloader has given up on the job but has not called it
+// failed yet.
+func givenUp(hint string) bool { return hint == hintIncomplete || hint == hintClientFailed }
+
+// jobHint is the finer word for a client item's own state.
+func jobHint(j Job) string {
+	if j.Step != "" {
+		return j.Step
+	}
+	return clientHint(j.Detail)
+}
+
+// shownProgress is the progress a row shows: none for a job given up on, whose
+// own number stays full so that the stall clock leaves it alone.
+func shownProgress(j Job) float64 {
+	if givenUp(j.Step) {
+		return 0
+	}
+	return j.Progress
 }
 
 // clientHint is the finer word for a client torrent's own state.

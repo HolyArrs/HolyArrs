@@ -126,7 +126,10 @@ type DownloadRow struct {
 	Limits *ShareLimits `json:"limits,omitempty"`
 	// ClientHint is a client torrent's finer state where the phase is too
 	// coarse: checking, moving, errored, missing (files gone) or idle_seed
-	// (finished, nobody asking for it now).
+	// (finished, nobody asking for it now). For a Usenet job it is the step
+	// after the download: pp_waiting, verifying, repairing, unpacking,
+	// finishing or script, or incomplete or client_failed once the Downloader
+	// has given up on it.
 	ClientHint string `json:"client_hint,omitempty"`
 	// QueuePos is a client torrent's place in the client's queue (0 not
 	// queued); Tracker the host of the tracker it works with now.
@@ -485,6 +488,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				row.Name = n
 			}
 		}
+		a.storeStep(&row, n, d.ExternalID)
 		row.Label = PhaseLabels[row.Phase]
 		ended := finishedState(d.State)
 		// A finished one may be removed while its Downloader may be changed
@@ -657,6 +661,9 @@ func stageOf(r DownloadRow) string {
 	case "paused":
 		return "paused"
 	case "downloading":
+		if givenUp(r.ClientHint) {
+			return "failed"
+		}
 		if r.Progress >= 1 {
 			return "importing"
 		}

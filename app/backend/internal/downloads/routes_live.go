@@ -36,8 +36,9 @@ func LiveKey(downloaderID int64, externalID string) string {
 }
 
 // ownNumbers are the fields of a HolyArrs row a patch may move: the client's
-// live numbers. State, phase and words come from the Manager's own writes,
-// which reach the page through the "download" event and a page read.
+// live numbers and, for SABnzbd, its step. State, phase and words come from
+// the Manager's own writes, which reach the page through the "download" event
+// and a page read.
 // ownLabels are the client's category and tags on one of HolyArrs' own rows.
 func ownLabels(j Job) map[string]any {
 	m := map[string]any{"category": nil, "tags": nil}
@@ -50,16 +51,19 @@ func ownLabels(j Job) map[string]any {
 	return m
 }
 
-func ownNumbers(j Job) map[string]any {
+func ownNumbers(d domain.Downloader, j Job) map[string]any {
 	m := map[string]any{
-		"progress": j.Progress, "speed": j.Speed, "up_speed": j.UpSpeed, "seeds": j.Seeds, "peers": j.Peers,
-		"seeds_total": j.SeedsTotal, "peers_total": j.PeersTotal, "ratio": j.Ratio, "eta": nil, "availability": nil,
+		"progress": shownProgress(j), "speed": j.Speed, "up_speed": j.UpSpeed, "seeds": j.Seeds, "peers": j.Peers,
+		"seeds_total": j.SeedsTotal, "peers_total": j.PeersTotal, "ratio": j.Ratio, "eta": nil, "availability": nil, "client_hint": nil,
 	}
 	if j.Availability != nil && j.Progress < 1 {
 		m["availability"] = *j.Availability
 	}
 	if j.ETA > 0 {
 		m["eta"] = j.ETA
+	}
+	if h := ownHint(d, j); h != "" {
+		m["client_hint"] = h
 	}
 	return m
 }
@@ -182,9 +186,9 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 	}
 	var added []DownloadRow
 	upsertOwn := func(k string, p, c Job, isNew bool) {
-		f, lf := ownNumbers(c), ownLabels(c)
+		f, lf := ownNumbers(d, c), ownLabels(c)
 		if !isNew {
-			f, lf = changed(ownNumbers(p), f), changed(ownLabels(p), lf)
+			f, lf = changed(ownNumbers(d, p), f), changed(ownLabels(p), lf)
 		}
 		if len(f) > 0 {
 			f["key"] = k

@@ -2,7 +2,7 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
 import type { ImportRecord } from './types.ts';
-import { stageOf } from './status-tabs.ts';
+import { stageOf, stepLine } from './status-tabs.ts';
 import type { DownloadRow } from '../core/types.ts';
 
 export interface ImportFacts {
@@ -101,16 +101,18 @@ export function failReason(im: ImportRecord | undefined): string | null {
 }
 
 /** The short line after a row's status word: what an import in progress is doing, why it failed, or a seeding torrent's ratio. Empty when the word says it all. */
-export function statusDetail(r: Pick<DownloadRow, 'phase' | 'state' | 'progress' | 'ratio' | 'refused_why' | 'cleanup_wait' | 'processing' | 'processing_note'>, im: ImportRecord | undefined): string {
+export function statusDetail(r: Pick<DownloadRow, 'phase' | 'state' | 'progress' | 'ratio' | 'refused_why' | 'cleanup_wait' | 'processing' | 'processing_note'> & Partial<Pick<DownloadRow, 'client_hint' | 'downloader_kind'>>, im: ImportRecord | undefined): string {
 	const stage = stageOf(r);
 	if ((stage === 'done' || stage === 'seeding' || stage === 'decide') && filesGone(im)) return t('downloads.detail.filesGone');
 	if (stage === 'importing') {
 		// Bytes are in; the Downloader verifies, repairs and unpacks (Usenet).
-		if (r.phase === 'downloading') return t('downloads.detail.unpacking');
+		if (r.phase === 'downloading') return (r.downloader_kind === 'sabnzbd' && stepLine(r, '')) || t('downloads.detail.unpacking');
 		if (r.processing) return r.processing_note ?? '';
 		if (r.phase === 'waiting_to_import') return t('downloads.detail.upNext');
 		return t('downloads.detail.placing');
 	}
+	// Given up on by the Downloader, which has not said Failed yet.
+	if (stage === 'failed' && r.phase === 'downloading') return stepLine(r, '');
 	if (stage === 'failed' || stage === 'decide') {
 		const why = failReason(im);
 		if (why) return t('downloads.detail.importFailed', { why });
