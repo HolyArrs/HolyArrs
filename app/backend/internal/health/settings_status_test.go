@@ -69,6 +69,15 @@ func TestSettingsStatusRules(t *testing.T) {
 			t.Fatalf("%+v", a)
 		}
 	})
+	t.Run("a newer version is one note, from the check and the update card", func(t *testing.T) {
+		for _, newer := range []*bool{nil, boolp(true)} {
+			a := SettingsStatus(StatusInput{Checks: []domain.HealthCheck{check("update", "HolyArrs 1.4.26", "warning", "HolyArrs 1.4.27 is out (this is 1.4.26)")},
+				UpdateNewer: newer, Now: statusNow})
+			if len(a.Items) != 1 || a.Items[0].Severity != "info" || a.Items[0].Page != "/settings/this-app" {
+				t.Fatalf("%+v", a.Items)
+			}
+		}
+	})
 	t.Run("the metadata server down, an old backup and a failed media server", func(t *testing.T) {
 		a := SettingsStatus(StatusInput{MetadataUp: boolp(false), NewestBackup: timep("2026-10-01T00:00:00Z"),
 			States: []jobs.Status{{Key: "media_server:1", Kind: "media_server", Name: "Jelly", State: jobs.Failed}}, Now: statusNow})

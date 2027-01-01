@@ -155,6 +155,11 @@ func SettingsStatus(in StatusInput) StatusAnswer {
 		if c.Kind == "source" {
 			key = c.Key
 		}
+		if c.Kind == "update" {
+			// A newer version is a note, not something to fix here, and the
+			// line further down says the same.
+			sev, key = "info", "update:"
+		}
 		add(StatusItem{to.group, to.page, text, sev}, key)
 		// A folder check only warns for no hardlinks; its other problems are errors.
 		if id, err := strconv.ParseInt(strings.TrimPrefix(c.Key, "library_folder:"), 10, 64); err == nil && c.State == Warning {
