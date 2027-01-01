@@ -278,6 +278,20 @@ func (a *Aria2) Add(ctx context.Context, req AddRequest) (string, error) {
 	if a.LimitUp > 0 {
 		opts["max-upload-limit"] = strconv.FormatInt(a.LimitUp, 10)
 	}
+	// aria2 seeds until either is met, and cannot resume once it stops, so its
+	// own limits must not cut a goal short. Its seed-ratio is 1.0 unless set,
+	// and its seed-time may be 0: a ratio alone gets the longest time there is.
+	if g := req.SeedGoal; g != nil {
+		ratio, minutes := 0.0, 525600
+		if g.Ratio != nil {
+			ratio = *g.Ratio
+		}
+		if g.Minutes != nil {
+			minutes = *g.Minutes
+		}
+		opts["seed-ratio"] = strconv.FormatFloat(ratio, 'f', -1, 64)
+		opts["seed-time"] = strconv.Itoa(minutes)
+	}
 	var gid string
 	var sendErr error
 	if torrent == nil {

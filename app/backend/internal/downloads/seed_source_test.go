@@ -305,7 +305,8 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 		{"deluge time short", "deluge", days, Job{Detail: "Paused", SeedingTime: full - 2}, false, true},
 		{"deluge ratio met", "deluge", ratio, Job{Detail: "Paused", Ratio: 2}, true, false},
 		{"deluge time met while seeding", "deluge", days, Job{Detail: "Seeding", SeedingTime: full}, true, false},
-		{"qbittorrent keeps quiet", "qbittorrent", ratio, Job{Detail: "stoppedUP", Ratio: 1}, false, false},
+		{"qbittorrent says why it stays", "qbittorrent", ratio, Job{Detail: "stoppedUP", Ratio: 1}, false, true},
+		{"rtorrent says why it stays", "rtorrent", ratio, Job{Detail: "complete", Ratio: 1}, false, true},
 		{"transmission, no goal on the Indexer", "transmission", `{}`, Job{Detail: "0"}, true, false},
 		{"deluge, no goal on the Indexer", "deluge", `{}`, Job{Detail: "Paused"}, true, false},
 	}
@@ -337,20 +338,73 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 	}
 }
 
+// aria2 reports a ratio and no seeding time: a ratio goal is waited for, and a
+// goal with a time is left to the stop.
+func TestSeedCleanupIndexerGoalOnAria2(t *testing.T) {
+	const ratio, days = `{"ratio":2}`, `{"minutes":4320}`
+	const both = `{"ratio":2,"minutes":4320}`
+	cases := []struct {
+		name, goal    string
+		job           Job
+		removed, said bool
+	}{
+		{"ratio short", ratio, Job{Detail: "complete", Ratio: 1}, false, true},
+		{"nothing uploaded", ratio, Job{Detail: "complete"}, false, true},
+		{"ratio met", ratio, Job{Detail: "complete", Ratio: 2}, true, false},
+		{"ratio met while seeding", ratio, Job{Detail: "seeding", Ratio: 2}, true, false},
+		{"ratio short, still seeding", ratio, Job{Detail: "seeding", Ratio: 1}, false, false},
+		{"paused by hand", ratio, Job{State: StatePaused, Detail: "paused", Ratio: 3}, false, false},
+		{"time goal, stopped", days, Job{Detail: "complete", Ratio: 1}, true, false},
+		{"time goal, still seeding", days, Job{Detail: "seeding", Ratio: 1}, false, false},
+		{"ratio or time, stopped", both, Job{Detail: "complete", Ratio: 1}, true, false},
+		{"no goal on the Indexer", `{}`, Job{Detail: "complete", Ratio: 1}, true, false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			w, m, id, eng := seededDownload(t, "aria2", `{}`, c.job)
+			sourceGoal(t, w, c.goal)
+			m.cleanSeeded(context.Background())
+			m.cleanSeeded(context.Background())
+			if (len(eng.removed) > 0) != c.removed {
+				t.Fatalf("removed %v, want removed=%v", eng.removed, c.removed)
+			}
+			want := 0
+			if c.said {
+				want = 1
+			}
+			if n := countEvents(t, w, "download_seed_goal", id); n != want {
+				t.Fatalf("%d History lines, want %d", n, want)
+			}
+		})
+	}
+}
+
 // A season pack waits for the Indexer's pack goal.
-func TestSeedCleanupIndexerPackGoalOnDeluge(t *testing.T) {
+func TestSeedCleanupIndexerPackGoalOnDelugeAndAria2(t *testing.T) {
 	for _, c := range []struct {
-		ratio   float64
-		removed bool
-	}{{1.5, false}, {3, true}} {
-		w, m, _, eng := seededDownload(t, "deluge", `{}`, Job{Detail: "Paused", Ratio: c.ratio})
+		adapter, stopped, goal string
+		ratio                  float64
+		seeded                 int64
+		removed                bool
+	}{
+		{"deluge", "Paused", `{"ratio":1,"pack_ratio":3}`, 1.5, 0, false},
+		{"deluge", "Paused", `{"ratio":1,"pack_ratio":3}`, 3, 0, true},
+		{"aria2", "complete", `{"ratio":1,"pack_ratio":3}`, 1.5, 0, false},
+		{"aria2", "complete", `{"ratio":1,"pack_ratio":3}`, 3, 0, true},
+		{"deluge", "Paused", `{"minutes":1,"pack_minutes":4320}`, 1, 3600, false},
+		{"deluge", "Paused", `{"minutes":1,"pack_minutes":4320}`, 1, 4320 * 60, true},
+		// The pack's time alone leaves aria2's stop to decide.
+		{"aria2", "complete", `{"ratio":2,"pack_minutes":4320}`, 1, 0, true},
+		{"aria2", "seeding", `{"ratio":2,"pack_minutes":4320}`, 3, 0, false},
+	} {
+		w, m, _, eng := seededDownload(t, c.adapter, `{}`, Job{Detail: c.stopped, Ratio: c.ratio, SeedingTime: c.seeded})
 		if err := execSQL(w, `UPDATE releases SET parsed = '{"kind":{"value":"`+releasename.KindSeasonPack+`"}}'`); err != nil {
 			t.Fatal(err)
 		}
-		sourceGoal(t, w, `{"ratio":1,"pack_ratio":3}`)
+		sourceGoal(t, w, c.goal)
 		m.cleanSeeded(context.Background())
 		if (len(eng.removed) == 1) != c.removed {
-			t.Fatalf("ratio %v: removed %v", c.ratio, eng.removed)
+			t.Fatalf("%s %s ratio %v: removed %v", c.adapter, c.goal, c.ratio, eng.removed)
 		}
 	}
 }
@@ -381,7 +435,7 @@ func TestRefusedTorrentWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) 
 
 // An Indexer's limits that cannot be read are not "no goal": the torrent stays.
 func TestSeedCleanupKeepsWhenTheIndexerGoalCannotBeRead(t *testing.T) {
-	for _, c := range []struct{ adapter, stopped string }{{"qbittorrent", "stoppedUP"}, {"transmission", "0"}, {"deluge", "Paused"}} {
+	for _, c := range []struct{ adapter, stopped string }{{"qbittorrent", "stoppedUP"}, {"rtorrent", "complete"}, {"transmission", "0"}, {"deluge", "Paused"}, {"aria2", "complete"}} {
 		w, m, _, eng := seededDownload(t, c.adapter, `{}`, Job{Detail: c.stopped, Ratio: 0.5})
 		w.exec(t, "UPDATE sources SET limits = 'not json'")
 		m.cleanSeeded(context.Background())
