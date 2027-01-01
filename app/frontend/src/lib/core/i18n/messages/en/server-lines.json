@@ -3283,5 +3283,7 @@
 	"server.importer.replaced-with-a-better-copy-3": "Replaced {formword} with a better copy",
 	"server.library.moved-files-to-the-holding-folder": "Moved {batch} files to the holding folder",
 	"server.downloads.the-download-has-no-book-files": "the download has no book files to import; use Import files by hand",
-	"server.downloads.this-book-copy-already-has-a": "this book copy already has a file; send replace to put this one in its place"
+	"server.downloads.this-book-copy-already-has-a": "this book copy already has a file; send replace to put this one in its place",
+	"server.discover.invalid-book-id": "invalid book id",
+	"server.discover.this-account-cannot-open-adult-books": "This account cannot open adult books."
 }

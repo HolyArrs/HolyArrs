@@ -12,15 +12,15 @@ export function createAskChoices(ctx: { rules: PickRulesView[]; folders: Library
 	// The approver's lines of what people can ask for, per kind (from /asks/limit).
 	let lines = $state<{ movie: QualityChoice[]; show: QualityChoice[] }>({ movie: [], show: [] });
 	const foldersOf = (a: Ask) => {
-		const k = a.kind === 'show' ? 'show' : a.kind === 'artist' ? 'music' : 'movie';
+		const k = a.kind === 'show' ? 'show' : a.kind === 'artist' ? 'music' : a.kind === 'book' ? 'book' : 'movie';
 		return ctx.folders.filter((f) => f.kind === k);
 	};
 	const rulesOf = (a: Ask) => {
-		const k = a.kind === 'show' ? 'show' : a.kind === 'artist' ? 'music' : 'movie';
+		const k = a.kind === 'show' ? 'show' : a.kind === 'artist' ? 'music' : a.kind === 'book' ? (a.book_format || 'ebook') : 'movie';
 		return ctx.rules.filter((r) => !r.kinds.length || r.kinds.includes(k));
 	};
-	// Music has no Quality row; movies and shows show the lines with the other Pick rules between them.
-	const qualityRowOf = (a: Ask) => (a.kind === 'artist' ? { pills: [], asked: '' } : ownerRow(a.kind === 'show' ? lines.show : lines.movie, rulesOf(a), a));
+	// Music and books have no movie/show Quality row.
+	const qualityRowOf = (a: Ask) => (a.kind === 'artist' || a.kind === 'book' ? { pills: [], asked: '' } : ownerRow(a.kind === 'show' ? lines.show : lines.movie, rulesOf(a), a));
 
 	return {
 		get lines() { return lines; },

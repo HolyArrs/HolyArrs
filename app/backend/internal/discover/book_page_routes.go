@@ -4,11 +4,14 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 )
 
 // book reads the {id} Title and answers 404 when it is no book or hidden from the viewer.
@@ -32,7 +35,130 @@ func (h *TitleHandlers) getBookPage(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, page)
+	out := struct {
+		library.BookPage
+		Asks map[string]*requests.AskBrief `json:"asks,omitempty"`
+	}{BookPage: page}
+	if bid := t.SourceIDs[mediafiles.BookIDKey]; bid != "" {
+		if asks, err := requests.OpenBookAsks(r.Context(), h.Store.Read(), bid, viewer(r.Context())); err == nil {
+			out.Asks = asks
+		}
+	}
+	webserver.WriteJSON(w, http.StatusOK, out)
+}
+
+// getBookDetails returns metadata details for a book (in or outside the
+// Library) together with any owned formats and open book requests for the
+// viewer. Used by /title/book/<id> so members can view, request and follow
+// books not yet in the Library.
+func (h *TitleHandlers) getBookDetails(w http.ResponseWriter, r *http.Request) {
+	v := h.KidMax(r)
+	if v.Hides("book") {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
+	raw := strings.TrimSpace(r.PathValue("id"))
+	id := strings.TrimPrefix(raw, mediafiles.BookIDKey+":")
+	if !metadata.ValidBookID(id) {
+		webserver.Fail(w, http.StatusBadRequest, "invalid book id")
+		return
+	}
+	b, err := h.Library.LookupBook(r.Context(), mediafiles.BookIDKey+":"+id)
+	if errors.Is(err, metadata.ErrNotFound) {
+		webserver.Fail(w, http.StatusNotFound, "no book with that id")
+		return
+	}
+	if err != nil {
+		h.failBook(w, err)
+		return
+	}
+	if !v.Allows("book", metadata.BookAgeRating(b.Adult)) {
+		webserver.Fail(w, http.StatusForbidden, "This account cannot open adult books.")
+		return
+	}
+	db := h.Store.Read()
+	tid, err := mediafiles.BookByIDs(r.Context(), db, 0, append([]string{b.ID}, b.MergedFrom...), b.IDs)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	ownedForms := []string{}
+	if tid != 0 {
+		vs, err := database.Select[mediafiles.Version](r.Context(), db, "versions", "title_id = ? ORDER BY is_main DESC, id", tid)
+		if err == nil {
+			for _, ver := range vs {
+				if ver.BookFormat != "" {
+					ownedForms = append(ownedForms, ver.BookFormat)
+				}
+			}
+		}
+	}
+	asks, _ := requests.OpenBookAsks(r.Context(), db, b.ID, viewer(r.Context()))
+	cover := ""
+	if h.Library.Books != nil {
+		cover = h.Library.Books.Cover(b)
+	}
+	type authorRef struct {
+		ID   string `json:"id"`
+		Name string `json:"name"`
+	}
+	authors := make([]authorRef, 0, len(b.Authors))
+	for _, a := range b.Authors {
+		authors = append(authors, authorRef{ID: mediafiles.BookIDKey + ":" + a.ID, Name: a.Name})
+	}
+	type seriesRef struct {
+		ID       string `json:"id"`
+		Name     string `json:"name"`
+		Position string `json:"position,omitempty"`
+		Main     bool   `json:"main,omitempty"`
+	}
+	series := make([]seriesRef, 0, len(b.Series))
+	for _, s := range b.Series {
+		series = append(series, seriesRef{ID: mediafiles.BookIDKey + ":" + s.ID, Name: s.Name, Position: s.Position, Main: s.Main})
+	}
+	hasEbook, hasAudio, audioMS := false, false, 0
+	var narrators []string
+	for _, e := range b.Editions {
+		switch e.Format {
+		case metadata.BookEbook:
+			hasEbook = true
+		case metadata.BookAudiobook:
+			hasAudio = true
+			if audioMS == 0 || e.ID == b.PreferredAudiobook {
+				if e.LengthMS > 0 {
+					audioMS = e.LengthMS
+				}
+				if len(e.Narrators) > 0 {
+					narrators = e.Narrators
+				}
+			}
+		}
+	}
+	out := map[string]any{
+		"id":            mediafiles.BookIDKey + ":" + b.ID,
+		"book_id":       b.ID,
+		"title":         b.Title,
+		"subtitle":      b.Subtitle,
+		"overview":      b.Overview,
+		"language":      b.Language,
+		"published":     b.FirstPublished,
+		"authors":       authors,
+		"series":        series,
+		"genres":        b.Genres,
+		"cover":         cover,
+		"has_ebook":     hasEbook,
+		"has_audiobook": hasAudio,
+		"length_ms":     audioMS,
+		"narrators":     narrators,
+		"owned_formats": ownedForms,
+	}
+	if tid != 0 {
+		out["title_id"] = tid
+	}
+	if len(asks) > 0 {
+		out["asks"] = asks
+	}
+	webserver.WriteJSON(w, http.StatusOK, out)
 }
 
 // getBookShelves is the other books of a book's series and first author.

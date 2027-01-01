@@ -116,6 +116,7 @@
   "GET /api/v1/asks/{id}": "requests.read",
   "GET /api/v1/asks/{id}/parts": "requests.read",
   "GET /api/v1/books/authors/{id}": "library.read",
+  "GET /api/v1/books/details/{id}": "library.read",
   "GET /api/v1/books/lookup": "library.read",
   "GET /api/v1/books/series/{id}": "library.read",
   "GET /api/v1/calendar": "calendar.read",

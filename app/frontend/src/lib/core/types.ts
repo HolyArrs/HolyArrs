@@ -324,6 +324,8 @@ export interface Ask extends ServerOwned {
 	albums?: AskAlbum[];
 	album_words?: string;
 	artist_id?: string;
+	book_id?: string;
+	book_format?: 'ebook' | 'audiobook';
 	name: string;
 	year?: number;
 	poster?: string;

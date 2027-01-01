@@ -91,7 +91,7 @@
 	const picture = $derived(set?.picture ?? (author ? undefined : set?.groups[0]?.books.find((b) => b.poster)?.poster));
 	let broken = $state('');
 	const groupHref = (gid?: string) => (author && gid ? to(`/library/bookseries/${gid}`) : undefined);
-	const bookHref = (b: BookSetBook) => (b.title_id ? to(`/library/${b.title_id}`) : undefined);
+	const bookHref = (b: BookSetBook) => (b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^holyarrs:/, ''))}`) : undefined);
 
 	let saving = $state('');
 	async function keep(b: BookSetBook) {

@@ -293,38 +293,38 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		if err := s.unlinkDownloads(tx, t.ID); err != nil {
 			return err
 		}
-		if c.NeverAdd && t.Kind == "show" {
-			if on, err := showOnNeverAdd(ctx, tx, t.SourceIDs); err != nil {
-				return err
-			} else if !on {
-				ids := map[string]string{}
-				for k, v := range t.SourceIDs {
-					ids[k] = v
-				}
-				n := mediafiles.NeverAdd{Kind: "show", SourceIDs: ids, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+		if c.NeverAdd {
+			switch {
+			case t.Kind == "show":
+				if on, err := showOnNeverAdd(ctx, tx, t.SourceIDs); err != nil {
 					return err
+				} else if !on {
+					ids := map[string]string{}
+					for k, v := range t.SourceIDs {
+						ids[k] = v
+					}
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "show", SourceIDs: ids, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
-			}
-		}
-		if c.NeverAdd && t.Kind == "artist" && t.SourceIDs["musicbrainz"] != "" {
-			if on, err := ArtistOnNeverAdd(ctx, tx, t.SourceIDs["musicbrainz"]); err != nil {
-				return err
-			} else if !on {
-				n := mediafiles.NeverAdd{Kind: "artist", SourceIDs: map[string]string{"musicbrainz": t.SourceIDs["musicbrainz"]}, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+			case t.Kind == "artist" && t.SourceIDs["musicbrainz"] != "":
+				if on, err := ArtistOnNeverAdd(ctx, tx, t.SourceIDs["musicbrainz"]); err != nil {
 					return err
+				} else if !on {
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "artist", SourceIDs: map[string]string{"musicbrainz": t.SourceIDs["musicbrainz"]}, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
-			}
-		}
-		if c.NeverAdd && t.Kind == "movie" && t.SourceIDs["tmdb"] != "" {
-			if on, err := OnNeverAdd(ctx, tx, t.SourceIDs["tmdb"]); err != nil {
-				return err
-			} else if !on {
-				n := mediafiles.NeverAdd{Kind: "movie", SourceIDs: map[string]string{"tmdb": t.SourceIDs["tmdb"]}, Name: t.Name, Reason: "deleted from the Library"}
-				if _, err := database.Insert(tx, "never_add", &n, by); err != nil {
+			case t.Kind == "movie" && t.SourceIDs["tmdb"] != "":
+				if on, err := OnNeverAdd(ctx, tx, t.SourceIDs["tmdb"]); err != nil {
 					return err
+				} else if !on {
+					if _, err := database.Insert(tx, "never_add", &mediafiles.NeverAdd{Kind: "movie", SourceIDs: map[string]string{"tmdb": t.SourceIDs["tmdb"]}, Name: t.Name, Reason: "deleted from the Library"}, by); err != nil {
+						return err
+					}
 				}
+			case t.Kind == "book":
+				return mediafiles.AddBookNeverAddTx(ctx, tx, t, by)
 			}
 		}
 		return nil

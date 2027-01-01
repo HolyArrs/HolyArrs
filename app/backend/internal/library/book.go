@@ -26,6 +26,7 @@ var (
 	ErrTooManyForms  = errors.New("at most 6 copies of a book at once")
 	ErrBookFormTwice = errors.New("the book already has this ebook or audiobook; pick another edition for a second one")
 	ErrBadBookGate   = errors.New("release_gate must be announced or released for a book")
+	ErrBookNeverAdd  = errors.New("this book is on the Never-add list")
 )
 
 // BookSource gives book details: metadata.Books, or a stand-in in tests.
@@ -124,6 +125,21 @@ func (s *Service) books() (BookSource, error) {
 		return nil, ErrNoBookSource
 	}
 	return s.Books, nil
+}
+
+// LookupBook reads a book by id ("holyarrs:<id>", "isbn:<number>", etc.) from
+// the configured book metadata source.
+func (s *Service) LookupBook(ctx context.Context, id string) (metadata.Book, error) {
+	p, err := s.books()
+	if err != nil {
+		return metadata.Book{}, err
+	}
+	return lookupBook(ctx, p, id)
+}
+
+// BookOnNeverAdd says whether any of the book's ids are on the Never-add list.
+func BookOnNeverAdd(ctx context.Context, db database.Querier, ids []string) (bool, error) {
+	return mediafiles.BookOnNeverAdd(ctx, db, ids)
 }
 
 // lookupBook reads the book id names, such as "holyarrs:<id>" or

@@ -1,4 +1,5 @@
 // API keys, the update check, hides, health checks and books (split from types.ts for its size cap).
+import type { AskBrief } from './types.ts';
 
 export interface ApiKey {
 	id: number;
@@ -139,6 +140,29 @@ export interface BookVersion {
 export interface BookPageView {
 	copies: BookCopy[];
 	editions: BookEdition[];
+	asks?: Record<string, AskBrief>;
+}
+
+/** GET /books/details/{id}: one book from metadata with owned forms and open asks. */
+export interface BookDetailsView {
+	id: string;
+	book_id: string;
+	title: string;
+	subtitle?: string;
+	overview?: string;
+	language?: string;
+	published?: string;
+	authors: { id: string; name: string }[];
+	series: { id: string; name: string; position?: string; main?: boolean }[];
+	genres?: string[];
+	cover?: string;
+	has_ebook?: boolean;
+	has_audiobook?: boolean;
+	length_ms?: number;
+	narrators?: string[];
+	title_id?: number;
+	owned_formats: BookForm[];
+	asks?: Record<string, AskBrief>;
 }
 
 export interface BookCopy {

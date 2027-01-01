@@ -4,5 +4,6 @@ package requests
 const (
 	askMineSQL       = "EXISTS (SELECT 1 FROM ask_people p WHERE p.ask_id = a.id AND p.user_id = ?)"
 	askLimitUsersSQL = `SELECT id, name, role, perms FROM users WHERE removed_at = '' ORDER BY name`
-	askWaitingSQL    = "SELECT count(*) FROM asks WHERE state = 'asked'"
+	askWaitingSQL        = "SELECT count(*) FROM asks WHERE state = 'asked'"
+	askWaitingNoBooksSQL = "SELECT count(*) FROM asks WHERE state = 'asked' AND kind != 'book'"
 )

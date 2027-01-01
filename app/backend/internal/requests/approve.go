@@ -113,7 +113,7 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	if a.State != domain.AskAsked && a.State != domain.AskTurnedDown {
 		return a, false, ErrNotOpen
 	}
-	if a.Kind == "artist" {
+	if a.Kind == "artist" || a.Kind == "book" {
 		opt.AudioLanguages, opt.Quality = nil, ""
 	} else if err := library.CheckAudioLanguages(a.Kind, opt.AudioLanguages); err != nil {
 		return a, false, err
@@ -134,7 +134,7 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	var line QualityLine
 	var lines []QualityLine
 	hasLine := false
-	if a.Kind != "artist" {
+	if a.Kind != "artist" && a.Kind != "book" {
 		lines, err = qualityLines(ctx, db, set, a.Kind)
 		if err != nil {
 			return a, false, err
@@ -180,9 +180,13 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			// Another open ask for the same thing means it was asked again.
 			// Artist asks have no TMDB id: they match by MusicBrainz id.
 			q, args := decideSQL, []any{cur.Kind, cur.TMDBID, quality, id}
-			if cur.Kind == "artist" {
+			switch cur.Kind {
+			case "artist":
 				q = decideSQL2
 				args = []any{cur.SourceIDs["musicbrainz"], id}
+			case "book":
+				q = decideBookSQL
+				args = []any{cur.Ref, cur.BookFormat, id}
 			}
 			var n int
 			if err := tx.QueryRow(q, args...).Scan(&n); err != nil {
@@ -271,6 +275,8 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			set = mine
 		}
 		tid, err = s.addArtistForAsk(ctx, a, set, opt, by)
+	case "book":
+		tid, err = s.addBookForAsk(ctx, a, set, opt, by)
 	default:
 		tid, kept, err = s.addForAsk(ctx, a, set, opt, by)
 	}

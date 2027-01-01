@@ -14,6 +14,7 @@ const (
 	turnedDownAsksSQL   = "SELECT id, kind, tmdb_id, four_k, source_ids, decided_by FROM asks WHERE state = 'turned_down' AND decided_by IS NOT NULL ORDER BY decided_at DESC, id DESC"
 	messagesSQL         = "SELECT count(*) FROM messages WHERE user_id = ? AND read_at IS NULL AND "
 	messagesSQL2        = "SELECT id, created_at, kind, text, ask_id, title_id, read_at, report_id FROM messages WHERE user_id = ? AND "
-	markReadSQL         = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL AND "
-	markTheseReadSQL    = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL AND id IN (SELECT value FROM json_each(?))"
+	markReadSQL            = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL AND "
+	markTheseReadSQL       = "UPDATE messages SET read_at = ? WHERE user_id = ? AND read_at IS NULL AND id IN (SELECT value FROM json_each(?))"
+	shownMessageNoBooksSQL = " AND (messages.ask_id IS NULL OR NOT EXISTS (SELECT 1 FROM asks a WHERE a.id = messages.ask_id AND a.kind = 'book'))"
 )

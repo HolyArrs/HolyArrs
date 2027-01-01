@@ -7,8 +7,10 @@ import (
 	"errors"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+	"strings"
 )
 
 // While the books switch is off the rows of books stay as they are and
@@ -120,6 +122,67 @@ func (h *Handlers) rowSQL(what string) string {
 		return q
 	}
 	return h.BookRows[what]
+}
+
+// BookFormInLibrary reports whether titleID already has a Version of format
+// and whether that Version has a present file in the Library.
+func BookFormInLibrary(ctx context.Context, db database.Querier, titleID int64, format string) (hasForm, ready bool, err error) {
+	var total, present int
+	err = db.QueryRowContext(ctx, `SELECT count(v.id),
+			count(CASE WHEN s.state IN ('in_library', 'better_wanted') AND (s.file_id IS NULL OR NOT EXISTS (SELECT 1 FROM files mf WHERE mf.id = s.file_id AND mf.state = 'missing')) THEN 1 END)
+		FROM versions v LEFT JOIN slots s ON s.version_id = v.id
+		WHERE v.title_id = ? AND v.book_format = ?`, titleID, format).Scan(&total, &present)
+	return total > 0, present > 0, err
+}
+
+// BookWantedSlotID returns the wanted Slot id of titleID for the given book form,
+// or 0 when none is wanted.
+func BookWantedSlotID(ctx context.Context, db database.Querier, titleID int64, format string) (int64, error) {
+	var id int64
+	err := db.QueryRowContext(ctx, `SELECT s.id
+		FROM slots s JOIN versions v ON v.id = s.version_id JOIN items i ON i.id = s.item_id
+		WHERE i.title_id = ? AND v.book_format = ? AND s.state = 'wanted'
+		ORDER BY v.is_main DESC, v.id LIMIT 1`, titleID, format).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return 0, nil
+	}
+	return id, err
+}
+
+// BookOnNeverAdd reports whether any of the book's ids are on the Never-add list.
+func BookOnNeverAdd(ctx context.Context, db database.Querier, ids []string) (bool, error) {
+	for _, id := range ids {
+		id = strings.TrimSpace(id)
+		if id == "" {
+			continue
+		}
+		var n int
+		if err := db.QueryRowContext(ctx, "SELECT count(*) FROM never_add WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?", id).Scan(&n); err != nil {
+			return false, err
+		}
+		if n > 0 {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+// AddBookNeverAddTx records a deleted book on the Never-add list if not already there.
+func AddBookNeverAddTx(ctx context.Context, tx *sql.Tx, t Title, by domain.Actor) error {
+	id := t.SourceIDs[BookIDKey]
+	if id == "" {
+		return nil
+	}
+	if on, err := BookOnNeverAdd(ctx, tx, []string{id}); err != nil || on {
+		return err
+	}
+	ids := map[string]string{BookIDKey: id}
+	for k, v := range t.SourceIDs {
+		ids[k] = v
+	}
+	n := NeverAdd{Kind: "book", SourceIDs: ids, Name: t.Name, Reason: "deleted from the Library"}
+	_, err := database.Insert(tx, "never_add", &n, by)
+	return err
 }
 
 // ofBook says whether the row what:id is of a book.

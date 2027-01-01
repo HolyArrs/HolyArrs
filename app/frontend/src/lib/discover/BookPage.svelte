@@ -18,9 +18,13 @@
 	import { ago, bytes } from '#lib/core/format.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import type { BookPageView, BookShelf, BookShelvesView } from '#lib/core/types-system.ts';
-	import type { LibraryFolder, PickRulesView, TitleView } from '#lib/core/types.ts';
+	import { session } from '#lib/core/session.svelte.ts';
+	import { toasts } from '#lib/core/toasts.svelte.ts';
+	import type { BookForm, BookPageView, BookShelf, BookShelvesView } from '#lib/core/types-system.ts';
+	import type { Ask, LibraryFolder, PickRulesView, TitleView } from '#lib/core/types.ts';
+	import { AskBookDialog, type AskBook } from '#lib/requests/index.ts';
 	import { bookHead, copyLength, outWords, readersOf, shelfLine, shelfMark } from './book-page.ts';
 	import { createOwnedTitle } from './title-owned.svelte.ts';
 	import { langName } from './title-words.ts';
@@ -111,6 +115,28 @@
 	const head = $derived(bookHead(o));
 	const rows = $derived(shelves ? ([['books.moreIn', shelves.series, bookset || undefined], ['books.moreBy', shelves.author, writers[0]?.href]] as [string, BookShelf | undefined, string | undefined][]).flatMap(([key, s, href]) => (s ? [{ key, href, title: t(key, { name: s.name }), books: s.books }] : [])) : []);
 	const back = $derived(backHref ?? to(crumbFor('book').path));
+	const mayAsk = $derived(!own.manage && session.can('ask') && !!o.ids?.holyarrs);
+	const ownedFormats = $derived<BookForm[]>([...new Set((page?.copies ?? []).map((c) => c.format))]);
+	const missingAskForm = $derived(mayAsk && (['ebook', 'audiobook'] as const).some((f) => !ownedFormats.includes(f) && !page?.asks?.[f]?.mine));
+	let askSheet: ReturnType<typeof AskBookDialog> | undefined = $state();
+	function openAsk() {
+		if (!o.ids?.holyarrs) return;
+		askSheet?.open({
+			id: `holyarrs:${o.ids.holyarrs}`,
+			name: o.name,
+			year: o.year,
+			lengthMs: copyLength(page, audio) || o.book?.length_ms,
+			owned: ownedFormats,
+			asks: page?.asks
+		});
+	}
+	function onAsked(_b: AskBook, r: { ask: Ask; joined: boolean }) {
+		if (r.ask.state === 'approved') toasts.push(t('books.ask.approved', { name: r.ask.name }), 'ok');
+		else if (r.joined) toasts.push(t('books.ask.joined', { name: r.ask.name }), 'ok');
+		else toasts.push(t('books.ask.sent', { name: r.ask.name }), 'ok');
+		void refreshInbox();
+		void loadPage();
+	}
 </script>
 
 <article class="tp" data-testid="title-detail">
@@ -127,6 +153,7 @@
 			{#if own.owned}
 				{@const s = own.ownState}
 				<ActionButton icon={s.kind === 'have' ? 'check' : s.kind === 'downloading' ? 'download' : 'library'} label={head?.title ?? s.label} caption={s.label} primary={s.kind !== 'have'} onclick={() => own.setTab('library')} data-testid="hero-library" />
+				{#if missingAskForm}<ActionButton icon="plus" label={t('requests.ask.title', { name: o.name })} caption={t('requests.ask.bare')} onclick={openAsk} data-testid="hero-ask-book" />{/if}
 				{#if own.moreMenu.length}<TitleInfoMenu titleId={o.id} askers={[]} items={own.moreMenu} label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} />{/if}
 			{/if}
 		{/snippet}
@@ -163,7 +190,7 @@
 		{#each rows as r (r.key)}
 			<Shelf title={r.title} href={r.href} item="clamp(128px, 12vw, 168px)" items={r.books} key={(b) => b.id}>
 				{#snippet card(b)}
-					<PosterCard title={b.name} href={b.title_id ? to(`/library/${b.title_id}`) : undefined} image={b.poster} subtitle={shelfLine(b)} owned={shelfMark(b)} />
+					<PosterCard title={b.name} href={b.title_id ? to(`/library/${b.title_id}`) : b.id ? to(`/title/book/${encodeURIComponent(b.id.replace(/^holyarrs:/, ''))}`) : undefined} image={b.poster} subtitle={shelfLine(b)} owned={shelfMark(b)} />
 				{/snippet}
 			</Shelf>
 		{/each}
@@ -184,6 +211,8 @@
 		</section>
 	{/if}
 </article>
+
+{#if mayAsk}<AskBookDialog bind:this={askSheet} onasked={onAsked} onrefused={() => void loadPage()} />{/if}
 
 <style>
 	.side { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px 48px; align-items: start; padding-bottom: 8px; }

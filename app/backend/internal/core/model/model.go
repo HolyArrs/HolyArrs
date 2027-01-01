@@ -386,7 +386,7 @@ const (
 // its Title from asked to approved (or turned down) to available.
 type Ask struct {
 	Meta
-	Kind         string     `db:"kind"` // movie, show, artist
+	Kind         string     `db:"kind"` // movie, show, artist, book
 	TMDBID       string     `db:"tmdb_id"`
 	Name         string     `db:"name"`
 	Year         *int       `db:"year"`
@@ -432,6 +432,8 @@ type Ask struct {
 	// LibraryFolderID is the Library folder chosen when asking (nil: the
 	// usual one); approving uses it unless the approver picks another.
 	LibraryFolderID *int64 `db:"library_folder_id"`
+	// BookFormat is the requested copy form for a book ask ("ebook" or "audiobook").
+	BookFormat string `db:"book_format"`
 }
 
 // Report states.

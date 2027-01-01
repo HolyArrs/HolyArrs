@@ -4,6 +4,7 @@ package parts
 func init() {
 	routeOwners["POST /api/v1/books"] = Of(Books)
 	routeOwners["GET /api/v1/books/lookup"] = Of(Books)
+	routeOwners["GET /api/v1/books/details/{id}"] = Of(Books)
 	routeOwners["GET /api/v1/books/authors/{id}"] = Of(Books)
 	routeOwners["GET /api/v1/books/series/{id}"] = Of(Books)
 	routeOwners["GET /api/v1/titles/{id}/book"] = Of(Books)

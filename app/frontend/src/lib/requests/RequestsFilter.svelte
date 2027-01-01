@@ -11,7 +11,7 @@
 	// The Filter button of the Requests page: Status for this tab, then Type. On phones it opens as a bottom sheet.
 	let { ctx, types, subs, hasSubs, subsTotal, filterCount, status, toneOf, setStatus, ms, open = $bindable(false), btn = $bindable() }: {
 		ctx: BoardCtx;
-		types: { k: 'all' | 'movie' | 'show' | 'artist'; label: string; icon: IconName }[];
+		types: { k: 'all' | 'movie' | 'show' | 'artist' | 'book'; label: string; icon: IconName }[];
 		subs: { word: string; key: string; count: number; tone: Life['tone'] }[];
 		hasSubs: boolean;
 		subsTotal: number;

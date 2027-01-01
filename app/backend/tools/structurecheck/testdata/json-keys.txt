@@ -297,6 +297,7 @@ audio_languages
 audio_only_include
 audio_tracks
 audio_unknown
+audiobook_pick_rules_id
 authToken
 auth_method
 auth_time
@@ -376,13 +377,16 @@ book_edition_id
 book_file_pattern
 book_folder_pattern
 book_format
+book_id
 book_illegal
+book_library_folder_id
 book_part_pattern
 book_rename_on_import
 book_series_folder_pattern
 book_series_folders
 books
 books_complete
+books_per_week
 boot
 border
 born
@@ -727,6 +731,7 @@ duration_ms
 each_limit
 early_release_grace_hours
 ebook_fmt
+ebook_pick_rules_id
 echoed
 edge
 edition

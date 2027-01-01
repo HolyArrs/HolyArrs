@@ -50,17 +50,17 @@
 
 	// Weekly ask limits, one per kind, from Request rules (absent when it is off).
 	const limitFields = $derived([
-		{ kind: 'movies', key: 'movies_per_week', label: t('settings.users.movieReq') },
-		{ kind: 'shows', key: 'shows_per_week', label: t('settings.users.showReq') },
-		{ kind: 'music', key: 'music_per_week', label: t('settings.users.musicReq') }
-	] as const);
+		{ kind: 'movies' as const, key: 'movies_per_week' as const, label: t('settings.users.movieReq') },
+		{ kind: 'shows' as const, key: 'shows_per_week' as const, label: t('settings.users.showReq') },
+		{ kind: 'music' as const, key: 'music_per_week' as const, label: t('settings.users.musicReq') },
+		...(!session.held('books') ? [{ kind: 'books' as const, key: 'books_per_week' as const, label: t('books.ask.booksReq') }] : [])
+	]);
 	let limits = $state<Record<number, LimitRow>>({});
-	// Every line of what people can ask for, and the edited person's own choice of them.
 	let qualityLines = $state<{ movie: QualityLine[]; show: QualityLine[] } | null>(null);
 	let editQualities = $state<PersonQualities>({ movie: null, show: null });
 	let editFolders = $state({ movie: 0, show: 0, music: 0 });
 	let defaultsPerWeek = $state<Partial<Record<LimitKind, number>>>({});
-	let editLimits = $state<Record<LimitKind, string>>({ movies: '', shows: '', music: '' });
+	let editLimits = $state<Partial<Record<LimitKind, string>>>({ movies: '', shows: '', music: '' });
 
 	function limitWords(l: LimitRow | undefined): string {
 		if (!l) return '';
@@ -175,7 +175,7 @@
 	function loadLimits() {
 		if (session.can('settings')) api
 			.get<AskSettings>('/settings/asks')
-			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week }))
+			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week, books: s.books_per_week }))
 			.catch(() => {});
 		return api
 			.get<{ limits: LimitRow[]; lines?: { movie: QualityLine[]; show: QualityLine[] } }>('/ask-limits')
@@ -293,11 +293,7 @@
 		editEmail = u.email ?? '';
 		emailError = '';
 		const l = limits[u.id];
-		editLimits = {
-			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
-			shows: l?.shows_per_week == null ? '' : String(l.shows_per_week),
-			music: l?.music_per_week == null ? '' : String(l.music_per_week)
-		};
+		editLimits = { movies: l?.movies_per_week == null ? '' : String(l.movies_per_week), shows: l?.shows_per_week == null ? '' : String(l.shows_per_week), music: l?.music_per_week == null ? '' : String(l.music_per_week), ...(!session.held('books') ? { books: l?.books_per_week == null ? '' : String(l.books_per_week) } : {}) };
 		const q = l?.qualities;
 		editQualities = { movie: q?.movie ?? null, show: q?.show ?? null, movie_both: !!q?.movie_both, show_both: !!q?.show_both };
 		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };

@@ -41,7 +41,7 @@
 	let tab = $state<AskTab>('waiting');
 	// Approvers see three tabs (Pending, Processing, Done); members keep the five.
 	let apTab = $state<ApproverTab>('pending');
-	let kind = $state<'all' | 'movie' | 'show' | 'artist'>('all');
+	let kind = $state<'all' | 'movie' | 'show' | 'artist' | 'book'>('all');
 	let limit = $state<AskLimit | null>(null);
 	// One line per kind whose part is on.
 	const onKinds = $derived(limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
@@ -540,7 +540,7 @@
 						<div class="ban-cap">
 							{#if fresh.has(a.id)}<span class="new-mark" data-testid="ask-new">{t('requests.board.new')}</span>{/if}
 							<h2 class="ban-t"><a href={to(askHref(a))}>{a.name}</a></h2>
-							<span class="ban-f">{#if qualityTag(a)}<span class="ap4k-tag" title={t('requests.board.qualityTitle', { quality: qualityTag(a) })}>{qualityTag(a)}</span>{/if}{#if a.kind === 'show'}<span data-testid="ask-kind">{t('requests.kind.show')}</span>{:else if a.kind === 'artist'}<span data-testid="ask-kind">{t('requests.kind.artist')}</span>{:else}{t('requests.kind.movie')}{/if}{#if a.year}{' · '}{a.year}{/if}</span>
+							<span class="ban-f">{#if qualityTag(a)}<span class="ap4k-tag" title={t('requests.board.qualityTitle', { quality: qualityTag(a) })}>{qualityTag(a)}</span>{/if}{#if a.kind === 'show'}<span data-testid="ask-kind">{t('requests.kind.show')}</span>{:else if a.kind === 'artist'}<span data-testid="ask-kind">{t('requests.kind.artist')}</span>{:else if a.kind === 'book'}<span data-testid="ask-kind">{t('books.sources.book')}</span>{:else}{t('requests.kind.movie')}{/if}{#if a.year}{' · '}{a.year}{/if}</span>
 						</div>
 					</div>
 					<div class="sheet-b">

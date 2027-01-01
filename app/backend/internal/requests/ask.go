@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
@@ -38,10 +39,12 @@ var (
 // already in the Library, or on a media server whose library counts as
 // owned (Server).
 type InLibraryError struct {
-	TitleID int64
-	Ready   bool // a file is there (for a show: every aired episode asked for)
-	Show    bool
-	Music   bool // an artist (every track of the albums asked for)
+	TitleID    int64
+	Ready      bool // a file is there (for a show: every aired episode asked for)
+	Show       bool
+	Music      bool // an artist (every track of the albums asked for)
+	Book       bool
+	BookFormat string // ebook or audiobook
 	// Server names the media server that already has it (TitleID may be 0).
 	Server string
 }
@@ -64,6 +67,19 @@ func (e *InLibraryError) Error() string {
 			return what + " already in the Library, ready to listen to"
 		}
 	}
+	if e.Book {
+		form := e.BookFormat
+		if form == "" {
+			form = "copy"
+		}
+		what = "this book's " + form + " is"
+		if e.Ready {
+			if e.BookFormat == "audiobook" {
+				return what + " already in the Library, ready to listen to"
+			}
+			return what + " already in the Library, ready to read"
+		}
+	}
 	if e.Ready {
 		return what + " already in the Library, ready to watch"
 	}
@@ -75,14 +91,15 @@ const (
 	KindMovies = "movies" // movie asks
 	KindShows  = "shows"  // show asks (one per ask, whatever its seasons)
 	KindMusic  = "music"  // artist and album asks (one per ask, whatever its albums)
+	KindBooks  = "books"  // book asks (one per form asked)
 )
 
 // Kinds lists the limit kinds in the order screens show them.
 var Kinds = []string{KindMovies, KindShows, KindMusic}
 
-// kindWord names asks of a kind: "movie", "shows", "music asks".
+// kindWord names asks of a kind: "movie", "shows", "music asks", "books".
 func kindWord(kind string, n int) string {
-	w := map[string]string{KindMovies: "movie", KindShows: "show", KindMusic: "music ask"}[kind]
+	w := map[string]string{KindMovies: "movie", KindShows: "show", KindMusic: "music ask", KindBooks: "book"}[kind]
 	if w == "" {
 		w = "movie"
 	}
@@ -238,6 +255,9 @@ func overLimit(p Person, kind, rating string) error {
 	if kind == "artist" {
 		return limitRefusal("This account cannot ask for music, because music has no age ratings.")
 	}
+	if kind == "book" {
+		return limitRefusal("This account cannot ask for adult books.")
+	}
 	return limitRefusal("This account can ask only for titles rated " + metadata.RatingUp(p.MaxRating) + ".")
 }
 
@@ -246,7 +266,7 @@ func partHidden(p Person, kind string) error {
 	if !(metadata.View{Hidden: p.Hidden}).Hides(kind) {
 		return nil
 	}
-	what := map[string]string{"movie": "movies", "show": "TV shows", "artist": "music"}[kind]
+	what := map[string]string{"movie": "movies", "show": "TV shows", "artist": "music", "book": "books"}[kind]
 	return limitRefusal("This account cannot ask for " + what + ".")
 }
 
@@ -283,10 +303,11 @@ type KindLimit struct {
 
 // Limit is a person's weekly limits, one per kind.
 type Limit struct {
-	NoLimit bool      `json:"no_limit"` // no limit applies at all (people who approve)
-	Movies  KindLimit `json:"movies"`
-	Shows   KindLimit `json:"shows"`
-	Music   KindLimit `json:"music"`
+	NoLimit bool       `json:"no_limit"` // no limit applies at all (people who approve)
+	Movies  KindLimit  `json:"movies"`
+	Shows   KindLimit  `json:"shows"`
+	Music   KindLimit  `json:"music"`
+	Books   *KindLimit `json:"books,omitempty"`
 }
 
 // Of gives the limit for one kind.
@@ -296,6 +317,11 @@ func (l Limit) Of(kind string) KindLimit {
 		return l.Shows
 	case KindMusic:
 		return l.Music
+	case KindBooks:
+		if l.Books != nil {
+			return *l.Books
+		}
+		return KindLimit{}
 	}
 	return l.Movies
 }
@@ -304,7 +330,12 @@ func (l Limit) Of(kind string) KindLimit {
 func (s *Service) LimitOf(ctx context.Context, p Person) (Limit, error) {
 	if p.NoLimit {
 		no := KindLimit{NoLimit: true}
-		return Limit{NoLimit: true, Movies: no, Shows: no, Music: no}, nil
+		l := Limit{NoLimit: true, Movies: no, Shows: no, Music: no}
+		if startup.FeatureOn(startup.Books) {
+			b := no
+			l.Books = &b
+		}
+		return l, nil
 	}
 	db := s.Store.Read()
 	var l Limit
@@ -315,8 +346,17 @@ func (s *Service) LimitOf(ctx context.Context, p Person) (Limit, error) {
 	if l.Shows, err = s.kindLimit(ctx, db, p, KindShows); err != nil {
 		return l, err
 	}
-	l.Music, err = s.kindLimit(ctx, db, p, KindMusic)
-	return l, err
+	if l.Music, err = s.kindLimit(ctx, db, p, KindMusic); err != nil {
+		return l, err
+	}
+	if startup.FeatureOn(startup.Books) {
+		b, err := s.kindLimit(ctx, db, p, KindBooks)
+		if err != nil {
+			return l, err
+		}
+		l.Books = &b
+	}
+	return l, nil
 }
 
 // checkLimit says whether p may make one more ask of this kind now: nil, or
@@ -367,8 +407,28 @@ func PersonLimits(ctx context.Context, db database.Querier, userID int64) (movie
 	return pick(m), pick(sh), pick(mu), nil
 }
 
+// PersonBookLimit reads one person's own weekly books limit; nil uses the default.
+func PersonBookLimit(ctx context.Context, db database.Querier, userID int64) (*int, error) {
+	var all, bk sql.NullInt64
+	err := db.QueryRowContext(ctx, personBookLimitSQL, userID).Scan(&all, &bk)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if !bk.Valid {
+		bk = all
+	}
+	if !bk.Valid {
+		return nil, nil
+	}
+	n := int(bk.Int64)
+	return &n, nil
+}
+
 // askKinds is the ask kind each limit kind counts.
-var askKinds = map[string]string{KindMovies: "movie", KindShows: "show", KindMusic: "artist"}
+var askKinds = map[string]string{KindMovies: "movie", KindShows: "show", KindMusic: "artist", KindBooks: "book"}
 
 func (s *Service) kindLimit(ctx context.Context, db querier, p Person, kind string) (KindLimit, error) {
 	if p.NoLimit {
@@ -379,12 +439,22 @@ func (s *Service) kindLimit(ctx context.Context, db querier, p Person, kind stri
 		return KindLimit{}, err
 	}
 	l := KindLimit{PerWeek: set.PerWeekOf(kind)}
-	movies, shows, music, err := PersonLimits(ctx, db, p.UserID)
-	if err != nil {
-		return l, err
-	}
-	if own := map[string]*int{KindMovies: movies, KindShows: shows, KindMusic: music}[kind]; own != nil {
-		l.PerWeek = *own
+	if kind == KindBooks {
+		bk, err := PersonBookLimit(ctx, db, p.UserID)
+		if err != nil {
+			return l, err
+		}
+		if bk != nil {
+			l.PerWeek = *bk
+		}
+	} else {
+		movies, shows, music, err := PersonLimits(ctx, db, p.UserID)
+		if err != nil {
+			return l, err
+		}
+		if own := map[string]*int{KindMovies: movies, KindShows: shows, KindMusic: music}[kind]; own != nil {
+			l.PerWeek = *own
+		}
 	}
 	now := s.now()
 	// Only the person's own asks count (counted = 1): joining someone

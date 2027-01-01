@@ -58,5 +58,6 @@
   "QualityRulesID": 7,
   "QualityExtra": true,
   "ViaPlugin": "s",
-  "LibraryFolderID": 7
+  "LibraryFolderID": 7,
+  "BookFormat": "s"
 }

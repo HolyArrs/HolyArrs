@@ -151,5 +151,21 @@
 	"books.sources.book": "Book",
 	"books.pr.alone": "Ebook and audiobook Pick rules each stand alone.",
 	"books.ask.ebookRules": "Ebook Pick rules",
-	"books.ask.audioRules": "Audiobook Pick rules"
+	"books.ask.audioRules": "Audiobook Pick rules",
+	"books.ask.getItAs": "Get it as",
+	"books.ask.pickMany": "Pick as many as you like",
+	"books.ask.inLibrary": "In library",
+	"books.ask.requested": "Requested",
+	"books.ask.approved": "Approved: {name}",
+	"books.ask.joined": "Added to request: {name}",
+	"books.ask.sent": "Requested: {name}",
+	"books.ask.blockedTitle": "Not available for this account",
+	"books.ask.blockedHint": "Adult books are hidden by this account's age-rating limit.",
+	"books.ask.booksReq": "Books",
+	"books.ask.booksReqHint": "Each form asked counts as one.",
+	"books.ask.bookFolder": "Books Library folder",
+	"books.ask.firstBook": "First books Library folder",
+	"books.ask.ebookQuality": "Ebook Pick rules",
+	"books.ask.audioQuality": "Audiobook Pick rules",
+	"books.bookNum": "book {n}"
 }

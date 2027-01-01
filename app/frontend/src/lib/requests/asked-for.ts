@@ -3,7 +3,12 @@ import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { Ask } from '../core/types.ts';
 
 /** What an ask is for; `total` adds "All 4 seasons" or "All 9 albums" when known. */
-export function askedFor(a: Pick<Ask, 'kind' | 'seasons' | 'albums'>, total: { seasons?: number; albums?: number } = {}): string {
+export function askedFor(a: Pick<Ask, 'kind' | 'seasons' | 'albums' | 'book_format'>, total: { seasons?: number; albums?: number } = {}): string {
+	if (a.kind === 'book') {
+		if (a.book_format === 'audiobook') return t('books.form.audiobook');
+		if (a.book_format === 'ebook') return t('books.form.ebook');
+		return '';
+	}
 	if (a.kind === 'show') {
 		const s = [...new Set(a.seasons ?? [])].sort((x, y) => x - y);
 		if (!s.length) return total.seasons ? t('requests.askedFor.allSeasonsN', { n: total.seasons }) : t('requests.askedFor.allSeasons');
