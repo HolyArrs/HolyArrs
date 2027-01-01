@@ -25,12 +25,14 @@ Press **Filters** (next to **Genres**) on **All**, **Movies** or **Shows**, pick
 | Filter | Choices |
 |---|---|
 | **Sort by** | **Popular**, **Top scored** or **Newest** |
-| **Where to watch** | **On my services**: only titles on the streaming services you picked in Trending on streaming |
+| **Where to watch** | Tick the streaming services you have (up to 20): only titles on them show. Use **On my services** to turn the filter off and on without losing your picks |
 | **Genres** | Tap once to show a genre, twice to hide it |
 | **Released** | From and to dates |
 | **TMDB score** | From and to, 0 to 10 |
 | **Original language** | Tap once to show a language (up to 5), twice to hide it |
 | **Country of origin** | Only titles from one country |
+
+The services are the ones TMDB lists for your country, which comes from your browser's language. Your picks are kept on this device, and also choose what **New on your services** shows.
 
 Each pick shows as a chip over the grid; press its **x** to take it away, or **Clear all** to get the rows back. The picks are kept in the address, so you can bookmark them. With several genres, a title must have all of them.
 
@@ -53,7 +55,7 @@ A new server with an empty Library still gets a full page: charts and popular ge
 
 | Row | Holds |
 |---|---|
-| **On your services** | Titles on the streaming services you pick in the row header, kept on this device |
+| **New on your services** | New titles on the streaming services you ticked under **Filters > Where to watch** |
 | **Finish the collection** | Movies missing from a collection you started |
 | **Returning soon** | Library shows with a new episode in the next 2 months |
 | **Browse by genre** | Genre cards, your household's top genres first |

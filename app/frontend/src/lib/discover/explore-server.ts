@@ -41,11 +41,11 @@ export interface HeadQuery {
 	tz?: string;
 }
 
-/** Services are sent so the server builds On your services for them; empty means none picked. */
+/** Services are sent so the server builds On your services for them; empty means all were taken away, left out means none were ever picked on this device. */
 export function headPath(q: HeadQuery): string {
 	const p = headParams(q);
-	if (q.services && q.region) {
-		p.set('services', q.services.join('|'));
+	if (q.region) {
+		if (q.services) p.set('services', q.services.join('|'));
 		p.set('region', q.region);
 	}
 	return `/explore/head?${p.toString()}`;

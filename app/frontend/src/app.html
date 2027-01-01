@@ -46,9 +46,9 @@
 							var head = new URLSearchParams({ type: type === 'movies' || type === 'shows' ? type : 'all' }), tz;
 							try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
 							if (tz) head.set('tz', tz);
-							var region = /^[A-Z]{2}$/.test(country()) ? country() : 'US', picked = [];
+							var region = /^[A-Z]{2}$/.test(country()) ? country() : 'US', picked = null;
 							try { var all = JSON.parse(saved('holyarrs.explore.services') || 'null'); if (all && Array.isArray(all[region])) picked = all[region].filter(function (x) { return typeof x === 'number' && x > 0 && x % 1 === 0; }); } catch (e) {}
-							head.set('services', picked.join('|'));
+							if (picked) head.set('services', picked.join('|'));
 							head.set('region', region);
 							asks.push('/explore/head?' + head);
 						}

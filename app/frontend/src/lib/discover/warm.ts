@@ -19,7 +19,7 @@ function firstPath(href: string): string | null {
 		const type = parseType(localStorage.getItem('holyarrs.explore.type'), true);
 		if (type === 'music') return null;
 		const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
-		return headPath({ type, services: readServices(region, localStorage.getItem(SERVICES_KEY)) ?? [], region, tz });
+		return headPath({ type, services: readServices(region, localStorage.getItem(SERVICES_KEY)) ?? undefined, region, tz });
 	} catch {
 		return null;
 	}

@@ -7,9 +7,10 @@
 
 	import type { CatalogFilter } from './catalog.ts';
 	import type { Genre } from './genres.ts';
+	import type { ServicePicks } from './explore-services.ts';
 
 	/** What the button needs of a catalog: Explore's, or Search's filters in the same shape. */
-	type CatalogLike = { on: boolean; filter: CatalogFilter; picked: CatalogFilter; genres: Genre[]; type: string; services: { ids: unknown[] }; set: (f: CatalogFilter) => void };
+	type CatalogLike = { on: boolean; filter: CatalogFilter; picked: CatalogFilter; genres: Genre[]; type: string; services: Partial<ServicePicks>; set: (f: CatalogFilter) => void };
 	let { catalog, musicGenres = [], sections, lean = false, count: given }: { catalog: CatalogLike; /** Only these sections in the panel (default all). */ sections?: string[]; /** Search's own options only: no sort, status, no-score or votes. */ lean?: boolean; /** The count to show, when the catalog's own would be wrong. */ count?: number; musicGenres?: { key: string; name: string; href: string; art: string; images?: string[]; hue: number }[] } = $props();
 	let open = $state(false);
 	/** How many filters are on (0 when none). */
@@ -23,7 +24,7 @@
 </script>
 
 <button class="trigger filter-btn" class:on={count > 0} type="button" aria-haspopup="dialog" onclick={() => (open = true)}><Icon name="sliders" size={16} /><span class="word">{t('discover.catalog.filters')}</span>{#if count > 0}<span class="cnt">{count}</span>{/if}</button>
-<CatalogFilters bind:open value={catalog.picked} genres={catalog.genres} type={catalog.type} services={catalog.services.ids.length} {musicGenres} {sections} {lean} onapply={catalog.set} />
+<CatalogFilters bind:open value={catalog.picked} genres={catalog.genres} type={catalog.type} services={catalog.services.save ? (catalog.services as ServicePicks) : undefined} {musicGenres} {sections} {lean} onapply={catalog.set} />
 
 <style>
 	/* An icon segment: same height and corner as the tabs beside it; the word is for screen readers. */

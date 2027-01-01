@@ -952,6 +952,10 @@
 	"discover.catalog.searchCountries": "Search countries",
 	"discover.catalog.noLanguage": "No language matches",
 	"discover.catalog.noCountry": "No country matches",
+	"discover.catalog.servicesHint": "Pick the streaming services you have. They are kept on this device.",
+	"discover.catalog.servicesFailed": "Could not load the streaming services.",
+	"discover.catalog.searchServices": "Search services",
+	"discover.catalog.noService": "No service matches",
 	"discover.calendar.dateInView": "{n} date in view",
 	"discover.calendar.datesInView": "{n} dates in view"
 }

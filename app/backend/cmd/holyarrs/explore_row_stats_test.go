@@ -118,3 +118,33 @@ func TestExploreHeadDoesNotWaitForAWrite(t *testing.T) {
 	}
 	wait(before)
 }
+
+// A device where nothing was picked says only its country, and leaves the
+// services picked on another device alone.
+func TestExploreHeadKeepsServicesPickedElsewhere(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "")
+	a, s, _ := exploreRig(t)
+	srv := httptest.NewServer(a.Handler())
+	defer srv.Close()
+	for _, c := range []struct{ sent, services, region string }{
+		{"&region=FR", "", "FR"},
+		{"&region=DE", "", "DE"},
+		{"&services=8|9&region=US", "8|9", "US"},
+		{"&region=FR", "8|9", "US"},
+		{"", "8|9", "US"},
+		{"&services=&region=FR", "", "FR"},
+	} {
+		resp, err := http.Get(srv.URL + "/api/v1/explore/head?type=all" + c.sent)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		var services, region string
+		if err := s.Read().QueryRow("SELECT services, region FROM explore_prefs WHERE member_id = 1").Scan(&services, &region); err != nil {
+			t.Fatal(err)
+		}
+		if resp.StatusCode != http.StatusOK || services != c.services || region != c.region {
+			t.Errorf("%q: HTTP %d, kept %q %q, want %q %q", c.sent, resp.StatusCode, services, region, c.services, c.region)
+		}
+	}
+}

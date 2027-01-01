@@ -213,7 +213,7 @@
 	const genreView = createExploreGenre(genreViewCtx);
 	const catalog = createCatalog({
 		get type() { return type; },
-		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region }; },
+		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region, all: servicesView.services, state: servicesView.state, load: () => void servicesView.loadServices(), save: saveServices }; },
 		here,
 		changed: () => { settleCancel?.(); back = null; scrollTo({ top: 0, behavior: 'instant' }); }
 	});
@@ -281,14 +281,17 @@
 	const taken = $derived([...heroCards.map(cardIdentity), ...servicesShown]);
 	// New on your services: one row from New & Popular's kept lists, right after Trending on streaming, leaving out what the hero and that row show (hidden under 6).
 	let newServices = $state<(ExploreRow & { wide: boolean; type: string }) | null>(null);
-	let newFor = '';
+	let newFor = $state('');
+	let newAsk = 0;
 	$effect(() => {
 		const t = type;
 		if (!headLoaded || t === 'music' || newFor === t) return;
 		newFor = t;
+		// Other services can be picked while an answer is on its way.
+		const n = ++newAsk;
 		newServices = null;
-		api.get<NewServicesAnswer>(newServicesPath(t), gone.signal).then(
-			(a) => newFor === t && (newServices = serverRow(a.row)),
+		api.get<NewServicesAnswer>(newServicesPath(t, servicesView.picked ?? []), gone.signal).then(
+			(a) => n === newAsk && (newServices = serverRow(a.row)),
 			() => {}
 		);
 	});
@@ -321,7 +324,7 @@
 			return undefined;
 		}
 	})();
-	const query = () => ({ type, services: servicesView.picked ?? [], region: servicesView.region, tz: viewerZone });
+	const query = () => ({ type, services: servicesView.picked ?? undefined, region: servicesView.region, tz: viewerZone });
 
 	let headAsk = 0;
 	/** The head rows' order as first shown for this query; a rebuilt pool never moves them. */
@@ -469,6 +472,11 @@
 		},
 	};
 	const servicesView = createExploreServices(servicesViewCtx);
+	/** The rows under the filter are built from the services too: read them again. */
+	function saveServices(ids: number[]) {
+		servicesView.savePicked(ids);
+		void loadHead().then(() => (newFor = ''));
+	}
 	const gone = new AbortController();
 	onMount(() => {
 		const current = here();

@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The catalog's filter window: a rail of sections on the left (tabs on a phone), one section at a time on the right. Picks are a draft until Show results.
+	import { untrack } from 'svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
@@ -11,15 +12,28 @@
 	import { countryName, langName } from './title-words.ts';
 	import { genreTilesFor, loadBrowseArt } from './genre-art.svelte.ts';
 	import type { Genre } from './genres.ts';
+	import { proxied } from '#lib/core/tmdb-image.ts';
+	import { pickerServices, SERVICES_MAX, type ServicePicks } from './explore-services.ts';
 
-	let { open = $bindable(false), value, genres, type = 'all', services = 0, musicGenres = [], sections, lean = false, onapply }: { open?: boolean; value: CatalogFilter; genres: Genre[]; type?: string; services?: number; /** Music: its genre tiles; a pick opens that genre's page. */ musicGenres?: { key: string; name: string; href: string; art: string; images?: string[]; hue: number }[]; /** Only these sections (default all). */ sections?: string[]; /** Search's own options only: no sort, status, no-score toggle or votes. */ lean?: boolean; onapply: (f: CatalogFilter) => void } = $props();
+	let { open = $bindable(false), value, genres, type = 'all', services, musicGenres = [], sections, lean = false, onapply }: { open?: boolean; value: CatalogFilter; genres: Genre[]; type?: string; /** Where to watch shows only on a page that gives these. */ services?: ServicePicks; /** Music: its genre tiles; a pick opens that genre's page. */ musicGenres?: { key: string; name: string; href: string; art: string; images?: string[]; hue: number }[]; /** Only these sections (default all). */ sections?: string[]; /** Search's own options only: no sort, status, no-score toggle or votes. */ lean?: boolean; onapply: (f: CatalogFilter) => void } = $props();
 	const music = $derived(type === 'music');
 
 	type Section = 'sort' | 'where' | 'genres' | 'released' | 'score' | 'language';
 	let draft = $state<CatalogFilter>(emptyFilter());
 	let section = $state<Section>('genres');
+	/** The services picked in this window, kept with Show results. */
+	let mine = $state<number[]>([]);
+	/** Every service that was on in this window: one switched off stays in the list, to switch on again. */
+	let seen = $state<number[]>([]);
 	$effect(() => {
-		if (open) draft = structuredClone($state.snapshot(value));
+		if (!open) return;
+		// Only opening starts over: the list of services can still arrive while picks are made.
+		const saved = untrack(() => [...(services?.ids ?? [])]);
+		mine = saved;
+		seen = saved;
+		const picked = structuredClone($state.snapshot(value));
+		// An address can ask for services nobody picked on this device.
+		draft = { ...picked, mine: picked.mine && saved.length > 0 };
 	});
 	// The genre pictures: Movies' for All and Movies, TV's for Shows (read once, then kept).
 	const artType = $derived(type === 'shows' ? 'shows' : 'movies');
@@ -90,6 +104,17 @@
 	}
 	const langRows = $derived(listFor(langs.map((l) => ({ ...l, native: native(l.code) })), [...draft.lang, ...draft.nolang], COMMON_LANG, langQ, (l) => `${l.name} ${l.native} ${l.code}`));
 	const countryRows = $derived(listFor(countries, draft.origin ? [draft.origin] : [], COMMON_COUNTRY, countryQ, (c) => `${c.name} ${c.code}`));
+	// Where to watch: the best known services and the picked ones; a search looks through them all.
+	let serviceQ = $state('');
+	const serviceRows = $derived(serviceQ.trim() ? (services?.all ?? []).filter((s) => fold(s.name).includes(fold(serviceQ.trim()))) : pickerServices(services?.all ?? [], seen));
+	const whereNote = $derived(draft.mine ? (mine.length ? t('discover.catalog.nOn', { n: mine.length }) : t('discover.catalog.onMyServices')) : '');
+	/** Picking a service turns the filter on; without any left there is nothing to filter by. */
+	function service(id: number) {
+		const on = mine.includes(id);
+		mine = on ? mine.filter((x) => x !== id) : [...mine, id];
+		if (!on) seen = [...seen, id];
+		draft.mine = on ? draft.mine && mine.length > 0 : true;
+	}
 	const quick = [0, 5, 6, 7, 8, 9];
 	const VOTE_STEPS = [0, 100, 500, 1000, 10000];
 	const voteAt = $derived(Math.max(0, VOTE_STEPS.findLastIndex((n) => n <= draft.votes)));
@@ -117,6 +142,11 @@
 		onapply(f);
 	}
 
+	function show() {
+		if (services && String(mine) !== String(services.ids)) services.save($state.snapshot(mine));
+		apply($state.snapshot(draft));
+	}
+
 	const sortName = $derived(sorts.find((s) => s.value === draft.sort)?.label ?? '');
 	// The line around the sort's name, which stands out in it.
 	const showing = $derived(t('discover.catalog.showingFirst', { sort: '\n' }).split('\n'));
@@ -129,7 +159,7 @@
 	const rail = $derived(
 		music ? ([{ id: 'genres', icon: 'list', label: t('discover.explore.genres'), note: '', on: false }] as { id: Section; icon: IconName; label: string; note: string; on: boolean }[]) : [
 			{ id: 'sort', icon: 'sliders', label: t('mediafiles.sortFilter.sort'), note: sortName, on: draft.sort !== 'popular' },
-			...(services > 0 ? [{ id: 'where', icon: 'tv', label: t('discover.catalog.whereToWatch'), note: draft.mine ? t('discover.catalog.onMyServices') : '', on: draft.mine }] : []),
+			...(services ? [{ id: 'where', icon: 'tv', label: t('discover.catalog.whereToWatch'), note: whereNote, on: draft.mine }] : []),
 			{ id: 'genres', icon: 'list', label: t('discover.explore.genres'), note: genreNote, on: !!genreNote },
 			{ id: 'released', icon: 'calendar', label: t('discover.catalog.released'), note: releasedNote, on: !!releasedNote },
 			{ id: 'score', icon: 'star', label: t('mediafiles.sort.score'), note: scoreRail, on: scoreOn },
@@ -182,8 +212,35 @@
 					</div>
 					<p class="pv">{showing[0]}<strong>{sortName.toLocaleLowerCase(appLocale())}</strong>{showing[1]}</p>
 				{:else if section === 'where'}
-					<h3>{t('discover.catalog.whereToWatch')}</h3>
-					<div class="chips"><Chip icon="tv" label={t('discover.catalog.onMyServices')} selected={draft.mine} onclick={() => (draft.mine = !draft.mine)} /></div>
+					<div class="lg" data-testid="catalog-where">
+						<div class="ph"><h3>{t('discover.catalog.whereToWatch')}</h3>{#if services}<em>{countryName(services.region)}</em>{/if}</div>
+						{#if services?.state === 'failed'}
+							<p class="hint" role="alert">{t('discover.catalog.servicesFailed')}</p>
+							<div><Button variant="plain" onclick={() => services.load()}>{t('ui.loadError.tryAgain')}</Button></div>
+						{:else if services?.state === 'loading'}
+							<p class="hint">{t('settings.requests.streamingLoading')}</p>
+						{:else if !services?.all.length}
+							<p class="hint">{t('settings.requests.streamingNone')}</p>
+						{:else}
+							<!-- Always there, so the list does not move under the finger at the first pick. -->
+							<div class="tg">
+								<div>{t('discover.catalog.onMyServices')}<em>{t('discover.catalog.servicesHint')}</em></div>
+								<button type="button" class="sw" class:on={draft.mine} role="switch" aria-checked={draft.mine} aria-label={t('discover.catalog.onMyServices')} disabled={!mine.length} onclick={() => (draft.mine = !draft.mine)}></button>
+							</div>
+							<label class="se"><Icon name="search" size={16} /><input type="search" placeholder={t('discover.catalog.searchServices')} aria-label={t('discover.catalog.searchServices')} autocomplete="off" bind:value={serviceQ} /></label>
+							<div class="ls svs">
+								{#each serviceRows as s (s.id)}
+									{@const on = mine.includes(s.id)}
+									{@const logo = proxied(s.logo)}
+									<button type="button" class="rw" class:on aria-pressed={on} disabled={!on && mine.length >= SERVICES_MAX} onclick={() => service(s.id)}>
+										{#if logo}<img src={logo} alt="" width="24" height="24" loading="lazy" />{:else}<Icon name="tv" size={18} />{/if}
+										<span class="nm">{s.name}</span>
+										<span class="ck" class:on aria-hidden="true">{#if on}<Icon name="check" size={14} />{/if}</span>
+									</button>
+								{:else}<p class="none">{t('discover.catalog.noService')}</p>{/each}
+							</div>
+						{/if}
+					</div>
 				{:else if section === 'genres'}
 					<h3>{t('discover.explore.genres')}</h3>
 					{#if music}
@@ -281,7 +338,7 @@
 		{#if !music}
 		<div class="foot">
 			<Button variant="plain" onclick={() => apply(emptyFilter())}>{t('discover.catalog.clearAll')}</Button>
-			<Button variant="primary" onclick={() => apply($state.snapshot(draft))}>{t('discover.catalog.showResults')}</Button>
+			<Button variant="primary" onclick={show}>{t('discover.catalog.showResults')}</Button>
 		</div>
 		{/if}
 	{/snippet}
@@ -357,6 +414,10 @@
 	.ck.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 	.ck.x { color: var(--text-2); }
 	@media (hover: hover) { .rw:not(.on):hover { background: color-mix(in srgb, var(--text) 5%, transparent); } }
+	.svs { max-height: 270px; }
+	@media (pointer: coarse) { .svs .rw { height: 44px; } }
+	.rw img { flex: none; border-radius: 6px; }
+	.rw:disabled, .sw:disabled { opacity: .5; cursor: default; }
 	.none { margin: 0; padding: 12px; font: var(--t-footnote); color: var(--text-muted); }
 	label { display: flex; flex-direction: column; gap: 6px; font: var(--t-footnote); color: var(--text-2); min-width: 0; }
 	input { min-width: 0; width: 100%; }

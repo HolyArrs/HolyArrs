@@ -5,6 +5,7 @@ import { GENRES } from './genres.ts';
 import { emptyFilter, filtering, parseFilter, writeFilter, type CatalogFilter } from './catalog.ts';
 import type { ExploreType } from './explore-type.ts';
 import type { Genre } from './genres.ts';
+import type { ServicePicks } from './explore-services.ts';
 
 export interface CatalogCtx {
 	readonly type: ExploreType;
@@ -12,25 +13,27 @@ export interface CatalogCtx {
 	here: () => Pick<URL, 'href'> & { searchParams: Pick<URLSearchParams, 'get'> };
 	/** The genre page that is open, if any: filtering from it starts from its genre. */
 	readonly genre: Genre | null;
-	/** The streaming services this person picked, and their region. */
-	readonly services: { ids: number[]; region: string };
+	/** The streaming services this person picked, and their region. A page where they can be picked gives the rest of ServicePicks. */
+	readonly services: Pick<ServicePicks, 'ids' | 'region'> & Partial<ServicePicks>;
 	/** Called once a filter change is in the address, to start at the top. */
 	changed: () => void;
 }
 
 export function createCatalog(ctx: CatalogCtx) {
 	let filter = $state<CatalogFilter>(parseFilter(ctx.here().searchParams));
-	const on = $derived(ctx.type !== 'music' && filtering(filter));
+	// An address can ask for services nobody picked on this device: that filters nothing.
+	const used = $derived(ctx.services.ids.length ? filter : { ...filter, mine: false });
+	const on = $derived(ctx.type !== 'music' && filtering(used));
 	/** The genres a filter can name: a tab's own, movie genres under All. */
 	const genres = $derived(ctx.type === 'shows' ? GENRES.show : GENRES.movie);
-	const picked = $derived(ctx.genre && !filtering(filter) ? { ...emptyFilter(), with: [String(ctx.genre.id)] } : filter);
+	const picked = $derived(ctx.genre && !filtering(used) ? { ...emptyFilter(), with: [String(ctx.genre.id)] } : used);
 
 	return {
 		get type() {
 			return ctx.type;
 		},
 		get filter() {
-			return filter;
+			return used;
 		},
 		get on() {
 			return on;

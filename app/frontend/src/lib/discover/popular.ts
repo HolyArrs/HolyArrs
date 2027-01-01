@@ -51,8 +51,9 @@ export function newPath(t: NewType, page: number): string {
 	return `/explore/new?type=${t}&page=${page}`;
 }
 
-export function newServicesPath(t: string): string {
-	return `/explore/new/services?type=${t === 'movies' || t === 'shows' ? t : 'all'}`;
+export function newServicesPath(t: string, services: number[] = []): string {
+	// The server knows the services already; they are here so a browser that kept the answer for other picks asks again.
+	return `/explore/new/services?type=${t === 'movies' || t === 'shows' ? t : 'all'}${services.length ? `&services=${services.join('%7C')}` : ''}`;
 }
 
 /** The server's name for a chip row (services, hot_shows, hot_movies). */

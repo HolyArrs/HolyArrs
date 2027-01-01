@@ -29,6 +29,7 @@ describe('paths and helpers', () => {
 	it('builds paths and reads the type', () => {
 		expect(newPath('shows', 2)).toBe('/explore/new?type=shows&page=2');
 		expect(newServicesPath('music')).toBe('/explore/new/services?type=all');
+		expect(newServicesPath('shows', [8, 9])).toBe('/explore/new/services?type=shows&services=8%7C9');
 		expect(newHref('movies')).toBe('/popular?type=movies');
 		expect(newHref('music')).toBe('/popular');
 		expect(parseNewType('x')).toBe('all');

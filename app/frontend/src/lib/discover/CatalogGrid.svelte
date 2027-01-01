@@ -113,7 +113,7 @@
 		const f = filter;
 		const none = emptyFilter();
 		const out: { key: string; label: string; excluded?: boolean; next: CatalogFilter }[] = [];
-		if (f.mine) out.push({ key: 'mine', label: t('discover.catalog.onMyServices'), next: { ...f, mine: false } });
+		if (f.mine && services.ids.length) out.push({ key: 'mine', label: t('discover.catalog.onMyServices'), next: { ...f, mine: false } });
 		if (f.sort !== 'popular') out.push({ key: 'sort', label: f.sort === 'score' ? t('discover.catalog.topScored') : t('discover.catalog.newest'), next: { ...f, sort: none.sort } });
 		for (const id of f.with) out.push({ key: `g${id}`, label: genreName(id), next: { ...f, with: without(f.with, id) } });
 		for (const id of f.without) out.push({ key: `x${id}`, label: genreName(id), excluded: true, next: { ...f, without: without(f.without, id) } });

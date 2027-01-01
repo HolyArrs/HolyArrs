@@ -1,7 +1,7 @@
 import { cardAction, cardTmdb, discoverCard, liveCard, tmdbArtName, quality } from '#lib/ui/title-cards.ts';
 import { enoughCards, genreCardHref, genreRowAfter } from './explore-type.ts';
 import { comingSoon, genreRows, keepFull, markTransitions, missingEpisodes, overlap, recentlyAdded, score, type Facets } from './explore-rows.ts';
-import { pickerServices, readServices, serviceRegion } from './explore-services.ts';
+import { pickerServices, readServices, serviceRegion, writeServices } from './explore-services.ts';
 import { describe, expect, it } from 'vitest';
 import type { Ask, CalendarEntry, SlotView, TitleView } from '../core/types.ts';
 
@@ -205,6 +205,13 @@ describe('on your services', () => {
 	it('offers the top six, plus a picked one that fell out', () => {
 		expect(pickerServices(all, []).map((s) => s.id)).toEqual([8, 9, 337, 1899, 350, 15]);
 		expect(pickerServices(all, [99]).map((s) => s.id)).toEqual([8, 9, 337, 1899, 350, 15, 99]);
+	});
+	it('keeps the picked services of one region without touching the others', () => {
+		const saved = writeServices('FR', [8, 119], JSON.stringify({ US: [9], FR: [337] }));
+		expect(readServices('FR', saved)).toEqual([8, 119]);
+		expect(readServices('US', saved)).toEqual([9]);
+		expect(readServices('FR', writeServices('FR', [], saved))).toEqual([]);
+		for (const bad of [null, 'not json', '[1]', '7']) expect(JSON.parse(writeServices('FR', [8], bad))).toEqual({ FR: [8] });
 	});
 	it('toggles and remembers per region', () => {
 		expect(readServices('US', null)).toBeNull();

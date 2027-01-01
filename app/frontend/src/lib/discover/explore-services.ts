@@ -81,6 +81,33 @@ export function readServices(region: string, raw: string | null): number[] | nul
 	}
 }
 
+/** The most services a person can pick: the server takes no more in one ask. */
+export const SERVICES_MAX = 20;
+
+/** The saved choice with this region's picks replaced; other regions keep theirs. */
+export function writeServices(region: string, ids: number[], raw: string | null): string {
+	let all: Record<string, unknown> = {};
+	try {
+		const v = JSON.parse(raw ?? 'null');
+		if (v && typeof v === 'object' && !Array.isArray(v)) all = v;
+	} catch {
+		/* Unreadable: start over. */
+	}
+	return JSON.stringify({ ...all, [region]: ids });
+}
+
+/** What the filter window needs to let a person pick their services. */
+export interface ServicePicks {
+	/** The picked ids, in the order they were picked. */
+	ids: number[];
+	region: string;
+	/** Every service of the region. */
+	all: WatchService[];
+	state: 'loading' | 'ready' | 'failed';
+	load: () => void;
+	save: (ids: number[]) => void;
+}
+
 /** GET /explore/top for one chip. */
 export function topPath(q: TopQuery): string {
 	const p = new URLSearchParams({ type: q.type === 'music' ? 'all' : q.type, chip: String(q.chip), region: q.region });

@@ -57,9 +57,11 @@ describe('app.html boot requests', () => {
 	it("asks Explore's head with the saved services, as headPath does", () => {
 		const stored = { 'holyarrs.explore.services': JSON.stringify({ DE: [8, 9, -1, 'x'] }) };
 		const region = serviceRegion('DE');
-		const want = headPath({ type: 'shows', services: readServices(region, stored['holyarrs.explore.services']) ?? [], region, tz: 'Europe/Berlin' });
+		const want = headPath({ type: 'shows', services: readServices(region, stored['holyarrs.explore.services']) ?? undefined, region, tz: 'Europe/Berlin' });
 		expect(boot({ url: '/explore?type=shows', stored, langs: ['de-DE'] }).asked).toEqual(['/api/v1/auth/me', '/api/v1' + want]);
-		expect(boot({ url: '/explore', langs: ['en'] }).asked[1]).toBe('/api/v1' + headPath({ type: 'all', services: [], region: 'US', tz: 'Europe/Berlin' }));
+		expect(boot({ url: '/explore', langs: ['en'] }).asked[1]).toBe('/api/v1' + headPath({ type: 'all', region: 'US', tz: 'Europe/Berlin' }));
+		const none = { 'holyarrs.explore.services': JSON.stringify({ US: [] }) };
+		expect(boot({ url: '/explore', stored: none }).asked[1]).toBe('/api/v1' + headPath({ type: 'all', services: [], region: 'US', tz: 'Europe/Berlin' }));
 	});
 
 	it('asks the music rows on Explore Music, from the address or the saved type', async () => {
