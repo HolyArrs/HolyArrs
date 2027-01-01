@@ -269,7 +269,7 @@ func HeldSlotDue(ctx context.Context, q database.Querier, now time.Time) (bool, 
 	var due bool
 	err := q.QueryRowContext(ctx, `SELECT EXISTS (
 		SELECT 1 FROM slots WHERE state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ?
-		AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles WHERE `+ShownTitlesSQL("")+`)))`,
+		AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE `+ShownTitlesSQL("t")+`)))`,
 		database.FormatTime(now)).Scan(&due)
 	return due, err
 }
@@ -278,14 +278,14 @@ func HeldSlotDue(ctx context.Context, q database.Querier, now time.Time) (bool, 
 // longest waiting first.
 func HeldSlotsDue(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
-		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles WHERE "+ShownTitlesSQL("")+")) ORDER BY next_try_at, id", database.FormatTime(now))
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE "+ShownTitlesSQL("t")+")) ORDER BY next_try_at, id", database.FormatTime(now))
 }
 
 // HeldSlotsWaiting lists the Slots that hold a Release on a timed wait that
 // is not over yet.
 func HeldSlotsWaiting(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
-		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles WHERE "+ShownTitlesSQL("")+")) ORDER BY id", database.FormatTime(now))
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? AND item_id IN (SELECT id FROM items WHERE title_id IN (SELECT id FROM titles t WHERE "+ShownTitlesSQL("t")+")) ORDER BY id", database.FormatTime(now))
 }
 
 // SlotHasFileTx says whether a Slot has a file in place.
