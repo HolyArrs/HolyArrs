@@ -57,7 +57,7 @@
 		<li>
 			<button type="button" aria-haspopup="dialog" onclick={() => show(f)} data-testid="missing-title">
 				<span class="art" style="--poster-ratio: 2 / 3"><Poster src={art.get(f[0].title_id)} name={missingName(f[0])} /></span>
-				<span class="tx"><span class="nm">{f[0].title}</span>{#if missingCode(f[0])}{' '}<span class="code">{missingCode(f[0])}</span>{/if}</span>
+				<span class="tx"><span class="nm" dir="auto">{f[0].title}</span>{#if missingCode(f[0])}{' '}<span class="code">{missingCode(f[0])}</span>{/if}</span>
 			</button>
 		</li>
 	{/each}
@@ -87,13 +87,13 @@
 	/* Every row is built the same: artwork and one line, the episode at its end. Only larger text set in the browser makes it grow. */
 	button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: start; cursor: pointer; }
 	button:active { background: color-mix(in srgb, var(--text) 5%, transparent); }
-	button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; }
+	button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: -2px; box-shadow: none; }
 	.tp-sheet > li + li { background: linear-gradient(var(--line), var(--line)) no-repeat top / calc(100% - 28px) 1px; }
 	.art { flex: none; width: 32px; border-radius: calc(5px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 	/* The size follows the phone's width, so a name of some 48 letters fits on its line; the card shows a longer one whole. */
 	.tx { display: flex; flex: 1; align-items: baseline; gap: 10px; min-width: 0; font: 600 clamp(11px, 3.1vw, 13px)/1.3 var(--font-ui); letter-spacing: -0.01em; }
-	.nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.code { flex: none; color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+	.nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.code { flex: none; margin-inline-start: auto; color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 	.mc { display: flex; align-items: flex-start; gap: 18px; }
 	.big { flex: none; width: 104px; border-radius: calc(10px * var(--radius-scale, 1)); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
