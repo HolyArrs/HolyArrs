@@ -234,3 +234,37 @@ func TestJudgeBookAdversarialEdgeCases(t *testing.T) {
 		t.Errorf("unknown narrator passed automatically when narration was picked: %+v", vNoNarr)
 	}
 }
+
+func TestJudgeBookPickedEditionLanguage(t *testing.T) {
+	ebookRules := EbookFirst()
+	seeders := 10
+	judgeOne := func(name string, target BookTarget) Verdict {
+		p := releasename.Parse(name, releasename.Hints{Size: 2_000_000, Book: true, BookFormat: BookEbook})
+		rf := ReleaseFacts{Name: name, Parse: p, Size: 2_000_000, Protocol: "torrent", Seeders: &seeders}
+		m, reasons := MatchBook(&rf, target)
+		return Judge(rf, SlotSet{Match: m, SlotIDs: []int64{10}, Out: true, MatchReasons: reasons}, ebookRules)
+	}
+
+	germanBook := TitleRef{ID: 50, Name: "Die Salzlaterne", Aliases: []string{"The Salt Lantern"}, Year: 2015, Kind: "book", OriginalLanguage: "de"}
+	edEN := BookEdition{ID: 51, Format: BookEbook, Name: "The Salt Lantern", Language: "en-US"}
+	edDE := BookEdition{ID: 52, Format: BookEbook, Name: "Die Salzlaterne", Language: "de"}
+	authors := []string{"Mara Ellwood"}
+
+	// With the English edition picked on a German-original book: English passes, German is refused.
+	pickedEN := BookTarget{Title: germanBook, Format: BookEbook, Authors: authors, Picked: &edEN, Editions: []BookEdition{edDE, edEN}}
+	if v := judgeOne("Mara Ellwood - The Salt Lantern [ENG / EPUB]", pickedEN); !v.Passed {
+		t.Errorf("English release refused for picked English edition: %+v", v.Reasons)
+	}
+	if v := judgeOne("Mara Ellwood - Die Salzlaterne (German) [EPUB]", pickedEN); v.Passed {
+		t.Errorf("German release passed when English edition was picked: %+v", v.Reasons)
+	}
+
+	// Without a picked edition, the book's original language (German) decides.
+	anyEd := BookTarget{Title: germanBook, Format: BookEbook, Authors: authors, Editions: []BookEdition{edDE, edEN}}
+	if v := judgeOne("Mara Ellwood - Die Salzlaterne (German) [EPUB]", anyEd); !v.Passed {
+		t.Errorf("German release refused for German-original book with no edition picked: %+v", v.Reasons)
+	}
+	if v := judgeOne("Mara Ellwood - The Salt Lantern [ENG / EPUB]", anyEd); v.Passed {
+		t.Errorf("English release passed for German-original book with no edition picked: %+v", v.Reasons)
+	}
+}

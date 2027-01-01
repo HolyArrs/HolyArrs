@@ -180,6 +180,19 @@ func MatchBook(rel *ReleaseFacts, target BookTarget) (Match, []Reason) {
 			}
 		}
 	}
+	// When a specific edition is picked, its language (and title, if localized)
+	// decides what matches instead of the book's original language.
+	titleRef := target.Title
+	if target.Picked != nil {
+		if lang := bookLangCode(target.Picked.Language); lang != "" {
+			titleRef.OriginalLanguage = lang
+		}
+		if edName := strings.TrimSpace(target.Picked.Name); edName != "" && !strings.EqualFold(edName, titleRef.Name) && !slices.Contains(titleRef.Aliases, edName) {
+			titleRef.Aliases = append(slices.Clone(titleRef.Aliases), edName)
+		}
+	}
+	target.Title = titleRef
+
 	// Reversed "Title - Author" (e.g. "The Salt Lantern - Mara Ellwood (epub)").
 	if len(effAuthors) > 0 && effTitle != "" && b.Trailing == "" && len(target.Authors) > 0 {
 		if !anyBookPersonMatch(effAuthors, target.Authors) && !bookTitleMatches(effTitle, target.Title) {
@@ -454,4 +467,12 @@ func sameBookPlace(a, b string) bool {
 	x, err1 := strconv.ParseFloat(a, 64)
 	y, err2 := strconv.ParseFloat(b, 64)
 	return err1 == nil && err2 == nil && x == y
+}
+
+func bookLangCode(s string) string {
+	s = strings.ToLower(strings.TrimSpace(s))
+	if i := strings.IndexAny(s, "-_"); i > 0 {
+		s = s[:i]
+	}
+	return s
 }
