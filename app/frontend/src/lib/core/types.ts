@@ -657,10 +657,11 @@ export interface DownloadRow extends DownloadView {
 	/** A plugin is working on the files before the import, and what it says it is doing. */
 	processing?: boolean;
 	processing_note?: string;
-	/** A refused import: why (the importer's words) and the folder Import files by hand opens on. */
+	/** A refused import: why, in the importer's words. */
 	refused_why?: string;
 	/** Episodes a partly done import still waits for; remove after seeding holds the torrent until they are in. */
 	cleanup_wait?: string[];
+	/** The folder Import files by hand opens on: a refused import's, or a finished download's that HolyArrs did not send. */
 	import_folder?: string;
 	replaced?: boolean;
 	kind?: 'movie' | 'show' | 'artist';

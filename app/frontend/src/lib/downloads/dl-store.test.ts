@@ -1,4 +1,4 @@
-import { applyPatch, fromAnswer, isDl, mergeClient, wentStale, type DlHealth, type DlPatch } from './dl-store.ts';
+import { applyPatch, finishedOutside, fromAnswer, isDl, mergeClient, wentStale, type DlHealth, type DlPatch } from './dl-store.ts';
 import { describe, expect, it } from 'vitest';
 import type { DownloadRow } from '../core/types.ts';
 
@@ -79,6 +79,20 @@ describe('dl push store', () => {
 		expect(out.rows.map((r) => r.live_key)).toEqual(['4:cc', '3:aa', '3:dd']);
 		expect(out.rows[1].progress).toBe(0.9);
 		expect(out.rows[0]).toBe(ownB);
+	});
+});
+
+describe('finishedOutside', () => {
+	const linked = { ...outside, linked: true };
+	const done = patch({ upsert: [{ key: '3:bb', phase: 'done' }] });
+	it('is true once a matched torrent HolyArrs did not send is done, and its folder is not known yet', () => {
+		expect(finishedOutside([own, linked], done)).toBe(true);
+		expect(finishedOutside([own, { ...linked, import_folder: '/dl/x' }], done)).toBe(false);
+	});
+	it('is false for one not matched, one of our own, and one still going', () => {
+		expect(finishedOutside([own, outside], done)).toBe(false);
+		expect(finishedOutside([own], patch({ upsert: [{ key: '3:aa', phase: 'done' }] }))).toBe(false);
+		expect(finishedOutside([linked], patch({ upsert: [{ key: '3:bb', progress: 0.9 }] }))).toBe(false);
 	});
 });
 

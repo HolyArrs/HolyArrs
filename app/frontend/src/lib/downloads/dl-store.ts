@@ -85,6 +85,12 @@ export function mergeClient(rows: DownloadRow[], sync: Sync, client: number, pag
 	return { rows: [...own, ...outside], sync: { boot: sync.boot, revs: { ...sync.revs, [String(client)]: rev } } };
 }
 
+/** Whether a patch finishes a matched torrent HolyArrs did not send. Only a page read says which folder Import files by hand opens on. */
+export function finishedOutside(rows: DownloadRow[], p: DlPatch): boolean {
+	const done = new Set((p.upsert ?? []).filter((u) => u.phase === 'done').map((u) => u.key));
+	return done.size > 0 && rows.some((r) => !!r.live_key && done.has(r.live_key) && !!r.client_item && !!r.linked && !r.import_folder);
+}
+
 /** A health event turned a client stale, so its speeds and the upload total are out of date. The page reads its snapshot again; the server zeroes stale speeds there. */
 export function wentStale(before: { stale?: boolean } | undefined, h: DlHealth): boolean {
 	return !!h.stale && !before?.stale;
