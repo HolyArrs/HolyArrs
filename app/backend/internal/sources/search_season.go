@@ -338,6 +338,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	sq.other = s.nameAsk(ctx, ti, hand)
 	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
+	sq.typed = words != ""
 	if !show && !hand {
 		sq.slots = targets
 	}
