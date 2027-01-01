@@ -38,9 +38,6 @@ type TitleChange struct {
 	// EpisodeGroupID picks one of the show's TMDB episode orders; "" goes
 	// back to TMDB's own numbering.
 	EpisodeGroupID *string `json:"episode_group_id"`
-	// GroupLater checks the episode order but leaves saving it to
-	// shows.Regroup, which saves it together with the new numbers.
-	GroupLater bool `json:"-"`
 	// PackWindow takes a season pack a few episodes at a time (0 = off).
 	PackWindow *int `json:"pack_window"`
 	// SeasonFolders is the show's own season folder choice: on, off, or
@@ -230,7 +227,7 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		if c.SeasonFolders != nil {
 			t.SeasonFolders = *c.SeasonFolders
 		}
-		if c.EpisodeGroupID != nil && !c.GroupLater {
+		if c.EpisodeGroupID != nil {
 			t.EpisodeGroupID = nil
 			if g := *c.EpisodeGroupID; g != "" {
 				t.EpisodeGroupID = &g

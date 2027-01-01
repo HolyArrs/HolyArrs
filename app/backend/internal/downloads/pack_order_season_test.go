@@ -107,3 +107,37 @@ func TestNextPackFiles(t *testing.T) {
 		}
 	}
 }
+
+// With no order, a pack of the whole show still keeps to the season asked for.
+func TestPackNextOfAWholeShowWithNoOrder(t *testing.T) {
+	ctx := context.Background()
+	w, m, _, titleID := orderPack(t)
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.Exec("UPDATE titles SET episode_group_id = NULL"); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE items SET numbers = json_set(numbers, '$.season', 2) WHERE title_id = ? AND json_extract(numbers, '$.episode') = 4", titleID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, n, err := m.PackNext(ctx, titleID, 2, domain.System); err != nil || n != 1 || !slices.Equal(w.fake.steps, []string{"prio 3=1"}) {
+		t.Fatalf("season 2: %d %v %v", n, err, w.fake.steps)
+	}
+}
+
+// A file of two episodes is had for the season either of them is in.
+func TestPackNextTakesATwoEpisodeFileOfTwoSeasons(t *testing.T) {
+	ctx := context.Background()
+	w, m, id, titleID := orderPack(t)
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE downloads SET pack_files = json_remove(json_set(pack_files, '$[2].items', json_array(
+			json_extract(pack_files, '$[2].items[0]'), json_extract(pack_files, '$[3].items[0]'))), '$[3]') WHERE id = ?`, id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, n, err := m.PackNext(ctx, titleID, 2, domain.System); err != nil || n != 1 || !slices.Equal(w.fake.steps, []string{"prio 2=1"}) {
+		t.Fatalf("order season 2: %d %v %v", n, err, w.fake.steps)
+	}
+}

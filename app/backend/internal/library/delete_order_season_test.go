@@ -56,3 +56,37 @@ func TestDeleteOrderSeasonWithFiles(t *testing.T) {
 		t.Fatal("order season 1 was touched")
 	}
 }
+
+// One file of two episodes that the order puts in two seasons stays when
+// either season is deleted; the season's other files go.
+func TestDeleteOrderSeasonKeepsASharedFile(t *testing.T) {
+	ctx := context.Background()
+	for _, season := range []int{1, 17} {
+		w, sh := seasonWorld(t)
+		if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+			for _, q := range []string{
+				"UPDATE titles SET episode_group_id = 'g1'",
+				"UPDATE items SET numbers = json_set(numbers, '$.alt_season', 17, '$.alt_episode', json_extract(numbers, '$.episode'))",
+				"UPDATE items SET numbers = json_set(numbers, '$.alt_season', 1) WHERE json_extract(numbers, '$.episode') = 1",
+			} {
+				if _, err := tx.Exec(q); err != nil {
+					return err
+				}
+			}
+			_, err := tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", sh.files[0].ID, sh.files[1].SlotIDs[0])
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		p, err := w.svc.RemoveEpisodes(ctx, sh.id, RemoveScope{Season: &season}, RemoveChoice{DeleteFiles: true}, true, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !w.exists(sh.files[0].RelativePath) {
+			t.Fatalf("season %d: the shared file went: %+v", season, p.Held)
+		}
+		if season == 17 && w.exists(sh.files[2].RelativePath) {
+			t.Fatalf("season 17 kept its own file: %+v", p)
+		}
+	}
+}

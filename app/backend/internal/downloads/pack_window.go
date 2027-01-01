@@ -284,7 +284,7 @@ func (m *Manager) widen(ctx context.Context, downloadID int64, n int, season *in
 	if err != nil {
 		return 0, err
 	}
-	seasons, err := packFileSeasons(ctx, db, d)
+	seasons, err := packFileSeasons(ctx, db, d, season)
 	if err != nil {
 		return 0, err
 	}
@@ -344,18 +344,18 @@ func (m *Manager) widen(ctx context.Context, downloadID int64, n int, season *in
 // episode order leaves out.
 const outsideOrder = -1
 
-// packFileSeasons is the season each pack file is in by the show's chosen
-// episode order. A show with no order has one TMDB season in a pack, so every
-// file counts as the same one.
-func packFileSeasons(ctx context.Context, db *sql.DB, d domain.Download) ([]int, error) {
+// packFileSeasons is the season each pack file is in, as the show page
+// numbers it: a pack of the whole show holds several. A file of two episodes
+// counts for season when either one is in it.
+func packFileSeasons(ctx context.Context, db *sql.DB, d domain.Download, season *int) ([]int, error) {
 	out := make([]int, len(d.PackFiles))
 	if len(d.SlotIDs) == 0 {
 		return out, nil
 	}
 	titleID := mediafiles.ShowOfSlot(ctx, db, d.SlotIDs[0]).ID
 	byOrder, err := library.HasEpisodeGroup(ctx, db, titleID)
-	if err != nil || !byOrder {
-		return out, err
+	if err != nil {
+		return nil, err
 	}
 	its, err := mediafiles.EpisodesOfTitle(ctx, db, titleID)
 	if err != nil {
@@ -364,15 +364,17 @@ func packFileSeasons(ctx context.Context, db *sql.DB, d domain.Download) ([]int,
 	of := map[int64]int{}
 	for _, it := range its {
 		n, ok := it.OrderSeason()
-		if !ok {
+		if !byOrder {
+			n, _ = it.PageNumbers(false)
+		} else if !ok {
 			n = outsideOrder
 		}
 		of[it.ID] = n
 	}
 	for i, f := range d.PackFiles {
 		out[i] = outsideOrder
-		if len(f.Items) > 0 {
-			if n, ok := of[f.Items[0]]; ok {
+		for k, id := range f.Items {
+			if n, ok := of[id]; ok && (k == 0 || season != nil && n == *season) {
 				out[i] = n
 			}
 		}
@@ -453,10 +455,6 @@ func (m *Manager) PackNext(ctx context.Context, titleID int64, season int, by do
 	if window <= 0 {
 		window = 2
 	}
-	var only *int
-	if byOrder {
-		only = &season
-	}
-	n, err := m.widen(ctx, ds[0].ID, window, only, by)
+	n, err := m.widen(ctx, ds[0].ID, window, &season, by)
 	return ds[0].ID, n, err
 }

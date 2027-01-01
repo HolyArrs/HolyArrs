@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -84,17 +85,8 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 			if err := wakeShowTx(tx, &t, ts, who); err != nil {
 				return err
 			}
-			var on bool
-			if err := tx.QueryRow("SELECT keep_up_to_date FROM parts WHERE id = ?", *it.PartID).Scan(&on); err != nil {
+			if err := wakePartTx(tx, *it.PartID, ts, who); err != nil {
 				return err
-			}
-			if !on {
-				if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE id = ?", ts, who, *it.PartID); err != nil {
-					return err
-				}
-				if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE part_id = ? AND kind = 'episode' AND keep_up_to_date = 1", ts, who, *it.PartID); err != nil {
-					return err
-				}
 			}
 		}
 		if _, err := tx.Exec("UPDATE items SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE id = ?", keep, ts, who, itemID); err != nil {
@@ -118,6 +110,20 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 	return it, nil
 }
 
+// wakePartTx turns on a stored season that is off, without the ticks it may
+// still hold: only what is ticked next wakes with it.
+func wakePartTx(tx *sql.Tx, partID int64, ts, who string) error {
+	var on bool
+	if err := tx.QueryRow("SELECT keep_up_to_date FROM parts WHERE id = ?", partID).Scan(&on); err != nil || on {
+		return err
+	}
+	if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE id = ?", ts, who, partID); err != nil {
+		return err
+	}
+	_, err := tx.Exec("UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE part_id = ? AND kind = 'episode' AND keep_up_to_date = 1", ts, who, partID)
+	return err
+}
+
 // TickSeason switches one season and all its episodes on a show's page,
 // with the show following as in TickEpisode. The number is the one the
 // page shows: TMDB's season, or the chosen episode order's season.
@@ -132,7 +138,7 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 		}
 		ts, who := database.FormatTime(s.Clock()), library.ActorText(by)
 		if t.FollowsOrder() {
-			return tickOrderSeasonTx(tx, &t, number, keep, ts, who)
+			return tickOrderSeasonTx(ctx, tx, &t, number, keep, ts, who)
 		}
 		var partID int64
 		if err := tx.QueryRow("SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?", titleID, number).Scan(&partID); errors.Is(err, sql.ErrNoRows) {
@@ -170,32 +176,18 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 // order. One stored TMDB season can hold many of those seasons, so only
 // this order season's episodes change. A stored season stays on while any
 // of its episodes are kept, because a search needs the stored season on.
-func tickOrderSeasonTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, ts, who string) error {
-	rows, err := tx.Query("SELECT id, part_id FROM items WHERE title_id = ? AND kind = 'episode' AND "+mediafiles.OrderSeasonSQL(true, ""),
-		append([]any{t.ID}, mediafiles.OrderSeasonArgs(true, number)...)...)
+func tickOrderSeasonTx(ctx context.Context, tx *sql.Tx, t *mediafiles.Title, number int, keep bool, ts, who string) error {
+	its, err := mediafiles.OrderSeasonItems(ctx, tx, t.ID, number, true)
 	if err != nil {
 		return err
 	}
 	var ids, parts []int64
-	seen := map[int64]bool{}
-	for rows.Next() {
-		var id int64
-		var part sql.NullInt64
-		if err := rows.Scan(&id, &part); err != nil {
-			rows.Close()
-			return err
-		}
-		ids = append(ids, id)
-		if part.Valid && !seen[part.Int64] {
-			seen[part.Int64] = true
-			parts = append(parts, part.Int64)
+	for _, it := range its {
+		ids = append(ids, it.ID)
+		if it.PartID != nil && !slices.Contains(parts, *it.PartID) {
+			parts = append(parts, *it.PartID)
 		}
 	}
-	if err := rows.Err(); err != nil {
-		rows.Close()
-		return err
-	}
-	rows.Close()
 	if len(ids) == 0 {
 		return tickEmptySpecialsTx(tx, t, number, keep, ts, who)
 	}
@@ -204,19 +196,7 @@ func tickOrderSeasonTx(tx *sql.Tx, t *mediafiles.Title, number int, keep bool, t
 			return err
 		}
 		for _, partID := range parts {
-			var on bool
-			if err := tx.QueryRow("SELECT keep_up_to_date FROM parts WHERE id = ?", partID).Scan(&on); err != nil {
-				return err
-			}
-			if on {
-				continue
-			}
-			// A stored season that was off may still hold leftover ticks
-			// from another order season; those must not wake with this one.
-			if _, err := tx.Exec("UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE id = ?", ts, who, partID); err != nil {
-				return err
-			}
-			if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 0, updated_at = ?, updated_by = ? WHERE part_id = ? AND kind = 'episode' AND keep_up_to_date = 1", ts, who, partID); err != nil {
+			if err := wakePartTx(tx, partID, ts, who); err != nil {
 				return err
 			}
 		}

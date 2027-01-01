@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -342,6 +343,23 @@ func OrderEpisodeRows(ctx context.Context, q database.Lister, titleID int64) ([]
 		out = append(out, r)
 	}
 	return out, rows.Err()
+}
+
+// SetEpisodeGroup puts a show back on the episode order id; nil or ""
+// is TMDB's own numbering.
+func SetEpisodeGroup(ctx context.Context, st *database.Store, titleID int64, id *string, by domain.Actor) error {
+	return st.Write(ctx, func(tx *sql.Tx) error {
+		var t mediafiles.Title
+		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+			return err
+		}
+		t.EpisodeGroupID = nil
+		if id != nil && *id != "" {
+			g := *id
+			t.EpisodeGroupID = &g
+		}
+		return database.Update(tx, "titles", &t, by)
+	})
 }
 
 // folderOwner is a title that keeps a version in a folder of that name.

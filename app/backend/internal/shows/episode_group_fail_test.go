@@ -77,7 +77,7 @@ func TestEpisodeGroupReadFailures(t *testing.T) {
 	cut := trappedCut
 
 	// An outage is not a bad order: it answers 502 and saves nothing.
-	_, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System)
+	_, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System)
 	if errors.Is(err, library.ErrBadEpisodeGroup) || !errors.Is(err, library.ErrEpisodeGroupUnread) {
 		t.Fatalf("list outage: %v", err)
 	}
@@ -89,19 +89,19 @@ func TestEpisodeGroupReadFailures(t *testing.T) {
 
 	// The order itself cannot be read: nothing is saved.
 	groups.listErr = nil
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System); !errors.Is(err, library.ErrEpisodeGroupUnread) {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System); !errors.Is(err, library.ErrEpisodeGroupUnread) {
 		t.Fatalf("group outage: %v", err)
 	}
 	if g := groupOf(t, s, ti.ID); g != "" {
 		t.Fatalf("saved %q although the order was not read", g)
 	}
 
-	// The order reads for the edit but not for the refresh: the old order stays.
+	// The order reads for the edit but not for the refresh: the order goes back.
 	groups.goodLeft = 1
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, cut, domain.System); err == nil {
+	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err == nil {
 		t.Fatal("a refresh that could not read the order succeeded")
 	}
 	if g := groupOf(t, s, ti.ID); g != "" {
@@ -110,10 +110,10 @@ func TestEpisodeGroupReadFailures(t *testing.T) {
 
 	// A good switch, read past the cache.
 	groups.goodLeft, groups.fresh = 2, nil
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, cut, domain.System); err != nil {
+	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	if len(groups.fresh) != 2 || !groups.fresh[1] {
@@ -141,10 +141,10 @@ func TestEpisodeGroupReadFailures(t *testing.T) {
 	stale.AltStale = true
 	src.set(stale, "tmdb:64485")
 	none := ""
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &none, GroupLater: true}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &none}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, none, domain.System); err == nil {
+	if _, err := svc.Regroup(ctx, ti.ID, &cut, domain.System); err == nil {
 		t.Fatal("switch back kept the group's numbers as anime numbers")
 	}
 	if g := groupOf(t, s, ti.ID); g != cut {
@@ -156,10 +156,10 @@ func TestEpisodeGroupReadFailures(t *testing.T) {
 
 	// With the anime numbers readable, the switch back clears them.
 	src.set(trappedShow(), "tmdb:64485")
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &none, GroupLater: true}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &none}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, none, domain.System); err != nil {
+	if _, err := svc.Regroup(ctx, ti.ID, &cut, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	if got := groupedRows(t, s, ti.ID); got[4].Alt != [2]int{} || groupOf(t, s, ti.ID) != "" {

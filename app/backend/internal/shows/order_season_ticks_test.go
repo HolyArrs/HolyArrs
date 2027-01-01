@@ -202,3 +202,17 @@ func TestTickEmptySpecialsOfAnOrderedShow(t *testing.T) {
 		t.Fatalf("season 9: %v", err)
 	}
 }
+
+// With an order chosen its season numbers are not the stored ones, so the
+// names of a stored season are neither set nor cleared by an order's number.
+func TestOrderSeasonNamesStayPut(t *testing.T) {
+	svc, s, ti := seedBleachLike(t)
+	execT(t, s, `UPDATE parts SET other_names = '[{"name":"Blood War"}]' WHERE title_id = ? AND number = 2`, ti.ID)
+	if err := svc.SetSeasonWords(context.Background(), ti.ID, 2, nil, domain.System); !errors.Is(err, library.ErrBadSeasonWords) {
+		t.Fatalf("clearing on an ordered show: %v", err)
+	}
+	var left int
+	if err := s.Read().QueryRow("SELECT count(*) FROM parts WHERE title_id = ? AND other_names != '[]'", ti.ID).Scan(&left); err != nil || left != 1 {
+		t.Fatalf("names left %d, %v", left, err)
+	}
+}

@@ -29,7 +29,7 @@ type ShowRefresh struct {
 // source and brings its seasons, episodes and Slots in line. A show the
 // source no longer knows is flagged (dropped_at), never deleted.
 func (s *Service) RefreshShow(ctx context.Context, titleID int64, by domain.Actor, jobID *int64) (ShowRefresh, error) {
-	return s.refreshShow(ctx, titleID, "", nil, by, jobID)
+	return s.refreshShow(ctx, titleID, "", by, jobID)
 }
 
 // SwitchSource makes a show follow another details source: the show is
@@ -39,7 +39,7 @@ func (s *Service) SwitchSource(ctx context.Context, titleID int64, source string
 	if !metadata.ValidShowSource(source) {
 		return ShowRefresh{}, metadata.ErrUnknownSource
 	}
-	out, err := s.refreshShow(ctx, titleID, source, nil, by, nil)
+	out, err := s.refreshShow(ctx, titleID, source, by, nil)
 	if err == nil {
 		// The other numbering may fit files left out of the old one.
 		s.queueRescan(ctx, titleID, by)
@@ -47,9 +47,7 @@ func (s *Service) SwitchSource(ctx context.Context, titleID int64, source string
 	return out, err
 }
 
-// refreshShow is RefreshShow, following another details source when switchTo
-// is set and another episode order when order is ("" is TMDB's own).
-func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo string, order *string, by domain.Actor, jobID *int64) (ShowRefresh, error) {
+func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo string, by domain.Actor, jobID *int64) (ShowRefresh, error) {
 	var out ShowRefresh
 	var t mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &t); err != nil {
@@ -63,18 +61,6 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		source = switchTo
 	}
 	out.Source = source
-	if source != "tmdb" {
-		order = nil // a chosen episode order is TMDB's own
-	}
-	followOrder := func() {
-		if order != nil {
-			t.EpisodeGroupID = nil
-			if *order != "" {
-				t.EpisodeGroupID = order
-			}
-		}
-	}
-	followOrder()
 	p, err := s.showSource(source)
 	if err != nil {
 		return out, err
@@ -132,10 +118,6 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	s.fillFromTMDB(ctx, &sh, refused)
 	s.applyEpisodeGroup(metadata.NoCache(ctx), t, &sh)
 	out.AltStale = sh.AltStale
-	if order != nil && sh.AltStale {
-		return out, library.ErrEpisodeGroupUnread
-	}
-	numberedBy := strOrEmpty(t.EpisodeGroupID)
 	was, wasTMDB := t.MetadataSource, t.TrustedTMDB()
 	if was != source { // files may move between episodes
 		unlock, err := s.Store.LockFilesCtx(ctx)
@@ -147,10 +129,6 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
-		}
-		followOrder()
-		if strOrEmpty(t.EpisodeGroupID) != numberedBy {
-			sh.AltStale, sh.Grouped = true, false // the order changed meanwhile: its numbers stay
 		}
 		original := t.Original()
 		applyShow(&t, sh)
@@ -260,12 +238,22 @@ func (s *Service) applyEpisodeGroup(ctx context.Context, t mediafiles.Title, sh 
 	sh.AltStale, sh.Grouped = false, true
 }
 
-// Regroup makes a show follow another episode order ("" is TMDB's own) and
-// refreshes it. The order and its numbers are saved in one write; when the
-// new numbers cannot all be read, nothing changes and the error is returned.
-func (s *Service) Regroup(ctx context.Context, titleID int64, order string, by domain.Actor) (ShowRefresh, error) {
-	out, err := s.refreshShow(ctx, titleID, "", &order, by, nil)
+// Regroup refreshes a show whose episode order was just changed from
+// prev. When the new numbers cannot all be read, the order goes back to
+// prev and the error is returned, so the order and its numbers change
+// together.
+func (s *Service) Regroup(ctx context.Context, titleID int64, prev *string, by domain.Actor) (ShowRefresh, error) {
+	out, err := s.RefreshShow(ctx, titleID, by, nil)
+	if err == nil && out.AltStale {
+		err = library.ErrEpisodeGroupUnread
+	}
+	if errors.Is(err, library.ErrMatchChanged) {
+		return out, err // it is another show now: the old order is not its own
+	}
 	if err != nil {
+		if rerr := library.SetEpisodeGroup(ctx, s.Store, titleID, prev, by); rerr != nil {
+			return out, errors.Join(err, rerr)
+		}
 		return out, err
 	}
 	// The seasons are counted another way now.

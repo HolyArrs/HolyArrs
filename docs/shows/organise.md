@@ -88,6 +88,8 @@ With **Settings > Naming > Delete files at once** on, deleted and replaced files
 
 You should see a deleted show leave the Library. A deleted season or episode stays on the show page with **Keep up to date** off. Turn it back on whenever you want it.
 
+With a TMDB episode order chosen, the season buttons work on the episodes that order puts in the season. Episodes the order leaves out are still listed, but follow no season button: switch or delete them one at a time.
+
 | Option or case | What happens |
 | --- | --- |
 | Default | Every file stays on disk. |

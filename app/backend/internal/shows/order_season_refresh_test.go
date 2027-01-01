@@ -78,7 +78,11 @@ func seedLong(t *testing.T, choice string, order map[int][]string, eps ...[2]int
 	r.id = seedShow(t, r.s, sh, choice).ID
 	r.svc = showService(r.s, metadata.ShowSources{"tmdb": r.src})
 	r.svc.EpisodeGroups = r.groups
-	if _, err := r.svc.Regroup(context.Background(), r.id, longOrder, domain.System); err != nil {
+	g := longOrder
+	if _, err := r.svc.Edit(context.Background(), r.id, library.TitleChange{EpisodeGroupID: &g}, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.svc.Regroup(context.Background(), r.id, nil, domain.System); err != nil {
 		t.Fatal(err)
 	}
 	return r
@@ -205,39 +209,6 @@ func TestDeleteOrderSeasonLeavesEmptySeasonOn(t *testing.T) {
 	}
 	if !partKeep(t, s, ti.ID, 4) || !partKeep(t, s, ti.ID, 1) {
 		t.Fatal("deleting one order season turned another stored season off")
-	}
-}
-
-// The order and its numbers are saved together: until the refresh has read
-// them the old ones stay, and a refresh that began before keeps the new ones.
-func TestRegroupSavesOrderAndNumbersTogether(t *testing.T) {
-	ctx := context.Background()
-	r := seedLong(t, library.SeasonsAll, map[int][]string{1: {"1001"}, 2: {"1002"}}, [2]int{1, 1}, [2]int{1, 2})
-	seen := "unread"
-	r.groups.during = func() { seen = groupOf(t, r.s, r.id) }
-	if _, err := r.svc.Regroup(ctx, r.id, "", domain.System); err != nil {
-		t.Fatal(err)
-	}
-	if groupOf(t, r.s, r.id) != "" || groupedRows(t, r.s, r.id)[2].Alt != [2]int{} {
-		t.Fatal("back on TMDB order")
-	}
-	if _, err := r.svc.Regroup(ctx, r.id, longOrder, domain.System); err != nil {
-		t.Fatal(err)
-	}
-	if seen != "" {
-		t.Fatalf("the order was saved before its numbers: %q", seen)
-	}
-	// A plain refresh reads the order, which goes back to TMDB's meanwhile.
-	r.groups.during = func() {
-		if _, err := r.svc.Regroup(ctx, r.id, "", domain.System); err != nil {
-			t.Error(err)
-		}
-	}
-	if _, err := r.svc.RefreshShow(ctx, r.id, domain.System, nil); err != nil {
-		t.Fatal(err)
-	}
-	if g, alt := groupOf(t, r.s, r.id), groupedRows(t, r.s, r.id)[2].Alt; g != "" || alt != [2]int{} {
-		t.Fatalf("the refresh wrote the old order's numbers back: order %q, numbers %v", g, alt)
 	}
 }
 

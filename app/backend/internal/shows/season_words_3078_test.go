@@ -107,10 +107,10 @@ func TestSeasonWordsDroppedWithOrderAndMatch(t *testing.T) {
 		t.Fatal(err)
 	}
 	cut := trappedCut
-	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut, GroupLater: true}, false, domain.System); err != nil {
+	if _, err := svc.Edit(ctx, ti.ID, library.TitleChange{EpisodeGroupID: &cut}, false, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := svc.Regroup(ctx, ti.ID, cut, domain.System); err != nil || left(s, ti.ID) != 0 {
+	if _, err := svc.Regroup(ctx, ti.ID, nil, domain.System); err != nil || left(s, ti.ID) != 0 {
 		t.Fatalf("after another episode order: %d left, %v", left(s, ti.ID), err)
 	}
 	if err := svc.SetSeasonWords(ctx, ti.ID, 3, []mediafiles.SeasonWord{{Name: "Big Bang Mission"}}, domain.System); !errors.Is(err, library.ErrBadSeasonWords) {
