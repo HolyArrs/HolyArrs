@@ -257,8 +257,8 @@ func (m *Manager) Widen(ctx context.Context, downloadID int64, n int, by domain.
 	return m.widen(ctx, downloadID, n, nil, by)
 }
 
-// widen is Widen, for one season of the show's chosen episode order when
-// season is set.
+// widen is Widen, for one season as the show page numbers it when season is
+// set.
 func (m *Manager) widen(ctx context.Context, downloadID int64, n int, season *int, by domain.Actor) (int, error) {
 	m.packMu.Lock()
 	defer m.packMu.Unlock()
