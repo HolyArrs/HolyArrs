@@ -47,6 +47,9 @@ type ShowTarget struct {
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
 	oneVideo bool
+	// picked is the one episode's Slot a person picked a release left out as
+	// another title for, 0 otherwise (pickedFile).
+	picked int64
 	// seen is every file the Downloader lists, those still to come included.
 	seen []Candidate
 	// numbering is how its files count episodes after a season's name.
@@ -271,6 +274,35 @@ func (t ShowTarget) othersDay(p releasename.Result, refs []mediafiles.EpisodeRef
 	return len(day) > 0 && !slices.ContainsFunc(day, func(r mediafiles.EpisodeRef) bool { return byItem[r.ItemID].Wanted || byItem[r.ItemID].asked })
 }
 
+// pickedFile reports the only video of a release a person picked for one
+// episode although it was left out as another title. Their word is taken for
+// the show; the release and the file must still give that episode's number and
+// no other. The file has to be named like the release or name nothing, and
+// neither it, its folder nor the release may name another show of the library.
+func (t ShowTarget) pickedFile(path string, p releasename.Result, refs []mediafiles.EpisodeRef, byItem map[int64]Episode) bool {
+	if t.picked == 0 || !t.oneVideo {
+		return false
+	}
+	only := func(r releasename.Result) bool {
+		if !r.IsShow() || mediafiles.IsPack(r) {
+			return false
+		}
+		found, past, why := mediafiles.MatchRun(r, t.Order, refs)
+		return why == "" && past == "" && len(found) == 1 && byItem[found[0].ItemID].SlotID == t.picked
+	}
+	rp := t.parse(t.ReleaseName, 0, refs)
+	if !only(rp) || !only(p) {
+		return false
+	}
+	own := releasename.CleanName(p.Title.Value)
+	if own != "" && own != releasename.CleanName(rp.Title.Value) && !namesNothing(p.Title.Value, t.ReleaseName) {
+		return false
+	}
+	folder := filepath.Base(filepath.Dir(path))
+	return !namesOther(path, p, t.Show, t.Others) && !namesOther(folder, releasename.Parse(folder, releasename.Hints{Show: true}), t.Show, t.Others) &&
+		mediafiles.MatchTitle(rp, t.Others).Title == nil
+}
+
 // parse reads a file or release name of the download, seasons named by their
 // name included, as search reads them.
 func (t ShowTarget) parse(name string, size int64, refs []mediafiles.EpisodeRef) releasename.Result {
@@ -391,6 +423,9 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				// does. So is a local name with the show's own in brackets. A
 				// file naming another show is still refused.
 				m = mediafiles.Match{Title: &lib[0], Conf: releasename.Likely, Detail: "the show the download was grabbed for"}
+			}
+			if m.Title == nil && t.pickedFile(c.Path, p, refs, byItem) {
+				m = mediafiles.Match{Title: &lib[0], Conf: releasename.Likely, Detail: "a person picked this release for this episode"}
 			}
 			if m.Title == nil {
 				s.Method, s.Why = "refuse", []string{"does not match the show: " + m.Detail}

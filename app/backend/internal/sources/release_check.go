@@ -168,7 +168,11 @@ func (s *Searcher) HandleCheck(ctx context.Context, r *jobs.Run) error {
 	}
 	result := map[string]any{"releases": len(all), "refused": refused, "sources_answered": answered}
 	out, n := q.drops.leftOut(all)
-	kept := &checkResult{at: time.Now(), rules: rulesID, all: append(all, out...), views: views, leftOut: leftOutViews(ti, out, len(all))}
+	bars, err := s.leftOutBars(ctx, nil, c.pr.Body.BlockedGroups)
+	if err != nil {
+		return err
+	}
+	kept := &checkResult{at: time.Now(), rules: rulesID, all: append(all, out...), views: views, leftOut: leftOutViews(ti, bars, out, len(all))}
 	s.checks.put(r.Job.ID, kept)
 	if dropped, by := q.drops.total(); dropped > 0 {
 		result["dropped"], result["dropped_sources"], result["left_out"] = dropped, by, n

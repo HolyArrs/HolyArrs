@@ -531,8 +531,8 @@ func sourcesOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, onlySlots []in
 // picked: it is listed apart from the others (see storeLeftOut).
 const leftOutSQL = "(json_extract(parsed, '$.left_out') IS 1 AND COALESCE(json_array_length(matched_slot_ids), 0) = 0)"
 
-// leftOutOfJobs lists the left-out Releases the Jobs kept, at most maxLeftOut,
-// and counts what their searches left out, listed or not. A sourceID other
+// leftOutOfJobs lists the left-out Releases the Jobs kept, at most maxLeftOut
+// with the newest Jobs' first, and counts what their searches left out, listed or not. A sourceID other
 // than 0 keeps only that Source's, and counts only those listed.
 func leftOutOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, sourceID int64) ([]domain.Release, int, error) {
 	marks := "(" + strings.TrimSuffix(strings.Repeat("?,", len(jobIDs)), ",") + ")"
@@ -541,7 +541,7 @@ func leftOutOfJobs(ctx context.Context, db *sql.DB, jobIDs []any, sourceID int64
 		where += " AND source_id = ?"
 		args = append(args, sourceID)
 	}
-	rels, err := database.Select[domain.Release](ctx, db, "releases", where+" ORDER BY id LIMIT ?", append(args, maxLeftOut)...)
+	rels, err := database.Select[domain.Release](ctx, db, "releases", where+" ORDER BY job_id DESC, id LIMIT ?", append(args, maxLeftOut)...)
 	if err != nil || sourceID != 0 {
 		return rels, len(rels), err
 	}

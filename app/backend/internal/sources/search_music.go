@@ -252,7 +252,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	result["releases"], result["refused"], result["sources_answered"] = len(all), refused, answered
-	if err := s.storeLeftOut(ctx, by, &jobID, targets[0], ti, all, aq.drops, result); err != nil {
+	if err := s.storeLeftOut(ctx, by, &jobID, targets, set.pr.Body.BlockedGroups, ti, all, aq.drops, result); err != nil {
 		return err
 	}
 	s.publish("releases", map[string]any{"slot_id": targets[0], "count": len(all)})

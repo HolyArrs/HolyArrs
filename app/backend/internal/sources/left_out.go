@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -17,7 +18,7 @@ import (
 
 const (
 	// leftOutKey marks such a Release in what is stored as parsed from it.
-	leftOutKey  = "left_out"
+	leftOutKey  = mediafiles.LeftOutKey
 	leftOutRule = "left_out"
 
 	// A site that ignores ids answers every search with its newest releases,
@@ -113,9 +114,48 @@ func positive(n int) string {
 	return strconv.Itoa(n)
 }
 
+// leftOutBars are the refusals a left-out answer gets besides being taken for
+// another title, as the other Releases of a search get them: one confirm must
+// not send again what was turned down, failed or blocked unsaid.
+type leftOutBars struct {
+	bad             dangerousRels
+	turned, blocked []string
+}
+
+// leftOutBars reads them for the Slots searched; none for a check of a movie
+// not added yet.
+func (s *Searcher) leftOutBars(ctx context.Context, slotIDs []int64, blocked []string) (leftOutBars, error) {
+	b := leftOutBars{bad: s.dangerousSeen(ctx), blocked: blocked}
+	if len(slotIDs) == 0 {
+		return b, nil
+	}
+	names, err := turnedDownNames(ctx, s.Store.Read(), slotIDs)
+	for _, id := range slotIDs {
+		b.turned = append(b.turned, mediafiles.TurnedDownKeys(names[id])...)
+	}
+	return b, err
+}
+
+func (b leftOutBars) reasons(rel mediafiles.ReleaseFacts, link string) []mediafiles.Reason {
+	var out []mediafiles.Reason
+	add := func(rule, detail string) {
+		out = append(out, mediafiles.Reason{Step: "hard", Rule: rule, Effect: "fail", Detail: detail})
+	}
+	if b.bad.has(listingHash(rel.InfoHash, link), rel.Name) {
+		add("safety:dangerous_files", "its files were a program when it was downloaded before")
+	}
+	if rel.TurnedDownIn(b.turned) {
+		add("turned_down", "this Release was turned down for this Slot before")
+	}
+	if g := rel.Parse.Group.Value; mediafiles.GroupBlocked(b.blocked, g) {
+		add("blocked_group", fmt.Sprintf("the group %s is blocked in these Pick rules", g))
+	}
+	return out
+}
+
 // leftOutJudged is what is stored of left-out answers: what their names say,
-// and a refusal with the reason, so picking one needs force.
-func leftOutJudged(ti mediafiles.Title, all []found) ([]mediafiles.ReleaseFacts, []mediafiles.Verdict) {
+// and a refusal with the reasons, so picking one needs force.
+func leftOutJudged(ti mediafiles.Title, bars leftOutBars, all []found) ([]mediafiles.ReleaseFacts, []mediafiles.Verdict) {
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
 	for i, f := range all {
@@ -123,15 +163,16 @@ func leftOutJudged(ti mediafiles.Title, all []found) ([]mediafiles.ReleaseFacts,
 			MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech}
-		vs[i] = mediafiles.Verdict{Outcome: "refused", Reasons: []mediafiles.Reason{matchFail(leftOutRule, leftOutWhy(ti, f.item))}}
+		vs[i] = mediafiles.Verdict{Outcome: "refused", Reasons: append(bars.reasons(rels[i], f.item.Link), matchFail(leftOutRule, leftOutWhy(ti, f.item)))}
 	}
 	return rels, vs
 }
 
 // storeLeftOut puts what a search left out into its result: the count, and for
 // a Choose a release search the Releases themselves, matched to no Slot.
-func (s *Searcher) storeLeftOut(ctx context.Context, by domain.Actor, jobID *int64, slotID int64, ti mediafiles.Title, kept []found, d *dropTally,
-	result map[string]any) error {
+// slots are those searched for, and blocked the Pick rules' groups.
+func (s *Searcher) storeLeftOut(ctx context.Context, by domain.Actor, jobID *int64, slots []int64, blocked []string, ti mediafiles.Title, kept []found,
+	d *dropTally, result map[string]any) error {
 	dropped, sources := d.total()
 	if dropped == 0 {
 		return nil
@@ -142,15 +183,19 @@ func (s *Searcher) storeLeftOut(ctx context.Context, by domain.Actor, jobID *int
 	}
 	out, n := d.leftOut(kept)
 	result["left_out"] = n
-	rels, vs := leftOutJudged(ti, out)
-	_, err := s.storeAll(ctx, by, jobID, "hand_search", slotID, out, rels, vs, true)
+	bars, err := s.leftOutBars(ctx, slots, blocked)
+	if err != nil {
+		return err
+	}
+	rels, vs := leftOutJudged(ti, bars, out)
+	_, err = s.storeAll(ctx, by, jobID, "hand_search", slots[0], out, rels, vs, true)
 	return err
 }
 
 // leftOutViews shows a release check's left-out answers, numbered after the
 // after releases it lists.
-func leftOutViews(ti mediafiles.Title, all []found, after int) []ReleaseView {
-	rels, vs := leftOutJudged(ti, all)
+func leftOutViews(ti mediafiles.Title, bars leftOutBars, all []found, after int) []ReleaseView {
+	rels, vs := leftOutJudged(ti, bars, all)
 	views := make([]ReleaseView, len(all))
 	for i, f := range all {
 		x := domain.Release{ID: int64(after + i + 1), SourceID: f.src.ID, Name: f.item.Title, Protocol: f.item.Protocol, Size: f.item.Size,

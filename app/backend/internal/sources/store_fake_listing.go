@@ -6,7 +6,9 @@ import (
 )
 
 // keptHash is what earlier searches kept about an info hash: the names it was
-// listed under, and whether it was refused as a fake listing.
+// listed under, and whether it was refused as a fake listing. A name left out
+// as another title is no evidence: only a person's search keeps those, and that
+// must not make the automatic ones stricter.
 type keptHash struct {
 	names []string
 	fake  bool
@@ -23,7 +25,8 @@ func (s *Searcher) hashesKept(ctx context.Context, hashes map[string][]int) map[
 		return out
 	}
 	rows, err := s.Store.Read().QueryContext(ctx, `SELECT info_hash, name, instr(COALESCE(verdict, ''), '"rule":"`+fakeRule+`"') > 0
-		FROM releases WHERE info_hash IN (SELECT value FROM json_each(?))`, string(list))
+		FROM releases WHERE info_hash IN (SELECT value FROM json_each(?))
+		AND json_extract(parsed, '$.left_out') IS NOT 1`, string(list))
 	if err != nil {
 		return out // this search's own names still count
 	}

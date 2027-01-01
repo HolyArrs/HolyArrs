@@ -38,7 +38,7 @@ You should see the episodes on **Downloads** within a minute, and in the **Searc
 
 **Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
-Under the list, **Left out as other titles** counts the results HolyArrs took for something else, for example when an Indexer sends its newest releases instead of the ones asked for. Press **Show them** to read why each one was left out. To pick one, open **Choose a release** on the episode it is for. The list is capped, and automatic searches never pick from it.
+Under the list, **Left out as other titles** counts the results HolyArrs took for something else, for example when an Indexer sends its newest releases instead of the ones asked for. Press **Show them** to read why each one was left out. To pick one, open **Choose a release** on the episode it is for. HolyArrs then imports it for that episode only, when the download is one video whose name gives that episode's number and no other show in your library. Anything else is not imported by itself. The list is capped, and automatic searches never pick from it.
 
 You should see the episodes on **Downloads**. Each release lists the episodes it holds, its Indexer, size, seeders, points, rank and the reasons that decided it.
 

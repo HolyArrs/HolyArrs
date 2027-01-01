@@ -622,7 +622,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	if dropped > 0 {
 		result["dropped"], result["dropped_sources"] = dropped, droppedBy
 	}
-	if err := s.storeLeftOut(ctx, by, &jobID, slotID, ti, all, q.drops, result); err != nil {
+	if err := s.storeLeftOut(ctx, by, &jobID, []int64{slotID}, c.pr.Body.BlockedGroups, ti, all, q.drops, result); err != nil {
 		return err
 	}
 	s.publish("releases", map[string]any{"slot_id": slotID, "count": len(all)})
