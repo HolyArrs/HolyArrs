@@ -11,6 +11,7 @@ import (
 	"path"
 	"regexp"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -28,18 +29,110 @@ const policy = "default-src 'self'; img-src 'self' %s data: blob:; " +
 	"object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
 
 // Files is the built app, rooted at its folder.
-var Files = frontend.Files
+var (
+	Files        = frontend.Files
+	defaultFiles = frontend.Files
+)
 
 // ImageHosts are the hosts the app loads pictures from besides itself: TMDB,
 // YouTube thumbnails, Wikimedia Commons and TVmaze person photos. The
 // browser tests replace it once at start with a stand-in TMDB.
 var ImageHosts = "https://image.tmdb.org https://i.ytimg.com https://upload.wikimedia.org https://static.tvmaze.com"
 
+type (
+	pageCacheKey struct{ base, hosts string }
+	cachedPage   struct {
+		raw       []byte
+		csp, etag string
+	}
+	baseAssetKey struct{ base, name string }
+	cachedAsset  struct {
+		body     []byte
+		etag, ct string
+	}
+)
+
+const (
+	pageCacheMax      = 8
+	brotliCacheMax    = 1024
+	baseAssetCacheMax = 512
+)
+
 var (
 	inlineScript = regexp.MustCompile(`(?s)<script>(.*?)</script>`)
 	newlines     = strings.NewReplacer("\r\n", "\n", "\r", "\n")
 	loginSeed    atomic.Pointer[func(*http.Request) []byte]
+
+	staticCacheMu  sync.RWMutex
+	pageCache      = map[pageCacheKey]cachedPage{}
+	brotliCache    = map[string]cachedAsset{}
+	baseAssetCache = map[baseAssetKey]cachedAsset{}
 )
+
+func cachedPageEntry(base, hosts string) (cachedPage, bool) {
+	if Files != defaultFiles {
+		return cachedPage{}, false
+	}
+	k := pageCacheKey{base: base, hosts: hosts}
+	staticCacheMu.RLock()
+	e, ok := pageCache[k]
+	staticCacheMu.RUnlock()
+	if ok {
+		return e, true
+	}
+	b, err := fs.ReadFile(Files, "index.html")
+	if err != nil {
+		return cachedPage{}, false
+	}
+	b = WithBase(b, base)
+	e = cachedPage{raw: b, csp: CSP(b), etag: etagBytes(b)}
+	staticCacheMu.Lock()
+	if len(pageCache) >= pageCacheMax {
+		clear(pageCache)
+	}
+	pageCache[k] = e
+	staticCacheMu.Unlock()
+	return e, true
+}
+
+func cachedBaseAsset(base, name, ext string) (cachedAsset, bool) {
+	if Files == defaultFiles {
+		k := baseAssetKey{base: base, name: name}
+		staticCacheMu.RLock()
+		e, ok := baseAssetCache[k]
+		staticCacheMu.RUnlock()
+		if ok {
+			return e, true
+		}
+		b, err := fs.ReadFile(Files, name)
+		if err != nil {
+			return cachedAsset{}, false
+		}
+		ct := "text/javascript; charset=utf-8"
+		if ext == ".css" {
+			ct = "text/css; charset=utf-8"
+		}
+		out := WithBase(b, base)
+		e = cachedAsset{body: out, etag: etagBytes(out), ct: ct}
+		staticCacheMu.Lock()
+		if len(baseAssetCache) >= baseAssetCacheMax {
+			clear(baseAssetCache)
+		}
+		baseAssetCache[k] = e
+		staticCacheMu.Unlock()
+		return e, true
+	}
+	b, err := fs.ReadFile(Files, name)
+	if err != nil {
+		return cachedAsset{}, false
+	}
+	ct := "text/javascript; charset=utf-8"
+	if ext == ".css" {
+		ct = "text/css; charset=utf-8"
+	}
+	out := WithBase(b, base)
+	return cachedAsset{body: out, etag: etagBytes(out), ct: ct}, true
+}
 
 // Handler serves the built app. Files under /_app/immutable/ change name
 // whenever their content changes, so browsers may keep them; everything else
@@ -82,23 +175,17 @@ func Handler() http.Handler {
 			// Styles and scripts name fonts and chunks from the root, so they
 			// need the base put in.
 			if needPlain {
-				b, err := fs.ReadFile(Files, name)
-				if err != nil {
+				a, ok := cachedBaseAsset(base, name, path.Ext(p))
+				if !ok {
 					http.NotFound(w, r)
 					return
 				}
-				if path.Ext(p) == ".css" {
-					w.Header().Set("Content-Type", "text/css; charset=utf-8")
-				} else {
-					w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-				}
-				out := WithBase(b, base)
-				tag := etagBytes(out)
-				if NotModified(w, r, tag) {
+				w.Header().Set("Content-Type", a.ct)
+				if NotModified(w, r, a.etag) {
 					return
 				}
-				w.Header().Set("ETag", tag)
-				_, _ = w.Write(out)
+				w.Header().Set("ETag", a.etag)
+				_, _ = w.Write(a.body)
 				return
 			}
 			if ServeBrotli(w, r, Files, name) {
@@ -128,17 +215,25 @@ func Handler() http.Handler {
 // Page writes the app's index.html with its links under the request's URL
 // base, so the app runs at /holyarrs behind a proxy.
 func Page(w http.ResponseWriter, r *http.Request) {
-	b, err := fs.ReadFile(Files, "index.html")
-	if err != nil {
-		http.Error(w, "the web app is missing from this build\n", http.StatusInternalServerError)
-		return
+	base := URLBaseFrom(r.Context())
+	e, ok := cachedPageEntry(base, ImageHosts)
+	if !ok {
+		b, err := fs.ReadFile(Files, "index.html")
+		if err != nil {
+			http.Error(w, "the web app is missing from this build\n", http.StatusInternalServerError)
+			return
+		}
+		b = WithBase(b, base)
+		e = cachedPage{raw: b, csp: CSP(b), etag: etagBytes(b)}
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-cache")
-	b = WithBase(b, URLBaseFrom(r.Context()))
-	w.Header().Set("Content-Security-Policy", CSP(b))
-	b = withLoginSeed(b, r)
-	tag := etagBytes(b)
+	w.Header().Set("Content-Security-Policy", e.csp)
+	b, changed := withLoginSeedFlag(e.raw, r)
+	tag := e.etag
+	if changed {
+		tag = etagBytes(b)
+	}
 	if NotModified(w, r, tag) {
 		return
 	}
@@ -200,40 +295,62 @@ func ServeBrotli(w http.ResponseWriter, r *http.Request, fsys fs.FS, name string
 	if r.Header.Get("Range") != "" || !AcceptsEncoding(r, "br") {
 		return false
 	}
-	b, err := fs.ReadFile(fsys, name+".br")
-	if err != nil {
-		return false
+	var a cachedAsset
+	var hit bool
+	if fsys == defaultFiles {
+		staticCacheMu.RLock()
+		a, hit = brotliCache[name]
+		staticCacheMu.RUnlock()
 	}
-	ct := mime.TypeByExtension(path.Ext(name))
-	if ct == "" {
-		ct = "application/octet-stream"
+	if !hit {
+		b, err := fs.ReadFile(fsys, name+".br")
+		if err != nil {
+			return false
+		}
+		ct := mime.TypeByExtension(path.Ext(name))
+		if ct == "" {
+			ct = "application/octet-stream"
+		}
+		a = cachedAsset{body: b, etag: etagBytes(b), ct: ct}
+		if fsys == defaultFiles {
+			staticCacheMu.Lock()
+			if len(brotliCache) >= brotliCacheMax {
+				clear(brotliCache)
+			}
+			brotliCache[name] = a
+			staticCacheMu.Unlock()
+		}
 	}
 	h := w.Header()
-	h.Set("Content-Type", ct)
+	h.Set("Content-Type", a.ct)
 	h.Set("Content-Encoding", "br")
 	if !strings.Contains(h.Get("Vary"), "Accept-Encoding") {
 		h.Add("Vary", "Accept-Encoding")
 	}
-	tag := etagBytes(b)
-	if NotModified(w, r, tag) {
+	if NotModified(w, r, a.etag) {
 		return true
 	}
-	h.Set("ETag", tag)
-	http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(b))
+	h.Set("ETag", a.etag)
+	http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(a.body))
 	return true
 }
 
 // withLoginSeed puts the sign-in seed into the page on /login only, as a data
 // block. It never runs, so the script policy stays the same.
 func withLoginSeed(b []byte, r *http.Request) []byte {
+	out, _ := withLoginSeedFlag(b, r)
+	return out
+}
+
+func withLoginSeedFlag(b []byte, r *http.Request) ([]byte, bool) {
 	f := loginSeed.Load()
 	if f == nil || !strings.HasSuffix(strings.TrimSuffix(r.URL.Path, "/"), "/login") || !bytes.Contains(b, []byte(LoginSeedMark)) {
-		return b
+		return b, false
 	}
 	j := (*f)(r)
 	if len(j) == 0 {
-		return b
+		return b, false
 	}
 	tag := append(append([]byte(`<script type="application/json" id="holyarrs-signin-inline">`), j...), "</script>"...)
-	return bytes.Replace(b, []byte(LoginSeedMark), tag, 1)
+	return bytes.Replace(b, []byte(LoginSeedMark), tag, 1), true
 }
