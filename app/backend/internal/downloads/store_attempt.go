@@ -47,10 +47,14 @@ func (m *Manager) dueAttempts(ctx context.Context, cutoff string, limit int) ([]
 	return out, rows.Err()
 }
 
+// unconfirmedSendsSQL scopes pending sends by downloaders so SQLite seeks
+// downloader_attempts_by_downloader instead of scanning the entire table.
+const unconfirmedSendsSQL = "SELECT downloader_id, created_at FROM downloader_attempts WHERE downloader_id IN (SELECT id FROM downloaders) AND state = 'pending'"
+
 // UnconfirmedSends counts, per Downloader, the pending sends made at or before
 // cutoff. The times are compared here: RFC3339Nano text does not sort by time.
 func UnconfirmedSends(ctx context.Context, db *sql.DB, cutoff time.Time) (map[int64]int, error) {
-	rows, err := db.QueryContext(ctx, "SELECT downloader_id, created_at FROM downloader_attempts WHERE state = 'pending'")
+	rows, err := db.QueryContext(ctx, unconfirmedSendsSQL)
 	if err != nil {
 		return nil, err
 	}

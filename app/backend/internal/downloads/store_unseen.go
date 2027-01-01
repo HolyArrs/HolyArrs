@@ -31,6 +31,11 @@ func NeverSeenReason(downloader string) string {
 // clients give the id of the job they took, or are asked for it after the add. A
 // download a sync finds leaves "sent"; the background reader can also have seen
 // one between two syncs.
+const (
+	neverSeenByKeySQL   = `SELECT EXISTS (SELECT 1 FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?) AND last_change_at >= ?)`
+	neverSeenByAltIDSQL = `SELECT EXISTS (SELECT 1 FROM dl_items WHERE downloader_id = ? AND last_change_at >= ? AND lower(json_extract(data, '$.AltID')) = lower(?))`
+)
+
 func (m *Manager) neverSeen(ctx context.Context, d domain.Download) bool {
 	if d.State != "sent" {
 		return false
@@ -41,10 +46,16 @@ func (m *Manager) neverSeen(ctx context.Context, d domain.Download) bool {
 		// the pack may have been there.
 		return false
 	}
-	// A hybrid torrent is recorded under its v2 hash, with the v1 hash as AltID.
+	since := database.FormatTime(lastMoved(d))
 	var seen bool
-	err := m.Store.Read().QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM dl_items WHERE downloader_id = ? AND last_change_at >= ?
-		AND (lower(key) = lower(?) OR lower(json_extract(data, '$.AltID')) = lower(?)))`,
-		d.DownloaderID, database.FormatTime(lastMoved(d)), d.ExternalID, d.ExternalID).Scan(&seen)
+	err := m.Store.Read().QueryRowContext(ctx, neverSeenByKeySQL, d.DownloaderID, d.ExternalID, since).Scan(&seen)
+	if err != nil {
+		return false
+	}
+	if seen {
+		return false
+	}
+	// A hybrid torrent is recorded under its v2 hash, with the v1 hash as AltID.
+	err = m.Store.Read().QueryRowContext(ctx, neverSeenByAltIDSQL, d.DownloaderID, since, d.ExternalID).Scan(&seen)
 	return err == nil && !seen
 }

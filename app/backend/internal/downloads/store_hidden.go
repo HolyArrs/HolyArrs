@@ -3,10 +3,12 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -125,6 +127,75 @@ func (m *Manager) ShowItems(ctx context.Context, downloaderID int64, keys []stri
 		}
 		return nil
 	})
+}
+
+const (
+	isHiddenSQL      = "SELECT EXISTS (SELECT 1 FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?) AND hidden_at IS NOT NULL)"
+	hiddenKeysForSQL = "SELECT key FROM dl_items WHERE downloader_id = ? AND lower(key) IN (SELECT value FROM json_each(?)) AND hidden_at IS NOT NULL"
+)
+
+// isHidden checks whether one Downloader job is hidden, using
+// dl_items_downloader_lower_key instead of scanning all hidden rows.
+func isHidden(ctx context.Context, db *sql.DB, downloaderID int64, key string) bool {
+	if key == "" {
+		return false
+	}
+	var hidden bool
+	if err := db.QueryRowContext(ctx, isHiddenSQL, downloaderID, key).Scan(&hidden); err != nil {
+		log.Printf("downloads: checking hidden job: %v", err)
+		return false
+	}
+	return hidden
+}
+
+// hiddenKeysFor returns the subset of keys hidden on downloaderID, using
+// dl_items_downloader_lower_key via json_each. If any key is invalid UTF-8 it
+// falls back to hiddenKeys so encoding/json never replaces raw bytes.
+func hiddenKeysFor(ctx context.Context, db *sql.DB, downloaderID int64, keys []string) map[clientKey]bool {
+	out := map[clientKey]bool{}
+	if len(keys) == 0 {
+		return out
+	}
+	seen := make(map[string]bool, len(keys))
+	lower := make([]string, 0, len(keys))
+	for _, k := range keys {
+		if k == "" {
+			continue
+		}
+		if !utf8.ValidString(k) {
+			return hiddenKeys(ctx, db)
+		}
+		lk := strings.ToLower(k)
+		if !seen[lk] {
+			seen[lk] = true
+			lower = append(lower, lk)
+		}
+	}
+	if len(lower) == 0 {
+		return out
+	}
+	raw, err := json.Marshal(lower)
+	if err != nil {
+		return hiddenKeys(ctx, db)
+	}
+	rows, err := db.QueryContext(ctx, hiddenKeysForSQL, downloaderID, string(raw))
+	if err != nil {
+		log.Printf("downloads: reading hidden jobs: %v", err)
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var k string
+		if err := rows.Scan(&k); err != nil {
+			log.Printf("downloads: reading hidden jobs: %v", err)
+			return out
+		}
+		out[clientKey{downloaderID, strings.ToLower(k)}] = true
+	}
+	if err := rows.Err(); err != nil {
+		log.Printf("downloads: reading hidden jobs: %v", err)
+	}
+	return out
 }
 
 // hiddenKeys reads every hidden job for the screen, by Downloader and

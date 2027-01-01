@@ -554,7 +554,16 @@ func (a *Web) listMatches(w http.ResponseWriter, r *http.Request) {
 	}
 	unsure = a.dropOtherApps(r.Context(), unsure)
 	if len(unsure) > 0 {
-		left := hiddenKeys(r.Context(), a.read())
+		byClient := map[int64][]string{}
+		for _, v := range unsure {
+			byClient[v.DownloaderID] = append(byClient[v.DownloaderID], v.Hash)
+		}
+		left := map[clientKey]bool{}
+		for did, hashes := range byClient {
+			for k := range hiddenKeysFor(r.Context(), a.read(), did, hashes) {
+				left[k] = true
+			}
+		}
 		unsure = slices.DeleteFunc(unsure, func(v MatchView) bool { return left[clientKey{v.DownloaderID, strings.ToLower(v.Hash)}] })
 	}
 	counts := map[string]int{LinkLinked: 0, LinkUnsure: 0, LinkNotMedia: 0, linkSkipped: 0}

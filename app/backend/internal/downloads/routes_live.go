@@ -215,7 +215,11 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 		}
 	}
 	if len(added) > 0 {
-		hidden := hiddenKeys(ctx, a.read())
+		hashes := make([]string, len(added))
+		for i, r := range added {
+			hashes[i] = r.Hash
+		}
+		hidden := hiddenKeysFor(ctx, a.read(), id, hashes)
 		added = slices.DeleteFunc(added, func(r DownloadRow) bool { return hidden[clientKey{id, strings.ToLower(r.Hash)}] })
 	}
 	if len(added) > 0 {
