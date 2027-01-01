@@ -471,9 +471,12 @@ func (t *TMDB) SeasonText(ctx context.Context, tmdbID string, season int, lang s
 	return out, nil
 }
 
-// SeasonName is one episode of a season with its air day, its English name
-// and its name in an app language ("" when it has none).
-type SeasonName struct{ AirDay, English, Name string }
+// SeasonName is one episode of a season with its air day, its English name,
+// its name in an app language ("" when it has none) and its number.
+type SeasonName struct {
+	AirDay, English, Name string
+	Number                int
+}
 
 var reNameNumber = regexp.MustCompile(`\d+`)
 
@@ -529,7 +532,7 @@ func (t *TMDB) SeasonNames(ctx context.Context, tmdbID string, season int, lang 
 	}
 	out := make([]SeasonName, 0, len(english.Episodes))
 	for _, e := range english.Episodes {
-		x := SeasonName{English: e.Name, Name: names[e.ID]}
+		x := SeasonName{English: e.Name, Name: names[e.ID], Number: e.Number}
 		if e.AirDate != nil {
 			_, x.AirDay = dayStart(*e.AirDate)
 		}

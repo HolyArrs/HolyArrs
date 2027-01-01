@@ -25,8 +25,8 @@ type Episode struct {
 	Wanted bool
 	// asked says the download was grabbed for it, placed already or not.
 	asked bool
-	// airedSeason is the TMDB season of an episode NamedEpisodes renumbered.
-	airedSeason *int
+	// aired is the TMDB season and number of an episode NamedEpisodes renumbered.
+	aired *[2]int
 }
 
 // ShowTarget describes the show a download is placed into.
@@ -167,8 +167,8 @@ func EpisodeFactsFor(show string, year int, ids map[string]string, order string,
 		f.Absolute = append(f.Absolute, e.Ref.Absolute)
 		f.Titles = append(f.Titles, e.Name)
 		f.AirDays = append(f.AirDays, e.Ref.AirDay)
-		if e.airedSeason != nil {
-			f.OrderSeasons = append(f.OrderSeasons, *e.airedSeason)
+		if e.aired != nil {
+			f.Aired = append(f.Aired, *e.aired)
 		}
 	}
 	return f
@@ -179,8 +179,7 @@ func EpisodeFactsFor(show string, year int, ids map[string]string, order string,
 func NamedEpisodes(eps []Episode) []Episode {
 	out := make([]Episode, len(eps))
 	for i, e := range eps {
-		aired := e.Ref.Season
-		e.airedSeason = &aired
+		e.aired = &[2]int{e.Ref.Season, e.Ref.Episode}
 		e.Ref.Season, e.Ref.Episode = e.Ref.Named()
 		e.Ref.AltSeason, e.Ref.AltEpisode = 0, 0
 		out[i] = e

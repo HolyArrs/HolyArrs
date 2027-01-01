@@ -14,7 +14,7 @@ func TestEpisodeDaterReadsTMDB(t *testing.T) {
 	var hits atomic.Int32
 	discoverRig(t, languageTMDB(t, &hits))
 	got := mediafiles.EpisodeDater("21", 1, "es")
-	want := []mediafiles.DatedName{{AirDay: "2024-01-01", English: "Pilot", Name: "Piloto"}, {AirDay: "2024-01-08", English: "Two"}}
+	want := []mediafiles.DatedName{{AirDay: "2024-01-01", English: "Pilot", Name: "Piloto", Number: 1}, {AirDay: "2024-01-08", English: "Two", Number: 2}}
 	if !slices.Equal(got, want) {
 		t.Fatalf("season %+v, want %+v", got, want)
 	}

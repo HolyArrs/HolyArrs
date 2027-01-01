@@ -285,7 +285,7 @@ func TestSeasonNames(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := []SeasonName{{AirDay: "2020-01-02", English: "Pilot", Name: "Piloto"}, {English: "New"}}; !slices.Equal(got, want) {
+	if want := []SeasonName{{AirDay: "2020-01-02", English: "Pilot", Name: "Piloto", Number: 1}, {English: "New", Number: 2}}; !slices.Equal(got, want) {
 		t.Fatalf("season names %+v, want %+v", got, want)
 	}
 }
