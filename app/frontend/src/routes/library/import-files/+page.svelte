@@ -250,7 +250,7 @@
 		if (!p) return;
 		picks[f.path] = { ...p, replace: on };
 		ticked[f.path] = !blocker(f, picks[f.path]);
-		oneTickPerTrack(files, picks, ticked, f.path);
+		oneTickPerTrack(files, picks, ticked);
 	}
 
 	async function doImport() {
