@@ -526,6 +526,27 @@ test('Missing subtitles: the other kind drops the chosen title on a page opened 
 	await p.context().close();
 });
 
+test('Missing subtitles: after two quick filter changes the late answer to the first does not replace the rows', async ({ browser }) => {
+	const p = await oneShow(browser);
+	await p.goto('/library/missing-subtitles');
+	await expect(p.getByTestId('missing-subtitle')).toHaveCount(1);
+	let late = () => {};
+	const held = new Promise<void>((done) => (late = done));
+	await p.route(/missing\?language=es&(?!.*kind=)/, async (route) => {
+		await held;
+		await route.fallback();
+	});
+	await p.getByLabel('Language').selectOption('es');
+	await p.getByLabel('Kind').selectOption('movie');
+	await expect(p.getByTestId('missing-subtitle')).toHaveCount(0);
+	const answer = p.waitForResponse((r) => r.url().includes('language=es') && !r.url().includes('kind='));
+	late();
+	await answer;
+	await p.waitForTimeout(300);
+	await expect(p.getByTestId('missing-subtitle')).toHaveCount(0);
+	await p.context().close();
+});
+
 test('Missing subtitles: a title list that could not load is read again after the live stream may have missed news', async ({ browser }) => {
 	const p = await fresh(browser);
 	const live = await fakeLive(p);

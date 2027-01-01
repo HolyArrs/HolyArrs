@@ -42,20 +42,25 @@
 	const running = $derived(jobIds.length > 0 && done < jobIds.length);
 	const searchAllBusy = $derived(searchAllPending || running);
 
+	const rowsQuery = () => missingQuery({ language, kind, title }, limit, offset);
 	async function load() {
+		const asked = rowsQuery();
+		// After two quick filter changes the older answer can come last: it is not for the filters on screen.
+		const old = () => asked !== rowsQuery();
 		try {
 			const r = await api.get<{ missing: MissingRow[]; total: number }>(
-				'/subtitles/missing?' + missingQuery({ language, kind, title }, limit, offset) + '&titles=0'
+				'/subtitles/missing?' + asked + '&titles=0'
 			);
+			if (old()) return;
 			rows = r.missing;
 			const named = r.missing.find((x) => x.title_id === title);
 			if (named) seen = named;
 			total = r.total;
 			error = '';
 		} catch (e) {
-			error = message(e);
+			if (!old()) error = message(e);
 		} finally {
-			loaded = true;
+			if (!old()) loaded = true;
 		}
 	}
 
