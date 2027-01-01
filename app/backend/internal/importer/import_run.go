@@ -35,6 +35,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
 		return nil, fmt.Errorf("download %d: %w", downloadID, err)
 	}
+	ctx = withUnpackMark(ctx, d)
 	var dr domain.Downloader
 	early := false
 	if (d.State == "downloading" || d.State == "stalled") && len(d.SlotIDs) > 1 {
