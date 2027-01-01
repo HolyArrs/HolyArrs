@@ -161,7 +161,7 @@ export function createOwnedTitle() {
 					{ label: t('discover.titleOwned.chooseRelease'), icon: 'list', run: () => openPick(null) }
 				] as OwnTool[] }]),
 				{ group: t('discover.titleOwned.groupFiles'), items: [
-					...(book ? [] : [{ label: t('discover.titleOwned.renameFiles'), icon: 'copy' as const, run: () => (renameOpen = true) }]),
+					{ label: t('discover.titleOwned.renameFiles'), icon: 'copy' as const, run: () => (renameOpen = true) },
 					{ label: t('discover.titleOwned.addVersion'), icon: 'plus', run: () => void addVersion() },
 					{ label: t('discover.titleOwned.settings'), icon: 'tools', run: () => setTab('settings') }
 				] },

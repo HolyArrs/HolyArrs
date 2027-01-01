@@ -80,7 +80,17 @@ Books you don't have are listed too. Click the plus on one, choose **Ebook**, **
 
 If the metadata server doesn't answer, the page shows only the books in your Library.
 
-HolyArrs can't search for books, rename them or add them from **Search** yet. Kids do not see books, because books have no age rating.
+### Naming and renaming books
+
+Open **Settings → Naming** to set the folder and file patterns for books:
+
+- **Author folder** (`{author}` or `{author_sort}`), optional **Book series folder** (`{bookseries}`), and **Book folder** (`{book_title} ({year})`, `{bookseries_number}`).
+- **Book file** for ebooks and single-file audiobooks, and **Multipart audiobook files** for audiobooks in two or more parts (parts are numbered in order, such as `01` to `80`).
+- Click `?` on any pattern to see the available words and live examples.
+
+To rename a book already in your Library, open **More → Rename files** on the book's page (or **Rename files** under its **Settings** tab), or open **Library → Rename** for the whole Library. Companion files such as `cover.jpg` move with the book when its folder changes, and files in look-only folders are never renamed.
+
+HolyArrs can't search for books or add them from **Search** yet. Kids do not see books, because books have no age rating.
 
 ## Opening a title
 

@@ -385,7 +385,7 @@
 
 	$effect(() => {
 		const id = owned?.id, files = owned?.slots?.length ?? 0;
-		if (!id || !manage || book || ownTab !== 'settings' || own.renameOpen) return;
+		if (!id || !manage || ownTab !== 'settings' || own.renameOpen) return;
 		void files;
 		void sourceChanges;
 		void api.get<{ steps: RenameStep[] }>(`/titles/${id}/rename`).then((r) => (renameCount = splitSteps(r.steps).change.length), () => (renameCount = null));

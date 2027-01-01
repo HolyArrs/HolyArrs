@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
-	"log"
 	"os"
 	"path"
 	"path/filepath"
@@ -255,6 +254,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 		}
 		if d := filepath.Join(root, filepath.FromSlash(od)); importer.InsideReal(root, d) {
 			s.emptyOldMovieFolder(ctx, d, nd, to, false)
+			s.emptyOldBookFolder(ctx, d, nd, to)
 		}
 	}
 	if failed > 0 {
@@ -406,19 +406,21 @@ func (s *Service) finishRename(ctx context.Context, stepID, fileID int64, from, 
 			toRel, database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
 			return err
 		}
-		// The movie's whole folder moved (Group by genre, or a new folder
-		// name from the pattern): the Version's folder follows it.
-		// A folder renamed and grouped in one go leaves a top folder for a
-		// grouped one; a season folder made inside a show's is neither.
-		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd && (path.Base(od) == path.Base(nd) || path.Dir(od) == path.Dir(nd) || path.Dir(od) == "." && !strings.HasPrefix(nd, od+"/")) {
-			// A show's folder moves only by its own folder step.
-			res, err := tx.Exec(`UPDATE versions SET folder_name = ? WHERE id = ? AND folder_name = ?
-				AND title_id NOT IN (SELECT id FROM titles WHERE kind = 'show')`, nd, f.VersionID, od)
-			if err != nil {
+		// A movie or book folder that moved takes its Version's folder along.
+		if od, nd := path.Dir(f.RelativePath), path.Dir(toRel); od != nd {
+			if moved, err := mediafiles.BookRenameFolderTx(ctx, tx, f.VersionID, od, nd); err != nil {
 				return err
-			}
-			if n, _ := res.RowsAffected(); n > 0 {
+			} else if moved {
 				left = filepath.Join(root, filepath.FromSlash(od))
+			} else if path.Base(od) == path.Base(nd) || path.Dir(od) == path.Dir(nd) || path.Dir(od) == "." && !strings.HasPrefix(nd, od+"/") {
+				res, err := tx.Exec(`UPDATE versions SET folder_name = ? WHERE id = ? AND folder_name = ?
+					AND title_id NOT IN (SELECT id FROM titles WHERE kind = 'show')`, nd, f.VersionID, od)
+				if err != nil {
+					return err
+				}
+				if n, _ := res.RowsAffected(); n > 0 {
+					left = filepath.Join(root, filepath.FromSlash(od))
+				}
 			}
 		}
 		_, err := tx.Exec("UPDATE rename_steps SET state = 'done', error = NULL WHERE id = ?", stepID)
@@ -652,12 +654,6 @@ func nullID(id int64) any {
 	return id
 }
 
-// isPlainDir says d is a folder itself, not a link to one.
-func isPlainDir(d string) bool {
-	fi, err := os.Lstat(d)
-	return err == nil && fi.IsDir()
-}
-
 // emptyOldMovieFolder moves what is left in a movie's old folder (d) to
 // its new one (nd) once its video moved there, then removes d when empty.
 // It acts only when the Version's folder is now nd (the movie folder moved
@@ -771,29 +767,6 @@ func (s *Service) catchUpMovieFolders(ctx context.Context) {
 			continue
 		}
 		s.emptyOldMovieFolder(ctx, d, nd, st.rel, true)
-	}
-}
-
-// moveSidecars carries the rest of a movie folder (.nfo, artwork, an
-// Extras folder, notes; see movesWithMovie) from its old folder to the new
-// one after the video moved (#1502). Another video, a link, HolyArrs' own
-// ID files and anything whose name is already taken in the new folder
-// stay, so the old folder is then kept.
-func moveSidecars(from, to string, keep map[string]bool) {
-	ents, err := os.ReadDir(from)
-	if err != nil {
-		return
-	}
-	for _, e := range ents {
-		if ok, _ := movesWithMovie(from, e); !ok || keep[strings.ToLower(e.Name())] || isOwnIDFile(filepath.Join(from, e.Name())) {
-			continue
-		}
-		dst := filepath.Join(to, e.Name())
-		if _, err := os.Lstat(dst); err == nil {
-			continue
-		}
-		if err := os.Rename(filepath.Join(from, e.Name()), dst); err != nil {
-			log.Printf("rename: %s stays in %s: %v", e.Name(), from, err)
-		}
+		s.emptyOldBookFolder(ctx, d, nd, st.rel)
 	}
 }

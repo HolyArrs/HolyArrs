@@ -16,6 +16,8 @@ export { leftInDownloader, needsFolder, standInFolder } from './hands-off.ts';
 export { saveHref } from './save-to-device.ts';
 export { saveClick } from './save-click.ts';
 export { airDateChoices } from './organise.ts';
+export { bookWords } from './organise.ts';
+export type { BookExamples } from './organise.ts';
 export { albumFolderLine } from './organise.ts';
 export { artName } from './title-page.ts';
 export { barOf } from './poster.ts';

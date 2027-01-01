@@ -21,6 +21,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 )
 
 // KindRename is the Job that renames Files to the naming pattern.
@@ -466,10 +467,10 @@ func planHash(plan []RenameStep, ns mediafiles.NamingSettings) string {
 }
 
 func planRename(ctx context.Context, db Reader, ns mediafiles.NamingSettings, titleIDs []int64, showFolders bool) ([]RenameStep, error) {
-	// Books have no naming words yet, so no rename touches them.
-	where, args := "state != 'removed' AND kind != 'book' ORDER BY sort_name, id", []any{}
+	shown := mediafiles.ShownTitlesSQL("titles")
+	where, args := "state != 'removed' AND "+shown+" ORDER BY sort_name, id", []any{}
 	if len(titleIDs) > 0 {
-		where = "state != 'removed' AND kind != 'book' AND id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(titleIDs)), ",") + ") ORDER BY sort_name, id"
+		where = "state != 'removed' AND " + shown + " AND id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(titleIDs)), ",") + ") ORDER BY sort_name, id"
 		for _, id := range titleIDs {
 			args = append(args, id)
 		}
@@ -526,6 +527,22 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 		if versions == nil {
 			versions, folderRows = map[int64]mediafiles.Version{}, map[int64]mediafiles.LibraryFolder{}
 		}
+		var bookTargets map[int64]string
+		if t.Kind == "book" && startup.FeatureOn(startup.Books) {
+			for _, f := range files {
+				if _, ok := versions[f.VersionID]; !ok {
+					var v mediafiles.Version
+					if err := database.Get(ctx, db, "versions", f.VersionID, &v); err != nil {
+						return nil, err
+					}
+					versions[f.VersionID] = v
+				}
+			}
+			var err error
+			if files, bookTargets, err = bookRenameTargets(ctx, db, ns, t, files, versions); err != nil {
+				return nil, err
+			}
+		}
 		for _, f := range files {
 			v, ok := versions[f.VersionID]
 			if !ok {
@@ -547,7 +564,13 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			st := RenameStep{FileID: f.ID, TitleID: t.ID, TitleName: t.Name, VersionID: v.ID, LibraryFolderID: lf.ID, Origin: f.Origin,
 				From: f.RelativePath, root: lf.Path}
 			var to string
-			if t.Kind != "show" && t.Kind != "artist" {
+			if t.Kind == "book" {
+				to = bookTargets[f.ID]
+				if to == "" {
+					continue
+				}
+			}
+			if t.Kind != "show" && t.Kind != "artist" && t.Kind != "book" {
 				facts := fileFacts(t, f)
 				name := importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition)
 				dir := path.Dir(f.RelativePath)
@@ -649,7 +672,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			if st.Skip == "" {
 				st.To = to
 				taken[strings.ToLower(to)] = true
-				if t.Kind != "artist" { // music has no subtitles or sound files
+				if t.Kind != "artist" && t.Kind != "book" { // music and books have no subtitles or sound files
 					own := !v.SharedFolder && v.FolderName != "" && strings.HasPrefix(f.RelativePath, v.FolderName+"/")
 					if own {
 						used, err := rows.folderUsedByOther(ctx, db, lf.ID, v.ID, v.FolderName)

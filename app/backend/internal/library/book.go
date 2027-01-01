@@ -9,7 +9,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -211,7 +210,7 @@ func (s *Service) AddBook(ctx context.Context, id string, opt BookAddOptions, by
 		ReleaseGate: opt.ReleaseGate, GateDelayDays: opt.GateDelayDays, GateDriver: "none", MusicTypes: []string{}, WhyAdded: opt.WhyAdded,
 		Artwork: []string{}, State: "active", Tags: TitleTags(lf, opt.Tags)}
 	applyBook(&t, b, true, now)
-	want := bookFolder(ns, t, authorNames(b))
+	want := bookFolder(ns, t, b)
 	var onDisk FolderList
 	if opt.place == nil {
 		onDisk = listForAdd(lf.Path, want)
@@ -408,28 +407,29 @@ func authorNames(b metadata.Book) []string {
 	return out
 }
 
-// bookFolder is a new book's folder: "First Author/Name (Year)".
-func bookFolder(ns mediafiles.NamingSettings, t mediafiles.Title, authors []string) string {
-	// Short enough that a label still fits in what a Version's folder may take.
-	part := func(name string, most int) string {
-		name = mediafiles.CleanWith(ns, name)
-		for len(name) > most {
-			_, size := utf8.DecodeLastRuneInString(name)
-			name = name[:len(name)-size]
-		}
-		return strings.Trim(name, ". ")
-	}
-	name := part(t.Name, 80)
-	if name == "" {
-		name = "Book " + part(t.SourceIDs[mediafiles.BookIDKey], 40)
-	}
+// bookFolder is a new book's folder from the book naming patterns.
+func bookFolder(ns mediafiles.NamingSettings, t mediafiles.Title, b metadata.Book) string {
+	f := mediafiles.BookFacts{Title: t.Name}
 	if t.Year != nil {
-		name += " (" + strconv.Itoa(*t.Year) + ")"
+		f.Year = *t.Year
 	}
-	if len(authors) > 0 {
-		if author := part(authors[0], 60); author != "" {
-			return author + "/" + name
+	if len(b.Authors) > 0 {
+		f.Author = b.Authors[0].Name
+		f.AuthorSort = authorSortName(b.Authors[0].Name)
+	}
+	for _, s := range b.Series {
+		if s.Main || f.Series == "" {
+			f.Series, f.SeriesNumber = s.Name, s.Position
+			if s.Main {
+				break
+			}
 		}
 	}
-	return name
+	if mediafiles.CleanWith(ns.For(mediafiles.PartBooks), f.Title) == "" {
+		f.Title = "Book " + mediafiles.CleanWith(ns.For(mediafiles.PartBooks), t.SourceIDs[mediafiles.BookIDKey])
+	}
+	if len(b.Authors) == 0 {
+		return mediafiles.BookFolder(ns, f)
+	}
+	return mediafiles.BookFolderPath(ns, f)
 }

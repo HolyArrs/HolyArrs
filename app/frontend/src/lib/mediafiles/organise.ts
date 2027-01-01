@@ -232,6 +232,9 @@ export interface NamingSettings {
 	music_rename_on_import?: boolean;
 	music_colon?: string;
 	music_illegal?: string;
+	book_rename_on_import?: boolean;
+	book_colon?: string;
+	book_illegal?: string;
 	// App language whose name new movie and show names use; '' keeps English.
 	title_language?: string;
 	adopt_scan_limit: number;
@@ -253,6 +256,20 @@ export interface NamingSettings {
 	disc_folders?: boolean;
 	disc_folder_pattern?: string;
 	music_read_tags?: boolean;
+	book_author_folder_pattern?: string;
+	book_series_folders?: boolean;
+	book_series_folder_pattern?: string;
+	book_folder_pattern?: string;
+	book_file_pattern?: string;
+	book_part_pattern?: string;
+}
+
+export interface BookExamples {
+	author_folder?: string;
+	series_folder?: string;
+	book_folder?: string;
+	ebook?: string;
+	audiobook_part?: string;
 }
 
 export interface MusicExamples {
@@ -279,6 +296,7 @@ export interface NamingView {
 	example_folder: string;
 	example_episodes?: EpisodeExamples;
 	example_music?: MusicExamples;
+	example_books?: BookExamples;
 }
 
 export interface FileRules {
@@ -305,6 +323,8 @@ export interface DeleteScope {
 }
 
 export const musicWords = ['artist', 'artist_sort', 'album', 'album_type', 'disc', 'track', 'track_title', 'track_artist', 'format', 'medium_format'];
+
+export const bookWords = ['author', 'author_sort', 'book_title', 'book_sort_title', 'bookseries', 'bookseries_number', 'narrator', 'part', 'part_total'];
 
 export const showWords = ['season', 'season_padded', 'episode', 'episode_title', 'air_date', 'absolute'];
 

@@ -147,8 +147,15 @@ func planRepoint(ctx context.Context, db *sql.DB, ns mediafiles.NamingSettings) 
 		}
 		facts := mediafiles.NameFacts{Title: t.Name, Year: year, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], TVmaze: t.SourceIDs["tvmaze"], IMDB: t.SourceIDs["imdb"], Genre: firstGenre(t.Genres)}
 		want := mediafiles.MovieFolder(ns, facts)
-		if lf.Kind == "show" {
+		switch lf.Kind {
+		case "show":
 			want = mediafiles.ShowFolderIn(ns, facts)
+		case "book":
+			meta, err := mediafiles.BookNamingMetaOf(ctx, db, t.ID)
+			if err != nil {
+				return nil, err
+			}
+			want = mediafiles.BookFolderPath(ns, bookFactsFor(t, year, v, meta, "", 0, 1))
 		}
 		fold, ok := folds[lf.Path]
 		if !ok {

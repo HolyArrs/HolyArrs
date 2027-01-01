@@ -11,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 )
@@ -311,8 +312,34 @@ func (h *OrganiseHandlers) getNaming(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	file, folder := namingExamples(ns)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"naming": ns, "words": mediafiles.Words, "example": file, "example_folder": folder,
-		"example_episodes": episodeExamples(ns), "example_music": musicExamples(ns)})
+	booksOn := startup.FeatureOn(startup.Books)
+	out := map[string]any{"naming": ns, "words": mediafiles.NamingWords(booksOn), "example": file, "example_folder": folder,
+		"example_episodes": episodeExamples(ns), "example_music": musicExamples(ns)}
+	if booksOn {
+		out["example_books"] = bookExamples(ns)
+	}
+	webserver.WriteJSON(w, http.StatusOK, out)
+}
+
+// bookExamples names sample book files by the book patterns: a single ebook
+// and part 7 of an 80-part audiobook in a book series.
+func bookExamples(ns mediafiles.NamingSettings) map[string]string {
+	ebook := mediafiles.BookFacts{
+		Author: "Mara Ellwood", Title: "The Salt Lantern", Year: 2015,
+		Series: "The Tidewater Lamps", SeriesNumber: "1", Ext: ".epub",
+	}
+	audio := mediafiles.BookFacts{
+		Author: "Mara Ellwood", Title: "The Drowned Observatory", Year: 2018,
+		Series: "The Tidewater Lamps", SeriesNumber: "2", Narrator: "Imogen Vale",
+		Part: 7, Parts: 80, Ext: ".mp3",
+	}
+	return map[string]string{
+		"author_folder":  mediafiles.BookAuthorFolder(ns, ebook),
+		"series_folder":  mediafiles.BookSeriesFolder(ns, audio),
+		"book_folder":    mediafiles.BookFolderPath(ns, ebook),
+		"ebook":          mediafiles.BookPath(ns, ebook),
+		"audiobook_part": mediafiles.BookPath(ns, audio),
+	}
 }
 
 // musicExamples names sample tracks by the music patterns: a track, a track
@@ -382,7 +409,11 @@ func (h *OrganiseHandlers) namingExample(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	file, folder := namingExamples(ns)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"example": file, "example_folder": folder, "example_episodes": episodeExamples(ns), "example_music": musicExamples(ns)})
+	out := map[string]any{"example": file, "example_folder": folder, "example_episodes": episodeExamples(ns), "example_music": musicExamples(ns)}
+	if startup.FeatureOn(startup.Books) {
+		out["example_books"] = bookExamples(ns)
+	}
+	webserver.WriteJSON(w, http.StatusOK, out)
 }
 
 func (h *OrganiseHandlers) putNaming(w http.ResponseWriter, r *http.Request) {

@@ -18,6 +18,15 @@ test('without the books switch nothing of books shows on the folder screens', as
 	await expect(page.getByTestId('library-card').first()).toBeVisible();
 	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
 
+	await page.goto('/settings/naming');
+	await expect(page.getByTestId('naming-example')).toBeVisible();
+	await expect(page.getByTestId('book-naming')).toHaveCount(0);
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook|narrat/i);
+	const naming = await (await (await api(page))('GET', '/settings/naming')).json() as { example_books?: unknown; words: Record<string, string> };
+	expect(naming.example_books).toBeUndefined();
+	expect(naming.words.book_title).toBeUndefined();
+	expect(naming.words.narrator).toBeUndefined();
+
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });
 	const r = await (await api(page))('POST', '/library-folders', { path, kind: 'book' });

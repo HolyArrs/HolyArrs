@@ -427,3 +427,122 @@ func BookNamesOf(ctx context.Context, q database.Lister, titleID int64) (names, 
 	}
 	return names, authors, series, rows.Err()
 }
+
+// BookNamingMeta holds the first author, main series and editions of a book
+// for building its folder and file names.
+type BookNamingMeta struct {
+	Author       string
+	AuthorSort   string
+	Series       string
+	SeriesNumber string
+	Editions     []BookEdition
+}
+
+// BookNamingMetaOf reads the author, main series and editions of a book.
+func BookNamingMetaOf(ctx context.Context, q database.Lister, titleID int64) (BookNamingMeta, error) {
+	var out BookNamingMeta
+	rows, err := q.QueryContext(ctx, `SELECT a.name, a.sort_name FROM book_authors a
+		JOIN book_author_titles l ON l.author_id = a.id WHERE l.title_id = ? ORDER BY l.position, a.id LIMIT 1`, titleID)
+	if err != nil {
+		return out, err
+	}
+	if rows.Next() {
+		err = rows.Scan(&out.Author, &out.AuthorSort)
+	}
+	if err = errors.Join(err, rows.Err(), rows.Close()); err != nil {
+		return out, err
+	}
+	rows, err = q.QueryContext(ctx, `SELECT s.name, l.position FROM book_series s
+		JOIN book_series_titles l ON l.series_id = s.id WHERE l.title_id = ? AND l.is_main = 1 LIMIT 1`, titleID)
+	if err != nil {
+		return out, err
+	}
+	if rows.Next() {
+		err = rows.Scan(&out.Series, &out.SeriesNumber)
+	}
+	if err = errors.Join(err, rows.Err(), rows.Close()); err != nil {
+		return out, err
+	}
+	out.Editions, err = BookEditions(ctx, q, titleID)
+	return out, err
+}
+
+// BookRenameFolderTx updates a book Version's folder when a rename moves its
+// files to another folder, and updates shared_folder marks on both folders.
+func BookRenameFolderTx(ctx context.Context, tx *sql.Tx, versionID int64, oldDir, newDir string) (bool, error) {
+	if oldDir == newDir || newDir == "" || newDir == "." {
+		return false, nil
+	}
+	var lfID int64
+	var bookFmt, cur string
+	err := tx.QueryRowContext(ctx, "SELECT library_folder_id, book_format, folder_name FROM versions WHERE id = ?", versionID).Scan(&lfID, &bookFmt, &cur)
+	if err != nil || bookFmt == "" {
+		return false, err
+	}
+	if cur != oldDir {
+		return false, nil
+	}
+	if _, err := tx.ExecContext(ctx, "UPDATE versions SET folder_name = ? WHERE id = ?", newDir, versionID); err != nil {
+		return false, err
+	}
+	if err := ShareBookFolderTx(tx, lfID, oldDir); err != nil {
+		return false, err
+	}
+	if err := ShareBookFolderTx(tx, lfID, newDir); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+// BookFolderMoveInfo checks whether toRel belongs to a book Version whose
+// folder is now path.Dir(toRel), returning its Library folder id and root.
+func BookFolderMoveInfo(ctx context.Context, q database.Querier, toRel string) (lfID int64, root string, ok bool) {
+	err := q.QueryRowContext(ctx, `SELECT v.library_folder_id, lf.path FROM files f JOIN versions v ON v.id = f.version_id
+		JOIN library_folders lf ON lf.id = v.library_folder_id
+		WHERE lower(f.relative_path) = lower(?) AND f.relative_path = ? AND v.folder_name = ? AND lf.kind = 'book' LIMIT 1`,
+		toRel, toRel, path.Dir(toRel)).Scan(&lfID, &root)
+	return lfID, root, err == nil
+}
+
+// BookFolderHasLiveMain reports whether any live main File still sits under
+// dir (relative to the Library folder lfID).
+func BookFolderHasLiveMain(ctx context.Context, q database.Querier, lfID int64, dir string) (bool, error) {
+	esc := strings.NewReplacer(`!`, `!!`, "%", `!%`, "_", `!_`).Replace(dir)
+	var has bool
+	err := q.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM files f JOIN versions v ON v.id = f.version_id
+		WHERE v.library_folder_id = ? AND f.role = 'main' AND f.state IN ('present', 'missing') AND f.slot_ids != '[]'
+		AND lower(f.relative_path) LIKE lower(?) ESCAPE '!')`, lfID, esc+"/%").Scan(&has)
+	return has, err
+}
+
+// BookCompanionRowsIn lists non-main or unlinked found Files under dir of lfID.
+func BookCompanionRowsIn(ctx context.Context, q database.Lister, lfID int64, dir string) (map[int64]string, error) {
+	esc := strings.NewReplacer(`!`, `!!`, "%", `!%`, "_", `!_`).Replace(dir)
+	rows, err := q.QueryContext(ctx, `SELECT f.id, f.relative_path FROM files f JOIN versions v ON v.id = f.version_id
+		WHERE v.library_folder_id = ? AND (f.role != 'main' OR (f.origin = 'found' AND f.slot_ids = '[]'))
+		AND lower(f.relative_path) LIKE lower(?) ESCAPE '!'`, lfID, esc+"/%")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[int64]string{}
+	for rows.Next() {
+		var id int64
+		var p string
+		if err := rows.Scan(&id, &p); err != nil {
+			return nil, err
+		}
+		out[id] = p
+	}
+	return out, rows.Err()
+}
+
+// MoveFileRowsTx updates relative_path for moved companion or note files.
+func MoveFileRowsTx(ctx context.Context, tx *sql.Tx, moved map[int64]string) error {
+	for id, np := range moved {
+		if _, err := tx.ExecContext(ctx, "UPDATE files SET relative_path = ? WHERE id = ?", np, id); err != nil {
+			return err
+		}
+	}
+	return nil
+}

@@ -129,5 +129,22 @@
 	"books.ask.progress": "Adding {n} of {total}",
 	"books.ask.someFailed": "Couldn't add these books:",
 	"books.ask.stop": "Stop",
-	"books.set.couldNotSave": "Couldn't save"
+	"books.set.couldNotSave": "Couldn't save",
+	"books.naming.card": "Book names",
+	"books.naming.advanced": "Book series folders",
+	"books.naming.authorFolder": "Author folder",
+	"books.naming.authorFolderHint": "The top folder for each author.",
+	"books.naming.bookFolder": "Book folder",
+	"books.naming.bookFolderHint": "One folder per book under its author.",
+	"books.naming.filePattern": "Book file",
+	"books.naming.filePatternHint": "Used for ebooks and single-file audiobooks.",
+	"books.naming.partPattern": "Multipart audiobook files",
+	"books.naming.partPatternHint": "Used when an audiobook has two or more parts; parts stay in order (01 to 80).",
+	"books.naming.booksetFolders": "Put books in book series folders",
+	"books.naming.booksetFoldersHint": "Adds a book series folder between the author and book folders when the book belongs to a series.",
+	"books.naming.booksetPattern": "Book series folder",
+	"books.naming.booksetPatternHint": "Only used when the book belongs to a series.",
+	"books.naming.words": "Words you can use in book patterns",
+	"books.naming.addWord": "Add {word} to book pattern",
+	"books.naming.renameBooks": "Books"
 }

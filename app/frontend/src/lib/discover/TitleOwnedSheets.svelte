@@ -17,10 +17,10 @@
 		{#if o.kind !== 'book'}
 		<ReleaseSheet bind:open={own.pickOpen} titleId={o.id} name={o.name} scope={own.pickScope} show={o.kind === 'show'} onchosen={() => own.loadOwned(o.id)} />
 		<HeldBetterSheet bind:open={own.heldOpen} name={o.name} held={own.held} {stepLabel} onchosen={() => own.loadOwned(o.id)} />
+		{/if}
 		<Sheet bind:open={own.renameOpen} title={t('discover.titleOwnedSheets.renameFiles')} description={o.name} size="md">
 			{#if own.renameOpen}<RenamePreview titleId={o.id} show={o.kind === 'show'} onDone={() => { own.renameOpen = false; void own.loadOwned(o.id, true); }} />{/if}
 		</Sheet>
-		{/if}
 		<ChangeMatchSheet bind:open={own.matchOpen} titleId={o.id} name={o.provider_name || o.name} year={o.year} {kind} source={o.show?.details_source} ondone={() => void own.loadOwned(o.id, true)} />
 		<DeleteSheet bind:open={own.deleteOpen} titleId={o.id} name={o.name} {kind} ondone={() => { ondeleted?.(); own.owned = null; own.ownedEvents = []; own.ownTab = 'overview'; }} />
 	{/if}
