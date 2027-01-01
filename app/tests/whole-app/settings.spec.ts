@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { noSidewaysScroll, owner, signIn, addFromSearch } from '../helpers/helpers.ts';
+import { api } from '../helpers/api.ts';
 
 // Settings: My account on top, then the six groups, setting search with a deep link that scrolls to
 // and highlights the field, the save bar and its leave guard, Advanced
@@ -135,6 +136,36 @@ test('the minimal look is saved in this browser, lasts a reload, and Full brings
 	await looks.getByRole('radio', { name: 'Full' }).click();
 	await expect(page.locator('html')).not.toHaveAttribute('data-look', /./);
 	await expect(page.getByTestId('wall-off-minimal')).toHaveCount(0);
+});
+
+test('typing from a settings page goes on in the Settings home search, also before it shows', async () => {
+	for (const delay of [20, 250]) {
+		await page.goto('/settings/downloaders');
+		await page.getByTestId('search-box').click();
+		await page.keyboard.type('folder', { delay });
+		await expect(page).toHaveURL(/\/settings$/);
+		await expect(page.locator('#settings-find')).toBeFocused();
+		await expect(page.locator('#settings-find')).toHaveValue('folder');
+		// One move, however fast the letters came: Back is one press.
+		await page.goBack();
+		await expect(page).toHaveURL(/\/settings\/downloaders$/);
+	}
+});
+
+test('a member typing on their account settings gets the normal search', async ({ browser }) => {
+	await page.goto('/settings');
+	const call = await api(page);
+	const inv = (await (await call('POST', '/users/invites', { role: 'member' })).json()) as { path: string };
+	const ctx = await browser.newContext();
+	const joined = await ctx.request.post(`/api/v1/auth/invites/${inv.path.split('/').pop()}`, { data: { ...owner(), name: 'visitor' } });
+	expect(joined.status()).toBe(201);
+	const member = await ctx.newPage();
+	await member.goto('/settings/account');
+	await member.getByTestId('search-box').click();
+	await member.keyboard.type('folder', { delay: 20 });
+	await expect(member).toHaveURL(/\/search\?q=folder$/);
+	await expect(member.getByTestId('search-box')).toBeFocused();
+	await ctx.close();
 });
 
 test('search by another word, and the keyboard reaches the result', async () => {
