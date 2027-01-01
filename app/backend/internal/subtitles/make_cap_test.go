@@ -41,7 +41,7 @@ func (l liveJobs) makes(n, byHand int) {
 	}
 }
 
-// A search queues no more than makeCap makes. One past the cap waits for a
+// A search queues no more than MakeCap makes. One past the cap waits for a
 // later search: no lower-ranked file is saved in its place, and the wish is
 // tried again on the usual schedule.
 func TestMakeCap_SearchWaitsPastTheCap(t *testing.T) {
@@ -52,7 +52,7 @@ func TestMakeCap_SearchWaitsPastTheCap(t *testing.T) {
 	withPluginSite(t, f, p, nil)
 	wishAll(t, f, Want{Language: "fr"})
 	live := newLiveJobs(t, f)
-	live.makes(makeCap, 2)
+	live.makes(DefaultSettings().MakeCap, 2)
 
 	res, err := s.Search(ctx, f.movieFile, SearchOptions{}, domain.System)
 	if err != nil || len(res.Outcomes) != 1 {
@@ -100,7 +100,7 @@ func TestMakeCap_BelowTheCapQueues(t *testing.T) {
 	s, q := svc(t, f, &fakesite.Site{})
 	withPluginSite(t, f, pluginStub(), nil)
 	wishAll(t, f, Want{Language: "fr"})
-	newLiveJobs(t, f).makes(makeCap-1, 5)
+	newLiveJobs(t, f).makes(DefaultSettings().MakeCap-1, 5)
 	res, err := s.Search(ctx, f.movieFile, SearchOptions{}, domain.System)
 	if err != nil || res.Outcomes[0].Result != "making" || len(*q) != 1 || (*q)[0].kind != KindMake {
 		t.Fatalf("%+v %v %+v", res, err, *q)
@@ -203,3 +203,27 @@ func TestMakePause_SweepMarksItsSearches(t *testing.T) {
 }
 
 func str(v any) string { s, _ := v.(string); return s }
+
+// The owner can raise the cap for a plugin that keeps its own queue.
+func TestMakeCap_Setting(t *testing.T) {
+	f := newFix(t)
+	ctx := context.Background()
+	s, q := svc(t, f, &fakesite.Site{})
+	newLiveJobs(t, f).makes(3, 0)
+	req := MakeRequest{Want: Want{Language: "fr"}, SiteID: 1, SiteKey: "k"}
+	if err := s.QueueMake(ctx, f.movieFile, req); err == nil {
+		t.Fatal("queued past the default cap")
+	}
+	set := ReadSettings(ctx, f.st.Read())
+	set.MakeCap = 4
+	if err := SaveSettings(ctx, f.st, set, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.QueueMake(ctx, f.movieFile, req); err != nil || len(*q) != 1 {
+		t.Fatalf("under the raised cap: %v %+v", err, *q)
+	}
+	set.MakeCap = 0
+	if err := set.Validate(); err == nil {
+		t.Fatal("a cap of 0 passed")
+	}
+}

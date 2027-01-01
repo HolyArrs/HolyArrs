@@ -6929,6 +6929,11 @@
             },
             "type": "array"
           },
+          "make_cap": {
+            "maximum": 1000,
+            "minimum": 1,
+            "type": "integer"
+          },
           "pass_mark_episode": {
             "maximum": 100,
             "minimum": 0,
