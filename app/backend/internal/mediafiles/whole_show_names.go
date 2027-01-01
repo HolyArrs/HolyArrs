@@ -1,7 +1,6 @@
 package mediafiles
 
 import (
-	"path"
 	"regexp"
 	"slices"
 	"strconv"
@@ -13,18 +12,21 @@ import (
 var (
 	// oneVideoFile is a name with a video's or a disc image's ending: one
 	// file, not a pack.
-	oneVideoFile = regexp.MustCompile(`(?i)^\.(?:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g|iso)$`)
+	oneVideoFile = regexp.MustCompile(`(?i)\.(?:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g|iso)(?:$|\s*[\[(])`)
 	packWords    = map[string]bool{"complete": true, "batch": true}
 	// splitTag is a tag written with a space, dot or hyphen inside, which the
 	// words of a clean name would take apart.
-	splitTag = regexp.MustCompile(`(?i)\b(?:blu[ .-]?ray|web[ .-]?(?:dl|rip)|(?:hi[ .-]?)?(?:8|10)[ .-]?bit|[hx][ .]?26[45]|dts[ .-]?hd(?:[ .-]?ma)?|(?:aac|ac-?3|e-?ac-?3|ddp|dd\+|dts|flac|opus|truehd)[ .]?[1-7]\.[01]|[57]\.1|[26] ?ch|multi(?:ple)?[ .-]?sub(?:s|titles?)?|dual[ .-]?audio)\b`)
+	splitTag = regexp.MustCompile(`(?i)\b(?:blu[ .-]?ray|web[ .-]?(?:dl|rip)|(?:hi[ .-]?)?(?:8|10)[ .-]?bits?|[hx][ .]?26[45]|dts[ .-]?hd(?:[ .-]?ma)?|(?:aac|ac-?3|e-?ac-?3|ddp|dd\+|dts|flac|opus|truehd)[ .]?[1-7]\.[01]|[57]\.1|[26] ?ch|multi(?:ple)?[ .-]?sub(?:s|titles?)?|dual[ .-]?audio|bd[ .-]?rip|b[ .-]?global|u[ .-]?next|e[ .-]?subs?|dolby[ .-]?vision|\d+(?:\.\d+)? ?fps|crf ?\d\d)\b`)
 	// subtitleMark says in Chinese which subtitles a file has.
 	subtitleMark = regexp.MustCompile(`^[简繁中日英內内嵌封外挂掛双雙语語字幕体體文]+$`)
 	checksum     = regexp.MustCompile(`^[0-9a-f]{8}$`)
 	// wholeWords may stand beside a show's name in the name of its whole pack,
 	// besides the tags releasename knows.
 	wholeWords = map[string]bool{"complete": true, "batch": true, "tv": true, "end": true, "fin": true, "sub": true, "subs": true,
-		"subbed": true, "subtitle": true, "subtitles": true, "multiple": true, "audio": true, "dub": true, "uncensored": true, "and": true, "sdr": true, "mkv": true, "mp4": true}
+		"subbed": true, "subtitle": true, "subtitles": true, "multiple": true, "audio": true, "dub": true, "uncensored": true, "and": true, "sdr": true, "mkv": true, "mp4": true,
+		// Streaming services, then how the video and its subtitles were made.
+		"cr": true, "hidive": true, "hidi": true, "adn": true, "bili": true, "funi": true, "abema": true, "hulu": true,
+		"main10": true, "vfr": true, "uncut": true, "lossless": true, "softsubs": true, "vostfr": true, "jp": true, "jap": true}
 	// extraTags are bonus material: fine beside the show in a pack that says it
 	// holds more, and not the show on their own.
 	extraTags = map[string]bool{"extra": true, "extras": true, "bonus": true, "featurette": true, "featurettes": true}
@@ -59,7 +61,7 @@ func onlyWholeWords(words []string, year int, extras bool) bool {
 // has it too, its year is not the show's, or it says anything that
 // onlyWholeWords does not know.
 func wholeShow(p releasename.Result, lib []TitleRef) releasename.Result {
-	if p.Kind.Value != "movie" || p.Show != nil || !namesVideo(p) || oneVideoFile.MatchString(path.Ext(p.Original)) {
+	if p.Kind.Value != "movie" || p.Show != nil || !namesVideo(p) || oneVideoFile.MatchString(p.Original) {
 		return p
 	}
 	name, pack := withoutPackWord(releasename.StripSitePrefix(p.Original))

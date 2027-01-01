@@ -23,6 +23,13 @@ func TestParseForLibraryReadsAWholeShow(t *testing.T) {
 		{"[Lab Fansub] Dungeon no Naka no Hito [1080p Batch]", "Lab Fansub"},
 		{"[NH] Dungeon People (Dungeon no Naka no Hito) [1080p]", "NH"},
 		{"[NH] Dungeon People (2024) [1080p]", "NH"},
+		// Streaming services and other tags release groups write.
+		{"[Yameii] Dungeon People [English Dub] [CR WEB-DL 1080p]", "Yameii"},
+		{"[Erai-raws] Dungeon People [1080p CR WEB-DL AVC AAC][MultiSub][Batch]", "Erai-raws"},
+		{"[EMBER] Dungeon People (2024) [BDRip] [1080p Dual Audio HEVC 10 bits DDP5.1]", "EMBER"},
+		{"[G] Dungeon People (CR WEB-DL 1080p AVC AAC)", "G"},
+		{"[G] Dungeon People (HIDIVE ADN BILI FUNi B-Global U-NEXT ABEMA HULU 1080p)", "G"},
+		{"[G] Dungeon People [BD-Rip 1080p 10bits 23.976fps CRF18 Main10 Dolby Vision][VOSTFR][E-Subs][Softsubs][JP][Uncut][Lossless]", "G"},
 		// Complete packs that carry extras too.
 		{"[G] Dungeon People (Complete) (1080p) [Extras]", "G"},
 		{"[G] Dungeon People (Complete) + Extras [BD 1080p]", "G"},
@@ -195,7 +202,7 @@ func TestWholeShowRefusesUnknownWords(t *testing.T) {
 		"[1080p] [Deleted Scenes]", "[1080p] [Behind the Scenes]", "[1080p] [Bonuses]", "[1080p] [Shorts]", "[1080p] [Omake]",
 		"[1080p] [Picture Drama]", "[1080p] [Stage Play]", "[1080p] [SPs]", "[1080p] [Menus]", "[1080p] [Arc 2]", "[1080p] [Box 1]",
 		"[BD BOX 2] [1080p]", "[D1] [1080p]", "[BD1] [1080p]", "[Batch 2] [1080p]", "[1080p] [Manga]", "[Artbook] [1080p]",
-		"[1080p].exe", "[1080p].zip", "[1080p].iso", "[Trailer] (Complete) [1080p]", "(Complete) [1080p] [Sample]",
+		"[1080p].exe", "[1080p].zip", "[1080p].iso", ".mkv [1080p]", "[1080p] [RAW]", "[1080p] [Weekly]", "[1080p] [Global]", "[1080p] [Vision]", "[Trailer] (Complete) [1080p]", "(Complete) [1080p] [Sample]",
 	} {
 		names = append(names, "[GRP] Dungeon People "+beside)
 	}
