@@ -15,11 +15,12 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { forgetTags, switchDropped } from '#lib/ui/tags.ts';
 	import Sheet from '#lib/ui/Sheet.svelte';
+	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import { onMount, tick } from 'svelte';
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, FolderFacts, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, kindWord, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { mayCopy, shownHealth, FileCheck, FolderFacts, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, kindWord, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -55,9 +56,12 @@
 	}
 	let formError = $state('');
 	let saving = $state(false);
+	const forms = formOpenings(() => adding);
 	let addButton = $state<HTMLElement | null>(null);
 	// Starts without the last try's error. Cleared here and not on closing: a window opened again at once never tells that it was closed.
 	function openAdd() {
+		forms.opened();
+		saving = false;
 		formError = '';
 		addDropped = false;
 		adding = true;
@@ -238,27 +242,32 @@
 			return;
 		}
 		saving = true;
+		const sent = forms.sent();
+		const asked = { path, kind };
 		try {
 			const f = await api.post<LibraryFolder>('/library-folders', { path: path.trim(), kind, label: label.trim(), new_title_tags: newTags, only_tagged_sources: newTags.length > 0 && onlyTagged, look_only: addLookOnly, ...(quality ? qualityBody(quality) : {}) });
 			folders = [...folders, f];
-			path = '';
-			label = '';
-			kind = 'movie';
-			quality = '';
-			newTags = [];
-			onlyTagged = false;
-			addLookOnly = false;
-			addDropped = false;
+			// A form opened again meanwhile keeps what is in its boxes.
+			if (sent.latest()) {
+				path = '';
+				label = '';
+				kind = 'movie';
+				quality = '';
+				newTags = [];
+				onlyTagged = false;
+				addLookOnly = false;
+				addDropped = false;
+			}
 			forgetTags();
-			adding = false;
+			if (sent.shown()) adding = false;
 			void recheckSettingsStatus('library_folder');
 			toasts.push(t('settings.libraryFolders.added'), f.health === 'ok' ? 'ok' : 'info', { body: f.health === 'ok' ? undefined : folderHealth(f.health) });
 		} catch (err) {
-			const why = folderMissing(err, path, kind) ?? message(err);
-			if (adding) formError = why;
-			else toasts.push(t('settings.libraryFolders.couldntSave'), 'fail', { body: why });
+			const why = folderMissing(err, asked.path, asked.kind) ?? message(err);
+			if (sent.shown()) formError = why;
+			else toasts.push(t('ui.form.saveFailed', { name: asked.path.trim() }), 'fail', { body: why });
 		} finally {
-			saving = false;
+			if (sent.latest()) saving = false;
 		}
 	}
 
@@ -369,11 +378,11 @@
 	}
 
 	// Copying on purpose (downloads and media on separate disks): the folder then counts as fine.
-	const copiesOk = (f: LibraryFolder) => f.health === 'no_hardlink' && !!f.copies_expected;
+	const copiesOk = (f: LibraryFolder) => mayCopy(f) && !!f.copies_expected;
 	// Look only: nothing is written there, so writes and hardlinks do not matter.
 	const lookOk = (f: LibraryFolder) => !!f.look_only && f.health !== 'missing';
 	const rowTone = (f: LibraryFolder) => (copiesOk(f) || lookOk(f) ? 'ok' : tone(f.health));
-	const rowHealth = (f: LibraryFolder) => (f.other_drive ? t('settings.libraryFolders.otherDriveState') : lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(f.health));
+	const rowHealth = (f: LibraryFolder) => (f.other_drive ? t('settings.libraryFolders.otherDriveState') : lookOk(f) ? t('settings.libraryFolders.lookOnlyState') : copiesOk(f) ? t('settings.libraryFolders.copiesExpectedState') : f.health === 'ok' ? t('settings.libraryFolders.stateInstant') : folderHealth(shownHealth(f)));
 	// The cause and the fix for each state that is not fine.
 	const whyDoc = 'https://docs.holyarrs.com/start/folders/#if-it-does-not-work';
 	async function setCopies(f: LibraryFolder, on: boolean) {
@@ -532,7 +541,7 @@
 		<div class="fs" data-testid="folder-settings" data-id={f.id}>
 			<div class="sum">
 				<FolderFacts folder={f} tone={rowTone(f)} health={rowHealth(f)} {whyDoc} />
-				{#if f.health === 'no_hardlink' && !f.look_only}<div><Button type="button" disabled={busyIds.includes(f.id)} onclick={() => setCopies(f, !f.copies_expected)}>{f.copies_expected ? t('settings.libraryFolders.warnAgain') : t('settings.libraryFolders.copiesExpected')}</Button></div>{/if}
+				{#if mayCopy(f) && !f.look_only}<div><Button type="button" disabled={busyIds.includes(f.id)} onclick={() => setCopies(f, !f.copies_expected)}>{f.copies_expected ? t('settings.libraryFolders.warnAgain') : t('settings.libraryFolders.copiesExpected')}</Button></div>{/if}
 				{#if f.other_drive}<FolderOtherDrive folder={f} {canEdit} onsaved={(n) => (took(n), void recheckSettingsStatus('library_folder'))} />{/if}
 			</div>
 			<div class="ctl">

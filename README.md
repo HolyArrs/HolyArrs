@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: everyone can have their own API keys.** Quality Rules can score freeleech and other indexer flags, the Transmission detail tabs work again, and French movies keep their French titles. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: missing movies and season packs are found more often.** Search tries the years around a movie, single sign-on fills in your email, and big libraries stay quick. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> is one self-hosted app for your shows, movies and music.<br>Browse like a streaming app, ask for what you want, and it handles the rest.</p>
 
-<p align="center"><b>About 16.1 MB to download · about 93 MiB of RAM idle on a fresh install · amd64, arm64, armv7</b><br><sub>The six apps it replaces download 685.0 MB together.</sub></p>
+<p align="center"><b>About 19.8 MB to download · about 93 MiB of RAM idle on a fresh install · amd64, arm64, armv7</b><br><sub>The six apps it replaces download 697.1 MB together.</sub></p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#why">Why</a> · <a href="#what-it-does">What it does</a> · <a href="#moving">Moving from other apps</a> · <a href="#manual">The manual</a> · <a href="#help">Help</a></p>
 
@@ -104,10 +104,10 @@ So I built it.
 
 | App | Download (amd64) | Idle RAM | Ready in |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr and Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr and Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>About 43 times smaller, 8.5 times less RAM, and ready in half a second. Download size as shown on Docker Hub (linuxserver.io images, amd64), measured 2026-11-13. RAM and start-up measured 2026-12-06 on fresh installs, HolyArrs 1.3.28.</sub>
+<sub>About 35 times smaller, 8.5 times less RAM, and ready in half a second. Download size as shown on Docker Hub (linuxserver.io images, amd64), measured 2027-01-01. RAM and start-up measured 2026-12-06 on fresh installs, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -129,7 +129,7 @@ Someone asks for a title. HolyArrs searches your Indexers, picks the best releas
 | 🔌 **Old-app API** | Seerr, Prowlarr, Bazarr, Unpackerr and Homepage keep working once you turn it on. |
 | 🗝️ **No API keys needed** | Titles, artwork and charts come from the HolyArrs metadata server. Your own keys or server work too. |
 | 🔒 **Encrypted keys** | Stored passwords and keys are locked with a master key that lives in your config folder. |
-| 🪶 **Tiny** | An image of about 16.1 MB with nothing but HolyArrs inside. |
+| 🪶 **Tiny** | An image of about 19.8 MB with nothing but HolyArrs inside. |
 
 <details>
 <summary><b>See every page in motion</b></summary>
@@ -161,8 +161,8 @@ Make HolyArrs yours with add-ons, each in its own repository:
 
 | | |
 |---|---|
-| 🔌 **[Plugins](https://holyarrs.com/add-ons/plugins/)** | 14 plugins that add features. [HolyArrs-Plugins](https://github.com/HolyArrs/HolyArrs-Plugins) |
-| 🎨 **[Themes](https://holyarrs.com/add-ons/themes/)** | 5 themes that change the look. [HolyArrs-Themes](https://github.com/HolyArrs/HolyArrs-Themes) |
+| 🔌 **[Plugins](https://holyarrs.com/add-ons/plugins/)** | 17 plugins that add features. [HolyArrs-Plugins](https://github.com/HolyArrs/HolyArrs-Plugins) |
+| 🎨 **[Themes](https://holyarrs.com/add-ons/themes/)** | 12 themes that change the look. [HolyArrs-Themes](https://github.com/HolyArrs/HolyArrs-Themes) |
 | 🌍 **[Languages](https://holyarrs.com/add-ons/languages/)** | 100 languages, English included. [HolyArrs-Languages](https://github.com/HolyArrs/HolyArrs-Languages) |
 | 🔎 **[Indexers](https://holyarrs.com/add-ons/indexers/)** | Sites from the signed list at [HolyArrs-Indexers](https://github.com/HolyArrs/HolyArrs-Indexers) |
 | 📦 **[Templates](https://holyarrs.com/add-ons/templates/)** | Install templates for your platform. [HolyArrs-Templates](https://github.com/HolyArrs/HolyArrs-Templates) |

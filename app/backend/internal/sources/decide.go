@@ -54,6 +54,8 @@ type slotCtx struct {
 	searched bool
 	// from is how the Slot's copy picks its Sources; a feed sets it.
 	from copySources
+	// films are the films looked up while judging, kept for a whole search or feed check.
+	films map[string]filmLookup
 	// note is what a feed pick for the Slot says about the Sources it was matched from.
 	note string
 }
@@ -186,6 +188,9 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	if err != nil {
 		return nil, nil, err
 	}
+	if c.films == nil {
+		c.films = map[string]filmLookup{}
+	}
 	ref := c.ref()
 	checks := Checks(ctx, s.Store.Read())
 	var outSince *time.Time
@@ -202,24 +207,45 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 	ms := make([]mediafiles.Match, len(all))
 	byIDs := make([]bool, len(all))
 	var asks []policyAsk
-	films := map[string]filmLookup{}
 	var library []mediafiles.TitleRef
+	var otherTitles []mediafiles.TitleRef
+	loadOthers := func() []mediafiles.TitleRef {
+		if otherTitles == nil { // not read yet, or the read failed
+			otherTitles = s.otherTitleRefs(ctx, c.ti.ID)
+		}
+		return otherTitles
+	}
 	for i, f := range all {
 		p := parseItem(f.item, releasename.Hints{Size: f.item.Size, MultiLanguages: f.src.MultiLanguages, NoLanguage: f.src.NoLanguageLanguages})
 		rels[i] = mediafiles.ReleaseFacts{Name: f.item.Title, Parse: p, Size: f.item.Size, Protocol: f.item.Protocol, Seeders: f.item.Seeders, ClaimedSeeders: f.item.ClaimedSeeders,
 			PublishedAt: f.item.Published, InfoHash: f.item.InfoHash, SourcePriority: f.src.Priority, Freeleech: f.item.Freeleech, Dangerous: bad.has(listingHash(f.item.InfoHash, f.item.Link), f.item.Title)}
 		m := mediafiles.MatchRelease(p, []mediafiles.TitleRef{ref})
 		if m.Conf == releasename.Guess && m.Title != nil && p.Year.Value == 0 && c.searched && !p.IsShow() && (c.ti.Kind == "" || c.ti.Kind == "movie") {
-			m = s.nameShared(ctx, c.ti.ID, p, m)
+			m = nameShared(p, m, loadOthers)
 		}
 		if m.Title != nil && outSince != nil && !f.byID {
-			m = s.sameNameFilm(ctx, films, c.ti, f.item, p, m)
+			m = s.sameNameFilm(ctx, c.films, c.ti, f.item, p, m)
+		}
+		if !f.byID && s.yearOff(c.ti, p, m) {
+			if library == nil {
+				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
+					return nil, nil, err
+				}
+			}
+			// A Release already held passed this check before: only another
+			// film undoes that, not a lookup that fails now.
+			held := c.sl.HeldReleaseID != nil && f.relID == *c.sl.HeldReleaseID
+			// A feed may bring again what such a search left for a person.
+			if !f.item.OtherYear && foundByOtherYear(ctx, s.Store.Read(), f.src.ID, f.item.Title) {
+				f.item.OtherYear, all[i].item.OtherYear = true, true
+			}
+			m = s.otherYearFilm(ctx, c.films, c.ti, f.item, p, m, library, f.item.OtherYear && !held)
 		}
 		// A local name the matcher cannot read ("La Mummia Il Ritorno") is
 		// still this movie when the Source's id for it is this movie's.
 		byID := m.Title == nil && outSince != nil && (f.byID || sameMovieID(c.ti, f.item))
 		if byID {
-			if library == nil { // read once, and only for a name no title matched
+			if library == nil { // read once, and only when a release needs it
 				if library, err = importer.OtherMovies(ctx, s.Store.Read(), c.ti.ID); err != nil {
 					return nil, nil, err
 				}
@@ -387,6 +413,7 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 	vs []mediafiles.Verdict, show bool) ([]int64, error) {
 	ids := make([]int64, len(all))
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+		kind, _ := mediafiles.SlotKind(ctx, tx, slotID)
 		for i, f := range all {
 			v := vs[i]
 			state := v.Outcome
@@ -412,6 +439,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 				ids[i] = f.relID
 				if f.lost && state == "refused" {
 					continue // what refuses it now may pass, so it stays a loser (feedLosers)
+				}
+				if couldNotTell(v) {
+					continue // it stays as it was, so one that waits keeps waiting
 				}
 				// A judgement made again drops an earlier release-policy refusal for these Slots; a refusal still advised comes back as a failed reason.
 				fresh := map[string]any{}
@@ -451,6 +481,12 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
+			}
+			if f.item.OtherYear {
+				rel.Parsed[otherYearKey] = true
+			}
+			if kind == "movie" && (f.item.TMDb > 0 || f.item.IMDb != "") {
+				rel.Parsed[movieIDsKey] = map[string]any{"tmdb": f.item.TMDb, "imdb": f.item.IMDb}
 			}
 			if f.item.DoubleUpload {
 				rel.Parsed[doubleUploadKey] = true

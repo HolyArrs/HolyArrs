@@ -276,7 +276,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	}
 	var copies map[[2]int]mediafiles.ServerCopy
 	if opt.UpgradeOverServer {
-		if copies, err = mediafiles.ServerCopies(ctx, db, "show", sh.IDs); err != nil {
+		if copies, err = mediafiles.ServerCopies(ctx, db, "show", mediafiles.Title{Kind: "show", SourceIDs: sh.IDs}.TrustedIDs()); err != nil {
 			return 0, 0, err
 		}
 	}
@@ -287,7 +287,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if err := refuseShow(ctx, db, sh.IDs); err != nil {
 			return 0, 0, err
 		}
-		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], IMDB: sh.IDs["imdb"]}))
+		onDisk = listForAdd(lf.Path, mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: sh.Name, Year: max(sh.Year, 0), TMDB: sh.IDs["tmdb"], TVDB: sh.IDs["tvdb"], TVmaze: sh.IDs["tvmaze"], IMDB: sh.IDs["imdb"]}))
 	}
 	now := s.Clock()
 	var t mediafiles.Title
@@ -447,12 +447,16 @@ func ShowSeasonsByHand(ctx context.Context, db database.Lister, titleID int64) (
 	return seasonsToSearch(ctx, db, titleID, mediafiles.GoneSlotSQL)
 }
 
-func seasonsToSearch(ctx context.Context, db database.Lister, titleID int64, also string) ([]SeasonVersion, error) {
-	rows, err := db.QueryContext(ctx, `SELECT DISTINCT p.id, s.version_id FROM parts p JOIN items i ON i.part_id = p.id JOIN slots s ON s.item_id = i.id
+func seasonsToSearchSQL(also string) string {
+	return `SELECT DISTINCT p.id, s.version_id FROM parts p JOIN items i ON i.part_id = p.id JOIN slots s ON s.item_id = i.id
 		JOIN titles t ON t.id = p.title_id JOIN versions v ON v.id = s.version_id
 		WHERE p.title_id = ? AND t.keep_up_to_date = 1 AND COALESCE(s.keep_up_to_date, v.keep_up_to_date = 1 AND p.keep_up_to_date = 1 AND i.keep_up_to_date = 1) = 1
 		AND i.dropped_at IS NULL
-		AND (s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') OR `+also+`) ORDER BY p.number, s.version_id`, titleID)
+		AND (+s.state IN ('wanted', 'better_wanted', 'failed', 'rejected', 'stalled') OR ` + also + `) ORDER BY p.number, s.version_id`
+}
+
+func seasonsToSearch(ctx context.Context, db database.Lister, titleID int64, also string) ([]SeasonVersion, error) {
+	rows, err := db.QueryContext(ctx, seasonsToSearchSQL(also), titleID)
 	if err != nil {
 		return nil, err
 	}

@@ -58,6 +58,8 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 const handLines = { 'Because you have {name}': 'suggest', 
 	// sources health.go HealthOf and health.go: why a Source rests ({d} is a line of its own), with its name in front in Alerts.
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
+	// health.go: a folder whose hardlink test could not run, with the reason.
+	'Library folder {name}: hardlinks from downloads could not be tested, so imports may be copied ({d})': 'health',
 	// sources service.go ErrSiteKey and ErrFeedKey: a person adding a site, or giving it a new key, reads these.
 	'this site needs your key: paste it from your account on the site': 'sources', 'this site left the list: paste the whole feed address with your new key in it': 'sources',
 	// sources sites_password.go and sign_in_save.go: signing in to a site with a password, with the site's name in front.
@@ -150,6 +152,9 @@ const handLines = { 'Because you have {name}': 'suggest',
 	"HolyArrs can't tell whether a download arrived in this Downloader. Press Give up on it on this Downloader's row first, then edit or remove it": 'downloads',
 	// downloads grab_turned_down.go: a Slot's reason kept in a const.
 	'the Release was turned down before it was sent': 'downloads',
+	// downloads attempts.go, sources search.go and no_downloader.go: why a title waits in Review, a Slot's reason too.
+	'send abandoned; inspect the Downloader before choosing another Release': 'downloads', 'the search stopped before it finished': 'sources',
+	'automatic downloads are off': 'sources', 'no Usenet Downloader is set up': 'sources', 'no torrent Downloader is set up': 'sources',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
 	'this Version still has files; remove them first': 'library', "this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
 	// library library.go: errAdoptMoved, kept in a var.

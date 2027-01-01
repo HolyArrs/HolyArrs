@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: wonke umntu angaba nezakhe izitshixo ze-API.** Imithetho yoMgangatho inokunika amanqaku i-freeleech nezinye iimpawu ze-indexer, iithebhu zeenkcukacha ze-Transmission ziyasebenza kwakhona, yaye iimuvi zesiFrentshi zigcina izihloko zazo zesiFrentshi. [Bona okutsha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: iimuvi ezingekhoyo neepakethe zesizini zifunyanwa rhoqo ngakumbi.** Ukukhangela kuzama neminyaka ejikeleze unyaka wemuvi, ukungena kanye kuzalisa i-imeyile yakho, kwaye amathala amakhulu ahlala ekhawuleza. [Bona okutsha](https://holyarrs.com/whats-new/)
 
 > Zonke iiposta, iitreyila nemilinganiselo ekwi-HolyArrs yakho zivela kwiseva endiyiqhubayo nendiyihlawulela ngokwam, ukuze ihlale isimahla kuye wonke umntu. Ukuba i-HolyArrs yenze ubusuku bakho beemuvi bamnandi nangakumbi, inkxaso yakho igcina izibane zikhanya kuthi sonke 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center">I-<b>HolyArrs</b> yi-app enye esebenza kwiseva yakho, yeenkqubo, iimuvi nomculo wakho.<br>Phequlula njengakwi-app ye-streaming, ucele oko ukufunayo, yona yenze konke okunye.</p>
 
-<p align="center"><b>Malunga ne-16.1 MB ukuyidawunlowuda · malunga ne-93 MiB ye-RAM xa ingenzi nto kufakelo olutsha · amd64, arm64, armv7</b><br><sub>Ii-app ezintandathu i-HolyArrs engena endaweni yazo ziyi-685.0 MB zidibene.</sub></p>
+<p align="center"><b>Malunga ne-19.8 MB ukuyidawunlowuda · malunga ne-93 MiB ye-RAM xa ingenzi nto kufakelo olutsha · amd64, arm64, armv7</b><br><sub>Ii-app ezintandathu i-HolyArrs engena endaweni yazo ziyi-697.1 MB zidibene.</sub></p>
 
 <p align="center"><a href="#quick-start">Qala ngokukhawuleza</a> · <a href="#why">Isizathu</a> · <a href="#what-it-does">Oko ikwenzayo</a> · <a href="#moving">Ukusuka kwezinye ii-app</a> · <a href="#manual">Incwadi yemiyalelo</a> · <a href="#help">Uncedo</a></p>
 
@@ -101,10 +101,10 @@ Ngoko ndayakha.
 
 | I-app | Idawunlowudi (amd64) | I-RAM xa ingenzi nto | Ixesha lokuqalisa |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ne-Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ne-Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Incinci malunga nokuphindwe ka-43, isebenzisa i-RAM encinci ngokuphindwe ka-8.5, kwaye ilungile kwisiqingatha somzuzwana. Ubungakanani bedawunlowudi bunjengoko buboniswa kwi-Docker Hub (ii-image ze-linuxserver.io, amd64), bulinganiswe ngo-2026-11-13. I-RAM nexesha lokuqalisa zilinganiswe ngo-2026-12-06 kufakelo olutsha, nge-HolyArrs 1.3.28.</sub>
+<sub>Incinci malunga nokuphindwe ka-35, isebenzisa i-RAM encinci ngokuphindwe ka-8.5, kwaye ilungile kwisiqingatha somzuzwana. Ubungakanani bedawunlowudi bunjengoko buboniswa kwi-Docker Hub (ii-image ze-linuxserver.io, amd64), bulinganiswe ngo-2027-01-01. I-RAM nexesha lokuqalisa zilinganiswe ngo-2026-12-06 kufakelo olutsha, nge-HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Umntu ucela isihloko. I-HolyArrs ikhangela kwii-indexer zakho, ikhethe i-release
 | 🔌 **I-API yee-app ezindala** | I-Seerr, i-Prowlarr, i-Bazarr, i-Unpackerr ne-Homepage ziyaqhubeka zisebenza wakuba uyivulile. |
 | 🗝️ **Akufuneki zitshixo ze-API** | Izihloko, imifanekiso neetshathi zivela kwiseva yeenkcukacha ye-HolyArrs. Izitshixo zakho okanye iseva yakho nazo ziyasebenza. |
 | 🔒 **Izitshixo ezibhalwe ngekhowudi eyimfihlo** | Iiphaswedi nezitshixo ezigciniweyo zitshixwe ngesitshixo esiyintloko esihlala kwifolda yakho ye-config. |
-| 🪶 **Incinci kakhulu** | I-image emalunga ne-16.1 MB, engenanto ngaphakathi ngaphandle kwe-HolyArrs. |
+| 🪶 **Incinci kakhulu** | I-image emalunga ne-19.8 MB, engenanto ngaphakathi ngaphandle kwe-HolyArrs. |
 
 <details>
 <summary><b>Bona onke amaphepha esebenza</b></summary>

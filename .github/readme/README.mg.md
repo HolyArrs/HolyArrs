@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Mpanohana"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: afaka manana ny fanalahidy API-ny manokana ny tsirairay.** Afaka manome isa ny freeleech sy ny marika hafan'ny mpanondro ny fitsipiky ny kalitao, miasa indray ny takelaka antsipirian'ny Transmission, ary mitazona ny lohateniny frantsay ny sarimihetsika frantsay. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: hita matetika kokoa ny sarimihetsika tsy ampy sy ny fonosana vanim-potoana.** Manandrana ny taona manodidina ny taonan'ny sarimihetsika ny fikarohana, mameno ny mailakao ny fidirana tokana, ary mijanona ho haingana ny tranomboky lehibe. [Jereo ny vaovao](https://holyarrs.com/whats-new/)
 
 > Avy amin'ny lohamilina ampandehaniko sy aloako ny afisy, santionany ary naoty rehetra ao amin'ny HolyArrs-nao, ka maimaim-poana ho an'ny rehetra foana izany. Raha nataon'ny HolyArrs nahafinaritra kokoa ny fotoana fijerenao sarimihetsika, dia ny mpanohana no mitazona azy handeha ho an'ny rehetra 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> dia rindranasa tokana mandeha ao amin'ny lohamilinao, ho an'ny andian-tantara, sarimihetsika ary mozikanao.<br>Mitsidiha toy ny ao amin'ny rindranasa streaming, angataho izay tianao, dia izy no mikarakara ny ambiny.</p>
 
-<p align="center"><b>16.1 MB eo ho eo no sintonina · 93 MiB eo ho eo ny RAM rehefa tsy misy atao, vao avy napetraka · amd64, arm64, armv7</b><br><sub>685.0 MB no sintonina raha atambatra ireo rindranasa enina soloiny.</sub></p>
+<p align="center"><b>19.8 MB eo ho eo no sintonina · 93 MiB eo ho eo ny RAM rehefa tsy misy atao, vao avy napetraka · amd64, arm64, armv7</b><br><sub>697.1 MB no sintonina raha atambatra ireo rindranasa enina soloiny.</sub></p>
 
 <p align="center"><a href="#quick-start">Fanombohana haingana</a> · <a href="#why">Ny antony</a> · <a href="#what-it-does">Ny ataony</a> · <a href="#moving">Fifindrana avy amin'ny rindranasa hafa</a> · <a href="#manual">Ny boky torolalana</a> · <a href="#help">Fanampiana</a></p>
 
@@ -101,10 +101,10 @@ Dia namboariko izy.
 
 | Rindranasa | Sintonina (amd64) | RAM rehefa tsy misy atao | Vonona ao anatin'ny |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr sy Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr sy Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Kely kokoa in-43 eo ho eo, RAM latsaka in-8.5, ary vonona ao anatin'ny antsasaky ny segondra. Ny haben'ny sintonina dia araka ny aseho ao amin'ny Docker Hub (image linuxserver.io, amd64), norefesina tamin'ny 2026-11-13. Ny RAM sy ny fanombohana dia norefesina tamin'ny 2026-12-06 tamin'ny fametrahana vaovao, HolyArrs 1.3.28.</sub>
+<sub>Kely kokoa in-35 eo ho eo, RAM latsaka in-8.5, ary vonona ao anatin'ny antsasaky ny segondra. Ny haben'ny sintonina dia araka ny aseho ao amin'ny Docker Hub (image linuxserver.io, amd64), norefesina tamin'ny 2027-01-01. Ny RAM sy ny fanombohana dia norefesina tamin'ny 2026-12-06 tamin'ny fametrahana vaovao, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Misy olona mangataka lohateny iray. Mitady ao amin'ny mpanondronao ny HolyArrs, 
 | 🔌 **API ho an'ny rindranasa taloha** | Mbola miasa ny Seerr, Prowlarr, Bazarr, Unpackerr ary Homepage rehefa ampandehaninao izy io. |
 | 🗝️ **Tsy mila fanalahidy API** | Avy amin'ny lohamilina metadata an'ny HolyArrs ny lohateny, ny sary ary ny filaharan'ny malaza. Mety koa ny fanalahidinao na ny lohamilinao manokana. |
 | 🔒 **Fanalahidy voaaro** | Voahidy amin'ny soratra miafina ny tenimiafina sy fanalahidy voatahiry. Ao amin'ny lahatahiry config anao ny fanalahidy fototra manokatra azy. |
-| 🪶 **Kely dia kely** | Image 16.1 MB eo ho eo, tsy misy afa-tsy ny HolyArrs ao anatiny. |
+| 🪶 **Kely dia kely** | Image 19.8 MB eo ho eo, tsy misy afa-tsy ny HolyArrs ao anatiny. |
 
 <details>
 <summary><b>Jereo mihetsika ny pejy tsirairay</b></summary>

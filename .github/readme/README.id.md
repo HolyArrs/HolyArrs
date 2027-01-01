@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: setiap orang bisa punya kunci API sendiri.** Aturan Kualitas bisa memberi skor pada freeleech dan tanda indexer lainnya, tab detail Transmission berfungsi lagi, dan film Prancis tetap memakai judul Prancisnya. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: film yang belum ada dan paket musim lebih sering ditemukan.** Pencarian mencoba tahun-tahun di sekitar tahun film, single sign-on mengisi email Anda, dan pustaka besar tetap cepat. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b> adalah satu aplikasi self-hosted untuk serial, film, dan musik kamu.<br>Jelajahi seperti aplikasi streaming, minta apa yang kamu mau, dan sisanya diurus HolyArrs.</p>
 
-<p align="center"><b>Unduhan sekitar 16.1 MB · sekitar 93 MiB RAM saat idle pada instalasi baru · amd64, arm64, armv7</b><br><sub>Enam aplikasi yang digantikannya totalnya 685.0 MB untuk diunduh.</sub></p>
+<p align="center"><b>Unduhan sekitar 19.8 MB · sekitar 93 MiB RAM saat idle pada instalasi baru · amd64, arm64, armv7</b><br><sub>Enam aplikasi yang digantikannya totalnya 697.1 MB untuk diunduh.</sub></p>
 
 <p align="center"><a href="#quick-start">Mulai cepat</a> · <a href="#why">Kenapa</a> · <a href="#what-it-does">Apa yang bisa dilakukan</a> · <a href="#moving">Pindah dari aplikasi lain</a> · <a href="#manual">Manual</a> · <a href="#help">Bantuan</a></p>
 
@@ -100,10 +100,10 @@ Jadi saya membuatnya.
 
 | Aplikasi | Unduhan (amd64) | RAM saat idle | Siap dalam |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr dan Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr dan Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Sekitar 43 kali lebih kecil, RAM 8.5 kali lebih sedikit, dan siap dalam setengah detik. Ukuran unduhan sesuai Docker Hub (image linuxserver.io, amd64), diukur pada 2026-11-13. RAM dan waktu mulai diukur pada 2026-12-06 di instalasi baru, HolyArrs 1.3.28.</sub>
+<sub>Sekitar 35 kali lebih kecil, RAM 8.5 kali lebih sedikit, dan siap dalam setengah detik. Ukuran unduhan sesuai Docker Hub (image linuxserver.io, amd64), diukur pada 2027-01-01. RAM dan waktu mulai diukur pada 2026-12-06 di instalasi baru, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ Seseorang meminta sebuah judul. HolyArrs mencarinya di indexer kamu, memilih ril
 | 🔌 **API aplikasi lama** | Seerr, Prowlarr, Bazarr, Unpackerr, dan Homepage tetap berjalan setelah kamu mengaktifkannya. |
 | 🗝️ **Tanpa API key** | Judul, artwork, dan chart berasal dari server metadata HolyArrs. Key atau server milikmu sendiri juga bisa. |
 | 🔒 **Kunci terenkripsi** | Kata sandi dan kunci yang tersimpan dikunci dengan kunci utama yang ada di folder konfigurasi kamu. |
-| 🪶 **Mungil** | Image sekitar 16.1 MB yang isinya hanya HolyArrs. |
+| 🪶 **Mungil** | Image sekitar 19.8 MB yang isinya hanya HolyArrs. |
 
 <details>
 <summary><b>Lihat setiap halaman bergerak</b></summary>

@@ -255,7 +255,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	if err := s.dropUnmatched(ctx, unmatched, drops); err != nil {
 		return err
 	}
-	ctxs := make(map[int64][]slotCtx, len(byTitle))
+	ctxs, films := make(map[int64][]slotCtx, len(byTitle)), map[string]filmLookup{}
 	for titleID := range byTitle {
 		slots, err := mediafiles.LookingSlotsOfTitle(ctx, db, titleID, lookingStateNames(), soon)
 		if err != nil {
@@ -266,6 +266,7 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			if err != nil {
 				return err
 			}
+			c.films = films
 			// A copy the list does not know picks its Sources by the title's own tags.
 			if cp, ok := copies[c.ver.ID]; ok {
 				c.from = cp

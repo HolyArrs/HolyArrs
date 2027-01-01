@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: ara cadascú pot tenir les seves pròpies claus d'API.** Les Regles de qualitat poden puntuar el freeleech i altres marques de l'indexador, les pestanyes de detalls de Transmission tornen a funcionar i les pel·lícules franceses conserven els títols en francès. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: les pel·lícules i els paquets de temporada que falten es troben més sovint.** La cerca prova els anys del voltant de la pel·lícula, l'inici de sessió únic omple el teu correu i les biblioteques grans continuen sent ràpides. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
 
 > Cada pòster, tràiler i puntuació del teu HolyArrs ve d'un servidor que porto i pago jo mateix, perquè segueixi sent gratuït per a tothom. Si HolyArrs t'ha fet la nit de pel·lícula una mica millor, un patrocini ens manté els llums encesos a tots 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b> és una sola app autoallotjada per a les teves sèries, pel·lícules i música.<br>Explora com en una app de streaming, demana el que vulguis i ella s'encarrega de la resta.</p>
 
-<p align="center"><b>Uns 16.1 MB de baixada · uns 93 MiB de RAM en repòs en una instal·lació nova · amd64, arm64, armv7</b><br><sub>Les sis apps que substitueix pesen 685.0 MB en total.</sub></p>
+<p align="center"><b>Uns 19.8 MB de baixada · uns 93 MiB de RAM en repòs en una instal·lació nova · amd64, arm64, armv7</b><br><sub>Les sis apps que substitueix pesen 697.1 MB en total.</sub></p>
 
 <p align="center"><a href="#quick-start">Inici ràpid</a> · <a href="#why">Per què</a> · <a href="#what-it-does">Què fa</a> · <a href="#moving">Importar des d'altres apps</a> · <a href="#manual">El manual</a> · <a href="#help">Ajuda</a></p>
 
@@ -100,10 +100,10 @@ Així que la vaig fer.
 
 | App | Baixada (amd64) | RAM en repòs | A punt en |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr i Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr i Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Unes 43 vegades més petita, 8.5 vegades menys RAM i a punt en mig segon. Mida de baixada segons Docker Hub (imatges de linuxserver.io, amd64), mesurada el 2026-11-13. RAM i arrencada mesurades el 2026-12-06 en instal·lacions noves, HolyArrs 1.3.28.</sub>
+<sub>Unes 35 vegades més petita, 8.5 vegades menys RAM i a punt en mig segon. Mida de baixada segons Docker Hub (imatges de linuxserver.io, amd64), mesurada el 2027-01-01. RAM i arrencada mesurades el 2026-12-06 en instal·lacions noves, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ Algú demana un títol. HolyArrs cerca a els teus Indexadors, tria el millor lla
 | 🔌 **API d'apps anteriors** | Seerr, Prowlarr, Bazarr, Unpackerr i Homepage continuen funcionant quan ho activis. |
 | 🗝️ **Sense claus d'API** | Els títols, les il·lustracions i les llistes d'èxits vénen del servidor de metadades d'HolyArrs. També funcionen les teves pròpies claus o el teu servidor. |
 | 🔒 **Claus xifrades** | Les contrasenyes i claus desades queden tancades amb una clau mestra que viu a la teva carpeta de configuració. |
-| 🪶 **Minúscula** | Una imatge d'uns 16.1 MB amb només HolyArrs a dins. |
+| 🪶 **Minúscula** | Una imatge d'uns 19.8 MB amb només HolyArrs a dins. |
 
 <details>
 <summary><b>Mira totes les pàgines en moviment</b></summary>

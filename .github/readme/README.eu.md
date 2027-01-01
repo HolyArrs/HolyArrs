@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: denek izan ditzakete beren API gakoak.** Kalitate-arauek freeleech eta indexatzaileen beste marka batzuk puntua ditzakete, Transmission-en xehetasun-fitxek berriro funtzionatzen dute, eta film frantsesek beren izenburu frantsesak mantentzen dituzte. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: falta diren filmak eta denboraldi-paketeak maizago aurkitzen dira.** Bilaketak filmaren inguruko urteak probatzen ditu, saio-hasiera bakarrak zure e-posta betetzen du, eta liburutegi handiek azkar jarraitzen dute. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b> zure telesail, film eta musikarako aplikazio bat da, zure zerbitzarian ostatatua.<br>Streaming aplikazio batean bezala nabigatu, eskatu nahi duzuna, eta gainerakoaz bera arduratuko da.</p>
 
-<p align="center"><b>16.1 MB inguruko deskarga · 93 MiB inguru RAM geldirik instalazio berri batean · amd64, arm64, armv7</b><br><sub>Ordezkatzen dituen sei aplikazioek 685.0 MB-eko deskarga dute guztira.</sub></p>
+<p align="center"><b>19.8 MB inguruko deskarga · 93 MiB inguru RAM geldirik instalazio berri batean · amd64, arm64, armv7</b><br><sub>Ordezkatzen dituen sei aplikazioek 697.1 MB-eko deskarga dute guztira.</sub></p>
 
 <p align="center"><a href="#quick-start">Hasiera azkarra</a> · <a href="#why">Zergatik</a> · <a href="#what-it-does">Zer egiten du</a> · <a href="#moving">Beste aplikazioetatik etortzea</a> · <a href="#manual">Eskuliburua</a> · <a href="#help">Laguntza</a></p>
 
@@ -100,10 +100,10 @@ Beraz, egin egin nuen.
 
 | Aplikazioa | Deskarga (amd64) | RAM geldirik | Prest |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr eta Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr eta Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>43 aldiz txikiagoa gutxi gorabehera, 8.5 aldiz RAM gutxiago, eta segundo erdian prest. Deskargaren tamaina Docker Hub-en arabera (linuxserver.io irudiak, amd64), 2026-11-13an neurtua. RAM eta abioa 2026-12-06an neurtuak instalazio berrietan, HolyArrs 1.3.28.</sub>
+<sub>35 aldiz txikiagoa gutxi gorabehera, 8.5 aldiz RAM gutxiago, eta segundo erdian prest. Deskargaren tamaina Docker Hub-en arabera (linuxserver.io irudiak, amd64), 2027-01-01an neurtua. RAM eta abioa 2026-12-06an neurtuak instalazio berrietan, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ Norbaitek izenburu bat eskatzen du. HolyArrs-ek zure Indexers-etan bilatzen du, 
 | 🔌 **Aplikazio zaharren APIa** | Seerr, Prowlarr, Bazarr, Unpackerr eta Homepage-k funtzionatzen jarraitzen dute aktibatzen duzunean. |
 | 🗝️ **API gakorik gabe** | Izenburuak, azalak eta zerrendak HolyArrs-en metadatu-zerbitzaritik datoz. Zure gako propioek edo zure zerbitzari propioak ere balio dute. |
 | 🔒 **Gako zifratuak** | Gordetako pasahitzak eta gakoak zure konfigurazio-karpetan dagoen gako nagusi batekin babesten dira. |
-| 🪶 **Txiki-txikia** | 16.1 MB inguruko irudi bat, HolyArrs eta beste ezer ez. |
+| 🪶 **Txiki-txikia** | 19.8 MB inguruko irudi bat, HolyArrs eta beste ezer ez. |
 
 <details>
 <summary><b>Ikusi orrialde bakoitza mugimenduan</b></summary>

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: elkeen kan hul eie API-sleutels hê.** Kwaliteitreëls kan punte gee vir freeleech en ander indekseerdervlae, die detailoortjies van Transmission werk weer, en Franse flieks behou hul Franse titels. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: ontbrekende flieks en seisoenpakke word meer dikwels gevind.** Die soektog probeer die jare rondom ’n fliek, enkelaanmelding vul jou e-pos in, en groot biblioteke bly vinnig. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> is een self-hosted app vir jou reekse, flieks en musiek.<br>Blaai soos in 'n stroom-app, vra vir wat jy wil hê, en dit hanteer die res.</p>
 
-<p align="center"><b>Omtrent 16.1 MB om af te laai · omtrent 93 MiB RAM in rus op 'n vars installasie · amd64, arm64, armv7</b><br><sub>Die ses apps wat dit vervang, laai saam 685.0 MB af.</sub></p>
+<p align="center"><b>Omtrent 19.8 MB om af te laai · omtrent 93 MiB RAM in rus op 'n vars installasie · amd64, arm64, armv7</b><br><sub>Die ses apps wat dit vervang, laai saam 697.1 MB af.</sub></p>
 
 <p align="center"><a href="#quick-start">Vinnige begin</a> · <a href="#why">Hoekom</a> · <a href="#what-it-does">Wat dit doen</a> · <a href="#moving">Oorskuif van ander apps</a> · <a href="#manual">Die handleiding</a> · <a href="#help">Hulp</a></p>
 
@@ -101,10 +101,10 @@ So ek het dit gebou.
 
 | App | Aflaai (amd64) | RAM in rus | Gereed in |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr en Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr en Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Omtrent 43 keer kleiner, 8.5 keer minder RAM, en gereed in 'n halwe sekonde. Aflaaigrootte soos op Docker Hub gewys (linuxserver.io-beelde, amd64), gemeet 2026-11-13. RAM en opstart gemeet 2026-12-06 op vars installasies, HolyArrs 1.3.28.</sub>
+<sub>Omtrent 35 keer kleiner, 8.5 keer minder RAM, en gereed in 'n halwe sekonde. Aflaaigrootte soos op Docker Hub gewys (linuxserver.io-beelde, amd64), gemeet 2027-01-01. RAM en opstart gemeet 2026-12-06 op vars installasies, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Iemand vra vir 'n titel. HolyArrs soek in jou indekseerders, kies die beste vrys
 | 🔌 **Ou-app-API** | Seerr, Prowlarr, Bazarr, Unpackerr en Homepage werk verder sodra jy dit aanskakel. |
 | 🗝️ **Geen API-sleutels nodig nie** | Titels, kunswerk en ranglyste kom van die HolyArrs-metadatabediener. Jou eie sleutels of bediener werk ook. |
 | 🔒 **Geënkripteerde sleutels** | Gestoorde wagwoorde en sleutels word gesluit met 'n meestersleutel wat in jou config-vouer woon. |
-| 🪶 **Piepklein** | 'n Beeld van omtrent 16.1 MB met niks anders as HolyArrs daarin nie. |
+| 🪶 **Piepklein** | 'n Beeld van omtrent 19.8 MB met niks anders as HolyArrs daarin nie. |
 
 <details>
 <summary><b>Sien elke bladsy in aksie</b></summary>

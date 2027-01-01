@@ -38,6 +38,7 @@ export default defineConfig({
 	projects: [
 		// setup is the first app.spec test alone (first run: the owner, the parts, the Movies folder); every project builds on it.
 		{ name: 'setup', testMatch: '**/whole-app/app.spec.ts', grep: firstRun, use: { ...devices['Desktop Chrome'] } },
+		{ name: 'pluginnetworks', testMatch: '**/downloads/plugin-networks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'desktop', testMatch: '**/whole-app/app.spec.ts', grepInvert: firstRun, use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A Library title opens from its stored record while the metadata server is down.
 		{ name: 'metadatadown', testMatch: '**/discover/title-metadata-down.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -57,6 +58,8 @@ export default defineConfig({
 		{ name: 'movies', testMatch: '**/movies/movies.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore owned marks: a movie with its file reads In your library by genre and on the main page, desktop and phone.
 		{ name: 'ownedmarks', testMatch: '**/discover/explore-owned-marks.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Explore's streaming row: picking a service leaves the chips scrolled where they were, at phone width.
+		{ name: 'servicechips', testMatch: '**/discover/service-chips.spec.ts', use: { ...devices['Pixel 7'] }, dependencies: ['setup'] },
 		// Calendar with nothing from today on: Today goes to the end of the list, desktop and phone.
 		{ name: 'calendartoday', testMatch: '**/discover/calendar-today.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'lists', testMatch: '**/requests/lists.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -79,6 +82,10 @@ export default defineConfig({
 		// Watched by anyone: the owner's Library filter.
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// #2853: the progress of a long import stays on screen, and its end opens at the results; desktop and phone.
+		{ name: 'importprogress', testMatch: '**/mediafiles/import-progress.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Clean-up rules: a rule previewed right after saving can be turned on.
+		{ name: 'cleanuppreview', testMatch: '**/mediafiles/cleanup-preview.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'organise', testMatch: '**/mediafiles/organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Change match: a wrong movie, show and artist become the right one with their files.
 		{ name: 'changematch', testMatch: '**/mediafiles/change-match.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
@@ -126,6 +133,8 @@ export default defineConfig({
 		{ name: 'move', testMatch: '**/migrate/move.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #3214: a Downloader an import brings stays paused, on the Import screen and in Setup, until Resume.
 		{ name: 'importpaused', testMatch: '**/migrate/import-paused.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// #3433: Settings asks for the password in a pop-up: Import, and a sheet.
+		{ name: 'importpassword', testMatch: '**/migrate/import-password.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Parts and controls, and the first-run step: a part off and on with the confirm step, a refused switch, a stage paused and resumed, a linked app reconnected, the whole-app restart asked and cancelled, "Just movies" in one click, a phone and accessibility.
 		{ name: 'controls', testMatch: '**/whole-app/controls.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// The rest of the app frame: signed-in devices, This app, Schedules, the log viewer, the API page and the update notice; a phone and accessibility.

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: chacun peut avoir ses propres clés d'API.** Les Règles de qualité peuvent noter le freeleech et les autres indicateurs d'indexeur, les onglets de détails de Transmission fonctionnent de nouveau et les films français gardent leurs titres français. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: les films et les coffrets de saison manquants sont trouvés plus souvent.** La recherche essaie les années autour d'un film, l'authentification unique remplit votre courriel et les grandes bibliothèques restent rapides. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> est une seule appli auto-hébergée pour tes séries, tes films et ta musique.<br>Navigue comme dans une appli de diffusion en continu, demande ce que tu veux, et elle s'occupe du reste.</p>
 
-<p align="center"><b>Environ 16,1 Mo à télécharger · environ 93 Mio de RAM au repos sur une nouvelle installation · amd64, arm64, armv7</b><br><sub>Les six applis qu'elle remplace pèsent 685,0 Mo ensemble au téléchargement.</sub></p>
+<p align="center"><b>Environ 19,8 Mo à télécharger · environ 93 Mio de RAM au repos sur une nouvelle installation · amd64, arm64, armv7</b><br><sub>Les six applis qu'elle remplace pèsent 697,1 Mo ensemble au téléchargement.</sub></p>
 
 <p align="center"><a href="#quick-start">Démarrage rapide</a> · <a href="#why">Pourquoi</a> · <a href="#what-it-does">Ce qu'elle fait</a> · <a href="#moving">Passer d'autres applis</a> · <a href="#manual">Le manuel</a> · <a href="#help">Aide</a></p>
 
@@ -101,10 +101,10 @@ Alors je l'ai créée.
 
 | Appli | Téléchargement (amd64) | RAM au repos | Prête en |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr et Overseerr | 685,0 Mo | 793,4 Mio | 13,73 s |
-| **HolyArrs** | **16,1 Mo** | **92,9 Mio** | **0,51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr et Overseerr | 697,1 Mo | 793,4 Mio | 13,73 s |
+| **HolyArrs** | **19,8 Mo** | **92,9 Mio** | **0,51 s** |
 
-<sub>Environ 43 fois plus petite, 8,5 fois moins de RAM, et prête en une demi-seconde. Taille de téléchargement telle qu'affichée sur Docker Hub (images linuxserver.io, amd64), mesurée le 2026-11-13. RAM et démarrage mesurés le 2026-12-06 sur de nouvelles installations, HolyArrs 1.3.28.</sub>
+<sub>Environ 35 fois plus petite, 8,5 fois moins de RAM, et prête en une demi-seconde. Taille de téléchargement telle qu'affichée sur Docker Hub (images linuxserver.io, amd64), mesurée le 2027-01-01. RAM et démarrage mesurés le 2026-12-06 sur de nouvelles installations, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Quelqu'un demande un titre. HolyArrs cherche dans tes Indexeurs, choisit la meil
 | 🔌 **API des anciennes applis** | Seerr, Prowlarr, Bazarr, Unpackerr et Homepage continuent de fonctionner une fois que tu l'actives. |
 | 🗝️ **Aucune clé API requise** | Titres, illustrations et palmarès viennent du serveur de métadonnées HolyArrs. Tes propres clés ou ton propre serveur fonctionnent aussi. |
 | 🔒 **Clés chiffrées** | Les mots de passe et clés enregistrés sont verrouillés avec une clé maîtresse qui vit dans ton dossier de configuration. |
-| 🪶 **Minuscule** | Une image d'environ 16,1 Mo avec rien d'autre que HolyArrs dedans. |
+| 🪶 **Minuscule** | Une image d'environ 19,8 Mo avec rien d'autre que HolyArrs dedans. |
 
 <details>
 <summary><b>Voir chaque page en mouvement</b></summary>

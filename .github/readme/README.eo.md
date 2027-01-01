@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsoroj"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: ĉiu povas havi siajn proprajn API-ŝlosilojn.** Kvalitreguloj povas poentadi freeleech kaj aliajn markojn de indeksiloj, la detalaj langetoj de Transmission denove funkcias, kaj francaj filmoj konservas siajn francajn titolojn. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: mankantaj filmoj kaj sezonaj pakoj estas trovataj pli ofte.** La serĉo provas la jarojn ĉirkaŭ filmo, la unuiĝinta ensaluto enmetas vian retpoŝtadreson, kaj grandaj bibliotekoj restas rapidaj. [Vidu la novaĵojn](https://holyarrs.com/whats-new/)
 
 > Ĉiu afiŝo, filmanonco kaj takso en via HolyArrs venas el servilo, kiun mi mem prizorgas kaj pagas, por ke ĝi restu senpaga por ĉiuj. Se HolyArrs iom plibeligis vian filmvesperon, via sponsorado helpas, ke la lumoj ne estingiĝu por ni ĉiuj 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> estas unu aplikaĵo en via propra servilo por viaj serioj, filmoj kaj muziko.<br>Foliumu kiel en elsendflua aplikaĵo, petu tion, kion vi volas, kaj ĝi faros la ceteron.</p>
 
-<p align="center"><b>Ĉirkaŭ 16.1 MB por elŝuti · ĉirkaŭ 93 MiB da RAM sen aktiveco en nova instalaĵo · amd64, arm64, armv7</b><br><sub>La elŝutoj de la ses aplikaĵoj, kiujn ĝi anstataŭas, estas kune 685.0 MB.</sub></p>
+<p align="center"><b>Ĉirkaŭ 19.8 MB por elŝuti · ĉirkaŭ 93 MiB da RAM sen aktiveco en nova instalaĵo · amd64, arm64, armv7</b><br><sub>La elŝutoj de la ses aplikaĵoj, kiujn ĝi anstataŭas, estas kune 697.1 MB.</sub></p>
 
 <p align="center"><a href="#quick-start">Rapida komenco</a> · <a href="#why">Kial</a> · <a href="#what-it-does">Kion ĝi faras</a> · <a href="#moving">Transiro de aliaj aplikaĵoj</a> · <a href="#manual">La manlibro</a> · <a href="#help">Helpo</a></p>
 
@@ -101,10 +101,10 @@ Do mi kreis ĝin.
 
 | Aplikaĵo | Elŝuto (amd64) | RAM sen aktiveco | Preta post |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr kaj Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr kaj Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Ĉirkaŭ 43-oble pli malgranda, 8.5-oble malpli da RAM, kaj preta post duona sekundo. Grando de la elŝuto laŭ Docker Hub (bildoj de linuxserver.io, amd64), mezurita 2026-11-13. RAM kaj starto mezuritaj 2026-12-06 en novaj instalaĵoj, HolyArrs 1.3.28.</sub>
+<sub>Ĉirkaŭ 35-oble pli malgranda, 8.5-oble malpli da RAM, kaj preta post duona sekundo. Grando de la elŝuto laŭ Docker Hub (bildoj de linuxserver.io, amd64), mezurita 2027-01-01. RAM kaj starto mezuritaj 2026-12-06 en novaj instalaĵoj, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Iu petas titolon. HolyArrs serĉas en viaj indeksiloj, elektas la plej bonan eld
 | 🔌 **API por malnovaj aplikaĵoj** | Seerr, Prowlarr, Bazarr, Unpackerr kaj Homepage plu funkcias, kiam vi ŝaltas ĝin. |
 | 🗝️ **API-ŝlosiloj ne necesas** | Titoloj, bildoj kaj furorlistoj venas el la servilo de metadatumoj de HolyArrs. Ankaŭ viaj propraj ŝlosiloj aŭ servilo funkcias. |
 | 🔒 **Ĉifritaj ŝlosiloj** | Konservitaj pasvortoj kaj ŝlosiloj estas ŝlositaj per ĉefŝlosilo, kiu troviĝas en via agorda dosierujo. |
-| 🪶 **Eta** | Bildo de ĉirkaŭ 16.1 MB kun nenio krom HolyArrs en ĝi. |
+| 🪶 **Eta** | Bildo de ĉirkaŭ 19.8 MB kun nenio krom HolyArrs en ĝi. |
 
 <details>
 <summary><b>Vidu ĉiun paĝon en movo</b></summary>

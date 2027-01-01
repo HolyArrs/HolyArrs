@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: jokaisella voi olla omat API-avaimensa.** Laatusäännöt voivat pisteyttää freeleechin ja muut indeksoijan merkinnät, Transmissionin lisätietovälilehdet toimivat taas ja ranskalaiset elokuvat säilyttävät ranskankieliset nimensä. [Katso mitä uutta](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: puuttuvat elokuvat ja kausipaketit löytyvät useammin.** Haku kokeilee elokuvan vuoden lähivuosia, kertakirjautuminen täyttää sähköpostiosoitteesi ja suuret kirjastot pysyvät nopeina. [Katso mitä uutta](https://holyarrs.com/whats-new/)
 
 > Jokainen julisteesi, traileri ja arvosana HolyArrsissa tulee palvelimelta, jota ylläpidän ja maksan itse, jotta se pysyy kaikille ilmaisena. Jos HolyArrs paransi elokuvailtaasi edes vähän, sponsorointi pitää valot päällä meille kaikille 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b> on yksi itse isännöitävä sovellus sarjoillesi, elokuvillesi ja musiikillesi.<br>Selaa kuin suoratoistosovellusta, pyydä mitä haluat, niin se hoitaa loput.</p>
 
-<p align="center"><b>Noin 16.1 MB:n lataus · noin 93 MiB RAM-muistia joutilaana uudessa asennuksessa · amd64, arm64, armv7</b><br><sub>Sen korvaamien kuuden sovelluksen lataus on yhteensä 685.0 MB.</sub></p>
+<p align="center"><b>Noin 19.8 MB:n lataus · noin 93 MiB RAM-muistia joutilaana uudessa asennuksessa · amd64, arm64, armv7</b><br><sub>Sen korvaamien kuuden sovelluksen lataus on yhteensä 697.1 MB.</sub></p>
 
 <p align="center"><a href="#quick-start">Pikaopas</a> · <a href="#why">Miksi</a> · <a href="#what-it-does">Mitä se tekee</a> · <a href="#moving">Siirtyminen muista sovelluksista</a> · <a href="#manual">Käyttöopas</a> · <a href="#help">Apua</a></p>
 
@@ -100,10 +100,10 @@ Joten tein sen.
 
 | Sovellus | Lataus (amd64) | RAM joutilaana | Valmis |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ja Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ja Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Noin 43 kertaa pienempi, 8.5 kertaa vähemmän RAM-muistia ja valmis puolessa sekunnissa. Latauskoko Docker Hubin mukaan (linuxserver.io:n imaget, amd64), mitattu 2026-11-13. RAM ja käynnistys mitattu 2026-12-06 tuoreilla asennuksilla, HolyArrs 1.3.28.</sub>
+<sub>Noin 35 kertaa pienempi, 8.5 kertaa vähemmän RAM-muistia ja valmis puolessa sekunnissa. Latauskoko Docker Hubin mukaan (linuxserver.io:n imaget, amd64), mitattu 2027-01-01. RAM ja käynnistys mitattu 2026-12-06 tuoreilla asennuksilla, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ Joku pyytää nimikettä. HolyArrs hakee indeksoijistasi, valitsee parhaan julka
 | 🔌 **Vanhojen sovellusten API** | Seerr, Prowlarr, Bazarr, Unpackerr ja Homepage toimivat edelleen, kun otat sen käyttöön. |
 | 🗝️ **API-avaimia ei tarvita** | Nimikkeet, kuvitus ja listat tulevat HolyArrsin metadatapalvelimelta. Omat avaimet tai oma palvelin käyvät myös. |
 | 🔒 **Salatut avaimet** | Tallennetut salasanat ja avaimet on lukittu pääavaimella, joka on asetuskansiossasi. |
-| 🪶 **Pieni** | Noin 16.1 MB:n image, jonka sisällä on pelkkä HolyArrs. |
+| 🪶 **Pieni** | Noin 19.8 MB:n image, jonka sisällä on pelkkä HolyArrs. |
 
 <details>
 <summary><b>Katso jokainen sivu liikkeessä</b></summary>

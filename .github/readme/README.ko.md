@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: 이제 누구나 자신의 API 키를 가질 수 있습니다.** 품질 규칙에서 프리리치와 기타 인덱서 플래그에 점수를 줄 수 있고, Transmission 상세 탭이 다시 작동하며, 프랑스 영화는 프랑스어 제목을 유지합니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: 없는 영화와 시즌 팩을 더 자주 찾아냅니다.** 검색은 영화 연도의 앞뒤 연도도 시도하고, 싱글 사인온은 이메일을 채워 주며, 큰 라이브러리도 빠르게 유지됩니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b>는 드라마, 영화, 음악을 위한 셀프 호스팅 앱 하나예요.<br>스트리밍 앱처럼 둘러보고, 원하는 걸 요청하면 나머지는 알아서 처리해요.</p>
 
-<p align="center"><b>다운로드 약 16.1 MB · 새로 설치한 상태의 유휴 RAM 약 93 MiB · amd64, arm64, armv7</b><br><sub>대신하는 앱 여섯 개는 합쳐서 685.0 MB를 받아야 해요.</sub></p>
+<p align="center"><b>다운로드 약 19.8 MB · 새로 설치한 상태의 유휴 RAM 약 93 MiB · amd64, arm64, armv7</b><br><sub>대신하는 앱 여섯 개는 합쳐서 697.1 MB를 받아야 해요.</sub></p>
 
 <p align="center"><a href="#quick-start">빠른 시작</a> · <a href="#why">만든 이유</a> · <a href="#what-it-does">기능</a> · <a href="#moving">다른 앱에서 옮기기</a> · <a href="#manual">매뉴얼</a> · <a href="#help">도움말</a></p>
 
@@ -100,10 +100,10 @@ docker compose up -d
 
 | 앱 | 다운로드 (amd64) | 유휴 RAM | 준비 시간 |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr 및 Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr 및 Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>약 43배 작고, RAM은 8.5배 적게 쓰며, 0.5초면 준비돼요. 다운로드 크기는 Docker Hub 표시 기준(linuxserver.io 이미지, amd64)이고 2026-11-13에 측정했어요. RAM과 시작 시간은 2026-12-06에 새로 설치한 상태에서 측정했어요(HolyArrs 1.3.28).</sub>
+<sub>약 35배 작고, RAM은 8.5배 적게 쓰며, 0.5초면 준비돼요. 다운로드 크기는 Docker Hub 표시 기준(linuxserver.io 이미지, amd64)이고 2027-01-01에 측정했어요. RAM과 시작 시간은 2026-12-06에 새로 설치한 상태에서 측정했어요(HolyArrs 1.3.28).</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ docker compose up -d
 | 🔌 **기존 앱용 API** | 켜 두면 Seerr, Prowlarr, Bazarr, Unpackerr, Homepage가 계속 동작해요. |
 | 🗝️ **API 키 필요 없음** | 타이틀, 아트워크, 차트는 HolyArrs 메타데이터 서버에서 가져와요. 직접 가진 키나 서버도 쓸 수 있어요. |
 | 🔒 **암호화된 키** | 저장된 비밀번호와 키는 config 폴더에 있는 마스터 키로 잠겨요. |
-| 🪶 **아주 작아요** | HolyArrs만 들어 있는 약 16.1 MB짜리 이미지예요. |
+| 🪶 **아주 작아요** | HolyArrs만 들어 있는 약 19.8 MB짜리 이미지예요. |
 
 <details>
 <summary><b>모든 페이지의 움직임 보기</b></summary>

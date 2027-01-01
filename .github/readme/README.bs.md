@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzori"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: svako sada može imati svoje API ključeve.** Pravila kvaliteta mogu bodovati freeleech i druge oznake indeksera, kartice s detaljima za Transmission ponovo rade, a francuski filmovi zadržavaju francuske naslove. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: filmovi i paketi sezona koji nedostaju pronalaze se češće.** Pretraga isprobava godine oko godine filma, jedinstvena prijava popunjava tvoju e-poštu, a velike biblioteke ostaju brze. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sam vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsko veče, sponzorstvo drži svjetla upaljena za sve nas 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> je jedna aplikacija na vlastitom serveru za tvoje serije, filmove i muziku.<br>Pregledaj kao u streaming aplikaciji, zatraži šta želiš, a ona se pobrine za ostalo.</p>
 
-<p align="center"><b>Oko 16.1 MB za preuzimanje · oko 93 MiB RAM-a u mirovanju na svježoj instalaciji · amd64, arm64, armv7</b><br><sub>Šest aplikacija koje zamjenjuje zajedno se preuzimaju kao 685.0 MB.</sub></p>
+<p align="center"><b>Oko 19.8 MB za preuzimanje · oko 93 MiB RAM-a u mirovanju na svježoj instalaciji · amd64, arm64, armv7</b><br><sub>Šest aplikacija koje zamjenjuje zajedno se preuzimaju kao 697.1 MB.</sub></p>
 
 <p align="center"><a href="#quick-start">Brzi početak</a> · <a href="#why">Zašto</a> · <a href="#what-it-does">Šta radi</a> · <a href="#moving">Prelazak s drugih aplikacija</a> · <a href="#manual">Priručnik</a> · <a href="#help">Pomoć</a></p>
 
@@ -101,10 +101,10 @@ Pa sam je napravio.
 
 | Aplikacija | Preuzimanje (amd64) | RAM u mirovanju | Spreman za |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr i Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr i Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Oko 43 puta manji, 8.5 puta manje RAM-a i spreman za pola sekunde. Veličina preuzimanja kako je prikazana na Docker Hubu (linuxserver.io imagei, amd64), izmjereno 2026-11-13. RAM i pokretanje izmjereni 2026-12-06 na svježim instalacijama, HolyArrs 1.3.28.</sub>
+<sub>Oko 35 puta manji, 8.5 puta manje RAM-a i spreman za pola sekunde. Veličina preuzimanja kako je prikazana na Docker Hubu (linuxserver.io imagei, amd64), izmjereno 2027-01-01. RAM i pokretanje izmjereni 2026-12-06 na svježim instalacijama, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Neko zatraži naslov. HolyArrs pretraži tvoje indeksere, pomoću tvojih pravila
 | 🔌 **API za stare aplikacije** | Seerr, Prowlarr, Bazarr, Unpackerr i Homepage nastavljaju raditi kad ga uključiš. |
 | 🗝️ **API ključevi nisu potrebni** | Naslovi, slike i top liste dolaze s HolyArrs metadata servera. Rade i tvoji vlastiti ključevi ili server. |
 | 🔒 **Šifrirani ključevi** | Sačuvane lozinke i ključevi zaključani su glavnim ključem koji se nalazi u tvom folderu s konfiguracijom. |
-| 🪶 **Sićušan** | Image od oko 16.1 MB u kojem nema ničega osim HolyArrsa. |
+| 🪶 **Sićušan** | Image od oko 19.8 MB u kojem nema ničega osim HolyArrsa. |
 
 <details>
 <summary><b>Pogledaj svaku stranicu u pokretu</b></summary>

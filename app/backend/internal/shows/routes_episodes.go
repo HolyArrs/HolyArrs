@@ -40,6 +40,9 @@ type EpisodeSlot struct {
 	// PluginFile is where a plugin finds the file: the folder the owner gave
 	// it and the path inside. Only for a plugin, only when it holds the file.
 	PluginFile *PluginFile `json:"plugin_file,omitempty"`
+	// PluginFileUnknown says the file could not be found on its disk (in
+	// time), which may be away, so it is not known whether the plugin holds it.
+	PluginFileUnknown bool `json:"plugin_file_unknown,omitempty"`
 }
 
 // PluginFile is a file as a plugin finds it: under
@@ -251,7 +254,7 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 	// Names in the page language. Seasons are asked a few at a time and the
 	// page waits at most seasonWait; a late season is cached for next time.
 	if t.MetadataSource == "tmdb" {
-		localizeEpisodes(r.Context(), h.Metadata, r, t.SourceIDs["tmdb"], out)
+		localizeEpisodes(r.Context(), h.Metadata, r, t.TrustedTMDB(), out)
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"episodes": out, "episode_order": t.EpisodeOrder})
 }

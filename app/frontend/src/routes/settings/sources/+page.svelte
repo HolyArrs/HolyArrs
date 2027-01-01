@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FromPlugin } from '#lib/plugins/index.ts';
-	import { firstField } from '#lib/ui/sheet-form.ts';
+	import { firstField, formOpenings } from '#lib/ui/sheet-form.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -30,7 +30,7 @@
 	import { api } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { ago, words } from '#lib/core/format.ts';
+	import { ago, protocolWord, words } from '#lib/core/format.ts';
 	import { testCount } from '#lib/core/test-tag.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 
@@ -40,6 +40,7 @@
 
 	let editing = $state<SourceView | null>(null);
 	let formOpen = $state(false); // `editing` is let go only once the sheet has closed
+	const forms = formOpenings(() => formOpen, () => form);
 	let isNew = $state(false);
 	let form = $state<SourceForm>(emptyForm());
 	let busy = $state(false);
@@ -174,6 +175,8 @@
 	function startAdd() {
 		// A new site can have come since this page was opened.
 		void readSites();
+		forms.opened();
+		busy = false;
 		isNew = formOpen = true;
 		editing = { id: 0, name: '' } as SourceView;
 		form = emptyForm();
@@ -182,6 +185,8 @@
 	}
 
 	function startChange(s: SourceView) {
+		forms.opened();
+		busy = false;
 		isNew = false;
 		editing = s;
 		form = formFrom(s);
@@ -229,19 +234,25 @@
 		if (!formOpen) return;
 		busy = true;
 		formError = '';
+		const sent = forms.sent();
+		const name = form.name.trim();
 		try {
 			const body = formBody(form);
 			const saved = isNew ? await api.post<SourceView>('/sources', body) : await api.put<SourceView>(`/sources/${editing!.id}`, body);
 			toasts.push(t('settings.sources.saved', { name: saved.name }), 'ok');
 			forgetTags();
-			formOpen = false;
+			if (sent.shown()) formOpen = false;
 			await load();
+			// The same one opened again before the answer: show what was saved, not what was there before.
+			const now = sources.find((s) => s.id === saved.id);
+			if (now && !busy && editing?.id === now.id && sent.reopened()) startChange(now);
 			// A changed Source is tested again, so its state never rests on an old test.
 			await test(saved);
 		} catch (err) {
-			formError = message(err);
+			if (sent.shown()) formError = message(err);
+			else toasts.push(t('ui.form.saveFailed', { name }), 'fail', { body: message(err) });
 		} finally {
-			busy = false;
+			if (sent.latest()) busy = false;
 		}
 	}
 
@@ -549,7 +560,7 @@
 							{#if s.tags?.length}{' · '}<span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
 				<dl class="facts">
-					<div><dt>{t('settings.sources.colType')}</dt><dd>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (siteByID(s.site ?? '')?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</dd></div>
+					<div><dt>{t('settings.sources.colType')}</dt><dd>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (siteByID(s.site ?? '')?.name ?? t('settings.sources.site')) : words(s.format)} · {protocolWord(s.protocol)}</dd></div>
 					<div><dt>{t('settings.sources.colPriority')}</dt><dd>{s.priority}</dd></div>
 					<div><dt>{t('settings.sources.colSpeed')}</dt><dd>{#if s.summary.calls_24h > 0 && s.summary.avg_ms_24h}<span title={t('settings.sources.lastAnswer', { ago: s.summary.last_success ? ago(s.summary.last_success) : t('settings.sources.never'), failed: s.summary.failures_24h, calls: s.summary.calls_24h })}>{ms(s.summary.avg_ms_24h)}</span>{:else}<span class="muted">–</span>{/if}</dd></div>
 					<div><dt>{t('settings.sources.colPicks')}</dt><dd><span data-testid="source-picked" title={t('settings.sources.pickedTitle', { n: s.summary.grabs_30d ?? 0, pick: s.summary.last_grab ? ago(s.summary.last_grab) : t('settings.sources.never'), result: s.summary.last_result ? ago(s.summary.last_result) : t('settings.sources.never') })}>{s.summary.grabs_30d ?? 0}</span></dd></div>

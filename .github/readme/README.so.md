@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Taageerayaasha"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: qof walba wuxuu yeelan karaa furayaashiisa API.** Xeerarka tayada waxay dhibco siin karaan freeleech iyo calaamadaha kale ee indexer-ka, tabs-ka faahfaahinta Transmission mar kale way shaqeeyaan, filimada Faransiiskuna waxay haystaan cinwaannadooda Faransiiska. [Eeg waxa cusub](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: filimada maqan iyo xirmooyinka xilli ciyaareedka hadda si joogto ah ayaa loo helaa.** Raadintu waxay isku daydaa sanadaha ku dhow filimka, hal mar soo gal wuxuu buuxiyaa iimaylkaaga, maktabadaha waaweynna way dheereeyaan. [Eeg waxa cusub](https://holyarrs.com/whats-new/)
 
 > Boostar, trailer iyo buundo kasta oo HolyArrs kaaga muuqda waxay ka yimaadaan server aan anigu maamulo oo aan kharashkiisa jeebkayga ka bixiyo, si uu qof kasta bilaash ugu ahaado. Haddii HolyArrs habeenka filimka wax yar kuu wanaajiyay, taageeradaadu dhammaanteen ayay noo sii shaqaysiisaa 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> waa hal ab oo server-kaaga ka shaqeeya, loogu talagalay taxanayaashaada, filimaantaada iyo muusiggaaga.<br>U daalaco sida ab daawasho, codso waxa aad rabto, inta kale isagaa qabanaya.</p>
 
-<p align="center"><b>Soo dejintu waa qiyaastii 16.1 MB · RAM qiyaastii 93 MiB marka uusan waxba qabanayn, rakibid cusub · amd64, arm64, armv7</b><br><sub>Lixda ab ee uu beddelayo soo dejintoodu waa 685.0 MB wadar ahaan.</sub></p>
+<p align="center"><b>Soo dejintu waa qiyaastii 19.8 MB · RAM qiyaastii 93 MiB marka uusan waxba qabanayn, rakibid cusub · amd64, arm64, armv7</b><br><sub>Lixda ab ee uu beddelayo soo dejintoodu waa 697.1 MB wadar ahaan.</sub></p>
 
 <p align="center"><a href="#quick-start">Bilow degdeg ah</a> · <a href="#why">Sababta</a> · <a href="#what-it-does">Waxa uu qabto</a> · <a href="#moving">Ka soo guurista ababka kale</a> · <a href="#manual">Buugga tilmaamaha</a> · <a href="#help">Caawimo</a></p>
 
@@ -101,10 +101,10 @@ Markaa waan dhisay.
 
 | Ab | Soo dejinta (amd64) | RAM marka uusan waxba qabanayn | Waqtiga uu ku diyaar noqdo |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr iyo Overseerr | 685.0 MB | 793.4 MiB | 13.73 ilb |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 ilb** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr iyo Overseerr | 697.1 MB | 793.4 MiB | 13.73 ilb |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 ilb** |
 
-<sub>Wuxuu ka yar yahay qiyaastii 43 jeer, RAM-ka uu isticmaalana 8.5 jeer ayuu ka yar yahay, wuxuuna ku diyaar noqdaa nus ilbiriqsi. Cabbirka soo dejintu waa sida Docker Hub ka muuqda (image-yada linuxserver.io, amd64), waxaana la cabbiray 2026-11-13. RAM-ka iyo bilowga waxaa la cabbiray 2026-12-06, rakibid cusub, HolyArrs 1.3.28.</sub>
+<sub>Wuxuu ka yar yahay qiyaastii 35 jeer, RAM-ka uu isticmaalana 8.5 jeer ayuu ka yar yahay, wuxuuna ku diyaar noqdaa nus ilbiriqsi. Cabbirka soo dejintu waa sida Docker Hub ka muuqda (image-yada linuxserver.io, amd64), waxaana la cabbiray 2027-01-01. RAM-ka iyo bilowga waxaa la cabbiray 2026-12-06, rakibid cusub, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Qof ayaa cinwaan codsada. HolyArrs wuxuu ka raadiyaa indexer-radaada, soosaarka 
 | 🔌 **API-ga ababka hore** | Seerr, Prowlarr, Bazarr, Unpackerr iyo Homepage way sii shaqaynayaan marka aad daarto. |
 | 🗝️ **Furayaal API looma baahna** | Cinwaannada, sawirrada iyo shaxaha waxay ka yimaadaan server-ka xogta cinwaannada ee HolyArrs. Furayaashaada ama server-kaaga gaarka ah sidoo kale way shaqeeyaan. |
 | 🔒 **Furayaal sireysan** | Erayada sirta ah iyo furayaasha kaydsan waxaa lagu xiraa fure guud oo ku jira galkaaga config. |
-| 🪶 **Aad u yar** | Image qiyaastii 16.1 MB ah oo HolyArrs mooyee aan wax kale ku jirin. |
+| 🪶 **Aad u yar** | Image qiyaastii 19.8 MB ah oo HolyArrs mooyee aan wax kale ku jirin. |
 
 <details>
 <summary><b>Arag bog kasta oo shaqaynaya</b></summary>

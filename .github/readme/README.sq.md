@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: secili mund të ketë çelësat e vet API.** Rregullat e cilësisë mund të japin pikë për freeleech dhe shenja të tjera të indeksuesit, skedat e detajeve të Transmission punojnë përsëri dhe filmat francezë i ruajnë titujt në frëngjisht. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: filmat që mungojnë dhe paketat e sezoneve gjenden më shpesh.** Kërkimi provon vitet rreth një filmi, hyrja e njëfishtë plotëson email-in tënd dhe bibliotekat e mëdha mbeten të shpejta. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> është një aplikacion i vetëm që e strehon vetë, për serialet, filmat dhe muzikën tënde.<br>Shfleto si në një aplikacion streaming, kërko atë që do, dhe ai merret me pjesën tjetër.</p>
 
-<p align="center"><b>Rreth 16.1 MB për ta shkarkuar · rreth 93 MiB RAM në pushim në një instalim të ri · amd64, arm64, armv7</b><br><sub>Gjashtë aplikacionet që zëvendëson shkarkojnë bashkë 685.0 MB.</sub></p>
+<p align="center"><b>Rreth 19.8 MB për ta shkarkuar · rreth 93 MiB RAM në pushim në një instalim të ri · amd64, arm64, armv7</b><br><sub>Gjashtë aplikacionet që zëvendëson shkarkojnë bashkë 697.1 MB.</sub></p>
 
 <p align="center"><a href="#quick-start">Nisje e shpejtë</a> · <a href="#why">Pse</a> · <a href="#what-it-does">Çfarë bën</a> · <a href="#moving">Kalimi nga aplikacione të tjera</a> · <a href="#manual">Manuali</a> · <a href="#help">Ndihmë</a></p>
 
@@ -101,10 +101,10 @@ Ndaj e ndërtova.
 
 | Aplikacioni | Shkarkimi (amd64) | RAM në pushim | Gati për |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr dhe Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr dhe Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Rreth 43 herë më i vogël, 8.5 herë më pak RAM, dhe gati për gjysmë sekonde. Madhësia e shkarkimit sipas Docker Hub (imazhet e linuxserver.io, amd64), matur më 2026-11-13. RAM-i dhe nisja u matën më 2026-12-06 në instalime të reja, HolyArrs 1.3.28.</sub>
+<sub>Rreth 35 herë më i vogël, 8.5 herë më pak RAM, dhe gati për gjysmë sekonde. Madhësia e shkarkimit sipas Docker Hub (imazhet e linuxserver.io, amd64), matur më 2027-01-01. RAM-i dhe nisja u matën më 2026-12-06 në instalime të reja, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Dikush kërkon një titull. HolyArrs kërkon në indeksuesit e tu, zgjedh publik
 | 🔌 **API e aplikacioneve të vjetra** | Seerr, Prowlarr, Bazarr, Unpackerr dhe Homepage vazhdojnë të punojnë sapo ta aktivizosh. |
 | 🗝️ **Pa nevojë për çelësa API** | Titujt, grafikat dhe renditjet vijnë nga serveri i metadatave të HolyArrs. Punojnë edhe çelësat ose serveri yt. |
 | 🔒 **Çelësa të enkriptuar** | Fjalëkalimet dhe çelësat e ruajtur kyçen me një çelës kryesor që ndodhet në dosjen tënde config. |
-| 🪶 **I vogël** | Një imazh rreth 16.1 MB me asgjë tjetër brenda përveç HolyArrs. |
+| 🪶 **I vogël** | Një imazh rreth 19.8 MB me asgjë tjetër brenda përveç HolyArrs. |
 
 <details>
 <summary><b>Shih çdo faqe në lëvizje</b></summary>

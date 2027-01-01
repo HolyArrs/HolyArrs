@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: 誰でも自分の API キーを持てるようになりました。** クオリティルールでフリーリーチなどのインデクサーフラグにスコアを付けられ、Transmission の詳細タブがまた動くようになり、フランス映画はフランス語のタイトルのままになります。 [新機能を見る](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26：不足している映画やシーズンパックが見つかりやすくなりました。** 検索は映画の公開年の前後の年も試し、シングルサインオンはメールアドレスを入力し、大きなライブラリも速いままです。 [新機能を見る](https://holyarrs.com/whats-new/)
 
 > HolyArrs のポスター、予告編、スコアはすべて、私が自分で運営し費用を払っているサーバーから届いています。だから誰でも無料で使えます。HolyArrs で映画の夜が少しでも楽しくなったなら、スポンサーになってみんなの明かりを灯し続けてください 💛
 >
@@ -43,7 +43,7 @@
 
 <p align="center"><b>HolyArrs</b> は、番組、映画、音楽のためのセルフホスト型アプリです。<br>配信アプリのように見て回り、欲しいものをリクエストすれば、あとは任せられます。</p>
 
-<p align="center"><b>ダウンロードは約 16.1 MB · 新規インストールのアイドル時 RAM は約 93 MiB · amd64, arm64, armv7</b><br><sub>置き換える6つのアプリは、合計で 685.0 MB あります。</sub></p>
+<p align="center"><b>ダウンロードは約 19.8 MB · 新規インストールのアイドル時 RAM は約 93 MiB · amd64, arm64, armv7</b><br><sub>置き換える6つのアプリは、合計で 697.1 MB あります。</sub></p>
 
 <p align="center"><a href="#quick-start">クイックスタート</a> · <a href="#why">作った理由</a> · <a href="#what-it-does">できること</a> · <a href="#moving">他のアプリからの移行</a> · <a href="#manual">マニュアル</a> · <a href="#help">ヘルプ</a></p>
 
@@ -100,10 +100,10 @@ docker compose up -d
 
 | アプリ | ダウンロード (amd64) | アイドル時の RAM | 起動までの時間 |
 |---|---|---|---|
-| Sonarr、Radarr、Lidarr、Prowlarr、Bazarr、Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr、Radarr、Lidarr、Prowlarr、Bazarr、Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>約43分の1のサイズ、RAM は約8.5分の1、0.5秒で使える状態になります。ダウンロードサイズは Docker Hub の表示 (linuxserver.io のイメージ、amd64) で、2026-11-13 に測定しました。RAM と起動時間は 2026-12-06 に新規インストールで測定しました (HolyArrs 1.3.28)。</sub>
+<sub>約35分の1のサイズ、RAM は約8.5分の1、0.5秒で使える状態になります。ダウンロードサイズは Docker Hub の表示 (linuxserver.io のイメージ、amd64) で、2027-01-01 に測定しました。RAM と起動時間は 2026-12-06 に新規インストールで測定しました (HolyArrs 1.3.28)。</sub>
 
 <a id="what-it-does"></a>
 
@@ -125,7 +125,7 @@ docker compose up -d
 | 🔌 **旧アプリ API** | 有効にすると、Seerr、Prowlarr、Bazarr、Unpackerr、Homepage がこれまでどおり動きます。 |
 | 🗝️ **API キー不要** | タイトル、アートワーク、チャートは HolyArrs のメタデータサーバーから届きます。自分のキーやサーバーも使えます。 |
 | 🔒 **暗号化されたキー** | 保存したパスワードとキーは、config フォルダにあるマスターキーでロックされます。 |
-| 🪶 **小さい** | HolyArrs だけが入った、約 16.1 MB のイメージです。 |
+| 🪶 **小さい** | HolyArrs だけが入った、約 19.8 MB のイメージです。 |
 
 <details>
 <summary><b>各ページの動きを見る</b></summary>

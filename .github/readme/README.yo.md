@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Àwọn alátìlẹ́yìn"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: gbogbo ènìyàn lè ní àwọn kọ́kọ́rọ́ API tirẹ̀ báyìí.** Àwọn Òfin Dídára lè fún freeleech àti àwọn àmì atọ́ka mìíràn ní máàkì, àwọn táàbù àlàyé Transmission ti ń ṣiṣẹ́ padà, àwọn fíìmù Faransé sì ń pa àkọlé Faransé wọn mọ́. [Wo àwọn nǹkan tuntun](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: a ti ń rí àwọn fíìmù tó sọnù àti àkójọ sáà lọ́pọ̀ ìgbà sí i.** Ìṣàwárí ń gbìyànjú àwọn ọdún tó yí ọdún fíìmù ká, ìwọlé ẹ̀ẹ̀kan ń kọ ímeèlì rẹ sínú rẹ̀, àwọn ibi ìkówèésí ńlá sì ṣì yára. [Wo àwọn nǹkan tuntun](https://holyarrs.com/whats-new/)
 
 > Gbogbo pósítà, fídíò ìpolówó àti máàkì inú HolyArrs rẹ ń wá láti orí sáfà kan tí èmi fúnra mi ń bójú tó, tí mo sì ń sanwó rẹ̀, kí ó lè máa jẹ́ ọ̀fẹ́ fún gbogbo èèyàn. Tí HolyArrs bá ti mú kí alẹ́ fíìmù rẹ dùn sí i, àtìlẹ́yìn rẹ ló ń jẹ́ kí iná máa tàn fún gbogbo wa 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> jẹ́ áàpù kan ṣoṣo tó ń ṣiṣẹ́ lórí sáfà tìrẹ fún eré, fíìmù àti orin rẹ.<br>Wo káàkiri bíi ti áàpù ìwòran, béèrè fún ohun tí o fẹ́, òun á sì ṣe ìyókù.</p>
 
-<p align="center"><b>Nǹkan bíi 16.1 MB láti gbà sílẹ̀ · nǹkan bíi 93 MiB RAM nígbà tí kò ṣe nǹkan kan, lórí ìgbékalẹ̀ tuntun · amd64, arm64, armv7</b><br><sub>Àpapọ̀ ìgbàsílẹ̀ áàpù mẹ́fà tí HolyArrs rọ́pò jẹ́ 685.0 MB.</sub></p>
+<p align="center"><b>Nǹkan bíi 19.8 MB láti gbà sílẹ̀ · nǹkan bíi 93 MiB RAM nígbà tí kò ṣe nǹkan kan, lórí ìgbékalẹ̀ tuntun · amd64, arm64, armv7</b><br><sub>Àpapọ̀ ìgbàsílẹ̀ áàpù mẹ́fà tí HolyArrs rọ́pò jẹ́ 697.1 MB.</sub></p>
 
 <p align="center"><a href="#quick-start">Bẹ̀rẹ̀ kíákíá</a> · <a href="#why">Ìdí rẹ̀</a> · <a href="#what-it-does">Ohun tó ń ṣe</a> · <a href="#moving">Wá láti inú àwọn áàpù míì</a> · <a href="#manual">Ìwé ìtọ́sọ́nà</a> · <a href="#help">Ìrànlọ́wọ́</a></p>
 
@@ -101,10 +101,10 @@ Nítorí náà, mo kọ́ ọ.
 
 | Áàpù | Ìgbàsílẹ̀ (amd64) | RAM nígbà tí kò ṣe nǹkan | Ó ṣetán láàárín |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr àti Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr àti Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Ó kéré ní nǹkan bí ìlọ́po 43, RAM tó ń lò kéré ní ìlọ́po 8.5, ó sì ń ṣetán láàárín ìdajì ìṣẹ́jú àáyá. Ìwọ̀n ìgbàsílẹ̀ jẹ́ bí Docker Hub ṣe fi hàn (àwọn image linuxserver.io, amd64), a wọ̀n ọ́n ní 2026-11-13. A wọn RAM àti àkókò ìbẹ̀rẹ̀ ní 2026-12-06 lórí ìgbékalẹ̀ tuntun, HolyArrs 1.3.28.</sub>
+<sub>Ó kéré ní nǹkan bí ìlọ́po 35, RAM tó ń lò kéré ní ìlọ́po 8.5, ó sì ń ṣetán láàárín ìdajì ìṣẹ́jú àáyá. Ìwọ̀n ìgbàsílẹ̀ jẹ́ bí Docker Hub ṣe fi hàn (àwọn image linuxserver.io, amd64), a wọ̀n ọ́n ní 2027-01-01. A wọn RAM àti àkókò ìbẹ̀rẹ̀ ní 2026-12-06 lórí ìgbékalẹ̀ tuntun, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Nítorí náà, mo kọ́ ọ.
 | 🔌 **API áàpù àtijọ́** | Seerr, Prowlarr, Bazarr, Unpackerr àti Homepage á ṣì máa ṣiṣẹ́ tí o bá ti fi í sí títàn. |
 | 🗝️ **O kò nílò kọ́kọ́rọ́ API** | Àkọlé, àwòrán àti àtẹ ń wá láti orí sáfà dátà àlàyé HolyArrs. O tún lè lo kọ́kọ́rọ́ tàbí sáfà tìrẹ. |
 | 🔒 **Kọ́kọ́rọ́ tó wà ní ìpàrokò** | Kọ́kọ́rọ́ àgbà tó wà nínú fódà config rẹ ló ń dáàbò bo àwọn ọ̀rọ̀ ìgbaniwọlé àti kọ́kọ́rọ́ tí a fi pamọ́. |
-| 🪶 **Ó kéré gan-an** | Image tó jẹ́ nǹkan bíi 16.1 MB, HolyArrs nìkan ló sì wà nínú rẹ̀. |
+| 🪶 **Ó kéré gan-an** | Image tó jẹ́ nǹkan bíi 19.8 MB, HolyArrs nìkan ló sì wà nínú rẹ̀. |
 
 <details>
 <summary><b>Wo bí ojú ewé kọ̀ọ̀kan ṣe ń ṣiṣẹ́</b></summary>

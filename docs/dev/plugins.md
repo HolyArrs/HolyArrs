@@ -32,6 +32,7 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `support_email`, `support_url` | How people reach the author for help. A listed plugin needs at least one; the URL must be https. The Plugins page shows them under Contact |
 | `size` | Size of the plugin file in bytes for that CPU type. Added by the release tools |
 | `download_types` | Optional. Download types the plugin brings itself, beyond torrent and usenet, such as `["soulseek"]`. Up to 4, each 2 to 31 lowercase letters, digits and dashes, starting with a letter. See [Own download types](#own-download-types) |
+| `resources` | Optional. Limits of its own, where the usual ones in [The sandbox](#the-sandbox) do not fit, for example `{"memory_mib": 1024}`. Whole numbers: `memory_mib` 64 to 65536, `cpus` 1 to 64, `processes` 16 to 4096, `open_files` 64 to 65536. Needs `min_app_version` 1.4.25 or newer to be published: older apps turn the plugin off when it asks for more than the server has. The app lists these under Can access before the plugin is installed. Installing approves them, and an update that raises a limit above both the usual one and the approved one waits for the owner. A plugin that asks for more memory, CPUs or open files than the server has gets what the server has |
 | `themes` | Optional, HolyArrs 1.4.0 or newer. Theme files the plugin brings, such as `["themes/sunset.json"]`. See [Themes](#themes) |
 
 The Plugins page shows these lists to the owner before install. Installing approves the websites and events; each folder gets a real folder only once the owner picks one. An update that asks for more (a new website, event or folder, or `read_write` where `read` was approved) is installed but held until the owner approves it. An update that asks for less starts at once.
@@ -50,6 +51,14 @@ Good themes show under **From plugins** on the Add-ons page, Themes tab, and in 
 - `HOLYARRS_PLUGIN_FOLDER_<NAME>` for each approved folder (the name in capitals, other characters as `_`), and `HOLYARRS_PLUGIN_FOLDERS` as a JSON map of name to path.
 - `HOLYARRS_PLUGIN_NO_UDP=1`: UDP is not available. Only TCP to the listed websites on ports 443 and 80 works.
 
+### Call limits
+
+- 2400 calls a minute to these five Library reads together: `/api/v1/titles/{id}/copies`, `/seasons`, `/subtitles` and `/albums`, and `/api/v1/albums/{id}`.
+- 600 calls a minute to everything else, also `/api/v1/titles/{id}/episodes` and `/api/v1/albums/{id}/tracks`. A few calls that start many searches or refreshes count as 60 or 120.
+- 8 calls open at once.
+
+Over a limit, HolyArrs answers 429 with `Retry-After`: the number of seconds to wait before you try again. A [plugin page](#plugin-pages) gets the 429 without that number.
+
 ### Own download types
 
 A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a download type of its own, for downloads that are neither torrent nor usenet:
@@ -61,6 +70,23 @@ A plugin that serves an Indexer (`plugin://<id>`) and a Downloader can bring a d
 - Sonarr- and Radarr-style API clients see the protocol as `unknown`.
 
 The `plugin-torrent` and `plugin-usenet` Downloader kinds keep working as before.
+
+### Serve a built-in Downloader kind
+
+Held back behind the `downloader_plugins` switch. A plugin can serve a Downloader of a kind HolyArrs has built in, in place of HolyArrs's own code for it. For now only Transmission can be served.
+
+- The owner keeps the Downloader as it is (kind, address, user name, password, categories) and sets its `plugin` field to the plugin's id with `PUT /api/v1/downloaders/{id}`. When a password is saved, it has to be typed again in that call, and in a Test that names the plugin, so the saved one never goes to a plugin by itself. `""` goes back to the built-in code. While the switch is off, the built-in code serves every Downloader, and the field can only be cleared. Removing the plugin clears it too.
+- The plugin asks for `sources.downloader` and answers the same `downloader` jobs as any plugin download client. Every job also carries `downloader`: `{"id": 3, "url": "http://transmission:9091", "username": "me", "secret": "...", "category": "holyarrs", "categories": ["holyarrs", "tv"]}`, the Downloader the owner saved, so one plugin can serve several. `categories` are all the categories HolyArrs follows on it, the main one first; `get`, `remove`, `pause` and `resume` take a download in any of them. Use the `secret` only to sign in to that address, and never print it.
+- An `add` job also carries `save_path` when HolyArrs has a save folder, and `skip`, the ids that belong to other downloads. After a restart HolyArrs may send `add` with `reconcile_only: true` and no file: look the torrent up by `info_hash` in `category` and answer its id, or `{"id": ""}` when it is not there. Never add anything for such a job.
+- A torrent's id is its info hash in lowercase, as the built-in code uses, so downloads keep their link when the owner moves a Downloader between the plugin and the built-in code.
+- Answer `list_all`, which carries only `downloader`, with every torrent in it, whatever its category and whichever app added it, each with its own category. HolyArrs asks before it deletes files, to see whether another torrent uses them. When the answer is an error, it keeps the files.
+- Answer `get` with the error `download not found in the Downloader` when the download is not there, and `the torrent belongs to another category` when it sits in a category not in `categories`. Any other error leaves the download as it is, so an outage never reads as a download removed by hand. `remove` takes the same two errors: a torrent that is already gone counts as removed.
+- When the Downloader can't be used, answer any job with one of these errors, word for word: `the Downloader did not answer`, `the Downloader wants a sign-in` or `the Downloader answered HTTP 503` (its own status). HolyArrs then rests the Downloader and keeps the Release for later. Other words on an `add` mean the Downloader turned this Release down.
+- Answer `add` with an error that starts `the Downloader send outcome is unknown` when the torrent may have arrived anyway. HolyArrs then looks it up again instead of sending the Release elsewhere, as it does when the plugin does not answer in time.
+- HolyArrs leaves trackers and web seeds that point at the home network out of the file before it is sent, unless the Source may reach the home network.
+- Answer `seed_goal` (`{"id": "<hash>", "ratio": 1.5, "minutes": 90}`) by giving that torrent its own limits. It comes right after an `add` when the Release's Source has a seed goal, and a part the Source leaves out is not sent. Transmission has no seed-time limit, so there `minutes` is the idle limit. An error is shown in History and the download goes on.
+- Fill each job in `list` and `get` as the built-in code does, since HolyArrs reads them the same way. For Transmission, `Detail` is Transmission's own status number as text (`"0"` is stopped), which tells a torrent the client stopped after seeding. Put the torrent's other labels in `Tags`: HolyArrs never gives up on a stalled or dead one labelled `holyarrs-keep`. In `get`, give each file `priority` 0 when it is switched off in the Downloader and 1 when it is on, so a switched-off file is never imported.
+- The plugin reaches the Downloader's address only when the owner adds that host and port on the Plugins page, by name: an IP address or `localhost` is refused when the plugin is named. Until then HolyArrs's proxy answers 403 with `X-HolyArrs-Refused`, which is not a sign-in Transmission turned down. An added host that does not answer gives 502.
 
 ## Events
 
@@ -500,14 +526,19 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 ]
 ```
 
+### Who is looking
+
+With `requests.users.read` (also covered by `requests.read`), every page file HolyArrs asks you for says who opened the page: `{"path": "index.html", "viewer": {"id": 7, "owner": false}}`. The id is the one `GET /api/v1/plugin-hooks/users` gives. It comes from that person's sign-in, not from the page, so trust it over anything the page sends. `owner` says who the person is: it is also true on the requests-only address, where HolyArrs gives the owner only a member's rights, so don't unlock admin actions on it there. Older HolyArrs sends no `viewer`.
+
 ### An action on a title
 
-Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
+Add `on_titles` (any of `movie`, `show` and `episode`) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
 
 - Only people who may open the page see the entry: the owner, plus whoever the owner chose for that page.
 - The same page can still be opened without a title, so handle a missing `title_id`.
 - Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
-- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
+- With `episode`, the page is also in the menu of each episode on a show's page, which only people who manage the library have. Its address then has the show's `title_id`, `kind=episode`, the `episode_id`, and one `file_id` for each file of that episode (none when it has no file, 20 at most): `title_id=123&kind=episode&episode_id=4567&file_id=890`. `title_id` is the show's there, so check `kind`. One file can hold several episodes, and an episode with several Versions can have a file for each. HolyArrs may have marked a file as missing: `GET /api/v1/titles/{id}/episodes` (`library.read`) says so with `file_missing` in the episode's `slots`.
+- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it. HolyArrs before 1.4.24 also refuses a list with `episode` in it, so send it again without that word first.
 
 ### A place in the sidebar
 
@@ -588,7 +619,7 @@ button { background: var(--ha-accent-fill, #d42d24); color: var(--ha-on-accent, 
 
 ## The sandbox
 
-Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:
+Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets these, unless its `resources` or the owner sets other limits:
 
 - Memory: up to 512 MB.
 - Processor: up to 1 CPU core.

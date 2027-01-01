@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Esponsò"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.22: tout moun ka gen pwòp kle API pa yo.** Règ kalite yo ka bay freeleech ak lòt drapo endeksè pwen, onglè detay Transmission yo mache ankò, epi fim franse yo kenbe tit franse yo. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.26: fim ki manke yo ak pakè sezon yo jwenn pi souvan.** Rechèch la eseye ane ki toupre ane fim nan, koneksyon inik la ranpli imel ou, epi gwo bibliyotèk yo rete rapid. [Gade sa ki nouvo](https://holyarrs.com/whats-new/)
 
 > Chak afich, chak bann anons ak chak evalyasyon nan HolyArrs ou soti sou yon sèvè mwen jere epi mwen peye ak pwòp lajan mwen, konsa li rete gratis pou tout moun. Si HolyArrs fè sware fim ou yo yon ti jan pi bèl, yon esponsò ede kenbe limyè a limen pou nou tout 💛
 >
@@ -44,7 +44,7 @@
 
 <p align="center"><b>HolyArrs</b> se yon sèl aplikasyon sou pwòp sèvè ou, pou seri, fim ak mizik ou yo.<br>Navige tankou nan yon aplikasyon streaming, mande sa ou vle, epi li okipe rès la.</p>
 
-<p align="center"><b>Anviwon 16.1 MB pou telechaje · anviwon 93 MiB RAM san aktivite sou yon nouvo enstalasyon · amd64, arm64, armv7</b><br><sub>Sis aplikasyon li ranplase yo peze 685.0 MB ansanm.</sub></p>
+<p align="center"><b>Anviwon 19.8 MB pou telechaje · anviwon 93 MiB RAM san aktivite sou yon nouvo enstalasyon · amd64, arm64, armv7</b><br><sub>Sis aplikasyon li ranplase yo peze 697.1 MB ansanm.</sub></p>
 
 <p align="center"><a href="#quick-start">Kòmanse rapid</a> · <a href="#why">Poukisa</a> · <a href="#what-it-does">Sa li fè</a> · <a href="#moving">Soti nan lòt aplikasyon</a> · <a href="#manual">Manyèl la</a> · <a href="#help">Èd</a></p>
 
@@ -101,10 +101,10 @@ Kidonk, mwen kreye li.
 
 | Aplikasyon | Telechajman (amd64) | RAM san aktivite | Pare nan |
 |---|---|---|---|
-| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ak Overseerr | 685.0 MB | 793.4 MiB | 13.73 s |
-| **HolyArrs** | **16.1 MB** | **92.9 MiB** | **0.51 s** |
+| Sonarr, Radarr, Lidarr, Prowlarr, Bazarr ak Overseerr | 697.1 MB | 793.4 MiB | 13.73 s |
+| **HolyArrs** | **19.8 MB** | **92.9 MiB** | **0.51 s** |
 
-<sub>Anviwon 43 fwa pi piti, 8.5 fwa mwens RAM, epi li pare nan yon demi segonn. Gwosè telechajman an se sa Docker Hub montre (imaj linuxserver.io, amd64), mezire 2026-11-13. RAM ak demaraj mezire 2026-12-06 sou nouvo enstalasyon, HolyArrs 1.3.28.</sub>
+<sub>Anviwon 35 fwa pi piti, 8.5 fwa mwens RAM, epi li pare nan yon demi segonn. Gwosè telechajman an se sa Docker Hub montre (imaj linuxserver.io, amd64), mezire 2027-01-01. RAM ak demaraj mezire 2026-12-06 sou nouvo enstalasyon, HolyArrs 1.3.28.</sub>
 
 <a id="what-it-does"></a>
 
@@ -126,7 +126,7 @@ Yon moun mande yon tit. HolyArrs chèche nan endeksè ou yo, li chwazi pi bon pi
 | 🔌 **API ansyen aplikasyon yo** | Seerr, Prowlarr, Bazarr, Unpackerr ak Homepage kontinye mache depi ou aktive li. |
 | 🗝️ **Ou pa bezwen kle API** | Tit, imaj ak klasman soti nan sèvè metadone HolyArrs la. Pwòp kle ou oswa pwòp sèvè ou mache tou. |
 | 🔒 **Kle chifre** | HolyArrs pwoteje modpas ak kle ki anrejistre yo ak yon kle prensipal ki nan dosye konfigirasyon ou. |
-| 🪶 **Tou piti** | Yon imaj anviwon 16.1 MB, ak HolyArrs sèlman ladan. |
+| 🪶 **Tou piti** | Yon imaj anviwon 19.8 MB, ak HolyArrs sèlman ladan. |
 
 <details>
 <summary><b>Gade chak paj an aksyon</b></summary>
