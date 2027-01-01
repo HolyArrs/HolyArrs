@@ -25,6 +25,7 @@ export const listSeasons: [string, string, string][] = [
 
 export const listKinds: [string, string, string][] = [
 	words<[string, string, string]>('tmdb_list', () => t('requests.lists.tmdb'), () => t('requests.lists.tmdbHint')),
+	words<[string, string, string]>('tmdb_discover', () => t('requests.lists.tmdbRule'), () => t('requests.lists.tmdbRuleHint')),
 	words<[string, string, string]>('trakt_list', () => t('requests.lists.trakt'), () => t('requests.lists.traktHint')),
 	words<[string, string, string]>('mdblist_list', () => t('requests.lists.mdblist'), () => t('requests.lists.mdblistHint')),
 	words<[string, string, string]>('simkl_list', () => t('requests.lists.simkl'), () => t('requests.lists.simklHint'))
@@ -46,7 +47,7 @@ export function pluginListLabel(ref: string, offered: PluginList[]): string {
 
 /** Where a list can be seen on its own site. */
 export function listLink(kind: string, ref: string, titleKind = 'movie'): string {
-	if (kind === 'plugin_list') return '';
+	if (kind === 'plugin_list' || kind === 'tmdb_discover') return '';
 	if (kind === 'trakt_list' && ref.startsWith('chart:')) {
 		const name = ref.slice(6).replace('-', '/');
 		return `https://trakt.tv/${titleKind === 'show' ? 'shows' : 'movies'}/${encodeURIComponent(name).replace('%2F', '/')}`;
@@ -63,4 +64,33 @@ export function listLink(kind: string, ref: string, titleKind = 'movie'): string
 export function every(hours: number): string {
 	if (hours % 24 === 0) return hours === 24 ? t('requests.lists.everyDay') : t('requests.lists.everyDays', { n: hours / 24 });
 	return t('requests.lists.everyHours', { n: hours });
+}
+
+export type TmdbRule = {
+	watch_providers?: number[];
+	watch_region?: string;
+	monetization?: string[];
+	language?: string;
+	genres?: number[];
+	without_genres?: number[];
+	min_rating?: number;
+	min_votes?: number;
+	last_days?: number;
+	include_upcoming?: boolean;
+	sort?: 'popularity' | 'rating' | 'newest';
+	max_items?: number;
+};
+
+/** Short human summary of a saved tmdb_discover JSON ref. */
+export function discoverRuleSummary(ref: string): string {
+	try {
+		const r = JSON.parse(ref) as TmdbRule;
+		const sortKey = r.sort === 'rating' ? 'requests.lists.sortRating' : r.sort === 'newest' ? 'requests.lists.sortNewest' : 'requests.lists.sortPopularity';
+		const parts = [t('requests.lists.discoverSummary', { n: r.max_items || 20, sort: t(sortKey) })];
+		if (r.last_days && r.last_days > 0) parts.push(t('requests.lists.discoverWindowSummary', { days: r.last_days }));
+		if (r.min_rating && r.min_rating > 0) parts.push(`>= ${r.min_rating}`);
+		return parts.join(' · ');
+	} catch {
+		return ref;
+	}
 }
