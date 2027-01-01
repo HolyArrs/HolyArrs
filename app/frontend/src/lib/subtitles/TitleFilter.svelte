@@ -86,10 +86,14 @@
 	const listed = $derived(value ? titles.find((x) => x.id === value) : undefined);
 	const chosen = $derived(value ? (listed ? label(listed) : name || (named.id === value ? named.name : '')) : '');
 	// A chosen title the rows do not name (none of its rows match the other
-	// filters) and that the box has not named yet is named from the list.
+	// filters) is looked up in the list: for its name, and for its kind below.
 	$effect(() => {
-		if (value && name === '' && !chosen && !loaded && !failed) read();
+		if (value && name === '' && !loaded && !failed) read();
 	});
+	/** Whether the chosen title is known to be of another kind than the one picked. */
+	export function otherKind(picked: string) {
+		return !!listed && !ofKind([listed], picked).length;
+	}
 	let text = $state('');
 	let editing = $state(false);
 	let open = $state(false);

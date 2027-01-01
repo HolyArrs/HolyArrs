@@ -485,19 +485,40 @@ test('Missing subtitles: the title list keeps to the language picked beside it',
 	await p.context().close();
 });
 
-test('Missing subtitles: the other kind drops the chosen title also after a language hid its rows', async ({ browser }) => {
+// One show, 902, missing Spanish only: any other language, or Movies, has no rows of it.
+async function oneShow(browser: Browser) {
 	const p = await fresh(browser);
 	await signIn(p, owner());
-	const row = { file_id: 1, language: 'es', forced: false, hearing_impaired: false, title_id: 902, title: 'Birch Hollow', kind: 'show', season: 1, episode: 1, state: 'wanted' };
+	const row = { file_id: 1, language: 'es', forced: false, hearing_impaired: false, title_id: 902, title: 'Birch Hollow', kind: 'episode', season: 1, episode: 1, state: 'wanted' };
 	await p.route(/missing\?.*titles=0/, (route) => {
 		const q = new URL(route.request().url()).searchParams;
-		const rows = q.get('language') || q.get('kind') === 'movie' ? [] : [row];
+		const rows = (q.get('language') ?? 'es') !== 'es' || q.get('kind') === 'movie' ? [] : [row];
 		return route.fulfill({ json: { missing: rows, total: rows.length } });
 	});
+	await p.route(/titles_only=1/, (route) => route.fulfill({ json: { titles: [{ ...title(902, 'Birch Hollow'), kind: 'show', languages: ['es'] }] } }));
+	return p;
+}
+
+test('Missing subtitles: the other kind drops the chosen title also after a language hid its rows', async ({ browser }) => {
+	const p = await oneShow(browser);
 	await p.goto('/library/missing-subtitles?title=902');
 	await expect(p.getByTestId('missing-subtitle')).toHaveCount(1);
+	const listRead = p.waitForResponse((r) => r.url().includes('titles_only=1'));
 	await p.getByLabel('Language').selectOption('en');
+	await listRead;
 	await expect(p.getByTestId('missing-subtitle')).toHaveCount(0);
+	await p.getByLabel('Kind').selectOption('movie');
+	await expect(p).not.toHaveURL(/title=/);
+	await p.context().close();
+});
+
+test('Missing subtitles: the other kind drops the chosen title on a page opened with a language that hides it', async ({ browser }) => {
+	const p = await oneShow(browser);
+	await p.goto('/library/missing-subtitles?language=en&title=902');
+	await expect(p.getByRole('combobox', { name: 'Movie or show' })).toHaveValue('Birch Hollow');
+	// Its own kind keeps it.
+	await p.getByLabel('Kind').selectOption('episode');
+	await expect(p).toHaveURL(/title=902/);
 	await p.getByLabel('Kind').selectOption('movie');
 	await expect(p).not.toHaveURL(/title=/);
 	await p.context().close();
