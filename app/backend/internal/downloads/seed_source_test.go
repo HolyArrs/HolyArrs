@@ -285,13 +285,16 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 		removed, said       bool
 	}{
 		{"transmission ratio short", "transmission", ratio, Job{Detail: "0", Ratio: 1}, false, true},
-		{"transmission reports neither", "transmission", ratio, Job{Detail: "0"}, true, false},
+		// A real Transmission says this of a torrent stopped before it seeded.
+		{"transmission, nothing seeded yet", "transmission", ratio, Job{Detail: "0"}, false, true},
+		{"plugin reports neither", "plugin", ratio, Job{Detail: "0"}, true, false},
+		{"plugin reports a short ratio", "plugin", ratio, Job{Detail: "0", Ratio: 1}, false, true},
 		{"transmission ratio unknown, time known", "transmission", ratio, Job{Detail: "0", SeedingTime: 600}, false, true},
 		{"transmission paused by hand short", "transmission", ratio, Job{Detail: "0", Ratio: 0.3, SeedingTime: 600}, false, true},
 		{"deluge paused by hand short", "deluge", days, Job{Detail: "Paused", Ratio: 0.3, SeedingTime: 600}, false, true},
 		{"transmission ratio past the allowance", "transmission", ratio, Job{Detail: "0", Ratio: 1.9998}, false, true},
 		{"transmission time short", "transmission", days, Job{Detail: "0", SeedingTime: full - 6}, false, true},
-		{"transmission reports neither, time goal", "transmission", days, Job{Detail: "0"}, true, false},
+		{"transmission, nothing seeded yet, time goal", "transmission", days, Job{Detail: "0"}, false, true},
 		{"transmission ratio met", "transmission", ratio, Job{Detail: "0", Ratio: 2}, true, false},
 		{"transmission ratio cut to four decimals", "transmission", ratio, Job{Detail: "0", Ratio: 1.9999}, true, false},
 		{"transmission ratio a hair short, still seeding", "transmission", ratio, Job{Detail: "6", Ratio: 1.9999}, false, false},
@@ -299,7 +302,7 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 		{"transmission time met while seeding", "transmission", days, Job{Detail: "6", SeedingTime: full}, true, false},
 		{"transmission seeding short of the goal", "transmission", ratio, Job{Detail: "6", Ratio: 1}, false, false},
 		{"deluge ratio short", "deluge", ratio, Job{Detail: "Paused", Ratio: 1.9999}, false, true},
-		{"deluge reports neither", "deluge", ratio, Job{Detail: "Paused"}, true, false},
+		{"deluge, nothing seeded yet", "deluge", ratio, Job{Detail: "Paused"}, false, true},
 		{"deluge time short", "deluge", days, Job{Detail: "Paused", SeedingTime: full - 2}, false, true},
 		{"deluge ratio met", "deluge", ratio, Job{Detail: "Paused", Ratio: 2}, true, false},
 		{"deluge time met while seeding", "deluge", days, Job{Detail: "Seeding", SeedingTime: full}, true, false},
@@ -309,7 +312,15 @@ func TestSeedCleanupWaitsForIndexerGoalOnTransmissionAndDeluge(t *testing.T) {
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			w, m, id, eng := seededDownload(t, c.adapter, `{}`, c.job)
+			adapter, plugin := c.adapter, c.adapter == "plugin"
+			if plugin {
+				adapter = "transmission"
+			}
+			w, m, id, eng := seededDownload(t, adapter, `{}`, c.job)
+			if plugin { // a plugin serves this Transmission
+				w.exec(t, "UPDATE downloaders SET plugin = 'transmission'")
+				m.PluginServe = func(string, PluginConn) Engine { return eng }
+			}
 			sourceGoal(t, w, c.goal)
 			m.cleanSeeded(context.Background())
 			m.cleanSeeded(context.Background())

@@ -142,9 +142,9 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			if sg != nil {
 				g = *sg
 			}
-			// An app or plugin that reports neither number cannot be held to the
-			// goal, so its stop decides.
-			indexer := sg != nil && !(indexerGoalAdapters[dr.Adapter] && j.Ratio <= 0 && j.SeedingTime <= 0)
+			// A plugin that reports neither number cannot be held to the goal, so
+			// its stop decides. The built-in apps report 0 for nothing seeded yet.
+			indexer := sg != nil && !(m.pluginServed(dr) && j.Ratio <= 0 && j.SeedingTime <= 0)
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
 			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
