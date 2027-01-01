@@ -188,6 +188,31 @@ describe('import files by hand', () => {
 		expect(itemsFor(files, picks, ticked).map((x) => x.version_id)).toEqual([20, 20]);
 	});
 
+	it('keeps one tick among files the person put on the same Version, and leaves the guessed one alone', () => {
+		const film = (name: string, quality: string): ByHandFile => ({ path: `/in/${name}`, name, size: 1, kind: 'video', quality, guess: { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 20, more_versions: true, confidence: 0.9 } });
+		const files = [film('hd.mkv', '1080p_web'), film('uhd-a.mkv', '2160p_web'), film('uhd-b.mkv', '2160p_web')];
+		const picks = Object.fromEntries(files.map((f) => [f.path, startPick(f)]));
+		const ticked: Record<string, boolean> = Object.fromEntries(files.map((f) => [f.path, true]));
+		for (const path of ['/in/uhd-a.mkv', '/in/uhd-b.mkv']) {
+			const was = placeKey(picks[path]);
+			picks[path] = { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 21 }; // as Change sets it
+			rematched(files, picks, ticked, path, was);
+		}
+		expect(ticked).toEqual({ '/in/hd.mkv': true, '/in/uhd-a.mkv': false, '/in/uhd-b.mkv': true });
+	});
+
+	it('a better quality does not untick the surer match', () => {
+		const film = (name: string, quality: string, confidence: number): ByHandFile => ({ path: `/in/${name}`, name, size: 1, kind: 'video', quality, guess: { title_id: 2, title_name: 'Film', title_kind: 'movie', version_id: 20, confidence } });
+		const unsure = film('Film.2023.2160p.mkv', '2160p_web', 0.7);
+		const sure = film('Film.2024.1080p.mkv', '1080p_web', 1);
+		for (const files of [[unsure, sure], [sure, unsure]]) {
+			const picks = Object.fromEntries(files.map((f) => [f.path, startPick(f)]));
+			const ticked = { [unsure.path]: true, [sure.path]: true };
+			oneTickPerPlace(files, picks, ticked);
+			expect(ticked).toEqual({ [unsure.path]: false, [sure.path]: true });
+		}
+	});
+
 	it('keeps the file the person just chose, also when it is the worse one', () => {
 		const good: ByHandFile = {
 			path: '/in/Film.2160p.mkv',

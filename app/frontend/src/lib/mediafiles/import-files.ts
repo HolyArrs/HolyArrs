@@ -161,9 +161,9 @@ function videoRank(quality?: string): number {
 	return quality ? videoLadder.indexOf(quality) : -1;
 }
 
-// What the file fills: a track, an episode or a movie. Empty for a title with
-// more Versions: the scan only names the main one, and the other copy may be
-// meant for another, so those keep all their ticks.
+// What the file fills: a track, an episode or a movie. Empty while the Version
+// is only the scan's guess on a title with more of them: another copy may be
+// meant for another Version, so those keep all their ticks.
 export function placeKey(p: Pick | null | undefined): string {
 	if (p?.title_kind === 'artist') return p.slot_id ? `track:${p.title_id}:${p.slot_id}` : '';
 	if (p?.more_versions) return '';
@@ -172,8 +172,8 @@ export function placeKey(p: Pick | null | undefined): string {
 }
 
 // When several ticked files go to the same track, episode, or movie, keeps only
-// one ticked: keep, the one the person just chose, else the best one (music:
-// confidence then size; video: quality then size).
+// one ticked: keep, the one the person just chose, else the surest match, then
+// (video) the better quality, then the bigger file.
 export function oneTickPerPlace(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>, keep?: string) {
 	const best = new Map<string, ByHandFile>();
 	for (const f of files) {
@@ -188,10 +188,7 @@ export function oneTickPerPlace(files: ByHandFile[], picks: Record<string, Pick 
 		const music = p?.title_kind === 'artist';
 		const better =
 			f.path === keep ||
-			(was.path !== keep &&
-				(music
-					? f.guess.confidence > was.guess.confidence || (f.guess.confidence === was.guess.confidence && f.size > was.size)
-					: videoRank(f.quality) > videoRank(was.quality) || (videoRank(f.quality) === videoRank(was.quality) && f.size > was.size)));
+			(was.path !== keep && (f.guess.confidence - was.guess.confidence || (music ? 0 : videoRank(f.quality) - videoRank(was.quality)) || f.size - was.size) > 0);
 		const lose = better ? was : f;
 		if (better) best.set(key, f);
 		ticked[lose.path] = false;
