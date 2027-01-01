@@ -495,10 +495,10 @@ func TestAria2HeldToTheSeedGoal(t *testing.T) {
 	}{
 		"sent with both": {&both, &both, true, 2, ""}, "sent with the time": {&days, &days, true, 3, ""},
 		"sent without": {nil, &days, false, 0, ""}, "sent without, both asked": {nil, &both, false, 1, ""},
-		"time raised since": {&days, &domain.SeedGoal{Minutes: ptr(10000)}, false, 0, ""},
-		"its own time, reached": {nil, &days, true, 0.3, "10000"},
+		"time raised since":                  {&days, &domain.SeedGoal{Minutes: ptr(10000)}, false, 0, ""},
+		"its own time, reached":              {nil, &days, true, 0.3, "10000"},
 		"its own time, its ratio came first": {nil, &days, false, 1, "10000"},
-		"its own time with a fraction": {nil, &days, true, 0.3, "4320.5"},
+		"its own time with a fraction":       {nil, &days, true, 0.3, "4320.5"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := &fakeAria2{opts: map[string]string{"seed-ratio": "1.0"}}
