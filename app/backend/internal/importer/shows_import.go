@@ -112,7 +112,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	showNaming := ns.ForShow(ti)
 	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.WithSeasonNames(ctx, db, mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"}),
-		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
+		IDs: ti.SourceIDs, DetailsSource: ti.MetadataSource, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
 	}
@@ -189,7 +189,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	claimedSet := claimSet(d, dr, cands, early)
 	mismatch := anotherAlbum(ctx, db, fakes.claimMismatch(claimed, claimedSet), cands, items, ns.MusicReadTags)
 	pack := !music && relName != "" && videoFiles(claimedSet, t.names()...) > 1 &&
-		(len(d.SlotIDs) > 1 || mediafiles.IsPack(releasename.Parse(relName, releasename.Hints{Show: true})))
+		(len(d.SlotIDs) > 1 || mediafiles.IsPack(mediafiles.ParseForLibrary(relName, releasename.Hints{Show: true}, []mediafiles.TitleRef{t.Show})))
 	lower := map[int]int{} // plan step to the real size of a pack's lower file
 	for i := range plan {
 		if plan[i].Method != "hardlink" {
