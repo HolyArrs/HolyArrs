@@ -30,7 +30,7 @@ If you can't open the web page, send the doctor output and the last 100 log line
 
 ## Hide what is private
 
-Secrets are removed, but the bundle can still show folder paths and host names. Before you post anything:
+Secrets are removed, but the bundle can still show folder paths, host names and titles from your Library. Before you post anything:
 
 - Replace host names, domains and public IP addresses with `example`.
 - Remove folder names you don't want public, such as your name in a path.

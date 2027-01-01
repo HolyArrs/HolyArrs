@@ -50,6 +50,8 @@ export const kindOf = (r: StatusRow) => (r.check?.kind === 'job' ? r.check.job :
 // One feed per plate; reads again on each job push.
 export class LiveJobs {
 	active = $state<ActiveJob[]>([]);
+	// Every waiting job, also those past the end of the active list.
+	waiting = $state(0);
 	history = $state<HistJob[]>([]);
 	tick = $state(Date.now());
 	running = $derived(this.active.filter((j) => j.state === 'running'));
@@ -64,6 +66,11 @@ export class LiveJobs {
 		if (kind === 'migrate_undo') return say('settings.move.undoMove');
 		// Names are kept as the server sends them and shown in the picked language.
 		return serverWords(this.names[kind] ?? kind.replace(/_/g, ' '));
+	}
+	// The title comes first, so a chip too narrow for the whole line still shows it.
+	jobName(j: ActiveJob): string {
+		const title = [j.title_name, j.episode].filter(Boolean).join(' ');
+		return [title, j.album, j.version, this.nameOf(j.kind)].filter(Boolean).join(' \u00b7 ');
 	}
 	learn(rows: StatusRow[]) {
 		for (const r of rows) {
@@ -90,7 +97,7 @@ export class LiveJobs {
 	// Newest first.
 	finished = $derived(this.history.filter((j) => j.EndedAt && j.State !== 'running' && j.State !== 'queued').sort((a, b) => t(b.EndedAt) - t(a.EndedAt)));
 	log = $derived.by((): LogEntry[] => {
-		const now: LogEntry[] = this.running.map((j) => ({ key: `r${j.id}`, at: t(j.started_at ?? j.queued_at), name: this.nameOf(j.kind), text: j.note || say('health.live.working'), tone: 'info' }));
+		const now: LogEntry[] = this.running.map((j) => ({ key: `r${j.id}`, at: t(j.started_at ?? j.queued_at), name: this.jobName(j), text: j.note || say('health.live.working'), tone: 'info' }));
 		const past: LogEntry[] = this.finished.slice(0, 12).map((j) => ({
 			key: `h${j.ID}`,
 			at: t(j.EndedAt),
@@ -111,9 +118,10 @@ export class LiveJobs {
 		// Only the newest read is kept, so a slow older reply cannot bring back a finished job.
 		const n = ++this.#seq;
 		try {
-			const [a, h] = await Promise.all([api.get<{ jobs: ActiveJob[] }>('/jobs/active'), api.get<{ jobs: HistJob[] }>('/jobs?limit=80')]);
+			const [a, h] = await Promise.all([api.get<{ jobs: ActiveJob[]; waiting: number }>('/jobs/active'), api.get<{ jobs: HistJob[] }>('/jobs?limit=80')]);
 			if (n !== this.#seq) return;
 			this.active = a.jobs;
+			this.waiting = a.waiting;
 			this.history = h.jobs;
 			for (const j of a.jobs) this.names[j.kind] = j.label;
 		} catch {

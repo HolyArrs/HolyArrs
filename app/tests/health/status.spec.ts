@@ -56,6 +56,29 @@ for (const width of [1280, 390]) {
 	});
 }
 
+for (const width of [1280, 375]) {
+	test(`status: a search names its title while it runs and waits at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();
+		await signIn(page, owner());
+		const now = new Date().toISOString();
+		const job = { kind: 'search_slot', label: 'search slot', progress: 0, queued_at: now, by_person: true };
+		const waiting = [4, 5, 6, 7, 8, 9].map((n) => ({ ...job, id: n, state: 'queued', title_name: 'Low Tide', episode: `S02E0${n}` }));
+		await page.route('**/api/v1/jobs/active', (r) => r.fulfill({ json: { jobs: [{ ...job, id: 1, state: 'running', progress: 0.4, started_at: now, title_name: 'Copper Valley' }, ...waiting], waiting: 80 } }));
+		await open(page, '/health?tab=jobs');
+		const chip = page.getByTestId('status-live').getByRole('button', { name: 'Copper Valley \u00b7 search slot, running, 40% done' });
+		await chip.click();
+		await expect(page.getByTestId('status-live').getByText('Copper Valley \u00b7 search slot, running, 40% done')).toBeVisible();
+		const list = page.getByTestId('status-queued');
+		await expect(list.getByRole('list', { name: 'Queued' }).getByRole('listitem')).toHaveCount(6);
+		await expect(list.getByText('Low Tide S02E04 \u00b7 search slot')).toBeVisible();
+		await expect(list.getByText('+75 not shown')).toBeVisible();
+		await list.scrollIntoViewIfNeeded();
+		await page.screenshot({ path: test.info().outputPath('queued.png') });
+		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}
+
 for (const width of [420, 390]) {
 	test(`status: the Log level label stays on one line at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height: 844 } })).newPage();

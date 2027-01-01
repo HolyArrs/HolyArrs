@@ -1,6 +1,7 @@
 package health
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -16,6 +17,8 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // ScheduleHandlers serves the Schedules page: every scheduled Job kind and
@@ -30,6 +33,8 @@ type ScheduleHandlers struct {
 	Parts *parts.Control
 	// SafeMode says the app started with only the core.
 	SafeMode bool
+	// Metadata holds the kept Title names in other languages (may be nil).
+	Metadata metadata.Provider
 }
 
 // ScheduleInfo says what a scheduled Job kind does in plain words and how
@@ -297,13 +302,38 @@ type ActiveJob struct {
 	StartedAt *time.Time `json:"started_at,omitempty"`
 	// ByPerson is true when a person asked for the run (Run now), not the clock.
 	ByPerson bool `json:"by_person"`
+	// TitleName is the Title the Job works on, with Episode ("S02E03", or
+	// "S02" for a season) or Album. All are left out once the Title is gone.
+	TitleName string `json:"title_name,omitempty"`
+	Episode   string `json:"episode,omitempty"`
+	Album     string `json:"album,omitempty"`
+	// Version is the copy it works on, on a Title that has more than one.
+	Version string `json:"version,omitempty"`
 }
 
 // activeJobs lists the Jobs running or waiting right now, running first,
-// then by their place in line.
+// then in the order the queue takes them, and counts all that wait: the list is
+// cut short.
 func (h *ScheduleHandlers) activeJobs(w http.ResponseWriter, r *http.Request) {
+	now := database.FormatTime(time.Now())
 	js, err := database.Select[domain.Job](r.Context(), h.Store.Read(), "jobs",
-		"state IN ('running', 'queued') ORDER BY CASE state WHEN 'running' THEN 0 ELSE 1 END, run_after, id LIMIT 50")
+		`state IN ('running', 'queued') ORDER BY CASE WHEN state = 'running' THEN 0 WHEN run_after <= ? THEN 1 ELSE 2 END,
+			CASE WHEN state = 'queued' AND run_after > ? THEN 0 WHEN priority = 'now' THEN 1 WHEN priority = 'normal' THEN 2 ELSE 3 END, run_after, id LIMIT 50`,
+		now, now)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	counts, err := loadScheduleLiveCounts(r.Context(), h.Store.Read())
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	waiting := 0
+	for _, c := range counts {
+		waiting += c.live - c.running
+	}
+	names, err := h.jobNames(r, js)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -318,9 +348,45 @@ func (h *ScheduleHandlers) activeJobs(w http.ResponseWriter, r *http.Request) {
 		if j.ProgressNote != nil {
 			v.Note = logs.RedactPatterns(*j.ProgressNote)
 		}
+		if j.Subject != nil {
+			n := names[*j.Subject]
+			v.TitleName, v.Episode, v.Album = n.Title, n.Episode, n.Album
+			if n.Versions > 1 {
+				v.Version = n.Version
+				// A search for a whole Title, season or album keeps its Version in its params.
+				if id, ok := j.Params["version_id"].(float64); ok && v.Version == "" {
+					v.Version = mediafiles.VersionLabel(r.Context(), h.Store.Read(), int64(id))
+				}
+			}
+		}
 		out = append(out, v)
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"jobs": out})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"jobs": out, "waiting": waiting})
+}
+
+// jobNames names what the Jobs work on, the Titles in the asking page's
+// language.
+func (h *ScheduleHandlers) jobNames(r *http.Request, js []domain.Job) (map[database.Subject]mediafiles.SubjectName, error) {
+	var subjects []database.Subject
+	for _, j := range js {
+		if j.Subject != nil {
+			subjects = append(subjects, *j.Subject)
+		}
+	}
+	names, err := mediafiles.SubjectNames(r.Context(), h.Store.Read(), subjects)
+	if err != nil {
+		return nil, err
+	}
+	var ids []int64
+	for _, n := range names {
+		ids = append(ids, n.TitleID)
+	}
+	local := mediafiles.LocalNames(r, h.Metadata, h.Store.Read(), ids)
+	for sub, n := range names {
+		n.Title = cmp.Or(local[n.TitleID], n.Title)
+		names[sub] = n
+	}
+	return names, nil
 }
 
 func (h *ScheduleHandlers) scheduleOf(w http.ResponseWriter, r *http.Request) (domain.Schedule, bool) {

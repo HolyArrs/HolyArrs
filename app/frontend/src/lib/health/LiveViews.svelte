@@ -2,12 +2,11 @@
 	// Feeds the live job poller and shows it as a day column.
 	import { onMount } from 'svelte';
 	import LiveDay from './LiveDay.svelte';
-	import { LiveJobs } from './live-jobs.svelte.ts';
+	import type { LiveJobs } from './live-jobs.svelte.ts';
 	import type { StatusRow } from './rows.ts';
 
-	let { upcoming, recent }: { upcoming: StatusRow[]; recent: StatusRow[] } = $props();
+	let { lj, upcoming, recent }: { lj: LiveJobs; upcoming: StatusRow[]; recent: StatusRow[] } = $props();
 
-	const lj = new LiveJobs();
 	// The poller learns job names from the rows so live jobs get readable labels.
 	$effect(() => lj.learn([...upcoming, ...recent]));
 	onMount(() => {
