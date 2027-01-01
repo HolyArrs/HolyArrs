@@ -92,6 +92,8 @@ export default defineConfig({
 		{ name: 'folderextras', testMatch: '**/mediafiles/folder-extras.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// A plugin changes new files after import: the folder's default audio settings.
 		{ name: 'folderprocess', testMatch: '**/mediafiles/folder-process.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// Saved artwork and NFO files: the Naming card saves each choice on its own.
+		{ name: 'localfiles', testMatch: '**/mediafiles/local-files.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderrestyle', testMatch: '**/mediafiles/folder-restyle.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Settings > Folders: the Add a folder sheet, centred on a desktop and a phone, and the folder cards.
 		{ name: 'folderadd', testMatch: '**/mediafiles/folder-add-sheet.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

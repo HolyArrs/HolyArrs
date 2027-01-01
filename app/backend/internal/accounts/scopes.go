@@ -416,9 +416,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/settings/naming":          webserver.PermManageLibrary,
 	"PUT /api/v1/settings/naming":          webserver.PermSettings,
 	"POST /api/v1/settings/naming/example": webserver.PermManageLibrary,
-	"GET /api/v1/settings/files":           webserver.PermManageLibrary,
-	"PUT /api/v1/settings/files":           webserver.PermSettings,
-	"POST /api/v1/titles/{id}/delete":      webserver.PermManageLibrary,
+	"GET /api/v1/settings/files":           webserver.PermManageLibrary, "GET /api/v1/settings/local-files": webserver.PermManageLibrary, "PUT /api/v1/settings/local-files": webserver.PermSettings,
+	"PUT /api/v1/settings/files": webserver.PermSettings, "POST /api/v1/local-files/fill": webserver.PermManageLibrary, "POST /api/v1/local-files/refresh": webserver.PermManageLibrary, "GET /api/v1/local-files/skipped": webserver.PermManageLibrary,
+	"POST /api/v1/titles/{id}/delete": webserver.PermManageLibrary,
 
 	"POST /api/v1/holding/clean":                  webserver.PermManageLibrary,
 	"GET /api/v1/holding":                         webserver.PermManageLibrary,

@@ -28,6 +28,7 @@ func TestOpenAPISchemasListEveryField(t *testing.T) {
 		"FileRules":  reflect.TypeOf(importer.FileRules{}),
 		"RemoveFile": reflect.TypeOf(library.RemoveFile{}),
 		"RemovePlan": reflect.TypeOf(library.RemovePlan{}),
+		"LocalFiles": reflect.TypeOf(library.LocalFiles{}),
 	} {
 		props := spec.Components.Schemas[name].Properties
 		if len(props) == 0 {

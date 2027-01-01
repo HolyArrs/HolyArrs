@@ -33,7 +33,7 @@ const HandsOffFilesText = "Hands-off mode is on, so HolyArrs leaves the download
 // every search and list sync waiting (ImportPauseKinds) for as long as the mode
 // was on (#3265).
 var HandsOffKinds = map[string]bool{
-	"check_library_folders": true, "rescan_title": true, "write_id_files": true, "move_title": true, "rename_files": true,
+	"check_library_folders": true, "rescan_title": true, "write_id_files": true, "write_local_files": true, "move_title": true, "rename_files": true,
 	"clean_holding": true, "scan_library_folder": true, "adopt_library": true, "rescan_library": true,
 	"cleanup_rules": true,
 }
