@@ -86,6 +86,28 @@ func TitleKinds(ctx context.Context, q database.Lister) (map[int64]string, error
 	return out, rows.Err()
 }
 
+// TitleKindsOf is TitleKinds scoped to the given title IDs.
+func TitleKindsOf(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
+	out := map[int64]string{}
+	if len(ids) == 0 {
+		return out, nil
+	}
+	rows, err := q.QueryContext(ctx, "SELECT id, kind FROM titles WHERE state != 'removed' AND id IN (SELECT value FROM json_each(?))", idsJSON(ids))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var kind string
+		if err := rows.Scan(&id, &kind); err != nil {
+			return nil, err
+		}
+		out[id] = kind
+	}
+	return out, rows.Err()
+}
+
 // EndedTitles is the set of titles among ids whose show has ended. A row
 // that does not scan is left out rather than failing the list.
 func EndedTitles(ctx context.Context, q database.Lister, ids []int64) (map[int64]bool, error) {

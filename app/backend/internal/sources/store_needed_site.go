@@ -36,3 +36,17 @@ func StuckReason(ctx context.Context, q database.Querier, sl mediafiles.Slot) st
 	}
 	return cmp.Or(why, StuckChoiceReason)
 }
+
+// StuckReasons loads all active grab site_wait notes once for a batch of Slots.
+func StuckReasons(ctx context.Context, db database.Lister) map[int64]string {
+	return jobs.LiveNotes(ctx, db, "grab", "release_id", "site_wait")
+}
+
+// StuckReasonFrom formats StuckReason using notes loaded by StuckReasons.
+func StuckReasonFrom(notes map[int64]string, sl mediafiles.Slot) string {
+	why := ""
+	if sl.ChosenReleaseID != nil {
+		why = notes[*sl.ChosenReleaseID]
+	}
+	return cmp.Or(why, StuckChoiceReason)
+}
