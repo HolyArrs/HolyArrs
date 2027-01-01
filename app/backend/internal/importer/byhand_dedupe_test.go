@@ -60,7 +60,7 @@ func TestImportByHandRefusesSecondFileForSameSlot(t *testing.T) {
 // whose Quality Rules allow it.
 func TestScanByHandGuessesTheVersionByQuality(t *testing.T) {
 	w := showSetup(t, []int{1}, ep(1))
-	loose := t.TempDir()
+	loose := filepath.Join(w.dl, "loose")
 	hd := filepath.Join(loose, "Copper.Valley.S01E01.1080p.WEB-DL.H264-GRP.mkv")
 	uhd := filepath.Join(loose, "Copper.Valley.S01E01.2160p.WEB-DL.H265-GRP.mkv")
 	write(t, hd, 2048)
