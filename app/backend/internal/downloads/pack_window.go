@@ -34,7 +34,8 @@ var (
 // torrent season pack for a show that takes packs a few episodes at a time,
 // else 0.
 func packWindow(ctx context.Context, db database.Querier, rel domain.Release, itemID int64) int {
-	if rel.Protocol != "torrent" || !mediafiles.IsPack(releasename.Parse(rel.Name, releasename.Hints{Show: true})) {
+	// The search may know a pack by the show's name alone ("[Group] Show [1080p]").
+	if rel.Protocol != "torrent" || !releaseIsPack(rel) && !mediafiles.IsPack(releasename.Parse(rel.Name, releasename.Hints{Show: true})) {
 		return 0
 	}
 	n, _ := titlePackWindow(ctx, db, itemID)

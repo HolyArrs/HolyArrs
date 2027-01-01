@@ -420,12 +420,15 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("pilot_only", "only the pilot is selected; takes a single episode release"))
 		return
 	}
-	if (p.Kind.Value == releasename.KindMultiSeason || p.Kind.Value == releasename.KindComplete) && !rules.multiSeason {
+	// A whole show of one season is that season's pack.
+	several := p.Kind.Value == releasename.KindMultiSeason ||
+		p.Kind.Value == releasename.KindComplete && slices.ContainsFunc(found, func(e mediafiles.EpisodeRef) bool { return e.Season != found[0].Season })
+	if several && !rules.multiSeason {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("several_seasons", "holds more than one season; Releases with several seasons are not taken (Settings > Search)"))
 		return
 	}
 	partial := pack && set.window > 0 && rel.Protocol == "torrent"
-	if partial && (p.Kind.Value == releasename.KindMultiSeason || p.Kind.Value == releasename.KindComplete) {
+	if partial && several {
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("several_seasons", "holds more than one season; a season pack a few episodes at a time must hold one"))
 		return
 	}
