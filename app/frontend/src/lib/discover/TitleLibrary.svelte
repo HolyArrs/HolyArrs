@@ -25,7 +25,7 @@
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
-	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
+	import { canDeleteFile, copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -311,8 +311,11 @@
 		const f = x.file as Record<string, any>;
 		const m = (f?.MediaInfo ?? {}) as Record<string, any>;
 		const name = String(f?.RelativePath ?? '').split(/[\\/]/).pop() ?? '';
-		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : (readTags({ read: { source: f?.Quality?.source } })[0] ?? ''))), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
+		return { res: String(m.resolution ?? (f?.Quality?.resolution ? `${f.Quality.resolution}p` : (readTags({ read: { source: f?.Quality?.source } })[0] ?? ''))), addedOn: addedOn(f?.AddedAt), id: x.id, save: fileHere(x) ? saveHref(owned?.id, f?.ID) : '', deletable: manage && x.file && canDeleteFile(owned?.versions.find((v) => v.id === x.version_id) ?? {}, x.file) ? x.file : null, versionId: x.version_id, has: !!x.file, gone: fileGone(x), left: leftInDownloader(x), state: x.state_label, label: x.version && x.version !== 'Main' ? x.version : t('discover.titleLibrary.mainCopy'), badges: copyBadges(qualityBadges([f]), m.edition ? String(m.edition) : '', f?.Protected ? t('mediafiles.copy.protectedBadge') : ''), details: fileDetails(f).join(' · '), size: f?.Size ? bytes(f.Size) : '', name, added: f?.AddedAt ? ago(f.AddedAt) : '', audio: langs(m.audio_languages), subs: subtitleChips(m) };
 	}));
+
+	// The card whose cut-off file name is shown in full.
+	let nameOpen = $state(0);
 
 	let subsOpen = $state(false);
 	// Subtitles work like Quality: Default (the default languages), Off, or the title's own languages under Custom, whose menu also opens the full window and starts a search.
@@ -486,7 +489,8 @@
 							{#if f.audio.length || f.subs.length}
 								<p class="vlangs">{#if f.audio.length}<span class="muted">{t('discover.titleLibrary.audio')}</span>{#each f.audio as l (l)}<span class="vlang">{l}</span>{/each}{/if}{#if f.subs.length}<span class="muted">{t('discover.titleLibrary.subtitles')}</span><SubtitleChips chips={f.subs} />{/if}</p>
 							{/if}
-							{#if f.name}<p class="vfile-name" title={f.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{f.name}</span></p>{/if}{#if f.save}<p class="vacts"><PillButton small icon="download" href={f.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton></p>{/if}
+							{#if f.name}<button type="button" class="vfile-name" class:open={nameOpen === f.id} title={f.name} aria-expanded={nameOpen === f.id} onclick={() => (nameOpen = nameOpen === f.id ? 0 : f.id)} data-testid="file-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{f.name}</span></button>{/if}
+							{#if f.save || f.deletable}<p class="vacts">{#if f.save}<PillButton small icon="download" href={f.save} download onclick={saveClick} data-testid="save-to-device">{t('discover.titleLibrary.saveToDevice')}</PillButton>{/if}{#if f.deletable}<PillButton small destructive icon="trash" onclick={() => void own.movieVersions?.deleteFile(f.deletable!)} data-testid="delete-file">{t('movies.versions.deleteFile')}</PillButton>{/if}</p>{/if}
 						</article>
 					{:else}
 						<p class="muted">{t('discover.titleLibrary.noFileYet2')}</p>
@@ -656,9 +660,11 @@
 	.vtiles span { color: var(--text-muted); font: 500 11.5px/1.2 var(--font-ui); }
 	.vtiles b { font: 600 14px/1.3 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.vfile-name svg { flex: none; width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-	.vfile-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	.vfile-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.vfile-name.open span { white-space: normal; overflow-wrap: anywhere; }
+	.vfile-name:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.vacts { display: flex; flex-wrap: wrap; gap: 8px; }
-	.vfile-name { display: flex !important; align-items: center; gap: 8px; margin-top: 2px !important; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.vfile-name { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; margin-top: 2px; padding: 10px 0 0; border: 0; background: none; text-align: start; cursor: pointer; border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); font: 500 12px/1.4 var(--font-mono, ui-monospace, monospace); }
 	/* Active downloads and Versions, below the body. */
 	.tools { display: flex; flex-direction: column; gap: 28px; margin-top: 28px; min-width: 0; }
 	.tools :global(.tp-h2) { font: 700 20px/1.2 var(--font-ui); letter-spacing: -.01em; margin-bottom: 12px; }

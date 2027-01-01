@@ -34,7 +34,7 @@ func TestFactsOfStoresHeaderFacts(t *testing.T) {
 			t.Errorf("unknown %s stored as %#v", k, bare[k])
 		}
 	}
-	if NeedsFacts(bare) || !NeedsFacts(map[string]any{"inspection_status": "complete"}) || NeedsFacts(map[string]any{"facts_version": json.Number("9")}) || !NeedsFacts(map[string]any{"facts_version": json.Number("8")}) {
+	if NeedsFacts(bare) || !NeedsFacts(map[string]any{"inspection_status": "complete"}) || NeedsFacts(map[string]any{"facts_version": json.Number("10")}) || !NeedsFacts(map[string]any{"facts_version": json.Number("9")}) {
 		t.Error("facts version check")
 	}
 	if channelWords(2) != "2.0" || channelWords(8) != "7.1" {
@@ -114,14 +114,14 @@ func TestFactsOfStoresAudioTrackList(t *testing.T) {
 	i := mediafiles.Info{Status: "complete", AudioCodecs: []string{"aac", "truehd", "ac3"}, AudioChannels: []int{2, 8, 2, 6}, Tracks: []mediafiles.Track{
 		{Kind: "video", Format: "hevc"},
 		{Kind: "audio", Format: "aac", Language: "hun", Channels: 2, Default: true},
-		{Kind: "audio", Format: "truehd", Language: "eng", Name: "Dolby Atmos 7.1", Channels: 8},
+		{Kind: "audio", Format: "truehd", Language: "eng", Name: "Dolby Atmos 7.1", Channels: 8, Bitrate: 4_100_000},
 		{Kind: "audio", Format: "", Language: "eng", Name: "Director's Commentary", Channels: 2},
 		{Kind: "audio", Format: "ac3", Language: "eng", Untagged: true, Name: "Audio Description", Channels: 6},
 		{Kind: "subtitle", Format: "srt", Language: "hun"},
 	}}
 	want := []map[string]any{
 		{"codec": "aac", "channels": "2.0", "language": "hu", "extra": false},
-		{"codec": "truehd", "channels": "7.1", "language": "en", "extra": false},
+		{"codec": "truehd", "channels": "7.1", "language": "en", "extra": false, "bitrate": int64(4_100_000)},
 		{"codec": "", "channels": "2.0", "language": "en", "extra": true},
 		{"codec": "ac3", "channels": "5.1", "language": "", "extra": true},
 	}

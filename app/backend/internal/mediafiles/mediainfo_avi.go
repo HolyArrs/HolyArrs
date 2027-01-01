@@ -152,6 +152,9 @@ func readAVIStream(b []byte) (t Track, rate, scale, length uint64) {
 					if ch := int(binary.LittleEndian.Uint16(body[2:])); ch > 0 && ch <= 32 {
 						t.Channels = ch
 					}
+					if len(body) >= 12 {
+						t.Bitrate = int64(binary.LittleEndian.Uint32(body[8:])) * 8
+					}
 				}
 			case "txts":
 				t.Kind = "subtitle"

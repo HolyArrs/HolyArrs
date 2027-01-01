@@ -9,8 +9,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
-// SetMainAudio makes the audio_codec and audio_channels facts of a video the
-// ones of its main audio track, so the file name, the stats, the arr API and
+// SetMainAudio makes the audio_codec, audio_channels and audio_bitrate facts of a
+// video the ones of its main audio track, so the file name, the stats, the arr API and
 // the quality check all describe the same track. original is the title's
 // original language, "" when not known. Facts with no audio track list are
 // left as they are.
@@ -24,6 +24,11 @@ func SetMainAudio(info map[string]any, original string) {
 		delete(info, "audio_channels")
 	} else {
 		info["audio_channels"] = t.channels
+	}
+	if t.bitrate != nil {
+		info["audio_bitrate"] = t.bitrate
+	} else {
+		delete(info, "audio_bitrate")
 	}
 }
 
@@ -83,6 +88,7 @@ func trackRank(codec string) int {
 type audioTrackFact struct {
 	codec, channels, language string
 	extra                     bool
+	bitrate                   any // as stored; nil when not known
 }
 
 // audioTrackFacts reads the audio track list as an import holds it and as
@@ -106,6 +112,7 @@ func audioTrackFacts(v any) []audioTrackFact {
 		t.channels, _ = m["channels"].(string)
 		t.language, _ = m["language"].(string)
 		t.extra, _ = m["extra"].(bool)
+		t.bitrate = m["bitrate"]
 		out = append(out, t)
 	}
 	return out
