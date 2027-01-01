@@ -91,12 +91,12 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	await noSidewaysScroll(member);
 	await axe(member, 'Explore Books for member, light');
 
-	await member.goto('/search?q=Cartographers&kind=book');
-	await expect(member.locator('body')).toContainText('Cartographers of the Quiet Sea');
+	await member.goto('/search?q=Copper%20Meridian&kind=book');
+	await expect(member.locator('body')).toContainText('The Copper Meridian');
 	await axe(member, 'Search Books for member, light');
 
-	// Member opens external book page for Cartographers of the Quiet Sea and requests BOTH ebook and audiobook (2 of 2).
-	await member.goto('/title/book/bk-quiet-sea');
+	// Member opens external book page for The Copper Meridian and requests BOTH ebook and audiobook (2 of 2).
+	await member.goto('/title/book/bk-copper-meridian');
 	await expect(member.getByTestId('book-external-detail')).toBeVisible();
 	await expect(member.getByTestId('hero-add-book')).toHaveCount(0);
 	await expect(member.getByTestId('hero-ask-book')).toBeVisible();
@@ -120,12 +120,12 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	expect(limitBody.error).toContain('2');
 	expect(limitBody.retry_at).toBeTruthy();
 
-	// Owner opens Requests board, approves audiobook of Cartographers (creates audiobook Copy only!) and declines ebook with a note.
+	// Owner opens Requests board, approves audiobook of The Copper Meridian (creates audiobook Copy only!) and declines ebook with a note.
 	await own.goto('/requests');
-	await expect(own.locator('body')).toContainText('Cartographers of the Quiet Sea');
+	await expect(own.locator('body')).toContainText('The Copper Meridian');
 	const asksList = (await (await call('GET', '/asks?state=asked')).json()) as { asks: { id: number; name: string; kind: string; book_format?: string }[] };
-	const audioAsk = asksList.asks.find((a) => a.name === 'Cartographers of the Quiet Sea' && a.book_format === 'audiobook');
-	const ebookAsk = asksList.asks.find((a) => a.name === 'Cartographers of the Quiet Sea' && a.book_format === 'ebook');
+	const audioAsk = asksList.asks.find((a) => a.name === 'The Copper Meridian' && a.book_format === 'audiobook');
+	const ebookAsk = asksList.asks.find((a) => a.name === 'The Copper Meridian' && a.book_format === 'ebook');
 	expect(audioAsk, 'audiobook ask present').toBeTruthy();
 	expect(ebookAsk, 'ebook ask present').toBeTruthy();
 
@@ -134,12 +134,12 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 	const declineRes = await call('POST', `/asks/${ebookAsk!.id}/turn-down`, { note: 'We already have the hardcover.' });
 	expect(declineRes.status(), await declineRes.text()).toBe(200);
 
-	// Verify Cartographers was added with audiobook Copy ONLY!
+	// Verify The Copper Meridian was added with audiobook Copy ONLY!
 	const afterApprove = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number; name: string }[] };
-	const carto = afterApprove.titles.find((t) => t.name === 'Cartographers of the Quiet Sea');
-	expect(carto, 'Cartographers added on approve').toBeTruthy();
-	const cartoPage = (await (await call('GET', `/titles/${carto!.id}/book`)).json()) as { copies: { format: string }[] };
-	expect(cartoPage.copies.map((c) => c.format)).toEqual(['audiobook']);
+	const meridian = afterApprove.titles.find((t) => t.name === 'The Copper Meridian');
+	expect(meridian, 'The Copper Meridian added on approve').toBeTruthy();
+	const meridianPage = (await (await call('GET', `/titles/${meridian!.id}/book`)).json()) as { copies: { format: string }[] };
+	expect(meridianPage.copies.map((c) => c.format)).toEqual(['audiobook']);
 
 	// Member sees weekly book limit, approved Audiobook form, and the decline note on Declined tab.
 	await member.goto('/requests');
@@ -187,8 +187,8 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 	const { page: memberPhone } = await inviteAndSignIn(browser, call, `follower_${suffix}`, { perms: ['ask'] }, 'phone', 'dark');
 
 	try {
-		// Walk F1 part 1: Member follows Tidewater Lamps series on phone (one-click, no manager dialog, adds nothing).
-		await memberPhone.goto('/library/bookseries/holyarrs:se-tidewater-lamps');
+		// Walk F1 part 1: Member follows The Iron Atlas series on phone (one-click, no manager dialog, adds nothing).
+		await memberPhone.goto('/library/bookseries/holyarrs:se-iron-atlas');
 		await expect(memberPhone.getByTestId('bookset')).toBeVisible();
 		await memberPhone.getByTestId('bookset-follow').click();
 		await expect(memberPhone.getByTestId('bookset-follow')).toHaveAttribute('aria-pressed', 'true');
@@ -197,10 +197,10 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 		await axe(memberPhone, 'Book series page for member, phone');
 
 		const booksBeforeOwner = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { name: string }[] };
-		expect(booksBeforeOwner.titles.some((t) => t.name === 'The Glass Harbour')).toBe(false);
+		expect(booksBeforeOwner.titles.some((t) => t.name === 'The Brass Compass')).toBe(false);
 
-		// Walk F1 part 2: Owner follows Mara Ellwood choosing both Ebook + Audiobook -> adds The Glass Harbour ONCE!
-		await own.goto('/library/authors/holyarrs:au-mara-ellwood');
+		// Walk F1 part 2: Owner follows Corin Falk choosing both Ebook + Audiobook -> adds The Brass Compass ONCE!
+		await own.goto('/library/authors/holyarrs:au-corin-falk');
 		await expect(own.getByTestId('bookset')).toBeVisible();
 		await own.getByTestId('bookset-follow').click();
 		await expect(own.getByTestId('bookset-follow-dialog')).toBeVisible();
@@ -211,23 +211,23 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 		await axe(own, 'Author page after follow, desktop', { include: '[data-testid="bookset"]' });
 
 		const booksAfterOwner = (await (await call('GET', '/titles?grid=1&kind=book')).json()) as { titles: { id: number; name: string }[] };
-		const glass = booksAfterOwner.titles.find((t) => t.name === 'The Glass Harbour');
-		expect(glass, 'The Glass Harbour added by owner author follow').toBeTruthy();
+		const compass = booksAfterOwner.titles.find((t) => t.name === 'The Brass Compass');
+		expect(compass, 'The Brass Compass added by owner author follow').toBeTruthy();
 
 		// Walk F2: Calendar & iCal feed show ebook (bookDay(20)) and audiobook (bookDay(50)) on their own days.
 		const calRes = await call('GET', `/calendar?titles=books&from=${bookDay(-1)}&to=${bookDay(70)}`);
 		expect(calRes.status()).toBe(200);
 		const calBody = (await calRes.json()) as { dates: { name: string; kind: string; date: string }[] };
-		const ebDate = calBody.dates.find((d) => d.name === 'The Glass Harbour' && d.kind === 'ebook');
-		const auDate = calBody.dates.find((d) => d.name === 'The Glass Harbour' && d.kind === 'audiobook');
+		const ebDate = calBody.dates.find((d) => d.name === 'The Brass Compass' && d.kind === 'ebook');
+		const auDate = calBody.dates.find((d) => d.name === 'The Brass Compass' && d.kind === 'audiobook');
 		expect(ebDate?.date.slice(0, 10)).toBe(bookDay(20));
 		expect(auDate?.date.slice(0, 10)).toBe(bookDay(50));
 
 		const icsRes = await call('GET', '/calendar.ics?titles=books');
 		expect(icsRes.status()).toBe(200);
 		const ics = await icsRes.text();
-		expect(ics).toContain('SUMMARY:The Glass Harbour (Ebook)');
-		expect(ics).toContain('SUMMARY:The Glass Harbour (Audiobook)');
+		expect(ics).toContain('SUMMARY:The Brass Compass (Ebook)');
+		expect(ics).toContain('SUMMARY:The Brass Compass (Audiobook)');
 		expect(ics).toContain(`DTSTART;VALUE=DATE:${bookDay(20).replaceAll('-', '')}`);
 		expect(ics).toContain(`DTSTART;VALUE=DATE:${bookDay(50).replaceAll('-', '')}`);
 
@@ -237,13 +237,13 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 		await axe(own, 'Calendar Books, desktop');
 
 		// Walk F3: Move ebook release date to today while audiobook stays ahead, refresh -> ebook opens, audiobook stays closed, member told once!
-		const mv = await fetch(`${metaURL}/lab/books/date?id=ed-glass-harbour-ebook&published=${bookDay(0)}`);
+		const mv = await fetch(`${metaURL}/lab/books/date?id=ed-brass-compass-ebook&published=${bookDay(0)}`);
 		expect(mv.ok).toBe(true);
-		const refRes = await call('POST', `/titles/${glass!.id}/refresh`, {});
+		const refRes = await call('POST', `/titles/${compass!.id}/refresh`, {});
 		expect([200, 202]).toContain(refRes.status());
 
 		await expect.poll(async () => {
-			const title = (await (await call('GET', `/titles/${glass!.id}`)).json()) as { versions: { id: number; book_format?: string }[]; slots: { version_id: number; state: string }[] };
+			const title = (await (await call('GET', `/titles/${compass!.id}`)).json()) as { versions: { id: number; book_format?: string }[]; slots: { version_id: number; state: string }[] };
 			const ebVer = title.versions.find((v) => v.book_format === 'ebook')?.id;
 			const auVer = title.versions.find((v) => v.book_format === 'audiobook')?.id;
 			const eb = title.slots.find((s) => s.version_id === ebVer)?.state;
@@ -251,14 +251,14 @@ test('author & series follows, Calendar & iCal separate book days, and per-form 
 			return `${eb}:${au}`;
 		}, { timeout: 30_000 }).toMatch(/^(wanted|searching|in_library):not_out_yet$/);
 
-		// Member receives exactly 1 message for The Glass Harbour ebook opening.
+		// Member receives exactly 1 message for The Brass Compass ebook opening.
 		const memberCall = await api(memberPhone);
 		await expect.poll(async () => {
 			const msgs = (await (await memberCall('GET', '/messages')).json()) as { messages: { text: string; title_id?: number }[] };
-			return msgs.messages.filter((m) => m.title_id === glass!.id && m.text.includes('ebook')).length;
+			return msgs.messages.filter((m) => m.title_id === compass!.id && m.text.includes('ebook')).length;
 		}, { timeout: 20_000 }).toBe(1);
 	} finally {
-		await fetch(`${metaURL}/lab/books/date?id=ed-glass-harbour-ebook&published=${bookDay(20)}`);
+		await fetch(`${metaURL}/lab/books/date?id=ed-brass-compass-ebook&published=${bookDay(20)}`);
 		await call('DELETE', '/books/authors/holyarrs:au-mara-ellwood/follow');
 		await own.context().close();
 		await memberPhone.context().close();

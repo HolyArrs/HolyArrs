@@ -51,13 +51,15 @@ export const fakeAuthors = [
 	{ id: 'au-quillon', name: 'Quillon', sort_name: 'Quillon', other_names: [], color: '#4a4a6a', ids: {}, overview: '' },
 	{ id: 'au-akari', name: '灯村 汐音', sort_name: '灯村 汐音', other_names: ['Akarimura Shione'], color: '#2f5a6b', ids: {}, overview: '' },
 	{ id: 'au-salma', name: 'سلمى المنارية', sort_name: 'سلمى المنارية', other_names: ['Salma al-Manariya'], color: '#6b5a2f', ids: {}, overview: '' },
+	{ id: 'au-corin-falk', name: 'Corin Falk', sort_name: 'Falk, Corin', other_names: [], born: '1978', color: '#4c5f48', ids: { openlibrary: 'OL900090A' }, overview: 'Corin Falk writes maritime chronicles and navigational histories.' },
 	...['Maximiliana Featherstonehaugh-Achterberg', 'Þórdís Ægisdóttir Brimnes', 'Ødger Søndervang', 'Zoë Lanternière-Dubosquet', 'Ezequiel Farolero Ibáñez', 'Wojciech Świetlikowski', 'Nnenna Tidebrook', 'Ann Oar']
 		.map((name, i) => ({ id: `au-crew-${i + 1}`, name, sort_name: name, other_names: [], color: '#5a5a5a', ids: {}, overview: '' }))
 ];
 
 export const fakeBookSeries = [
 	{ id: 'se-tidewater-lamps', name: 'The Tidewater Lamps', overview: 'A lamp keeper, a ferryman and an observatory that is under water twice a day.', ids: { goodreads: '900101' } },
-	{ id: 'se-northern-shores', name: 'Tales of the Northern Shores', overview: '', ids: {} }
+	{ id: 'se-northern-shores', name: 'Tales of the Northern Shores', overview: '', ids: {} },
+	{ id: 'se-iron-atlas', name: 'The Iron Atlas', overview: 'Charts and instruments kept across three voyages.', ids: { goodreads: '900190' } }
 ];
 
 /** @type {FakeBook[]} */
@@ -147,6 +149,24 @@ export const fakeBooks = [
 	{
 		id: 'bk-small-storms', title: 'A Small Collection of Storms', published: '2013-06-04', authors: ['au-quillon'], genres: ['Fiction'], color: '#3b4b6b', ids: {}, overview: 'She keeps them in jars.',
 		editions: [{ id: 'ed-small-storms-audio', format: 'audiobook', published: '2013-06-04', publisher: 'Longshore Audio', asins: ['B0FAKE0024'], narrators: ['Sefa Holt'], length_ms: 7.5 * hour, abridged: false }]
+	},
+	{
+		id: 'bk-copper-meridian', title: 'The Copper Meridian', published: '2021-04-12', authors: ['au-corin-falk'], series: [['se-iron-atlas', '1', 1, true]],
+		genres: ['Historical Fiction'], color: '#6b4a2b', rating: [4.3, 410], ids: { openlibrary: 'OL900091W' },
+		overview: 'An apprentice instrument maker charts a lost meridian across winter waters.',
+		editions: [
+			{ id: 'ed-copper-meridian-ebook', format: 'ebook', published: '2021-04-12', publisher: 'Longshore', isbns: [isbn(910001)], pages: 360 },
+			{ id: 'ed-copper-meridian-audio', format: 'audiobook', published: '2021-04-19', publisher: 'Longshore Audio', asins: ['B0FAKE0091'], narrators: ['Oren Pike'], length_ms: 10 * hour }
+		]
+	},
+	{
+		id: 'bk-brass-compass', title: 'The Brass Compass', published: bookDay(20), authors: ['au-corin-falk'], series: [['se-iron-atlas', '2', 2, true]],
+		genres: ['Historical Fiction'], color: '#3f5f6b', ids: { openlibrary: 'OL900092W' },
+		overview: 'A second voyage sets out before the charts from the first have dried.',
+		editions: [
+			{ id: 'ed-brass-compass-ebook', format: 'ebook', published: bookDay(20), publisher: 'Longshore', isbns: [isbn(920001)], pages: 388 },
+			{ id: 'ed-brass-compass-audio', format: 'audiobook', published: bookDay(50), publisher: 'Longshore Audio', asins: ['B0FAKE0092'], narrators: ['Oren Pike'], length_ms: 11 * hour }
+		]
 	},
 	// Written in other scripts, one of them from right to left.
 	{
