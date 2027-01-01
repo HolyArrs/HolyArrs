@@ -603,8 +603,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// episodes are still empty gets linked.
 	// While a show's files wait to be placed because the old app numbers
 	// its seasons differently, none is linked by the numbers in its name;
-	// a file noted for that reason never is.
-	notes, oldNumbers, otherwise := map[string]int64{}, map[int64]bool{}, map[int64]bool{}
+	// a file noted for that reason only when its episode name agrees with
+	// its numbers. A file a person left alone is not tried again.
+	notes, oldNumbers, otherwise, dismissed := map[string]int64{}, map[int64]bool{}, map[int64]bool{}, map[int64]bool{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
 	if err != nil {
@@ -614,8 +615,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		notes[strings.ToLower(f.Path)] = f.ID
 		oldNumbers[f.ID] = f.Reason == seasonsDiffer
 		// Its season is numbered another way: the numbers in its name
-		// never link it.
+		// alone never link it.
 		otherwise[f.ID] = f.Reason == mediafiles.ReasonNumberedOtherwise
+		dismissed[f.ID] = f.Dismissed
 	}
 	var unknown []library.AdoptVideo
 	for _, vid := range library.ListVideosN(lf.Path, v.FolderName, maxShowVideos, showFileNames(sh)...) {
@@ -626,7 +628,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	n := 0
 	for _, af := range mapEpisodeFiles(unknown, sh, order) {
 		note := notes[strings.ToLower(af.Path)]
-		if otherwise[note] {
+		// The episode list may have changed since, so a file numbered another
+		// way is tried again.
+		if dismissed[note] || otherwise[note] && (waiting || af.Check != checkAgree) {
 			continue
 		}
 		if note == 0 {
@@ -717,6 +721,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 				known[strings.ToLower(af.Path)] = true
 				continue
 			}
+		}
+		if otherwise[note] {
+			continue // not linked, so it keeps its reason
 		}
 		reason := leftoverReason(af, len(slotIDs))
 		if differ {
