@@ -135,6 +135,8 @@
 	"settings.index.subtitles.pm-mov.pass-mark-for-movies.words": "subtitles score minimum movies",
 	"settings.index.subtitles.embedded.count-subtitles-inside-the-video.label": "Count subtitles inside the video",
 	"settings.index.subtitles.embedded.count-subtitles-inside-the-video.words": "subtitles embedded inside",
+	"settings.index.subtitles.save-inside.save-subtitles-from-inside-the-video-as-.label": "Save subtitles from inside the video as SRT",
+	"settings.index.subtitles.save-inside.save-subtitles-from-inside-the-video-as-.words": "subtitles extract embedded srt mkv",
 	"settings.index.subtitles.no-picture.leave-out-picture-subtitles.label": "Leave out picture subtitles",
 	"settings.index.subtitles.no-picture.leave-out-picture-subtitles.words": "subtitles pgs vobsub image",
 	"settings.index.subtitles.s-hours.look-for-missing-subtitles-every.label": "Look for missing subtitles every",
