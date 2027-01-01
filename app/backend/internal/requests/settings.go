@@ -430,6 +430,9 @@ type Targets struct {
 	// NewEpisodes: tell this person when new episodes of a show they asked
 	// for arrive (on unless turned off).
 	NewEpisodes *bool `json:"new_episodes"`
+	// PluginEmail: this person gets emails from plugins, such as a
+	// newsletter. Nil while the owner has it off for them.
+	PluginEmail *bool `json:"plugin_email,omitempty"`
 }
 
 // Errors from saving Targets.
@@ -456,6 +459,24 @@ func FillEmail(ctx context.Context, st *database.Store, userID int64, email stri
 	})
 }
 
+// ReaderPeople lists who may be turned on for the emails plugins send.
+func ReaderPeople(ctx context.Context, db database.Lister) ([]alerts.ReaderPerson, error) {
+	rows, err := db.QueryContext(ctx, readerPeopleSQL)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []alerts.ReaderPerson
+	for rows.Next() {
+		var p alerts.ReaderPerson
+		if err := rows.Scan(&p.ID, &p.Name, &p.Email, &p.AgeLimit); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
 // ReadTargets reads where Alerts reach a person.
 func ReadTargets(ctx context.Context, db database.Querier, userID int64) (Targets, error) {
 	var t Targets
@@ -464,9 +485,10 @@ func ReadTargets(ctx context.Context, db database.Querier, userID int64) (Target
 	key, email := "", ""
 	t.PushoverKey, t.Email = &key, &email
 	err := db.QueryRowContext(ctx, readTargetsSQL, userID).Scan(&email, &t.DiscordID, &on, &key)
-	if errors.Is(err, sql.ErrNoRows) {
-		err = nil
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return t, err
 	}
+	t.PluginEmail, err = alerts.MyPluginEmail(ctx, db, userID)
 	return t, err
 }
 
@@ -526,6 +548,9 @@ func SaveTargets(ctx context.Context, st *database.Store, userID int64, t Target
 		}
 		if err == nil && t.PushoverKey != nil {
 			_, err = tx.Exec(saveTargetsPushoverSQL, strings.TrimSpace(*t.PushoverKey), userID)
+		}
+		if err == nil && t.PluginEmail != nil {
+			err = alerts.SaveMyPluginEmail(tx, userID, *t.PluginEmail, time.Now())
 		}
 		return err
 	})

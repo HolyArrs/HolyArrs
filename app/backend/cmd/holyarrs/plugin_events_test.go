@@ -13,10 +13,11 @@ import (
 // who ask is passed on (requests reach plugins without names instead). A
 // plugin's own message to the owner never goes to plugins, so plugins can't
 // set each other off. The daily summary is a digest for people, not a
-// Library change, so it is not passed on either.
+// Library change, and an email a plugin wrote isn't one either, so neither is
+// passed on.
 func TestPluginEventsMatchMoments(t *testing.T) {
 	people := []string{alerts.MomentWaiting, alerts.MomentApproved, alerts.MomentTurnedDown, alerts.MomentReady, alerts.MomentNewEpisodes,
-		alerts.MomentNewAlbums, alerts.MomentReported, alerts.MomentFixed, alerts.MomentTest, alerts.MomentPlugin, alerts.MomentSummary}
+		alerts.MomentNewAlbums, alerts.MomentReported, alerts.MomentFixed, alerts.MomentTest, alerts.MomentPlugin, alerts.MomentSummary, alerts.MomentPluginEmail}
 	var got []string
 	for _, m := range alerts.Moments {
 		ev := alerts.PluginMomentEvents[m]

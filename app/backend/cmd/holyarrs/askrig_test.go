@@ -61,7 +61,7 @@ func newAskRig(t *testing.T) *askRig {
 	live := webserver.NewLiveHub(webserver.LiveOptions{})
 	// The services New would make, built here so the tests can reach them.
 	lib := &library.Service{Store: st, Queue: q, Metadata: md, Live: live}
-	al := &alerts.Sender{Store: st, Vault: v}
+	al := &alerts.Sender{Store: st, Vault: v, People: func(ctx context.Context) ([]alerts.ReaderPerson, error) { return requests.ReaderPeople(ctx, st.Read()) }}
 	asks := &requests.Service{Store: st, Library: lib, Metadata: md, Live: live, Alerts: al}
 	wl := &requests.Watchlists{}
 	a := buildHandlers(services{Store: st, Queue: q, Metadata: md, Version: "test", Auth: au, Secrets: v, Live: live,

@@ -52,6 +52,14 @@ type Input struct {
 	ClearToken bool   `json:"clear_app_token"`
 }
 
+// NewMoments are the moments a new Alert starts with. Cover art changes, the
+// daily summary and emails from plugins are opt-in: a refresh can bring many,
+// the summary repeats the other moments, and the third may go to people who
+// aren't staff.
+func NewMoments() []string {
+	return slices.DeleteFunc(slices.Clone(Moments), func(m string) bool { return m == MomentArtwork || m == MomentSummary || m == MomentPluginEmail })
+}
+
 // fill checks in and copies it onto a. New Alerts speak for every moment
 // unless told otherwise.
 func fill(in Input, a *domain.Alert, isNew bool) error {
@@ -72,9 +80,7 @@ func fill(in Input, a *domain.Alert, isNew bool) error {
 	if moments == nil {
 		moments = a.Moments
 		if isNew {
-			// Cover art changes and the daily summary are opt-in: a refresh can
-			// bring many, and the summary repeats the other moments.
-			moments = slices.DeleteFunc(slices.Clone(Moments), func(m string) bool { return m == MomentArtwork || m == MomentSummary })
+			moments = NewMoments()
 		}
 	}
 	for _, m := range moments {

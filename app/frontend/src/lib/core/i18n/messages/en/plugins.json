@@ -2,6 +2,7 @@
 	"plugins.warn.artwork": "Can change the posters and background pictures of your titles",
 	"plugins.warn.import-replace": "Can change what is imported: it can put its own files in place of a finished download's",
 	"plugins.warn.notify": "Can send you messages through your alerts",
+	"plugins.warn.email": "Can send emails it writes itself through your email Alert, to the people you turn on",
 	"plugins.warn.ratings": "Adds ratings shown on title pages",
 	"plugins.warn.subtitles": "Adds subtitles it makes beside your videos",
 	"plugins.warn.process": "Can replace your new videos with copies it makes, once HolyArrs has checked them",

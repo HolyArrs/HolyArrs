@@ -145,7 +145,8 @@ func (a *handlers) Routes(rt *webserver.Router) {
 		OwnEmail: func(ctx context.Context, userID int64) (string, error) {
 			t, err := requests.ReadTargets(ctx, a.s.Store.Read(), userID)
 			return *t.Email, err
-		}}).Routes(m)
+		},
+		OwnerID: func(ctx context.Context) int64 { return accounts.OwnerID(ctx, a.s.Store.Read()) }}).Routes(m)
 	(&requests.WatchlistHandlers{Store: a.s.Store, Queue: a.s.Queue, Watchlists: func() *requests.Watchlists { return a.s.Watchlists }, Person: a.person}).Routes(m)
 	(&requests.WetrakrHandlers{Store: a.s.Store, Queue: a.s.Queue, Wetrakr: func() *requests.Wetrakr { return a.s.Wetrakr }, Actor: actor}).Routes(m)
 	(&requests.ReportHandlers{Svc: a.s.Asks, Store: a.s.Store, Person: a.person, KidMax: a.kidMax, TitleGate: a.controls.ReportTitleGate}).Routes(m)
