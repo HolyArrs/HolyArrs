@@ -180,6 +180,10 @@ func MatchEpisodes(p releasename.Result, order string, eps []EpisodeRef) ([]Epis
 	case releasename.KindDaily:
 		return onAirDay(p, eps)
 	case releasename.KindAbsolute:
+		// A daily show's files are dated, and "01-15" after its name is a date.
+		if sh.AfterWords && order == OrderDaily {
+			return nil, "the numbers may be a month and day of this daily show"
+		}
 		var missing []string
 		for _, n := range sh.Absolute {
 			i := slices.IndexFunc(eps, func(e EpisodeRef) bool { return e.Absolute == n })

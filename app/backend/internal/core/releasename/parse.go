@@ -247,6 +247,10 @@ type ShowNumbers struct {
 	// ("[Group] Show [1080p]"), so it says which episodes it holds only for a
 	// show of one season.
 	NoSeason bool `json:"-"`
+	// AfterWords says a run of episodes was read from behind other words
+	// ("Show Español DUB 01-161"), so where the show's name ends is a guess
+	// until every Library name has been tried.
+	AfterWords bool `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
