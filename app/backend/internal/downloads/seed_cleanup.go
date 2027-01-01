@@ -134,7 +134,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		globalRead := false
 		for _, d := range dls {
 			j, ok := jobs[strings.ToLower(d.ExternalID)]
-			if !ok || packStillOpen(d) {
+			if !ok || packStillOpen(ctx, m.Store.Read(), d) {
 				continue
 			}
 			g := dr.SeedGoal
@@ -216,13 +216,26 @@ func readByHash(ctx context.Context, e Engine, dr domain.Downloader, dls []domai
 }
 
 // packStillOpen reports a season pack fetched a few episodes at a time that
-// still has files switched off: more of it may be fetched later.
-func packStillOpen(d domain.Download) bool {
+// still has episodes after the cursor that Widen can switch on. Earlier
+// skipped episodes, already-owned episodes, and non-episode files (samples,
+// .nfo) never keep a pack open forever.
+func packStillOpen(ctx context.Context, db *sql.DB, d domain.Download) bool {
 	if d.PackFiles == nil {
 		return false
 	}
-	for _, f := range d.FilesSeen {
-		if f.Priority == 0 {
+	if len(d.PackFiles) == 0 {
+		return true
+	}
+	cursor := -1
+	for i, f := range d.PackFiles {
+		if f.On {
+			cursor = i
+		}
+	}
+	for i := cursor + 1; i < len(d.PackFiles); i++ {
+		// One being searched right now, or to be tried again, is still to come.
+		ok, err := packSlotsWanted(ctx, db, d.PackFiles[i].Slots, mediafiles.SlotSearching, mediafiles.SlotFailed)
+		if err != nil || ok {
 			return true
 		}
 	}
@@ -308,6 +321,17 @@ func clientError(detail string) bool {
 // download placed nothing in the Library, so its files go with it, as
 // Remove failed downloads says, unless keepFilesWhy keeps them.
 func (m *Manager) removeSeeded(ctx context.Context, dr domain.Downloader, e Engine, d domain.Download, j Job, why string, refused bool) {
+	if m.leftThere(ctx, e, d) {
+		return
+	}
+	if d.PackFiles != nil {
+		// Widen may be switching on more of this pack: wait for it, then look again.
+		m.packMu.Lock()
+		defer m.packMu.Unlock()
+		if database.Get(ctx, m.Store.Read(), "downloads", d.ID, &d) != nil || packStillOpen(ctx, m.Store.Read(), d) {
+			return
+		}
+	}
 	deleteFiles, kept := dr.SeedGoal.DeleteFiles || refused, ""
 	if deleteFiles {
 		if kept = m.keepFilesWhy(ctx, e, dr, j); kept != "" {
