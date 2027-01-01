@@ -81,6 +81,8 @@ export default defineConfig({
 		// Organise: import an existing library, rename, delete, naming settings; phone width, accessibility, members see none of it.
 		// Watched by anyone: the owner's Library filter.
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// The Library's column headings stay under the toolbar while a list scrolls: movies, shows and music, a narrow window and a phone.
+		{ name: 'stickyheadings', testMatch: '**/mediafiles/sticky-headings.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #2853: the progress of a long import stays on screen, and its end opens at the results; desktop and phone.
 		{ name: 'importprogress', testMatch: '**/mediafiles/import-progress.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

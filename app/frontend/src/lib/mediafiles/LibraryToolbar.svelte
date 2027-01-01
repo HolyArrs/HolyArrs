@@ -82,11 +82,18 @@
 		const bar = parseFloat(getComputedStyle(toolbarEl).top) || 0;
 		stuck = window.scrollY > 0 && getComputedStyle(toolbarEl).position === 'sticky' && toolbarEl.getBoundingClientRect().top <= bar + 0.5;
 	}
+	// The toolbar takes a second row when its buttons don't fit; the list's column headings stop below whatever height it has.
+	function tellHeight(node: HTMLElement) {
+		const page = node.parentElement;
+		const ro = new ResizeObserver(() => page?.style.setProperty('--library-bar', `${node.offsetHeight}px`));
+		ro.observe(node);
+		return { destroy: () => ro.disconnect() };
+	}
 </script>
 
 <svelte:window onscroll={checkStuck} onresize={checkStuck} />
 
-<div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone}>
+<div class="toolbar" class:stuck class:topbar={!phone} role="toolbar" aria-label={t('mediafiles.toolbar.label')} bind:this={toolbarEl} use:registerPageTopbar={!phone} use:tellHeight>
 	{#if phone}
 		<p class="count" class:quiet={kinds.length > 1} aria-live="polite">{#if loaded && !error}{countText}{/if}</p>
 	{:else}
