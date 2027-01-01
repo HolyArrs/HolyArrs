@@ -158,26 +158,64 @@ func MatchBook(rel *ReleaseFacts, target BookTarget) (Match, []Reason) {
 	if b.Pack {
 		add("book_pack", "fail", "holds several books in one release")
 	}
+	// Resolve effective author, title and narrators using what we know about
+	// the wanted book (handles bare trailing narrators, reversed "Title - Author",
+	// and separator-less scene names like "Mara.Ellwood.The.Salt.Lantern.2015.EPUB").
+	effAuthors := slices.Clone(b.Authors)
+	effTitle := b.Title
+	effNarrators := slices.Clone(b.Narrators)
+	if b.Trailing != "" {
+		knownNarrators := allBookNarrators(target)
+		trailingPeople := splitBookTrailingPeople(b.Trailing)
+		if len(effNarrators) == 0 && len(knownNarrators) > 0 && anyBookPersonMatch(trailingPeople, knownNarrators) {
+			effNarrators = trailingPeople
+			b.Narrators = trailingPeople
+		} else {
+			// A bare last segment that does not fit any known narrator of this
+			// book is treated as part of the title (unsure / wrong book).
+			if effTitle != "" {
+				effTitle = effTitle + " - " + b.Trailing
+			} else {
+				effTitle = b.Trailing
+			}
+		}
+	}
+	// Reversed "Title - Author" (e.g. "The Salt Lantern - Mara Ellwood (epub)").
+	if len(effAuthors) > 0 && effTitle != "" && b.Trailing == "" && len(target.Authors) > 0 {
+		if !anyBookPersonMatch(effAuthors, target.Authors) && !bookTitleMatches(effTitle, target.Title) {
+			joined := strings.Join(effAuthors, " ")
+			if bookTitleMatches(joined, target.Title) && anyBookPersonMatch([]string{effTitle}, target.Authors) {
+				effAuthors, effTitle = []string{effTitle}, joined
+			}
+		}
+	}
+	// Separator-less scene names (e.g. "Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP").
+	if len(effAuthors) == 0 && b.Body != "" && len(target.Authors) > 0 {
+		if ma, mt, ok := matchBookInBody(b.Body, target); ok {
+			effAuthors, effTitle = []string{ma}, mt
+		}
+	}
+
 	// Author check.
 	if len(target.Authors) > 0 {
 		switch {
-		case len(b.Authors) == 0:
+		case len(effAuthors) == 0:
 			add("no_author", "fail", "the name does not give the author")
-		case !anyBookPersonMatch(b.Authors, target.Authors):
-			add("wrong_author", "fail", fmt.Sprintf("by %s, not %s", strings.Join(b.Authors, ", "), strings.Join(target.Authors, ", ")))
+		case !anyBookPersonMatch(effAuthors, target.Authors):
+			add("wrong_author", "fail", fmt.Sprintf("by %s, not %s", strings.Join(effAuthors, ", "), strings.Join(target.Authors, ", ")))
 		}
 	}
 	// Title and volume check.
-	titleOK := bookTitleMatches(b.Title, target.Title)
+	titleOK := bookTitleMatches(effTitle, target.Title)
 	volWrong := wrongBookVolume(b, target)
 	switch {
 	case volWrong != "":
 		add("wrong_volume", "fail", volWrong)
 	case !titleOK:
-		if b.Title == "" {
+		if effTitle == "" {
 			add("wrong_title", "fail", "the name gives no book title")
 		} else {
-			add("wrong_title", "fail", fmt.Sprintf("holds %q, not %s", b.Title, target.Title.Name))
+			add("wrong_title", "fail", fmt.Sprintf("holds %q, not %s", effTitle, target.Title.Name))
 		}
 	}
 
@@ -206,12 +244,12 @@ func MatchBook(rel *ReleaseFacts, target BookTarget) (Match, []Reason) {
 		}
 		if target.Picked != nil && len(target.Picked.Narrators) > 0 {
 			switch {
-			case len(b.Narrators) == 0:
-				add("no_narrator", "warn", "the name does not say who reads it")
-			case !anyBookPersonMatch(b.Narrators, target.Picked.Narrators):
-				add("wrong_narrator", "fail", fmt.Sprintf("read by %s, not %s", strings.Join(b.Narrators, ", "), strings.Join(target.Picked.Narrators, ", ")))
+			case len(effNarrators) == 0:
+				add("no_narrator", "fail", fmt.Sprintf("the name does not say who reads it; pick it by hand if it is %s", strings.Join(target.Picked.Narrators, ", ")))
+			case !anyBookPersonMatch(effNarrators, target.Picked.Narrators):
+				add("wrong_narrator", "fail", fmt.Sprintf("read by %s, not %s", strings.Join(effNarrators, ", "), strings.Join(target.Picked.Narrators, ", ")))
 			}
-		} else if len(b.Narrators) == 0 {
+		} else if len(effNarrators) == 0 {
 			add("no_narrator", "warn", "the name does not say who reads it")
 		}
 		// Bitrate vs size sanity check: bytes * 8 / length_ms == kbps.
@@ -257,50 +295,156 @@ func sameBookPerson(a, b string) bool {
 	return false
 }
 
+func allBookNarrators(target BookTarget) []string {
+	var out []string
+	add := func(list []string) {
+		for _, n := range list {
+			if n != "" && !slices.Contains(out, n) {
+				out = append(out, n)
+			}
+		}
+	}
+	if target.Picked != nil {
+		add(target.Picked.Narrators)
+	}
+	for _, e := range target.Editions {
+		add(e.Narrators)
+	}
+	return out
+}
+
+func splitBookTrailingPeople(s string) []string {
+	parts := strings.FieldsFunc(s, func(r rune) bool { return r == ';' || r == '&' })
+	var out []string
+	for _, p := range parts {
+		for _, sub := range strings.Split(p, " and ") {
+			if sub = strings.TrimSpace(sub); sub != "" {
+				out = append(out, sub)
+			}
+		}
+	}
+	return out
+}
+
+// matchBookInBody checks whether a separator-less release body (such as a
+// dot-separated scene release) consists solely of a wanted author and a wanted
+// book title (in either order), with no unexplained words left over.
+func matchBookInBody(body string, target BookTarget) (author, title string, ok bool) {
+	bw := bookBodyWords(body)
+	if len(bw) == 0 {
+		return "", "", false
+	}
+	titles := append([]string{target.Title.Name}, target.Title.Aliases...)
+	for _, a := range target.Authors {
+		aw := bookBodyWords(a)
+		if len(aw) == 0 {
+			continue
+		}
+		authorForms := [][]string{aw}
+		if len(aw) == 2 {
+			authorForms = append(authorForms, []string{aw[1], aw[0]})
+		}
+		for _, af := range authorForms {
+			for _, t := range titles {
+				twFull := bookBodyWords(t)
+				twClean := strings.Fields(releasename.CleanName(t))
+				titleForms := [][]string{twFull}
+				if len(twClean) > 0 && !slices.Equal(twClean, twFull) {
+					titleForms = append(titleForms, twClean)
+				}
+				for _, tw := range titleForms {
+					if len(tw) == 0 || len(af)+len(tw) != len(bw) {
+						continue
+					}
+					if slices.Equal(bw[:len(af)], af) && slices.Equal(bw[len(af):], tw) {
+						return a, t, true
+					}
+					if slices.Equal(bw[:len(tw)], tw) && slices.Equal(bw[len(tw):], af) {
+						return a, t, true
+					}
+				}
+			}
+		}
+	}
+	return "", "", false
+}
+
+func bookBodyWords(s string) []string {
+	var out []string
+	var cur strings.Builder
+	for _, r := range strings.ToLower(s) {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') {
+			cur.WriteRune(r)
+		} else if cur.Len() > 0 {
+			out = append(out, cur.String())
+			cur.Reset()
+		}
+	}
+	if cur.Len() > 0 {
+		out = append(out, cur.String())
+	}
+	return out
+}
+
 func bookTitleMatches(got string, t TitleRef) bool {
 	cg := releasename.CleanName(got)
 	if cg == "" {
 		return false
 	}
-	baseGot := ""
-	if base, _, ok := strings.Cut(got, ":"); ok {
-		baseGot = releasename.CleanName(strings.TrimSpace(base))
-	}
+	gotMain, gotSub, gotHasColon := strings.Cut(got, ":")
+	gotMainClean := releasename.CleanName(strings.TrimSpace(gotMain))
+	gotSubClean := releasename.CleanName(strings.TrimSpace(gotSub))
+
 	candidates := append([]string{t.Name}, t.Aliases...)
 	for _, name := range candidates {
 		if releasename.SameName(name, cg) {
 			return true
 		}
-		if baseGot != "" && releasename.SameName(name, baseGot) {
-			return true
-		}
-		if base, _, ok := strings.Cut(name, ":"); ok {
-			b := strings.TrimSpace(base)
-			if releasename.SameName(b, cg) || (baseGot != "" && releasename.SameName(b, baseGot)) {
+		wantMain, wantSub, wantHasColon := strings.Cut(name, ":")
+		if gotHasColon && wantHasColon {
+			if releasename.SameName(strings.TrimSpace(wantMain), gotMainClean) &&
+				releasename.SameName(strings.TrimSpace(wantSub), gotSubClean) {
 				return true
 			}
+			continue
+		}
+		if gotHasColon && !wantHasColon {
+			// Release carries a subtitle the book does not know: unsure, not a match.
+			continue
 		}
 	}
 	return false
 }
 
 func wrongBookVolume(b *releasename.BookInfo, target BookTarget) string {
-	if b.Series == "" || b.SeriesNum == "" {
+	if b.SeriesNum == "" {
 		return ""
 	}
-	cs := releasename.CleanName(b.Series)
-	if cs == "" {
-		return ""
+	if b.Series != "" {
+		cs := releasename.CleanName(b.Series)
+		if cs != "" {
+			for _, s := range target.Series {
+				if !releasename.SameName(s.Name, cs) {
+					continue
+				}
+				if s.Position != "" && !sameBookPlace(b.SeriesNum, s.Position) {
+					return fmt.Sprintf("says %s, book %s; %s is book %s", b.Series, b.SeriesNum, target.Title.Name, s.Position)
+				}
+				return ""
+			}
+		}
+	}
+	// Volume stated without a matching series name (e.g. "(Book 2)"): check
+	// against the book's own series position(s).
+	if len(target.Series) == 0 {
+		return fmt.Sprintf("says book %s; %s is not in a series", b.SeriesNum, target.Title.Name)
 	}
 	for _, s := range target.Series {
-		if !releasename.SameName(s.Name, cs) {
-			continue
-		}
-		if s.Position != "" && !sameBookPlace(b.SeriesNum, s.Position) {
-			return fmt.Sprintf("says %s, book %s; %s is book %s", b.Series, b.SeriesNum, target.Title.Name, s.Position)
+		if s.Position == "" || sameBookPlace(b.SeriesNum, s.Position) {
+			return ""
 		}
 	}
-	return ""
+	return fmt.Sprintf("says book %s; %s is book %s", b.SeriesNum, target.Title.Name, target.Series[0].Position)
 }
 
 func sameBookPlace(a, b string) bool {

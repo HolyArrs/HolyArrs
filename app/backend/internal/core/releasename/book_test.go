@@ -14,6 +14,8 @@ func TestParseBookReleases(t *testing.T) {
 		series    string
 		seriesNum string
 		narrators []string
+		trailing  string
+		langs     []string
 		forms     []string
 		ebookFmt  string
 		audioFmt  string
@@ -89,13 +91,13 @@ func TestParseBookReleases(t *testing.T) {
 			year:     2008,
 		},
 		{
-			name:      "Mara Ellwood - The Salt Lantern (EPUB + M4B) - Imogen Vale",
-			authors:   []string{"Mara Ellwood"},
-			title:     "The Salt Lantern",
-			narrators: []string{"Imogen Vale"},
-			forms:     []string{"ebook", "audiobook"},
-			ebookFmt:  "epub",
-			audioFmt:  "m4b",
+			name:     "Mara Ellwood - The Salt Lantern (EPUB + M4B) - Imogen Vale",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Salt Lantern",
+			trailing: "Imogen Vale",
+			forms:    []string{"ebook", "audiobook"},
+			ebookFmt: "epub",
+			audioFmt: "m4b",
 		},
 		{
 			name:     "Mara Ellwood - The Tidewater Lamps Collection - The Salt Lantern [MP3 64kbps]",
@@ -114,14 +116,14 @@ func TestParseBookReleases(t *testing.T) {
 			year:  2015,
 		},
 		{
-			name:      "Mara Ellwood - The Tidewater Lamps Books 1-2 - Imogen Vale [M4B 64kbps]",
-			authors:   []string{"Mara Ellwood"},
-			title:     "The Tidewater Lamps Books 1-2",
-			narrators: []string{"Imogen Vale"},
-			forms:     []string{"audiobook"},
-			audioFmt:  "m4b",
-			bitrate:   64,
-			pack:      true,
+			name:     "Mara Ellwood - The Tidewater Lamps Books 1-2 - Imogen Vale [M4B 64kbps]",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Tidewater Lamps Books 1-2",
+			trailing: "Imogen Vale",
+			forms:    []string{"audiobook"},
+			audioFmt: "m4b",
+			bitrate:  64,
+			pack:     true,
 		},
 		{
 			name:      "Mara Ellwood - The Drowned Observatory (Tidewater Lamps 2) - Imogen Vale [MP3 64kbps]",
@@ -129,7 +131,7 @@ func TestParseBookReleases(t *testing.T) {
 			title:     "The Drowned Observatory",
 			series:    "Tidewater Lamps",
 			seriesNum: "2",
-			narrators: []string{"Imogen Vale"},
+			trailing:  "Imogen Vale",
 			forms:     []string{"audiobook"},
 			audioFmt:  "mp3",
 			bitrate:   64,
@@ -151,14 +153,45 @@ func TestParseBookReleases(t *testing.T) {
 			ebookFmt: "epub",
 		},
 		{
-			name:      "Quillon - A Small Collection of Storms - Sefa Holt [M4B 64kbps]",
-			authors:   []string{"Quillon"},
-			title:     "A Small Collection of Storms",
-			narrators: []string{"Sefa Holt"},
-			forms:     []string{"audiobook"},
-			audioFmt:  "m4b",
-			bitrate:   64,
-			pack:      false,
+			name:     "Quillon - A Small Collection of Storms - Sefa Holt [M4B 64kbps]",
+			authors:  []string{"Quillon"},
+			title:    "A Small Collection of Storms",
+			trailing: "Sefa Holt",
+			forms:    []string{"audiobook"},
+			audioFmt: "m4b",
+			bitrate:  64,
+			pack:     false,
+		},
+		{
+			name:     "Mara_Ellwood_-_The_Salt_Lantern_(epub)",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Salt Lantern",
+			forms:    []string{"ebook"},
+			ebookFmt: "epub",
+		},
+		{
+			name:     "The Salt Lantern by Mara Ellwood [ENG / EPUB MOBI]",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Salt Lantern",
+			langs:    []string{"en"},
+			forms:    []string{"ebook"},
+			ebookFmt: "epub",
+		},
+		{
+			name:     "Mara Ellwood - The Salt Lantern (German) [EPUB]",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Salt Lantern",
+			langs:    []string{"de"},
+			forms:    []string{"ebook"},
+			ebookFmt: "epub",
+		},
+		{
+			name:     "Mara Ellwood - The Salt Lantern [ENG / M4B]",
+			authors:  []string{"Mara Ellwood"},
+			title:    "The Salt Lantern",
+			langs:    []string{"en"},
+			forms:    []string{"audiobook"},
+			audioFmt: "m4b",
 		},
 	}
 
@@ -180,6 +213,12 @@ func TestParseBookReleases(t *testing.T) {
 			}
 			if !slices.Equal(b.Narrators, tc.narrators) {
 				t.Errorf("narrators: got %v, want %v", b.Narrators, tc.narrators)
+			}
+			if b.Trailing != tc.trailing {
+				t.Errorf("trailing: got %q, want %q", b.Trailing, tc.trailing)
+			}
+			if len(tc.langs) > 0 && !slices.Equal(r.Languages, tc.langs) {
+				t.Errorf("languages: got %v, want %v", r.Languages, tc.langs)
 			}
 			if !slices.Equal(b.Forms, tc.forms) {
 				t.Errorf("forms: got %v, want %v", b.Forms, tc.forms)

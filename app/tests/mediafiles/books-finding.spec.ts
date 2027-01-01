@@ -151,7 +151,7 @@ test('book Pick rules, Sources with book categories, and Choose a release', asyn
 		await sheet.getByTestId('release-sheet-search').click();
 		const firstEbook = sheet.getByTestId('release').first();
 		await expect(firstEbook).toBeVisible({ timeout: 30_000 });
-		await expect(firstEbook).toContainText('[EPUB]');
+		await expect(firstEbook).toContainText(/EPUB/i);
 		await sheet.getByRole('tab', { name: /^All/ }).click();
 		const otherAuthor = sheet.getByTestId('release').filter({ hasText: 'Hollis Grane' });
 		await expect(otherAuthor).toContainText(/Hollis Grane/);
