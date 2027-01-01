@@ -270,8 +270,8 @@
 	.name { display: none; }
 	@media (max-width: 639px) {
 		.missing th:nth-child(3), .missing td:nth-child(3) { display: none; }
-		/* Every row is 44px high whatever is in it, like the filters above. The name gets all the width that is left: one line, two
-		   for a very long one, and the episode is never cut. The filters say what the columns are, so their headings are only read out. */
+		/* Every row is 44px high whatever is in it, like the filters above. The name gets all the width that is left: one line, up
+		   to three for a very long one, and the episode is never cut. The filters say what the columns are, so their headings are only read out. */
 		.missing thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 		table.missing.tp-table td { height: 44px; padding: 0; }
 		table.missing.tp-table td:first-child { width: 100%; padding-inline: 8px 0; }
@@ -281,23 +281,24 @@
 		table.missing .tp-art { width: 22px; border-radius: calc(4px * var(--radius-scale, 1)); }
 		.missing .tp-who > a { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 11px; line-height: 1.25; letter-spacing: -0.015em; }
 		.missing .tp-who > a::after { content: ''; position: absolute; inset: 0; }
-		.nm, .lg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; min-width: 0; overflow: hidden; }
+		.nm, .lg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; min-width: 0; overflow: hidden; }
 		.nm { overflow-wrap: anywhere; }
-		.lg { -webkit-line-clamp: 3; line-clamp: 3; width: max-content; max-width: 96px; margin-inline-start: auto; }
+		.lg { width: max-content; max-width: 96px; margin-inline-start: auto; }
 		.code { flex: none; }
 		/* One row: the three filters and Search all, as its icon like each row's Search. Each filter draws its own short text over the real control,
 		   which needs 16px on a phone and says "Movies and episodes" when it is not used. */
 		:global(.tp-bar:has(> .pick)) { --topbar-ctl: 44px; --topbar-in: 36px; column-gap: 6px; }
 		span.tp-cap.pick { position: relative; flex: 1 1 0; }
 		/* The control itself is not seen, so its frame shows the focus; as an outline too, for forced colours and the classic controls. */
-		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); outline: 2px solid transparent; outline-offset: 1px; }
-		:global(:root[data-controls='classic']) span.tp-cap.pick:has(:focus-visible) { outline-color: var(--text); }
+		span.tp-cap.pick:has(select:focus-visible), span.tp-cap.pick:has(:global(.still .box:focus-visible)) { box-shadow: var(--focus-ring); outline: 2px solid var(--pick-line, transparent); outline-offset: 1px; }
+		:global(:root[data-controls='classic'] .tp-bar:has(> .pick)) { --pick-line: var(--text); }
 		span.tp-cap.pick > select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 		.name { position: absolute; inset-inline: 8px 4px; display: flex; align-items: center; font: 600 min(13px, 3.45vw)/1.3 var(--font-ui); pointer-events: none; }
 		.name > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 		span.tp-cap.go { position: relative; flex: none; }
 		span.tp-cap.go > :global(.ui-btn) { width: var(--topbar-in); padding: 0; }
 		.act > :global(.ui-btn) { position: relative; width: 24px; padding: 0; background: none; border-color: transparent; box-shadow: none; }
+		.act > :global(.ui-btn:focus-visible) { box-shadow: var(--focus-ring); }
 		/* Both icons take a 44px tap. */
 		span.tp-cap.go > :global(.ui-btn::after) { content: ''; position: absolute; inset: 0; }
 		.act > :global(.ui-btn::after) { content: ''; position: absolute; inset-block: 0; inset-inline: -16px -4px; }
