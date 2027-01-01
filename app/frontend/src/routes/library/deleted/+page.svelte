@@ -7,7 +7,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import { titleArt, LibraryToolPage, daysLeft, daysLeftWords, heldFileName as fileName, heldOfReason, type HeldFile, type RestoreResult, type RestoreHow } from '#lib/mediafiles/index.ts';
+	import { titleArt, LibraryToolPage, daysLeft, daysLeftWords, heldFileName as fileName, heldOfReason, replacedByName, type HeldFile, type RestoreResult, type RestoreHow } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -193,8 +193,8 @@
 							{/if}
 							<span class="tag" class:rep={f.replaced} data-testid="deleted-reason-tag">{f.replaced ? t('library.deleted.tagReplaced') : t('library.deleted.tagDeleted')}</span>
 						</span>
-						<span class="tp-sub path" title={f.path}>{fileName(f.path)}</span>
-						<span class="tp-sub">{bytes(f.size)} · {f.replaced ? (f.replaced_by ? t('library.deleted.replacedBy', { date: date(f.deleted_at), name: fileName(f.replaced_by) }) : t('library.deleted.replacedOn', { date: date(f.deleted_at) })) : t('library.deleted.deletedOn', { date: date(f.deleted_at) })}{f.title_deleted ? ` ${t('library.deleted.withTitle')}` : ''}</span>
+						<span class="tp-sub" title={f.path}>{fileName(f.path)}</span>
+						<span class="tp-sub">{bytes(f.size)} · {f.replaced ? (f.replaced_by ? t('library.deleted.replacedBy', { date: date(f.deleted_at), name: replacedByName(f) }) : t('library.deleted.replacedOn', { date: date(f.deleted_at) })) : t('library.deleted.deletedOn', { date: date(f.deleted_at) })}{f.title_deleted ? ` ${t('library.deleted.withTitle')}` : ''}</span>
 					</div>
 					<span class="left" class:soon={left !== null && left <= 1} data-testid="deleted-days-left">{daysLeftWords(f.expires_at)}</span>
 				</li>
@@ -248,8 +248,7 @@
 	a.name:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.tag { display: inline-flex; align-items: center; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
 	.tag.rep { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
-	.grow { flex: 1; min-width: 0; font: var(--t-callout); font-variant-numeric: tabular-nums; }
-	.path { overflow-wrap: anywhere; }
+	.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; font: var(--t-callout); font-variant-numeric: tabular-nums; }
 	.left { flex: none; font: var(--t-footnote); color: var(--ok-text); font-variant-numeric: tabular-nums; }
 	.left.soon { color: var(--fail-text); }
 	.ask { display: grid; gap: 16px; }

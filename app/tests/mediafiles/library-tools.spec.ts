@@ -184,6 +184,27 @@ test('Recently deleted: a movie deleted with its files is listed with days left,
 	await expect(page.getByRole('main').getByRole('link', { name: /Velvet Tide/ }).first()).toBeVisible();
 });
 
+// A copy an upgrade replaced: its size and the better copy's, both readable on a phone.
+test('Recently deleted: a replaced copy shows its size and the size of the better copy', async ({ page }) => {
+	await page.setViewportSize({ width: 375, height: 812 });
+	await signIn(page, owner());
+	const gb = 1024 ** 3;
+	const held = (id: number, more: object) => ({ id, path: `Velvet Tide (2016)/Velvet.Tide.${id}.720p.mkv`, held_path: '', folder: 'Movies', title_id: 1, title: 'Velvet Tide', kind: 'movie', title_deleted: false, size: 2 * gb, deleted_at: '2026-11-03T12:00:00Z', replaced: true, ...more });
+	const better = 'Velvet.Tide.2016.2160p.UHD.BluRay.REMUX.HDR.HEVC.TrueHD.7.1.Atmos-HOLYARRS.mkv';
+	await page.route('**/api/v1/holding', (r) => r.fulfill({ json: { files: [
+		held(1, { replaced_by: `Velvet Tide (2016)/${better}`, replaced_by_size: 48 * gb }),
+		held(2, { replaced_by: 'Velvet Tide (2016)/Velvet Tide.mkv' })
+	] } }));
+	await page.goto('/library/deleted');
+	const rows = page.getByTestId('deleted-file');
+	await expect(rows.nth(0)).toContainText('2.0 GB · replaced');
+	await expect(rows.nth(0)).toContainText(`by ${better} (48 GB)`);
+	// No size for a better copy that is not in the Library any more.
+	await expect(rows.nth(1)).toContainText('by Velvet Tide.mkv');
+	await expect(rows.nth(1)).not.toContainText('Velvet Tide.mkv (');
+	await noSidewaysScroll(page);
+});
+
 // Undo in the delete message.
 test('Undo in the delete message puts the movie and its file back', async ({ page }) => {
 	await signIn(page, owner());

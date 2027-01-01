@@ -33,6 +33,9 @@ type HeldFile struct {
 	ExpiresAt    *time.Time `json:"expires_at,omitempty"`  // nil: kept until emptied by hand
 	Replaced     bool       `json:"replaced,omitempty"`    // an upgrade put a better copy in its place
 	ReplacedBy   string     `json:"replaced_by,omitempty"` // the better copy's path, when known
+	// The better copy's size, while it is in the Library (0: gone since, not
+	// known, or it took the place of only a part of this file).
+	ReplacedBySize int64 `json:"replaced_by_size,omitempty"`
 }
 
 // RestoreResult says what a restore did with one File.
@@ -176,7 +179,15 @@ func (s *Service) heldFiles(ctx context.Context, id, titleID int64) ([]heldRow, 
 			_ = s.Store.ReadEvents().QueryRowContext(ctx, `SELECT json_extract(data, '$.new_file_id'), json_extract(data, '$.from') FROM events
 				WHERE kind = 'file_replaced' AND json_extract(data, '$.old_file_id') = ? ORDER BY id DESC LIMIT 1`, out[i].ID).Scan(&newID, &was)
 			if newID.Valid {
-				_ = db.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", newID.Int64).Scan(&by)
+				var size int64
+				var raw string
+				var slots []int64
+				_ = db.QueryRowContext(ctx, "SELECT relative_path, CASE WHEN state = 'present' THEN size ELSE 0 END, slot_ids FROM files WHERE id = ?", newID.Int64).Scan(&by, &size, &raw)
+				_ = json.Unmarshal([]byte(raw), &slots)
+				// A double episode replaced by two files is not comparable with one of them.
+				if !slices.ContainsFunc(out[i].slots, func(id int64) bool { return !slices.Contains(slots, id) }) {
+					out[i].ReplacedBySize = size
+				}
 			}
 			out[i].ReplacedBy = by.String
 			out[i].newID = newID.Int64
