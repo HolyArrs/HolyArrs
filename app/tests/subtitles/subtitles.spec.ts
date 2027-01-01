@@ -281,15 +281,15 @@ test('Missing subtitles: every movie missing Spanish, by show too, and Search al
 	await page.getByLabel('Language').selectOption('es');
 	await read;
 	expect(listReads).toBe(0);
-	// A filter that leaves its rows out keeps the name, still with no list read.
-	read = rowsRead();
+	// Its own kind keeps it; the other one goes back to all of them, not to an empty page.
+	await page.getByLabel('Kind').selectOption('episode');
+	await expect(page).toHaveURL(new RegExp(`kind=episode&title=${fennel}`));
 	await page.getByLabel('Kind').selectOption('movie');
-	await read;
-	await expect(page.getByTestId('missing-subtitle')).toHaveCount(0);
-	await expect(box).toHaveValue('Fennel Clock');
+	await expect(page).not.toHaveURL(/title=/);
+	await expect(box).toHaveValue('');
+	await expect(rows.filter({ hasText: 'Quill Atlas' })).toHaveCount(1);
 	expect(listReads).toBe(0);
-	await page.getByLabel('Kind').selectOption('');
-	await page.getByLabel('Language').selectOption('');
+	await page.goto(`/library/missing-subtitles?title=${fennel}`);
 	await expect(rows).toHaveCount(2);
 	await axe(page, 'missing subtitles');
 
