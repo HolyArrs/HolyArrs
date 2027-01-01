@@ -226,10 +226,13 @@ func BookGate(t mediafiles.Title, out *time.Time, now time.Time) (open bool, rea
 // bookSlotGate is one form of a book at its gate: a Slot that waits for the
 // release day or is wanted, and whether it is open now.
 type bookSlotGate struct {
-	slot   mediafiles.Slot
-	label  string
-	open   bool
-	reason string
+	slot     mediafiles.Slot
+	label    string
+	format   string
+	folderID int64
+	keep     bool
+	open     bool
+	reason   string
 }
 
 // crosses says the Slot has to move to the other side of its gate.
@@ -259,7 +262,7 @@ func bookGates(ctx context.Context, q database.Lister, t mediafiles.Title, now t
 			open, reason := BookGate(t, mediafiles.BookOutAt(v, editions, it.AirDate), now)
 			for _, sl := range slots {
 				if sl.VersionID == v.ID {
-					out = append(out, bookSlotGate{sl, v.Label, open, reason})
+					out = append(out, bookSlotGate{sl, v.Label, v.BookFormat, v.LibraryFolderID, v.KeepUpToDate, open, reason})
 				}
 			}
 		}
@@ -308,7 +311,9 @@ func splitMoves(moves []bookSlotGate) (opened, closed []int64) {
 	return opened, closed
 }
 
-// bookGateEvents records each form of a book that crossed its gate.
+// bookGateEvents records each form of a book that crossed its gate, starts a
+// search for each opened form that is kept up to date, and notifies followers
+// once per opened form.
 func (s *Service) bookGateEvents(ctx context.Context, t mediafiles.Title, moves []bookSlotGate, by domain.Actor, jobID *int64) {
 	for _, m := range moves {
 		slot, kind, state, says := m.slot.ID, domain.EventGateOpened, mediafiles.SlotWanted, " is out: searching may start"
@@ -318,6 +323,14 @@ func (s *Service) bookGateEvents(ctx context.Context, t mediafiles.Title, moves 
 		s.Emit(ctx, &domain.Event{Actor: by, Kind: kind, TitleID: &t.ID, SlotID: &slot, JobID: jobID,
 			Summary: t.Name + " (" + m.label + ")" + says, Data: map[string]any{"reason": m.reason}, GroupKey: GroupKey(t.ID)})
 		s.Publish("slot", map[string]any{"id": slot, "state": state})
+		if m.open {
+			if s.Queue != nil && t.KeepUpToDate && m.keep && !mediafiles.FolderLookOnly(ctx, s.Store.Read(), m.folderID) {
+				_, _, _ = s.Queue.Enqueue(ctx, KindSearchSlot, &domain.Subject{Type: "slot", ID: slot}, nil, fmt.Sprintf("search_slot:%d", slot), by)
+			}
+			if s.OnBookGateOpened != nil && m.format != "" {
+				s.OnBookGateOpened(ctx, t.ID, m.format)
+			}
+		}
 	}
 }
 

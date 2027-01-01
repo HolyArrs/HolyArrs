@@ -107,6 +107,13 @@ type Service struct {
 	// VideoReplaced hears that a rescan found a video replaced in place, so
 	// the subtitles inside it are listed again; nil tells no one.
 	VideoReplaced func(ctx context.Context)
+	// OnBookGateOpened is called when a book form's release date opens its
+	// Slot, so followers of the book, its authors or its series can be told
+	// once; nil tells no one.
+	OnBookGateOpened func(ctx context.Context, titleID int64, format string)
+	// SyncBookFollows adds missing books for manager-followed authors and
+	// book series after a book refresh; nil skips it.
+	SyncBookFollows func(ctx context.Context) (int, error)
 
 	// checkedPaths is the Downloader folder list of the last full folder
 	// check; a timed check with another list runs the full test again.

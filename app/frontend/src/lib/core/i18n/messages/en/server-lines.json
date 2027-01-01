@@ -3290,5 +3290,7 @@
 	"server.discover.books-not-yet-in-your-library": "Books not yet in your Library",
 	"server.discover.featured-books-and-audiobooks": "Featured books and audiobooks",
 	"server.discover.from-an-author-in-your-library": "From an author in your Library",
-	"server.discover.send-q-title-author-or-isbn": "send ?q=<title, author or ISBN>"
+	"server.discover.send-q-title-author-or-isbn": "send ?q=<title, author or ISBN>",
+	"server.requests.book-not-found": "book not found",
+	"server.requests.invalid-json-body": "invalid JSON body"
 }

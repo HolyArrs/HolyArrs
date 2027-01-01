@@ -27,6 +27,13 @@ func addBookWork(ctx context.Context, q *jobs.Queue, lib *library.Service, add f
 	add(jobs.Loop{Name: "book_gates", Label: "Book release gates", Every: time.Minute, Run: lib.BookGatesPass})
 }
 
+// wireBookFollows connects book release-gate opens and refresh passes to the
+// requests service's follow notices and author/series auto-add sync.
+func wireBookFollows(lib *library.Service, asks *requests.Service) {
+	lib.OnBookGateOpened = asks.TellBookGateOpened
+	lib.SyncBookFollows = asks.SyncBookFollows
+}
+
 // bookRows asks of the rows that only their own modules read whether they
 // are of a book.
 func bookRows() map[string]string {

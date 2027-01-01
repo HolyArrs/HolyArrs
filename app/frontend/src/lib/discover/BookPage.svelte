@@ -4,6 +4,7 @@
 	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
+	import FollowButton from '#lib/ui/FollowButton.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import PosterCard from '#lib/ui/PosterCard.svelte';
@@ -154,6 +155,7 @@
 				{@const s = own.ownState}
 				<ActionButton icon={s.kind === 'have' ? 'check' : s.kind === 'downloading' ? 'download' : 'library'} label={head?.title ?? s.label} caption={s.label} primary={s.kind !== 'have'} onclick={() => own.setTab('library')} data-testid="hero-library" />
 				{#if missingAskForm}<ActionButton icon="plus" label={t('requests.ask.title', { name: o.name })} caption={t('requests.ask.bare')} onclick={openAsk} data-testid="hero-ask-book" />{/if}
+				<FollowButton titleId={o.id} kind="book" />
 				{#if own.moreMenu.length}<TitleInfoMenu titleId={o.id} askers={[]} items={own.moreMenu} label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} />{/if}
 			{/if}
 		{/snippet}

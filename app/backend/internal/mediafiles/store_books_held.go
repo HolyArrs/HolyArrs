@@ -209,6 +209,91 @@ func RecentBookTitles(ctx context.Context, db database.Lister, limit int) ([]Tit
 	return database.Select[Title](ctx, db, "titles", "kind = 'book' AND state != 'removed' ORDER BY id DESC LIMIT ?", limit)
 }
 
+// BookTitleSourceIDs returns a Library book's holyarrs id, title name, author
+// source_ids and series source_ids so follow notices can match all three.
+func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID, name string, authors, series []string, err error) {
+	var t Title
+	if err = database.Get(ctx, db, "titles", titleID, &t); err != nil {
+		return "", "", nil, nil, err
+	}
+	if t.Kind != "book" || t.State == "removed" {
+		return "", "", nil, nil, database.ErrNotFound
+	}
+	bookID = t.SourceIDs[BookIDKey]
+	name = t.Name
+	aRows, err := db.QueryContext(ctx, `SELECT a.source_id FROM book_author_titles l
+		JOIN book_authors a ON a.id = l.author_id WHERE l.title_id = ? AND a.source_id != '' ORDER BY l.position, a.id`, titleID)
+	if err != nil {
+		return "", "", nil, nil, err
+	}
+	for aRows.Next() {
+		var s string
+		if err = aRows.Scan(&s); err != nil {
+			_ = aRows.Close()
+			return "", "", nil, nil, err
+		}
+		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
+		if s != "" && !containsString(authors, s) {
+			authors = append(authors, s)
+		}
+	}
+	if err = aRows.Close(); err != nil {
+		return "", "", nil, nil, err
+	}
+	if err = aRows.Err(); err != nil {
+		return "", "", nil, nil, err
+	}
+	sRows, err := db.QueryContext(ctx, `SELECT s.source_id FROM book_series_titles l
+		JOIN book_series s ON s.id = l.series_id WHERE l.title_id = ? AND s.source_id != '' ORDER BY l.is_main DESC, s.id`, titleID)
+	if err != nil {
+		return "", "", nil, nil, err
+	}
+	for sRows.Next() {
+		var s string
+		if err = sRows.Scan(&s); err != nil {
+			_ = sRows.Close()
+			return "", "", nil, nil, err
+		}
+		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
+		if s != "" && !containsString(series, s) {
+			series = append(series, s)
+		}
+	}
+	if err = sRows.Close(); err != nil {
+		return "", "", nil, nil, err
+	}
+	return bookID, name, authors, series, sRows.Err()
+}
+
+// BookSetSourceID resolves a numeric DB row id for an author or series to its
+// canonical metadata source_id (without holyarrs: prefix) and stored name.
+func BookSetSourceID(ctx context.Context, db database.Querier, isSeries bool, rowID int64) (sourceID, name string, err error) {
+	q := "SELECT coalesce(source_id, ''), name FROM book_authors WHERE id = ?"
+	if isSeries {
+		q = "SELECT coalesce(source_id, ''), name FROM book_series WHERE id = ?"
+	}
+	err = db.QueryRowContext(ctx, q, rowID).Scan(&sourceID, &name)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", "", database.ErrNotFound
+	}
+	return strings.TrimPrefix(strings.TrimSpace(sourceID), BookIDKey+":"), name, err
+}
+
+// BookAlreadyOrSkipped reports whether a book with holyarrs id bookID is or
+// was ever in the Library (including removed titles) or is on Never-add.
+func BookAlreadyOrSkipped(ctx context.Context, db database.Querier, bookID string) (bool, error) {
+	bookID = strings.TrimSpace(bookID)
+	if bookID == "" {
+		return false, nil
+	}
+	var n int
+	err := db.QueryRowContext(ctx, `SELECT
+		(SELECT count(*) FROM titles WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?) +
+		(SELECT count(*) FROM never_add WHERE kind = 'book' AND json_extract(source_ids, '$.holyarrs') = ?)`,
+		bookID, bookID).Scan(&n)
+	return n > 0, err
+}
+
 func containsString(list []string, v string) bool {
 	for _, s := range list {
 		if s == v {

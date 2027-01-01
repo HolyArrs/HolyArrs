@@ -169,5 +169,14 @@
 	"books.ask.audioQuality": "Audiobook Pick rules",
 	"books.explore.emptyTitle": "No books to explore yet",
 	"books.explore.emptyText": "Search for a book or author to find something to add or request.",
-	"books.bookNum": "book {n}"
+	"books.bookNum": "book {n}",
+	"books.follow.title": "Follow {name}",
+	"books.follow.chooseForms": "Forms to add",
+	"books.follow.autoAdd": "Add new and upcoming books to the Library",
+	"books.follow.save": "Follow",
+	"books.follow.update": "Save follow",
+	"books.follow.stop": "Unfollow",
+	"books.follow.saved": "Following {name}",
+	"books.follow.stopped": "Stopped following {name}",
+	"books.follow.failed": "Could not update follow"
 }

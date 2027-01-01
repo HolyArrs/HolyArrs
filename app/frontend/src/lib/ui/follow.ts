@@ -7,7 +7,7 @@ type Client = {
 	del: <T>(p: string) => Promise<T>;
 };
 
-export type FollowTarget = { titleId: number } | { tmdb: string; kind?: 'show' | 'movie' };
+export type FollowTarget = { titleId: number } | { tmdb: string; kind?: 'show' | 'movie' } | { bookId: string };
 
 export function followLabel(on: boolean): string {
 	return on ? t('ui.follow.following') : t('ui.follow.follow');
@@ -20,13 +20,16 @@ export function followHint(kind: string, on: boolean, waiting = false): string {
 		return on ? t('ui.follow.movieOn') : t('ui.follow.movieOff');
 	}
 	if (kind === 'artist') return on ? t('ui.follow.artistOn') : t('ui.follow.artistOff');
+	if (kind === 'book') return on ? t('ui.follow.bookOn') : t('ui.follow.bookOff');
 	if (waiting) return on ? t('ui.follow.showWaitingOn') : t('ui.follow.showWaitingOff');
 	return on ? t('ui.follow.showOn') : t('ui.follow.showOff');
 }
 
 // A known title uses its id; an unknown one is followed by its TMDB id.
 export function followPath(t: FollowTarget): string {
-	return 'titleId' in t ? `/titles/${t.titleId}/follow` : `/metadata/${t.kind ?? 'show'}/${encodeURIComponent(t.tmdb)}/follow`;
+	if ('titleId' in t) return `/titles/${t.titleId}/follow`;
+	if ('bookId' in t) return `/books/${encodeURIComponent(t.bookId)}/follow`;
+	return `/metadata/${t.kind ?? 'show'}/${encodeURIComponent(t.tmdb)}/follow`;
 }
 
 export function movieFollowHint(name: string, on: boolean): string {

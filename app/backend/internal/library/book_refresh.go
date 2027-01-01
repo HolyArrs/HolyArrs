@@ -181,6 +181,11 @@ func (s *Service) handleRefreshBooks(ctx context.Context, r *jobs.Run) error {
 			dropped++
 		}
 	}
+	if s.SyncBookFollows != nil && ctx.Err() == nil {
+		if _, err := s.SyncBookFollows(ctx); err != nil {
+			_ = err // logged by SyncBookFollows; never fails the refresh
+		}
+	}
 	r.SetResult(map[string]any{"refreshed": len(ids) - len(failed), "failed": failed, "dropped": dropped, "why": why})
 	return nil
 }

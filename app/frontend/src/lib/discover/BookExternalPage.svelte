@@ -5,6 +5,7 @@
 	import { goto } from '$app/navigation';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import FollowButton from '#lib/ui/FollowButton.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import TitleHero from '#lib/ui/TitleHero.svelte';
@@ -148,6 +149,7 @@
 						data-testid="hero-ask-book"
 					/>
 				{/if}
+				<FollowButton bookId={book!.book_id} kind="book" />
 			{/snippet}
 		</TitleHero>
 		<div class="side" data-testid="title-side">

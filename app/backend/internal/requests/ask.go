@@ -221,8 +221,9 @@ type Person struct {
 	NoFourK bool
 	// Owner marks the owner, whose asks also follow the owner switch in
 	// the Request settings.
-	Owner   bool
-	NoLimit bool // the weekly limit does not apply (people who approve)
+	Owner         bool
+	ManageLibrary bool // may manage the Library (e.g. auto-adding followed authors and series)
+	NoLimit       bool // the weekly limit does not apply (people who approve)
 	// MaxRating is a Kid's age-rating limit ("" for none): they may ask
 	// only for movies and shows rated up to it, and never for music.
 	MaxRating string

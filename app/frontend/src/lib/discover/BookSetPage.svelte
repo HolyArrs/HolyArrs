@@ -13,6 +13,7 @@
 	import { crumbFor } from '#lib/mediafiles/index.ts';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
@@ -22,6 +23,7 @@
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import PillButton from '#lib/ui/PillButton.svelte';
 	import PosterCard from '#lib/ui/PosterCard.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import StatusCard from '#lib/ui/StatusCard.svelte';
 	import StatusLabel from '#lib/ui/StatusLabel.svelte';
@@ -39,14 +41,28 @@
 	let error = $state('');
 	let gone = $state(false);
 	let busy = $state(false);
+	type SetFollowState = { following: boolean; auto_add: boolean; formats: ('ebook' | 'audiobook')[] };
+	let followState = $state<SetFollowState>({ following: false, auto_add: false, formats: ['ebook', 'audiobook'] });
+	let followBusy = $state(false);
+	let followSheetOpen = $state(false);
+	let pickEbook = $state(true);
+	let pickAudio = $state(true);
+	let pickAutoAdd = $state(true);
+	const followEndpoint = $derived(`/books/${author ? 'authors' : 'series'}/${encodeURIComponent(id)}/follow`);
 	// Only the newest answer counts.
 	let turn = 0;
 	async function load() {
 		const mine = ++turn;
 		busy = true;
 		try {
-			const got = await api.get<BookSetView>(`/books/${author ? 'authors' : 'series'}/${encodeURIComponent(id)}`);
-			if (mine === turn) [set, error, gone] = [got, '', false];
+			const [got, fgot] = await Promise.all([
+				api.get<BookSetView>(`/books/${author ? 'authors' : 'series'}/${encodeURIComponent(id)}`),
+				api.get<SetFollowState>(followEndpoint).catch(() => ({ following: false, auto_add: false, formats: ['ebook', 'audiobook'] as ('ebook' | 'audiobook')[] }))
+			]);
+			if (mine === turn) {
+				[set, error, gone] = [got, '', false];
+				followState = fgot;
+			}
 		} catch (e) {
 			if (mine !== turn) return;
 			gone = e instanceof ApiError && e.status === 404;
@@ -54,6 +70,62 @@
 			error = message(e);
 		} finally {
 			if (mine === turn) busy = false;
+		}
+	}
+	async function onFollowClick() {
+		if (followBusy || !set) return;
+		if (manage) {
+			pickEbook = followState.formats.includes('ebook');
+			pickAudio = followState.formats.includes('audiobook');
+			if (!pickEbook && !pickAudio) [pickEbook, pickAudio] = [true, true];
+			pickAutoAdd = followState.following ? followState.auto_add : true;
+			followSheetOpen = true;
+			return;
+		}
+		followBusy = true;
+		try {
+			if (followState.following) {
+				followState = await api.del<SetFollowState>(followEndpoint);
+				toasts.push(t('books.follow.stopped', { name: set.name }), 'ok');
+			} else {
+				followState = await api.put<SetFollowState>(followEndpoint, {});
+				toasts.push(t('books.follow.saved', { name: set.name }), 'ok');
+			}
+		} catch (e) {
+			toasts.push(t('books.follow.failed'), 'fail', { body: message(e) });
+		} finally {
+			followBusy = false;
+		}
+	}
+	async function saveManagerFollow() {
+		if (followBusy || !set) return;
+		const formats: ('ebook' | 'audiobook')[] = [];
+		if (pickEbook) formats.push('ebook');
+		if (pickAudio) formats.push('audiobook');
+		if (!formats.length) return;
+		followBusy = true;
+		try {
+			followState = await api.put<SetFollowState>(followEndpoint, { formats, auto_add: pickAutoAdd });
+			followSheetOpen = false;
+			toasts.push(t('books.follow.saved', { name: set.name }), 'ok');
+			await load();
+		} catch (e) {
+			toasts.push(t('books.follow.failed'), 'fail', { body: message(e) });
+		} finally {
+			followBusy = false;
+		}
+	}
+	async function stopManagerFollow() {
+		if (followBusy || !set) return;
+		followBusy = true;
+		try {
+			followState = await api.del<SetFollowState>(followEndpoint);
+			followSheetOpen = false;
+			toasts.push(t('books.follow.stopped', { name: set.name }), 'ok');
+		} catch (e) {
+			toasts.push(t('books.follow.failed'), 'fail', { body: message(e) });
+		} finally {
+			followBusy = false;
 		}
 	}
 	$effect(() => {
@@ -148,9 +220,12 @@
 				<h1 tabindex="-1"><bdi>{s.name}</bdi></h1>
 				<p class="c-line" data-testid="bookset-line">{#if s.authors?.length}<span>{t('books.set.by')} {#each s.authors as a, i (i)}{i ? ', ' : ''}{#if a.id}<a href={to(`/library/authors/${a.id}`)}><bdi>{a.name}</bdi></a>{:else}<bdi>{a.name}</bdi>{/if}{/each}</span>{' · '}{/if}{tn('books.set.count', n.all)} · {t('books.set.inLibrary', { n: n.have })}</p>
 			</div>
-			{#if manage && n.away.length}
-				<div class="acts"><ActionButton icon="plus" label={t('books.set.addAll')} caption={t('books.set.addAll')} primary onclick={addAll} /></div>
-			{/if}
+			<div class="acts">
+				<ActionButton icon={followState.following ? 'bellOn' : 'bell'} label={followState.following ? t('ui.follow.following') : t('ui.follow.follow')} caption={followState.following ? t('ui.follow.following') : t('ui.follow.follow')} pressed={followState.following} busy={followBusy} onclick={() => void onFollowClick()} data-testid="bookset-follow" />
+				{#if manage && n.away.length}
+					<ActionButton icon="plus" label={t('books.set.addAll')} caption={t('books.set.addAll')} primary onclick={addAll} />
+				{/if}
+			</div>
 		</header>
 		{#if error}<LoadError hasData message={t('books.set.failed')} {busy} onretry={() => void load()} />{/if}
 		{#if s.library_only}<p class="note" role="status" data-testid="bookset-library-only">{t('books.set.libraryOnly')} <button type="button" class="again" disabled={busy} onclick={() => void load()}>{t('ui.loadError.tryAgain')}</button></p>{/if}
@@ -201,7 +276,34 @@
 	</PageLoader>
 	{/if}
 </div>
-{#if manage}<BookAddDialog bind:this={adding} onadded={added} />{/if}
+{#if manage}
+	<BookAddDialog bind:this={adding} onadded={added} />
+	<Sheet open={followSheetOpen} onclose={() => (followSheetOpen = false)} title={t('books.follow.title', { name: set?.name ?? '' })}>
+		<div class="follow-sheet" data-testid="bookset-follow-dialog">
+			<p class="follow-label">{t('books.follow.chooseForms')}</p>
+			<div class="follow-forms">
+				<label class="follow-tile" class:picked={pickEbook}>
+					<input type="checkbox" bind:checked={pickEbook} data-testid="follow-form-ebook" />
+					<span>{t('books.form.ebook')}</span>
+				</label>
+				<label class="follow-tile" class:picked={pickAudio}>
+					<input type="checkbox" bind:checked={pickAudio} data-testid="follow-form-audiobook" />
+					<span>{t('books.form.audiobook')}</span>
+				</label>
+			</div>
+			<label class="follow-auto">
+				<input type="checkbox" bind:checked={pickAutoAdd} data-testid="follow-auto-add" />
+				<span>{t('books.follow.autoAdd')}</span>
+			</label>
+			<div class="follow-acts">
+				{#if followState.following}
+					<Button variant="plain" disabled={followBusy} onclick={() => void stopManagerFollow()} data-testid="follow-stop">{t('books.follow.stop')}</Button>
+				{/if}
+				<Button variant="primary" disabled={followBusy || (!pickEbook && !pickAudio)} onclick={() => void saveManagerFollow()} data-testid="follow-save">{followState.following ? t('books.follow.update') : t('books.follow.save')}</Button>
+			</div>
+		</div>
+	</Sheet>
+{/if}
 
 <style>
 	.set { --gap: 32px; display: flex; flex-direction: column; gap: var(--gap); padding-bottom: 48px; min-width: 0; }
@@ -237,6 +339,13 @@
 	.bare { margin: 0; padding: 14px 20px; font: 500 14px/1.4 var(--font-ui); }
 	.go { display: flex; align-items: center; justify-content: flex-end; gap: 4px; width: 100%; min-height: var(--tap); padding: 0 16px; border: 0; border-top: .5px solid color-mix(in srgb, var(--text) 8%, transparent); background: none; color: var(--accent-text); font: 600 14px/1 var(--font-ui); text-decoration: none; cursor: pointer; }
 	.go:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent-text); }
+	.follow-sheet { display: flex; flex-direction: column; gap: 16px; }
+	.follow-label { margin: 0; font: 600 14px/1.3 var(--font-ui); color: var(--text-muted); }
+	.follow-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+	.follow-tile { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--r-card); font: 600 15px/1.2 var(--font-ui); cursor: pointer; }
+	.follow-tile.picked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+	.follow-auto { display: flex; align-items: center; gap: 10px; font: 500 14px/1.3 var(--font-ui); cursor: pointer; }
+	.follow-acts { display: flex; justify-content: flex-end; gap: 10px; padding-top: 4px; }
 	@media (max-width: 767px) {
 		.set { --gap: 24px; }
 		.cline { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 12px; }

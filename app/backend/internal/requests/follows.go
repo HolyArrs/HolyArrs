@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -28,10 +29,14 @@ type Followed struct {
 	// A follow of something not in the Library: its TMDB id (movie, show) or
 	// MusicBrainz id and artist (album). Name is empty for TMDB ones (the app
 	// looks it up). Unfollow is the address that stops it (DELETE).
-	TMDBID   string `json:"tmdb_id,omitempty"`
-	MBID     string `json:"mbid,omitempty"`
-	Artist   string `json:"artist,omitempty"`
-	Unfollow string `json:"unfollow"`
+	TMDBID    string   `json:"tmdb_id,omitempty"`
+	MBID      string   `json:"mbid,omitempty"`
+	Artist    string   `json:"artist,omitempty"`
+	BookID    string   `json:"book_id,omitempty"`
+	BookSetID string   `json:"book_set_id,omitempty"`
+	Formats   []string `json:"formats,omitempty"`
+	AutoAdd   bool     `json:"auto_add,omitempty"`
+	Unfollow  string   `json:"unfollow"`
 }
 
 // Follow puts a title's dates on p's calendar and lets p hear about a
@@ -54,11 +59,21 @@ func (s *Service) follow(ctx context.Context, p Person, titleID int64, tellOnFil
 	db := s.Store.Read()
 	var kind string
 	err := db.QueryRowContext(ctx, followSQL, titleID).Scan(&kind)
-	if errors.Is(err, sql.ErrNoRows) || (err == nil && kind != "movie" && kind != "show" && kind != "artist") {
+	if errors.Is(err, sql.ErrNoRows) {
 		return ErrNotFollowable
 	}
 	if err != nil {
 		return err
+	}
+	if kind == "book" {
+		if !startup.FeatureOn(startup.Books) {
+			return ErrNotFollowable
+		}
+		if err := partHidden(p, "book"); err != nil {
+			return err
+		}
+	} else if kind != "movie" && kind != "show" && kind != "artist" {
+		return ErrNotFollowable
 	}
 	if p.MaxRating != "" {
 		if err := libraryOverLimit(ctx, db, p, kind, titleID); err != nil {
@@ -198,7 +213,10 @@ func (s *Service) Following(ctx context.Context, userID int64) ([]Followed, erro
 		}
 		out = append(out, f)
 	}
-	return out, more.Err()
+	if err := more.Err(); err != nil {
+		return nil, err
+	}
+	return s.appendBookFollows(ctx, userID, out)
 }
 
 // SendAlbumNotices tells the people who follow an artist about its new

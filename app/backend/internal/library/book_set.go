@@ -313,8 +313,10 @@ func (b *BookSetBook) own(m mediafiles.SetBook, art func([]string) []string) {
 	if m.Year != nil {
 		b.Year = *m.Year
 	}
-	if links := art(m.Artwork); len(links) > 0 {
-		b.Poster = links[0]
+	if art != nil {
+		if links := art(m.Artwork); len(links) > 0 {
+			b.Poster = links[0]
+		}
 	}
 	if len(m.Copies) == 0 {
 		return
