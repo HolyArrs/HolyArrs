@@ -11,6 +11,7 @@ export interface ByHandGuess {
 	version_id?: number;
 	season?: number;
 	episode?: number;
+	episode_name?: string;
 	slot_id?: number;
 	has_file?: boolean;
 	confidence: number;
@@ -63,6 +64,7 @@ export interface Pick {
 	version_id?: number;
 	season?: number;
 	episode?: number;
+	episode_name?: string;
 	has_file?: boolean;
 	// Music: the album and track (its Slot) the file fills.
 	album_id?: number;
@@ -88,6 +90,7 @@ export function startPick(f: ByHandFile): Pick | null {
 		version_id: g.version_id || undefined,
 		season: g.season,
 		episode: g.episode,
+		episode_name: g.episode_name || undefined,
 		has_file: g.has_file,
 		...(g.title_kind === 'artist'
 			? { version_id: undefined, album_id: g.album_id, album_name: g.album_name, album_year: g.album_year, disc: g.disc, track: g.track, track_name: g.track_name, slot_id: g.slot_id }
@@ -114,7 +117,9 @@ export function pickLine(p: Pick | null): string {
 		return `${name} · ${album} · ${p.slot_id ? trackLine(p) : t('mediafiles.byHand.pickTrack')}`;
 	}
 	if (p.title_kind !== 'show') return name;
-	return `${name} · ${episodeCode(p.season, p.episode) || t('mediafiles.byHand.pickEpisode')}`;
+	const ep = episodeCode(p.season, p.episode);
+	if (!ep) return `${name} · ${t('mediafiles.byHand.pickEpisode')}`;
+	return `${name} · ${ep}${p.episode_name ? ` · ${p.episode_name}` : ''}`;
 }
 
 // Returns why a file cannot be imported, or empty when it can.

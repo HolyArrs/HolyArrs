@@ -254,3 +254,35 @@ func TestByHandMoveAcrossMountsRecordsCopy(t *testing.T) {
 		t.Fatalf("events %+v", es)
 	}
 }
+
+func TestByHandShowEpisodeName(t *testing.T) {
+	w := showSetup(t, nil)
+	ctx := context.Background()
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.Exec(`UPDATE items SET name = 'Part 2: Subtle Beast' WHERE id = (SELECT item_id FROM slots WHERE id = ?)`, w.slots[2]); err != nil {
+			return err
+		}
+		_, err := tx.Exec(`UPDATE items SET name = NULL WHERE id = (SELECT item_id FROM slots WHERE id = ?)`, w.slots[1])
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loose := t.TempDir()
+	write(t, filepath.Join(loose, ep(1)), 2048)
+	write(t, filepath.Join(loose, ep(2)), 2048)
+	im := &Importer{Store: w.s, SavePath: loose}
+	sc, err := im.ScanByHand(ctx, loose)
+	if err != nil {
+		t.Fatal(err)
+	}
+	byName := map[string]ByHandFile{}
+	for _, f := range sc.Files {
+		byName[filepath.Base(f.Path)] = f
+	}
+	if got := byName[ep(2)].Guess.EpisodeName; got != "Part 2: Subtle Beast" {
+		t.Fatalf("ep2 EpisodeName = %q, want %q", got, "Part 2: Subtle Beast")
+	}
+	if got := byName[ep(1)].Guess.EpisodeName; got != "" {
+		t.Fatalf("ep1 EpisodeName = %q, want empty", got)
+	}
+}

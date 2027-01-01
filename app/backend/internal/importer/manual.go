@@ -283,7 +283,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			return nil
 		}
 		season, episode := found[0].Season, found[0].Episode
-		f.Guess.Season, f.Guess.Episode, item = &season, &episode, found[0].ItemID
+		f.Guess.Season, f.Guess.Episode, f.Guess.EpisodeName, item = &season, &episode, found[0].Name, found[0].ItemID
 	}
 	if s, ok := bt.slots[item]; ok && item != 0 {
 		f.Guess.SlotID, f.Guess.HasFile = s.ID, s.FileID != nil

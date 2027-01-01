@@ -2,17 +2,18 @@ package importer
 
 // ByHandGuess is the match the server guesses for a by-hand file.
 type ByHandGuess struct {
-	TitleID    int64   `json:"title_id,omitempty"`
-	TitleName  string  `json:"title_name,omitempty"`
-	TitleKind  string  `json:"title_kind,omitempty"`
-	Year       int     `json:"year,omitempty"`
-	VersionID  int64   `json:"version_id,omitempty"`
-	Season     *int    `json:"season,omitempty"`
-	Episode    *int    `json:"episode,omitempty"`
-	SlotID     int64   `json:"slot_id,omitempty"`
-	HasFile    bool    `json:"has_file,omitempty"`
-	Confidence float64 `json:"confidence"`
-	Detail     string  `json:"detail,omitempty"`
+	TitleID     int64   `json:"title_id,omitempty"`
+	TitleName   string  `json:"title_name,omitempty"`
+	TitleKind   string  `json:"title_kind,omitempty"`
+	Year        int     `json:"year,omitempty"`
+	VersionID   int64   `json:"version_id,omitempty"`
+	Season      *int    `json:"season,omitempty"`
+	Episode     *int    `json:"episode,omitempty"`
+	EpisodeName string  `json:"episode_name,omitempty"`
+	SlotID      int64   `json:"slot_id,omitempty"`
+	HasFile     bool    `json:"has_file,omitempty"`
+	Confidence  float64 `json:"confidence"`
+	Detail      string  `json:"detail,omitempty"`
 
 	// Music: the album and track the file is, or Reason (a Music* word) when there is none.
 	AlbumID   int64  `json:"album_id,omitempty"`
