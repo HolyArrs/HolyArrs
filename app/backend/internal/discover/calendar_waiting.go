@@ -58,6 +58,14 @@ func (c *waitingShows) get(ctx context.Context, src func(string) (metadata.ShowP
 // viewer's own come first.
 const waitingShowCap = 30
 
+// waitingEpisodesSQL lists followed shows not yet in the Library. Unary + on
+// f.tmdb_id lets SQLite seek titles_tmdb instead of scanning titles_kind.
+const waitingEpisodesSQL = `SELECT f.tmdb_id, u.id, u.name, (SELECT etag FROM user_avatars WHERE user_id = u.id)
+	FROM tmdb_follows f JOIN users u ON u.id = f.user_id
+	WHERE f.kind = 'show' AND u.state != 'disabled'
+	AND NOT EXISTS (SELECT 1 FROM titles t WHERE t.kind = 'show' AND t.state != 'removed' AND json_extract(t.source_ids, '$.tmdb') = +f.tmdb_id AND ` + mediafiles.TrustedTMDBSQL + `)
+	ORDER BY (u.id != ?), f.created_at, u.id`
+
 // waitingEpisodes are the episodes in [from, to) of shows people follow that
 // are not in the Library yet (the follow waits for the show to be added),
 // with who follows each, like Library rows. They have no title or item id;
@@ -67,11 +75,7 @@ func (h *Handlers) waitingEpisodes(ctx context.Context, from, to time.Time, kidM
 		return nil
 	}
 	me := viewer(ctx)
-	rows, err := h.Store.Read().QueryContext(ctx, `SELECT f.tmdb_id, u.id, u.name, (SELECT etag FROM user_avatars WHERE user_id = u.id)
-		FROM tmdb_follows f JOIN users u ON u.id = f.user_id
-		WHERE f.kind = 'show' AND u.state != 'disabled'
-		AND NOT EXISTS (SELECT 1 FROM titles t WHERE t.kind = 'show' AND t.state != 'removed' AND json_extract(t.source_ids, '$.tmdb') = f.tmdb_id AND `+mediafiles.TrustedTMDBSQL+`)
-		ORDER BY (u.id != ?), f.created_at, u.id`, me)
+	rows, err := h.Store.Read().QueryContext(ctx, waitingEpisodesSQL, me)
 	if err != nil {
 		return nil
 	}

@@ -126,10 +126,12 @@ func (h *Handlers) libraryShelf(ctx context.Context, limit metadata.View, p meta
 			rows.Close()
 			return nil, err
 		}
-		t := mediafiles.Title{Kind: kind}
-		_ = json.Unmarshal([]byte(ids), &t.SourceIDs)
-		if tmdb := t.TrustedTMDB(); tmdb != "" && len(recent) < 40 {
-			recent = append(recent, titleRef{kind, tmdb})
+		if len(recent) < 40 {
+			t := mediafiles.Title{Kind: kind}
+			_ = json.Unmarshal([]byte(ids), &t.SourceIDs)
+			if tmdb := t.TrustedTMDB(); tmdb != "" {
+				recent = append(recent, titleRef{kind, tmdb})
+			}
 		}
 		var names []string
 		_ = json.Unmarshal([]byte(raw), &names)
