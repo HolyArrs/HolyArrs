@@ -218,6 +218,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// above: keep a plain page up instead of exiting into a restart loop.
 	hold := func(err error) error {
 		log.Printf("holyarrs: not started: %v", err)
+		waitIsNoFailedStart()
 		swap.set(webserver.UnderURLBase(c.URLBase, failedHandler(publicReason(err))))
 		<-ctx.Done()
 		return err
