@@ -557,10 +557,23 @@ test('Missing subtitles on a phone: artwork and names only, all rows one size, a
 	const movie = { ...show, file_id: 3, title_id: 903, title: 'Alder Bay', kind: 'movie', season: undefined, episode: undefined };
 	let missing = [show, long, movie, { ...movie, language: 'en' }];
 	await ph.route(/missing\?.*titles=0/, (route) => route.fulfill({ json: { missing, total: missing.length } }));
+	// The live stream says nothing until a subtitle is found.
+	let streams = 0;
+	let found = () => {};
+	const news = new Promise<void>((done) => (found = done));
+	await ph.route(/\/live(?:\?|$)/, async (route) => {
+		const n = streams++;
+		if (n === 1) await news;
+		if (n > 1) return route.fulfill({ status: 204 });
+		return route.fulfill({ contentType: 'text/event-stream', body: `retry: 100\nid: one-${n + 1}\ndata: ${n ? '{"topic":"event","data":{"Kind":"subtitle_added"}}' : '{"topic":"ping","data":{}}'}\n\n` });
+	});
 	await ph.goto('/library/missing-subtitles');
 	const rows = ph.getByTestId('missing-title');
 	// A movie that misses two languages is one row.
-	await expect(rows).toHaveText([/^Birch Hollow\s+S01E01$/, /^The Extraordinarily Long .* Keepers\s+S01E01$/, 'Alder Bay']);
+	await expect(rows).toHaveCount(3);
+	await expect(rows.nth(0)).toHaveAccessibleName('Birch Hollow S01E01');
+	await expect(rows.nth(1)).toHaveAccessibleName(/^The Extraordinarily Long .* Keepers S01E01$/);
+	await expect(rows.nth(2)).toHaveAccessibleName('Alder Bay');
 	const heights = await rows.evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().height)));
 	expect(new Set(heights).size).toBe(1);
 
@@ -581,9 +594,9 @@ test('Missing subtitles on a phone: artwork and names only, all rows one size, a
 	await expect(card.getByRole('listitem')).toHaveText([/^Spanish\s*Not looked for yet$/, /^English\s*Not looked for yet$/]);
 	await expect(card.getByRole('link', { name: 'Go to movie' })).toHaveAttribute('href', /\/library\/903$/);
 	await axe(ph, 'phone missing subtitles card');
-	// A language found meanwhile leaves the card, and the last one closes it.
+	// A language found meanwhile leaves the card.
 	missing = [show, long, movie];
-	await ph.getByLabel('Kind').evaluate((e: HTMLSelectElement) => { e.value = ''; e.dispatchEvent(new Event('change', { bubbles: true })); });
+	found();
 	await expect(card.getByRole('listitem')).toHaveText([/^Spanish/]);
 	let asked: unknown;
 	await ph.route('**/api/v1/subtitles/search', (route) => {
