@@ -2,13 +2,16 @@ package shows
 
 import (
 	"context"
+	"database/sql"
 	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 const (
@@ -85,6 +88,10 @@ func TestTakeOffTwoEpisodeFile(t *testing.T) {
 	}
 	if !reflect.DeepEqual(snapshot(t, lf.Path), before) {
 		t.Fatal("the disk changed")
+	}
+	var why string
+	if err := s.Read().QueryRow("SELECT coalesce(last_reason, '') FROM slots WHERE id = ?", eps["S01E01"].SlotID).Scan(&why); err != nil || why != "file taken off by hand" {
+		t.Fatalf("reason %q %v", why, err)
 	}
 	matchTo(t, svc, id, library.LeftoverMatch{FileID: fid, EpisodeIDs: []int64{eps["S01E02"].ItemID}})
 	rescanBoth(t, svc, id)
@@ -208,5 +215,98 @@ func TestTakeOffOneOfSeveralVersions(t *testing.T) {
 	rescanBoth(t, svc, id)
 	if fileOn(t, svc, main) != 0 || fileOn(t, svc, other) != otherFile {
 		t.Fatalf("main %d, 4K %d want %d", fileOn(t, svc, main), fileOn(t, svc, other), otherFile)
+	}
+}
+
+// While a download for one of its episodes is on its way (an upgrade), a
+// file stays on them; once it is over, it comes off.
+func TestTakeOffRefusedDuringUpgrade(t *testing.T) {
+	svc, s, tmdb, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	tmdb.set(copperShow(1, 2), "tmdb:700", "tvdb:701")
+	writeFile(t, filepath.Join(lf.Path, "Copper Valley (2020)", "Copper.Valley.S01E01E02.1080p.WEB.mkv"), strings.Repeat("x", 100))
+	res, err := svc.Adopt(ctx, lf.ID, []library.AdoptChoice{{Folder: "Copper Valley (2020)", ID: "tmdb:700"}}, domain.System)
+	if err != nil || res[0].Episodes != 2 {
+		t.Fatalf("adopt %+v %v", res, err)
+	}
+	id := res[0].TitleID
+	eps := episodes(t, s, id)
+	fid := fileOn(t, svc, eps["S01E01"].SlotID)
+	running := false
+	svc.DownloadRunning = func(*sql.Tx, int64) (bool, error) { return running, nil }
+	// Only the second episode's Slot is busy.
+	set := func(state string, download any) {
+		t.Helper()
+		if err := s.Write(ctx, execTx("UPDATE slots SET state = ?, active_download_id = ? WHERE id = ?", state, download, eps["S01E02"].SlotID)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, c := range []struct {
+		state    string
+		download any
+		running  bool
+	}{
+		{"chosen", nil, false},
+		{"downloading", 900, true},
+		{"stalled", 900, true},
+		{"importing", 900, false},
+		{"needs_a_decision", 900, false},
+		{"searching", 900, true},
+	} {
+		set(c.state, c.download)
+		running = c.running
+		if n, err := svc.UnmatchLeftovers(ctx, id, []int64{fid}, domain.System); err != nil || n != 0 {
+			t.Fatalf("%s: took off %d %v", c.state, n, err)
+		}
+		if fileOn(t, svc, eps["S01E01"].SlotID) != fid || fileOn(t, svc, eps["S01E02"].SlotID) != fid {
+			t.Fatalf("%s: a Slot was emptied", c.state)
+		}
+	}
+	set("better_wanted", 900)
+	running = false
+	takeOff(t, svc, id, fid)
+}
+
+// A file a person took off still holds the episode its name gives from
+// automatic search, until it is left alone.
+func TestTakeOffHoldsNamedEpisodeUntilLeftAlone(t *testing.T) {
+	svc, s, tmdb, _ := addShowService(t)
+	ctx := context.Background()
+	lf := addShowFolder(t, s)
+	id := adoptCopper(t, svc, tmdb, lf)
+	ep := episodes(t, s, id)["S01E01"]
+	fid := fileOn(t, svc, ep.SlotID)
+	takeOff(t, svc, id, fid)
+	var ver int64
+	if err := s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", ep.SlotID).Scan(&ver); err != nil {
+		t.Fatal(err)
+	}
+	items, err := database.Select[mediafiles.Item](ctx, s.Read(), "items", "title_id = ? AND kind = 'episode'", id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	holds := func() bool {
+		t.Helper()
+		got, err := mediafiles.LeftoverEpisodes(ctx, s.Read(), ver, "", func() ([]mediafiles.EpisodeRef, error) {
+			var refs []mediafiles.EpisodeRef
+			for _, it := range items {
+				refs = append(refs, mediafiles.RefOf(it))
+			}
+			return refs, nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got[ep.ItemID]
+	}
+	if !holds() {
+		t.Fatal("the taken-off file does not hold its episode")
+	}
+	if err := svc.DismissLeftover(ctx, id, fid, true); err != nil {
+		t.Fatal(err)
+	}
+	if holds() {
+		t.Fatal("a file left alone still holds its episode")
 	}
 }

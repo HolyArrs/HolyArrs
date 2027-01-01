@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	import { chosenWhy } from './labels.ts';
+	import { canTakeOff, chosenWhy } from './labels.ts';
 	// Side sheet for one episode: status, file facts, subtitles and history.
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -259,7 +259,7 @@
 							</div>
 						</div>
 					{/if}
-					{#if fileHere(slot)}<button type="button" class="es-row" disabled={busy === 'takeoff'} onclick={takeOff} data-testid="episode-take-off"><span><b>{t('shows.sheet.takeOff')}</b><small>{t((file?.SlotIDs?.length ?? 0) > 1 ? 'shows.sheet.takeOffHintMore' : 'shows.sheet.takeOffHint')}</small></span></button>{/if}
+					{#if fileHere(slot) && canTakeOff(slot)}<button type="button" class="es-row" disabled={busy === 'takeoff'} onclick={takeOff} data-testid="episode-take-off"><span><b>{t('shows.sheet.takeOff')}</b><small>{t((file?.SlotIDs?.length ?? 0) > 1 ? 'shows.sheet.takeOffHintMore' : 'shows.sheet.takeOffHint')}</small></span></button>{/if}
 					{#if ondelete}<button type="button" class="es-row danger" onclick={ondelete}><span><b>{t('shows.sheet.delete')}</b></span><Icon name="trash" size={16} /></button>{/if}
 				</div>
 				{#if subsMore && ep.season != null}

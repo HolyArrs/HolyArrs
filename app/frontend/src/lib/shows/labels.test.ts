@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keepOffNote, slotKept, newSeason, newestSeason, episodeCode, searchWord, seasonLooking, episodeLabel, episodeWhy, chosenWhy, label, seasonChoices, seasonLine, seasonName, seasonWords, showProgress } from './labels.ts';
+import { keepOffNote, slotKept, newSeason, newestSeason, episodeCode, searchWord, seasonLooking, episodeLabel, episodeWhy, chosenWhy, canTakeOff, label, seasonChoices, seasonLine, seasonName, seasonWords, showProgress } from './labels.ts';
 import { counts, matches, ofKind } from '../mediafiles/library.ts';
 import { airedEpisodes, progressOf } from '../mediafiles/table.ts';
 import type { EpisodeView, SeasonSummary, ShowInfo, TitleView } from '../core/types.ts';
@@ -168,5 +168,12 @@ describe('slotKept', () => {
 	it("takes the Slot's own choice first", () => {
 		expect(slotKept(ep(false), slot(2, true), versions)).toBe(true);
 		expect(slotKept(ep(true), slot(1, false), versions)).toBe(false);
+	});
+});
+
+describe('canTakeOff', () => {
+	it('is off while a download is on its way', () => {
+		for (const state of ['chosen', 'downloading', 'stalled', 'importing', 'needs_a_decision']) expect(canTakeOff({ state })).toBe(false);
+		for (const state of ['in_library', 'better_wanted']) expect(canTakeOff({ state })).toBe(true);
 	});
 });

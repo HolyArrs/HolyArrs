@@ -149,3 +149,8 @@ export function packWindowValue(n: number): number {
 export function chosenWhy(s: { state: string; reason?: string } | undefined): string {
 	return (s?.state === 'chosen' || s?.state === 'held') && s.reason ? s.reason : '';
 }
+
+// No taking a file off while a download for its episode is on its way; the server refuses it too.
+export function canTakeOff(s: { state: string } | undefined): boolean {
+	return !['chosen', 'downloading', 'stalled', 'importing', 'needs_a_decision'].includes(s?.state ?? '');
+}
