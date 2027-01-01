@@ -15,7 +15,7 @@ import (
 
 // videoExt is the file extension a release name may carry when it is
 // really a file name; the old apps leave it out of releaseTitle.
-var videoExt = regexp.MustCompile(`(?i)\.(mkv|mp4|m4v|avi|mov|wmv|ts|m2ts|iso|torrent|nzb)$`)
+var videoExt = regexp.MustCompile(`\.((?i:mkv|mp4|m4v|avi|mov|wmv|ts|m2ts|iso|torrent|nzb)|divx)$`)
 
 // A release name may carry ids: "tt0463985" or "{imdb-tt0463985}",
 // "{tmdb-9615}" or "tmdbid-9615", "{tvdb-81797}".

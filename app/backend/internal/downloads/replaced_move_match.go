@@ -506,7 +506,7 @@ func meaningfulTokens(s string) map[string]bool {
 	flush := func() {
 		if w := cur.String(); len(w) >= 3 && strings.Trim(w, "0123456789") != "" {
 			switch w {
-			case "the", "and", "for", "mkv", "mp4", "avi", "flac", "mp3", "season", "episode", "1080p", "2160p", "720p", "web", "bluray", "remux", "h264", "h265", "x264", "x265":
+			case "the", "and", "for", "mkv", "mp4", "avi", "divx", "flac", "mp3", "season", "episode", "1080p", "2160p", "720p", "web", "bluray", "remux", "h264", "h265", "x264", "x265":
 			default:
 				out[w] = true
 			}

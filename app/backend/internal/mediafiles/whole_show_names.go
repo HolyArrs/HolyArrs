@@ -12,7 +12,7 @@ import (
 var (
 	// oneVideoFile is a name with a video's or a disc image's ending: one
 	// file, not a pack.
-	oneVideoFile = regexp.MustCompile(`(?i)\.(?:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g|iso)(?:$|\s*[\[(])`)
+	oneVideoFile = regexp.MustCompile(`\.(?:(?i:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g|iso)|divx)(?:$|\s*[\[(])`) // "DivX" is a codec
 	packWords    = map[string]bool{"complete": true, "batch": true}
 	// splitTag is a tag written with a space, dot or hyphen inside, which the
 	// words of a clean name would take apart.
