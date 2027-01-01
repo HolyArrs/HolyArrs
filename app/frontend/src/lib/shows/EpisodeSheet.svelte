@@ -42,8 +42,9 @@
 		show = null,
 		onchange,
 		ondelete,
+		ontakeoff,
 		version = ''
-	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void; version?: string } = $props();
+	}: { open?: boolean; ep: SheetEpisode | null; titleId: number; tmdb?: string; manage?: boolean; show?: TitleView | null; onchange?: () => void; ondelete?: () => void; ontakeoff?: () => void; version?: string } = $props();
 
 	let story = $state('');
 	let events = $state<EventRecord[]>([]);
@@ -169,6 +170,22 @@
 			busy = '';
 		}
 	}
+	// The file stays on disk and moves to Leftover files, off every episode it holds.
+	async function takeOff() {
+		if (!file?.ID) return;
+		busy = 'takeoff';
+		try {
+			const r = await api.post<{ unmatched: number }>(`/titles/${titleId}/leftovers/unmatch`, { file_ids: [file.ID] });
+			if (!r.unmatched) throw new Error();
+			open = false;
+			toasts.push(t('shows.sheet.tookOff'), 'ok');
+			ontakeoff?.();
+		} catch (e) {
+			toasts.push(t('shows.sheet.takeOffFailed'), 'fail', { body: message(e) });
+		} finally {
+			busy = '';
+		}
+	}
 	async function flipKeep() {
 		if (!ep) return;
 		busy = 'keep';
@@ -242,6 +259,7 @@
 							</div>
 						</div>
 					{/if}
+					{#if fileHere(slot)}<button type="button" class="es-row" disabled={busy === 'takeoff'} onclick={takeOff} data-testid="episode-take-off"><span><b>{t('shows.sheet.takeOff')}</b><small>{t((file?.SlotIDs?.length ?? 0) > 1 ? 'shows.sheet.takeOffHintMore' : 'shows.sheet.takeOffHint')}</small></span></button>{/if}
 					{#if ondelete}<button type="button" class="es-row danger" onclick={ondelete}><span><b>{t('shows.sheet.delete')}</b></span><Icon name="trash" size={16} /></button>{/if}
 				</div>
 				{#if subsMore && ep.season != null}

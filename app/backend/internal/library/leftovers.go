@@ -374,7 +374,8 @@ func (s *Service) matchMovie(ctx context.Context, t mediafiles.Title, f mediafil
 }
 
 // UnmatchLeftovers turns files of the title back into found notes: the
-// undo of a wrong match by hand. Nothing on disk changes.
+// undo of a wrong match by hand, and taking a file off an episode. Nothing
+// on disk changes.
 func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs []int64, by domain.Actor) (int, error) {
 	unlock := s.Store.LockFiles()
 	defer unlock()
@@ -385,7 +386,7 @@ func (s *Service) UnmatchLeftovers(ctx context.Context, titleID int64, fileIDs [
 			if err != nil || f.State != "present" || f.Role != "main" || f.Origin == "found" {
 				continue
 			}
-			if err := mediafiles.UnlinkFileTx(ctx, tx, id, "unmatched", s.now(), by); err != nil {
+			if err := mediafiles.UnlinkFileTx(ctx, tx, id, mediafiles.ReasonTakenOff, s.now(), by); err != nil {
 				return err
 			}
 			n++

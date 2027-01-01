@@ -72,7 +72,8 @@
 
 	async function openList() {
 		listOpen = true;
-		if (o?.kind === 'show' && !episodes.length) await loadEpisodes();
+		// Read again each time: an episode may have been freed since.
+		if (o?.kind === 'show') await loadEpisodes();
 	}
 
 	async function rescan() {

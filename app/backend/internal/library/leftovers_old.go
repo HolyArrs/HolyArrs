@@ -190,7 +190,7 @@ func untouched(f mediafiles.File) bool {
 
 // personLetGo says a person took the file off its episode by hand.
 func personLetGo(f mediafiles.File) bool {
-	return f.LeftoverReason != nil && (*f.LeftoverReason == "replaced_by_hand" || *f.LeftoverReason == "unmatched")
+	return f.LeftoverReason != nil && (*f.LeftoverReason == "replaced_by_hand" || *f.LeftoverReason == mediafiles.ReasonTakenOff)
 }
 
 func sameIDs(a, b []int64) bool {

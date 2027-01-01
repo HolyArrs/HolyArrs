@@ -204,10 +204,9 @@ func TestLeftoverRemovedEpisodeUnmatchDismiss(t *testing.T) {
 	if _, err := svc.Rescan(ctx, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	// The rescan links the note back to its empty episode; dismiss only
-	// matters while it stays a leftover.
-	if f := filled(t, s, id); !f["S01E01"] {
-		t.Fatal("the rescan did not link the note back")
+	// A file a person took off its episode stays off it.
+	if f := filled(t, s, id); f["S01E01"] {
+		t.Fatal("the rescan put the file back")
 	}
 	if err := svc.DismissLeftover(ctx, id, l.FileID, true); err != nil {
 		t.Fatal(err)

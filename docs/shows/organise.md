@@ -117,6 +117,8 @@ Show Alerts name the show and episodes, like "In the Library: Copper Valley S01E
 
 **Rescan folder** on a title's **Library** tab looks for new or moved files. Files that fill no episode, or are not the movie's file, show under **Leftover files**. **Match** one by hand, or choose **Leave alone**. Matching keeps the file where it is.
 
+For a file on the wrong episode, open the episode on the **Library** tab and choose **Take off this episode**. The file stays on disk and shows under **Leftover files**, where you can match it again. A rescan does not put it back. To swap two files, take both off first.
+
 ## If it does not work
 
 **The scan finds nothing in a folder that has shows.**

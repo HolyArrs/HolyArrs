@@ -611,6 +611,9 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		return 0, err
 	}
 	for _, f := range found {
+		if f.Reason == mediafiles.ReasonTakenOff {
+			continue // a person took it off its episodes: its name says nothing here
+		}
 		notes[strings.ToLower(f.Path)] = f.ID
 		oldNumbers[f.ID] = f.Reason == seasonsDiffer
 		// Its season is numbered another way: the numbers in its name
