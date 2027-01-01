@@ -4,31 +4,60 @@ import (
 	"path"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 var (
-	// notWholeShow is a word, in a clean name, that says the Release is not the
-	// show itself, beside those of releasename.HasExtraWord: a movie, an extra,
-	// or one part of it.
-	notWholeShow = regexp.MustCompile(` (?:movies|films?|ovas|oads|gekijou?ban|劇場版|ost|soundtrack|trailers?|teasers?|samples?|extras?|featurettes?|bonus|(?:seasons?|cours?|parts?|pt|half|vol(?:ume)?) ?\d*|(?:dis[ck]|cd) ?\d+) `)
-	// someEpisodes is a run of numbers or a number alone in brackets: "[01-06]",
-	// "(Episodes 1 to 6)", "[05]". It holds those, not the whole show.
-	someEpisodes = regexp.MustCompile(`(?i)[\[(\s]\d{1,4}(?:v\d)?\s*(?:[-–—~+&,/]|to|of)\s*\d{1,4}(?:v\d)?(?:END|FIN)?(?:[\])\s]|$)|[\[(]\s*\d{1,3}(?:v\d)?\s*[\])]`)
-	// oneVideoFile is a name with a video's ending: one file, not a pack.
-	oneVideoFile = regexp.MustCompile(`(?i)^\.(?:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g)$`)
+	// oneVideoFile is a name with a video's or a disc image's ending: one
+	// file, not a pack.
+	oneVideoFile = regexp.MustCompile(`(?i)^\.(?:mkv|mp4|m4v|avi|ts|m2ts|wmv|mov|webm|mpe?g|iso)$`)
 	packWords    = map[string]bool{"complete": true, "batch": true}
+	// splitTag is a tag written with a space, dot or hyphen inside, which the
+	// words of a clean name would take apart.
+	splitTag = regexp.MustCompile(`(?i)\b(?:blu[ .-]?ray|web[ .-]?(?:dl|rip)|(?:8|10)[ .-]?bit|[hx][ .]?26[45]|dts[ .-]?hd(?:[ .-]?ma)?|(?:aac|ac-?3|e-?ac-?3|ddp|dd\+|dts|flac|opus|truehd)[ .]?[1-7]\.[01]|[57]\.1|[26] ?ch|multi(?:ple)?[ .-]?sub(?:s|titles?)?|dual[ .-]?audio)\b`)
+	// subtitleMark says in Chinese which subtitles a file has.
+	subtitleMark = regexp.MustCompile(`^[简繁中日英內内嵌封外挂掛双雙语語字幕体體文]+$`)
+	checksum     = regexp.MustCompile(`^[0-9a-f]{8}$`)
+	// wholeWords may stand beside a show's name in the name of its whole pack,
+	// besides the tags releasename knows.
+	wholeWords = map[string]bool{"complete": true, "batch": true, "tv": true, "end": true, "fin": true, "sub": true, "subs": true,
+		"subbed": true, "subtitle": true, "subtitles": true, "multiple": true, "audio": true, "dub": true, "uncensored": true, "and": true, "mkv": true, "mp4": true}
+	// extraTags are bonus material: fine beside the show in a pack that says it
+	// holds more, and not the show on their own.
+	extraTags = map[string]bool{"extra": true, "extras": true, "bonus": true, "featurette": true, "featurettes": true}
+	plusExtra = regexp.MustCompile(`(?i)\+\s*(?:extras?|bonus|featurettes?)\b`)
 )
+
+// onlyWholeWords says none of the words beside the show's names tells of
+// anything but the whole show. A word or number not known here, in any script,
+// may name a movie, a season, an episode or another version.
+func onlyWholeWords(words []string, year int, extras bool) bool {
+	for _, w := range words {
+		switch {
+		case extraTags[w]:
+			if !extras {
+				return false
+			}
+		case w == "sample" || w == "trailer":
+			return false
+		case wholeWords[w] || reVersionTag.MatchString(w) || releasename.HasTag(w) || subtitleMark.MatchString(w) || checksum.MatchString(w) || year > 0 && w == strconv.Itoa(year):
+		default:
+			return false
+		}
+	}
+	return true
+}
 
 // wholeShow reads a name that gives no season and no episode as the whole of
 // a show in lib, when it is written as show packs are: a [group] in front
 // ("[Group] Show [1080p]"), a pack word in brackets ("Show (Complete)
 // (1080p)"), or both. p is the name as it stands, a movie's, and is what comes
 // back in any doubt: the name is not that of exactly one show, a movie in lib
-// has it too, its year is not the show's, or it says it is only a part of the
-// show or no video.
+// has it too, its year is not the show's, or it says anything that
+// onlyWholeWords does not know.
 func wholeShow(p releasename.Result, lib []TitleRef) releasename.Result {
 	if p.Kind.Value != "movie" || p.Show != nil || !namesVideo(p) || oneVideoFile.MatchString(path.Ext(p.Original)) {
 		return p
@@ -67,11 +96,25 @@ func wholeShow(p releasename.Result, lib []TitleRef) releasename.Result {
 			}
 		}
 	}
-	// What the name says beside the title, wherever it stands.
-	beside := strings.Replace(" "+releasename.CleanName(rest)+" ", " "+title+" ", "  ", 1)
 	if show == nil || p.Year.Value > 0 && p.Year.Value != show.Year ||
-		someEpisodes.MatchString(rest) || notWholeShow.MatchString(beside) || releasename.HasExtraWord(beside) ||
-		slices.ContainsFunc(lib, func(t TitleRef) bool { return t.Kind != "show" && t.Kind != "artist" && called(&t) != "" }) {
+		slices.ContainsFunc(lib, func(t TitleRef) bool {
+			// A movie of another year than the one the name gives is not meant.
+			return t.Kind != "show" && t.Kind != "artist" && (p.Year.Value == 0 || t.Year == 0 || t.Year == p.Year.Value) && called(&t) != ""
+		}) {
+		return p
+	}
+	// What the name says beside the show's names, wherever it stands.
+	said := splitTag.ReplaceAllString(strings.ReplaceAll(rest, "_", " "), " ")
+	if g := bare.Group.Value; g != "" && g != group {
+		said = strings.Replace(said, "-"+g, " ", 1) // "x264-GRP"
+	}
+	beside := " " + releasename.CleanName(said) + " "
+	for _, n := range append([]string{title}, show.Names()...) {
+		if c := releasename.CleanName(n); c != "" {
+			beside = strings.Replace(beside, " "+c+" ", "  ", 1)
+		}
+	}
+	if !onlyWholeWords(strings.Fields(beside), show.Year, pack || plusExtra.MatchString(rest)) {
 		return p
 	}
 	if i := slices.IndexFunc(show.Names(), func(n string) bool { return releasename.CleanName(n) == title }); i >= 0 {

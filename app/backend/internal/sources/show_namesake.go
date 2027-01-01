@@ -152,7 +152,7 @@ func (s *Searcher) namesakes(ctx context.Context, t mediafiles.TitleRef) func(f 
 			return doubt{}
 		}
 		if p.Show != nil && p.Show.NoSeason && !sameID {
-			film := releasename.Result{Title: p.Title} // as a movie would be named
+			film := releasename.Result{Title: p.Title, Year: p.Year} // as a movie would be named
 			if i := slices.IndexFunc(films, func(o mediafiles.TitleRef) bool { return fits(film, o) }); i >= 0 {
 				return doubt{"namesake", "the name gives no season or episode, so it may be the movie " + showLabel(films[i])}
 			}

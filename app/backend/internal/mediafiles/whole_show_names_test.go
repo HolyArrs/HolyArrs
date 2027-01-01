@@ -23,6 +23,14 @@ func TestParseForLibraryReadsAWholeShow(t *testing.T) {
 		{"[Lab Fansub] Dungeon no Naka no Hito [1080p Batch]", "Lab Fansub"},
 		{"[NH] Dungeon People (Dungeon no Naka no Hito) [1080p]", "NH"},
 		{"[NH] Dungeon People (2024) [1080p]", "NH"},
+		// Complete packs that carry extras too.
+		{"[G] Dungeon People (Complete) (1080p) [Extras]", "G"},
+		{"[G] Dungeon People (Complete) + Extras [BD 1080p]", "G"},
+		{"[G] Dungeon People [Batch] [1080p] [+Extras]", "G"},
+		{"[G] Dungeon People + Extras [BD 1080p]", "G"},
+		{"[G] Dungeon People [BD 1080p] + Bonus", "G"},
+		{"[NH] Dungeon People [1080p][简繁内嵌]", "NH"},
+		{"[NH] Dungeon People [BD 1080p HEVC FLAC 2.0][Dual-Audio][Multi-Subs][v2]", "NH"},
 	} {
 		p := ParseForLibrary(c.name, releasename.Hints{Show: true}, dungeonLib())
 		if p.Kind.Value != releasename.KindComplete || p.Show == nil || !p.Show.NoSeason || p.Group.Value != c.group || p.Original != c.name || p.Resolution.Value != 1080 {
@@ -60,7 +68,7 @@ func TestParseForLibraryKeepsOtherNamesAsTheyAre(t *testing.T) {
 		{"[NH] Dungeon People [1080p].mkv", dungeonLib()},
 		{"[NH] Dungeon People Extras [1080p]", dungeonLib()},
 		{"[NH] Dungeon People [Extras] [1080p]", dungeonLib()},
-		{"[NH] Dungeon People (Bonus) [BD 1080p]", dungeonLib()},
+		{"[NH] Dungeon People [1080p] [Bonus]", dungeonLib()},
 		{"[NH] Dungeon People Featurettes [1080p]", dungeonLib()},
 		{"[1080p] Dungeon People", dungeonLib()},
 		{"Dungeon People 1080p WEB-DL", dungeonLib()},
@@ -171,6 +179,39 @@ func TestWholeShowIsNeverAnAlbum(t *testing.T) {
 		p := ParseForLibrary(c.name, h, dungeonLib())
 		if taken := p.Kind.Value == releasename.KindComplete; taken != c.taken || !taken && !reflect.DeepEqual(p, releasename.Parse(c.name, h)) {
 			t.Errorf("%s: read as %s %q", c.name, p.Kind.Value, p.Title.Value)
+		}
+	}
+}
+
+// A word the reading does not know may name anything else, so the name is left
+// as it was.
+func TestWholeShowRefusesUnknownWords(t *testing.T) {
+	names := []string{"[喵萌奶茶] 葬送的芙莉莲 剧场版 / Dungeon People [1080p]"}
+	for _, beside := range []string{
+		"剧场版 [WEB 1080p x264]", "第二季 [1080p]", "第05集 [1080p]", "特典映像 [1080p]", "第1-12話 [1080p]", "総集編 [1080p]",
+		"実写版 [1080p]", "前編 [1080p]", "上巻 [1080p]", "극장판 [1080p]", "2기 [1080p]",
+		"[WEB 1080p x264] [Live Action]", "[WEB 1080p x264] [Recap]", "[1080p] [Preview]", "[1080p] [TV-2]", "[1080p] [Ep 5]", "[1080p] [1979]",
+		"[1080p] [Making Of]", "[1080p] [Creditless]", "[1080p] [NCOP1]", "[1080p] [Concert]", "[1080p] [Interview]", "[1080p] [Promo]",
+		"[1080p] [Deleted Scenes]", "[1080p] [Behind the Scenes]", "[1080p] [Bonuses]", "[1080p] [Shorts]", "[1080p] [Omake]",
+		"[1080p] [Picture Drama]", "[1080p] [Stage Play]", "[1080p] [SPs]", "[1080p] [Menus]", "[1080p] [Arc 2]", "[1080p] [Box 1]",
+		"[BD BOX 2] [1080p]", "[D1] [1080p]", "[BD1] [1080p]", "[Batch 2] [1080p]", "[1080p] [Manga]", "[Artbook] [1080p]",
+		"[1080p].exe", "[1080p].zip", "[1080p].iso", "[Trailer] (Complete) [1080p]", "(Complete) [1080p] [Sample]",
+	} {
+		names = append(names, "[GRP] Dungeon People "+beside)
+	}
+	for _, name := range names {
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, dungeonLib()); p.Kind.Value == releasename.KindComplete {
+			t.Errorf("%s: read as the whole of %q", name, p.Title.Value)
+		}
+	}
+}
+
+// The year in a name settles which of a show and a movie of one name it is.
+func TestWholeShowOfTheYearInTheName(t *testing.T) {
+	lib := []TitleRef{{ID: 1, Name: "Fargo", Year: 2014, Kind: "show"}, {ID: 2, Name: "Fargo", Year: 1996, Kind: "movie"}}
+	for name, taken := range map[string]bool{"[G] Fargo (2014) [1080p]": true, "[G] Fargo (1996) [1080p]": false, "[G] Fargo [1080p]": false} {
+		if p := ParseForLibrary(name, releasename.Hints{Show: true}, lib); (p.Kind.Value == releasename.KindComplete) != taken {
+			t.Errorf("%s: read as %s", name, p.Kind.Value)
 		}
 	}
 }
