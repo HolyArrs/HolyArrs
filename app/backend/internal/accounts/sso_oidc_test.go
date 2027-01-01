@@ -35,20 +35,22 @@ type fakeOIDC struct {
 	expiry  time.Time
 	// B4 knobs: name in the ID token (nil = "Synthetic User"), iss override,
 	// the userinfo answer's sub and name, and a token-endpoint error code.
-	name       *string
-	iss        string
-	infoSub    string
-	infoName   string
-	tokenErr   string
-	authTime   *time.Time     // auth_time in the ID token; nil leaves it out
-	groups     any            // groups claim in the ID token; nil leaves it out
-	infoGroups any            // groups claim in the userinfo answer
-	email      string         // email claim in the ID token; "" leaves it out
-	verified   any            // email_verified in the ID token; nil leaves it out
-	infoClaims map[string]any // more claims in the userinfo answer
-	infoAsked  int            // how often userinfo was asked
-	infoHangs  bool           // userinfo never answers
-	discIss    string         // issuer in the discovery document; "" = server URL
+	name         *string
+	iss          string
+	infoSub      string
+	infoName     string
+	tokenErr     string
+	authTime     *time.Time       // auth_time in the ID token; nil leaves it out
+	groups       any              // groups claim in the ID token; nil leaves it out
+	infoGroups   any              // groups claim in the userinfo answer
+	email        string           // email claim in the ID token; "" leaves it out
+	verified     any              // email_verified in the ID token; nil leaves it out
+	infoClaims   map[string]any   // more claims in the userinfo answer
+	infoAsked    int              // how often userinfo was asked
+	infoHangs    bool             // userinfo never answers
+	picture      string           // picture claim in the ID token; "" leaves it out
+	servePicture http.HandlerFunc // answers /me.png
+	discIss      string           // issuer in the discovery document; "" = server URL
 }
 
 func newFakeOIDC(t *testing.T) *fakeOIDC {
@@ -61,6 +63,12 @@ func newFakeOIDC(t *testing.T) *fakeOIDC {
 	mux.HandleFunc("/token", f.token)
 	mux.HandleFunc("/keys", f.keys)
 	mux.HandleFunc("/userinfo", f.userinfo)
+	mux.HandleFunc("/me.png", func(w http.ResponseWriter, r *http.Request) {
+		f.mu.Lock()
+		serve := f.servePicture
+		f.mu.Unlock()
+		serve(w, r)
+	})
 	f.srv = httptest.NewServer(mux)
 	t.Cleanup(f.srv.Close)
 	return f
@@ -112,6 +120,7 @@ func (f *fakeOIDC) token(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	key, kid, nonce, subject, aud, azp, expiry := f.key, f.kid, f.nonce, f.subject, append([]string(nil), f.aud...), f.azp, f.expiry
 	name, iss, tokenErr, authTime, groups, email, verified := "Synthetic User", f.srv.URL, f.tokenErr, f.authTime, f.groups, f.email, f.verified
+	picture := f.picture
 	if f.name != nil {
 		name = *f.name
 	}
@@ -144,8 +153,9 @@ func (f *fakeOIDC) token(w http.ResponseWriter, r *http.Request) {
 		Groups  any              `json:"groups,omitempty"`
 		Email   string           `json:"email,omitempty"`
 		Valid   any              `json:"email_verified,omitempty"`
+		Picture string           `json:"picture,omitempty"`
 	}{Issuer: iss, Subject: subject, Expiry: jwt.NewNumericDate(expiry), Issued: jwt.NewNumericDate(time.Now()),
-		Nonce: nonce, Name: name, AZP: azp, Aud: aud, Groups: groups, Email: email, Valid: verified}
+		Nonce: nonce, Name: name, AZP: azp, Aud: aud, Groups: groups, Email: email, Valid: verified, Picture: picture}
 	if authTime != nil {
 		claims.Auth = jwt.NewNumericDate(*authTime)
 	}

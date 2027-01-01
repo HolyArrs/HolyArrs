@@ -167,6 +167,7 @@
 		try {
 			await session.oidcLinkFinish();
 			toasts.push(t('accounts.security.ssoLinked'), 'ok');
+			await session.load(); // the provider may have sent a picture
 			await loadLinks();
 			await goto(to('/settings/account'), { replace: true });
 		} catch (err) {
