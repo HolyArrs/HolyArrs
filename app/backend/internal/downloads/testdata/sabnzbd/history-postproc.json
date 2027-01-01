@@ -1,0 +1,10 @@
+{"history":{"noofslots":8,"last_history_update":7,"slots":[
+	{"nzo_id":"aborted","name":"Aborted.Job","category":"movies","status":"Queued","bytes":0,"fail_message":"Aborted, cannot be completed - https://sabnzbd.org/not-complete","action_line":"","stage_log":[{"name":"Download","actions":["Aborted, cannot be completed - https://sabnzbd.org/not-complete"]}]},
+	{"nzo_id":"translated","name":"Translated.Job","category":"movies","status":"Queued","bytes":0,"fail_message":"Abgebrochen, kann nicht fertiggestellt werden - https://sabnzbd.org/not-complete","action_line":""},
+	{"nzo_id":"encrypted","name":"Encrypted.Job","category":"movies","status":"Queued","bytes":5000,"fail_message":"Aborted, encryption detected http://indexer.example/get?apikey=SECRET","action_line":""},
+	{"nzo_id":"waiting","name":"Waiting.Job","category":"movies","status":"Queued","bytes":5000,"fail_message":"","action_line":""},
+	{"nzo_id":"empty","name":"Empty.Job","category":"movies","status":"Queued","bytes":0},
+	{"nzo_id":"verifying","name":"Verifying.Job","category":"movies","status":"Verifying","bytes":5000,"fail_message":"","action_line":"Verifying: 15/36"},
+	{"nzo_id":"repairing","name":"Repairing.Job","category":"movies","status":"Repairing","bytes":5000,"fail_message":"Repairing failed, more blocks needed","action_line":"Repair: 10%"},
+	{"nzo_id":"extracting","name":"Extracting.Job","category":"movies","status":"Extracting","bytes":5000,"action_line":"Unpacking: 03/12"}
+]}}

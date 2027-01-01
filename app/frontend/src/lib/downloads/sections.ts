@@ -101,7 +101,7 @@ export function historyStatus(r: DownloadRow, im: ImportRecord | undefined): { t
 	const s = stageOf(r);
 	// A client item has no import, so its word is the client's own state.
 	if (r.client_item) {
-		const why = s === 'failed' ? r.text?.trim() : '';
+		const why = s === 'failed' ? r.text?.trim() || statusDetail(r, im) : '';
 		return { text: why ? t('downloads.fact.colon', { word: statusWord(r), why }) : statusWord(r), bad: s === 'failed' };
 	}
 	if (s === 'failed' || didFail(r)) {

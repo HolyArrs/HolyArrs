@@ -78,6 +78,8 @@ export default defineConfig({
 		{ name: 'downloaders', testMatch: '**/downloads/downloaders.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['sources'] },
 		// Downloads screen and Needs a decision: live progress, Remove with its choices, the badge, phone width and accessibility.
 		{ name: 'downloads', testMatch: '**/downloads/downloads.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['downloaders'] },
+		// SABnzbd's steps after the download: one it gave up on sits under Problems, the others say what SABnzbd is doing.
+		{ name: 'sabnzbdsteps', testMatch: '**/downloads/sabnzbd-steps.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Organise: import an existing library, rename, delete, naming settings; phone width, accessibility, members see none of it.
 		// Watched by anyone: the owner's Library filter.
 		{ name: 'librarysort', testMatch: '**/mediafiles/library-sort.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

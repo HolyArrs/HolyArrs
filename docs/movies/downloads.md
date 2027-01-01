@@ -21,8 +21,8 @@ You should see each movie with its release, progress, speed, time left and Downl
 | Waiting > Paused | Paused in the Downloader, or the row says "The Downloader can't use the files" (most often a share that mounted late). Once the share is there, use **Check again** on the row, or recheck it in the Downloader. After about 3 days the health check turns red. |
 | In progress > Downloading | Taking in data, or stalled while it keeps trying. |
 | In progress > Checking | Checking its data on disk, or moving to a new folder. |
-| In progress > Importing | Done. Being checked and moved into your Library. |
-| Problems > Failed | Failed, removed outside HolyArrs, or the files did not match. |
+| In progress > Importing | Done. Being checked and moved into your Library. **Processing** means SABnzbd still works on it: waiting its turn, verifying, repairing or unpacking. |
+| Problems > Failed | Failed, removed outside HolyArrs, or the files did not match. A job SABnzbd gave up on shows here at once. HolyArrs searches again when SABnzbd has finished with it. |
 | Problems > Review | HolyArrs could not finish and needs you to choose. |
 | Problems | Failed and Review rows together. |
 | Done | Finished: in your Library, or still being shared. |

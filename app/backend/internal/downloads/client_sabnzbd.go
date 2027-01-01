@@ -28,6 +28,10 @@ var errSabNo = errors.New("sabnzbd said no")
 // errNoMode means the address has no such API call; SAB-like apps lack some.
 var errNoMode = errors.New("no API at this address")
 
+// sabIncompleteHelp is the help page SABnzbd names when articles are missing,
+// the same in every language it speaks. It only picks the words of a failure.
+const sabIncompleteHelp = "sabnzbd.org/not-complete"
+
 var trailLink = regexp.MustCompile(`\s+-\s+https?://\S+$`)
 
 // Sabnzbd is a Client for the SABnzbd HTTP API.
@@ -500,8 +504,27 @@ func (x sabHistorySlot) job() Job {
 		}
 	default:
 		j.State, j.Progress = StateDownloading, 1
+		if x.Status == "Queued" {
+			j.Step = x.queuedStep()
+		}
 	}
 	return j
+}
+
+// queuedStep is what Queued means in the finished list: waiting to be
+// processed, or already given up on when it has a fail message. SABnzbd skips
+// every step of such a job and calls it Failed once its turn comes. In a
+// running step a fail message is not final: SABnzbd may fetch repair files and
+// clear it. The job's state stays as it is, so nothing is removed or searched
+// again before SABnzbd is done with it.
+func (x sabHistorySlot) queuedStep() string {
+	switch {
+	case strings.TrimSpace(x.FailMessage) == "":
+		return hintWaiting
+	case strings.Contains(x.FailMessage, sabIncompleteHelp):
+		return hintIncomplete
+	}
+	return hintClientFailed
 }
 
 func (x sabHistorySlot) failReason() string {
