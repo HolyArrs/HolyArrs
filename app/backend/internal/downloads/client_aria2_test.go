@@ -168,6 +168,30 @@ func TestAria2MagnetAdd(t *testing.T) {
 	}
 }
 
+// The Source's seed goal goes with the add, so aria2 seeds that long.
+func TestAria2AddSendsSeedGoal(t *testing.T) {
+	ratio, minutes := 2.5, 4320
+	for _, c := range []struct {
+		name            string
+		goal            *domain.SeedGoal
+		ratio, seedTime any
+	}{
+		{"no goal", nil, nil, nil},
+		{"ratio", &domain.SeedGoal{Ratio: &ratio}, "2.5", "525600"},
+		{"time", &domain.SeedGoal{Minutes: &minutes}, "0", "4320"},
+		{"both", &domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}, "2.5", "4320"},
+	} {
+		f := &fakeAria2{}
+		e := NewAria2(startAria2(t, f), "", nil)
+		if _, err := e.Add(context.Background(), AddRequest{URL: "magnet:?xt=urn:btih:" + a2Other, Category: "movies", SeedGoal: c.goal}); err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if o := f.adds[0].opts; o["seed-ratio"] != c.ratio || o["seed-time"] != c.seedTime {
+			t.Errorf("%s: sent %v", c.name, o)
+		}
+	}
+}
+
 // aria2 copies its global options onto every job it takes, so its own --pause or
 // --pause-metadata would leave a grab, or the content job a magnet hands over to,
 // paused with nobody to start it. HolyArrs asks for them started.

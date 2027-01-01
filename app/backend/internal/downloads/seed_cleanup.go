@@ -19,7 +19,7 @@ import (
 // Downloader once seeding is done, when the Downloader is set to do that (off
 // by default). Seeding is done when the client stopped the torrent itself, or
 // when the Downloader's ratio or time goal is met (qBittorrent and rTorrent).
-// An Indexer's goal is waited for on Transmission and Deluge too.
+// An Indexer's goal is waited for on Transmission, Deluge and aria2 too.
 // The download files go too only when asked and only when that is safe.
 
 var (
@@ -43,8 +43,21 @@ var seedGoalAdapters = map[string]bool{"qbittorrent": true, "rtorrent": true}
 
 // indexerGoalAdapters report them too, but are only held to an Indexer's goal,
 // which they also get when the torrent is sent. A Downloader's own goal is
-// refused for them.
-var indexerGoalAdapters = map[string]bool{"transmission": true, "deluge": true}
+// refused for them. aria2 reports a ratio but no seeding time.
+var indexerGoalAdapters = map[string]bool{"transmission": true, "deluge": true, "aria2": true}
+
+// holdsToGoal says whether j is held to the Indexer's goal g; plugin says a
+// plugin serves its Downloader.
+func holdsToGoal(plugin bool, adapter string, g domain.SeedGoal, j Job) bool {
+	// aria2 cannot say a seed time was met. It got the goal with the torrent,
+	// so its stop decides. A ratio it always knows, 0 too.
+	if adapter == "aria2" {
+		return g.Minutes == nil
+	}
+	// A plugin that reports neither number cannot be held to the goal, so its
+	// stop decides. The built-in apps report 0 for nothing seeded yet.
+	return !(plugin && j.Ratio <= 0 && j.SeedingTime <= 0)
+}
 
 // applySeeding checks c and stores it on d.
 func applySeeding(c SeedingChoice, d *domain.Downloader) error {
@@ -145,9 +158,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			if sg != nil {
 				g = *sg
 			}
-			// A plugin that reports neither number cannot be held to the goal, so
-			// its stop decides. The built-in apps report 0 for nothing seeded yet.
-			indexer := sg != nil && !(m.pluginServed(dr) && j.Ratio <= 0 && j.SeedingTime <= 0)
+			indexer := sg != nil && holdsToGoal(m.pluginServed(dr), dr.Adapter, *sg, j)
 			// No goal anywhere: a paused qBittorrent torrent is done only
 			// once it hit a share limit, so a pause by hand keeps it.
 			if !hasSeedGoal(dr, g, indexer) && dr.Adapter == "qbittorrent" && clientStopped(dr.Adapter, j) {
@@ -161,7 +172,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 			}
 			if why := seedingDoneGoal(dr, g, indexer, j); why != "" {
 				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
-			} else if indexerGoalAdapters[dr.Adapter] && hasSeedGoal(dr, g, indexer) && clientStopped(dr.Adapter, j) {
+			} else if sg != nil && hasSeedGoal(dr, g, indexer) && clientStopped(dr.Adapter, j) {
 				m.saySeedGoalWaits(ctx, dr, d)
 			}
 		}
@@ -170,7 +181,11 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 
 // saySeedGoalWaits says once in History why a stopped torrent is still there.
 func (m *Manager) saySeedGoalWaits(ctx context.Context, dr domain.Downloader, d domain.Download) {
-	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
+	next := "Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
+	if dr.Adapter == "aria2" {
+		next = "aria2 cannot resume it, so remove it by hand"
+	}
+	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. " + next
 	last, err := m.Store.LastDownloadEvent(ctx, d.ID, "download_seed_goal")
 	if err != nil || strings.Contains(last, `"seed_waits"`) {
 		return
