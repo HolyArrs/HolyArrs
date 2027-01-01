@@ -51,7 +51,7 @@ const startupGrace = 15 * time.Minute
 
 // Failures without any connection stop counting at unreachedMost, so an outage
 // on this side does not leave a long wait behind, neither now nor at the
-// Source's next failure. A call that was never made does not count.
+// Source's next failure.
 func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail string, wait time.Duration, cause error) (n int, until time.Time, paused bool, err error) {
 	var failures sql.NullString
 	err = tx.QueryRowContext(ctx, `SELECT json_extract(extra, '$.failures') FROM sources WHERE id = ? AND state != 'disabled'`, sourceID).Scan(&failures)
@@ -60,7 +60,7 @@ func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail
 	}
 	n, _ = strconv.Atoi(failures.String)
 	down := unreached(cause)
-	if n == 0 || !notAsked(cause) && (!down || n < unreachedMost) {
+	if !down || n < unreachedMost {
 		n++
 	}
 	if time.Since(startedAt) < startupGrace {
@@ -70,7 +70,7 @@ func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail
 		n = 1
 	}
 	step := n
-	if down || notAsked(cause) {
+	if down {
 		step = min(n, unreachedMost)
 	}
 	until = time.Now().UTC().Add(max(wait, Backoff(step)))

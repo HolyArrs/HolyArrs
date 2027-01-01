@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasepolicy"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -707,13 +708,15 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
 	}
-	if NoCard(cause) {
+	// A call HolyArrs held back itself, right after others to the same
+	// address failed, says nothing new about the Source.
+	if NoCard(cause) || errors.Is(cause, outbound.ErrSuppressed) {
 		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error
 		n, until, paused, err = pauseSourceTx(tx, ctx, src.ID, kind, detail, wait, cause)
-		if err == nil && paused && !notAsked(cause) {
+		if err == nil && paused {
 			err = setCauseTx(tx, ctx, src.ID, string(CauseOf(cause)))
 		}
 		return err
@@ -732,8 +735,7 @@ func (s *Searcher) pause(ctx context.Context, src domain.Source, cause error) {
 	}
 	// Tried every few minutes for as long as an outage lasts: History has the
 	// pauses that led here and needs no line for each further try.
-	same := notAsked(cause) || unreached(cause) && src.Extra["cause"] == string(CauseOf(cause))
-	if same && before >= unreachedMost {
+	if before >= unreachedMost && unreached(cause) && src.Extra["cause"] == string(CauseOf(cause)) {
 		return
 	}
 	why := kind

@@ -50,13 +50,6 @@ func unreached(err error) bool {
 	return errors.As(err, &op) && (op.Op == "dial" || op.Op == "proxyconnect" || op.Op == "socks connect")
 }
 
-// notAsked says whether HolyArrs held a call back itself, right after others
-// to the same address had failed. It says nothing new about the Source.
-func notAsked(err error) bool {
-	var se *Error
-	return errors.As(err, &se) && errors.Is(se.cause, outbound.ErrSuppressed)
-}
-
 // retryAfter reads a Retry-After header, in seconds or as a date, capped at a
 // day; 0 when it is missing, odd or already past.
 func retryAfter(v string, now time.Time) time.Duration {
