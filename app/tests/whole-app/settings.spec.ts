@@ -137,6 +137,17 @@ test('the minimal look is saved in this browser, lasts a reload, and Full brings
 	await expect(page.getByTestId('wall-off-minimal')).toHaveCount(0);
 });
 
+test('typing from a settings page goes on in the Settings home search, also before it shows', async () => {
+	for (const delay of [20, 250]) {
+		await page.goto('/settings/downloaders');
+		await page.getByTestId('search-box').click();
+		await page.keyboard.type('folder', { delay });
+		await expect(page).toHaveURL(/\/settings$/);
+		await expect(page.locator('#settings-find')).toBeFocused();
+		await expect(page.locator('#settings-find')).toHaveValue('folder');
+	}
+});
+
 test('search by another word, and the keyboard reaches the result', async () => {
 	await page.goto('/settings');
 	const box = page.getByTestId('search-box');
