@@ -1,6 +1,10 @@
 package mediafiles
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
+)
 
 // A show that follows another source counts episodes its own way: a
 // translated name is used only for the episode that is surely the same one.
@@ -11,49 +15,49 @@ func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
 	EpisodeNamer = func(string, int, string) map[int]string {
 		return map[int]string{4: "Niagara FR", 5: "La Mafia", 6: "L'amant"}
 	}
-	EpisodeDater = func(tmdbID string, season int, _ string) []DatedName {
+	EpisodeDater = func(tmdbID string, season int, _ string) []metadata.SeasonName {
 		switch {
 		case tmdbID == "1" && season == 6:
-			return []DatedName{
-				{"2009-10-08", "Niagara", "Niagara FR", 0},
-				{"2009-10-15", "Mafia", "La Mafia", 0},
-				{"2009-10-22", "The Lover", "L'amant", 0},
-				{"2009-10-29", "Koi Pond", "", 0},
-				{"2009-11-05", "Double Date", "Rendez-vous", 0},
-				{"2009-11-05", "Murder", "Meurtre", 0},
-				{"", "Undated", "Sans date", 0},
-				{"2009-11-12", "Finale", "La fin", 0},
-				{"2009-11-12", "Finale", "Le final", 0},
-				{"2009-11-19", "Episode 7", "Septieme", 0},
-				{"2009-11-19", "Episode 8", "Huitieme", 0},
-				{"2009-11-26", "Chapter 3", "Troisieme", 0},
-				{"2009-12-03", "The 9-8", "Le neuf-huit", 0},
-				{"2009-12-10", "99", "Quatre-vingt-dix-neuf", 0},
-				{"2009-12-17", "15", "Quinze", 0},
-				{"2010-01-07", "The Delivery (1)", "La naissance (1)", 0},
-				{"2010-01-07", "The Delivery (2)", "La naissance (2)", 0},
-				{"2010-01-14", "Last Day, Part 1", "Le dernier jour, partie 1", 0},
-				{"2010-01-21", "Sicko (1)", "Le malade", 0},
-				{"2010-01-28", "St. Patrick's Day", "", 0},
-				{"2010-02-04", "Twice", "Deux fois", 0},
-				{"2010-02-11", "Twice", "Deux fois encore", 0},
-				{"2010-02-18", "Episode 20", "Vingt", 0},
-				{"2010-02-25", "7", "Sept", 0},
-				{"2010-03-04", "Happy Hour", "Apero, 1re partie", 0},
-				{"2010-03-11", "Secretary's Day", "La secretaire, premiere partie", 0},
-				{"2010-03-12", "Scott's Tots", "Les petits II", 0},
-				{"2010-03-13", "The Banker", "銀行 前編", 0},
-				{"2010-03-14", "The Merger", "La fusion", 0},
-				{"2010-03-18", "The Trial", "Le proces", 0},
-				{"2010-03-19", "The Trial (2)", "Le verdict", 0},
-				{"2010-03-25", "Body Language (1)", "Le corps", 0},
-				{"2010-04-01", "Body Language II", "Le corps encore", 0},
-				{"2010-04-08", "Pilot", "Le pilote", 3},
-				{"2010-04-15", "Twin", "Jumeau", 4},
-				{"2010-04-15", "Other Twin", "Autre jumeau", 5},
+			return []metadata.SeasonName{
+				{AirDay: "2009-10-08", English: "Niagara", Name: "Niagara FR", Number: 0},
+				{AirDay: "2009-10-15", English: "Mafia", Name: "La Mafia", Number: 0},
+				{AirDay: "2009-10-22", English: "The Lover", Name: "L'amant", Number: 0},
+				{AirDay: "2009-10-29", English: "Koi Pond", Name: "", Number: 0},
+				{AirDay: "2009-11-05", English: "Double Date", Name: "Rendez-vous", Number: 0},
+				{AirDay: "2009-11-05", English: "Murder", Name: "Meurtre", Number: 0},
+				{AirDay: "", English: "Undated", Name: "Sans date", Number: 0},
+				{AirDay: "2009-11-12", English: "Finale", Name: "La fin", Number: 0},
+				{AirDay: "2009-11-12", English: "Finale", Name: "Le final", Number: 0},
+				{AirDay: "2009-11-19", English: "Episode 7", Name: "Septieme", Number: 0},
+				{AirDay: "2009-11-19", English: "Episode 8", Name: "Huitieme", Number: 0},
+				{AirDay: "2009-11-26", English: "Chapter 3", Name: "Troisieme", Number: 0},
+				{AirDay: "2009-12-03", English: "The 9-8", Name: "Le neuf-huit", Number: 0},
+				{AirDay: "2009-12-10", English: "99", Name: "Quatre-vingt-dix-neuf", Number: 0},
+				{AirDay: "2009-12-17", English: "15", Name: "Quinze", Number: 0},
+				{AirDay: "2010-01-07", English: "The Delivery (1)", Name: "La naissance (1)", Number: 0},
+				{AirDay: "2010-01-07", English: "The Delivery (2)", Name: "La naissance (2)", Number: 0},
+				{AirDay: "2010-01-14", English: "Last Day, Part 1", Name: "Le dernier jour, partie 1", Number: 0},
+				{AirDay: "2010-01-21", English: "Sicko (1)", Name: "Le malade", Number: 0},
+				{AirDay: "2010-01-28", English: "St. Patrick's Day", Name: "", Number: 0},
+				{AirDay: "2010-02-04", English: "Twice", Name: "Deux fois", Number: 0},
+				{AirDay: "2010-02-11", English: "Twice", Name: "Deux fois encore", Number: 0},
+				{AirDay: "2010-02-18", English: "Episode 20", Name: "Vingt", Number: 0},
+				{AirDay: "2010-02-25", English: "7", Name: "Sept", Number: 0},
+				{AirDay: "2010-03-04", English: "Happy Hour", Name: "Apero, 1re partie", Number: 0},
+				{AirDay: "2010-03-11", English: "Secretary's Day", Name: "La secretaire, premiere partie", Number: 0},
+				{AirDay: "2010-03-12", English: "Scott's Tots", Name: "Les petits II", Number: 0},
+				{AirDay: "2010-03-13", English: "The Banker", Name: "銀行 前編", Number: 0},
+				{AirDay: "2010-03-14", English: "The Merger", Name: "La fusion", Number: 0},
+				{AirDay: "2010-03-18", English: "The Trial", Name: "Le proces", Number: 0},
+				{AirDay: "2010-03-19", English: "The Trial (2)", Name: "Le verdict", Number: 0},
+				{AirDay: "2010-03-25", English: "Body Language (1)", Name: "Le corps", Number: 0},
+				{AirDay: "2010-04-01", English: "Body Language II", Name: "Le corps encore", Number: 0},
+				{AirDay: "2010-04-08", English: "Pilot", Name: "Le pilote", Number: 3},
+				{AirDay: "2010-04-15", English: "Twin", Name: "Jumeau", Number: 4},
+				{AirDay: "2010-04-15", English: "Other Twin", Name: "Autre jumeau", Number: 5},
 			}
 		case tmdbID == "1" && season == 0:
-			return []DatedName{{"2008-07-10", "Kevin's Loan", "Le pret de Kevin", 0}}
+			return []metadata.SeasonName{{AirDay: "2008-07-10", English: "Kevin's Loan", Name: "Le pret de Kevin", Number: 0}}
 		}
 		return nil
 	}
@@ -124,7 +128,7 @@ func TestNamingLanguageEpisodesOtherSource(t *testing.T) {
 // A possessive written with or without its last "s" is one name, with a part
 // number too.
 func TestSameEpisodeNamePossessive(t *testing.T) {
-	season := []DatedName{{AirDay: "2003-10-09", English: "The One with Ross's Tan", Name: "Celui qui bronzait", Number: 9}}
+	season := []metadata.SeasonName{{AirDay: "2003-10-09", English: "The One with Ross's Tan", Name: "Celui qui bronzait", Number: 9}}
 	for _, ours := range []string{"The One with Ross' Tan", "The One with Ross’s Tan", "THE ONE WITH ROSS'S TAN", "The One with Ross' Tan (1)"} {
 		f := EpisodeFacts{Episodes: []int{3}, AirDays: []string{"2003-10-09"}, Titles: []string{ours}}
 		if got := sameEpisodeName(season, f, 0); got != "Celui qui bronzait" {

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // Episode orders a show can follow (titles.episode_order).
@@ -118,15 +119,8 @@ func episodeTitles(ts []string) string {
 // number (only episodes it has a name for); set once at start.
 var EpisodeNamer func(tmdbID string, season int, lang string) map[int]string
 
-// DatedName is an episode of a TMDB season: its air day, its English name,
-// its name in an app language ("" when it has none) and its number.
-type DatedName struct {
-	AirDay, English, Name string
-	Number                int
-}
-
 // EpisodeDater gives a TMDB season's episodes; set once at start.
-var EpisodeDater func(tmdbID string, season int, lang string) []DatedName
+var EpisodeDater func(tmdbID string, season int, lang string) []metadata.SeasonName
 
 // episodesInLanguage swaps the episode names for their names in s's title
 // language, where it has them. Only aired order: the other orders number
@@ -179,14 +173,14 @@ var rePossessive = regexp.MustCompile(`(?i)(s['’])s\b`)
 // and the name must say more than a count. Without one, the names may differ
 // in a part number or the air days by one. A name TMDB does not have at all
 // goes to the episode of the same number, when it is the only one that day.
-func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
+func sameEpisodeName(season []metadata.SeasonName, f EpisodeFacts, i int) string {
 	if i >= len(f.AirDays) || i >= len(f.Episodes) || f.AirDays[i] == "" || releasename.CountsOnly(f.Titles[i], f.Episodes[i]) {
 		return ""
 	}
 	one := func(name string) string { return rePossessive.ReplaceAllString(name, "$1") }
 	title := one(f.Titles[i])
 	want := releasename.CleanName(title)
-	var named []DatedName
+	var named []metadata.SeasonName
 	found, n := "", 0
 	for _, e := range season {
 		if releasename.CleanName(one(e.English)) != want {
@@ -212,7 +206,7 @@ func sameEpisodeName(season []DatedName, f EpisodeFacts, i int) string {
 	if ours.Base == "" || releasename.CountsOnly(ours.Base, f.Episodes[i]) {
 		return ""
 	}
-	var day []DatedName
+	var day []metadata.SeasonName
 	that, all, part := 0, 0, 0
 	for _, e := range season {
 		if e.AirDay == f.AirDays[i] {
