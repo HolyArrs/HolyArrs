@@ -59,6 +59,10 @@ var siteTags = setOf("rarbg", "eztv", "ettv", "tgx", "yts")
 
 var videoExt = map[string]bool{"mkv": true, "mp4": true, "avi": true, "m4v": true, "wmv": true, "mov": true, "webm": true, "mpg": true, "mpeg": true, "divx": true, "strm": true}
 
+// reEndNumber is a running number at the end. Right after it "DIVX" is the
+// file's extension in any case: "[G] Show - 05.DIVX".
+var reEndNumber = regexp.MustCompile(`[\s_]-[\s_]+\d{2,3}(?:v\d)?$`)
+
 // isVideoExt says ext is a video file's extension. "DivX" ends release names
 // as the codec ("DVDRip.DivX"), so only a lower-case "divx" is one.
 func isVideoExt(ext string) bool {
@@ -340,7 +344,7 @@ func Parse(name string, h Hints) Result {
 			// "x.mkv.ts" and a lower-case "x.ts" file (#1615): the ".ts" is an
 			// extension, not telesync; scene names write telesync as "TS".
 			tsOver = true
-		case isVideoExt(s[i+1:]):
+		case isVideoExt(s[i+1:]), ext == "divx" && reEndNumber.MatchString(s[:i]):
 			h.divxFile = h.divxFile || ext == "divx"
 			if sawExe {
 				flags["double_extension"] = true

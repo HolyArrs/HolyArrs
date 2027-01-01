@@ -1,6 +1,8 @@
 package importer
 
 import (
+	"context"
+	"database/sql"
 	"path/filepath"
 	"testing"
 
@@ -35,5 +37,25 @@ func TestPlanDivxRunningNumber(t *testing.T) {
 		if s.Method != "hardlink" || filepath.Ext(s.TargetPath) != ".divx" {
 			t.Errorf("%s: %s %v %q", name, s.Method, s.Why, s.TargetPath)
 		}
+	}
+}
+
+// Import by hand guesses the episode of such a file too.
+func TestByHandDivxRunningNumber(t *testing.T) {
+	w := showSetup(t, nil)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET numbers = json_set(numbers, '$.absolute', json_extract(numbers, '$.episode'))")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	loose := t.TempDir()
+	write(t, filepath.Join(loose, "[G] Copper Valley - 02.DIVX"), 2048)
+	sc, err := (&Importer{Store: w.s, SavePath: loose}).ScanByHand(context.Background(), loose)
+	if err != nil || len(sc.Files) != 1 {
+		t.Fatalf("scan %+v %v", sc, err)
+	}
+	if g := sc.Files[0].Guess; g.SlotID != w.slots[2] {
+		t.Fatalf("guess %+v", g)
 	}
 }

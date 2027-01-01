@@ -47,3 +47,19 @@ func TestParseDivxCodecStays(t *testing.T) {
 		t.Errorf("DivX.TS: source %q, codec %q", r.Source.Value, r.Codec.Value)
 	}
 }
+
+// Right after a running number it is the extension in any case. A year keeps
+// its meaning: "2004.DivX" is the year and the codec.
+func TestParseDivxAfterRunningNumber(t *testing.T) {
+	for name, want := range map[string]int{"[G] Mashle - 05.DIVX": 5, "[G]_Mashle_-_05v2.DivX": 5, "Mashle - 105.DIVX": 105} {
+		r := Parse(name, Hints{Show: true})
+		if r.Show == nil || len(r.Show.Absolute) != 1 || r.Show.Absolute[0] != want || r.Title.Value != "Mashle" || r.Codec.Value != "divx" {
+			t.Errorf("%s: title %q, codec %q, show %+v", name, r.Title.Value, r.Codec.Value, r.Show)
+		}
+	}
+	for _, name := range []string{"Copper.Valley.2004.DivX", "Copper Valley 2004.DivX", "Copper Valley - 2004.DIVX"} {
+		if r := Parse(name, Hints{}); r.Title.Value != "Copper Valley" || r.Year.Value != 2004 || r.IsShow() {
+			t.Errorf("%s: title %q, year %d, show %v", name, r.Title.Value, r.Year.Value, r.IsShow())
+		}
+	}
+}
