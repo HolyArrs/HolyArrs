@@ -1390,3 +1390,50 @@ func TestAnimeShowAskGoesToTheAnimeFolder(t *testing.T) {
 		t.Fatalf("a movie folder for anime shows: %v", err)
 	}
 }
+
+// Approving an old no is stopped only by an open ask for the same show: any
+// real id the two share. An id one of them lacks, or a TMDB id copied from the
+// TVDB one, matches nothing.
+func TestApprovingAnOldNoForAShow(t *testing.T) {
+	for _, c := range []struct {
+		name         string
+		old, waiting map[string]string
+		blocked      bool
+	}{
+		{"another show, neither with a TMDB id", map[string]string{"tvdb": "300"}, map[string]string{"tvdb": "400"}, false},
+		{"no TMDB id, same TVDB id", map[string]string{"tvdb": "300"}, map[string]string{"tvdb": "300"}, true},
+		{"no TMDB id, same TVmaze id", map[string]string{"tvmaze": "7"}, map[string]string{"tvmaze": "7", "tvdb": "400"}, true},
+		{"same IMDb id", map[string]string{"tvdb": "300", "imdb": "tt0300"}, map[string]string{"tvmaze": "7", "imdb": "tt0300"}, true},
+		{"same TMDB id", map[string]string{"tmdb": "55", "tvdb": "300"}, map[string]string{"tmdb": "55"}, true},
+		{"the old one's TMDB id is copied", map[string]string{"tmdb": "300", "tvdb": "300"}, map[string]string{"tmdb": "300"}, false},
+		{"the open one's TMDB id is copied", map[string]string{"tmdb": "300"}, map[string]string{"tmdb": "300", "tvdb": "300"}, false},
+		{"copied TMDB id, same TVDB id", map[string]string{"tmdb": "300", "tvdb": "300"}, map[string]string{"tvdb": "300"}, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			r := showRig(t)
+			ctx := context.Background()
+			first, second := askShow(), askShow()
+			first.IDs, second.IDs = c.old, c.waiting
+			second.Name = "Second Show"
+			r.svc.Library.Shows = metadata.ShowSources{"tmdb": &fakeShows{shows: map[string]metadata.Show{"tmdb:1": first, "tmdb:2": second}}}
+			old, err := r.svc.AskShow(ctx, r.ana, "tmdb:1", nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := r.svc.TurnDown(ctx, old.Ask.ID, r.luis, ""); err != nil {
+				t.Fatal(err)
+			}
+			res, err := r.svc.AskShow(ctx, r.bo, "tmdb:2", nil)
+			if err != nil || res.Joined || res.Ask.ID == old.Ask.ID || res.Ask.Quality != old.Ask.Quality {
+				t.Fatalf("second ask %+v %v", res, err)
+			}
+			_, err = r.svc.Approve(ctx, old.Ask.ID, r.luis, ApproveOptions{})
+			switch {
+			case !c.blocked && err != nil:
+				t.Fatalf("approve old: %v", err)
+			case c.blocked && (!errors.Is(err, ErrAskedAgain) || !strings.Contains(err.Error(), "this show again")):
+				t.Fatalf("approve old: %v", err)
+			}
+		})
+	}
+}

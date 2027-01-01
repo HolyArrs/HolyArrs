@@ -643,7 +643,7 @@ func TestApprovingAnOldNoWhileSomeoneAskedAgain(t *testing.T) {
 	if _, err := r.svc.Ask(ctx, r.bo, "693134"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := r.svc.Approve(ctx, old.Ask.ID, r.luis, ApproveOptions{}); !errors.Is(err, ErrAskedAgain) {
+	if _, err := r.svc.Approve(ctx, old.Ask.ID, r.luis, ApproveOptions{}); !errors.Is(err, ErrAskedAgain) || !strings.Contains(err.Error(), "this movie again") {
 		t.Fatalf("approve old: %v", err)
 	}
 	if tid, _ := library.TitleByTMDB(ctx, r.st.Read(), "693134"); tid != 0 {

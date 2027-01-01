@@ -34,6 +34,15 @@ var (
 	ErrPerWeek    = errors.New("the weekly limit must be between 0 (no limit) and 1000")
 )
 
+// askedAgain is ErrAskedAgain naming the kind of ask.
+type askedAgain string
+
+func (k askedAgain) Error() string {
+	return "someone asked for this " + string(k) + " again; decide the open ask instead"
+}
+
+func (k askedAgain) Is(target error) bool { return target == ErrAskedAgain }
+
 // InLibraryError says the movie (or the asked-for seasons of a show) is
 // already in the Library, or on a media server whose library counts as
 // owned (Server).
