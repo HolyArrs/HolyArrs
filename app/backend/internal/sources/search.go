@@ -691,7 +691,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				return err
 			}
 		}
-		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedData(len(all), blocked), note))
+		s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchDone, reason, noted(refusedTraceData(all, ids, vs, blocked), note))
 		r.SetResult(result)
 	}
 	return nil
