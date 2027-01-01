@@ -57,6 +57,8 @@ func ofKind(src domain.Source, kind string) bool {
 		return handlesTV(src)
 	case "artist":
 		return handlesMusic(src)
+	case "book":
+		return handlesBooks(src)
 	}
 	return handlesMovies(src)
 }

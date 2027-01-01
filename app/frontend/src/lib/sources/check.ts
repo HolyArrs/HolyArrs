@@ -14,9 +14,9 @@ export interface SourceCheck {
 	health: SourceHealth;
 }
 
-export type CheckKind = 'movie' | 'show' | 'music';
+export type CheckKind = 'movie' | 'show' | 'music' | 'book';
 
-export const defaultQuery: Record<CheckKind, string> = { movie: 'The Matrix', show: 'Breaking Bad', music: 'Daft Punk' };
+export const defaultQuery: Record<CheckKind, string> = { movie: 'The Matrix', show: 'Breaking Bad', music: 'Daft Punk', book: 'The Salt Lantern' };
 
 export function checkWord(c: SourceCheck): string {
 	if (c.paused) return t('sources.check.paused');

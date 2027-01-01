@@ -12,11 +12,26 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+// bookReleaseSQL is true for a Release belonging to a book, also when its
+// matched_slot_ids is empty (a refused Release or one left after Change match).
+func bookReleaseSQL(alias string) string {
+	return "(coalesce(json_extract(" + alias + ".verdict, '$.book'), 0) != 0 OR " + mediafiles.BookSlotListSQL(alias+".matched_slot_ids") + ")"
+}
+
+// shownReleaseSQL hides book Releases while the books switch is off.
+func shownReleaseSQL(alias string) string {
+	if startup.FeatureOn(startup.Books) {
+		return "1 = 1"
+	}
+	return "NOT " + bookReleaseSQL(alias)
+}
+
 // ReleaseOfBookSQL asks whether the Release with an id is for a book.
-var ReleaseOfBookSQL = "SELECT EXISTS (SELECT 1 FROM releases r WHERE r.id = ? AND " + mediafiles.BookSlotListSQL("r.matched_slot_ids") + ")"
+var ReleaseOfBookSQL = "SELECT EXISTS (SELECT 1 FROM releases r WHERE r.id = ? AND " + bookReleaseSQL("r") + ")"
 
 // slotsOfDownloadInSeason counts the Slots a Download filled in one Part
 // (season) for one Version.
@@ -114,7 +129,7 @@ type heldRef struct {
 }
 
 func heldReleaseIDsTx(tx *sql.Tx, id int64) ([]heldRef, error) {
-	q := "SELECT id, name FROM releases WHERE state = 'held' AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
+	q := "SELECT id, name FROM releases WHERE state = 'held' AND " + shownReleaseSQL("releases")
 	args := []any{}
 	if id > 0 {
 		q += " AND id = ?"
@@ -148,7 +163,7 @@ func markRemovedByHandTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 // or a send attempt are kept as passed over or refused so their history stays;
 // the others are deleted.
 func removeTurnedDownTx(tx *sql.Tx, id int64, by domain.Actor) (int, error) {
-	where := "state = 'turned_down' AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
+	where := "state = 'turned_down' AND " + shownReleaseSQL("releases")
 	args := []any{}
 	if id > 0 {
 		where += " AND id = ?"
@@ -191,7 +206,7 @@ func listReleasesQuery(state string) (where string, args []any, order string) {
 	if state == "turned_down" {
 		where, args = turnedDownList, nil
 	}
-	where = "(" + where + ") AND " + mediafiles.ShownSlotListSQL("releases.matched_slot_ids")
+	where = "(" + where + ") AND " + shownReleaseSQL("releases")
 	order = "updated_at DESC, id DESC"
 	if state == "held" {
 		order = "hold_until, id"

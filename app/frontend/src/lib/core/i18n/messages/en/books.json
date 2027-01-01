@@ -146,5 +146,7 @@
 	"books.naming.booksetPatternHint": "Only used when the book belongs to a series.",
 	"books.naming.words": "Words you can use in book patterns",
 	"books.naming.addWord": "Add {word} to book pattern",
-	"books.naming.renameBooks": "Books"
+	"books.naming.renameBooks": "Books",
+	"books.sources.books": "Books",
+	"books.sources.book": "Book"
 }

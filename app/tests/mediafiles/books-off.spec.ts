@@ -27,6 +27,11 @@ test('without the books switch nothing of books shows on the folder screens', as
 	expect(naming.words.book_title).toBeUndefined();
 	expect(naming.words.narrator).toBeUndefined();
 
+	await page.goto('/settings/sources');
+	await expect(page.locator('#sc-kind')).toBeVisible();
+	await expect(page.locator('#sc-kind option')).toHaveText(['Movie', 'Show', 'Music']);
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });
 	const r = await (await api(page))('POST', '/library-folders', { path, kind: 'book' });

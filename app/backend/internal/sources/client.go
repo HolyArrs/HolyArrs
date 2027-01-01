@@ -388,6 +388,7 @@ type Caps struct {
 	MovieSearch bool
 	TVSearch    bool
 	MusicSearch bool
+	BookSearch  bool
 	Params      map[string][]string
 	Categories  []int
 	Max         int
@@ -431,6 +432,7 @@ type capsXML struct {
 		TV     capsSearch `xml:"tv-search"`
 		Music  capsSearch `xml:"music-search"`
 		Audio  capsSearch `xml:"audio-search"`
+		Book   capsSearch `xml:"book-search"`
 	} `xml:"searching"`
 	Categories []struct {
 		ID   int `xml:"id,attr"`
@@ -462,9 +464,9 @@ func (c *Client) capsWith(ctx context.Context, observer func(string, time.Durati
 	}
 	caps := Caps{
 		Search: x.Searching.Search.on(), MovieSearch: x.Searching.Movie.on(), TVSearch: x.Searching.TV.on(),
-		MusicSearch: x.Searching.Music.on() || x.Searching.Audio.on(),
+		MusicSearch: x.Searching.Music.on() || x.Searching.Audio.on(), BookSearch: x.Searching.Book.on(),
 		Params: map[string][]string{"search": x.Searching.Search.params(), "movie": x.Searching.Movie.params(), "tv": x.Searching.TV.params(),
-			"music": append(x.Searching.Music.params(), x.Searching.Audio.params()...)},
+			"music": append(x.Searching.Music.params(), x.Searching.Audio.params()...), "book": x.Searching.Book.params()},
 		Max: x.Limits.Max,
 	}
 	for _, cat := range x.Categories {
@@ -505,6 +507,11 @@ type Query struct {
 	Music  bool
 	Artist string
 	Album  string
+	// Book makes it a book search by ISBN, author and title, or words.
+	Book       bool
+	BookFormat string // ebook or audiobook
+	Author     string
+	ISBN       string
 	// feed asks a built-in site for its newest releases.
 	feed bool
 	// running is the running number the title ends in, for the second search of an episode in absolute order and the last try in others.
@@ -603,6 +610,8 @@ func searchValues(q Query, caps Caps, withIDs bool) (url.Values, bool, error) {
 	v := url.Values{}
 	ids := false
 	switch {
+	case q.Book:
+		return bookSearchValues(q, caps, withIDs)
 	case q.Music && caps.MusicSearch:
 		v.Set("t", "music")
 		// Like an id: a reissue tagged another year misses it, so the retry by words drops it.

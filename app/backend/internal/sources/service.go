@@ -625,22 +625,20 @@ func fill(in Input, src *domain.Source, isNew bool) (key, proxyPass string, err 
 		return "", "", ErrUse
 	}
 	if in.Kinds != nil {
+		allowed := allowedSourceKinds()
 		for _, k := range in.Kinds {
-			if !slices.Contains(AllKinds, k) {
+			if !slices.Contains(allowed, k) {
 				return "", "", ErrKinds
 			}
 		}
 		src.Kinds = slices.Clone(in.Kinds)
 	} else if isNew {
-		src.Kinds = slices.Clone(AllKinds)
+		src.Kinds = slices.Clone(allowedSourceKinds())
 	}
 	if in.Categories != nil {
 		src.Categories = in.Categories
 	} else if isNew {
-		src.Categories = map[string][]int{}
-		for k, v := range DefaultCategories {
-			src.Categories[k] = slices.Clone(v)
-		}
+		src.Categories = defaultSourceCategories()
 	}
 	if in.MinSeeders != nil {
 		if *in.MinSeeders < 0 {
