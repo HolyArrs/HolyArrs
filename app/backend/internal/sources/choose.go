@@ -64,23 +64,21 @@ type ListedRelease struct {
 	Version    string
 }
 
-// dangerousRels holds the info hashes and names of Releases that were once downloaded as a program.
-type dangerousRels struct{ hashes, names map[string]bool }
-
-// has reports whether a listing is a known program. The hash decides when there is one, since a name can be reused.
-func (d dangerousRels) has(hash, name string) bool {
-	if hash != "" {
-		return d.hashes[strings.ToLower(hash)]
-	}
-	return name != "" && d.names[name]
-}
-
 // Choose picks a Release for a Slot by hand. With no slotID, a pack that matched several Slots goes to all that would gain, and otherwise to the first Slot it was not turned down for. A Release that failed the Pick rules, was turned down, or would not gain needs force, and the reasons come back in a NeedsForceError. Protected copies are never forced.
 func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bool, by domain.Actor) (Choice, error) {
+	return s.choose(ctx, releaseID, slotID, force, false, by)
+}
+
+func (s *Searcher) choose(ctx context.Context, releaseID, slotID int64, force, keepGuards bool, by domain.Actor) (Choice, error) {
 	db := s.Store.Read()
 	var rel domain.Release
 	if err := database.Get(ctx, db, "releases", releaseID, &rel); err != nil {
 		return Choice{}, ErrNoRelease
+	}
+	if keepGuards {
+		if err := s.guardBlock(ctx, rel, 0); err != nil {
+			return Choice{}, err
+		}
 	}
 	if isDiscography(rel.Name, rel.Size) {
 		defer s.lockDiscography(ctx)()
@@ -88,7 +86,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if slotID == 0 && len(rel.MatchedSlotIDs) > 1 {
 		many, skipped, kind := s.packSlots(ctx, rel)
 		if len(many) > 1 || len(many) == 1 && len(skipped) > 0 {
-			return s.chooseMany(ctx, rel, many, skipped, kind == "artist", force, nil, by)
+			return s.chooseMany(ctx, rel, many, skipped, kind == "artist", force, keepGuards, nil, by)
 		}
 		if len(many) == 0 && len(skipped) > 0 {
 			why := []string{"nothing would gain: " + strings.Join(skipped, "; ")}
@@ -99,7 +97,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 				return Choice{}, &NeedsForceError{Reasons: why}
 			}
 			if open := s.unprotectedSlots(ctx, rel); len(open) > 0 {
-				return s.chooseMany(ctx, rel, open, nil, kind == "artist", true, why, by)
+				return s.chooseMany(ctx, rel, open, nil, kind == "artist", true, keepGuards, why, by)
 			}
 		}
 	}
@@ -113,7 +111,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 				if len(asGood) == 0 {
 					why = []string{"its name did not match " + album + "; it was found searching for it"}
 				}
-				return s.chooseMany(ctx, rel, append(ids, asGood...), kept, true, force, why, by)
+				return s.chooseMany(ctx, rel, append(ids, asGood...), kept, true, force, keepGuards, why, by)
 			}
 			// Picked from a season's Choose a release although its year did not match the show, or its name is the show's plus a site's lead word, a release tag or its group: it goes to the episodes it names, with force.
 			// Nothing is sent when it holds another season or no episode would gain, even with force.
@@ -122,7 +120,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 			case wider:
 				return Choice{}, &NeedsForceError{Reasons: []string{"it holds more than this season; pick it from a search of the whole show or leave it"}}
 			case len(ids) > 0:
-				return s.chooseMany(ctx, rel, ids, skipped, false, force, why, by)
+				return s.chooseMany(ctx, rel, ids, skipped, false, force, keepGuards, why, by)
 			case len(skipped) > 0:
 				return Choice{}, &NeedsForceError{Reasons: []string{"nothing would gain: " + strings.Join(skipped, "; ")}}
 			}
@@ -141,6 +139,11 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 				}
 			}
 			slotID = s.fittingVersion(ctx, rel, slotID)
+		}
+	}
+	if keepGuards {
+		if err := s.guardBlock(ctx, rel, slotID); err != nil {
+			return Choice{}, err
 		}
 	}
 	c, err := s.loadSlot(ctx, slotID)
@@ -210,7 +213,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	}
 	// The state is read again inside the write, so a copy protected or a Slot taken since the check above stops the pick.
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := handRoomTx(ctx, tx, rel.ID, force); err != nil {
+		if err := handRoomTx(ctx, tx, rel.ID, force && !keepGuards); err != nil {
 			return err
 		}
 		if _, err := freeStuckChoiceTx(ctx, tx, slotID, by); err != nil {
@@ -625,36 +628,6 @@ func listingHash(hash, link string) string {
 	return hex.EncodeToString(b)
 }
 
-// dangerousRel reports whether the Release is known to be a program, by its hash or name or by a failed download of it.
-func (s *Searcher) dangerousRel(ctx context.Context, rel domain.Release) bool {
-	h := ""
-	if rel.InfoHash != nil {
-		h = *rel.InfoHash
-	}
-	if d := s.dangerousSeen(ctx); d.has(listingHash(h, rel.LinkRef), rel.Name) {
-		return true
-	}
-	return dangerousDownloadOf(ctx, s.Store.Read(), rel.ID)
-}
-
-// dangerousSeen collects every hash and name whose download failed for dangerous files.
-func (s *Searcher) dangerousSeen(ctx context.Context) dangerousRels {
-	d := dangerousRels{hashes: map[string]bool{}, names: map[string]bool{}}
-	pairs, err := dangerousDownloads(ctx, s.Store.Read())
-	if err != nil {
-		return d
-	}
-	for _, p := range pairs {
-		if releasename.ValidInfoHash(p.hash) {
-			d.hashes[p.hash] = true
-		}
-		if p.name != "" {
-			d.names[p.name] = true
-		}
-	}
-	return d
-}
-
 // unprotectedSlots returns the matched Slots that can take a pick and have no protected copy.
 func (s *Searcher) unprotectedSlots(ctx context.Context, rel domain.Release) []int64 {
 	var out []int64
@@ -710,7 +683,7 @@ func (s *Searcher) albumSearchSlots(ctx context.Context, rel domain.Release) (ga
 }
 
 // chooseMany picks one Release for several Slots at once. Slots that cannot take it are passed over, and it fails only when none can. An album with left-out tracks needs force because the copies would mix.
-func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []int64, skipped []string, album, force bool, also []string, by domain.Actor) (Choice, error) {
+func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []int64, skipped []string, album, force, keepGuards bool, also []string, by domain.Actor) (Choice, error) {
 	ch := Choice{ReleaseID: rel.ID, SlotID: slots[0], Warnings: []string{}}
 	if len(skipped) > 0 {
 		ch.Warnings = append(ch.Warnings, "left out: "+strings.Join(skipped, "; "))
@@ -745,7 +718,7 @@ func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []i
 	}
 	ch.SlotID = slots[0]
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := handRoomTx(ctx, tx, rel.ID, force); err != nil {
+		if err := handRoomTx(ctx, tx, rel.ID, force && !keepGuards); err != nil {
 			return err
 		}
 		for _, id := range slots {

@@ -387,9 +387,11 @@ type grabIn struct {
 	IndexerID int64  `json:"indexerId"`
 }
 
-// grab answers POST /release: the Release goes through the same Choose
-// as the app's button, with its refusals. A Release the Pick rules
-// refused is not sent: the app asks a person to force it.
+// grab answers POST /release: the Release goes through the same path as
+// the app's Choose button, allowing a pick that failed the Pick rules
+// because the caller chose it by hand in the phone app. Turned-down
+// Releases, dangerous Releases and a Source over its pick limit are still
+// refused without a clear yes in HolyArrs.
 func (h *handler) grab(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var in grabIn
@@ -414,7 +416,7 @@ func (h *handler) grab(w http.ResponseWriter, r *http.Request) {
 		message(w, http.StatusServiceUnavailable, "Searching is not running in HolyArrs right now.")
 		return
 	}
-	ch, err := h.Search.Choose(ctx, rel.ID, 0, false, actor(r))
+	ch, err := h.Search.ChooseOverRules(ctx, rel.ID, 0, actor(r))
 	var nf *sources.NeedsForceError
 	switch {
 	case errors.As(err, &nf):
