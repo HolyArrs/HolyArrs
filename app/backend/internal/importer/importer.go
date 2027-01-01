@@ -461,6 +461,7 @@ func place(s mediafiles.PlanStep, ops Ops, resumeFrom time.Time) mediafiles.Plac
 		r.Outcome, r.Error = "refused", notPlainWhy
 		return r
 	}
+	dropUnpackLink(s.SourceFile, s.TargetPath)
 	if tfi, err := os.Lstat(s.TargetPath); err == nil {
 		if os.SameFile(sfi, tfi) {
 			r.Outcome, r.PlacedBy = "placed", "hardlink"
