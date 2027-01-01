@@ -6,7 +6,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import { titleArtOf, pager, LibraryToolPage } from '#lib/mediafiles/index.ts';
-	import { jobsDone, langChoices, langName, missingName, missingQuery, missingWords, wantLabel, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
+	import { langChoices, langName, missingName, missingQuery, missingSubSearch, missingWords, wantLabel, TitleFilter, type Language, type MissingRow } from '#lib/subtitles/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -34,21 +34,20 @@
 	let title = $state(Number(page.url.searchParams.get('title')) || 0);
 	const pages = $derived(pager(total, limit, offset));
 
-	// Search all: the Jobs it queued and how far they are.
-	let jobIds = $state<number[]>([]);
-	let jobStates = $state<Record<number, string>>({});
-	let searchAllPending = $state(false);
-	const done = $derived(jobsDone(jobIds, jobStates));
-	const running = $derived(jobIds.length > 0 && done < jobIds.length);
-	const searchAllBusy = $derived(searchAllPending || running);
+	// Search all: shared tracker so progress survives navigating away and returning.
+	const jobIds = $derived(missingSubSearch.jobIds);
+	const done = $derived(missingSubSearch.done);
+	const running = $derived(missingSubSearch.running);
+	const searchAllBusy = $derived(missingSubSearch.busy);
 
 	async function load() {
 		try {
-			const r = await api.get<{ missing: MissingRow[]; total: number }>(
+			const r = await api.get<{ missing: MissingRow[]; total: number; active_job_ids?: number[] }>(
 				'/subtitles/missing?' + missingQuery({ language, kind, title }, limit, offset) + '&titles=0'
 			);
 			rows = r.missing;
 			total = r.total;
+			if (Array.isArray(r.active_job_ids)) missingSubSearch.reconcileActive(r.active_job_ids);
 			error = '';
 		} catch (e) {
 			error = message(e);
@@ -74,12 +73,7 @@
 
 	async function poll() {
 		if (!running) return;
-		try {
-			const r = await api.get<{ jobs: { ID: number; State: string }[] }>('/jobs?limit=200');
-			for (const j of r.jobs) if (jobIds.includes(j.ID)) jobStates[j.ID] = j.State;
-		} catch {
-			// The next tick tries again.
-		}
+		await missingSubSearch.sync();
 	}
 
 	// Posters for the rows on screen, read for those titles only.
@@ -92,6 +86,7 @@
 		});
 	});
 	onMount(() => {
+		missingSubSearch.hydrate();
 		void load();
 		api.get<{ languages: Language[] }>('/subtitles/languages').then((r) => (langs = r.languages), () => {});
 		let timer: ReturnType<typeof setTimeout> | undefined;
@@ -105,10 +100,7 @@
 		const offs = [
 			live.on('job', (d) => {
 				const j = d as { id?: number; state?: string };
-				if (j?.id && jobIds.includes(j.id) && j.state) {
-					jobStates[j.id] = j.state;
-					if (['done', 'failed', 'cancelled'].includes(j.state)) soon();
-				}
+				if (j?.id && jobIds.includes(j.id) && j.state && ['done', 'failed', 'cancelled'].includes(j.state)) soon();
 			}),
 			live.on('event', (d) => {
 				if (String((d as { Kind?: string })?.Kind).startsWith('subtitle_')) soon();
@@ -124,20 +116,19 @@
 
 	async function searchAll() {
 		if (searchAllBusy) return;
-		searchAllPending = true;
+		missingSubSearch.pending = true;
 		try {
 			const body: Record<string, unknown> = {};
 			if (language) body.language = language;
 			if (kind) body.kind = kind;
 			if (title) body.title_id = title;
 			const r = await api.post<{ queued: number; job_ids: number[] }>('/subtitles/missing/search', body);
-			jobIds = r.job_ids ?? [];
-			jobStates = {};
+			missingSubSearch.track(r.job_ids ?? [], true);
 			toasts.push(tr('shows.sheet.searchingSubs'), 'info', { body: tr('mediafiles.unit.file.' + (r.queued === 1 ? 'one' : 'other'), { n: r.queued }) });
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: message(e) });
 		} finally {
-			searchAllPending = false;
+			missingSubSearch.pending = false;
 		}
 	}
 
@@ -146,7 +137,7 @@
 		try {
 			const q = await api.post<{ job_ids: number[] }>('/subtitles/search', { file_id: r.file_id });
 			toasts.push(tr('shows.sheet.searchingSubs'), 'info', { body: missingName(r) });
-			for (const id of q.job_ids ?? []) if (!jobIds.includes(id)) jobIds.push(id);
+			missingSubSearch.track(q.job_ids ?? []);
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: message(e) });
 		} finally {

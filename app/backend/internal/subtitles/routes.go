@@ -325,6 +325,15 @@ func (a *Handlers) missingSubtitles(w http.ResponseWriter, r *http.Request) {
 	}
 	offset, _ := strconv.Atoi(q.Get("offset"))
 	ctx, db := r.Context(), a.store.Read()
+	if q.Get("active_only") == "1" {
+		ids, err := jobs.ActiveIDsByKind(ctx, db, KindSearch, 1000)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"active_job_ids": ids})
+		return
+	}
 	if q.Get("ids_only") == "1" {
 		ids, err := MissingTitleIDs(ctx, db, MissingFilter{Language: lang, Kind: kind, TitleID: titleID})
 		if err != nil {
@@ -369,7 +378,12 @@ func (a *Handlers) missingSubtitles(w http.ResponseWriter, r *http.Request) {
 	for i := range rows {
 		rows[i].Title = cmp.Or(names[rows[i].TitleID], rows[i].Title)
 	}
-	out := map[string]any{"missing": rows, "total": total}
+	activeIDs, err := jobs.ActiveIDsByKind(ctx, db, KindSearch, 1000)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	out := map[string]any{"missing": rows, "total": total, "active_job_ids": activeIDs}
 	if titles != nil {
 		out["titles"] = titles
 	}
