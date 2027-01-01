@@ -94,13 +94,15 @@ func TestJudgeBookReleases(t *testing.T) {
 	if !vAbrOK.Passed {
 		t.Fatalf("abridged refused for abridged edition: %+v", vAbrOK)
 	}
-	// No narrator + fake 320 kbps whose size fits 64 kbps is downgraded to audio_mid and loses to best.
-	rfFake320, vFake320 := judgeOne("Mara Ellwood - The Salt Lantern [MP3 320kbps]", audio(64, 13.35), 9, audioTarget, audioRules)
+	// No narrator + fake 320 kbps whose size fits 64 kbps is downgraded to audio_mid:
+	// when a narration is picked it is refused (not taken automatically); with any narration it passes and loses to best.
+	anyAudioTarget := BookTarget{Title: lantern, Format: BookAudiobook, Authors: authors, Series: series, Editions: []BookEdition{edImogen, edCast}, LengthMS: lanternLen}
+	rfFake320, vFake320 := judgeOne("Mara Ellwood - The Salt Lantern [MP3 320kbps]", audio(64, 13.35), 9, anyAudioTarget, audioRules)
 	if !vFake320.Passed || vFake320.Step == nil || vFake320.Step.Name != "audio_mid" {
 		t.Fatalf("fake 320kbps: got step %v passed=%v reasons=%+v", vFake320.Step, vFake320.Passed, vFake320.Reasons)
 	}
-	// Collection wrapper holding one book passes, pack holding Books 1-2 is refused.
-	rfColl, vColl := judgeOne("Mara Ellwood - The Tidewater Lamps Collection - The Salt Lantern [MP3 64kbps]", audio(64, 13.35), 14, audioTarget, audioRules)
+	// Collection wrapper holding one book passes (with any narration), pack holding Books 1-2 is refused.
+	rfColl, vColl := judgeOne("Mara Ellwood - The Tidewater Lamps Collection - The Salt Lantern [MP3 64kbps]", audio(64, 13.35), 14, anyAudioTarget, audioRules)
 	if !vColl.Passed {
 		t.Fatalf("single-book collection refused: %+v", vColl)
 	}
@@ -128,7 +130,7 @@ func TestJudgeBookReleases(t *testing.T) {
 	}
 	// Second volume: 12-part 128kbps beats 80-part 64kbps.
 	obs := TitleRef{ID: 2, Name: "The Drowned Observatory", Year: 2018, Kind: "book"}
-	obsTarget := BookTarget{Title: obs, Format: BookAudiobook, Authors: authors, Series: []BookSeriesRef{{Name: "The Tidewater Lamps", Position: "2"}}}
+	obsTarget := BookTarget{Title: obs, Format: BookAudiobook, Authors: authors, Series: []BookSeriesRef{{Name: "The Tidewater Lamps", Position: "2"}}, Editions: []BookEdition{edImogen}}
 	rf80, v80 := judgeOne("Mara Ellwood - The Drowned Observatory (Tidewater Lamps 2) - Imogen Vale [MP3 64kbps]", audio(64, 16.75), 19, obsTarget, audioRules)
 	rf12, v12 := judgeOne("Mara Ellwood - The Drowned Observatory (Tidewater Lamps 2) - Imogen Vale [MP3 128kbps]", audio(128, 16.75), 11, obsTarget, audioRules)
 	if !v80.Passed || !v12.Passed {
@@ -138,5 +140,97 @@ func TestJudgeBookReleases(t *testing.T) {
 	Rank(obsRels, obsVs, audioRules)
 	if obsVs[1].Rank != 1 {
 		t.Fatalf("expected 128kbps observatory-12 to beat 64kbps observatory-80: ranks %d vs %d", obsVs[0].Rank, obsVs[1].Rank)
+	}
+}
+
+func TestJudgeBookAdversarialEdgeCases(t *testing.T) {
+	no := false
+	const hour = 3_600_000
+	lanternLen := int(13.35 * float64(hour))
+	audio := func(kbps int, hours float64) int64 { return int64(float64(kbps) * 125 * hours * 3600) }
+	edImogen := BookEdition{ID: 2, Format: BookAudiobook, Narrators: []string{"Imogen Vale"}, Abridged: &no, Production: "one_reader", LengthMS: &lanternLen}
+	lantern := TitleRef{ID: 1, Name: "The Salt Lantern", Year: 2015, Kind: "book"}
+	authors := []string{"Mara Ellwood"}
+	series := []BookSeriesRef{{Name: "The Tidewater Lamps", Position: "1"}}
+
+	judgeOne := func(name string, size int64, target BookTarget, rules PickRulesBody) (ReleaseFacts, Verdict) {
+		seeders := 20
+		p := releasename.Parse(name, releasename.Hints{Size: size, Book: true, BookFormat: target.Format})
+		rf := ReleaseFacts{Name: name, Parse: p, Size: size, Protocol: "torrent", Seeders: &seeders}
+		m, reasons := MatchBook(&rf, target)
+		ss := SlotSet{Match: m, SlotIDs: []int64{10}, Out: true, MatchReasons: reasons, HandSearch: true}
+		return rf, Judge(rf, ss, rules)
+	}
+
+	ebookRules := EbookFirst()
+	audioRules := AudiobookStandard()
+
+	// 1. Colon-prefix collision: different subtitles or unknown subtitle must be refused.
+	colonBook := TitleRef{ID: 11, Name: "Tidewater: The Salt Lantern", Year: 2015, Kind: "book"}
+	_, vColonDiff := judgeOne("Mara Ellwood - Tidewater: The Drowned Observatory [EPUB]", 2_000_000, BookTarget{Title: colonBook, Format: BookEbook, Authors: authors}, ebookRules)
+	if vColonDiff.Passed {
+		t.Errorf("different subtitle after colon passed: %+v", vColonDiff)
+	}
+	shortBook := TitleRef{ID: 12, Name: "Tidewater", Year: 2015, Kind: "book"}
+	_, vColonExtra := judgeOne("Mara Ellwood - Tidewater: The Drowned Observatory [EPUB]", 2_000_000, BookTarget{Title: shortBook, Format: BookEbook, Authors: authors}, ebookRules)
+	if vColonExtra.Passed {
+		t.Errorf("unknown subtitle after colon passed for bare title: %+v", vColonExtra)
+	}
+
+	// 2. Bare trailing segment must NOT be read as narrator unless it fits an edition's narrator.
+	firstBook := TitleRef{ID: 13, Name: "The Tidewater Lamps", Year: 2015, Kind: "book"}
+	firstTarget := BookTarget{Title: firstBook, Format: BookAudiobook, Authors: authors, Editions: []BookEdition{edImogen}, LengthMS: lanternLen}
+	_, vTrailingTitle := judgeOne("Mara Ellwood - The Tidewater Lamps - Drowned Observatory [M4B]", audio(128, 13.35), firstTarget, audioRules)
+	if vTrailingTitle.Passed {
+		t.Errorf("second book's title mistaken for narrator passed: %+v", vTrailingTitle)
+	}
+
+	// 3. Volume checked even without a book series name.
+	ebookTarget := BookTarget{Title: lantern, Format: BookEbook, Authors: authors, Series: series}
+	_, vBareVol := judgeOne("Mara Ellwood - The Salt Lantern (Book 2) [EPUB]", 2_000_000, ebookTarget, ebookRules)
+	if vBareVol.Passed {
+		t.Errorf("(Book 2) without series name passed for book 1: %+v", vBareVol)
+	}
+
+	// 4. Common real-world name shapes MUST pass.
+	goodEbooks := []string{
+		"Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP",
+		"Mara_Ellwood_-_The_Salt_Lantern_(epub)",
+		"The Salt Lantern by Mara Ellwood [EPUB]",
+		"The Salt Lantern by Mara Ellwood [ENG / EPUB MOBI]",
+		"The Salt Lantern - Mara Ellwood (epub)",
+	}
+	for _, name := range goodEbooks {
+		_, v := judgeOne(name, 2_000_000, ebookTarget, ebookRules)
+		if !v.Passed {
+			t.Errorf("common ebook shape refused: %q -> reasons=%+v", name, v.Reasons)
+		}
+	}
+	anyAudioTarget := BookTarget{Title: lantern, Format: BookAudiobook, Authors: authors, Series: series, Editions: []BookEdition{edImogen}, LengthMS: lanternLen}
+	_, vEngM4b := judgeOne("Mara Ellwood - The Salt Lantern [ENG / M4B]", audio(128, 13.35), anyAudioTarget, audioRules)
+	if !vEngM4b.Passed {
+		t.Errorf("common audiobook shape refused: reasons=%+v", vEngM4b.Reasons)
+	}
+	// Language tag "(German)" must be read as language "de", not as a wrong title.
+	enRules := EbookFirst()
+	enRules.Language = LanguageRule{Wanted: []string{"en"}, OriginalOK: false}
+	rfDe, vDe := judgeOne("Mara Ellwood - The Salt Lantern (German) [EPUB]", 2_000_000, ebookTarget, enRules)
+	if len(rfDe.Parse.Languages) == 0 || rfDe.Parse.Languages[0] != "de" {
+		t.Errorf("(German) language not read: langs=%v title=%q", rfDe.Parse.Languages, rfDe.Parse.Book.Title)
+	}
+	if vDe.Passed {
+		t.Errorf("(German) passed when English wanted: %+v", vDe)
+	}
+	for _, r := range vDe.Reasons {
+		if r.Rule == "wrong_title" {
+			t.Errorf("(German) refused as wrong_title instead of language: %+v", vDe.Reasons)
+		}
+	}
+
+	// 5. Unknown narrator when a specific narration is picked must NOT pass automatically.
+	pickedAudioTarget := BookTarget{Title: lantern, Format: BookAudiobook, Authors: authors, Series: series, Picked: &edImogen, Editions: []BookEdition{edImogen}, LengthMS: lanternLen}
+	_, vNoNarr := judgeOne("Mara Ellwood - The Salt Lantern [MP3 320kbps]", audio(64, 13.35), pickedAudioTarget, audioRules)
+	if vNoNarr.Passed {
+		t.Errorf("unknown narrator passed automatically when narration was picked: %+v", vNoNarr)
 	}
 }

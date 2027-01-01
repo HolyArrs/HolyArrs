@@ -19,6 +19,13 @@ type BookInfo struct {
 	Series     string   `json:"series,omitempty"`
 	SeriesNum  string   `json:"series_num,omitempty"`
 	Narrators  []string `json:"narrators,omitempty"`
+	// Trailing holds a bare trailing " - Segment" that was not explicitly
+	// marked "Read by ...". The matcher accepts it as a narrator only when it
+	// matches a narrator of one of the book's editions.
+	Trailing   string   `json:"trailing,omitempty"`
+	// Body is the cleaned name with brackets, formats, year, language and group
+	// removed, for matching scene/dot-separated names when no " - " split exists.
+	Body       string   `json:"-"`
 	Forms      []string `json:"forms,omitempty"`      // "ebook", "audiobook"
 	EbookFmt   string   `json:"ebook_fmt,omitempty"`  // epub, azw3, mobi, pdf, ...
 	AudioFmt   string   `json:"audio_fmt,omitempty"`  // m4b, m4a, mp3, flac, aac, opus, ogg, wav, ...
@@ -80,7 +87,28 @@ var (
 	reBookWord        = regexp.MustCompile(`[a-z0-9]+`)
 	reBookWrapSeries  = regexp.MustCompile(`(?i)\b(?:collection|series|cycle|saga|chronicles|trilogy|duology|quartet)$`)
 	reBookLeadingArt  = regexp.MustCompile(`(?i)^(?:the|a|an)\s+`)
+	reBookBy          = regexp.MustCompile(`(?i)^(.+?)\s+by\s+(.+)$`)
+	reBookSceneGroup  = regexp.MustCompile(`-([A-Za-z0-9]{2,16})$`)
+	reBookDotSplit    = regexp.MustCompile(`(?:\.)+`)
 )
+
+// bookLangCodes maps language words/codes that appear in book release tags
+// like "(German)" or "[ENG / EPUB MOBI]" to ISO 639-1 codes.
+var bookLangCodes = map[string]string{
+	"en": "en", "eng": "en", "english": "en", "de": "de", "ger": "de", "deu": "de", "german": "de", "deutsch": "de",
+	"fr": "fr", "fre": "fr", "fra": "fr", "french": "fr", "francais": "fr", "es": "es", "spa": "es", "spanish": "es", "espanol": "es",
+	"it": "it", "ita": "it", "italian": "it", "italiano": "it", "pt": "pt", "por": "pt", "portuguese": "pt",
+	"nl": "nl", "dut": "nl", "nld": "nl", "dutch": "nl", "ru": "ru", "rus": "ru", "russian": "ru", "pl": "pl", "pol": "pl", "polish": "pl",
+	"ja": "ja", "jpn": "ja", "japanese": "ja", "zh": "zh", "chi": "zh", "zho": "zh", "chinese": "zh", "ko": "ko", "kor": "ko", "korean": "ko",
+	"sv": "sv", "swe": "sv", "swedish": "sv", "no": "no", "nor": "no", "norwegian": "no", "da": "da", "dan": "da", "danish": "da",
+	"fi": "fi", "fin": "fi", "finnish": "fi", "ar": "ar", "ara": "ar", "arabic": "ar",
+}
+
+func addBookLang(r *Result, code string) {
+	if code != "" && !slices.Contains(r.Languages, code) {
+		r.Languages = append(r.Languages, code)
+	}
+}
 
 func parseBook(name string, h Hints) Result {
 	r := Result{Original: name, Kind: sure(KindBook)}
@@ -159,6 +187,10 @@ func parseBook(name string, h Hints) Result {
 		return r
 	}
 
+	// Normalize underscores (e.g. "Mara_Ellwood_-_The_Salt_Lantern_(epub)")
+	// and dot-separated scene names (e.g. "Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP").
+	cleaned = normalizeBookSeparators(&r, b, cleaned, flags)
+
 	// Check for multi-book pack markers on the cleaned text before splitting,
 	// unless "Collection" is merely a wrapper segment or part of the title.
 	if reBookPackRange.MatchString(cleaned) || reBookPackWord.MatchString(cleaned) {
@@ -176,7 +208,7 @@ func parseBook(name string, h Hints) Result {
 		if consumeBookTagSegment(&r, b, seg, flags) {
 			continue
 		}
-		// Strip trailing bare format/year tags from a segment if present.
+		// Strip trailing bare format/year/retail/language tags from a segment if present.
 		seg = stripBookTrailingTags(&r, b, seg, flags)
 		seg = strings.TrimSpace(seg)
 		if seg != "" {
@@ -209,8 +241,9 @@ func parseBook(name string, h Hints) Result {
 		}
 		kept = append(kept, seg)
 	}
+	b.Body = strings.Join(kept, " ")
 
-	// Assign author(s), series, title, and optional trailing narrator.
+	// Assign author(s), series, title, and optional bare trailing segment.
 	assignBookSegments(b, kept)
 
 	// Re-check pack: if we found a specific book title after a wrapper segment
@@ -301,6 +334,10 @@ func readBookParen(r *Result, b *BookInfo, inner string, flags map[string]bool) 
 		}
 		return true
 	}
+	if code, ok := bookLangCodes[low]; ok {
+		addBookLang(r, code)
+		return true
+	}
 	if ns := readNarratorText(inner); len(ns) > 0 {
 		addNarrators(b, ns)
 		return true
@@ -371,6 +408,10 @@ func readBookTagGroup(r *Result, b *BookInfo, s string, flags map[string]bool) b
 			matchedTag = true
 			continue
 		}
+		if _, ok := bookLangCodes[w]; ok {
+			matchedTag = true
+			continue
+		}
 		if w == "and" || w == "with" || w == "audio" || w == "ebook" || w == "ebooks" || w == "audiobook" || w == "audiobooks" || w == "drm" || w == "free" || w == "drmfree" {
 			matchedTag = true
 			continue
@@ -383,6 +424,10 @@ func readBookTagGroup(r *Result, b *BookInfo, s string, flags map[string]bool) b
 	// Apply all tags in this group.
 	for _, w := range toks {
 		applyBookFormat(b, w)
+		if code, ok := bookLangCodes[w]; ok {
+			addBookLang(r, code)
+			continue
+		}
 		switch w {
 		case "unabridged":
 			v := false
@@ -466,8 +511,29 @@ func consumeBookTagSegment(r *Result, b *BookInfo, seg string, flags map[string]
 	return false
 }
 
+func normalizeBookSeparators(r *Result, b *BookInfo, s string, flags map[string]bool) string {
+	// Replace underscores used as spaces ("Mara_Ellwood_-_The_Salt_Lantern").
+	if strings.Contains(s, "_") && !strings.Contains(s, " ") {
+		s = strings.Join(strings.Fields(strings.ReplaceAll(s, "_", " ")), " ")
+	}
+	// Dot-separated scene names ("Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP").
+	if !strings.Contains(s, " ") && strings.Count(s, ".") >= 3 {
+		if m := reBookSceneGroup.FindStringSubmatchIndex(s); m != nil {
+			grp := s[m[2]:m[3]]
+			low := strings.ToLower(grp)
+			if !isBookTagToken(low) && low != "ebook" && low != "audiobook" {
+				r.Group = Field[string]{Value: grp, Conf: Likely}
+				s = s[:m[0]]
+			}
+		}
+		s = strings.Join(strings.Fields(reBookDotSplit.ReplaceAllString(s, " ")), " ")
+		// Strip trailing scene tags from right to left (eBook, EPUB, RETAIL, 2015, etc.).
+		s = stripBookTrailingTags(r, b, s, flags)
+	}
+	return s
+}
+
 func stripBookTrailingTags(r *Result, b *BookInfo, seg string, flags map[string]bool) string {
-	// Strip a trailing "-GROUP" or trailing format word if separated by space.
 	fields := strings.Fields(seg)
 	for len(fields) > 1 {
 		last := strings.ToLower(strings.Trim(fields[len(fields)-1], "[]()"))
@@ -481,10 +547,47 @@ func stripBookTrailingTags(r *Result, b *BookInfo, seg string, flags map[string]
 			fields = fields[:len(fields)-1]
 			continue
 		}
+		switch last {
+		case "ebook", "ebooks":
+			if !slices.Contains(b.Forms, "ebook") {
+				b.Forms = append(b.Forms, "ebook")
+			}
+			fields = fields[:len(fields)-1]
+			continue
+		case "audiobook", "audiobooks":
+			if !slices.Contains(b.Forms, "audiobook") {
+				b.Forms = append(b.Forms, "audiobook")
+			}
+			fields = fields[:len(fields)-1]
+			continue
+		case "retail":
+			flags["retail"] = true
+			fields = fields[:len(fields)-1]
+			continue
+		case "unabridged":
+			v := false
+			b.Abridged = &v
+			fields = fields[:len(fields)-1]
+			continue
+		case "abridged":
+			v := true
+			b.Abridged = &v
+			fields = fields[:len(fields)-1]
+			continue
+		case "proper", "repack", "fixed", "converted", "drmfree":
+			fields = fields[:len(fields)-1]
+			continue
+		}
+		if isYearWord(last) && len(b.Forms) > 0 {
+			if r.Year.Value == 0 {
+				y, _ := strconv.Atoi(last)
+				r.Year = sure(y)
+			}
+			fields = fields[:len(fields)-1]
+			continue
+		}
 		break
 	}
-	_ = r
-	_ = flags
 	return strings.Join(fields, " ")
 }
 
@@ -514,6 +617,16 @@ func assignBookSegments(b *BookInfo, segs []string) {
 	case 0:
 		return
 	case 1:
+		// "The Salt Lantern by Mara Ellwood"
+		if m := reBookBy.FindStringSubmatch(segs[0]); m != nil {
+			title, author := strings.TrimSpace(m[1]), strings.TrimSpace(m[2])
+			if title != "" && author != "" {
+				b.Title = title
+				b.Authors = splitPeople(author)
+				b.Conf = Sure
+				return
+			}
+		}
 		b.Title = segs[0]
 		b.Conf = Guess
 	case 2:
@@ -542,11 +655,12 @@ func assignBookSegments(b *BookInfo, segs []string) {
 			b.Title = segs[2]
 			return
 		}
-		// Case B: Audiobook (or dual-form) with trailing narrator segment:
-		// "Author - Title - Narrator".
+		// Case B: Audiobook (or dual-form) with a bare trailing segment:
+		// keep it in Trailing so the matcher only accepts it as a narrator
+		// when it fits a narrator of one of the book's editions.
 		if slices.Contains(b.Forms, "audiobook") && len(b.Narrators) == 0 && looksLikePersonName(segs[2]) {
 			b.Title = segs[1]
-			addNarrators(b, splitPeople(segs[2]))
+			b.Trailing = segs[2]
 			return
 		}
 		// Fallback: treat segment 1 as series and segment 2 as title if segment 2
@@ -560,7 +674,7 @@ func assignBookSegments(b *BookInfo, segs []string) {
 			b.Title = segs[1] + " - " + segs[2]
 		}
 	default:
-		// 4+ segments: Author - Series - Title - Narrator
+		// 4+ segments: Author - Series - Title - Trailing
 		b.Authors = splitPeople(segs[0])
 		b.Conf = Sure
 		if ser, num, ok := splitSeriesSegment(segs[1]); ok {
@@ -575,7 +689,7 @@ func assignBookSegments(b *BookInfo, segs []string) {
 		}
 		last := segs[len(segs)-1]
 		if slices.Contains(b.Forms, "audiobook") && len(b.Narrators) == 0 && looksLikePersonName(last) {
-			addNarrators(b, splitPeople(last))
+			b.Trailing = last
 			b.Title = strings.Join(segs[2:len(segs)-1], " - ")
 		} else {
 			b.Title = strings.Join(segs[2:], " - ")

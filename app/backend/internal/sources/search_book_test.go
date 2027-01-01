@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -236,3 +237,62 @@ func TestSearchBookAndChoose(t *testing.T) {
 		t.Fatalf("TurnDownFor book release: %v", err)
 	}
 }
+
+func TestSourceSwitchOffPreservesBookSettings(t *testing.T) {
+	ctx := context.Background()
+	fx := seed(t, "http://127.0.0.1:9999")
+	st := fx.s
+
+	// With books switch ON, enable book kind and ebook/audiobook categories on the Source.
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	cats := map[string][]int{"movie": {2000}, "ebook": {7020}, "audiobook": {3030}}
+	src, err := Change(ctx, st, nil, fx.srcID, Input{
+		Name:       "Books Source",
+		Format:     "torznab",
+		URL:        "http://127.0.0.1:9999",
+		Kinds:      []string{"movie", "book"},
+		Categories: cats,
+		AllowLocal: boolPtr(true),
+	}, domain.System)
+	if err != nil {
+		t.Fatalf("save with books on: %v", err)
+	}
+	if !slices.Contains(src.Kinds, "book") || len(src.Categories["ebook"]) != 1 || len(src.Categories["audiobook"]) != 1 {
+		t.Fatalf("expected book kind & categories saved: %+v", src)
+	}
+
+	// With books switch OFF, the UI form submits kinds/categories without book fields.
+	t.Setenv("HOLYARRS_FLAGS", "")
+	offCats := map[string][]int{"movie": {2000, 2040}}
+	if _, err := Change(ctx, st, nil, fx.srcID, Input{
+		Name:       "Books Source Renamed",
+		Format:     "torznab",
+		URL:        "http://127.0.0.1:9999",
+		Kinds:      []string{"movie"},
+		Categories: offCats,
+		AllowLocal: boolPtr(true),
+	}, domain.System); err != nil {
+		t.Fatalf("save with books off: %v", err)
+	}
+
+	// Turn books switch back ON: book kind and ebook/audiobook categories must survive!
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	var after domain.Source
+	if err := database.Get(ctx, st.Read(), "sources", fx.srcID, &after); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Contains(after.Kinds, "book") {
+		t.Errorf("saving Source with books off dropped book kind: kinds=%v", after.Kinds)
+	}
+	if len(after.Categories["ebook"]) != 1 || after.Categories["ebook"][0] != 7020 {
+		t.Errorf("saving Source with books off dropped ebook categories: %+v", after.Categories)
+	}
+	if len(after.Categories["audiobook"]) != 1 || after.Categories["audiobook"][0] != 3030 {
+		t.Errorf("saving Source with books off dropped audiobook categories: %+v", after.Categories)
+	}
+	if len(after.Categories["movie"]) != 2 {
+		t.Errorf("movie category update was not saved: %+v", after.Categories)
+	}
+}
+
+func boolPtr(b bool) *bool { return &b }

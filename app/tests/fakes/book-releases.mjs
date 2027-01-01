@@ -23,6 +23,13 @@ const observatory = 16.75;
 
 export const bookReleases = [
 	release('lantern-epub', 'Mara Ellwood - The Salt Lantern (2015) [EPUB]', [7020], '2015-04-02', 24, [['Mara Ellwood - The Salt Lantern.epub', 2.1 * mb]], 'the ebook'),
+	release('lantern-scene', 'Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP', [7020], '2015-04-03', 18, [['Mara.Ellwood.The.Salt.Lantern.2015.RETAIL.EPUB.eBook-GRP.epub', 2.1 * mb]], 'scene dot-separated ebook'),
+	release('lantern-underscore', 'Mara_Ellwood_-_The_Salt_Lantern_(epub)', [7020], '2015-04-04', 12, [['Mara_Ellwood_-_The_Salt_Lantern.epub', 2.0 * mb]], 'underscore-separated ebook'),
+	release('lantern-by', 'The Salt Lantern by Mara Ellwood [EPUB]', [7020], '2015-04-05', 15, [['The Salt Lantern by Mara Ellwood.epub', 2.1 * mb]], 'title by author shape'),
+	release('lantern-eng-both', 'The Salt Lantern by Mara Ellwood [ENG / EPUB MOBI]', [7020], '2015-04-06', 14, [['The Salt Lantern [ENG].epub', 2.15 * mb]], 'language and multiple ebook formats in brackets'),
+	release('lantern-reversed', 'The Salt Lantern - Mara Ellwood (epub)', [7020], '2015-04-07', 10, [['The Salt Lantern - Mara Ellwood.epub', 2.0 * mb]], 'title then author'),
+	release('lantern-german', 'Mara Ellwood - The Salt Lantern (German) [EPUB]', [7020], '2016-05-01', 9, [['The Salt Lantern (German).epub', 2.2 * mb]], 'another language named in parentheses'),
+	release('lantern-eng-m4b', 'Mara Ellwood - The Salt Lantern [ENG / M4B]', [3030], '2016-03-01', 16, [['Mara Ellwood - The Salt Lantern [ENG].m4b', audio(128, lantern)]], 'language and audiobook format in brackets'),
 	release('lantern-unabridged', 'Mara Ellwood - The Salt Lantern (The Tidewater Lamps, Book 1) - Unabridged - Read by Imogen Vale [M4B 128kbps]', [3030], '2015-10-04', 31,
 		[['The Salt Lantern.m4b', audio(128, lantern)]], 'the audiobook in one file'),
 	release('lantern-abridged', 'Mara Ellwood - The Salt Lantern (Abridged) - Read by Imogen Vale [M4B 128kbps]', [3030], '2015-10-05', 66,
