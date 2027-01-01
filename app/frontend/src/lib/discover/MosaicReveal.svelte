@@ -32,6 +32,7 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { reducedMotion } from '../core/motion.ts';
 
 	let { exit = false, cell = 36, ondone }: { exit?: boolean; cell?: number; ondone?: () => void } = $props();
 	let canvas = $state<HTMLCanvasElement>();
@@ -50,7 +51,7 @@
 	onMount(() => {
 		const c = canvas;
 		const ctx = c?.getContext('2d', { alpha: true });
-		if (!c || !ctx) {
+		if (!c || !ctx || reducedMotion()) {
 			ondone?.();
 			return;
 		}
