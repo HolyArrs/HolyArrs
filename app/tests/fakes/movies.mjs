@@ -11,6 +11,12 @@ export const tmdbMovies = [
 	{ id: 900005, title: 'Salt Choir', release_date: '2020-01-01', imdb_id: 'tt9000050', overview: 'A choir that sings the tide in.', dates: [[3, '2020-01-01'], [4, '2020-03-01']] },
 	{ id: 900006, title: 'Ember Road', release_date: '2019-06-06', imdb_id: 'tt9000060', overview: 'A road that is only there while it burns.', cert: 'R', dates: [[3, '2019-06-06'], [4, '2019-08-01']] },
 	{ id: 900007, title: 'Northern Kettle', release_date: '2018-02-02', imdb_id: 'tt9000070', overview: 'A kettle that boils only for strangers.', dates: [[3, '2018-02-02'], [4, '2018-04-01']] },
+	// Only live-refresh.spec.ts asks for these five, so no spec run before it has added them.
+	{ id: 900910, title: 'Amber Quay', release_date: '2007-02-02', imdb_id: 'tt9009100', overview: 'A quay that keeps the evening light in jars.', dates: [[3, '2007-02-02'], [4, '2007-04-01']] },
+	{ id: 900911, title: 'Slate Aviary', release_date: '2006-02-02', imdb_id: 'tt9009110', overview: 'Birds drawn in chalk that leave at dawn.', dates: [[3, '2006-02-02'], [4, '2006-04-01']] },
+	{ id: 900912, title: 'Moss Carillon', release_date: '2005-02-02', imdb_id: 'tt9009120', overview: 'Bells so overgrown they only hum.', dates: [[3, '2005-02-02'], [4, '2005-04-01']] },
+	{ id: 900913, title: 'Tallow Bridge', release_date: '2004-02-02', imdb_id: 'tt9009130', overview: 'A bridge lit from below by one candle.', dates: [[3, '2004-02-02'], [4, '2004-04-01']] },
+	{ id: 900914, title: 'Fennel Gantry', release_date: '2003-02-02', imdb_id: 'tt9009140', overview: 'A crane that lifts only things nobody owns.', dates: [[3, '2003-02-02'], [4, '2003-04-01']] },
 	// Movies Requests tests ask for.
 	{ id: 900008, title: 'Copper Lighthouse', release_date: '2017-04-04', imdb_id: 'tt9000080', overview: 'A lighthouse that guides ships into the past.', dates: [[3, '2017-04-04'], [4, '2017-06-01']] },
 	{ id: 900009, title: 'Velvet Tide', release_date: '2016-08-08', imdb_id: 'tt9000090', overview: 'The sea comes in soft one night a year.', dates: [[3, '2016-08-08'], [4, '2016-10-01']] },

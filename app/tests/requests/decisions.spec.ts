@@ -890,9 +890,10 @@ async function followDownload(browser: Browser, tmdb: number, title: string, yea
 	// Every card text odile's page shows on the way: none may hold a percent.
 	const seen: string[] = [];
 	const look = async () => {
-		const text = (await card.count()) ? await card.innerText().catch(() => '') : '';
+		// Short waits: the card can leave the list between the count and the read.
+		const text = (await card.count()) ? await card.innerText({ timeout: 1_000 }).catch(() => '') : '';
 		if (text) seen.push(text);
-		return (await card.count()) ? ((await card.getByTestId('ask-step').textContent().catch(() => '')) ?? '').trim() : 'gone';
+		return (await card.count()) ? ((await card.getByTestId('ask-step').textContent({ timeout: 1_000 }).catch(() => '')) ?? '').trim() : 'gone';
 	};
 	await expect.poll(look, { timeout: 45_000, intervals: [250] }).toBe('Downloading now');
 
