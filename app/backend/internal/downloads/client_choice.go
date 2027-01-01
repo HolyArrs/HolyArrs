@@ -297,13 +297,13 @@ func (m *Manager) sleep(ctx context.Context, d time.Duration) error {
 	}
 }
 
-// downloaderAnswered reports whether the Downloader itself replied over HTTP
-// (an auth refusal, HTTP status, or JSON-RPC reply), so probing the port with
-// TLS is pointless and can log bogus warnings on servers like NZBGet.
+// downloaderAnswered reports whether NZBGet's own reply, whole or cut off,
+// already came over HTTP, so a TLS probe of its port would only log a warning
+// there. A bare HTTP status is still probed: a web server in front answers 400
+// to plain HTTP on its HTTPS port.
 func downloaderAnswered(err error) bool {
-	var status adapterHTTPError
 	var reply nzbgetReply
-	return errors.Is(err, ErrAuth) || errors.As(err, &status) || errors.As(err, &reply)
+	return errors.As(err, &reply) || errors.Is(err, errNZBGetCutOff)
 }
 
 // downloaderFailed records a failed call: the state in plain words, the error
@@ -321,8 +321,7 @@ func (m *Manager) downloaderFailed(ctx context.Context, d domain.Downloader, cau
 	}
 	last := firstLine(cause.Error())
 	// A bare timeout or hang-up gets the Test's second look, so health keeps
-	// naming http or https after the next check. Never probe when the server
-	// already answered over HTTP (a raw TLS ClientHello confuses NZBGet).
+	// naming http or https after the next check.
 	if !downloaderAnswered(cause) {
 		if c := doctor.Of(cause); (c == doctor.Unknown || c == doctor.Timeout) && !errors.Is(cause, context.Canceled) {
 			if found := secondLook(cause, d.URL, d.AllowLocal); found != c && found != doctor.Unknown {

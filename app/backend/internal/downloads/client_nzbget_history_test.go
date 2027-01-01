@@ -5,13 +5,16 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 func TestNZBGetHistoryOver8MiB(t *testing.T) {
@@ -123,30 +126,128 @@ func TestNZBGetBodyReadErrorIsUnavailable(t *testing.T) {
 	}
 }
 
-func TestDownloaderFailedSkipsSecondLookWhenHTTPAnswered(t *testing.T) {
-	cases := []struct {
-		name string
-		err  error
-		want bool
-	}{
-		{"nzbget reply", nzbgetReply{"history", "the address did not answer like NZBGet"}, true},
-		{"http error", adapterHTTPError{status: http.StatusInternalServerError}, true},
-		{"auth error", ErrAuth, true},
-		{"unavailable", errDownloaderUnavailable, false},
-		{"wrapped unknown", errors.New("boom"), false},
+// A web server in front that answers 400 to plain HTTP on its HTTPS port still
+// gets the second look, so health keeps saying to use https.
+func TestDownloaderFailedStillNamesHTTPSAfterHTTP400(t *testing.T) {
+	srv := httptest.NewTLSServer(http.NotFoundHandler())
+	defer srv.Close()
+	plain := "http://" + strings.TrimPrefix(srv.URL, "https://")
+	_, err := NewNZBGet(plain, "", "", nil).Health(context.Background())
+	var status adapterHTTPError
+	if !errors.As(err, &status) || status.status != http.StatusBadRequest {
+		t.Fatalf("plain http on a TLS port = %v, want HTTP 400", err)
 	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			if got := downloaderAnswered(tc.err); got != tc.want {
-				t.Fatalf("downloaderAnswered(%v) = %v, want %v", tc.err, got, tc.want)
-			}
-		})
+	w, m := setup(t)
+	id := w.addDownloader(t, &domain.Downloader{Name: "Front", Adapter: "nzbget", Protocol: "usenet", URL: plain, Priority: 5, AllowLocal: true})
+	m.downloaderFailed(context.Background(), w.downloader(t, id), err)
+	if got := w.downloader(t, id).LastError; got != doctor.Line(doctor.UseHTTPS) {
+		t.Fatalf("health says %q, want the use-https line", got)
 	}
-	// Verify secondLook itself is never called for nzbgetReply (no raw TLS probe to HTTP port).
-	if !downloaderAnswered(nzbgetReply{"history", "bad"}) {
-		t.Fatal("expected nzbgetReply to count as answered")
+}
+
+// helloConn counts a connection whose first byte starts a TLS handshake.
+type helloConn struct {
+	net.Conn
+	seen   bool
+	hellos *atomic.Int32
+}
+
+func (c *helloConn) Read(p []byte) (int, error) {
+	n, err := c.Conn.Read(p)
+	if n > 0 && !c.seen {
+		c.seen = true
+		if p[0] == 0x16 {
+			c.hellos.Add(1)
+		}
 	}
-	if doctor.Of(nzbgetReply{"history", "bad"}) != doctor.Unknown {
-		t.Fatal("sanity: nzbgetReply should classify as doctor.Unknown without downloaderAnswered guard")
+	return n, err
+}
+
+type helloListener struct {
+	net.Listener
+	hellos *atomic.Int32
+}
+
+func (l helloListener) Accept() (net.Conn, error) {
+	c, err := l.Listener.Accept()
+	if err != nil {
+		return nil, err
+	}
+	return &helloConn{Conn: c, hellos: l.hellos}, nil
+}
+
+// NZBGet logs a warning for a TLS hello on its plain port, so none is sent once
+// its reply came over HTTP.
+func TestDownloaderFailedSendsNoTLSHelloAfterAReply(t *testing.T) {
+	var hellos atomic.Int32
+	srv := httptest.NewUnstartedServer(http.NotFoundHandler())
+	srv.Listener = helloListener{srv.Listener, &hellos}
+	srv.Start()
+	defer srv.Close()
+	w, m := setup(t)
+	id := w.addDownloader(t, &domain.Downloader{Name: "Plain", Adapter: "nzbget", Protocol: "usenet", URL: srv.URL, Priority: 5, AllowLocal: true})
+	for _, err := range []error{nzbgetReply{"history", "the address did not answer like NZBGet"}, errNZBGetCutOff} {
+		m.downloaderFailed(context.Background(), w.downloader(t, id), err)
+		if n := hellos.Load(); n != 0 {
+			t.Fatalf("after %v: %d TLS hellos, want none", err, n)
+		}
+	}
+	// Nothing answered: the second look runs, which shows the count works.
+	m.downloaderFailed(context.Background(), w.downloader(t, id), errDownloaderUnavailable)
+	deadline := time.Now().Add(2 * time.Second)
+	for hellos.Load() == 0 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if hellos.Load() == 0 {
+		t.Fatal("no TLS hello when nothing answered")
+	}
+}
+
+// Our own deadline running out halfway a reply is a cut-off reply; a call that
+// was stopped is not NZBGet's fault.
+func TestNZBGetDeadlineHalfwayIsACutOff(t *testing.T) {
+	srv := httptest.NewServer(slowNZB(&nzbRPC{calls: map[string]int{}}, time.Minute))
+	defer srv.Close()
+	n := NewNZBGet(srv.URL, "", "", nil)
+	ctx, cancel := context.WithTimeout(context.Background(), 300*time.Millisecond)
+	defer cancel()
+	if _, err := n.History(ctx, 0); !errors.Is(err, errNZBGetCutOff) {
+		t.Fatalf("deadline halfway = %v, want a cut-off reply", err)
+	}
+	ctx, stop := context.WithCancel(context.Background())
+	time.AfterFunc(300*time.Millisecond, stop)
+	if _, err := n.History(ctx, 0); !errors.Is(err, context.Canceled) {
+		t.Fatalf("stopped halfway = %v, want context.Canceled", err)
+	}
+}
+
+func TestNZBGetListOverTheCeiling(t *testing.T) {
+	old := nzbgetMaxListReply
+	nzbgetMaxListReply = 1 << 10
+	t.Cleanup(func() { nzbgetMaxListReply = old })
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`{"result":[{"NZBName":"` + strings.Repeat("x", 2<<10) + `"}]}`))
+	}))
+	defer srv.Close()
+	_, err := NewNZBGet(srv.URL, "", "", nil).History(context.Background(), 0)
+	var reply nzbgetReply
+	if !errors.As(err, &reply) || reply.msg != "the reply was too large" {
+		t.Fatalf("over the ceiling = %v", err)
+	}
+}
+
+func TestNZBGetWrongValueSaysWhichField(t *testing.T) {
+	for body, want := range map[string]string{
+		`{"result":[{"NZBID":"a"}]}`: "invalid result, field NZBID",
+		`{"result":{}}`:              "invalid result, field result",
+		`{"result":null}`:            "empty result",
+	} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(body)) }))
+		_, err := NewNZBGet(srv.URL, "", "", nil).History(context.Background(), 0)
+		var reply nzbgetReply
+		if !errors.As(err, &reply) || reply.msg != want {
+			t.Errorf("%s = %v, want %q", body, err, want)
+		}
+		srv.Close()
 	}
 }

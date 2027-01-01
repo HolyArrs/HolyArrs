@@ -23,10 +23,9 @@ import (
 )
 
 const (
-	nzbgetMarker       = "HolyArrsID"
-	nzbgetMaxNZB       = 16 << 20
-	nzbgetMaxReply     = 8 << 20
-	nzbgetMaxListReply = 128 << 20
+	nzbgetMarker   = "HolyArrsID"
+	nzbgetMaxNZB   = 16 << 20
+	nzbgetMaxReply = 8 << 20
 	// nzbgetAppendTimeout gives NZBGet time to read a large NZB before it answers;
 	// a season pack on a Raspberry Pi can take longer than the usual 30 seconds.
 	nzbgetAppendTimeout = 3 * time.Minute
@@ -39,8 +38,19 @@ type nzbgetReply struct{ method, msg string }
 
 func (e nzbgetReply) Error() string { return "nzbget " + e.method + ": " + e.msg }
 
+// nzbgetMaxListReply caps the queue and history lists, which NZBGet cannot
+// page. A test lowers it.
+var nzbgetMaxListReply int64 = 128 << 20
+
+type nzbgetAnswer struct {
+	Result json.RawMessage
+	Error  *nzbgetRPCError
+}
+
 var (
 	errNZBGetAmbiguousMarker = errors.New("NZBGet has multiple jobs with the same HolyArrs marker")
+	// errNZBGetCutOff is a reply that started over HTTP and broke off.
+	errNZBGetCutOff = fmt.Errorf("%w (the reply broke off)", errDownloaderUnavailable)
 )
 
 // NZBGet is a Client for the NZBGet JSON-RPC API.
@@ -391,39 +401,39 @@ func (n *NZBGet) rpc(ctx context.Context, method string, params []any, out any) 
 		return adapterHTTPError{resp.StatusCode}
 	}
 	limit := int64(nzbgetMaxReply)
-	if _, isRows := out.(*[]nzbgetRow); isRows {
+	rows, isRows := out.(*[]nzbgetRow)
+	if isRows {
 		limit = nzbgetMaxListReply
 	}
 	tracker := &readErrTracker{r: resp.Body}
 	lr := &io.LimitedReader{R: tracker, N: limit}
-	rpcErr, rawResult, hasResult, nullResult, err := nzbgetDecodeRPC(method, lr, out)
-	if err != nil {
-		if ctx.Err() != nil {
+	var answer nzbgetAnswer
+	if err := nzbgetDecodeRPC(lr, rows, &answer); err != nil {
+		var wrong *json.UnmarshalTypeError
+		switch {
+		case errors.Is(ctx.Err(), context.Canceled):
 			return ctx.Err()
-		}
-		if tracker.err != nil {
-			if errors.Is(tracker.err, outbound.ErrAddressRefused) {
-				return outbound.Refusal(tracker.err)
-			}
-			return errDownloaderUnavailable
-		}
-		if lr.N == 0 {
+		case tracker.err != nil:
+			return errNZBGetCutOff
+		case lr.N == 0:
 			return nzbgetReply{method, "the reply was too large"}
+		case errors.As(err, &wrong):
+			return nzbgetReply{method, "invalid result, field " + wrong.Field}
 		}
-		return err
+		return nzbgetReply{method, "the address did not answer like NZBGet"}
 	}
-	if rpcErr != nil {
-		if rpcErr.Code == http.StatusUnauthorized {
+	if answer.Error != nil {
+		if answer.Error.Code == http.StatusUnauthorized {
 			return ErrAuth
 		}
-		return nzbgetReply{method, fmt.Sprintf("NZBGet answered %q (code %d)", nzbgetMessage(rpcErr.Message, n.pass), rpcErr.Code)}
+		return nzbgetReply{method, fmt.Sprintf("NZBGet answered %q (code %d)", nzbgetMessage(answer.Error.Message, n.pass), answer.Error.Code)}
 	}
-	if !hasResult || nullResult {
+	if len(answer.Result) == 0 || string(answer.Result) == "null" {
 		return nzbgetReply{method, "empty result"}
 	}
-	if rawResult != nil {
-		if err := json.Unmarshal(rawResult, out); err != nil {
-			return nzbgetReply{method, "invalid result " + nzbgetMessage(string(rawResult), n.pass)}
+	if !isRows {
+		if err := json.Unmarshal(answer.Result, out); err != nil {
+			return nzbgetReply{method, "invalid result " + nzbgetMessage(string(answer.Result), n.pass)}
 		}
 	}
 	return nil

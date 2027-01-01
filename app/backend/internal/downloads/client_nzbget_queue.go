@@ -51,74 +51,55 @@ func (t *readErrTracker) Read(p []byte) (int, error) {
 	return n, err
 }
 
-func nzbgetDecodeRPC(method string, r io.Reader, out any) (rpcErr *nzbgetRPCError, rawResult json.RawMessage, hasResult, nullResult bool, err error) {
+// nzbgetDecodeRPC reads a reply into answer. A list result goes into rows one
+// row at a time, so the whole text is never held; answer.Result then only says
+// that there was one.
+func nzbgetDecodeRPC(r io.Reader, rows *[]nzbgetRow, answer *nzbgetAnswer) error {
 	dec := json.NewDecoder(r)
-	tok, err := dec.Token()
-	if err != nil || tok != json.Delim('{') {
-		return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+	if t, err := dec.Token(); err != nil || t != json.Delim('{') {
+		return errors.New("not a JSON object")
 	}
 	for dec.More() {
-		kt, err := dec.Token()
+		key, err := dec.Token()
 		if err != nil {
-			return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+			return err
 		}
-		key, ok := kt.(string)
-		if !ok {
-			return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-		}
-		switch key {
-		case "error":
-			if err := dec.Decode(&rpcErr); err != nil {
-				return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-			}
-		case "result":
-			if rows, isRows := out.(*[]nzbgetRow); isRows {
-				rt, err := dec.Token()
-				if err != nil {
-					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-				}
-				if rt == nil {
-					hasResult, nullResult = true, true
-					continue
-				}
-				if rt != json.Delim('[') {
-					return nil, nil, false, false, nzbgetReply{method, "invalid result"}
-				}
-				list := []nzbgetRow{}
-				for dec.More() {
-					var row nzbgetRow
-					if err := dec.Decode(&row); err != nil {
-						return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-					}
-					list = append(list, row)
-				}
-				if end, err := dec.Token(); err != nil || end != json.Delim(']') {
-					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-				}
-				*rows = list
-				hasResult = true
-			} else {
-				var raw json.RawMessage
-				if err := dec.Decode(&raw); err != nil {
-					return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-				}
-				if string(raw) == "null" {
-					hasResult, nullResult = true, true
-				} else {
-					rawResult, hasResult = raw, true
-				}
-			}
+		switch {
+		case key == "error":
+			err = dec.Decode(&answer.Error)
+		case key == "result" && rows != nil:
+			err = nzbgetDecodeRows(dec, rows, answer)
+		case key == "result":
+			err = dec.Decode(&answer.Result)
 		default:
-			var discard json.RawMessage
-			if err := dec.Decode(&discard); err != nil {
-				return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
-			}
+			err = dec.Decode(new(json.RawMessage))
+		}
+		if err != nil {
+			return err
 		}
 	}
-	if tok, err := dec.Token(); err != nil || tok != json.Delim('}') {
-		return nil, nil, false, false, nzbgetReply{method, "the address did not answer like NZBGet"}
+	_, err := dec.Token() // the closing brace; an error when the reply stops short
+	return err
+}
+
+func nzbgetDecodeRows(dec *json.Decoder, rows *[]nzbgetRow, answer *nzbgetAnswer) error {
+	t, err := dec.Token()
+	if err != nil || t == nil {
+		return err
 	}
-	return rpcErr, rawResult, hasResult, nullResult, nil
+	if t != json.Delim('[') {
+		return &json.UnmarshalTypeError{Field: "result"}
+	}
+	for dec.More() {
+		var row nzbgetRow
+		if err := dec.Decode(&row); err != nil {
+			return err
+		}
+		*rows = append(*rows, row)
+	}
+	answer.Result = json.RawMessage("[]")
+	_, err = dec.Token()
+	return err
 }
 
 // Queue returns the current queue snapshot.
