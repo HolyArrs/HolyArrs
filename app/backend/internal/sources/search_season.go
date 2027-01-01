@@ -42,6 +42,33 @@ func showQuery(ti mediafiles.Title, season int, ep *epSlot) Query {
 	return q
 }
 
+// weighWithPackWindow judges the initial results and, when a pack_window show
+// returned no acceptable single-episode release (or when listing for a person),
+// runs a season-level search (no ep=) and judges again.
+func (s *Searcher) weighWithPackWindow(ctx context.Context, r *jobs.Run, ti mediafiles.Title, ep *epSlot, q Query, pass askPass, handSearch, active bool,
+	verID int64, verLangs, tags []string, show bool, got *asked, all *[]found, judged func([]found) []mediafiles.Verdict, winner *int, vs *[]mediafiles.Verdict, weigh func() error) error {
+	if err := weigh(); err != nil {
+		return err
+	}
+	if !active || (!show && *winner >= 0 && ((*vs)[*winner].Outcome == "chosen" || (*vs)[*winner].Outcome == "held")) {
+		return nil
+	}
+	sq := showQuery(ti, ep.ref.Season, nil)
+	sq.pass, sq.other, sq.drops = pass, q.other, q.drops
+	s.addNames(ctx, &sq, ti, verLangs)
+	more, _, n, _, _, err := s.askAll(ctx, r, sq, handSearch, true, ti, verID, tags)
+	if err != nil {
+		return err
+	}
+	got.answered = max(got.answered, n)
+	if len(more) > 0 {
+		s.realSeeders(ctx, more, judged)
+		*all = dedupe(append(*all, more...))
+		return weigh()
+	}
+	return nil
+}
+
 // absoluteQuery is the second search for an episode in absolute order: the
 // title and running number, as anime Releases are named ("Mashle 17"). It
 // takes the shortest plain-letter name of the show.
