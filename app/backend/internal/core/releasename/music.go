@@ -257,7 +257,7 @@ func parseMusic(name string, h Hints) Result {
 		case site:
 		case exeExt[ext]:
 			sawExe = true
-		case videoExt[ext]:
+		case isVideoExt(s[i+1:]):
 			if sawExe {
 				flags["double_extension"] = true
 			}

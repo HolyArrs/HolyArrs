@@ -154,7 +154,7 @@ func releaseStem(source string) string {
 }
 
 var videoExt = map[string]bool{".mkv": true, ".mp4": true, ".avi": true, ".m4v": true, ".ts": true, ".m2ts": true, ".wmv": true,
-	".mov": true, ".webm": true, ".mpg": true, ".mpeg": true}
+	".mov": true, ".webm": true, ".mpg": true, ".mpeg": true, ".divx": true}
 
 var discExt = map[string]bool{".iso": true, ".img": true, ".vob": true, ".ifo": true, ".bdmv": true, ".mts": true}
 
