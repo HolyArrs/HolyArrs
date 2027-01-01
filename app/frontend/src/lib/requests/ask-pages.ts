@@ -1,17 +1,17 @@
 // The requests list in pages: the server sends the newest 200 at a time (?limit=, ?offset=), of every request or of one state (?state=).
 import type { Ask } from '../core/types.ts';
-import { approverCounts, totalCounts, type ApproverTab } from './ask-words.ts';
+import { approverCounts, approverTab, totalCounts, type ApproverTab } from './ask-words.ts';
 
-export type Counts = { pending: number; processing: number; done: number; failed: number; turned_down?: number };
+export type Counts = { pending: number; upcoming?: number; processing: number; done: number; failed: number; turned_down?: number };
 export type ListPage = { asks: Ask[]; counts?: Counts; total?: number };
 type Get = (path: string) => Promise<ListPage>;
 type State = Ask['state'];
 
 export const PAGE = 200;
 
-const TAB_STATES: Record<ApproverTab, State[]> = { pending: ['asked'], processing: ['approved'], done: ['available', 'turned_down'] };
+const TAB_STATES: Record<ApproverTab, State[]> = { pending: ['asked'], upcoming: ['approved'], processing: ['approved'], done: ['available', 'turned_down'] };
 const held = (list: Pick<Ask, 'state'>[], s: State) => list.filter((a) => a.state === s).length;
-const total = (c: Counts, s: State) => (s === 'asked' ? c.pending : s === 'approved' ? c.processing : s === 'turned_down' ? (c.turned_down ?? 0) : c.done - (c.turned_down ?? 0));
+const total = (c: Counts, s: State) => (s === 'asked' ? c.pending : s === 'approved' ? c.processing + (c.upcoming ?? 0) : s === 'turned_down' ? (c.turned_down ?? 0) : c.done - (c.turned_down ?? 0));
 
 /** The requests of these states that `list` is short of, up to `want` of each. The server keeps one order with or without ?state=, so what the list holds of a state is that state's first ones and the rest starts right after them. */
 async function readOn(get: Get, list: Ask[], states: State[], want: (s: State) => number): Promise<Ask[]> {
@@ -46,10 +46,12 @@ export async function readList(get: Get, had: Ask[], open: ApproverTab): Promise
 export const readTab = (get: Get, tab: ApproverTab, list: Ask[], c: Counts, more = true): Promise<Ask[]> =>
 	readOn(get, list, TAB_STATES[tab], (s) => Math.min(more ? held(list, s) + PAGE : PAGE, total(c, s)));
 
-/** How many of a tab's requests the list holds, while that is not all the server counts; null when every one is there. */
-export function tabCap(tab: ApproverTab, list: Pick<Ask, 'state'>[], c: Counts): { shown: number; total: number } | null {
-	const shown = TAB_STATES[tab].reduce((n, s) => n + held(list, s), 0);
-	return shown < c[tab] ? { shown, total: c[tab] } : null;
+/** How many of a tab's requests the list holds, while that is not all the server counts; null when every one is there. Upcoming and Processing share a state, so a tab is also done once every request of its states is read. */
+export function tabCap(tab: ApproverTab, list: Pick<Ask, 'state' | 'step'>[], c: Counts): { shown: number; total: number } | null {
+	if (TAB_STATES[tab].every((s) => held(list, s) >= total(c, s))) return null;
+	const shown = list.filter((a) => approverTab(a) === tab).length;
+	const all = c[tab] ?? 0;
+	return shown < all ? { shown, total: all } : null;
 }
 
 /** The totals after an answer changed the list from `before` to `after`. */

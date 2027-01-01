@@ -83,6 +83,22 @@ describe('Reading one tab on', () => {
 		expect(await readTab(s.get, 'done', first.asks, first.counts)).toHaveLength(240);
 		expect(s.calls.slice(1).sort()).toEqual(['/asks?state=available&limit=200&offset=0', '/asks?state=turned_down&limit=40&offset=0']);
 	});
+	it('reads on through the approved requests until Upcoming and Processing each have all of theirs', async () => {
+		const s = server(['approved', 450]);
+		s.all.forEach((a, i) => (a.step = { kind: i < 430 ? 'waiting' : 'not_out' }));
+		const c = { pending: 0, upcoming: 20, processing: 430, done: 0, failed: 0 };
+		const first = (await s.get('/asks?limit=200')).asks;
+		expect(tabCap('upcoming', first, c)).toEqual({ shown: 0, total: 20 });
+		expect(tabCap('processing', first, c)).toEqual({ shown: 200, total: 430 });
+		let list = first;
+		while (tabCap('upcoming', list, c)) list = [...list, ...(await readTab(s.get, 'upcoming', list, c))];
+		expect(ids(list)).toEqual(ids(s.all));
+		expect(tabCap('processing', list, c)).toBeNull();
+	});
+	it('ends a tab once every approved request is read, even when the server counts it otherwise', () => {
+		const list = [{ ...ask(1, 'approved'), step: { kind: 'not_out' as const } }];
+		expect(tabCap('processing', list, { pending: 0, processing: 1, done: 0, failed: 0 })).toBeNull();
+	});
 	it('stops when the server has fewer than it counted', async () => {
 		const s = server(['approved', 2]);
 		expect(await readTab(s.get, 'processing', s.all, { pending: 0, processing: 9, done: 0, failed: 0 })).toEqual([]);
@@ -96,7 +112,7 @@ describe('An answer', () => {
 		const c = { pending: 2, processing: 0, done: 0, failed: 0, turned_down: 0 };
 		const declined = [ask(1, 'turned_down'), ask(2)];
 		const after = movedCounts(c, list, declined);
-		expect(after).toEqual({ pending: 1, processing: 0, done: 1, failed: 0, turned_down: 1 });
+		expect(after).toEqual({ pending: 1, upcoming: 0, processing: 0, done: 1, failed: 0, turned_down: 1 });
 		expect(tabCap('pending', declined, after)).toBeNull();
 		expect(tabCap('done', declined, after)).toBeNull();
 	});

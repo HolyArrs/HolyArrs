@@ -1,6 +1,7 @@
 // Where an approved ask is in the pipeline right now, from the local searches and downloads lists (no outside calls): one small entry per Library title.
 import { notAlbumName } from './ask-parts.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
+import { shortDate } from './inbox.ts';
 import type { LifeFacts } from './lifecycle.ts';
 import type { AskStep } from '../core/types.ts';
 import type { SearchView } from '../core/types.ts';
@@ -80,7 +81,7 @@ export function stepFacts(step: AskStep | undefined): LifeFacts {
 		case 'waiting_on_admin':
 			return { phase: 'stuck' };
 		case 'not_out':
-			return { upcoming: '' };
+			return { upcoming: step.out_at ? shortDate(step.out_at) : '' };
 		case 'not_kept':
 			return { phase: 'not_kept' };
 		case 'waiting': {

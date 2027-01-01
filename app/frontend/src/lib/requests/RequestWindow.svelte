@@ -110,6 +110,8 @@
 		const live = ctx.live(a);
 		const part: LifeFacts = partial && partial.id === a.title_id ? partial.facts : {};
 		if (live.phase) return lifecycle(a, { ...part, ...live });
+		// The server's date first: it is when searching starts.
+		if (live.upcoming) return lifecycle(a, { ...part, upcoming: live.upcoming });
 		const out = a.kind === 'artist' ? '' : upcoming(a, ctx.info(a), (season) => ctx.episodes(a.tmdb_id, season)?.map((e) => e.air_day ?? '').filter(Boolean).sort()[0] ?? null);
 		return lifecycle(a, out ? { ...part, upcoming: shortDate(out) } : live.upcoming !== undefined ? { ...part, upcoming: live.upcoming } : part);
 	});
