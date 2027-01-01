@@ -43,7 +43,8 @@ func TestSeedCleanupAsksAria2(t *testing.T) {
 			j.status, j.seeder, j.up = c.status, c.status == "active", j.total*c.times
 			f.optionFault = c.fault
 			f.mu.Unlock()
-			m.Engine = func(domain.Downloader) (Engine, error) { return a, nil }
+			// Wrapped as the app wraps it.
+			m.Engine = func(d domain.Downloader) (Engine, error) { return protectEngine(a, d, "test"), nil }
 			m.Forget(w.download(t, id).DownloaderID)
 			m.cleanSeeded(context.Background())
 			if got := w.download(t, id).State == "cleaned"; got != c.removed {
