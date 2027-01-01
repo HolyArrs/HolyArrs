@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridgeCall, cardLink, mainPage, openCall, pageLoadFailed, playerCall, themedPage } from './plugin-cards.ts';
+import { bridgeCall, cardLink, mainPage, openCall, pageLoadFailed, playerCall, requestCall, themedPage } from './plugin-cards.ts';
 
 describe('plugin cards', () => {
 	it.each([
@@ -81,6 +81,28 @@ describe('plugin page open messages', () => {
 		expect(openCall(msg({ id: 1, open: '/library' }, frame, 'https://evil.example'), frame)).toBeNull();
 		expect(openCall(msg({ open: '/library' }), frame)).toBeNull();
 		expect(openCall(msg({ id: 1, method: 'GET', path: '/api/v1/titles' }), frame)).toBeNull();
+	});
+});
+
+describe('plugin page request messages', () => {
+	const frame = {};
+	const msg = (data: unknown, source: unknown = frame, origin = 'null') => ({ data, source, origin });
+	it.each([['show', 'tmdb:1396', '1396'], ['movie', 'tmdb:603', '603']])('reads a %s by its TMDB id', (kind, id, tmdb) => {
+		expect(requestCall(msg({ id: 8, request: { kind, id } }), frame)).toEqual({ id: 8, title: { kind, tmdb } });
+	});
+	it.each([
+		null, 'tmdb:603', {}, { kind: 'movie' }, { kind: 'artist', id: 'tmdb:603' }, { kind: 'movie', id: '603' }, { kind: 'movie', id: 603 },
+		{ kind: 'movie', id: 'tvdb:603' }, { kind: 'movie', id: 'tmdb:0' }, { kind: 'movie', id: 'tmdb:library-12' }, { kind: 'movie', id: 'tmdb:603/../1' }, { kind: 'movie', id: 'tmdb:603\n' }
+	])('refuses %j but still knows which message to answer', (request) => {
+		expect(requestCall(msg({ id: 'a', request }), frame)).toEqual({ id: 'a', title: undefined });
+	});
+	it('ignores other windows, origins and shapes', () => {
+		const good = { id: 1, request: { kind: 'movie', id: 'tmdb:603' } };
+		expect(requestCall(msg(good, {}), frame)).toBeNull();
+		expect(requestCall(msg(good, frame, 'https://evil.example'), frame)).toBeNull();
+		expect(requestCall(msg({ request: good.request }), frame)).toBeNull();
+		expect(requestCall(msg({ id: 1, open: '/library' }), frame)).toBeNull();
+		expect(requestCall(msg(null), frame)).toBeNull();
 	});
 });
 

@@ -6,15 +6,16 @@
 	import { goto } from '$app/navigation';
 	// The page learns the theme picked in HolyArrs from ?theme= in its address and a { theme } message on each change.
 	import { page } from '$app/state';
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { activeTheme, theme } from '#lib/accounts/index.ts';
 	import { api } from '#lib/core/api.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import { bridgeCall, keepPageOpen, openCall, pageLoadFailed, playerCall, pluginPages, themedPage, withTitle, type PlayerCall } from '#lib/ui/plugin-cards.ts';
+	import { bridgeCall, keepPageOpen, openCall, pageLoadFailed, playerCall, pluginPages, requestCall, themedPage, withTitle, type PlayerCall, type RequestCall } from '#lib/ui/plugin-cards.ts';
 	import { pageFonts, pageLook, type PageLook } from '#lib/plugins/index.ts';
+	import { QuickAsk } from '#lib/requests/index.ts';
 
 	const plugin = $derived(page.params.plugin ?? '');
 	const pageId = $derived(page.params.page ?? '');
@@ -34,6 +35,9 @@
 	let closeBtn = $state<HTMLElement>();
 	let streamUrl = $state('');
 	let lastTick = 0;
+	// The request windows load their choices, so they wait until the page first asks for one.
+	let requests = $state(false);
+	let requestWindow = $state<ReturnType<typeof QuickAsk>>();
 
 	$effect(() => {
 		const pl = plugin;
@@ -166,6 +170,19 @@
 		reply(200);
 	}
 
+	async function runRequest(call: RequestCall, win: Window) {
+		// Only right after a click or key press, as with open. The page that asked gets the answer, not one opened since.
+		let answer = { status: 400, requested: false };
+		if (call.title && navigator.userActivation?.isActive !== false) {
+			requests = true;
+			await tick();
+			answer = (await requestWindow?.openFor(call.title.kind, call.title.tmdb)) ?? answer;
+		}
+		win.postMessage({ id: call.id, ...answer }, '*');
+		// Back to the page, as when the player closes, so the keyboard carries on there.
+		if (answer.status === 200) frame?.focus();
+	}
+
 	// The page hears the theme again when it loads and whenever it changes; changing src would reload it.
 	$effect(() => {
 		const value = theme.value;
@@ -185,6 +202,8 @@
 				if (ok) void goto(to(open.path!));
 				return;
 			}
+			const request = requestCall(e, win);
+			if (request && win) return void runRequest(request, win);
 			const call = bridgeCall(e, win);
 			if (!call || !win) return;
 			api.post<{ status: number; body: unknown }>(`/plugin-pages/${encodeURIComponent(plugin)}/call`, { method: call.method, path: call.path, body: call.body })
@@ -221,6 +240,7 @@
 		</div>
 	{:else if src}
 		<iframe bind:this={frame} name={firstLook} {src} class:shown class:custom title={title || plugin} sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer" allow="" onload={onFrameLoad}></iframe>
+		{#if requests}<QuickAsk bind:this={requestWindow} />{/if}
 	{/if}
 </div>
 

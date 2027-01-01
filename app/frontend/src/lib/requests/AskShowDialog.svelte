@@ -16,10 +16,13 @@
 
 	let {
 		onasked,
-		onrefused
+		onrefused,
+		onclose
 	}: {
 		onasked: (show: LookupShow, r: { ask: Ask; joined: boolean; already: boolean }) => void;
 		onrefused?: (show: LookupShow, body: Record<string, unknown>) => void;
+		/** The window closed, after a request or without one. */
+		onclose?: () => void;
 	} = $props();
 
 	let sheetOpen = $state(false);
@@ -143,11 +146,19 @@
 			if (err instanceof ApiError && err.status === 409) onrefused?.(picked, err.body);
 		} finally {
 			busy = false;
+			if (shutEarly) closed();
 		}
+	}
+
+	// Closed while it is being sent: whoever opened this hears it once the answer is in, so they know how it ended.
+	let shutEarly = false;
+	function closed() {
+		shutEarly = busy;
+		if (!shutEarly) onclose?.();
 	}
 </script>
 
-<Sheet bind:open={sheetOpen} title={picked ? t('requests.ask.title', { name: picked.name }) : t('requests.ask.titleBare')}>
+<Sheet bind:open={sheetOpen} onclose={closed} title={picked ? t('requests.ask.title', { name: picked.name }) : t('requests.ask.titleBare')}>
 	{#if picked}
 		<form id="ask-show-title" class="sheet-form" onsubmit={ask}>
 			{#if picked.ask}

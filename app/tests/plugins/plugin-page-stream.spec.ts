@@ -245,3 +245,107 @@ test('a slow answer for a plugin page already left does not replace the one now 
 	await page.waitForTimeout(300);
 	await expect(page.locator('iframe')).toHaveAttribute('src', /paper\.html/);
 });
+
+// A page names a title and HolyArrs opens its own request window over it: the person decides, and the page hears once
+// how it ended.
+for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+	test(`a plugin page opens the request window for a title and hears how it ended (${size.width})`, async ({ page }) => {
+		test.setTimeout(300_000);
+		await signedIn(page);
+		await page.setViewportSize(size);
+		let perms: string[] | undefined;
+		let inLibrary: number | undefined;
+		const sent: unknown[] = [];
+		let hold: Promise<void> | undefined;
+		const show = () => ({ kind: 'show', source: 'tmdb', ids: { tmdb: '1396' }, name: 'Harbor Nine', year: 2008, seasons: [{ number: 1 }, { number: 2 }], title_id: inLibrary });
+		await page.route('**/api/v1/auth/me', async (route) => {
+			const r = await route.fetch();
+			const me = await r.json();
+			return route.fulfill({ response: r, json: perms ? { ...me, role: 'member', perms } : me });
+		});
+		await page.route('**/api/v1/metadata/show/1396', (route) => route.fulfill({ json: { name: 'Harbor Nine', year: 2008 } }));
+		await page.route('**/api/v1/metadata/movie/603', (route) => route.fulfill({ json: { name: 'Night Ferry', year: 1999 } }));
+		await page.route('**/api/v1/shows/lookup?*', (route) => route.fulfill({ json: { shows: [show()] } }));
+		await page.route('**/api/v1/titles/lookup?*', (route) => route.fulfill({ json: { movies: [{ ids: { tmdb: '603' }, name: 'Night Ferry', year: 1999 }] } }));
+		await page.route('**/api/v1/asks', async (route) => {
+			if (route.request().method() !== 'POST') return route.fallback();
+			sent.push(route.request().postDataJSON());
+			await hold;
+			return route.fulfill({ json: { ask: { id: 5, kind: 'show', name: 'Harbor Nine', state: 'waiting', state_label: 'Waiting', people: [], seasons: [] }, joined: false, already: false } });
+		});
+		await page.route('**/api/v1/shows', (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 201, json: { title: { id: 2, kind: 'show', name: 'Harbor Nine' } } }) : route.fallback()));
+		const frame = page.frameLocator('iframe');
+		const answers = async () => ((await frame.locator('#out').textContent()) ?? '').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l) as unknown);
+		const dialog = page.getByRole('dialog');
+
+		// The owner gets the add window, and the page hears nothing until it closes.
+		await page.goto('/add-ons/player/ask');
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await expect(dialog.getByRole('heading', { name: 'Add Harbor Nine' })).toBeVisible();
+		await page.screenshot({ path: test.info().outputPath('owner.png') });
+		expect(await answers()).toEqual([]);
+		await dialog.getByRole('button', { name: 'Cancel' }).click();
+		await expect.poll(answers).toEqual([{ id: 2, status: 200, requested: false }]);
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await dialog.getByRole('button', { name: 'Add to Library' }).click();
+		await expect.poll(async () => (await answers()).slice(1)).toEqual([{ id: 2, status: 200, requested: true }]);
+		await frame.getByRole('button', { name: 'Wrong' }).click();
+		await expect.poll(async () => (await answers()).at(-1)).toEqual({ id: 4, status: 400, requested: false });
+
+		// A member gets the request window: requested once they confirm, not when they close it.
+		perms = ['ask'];
+		await page.goto('/add-ons/player/ask');
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await expect(dialog.getByRole('heading', { name: 'Ask for Harbor Nine' })).toBeVisible();
+		await page.screenshot({ path: test.info().outputPath('member.png') });
+		await dialog.locator('button[type="submit"]').click();
+		await expect.poll(answers).toEqual([{ id: 2, status: 200, requested: true }]);
+		expect(sent).toMatchObject([{ kind: 'show', id: 'tmdb:1396', seasons: [], follow: true }]);
+		await frame.getByRole('button', { name: 'Movie' }).click();
+		await expect(dialog.getByRole('heading', { name: 'Ask for Night Ferry (1999)' })).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect.poll(async () => (await answers()).slice(1)).toEqual([{ id: 3, status: 200, requested: false }]);
+		await expect(page.locator('iframe')).toBeFocused();
+		expect(sent).toHaveLength(1);
+		await expect(page).toHaveURL(/\/add-ons\/player\/ask$/);
+
+		// Closed while the request is on its way: the page hears how it ended, and no other window opens until then.
+		let release = () => {};
+		hold = new Promise((done) => (release = done));
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await dialog.locator('button[type="submit"]').click();
+		await expect.poll(() => sent.length).toBe(2);
+		await page.keyboard.press('Escape');
+		await expect(dialog).toHaveCount(0);
+		await frame.getByRole('button', { name: 'Movie' }).click();
+		await expect.poll(async () => (await answers()).slice(2)).toEqual([{ id: 3, status: 400, requested: false }]);
+		release();
+		await expect.poll(async () => (await answers()).slice(3)).toEqual([{ id: 2, status: 200, requested: true }]);
+		await expect(dialog).toHaveCount(0);
+
+		// Nothing to request: it is in the Library, or the person may not request at all.
+		inLibrary = 2;
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await expect.poll(async () => (await answers()).at(-1)).toEqual({ id: 2, status: 409, requested: false });
+		perms = [];
+		await page.goto('/add-ons/player/ask');
+		await frame.getByRole('button', { name: 'Movie' }).click();
+		await expect.poll(async () => (await answers()).at(-1)).toEqual({ id: 3, status: 403, requested: false });
+		await expect(dialog).toHaveCount(0);
+	});
+}
+
+// Chromium counts the test runner's own look into a page as a click, so the browser's word on clicks is set here.
+test('a plugin page cannot open the request window without a click', async ({ page }) => {
+	test.setTimeout(300_000);
+	await signedIn(page);
+	await page.addInitScript(() => Object.defineProperty(navigator, 'userActivation', { value: { isActive: false, hasBeenActive: false } }));
+	let asked = 0;
+	page.on('request', (r) => void (r.url().includes('/metadata/show/1396') && asked++));
+	await page.goto('/add-ons/player/ask');
+	const frame = page.frameLocator('iframe');
+	await frame.getByRole('button', { name: 'Show' }).click();
+	await expect(frame.locator('#out')).toHaveText('{"id":2,"status":400,"requested":false}');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	expect(asked).toBe(0);
+});

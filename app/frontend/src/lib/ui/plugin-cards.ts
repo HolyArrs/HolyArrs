@@ -211,6 +211,23 @@ export function openCall(e: { source: unknown; origin: string; data: unknown }, 
 	return { id: d.id, path: openable.test(d.open) ? d.open : undefined };
 }
 
+// One message a page may send to open the request window for a title: {id, request: {kind: "show", id: "tmdb:1396"}}.
+export interface RequestCall {
+	id: string | number;
+	/** Undefined when the message names no movie or show by its TMDB id. */
+	title?: { kind: 'movie' | 'show'; tmdb: string };
+}
+
+/** requestCall reads a request message from the page's frame (same rules as bridgeCall: only the frame's own window, origin "null"). */
+export function requestCall(e: { source: unknown; origin: string; data: unknown }, frame: unknown): RequestCall | null {
+	if (!frame || e.source !== frame || e.origin !== 'null') return null;
+	const d = e.data as { id?: unknown; request?: unknown } | null;
+	if (!d || typeof d !== 'object' || (typeof d.id !== 'string' && typeof d.id !== 'number') || d.request === undefined) return null;
+	const r = d.request as { kind?: unknown; id?: unknown } | null;
+	const tmdb = typeof r?.id === 'string' ? /^tmdb:([1-9]\d{0,14})$/.exec(r.id)?.[1] : undefined;
+	return { id: d.id, title: tmdb && (r?.kind === 'movie' || r?.kind === 'show') ? { kind: r.kind, tmdb } : undefined };
+}
+
 // A plugin page's address with the theme picked in HolyArrs. A sandboxed page's prefers-color-scheme always
 // follows the device, and browsers don't pass the frame's color-scheme in, so the page is told the theme instead:
 // here for its first paint, and by a { theme } message when it changes.

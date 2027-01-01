@@ -47,6 +47,8 @@
 	let askedMovie: ((tmdb: string, news: { ask?: Ask; titleId?: number }) => void) | undefined;
 	/** Which card the sheet is for, so the card updates once it is asked or added. */
 	let current: ExploreCard | null = null;
+	/** The title a plugin's page asked for: whether anything was requested or added, and who hears it when the window closes. */
+	let forPlugin: { requested: boolean; closed: (requested: boolean) => void } | undefined;
 	/** Told what changed for a show opened by openShow (it has no Explore card). */
 	let showDone: ((change: Partial<LookupShow>) => void) | undefined;
 
@@ -118,6 +120,58 @@
 		else askShow?.open(s);
 	}
 
+	/**
+	 * Opens the window for a title a plugin's page names, and answers once: 200 when the window has closed, with whether the
+	 * person requested or added it, or why no window opened (400 one is open already, 403 the person may not request, 404 no
+	 * such title, 409 in the Library already, 502 its details did not load).
+	 */
+	export async function openFor(kind: 'movie' | 'show', tmdb: string): Promise<{ status: number; requested: boolean }> {
+		const no = (status: number) => ({ status, requested: false });
+		if (!manage && !mayAsk) return no(403);
+		if (asking) return no(400);
+		current = null;
+		showDone = undefined;
+		if (manage && choicesFailed) loadAddChoices();
+		asking = `${kind}-${tmdb}`;
+		try {
+			const d = await loadDetails(api.get, kind, tmdb);
+			if (!d) {
+				toasts.push(t('requests.quick.openFailed'), 'fail', { body: t('requests.quick.trySearch') });
+				return no(404);
+			}
+			if (d.titleId) {
+				toasts.push(t('requests.quick.inLibrary', { name: d.name }), 'ok');
+				return no(409);
+			}
+			const show = d.show;
+			const movie = d.movie;
+			const openWindow =
+				kind === 'show'
+					? show && (() => (manage ? addShow : askShow)?.open(show))
+					: manage
+						? movie && (() => addMovie?.open(movie))
+						: () => askMovie?.open({ tmdb, name: d.name, year: d.year, ask: d.ask, ask4k: d.ask4k, has4k: d.has4k, copies: d.copies, lineAsks: d.lineAsks });
+			if (!openWindow) {
+				toasts.push(t('requests.quick.openFailed'), 'fail');
+				return no(502);
+			}
+			const closed = new Promise<boolean>((done) => (forPlugin = { requested: false, closed: done }));
+			void openWindow();
+			return { status: 200, requested: await closed };
+		} catch (e) {
+			toasts.push(t('requests.quick.openFailed'), 'fail', { body: message(e) });
+			return no(e instanceof ApiError && e.status === 404 ? 404 : 502);
+		} finally {
+			asking = '';
+		}
+	}
+
+	function windowClosed() {
+		const p = forPlugin;
+		forPlugin = undefined;
+		p?.closed(p.requested);
+	}
+
 	/** One tap asks for the whole title (every season of a show) with no sheet; the card then reads as asked. A person who may pick from more than one quality gets the request sheet instead, so the tap never picks the quality for them. */
 	export async function askNow(c: ExploreCard) {
 		const tmdb = cardTmdb(c);
@@ -151,6 +205,7 @@
 	}
 
 	function asked(r: { ask: Ask; joined: boolean }, what: string) {
+		if (forPlugin) forPlugin.requested = true;
 		if (current) askedHere = new Map([...askedHere, [current.key, { ask: r.ask.state }]]);
 		showDone?.({ ask: { id: r.ask.id, state: r.ask.state, state_label: r.ask.state_label, mine: true, people: r.ask.people.length, seasons: r.ask.seasons } });
 		if (r.ask.state === 'approved') toasts.push(t('requests.quick.approved', { what }), 'ok', { body: t('requests.quick.searching') });
@@ -166,6 +221,7 @@
 	}
 
 	function added(title: TitleView) {
+		if (forPlugin) forPlugin.requested = true;
 		if (current) askedHere = new Map([...askedHere, [current.key, { titleId: title.id }]]);
 		showDone?.({ title_id: title.id });
 		toasts.push(t('requests.quick.added', { name: title.name }), 'ok', { href: `/library/${title.id}` });
@@ -193,11 +249,11 @@
 </script>
 
 {#if manage}
-	<AddMovieDialog bind:this={addMovie} {folders} {rules} {gateDefault} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_m, title) => added(title)} />
-	<AddShowDialog bind:this={addShow} {folders} {rules} defaults={showDefaults} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_s, title) => added(title)} />
+	<AddMovieDialog bind:this={addMovie} {folders} {rules} {gateDefault} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_m, title) => added(title)} onclose={windowClosed} />
+	<AddShowDialog bind:this={addShow} {folders} {rules} defaults={showDefaults} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} onadded={(_s, title) => added(title)} onclose={windowClosed} />
 	<AskAllSheet bind:this={askAllSheet} online={allLine} {folders} {rules} {gateDefault} loaded={foldersLoaded} failed={choicesFailed} onretry={loadAddChoices} />
 {:else if mayAsk}
 	<AskAllSheet bind:this={askAllSheet} online={allLine} />
-	<AskMovieDialog bind:this={askMovie} onasked={(_m, r) => asked(r, r.ask.name)} onrefused={(_m, body) => refused(body)} />
-	<AskShowDialog bind:this={askShow} onasked={(_s: LookupShow, r) => asked(r, `${r.ask.name} (${seasonWords(r.ask.seasons)})`)} onrefused={(_s: LookupShow, body: Record<string, unknown>) => refused(body)} />
+	<AskMovieDialog bind:this={askMovie} onasked={(_m, r) => asked(r, r.ask.name)} onrefused={(_m, body) => refused(body)} onclose={windowClosed} />
+	<AskShowDialog bind:this={askShow} onasked={(_s: LookupShow, r) => asked(r, `${r.ask.name} (${seasonWords(r.ask.seasons)})`)} onrefused={(_s: LookupShow, body: Record<string, unknown>) => refused(body)} onclose={windowClosed} />
 {/if}

@@ -21,7 +21,8 @@
 		loaded = true,
 		failed = false,
 		onretry,
-		onadded
+		onadded,
+		onclose
 	}: {
 		folders: LibraryFolder[];
 		rules: PickRulesView[];
@@ -33,6 +34,8 @@
 		onretry?: () => void;
 		/** choose: the person picked Choose a release, so nothing searches on add and they pick the release next. */
 		onadded: (movie: LookupMovie, title: TitleView, choose: boolean) => void;
+		/** The window closed, after an add or without one. */
+		onclose?: () => void;
 	} = $props();
 
 	let addOpen = $state(false);
@@ -218,11 +221,19 @@
 		} finally {
 			later = false;
 			adding = false;
+			if (shutEarly) closed();
 		}
+	}
+
+	// Closed while it is being sent: whoever opened this hears it once the answer is in, so they know how it ended.
+	let shutEarly = false;
+	function closed() {
+		shutEarly = adding;
+		if (!shutEarly) onclose?.();
 	}
 </script>
 
-<Sheet bind:open={addOpen} title={picked ? t('requests.add.title', { name: picked.name }) : t('requests.addMovie.titleBare')}>
+<Sheet bind:open={addOpen} onclose={closed} title={picked ? t('requests.add.title', { name: picked.name }) : t('requests.addMovie.titleBare')}>
 	<MetadataNotice />
 	{#if picked && !ready}
 		<div class="form-sk" aria-busy="true" aria-label={t('requests.add.loadingDefaults')}>{#each [0, 1, 2] as i (i)}<span class="sk sk-line" style="width: 30%; height: 11px"></span><span class="sk" style="height: 44px; border-radius: var(--r-btn); margin-bottom: 8px"></span>{/each}</div>
