@@ -72,6 +72,13 @@
 		void load();
 	}
 
+	// A chosen title of the other kind would leave the page empty.
+	function pickKind() {
+		const chosen = rows.find((r) => r.title_id === title)?.kind;
+		if (kind && chosen && chosen !== kind) title = 0;
+		filter();
+	}
+
 	async function poll() {
 		if (!running) return;
 		try {
@@ -172,7 +179,7 @@
 			</select>
 		</span>
 		<span class="tp-cap">
-			<select aria-label={tr('library.missingSubs.kind')} bind:value={kind} onchange={filter}>
+			<select aria-label={tr('library.missingSubs.kind')} bind:value={kind} onchange={pickKind}>
 				<option value="">{tr('library.missingSubs.both')}</option>
 				<option value="movie">{tr('mediafiles.kinds.movie')}</option>
 				<option value="episode">{tr('shows.list.episodes')}</option>
