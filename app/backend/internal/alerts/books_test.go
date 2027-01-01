@@ -164,11 +164,28 @@ func TestBookAlertsGrabbedImportedFailedAndSwitchOff(t *testing.T) {
 		t.Fatalf("webhook payload book = %+v", p.Book)
 	}
 
-	// With the books switch OFF, book events produce NO alerts.
+	// With the books switch OFF, book events, direct Send, book folder events, and PluginReplay stay silent.
 	t.Setenv("HOLYARRS_FLAGS", "")
 	for _, ev := range []domain.Event{grab, imp, failEv} {
 		if got := snd.MessagesFor(ctx, ev); len(got) != 0 {
 			t.Errorf("with books off, event %s produced alert: %+v", ev.Kind, got)
 		}
+	}
+	folderEv := domain.Event{Kind: domain.EventFolderUnreachable, Summary: "Library folder Books: gone", Data: map[string]any{"kind": "book"}}
+	if !snd.isHiddenBook(ctx, folderEv) {
+		t.Errorf("expected book folder event to be hidden when books switch is off")
+	}
+	beforeOff := len(discordPosts)
+	if err := snd.Send(ctx, Message{Moment: MomentImport, Subject: "Direct book", TitleID: tid}); err != nil {
+		t.Fatalf("direct Send with books off: %v", err)
+	}
+	if len(discordPosts) != beforeOff {
+		t.Errorf("direct Send delivered book alert while books switch was off")
+	}
+	if err := s.AddEvent(ctx, &imp); err != nil {
+		t.Fatal(err)
+	}
+	if replayed := snd.PluginReplay(ctx, []string{"library.import"}, 0, 50); len(replayed) != 0 {
+		t.Errorf("PluginReplay leaked book events while books switch was off: %+v", replayed)
 	}
 }

@@ -363,6 +363,31 @@ func bookSlotIDs(slots []mediafiles.Slot, versionID, slotID *int64) []mediafiles
 	})
 }
 
+// bookHidden reports whether rel or any of slotIDs belongs to a book while the
+// books switch is off.
+func (s *Searcher) bookHidden(ctx context.Context, rel domain.Release, slotIDs ...int64) bool {
+	if startup.FeatureOn(startup.Books) {
+		return false
+	}
+	if rel.Verdict["book"] == true {
+		return true
+	}
+	db := s.Store.Read()
+	for _, id := range slotIDs {
+		if id > 0 {
+			if k, err := mediafiles.SlotKind(ctx, db, id); err == nil && k == "book" {
+				return true
+			}
+		}
+	}
+	for _, id := range rel.MatchedSlotIDs {
+		if k, err := mediafiles.SlotKind(ctx, db, id); err == nil && k == "book" {
+			return true
+		}
+	}
+	return false
+}
+
 // preserveHiddenBookSource keeps a Source's stored book kind and book
 // categories intact when the Source is edited while the books switch is off.
 func preserveHiddenBookSource(src *domain.Source, isNew bool, oldKinds []string, oldCats map[string][]int) {

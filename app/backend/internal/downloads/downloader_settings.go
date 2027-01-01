@@ -609,7 +609,11 @@ func checkCategory(raw, adapter string) (string, error) {
 // checkAfterImport refuses a category after import on anything but
 // qBittorrent, and one that is a main category.
 func checkAfterImport(d domain.Downloader) error {
-	for _, c := range []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterImportBooks, d.CategoryAfterReplace} {
+	after := []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace}
+	if startup.FeatureOn(startup.Books) {
+		after = append(after, d.CategoryAfterImportBooks)
+	}
+	for _, c := range after {
 		if c == "" {
 			continue
 		}
@@ -628,6 +632,19 @@ func checkAfterImport(d domain.Downloader) error {
 
 // mainCategories are the categories new items go to, without the one after import.
 func mainCategories(d domain.Downloader) []string {
+	if !startup.FeatureOn(startup.Books) && d.CategoryBooks != "" {
+		hidden := d.CategoryBooks
+		d.CategoryBooks = ""
+		if len(d.VersionCategories) > 0 {
+			kept := make([]string, 0, len(d.VersionCategories))
+			for _, c := range d.VersionCategories {
+				if !sameCategory(c, hidden) {
+					kept = append(kept, c)
+				}
+			}
+			d.VersionCategories = kept
+		}
+	}
 	d.CategoryAfterImport = ""
 	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterImportBooks = "", "", "", ""
 	d.CategoryAfterReplace = ""

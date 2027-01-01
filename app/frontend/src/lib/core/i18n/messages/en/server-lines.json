@@ -3277,5 +3277,9 @@
 	"server.library.this-folder-could-not-be-read": "this folder could not be read",
 	"server.library.the-files-count-a-volume-that": "the files count a volume that nothing known of this book does; it can be another volume",
 	"server.library.title-and-author-fit": "title and author fit",
-	"server.discover.the-metadata-server-is-still-fetching": "the metadata server is still fetching this; try again in a minute"
+	"server.discover.the-metadata-server-is-still-fetching": "the metadata server is still fetching this; try again in a minute",
+	"server.importer.import-done-parts-placed-by": "Import done: {formword} ({newmain} parts) placed by {how}",
+	"server.importer.import-done-placed-by": "Import done: {formword} placed by {how}",
+	"server.importer.replaced-with-a-better-copy-3": "Replaced {formword} with a better copy",
+	"server.library.moved-files-to-the-holding-folder": "Moved {batch} files to the holding folder"
 }

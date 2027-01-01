@@ -66,10 +66,38 @@ func bookSubjectName(b *Book) string {
 	return name
 }
 
-// isHiddenBook reports whether e is about a book while the books switch is off.
+// isHiddenBook reports whether e is about a book (or a book Library folder)
+// while the books switch is off.
 func (s *Sender) isHiddenBook(ctx context.Context, e domain.Event) bool {
-	if startup.FeatureOn(startup.Books) || e.TitleID == nil {
+	if startup.FeatureOn(startup.Books) {
 		return false
 	}
-	return mediafiles.IsBookTitle(ctx, s.Store.Read(), *e.TitleID)
+	if e.TitleID != nil && mediafiles.IsBookTitle(ctx, s.Store.Read(), *e.TitleID) {
+		return true
+	}
+	if k, _ := e.Data["kind"].(string); k == "book" {
+		return true
+	}
+	return false
+}
+
+// isHiddenBookMessage reports whether m is about a book while the books switch
+// is off (including direct Sender.Send calls carrying Book, TitleID or Report).
+func (s *Sender) isHiddenBookMessage(ctx context.Context, m Message) bool {
+	if startup.FeatureOn(startup.Books) {
+		return false
+	}
+	if m.Book != nil {
+		return true
+	}
+	if m.Event != nil && s.isHiddenBook(ctx, *m.Event) {
+		return true
+	}
+	if m.TitleID != 0 && mediafiles.IsBookTitle(ctx, s.Store.Read(), m.TitleID) {
+		return true
+	}
+	if m.Report != nil && m.Report.TitleID != 0 && mediafiles.IsBookTitle(ctx, s.Store.Read(), m.Report.TitleID) {
+		return true
+	}
+	return false
 }

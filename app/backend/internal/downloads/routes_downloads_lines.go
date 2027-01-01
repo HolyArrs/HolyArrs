@@ -7,6 +7,7 @@ import (
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -106,4 +107,14 @@ func fillBookAuthors(ctx context.Context, db *sql.DB, rows []DownloadRow) {
 			}
 		}
 	}
+}
+
+// bookGrabHidden reports whether slotID belongs to a book while the books
+// switch is off, so stale or queued grabs never send to a Downloader.
+func bookGrabHidden(ctx context.Context, db *sql.DB, slotID int64) bool {
+	if startup.FeatureOn(startup.Books) || slotID <= 0 {
+		return false
+	}
+	kind, err := mediafiles.SlotKind(ctx, db, slotID)
+	return err == nil && kind == "book"
 }

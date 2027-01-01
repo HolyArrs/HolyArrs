@@ -267,4 +267,22 @@ func TestJudgeBookPickedEditionLanguage(t *testing.T) {
 	if v := judgeOne("Mara Ellwood - The Salt Lantern [ENG / EPUB]", anyEd); v.Passed {
 		t.Errorf("English release passed for German-original book with no edition picked: %+v", v.Reasons)
 	}
+
+	// Picked edition with 3-letter code ("deu") overrides Pick rules that only want English.
+	enOnlyRules := EbookFirst()
+	enOnlyRules.Language = LanguageRule{Wanted: []string{"en"}, OriginalOK: false}
+	edDE3 := BookEdition{ID: 53, Format: BookEbook, Name: "Die Salzlaterne", Language: "deu"}
+	pickedDE3 := BookTarget{Title: germanBook, Format: BookEbook, Authors: authors, Picked: &edDE3, Editions: []BookEdition{edDE3, edEN}}
+	judgeWith := func(name string, target BookTarget, rules PickRulesBody) Verdict {
+		p := releasename.Parse(name, releasename.Hints{Size: 2_000_000, Book: true, BookFormat: BookEbook})
+		rf := ReleaseFacts{Name: name, Parse: p, Size: 2_000_000, Protocol: "torrent", Seeders: &seeders}
+		m, reasons := MatchBook(&rf, target)
+		return Judge(rf, SlotSet{Match: m, SlotIDs: []int64{10}, Out: true, MatchReasons: reasons}, rules)
+	}
+	if v := judgeWith("Mara Ellwood - Die Salzlaterne (German) [EPUB]", pickedDE3, enOnlyRules); !v.Passed {
+		t.Errorf("German release refused for picked deu edition under en-only rules: %+v", v.Reasons)
+	}
+	if v := judgeWith("Mara Ellwood - The Salt Lantern [ENG / EPUB]", pickedDE3, enOnlyRules); v.Passed {
+		t.Errorf("English release passed when deu edition was picked under en-only rules: %+v", v.Reasons)
+	}
 }

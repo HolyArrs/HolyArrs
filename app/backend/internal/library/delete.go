@@ -499,6 +499,10 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return fmt.Errorf("moving %s to the holding folder: %w", filepath.Base(h.Path), diskErr)
 		}
+		if groupBook {
+			p.Held[i].Deleted = atOnce
+			bookBatch = append(bookBatch, map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To})
+		}
 		// Only a successfully held or removed, explicitly acknowledged copy loses
 		// its protection, so the holding retention policy can eventually clear it.
 		if h.Protected {
@@ -582,12 +586,9 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 			return nil
 		})
-		if groupBook {
-			p.Held[i].Deleted = atOnce
-			bookBatch = append(bookBatch, map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To})
-			continue
+		if !groupBook {
+			s.emitOneHeldEvent(ctx, titleID, &p.Held[i], subs, atOnce, by)
 		}
-		s.emitOneHeldEvent(ctx, titleID, &p.Held[i], subs, atOnce, by)
 	}
 	return nil
 }

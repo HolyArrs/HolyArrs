@@ -179,5 +179,15 @@ describe('history download rows', () => {
 		]);
 		expect(multiHeld).toHaveLength(1);
 		expect(multiHeld[0].events).toHaveLength(3);
+
+		// StopVersion emits file_held -> version_changed -> movie_file_removed (newest first).
+		const stopVer = groupDownloads([
+			delEv(33, 'movie_file_removed', 4, { held: 80 }),
+			delEv(32, 'version_changed', 3),
+			delEv(31, 'file_held', 2, { count: 80 })
+		]);
+		expect(stopVer).toHaveLength(2);
+		expect(stopVer[0].head.Kind).toBe('movie_file_removed');
+		expect(stopVer[0].events.map((e) => e.Kind)).toEqual(['movie_file_removed', 'file_held']);
 	});
 });

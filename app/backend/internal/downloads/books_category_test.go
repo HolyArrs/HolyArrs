@@ -182,4 +182,9 @@ func TestDownloaderBooksCategoryAndSwitchOffHiding(t *testing.T) {
 	if savedDr.CategoryBooks != "books" || savedDr.CategoryAfterImportBooks != "books-done" {
 		t.Fatalf("editing Downloader with books off lost book categories: got %q / %q", savedDr.CategoryBooks, savedDr.CategoryAfterImportBooks)
 	}
+	// Editing category_after_import to match the hidden category_books must NOT fail with ErrAfterImportSame while books is off.
+	afterBooksName := "books"
+	if _, err := Change(ctx, st, nil, drID, Input{Name: "Books qBit", Adapter: "qbittorrent", URL: "http://127.0.0.1:8080", CategoryAfterImport: &afterBooksName}, domain.System); err != nil {
+		t.Fatalf("hidden category_books blocked Downloader edit while books off: %v", err)
+	}
 }

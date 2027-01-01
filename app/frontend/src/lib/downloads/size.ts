@@ -67,13 +67,13 @@ export const KIND_TABS: { key: KindKey; label: string }[] = [
 ];
 
 /** A client category in plain words: tv_shows reads TV show, movies reads Movie, anything else loses its underscores. */
-export function categoryWords(c: string | undefined): string {
+export function categoryWords(c: string | undefined, booksOn = true): string {
 	const v = (c ?? '').trim();
 	if (!v) return '';
 	const low = v.toLowerCase();
 	if (/(^|[^a-z])(tv|shows?|series|sonarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.show');
 	if (/(^|[^a-z])(movies?|films?|radarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.movie');
-	if (/(^|[^a-z])(books?|ebooks?|audiobooks?|readarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.book');
+	if (booksOn && /(^|[^a-z])(books?|ebooks?|audiobooks?|readarr)([^a-z]|$)/.test(low.replace(/_/g, ' '))) return t('downloads.kind.book');
 	const words = v.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
 	return words.charAt(0).toUpperCase() + words.slice(1);
 }

@@ -181,11 +181,12 @@ func MatchBook(rel *ReleaseFacts, target BookTarget) (Match, []Reason) {
 		}
 	}
 	// When a specific edition is picked, its language (and title, if localized)
-	// decides what matches instead of the book's original language.
+	// decides what matches instead of the book's original language or Pick rules.
 	titleRef := target.Title
 	if target.Picked != nil {
 		if lang := bookLangCode(target.Picked.Language); lang != "" {
 			titleRef.OriginalLanguage = lang
+			b.PickedLanguage = lang
 		}
 		if edName := strings.TrimSpace(target.Picked.Name); edName != "" && !strings.EqualFold(edName, titleRef.Name) && !slices.Contains(titleRef.Aliases, edName) {
 			titleRef.Aliases = append(slices.Clone(titleRef.Aliases), edName)
@@ -470,9 +471,26 @@ func sameBookPlace(a, b string) bool {
 }
 
 func bookLangCode(s string) string {
+	if code, ok := normalizeLanguage(s); ok {
+		return code
+	}
 	s = strings.ToLower(strings.TrimSpace(s))
 	if i := strings.IndexAny(s, "-_"); i > 0 {
 		s = s[:i]
 	}
 	return s
+}
+
+func (v *Verdict) bookPickedLanguage(p releasename.Result, want string) {
+	if len(p.Languages) == 0 {
+		v.add("hard", "language", "pass", "no language in the name; assumed "+LanguageName(want)+" for the picked edition", 0)
+		return
+	}
+	for _, l := range p.Languages {
+		if SameLanguage(l, want) {
+			v.add("hard", "language", "pass", LanguageName(l)+" matches the picked edition", 0)
+			return
+		}
+	}
+	v.add("hard", "language", "fail", "language "+LanguageName(p.Languages[0])+" does not match the picked "+LanguageName(want)+" edition", 0)
 }

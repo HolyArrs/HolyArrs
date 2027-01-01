@@ -484,3 +484,17 @@ func IsBookTitle(ctx context.Context, q database.Querier, titleID int64) bool {
 	var kind string
 	return q.QueryRowContext(ctx, `SELECT kind FROM titles WHERE id = ?`, titleID).Scan(&kind) == nil && kind == "book"
 }
+
+// BookFileVersionFormat returns the version ID and book form ("ebook" or
+// "audiobook") of a File, or (0, "") when it is not a book copy.
+func BookFileVersionFormat(ctx context.Context, q database.Querier, fileID int64) (int64, string) {
+	if fileID <= 0 {
+		return 0, ""
+	}
+	var verID int64
+	var form string
+	if q.QueryRowContext(ctx, `SELECT v.id, coalesce(v.book_format, '') FROM files f JOIN versions v ON v.id = f.version_id WHERE f.id = ?`, fileID).Scan(&verID, &form) == nil && form != "" {
+		return verID, form
+	}
+	return 0, ""
+}

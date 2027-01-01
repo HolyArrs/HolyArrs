@@ -165,6 +165,9 @@ func (s *Sender) PluginReplay(ctx context.Context, names []string, after int64, 
 	}
 	var out []PluginReplayed
 	for _, e := range es {
+		if s.isHiddenBook(ctx, e) {
+			continue
+		}
 		name := PluginEventOf(e)
 		if name == "" {
 			continue // an import that placed nothing, say

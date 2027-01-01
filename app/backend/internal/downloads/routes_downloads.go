@@ -552,6 +552,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	health := []ClientHealth{}
 	if manage {
 		outside, health = a.clientRows(ctx, names, shown)
+		fillBookAuthors(ctx, db, outside)
 		// HolyArrs' own torrents take the ratio and the real size the reader's
 		// snapshot saw (the pane shows that size too).
 		if a.DLSync != nil {

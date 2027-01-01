@@ -81,8 +81,10 @@ func (s *Service) partWayEvent(ctx context.Context, t mediafiles.Title, p Remove
 }
 
 func (s *Service) emitOneHeldEvent(ctx context.Context, titleID int64, h *RemoveFile, subs []string, atOnce bool, by domain.Actor) {
+	data := map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}
+	s.addBookHeldMeta(ctx, h.FileID, data)
 	e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID, Summary: "Moved " + filepath.Base(h.Path) + " to the holding folder",
-		Data: map[string]any{"file_id": h.FileID, "from": h.Path, "to": h.To, "episodes": h.Episodes, "subtitles": subs}, GroupKey: GroupKey(titleID)}
+		Data: data, GroupKey: GroupKey(titleID)}
 	if atOnce {
 		e.Summary, e.Data["deleted"] = "Deleted "+filepath.Base(h.Path)+" for good", true
 		h.Deleted = true
@@ -102,6 +104,9 @@ func (s *Service) emitBookHeldEvent(ctx context.Context, titleID int64, batch []
 	if len(batch) == 1 {
 		data["file_id"] = batch[0]["file_id"]
 	}
+	if fid, ok := batch[0]["file_id"].(int64); ok {
+		s.addBookHeldMeta(ctx, fid, data)
+	}
 	e := &domain.Event{Actor: by, Kind: domain.EventFileHeld, TitleID: &titleID,
 		Summary:  fmt.Sprintf("Moved %d files to the holding folder", len(batch)),
 		Data:     data,
@@ -110,6 +115,12 @@ func (s *Service) emitBookHeldEvent(ctx context.Context, titleID int64, batch []
 		e.Summary, e.Data["deleted"] = fmt.Sprintf("Deleted %d files for good", len(batch)), true
 	}
 	s.Emit(ctx, e)
+}
+
+func (s *Service) addBookHeldMeta(ctx context.Context, fileID int64, data map[string]any) {
+	if verID, form := mediafiles.BookFileVersionFormat(ctx, s.Store.Read(), fileID); form != "" {
+		data["version_id"], data["book_format"] = verID, form
+	}
 }
 
 // missingForRemoval distinguishes an absent file from an unreadable Library

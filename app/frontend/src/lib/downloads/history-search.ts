@@ -156,11 +156,11 @@ export interface SearchState {
 	to?: string;
 }
 
-export function readSearch(params: Params): SearchState {
+export function readSearch(params: Params, booksOn = true): SearchState {
 	const f = readFilter(params);
 	const steps = [...new Set((params.get('step') ?? '').split(',').map((k) => mergedSteps[k] ?? k))].filter((k) => searchSteps.some((s) => s.key === k));
 	const t = params.get('type');
-	const type: MediaType = t === 'movies' || t === 'shows' || t === 'music' || t === 'books' ? t : '';
+	const type: MediaType = t === 'movies' || t === 'shows' || t === 'music' || (booksOn && t === 'books') ? t : '';
 	return { q: params.get('q') ?? '', steps, type, who: whoOf(params.get('who')), from: f.from, to: f.to };
 }
 

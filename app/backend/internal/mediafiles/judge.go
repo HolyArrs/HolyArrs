@@ -610,6 +610,8 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	v.size(rel, rules, step, set.RuntimeMinutes)
 	if p.Music != nil {
 		v.add("hard", "language", "pass", "music: the language is not checked", 0)
+	} else if p.Book != nil && p.Book.PickedLanguage != "" {
+		v.bookPickedLanguage(p, p.Book.PickedLanguage)
 	} else if p.Book != nil && len(rules.Language.Wanted) == 0 && (len(p.Languages) == 0 || title.OriginalLanguage == "") {
 		v.add("hard", "language", "pass", "book: the language is not checked", 0)
 	} else {

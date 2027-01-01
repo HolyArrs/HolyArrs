@@ -40,7 +40,11 @@ type BookInfo struct {
 	// Hints.BookFormat or by the book matcher so StepFor knows which ladder
 	// applies to a dual-form Release.
 	WantedForm string `json:"-"`
-	Conf       Conf   `json:"conf"`
+	// PickedLanguage is the normalized ISO 639-1 language of an explicitly
+	// picked book edition; when set, Judge compares against it instead of
+	// rules.Language or Title.OriginalLanguage.
+	PickedLanguage string `json:"-"`
+	Conf           Conf   `json:"conf"`
 }
 
 // IsBook reports whether the name was read as a book Release.

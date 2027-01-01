@@ -24,7 +24,7 @@
 
 	let { titleById, people, me }: { titleById: Map<number, TitleView>; people: Map<number, string>; me?: number } = $props();
 
-	const st = $derived(readSearch(page.url.searchParams));
+	const st = $derived(readSearch(page.url.searchParams, !session.held('books')));
 	// Owners and admins can narrow to one Source's grabs and pauses; feed checks stay hidden.
 	// ?source= holds one Indexer id (the server narrows to it) or several, which are matched by name here; ?member= holds the picked people.
 	const srcIds = $derived(idList(page.url.searchParams.get('source')));

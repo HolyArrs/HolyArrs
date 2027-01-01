@@ -1,4 +1,5 @@
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { session } from '#lib/core/session.svelte.ts';
 import { COL, COLUMNS, IDS, KEY, MAX_W, MIN_W, OLD_KEY, defaults, dump, load, move, moveVisible, nextSort, toggle as toggleCol, visible, type ColId, type Layout, type SwarmFacet } from './columns.ts';
 import { tick } from 'svelte';
 import { KIND_WORD } from './size.ts';
@@ -162,7 +163,7 @@ export function createColumns(ctx: ColumnsContext) {
 	// The Source column hugs the client logo; its header is an icon.
 	const SRC_W = 24;
 	/** Turns a type word into its icon; anything else has none. */
-	const kindIcon = (w: string) => (w === KIND_WORD.movie ? 'film' : w === KIND_WORD.show ? 'tv' : w === KIND_WORD.book || /\b(books?|ebooks?|audiobooks?|readarr)\b/i.test(w) ? 'book' : w === KIND_WORD.artist || /music|audio|lidarr/i.test(w) ? 'music' : null);
+	const kindIcon = (w: string) => (w === KIND_WORD.movie ? 'film' : w === KIND_WORD.show ? 'tv' : !session.held('books') && (w === KIND_WORD.book || /\b(books?|ebooks?|audiobooks?|readarr)\b/i.test(w)) ? 'book' : w === KIND_WORD.artist || /music|audio|lidarr/i.test(w) ? 'music' : null);
 	// Three poster sizes; dragging the Poster edge snaps between them.
 	const POSTER_W = [32, 46, 62];
 	// Type is an icon, or a coloured word when dragged wider.
