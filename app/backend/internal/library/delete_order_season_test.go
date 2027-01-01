@@ -73,7 +73,10 @@ func TestDeleteOrderSeasonKeepsASharedFile(t *testing.T) {
 					return err
 				}
 			}
-			_, err := tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", sh.files[0].ID, sh.files[1].SlotIDs[0])
+			if _, err := tx.Exec("UPDATE slots SET file_id = ? WHERE id = ?", sh.files[0].ID, sh.files[1].SlotIDs[0]); err != nil {
+				return err
+			}
+			_, err := tx.Exec("UPDATE files SET slot_ids = json_array(?, ?) WHERE id = ?", sh.files[0].SlotIDs[0], sh.files[1].SlotIDs[0], sh.files[0].ID)
 			return err
 		}); err != nil {
 			t.Fatal(err)

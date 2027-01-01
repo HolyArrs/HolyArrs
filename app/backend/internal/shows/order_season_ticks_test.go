@@ -212,7 +212,7 @@ func TestOrderSeasonNamesStayPut(t *testing.T) {
 		t.Fatalf("clearing on an ordered show: %v", err)
 	}
 	var left int
-	if err := s.Read().QueryRow("SELECT count(*) FROM parts WHERE title_id = ? AND other_names != '[]'", ti.ID).Scan(&left); err != nil || left != 1 {
+	if err := s.Read().QueryRow("SELECT count(*) FROM parts WHERE title_id = ? AND other_names LIKE '%Blood War%'", ti.ID).Scan(&left); err != nil || left != 1 {
 		t.Fatalf("names left %d, %v", left, err)
 	}
 }
