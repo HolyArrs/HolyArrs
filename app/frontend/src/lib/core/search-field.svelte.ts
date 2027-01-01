@@ -41,8 +41,30 @@ export function focusField(select = false): boolean {
 	return false;
 }
 
-// Focus used when Search opens by itself. Touch screens skip it so the keyboard only comes up on a tap.
+// iOS opens the keyboard only for a focus made during the tap itself, and Search's field is not on the page yet by then. An unseen field takes the focus and the first letters, and focusOnOpen passes both on.
+let standIn: HTMLInputElement | null = null;
+export function focusOnTap() {
+	standIn?.remove();
+	const el = document.createElement('input');
+	el.setAttribute('aria-hidden', 'true');
+	el.autocomplete = 'off';
+	el.style.cssText = 'position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none';
+	el.onblur = () => {
+		el.remove();
+		if (standIn === el) standIn = null;
+	};
+	standIn = el;
+	document.body.append(el);
+	el.focus({ preventScroll: true });
+}
+
+// Focus used when Search opens by itself. Touch screens skip it, unless a tap on Search asked for it, so the keyboard only comes up on a tap.
 export function focusOnOpen(): boolean {
+	if (standIn) {
+		if (standIn.value) searchField.term = standIn.value;
+		scrollTo(0, 0);
+		return focusField();
+	}
 	if (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) return false;
 	return focusField();
 }

@@ -33,6 +33,7 @@
 	import type { Health, HealthChecks } from '#lib/health/index.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
+	import { focusOnTap } from '#lib/core/search-field.svelte.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
 	import { api } from '#lib/core/api.ts';
 	import { profile } from '#lib/accounts/index.ts';
@@ -419,7 +420,7 @@
 			<div class="acts">
 				{#if !(welcomeOn && owner)}<FinishSetupCard steps={attentionView.setupParts} />{/if}
 				<span class="wide-only"><Button variant="secondary" icon="search" href={to('/search')}>{t('home.search')}</Button><Button variant="secondary" icon="compass" href={to('/explore')}>{t('home.explore')}</Button></span>
-				<span class="phone-only"><IconButton icon="search" label={t('home.search')} variant="tinted" size="lg" href={to('/search')} tooltip={false} /><IconButton icon="compass" label={t('home.explore')} variant="tinted" size="lg" href={to('/explore')} tooltip={false} /></span>
+				<span class="phone-only"><IconButton icon="search" label={t('home.search')} variant="tinted" size="lg" href={to('/search')} tooltip={false} data-sveltekit-reset="false" onclick={focusOnTap} /><IconButton icon="compass" label={t('home.explore')} variant="tinted" size="lg" href={to('/explore')} tooltip={false} /></span>
 			</div>
 		</div>
 	</div>

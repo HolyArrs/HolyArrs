@@ -1,21 +1,21 @@
 <script lang="ts" module>
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { IconName } from '#lib/ui/Icon.svelte';
-	export type Tab = { label: string; icon: IconName; href?: string; current?: boolean; badge?: number; dot?: boolean | 'bad'; onclick?: () => void };
+	export type Tab = { label: string; icon: IconName; href?: string; current?: boolean; badge?: number; dot?: boolean | 'bad'; onclick?: () => void; keepFocus?: boolean };
 </script>
 
 <script lang="ts">
 	import Icon from '#lib/ui/Icon.svelte';
 	import { press } from '#lib/core/motion.ts';
 
-	// Phone bottom tab bar: translucent and safe-area aware. Items are links, or buttons (with onclick) that open a sheet such as More.
+	// Phone bottom tab bar: translucent and safe-area aware. Items are links, or buttons (with onclick) that open a sheet such as More. A link's onclick runs as it is tapped; keepFocus leaves the focus and the scroll as they are when it opens.
 	let { items, label }: { items: Tab[]; label?: string } = $props();
 </script>
 
 <nav class="ui-tabbar tabbar" aria-label={label ?? t('frame.tabs.quick')}>
 	{#each items as tab (tab.label)}
 		{#if tab.href}
-			<a class="tab" class:active={tab.current} href={tab.href} aria-current={tab.current ? 'page' : undefined} use:press={'round'}>
+			<a class="tab" class:active={tab.current} href={tab.href} aria-current={tab.current ? 'page' : undefined} data-sveltekit-reset={tab.keepFocus ? 'false' : undefined} onclick={tab.onclick} use:press={'round'}>
 				<span class="ic"><Icon name={tab.icon} size={22} />{#if tab.badge}<b class="count" aria-hidden="true">{tab.badge}</b>{/if}</span><span>{tab.label}</span>
 			</a>
 		{:else}

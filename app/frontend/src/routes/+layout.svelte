@@ -59,7 +59,7 @@
 	import { trackInputModality } from './(frame)/focus.ts';
 	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import { forgetPluginPages, pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
-	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
+	import { focusField, focusOnTap, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { flow, noteTyping, reloadWhenFree, takeWord, UpdateScreen, updateTold } from '#lib/updates/index.ts';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -358,13 +358,19 @@
 	const settingsItems = $derived(settingsOn ? (settingsNow.answer?.items ?? []) : []);
 	const tabReasons = $derived(dotReasons({ settings: settingsItems, decisions: decisions.count, waiting: inbox.waiting, unseen: toasts.unseen(), manager }));
 	const settingsReasons = $derived(dotReasons({ settings: settingsItems, decisions: 0, waiting: 0, unseen: 0, manager: true }));
+	// A tap on Search is there to type, so the field is ready and the keyboard up.
+	function openSearch() {
+		if (path !== '/search') return focusOnTap();
+		focusField();
+		scrollTo(0, 0);
+	}
 	const tabs = $derived.by<Tab[]>(() => {
 		const list: Tab[] = [];
 		const add = (href: string, label: string, icon: Tab['icon']) => list.push({ href: to(href), label, icon, current: href === '/' ? path === '/' : path === href || path.startsWith(href + '/') });
 		add('/', t('frame.nav.home'), 'home');
 		add('/explore', t('frame.nav.explore'), 'compass');
 		add('/library', t('frame.nav.library'), 'library');
-		add('/search', t('frame.layout.search'), 'search');
+		list.push({ href: to('/search'), label: t('frame.layout.search'), icon: 'search', current: path === '/search', keepFocus: true, onclick: openSearch });
 		if (!manager && allowed('wishlist') && !offPartName(partsNow.answer, '/requests')) {
 			list.push({ href: to('/requests'), label: t('frame.nav.requests'), icon: 'requests', current: path.startsWith('/requests'), badge: inbox.unread || undefined });
 		}

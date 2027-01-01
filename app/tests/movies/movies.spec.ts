@@ -342,6 +342,42 @@ test('on a phone (390) Back keeps the words, the results and the scroll', async 
 	await ctx.close();
 });
 
+test('on a phone (390) a tap on Search is ready to type, and the first result shows above the keyboard', async ({ browser }) => {
+	const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+	const p = await ctx.newPage();
+	await signIn(p, owner());
+	const box = p.getByTestId('search-box-phone');
+	const tab = p.locator('nav.tabbar').getByRole('link', { name: 'Search' });
+	// Opened by its address, nothing was tapped: the keyboard stays down.
+	await p.goto('/search');
+	await expect(box).toBeVisible();
+	await expect(box).not.toBeFocused();
+	// The tab gives the field the cursor on Search itself too.
+	await tab.tap();
+	await expect(box).toBeFocused();
+
+	await p.goto('/library');
+	await tab.tap();
+	await expect(p).toHaveURL(/\/search$/);
+	await expect(box).toBeFocused();
+	await expect(p.locator('.ui-mosaic')).toHaveCount(0);
+	await p.keyboard.type('Driftwood');
+	const card = p.getByRole('main').getByRole('link', { name: /^Driftwood Moon,/ }).first();
+	await expect(card).toBeVisible();
+	// A phone keyboard with its bars leaves about 400 px of this screen.
+	await expect.poll(() => card.evaluate((el) => Math.round(el.getBoundingClientRect().bottom))).toBeLessThan(400);
+
+	// The × only clears, and keeps the cursor; the arrow closes Search.
+	const clear = p.locator('.phone-field').getByRole('button', { name: 'Clear the search' });
+	await clear.tap();
+	await expect(box).toHaveValue('');
+	await expect(box).toBeFocused();
+	await expect(clear).toHaveCount(0);
+	await p.getByTestId('search-page-close').tap();
+	await expect(p).toHaveURL(/\/library/);
+	await ctx.close();
+});
+
 test('the top-bar search opens Search with Library results; a movie not in the Library opens its details with Add', async () => {
 	await page.goto('/');
 	// The one search field sits in the top bar; typing opens the Search page with the words.
