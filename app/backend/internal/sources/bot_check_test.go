@@ -15,6 +15,7 @@ import (
 // TestBotCheck_ToldApartFromRefusedKey checks that a bot check or ban page is told apart from a refused key, while a plain 403 still means the key.
 // Only a local fake server answers, never a real site.
 func TestBotCheck_ToldApartFromRefusedKey(t *testing.T) {
+	plain := map[string]string{"Server": "cloudflare", "Content-Type": "text/plain; charset=UTF-8"}
 	for _, c := range []struct {
 		name   string
 		status int
@@ -30,6 +31,12 @@ func TestBotCheck_ToldApartFromRefusedKey(t *testing.T) {
 		{"ddos-guard", 503, html("ddos-guard"), "<html><head><title>DDoS-Guard</title></head></html>", KindBlocked, BlockBotCheck},
 		{"cloudflare ban", 403, html("cloudflare"), "<html><head><title>Access denied | x used Cloudflare to restrict access</title></head><body>Error code: 1020</body></html>", KindBlocked, BlockSiteBan},
 		{"cloudflare firewall block", 403, html("cloudflare"), "<html><head><title>Attention Required! | Cloudflare</title></head><body><h1>Sorry, you have been blocked</h1></body></html>", KindBlocked, BlockSiteBan},
+		{"cloudflare ban in plain text", 403, plain, "error code: 1006", KindBlocked, BlockSiteBan},
+		{"cloudflare ban in plain text with a line end", 403, plain, "error code: 1020\n", KindBlocked, BlockSiteBan},
+		{"site's own plain text naming a ban code", 403, plain, "invalid api key, error code: 1006", KindLoginRefused, ""},
+		{"plain text code that is no ban", 403, plain, "error code: 1000", KindLoginRefused, ""},
+		{"cloudflare rate limit in plain text", 429, plain, "error code: 1015", KindRateLimited, ""},
+		{"ban text from another server", 403, map[string]string{"Content-Type": "text/plain"}, "error code: 1006", KindLoginRefused, ""},
 		{"plain 403", 403, nil, "Forbidden", KindLoginRefused, ""},
 		{"cloudflare 403 without a check page", 403, map[string]string{"Server": "cloudflare"}, "invalid api key", KindLoginRefused, ""},
 		{"site's own 403 page behind cloudflare", 403, html("cloudflare"), "<html><head><title>Invalid API key</title></head><body><script src=\"/cdn-cgi/challenge-platform/scripts/jsd/main.js\"></script><div id=\"cf-chl-widget-1\"></div></body></html>", KindLoginRefused, ""},

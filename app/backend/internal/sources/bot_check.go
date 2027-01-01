@@ -39,6 +39,9 @@ var (
 	// banPage matches Cloudflare's access denied and firewall pages.
 	// Error codes 1005 to 1012 and 1020 are bans, not checks, and so is "you have been blocked".
 	banPage = regexp.MustCompile(`error code:?\s*(100[5-9]|101[0-2]|1020)\b|<title>\s*access denied|sorry, you have been blocked`)
+	// plainBan is a whole answer that is only a ban code: Cloudflare sends it as one line of text,
+	// not a page, to a caller that is no browser.
+	plainBan = regexp.MustCompile(`^\s*error code:?\s*(100[5-9]|101[0-2]|1020)\s*$`)
 )
 
 // BlockOf returns the kind of block a paused Source is under, or "".
@@ -62,13 +65,18 @@ func botCheck(resp *http.Response, body []byte) string {
 		return ""
 	}
 	// A 429 is a rate limit unless the header said challenge.
-	// Only an HTML page can be a check page, so a feed's own XML or JSON error stays what it is.
-	if resp.StatusCode != http.StatusForbidden && resp.StatusCode != http.StatusServiceUnavailable ||
-		!strings.Contains(strings.ToLower(resp.Header.Get("Content-Type")), "html") {
+	if resp.StatusCode != http.StatusForbidden && resp.StatusCode != http.StatusServiceUnavailable {
 		return ""
 	}
 	// Only the first 64 KiB is read, since a check page puts its markers near the top.
 	low := bytes.ToLower(body[:min(len(body), 64<<10)])
+	if plainBan.Match(low) {
+		return BlockSiteBan
+	}
+	// Only an HTML page can be a check page, so a feed's own XML or JSON error stays what it is.
+	if !strings.Contains(strings.ToLower(resp.Header.Get("Content-Type")), "html") {
+		return ""
+	}
 	switch {
 	case banPage.Match(low):
 		return BlockSiteBan
