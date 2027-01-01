@@ -3281,5 +3281,7 @@
 	"server.importer.import-done-parts-placed-by": "Import done: {formword} ({newmain} parts) placed by {how}",
 	"server.importer.import-done-placed-by": "Import done: {formword} placed by {how}",
 	"server.importer.replaced-with-a-better-copy-3": "Replaced {formword} with a better copy",
-	"server.library.moved-files-to-the-holding-folder": "Moved {batch} files to the holding folder"
+	"server.library.moved-files-to-the-holding-folder": "Moved {batch} files to the holding folder",
+	"server.downloads.the-download-has-no-book-files": "the download has no book files to import; use Import files by hand",
+	"server.downloads.this-book-copy-already-has-a": "this book copy already has a file; send replace to put this one in its place"
 }

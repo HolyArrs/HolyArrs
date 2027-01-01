@@ -41,10 +41,11 @@ func bookRenameTargets(ctx context.Context, db Reader, ns mediafiles.NamingSetti
 	if t.Year != nil {
 		year = *t.Year
 	}
-	// Resolve each Version's base folder; two copies of the same form whose
-	// pattern gives the same folder keep the second copy's [label].
-	verFolder := map[int64]string{}
-	seenSameFormat := map[[2]string]int64{} // [book_format, lower(folder)] -> first version id
+	allVers, err := mediafiles.VersionsOfTitle(ctx, db, t.ID)
+	if err != nil {
+		return nil, nil, err
+	}
+	verFolder := mediafiles.BookVersionFolders(ns, t, year, allVers, meta)
 	var verIDs []int64
 	for vid := range byVer {
 		verIDs = append(verIDs, vid)
@@ -59,24 +60,14 @@ func bookRenameTargets(ctx context.Context, db Reader, ns mediafiles.NamingSetti
 		}
 		return cmp.Compare(a, b)
 	})
-	for _, vid := range verIDs {
-		v := versions[vid]
-		bf := bookFactsFor(t, year, v, meta, "", 0, 1)
-		folder := mediafiles.BookFolderPath(ns, bf)
-		key := [2]string{v.BookFormat, strings.ToLower(folder)}
-		if other, exists := seenSameFormat[key]; exists && other != v.ID && v.Label != "" {
-			if cand := folder + " [" + mediafiles.CleanWith(ns.For(mediafiles.PartBooks), v.Label) + "]"; len(cand) <= 200 {
-				folder = cand
-			}
-		}
-		seenSameFormat[[2]string{v.BookFormat, strings.ToLower(folder)}] = v.ID
-		verFolder[vid] = folder
-	}
 	targets := make(map[int64]string, len(ordered))
 	for _, vid := range verIDs {
 		v := versions[vid]
 		vfiles := byVer[vid]
 		folder := verFolder[vid]
+		if folder == "" {
+			folder = mediafiles.BookFolderPath(ns, mediafiles.BookFactsFor(t, year, v, meta, "", 0, 1))
+		}
 		total := len(vfiles)
 		for i, f := range vfiles {
 			part := 0
@@ -90,34 +81,11 @@ func bookRenameTargets(ctx context.Context, db Reader, ns mediafiles.NamingSetti
 			if v.BookFormat == mediafiles.BookAudiobook {
 				parts = total
 			}
-			bf := bookFactsFor(t, year, v, meta, path.Ext(f.RelativePath), part, parts)
+			bf := mediafiles.BookFactsFor(t, year, v, meta, path.Ext(f.RelativePath), part, parts)
 			targets[f.ID] = path.Join(folder, mediafiles.BookFile(ns, bf))
 		}
 	}
 	return ordered, targets, nil
-}
-
-func bookFactsFor(t mediafiles.Title, year int, v mediafiles.Version, meta mediafiles.BookNamingMeta, ext string, part, parts int) mediafiles.BookFacts {
-	bf := mediafiles.BookFacts{
-		Author:       meta.Author,
-		AuthorSort:   meta.AuthorSort,
-		Title:        t.Name,
-		Series:       meta.Series,
-		SeriesNumber: meta.SeriesNumber,
-		Year:         year,
-		Part:         part,
-		Parts:        parts,
-		Ext:          ext,
-	}
-	if ed, ok := mediafiles.ShownBookEdition(v, meta.Editions); ok {
-		if v.BookFormat == mediafiles.BookAudiobook && len(ed.Narrators) > 0 {
-			bf.Narrator = strings.Join(ed.Narrators, ", ")
-		}
-		if v.BookEditionID != nil && ed.Name != "" && !strings.EqualFold(strings.TrimSpace(ed.Name), strings.TrimSpace(t.Name)) {
-			bf.Edition = ed.Name
-		}
-	}
-	return bf
 }
 
 // emptyOldBookFolder moves companion files (cover.jpg, notes, booklets) from

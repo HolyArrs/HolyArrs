@@ -24,6 +24,10 @@ import (
 // in_library while parts are missing, and a crash or read-only/full disk leaves
 // the source whole and no partial book recorded in the Library.
 func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain.Downloader, dryRun bool, by domain.Actor) (*mediafiles.Import, error) {
+	return im.importBookWith(ctx, d, dr, dryRun, false, by)
+}
+
+func (im *Importer) importBookWith(ctx context.Context, d domain.Download, dr domain.Downloader, dryRun, confirmed bool, by domain.Actor) (*mediafiles.Import, error) {
 	db := im.Store.Read()
 	var sl mediafiles.Slot
 	var ver mediafiles.Version
@@ -34,10 +38,11 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	if err := database.Get(ctx, db, "slots", d.SlotIDs[0], &sl); err != nil {
 		return nil, err
 	}
-	if !dryRun && sl.State != mediafiles.SlotDownloading && sl.State != mediafiles.SlotImporting {
+	okState := sl.State == mediafiles.SlotDownloading || sl.State == mediafiles.SlotImporting || (confirmed && sl.State == mediafiles.SlotNeedsADecision)
+	if !dryRun && !okState {
 		return nil, fmt.Errorf("slot %d is %s; nothing to import", sl.ID, sl.State)
 	}
-	if !dryRun && sl.ActiveDownloadID != nil && *sl.ActiveDownloadID != d.ID {
+	if !dryRun && !confirmed && sl.ActiveDownloadID != nil && *sl.ActiveDownloadID != d.ID {
 		return nil, fmt.Errorf("slot %d waits for download %d, not %d; nothing to import", sl.ID, *sl.ActiveDownloadID, d.ID)
 	}
 	for _, g := range []struct {
@@ -119,9 +124,11 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 			} else if _, err := database.Insert(tx, "imports", imp, by); err != nil {
 				return err
 			}
-			if sl.State == mediafiles.SlotDownloading {
-				if err := mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotImporting, "importing", by); err != nil {
-					return err
+			if sl.State == mediafiles.SlotDownloading || sl.State == mediafiles.SlotNeedsADecision {
+				if sl.State == mediafiles.SlotDownloading {
+					if err := mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotImporting, "importing", by); err != nil {
+						return err
+					}
 				}
 			}
 			return mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotNeedsADecision, reason, by)
@@ -221,7 +228,7 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		bf = filterBookFolder(bf, baseDir, allowedAbs)
 	}
 
-	picked, extras, pickWhy := selectBookForm(bf, ver.BookFormat, pr.Body)
+	picked, extras, pickWhy := selectBookForm(bf, ver.BookFormat, pr.Body, confirmed)
 	if pickWhy != "" {
 		// If there were no book files at all, say clearly when the download held a video instead.
 		if pickWhy == "no book files found in the download" && hasVideoCandidate(cands, unpacked) {
@@ -229,26 +236,30 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 		}
 		return failCard(pickWhy)
 	}
+	if !confirmed {
+		names, authors, series, err := mediafiles.BookNamesOf(ctx, db, ti.ID)
+		if err != nil {
+			return nil, err
+		}
+		if why := checkBookContents(picked, ver, names, authors, series, meta.Editions); why != "" {
+			return failCard(why)
+		}
+	}
 
-	// Build naming facts and destination paths for all parts and companion files.
+	// Build naming facts and destination paths using the same shared functions
+	// as book renaming so second narrations get distinct folders and a rename
+	// right after an import has nothing to move.
 	year := 0
 	if ti.Year != nil {
 		year = *ti.Year
 	}
-	narrator := bookNarratorFor(ver, meta.Editions, picked)
-	facts := mediafiles.BookFacts{
-		Author:       meta.Author,
-		AuthorSort:   meta.AuthorSort,
-		Title:        ti.Name,
-		Series:       meta.Series,
-		SeriesNumber: meta.SeriesNumber,
-		Year:         year,
-		Narrator:     narrator,
-		Parts:        len(picked.Parts),
+	allVers, err := mediafiles.VersionsOfTitle(ctx, db, ti.ID)
+	if err != nil {
+		return nil, err
 	}
-	folder := safeFolder(ver.FolderName)
-	if folder == "" || folder == "." || folder == ".." {
-		folder = mediafiles.BookFolderPath(ns, facts)
+	folder := mediafiles.BookVersionFolders(ns, ti, year, allVers, meta)[ver.ID]
+	if folder == "" {
+		folder = mediafiles.BookFolderPath(ns, mediafiles.BookFactsFor(ti, year, ver, meta, "", 0, 1))
 	}
 
 	// Read all existing present files of THIS book Version before planning
@@ -267,14 +278,21 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	}
 
 	mainSteps := make([]mediafiles.PlanStep, 0, len(picked.Parts))
+	totalParts := 1
+	if ver.BookFormat == mediafiles.BookAudiobook {
+		totalParts = len(picked.Parts)
+	}
 	for i, part := range picked.Parts {
 		src := filepath.Join(baseDir, filepath.FromSlash(part.Path))
-		pf := facts
-		pf.Part = i + 1
-		pf.Ext = filepath.Ext(part.Path)
-		if pf.Ext == "" {
-			pf.Ext = "." + strings.ToLower(part.Type)
+		ext := filepath.Ext(part.Path)
+		if ext == "" {
+			ext = "." + strings.ToLower(part.Type)
 		}
+		partNum := 0
+		if totalParts > 1 && ver.BookFormat == mediafiles.BookAudiobook {
+			partNum = i + 1
+		}
+		pf := mediafiles.BookFactsFor(ti, year, ver, meta, ext, partNum, totalParts)
 		targetName := mediafiles.BookFile(ns, pf)
 		targetPath := filepath.Join(lf.Path, filepath.FromSlash(folder), targetName)
 		mainSteps = append(mainSteps, mediafiles.PlanStep{
@@ -351,7 +369,7 @@ func (im *Importer) importBook(ctx context.Context, d domain.Download, dr domain
 	imp.State = "placing"
 	movedSlot := false
 	if err := im.Store.Write(ctx, func(tx *sql.Tx) error {
-		if sl.State == mediafiles.SlotDownloading {
+		if sl.State == mediafiles.SlotDownloading || (confirmed && sl.State == mediafiles.SlotNeedsADecision) {
 			if err := mediafiles.MoveSlotTx(tx, sl.ID, mediafiles.SlotImporting, "importing", by); err != nil {
 				return err
 			}

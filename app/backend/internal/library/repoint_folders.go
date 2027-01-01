@@ -155,7 +155,14 @@ func planRepoint(ctx context.Context, db *sql.DB, ns mediafiles.NamingSettings) 
 			if err != nil {
 				return nil, err
 			}
-			want = mediafiles.BookFolderPath(ns, bookFactsFor(t, year, v, meta, "", 0, 1))
+			allVers, err := mediafiles.VersionsOfTitle(ctx, db, t.ID)
+			if err != nil {
+				return nil, err
+			}
+			want = mediafiles.BookVersionFolders(ns, t, year, allVers, meta)[v.ID]
+			if want == "" {
+				want = mediafiles.BookFolderPath(ns, mediafiles.BookFactsFor(t, year, v, meta, "", 0, 1))
+			}
 		}
 		fold, ok := folds[lf.Path]
 		if !ok {

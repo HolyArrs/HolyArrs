@@ -113,14 +113,23 @@ func commonStart(names []string) int {
 	return n
 }
 
-// placesByTag reads disc and track from the tags, with the disc of the names
-// where the tags have none.
+// placesByTag reads disc and track from the tags, keeping folder part/disc
+// first and falling back to filename part/disc only when tags alone collide.
 func placesByTag(files []*found, names []Place) (at []Place, ok bool) {
 	at = make([]Place, len(files))
 	for i, f := range files {
 		if f.Track == 0 {
 			return nil, false
 		}
+		at[i] = Place{Part: f.at.Part, Disc: f.Disc, Track: f.Track}
+		if f.Disc == 0 {
+			at[i].Disc = f.at.Disc
+		}
+	}
+	if distinct(at) {
+		return at, true
+	}
+	for i, f := range files {
 		at[i] = Place{Part: names[i].Part, Disc: f.Disc, Track: f.Track}
 		if f.Disc == 0 {
 			at[i].Disc = names[i].Disc
