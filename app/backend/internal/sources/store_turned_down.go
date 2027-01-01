@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"log"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -101,6 +102,7 @@ func (l *turnedDownLists) of(slotID int64) []string {
 	if !ok && l.err == nil {
 		names, err := l.read([]int64{slotID})
 		if err != nil {
+			log.Printf("sources: turned-down Releases unread, so nothing is picked: %v", err)
 			l.err = err
 			return nil
 		}
