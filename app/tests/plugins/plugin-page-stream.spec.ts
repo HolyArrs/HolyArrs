@@ -256,6 +256,7 @@ for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) 
 		let perms: string[] | undefined;
 		let inLibrary: number | undefined;
 		const sent: unknown[] = [];
+		let hold: Promise<void> | undefined;
 		const show = () => ({ kind: 'show', source: 'tmdb', ids: { tmdb: '1396' }, name: 'Harbor Nine', year: 2008, seasons: [{ number: 1 }, { number: 2 }], title_id: inLibrary });
 		await page.route('**/api/v1/auth/me', async (route) => {
 			const r = await route.fetch();
@@ -269,6 +270,7 @@ for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) 
 		await page.route('**/api/v1/asks', async (route) => {
 			if (route.request().method() !== 'POST') return route.fallback();
 			sent.push(route.request().postDataJSON());
+			await hold;
 			return route.fulfill({ json: { ask: { id: 5, kind: 'show', name: 'Harbor Nine', state: 'waiting', state_label: 'Waiting', people: [], seasons: [] }, joined: false, already: false } });
 		});
 		await page.route('**/api/v1/shows', (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 201, json: { title: { id: 2, kind: 'show', name: 'Harbor Nine' } } }) : route.fallback()));
@@ -306,6 +308,20 @@ for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) 
 		await expect(page.locator('iframe')).toBeFocused();
 		expect(sent).toHaveLength(1);
 		await expect(page).toHaveURL(/\/add-ons\/player\/ask$/);
+
+		// Closed while the request is on its way: the page hears how it ended, and no other window opens until then.
+		let release = () => {};
+		hold = new Promise((done) => (release = done));
+		await frame.getByRole('button', { name: 'Show' }).click();
+		await dialog.locator('button[type="submit"]').click();
+		await expect.poll(() => sent.length).toBe(2);
+		await page.keyboard.press('Escape');
+		await expect(dialog).toHaveCount(0);
+		await frame.getByRole('button', { name: 'Movie' }).click();
+		await expect.poll(async () => (await answers()).slice(2)).toEqual([{ id: 3, status: 400, requested: false }]);
+		release();
+		await expect.poll(async () => (await answers()).slice(3)).toEqual([{ id: 2, status: 200, requested: true }]);
+		await expect(dialog).toHaveCount(0);
 
 		// Nothing to request: it is in the Library, or the person may not request at all.
 		inLibrary = 2;

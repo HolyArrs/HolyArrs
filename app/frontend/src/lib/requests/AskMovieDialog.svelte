@@ -118,11 +118,19 @@
 			if (err instanceof ApiError && err.status === 409) onrefused?.(picked, err.body);
 		} finally {
 			busy = false;
+			if (shutEarly) closed();
 		}
+	}
+
+	// Closed while it is being sent: whoever opened this hears it once the answer is in, so they know how it ended.
+	let shutEarly = false;
+	function closed() {
+		shutEarly = busy;
+		if (!shutEarly) onclose?.();
 	}
 </script>
 
-<Sheet bind:open={sheetOpen} {onclose} size="sm" title={picked ? t('requests.ask.title', { name: `${picked.name}${picked.year ? ` (${picked.year})` : ''}` }) : t('requests.askMovie.titleBare')}>
+<Sheet bind:open={sheetOpen} onclose={closed} size="sm" title={picked ? t('requests.ask.title', { name: `${picked.name}${picked.year ? ` (${picked.year})` : ''}` }) : t('requests.askMovie.titleBare')}>
 	{#if picked}
 		<form id="ask-movie-title" class="sheet-form" onsubmit={ask}>
 			<p class="small muted">{theirs ? t('requests.askMovie.already', { state: serverWords(theirs.state_label) }) : t('requests.askMovie.hear')}</p>

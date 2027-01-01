@@ -570,11 +570,11 @@ A page can also open the window behind the **+** on a title card, for one movie 
 window.parent.postMessage({id: 8, request: {kind: "show", id: "tmdb:1396"}}, "*");
 ```
 
-`kind` is `movie` or `show`, and `id` is its TMDB id. The person picks the seasons and quality and confirms; people who manage the Library get the window that adds it. Your page stays open under it, requests nothing itself and needs no permission for it. HolyArrs answers once, with `{id, status, requested}`:
+`kind` is `movie` or `show`, and `id` is its TMDB id. The person picks the seasons and quality and confirms; people who manage the Library get the window that adds it. Your page stays open under it, requests nothing itself and needs no permission for it. It does learn from the answer whether that title is in the Library. HolyArrs answers once, with `{id, status, requested}`:
 
 | `status` | What happened |
 |---|---|
-| 200 | The window opened and is closed again. `requested` is `true` if the person requested or added the title, `false` if they closed it without |
+| 200 | The window opened and is closed again. If it was closed while the request was being sent, the answer waits for the result. `requested` is `true` if the person requested or added the title, `false` if they closed it without |
 | 400 | The message is wrong, it was not sent from a click or key press, or a window is already open |
 | 403 | This person may not request titles |
 | 404 | There is no such title |
