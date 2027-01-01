@@ -67,8 +67,8 @@ var (
 	// sideNum is the number in front of a title that numberOf does not read,
 	// such as the vinyl side and track in "B05 Pimpf".
 	sideNum = regexp.MustCompile(`^[A-Za-z]?\d{1,3}\s*[-._]?\s*`)
-	// trackNum is a track number in a folded name, a year before it or not.
-	trackNum = regexp.MustCompile(`^(?:(?:19|20)\d\d)?\d{1,3}`)
+	// yearFirst is a year at the start of a folded name.
+	yearFirst = regexp.MustCompile(`^(?:19|20)\d\d`)
 	// andSign reads "&" and "+" as "and": MusicBrainz writes "The Sun and the
 	// Rainfall" where the file says "The Sun & The Rainfall", or the other way.
 	andSign = strings.NewReplacer("&", " and ", "+", " and ")
@@ -162,16 +162,20 @@ func numberOf(base string, discs int) (disc, num int) {
 // between them ("Album - 10 Title", "album-10-title"): the title is the
 // longest track name that starts what follows the number.
 func (t AlbumTarget) afterNumber(base string, disc int) (*Track, []*Track) {
-	_, rest, ok := strings.Cut(foldAnd(base), foldAnd(t.Album))
-	num := trackNum.FindString(rest)
-	if !ok || num == "" {
+	tails := afterAlbumNumber(foldAnd(base), foldAnd(t.Album))
+	if len(tails) == 0 {
 		return nil, nil
 	}
 	var hits []*Track
 	long := 0
+	artist := foldAnd(t.Artist)
 	for i := range t.Tracks {
 		n := foldAnd(t.Tracks[i].Name)
-		if len(n) < 3 || len(n) < long || disc != 0 && t.Tracks[i].Disc != disc || !strings.HasPrefix(rest[len(num):], n) {
+		// The artist standing there is not a shorter song that starts its name.
+		starts := func(s string) bool {
+			return strings.HasPrefix(s, n) && (len(n) >= len(artist) || !strings.HasPrefix(s, artist))
+		}
+		if len(n) < 3 || len(n) < long || disc != 0 && t.Tracks[i].Disc != disc || !slices.ContainsFunc(tails, starts) {
 			continue
 		}
 		if len(n) > long {
@@ -183,6 +187,32 @@ func (t AlbumTarget) afterNumber(base string, disc int) (*Track, []*Track) {
 		return hits[0], nil
 	}
 	return nil, hits
+}
+
+// afterAlbumNumber lists what may be the title in a folded name: all that
+// follows the album, a year or not, and up to three digits. Every place the
+// album stands counts, as it may be the artist's name too, and so does every
+// length of the number, as a title may start with a digit.
+func afterAlbumNumber(name, album string) []string {
+	var tails []string
+	for from := 0; album != ""; from++ {
+		at := strings.Index(name[from:], album)
+		if at < 0 {
+			break
+		}
+		from += at
+		rest := name[from+len(album):]
+		starts := []int{0}
+		if yearFirst.MatchString(rest) {
+			starts = append(starts, 4)
+		}
+		for _, s := range starts {
+			for k := s; k < s+3 && k < len(rest) && rest[k] >= '0' && rest[k] <= '9'; k++ {
+				tails = append(tails, rest[k+1:])
+			}
+		}
+	}
+	return tails
 }
 
 // PlanTracks turns candidate files into copy steps for an album.
@@ -207,8 +237,11 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 	named := func(s string, disc int) (*Track, []*Track) {
 		var hit *Track
 		var same []*Track
+		fs, as := fold(s), foldAnd(s) // once, not once per track: albums can be large
 		for i := range t.Tracks {
-			if len(fold(t.Tracks[i].Name)) < 3 || !holds(s, t.Tracks[i].Name) || disc != 0 && t.Tracks[i].Disc != disc {
+			n := fold(t.Tracks[i].Name)
+			in := strings.Contains(fs, n) || strings.Contains(as, foldAnd(t.Tracks[i].Name))
+			if len(n) < 3 || !in || disc != 0 && t.Tracks[i].Disc != disc {
 				continue
 			}
 			k := foldAnd(t.Tracks[i].Name)
@@ -248,8 +281,14 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 		// A name that stands before the number is not the title when one follows.
 		if m := midNum.FindStringIndex(base); m != nil && holds(base[:m[0]], first.Name) {
 			after := base[m[1]:]
-			// The artist may stand last, as in "Title - 03 - Artist".
-			if t.Artist != "" && foldAnd(after) == foldAnd(t.Artist) && !holds(base[:m[0]], t.Artist) {
+			// The artist or the album may stand last, as in "Title - 03 - Artist".
+			// Either may stand before the number too, when a title longer than
+			// the album's name stands there with it.
+			last := func(name string) bool {
+				n := foldAnd(name)
+				return n != "" && strings.HasPrefix(foldAnd(after), n) && (!albumNamed(first.Name) || !holds(base[:m[0]], name))
+			}
+			if last(t.Artist) || last(t.Album) {
 				return hit, same
 			}
 			if h, s := named(after, disc); h != nil || s != nil {

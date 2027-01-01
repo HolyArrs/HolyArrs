@@ -88,6 +88,20 @@ func TestPlanTracksAlbumNameEdges(t *testing.T) {
 		{"Lovebirds", "Signals", "Night Train - 03 - Lovebirds.flac", discs("Night Train", "Love"), 1},
 		{"Lab Band", "Harbor Lights", "Harbor Lights - 01 - Lab Band.flac", discs("Harbor Lights", "Love"), 1},
 		{"Love", "Harbor Lights", "Love - Harbor Lights - 02 - Love.flac", discs("Harbor Lights", "Love"), 2},
+		// The album or the artist last, after a title that holds neither.
+		{"Lab Band", "Signals", "Love Me Tomorrow - 02 - Signals.flac", two("Signals", "Love Me Tomorrow"), 2},
+		{"Lab Band", "Signals", "Love Me Tomorrow - 02 - Signals (Remastered).flac", discs("Signals", "Love Me Tomorrow"), 2},
+		{"Lovebirds", "Signals", "Night Train - 03 - Lovebirds feat. Ann.flac", discs("Night Train", "Love"), 1},
+		{"Lovebirds", "Night Train", "Night Train - 03 - Lovebirds feat. Ann.flac", two("Night Train", "Love"), 1},
+		{"Love", "Love", "Love - The Wizard - 02 - Love.flac", two("Love", "The Wizard"), 2},
+		{"Love", "Signals", "Love Me Tomorrow - 02 - Love.flac", discs("Signals", "Love Me Tomorrow"), 2},
+		// A name before the number that is not the album's.
+		{"Love Battery", "Dayglo", "Love Battery - Dayglo - 02 - Hell.flac", discs("Battery", "Hell"), 2},
+		// Albums named after the artist, and titles that start with a digit.
+		{"Black Sabbath", "Black Sabbath", "Black Sabbath - Black Sabbath - 02 The Wizard.flac", two("Black Sabbath", "The Wizard"), 2},
+		{"Iron Maiden", "Iron Maiden", "Iron Maiden - Iron Maiden (1980) - 02 Prowler.flac", two("Iron Maiden", "Prowler"), 2},
+		{"Van Halen", "1984", "1984 - Van Halen - 1984 - 02 Jump.flac", two("1984", "Jump"), 2},
+		{"Lab Band", "Harbor Lights", "lab_band-harbor_lights-03-99_nights.flac", two("Harbor Lights", "99 Nights"), 2},
 	} {
 		at := AlbumTarget{LibraryPath: "/lib", ArtistFolder: "A", Artist: c.artist, Album: c.album, Tracks: c.tracks}
 		s := PlanTracks([]Candidate{{Path: "/dl/" + c.file, Size: 1}}, at)[0]
