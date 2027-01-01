@@ -86,7 +86,7 @@ test('member book requests, weekly limit of 2, approvals, declines, Explore, Sea
 
 	// Member opens Explore > Books and Search > Books: sees books, NO manager controls.
 	await member.goto('/explore?tab=books');
-	await expect(member.getByTestId('explore-books')).toBeVisible();
+	await expect(member.getByTestId('books-explore')).toBeVisible();
 	await expect(member.locator('body')).not.toContainText('Settings');
 	await noSidewaysScroll(member);
 	await axe(member, 'Explore Books for member, light');

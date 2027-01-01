@@ -80,7 +80,7 @@ func TestCalendarListsFollowedShowNotInLibrary(t *testing.T) {
 			t.Fatalf("round %d: other person's follow %+v", i, n)
 		}
 	}
-	if _, mine, _, err := h.calendarFollows(context.Background(), nil); err != nil || mine != 1 {
+	if _, mine, _, err := h.calendarFollows(context.Background(), nil, false); err != nil || mine != 1 {
 		t.Fatalf("my follows should count the waiting show: %d %v", mine, err)
 	}
 	if f.calls != 2 {

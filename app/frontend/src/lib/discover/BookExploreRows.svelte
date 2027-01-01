@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { api, message } from '#lib/core/api.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -18,9 +19,26 @@
 
 	interface BookExploreRow {
 		id: string;
+		subject?: string;
 		title: string;
 		reason?: string;
 		items: BookSearchHit[];
+	}
+
+	function shelfTitle(row: BookExploreRow): string {
+		if (row.id.startsWith('bookset:') && row.subject) return t('books.moreIn', { name: row.subject });
+		if (row.id.startsWith('author:') && row.subject) return t('books.moreBy', { name: row.subject });
+		if (row.id === 'explore:books') return t('books.explore.featuredTitle');
+		if (row.id === 'library:books') return t('books.explore.inLibraryTitle');
+		return serverWords(row.title);
+	}
+
+	function shelfReason(row: BookExploreRow): string | undefined {
+		if (row.id.startsWith('bookset:')) return t('books.explore.notInLibraryReason');
+		if (row.id.startsWith('author:')) return t('books.explore.fromAuthorReason');
+		if (row.id === 'explore:books') return t('books.explore.featuredReason');
+		if (row.id === 'library:books') return t('books.explore.inLibraryReason');
+		return row.reason ? serverWords(row.reason) : undefined;
 	}
 
 	let {
@@ -101,7 +119,7 @@
 {:else}
 	<section class="books-explore" data-testid="books-explore">
 		{#each rows as row (row.id)}
-			<Shelf title={row.title} subtitle={row.reason} item="clamp(128px, 12vw, 168px)" items={row.items} key={(b) => b.book_id || b.id}>
+			<Shelf title={shelfTitle(row)} subtitle={shelfReason(row)} item="clamp(128px, 12vw, 168px)" items={row.items} key={(b) => b.book_id || b.id}>
 				{#snippet card(b: BookSearchHit)}
 					{@const openAsk = b.asks?.ebook ?? b.asks?.audiobook}
 					<PosterCard

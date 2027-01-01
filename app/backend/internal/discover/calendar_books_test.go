@@ -74,6 +74,15 @@ func TestCalendarBooksSeparateDaysFeedFollowsAndGates(t *testing.T) {
 					{ID: "ed-ad-eb", Format: "ebook", Published: ebStr},
 				},
 			},
+			"bk-year-only": {
+				ID:             "bk-year-only",
+				Title:          "Year Only Almanac",
+				FirstPublished: today.Format("2006"),
+				Authors:        []metadata.BookAuthorName{{ID: "au-mara", Name: "Mara Ellwood"}},
+				Editions: []metadata.BookEdition{
+					{ID: "ed-yr-eb", Format: "ebook", Published: today.Format("2006")},
+				},
+			},
 		},
 	}
 	lib := &library.Service{Store: st, Queue: jobs.New(st, jobs.Options{}), Books: src}
@@ -83,6 +92,11 @@ func TestCalendarBooksSeparateDaysFeedFollowsAndGates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, _, err := lib.AddBook(ctx, "holyarrs:bk-adult", library.BookAddOptions{
+		Forms: []library.BookForm{{Format: "ebook"}},
+	}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := lib.AddBook(ctx, "holyarrs:bk-year-only", library.BookAddOptions{
 		Forms: []library.BookForm{{Format: "ebook"}},
 	}, domain.System); err != nil {
 		t.Fatal(err)
@@ -163,12 +177,21 @@ func TestCalendarBooksSeparateDaysFeedFollowsAndGates(t *testing.T) {
 		t.Fatalf("kid calendar should hide adult book and keep non-adult book: %s", krec.Body.String())
 	}
 
-	// 4. User with Books hidden gets zero book dates on Calendar and feed.
+	// 4. User with Books hidden gets zero book dates on Calendar and feed, and my_follows excludes book follows.
 	view = metadata.View{Hidden: []string{"books"}}
 	hrec := httptest.NewRecorder()
 	h.calendar(hrec, httptest.NewRequest("GET", "/api/v1/calendar?titles=all&from="+fromStr+"&to="+toStr, nil))
-	if strings.Contains(hrec.Body.String(), "The Glass Harbour") {
-		t.Fatalf("hidden books user should see no book dates: %s", hrec.Body.String())
+	if strings.Contains(hrec.Body.String(), "The Glass Harbour") || !strings.Contains(hrec.Body.String(), `"my_follows":0`) {
+		t.Fatalf("hidden books user should see no book dates and my_follows=0: %s", hrec.Body.String())
+	}
+
+	// 4b. Year-only book must NOT appear on a fabricated Dec 31 calendar day.
+	view = metadata.View{}
+	yrRec := httptest.NewRecorder()
+	yr := today.Format("2006")
+	h.calendar(yrRec, httptest.NewRequest("GET", "/api/v1/calendar?titles=books&from="+yr+"-12-01&to="+today.AddDate(1, 0, 0).Format("2006")+"-01-15", nil))
+	if strings.Contains(yrRec.Body.String(), "Year Only Almanac") {
+		t.Fatalf("year-only book leaked onto fabricated calendar day: %s", yrRec.Body.String())
 	}
 
 	// 5. With books switch off, titles=books is rejected and titles=all / feed emit zero books.

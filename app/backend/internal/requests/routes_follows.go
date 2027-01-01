@@ -150,10 +150,20 @@ func (h *FollowHandlers) deleteShowFollow(w http.ResponseWriter, r *http.Request
 }
 
 func (h *FollowHandlers) myFollows(w http.ResponseWriter, r *http.Request) {
-	fs, err := h.Svc.Following(r.Context(), h.Person(r).UserID)
+	p := h.Person(r)
+	fs, err := h.Svc.Following(r.Context(), p.UserID)
 	if err != nil {
 		webserver.Internal(w, "requests", err)
 		return
+	}
+	if (metadata.View{Hidden: p.Hidden}).Hides("book") {
+		kept := fs[:0]
+		for _, f := range fs {
+			if f.Kind != "book" && f.Kind != "book_author" && f.Kind != "book_series" {
+				kept = append(kept, f)
+			}
+		}
+		fs = kept
 	}
 	var ids []int64
 	for _, f := range fs {
@@ -232,6 +242,10 @@ func (h *FollowHandlers) bookFollowState(w http.ResponseWriter, r *http.Request,
 }
 
 func (h *FollowHandlers) getBookFollow(w http.ResponseWriter, r *http.Request) {
+	if partHidden(h.Person(r), "book") != nil {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
 	h.bookFollowState(w, r, r.PathValue("id"), 0)
 }
 
@@ -286,6 +300,10 @@ func (h *FollowHandlers) deleteBookSeriesFollow(w http.ResponseWriter, r *http.R
 }
 
 func (h *FollowHandlers) getBookSetFollow(w http.ResponseWriter, r *http.Request, kind string) {
+	if partHidden(h.Person(r), "book") != nil {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
 	got, err := h.Svc.BookSetFollowState(r.Context(), h.Person(r).UserID, kind, r.PathValue("id"))
 	if errors.Is(err, ErrBadBookSetFollow) {
 		webserver.Fail(w, http.StatusNotFound, err.Error())

@@ -44,14 +44,13 @@ func calendarBooks(ctx context.Context, db Reader, from, to time.Time) ([]Calend
 }
 
 // bookCalendarDay returns the day-precision UTC midnight release day of one
-// book Version, matching BookOutAt's edition choice while skipping month-only
-// or year-only dates.
+// book Version, matching BookOutAt's edition choice while skipping month-only,
+// year-only, or undated fallback dates that have no day precision.
 func bookCalendarDay(v mediafiles.Version, editions []mediafiles.BookEdition, first *time.Time) (time.Time, bool) {
 	out := mediafiles.BookOutAt(v, editions, first)
 	if out == nil {
 		return time.Time{}, false
 	}
-	// If the matching edition explicitly carries non-day precision, skip it.
 	isDay := func(p *string) bool { return p == nil || *p == "" || *p == "day" }
 	for _, e := range editions {
 		if e.ReleaseDate == nil || !e.ReleaseDate.Equal(*out) {
@@ -70,5 +69,7 @@ func bookCalendarDay(v mediafiles.Version, editions []mediafiles.BookEdition, fi
 			return time.Time{}, false
 		}
 	}
-	return out.UTC().Truncate(24 * time.Hour), true
+	// No matching edition carries this date: items.air_date loses precision for
+	// year-only or month-only FirstPublished strings, so do not guess a day.
+	return time.Time{}, false
 }

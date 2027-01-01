@@ -32,13 +32,18 @@ const (
 	followersSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, '')
 		FROM follows f JOIN users u ON u.id = f.user_id LEFT JOIN user_ask_settings x ON x.user_id = u.id
 		WHERE f.title_id = ? AND u.state != 'disabled' AND coalesce(x.new_episodes, 1) = 1 ORDER BY u.id`
-	bookFollowersByTitleSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, '')
+	bookFollowersByTitleSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, ''), u.max_rating, coalesce(u.hidden_parts, '[]')
 		FROM follows f JOIN users u ON u.id = f.user_id LEFT JOIN user_ask_settings x ON x.user_id = u.id
 		WHERE f.title_id = ? AND u.state != 'disabled' AND coalesce(x.new_episodes, 1) = 1 ORDER BY u.id`
-	bookFollowersByBookIDSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, '')
+	bookFollowersByBookIDSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, ''), u.max_rating, coalesce(u.hidden_parts, '[]')
 		FROM book_follows bf JOIN users u ON u.id = bf.user_id LEFT JOIN user_ask_settings x ON x.user_id = u.id
 		WHERE bf.book_id = ? AND u.state != 'disabled' AND coalesce(x.new_episodes, 1) = 1 ORDER BY u.id`
-	bookFollowersBySetSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, '')
+	bookFollowersBySetSQL = `SELECT u.id, u.name, coalesce(x.email, ''), coalesce(x.discord_id, ''), coalesce(x.pushover_key, ''), u.max_rating, coalesce(u.hidden_parts, '[]')
 		FROM book_set_follows bsf JOIN users u ON u.id = bsf.user_id LEFT JOIN user_ask_settings x ON x.user_id = u.id
 		WHERE bsf.kind = ? AND bsf.source_id = ? AND u.state != 'disabled' AND coalesce(x.new_episodes, 1) = 1 ORDER BY u.id`
+	autoAddBookSetFollowsSQL = `SELECT bsf.id, bsf.user_id, bsf.kind, bsf.source_id, bsf.name, bsf.auto_add, bsf.formats, bsf.library_folder_id, bsf.ebook_rules_id, bsf.audiobook_rules_id, bsf.created_at
+		FROM book_set_follows bsf JOIN users u ON u.id = bsf.user_id
+		WHERE bsf.auto_add = 1 AND u.state = 'active'
+		AND (u.role = 'owner' OR EXISTS (SELECT 1 FROM json_each(coalesce(u.perms, '[]')) p WHERE p.value = 'manage_library'))
+		ORDER BY bsf.id`
 )

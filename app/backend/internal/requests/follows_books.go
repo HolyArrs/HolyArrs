@@ -294,7 +294,9 @@ func (s *Service) FollowBookSet(ctx context.Context, p Person, kind, rawID strin
 	return s.BookSetFollowState(ctx, p.UserID, kind, rawID)
 }
 
-// UnfollowBookSet stops following a book author or book series.
+// UnfollowBookSet stops following a book author or book series. Deletes by both
+// the resolved canonical id and the raw cleaned id so follows survive metadata
+// merges cleanly.
 func (s *Service) UnfollowBookSet(ctx context.Context, userID int64, kind, rawID string) error {
 	if kind != "author" && kind != "series" {
 		return ErrBadBookSetFollow
@@ -303,9 +305,17 @@ func (s *Service) UnfollowBookSet(ctx context.Context, userID int64, kind, rawID
 	if err != nil {
 		return err
 	}
+	rawClean := cleanBookID(rawID)
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(deleteBookSetFollowSQL, userID, kind, src)
-		return err
+		if _, err := tx.Exec(deleteBookSetFollowSQL, userID, kind, src); err != nil {
+			return err
+		}
+		if rawClean != "" && rawClean != src {
+			if _, err := tx.Exec(deleteBookSetFollowSQL, userID, kind, rawClean); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 }
 
@@ -434,22 +444,20 @@ func pickBookFollowForms(wanted, available []string) []string {
 			out = append(out, f)
 		}
 	}
-	if len(out) == 0 {
-		return cleanBookFormats(wanted)
-	}
 	return out
 }
 
 // TellBookGateOpened notifies followers of a book, its authors, or its book
 // series once when one of its forms (ebook or audiobook) opens on its release
 // day. Safe to call repeatedly; book_gate_notices guarantees at-most-once
-// delivery per (title_id, book_format, user_id).
+// delivery per (title_id, book_format, user_id). Kid age-rating limits and
+// hidden Books are enforced so restricted accounts never receive blocked notices.
 func (s *Service) TellBookGateOpened(ctx context.Context, titleID int64, format string) {
 	if !startup.FeatureOn(startup.Books) || (format != mediafiles.BookEbook && format != mediafiles.BookAudiobook) {
 		return
 	}
 	db := s.Store.Read()
-	bookID, titleName, authors, series, err := mediafiles.BookTitleSourceIDs(ctx, db, titleID)
+	bookID, titleName, titleRating, authors, series, err := mediafiles.BookTitleSourceIDs(ctx, db, titleID)
 	if err != nil {
 		return
 	}
@@ -462,7 +470,13 @@ func (s *Service) TellBookGateOpened(ctx context.Context, titleID int64, format 
 		defer rows.Close()
 		for rows.Next() {
 			var p person
-			if rows.Scan(&p.ID, &p.Name, &p.Email, &p.DiscordID, &p.PushoverKey) == nil {
+			var maxRating, hiddenJSON string
+			if rows.Scan(&p.ID, &p.Name, &p.Email, &p.DiscordID, &p.PushoverKey, &maxRating, &hiddenJSON) == nil {
+				var hidden []string
+				_ = json.Unmarshal([]byte(hiddenJSON), &hidden)
+				if !(metadata.View{Max: maxRating, Hidden: hidden}).Allows("book", titleRating) {
+					continue
+				}
 				p.Name = strings.TrimSpace(p.Name)
 				peopleByID[p.ID] = p
 			}

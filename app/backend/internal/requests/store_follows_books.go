@@ -22,8 +22,6 @@ const (
 		FROM book_set_follows WHERE user_id = ? AND kind = ? AND source_id = ?`
 	myBookSetFollowsSQL = `SELECT kind, source_id, name, auto_add, formats, library_folder_id, ebook_rules_id, audiobook_rules_id, created_at
 		FROM book_set_follows WHERE user_id = ? ORDER BY kind, name, source_id`
-	autoAddBookSetFollowsSQL = `SELECT id, user_id, kind, source_id, name, auto_add, formats, library_folder_id, ebook_rules_id, audiobook_rules_id, created_at
-		FROM book_set_follows WHERE auto_add = 1 ORDER BY id`
 	userBookSetFollowCountSQL = `SELECT count(*) FROM book_set_follows WHERE user_id = ?`
 	userBookFollowCountSQL    = `SELECT count(*) FROM book_follows WHERE user_id = ?`
 

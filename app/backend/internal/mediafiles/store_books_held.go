@@ -209,28 +209,30 @@ func RecentBookTitles(ctx context.Context, db database.Lister, limit int) ([]Tit
 	return database.Select[Title](ctx, db, "titles", "kind = 'book' AND state != 'removed' ORDER BY id DESC LIMIT ?", limit)
 }
 
-// BookTitleSourceIDs returns a Library book's holyarrs id, title name, author
-// source_ids and series source_ids so follow notices can match all three.
-func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID, name string, authors, series []string, err error) {
+// BookTitleSourceIDs returns a Library book's holyarrs id, title name, age
+// rating, author source_ids and series source_ids so follow notices can match
+// and enforce Kid/hidden limits.
+func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID, name, rating string, authors, series []string, err error) {
 	var t Title
 	if err = database.Get(ctx, db, "titles", titleID, &t); err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
 	if t.Kind != "book" || t.State == "removed" {
-		return "", "", nil, nil, database.ErrNotFound
+		return "", "", "", nil, nil, database.ErrNotFound
 	}
 	bookID = t.SourceIDs[BookIDKey]
 	name = t.Name
+	rating = t.Rating
 	aRows, err := db.QueryContext(ctx, `SELECT a.source_id FROM book_author_titles l
 		JOIN book_authors a ON a.id = l.author_id WHERE l.title_id = ? AND a.source_id != '' ORDER BY l.position, a.id`, titleID)
 	if err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
 	for aRows.Next() {
 		var s string
 		if err = aRows.Scan(&s); err != nil {
 			_ = aRows.Close()
-			return "", "", nil, nil, err
+			return "", "", "", nil, nil, err
 		}
 		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
 		if s != "" && !containsString(authors, s) {
@@ -238,21 +240,21 @@ func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID,
 		}
 	}
 	if err = aRows.Close(); err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
 	if err = aRows.Err(); err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
 	sRows, err := db.QueryContext(ctx, `SELECT s.source_id FROM book_series_titles l
 		JOIN book_series s ON s.id = l.series_id WHERE l.title_id = ? AND s.source_id != '' ORDER BY l.is_main DESC, s.id`, titleID)
 	if err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
 	for sRows.Next() {
 		var s string
 		if err = sRows.Scan(&s); err != nil {
 			_ = sRows.Close()
-			return "", "", nil, nil, err
+			return "", "", "", nil, nil, err
 		}
 		s = strings.TrimPrefix(strings.TrimSpace(s), BookIDKey+":")
 		if s != "" && !containsString(series, s) {
@@ -260,9 +262,9 @@ func BookTitleSourceIDs(ctx context.Context, db *sql.DB, titleID int64) (bookID,
 		}
 	}
 	if err = sRows.Close(); err != nil {
-		return "", "", nil, nil, err
+		return "", "", "", nil, nil, err
 	}
-	return bookID, name, authors, series, sRows.Err()
+	return bookID, name, rating, authors, series, sRows.Err()
 }
 
 // BookSetSourceID resolves a numeric DB row id for an author or series to its
@@ -404,7 +406,7 @@ func BookTitleFollowKeys(ctx context.Context, db *sql.DB, titleIDs []int64) (map
 		if _, done := out[tid]; done || tid <= 0 {
 			continue
 		}
-		bid, _, authors, series, err := BookTitleSourceIDs(ctx, db, tid)
+		bid, _, _, authors, series, err := BookTitleSourceIDs(ctx, db, tid)
 		if err != nil {
 			if errors.Is(err, database.ErrNotFound) {
 				continue

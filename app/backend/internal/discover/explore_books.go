@@ -32,10 +32,11 @@ type BookSearchItem struct {
 
 // BookExploreRow is one shelf on Explore > Books.
 type BookExploreRow struct {
-	ID     string           `json:"id"`
-	Title  string           `json:"title"`
-	Reason string           `json:"reason,omitempty"`
-	Items  []BookSearchItem `json:"items"`
+	ID      string           `json:"id"`
+	Subject string           `json:"subject,omitempty"`
+	Title   string           `json:"title"`
+	Reason  string           `json:"reason,omitempty"`
+	Items   []BookSearchItem `json:"items"`
 }
 
 // searchBooks answers GET /api/v1/books/search?q=<words> for any signed-in
@@ -210,10 +211,11 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 		}
 		if len(items) > 0 {
 			rows = append(rows, BookExploreRow{
-				ID:     "bookset:" + sid,
-				Title:  "More in " + set.Name,
-				Reason: "Books not yet in your Library",
-				Items:  items,
+				ID:      "bookset:" + sid,
+				Subject: set.Name,
+				Title:   "More in " + set.Name,
+				Reason:  "Books not yet in your Library",
+				Items:   items,
 			})
 		}
 	}
@@ -253,10 +255,11 @@ func (h *TitleHandlers) exploreBooks(w http.ResponseWriter, r *http.Request) {
 		}
 		if len(items) > 0 {
 			rows = append(rows, BookExploreRow{
-				ID:     "author:" + aid,
-				Title:  "More by " + set.Name,
-				Reason: "From an author in your Library",
-				Items:  items,
+				ID:      "author:" + aid,
+				Subject: set.Name,
+				Title:   "More by " + set.Name,
+				Reason:  "From an author in your Library",
+				Items:   items,
 			})
 		}
 	}

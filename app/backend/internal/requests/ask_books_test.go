@@ -253,6 +253,17 @@ func TestAskBookPermissionsKidsNeverAddAndSwitchOff(t *testing.T) {
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `"waiting":0`) {
 		t.Fatalf("expected waiting:0 when books off: code=%d body=%s", rec.Code, rec.Body.String())
 	}
+	// GET /api/v1/settings/asks while off omits all book fields.
+	rec = httptest.NewRecorder()
+	m.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v1/settings/asks", nil))
+	if rec.Code != 200 {
+		t.Fatalf("get settings off: %d %s", rec.Code, rec.Body.String())
+	}
+	for _, k := range []string{"books_per_week", "book_library_folder_id", "ebook_pick_rules_id", "audiobook_pick_rules_id"} {
+		if strings.Contains(rec.Body.String(), k) {
+			t.Fatalf("GET /settings/asks leaked %q while books switch is off: %s", k, rec.Body.String())
+		}
+	}
 	// PUT /api/v1/settings/asks while off preserves BooksPerWeek = 4.
 	rec = httptest.NewRecorder()
 	m.ServeHTTP(rec, httptest.NewRequest("PUT", "/api/v1/settings/asks", strings.NewReader(`{"movies_per_week":9}`)))

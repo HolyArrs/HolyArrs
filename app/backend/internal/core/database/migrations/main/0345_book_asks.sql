@@ -61,7 +61,6 @@ CREATE INDEX asks_title ON asks(title_id);
 CREATE INDEX asks_library_folder_id ON asks(library_folder_id);
 
 ALTER TABLE user_ask_settings ADD COLUMN books_per_week INTEGER CHECK (books_per_week IS NULL OR books_per_week BETWEEN 0 AND 1000);
-ALTER TABLE user_ask_settings ADD COLUMN book_folder_id INTEGER;
 
 CREATE TABLE never_add_new (
     id         INTEGER PRIMARY KEY,

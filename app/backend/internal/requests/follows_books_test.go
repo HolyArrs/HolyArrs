@@ -302,3 +302,136 @@ func TestBookFollowsAutoAddMemberIsolationAndGateOpens(t *testing.T) {
 		t.Fatalf("member Following with books off must be empty, got %+v err=%v", fsOff, err)
 	}
 }
+
+func TestBookFollowsReviewFixes(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "books")
+	ctx := context.Background()
+	st, err := database.Open(filepath.Join(t.TempDir(), "db.sqlite"), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	q := jobs.New(st, jobs.Options{})
+	booksDir := filepath.Join(t.TempDir(), "books")
+	if err := os.MkdirAll(booksDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	var mgrID, kidID, hiddenID int64
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		var err error
+		if mgrID, err = database.Insert(tx, "users", &domain.User{Name: "Mgr", Role: "member", State: "active", Perms: `["manage_library"]`}, domain.System); err != nil {
+			return err
+		}
+		if kidID, err = database.Insert(tx, "users", &domain.User{Name: "Kid", Role: "member", State: "active"}, domain.System); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(`UPDATE users SET max_rating = 'PG' WHERE id = ?`, kidID); err != nil {
+			return err
+		}
+		if hiddenID, err = database.Insert(tx, "users", &domain.User{Name: "NoBooks", Role: "member", State: "active"}, domain.System); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(`UPDATE users SET hidden_parts = '["books"]' WHERE id = ?`, hiddenID); err != nil {
+			return err
+		}
+		lf := &mediafiles.LibraryFolder{Kind: "book", Path: booksDir, Label: "Books", Health: "ok", SameDiskAs: []int64{}}
+		_, err = database.Insert(tx, "library_folders", lf, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	today := time.Date(2027, 6, 1, 12, 0, 0, 0, time.UTC)
+	future := today.AddDate(0, 0, 15).Format("2006-01-02")
+	stub := &followBookStub{
+		books: map[string]metadata.Book{
+			"bk-ebook-only": {
+				ID: "bk-ebook-only", Title: "Ebook Only Tale", FirstPublished: "2020-01-01",
+				Authors:  []metadata.BookAuthorName{{ID: "au-one", Name: "Author One"}},
+				Editions: []metadata.BookEdition{{ID: "ed-eb", Format: "ebook", Published: "2020-01-01"}},
+			},
+			"bk-new": {
+				ID: "bk-new", Title: "Second Tale", FirstPublished: "2024-01-01",
+				Authors:  []metadata.BookAuthorName{{ID: "au-one", Name: "Author One"}},
+				Editions: []metadata.BookEdition{{ID: "ed-new-au", Format: "audiobook", Published: "2024-01-01"}},
+			},
+			"bk-adult-future": {
+				ID: "bk-adult-future", Title: "Adult Future Tale", FirstPublished: future, Adult: true,
+				Authors:  []metadata.BookAuthorName{{ID: "au-one", Name: "Author One"}},
+				Editions: []metadata.BookEdition{{ID: "ed-ad-eb", Format: "ebook", Published: future}},
+			},
+		},
+		authors: map[string]metadata.BookAuthor{
+			"au-one": {
+				ID: "au-one", Name: "Author One",
+				Books: []metadata.BookRow{
+					{ID: "bk-ebook-only", Title: "Ebook Only Tale", HasEbook: true, HasAudiobook: false},
+				},
+			},
+		},
+	}
+	lib := &library.Service{Store: st, Queue: q, Books: stub, Now: func() time.Time { return today }}
+	svc := &Service{Store: st, Library: lib, Now: func() time.Time { return today }}
+	lib.OnBookGateOpened = svc.TellBookGateOpened
+
+	// Finding 3: Audiobook-only follow skips an ebook-only book instead of adding a phantom audiobook.
+	mgr := Person{UserID: mgrID, Name: "Mgr", ManageLibrary: true}
+	if _, err := svc.FollowBookSet(ctx, mgr, "author", "holyarrs:au-one", BookSetFollowInput{Formats: []string{"audiobook"}}); err != nil {
+		t.Fatalf("FollowBookSet: %v", err)
+	}
+	var added int
+	_ = st.Read().QueryRow(`SELECT count(*) FROM titles WHERE kind = 'book'`).Scan(&added)
+	if added != 0 {
+		t.Fatalf("audiobook-only follow must skip ebook-only book, added %d", added)
+	}
+
+	// Finding 2: Revoking manage_library stops SyncBookFollows from adding new books on their behalf.
+	stub.authors["au-one"] = metadata.BookAuthor{
+		ID: "au-one", Name: "Author One",
+		Books: []metadata.BookRow{{ID: "bk-new", Title: "Second Tale", HasAudiobook: true}},
+	}
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE users SET perms = '[]' WHERE id = ?`, mgrID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := svc.SyncBookFollows(ctx); err != nil || n != 0 {
+		t.Fatalf("revoked manager follow must not auto-add, added=%d err=%v", n, err)
+	}
+
+	// Finding 1: Kid following Author One and user with hidden_parts=["books"] must NOT get release-day notice for an adult book.
+	if _, err := svc.FollowBookSet(ctx, Person{UserID: kidID, Name: "Kid", MaxRating: "PG"}, "author", "holyarrs:au-one", BookSetFollowInput{}); err != nil {
+		t.Fatal(err)
+	}
+	// Seed hidden user's follow from before books was hidden.
+	if err := st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(upsertBookSetFollowSQL, hiddenID, "author", "au-one", "Author One", 0, `["ebook"]`, 0, 0, 0, database.FormatTime(today))
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	adultTitleID, _, err := lib.AddBook(ctx, "holyarrs:bk-adult-future", library.BookAddOptions{Forms: []library.BookForm{{Format: "ebook"}}}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc.TellBookGateOpened(ctx, adultTitleID, mediafiles.BookEbook)
+	var kidMsgs, hiddenMsgs int
+	_ = st.Read().QueryRow(`SELECT count(*) FROM messages WHERE user_id = ?`, kidID).Scan(&kidMsgs)
+	_ = st.Read().QueryRow(`SELECT count(*) FROM messages WHERE user_id = ?`, hiddenID).Scan(&hiddenMsgs)
+	if kidMsgs != 0 || hiddenMsgs != 0 {
+		t.Fatalf("adult release notice leaked: kidMsgs=%d hiddenMsgs=%d, want 0/0", kidMsgs, hiddenMsgs)
+	}
+
+	// Finding 8: Unfollowing after metadata merges au-one -> au-merged removes the old au-one row too.
+	stub.authors["au-one"] = metadata.BookAuthor{ID: "au-merged", Name: "Author One"}
+	if err := svc.UnfollowBookSet(ctx, kidID, "author", "holyarrs:au-one"); err != nil {
+		t.Fatalf("UnfollowBookSet after merge: %v", err)
+	}
+	var left int
+	_ = st.Read().QueryRow(`SELECT count(*) FROM book_set_follows WHERE user_id = ? AND source_id = 'au-one'`, kidID).Scan(&left)
+	if left != 0 {
+		t.Fatalf("expected merged author follow row deleted, found %d", left)
+	}
+}

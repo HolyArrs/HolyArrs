@@ -198,6 +198,9 @@ func (h *Suggest) searchSuggest(w http.ResponseWriter, r *http.Request) {
 	want := func(k string) bool { return kind == "all" || kind == k }
 	on := func(k string) bool {
 		p, ok := parts.ForTitleKind(k)
+		if k == "book" {
+			return ok && h.PartOn(p)
+		}
 		return !ok || h.PartOn(p) || h.SafeMode()
 	}
 	view := h.KidMax(r)
@@ -361,8 +364,14 @@ func (h *Suggest) suggestLocal(r *http.Request, q, kind string, withMusic bool) 
 	ctx := WithLookupMemo(r.Context())
 	out := []SuggestRow{}
 	visible := func(t mediafiles.Title) bool {
-		if p, ok := parts.ForTitleKind(t.Kind); ok && !h.PartOn(p) && !h.SafeMode() {
-			return false
+		if p, ok := parts.ForTitleKind(t.Kind); ok {
+			if t.Kind == "book" {
+				if !h.PartOn(p) {
+					return false
+				}
+			} else if !h.PartOn(p) && !h.SafeMode() {
+				return false
+			}
 		}
 		return t.State != "removed" && h.TitleAllowed(r, t)
 	}

@@ -3,6 +3,7 @@ package requests
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -578,6 +579,18 @@ func (h *AskHandlers) getAskSettings(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
+	}
+	if !startup.FeatureOn(startup.Books) {
+		raw, merr := json.Marshal(s)
+		var m map[string]any
+		if merr == nil && json.Unmarshal(raw, &m) == nil {
+			delete(m, "books_per_week")
+			delete(m, "book_library_folder_id")
+			delete(m, "ebook_pick_rules_id")
+			delete(m, "audiobook_pick_rules_id")
+			webserver.WriteJSON(w, http.StatusOK, m)
+			return
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, s)
 }

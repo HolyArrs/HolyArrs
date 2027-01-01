@@ -91,8 +91,9 @@ for (const l of looks)
 		await expect(shelf).toContainText('Book 1.5 · 2016');
 		await expect(shelf).not.toContainText('The Salt Lantern');
 		await expect(page.locator('.ui-shelf').filter({ has: page.getByRole('heading', { name: 'More by Mara Ellwood' }) })).toContainText('Cartographers of the Quiet Sea');
-		// Nothing searches for, requests or follows books yet.
-		for (const name of [/search now/i, /choose a release|pick a copy/i, /^request/i, /^follow/i]) await expect(page.locator('main').getByRole('button', { name })).toHaveCount(0);
+		// Overview has Follow for the book; owner sees no Request button and search lives on the Library tab.
+		for (const name of [/search now/i, /choose a release|pick a copy/i, /^request/i]) await expect(page.locator('main').getByRole('button', { name })).toHaveCount(0);
+		await expect(page.locator('main').getByRole('button', { name: /^follow/i })).toHaveCount(1);
 		await look(page, l, 'overview');
 
 		await openLibraryTab(page);

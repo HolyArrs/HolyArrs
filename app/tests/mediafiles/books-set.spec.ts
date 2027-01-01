@@ -99,8 +99,9 @@ for (const l of looks)
 		await expect(inLamps.getByRole('link', { name: 'The Salt Lantern' })).toHaveAttribute('href', /^\/library\/\d+$/);
 		await expect(inLamps.getByRole('link', { name: 'The Tidewater Lamps', exact: true })).toHaveAttribute('href', lamps);
 		await expect(names(shelf(page, 'Not in a series'))).toHaveText([/^The Long Watch/, 'Cartographers of the Quiet Sea']);
-		// Nothing searches for or follows books yet.
-		for (const name of [/get missing/i, /search/i, /^follow/i]) await expect(page.getByTestId('bookset').getByRole('button', { name })).toHaveCount(0);
+		// Follow is available on the author header; searching lives on each book's Library tab.
+		for (const name of [/get missing/i, /search/i]) await expect(page.getByTestId('bookset').getByRole('button', { name })).toHaveCount(0);
+		await expect(page.getByTestId('bookset').getByRole('button', { name: /^follow/i })).toHaveCount(1);
 		await look(page, l, 'author-overview');
 
 		await tab(page, 'Library');

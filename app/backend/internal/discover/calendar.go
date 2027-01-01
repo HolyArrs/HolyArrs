@@ -147,7 +147,7 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 			es[i].Genres = h.KnownGenres(es[i].ArtistMBID)
 		}
 	}
-	out, mine, people, err := h.calendarFollows(r.Context(), es)
+	out, mine, people, err := h.calendarFollows(r.Context(), es, h.KidMax(r).Hides("book"))
 	if err != nil {
 		return nil, 0, 0, err
 	}
@@ -335,12 +335,16 @@ type calendarFollower struct {
 
 // calendarFollows adds who follows each date's title, and says how many
 // titles the viewer follows in all and how many people use this server.
-func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEntry) ([]calendarRow, int, int, error) {
+func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEntry, hideBooks bool) ([]calendarRow, int, int, error) {
 	db := h.Store.Read()
 	me := viewer(ctx)
 	var mine, people int
+	bookFilter := ""
+	if hideBooks {
+		bookFilter = " AND t.kind != 'book'"
+	}
 	if err := db.QueryRowContext(ctx, `SELECT count(*) FROM follows f JOIN titles t ON t.id = f.title_id
-		WHERE f.user_id = ? AND t.state != 'removed' AND `+mediafiles.ShownTitlesSQL("t"), me).Scan(&mine); err != nil {
+		WHERE f.user_id = ? AND t.state != 'removed' AND `+mediafiles.ShownTitlesSQL("t")+bookFilter, me).Scan(&mine); err != nil {
 		return nil, 0, 0, err
 	}
 	// Shows followed before they are in the Library count too: their dates are on the calendar.
@@ -349,11 +353,16 @@ func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEnt
 		return nil, 0, 0, err
 	}
 	mine += waiting
-	bfCount, bfBooks, bfAuthors, bfSeries, err := requests.BookFollowsForCalendar(ctx, db, me)
-	if err != nil {
-		return nil, 0, 0, err
+	bfBooks, bfAuthors, bfSeries := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	if !hideBooks {
+		var bfCount int
+		var bferr error
+		bfCount, bfBooks, bfAuthors, bfSeries, bferr = requests.BookFollowsForCalendar(ctx, db, me)
+		if bferr != nil {
+			return nil, 0, 0, bferr
+		}
+		mine += bfCount
 	}
-	mine += bfCount
 	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM users WHERE state = 'active'").Scan(&people); err != nil {
 		return nil, 0, 0, err
 	}
