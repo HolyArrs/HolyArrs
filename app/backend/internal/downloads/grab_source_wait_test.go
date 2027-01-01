@@ -17,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // askingToWait is a Source that answers every read of a Release link with a 429
@@ -97,6 +98,7 @@ func TestSourceWaitsGrowAndEndByTheHour(t *testing.T) {
 		{"just fits", 5, 43 * time.Minute, 4, 16 * time.Minute},
 		{"ends past the hour", 5, 45 * time.Minute, 4, 0},
 		{"the hour is up", 5, sourceWaitMost + time.Minute, 3, 0},
+		{"asks for exactly the hour", 3600, 0, 0, time.Hour},
 		{"asks for longer than the hour", 7200, 0, 0, 0},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -131,6 +133,44 @@ func TestSourceWaitsGrowAndEndByTheHour(t *testing.T) {
 				t.Fatalf("%d reads, added %v", calls.Load(), w.fake.added)
 			}
 		})
+	}
+}
+
+// A Source that slows HolyArrs down while it reads the Release link itself (a
+// site's Release page, a UNIT3D lookup) is waited for the same way: the next
+// Downloader is not sent, which would read the link again, and no try is used.
+func TestGrabWaitsWhenTheLinkLookupIsSlowedDown(t *testing.T) {
+	w, m := setup(t)
+	var reads atomic.Int32
+	m.Link = func(context.Context, domain.Release) (string, error) {
+		reads.Add(1)
+		return "", &sources.Error{Kind: sources.KindRateLimited, Msg: "the Source asked us to slow down", RetryAfter: 90 * time.Second}
+	}
+	other, _ := secondClient(t, w, 2)
+	run := grabRun(w, 5)
+	run.Job.CreatedAt = time.Now()
+	if err := m.HandleGrab(context.Background(), run); err != nil {
+		t.Fatalf("a try was used up: %v", err)
+	}
+	if run.Again() != 90*time.Second || reads.Load() != 1 || len(w.fake.added) != 0 || len(other.added) != 0 {
+		t.Fatalf("waits %v after %d link reads; added %v and %v", run.Again(), reads.Load(), w.fake.added, other.added)
+	}
+	if n, _ := run.Result()["source_waits"].(float64); n != 1 {
+		t.Fatalf("result %v", run.Result())
+	}
+}
+
+// A Downloader that reads the Release file through HolyArrs after its own read
+// failed (Transmission, Deluge, rTorrent, aria2) waits on a 429 there too.
+func TestFetchReleaseWaitsWhenTheSourceAsks(t *testing.T) {
+	src := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
+		rw.Header().Set("Retry-After", "120")
+		rw.WriteHeader(http.StatusTooManyRequests)
+	}))
+	t.Cleanup(src.Close)
+	_, err := fetchRelease(context.Background(), src.URL+"/9/download", true, 128)
+	if wait, ok := sourceWaitIn(fmt.Errorf("sending to A: %w", err)); !ok || wait.after != 2*time.Minute {
+		t.Fatalf("got %v (%v, %v)", err, wait, ok)
 	}
 }
 
@@ -220,6 +260,19 @@ func TestOtherWaitsKeepTheSourceWaits(t *testing.T) {
 			t.Fatal(err)
 		}
 		check(t, run, "")
+	})
+	t.Run("a missing site card", func(t *testing.T) {
+		w, m := setup(t)
+		m.Link = func(context.Context, domain.Release) (string, error) {
+			return "", &sources.Error{Kind: sources.KindBroken, Detail: sources.BlockSiteGone, Msg: "the site is not in the list"}
+		}
+		run := grabRun(w, 5)
+		run.Job.CreatedAt = time.Now()
+		run.Job.Result = counted()
+		if err := m.HandleGrab(context.Background(), run); err != nil {
+			t.Fatal(err)
+		}
+		check(t, run, "site_wait")
 	})
 	t.Run("disk space", func(t *testing.T) {
 		t.Setenv("HOLYARRS_FLAGS", "unpack_space")

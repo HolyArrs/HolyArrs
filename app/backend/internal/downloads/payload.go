@@ -38,6 +38,9 @@ func fetchRelease(ctx context.Context, raw string, allowLocal bool, limit int64)
 		return nil, errors.New("the Release file could not be read from its Source")
 	}
 	defer resp.Body.Close()
+	if wait, ok := sourceWaitFor(resp); ok {
+		return nil, wait
+	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, errors.New("the Source refused the Release file")
 	}

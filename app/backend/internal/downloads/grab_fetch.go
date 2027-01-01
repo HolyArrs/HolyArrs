@@ -233,5 +233,16 @@ func sourceWaitFor(resp *http.Response) (sourceWait, bool) {
 	return sourceWait{"the Source asked to wait before it hands out the Release file", after}, true
 }
 
+// linkWait is a slow-down met while HolyArrs reads the Release link itself (a
+// site's Release page, a UNIT3D link lookup), as the same wait as a 429 on the
+// Release file: asking the next Downloader would read the link again.
+func linkWait(err error) error {
+	var se *sources.Error
+	if errors.As(err, &se) && se.Kind == sources.KindRateLimited {
+		return sourceWait{err.Error(), se.RetryAfter}
+	}
+	return err
+}
+
 // torrentFetchMax caps a .torrent read for Transmission, Deluge, rTorrent and aria2.
 const torrentFetchMax int64 = 8 << 20

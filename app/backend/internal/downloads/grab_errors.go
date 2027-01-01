@@ -147,7 +147,7 @@ func waitsForSite(r *jobs.Run, err error) bool {
 	if why == "" || errors.Is(err, ErrUncertain) || time.Since(r.Job.CreatedAt) > most {
 		return false
 	}
-	r.SetResult(map[string]any{"site_wait": why})
+	r.SetResult(withSourceWaits(r, map[string]any{"site_wait": why}))
 	r.RunAgain(siteWait)
 	return true
 }
@@ -169,12 +169,15 @@ func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, 
 		return false
 	}
 	n, _ := r.Job.Result["source_waits"].(float64)
-	first := time.Now()
+	// One reading of the clock: with a second one, a first wait of exactly the
+	// hour would count as past it.
+	now := time.Now()
+	first := now
 	if since, ok := r.Job.Result["source_wait_since"].(float64); ok && n > 0 {
 		first = time.Unix(int64(since), 0)
 	}
 	after := max(wait.after, sources.Backoff(int(n)+1))
-	if time.Since(first)+after > sourceWaitMost {
+	if now.Sub(first)+after > sourceWaitMost {
 		m.giveUp(ctx, r.Job.Subject.ID, relID, err.Error(), false, domain.Actor{Kind: "job", ID: r.Job.ID})
 		r.SetResult(map[string]any{"not_sent": err.Error()})
 		return true
