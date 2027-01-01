@@ -186,15 +186,18 @@ func (s *Service) dueFiles(ctx context.Context, batch int) ([]int64, error) {
 // videoReplaced says, for a File f and its look l, that the video was replaced
 // in place since the look: its details were read again later and name another
 // size or modified time. The look's built-in rows are the old video's.
-const videoReplaced = `CASE WHEN l.looked_at <= f.updated_at
+const videoReplacedPred = `l.looked_at <= f.updated_at
 			AND json_extract(f.media_info, '$.inspection_modified') IS NOT NULL
 			AND (l.video_size IS NOT CAST(json_extract(f.media_info, '$.inspection_size') AS INTEGER)
-				OR l.video_modified IS NOT CAST(json_extract(f.media_info, '$.inspection_modified') AS INTEGER))
+				OR l.video_modified IS NOT CAST(json_extract(f.media_info, '$.inspection_modified') AS INTEGER))`
+
+const videoReplaced = `CASE WHEN ` + videoReplacedPred + `
 			THEN 1 ELSE 0 END`
 
 // staleUnlookedSQL reads the Files with no look yet, in id order without a sort,
 // so the reader can stop as soon as it has enough. staleLookedSQL reads the
-// others, the longest ago first.
+// others, the longest ago first. staleReplacedSQL filters replaced-in-place
+// videos directly in SQL when no subtitle languages are wanted anywhere.
 const (
 	staleUnlookedSQL = `SELECT f.id, t.id, t.kind, f.version_id, i.id, NULL, NULL, NULL, 0
 	FROM files f
@@ -215,6 +218,16 @@ const (
 	JOIN titles t ON t.id = i.title_id
 	WHERE f.role = 'main' AND f.state = 'present'
 		AND t.state != 'removed' AND i.kind IN ('movie', 'episode')
+	ORDER BY l.looked_at, l.file_id`
+	staleReplacedSQL = `SELECT f.id, t.id, t.kind, f.version_id, i.id, l.wish, NULL, NULL, 1
+	FROM subtitle_looks l
+	CROSS JOIN files f ON f.id = l.file_id
+	CROSS JOIN slots s ON s.file_id = f.id
+	JOIN items i ON i.id = s.item_id
+	JOIN titles t ON t.id = i.title_id
+	WHERE f.role = 'main' AND f.state = 'present'
+		AND t.state != 'removed' AND i.kind IN ('movie', 'episode')
+		AND ` + videoReplacedPred + `
 	ORDER BY l.looked_at, l.file_id`
 )
 
@@ -239,7 +252,7 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 	}
 	queries := []string{staleUnlookedSQL, staleLookedSQL}
 	if len(own) == 0 && len(wants("movie", 0, 0, 0)) == 0 && len(wants("show", 0, 0, 0)) == 0 {
-		queries = queries[1:] // nothing is wanted anywhere, so no File waits for its first look
+		queries = []string{staleReplacedSQL} // nothing is wanted anywhere, so only replaced videos need a look
 	}
 	for _, q := range queries {
 		if len(out) >= limit {
