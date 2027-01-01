@@ -27,10 +27,7 @@ func turnedDownKey(name string) string {
 		return name
 	}
 	// A last "divx" does not count: a .divx file's name carries it.
-	if short := strings.TrimSuffix(key, "divx"); short != "" {
-		return short
-	}
-	return key
+	return strings.TrimSuffix(key, "divx")
 }
 
 // withoutExtension drops a trailing video, NZB or torrent extension.

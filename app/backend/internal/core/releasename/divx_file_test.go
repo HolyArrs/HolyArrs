@@ -49,7 +49,7 @@ func TestParseDivxCodecStays(t *testing.T) {
 }
 
 // Right after a running number it is the extension in any case. A year keeps
-// its meaning: "2004.DivX" is the year and the codec.
+// its meaning in any case: "2004.divx" is the year and the codec.
 func TestParseDivxAfterRunningNumber(t *testing.T) {
 	for name, want := range map[string]int{"[G] Mashle - 05.DIVX": 5, "[G]_Mashle_-_05v2.DivX": 5, "Mashle - 105.DIVX": 105} {
 		r := Parse(name, Hints{Show: true})
@@ -57,9 +57,19 @@ func TestParseDivxAfterRunningNumber(t *testing.T) {
 			t.Errorf("%s: title %q, codec %q, show %+v", name, r.Title.Value, r.Codec.Value, r.Show)
 		}
 	}
-	for _, name := range []string{"Copper.Valley.2004.DivX", "Copper Valley 2004.DivX", "Copper Valley - 2004.DIVX"} {
-		if r := Parse(name, Hints{}); r.Title.Value != "Copper Valley" || r.Year.Value != 2004 || r.IsShow() {
-			t.Errorf("%s: title %q, year %d, show %v", name, r.Title.Value, r.Year.Value, r.IsShow())
+	for _, name := range []string{"Copper.Valley.2004.DivX", "Copper Valley 2004.DivX", "Copper Valley - 2004.DIVX",
+		"Copper.Valley.2004.divx", "Copper Valley 2004.divx", "Copper_Valley_2004.divx", "Copper Valley [2004].divx", "Copper Valley 2004 .divx"} {
+		if r := Parse(name, Hints{}); r.Title.Value != "Copper Valley" || r.Year.Value != 2004 || r.IsShow() || r.Codec.Value != "divx" {
+			t.Errorf("%s: title %q, year %d, show %v, codec %q", name, r.Title.Value, r.Year.Value, r.IsShow(), r.Codec.Value)
+		}
+	}
+}
+
+// A music release has no video codec: the ending is no part of the album's name.
+func TestParseDivxMusicVideo(t *testing.T) {
+	for _, ext := range []string{".divx", ".DivX"} {
+		if r := Parse("Copper Band - Live in Berlin"+ext, Hints{Music: true}); r.Music == nil || r.Music.Album != "Live in Berlin" {
+			t.Errorf("%s: %+v", ext, r.Music)
 		}
 	}
 }
