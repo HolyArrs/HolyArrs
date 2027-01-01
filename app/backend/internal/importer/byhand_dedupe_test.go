@@ -6,7 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func TestImportByHandRefusesSecondFileForSameSlot(t *testing.T) {
@@ -90,7 +92,7 @@ func TestScanByHandGuessesTheVersionByQuality(t *testing.T) {
 				continue
 			}
 			p.ID, p.Name = 0, "4K test"
-			if err := database.Insert(tx, "pick_rules", &p, domain.System); err != nil {
+			if _, err := database.Insert(tx, "pick_rules", &p, domain.System); err != nil {
 				return err
 			}
 		}
