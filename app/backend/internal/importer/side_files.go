@@ -375,7 +375,8 @@ func (im *Importer) placeSideFiles(ctx context.Context, from string, plan []medi
 }
 
 // placeFreedSides is placeSideFiles again, after a replacement's Event moved
-// the old video's subtitles aside. A name still taken was logged already.
+// the old video's subtitles aside. The first pass logged every name that was
+// taken, so this one logs only what it still brought in.
 func (im *Importer) placeFreedSides(ctx context.Context, from string, plan []mediafiles.PlanStep, res []mediafiles.PlaceResult, show bool, ready func(string) bool) {
 	im.bringSides(ctx, from, plan, res, show, ready, true)
 }
@@ -439,7 +440,10 @@ func placeSideFile(sf sideFile, ops Ops, again bool) {
 		return
 	}
 	r := place(mediafiles.PlanStep{SourceFile: sf.src, TargetPath: sf.target, Method: "hardlink"}, ops, time.Time{})
-	if r.Outcome != "placed" {
+	switch {
+	case r.Outcome != "placed":
 		log.Printf("importer: side file %s not brought in: %s", sf.src, r.Error)
+	case again:
+		log.Printf("importer: side file %s was brought in as %s after the old video was replaced", sf.src, sf.target)
 	}
 }

@@ -150,6 +150,10 @@ func TestUpgradeWithSameNameKeepsTheNewSideFile(t *testing.T) {
 			if n := strings.Count(logged.String(), "already in the Library"); want != shippedSub && n != 1 {
 				t.Fatalf("the kept file was logged %d times", n)
 			}
+			// The last line about the new subtitle says whether it came.
+			if got := strings.Contains(logged.String(), "was brought in"); got != c.held {
+				t.Fatalf("logged as brought in after all: %v, want %v\n%s", got, c.held, logged.String())
+			}
 			if got := heldSubs(t, lib); got != held {
 				t.Fatalf("held %q, want %q", got, held)
 			}
@@ -303,10 +307,17 @@ func TestByHandReplaceWithSameNameKeepsTheNewSideFile(t *testing.T) {
 func byHandMovie(t *testing.T) (st *database.Store, loose string, bring func(dir, file string, size int, replace bool) importer.ByHandResult) {
 	t.Helper()
 	st, slotID := importer.MovieWorld(t)
+	loose, bring = byHand(t, st, slotID)
+	return st, loose, bring
+}
+
+// byHand brings files in by hand for one slot, from folders under loose.
+func byHand(t *testing.T, st *database.Store, slotID int64) (loose string, bring func(dir, file string, size int, replace bool) importer.ByHandResult) {
+	t.Helper()
 	watchSubtitles(t, st)
 	loose = t.TempDir()
 	im := &importer.Importer{Store: st, SavePath: loose}
-	return st, loose, func(dir, file string, size int, replace bool) importer.ByHandResult {
+	return loose, func(dir, file string, size int, replace bool) importer.ByHandResult {
 		t.Helper()
 		src := filepath.Join(loose, dir, file)
 		writeSub(t, src, strings.Repeat("v", size))
@@ -321,13 +332,23 @@ func byHandMovie(t *testing.T) (st *database.Store, loose string, bring func(dir
 // With no old subtitle in the way the shipped one is there when the import is
 // announced, so the search that follows sees it.
 func TestByHandReplaceHasTheSideFileWhenAnnounced(t *testing.T) {
-	for _, c := range []struct{ name, second string }{
-		{"new name", "Dune.Part.Two.2024.2160p.WEB-DL"},
-		{"same name, no old subtitle", "Dune.Part.Two.2024.1080p.WEB-DL"},
+	const movie, episode = "Dune.Part.Two.2024.1080p.WEB-DL", "Copper.Valley.S01E01.1080p.WEB.H264-HOLYARRS"
+	for _, c := range []struct{ name, first, second string }{
+		{"movie, new name", movie, "Dune.Part.Two.2024.2160p.WEB-DL"},
+		{"movie, same name, no old subtitle", movie, movie},
+		{"episode, new name", episode, "Copper.Valley.S01E01.2160p.WEB.H264-HOLYARRS"},
+		{"episode, same name, no old subtitle", episode, episode},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			st, loose, bring := byHandMovie(t)
-			first := bring("first", "Dune.Part.Two.2024.1080p.WEB-DL.mkv", 4096, false)
+			var st *database.Store
+			var slotID int64
+			if c.first == movie {
+				st, slotID = importer.MovieWorld(t)
+			} else {
+				st, _, _, slotID = importer.SeasonWorld(t)
+			}
+			loose, bring := byHand(t, st, slotID)
+			first := bring("first", c.first+".mkv", 4096, false)
 			writeSub(t, filepath.Join(loose, "second", c.second+".en.srt"), shippedSub)
 			dir := filepath.Dir(first.Target)
 			var there []bool
@@ -370,5 +391,47 @@ func TestByHandReplaceOfAnMp4WithAnMkvKeepsTheNewSideFile(t *testing.T) {
 	wantSub(t, sub, shippedSub)
 	if got := heldSubs(t, lib); got != savedSub {
 		t.Fatalf("held %q", got)
+	}
+}
+
+// An album upgrade runs the same steps. Nothing moves a track's side file
+// aside, so one that is there stays and a new one still comes, once.
+func TestAlbumUpgradeBringsSideFilesOnce(t *testing.T) {
+	st, dlID, copies := importer.AlbumUpgradeWorld(t, "01 - Dawn.flac", "02 - Glass River.flac", "03 - Night Train.flac")
+	if len(copies) != 3 {
+		t.Fatalf("setup: %+v", copies)
+	}
+	watchSubtitles(t, st)
+	if _, err := importer.SaveSideFiles(context.Background(), st, importer.SideFiles{On: true, Types: []string{"lrc"}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	lyrics := func(track string) string { return strings.TrimSuffix(track, filepath.Ext(track)) + ".lrc" }
+	for _, c := range copies {
+		writeSub(t, lyrics(c.Video), "[00:01.00]New words\n")
+	}
+	writeSub(t, lyrics(copies[0].Target), "[00:01.00]My words\n")
+	var logged bytes.Buffer
+	out := log.Writer()
+	log.SetOutput(&logged)
+	defer log.SetOutput(out)
+	imp, err := (&importer.Importer{Store: st}).Import(context.Background(), dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("import %+v %v", imp, err)
+	}
+	for _, c := range copies {
+		var state string
+		if err := st.Read().QueryRow("SELECT state FROM files WHERE id = ?", c.OldID).Scan(&state); err != nil || state != "replaced" {
+			t.Fatalf("setup: the old track is %q (%v)", state, err)
+		}
+	}
+	wantSub(t, lyrics(copies[0].Target), "[00:01.00]My words\n")
+	wantSub(t, lyrics(copies[1].Target), "[00:01.00]New words\n")
+	wantSub(t, lyrics(copies[2].Target), "[00:01.00]New words\n")
+	paths, err := filepath.Glob(filepath.Join(filepath.Dir(copies[0].Target), "*.lrc"))
+	if err != nil || len(paths) != 3 {
+		t.Fatalf("lyrics %v %v", paths, err)
+	}
+	if n := strings.Count(logged.String(), "brought in"); n != 1 {
+		t.Fatalf("logged %d lines:\n%s", n, logged.String())
 	}
 }

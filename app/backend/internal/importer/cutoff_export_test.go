@@ -83,6 +83,21 @@ func PackUpgradeWorld(t *testing.T, n int) (st *database.Store, lib string, dlID
 	return w.s, w.lib, w.dlID, copies
 }
 
+// AlbumUpgradeWorld is PackUpgradeWorld for the tracks of an album.
+func AlbumUpgradeWorld(t *testing.T, files ...string) (st *database.Store, dlID int64, copies []EpisodeCopy) {
+	t.Helper()
+	w := albumSetup(t, 1, files...)
+	var vID int64
+	if err := w.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", w.slots[0]).Scan(&vID); err != nil {
+		t.Fatal(err)
+	}
+	for i, step := range targets(t, w.s, w.dlID) {
+		id, _ := oldAt(t, w.s, w.lib, step.TargetPath, vID, w.slots[i], 100)
+		copies = append(copies, EpisodeCopy{step.SourceFile, step.TargetPath, id})
+	}
+	return w.s, w.dlID, copies
+}
+
 // SeasonWorld is a show whose first episode is wanted, for imports by hand.
 func SeasonWorld(t *testing.T) (st *database.Store, lib, folder string, slotID int64) {
 	t.Helper()
