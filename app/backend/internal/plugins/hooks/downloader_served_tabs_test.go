@@ -121,7 +121,7 @@ func TestPluginEngineServedTabsErrors(t *testing.T) {
 		"trackers": func(e *PluginEngine) error { _, err := e.Trackers(context.Background(), servedID); return err },
 	}
 	for op, read := range reads {
-		// The guard compares this one by value; wrapped, it would count against the Downloader.
+		// The guard compares this one by value; wrapped, it would read as an answer from the Downloader.
 		for _, answer = range []string{`"` + op + `" is not supported`, "Unsupported job"} {
 			if err := read(e); err != downloads.ErrNotSupported {
 				t.Errorf("%s, %q: %v", op, answer, err)

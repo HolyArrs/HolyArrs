@@ -7,8 +7,9 @@ import (
 )
 
 // tab asks the plugin of a served Downloader for one tab's rows. A plugin that
-// has no such job gives plain downloads.ErrNotSupported: an open tab asks every
-// few seconds, and any other error would count against the Downloader itself.
+// has no such job gives plain downloads.ErrNotSupported, which says nothing
+// about the Downloader. An open tab asks every few seconds, and any other error
+// would read as an answer from it and wipe the failures counted so far.
 func (e *PluginEngine) tab(ctx context.Context, id, op string, out any) error {
 	if e.Conn == nil {
 		return downloads.ErrNotSupported // the plugin's own kind has no such job
