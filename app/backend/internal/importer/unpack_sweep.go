@@ -4,10 +4,10 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"io/fs"
 	"log"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -38,7 +38,7 @@ func (im *Importer) sweepUnpacks(ctx context.Context) error {
 	later := map[int64]bool{} // not looked at or not removed: tried again
 	for root, names := range want {
 		ents, err := os.ReadDir(root)
-		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		if err != nil { // a share that is away may come back
 			for _, id := range names {
 				later[id] = true
 			}
@@ -114,36 +114,29 @@ func unneededUnpacks(ctx context.Context, db *sql.DB) (map[int64]string, error) 
 			maps[dr.ID] = dr.PathMap
 		}
 	}
-	rows, err := db.QueryContext(ctx, `SELECT d.id, d.downloader_id, d.save_path,
-		d.state IN ('finished', 'seeding') AND EXISTS (SELECT 1 FROM json_each(d.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.state != 'removed')
-		FROM downloads d WHERE d.state IN ('finished', 'seeding', 'cleaned', 'vanished', 'failed') AND d.save_path != ''
-		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = d.id AND s.state IN ('downloading', 'stalled', 'importing', 'needs_a_decision', 'searching'))`)
+	ended, err := database.Select[domain.Download](ctx, db, "downloads",
+		"state IN ('finished', 'seeding', 'cleaned', 'vanished', 'failed') AND save_path != ''")
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	waiting, removed, err := mediafiles.SlotHolds(ctx, db)
+	if err != nil {
+		return nil, err
+	}
 	gone := map[int64]string{}
 	var finished []int64
-	for rows.Next() {
-		var id, downloader int64
-		var path string
-		var live bool
-		if err := rows.Scan(&id, &downloader, &path, &live); err != nil {
-			return nil, err
-		}
-		pm, ok := maps[downloader]
-		if !ok {
+	for _, d := range ended {
+		pm, ok := maps[d.DownloaderID]
+		if !ok || waiting[d.ID] {
 			continue
 		}
-		if root, ok := domain.MapPath(path, pm); ok {
-			gone[id] = filepath.Clean(root)
-			if live {
-				finished = append(finished, id)
+		if root, ok := domain.MapPath(d.SavePath, pm); ok {
+			gone[d.ID] = filepath.Clean(root)
+			// A finished one of a deleted title has nothing left to place.
+			if (d.State == "finished" || d.State == "seeding") && slices.ContainsFunc(d.SlotIDs, func(s int64) bool { return !removed[s] }) {
+				finished = append(finished, d.ID)
 			}
 		}
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
 	}
 	left, err := mediafiles.UnmatchedWaiting(ctx, db, finished)
 	if err != nil {
