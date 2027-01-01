@@ -285,13 +285,23 @@ func hookSecretOf(ctx context.Context, v *secrets.Vault, hk hook) (hookSecret, e
 }
 
 // hookOf builds a record as the list gives it back: as sent, with the
-// address in full and header values and the password masked.
+// address in full and header values and the password masked. The
+// supportsOn flags are set from this side's schema, so a client reads the
+// same capabilities from a record as from the schema.
 func hookOf(hk hook, sec hookSecret) map[string]any {
 	m := map[string]any{}
 	_ = json.Unmarshal([]byte(hk.Body), &m)
 	m["id"], m["name"], m["tags"] = hk.ID, hk.Name, hk.Tags
 	if hk.Tags == nil {
 		m["tags"] = []int64{}
+	}
+	for k := range m {
+		if strings.HasPrefix(k, "supportsOn") {
+			delete(m, k)
+		}
+	}
+	for _, e := range hookEvents(hk.Side) {
+		m[hookSupportKey(e)] = hookSupports(e)
 	}
 	for _, f := range fieldRows(m) {
 		switch strings.ToLower(fieldName(f)) {

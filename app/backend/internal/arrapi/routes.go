@@ -115,6 +115,7 @@ func Sonarr(d Deps) http.Handler {
 	mux.HandleFunc("GET /episode", h.listEpisodes)
 	mux.HandleFunc("GET /episodefile", h.episodeFiles)
 	mux.HandleFunc("GET /episodefile/{id}", h.episodeFile)
+	mux.HandleFunc("DELETE /episodefile/bulk", h.deleteEpisodeFilesBulk)
 	mux.HandleFunc("DELETE /episodefile/{id}", h.deleteEpisodeFile)
 	mux.HandleFunc("PUT /episode/monitor", h.monitorEpisodes)
 	mux.HandleFunc("GET /episode/{id}", h.getEpisode)
@@ -149,6 +150,7 @@ func Radarr(d Deps) http.Handler {
 	mux.HandleFunc("GET /moviefile", h.movieFiles)
 	mux.HandleFunc("GET /moviefile/{id}", h.movieFile)
 	mux.HandleFunc("DELETE /moviefile/{id}", h.deleteMovieFile)
+	mux.HandleFunc("GET /extrafile", h.extraFiles)
 	mux.HandleFunc("GET /calendar", h.calendarMovies)
 	return h.serve(mux)
 }
@@ -177,6 +179,7 @@ func Lidarr(d Deps) http.Handler {
 func (h *handler) common(mux *http.ServeMux) {
 	mux.HandleFunc("GET /system/status", h.status)
 	mux.HandleFunc("GET /parse", h.parseTitle)
+	mux.HandleFunc("GET /manualimport", h.manualImport)
 	mux.HandleFunc("GET /health", h.systemHealth)
 	mux.HandleFunc("GET /qualityprofile", h.qualityProfiles)
 	mux.HandleFunc("GET /qualityprofile/schema", h.profileSchema)

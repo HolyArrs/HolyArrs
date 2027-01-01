@@ -732,6 +732,7 @@ episodeCount
 episodeFile
 episodeFileCount
 episodeFileId
+episodeFileIds
 episodeHasFile
 episodeId
 episodeIds

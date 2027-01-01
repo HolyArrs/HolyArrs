@@ -9,7 +9,7 @@ What old-app clients can't do through HolyArrs, and the fix for each common erro
 
 ## Supported apps
 
-Seerr, Overseerr, Bazarr, Unpackerr, Prowlarr, Helmarr and the Homepage Sonarr widget. Agregarr's setup calls are checked, but the app has not been tried end to end. Profilarr and Recyclarr can send formats and profiles; see [Profilarr](../migrate/profilarr.md). The Homepage Radarr widget is untried. Maintainerr, Cleanuparr and other apps that talk to Sonarr or Radarr are not supported.
+Seerr, Overseerr, Bazarr, Unpackerr, Prowlarr, Helmarr, Ruddarr and the Homepage Sonarr widget. Agregarr's setup calls and Ruddarr's calls are checked, but neither app has been tried end to end. Profilarr and Recyclarr can send formats and profiles; see [Profilarr](../migrate/profilarr.md). The Homepage Radarr widget is untried. Maintainerr, Cleanuparr and other apps that talk to Sonarr or Radarr are not supported.
 
 ## If it does not work
 
@@ -41,7 +41,8 @@ Seerr, Overseerr, Bazarr, Unpackerr, Prowlarr, Helmarr and the Homepage Sonarr w
 | Naming | The rename, colon and character choices are used, for shows from `/sonarr` and for movies from `/radarr`. The multi-episode choice from `/sonarr` is used too. Name patterns are kept but not used: set them in HolyArrs. |
 | Indexers | Answered only the way Prowlarr writes them, one at a time. |
 | Unanswered calls | Return an error. Some saved settings change nothing, such as extra wait rules and name patterns. |
-| Episode and movie files | Deleting one file sends it to the holding folder and the title stays. Another Version's copy is never touched. Keep up to date goes off only when **Stop looking for deleted episodes** (or **movies**) is on, as in Sonarr and Radarr. Hooks get `EpisodeFileDelete` and `MovieFileDelete`. Bulk deletes are not answered. |
+| Episode and movie files | Deleting one file, or several episode files at once from `/sonarr`, sends each file to the holding folder and the title stays. Another Version's copy is never touched. Keep up to date goes off only when **Stop looking for deleted episodes** (or **movies**) is on, as in Sonarr and Radarr. Hooks get `EpisodeFileDelete` and `MovieFileDelete`. Movie file bulk deletes are not answered. |
+| Importing files by hand | `/manualimport` answers an empty list. HolyArrs imports finished downloads itself, and a download that needs a person is handled on **Needs a decision** in HolyArrs. |
 | Removing from the queue | With `removeFromClient=false` the download stays in the Downloader and HolyArrs lets go of it. `changeCategory` is ignored, so its category stays the same. |
 | Tags | Attached to titles on add, import and edit, returned on title responses, and used to filter old-app webhooks. They do not route Downloaders or Indexers in HolyArrs, and list calls do not filter by tag query parameters. |
 | Languages | Carry only their name. No known original language reads "Unknown". |

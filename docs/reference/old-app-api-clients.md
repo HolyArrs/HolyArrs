@@ -1,6 +1,6 @@
 ---
 title: Old-app API clients
-description: Connect Seerr, Overseerr, Agregarr, Bazarr, Prowlarr, Unpackerr, Homepage and Helmarr to HolyArrs step by step.
+description: Connect Seerr, Overseerr, Agregarr, Bazarr, Prowlarr, Unpackerr, Homepage, Helmarr and Ruddarr to HolyArrs step by step.
 level: Expert
 sidebar: { order: 2 }
 ---
@@ -164,6 +164,16 @@ Helmarr is a phone app for Sonarr and Radarr. Add HolyArrs to it as both.
 3. Open each instance. You should see your shows and movies.
 
 Searching and adding titles, the calendar, the download list, History, episode files, disk space and health all work. History lists sends to a Downloader, imports, failures and renames. Push alerts work: Helmarr adds its own hook, and HolyArrs tells it about grabs, imports, upgrades, renames, titles added or deleted, deleted episode files, health problems and fixes, and items that need a decision. Application updates are not sent: HolyArrs is updated with its image.
+
+## Ruddarr
+
+Ruddarr is an iOS app for Sonarr and Radarr. Add HolyArrs to it as both.
+
+1. In Ruddarr, add a **Sonarr** instance with `http://your-server:6262/sonarr` and the Sonarr-side key.
+2. Add a **Radarr** instance with `http://your-server:6262/radarr` and the Radarr-side key.
+3. Open each instance. You should see your shows and movies.
+
+The Library, calendar, download list, History, movie and episode files are answered, and files can be deleted one at a time or several episode files at once. A movie's Files section opens: HolyArrs answers the extra file list with an empty list. The task import view opens and lists no files, because HolyArrs imports finished downloads itself and items that need a decision are handled in HolyArrs. Push alerts work: Ruddarr adds its own hook, and the hook record reports the same event capabilities as the notification schema, so Ruddarr turns its event switches on and HolyArrs tells it about grabs, imports, upgrades, renames, titles added or deleted, deleted files, health problems and fixes, and items that need a decision. Application updates are not sent: HolyArrs is updated with its image. Ruddarr has not been tried against HolyArrs end to end yet.
 
 ## Homepage
 
