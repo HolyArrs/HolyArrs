@@ -134,10 +134,9 @@ func TestSourceWaitsGrowAndEndByTheHour(t *testing.T) {
 	}
 }
 
-// The grab waits only when every Downloader that answered was told to wait. A
-// Downloader that refused for its own reason, or a send that may have been
-// accepted, ends the wait.
-func TestOnlySourceWait(t *testing.T) {
+// The grab waits when a Downloader was told to wait, also after another one
+// refused the Release. A send that may have been accepted does not wait.
+func TestSourceWaitIn(t *testing.T) {
 	wait := fmt.Errorf("sending to A: %w", sourceWait{msg: "wait", after: time.Minute})
 	down := fmt.Errorf("sending to B: %w", errDownloaderUnavailable)
 	refused := fmt.Errorf("sending to C: %w", releaseRefused{"no"})
@@ -149,12 +148,13 @@ func TestOnlySourceWait(t *testing.T) {
 		{"one", wait, true},
 		{"all", grabFailed{wait, wait}, true},
 		{"the other did not answer", grabFailed{down, wait}, true},
-		{"the other refused it", grabFailed{refused, wait}, false},
+		{"the other refused it", grabFailed{refused, wait}, true},
+		{"only refused", grabFailed{refused}, false},
 		{"none", grabFailed{}, false},
 		{"only one that did not answer", grabFailed{down}, false},
 		{"other", errors.New("boom"), false},
 	} {
-		if _, ok := onlySourceWait(c.err); ok != c.ok {
+		if _, ok := sourceWaitIn(c.err); ok != c.ok {
 			t.Errorf("%s: ok=%v", c.name, ok)
 		}
 	}
@@ -164,6 +164,74 @@ func TestOnlySourceWait(t *testing.T) {
 	if m.waitsForSource(context.Background(), run, w.relID, errors.Join(ErrUncertain, wait)) {
 		t.Fatal("waits though the send may have been accepted")
 	}
+}
+
+// When the first Downloader refuses the Release and reading the link for the
+// next one gets a 429, the grab waits too: trying again within seconds would
+// read the link again and use up a try each time.
+func TestGrabWaitsAfterARefusal(t *testing.T) {
+	w, m := setup(t)
+	tor := []byte("d8:announce14:http://t/a/ann4:infod6:lengthi3e4:name5:dune.12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaaee")
+	var calls atomic.Int32
+	src := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
+		if calls.Add(1) == 1 {
+			_, _ = rw.Write(tor)
+			return
+		}
+		rw.Header().Set("Retry-After", "90")
+		rw.WriteHeader(http.StatusTooManyRequests)
+	}))
+	t.Cleanup(src.Close)
+	w.exec(t, "UPDATE releases SET info_hash = NULL, link_ref = ?", src.URL+"/9/download")
+	w.exec(t, "UPDATE sources SET allow_local_network = 1, url = ?", src.URL+"/api")
+	w.fake.addFails = true
+	other, _ := secondClient(t, w, 2)
+	run := grabRun(w, 1)
+	run.Job.CreatedAt = time.Now()
+	if err := m.HandleGrab(context.Background(), run); err != nil {
+		t.Fatalf("a try was used up: %v", err)
+	}
+	if run.Again() != 90*time.Second || calls.Load() != 2 || len(other.added) != 0 {
+		t.Fatalf("waits %v after %d reads, the second Downloader got %v", run.Again(), calls.Load(), other.added)
+	}
+}
+
+// Another kind of wait in between keeps the Source waits counted so far, so
+// the next 429 does not start again at a minute with a new hour.
+func TestOtherWaitsKeepTheSourceWaits(t *testing.T) {
+	counted := func() map[string]any {
+		return map[string]any{"source_waits": float64(3), "source_wait_since": float64(time.Now().Add(-10 * time.Minute).Unix())}
+	}
+	check := func(t *testing.T, run *jobs.Run, key string) {
+		t.Helper()
+		want := run.Job.Result
+		if got := run.Result(); run.Again() == 0 || key != "" && got[key] == nil || got["source_waits"] != want["source_waits"] || got["source_wait_since"] != want["source_wait_since"] {
+			t.Fatalf("waits %v with result %v, want %q and the counts %v", run.Again(), got, key, want)
+		}
+	}
+	t.Run("another episode's send", func(t *testing.T) {
+		w, m, second, secondRel := sharedPack(t)
+		if !m.beginSending(999, w.slotID, nil, hash) {
+			t.Fatal("could not hold the torrent")
+		}
+		run := grabOf(second, secondRel, 1)
+		run.Job.Result = counted()
+		if err := m.HandleGrab(context.Background(), run); err != nil {
+			t.Fatal(err)
+		}
+		check(t, run, "")
+	})
+	t.Run("disk space", func(t *testing.T) {
+		t.Setenv("HOLYARRS_FLAGS", "unpack_space")
+		w, m := setup(t)
+		setSpace(t, w, "", true)
+		run := grabRun(w, 5)
+		run.Job.Result = counted()
+		if err := m.HandleGrab(context.Background(), run); err != nil {
+			t.Fatal(err)
+		}
+		check(t, run, "space_wait")
+	})
 }
 
 // The wait is the Source's Retry-After; the grab sets the least it waits. A 503

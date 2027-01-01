@@ -52,12 +52,13 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	if errors.Is(err, errSending) && time.Since(r.Job.CreatedAt) < notArrivedGrace { // later it counts as a failed try
+		r.SetResult(withSourceWaits(r, nil))
 		r.RunAgain(15 * time.Second)
 		return nil
 	}
 	var wait *spaceNotice
 	if errors.As(err, &wait) {
-		r.SetResult(map[string]any{"space_wait": wait})
+		r.SetResult(withSourceWaits(r, map[string]any{"space_wait": wait}))
 		r.RunAgain(30 * time.Second)
 		return nil
 	}

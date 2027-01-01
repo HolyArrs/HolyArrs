@@ -160,10 +160,11 @@ func waitsForSite(r *jobs.Run, err error) bool {
 // down, so the Slot is wanted again and the search can choose.
 const sourceWaitMost = time.Hour
 
-// waitsForSource puts a grab off for as long as its Source asked, when every
-// Downloader that answered got that answer. No try is used up.
+// waitsForSource puts a grab off for as long as its Source asked, when a
+// Downloader got that answer. No try is used up: trying again sooner would read
+// the link again, also when a Downloader before it refused the Release.
 func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
-	wait, ok := onlySourceWait(err)
+	wait, ok := sourceWaitIn(err)
 	if !ok || errors.Is(err, ErrUncertain) {
 		return false
 	}
@@ -190,23 +191,34 @@ func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, 
 	return true
 }
 
-// onlySourceWait finds a Source's wait in err when it is why the grab failed.
-func onlySourceWait(err error) (sourceWait, bool) {
+// sourceWaitIn finds a Source's wait in err. The send stops at it, so no
+// Downloader after it was asked.
+func sourceWaitIn(err error) (sourceWait, bool) {
 	var g grabFailed
 	if errors.As(err, &g) {
-		var found sourceWait
-		seen := false
 		for _, e := range g {
-			if w, ok := onlySourceWait(e); ok {
-				found, seen = w, true
-			} else if !unreachable(e) {
-				return sourceWait{}, false
+			if w, ok := sourceWaitIn(e); ok {
+				return w, true
 			}
 		}
-		return found, seen
+		return sourceWait{}, false
 	}
 	var w sourceWait
 	return w, errors.As(err, &w)
+}
+
+// withSourceWaits adds the Source waits counted so far to res, so that another
+// kind of wait in between does not start the count and the hour again.
+func withSourceWaits(r *jobs.Run, res map[string]any) map[string]any {
+	if res == nil {
+		res = map[string]any{}
+	}
+	for _, k := range []string{"source_waits", "source_wait_since"} {
+		if v, ok := r.Job.Result[k]; ok {
+			res[k] = v
+		}
+	}
+	return res
 }
 
 // notAnNZB is a Source's answer to a Release link that is not a usable NZB: a
