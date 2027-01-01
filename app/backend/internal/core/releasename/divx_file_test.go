@@ -38,6 +38,11 @@ func TestParseDivxCodecStays(t *testing.T) {
 			t.Errorf("%s: title %q, year %d, source %q, codec %q", name, r.Title.Value, r.Year.Value, r.Source.Value, r.Codec.Value)
 		}
 	}
+	for name, want := range map[string]bool{`[1/8] "Harbor Lights - 02.divx" yEnc`: true, `[1/8] "Harbor Lights - 02.DivX" yEnc`: false} {
+		if _, ok := QuotedFile(name); ok != want {
+			t.Errorf("%s: a file %v, want %v", name, ok, want)
+		}
+	}
 	if r := Parse("Copper.Valley.2004.DivX.TS", Hints{}); r.Source.Value != "telesync" || r.Codec.Value != "divx" {
 		t.Errorf("DivX.TS: source %q, codec %q", r.Source.Value, r.Codec.Value)
 	}
