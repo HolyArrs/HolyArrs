@@ -7,19 +7,22 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// TitleIDs is a Library movie or show with its TMDB and TVDB ids, empty
-// when the title has none.
+// TitleIDs is a Library movie or show with its TMDB, TVDB and TVmaze ids,
+// empty when the title has none. TMDB is also empty for a show whose TMDB id
+// is copied (TrustedTMDB).
 type TitleIDs struct {
-	ID   int64
-	Kind string
-	TMDB string
-	TVDB string
-	MBID string // an artist's MusicBrainz id
+	ID     int64
+	Kind   string
+	TMDB   string
+	TVDB   string
+	TVmaze string
+	MBID   string // an artist's MusicBrainz id
 }
 
 const (
 	liveTitleIDsSQL = `SELECT id, kind, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), ''),
-		COALESCE(CAST(json_extract(source_ids, '$.tvdb') AS TEXT), ''), COALESCE(json_extract(source_ids, '$.musicbrainz'), '')
+		COALESCE(CAST(json_extract(source_ids, '$.tvdb') AS TEXT), ''),
+		COALESCE(CAST(json_extract(source_ids, '$.tvmaze') AS TEXT), ''), COALESCE(json_extract(source_ids, '$.musicbrainz'), '')
 		FROM titles WHERE state != 'removed'`
 	removedTitleIDsSQL = "SELECT id FROM titles WHERE state = 'removed'"
 )
@@ -41,9 +44,10 @@ func LiveTitleIDs(ctx context.Context, q database.Lister, titleID int64) ([]Titl
 	var out []TitleIDs
 	for rows.Next() {
 		var t TitleIDs
-		if err := rows.Scan(&t.ID, &t.Kind, &t.TMDB, &t.TVDB, &t.MBID); err != nil {
+		if err := rows.Scan(&t.ID, &t.Kind, &t.TMDB, &t.TVDB, &t.TVmaze, &t.MBID); err != nil {
 			return nil, err
 		}
+		t.TMDB = TrustedTMDB(t.Kind, t.TMDB, t.TVDB, t.TVmaze)
 		out = append(out, t)
 	}
 	return out, rows.Err()
