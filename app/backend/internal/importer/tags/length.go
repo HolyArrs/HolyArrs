@@ -25,7 +25,8 @@ func LengthFile(path string) int {
 		return 0
 	}
 	defer f.Close()
-	// Any data can hold bytes that look like an MP3 frame, so only .mp3 files are searched.
+	// Any data can hold bytes that look like an MP3 frame, so only .mp3 files are
+	// searched, and a WAV file that says it holds MP3.
 	return length(f, fi.Size(), strings.EqualFold(filepath.Ext(path), ".mp3"))
 }
 
@@ -72,7 +73,7 @@ func length(r io.ReadSeeker, size int64, mp3 bool) int {
 			return mp4Length(r)
 		}
 	}
-	if ms, may := chunkLength(r, start, size); !may || !mp3 {
+	if ms, may := chunkLength(r, start, size, mp3); !may {
 		return ms
 	}
 	if _, err := r.Seek(start, io.SeekStart); err != nil {

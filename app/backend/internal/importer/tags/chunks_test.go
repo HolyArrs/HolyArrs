@@ -133,6 +133,8 @@ func TestLengthChunks(t *testing.T) {
 	}
 	rf64 := size(wav(44100, sound, chunk(binary.LittleEndian, "ds64", make([]byte, 28))), "data", 0xFFFFFFFF)
 	copy(rf64, "RF64")
+	bw64 := bytes.Clone(rf64)
+	copy(bw64, "BW64")
 	noRate := wav(44100, sound)
 	clear(noRate[28:32])
 	minus := aiff(44100, 44100, "", sound, false)
@@ -144,10 +146,6 @@ func TestLengthChunks(t *testing.T) {
 	}
 	// What comes after the sound is not part of it.
 	art := chunk(binary.LittleEndian, "id3 ", sound)
-	ds64 := make([]byte, 28)
-	binary.LittleEndian.PutUint64(ds64[8:], uint64(len(sound)))
-	rf64Art := append(size(wav(44100, sound, chunk(binary.LittleEndian, "ds64", ds64)), "data", 0xFFFFFFFF), art...)
-	copy(rf64Art, "RF64")
 	wrongRate := wav(44100, sound)
 	binary.LittleEndian.PutUint32(wrongRate[28:], 44100)
 	noChannels := aiff(44100, 0x7F000000, "", sound, false)
@@ -210,11 +208,24 @@ func TestLengthChunks(t *testing.T) {
 			t.Errorf("wav over 4 GB, size %#x: %d ms, want %d", n, got, want)
 		}
 	}
-	long := make([]byte, 28)
-	binary.LittleEndian.PutUint64(long[8:], 264600*20000)
-	bigRF64 := size(wav(44100, sound, chunk(binary.LittleEndian, "ds64", long)), "data", 0xFFFFFFFF)
-	if got, want := length(bytes.NewReader(bigRF64), 264600*20001, false), 20_000_000; got != want {
+	// ds64 is not read: over 4 GB the sound runs to the end of the file.
+	bigRF64 := bytes.Clone(rf64)
+	if got, want := length(bytes.NewReader(bigRF64), 264600*20001, false), 20_000_999; got != want {
 		t.Errorf("rf64 over 4 GB: %d ms, want %d", got, want)
+	}
+	// A size that did not fit, 65 minutes at 192 kHz, and art after a smaller one.
+	for name, c := range map[string]struct {
+		b    []byte
+		size int64
+		want int
+	}{
+		"wav size that wrapped round":       {size(wav(192000, sound), "data", uint32(1152000*3900%(1<<32))), 44 + 1152000*3900, 3_900_000},
+		"wav over 2 GB with art at the end": {size(wav(44100, sound), "data", 264600*10000), 264600 * 11000, 10_000_000},
+		"wav of 10 hours":                   {size(wav(44100, sound), "data", 0xFFFFFFFF), 44 + 264600*36000, 36_000_000},
+	} {
+		if got := length(bytes.NewReader(c.b), c.size, false); got != c.want {
+			t.Errorf("%s: %d ms, want %d", name, got, c.want)
+		}
 	}
 	if got := playMS(math.MaxInt64/264600*264600, 264600); got != 0 {
 		t.Errorf("more bytes than can be counted: %d ms, want 0", got)
@@ -232,6 +243,28 @@ func TestLengthChunks(t *testing.T) {
 			t.Errorf("big aiff %s from a pipe: %d ms, want 0", codec, got)
 		}
 	}
+	// Headers of other shapes.
+	be, le := binary.BigEndian, binary.LittleEndian
+	hdr := func(channels, bits uint16, frames uint32, codec string) []byte {
+		b := aiff(44100, frames, codec, sound, false)
+		be.PutUint16(b[20:], channels)
+		be.PutUint16(b[26:], bits)
+		return b
+	}
+	fmtN := func(n int) []byte {
+		f := append(bytes.Clone(wav(44100, nil)[20:36]), make([]byte, n-16)...)
+		return chunk(le, "RIFF", append([]byte("WAVE"), append(chunk(le, "fmt ", f), chunk(le, "data", sound)...)...))
+	}
+	at := func(b []byte, off int, v uint32) []byte { le.PutUint32(b[off:], v); return b }
+	name := func(b []byte, off int, s string) []byte { copy(b[off:], s); return b }
+	var junk [][]byte
+	for range 100 {
+		junk = append(junk, chunk(le, "JUNK", nil))
+	}
+	overflow := wav(44100, sound)
+	at(overflow, 24, 1<<31+22050)
+	at(overflow, 28, 44100)
+	overflow[32] = 2
 	for _, c := range []struct {
 		name string
 		b    []byte
@@ -257,7 +290,7 @@ func TestLengthChunks(t *testing.T) {
 		{"wav cut from a pipe", size(wav(44100, sound), "data", 0xFFFFFFFF)[:44+len(sound)-1], 999},
 		{"wav with art at the end", append(wav(44100, sound), art...), 1000},
 		{"rf64", rf64, 1000},
-		{"rf64 with art at the end", rf64Art, 1000},
+		{"bw64", bw64, 1000},
 		{"wav wrong bytes a second", wrongRate, 0},
 		{"wav short fmt", shortFmt, 0},
 		{"wav too many chunks", wav(44100, sound, many...), 0},
@@ -268,6 +301,22 @@ func TestLengthChunks(t *testing.T) {
 		{"wav no fmt", append([]byte("RIFF\x00\x00\x00\x00WAVE"), chunk(binary.LittleEndian, "data", sound)...), 0},
 		{"riff of another kind", avi, 0},
 		{"only a name", []byte("FORM"), 0},
+		{"aiff mono 8-bit", hdr(1, 8, 264600, ""), 6000},
+		{"aiff mono 16-bit", hdr(1, 16, 132300, ""), 3000},
+		{"aiff 16-bit", hdr(2, 16, 66150, ""), 1500},
+		{"aiff 20-bit, too many frames", hdr(2, 20, 55125, ""), 0},
+		{"aifc in24 that says 16-bit, too many frames", hdr(2, 16, 55125, "in24"), 0},
+		{"aiff 384 kHz", aiff(384000, 38400, "", sound, false), 100},
+		{"aiff COMM last after a long id3", append(id3(3, [2]string{"TIT2", strings.Repeat("x", 5000)}), aiff(44100, 44100, "", sound, true)...), 1000},
+		{"cut aiff after a big id3", append(append([]byte("ID3\x03\x00\x00\x00\x7A\x09\x00"), make([]byte, 0x7A<<14|9<<7)...), hdr(2, 24, 300000, "")...), 0},
+		{"wav fmt of 18 bytes", fmtN(18), 1000},
+		{"wav fmt of 60 bytes", fmtN(60), 1000},
+		{"wav too many bytes a second", at(wav(44100, sound), 28, 529200), 0},
+		{"wav rate past 32 bits", overflow, 0},
+		{"big-endian wav", name(wav(44100, sound), 0, "RIFX"), 0},
+		{"iff of another kind", name(aiff(44100, 44100, "", sound, false), 8, "8SVX"), 0},
+		{"aiff without FORM", name(aiff(44100, 44100, "", sound, false), 0, "XXXX"), 0},
+		{"wav 100 chunks first", wav(44100, sound, junk...), 1000},
 	} {
 		if got := length(bytes.NewReader(c.b), int64(len(c.b)), false); got != c.want {
 			t.Errorf("%s: %d ms, want %d", c.name, got, c.want)
@@ -275,68 +324,8 @@ func TestLengthChunks(t *testing.T) {
 	}
 }
 
-// Headers of other shapes than the ones above.
-func TestLengthHeaders(t *testing.T) {
-	be, le := binary.BigEndian, binary.LittleEndian
-	sound := make([]byte, 264600) // a second
-	hdr := func(channels, bits uint16, frames uint32, codec string) []byte {
-		b := aiff(44100, frames, codec, sound, false)
-		be.PutUint16(b[20:], channels)
-		be.PutUint16(b[26:], bits)
-		return b
-	}
-	fmtN := func(n int) []byte {
-		f := append(bytes.Clone(wav(44100, nil)[20:36]), make([]byte, n-16)...)
-		return chunk(le, "RIFF", append([]byte("WAVE"), append(chunk(le, "fmt ", f), chunk(le, "data", sound)...)...))
-	}
-	at := func(b []byte, off int, v uint32) []byte { le.PutUint32(b[off:], v); return b }
-	name := func(b []byte, off int, s string) []byte { copy(b[off:], s); return b }
-	var junk [][]byte
-	for range 100 {
-		junk = append(junk, chunk(le, "JUNK", nil))
-	}
-	overflow := wav(44100, sound)
-	at(overflow, 24, 1<<31+22050)
-	at(overflow, 28, 44100)
-	overflow[32] = 2
-	shortDS := wav(44100, sound, chunk(le, "ds64", make([]byte, 8)))
-	at(shortDS, bytes.Index(shortDS, []byte("data"))+4, 0xFFFFFFFF)
-	for _, c := range []struct {
-		name string
-		b    []byte
-		size int64
-		want int
-	}{
-		{"aiff mono 8-bit", hdr(1, 8, 264600, ""), 0, 6000},
-		{"aiff mono 16-bit", hdr(1, 16, 132300, ""), 0, 3000},
-		{"aiff 16-bit", hdr(2, 16, 66150, ""), 0, 1500},
-		{"aiff 20-bit, too many frames", hdr(2, 20, 55125, ""), 0, 0},
-		{"aifc in24 that says 16-bit, too many frames", hdr(2, 16, 55125, "in24"), 0, 0},
-		{"aiff 384 kHz", aiff(384000, 38400, "", sound, false), 0, 100},
-		{"aiff COMM last after a long id3", append(id3(3, [2]string{"TIT2", strings.Repeat("x", 5000)}), aiff(44100, 44100, "", sound, true)...), 0, 1000},
-		{"cut aiff after a big id3", append(append([]byte("ID3\x03\x00\x00\x00\x7A\x09\x00"), make([]byte, 0x7A<<14|9<<7)...), hdr(2, 24, 300000, "")...), 0, 0},
-		{"wav fmt of 18 bytes", fmtN(18), 0, 1000},
-		{"wav fmt of 60 bytes", fmtN(60), 0, 1000},
-		{"wav too many bytes a second", at(wav(44100, sound), 28, 529200), 0, 0},
-		{"wav rate past 32 bits", overflow, 0, 0},
-		{"big-endian wav", name(wav(44100, sound), 0, "RIFX"), 0, 0},
-		{"iff of another kind", name(aiff(44100, 44100, "", sound, false), 8, "8SVX"), 0, 0},
-		{"aiff without FORM", name(aiff(44100, 44100, "", sound, false), 0, "XXXX"), 0, 0},
-		{"wav 100 chunks first", wav(44100, sound, junk...), 0, 1000},
-		{"wav short ds64", shortDS, 0, 0},
-		{"wav over 2 GB with art at the end", at(wav(44100, sound), 40, 264600*10000), 264600 * 11000, 10_000_000},
-		{"wav of 10 hours", at(wav(44100, sound), 40, 0xFFFFFFFF), 44 + 264600*36000, 36_000_000},
-	} {
-		if c.size == 0 {
-			c.size = int64(len(c.b))
-		}
-		if got := length(bytes.NewReader(c.b), c.size, false); got != c.want {
-			t.Errorf("%s: %d ms, want %d", c.name, got, c.want)
-		}
-	}
-}
-
-// An .mp3 file can carry its frames in a RIFF file; they are still found there.
+// An .mp3 file can carry its frames in a RIFF file, and a WAV file can say it
+// holds them; they are still found there.
 func TestLengthMP3InRIFF(t *testing.T) {
 	cbr := cbrMP3(200)
 	inWAV := wav(44100, cbr)
@@ -348,5 +337,8 @@ func TestLengthMP3InRIFF(t *testing.T) {
 		if got, want := lengthOf(t, "song.mp3", b), len(cbr)*8/128; got != want {
 			t.Errorf("%s: %d ms, want %d", name, got, want)
 		}
+	}
+	if got, want := lengthOf(t, "song.wav", inWAV), len(cbr)*8/128; got != want {
+		t.Errorf("song.wav: %d ms, want %d", got, want)
 	}
 }

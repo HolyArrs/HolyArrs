@@ -10,23 +10,24 @@ import (
 const maxChunks = 256
 
 // chunkLength is the play length of the WAV or AIFF file that starts at start;
-// 0 for any other file, and for sound that is packed. mp3 tells whether the file
-// may hold MP3 frames: a WAV file that says so, and any other file.
-func chunkLength(r io.ReadSeeker, start, size int64) (ms int, mp3 bool) {
+// 0 for any other file, and for sound that is packed. may tells whether to search
+// it for MP3 frames: a WAV file that says it holds them, and any other file named
+// so.
+func chunkLength(r io.ReadSeeker, start, size int64, named bool) (ms int, may bool) {
 	var h [12]byte
 	if _, err := r.Seek(start, io.SeekStart); err != nil {
-		return 0, true
+		return 0, named
 	}
 	if _, err := io.ReadFull(r, h[:]); err != nil {
-		return 0, true
+		return 0, named
 	}
 	switch id, kind := string(h[:4]), string(h[8:]); {
 	case id == "FORM" && (kind == "AIFF" || kind == "AIFC"):
 		return aiffLength(r, start+12, size, kind == "AIFC"), false
-	case (id == "RIFF" || id == "RF64") && kind == "WAVE":
+	case (id == "RIFF" || id == "RF64" || id == "BW64") && kind == "WAVE":
 		return wavLength(r, start+12, size)
 	}
-	return 0, true
+	return 0, named
 }
 
 // eachChunk calls f with the name and size of every chunk from at on, with r
@@ -113,18 +114,9 @@ const longerForm = "\x00\x00\x00\x00\x10\x00\x80\x00\x00\xaa\x00\x38\x9b\x71"
 // chunk tells. For a packed codec that number is often made up, so its length
 // is not told; mp3 is set when that codec is MPEG audio.
 func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
-	perSecond, long := int64(0), int64(0)
+	perSecond := int64(0)
 	eachChunk(r, at, size, binary.LittleEndian, func(name string, at, n int64) bool {
 		switch name {
-		case "ds64": // the size of data over 4 GB
-			var c [16]byte
-			if n < 16 {
-				return true
-			}
-			if _, err := io.ReadFull(r, c[:]); err != nil {
-				return true
-			}
-			long = int64(binary.LittleEndian.Uint64(c[8:]))
 		case "fmt ":
 			var c [40]byte
 			if n < 16 {
@@ -150,12 +142,9 @@ func wavLength(r io.ReadSeeker, at, size int64) (ms int, mp3 bool) {
 				return true
 			}
 		case "data":
-			// A program that wrote to a pipe, and one that wrote over 4 GB, put
-			// a stand-in here: ds64 tells the size, or the data runs to the end
-			// of the file.
-			if standIn := n >= math.MaxUint32-1; standIn && long > 0 {
-				n = long
-			} else if standIn || n == 0 {
+			// A program that wrote to a pipe puts a stand-in or nothing here, and
+			// over 4 GB the size does not fit: the data runs to the end of the file.
+			if n == 0 || size-at > math.MaxUint32 {
 				n = size
 			}
 			ms = playMS(min(n, size-at), perSecond)
