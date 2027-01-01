@@ -174,13 +174,27 @@ func (m *Manager) followedJobs(ctx context.Context, downloaderID int64) (map[str
 	return out, rows.Err()
 }
 
-// ShowItems ends the hide mark of jobs a person adds again.
+// ShowItems ends the hide mark of jobs that are added again, by a person or a
+// followed group. One a Download still follows is listed anyway and keeps its
+// mark, or a torrent HolyArrs did not add could be removed (#3775).
 func (m *Manager) ShowItems(ctx context.Context, downloaderID int64, keys []string) error {
 	if len(keys) == 0 {
 		return nil
 	}
 	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+		ids, err := sameClientIDs(ctx, tx, downloaderID)
+		if err != nil {
+			return err
+		}
 		for _, k := range keys {
+			var followed int
+			if err := tx.QueryRowContext(ctx, `SELECT count(*) FROM downloads WHERE lower(external_id) = lower(?) AND state NOT IN ('cleaned', 'vanished')
+				AND downloader_id IN (SELECT value FROM json_each(?))`, k, ids).Scan(&followed); err != nil {
+				return err
+			}
+			if followed > 0 {
+				continue
+			}
 			if err := showItemEverywhere(ctx, tx, downloaderID, k, false); err != nil {
 				return err
 			}
@@ -224,4 +238,81 @@ func readHidden(ctx context.Context, db *sql.DB, and ...string) (map[clientKey]b
 		out[clientKey{id, strings.ToLower(k)}] = true
 	}
 	return out, rows.Err()
+}
+
+// keepOthers marks a torrent that may have been in the Downloader before
+// HolyArrs asked for it like one a person chose to leave there: it is followed,
+// but only a person removes it (leftThere, #3775). It is HolyArrs's own when the
+// client added it just after sent, the start of this send, or within an hour of
+// a send of it that a Download records: the row's making, or a "download_sent"
+// line, since a row sent again is kept. A send that was turned down has neither.
+// In doubt it stays, so also when the client gives no added time. j is what the
+// client just said of the torrent; without it the torrent is read here.
+func (m *Manager) keepOthers(ctx context.Context, e Engine, d domain.Downloader, id string, j Job, sent time.Time) error {
+	if d.Protocol == "usenet" || id == "" {
+		return nil
+	}
+	// A mark that already counts is left as it is.
+	if m.leftThere(ctx, e, domain.Download{DownloaderID: d.ID, ExternalID: id}) {
+		return nil
+	}
+	if j.ID == "" {
+		if got, err := e.Get(ctx, id); err == nil {
+			j = got
+		}
+	}
+	added := j.AddedAt
+	if added > 0 {
+		// A minute of slack for a client whose clock is a little behind.
+		if since := added - sent.Unix(); !sent.IsZero() && since >= -60 && since <= 3600 {
+			return nil
+		}
+		ids, err := sameClientIDs(ctx, m.Store.Read(), d.ID)
+		if err != nil {
+			return err
+		}
+		if ours, err := m.sentNear(ctx, id, ids, added); err != nil || ours {
+			return err
+		}
+	}
+	if err := m.HideItems(ctx, d.ID, []string{id}); err != nil {
+		return err
+	}
+	// With the added time stored, the reader keeps the mark even when the
+	// client's clock is ahead.
+	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE dl_items SET added_at = ?1 WHERE downloader_id = ?2 AND lower(key) = lower(?3) AND ?1 > 0", added, d.ID, id)
+		return err
+	})
+}
+
+// sentNear says a Download records a send of the torrent to this client within
+// an hour of added, by the client's clock.
+func (m *Manager) sentNear(ctx context.Context, id, ids string, added int64) (bool, error) {
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT id, CAST(strftime('%s', created_at) AS INTEGER) FROM downloads
+		WHERE release_id IS NOT NULL AND lower(external_id) = lower(?) AND downloader_id IN (SELECT value FROM json_each(?))`, id, ids)
+	if err != nil {
+		return false, err
+	}
+	defer rows.Close()
+	var downloads []int64
+	for rows.Next() {
+		var download, made int64
+		if err := rows.Scan(&download, &made); err != nil {
+			return false, err
+		}
+		if made >= added-3600 && made <= added+3600 {
+			return true, nil
+		}
+		downloads = append(downloads, download)
+	}
+	if err := rows.Err(); err != nil {
+		return false, err
+	}
+	for _, download := range downloads {
+		if found, err := m.Store.DownloadEventBetween(ctx, download, "download_sent", time.Unix(added-3600, 0), time.Unix(added+3600, 0)); err != nil || found {
+			return found, err
+		}
+	}
+	return false, nil
 }
