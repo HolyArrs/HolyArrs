@@ -82,6 +82,10 @@ func TestPlanPickedLeftOutIsThatEpisodeOnly(t *testing.T) {
 	none("a pack", target(), otherName+".mkv", "Other.Programme.S01E02.1080p.mkv")
 	none("another name", target(), "Something.Else.S01E01.1080p.mkv")
 	none("another show of the library", target(), "Third.Series.S01E01.1080p.mkv")
+	twins := target()
+	twins.Others = []mediafiles.TitleRef{{ID: 2, Name: "Third Series", Year: 2005, Kind: "show"}, {ID: 3, Name: "Third Series", Year: 2023, Kind: "show"}}
+	twins.ReleaseName = "Third.Series.S01E01.1080p.WEB.H264-GRP"
+	none("a name two other shows of the library share", twins, "Third.Series.S01E01.1080p.WEB.H264-GRP.mkv")
 	wrong := target()
 	wrong.ReleaseName = "Other.Programme.S01E02.1080p.WEB.H264-GRP"
 	none("a release of another episode", wrong, "Other.Programme.S01E02.1080p.mkv")

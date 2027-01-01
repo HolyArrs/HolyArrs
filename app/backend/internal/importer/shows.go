@@ -299,8 +299,15 @@ func (t ShowTarget) pickedFile(path string, p releasename.Result, refs []mediafi
 		return false
 	}
 	folder := filepath.Base(filepath.Dir(path))
-	return !namesOther(path, p, t.Show, t.Others) && !namesOther(folder, releasename.Parse(folder, releasename.Hints{Show: true}), t.Show, t.Others) &&
-		mediafiles.MatchTitle(rp, t.Others).Title == nil
+	fp := releasename.Parse(folder, releasename.Hints{Show: true})
+	// One show at a time: asked about all, two of the same name answer with neither.
+	for i := range t.Others {
+		o := t.Others[i : i+1]
+		if namesOther(path, p, t.Show, o) || namesOther(folder, fp, t.Show, o) || mediafiles.MatchTitle(rp, o).Title != nil {
+			return false
+		}
+	}
+	return true
 }
 
 // parse reads a file or release name of the download, seasons named by their
