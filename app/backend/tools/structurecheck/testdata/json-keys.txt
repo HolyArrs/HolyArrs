@@ -212,6 +212,7 @@ announce_state
 answer
 answered
 answers
+anyEditionOk
 apiKey
 api_compat
 api_key
@@ -303,7 +304,11 @@ authToken
 auth_method
 auth_time
 author
+authorId
 authorMax
+authorName
+authorNameLastFirst
+authorTitle
 author_details
 authorization_endpoint
 authors
@@ -372,6 +377,8 @@ blocklist_stale
 blocks
 body
 book
+bookId
+bookIds
 book_author_folder_pattern
 book_colon
 book_count
@@ -935,6 +942,9 @@ force
 forced
 foreignAlbumId
 foreignArtistId
+foreignAuthorId
+foreignBookId
+foreignEditionId
 foreign_parts_only
 forgotten
 form
@@ -1010,6 +1020,7 @@ good_enough_to
 got
 gpu
 grab_spacing_seconds
+grabbed
 grabs
 grabs_30d
 grabs_per_window
@@ -1448,6 +1459,7 @@ message
 messages
 metacritic
 metadata
+metadataProfileId
 metadata_mb
 metadata_mb_choices
 metadata_percent_complete
@@ -1779,6 +1791,7 @@ pack_window
 packages
 packs
 page
+pageCount
 pageInfo
 page_link
 pages
@@ -2086,6 +2099,7 @@ released
 released_at
 releases
 remaining
+remoteCover
 remoteIds
 remoteMovie
 remotePoster
@@ -2192,6 +2206,7 @@ scores
 search
 searchForMissingEpisodes
 searchForMovie
+searchForNewBook
 search_again
 search_hours
 search_movies

@@ -37,6 +37,9 @@ type commandIn struct {
 	EpisodeIDs   []int64 `json:"episodeIds"`
 	MovieIDs     []int64 `json:"movieIds"`
 	MovieID      int64   `json:"movieId"`
+	BookIDs      []int64 `json:"bookIds"`
+	BookID       int64   `json:"bookId"`
+	AuthorID     int64   `json:"authorId"`
 }
 
 // commandNames maps the lower-case names each side answers to their
@@ -47,6 +50,9 @@ var commandNames = map[string]map[string]string{
 		"refreshseries": "RefreshSeries", "rescanseries": "RescanSeries"},
 	"radarr": {"moviessearch": "MoviesSearch", "refreshmonitoreddownloads": "RefreshMonitoredDownloads",
 		"refreshmovie": "RefreshMovie", "rescanmovie": "RescanMovie"},
+	"readarr": {"booksearch": "BookSearch", "authorsearch": "AuthorSearch", "missingbooksearch": "MissingBookSearch",
+		"refreshauthor": "RefreshAuthor", "refreshbook": "RefreshBook", "rescanfolders": "RescanFolders",
+		"refreshmonitoreddownloads": "RefreshMonitoredDownloads"},
 }
 
 // command queues the Jobs a command stands for and answers with its
@@ -87,7 +93,7 @@ func (h *handler) command(w http.ResponseWriter, r *http.Request) {
 	_ = json.Unmarshal(raw, &body)
 	body["name"] = name
 	rec := h.commandRecord(r.Context(), ids, name, body)
-	w.Header().Set("Location", "/"+h.side+"/api/v3/command/"+itoa(rec.ID))
+	w.Header().Set("Location", "/"+h.side+"/api/"+h.apiVersion()+"/command/"+itoa(rec.ID))
 	writeJSON(w, http.StatusCreated, rec)
 }
 
@@ -181,6 +187,49 @@ func (h *handler) runCommand(ctx context.Context, name string, in commandIn, by 
 			return nil, nil
 		}
 		return ids, searchSlots(library.MovieSearchSlots(ctx, h.Store.Read(), in.MovieIDs))
+	case "BookSearch":
+		bookIDs := slices.Clone(in.BookIDs)
+		if in.BookID > 0 {
+			bookIDs = append(bookIDs, in.BookID)
+		}
+		if len(bookIDs) == 0 {
+			return nil, nil
+		}
+		return ids, searchSlots(mediafiles.ReadarrBookSlots(ctx, h.Store.Read(), bookIDs, 0))
+	case "AuthorSearch":
+		if in.AuthorID <= 0 {
+			return nil, nil
+		}
+		return ids, searchSlots(mediafiles.ReadarrBookSlots(ctx, h.Store.Read(), nil, in.AuthorID))
+	case "MissingBookSearch":
+		return ids, enqueue(jobs.KindSearchMissing, nil, map[string]any{"which": "missing", "kind": "book"}, "search_missing:missing:book")
+	case "RefreshBook", "RefreshAuthor":
+		targets := slices.Clone(in.BookIDs)
+		if in.BookID > 0 {
+			targets = append(targets, in.BookID)
+		}
+		if len(targets) == 0 && in.AuthorID > 0 {
+			bs, err := mediafiles.ReadarrBooks(ctx, h.Store.Read(), in.AuthorID, 0, "")
+			if err != nil {
+				return nil, err
+			}
+			for _, b := range bs {
+				targets = append(targets, b.ID)
+			}
+		}
+		if len(targets) == 0 {
+			return ids, enqueue(library.KindRefreshBooks, nil, map[string]any{"by_hand": true}, library.KindRefreshBooks)
+		}
+		for _, id := range targets {
+			if _, err := h.title(ctx, id, "book"); err != nil {
+				return nil, err
+			}
+			if err := enqueue(library.KindRefreshTitle, &domain.Subject{Type: "title", ID: id}, map[string]any{"by_hand": true}, "refresh:"+itoa(id)); err != nil {
+				return nil, err
+			}
+		}
+	case "RescanFolders":
+		return ids, enqueue(library.KindRescan, nil, nil, library.KindRescan)
 	case "RefreshSeries", "RefreshMovie", "RescanSeries", "RescanMovie":
 		kind, word := "show", library.KindRefreshTitle
 		if strings.HasSuffix(name, "Movie") {

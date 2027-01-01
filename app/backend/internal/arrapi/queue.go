@@ -16,6 +16,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // queueRow is one row of the download list. The Sonarr side has one row
@@ -31,6 +32,8 @@ type queueRow struct {
 	MovieID                 int64          `json:"movieId,omitempty"`
 	ArtistID                int64          `json:"artistId,omitempty"` // Lidarr: one row per album
 	AlbumID                 int64          `json:"albumId,omitempty"`
+	AuthorID                int64          `json:"authorId,omitempty"` // Readarr: one row per book
+	BookID                  int64          `json:"bookId,omitempty"`
 	Movie                   *movie         `json:"movie,omitempty"`
 	Languages               []language     `json:"languages"`
 	Quality                 map[string]any `json:"quality"`
@@ -268,7 +271,7 @@ func (h *handler) queueRows(ctx context.Context, withEpisode bool) ([]queueRow, 
 		base := d.row
 		base.Protocol = arrProtocol(base.Protocol)
 		base.Sizeleft = int64(float64(base.Size) * (1 - min(max(base.progress, 0), 1)))
-		if h.side != "lidarr" {
+		if h.side != "lidarr" && h.side != "readarr" {
 			base.Languages, base.CustomFormats, base.Quality = []language{}, []any{}, qualityOfRelease(h.side, base.Title)
 		}
 		base.StatusMessages = []statusMsg{}
@@ -337,6 +340,16 @@ func (h *handler) queueRows(ctx context.Context, withEpisode bool) ([]queueRow, 
 				}
 				seen[-q.partID] = true
 				row.ArtistID, row.AlbumID = q.titleID, q.partID
+				out = append(out, row)
+				continue
+			}
+			if h.side == "readarr" {
+				if q.itemKind != "book" {
+					continue
+				}
+				seen[q.itemID] = true
+				row.BookID = q.titleID
+				row.AuthorID = mediafiles.ReadarrBookAuthorID(ctx, h.Store.Read(), q.titleID)
 				out = append(out, row)
 				continue
 			}
