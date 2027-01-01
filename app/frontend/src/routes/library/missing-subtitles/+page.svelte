@@ -161,12 +161,12 @@
 		}
 	}
 
-	async function searchOne(r: MissingRow, files = [r.file_id]) {
+	async function searchOne(r: MissingRow, what: object = { file_id: r.file_id }) {
 		searchingRow = r.file_id;
 		try {
-			const q = await Promise.all(files.map((file_id) => api.post<{ job_ids: number[] }>('/subtitles/search', { file_id })));
+			const q = await api.post<{ job_ids: number[] }>('/subtitles/search', what);
 			toasts.push(tr('shows.sheet.searchingSubs'), 'info', { body: missingName(r) });
-			for (const id of q.flatMap((x) => x.job_ids ?? [])) if (!jobIds.includes(id)) jobIds.push(id);
+			for (const id of q.job_ids ?? []) if (!jobIds.includes(id)) jobIds.push(id);
 		} catch (e) {
 			toasts.push(tr('mediafiles.title.startFailed'), 'fail', { body: message(e) });
 		} finally {
@@ -227,7 +227,7 @@
 		<EmptyState compact icon="subtitle" title={language || kind || title ? tr('library.copies.nothingMatches') : tr('mediafiles.list.nothingMissing')} />
 	{:else}
 		{#if phone.current}
-			<MissingList {rows} {art} {langs} onsearch={searchOne} />
+			<MissingList {rows} {art} {langs} onsearch={(r) => searchOne(r, { title_id: r.title_id, item_id: r.item_id })} />
 		{:else}
 		<div class="tp-sheet table-wrap">
 			<table class="tp-table missing">

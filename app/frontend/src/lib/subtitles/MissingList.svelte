@@ -14,8 +14,8 @@
 		/** Posters by title id. */
 		art: Map<number, string>;
 		langs: Language[];
-		/** Searches these files, one for each version of the movie or episode. */
-		onsearch: (r: MissingRow, files: number[]) => void;
+		/** Searches every version of the movie or episode of this row. */
+		onsearch: (r: MissingRow) => void;
 	} = $props();
 
 	const items = $derived(missingByItem(rows));
@@ -23,14 +23,19 @@
 	let list = $state<HTMLElement>();
 	// What the card shows follows the list; once its last language is found it closes, with its content kept for the way out.
 	let card = $state.raw<MissingRow[]>([]);
-	// Two versions that miss the same language say it once.
-	const wanted = $derived(card.filter((r, i) => card.findIndex((x) => x.language === r.language && x.forced === r.forced) === i));
-	const same = (f: MissingRow[]) => f[0].item_id === card[0]?.item_id;
+	let place = 0;
+	// What is missing and why; two versions with the same answer say it once.
+	const lines = $derived([...new Map(card.map((r) => {
+		const what = wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs);
+		const why = missingWords(r, dateTime);
+		return [what + why, { what, why }];
+	})).values()]);
 	$effect(() => {
 		if (!open) return;
-		const now = items.find(same);
-		if (now) card = now;
-		else open = false;
+		const at = items.findIndex((f) => f[0].item_id === card[0]?.item_id);
+		if (at < 0) return void (open = false);
+		card = items[at];
+		place = at;
 	});
 	function show(f: MissingRow[]) {
 		card = f;
@@ -38,11 +43,12 @@
 	}
 	function search() {
 		open = false;
-		onsearch(card[0], [...new Set(card.map((r) => r.file_id))]);
+		onsearch(card[0]);
 	}
-	// The card gives the focus back to its row; when that row is gone, to the first one.
+	// The card gives the focus back to its row; when that row is gone, to the one in its place.
 	function closed() {
-		if (!items.some(same)) list?.querySelector('button')?.focus();
+		if (items.some((f) => f[0].item_id === card[0]?.item_id)) return;
+		[...(list?.querySelectorAll('button') ?? [])].slice(0, place + 1).at(-1)?.focus({ preventScroll: true });
 	}
 </script>
 
@@ -62,8 +68,8 @@
 		<div class="mc" data-testid="missing-card">
 			<span class="big" style="--poster-ratio: 2 / 3"><Poster src={art.get(card[0].title_id)} name={missingName(card[0])} /></span>
 			<ul>
-				{#each wanted as r (r.language + r.forced)}
-					<li><b>{wantLabel({ language: r.language, hearing_impaired: r.hearing_impaired ? 'hi' : 'normal', forced: r.forced }, langs)}</b><span>{missingWords(r, dateTime)}</span></li>
+				{#each lines as l (l.what + l.why)}
+					<li><b>{l.what}</b><span>{l.why}</span></li>
 				{/each}
 			</ul>
 		</div>
