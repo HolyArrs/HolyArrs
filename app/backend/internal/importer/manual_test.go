@@ -83,7 +83,7 @@ func TestByHandShow(t *testing.T) {
 	if res[0].PlacedBy != "hardlink" || res[1].PlacedBy != "move" {
 		t.Fatalf("placed by %+v %+v", res[0], res[1])
 	}
-	if !strings.Contains(res[2].Error, "download") || !strings.Contains(res[3].Error, "already has a file") {
+	if !strings.Contains(res[2].Error, "download") || !strings.Contains(res[3].Error, "another file in this import") {
 		t.Fatalf("refusals %q %q", res[2].Error, res[3].Error)
 	}
 	if _, err := os.Stat(filepath.Join(loose, "pack", ep(1))); err != nil {
