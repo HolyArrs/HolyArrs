@@ -226,6 +226,11 @@ func (w *Watchlists) friendPass(ctx context.Context, userID int64, uuid, tok str
 	if p == nil {
 		return res, nil
 	}
+	// A kind they may not ask for stays unread, for when they may.
+	movies, shows = movies && p.mayAsk("movie"), shows && p.mayAsk("show")
+	if !movies && !shows {
+		return res, nil
+	}
 	entries, err := w.fetchFriendList(ctx, tok, uuid)
 	if err != nil {
 		note := err.Error()

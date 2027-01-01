@@ -37,7 +37,7 @@ func mayUseTrakt(r *http.Request) bool {
 		return false // no signed-in person: nobody's sign-in to act on
 	}
 	kid := who.Role == "member" && who.MaxRating != ""
-	return who.Has(webserver.PermAsk) && !kid && who.PluginID == "" && who.Via != "plugin"
+	return who.Has(webserver.NeedAsk) && !kid && who.PluginID == "" && who.Via != "plugin"
 }
 
 func (h *OutsideListHandlers) myTrakt(r *http.Request) myTraktView {

@@ -26,6 +26,17 @@ describe('approveRows', () => {
 	});
 });
 
+describe('approveRows for part of the kinds', () => {
+	it('lists someone who may ask for one kind only', () => {
+		const some: ApproveUser[] = [
+			{ id: 2, name: 'Ana', role: 'member', state: 'active', perms: ['ask_movies'] },
+			{ id: 3, name: 'Bo', role: 'member', state: 'active', perms: ['ask_shows'] },
+			{ id: 4, name: 'Cy', role: 'member', state: 'active', perms: ['ask_four_k'] }
+		];
+		expect(approveRows(some, { movies: true, shows: true }, { id: 1, role: 'owner' }).map((r) => r.id)).toEqual([2, 3]);
+	});
+});
+
 describe('approveChanges', () => {
 	it('gives each changed person their new permissions, leaving the owner out', () => {
 		const before = approveRows(users, { movies: true, shows: true }, { id: 1, role: 'owner' });

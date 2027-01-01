@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { cardAction, cardTmdb, discoverCard, followsByTmdb, ownedMark, type ProviderItem } from './title-cards.ts';
 
+const ANY = { movie: true, show: true, artist: true };
+
 const card = (c: Record<string, unknown>) => c as Parameters<typeof followsByTmdb>[0];
 const year = new Date().getFullYear();
 
@@ -41,9 +43,9 @@ describe('owned on a media server', () => {
 		const c = discoverCard(item({ owned_on: ['Debrid Plex', 'Jellyfin'] }), 'row');
 		expect(c.ownedOn).toBe('Debrid Plex');
 		expect(ownedMark(c, undefined, 'member')).toEqual({ state: 'available', label: 'On Debrid Plex' });
-		expect(cardAction(c, { manage: false, ask: true })).toBeNull();
+		expect(cardAction(c, { manage: false, ask: ANY })).toBeNull();
 		// People who manage the Library may still add their own copy.
-		expect(cardAction(c, { manage: true, ask: true })).toBe('add');
+		expect(cardAction(c, { manage: true, ask: ANY })).toBe('add');
 	});
 	it('keeps the Library first: a title in the Library reads as in the Library', () => {
 		const c = discoverCard(item({ in_library: true, title_id: 4, owned_on: ['Debrid Plex'] }), 'row');
@@ -53,7 +55,7 @@ describe('owned on a media server', () => {
 	it('leaves a card no server holds as it was', () => {
 		const c = discoverCard(item(), 'row');
 		expect(c.ownedOn).toBeUndefined();
-		expect(cardAction(c, { manage: false, ask: true })).toBe('ask');
+		expect(cardAction(c, { manage: false, ask: ANY })).toBe('ask');
 	});
 });
 

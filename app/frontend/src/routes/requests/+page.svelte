@@ -44,7 +44,7 @@
 	let kind = $state<'all' | 'movie' | 'show' | 'artist'>('all');
 	let limit = $state<AskLimit | null>(null);
 	// One line per kind whose part is on.
-	const onKinds = $derived(limitKinds.filter((k) => partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
+	const onKinds = $derived(limitKinds.filter((k) => session.mayAskPart(k) && partsNow.answer?.parts.find((p) => p.part === k)?.on !== false));
 
 	// Asked by: one person's asks (0 is everyone's), for the Inbox filter.
 	let person = $state(0);
@@ -218,7 +218,7 @@
 		} finally {
 			loaded = true;
 		}
-		if (session.can('ask') && !approver) {
+		if (session.asks && !approver) {
 			api
 				.get<AskLimit>('/asks/limit')
 				.then((r) => (limit = r))
@@ -443,13 +443,13 @@
 <h1 class="sr-only">{t('requests.board.requests')}</h1>
 <!-- Reports: approvers get it in the cards' toolbar; this link covers no toolbar (no approving, or no asks but open reports). An empty board shows no lone chip. -->
 {#if session.can('manage_library') && (!approver || (loaded && asks.length === 0 && inbox.reports > 0))}<a class="rp-link" href={to('/requests/reports')} data-testid="reports-link">{t('requests.reports.title')}{#if inbox.reports}{' '}({inbox.reports}){/if}<span class="sr-only"> {t('requests.page.ofProblems')}</span></a>{/if}
-{#if (session.can('ask') && !approver) || myReports > 0}
+{#if (session.asks && !approver) || myReports > 0}
 	<div class="ask-actions">
-		{#if session.can('ask') && !approver}
+		{#if session.asks && !approver}
 			<!-- Wide screens: one button per kind. Phones: one button to Search, where the kinds are a tap away. -->
-			<a class="tb ink ask-k" href={to(`/search`)}><Icon name="film" size={16} />{t('requests.page.askMovie')}</a>
-			<a class="tb ask-k" href={to(`/search?kind=show`)}><Icon name="tv" size={16} />{t('requests.page.askShow')}</a>
-			<a class="tb ask-k" href={to(`/search?kind=music`)}><Icon name="music" size={16} />{t('requests.page.askMusic')}</a>
+			{#if session.mayAsk.movie}<a class="tb ink ask-k" href={to(`/search`)}><Icon name="film" size={16} />{t('requests.page.askMovie')}</a>{/if}
+			{#if session.mayAsk.show}<a class="tb ask-k" href={to(`/search?kind=show`)}><Icon name="tv" size={16} />{t('requests.page.askShow')}</a>{/if}
+			{#if session.mayAsk.artist}<a class="tb ask-k" href={to(`/search?kind=music`)}><Icon name="music" size={16} />{t('requests.page.askMusic')}</a>{/if}
 			<a class="tb ink ask-one" href={to(`/search`)}><Icon name="plus" size={16} />{t('requests.page.askSomething')}</a>
 		{/if}
 		{#if myReports > 0}<a class="tb ask-rp" href={to('/requests/reports')} data-testid="my-reports-link"><Icon name="alert" size={16} />{t('requests.reports.titleMine')}</a>{/if}
@@ -515,7 +515,7 @@
 		<EmptyState
 			icon="wish"
 			title={t('requests.page.emptyTitle')}
-			text={session.can('ask')
+			text={session.asks
 				? t('requests.page.emptyAsk')
 				: t('requests.page.emptyNoAsk')}
 			action={{ label: t('requests.page.search'), href: to('/search') }}

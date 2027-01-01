@@ -144,9 +144,9 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 	if body.Perms == nil && body.Role == webserver.RoleMember {
 		// Left out: what new people start with, as far as the inviter holds
 		// it. A Kid link asks only. Perms the inviter picks always win.
-		perms = slices.DeleteFunc(a.newPeoplePerms(r.Context()), func(p webserver.Perm) bool { return !by.Has(p) })
+		perms = heldBy(by, a.newPeoplePerms(r.Context()))
 		if metadata.NormRating(body.MaxRating) != "" {
-			perms = []webserver.Perm{webserver.PermAsk}
+			perms = kidPerms(perms)
 		}
 	}
 	if body.Perms != nil {

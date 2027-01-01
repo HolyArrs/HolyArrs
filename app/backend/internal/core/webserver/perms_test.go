@@ -6,7 +6,9 @@ import (
 )
 
 func TestEffectivePerms(t *testing.T) {
-	if got := (Caller{Role: RoleOwner}).Effective(); !slices.Equal(got, AllPerms) {
+	// Asking for every kind says its two parts, so they are not listed again.
+	all := slices.DeleteFunc(slices.Clone(AllPerms), func(p Perm) bool { return p == PermAskMovies || p == PermAskShows })
+	if got := (Caller{Role: RoleOwner}).Effective(); !slices.Equal(got, all) {
 		t.Fatalf("owner: %v", got)
 	}
 	m := Caller{Role: "member", Perms: []Perm{PermAsk, "bogus"}}

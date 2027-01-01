@@ -42,7 +42,7 @@ func (a *Auth) linkedUser(ctx context.Context, provider, extID, extName string, 
 			// A Kid could not be told apart from the person local visitors become.
 			return 0, "", errKidSkipLocal
 		}
-		u.Perms, u.MaxRating = permsJSON([]webserver.Perm{webserver.PermAsk}), "PG"
+		u.Perms, u.MaxRating = permsJSON(kidPerms(a.newPeoplePerms(ctx))), "PG"
 	}
 	base := outsideBase(provider, extName)
 	err = a.s.WriteCore(ctx, func(tx *sql.Tx) error {
@@ -85,17 +85,22 @@ func (a *Auth) firstSignIn(ctx context.Context, provider string, id int64, name 
 			return 0, name, errNotAllowed
 		}
 	}
-	kidPerms := ""
+	kidRaw := ""
 	if kid {
 		if a.skipBlocksKids(ctx) {
 			return 0, "", errKidSkipLocal
 		}
-		kidPerms = permsJSON([]webserver.Perm{webserver.PermAsk})
+		_, held, err := roleAndPerms(ctx, a.s.Read(), id)
+		if err != nil {
+			return 0, "", err
+		}
+		// Asking for one kind only is a limit too, and joining as a Kid lifts none.
+		kidRaw = permsJSON(kidPerms(parsePerms(held)))
 	}
 	var on bool
 	err = a.s.WriteCore(ctx, func(tx *sql.Tx) error {
 		var err error
-		on, err = turnOnImported(ctx, tx, id, kidPerms, database.FormatTime(a.now()), domain.System)
+		on, err = turnOnImported(ctx, tx, id, kidRaw, database.FormatTime(a.now()), domain.System)
 		return err
 	})
 	switch {

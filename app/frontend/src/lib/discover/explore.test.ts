@@ -5,6 +5,9 @@ import { pickerServices, readServices, serviceRegion } from './explore-services.
 import { describe, expect, it } from 'vitest';
 import type { Ask, CalendarEntry, SlotView, TitleView } from '../core/types.ts';
 
+const ANY = { movie: true, show: true, artist: true };
+const NONE = { movie: false, show: false, artist: false };
+
 const slot = (state: string, resolution?: number): SlotView =>
 	({ id: 1, version: 'Main', version_id: 1, state, state_label: state, file: resolution ? { RelativePath: 'x', Size: 1, AddedAt: '', Quality: { resolution } } : null }) as SlotView;
 
@@ -149,11 +152,19 @@ describe('rows on a page', () => {
 	});
 	it('offers Add to managers and Ask to members, never on Library titles or own asks', () => {
 		const out = { key: 'k', kind: 'movie' as const, name: 'K', badges: [], ref: 'tmdb:1' };
-		expect(cardAction(out, { manage: true, ask: true })).toBe('add');
-		expect(cardAction(out, { manage: false, ask: true })).toBe('ask');
-		expect(cardAction({ ...out, mine: true }, { manage: false, ask: true })).toBeNull();
-		expect(cardAction({ ...out, titleId: 3 }, { manage: true, ask: true })).toBeNull();
-		expect(cardAction(out, { manage: false, ask: false })).toBeNull();
+		expect(cardAction(out, { manage: true, ask: ANY })).toBe('add');
+		expect(cardAction(out, { manage: false, ask: ANY })).toBe('ask');
+		expect(cardAction({ ...out, mine: true }, { manage: false, ask: ANY })).toBeNull();
+		expect(cardAction({ ...out, titleId: 3 }, { manage: true, ask: ANY })).toBeNull();
+		expect(cardAction(out, { manage: false, ask: NONE })).toBeNull();
+	});
+	it('offers Ask only for the kinds a member may ask for', () => {
+		const movie = { key: 'm', kind: 'movie' as const, name: 'M', badges: [], ref: 'tmdb:1' };
+		const show = { ...movie, key: 's', kind: 'show' as const };
+		const movies = { manage: false, ask: { ...NONE, movie: true } };
+		expect(cardAction(movie, movies)).toBe('ask');
+		expect(cardAction(show, movies)).toBeNull();
+		expect(cardAction(show, { ...movies, manage: true })).toBe('add');
 	});
 	it('finds the TMDB id a card can open a confirm sheet with', () => {
 		const out = { key: 'k', kind: 'movie' as const, name: 'K', badges: [], ref: 'tmdb:12' };
@@ -185,7 +196,7 @@ describe('cards asked or refused on the page', () => {
 	it('turns a card refused as in the Library into a Library card with no action', () => {
 		const c = liveCard(card, { titleId: 7 });
 		expect(c).toMatchObject({ titleId: 7, status: 'in_library' });
-		expect(cardAction(c, { manage: false, ask: true })).toBeNull();
+		expect(cardAction(c, { manage: false, ask: ANY })).toBeNull();
 	});
 	it('leaves other cards alone', () => {
 		expect(liveCard(card, undefined)).toBe(card);

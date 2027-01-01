@@ -16,7 +16,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
+	import { choosePreset, permWords, presetOf, presetOptions, tickPerm, handOn, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitBody } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -31,20 +31,10 @@
 	import { ago } from '#lib/core/format.ts';
 	import { HiddenCard } from '#lib/discover/index.ts';
 
-	const permWord = $derived<Record<Perm, string>>({
-		ask: t('settings.users.permAsk'),
-		ask_four_k: t('settings.users.permAsk4k'),
-		auto_approve: t('settings.users.permAutoMovies'),
-		auto_approve_shows: t('settings.users.permAutoShows'),
-		auto_approve_four_k: t('settings.users.permAuto4k'),
-		approve: t('settings.users.permApprove'),
-		manage_library: t('settings.users.permLibrary'),
-		settings: t('settings.users.permSettings'),
-		save_files: t('settings.users.permSaveFiles')
-	});
+	const permWord = $derived(permWords());
 	// What new people start with, set in the New people card; the invite form opens with it.
-	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
-	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
+	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_movies', 'ask_shows', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
+	const memberDefaults = $derived(handOn(newPeople.perms, (p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', silo: 'Silo' };
 
@@ -78,7 +68,7 @@
 
 	let users = $state<User[]>([]);
 	let invites = $state<Invite[]>([]);
-	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
+	let allPerms = $state<Perm[]>(['ask', 'ask_movies', 'ask_shows', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
 	let loaded = $state(false);
 	let error = $state('');
 	let hasData = $state(false);

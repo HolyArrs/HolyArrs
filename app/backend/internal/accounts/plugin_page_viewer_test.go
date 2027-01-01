@@ -21,7 +21,7 @@ func TestPluginPageViewer(t *testing.T) {
 	scopes := PluginScopeList()
 	IssuePluginToken("p", scopes)
 	defer RevokePluginToken("p")
-	kid := webserver.Caller{Via: "session", UserID: 4, Name: "Sam", Role: webserver.RoleMember, MaxRating: "PG", Perms: []webserver.Perm{RoutePerms["POST /api/v1/asks"]}}
+	kid := webserver.Caller{Via: "session", UserID: 4, Name: "Sam", Role: webserver.RoleMember, MaxRating: "PG", Perms: []webserver.Perm{webserver.PermAsk}}
 	boss := webserver.Caller{Via: "session", UserID: 1, Role: webserver.RoleOwner}
 	call := func(viewer webserver.Caller, method, path string) int {
 		seen = webserver.Caller{}

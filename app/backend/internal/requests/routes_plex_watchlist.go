@@ -92,7 +92,13 @@ type watchlistView struct {
 
 func mayAsk(r *http.Request) bool {
 	who, ok := webserver.From(r.Context())
-	return !ok || who.Has(webserver.PermAsk)
+	return !ok || who.Has(webserver.NeedAsk)
+}
+
+// mayAskKind is mayAsk for one kind of title.
+func mayAskKind(r *http.Request, kind webserver.Perm) bool {
+	who, ok := webserver.From(r.Context())
+	return !ok || who.Has(kind)
 }
 
 func (h *WatchlistHandlers) watchlistView(r *http.Request) (watchlistView, error) {
@@ -122,7 +128,7 @@ func (h *WatchlistHandlers) watchlistView(r *http.Request) (watchlistView, error
 	v.CanRead = v.Linked && h.Watchlists().HasToken(ctx, uid)
 	v.Everyone = set.PlexWatchlists && set.PlexWatchlistsEveryone
 	if v.Everyone && !v.Chosen && v.CanRead && v.MayAsk {
-		v.Movies, v.Shows = true, true // what the schedule does for them
+		v.Movies, v.Shows = mayAskKind(r, webserver.PermAskMovies), mayAskKind(r, webserver.PermAskShows) // what the schedule does for them
 	}
 	if v.Linked && !v.CanRead && v.MayAsk && set.PlexWatchlists && set.PlexFriends && v.Error != friendWords["gone"] {
 		var role string
@@ -131,7 +137,7 @@ func (h *WatchlistHandlers) watchlistView(r *http.Request) (watchlistView, error
 			if tok, _ := wl.Owner(ctx); tok != "" {
 				v.ReadByOwner = true
 				if !v.Chosen {
-					v.Movies, v.Shows = true, true // what friendPass reads
+					v.Movies, v.Shows = mayAskKind(r, webserver.PermAskMovies), mayAskKind(r, webserver.PermAskShows) // what friendPass reads
 				}
 			}
 		}

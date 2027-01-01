@@ -113,7 +113,7 @@ func kidLimit(role, max, country string, perms []webserver.Perm, skipLocal bool)
 		// A Kid may only ask: any other permission would open routes
 		// (live events, downloads, history, jobs) the limit does not cover.
 		for _, p := range perms {
-			if p != webserver.PermAsk && p != webserver.PermAskFourK && p != webserver.PermAutoApprove && p != webserver.PermAutoApproveShows && p != webserver.PermAutoApproveFourK {
+			if !slices.Contains(ownAsks, p) {
 				return "", "", errors.New("A Kid account can only ask for titles.")
 			}
 		}
@@ -201,6 +201,10 @@ func readPerms(raw []string) ([]webserver.Perm, error) {
 		if !slices.Contains(out, p) {
 			out = append(out, p)
 		}
+	}
+	if slices.Contains(out, webserver.PermAsk) {
+		// It covers every kind, so a part beside it says nothing more.
+		out = slices.DeleteFunc(out, func(p webserver.Perm) bool { return p == webserver.PermAskMovies || p == webserver.PermAskShows })
 	}
 	return out, nil
 }

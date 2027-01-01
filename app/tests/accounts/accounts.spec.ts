@@ -285,6 +285,50 @@ test('a member turns on two-factor sign-in and needs a code to sign in', async (
 	await expect(ana).toHaveURL(/\/account$/); // back where they were
 });
 
+test('the owner lets a member request only movies, and then everything again', async () => {
+	await own.goto('/settings/users');
+	await own.getByRole('button', { name: 'Change ana' }).click();
+	const dlg = own.getByRole('dialog');
+	const all = dlg.getByRole('checkbox', { name: 'Request titles', exact: true });
+	const movies = dlg.getByRole('checkbox', { name: 'Request movies', exact: true });
+	const shows = dlg.getByRole('checkbox', { name: 'Request shows', exact: true });
+	await expect(all).toBeChecked();
+	for (const part of [movies, shows]) {
+		await expect(part).toBeChecked();
+		await expect(part).toBeDisabled();
+		await expect(part).toHaveAccessibleDescription('Included in Request titles');
+	}
+	await all.uncheck();
+	await expect(movies).not.toBeChecked();
+	await expect(shows).not.toBeChecked();
+	await movies.check();
+	const sent = own.waitForRequest((r) => r.method() === 'PUT' && /\/api\/v1\/users\/\d+$/.test(r.url()));
+	await dlg.getByRole('button', { name: 'Save' }).click();
+	expect((await sent).postDataJSON().perms).toContain('ask_movies');
+	expect((await sent).postDataJSON().perms).not.toContain('ask');
+	await expect(own.getByText('ana saved')).toBeVisible();
+	const me = await (await ana.request.get('/api/v1/auth/me')).json();
+	expect(me.perms).toContain('ask_movies');
+	expect(me.perms).not.toContain('ask');
+	await ana.goto('/requests');
+	const ways = ana.locator('.ask-actions .ask-k');
+	await expect(ways).toHaveCount(1);
+	await expect(ways).toHaveAttribute('href', /\/search$/);
+
+	// Ticking Request titles again takes both parts back in.
+	await own.getByRole('button', { name: 'Change ana' }).click();
+	await expect(movies).toBeChecked();
+	await expect(movies).toBeEnabled();
+	await expect(shows).not.toBeChecked();
+	await all.check();
+	await expect(shows).toBeChecked();
+	await expect(shows).toBeDisabled();
+	const back = own.waitForRequest((r) => r.method() === 'PUT' && /\/api\/v1\/users\/\d+$/.test(r.url()));
+	await dlg.getByRole('button', { name: 'Save' }).click();
+	expect((await back).postDataJSON().perms).not.toContain('ask_movies');
+	await expect(own.getByText('ana saved').last()).toBeVisible();
+});
+
 test('the owner changes what a member may do, and can turn them off', async () => {
 	await own.goto('/settings/users');
 	await own.getByRole('button', { name: 'Change ana' }).click();

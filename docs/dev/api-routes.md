@@ -96,11 +96,11 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
 | GET | `/api/v1/asks` | signed_in |  |
-| POST | `/api/v1/asks` | ask |  |
-| GET | `/api/v1/asks/limit` | ask |  |
+| POST | `/api/v1/asks` | ask_any |  |
+| GET | `/api/v1/asks/limit` | ask_any |  |
 | POST | `/api/v1/asks/remove` | approve |  |
 | GET | `/api/v1/asks/{id}` | signed_in |  |
-| DELETE | `/api/v1/asks/{id}` | ask |  |
+| DELETE | `/api/v1/asks/{id}` | ask_any |  |
 | POST | `/api/v1/asks/{id}/approve` | approve |  |
 | GET | `/api/v1/asks/{id}/parts` | signed_in |  |
 | POST | `/api/v1/asks/{id}/turn-down` | approve |  |

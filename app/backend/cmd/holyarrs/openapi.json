@@ -9853,7 +9853,7 @@
           "Requests"
         ],
         "x-holyarrs-part": "wishlist",
-        "x-holyarrs-permission": "ask",
+        "x-holyarrs-permission": "ask_any",
         "x-holyarrs-scope": "write"
       }
     },
@@ -9878,7 +9878,7 @@
           "Requests"
         ],
         "x-holyarrs-part": "wishlist",
-        "x-holyarrs-permission": "ask",
+        "x-holyarrs-permission": "ask_any",
         "x-holyarrs-scope": "read"
       }
     },
@@ -9998,7 +9998,7 @@
           "Requests"
         ],
         "x-holyarrs-part": "wishlist",
-        "x-holyarrs-permission": "ask",
+        "x-holyarrs-permission": "ask_any",
         "x-holyarrs-scope": "write"
       },
       "get": {
@@ -43396,7 +43396,7 @@
     },
     "/api/v1/users/new-people": {
       "put": {
-        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, ask_four_k, auto_approve (movies and music), auto_approve_shows and auto_approve_four_k are accepted; auto_approve_four_k needs ask_four_k and auto_approve or auto_approve_shows.",
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask (every kind), ask_movies, ask_shows, ask_four_k, auto_approve (movies and music), auto_approve_shows and auto_approve_four_k are accepted; auto_approve_four_k needs ask_four_k and auto_approve or auto_approve_shows.",
         "operationId": "setNewPeoplePerms",
         "requestBody": {
           "content": {

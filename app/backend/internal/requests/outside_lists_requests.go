@@ -45,7 +45,11 @@ func (s *OutsideLists) asker(ctx context.Context, l domain.OutsideList) (*Person
 		return nil, err
 	}
 	p := personOf(u.ID, u.Name, u.Role, u.Perms, u.MaxRating)
-	if p == nil {
+	kind := "movie"
+	if l.TitleKind == "show" {
+		kind = "show"
+	}
+	if p == nil || !p.mayAsk(kind) {
 		return nil, errNoAsker
 	}
 	return p, nil

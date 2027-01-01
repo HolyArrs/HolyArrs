@@ -13,7 +13,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import { SkCard } from '#lib/ui/sk/index.ts';
-	import { cardAction, cardTmdb, discoverCard, followsByTmdb, ownedMark, ownedTitle, type ProviderItem } from '#lib/ui/title-cards.ts';
+	import { type CardKind, cardAction, cardTmdb, discoverCard, followsByTmdb, ownedMark, ownedTitle, type ProviderItem } from '#lib/ui/title-cards.ts';
 	import { api } from '#lib/core/api.ts';
 	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { catalogPath, emptyFilter, type CatalogFilter } from './catalog.ts';
@@ -24,7 +24,7 @@
 	interface Cards {
 		live: (c: ExploreCard) => ExploreCard;
 		href: (c: ExploreCard) => string | undefined;
-		may: { manage: boolean; ask: boolean };
+		may: { manage: boolean; ask: Record<CardKind, boolean> };
 		owned: Parameters<typeof ownedTitle>[1];
 		who: Parameters<typeof ownedMark>[2];
 		busy: (c: ExploreCard) => boolean;

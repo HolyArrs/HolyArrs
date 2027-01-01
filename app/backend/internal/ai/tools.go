@@ -150,7 +150,7 @@ func (h *Handlers) tools() []toolSpec {
 				"episodes":          map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "maxItems": askPartsMax, "description": "Shows only: single episodes to ask for, like [\"S01E01\"]."},
 				"library_folder_id": map[string]any{"type": "integer", "minimum": 1, "description": "Optional: the Library folder it lands in, an id from library_folders of the same kind. Leave out for the usual folder."},
 				"confirm_token":     tokProp}, "tmdb_id"),
-			off: needPerm(webserver.PermAsk, asksOff), run: toolAsk},
+			off: needPerm(webserver.NeedAsk, asksOff), run: toolAsk},
 		{name: "decide", title: "Decide", action: true,
 			about: "Decide what happens to a slot from needs_decision: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file the title has, ask the person to approve first (two calls, like ask_for_title).",
 			schema: object(map[string]any{"slot_id": intProp("The slot_id from needs_decision."), "action": map[string]any{"type": "string", "enum": []string{"search", "turn_down", "stop", "import"}},
@@ -480,7 +480,7 @@ func toolMyAsks(h *Handlers, r *http.Request, who webserver.Caller, _ map[string
 	if m, ok := v.(map[string]any); ok {
 		out["asks"] = m["asks"]
 	}
-	if who.Has(webserver.PermAsk) {
+	if who.Has(webserver.NeedAsk) {
 		if l, err := h.read(r, who, "/api/v1/asks/limit"); err == nil {
 			out["limit"] = l
 		}

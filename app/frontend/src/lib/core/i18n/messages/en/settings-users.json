@@ -1,5 +1,8 @@
 {
 	"settings.users.permAsk": "Request titles",
+	"settings.users.permAskMovies": "Request movies",
+	"settings.users.permAskShows": "Request shows",
+	"settings.users.permAskHas": "Included in {what}",
 	"settings.users.permAsk4k": "Request 4K",
 	"settings.users.permAutoMovies": "Movie requests approved without waiting",
 	"settings.users.permAutoShows": "Show requests approved without waiting",

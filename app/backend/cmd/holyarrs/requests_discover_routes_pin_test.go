@@ -12,7 +12,7 @@ import (
 // API settings and the AI connection needs today: {permission, key scope}.
 // The table must stay true as routes move between modules.
 var rdpRoutes = map[string][2]string{
-	"DELETE /api/v1/asks/{id}":                             {"ask", "write"},
+	"DELETE /api/v1/asks/{id}":                             {"ask_any", "write"},
 	"DELETE /api/v1/explore/strip/counts":                  {"signed_in", "write"},
 	"DELETE /api/v1/metadata/album/{mbid}/follow":          {"signed_in", "write"},
 	"DELETE /api/v1/metadata/movie/{tmdb_id}/follow":       {"signed_in", "write"},
@@ -28,7 +28,7 @@ var rdpRoutes = map[string][2]string{
 	"GET /api/v1/ask-limits":                               {"users", "admin"},
 	"GET /api/v1/asked-by":                                 {"signed_in", "read"},
 	"GET /api/v1/asks":                                     {"signed_in", "read"},
-	"GET /api/v1/asks/limit":                               {"ask", "read"},
+	"GET /api/v1/asks/limit":                               {"ask_any", "read"},
 	"GET /api/v1/asks/{id}":                                {"signed_in", "read"},
 	"GET /api/v1/asks/{id}/parts":                          {"signed_in", "read"},
 	"GET /api/v1/calendar":                                 {"signed_in", "read"},
@@ -89,7 +89,7 @@ var rdpRoutes = map[string][2]string{
 	"GET /api/v1/watch-services":                           {"signed_in", "read"},
 	"GET /mcp":                                             {"signed_in", "mcp"},
 	"GET /oauth/authorize":                                 {"public", "admin"},
-	"POST /api/v1/asks":                                    {"ask", "write"},
+	"POST /api/v1/asks":                                    {"ask_any", "write"},
 	"POST /api/v1/asks/remove":                             {"approve", "write"},
 	"POST /api/v1/asks/{id}/approve":                       {"approve", "write"},
 	"POST /api/v1/asks/{id}/turn-down":                     {"approve", "write"},
