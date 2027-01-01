@@ -282,13 +282,16 @@
 	// New on your services: one row from New & Popular's kept lists, right after Trending on streaming, leaving out what the hero and that row show (hidden under 6).
 	let newServices = $state<(ExploreRow & { wide: boolean; type: string }) | null>(null);
 	let newFor = $state('');
+	let newAsk = 0;
 	$effect(() => {
 		const t = type;
 		if (!headLoaded || t === 'music' || newFor === t) return;
 		newFor = t;
+		// Other services can be picked while an answer is on its way.
+		const n = ++newAsk;
 		newServices = null;
 		api.get<NewServicesAnswer>(newServicesPath(t, servicesView.picked ?? []), gone.signal).then(
-			(a) => newFor === t && (newServices = serverRow(a.row)),
+			(a) => n === newAsk && (newServices = serverRow(a.row)),
 			() => {}
 		);
 	});
@@ -321,7 +324,7 @@
 			return undefined;
 		}
 	})();
-	const query = () => ({ type, services: servicesView.picked ?? [], region: servicesView.region, tz: viewerZone });
+	const query = () => ({ type, services: servicesView.picked ?? undefined, region: servicesView.region, tz: viewerZone });
 
 	let headAsk = 0;
 	/** The head rows' order as first shown for this query; a rebuilt pool never moves them. */

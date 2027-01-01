@@ -41,7 +41,13 @@ test('picking services filters the grid and is remembered', async ({ page }) => 
 	// One past the best known few is found by its name.
 	await expect(panel.getByRole('button', { name: 'Shudder', exact: true })).toHaveCount(0);
 	await panel.getByRole('searchbox', { name: 'Search services' }).fill('shud');
-	await panel.getByRole('button', { name: 'Shudder', exact: true }).click();
+	const shudder = panel.getByRole('button', { name: 'Shudder', exact: true });
+	await shudder.click();
+	// One switched off by mistake stays in the list.
+	await panel.getByRole('searchbox', { name: 'Search services' }).fill('');
+	await shudder.click();
+	await expect(shudder).toHaveAttribute('aria-pressed', 'false');
+	await shudder.click();
 	const fresh = page.waitForRequest((r) => r.url().includes('/explore/new/services') && new URL(r.url()).searchParams.get('services') === '1|8');
 	const head = page.waitForRequest((r) => r.url().includes('/explore/head') && new URL(r.url()).searchParams.get('services') === '1|8');
 	await page.getByRole('button', { name: 'Show results' }).click();
@@ -83,8 +89,12 @@ test('a saved address does not claim a filter when no service is picked', async 
 	await page.route('**/api/v1/watch-services*', (r) => r.fulfill({ json: { region: 'US', services } }));
 	const asked = await catalog(page);
 	await signIn(page, owner());
+	// What was picked on another device stays: this one says only its country.
+	const head = page.waitForRequest((r) => r.url().includes('/explore/head'));
 	await page.goto('/explore?type=movies&mine=true');
-	await expect(page.getByTestId('catalog').getByText('Catalog film')).toBeVisible();
-	expect(asked.at(-1)?.has('services')).toBe(false);
-	await expect(page.getByTestId('catalog').getByText('On my services')).toHaveCount(0);
+	const sent = new URL((await head).url()).searchParams;
+	expect([sent.has('services'), sent.get('region')]).toEqual([false, 'US']);
+	await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeVisible();
+	await expect(page.getByTestId('catalog')).toHaveCount(0);
+	expect(asked).toEqual([]);
 });

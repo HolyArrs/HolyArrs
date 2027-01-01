@@ -23,11 +23,14 @@
 	let section = $state<Section>('genres');
 	/** The services picked in this window, kept with Show results. */
 	let mine = $state<number[]>([]);
+	/** Every service that was on in this window: one switched off stays in the list, to switch on again. */
+	let seen = $state<number[]>([]);
 	$effect(() => {
 		if (!open) return;
 		// Only opening starts over: the list of services can still arrive while picks are made.
 		const saved = untrack(() => [...(services?.ids ?? [])]);
 		mine = saved;
+		seen = saved;
 		const picked = structuredClone($state.snapshot(value));
 		// An address can ask for services nobody picked on this device.
 		draft = { ...picked, mine: picked.mine && saved.length > 0 };
@@ -103,12 +106,13 @@
 	const countryRows = $derived(listFor(countries, draft.origin ? [draft.origin] : [], COMMON_COUNTRY, countryQ, (c) => `${c.name} ${c.code}`));
 	// Where to watch: the best known services and the picked ones; a search looks through them all.
 	let serviceQ = $state('');
-	const serviceRows = $derived(serviceQ.trim() ? (services?.all ?? []).filter((s) => fold(s.name).includes(fold(serviceQ.trim()))) : pickerServices(services?.all ?? [], mine));
+	const serviceRows = $derived(serviceQ.trim() ? (services?.all ?? []).filter((s) => fold(s.name).includes(fold(serviceQ.trim()))) : pickerServices(services?.all ?? [], seen));
 	const whereNote = $derived(draft.mine ? (mine.length ? t('discover.catalog.nOn', { n: mine.length }) : t('discover.catalog.onMyServices')) : '');
 	/** Picking a service turns the filter on; without any left there is nothing to filter by. */
 	function service(id: number) {
 		const on = mine.includes(id);
 		mine = on ? mine.filter((x) => x !== id) : [...mine, id];
+		if (!on) seen = [...seen, id];
 		draft.mine = on ? draft.mine && mine.length > 0 : true;
 	}
 	const quick = [0, 5, 6, 7, 8, 9];

@@ -337,9 +337,15 @@ func (h *Handlers) exploreHead(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	me := h.UserID(r)
-	if q.Has("services") {
+	if q.Has("services") || region != "" {
 		var old, oldRegion string
 		_ = h.Store.Read().QueryRowContext(r.Context(), "SELECT services, region FROM explore_prefs WHERE member_id = ?", me).Scan(&old, &oldRegion)
+		if !q.Has("services") {
+			// A device where nothing was picked says only its country. What was picked on another one stays, with the country it was picked for.
+			if services = old; old != "" {
+				region = oldRegion
+			}
+		}
 		if old != services || oldRegion != region {
 			err := h.Store.Write(r.Context(), func(tx *sql.Tx) error {
 				_, err := tx.Exec(`INSERT INTO explore_prefs (member_id, services, region) VALUES (?, ?, ?)
