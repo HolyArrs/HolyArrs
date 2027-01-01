@@ -17,7 +17,7 @@ const (
 	actSQL = `SELECT a.id FROM asks a JOIN ask_people x ON x.ask_id = a.id
 			WHERE a.kind = 'movie' AND a.tmdb_id = ? AND a.four_k = 0 AND x.user_id = ? ORDER BY a.id DESC LIMIT 1`
 	actSQL2 = `SELECT a.id FROM asks a JOIN ask_people x ON x.ask_id = a.id
-		WHERE a.kind = 'show' AND x.user_id = ? AND (`
+		WHERE a.kind = 'show' AND x.user_id = ? AND `
 	checkedSQL = `INSERT INTO plex_watchlist_people (user_id, checked_at, error) VALUES (?, ?, ?)
 			ON CONFLICT (user_id) DO UPDATE SET checked_at = excluded.checked_at, error = excluded.error`
 	readWatchlistSQL  = "SELECT movies, shows, add_requested, chosen, checked_at, error FROM plex_watchlist_people WHERE user_id = ?"

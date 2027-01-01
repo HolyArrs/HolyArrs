@@ -565,3 +565,23 @@ func TestApprovedWidenedAlbumSearchesAfterItsRefresh(t *testing.T) {
 		t.Fatalf("searched before the refresh too (%d)", early)
 	}
 }
+
+// TestReapproveArtistAskAskedAgain: not while the same artist is asked for.
+func TestReapproveArtistAskAskedAgain(t *testing.T) {
+	r := musicRig(t)
+	ctx := context.Background()
+	res, err := r.svc.AskArtist(ctx, r.ana, "mbid:"+mArtist, []string{mSecond})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.svc.TurnDown(ctx, res.Ask.ID, r.luis, ""); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.svc.AskArtist(ctx, r.bo, "mbid:"+mArtist, nil); err != nil {
+		t.Fatal(err)
+	}
+	_, err = r.svc.Approve(ctx, res.Ask.ID, r.luis, ApproveOptions{})
+	if !errors.Is(err, ErrAskedAgain) || !strings.Contains(err.Error(), "this artist again") {
+		t.Fatalf("approve old: %v", err)
+	}
+}

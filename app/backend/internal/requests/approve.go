@@ -178,18 +178,26 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 		}
 		if cur.State == domain.AskTurnedDown {
 			// Another open ask for the same thing means it was asked again.
-			// Artist asks have no TMDB id: they match by MusicBrainz id.
+			// Artist asks have no TMDB id: they match by MusicBrainz id. A
+			// show may have none either: it matches by any of its ids.
 			q, args := decideSQL, []any{cur.Kind, cur.TMDBID, quality, id}
-			if cur.Kind == "artist" {
-				q = decideSQL2
-				args = []any{cur.SourceIDs["musicbrainz"], id}
+			switch cur.Kind {
+			case "artist":
+				q, args = decideSQL2, []any{cur.SourceIDs["musicbrainz"], id}
+			case "show":
+				q, args = "", nil
+				if same, more := sameShowIDs(cur.SourceIDs); same != "" {
+					q, args = decideShowSQL+same, append([]any{quality, id}, more...)
+				}
 			}
 			var n int
-			if err := tx.QueryRow(q, args...).Scan(&n); err != nil {
-				return err
+			if q != "" {
+				if err := tx.QueryRow(q, args...).Scan(&n); err != nil {
+					return err
+				}
 			}
 			if n > 0 {
-				return ErrAskedAgain
+				return askedAgain(cur.Kind)
 			}
 		}
 		res, err := tx.Exec(decideSQL3, id)

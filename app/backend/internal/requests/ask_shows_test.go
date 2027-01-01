@@ -1390,3 +1390,129 @@ func TestAnimeShowAskGoesToTheAnimeFolder(t *testing.T) {
 		t.Fatalf("a movie folder for anime shows: %v", err)
 	}
 }
+
+// Approving an old no is stopped only by an open ask for the same show: any
+// real id the two share. An id one of them lacks, or a TMDB id copied from the
+// TVDB one, matches nothing.
+func TestApprovingAnOldNoForAShow(t *testing.T) {
+	for _, c := range []struct {
+		name         string
+		old, waiting map[string]string
+		blocked      bool
+	}{
+		{"another show, neither with a TMDB id", map[string]string{"tvdb": "300"}, map[string]string{"tvdb": "400"}, false},
+		{"no TMDB id, same TVDB id", map[string]string{"tvdb": "300"}, map[string]string{"tvdb": "300"}, true},
+		{"no TMDB id, same TVmaze id", map[string]string{"tvmaze": "7"}, map[string]string{"tvmaze": "7", "tvdb": "400"}, true},
+		{"same IMDb id", map[string]string{"tvdb": "300", "imdb": "tt0300"}, map[string]string{"tvmaze": "7", "imdb": "tt0300"}, true},
+		{"same TMDB id", map[string]string{"tmdb": "55", "tvdb": "300"}, map[string]string{"tmdb": "55"}, true},
+		{"the old one's TMDB id is copied", map[string]string{"tmdb": "300", "tvdb": "300"}, map[string]string{"tmdb": "300"}, false},
+		{"the open one's TMDB id is copied", map[string]string{"tmdb": "300"}, map[string]string{"tmdb": "300", "tvdb": "300"}, false},
+		{"copied TMDB id, same TVDB id", map[string]string{"tmdb": "300", "tvdb": "300"}, map[string]string{"tvdb": "300"}, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			r := showRig(t)
+			ctx := context.Background()
+			first, second := askShow(), askShow()
+			first.IDs, second.IDs = c.old, c.waiting
+			second.Name = "Second Show"
+			r.svc.Library.Shows = metadata.ShowSources{"tmdb": &fakeShows{shows: map[string]metadata.Show{"tmdb:1": first, "tmdb:2": second}}}
+			old, err := r.svc.AskShow(ctx, r.ana, "tmdb:1", nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := r.svc.TurnDown(ctx, old.Ask.ID, r.luis, ""); err != nil {
+				t.Fatal(err)
+			}
+			res, err := r.svc.AskShow(ctx, r.bo, "tmdb:2", nil)
+			if err != nil || res.Joined || res.Ask.ID == old.Ask.ID || res.Ask.Quality != old.Ask.Quality {
+				t.Fatalf("second ask %+v %v", res, err)
+			}
+			_, err = r.svc.Approve(ctx, old.Ask.ID, r.luis, ApproveOptions{})
+			switch {
+			case !c.blocked && err != nil:
+				t.Fatalf("approve old: %v", err)
+			case c.blocked && (!errors.Is(err, ErrAskedAgain) || !strings.Contains(err.Error(), "this show again")):
+				t.Fatalf("approve old: %v", err)
+			}
+		})
+	}
+}
+
+// copiedRig has Show A, whose TMDB id is its own tvdb or tvmaze number
+// copied, and Show B, which really has that number on TMDB.
+func copiedRig(t *testing.T, from string) *rig {
+	t.Helper()
+	r := showRig(t)
+	a, b := askShow(), askShow()
+	a.Name, a.IDs = "Show A", map[string]string{"tmdb": "500", from: "500"}
+	b.Name, b.IDs = "Show B", map[string]string{"tmdb": "500", "tvdb": "900"}
+	r.svc.Library.Shows = metadata.ShowSources{"tmdb": &fakeShows{shows: map[string]metadata.Show{"tmdb:1": a, "tmdb:2": b}}}
+	return r
+}
+
+func TestAskingForAShowWithACopiedTMDBNumber(t *testing.T) {
+	ctx := context.Background()
+	for _, from := range []string{"tvdb", "tvmaze"} {
+		// Either one may be asked for first.
+		for _, order := range [][2]string{{"tmdb:1", "tmdb:2"}, {"tmdb:2", "tmdb:1"}} {
+			t.Run(from+" "+order[0]+" first", func(t *testing.T) {
+				r := copiedRig(t, from)
+				one, err := r.svc.AskShow(ctx, r.ana, order[0], nil)
+				if err != nil {
+					t.Fatal(err)
+				}
+				two, err := r.svc.AskShow(ctx, r.bo, order[1], nil)
+				if err != nil || two.Joined || two.Ask.ID == one.Ask.ID || two.Ask.Name == one.Ask.Name {
+					t.Fatalf("second show %+v %v", two, err)
+				}
+				// Asking again still joins the show's own request.
+				again, err := r.svc.AskShow(ctx, r.bo, order[0], nil)
+				if err != nil || !again.Joined || again.Ask.ID != one.Ask.ID {
+					t.Fatalf("same show again %+v %v", again, err)
+				}
+			})
+		}
+	}
+}
+
+// What Search and a title page show beside a show.
+func TestOpenShowAskLeavesOutACopiedTMDBNumber(t *testing.T) {
+	ctx := context.Background()
+	r := copiedRig(t, "tvdb")
+	a, err := r.svc.AskShow(ctx, r.ana, "tmdb:1", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, c := range map[string]struct {
+		ids  map[string]string
+		want int64
+	}{
+		"the other show's title page": {map[string]string{"tmdb": "500"}, 0},
+		"the other show in Search":    {map[string]string{"tmdb": "500", "tvdb": "900"}, 0},
+		"the asked show":              {map[string]string{"tmdb": "500", "tvdb": "500"}, a.Ask.ID},
+		"no ids":                      {map[string]string{}, 0},
+	} {
+		got, err := OpenShowAsk(ctx, r.st.Read(), c.ids, r.ana.UserID)
+		if err != nil || (got == nil) != (c.want == 0) || got != nil && got.ID != c.want {
+			t.Fatalf("%s: %+v %v", name, got, err)
+		}
+	}
+}
+
+func TestPlexWatchlistAsksForTheShowBehindACopiedTMDBNumber(t *testing.T) {
+	ctx := context.Background()
+	r := copiedRig(t, "tvdb")
+	shows := r.svc.Library.Shows["tmdb"].(*fakeShows).shows
+	shows["tvdb:900"] = shows["tmdb:2"]
+	if _, err := r.svc.AskShow(ctx, r.bo, "tmdb:1", nil); err != nil {
+		t.Fatal(err)
+	}
+	same := watchEntry{kind: "show", ids: map[string]string{"tmdb": "500", "tvdb": "500"}}
+	if state, _, _, note := r.svc.askEntry(ctx, r.bo, same, "Plex"); state != WatchAlready {
+		t.Fatalf("Show A again: %s %s", state, note)
+	}
+	other := watchEntry{kind: "show", ids: map[string]string{"tmdb": "500", "tvdb": "900"}}
+	if state, _, _, note := r.svc.askEntry(ctx, r.bo, other, "Plex"); state != WatchAsked {
+		t.Fatalf("Show B: %s %s", state, note)
+	}
+}

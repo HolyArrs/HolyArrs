@@ -10,6 +10,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // requestList saves a list that makes Requests, as a new person in role
@@ -157,5 +158,34 @@ func TestSync_SwitchedBackListLeavesRequestedTitlesToTheirRequest(t *testing.T) 
 	res, err := e.svc.Sync(ctx, l.ID, domain.System)
 	if err != nil || res.Added != 0 || res.Already != 2 || len(titles(t, e.s)) != 0 {
 		t.Fatalf("switched back %+v %v", res, err)
+	}
+}
+
+// A list entry whose TMDB number another show's request only holds as a copy
+// is still asked for.
+func TestRequestListAsksForTheShowBehindACopiedTMDBNumber(t *testing.T) {
+	e, _ := showEnv(t)
+	ctx := context.Background()
+	a, b := newShow("Show A", "500", "500", ""), newShow("Show B", "500", "900", "")
+	e.svc.Library.Shows = metadata.ShowSources{"tmdb": &fakeShows{shows: map[string]metadata.Show{"tmdb:1": a, "tmdb:500": b}}}
+	l := requestList(t, e, OutsideListInput{Name: "Shows", Kind: ListTMDB, Ref: "61", TitleKind: "show"}, "member", `["ask"]`)
+	p := Person{Name: "kim"}
+	if err := e.s.Read().QueryRow("SELECT id FROM users WHERE name = 'kim'").Scan(&p.UserID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.svc.Asks().AskShow(ctx, p, "tmdb:1", nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		en   entry
+		want string
+	}{{entry{tmdb: "500", tvdb: "500"}, "already"}, {entry{tmdb: "500"}, "requested"}} {
+		if out, err := e.svc.request(ctx, p, l, c.en); err != nil || out != c.want {
+			t.Fatalf("%+v: %s %v, want %s", c.en, out, err, c.want)
+		}
+	}
+	as := allAsks(t, e)
+	if len(as) != 2 || as[0].Name != "Show A" || as[1].Name != "Show B" {
+		t.Fatalf("asks %+v", as)
 	}
 }

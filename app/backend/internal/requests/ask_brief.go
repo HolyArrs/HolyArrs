@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -66,22 +65,13 @@ func OpenMovieAsk(ctx context.Context, db *sql.DB, tmdbID string, me int64, four
 
 // OpenShowAsk finds the oldest open ask for a show with any of ids, if any.
 func OpenShowAsk(ctx context.Context, db *sql.DB, ids map[string]string, me int64) (*AskBrief, error) {
-	var or []string
-	var args []any
-	args = append(args, me)
-	for _, k := range []string{"tmdb", "tvdb", "tvmaze", "imdb"} {
-		if ids[k] != "" {
-			or = append(or, "json_extract(a.source_ids, '$."+k+"') = ?")
-			args = append(args, ids[k])
-		}
-	}
-	if len(or) == 0 {
+	same, args := sameShowIDs(ids)
+	if same == "" {
 		return nil, nil
 	}
 	var b AskBrief
 	var seasons string
-	err := db.QueryRowContext(ctx, openShowAskSQL+strings.Join(or, " OR ")+`)
-		ORDER BY a.id LIMIT 1`, args...).Scan(&b.ID, &b.State, &seasons, &b.Mine, &b.People)
+	err := db.QueryRowContext(ctx, openShowAskSQL+same+" ORDER BY a.id LIMIT 1", append([]any{me}, args...)...).Scan(&b.ID, &b.State, &seasons, &b.Mine, &b.People)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, nil
