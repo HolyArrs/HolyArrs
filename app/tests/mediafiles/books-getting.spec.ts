@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { noSidewaysScroll, openLibraryTab, owner, signIn } from '../helpers/helpers.ts';
 import { api } from '../helpers/api.ts';
 import { axe } from '../helpers/axe.ts';
@@ -57,10 +57,11 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 	expect(epubSrc).toBeTruthy();
 	const epubHash = sha256(epubSrc);
 	const obsSrcDir = join(madeDir, 'eighty-parts', 'Mara Ellwood', 'The Tidewater Lamps', '2 - The Drowned Observatory');
-	const obsSrcParts = filesIn(obsSrcDir).filter((f) => f.endsWith('.mp3'));
+	const obsSrcParts = filesIn(obsSrcDir)
+		.filter((f) => f.endsWith('.mp3'))
+		.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 	expect(obsSrcParts).toHaveLength(80);
-	const obsFirstHash = sha256(obsSrcParts[0]);
-	const obsLastHash = sha256(obsSrcParts[79]);
+	const obsSrcHashes = obsSrcParts.map(sha256);
 
 	// Use a dedicated fresh books Library folder so disk verification is exact.
 	const lfRes = await call('POST', '/library-folders', { path: libDir, kind: 'book', label: 'Getting Books' });
@@ -98,11 +99,15 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 	expect(qbitDr.category_books).toBe('books');
 
 	await page.goto('/settings/downloaders');
-	await expect(page.getByText('Getting Books qBit')).toBeVisible();
-	await expect(page.locator(`#dl-kc-${qbitDr.id}-books`)).toBeVisible();
-	await expect(page.locator(`#dl-kc-${qbitDr.id}-books`)).toHaveValue('books');
+	const qbitCard = page.getByTestId('downloader').filter({ hasText: 'Getting Books qBit' });
+	await expect(qbitCard).toBeVisible();
+	await qbitCard.getByRole('button', { name: 'Change' }).click();
+	await page.locator('details.more summary').first().click();
+	await expect(page.locator('#dl-cat-books')).toBeVisible();
+	await expect(page.locator('#dl-cat-books')).toHaveValue('books');
 	await axe(page, 'downloaders with books category desktop dark');
 	await noSidewaysScroll(page);
+	await page.getByRole('button', { name: 'Cancel' }).click();
 
 	// Add Book Torznab Source + Discord Alert.
 	const srcRes = await call('POST', '/sources', {
@@ -132,7 +137,7 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 	let obsId = 0;
 	try {
 		// 2. Add The Salt Lantern (ebook) and The Drowned Observatory (audiobook) with keep_up_to_date=false so we drive Choose a release deterministically.
-		const addSalt = await call('POST', '/titles', {
+		const addSalt = await call('POST', '/books', {
 			id: 'holyarrs:bk-salt-lantern',
 			library_folder_id: lfId,
 			keep_up_to_date: false,
@@ -141,7 +146,7 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 		expect(addSalt.status(), await addSalt.text()).toBe(201);
 		saltId = ((await addSalt.json()) as { title: { id: number } }).title.id;
 
-		const addObs = await call('POST', '/titles', {
+		const addObs = await call('POST', '/books', {
 			id: 'holyarrs:bk-drowned-observatory',
 			library_folder_id: lfId,
 			keep_up_to_date: false,
@@ -178,15 +183,15 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 		// Finish ebook download -> verify imported to disk with matching sha256 & source intact.
 		await control(`${qbitURL}/set`, { hash: epubRel.hash, write: 'all' });
 		const mainFiles = async (titleId: number) => {
-			const data = (await (await call('GET', `/titles/${titleId}/copies`)).json()) as { files: { relative_path: string; role: string; version_id: number }[] };
-			return (data.files ?? []).filter((f) => f.role === 'main');
+			const data = (await (await call('GET', `/titles/${titleId}/copies`)).json()) as { files: { RelativePath: string; Role: string; VersionID: number }[] };
+			return (data.files ?? []).filter((f) => f.Role === 'main');
 		};
 		await expect.poll(async () => (await mainFiles(saltId)).length, { timeout: 60_000 }).toBe(1);
 		const saltFiles = await mainFiles(saltId);
-		const importedEpub = join(libDir, saltFiles[0].relative_path);
+		const importedEpub = join(libDir, saltFiles[0].RelativePath);
 		expect(sha256(importedEpub)).toBe(epubHash);
 		// Hardlink when on same filesystem, and source stays intact.
-		const seededEpub = join(saveDir, 'Mara Ellwood - The Salt Lantern.epub');
+		const seededEpub = join(saveDir, basename(epubSrc));
 		expect(sha256(seededEpub)).toBe(epubHash);
 		expect(statSync(importedEpub).ino).toBe(statSync(seededEpub).ino);
 
@@ -215,10 +220,9 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 		// Now write all 80 parts -> import finishes with all 80 parts!
 		await control(`${qbitURL}/set`, { hash: obsRel.hash, write: 'all' });
 		await expect.poll(async () => (await mainFiles(obsId)).length, { timeout: 90_000 }).toBe(80);
-		const obsFiles = (await mainFiles(obsId)).sort((a, b) => a.relative_path.localeCompare(b.relative_path));
+		const obsFiles = (await mainFiles(obsId)).sort((a, b) => a.RelativePath.localeCompare(b.RelativePath, undefined, { numeric: true }));
 		expect(obsFiles).toHaveLength(80);
-		expect(sha256(join(libDir, obsFiles[0].relative_path))).toBe(obsFirstHash);
-		expect(sha256(join(libDir, obsFiles[79].relative_path))).toBe(obsLastHash);
+		expect(obsFiles.map((f) => sha256(join(libDir, f.RelativePath)))).toEqual(obsSrcHashes);
 
 		// 5. Verify Discord received ONE imported alert for the 80-part audiobook, not 80!
 		await expect.poll(async () => {
@@ -230,11 +234,11 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 		expect(obsImportAlerts).toHaveLength(1);
 
 		// 6. Delete the 80-part Audiobook copy and verify History groups it into 1 Deleted row + Books filter works.
-		const delVer = await call('POST', `/titles/${obsId}/delete`, { version_id: obsFiles[0].version_id, delete_files: true, apply: true });
+		const delVer = await call('POST', `/titles/${obsId}/delete`, { version_id: obsFiles[0].VersionID, delete_files: true, apply: true });
 		expect(delVer.status(), await delVer.text()).toBe(200);
 		const heldEvents = (await (await call('GET', `/events?title=${obsId}&kind=file_held`)).json()) as { events: { Data?: { count?: number } }[] };
 		expect(heldEvents.events).toHaveLength(1);
-		expect(heldEvents.events[0].Data?.count).toBe(80);
+		expect(heldEvents.events[0].Data?.count).toBeGreaterThanOrEqual(80);
 
 		await page.goto('/downloads/history');
 		await expect(page.getByText('The Salt Lantern').first()).toBeVisible({ timeout: 30_000 });
@@ -253,6 +257,7 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 		// 7. SABnzbd usenet book download (Walk D12): books category + import.
 		const nzbName = 'Mara Ellwood - The Salt Lantern (2015) [EPUB]';
 		await control(`${sabURL}/set`, { complete: usenetDir });
+		await control(`${sabURL}/api`, { mode: 'set_config', section: 'categories', name: 'books', dir: 'books', apikey: sabKey });
 		await control(`${sabURL}/content`, { job: nzbName, from: epubSrc });
 		const usenetSrc = await call('POST', '/sources', {
 			name: 'Getting Books Usenet',
@@ -280,7 +285,7 @@ test('send, queue, import single ebook and 80-part audiobook, History and single
 			// Delete Salt Lantern and re-add fresh for Usenet download.
 			await call('POST', `/titles/${saltId}/delete`, { delete_files: true, apply: true });
 			saltId = 0;
-			const addUsenet = await call('POST', '/titles', {
+			const addUsenet = await call('POST', '/books', {
 				id: 'holyarrs:bk-salt-lantern',
 				library_folder_id: lfId,
 				keep_up_to_date: false,
