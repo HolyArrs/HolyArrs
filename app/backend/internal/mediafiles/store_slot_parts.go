@@ -26,6 +26,9 @@ func slotPairs(ctx context.Context, tx *sql.Tx, a, b int64) (map[int64][2]*Slot,
 	return out, nil
 }
 
+// MatchedByHand is the reason of a Slot whose File a person matched to it.
+const MatchedByHand = "matched by hand"
+
 // JoinSlotsTx makes the episode part one with the episode into, of which it is
 // a later part: a File both hold is into's alone, and each Version's own Keep
 // up to date choice counts for both. A File or Download only part has stays on
@@ -59,7 +62,7 @@ func JoinSlotsTx(ctx context.Context, tx *sql.Tx, part, into int64) ([]int64, er
 
 // ShareSlotsTx gives the episode to, a further part of the episode from, the
 // File from has in each Version and that Version's own Keep up to date choice.
-// A File that own names stays on from alone.
+// A File that own names stays on from alone, unless a person matched it.
 // It returns the Files that now hold both.
 func ShareSlotsTx(ctx context.Context, tx *sql.Tx, from, to int64, own func(relativePath string) bool) ([]int64, error) {
 	pairs, err := slotPairs(ctx, tx, from, to)
@@ -77,12 +80,14 @@ func ShareSlotsTx(ctx context.Context, tx *sql.Tx, from, to int64, own func(rela
 		if p[0].FileID == nil || p[1].FileID != nil || p[1].ActiveDownloadID != nil {
 			continue
 		}
-		var path string
-		if err := tx.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", *p[0].FileID).Scan(&path); err != nil {
-			return nil, err
-		}
-		if own(path) {
-			continue
+		if p[0].LastReason == nil || *p[0].LastReason != MatchedByHand {
+			var path string
+			if err := tx.QueryRowContext(ctx, "SELECT relative_path FROM files WHERE id = ?", *p[0].FileID).Scan(&path); err != nil {
+				return nil, err
+			}
+			if own(path) {
+				continue
+			}
 		}
 		if err := ShareFileTx(tx, p[1].ID, *p[0]); err != nil {
 			return nil, err

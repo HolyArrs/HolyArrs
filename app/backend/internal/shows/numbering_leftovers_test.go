@@ -10,6 +10,7 @@ import (
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -177,7 +178,7 @@ func TestRescanLinksNumberedLeftoverByItsName(t *testing.T) {
 
 // Without its episode's name a file stays out, whatever the list says.
 func TestRescanKeepsNumberedLeftoverWithoutItsName(t *testing.T) {
-	for _, title := range []string{"", "Episode 15", "Something Else", "What Might Have Been", "What Might Have Been 2", "Old Video"} {
+	for _, title := range []string{"", "Episode 15", "Something Else", "What Might Have Been 2", "Old Video"} {
 		t.Run(title, func(t *testing.T) {
 			titles := map[int]string{}
 			for e, v := range fileTitles {
@@ -219,6 +220,18 @@ func TestRescanLeavesNumberedLeftover(t *testing.T) {
 	}
 }
 
+// The switch rescans by itself, so a file left alone stays out whatever
+// the reason it was left out for.
+func TestRescanLeavesAFileLeftAlone(t *testing.T) {
+	n := numberedShow(t, splitNames(" (1)", " (2)"), fileTitles)
+	n.follow(t, "tvmaze")
+	n.exec("UPDATE files SET leftover_dismissed = 1, leftover_reason = 'name_disagrees' WHERE origin = 'found'")
+	n.rescan(t)
+	if got := n.files()["E15"]; got != "found name_disagrees" {
+		t.Fatalf("after: %v", n.files())
+	}
+}
+
 func TestRescanKeepsSeasonsDiffer(t *testing.T) {
 	n := numberedShow(t, splitNames(" (1)", " (2)"), fileTitles)
 	n.follow(t, "tvmaze")
@@ -250,35 +263,6 @@ func TestRescanLinksNumberedLeftoverInSecondVersion(t *testing.T) {
 	}
 }
 
-func TestNamedAsNumbered(t *testing.T) {
-	x := newEpisodeIndex(seasonList("tvmaze", "1", "m", []string{"Pilot (1)", "Pilot (2)", "Fire + Ice", "Episode 4", "", "Twice", "Twice"}))
-	for _, c := range []struct {
-		file string
-		keys [][2]int
-		want bool
-	}{
-		{"S01E01 - Pilot 1", [][2]int{{1, 1}}, true},
-		{"S01E01 - Pilot (1)", [][2]int{{1, 1}}, true},
-		{"S01E01 - Pilot Part 1", [][2]int{{1, 1}}, true},
-		{"S01E01 - Pilot 2", [][2]int{{1, 1}}, false},
-		{"S01E02 - Pilot 1", [][2]int{{1, 2}}, false},
-		{"S01E01 - Pilot", [][2]int{{1, 1}}, false},
-		{"S01E01-E02 - Pilot 1 + Pilot 2", [][2]int{{1, 1}, {1, 2}}, true},
-		{"S01E01-E02 - Pilot 2 + Pilot 1", [][2]int{{1, 1}, {1, 2}}, false},
-		{"S01E01-E02 - Pilot 1", [][2]int{{1, 1}, {1, 2}}, false},
-		{"S01E03 - Fire + Ice", [][2]int{{1, 3}}, true},
-		{"S01E03 - Fire + Ice", [][2]int{{1, 4}}, false},
-		{"S01E04 - Episode 4", [][2]int{{1, 4}}, false},
-		{"S01E05 - Anything", [][2]int{{1, 5}}, false},
-		{"S01E06 - Twice", [][2]int{{1, 6}}, false},
-		{"S01E01", [][2]int{{1, 1}}, false},
-	} {
-		if got := x.namedAsNumbered("Lab Show - "+c.file+".mkv", c.keys); got != c.want {
-			t.Errorf("%s %v: %v, want %v", c.file, c.keys, got, c.want)
-		}
-	}
-}
-
 // A story kept as one episode and listed as two after a switch: a file named
 // as its first part alone stays on that part, so the second part's file is
 // linked. A file naming no part fills both, as a double-length one does.
@@ -287,10 +271,12 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 	for name, c := range map[string]struct {
 		title         string
 		first, second string
+		byHand        bool
 	}{
-		"named part 1":     {"What Might Have Been (1)", "15", "16"},
-		"part as a number": {"What Might Have Been 1", "15", "16"},
-		"no part":          {"What Might Have Been", "15 16", ""},
+		"named part 1":     {title: "What Might Have Been (1)", first: "15", second: "16"},
+		"part as a number": {title: "What Might Have Been 1", first: "15", second: "16"},
+		"no part":          {title: "What Might Have Been", first: "15 16"},
+		"matched by hand":  {title: "What Might Have Been (1)", first: "15 16", byHand: true},
 	} {
 		t.Run(name, func(t *testing.T) {
 			split, joined := seasonList("tvmaze", "300", "m", splitNames(" (1)", " (2)")), seasonList("tmdb", "100", "t", joinedNames())
@@ -316,6 +302,14 @@ func TestSwitchKeepsAOnePartFileOnItsPart(t *testing.T) {
 			writeFile(t, filepath.Join(season, part2), "second")
 			if _, err := svc.RescanTitle(ctx, res[0].TitleID, domain.System); err != nil {
 				t.Fatal(err)
+			}
+			if c.byHand {
+				if err := s.Write(ctx, func(tx *sql.Tx) error {
+					_, err := tx.Exec("UPDATE slots SET last_reason = ? WHERE file_id IS NOT NULL", mediafiles.MatchedByHand)
+					return err
+				}); err != nil {
+					t.Fatal(err)
+				}
 			}
 			if _, err := svc.SwitchSource(ctx, res[0].TitleID, "tvmaze", domain.System); err != nil {
 				t.Fatal(err)

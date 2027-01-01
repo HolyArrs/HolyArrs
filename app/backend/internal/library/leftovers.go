@@ -346,7 +346,7 @@ func (s *Service) matchEpisodesTx(ctx context.Context, tx *sql.Tx, f mediafiles.
 	if !ge && v.KeepUpToDate {
 		state = mediafiles.SlotBetterWanted
 	}
-	return mediafiles.LinkFileInPlaceTx(ctx, tx, f.ID, slotIDs, ge, state, "matched by hand", HoldingSlots, s.now(), by)
+	return mediafiles.LinkFileInPlaceTx(ctx, tx, f.ID, slotIDs, ge, state, mediafiles.MatchedByHand, HoldingSlots, s.now(), by)
 }
 
 // matchMovie links a movie's found file; with replace, the copy the

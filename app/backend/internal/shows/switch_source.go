@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"maps"
 	"path"
+	"strconv"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -178,17 +180,19 @@ func (p *switchPlan) finishTx(ctx context.Context, tx *sql.Tx, titleID int64, by
 	return nil
 }
 
-// onePart says a File's name is that of the episode n alone, a part of a story
+// onePart says a File's name is that of the episode n, one part of a story
 // ("... (1)"): it does not fill the other parts.
 func (p *switchPlan) onePart(file string, n mediafiles.Numbers) bool {
 	if n.Season == nil || n.Episode == nil {
 		return false
 	}
-	key := [2]int{*n.Season, *n.Episode}
-	for i, f := range p.index.names {
-		if p.index.key(i) == key && f.Part == 0 {
-			return false // a name with no part can stand for the whole story
+	name := namesOf(fileTitle(strings.TrimSuffix(path.Base(file), path.Ext(file)))).Whole
+	for i, e := range p.index.names {
+		if p.index.key(i) == [2]int{*n.Season, *n.Episode} {
+			// A name with no part can stand for the whole story. The part in
+			// the file may be a bare number ("Pilot 1").
+			return e.Part > 0 && (name.Same(e) || name.Plain == e.Base+strconv.Itoa(e.Part))
 		}
 	}
-	return p.index.namedAsNumbered(path.Base(file), [][2]int{key})
+	return false
 }

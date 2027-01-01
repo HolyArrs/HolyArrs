@@ -603,7 +603,8 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 	// episodes are still empty gets linked.
 	// While a show's files wait to be placed because the old app numbers
 	// its seasons differently, none is linked by the numbers in its name;
-	// a file noted for that reason never is.
+	// a file noted for that reason only when its episode name agrees with
+	// its numbers. A file a person left alone is not tried again.
 	notes, oldNumbers, otherwise, dismissed := map[string]int64{}, map[int64]bool{}, map[int64]bool{}, map[int64]bool{}
 	waiting := mediafiles.SeasonsDiffer(ctx, db, t.ID) == 1
 	found, err := mediafiles.FoundNotes(ctx, db, v.ID)
@@ -625,12 +626,11 @@ func (s *Service) recordFoundEpisodes(ctx context.Context, lf mediafiles.Library
 		}
 	}
 	n := 0
-	index := newEpisodeIndex(sh)
 	for _, af := range mapEpisodeFiles(unknown, sh, order) {
 		note := notes[strings.ToLower(af.Path)]
-		// The episode list may have changed since, so such a file is tried
-		// again when its episode names say the numbers fit it.
-		if otherwise[note] && (waiting || dismissed[note] || !index.namedAsNumbered(path.Base(af.Path), af.Keys)) {
+		// The episode list may have changed since, so a file numbered another
+		// way is tried again.
+		if dismissed[note] || otherwise[note] && (waiting || af.Check != checkAgree) {
 			continue
 		}
 		if note == 0 {
