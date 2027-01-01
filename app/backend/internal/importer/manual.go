@@ -310,15 +310,23 @@ func (im *Importer) ImportByHand(ctx context.Context, items []ByHandItem, by dom
 		return nil, err
 	}
 	out := make([]ByHandResult, 0, len(items))
+	placedSlots := map[int64]bool{}
 	for _, it := range items {
 		src, err := CleanByHandPath(it.Path, places)
 		if err != nil {
 			out = append(out, ByHandResult{Path: it.Path, Outcome: "refused", Error: err.Error()})
 			continue
 		}
+		if slotID, why := byHandSlot(ctx, db, it); why == "" && placedSlots[slotID] {
+			out = append(out, ByHandResult{Path: src, SlotID: slotID, Outcome: "refused", Error: "another file in this import already went to this item"})
+			continue
+		}
 		r, err := im.importOneByHand(ctx, db, ns, folders, src, it, by)
 		if err != nil {
 			r.Outcome, r.Error = "failed", err.Error()
+		}
+		if r.Outcome == "placed" && r.SlotID > 0 {
+			placedSlots[r.SlotID] = true
 		}
 		out = append(out, r)
 	}

@@ -152,21 +152,47 @@ export function startTicked(f: ByHandFile, p: Pick | null): boolean {
 	return !blocker(f, p) && !f.note && f.guess.confidence >= 0.7;
 }
 
-// When several ticked files go to the same track, keeps only the surest one ticked
-// (then the bigger file) and returns the paths it unticked.
+// Video quality ladder, low to high, matching downloads/pick-rules.ts.
+const videoQuality = [
+	'cam', 'telesync', 'sd_tv', 'sd_dvd',
+	'720p_tv', '720p_web', '720p_bluray',
+	'1080p_tv', '1080p_web', '1080p_bluray', '1080p_remux',
+	'2160p_web', '2160p_bluray', '2160p_remux'
+];
+
+function videoRank(quality?: string): number {
+	return quality ? videoQuality.indexOf(quality) : -1;
+}
+
+// When several ticked files go to the same track, episode, or movie, keeps only
+// the best one ticked (music: confidence then size; video: quality then size)
+// and returns the paths it unticked.
 export function oneTickPerTrack(files: ByHandFile[], picks: Record<string, Pick | null>, ticked: Record<string, boolean>): Record<string, boolean> {
 	const best = new Map<string, ByHandFile>();
 	const held: Record<string, boolean> = {};
 	for (const f of files) {
 		const p = picks[f.path];
-		if (!ticked[f.path] || p?.title_kind !== 'artist' || !p.slot_id) continue;
-		const key = `${p.title_id}:${p.slot_id}`;
+		if (!ticked[f.path] || !p) continue;
+		let key = '';
+		let music = false;
+		if (p.title_kind === 'artist' && p.slot_id) {
+			key = `track:${p.title_id}:${p.slot_id}`;
+			music = true;
+		} else if (p.title_kind === 'show' && p.season !== undefined && p.episode !== undefined) {
+			key = `show:${p.title_id}:${p.version_id ?? 0}:${p.season}:${p.episode}`;
+		} else if (p.title_kind === 'movie') {
+			key = `movie:${p.title_id}:${p.version_id ?? 0}`;
+		} else {
+			continue;
+		}
 		const was = best.get(key);
 		if (!was) {
 			best.set(key, f);
 			continue;
 		}
-		const better = f.guess.confidence > was.guess.confidence || (f.guess.confidence === was.guess.confidence && f.size > was.size);
+		const better = music
+			? f.guess.confidence > was.guess.confidence || (f.guess.confidence === was.guess.confidence && f.size > was.size)
+			: videoRank(f.quality) > videoRank(was.quality) || (videoRank(f.quality) === videoRank(was.quality) && f.size > was.size);
 		const lose = better ? was : f;
 		if (better) best.set(key, f);
 		ticked[lose.path] = false;
