@@ -774,3 +774,119 @@ func TestImportMakesAdminsForTheOwnerOnly(t *testing.T) {
 		}
 	}
 }
+
+// The owner turns somebody on for emails from plugins; they see the switch in
+// My account from then on, and nobody but the owner sees the list.
+//
+// route: GET /api/v1/plugin-readers
+// route: PUT /api/v1/plugin-readers
+// route: DELETE /api/v1/plugin-readers/{id}
+func TestPluginReadersOverHTTP(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	const list, mine = "/api/v1/plugin-readers", "/api/v1/my/alerts"
+	mail := `{"email":"ana@example.test","discord_id":""`
+	r.ana.call("GET", list, "", 403)
+	r.ana.call("PUT", list, `{"address":"x@example.test"}`, 403)
+	if b := r.ana.call("PUT", mine, mail+`,"plugin_email":true}`, 200); strings.Contains(string(b), "plugin_email") {
+		t.Fatalf("a person sees the switch before the owner turned it on: %s", b)
+	}
+	var v struct{ Readers []alerts.Reader }
+	ana := func(b []byte) alerts.Reader {
+		t.Helper()
+		if err := json.Unmarshal(b, &v); err != nil {
+			t.Fatal(err)
+		}
+		for _, x := range v.Readers {
+			if x.Address == "ana@example.test" {
+				return x
+			}
+		}
+		t.Fatalf("not in the list: %s", b)
+		return alerts.Reader{}
+	}
+	x := ana(r.owner.call("GET", list, "", 200))
+	if x.On || x.UserID == 0 {
+		t.Fatalf("%+v", x)
+	}
+	r.owner.call("PUT", list, `{"user_id":`+itoa(x.UserID)+`,"on":true}`, 200)
+	if b := r.ana.call("GET", mine, "", 200); !strings.Contains(string(b), `"plugin_email":true`) {
+		t.Fatalf("%s", b)
+	}
+	// Saving something else, as an older app does, keeps the switch.
+	r.ana.call("PUT", mine, mail+`}`, 200)
+	if !ana(r.owner.call("GET", list, "", 200)).On {
+		t.Error("saving without the switch turned it off")
+	}
+	r.ana.call("PUT", mine, mail+`,"plugin_email":false}`, 200)
+	if x := ana(r.owner.call("GET", list, "", 200)); x.On || x.LeftAt == nil {
+		t.Errorf("left: %+v", x)
+	}
+	left := func() int {
+		return strings.Count(string(r.owner.call("GET", "/api/v1/events?limit=100", "", 200)), "ana left the emails from plugins")
+	}
+	r.ana.call("PUT", mine, mail+`,"plugin_email":false}`, 200) // off already
+	if n := left(); n != 1 {
+		t.Errorf("History says %d times that she left", n)
+	}
+	r.owner.call("PUT", list, `{"address":"cy@example.test"}`, 200)
+	b := r.owner.call("PUT", list, `{"address":"CY@example.test"}`, 409)
+	_ = ana(r.owner.call("GET", list, "", 200))
+	last := v.Readers[len(v.Readers)-1]
+	if last.Address != "cy@example.test" || last.On {
+		t.Fatalf("%+v, %s", last, b)
+	}
+	r.owner.call("DELETE", list+"/"+itoa(last.ID), "", 200)
+	r.owner.call("DELETE", list+"/"+itoa(last.ID), "", 404)
+	// Somebody whose account is off isn't in the list, so gets nothing.
+	r.owner.call("PUT", "/api/v1/users/"+itoa(x.UserID), `{"state":"disabled"}`, 200)
+	if b := r.owner.call("GET", list, "", 200); strings.Contains(string(b), "ana@example.test") {
+		t.Errorf("a person who is turned off is still in the list: %s", b)
+	}
+}
+
+// The link in an email works through the whole server without a sign-in: from
+// a mail app's own server, and from the page's button, whose browser sends
+// this server as the Origin. Guessing it is slowed down like invite links.
+//
+// route: GET /api/v1/plugin-emails/leave/{link}
+// route: POST /api/v1/plugin-emails/leave/{link}
+func TestLeaveLinkWithoutSignIn(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	visit := func(method, origin string) (int, string) {
+		t.Helper()
+		req, _ := http.NewRequest(method, r.srv.URL+"/api/v1/plugin-emails/leave/1.0123456789abcdef0123456789abcdef", strings.NewReader("List-Unsubscribe=One-Click"))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		if origin != "" {
+			req.Header.Set("Origin", origin)
+		}
+		resp, err := (&http.Client{}).Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		b, _ := io.ReadAll(resp.Body)
+		if resp.StatusCode == 404 && resp.Header.Get("Referrer-Policy") != "same-origin" {
+			t.Errorf("a browser would send Origin: null, which is refused: %q", resp.Header.Get("Referrer-Policy"))
+		}
+		return resp.StatusCode, string(b)
+	}
+	for _, c := range []struct {
+		method, origin string
+		code           int
+	}{{"GET", "", 404}, {"POST", "", 404}, {"POST", r.srv.URL, 404}, {"POST", "https://evil.example", 403}} {
+		if code, page := visit(c.method, c.origin); code != c.code || code == 404 && !strings.Contains(page, "This link doesn't work") && !strings.Contains(page, "This link doesn&#39;t work") {
+			t.Errorf("%s from %q: %d %s", c.method, c.origin, code, page)
+		}
+	}
+	code := 0
+	for range 20 {
+		if code, _ = visit("GET", ""); code == 429 {
+			break
+		}
+	}
+	if code != 429 {
+		t.Errorf("20 wrong links and no limit: %d", code)
+	}
+}

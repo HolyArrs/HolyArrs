@@ -17,6 +17,12 @@ func TestDeletePersonEndsTheirWayIn(t *testing.T) {
 		t.Fatalf("key: %d %s", resp.StatusCode, out)
 	}
 	id := userID(t, f, "pat")
+	if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("INSERT INTO plugin_readers (user_id, active) VALUES (?, 1)", id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
 	resp, out := own.do(t, f, "DELETE", fmt.Sprintf("/api/v1/users/%d", id), "")
 	if resp.StatusCode != 204 {
 		t.Fatalf("delete: %d %s", resp.StatusCode, out)
@@ -40,6 +46,9 @@ func TestDeletePersonEndsTheirWayIn(t *testing.T) {
 	_ = f.s.Read().QueryRow("SELECT count(*) FROM api_keys WHERE owner_user_id = ?", id).Scan(&k)
 	if n != 0 || k != 0 {
 		t.Fatalf("sessions %d keys %d left", n, k)
+	}
+	if err := f.s.Read().QueryRow("SELECT count(*) FROM plugin_readers").Scan(&n); err != nil || n != 0 {
+		t.Fatalf("still gets emails from plugins: %d %v", n, err)
 	}
 	_, out = own.do(t, f, "GET", "/api/v1/users", "")
 	if strings.Contains(out, "pat\u2063") || strings.Contains(out, `"name":"pat"`) {

@@ -20,14 +20,16 @@ func TestSayFallsBackToEnglish(t *testing.T) {
 	if got := say("pt-BR", "episode_range", "from", "S01E01", "to", "S01E03", "n", "3"); got != "S01E01 a S01E03 (3 episódios)" {
 		t.Fatalf("pt-br: %q", got)
 	}
-	for l, m := range words {
-		for k := range m {
-			if _, ok := words["en"][k]; !ok {
-				t.Errorf("%s has %q, English does not", l, k)
+	for _, words := range []map[string]map[string]string{words, leaveWords} {
+		for l, m := range words {
+			for k := range m {
+				if _, ok := words["en"][k]; !ok {
+					t.Errorf("%s has %q, English does not", l, k)
+				}
 			}
-		}
-		if len(m) != len(words["en"]) {
-			t.Errorf("%s has %d lines, English %d", l, len(m), len(words["en"]))
+			if len(m) != len(words["en"]) {
+				t.Errorf("%s has %d lines, English %d", l, len(m), len(words["en"]))
+			}
 		}
 	}
 }
@@ -40,13 +42,15 @@ func TestWordsKeepEnglishSlots(t *testing.T) {
 		sort.Strings(out)
 		return strings.Join(out, " ")
 	}
-	for l, m := range words {
-		for k, line := range m {
-			if line == "" {
-				t.Errorf("%s %s is empty", l, k)
-			}
-			if got, want := slots(line), slots(words["en"][k]); got != want {
-				t.Errorf("%s %s: slots %q, English %q", l, k, got, want)
+	for _, words := range []map[string]map[string]string{words, leaveWords} {
+		for l, m := range words {
+			for k, line := range m {
+				if line == "" {
+					t.Errorf("%s %s is empty", l, k)
+				}
+				if got, want := slots(line), slots(words["en"][k]); got != want {
+					t.Errorf("%s %s: slots %q, English %q", l, k, got, want)
+				}
 			}
 		}
 	}

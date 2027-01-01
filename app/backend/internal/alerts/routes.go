@@ -27,6 +27,13 @@ type Handlers struct {
 	// OwnEmail reads a person's own email from My account; a test of an email
 	// Alert without a staff address goes there.
 	OwnEmail func(ctx context.Context, userID int64) (string, error)
+	// OwnerID is the owner's user id, 0 for none.
+	OwnerID func(ctx context.Context) int64
+	// Guess limits wrong tries at a link that needs no sign-in, as for invite
+	// links: ok is false after it answered 429, and wrong counts a wrong try.
+	Guess func(w http.ResponseWriter, r *http.Request) (wrong func(), ok bool)
+	// mailing holds the one email a plugin may be sending.
+	mailing chan struct{}
 }
 
 // View is an Alert as the API shows it: secrets are masked.
@@ -71,6 +78,9 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/v1/alerts/{id}", h.edit)
 	m.HandleFunc("DELETE /api/v1/alerts/{id}", h.delete)
 	m.HandleFunc("POST /api/v1/alerts/{id}/test", h.test)
+	h.pluginEmailRoutes(m)
+	h.pluginReaderRoutes(m)
+	h.leaveRoutes(m)
 }
 
 // ViewOf masks an Alert's secrets for the API.

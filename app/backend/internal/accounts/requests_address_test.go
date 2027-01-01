@@ -22,6 +22,7 @@ const openWithoutSignIn = `GET /api/v1/auth/invites/{token}
 GET /api/v1/auth/oidc/callback
 GET /api/v1/auth/state
 GET /api/v1/languages/{code}/pack
+GET /api/v1/plugin-emails/leave/{link}
 GET /api/v1/plugin-page-files/{token}/{path...}
 GET /api/v1/public/custom.css
 GET /api/v1/public/languages
@@ -44,7 +45,8 @@ POST /api/v1/auth/media-server/{kind}
 POST /api/v1/auth/oidc/finish
 POST /api/v1/auth/oidc/start
 POST /api/v1/auth/plex/finish
-POST /api/v1/auth/plex/start`
+POST /api/v1/auth/plex/start
+POST /api/v1/plugin-emails/leave/{link}`
 
 func TestRequestsAddressOpenWithoutSignIn(t *testing.T) {
 	// Every route of the app, as the structure check records them.

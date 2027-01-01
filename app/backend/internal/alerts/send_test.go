@@ -138,7 +138,7 @@ func TestDiscordNamesThePeopleWhoAsked(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(a.Moments) != len(Moments)-2 || slices.Contains(a.Moments, MomentArtwork) || a.URLSecretID == nil {
+	if len(a.Moments) != len(Moments)-3 || slices.Contains(a.Moments, MomentArtwork) || slices.Contains(a.Moments, MomentPluginEmail) || a.URLSecretID == nil {
 		t.Fatalf("alert %+v", a)
 	}
 	snd := &Sender{Store: s, Vault: v, Backoff: []time.Duration{}}
