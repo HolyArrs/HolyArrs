@@ -93,6 +93,11 @@
 	let translating = $state(0);
 	let trSource = $state(0);
 	let trError = $state('');
+	let uploading = $state(0); // the file id whose upload form is open
+	let upFile = $state<File | null>(null);
+	let upLang = $state('');
+	let upError = $state('');
+	let upBusy = $state(false);
 
 	const passMark = $derived(set ? (movie ? set.pass_mark_movie : set.pass_mark_episode) : 0);
 	const step = $derived(set?.sync_step_ms ?? 500);
@@ -195,6 +200,38 @@
 		syncing = 0;
 		turning = 0;
 		translating = 0;
+		uploading = 0;
+	}
+
+	function openUpload(fileId: number) {
+		closeForms();
+		uploading = fileId;
+		upFile = null;
+		upLang = '';
+		upError = '';
+	}
+
+	// The form stays open with its picks when the save fails, so the person can fix them and retry.
+	async function upload(e: SubmitEvent, fileId: number) {
+		e.preventDefault();
+		if (upBusy || uploading !== fileId || !upFile || !upLang) return;
+		const language = upLang;
+		const fd = new FormData();
+		fd.set('file', upFile, upFile.name);
+		fd.set('language', language);
+		upBusy = true;
+		upError = '';
+		try {
+			await api.request(`/files/${fileId}/subtitles/upload`, { method: 'POST', raw: fd });
+			toasts.push(t('subtitles.panel.uploaded'), 'ok', { body: t('subtitles.panel.uploadedBody', { name: langName(language, langs) }) });
+			if (uploading === fileId) uploading = 0;
+			await load();
+		} catch (err) {
+			if (uploading === fileId) upError = message(err);
+			else toasts.push(t('subtitles.panel.uploadFailed'), 'fail', { body: message(err) });
+		} finally {
+			upBusy = false;
+		}
 	}
 
 	function openTranslate(m: SubtitleRow, rows: SubtitleRow[]) {
@@ -527,7 +564,31 @@
 						<Button size="sm" onclick={() => (choosing === f.file_id ? (choosing = 0) : openChoose(f.file_id))} aria-expanded={choosing === f.file_id} data-testid="subtitle-choose">
 							{t('subtitles.panel.chooseOne')}
 						</Button>
+						<Button size="sm" disabled={upBusy} onclick={() => (uploading === f.file_id ? (uploading = 0) : openUpload(f.file_id))} aria-expanded={uploading === f.file_id} data-testid="subtitle-upload">
+							{t('subtitles.panel.upload')}
+						</Button>
 					</div>
+					{#if uploading === f.file_id}
+						<form class="inline" onsubmit={(e) => upload(e, f.file_id)} aria-label={t('subtitles.panel.uploadForm')} data-testid="subtitle-upload-form">
+							<p class="small">{t('subtitles.panel.uploadIntro')}</p>
+							<div class="field">
+								<label for="{idp}-upf-{f.file_id}">{t('subtitles.panel.uploadFile')}</label>
+								<input id="{idp}-upf-{f.file_id}" class="input" type="file" accept=".srt" disabled={upBusy} onchange={(e) => (upFile = e.currentTarget.files?.[0] ?? null)} />
+							</div>
+							<div class="field">
+								<label for="{idp}-upl-{f.file_id}">{t('subtitles.panel.uploadLanguage')}</label>
+								<select id="{idp}-upl-{f.file_id}" class="input" bind:value={upLang} disabled={upBusy}>
+									<option value="">{t('subtitles.panel.uploadPick')}</option>
+									{#each langs as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
+								</select>
+							</div>
+							{#if upError}<p class="form-error" role="alert">{upError}</p>{/if}
+							<div class="row actions">
+								<Button variant="plain" disabled={upBusy} onclick={() => (uploading = 0)}>{t('subtitles.panel.cancel')}</Button>
+								<Button variant="primary" type="submit" disabled={upBusy || !upFile || !upLang} busy={upBusy} data-testid="subtitle-upload-yes">{t('subtitles.panel.uploadSave')}</Button>
+							</div>
+						</form>
+					{/if}
 					{#if choosing === f.file_id}
 						<div class="choices" aria-live="polite" data-testid="subtitle-choices">
 							{#if choicesError}
