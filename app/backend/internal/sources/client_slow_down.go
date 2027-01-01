@@ -57,3 +57,7 @@ func slowReason(body []byte) string {
 	}
 	return d
 }
+
+// RetryAfter is retryAfter for a Source's answer read outside this package,
+// such as a Release file the Source asked to come back for.
+func RetryAfter(v string, now time.Time) time.Duration { return retryAfter(v, now) }

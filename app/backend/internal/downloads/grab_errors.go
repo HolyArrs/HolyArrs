@@ -152,6 +152,56 @@ func waitsForSite(r *jobs.Run, err error) bool {
 	return true
 }
 
+// A grab waits for a Source that asks it to: the time the Source names, but at
+// least a minute the first time, then two, four, eight minutes and so on, so a
+// Source that keeps saying no is read a few times in the hour, not every
+// minute. It waits until at most sourceWaitMost after the send was first
+// tried; after that it fails like any other, so another Release can be tried.
+const sourceWaitMost = time.Hour
+
+// waitsForSource puts a grab off for as long as its Source asked, when every
+// Downloader that answered got that answer. No try is used up.
+func (m *Manager) waitsForSource(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
+	wait, ok := onlySourceWait(err)
+	if !ok || errors.Is(err, ErrUncertain) {
+		return false
+	}
+	n, _ := r.Job.Result["source_waits"].(float64)
+	after := max(wait.after, sources.Backoff(int(n)+1))
+	if time.Since(r.Job.CreatedAt)+after > sourceWaitMost {
+		return false
+	}
+	note := wait.msg
+	var rel domain.Release
+	var src domain.Source
+	db := m.Store.Read()
+	if database.Get(ctx, db, "releases", relID, &rel) == nil && database.Get(ctx, db, "sources", rel.SourceID, &src) == nil {
+		note = "The Source " + src.Name + " asked HolyArrs to slow down, so it waits a while"
+	}
+	r.SetResult(map[string]any{"site_wait": note, "source_waits": n + 1})
+	r.RunAgain(after)
+	return true
+}
+
+// onlySourceWait finds a Source's wait in err when it is why the grab failed.
+func onlySourceWait(err error) (sourceWait, bool) {
+	var g grabFailed
+	if errors.As(err, &g) {
+		var found sourceWait
+		seen := false
+		for _, e := range g {
+			if w, ok := onlySourceWait(e); ok {
+				found, seen = w, true
+			} else if !unreachable(e) {
+				return sourceWait{}, false
+			}
+		}
+		return found, seen
+	}
+	var w sourceWait
+	return w, errors.As(err, &w)
+}
+
 // notAnNZB is a Source's answer to a Release link that is not a usable NZB: a
 // page, a limit notice, a Newznab error or a broken file. Reading the link again
 // at once gets the same answer and counts against the Source account (#2312),

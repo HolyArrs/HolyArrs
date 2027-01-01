@@ -134,6 +134,9 @@ func fetchGrabLinkHeader(ctx context.Context, raw string, limit int64, rt http.R
 	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusGone {
 		return nil, "", releaseRefused{"the Source has no such Release file"}
 	}
+	if wait, ok := sourceWaitFor(resp); ok {
+		return nil, "", wait
+	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, "", errors.New("the Source refused the Release file")
 	}
@@ -187,12 +190,15 @@ func prefetchTorrent(ctx context.Context, link string, allowLocal bool, localHos
 
 // prefetchTorrentHeader also returns the refusal when the link leads to an
 // address the Source may not reach, so the link is not handed on to be read
-// with the Source's local network access.
+// with the Source's local network access, and when the Source asked to wait.
 func prefetchTorrentHeader(ctx context.Context, link string, allowLocal bool, localHost string, hdr http.Header) (string, []byte, error) {
 	file, magnet, err := fetchGrabLinkHeader(ctx, link, torrentFetchMax, nil, localHost, hdr)
 	// A link off the Source's own address that could not be read is not handed
 	// on either: the Downloader would read it with the Source's local access.
-	if err == errLinkOtherLocal || err == errLinkLocal || err == errMetadataLink || err != nil && localHost != "" && sourceLocalHost(link, true) != localHost {
+	// Nor is one the Source asked to wait for: the Downloader would be told the
+	// same, and a torrent client drops such a link without a word.
+	if err == errLinkOtherLocal || err == errLinkLocal || err == errMetadataLink || errors.As(err, new(sourceWait)) ||
+		err != nil && localHost != "" && sourceLocalHost(link, true) != localHost {
 		return link, nil, err
 	}
 	if err != nil {
@@ -205,6 +211,26 @@ func prefetchTorrentHeader(ctx context.Context, link string, allowLocal bool, lo
 		return link, nil, nil
 	}
 	return link, file, nil
+}
+
+// sourceWait is a Source's answer that it hands out the Release file later: a
+// 429, or a 503 that says when to come back. Prowlarr gives it for an indexer
+// it pauses after a failed download, a minute at first and longer after more
+// failures. after is the Source's Retry-After, 0 when it names none.
+type sourceWait struct {
+	msg   string
+	after time.Duration
+}
+
+func (e sourceWait) Error() string { return e.msg }
+
+// sourceWaitFor reads a Source's answer that asks to come back later.
+func sourceWaitFor(resp *http.Response) (sourceWait, bool) {
+	after := sources.RetryAfter(resp.Header.Get("Retry-After"), time.Now())
+	if resp.StatusCode != http.StatusTooManyRequests && (resp.StatusCode != http.StatusServiceUnavailable || after == 0) {
+		return sourceWait{}, false
+	}
+	return sourceWait{"the Source asked to wait before it hands out the Release file", after}, true
 }
 
 // torrentFetchMax caps a .torrent read for Transmission, Deluge, rTorrent and aria2.

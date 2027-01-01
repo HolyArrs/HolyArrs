@@ -106,7 +106,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
-	if waitsForSite(r, err) || m.endNotNZB(ctx, r, int64(relID), err) {
+	if waitsForSite(r, err) || m.waitsForSource(ctx, r, int64(relID), err) || m.endNotNZB(ctx, r, int64(relID), err) {
 		return nil
 	}
 	if m.handleTaken(ctx, r, int64(relID), err) {
@@ -343,7 +343,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 				if unreachable(err) {
 					failed = append(failed, d.ID)
-				} else if errors.As(err, new(notAnNZB)) {
+				} else if errors.As(err, new(notAnNZB)) || errors.As(err, new(sourceWait)) {
 					break // the next Downloader would read the same link and get the same answer
 				}
 				continue
