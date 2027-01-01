@@ -264,6 +264,7 @@
 		}
 		void askLive.loadLive();
 		const readAgain = coalesce(() => void load(), 400);
+		const liveAgain = coalesce(() => void askLive.loadLive(), 400);
 		const offs = [
 			live.on('ask', readAgain),
 			// A slot moving (a search found nothing, an import waits on a person) changes an ask's step.
@@ -276,13 +277,14 @@
 			}),
 			// Removing many sends one event each: read the list once when they stop.
 			live.on('ask_removed', readAgain),
-			...['download', 'slot', 'import', 'resync'].map((t) => live.on(t, () => void askLive.loadLive())),
+			...['download', 'slot', 'import', 'resync'].map((t) => live.on(t, liveAgain)),
 			// Members get their own downloads as dl patches: read again when one changes.
 			live.on('dl', askLive.onDlPatch)
 		];
 		return () => {
 			offs.forEach((off) => off());
 			readAgain.cancel();
+			liveAgain.cancel();
 			clearTimeout(askLive.slotSoon);
 			askLive.slotSoon = undefined;
 		};
