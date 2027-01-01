@@ -170,7 +170,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 
 // saySeedGoalWaits says once in History why a stopped torrent is still there.
 func (m *Manager) saySeedGoalWaits(ctx context.Context, dr domain.Downloader, d domain.Download) {
-	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand"
+	said := dr.Name + " stopped seeding it, but does not report the Indexer's seed goal as met, so it stays there. Resume it, or remove it by hand. If it won't resume, raise the torrent's own seeding limit there first"
 	last, err := m.Store.LastDownloadEvent(ctx, d.ID, "download_seed_goal")
 	if err != nil || strings.Contains(last, `"seed_waits"`) {
 		return

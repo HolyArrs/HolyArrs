@@ -17,8 +17,8 @@ import (
 // A Source with no goal leaves the Downloader's goal, then the client's stop.
 
 // sourceSeedGoal is the goal d gets from its Source, or nil when the Source
-// sets none or is gone; an error means it could not be read. Whole-season and discography packs use the pack
-// minutes and ratio when the Source has them.
+// sets none or is gone; an error means it could not be read. Whole-season and
+// discography packs use the pack minutes and ratio when the Source has them.
 func sourceSeedGoal(ctx context.Context, db database.Querier, d domain.Download) (*domain.SeedGoal, error) {
 	if d.ReleaseID == nil {
 		return nil, nil
