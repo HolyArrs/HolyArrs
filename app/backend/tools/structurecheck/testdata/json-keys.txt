@@ -88,6 +88,7 @@ absoluteNumber
 absolute_digits
 absolute_from
 accent
+accept_notice
 access
 accessToken
 access_token
@@ -208,6 +209,11 @@ anime_pattern
 anime_pick_rules_id
 announce
 announce_state
+announcer
+announcers
+announces_dropped
+announces_filtered
+announces_handled
 answer
 answered
 answers
@@ -430,7 +436,11 @@ change
 changed
 changelog_url
 changes
+channel
+channel_added
+channel_key
 channels
+channels_joined
 character
 characters
 charset
@@ -456,9 +466,15 @@ cleanTitle
 cleanup_wait
 clear
 clear_app_token
+clear_channel_secrets
 clear_finished
+clear_invite_command
 clear_key
+clear_nickserv_password
+clear_passkey
+clear_sasl
 clear_secret
+clear_server_password
 clear_waiting
 clearable
 client
@@ -507,6 +523,7 @@ confirm_no_way_in
 confirm_not_kid
 confirmed
 confirmed_edition
+connected_at
 connection
 connection_status
 connections
@@ -590,6 +607,7 @@ default_off
 default_pick_rules_id
 default_url
 defaults
+definition
 delay_profiles
 deleteFiles
 delete_at_once
@@ -669,6 +687,7 @@ downloadUri
 download_clients
 download_count
 download_dir
+download_host
 download_id
 download_link
 download_multiply
@@ -782,6 +801,7 @@ every_s
 everyone
 exceptLanguage
 exception
+exclude_categories
 exclusions
 exec_error
 exists
@@ -916,6 +936,7 @@ free
 free_bytes
 free_space
 free_space_on_disk
+free_words
 freeleech
 freeleech_only
 french_versions
@@ -1004,10 +1025,15 @@ has_account
 has_announced
 has_copy
 has_file
+has_invite_command
 has_key
 has_more
+has_nickserv_password
 has_other_announce_error
+has_passkey
+has_sasl_password
 has_secret
+has_server_password
 has_tracker_error
 has_tracker_warning
 hash
@@ -1118,6 +1144,7 @@ infoHash
 infoUrl
 info_hash
 info_url
+infohash
 infohash_v1
 inherit
 ino
@@ -1132,6 +1159,10 @@ installing
 instanceName
 internal
 interval
+invite_bot
+invite_command
+invite_key
+invite_text
 ip
 ips
 isAlias
@@ -1208,12 +1239,14 @@ lastStartTime
 last_activity
 last_air
 last_air_date
+last_announce_at
 last_announce_result
 last_announce_succeeded
 last_announce_timed_out
 last_check
 last_checked
 last_error
+last_event_at
 last_external_address_v4
 last_external_address_v6
 last_failure
@@ -1300,7 +1333,9 @@ linked_to
 links
 list
 list_bad
+list_changed
 list_counter
+list_removed
 listed
 listen_count
 listeners
@@ -1509,6 +1544,7 @@ multi_disc_track_pattern
 multi_episode_style
 multi_languages
 multi_season_packs
+multiline_timeout_ms
 music
 music_adopt_scan_limit
 music_albums
@@ -1559,6 +1595,9 @@ net
 net_best_effort
 net_lock_reason
 network
+network_added
+network_id
+network_off
 networks
 never
 never_add
@@ -1588,6 +1627,8 @@ next_run
 next_search
 next_try
 next_try_at
+nick
+nickserv_password
 no_buffering
 no_caps
 no_downloader
@@ -1662,6 +1703,7 @@ open_files
 opens
 opens_on
 opensubtitles
+optional
 options
 order
 orders
@@ -1757,6 +1799,7 @@ parts
 pass_mark_episode
 pass_mark_movie
 passed
+passkey
 password
 path
 path_from
@@ -1969,6 +2012,7 @@ read_token
 reader
 reading
 ready
+real_name
 reason
 reasons
 recent
@@ -2106,6 +2150,7 @@ rows
 rule
 rule_occupancy
 rules
+rules_enabled
 running
 runtime
 runtime_minutes
@@ -2116,6 +2161,8 @@ salt
 same
 same_as
 sample_rate
+sasl_account
+sasl_password
 savePath
 save_path
 saved
@@ -2178,6 +2225,7 @@ secondaryYearSourceId
 secondary_types
 seconds
 secret
+secret_fields
 secret_set
 secrets_set
 section
@@ -2222,6 +2270,7 @@ server_admin
 server_copy
 server_id
 server_kind
+server_password
 server_state
 server_url
 server_version
@@ -2305,6 +2354,7 @@ sites
 sites_asked
 size
 sizeOnDisk
+size_bad
 size_bytes
 size_done
 size_left
@@ -2730,6 +2780,7 @@ v
 value
 values
 various
+vars
 vbr
 verdict
 verification_uri

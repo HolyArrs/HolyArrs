@@ -102,6 +102,10 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	for _, f := range mediafiles.SourceFlags(parsed) {
 		it.addFlag(f)
 	}
+	// Only an IRC announce names a category.
+	if src.Format == "irc" {
+		it.Category = storedCategory(parsed)
+	}
 }
 
 // asJudged gives a stored Release's name the audio track, languages and

@@ -2,6 +2,7 @@ package sources
 
 import (
 	"context"
+	"errors"
 	htmlesc "html"
 	"net/http"
 	"net/url"
@@ -80,6 +81,9 @@ func grabWithSource(ctx context.Context, src domain.Source, sec SecretReader, li
 	if !hasHidden && !unit3d && !pageLink {
 		return linkRef, nil
 	}
+	if hasHidden && src.Format == "irc" && !sameLinkHost(src.URL, linkRef) {
+		return "", errors.New("the Release link is for a tracker this rule no longer reads; search again")
+	}
 	cfg, err := ConfigFor(ctx, src, sec)
 	if err != nil {
 		return "", err
@@ -97,4 +101,28 @@ func grabWithSource(ctx context.Context, src domain.Source, sec SecretReader, li
 		return New(cfg).resolveDetailLink(ctx, link)
 	}
 	return link, nil
+}
+
+// sameLinkHost is true when the link and the Source address name the same
+// server over the same scheme, so a key never goes to another host or over a
+// plainer scheme than the Source now uses.
+func sameLinkHost(source, link string) bool {
+	a, errA := url.Parse(source)
+	b, errB := url.Parse(link)
+	if errA != nil || errB != nil || a.Hostname() == "" || !strings.EqualFold(a.Scheme, b.Scheme) {
+		return false
+	}
+	return linkAuthority(a) == linkAuthority(b)
+}
+
+// linkAuthority is host:port in lower case, without a trailing dot, with the scheme's usual port filled in.
+func linkAuthority(u *url.URL) string {
+	port := u.Port()
+	if port == "" {
+		port = "80"
+		if strings.EqualFold(u.Scheme, "https") {
+			port = "443"
+		}
+	}
+	return strings.ToLower(strings.TrimSuffix(u.Hostname(), ".")) + ":" + port
 }

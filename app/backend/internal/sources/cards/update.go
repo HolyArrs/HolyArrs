@@ -340,6 +340,7 @@ func (u *Updater) apply(raw []byte) error {
 		return errors.New("the list has no cards this version can use")
 	}
 	current.Store(&got)
+	useAnnounces(payload)
 	currentCounter.Store(counterOf(payload))
 	return nil
 }
