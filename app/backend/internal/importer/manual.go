@@ -260,10 +260,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 			f.Guess.Detail = why
 			return nil
 		}
-		// Specials are where such videos belong. An episode with no name may
-		// be called by such a word, so it is judged only when its length can
-		// say otherwise.
-		if id := found[0].ItemID; found[0].Season != 0 && (!bt.unnamed[id] || bt.minutes[id] > 0) {
+		if id := found[0].ItemID; BonusByName(found[0].Season, bt.unnamed[id], bt.minutes[id]) {
 			noteBonus(f, bt.names, cmp.Or(bt.minutes[id], bt.t.RuntimeMinutes))
 		}
 		season, episode := found[0].Season, found[0].Episode

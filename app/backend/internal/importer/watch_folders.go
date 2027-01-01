@@ -8,6 +8,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"sync"
@@ -132,7 +133,7 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 			g := f.Guess
 			if !watchTakes(f) {
 				held := mark
-				if f.Note == bonusNote && f.minutes == 0 && !g.HasFile {
+				if f.Note == BonusNote && f.minutes == 0 && !g.HasFile {
 					// Looked at again only while a running time can still arrive:
 					// a file looked at again counts against what one scan lists.
 					held += "|" + f.Note
@@ -140,7 +141,7 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 				watchSeen.Lock()
 				if watchSeen.m[f.Path] != held {
 					watchSeen.m[f.Path] = held
-					if f.Note == bonusNote {
+					if f.Note == BonusNote {
 						log.Printf("watched folder: left %s: %s", f.Path, f.Note)
 					}
 				}
@@ -195,17 +196,75 @@ func (im *Importer) WatchPass(ctx context.Context) error {
 	return nil
 }
 
-// bonusNote marks a file a person has to choose: watched folders leave it.
-const bonusNote = "named as a bonus video, such as a trailer"
+// BonusNote marks a file a person has to choose: watched folders and folder
+// scans leave it.
+const BonusNote = "named as a bonus video, such as a trailer"
 
 // noteBonus sets the Note of a video named as a bonus one, see bonusName. A
 // video that plays about as long as what it was matched to is not one,
 // whatever its name says: "-EXTRA" is also a release group, and a talk show's
-// "Interview" is the episode. minutes is 0 when not known.
+// "Interview" is the episode. minutes is 0 when not known: then the file waits
+// for a person, as a watched folder imports by itself.
 func noteBonus(f *ByHandFile, names []string, minutes int) {
 	if f.Note == "" && bonusName(f.Path, slices.Clone(names)) && !playsInFull(f.Path, minutes) {
-		f.Note = bonusNote
+		f.Note = BonusNote
 	}
+}
+
+// BonusByName says an episode's files are judged by such words. Specials are
+// where such videos belong. An episode with no name may be called by such a
+// word, so it is judged only when its own running time can say otherwise.
+func BonusByName(season int, unnamed bool, minutes int) bool {
+	return season != 0 && (!unnamed || minutes > 0)
+}
+
+// BonusVideo is the rule of noteBonus for a folder scan. The file is in the
+// Library already, so it is left out only when it can be a clip, see mayBeClip.
+// The names are looked at only for a file with such a word.
+func BonusVideo(path string, names []string, minutes int) bool {
+	return BonusWord(path) && bonusName(withoutExtraGroup(path), slices.Clone(names)) && mayBeClip(path, minutes)
+}
+
+// BonusWord says a file's name has a word of a bonus video at all.
+func BonusWord(path string) bool { return bonusName(withoutExtraGroup(path), nil) }
+
+// clipBelow is the length under which a video with such a word is a clip when
+// no running time is known. Trailers play two or three minutes; the episodes
+// of a five-minute show often play a little under five.
+const clipBelow = 4 * time.Minute
+
+// mayBeClip judges a file by its own length: against two thirds of the running
+// time, or clipBelow when none is known. Its size decides only when the length
+// cannot be read.
+func mayBeClip(path string, minutes int) bool {
+	if info, err := mediafiles.Inspect(path); err == nil && info.Duration > 0 {
+		if minutes > 0 {
+			return info.Duration < time.Duration(minutes)*time.Minute*2/3
+		}
+		return info.Duration < clipBelow
+	}
+	fi, err := os.Stat(path)
+	return err != nil || fi.Size() < mediafiles.SampleBelow
+}
+
+var reExtraGroup = regexp.MustCompile(`(?i)-extra(\s*\[[^\]]*\])*$`)
+
+// withoutExtraGroup is the file's name, without "-Extra" after a release's
+// details: there it is the group Extra.
+func withoutExtraGroup(path string) string {
+	ext := filepath.Ext(path)
+	base := strings.TrimSuffix(filepath.Base(path), ext)
+	if at := reExtraGroup.FindStringIndex(base); at != nil && HasReleaseDetails(base[:at[0]]) {
+		base = base[:at[0]]
+	}
+	return base + ext
+}
+
+// HasReleaseDetails says a name gives a source and a resolution or codec, as
+// releases do and extras next to a movie do not.
+func HasReleaseDetails(name string) bool {
+	p := releasename.Parse(name, releasename.Hints{})
+	return p.Source.Value != "" && (p.Resolution.Value != 0 || p.Codec.Value != "")
 }
 
 // playsInFull reports a video at least two thirds as long as the listed
