@@ -69,6 +69,8 @@ var (
 	sideNum = regexp.MustCompile(`^[A-Za-z]?\d{1,3}\s*[-._]?\s*`)
 	// yearFirst is a year at the start of a folded name.
 	yearFirst = regexp.MustCompile(`^(?:19|20)\d\d`)
+	// edition is a bracketed part before a number, as in "Album (Deluxe) - 02".
+	edition = regexp.MustCompile(`[(\[][^()\[\]]*[)\]]([\s._-]*\d)`)
 	// andSign reads "&" and "+" as "and": MusicBrainz writes "The Sun and the
 	// Rainfall" where the file says "The Sun & The Rainfall", or the other way.
 	andSign = strings.NewReplacer("&", " and ", "+", " and ")
@@ -162,7 +164,8 @@ func numberOf(base string, discs int) (disc, num int) {
 // between them ("Album - 10 Title", "album-10-title"): the title is the
 // longest track name that starts what follows the number.
 func (t AlbumTarget) afterNumber(base string, disc int) (*Track, []*Track) {
-	tails := afterAlbumNumber(foldAnd(base), foldAnd(t.Album))
+	album := foldAnd(t.Album) // the name as it is, and without such a part
+	tails := append(afterAlbumNumber(foldAnd(base), album), afterAlbumNumber(foldAnd(edition.ReplaceAllString(base, "$1")), album)...)
 	if len(tails) == 0 {
 		return nil, nil
 	}
@@ -283,15 +286,18 @@ func PlanTracks(cands []Candidate, t AlbumTarget) []mediafiles.PlanStep {
 			after := base[m[1]:]
 			// The artist or the album may stand last, as in "Title - 03 - Artist".
 			// Either may stand before the number too, when a title longer than
-			// the album's name stands there with it.
+			// the album's name stands there with it. A longer track name after
+			// the number ("Love Me" by Love) is a title all the same.
+			h, s := named(after, disc)
 			last := func(name string) bool {
 				n := foldAnd(name)
-				return n != "" && strings.HasPrefix(foldAnd(after), n) && (!albumNamed(first.Name) || !holds(base[:m[0]], name))
+				return n != "" && strings.HasPrefix(foldAnd(after), n) && (h == nil || len(foldAnd(h.Name)) <= len(n)) &&
+					(!albumNamed(first.Name) || !holds(base[:m[0]], name))
 			}
 			if last(t.Artist) || last(t.Album) {
 				return hit, same
 			}
-			if h, s := named(after, disc); h != nil || s != nil {
+			if h != nil || s != nil {
 				return h, s
 			}
 			if albumNamed(first.Name) {

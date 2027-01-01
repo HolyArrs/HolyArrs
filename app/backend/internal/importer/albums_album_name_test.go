@@ -95,6 +95,10 @@ func TestPlanTracksAlbumNameEdges(t *testing.T) {
 		{"Lovebirds", "Night Train", "Night Train - 03 - Lovebirds feat. Ann.flac", two("Night Train", "Love"), 1},
 		{"Love", "Love", "Love - The Wizard - 02 - Love.flac", two("Love", "The Wizard"), 2},
 		{"Love", "Signals", "Love Me Tomorrow - 02 - Love.flac", discs("Signals", "Love Me Tomorrow"), 2},
+		{"Love", "Battery Acid", "Love - Battery Acid - 02 - Love Me.flac", discs("Battery", "Love Me"), 2},
+		{"Lab Band", "Signals", "Lab Band - Signals (Deluxe Edition) - 02 Love.flac", two("Signals", "Love"), 2},
+		{"Lab Band", "Signals", "Lab Band - Signals [Deluxe] - 02 - Love.flac", two("Signals", "Love"), 2},
+		{"Lab Band", "Signals (Remastered)", "Lab Band - Signals (Remastered) - 02 Love.flac", two("Signals (Remastered)", "Love"), 2},
 		// A name before the number that is not the album's.
 		{"Love Battery", "Dayglo", "Love Battery - Dayglo - 02 - Hell.flac", discs("Battery", "Hell"), 2},
 		// Albums named after the artist, and titles that start with a digit.
