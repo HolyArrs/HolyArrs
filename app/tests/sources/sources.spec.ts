@@ -87,6 +87,29 @@ test('an rss feed is read and its passkey stays hidden', async () => {
 	const row = page.getByTestId('source').filter({ hasText: 'Lab feed' });
 	await expect(row.getByTestId('source-test')).toHaveText('Connected · 2 Releases');
 	await expect(row).not.toContainText('hidden-lab-pk');
+	// A torrent feed says nothing about categories.
+	await row.getByRole('button', { name: 'Change' }).click();
+	await expect(page.getByLabel('Address', { exact: true })).toHaveValue(`${base}/rss`);
+	await expect(page.getByTestId('so-feed-categories')).toHaveCount(0);
+
+	// The same feed saved as Usenet, with categories: they show, on a phone too, and the key does not.
+	await page.getByRole('combobox', { name: 'Downloads', exact: true }).selectOption('usenet');
+	await page.getByLabel('Address', { exact: true }).fill(`${base}/rss?t=5040,2045,100012&i=7391824&r=90817263544536271809`);
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.setViewportSize({ width: 375, height: 812 });
+	await row.getByRole('button', { name: 'Change' }).click();
+	const line = page.getByTestId('so-feed-categories');
+	await expect(line).toBeVisible();
+	expect((await line.innerText()).replace(/[\u2066-\u2069]/g, '')).toBe('Categories in the saved address: 5040 TV/HD, 2045 Movies/UHD, 100012');
+	await expect(page.getByLabel('Address', { exact: true })).toHaveValue(`${base}/rss`);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+	for (const part of ['7391824', '90817263544536271809']) expect(await page.content()).not.toContain(part);
+	// Back to a torrent feed, as the tests after this one know it.
+	await page.getByRole('combobox', { name: 'Downloads', exact: true }).selectOption('torrent');
+	await page.getByRole('button', { name: 'Save', exact: true }).click();
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	await page.setViewportSize({ width: 1280, height: 800 });
 });
 
 test('the health page shows state, last answer and calls over time', async () => {

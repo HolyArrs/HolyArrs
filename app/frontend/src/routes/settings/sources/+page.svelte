@@ -21,7 +21,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, feedCategoriesLine, asksUser, noSiteList, allSites, userLabel, cookieSite, passwordSite, tokenSite, SignInSheet, feedOnly, followSites, loadSites, pickSite, siteByID, siteList, keySiteOf, siteProtocol, switchFormat, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SignInAsk, SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
@@ -205,6 +205,7 @@
 		sendGone = !!editing && sendProto === editing.protocol && form.downloader_id === (editing.downloader_id ?? 0);
 		form.downloader_id = 0;
 	});
+	const feedCats = $derived(editing && !isNew ? feedCategoriesLine(editing, form) : '');
 	const siteNeedsKey = $derived((siteByID(form.site)?.sign_in ?? 'none') !== 'none');
 	const siteToken = $derived(form.site === 'unit3d' || siteByID(form.site)?.uses === 'unit3d');
 	// keySite is the list's entry for this Source: its own words for the key.
@@ -375,10 +376,11 @@
 					</Field>
 				{/if}
 			<Field id="so-url" label={t('settings.sources.address')}>
-				<input id="so-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" required placeholder={form.format === 'rss' ? 'https://example.org/rss?passkey=…' : 'https://example.org/api'} />
+				<input id="so-url" class="input mono" aria-describedby={feedCats ? 'so-url-cats' : undefined} bind:value={form.url} autocomplete="off" spellcheck="false" required placeholder={form.format === 'rss' ? 'https://example.org/rss?passkey=…' : 'https://example.org/api'} />
 				<span class="hint">
 					{#if form.format === 'rss'}{t('settings.sources.addressRss')}{:else if form.format === 'site'}{form.site === 'unit3d' ? t('settings.sources.addressTracker') : t('settings.sources.addressSite')}{:else}{t('settings.sources.addressFeed')}{/if}
 				</span>
+				{#if feedCats}<span class="hint" id="so-url-cats" data-testid="so-feed-categories">{feedCats}</span>{/if}
 			</Field>
 			{#if form.format === 'site'}
 				{#if sitePassword && !siteTrades}

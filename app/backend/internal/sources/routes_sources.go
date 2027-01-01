@@ -64,6 +64,9 @@ type SourceView struct {
 	// bridge site, "prowlarr" for one Prowlarr's app sync wrote; empty when
 	// it was added here.
 	Via string `json:"via,omitempty"`
+	// FeedCategories are the category numbers in a Usenet rss Source's
+	// address, the one part of its hidden query that is shown.
+	FeedCategories []int `json:"feed_categories,omitempty"`
 }
 
 // viaOf says which app made x (see SourceView.Via). "old_app" is the mark
@@ -113,6 +116,15 @@ func SourceViewOf(x domain.Source, sum Summary) SourceView {
 	return v
 }
 
+// view is SourceViewOf with what only the vault can tell.
+func (h *Handlers) view(ctx context.Context, x domain.Source, sum Summary) SourceView {
+	v := SourceViewOf(x, sum)
+	if h.Vault != nil {
+		v.FeedCategories = feedCategories(ctx, x, h.Vault)
+	}
+	return v
+}
+
 func (h *Handlers) listSources(w http.ResponseWriter, r *http.Request) {
 	srcs, err := database.Select[domain.Source](r.Context(), h.Store.Read(), "sources", "1=1 ORDER BY priority, name")
 	if err != nil {
@@ -126,7 +138,7 @@ func (h *Handlers) listSources(w http.ResponseWriter, r *http.Request) {
 	}
 	out := []SourceView{}
 	for _, x := range srcs {
-		out = append(out, SourceViewOf(x, sums[x.ID]))
+		out = append(out, h.view(r.Context(), x, sums[x.ID]))
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"sources": out})
 }
@@ -199,7 +211,7 @@ func (h *Handlers) addSource(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.PublishSource(x)
-	webserver.WriteJSON(w, http.StatusCreated, SourceViewOf(x, Summary{}))
+	webserver.WriteJSON(w, http.StatusCreated, h.view(r.Context(), x, Summary{}))
 }
 
 func (h *Handlers) editSource(w http.ResponseWriter, r *http.Request) {
@@ -220,7 +232,7 @@ func (h *Handlers) editSource(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.PublishSource(x)
-	webserver.WriteJSON(w, http.StatusOK, SourceViewOf(x, Summary{}))
+	webserver.WriteJSON(w, http.StatusOK, h.view(r.Context(), x, Summary{}))
 }
 
 func (h *Handlers) deleteSource(w http.ResponseWriter, r *http.Request) {
@@ -251,7 +263,7 @@ func (h *Handlers) setSourcePaused(w http.ResponseWriter, r *http.Request, pause
 		return
 	}
 	h.PublishSource(x)
-	webserver.WriteJSON(w, http.StatusOK, SourceViewOf(x, Summary{}))
+	webserver.WriteJSON(w, http.StatusOK, h.view(r.Context(), x, Summary{}))
 }
 
 func (h *Handlers) pauseSource(w http.ResponseWriter, r *http.Request) { h.setSourcePaused(w, r, true) }
@@ -419,5 +431,5 @@ func (h *Handlers) sourceStats(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "sources", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"source": SourceViewOf(x, st.Summary), "days": st.Days, "recent": st.Recent})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"source": h.view(r.Context(), x, st.Summary), "days": st.Days, "recent": st.Recent})
 }
