@@ -74,6 +74,8 @@ Good to know:
 
 - This works with qBittorrent only. Usenet and the other Downloaders get the whole season as usual.
 - Nothing is ever deleted for you. Watched episodes stay in your Library.
+- Once the pack has finished, an episode behind the ones taken can be searched again. It comes from another release while the pack is still in qBittorrent, or from the same pack once it has left. If that pack is the only release, take the later episodes first or remove the torrent in qBittorrent. For one you deleted, press **Look for it now** or turn **Keep up to date** back on.
+- With **Remove after seeding** on, the pack leaves qBittorrent once seeding is done and no later episode is still wanted.
 - Torrent pieces cross the edges between files, so qBittorrent also writes a little of the files next to the ones you take. That uses a little extra disk. Those part files are never placed in your Library.
 - A pack is taken this way only when no single-episode release passes your Quality Rules. See [Search for shows](search.md#season-packs).
 

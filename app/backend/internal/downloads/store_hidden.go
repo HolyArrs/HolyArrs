@@ -87,6 +87,24 @@ func (m *Manager) jobGone(ctx context.Context, d domain.Download) bool {
 	return true
 }
 
+// leftThere says a person left the torrent of d in the Downloader (Leave it
+// there) and it is still that one, not one added later. HolyArrs may follow it
+// again, but never switches its files off or removes it by itself (#3771).
+// While that can't be told, it counts as left.
+func (m *Manager) leftThere(ctx context.Context, e Engine, d domain.Download) bool {
+	var added int64 // the client's own time, 0 when not known
+	err := m.Store.Read().QueryRowContext(ctx, "SELECT added_at FROM dl_items WHERE downloader_id = ? AND lower(key) = lower(?) AND hidden_at IS NOT NULL",
+		d.DownloaderID, d.ExternalID).Scan(&added)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false
+	}
+	if err != nil || added == 0 {
+		return true
+	}
+	j, err := e.Get(ctx, d.ExternalID)
+	return err != nil || j.AddedAt <= added
+}
+
 // followedJobs lists the jobs of one Downloader HolyArrs has a live download
 // for: its row by lower-case job id.
 func (m *Manager) followedJobs(ctx context.Context, downloaderID int64) (map[string]int64, error) {
@@ -128,19 +146,22 @@ func (m *Manager) ShowItems(ctx context.Context, downloaderID int64, keys []stri
 }
 
 // hiddenKeys reads every hidden job for the screen, by Downloader and
-// lower-case key; a failed read hides nothing.
+// lower-case key; a failed read hides nothing. One HolyArrs follows again shows,
+// though it keeps its mark (leftThere).
 func hiddenKeys(ctx context.Context, db *sql.DB) map[clientKey]bool {
-	out, err := readHidden(ctx, db)
+	out, err := readHidden(ctx, db, `AND (downloader_id, lower(key)) NOT IN
+		(SELECT downloader_id, lower(external_id) FROM downloads WHERE state NOT IN ('cleaned', 'vanished'))`)
 	if err != nil {
 		log.Printf("downloads: reading hidden jobs: %v", err)
 	}
 	return out
 }
 
-// readHidden is hiddenKeys for a caller that must not act when the read fails.
-func readHidden(ctx context.Context, db *sql.DB) (map[clientKey]bool, error) {
+// readHidden reads every job with the mark, for a caller that must not act when
+// the read fails.
+func readHidden(ctx context.Context, db *sql.DB, and ...string) (map[clientKey]bool, error) {
 	out := map[clientKey]bool{}
-	rows, err := db.QueryContext(ctx, "SELECT downloader_id, key FROM dl_items WHERE hidden_at IS NOT NULL")
+	rows, err := db.QueryContext(ctx, "SELECT downloader_id, key FROM dl_items WHERE hidden_at IS NOT NULL "+strings.Join(and, " "))
 	if err != nil {
 		return out, err
 	}

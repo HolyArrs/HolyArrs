@@ -252,14 +252,16 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		if err != nil {
 			return err
 		}
+		// Those the pack brings are left to it.
+		looking = slices.DeleteFunc(looking, func(e *epSlot) bool { return packed[e.it.ID] })
+		if len(looking) == 0 {
+			result["skipped"] = fmt.Sprintf("a season pack of season %d is fetched a few episodes at a time; its next episodes come from it", season)
+			r.SetResult(result)
+			return nil
+		}
 		var first []*epSlot
 		wanted := 0
 		for _, e := range looking {
-			if packed[e.it.ID] {
-				result["skipped"] = fmt.Sprintf("a season pack of season %d is fetched a few episodes at a time; its next episodes come from it", season)
-				r.SetResult(result)
-				return nil
-			}
 			// Failed episodes and upgrades are searched as before; the window
 			// counts only the wanted ones.
 			switch {
