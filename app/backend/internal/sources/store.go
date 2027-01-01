@@ -49,21 +49,31 @@ var startedAt = time.Now()
 
 const startupGrace = 15 * time.Minute
 
-func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail string, wait time.Duration) (n int, until time.Time, paused bool, err error) {
+// Failures without any connection stop counting at unreachedMost, so an outage
+// on this side does not leave a long wait behind, neither now nor at the
+// Source's next failure. A call that was never made does not count.
+func pauseSourceTx(tx *sql.Tx, ctx context.Context, sourceID int64, kind, detail string, wait time.Duration, cause error) (n int, until time.Time, paused bool, err error) {
 	var failures sql.NullString
 	err = tx.QueryRowContext(ctx, `SELECT json_extract(extra, '$.failures') FROM sources WHERE id = ? AND state != 'disabled'`, sourceID).Scan(&failures)
 	if err != nil {
 		return 0, time.Time{}, false, err
 	}
 	n, _ = strconv.Atoi(failures.String)
-	n++
+	down := unreached(cause)
+	if n == 0 || !notAsked(cause) && (!down || n < unreachedMost) {
+		n++
+	}
 	if time.Since(startedAt) < startupGrace {
 		// Failures while a VPN or other container is still starting do not
 		// count up, so the Source is tried again a minute after it is up and
 		// the back-off starts from the beginning once the grace is over.
 		n = 1
 	}
-	until = time.Now().UTC().Add(max(wait, Backoff(n)))
+	step := n
+	if down || notAsked(cause) {
+		step = min(n, unreachedMost)
+	}
+	until = time.Now().UTC().Add(max(wait, Backoff(step)))
 	now := time.Now().UTC()
 	res, err := tx.ExecContext(ctx, `UPDATE sources SET state = 'paused', pause_reason = ?, paused_until = ?,
 			extra = CASE WHEN ? = '' THEN json_remove(json_set(extra, '$.failures', ?), '$.block') ELSE json_set(extra, '$.failures', ?, '$.block', ?) END,
