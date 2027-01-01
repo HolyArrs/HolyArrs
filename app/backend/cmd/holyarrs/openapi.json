@@ -14617,6 +14617,205 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/books/authors/{id}/follow": {
+      "delete": {
+        "description": "Stops following a book author.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated author follow state."
+          },
+          "404": {
+            "description": "Author not found or books switched off."
+          }
+        },
+        "summary": "Unfollow a book author",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "description": "Reports whether the signed-in user follows a book author, along with chosen forms and auto-add state.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Author follow state."
+          },
+          "404": {
+            "description": "Author not found or books switched off."
+          }
+        },
+        "summary": "Check if following a book author",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Starts or updates a follow on a book author. Managers may choose forms and auto-add new or upcoming books once; members only follow for Calendar and notices.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated author follow state."
+          },
+          "403": {
+            "description": "Books hidden for this account."
+          },
+          "404": {
+            "description": "Author not found or books switched off."
+          }
+        },
+        "summary": "Follow a book author",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/books/details/{id}": {
+      "get": {
+        "description": "Returns details, authors, book series, formats, owned forms and open requests for a book by its metadata id. Refuses adult books for Kid accounts (403); returns 404 while Books are hidden or off.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Book details."
+          },
+          "403": {
+            "description": "Adult book blocked by age limit."
+          },
+          "404": {
+            "description": "Book not found, hidden or switched off."
+          }
+        },
+        "summary": "Get external book details",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/books/details/{id}/follow": {
+      "delete": {
+        "description": "Stops following a book by its metadata id.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated follow state."
+          },
+          "400": {
+            "description": "Invalid book id."
+          },
+          "404": {
+            "description": "Books are switched off."
+          }
+        },
+        "summary": "Unfollow a book",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "description": "Reports whether the signed-in user follows the book by its metadata id.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Follow state."
+          },
+          "400": {
+            "description": "Invalid book id."
+          },
+          "404": {
+            "description": "Books are switched off."
+          }
+        },
+        "summary": "Check if following a book",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Starts following a book by its metadata id so its release dates appear on Calendar and release-open notices are sent once.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated follow state."
+          },
+          "400": {
+            "description": "Invalid book id."
+          },
+          "403": {
+            "description": "Blocked by age limit or hidden part."
+          },
+          "404": {
+            "description": "Book not found or switched off."
+          }
+        },
+        "summary": "Follow a book",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/books/lookup": {
       "get": {
         "description": "Finds books to add, bring in or match on the metadata server: by title and author, by an ISBN, or one by its id, which also lists its editions. Each answer says whether the book is already in the Library. Books are a held-back feature: while the books switch is off this answers 404.",
@@ -14732,6 +14931,26 @@
         "summary": "Look up books",
         "x-holyarrs-part": "books",
         "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/books/search": {
+      "get": {
+        "description": "Search books by title, author or ISBN for any signed-in user who can see Books. Adult books are hidden for Kid accounts; returns 404 while the books switch is off.",
+        "responses": {
+          "200": {
+            "description": "Matching books with owned formats and open requests."
+          },
+          "400": {
+            "description": "Missing or invalid query."
+          },
+          "404": {
+            "description": "Books are hidden or switched off."
+          }
+        },
+        "summary": "Search books",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       }
     },
@@ -14942,6 +15161,86 @@
         "x-holyarrs-part": "books",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/books/series/{id}/follow": {
+      "delete": {
+        "description": "Stops following a book series.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated book series follow state."
+          },
+          "404": {
+            "description": "Book series not found or books switched off."
+          }
+        },
+        "summary": "Unfollow a book series",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "description": "Reports whether the signed-in user follows a book series, along with chosen forms and auto-add state.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Book series follow state."
+          },
+          "404": {
+            "description": "Book series not found or books switched off."
+          }
+        },
+        "summary": "Check if following a book series",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Starts or updates a follow on a book series. Managers may choose forms and auto-add new or upcoming books once; members only follow for Calendar and notices.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated book series follow state."
+          },
+          "403": {
+            "description": "Books hidden for this account."
+          },
+          "404": {
+            "description": "Book series not found or books switched off."
+          }
+        },
+        "summary": "Follow a book series",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/bridges": {
@@ -19199,6 +19498,23 @@
         ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/explore/books": {
+      "get": {
+        "description": "Returns curated book shelves from Library authors, book series and the book catalog. Adult books are hidden for Kid accounts; returns 404 while Books are hidden or off.",
+        "responses": {
+          "200": {
+            "description": "Explore shelves for books."
+          },
+          "404": {
+            "description": "Books are hidden or switched off."
+          }
+        },
+        "summary": "Explore books shelves",
+        "x-holyarrs-part": "books",
+        "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
       }
     },

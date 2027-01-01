@@ -51,6 +51,27 @@ test('without the books switch nothing of books shows on the folder screens', as
 	await page.goto('/downloads/history');
 	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
 
+	await page.goto('/settings/requests');
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
+	await page.goto('/requests');
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
+	await page.goto('/explore');
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+
+	await page.goto('/calendar');
+	await expect(page.locator('body')).not.toContainText(/\bbooks?\b|audiobook/i);
+	const calOff = await (await api(page))('GET', '/calendar?titles=books');
+	expect(calOff.status()).toBe(400);
+	const icsOff = await (await (await api(page))('GET', '/calendar.ics')).text();
+	expect(icsOff).not.toMatch(/\(Ebook\)|\(Audiobook\)/);
+
+	for (const p of ['/books/search?q=Salt', '/explore/books', '/books/details/bk-salt-lantern', '/books/authors/holyarrs:au-mara-ellwood/follow', '/books/series/holyarrs:se-tidewater-lamps/follow']) {
+		const res = await (await api(page))('GET', p);
+		expect(res.status(), p).toBe(404);
+	}
+
 	const path = join(tmp, 'books-off');
 	mkdirSync(path, { recursive: true });
 	const r = await (await api(page))('POST', '/library-folders', { path, kind: 'book' });

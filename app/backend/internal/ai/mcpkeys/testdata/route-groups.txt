@@ -11,8 +11,8 @@ DELETE /api/v1/auth/sessions/{sid} admin
 DELETE /api/v1/auth/setup/language/{code} admin
 DELETE /api/v1/backups/{name} admin
 DELETE /api/v1/books/authors/{id}/follow delete
+DELETE /api/v1/books/details/{id}/follow delete
 DELETE /api/v1/books/series/{id}/follow delete
-DELETE /api/v1/books/{id}/follow delete
 DELETE /api/v1/bridges/{id} delete
 DELETE /api/v1/downloaders/{id} delete
 DELETE /api/v1/explore/strip/counts delete
@@ -122,11 +122,11 @@ GET /api/v1/backups/{name} admin
 GET /api/v1/books/authors/{id} see
 GET /api/v1/books/authors/{id}/follow see
 GET /api/v1/books/details/{id} see
+GET /api/v1/books/details/{id}/follow see
 GET /api/v1/books/lookup see
 GET /api/v1/books/search see
 GET /api/v1/books/series/{id} see
 GET /api/v1/books/series/{id}/follow see
-GET /api/v1/books/{id}/follow see
 GET /api/v1/bridges see
 GET /api/v1/calendar see
 GET /api/v1/calendar.ics see
@@ -809,8 +809,8 @@ PUT /api/v1/auth/setup/account admin
 PUT /api/v1/auth/sso admin
 PUT /api/v1/backups/settings admin
 PUT /api/v1/books/authors/{id}/follow add
+PUT /api/v1/books/details/{id}/follow add
 PUT /api/v1/books/series/{id}/follow add
-PUT /api/v1/books/{id}/follow add
 PUT /api/v1/collections/{id}/keep add
 PUT /api/v1/downloaders/{id} settings
 PUT /api/v1/downloaders/{id}/items/{hash}/files control

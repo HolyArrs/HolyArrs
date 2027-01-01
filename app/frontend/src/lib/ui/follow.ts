@@ -28,7 +28,7 @@ export function followHint(kind: string, on: boolean, waiting = false): string {
 // A known title uses its id; an unknown one is followed by its TMDB id.
 export function followPath(t: FollowTarget): string {
 	if ('titleId' in t) return `/titles/${t.titleId}/follow`;
-	if ('bookId' in t) return `/books/${encodeURIComponent(t.bookId)}/follow`;
+	if ('bookId' in t) return `/books/details/${encodeURIComponent(t.bookId)}/follow`;
 	return `/metadata/${t.kind ?? 'show'}/${encodeURIComponent(t.tmdb)}/follow`;
 }
 

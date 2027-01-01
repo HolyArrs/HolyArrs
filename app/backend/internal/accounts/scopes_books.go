@@ -12,9 +12,9 @@ func init() {
 	RoutePerms["GET /api/v1/books/details/{id}"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/authors/{id}"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/series/{id}"] = webserver.NeedSignedIn
-	RoutePerms["GET /api/v1/books/{id}/follow"] = webserver.NeedSignedIn
-	RoutePerms["PUT /api/v1/books/{id}/follow"] = webserver.NeedSignedIn
-	RoutePerms["DELETE /api/v1/books/{id}/follow"] = webserver.NeedSignedIn
+	RoutePerms["GET /api/v1/books/details/{id}/follow"] = webserver.NeedSignedIn
+	RoutePerms["PUT /api/v1/books/details/{id}/follow"] = webserver.NeedSignedIn
+	RoutePerms["DELETE /api/v1/books/details/{id}/follow"] = webserver.NeedSignedIn
 	RoutePerms["GET /api/v1/books/authors/{id}/follow"] = webserver.NeedSignedIn
 	RoutePerms["PUT /api/v1/books/authors/{id}/follow"] = webserver.NeedSignedIn
 	RoutePerms["DELETE /api/v1/books/authors/{id}/follow"] = webserver.NeedSignedIn

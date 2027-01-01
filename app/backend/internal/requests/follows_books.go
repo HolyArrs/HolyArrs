@@ -622,7 +622,7 @@ func (s *Service) appendBookFollows(ctx context.Context, userID int64, existing 
 			Name:       name,
 			BookID:     bid,
 			FollowedAt: at,
-			Unfollow:   "/books/" + url.PathEscape(bid) + "/follow",
+			Unfollow:   "/books/details/" + url.PathEscape(bid) + "/follow",
 		})
 	}
 	if err := bRows.Close(); err != nil {
