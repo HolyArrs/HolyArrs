@@ -90,8 +90,9 @@ func (h *PartHandlers) listParts(w http.ResponseWriter, r *http.Request) {
 	screens := parts.Screens()
 	maps.DeleteFunc(screens, func(_ string, o parts.Owner) bool { return parts.HeldBack(o) })
 	body := map[string]any{"parts": out, "screens": screens, "safe_mode": h.SafeMode, "safe_screens": safeScreens, "stages": stages}
-	// Books are no part one can switch yet: the word is there while they are on.
-	if h.Parts != nil && h.Parts.On(parts.Books) {
+	// Books are no part one can switch yet: the word is there while they are on
+	// and not hidden from the person asking.
+	if h.Parts != nil && h.Parts.On(parts.Books) && !slices.Contains(hidden, string(parts.Books)) {
 		body["books"] = true
 	}
 	webserver.WriteJSON(w, http.StatusOK, body)

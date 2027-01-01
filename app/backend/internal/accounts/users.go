@@ -254,7 +254,7 @@ func (a *Auth) editUser(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, `send {"role": "...", "perms": [...], "state": "active|disabled"}`)
 		return
 	}
-	role, state, permsRaw, maxRating, country, err := userForEdit(r.Context(), a.s.Read(), id)
+	role, state, permsRaw, maxRating, country, oldHiddenRaw, err := userForEdit(r.Context(), a.s.Read(), id)
 	if errors.Is(err, sql.ErrNoRows) {
 		fail(w, http.StatusNotFound, "no such user")
 		return
@@ -324,7 +324,9 @@ func (a *Auth) editUser(w http.ResponseWriter, r *http.Request) {
 			return err
 		}
 		if body.HiddenParts != nil {
-			hidden, _ := json.Marshal(metadata.CleanHidden(*body.HiddenParts))
+			var prevHidden []string
+			_ = json.Unmarshal([]byte(oldHiddenRaw), &prevHidden)
+			hidden, _ := json.Marshal(metadata.CleanHiddenPreserving(*body.HiddenParts, prevHidden))
 			if err := setUserHidden(r.Context(), tx, string(hidden), id); err != nil {
 				return err
 			}

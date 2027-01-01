@@ -16,7 +16,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { formOpenings } from '#lib/ui/sheet-form.ts';
 	import MoreOptions from '#lib/ui/MoreOptions.svelte';
-	import { choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
+	import { accessParts, choosePreset, presetOf, presetOptions, tickPerm, type Mix, Sessions, AppTokens, UserMediaLink, DeletePersonAsk, focusAfterAsk, InviteLinks, InviteMediaPicker, NewPeopleCard, PermLine, PersonEmail, type NewPeople, type Invite, kidLabel, ratingChoices, defaults, issuerHost, type User } from '#lib/accounts/index.ts';
 	import type { AskSettings, LimitKind, LimitRow, PersonQualities, QualityLine } from '#lib/requests/index.ts';
 	import { PersonFolders, QualityPicker, kindAsks, limitBody } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
@@ -519,7 +519,7 @@
 {#snippet libraryAccess(hidden: string[], set: (next: string[]) => void, name: string)}
 	<fieldset class="field" aria-describedby="{name}-hint">
 		<legend class="label">{t('settings.users.libraryAccess')}</legend>
-		{#each [['movies', t('settings.users.accessMovies')], ['shows', t('settings.users.accessShows')], ['music', t('settings.users.accessMusic')]] as [part, label] (part)}
+		{#each accessParts(!session.held('books'), t) as [part, label] (part)}
 			<label class="checkline"><input type="checkbox" data-testid="{name}-{part}" checked={!hidden.includes(part)} onchange={(e) => set(e.currentTarget.checked ? hidden.filter((x) => x !== part) : [...hidden, part])} /><span>{label}</span></label>
 		{/each}
 		<span id="{name}-hint" class="hint">{t('settings.users.libraryAccessHint')}</span>

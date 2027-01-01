@@ -149,6 +149,7 @@ type ShelfBook struct {
 	Poster   string               `json:"poster,omitempty"`
 	TitleID  int64                `json:"title_id,omitempty"`
 	Forms    []mediafiles.KinForm `json:"forms"`
+	Adult    bool                 `json:"-"`
 }
 
 // BookShelves are the other books of a book's series and of its first author.
@@ -205,13 +206,14 @@ func (s *Service) ShelvesOfBook(ctx context.Context, titleID int64, art func([]s
 				continue
 			}
 			shown[r.ID] = true
-			row := ShelfBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []mediafiles.KinForm{}}
+			row := ShelfBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []mediafiles.KinForm{}, Adult: r.Adult}
 			if d := musicDate(r.FirstPublished); d != nil {
 				row.Year = d.Year()
 			}
 			if inLibrary {
 				seen[b.TitleID] = true
 				row = fromLibrary(b)
+				row.Adult = r.Adult
 			}
 			row.Position = at(r)
 			if row.Poster == "" {

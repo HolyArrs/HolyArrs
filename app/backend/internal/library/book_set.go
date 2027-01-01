@@ -63,6 +63,7 @@ type BookSetBook struct {
 	TitleID      int64                `json:"title_id,omitempty"`
 	KeepUpToDate bool                 `json:"keep_up_to_date,omitempty"`
 	Copies       []mediafiles.SetCopy `json:"copies"`
+	Adult        bool                 `json:"-"`
 
 	order *float64
 	out   *time.Time
@@ -229,7 +230,7 @@ func (g *setGroups) fill(rows []metadata.BookRow, have []mediafiles.SetBook, cov
 		if mine != nil && shown[mine.ID] || mine == nil && r.Adult {
 			continue
 		}
-		b := BookSetBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []string{}, Copies: []mediafiles.SetCopy{}, out: musicDate(r.FirstPublished)}
+		b := BookSetBook{ID: bookSourceID(r.ID), Name: r.Title, Forms: []string{}, Copies: []mediafiles.SetCopy{}, Adult: r.Adult, out: musicDate(r.FirstPublished)}
 		if r.HasEbook {
 			b.Forms = append(b.Forms, mediafiles.BookEbook)
 		}

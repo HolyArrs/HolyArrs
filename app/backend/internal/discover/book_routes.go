@@ -61,6 +61,11 @@ func (h *TitleHandlers) failBook(w http.ResponseWriter, err error) {
 // lookupBooks finds books to add, bring in or match by title and author, or
 // one by its id, which also lists its editions.
 func (h *TitleHandlers) lookupBooks(w http.ResponseWriter, r *http.Request) {
+	v := h.KidMax(r)
+	if v.Hides("book") {
+		webserver.Fail(w, http.StatusNotFound, "not found")
+		return
+	}
 	term := strings.TrimSpace(r.URL.Query().Get("term"))
 	if term == "" || len(term) > 200 {
 		webserver.Fail(w, http.StatusBadRequest, "send ?term=<title and author>, an ISBN, or an id such as holyarrs:<id>")
@@ -73,6 +78,15 @@ func (h *TitleHandlers) lookupBooks(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.Fail(w, err)
 		return
+	}
+	if v.Max != "" {
+		kept := []library.BookFound{}
+		for _, b := range found {
+			if !b.Adult {
+				kept = append(kept, b)
+			}
+		}
+		found = kept
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"books": found})
 }

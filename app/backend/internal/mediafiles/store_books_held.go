@@ -3,8 +3,12 @@ package mediafiles
 import (
 	"context"
 
+	"database/sql"
+	"errors"
+
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // While the books switch is off the rows of books stay as they are and
@@ -61,6 +65,23 @@ func BookTitleIDSQL(col string) string {
 // BookFileIDSQL is true for a row that names a file of a book.
 func BookFileIDSQL(col string) string {
 	return "EXISTS (SELECT 1 FROM files bf JOIN versions bv ON bv.id = bf.version_id WHERE bf.id = " + col + " AND bv.book_format != '')"
+}
+
+// AllowedTitles says which of the given Library title ids v allows.
+func AllowedTitles(ctx context.Context, q database.Querier, v metadata.View, ids []int64) (map[int64]bool, error) {
+	out := map[int64]bool{}
+	for _, id := range ids {
+		if _, done := out[id]; done {
+			continue
+		}
+		var kind, rating string
+		err := q.QueryRowContext(ctx, "SELECT kind, rating FROM titles WHERE id = ?", id).Scan(&kind, &rating)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
+		}
+		out[id] = err == nil && v.Allows(kind, rating)
+	}
+	return out, nil
 }
 
 // HideBookEvents has f leave out the Events of books and of their Library

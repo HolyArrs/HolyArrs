@@ -357,7 +357,7 @@ func applyBook(t *mediafiles.Title, b metadata.Book, takeID bool, now time.Time)
 	if r := b.Rating; r != nil {
 		score, votes = r.Value/r.Max*10, int(min(r.Votes, 1<<31-1))
 	}
-	ApplyDetails(t, "", "", b.Genres, "", nil, 0, score, votes)
+	ApplyDetails(t, "", "", b.Genres, metadata.BookAgeRating(b.Adult), nil, 0, score, votes)
 }
 
 // bookDetails are the rows kept with a book: its editions, authors and

@@ -14,6 +14,7 @@ type BookFound struct {
 	AdoptMatch
 	Subtitle string             `json:"subtitle,omitempty"`
 	Editions []AdoptBookEdition `json:"editions,omitempty"` // when it was asked for by its id
+	Adult    bool               `json:"-"`
 }
 
 // LookupBooks finds books by title and author, by an ISBN, or the one with an
@@ -30,7 +31,7 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 		if err != nil {
 			return nil, err
 		}
-		f := BookFound{bookMatch(b.ID, b.Title, authorNames(b), b.FirstPublished, 1), b.Subtitle, bookEditions(b)}
+		f := BookFound{AdoptMatch: bookMatch(b.ID, b.Title, authorNames(b), b.FirstPublished, 1), Subtitle: b.Subtitle, Editions: bookEditions(b), Adult: b.Adult}
 		f.Poster = coverLink(p.Cover(b))
 		f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, append([]string{b.ID}, b.MergedFrom...), b.IDs)
 		return append(out, f), err
@@ -44,7 +45,7 @@ func (s *Service) LookupBooks(ctx context.Context, term string) ([]BookFound, er
 		return nil, err
 	}
 	for _, r := range page.Books {
-		f := BookFound{AdoptMatch: bookMatch(r.ID, r.Title, rowAuthors(r.Authors), r.FirstPublished, 0), Subtitle: r.Subtitle}
+		f := BookFound{AdoptMatch: bookMatch(r.ID, r.Title, rowAuthors(r.Authors), r.FirstPublished, 0), Subtitle: r.Subtitle, Adult: r.Adult}
 		f.Poster = coverLink(p.Cover(metadata.Book{ID: r.ID, Cover: r.Cover}))
 		if f.TitleID, err = mediafiles.BookByIDs(ctx, s.Store.Read(), 0, []string{r.ID}, nil); err != nil {
 			return nil, err
