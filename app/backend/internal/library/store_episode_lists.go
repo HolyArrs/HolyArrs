@@ -52,24 +52,31 @@ type EpisodeFilter struct {
 	Where string
 	Args  []any
 	// KeptShows leaves out the episodes that are not kept up to date and
-	// those of shows that are not.
+	// those of shows that are not. For the 4K copy it looks at the show alone,
+	// since that copy may want other episodes (KeptInFourK).
 	KeptShows bool
+	// Copy keeps the episodes of shows that have this copy; the zero value
+	// leaves none out.
+	Copy mediafiles.Copy
 }
 
 // EpisodeRows reads the episodes of shows in the Library, in show, season and
 // episode order.
 func EpisodeRows(ctx context.Context, q database.Lister, f EpisodeFilter) ([]mediafiles.Item, error) {
-	where := f.Where
+	where := f.Where + f.Copy.ItemsWhere()
 	if f.KeptShows {
-		where += " AND keep_up_to_date = 1 AND title_id IN (SELECT id FROM titles WHERE keep_up_to_date = 1)"
+		where += " AND title_id IN (SELECT id FROM titles WHERE keep_up_to_date = 1)"
+		if f.Copy == mediafiles.MainCopy {
+			where += " AND keep_up_to_date = 1"
+		}
 	}
 	return database.Select[mediafiles.Item](ctx, q, "items", "kind = 'episode' AND dropped_at IS NULL AND title_id IN (SELECT id FROM titles WHERE kind = 'show' AND state != 'removed') AND "+
 		where+" ORDER BY title_id, json_extract(numbers, '$.season'), json_extract(numbers, '$.episode')", f.Args...)
 }
 
-// ItemsOfMainFile lists the items a File holds in its title's main Version.
-func ItemsOfMainFile(ctx context.Context, q database.Lister, fileID int64) ([]int64, error) {
-	rows, err := q.QueryContext(ctx, `SELECT s.item_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE s.file_id = ?`, fileID)
+// ItemsOfFile lists the items a File holds in that copy of its title.
+func ItemsOfFile(ctx context.Context, q database.Lister, c mediafiles.Copy, fileID int64) ([]int64, error) {
+	rows, err := q.QueryContext(ctx, `SELECT s.item_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.`+c.Column()+` = 1 WHERE s.file_id = ?`, fileID)
 	if err != nil {
 		return nil, err
 	}
@@ -85,11 +92,11 @@ func ItemsOfMainFile(ctx context.Context, q database.Lister, fileID int64) ([]in
 	return out, rows.Err()
 }
 
-// MainFileOfItems says which File each of the items holds in its title's main
-// Version; an item without a File on disk is left out, as MovieMainFiles does.
-func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (map[int64]int64, error) {
+// FileOfItems says which File each of the items holds in that copy of its
+// title; an item without a File on disk is left out, as MovieFiles does.
+func FileOfItems(ctx context.Context, q database.Lister, c mediafiles.Copy, itemIDs []int64) (map[int64]int64, error) {
 	files := map[int64]int64{}
-	rows, err := q.QueryContext(ctx, `SELECT s.item_id, s.file_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1
+	rows, err := q.QueryContext(ctx, `SELECT s.item_id, s.file_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.`+c.Column()+` = 1
 		JOIN files f ON f.id = s.file_id AND f.state = 'present' WHERE s.item_id IN `+idTuple(itemIDs))
 	if err != nil {
 		return nil, err
@@ -105,20 +112,20 @@ func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (m
 	return files, rows.Err()
 }
 
-// MovieMainFiles reads the Files held in the main Version of the given movies.
-func MovieMainFiles(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
-	return movieFileRecords(ctx, q, titleIDs, "state = 'present'")
+// MovieFiles reads the Files held in that copy of the given movies.
+func MovieFiles(ctx context.Context, q database.Lister, c mediafiles.Copy, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, c, titleIDs, "state = 'present'")
 }
 
-// MovieFileRecords includes missing files still assigned to the main Version.
+// MovieFileRecords includes missing files still assigned to that copy.
 // A downloader needs the path and id to reconcile a link it removes.
-func MovieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
-	return movieFileRecords(ctx, q, titleIDs, "state IN ('present', 'missing')")
+func MovieFileRecords(ctx context.Context, q database.Lister, c mediafiles.Copy, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, c, titleIDs, "state IN ('present', 'missing')")
 }
 
-func movieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64, state string) ([]mediafiles.File, error) {
+func movieFileRecords(ctx context.Context, q database.Lister, c mediafiles.Copy, titleIDs []int64, state string) ([]mediafiles.File, error) {
 	return database.Select[mediafiles.File](ctx, q, "files", `id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
-		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND `+state)
+		JOIN versions v ON v.id = s.version_id AND v.`+c.Column()+` = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND `+state)
 }
 
 // SeasonCount is what the episodes of one season add up to.
@@ -137,19 +144,24 @@ type SeasonCount struct {
 }
 
 // SeasonCounts adds up the episodes of every season of the shows in titleIDs
-// in one grouped query. now tells aired from not yet aired.
-func SeasonCounts(ctx context.Context, q database.Lister, titleIDs []int64, now time.Time) ([]SeasonCount, error) {
+// in one grouped query, with the Files of that copy. now tells aired from not
+// yet aired.
+func SeasonCounts(ctx context.Context, q database.Lister, c mediafiles.Copy, titleIDs []int64, now time.Time) ([]SeasonCount, error) {
 	at := database.FormatTime(now)
+	kept := "i.keep_up_to_date = 1"
+	if c == mediafiles.FourKCopy {
+		kept = "(s.id IS NOT NULL AND " + mediafiles.SlotKeptSQL(kept) + ")"
+	}
 	rows, err := q.QueryContext(ctx, `SELECT i.title_id, COALESCE(json_extract(i.numbers, '$.season'), 0) AS sn, count(*),
-		sum(COALESCE(f.state = 'present', 0) OR (i.keep_up_to_date = 1 AND i.air_date IS NOT NULL AND i.air_date <= ?)),
+		sum(COALESCE(f.state = 'present', 0) OR (`+kept+` AND i.air_date IS NOT NULL AND i.air_date <= ?)),
 		COALESCE(sum(f.state = 'present'), 0),
 		-- A file that covers several episodes is one file: its size is added once, on its first slot.
 		COALESCE(sum(CASE WHEN f.state = 'present' AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN items i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND i2.dropped_at IS NULL) THEN f.size END), 0),
-		min(CASE WHEN i.keep_up_to_date = 1 AND i.air_date > ? THEN i.air_date END),
-		max(CASE WHEN i.keep_up_to_date = 1 AND i.air_date <= ? THEN i.air_date END),
+		min(CASE WHEN `+kept+` AND i.air_date > ? THEN i.air_date END),
+		max(CASE WHEN `+kept+` AND i.air_date <= ? THEN i.air_date END),
 		COALESCE(group_concat(DISTINCT f.release_group), ''), max(CASE WHEN i.air_date <= ? THEN i.air_date END), min(i.air_date)
 		FROM items i
-		LEFT JOIN versions v ON v.title_id = i.title_id AND v.is_main = 1
+		LEFT JOIN versions v ON v.title_id = i.title_id AND v.`+c.Column()+` = 1
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = v.id
 		LEFT JOIN files f ON f.id = s.file_id
 		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND i.title_id IN `+idTuple(titleIDs)+` GROUP BY i.title_id, sn`, at, at, at, at)
@@ -159,11 +171,11 @@ func SeasonCounts(ctx context.Context, q database.Lister, titleIDs []int64, now 
 	defer rows.Close()
 	var out []SeasonCount
 	for rows.Next() {
-		var c SeasonCount
-		if err := rows.Scan(&c.TitleID, &c.Season, &c.Total, &c.Wanted, &c.WithFile, &c.Size, &c.NextAiring, &c.PreviousAired, &c.ReleaseGroups, &c.LastAired, &c.FirstAired); err != nil {
+		var n SeasonCount
+		if err := rows.Scan(&n.TitleID, &n.Season, &n.Total, &n.Wanted, &n.WithFile, &n.Size, &n.NextAiring, &n.PreviousAired, &n.ReleaseGroups, &n.LastAired, &n.FirstAired); err != nil {
 			return nil, err
 		}
-		out = append(out, c)
+		out = append(out, n)
 	}
 	return out, rows.Err()
 }
@@ -205,6 +217,15 @@ func SlotItems(ctx context.Context, q database.Lister, slotIDs []int64) ([]SlotI
 const keptWhere = `(i.keep_up_to_date = 1 AND t.keep_up_to_date = 1
 	AND (i.part_id IS NULL OR EXISTS (SELECT 1 FROM parts p WHERE p.id = i.part_id AND p.keep_up_to_date = 1)))`
 
+// keptIn is keptWhere for one copy. The 4K copy can be left out of a title that
+// is kept, or want an episode the others don't, but never of a title that is off.
+func keptIn(c mediafiles.Copy) string {
+	if c == mediafiles.FourKCopy {
+		return mediafiles.FourKWantedSQL()
+	}
+	return keptWhere
+}
+
 // MissingSortColumns are the columns the missing list may sort on.
 var MissingSortColumns = map[string]bool{"i.air_date": true, "i.last_searched_at": true, "t.sort_name": true}
 
@@ -224,11 +245,11 @@ type MissingReader interface {
 	database.Querier
 }
 
-// MissingEpisodes pages the missing episodes. kept false gives the episodes
+// MissingEpisodes pages the episodes missing from that copy. kept false gives the episodes
 // that are not kept up to date instead. The sort column must be one of
 // MissingSortColumns; desc sorts from the biggest value; a page past the end
 // is empty.
-func MissingEpisodes(ctx context.Context, q MissingReader, kept bool, sortColumn string, desc bool, now time.Time, page, size int) (MissingPage, error) {
+func MissingEpisodes(ctx context.Context, q MissingReader, c mediafiles.Copy, kept bool, sortColumn string, desc bool, now time.Time, page, size int) (MissingPage, error) {
 	if !MissingSortColumns[sortColumn] {
 		return MissingPage{}, ErrMissingSort
 	}
@@ -236,11 +257,11 @@ func MissingEpisodes(ctx context.Context, q MissingReader, kept bool, sortColumn
 	if desc {
 		sqlDir = "DESC"
 	}
-	filter := keptWhere
+	filter := keptIn(c)
 	if !kept {
-		filter = "NOT " + keptWhere
+		filter = "NOT " + filter
 	}
-	from := `FROM items i JOIN titles t ON t.id = i.title_id JOIN versions v ON v.title_id = i.title_id AND v.is_main = 1
+	from := `FROM items i JOIN titles t ON t.id = i.title_id JOIN versions v ON v.title_id = i.title_id AND v.` + c.Column() + ` = 1
 		JOIN slots s ON s.item_id = i.id AND s.version_id = v.id
 		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND t.kind = 'show' AND t.state != 'removed' AND s.state != 'removed'
 		AND ` + mediafiles.NoFileSQL + ` AND i.air_date IS NOT NULL AND i.air_date <= ? AND ` + filter

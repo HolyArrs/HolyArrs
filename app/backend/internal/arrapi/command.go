@@ -74,6 +74,10 @@ func (h *handler) command(w http.ResponseWriter, r *http.Request) {
 		message(w, http.StatusInternalServerError, "Unknown command: "+in.Name+". This server answers "+strings.Join(names(h.side), ", "))
 		return
 	}
+	if h.which == mediafiles.FourKCopy && strings.HasSuffix(name, "Search") {
+		message(w, http.StatusMethodNotAllowed, fourKRefused)
+		return
+	}
 	ids, err := h.runCommand(r.Context(), name, in, actor(r))
 	if errors.Is(err, database.ErrNotFound) {
 		notFound(w)
@@ -87,7 +91,7 @@ func (h *handler) command(w http.ResponseWriter, r *http.Request) {
 	_ = json.Unmarshal(raw, &body)
 	body["name"] = name
 	rec := h.commandRecord(r.Context(), ids, name, body)
-	w.Header().Set("Location", "/"+h.side+"/api/v3/command/"+itoa(rec.ID))
+	w.Header().Set("Location", "/"+h.prefix()+"/api/v3/command/"+itoa(rec.ID))
 	writeJSON(w, http.StatusCreated, rec)
 }
 
@@ -342,6 +346,14 @@ func (h *handler) listCommands(w http.ResponseWriter, r *http.Request) {
 		if name == "" || seen[j.ID] {
 			continue
 		}
+		if j.Kind != jobs.KindSearchSlot { // slotMedia has sorted those out
+			if here, err := h.searchHere(ctx, j); err != nil {
+				internalError(w, err)
+				return
+			} else if !here {
+				continue
+			}
+		}
 		seen[j.ID] = true
 		body := map[string]any{"name": name}
 		if j.Kind == jobs.KindSearchSlot {
@@ -351,7 +363,7 @@ func (h *handler) listCommands(w http.ResponseWriter, r *http.Request) {
 				m, ok = media[j.Subject.ID]
 			}
 			if !ok {
-				continue // a Slot of the other side
+				continue // a Slot of the other side, or of another copy
 			}
 			if h.side == "radarr" {
 				body["movieIds"] = []int64{m.Title}
@@ -365,13 +377,17 @@ func (h *handler) listCommands(w http.ResponseWriter, r *http.Request) {
 }
 
 // slotMedia reads the item and Title behind each slot search Job's Slot,
-// for this side's Titles only.
+// for this side's Titles and this address's copy only.
 func (h *handler) slotMedia(ctx context.Context, js []domain.Job) (map[int64]mediafiles.SlotOwner, error) {
 	var ids []int64
 	for _, j := range js {
 		if j.Kind == jobs.KindSearchSlot && j.Subject != nil && j.Subject.Type == "slot" {
 			ids = append(ids, j.Subject.ID)
 		}
+	}
+	ids, err := h.slotsHere(ctx, ids)
+	if err != nil {
+		return nil, err
 	}
 	owners, err := mediafiles.SlotOwners(ctx, h.Store.Read(), ids)
 	if err != nil || len(owners) == 0 {
@@ -384,6 +400,29 @@ func (h *handler) slotMedia(ctx context.Context, js []domain.Job) (map[int64]med
 	kind := map[string]string{"sonarr": "show", "radarr": "movie"}[h.side]
 	maps.DeleteFunc(owners, func(_ int64, o mediafiles.SlotOwner) bool { return kinds[o.Title] != kind })
 	return owners, nil
+}
+
+// searchHere says whether this address tells of a Job. The 4K one leaves out
+// the searches for other copies, and those that do not name one.
+func (h *handler) searchHere(ctx context.Context, j domain.Job) (bool, error) {
+	if h.which == mediafiles.MainCopy {
+		return true, nil
+	}
+	switch j.Kind {
+	case jobs.KindSearchSlot:
+		if j.Subject == nil {
+			return false, nil
+		}
+		in, err := h.slotsHere(ctx, []int64{j.Subject.ID})
+		return len(in) > 0, err
+	case jobs.KindSearchSeason:
+		id, _ := j.Params["version_id"].(float64)
+		vs, err := database.Select[mediafiles.Version](ctx, h.Store.Read(), "versions", "id = ?", int64(id))
+		return h.side == "sonarr" && len(vs) == 1 && vs[0].FourK, err
+	case jobs.KindSearchMissing:
+		return false, nil
+	}
+	return true, nil
 }
 
 func (h *handler) getCommand(w http.ResponseWriter, r *http.Request) {
@@ -404,6 +443,13 @@ func (h *handler) getCommand(w http.ResponseWriter, r *http.Request) {
 	// private.
 	name := jobCommandName(j.Kind, h.side)
 	if name == "" {
+		notFound(w)
+		return
+	}
+	if here, err := h.searchHere(r.Context(), j); err != nil {
+		internalError(w, err)
+		return
+	} else if !here {
 		notFound(w)
 		return
 	}

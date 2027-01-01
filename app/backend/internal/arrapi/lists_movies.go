@@ -9,6 +9,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // The Radarr side's read-only lists that dashboards and phone apps poll:
@@ -38,7 +39,7 @@ func moviesInOrder(ms []movie, ids []int64) []movie {
 	return ms
 }
 
-// missingMovies pages the movies with no file in the main Version. As in
+// missingMovies pages the movies with no file in this address's copy. As in
 // Radarr, a movie that is not out yet is listed too. monitored defaults to
 // true and keeps the movies kept up to date; false gives the others. Paging
 // and sorting follow the same rules as the show list: no direction means
@@ -51,8 +52,11 @@ func (h *handler) missingMovies(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		sort = movieSorts["moviemetadata.sorttitle"]
 	}
+	if h.which == mediafiles.FourKCopy && sort[1] == "i.last_searched_at" {
+		sort = movieSorts["moviemetadata.sorttitle"] // the last search may have been for another copy
+	}
 	pg := pagingOf(r)
-	found, err := library.MissingMovies(ctx, h.Store.Read(), pg.kept, sort[1], !pg.asc, pg.page, pg.size)
+	found, err := library.MissingMovies(ctx, h.Store.Read(), h.which, pg.kept, sort[1], !pg.asc, pg.page, pg.size)
 	if err != nil {
 		internalError(w, err)
 		return
@@ -109,12 +113,16 @@ func (h *handler) calendarMovies(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	where := "id IN " + idList(ids)
-	if !queryBool(r, "unmonitored") {
+	kept := !queryBool(r, "unmonitored")
+	if kept && h.which == mediafiles.MainCopy {
 		where += " AND keep_up_to_date = 1"
 	}
 	if out, err = h.loadMovies(ctx, false, where); err != nil {
 		internalError(w, err)
 		return
+	}
+	if kept && h.which == mediafiles.FourKCopy {
+		out = slices.DeleteFunc(out, func(m movie) bool { return !m.Monitored })
 	}
 	// Radarr orders by cinema, then digital, then physical date.
 	slices.SortStableFunc(out, func(a, b movie) int {

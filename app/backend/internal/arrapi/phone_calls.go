@@ -187,7 +187,7 @@ func (h *handler) movieFile(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// movieFilesOf reads the main-Version files of the movies. Non-empty
+// movieFilesOf reads the files of the movies in this address's copy. Non-empty
 // fileIDs keeps only those files.
 func (h *handler) movieFilesOf(r *http.Request, movieIDs, fileIDs []int64) ([]mediaFile, error) {
 	out := []mediaFile{}
@@ -217,7 +217,7 @@ func (h *handler) cutoffUnmet(w http.ResponseWriter, r *http.Request) {
 	if h.side == "radarr" {
 		kind, key = "movie", "movieMetadata.sortTitle"
 	}
-	ids, err := mediafiles.BetterWanted(ctx, h.Store.Read(), kind, pg.kept)
+	ids, err := mediafiles.BetterWanted(ctx, h.Store.Read(), h.which, kind, pg.kept)
 	if err != nil {
 		internalError(w, err)
 		return

@@ -85,6 +85,7 @@ type handler struct {
 	Deps
 	side    string // sonarr, radarr or lidarr
 	version string
+	which   mediafiles.Copy // the copy of each title this address tells of
 }
 
 func (h *handler) now() time.Time {
@@ -95,9 +96,13 @@ func (h *handler) now() time.Time {
 }
 
 // Sonarr serves the Sonarr side. The outer mux hands it every request
-// under /sonarr/.
+// under /sonarr/, and those under /sonarr4k/ marked by fourKAddress.
 func Sonarr(d Deps) http.Handler {
-	h := &handler{Deps: d, side: "sonarr", version: SonarrVersion}
+	return eitherCopy(sonarrSide(d, mediafiles.MainCopy), sonarrSide(d, mediafiles.FourKCopy))
+}
+
+func sonarrSide(d Deps, which mediafiles.Copy) http.Handler {
+	h := &handler{Deps: d, side: "sonarr", version: SonarrVersion, which: which}
 	mux := http.NewServeMux()
 	h.common(mux)
 	mux.HandleFunc("GET /languageprofile", h.languageProfiles)
@@ -126,9 +131,13 @@ func Sonarr(d Deps) http.Handler {
 	return h.serve(mux)
 }
 
-// Radarr serves the Radarr side, under /radarr/.
+// Radarr serves the Radarr side, under /radarr/ and /radarr4k/.
 func Radarr(d Deps) http.Handler {
-	h := &handler{Deps: d, side: "radarr", version: RadarrVersion}
+	return eitherCopy(radarrSide(d, mediafiles.MainCopy), radarrSide(d, mediafiles.FourKCopy))
+}
+
+func radarrSide(d Deps, which mediafiles.Copy) http.Handler {
+	h := &handler{Deps: d, side: "radarr", version: RadarrVersion, which: which}
 	mux := http.NewServeMux()
 	h.common(mux)
 	mux.HandleFunc("GET /movie", h.listMovies)
@@ -278,6 +287,10 @@ func (h *handler) serve(mux *http.ServeMux) http.Handler {
 		if len(inner) > 1 {
 			inner = strings.TrimSuffix(inner, "/")
 		}
+		if !h.takes(r.Method, inner) {
+			message(w, http.StatusMethodNotAllowed, fourKRefused)
+			return
+		}
 		r2 := new(http.Request)
 		*r2 = *r
 		u := *r.URL
@@ -300,7 +313,9 @@ func (h *handler) apiVersion() string {
 // /radarr. Seerr keeps it as the base path from the status answer.
 // Location headers leave the URL base out, because the URL base layer
 // adds it to every Location on the way out.
-func (h *handler) base(ctx context.Context) string { return webserver.URLBaseFrom(ctx) + "/" + h.side }
+func (h *handler) base(ctx context.Context) string {
+	return webserver.URLBaseFrom(ctx) + "/" + h.prefix()
+}
 
 func actor(r *http.Request) domain.Actor { return webserver.Actor(r.Context()) }
 
@@ -399,6 +414,9 @@ func (h *handler) title(ctx context.Context, id int64, kind string) (mediafiles.
 	}
 	if t.Kind != kind || t.State == "removed" {
 		return t, database.ErrNotFound
+	}
+	if has, err := mediafiles.TitleHasCopy(ctx, h.Store.Read(), h.which, id); err != nil || !has {
+		return t, notFoundIfNil(err)
 	}
 	return t, nil
 }

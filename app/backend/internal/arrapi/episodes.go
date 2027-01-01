@@ -37,13 +37,14 @@ type episode struct {
 }
 
 // episodesWhere reads the episodes of Library shows that match where.
-// Each carries the file of its main Version.
+// Each carries the file of the copy this address tells of.
 func (h *handler) episodesWhere(ctx context.Context, where string, args ...any) ([]episode, error) {
 	return h.episodesOf(ctx, library.EpisodeFilter{Where: where, Args: args})
 }
 
 // episodesOf runs episodesWhere with a typed filter.
 func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]episode, error) {
+	f.Copy = h.which
 	its, err := library.EpisodeRows(ctx, h.Store.Read(), f)
 	if err != nil || len(its) == 0 {
 		return []episode{}, err
@@ -52,7 +53,11 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 	for i, it := range its {
 		ids[i] = it.ID
 	}
-	files, err := library.MainFileOfItems(ctx, h.Store.Read(), ids)
+	files, err := library.FileOfItems(ctx, h.Store.Read(), h.which, ids)
+	if err != nil {
+		return nil, err
+	}
+	kept, err := h.keptHere(ctx, false, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -67,7 +72,7 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 	out := make([]episode, 0, len(its))
 	for _, it := range its {
 		e := episode{ID: it.ID, SeriesID: it.TitleID, TvdbID: sourceID(it.SourceIDs, "tvdb"), EpisodeFileID: files[it.ID],
-			AirDateUtc: utcPtr(it.AirDate), Monitored: it.KeepUpToDate, AbsoluteEpisodeNumber: it.Numbers.Absolute}
+			AirDateUtc: utcPtr(it.AirDate), Monitored: kept(it.ID, it.KeepUpToDate), AbsoluteEpisodeNumber: it.Numbers.Absolute}
 		e.HasFile = e.EpisodeFileID > 0
 		if it.Numbers.Season != nil {
 			e.SeasonNumber = *it.Numbers.Season
@@ -84,7 +89,9 @@ func (h *handler) episodesOf(ctx context.Context, f library.EpisodeFilter) ([]ep
 		if it.Runtime != nil {
 			e.Runtime = *it.Runtime
 		}
-		e.LastSearchTime = utcPtr(it.LastSearchedAt)
+		if h.which == mediafiles.MainCopy {
+			e.LastSearchTime = utcPtr(it.LastSearchedAt) // kept per episode, whichever copy it was for
+		}
 		out = append(out, e)
 	}
 	markFinales(out, h.now(), func(id int64) bool { return ended[id] })
@@ -144,7 +151,7 @@ func (h *handler) listEpisodes(w http.ResponseWriter, r *http.Request) {
 	ids := idsParam(r, "episodeIds")
 	if fid := atoi64(query(r, "episodeFileId")); fid > 0 {
 		// The episodes a file holds, as episodeFileId on each episode names it.
-		held, err := library.ItemsOfMainFile(ctx, h.Store.Read(), fid)
+		held, err := library.ItemsOfFile(ctx, h.Store.Read(), h.which, fid)
 		if err != nil {
 			internalError(w, err)
 			return

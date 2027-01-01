@@ -7,20 +7,25 @@ import (
 )
 
 // BetterWanted lists the episodes (kind "show", item ids) or movies (kind
-// "movie", title ids) whose main-Version Slot holds a file a better copy
-// is still wanted for, of titles kept up to date or not as kept says.
-func BetterWanted(ctx context.Context, db *sql.DB, kind string, kept bool) ([]int64, error) {
+// "movie", title ids) whose Slot in that copy of the title holds a file a
+// better copy is still wanted for, of titles kept up to date or not as kept says;
+// for the 4K copy, of Slots that are wanted or not.
+func BetterWanted(ctx context.Context, db *sql.DB, c Copy, kind string, kept bool) ([]int64, error) {
 	col, order := "i.id", "t.sort_name, json_extract(i.numbers, '$.season'), json_extract(i.numbers, '$.episode'), i.id"
 	if kind == "movie" {
 		col, order = "t.id", "t.sort_name, t.id"
+	}
+	isKept := "t.keep_up_to_date"
+	if c == FourKCopy {
+		isKept = FourKWantedSQL()
 	}
 	keep := 0
 	if kept {
 		keep = 1
 	}
-	return int64s(db.QueryContext(ctx, `SELECT `+col+` FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1
+	return int64s(db.QueryContext(ctx, `SELECT `+col+` FROM slots s JOIN versions v ON v.id = s.version_id AND v.`+c.Column()+` = 1
 		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-		WHERE s.state = 'better_wanted' AND t.kind = ? AND t.state != 'removed' AND t.keep_up_to_date = ?
+		WHERE s.state = 'better_wanted' AND t.kind = ? AND t.state != 'removed' AND `+isKept+` = ?
 		GROUP BY `+col+` ORDER BY `+order, kind, keep))
 }
 

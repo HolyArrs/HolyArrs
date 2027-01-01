@@ -112,24 +112,24 @@ func TestStoreEpisodeLists(t *testing.T) {
 	allSlots := []int64{e("S01E01").Slot, e("S01E02").Slot, e("S02E01").Slot, e("S02E02").Slot}
 
 	// Missing: aired, no File, newest first; the future episode and the one with a File stay out.
-	p, err := MissingEpisodes(ctx, db, true, "i.air_date", true, now, 1, 50)
+	p, err := MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 1, 50)
 	if err != nil || p.Total != 2 || !slices.Equal(p.IDs, []int64{e("S02E01").Item, e("S01E02").Item}) {
 		t.Fatalf("missing desc %+v %v", p, err)
 	}
-	p, _ = MissingEpisodes(ctx, db, true, "i.air_date", false, now, 1, 50)
+	p, _ = MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", false, now, 1, 50)
 	if !slices.Equal(p.IDs, []int64{e("S01E02").Item, e("S02E01").Item}) {
 		t.Fatalf("missing asc %+v", p)
 	}
 	// Paging: one per page; a page past the end is empty with the total kept.
-	p, _ = MissingEpisodes(ctx, db, true, "i.air_date", true, now, 2, 1)
+	p, _ = MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 2, 1)
 	if p.Total != 2 || !slices.Equal(p.IDs, []int64{e("S01E02").Item}) {
 		t.Fatalf("page 2 %+v", p)
 	}
-	p, err = MissingEpisodes(ctx, db, true, "i.air_date", true, now, 99, 1)
+	p, err = MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 99, 1)
 	if err != nil || p.Total != 2 || len(p.IDs) != 0 {
 		t.Fatalf("page past the end %+v %v", p, err)
 	}
-	if _, err := MissingEpisodes(ctx, db, true, "i.id; DROP TABLE items", true, now, 1, 50); !errors.Is(err, ErrMissingSort) {
+	if _, err := MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.id; DROP TABLE items", true, now, 1, 50); !errors.Is(err, ErrMissingSort) {
 		t.Fatalf("unlisted sort column: %v", err)
 	}
 	// Not kept: switching one episode off moves it to the other list.
@@ -139,15 +139,15 @@ func TestStoreEpisodeLists(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if p, _ = MissingEpisodes(ctx, db, true, "i.air_date", true, now, 1, 50); p.Total != 1 {
+	if p, _ = MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 1, 50); p.Total != 1 {
 		t.Fatalf("kept after one switched off %+v", p)
 	}
-	if p, _ = MissingEpisodes(ctx, db, false, "i.air_date", true, now, 1, 50); p.Total != 1 || p.IDs[0] != e("S01E02").Item {
+	if p, _ = MissingEpisodes(ctx, db, mediafiles.MainCopy, false, "i.air_date", true, now, 1, 50); p.Total != 1 || p.IDs[0] != e("S01E02").Item {
 		t.Fatalf("not kept %+v", p)
 	}
 
 	// Season counts.
-	cs, err := SeasonCounts(ctx, db, []int64{sh.Title}, now)
+	cs, err := SeasonCounts(ctx, db, mediafiles.MainCopy, []int64{sh.Title}, now)
 	if err != nil || len(cs) != 2 {
 		t.Fatalf("season counts %+v %v", cs, err)
 	}
@@ -161,7 +161,7 @@ func TestStoreEpisodeLists(t *testing.T) {
 	if c := by[2]; c.Total != 2 || c.WithFile != 0 || c.Wanted != 1 || c.NextAiring == nil || c.PreviousAired == nil {
 		t.Fatalf("season 2 %+v", c)
 	}
-	if cs, err := SeasonCounts(ctx, db, nil, now); err != nil || len(cs) != 0 {
+	if cs, err := SeasonCounts(ctx, db, mediafiles.MainCopy, nil, now); err != nil || len(cs) != 0 {
 		t.Fatalf("no titles %+v %v", cs, err)
 	}
 
@@ -187,11 +187,11 @@ func TestStoreEpisodeLists(t *testing.T) {
 	}
 
 	// Main files: only the episode with a File.
-	mf, err := MainFileOfItems(ctx, db, allItems)
+	mf, err := FileOfItems(ctx, db, mediafiles.MainCopy, allItems)
 	if err != nil || len(mf) != 1 || mf[e("S01E01").Item] != sh.FileID {
 		t.Fatalf("main files %v %v", mf, err)
 	}
-	if mf, err := MainFileOfItems(ctx, db, nil); err != nil || len(mf) != 0 {
+	if mf, err := FileOfItems(ctx, db, mediafiles.MainCopy, nil); err != nil || len(mf) != 0 {
 		t.Fatalf("empty items %v %v", mf, err)
 	}
 
@@ -207,7 +207,7 @@ func TestStoreEpisodeLists(t *testing.T) {
 	}
 	look := func() (missing int, queueHas bool, calendar string) {
 		t.Helper()
-		p, err := MissingEpisodes(ctx, db, true, "i.air_date", true, now, 1, 50)
+		p, err := MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 1, 50)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -237,7 +237,7 @@ func TestStoreEpisodeLists(t *testing.T) {
 		t.Fatalf("file there: %v %q", has, cal)
 	}
 	mark("missing")
-	if mf, err := MainFileOfItems(ctx, db, allItems); err != nil || len(mf) != 0 {
+	if mf, err := FileOfItems(ctx, db, mediafiles.MainCopy, allItems); err != nil || len(mf) != 0 {
 		t.Fatalf("gone file still listed: %v %v", mf, err)
 	}
 	if n, has, cal := look(); n != had+1 || has || cal != "wanted" {
@@ -270,7 +270,7 @@ func TestStoreEpisodeLists(t *testing.T) {
 	if items, _ := SlotItems(ctx, db, allSlots); len(items) != 0 {
 		t.Fatalf("removed show still has slot items %v", items)
 	}
-	if p, _ := MissingEpisodes(ctx, db, true, "i.air_date", true, now, 1, 50); p.Total != 0 {
+	if p, _ := MissingEpisodes(ctx, db, mediafiles.MainCopy, true, "i.air_date", true, now, 1, 50); p.Total != 0 {
 		t.Fatalf("removed show still missing %+v", p)
 	}
 }
@@ -291,7 +291,7 @@ func TestStoreMovieLists(t *testing.T) {
 	if slots, err := MovieSearchSlots(ctx, db, nil); err != nil || len(slots) != 0 {
 		t.Fatalf("empty ids %v %v", slots, err)
 	}
-	if fs, err := MovieMainFiles(ctx, db, []int64{id}); err != nil || len(fs) != 0 {
+	if fs, err := MovieFiles(ctx, db, mediafiles.MainCopy, []int64{id}); err != nil || len(fs) != 0 {
 		t.Fatalf("files before any File %v %v", fs, err)
 	}
 	var fid int64
@@ -308,12 +308,12 @@ func TestStoreMovieLists(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if fs, err := MovieMainFiles(ctx, db, []int64{id}); err != nil || len(fs) != 1 || fs[0].ID != fid {
+	if fs, err := MovieFiles(ctx, db, mediafiles.MainCopy, []int64{id}); err != nil || len(fs) != 1 || fs[0].ID != fid {
 		t.Fatalf("movie files %v %v", fs, err)
 	}
 	missing := func() int {
 		t.Helper()
-		p, err := MissingMovies(ctx, db, true, "t.sort_name", false, 1, 50)
+		p, err := MissingMovies(ctx, db, mediafiles.MainCopy, true, "t.sort_name", false, 1, 50)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -331,7 +331,7 @@ func TestStoreMovieLists(t *testing.T) {
 	if n := missing(); n != 1 {
 		t.Fatalf("%d missing with the file gone, want 1", n)
 	}
-	if fs, err := MovieMainFiles(ctx, db, nil); err != nil || len(fs) != 0 {
+	if fs, err := MovieFiles(ctx, db, mediafiles.MainCopy, nil); err != nil || len(fs) != 0 {
 		t.Fatalf("empty ids %v %v", fs, err)
 	}
 }

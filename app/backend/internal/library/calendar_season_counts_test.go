@@ -187,7 +187,7 @@ func TestAddSeasonCountsMixedOrderAndMainVersion(t *testing.T) {
 	}
 
 	// Radarr/Sonarr API counts: SeasonCounts follows the same rule.
-	counts, err := SeasonCounts(ctx, s.Read(), []int64{stdID}, time.Now())
+	counts, err := SeasonCounts(ctx, s.Read(), mediafiles.MainCopy, []int64{stdID}, time.Now())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -253,7 +253,7 @@ func TestSeasonCountsSharedFileOnce(t *testing.T) {
 
 	check := func(wantWith int) {
 		t.Helper()
-		counts, err := SeasonCounts(ctx, s.Read(), []int64{show}, time.Now())
+		counts, err := SeasonCounts(ctx, s.Read(), mediafiles.MainCopy, []int64{show}, time.Now())
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -268,7 +268,7 @@ func TestSeasonCountsSharedFileOnce(t *testing.T) {
 	movie, mv := title("movie", "Movie")
 	gone := file(mv, "movie.mkv", "missing")
 	slot(item(movie, "movie", `{}`), mv, gone)
-	fs, err := MovieMainFiles(ctx, s.Read(), []int64{movie})
+	fs, err := MovieFiles(ctx, s.Read(), mediafiles.MainCopy, []int64{movie})
 	if err != nil {
 		t.Fatal(err)
 	}

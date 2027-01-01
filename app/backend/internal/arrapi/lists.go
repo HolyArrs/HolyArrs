@@ -36,7 +36,7 @@ func (h *handler) include(ctx context.Context, r *http.Request, eps []episode) e
 	return nil
 }
 
-// withFiles puts each episode's main-Version file on it. An episode with
+// withFiles puts the file of this address's copy on each episode. An episode with
 // none gets no file.
 func (h *handler) withFiles(ctx context.Context, eps []episode) error {
 	var ids []int64
@@ -170,8 +170,8 @@ func pagingOf(r *http.Request) paging {
 	return p
 }
 
-// missingEpisodes pages the aired episodes with no file in the main
-// Version. monitored defaults to true and keeps the episodes kept up to
+// missingEpisodes pages the aired episodes with no file in this address's
+// copy. monitored defaults to true and keeps the episodes kept up to
 // date with their season and show. false gives the others. Sorting
 // follows the old apps' paging rules. No direction means descending, and
 // only "default" uses the endpoint's own ascending order. An unknown key
@@ -183,9 +183,12 @@ func (h *handler) missingEpisodes(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		sort = missingSorts["episodes.airdateutc"]
 	}
+	if h.which == mediafiles.FourKCopy && sort[1] == "i.last_searched_at" {
+		sort = missingSorts["episodes.airdateutc"] // the last search may have been for another copy
+	}
 	pg := pagingOf(r)
 	asc, word, size, page, kept := pg.asc, pg.word, pg.size, pg.page, pg.kept
-	found, err := library.MissingEpisodes(ctx, h.Store.Read(), kept, sort[1], !asc, h.now(), page, size)
+	found, err := library.MissingEpisodes(ctx, h.Store.Read(), h.which, kept, sort[1], !asc, h.now(), page, size)
 	if err != nil {
 		internalError(w, err)
 		return
@@ -257,8 +260,12 @@ func (h *handler) calendarEpisodes(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, out)
 		return
 	}
-	f := library.EpisodeFilter{Where: "id IN " + idList(ids), KeptShows: !queryBool(r, "unmonitored")}
+	kept := !queryBool(r, "unmonitored")
+	f := library.EpisodeFilter{Where: "id IN " + idList(ids), KeptShows: kept}
 	if out, err = h.episodesOf(ctx, f); err == nil {
+		if kept && h.which == mediafiles.FourKCopy {
+			out = slices.DeleteFunc(out, func(e episode) bool { return !e.Monitored })
+		}
 		out = inOrder(out, ids)
 		err = h.include(ctx, r, out)
 	}

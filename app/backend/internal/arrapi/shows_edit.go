@@ -226,7 +226,7 @@ func (h *handler) putSeriesOne(ctx context.Context, t mediafiles.Title, in serie
 			c.SeasonFolders = &v
 		}
 	}
-	mains, err := h.mainVersions(ctx, []int64{t.ID})
+	mains, err := h.versionsHere(ctx, []int64{t.ID})
 	if err != nil {
 		return nil, err
 	}
