@@ -140,6 +140,10 @@ func checkName(ctx context.Context, cfg Config, host string) (net.IP, error) {
 		}
 		got, err := look(ctx, host)
 		if err != nil || len(got) == 0 {
+			if de := (*net.DNSError)(nil); errors.As(err, &de) && !de.IsNotFound {
+				// Not a refusal of the address: the name server did not say.
+				return nil, fmt.Errorf("the Source name could not be looked up here, so its address cannot be checked: %w", err)
+			}
 			return nil, fmt.Errorf("%w: the Source name could not be looked up here, so its address cannot be checked", outbound.ErrAddressRefused)
 		}
 		ips = got
@@ -184,16 +188,32 @@ var errOverTLS = errors.New("connected over https")
 // send is sendOnce, and marks a failure after a TLS connection: whatever went
 // wrong then, the address does speak https.
 func (c *Client) send(ctx context.Context, method, raw string, payload []byte, head http.Header) ([]byte, error) {
-	var secure atomic.Bool
+	var secure, connected atomic.Bool
 	body, err := c.sendOnce(httptrace.WithClientTrace(ctx, &httptrace.ClientTrace{GotConn: func(i httptrace.GotConnInfo) {
 		if _, ok := i.Conn.(*tls.Conn); ok {
 			secure.Store(true)
 		}
+		connected.Store(true)
 	}}), method, raw, payload, head)
+	// A plugin's own transport reports no connection either way.
+	if _, plugin := pluginSource(c.cfg.URL); !plugin && !connected.Load() {
+		if se := (*Error)(nil); errors.As(err, &se) && se.Kind == KindDown && se.cause != nil {
+			se.cause = errors.Join(se.cause, errUnreached)
+		}
+	}
 	if se := (*Error)(nil); secure.Load() && errors.As(err, &se) {
 		se.cause = errors.Join(se.cause, errOverTLS)
 	}
 	return body, err
+}
+
+// breakerTarget is what the circuit breaker counts a Source's failures by.
+func breakerTarget(cfg Config) outbound.Target {
+	identity := []string{cfg.URL, cfg.APIKey}
+	if cfg.Proxy != nil {
+		identity = append(identity, cfg.Proxy.String())
+	}
+	return outbound.Target{Kind: "source", Identity: identity}
 }
 
 var (

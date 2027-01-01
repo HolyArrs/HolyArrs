@@ -39,8 +39,10 @@ func (s *Searcher) RetryStartup(ctx context.Context) error {
 	if !s.on() || time.Since(startedAt) > startupGrace+2*time.Minute {
 		return nil
 	}
+	// One that is down does not sit out a long wait saved before the restart.
 	srcs, err := database.Select[domain.Source](ctx, s.Store.Read(), "sources",
-		"(state = 'enabled' OR (state = 'paused' AND paused_until <= ?)) ORDER BY priority, id", database.FormatTime(time.Now().UTC()))
+		"(state = 'enabled' OR (state = 'paused' AND (paused_until <= ? OR pause_reason = ? AND paused_until > ?))) ORDER BY priority, id",
+		database.FormatTime(time.Now().UTC()), KindDown, database.FormatTime(time.Now().UTC().Add(Backoff(unreachedMost))))
 	if err != nil {
 		return err
 	}
