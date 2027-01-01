@@ -31,8 +31,9 @@ const unreachedMost = 4
 // errUnreached marks a call that never got a connection: no network, a name
 // that could not be looked up, a refused or unanswered connection, also one
 // cut off by the time limit. That is as often this side (a network or VPN that
-// is down, Prowlarr restarting) as the site. A Source that answered, or was
-// too slow to, is not marked.
+// is down, Prowlarr restarting) as the site. A Source that answered, was too
+// slow to, or broke off a connection is not marked, nor is one behind a proxy
+// that answered.
 var errUnreached = errors.New("no connection was made")
 
 func unreached(err error) bool { return errors.Is(err, errUnreached) }

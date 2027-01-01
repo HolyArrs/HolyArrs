@@ -194,9 +194,16 @@ func (c *Client) send(ctx context.Context, method, raw string, payload []byte, h
 			secure.Store(true)
 		}
 		connected.Store(true)
+	}, ConnectDone: func(network, _ string, err error) {
+		// Also one that failed later, such as in TLS or at a proxy. Only tcp:
+		// asking a name server is a udp connection.
+		if err == nil && strings.HasPrefix(network, "tcp") {
+			connected.Store(true)
+		}
 	}}), method, raw, payload, head)
-	// A plugin's own transport reports no connection either way.
-	if _, plugin := pluginSource(c.cfg.URL); !plugin && !connected.Load() {
+	// A plugin's own transport reports no connection either way, and a call
+	// HolyArrs held back itself never tried to make one.
+	if _, plugin := pluginSource(c.cfg.URL); !plugin && !connected.Load() && !errors.Is(err, outbound.ErrSuppressed) {
 		if se := (*Error)(nil); errors.As(err, &se) && se.Kind == KindDown && se.cause != nil {
 			se.cause = errors.Join(se.cause, errUnreached)
 		}
@@ -205,15 +212,6 @@ func (c *Client) send(ctx context.Context, method, raw string, payload []byte, h
 		se.cause = errors.Join(se.cause, errOverTLS)
 	}
 	return body, err
-}
-
-// breakerTarget is what the circuit breaker counts a Source's failures by.
-func breakerTarget(cfg Config) outbound.Target {
-	identity := []string{cfg.URL, cfg.APIKey}
-	if cfg.Proxy != nil {
-		identity = append(identity, cfg.Proxy.String())
-	}
-	return outbound.Target{Kind: "source", Identity: identity}
 }
 
 var (

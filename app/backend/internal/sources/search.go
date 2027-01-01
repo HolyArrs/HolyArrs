@@ -708,15 +708,13 @@ func (s *Searcher) pauseQuietly(ctx context.Context, src domain.Source, cause er
 	if errors.As(cause, &se) {
 		kind, wait, detail = se.Kind, se.RetryAfter, se.Detail
 	}
-	// A call HolyArrs held back itself, right after others to the same
-	// address failed, says nothing new about the Source.
-	if NoCard(cause) || errors.Is(cause, outbound.ErrSuppressed) {
+	if NoCard(cause) {
 		return kind, detail, 0, time.Time{}, false
 	}
 	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var err error
 		n, until, paused, err = pauseSourceTx(tx, ctx, src.ID, kind, detail, wait, cause)
-		if err == nil && paused {
+		if err == nil && paused && !errors.Is(cause, outbound.ErrSuppressed) {
 			err = setCauseTx(tx, ctx, src.ID, string(CauseOf(cause)))
 		}
 		return err

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -26,7 +27,7 @@ func refusedAddr(t *testing.T) string {
 }
 
 // Try now pressed again and again while the address is down: it stays paused,
-// and says why from a real call (#3737).
+// and still says why, also when HolyArrs holds the call back (#3737).
 func TestTryNowWhileDownStaysPaused(t *testing.T) {
 	outbound.Reset()
 	f := seed(t, "http://"+refusedAddr(t))
@@ -41,7 +42,7 @@ func TestTryNowWhileDownStaysPaused(t *testing.T) {
 		if err := database.Get(t.Context(), f.s.Read(), "sources", f.srcID, &src); err != nil {
 			t.Fatal(err)
 		}
-		if src.State != "paused" || src.Extra["cause"] == "" {
+		if src.State != "paused" || src.Extra["cause"] != "refused" {
 			t.Fatalf("press %d: state %s, cause %q", i, src.State, src.Extra["cause"])
 		}
 	}
@@ -80,27 +81,71 @@ func TestUnreachedNameServerWithProxy(t *testing.T) {
 	}
 }
 
-// A long wait saved before a restart is tried once right after it (#3737).
-func TestOldLongWaitTriedAtStart(t *testing.T) {
-	keep := startedAt
-	t.Cleanup(func() { startedAt = keep })
+// What answered, or broke off after connecting, is no outage: a proxy that
+// refuses, a certificate nobody trusts (#3737).
+func TestUnreachedIsNotAnAnswer(t *testing.T) {
 	outbound.Reset()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		http.Error(w, "down", http.StatusBadGateway)
-	}))
+	for _, code := range []int{http.StatusForbidden, http.StatusProxyAuthRequired, http.StatusBadGateway} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(code) }))
+		defer srv.Close()
+		proxy, _ := url.Parse(srv.URL)
+		_, err := New(Config{URL: "http://127.0.0.1:1/api", Format: "torznab", Protocol: "torrent", AllowLocal: true, Proxy: proxy, ProxyAllowLocal: true}).Test(t.Context())
+		if err == nil || unreached(err) {
+			t.Errorf("proxy answered %d: %v", code, err)
+		}
+	}
+	srv := httptest.NewTLSServer(http.NotFoundHandler())
 	defer srv.Close()
-	f := seed(t, srv.URL)
-	exec(t, f, `UPDATE sources SET state = 'paused', pause_reason = 'down', paused_until = ?, extra = json_set(extra, '$.failures', '9')`,
-		database.FormatTime(time.Now().Add(5*time.Hour)))
-	startedAt = time.Now()
-	if err := (&Searcher{Store: f.s}).RetryStartup(t.Context()); err != nil {
-		t.Fatal(err)
+	_, err := New(Config{URL: srv.URL, Format: "torznab", Protocol: "torrent", AllowLocal: true}).Test(t.Context())
+	if err == nil || unreached(err) {
+		t.Errorf("untrusted certificate: %v", err)
 	}
-	var src domain.Source
-	if err := database.Get(t.Context(), f.s.Read(), "sources", f.srcID, &src); err != nil {
-		t.Fatal(err)
+}
+
+// Long after the start, without a feed check: a Source no connection could be
+// made to is tried as soon as its wait is over and works again. One that
+// answers with errors is not asked (#3737).
+func TestOutageEndsWithoutFeedCheck(t *testing.T) {
+	outbound.Reset()
+	addr := refusedAddr(t)
+	f := seed(t, "http://"+addr)
+	failAtOnce(t, f)
+	s := &Searcher{Store: f.s}
+	var calls atomic.Int32
+	status := http.StatusBadGateway
+	srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		calls.Add(1)
+		w.WriteHeader(status)
+		_, _ = w.Write([]byte(`<caps><searching><search available="yes" supportedParams="q"/></searching></caps>`))
+	}))
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		t.Skipf("the port was taken meanwhile: %v", err)
 	}
-	if left := time.Until(*src.PausedUntil); left > Backoff(1) {
-		t.Fatalf("still waits %s", left.Round(time.Second))
+	_ = srv.Listener.Close()
+	srv.Listener = ln
+	srv.Start()
+	defer srv.Close()
+	look := func(over bool, wantCalls int32, wantState string) {
+		t.Helper()
+		if over {
+			exec(t, f, `UPDATE sources SET paused_until = ?`, database.FormatTime(time.Now().Add(-time.Second)))
+		}
+		if err := s.RetryStartup(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+		var src domain.Source
+		if err := database.Get(t.Context(), f.s.Read(), "sources", f.srcID, &src); err != nil {
+			t.Fatal(err)
+		}
+		if calls.Load() != wantCalls || src.State != wantState {
+			t.Fatalf("%d calls, want %d; state %s, want %s", calls.Load(), wantCalls, src.State, wantState)
+		}
 	}
+	look(false, 0, "paused") // the wait is not over
+	look(true, 1, "paused")  // it answers now, with an error
+	look(true, 1, "paused")  // so it is left to the feed check, as before
+	status = http.StatusOK
+	exec(t, f, `UPDATE sources SET extra = json_set(extra, '$.unreached', '1')`)
+	look(true, 2, "enabled")
 }

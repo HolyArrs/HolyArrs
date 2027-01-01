@@ -10,7 +10,6 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
@@ -326,8 +325,6 @@ func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.
 		return
 	}
 	cfg.Timeout = 20 * time.Second
-	// A person's own test really asks, also right after other failed tries.
-	outbound.Clear(breakerTarget(cfg))
 	ctx, cancel := context.WithTimeout(r.Context(), 30*time.Second)
 	defer cancel()
 	start := time.Now()
