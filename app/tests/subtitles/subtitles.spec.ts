@@ -499,18 +499,20 @@ async function oneShow(browser: Browser) {
 	return p;
 }
 
-test('Missing subtitles: the other kind drops the chosen title also after a language hid its rows', async ({ browser }) => {
-	const p = await oneShow(browser);
-	await p.goto('/library/missing-subtitles?title=902');
-	await expect(p.getByTestId('missing-subtitle')).toHaveCount(1);
-	const listRead = p.waitForResponse((r) => r.url().includes('titles_only=1'));
-	await p.getByLabel('Language').selectOption('en');
-	await listRead;
-	await expect(p.getByTestId('missing-subtitle')).toHaveCount(0);
-	await p.getByLabel('Kind').selectOption('movie');
-	await expect(p).not.toHaveURL(/title=/);
-	await p.context().close();
-});
+// The page had the title's row, so the clearing does not wait for the title list.
+for (const list of ['is slow', 'failed']) {
+	test(`Missing subtitles: the other kind drops the chosen title after a language hid its rows, while the title list ${list}`, async ({ browser }) => {
+		const p = await oneShow(browser);
+		await p.route(/titles_only=1/, (route) => (list === 'failed' ? route.fulfill({ status: 500, json: { error: 'down' } }) : undefined));
+		await p.goto('/library/missing-subtitles?title=902');
+		await expect(p.getByTestId('missing-subtitle')).toHaveCount(1);
+		await p.getByLabel('Language').selectOption('en');
+		await expect(p.getByTestId('missing-subtitle')).toHaveCount(0);
+		await p.getByLabel('Kind').selectOption('movie');
+		await expect(p).not.toHaveURL(/title=/);
+		await p.context().close();
+	});
+}
 
 test('Missing subtitles: the other kind drops the chosen title on a page opened with a language that hides it', async ({ browser }) => {
 	const p = await oneShow(browser);

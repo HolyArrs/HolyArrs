@@ -48,6 +48,8 @@
 				'/subtitles/missing?' + missingQuery({ language, kind, title }, limit, offset) + '&titles=0'
 			);
 			rows = r.missing;
+			const named = r.missing.find((x) => x.title_id === title);
+			if (named) seen = named;
 			total = r.total;
 			error = '';
 		} catch (e) {
@@ -72,9 +74,11 @@
 		void load();
 	}
 
-	// A chosen title of the other kind would leave the page empty. With none of its rows on screen, the title box knows its kind.
+	// A chosen title of the other kind would leave the page empty. Its last row is kept for when a filter hides them all;
+	// on a page that never had one, the title box knows the kind.
+	let seen: MissingRow | undefined;
 	function pickKind() {
-		const chosen = rows.find((r) => r.title_id === title)?.kind;
+		const chosen = rows.find((r) => r.title_id === title)?.kind ?? (seen?.title_id === title ? seen.kind : undefined);
 		if (kind && (chosen ? chosen !== kind : titleFilter?.otherKind(kind))) title = 0;
 		filter();
 	}
