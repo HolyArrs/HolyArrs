@@ -109,7 +109,7 @@ A show kept in HD and 4K is searched once per Version, each with its own Quality
 
 On **Downloads**, click **Held files** next to the speeds (on a phone, open the **⋯** menu, then **Held files**). **Turned down** is the tab next to **Held**. Each row names the show and episode, like "Copper Valley S01E02".
 
-- **Stop holding** sends the episode back to looking.
+- **Stop holding** sends the episode back to looking. An episode whose file is already good enough goes back to resting in your library instead.
 - **Take off** allows a turned-down release again.
 
 ## If it does not work

@@ -76,7 +76,7 @@ Press **Turn down** on a release so HolyArrs never picks it for this movie. You 
 
 On **Downloads**, click **Held files** next to the speeds (on a phone, open the **⋯** menu, then **Held files**). **Turned down** is the tab next to **Held**.
 
-- **Held** lists picked releases waiting out the wait in their Quality Rules. A better release found meanwhile takes the place. **Stop holding** sends the movie back to looking.
+- **Held** lists picked releases waiting out the wait in their Quality Rules. A better release found meanwhile takes the place. **Stop holding** sends the movie back to looking. A movie whose file is already good enough goes back to resting in your library instead.
 - **Turned down** lists releases never picked again for that movie, with the reason. Take one off the list to allow it again.
 
 Both lists have **Clear all**, which asks first.
