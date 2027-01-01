@@ -89,7 +89,9 @@ If the card shows an error, saving a change tests the server again. HolyArrs doe
 
 ### Address for browsers
 
-Jellyfin, Emby and Silo only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**, **Open in Silo**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. Leave it empty for no button. Plex has no button.
+Jellyfin, Emby and Silo only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**, **Open in Silo**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. When it is empty, the button uses the address HolyArrs connects to, if other devices can open that one too; a short name like `http://jellyfin:8096` gives no button. Plex always has its button and needs no address.
+
+The link fits the version of Jellyfin the server runs, from 10.6 on. After you update Jellyfin, it can take up to ten minutes for the button to use the new link.
 
 ### Plex labels
 

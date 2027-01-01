@@ -167,7 +167,7 @@ func TestSiloWatchLinks(t *testing.T) {
 			t.Fatalf("title %d: %+v %v, want %s", id, got, err, want)
 		}
 	}
-	if u := watchURL(domain.MediaServer{Kind: "silo", WebURL: "http://10.0.0.2:8090"}, "a b/c", ""); u != "http://10.0.0.2:8090/item/a%20b%2Fc" {
+	if u := watchURL(domain.MediaServer{Kind: "silo", WebURL: "http://10.0.0.2:8090"}, "a b/c", webInfo{}); u != "http://10.0.0.2:8090/item/a%20b%2Fc" {
 		t.Fatalf("escaped link %s", u)
 	}
 }

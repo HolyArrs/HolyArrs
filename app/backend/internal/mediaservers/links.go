@@ -33,12 +33,18 @@ var (
 	indexRetry = 30 * time.Second
 )
 
+// webInfo is what a link needs to know about the server itself: its own id
+// and, on Jellyfin and Emby, its version.
+type webInfo struct {
+	id, version string
+}
+
 // itemIndex is one server's movies or series by id (tmdb:1, tvdb:2,
-// imdb:tt3), with the server's own id and when they were read.
+// imdb:tt3), with the server's own details and when they were read.
 type itemIndex struct {
-	items    map[string]string
-	serverID string
-	at       time.Time
+	items map[string]string
+	web   webInfo
+	at    time.Time
 }
 
 // watchCache keeps the lists per server and title kind, so opening a title
@@ -104,7 +110,7 @@ func (l *Linker) WatchLinks(ctx context.Context, titleID int64) ([]WatchLink, er
 		if m.TokenSecretID == nil || (m.Kind != "plex" && m.WebURL == "") || (m.Kind != "plex" && m.Kind != "jellyfin" && m.Kind != "emby" && m.Kind != "silo") {
 			continue
 		}
-		item, sid, err := l.findItem(ctx, m, t.Kind, ids)
+		item, web, err := l.findItem(ctx, m, t.Kind, ids)
 		if err != nil {
 			if ctx.Err() != nil {
 				return nil, ctx.Err()
@@ -113,7 +119,7 @@ func (l *Linker) WatchLinks(ctx context.Context, titleID int64) ([]WatchLink, er
 			continue
 		}
 		// Two rows for one server give the same link; keep the first.
-		if u := watchURL(m, item, sid); item != "" && !shown[u] {
+		if u := watchURL(m, item, web); item != "" && !shown[u] {
 			shown[u] = true
 			out = append(out, WatchLink{Server: m.Name, Kind: m.Kind, URL: u})
 		}
@@ -122,21 +128,21 @@ func (l *Linker) WatchLinks(ctx context.Context, titleID int64) ([]WatchLink, er
 }
 
 // findItem returns the server's item id for the first of ids it knows (empty
-// when it lacks the title) and the server's own id.
-func (l *Linker) findItem(ctx context.Context, m domain.MediaServer, kind string, ids []string) (string, string, error) {
+// when it lacks the title) and the server's own details.
+func (l *Linker) findItem(ctx context.Context, m domain.MediaServer, kind string, ids []string) (string, webInfo, error) {
 	key := strconv.FormatInt(m.ID, 10) + "|" + kind
 	if ix, fresh := l.watch.get(key); fresh {
 		if it := firstOf(ix.items, ids); it != "" || time.Since(ix.at) < indexRetry {
-			return it, ix.serverID, nil
+			return it, ix.web, nil
 		}
 	}
 	var items map[string]string
-	var sid string
+	var web webInfo
 	var err error
 	if m.Kind == "plex" {
 		items, err = l.plexKeys(ctx, m, kind)
 		if err == nil {
-			sid, err = l.plexMachineID(ctx, m)
+			web.id, err = l.plexMachineID(ctx, m)
 		}
 	} else if m.Kind == "silo" {
 		typ := "movie"
@@ -151,14 +157,14 @@ func (l *Linker) findItem(ctx context.Context, m domain.MediaServer, kind string
 		}
 		items, err = l.jellyItems(ctx, m, itemType)
 		if err == nil {
-			sid, err = l.jellyServerID(ctx, m)
+			web, err = l.jellyWebInfo(ctx, m)
 		}
 	}
 	if err != nil {
-		return "", "", err
+		return "", webInfo{}, err
 	}
-	l.watch.put(key, itemIndex{items: items, serverID: sid, at: time.Now()})
-	return firstOf(items, ids), sid, nil
+	l.watch.put(key, itemIndex{items: items, web: web, at: time.Now()})
+	return firstOf(items, ids), web, nil
 }
 
 func firstOf(items map[string]string, ids []string) string {
@@ -217,19 +223,23 @@ func (l *Linker) jellyWalk(ctx context.Context, m domain.MediaServer, parent, it
 	}
 }
 
-// jellyServerID is the server's own id, which its web app wants in a link.
-func (l *Linker) jellyServerID(ctx context.Context, m domain.MediaServer) (string, error) {
+// jellyWebInfo is the server's own id, which its web app wants in a link,
+// and its version, which decides the link's form.
+func (l *Linker) jellyWebInfo(ctx context.Context, m domain.MediaServer) (webInfo, error) {
 	b, err := l.do(ctx, m, http.MethodGet, "/System/Info", nil)
 	if err != nil {
-		return "", err
+		return webInfo{}, err
 	}
 	var info struct {
 		ID string `json:"Id"`
+		// Any type, so an odd version costs the link nothing but its form.
+		Version any `json:"Version"`
 	}
 	if err := json.Unmarshal(b, &info); err != nil || info.ID == "" {
-		return "", errors.New("the server's answer was not its system info")
+		return webInfo{}, errors.New("the server's answer was not its system info")
 	}
-	return info.ID, nil
+	version, _ := info.Version.(string)
+	return webInfo{id: info.ID, version: version}, nil
 }
 
 // plexKeys maps the ids of every movie (or show) in the server's movie (or
@@ -277,22 +287,41 @@ func (l *Linker) plexMachineID(ctx context.Context, m domain.MediaServer) (strin
 // watchURL is item's page in the server's web app: Plex's details page
 // (at app.plex.tv, or the server's own web app when it has a browser
 // address), Jellyfin's details page, Emby's item page or Silo's item page.
-func watchURL(m domain.MediaServer, item, serverID string) string {
+func watchURL(m domain.MediaServer, item string, web webInfo) string {
 	if m.Kind == "silo" {
 		return m.WebURL + "/item/" + url.PathEscape(item)
 	}
 	if m.Kind == "plex" {
-		web := "https://app.plex.tv/desktop"
+		app := "https://app.plex.tv/desktop"
 		if m.WebURL != "" {
-			web = m.WebURL + "/web/index.html"
+			app = m.WebURL + "/web/index.html"
 		}
-		return web + "#!/server/" + url.PathEscape(serverID) + "/details?key=" + url.QueryEscape("/library/metadata/"+item)
+		return app + "#!/server/" + url.PathEscape(web.id) + "/details?key=" + url.QueryEscape("/library/metadata/"+item)
 	}
-	q := "id=" + url.QueryEscape(item) + "&serverId=" + url.QueryEscape(serverID)
+	q := "id=" + url.QueryEscape(item) + "&serverId=" + url.QueryEscape(web.id)
 	if m.Kind == "emby" {
 		return m.WebURL + "/web/index.html#!/item?" + q
 	}
+	if jellyfinBangLinks(web.version) {
+		return m.WebURL + "/web/index.html#!/details?" + q
+	}
 	return m.WebURL + "/web/#/details?" + q
+}
+
+// jellyfinBangLinks reports whether a Jellyfin of this version has the web
+// app that only opens "#!/" links. 10.9 moved to "#/". A version that cannot
+// be read counts as a current one.
+func jellyfinBangLinks(version string) bool {
+	parts := strings.SplitN(version, ".", 3)
+	if len(parts) < 2 {
+		return false
+	}
+	major, err := strconv.Atoi(parts[0])
+	if err != nil || major != 10 {
+		return false
+	}
+	minor, err := strconv.Atoi(parts[1])
+	return err == nil && minor < 9
 }
 
 // browserAddress is where browsers open a Jellyfin, Emby or Silo server: its
