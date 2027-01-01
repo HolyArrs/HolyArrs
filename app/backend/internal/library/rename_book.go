@@ -149,7 +149,13 @@ func (s *Service) emptyOldBookFolder(ctx context.Context, d, nd, toRel string) {
 	if err != nil {
 		return
 	}
-	moveBookCompanions(d, nd)
+	ownCompanions := map[string]bool{}
+	for _, p := range companions {
+		if top, _, _ := strings.Cut(strings.TrimPrefix(p, rel+"/"), "/"); top != "" {
+			ownCompanions[strings.ToLower(top)] = true
+		}
+	}
+	moveBookCompanions(d, nd, ownCompanions)
 	if nrel, err := filepath.Rel(root, nd); err == nil && len(companions) > 0 {
 		nrel = filepath.ToSlash(nrel)
 		moved := map[int64]string{}
@@ -170,8 +176,9 @@ func (s *Service) emptyOldBookFolder(ctx context.Context, d, nd, toRel string) {
 
 // moveBookCompanions moves plain companion files and non-symlink subfolders
 // (such as cover.jpg or metadata files) from a book's emptied folder to its
-// new folder. Links and anything already named in the target stay put.
-func moveBookCompanions(from, to string) {
+// new folder. Unrelated book, audio, and video files, folders holding them,
+// links, HolyArrs ID files, and anything already named in the target stay put.
+func moveBookCompanions(from, to string, ownCompanions map[string]bool) {
 	ents, err := os.ReadDir(from)
 	if err != nil {
 		return
@@ -180,23 +187,40 @@ func moveBookCompanions(from, to string) {
 		if e.Type()&os.ModeSymlink != 0 || (!e.IsDir() && !e.Type().IsRegular()) {
 			continue
 		}
-		if e.IsDir() && hasSymlinkUnder(filepath.Join(from, e.Name())) {
+		src := filepath.Join(from, e.Name())
+		if isOwnIDFile(src) {
+			continue
+		}
+		if e.IsDir() {
+			if hasBookOrMediaOrSymlinkUnder(src) {
+				continue
+			}
+		} else if !ownCompanions[strings.ToLower(e.Name())] && isBookOrMediaFile(e.Name()) {
 			continue
 		}
 		dst := filepath.Join(to, e.Name())
 		if _, err := os.Lstat(dst); err == nil {
 			continue
 		}
-		if err := os.Rename(filepath.Join(from, e.Name()), dst); err != nil {
+		if err := os.Rename(src, dst); err != nil {
 			log.Printf("rename: %s stays in %s: %v", e.Name(), from, err)
 		}
 	}
 }
 
-func hasSymlinkUnder(dir string) bool {
+func isBookOrMediaFile(name string) bool {
+	ext := filepath.Ext(name)
+	return importer.IsBookFile(name) || importer.IsAudio(ext) || importer.IsVideo(ext)
+}
+
+func hasBookOrMediaOrSymlinkUnder(dir string) bool {
 	found := false
 	_ = filepath.WalkDir(dir, func(p string, e os.DirEntry, err error) error {
 		if err != nil || e.Type()&os.ModeSymlink != 0 {
+			found = true
+			return filepath.SkipAll
+		}
+		if !e.IsDir() && (isBookOrMediaFile(e.Name()) || isOwnIDFile(p)) {
 			found = true
 			return filepath.SkipAll
 		}

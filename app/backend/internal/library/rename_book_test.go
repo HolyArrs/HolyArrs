@@ -203,3 +203,73 @@ func TestRenameBookUnsafeAndNonLatinNames(t *testing.T) {
 		t.Fatalf("copies after rescan = %+v err=%v", copies, err)
 	}
 }
+
+func TestRenameBookLeavesUnmatchedBooksBehind(t *testing.T) {
+	r := books(t)
+	b := saltLantern()
+	r.shelf["bk-lantern"] = b
+	r.put("both-forms")
+	const dir = "Mara Ellwood/The Salt Lantern"
+	oldDir := filepath.Join(r.root, filepath.FromSlash(dir))
+
+	// Adopt The Salt Lantern first, then place a cover and two unrelated unmatched
+	// books (one loose, one in a subfolder) in its old folder before renaming.
+	p := r.scan()
+	got := r.adopt(AdoptChoice{Folder: dir, ID: p.Folders[0].Match.ID})
+	if len(got) != 1 || got[0].Error != "" {
+		t.Fatalf("adopt = %+v", got)
+	}
+	saltID := got[0].TitleID
+
+	coverPath := filepath.Join(oldDir, "cover.jpg")
+	otherLoose := filepath.Join(oldDir, "Another Author - Another Book.epub")
+	otherSubDir := filepath.Join(oldDir, "Some Other Book")
+	otherSubFile := filepath.Join(otherSubDir, "Some Other Book.m4b")
+	if err := os.MkdirAll(otherSubDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(coverPath, []byte("cover-bytes"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(otherLoose, bookfiles.Make("epub", bookfiles.Book{Title: "Another Book", Authors: []string{"Another Author"}}), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(otherSubFile, bookfiles.Make("m4b", bookfiles.Book{Title: "Some Other Book", Authors: []string{"Another Author"}}), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	looseHash := sha256Of(t, otherLoose)
+	subHash := sha256Of(t, otherSubFile)
+	coverHash := sha256Of(t, coverPath)
+
+	ns := mediafiles.NamingDefaults()
+	ns.BookAuthorFolderPattern = "{author_sort}"
+	if err := mediafiles.PutNamingSettings(r.ctx, r.Store, ns, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	steps, err := PlanRename(r.ctx, r.Store.Read(), []int64{saltID})
+	if err != nil || len(steps) == 0 {
+		t.Fatalf("PlanRename = %d err=%v", len(steps), err)
+	}
+	if n, err := r.ApplyRename(r.ctx, steps, 0, domain.System); err != nil || n != len(steps) {
+		t.Fatalf("ApplyRename: n=%d err=%v", n, err)
+	}
+
+	// The Salt Lantern's own cover.jpg must have followed to the renamed folder.
+	newDir := filepath.Dir(filepath.Join(r.root, filepath.FromSlash(steps[0].To)))
+	if sha256Of(t, filepath.Join(newDir, "cover.jpg")) != coverHash {
+		t.Fatalf("cover.jpg did not follow to %s", newDir)
+	}
+	// Both unrelated books and the old folder must stay where they were!
+	if sha256Of(t, otherLoose) != looseHash {
+		t.Fatalf("unrelated loose book was moved away from %s", otherLoose)
+	}
+	if sha256Of(t, otherSubFile) != subHash {
+		t.Fatalf("unrelated nested book was moved away from %s", otherSubFile)
+	}
+	if _, err := os.Stat(filepath.Join(newDir, "Another Author - Another Book.epub")); !os.IsNotExist(err) {
+		t.Fatalf("unrelated loose book ended up in renamed folder %s", newDir)
+	}
+	if _, err := os.Stat(filepath.Join(newDir, "Some Other Book")); !os.IsNotExist(err) {
+		t.Fatalf("unrelated nested book folder ended up in renamed folder %s", newDir)
+	}
+}
