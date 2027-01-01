@@ -36,7 +36,7 @@ func (m *Manager) engineToRemove(ctx context.Context, dr domain.Downloader, d *d
 	}
 	why := m.linkedJob(ctx, e, dr, d.ExternalID)
 	if why == "" && !own && m.leftThere(ctx, e, *d) {
-		why = "Leave it there was chosen for it"
+		why = "HolyArrs can't tell that it added it, or Leave it there was chosen for it"
 	}
 	switch why {
 	case "":
