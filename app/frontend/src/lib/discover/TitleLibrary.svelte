@@ -22,11 +22,14 @@
 	import SettingPick from '#lib/ui/SettingPick.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
-	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
+	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, seasonAsked, type SheetEpisode } from '#lib/shows/index.ts';
 	import { downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
-	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { followJob, ticksKey, ticksMoved, leftInDownloader, fileDetails, fileGone, fileHere, qualityBadges, readTags, saveHref, saveClick, seasonLook, ShowDeleteDialog, CopyControls, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
+	import { titleActions, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { extrasIdOf } from '#lib/ui/library-art.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
+	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
 	import { episodeWords } from '#lib/core/episodes.ts';
@@ -39,7 +42,7 @@
 	import { EpisodeOrder } from './episode-order.svelte.ts';
 	import { belowGoodEnough, onlyVersion, pointsOf, seasonOf, versionRows, versionScope } from './episode-points.ts';
 	import { deriveSeasonPick, type SeasonPick } from './season-pick.ts';
-	let { own, folders, rules }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[] } = $props();
+	let { own, folders, rules, pages = [] }: { own: OwnedTitle; folders: LibraryFolder[]; rules: PickRulesView[]; pages?: PluginPageEntry[] } = $props();
 	const manage = $derived(own.manage);
 	const owned = $derived(own.owned); let ticks = ''; $effect(() => { const now = ticksKey(owned), was = ticks; ticks = now; if (owned && ticksMoved(now, was)) for (const n of Object.keys(sl.eps)) void sl.load(owned.id, Number(n)); }); // loaded episode ticks follow the show's (show-keep.ts)
 	const ownTab = $derived(own.ownTab);
@@ -60,6 +63,12 @@
 	const rawEp = (e: SheetEpisode) => Object.values(sl.eps).flat().find((x) => x.id === e.id) ?? e;
 	const verLabel = $derived(owned?.versions?.find((v) => v.id === ver)?.label ?? '');
 	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage }));
+	// A link to one season opens it, once: closed by hand, it stays closed.
+	const linked = $derived(owned?.show && seasonAsked(page.url, owned.show.seasons ?? []));
+	$effect(() => {
+		const n = linked;
+		if (n !== undefined) untrack(() => owned && !sl.open.has(n) && sl.toggle(owned.id, n));
+	});
 	const below = $derived(manage ? Object.values(sl.eps).flat().map((x) => onlyVersion(x, ver)).filter(belowGoodEnough).length : 0);
 
 	function toggleAll(o: TitleView) {
@@ -510,7 +519,7 @@
 							</ul>
 						</TitleSection>
 					{/if}
-					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />
+					{#if o.kind === 'show'}<ShowVersions bind:this={own.showVersions} title={o} staff onchange={() => own.loadOwned(o.id, true)} />{#if !extrasIdOf(o)}<CopyControls title={o} onchange={() => own.loadOwned(o.id, true)} />{/if}
 					{:else}<MovieVersions bind:this={own.movieVersions} list={o.versions.length > 1 || libFiles.some((f) => f.has)} title={o} onchange={() => own.loadOwned(o.id)} />{/if}
 				</div>
 			{/if}
@@ -572,6 +581,11 @@
 	</section>
 {/if}
 
+<!-- Everyone opens an episode: its story, its file and saving it. The tools inside are for managers. -->
+{#if owned}
+	{@const o = owned}
+	{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={extrasIdOf(o)} {manage} show={o} versionId={ver} actions={epPicked ? titleActions(pages, 'episode', o.id, { id: epPicked.id, files: epPicked.slots.flatMap((x) => x.file_id ?? []) }) : []} onchange={() => void sl.load(o.id, epPicked?.season ?? 0)} ondelete={!manage ? undefined : () => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
+{/if}
 {#if owned && manage}
 	{@const o = owned}
 		<Sheet bind:open={subsOpen} title={t('discover.titleLibrary.subtitles')} description={o.name} size="lg">
@@ -585,7 +599,6 @@
 			</div>
 		</Sheet>
 		{#if o.show}<SeasonToolsSheet bind:open={toolsOpen} bind:mode={toolsMode} titleId={o.id} season={toolsSeason} episodes={sl.eps[toolsSeason] ?? []} packWindow={o.show.pack_window ?? 0} names={manage && !o.show.episode_group ? (o.show.seasons?.find((s) => s.number === toolsSeason)?.other_names ?? []) : undefined} onnames={() => own.loadOwned(o.id)} onchange={() => sl.load(o.id, toolsSeason)} ondelete={() => { toolsOpen = false; showDeleter?.open({ season: toolsSeason, label: toolsSeason === 0 ? t('discover.titleLibrary.specials') : t('discover.titleLibrary.seasonN', { n: toolsSeason }) }); }} />{/if}
-		{#if o.show}<EpisodeSheet bind:open={epOpen} ep={epPicked && onlyVersion(epPicked, ver)} version={verLabel} titleId={o.id} tmdb={o.ids?.tmdb} {manage} show={o} ondelete={() => { const e = epPicked; if (!e) return; epOpen = false; showDeleter?.open({ episodeIds: [e.id], label: `S${String(e.season ?? 0).padStart(2, '0')}E${String(e.episode).padStart(2, '0')}` }); }} />{/if}
 		<!-- One season or one episode (and its files) goes through the show's delete dialog. -->
 		{#if o.show}<ShowDeleteDialog bind:this={showDeleter} titleId={o.id} name={o.name} ondone={() => { sl.eps = {}; sl.open.clear(); void own.loadOwned(o.id); }} />{/if}
 {/if}

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { indexerKey, indexerPort, qbitPort } from '../fakes/index.mjs';
 import { api, type Call } from '../helpers/api.ts';
 import { tmp } from '../helpers/data-folder.ts';
-import { owner, signIn } from '../helpers/helpers.ts';
+import { noSidewaysScroll, openLibraryTab, openOwnTab, openSeason, owner, signIn } from '../helpers/helpers.ts';
 
 // Live news replaces the record a page shows with a fresh copy of the same one. What the person
 // was doing there stays: the scroll, ticks not sent yet, an open panel or question.
@@ -65,15 +65,19 @@ async function askFor(as: Call, body: object): Promise<number> {
 	return ask.id;
 }
 
-/** withoutTmdb opens a title the way one without a TMDB id does: on the older movie page. */
-const withoutTmdb = (id: number) =>
-	own.route(`**/api/v1/titles/${id}`, async (r) => {
+/** withIds opens a title as if it had other ids from outside: set tmdb to another id, or undefined for none. */
+const withIds = (page: Page, id: number, tmdb?: string) =>
+	page.route(`**/api/v1/titles/${id}`, async (r) => {
 		if (r.request().method() !== 'GET') return r.continue();
 		const answer = await r.fetch();
 		const title = (await answer.json()) as { ids: { tmdb?: string } };
-		delete title.ids.tmdb;
+		if (tmdb) title.ids.tmdb = tmdb;
+		else delete title.ids.tmdb;
 		return r.fulfill({ response: answer, json: title });
 	});
+
+/** withoutTmdb opens a movie the way one without a TMDB id does: on the older movie page. */
+const withoutTmdb = (id: number) => withIds(own, id);
 
 async function memberPage(browser: Browser): Promise<Page> {
 	const inv = (await (await call('POST', '/users/invites', { role: 'member' })).json()) as { path: string };
@@ -465,4 +469,97 @@ test("A member's requests: the line saying nothing was found does not blink", as
 	await read;
 	await member.waitForTimeout(700);
 	expect(await looks()).toEqual(['1']);
+});
+
+// A show only TVDB lists, and one whose TVDB id was copied over as its TMDB id (which names another show).
+for (const [what, tmdb] of [['only in TVDB', undefined], ['with a copied TMDB id', '810001']] as const) {
+	test(`A show ${what} opens on the same title page, and asks TMDB nothing`, async () => {
+		const id = ids['Harbour Lights'];
+		await withIds(own, id, tmdb);
+		// An address with an empty id, or with the show's real or copied one.
+		const wrong: string[] = [];
+		const note = (r: { url(): string }) => {
+			const { pathname, search } = new URL(r.url());
+			if (pathname.includes('/api/v1/') && (/\/(800001|810001)(\/|$)|\/\/|\/(show|tv)\/?$/.test(pathname) || /tmdb(_id)?=(800001|810001|&|$)/.test(search))) wrong.push(pathname + search);
+		};
+		own.on('request', note);
+		try {
+			await own.goto(`/library/${id}`);
+			await expect(own.getByTestId('title-detail')).toBeVisible();
+			await expect(own.getByRole('heading', { level: 1 })).toContainText('Harbour Lights');
+			await expect(own.getByTestId('title-ledger')).toContainText('Lab TV');
+			// Its seasons and episodes come from the Library.
+			await expect(own.getByTestId('season-row')).toContainText('1. ');
+			await noSidewaysScroll(own);
+
+			await openLibraryTab(own);
+			const season = await openSeason(own, 0);
+			await season.locator('button.epr-text').first().click();
+			await expect(own.getByTestId('episode-sheet')).toBeVisible();
+			await own.keyboard.press('Escape');
+			await expect(own.getByTestId('episode-sheet')).toBeHidden();
+			await openOwnTab(own, 'History');
+			await expect(own.getByTestId('history-pane')).toBeVisible();
+			await openOwnTab(own, 'Settings');
+			await expect(own.getByTestId('seasons-row')).toBeVisible();
+			await noSidewaysScroll(own);
+
+			await expect(own.getByTestId('details-offline')).toHaveCount(0);
+			await own.waitForTimeout(500);
+			expect(wrong).toEqual([]);
+		} finally {
+			own.off('request', note);
+			await own.unroute(`**/api/v1/titles/${id}`);
+		}
+	});
+}
+
+test('A member opens an episode of a show with no TMDB id, without the tools for managers', async () => {
+	const id = ids['Harbour Lights'];
+	await withIds(member, id);
+	try {
+		// A link that names a season opens on it, though a newer one exists.
+		await member.goto(`/library/${id}?season=1`);
+		await expect(member.getByTestId('season-row').getByRole('button', { name: 'Season 1' })).toHaveAttribute('aria-pressed', 'true');
+		await expect(member.getByTestId('season-row')).toContainText('First Light');
+		await openLibraryTab(member);
+		await member.getByRole('button', { name: /First Light/ }).click();
+		const sheet = member.getByTestId('episode-sheet');
+		await expect(sheet).toBeVisible();
+		await expect(sheet.getByRole('switch')).toHaveCount(0);
+		await expect(sheet.getByRole('button', { name: /Delete|Look for it/ })).toHaveCount(0);
+	} finally {
+		await member.unroute(`**/api/v1/titles/${id}`);
+	}
+});
+
+test('Change match to another show replaces the episodes listed on the page', async () => {
+	const id = ids['Harbour Lights'];
+	let matched = false;
+	await own.route(`**/api/v1/titles/${id}`, async (r) => {
+		if (r.request().method() !== 'GET') return r.continue();
+		const answer = await r.fetch();
+		const title = (await answer.json()) as { ids: Record<string, string> };
+		title.ids = { tvdb: matched ? '810009' : '810001' };
+		return r.fulfill({ response: answer, json: title });
+	});
+	await own.route(`**/api/v1/titles/${id}/episodes?season=*`, async (r) => {
+		const answer = await r.fetch();
+		const list = (await answer.json()) as { episodes: { name: string }[] };
+		if (matched) for (const e of list.episodes) e.name = `Other ${e.name}`;
+		return r.fulfill({ response: answer, json: list });
+	});
+	try {
+		await own.goto(`/library/${id}`);
+		const row = own.getByTestId('season-row');
+		await expect(row).toContainText('1. Return of the Fog');
+		matched = true;
+		// Any change to the show sends live news, and the page reads the record again.
+		expect((await call('PUT', `/titles/${id}`, { search_words: ['harbour'] })).ok()).toBe(true);
+		await expect(row).toContainText('1. Other Return of the Fog');
+	} finally {
+		await own.unroute(`**/api/v1/titles/${id}`);
+		await own.unroute(`**/api/v1/titles/${id}/episodes?season=*`);
+		await call('PUT', `/titles/${id}`, { search_words: [] });
+	}
 });

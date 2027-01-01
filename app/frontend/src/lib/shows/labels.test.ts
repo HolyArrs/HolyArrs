@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keepOffNote, slotKept, newSeason, newestSeason, episodeCode, searchWord, seasonLooking, episodeLabel, episodeWhy, chosenWhy, label, seasonChoices, seasonLine, seasonName, seasonWords, showProgress } from './labels.ts';
+import { keepOffNote, slotKept, newSeason, newestSeason, episodeCode, searchWord, seasonLooking, episodeLabel, episodeWhy, chosenWhy, seasonAsked, slotWhy, label, seasonChoices, seasonLine, seasonName, seasonWords, showProgress } from './labels.ts';
 import { counts, matches, ofKind } from '../mediafiles/library.ts';
 import { airedEpisodes, progressOf } from '../mediafiles/table.ts';
 import type { EpisodeView, SeasonSummary, ShowInfo, TitleView } from '../core/types.ts';
@@ -168,5 +168,27 @@ describe('slotKept', () => {
 	it("takes the Slot's own choice first", () => {
 		expect(slotKept(ep(false), slot(2, true), versions)).toBe(true);
 		expect(slotKept(ep(true), slot(1, false), versions)).toBe(false);
+	});
+});
+
+describe('slotWhy', () => {
+	const slot = (state: string, reason?: string) => ({ id: 1, version: 'Main', version_id: 1, state, state_label: state, reason });
+	it('gives the reason in any state, but not a repeated air date', () => {
+		expect(slotWhy(slot('failed', 'The download stalled'))).toBe('The download stalled');
+		expect(slotWhy(slot('wanted', 'aired 3 May'))).toBe('');
+		expect(slotWhy(slot('wanted'))).toBe('');
+		expect(slotWhy(undefined)).toBe('');
+	});
+});
+
+describe('seasonAsked', () => {
+	const at = (q: string) => new URL(`http://h.test/library/7${q}`);
+	const seasons = [{ number: 0 }, { number: 1 }, { number: 2 }];
+	it('reads the season a link names, specials too', () => {
+		expect(seasonAsked(at('?season=2'), seasons)).toBe(2);
+		expect(seasonAsked(at('?season=0'), seasons)).toBe(0);
+	});
+	it('ignores a season the show does not have, and no season', () => {
+		for (const q of ['', '?season=', '?season=9', '?season=x']) expect(seasonAsked(at(q), seasons)).toBeUndefined();
 	});
 });

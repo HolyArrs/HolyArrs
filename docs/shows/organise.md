@@ -30,11 +30,10 @@ An adopted show keeps the layout it has on disk: episodes in season folders keep
 
 Each show can keep its own choice, the way **A folder for each season** in **Settings > Naming** sets it for every show.
 
-1. Open the show and choose **Edit**.
-2. Under **Season folders**, choose **Follow the naming setting**, **A folder for each season** or **Episodes straight in the show folder**. The small folder tree shows the result.
-3. Press **Save**.
+1. Open the show and go to its **Settings** tab.
+2. Under **Season folders**, choose **Follow the naming setting**, **A folder per season** or **Episodes straight in the show folder**. The small folder tree shows the result.
 
-Nothing moves when you save. Use **Rename files** on the show to move its episodes. A season folder left empty is removed; a folder that still holds anything stays. To change many shows at once, select them in the Library and use **Season folders** in the bar.
+Nothing moves when you choose. Use **Rename files** on the show to move its episodes. A season folder left empty is removed; a folder that still holds anything stays. To change many shows at once, select them in the Library and use **Season folders** in the bar.
 
 These files are **left alone**, with the reason: a file that names another show, a file with no episode in its name, and a smaller copy of an episode another file holds.
 
@@ -103,7 +102,7 @@ When files are deleted, your media servers are told to rescan that show's folder
 
 ### History
 
-The show page has a **History** card with the latest rows. **All 12 rows** (the number varies) opens the full History for the show. Rows name their episodes, like "S01E02 The Mill", and their Version when the show has more than one. Each episode has a **History** button with its searches, the release sent, the import, renames, deletes and decisions.
+The show page has a **History** tab. Rows name their episodes, like "S01E02 The Mill", and their Version when the show has more than one. For one episode, press it in the **Library** tab: its sheet lists its searches, the release sent, the import, renames, deletes and decisions.
 
 ### Calendar
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openLibraryTab, openSeason } from '../helpers/helpers.ts';
 
 // A plugin page is a sandboxed frame with no cookie and never sees a stream address. For video it says
 // play({file_id}); HolyArrs shows its own player over the page and plays the file with the person's own sign-in,
@@ -166,26 +167,23 @@ for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) 
 	});
 }
 
-// The same page in an episode's menu opens with the show, the episode and its files.
+// The same page on an episode's sheet opens with the show, the episode and its files.
 for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-	test(`a plugin's action sits in an episode's menu and opens its page with the episode (${size.width})`, async ({ page }) => {
+	test(`a plugin's action sits on an episode's sheet and opens its page with the episode (${size.width})`, async ({ page }) => {
 		test.setTimeout(300_000);
 		await signedIn(page);
 		await page.setViewportSize(size);
 		for (const [episode, address] of [[1, 'title_id=2&kind=episode&episode_id=1&file_id=1'], [2, 'title_id=2&kind=episode&episode_id=2']] as const) {
 			await page.goto('/library/2');
-			await page.getByRole('button', { name: /^Episode actions for/ }).nth(episode - 1).click();
-			const entry = page.getByRole('menuitem', { name: /Player/ });
+			await openLibraryTab(page);
+			const season = await openSeason(page, 0);
+			await season.getByRole('button', { name: new RegExp(`${['One', 'Two'][episode - 1]}$`) }).click();
+			const entry = page.getByTestId('episode-sheet').getByRole('link', { name: /Player/ });
 			await entry.scrollIntoViewIfNeeded();
-			// The whole menu is on the screen, and so is its last entry.
-			for (const it of [page.getByRole('menu'), entry]) {
-				const box = (await it.boundingBox())!;
-				expect(box.x).toBeGreaterThanOrEqual(0);
-				expect(box.y).toBeGreaterThanOrEqual(0);
-				expect(box.x + box.width).toBeLessThanOrEqual(size.width);
-				expect(box.y + box.height).toBeLessThanOrEqual(size.height);
-			}
-			await page.screenshot({ path: test.info().outputPath(`episode-menu-${episode}.png`) });
+			const box = (await entry.boundingBox())!;
+			expect(box.x).toBeGreaterThanOrEqual(0);
+			expect(box.x + box.width).toBeLessThanOrEqual(size.width);
+			await page.screenshot({ path: test.info().outputPath(`episode-sheet-${episode}.png`) });
 			await entry.click();
 			await expect(page).toHaveURL(new RegExp(`/add-ons/player/player\\?${address}$`));
 			await expect(page.locator('iframe')).toHaveAttribute('src', new RegExp(`${address}$`));
