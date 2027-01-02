@@ -221,6 +221,7 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 	if len(added) > 0 {
 		added = goneRows(added, a.knownTitles(ctx, id, added))
 		a.linkedTitles(ctx, id, added)
+		fillBookAuthors(ctx, a.read(), added)
 		a.rowOwners(ctx, added)
 		for _, row := range added {
 			f := rowFields(row)
@@ -228,12 +229,24 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 			mgr.Upsert = append(mgr.Upsert, f)
 		}
 	}
+	var changedHidden map[string]bool
+	if outsideShown && len(ch.Changed) > 0 {
+		probe := make([]DownloadRow, 0, len(ch.Changed))
+		for _, fc := range ch.Changed {
+			if !own.keys[keyOf(fc.ID)] {
+				probe = append(probe, DownloadRow{Hash: fc.ID, DownloaderID: id, Outside: true})
+			}
+		}
+		if len(probe) > 0 {
+			changedHidden = a.knownTitles(ctx, id, probe)
+		}
+	}
 	for _, fc := range ch.Changed {
 		k, p, c := keyOf(fc.ID), prev[fc.ID], cur[fc.ID]
 		switch {
 		case own.keys[k]:
 			upsertOwn(k, p, c, false)
-		case outsideShown:
+		case outsideShown && !changedHidden[strings.ToLower(fc.ID)]:
 			f := outsideChanged(d, p, c)
 			if len(f) > 0 {
 				f["key"] = k

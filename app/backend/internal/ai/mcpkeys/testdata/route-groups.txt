@@ -10,6 +10,9 @@ DELETE /api/v1/auth/sessions admin
 DELETE /api/v1/auth/sessions/{sid} admin
 DELETE /api/v1/auth/setup/language/{code} admin
 DELETE /api/v1/backups/{name} admin
+DELETE /api/v1/books/authors/{id}/follow delete
+DELETE /api/v1/books/details/{id}/follow delete
+DELETE /api/v1/books/series/{id}/follow delete
 DELETE /api/v1/bridges/{id} delete
 DELETE /api/v1/downloaders/{id} delete
 DELETE /api/v1/explore/strip/counts delete
@@ -116,6 +119,14 @@ GET /api/v1/auth/sso/links admin
 GET /api/v1/auth/state admin
 GET /api/v1/backups admin
 GET /api/v1/backups/{name} admin
+GET /api/v1/books/authors/{id} see
+GET /api/v1/books/authors/{id}/follow see
+GET /api/v1/books/details/{id} see
+GET /api/v1/books/details/{id}/follow see
+GET /api/v1/books/lookup see
+GET /api/v1/books/search see
+GET /api/v1/books/series/{id} see
+GET /api/v1/books/series/{id}/follow see
 GET /api/v1/bridges see
 GET /api/v1/calendar see
 GET /api/v1/calendar.ics see
@@ -143,6 +154,7 @@ GET /api/v1/downloads/{id}/piece-order see
 GET /api/v1/downloads/{id}/swarm see
 GET /api/v1/downloads/{id}/usenet see
 GET /api/v1/events see
+GET /api/v1/explore/books see
 GET /api/v1/explore/browse see
 GET /api/v1/explore/browse/category see
 GET /api/v1/explore/browse/section see
@@ -355,6 +367,8 @@ GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see
 GET /api/v1/titles/{id} see
 GET /api/v1/titles/{id}/albums see
+GET /api/v1/titles/{id}/book see
+GET /api/v1/titles/{id}/book/shelves see
 GET /api/v1/titles/{id}/copies see
 GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see
@@ -533,6 +547,7 @@ POST /api/v1/auth/two-factor/enable admin
 POST /api/v1/auth/two-factor/setup admin
 POST /api/v1/backups admin
 POST /api/v1/backups/restore admin
+POST /api/v1/books add
 POST /api/v1/bridges settings
 POST /api/v1/bridges/find settings
 POST /api/v1/bridges/test settings
@@ -793,6 +808,9 @@ PUT /api/v1/auth/settings admin
 PUT /api/v1/auth/setup/account admin
 PUT /api/v1/auth/sso admin
 PUT /api/v1/backups/settings admin
+PUT /api/v1/books/authors/{id}/follow add
+PUT /api/v1/books/details/{id}/follow add
+PUT /api/v1/books/series/{id}/follow add
 PUT /api/v1/collections/{id}/keep add
 PUT /api/v1/downloaders/{id} settings
 PUT /api/v1/downloaders/{id}/items/{hash}/files control

@@ -51,8 +51,8 @@ func ownWindowExternalIDs(ctx context.Context, db *sql.DB, downloaderID int64, i
 	}
 	rs, err := db.QueryContext(ctx, `SELECT external_id FROM downloads
 		WHERE downloader_id = ? AND external_id IN (SELECT value FROM json_each(?))
-			AND state NOT IN ('cleaned', 'vanished')
-			AND (id >= COALESCE((SELECT id FROM downloads WHERE state NOT IN ('cleaned', 'vanished') ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR `+openSQL+`)`,
+			AND state NOT IN ('cleaned', 'vanished') AND `+mediafiles.ShownSlotListSQL("slot_ids")+`
+			AND (id >= COALESCE((SELECT id FROM downloads WHERE state NOT IN ('cleaned', 'vanished') AND `+mediafiles.ShownSlotListSQL("slot_ids")+` ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR `+openSQL+`)`,
 		downloaderID, idForms(ids), window-1)
 	if err != nil {
 		return nil, err

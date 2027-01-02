@@ -32,6 +32,7 @@ type Settings struct {
 	MoviesPerWeek int `json:"movies_per_week"`
 	ShowsPerWeek  int `json:"shows_per_week"`
 	MusicPerWeek  int `json:"music_per_week"`
+	BooksPerWeek  int `json:"books_per_week"`
 	// LibraryFolderID and PickRulesID are used for approved asks when the
 	// approver picks none (0: the add-a-movie defaults).
 	LibraryFolderID int64 `json:"library_folder_id"`
@@ -47,6 +48,11 @@ type Settings struct {
 	// defaults).
 	MusicLibraryFolderID int64 `json:"music_library_folder_id"`
 	MusicPickRulesID     int64 `json:"music_pick_rules_id"`
+	// BookLibraryFolderID, EbookPickRulesID and AudiobookPickRulesID are used
+	// for approved book asks when the approver picks none (0: defaults).
+	BookLibraryFolderID  int64 `json:"book_library_folder_id"`
+	EbookPickRulesID     int64 `json:"ebook_pick_rules_id"`
+	AudiobookPickRulesID int64 `json:"audiobook_pick_rules_id"`
 	// FourKLibraryFolderID and FourKPickRulesID are where an approved 4K
 	// movie ask's copy goes and how it is picked; ShowFourK... the same for
 	// shows. 0: the Pick rules named 4K, and the plain ask folder (then the
@@ -114,6 +120,8 @@ func (s Settings) PerWeekOf(kind string) int {
 		return s.ShowsPerWeek
 	case KindMusic:
 		return s.MusicPerWeek
+	case KindBooks:
+		return s.BooksPerWeek
 	}
 	return s.MoviesPerWeek
 }
@@ -124,12 +132,13 @@ var settingKeys = []string{"ask_movies_per_week", "ask_library_folder_id", "ask_
 	"ask_streaming_region", "ask_streaming_services", "ask_skip_on_services",
 	"ask_anime_library_folder_id", "ask_show_anime_library_folder_id", "ask_plex_watchlist_add", "ask_media_favourites", "ask_owner_auto_approve_shows",
 	"ask_anime_pick_rules_id", "ask_show_anime_pick_rules_id", "ask_anime_four_k", "ask_show_anime_four_k",
-	"ask_anime_four_k_library_folder_id", "ask_show_anime_four_k_library_folder_id", "ask_anime_four_k_pick_rules_id", "ask_show_anime_four_k_pick_rules_id"}
+	"ask_anime_four_k_library_folder_id", "ask_show_anime_four_k_library_folder_id", "ask_anime_four_k_pick_rules_id", "ask_show_anime_four_k_pick_rules_id",
+	"ask_books_per_week", "ask_book_library_folder_id", "ask_ebook_pick_rules_id", "ask_audiobook_pick_rules_id"}
 
 // ReadSettings reads the Request settings (10 a week of each kind, search
 // on approve).
 func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
-	s := Settings{MoviesPerWeek: DefaultPerWeek, ShowsPerWeek: DefaultPerWeek, MusicPerWeek: DefaultPerWeek, SearchOnApprove: true, OwnerAutoApprove: true, OwnerAutoApproveShows: true, Qualities: defaultQualities(), StreamingServices: []int64{}}
+	s := Settings{MoviesPerWeek: DefaultPerWeek, ShowsPerWeek: DefaultPerWeek, MusicPerWeek: DefaultPerWeek, BooksPerWeek: DefaultPerWeek, SearchOnApprove: true, OwnerAutoApprove: true, OwnerAutoApproveShows: true, Qualities: defaultQualities(), StreamingServices: []int64{}}
 	args := make([]any, len(settingKeys))
 	for i, k := range settingKeys {
 		args[i] = k
@@ -146,9 +155,9 @@ func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
 		}
 		n, _ := strconv.ParseInt(v, 10, 64)
 		switch k {
-		case "ask_movies_per_week", "ask_shows_per_week", "ask_music_per_week":
+		case "ask_movies_per_week", "ask_shows_per_week", "ask_music_per_week", "ask_books_per_week":
 			if n >= 0 && n <= 1000 && v != "" {
-				*map[string]*int{"ask_movies_per_week": &s.MoviesPerWeek, "ask_shows_per_week": &s.ShowsPerWeek, "ask_music_per_week": &s.MusicPerWeek}[k] = int(n)
+				*map[string]*int{"ask_movies_per_week": &s.MoviesPerWeek, "ask_shows_per_week": &s.ShowsPerWeek, "ask_music_per_week": &s.MusicPerWeek, "ask_books_per_week": &s.BooksPerWeek}[k] = int(n)
 			}
 		case "ask_library_folder_id":
 			s.LibraryFolderID = n
@@ -216,6 +225,12 @@ func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
 			s.StreamingServices = parseServices(v)
 		case "ask_skip_on_services":
 			s.SkipOnServices = v == "true"
+		case "ask_book_library_folder_id":
+			s.BookLibraryFolderID = n
+		case "ask_ebook_pick_rules_id":
+			s.EbookPickRulesID = n
+		case "ask_audiobook_pick_rules_id":
+			s.AudiobookPickRulesID = n
 		}
 	}
 	return s, rows.Err()
@@ -223,7 +238,7 @@ func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
 
 // SaveSettings checks and stores the Request settings.
 func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain.Actor) error {
-	for _, n := range []int{s.MoviesPerWeek, s.ShowsPerWeek, s.MusicPerWeek} {
+	for _, n := range []int{s.MoviesPerWeek, s.ShowsPerWeek, s.MusicPerWeek, s.BooksPerWeek} {
 		if n < 0 || n > 1000 {
 			return ErrPerWeek
 		}
@@ -265,6 +280,17 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 			return library.ErrNotMusicFolder
 		}
 	}
+	if s.BookLibraryFolderID != 0 {
+		var lf mediafiles.LibraryFolder
+		if err := database.Get(ctx, db, "library_folders", s.BookLibraryFolderID, &lf); errors.Is(err, database.ErrNotFound) {
+			return library.ErrNoFolder
+		} else if err != nil {
+			return err
+		}
+		if lf.Kind != "book" {
+			return library.ErrNoBookFolder
+		}
+	}
 	for _, f := range []struct {
 		id   int64
 		kind string
@@ -291,7 +317,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		}
 	}
 	for _, id := range []int64{s.PickRulesID, s.ShowPickRulesID, s.MusicPickRulesID, s.FourKPickRulesID, s.ShowFourKPickRulesID,
-		s.AnimePickRulesID, s.ShowAnimePickRulesID, s.AnimeFourKPickRulesID, s.ShowAnimeFourKPickRulesID} {
+		s.AnimePickRulesID, s.ShowAnimePickRulesID, s.AnimeFourKPickRulesID, s.ShowAnimeFourKPickRulesID,
+		s.EbookPickRulesID, s.AudiobookPickRulesID} {
 		if id == 0 {
 			continue
 		}
@@ -377,7 +404,9 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 			strconv.FormatInt(s.AnimeLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeLibraryFolderID, 10), strconv.FormatBool(s.PlexWatchlistAdd), strconv.FormatBool(s.MediaFavourites), strconv.FormatBool(s.OwnerAutoApproveShows),
 			strconv.FormatInt(s.AnimePickRulesID, 10), strconv.FormatInt(s.ShowAnimePickRulesID, 10), s.AnimeFourK, s.ShowAnimeFourK,
 			strconv.FormatInt(s.AnimeFourKLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeFourKLibraryFolderID, 10),
-			strconv.FormatInt(s.AnimeFourKPickRulesID, 10), strconv.FormatInt(s.ShowAnimeFourKPickRulesID, 10)}
+			strconv.FormatInt(s.AnimeFourKPickRulesID, 10), strconv.FormatInt(s.ShowAnimeFourKPickRulesID, 10),
+			strconv.Itoa(s.BooksPerWeek), strconv.FormatInt(s.BookLibraryFolderID, 10),
+			strconv.FormatInt(s.EbookPickRulesID, 10), strconv.FormatInt(s.AudiobookPickRulesID, 10)}
 		for i, k := range settingKeys {
 			_, err := tx.Exec(saveSettingsSQL2,
 				k, vals[i], now, string(who), now, string(who))
@@ -395,12 +424,13 @@ type PersonLimit struct {
 	Movies *int `json:"movies_per_week"`
 	Shows  *int `json:"shows_per_week"`
 	Music  *int `json:"music_per_week"`
+	Books  *int `json:"books_per_week,omitempty"`
 }
 
 // SetPersonLimit sets one person's own weekly limits, one per kind; nil
 // goes back to that kind's default. It replaces the older all-kinds value.
 func SetPersonLimit(ctx context.Context, st *database.Store, userID int64, l PersonLimit) error {
-	for _, n := range []*int{l.Movies, l.Shows, l.Music} {
+	for _, n := range []*int{l.Movies, l.Shows, l.Music, l.Books} {
 		if n != nil && (*n < 0 || *n > 1000) {
 			return ErrPerWeek
 		}
@@ -413,7 +443,7 @@ func SetPersonLimit(ctx context.Context, st *database.Store, userID int64, l Per
 		if n == 0 {
 			return database.ErrNotFound
 		}
-		_, err := tx.Exec(setPersonLimitSQL2, userID, l.Movies, l.Shows, l.Music)
+		_, err := tx.Exec(setPersonLimitSQL2, userID, l.Movies, l.Shows, l.Music, l.Books)
 		return err
 	})
 }

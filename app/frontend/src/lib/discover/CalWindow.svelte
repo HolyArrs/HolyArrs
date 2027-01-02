@@ -18,7 +18,8 @@
 	let { g, today, look, open = $bindable(false) }: { g: CalGroup; today: string; look: CaptionLook; open: boolean } = $props();
 
 	const e = $derived<CalendarEntry>(g.lead);
-	const src = $derived(e.kind === 'album' ? (e.poster ?? null) : entryArt(e));
+	const isBook = $derived(e.kind === 'ebook' || e.kind === 'audiobook');
+	const src = $derived(e.kind === 'album' || isBook ? (e.poster ?? null) : entryArt(e));
 	const lines = $derived(cardLines(g, look, today).slice(0, 2));
 	const have = $derived(g.entries.every((x) => itemDot(x, today) === 'have'));
 	const isEp = $derived(e.kind === 'episode');
@@ -63,8 +64,8 @@
 <Sheet bind:open {title} size="md">
 		<div class="ep-win" data-testid="cal-window">
 			{#if (e.still || src) && !failed}
-				<div class="ep-art" class:album={e.kind === 'album'}>
-					<img class="ep-still" src={sized(e.still || src || '', e.kind === 'album' ? 'poster' : 'backdrop', 780)} alt="" />				</div>
+				<div class="ep-art" class:album={e.kind === 'album' || isBook}>
+					<img class="ep-still" src={sized(e.still || src || '', e.kind === 'album' || isBook ? 'poster' : 'backdrop', 780)} alt="" />				</div>
 			{/if}
 			<p class="ep-when" class:tag={e.kind === 'album'}>{lines[0]}{#if isEp && groupTag(g)}{' · '}{groupTag(g)}{/if}</p>
 			{#if isEp}
@@ -80,7 +81,7 @@
 				{/each}
 			{:else}
 				{#if artist}<p class="ep-artist">{artist}</p>{/if}
-				{#if e.kind !== 'album' && open}{@const story = movieText(e.tmdb)}{#if story}<p class="ep-text story">{story}</p>{/if}{/if}
+				{#if e.kind !== 'album' && !isBook && open}{@const story = movieText(e.tmdb)}{#if story}<p class="ep-text story">{story}</p>{/if}{/if}
 				{#if extra.length}<p class="ep-text">{extra.join(' · ')}</p>{/if}
 			{/if}
 			{#if seasonCount(g)}<p class="ep-text" class:have={seasonCount(g)?.full} data-testid="cal-season">{seasonCount(g)?.words}</p>{/if}
@@ -88,7 +89,7 @@
 		</div>
 		{#snippet footer()}
 			{#if canManage && wanted.length}<Button icon="search" busy={searching} onclick={search} data-testid="cal-search">{t('discover.calWindow.searchNow')}</Button>{/if}
-			<Button variant="primary" href={page}>{e.kind === 'album' ? t('discover.calWindow.goToAlbum') : e.kind === 'episode' ? t('discover.calWindow.goToShow') : t('discover.calWindow.goToMovie')}</Button>
+			<Button variant="primary" href={page}>{e.kind === 'album' ? t('discover.calWindow.goToAlbum') : e.kind === 'episode' ? t('discover.calWindow.goToShow') : isBook ? t('discover.calWindow.goToBook') : t('discover.calWindow.goToMovie')}</Button>
 			<Button onclick={() => (open = false)}>{t('discover.calWindow.close')}</Button>
 		{/snippet}
 </Sheet>

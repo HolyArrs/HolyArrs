@@ -38,6 +38,7 @@ A PG limit shows movies rated G or PG and shows rated TV-Y to TV-PG. Only US rat
 
 - Movies and shows with no rating, rated NR, or rated off their ladder.
 - All music, because music has no age ratings.
+- Books marked adult. Non-adult books stay visible and can be requested.
 
 ### Permissions
 

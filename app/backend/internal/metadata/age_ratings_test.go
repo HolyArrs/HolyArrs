@@ -48,6 +48,11 @@ func TestAllows(t *testing.T) {
 		{"TV-14", "show", "TV-MA", false},
 		{"X", "movie", "G", false},
 		{"PG", "episode", "G", false},
+		{"", "book", "", true},
+		{"", "book", BookAdultRating, true},
+		{"PG", "book", "", true},
+		{"PG", "book", BookAdultRating, false},
+		{"R", "book", "adult", false},
 	}
 	for _, c := range cases {
 		if got := RatingAllows(c.max, c.kind, c.rating); got != c.want {

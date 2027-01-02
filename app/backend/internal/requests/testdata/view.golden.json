@@ -33,6 +33,8 @@
   ],
   "artist_id": "s",
   "album_words": "s",
+  "book_id": "s",
+  "book_format": "s",
   "name": "s",
   "year": 7,
   "poster": "s",

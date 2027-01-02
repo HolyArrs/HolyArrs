@@ -3,6 +3,7 @@ package requests
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -13,6 +14,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -109,7 +111,9 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 		errors.Is(err, metadata.ErrArtistNotFound), errors.Is(err, metadata.ErrMusicBusy), errors.Is(err, metadata.ErrMusicUnavailable):
 		h.MusicError(w, err)
 	default:
-		h.ShowError(w, err)
+		if !h.bookAskError(w, err) {
+			h.ShowError(w, err)
+		}
 	}
 }
 
@@ -125,6 +129,7 @@ func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]Vi
 // readAsks is askViews without addDetail, which must run on every ask sent:
 // it also hides from members who decided.
 func (h *AskHandlers) readAsks(r *http.Request, where string, args ...any) ([]View, error) {
+	where = h.hideBooksWhere(where)
 	// Asks of a Library part hidden from the person stay out (#1346).
 	if hide := (metadata.View{Hidden: h.Person(r).Hidden}).HiddenKinds(); len(hide) > 0 {
 		where = "(" + where + ") AND a.kind NOT IN (?" + strings.Repeat(",?", len(hide)-1) + ")"
@@ -173,7 +178,7 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		args = append(args, h.Person(r).UserID)
 	}
 	if k := r.URL.Query().Get("kind"); k != "" {
-		if k != "movie" && k != "show" && k != "artist" {
+		if !validAskKindFilter(k) {
 			webserver.Fail(w, http.StatusBadRequest, "kind must be movie, show or artist")
 			return
 		}
@@ -292,6 +297,8 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 		// LibraryFolderID chooses the Library folder of its kind the title
 		// lands in when approved; people who manage the Library only.
 		LibraryFolderID int64 `json:"library_folder_id"`
+		// Format is "ebook" or "audiobook" for a book ask.
+		Format string `json:"format"`
 	}
 	if !webserver.Decode(w, r, &body, askHelp) {
 		return
@@ -307,7 +314,8 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 		}
 		r = r.WithContext(WithAskFolder(r.Context(), body.LibraryFolderID))
 	}
-	if (len(body.Editions) > 0 && body.Kind != "artist") || ((body.FourK || body.Quality != "") && body.Kind == "artist") ||
+	if (len(body.Editions) > 0 && body.Kind != "artist") || (body.Format != "" && body.Kind != "book") ||
+		((body.FourK || body.Quality != "") && (body.Kind == "artist" || body.Kind == "book")) ||
 		(body.FourK && body.Quality != "" && body.Quality != QualityFourK) || len(body.Quality) > 40 {
 		webserver.Fail(w, http.StatusBadRequest, askHelp)
 		return
@@ -365,6 +373,12 @@ func (h *AskHandlers) makeAsk(w http.ResponseWriter, r *http.Request) {
 			ed[al] = rel
 		}
 		res, err = h.Svc.AskArtistEditions(ctx, h.Person(r), "mbid:"+num, body.Albums, ed)
+	case "book":
+		if !startup.FeatureOn(startup.Books) || len(body.Seasons) > 0 || len(body.Episodes) > 0 || len(body.Albums) > 0 || body.FutureOnly {
+			webserver.Fail(w, http.StatusBadRequest, askHelp)
+			return
+		}
+		res, err = h.Svc.AskBook(r.Context(), h.Person(r), body.ID, body.Format)
 	default:
 		webserver.Fail(w, http.StatusBadRequest, askHelp)
 		return
@@ -566,6 +580,18 @@ func (h *AskHandlers) getAskSettings(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	if !startup.FeatureOn(startup.Books) {
+		raw, merr := json.Marshal(s)
+		var m map[string]any
+		if merr == nil && json.Unmarshal(raw, &m) == nil {
+			delete(m, "books_per_week")
+			delete(m, "book_library_folder_id")
+			delete(m, "ebook_pick_rules_id")
+			delete(m, "audiobook_pick_rules_id")
+			webserver.WriteJSON(w, http.StatusOK, m)
+			return
+		}
+	}
 	webserver.WriteJSON(w, http.StatusOK, s)
 }
 
@@ -576,9 +602,11 @@ func (h *AskHandlers) putAskSettings(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	prev := s
 	if !webserver.Decode(w, r, &s, "send any of movies_per_week, shows_per_week, music_per_week, library_folder_id, pick_rules_id, search_on_approve, show_library_folder_id, show_pick_rules_id, music_library_folder_id, music_pick_rules_id, qualities") {
 		return
 	}
+	keepHiddenBookSettings(&prev, &s)
 	if err := SaveSettings(r.Context(), h.Store, s, h.Actor(r)); err != nil {
 		h.askError(w, err)
 		return
@@ -636,6 +664,10 @@ func (h *AskHandlers) listAskLimits(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		x.v.Used = map[string]int{KindMovies: l.Movies.Used, KindShows: l.Shows.Used, KindMusic: l.Music.Used}
+		if err := h.fillAskLimitBooks(ctx, &x.v, l); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
 		x.v.NoLimit = p.NoLimit
 		if x.v.Qualities, err = ReadPersonQualities(ctx, h.Store.Read(), x.v.UserID); err != nil {
 			webserver.Internal(w, "api", err)
@@ -693,8 +725,12 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	l := body.PersonLimit
-	if body.PerWeek != nil && l.Movies == nil && l.Shows == nil && l.Music == nil {
-		l = PersonLimit{Movies: body.PerWeek, Shows: body.PerWeek, Music: body.PerWeek}
+	if body.PerWeek != nil && l.Movies == nil && l.Shows == nil && l.Music == nil && l.Books == nil {
+		l = PersonLimit{Movies: body.PerWeek, Shows: body.PerWeek, Music: body.PerWeek, Books: body.PerWeek}
+	}
+	if err := h.keepHiddenBookLimit(r.Context(), id, &l); err != nil {
+		webserver.Internal(w, "api", err)
+		return
 	}
 	if body.Qualities != nil {
 		if err := SetPersonQualities(r.Context(), h.Store, id, *body.Qualities); errors.Is(err, database.ErrNotFound) {
@@ -721,52 +757,11 @@ func (h *AskHandlers) putAskLimit(w http.ResponseWriter, r *http.Request) {
 		h.askError(w, err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"user_id": id, "movies_per_week": l.Movies, "shows_per_week": l.Shows, "music_per_week": l.Music})
-}
-
-func (h *AskHandlers) listMessages(w http.ResponseWriter, r *http.Request) {
-	ms, unread, err := Messages(r.Context(), h.Store.Read(), h.Person(r).UserID, askLimitParam(r, 30))
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+	resp := map[string]any{"user_id": id, "movies_per_week": l.Movies, "shows_per_week": l.Shows, "music_per_week": l.Music}
+	if startup.FeatureOn(startup.Books) {
+		resp["books_per_week"] = l.Books
 	}
-	out := map[string]any{"messages": ms, "unread": unread}
-	if mayApprove(r) {
-		var n int
-		_ = h.Store.Read().QueryRowContext(r.Context(), askWaitingSQL).Scan(&n)
-		out["waiting"] = n
-	}
-	if MayManageReports(r) {
-		out["reports_open"], _ = OpenReports(r.Context(), h.Store.Read())
-	}
-	webserver.WriteJSON(w, http.StatusOK, out)
-}
-
-func (h *AskHandlers) getMyAlerts(w http.ResponseWriter, r *http.Request) {
-	t, err := ReadTargets(r.Context(), h.Store.Read(), h.Person(r).UserID)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	webserver.WriteJSON(w, http.StatusOK, t)
-}
-
-func (h *AskHandlers) putMyAlerts(w http.ResponseWriter, r *http.Request) {
-	var t Targets
-	if !webserver.Decode(w, r, &t, `send {"email": "...", "discord_id": "...", "pushover_key": "...", "new_episodes": true}`) {
-		return
-	}
-	t.DiscordID = strings.TrimSpace(t.DiscordID)
-	if err := SaveTargets(r.Context(), h.Store, h.Person(r).UserID, t); err != nil {
-		h.askError(w, err)
-		return
-	}
-	t, err := ReadTargets(r.Context(), h.Store.Read(), h.Person(r).UserID)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	webserver.WriteJSON(w, http.StatusOK, t)
+	webserver.WriteJSON(w, http.StatusOK, resp)
 }
 
 // tooManyEpisodes caps single episodes per season in an ask.

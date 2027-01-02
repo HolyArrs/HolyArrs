@@ -46,6 +46,7 @@
 					<option value="movie">{t('sources.test.movie')}</option>
 					<option value="show">{t('sources.test.show')}</option>
 					<option value="music">{t('sources.test.music')}</option>
+					{#if !session.held('books')}<option value="book">{t('books.sources.book')}</option>{/if}
 				</select>
 			</Field>
 			<Field id="sc-query" label={t('sources.test.titleField')}>

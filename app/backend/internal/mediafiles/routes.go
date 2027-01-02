@@ -39,6 +39,9 @@ type Deps struct {
 	// RouteUsable says the signed-in person may use the route pattern, so
 	// KidGate leaves the 403 to the permission gate.
 	RouteUsable func(r *http.Request, pattern string) bool
+	// BookRows asks whether a row of another module, by its id, is of a book:
+	// "download", "release", "report" and "subtitle" (see BooksGate).
+	BookRows map[string]string
 }
 
 // Handlers serves the Library files routes. Its state fields are private and

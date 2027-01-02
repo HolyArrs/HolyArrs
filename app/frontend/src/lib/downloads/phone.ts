@@ -3,7 +3,7 @@ import { serverWords } from '#lib/core/i18n/server-words.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import type { DownloadRow, EpisodeLine } from '../core/types.ts';
 
-type SubRow = Pick<DownloadRow, 'kind' | 'year' | 'covers' | 'album' | 'title' | 'name'> & { episodes?: Pick<EpisodeLine, 'season' | 'episode' | 'label' | 'name'>[] };
+type SubRow = Pick<DownloadRow, 'kind' | 'year' | 'covers' | 'album' | 'author' | 'book_format' | 'title' | 'name'> & { episodes?: Pick<EpisodeLine, 'season' | 'episode' | 'label' | 'name'>[] };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -24,6 +24,7 @@ export function subLine(r: SubRow): string {
 		return serverWords(r.covers) || '';
 	}
 	if (r.kind === 'artist') return r.album || serverWords(r.covers) || '';
+	if (r.kind === 'book') return [r.author, r.book_format ? t(`books.form.${r.book_format}`) : ''].filter(Boolean).join(' · ');
 	if (r.kind === 'movie' || r.title) return r.year ? String(r.year) : '';
 	return '';
 }

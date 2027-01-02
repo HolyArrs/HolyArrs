@@ -31,6 +31,13 @@ describe('buildNav', () => {
 		expect(lib(member)).not.toContain('/library/stats');
 		expect(lib({ ...owner, off: (h) => h === '/library/stats' })).not.toContain('/library/stats');
 	});
+	it('lists Books after Music, only when the Library has them', () => {
+		const hrefs = (n: NavInput) => buildNav(n).flatMap((g) => g.items.map((i) => i.href));
+		const on = hrefs({ ...owner, kinds: [...owner.kinds, 'book'] });
+		expect(on.indexOf('/library?kind=book')).toBe(on.indexOf('/library?kind=artist') + 1);
+		expect(hrefs(owner)).not.toContain('/library?kind=book');
+	});
+
 	it('hides Music from a Kid, because music has no age ratings', () => {
 		expect(labels({ ...member, kid: true })[1]).toEqual(['Library', ['Movies', 'TV shows']]);
 	});

@@ -18,11 +18,16 @@ const NotPresentYetWhy = "the file is not present yet; HolyArrs will try importi
 // but the local copy has not reached the size in its file list yet.
 const CopyingWhy = "the downloaded file is still being copied; HolyArrs will try importing it again"
 
+// BookPartsPendingWhy is a temporary import block: the client reported a book
+// download done, but some expected parts are not on disk yet or are still
+// incomplete.
+const BookPartsPendingWhy = "some audiobook parts are not on disk yet; HolyArrs will try importing it again"
+
 // FilesPending includes the reasons older imports stored when only the
 // shared parent folder existed. That does not prove the file was removed:
 // a seedbox sync may not have copied this particular download here yet.
 func FilesPending(reason string) bool {
-	return reason == notThereWhy || reason == NotPresentYetWhy || reason == CopyingWhy || reason == fileTakenWhy ||
+	return reason == notThereWhy || reason == NotPresentYetWhy || reason == CopyingWhy || reason == BookPartsPendingWhy || reason == fileTakenWhy ||
 		strings.HasPrefix(reason, "the file for ") && strings.HasSuffix(reason, " could not be placed: "+notInFolderWhy)
 }
 

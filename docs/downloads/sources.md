@@ -34,6 +34,8 @@ Already run one of them? Linking brings in every site at once.
 
    With Prowlarr, each indexer becomes one Indexer serving shows, movies and music, going by the categories it has.
 
+When books are enabled, Indexers can also serve books using Torznab and Newznab book categories (`7020` for ebooks and `3030` for audiobooks), querying by ISBN, author and title.
+
 :::caution
 Prowlarr needs a HolyArrs password on your account first. The card links to your account page if you have none.
 :::

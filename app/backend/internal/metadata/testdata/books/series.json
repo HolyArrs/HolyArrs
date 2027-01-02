@@ -1,0 +1,85 @@
+{
+	"schema_version": 1,
+	"id": "se-northern-shores",
+	"name": "Tales of the Northern Shores",
+	"overview": "",
+	"ids": {},
+	"authors": [
+		{
+			"id": "au-mara-ellwood",
+			"name": "Mara Ellwood"
+		},
+		{
+			"id": "au-ines-calloway",
+			"name": "Ines Calloway"
+		}
+	],
+	"books": [
+		{
+			"id": "bk-orchard-wall",
+			"title": "The Orchard Wall",
+			"authors": [
+				{
+					"id": "au-ines-calloway",
+					"name": "Ines Calloway"
+				}
+			],
+			"series": [
+				{
+					"id": "se-northern-shores",
+					"name": "Tales of the Northern Shores",
+					"position": "1",
+					"position_sort": 1,
+					"main": true
+				}
+			],
+			"language": "en",
+			"first_published": "1961",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#6f7f3f"
+			},
+			"has_ebook": true,
+			"has_audiobook": false
+		},
+		{
+			"id": "bk-salt-lantern",
+			"title": "The Salt Lantern",
+			"subtitle": "A Novel",
+			"authors": [
+				{
+					"id": "au-mara-ellwood",
+					"name": "Mara Ellwood"
+				}
+			],
+			"series": [
+				{
+					"id": "se-tidewater-lamps",
+					"name": "The Tidewater Lamps",
+					"position": "1",
+					"position_sort": 1,
+					"main": true
+				},
+				{
+					"id": "se-northern-shores",
+					"name": "Tales of the Northern Shores",
+					"position": "2",
+					"position_sort": 2
+				}
+			],
+			"language": "en",
+			"first_published": "2015-03-10",
+			"cover": {
+				"v": "c1",
+				"w": 1000,
+				"h": 1500,
+				"color": "#1f4e5f"
+			},
+			"has_ebook": true,
+			"has_audiobook": true
+		}
+	],
+	"books_complete": true
+}

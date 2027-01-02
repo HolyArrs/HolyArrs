@@ -46,6 +46,7 @@ export const artName = (id: number) => `title-art-${id}`;
 
 export function crumbFor(kind: string): { label: string; path: string } {
 	if (kind === 'show') return { label: t('mediafiles.kinds.show'), path: '/library?kind=show' };
+	if (kind === 'book') return { label: t('mediafiles.kinds.book'), path: '/library?kind=book' };
 	if (kind === 'artist') return { label: t('mediafiles.kinds.artist'), path: '/library?kind=artist' };
 	return { label: t('mediafiles.kinds.movie'), path: '/library?kind=movie' };
 }

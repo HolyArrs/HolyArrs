@@ -92,7 +92,7 @@
 					{:else if test && !test.ok && downloaderStep.found[d.id] && d.kind === 'sabnzbd'}<p class="hint" data-testid="dl-row-not-brought">{t('welcome.dl.keyNotBrought', { app: appName(downloaderStep.found[d.id]) })}{#if rowKeyPage(d.url)}{' '}<a href={rowKeyPage(d.url)} target="_blank" rel="noopener noreferrer">{t('welcome.link.getKey')}</a>{/if}</p>
 					{:else if test && !test.ok && downloaderStep.found[d.id]}<p class="hint">{t('welcome.cantReachYet')}</p>
 					{:else if test && !test.ok}<p class="form-error" role="alert">{test.text}</p>{/if}
-					{#if test?.ok && !downloaderStep.dlForm}<KindCategories id={d.id} name={d.name} main={d.category} movies={d.category_movies} shows={d.category_shows} music={d.category_music} save />{/if}
+					{#if test?.ok && !downloaderStep.dlForm}<KindCategories id={d.id} name={d.name} main={d.category} movies={d.category_movies} shows={d.category_shows} music={d.category_music} books={d.category_books} save />{/if}
 					{#if !downloaderStep.dlForm}
 						<div class="row-acts">
 							{#if test?.ok && test.paused}<button type="button" class="quiet" disabled={busy} onclick={() => downloaderStep.resumeDl(d.id)} aria-label={`${t('settings.downloaders.resume')}: ${d.name}`}>{t('settings.downloaders.resume')}</button>{/if}

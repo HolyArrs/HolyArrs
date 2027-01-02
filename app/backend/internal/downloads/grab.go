@@ -153,6 +153,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		}
 		return 0, fmt.Errorf("slot %d: %w", slotID, err)
 	}
+	if bookGrabHidden(ctx, db, slotID) {
+		return 0, staleGrab{"books are switched off"}
+	}
 	// A stopped semantic pair stays terminal even after abandonment returns its
 	// Slot to a state where a person can choose another Release.
 	attempt, err := unfinishedAttempt(ctx, db, releaseID, slotID)

@@ -20,7 +20,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { mayCopy, shownHealth, FileCheck, FolderFacts, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, kindWord, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { mayCopy, shownHealth, FileCheck, FolderFacts, FolderOtherDrive, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, kindWord, forKind, isVideo, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -40,7 +40,7 @@
 	let adding = $state(typeof location !== 'undefined' && new URLSearchParams(location.search).has('add'));
 	let path = $state('');
 	let label = $state('');
-	let kind = $state<'movie' | 'show' | 'music'>('movie');
+	let kind = $state<'movie' | 'show' | 'music' | 'book'>('movie');
 	let quality = $state('');
 	let newTags = $state<string[]>([]);
 	let onlyTagged = $state(false);
@@ -486,11 +486,12 @@
 <!-- Centred on every screen size and wider on large screens: the form is long, so its body scrolls while the buttons stay in reach. -->
 <Sheet bind:open={adding} title={t('settings.libraryFolders.addFolder')} placement="center" size="lg" onclose={addClosed}>
 	<form id="lf-add-form" class="add-form" onsubmit={add} aria-label={t('settings.libraryFolders.addFolder')}>
-		<Field id="lf-kind" label={t('settings.libraryFolders.holds')} hint={t('settings.libraryFolders.holdsHint')}>
+		<Field id="lf-kind" label={t('settings.libraryFolders.holds')} hint={kind === 'book' ? t('settings.libraryFolders.booksHint') : t('settings.libraryFolders.holdsHint')}>
 			<select id="lf-kind" class="input" bind:value={kind} onchange={() => (quality = '')}>
 				<option value="movie">{t('settings.libraryFolders.movies')}</option>
 				<option value="show">{t('settings.libraryFolders.shows')}</option>
 				<option value="music">{t('settings.libraryFolders.music')}</option>
+				{#if !session.held('books')}<option value="book">{t('settings.libraryFolders.books')}</option>{/if}
 			</select>
 		</Field>
 		<Field id="lf-path" label={t('settings.libraryFolders.path')}>
@@ -500,7 +501,7 @@
 			<label for="lf-label">{t('settings.libraryFolders.name')} <span class="muted">{t('settings.libraryFolders.optional')}</span></label>
 			<input id="lf-label" class="input" bind:value={label} placeholder={kindWord(kind)} maxlength="64" />
 		</div>
-		{#if rules.length}
+		{#if rules.length && kind !== 'book'}
 			<Field id="lf-quality" label={t('settings.libraryFolders.quality')} hint={t('settings.libraryFolders.qualityHint')}>
 				<select id="lf-quality" class="input" bind:value={quality} disabled={!canEdit}>
 					<option value="">{defaultChoice(rules, kind, titleDefaults)}</option>
@@ -518,7 +519,7 @@
 			<p class="hint only-off" role="status" data-testid="lf-only-off">{t('settings.libraryFolders.onlyTaggedOff', { label: t('settings.libraryFolders.onlyTagged') })}</p>
 		{/if}
 		<label class="only"><input type="checkbox" bind:checked={addLookOnly} aria-describedby="lf-look-hint" data-testid="lf-look-only" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
-		<p class="hint only-hint" id="lf-look-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if kind !== 'music'}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
+		<p class="hint only-hint" id="lf-look-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if isVideo(kind)}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
 		{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 	</form>
 	{#snippet footer()}<FormActions save={t('settings.libraryFolders.addButton')} form="lf-add-form" busy={saving} oncancel={() => (adding = false)} cancelLabel={t('settings.libraryFolders.cancel')} />{/snippet}
@@ -535,7 +536,7 @@
 {/if}
 
 <!-- One folder's settings, opened from its card: centred on every screen size, wider on large screens; the body scrolls. Keyed by folder: every folder gets its own boxes, so a tick or text left on one never shows on the next. -->
-<Sheet bind:open={folderOpen} title={shown ? shown.label || shown.path : ''} description={shown ? (shown.kind === 'show' ? t('settings.libraryFolders.forShows') : shown.kind === 'music' ? t('settings.libraryFolders.forMusic') : t('settings.libraryFolders.forMovies')) : undefined} placement="center" size="lg" onclose={folderClosed}>
+<Sheet bind:open={folderOpen} title={shown ? shown.label || shown.path : ''} description={shown ? forKind(shown.kind) : undefined} placement="center" size="lg" onclose={folderClosed}>
 	{#if shown}{#key shown.id}
 		{@const f = shown}
 		<div class="fs" data-testid="folder-settings" data-id={f.id}>
@@ -553,7 +554,7 @@
 						<Button type="button" onclick={() => (editing = null)}>{t('settings.libraryFolders.cancel')}</Button>
 					</form>
 				{/if}
-				{#if rules.length}
+				{#if rules.length && f.kind !== 'book'}
 					{@const q = qualityValue(f, rules, titleDefaults)}
 					<!-- A settings row: the name, then the value; the menu opens only on a tap. -->
 					<div class="qpick" class:own={q.own} data-testid="folder-quality">
@@ -602,7 +603,7 @@
 					</div>
 				</div>
 			{/if}
-			{#if f.kind !== 'music' && (canEdit || f.new_title_audio?.length)}
+			{#if isVideo(f.kind) && (canEdit || f.new_title_audio?.length)}
 				<div class="nt" data-testid="folder-audio">
 					<label class="ql" for="na-{f.id}">{t('settings.libraryFolders.newAudio')}</label>
 					<div class="nv">
@@ -611,7 +612,7 @@
 					</div>
 				</div>
 			{/if}
-			{#if f.kind !== 'music' && !f.look_only && !session.held('process_files') && (canEdit || f.process_recipe?.default_audio || f.process_recipe?.keep_audio)}
+			{#if isVideo(f.kind) && !f.look_only && !session.held('process_files') && (canEdit || f.process_recipe?.default_audio || f.process_recipe?.keep_audio)}
 				<div class="nt" data-testid="folder-process">
 					<label class="ql" for="pd-{f.id}">{t('settings.libraryFolders.processDefault')}</label>
 					<div class="nv"><FolderProcess folder={f} {canEdit} onsaved={took} /></div>
@@ -622,7 +623,7 @@
 					<span class="ql" aria-hidden="true"></span>
 					<div class="nv">
 						<label class="only"><input type="checkbox" checked={!!f.look_only} disabled={!canEdit || busyIds.includes(f.id)} onchange={(e) => setLookOnly(f, e.currentTarget)} aria-describedby="lo-{f.id}-hint" data-testid="look-only-{f.id}" /><span>{t('settings.libraryFolders.lookOnly')}</span></label>
-						<p class="hint only-hint" id="lo-{f.id}-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if f.kind !== 'music'}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
+						<p class="hint only-hint" id="lo-{f.id}-hint">{t('settings.libraryFolders.lookOnlyHint')}{#if isVideo(f.kind)}{' '}{t('settings.libraryFolders.lookOnlyOneFile', { label: t('mediafiles.copy.protect') })}{/if}</p>
 					</div>
 				</div>
 			{/if}

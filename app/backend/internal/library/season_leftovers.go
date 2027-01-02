@@ -7,6 +7,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -89,6 +90,9 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 		if mediaStays(dir, going, func(n string) bool { return strings.EqualFold(strings.TrimSuffix(n, filepath.Ext(n)), base) }) {
 			continue // a copy of the same name stays and uses them
 		}
+		if t.Kind == "book" && bookOfNameStays(dir, base, going) {
+			continue
+		}
 		for _, d := range []string{dir, filepath.Join(dir, "metadata")} {
 			ents, _ := os.ReadDir(d)
 			for _, e := range ents {
@@ -108,8 +112,13 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 			return err
 		}
 		for _, v := range vs {
-			if v.FolderName == "" || v.SharedFolder {
+			if v.FolderName == "" {
 				continue
+			}
+			if v.SharedFolder { // a book's ebook and audiobook can share one, with nobody else in it
+				if own, err := mediafiles.OnlyThisBookIn(ctx, db, v); err != nil || !own {
+					continue
+				}
 			}
 			dir, _, err := versionFolder(ctx, db, v)
 			if err != nil {
@@ -201,7 +210,7 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 			}
 			continue
 		}
-		if mediaStays(dir, going, nil) {
+		if mediaStays(dir, going, nil) || t.Kind == "book" && booksStay(dir, func(f string) bool { return going[f] }) {
 			continue
 		}
 		ents, err := os.ReadDir(dir)
@@ -272,6 +281,16 @@ func mediaStays(dir string, going map[string]bool, name func(string) bool) bool 
 		return filepath.SkipAll
 	})
 	return found
+}
+
+// bookOfNameStays says dir holds an ebook or audiobook called base that is not
+// among the files going.
+func bookOfNameStays(dir, base string, going map[string]bool) bool {
+	ents, err := os.ReadDir(dir)
+	return err != nil || slices.ContainsFunc(ents, func(e os.DirEntry) bool {
+		n := e.Name()
+		return importer.IsBookFile(n) && strings.EqualFold(strings.TrimSuffix(n, filepath.Ext(n)), base) && !going[filepath.Join(dir, n)]
+	})
 }
 
 // removeLeftoverDirs removes the folders the moved artwork left empty

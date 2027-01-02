@@ -225,6 +225,12 @@ export function rowWords(g: CalGroup, look: CaptionLook, today: string): RowWord
 		const pick = g.entries.length > 1 ? t('discover.calendarCaptions.releases', { n: g.entries.length }) : musicCaption(e, look.music);
 		return { title: e.name, lines: [e.album ?? '', pick].filter(Boolean), when: cap(kindName(kindOf(e.album_type))), quiet: false };
 	}
+	if (e.kind === 'ebook' || e.kind === 'audiobook') {
+		const by = (e.authors ?? []).join(', ');
+		const genre = serverWords(e.genres?.[0] ?? '');
+		const when = e.kind === 'audiobook' ? t('discover.calendar.audiobook') : t('discover.calendar.ebook');
+		return { title: e.name, lines: [by, genre].filter(Boolean), when, quiet: false };
+	}
 	const pick = movieCaption(e, look.movie);
 	const genre = serverWords(e.genres?.[0] ?? '');
 	const lines = [pick, pick.includes(genre) ? '' : genre, e.studio ?? ''].filter(Boolean);

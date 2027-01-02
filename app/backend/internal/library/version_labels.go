@@ -4,6 +4,7 @@ import (
 	"path/filepath"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -54,4 +55,36 @@ func customFolderOK(folder string) bool {
 		}
 	}
 	return true
+}
+
+// CleanLabel checks a Version label, which also names a folder ("<show>
+// [label]"): at most 40 bytes of plain text, no path or wildcard
+// characters, no brackets, no control, direction or zero-width
+// characters, no trailing dot, and not a name Windows keeps for devices.
+func CleanLabel(l string) (string, error) {
+	l = strings.TrimSpace(l)
+	if l == "" || len(l) > 40 || !utf8.ValidString(l) || strings.ContainsAny(l, `/\:*?"<>|[]`) || strings.HasSuffix(l, ".") {
+		return "", ErrVersionLabel
+	}
+	for _, r := range l {
+		if unicode.IsControl(r) || unicode.Is(unicode.Cf, r) || r == '\u2028' || r == '\u2029' {
+			// Cf holds the direction marks and overrides and the zero-width characters.
+			return "", ErrVersionLabel
+		}
+	}
+	if reservedName(l) {
+		return "", ErrVersionLabel
+	}
+	return l, nil
+}
+
+// reservedName is a device name Windows keeps (CON, NUL, COM1, LPT1, ...),
+// also with an extension.
+func reservedName(l string) bool {
+	base, _, _ := strings.Cut(strings.ToUpper(l), ".")
+	switch base {
+	case "CON", "PRN", "AUX", "NUL":
+		return true
+	}
+	return len(base) == 4 && (strings.HasPrefix(base, "COM") || strings.HasPrefix(base, "LPT")) && base[3] >= '0' && base[3] <= '9'
 }

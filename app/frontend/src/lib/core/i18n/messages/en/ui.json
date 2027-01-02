@@ -141,6 +141,8 @@
 	"ui.follow.movieOff": "Follow to see its dates on your calendar. Nothing is asked for.",
 	"ui.follow.artistOn": "On your calendar; you hear about new albums. Tap to stop.",
 	"ui.follow.artistOff": "Follow to see it on your calendar and hear about new albums. Nothing is asked for.",
+	"ui.follow.bookOn": "On your calendar; you hear when it comes out. Tap to stop.",
+	"ui.follow.bookOff": "Follow to see its release dates on your calendar and hear when it comes out. Nothing is asked for.",
 	"ui.follow.showWaitingOn": "On your calendar; you hear about it when it lands and about new seasons. Tap to stop.",
 	"ui.follow.showWaitingOff": "Follow to see it on your calendar and hear about it when it lands and about new seasons. Nothing is asked for.",
 	"ui.follow.showOn": "On your calendar; you hear about new episodes and seasons. Tap to stop.",

@@ -260,6 +260,11 @@ func askPart(v View) (string, []any) {
 			q += " AND json_extract(p.source_ids, '$.musicbrainz') IN (" + marks(len(ids)) + ")"
 			args = append(args, ids...)
 		}
+	case "book":
+		if v.BookFormat != "" {
+			q += " AND v.book_format = ?"
+			args = append(args, v.BookFormat)
+		}
 	}
 	return q, args
 }

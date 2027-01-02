@@ -162,6 +162,10 @@ type Hints struct {
 	// Music says the name is judged for an album search: it is read as
 	// "Artist - Album (Year) [tags]" or a scene music name.
 	Music bool
+	// Book says the name is judged for a book or audiobook search.
+	Book bool
+	// BookFormat is the form being judged ("ebook" or "audiobook").
+	BookFormat string
 	// MultiLanguages are what MULTi means on the Source the name came from
 	// (its per-Source list); a name with MULTi then carries them too.
 	MultiLanguages []string
@@ -198,6 +202,8 @@ type Result struct {
 	Show *ShowNumbers `json:"show,omitempty"`
 	// Music holds what an album Release name says; nil for movies and shows.
 	Music *MusicInfo `json:"music,omitempty"`
+	// Book holds what a book or audiobook Release name says; nil for other kinds.
+	Book *BookInfo `json:"book,omitempty"`
 	// Size is the whole Release's size in bytes when the judge knows it
 	// (0: not known). Parse leaves it unset.
 	Size int64 `json:"-"`
@@ -266,6 +272,9 @@ func (r *Result) MoreAudio() bool {
 
 // Parse reads a Release name.
 func Parse(name string, h Hints) Result {
+	if h.Book {
+		return parseBook(name, h)
+	}
 	if h.Music {
 		return parseMusic(name, h)
 	}
@@ -707,3 +716,11 @@ func StripSitePrefix(s string) string {
 	}
 	return s
 }
+
+// repostMarks follow the group at the end of a reposted name.
+// Indexers and posting tools add their own tag the same way ("-NTb-4P").
+var repostMarks = setOf("xpost", "obfuscated", "scrambled", "postbot", "4p", "4planet", "rp", "rakuten", "asrequested",
+	"alternativetorequested", "buymore", "chamele0n", "gerov", "inc0gnito", "nzbgeek", "whiterev", "captcha", "z0ids3n", "wrteam")
+
+// IsRepostMark says g is a posting tool's or indexer's tag, not a group.
+func IsRepostMark(g string) bool { return repostMarks[strings.ToLower(strings.TrimSpace(g))] }

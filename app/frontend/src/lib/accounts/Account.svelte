@@ -92,7 +92,7 @@
 	let discordPlace = $state(false);
 	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
-	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
+	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; book_id?: string; book_set_id?: string; formats?: string[]; auto_add?: boolean; unfollow: string };
 	let follows = $state<Followed[]>([]);
 	let followsQuery = $state('');
 	let followsAll = $state(false);
@@ -104,8 +104,8 @@
 	const shownFollows = $derived(followsAll || followsQuery.trim() ? filteredFollows : filteredFollows.slice(0, FOLLOWS_CAP));
 	let unfollowing = $state('');
 	const followKey = (f: Followed) => f.unfollow;
-	const followHref = (f: Followed) => (f.title_id ? `/library/${f.title_id}` : f.mbid ? `/music/album/${encodeURIComponent(f.mbid)}` : f.tmdb_id ? detailPath(f.kind === 'movie' ? 'movie' : 'show', f.tmdb_id) : '');
-	const followKind = (f: Followed) => t(`accounts.account.kind.${['artist', 'album', 'movie'].includes(f.kind) ? f.kind : 'show'}`);
+	const followHref = (f: Followed) => (f.title_id ? `/library/${f.title_id}` : f.book_set_id ? `/library/${f.kind === 'book_series' ? 'bookseries' : 'authors'}/${encodeURIComponent(f.book_set_id)}` : f.book_id ? `/title/book/${encodeURIComponent(f.book_id)}` : f.mbid ? `/music/album/${encodeURIComponent(f.mbid)}` : f.tmdb_id ? detailPath(f.kind === 'movie' ? 'movie' : 'show', f.tmdb_id) : '');
+	const followKind = (f: Followed) => t(`accounts.account.kind.${['artist', 'album', 'movie', 'book', 'book_author', 'book_series'].includes(f.kind) ? f.kind : 'show'}`);
 	function nameFollows(list: Followed[]) {
 		for (const f of list) {
 			if (f.name || !f.tmdb_id) continue;

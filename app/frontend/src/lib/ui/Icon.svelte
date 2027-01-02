@@ -1,6 +1,7 @@
 <script lang="ts" module>
 	// Icon set: each name maps to one stroke path on a 24 by 24 grid.
 	const paths = {
+		headphones: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h2.5A1.5 1.5 0 0 1 8 15.5v3A1.5 1.5 0 0 1 6.5 20H6a2 2 0 0 1-2-2zM20 14h-2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h.5a2 2 0 0 0 2-2z',
 		book: 'M6 4h12v16H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4zM4.5 17.5A1.5 1.5 0 0 1 6 16h12',
 		gamepad: 'M7.5 7h9a4.5 4.5 0 0 1 4.5 4.5v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 12.5v-1A4.5 4.5 0 0 1 7.5 7zM7.5 10v3M6 11.500h3M15.500 11h.01M17.500 12.500h.01',
 		menu: 'M4 6h16M4 12h16M4 18h16',

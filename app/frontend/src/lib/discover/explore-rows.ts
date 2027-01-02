@@ -15,7 +15,7 @@ export function recentlyAdded(titles: TitleView[], n = ROW_MAX): TitleView[] {
 	return [...titles].sort((a, b) => b.id - a.id).slice(0, n);
 }
 
-const releaseWord = (): Record<CalendarEntry['kind'], string> => ({ cinema: t('discover.exploreRows.inCinemas'), digital: t('discover.exploreRows.onDigital'), physical: t('discover.exploreRows.onDisc'), episode: '', album: t('discover.exploreRows.newAlbum') });
+const releaseWord = (): Record<CalendarEntry['kind'], string> => ({ cinema: t('discover.exploreRows.inCinemas'), digital: t('discover.exploreRows.onDigital'), physical: t('discover.exploreRows.onDisc'), episode: '', album: t('discover.exploreRows.newAlbum'), ebook: t('discover.calendar.ebook'), audiobook: t('discover.calendar.audiobook') });
 
 /** A wide card's second line: S1 · E3 · Name, On digital, or the album. */
 export function releaseLine(e: CalendarEntry): string {

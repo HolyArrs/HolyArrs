@@ -199,9 +199,10 @@ export function limitValue(v: string | number): number | null | undefined {
 }
 
 /** What a person's Save sends to their weekly limits; undefined when a box holds no number. People who approve have no limit to edit: their stored values go back as they are, beside the qualities. */
-export function limitBody(row: { no_limit?: boolean; movies_per_week?: number | null; shows_per_week?: number | null; music_per_week?: number | null }, typed: Record<LimitKind, string | number>, qualities: object, folders: object): Record<string, unknown> | undefined {
-	const own = row.no_limit
-		? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, qualities, folders }
-		: { movies_per_week: limitValue(typed.movies), shows_per_week: limitValue(typed.shows), music_per_week: limitValue(typed.music), qualities, folders };
+export function limitBody(row: { no_limit?: boolean; movies_per_week?: number | null; shows_per_week?: number | null; music_per_week?: number | null; books_per_week?: number | null }, typed: Partial<Record<LimitKind, string | number>>, qualities: object, folders: object): Record<string, unknown> | undefined {
+	const hasBooks = typed.books !== undefined;
+	const own: Record<string, unknown> = row.no_limit
+		? { movies_per_week: row.movies_per_week, shows_per_week: row.shows_per_week, music_per_week: row.music_per_week, ...(hasBooks ? { books_per_week: row.books_per_week ?? null } : {}), qualities, folders }
+		: { movies_per_week: limitValue(typed.movies ?? ''), shows_per_week: limitValue(typed.shows ?? ''), music_per_week: limitValue(typed.music ?? ''), ...(hasBooks ? { books_per_week: limitValue(typed.books ?? '') } : {}), qualities, folders };
 	return !row.no_limit && Object.values(own).includes(undefined) ? undefined : own;
 }

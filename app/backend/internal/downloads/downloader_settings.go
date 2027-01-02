@@ -18,6 +18,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -66,6 +67,7 @@ type Input struct {
 	CategoryMovies *string          `json:"category_movies"`
 	CategoryShows  *string          `json:"category_shows"`
 	CategoryMusic  *string          `json:"category_music"`
+	CategoryBooks  *string          `json:"category_books"`
 	Priority       *int             `json:"priority"`
 	PathMap        []domain.PathMap `json:"path_map"`
 	AllowLocal     *bool            `json:"allow_local_network"`
@@ -80,6 +82,7 @@ type Input struct {
 	CategoryAfterImportMovies *string `json:"category_after_import_movies"`
 	CategoryAfterImportShows  *string `json:"category_after_import_shows"`
 	CategoryAfterImportMusic  *string `json:"category_after_import_music"`
+	CategoryAfterImportBooks  *string `json:"category_after_import_books"`
 	// CategoryAfterReplace: "" clears it; qBittorrent only.
 	CategoryAfterReplace *string `json:"category_after_replace"`
 	// OwnOnly: show and change only HolyArrs's own items.
@@ -441,6 +444,13 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 		}
 		*k.out = c
 	}
+	if startup.FeatureOn(startup.Books) && in.CategoryBooks != nil {
+		c, err := checkCategory(*in.CategoryBooks, d.Adapter)
+		if err != nil {
+			return err
+		}
+		d.CategoryBooks = c
+	}
 	if in.Priority != nil {
 		if *in.Priority < 1 || *in.Priority > 50 {
 			return ErrPriority
@@ -511,6 +521,13 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 			return err
 		}
 		d.CategoryAfterImportMusic = c
+	}
+	if startup.FeatureOn(startup.Books) && in.CategoryAfterImportBooks != nil {
+		c, err := checkCategory(*in.CategoryAfterImportBooks, d.Adapter)
+		if err != nil {
+			return err
+		}
+		d.CategoryAfterImportBooks = c
 	}
 	if in.CategoryAfterReplace != nil {
 		c, err := checkCategory(*in.CategoryAfterReplace, d.Adapter)
@@ -592,7 +609,11 @@ func checkCategory(raw, adapter string) (string, error) {
 // checkAfterImport refuses a category after import on anything but
 // qBittorrent, and one that is a main category.
 func checkAfterImport(d domain.Downloader) error {
-	for _, c := range []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace} {
+	after := []string{d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace}
+	if startup.FeatureOn(startup.Books) {
+		after = append(after, d.CategoryAfterImportBooks)
+	}
+	for _, c := range after {
 		if c == "" {
 			continue
 		}
@@ -611,8 +632,21 @@ func checkAfterImport(d domain.Downloader) error {
 
 // mainCategories are the categories new items go to, without the one after import.
 func mainCategories(d domain.Downloader) []string {
+	if !startup.FeatureOn(startup.Books) && d.CategoryBooks != "" {
+		hidden := d.CategoryBooks
+		d.CategoryBooks = ""
+		if len(d.VersionCategories) > 0 {
+			kept := make([]string, 0, len(d.VersionCategories))
+			for _, c := range d.VersionCategories {
+				if !sameCategory(c, hidden) {
+					kept = append(kept, c)
+				}
+			}
+			d.VersionCategories = kept
+		}
+	}
 	d.CategoryAfterImport = ""
-	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic = "", "", ""
+	d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterImportBooks = "", "", "", ""
 	d.CategoryAfterReplace = ""
 	return d.Categories()
 }

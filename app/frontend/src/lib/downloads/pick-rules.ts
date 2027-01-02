@@ -3,7 +3,7 @@ import { t as say } from '#lib/core/i18n/i18n.svelte.ts';
 import type { PickRulesStep } from '../core/types.ts';
 import type { OwnTrait, PickRulesBody, PickRulesSize, PickRulesUse } from './types.ts';
 
-export type RulesKind = 'movie' | 'show' | 'music';
+export type RulesKind = 'movie' | 'show' | 'music' | 'ebook' | 'audiobook';
 
 export interface SizeFields {
 	min: number | '';
@@ -21,8 +21,16 @@ export const videoLadder = [
 /** The music quality ladder, low to high. */
 export const musicLadder = ['lossy_low', 'lossy_mid', 'lossy_high', 'lossless', 'lossless_hires'];
 
+/** The ebook quality ladder, low to high. */
+export const ebookLadder = ['pdf', 'mobi', 'azw3', 'epub'];
+
+/** The audiobook quality ladder, low to high. */
+export const audiobookLadder = ['audio_low', 'audio_mid', 'audio_high', 'audio_lossless'];
+
 const videoTraits = ['hevc', 'ddp_audio', 'web_dl', 'upscaled', 'dubbed_only', 'audio_description', 'hardcoded_subs', '3d', 'cam', 'telesync', 'remux', 'av1', 'dv', 'hdr10', 'hdr10plus', 'atmos', 'h264', 'dts_audio', 'truehd_audio', 'dv_no_fallback', 'sdr_4k', 'h264_4k'];
 const musicTraits = ['cd_source', 'web_source', 'vinyl_source', 'log_cue', 'hires', 'mp3', 'aac', 'opus', 'vorbis', 'flac', 'alac', 'single_image', 'lossy_transcode', 'deluxe'];
+const ebookTraits = ['epub', 'azw3', 'mobi', 'pdf', 'retail', 'dual_form'];
+const audiobookTraits = ['m4b', 'mp3', 'aac', 'opus', 'flac', 'unabridged', 'abridged', 'full_cast', 'dramatized', 'dual_form'];
 
 /** Traits that can only be in Never. */
 export const safetyTraits = ['sample', 'executable', 'password_protected', 'disc_image'];
@@ -105,6 +113,18 @@ export const kindChoices: [RulesKind, string][] = [
 	tup<[RulesKind, string]>('music', () => say('downloads.kind.music'))
 ];
 
+export const bookKindChoices: [RulesKind, string][] = [
+	tup<[RulesKind, string]>('ebook', () => say('books.form.ebook')),
+	tup<[RulesKind, string]>('audiobook', () => say('books.form.audiobook'))
+];
+
+export const allKindChoices: [RulesKind, string][] = [...kindChoices, ...bookKindChoices];
+
+/** Kind choices shown in Pick rules; ebook and audiobook appear only while books are on. */
+export function kindChoicesFor(booksOn: boolean): [RulesKind, string][] {
+	return booksOn ? allKindChoices : kindChoices;
+}
+
 export const preferChoices: { value: PickRulesBody['protocol']['prefer']; label: string }[] = [
 	{ value: 'either', get label() { return say('downloads.pr.either'); } },
 	{ value: 'torrent', label: 'Torrent' },
@@ -147,9 +167,27 @@ export function isMusic(kinds: string[]): boolean {
 	return kinds.includes('music');
 }
 
+/** Whether the kinds are ebook or audiobook (each stands alone). */
+export function isBookRules(kinds: string[]): boolean {
+	return kinds.includes('ebook') || kinds.includes('audiobook');
+}
+
+/** Which ladder the kinds belong to. */
+export function ladderKind(kinds: string[]): 'video' | 'music' | 'ebook' | 'audiobook' {
+	if (kinds.includes('music')) return 'music';
+	if (kinds.includes('ebook')) return 'ebook';
+	if (kinds.includes('audiobook')) return 'audiobook';
+	return 'video';
+}
+
 /** The quality ladder for the kinds. */
 export function ladderFor(kinds: string[]): string[] {
-	return isMusic(kinds) ? musicLadder : videoLadder;
+	switch (ladderKind(kinds)) {
+		case 'music': return musicLadder;
+		case 'ebook': return ebookLadder;
+		case 'audiobook': return audiobookLadder;
+		default: return videoLadder;
+	}
 }
 
 /** A quality step in plain words. */
@@ -170,7 +208,8 @@ export function traitLabel(t: string, mine: OwnTrait[] = []): string {
 
 /** Traits that can earn points or be a must-have for the kinds, your own last. */
 export function traitsFor(kinds: string[], mine: OwnTrait[] = []): string[] {
-	return [...(isMusic(kinds) ? musicTraits : videoTraits), ...mine.map((o) => o.key)];
+	const base = ladderKind(kinds) === 'music' ? musicTraits : ladderKind(kinds) === 'ebook' ? ebookTraits : ladderKind(kinds) === 'audiobook' ? audiobookTraits : videoTraits;
+	return [...base, ...mine.map((o) => o.key)];
 }
 
 /** Traits Never may hold: the kind's own, yours and the safety ones. */
@@ -277,19 +316,52 @@ export function checkSizeTrait(name: string, over: string, upTo: string): Record
 	return err;
 }
 
-/** Turns one kind on or off; music cannot share with movies or TV shows. */
+/** Turns one kind on or off; music, ebook and audiobook each stand alone. */
 export function toggleKind(kinds: string[], kind: RulesKind, on: boolean): string[] {
 	if (!on) return kinds.filter((k) => k !== kind);
-	if (kind === 'music') return ['music'];
-	const next = new Set(kinds.filter((k) => k !== 'music'));
+	if (kind === 'music' || kind === 'ebook' || kind === 'audiobook') return [kind];
+	const next = new Set(kinds.filter((k) => k !== 'music' && k !== 'ebook' && k !== 'audiobook'));
 	next.add(kind);
-	return kindChoices.map(([k]) => k).filter((k) => next.has(k));
+	return allKindChoices.map(([k]) => k).filter((k) => next.has(k));
 }
 
 const gb = 2 ** 30;
 
 /** Where new Pick rules start: sensible steps, the safety Nevers, no traits. */
 export function blankBody(kind: RulesKind): PickRulesBody {
+	if (kind === 'ebook') {
+		return {
+			steps: ebookLadder.map((quality) => ({ quality, allowed: true })),
+			good_enough_at: 'epub',
+			traits: [],
+			must_have: [],
+			never: ['sample', 'executable', 'password_protected'],
+			min_points: -10,
+			size_limits: {},
+			protocol: { prefer: 'either', wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false },
+			language: { wanted: [], original_ok: true },
+			order: 'quality_then_points',
+			upgrade_min_points: 10,
+			proper_policy: { mode: 'take_any' }
+		};
+	}
+	if (kind === 'audiobook') {
+		const on = ['audio_mid', 'audio_high', 'audio_lossless'];
+		return {
+			steps: audiobookLadder.map((quality) => ({ quality, allowed: on.includes(quality) })),
+			good_enough_at: 'audio_high',
+			traits: [],
+			must_have: [],
+			never: ['sample', 'executable', 'password_protected'],
+			min_points: -10,
+			size_limits: {},
+			protocol: { prefer: 'either', wait_minutes_torrent: 0, wait_minutes_usenet: 0, skip_wait_at_good_enough: false },
+			language: { wanted: [], original_ok: true },
+			order: 'quality_then_points',
+			upgrade_min_points: 10,
+			proper_policy: { mode: 'take_any' }
+		};
+	}
 	const music = kind === 'music';
 	const on = music ? ['lossy_high', 'lossless', 'lossless_hires'] : ['720p_tv', '720p_web', '720p_bluray', '1080p_tv', '1080p_web', '1080p_bluray'];
 	return {
@@ -334,8 +406,9 @@ export function checkBody(name: string, kinds: string[], body: PickRulesBody, mi
 
 	if (kinds.length === 0 || kinds.length > 3) err.kinds = say('downloads.pr.err.kinds');
 	else if (new Set(kinds).size !== kinds.length) err.kinds = say('downloads.pr.err.kindOnce');
-	else if (kinds.some((k) => !kindChoices.some(([c]) => c === k))) err.kinds = say('downloads.pr.err.kinds');
+	else if (kinds.some((k) => !allKindChoices.some(([c]) => c === k))) err.kinds = say('downloads.pr.err.kinds');
 	else if (isMusic(kinds) && kinds.length > 1) err.kinds = say('downloads.pr.err.musicAlone');
+	else if (isBookRules(kinds) && kinds.length > 1) err.kinds = say('books.pr.alone');
 
 	const ladder = ladderFor(kinds);
 	const qualities = body.steps.map((s) => s.quality);

@@ -26,7 +26,7 @@ func TestApproveKeepsBothCopies(t *testing.T) {
 	ctx := context.Background()
 	fourKFolder := personFolder(t, r, "movie", "Movies 4K")
 	fourK := rulesNamed(t, r, "name = '4K'")
-	other := rulesNamed(t, r, "name != '4K' AND kinds NOT LIKE '%music%' ORDER BY id DESC")
+	other := rulesNamed(t, r, "name != '4K' AND kinds LIKE '%movie%' ORDER BY id DESC")
 	defs := library.TitleDefaults{Movie: library.KindDefaults{FourK: true, FourKLibraryFolderID: fourKFolder}, Show: library.KindDefaults{FourK: true}}
 	if err := library.SetTitleDefaults(ctx, r.st, defs, []string{"movie_four_k", "movie_four_k_library_folder_id", "show_four_k"}, domain.System); err != nil {
 		t.Fatal(err)

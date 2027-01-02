@@ -94,6 +94,20 @@ func feed(rows []calendarRow, base string, now time.Time) string {
 			summary = e.Name + " - " + e.Album
 			id = "album-" + strconv.FormatInt(e.PartID, 10)
 			page += "/albums/" + strconv.FormatInt(e.PartID, 10)
+		case "ebook", "audiobook":
+			formLabel := "Ebook"
+			if e.Kind == "audiobook" {
+				formLabel = "Audiobook"
+			}
+			summary = fmt.Sprintf("%s (%s)", e.Name, formLabel)
+			if e.VersionID > 0 {
+				id = fmt.Sprintf("book-%d-%s-%d", e.TitleID, e.Kind, e.VersionID)
+			} else if e.TitleID > 0 {
+				id = fmt.Sprintf("book-%d-%s", e.TitleID, e.Kind)
+			} else {
+				id = fmt.Sprintf("book-%s-%s", e.BookID, e.Kind)
+				page = "/title/book/" + url.PathEscape(e.BookID)
+			}
 		default:
 			// One date per movie, as on the Calendar page: the first day it
 			// is out at home, else its cinema day. The id stays when the day

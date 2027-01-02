@@ -223,7 +223,7 @@ func samePath(a, b string) bool {
 func (im *Importer) byHandPlaces(ctx context.Context, db database.Lister, folders []mediafiles.LibraryFolder) (ByHandPlaces, error) {
 	ps := ByHandPlaces{Library: []string{}, Downloaders: []string{}, Extra: []string{}, Watch: []string{}}
 	for _, lf := range folders {
-		if !wholeDisk(lf.Path) {
+		if !wholeDisk(lf.Path) && !lf.HeldBack() {
 			ps.Library = append(ps.Library, lf.Path)
 		}
 	}

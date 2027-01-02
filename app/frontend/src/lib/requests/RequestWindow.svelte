@@ -79,7 +79,7 @@
 	$effect(() => {
 		void partKey;
 		const a = untrack(() => picked);
-		if (!a.title_id || (a.state !== 'approved' && a.state !== 'available') || a.kind === 'movie') return;
+		if (!a.title_id || (a.state !== 'approved' && a.state !== 'available') || a.kind === 'movie' || a.kind === 'book') return;
 		const id = a.title_id;
 		const ctl = new AbortController();
 		const load =
@@ -110,7 +110,7 @@
 		const live = ctx.live(a);
 		const part: LifeFacts = partial && partial.id === a.title_id ? partial.facts : {};
 		if (live.phase) return lifecycle(a, { ...part, ...live });
-		const out = a.kind === 'artist' ? '' : upcoming(a, ctx.info(a), (season) => ctx.episodes(a.tmdb_id, season)?.map((e) => e.air_day ?? '').filter(Boolean).sort()[0] ?? null);
+		const out = a.kind === 'artist' || a.kind === 'book' ? '' : upcoming(a, ctx.info(a), (season) => ctx.episodes(a.tmdb_id, season)?.map((e) => e.air_day ?? '').filter(Boolean).sort()[0] ?? null);
 		return lifecycle(a, out ? { ...part, upcoming: shortDate(out) } : live.upcoming !== undefined ? { ...part, upcoming: live.upcoming } : part);
 	});
 	const failed = $derived(status && askTab(picked) === 'failed');
@@ -151,8 +151,8 @@
 	/** What Approve would get, only where it narrows the choice: seasons for a show, albums for music. */
 	const count = (a: Ask) => askedFor(a, { seasons: ctx.info(a)?.seasons.length });
 	const pageHref = $derived(askHref(picked));
-	const pageLabel = $derived(t(picked.kind === 'show' ? 'requests.window.pageShow' : picked.kind === 'artist' ? 'requests.window.pageArtist' : 'requests.window.pageMovie'));
-	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : 'requests.kind.movie');
+	const pageLabel = $derived(t(picked.kind === 'show' ? 'requests.window.pageShow' : picked.kind === 'artist' ? 'requests.window.pageArtist' : picked.kind === 'book' ? 'requests.window.pageBook' : 'requests.window.pageMovie'));
+	const kindOf = (a: Ask) => t(a.kind === 'show' ? 'requests.kind.show' : a.kind === 'artist' ? 'requests.kind.artist' : a.kind === 'book' ? 'books.sources.book' : 'requests.kind.movie');
 
 	// Choose what to get: the title lifts into the corner, the sheet rises inside the frame.
 	let choosing = $state(false);
@@ -304,7 +304,7 @@
 					label={t('requests.window.bannerLabel', { name: picked.name, who: personText(ctx.who(picked).name) })}
 					testid="ask-banner"
 					kind={picked.kind === 'movie' || picked.kind === 'show' ? picked.kind : undefined}
-					tmdb={picked.kind === 'artist' ? null : picked.tmdb_id}
+					tmdb={picked.kind === 'artist' || picked.kind === 'book' ? null : picked.tmdb_id}
 					title={picked.name}
 					{pictures}
 					thumb={music ? (artistPhoto(picked) ? proxied(artistPhoto(picked)!) : null) : picked.poster ? to(picked.poster) : null}

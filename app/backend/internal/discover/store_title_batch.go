@@ -8,21 +8,31 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
 
-// titleBatch holds the movie Slots (with their Downloads and Files) and the
+// titleBatch holds the Slots of movies and books (with their Downloads and Files) and the
 // asks of every Title, read in a few queries, so listing all Titles does
 // not query them once per Title.
 type titleBatch struct {
-	slots     map[int64][]mediafiles.Slot // by title id (movies only)
+	slots     map[int64][]mediafiles.Slot // by title id
 	downloads map[int64]domain.Download
 	files     map[int64]mediafiles.File
 	labels    map[int64]mediafiles.Version
 	asks      map[int64][]requests.View
+}
+
+// slotKindsSQL are the kinds whose Slots a list reads along with the Title:
+// one Item each, unlike shows and artists, which come as counts.
+func slotKindsSQL() string {
+	if startup.FeatureOn(startup.Books) {
+		return "t.kind IN ('movie', 'book')"
+	}
+	return "t.kind = 'movie'"
 }
 
 type titleBatchKey struct{}
@@ -48,15 +58,16 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 	db := h.Store.Reader(ctx)
 	b := &titleBatch{slots: map[int64][]mediafiles.Slot{}, downloads: map[int64]domain.Download{}, files: map[int64]mediafiles.File{},
 		labels: map[int64]mediafiles.Version{}, asks: map[int64][]requests.View{}}
-	movieItems := " FROM items i JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie'" + selection.And("t.id")
+	kinds := slotKindsSQL()
+	itemsOf := " FROM items i JOIN titles t ON t.id = i.title_id WHERE " + kinds + selection.And("t.id")
 	args := selection.Args()
 	var err error
-	if selection.Holds("movie") {
+	if selection.Holds("movie") || selection.Holds("book") {
 		// Scan only the Slot columns View uses instead of decoding every column
 		// and JSON actor field via reflection for tens of thousands of slots.
 		slotRows, err := db.QueryContext(ctx, `SELECT i.title_id, s.id, s.item_id, s.version_id, s.state, s.active_download_id, s.file_id, s.last_reason, s.chosen_release_id, s.updated_at
 			FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-			WHERE t.kind = 'movie'`+selection.And("t.id")+` ORDER BY s.id`, args...)
+			WHERE `+kinds+selection.And("t.id")+` ORDER BY s.id`, args...)
 		if err != nil {
 			return ctx, err
 		}
@@ -103,9 +114,9 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 		}
 		slotRows.Close()
 
-		movieSlots := "item_id IN (SELECT i.id" + movieItems + ")"
+		theirSlots := "item_id IN (SELECT i.id" + itemsOf + ")"
 		if hasActiveDL {
-			ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+movieSlots+")", args...)
+			ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+theirSlots+")", args...)
 			if err != nil {
 				return ctx, err
 			}
@@ -118,7 +129,7 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 				fileRows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.quality,
 					CASE WHEN json_valid(f.media_info) THEN json_extract(f.media_info, '$.runtime_seconds') END
 					FROM files f WHERE f.id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-						WHERE t.kind = 'movie'`+selection.And("t.id")+` AND s.file_id IS NOT NULL)`, args...)
+						WHERE `+kinds+selection.And("t.id")+` AND s.file_id IS NOT NULL)`, args...)
 				if err != nil {
 					return ctx, err
 				}
@@ -142,7 +153,7 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 				}
 				fileRows.Close()
 			} else {
-				fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+movieSlots+")", args...)
+				fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+theirSlots+")", args...)
 				if err != nil {
 					return ctx, err
 				}
@@ -152,7 +163,7 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 			}
 		}
 		// Reuse versions already loaded by WithTitleFacts when present so we do
-		// not query and decode every movie Version a second time.
+		// not query and decode every Version a second time.
 		if f := factsOf(ctx); f != nil {
 			for _, vs := range f.versions {
 				for _, v := range vs {
@@ -160,7 +171,7 @@ func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.
 				}
 			}
 		} else {
-			vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT id FROM titles WHERE kind = 'movie')"+selection.And("title_id"), args...)
+			vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT t.id FROM titles t WHERE "+kinds+")"+selection.And("title_id"), args...)
 			if err != nil {
 				return ctx, err
 			}

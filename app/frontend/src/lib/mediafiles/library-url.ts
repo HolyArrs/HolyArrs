@@ -2,6 +2,7 @@
 import { copyCodecs } from './copies.ts';
 import { filters, kinds, type Filter, type Kind } from './library.ts';
 import { defaultSort, loadSort, sortsFor, startDir, type FilterState, type Kept, type SortDir, type SortKey } from './table.ts';
+import { formFilters, type FormFilter } from './book-shelf.ts';
 import type { View } from './library-view.ts';
 
 export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
@@ -19,10 +20,12 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 		codec: k === 'movie' && codec !== 'all' && (copyCodecs as readonly string[]).includes(codec) ? codec : '',
 		resolution: (k === 'movie' || k === 'show') && Number.isSafeInteger(resolution) && resolution > 0 ? resolution : 0,
 		subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
-		watched: k !== 'artist' && p.get('watched') === 'anyone',
+		watched: k !== 'artist' && k !== 'book' && p.get('watched') === 'anyone',
 		mine: p.get('mine') === '1',
-		copies: k !== 'artist' && p.get('copies') === '1',
+		copies: k !== 'artist' && k !== 'book' && p.get('copies') === '1',
 		length: (k === null || k === 'all' || k === 'movie') && p.get('length') === 'off',
+		forms: k === 'book' && formFilters.includes(p.get('forms') as FormFilter) ? (p.get('forms') as FormFilter) : 'any',
+		author: k === 'book' && /^[1-9]\d{0,14}$/.test(p.get('author') ?? '') ? Number(p.get('author')) : 0,
 		status: filters.some(([f]) => f === status) ? status : 'all',
 		kept: kept === 'on' || kept === 'off' || kept === 'later' ? kept : 'any',
 		asker: asker === 'me' || (asker && /^[1-9]\d*$/.test(asker)) ? asker : 'anyone',
@@ -48,6 +51,12 @@ export function readLibrarySort(p: Pick<URLSearchParams, 'get'>, k: Kind, me: nu
 // Show missing: a collection's movies the Library lacks, under its heading; only = the headings and those movies.
 export const readMissing = (v: string | null): 'off' | 'on' | 'only' => (v === 'on' || v === 'only' ? v : 'off');
 
+/** What the list is grouped by: movies by collection, books by book series or by author. */
+export function readGrouping(p: Pick<URLSearchParams, 'get'>): { sets: boolean; byAuthor: boolean } {
+	const byAuthor = p.get('kind') === 'book' && p.get('group') === 'author';
+	return { sets: byAuthor || p.get('group') === 'series', byAuthor };
+}
+
 /** The view the address asks for (?layout=), else saved: the view picked last on this page, saved to the account so every device opens on it. Rows is the view everyone starts on; a view picked before that default was set is not carried over. */
 export function readLibraryView(asked: string | null, saved: () => unknown): View {
 	if (asked === 'rows') return 'rows';
@@ -59,8 +68,8 @@ export function readLibraryView(asked: string | null, saved: () => unknown): Vie
 }
 
 /** The Library address for what is chosen now; defaults stay out of it, and the old layout word goes. */
-export function libraryAddress(from: { href: string }, s: { kind: Kind; filter: FilterState; q: string; sort: { key: SortKey; dir: SortDir }; groupSets: boolean; missingMode: 'off' | 'on' | 'only' }): URL {
-	const { kind, filter, q, sort, groupSets, missingMode } = s;
+export function libraryAddress(from: { href: string }, s: { kind: Kind; filter: FilterState; q: string; sort: { key: SortKey; dir: SortDir }; groupSets: boolean; byAuthor?: boolean; missingMode: 'off' | 'on' | 'only' }): URL {
+	const { kind, filter, q, sort, groupSets, byAuthor, missingMode } = s;
 	const url = new URL(from.href);
 	const set = (k: string, v: string | null) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
 	set('kind', kind === 'all' ? null : kind);
@@ -76,11 +85,13 @@ export function libraryAddress(from: { href: string }, s: { kind: Kind; filter: 
 	set('mine', filter.mine ? '1' : null);
 	set('copies', filter.copies ? '1' : null);
 	set('length', filter.length ? 'off' : null);
+	set('forms', filter.forms && filter.forms !== 'any' ? filter.forms : null);
+	set('author', filter.author ? String(filter.author) : null);
 	set('q', q || null);
 	const d = defaultSort(kind === 'all' ? 'all' : kind);
 	set('sort', sort.key === d.key ? null : sort.key);
 	set('dir', sort.dir === (sort.key === d.key ? d.dir : startDir(sort.key)) ? null : sort.dir);
-	set('group', groupSets ? 'series' : null);
+	set('group', groupSets ? (byAuthor ? 'author' : 'series') : null);
 	set('missing', groupSets && missingMode !== 'off' ? missingMode : null);
 	url.searchParams.delete('layout');
 	return url;

@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"io/fs"
 	"os"
 	"path"
@@ -26,6 +27,7 @@ type neighbours struct {
 	files   map[string]bool // their files, without what a scan only noted
 	beside  bool            // they have something here outside dirs
 	flagged bool            // the Library says the folder is shared
+	book    bool            // the Version is one of a book
 }
 
 // readNeighbours finds the neighbours of Version id in folder of the Library
@@ -36,6 +38,10 @@ func readNeighbours(ctx context.Context, db database.Lister, id, lf int64, root,
 		return n, nil
 	}
 	n.fold = FoldsCase(root)
+	var err error
+	if n.book, err = mediafiles.IsBookVersion(ctx, db, id); err != nil {
+		return n, err
+	}
 	all, err := mediafiles.Neighbours(ctx, db, id, lf, folder)
 	if err != nil {
 		return n, err
@@ -91,7 +97,7 @@ func movieJoins(ctx context.Context, db database.Lister, p MovePlan, used []medi
 // notes on those in the new folder of a File that arrives.
 func (p MovePlan) leave(tx *sql.Tx) error {
 	if !p.joined {
-		if err := mediafiles.ShareIfOthers(tx, p.VersionID); err != nil {
+		if err := errors.Join(mediafiles.ShareIfOthers(tx, p.VersionID), mediafiles.ShareBookFoldersTx(tx, p.VersionID)); err != nil {
 			return err
 		}
 	} else {
@@ -128,7 +134,7 @@ var (
 // shared that holds a video nobody knows, only what is named after its Files
 // goes, and folders in which it has a File and nobody else has.
 func (n neighbours) ownRest(p MovePlan) func(string) bool {
-	if !n.beside && !n.flagged {
+	if !n.beside && !n.flagged && !n.book {
 		return nil
 	}
 	own, dirs, going := map[string]bool{}, []string{}, map[string]bool{}
@@ -190,7 +196,7 @@ func (n neighbours) ownRest(p MovePlan) func(string) bool {
 	is := func(f string) bool {
 		return going[f] || own[f] && !n.has(p, f) || slices.ContainsFunc(dirs, func(d string) bool { return f == d || strings.HasPrefix(f, d+string(filepath.Separator)) })
 	}
-	if !n.beside && !foreignVideo(p.FromDir, is) {
+	if !n.beside && !foreignVideo(p.FromDir, is) && !(n.book && booksStay(p.FromDir, is)) {
 		return nil
 	}
 	return is
@@ -250,6 +256,20 @@ func (n neighbours) named(p MovePlan, full string) bool {
 		}
 	}
 	return false
+}
+
+// booksStay says there is an ebook or audiobook in dir, or below it, that own
+// does not take. A folder that cannot be read counts as holding one.
+func booksStay(dir string, own func(string) bool) bool {
+	found := false
+	_ = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || !d.IsDir() && importer.IsBookFile(d.Name()) && !own(p) {
+			found = true
+			return filepath.SkipAll
+		}
+		return nil
+	})
+	return found
 }
 
 // foreignVideo says a folder holds a video that is no extra, or a link, besides

@@ -7,10 +7,11 @@
 	import Button from '#lib/ui/Button.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { airDateChoices, colonChoices, deletedChoice, deletedChoices, multiEpisodeChoices, illegalChoices, withDeletedChoice, type DeletedChoice, musicWords, showWords, type EpisodeExamples, type FileRules, type MusicExamples, type NamingSettings, type NamingView } from '#lib/mediafiles/index.ts';
+	import { airDateChoices, bookWords, colonChoices, deletedChoice, deletedChoices, multiEpisodeChoices, illegalChoices, withDeletedChoice, type BookExamples, type DeletedChoice, musicWords, showWords, type EpisodeExamples, type FileRules, type MusicExamples, type NamingSettings, type NamingView } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 
@@ -21,6 +22,7 @@
 	let exampleFolder = $state('');
 	let episodes = $state<EpisodeExamples | undefined>(undefined);
 	let music = $state<MusicExamples | undefined>(undefined);
+	let books = $state<BookExamples | undefined>(undefined);
 	let exampleError = $state('');
 	let loaded = $state(false);
 	let busy = $state(false);
@@ -53,6 +55,7 @@
 			exampleFolder = n.example_folder;
 			episodes = n.example_episodes;
 			music = n.example_music;
+			books = n.example_books;
 			fr = f;
 			opened = { ...f };
 			saved = snapshot();
@@ -94,6 +97,8 @@
 			show_illegal: ns.illegal,
 			music_colon: ns.colon,
 			music_illegal: ns.illegal,
+			book_colon: ns.colon,
+			book_illegal: ns.illegal,
 			title_language: ns.title_language ?? '',
 			show_folder_pattern: ns.show_folder_pattern,
 			season_folders: ns.season_folders,
@@ -110,12 +115,18 @@
 			track_pattern: ns.track_pattern,
 			multi_disc_track_pattern: ns.multi_disc_track_pattern,
 			disc_folders: ns.disc_folders,
-			disc_folder_pattern: ns.disc_folder_pattern
+			disc_folder_pattern: ns.disc_folder_pattern,
+			book_author_folder_pattern: ns.book_author_folder_pattern,
+			book_series_folders: ns.book_series_folders,
+			book_series_folder_pattern: ns.book_series_folder_pattern,
+			book_folder_pattern: ns.book_folder_pattern,
+			book_file_pattern: ns.book_file_pattern,
+			book_part_pattern: ns.book_part_pattern
 		};
 		const mine = ++ask;
 		const timer = setTimeout(async () => {
 			try {
-				const r = await api.post<{ example: string; example_folder: string; example_episodes?: EpisodeExamples; example_music?: MusicExamples }>(
+				const r = await api.post<{ example: string; example_folder: string; example_episodes?: EpisodeExamples; example_music?: MusicExamples; example_books?: BookExamples }>(
 					'/settings/naming/example',
 					body
 				);
@@ -124,6 +135,7 @@
 				exampleFolder = r.example_folder;
 				episodes = r.example_episodes;
 				music = r.example_music;
+				books = r.example_books;
 				exampleError = '';
 			} catch (e) {
 				if (mine === ask) exampleError = message(e);
@@ -157,7 +169,7 @@
 		}
 		busy = true;
 		try {
-			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit, show_colon: ns.colon, music_colon: ns.colon, show_illegal: ns.illegal, music_illegal: ns.illegal });
+			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit, show_colon: ns.colon, music_colon: ns.colon, book_colon: ns.colon, show_illegal: ns.illegal, music_illegal: ns.illegal, book_illegal: ns.illegal });
 			ns = n.naming;
 			mergedNote = mergeNote(n.naming);
 			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, unkeep_deleted_tracks: fr.unkeep_deleted_tracks, look_again_deleted_tracks: fr.look_again_deleted_tracks, id_files: fr.id_files });
@@ -215,11 +227,11 @@
 		ns.episode_pattern = st.episode;
 	}
 
-	type PatternKey = 'file_pattern' | 'folder_pattern' | 'show_folder_pattern' | 'season_folder_pattern' | 'episode_pattern' | 'specials_folder' | 'daily_pattern' | 'anime_pattern' | 'artist_folder_pattern' | 'album_folder_pattern' | 'track_pattern' | 'multi_disc_track_pattern' | 'disc_folder_pattern';
-	type WordList = 'movie' | 'show' | 'music';
+	type PatternKey = 'file_pattern' | 'folder_pattern' | 'show_folder_pattern' | 'season_folder_pattern' | 'episode_pattern' | 'specials_folder' | 'daily_pattern' | 'anime_pattern' | 'artist_folder_pattern' | 'album_folder_pattern' | 'track_pattern' | 'multi_disc_track_pattern' | 'disc_folder_pattern' | 'book_author_folder_pattern' | 'book_series_folder_pattern' | 'book_folder_pattern' | 'book_file_pattern' | 'book_part_pattern';
+	type WordList = 'movie' | 'show' | 'music' | 'book';
 	// The word lists add to the pattern whose "?" opened them last (the main file pattern until then).
-	let wordTarget = $state<Record<WordList, PatternKey>>({ movie: 'file_pattern', show: 'episode_pattern', music: 'track_pattern' });
-	let wordLists = $state<Record<WordList, HTMLDetailsElement | undefined>>({ movie: undefined, show: undefined, music: undefined });
+	let wordTarget = $state<Record<WordList, PatternKey>>({ movie: 'file_pattern', show: 'episode_pattern', music: 'track_pattern', book: 'book_file_pattern' });
+	let wordLists = $state<Record<WordList, HTMLDetailsElement | undefined>>({ movie: undefined, show: undefined, music: undefined, book: undefined });
 	function addWord(list: WordList, w: string) {
 		const target = wordTarget[list];
 		const cur = ns[target] ?? '';
@@ -364,7 +376,7 @@
 				<summary class="small">{t('settings.naming.words')}</summary>
 				<dl>
 					{#each Object.entries(words)
-						.filter(([w]) => !showWords.includes(w) && !musicWords.includes(w))
+						.filter(([w]) => !showWords.includes(w) && !musicWords.includes(w) && !bookWords.includes(w))
 						.sort() as [w, about] (w)}
 						<dt>
 							<Button variant="plain" class="mono" type="button" onclick={() => addWord('movie', w)} aria-label={t('settings.naming.addToFile', { word: '{' + w + '}' })}>{'{'}{w}{'}'}</Button>
@@ -489,12 +501,54 @@
 			</SettingsCard>
 		</div>
 
+		{#if !session.held('books')}
+		<div data-testid="book-naming">
+			<SettingsCard id="book-names" title={t('books.naming.card')} advancedName={t('books.naming.advanced')}>
+				<Field id="book-author-folder-pattern" label={t('books.naming.authorFolder')} hint={t('books.naming.authorFolderHint')}>
+					{@render pattern('book-author-folder-pattern', 'book_author_folder_pattern', 'book', seeError || books?.author_folder || '', false)}
+				</Field>
+				<Field id="book-folder-pattern" label={t('books.naming.bookFolder')} hint={t('books.naming.bookFolderHint')}>
+					{@render pattern('book-folder-pattern', 'book_folder_pattern', 'book', seeError || books?.book_folder || '', false)}
+				</Field>
+				<Field id="book-file-pattern" label={t('books.naming.filePattern')} hint={t('books.naming.filePatternHint')}>
+					{@render pattern('book-file-pattern', 'book_file_pattern', 'book', seeError || books?.ebook || '', false)}
+				</Field>
+				<Field id="book-part-pattern" label={t('books.naming.partPattern')} hint={t('books.naming.partPatternHint')}>
+					{@render pattern('book-part-pattern', 'book_part_pattern', 'book', seeError || books?.audiobook_part || '', false)}
+				</Field>
+				<details class="words" bind:this={wordLists.book}>
+					<summary class="small">{t('books.naming.words')}</summary>
+					<dl>
+						{#each Object.entries(words)
+							.filter(([w]) => bookWords.includes(w) || ['year', 'edition', 'format'].includes(w))
+							.sort() as [w, about] (w)}
+							<dt>
+								<Button variant="plain" class="mono" type="button" onclick={() => addWord('book', w)} aria-label={t('books.naming.addWord', { word: '{' + w + '}' })}>{'{'}{w}{'}'}</Button>
+							</dt>
+							<dd class="small muted">{about}</dd>
+						{/each}
+					</dl>
+				</details>
+				{#snippet advanced()}
+				<label class="checkline">
+					<input id="book-series-folders" type="checkbox" bind:checked={ns.book_series_folders} />
+					<span><b>{t('books.naming.booksetFolders')}</b><br /><span class="hint">{t('books.naming.booksetFoldersHint')}</span></span>
+				</label>
+				<Field id="book-series-folder-pattern" label={t('books.naming.booksetPattern')} hint={t('books.naming.booksetPatternHint')}>
+					{@render pattern('book-series-folder-pattern', 'book_series_folder_pattern', 'book', seeError || books?.series_folder || '', !ns.book_series_folders)}
+				</Field>
+				{/snippet}
+			</SettingsCard>
+		</div>
+		{/if}
+
 		<SettingsCard id="importing" title={t('settings.naming.importing')}>
 			<fieldset class="rename-parts">
 				<legend><b>{t('settings.naming.rename')}</b></legend>
 				<label class="checkline"><input id="rename-on-import" type="checkbox" bind:checked={ns.rename_on_import} /><span>{t('settings.naming.renameMovies')}</span></label>
 				<label class="checkline"><input id="show-rename-on-import" type="checkbox" bind:checked={ns.show_rename_on_import} /><span>{t('settings.naming.renameShows')}</span></label>
 				<label class="checkline"><input id="music-rename-on-import" type="checkbox" bind:checked={ns.music_rename_on_import} /><span>{t('settings.naming.renameMusic')}</span></label>
+				{#if !session.held('books')}<label class="checkline"><input id="book-rename-on-import" type="checkbox" bind:checked={ns.book_rename_on_import} /><span>{t('books.naming.renameBooks')}</span></label>{/if}
 				<span class="hint">{t('settings.naming.renameHint')}</span>
 			</fieldset>
 		</SettingsCard>

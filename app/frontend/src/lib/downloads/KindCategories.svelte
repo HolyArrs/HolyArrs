@@ -2,6 +2,7 @@
 	import { onDestroy, untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import Field from '#lib/ui/Field.svelte';
@@ -15,9 +16,12 @@
 		movies = $bindable(''),
 		shows = $bindable(''),
 		music = $bindable(''),
+		books = $bindable(''),
 		ownOnly = false,
 		save = false
-	}: { id: number; name?: string; main: string; movies?: string; shows?: string; music?: string; ownOnly?: boolean; save?: boolean } = $props();
+	}: { id: number; name?: string; main: string; movies?: string; shows?: string; music?: string; books?: string; ownOnly?: boolean; save?: boolean } = $props();
+	type KindSlot = 'movies' | 'shows' | 'music' | 'books';
+	type KindField = 'category_movies' | 'category_shows' | 'category_music' | 'category_books';
 	let listed = $state<boolean | null>(null);
 	let cats = $state<string[]>([]);
 	const pre = $derived(save ? 'dl-kc-' + id : 'dl-cat');
@@ -27,7 +31,7 @@
 	let gone = false;
 	onDestroy(() => (gone = true));
 	// What the pre-fill below put in, chosen by nobody yet.
-	let filled: Partial<Record<'movies' | 'shows' | 'music', string>> = {};
+	let filled: Partial<Record<KindSlot, string>> = {};
 	$effect(() => {
 		const want = id;
 		if (!want) return;
@@ -48,7 +52,7 @@
 				// Nothing chosen yet (saved before picks, or the client was slow on save):
 				// pre-fill the client's fitting ones. A kind someone set, even to "Same as", stays.
 				const p = r.picks ?? {};
-				if (r.listed && !ownOnly && !movies && !shows && !music) {
+				if (r.listed && !ownOnly && !movies && !shows && !music && (!books || session.held('books'))) {
 					for (const k of kinds) {
 						const v = p[k.kind];
 						if (v) {
@@ -79,7 +83,7 @@
 		return cur && !cats.includes(cur) ? [cur, ...cats] : cats;
 	}
 	// A change that could not be kept goes back, so the page never shows an unsaved one.
-	async function keep(k: 'movies' | 'shows' | 'music', field: 'category_movies' | 'category_shows' | 'category_music', value: string, before: string) {
+	async function keep(k: KindSlot, field: KindField, value: string, before: string) {
 		if (!save) return;
 		try {
 			await api.put(`/downloaders/${id}`, { name, [field]: value });
@@ -88,18 +92,20 @@
 			toasts.push(message(err), 'fail');
 		}
 	}
-	const kinds = $derived([
+	const kinds = $derived<{ key: KindSlot; kind: string; field: KindField; label: string }[]>([
 		{ key: 'movies', kind: 'movie', field: 'category_movies', label: t('settings.downloaders.categoryMovies') },
 		{ key: 'shows', kind: 'show', field: 'category_shows', label: t('settings.downloaders.categoryShows') },
-		{ key: 'music', kind: 'artist', field: 'category_music', label: t('settings.downloaders.categoryMusic') }
-	] as const);
-	function get(k: 'movies' | 'shows' | 'music'): string {
-		return k === 'movies' ? movies : k === 'shows' ? shows : music;
+		{ key: 'music', kind: 'artist', field: 'category_music', label: t('settings.downloaders.categoryMusic') },
+		...(session.held('books') ? [] : [{ key: 'books' as const, kind: 'book', field: 'category_books' as const, label: t('settings.downloaders.categoryBooks') }])
+	]);
+	function get(k: KindSlot): string {
+		return k === 'movies' ? movies : k === 'shows' ? shows : k === 'music' ? music : books;
 	}
-	function set(k: 'movies' | 'shows' | 'music', v: string) {
+	function set(k: KindSlot, v: string) {
 		if (k === 'movies') movies = v;
 		else if (k === 'shows') shows = v;
-		else music = v;
+		else if (k === 'music') music = v;
+		else books = v;
 	}
 </script>
 
@@ -128,7 +134,7 @@
 
 <style>
 	.kinds { margin-top: var(--s-4); }
-	.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+	.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-3); }
 	.row :global(.field + .field) { margin-top: 0; }
 	.hint { margin-top: var(--s-4); }
 	@media (max-width: 640px) { .row { grid-template-columns: 1fr; } }

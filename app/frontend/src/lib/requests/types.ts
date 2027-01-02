@@ -1,5 +1,5 @@
 /** The kinds a weekly limit counts: each person has one limit per kind. */
-export type LimitKind = 'movies' | 'shows' | 'music';
+export type LimitKind = 'movies' | 'shows' | 'music' | 'books';
 
 export interface AskKindLimit {
 	/** 0 is no limit. */
@@ -17,6 +17,7 @@ export interface AskLimit {
 	movies: AskKindLimit;
 	shows: AskKindLimit;
 	music: AskKindLimit;
+	books?: AskKindLimit;
 	/** Which kinds can take a 4K request (4K quality set up). */
 	four_k?: { movie: boolean; show: boolean };
 	/** The lines of what people can ask for that this person may use, per kind, in order. */
@@ -54,12 +55,14 @@ export interface PersonLimit {
 	movies_per_week: number | null;
 	shows_per_week: number | null;
 	music_per_week: number | null;
+	books_per_week?: number | null;
 }
 
 export interface AskSettings {
 	movies_per_week: number;
 	shows_per_week: number;
 	music_per_week: number;
+	books_per_week?: number;
 	library_folder_id: number;
 	pick_rules_id: number;
 	search_on_approve: boolean;
@@ -67,6 +70,9 @@ export interface AskSettings {
 	show_pick_rules_id: number;
 	music_library_folder_id: number;
 	music_pick_rules_id: number;
+	book_library_folder_id?: number;
+	ebook_pick_rules_id?: number;
+	audiobook_pick_rules_id?: number;
 	/** Where approved 4K requests go and how they are picked (0: the plain folder, the quality named 4K). */
 	four_k_library_folder_id: number;
 	four_k_pick_rules_id: number;
@@ -165,7 +171,7 @@ export interface PersonQualities {
 /** One person's row of weekly limits, their quality choice and their folders, as the person editor reads it. */
 export interface LimitRow extends PersonLimit {
 	user_id: number;
-	used: Record<LimitKind, number>;
+	used: Partial<Record<LimitKind, number>>;
 	no_limit: boolean;
 	qualities?: PersonQualities;
 	folders?: { movie: number; show: number; music: number };

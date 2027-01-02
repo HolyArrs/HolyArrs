@@ -18,6 +18,7 @@
   "CategoryMovies": "",
   "CategoryShows": "",
   "CategoryMusic": "",
+  "CategoryBooks": "",
   "Priority": 1,
   "PathMap": [
     {
@@ -48,6 +49,7 @@
   "CategoryAfterImportMovies": "",
   "CategoryAfterImportShows": "",
   "CategoryAfterImportMusic": "",
+  "CategoryAfterImportBooks": "",
   "CategoryAfterReplace": "",
   "OwnOnly": false,
   "CategoriesImported": null,

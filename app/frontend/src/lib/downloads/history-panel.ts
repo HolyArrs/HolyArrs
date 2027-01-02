@@ -362,7 +362,11 @@ function lineOf(row: HistoryRow, ctx: PanelContext, failedAt: StepKey | '', fall
 			const w = rowText(row, ctx).line;
 			return { line: sub && w.startsWith(sub + ' · ') ? w.slice(sub.length + 3) : w, long: false };
 		}
-		case 'file_held': return { line: say(d.deleted === true ? 'mediafiles.delete.goneForGood' : 'downloads.hp.fileAside'), long: false };
+		case 'file_held': {
+			const n = row.events.length > 1 ? row.events.reduce((s, x) => s + (num(x.Data?.count) || 1), 0) : num(d.count);
+			if (n > 1) return { line: say(d.deleted === true ? 'downloads.hl.filesGoneForGood' : 'downloads.hl.filesHeld', { count: count(n) }), long: false };
+			return { line: say(d.deleted === true ? 'mediafiles.delete.goneForGood' : 'downloads.hp.fileAside'), long: false };
+		}
 		case 'holding_cleaned': return { line: '', long: false };
 		case 'import_failed':
 		case 'import_rejected': return { line: reason(d.reason) || say('downloads.hl.nothingPlaced'), long: false };
