@@ -292,6 +292,16 @@ func TestOtherWaitsKeepTheSourceWaits(t *testing.T) {
 		}
 		check(t, run, "site_wait")
 	})
+	t.Run("another Download's file list", func(t *testing.T) {
+		w, m, _, second, rel := seasonOf(t)
+		w.exec(t, "UPDATE releases SET info_hash = NULL, link_ref = ? WHERE id = ?", "magnet:?xt=urn:btih:"+hash, rel)
+		run := grabOf(second, rel, 1)
+		run.Job.Result = counted()
+		if err := m.HandleGrab(context.Background(), run); err != nil {
+			t.Fatal(err)
+		}
+		check(t, run, "")
+	})
 	t.Run("disk space", func(t *testing.T) {
 		t.Setenv("HOLYARRS_FLAGS", "unpack_space")
 		w, m := setup(t)
