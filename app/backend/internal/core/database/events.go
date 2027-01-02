@@ -141,17 +141,36 @@ func (s *Store) LastDownloadEvent(ctx context.Context, downloadID int64, kind st
 	return data, err
 }
 
+// EventsOf narrows TitleEventsOfKinds to some Titles or Downloads. A nil
+// list means all of them, an empty one none.
+type EventsOf struct{ TitleIDs, DownloadIDs []int64 }
+
 // TitleEventsOfKinds lists the Events of these kinds that name a Title,
 // newest first, up to limit. Only the columns History needs are read, and
 // Events allows no more than 500, so this has its own query.
-func (s *Store) TitleEventsOfKinds(ctx context.Context, kinds []string, limit int) ([]Event, error) {
-	args := make([]any, 0, len(kinds)+1)
+func (s *Store) TitleEventsOfKinds(ctx context.Context, kinds []string, of EventsOf, limit int) ([]Event, error) {
+	args := make([]any, 0, len(kinds)+3)
 	for _, k := range kinds {
 		args = append(args, k)
 	}
+	only := ""
+	for _, x := range []struct {
+		column string
+		ids    []int64
+	}{{"title_id", of.TitleIDs}, {"download_id", of.DownloadIDs}} {
+		if x.ids == nil {
+			continue
+		}
+		in, err := json.Marshal(x.ids)
+		if err != nil {
+			return nil, err
+		}
+		only += " AND " + x.column + " IN (SELECT value FROM json_each(?))"
+		args = append(args, string(in))
+	}
 	args = append(args, limit)
 	rows, err := s.readEv.QueryContext(ctx, "SELECT id, at, kind, title_id, slot_id, download_id, summary, data FROM events WHERE title_id IS NOT NULL AND kind IN ("+
-		strings.TrimSuffix(strings.Repeat("?,", len(kinds)), ",")+") ORDER BY at DESC, id DESC LIMIT ?", args...)
+		strings.TrimSuffix(strings.Repeat("?,", len(kinds)), ",")+")"+only+" ORDER BY at DESC, id DESC LIMIT ?", args...)
 	if err != nil {
 		return nil, err
 	}

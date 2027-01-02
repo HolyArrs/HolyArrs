@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 )
@@ -94,7 +95,7 @@ func (h *handler) titleHistory(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
-	rows, err := h.historyRows(ctx)
+	rows, err := h.historyRows(ctx, database.EventsOf{TitleIDs: []int64{t.ID}})
 	if err != nil {
 		internalError(w, err)
 		return
