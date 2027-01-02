@@ -275,24 +275,6 @@ func findShow(s string, anime, show, file bool) (showHit, int, int, bool) {
 	return h, start, end, ok
 }
 
-// bareRange reads the running numbers of a batch that writes them without
-// brackets, and where they start and end in s. It returns nil for years, a
-// range that runs backwards and one that follows a season, an episode or
-// another count.
-func bareRange(s string) (numbers []int, start, end int) {
-	m := reAnimeRange.FindStringSubmatchIndex(s)
-	if m == nil || isYearNum(s[m[2]:m[3]]) {
-		return nil, 0, 0
-	}
-	before := strings.TrimSpace(s[:m[0]])
-	a, b := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]])
-	if b <= a || reSeasonBefore.MatchString(before) || reNotRange.MatchString(before) ||
-		reEpisodes.MatchString(before) || reSeasonRange.MatchString(before) {
-		return nil, 0, 0
-	}
-	return span(a, b), m[0], m[5]
-}
-
 func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 	if anime {
 		if sp, start, end := bareRange(s); sp != nil {
@@ -415,7 +397,7 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 		return h, from, end, true
 	}
 	// A running number only for an anime name or a show search, never a year.
-	if m := reAbsolute.FindStringSubmatchIndex(s); m != nil && (anime || show) && !isYearNum(s[m[2]:m[3]]) {
+	if m := reAbsolute.FindStringSubmatchIndex(s); m != nil && (anime || show) && !isYearNum(s[m[2]:m[3]]) && !inWholeRun(s, m[2]) {
 		a := atoi(s[m[2]:m[3]])
 		h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{a}}}
 		if m[4] >= 0 {
@@ -447,7 +429,7 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 				return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: sp}}, m[0], m[1], true
 			}
 		}
-		if m := reAnimeParen.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !isYearNum(s[m[4]:m[5]]) && !reSeasonBefore.MatchString(s[:m[0]]) {
+		if m := reAnimeParen.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !isYearNum(s[m[4]:m[5]]) && !reSeasonBefore.MatchString(s[:m[0]]) && !inWholeRun(s, m[2]) {
 			if a, b := atoi(s[m[2]:m[3]]), atoi(s[m[4]:m[5]]); b > a {
 				if sp := span(a, b); sp != nil {
 					return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: sp}}, m[0], m[1], true
@@ -457,7 +439,7 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 		if eps, fix, start, end, ok := bareEpisodes(s, file); ok {
 			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: eps}, fix: fix}, start, end, true
 		}
-		if m := reAnimeBare.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !tagNumbers[atoi(s[m[2]:m[3]])] {
+		if m := reAnimeBare.FindStringSubmatchIndex(s); m != nil && !isYearNum(s[m[2]:m[3]]) && !tagNumbers[atoi(s[m[2]:m[3]])] && !inWholeRun(s, m[2]) {
 			h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{atoi(s[m[2]:m[3]])}}}
 			if m[4] >= 0 {
 				h.fix = atoi(s[m[4]:m[5]]) - 1
@@ -530,7 +512,7 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 			return showHit{kind: KindEpisode, n: ShowNumbers{Seasons: []int{1}, Episodes: []int{n}}}, m[0], m[1], true
 		}
 	}
-	return actNumber(s, anime && show)
+	return lastForms(s, anime, show)
 }
 
 // latinRun drops the CJK alt-titles that fansub names put before, after or
