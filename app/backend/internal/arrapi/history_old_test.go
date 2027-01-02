@@ -12,8 +12,8 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
-// A download, an episode and a title are found in History however many newer
-// Events there are, such as the renames of one bulk rename (#3839).
+// A download and a title, with its episodes, are found in History however many
+// newer Events other titles have.
 func TestHistoryFindsOldRowsPastTheCap(t *testing.T) {
 	r := newPhoneRig(t)
 	ctx := context.Background()
