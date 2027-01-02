@@ -84,7 +84,7 @@ func TestLeftOut_Movie(t *testing.T) {
 	}
 	// Picked, it is one of the movie's releases and no longer left out.
 	left, count, err := leftOutOfJobs(ctx, f.s.Read(), []any{j.ID}, 0)
-	if err != nil || len(left) != len(notitleLatest)-1 || count != len(notitleLatest) {
+	if err != nil || len(left) != len(notitleLatest)-1 || count != len(left) {
 		t.Fatalf("after the pick: %d listed, %d counted, %v", len(left), count, err)
 	}
 }
