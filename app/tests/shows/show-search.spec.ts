@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
-import { noSidewaysScroll, owner, signIn, openFromSearch, openSeasonNamed, episodeAction, episodeState, inLibrary } from '../helpers/helpers.ts';
+import { noSidewaysScroll, owner, signIn, openFromSearch, openSeasonNamed, episodeAction, episodeState, inLibrary, addFromSearch } from '../helpers/helpers.ts';
 import { axe } from '../helpers/axe.ts';
 
 // Searching shows (3.2.2 to 3.2.5) against the fake Torznab Source in
@@ -202,4 +202,55 @@ test('the show page searches from a phone', async ({ browser }) => {
 	await noSidewaysScroll(phone);
 	await axe(phone, 'show releases on a phone');
 	await ctx.close();
+});
+
+// The fake Source ignores ids for these two titles (fakes/indexer.mjs), so its answer to the id search is another
+// title's release: HolyArrs leaves it out and asks again by words.
+test('releases left out as other titles: listed with the reason, picked on a movie, no Pick on a season', async () => {
+	test.setTimeout(90_000);
+	const leftOut = (sheet: Locator) => sheet.getByTestId('release-left-out');
+	const list = (sheet: Locator) => sheet.getByTestId('release-left-out-list');
+	const why = 'nothing shows it is this title';
+
+	const movie = await addFromSearch(page, 'vellum barnacle census', 'Vellum Barnacle Census');
+	await movie.getByLabel('Search when added').uncheck();
+	await movie.getByRole('button', { name: 'Add to Library' }).click();
+	await expect(page).toHaveURL(/\/library\/\d+/);
+	await page.getByRole('button', { name: 'More actions' }).click();
+	await page.getByRole('menuitem', { name: 'Choose a release' }).click();
+	const sheet = page.getByRole('dialog', { name: 'Choose a release' });
+	await sheet.getByRole('button', { name: 'Search now' }).click();
+	// The two fitting copies are listed, and the other title only as a count.
+	await expect(leftOut(sheet)).toContainText('Left out as other titles: 1', { timeout: 20_000 });
+	await expect(sheet.getByTestId('release')).toHaveCount(2);
+	await expect(release(sheet, 'Vellum.Barnacle.Census.2021.1080p.')).toBeVisible();
+	await expect(release(sheet, 'Gorse.Abacus.Picnic')).toHaveCount(0);
+
+	await leftOut(sheet).getByRole('button', { name: 'Show them' }).click();
+	const stray = release(list(sheet), 'Gorse.Abacus.Picnic.2019.');
+	await expect(list(sheet).getByTestId('release')).toHaveCount(1);
+	await expect(stray).toContainText(why);
+	// Pick asks once more, then sends it.
+	await stray.getByRole('button', { name: 'Pick', exact: true }).click();
+	await stray.getByRole('button', { name: 'Pick anyway' }).click();
+	await expect(page.getByRole('status').filter({ hasText: 'Sent to Downloader' })).toBeVisible();
+	await expect(sheet).toBeHidden();
+
+	const show = await addFromSearch(page, 'thimblewick almshouse', 'Thimblewick Almshouse', 'show');
+	await show.getByRole('checkbox', { name: /^Search when added/ }).uncheck();
+	await show.getByRole('button', { name: 'Add to Library' }).click();
+	await expect(show).toBeHidden();
+	await openShow(page, 'Thimblewick Almshouse');
+	const s1 = await openSeason(page, 'Season 1');
+	await s1.getByRole('button', { name: 'Choose a release for season 1' }).click();
+	const panel = await sheetReleases(page, 'Season 1');
+	await expect(leftOut(panel)).toContainText('Left out as other titles: 1', { timeout: 20_000 });
+	await expect(release(panel, 'Thimblewick.Almshouse.S01.1080p.').getByRole('button', { name: 'Pick', exact: true })).toBeVisible();
+	await leftOut(panel).getByRole('button', { name: 'Show them' }).click();
+	const other = release(list(panel), 'Gorse.Abacus.Picnic.S01.');
+	await expect(other).toContainText(why);
+	await expect(other.getByRole('button', { name: 'Pick', exact: true })).toHaveCount(0);
+	await expect(panel).toContainText('To pick one, open Choose a release on the episode it is for.');
+	await page.keyboard.press('Escape');
+	await expect(panel).toBeHidden();
 });

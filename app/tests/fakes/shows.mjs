@@ -130,6 +130,12 @@ export const fakeShows = [
 		tmdb: 801553, tvdb: 811553, tvmaze: 821553, imdb: 'tt8015530', name: 'Plover Viaduct', first: '2018-04-01', status: 'Ended', network: 'Lab Seven',
 		overview: 'Birds hold up a railway bridge whenever a train is late.',
 		episodes: [[1, 1, 'First Arch', '2018-04-01'], [1, 2, 'Keystone', '2018-04-08']]
+	},
+	{
+		// Only show-search.spec.ts uses it: the fake Source ignores its ids (left-out releases).
+		tmdb: 800961, tvdb: 810961, tvmaze: 820961, imdb: 'tt8009610', name: 'Thimblewick Almshouse', first: '2019-08-04', status: 'Ended', network: 'Lab Seven',
+		overview: 'An almshouse where every thimble remembers a stitch.',
+		episodes: [[1, 1, 'Hem', '2019-08-04'], [1, 2, 'Selvedge', '2019-08-11']]
 	}
 ];
 

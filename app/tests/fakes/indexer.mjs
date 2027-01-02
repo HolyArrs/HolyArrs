@@ -13,6 +13,18 @@ export const searchDelayMs = 2500;
 /** @param {number} tmdbId @param {number} releaseNumber */
 export const movieReleaseHash = (tmdbId, releaseNumber) => `${tmdbId}`.padStart(8, '0') + `${releaseNumber}`.repeat(32);
 
+// A site that ignores ids for these two: a search by id gets another title's release, a search by words the right ones.
+const idsIgnored = ['Vellum Barnacle Census', 'Thimblewick Almshouse'];
+/** @param {URL} url */
+const byId = (url) => ['imdbid', 'tmdbid', 'tvdbid'].some((k) => url.searchParams.has(k));
+/** @param {string} name */
+const strayRelease = (name) => {
+	const hash = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 17).toString(16).padStart(8, '0').repeat(5);
+	return `<item><title>${name}</title><guid>${name}</guid><pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>` +
+		`<enclosure url="http://127.0.0.1:${indexerPort}/dl/${hash}.torrent" length="2000000000" type="application/x-bittorrent"/>` +
+		`<torznab:attr name="seeders" value="12"/><torznab:attr name="peers" value="17"/><torznab:attr name="infohash" value="${hash}"/></item>`;
+};
+
 /** @param {typeof tmdbMovies[number]} m */
 function releasesFor(m) {
 	const dotted = `${m.title.replace(/[^A-Za-z0-9]+/g, '.')}.${m.release_date.slice(0, 4)}`;
@@ -176,7 +188,7 @@ export function startIndexerFake() {
 			const s = fakeShows.find((x) => x.tvdb === tvdb) ?? fakeShows.find((x) => q && q.startsWith(squash(x.name)));
 			const season = Number(url.searchParams.get('season') ?? '0');
 			const ep = url.searchParams.get('ep');
-			const items = !s ? '' : 'anime' in s ? animeReleasesFor(s, season, ep ? Number(ep) : null) : showReleasesFor(s, season, ep ? Number(ep) : null);
+			const items = !s ? '' : idsIgnored.includes(s.name) && byId(url) ? strayRelease('Gorse.Abacus.Picnic.S01.1080p.WEB-DL.H264-OTHERLAB') : 'anime' in s ? animeReleasesFor(s, season, ep ? Number(ep) : null) : showReleasesFor(s, season, ep ? Number(ep) : null);
 			setTimeout(() => res.end(`<?xml version="1.0"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel><title>lab</title>${items}</channel></rss>`), s ? 1500 : 0);
 			return;
 		}
@@ -192,7 +204,7 @@ export function startIndexerFake() {
 		if (t === 'movie' || t === 'search') {
 			const m = tmdbMovies.find((x) => x.imdb_id === `tt${url.searchParams.get('imdbid')}`) ??
 				tmdbMovies.find((x) => url.searchParams.get('q') && squash(url.searchParams.get('q') ?? '').startsWith(squash(x.title)));
-			const items = m ? releasesFor(m) : '';
+			const items = !m ? '' : idsIgnored.includes(m.title) && byId(url) ? strayRelease('Gorse.Abacus.Picnic.2019.1080p.WEB-DL.H264-OTHERLAB') : releasesFor(m);
 			setTimeout(() => res.end(`<?xml version="1.0"?><rss version="2.0" xmlns:torznab="http://torznab.com/schemas/2015/feed"><channel><title>lab</title>${items}</channel></rss>`), m ? searchDelayMs : 0);
 			return;
 		}
