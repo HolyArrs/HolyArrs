@@ -265,9 +265,10 @@ func knownNext(rest string) bool {
 // findShow looks for episode numbers in a name (group and extensions
 // already taken off). It returns where the numbers start and end. anime
 // says the name began with a [group]; show says it is judged for a show;
-// file says it is a video file's.
-func findShow(s string, anime, show, file bool) (showHit, int, int, bool) {
-	h, start, end, ok := findNumbers(s, anime, show, file)
+// file says it is a video file's; numbered says a padded number right
+// after the title may be a running number (see numberedTitle).
+func findShow(s string, anime, show, file, numbered bool) (showHit, int, int, bool) {
+	h, start, end, ok := findNumbers(s, anime, show, file, numbered)
 	// "2. série S02E05": the title ends before the Czech season.
 	if _, from, _, cz := czechSeason(s); ok && cz && from < start {
 		start = from
@@ -293,7 +294,7 @@ func bareRange(s string) (numbers []int, start, end int) {
 	return span(a, b), m[0], m[5]
 }
 
-func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
+func findNumbers(s string, anime, show, file, numbered bool) (showHit, int, int, bool) {
 	if anime {
 		if sp, start, end := bareRange(s); sp != nil {
 			return showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: sp}}, start, end, true
@@ -515,20 +516,8 @@ func findNumbers(s string, anime, show, file bool) (showHit, int, int, bool) {
 		}
 		return h, m[0], m[1], true
 	}
-	if m := rePart.FindStringSubmatchIndex(s); m != nil {
-		v := s[m[2]:m[3]]
-		n, err := strconv.Atoi(v)
-		if err != nil {
-			n = roman[strings.ToUpper(v)]
-		}
-		// "Part 2 2024" is a movie with a year; a mini-series part has none.
-		// Outside a show search, "Part 2" before tags is part of a movie title.
-		rest := reSeparators.Split(strings.TrimSpace(s[m[1]:]), -1)
-		rest = slices.DeleteFunc(rest, func(t string) bool { return t == "" || t == "-" })
-		tagged := slices.ContainsFunc(rest, isTag)
-		if n > 0 && (len(rest) == 0 || !reYear.MatchString(rest[0])) && (show || !tagged) {
-			return showHit{kind: KindEpisode, n: ShowNumbers{Seasons: []int{1}, Episodes: []int{n}}}, m[0], m[1], true
-		}
+	if h, start, end, ok := partNumber(s, show, numbered); ok {
+		return h, start, end, true
 	}
 	return actNumber(s, anime && show)
 }

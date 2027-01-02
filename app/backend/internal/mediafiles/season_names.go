@@ -142,6 +142,10 @@ func ParseForLibrary(name string, h releasename.Hints, lib []TitleRef) releasena
 		return p
 	}
 	p := releasename.Parse(name, h)
+	if h.Show && !h.Music && slices.ContainsFunc(lib, func(t TitleRef) bool { return t.Kind == "show" && ownNumber(p, t) }) {
+		h.NumberInName = true // "Agent 007 - The Mission" of the show Agent 007: no episode number
+		p = releasename.Parse(name, h)
+	}
 	if !h.Show || h.Music {
 		return p
 	}

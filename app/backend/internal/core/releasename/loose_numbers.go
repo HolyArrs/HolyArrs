@@ -3,6 +3,7 @@ package releasename
 import (
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -14,6 +15,30 @@ var (
 	// reGluedNumber is the number of a dotted name with nothing but its
 	// dashes around it: "Tales.Of.Eternia-13-The.Departure".
 	reGluedNumber = regexp.MustCompile(`(\p{L})-(\d{2,3})(v\d)?-(\p{L})`)
+	// reNumberedTitle is an episode's running number, padded with a zero, right
+	// after the show's name and before the episode's own name: "Show 001 - The
+	// Arrival, Part 1", "Show 019- The Night Runner", "Show.001.-.The.Arrival".
+	// The zero keeps out most numbers that are part of the name ("The 100 -
+	// Pilot"), and a letter after the dash keeps out a range ("Show 01 - 12").
+	// A version ("001v2"), an en or em dash, and a quote or bracket before the
+	// name count. A dash before the number ("Show - 001 - Name") is the running
+	// number form itself, read as before.
+	reNumberedTitle = regexp.MustCompile(`[^\s._\-–—~～]` + sep + `(0\d{1,3})(?:v(\d))?(?:` + sep + `?[-–—]` + sep + `+|` + sep + `[-–—])["'“‘(]?(\p{L})`)
+	// reJoinedBefore is a number joined to the one that follows: "001 - 002 -
+	// Name", "01 & 02 - Name" and "01, 02 - Name" hold both.
+	reJoinedBefore = regexp.MustCompile(`(?i)\d(?:\s*[-–—~～&+,]|\s+(?:and|to))$`)
+	// reBareNumberBefore is a bare number right before a two-digit one: "Show
+	// 2.05 - Name" and "Show 2 05 - Name" are season 2, episode 5, while "Show
+	// 5 012 - Name" is running number 12. A year in brackets is not.
+	reBareNumberBefore = regexp.MustCompile(`(?:^|\s)\d{1,2}$`)
+	// reCountsBefore is a word before the number that says it counts something
+	// else, past those of reNotRange: "Saison 01 - ", "NCOP 01 - ", "Arc 01 - ".
+	// OP and ED count only in capitals, so "Mister Ed 012 - Name" is an
+	// episode. Go's \b knows no letters past ASCII ("Řada", "Сезон").
+	reCountsBefore = regexp.MustCompile(`(?i)(?:^|[^\p{L}\p{N}_])(?:Stagione|Saison|Temporada|Staffel|S[eé]ri[ea]|Sez[oó]na|Řada|Сезон|NC(?:OP|ED)|(?-i:OP|ED)|PV|CM|Menu|Chapters?|Arcs?|Cours?)$`)
+	// reDottedNumberDash is "Show.012.-." before the episode's name: that
+	// hyphen stands for " - ", and the word after it is not the group.
+	reDottedNumberDash = regexp.MustCompile(`[._]0\d{1,3}(?:v\d)?[._]$`)
 	// rePostCounter is the file counter of a Usenet subject: "[1/8]", "(01/13)".
 	rePostCounter = regexp.MustCompile(`[\[(]\d{1,4}/\d{1,4}[\])]`)
 	// reYearNext is a year right after a number: "Act 2 (1993)" is a movie.
@@ -44,6 +69,70 @@ func actNumber(s string, ok bool) (showHit, int, int, bool) {
 		return showHit{}, 0, 0, false
 	}
 	return episodeHit(1, []int{atoi(s[m[2]:m[3]])}), m[0], m[3], true
+}
+
+// numberedTitle reads reNumberedTitle as the episode with that running number,
+// as "Show - 001 - Name" is read: its tags after the name are kept and "v2" is
+// the second version. partNumber reads it last, so a season, an episode or a
+// running number written any other way wins. A word such as "Saison" or
+// "Chapter" before the number, a bare number before a two-digit one, or a
+// second number joined to it, makes it count something else. A show whose
+// name itself ends in such a number ("Agent 007 - Name") is read here as
+// episode 7 of "Agent"; ParseForShow and ParseForLibrary in mediafiles, which
+// know the shows, read the number as part of the name with NumberInName.
+func numberedTitle(s string) (showHit, int, int, bool) {
+	m := reNumberedTitle.FindStringSubmatchIndex(s)
+	if m == nil {
+		return showHit{}, 0, 0, false
+	}
+	before := strings.TrimSpace(strings.NewReplacer(".", " ", "_", " ").Replace(s[:m[2]]))
+	if reNotRange.MatchString(before) || reCountsBefore.MatchString(before) || reJoinedBefore.MatchString(before) ||
+		m[3]-m[2] == 2 && reBareNumberBefore.MatchString(before) {
+		return showHit{}, 0, 0, false
+	}
+	n := atoi(s[m[2]:m[3]])
+	if n == 0 {
+		return showHit{}, 0, 0, false
+	}
+	h := showHit{kind: KindAbsolute, n: ShowNumbers{Absolute: []int{n}, Numbered: s[m[2]:m[3]]}}
+	end := m[3]
+	if m[4] >= 0 {
+		h.fix, end = atoi(s[m[4]:m[5]])-1, m[5]
+	}
+	if strings.ContainsRune(" ._", rune(s[end])) {
+		end++ // " - Name [tags]" then reads as after "- 001 ", tags and all
+	}
+	return h, m[2], end, true
+}
+
+// partNumber reads "Part 2" as the second episode of a mini-series. In a show
+// search the running number of "Show 001 - The Arrival, Part 1" comes first,
+// as "Part 1" is in the episode's name, unless numbered is false. Both are
+// read only when no season, episode or other running number is in the name.
+func partNumber(s string, show, numbered bool) (showHit, int, int, bool) {
+	if show && numbered {
+		if h, start, end, ok := numberedTitle(s); ok {
+			return h, start, end, true
+		}
+	}
+	m := rePart.FindStringSubmatchIndex(s)
+	if m == nil {
+		return showHit{}, 0, 0, false
+	}
+	v := s[m[2]:m[3]]
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		n = roman[strings.ToUpper(v)]
+	}
+	// "Part 2 2024" is a movie with a year; a mini-series part has none.
+	// Outside a show search, "Part 2" before tags is part of a movie title.
+	rest := reSeparators.Split(strings.TrimSpace(s[m[1]:]), -1)
+	rest = slices.DeleteFunc(rest, func(t string) bool { return t == "" || t == "-" })
+	tagged := slices.ContainsFunc(rest, isTag)
+	if n > 0 && (len(rest) == 0 || !reYear.MatchString(rest[0])) && (show || !tagged) {
+		return showHit{kind: KindEpisode, n: ShowNumbers{Seasons: []int{1}, Episodes: []int{n}}}, m[0], m[1], true
+	}
+	return showHit{}, 0, 0, false
 }
 
 // spaceGluedNumber sets such a number in the title apart, so it reads as

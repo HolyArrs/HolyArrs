@@ -174,6 +174,10 @@ type Hints struct {
 	// Show says the name is judged for a show search: a bare "- 12" is then
 	// a running number and "Part 2" before tags a mini-series part.
 	Show bool
+	// NumberInName says a padded number right after the title ends the
+	// show's own name ("Agent 007 - The Mission"), so it is no running
+	// number; the rest reads as for Show.
+	NumberInName bool
 	// Music says the name is judged for an album search: it is read as
 	// "Artist - Album (Year) [tags]" or a scene music name.
 	Music bool
@@ -268,6 +272,9 @@ type ShowNumbers struct {
 	// ("Show Español DUB 01-161"), so where the show's name ends is a guess
 	// until every Library name has been tried.
 	AfterWords bool `json:"-"`
+	// Numbered is the running number as written ("007") when it stands right
+	// after the title, as in "Show 007 - Name": it may end the show's own name.
+	Numbered string `json:"-"`
 }
 
 // IsShow says whether the name is a show Release (any kind but movie).
@@ -432,7 +439,8 @@ func Parse(name string, h Hints) Result {
 	var trailing []string
 	if leadGroup != "" {
 		r.Group = sure(leadGroup)
-	} else if i := strings.LastIndexByte(s, '-'); i > 0 && i < len(s)-1 && s[i-1] != ' ' && s[i+1] != ' ' {
+	} else if i := strings.LastIndexByte(s, '-'); i > 0 && i < len(s)-1 && s[i-1] != ' ' && s[i+1] != ' ' &&
+		!(h.Show && strings.ContainsRune("._", rune(s[i+1])) && reDottedNumberDash.MatchString(s[:i])) {
 		tail := s[i+1:]
 		// "[DV.WEB-GROUP]": tags and the group in one last bracket. The
 		// closing bracket is not a word after the group.
@@ -466,7 +474,7 @@ func Parse(name string, h Hints) Result {
 		// not a group. One reader decides, so a new episode form needs no
 		// second pattern here.
 		if !compound && reNumNext.MatchString(after[0]) {
-			if _, _, end, ok := findShow(strings.ReplaceAll(s, "_", " "), false, h.Show, file); ok && end > i {
+			if _, _, end, ok := findShow(strings.ReplaceAll(s, "_", " "), false, h.Show, file, !h.NumberInName); ok && end > i {
 				compound = true
 			}
 		}
@@ -542,10 +550,10 @@ func Parse(name string, h Hints) Result {
 	sh, pre, kana, post, isShow, backwards := bracketTitleShow(body, lead != "", h.Show)
 	if !isShow && !backwards {
 		var start, end int
-		if sh, start, end, isShow = findShow(body, lead != "", h.Show, file); isShow {
+		if sh, start, end, isShow = findShow(body, lead != "", h.Show, file, !h.NumberInName); isShow {
 			pre, post = body[:start], body[end:]
 		} else if glued := spaceGluedNumber(body); dotted && h.Show && glued != body {
-			if sh, start, end, isShow = findShow(glued, true, true, file); isShow {
+			if sh, start, end, isShow = findShow(glued, true, true, file, !h.NumberInName); isShow {
 				pre, post = glued[:start], glued[end:]
 			}
 		}
