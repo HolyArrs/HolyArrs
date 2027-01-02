@@ -18,6 +18,7 @@ func TestSpecialNameTooLittle3631(t *testing.T) {
 	plain := []EpisodeRef{special(1, "Special"), special(2, "Recap"), special(4, "Making of Season 2")}
 	other := []EpisodeRef{special(1, "The Christmas Invasion"), special(2, "Christmas Carol"),
 		special(3, "Confidential: The Making Of"), special(4, "For the Title: A Beginning")}
+	longer := []EpisodeRef{special(1, "The Christmas Invasion"), special(2, "The Runaway Bride"), special(3, "The Runaway Bride Confidential")}
 	for _, c := range []struct {
 		eps  []EpisodeRef
 		name string
@@ -42,6 +43,10 @@ func TestSpecialNameTooLittle3631(t *testing.T) {
 		{other, "X.S02E00.Christmas.Carol.1080p", "S00E02"},
 		// The part before a colon counts as the name.
 		{other, "X.S00E01.For.the.Title.1080p", "S00E04"},
+		// The other side of the rule: a full name that a longer special's name
+		// also holds leaves the number standing, and waits where it names none.
+		{longer, "X.S00E01.The.Runaway.Bride.1080p", "S00E01"},
+		{longer, "X.S00E09.The.Runaway.Bride.1080p", ""},
 	} {
 		got, why := MatchEpisodes(releasename.Parse(c.name, releasename.Hints{Show: true}), OrderAired, c.eps)
 		label := ""
