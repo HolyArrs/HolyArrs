@@ -9,7 +9,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
@@ -429,16 +428,6 @@ func folderAudio(folderKind string, audio []string) ([]string, error) {
 		return nil, fmt.Errorf("%w: %v", ErrCopyChoice, err)
 	}
 	return out, nil
-}
-
-// NewTitleAudio is the audio languages a new title's main copy needs in
-// the folder. A title adopted from files already there gets none: its copy
-// is what is on disk, and a bulk edit sets languages on such titles.
-func NewTitleAudio(lf *mediafiles.LibraryFolder, adopted bool) []string {
-	if lf == nil || adopted || len(lf.NewTitleAudio) == 0 {
-		return nil
-	}
-	return slices.Clone(lf.NewTitleAudio)
 }
 
 func folderTitleKind(folderKind string) string {

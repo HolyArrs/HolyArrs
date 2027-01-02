@@ -75,7 +75,7 @@ func (h *TitleHandlers) addTitle(w http.ResponseWriter, r *http.Request) {
 		library.AddOptions
 		Follow *bool `json:"follow"` // put it on the adder's calendar (default true)
 	}
-	sent, ok := webserver.DecodeKeys(w, r, &body, `send {"id": "tmdb:<number>"} with optional library_folder_id, pick_rules_id, keep_up_to_date, release_gate, gate_delay_days, search_on_add, more_versions, tags, follow`)
+	sent, ok := webserver.DecodeKeys(w, r, &body, `send {"id": "tmdb:<number>"} with optional library_folder_id, pick_rules_id, keep_up_to_date, release_gate, gate_delay_days, search_on_add, audio_languages, more_versions, tags, follow`)
 	if !ok {
 		return
 	}

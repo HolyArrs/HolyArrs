@@ -190,6 +190,9 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	default:
 		return 0, 0, library.ErrUnknownWhyAdded
 	}
+	if opt.AudioLanguages, err = library.AskedAudio("show", opt.AudioLanguages); err != nil {
+		return 0, 0, err
+	}
 	// A show whose seasons the old app numbers differently arrives not kept
 	// up to date: nothing is searched while its files wait to be placed.
 	keep := (opt.KeepUpToDate == nil || *opt.KeepUpToDate) && !opt.SeasonsDiffer
@@ -344,7 +347,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 				return err
 			}
 		}
-		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: library.NewTitleAudio(&lf, opt.Adopt != nil)}
+		v := &mediafiles.Version{TitleID: t.ID, Label: library.MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID, FolderName: folder, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: library.MainAudio(opt.AudioLanguages, &lf, opt.Adopt != nil)}
 		if _, err := database.Insert(tx, "versions", v, by); err != nil {
 			return err
 		}

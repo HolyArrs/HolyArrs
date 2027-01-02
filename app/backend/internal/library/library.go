@@ -68,6 +68,9 @@ type AddOptions struct {
 	SearchOnAdd     bool   `json:"search_on_add"`
 	// Aliases are the movie's other titles (an anime's AniList titles).
 	Aliases []string `json:"-"`
+	// AudioLanguages are the audio languages the main copy needs: nil takes
+	// the Library folder's for new titles, an empty list any audio.
+	AudioLanguages []string `json:"audio_languages"`
 	// MoreVersions are extra wanted copies (for example 4K) next to the main one.
 	MoreVersions []VersionInput `json:"more_versions"`
 	// Copies replaces the Movies and TV defaults when MoreVersions is nil.
@@ -278,6 +281,9 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		}
 		delay = *opt.GateDelayDays
 	}
+	if opt.AudioLanguages, err = AskedAudio("movie", opt.AudioLanguages); err != nil {
+		return 0, err
+	}
 	keep := opt.KeepUpToDate == nil || *opt.KeepUpToDate
 
 	// Pick the Library folder and check it on disk before taking the writer.
@@ -445,7 +451,7 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 			}
 		}
 		v := &mediafiles.Version{TitleID: t.ID, Label: MainLabelFor(opt.MainFourK, opt.MainLabel), PickRulesID: prID, LibraryFolderID: lf.ID,
-			FolderName: folderName, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: NewTitleAudio(&lf, opt.Adopt != nil)}
+			FolderName: folderName, KeepUpToDate: keep, IsMain: true, FourK: opt.MainFourK, AskLine: opt.MainLine, AudioLanguages: MainAudio(opt.AudioLanguages, &lf, opt.Adopt != nil)}
 		if opt.Adopt != nil {
 			v.SharedFolder = opt.Adopt.SharedFolder
 		}

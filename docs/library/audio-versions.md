@@ -26,6 +26,7 @@ To keep only one copy, in your language, set the languages on the main Version i
 - **One title:** on the title page, open the main Version, choose **Change** and enter its audio languages, such as `it`. A movie shows its Versions once it has a file or a second Version; before that, use one of the next two ways.
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
 - **New titles:** in **Settings > Libraries > Folders**, select a movie or show folder's card and fill **Audio for new titles**. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
+- **Through the API:** send `audio_languages`, such as `["it"]`, when adding a movie or a show. It takes the place of **Audio for new titles**, and an empty list takes any audio.
 
 A copy you already have in another language stays until a release in yours turns up at the same or a better quality. That release then replaces it. To keep the old copy, [protect it](protected-copies.md).
 

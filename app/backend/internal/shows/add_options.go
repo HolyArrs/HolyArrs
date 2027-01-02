@@ -28,6 +28,8 @@ type ShowAddOptions struct {
 	SearchOnAdd bool `json:"search_on_add"`
 	// Copies replaces the Movies and TV defaults when MoreVersions is nil.
 	Copies *library.Copies `json:"-"`
+	// AudioLanguages are the main copy's, as library.AddOptions.
+	AudioLanguages []string `json:"audio_languages"`
 	// MoreVersions are extra wanted copies (for example 4K) next to the main one.
 	MoreVersions []library.VersionInput `json:"more_versions"`
 	// Tags go onto the show next to its Library folder's tags for new titles.
