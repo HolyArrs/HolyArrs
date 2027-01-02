@@ -245,3 +245,45 @@ func TestDecideImportReplaceWaitsForThePerson(t *testing.T) {
 		t.Fatalf("plain import: %v %v", m, isErr)
 	}
 }
+
+// The approve page gets what the choice is and what it covers, so the person
+// knows what they say yes to.
+func TestDecideApprovalSaysWhatItDoes(t *testing.T) {
+	for name, c := range map[string]struct {
+		args map[string]any
+		want map[string]any
+	}{
+		"stop a movie":      {map[string]any{"slot_id": 5.0, "action": "stop"}, map[string]any{"title": "Some Movie", "action": "stop", "choice": nil}},
+		"replace a file":    {map[string]any{"slot_id": 5.0, "action": "import", "replace": true}, map[string]any{"title": "Some Movie", "action": "import", "choice": nil}},
+		"stop one episode":  {map[string]any{"slot_id": 6.0, "action": "stop"}, map[string]any{"title": "Other Show", "action": "stop", "choice": "S01E02"}},
+		"stop a whole pack": {map[string]any{"slot_id": 6.0, "action": "stop", "pack": true}, map[string]any{"title": "Other Show", "action": "stop", "choice": "S01E02 · S01E04"}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			g := newRig(t)
+			if _, text, isErr := g.tool("decide", c.args); isErr {
+				t.Fatal(text)
+			}
+			got := g.waiting(t)
+			if len(got) != 1 {
+				t.Fatalf("waiting: %v", got)
+			}
+			for k, v := range c.want {
+				if got[0][k] != v {
+					t.Errorf("%s: got %v, want %v", k, got[0][k], v)
+				}
+			}
+		})
+	}
+}
+
+// A movie with several Versions names the one the choice covers.
+func TestDecisionPartsNamesTheVersion(t *testing.T) {
+	slot := map[string]any{"kind": "movie", "version": "4K", "versions": 2.0}
+	if got := decisionParts(slot, false); got != "4K" {
+		t.Errorf("two Versions: %q", got)
+	}
+	slot["versions"] = 1.0
+	if got := decisionParts(slot, false); got != "" {
+		t.Errorf("one Version: %q", got)
+	}
+}
