@@ -109,6 +109,7 @@ export { exceptionChip } from './library.ts';
 export { facts } from './releases.ts';
 export { feedMinutesOk } from './releases.ts';
 export { fileName } from './organise.ts';
+export { seasonFileIds } from './organise.ts';
 export { findFolders } from './import-view.ts';
 export { fileName as heldFileName } from './holding.ts';
 export { filterCounts } from './table.ts';

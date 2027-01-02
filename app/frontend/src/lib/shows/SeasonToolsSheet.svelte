@@ -5,7 +5,8 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { RenamePreview } from '#lib/mediafiles/index.ts';
+	import Skeleton from '#lib/ui/Skeleton.svelte';
+	import { RenamePreview, seasonFileIds } from '#lib/mediafiles/index.ts';
 	import type { SheetEpisode } from './EpisodeSheet.svelte';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -19,6 +20,9 @@
 		titleId,
 		season,
 		episodes,
+		loaded = true,
+		failed = false,
+		onretry,
 		onchange,
 		ondelete,
 		packWindow = 0,
@@ -30,6 +34,10 @@
 		titleId: number;
 		season: number;
 		episodes: SheetEpisode[];
+		// False until the season's episodes are in; failed says the last try to get them did not work.
+		loaded?: boolean;
+		failed?: boolean;
+		onretry?: () => void;
 		onchange?: () => void;
 		ondelete?: () => void;
 		// Episodes ahead this show takes from a season pack; 0 is the whole season.
@@ -124,7 +132,14 @@
 			</ul>
 			{#if names && season > 0}{#key `${titleId}:${season}`}<SeasonNamesRow {titleId} {season} {names} onsaved={onnames} />{/key}{/if}
 		{:else if mode === 'rename'}
-			{#key season}<RenamePreview {titleId} {season} onDone={() => onchange?.()} />{/key}
+			<!-- The preview lists the episodes' files, so without them it would say every name matches. -->
+			{#if loaded}
+				{#key season}<RenamePreview {titleId} files={seasonFileIds(episodes)} onDone={() => onchange?.()} />{/key}
+			{:else if failed}
+				<p class="form-error" role="alert">{t('discover.titleLibrary.couldnTLoadThis')} <button type="button" class="link-btn" onclick={onretry}>{t('discover.titleLibrary.retry')}</button></p>
+			{:else}
+				<Skeleton lines={4} />
+			{/if}
 		{:else}
 			<ol class="st-tl">
 				{#each events as e (e.ID)}<li><span>{serverWords(e.Summary ?? e.Kind ?? '').replace(/^./, (c) => c.toUpperCase())}</span><span class="muted">{e.At ? ago(e.At) : ''}</span></li>
@@ -138,6 +153,7 @@
 
 <style>
 	.st { display: grid; gap: 14px; }
+	.link-btn { padding: 0; border: 0; background: none; color: var(--accent-text); font: 600 14px/1 var(--font-ui); cursor: pointer; }
 	.st-seg { display: inline-flex; justify-self: start; padding: 3px; border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 7%, transparent); }
 	.st-seg button { height: 30px; padding: 0 16px; border: 0; border-radius: calc(10px * var(--radius-scale, 1)); background: none; color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; }
 	.st-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
