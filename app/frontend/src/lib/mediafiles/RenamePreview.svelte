@@ -5,17 +5,19 @@
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import { titleArt } from './title-art.ts';
-	import { albumSteps, fileName, followJob, renamePair, splitSteps, type JobView, type RenameStep } from './organise.ts';
+	import { albumSteps, fileName, fileSteps, followJob, renamePair, splitSteps, type JobView, type RenameStep } from './organise.ts';
 	import { onMount } from 'svelte';
 	import { api, message } from '../core/api.ts';
 	import { live } from '../core/live.svelte.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { LOCALES, lang, t } from '#lib/core/i18n/i18n.svelte.ts';
 
-	let { titleId, albumId, season, titleIds, onDone, onCancel, page = false, show = false, changeCount = $bindable(0) }: { titleId?: number; titleIds?: number[]; onCancel?: () => void; albumId?: number; season?: number; onDone?: () => void; page?: boolean; show?: boolean; changeCount?: number } = $props();
+	let { titleId, albumId, files, titleIds, onDone, onCancel, page = false, show = false, changeCount = $bindable(0) }: { titleId?: number; titleIds?: number[]; onCancel?: () => void; albumId?: number; files?: number[]; onDone?: () => void; page?: boolean; show?: boolean; changeCount?: number } = $props();
 
 	let art = $state<Map<number, string>>(new Map());
-	let steps = $state<RenameStep[]>([]);
+	let planned = $state<RenameStep[]>([]);
+	// Cut here and not at load, so the list follows the season's files as they load or change.
+	const steps = $derived(fileSteps(albumSteps(planned, albumId), files));
 	let planHash = $state('');
 	let loaded = $state(false);
 	let error = $state('');
@@ -35,7 +37,7 @@
 	// No title id means the preview covers every title, so rows show the title name.
 	const many = $derived(titleId === undefined);
 	// Only a whole show or a pick of titles can move show folders.
-	const folderChoice = $derived(albumId === undefined && season === undefined && (many || show));
+	const folderChoice = $derived(albumId === undefined && files === undefined && (many || show));
 
 	$effect(() => {
 		if (page) void titleArt().then((m) => (art = m));
@@ -44,12 +46,12 @@
 		if (page) changeCount = parts.change.length;
 	});
 
-	// Fetches the plan; the season filter reads the S01E02 part of the old name.
+	// Fetches the plan.
 	async function load() {
 		try {
 			const q = showFolders ? '?show_folders=1' : '';
 			const p = titleId === undefined && titleIds?.length ? await api.post<{ steps: RenameStep[]; plan_hash: string }>('/rename/preview', { title_ids: titleIds, ...(showFolders ? { show_folders: true } : {}) }) : await api.get<{ steps: RenameStep[]; plan_hash: string }>((titleId === undefined ? '/rename' : `/titles/${titleId}/rename`) + q);
-			steps = albumSteps(p.steps, albumId).filter((s) => season === undefined || Number(/S(\d{1,3})E\d+/i.exec(s.from)?.[1] ?? -1) === season);
+			planned = p.steps;
 			planHash = p.plan_hash;
 			shown = shownSkip = STEP;
 		} catch (e) {

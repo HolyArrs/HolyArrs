@@ -5,7 +5,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { RenamePreview } from '#lib/mediafiles/index.ts';
+	import { RenamePreview, seasonFileIds } from '#lib/mediafiles/index.ts';
 	import type { SheetEpisode } from './EpisodeSheet.svelte';
 	import { api, message } from '#lib/core/api.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -124,7 +124,7 @@
 			</ul>
 			{#if names && season > 0}{#key `${titleId}:${season}`}<SeasonNamesRow {titleId} {season} {names} onsaved={onnames} />{/key}{/if}
 		{:else if mode === 'rename'}
-			{#key season}<RenamePreview {titleId} {season} onDone={() => onchange?.()} />{/key}
+			{#key season}<RenamePreview {titleId} files={seasonFileIds(episodes)} onDone={() => onchange?.()} />{/key}
 		{:else}
 			<ol class="st-tl">
 				{#each events as e (e.ID)}<li><span>{serverWords(e.Summary ?? e.Kind ?? '').replace(/^./, (c) => c.toUpperCase())}</span><span class="muted">{e.At ? ago(e.At) : ''}</span></li>

@@ -373,6 +373,18 @@ export function albumSteps(steps: RenameStep[], albumId: number | undefined): Re
 	return albumId === undefined ? steps : steps.filter((s) => s.album_id === albumId);
 }
 
+/** The files a season's episodes hold: every Version's, a double episode's once. Episodes the chosen order leaves out are in no season. */
+export function seasonFileIds(episodes: { outside_order?: boolean; slots: { file_id?: number }[] }[]): number[] {
+	return [...new Set(episodes.filter((e) => !e.outside_order).flatMap((e) => e.slots.flatMap((s) => (s.file_id ? [s.file_id] : []))))];
+}
+
+/** A plan cut to those files; without a list, the whole plan. */
+export function fileSteps(steps: RenameStep[], files: number[] | undefined): RenameStep[] {
+	if (files === undefined) return steps;
+	const keep = new Set(files);
+	return steps.filter((s) => keep.has(s.file_id));
+}
+
 export function musicFolderLine(c: Pick<AdoptCandidate, 'tracks' | 'unknown' | 'albums'>): string {
 	const tracks = c.tracks ?? 0;
 	const a = (c.albums ?? []).filter((x) => !!x.match).length;

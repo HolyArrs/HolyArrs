@@ -11,6 +11,8 @@ interface ListsInput {
 	// Bumped when files changed in a way the season counts may not show (a replaced file, a new name).
 	rev: number;
 	manage: boolean;
+	// The season the season tools show, open in the list or not.
+	tools?: number;
 }
 
 // The Library tab's season lists. Seasons start closed; each one opened loads its episodes (with files),
@@ -56,11 +58,13 @@ export class SeasonLists {
 		if (!this.eps[n]) void this.load(id, n);
 	}
 
-	// Drops what closed seasons hold and reloads the open ones.
+	// Reloads the seasons on screen and drops what the others hold.
 	refresh(id: number, seasons: number[]) {
 		const keep = { ...this.eps };
-		for (const n of seasons) if (!this.open.has(n)) delete keep[n];
+		const tools = this.#in().tools;
+		const shown = (n: number) => this.open.has(n) || n === tools;
+		for (const n of seasons) if (!shown(n)) delete keep[n];
 		this.eps = keep;
-		for (const n of seasons) if (this.open.has(n)) void this.load(id, n);
+		for (const n of seasons) if (shown(n)) void this.load(id, n);
 	}
 }

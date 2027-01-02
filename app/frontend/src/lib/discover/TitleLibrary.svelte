@@ -59,7 +59,7 @@
 	// The episode with every Version's copy, so the open sheet follows a later switch.
 	const rawEp = (e: SheetEpisode) => Object.values(sl.eps).flat().find((x) => x.id === e.id) ?? e;
 	const verLabel = $derived(owned?.versions?.find((v) => v.id === ver)?.label ?? '');
-	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage }));
+	const sl = new SeasonLists(() => ({ id: owned?.id, seasons: owned?.show?.seasons, rev: own.episodesRev, manage, tools: toolsOpen ? toolsSeason : undefined }));
 	const below = $derived(manage ? Object.values(sl.eps).flat().map((x) => onlyVersion(x, ver)).filter(belowGoodEnough).length : 0);
 
 	function toggleAll(o: TitleView) {
