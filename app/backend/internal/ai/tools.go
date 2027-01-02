@@ -158,7 +158,7 @@ func (h *Handlers) tools() []toolSpec {
 				"replace":       map[string]any{"type": "boolean", "description": "Import only: put the file in place of the one the title already has, deleting the old one. Asks the person first."},
 				"confirm_token": tokProp}, "slot_id", "action"),
 			off: needPerm(webserver.PermManageLibrary, always), run: toolDecide},
-	}, listTools()...)
+	}, append(listTools(), leftoverTools()...)...)
 }
 
 // callTool runs one tool; wait is set when the key is over its action limit.

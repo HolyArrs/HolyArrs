@@ -115,7 +115,7 @@ Show Alerts name the show and episodes, like "In the Library: Copper Valley S01E
 
 ## Leftover files
 
-**Rescan folder** on a title's **Library** tab looks for new or moved files. Files that fill no episode, or are not the movie's file, show under **Leftover files**. **Match** one by hand, or choose **Leave alone**. Matching keeps the file where it is.
+**Rescan folder** on a title's **Library** tab looks for new or moved files. Files that fill no episode, or are not the movie's file, show under **Leftover files**. **Match** one by hand, or choose **Leave alone**. Matching keeps the file where it is. An [AI app](../reference/ai.md) you connected can suggest matches for a show, and you approve them.
 
 ## If it does not work
 

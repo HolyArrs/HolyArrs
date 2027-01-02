@@ -84,14 +84,16 @@ It acts as the person who connected it, with their permissions, request limit an
 | `downloads` | What is downloading and how far. Stuck downloads come first; the list is cut to 25 and `total` says how many there were | Always |
 | `download_detail` | Why one download is where it is: its state, last error, the Downloader's numbers, what each tracker last said and its log lines | The person may manage the Library |
 | `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |
+| `list_leftovers` | A show's [leftover files](../shows/organise.md#leftover-files), why each fills no episode, and the episodes its name gives. Files you left alone are not listed | TV shows is on and the person may manage the Library |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
 | `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`). With `detail`, also each check with its message, each Downloader (reachable, speed, free space) and Library disk space | The person may manage the Library |
 | `list_sources` | Each Indexer's health, its calls in the last day and its recent failures | The person may manage the Library |
 | `library_folders` | Lists the Library folders titles can be added to, with their ids, for `ask_for_title` | Requests is on and the person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree. For a show it can name seasons and episodes, like season 1 or S01E01; the approve page lists them. Someone who manages the Library can also choose the Library folder it lands in, like Anime instead of TV Shows; the approve page shows it, and an approver can still pick another | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
+| `match_leftovers` | Matches up to 50 of a show's leftover files to episodes, after you agree. The approve page lists each file with its episode, and you approve the list once. Files stay where they are. An episode that has a file is refused | TV shows is on and the person may manage the Library |
 
-Only `ask_for_title` and `decide` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` always, `decide` when it stops looking or replaces a file. `ask_for_title` counts as your own request. Each request or decision counts toward the key's 5 actions an hour. An app can't approve requests, change settings, people or keys, see others' requests, or delete a file without your OK.
+Only `ask_for_title`, `decide` and `match_leftovers` change anything, plus plugin tools that change things, and those wait for your OK: `ask_for_title` and `match_leftovers` always, `decide` when it stops looking or replaces a file. `ask_for_title` counts as your own request. Each request, decision or list of matches counts toward the key's 5 actions an hour. An app can't approve requests, change settings, people or keys, see others' requests, or delete a file without your OK.
 
 ### Text from outside HolyArrs
 
@@ -104,7 +106,7 @@ Each AI key has eight tick boxes. They limit what the app can do within the perm
 | Tick box | Lets the app | On for new keys |
 |---|---|---|
 | See library and activity | Look at your library, calendar, downloads and history | Yes |
-| Add and request | Add titles, ask for titles, follow and report | Yes |
+| Add and request | Add titles, ask for titles, match leftover files, follow and report | Yes |
 | Control downloads | Start searches, pause or move downloads, rename and import files | Yes |
 | Change settings | Change downloaders, indexers, folders, alerts and other settings | Yes |
 | Delete | Remove or delete anything | No |
@@ -192,12 +194,12 @@ Send `Authorization: Bearer <key>` or `X-Api-Key: <key>`.
 | Key without `mcp` scope | 403 |
 | AI apps off, valid AI key | 404 |
 | `Origin` naming another host | 403 |
-| Over 60 calls a minute or 5 actions an hour per key (requests, decisions and plugin actions) | 429 with `Retry-After`, JSON-RPC error `-32000` |
+| Over 60 calls a minute or 5 actions an hour per key (requests, decisions, lists of matches and plugin actions) | 429 with `Retry-After`, JSON-RPC error `-32000` |
 
 - Registration is open: `client_name` and 1 to 10 `redirect_uris`, each `https`, `http` on loopback, or the app's own scheme. Apps are public, with no client secret.
 - Authorization code with PKCE `S256` (required). The only scope is `mcp`. The person clicks **Allow** on `/ai`.
 - The code works once, for 5 minutes. The `access_token` is the app's AI key: no expiry, no refresh token, valid until revoked.
-- `ask_for_title` takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for that title, those seasons and episodes, that folder and that key, for 10 minutes. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. Lists are cut to 25 items.
+- `ask_for_title` takes 2 calls: the first returns a summary, a confirm token and a link to `/ai/approve`. You approve it there, signed in to HolyArrs in your browser; the app can't approve for you. Then the second call sends the token. It works once, for that title, those seasons and episodes, that folder and that key, for 10 minutes. `decide` takes the same 2 calls when it stops looking or replaces a file, and its token works once, for that slot, choice and key. `match_leftovers` always takes the same 2 calls, and its token works once, for those files and episodes. Lists are cut to 25 items.
 - Plugin tools (`plugin.*`, only on keys with the plugin tools box) that need more than reading take the same 2 calls: the `/ai/approve` page shows the tool and every argument, and the token works once for exactly those. Plugin tools that only read run straight away.
 
 </details>

@@ -94,6 +94,8 @@
 	"arrapi.aiApprove.stop": "Stop looking for {name}",
 	"arrapi.aiApprove.import": "Import the finished file for {name}",
 	"arrapi.aiApprove.importReplaces": "It replaces the current file, which is removed from the Library.",
+	"arrapi.aiApprove.match": "Match leftover files of {name}",
+	"arrapi.aiApprove.matchStays": "Each file fills the episode below it. Files stay where they are.",
 	"arrapi.aiApprove.pluginTool": "Use the plugin tool {tool}",
 	"arrapi.aiApprove.via": "From {client}",
 	"arrapi.aiApprove.folder": "Library folder: {name}",
