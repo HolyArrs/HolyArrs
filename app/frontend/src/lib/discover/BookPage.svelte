@@ -193,7 +193,7 @@
 		{:else if !shelves && o.book?.authors.length}
 			<Shelf title={t('books.moreBy', { name: o.book.authors[0].name })} item="clamp(128px, 12vw, 168px)" waiting />
 		{/if}
-		{#if shelves?.library_only}<p class="note" role="status" data-testid="shelves-library-only">{shelves.source_note === 'openlibrary_no_series' ? t('books.shelf.openlibraryNoSeries') : t('books.shelf.libraryOnly')}</p>{/if}
+		{#if shelves?.library_only}<p class="note" role="status" data-testid="shelves-library-only">{shelves.source_note === 'openlibrary_no_series' ? t('books.shelf.openlibraryNoSet') : t('books.shelf.libraryOnly')}</p>{/if}
 		{#each rows as r (r.key)}
 			<Shelf title={r.title} href={r.href} item="clamp(128px, 12vw, 168px)" items={r.books} key={(b) => b.id}>
 				{#snippet card(b)}

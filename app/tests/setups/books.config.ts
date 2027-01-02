@@ -27,6 +27,7 @@ export default defineConfig({
 		{ name: 'books-finding', testMatch: ['**/mediafiles/books-naming.spec.ts', '**/mediafiles/books-finding.spec.ts', '**/mediafiles/books-getting.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['books'] },
 		{ name: 'books-asking', testMatch: ['**/mediafiles/books-asking.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['books-finding'] },
 		{ name: 'books-setup', testMatch: ['**/mediafiles/books-setup.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['books-asking'] },
+		{ name: 'books-own-keys', testMatch: ['**/mediafiles/books-own-keys.spec.ts'], use: { ...devices['Desktop Chrome'] }, dependencies: ['books-setup'] },
 		// The stand-ins for a book's way in, each used through this app once.
 		{ name: 'standins', testMatch: '**/books/stand-in-*.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] }
 	]

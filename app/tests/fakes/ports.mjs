@@ -37,6 +37,8 @@ export const oldSeerrPort = Number(process.env.HOLYARRS_E2E_OLD_SEERR_PORT ?? 18
 export const oldReadarrEbookPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_EBOOK_PORT ?? 18752);
 export const oldReadarrAudioPort = Number(process.env.HOLYARRS_E2E_OLD_READARR_AUDIO_PORT ?? 18753);
 export const oldLazyLibrarianPort = Number(process.env.HOLYARRS_E2E_OLD_LAZYLIBRARIAN_PORT ?? 18754);
+/** A fake Open Library for books Your own keys tests. */
+export const openLibraryPort = Number(process.env.HOLYARRS_E2E_OPENLIBRARY_PORT ?? 18755);
 export const oldKey = ['stand', 'in', 'old', 'app'].join('-');
 /** The only token the fake Plex takes as a media server (test-only). */
 export const plexServerToken = ['stand', 'in', 'plex', 'server'].join('-');

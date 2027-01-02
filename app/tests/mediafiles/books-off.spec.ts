@@ -67,10 +67,18 @@ test('without the books switch nothing of books shows on the folder screens', as
 	const icsOff = await (await (await api(page))('GET', '/calendar.ics')).text();
 	expect(icsOff).not.toMatch(/\(Ebook\)|\(Audiobook\)/);
 
-	for (const p of ['/books/search?q=Salt', '/explore/books', '/books/details/bk-salt-lantern', '/books/authors/holyarrs:au-mara-ellwood/follow', '/books/series/holyarrs:se-tidewater-lamps/follow']) {
+	for (const p of ['/books/search?q=Salt', '/explore/books', '/books/details/bk-salt-lantern', '/books/authors/holyarrs:au-mara-ellwood/follow', '/books/series/holyarrs:se-tidewater-lamps/follow', '/artwork/openlibrary/b/77001']) {
 		const res = await (await api(page))('GET', p);
 		expect(res.status(), p).toBe(404);
 	}
+
+	// PR 10: Open Library and books stay hidden in Settings > Metadata while the books switch is off.
+	const metaOff = await (await (await api(page))('GET', '/settings/metadata')).json() as { sources: { id: string }[]; hosts: string[] };
+	expect(metaOff.sources.some((s) => s.id === 'books')).toBe(false);
+	expect(metaOff.hosts.some((h) => h.includes('openlibrary.org'))).toBe(false);
+	await page.goto('/settings/tmdb');
+	await expect(page.getByTestId('books-own-note')).toHaveCount(0);
+	await expect(page.locator('body')).not.toContainText(/open library|openlibrary\.org/i);
 
 	// PR 9: /readarr is 404, Readarr/LazyLibrarian move apps refused, and Parts/Search/Cleanup/Stats/API Keys hide books.
 	expect((await page.request.get('/readarr/api/v1/system/status')).status()).toBe(404);

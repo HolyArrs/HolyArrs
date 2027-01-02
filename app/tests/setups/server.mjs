@@ -4,7 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { deezerURL, mbPort, mdblistPort, metadataEnv, plexPort, startFakes, subsPort, tmdbPort, traktPort, tvmazePort, youtubeURL } from '../fakes/index.mjs';
+import { deezerURL, mbPort, mdblistPort, metadataEnv, openLibraryPort, plexPort, startFakes, subsPort, tmdbPort, traktPort, tvmazePort, youtubeURL } from '../fakes/index.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../..');
@@ -42,7 +42,7 @@ const plex = `http://127.0.0.1:${plexPort}`;
 const child = spawn(bin, ['-config', config, '-addr', `127.0.0.1:${port}`], {
 	cwd: tmp,
 	stdio: 'inherit',
-	env: { ...process.env, HOLYARRS_PLEX_URL: plex, HOLYARRS_PLEX_APP_URL: `${plex}/app`, HOLYARRS_PLEX_DISCOVER_URL: `${plex}/discover`, ...metadataEnv, HOLYARRS_RELEASE_FEED: `http://127.0.0.1:${tmdbPort}/releases/latest`, HOLYARRS_TRAKT_URL: `http://127.0.0.1:${traktPort}`, HOLYARRS_MDBLIST_SITE_URL: `http://127.0.0.1:${mdblistPort}`, HOLYARRS_MDBLIST_URL: `http://127.0.0.1:${mdblistPort}/api`, HOLYARRS_TVMAZE_URL: `http://127.0.0.1:${tvmazePort}`, HOLYARRS_MUSICBRAINZ_URL: `http://127.0.0.1:${mbPort}`, HOLYARRS_DEEZER_URL: deezerURL, HOLYARRS_OIDC_ALLOW_LOOPBACK_HTTP: 'true', HOLYARRS_THEME_LIST_URL: 'https://127.0.0.1:9/', ...trailerEnv, HOLYARRS_FLAGS: [process.env.HOLYARRS_FLAGS, heldOn].filter(Boolean).join(',') }
+	env: { ...process.env, HOLYARRS_PLEX_URL: plex, HOLYARRS_PLEX_APP_URL: `${plex}/app`, HOLYARRS_PLEX_DISCOVER_URL: `${plex}/discover`, ...metadataEnv, HOLYARRS_RELEASE_FEED: `http://127.0.0.1:${tmdbPort}/releases/latest`, HOLYARRS_TRAKT_URL: `http://127.0.0.1:${traktPort}`, HOLYARRS_MDBLIST_SITE_URL: `http://127.0.0.1:${mdblistPort}`, HOLYARRS_MDBLIST_URL: `http://127.0.0.1:${mdblistPort}/api`, HOLYARRS_TVMAZE_URL: `http://127.0.0.1:${tvmazePort}`, HOLYARRS_MUSICBRAINZ_URL: `http://127.0.0.1:${mbPort}`, HOLYARRS_DEEZER_URL: deezerURL, HOLYARRS_OPENLIBRARY_URL: `http://127.0.0.1:${openLibraryPort}`, HOLYARRS_OIDC_ALLOW_LOOPBACK_HTTP: 'true', HOLYARRS_THEME_LIST_URL: 'https://127.0.0.1:9/', ...trailerEnv, HOLYARRS_FLAGS: [process.env.HOLYARRS_FLAGS, heldOn].filter(Boolean).join(',') }
 });
 const stop = () => {
 	child.kill();

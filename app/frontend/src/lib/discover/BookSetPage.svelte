@@ -231,7 +231,7 @@
 		{#if s.library_only}
 			<p class="note" role="status" data-testid="bookset-library-only">
 				{#if s.source_note === 'openlibrary_no_series'}
-					{t('books.set.openlibraryNoSeries')}
+					{t('books.set.openlibraryNoSet')}
 				{:else}
 					{t('books.set.libraryOnly')} <button type="button" class="again" disabled={busy} onclick={() => void load()}>{t('ui.loadError.tryAgain')}</button>
 				{/if}

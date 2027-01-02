@@ -11,6 +11,7 @@ import { startOldLazyLibrarianFake } from './old-lazylibrarian.mjs';
 import { startOldRadarrFake } from './old-radarr.mjs';
 import { startOldReadarrFakes } from './old-readarr.mjs';
 import { startOldSeerrFake } from './old-seerr.mjs';
+import { startOpenLibraryFake } from './openlibrary.mjs';
 import { startPlexFake } from './plex.mjs';
 import { startQbittorrentFake } from './qbittorrent.mjs';
 import { startSabnzbdFake } from './sabnzbd.mjs';
@@ -20,7 +21,7 @@ import { startTvmazeFake } from './tvmaze.mjs';
 
 export {
 	discordPort, embyUser, fakeInstallToken, indexerKey, indexerPort, jellyKey, jellyfinPort, mbPort, mdblistKey, mdblistPort, mediaUser,
-	oldKey, oldLazyLibrarianPort, oldRadarrPort, oldReadarrAudioPort, oldReadarrEbookPort, oldSeerrPort, plexPort, plexServerToken, qbitPort, sabKey, sabPort, subsPort,
+	oldKey, oldLazyLibrarianPort, oldRadarrPort, oldReadarrAudioPort, oldReadarrEbookPort, oldSeerrPort, openLibraryPort, plexPort, plexServerToken, qbitPort, sabKey, sabPort, subsPort,
 	tmdbPort, traktKey, traktPort, tvmazePort, walkPort
 } from './ports.mjs';
 export { fakeArtists } from './artists.mjs';
@@ -49,7 +50,9 @@ export function startFakes() {
 	const oldReadarr = startOldReadarrFakes();
 	const oldLazy = startOldLazyLibrarianFake();
 	const oldSeerr = startOldSeerrFake();
+	const openLibrary = startOpenLibraryFake();
 	return () => {
+		openLibrary.close();
 		oldRadarr.close();
 		oldReadarr.close();
 		oldLazy.close();

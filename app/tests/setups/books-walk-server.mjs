@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { deezerURL, mbPort, mdblistPort, metadataEnv, plexPort, startFakes, tmdbPort, traktPort, tvmazePort, walkPort, youtubeURL } from '../fakes/index.mjs';
+import { deezerURL, mbPort, mdblistPort, metadataEnv, openLibraryPort, plexPort, startFakes, tmdbPort, traktPort, tvmazePort, walkPort, youtubeURL } from '../fakes/index.mjs';
 import { body, send } from '../fakes/http.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -42,7 +42,7 @@ const local = {
 	...metadataEnv, HOLYARRS_PLEX_URL: plex, HOLYARRS_PLEX_APP_URL: `${plex}/app`, HOLYARRS_PLEX_DISCOVER_URL: `${plex}/discover`,
 	HOLYARRS_RELEASE_FEED: `http://127.0.0.1:${tmdbPort}/releases/latest`, HOLYARRS_TRAKT_URL: `http://127.0.0.1:${traktPort}`,
 	HOLYARRS_MDBLIST_SITE_URL: `http://127.0.0.1:${mdblistPort}`, HOLYARRS_MDBLIST_URL: `http://127.0.0.1:${mdblistPort}/api`,
-	HOLYARRS_TVMAZE_URL: `http://127.0.0.1:${tvmazePort}`, HOLYARRS_MUSICBRAINZ_URL: `http://127.0.0.1:${mbPort}`, HOLYARRS_DEEZER_URL: deezerURL, HOLYARRS_YOUTUBE_URL: youtubeURL(),
+	HOLYARRS_TVMAZE_URL: `http://127.0.0.1:${tvmazePort}`, HOLYARRS_MUSICBRAINZ_URL: `http://127.0.0.1:${mbPort}`, HOLYARRS_DEEZER_URL: deezerURL, HOLYARRS_OPENLIBRARY_URL: `http://127.0.0.1:${openLibraryPort}`, HOLYARRS_YOUTUBE_URL: youtubeURL(),
 	// Signed lists of real sites: nothing listens there.
 	HOLYARRS_THEME_LIST_URL: 'https://127.0.0.1:9/', HOLYARRS_PLUGIN_LIST_URL: 'https://127.0.0.1:9/', HOLYARRS_CARD_LIST_URL: 'https://127.0.0.1:9/'
 };
